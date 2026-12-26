@@ -140,15 +140,15 @@ struct Vec;
 #include "game/byvalue/Item_BounceOffWall.h"
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
-#include "game/ItemFinish.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemSpriteInline.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
 extern void Boomerang_ReturnAndAcquireTargetTick(ItemObject *self, BoomerangWork *w);
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */

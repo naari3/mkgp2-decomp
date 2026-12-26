@@ -30,7 +30,7 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
             CollisionObject objA(-1, 0);
             float mtxA[12];
             float scrA[4];
-            float *mt = (*na)->movement.p->orientation[0];
+            float *mt = (*na)->movement.p->orientation.m[0];
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
             Vec3 halfA = sSweepHalfExtentA;
@@ -47,7 +47,7 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
                     CollisionObject objB(-1, 0);
                     float mtxB[12];
                     float scrB[4];
-                    mt = (*nb)->movement.p->orientation[0];
+                    mt = (*nb)->movement.p->orientation.m[0];
                     Mtx4x4_TransposeTo4x3(mt, mtxB);
                     HSD_MtxGetRotation(mtxB, scrB);
                     Vec3 halfB = sSweepHalfExtentB;

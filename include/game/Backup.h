@@ -14,6 +14,7 @@ void Backup_PublishShadowCopy(void);
 #endif
 int Backup_PublishShadowCopy_Inline(void);
 extern int g_frameCounter;
+extern struct OperationClockState g_operationClock;
 void OperationClock_Commit(void);
 unsigned int PcbIdToIp_GetCached(int id);
 struct TaEntry *TaRecord_GetEntry_Current(int index);

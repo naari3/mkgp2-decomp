@@ -164,7 +164,7 @@ covers game units only (library units fail it unchanged).
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 426 of 426, all with their original name | Done |
 | Type names with one definition | port_readiness counts 1 name (12-24 06:30Z) | clFlowCCInterface is one definition since 12-24 (SlideIn/SlideOut take no argument in the real header; the copy is gone). clFlowGpPlease (clFlow.cpp's size-only stand-in: the real class holds a std::list, and `<list>` makes clFlow emit std::sqrtf's weak statics ahead of their target place, see clFlow.cpp:164), ListNode (KartPreview.cpp and clCSSceneCardBrowse.cpp each spell a std::list node by hand; both lists should become std::list, which may meet the same sqrtf statics). Tried 12-24 15:30Z (lane 3) on KartPreview: `struct PreviewList : std::list<clCSModel *>` with `<list>` (MslObject) builds and puts every function in its place (the __list_deleter code goes to clItemBoxManager's copy), and with the walk taking a `const_iterator` first and an `iterator` last (the hand CIter is a const_iterator built from an iterator) PreviewModel_RenderAll comes out the same; left: PreviewModel_RenderLayer has the list and its end node in swapped registers (r30/r31) with `iterator e = l.end(); RenderRange(l.begin(), e); l.erase(l.begin(), e);`, and ~PreviewList tests `this` three times where the target tests it twice (one class level too many between PreviewList and __list_deleter). With `typedef std::list<clCSModel *> PreviewList;` the destructor has the target's size (0x78), but the compiler emits its instantiation behind PreviewModel_FreeLists, where the target has it behind clCSModel's constructor (MWCC refuses `template std::list<clCSModel *>::~list();` to place it). Merged 12-24: EffectSteering (`include/game/types/EffectSteering.h`), NameEntry (`include/game/types/NameEntry.h`, also clRsCard's SetupName), C7ItemOwners (`include/game/types/C7ItemOwners.h`), clCounterInterface. Lane 2's partial views are the section below. |
-| Members still called `unk_` / `field_` | 27 (12-23 evening; 33 before) | BootState's three were AmInfo padding (now pad11/pad16/pad5C). The rest have no reader in game code: KartMovement.h (11, parked unit), KartTuningEntry 0x08/0x0C/0x34/0x54 (the three GetKartTuningEntry callers read only 0x2C, 0x30, 0x50 and the getters), CarObject unkEC/unk100 and KartDriver unk230 (set once in the ctor/Init), KartPreview unkD8 (cleared), LauncherItemWork unk_01C and MovementInit field23/24c/250 (written only). The 3 typedef lines in autodata.h are counted too. |
+| Members still called `unk_` / `field_` | 27 (12-23 evening; 33 before) | BootState's three were AmInfo padding (now pad11/pad16/pad5C). The rest have no reader in game code: KartMovement.h (11), KartTuningEntry 0x08/0x0C/0x34/0x54 (the three GetKartTuningEntry callers read only 0x2C, 0x30, 0x50 and the getters), CarObject unkEC/unk100 and KartDriver unk230 (set once in the ctor/Init), KartPreview unkD8 (cleared), LauncherItemWork unk_01C and MovementInit field23/24c/250 (written only). The 3 typedef lines in autodata.h are counted too. |
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
@@ -197,7 +197,7 @@ By kind, as the restoration page sorts them (approximate):
 | Uncalled function that only places strings | 10 | We recommend keeping them (the strings show dropped code); naari3 has not decided. A natural form that matches may replace one. |
 
 Files with the most marks: car.cpp 12, clEnemyRunInterface 6,
-clEnemyThink 5, KartMovement 5 (parked), NamCamFlow 4, clFlowCourse 4, acsocket.c 4.
+clEnemyThink 5, KartMovement 5, NamCamFlow 4, clFlowCourse 4, acsocket.c 4.
 
 Marks are allowed when no natural form matches, but each must say
 `fakematch (<kind>): <why> natural: <the natural form>` (`docs/matching_rules.md`
@@ -831,9 +831,8 @@ What the 35 left are:
 - SpriteSlot.c SpriteSlotInit: folded into SpriteSlot (lane 2, 12-24 10:07Z). Its
   "scale" at 0x18 and "position" at 0x1C are the alpha and r, g, b the initialisers set
   to 1 (Object_SetColorRGBA reads them), and its completed flag at 0xA is SpriteSlot.state.
-- Kept, kartmove/KartMovement.cpp SpeedCurve / SpeedCurveTbl (MovementSettings /
-  KartSpeedCurve): the file's views are tied to KartMovement_Dtor matching (see
-  docs/thread_tips.md, the reverted KartMovement view unification); fold them together with that.
+- Done 12-26 (fable thread): kartmove/KartMovement.cpp has one KartMovement, with SpeedCurve
+  (types/SpeedCurve.h) and SpeedTable; the private view headers are gone.
 - False positives, offsets only (10): ESRing (Bitpack) and ActionShakeResetState in
   EffectSteering.c, SpecialFaceNative in clPlaneHitManager.cpp, TextureBank801F in G2DLoad.cpp,
   ShowAnimCommand in ItemShowcase.cpp (a keyframe table), PCShake in ShadowBillboard.c,

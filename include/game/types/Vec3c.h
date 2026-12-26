@@ -31,7 +31,7 @@ struct Vec3c : Vec3 {
 };
 
 /* Vector operations on a Vec3, inline like the rest of the class. In
- * KartMovement_PhysicsStep, a long function, the compiler's limit for one
+ * KartMovement::PhysicsStep, a long function, the compiler's limit for one
  * inline call is 128, so the calls there stay calls and one copy is generated
  * behind that function; short callers have them expanded. */
 #include "game/MathInline.h"
@@ -85,15 +85,6 @@ inline float Car_Vec3Normalize(Vec3 *v) {
     return len;
 }
 }
-
-/* A Vec3 with a destructor of its own (KartMovement's MovementState); it is in
- * the image next to the operations above. Deriving from Vec3 (rather than
- * declaring x, y, z itself) keeps a copy of the kart a word copy
- * (docs/thread_tips.md, KartMovement's implicit copy). */
-struct CarTrivial : Vec3 {
-    CarTrivial() {}
-    ~CarTrivial() {}
-};
 #endif
 
 #endif /* GAME_TYPES_VEC3C_H */

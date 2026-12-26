@@ -70,9 +70,6 @@ float g_pcbSyncPhaseTimers[2];         /* seconds left: [0] phase 1 (15 s), [1] 
 long long g_pcbSyncPhaseStartTime;     /* OSGetTime when phase 5 began counting */
 extern BroadcastSlot g_pcbBroadcastSlot;
 #include "game/types/BackupData.h"
-extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
-extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE;
-extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
 #include "game/clGame.h"
 struct InputManager;
 #include "game/InputMgr.h"
@@ -709,7 +706,7 @@ int PCBComm_ComputeSyncState(void)
 /* Two adjacent timestamp words: high at 11C8, low at 11CC. */
 extern long long g_pcbSyncPhaseStartTime;
 #include "game/os_time.h"
-extern long long __div2i(long long numerator, long long denominator);
+extern long long __div2i(long long numerator, long long denominator); /* compiler runtime helper, no header */
 
 int PCBComm_UpdateSyncPhase5(void)
 {
@@ -1090,7 +1087,7 @@ int BootNotice_CheckEnterCondition(void) {
  */
 
 #include "game/MemoryManager_Alloc.h"
-extern void DisplayContext_Init(REG_ARGS1(void *self));
+extern void DisplayContext_Init(REG_ARGS1(void *self)); /* register-argument view (game/types/reg_args.h): the constructor of BootDispatcher's DisplayContext, called with the buffer still in r3 */
 
 
 /* --- forward decl --- */

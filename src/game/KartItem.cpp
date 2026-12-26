@@ -1916,7 +1916,7 @@ int KartDriver::Render(int mode) {
 } /* extern "C" */
 
 extern "C"{
-int KartDriver_Render_p26(KartDriver *driver, int mode, int context);
+int KartDriver_Render_p26(KartDriver *driver, int mode, int context); /* link name of KartDriver::Render (tools/extab_user_renames.json): the target also passes context in r5, which the member call does not */
 }
 #define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
@@ -2324,13 +2324,10 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
 }
 
 
-extern "C"{
-int RenderObj_ItemStateMachine_p28(KartDriver *obj, int input, float steering, float spin);
-}
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
 extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int input, float steering, float spin) {
     ScopedTimer timer(22);
-    return RenderObj_ItemStateMachine_p28(obj, input, steering, spin);
+    return RenderObj_ItemStateMachine(obj, input, steering, spin);
 }
 
 
@@ -2339,7 +2336,7 @@ extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int input, floa
 #include "game/types/CharacterData.h"
 #include "game/types/JointMatrix.h"
 extern "C" {
-extern int g_cupId,g_roundIndex; 
+extern int g_cupId,g_roundIndex; /* game/clGame.h declares them, but this unit does not build with clGame.h (see above) */
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
@@ -2674,7 +2671,6 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 
-extern clShadow *g_raceCamera;
 }
 
 inline void KartDriver::DetachModel()

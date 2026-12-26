@@ -636,7 +636,6 @@ void PlayStats_ShutdownStub(void) {
 /* ---- PlayStats_LoadOrInitForBoot.c ---- */
 #include "game/types/BackupData.h"
 #include "game/PCBCheck.h"
-extern char g_operationClock[];
 #include "game/BootDispatcher.h"
 
 void PlayStats_LoadOrInitForBoot(void) {
@@ -645,7 +644,7 @@ void PlayStats_LoadOrInitForBoot(void) {
         g_playStatsEnabled = 0;
     } else {
         g_playStatsEnabled = 1;
-        g_playStatsClock = g_operationClock;
+        g_playStatsClock = &g_operationClock;
         g_playSessionActive = 0;
         g_playSessionStartSeconds = 0;
     }

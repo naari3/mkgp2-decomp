@@ -105,28 +105,15 @@ static inline clRankLog *rank_log(void) {
 #include "game/EffectSteering.h"
 #include "game/clGame.h"
 struct InputManager;
-extern void GetKartParamBlock(); /* defined returning the block's address as an unsigned int; the constructor calls it through a cast */
+#include "game/KartParamSets.h"
 #include "game/cmd.h"
 #include "game/InputMgr.h"
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel); /* KartAudioChannel.c defines it returning int; this unit reads a byte */
 #include "game/ItemEffectBus.h"
-/* CarBodyDamage.cpp defines the ItemEffect* arming functions on C7ItemOwners,
- * Vec3c and FxMatrix (BossGrab's third argument an int); this unit passes the
- * kart's raw float arrays and the hit item. */
-extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel, float scale, float k);
-extern void ItemEffectImpact_TryArm(C7ItemOwners *guard, float *vec, float *mtx, int mode);
-extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int param);
-extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 #include "game/ItemTracker.h"
 #include "game/ItemSelect.h"
-struct Matrix44;
-extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose); /* CarBodyDamage.cpp defines it with an FxMatrix pose */
 #include "game/KartItemRender.h"
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
-extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active); /* KartMovement.cpp defines it on its MovementInit view of the kart movement (PhysicsStep with a byte flag); game/KartMovement.h does not declare it */
-extern void KartMovement_SetReverse(KartMovement *, int); /* KartMovement::SetReverse by its link name (the member call does not link) */
-extern void KartMovement_PitchUpAndLift(KartMovement *mv, float, float, float); /* defined taking the movement alone; the caller's three 0.0f arguments are in the target's code */
-extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw); /* KartMovement.cpp defines it on its MovementInit view of the kart movement (PhysicsStep with a byte flag); game/KartMovement.h does not declare it */
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
@@ -609,7 +596,7 @@ struct SpeedInitOwner {
 #include "game/InputCmd.h"
 #include "game/KartMovement.h"
 void *operator new(size_t);
-void operator delete(void *) throw();
+void operator delete(void *) throw(); /* the global allocation operators: no game header declares them, and MSL <new> is not on the include path */
 void *operator new(size_t, const char *, int);
 #include "game/AIOwn.h"
 /* The camera argument of the fade ctor is read through a local, which
@@ -750,12 +737,12 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
     mv->velocity.x = mv->velocity.x * s;
     mv->velocity.y = mv->velocity.y * s;
     mv->velocity.z = mv->velocity.z * s;
-    progress = s * mv->progress;
-    limit = mv->speedTable[mv->speedClass].maxProgress;
+    progress = s * mv->speedCurve.progress;
+    limit = mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
     if (progress > limit) {
         progress = limit;
     }
-    mv->progress = progress;
+    mv->speedCurve.progress = progress;
 }
 /* The functions of the parts, in files of their own: the unit is built with
  * -sym on, so each file has its own .text behind car.cpp's. */
@@ -789,8 +776,8 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
     mv->movementOffset.y += v[1];
     mv->movementOffset.z += v[2];
     len = KartItem_sqrtf(mv->movementOffset.x * mv->movementOffset.x + mv->movementOffset.y * mv->movementOffset.y + mv->movementOffset.z * mv->movementOffset.z);
-    if (len > mv->movementOffsetScale) {
-        float k = mv->movementOffsetScale / len;
+    if (len > mv->movementOffset.scale) {
+        float k = mv->movementOffset.scale / len;
         mv->movementOffset.x *= k;
         mv->movementOffset.y *= k;
         mv->movementOffset.z *= k;
@@ -815,9 +802,9 @@ static inline float TickNormalize(Vec3c *v) {
 static inline float TickTopSpeed(clCarObject *self) {
     KartMovement *mv = self->movement.p;
     float speed = 0.0f;
-    for (int i = 0; i < mv->speedTable[mv->speedClass].count; i++) {
-        if ((float)__fabs(mv->speedTable[mv->speedClass].pts[i].key - mv->speedTable[mv->speedClass].maxProgress) < 1.0f) {
-            speed = mv->speedTable[mv->speedClass].pts[i].speed;
+    for (int i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
+        if ((float)__fabs(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key - mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
+            speed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
             break;
         }
     }
@@ -836,11 +823,11 @@ static inline float TickEngineVolume(clCarObject *self) {
     if (gate == 1) {
         if (mv->airborne == 1 && self->airTime > 0.06666667f) {
             drift *= 1.1f;
-            vol = Saturate_Double(drift * (mv->progress / mv->speedTable[mv->speedClass].maxProgress),
+            vol = Saturate_Double(drift * (mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress),
                                   0.0f, drift);
-        } else if (mv->capped == 1) {
+        } else if (mv->speedCurve.capped == 1) {
             best = TickTopSpeed(self);
-            if (mv->clamp == 1) {
+            if (mv->speedCurve.clamp == 1) {
                 if (best >= 55.555557f) {
                     best = 55.555557f;
                 }
@@ -848,11 +835,11 @@ static inline float TickEngineVolume(clCarObject *self) {
             vol = Saturate_Double(drift * (self->movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)),
                                   0.0f, drift);
         } else {
-            float rr2 = mv->progress / mv->speedTable[mv->speedClass].maxProgress - 0.1f;
+            float rr2 = mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress - 0.1f;
             vol = Saturate_Double(rr2 * drift, 0.0f, drift);
         }
     } else {
-        float rr = mv->progress / mv->speedTable[mv->speedClass].maxProgress;
+        float rr = mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
         vol = Saturate_Double(rr * drift, 0.0f, drift);
     }
     return vol;
@@ -1061,22 +1048,22 @@ static inline void Car_ApplyWaitingItem(clCarObject *self, ItemEffectBus *bus, i
 
 /* Copies the kart's previous orientation; returns the first row. */
 static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *movement) {
-    m->f[0] = movement->previous[0][0];
-    m->f[1] = movement->previous[0][1];
-    m->f[2] = movement->previous[0][2];
-    m->f[3] = movement->previous[0][3];
-    m->f[4] = movement->previous[1][0];
-    m->f[5] = movement->previous[1][1];
-    m->f[6] = movement->previous[1][2];
-    m->f[7] = movement->previous[1][3];
-    m->f[8] = movement->previous[2][0];
-    m->f[9] = movement->previous[2][1];
-    m->f[10] = movement->previous[2][2];
-    m->f[11] = movement->previous[2][3];
-    m->f[12] = movement->previous[3][0];
-    m->f[13] = movement->previous[3][1];
-    m->f[14] = movement->previous[3][2];
-    m->f[15] = movement->previous[3][3];
+    m->f[0] = movement->previous.m[0][0];
+    m->f[1] = movement->previous.m[0][1];
+    m->f[2] = movement->previous.m[0][2];
+    m->f[3] = movement->previous.m[0][3];
+    m->f[4] = movement->previous.m[1][0];
+    m->f[5] = movement->previous.m[1][1];
+    m->f[6] = movement->previous.m[1][2];
+    m->f[7] = movement->previous.m[1][3];
+    m->f[8] = movement->previous.m[2][0];
+    m->f[9] = movement->previous.m[2][1];
+    m->f[10] = movement->previous.m[2][2];
+    m->f[11] = movement->previous.m[2][3];
+    m->f[12] = movement->previous.m[3][0];
+    m->f[13] = movement->previous.m[3][1];
+    m->f[14] = movement->previous.m[3][2];
+    m->f[15] = movement->previous.m[3][3];
     return m->f;
 }
 
@@ -1092,19 +1079,19 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
-    SpeedTable *e;
+    const SpeedTable *e;
     int off;
     int i;
     float keySpeed;
 
     keySpeed = 0.0f;
-    for (i = 0, off = i; i < (e = &mv->speedTable[mv->speedClass])->count; off += 8, i++) {
+    for (i = 0, off = i; i < (e = &mv->speedCurve.speedTable[mv->speedCurve.speedClass])->count; off += 8, i++) {
         if ((float)__fabs(*(const float *)((const char *)e->pts + off) - e->maxProgress) < 1.0f) {
-            keySpeed = mv->speedTable[mv->speedClass].pts[i].speed;
+            keySpeed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
             break;
         }
     }
-    if (mv->clamp == 1) {
+    if (mv->speedCurve.clamp == 1) {
         if (keySpeed >= 55.555557f) {
             keySpeed = 55.555557f;
         }
@@ -1115,7 +1102,7 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
 #include "game/types/clShadow.h"
 
 static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
-    SpeedTable *e;
+    const SpeedTable *e;
     int off;
     KartMovement *mv;
     int i;
@@ -1124,13 +1111,13 @@ static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
 
     mv = self->movement.p;
     keySpeed = 0.0f;
-    for (i = 0, off = i; i < (e = &mv->speedTable[mv->speedClass])->count; off += 8, i++) {
+    for (i = 0, off = i; i < (e = &mv->speedCurve.speedTable[mv->speedCurve.speedClass])->count; off += 8, i++) {
         if ((float)__fabs(*(const float *)((const char *)e->pts + off) - e->maxProgress) < 1.0f) {
-            keySpeed = mv->speedTable[mv->speedClass].pts[i].speed;
+            keySpeed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
             break;
         }
     }
-    if (mv->clamp == 1) {
+    if (mv->speedCurve.clamp == 1) {
         if (keySpeed >= 55.555557f) {
             keySpeed = 55.555557f;
         }
@@ -1307,7 +1294,7 @@ KartMovement *clCarObject::GetMovement() { /* 0x8004F12C size:0x8 GetMovement__1
 }
 
 float *clCarObject::GetTransformMatrix() { /* 0x8004F120 size:0xC GetTransformMatrix__11clCarObjectFv */
-    return movement.get()->orientation[0];
+    return movement.get()->orientation.m[0];
 }
 
 /* The kart's accessors are members; their symbols keep the C view names
@@ -1324,10 +1311,10 @@ float KartItem_GetMaxSpeedWithBonus(clCarObject *self) { /* 0x8004F040 size:0xB8
 float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 GetSpeedRatio__11clCarObjectFv */
     KartMovement *mv = movement.get();
     float ratio;
-    if (mv->progress <= 0.0f) {
+    if (mv->speedCurve.progress <= 0.0f) {
         return 0.0f;
     }
-    ratio = mv->progress / mv->speedTable[mv->speedClass].maxProgress;
+    ratio = mv->speedCurve.progress / mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
     if (ratio > 1.0f) {
         ratio = 1.0f;
     }
@@ -1369,8 +1356,8 @@ void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size
         ShadowBillboard_SetTargetSaturation(bb, Saturate_Double(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
         ShadowBillboard_Tick(this->camera.get(), lineCam, worldObj);
         g_raceCamera->SetViewport(
-            this->movement->orientation[3][0], this->movement->orientation[3][1], this->movement->orientation[3][2],
-            this->movement->orientation[2][0], this->movement->orientation[2][1], this->movement->orientation[2][2]);
+            this->movement->orientation.m[3][0], this->movement->orientation.m[3][1], this->movement->orientation.m[3][2],
+            this->movement->orientation.m[2][0], this->movement->orientation.m[2][1], this->movement->orientation.m[2][2]);
     }
 }
 clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18, int a1c, unsigned char player, int pathId, unsigned char camArg, unsigned char flag)
@@ -1379,7 +1366,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
       audio(new ("car.cpp", 0x180) KartAudioChannel(character, player, player,
             ((int (*)(int))GetKartStartSlot)(kartSlot), worldMatrix)),
       movement(new ("car.cpp", 0x181) KartMovement(kartSlot,
-            ((void *(*)(int, int, int, int))GetKartParamBlock)(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
+            GetKartParamBlock(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
       driver(new ("car.cpp", 0x182) KartDriver(kartSlot, character, worldMatrix,
             ((int (*)(int))GetKartStartSlot)(kartSlot), 0, a1c)),
       input(new ("car.cpp", 0x183) InputCmd(0x3c)),
@@ -1480,11 +1467,11 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
             this->startFrames++;
         }
         if (this->startFrames % 15 == 0) {
-            this->progressSnap = this->movement->progress;
+            this->progressSnap = this->movement->speedCurve.progress;
             this->rocketStart = 0;
         }
         if (this->startFrames > 0xf0 && this->startFrames < 0x14a) {
-            if (this->movement->progress - this->progressSnap > 0.0f) {
+            if (this->movement->speedCurve.progress - this->progressSnap > 0.0f) {
                 this->rocketStart = 1;
             }
         }
@@ -1513,11 +1500,11 @@ void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float
             this->startFrames++;
         }
         if (this->startFrames % 15 == 0) {
-            this->progressSnap = this->movement->progress;
+            this->progressSnap = this->movement->speedCurve.progress;
             this->rocketStart = 0;
         }
         if (this->startFrames > 0xf0 && this->startFrames < 0x14a) {
-            if (this->movement->progress - this->progressSnap > 0.0f) {
+            if (this->movement->speedCurve.progress - this->progressSnap > 0.0f) {
                 this->rocketStart = 1;
             }
         }
@@ -1676,8 +1663,8 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
     int zone;
     int dash;
 
-    if (this->autoRun.get()->CheckEntry(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]) == 1) {
-        this->autoRun.get()->OnEnter(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
+    if (this->autoRun.get()->CheckEntry(mv->orientation.m[3][0], mv->orientation.m[3][1], mv->orientation.m[3][2]) == 1) {
+        this->autoRun.get()->OnEnter(mv->orientation.m[3][0], mv->orientation.m[3][1], mv->orientation.m[3][2],
                             this->movement->yaw, this->movement->velocity.x, this->movement->velocity.y,
                             this->movement->velocity.z);
         if (this->isPlayer == 1) {
@@ -1693,7 +1680,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
     } else {
         this->inWarpZone = 0;
     }
-    dash = this->autoRun.get()->ProcessAutoRun(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
+    dash = this->autoRun.get()->ProcessAutoRun(mv->orientation.m[3][0], mv->orientation.m[3][1], mv->orientation.m[3][2],
                                    this->movement->yaw);
     if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
@@ -1719,13 +1706,13 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
         KartBody_SetWarpTransitFlag(this->tornado.get(), 0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);
-    zone = WarpZone_FindContaining(mgr, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]);
+    zone = WarpZone_FindContaining(mgr, mv->orientation.m[3][0], mv->orientation.m[3][1], mv->orientation.m[3][2]);
     if (zone != -1) {
         Vec3c pos;
         float yaw;
-        WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]);
+        WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation.m[3][0], mv->orientation.m[3][1], mv->orientation.m[3][2]);
         this->movement.get()->SetPosition((Vec3 *)&pos, 1);
-        KartMovement_RotateByYaw(this->movement.get(), yaw);
+        this->movement->RotateByYaw(yaw);
         this->camera->RotateByYaw(yaw);
         RenderObj_ToggleLapSegment(this->driver.get(), -1);
     }
@@ -1823,15 +1810,15 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         float *mp = mtxPrev;
         int ci;
         for (ci = 0; ci < 16; ci++) {
-            mp[ci] = mv->orientation[0][ci];
+            mp[ci] = mv->orientation.m[0][ci];
         }
         if (mode == 1) {
-            KartMovement_PhysicsStep(mv, this->steerInput, this->accelInput, this->brakeInput, this->raceStarted);
+            mv->PhysicsStep(this->steerInput, this->accelInput, this->brakeInput, this->raceStarted);
         } else {
             mv->SyncPrevMatrices();
         }
     }
-    fwdSpeed = mtxPrev[4] * this->movement.p->orientation[1][0] + mtxPrev[5] * this->movement.p->orientation[1][1] + mtxPrev[6] * this->movement.p->orientation[1][2];
+    fwdSpeed = mtxPrev[4] * this->movement.p->orientation.m[1][0] + mtxPrev[5] * this->movement.p->orientation.m[1][1] + mtxPrev[6] * this->movement.p->orientation.m[1][2];
     if (this->rumbleCooldown > 0) {
         this->rumbleCooldown--;
     }
@@ -1909,7 +1896,7 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
         this->driftTime += 0.016666668f;
         {
             KartMovement *mv2 = this->movement.p;
-            PfsVecSet(&v_vb, mv2->orientation[2][0], mv2->orientation[2][1], mv2->orientation[2][2]);
+            PfsVecSet(&v_vb, mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
             if (mv2->response >= 0.2f) {
                 flag = 1;
             } else {
@@ -1946,15 +1933,15 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
         float px;
         float py;
         float pz;
-        pz = this->movement.p->orientation[3][2];
-        py = this->movement.p->orientation[3][1];
-        px = this->movement.p->orientation[3][0];
+        pz = this->movement.p->orientation.m[3][2];
+        py = this->movement.p->orientation.m[3][1];
+        px = this->movement.p->orientation.m[3][0];
         this->position.x = px;
         this->position.y = py;
         this->position.z = pz;
     }
     TornadoEffect_SetSpinAngle(this->tornado.p, this->movement.p->driveWheelSpin);
-    TornadoEffect_ComposeRenderMatrix(this->tornado.p, this->movement.p->previous[0], mtxC);
+    TornadoEffect_ComposeRenderMatrix(this->tornado.p, this->movement.p->previous.m[0], mtxC);
     Mtx4x4_TransposeTo4x3(mtxC, this->worldMatrix);
     drv = this->driver.p;
     drv->SetWheel0TranslateY(-this->movement.p->GetWheelDrop(0));
@@ -1982,7 +1969,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
     int mode;
     int st;
 
-    mtx = this->movement.p->previous[0];
+    mtx = this->movement.p->previous.m[0];
     if (GetCourseScene3D() != 0 && CObj_GetViewMatrix_Cached(GetCourseScene3D()) != 0) {
         float *vm;
         KartMovement *mv2;
@@ -2228,7 +2215,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
     float r[3];
     float w[3];
     float len;
-    float *t = this->movement.p->orientation[0];
+    float *t = this->movement.p->orientation.m[0];
     int i;
     for (i = 0; i < 16; i++) mtx[i] = t[i];
     {
@@ -2363,9 +2350,9 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         *oz = k * (0.016666668f * mv->velocity.z);
     } else {
         KartMovement *rest = movement.get();
-        *ox = rest->previous[2][0];
-        *oy = rest->previous[2][1];
-        *oz = rest->previous[2][2];
+        *ox = rest->previous.m[2][0];
+        *oy = rest->previous.m[2][1];
+        *oz = rest->previous.m[2][2];
     }
     if ((stats = g_rankLog) == 0) {
         stats = 0;
@@ -2585,7 +2572,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             float *t;
             int i;
 
-            t = this->movement.p->orientation[0];
+            t = this->movement.p->orientation.m[0];
             for (i = 0; i < 16; i++) {
                 pA[i] = t[i];
             }
@@ -2654,7 +2641,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             float *t2;
             int j;
 
-            t2 = this->movement.p->orientation[0];
+            t2 = this->movement.p->orientation.m[0];
             for (j = 0; j < 16; j++) {
                 pB[j] = t2[j];
             }
@@ -2766,7 +2753,7 @@ void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObj
     this->coinSePending = 0;
 }
 void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
-    KartMovement_SetReverse(this->movement.get(), v);
+    this->movement->SetReverse(v);
 }
 
 /* The wheel shakes when the kart is hit. */

@@ -9,6 +9,7 @@ extern "C" {
 struct ItemSelectChildSprite;
 extern unsigned char g_taFirstFrameDone;
 extern struct ItemSelectChildSprite *g_taSound;
+extern class clCarObject *g_taGhostCar;
 #ifdef __cplusplus
 }
 #endif

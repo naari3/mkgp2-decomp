@@ -1703,17 +1703,20 @@ shaped for the wrong compiler, so they keep their version:
   too: leave padding unnamed. So KartMovement.h can take the constructor's
   real member classes (carobject_init_private.h) once CarTrivial derives
   from Vec3.
-  Tried 12-24 and reverted: it does not work for the whole object. The
-  target `~KartMovement` (KartMovement_Dtor, 0x64) destroys only the CarElem
-  array at 0x258. With MovementVector/MovementState members and out-of-line
-  destructors it grows to 0x130; with inline empty destructors the call to
-  `__dt__10CarTrivialFv` at 0x1AC stays and the weak destructors are emitted
-  twice (main.dol 0x40 larger). So in the original class only the CarElem
-  array has a destructor; pos, heading, movementOffset and the rest were
-  plain Vec3/struct members, and the constructor's MovementVector,
-  MovementState and CarTrivial destructors belong to other objects. Keep
-  KartMovement.h's plain members and the separate MovementInit view in
-  KartMovement.cpp until those owners are found.
+  Solved 12-26: the constructor, the destructor and the copy all come from one
+  class. The vectors are Vec3c members (their empty inline destructor is
+  dropped everywhere but in the constructor's exception table), and the
+  member at 0x1AC is a class DERIVED from Vec3c (MovementOffset: Vec3c plus
+  scale and decay) with NO destructor written. The one the compiler makes
+  lands in the section of Vec3c.h's functions, where the target has it. A
+  destructor written by hand gets a section of its own at the end of the
+  object, and a separate wrapper struct (the old MovementState) makes
+  ~KartMovement call it.
+  Lesson: a 0x3C destructor next to Vec3c's inline functions that belongs to
+  no known class is probably the implicit destructor of a class derived from
+  Vec3c. With -sym on, the inline functions of each HEADER go to a .text
+  section of their own in order of first use; the ones written in the .cpp
+  stay behind their first user in the main section.
 - PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
 The large diffs in the others are whole dtors/templates moving (inline and
 emission order), not tried further.

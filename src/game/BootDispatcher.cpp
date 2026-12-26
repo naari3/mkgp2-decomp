@@ -43,7 +43,6 @@ void HSD_InitComponent(void *); /* sysdolphin/baselib/initialize.h with the defi
 void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GXTexObj */
 #include "game/Backup.h"
 #include "game/PlayStats.h"
-void RaceContext_EnsureSingleton(void);
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 #include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
@@ -85,7 +84,7 @@ void BootPCBCheck_Display(void);
 unsigned char BootPCBCheck_Poll(void);
 #include "game/PCBCheck.h"
 #include "game/DisplayContext.h"
-extern void (*g_dvdLoadCallback)();
+extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
 
 
 /* The file's zero data, in address order (.bss 0x804FE060, .sbss 0x806D0F88). */
@@ -215,6 +214,7 @@ static const char *g_bootNoticeLines[10] = {
  * points at them); they keep address names because nothing tells what they
  * were. 802E908C looks like 18 speed curves of seven (distance, speed) points. */
 static const float lbl_802E905C[4][3] = {{0.0f,0.0f,-300.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f},{1.0f,0.7f,0.9f}};
+/* unread (see above): keeps its address name */
 static const float lbl_802E908C[18][7][2] = {
     {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
     {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
@@ -245,6 +245,7 @@ static const char lbl_802E94C8[0xC] = "DONKEY KONG";
 static const char lbl_802E94D4[0xB] = "Ms.PAC-MAN";
 static const char lbl_802E94E0[0xE] = "Take Standard";
 static const char lbl_802E94F0[0x9] = "Take All";
+/* unread (see above): keeps its address name */
 static const unsigned char lbl_802E94FC[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1,1};
 /* The two messages of Frame_PostDraw_BackupBuffer keep their names: as
  * literals they come out behind the "BD ID" strings of the overlay, whose

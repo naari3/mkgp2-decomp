@@ -4546,7 +4546,6 @@ void ProcessSystemTick(const char *msg) {
 
 
 #include "game/ItemSelectAllowedPrivate.h"
-extern unsigned char clGame_bss_806D12AE;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_courseRanksInitialized;
