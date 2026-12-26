@@ -1062,13 +1062,21 @@ static inline void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *o
 static inline void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
     for (i=0;i<2;++i) { DrawFaceQuad(draw,tex,offset,0xffffffff); tex+=8; draw+=4; }
 }
+/* A matrix by its rows. The class is assumed: built by value from the local
+ * `source`, it keeps that a variable of its own, the one neighbour more that
+ * colours DrawPoly's `kind` ahead of `this`. */
+struct FaceMtxRef {
+    float (*rows)[4];
+    FaceMtxRef(float (*matrix)[4]) : rows(matrix) {}
+};
 static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase, FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
     int j;
     int i;
     FaceDrawVec *dstRow=vertexBase;
     int matrixOffset;
     for (i=0, matrixOffset=0;i<2;++i) {
-        PSMTXCopy(((clEFacePolyEffect *)((char *)self->effect+matrixOffset))->mtx[0],copy);
+        float (*source)[4]=((clEFacePolyEffect *)((char *)self->effect+matrixOffset))->mtx[0];
+        PSMTXCopy(FaceMtxRef(source).rows,copy);
         Vec3c localOffset(self->effect->riseOffset);
         copy[0][3]+=localOffset.x; copy[1][3]+=localOffset.y; copy[2][3]+=localOffset.z;
         PSMTXConcat(scale,copy,temporary);
@@ -1089,14 +1097,12 @@ void clEFacePoly::Draw() {
 
 /* The quad writers are loops over the four vertices, unrolled by the compiler,
  * with one float for every value written.
- * fakematch (pragma): opt_lifetimes off only around this function. Without it
- * the code is the same except which saved registers are used (423 diff lines):
- * `kind` and the two loop counters are split per use, and only an unsplit
- * `kind` has enough neighbours to be coloured ahead of `this`. The whole file
- * also matches with it. Tried 12-25: `kind` by reference, in two variables,
- * declared at the top, assigned in the condition; the counters local. */
-#pragma push
-#pragma opt_lifetimes off
+ * fakematch (register allocation): `kind` is set to 0 and the mode is added
+ * to it. No instruction comes of it, but the value then sits in a register
+ * numbered after the other locals and gets r27; natural:
+ * `kind=this->effect->mode;` (r18, 13 lines). An index of 0 into a local
+ * array does the same. Until 12-26 the function was built with opt_lifetimes
+ * off, which kept `kind` one variable for both uses (423 lines without). */
 void clEFacePoly::DrawPoly() {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
@@ -1143,22 +1149,22 @@ void clEFacePoly::DrawPoly() {
     }
     if (this->left>0) {
         FaceDrawVec *draw=vertices;
-        int i, j;
+        int i, j, quad;
         TransformQuads(draw,sQuadNormal,world,i,j);
         if (!Resource_LoadTexUV(this->left,rect,0)) {
             DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d",0x5e2);
             HSD_StateInvalidate(0x7e); return;
         }
         FillFaceUV(uv,rect);
-        DrawPlainQuads(draw,uv,&offset,i);
+        DrawPlainQuads(draw,uv,&offset,quad);
     }
     if (this->right>0) {
         FaceDrawVec *draw=vertices;
-        int i, j;
+        int i, j, quad;
         TransformQuads(draw,sQuadRight,world,i,j);
         Resource_LoadTexUV(this->right,rect,0);
         FillFaceUV(uv,rect);
-        DrawQuads(draw,uv,&offset,i);
+        DrawQuads(draw,uv,&offset,quad);
     }
     FaceDrawVec *vertexBase=vertices;
     float *uvBase;
@@ -1192,7 +1198,8 @@ void clEFacePoly::DrawPoly() {
         DrawCachedQuads(vertexBase,uvBase,&offset,color);
     }
     HSD_StateInvalidate(0x7e); GXSetCullMode(2);
-    kind=this->effect->mode;
+    kind=0;
+    kind+=this->effect->mode;
     if (kind!=-1) {
         float frame=++this->timer;
         if (kind==0) frame+=360.0f;
@@ -1211,7 +1218,6 @@ void clEFacePoly::DrawPoly() {
         Object_RenderJObjTree(this->models[kind],7);
     }
 }
-#pragma pop
 
 /*
  * Never called, so the linker strips the code, but its format string

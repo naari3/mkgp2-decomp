@@ -7373,6 +7373,22 @@ say so in its comment. Tried without effect: WarpDashMgr's constructor,
 TaPassword, NamCamFlow, KartMovement's CollisionUpdate, clDNStartDino,
 clRecDisp.
 
+## What opt_lifetimes off does, and doing without it (EnmyFaceEffect, 12-26)
+
+IRO_SplitLifetimes (build/mweppc, IROUseDef.c) gives each separate live range
+of a local its own variable. It leaves a local alone only if its address is
+taken, a store writes less than the whole variable, or a definition of the
+first range can still reach a use of the second. Turning it off keeps one
+variable with the sum of the neighbours, and that sum decides who is coloured
+early: a web with 29 or more neighbours is held back and coloured before the
+rest (`nb=` in tools/mwtrace.py, merged copies count too). So look for
+
+- the neighbour that is missing: `kind` had 28. One pointer local handed by
+  value to a small class inside the live range made it 29;
+- a second counter: two loops that share `int &i` want a variable each;
+- a second range that must be numbered late: `x = 0; x += p->mode;` leaves a
+  backend temporary (seen as `LWZ r195` where the plain form has `r53`).
+
 ## An inline's parameter that is written gets a copy only if it is set before use
 
 A by-value parameter that the helper changes later (a running minimum) is the
