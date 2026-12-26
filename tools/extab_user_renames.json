@@ -6114,12 +6114,12 @@
     "TireSprite_Queue__FP10TireSprite": "TireSprite_Queue",
     "TireSprite_Release__Fv": "TireSprite_Release",
     "TireSprite_Load__Fv": "TireSprite_Load",
-    "@201": "@etb_8001BE6C",
-    "@202": "@eti_8002A830",
-    "@214": "@etb_8001BE74",
-    "@215": "@eti_8002A83C",
-    "@239": "@etb_8001BE7C",
-    "@240": "@eti_8002A848"
+    "@190": "@etb_8001BE6C",
+    "@191": "@eti_8002A830",
+    "@203": "@etb_8001BE74",
+    "@204": "@eti_8002A83C",
+    "@228": "@etb_8001BE7C",
+    "@229": "@eti_8002A848"
   },
   "src/game/clEnemyFace.cpp": {
     "GetEntry__11PathManagerFi": "PathManager_GetEntrySubStruct",
