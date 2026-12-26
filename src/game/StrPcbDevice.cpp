@@ -26,6 +26,9 @@ static inline void StrPcb_SetCommError(StrPcb *pcb)
     pcb->stickyError = 1;
     pcb->linkState = 4;
 }
+/* Same body as StrPcb_SetVibrationLevel, which OutputTick cannot call: it
+ * is defined further down and the unit is not deferred (-inline deferred
+ * changes three functions, docs/thread_tips.md). */
 static inline void StrPcb_SetVibrationLevelInline(StrPcb *pcb, u8 value)
 {
     pcb->dirty = 1;
@@ -95,11 +98,6 @@ int g_strPcbRespLen;
 Stopwatch g_strPcbLastOutputTick;
 Stopwatch g_strPcbLastResponseTick;
 StrPcb *g_strPcbInstance;
-}
-static inline void StrPcb_SetPositionTargetInline(StrPcb *pcb, int target)
-{
-    pcb->dirty = 1;
-    pcb->positionTarget = target & 0x3FF;
 }
 inline StrPcb::~StrPcb()
 {
@@ -737,7 +735,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     g_strPcbOutputPacket[5] = 0;
     g_strPcbOutputPacket[7] = 0;
     g_strPcbOutputPacket[9] = 0;
-    StrPcb_SetPositionTargetInline(this, positionTarget);
+    StrPcb_SetPositionTarget(this, positionTarget);
     dirty = 1;
     forceLevel = 0;
     dirty = 1;
