@@ -35,6 +35,9 @@ struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28
 #include "game/types/KartTireFX.h"
 #include "game/types/ItemUseStats.h"
 #include "game/types/KartHelper.h"
+extern "C" {
+#include "game/clGame.h"
+}
 #include "game/types/KartAnimId.h"
 #include "game/types/KartDriver.h"
 extern "C" {
@@ -338,9 +341,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 #include "game/types/KartHelper.h"
 
 
-/* game/clGame.h declares this the same way, but it clashes here with this unit's view of RankSlot_AppendOrUpdate (name as void *; clGame.c reads it through a five-short struct, and a plain pointer there changes clGame.c's code) */
-unsigned char Input_IsItemButtonPressed(int buttons);
-unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
+unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack); /* defined further down in this file */
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
  * with five the state machine no longer auto-inlines this handler. The
@@ -638,8 +639,6 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 
 #include "game/types/KartDriver.h"
 
-/* kept local: with game/clGame.h in place of the local copies this unit does not build */
-extern struct clCarObject *GetPlayerCarObject(void); /* game/clGame.h declares it with other types than this unit uses */
 #include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
@@ -716,16 +715,13 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
 
-int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, void *name,
-                            unsigned char flag18, unsigned char flag19, int icon, unsigned char enabled,
-                            float value20, float value24, int index);
 
 
 int KartItem_GetOrAssignId(KartDriver *kart) {
     if (kart->rankFixed == 1) {
         return kart->rank;
     }
-    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->playerName, 0, 0,
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, (struct RankSlotName *)kart->playerName, 0, 0,
                                              kart->rankIcon, 1, 0.0f, 0.0f, kart->rank);
     kart->rankFixed = 1;
     return kart->rank;
@@ -735,7 +731,7 @@ int KartMovement_CalcFinishPosition(KartDriver *kart, unsigned char finished) {
     if (kart->rankFixed == 1) {
         return kart->rank;
     }
-    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->playerName, 0, 0,
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, (struct RankSlotName *)kart->playerName, 0, 0,
                                              kart->rankIcon, finished, 0.0f, 0.0f, -1);
     kart->rankFixed = 1;
     return kart->rank;
@@ -757,7 +753,6 @@ float KartMovement_GetVelocityMagnitude(KartDriver *km) {
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
 
-extern int g_kartStartSlot;
 
 float *KartMovement_GetVelocityPtr(KartDriver *kart) {
     return kart->velocity;
@@ -1326,8 +1321,6 @@ int KartMovement_GetCurrentItemId(KartDriver *km) {
 }
 
 #include "game/types/CharacterData.h"
-/* kept local: with game/clGame.h in place of the local copies this unit does not build */
-CharacterData *GetCharacterDataEntry(int id); /* game/clGame.h declares it with other types than this unit uses */
 
 void KartMovement_ResetOnTimeout(KartDriver *kart) {
     ClearCurrentItem(kart);
@@ -1836,11 +1829,7 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
-/* kept local: with game/clGame.h in place of the local copies this unit does not build */
-extern struct clCamera *GetCourseScene3D(void); /* game/clGame.h declares it with other types than this unit uses */
 #include "game/Cull_SphereInFrustum.h"
-/* kept local: with game/clGame.h in place of the local copies this unit does not build */
-extern unsigned char IsRaceStarted(void);
 inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
@@ -2337,21 +2326,14 @@ extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int input, floa
 #include "game/types/CharacterData.h"
 #include "game/types/JointMatrix.h"
 extern "C" {
-extern int g_cupId,g_roundIndex; /* game/clGame.h declares them, but this unit does not build with clGame.h (see above) */
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
-/* kept local: with game/clGame.h in place of the local copies this unit does not build */
-KartModelFiles *GetKartModelNameEntry(int,int); /* game/clGame.h declares it with other types than this unit uses */
-struct RaceContextSlot *GetRaceContextPtr(void); /* game/clGame.h declares it with other types than this unit uses */
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h declares it with other types than this unit uses */
-/* kept local: with game/clGame.h in place of the local copies this unit does not build */
-int RaceSlot_SetDriverPtr(int,KartDriver*); /* game/clGame.h declares it with other types than this unit uses */
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int); /* game/KartItem.h declares it with other types than this unit uses */
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
 }
 extern "C"{
-extern int g_kartStartSlot; extern clShadow *g_raceCamera;
 
 }
 extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float (*matrix)[4], int slot, int unused, int mode) {
