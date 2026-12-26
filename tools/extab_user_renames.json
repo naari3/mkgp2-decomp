@@ -13772,8 +13772,8 @@
     "@29": "@eti_800290D8"
   },
   "src/game/ItemAlias.c": {
-    "@129": "@etb_8000B2BC",
-    "@130": "@eti_80023978"
+    "@133": "@etb_8000B2BC",
+    "@134": "@eti_80023978"
   },
   "src/game/CardSavedata_LoadShadow_TriggerUnused.cpp": {
     "@40": "@etb_80009480",

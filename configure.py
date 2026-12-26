@@ -590,7 +590,7 @@ config.libs = [
             Object(Matching, "game/ShadowTree.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred,auto", "-rostr", "-use_lmw_stmw on"]),
             MslObject(Matching, "game/ItemAliasSprite.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCSPartsYNWindow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", *cflags_msl_cpp]),
-            Object(Matching, "game/ItemAlias.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/ItemAlias.c", extra_cflags=["-Cpp_exceptions on", "-inline deferred,auto"]),
             Object(Matching, "game/ISESlot.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline auto", "-use_lmw_stmw on"]),
             Object(Matching, "game/CalcSoundDirection.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/PathManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
