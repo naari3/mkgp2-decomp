@@ -7403,6 +7403,31 @@ When a store to a local waits for a store through a pointer, the local's
 address escapes (optimizer/Alias.c): it is passed to a call, stored, compared
 as a register, or shares an object with something that is.
 
+## When a local is folded into its use, from the compiler's source (12-26)
+
+IRO_ExpressionPropagation (build/mweppc, optimizer/IroPropagate.c) runs twice,
+at the start of each optimizer pass. It moves `x = expr` into the use of x if
+all of these hold at that moment; break one and x keeps its own register:
+
+- the use is the only one in the basic block, and x is not used in another
+  block. A second use counts even if it is dead and removed later;
+- definition and use are in the same basic block. A branch between them counts
+  even if it is removed later;
+- nothing between them writes what expr reads (a call, a store through a
+  pointer);
+- the assignment is not itself part of an expression (`f(x = expr)`);
+- the types are identical, and expr is not volatile.
+
+Copies (`x = y`) are folded across blocks (IRO_CopyAndConstantPropagation), but
+not into a deeper loop, and not when the types differ.
+
+So a branch on a local that is constant (`int off = 0; if (off) {...}`) between
+the two, or an empty test inside a test, keeps x with no code. Both marks of
+NamCamFlow.cpp match exactly that way. They stay marked: nothing in the image
+shows that such a branch existed. It does not help in WarpDashMgr, TaPassword,
+clDNStartDino, RivalRun (4 lines instead of 5) or Terrain. Use the list to
+decide which natural form to look for, not as a new way to force a match.
+
 ## An inline's parameter that is written gets a copy only if it is set before use
 
 A by-value parameter that the helper changes later (a running minimum) is the
