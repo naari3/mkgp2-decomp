@@ -7389,6 +7389,20 @@ rest (`nb=` in tools/mwtrace.py, merged copies count too). So look for
 - a second range that must be numbered late: `x = 0; x += p->mode;` leaves a
   backend temporary (seen as `LWZ r195` where the plain form has `r53`).
 
+## An address that must be computed again in every loop pass (Sci2Card::Tick)
+
+The front end hoists and shares `&object.member` when the member is not at
+offset 0: it is an addition. It leaves alone a bare `&local` and an addition
+to a pointer variable that lives in a register (IRO_IsSubableExpression in
+build/mweppc). So `T *p = &object; f(&p->member);` gives `addi r4,r1,12` in
+the loop and no variable for `p`. It replaced `opt_loop_invariants off` and
+`opt_common_subs off` around Tick on 12-26. A same-type cast or a class
+temporary is not needed.
+
+When a store to a local waits for a store through a pointer, the local's
+address escapes (optimizer/Alias.c): it is passed to a call, stored, compared
+as a register, or shares an object with something that is.
+
 ## An inline's parameter that is written gets a copy only if it is set before use
 
 A by-value parameter that the helper changes later (a running minimum) is the
