@@ -9,8 +9,6 @@ C_REGION_BEGIN
 
 #include "game/types/CoinCounters.h"
 
-
-
 #include "triforce/coin_config.h"
 
 #include "game/types/BackupData.h"
@@ -47,8 +45,6 @@ C_REGION_END
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 
-
-
 static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;
     ResCtrl_Clear(&ctrl);
@@ -57,184 +53,15 @@ static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ctrl.SetColor(color);
     SpriteHandle_DrawOnce(&ctrl, 6);
 }
-
-/* Same body as CreditMgr_GetPlayState below. */
-static int BannerPlayState(int slot) {
-    int state = PLAYSTATE_CAN_START;
-    unsigned int canStart;
-
-    if (AmCoin_GetCreditString(0) != 0) {
-        int game = 0;
-        if (slot == CREDIT_SLOT_NEXT_RACE) {
-            game = 1;
-        }
-        canStart = AmCoin_CanStart(0, game);
-        if (canStart == 0) {
-            state = PLAYSTATE_NO_COIN;
-        }
-        if (canStart == 1) {
-            state = PLAYSTATE_PARTIAL;
-        }
-        if (canStart == 2) {
-            state = PLAYSTATE_CAN_START;
-        }
-    } else {
-        state = PLAYSTATE_FREE_PLAY;
-    }
-    return state;
-}
-
-/* Same body as CreditMgr_GetCoinCount(0) below. */
-static int BannerCoinCount(void) {
-    CoinConfig cfg;
-    CoinSlot st[4];
-    unsigned int ok;
-    int n;
-
-    ok = AmCoin_GetCreditString(0);
-    AmCoin_GetSlots(st);
-    if (ok == 0) {
-        return 99;
-    }
-    AmCoin_GetConfig(&cfg);
-    if (cfg.coinMul[0] > 1) {
-        n = st[0].credit;
-    } else {
-        n = st[0].coin + st[0].credit * st[0].perCredit;
-    }
-    if (n > 99) {
-        n = 99;
-    }
-    return n;
-}
-
-extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int frame) {
-    static unsigned char sLatched = 0;
-    static unsigned char sBlinkOn = 1;
-    unsigned char showIdle = 0;
-    int state;
-
-    state = BannerPlayState(slot);
-    if (state < PLAYSTATE_CAN_START) {
-        if (CreditMgr_GetCreditCount(slot) <= 0) {
-            showIdle = 1;
-        }
-    } else {
-        showIdle = 1;
-    }
-
-    if (frame > 1) {
-        if ((color & 0xFF) < 4) {
-            if (sLatched == 0) {
-                sLatched = 1;
-                sBlinkOn = sBlinkOn != 1;
-            }
-        } else {
-            sLatched = 0;
-        }
-    } else {
-        sBlinkOn = 0;
-        sLatched = 0;
-    }
-
-    if (isJapanese() == 0) {
-        if (showIdle) {
-            if (sBlinkOn) {
-                DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
-                DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
-            } else {
-                DrawBannerSprite(0x1B4E, 320.0f, 345.0f, color);
-            }
-            return;
-        }
-        int credits = CreditMgr_GetCreditCount(slot);
-        int tens = credits / 10 + 0x1B54;
-        int ones = credits % 10 + 0x1B54;
-        if (g_backupData.coin == 0) {
-            if (BannerCoinCount() == 0) {
-                if (sBlinkOn) {
-                    DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
-                    DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
-                } else {
-                    DrawBannerSprite(0x1B4F, 215.0f, 345.0f, color);
-                    if (tens != 0x1B54) {
-                        DrawBannerSprite(tens, 275.0f, 345.0f, color);
-                    }
-                    DrawBannerSprite(ones, 291.0f, 345.0f, color);
-                    DrawBannerSprite(0x1B51, 395.0f, 345.0f, color);
-                }
-            } else {
-                DrawBannerSprite(0x1B4F, 189.0f, 345.0f, color);
-                DrawBannerSprite(0x1B50, 265.0f, 345.0f, color);
-                if (tens != 0x1B54) {
-                    DrawBannerSprite(tens, 301.0f, 345.0f, color);
-                }
-                DrawBannerSprite(ones, 317.0f, 345.0f, color);
-                DrawBannerSprite(0x1B51, 421.0f, 345.0f, color);
-            }
-        } else {
-            if (BannerCoinCount() == 0) {
-                if (sBlinkOn) {
-                    DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
-                    DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
-                } else {
-                    if (tens != 0x1B54) {
-                        DrawBannerSprite(tens, 208.0f, 345.0f, color);
-                    }
-                    DrawBannerSprite(ones, 224.0f, 345.0f, color);
-                    DrawBannerSprite(0x1B52, 347.0f, 345.0f, color);
-                }
-            } else {
-                DrawBannerSprite(0x1B50, 199.0f, 345.0f, color);
-                if (tens != 0x1B54) {
-                    DrawBannerSprite(tens, 235.0f, 345.0f, color);
-                }
-                DrawBannerSprite(ones, 251.0f, 345.0f, color);
-                DrawBannerSprite(0x1B52, 374.0f, 345.0f, color);
-            }
-        }
-    } else {
-        if (showIdle) {
-            if (sBlinkOn) {
-                DrawBannerSprite(frame + 0x3BA, 184.0f, 345.0f, color);
-                DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
-            } else {
-                DrawBannerSprite(0x3B5, 322.0f, 346.0f, color);
-            }
-            return;
-        }
-        int jpCredits = CreditMgr_GetCreditCount(slot);
-        int jpTens = jpCredits / 10 + 0x3BA;
-        int jpOnes = jpCredits % 10 + 0x3BA;
-        if (BannerCoinCount() == 0) {
-            if (sBlinkOn) {
-                DrawBannerSprite(frame + 0x3BA, 184.0f, 345.0f, color);
-                DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
-            } else {
-                DrawBannerSprite(0x3B8, 269.0f, 346.0f, color);
-                if (jpTens != 0x3BA) {
-                    DrawBannerSprite(jpTens, 355.0f, 346.0f, color);
-                }
-                DrawBannerSprite(jpOnes, 371.0f, 346.0f, color);
-                DrawBannerSprite(0x3B6, 421.0f, 346.0f, color);
-            }
-        } else {
-            DrawBannerSprite(0x3B8, 237.0f, 346.0f, color);
-            DrawBannerSprite(0x3B7, 344.0f, 346.0f, color);
-            if (jpTens != 0x3BA) {
-                DrawBannerSprite(jpTens, 388.0f, 346.0f, color);
-            }
-            DrawBannerSprite(jpOnes, 404.0f, 346.0f, color);
-            DrawBannerSprite(0x3B6, 454.0f, 346.0f, color);
-        }
-    }
-}
-
 #pragma cplusplus reset
 C_REGION_BEGIN
 
 /* The rest of the unit is code-generated deferred: CW emits deferred
- * functions back to front, so they are written in reverse address order.
+ * functions back to front, so they are written in reverse address order,
+ * the banner (first in .text) last. Deferred, the banner inlines
+ * CreditMgr_GetPlayState and CreditMgr_GetCoinCount defined above it.
+ * DrawBannerSprite stays in front of the pragma: compiled there, it makes
+ * the pool's first literal (1.0f).
  * ~ResCtrl comes from game/ResCtrlDtor.h: with -sym on it is generated
  * first and placed after the unit's own functions, as in the target. */
 #pragma defer_codegen on
@@ -514,3 +341,128 @@ int CreditMgr_TryConfirmPlay(int slot) {
     return 1;
 }
 C_REGION_END
+#pragma cplusplus on
+
+extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int frame) {
+    static unsigned char sLatched = 0;
+    static unsigned char sBlinkOn = 1;
+    unsigned char showIdle = 0;
+    int state;
+
+    state = CreditMgr_GetPlayState(slot);
+    if (state < PLAYSTATE_CAN_START) {
+        if (CreditMgr_GetCreditCount(slot) <= 0) {
+            showIdle = 1;
+        }
+    } else {
+        showIdle = 1;
+    }
+
+    if (frame > 1) {
+        if ((color & 0xFF) < 4) {
+            if (sLatched == 0) {
+                sLatched = 1;
+                sBlinkOn = sBlinkOn != 1;
+            }
+        } else {
+            sLatched = 0;
+        }
+    } else {
+        sBlinkOn = 0;
+        sLatched = 0;
+    }
+
+    if (isJapanese() == 0) {
+        if (showIdle) {
+            if (sBlinkOn) {
+                DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
+                DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
+            } else {
+                DrawBannerSprite(0x1B4E, 320.0f, 345.0f, color);
+            }
+            return;
+        }
+        int credits = CreditMgr_GetCreditCount(slot);
+        int tens = credits / 10 + 0x1B54;
+        int ones = credits % 10 + 0x1B54;
+        if (g_backupData.coin == 0) {
+            if (CreditMgr_GetCoinCount(0) == 0) {
+                if (sBlinkOn) {
+                    DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
+                    DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
+                } else {
+                    DrawBannerSprite(0x1B4F, 215.0f, 345.0f, color);
+                    if (tens != 0x1B54) {
+                        DrawBannerSprite(tens, 275.0f, 345.0f, color);
+                    }
+                    DrawBannerSprite(ones, 291.0f, 345.0f, color);
+                    DrawBannerSprite(0x1B51, 395.0f, 345.0f, color);
+                }
+            } else {
+                DrawBannerSprite(0x1B4F, 189.0f, 345.0f, color);
+                DrawBannerSprite(0x1B50, 265.0f, 345.0f, color);
+                if (tens != 0x1B54) {
+                    DrawBannerSprite(tens, 301.0f, 345.0f, color);
+                }
+                DrawBannerSprite(ones, 317.0f, 345.0f, color);
+                DrawBannerSprite(0x1B51, 421.0f, 345.0f, color);
+            }
+        } else {
+            if (CreditMgr_GetCoinCount(0) == 0) {
+                if (sBlinkOn) {
+                    DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);
+                    DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
+                } else {
+                    if (tens != 0x1B54) {
+                        DrawBannerSprite(tens, 208.0f, 345.0f, color);
+                    }
+                    DrawBannerSprite(ones, 224.0f, 345.0f, color);
+                    DrawBannerSprite(0x1B52, 347.0f, 345.0f, color);
+                }
+            } else {
+                DrawBannerSprite(0x1B50, 199.0f, 345.0f, color);
+                if (tens != 0x1B54) {
+                    DrawBannerSprite(tens, 235.0f, 345.0f, color);
+                }
+                DrawBannerSprite(ones, 251.0f, 345.0f, color);
+                DrawBannerSprite(0x1B52, 374.0f, 345.0f, color);
+            }
+        }
+    } else {
+        if (showIdle) {
+            if (sBlinkOn) {
+                DrawBannerSprite(frame + 0x3BA, 184.0f, 345.0f, color);
+                DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
+            } else {
+                DrawBannerSprite(0x3B5, 322.0f, 346.0f, color);
+            }
+            return;
+        }
+        int jpCredits = CreditMgr_GetCreditCount(slot);
+        int jpTens = jpCredits / 10 + 0x3BA;
+        int jpOnes = jpCredits % 10 + 0x3BA;
+        if (CreditMgr_GetCoinCount(0) == 0) {
+            if (sBlinkOn) {
+                DrawBannerSprite(frame + 0x3BA, 184.0f, 345.0f, color);
+                DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
+            } else {
+                DrawBannerSprite(0x3B8, 269.0f, 346.0f, color);
+                if (jpTens != 0x3BA) {
+                    DrawBannerSprite(jpTens, 355.0f, 346.0f, color);
+                }
+                DrawBannerSprite(jpOnes, 371.0f, 346.0f, color);
+                DrawBannerSprite(0x3B6, 421.0f, 346.0f, color);
+            }
+        } else {
+            DrawBannerSprite(0x3B8, 237.0f, 346.0f, color);
+            DrawBannerSprite(0x3B7, 344.0f, 346.0f, color);
+            if (jpTens != 0x3BA) {
+                DrawBannerSprite(jpTens, 388.0f, 346.0f, color);
+            }
+            DrawBannerSprite(jpOnes, 404.0f, 346.0f, color);
+            DrawBannerSprite(0x3B6, 454.0f, 346.0f, color);
+        }
+    }
+}
+
+#pragma cplusplus reset
