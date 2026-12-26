@@ -50,6 +50,10 @@ void clItemBoxManager_TeardownAssets(void);
 void clItemBoxManager_LoadAssets(void);
 }
 
+/* Same body as clItemBoxManager_UnbindCurrent. Calling that instead gives
+ * the same code (the unit is deferred), but the compiler numbers its labels
+ * differently and extab_renumber.py then reports two renames that would
+ * land on .sdata2 objects (RISKY, 12-26), so the copy stays for now. */
 static inline void clItemBoxManager_UnbindInline(void)
 {
     switch (g_itemBoxBoundChannel) {
