@@ -74,8 +74,6 @@ extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSScen
 void clCSSceneCourceAdj::Destroy() { delete this; }
 extern "C" {
 
-/* baselib/cobj.h does not declare HSD_CObjSetRoll */
-void HSD_CObjSetRoll(void *, float);
 }
 
 extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
@@ -98,7 +96,7 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
         eye.y = scale;
         eye.z = 0.0f;
         g_adjEyePos = eye;
-        void *camera = g_adjViewerScene->cobj;
+        struct HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) {
             ViewerVec interest;
             interest.x = 0.0f;
@@ -201,7 +199,7 @@ void clCSSceneCourceAdj::Update() {
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;
         float size = 2.0f * entry->iconScale;
         Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, size, size, 0.017453292f * -entry->iconY, 0.4f, entry->icon, 0);
-        void *camera = g_adjViewerScene->cobj;
+        struct HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) HSD_CObjSetEyePosition(camera, &g_adjEyePos);
     }
 }

@@ -31,7 +31,6 @@ extern void HSD_StateSetCullMode(int mode);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void HSD_CObjGetViewingMtx(void *cam, Mtx m);
 extern void PSMTXIdentity(Mtx m);
 extern float Vec3_Dot(const Vec3f *a, const Vec3f *b);
 #include "game/objview/part_render_private.h"

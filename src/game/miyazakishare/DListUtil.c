@@ -588,8 +588,7 @@ extern void GXSetCurrentMtx(int id);
 extern void GXLoadPosMtxImm(float m[3][4], int id);
 extern void GXBegin(int prim, int fmt, int n);
 extern void HSD_StateInvalidate(int mask);
-extern void *HSD_CObjGetCurrent(void);
-extern float (*HSD_CObjGetViewingMtxPtr(void *cobj))[4];
+#include "sysdolphin/baselib/cobj.h"
 static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = x;
     GXFIFO.f32 = y;
@@ -1806,7 +1805,7 @@ void Curve_QuadBezier(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *out, float t) {
 
 void DebugDraw_Point(Vec3f *p0, unsigned char r, unsigned char g, unsigned char b,
                   unsigned char a, unsigned char zalways) {
-    void *cobj;
+    struct HSD_CObj *cobj;
 
     if (p0 == 0) {
         return;
@@ -1843,7 +1842,7 @@ void DebugDraw_Point(Vec3f *p0, unsigned char r, unsigned char g, unsigned char 
 
 void DebugDraw_Line(Vec3f *p0, Vec3f *p1, unsigned char r, unsigned char g, unsigned char b,
                   unsigned char a, unsigned char zalways) {
-    void *cobj;
+    struct HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0) {
         return;
@@ -1881,7 +1880,7 @@ void DebugDraw_Line(Vec3f *p0, Vec3f *p1, unsigned char r, unsigned char g, unsi
 
 void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g,
                  unsigned char b, unsigned char a, unsigned char zalways) {
-    void *cobj;
+    struct HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0 || p2 == 0 || p3 == 0) {
         return;

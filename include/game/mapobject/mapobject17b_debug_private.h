@@ -7,9 +7,10 @@
 /* Virtual input view: axis slots 0x10/0x14 return floats here. */
 #include "game/types/clInputInterface.h"
 
+struct HSD_CObj;
 struct MapDebugCamera : VObject {
     virtual ~MapDebugCamera();
-    void *cobj;
+    struct HSD_CObj *cobj;
     virtual unsigned char Begin();
     virtual void End();
 };

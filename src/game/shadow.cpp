@@ -26,9 +26,7 @@ extern "C" {
 HSD_Shadow *HSD_ShadowAlloc(void); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
 void HSD_ShadowSetSize(HSD_Shadow *shadow, unsigned short w, unsigned short h); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
 void HSD_ShadowSetActive(HSD_Shadow *shadow, int active); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_CObjSetProjectionType(HSD_CObj *cobj, int type); /* sysdolphin/baselib/cobj.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_CObjSetNear(HSD_CObj *cobj, float near); /* sysdolphin/baselib/cobj.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_CObjSetFar(HSD_CObj *cobj, float far); /* sysdolphin/baselib/cobj.h with the definition's declaration did not replace this here (tried 12-25) */
+#include "sysdolphin/baselib/cobj.h"
 }
 
 
@@ -57,8 +55,6 @@ typedef struct SRViewingRect {
     float top, bottom, left, right;
     int bits;
 } SRViewingRect;
-#include "sysdolphin/baselib/cobj.h"
-void HSD_CObjGetUpVector(HSD_CObj *cobj, Vec *out); /* sysdolphin/baselib/cobj.h with the definition's declaration did not replace this here (tried 12-25) */
 #include "sysdolphin/baselib/initialize.h"
 /* kept local: with sysdolphin/baselib/mtx.h in place of the local copies this unit does not build */
 void HSD_MtxGetTranslate(void *mtx, Vec *out);

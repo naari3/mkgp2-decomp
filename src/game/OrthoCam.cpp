@@ -79,7 +79,7 @@ void CamView::SetupLights() {
 }
 
 unsigned char CamView::Begin() {
-    void *cobj = this->cobj;
+    struct HSD_CObj *cobj = this->cobj;
     if (cobj == 0) {
         return 0;
     }
@@ -123,7 +123,7 @@ void OrthoCam_Release(void) {
 
 struct OrthoCamObj {
     unsigned char active;
-    void *cobj;
+    struct HSD_CObj *cobj;
     float left;
     float right;
     float top;
@@ -134,7 +134,7 @@ struct OrthoCamObj {
         float aspect;
         float nearZ;
         active = 0;
-        cobj = HSD_CObjLoadDesc(&g_orthoCamDesc);
+        cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)&g_orthoCamDesc);
         if (cobj) {
             HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
             nearZ = HSD_CObjGetNear(cobj);

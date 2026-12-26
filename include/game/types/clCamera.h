@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLCAMERA_H
 
 struct HSDObj;
+struct HSD_CObj;
 #include "game/types/Scene3DDesc.h"
 
 struct clCamera {
@@ -26,7 +27,7 @@ struct clCamera {
     void UnprojectPoint(float x, float y, float z, float *outX, float *outY, float *outZ);
     void ProjectPoint(float *outX, float *outY, float *outZ, float *outDepth, float x, float y, float z);
     int UpdatePerspParam(float farPlane);
-    HSDObj *cobj; /* 0x04 */
+    struct HSD_CObj *cobj; /* 0x04 */
     unsigned char recording; /* 0x08: CObj_LinePath_Step records the kart's path into points */
     unsigned char flag9; /* 0x09 */
     unsigned char mode; /* 0x0A: 1 = circle the kart (CObj_LinePath_Step) */

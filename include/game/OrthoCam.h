@@ -4,9 +4,10 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+struct HSD_CObj;
 typedef struct CamView {
     unsigned char active;
-    void *cobj;
+    struct HSD_CObj *cobj;
     float left;   /* the frustum handed to HSD_CObjSetFrustum */
     float right;
     float top;
