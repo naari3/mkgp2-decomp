@@ -596,7 +596,7 @@ struct SpeedInitOwner {
 #include "game/InputCmd.h"
 #include "game/KartMovement.h"
 void *operator new(size_t);
-void operator delete(void *) throw();
+void operator delete(void *) throw(); /* the global allocation operators: no game header declares them, and MSL <new> is not on the include path */
 void *operator new(size_t, const char *, int);
 #include "game/AIOwn.h"
 /* The camera argument of the fade ctor is read through a local, which

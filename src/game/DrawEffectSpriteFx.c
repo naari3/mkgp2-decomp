@@ -207,8 +207,7 @@ extern void Mtx44_TransformVec3(Vec3 *, const float *, Vec3 *);
 static inline Vec3 Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(const float *m, Vec3 v) { Vec3 port_ret; Mtx44_TransformVec3(&port_ret, m, &v); return port_ret; }
 #define Mtx44_TransformVec3_ByValue__TwinSpriteOverlay(dst, arg0_, arg1_) ((dst) = Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(arg0_, arg1_))
 #endif
-extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
-                                            float x, float y, float z, float bias);
+#include "game/clDrawManager.h"
 #include "game/DrawEffectPool.h"
 #include "game/singleton/DrawManager.h"
 #include "game/DrawEffectPool.h"
@@ -347,7 +346,7 @@ typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
 typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
 #include "game/ResourceTable_GetFlagsByte.h"
-extern unsigned int __cvt_fp2unsigned(float f);
+extern unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
 static inline void Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&v); }
 /* kept local: with game/MathLib.h in place of the local copies this unit does not build */
 extern float FAbs_FloatAsDouble(float x);
@@ -368,8 +367,6 @@ static inline int Ribbon_GetKind(int id)
     }
 }
 /* ---- KartShellRibbon_DrawCb.c ---- */
-extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
-                                           float x, float y, float z, float depth);
 typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
 /* callees */
 extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);

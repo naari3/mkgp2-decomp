@@ -122,6 +122,7 @@ extern int g_syncCupId;
 /* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
 extern "C++" { class clGame; }
 extern "C" clGame *g_clGameInstance;
+extern "C" clGame *RaceContext_EnsureSingleton(void);
 #endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
@@ -131,6 +132,9 @@ extern "C" {
 #endif
 struct clCamera;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
+extern unsigned char PCBComm_BuildBroadcastSlot_bss_806D12A0;
+extern unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4;
+extern unsigned char clGame_bss_806D12AE;
 extern unsigned char g_attractKind13Seen;
 extern int g_battleLoadDone;
 extern unsigned char g_cardUse;

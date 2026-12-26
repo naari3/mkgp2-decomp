@@ -43,7 +43,6 @@ void HSD_InitComponent(void *); /* sysdolphin/baselib/initialize.h with the defi
 void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GXTexObj */
 #include "game/Backup.h"
 #include "game/PlayStats.h"
-void RaceContext_EnsureSingleton(void);
 #include "game/Sci2Card_BuildRetryReceiptLine.h"
 #include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
@@ -85,7 +84,7 @@ void BootPCBCheck_Display(void);
 unsigned char BootPCBCheck_Poll(void);
 #include "game/PCBCheck.h"
 #include "game/DisplayContext.h"
-extern void (*g_dvdLoadCallback)();
+extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
 
 
 /* The file's zero data, in address order (.bss 0x804FE060, .sbss 0x806D0F88). */

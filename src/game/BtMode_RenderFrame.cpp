@@ -23,7 +23,6 @@ extern "C" {
 
 extern "C" {
 #include "game/TaMode_FrameUpdate.h"
-extern class clCarObject *g_taGhostCar;
 #include "game/singleton/DrawManager.h"
 #include "game/singleton/ScreenEffect.h"
 
