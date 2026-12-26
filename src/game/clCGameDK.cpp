@@ -658,14 +658,14 @@ void clCGameDK::Draw()
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
         input->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }

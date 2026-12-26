@@ -249,7 +249,7 @@ static inline void ApplyFade(ItemSelectState *self, float fade) {
     self->auxBuffer->color = color;
 }
 static inline int characterId() {
- int id=g_characterId; if(id<0) id=0; if(id>=13) id=0; return id;
+ int id=g_characterId; if(id<0) id=0; if(id>=CHARA_COUNT) id=0; return id;
 }
 static inline int portraitIndex() {
  if(g_characterId==CHARA_MARIO)return 0;

@@ -1129,10 +1129,6 @@ unsigned char card_send_read_cmd_init(void) {
 }
 
 /* ==== game/card_read_state_machine.c (0x800976c0) ==== */
-#pragma push
-} /* extern "C" */
-#pragma inline_max_size(10000)
-extern "C" {
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 #include "game/clGame.h"
 static inline void CardSM_Snapshot(void)
@@ -1198,9 +1194,6 @@ unsigned char card_read_state_machine(void)
     }
     return 0;
 }
-}
-#pragma pop
-extern "C" {
 
 /* ==== game/CardReadCommandUnused.c (0x80098320) ==== */
 extern unsigned char Sci2Card_SendCmdOptions(Sci2Card *card, unsigned char read,

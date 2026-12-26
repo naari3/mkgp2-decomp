@@ -136,20 +136,20 @@ static TachGlyphPos s_tachPos[40] = {
     { 26, 621.0f, 383.0f }
 };
 static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
-extern void SpriteHandle_RecomputeCull(int h);
-extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
-extern void SpriteLayer_SetResource(int h, int res);
+extern void SpriteHandle_RecomputeCull(int h); /* game/SpriteHandle.h declares it with other types than this unit uses */
+extern void SpriteHandle_SetActiveFlag(int h, unsigned char on); /* game/SpriteHandle.h declares it with other types than this unit uses */
+extern void SpriteLayer_SetResource(int h, int res); /* game/SpriteHandle.h declares it with other types than this unit uses */
 
-extern void SpriteHandle_SetScale(int h, float sx, float sy);
+extern void SpriteHandle_SetScale(int h, float sx, float sy); /* game/SpriteHandle.h declares it with other types than this unit uses */
 
-extern void SpriteHandle_SetPos(int h, float x, float y);
+extern void SpriteHandle_SetPos(int h, float x, float y); /* game/SpriteHandle.h declares it with other types than this unit uses */
 
 /* --- extern decls: sda21-referenced data --- */
 extern float g_tachometer_maxSpeedRef;
 extern float g_tachometer_offsetX;
 extern float g_tachometer_offsetY;
 extern float g_tachometer_slideX;
-extern int g_gameMode;
+#include "game/clGame.h"
 extern float g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
 extern unsigned char g_tachUnit;

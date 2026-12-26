@@ -735,13 +735,13 @@ void clCGameMR::Draw()
         this->coinBurst->Draw();
         DrawManager_FlushFrame();
         this->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
         this->hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
     this->hud->DrawAll();
-    TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
+    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }

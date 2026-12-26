@@ -1360,19 +1360,19 @@ static inline KartDriver *ItemVoice_Kart(RaceEntry *entry) {
 }
 static inline short ItemVoice_BaseItem(short item) {
     switch (item) {
-    case 0x7B: item = 0x3D; break;
-    case 0x7C: item = 0x32; break;
-    case 0x7D: item = 0x17; break;
-    case 0x7E: item = 0x50; break;
-    case 0x7F: item = 0x39; break;
-    case 0x80: item = 0x40; break;
-    case 0x81: item = 0x2B; break;
-    case 0x82: item = 0x46; break;
-    case 0x83: item = 0x5D; break;
-    case 0x84: item = 0x2D; break;
-    case 0x85: item = 0x55; break;
-    case 0x86: item = 0x4E; break;
-    case 0x87: item = 0x3E; break;
+    case ITEM_TRIPLE_SHELL: item = ITEM_MIDORI_KOURA; break;
+    case ITEM_TRIPLE_BANANA: item = ITEM_BANANA; break;
+    case ITEM_TRIPLE_KINOKO: item = ITEM_DASH_KINOKO; break;
+    case ITEM_TRIPLE_PIE: item = ITEM_PIE; break;
+    case ITEM_TRIPLE_TARAI: item = ITEM_TARAI; break;
+    case ITEM_TRIPLE_ENMAKU: item = ITEM_ENRAKU; break;
+    case ITEM_TRIPLE_TERESA: item = ITEM_TERESA; break;
+    case ITEM_TRIPLE_GABYOU: item = ITEM_GABYOU; break;
+    case ITEM_TRIPLE_KAKUKAKU_TIYA: item = ITEM_KAKUKAKU_TIYA; break;
+    case ITEM_TRIPLE_HARISENBON: item = ITEM_HARISENBON; break;
+    case ITEM_TRIPLE_RAKUGAKI_PEN: item = ITEM_RAKUGAKI_PEN; break;
+    case ITEM_TRIPLE_TATUMAKI: item = ITEM_TATUMAKI; break;
+    case ITEM_TRIPLE_KURO_KOURA: item = ITEM_BLACK_KOURA; break;
     }
     return item;
 }

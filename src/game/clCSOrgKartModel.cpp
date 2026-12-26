@@ -61,7 +61,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     anims[3] = 0;
     pony = 0;
     ponyJoint = 0;
-    if (character < 0 || character >= 13) {
+    if (character < 0 || character >= CHARA_COUNT) {
         return;
     }
     KartModelFiles *ent = GetKartModelNameEntry(character, variant);

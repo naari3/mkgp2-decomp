@@ -198,16 +198,16 @@ void DemoRace::Draw() {
             clItemBoxManager_Draw(ItemBoxManager_Get());
             DrawManager_FlushFrame();
             this->environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 5);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 3);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FLASH);
             if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawUIHelperIfActive();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 2);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 4);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), 6);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_ROULETTE);
             this->scene->Render();
             HSD_LObjDeleteCurrentAll(0);
         }
-        TransitionEffect_RenderPass(ScreenEffect_Get(), 1);
+        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
         if (this->fade > 0.0f) {
             DebugDraw_ScreenFill(this->scene, 0, 0, 0, (int)(255.0f * this->fade), 0, 1.0f);
         }

@@ -638,7 +638,7 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 #include "game/types/KartDriver.h"
 
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
-extern struct clCarObject *GetPlayerCarObject(void);
+extern struct clCarObject *GetPlayerCarObject(void); /* game/clGame.h declares it with other types than this unit uses */
 #include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
@@ -1326,7 +1326,7 @@ int KartMovement_GetCurrentItemId(KartDriver *km) {
 
 #include "game/types/CharacterData.h"
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
-CharacterData *GetCharacterDataEntry(int id);
+CharacterData *GetCharacterDataEntry(int id); /* game/clGame.h declares it with other types than this unit uses */
 
 void KartMovement_ResetOnTimeout(KartDriver *kart) {
     ClearCurrentItem(kart);
@@ -1503,7 +1503,7 @@ void KartDriver_GetJointPosition(KartDriver *self, int idx, float *out) {
 
 extern float (*KartDriver_GetJointByIdx_p7(KartDriver *self, int idx))[4];
 /* dolphin/mtx.h clashes with this unit's own Vec */
-extern void PSMTX44Identity(float m[4][4]);
+extern void PSMTX44Identity(float m[4][4]); /* dolphin/mtx.h clashes with this unit's own Vec */
 void KartDriver_GetJointMatrix4x3(KartDriver *self, int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx_p7(self, idx);
     PSMTX44Identity(out);
@@ -1836,7 +1836,7 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
-extern struct clCamera *GetCourseScene3D(void);
+extern struct clCamera *GetCourseScene3D(void); /* game/clGame.h declares it with other types than this unit uses */
 #include "game/Cull_SphereInFrustum.h"
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
 extern unsigned char IsRaceStarted(void);
@@ -1928,8 +1928,8 @@ extern "C" void KartDriver_RenderTimed(KartDriver *driver, int mode, int context
 #include "game/types/Vec3f.h"
 extern "C"{
 /* dolphin/mtx.h clashes with this unit's own Vec */
-void C_MTXTrans(Mtx, float, float, float);
-void C_MTXConcat(const Mtx, const Mtx, Mtx);
+void C_MTXTrans(Mtx, float, float, float); /* dolphin/mtx.h clashes with this unit's own Vec */
+void C_MTXConcat(const Mtx, const Mtx, Mtx); /* dolphin/mtx.h clashes with this unit's own Vec */
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
@@ -2343,12 +2343,12 @@ extern int g_cupId,g_roundIndex;
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
-KartModelFiles *GetKartModelNameEntry(int,int);
-struct RaceContextSlot *GetRaceContextPtr(void);
-int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
+KartModelFiles *GetKartModelNameEntry(int,int); /* game/clGame.h declares it with other types than this unit uses */
+struct RaceContextSlot *GetRaceContextPtr(void); /* game/clGame.h declares it with other types than this unit uses */
+int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h declares it with other types than this unit uses */
 /* kept local: with game/clGame.h in place of the local copies this unit does not build */
-int RaceSlot_SetDriverPtr(int,KartDriver*);
-JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
+int RaceSlot_SetDriverPtr(int,KartDriver*); /* game/clGame.h declares it with other types than this unit uses */
+JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int); /* game/KartItem.h declares it with other types than this unit uses */
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
 }

@@ -688,15 +688,15 @@ void clCGameRB::Draw() {
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 6);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_IRIS);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_SHAKE);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_FADE);
         HSD_StateInvalidate(0x7F);
     }
 }

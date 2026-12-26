@@ -1,7 +1,3 @@
-/* Unit setting: #pragma opt_propagation off for the whole file. The target matches with it
- * applied to every function here, so it was most likely the original
- * build option for this file rather than a per-function trick. */
-#pragma opt_propagation off
 /* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the frame flag
  * accessors (once VBlank.c: their bytes stand between the boot variables in
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
@@ -14,9 +10,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include <dolphin/gx/GXEnum.h>
-/* Needed: without it the unit's code comes out a different size and every
- * address after it moves (tried 12-25, lane 1). */
-#pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
 #include "game/SpriteHandle.h"
@@ -151,7 +144,7 @@ int ServiceLatch_CheckTriggered(void) {
     return g_serviceValue != 1;
 }
 
-void VBlankValue_Set(unsigned char value) {
+void VBlankValue_Set(int value) {
     if (vblank_flag != 0) {
         g_vblankValue = value;
     }
@@ -176,12 +169,8 @@ unsigned char GetVBlankFlag(void) {
     return vblank_flag;
 }
 
-void ServiceValue_Set(unsigned char value) {
-    unsigned char v = 1;
-    if (g_serviceEnable != 0) {
-        v = value;
-    }
-    g_serviceValue = v;
+void ServiceValue_Set(int value) {
+    g_serviceValue = g_serviceEnable != 0 ? value : 1;
 }
 
 void ServiceLatchAux96_Set(unsigned char value) {
@@ -361,12 +350,6 @@ static inline void Shutdown()
     AmBoot_Reboot(0,tail);
 }
 
-static inline void ServiceFrame() {
-    Timer_Decrement();
-    PCBComm_Process(1,1);
-    PostDrawOverlay();
-    UpdatePerFrameState();
-}
 
 /* The service button: with the test switch held it runs the service menu and
  * reboots; alone it lets six frames pass and reports 1. Defined in front of
@@ -383,7 +366,12 @@ extern "C" unsigned char ServiceButton_Handler() {
             clTestMode *menu=new clTestMode(11);
             SetSyncTarget(SYNC_SERVICE_MENU);
             while (menu->pageId!=0x20) {
-                ServiceFrame(); menu->Update(); menu->Draw();
+                Timer_Decrement();
+                PCBComm_Process(1,1);
+                PostDrawOverlay();
+                UpdatePerFrameState();
+                menu->Update();
+                menu->Draw();
             }
             delete menu;
             Shutdown();
@@ -391,7 +379,12 @@ extern "C" unsigned char ServiceButton_Handler() {
         }
     } else if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
         SetSyncTarget(SYNC_SERVICE_MENU);
-        for (int i=0;i<6;i++) ServiceFrame();
+        for (int i=0;i<6;i++) {
+            Timer_Decrement();
+            PCBComm_Process(1,1);
+            PostDrawOverlay();
+            UpdatePerFrameState();
+        }
         return 1;
     }
     return 0;
@@ -463,16 +456,6 @@ extern "C" void Game_Shutdown(void)
     Shutdown();
 }
 
-#pragma cplusplus off
-#include "game/types/c_region.h"
-#include "game/SpriteHandle.h"
-C_REGION_BEGIN
-static inline int BootOptionDisabled(unsigned char option) {
-    return option == 0;
-}
-C_REGION_END
-#pragma cplusplus reset
-
 extern "C" void BootDispatcher(unsigned char *serviceMode)
 {
     g_dvdLoadCallback=BootStateStruct_RefreshIfDue;
@@ -488,12 +471,13 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (isService==1) { DebugPrintf("wake test mode\n"); service=1; }
     BootError error;
     memset(&error,0,24);
-    int mode = 1;
-    int serviceArg = isService;
+    int mode;
+    int serviceArg = (int)isService; /* the cast keeps this a copy of its own */
+    int enabled = mode = 1;
     error.code[0]=99;
     error.code[1]=99;
-    error.code[2] = mode;
-    error.enabled = mode;
+    error.code[2]=enabled;
+    error.enabled=enabled;
     if (isService) mode=2;
     if (AcLib_Init(serviceArg, mode, &error) == 0) {
         component=AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
@@ -530,16 +514,16 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     RaceContext_EnsureSingleton();
     if (g_backupData.card.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
     BackupData *config=&g_backupData;
-    unsigned char enabled=config->cardRwAvailable;
-    g_serviceEnable=enabled;
-    if (!enabled) g_serviceValue=1;
-    vblank_flag=1;
-    int disabled=BootOptionDisabled(config->cardRw);
-    g_serviceValue=enabled ? disabled : 1;
-    g_vblankValue=BootOptionDisabled(config->camera);
+    ServiceEnable_Set(config->cardRwAvailable);
+    VBlankEnable_Set(1);
+    ServiceValue_Set(config->cardRw ? 0 : 1);
+    if (config->camera) g_vblankValue = 0;
+    else g_vblankValue = 1;
     InputMgr_Init();
     StrPcb_EnsureInstance();
-    BackupData *calibration = &g_backupData;
+    /* The cast keeps the address in a register instead of folding it into
+     * each load. */
+    BackupData *calibration = (BackupData *)&g_backupData;
     clInputJAMMA::SetSteeringCalibration(calibration->steerCalib);
     clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
     clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);

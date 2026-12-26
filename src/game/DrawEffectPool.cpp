@@ -157,7 +157,7 @@ struct MgrVec {
 };
 struct EulerAngles { float x,y,z; };
 extern "C" {
-void Vec3_ToYawPitch(const MgrVec*,float*,float*);
+void Vec3_ToYawPitch(const MgrVec*,float*,float*); /* MathLib.c defines it on a float *; game/MathLib.h does not declare it */
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec*,EulerAngles*);
 static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles angles) { Mtx44_FromEulerXYZTrans(m,&v,&angles); }

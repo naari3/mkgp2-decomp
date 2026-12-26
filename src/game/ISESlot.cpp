@@ -13,8 +13,6 @@
 
 extern "C" {
 #include "game/ItemObjectManager.h"
-int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
-                                        Vec *out, float magnitude);
 #include "game/ShadowBillboard.h"
 }
 

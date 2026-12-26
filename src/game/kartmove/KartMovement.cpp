@@ -880,28 +880,30 @@ static inline double QuatW(const MovementQuat *q) { return q->w; }
 static inline void QSet(MovementQuat *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
 extern "C" void Mtx34_Orthonormalize(float *);
 
-/* The angle test, the quaternion and the matrix build are ONE inline in the
- * original: `angle` and the q products are coloured among the matrix
- * temporaries (regalloc_patterns 88). Inline locals are created in reverse
- * declaration order. */
-/* Turn's size estimate is about 690, above the default limit of 512, so it
- * needs a larger one here (700 is enough, 600 is not). The original shape
- * that stays under the default is not known (docs/thread_tips.md). */
-#pragma push
-#pragma inline_max_size(1000)
-static inline float Sum(const Vec3 &v) { return v.x + v.y + v.z; }
-static inline void Turn(MovementInit *k, Vec3c &target, MovementQuat &q) {
-    float half, scale, sw; float w, z, angle, y, x;
-    float xx, yy, zz, xy, xz, yz, wx, wy, wz;
-    float qz, qy, qx;
+/* The rotation is written out here: as an inline function it is over the
+ * default size limit (inline_max_size 512). `z = qz = ...` keeps the three
+ * products in order z, y, x. */
+extern "C" void KartMovement_ApplyYaw(MovementInit *k) {
+    float dz = k->orientation.m[2][2];
+    float dx = k->orientation.m[2][0];
+    Vec3c direction(dx, 0.0f, dz);
+    Car_Vec3Normalize(&direction);
+    float s = LUT_Sine((float)(0.017453292519943295 * k->yaw));
+    Vec3c target(LUT_Cosine((float)(0.017453292519943295 * k->yaw)), 0.0f, s);
+    MovementQuat q;
+    float qx, qy, qz;
+    float wz, wy, wx, yz, xz, xy, zz, yy, xx;
+    float angle, x, y, z, w;
+    float sw, scale, half;
+    Car_Vec3CrossInPlace(&target, &direction);
     angle = target.x + target.y + target.z;
     if (0.0f != angle) {
         half = 0.5f * angle;
         scale = LUT_Cosine(half) / angle;
         sw = LUT_Sine(half);
-        qz = target.z*scale;
-        qy = target.y*scale;
-        qx = target.x*scale;
+        z = qz = target.z*scale;
+        y = qy = target.y*scale;
+        x = qx = target.x*scale;
         QSet(&q, qx, qy, qz, sw);
         Matrix44 rotation;
         Identity(&rotation);
@@ -931,23 +933,10 @@ static inline void Turn(MovementInit *k, Vec3c &target, MovementQuat &q) {
         for (int i = 12; i > 0; i--) {}
         Mtx34_Orthonormalize(&k->orientation.m[0][0]);
     }
-}
-
-extern "C" void KartMovement_ApplyYaw(MovementInit *k) {
-    float dz = k->orientation.m[2][2];
-    float dx = k->orientation.m[2][0];
-    Vec3c direction(dx, 0.0f, dz);
-    Car_Vec3Normalize(&direction);
-    float s = LUT_Sine((float)(0.017453292519943295 * k->yaw));
-    Vec3c target(LUT_Cosine((float)(0.017453292519943295 * k->yaw)), 0.0f, s);
-    MovementQuat q;
-    Car_Vec3CrossInPlace(&target, &direction);
-    Turn(k, target, q);
     k->orientation.m[3][0] = k->pos.x;
     k->orientation.m[3][1] = k->pos.y;
     k->orientation.m[3][2] = k->pos.z;
 }
-#pragma pop
 
 /* ---- KartMovement_SyncPrevMatrices ---- */
 extern "C" {

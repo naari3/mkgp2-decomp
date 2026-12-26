@@ -209,7 +209,7 @@ static inline void CoinJumpFx_UpdateParticleGrid_ByValue(void *fx, Vec pos, floa
 
 
 
-extern CameraView g_drawEffectCamera;
+extern CameraView g_drawEffectCamera; /* game/DrawEffectPool.h declares it too, but with that header this unit builds a different image */
 
 
 
@@ -233,7 +233,6 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 #include "game/DrawEffectHitFx.h"
 
 
-extern float KartCharacterParam_GetFxSizeFactor(struct KartDriver *driver);
 
 
 
@@ -264,7 +263,7 @@ static inline float sinf(float x)
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
 
-extern struct clScreenEffect *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect; /* game/types/clScreenEffect.h, which declares it, is C++ only */
 
 #include "game/TransitionEffect.h"
 
@@ -323,9 +322,8 @@ static inline void GrowToLimit(float *value, float step, float limit) {
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 
-extern float KartCharacterParam_GetBoostFxSizeFactor(struct KartDriver *driver);
 
-extern void DrawEffect_NoopUpdate(DrawEffect *self);
+extern void DrawEffect_NoopUpdate(DrawEffect *self); /* game/DrawEffectPool.h: see g_drawEffectCamera */
 
 
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
@@ -411,12 +409,11 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
 
 typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } BurnChildCursor;
 
-extern int g_gameMode, g_kartVariant, g_cupId;
 
 
 
 
-extern float Mtx44_GetPitchOfNegX(const void *);
+extern float Mtx44_GetPitchOfNegX(const void *); /* MathLib.c defines it on a float[3][4]; this unit passes other matrix views */
 
 
 
@@ -579,7 +576,7 @@ struct Vec;
 
 
 
-extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst);
+extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst); /* mtx_fns.h takes a float[3][4]; this unit passes other matrix views */
 
 
 void EffectItemChainIndicator_Tick(DrawEffect *self);
@@ -755,8 +752,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
-void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
-                                    float x, float y, float z, float depth);
+#include "game/clDrawManager.h"
 
 static inline void RenderIfUnmasked(VfxSlot *self)
 {

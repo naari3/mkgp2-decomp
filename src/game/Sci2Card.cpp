@@ -163,8 +163,8 @@ extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
 void Sci2Card::Tick()
 {
     unsigned char *data;
-    unsigned char *p;
     int len;
+    unsigned char *p;
     unsigned char c;
     struct {
         int available;
@@ -190,12 +190,7 @@ void Sci2Card::Tick()
             return;
         }
         ClearRx();
-        {
-            unsigned char *p = 0;
-            int size = 0;
-            ResolveTxBuffer(p, size);
-            SendRawRef(size, p);
-        }
+        SendBuffer(0, 0);
         SetState(SCI2CARD_WAIT_ACK);
         break;
     case SCI2CARD_WAIT_ACK:

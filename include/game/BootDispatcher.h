@@ -28,11 +28,10 @@ unsigned char ServiceEnable_Get(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 #endif
 unsigned char ServiceValue_Get(void);
-#ifndef BOOTDISPATCHER_OWNER /* the callers' view; BootDispatcher.cpp defines it differently */
 void ServiceValue_Set(int);
-#endif
 struct clCallback *SetActiveCamera(int idx, struct clCallback *hook);
 unsigned char VBlankValue_Get(void);
+void VBlankValue_Set(int);
 int isJapanese(void);
 
 #ifdef __cplusplus

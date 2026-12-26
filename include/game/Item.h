@@ -85,6 +85,8 @@ void Item_RenderHandheldByCharacter(struct ItemObject *self, Vec offset, Vec rot
 void Item_RenderHandheldByCharacter(struct ItemObject *self, const Vec *offset, const Vec *rotation, int mode, float baseScale);
 #endif
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);
+float KartCharacterParam_GetBoostFxSizeFactor(const struct KartDriver *self);
+float KartCharacterParam_GetFxSizeFactor(const struct KartDriver *self);
 int KartCharacterParam_GetIdentityIndex(const struct KartDriver*self);
 float KartCharacterParam_GetVfxBindHeightOffset(const struct KartDriver*self);
 int KartDriver_CancelItem(struct KartDriver *kart);
