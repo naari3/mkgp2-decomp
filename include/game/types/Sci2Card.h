@@ -273,9 +273,9 @@ typedef struct Sci2Card {
      * locals, which gives the target's register choice in Tick; the natural
      * members above give it everywhere except in case 3 and the receive loop
      * (case 1 calls the natural SendBuffer since 12-25).
-     * What is known (12-25, off-tree, both pragmas around Tick removed):
-     * - this form is then 3 lines off: the address of command.available is
-     *   taken once before the receive loop. A plain int local is not.
+     * What is known (12-25; Tick needs no pragma since 12-26):
+     * - `&command.available` is taken once before the receive loop, a plain
+     *   int local's address or a member through a pointer variable is not.
      * - the target keeps two copies, `p = data` in case 3 and `i` of the
      *   checksum loop. The coalescer keeps a copy only between locals of the
      *   function being compiled, so both were Tick's own variables, not

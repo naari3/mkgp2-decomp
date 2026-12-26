@@ -179,7 +179,7 @@ extern "C" const Vec3 g_suikaBallFenceEdges[4][2] = {
 
 static inline void DrawCardWalls(void)
 {
-    void *cobj;
+    struct HSD_CObj *cobj;
     float top;
     float bottom;
     int i;

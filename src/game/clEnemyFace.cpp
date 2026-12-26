@@ -28,7 +28,7 @@ static inline void FacePosition(clEFacePoly *model, clEFace3D *face) {
 }
 
 static inline void FaceDepthRange(clCamera *scene) {
-    HSDObj *cobj = scene->cobj;
+    struct HSD_CObj *cobj = scene->cobj;
     HSD_CObjGetNear(cobj);
     HSD_CObjGetFar(cobj);
 }

@@ -7358,6 +7358,51 @@ lost their volatile this way (12-25). When a mark says "the volatile read keeps 
 load first" or "gives one more edge", try this before anything else, and look
 for a natural sum or adjustment behind it.
 
+## A class temporary built by value from a local keeps the local
+
+A local that is assigned once is folded into its use, except when the use is
+the by-value argument of a constructor: `Flag(flag)` with
+`struct Flag { u32 v; Flag(u32 a) : v(a) {} operator bool() const {...} };`
+leaves `flag` a variable of its own, numbered with the other locals. No
+instruction is added, only the register order changes. Found 12-26; it
+replaced `opt_propagation off` in CardSaveData_Parser and `x = (T *)x;` in
+clEnemyRunInterface. It needs all of: a named local, a constructor (not a
+`Set()` or a plain struct), and a by-value parameter; `Flag(*p)` and a
+`const u32 &` parameter do not do it. The class is a guess in both files, so
+say so in its comment. Tried without effect: WarpDashMgr's constructor,
+TaPassword, NamCamFlow, KartMovement's CollisionUpdate, clDNStartDino,
+clRecDisp.
+
+## What opt_lifetimes off does, and doing without it (EnmyFaceEffect, 12-26)
+
+IRO_SplitLifetimes (build/mweppc, IROUseDef.c) gives each separate live range
+of a local its own variable. It leaves a local alone only if its address is
+taken, a store writes less than the whole variable, or a definition of the
+first range can still reach a use of the second. Turning it off keeps one
+variable with the sum of the neighbours, and that sum decides who is coloured
+early: a web with 29 or more neighbours is held back and coloured before the
+rest (`nb=` in tools/mwtrace.py, merged copies count too). So look for
+
+- the neighbour that is missing: `kind` had 28. One pointer local handed by
+  value to a small class inside the live range made it 29;
+- a second counter: two loops that share `int &i` want a variable each;
+- a second range that must be numbered late: `x = 0; x += p->mode;` leaves a
+  backend temporary (seen as `LWZ r195` where the plain form has `r53`).
+
+## An address that must be computed again in every loop pass (Sci2Card::Tick)
+
+The front end hoists and shares `&object.member` when the member is not at
+offset 0: it is an addition. It leaves alone a bare `&local` and an addition
+to a pointer variable that lives in a register (IRO_IsSubableExpression in
+build/mweppc). So `T *p = &object; f(&p->member);` gives `addi r4,r1,12` in
+the loop and no variable for `p`. It replaced `opt_loop_invariants off` and
+`opt_common_subs off` around Tick on 12-26. A same-type cast or a class
+temporary is not needed.
+
+When a store to a local waits for a store through a pointer, the local's
+address escapes (optimizer/Alias.c): it is passed to a call, stored, compared
+as a register, or shares an object with something that is.
+
 ## An inline's parameter that is written gets a copy only if it is set before use
 
 A by-value parameter that the helper changes later (a running minimum) is the
@@ -12991,6 +13036,32 @@ same choice in every place, and the constant argument (`variant`) of
 Voice_LookupCharacterLine folds away. Before writing an inline copy of a real
 function "because the target has it expanded here", try the call with automatic
 inlining on.
+
+`tools/inline_copies.py` lists such copies (lane 3, 12-26): every function
+body of src/ and include/ is compared, line by line with names and numbers
+blanked, against the other functions; `--range 80140000-FFFFFFFF` keeps the
+copies in units from that address up. It finds the RaceVoice copies in the
+file as it was before 0b57b94fa. Results of the first pass over
+0x80140000 and up:
+- CoinMilage.cpp: FindMilestone / GetMilestone were CoinMilestone_FindIndex /
+  CoinMilestone_Get; the file in reverse order with `-inline deferred,auto`
+  matches, and CheckCoinMilestones calls the real functions.
+- clMnPopup.cpp: OpenMsgPopup is MsgPopup_Open, expanded in
+  clMnPopupManager_Update; tied to the unit's noauto (MsgPopup_GetText and
+  GetBadge, above).
+- FaceEffect.cpp: NameResOf has FaceEffect_GetNameRes's body, but
+  GetNameRes is the last function by address and the target expands it in
+  GetSlotRes and GetRes. Under `-inline deferred` it is generated last, so
+  it is not a candidate yet; plain `-inline auto` puts the functions in
+  source order (reversed). GetNameRes calling NameResOf differs in the
+  return registers. Left as it is.
+- clCSSceneAccolade.cpp: ObjTrio / ObjPair are TripleHolder / PairHolder
+  built with layer 1 at (114, 358) scale 0.02; the holders' members are
+  defined before the scene in the file, so under `-inline deferred,auto`
+  they are generated after it and stay calls. Not tried further.
+- Look-alikes that are not copies: TextRenderer_Draw's LookupNarrow (another
+  glyph range), sibling functions with the same shape (WeatherSystem's
+  SoundMgr_*, FlowCardCheck's Draw members, clEzMenu's Tick* steps).
 
 An estimate over 512 leaks to the callers even when nothing recurses: a one-line
 `X *X_Create() { return new X; }` stays a call when X's constructor is a

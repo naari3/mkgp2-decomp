@@ -1009,7 +1009,7 @@ static inline void RaceDrawLogo(float alpha) {
 
 struct CourseCamAnim {
     void *vt;
-    void *cobj;
+    struct HSD_CObj *cobj;
     char pad8[0x3084 - 0x8];
     unsigned char reset;
     float speed;

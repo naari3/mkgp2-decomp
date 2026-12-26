@@ -259,7 +259,7 @@ static inline void Mtx44_TransformVec3_ByValue__CarrotItemEffect_Render(Vec *out
  * sent direct. 0 when there is no current camera. */
 static inline unsigned char SpriteFx_SetupGX(void)
 {
-    void *cobj = HSD_CObjGetCurrent();
+    struct HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj == 0) {
         return 0;
     }

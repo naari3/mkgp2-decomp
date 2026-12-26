@@ -21,18 +21,7 @@ typedef float Matrix3x4[3][4];
 
 #include "game/types/HSD_CObj.h"
 
-extern int HSD_CObjGetProjectionType(void *);
-extern float HSD_CObjGetAspect(void *); /* sysdolphin/baselib/cobj.h with the definition's declaration did not replace this here (tried 12-25) */
-/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
-extern float HSD_CObjGetFov(void *);
-extern void HSD_CObjGetPerspective(void *cobj, float *fov, float *aspect);
-extern void HSD_CObjSetPerspective(void *cobj, float fov, float aspect);
-/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
-extern Matrix3x4 *HSD_CObjGetViewingMtxPtr(void *);
-extern void HSD_CObjSetupViewingMtx(void *);
-/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
-extern void HSD_CObjSetInterest(void *, const void *);
-extern void HSD_CObjSetEyePosition(void *, const void *);
+#include "sysdolphin/baselib/cobj.h"
 extern void Frustum_Build(void *, float, float, float, float);
 extern void GXGetProjectionv(float *);
 extern void GXGetViewportv(float *);
@@ -45,7 +34,7 @@ extern void PSMTXCopy(const void *source, void *destination);
 
 static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
 {
-    return !self->archive ? 0 : HSD_CObjGetViewingMtxPtr(self->cobj);
+    return !self->archive ? 0 : (Matrix3x4 *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
 /* ---- clCamera.c ---- */
@@ -61,10 +50,6 @@ extern void C_MTXMultVec(const float *, const LinePoint *, LinePoint *);
 
 
 /* Both status callees copy three words into the second argument. */
-extern void HSD_CObjGetInterest(void *, void *output);
-/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
-extern void HSD_CObjGetEyePosition(void *, void *output);
-extern float (*HSD_CObjGetInvViewingMtxPtr(void *))[4];
 
 /* clCamera: 0x80030A48..0x80030D24.
  * Keep the SDK reference-counting helpers in C mode: their comparison result
@@ -81,10 +66,6 @@ typedef struct HSDObj {
 
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
-/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
-HSDObj *HSD_CObjLoadDesc(void *desc);
-float HSD_CObjGetNear(HSDObj *cobj);
-float HSD_CObjGetFar(HSDObj *cobj);
 void Frustum_Build(void *proj, float fov, float aspect, float near, float far);
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
@@ -125,12 +106,8 @@ C_REGION_END
 #include "game/types/operator_new.h"
 
 extern "C" {
-/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
-void HSD_CObjEndCurrent(void *);
 #include "sysdolphin/baselib/lobj.h"
 #include "game/Cull_SphereInFrustum.h"
-/* kept local: with sysdolphin/baselib/cobj.h in place of the local copies this unit does not build */
-int HSD_CObjSetCurrent(HSDObj *);
 }
 clCamera::clCamera(const char *name) {
 
@@ -147,7 +124,7 @@ clCamera::clCamera(const char *name) {
     if (archive) {
         desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), "scene_data");
         if (desc->camera) {
-            cobj = HSD_CObjLoadDesc(desc->camera->desc);
+            cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);
             farClip = HSD_CObjGetFar(cobj);
             if (HSD_CObjGetProjectionType(cobj) == 1) {
@@ -165,7 +142,7 @@ clCamera::clCamera(const char *name) {
 
 clCamera::~clCamera() {
     if (archive) {
-        HSD_CObjUnref(cobj);
+        HSD_CObjUnref((HSDObj *)cobj);
         clRom_Release(archive);
     }
 }
@@ -179,13 +156,13 @@ unsigned char clCamera::Ready() {
 
 void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
-    Cull_BeginFrame((float (*)[4])HSD_CObjGetViewingMtxPtr(cobj), projection);
+    Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), projection);
 }
 
-void clCamera::Render() { HSD_CObjEndCurrent(this); }
+void clCamera::Render() { HSD_CObjEndCurrent(); }
 float (*clCamera::GetViewMatrix_Cached())[4] {
     if (this->archive == 0) return 0;
-    return *HSD_CObjGetViewingMtxPtr(this->cobj);
+    return HSD_CObjGetViewingMtxPtr(this->cobj);
 }
 
 float (*clCamera::GetProjMatrix_Cached())[4] {
@@ -195,13 +172,13 @@ float (*clCamera::GetProjMatrix_Cached())[4] {
 
 int clCamera::GetEyePosition(void *output) {
     if (this->archive == 0) return 0;
-    HSD_CObjGetEyePosition(this->cobj, output);
+    HSD_CObjGetEyePosition(this->cobj, (struct Vec *)output);
     return 1;
 }
 
 int clCamera::GetInterest(void *output) {
     if (this->archive == 0) return 0;
-    HSD_CObjGetInterest(this->cobj, output);
+    HSD_CObjGetInterest(this->cobj, (struct Vec *)output);
     return 1;
 }
 
@@ -292,13 +269,13 @@ int clCamera::SetWorldMatrix(const void *matrix) {
 
 int clCamera::LoadIntoGX(const void *value) {
     if (this->archive == 0) return 0;
-    HSD_CObjSetEyePosition(this->cobj, value);
+    HSD_CObjSetEyePosition(this->cobj, (struct Vec *)value);
     return 1;
 }
 
 int clCamera::ApplyViewport(const void *value) {
     if (this->archive == 0) return 0;
-    HSD_CObjSetInterest(this->cobj, value);
+    HSD_CObjSetInterest(this->cobj, (struct Vec *)value);
     return 1;
 }
 

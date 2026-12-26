@@ -50,8 +50,7 @@ void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
-HSD_CObj *HSD_CObjGetCurrent(void);
-Mtx *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *cobj);
+#include "sysdolphin/baselib/cobj.h"
 void PSMTXCopy(const Mtx src, Mtx dst);
 #include "game/Cull_SphereInFrustum.h"
 /* as above */
@@ -235,7 +234,7 @@ void clRBBubble::Draw() {
     if (count == 0) return;
     cobj = HSD_CObjGetCurrent();
     if (cobj == 0) return;
-    PSMTXCopy(*HSD_CObjGetInvViewingMtxPtr(cobj), inv);
+    PSMTXCopy(HSD_CObjGetInvViewingMtxPtr(cobj), inv);
     inv[0][3] = 0.0f;
     inv[1][3] = 0.0f;
     inv[2][3] = 0.0f;

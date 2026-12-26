@@ -3,30 +3,28 @@
 
 #include "game/types/clCamera.h"
 
-static inline void *Scene3DCameraAnim_Value(Scene3DCameraAnim *anim) {
+struct HSD_CameraAnim;
+
+static inline struct HSD_CameraAnim *Scene3DCameraAnim_Value(Scene3DCameraAnim *anim) {
     if (anim == 0) {
         return 0;
     }
-    return anim->value;
+    return (struct HSD_CameraAnim *)anim->value;
 }
-static inline void *Scene3DCamera_Anim(Scene3DCamera *camera) {
+static inline struct HSD_CameraAnim *Scene3DCamera_Anim(Scene3DCamera *camera) {
     if (camera == 0) {
         return 0;
     }
     return Scene3DCameraAnim_Value(camera->anim);
 }
-static inline void *Scene3DDesc_CameraAnim(Scene3DDesc *desc) {
+static inline struct HSD_CameraAnim *Scene3DDesc_CameraAnim(Scene3DDesc *desc) {
     if (desc == 0) {
         return 0;
     }
     return Scene3DCamera_Anim(desc->camera);
 }
 
-extern "C" {
-void HSD_CObjAddAnim(void *cobj, void *anim);
-void HSD_CObjReqAnim(void *cobj, float frame);
-void HSD_CObjAnim(void *cobj);
-}
+#include "sysdolphin/baselib/cobj.h"
 
 /* A clCamera that plays the camera animation of its scene (0x3090 bytes,
  * vtable __vt__9clACamera). Everything but the destructor is inline.

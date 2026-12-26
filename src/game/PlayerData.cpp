@@ -400,33 +400,8 @@ static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
 
 #include "game/types/UnlockRemap.h"
 
-static inline int HeldRemap(unsigned char *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && ((PlayerData *)self)->extraFlags[r->flagIdx] == 1) {
-        return r->resultId;
-    }
-    return -1;
-}
-
-static inline int ResolveHeld(unsigned char *self, int idx) {
-    int id;
-    int i;
-    int r;
-    const UnlockRemap *remap;
-
-    if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) {
-        return 0;
-    }
-    id = kItemBaseIdTable[idx];
-    remap = kItemUnlockRemap;
-    for (i = 0; i < 3; i++, remap++) {
-        r = HeldRemap(self, remap, id);
-        if (r >= 0) {
-            id = r;
-            break;
-        }
-    }
-    return id;
-}
+/* defined further down; -inline deferred inlines it into PlayerData_HasItem */
+int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx);
 
 /* ItemAlias.h declares the list as unsigned char *; this unit passes its
    signed item lists, so it keeps the signed view. */
@@ -639,7 +614,7 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
         if (self[i + 0xA8] == 1) { /* unlockFlags[i]; the member form computes the address in another order */
-            int item = ResolveHeld(self, i);
+            int item = PlayerData_ResolveUnlockedIdByIndex(self, i);
             unsigned char found = 0;
             if (aliases == 0) {
                 if (id == item) found = 1;
