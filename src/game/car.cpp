@@ -38,10 +38,6 @@ class clRankLog *g_rankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
 
-/* KartMovement.cpp defines its KartMovement_* functions on its own MovementInit
- * view of the kart movement (PitchUpAndLift takes only that, PhysicsStep a byte
- * flag); kept local in that view of this unit. */
-extern void KartMovement_SetReverse(KartMovement *, int);
 #include "game/KartAudioChannel.h"
 #include "game/WrapInRange.h"
 extern void DebugOverlay_KartPhysics(KartMovement *physics); /* kartmove/DebugOverlay_KartPhysics.cpp has no header */
@@ -127,8 +123,10 @@ struct Matrix44;
 extern int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose); /* CarBodyDamage.cpp defines it with an FxMatrix pose */
 #include "game/KartItemRender.h"
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
-extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active); /* KartMovement.cpp's MovementInit view differs (see KartMovement_SetReverse) */
-extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw); /* KartMovement.cpp's MovementInit view differs (see KartMovement_SetReverse) */
+extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active); /* KartMovement.cpp defines it on its MovementInit view of the kart movement (PhysicsStep with a byte flag); game/KartMovement.h does not declare it */
+extern void KartMovement_SetReverse(KartMovement *, int); /* KartMovement::SetReverse by its link name (the member call does not link) */
+extern void KartMovement_PitchUpAndLift(KartMovement *mv, float, float, float); /* defined taking the movement alone; the caller's three 0.0f arguments are in the target's code */
+extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw); /* KartMovement.cpp defines it on its MovementInit view of the kart movement (PhysicsStep with a byte flag); game/KartMovement.h does not declare it */
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
@@ -154,7 +152,6 @@ extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, float r, float g, f
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
-extern void KartMovement_PitchUpAndLift(KartMovement *mv, float, float, float); /* KartMovement.cpp's MovementInit view differs (see KartMovement_SetReverse) */
 extern void __ct__15CollisionObjectFii(void *, int, int);
 #include "libc/string.h"
 #include "game/types/math_fns.h"
