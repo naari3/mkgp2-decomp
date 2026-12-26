@@ -19,16 +19,13 @@
  * with a spin, bouncing off walls a few times and leaving the flying
  * state on a kart hit, a wall stop, a fall or a timeout. */
 
-#ifdef __MWERKS__
 struct Vec;
 #ifdef __MWERKS__ /* the host calls wrap the pointer form */
 #define ITEM_BEND_BY_VALUE
-#endif
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
 #define ITEM_LOCALY0_BY_VALUE
 #endif
 #include "game/Item.h"
-#else
+#ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
