@@ -1655,8 +1655,6 @@ extern "C"{
 
 #include "game/Backup.h"
 #include "game/PCBCheck.h"
-void VBlankValue_Set(int);
-void ServiceEnable_Set(int);
 }
 static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 {

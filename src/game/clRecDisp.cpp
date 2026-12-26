@@ -1,10 +1,3 @@
-/* `#pragma optimization_level 3` covers every function written in this file,
- * but not the std::list members the compiler generates behind it, which match
- * at level 4. Only the constructor needs it: at level 4 the second panel's x
- * is read behind its y. The same comes at level 4 when the second
- * g_recDigitPanelPositions there goes through any pointer cast (tried 12-25:
- * inline accessors, float and struct tables, other index forms, all 4 lines). */
-#pragma optimization_level 3
 /* clRecDisp: the race HUD's lap-time panel (total time and one line per lap)
  * and its digit panels. One TU from clRecDisp::Start (0x80246460) to
  * the static initializer of the digit tables (0x80248028), with the
@@ -233,7 +226,15 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(STATE_WAIT),mo
     CopyPosition(main.get(), g_recDigitPanelPositions[variant].total);
     main->variant=1;
     others[0].reset(new DigitPanel(layer));
-    CopyPosition(others[0].get(), g_recDigitPanelPositions[variant].laps[0]);
+    /* fakematch (scheduling): the cast changes nothing in the value, but the
+     * second row's address is then formed on its own and its x is read before
+     * its y. natural: `g_recDigitPanelPositions[variant].laps[0]`, one pair of
+     * instructions swapped. Tried 12-26, all with that pair or worse: a loop
+     * over the first lap, a lap index, x/y copied by struct, array, reference
+     * or in either order, the row as a local, five spellings of `variant`.
+     * Until 12-26 the whole file was built with `#pragma optimization_level
+     * 3` for this one pair. */
+    CopyPosition(others[0].get(), ((const RecPanelPositions *)g_recDigitPanelPositions)[variant].laps[0]);
     slide->Set(220.0f,0.0f,7);
 }
 
@@ -351,7 +352,3 @@ void clRecDisp::Update() {
 
 void clRecDisp::Draw() { if (state == STATE_HIDDEN) return; }
 void clRecDisp::Start(int delay) { if (state < STATE_SLIDE_OUT) id = delay + 1; }
-
-/* The unit setting ends here: the std::list<float> members, instantiated at
- * the end of the file, are compiled at the default level (init() shows it). */
-#pragma optimization_level reset

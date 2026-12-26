@@ -674,7 +674,12 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
     DebugPrintf("lv %d id %d msg:%s\n", lv, id, msg);
 }
 
-/* Three strings nothing in the linked program uses. */
-static const char lbl_802E9664[0x18] = "all alloc memory %d[kb]";
-static const char lbl_802E967C[0x18] = "max alloc memory %d[kb]";
-static const char lbl_802E9694[0x14] = "memory block     %d";
+/* ASSUMED: a memory report nothing calls (the linker drops it); only its
+ * three format strings are left in the target, kept by "active:" renames in
+ * tools/extab_user_renames.json. */
+static void DebugLog_MemoryReport(int allKb, int maxKb, int blocks)
+{
+    DebugPrintf("all alloc memory %d[kb]", allKb);
+    DebugPrintf("max alloc memory %d[kb]", maxKb);
+    DebugPrintf("memory block     %d", blocks);
+}

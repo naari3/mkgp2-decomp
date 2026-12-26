@@ -145,54 +145,17 @@ static inline void TirePosition(float x, float y, float z) {
     GXFIFO.f32 = z;
 }
 
-static inline void TireTexCoord(float u, float v) {
-    GXFIFO.f32 = u;
-    GXFIFO.f32 = v;
-}
-
 static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, float v) {
     const float *uv = kEnemyFaceUVs;
-    /* fakematch (permuter): one cursor keeps all three position arrays on
-     * the same base register. Reversing the second V addition gives both
-     * texture stages the same rounded result in f0.
-     * natural: index vx/vy/vz and submit the same two coordinates twice.
-     * Tried 12-24: the indexed loop (`s->vx[i]`, `uv[i][0]` over a
-     * `const float (*)[2]` view of the table) already gives the target's
-     * instructions in the target's order, one cursor per table included;
-     * only float register numbers differ. Closest: `float tv = v +
-     * uv[i][1]; float tu = u + uv[i][0];` after the colour, both passed
-     * twice: 10 lines, the U offset in f0 and the summed V in f3 where the
-     * target has f3 and f0. Named offsets, the operands the other way
-     * round, the sums ahead of the position, a second pair of sums and a
-     * two-step loop over the stages do not move them; the two V sums of
-     * this form with indexing instead of the cursor give 14 lines.
-     * 12-25 (lane 2, after the item/sprite declaration changes): the indexed
-     * loop with tv then tu as locals is 24 lines; tu first 40, operands
-     * swapped 24, both declared first and assigned 28 or 36, a row pointer
-     * 40, the sums written into both calls 54.
-     * 12-25 (fable thread): 2900 more forms (every declaration order of the
-     * two offsets and two sums, compound sums, helpers by value, reference
-     * and pointer, the table as a reference): 24 lines at best, all with
-     * the V sum in f3 and the U offset in f0.
- * 12-25 (lane 3): the dead-instruction probe (`__fabs(0.0f)` or
- * `__cntlzw(0)` before, inside or after the indexed loop, 28 forms) does
- * not react: still 24 lines.
- * 12-25 17:10Z (lane 3): the offsets read through a cursor advanced by
- * hand (`*uv++`, `*off++`) with the indexed positions: 58 lines; `uv += 2`
- * after indexed tv/tu: 52. */
-    const char *vertex = reinterpret_cast<const char *>(s);
     for (int i = 0; i < 4; ++i) {
-        float uOffset = uv[0];
-        TirePosition(*reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vx)),
-                     *reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vy)),
-                     *reinterpret_cast<const float *>(vertex + offsetof(TireSprite, vz)));
+        TirePosition(s->vx[i], s->vy[i], s->vz[i]);
         GXFIFO.u32 = color;
-        float vOffset = uv[1];
-        float texU = u + uOffset;
-        TireTexCoord(texU, v + vOffset);
-        TireTexCoord(texU, vOffset + v);
-        uv += 2;
-        vertex += sizeof(float);
+        /* Both texture stages get the same coordinates. Written straight to
+         * the FIFO: through a helper or a local the sums change registers. */
+        GXFIFO.f32 = u + uv[i * 2];
+        GXFIFO.f32 = v + uv[i * 2 + 1];
+        GXFIFO.f32 = u + uv[i * 2];
+        GXFIFO.f32 = v + uv[i * 2 + 1];
     }
 }
 

@@ -26,11 +26,14 @@ extern "C" { clMnSetting *g_mnSetting; }
  * could as well. */
 /* Fade length of the card menus (clMnCardT01, the two *FadeLength units, CardPrintFlow). */
 extern const int g_mnFadeFrames = 120;
-/* The name camera's timers (NamCamFlow.cpp). */
-extern const int lbl_806DA84C = 600;
-extern const int lbl_806DA850 = 120;
-extern const int lbl_806DA854 = 600;
-extern const int lbl_806DA858 = 120;
+/* The name camera's timers (NamCamFlow.cpp), in frames: the menu's time
+ * (the short one without the vblank flag or with VBlankValue_Get() == 1),
+ * the time from which the button ends the capture and its hint lines show,
+ * and the review time after the flash. */
+extern const int g_namCamMenuTime = 600;
+extern const int g_namCamMenuTimeShort = 120;
+extern const int g_namCamSkipTime = 600;
+extern const int g_namCamReviewTime = 120;
 /* Start of the continue / next race countdowns. */
 extern const int g_countdownFrames = 1200;
 /* Buttons that skip or close the card menu pages (0x2000 and INPUT_ACCEL). */

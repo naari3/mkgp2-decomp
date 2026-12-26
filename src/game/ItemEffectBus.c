@@ -107,7 +107,9 @@ void __ct__9EffectBusFP10KartDriver(ItemEffectBus *bus, void *driver)
  * ItemEffectBus_ApplyItemEventClear, which a visible `const unsigned int`
  * is not (the compiler folds it into `li`), and a constant defined after its
  * use lands in .sdata. A one-member struct gives the load; what the
- * original type was is not known. */
+ * original type was is not known. The 64-bit masks are objects too: as
+ * literals the compiler builds them in registers (tried 12-26, also with
+ * -inline deferred and the file reversed), so they cannot be written inline. */
 typedef struct ItemEventBits { unsigned int bits; } ItemEventBits;
 
 const ItemEffectMask lbl_806D34B8 = 0x6003AULL;

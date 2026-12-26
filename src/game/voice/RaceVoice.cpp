@@ -951,7 +951,6 @@ extern int g_voiceStreamVolume;
 #include "game/ItemAlias.h"
 extern float g_itemCallVoiceLength;
 
-extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
 extern unsigned char g_voiceRaceStartLatched, g_voiceSystemInitDone;
 extern unsigned char g_voiceQueueMuted, g_bgmStateId, g_goalFanfareTriggered, g_goalFanfareSubState;
@@ -1557,13 +1556,13 @@ int VoiceSystem_Init(void) {
     g_voiceTickCounter = (int)now;
     g_voiceSoundOptionLevel = (float)(g_backupData.soundOption * 2);
     g_voiceCupLongRoundTable = 0;
-    if (cup == 2 && g_longRoundFlag == 1)
+    if (cup == CUP_DK && g_longRoundFlag == 1)
         g_voiceCupLongRoundTable = g_voiceLinesCup2Long;
-    if (cup == 4 && g_longRoundFlag == 1)
+    if (cup == CUP_PC && g_longRoundFlag == 1)
         g_voiceCupLongRoundTable = g_voiceLinesCup4Long;
-    if (cup == 5 && g_longRoundFlag == 1)
+    if (cup == CUP_KP && g_longRoundFlag == 1)
         g_voiceCupLongRoundTable = g_voiceLinesCup5Long;
-    if (cup == 6 && g_longRoundFlag == 1)
+    if (cup == CUP_RB && g_longRoundFlag == 1)
         g_voiceCupLongRoundTable = g_voiceLinesCup6Long;
     for (i = 0; i < 8; i++) {
         RaceEntry *entry = g_raceEntryArray + i;
@@ -2801,10 +2800,10 @@ void VoiceIntro_PushForRaceMode(void) {
     int longRound = g_longRoundFlag;
     int variant = g_courseVariantIdx;
     int voice;
-    if (cup == 1) VoiceQueue_Push(0x10 + longRound * 3 + variant, -1, 0, 1);
-    if (cup == 2) VoiceQueue_Push(0x16 + longRound * 3 + variant, -1, 0, 1);
-    if (cup == 3) VoiceQueue_Push(0x1C + longRound * 3 + variant, -1, 0, 1);
-    if (cup == 4) {
+    if (cup == CUP_MR) VoiceQueue_Push(0x10 + longRound * 3 + variant, -1, 0, 1);
+    if (cup == CUP_DK) VoiceQueue_Push(0x16 + longRound * 3 + variant, -1, 0, 1);
+    if (cup == CUP_WC) VoiceQueue_Push(0x1C + longRound * 3 + variant, -1, 0, 1);
+    if (cup == CUP_PC) {
         switch (g_roundIndex) {
         case 0: VoiceQueue_Push(0x22, -1, 0, 1); break;
         case 1: VoiceQueue_Push(0x24, -1, 0, 1); break;
@@ -2816,7 +2815,7 @@ void VoiceIntro_PushForRaceMode(void) {
         case 7: VoiceQueue_Push(0x25, -1, 0, 1); break;
         }
     }
-    if (cup == 5) {
+    if (cup == CUP_KP) {
         switch (g_roundIndex) {
         case 0: VoiceQueue_Push(0x26, -1, 0, 1); break;
         case 1: VoiceQueue_Push(0x28, -1, 0, 1); break;
@@ -2828,7 +2827,7 @@ void VoiceIntro_PushForRaceMode(void) {
         case 7: VoiceQueue_Push(0x29, -1, 0, 1); break;
         }
     }
-    if (cup == 6) {
+    if (cup == CUP_RB) {
         switch (g_roundIndex) {
         case 0: VoiceQueue_Push(0x2A, -1, 0, 1); break;
         case 1: VoiceQueue_Push(0x2C, -1, 0, 1); break;
@@ -2840,7 +2839,7 @@ void VoiceIntro_PushForRaceMode(void) {
         case 7: VoiceQueue_Push(0x2D, -1, 0, 1); break;
         }
     }
-    if (cup == 7) {
+    if (cup == CUP_YI) {
         switch (g_roundIndex) {
         case 0: VoiceQueue_Push(0x2E, -1, 0, 1); break;
         case 1: VoiceQueue_Push(0x2F, -1, 0, 1); break;
@@ -2852,7 +2851,7 @@ void VoiceIntro_PushForRaceMode(void) {
         case 7: VoiceQueue_Push(0x31, -1, 0, 1); break;
         }
     }
-    if (cup == 8) {
+    if (cup == CUP_DN) {
         switch (g_roundIndex) {
         case 0: VoiceQueue_Push(0x32, -1, 0, 1); break;
         case 1: VoiceQueue_Push(0x33, -1, 0, 1); break;
@@ -2904,20 +2903,20 @@ void RaceVoice_PushCourseIntro(void) {
     int variant = g_courseVariantIdx;
     int participants;
     int i;
-    if (cup == 1) VoiceQueue_Push(0x10 + longRound * 3 + variant % 3, -1, 0, 1);
-    if (cup == 2) VoiceQueue_Push(0x16 + longRound * 3 + variant % 3, -1, 0, 1);
-    if (cup == 3) VoiceQueue_Push(0x1C + longRound * 3 + variant % 3, -1, 0, 1);
-    if (cup == 4) VoiceQueue_Push(0x22 + longRound * 2 + variant % 2, -1, 0, 1);
-    if (cup == 5) VoiceQueue_Push(0x26 + longRound * 2 + variant % 2, -1, 0, 1);
-    if (cup == 6) {
+    if (cup == CUP_MR) VoiceQueue_Push(0x10 + longRound * 3 + variant % 3, -1, 0, 1);
+    if (cup == CUP_DK) VoiceQueue_Push(0x16 + longRound * 3 + variant % 3, -1, 0, 1);
+    if (cup == CUP_WC) VoiceQueue_Push(0x1C + longRound * 3 + variant % 3, -1, 0, 1);
+    if (cup == CUP_PC) VoiceQueue_Push(0x22 + longRound * 2 + variant % 2, -1, 0, 1);
+    if (cup == CUP_KP) VoiceQueue_Push(0x26 + longRound * 2 + variant % 2, -1, 0, 1);
+    if (cup == CUP_RB) {
         int voice = CourseVoiceId(0x2B, longRound);
         VoiceQueue_Push(voice, -1, 0, 1);
     }
-    if (cup == 7) {
+    if (cup == CUP_YI) {
         int voice = CourseVoiceId(0x2E, longRound);
         VoiceQueue_Push(voice, -1, 0, 1);
     }
-    if (cup == 8) {
+    if (cup == CUP_DN) {
         int voice = CourseVoiceId(0x32, longRound);
         VoiceQueue_Push(voice, -1, 0, 1);
     }

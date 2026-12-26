@@ -24,6 +24,7 @@ unsigned char GetVBlankFlag(void);
 int HeapStats_DumpForTag(const char *,int);
 #endif
 unsigned char ServiceEnable_Get(void);
+void ServiceEnable_Set(unsigned char enable);
 #ifndef BOOTDISPATCHER_OWNER /* the callers' view; BootDispatcher.cpp defines it differently */
 unsigned char ServiceLatch_CheckTriggered(void);
 #endif

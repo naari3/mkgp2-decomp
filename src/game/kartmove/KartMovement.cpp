@@ -960,11 +960,6 @@ void KartMovement::SyncPrevMatrices() {
 /* ---- KartMovement_PhysicsStep ---- */
 
 extern "C" {
-float Car_Vec3Normalize(Vec3 *);
-float Car_Vec3Length(const Vec3 *);
-float Car_Vec3CrossInPlace(Vec3 *, const Vec3 *);
-void Car_Mtx44PreRotateY(Matrix44 *, float);
-void Car_Mtx44TransformPoint(const Matrix44 *, Vec3 *, const Vec3 *);
 /* SDK and C library prototypes; see the note above */
 double asin(double);
 void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);

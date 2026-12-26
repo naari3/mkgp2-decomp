@@ -87,8 +87,9 @@ static inline bool InRect(float x, float z, const float *r) {
 #include "game/car.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
-/* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names. */
-extern "C" const int lbl_806DB3E8[2] = {55, 10};
+/* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names.
+ * The wind-up frame (by type) at which the breath sound starts at the joint. */
+extern "C" const int g_dnBressWindupSoundFrame[2] = {55, 10};
 
 static const TrackGroup kDinoEMotions[3] = {
     { "DNA_dino_e.dat", kDNA_dino_e_Joints, 0, 0 },
@@ -549,7 +550,7 @@ void clDNBress::Update() {
             phase = 0;
             clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
             anim->SeekMapAnims(0, 0);
-        } else if (timer == lbl_806DB3E8[type]) {
+        } else if (timer == g_dnBressWindupSoundFrame[type]) {
             HSD_JObj *jobj = joint;
             HSD_JObjSetupMatrix(jobj);
             pos.x = jobj->mtx[0][3];

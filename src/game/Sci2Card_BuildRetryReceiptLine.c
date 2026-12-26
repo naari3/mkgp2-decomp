@@ -82,7 +82,7 @@ static const char sReceiptTestPrint[12] = "TEST PRINT";
 static const char sReceiptTestPrintJa[24] = "ＴＥＳＴ　ＰＲＩＮＴ";
 
 /* ItemGet receipt tables (.data 0x803FFDF0): defined before the first function so they precede the switch tables. */
-extern const char *lbl_803FFDF0_p19[10] = {
+extern const char *g_receiptDigitGlyphs[10] = {
 "０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
 };
 static const char *sItemGetLinesJa[8] = {
@@ -245,10 +245,7 @@ extern const char *Sci2Card_GetReceiptStringEntry_p0(int);
 extern void Sci2Card_SendCmdLedSet(Sci2Card *, int, int);
 extern void Sci2Card_SendCmdRegister(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 
-/* g_receiptDigitGlyphs is the table defined above as lbl_803FFDF0_p19
- * (tools/extab_user_renames.json joins the names); the other two are defined
- * further down in this file */
-extern const char *g_receiptDigitGlyphs[];
+/* defined further down in this file */
 extern const char *g_receiptRetryTitle[2];
 extern char g_receiptNumberText[7];
 typedef struct RetryReceiptFormat {
@@ -404,7 +401,6 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
 
 /* ==== game/Sci2Card_BuildScoreReceiptLine.c (0x80095388) ==== */
 
-extern const char *g_receiptDigitGlyphs[26];
 struct clRankLog;
 #include "game/singleton/RankLog.h"
 
@@ -1647,7 +1643,6 @@ void Sci2Card_ResetRetryAndStatus(void) {
 
 
 /* ==== game/Sci2Card_BuildItemGetReceiptLine.c (0x800992c0) ==== */
-extern const char *lbl_803FFDF0_p19[10];
 
 
 /* defined further down in this file, with its other zero data */
@@ -1703,15 +1698,15 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
     if (count / 100 == 0)
         hundreds = "";
     else
-        hundreds = lbl_803FFDF0_p19[count / 100];
+        hundreds = g_receiptDigitGlyphs[count / 100];
     if (count < 10)
         tens = "  ";
     else
-        tens = lbl_803FFDF0_p19[(count / 10) % 10];
+        tens = g_receiptDigitGlyphs[(count / 10) % 10];
     if (count <= 0)
         ones = "  ";
     else
-        ones = lbl_803FFDF0_p19[count % 10];
+        ones = g_receiptDigitGlyphs[count % 10];
     if (g_playerData.playsLeft >= 49 && extra == 1) {
         if (isJapanese() == 0) {
             sprintf(g_itemGetReceiptText, sItemGetLinesJa[2], hundreds, tens, ones);
@@ -1738,9 +1733,9 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
         }
     } else if (remaining <= 5) {
         if (isJapanese() == 0) {
-            sprintf(g_itemGetReceiptText, sItemGetLinesJa[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
+            sprintf(g_itemGetReceiptText, sItemGetLinesJa[5], hundreds, tens, ones, g_receiptDigitGlyphs[remaining]);
         } else {
-            sprintf(g_itemGetReceiptText, sItemGetLinesEn[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
+            sprintf(g_itemGetReceiptText, sItemGetLinesEn[5], hundreds, tens, ones, g_receiptDigitGlyphs[remaining]);
         }
     } else {
         if (isJapanese() == 0) {
