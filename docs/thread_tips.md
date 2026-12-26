@@ -12992,6 +12992,32 @@ Voice_LookupCharacterLine folds away. Before writing an inline copy of a real
 function "because the target has it expanded here", try the call with automatic
 inlining on.
 
+`tools/inline_copies.py` lists such copies (lane 3, 12-26): every function
+body of src/ and include/ is compared, line by line with names and numbers
+blanked, against the other functions; `--range 80140000-FFFFFFFF` keeps the
+copies in units from that address up. It finds the RaceVoice copies in the
+file as it was before 0b57b94fa. Results of the first pass over
+0x80140000 and up:
+- CoinMilage.cpp: FindMilestone / GetMilestone were CoinMilestone_FindIndex /
+  CoinMilestone_Get; the file in reverse order with `-inline deferred,auto`
+  matches, and CheckCoinMilestones calls the real functions.
+- clMnPopup.cpp: OpenMsgPopup is MsgPopup_Open, expanded in
+  clMnPopupManager_Update; tied to the unit's noauto (MsgPopup_GetText and
+  GetBadge, above).
+- FaceEffect.cpp: NameResOf has FaceEffect_GetNameRes's body, but
+  GetNameRes is the last function by address and the target expands it in
+  GetSlotRes and GetRes. Under `-inline deferred` it is generated last, so
+  it is not a candidate yet; plain `-inline auto` puts the functions in
+  source order (reversed). GetNameRes calling NameResOf differs in the
+  return registers. Left as it is.
+- clCSSceneAccolade.cpp: ObjTrio / ObjPair are TripleHolder / PairHolder
+  built with layer 1 at (114, 358) scale 0.02; the holders' members are
+  defined before the scene in the file, so under `-inline deferred,auto`
+  they are generated after it and stay calls. Not tried further.
+- Look-alikes that are not copies: TextRenderer_Draw's LookupNarrow (another
+  glyph range), sibling functions with the same shape (WeatherSystem's
+  SoundMgr_*, FlowCardCheck's Draw members, clEzMenu's Tick* steps).
+
 An estimate over 512 leaks to the callers even when nothing recurses: a one-line
 `X *X_Create() { return new X; }` stays a call when X's constructor is a
 candidate (30 statements or fewer) with an estimate over 512. Then Create's own

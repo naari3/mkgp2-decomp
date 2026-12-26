@@ -125,140 +125,16 @@ extern int g_coinMilestoneRewards[57];
 #include "game/CardReward.h"
 #include "game/Debug.h"
 
-void SetCoinCount(int n) {
-    g_extraCoinsToAdd = n;
-}
-
-int GetCoinMilageBeforeRace(void) {
-    return g_coinMilageBeforeRace;
-}
-
-int GetExtraBattleBonus(void) {
-    return extraBattleBonus;
-}
-
-int GetBattleBonus(void) {
-    return battleBonus;
-}
-
-int GetCoinCount(void) {
-    return g_extraCoinsToAdd;
-}
-
-int GetPositionBonus(void) {
-    return positionBonus;
-}
-
-int GetWinBonus(void) {
-    return winBonus;
-}
-
-int GetBaseCoins(void) {
-    return baseCoins;
-}
-
-int GetEarnedCoins(void) {
-    return g_earnedCoins;
-}
-
-int CoinMilestone_PopUnlocked(void) {
-    if (g_coinMilestoneRewardPos >= 56) {
-        return -1;
-    }
-    return g_coinMilestoneRewards[g_coinMilestoneRewardPos++];
-}
-
-static inline CoinMilestone *GetMilestone(int i) {
-    if (i < 0) {
-        return 0;
-    }
-    if (i >= 93) {
-        return 0;
-    }
-    return &g_coinMilestones[i];
-}
-
-static inline int FindMilestone(int mileage) {
-    int i;
-    for (i = 0; i < 93; i++) {
-        if (mileage < g_coinMilestones[i].threshold) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-void CheckCoinMilestones(PlayerData *playerData, int add) {
-    int i;
-    int count;
-    int end;
-    int index;
-    CoinMilestone *m;
-    int mileage;
-
-    for (i = 0; i < 57; i++) {
-        g_coinMilestoneRewards[i] = -1;
-    }
-    g_coinMilestoneRewardPos = 0;
-    count = 0;
-    end = add + GetCoinMilage(playerData);
-    index = FindMilestone(GetCoinMilage(playerData));
-    m = GetMilestone(index);
-    if (m == 0) {
-        return;
-    }
-    for (mileage = GetCoinMilage(playerData); mileage <= end; mileage++) {
-        if (mileage >= m->threshold) {
-            if (m->type == 1) {
-                int id;
-                CardReward_PickForCategory(g_characterId);
-                id = CardReward_GetPicked();
-                if (id < 0) {
-                    id = 0;
-                    DebugPrintf("Get item error!! Milage coin is %d  - imamura/CoinMilage.cpp , %d\n", mileage, 323);
-                } else {
-                    playerData->GrantItem(id, 1);
-                }
-                g_coinMilestoneRewards[count++] = id;
-            }
-            m = GetMilestone(++index);
-            if (m == 0) {
-                return;
-            }
-        }
-    }
-    g_coinMilestoneRewards[count] = -1;
-}
-
-void CheckEarnedCoinMilestones(PlayerData *playerData) {
-    CheckCoinMilestones(playerData, g_earnedCoins);
-}
-
-void AddCoinsFromExtraStage(void) {
-    int total;
-    if (g_extraCoinsToAdd < 0) {
-        g_extraCoinsToAdd = 0;
-    }
-    total = g_earnedCoins;
-    total += g_extraCoinsToAdd;
-    g_earnedCoins = total;
-}
-
 } /* extern "C" */
 
 #include "game/types/RoundResult.h"
-
 #include "game/types/RankSlot.h"
 
-#include "game/types/PlayerData.h"
-
 extern "C" {
-
 
 /* no unit defines the race timers yet (docs/open_work.md) */
 extern float g_totalRaceTime;
 #include "game/RoundResult.h"
-
 
 static inline int TimeRank(float d) {
     if (d < 0.0f) {
@@ -279,6 +155,57 @@ static inline int CourseClearIndex(int course, int reverse, int isLong) {
 
 static inline unsigned char IsCourseCleared(int index) {
     return (&g_playerData.completed[1][0][0])[index];
+}
+
+} /* extern "C" */
+
+/* The coin ticket and milestone tables and their lookups. */
+/* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
+#include "game/types/CoinTimeTable.h"
+
+extern "C" {
+
+void CheckCoinMilestones(PlayerData *playerData, int add);
+
+/* The functions stand highest address first: the file is built with
+ * -inline deferred,auto, which generates them last definition first, and
+ * CheckCoinMilestones expands CoinMilestone_FindIndex and CoinMilestone_Get
+ * by itself. */
+
+CoinMilestone *CoinMilestone_Get(int i) {
+    if (i < 0) {
+        return 0;
+    }
+    if (i >= 93) {
+        return 0;
+    }
+    return &g_coinMilestones[i];
+}
+
+int CoinMilestone_FindIndex(int mileage) {
+    int i;
+    for (i = 0; i < 93; i++) {
+        if (mileage < g_coinMilestones[i].threshold) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int CoinMilestone_GetTicket(int i) {
+    return g_coinMilestoneTickets[i];
+}
+
+int CoinMilestone_GetChara(int i) {
+    return g_coinMilestoneCharas[i];
+}
+
+const char *CoinTicket_GetText(int i) {
+    return g_coinTicketTexts[i][isJapanese()];
+}
+
+int CoinTicket_GetAnimId(int i) {
+    return g_coinTicketAnimIds[i];
 }
 
 int CalcEarnedCoins(void) {
@@ -360,54 +287,102 @@ int CalcEarnedCoins(void) {
     }
 }
 
-} /* extern "C" */
-
-/* The coin ticket and milestone tables and their lookups. */
-/* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
-#include "game/types/CoinTimeTable.h"
-
-
-#include "game/types/RankSlot.h"
-
-#include "game/types/PlayerData.h"
-
-extern "C" {
-
-
-int CoinTicket_GetAnimId(int i) {
-    return g_coinTicketAnimIds[i];
+void AddCoinsFromExtraStage(void) {
+    int total;
+    if (g_extraCoinsToAdd < 0) {
+        g_extraCoinsToAdd = 0;
+    }
+    total = g_earnedCoins;
+    total += g_extraCoinsToAdd;
+    g_earnedCoins = total;
 }
 
-const char *CoinTicket_GetText(int i) {
-    return g_coinTicketTexts[i][isJapanese()];
+void CheckEarnedCoinMilestones(PlayerData *playerData) {
+    CheckCoinMilestones(playerData, g_earnedCoins);
 }
 
-int CoinMilestone_GetChara(int i) {
-    return g_coinMilestoneCharas[i];
-}
-
-int CoinMilestone_GetTicket(int i) {
-    return g_coinMilestoneTickets[i];
-}
-
-int CoinMilestone_FindIndex(int mileage) {
+void CheckCoinMilestones(PlayerData *playerData, int add) {
     int i;
-    for (i = 0; i < 93; i++) {
-        if (mileage < g_coinMilestones[i].threshold) {
-            return i;
+    int count;
+    int end;
+    int index;
+    CoinMilestone *m;
+    int mileage;
+
+    for (i = 0; i < 57; i++) {
+        g_coinMilestoneRewards[i] = -1;
+    }
+    g_coinMilestoneRewardPos = 0;
+    count = 0;
+    end = add + GetCoinMilage(playerData);
+    index = CoinMilestone_FindIndex(GetCoinMilage(playerData));
+    m = CoinMilestone_Get(index);
+    if (m == 0) {
+        return;
+    }
+    for (mileage = GetCoinMilage(playerData); mileage <= end; mileage++) {
+        if (mileage >= m->threshold) {
+            if (m->type == 1) {
+                int id;
+                CardReward_PickForCategory(g_characterId);
+                id = CardReward_GetPicked();
+                if (id < 0) {
+                    id = 0;
+                    DebugPrintf("Get item error!! Milage coin is %d  - imamura/CoinMilage.cpp , %d\n", mileage, 323);
+                } else {
+                    playerData->GrantItem(id, 1);
+                }
+                g_coinMilestoneRewards[count++] = id;
+            }
+            m = CoinMilestone_Get(++index);
+            if (m == 0) {
+                return;
+            }
         }
     }
-    return -1;
+    g_coinMilestoneRewards[count] = -1;
 }
 
-CoinMilestone *CoinMilestone_Get(int i) {
-    if (i < 0) {
-        return 0;
+int CoinMilestone_PopUnlocked(void) {
+    if (g_coinMilestoneRewardPos >= 56) {
+        return -1;
     }
-    if (i >= 93) {
-        return 0;
-    }
-    return &g_coinMilestones[i];
+    return g_coinMilestoneRewards[g_coinMilestoneRewardPos++];
+}
+
+int GetEarnedCoins(void) {
+    return g_earnedCoins;
+}
+
+int GetBaseCoins(void) {
+    return baseCoins;
+}
+
+int GetWinBonus(void) {
+    return winBonus;
+}
+
+int GetPositionBonus(void) {
+    return positionBonus;
+}
+
+int GetCoinCount(void) {
+    return g_extraCoinsToAdd;
+}
+
+int GetBattleBonus(void) {
+    return battleBonus;
+}
+
+int GetExtraBattleBonus(void) {
+    return extraBattleBonus;
+}
+
+int GetCoinMilageBeforeRace(void) {
+    return g_coinMilageBeforeRace;
+}
+void SetCoinCount(int n) {
+    g_extraCoinsToAdd = n;
 }
 
 /* The milestone table (type 0..4, param = index within the type). Its
