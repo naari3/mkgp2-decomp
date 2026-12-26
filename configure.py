@@ -995,7 +995,7 @@ config.libs = [
             Object(Matching, "game/ModelBank.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/clEnemyItemDegu.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-inline deferred", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/PlayerData_AllCupsCleared3rd.c", mw_version="GC/1.2.5n"),
-            Object(Matching, "game/PlayerDataCard.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/PlayerDataCard.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto"]),
             Object(Matching, "game/GlyphLookup.c"),
             MslObject(Matching, "game/ThinkBoxCreate.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-sym on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", *cflags_msl_cpp]),

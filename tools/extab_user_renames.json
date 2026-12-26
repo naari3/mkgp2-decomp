@@ -7560,14 +7560,14 @@
   "src/game/PlayerDataCard.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@188": "@etb_800152C4",
-    "@189": "@eti_800280A0",
-    "@216": "@etb_800152CC",
-    "@217": "@eti_800280AC",
-    "@256": "@etb_800152D4",
-    "@257": "@eti_800280B8",
-    "@407": "@etb_800152EC",
-    "@408": "@eti_800280C4"
+    "@472": "@etb_800152C4",
+    "@473": "@eti_800280A0",
+    "@497": "@etb_800152CC",
+    "@498": "@eti_800280AC",
+    "@533": "@etb_800152D4",
+    "@534": "@eti_800280B8",
+    "@666": "@etb_800152EC",
+    "@667": "@eti_800280C4"
   },
   "src/game/KartInfoPanel.cpp": {
     "GetLength__6SpriteFv": "SpriteAnim_GetLength",
