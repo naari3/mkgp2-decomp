@@ -3936,7 +3936,23 @@
   },
   "src/game/CSPartsResultRank.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@80": "@etb_8000D92C",
+    "@81": "@eti_8002516C",
+    "@83": "@etb_8000D934",
+    "@84": "@eti_80025178",
+    "@86": "@etb_8000D93C",
+    "@87": "@eti_80025184",
+    "@89": "@etb_8000D944",
+    "@90": "@eti_80025190",
+    "@101": "@etb_8000D94C",
+    "@102": "@eti_80025148",
+    "@199": "@etb_8000D954",
+    "@200": "@eti_80025154",
+    "@207": "@etb_8000DAF0",
+    "@208": "@eti_8002519C",
+    "@222": "@etb_8000DAF8",
+    "@223": "@eti_80025160"
   },
   "src/game/CSPartsResultStage.cpp": {
     "__nw__FUl": "Alloc",
