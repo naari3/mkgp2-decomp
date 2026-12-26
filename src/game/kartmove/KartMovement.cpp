@@ -37,10 +37,7 @@ double sin(double);
  * above it UpdateSuspension does. */
 #pragma ppc_unroll_instructions_limit 80
 
-/* Debug messages for a kart that falls out of the course, and the two
- * suspension parameter sets. */
-extern "C" const char lbl_8037DDC8[] = "fall out 1\n";
-extern "C" const char lbl_8037DDD4[] = "fall out 2\n";
+/* The two suspension parameter sets. */
 SuspParam g_suspParams[2] = {
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } }
@@ -817,7 +814,7 @@ void KartMovement::UpdateGroundContact() {
             }
             this->spdScale = traction;
         }
-    } else DebugPrintf(lbl_8037DDC8);
+    } else DebugPrintf("fall out 1\n");
     for (int i = 0; i < 4; i++) {
         float h, compression;
         Vec3 n;
@@ -854,7 +851,7 @@ void KartMovement::UpdateGroundContact() {
                 } else { this->wheelFlags[i] = 0; h = corner->y; }
             }
         } else {
-            DebugPrintf(lbl_8037DDD4);
+            DebugPrintf("fall out 2\n");
             h = this->elems[i].y;
             compression = this->wheelValues[i];
         }
