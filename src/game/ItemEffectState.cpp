@@ -1,4 +1,5 @@
 #include "game/ItemEffectState.h"
+#include "game/types/ItemClassRow.h"
 #include "game/KartMovement.h"
 #include "game/KartItem.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -149,13 +150,13 @@ extern "C" void ItemEffectState_Init(RearTargetPicker *self, int type)
     self->type = type;
     self->picked = -1;
     switch (self->type) {
-    case 1:
+    case ITEMTARGET_MELEE:
         self->find = PMF_OF(&RearTargetPicker::FindRearTarget_v3);
         break;
-    case 9:
+    case ITEMTARGET_TONGUE:
         self->find = PMF_OF(&RearTargetPicker::FindRearTarget_v2);
         break;
-    case 6:
+    case ITEMTARGET_RANGED:
         self->find = PMF_OF(&RearTargetPicker::FindRearTarget_v1);
         break;
     default:

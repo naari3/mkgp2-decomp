@@ -124,7 +124,7 @@ struct KartDriver {
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
     /* 0x2BC */ float a2BC;  /* set when an item is equipped (KartMovement_EquipItem) */
     /* 0x2C0 */ long currentItemId;
-    /* 0x2C4 */ signed char itemKind;
+    /* 0x2C4 */ signed char itemKind;  /* enum ItemTargetPick of the held item (game/types/ItemClassRow.h) */
     /* 0x2C5 */ unsigned char finished;
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */

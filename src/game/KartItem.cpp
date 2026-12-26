@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
+#include "game/types/ItemClassRow.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
@@ -274,7 +275,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_SetDirection(obj, dir);
             ItemObject_SetOwner(obj, kart->contextSlot, kart);
-            if (kart->itemKind == 6 && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
+            if (kart->itemKind == ITEMTARGET_RANGED && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 ItemObject_SetHomingTarget(obj, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart);
             }
@@ -622,7 +623,7 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
     }
     if (kart->animFrame >= 9.0f) {
         if (kart->iseActive == 1) {
-            if (kart->itemKind == 6 && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
+            if (kart->itemKind == ITEMTARGET_RANGED && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
                 RaceVoice_SetHomingTarget(kart->raceSlot, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart->raceSlot);
@@ -1064,15 +1065,15 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
         throwBack = 0;
     }
     if (throwBack == 1) {
-        kart->itemKind = -1;
+        kart->itemKind = ITEMTARGET_NONE;
     } else if (kart->currentItemId == ITEM_BANANA_HOU_2) {
-        kart->itemKind = 6;
+        kart->itemKind = ITEMTARGET_RANGED;
     } else if (kart->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-        kart->itemKind = 6;
+        kart->itemKind = ITEMTARGET_RANGED;
     } else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
-        kart->itemKind = 6;
+        kart->itemKind = ITEMTARGET_RANGED;
     } else {
-        kart->itemKind = itemClass->equipEffect;
+        kart->itemKind = itemClass->targetPick;
     }
     if (kart->currentItemId == ITEM_BIYOYON_PUNCH) {
         SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
@@ -1229,13 +1230,13 @@ unsigned char KartMovement_EquipItem(KartDriver *kart, int item) {
         kart->hitDir = 0;
         return 0;
     }
-    effect = ItemClass_LookupBounded(item)->equipEffect;
+    effect = ItemClass_LookupBounded(item)->targetPick;
     if (item == ITEM_BANANA_HOU_2) {
-        effect = 6;
+        effect = ITEMTARGET_RANGED;
     } else if (item == ITEM_DOKU_BANANA_HOU_2) {
-        effect = 6;
+        effect = ITEMTARGET_RANGED;
     } else if (item == ITEM_KINOKO_HOU_2) {
-        effect = 6;
+        effect = ITEMTARGET_RANGED;
     }
     kart->starLocked = 1;
     kart->refusesItems = 0;
@@ -2187,15 +2188,15 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
     SetJointY(obj->body, steering);
     if (obj->model && obj->driver && obj->tireFX) obj->tireFX->AddSpinBoth(spin);
     KartDriver_SetEulerY_4Joints_LastMirrored_p27(obj, 0.6f * obj->steering);
-    signed char itemType = ItemClass_LookupBounded(obj->currentItemId)->equipEffect;
+    signed char itemType = ItemClass_LookupBounded(obj->currentItemId)->targetPick;
     if (obj->currentItemId == ITEM_BANANA_HOU_2)
-        itemType = 6;
+        itemType = ITEMTARGET_RANGED;
     else if (obj->currentItemId == ITEM_DOKU_BANANA_HOU_2)
-        itemType = 6;
+        itemType = ITEMTARGET_RANGED;
     else if (obj->currentItemId == ITEM_KINOKO_HOU_2)
-        itemType = 6;
+        itemType = ITEMTARGET_RANGED;
     if (obj->effectState) ItemEffectMgr_TickPickLowestTimer(obj->effectState);
-    if (obj->currentItemId >= 0 && itemType == 6 && obj->effectState) {
+    if (obj->currentItemId >= 0 && itemType == ITEMTARGET_RANGED && obj->effectState) {
         if (!ItemEffectMgr_GetPickedSlot(obj->effectState)) {
             obj->homingMarker->SetTarget(0);
             obj->homingMarker->Start();
@@ -2791,7 +2792,7 @@ void KartDriver::Init()
     currentISESlot = -1;
     currentItemId = -1;
     throwBack = 0;
-    itemKind = -1;
+    itemKind = ITEMTARGET_NONE;
     finished = 0;
     participantIndex = -1;
     lap = 0x3E7;
