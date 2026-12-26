@@ -19,9 +19,7 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/CardPrinterChecker_Draw.h"
 #include "game/MemoryManager_Alloc.h"
-#include "game/Sci2Card_WaitCleaningComplete.h"
 #include "game/Sci2Card.h"
-#include "game/Sci2Card_BeginReset.h"
 #include "game/Backup.h"
 }
 

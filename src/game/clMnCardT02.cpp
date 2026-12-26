@@ -12,12 +12,10 @@ unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
-#include "game/card_save_trigger.h"
-#include "game/CardSave_Tick.h"
 #include "game/Sci2CardRW.h"
+#include "game/CardSave_Tick.h"
 int CardErr_CheckSave(int);
 int CardErr_CheckEject(int);
-#include "game/CardRW_GetSubState.h"
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"

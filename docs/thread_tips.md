@@ -13267,3 +13267,22 @@ opt_propagation off`. What did it:
 - "including it renumbers the unit's @N" is no reason to keep a local copy:
   regenerate the unit's names in `tools/extab_user_renames.json` afterwards
   (docs above), and those of every unit that `data_key_check.py` then lists.
+
+### Copies of real functions mean one file (12-27, fable thread)
+
+- A `static inline` helper whose body is also a real function of a nearby unit
+  (`tools/inline_copies.py` lists them) is not a helper: the caller called the
+  real function and the compiler inlined it. The two were in one file. The
+  card units 0x80091FD4..0x80099958 were split into 21 files with nine such
+  copies; as one file with `-inline deferred,auto`, functions written last
+  address first, plain calls match everywhere, and so do the calls to the
+  methods of `Sci2Card` in place of C names.
+- What had blocked the merge before, and what it was: a swapped r30/r31 was an
+  `int` flag that is `bool` (argument and parameter); a byte widened after a
+  call was a function that returns `int` from an `unsigned char` local.
+- A function that must not be inlined although it is small is over the limit
+  of 30 statements (`tools/inltrace.py`, AUTOINL): there it had eight written
+  assignments instead of a loop, which gives the same code on its own.
+- Quick test before moving anything: concatenate the units off-tree in reverse
+  order, helpers first, and compare the objects function by function. If most
+  match at once, it is one file.

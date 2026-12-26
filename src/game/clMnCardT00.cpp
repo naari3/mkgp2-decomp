@@ -20,7 +20,6 @@ int CardErr_CheckPing();
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
-#include "game/CardRegister_KickoffArm.h"
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
 #include "game/clGame.h"

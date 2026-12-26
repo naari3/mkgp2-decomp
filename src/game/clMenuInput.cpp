@@ -19,7 +19,7 @@ extern "C" {
  * includes both headers. */
 void ServiceButtonExtra_Set(unsigned char value);
 #include "game/clGame.h"
-#include "game/Sci2Card_PrintReceipt.h"
+#include "game/Sci2CardRW.h"
 }
 
 #define CLMENUINPUT_DTOR_DEFINED

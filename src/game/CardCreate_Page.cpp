@@ -18,15 +18,8 @@
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-#include "game/CardSavedata_LoadShadow_TriggerUnused.h"
-#include "game/CardSession_PollFsmStatus.h"
-#include "game/clMenuInput.h"
-#include "game/Sci2Card_BeginCleaning.h"
-#include "game/Sci2Card_BeginReset.h"
-#include "game/Sci2Card_PrintReceipt.h"
-#include "game/Sci2Card_WaitCleaningComplete.h"
-#include "game/Sci2Card_WaitResetComplete.h"
 #include "game/Sci2CardRW.h"
+#include "game/clMenuInput.h"
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 #include "game/types/text_word.h"
 
@@ -1084,9 +1077,7 @@ extern "C"{
 #include "game/MemoryManager_Alloc.h"
 #include "game/WrapInRange.h"
 
-#include "game/card_save_trigger.h"
 #include "game/CardSave_Tick.h"
-#include "game/Sci2Card_BuildRetryReceiptLine.h"
 }
 
 
@@ -1155,10 +1146,6 @@ static inline unsigned char Renew_HasFatalError(TestPage *self)
 
 extern "C"{
 
-/* A second name for CardPrintJob_KickFontTransfer (tools/extab_user_renames.json
- * maps it back): this page reads its result. */
-unsigned char CardPrintJob_KickFontTransfer_p14();
-#include "game/CardPrintJob_TickFontTransfer.h"
 }
 static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
@@ -1505,9 +1492,6 @@ extern "C"{
 extern int g_printFontSent;
 
 
-#include "game/CardPrintJob_KickFontTransfer.h"
-#include "game/Sci2Card_BeginSpace.h"
-#include "game/Sci2Card_WaitPingStatus.h"
 /* A second name for UI_PageDispatcher (tools/extab_user_renames.json maps it
  * back): this page passes it a third argument. */
 void UI_PageDispatcher_p23(TestPage *, int, int);
@@ -4029,7 +4013,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
                 }
             }
         } else if (self->step == 3) {
-            if (CardPrintJob_KickFontTransfer_p14() == 1) ++self->step;
+            if (CardPrintJob_KickFontTransfer() == 1) ++self->step;
         } else if (self->step == 4) {
             if (CardPrintJob_TickFontTransfer() == 1) ++self->step;
         } else {

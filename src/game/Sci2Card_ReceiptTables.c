@@ -3,7 +3,7 @@
  * (printer escape sequences, 24 entries of 13 bytes) and the 24x24 font
  * pages of the characters the printer has no glyph for.
  * Its own TU: it follows the static initializer of the card flow unit
- * (Sci2Card_BuildRetryReceiptLine.c), which is the last function of that TU.
+ * (Sci2CardRW.cpp), which is the last function of that TU.
  */
 const unsigned char g_sci2CardReceiptStrings[24][13] = {
     { 0x1B, 0x67, 0x01, 0x1B, 0x67, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
