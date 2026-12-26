@@ -13097,6 +13097,13 @@ file as it was before 0b57b94fa. Results of the first pass over
   `return Helper(id);` the real function differs in its return registers
   (tried for FaceEffect and amsock). The tool prints `[real fn above: copy
   needed]` or `[real fn below: call may work]` for written-out copies.
+- The same rule over the units kept `noauto` at 0x801D0000 and up (lane 3,
+  12-27): clMnPopup's MsgPopup_GetText / GetBadge (0x80202E78 / 0x80202F28)
+  lie below the clMnPopup constructor and clMnPopupCoin::Update, so under
+  automatic inlining they would be expanded whether the file is deferred
+  or not; the target calls them, so the unit's noauto (or an equivalent
+  setting) is real. cLNormal3DWrap's reason is the class-name order, which
+  the rule does not touch.
 - Libraries: amnet.c's LockedSend / SendChan (amnet_priv.h) are
   Net_SendChannel / NetChan_Reply, both below their users, but under
   `-inline auto` Net_SendChannel has an estimate of 521 (over 512) and stays

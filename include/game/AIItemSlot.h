@@ -10,16 +10,8 @@ extern "C" {
 #endif
 
 struct AIItemSlot;
-#ifdef AIITEMSLOT_POSITION_AS_INT
-/* ThinkBoxCreate gets the position from AI_GetPosition and hands it to
- * AI_SetPosition as an int (game/clEnemyThink.h), so it sees the address
- * as an int too. */
-int AIItemSlot_GetEntry(int idx);
-void AIItemSlot_SetPosition(int idx, int src);
-#else
 struct AIItemSlot *AIItemSlot_GetEntry(int idx);
 void AIItemSlot_SetPosition(int idx, const void *src);
-#endif
 int AIItemSlot_GetGrantedItem(int idx);
 int AIItemSlot_GetItemTarget(int idx);
 int AIItemSlot_GetItemUse(int idx);

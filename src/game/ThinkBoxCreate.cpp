@@ -80,7 +80,6 @@ C_REGION_END
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/operator_new.h"
-#define AIITEMSLOT_POSITION_AS_INT
 #include "game/AIItemSlot.h"
 #include "game/PathCursor.h"
 extern "C"{
@@ -1285,7 +1284,7 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     } else {
         CalcTargetSpeed(kart);
     }
-    AI_SetPosition(ctrl, AIItemSlot_GetEntry(kart));
+    AI_SetPosition(ctrl, AIItemSlot_GetEntry(kart)->pos);
     AI_SetYaw(ctrl, g_aiItemSlots[kart].speed);
     AI_SetMatrixYaw(ctrl, g_aiItemSlots[kart].accel);
     KartController_TimedUpdate(ctrl);

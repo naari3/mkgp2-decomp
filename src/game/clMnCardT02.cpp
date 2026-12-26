@@ -21,7 +21,6 @@ int CardErr_CheckEject(int);
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
-unsigned char YesNo_IsOpen();
 }
 
 static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
