@@ -13062,6 +13062,24 @@ file as it was before 0b57b94fa. Results of the first pass over
 - Look-alikes that are not copies: TextRenderer_Draw's LookupNarrow (another
   glyph range), sibling functions with the same shape (WeatherSystem's
   SoundMgr_*, FlowCardCheck's Draw members, clEzMenu's Tick* steps).
+- The address rule (12-26): automatic inlining expands only a callee that
+  was generated before its caller, and with or without `-inline deferred`
+  that is a callee at a lower address in the same unit. A real function at
+  a higher address than its user (FaceEffect_GetNameRes, amsock's
+  NetSock_PollReply / PollReplyRaw against NetReply / NetReplyRaw,
+  NetSys_RequestIp against NetRequest0) cannot be the source of the
+  expanded code, so the copy was in the original too; written as
+  `return Helper(id);` the real function differs in its return registers
+  (tried for FaceEffect and amsock). The tool prints `[real fn above: copy
+  needed]` or `[real fn below: call may work]` for written-out copies.
+- Libraries: amnet.c's LockedSend / SendChan (amnet_priv.h) are
+  Net_SendChannel / NetChan_Reply, both below their users, but under
+  `-inline auto` Net_SendChannel has an estimate of 521 (over 512) and stays
+  a call. The rest of the library hits are siblings (GXLight's
+  GXInitLight* / GXGetLight*, OSCache, fobj's FObjAnim*, the *Amnesia
+  functions, amexi's ReadReg / WriteBlock / ReadBlock address phase) or SDK
+  code taken from the reference sources (musyx, THPDec, robj's
+  inlined_HSD_RObjGetByType).
 
 An estimate over 512 leaks to the callers even when nothing recurses: a one-line
 `X *X_Create() { return new X; }` stays a call when X's constructor is a
