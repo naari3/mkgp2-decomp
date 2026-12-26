@@ -1655,8 +1655,7 @@ extern "C"{
 
 #include "game/Backup.h"
 #include "game/PCBCheck.h"
-void VBlankValue_Set(int);
-void ServiceEnable_Set(int);
+void ServiceEnable_Set(int); /* BootDispatcher.cpp defines it taking an unsigned char; BootDispatcher.h does not declare it */
 }
 static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 {
