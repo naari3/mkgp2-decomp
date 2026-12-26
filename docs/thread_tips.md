@@ -13241,3 +13241,22 @@ opt_propagation off`. What did it:
 - Tried with these forms and unchanged: ItemAliasSprite::Draw (91 lines),
   Terrain_GetGroundHeightWithPenetration (one swapped pair), Hinoko's ember
   position (12), RIRival's constructor (4), CardSaveData_Parser (36).
+
+### Local copies of prototypes in a merged C file (12-26, fable thread)
+
+- `{ extern Vec f(const float *m, Vec v); dst = f(m, v); }` (a struct result
+  and a struct argument through a block-scope prototype) is the same code as
+  an inline that takes the out pointer and the vector by value and passes
+  `&v` on: `game/byvalue/Mtx44_TransformVec3.h`. An inline that returns the
+  vector is not (a second copy). If one function passes the address of its
+  own copy, include the header, `#undef` the name and call `..._ByValue`.
+- A by-value call whose last argument is loaded after the vector copies is
+  `Item_PlaceSprite` or `Item_PlaceSpriteVia` (`pos`, `rot` as locals), not
+  the `_ByValue` inline, which loads it first.
+- GX FIFO writes one word at a time through a private union are the SDK's
+  `GXPosition3f32` / `GXColor1u32` / `GXTexCoord2f32`; with those the
+  quad loops match with plain indices (`out[i].x`, `uv[idx[i][0]][0]`), no
+  walking pointers. The union was what asked for the pointers.
+- "including it renumbers the unit's @N" is no reason to keep a local copy:
+  regenerate the unit's names in `tools/extab_user_renames.json` afterwards
+  (docs above), and those of every unit that `data_key_check.py` then lists.
