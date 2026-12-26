@@ -19,7 +19,14 @@ extern CollisionGlobals g_collisionData;
 /* 1e12f (lbl_806D239C), 2.0f (lbl_806D2380) and the sqrt step constants 0.5
  * and 3.0 (lbl_806D23A0/A8) stay reads of the named constants: 1e12f, 2.0f
  * and 0.5 written as literals change main.dol (tried 12-23), and 3.0 stays
- * beside its 0.5. The other constants are literals. */
+ * beside its 0.5. The other constants are literals.
+ * 12-26: the pool at 0x806D2380 is this file's own, in the order 2.0f, 0.0f,
+ * 1.0f, 1e6f, 2^52, -1e5f, 1e12f, 0.5, 3.0. With every constant a literal the
+ * file gives 1e6f, -1e5f, 1e12f, 0.0f, 1.0f, 2^52, 0.5, 3.0, 2.0f, also as one
+ * C++ file with -inline deferred and the functions in either order. So the
+ * original had a function in front of Terrain_GetGroundHeightWithPenetration
+ * that uses 2.0f, 0.0f, 1.0f and a ScopedTimer with one exit, and that the
+ * linker dropped; what it did is not known. */
 extern const float lbl_806D2398;
 extern const float lbl_806D239C;
 
