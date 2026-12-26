@@ -39,11 +39,11 @@ void KartEffectFadeTransit::Tick()
             Clear();
 
             owner = this->kart;
-            if (owner->numSpeedCurves > 0) {
-                if (owner->progress < 0.0f) {
-                    owner->progress = 0.0f;
+            if (owner->speedCurve.numSpeedCurves > 0) {
+                if (owner->speedCurve.progress < 0.0f) {
+                    owner->speedCurve.progress = 0.0f;
                 }
-                owner->speedClass = 0;
+                owner->speedCurve.speedClass = 0;
             }
             KartBody_SetWarpTransitFlag(this->body, 0);
             ShadowBillboard_BeginFadeCleanup(this->shadow);
@@ -57,11 +57,11 @@ extern "C" unsigned char KartItem_Stub_Returns0(void)
 }
 
 static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {
-    if (level >= 0 && level < kart->numSpeedCurves) {
-        if (kart->progress < minTimer) {
-            kart->progress = minTimer;
+    if (level >= 0 && level < kart->speedCurve.numSpeedCurves) {
+        if (kart->speedCurve.progress < minTimer) {
+            kart->speedCurve.progress = minTimer;
         }
-        kart->speedClass = level;
+        kart->speedCurve.speedClass = level;
     }
 }
 

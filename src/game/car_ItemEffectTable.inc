@@ -172,7 +172,7 @@ inline int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int dur
     if (id != -1) {
         ItemObject msg;
         clCarObject *o = this->owner;
-        float *pos = o->movement->orientation[3];
+        float *pos = o->movement->orientation.m[3];
         msg.kind = id;
         msg.position.x = pos[0];
         msg.position.y = pos[1];
@@ -258,7 +258,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
             float mtx[16];
             float d[3];
             float dir[3];
-            float *t = owner->movement.p->orientation[0];
+            float *t = owner->movement.p->orientation.m[0];
             int i;
             for (i = 0; i < 16; i++) mtx[i] = t[i];
             {
@@ -304,7 +304,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
         mov = owner->movement.p;
         Car_ScaleSpeed(mov, 0.35f);
         if (owner->itemHitCooldown <= 0) {
-            KartMovement_PitchUpAndLift(owner->movement.p, 0.0f, 0.0f, 0.0f);
+            owner->movement.p->PitchUpAndLift(0.0f, 0.0f, 0.0f);
             owner->itemHitCooldown = 0x2d;
         }
     } else {

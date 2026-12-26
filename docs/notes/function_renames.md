@@ -517,6 +517,17 @@ PhysicsState_GetWaypointIndex	GetWaypointIndex__19clEnemyRunInterfaceCFv
 EnemyRun_PickRunChance	PickRunChance__19clEnemyRunInterfaceFv
 KartMovement_SetMatrix	SetMatrix__12KartMovementFPf
 KartMovement_SetRotation	SetRotation__12KartMovementFPf
+KartMovement_SetReverse	SetReverse__12KartMovementFi
+KartMovement_RotateByYaw	RotateByYaw__12KartMovementFf
+KartMovement_PitchUpAndLift	PitchUpAndLift__12KartMovementFfff
+KartMovement_AddHorizontalImpulse	AddHorizontalImpulse__12KartMovementFPC3Vec
+KartMovement_CollisionUpdate	CollisionUpdate__12KartMovementFv
+KartMovement_UpdateSuspension	UpdateSuspension__12KartMovementFv
+KartMovement_UpdateGroundContact	UpdateGroundContact__12KartMovementFv
+KartMovement_ApplyYaw	ApplyYaw__12KartMovementFv
+KartMovement_PhysicsStep	PhysicsStep__12KartMovementFfffUc
+KartMovement_Init	__ct__12KartMovementFiPC12KartParamSetP16KartAudioChannelfff
+__dt__10CarTrivialFv	__dt__14MovementOffsetFv
 KartMovement_OrientFromCorners	OrientFromCorners__12KartMovementFv
 clItemBoxResponder_CmdSlotCountdown	CmdSlotCountdown__18clItemBoxResponderFv
 clItemBoxResponder_GetBoundPosVec3	GetBoundPosVec3__18clItemBoxResponderFv
@@ -3382,3 +3393,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 2026-12-25 (fable thread): new unit JvsInput.cpp (0x80039780..0x80039A78, split from clInputJAMMA.cpp) with g_jvsOperatorBits, g_jvsPlayerButtons; clInputJAMMA::Poll -> JvsInput_Poll, clInputJAMMA::ClearBuffers -> JvsInput_ClearBuffers (C linkage).
 2026-12-25 (fable thread): g_recDigitPanelPositions is `RecPanelPositions[2]` (total, laps[9]; types/DigitPosition.h) instead of `DigitPosition[2][10]`; game/RaceDigitsMatchPrivate.h is gone (clRecDisp.cpp has the one CopyPosition).
 - 2026-12-25 lane 3: data names: lbl_806DA84C -> g_namCamMenuTime (600), lbl_806DA850 -> g_namCamMenuTimeShort (120), lbl_806DA854 -> g_namCamSkipTime (600), lbl_806DA858 -> g_namCamReviewTime (120) (clMnSetting.cpp, read by NamCamFlow); lbl_806DB3E8 -> g_dnBressWindupSoundFrame (clDNBress).
+2026-12-26 (fable thread): KartMovement is one struct: MovementInit, CarMovementInit, KartCollisionState, KartSpeedState, KartForceState, KartMoveParams, SpeedCurveTbl, KartSpeedCurve (= SpeedTable) and CarTrivial are gone, and so are kartmove/{carobject,carobject_init,collision,ground,speed}_private.h. Members: owner -> kartSlot (int), speedClass..numSpeedCurves -> speedCurve.* (types/SpeedCurve.h), movementOffsetScale/Decay -> movementOffset.scale/decay, the matrices are Matrix44 (`orientation.m[3][0]`), config is a KartParamSet. The free functions KartMovement_X are members (table above). GetKartParamBlock returns const KartParamSet *. The ItemEffect*_TryArm functions, ItemEffect_BossGrab / TornadoLift and ItemStateSlotC_TryArm are declared in types/C7ItemOwners.h.

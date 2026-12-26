@@ -110,7 +110,7 @@ static const KartParamSet *const g_kartParamCcVariantTable[16][3] = {
     { &kKartParams_CcVariant7_50cc, &kKartParams_CcVariant7_100cc, &kKartParams_CcVariant7_150cc },
 };
 
-unsigned int GetKartParamBlock(int charId, int ccClass, int kartVariant, int ccVariant) {
+const KartParamSet *GetKartParamBlock(int charId, int ccClass, int kartVariant, int ccVariant) {
     int normalizedVariant;
 
     switch (kartVariant) {
@@ -129,7 +129,7 @@ unsigned int GetKartParamBlock(int charId, int ccClass, int kartVariant, int ccV
         break;
     }
     if (ccVariant < 0) {
-        return (unsigned int)g_kartParamPtrTable[charId][ccClass][normalizedVariant];
+        return g_kartParamPtrTable[charId][ccClass][normalizedVariant];
     }
-    return (unsigned int)g_kartParamCcVariantTable[ccVariant][ccClass];
+    return g_kartParamCcVariantTable[ccVariant][ccClass];
 }

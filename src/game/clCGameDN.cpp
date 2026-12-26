@@ -864,8 +864,6 @@ struct InputManager;
 #include "game/InputMgr.h"
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "game/ChallengeGoalCamera.h"
-/* KartMovement.cpp defines it on its MovementInit view with an unsigned char flag, and KartMovement.h does not declare it; this unit steps its own KartMovement copy */
-void KartMovement_PhysicsStep(KartMovement *km, float steering, float throttle, float brake, int flag);
 }
 
 static inline float WrapAngle(float a) {
@@ -1226,7 +1224,7 @@ void clCGameDN::PredictLanding() {
                 this->sim->maxFallSpeed = 80.0f;
             }
         }
-        KartMovement_PhysicsStep(this->sim, 0.0f, 0.0f, 0.0f, 1);
+        this->sim->PhysicsStep(0.0f, 0.0f, 0.0f, 1);
         if (this->sim->hit == 1) {
             grounded = 1;
         }

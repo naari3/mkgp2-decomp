@@ -7,6 +7,8 @@
 /* car.cpp includes it inside an extern "C" block. */
 extern "C++" {
 #include "game/C7ItemOwnersPrivate.h"
+#include "game/types/Matrix44.h"
+#include "game/types/Vec3c.h"
 
 namespace nsCarBodyDamage {
 class clDamageAction;
@@ -38,6 +40,16 @@ struct C7ItemOwners {
         return false;
     }
 };
+
+/* Each one starts its action and returns 1, or returns 0 while another action
+ * is running (CarBodyDamage.cpp). */
+extern "C" {
+int ItemEffect_BossGrab(C7ItemOwners *owners, const Matrix44 *pose, const void *item, int duration); /* item: what grabbed the kart */
+int ItemEffect_TornadoLift(C7ItemOwners *owners, const Matrix44 *pose);
+int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, Matrix44 *pose);
+int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity, int timer, float value, float step);
+int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, Matrix44 *pose, int timer);
+}
 
 } /* extern "C++" */
 #endif /* GAME_TYPES_C7ITEMOWNERS_H */
