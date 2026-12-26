@@ -190,9 +190,17 @@ extern void *memset(void *, int, unsigned int);
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
 
-/* `flag` is declared before `progress` so that, with copy propagation off,
- * the loaded word keeps its own low-numbered register and `progress` is
- * coloured first (r3, the loads r4). See docs/regalloc_patterns.md 100. */
+/* A word of the card read as yes or no. The class is assumed, only its effect
+ * is known: `flag` in the two result inlines below stays a variable of its
+ * own (a class temporary built by value from a local does that), so that
+ * `progress` is coloured first (r3, the loads r4). With `flag != 0` there the
+ * two registers trade places (37 lines). See docs/regalloc_patterns.md 100. */
+struct CardFlag {
+    u32 value;
+    CardFlag(u32 word) : value(word) {}
+    operator bool() const { return value != 0; }
+};
+
 static inline void StoreCardRaceResult(u8 *row, u8 *flags,
     const u32 *rank, const u32 *wins, const u32 *cleared,
     const u32 *visited, const u32 *award)
@@ -202,9 +210,9 @@ static inline void StoreCardRaceResult(u8 *row, u8 *flags,
     *(u32 *)row = *rank;
     flags[0] = *wins;
     flag = *cleared;
-    flags[4] = flag != 0;
+    flags[4] = CardFlag(flag);
     flag = *visited;
-    flags[8] = flag != 0;
+    flags[8] = CardFlag(flag);
     if (*award == 0) progress = 0;
     *(u32 *)(row + 0x1C) = progress;
 }
@@ -218,19 +226,13 @@ static inline void StoreCardTotalResult(u8 *row,
     *(u32 *)row = *rank;
     row[4] = *wins;
     flag = *cleared;
-    row[5] = flag != 0;
+    row[5] = CardFlag(flag);
     flag = *visited;
-    row[6] = flag != 0;
+    row[6] = CardFlag(flag);
     if (*award == 0) progress = 0;
     *(u32 *)(row + 8) = progress;
 }
 
-/* opt_propagation off keeps `flag` in the two result inlines a variable of
- * its own. Without it only r3 and r4 trade places there (36 diff lines): the
- * loads are then backend temporaries and coloured before `progress`. Tried
- * 12-25, 470 forms (the award state by an inline or a conditional, the flags
- * by an inline, any of the five values by value): 36 at best. */
-#pragma opt_propagation off
 u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 {
     u32 locale = 0, name, value;
@@ -280,9 +282,9 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "REMAIN", &value, 0);
     dest->remain = value;
     bitpack_read_field_by_name(pack, "UPDATE", &value, 0);
-    dest->update = value != 0;
+    dest->update = CardFlag(value);
     bitpack_read_field_by_name(pack, "CAMERA-TAG", &value, 0);
-    dest->camera = value != 0;
+    dest->camera = CardFlag(value);
     cupRow = (u8 *)dest;
     cupFields = kCupResultFields;
     for (cupGroup = 0; cupGroup < 6; cupRow += 4, cupGroup++, cupFields++) {
@@ -323,7 +325,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     for (group = 0; group < 6; row += 4, group++, fields++) {
         for (i = 0, cursor = row; i < 4; i++, cursor++) {
             bitpack_read_field_by_name(pack, *fields, &grid, i);
-            cursor[0x9C] = grid != 0; /* winGhost */
+            cursor[0x9C] = CardFlag(grid); /* winGhost */
         }
     }
     }
@@ -339,7 +341,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         cursor = row;
         for (i = 0; i < 4; i++, cursor++) {
             bitpack_read_field_by_name(pack, *fields, &extra, i);
-            cursor[0x84] = extra != 0; /* ghost */
+            cursor[0x84] = CardFlag(extra); /* ghost */
         }
     }
     }
@@ -348,7 +350,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     int unlockIndex;
     for (unlockIndex = 0; unlockIndex < 100; unlockIndex++) {
         bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &unlock, unlockIndex);
-        dest->getItemList[unlockIndex] = unlock != 0;
+        dest->getItemList[unlockIndex] = CardFlag(unlock);
     }
     }
     rule = sCardUnlockTable.rules;
@@ -376,7 +378,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     enabled = 0;
     bitpack_read_field_by_name(pack, "MISS-GP", &enabled, 0);
-    dest->missGp = enabled != 0;
+    dest->missGp = CardFlag(enabled);
     {
     unsigned int group;
     fields = kBattleTagFields;
@@ -386,7 +388,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         bitpack_read_field_by_name(pack, fields[0], &selection, 0);
         bitpack_read_field_by_name(pack, fields[1], &selectedFlag, 0);
         dest->battleWin[group] = selection;
-        dest->battleLose[group] = selectedFlag != 0;
+        dest->battleLose[group] = CardFlag(selectedFlag);
     }
     }
     mileage = 0;
@@ -401,7 +403,6 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     if (publish == 1) g_characterId = dest->chara;
     return 1;
 }
-#pragma opt_propagation reset
 
 /* Assembly-grounded v1 unpack view; unknown player fields stay opaque. */
 
@@ -450,7 +451,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
     bitpack_read_field_by_name(pack, "REMAIN", &value, 0);
     dest->remain = value;
     bitpack_read_field_by_name(pack, "UPDATE", &value, 0);
-    dest->update = value != 0;
+    dest->update = CardFlag(value);
     flag_value = 0;
     for (unlock_index = 0; unlock_index < 100; unlock_index++) {
         bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &flag_value, unlock_index);

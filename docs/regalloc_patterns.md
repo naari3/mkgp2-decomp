@@ -2857,6 +2857,8 @@ Rule `stale-propagation-pragma-and-cond-expr`.
 
 ## 100. A constant in r4 and the loads beside it in r3 (target the other way): keep the loaded word in its own local, with opt_propagation off (CardSaveData_Parser, 99.81 -> 100, 11-11)
 
+(12-26: the pragma is gone, a by-value class temporary does it; docs/thread_tips.md, "A class temporary built by value".)
+
 Diff: `li r4,2 ... lwz r3,0x34(r1); neg r0,r3; or r0,r0,r3 ... li r4,0; stw r4`
 where the target has r3 and r4 exchanged, in two places (18 lines). Source:
 `u32 progress = 2; flags[4] = *cleared != 0; flags[8] = *visited != 0;

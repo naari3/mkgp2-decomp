@@ -7358,6 +7358,21 @@ lost their volatile this way (12-25). When a mark says "the volatile read keeps 
 load first" or "gives one more edge", try this before anything else, and look
 for a natural sum or adjustment behind it.
 
+## A class temporary built by value from a local keeps the local
+
+A local that is assigned once is folded into its use, except when the use is
+the by-value argument of a constructor: `Flag(flag)` with
+`struct Flag { u32 v; Flag(u32 a) : v(a) {} operator bool() const {...} };`
+leaves `flag` a variable of its own, numbered with the other locals. No
+instruction is added, only the register order changes. Found 12-26; it
+replaced `opt_propagation off` in CardSaveData_Parser and `x = (T *)x;` in
+clEnemyRunInterface. It needs all of: a named local, a constructor (not a
+`Set()` or a plain struct), and a by-value parameter; `Flag(*p)` and a
+`const u32 &` parameter do not do it. The class is a guess in both files, so
+say so in its comment. Tried without effect: WarpDashMgr's constructor,
+TaPassword, NamCamFlow, KartMovement's CollisionUpdate, clDNStartDino,
+clRecDisp.
+
 ## An inline's parameter that is written gets a copy only if it is set before use
 
 A by-value parameter that the helper changes later (a running minimum) is the

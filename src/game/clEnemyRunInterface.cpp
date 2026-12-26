@@ -1320,6 +1320,15 @@ static inline unsigned char HasCollisionFlag(const ItemEffectBus *bus, unsigned 
     return 1;
 }
 
+/* The item effects of one kart, asked by mask. The class is assumed: built by
+ * value from the local `effects`, it keeps that a variable of its own, where
+ * three plain HasCollisionFlag calls swap r5 and r6 (18 lines). */
+struct ItemEffectFlags {
+    const ItemEffectBus *bus;
+    ItemEffectFlags(const ItemEffectBus *b) : bus(b) {}
+    bool Has(unsigned long long mask) const { return HasCollisionFlag(bus, mask); }
+};
+
 extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 {
     self->collidedKart = 0;
@@ -1380,22 +1389,10 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     if (!hit) return 0;
     KartDriver *render = self->owner;
     ItemEffectBus *effects = render->itemBus;
-    /* fakematch (register allocation): the assignment does nothing, but a
-     * local that is only set once is folded into its uses, and the helper's
-     * zero and `effects` then trade r5 and r6 (18 lines). In the target
-     * `effects` is a variable of its own; what the original did to it between
-     * the load and the test is not known. natural: without this line.
-     * Until 12-25 the first test was collected with `|=` into a byte instead.
-     * Also exact: the pointer read through a cursor (`*ep++`). Not exact:
-     * the pointer by an inline (returned, through a pointer or a reference;
-     * with its own null test 13 lines), a smart pointer, an array element, a
-     * const pointer cast back, a dead store beside it; before that about
-     * 12000 forms of helpers, accessors and declaration orders. */
-    effects = (ItemEffectBus *)effects;
     TornadoEffect *reaction = self->tornado;
-    if (HasCollisionFlag(effects, 0x10000000ULL)) return 1;
-    if (HasCollisionFlag(((KartDriver *)self->collidedKart)->itemBus, 0x80ULL)
-        || HasCollisionFlag(effects, 0x80ULL)) return 0;
+    if (ItemEffectFlags(effects).Has(0x10000000ULL)) return 1;
+    if (ItemEffectFlags(((KartDriver *)self->collidedKart)->itemBus).Has(0x80ULL)
+        || ItemEffectFlags(effects).Has(0x80ULL)) return 0;
     Vec3c movement;
     TornadoEffect_SpawnHitEffect(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!self->wallHit) {
