@@ -13991,7 +13991,11 @@ the `(float)cos((float)x)` we had written out.
 
 Where to look next with this: other small vectors or statics that "nothing
 reads" at the place of a header (`sUnusedZero` behind the speed curves in
-FaceEffect.cpp and clCSSceneAttract.cpp), and pool-order stand-ins.
+FaceEffect.cpp and clCSSceneAttract.cpp), and pool-order stand-ins. 17 units
+have that one zero vector right before or behind the speed curves (the course
+games clCGameDK / DN / MR, clRubStar, CoinMilage, TireSprite, clDNFlash and
+others), so it is one more inline function with a `Vec v = {0, 0, 0}`; which
+one is not known, no unit that expands it was recognised (12-27).
 
 Checked the same way without a match (for each, every function the unit calls
 and the constants it reads, in order): clCSPartsTARanking, clDKBirdB,
