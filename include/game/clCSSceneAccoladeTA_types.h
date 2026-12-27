@@ -248,13 +248,8 @@ struct Blink {
     }
 };
 
-#include "game/types/FadeTrack.h"
-
-/* The menu rows are nsMenuUtil::clMenuNode (keyed in game/clCSPartsTARanking.cpp). */
-#define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
-#include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clStringNode TextNode;
 #include "game/flowcard/name_entry.hpp"

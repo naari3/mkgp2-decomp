@@ -15,7 +15,7 @@
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
 
-#include "game/types/nsMenuUtil.h"
+#include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
 typedef nsMenuUtil::clSpriteNode PanelIcon;
 #include <string.h>
@@ -39,7 +39,6 @@ struct Cursor {
 };
 typedef std::auto_ptr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
-#include "game/types/FadeTrack.h"
 
 extern "C" {
 #include "game/SpriteHandle.h"

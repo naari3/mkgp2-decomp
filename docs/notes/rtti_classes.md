@@ -2360,7 +2360,7 @@ RankingCtorTables_801D286C.h are gone.
   the base lists can point at it. A real inline definition would need our
   mwld to zero-fill dropped weak tables instead of removing them, and the
   records would still come out of a GC/1.3.2 compile.
-  **12-24 (fable thread): done that way.** Our mwld does zero-fill them,
+  (12-27: the row classes are whole in types/clMenuNode.h, bodies included, in every unit.) **12-24 (fable thread): done that way.** Our mwld does zero-fill them,
   and it drops the three records because they are the last objects of the
   unit's .sdata. The unit declares the three row classes with inline
   virtuals it never defines (clSpriteNode's destructor,

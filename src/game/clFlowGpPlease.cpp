@@ -117,27 +117,7 @@ clFlowGpPlease::~clFlowGpPlease() {
 
 static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
     for (; it != end; ++it) {
-        nsMenuUtil::clMenuNode *entry = *it;
-        if (entry->delay > 0) { --entry->delay; }
-        else {
-            if (entry->delay <= 0) entry->active = 1;
-            for (int i = 0; i < 5; ++i) {
-                if (entry->tracks[i].active == 1) {
-                    entry->tracks[i].value = entry->tracks[i].from * (1.0f - entry->tracks[i].pace.t) + entry->tracks[i].to * entry->tracks[i].pace.t;
-                    entry->tracks[i].pace.t += entry->tracks[i].pace.speed;
-                    if (entry->tracks[i].pace.t > 1.0f) entry->tracks[i].pace.t = 1.0f;
-                }
-            }
-            entry->Update();
-            if (entry->sprite) {
-                if (entry->tracks[0].active == 1) entry->sprite->alpha = entry->tracks[0].value;
-                if (entry->tracks[1].active == 1) entry->sprite->scaleX = entry->tracks[1].value;
-                if (entry->tracks[2].active == 1) entry->sprite->scaleY = entry->tracks[2].value;
-                if (entry->tracks[3].active == 1) entry->sprite->x = entry->tracks[3].value;
-                if (entry->tracks[4].active == 1) entry->sprite->y = entry->tracks[4].value;
-                entry->sprite->AdvanceAnim(0.0165f);
-            }
-        }
+        (*it)->Tick();
     }
 }
 int clFlowGpPlease::Update() {
@@ -148,16 +128,7 @@ int clFlowGpPlease::Update() {
 
 static inline void DrawNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
     for (; it != end; ++it) {
-        nsMenuUtil::clMenuNode *e = *it;
-        if (e->active) {
-            if (e->sprite != 0) {
-                e->sprite->Draw();
-            }
-            e->Draw();
-            if (e->flush == 1) {
-                SpriteHandle_DrawAllLayersThunk2();
-            }
-        }
+        (*it)->Render();
     }
 }
 void clFlowGpPlease::Draw() {

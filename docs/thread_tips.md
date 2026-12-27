@@ -14077,3 +14077,22 @@ the mark of a dropped last class.
 The common form also owned 0x18 bytes that no source named (dnBress.cpp's
 dropped table) and showed clPCGrass.cpp to be -inline deferred,noauto, written
 last to first.
+
+### One header for a class family (12-27)
+
+The menu rows (nsMenuUtil::clMenuNode, clSpriteNode, clFilterNode, FadeTrack)
+had five headers and every unit defined ~clMenuNode, FadeTrack's constructor
+or clFilterNode's members itself, "where its -sym on .text wants them". Six
+special placements were one fact: a function the compiler writes by itself
+(an implicit constructor or destructor) has no file, so under -sym on it lands
+in the section of the function generated just before it. FadeTrack's
+constructor is such a one: in clFlowCard it follows NameEntry's constructor,
+in clCSPartsTARanking it stands in the middle of the main .text, and in the
+other four it follows the dropped ~clMenuNode, which made it look like a
+section of its own. With no constructor written (the two zeroed fields are a
+member that has one) and every row class whole in types/clMenuNode.h, all six
+units come out right with no definition of their own.
+So when the same small function wants a different place in every unit, ask
+first whether anybody wrote it. And put a class's inline members back in the
+class: definitions spread over private headers to place them are a sign that
+one other function in the family is described wrongly.

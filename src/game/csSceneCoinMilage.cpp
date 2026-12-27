@@ -12,7 +12,7 @@
  *
  * GC/2.6, -inline deferred,noauto -sym on: the definitions are in reverse
  * address order. Class tables, base lists and RTTI come from the compiler;
- * FadeTrack's constructor is the .text of its own header, hence last.
+ * FadeTrack's constructor is in the menu rows' header's .text, hence last.
  */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
@@ -178,13 +178,9 @@ static inline unsigned int PackColor(int r, int g, int b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
 }
 
-#include "game/CoinMilageFadeTrack.h"
-
-#define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 
-#include "game/types/nsMenuUtilNodes.h"
 typedef nsMenuUtil::clFilterNode FilterNode;
 
 /* clGetCoinLine (0x4E8): one line of the coin breakdown. */

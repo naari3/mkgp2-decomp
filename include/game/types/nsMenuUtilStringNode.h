@@ -5,9 +5,9 @@
  * first unit that builds one, keeps the weak copies and the table (the two
  * functions are in its flowcard/ headers). The includer provides
  * TextManager and the TexMgr_* functions; the track and scale constants
- * are MENUNODE_ONE / MENUNODE_ZERO (types/nsMenuUtilNodes.h). Callers pass
+ * are 1.0f / 0.0f (types/nsMenuUtilNodes.h). Callers pass
  * delay 20 (clFlowBtPlease, clCSSceneAccoladeTA) or 0 (clFlowCard). */
-#include "game/types/nsMenuUtilNodes.h"
+#include "game/types/clMenuNode.h"
 
 namespace nsMenuUtil {
 
@@ -15,8 +15,8 @@ class clStringNode : public clMenuNode {
 public:
     /* A line of two-byte (Shift-JIS) characters, and a plain string. */
     clStringNode(float x, float y, const unsigned short *str, int delay = 0) : clMenuNode(0, delay), text() {
-        tracks[3].SetAll(x, x, MENUNODE_ONE, MENUNODE_ZERO, x);
-        tracks[4].SetAll(y, y, MENUNODE_ONE, MENUNODE_ZERO, y);
+        tracks[3].SetAll(x, x, 1.0f, 0.0f, x);
+        tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
         text.font = 1;
         text.SetAlign(1);
         text.SetTextureW(str);
@@ -24,12 +24,12 @@ public:
         red = 255;
         green = 255;
         blue = 255;
-        scale = MENUNODE_ONE;
+        scale = 1.0f;
         layer = 7;
     }
     clStringNode(float x, float y, const char *str, int delay = 0) : clMenuNode(0, delay), text() {
-        tracks[3].SetAll(x, x, MENUNODE_ONE, MENUNODE_ZERO, x);
-        tracks[4].SetAll(y, y, MENUNODE_ONE, MENUNODE_ZERO, y);
+        tracks[3].SetAll(x, x, 1.0f, 0.0f, x);
+        tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
         text.font = 1;
         text.SetAlign(1);
         text.SetTexture(str);
@@ -37,7 +37,7 @@ public:
         red = 255;
         green = 255;
         blue = 255;
-        scale = MENUNODE_ONE;
+        scale = 1.0f;
         layer = 7;
     }
     void SetSpacing(int spacing) {
