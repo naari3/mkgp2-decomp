@@ -594,6 +594,7 @@ It dumps MWCC's AST / per-pass PCode / colouring order (GC/1.3.2 code is debugge
   prunes against the stale object and drops every new rename (rebuild them from `nm` + `merge_tus.unsuffix_mangled`, chaining
   through the unsuffixed entry, e.g. `__ct__15ServiceMenu_p34Fi` -> `ServiceMenu_Init`); (2) `__declspec(weak)` gets suffixed
   (`weak_p27`): strip it; (3) a section that switches to `#pragma cplusplus off` half way needs `struct T_pN` in the pool casts.
+- A unit built with the MSL C++ headers can still include the dolphin SDK headers, but only after the MSL ones: dolphin/types.h brings libc/stdarg.h, which steps aside when MSL's va_list is already there, while MSL's prefix header included later redeclares `__va_list` (clEzNamCam2, clCSSceneTest, SpriteHandle, 12-27). So put `#include <dolphin/...>` after the headers that pull in `<list>`, `<memory>` or `<vector>`.
 - The containers in the game are the real Metrowerks MSL C++ (`std::deque`, `Metrowerks::cdeque`, `std::vector`, `std::length_error`); the genuine CW GC 2.5 headers compiled with GC/2.6 reproduce them exactly (7 stuck deque functions at once). Do not hand-write them: `python3 tools/fetch_msl.py`, name mapping and instantiation-order rules in `docs/notes/msl_cpp.md`.
 - KartMovement_RotateByYaw 100% (11-10), matrix/vector inline shapes worth porting to other kartmove near misses:
   (1) vector transform: copy the input first and store straight into the vector, one expression per component with the
