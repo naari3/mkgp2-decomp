@@ -34,7 +34,7 @@ void Sci2Card_Shutdown();
 void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();
 void MemoryManager_TimedFree(void *); void MemoryManager_Free(void *);
 void PlayStats_ShutdownStub(); void Backup_Shutdown(); void AcLib_Shutdown();
-void *OSGetArenaHi(); void *memset(void *,int,unsigned long);
+void *OSGetArenaHi();
 void AmBoot_Reboot(int,void *);
 }
 extern "C++" {
