@@ -263,25 +263,25 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            w->gabyou = ItemObject_AllocItemSetEffect();
+            w->setEffect = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderFlyingFromKart(self, w->gabyou, 1, 0.8f, 0.5235987f, 1.0f);
+            Item_RenderFlyingFromKart(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_FreeAndClear(&w->gabyou);
+                Item_FreeAndClear(&w->setEffect);
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
                 Item_NextStep(self);
                 break;
             case 2:
                 w->launch = 0;
-                Item_FreeAndClear(&w->gabyou);
+                Item_FreeAndClear(&w->setEffect);
                 Item_Finish(self);
                 break;
             default:
