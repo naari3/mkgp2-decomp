@@ -13,7 +13,7 @@
 #include "game/ItemTimer.h"
 #include "game/types/HarisenbonWork.h"
 #include "game/types/Vec.h"
-#include "game/types/ChainScaleKey.h"
+#include "game/types/HarisenbonScaleKey.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
@@ -373,9 +373,9 @@ void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub)
  * out). Every frame the children follow the parent's null joint, scaled by
  * a keyframe curve of the parent's animation. */
 
-static const char sChainJointName[] = "item_null_joint_joint"; /* .rodata */
-/* Scale curves of the two chain children (.data). */
-ChainScaleKey g_chainShellScaleKeys[2] = {
+static const char sNullJointName[] = "item_null_joint_joint"; /* .rodata */
+/* Scale curves of the two child parts (.data). */
+HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
@@ -434,7 +434,7 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
     float m[4][4];
     float s44[4][4];
     HarisenbonWork *sub = (HarisenbonWork *)(self->work);
-    ChainScaleKey *k;
+    HarisenbonScaleKey *k;
     float s;
     int i;
     int j;
@@ -494,12 +494,12 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
     Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
-    JointByName_GetMatrix4x4Transposed(m, &self->sprite, sChainJointName);
+    JointByName_GetMatrix4x4Transposed(m, &self->sprite, sNullJointName);
     for (i = 0; i < 2; i++) {
         if (sub->children[i] != 0) {
             sub->children[i]->sprite.animated = self->sprite.animated;
             if (sub->children[i]->sprite.animated) {
-                k = &g_chainShellScaleKeys[i];
+                k = &g_harisenbonScaleKeys[i];
                 s = 1.0f;
                 switch (self->sprite.anim) {
                 case 0:
