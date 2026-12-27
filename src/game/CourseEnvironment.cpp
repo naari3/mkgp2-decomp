@@ -558,6 +558,9 @@ static inline int InsideLastEdge(float ax, float az, float bx, float bz, float x
     return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }
 extern "C" {
+/* fakematch (byte offset): the zone list is walked by a byte offset here
+ * and in Load. natural: z = &this->zones[i], i++. 12-27, lane 1: that
+ * changes the code in both. */
 void CourseEnvironment::UpdateAndCullZones() {
     int i;
     PSMTXCopy(CObj_GetViewMatrix_Cached(GetCourseScene3D()), this->view);
@@ -632,6 +635,7 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
 
+/* fakematch (byte offset): see UpdateAndCullZones. */
 int CourseEnvironment::Load(int course) {
     ZoneObject *o;
     CourseEnvironment *slotOwner;

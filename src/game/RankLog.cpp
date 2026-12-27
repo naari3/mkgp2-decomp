@@ -731,6 +731,8 @@ char *get_title_name_global(clRankLog *self)
     return get_title_name(self, g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
+/* fakematch (byte offset): the title row is read by a byte offset.
+ * natural: tbl[title].type. 12-27, lane 1: that changes the code. */
 char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name)
 {
     int off;

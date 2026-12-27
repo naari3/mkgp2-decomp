@@ -6435,6 +6435,10 @@ RaceContextSlot *GetRaceContextPtr(void)
     return g_raceContexts.slots;
 }
 
+/* fakematch (byte offset): the round's five entries are reached by a byte
+ * offset (g_longRoundFlag * 0x50), and the last stores through it again.
+ * natural: e = g_raceResultRankEntries[g_longRoundFlag] and e[i].x = ...
+ * 12-27, lane 1: that changes the code. */
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
 {
     RankEntry *e;
@@ -6712,6 +6716,10 @@ float RaceScene_GetPerspFovyForCup(void)
 #include "game/types/RankSlot.h"
 
 
+/* fakematch (byte offset): the cup's and round's camera rows (12 and 6
+ * floats) are reached by a byte offset. natural:
+ * &g_taDemoCameraBookends[g_cupId * 12 + g_longRoundFlag * 6]. 12-27,
+ * lane 1: that changes the code. */
 void *TaMode_GetDemoCameraBookend(void)
 {
     if (g_cupId < 0) {

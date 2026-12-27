@@ -1073,6 +1073,9 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
  * Mangled names are bridged in tools/extab_user_renames.json. */
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 
+/* fakematch (byte offset): this and KartItem_CalcMaxSpeedWithBonus_inl
+ * below read the key of each speed point by a byte offset kept beside the
+ * index. natural: e->pts[i].key. 12-27, lane 1: that changes the code. */
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     const SpeedTable *e;
     int off;
