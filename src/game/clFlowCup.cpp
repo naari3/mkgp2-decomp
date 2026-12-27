@@ -324,23 +324,23 @@ clFlowCup::~clFlowCup() {
     FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupNames[0].id1);
     ReleaseResource(g_cupNames[0].id0);
-    Sprite_Destroy(self->arrowLeft, 1);
-    Sprite_Destroy(self->arrowRight, 1);
-    Sprite_Destroy(self->pageBack, 1);
-    Sprite_Destroy(self->pageTitle, 1);
-    Sprite_Destroy(self->pageCaption, 1);
-    Sprite_Destroy(self->message, 1);
-    Sprite_Destroy(self->music, 1);
-    Sprite_Destroy(self->switchBack, 1);
-    Sprite_Destroy(self->switchTitle, 1);
-    Sprite_Destroy(self->switchCaption, 1);
+    delete self->arrowLeft;
+    delete self->arrowRight;
+    delete self->pageBack;
+    delete self->pageTitle;
+    delete self->pageCaption;
+    delete self->message;
+    delete self->music;
+    delete self->switchBack;
+    delete self->switchTitle;
+    delete self->switchCaption;
     for (i = 0; i < 9; i++) {
-        Sprite_Destroy(self->slots[i].sprite, 1);
-        Sprite_Destroy(self->icons[i], 1);
+        delete self->slots[i].sprite;
+        delete self->icons[i];
     }
     for (j = 0; j < 4; j++) {
-        Sprite_Destroy(self->pairs[j].a, 1);
-        Sprite_Destroy(self->pairs[j].b, 1);
+        delete self->pairs[j].a;
+        delete self->pairs[j].b;
     }
     SpriteSystem_ReleaseResources();
 }
@@ -513,9 +513,9 @@ int clFlowCup::Update() {
                     self->SetTileState(i, TILE_DISMISS);
                 }
             }
-            Sprite_Destroy(self->pageBack, 1);
-            Sprite_Destroy(self->arrowLeft, 1);
-            Sprite_Destroy(self->arrowRight, 1);
+            delete self->pageBack;
+            delete self->arrowLeft;
+            delete self->arrowRight;
             self->pageBack = 0;
             self->timer = 0;
             self->arrowLeft = 0;
@@ -625,7 +625,7 @@ int clFlowCup::Update() {
             PlayCupMusic(self, self->musicSel);
         }
         if (self->musicState == 2) {
-            Sprite_Destroy(self->music, 1);
+            delete self->music;
             self->music = 0;
             self->musicState++;
         }
@@ -813,7 +813,7 @@ unsigned char clFlowCup::TickSlot(int index) {
         slot->sprite->SetFlag(1);
         break;
     case TILE_DISMISS:
-        Sprite_Destroy(slot->sprite,1); slot->state=TILE_NONE; slot->sprite=0; return 0;
+        delete slot->sprite; slot->state=TILE_NONE; slot->sprite=0; return 0;
     case TILE_CHOSEN:
         if(slot->phase == 0) {
             if(!slot->sprite) slot->sprite=new Sprite(0x181,0,0);
@@ -841,7 +841,7 @@ unsigned char clFlowCup::TickSlot(int index) {
     case TILE_LEAVE:
         slot->ticks++;
         slot->sprite->SetPos(320.0f-640.0f*(float)slot->ticks/12.0f,260.0f);
-        if(slot->ticks>=12) { Sprite_Destroy(slot->sprite,1); slot->state=TILE_NONE; slot->sprite=0; }
+        if(slot->ticks>=12) { delete slot->sprite; slot->state=TILE_NONE; slot->sprite=0; }
         return 0;
     case TILE_UNSELECTED: case TILE_SELECTED: default: break;
     }

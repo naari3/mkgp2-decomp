@@ -30,7 +30,7 @@ struct Cursor {
         FADE_OUT = 1
     };
     Cursor();
-    ~Cursor() { Sprite_Destroy(sprite, 1); }
+    ~Cursor() { delete sprite; }
     Sprite *sprite;
     unsigned char on;
     unsigned char state;

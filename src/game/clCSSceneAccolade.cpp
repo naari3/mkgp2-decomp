@@ -710,7 +710,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
 clCSSceneAccolade::~clCSSceneAccolade() {
         PreviewModel_FreeLists();
         if (this->itemFader != 0) {
-            Sprite_Destroy(this->itemFader, 1);
+            delete this->itemFader;
             this->itemFader = 0;
         }
         delete this->platform;

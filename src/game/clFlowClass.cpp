@@ -106,10 +106,14 @@ clFlowClass::~clFlowClass() {
         ReleaseResource(0x1666);
         ReleaseResource(0x1B12);
         ReleaseResource(0x1B13);
-        Sprite_Destroy(this->sprites[2], 1);
-        Sprite_Destroy(this->sprites[1], 1);
-        Sprite_Destroy(this->sprites[0], 1);
-        Sprite_Destroy(this->indicator, 1);
+        /* fakematch (unrolled): the three class sprites are deleted last
+         * to first, one by one.
+         * natural: for (int i = 2; i >= 0; i--) delete this->sprites[i];
+         * (12-27, lane 2: the destructor's code changes). */
+        delete this->sprites[2];
+        delete this->sprites[1];
+        delete this->sprites[0];
+        delete this->indicator;
         SpriteSystem_ReleaseResources();
         if (g_gameMode == GAMEMODE_VS) {
             g_ccClass = SyncSlot_GetRecv()->choice.bytes.mode;
@@ -223,7 +227,7 @@ int clFlowClass::Update() {
         if (this->indicator) this->indicator->AdvanceAnim(0.0165f);
         if (this->extra) this->extra->AdvanceAnim(0.0165f);
         if (this->TickConfirm() != -1) {
-            Sprite_Destroy(this->left,1); Sprite_Destroy(this->right,1);
+            delete this->left; delete this->right;
             this->left=0; this->right=0; this->advance=1;
         }
         break;
@@ -231,10 +235,10 @@ int clFlowClass::Update() {
     case STATE_CLEAR_OTHERS:
         for (int i=0;i<3;++i) {
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f) && i != this->selection) {
-                Sprite_Destroy(this->sprites[i],1); this->sprites[i]=0; --this->count;
+                delete this->sprites[i]; this->sprites[i]=0; --this->count;
             }
         }
-        if (this->extra && !this->extra->AdvanceAnim(0.0165f)) { Sprite_Destroy(this->extra,1); this->extra=0; --this->count; }
+        if (this->extra && !this->extra->AdvanceAnim(0.0165f)) { delete this->extra; this->extra=0; --this->count; }
         if (this->count==0) this->advance=1;
         break;
     case STATE_CONFIRM: {
@@ -260,7 +264,7 @@ int clFlowClass::Update() {
             SetSyncTarget(FLOW_CLASS + 1);
             if (IsSyncReached()) { g_ccClass=SyncSlot_GetRecv()->choice.bytes.mode; this->result=FLOW_CHARA; }
             if (this->result != FLOW_CLASS + 1) {
-                Sprite_Destroy(this->extra,1); this->extra=0;
+                delete this->extra; this->extra=0;
                 this->selection=g_ccClass; this->advance=1; this->ticks=0; this->fading=0;
                 EndScreenFade(0);
                 for (int i=0;i<3;++i) {
@@ -282,7 +286,7 @@ int clFlowClass::Update() {
                 if (i==this->selection) {
                     AnimIds anims = {{ 12, 2, 7 }};
                     this->sprites[i]->SetupAnim(anims.values[i],1,0); this->sprites[i]->SetFlag(1);
-                } else { Sprite_Destroy(this->sprites[i],1); this->sprites[i]=0; }
+                } else { delete this->sprites[i]; this->sprites[i]=0; }
             }
         }
         ++this->ticks;
@@ -298,7 +302,7 @@ int clFlowClass::Update() {
         break;
     case STATE_VS_EXIT:
         if (this->sprites[this->selection] && !this->sprites[this->selection]->AdvanceAnim(0.0165f)) {
-            Sprite_Destroy(this->sprites[this->selection],1); this->sprites[this->selection]=0; --this->count;
+            delete this->sprites[this->selection]; this->sprites[this->selection]=0; --this->count;
         }
         if (this->count==0) return this->result;
         break;
@@ -389,7 +393,7 @@ int clFlowClass::TickConfirm() {
         if (this->selectedSpecial) SpriteHandle_Destroy(this->selectedSpecial);
         if (this->indicatorStarted) SpriteHandle_Destroy(this->indicatorStarted);
         if (this->extra) this->extra->SetupAnim(0x45, 1, 0);
-        Sprite_Destroy(this->indicator, 1);
+        delete this->indicator;
         this->indicator = 0;
         this->selectedSpecial = 0;
         this->indicatorStarted = 0;

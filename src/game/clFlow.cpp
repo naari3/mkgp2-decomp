@@ -547,7 +547,7 @@ int clFlow::Update() {
             ++g_flowGuideState;
         }
         if (g_flowGuideState == 2 && !active) {
-            Sprite_Destroy(g_flowGuideSprite, 1);
+            delete g_flowGuideSprite;
             g_flowGuideSprite = 0;
             g_flowGuideState = 0;
         }
@@ -593,7 +593,7 @@ int clFlow::Update() {
             }
         }
         if (g_flowCaptionState == 4 && !active) {
-            Sprite_Destroy(g_flowCaptionSprite, 1);
+            delete g_flowCaptionSprite;
             g_flowCaptionSprite = 0;
             g_flowCaptionTimer = 0;
             g_flowCaptionState = 0;
@@ -732,8 +732,8 @@ extern "C" int SetupBgSprites(unsigned char enable) {
         }
         g_flowBannerSprite = new Sprite(0x4B, 1, 0);
     } else {
-        Sprite_Destroy(g_flowBgSprite, 1);
-        Sprite_Destroy(g_flowBannerSprite, 1);
+        delete g_flowBgSprite;
+        delete g_flowBannerSprite;
         g_flowBannerState = -1;
         g_flowBgSprite = 0;
         g_flowBannerSprite = 0;
@@ -779,7 +779,7 @@ extern "C" int FlowGuide_Open(int value) {
     if (!g_flowActive) {
         return 0;
     }
-    Sprite_Destroy(g_flowGuideSprite, 1);
+    delete g_flowGuideSprite;
     g_flowGuideMsgId = value;
     g_flowGuideSprite = new Sprite(0xC8, 0, 0);
     Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, value);
@@ -1111,7 +1111,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
             *g_flowCostUnitsDigit = -1;
         }
     } else {
-        Sprite_Destroy(g_flowCoinSprite, 1);
+        delete g_flowCoinSprite;
         g_flowCoinSprite = 0;
     }
 }

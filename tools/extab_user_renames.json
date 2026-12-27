@@ -1970,6 +1970,7 @@
     "@422": "@eti_80023E1C"
   },
   "src/game/clFlowRound.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "Preload__6SpriteFv": "SpriteAnim_Preload",
     "SetFlag__6SpriteFi": "SpriteAnim_SetFlag",
@@ -8247,6 +8248,7 @@
     "@71": "@eti_8001FB50"
   },
   "src/game/clFlowChara.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "IsRunning__6SpriteFv": "SpriteAnim_IsPlaying2",
     "Preload__6SpriteFv": "SpriteAnim_Preload",
@@ -8330,6 +8332,7 @@
     "@142": "@eti_8002A5FC"
   },
   "src/game/clCSSceneAccolade.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "@81": "lbl_806D7E20",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "SetFlag__6SpriteFi": "SpriteAnim_SetFlag",
@@ -11930,6 +11933,7 @@
     "@816": "global:clFlowEntry_data_8049A86C"
   },
   "src/game/clFlowClass.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "SetFlag__6SpriteFi": "SpriteAnim_SetFlag",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
@@ -11956,6 +11960,7 @@
     "@749": "lbl_8039AA2C"
   },
   "src/game/clFlowCup.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",
     "Preload__6SpriteFv": "SpriteAnim_Preload",
@@ -12386,6 +12391,7 @@
     "@1633": "optionText658"
   },
   "src/game/resultscene/resultscene.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "IsRunning__6SpriteFv": "SpriteAnim_IsPlaying2",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "IsPlaying__6SpriteFv": "SpriteAnim_IsPlaying",
