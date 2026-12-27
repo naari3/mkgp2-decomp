@@ -115,6 +115,13 @@ enum RaceSyncStep {
  * play is over (game over, continue declined, a challenge minigame
  * finished). The continue screens of a linked game set FLOW_ENTRY_BT.
  * clCSPartsContPlayerBT also reads 0x2E, which no unit of the game sets. */
+/* The empty image: a sprite or animation slot set to it shows nothing
+ * (digits hidden in front of a number, unused name plates, ...). Animation
+ * slots that start out empty are also looked up by this id. */
+enum CommonResource {
+    RES_BLANK = 0x1ECD
+};
+
 enum ResultSyncTarget {
     SYNC_COIN_MILAGE = 0x2F,
     SYNC_NEXT_RACE = 0x32,

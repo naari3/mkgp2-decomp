@@ -331,22 +331,22 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     front.p->SetPos(0.0f, 0.0f);
     text0.SetTextureW(name);
     SpriteAnimSample pos;
-    front.p->Sample(0x1ECD, &pos);
+    front.p->Sample(RES_BLANK, &pos);
     labelPos[0][0] = pos.x;
     labelPos[0][1] = pos.y;
     text0.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.p, 0x1ECD, 0x1ECD);
-    Sprite_SetAnimParam(front.p, 0x1ECF, 0x1ECD);
-    Sprite_SetAnimParam(front.p, 0x1ED1, 0x1ECD);
-    Sprite_SetAnimParam(front.p, 0x1ED3, 0x1ECD);
-    Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
+    Sprite_SetAnimParam(front.p, RES_BLANK, RES_BLANK);
+    Sprite_SetAnimParam(front.p, 0x1ECF, RES_BLANK);
+    Sprite_SetAnimParam(front.p, 0x1ED1, RES_BLANK);
+    Sprite_SetAnimParam(front.p, 0x1ED3, RES_BLANK);
+    Sprite_SetAnimParam(front.p, 0x1ED5, RES_BLANK);
     text2.SetTextureW(detail);
     text2.advance = -2.0f;
     front.p->Sample(0x1ED7, &pos);
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
     text2.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.p, 0x1ED7, 0x1ECD);
+    Sprite_SetAnimParam(front.p, 0x1ED7, RES_BLANK);
     text1.SetAlign(0);
     text1.SetTexture("%03d", number);
     front.p->Sample(0x1ED9, &pos);
@@ -354,7 +354,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     labelPos[2][0] = pos.x + dx;
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.p, 0x1ED9, 0x1ECD);
+    Sprite_SetAnimParam(front.p, 0x1ED9, RES_BLANK);
     text1.SetAlign(2);
     front.p->Sample(0xC24, &pos);
     labelPos[3][0] = pos.x;
@@ -365,22 +365,22 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     if (screen == GetDisplayBufferIndex()) {
         Sprite_SetAnimParam(front.p, 0x1AFD, (short)(screen + 0x1AFD));
     } else {
-        Sprite_SetAnimParam(front.p, 0x1AFD, 0x1ECD);
+        Sprite_SetAnimParam(front.p, 0x1AFD, RES_BLANK);
     }
     labelA = -1;
     if (label == -1) {
-        Sprite_SetAnimParam(front.p, 0xC32, 0x1ECD);
+        Sprite_SetAnimParam(front.p, 0xC32, RES_BLANK);
     } else if (label == 0) {
-        Sprite_SetAnimParam(front.p, 0xC32, 0x1ECD);
+        Sprite_SetAnimParam(front.p, 0xC32, RES_BLANK);
         labelA = rankingLabels[character];
     } else {
-        Sprite_SetAnimParam(front.p, 0xC32, 0x1ECD);
+        Sprite_SetAnimParam(front.p, 0xC32, RES_BLANK);
         labelA = FaceEffect_GetEmblemId(label - 1);
         labelVariant = 1;
     }
     if (label >= 0) {
         resource = screen + 0x2B00;
-        Sprite_SetAnimParam(front.p, 0xC24, 0x1ECD);
+        Sprite_SetAnimParam(front.p, 0xC24, RES_BLANK);
         labelB = FaceEffect_GetEmblemRes(screen);
     } else {
         alternate = 1;

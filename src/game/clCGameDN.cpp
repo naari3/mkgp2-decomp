@@ -679,7 +679,7 @@ static inline void UpdateTimer(TimerDisplay *timer) {
         int hundreds = value / 100 % 10;
         int tens = value / 10 % 10;
         int ones = value % 10;
-        int hundredsRes = 0x1ECD;
+        int hundredsRes = RES_BLANK;
         int tensRes = hundredsRes;
 
         if (hundreds != 0) {

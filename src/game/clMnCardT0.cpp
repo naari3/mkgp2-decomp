@@ -56,7 +56,7 @@ struct clMnCardT0 : clMnTaskInterface {
     void Advance();
     void Close();
     clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(STATE_OPEN), result(0) {
-        PreloadResource(0x1ECD);
+        PreloadResource(RES_BLANK);
         PreloadResource(0x72F);
         PreloadResource(0x734);
         PreloadResource(0x730);

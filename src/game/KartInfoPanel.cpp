@@ -7,6 +7,7 @@
  * methods reach the raw Sprite through .p or operator->.
  */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/Sprite.h"
 struct SpritePtr {
@@ -153,9 +154,9 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
             }
         }
     }
-    sprite->SetAnimParam(g_kartInfoPanelEntries[kind].name, 0x1ECD);
+    sprite->SetAnimParam(g_kartInfoPanelEntries[kind].name, RES_BLANK);
     for (int j = 0; j < 3; j++) {
-        sprite->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], 0x1ECD);
+        sprite->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], RES_BLANK);
     }
     sprite->SetAnimTime(t);
 }

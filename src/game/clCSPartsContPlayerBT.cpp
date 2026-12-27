@@ -131,7 +131,7 @@ static inline void SetTeam(TeamIcon *ic, int t) {
         }
     }
     if (ic->state != 1 && ic->state != 3) {
-        ic->anim->SetKey(0x156C, 0x1ECD);
+        ic->anim->SetKey(0x156C, RES_BLANK);
     } else {
         ic->anim->SetKey(0x156C, 0x156C);
     }

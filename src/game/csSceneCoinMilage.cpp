@@ -573,7 +573,7 @@ void clGetCoinSum::Layout() {
         digits[i].Show(x, y, 1.0f);
         digits[i].scaleX = 1.1f;
         digits[i].scaleY = 1.1f;
-        digits[i].resId = i >= n ? 0x1ECD : d.v[i] + 0x14BA;
+        digits[i].resId = i >= n ? RES_BLANK : d.v[i] + 0x14BA;
         x -= 42.0f;
     }
     if (flash == 1) {
@@ -701,7 +701,7 @@ ItemWnd::ItemWnd()
     spr[0]->SetPos(320.0f, 260.0f);
     spr[0]->layer = 4;
     spr[0]->alpha = 0.0f;
-    label.resId = 0x1ECD;
+    label.resId = RES_BLANK;
     fade.mode = 2;
     fade.width = 640.0f;
     fade.height = 480.0f;
@@ -734,8 +734,8 @@ NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
     spr[1]->layer = 5;
     spr[0]->SetPos(320.0f, 260.0f);
     spr[1]->SetPos(320.0f, 240.0f);
-    spr[1]->SetAnimParam(0x1931, 0x1ECD);
-    spr[1]->SetAnimParam(0x1932, 0x1ECD);
+    spr[1]->SetAnimParam(0x1931, RES_BLANK);
+    spr[1]->SetAnimParam(0x1932, RES_BLANK);
     back.mode = 2;
     back.width = 640.0f;
     back.height = 480.0f;
@@ -896,10 +896,10 @@ void ItemWnd::Open() {
             spr[2]->SetPos(320.0f, 240.0f);
             spr[2]->layer = 5;
             spr[2]->alpha = 0.0f;
-            spr[2]->SetAnimParam(0x1931, 0x1ECD);
-            spr[2]->SetAnimParam(0x1932, 0x1ECD);
-            spr[2]->SetAnimParam(0x1933, 0x1ECD);
-            spr[2]->SetAnimParam(0x1934, 0x1ECD);
+            spr[2]->SetAnimParam(0x1931, RES_BLANK);
+            spr[2]->SetAnimParam(0x1932, RES_BLANK);
+            spr[2]->SetAnimParam(0x1933, RES_BLANK);
+            spr[2]->SetAnimParam(0x1934, RES_BLANK);
             int d[4];
             struct Digits4 { int v[4]; };
             *(struct Digits4 *)d = *(const struct Digits4 *)kDigits;
@@ -925,7 +925,7 @@ void ItemWnd::Open() {
             for (int i = 0; i < 4; i++) {
                 digits[i].Clear();
                 if (d[i] < 0) {
-                    digits[i].resId = 0x1ECD;
+                    digits[i].resId = RES_BLANK;
                 } else {
                     digits[i].resId = (short)(d[i] + 0x1931);
                 }
@@ -964,7 +964,7 @@ void ItemWnd::ShowItem() {
         spr[1]->alpha = 0.0f;
         float pos[12];
         char buf[0x40]; // SpriteAnim_Sample writes a 0x30-byte sprite node record.
-        spr[1]->Sample(0x1ECD, (SpriteAnimSample *)pos);
+        spr[1]->Sample(RES_BLANK, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[3], pos[0], pos[1]);
         spr[1]->Sample(0x1ECF, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[4], pos[0], pos[1]);
@@ -1003,9 +1003,9 @@ void ItemWnd::ShowItem() {
             TexMgr_SetTexture(&texts[1], GetLangText(0x5D, -1), buf);
         }
         TexMgr_ApplyAlign(&texts[1]);
-        spr[1]->SetAnimParam(0x1ECF, 0x1ECD);
-        spr[1]->SetAnimParam(0x1ED1, 0x1ECD);
-        spr[1]->SetAnimParam(0x1ED3, 0x1ECD);
+        spr[1]->SetAnimParam(0x1ECF, RES_BLANK);
+        spr[1]->SetAnimParam(0x1ED1, RES_BLANK);
+        spr[1]->SetAnimParam(0x1ED3, RES_BLANK);
         texts[3].color = 0xE0202000;
         texts[4].color = 0xFFFFFF00;
         texts[5].color = 0xFFFFFF00;
@@ -1163,7 +1163,7 @@ void ItemWnd::ShowOther() {
         if (entry->type == 3) {
             TexMgr_SetTexture(&texts[0], GetLangText(0x61, -1), name);
             TexMgr_SetTexture(&texts[1], GetLangText(0x62, -1));
-            label.resId = 0x1ECD;
+            label.resId = RES_BLANK;
         } else {
             TexMgr_SetTexture(&texts[0], GetLangText(0x63, -1), name);
             TexMgr_SetTexture(&texts[1], GetLangText(0x64, -1));
@@ -1246,7 +1246,7 @@ void ItemWnd::ShowOther() {
             state = STATE_CLOSE;
             sub = 0;
             label.SetColor(0xFFFFFF00);
-            label.resId = 0x1ECD;
+            label.resId = RES_BLANK;
             TexMgr_SetTexture(&texts[0], "");
             TexMgr_SetTexture(&texts[1], "");
             TexMgr_SetTexture(&texts[2], "");
@@ -1310,7 +1310,7 @@ void ItemWnd::ShowKart() {
             TexMgr_SetTexture(&texts[0], "");
             TexMgr_SetTexture(&texts[1], "");
             label.Clear();
-            label.resId = 0x1ECD;
+            label.resId = RES_BLANK;
             label.SetColor(0xFFFFFF00);
         }
         break;
@@ -1640,14 +1640,14 @@ void clGetCoinLine::Layout(float y) {
         digits[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
     }
     int h = value / 100 % 10;
-    digits[2].resId = h != 0 ? (short)(h + 0x14BA) : 0x1ECD;
+    digits[2].resId = h != 0 ? (short)(h + 0x14BA) : RES_BLANK;
     digits[2].Show(520.5f, y - 1.0f, 1.0f);
     int t = value / 10 % 10;
     unsigned char blank = 0;
     if (t == 0 && h == 0) {
         blank = 1;
     }
-    digits[1].resId = !blank ? (short)(t + 0x14BA) : 0x1ECD;
+    digits[1].resId = !blank ? (short)(t + 0x14BA) : RES_BLANK;
     digits[1].Show(552.5f, y - 1.0f, 1.0f);
     digits[0].resId = (short)(value % 10 + 0x14BA);
     digits[0].Show(584.5f, y - 1.0f, 1.0f);
@@ -1826,7 +1826,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     text.advance = -4.0f;
     TexMgr_SetScale(&text, 0.8f, 0.8f);
     for (int i = 0; i < 5; i++) {
-        glow[i].resId = 0x1ECD;
+        glow[i].resId = RES_BLANK;
     }
 }
 void clCSSceneCoinMilage::StateSum() {
@@ -1988,7 +1988,7 @@ void NextWnd::Start(int n) {
                 digits[1].Show(217.5f, 198.0f, 1.0f);
             }
             digits[2].Clear();
-            digits[2].resId = 0x1ECD;
+            digits[2].resId = RES_BLANK;
         } else if (isEnglishVersion() == 0) {
             digits[0].Show(344.5f, 295.0f, 1.0f);
             digits[1].Show(289.5f, 295.0f, 1.0f);

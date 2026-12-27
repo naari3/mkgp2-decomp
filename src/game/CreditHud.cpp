@@ -3,6 +3,7 @@
  * active slot setter, destructor, constructor and the resource preload.
  */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
 #include "game/SpriteHandle.h"
@@ -20,10 +21,10 @@ void CreditHud::Update() {
     unsigned char free = 0;
     if (ok == 0) {
         *slash = 0x1D6D;
-        *coin10 = 0x1ECD;
-        *coin1 = 0x1ECD;
-        *per10 = 0x1ECD;
-        *per1 = 0x1ECD;
+        *coin10 = RES_BLANK;
+        *coin1 = RES_BLANK;
+        *per10 = RES_BLANK;
+        *per1 = RES_BLANK;
     } else {
         int slot = g_creditHudSlot;
         if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
@@ -46,11 +47,11 @@ void CreditHud::Update() {
         *per10 = (per / 10) % 10 + 0x1D63;
         *per1 = per % 10 + 0x1D63;
         if (*coin10 == 0x1D63) {
-            *coin10 = 0x1ECD;
+            *coin10 = RES_BLANK;
         }
         if (*per10 == 0x1D63) {
             *per10 = *per1;
-            *per1 = 0x1ECD;
+            *per1 = RES_BLANK;
         }
     }
     sprite.p->AdvanceAnim(0.0165f);

@@ -9,6 +9,7 @@
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/ItemDisplay.h"
+#include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
@@ -142,7 +143,7 @@ extern "C" {
 #include "game/Debug.h"
 }
 inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel), phase(PHASE_WAIT_START) {
-    PreloadResource(0x1ECD);
+    PreloadResource(RES_BLANK);
     PreloadResource(0x72F);
     PreloadResource(0x734);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);

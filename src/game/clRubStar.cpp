@@ -70,12 +70,12 @@ static inline bool HasFlag(KartDriver *k, unsigned long long mask) { return (k->
 clRubStar::clRubStar()
     : active(0), hold(0), hidden(1), fader(new clFloatCounter(0.0f)), text(0), kart(0), timer(0), item(-1) {
     ResCtrl rc;
-    rc.resId = 0x1ECD;
+    rc.resId = RES_BLANK;
     rc.Show(sBase.x + sOffsets[0].x, sBase.y + sOffsets[0].y, 1.0f);
     sprites[0] = new SpriteBox(&rc, 4);
     sprites[0]->SetActive(0);
     rc.Clear();
-    rc.resId = 0x1ECD;
+    rc.resId = RES_BLANK;
     rc.Show(sBase.x + sOffsets[1].x, sBase.y + sOffsets[1].y, 1.0f);
     sprites[1] = new SpriteBox(&rc, 4);
     sprites[1]->SetActive(0);
@@ -219,7 +219,7 @@ void clRubStar::Refresh() {
         if (local == 1) {
             sprites[1]->SetResource(0x14AC + slot);
         } else {
-            sprites[1]->SetResource(0x1ECD);
+            sprites[1]->SetResource(RES_BLANK);
         }
         if (name[0] != 0xFFFF) {
             text->SetTextureW(name);
