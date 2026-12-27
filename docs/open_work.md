@@ -871,7 +871,7 @@ Not in the count: auto_ONKARTHIT_block.h still declares CarObject_HandleObstacle
 
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
 
-**State 12-25 19:00Z (lane 3), biggest first.** 10 files, 1,417 bytes, 264
+**State 12-25 19:00Z (lane 3), biggest first; checked again 12-27, unchanged.** 10 files, 1,417 bytes, 264
 objects. Users are taken from the built objects' undefined symbols.
 
 | autodata | Objects | Bytes | Read by | Range / lane | Why it stays |
