@@ -1,4 +1,3 @@
-/* ---- AIItemSlot.c ---- */
 #include "game/ThinkBoxCreate.h"
 #include "game/AIItemSlot.h"
 
@@ -11,7 +10,6 @@ int AIItemSlot_GetGrantedItem(int idx) { return g_aiItemSlots[idx].grantedItem; 
 void AIItemSlot_SetGrantedItem(int idx, int v) { g_aiItemSlots[idx].grantedItem = v; }
 AIItemSlot *AIItemSlot_GetEntry(int idx) { return &g_aiItemSlots[idx]; }
 
-/* ---- AIItemSlot_SetPosition.c ---- */
 #include "game/types/AIItemSlot.h"
 
 #include "game/types/mem_fns.h"
@@ -20,7 +18,6 @@ void AIItemSlot_SetPosition(int idx, const void *src) {
     memcpy(&g_aiItemSlots[idx], src, 0xC);
 }
 
-/* ---- AIItemSlot_ResetAll.c ---- */
 #include "game/types/AIItemSlot.h"
 
 #include "game/clEnemyParam.h"

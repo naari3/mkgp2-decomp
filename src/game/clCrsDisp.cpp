@@ -413,9 +413,9 @@ void clCrsDisp::Start(int n) {
 
 extern "C" {
 const float g_crsDispPosByMode[3][2] = {
-    { 561.0f, 2.6e+02f },
-    { 561.0f, 2.6e+02f },
-    { 561.0f, 2.6e+02f }
+    { 561.0f, 260.0f },
+    { 561.0f, 260.0f },
+    { 561.0f, 260.0f }
 };
 const MapInfo kCourseMapInfo[9][3] = {
     {

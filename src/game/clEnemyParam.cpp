@@ -3836,12 +3836,7 @@ void clEnemyParam_Release(void) {
 
 inline clEnemyParam::clEnemyParam() {
     DebugPrintf("clEnemyParam _ct\n");
-    itemListIds[0] = -1;
-    itemListIds[1] = -1;
-    itemListIds[2] = -1;
-    itemListIds[3] = -1;
-    itemListIds[4] = -1;
-    itemListIds[5] = -1;
+    for (int k = 0; k < 6; k++) itemListIds[k] = -1;
 }
 
 extern "C" clEnemyParam *GetEnemyParam(void) {

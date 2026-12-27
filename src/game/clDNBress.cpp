@@ -129,32 +129,32 @@ extern const float g_dnBressStartColor[3] = {
     1.0f, 1.0f, 1.0f
 };
 extern const float g_dnBressTriggerRect[10] = {
-    2e+03f, -4.2e+03f, 5e+03f, -2e+03f, 0.6f, 0.75f, 0.6f, 7e+01f,
-    7e+01f, 7e+01f
+    2000.0f, -4200.0f, 5000.0f, -2000.0f, 0.6f, 0.75f, 0.6f, 70.0f,
+    70.0f, 70.0f
 };
 extern const Vec3f g_dnBressSpawnOrigin[2] = {
     { 3670.0f, 150.0f, -3250.0f },
     { 3880.0f, 150.0f, -2846.0f }
 };
 extern const float g_dnBressSpawnEnd[10] = {
-    3.75e+03f, 2.3e+02f, -2971.0f, 4049.0f, 2.3e+02f, -2.8e+03f, 3122.0f, 4412.0f,
-    -3.7e+03f, -2.39e+03f
+    3750.0f, 230.0f, -2971.0f, 4049.0f, 230.0f, -2800.0f, 3122.0f, 4412.0f,
+    -3700.0f, -2390.0f
 };
 
-float g_dnBressTriggerDist0 = 1e+03f;
-float g_dnBressTriggerDist1 = 1e+03f;
+float g_dnBressTriggerDist0 = 1000.0f;
+float g_dnBressTriggerDist1 = 1000.0f;
 float g_dnBressTriggerDistSq[2] = {
     g_dnBressTriggerDist0 * g_dnBressTriggerDist0,
     g_dnBressTriggerDist1 * g_dnBressTriggerDist1
 };
-float g_dnBressRangeDist0 = 8e+02f;
-float g_dnBressRangeDist1 = 1.3e+03f;
+float g_dnBressRangeDist0 = 800.0f;
+float g_dnBressRangeDist1 = 1300.0f;
 float g_dnBressRangeDistSq[2] = {
     g_dnBressRangeDist0 * g_dnBressRangeDist0,
     g_dnBressRangeDist1 * g_dnBressRangeDist1
 };
 float g_dnBressAngleA0 = 45.0f;
-float g_dnBressAngleA1 = 6e+01f;
+float g_dnBressAngleA1 = 60.0f;
 float g_dnBressAngleARad[2] = {
     -(0.017453289f * g_dnBressAngleA0),
     -(0.017453289f * g_dnBressAngleA1)

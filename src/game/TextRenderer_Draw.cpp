@@ -22,6 +22,8 @@ static const float sCellFullJp[2] = { 12.0f, 16.0f };
 static const float sCellLargeJp[2] = { 20.0f, 24.0f };
 
 extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
+    /* Text and layer kept together in one local struct: as two plain locals
+     * the register use differs from the target. */
     struct {
         const TextManager *text;
         int layer;
@@ -33,7 +35,7 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     float px, py;
     int i;
 
-    draw.text = (const TextManager *)manager;
+    draw.text = manager;
     draw.layer = layer;
     if (!isJapanese()) {
         specialAdvance = sCellNarrowEn[0];
@@ -107,11 +109,9 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     }
 }
 
-/* ---- CardChar.c ---- */
 #pragma push
 #pragma exceptions off
 extern "C" {
-/* ---- CardCharTable.c ---- */
 #include "game/types/CharEntry.h"
 
 CharEntry g_cardCharSjisTable[815] = {
@@ -956,7 +956,6 @@ unsigned short CardChar_ToGlyphCode(unsigned short c) {
     return ret;
 }
 
-/* ---- CardCharLookup.c ---- */
 #include "game/types/CharEntry.h"
 unsigned short wchar_to_card_char(const unsigned short *text) {
     unsigned short result = 0;
@@ -970,12 +969,10 @@ unsigned short wchar_to_card_char(const unsigned short *text) {
     return result;
 }
 
-/* ---- CardCharLookup_tail.c ---- */
 void CardName_ReleaseTexture(void) {}
 }
 #pragma pop
 
-/* ---- TextRenderer_GetInstance.c ---- */
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *g_textRenderer;
@@ -988,7 +985,6 @@ void *TextRenderer_GetInstance(void) {
 }
 }
 
-/* ---- TexMgr.cpp ---- */
 /*
  * The TextManager setters, 0x801F8E90..0x801F9518 (types/TextManager.h):
  * TexMgr_ApplyAlign (lays the glyphs out for the alignment), align and mode, the printf-style glyph setters (SJIS: wide glyphs below
@@ -1007,7 +1003,8 @@ extern "C" {
 #include "dolphin/os.h"
 #include "libc/stdio.h"
 #include "libc/string.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
+/* wcscpy on the game's 16-bit characters: MSL_C/wstring.h says wchar_t, which
+ * is a type of its own in C++. */
 unsigned short *wcscpy(unsigned short *, const unsigned short *);
 }
 

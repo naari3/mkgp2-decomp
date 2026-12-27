@@ -1,4 +1,3 @@
-/* ---- EnemyItemTable.c ---- */
 #include "game/types/EnemyItemReaction.h"
 #include "game/EnemyItemTable.h"
 
@@ -174,7 +173,6 @@ int EnemyItemTable_GetCooldown(EnemyItemTable *self, int idx) { return g_enemyIt
 int EnemyItemTable_GetPosture(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].posture; }
 int EnemyItemTable_GetDuration(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].duration; }
 
-/* ---- EnemyItemTable_Release.c ---- */
 #include "game/MemoryManager_Alloc.h"
 EnemyItemTable *g_enemyItemTableInstance;
 
@@ -185,7 +183,6 @@ void EnemyItemTable_Release(void) {
     g_enemyItemTableInstance = 0;
 }
 
-/* ---- EnemyItemTable_Get.c ---- */
 
 EnemyItemTable *EnemyItemTable_Get(void) {
     if (g_enemyItemTableInstance == 0) {

@@ -204,10 +204,7 @@ void FlowPanel::Draw() {
         rc.y = 240.0f;
         rc.z = 1.0f;
         color = (unsigned char)this->alpha;
-        rc.colors[0] = color;
-        rc.colors[1] = color;
-        rc.colors[2] = color;
-        rc.colors[3] = color;
+        for (int k = 0; k < 4; k++) rc.colors[k] = color;
         SpriteHandle_DrawOnce(&rc, this->layer);
     }
     if (this->labelA != 0) {

@@ -4,7 +4,7 @@
 #include "game/GameIds.h"
 /*
  * 0x80218F40..0x80219FF4: course minimap HUD (vtable clCrsDisp_vtable_804EDC2C, base
- * __vt__16clCDispInterface shared with the start countdown in anon_8021550C.cpp).
+ * __vt__16clCDispInterface shared with the start countdown in clRaceCountNum.cpp).
  *
  * sprites[0] is the course map, [1] the blinking own-kart ring, [2] the
  * own-kart marker and [3..10] the other karts in path order.

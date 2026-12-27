@@ -2,7 +2,6 @@
  * file of their own behind clAdjustment.cpp. */
 #include "game/types/clAdjustment.h"
 
-/* ---- LampTester_Draw.c ---- */
 extern "C" {
 #include "game/SpriteHandle.h"
 } /* extern "C" */
@@ -11,7 +10,6 @@ void clAdjustment::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-/* ---- LampTester_Update.cpp ---- */
 #include "game/types/ResCtrl.h"
 
 extern "C" {
@@ -29,7 +27,6 @@ void clAdjustment::Update() {
     SpriteHandle_DrawOnce(&rc, 0);
 }
 
-/* ---- LampTester_Select.c ---- */
 #pragma push
 #pragma exceptions off
 /* The selected lamp: Update indexes its resource table with it. */

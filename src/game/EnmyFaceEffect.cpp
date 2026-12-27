@@ -108,8 +108,8 @@ static const Vec3 sQuadWide[8] = {
     {-50.70222f, 0.0f, 0.0f}
 };
 static const Vec3 sQuadTop[4] = {
-    {-31.0f, 2e+01f, 0.0f},
-    {31.0f, 2e+01f, 0.0f},
+    {-31.0f, 20.0f, 0.0f},
+    {31.0f, 20.0f, 0.0f},
     {31.0f, 61.0f, 0.0f},
     {-31.0f, 61.0f, 0.0f}
 };
@@ -925,23 +925,7 @@ union FaceDrawPipe { float f32; unsigned int u32; };
 #include "dolphin/gx/GXVert.h"
 #define FIFO GXWGFifo
 extern "C" {
-/* SDK and sysdolphin functions as this unit calls them: the SDK headers need
- * MSL's <stdarg.h>, which game units do not see, and sysdolphin has no
- * header for these here (docs/open_work.md). */
-void GXSetCullMode(int);
-void GXClearVtxDesc();
-void GXSetVtxDesc(int,int);
-void GXSetVtxAttrFmt(int,int,int,int,int);
-void GXSetNumChans(int);
-void GXSetChanCtrl(int,int,int,int,int,int,int);
-void GXSetNumTevStages(int);
-void GXSetBlendMode(int,int,int,int);
-void GXSetTevOrder(int,int,int,int);
-void GXSetTevOp(int,int);
-void GXSetNumTexGens(int);
-void GXSetTexCoordGen2(int,int,int,int,int,int);
-#include "dolphin/gx/GXTransform.h"
-void GXBegin(int,int,int);
+#include <dolphin/gx.h>
 #include "sysdolphin/baselib/state.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/cobj.h"
@@ -1026,7 +1010,7 @@ static inline void FillTopFaceUV(float *uv, const float *rect) {
 }
 
 static inline void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
-    GXBegin(0x80,0,4);
+    GXBegin(GX_QUADS,GX_VTXFMT0,4);
     float z, x; x=offset->x; z=offset->z;
     float f;
     for (int k=0;k<4;++k) {
@@ -1042,7 +1026,7 @@ static inline void DrawFaceQuadCached(FaceDrawVec *p, float *uv, FaceDrawVec *of
     DrawFaceQuad(p,uv,offset,color);
 }
 static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
-    GXBegin(0x80,0,4);
+    GXBegin(GX_QUADS,GX_VTXFMT0,4);
     float f;
     for (int k=0;k<4;++k) {
         f = p[k].x; FIFO.f32=f;
@@ -1117,17 +1101,17 @@ void clEFacePoly::DrawPoly() {
         }
         return;
     }
-    GXSetCullMode(0); GXClearVtxDesc();
-    GXSetVtxDesc(9,1); GXSetVtxAttrFmt(0,9,1,4,0);
-    GXSetVtxDesc(11,1); GXSetVtxAttrFmt(0,11,0,5,0);
-    GXSetVtxDesc(13,1); GXSetVtxAttrFmt(0,13,1,4,0);
-    GXSetNumChans(1); GXSetChanCtrl(4,0,1,1,0,0,2);
-    GXSetNumTevStages(1); GXSetBlendMode(1,4,5,0);
-    GXSetTevOrder(0,0,0,4); GXSetTevOp(0,0);
-    GXSetNumTexGens(1); GXSetTexCoordGen2(0,1,4,0x3c,0,0x7d);
-    GXSetCurrentMtx(0);
+    GXSetCullMode(GX_CULL_NONE); GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS,GX_DIRECT); GXSetVtxAttrFmt(GX_VTXFMT0,GX_VA_POS,GX_POS_XYZ,GX_F32,0);
+    GXSetVtxDesc(GX_VA_CLR0,GX_DIRECT); GXSetVtxAttrFmt(GX_VTXFMT0,GX_VA_CLR0,GX_CLR_RGB,GX_RGBA8,0);
+    GXSetVtxDesc(GX_VA_TEX0,GX_DIRECT); GXSetVtxAttrFmt(GX_VTXFMT0,GX_VA_TEX0,GX_TEX_ST,GX_F32,0);
+    GXSetNumChans(1); GXSetChanCtrl(GX_COLOR0A0,0,GX_SRC_VTX,GX_SRC_VTX,0,GX_DF_NONE,GX_AF_NONE);
+    GXSetNumTevStages(1); GXSetBlendMode(GX_BM_BLEND,GX_BL_SRCALPHA,GX_BL_INVSRCALPHA,GX_LO_CLEAR);
+    GXSetTevOrder(GX_TEVSTAGE0,GX_TEXCOORD0,GX_TEXMAP0,GX_COLOR0A0); GXSetTevOp(GX_TEVSTAGE0,GX_MODULATE);
+    GXSetNumTexGens(1); GXSetTexCoordGen2(GX_TEXCOORD0,GX_TG_MTX2x4,GX_TG_TEX0,GX_IDENTITY,0,GX_PTIDENTITY);
+    GXSetCurrentMtx(GX_PNMTX0);
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj,view);
-    GXLoadPosMtxImm(view,0);
+    GXLoadPosMtxImm(view,GX_PNMTX0);
     PSMTXScale(scale,this->scale*g_faceIconScaleX,this->scale*g_faceIconScaleY,this->scale);
     PSMTXTrans(translation,this->pos.x,this->pos.y,this->pos.z);
     PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()),projection);
@@ -1195,7 +1179,7 @@ void clEFacePoly::DrawPoly() {
         color=(color&~0xff)|((int)(255.0f*this->effect->alpha)&0xff);
         DrawCachedQuads(vertexBase,uvBase,&offset,color);
     }
-    HSD_StateInvalidate(0x7e); GXSetCullMode(2);
+    HSD_StateInvalidate(0x7e); GXSetCullMode(GX_CULL_BACK);
     kind=0;
     kind+=this->effect->mode;
     if (kind!=-1) {

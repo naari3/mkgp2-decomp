@@ -31,9 +31,9 @@ void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);
 #include "game/EnemyItemTable.h"
 
 /* Tuning values, set up by the static initializer at the end of the file. */
-extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, clEnemyHitPosture_bss_806D18D8;
-extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, clEnemyHitPosture_bss_806D18EC;
-extern const float clEnemyHitPosture_bss_806D18F0, g_enemyDriveType5Speed, g_enemyDriveType6Speed, g_enemyDriveType34Accel, clEnemyHitPosture_bss_806D1900;
+extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, g_enemyUnusedAngle360;
+extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, g_enemyUnusedAngle8;
+extern const float g_enemyUnusedAngle0_8, g_enemyDriveType5Speed, g_enemyDriveType6Speed, g_enemyDriveType34Accel, g_enemyUnusedAngle5;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -878,7 +878,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
 /* Tuning values, initialised at run time by __sinit.                       */
 /* ------------------------------------------------------------------------ */
 
-/* Every value is a round number of degrees (45, 360, 720, 15, 0.8, ...).
+/* g_enemyUnusedAngle*: set up like the others, never read. Every value is a round number of degrees (45, 360, 720, 15, 0.8, ...).
  * Going through an inline function is what makes the compiler initialise
  * them at run time; the product itself is folded. */
 
@@ -890,15 +890,15 @@ extern const float g_enemyHitSmallAngle = DegToRad(45.0f);
 extern const float g_enemyHitMediumAngle = DegToRad(360.0f);
 extern const float g_enemyHitLargeAngle = DegToRad(720.0f);
 extern const float g_enemyHitFuttobiAngle = DegToRad(360.0f);
-extern const float clEnemyHitPosture_bss_806D18D8 = DegToRad(360.0f);
+extern const float g_enemyUnusedAngle360 = DegToRad(360.0f);
 extern const float g_enemyHitGaragaScale = DegToRad(1440.0f);
 extern const float g_enemyHitSlipAngle = DegToRad(720.0f);
 extern const float g_enemyWeaveLimit = DegToRad(15.0f);
 extern const float g_enemyWeaveStep = DegToRad(0.8f);
-extern const float clEnemyHitPosture_bss_806D18EC = DegToRad(8.0f);
-extern const float clEnemyHitPosture_bss_806D18F0 = DegToRad(0.8f);
+extern const float g_enemyUnusedAngle8 = DegToRad(8.0f);
+extern const float g_enemyUnusedAngle0_8 = DegToRad(0.8f);
 extern const float g_enemyDriveType5Speed = DegToRad(20.0f);
 extern const float g_enemyDriveType6Speed = DegToRad(40.0f);
 extern const float g_enemyDriveType34Accel = DegToRad(0.0f);
-extern const float clEnemyHitPosture_bss_806D1900 = DegToRad(5.0f);
+extern const float g_enemyUnusedAngle5 = DegToRad(5.0f);
 }

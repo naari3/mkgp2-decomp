@@ -1,4 +1,3 @@
-/* ---- acLib.cpp ---- */
 /* acLib reset handling. */
 #include "game/acLib_private.h"
 
@@ -53,7 +52,6 @@ extern "C" int acLibUpdateMedia(void) {
     return 0;
 }
 
-/* ---- acLib_nm1.cpp ---- */
 /* acLib JVS coin and service input polling. */
 #include "game/acLib_private.h"
 
@@ -147,7 +145,6 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     return 0;
 }
 
-/* ---- acLib_tail.cpp ---- */
 /* acLib media update, initialization and shared state. */
 #include "game/acLib_private.h"
 

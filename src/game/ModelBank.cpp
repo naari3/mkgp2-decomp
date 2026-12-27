@@ -1,5 +1,3 @@
-/* ---- ModelBank.cpp ---- */
-/* ---- ModelBank_Destroy.cpp ---- */
 /* Frees the global model bank and every model pair it holds. */
 #include "game/types/clNormal3D.h"
 
@@ -47,7 +45,6 @@ extern "C" void ModelBank_Destroy(void) {
     }
 }
 
-/* ---- ModelBank_GetInstance.cpp ---- */
 #include "game/mapobject/mapobject.h"
 /* Shared animation and model resource pool. */
 static const float animationScale[3] = {1.0f, 0.7f, 0.9f};
@@ -114,8 +111,6 @@ extern "C" ModelBank *ModelBank_GetInstance() {
     return g_modelBank;
 }
 
-/* ---- ItemModelSet.cpp ---- */
-/* ---- ItemModelSet_Destroy.cpp ---- */
 /* --- .data 0x804EB6B0..0x804EBD68: the item id to table index map, and the
  * models (item id, count) of the item boxes, ending with { -1, -1 }: three
  * sets for the service mode and three for normal play. --- */
@@ -220,7 +215,6 @@ extern "C" void ItemModelSet_Destroy(void)
     }
 }
 
-/* ---- ItemModelSet_GetInstance.cpp ---- */
 #include "game/mapobject/mapobject.h"
 #include "game/types/ObjEntry.h"
 extern "C" {

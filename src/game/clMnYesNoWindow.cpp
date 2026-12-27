@@ -30,7 +30,7 @@ extern const float kNoLabelOffsetX[3] = {
     -14.0f, 0.0f, -107.0f
 };
 extern const float kNoLabelOffsetY[3] = {
-    -94.0f, 7.0f, 9e+01f
+    -94.0f, 7.0f, 90.0f
 };
 }
 static inline clMnYesNoInterface *CastYesNoButton(clMnTaskInterface *task) {
@@ -57,10 +57,6 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
 extern "C" {
 #include "game/clFloatCntScheduler.h"
 }
-
-/*
- * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
- */
 
 
 static inline float ButtonX(const clMnYesNoInterface *button, float offset) {
@@ -127,10 +123,6 @@ static inline float TextRow(float row, float origin) {
 }
 
 /*
- * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
- */
-
-/*
  * Left-hand selector button background and update (0x80205DCC..0x8020615C).
  */
 
@@ -167,33 +159,6 @@ static inline void DrawBackground(clMnSelYes *button) {
 }
 
 /*
- * Left-hand selector credit display (0x8020615C..0x802064D8).
- */
-
-
-/*
- * Left-hand selector button and the shared button animation
- * (0x80205DCC..0x80207324).
- */
-
-/*
- * Left-hand selector button and the shared button animation
- * (0x80205DCC..0x80207324).
- */
-
-/*
- * Left-hand selector button and the shared button animation
- * (0x80205DCC..0x80207324).
- */
-
-/* Reuse the original RTTI records through the CW cast runtime. */
-extern "C" {
-extern unsigned char FlowTask_RTTI_806D02A0[8];
-extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
-extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
-}
-
-/*
  * clMnYesNoInterface base ctor and the yes/no popup service (0x80207324..0x80207E3C):
  * open/close entry points, option queries and service init/shutdown.
  */
@@ -219,12 +184,8 @@ static inline void CloseButton(clMnYesNoInterface *b) {
     }
 }
 
-/* ---- the yes/no popup service (formerly clMnYesNoManager.cpp) ---- */
-/* -inline deferred emits the functions in reverse order of definition. */
-/*
- * clMnYesNoInterface base ctor and the yes/no popup service (0x80207324..0x80207E3C):
- * open/close entry points, option queries and service init/shutdown.
- */
+/* The yes/no popup service. -inline deferred emits the functions in
+ * reverse order of definition. */
 
 #include "game/clMnYesNoWindow.h"
 
