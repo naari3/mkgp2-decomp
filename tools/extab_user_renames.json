@@ -3574,7 +3574,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "Finish__19clCSResultChallengeFv": "Delete__19clCSResultChallengeFv",
     "__dt__19VHolder<9HudResSet>Fv": "__dt__12HudResHolderFv"
   },
   "src/game/clAdjustment.cpp": {
