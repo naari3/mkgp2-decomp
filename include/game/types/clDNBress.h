@@ -28,12 +28,12 @@ struct clDNBress : clMapEffectParts {
     };
     clNormal3D *model;
     int type;
-    unsigned char xc;
+    unsigned char unusedC;  /* the unused* members are written, never read */
     clMapAnimManager *anim;
-    clNormal3D *x14;
+    clNormal3D *unusedModel14; /* deleted by the destructor, never created */
     clNormal3D *fx;
     HSD_JObj *joint;
-    float x20;
+    float unused20;
     Vec3f pos;
     Vec3f dir;
     int randIdx;
@@ -42,8 +42,8 @@ struct clDNBress : clMapEffectParts {
     int state;
     int phase;              /* the g_dnBressPhaseFrames row of the current step (0 windup, 1 breath, 2 recover); written, never read */
     int timer;
-    float x54;
-    Vec3f x58;
+    float unused54;
+    Vec3f unused58;
     unsigned char hidden;
     int breathFrame;        /* frames into the current breath loop; reseeks the animation at g_dnBressPhaseFrames[1] */
     BressParticle breath[20];   /* the breath puffs (spawn / upd) */

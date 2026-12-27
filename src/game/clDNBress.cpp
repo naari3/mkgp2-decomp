@@ -177,19 +177,19 @@ float g_dnBressSmokeSpread[2][3] = {
 
 clDNBress::clDNBress(HSD_JObj *) {
     type = 0;
-    xc = 0;
+    unusedC = 0;
     anim = 0;
-    x14 = 0;
+    unusedModel14 = 0;
     fx = 0;
     joint = 0;
-    x20 = 0.0f;
+    unused20 = 0.0f;
     randIdx = 0;
     sePlaying = 0;
     cooldown = 0;
     state = STATE_WAIT_KART;
     phase = 0;
     timer = 0;
-    x54 = 0.0f;
+    unused54 = 0.0f;
     hidden = 0;
     breathFrame = 0;
     freeSlot = 0;
@@ -241,7 +241,7 @@ clDNBress::clDNBress(HSD_JObj *) {
     }
     pos.x = pos.y = pos.z = 0.0f;
     dir.x = dir.y = dir.z = 0.0f;
-    x58.x = x58.y = x58.z = 0.0f;
+    unused58.x = unused58.y = unused58.z = 0.0f;
     if (type == 1) {
         spawn = PMF_OF(&clDNBress::SpawnFire1);
         upd = PMF_OF(&clDNBress::UpdFire1);
@@ -261,9 +261,9 @@ clDNBress::~clDNBress() {
         delete model;
         model = 0;
     }
-    if (x14) {
-        delete x14;
-        x14 = 0;
+    if (unusedModel14) {
+        delete unusedModel14;
+        unusedModel14 = 0;
     }
     if (fx) {
         delete fx;
@@ -319,7 +319,7 @@ void clDNBress::Breathe() {
         breathFrame = 0;
     }
     if (++timer >= g_dnBressPhaseFrames[1][type] * 4) {
-        x20 = 0.0f;
+        unused20 = 0.0f;
         breathFrame = 0;
         timer = 0;
         sePlaying = 0;

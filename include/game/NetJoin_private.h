@@ -122,9 +122,10 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     };
     int state;
     float time;
-    int x10;
-    int x14;
-    int x18;
+    /* unused10..18: written by the constructor, never read */
+    int unused10;
+    int unused14;
+    int unused18;
     unsigned char x1c;
     float scroll;
     unsigned char joined;
