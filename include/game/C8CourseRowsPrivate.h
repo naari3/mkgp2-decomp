@@ -5,13 +5,11 @@
 #include "game/CreditHud.h"
 struct RowLayout { short a,b,c,pad; float x,y,alternateY; };
 struct RowAnimation { int resource; float scale; };
-struct RowSpriteView { int a,b,c; float x,y,scaleX,scaleY; };
 extern "C" {
 extern RowLayout g_courseRowLayouts[];
 extern RowAnimation g_courseRowAnims[];
 }
 inline void SetRowScale(Sprite *p, float scale) {
-    RowSpriteView *v = (RowSpriteView *)p;
-    v->scaleX = scale; v->scaleY = scale;
+    p->scaleX = scale; p->scaleY = scale;
 }
 #endif
