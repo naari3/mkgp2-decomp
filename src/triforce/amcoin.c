@@ -1,3 +1,5 @@
+/* Triforce coin and credit accounting: coin chutes, credits per play, service
+ * credits, the operator settings and the coin event queue. */
 #include <triforce/amcoin_private.h>
 #include "triforce/amcoin.h"
 #include <stdio.h>

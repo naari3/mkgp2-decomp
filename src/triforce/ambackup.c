@@ -1,3 +1,5 @@
+/* Triforce baseboard backup memory: each record is kept twice with a header
+ * (id, size, checksum); reads take the copy that checks out. */
 #include <triforce/ambackup_private.h>
 #include "triforce/ambackup.h"
 

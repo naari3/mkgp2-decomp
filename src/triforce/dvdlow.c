@@ -1,6 +1,6 @@
+/* Triforce replacement for dvdlow.c: DI commands go to the AM baseboard. */
 #include "game/types/reg_args.h"
 #include "triforce/dikey.h"
-/* Triforce replacement for dvdlow.c: DI commands go to the AM baseboard. */
 #include <dolphin.h>
 #include <dolphin/dvd.h>
 
