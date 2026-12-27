@@ -13669,3 +13669,11 @@ then `python3 -I tools/helpers/remap/dropdata.py game/X.cpp OLD.json`, which
 should print `lost []`. If it lists names, `tools/helpers/remap/datamap.py
 src/game/X.cpp OLD.json OLDSRC` puts them back. Rebuild and check main.dol and
 `tools/data_key_check.py` (fixable 0).
+## A new comment at the top of a file can break a mkgp2-pc patch
+
+Many patches in mkgp2-pc `port/patches/` add `#include "game/types/port_hooks.h"`
+with a hunk `@@ -1,3 +1,4 @@`, which only applies at the start of the file.
+Before putting a new comment on line 1, dry-run that file's patch
+(`patch --dry-run -p1 < build/mkgp2-pc/port/patches/<path>.patch`); if it
+fails, put the comment after the first three lines instead (lane 2, 12-27:
+clCSScenePlayDemo.cpp, ClStream.cpp).
