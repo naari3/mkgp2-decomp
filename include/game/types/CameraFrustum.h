@@ -2,7 +2,7 @@
 #define GAME_TYPES_CAMERAFRUSTUM_H
 
 /* The view frustum Frustum_Build (Cull_SphereInFrustum.cpp) writes into a
- * clCamera at 0x3034 (clCamera::projection), returned by
+ * clCamera at 0x3034 (clCamera::frustum), returned by
  * CObj_GetFrustum. The planes pass through the eye; their normals
  * point out of the frustum, so the culling tests compare dot products of
  * a view-space point with the radius. nearZ and farZ are the negated clip

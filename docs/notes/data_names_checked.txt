@@ -2101,7 +2101,7 @@ g_challengeTextRowsNoCard
 g_cupModelResources
 g_cupSpriteResources
 g_itemClassColors
-g_itemDisplayXforms
+CSData_ItemData
 g_charaIconIds
 g_kartPreviewAnimIds
 g_resultCupModelRes

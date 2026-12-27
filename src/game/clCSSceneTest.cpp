@@ -39,12 +39,8 @@ void TaRecord_InsertResult(unsigned short *name, int title, int titleParam, int 
 void PreviewModel_ClearLists();
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
-/* CourseTables.h functions; that header is not included because it declares
- * Item_GetDisplayXform on ShowXform, and this file copies those records as
- * ParamEntry words (below). */
-struct ItemClassColor *ItemClass_GetColor(int);
-char *Chara_GetName(int id, int lang);
-int Cup_GetModelResource(int course, int mode);
+#include "game/CourseTables.h"
+#include "game/types/stCSItemData.h"
 }
 struct clCSModel;
 
@@ -67,18 +63,6 @@ struct clCSModel;
 
 #include "game/types/clCSModel.h"
 #include "game/SpriteHandle.h"
-struct ParamValues { float v[7]; };
-struct ParamPair {
-    int a, b;
-};
-struct ParamEntry {
-    ParamPair first;
-    int c;
-    ParamPair second;
-    int f;
-    float g;
-};
-extern "C" ParamEntry *Item_GetDisplayXform(int);
 
 #include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
@@ -223,11 +207,11 @@ public:
     int repeat;
     int cursor;
     int editRepeat;
-    ParamEntry *table;
+    stCSItemData *table;
     clCSPartsGetItemTest() : clCTaskInterface(0) {
         PreviewModel_InitLists();
         quit = 0; layer = 0; item = 1; model = 0;
-        table = (ParamEntry *)AllocArray(0x1e4c);
+        table = (stCSItemData *)AllocArray(277 * sizeof(stCSItemData));
         cursor = 0; editRepeat = 0;
         for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
     }
@@ -239,14 +223,14 @@ public:
         }
         DebugPrintf("static const stCSItemData CSData_ItemData[ SI_END ] = {\n");
         for (int i = 0; i < 0x115; i++) {
-            ParamValues *e = (ParamValues *)&table[i];
-            DebugPrintf("  ITEM_DATA( %ff,%ff,%ff, %ff,%ff,%ff, %ff ),\n", e->v[0], e->v[1], e->v[2], e->v[3], e->v[4], e->v[5], e->v[6]);
+            stCSItemData *e = &table[i];
+            DebugPrintf("  ITEM_DATA( %ff,%ff,%ff, %ff,%ff,%ff, %ff ),\n", e->pos.x, e->pos.y, e->pos.z, e->rot.x, e->rot.y, e->rot.z, e->scale);
         }
         DebugPrintf("};\n");
         MemoryManager_Free(table);
     }
     virtual void Update() {
-        ParamValues *p;
+        stCSItemData *p;
         int next;
         int tier;
         int overlay;
@@ -279,56 +263,56 @@ public:
             else if (next <= 0) item = 0x114;
             else item = next;
         }
-        p = (ParamValues *)&table[item];
+        p = &table[item];
         float step = 0.05f;
         if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step = 1.0f;
         if (editRepeat == 1 || editRepeat == 20) {
             switch (cursor) {
-            case 0: p->v[0] += step; break;
-            case 1: p->v[1] += step; break;
-            case 2: p->v[2] += step; break;
-            case 3: p->v[3] += step; break;
-            case 4: p->v[4] += step; break;
-            case 5: p->v[5] += step; break;
-            case 6: p->v[6] += step; break;
+            case 0: p->pos.x += step; break;
+            case 1: p->pos.y += step; break;
+            case 2: p->pos.z += step; break;
+            case 3: p->rot.x += step; break;
+            case 4: p->rot.y += step; break;
+            case 5: p->rot.z += step; break;
+            case 6: p->scale += step; break;
             }
         }
         if (editRepeat == -1 || editRepeat == -20) {
             switch (cursor) {
-            case 0: p->v[0] -= step; break;
-            case 1: p->v[1] -= step; break;
-            case 2: p->v[2] -= step; break;
-            case 3: p->v[3] -= step; break;
-            case 4: p->v[4] -= step; break;
-            case 5: p->v[5] -= step; break;
-            case 6: p->v[6] -= step; break;
+            case 0: p->pos.x -= step; break;
+            case 1: p->pos.y -= step; break;
+            case 2: p->pos.z -= step; break;
+            case 3: p->rot.x -= step; break;
+            case 4: p->rot.y -= step; break;
+            case 5: p->rot.z -= step; break;
+            case 6: p->scale -= step; break;
             }
         }
-        if (p->v[3] < 0.0f) p->v[3] += 360.0f;
-        if (p->v[3] >= 360.0f) p->v[3] -= 360.0f;
-        if (p->v[4] < 0.0f) p->v[4] += 360.0f;
-        if (p->v[4] >= 360.0f) p->v[4] -= 360.0f;
-        if (p->v[5] < 0.0f) p->v[5] += 360.0f;
-        if (p->v[5] >= 360.0f) p->v[5] -= 360.0f;
+        if (p->rot.x < 0.0f) p->rot.x += 360.0f;
+        if (p->rot.x >= 360.0f) p->rot.x -= 360.0f;
+        if (p->rot.y < 0.0f) p->rot.y += 360.0f;
+        if (p->rot.y >= 360.0f) p->rot.y -= 360.0f;
+        if (p->rot.z < 0.0f) p->rot.z += 360.0f;
+        if (p->rot.z >= 360.0f) p->rot.z -= 360.0f;
         if (!model) {
             model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
         }
         if (model) {
             model->SetScreenPos(114.0f, 358.0f);
-            model->SetPos(0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
-            model->SetRotation(0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
-            float scale = 0.02f * p->v[6];
+            model->SetPos(0.02f * p->pos.x, 0.02f * p->pos.y, 0.02f * p->pos.z);
+            model->SetRotation(0.017453292f * p->rot.x, 0.017453292f * p->rot.y, 0.017453292f * p->rot.z);
+            float scale = 0.02f * p->scale;
             model->SetScale(scale, scale, scale);
             Draw2D_TextF1(layer, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
             Draw2D_TextF1(layer, 100.0f, 50.0f, "アイテムＮＯ %03d", item);
-            Draw2D_TextF1(layer, 100.0f, 74.0f, "ＴＸ：%f", p->v[0]);
-            Draw2D_TextF1(layer, 100.0f, 98.0f, "ＴＹ：%f", p->v[1]);
-            Draw2D_TextF1(layer, 100.0f, 122.0f, "ＴＺ：%f", p->v[2]);
-            Draw2D_TextF1(layer, 100.0f, 146.0f, "ＲＸ：%f", p->v[3]);
-            Draw2D_TextF1(layer, 100.0f, 170.0f, "ＲＹ：%f", p->v[4]);
-            Draw2D_TextF1(layer, 100.0f, 194.0f, "ＲＺ：%f", p->v[5]);
-            Draw2D_TextF1(layer, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
+            Draw2D_TextF1(layer, 100.0f, 74.0f, "ＴＸ：%f", p->pos.x);
+            Draw2D_TextF1(layer, 100.0f, 98.0f, "ＴＹ：%f", p->pos.y);
+            Draw2D_TextF1(layer, 100.0f, 122.0f, "ＴＺ：%f", p->pos.z);
+            Draw2D_TextF1(layer, 100.0f, 146.0f, "ＲＸ：%f", p->rot.x);
+            Draw2D_TextF1(layer, 100.0f, 170.0f, "ＲＹ：%f", p->rot.y);
+            Draw2D_TextF1(layer, 100.0f, 194.0f, "ＲＺ：%f", p->rot.z);
+            Draw2D_TextF1(layer, 100.0f, 218.0f, "Ｓ　：%f", p->scale);
             tier = Item_GetTier(item);
             overlay = Item_GetOverlayIcon(item);
             if (tier < 0) tierSprite = -1;

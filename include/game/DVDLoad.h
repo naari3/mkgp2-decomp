@@ -11,19 +11,11 @@ struct Archive;
 extern "C" {
 #endif
 
-#ifndef DVDLOAD_OWNER /* the callers' view; DVDLoad.c defines it as `int DVDLoad_GetFileLength(const char *path)` */
 int DVDLoad_GetFileLength(const char *path);
-#endif
 struct Archive *DVDLoad_OpenAllocReadRelocSync(const char *path);
-#ifndef DVDLOAD_OWNER /* the callers' view; DVDLoad.c defines it as `unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)` */
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage);
-#endif
-#ifndef DVDLOAD_OWNER /* the callers' view; DVDLoad.c defines it as `void DVDLoad_RecordOpStart(unsigned int offset)` */
 void DVDLoad_RecordOpStart(unsigned int offset);
-#endif
-#ifndef DVDLOAD_OWNER /* the callers' view; DVDLoad.c defines it as `int DVDLoad_WaitIfSamePage(unsigned int offset)` */
 int DVDLoad_WaitIfSamePage(unsigned int offset);
-#endif
 
 #ifdef __cplusplus
 }

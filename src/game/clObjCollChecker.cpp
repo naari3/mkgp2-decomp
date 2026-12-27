@@ -1,7 +1,6 @@
 /* clObjCollChecker and CollisionObject, 0x80207E3C..0x80209330: the
  * sphere/box overlap tests, the pair test and the per-frame update of the
  * collision lists, and the collision object setters. */
-#define CLOBJCOLLCHECKER_OWNER
 #include "game/clObjCollChecker.h"
 #include "game/Collision.h"
 #include "game/CollisionObjectPrivate.h"
@@ -208,7 +207,7 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     }
 }
 
-extern "C" void CollisionMgr_Render(void) {}
+extern "C" void CollisionMgr_Render(void *self) {}
 
 /* Clears the last test's result. Parsed before Update, so its zero vector
  * is the first object of the unit's .rodata and Update's own is the second. */

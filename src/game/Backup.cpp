@@ -8,7 +8,6 @@
  * read it through. */
 
 extern "C" {
-#define BACKUP_OWNER
 #include "game/Backup.h"
 #include "triforce/acsocket.h"
 #include "game/Backup_GetMinutesSinceBoot_private.h"

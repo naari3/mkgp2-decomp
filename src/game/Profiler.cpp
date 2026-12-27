@@ -7,13 +7,12 @@
  * format buffer in that order, which two units linked one after the other
  * cannot give (the format buffer's functions come first in .text). */
 #include "game/Profiler.h"
-#include "game/types/reg_args.h"
 #include "game/types/va_list.h"
 #include "game/types/BackupData.h"
 
 extern "C" {
 /* game/CObjLineBuffer.h does not build here: it brings game/types/nsWakeup.h, which needs <memory> */
-extern unsigned char IsDisplayModeEnabled(REG_ARGS1(int mode));
+extern unsigned char IsDisplayModeEnabled(int mode);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
@@ -29,7 +28,7 @@ void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (IsDisplayModeEnabled(REG_ARGS1(channel)) && g_backupData.debugDisplay != 0) {
+    if (IsDisplayModeEnabled(channel) && g_backupData.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(g_debugTextBuffer, fmt, args);
@@ -43,7 +42,7 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (IsDisplayModeEnabled(REG_ARGS1(layer)) && g_backupData.debugDisplay != 0) {
+    if (IsDisplayModeEnabled(layer) && g_backupData.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(g_debugTextBuffer, fmt, args);

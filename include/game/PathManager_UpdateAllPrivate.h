@@ -5,11 +5,7 @@
 #include "game/types/PathCursor.h"
 #include "game/types/PathEntry.h"
 #include "game/types/KartDriver.h"
-typedef struct UpdateManager {
-    PathCursor cursor;
-    PathEntry entries[8];
-    int bonusLap;
-} UpdateManager;
+#include "game/types/PathManager.h"
 extern int g_gameMode, g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 #include "game/RaceClock.h"
 extern int g_courseObjectLap;

@@ -23,7 +23,6 @@ extern "C" {
 #include "game/FlowScene.h"
 #include "game/singleton.h"
 #include "game/types/clSceneInterface.h"
-#include "game/types/reg_args.h"
 #include "game/RankLog.h"
 #include "game/clGame.h"
 #include "game/ChoicePanelInline.h"
@@ -375,8 +374,7 @@ extern "C" {
 #include "game/CardSession.h"
 #include "game/singleton/RankLog.h"
 #include "game/MenuInputEnable.h"
-/* clGame.cpp defines it with an int argument, which the call below leaves in r3 (reg_args.h); clGame.h does not declare it */
-void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
+#include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/types/clRankLog.h"
 }
@@ -388,8 +386,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
     CardSession_Start(0);
     if (g_gameMode == GAMEMODE_VS) {
         SetSyncTarget(FLOW_ENTRY_BT);
-        PcbRole_PromoteToClientConfirmed(
-            REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
+        PcbRole_PromoteToClientConfirmed();
         PCBComm_PromoteToClientConfirmed();
         FlowSceneList *target = list.get();
         target->Add(clRsContinueTaskBT_Create(0), 0x28);

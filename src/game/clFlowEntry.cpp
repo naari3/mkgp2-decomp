@@ -154,7 +154,6 @@ void clFlowEntry::Draw() {
 }
 
 /* ---- clFlowEntry::Poll (first in .text: -inline deferred emits in reverse order) ---- */
-#include "game/types/reg_args.h"
 typedef clInputInterface InputPlayer;
 
 /* Update calls this and does not inline it: the unit is built with

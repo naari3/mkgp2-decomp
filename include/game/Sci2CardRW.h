@@ -53,9 +53,7 @@ unsigned char Sci2Card_BeginCleaning(void);
 unsigned char CardSession_PollFsmStatus(void);
 unsigned char CardSavedata_LoadShadow_TriggerUnused(void);
 int CardRW_GetSubState(void);
-#ifndef SCI2CARDRW_OWNER /* its callers ignore the result and pass an int */
-void card_save_trigger(int rewrite);
-#endif
+unsigned char card_save_trigger(unsigned char rewrite);
 unsigned char CardPrintJob_TickFontTransfer(void);
 unsigned char CardPrintJob_KickFontTransfer(void);
 unsigned char Sci2Card_PrintReceipt_PollState(void);

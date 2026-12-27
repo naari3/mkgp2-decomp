@@ -79,7 +79,7 @@ struct InputManager;
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 #include "game/CardReward.h"
-#include "game/types/ShowXform.h"
+#include "game/types/stCSItemData.h"
 #include "game/CourseTables.h"
 #include "game/ItemShowcase.h"
 
@@ -493,14 +493,14 @@ public:
         SetupRaceDefaults();
         item = CardReward_GetItem();
         if (flags & 1) {
-            ShowXform *v;
+            stCSItemData *v;
             PreviewModel_InitLists();
             v = Item_GetDisplayXform(item);
             model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
             model->SetScreenPos(114.0f, 358.0f);
-            model->SetPos(0.02f * v->pos[0], 0.02f * v->pos[1], 0.02f * v->pos[2]);
-            model->SetRotation(0.017453292f * v->rot[0], 0.017453292f * v->rot[1], 0.017453292f * v->rot[2]);
+            model->SetPos(0.02f * v->pos.x, 0.02f * v->pos.y, 0.02f * v->pos.z);
+            model->SetRotation(0.017453292f * v->rot.x, 0.017453292f * v->rot.y, 0.017453292f * v->rot.z);
             {
                 float s = 0.02f * v->scale;
                 model->SetScale(s, s, s);

@@ -27,7 +27,6 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
-#include "game/types/reg_args.h"
 #include "game/types/bitfields.h"
 #include "game/types/size_t.h"
 
@@ -563,7 +562,6 @@ extern unsigned char g_pcbLinkError;
 
 #include "game/DrawEffectPool.h"
 #include "game/Rand.h"
-void ReplayRandCursor_Reset(REG_ARGS1(void *self)); /* Rand.c's register-argument entry; game/Rand.h does not declare it */
 #include "game/PlayStats.h"
 struct InputManager;
 #include "game/InputMgr.h"
@@ -600,7 +598,7 @@ static inline void VsSeedRandom(void)
     Rand_SetSeedDebug(SyncSlot_GetRecv()->randomSeed);
     g_tamagoPickCursor = SyncSlot_GetRecv()->randomSeed;
     g_vsSharedSeed = SyncSlot_GetRecv()->randomSeed;
-    ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
+    ReplayRandCursor_Reset();
 }
 
 static inline int VsRank(KartDriver *r) { return r->humanRank; }
@@ -923,14 +921,14 @@ int clGameBattle::Update()
     }
 
     if (IsRaceStarted() == 1) {
-        float *cp0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 0);
-        float *cp1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 1);
+        Waypoint *cp0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 0);
+        Waypoint *cp1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 1);
         Vec a = {0.0f, 0.0f, 0.0f};
-        a.x = cp0[1];
-        a.z = cp0[3];
+        a.x = cp0->x;
+        a.z = cp0->z;
         Vec b = {0.0f, 0.0f, 0.0f};
-        b.x = cp1[1];
-        b.z = cp1[3];
+        b.x = cp1->x;
+        b.z = cp1->z;
         if (g_playerRenderObj->IsForwardDotBelowThreshold(&a, &b) == 1) {
             reverseFlag->SetState(1);
             stats = RankLog_Get();
@@ -948,14 +946,14 @@ int clGameBattle::Update()
             for (int i = 0; i < 4; i++) {
                 if (g_carObjects[i] != 0) {
                     KartDriver *render = g_carObjects[i]->GetDriver();
-                    float *c0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 0);
-                    float *c1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 1);
+                    Waypoint *c0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 0);
+                    Waypoint *c1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 1);
                     Vec p = {0.0f, 0.0f, 0.0f};
-                    p.x = c0[1];
-                    p.z = c0[3];
+                    p.x = c0->x;
+                    p.z = c0->z;
                     Vec q = {0.0f, 0.0f, 0.0f};
-                    q.x = c1[1];
-                    q.z = c1[3];
+                    q.x = c1->x;
+                    q.z = c1->z;
                     if (render->IsForwardDotBelowThreshold(&p, &q) == 1) {
                         RaceVoice_TickOvertakeTimer(render->raceSlot);
                     } else {
@@ -1078,7 +1076,7 @@ int clGameBattle::Update()
                                    g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,
                                                            g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
+            SetRaceResultLatestPtr((void *)g_raceResultCode);
             hud->ShowFinish();
             scene->SetMode(1);
             if (g_finalRacePosition == 0) {

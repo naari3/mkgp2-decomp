@@ -8,7 +8,6 @@
  * the data definitions come first, in address order. The whole file is
  * C++; the functions and data the rest of the game names unmangled are in
  * extern "C" blocks. */
-#define CLGAME_OWNER
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/GameIds.h"
@@ -6623,13 +6622,13 @@ void SetLocalPcbRole(int role)
     g_isPcbHost = role == 1;
 }
 
-int PcbRole_PromoteToClientConfirmed(int arg)
+/* sic: no return value after the store (the only caller ignores it). */
+int PcbRole_PromoteToClientConfirmed(void)
 {
     if (g_localPcbRole < 2 || g_localPcbRole > 4) {
         return 0;
     }
     g_localPcbRole = 5;
-    return arg;
 }
 
 void SetKartVariant(int v)

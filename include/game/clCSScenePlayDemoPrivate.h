@@ -9,7 +9,6 @@
 #include "game/LakituStart.h"
 #include "game/RaceContext.h"
 #include "game/Scene3D.h"
-#include "game/types/reg_args.h"
 #include "game/clItemBoxManager.h"
 #include "game/LapBanner.h"
 
@@ -48,8 +47,7 @@ void DebugDraw_ScreenFill(clCamera *scene, int r, int g, int b, int a, int addit
 #include "game/singleton/ItemBoxManager.h"
 #include "game/singleton/ScreenEffect.h"
 
-/* What Path_LookupCheckpointOffset returns: a path point, position at +4. */
-struct PathCheckpoint { int pad0; float x, y, z; };
+#include "game/types/PathCursor.h"
 
 extern "C" {
 extern int g_battleRouletteCounter, g_raceResultCode;
@@ -64,11 +62,9 @@ float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, in
 unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ThinkBoxCreate.h"
-PathCheckpoint *Path_LookupCheckpointOffset(struct PathManager *path, int kartIndex,
-                                            int offsetDelta);
+#include "game/PathManager.h"
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
-void PathManager_UpdateAll(struct PathManager *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
 #include "game/ISESlot.h"
@@ -105,9 +101,8 @@ extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_ka
 extern DemoRaceLimits DEMO[8][6];
 void SpriteHandle_ResetAll();
 void EnemyItemDegu_ResetItemCycle();
-void ReplayRandCursor_Reset(REG_ARGS1(void *)); /* the callee ignores its parameter */
+#include "game/Rand.h"
 void srand(unsigned int seed);
-void Rand_SetSeedDebug(int);
 unsigned char RandSeedDebug_SetEnable(unsigned char);
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);

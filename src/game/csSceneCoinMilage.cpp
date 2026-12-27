@@ -49,12 +49,6 @@ template <class T> struct Own {
 
 #include "game/types/clCSOrgKartModel.h"
 
-struct KartPose {
-    float pos[3];
-    float rot[3];
-    float scale;
-};
-
 struct ItemPose {
     float x, y;
     float rot[3];
@@ -80,10 +74,8 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
-/* Not from CourseTables.h: this unit reads Item_GetDisplayXform's result as
- * a KartPose (the header says ShowXform *). */
-void ItemClass_GetColor(int id);
-const char *Chara_GetName(int id, int lang);
+#include "game/CourseTables.h"
+#include "game/types/stCSItemData.h"
 #include "game/GetLangText.h"
 
 
@@ -100,7 +92,6 @@ const char *Chara_GetName(int id, int lang);
 #include "game/PlayerData.h"
 }
 
-KartPose *Item_GetDisplayXform(int id); /* see the note above (CourseTables.h) */
 
 /* Coin mileage display poses and diagnostic resource pool. */
 /* Three zero floats next to the table in .rodata. Nothing reads them
@@ -1849,7 +1840,7 @@ void clCSSceneCoinMilage::StateSum() {
     sum->value = counter;
 }
 inline void ItemWnd::LoadItem() {
-    KartPose *pose = Item_GetDisplayXform(itemId);
+    stCSItemData *pose = Item_GetDisplayXform(itemId);
     if (kart) {
         delete kart;
         kart = 0;
@@ -1857,8 +1848,8 @@ inline void ItemWnd::LoadItem() {
     kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
     kart->SetScreenScale(0.0f, 1.0f);
     kart->SetScreenPos(200.0f, 262.0f);
-    kart->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
-    kart->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
+    kart->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
+    kart->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
     float s = 0.02f * pose->scale;
     kart->SetScale(s, s, s);
     TextManager tmp;

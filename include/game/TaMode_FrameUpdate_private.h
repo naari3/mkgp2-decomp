@@ -25,7 +25,7 @@ long long OSGetTime(void);
 #include "game/clGame.h"
 #include "game/CalcSoundDirection.h"
 int GetCoinMilage(PlayerData *playerData);
-void PathManager_UpdateAll(PathManager *path);
+#include "game/PathManager.h"
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void ItemObjectManager_Update(void);

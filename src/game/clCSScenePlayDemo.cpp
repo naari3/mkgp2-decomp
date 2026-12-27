@@ -66,7 +66,6 @@ static inline int *GetDemoItemList() {
     return GetEnemyParam()->GetItemList(mode, cup, round, 0);
 }
 
-#include "game/types/reg_args.h"
 
 
 /* 0x801634C4..0x8016504C: the attract part, the scene and the race they both
@@ -157,7 +156,7 @@ DemoRace::DemoRace(int demo, int record) {
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
     EnemyItemDegu_ResetItemCycle();
-    ReplayRandCursor_Reset(REG_ARGS1(0));
+    ReplayRandCursor_Reset();
     ProcessSystemTick(0);
     unsigned int *oldSeed = HSD_RandSeedPtr;
     HSD_RandSeedPtr = (unsigned int *)this;
@@ -377,8 +376,8 @@ unsigned char DemoRace::Tick() {
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
     RankingMgr_UpdatePositions(this->ai);
     if ((unsigned char)IsRaceStarted() == 1) {
-        PathCheckpoint *a = Path_LookupCheckpointOffset(this->paths, 0, 0);
-        PathCheckpoint *b = Path_LookupCheckpointOffset(this->paths, 0, 1);
+        Waypoint *a = Path_LookupCheckpointOffset(this->paths, 0, 0);
+        Waypoint *b = Path_LookupCheckpointOffset(this->paths, 0, 1);
         Vec v = demoZero1;
         v.x = a->x;
         v.z = a->z;
@@ -423,7 +422,7 @@ unsigned char DemoRace::Tick() {
             g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
+            SetRaceResultLatestPtr((void *)g_raceResultCode);
             this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
                 this->flag->SetKartDriver(g_carObjects[0]->GetDriver());

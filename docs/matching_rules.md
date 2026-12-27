@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-27 23:05Z: one prototype per function, the definition's. The
+  `*_OWNER` switches ("the callers' view") and `REG_ARGSn` are gone: in every
+  case either the definition or the callers' declaration was wrong. When the
+  two disagree, try the definition's signature in the callers, then the
+  callers' in the definition; passing an argument MWCC already holds in the
+  register costs nothing.
 - 2026-12-27 22:40Z: a function whose callers pass a `Vec` by value takes it
   by value: one prototype, `f(self->position)` at every call. The pointer
   definitions, `Vec tmp = x; f(&tmp)`, the `_ByValue` / `_ByAddress` pairs,

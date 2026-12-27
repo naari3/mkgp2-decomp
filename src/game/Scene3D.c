@@ -120,7 +120,7 @@ clCamera::clCamera(const char *name) {
             farClip = HSD_CObjGetFar(cobj);
             if (HSD_CObjGetProjectionType(cobj) == 1) {
                 float aspect = HSD_CObjGetAspect(cobj);
-                Frustum_Build(projection, 0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip,
+                Frustum_Build(&frustum, 0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip,
                             farClip);
             } else {
                 DebugPrintf("************************************** \n");
@@ -147,7 +147,7 @@ unsigned char clCamera::Ready() {
 
 void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
-    Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), projection);
+    Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), &frustum);
 }
 
 void clCamera::Render() { HSD_CObjEndCurrent(); }
@@ -279,7 +279,7 @@ int clCamera::SetPerspective(float fov, float aspectIn) {
     HSD_CObjSetPerspective(this->cobj, fov, aspectIn);
     if (HSD_CObjGetProjectionType(this->cobj) == 1) {
         aspect = HSD_CObjGetAspect(this->cobj);
-        Frustum_Build(this->projection, 0.017453292f * HSD_CObjGetFov(this->cobj), aspect,
+        Frustum_Build(&this->frustum, 0.017453292f * HSD_CObjGetFov(this->cobj), aspect,
                     this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the
@@ -346,7 +346,7 @@ int clCamera::SetFarClip(float farPlane)
     this->farClip = farPlane;
     if (HSD_CObjGetProjectionType(this->cobj) == 1) {
         aspect = HSD_CObjGetAspect(this->cobj);
-        Frustum_Build(this->projection, 0.017453292f * HSD_CObjGetFov(this->cobj),
+        Frustum_Build(&this->frustum, 0.017453292f * HSD_CObjGetFov(this->cobj),
                     aspect, this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the

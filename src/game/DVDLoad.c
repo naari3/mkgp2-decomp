@@ -1,4 +1,3 @@
-#define DVDLOAD_OWNER
 #include "game/DVDLoad.h"
 #include "game/types/DVDFileInfo.h"
 #include "game/DVDLoad_ReadChunkHandle_private.h"

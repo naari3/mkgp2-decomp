@@ -18,7 +18,6 @@
  * hold expanded calls of functions with a higher address. Functions marked
  * "no symbol" are expanded everywhere; their names are guesses.
  */
-#define PCBCHECK_OWNER
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
 #include "game/types/CourseSelectEntry.h"
@@ -40,7 +39,6 @@
 #include "game/TCPListenPoll.h"
 #include "game/PcbConn.h"
 #include "game/PcbListener.h"
-#include "game/types/reg_args.h"
 #include "game/types/mem_fns.h"
 #include "game/os_time.h"
 #include "game/MemoryManager_Alloc.h"
@@ -105,7 +103,6 @@ struct CardPointers { CardRow *row[4]; };
 extern "C" {
 int rand(void); /* MSL's; its headers are not on the game's include path */
 int CardSnapshot_ResolveCommonItems(CardRow **rows);
-void DisplayContext_Init(REG_ARGS1(void *self)); /* register-argument view (game/types/reg_args.h): the constructor of BootDispatcher's DisplayContext, called with the buffer still in r3 */
 
 /* .sbss 0x806D1188..0x806D11D0 */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */

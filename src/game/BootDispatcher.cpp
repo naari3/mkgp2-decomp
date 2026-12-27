@@ -3,7 +3,6 @@
  * VBlank.c: their bytes stand between the boot variables in
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
  * and BackupBuffer_InitAsTexture.c. */
-#define BOOTDISPATCHER_OWNER
 #include "game/BootDispatcher.h"
 #include <dolphin/os.h>
 #include "game/GameIds.h"
@@ -105,7 +104,7 @@ extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
 /* The frame end (Frame.c, ServiceButton_Handler) copies this colour into
  * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
-void Frame_SetClearColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+void Frame_SetClearColor(int r, int g, int b, int a) {
     g_frameClearColor.r = r;
     g_frameClearColor.g = g;
     g_frameClearColor.b = b;
@@ -116,7 +115,7 @@ unsigned char BootDeviceCheck_Get(void) {
     return g_bootDeviceCheck;
 }
 
-int CardRw_IsOn(void) {
+unsigned char CardRw_IsOn(void) {
     if (g_cardRwAvailable == 0) {
         return 0;
     }
@@ -600,7 +599,7 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
     }
 }
 
-extern "C" int HeapStats_DumpForTag(const char *tag)
+extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
 {
     long total;
     long used;
