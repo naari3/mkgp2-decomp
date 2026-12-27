@@ -17,8 +17,10 @@
 #include "game/types/clCSPlayDemoDeleteView.h"
 #include "game/types/clScreenEffect.h"
 
-// Course demo speed curves, followed by the replay configuration pool.
-extern "C" const float Scene_80164614_rodata_80369798[255] = {
+/* The 255-float table many units carry at the head of their .rodata (an
+ * unused static of some shared header; see docs/notes/rtti_classes.md and
+ * car.cpp's sSpeedCurves). */
+extern "C" const float playDemoCurves[255] = {
     1.0f, 0.699999988f, 0.899999976f, 0.0f, 0.0f, 500.0f, 66.6666718f, 1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
     66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f, 1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
     66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f, 1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,

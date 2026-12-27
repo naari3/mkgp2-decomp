@@ -3903,3 +3903,4 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 - src/game/clCSPartsPlayDemo.cpp is in clCSScenePlayDemo.cpp.
 - src/game/autodata/rodata_8032D270.c (the debug scenes' class names) is in
   DbgMenu.cpp.
+- 2026-12-27 lane 2: data Scene_80164614_rodata_80369798 → playDemoCurves (clCSScenePlayDemo.cpp).
