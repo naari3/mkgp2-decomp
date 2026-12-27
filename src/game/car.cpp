@@ -709,19 +709,8 @@ static inline void KartDriver_TakeCoins(KartDriver *driver, int count)
     driver->coins = left;
 }
 
-static inline float KartItem_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        x = y;
-    }
-    return x;
-}
-static inline float KI_len3(const float *p) { return KartItem_sqrtf(p[2] * p[2] + (p[0] * p[0] + p[1] * p[1])); }
+#include "game/MathInline.h"
+static inline float KI_len3(const float *p) { return MathInline_sqrtf(p[2] * p[2] + (p[0] * p[0] + p[1] * p[1])); }
 /* The item effects and the state block: inline functions in files of their
  * own. They are too large to be expanded, so each is generated behind its
  * first user (docs/thread_tips.md, "car.cpp: tables in the original order"). */
@@ -770,7 +759,7 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
     mv->movementOffset.x += v[0];
     mv->movementOffset.y += v[1];
     mv->movementOffset.z += v[2];
-    len = KartItem_sqrtf(mv->movementOffset.x * mv->movementOffset.x + mv->movementOffset.y * mv->movementOffset.y + mv->movementOffset.z * mv->movementOffset.z);
+    len = MathInline_sqrtf(mv->movementOffset.x * mv->movementOffset.x + mv->movementOffset.y * mv->movementOffset.y + mv->movementOffset.z * mv->movementOffset.z);
     if (len > mv->movementOffset.scale) {
         float k = mv->movementOffset.scale / len;
         mv->movementOffset.x *= k;
@@ -783,7 +772,7 @@ static inline void KI_sub3(float *o, float x, float y, float z, const float *q) 
 
 /* Returns the length the vector had. */
 static inline float TickNormalize(Vec3c *v) {
-    float len = KartItem_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
         return 0.0f;
@@ -861,7 +850,7 @@ static inline void PfsVecSet(Vec3c *v, float x, float y, float z) { v->x = x; v-
 static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) { PfsVecSet(d, s->x, s->y, s->z); }
 static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) { float x = a->y * b->z - a->z * b->y; float y = a->z * b->x - a->x * b->z; float z = a->x * b->y - a->y * b->x; PfsVecSet(o, x, y, z); }
 static inline void PfsVecNormalize(Vec3c *v) {
-    float len = KartItem_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
+    float len = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
     } else {
