@@ -1,4 +1,5 @@
-/* clDKFallSound: waterfall sound positions collected from child joints. */
+/* clDKFallSound (0x8016A2C0..0x8016A654): waterfall sound positions collected
+ * from child joints. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"

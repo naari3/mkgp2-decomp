@@ -1,4 +1,5 @@
-/* clFlowClass: deferred original unit, definitions follow reverse text order. */
+/* clFlowClass (0x801C1F88..0x801C3470): deferred original unit, definitions
+ * follow reverse text order. */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"

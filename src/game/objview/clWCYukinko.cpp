@@ -1,5 +1,6 @@
-/* clWCYukinko: deferred definitions follow reverse target address order.
- * The compiler owns the class vtable, base list, RTTI and type names. */
+/* clWCYukinko (0x80197F24..0x80198ABC): deferred definitions follow reverse
+ * target address order. The compiler owns the class vtable, base list, RTTI
+ * and type names. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"

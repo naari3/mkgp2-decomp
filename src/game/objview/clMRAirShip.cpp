@@ -1,5 +1,6 @@
-/* clMRAirShip: deferred generation emits these definitions in reverse order.
- * Class tables, RTTI records and name strings are compiler-generated. */
+/* clMRAirShip (0x801869F8..0x80187754): deferred generation emits these
+ * definitions in reverse order. Class tables, RTTI records and name strings
+ * are compiler-generated. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"

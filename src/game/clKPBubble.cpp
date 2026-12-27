@@ -1,6 +1,6 @@
-/* clKPBubble: placed bubbles and their shadow particles.
- * Deferred compilation emits the definitions in reverse source order.
- */
+/* clKPBubble (0x8016CC04..0x8016D79C): placed bubbles and their shadow
+ * particles. Deferred compilation emits the definitions in reverse source
+ * order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"

@@ -1,5 +1,6 @@
-/* clKPThunder: deferred emission puts Draw, Update, destructor, constructor
- * in target order. RTTI, base list and vtable are compiler-emitted. */
+/* clKPThunder (0x8016FE44..0x801706C8): deferred emission puts Draw, Update,
+ * destructor, constructor in target order. RTTI, base list and vtable are
+ * compiler-emitted. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPThunder.h"
 extern "C" {
