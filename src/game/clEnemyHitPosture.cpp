@@ -706,21 +706,21 @@ void DriveBehavior::Update() {
                 remaining = queue.front().duration;
                 item = queue.front().item;
                 switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
-                case 3:
-                case 4:
+                case DRIVE_WEAVE:
+                case DRIVE_WEAVE_B:
                     direction = 1;
                     speedScale = 0.0f;
                     acceleration = g_enemyDriveType34Accel;
                     break;
-                case 5:
+                case DRIVE_VEER_20:
                     speedScale = g_enemyDriveType5Speed;
                     break;
-                case 6:
+                case DRIVE_VEER_40:
                     speedScale = g_enemyDriveType6Speed;
                     break;
-                case 10:
+                case DRIVE_SHRINK:
                     break;
-                case 11:
+                case DRIVE_SQUASH:
                     phase = 0.0f;
                     break;
                 }
@@ -754,22 +754,22 @@ void DriveBehavior::QueueItemReaction(int id) {
     }
     if (remaining <= 0 && item == 0) {
         switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), id)) {
-        case 3:
-        case 4:
+        case DRIVE_WEAVE:
+        case DRIVE_WEAVE_B:
             direction = 1;
             speedScale = 0.0f;
             acceleration = g_enemyDriveType34Accel;
             break;
-        case 5:
+        case DRIVE_VEER_20:
             speedScale = g_enemyDriveType5Speed;
             break;
-        case 6:
+        case DRIVE_VEER_40:
             speedScale = g_enemyDriveType6Speed;
             break;
-        case 11:
+        case DRIVE_SQUASH:
             phase = 0.0f;
             break;
-        case 10:
+        case DRIVE_SHRINK:
             break;
         }
         p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), id);
@@ -795,7 +795,7 @@ void DriveBehavior::ApplyDriveType(int item) {
     limit = g_enemyWeaveLimit;
     step = g_enemyWeaveStep;
     switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
-    case 3: {
+    case DRIVE_WEAVE: {
         float current = speedScale;
         if (current > limit) {
             direction = -1;
@@ -806,7 +806,7 @@ void DriveBehavior::ApplyDriveType(int item) {
         speed = step * direction + speedScale;
         break;
     }
-    case 4: {
+    case DRIVE_WEAVE_B: {
         float current = speedScale;
         if (current > limit) {
             direction = -1;
@@ -817,13 +817,13 @@ void DriveBehavior::ApplyDriveType(int item) {
         speed = step * direction + speedScale;
         break;
     }
-    case 5:
+    case DRIVE_VEER_20:
         speed = g_enemyDriveType5Speed;
         break;
-    case 6:
+    case DRIVE_VEER_40:
         speed = g_enemyDriveType6Speed;
         break;
-    case 7: {
+    case DRIVE_WEAVE_KEEP: {
         float current = speedScale;
         if (current > limit) {
             direction = -1;
@@ -834,18 +834,18 @@ void DriveBehavior::ApplyDriveType(int item) {
         speed = step * direction + speedScale;
         break;
     }
-    case 8:
+    case DRIVE_ITEM_LOCK:
         itemLocked = 1;
         break;
-    case 9:
+    case DRIVE_NO_SPIN:
         noSpin = 1;
         break;
-    case 10:
+    case DRIVE_SHRINK:
         mtx.m[0][0] = 0.75f;
         mtx.m[1][1] = 0.75f;
         mtx.m[2][2] = 0.75f;
         break;
-    case 11: {
+    case DRIVE_SQUASH: {
         float wave;
         float first;
         phase += 0.008333334f;
@@ -860,7 +860,7 @@ void DriveBehavior::ApplyDriveType(int item) {
         mtx.m[1][1] = wave;
         break;
     }
-    case 12:
+    case DRIVE_SPIN:
         if (!spin) {
             spin = 1;
         }
