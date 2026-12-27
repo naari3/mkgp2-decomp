@@ -850,7 +850,7 @@ extern "C"{
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec from, Vec to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
 #define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
-int Item_GetCategory(int);
+#include "game/ItemUnlockGrid.h"
 }
 static inline void Decrement(int timer, int &result) {
     result = timer;
@@ -1137,7 +1137,6 @@ extern "C"{
 #ifdef __MWERKS__
 extern unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
 #endif
-extern int Item_GetCategory(int);
 void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) {
     clEnemyThink *ctrl = Read_U32[kart];
     AIPairRecord *record = &g_aiPairRecords[kart];
