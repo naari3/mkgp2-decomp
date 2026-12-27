@@ -176,8 +176,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     ItemObject_TickTimers(w->timers);
 }
 
-static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
+#include "game/byvalue/Vec3_Lerp.h"
 #include "game/Item_WaraiBukuro.h"
 
 
