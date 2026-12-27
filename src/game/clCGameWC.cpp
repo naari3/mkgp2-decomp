@@ -99,8 +99,6 @@ extern const RCQuadPtsC g_reverseStartQuad = {
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
 
-#define RCF(x) (*(const float *)&(x))
-
 static inline unsigned char RC_InsideStartQuad(Vec *p, float *n)
 {
     float dx = p->x - g_reverseStartQuad.p[1][0];
