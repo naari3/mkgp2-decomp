@@ -467,7 +467,7 @@ struct clCSSceneCoinMilage : clSceneInterface {
     int earned;
     int bonus1;
     int bonus2;
-    int pad3E4;
+    int unused3E4; /* never read or written */
     int perfectCoins;
     unsigned char hasPerfect;
     unsigned char hasBonus1;

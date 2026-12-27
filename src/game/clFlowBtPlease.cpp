@@ -83,11 +83,9 @@ public:
     float y;
     short resource;
     unsigned char hideMark;
-    char padEF;
     TextManager text0, text1, text2;
     float labelPos[4][2];
     unsigned char alternate;
-    char pad7A1;
     short labelA, labelB;
     unsigned char labelVariant;
 };
