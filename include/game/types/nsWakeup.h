@@ -70,8 +70,8 @@ int Sci2Card_ClassifyStatusToCode();
 unsigned char Sci2Card_IsCardInReader();
 unsigned char Sci2Card_BeginSpace();
 unsigned char Sci2Card_WaitPingStatus();
-void ServiceLatchAux96_Set(int);
-void ServiceLatchAux97_Set(int);
+void CardRwCheckFailed_Set(int);
+void CameraCheckFailed_Set(int);
 #include "game/BootDispatcher.h"
 void CameraAvailable_Set(int);
 void ServiceMenuOpen_Set(int);

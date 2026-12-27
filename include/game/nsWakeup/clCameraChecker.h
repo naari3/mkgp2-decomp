@@ -19,7 +19,7 @@ struct clCameraChecker : clInterface {
         CameraObject *self=this;
         if (self->timeout-- < 0) {
             self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); self->result=1;
-            ServiceLatchAux97_Set(1); CameraOff_Set(1);
+            CameraCheckFailed_Set(1); CameraOff_Set(1);
             DebugPrintf(g_cameraCheckTimeoutMsg); ServiceMenuOpen_Set(1);
             return CHECK_ERROR;
         }

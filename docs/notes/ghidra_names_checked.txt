@@ -1436,3 +1436,5 @@ KartAudioChannel_PlayJumpSE
 KartItemAudio_StopSEByItemId
 KartItemAudio_PlayHitConfirmSE
 KartItemAudio_PlayThrowConfirmSE
+CameraCheckFailed_Set
+CardRwCheckFailed_Set

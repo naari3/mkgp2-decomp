@@ -130,7 +130,7 @@ struct clCardPrinterChecker : clInterface {
         PrintObject *self=this;
         self->error=Sci2Card_ClassifyStatusToCode();
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitHandle); self->result=1;
-        ServiceLatchAux96_Set(1); CardRwOff_Set(1); ServiceMenuOpen_Set(1);
+        CardRwCheckFailed_Set(1); CardRwOff_Set(1); ServiceMenuOpen_Set(1);
         return CHECK_ERROR;
     }
     virtual ~clCardPrinterChecker();
