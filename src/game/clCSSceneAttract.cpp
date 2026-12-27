@@ -970,9 +970,9 @@ public:
     float alpha;
     int mode;
     unsigned char logo;
-    Sprite *sprA;
-    Sprite *sprB;
-    float width;
+    Sprite *banner;
+    Sprite *ticker;     /* the scrolling text line (region-specific sprite) */
+    float width;        /* the ticker's length in pixels */
 };
 
 class clCSPartsRogo2 : public clCSSceneAttract::clTaskInterface {
@@ -3220,15 +3220,15 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
         logo = 1;
         cam = 0;
     }
-    sprA = new Sprite(0x1AE, 1, 0);
-    if (sprA != 0) {
-        sprA->SetPos(320.0f, 137.0f);
+    banner = new Sprite(0x1AE, 1, 0);
+    if (banner != 0) {
+        banner->SetPos(320.0f, 137.0f);
     }
     if (Backup_GetRegion() == 0) {
-        sprB = new Sprite(0x13D, 1, 0);
+        ticker = new Sprite(0x13D, 1, 0);
         width = 450.0f;
     } else {
-        sprB = new Sprite(0x10B, 1, 0);
+        ticker = new Sprite(0x10B, 1, 0);
         width = 790.0f;
     }
 }
@@ -3248,13 +3248,13 @@ void clCSPartsNamcam2::Update() {
         Draw2D_Sprite(6, 320.0f, 160.0f, 0x50D, 0);
     }
     SprSlot_ClearAll();
-    if (sprA != 0) {
-        sprA->AdvanceAnim(0.0165f);
+    if (banner != 0) {
+        banner->AdvanceAnim(0.0165f);
     }
-    if (sprA != 0) {
-        sprA->Draw();
+    if (banner != 0) {
+        banner->Draw();
     }
-    if (sprB != 0) {
+    if (ticker != 0) {
         scroll += 4.0f;
         if (640.0f + width < scroll) {
             scroll = 0.0f;
@@ -3262,11 +3262,11 @@ void clCSPartsNamcam2::Update() {
         {
             float ofs = 0.0f;
             float left = 640.0f + width - scroll - width;
-            sprB->SetPos(left + ofs, 409.0f);
-            sprB->rot = ofs;
+            ticker->SetPos(left + ofs, 409.0f);
+            ticker->rot = ofs;
         }
-        sprB->AdvanceAnim(0.0165f);
-        sprB->Draw();
+        ticker->AdvanceAnim(0.0165f);
+        ticker->Draw();
     }
     cam = this->cam;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
@@ -3345,11 +3345,11 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
         cam->Stop();
         delete cam;
     }
-    if (sprA != 0) {
-        delete sprA;
+    if (banner != 0) {
+        delete banner;
     }
-    if (sprB != 0) {
-        delete sprB;
+    if (ticker != 0) {
+        delete ticker;
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
