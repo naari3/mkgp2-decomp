@@ -1,10 +1,10 @@
 /*
  * The player card record, 0x801D43C4..0x801D5C88: card_unpack, the card
  * version check and PlayerData_LoadFromCard, card_pack, and the cup rank
- * and streak accessors. They print from one message pool (PlayerData_GrantItem_rodata_8039C718,
- * defined in PlayerData::GrantItem.c), so this file and the PlayerData
- * units after it are probably one file in the original;
- * PlayerData_AllCupsCleared3rd (GC/1.2.5n) sits between them.
+ * and streak accessors. They print from card2.cpp's constant pool
+ * (PlayerData_GrantItem_rodata_8039C718), so this file and card2.cpp are
+ * probably one file in the original; PlayerData_AllCupsCleared3rd
+ * (GC/1.2.5n) sits between them.
  */
 /* card_unpack: restores the player record from an unpacked card bitpack. */
 typedef unsigned char u8;
