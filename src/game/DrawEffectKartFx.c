@@ -2544,7 +2544,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     Vec slide;
     KartFxState *payload;
 
-    payload = (KartFxState *)&self->children[0]->target;
+    payload = KartFx_StateOf(self->children[0]);
 
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
 
@@ -5160,7 +5160,7 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     if (self == 0) {
         return;
     }
-    fx = (KartFxState *)&self->target;
+    fx = KartFx_StateOf(self);
     KartFx_Release(&fx->horn, 1);
     KartFx_Release(&fx->drift, 1);
     KartFx_Release(&fx->streak, 1);
@@ -5193,36 +5193,36 @@ void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right
 {
     if (self != 0) {
         left += right;
-        ((KartFxState *)&self->target)->charge = left / 2.0f;
+        KartFx_StateOf(self)->charge = left / 2.0f;
     }
 }
 
 void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->state[0] = left;
-        ((KartFxState *)&self->target)->state[1] = right;
+        KartFx_StateOf(self)->state[0] = left;
+        KartFx_StateOf(self)->state[1] = right;
     }
 }
 
 void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->auxAccel = value;
+        KartFx_StateOf(self)->auxAccel = value;
     }
 }
 
 void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->active = value;
+        KartFx_StateOf(self)->active = value;
     }
 }
 
 void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->strength = value;
+        KartFx_StateOf(self)->strength = value;
     }
 }
 
@@ -5242,7 +5242,7 @@ void KartFx_MasterTick(DrawEffect *self)
     DrawEffect *eff;
     int enabled;
 
-    fx = (KartFxState *)&self->target;
+    fx = KartFx_StateOf(self);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         Mtx44_GetTranslation_RowMajor(&fx->prevRoot, KartDriver_GetKartRootMtx(fx->kart));
