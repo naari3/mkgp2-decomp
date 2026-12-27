@@ -175,10 +175,10 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     }
     switch (self->mode) {
     case 4:
-        self->rotation.x = BuildOrientationFromYaw((-0.052359864f) + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
         break;
     case 7:
-        self->rotation.x = BuildOrientationFromYaw((-0.052359864f) + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
         break;
     case 9:
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);

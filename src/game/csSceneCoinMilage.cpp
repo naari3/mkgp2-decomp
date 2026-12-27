@@ -662,7 +662,7 @@ void clGetCoinLine::Draw() {
         SpriteHandle_DrawSingleLayer(1);
         if (model != 0) {
             model->SetScreenPos(x - 285.0f, 23.0f + y);
-            model->SetPos(0.0f, 0.0f, (-2.0f));
+            model->SetPos(0.0f, 0.0f, -2.0f);
             model->SetRotation(0.0f, 0.017453292f * rot, 0.0f);
             model->SetScale(0.015f, 0.015f, 0.015f);
             model->Draw();
@@ -712,7 +712,7 @@ ItemWnd::ItemWnd()
     fade.Show(320.0f, 240.0f, 1.0f);
     fade.SetColor(0);
     for (int i = 0; i < 3; i++) {
-        texts[i].advance = (-3.0f);
+        texts[i].advance = -3.0f;
         texts[i].font = 1;
         TexMgr_SetAlign(&texts[i], 1);
     }
@@ -725,7 +725,7 @@ ItemWnd::ItemWnd()
         TexMgr_SetPos(&texts[1], 350.0f, 365.0f);
         TexMgr_SetPos(&texts[2], 350.0f, 389.0f);
     }
-    for (int k = 3; k < 7; k++) texts[k].advance = (-1.0f);
+    for (int k = 3; k < 7; k++) texts[k].advance = -1.0f;
 }
 NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;
@@ -777,7 +777,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     perfect = 0;
     for (int i = 0; i < 30; i++) {
         coins[i].x = (rand() % 6400) / 10.0f;
-        coins[i].y = (-100.0f);
+        coins[i].y = -100.0f;
         coins[i].z = (rand() % 500) / 1000.0f;
         coins[i].vy = 0.01f * (rand() % 300) + 5.0f;
         coins[i].rot = rand() % 360;
@@ -994,7 +994,7 @@ void ItemWnd::ShowItem() {
         case 8:
         case 9: {
             FormatItemNames(buf, 8, 9);
-            texts[1].advance = (-4.0f);
+            texts[1].advance = -4.0f;
             break;
         }
         default:
@@ -1081,7 +1081,7 @@ void ItemWnd::ShowItem() {
             TexMgr_SetTexture(&texts[0], "");
             TexMgr_SetTexture(&texts[1], "");
             TexMgr_SetTexture(&texts[2], "");
-            texts[1].advance = (-3.0f);
+            texts[1].advance = -3.0f;
         }
         break;
     }
@@ -1570,7 +1570,7 @@ void clCSSceneCoinMilage::StateCoins() {
             if (c->bounced == 0 && c->y >= 480.0f) {
                 c->bounced = 1;
                 c->vy = 0.4f * -c->vy;
-                c->vx = rand() % 2 ? 1.5f : (-1.5f);
+                c->vx = rand() % 2 ? 1.5f : -1.5f;
             }
         }
     }
@@ -1672,7 +1672,7 @@ clGetCoinLine::clGetCoinLine(const char *label, int n, float y, clCSModel *m)
     TexMgr_SetTexture(&text, label);
     text.font = 1;
     TexMgr_SetPos(&text, 101.0f, 0.5f + y);
-    text.advance = (-2.0f);
+    text.advance = -2.0f;
     Layout(y);
 }
 clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
@@ -1827,7 +1827,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     }
     TexMgr_SetTexture(&text, "Total MARIO  COIN");
     text.font = 1;
-    text.advance = (-4.0f);
+    text.advance = -4.0f;
     TexMgr_SetScale(&text, 0.8f, 0.8f);
     for (int i = 0; i < 5; i++) {
         glow[i].resId = 0x1ECD;

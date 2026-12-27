@@ -69,7 +69,7 @@ enum YNWindowMode {
 inline void Select(clCSPartsYNWindow *self, int idx) {
     if (self->mode == YNWIN_SELECTING && self->cur != idx) {
         if (self->slots[self->cur].t >= 0.0f) {
-            self->slots[self->cur].t = (-1.0f);
+            self->slots[self->cur].t = -1.0f;
         }
         self->cur = idx;
         self->modeTimer = 0.0f;

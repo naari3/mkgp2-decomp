@@ -249,14 +249,14 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     }
     if (sub->target == 0) {
         if (self->mode != 5) {
-            self->velocity.y += (-0.1f);
+            self->velocity.y += -0.1f;
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y = self->position.y + (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }
     } else {
-        sub->vel.y += (-0.1f);
+        sub->vel.y += -0.1f;
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
         Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);

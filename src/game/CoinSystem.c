@@ -682,7 +682,7 @@ static inline void CoinFill(CoinSpawn *table, int mode)
                 ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = height;
             }
             for (k = 0; k < 5; k++) {
-                ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[k].life = (-1.0f);
+                ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[k].life = -1.0f;
             }
         }
 }

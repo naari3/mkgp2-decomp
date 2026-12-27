@@ -661,7 +661,7 @@ void KartMovement::CollisionUpdate() {
                 float dot = this->velocity.z*n.z + (this->velocity.x*n.x + this->velocity.y*n.y);
                 this->velocity.x -= n.x*dot; this->velocity.y -= n.y*dot; this->velocity.z -= n.z*dot;
                 this->hitTimer = 15;
-                if (this->speedCurve.progress > 2e+03f) {
+                if (this->speedCurve.progress > 2000.0f) {
                     float speed = 0.99f*this->speedCurve.progress;
                     float maxSpeed = this->speedCurve.speedTable[this->speedCurve.speedClass].maxProgress;
                     if (speed > maxSpeed) speed = maxSpeed;
@@ -822,7 +822,7 @@ void KartMovement::UpdateGroundContact() {
         this->wheelFlags[i] = 1;
         TransformCorner(corner, &this->orientation, (Vec3 *)&this->config->box[i]);
         h = 0.0f;
-        if (Terrain_GetGroundHeightWithPenetration(corner, &h, &n, 0, 2e+01f) == 1) {
+        if (Terrain_GetGroundHeightWithPenetration(corner, &h, &n, 0, 20.0f) == 1) {
             if (!inverted) {
                 compression = corner->y - h;
                 if (compression >= 0.0f) {
@@ -841,7 +841,7 @@ void KartMovement::UpdateGroundContact() {
                 } else { compression = 0.0f; contact = 1; }
             } else {
                 compression = g_suspParams[i >> 1].limit;
-                float clearance = -1e+01f * LUT_Cosine(1.5707964f * up.y);
+                float clearance = -10.0f * LUT_Cosine(1.5707964f * up.y);
                 float d = corner->y - h;
                 if (d < clearance) {
                     float delta = clearance - d;
@@ -1181,7 +1181,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             Add(this->velocity, velocity);
         }
     }
-    brake = Saturate_Double(this->spdScale * LUT_Cosine(1.5707964f*(this->currentSpeed/1.6e+02f)+4.712389f)+1.0f, 0.3f, 1.0f);
+    brake = Saturate_Double(this->spdScale * LUT_Cosine(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
     if (this->jumpBoost == 1 || this->unk2FD == 1) brake *= 0.9f*this->config->drag;
     else {
         Saturate_Double(0.3f+this->response, 0.0f, 1.0f);
@@ -1224,7 +1224,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float dzOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dz + dz);
         float dyOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dy + dy);
         Vec3c displacement(dxOut, dyOut, dzOut);
-        ApplyDisplacement(this, displacement, 1e+01f+this->coinBonus);
+        ApplyDisplacement(this, displacement, 10.0f+this->coinBonus);
         Add(this->posXYZ, this->positionOffset);
         Add(this->posXYZ, this->movementOffset);
     }
@@ -1342,7 +1342,7 @@ KartMovement::~KartMovement() {}
 
 extern "C" {
 #include "game/clGame.h"
-/* g_suspParams, 0.0f/96D4 and 1e+01f are declared above. */
+/* g_suspParams, 0.0f/96D4 and 10.0f are declared above. */
 }
 
 static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {

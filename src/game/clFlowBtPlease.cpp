@@ -328,7 +328,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     Sprite_SetAnimParam(front.p, 0x1ED3, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
     text2.SetTextureW(detail);
-    text2.advance = (-2.0f);
+    text2.advance = -2.0f;
     front.p->Sample(0x1ED7, (SpriteAnimSample *)(&pos));
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
@@ -374,8 +374,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         Sprite_SetAnimParam(sprite, 0xC24, anim);
         labelB = -1;
     }
-    back.p->SetPos((-640.0f), 0.0f);
-    front.p->SetPos((-640.0f), 0.0f);
+    back.p->SetPos(-640.0f, 0.0f);
+    front.p->SetPos(-640.0f, 0.0f);
     front.p->layer = 7;
     float initial;
     float destination;

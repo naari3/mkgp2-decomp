@@ -115,7 +115,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
                 return;
             }
         }
-        w->u34.vel.y += (-0.1f);
+        w->u34.vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
         self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;

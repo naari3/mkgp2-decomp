@@ -700,7 +700,7 @@ float Mtx44_GetZAxisScale(float src[4][4])
     v.x = m[3][0];
     v.y = m[3][1];
     v.z = m[3][2];
-    PSVECScale(&v, &v, (-1.0f));
+    PSVECScale(&v, &v, -1.0f);
     C7_Mtx44Translate(m, m, v);
     v.x = 0.0f;
     v.y = 0.0f;
@@ -871,7 +871,7 @@ void Vec3_OrthoProjectThenScaleByLen(Vec3f *out, const Vec3f *dir, const Vec3f *
     Vec3f r;
     Vec3f neg;
 
-    PSVECScale(dir, &neg, (-1.0f));
+    PSVECScale(dir, &neg, -1.0f);
     Vec3_ScaleByDot(&r, normal, *normal, neg);
     Vec3_Subtract(&r, &neg, &r);
     Vec3_NormalizeInline(&r, r);

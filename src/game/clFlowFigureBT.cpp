@@ -183,7 +183,7 @@ clFlowFigureBT::~clFlowFigureBT() {
     Sprite_Destroy(sprites[2], 1);
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
 }
 
 clFlowFigureBT::clFlowFigureBT() {

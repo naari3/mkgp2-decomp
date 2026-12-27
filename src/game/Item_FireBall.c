@@ -37,12 +37,12 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
             case 2:
             case 3:
             case 4:
-                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                Vec2_RotateY(&dir, &dir, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+                Vec2_RotateY(&dir, &dir, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 break;
             case 1:
             case 5:
-                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&dir, &dir,
                              BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
                 break;

@@ -298,7 +298,7 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, const Vec *dir)
         return;
     }
     Vec3_Scale(0.5f * (1.0f / mag), &step, dir);
-    step.y = (0.0f);
+    step.y = 0.0f;
     Vec3_Add_DestFirst(pos, pos, &step);
 }
 
@@ -324,10 +324,10 @@ int *state)
     Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
     Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
     Vec3_Copy(oldPosition, &item->velocity);
-    GetSpawnPosition(&item->velocity, (0.0f), (0.0f),
-        (0.0f));
+    GetSpawnPosition(&item->velocity, 0.0f, 0.0f,
+        0.0f);
     Vec3_Subtract_DestFirst(rebound, &item->position, &kartPosition);
-    Vec3_Scale((13.0f) * ((1.0f) / Vec3_Magnitude_Wrapper(rebound)), rebound, rebound);
+    Vec3_Scale(13.0f * (1.0f / Vec3_Magnitude_Wrapper(rebound)), rebound, rebound);
     if (item->common.target == 0) {
         allowed = 0;
     } else {
@@ -384,13 +384,13 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
     if (item == 0) {
         return 1;
     }
-    if ((1.0f) == *progress) {
+    if (1.0f == *progress) {
         return 1;
     }
-    *progress += (0.02f);
-    if ((1.0f) < *progress) {
-        *progress = (1.0f);
-        item->scale = (0.0f);
+    *progress += 0.02f;
+    if (1.0f < *progress) {
+        *progress = 1.0f;
+        item->scale = 0.0f;
         alias = ItemAlias_HitRemapLookup(item->kind);
         driver = item->common.target;
         if (driver != 0 && alias != -1) {
@@ -406,7 +406,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
         &jointPosition, KartDriver_GetJointByIdx(item->common.target, 13));
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
-    item->scale = tetherScale * ((1.0f) - *progress);
+    item->scale = tetherScale * (1.0f - *progress);
     item->rotation.x = BuildOrientationFromYaw(item->rotation.x + yawStep);
     item->rotation.y = BuildOrientationFromYaw(item->rotation.y + pitchStep);
     return 0;
@@ -438,34 +438,34 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, flo
         float h;
         float len;
         Vec3_Copy(&tmp, &anchor->position);
-        h = (5e+01f) * anchor->scale;
+        h = 50.0f * anchor->scale;
         {
 
-            inner = (1e+01f) * anchor->scale * anchor->common.gain;
-            outer = (4e+01f) * anchor->scale * anchor->common.gain;
+            inner = 10.0f * anchor->scale * anchor->common.gain;
+            outer = 40.0f * anchor->scale * anchor->common.gain;
         }
-        if (FAbs_FloatAsDouble(h - off->y) < (1.0f)) {
+        if (FAbs_FloatAsDouble(h - off->y) < 1.0f) {
             off->y = h;
         } else if (off->y < h) {
-            off->y += (1.0f);
+            off->y += 1.0f;
         } else {
-            off->y -= (1.0f);
+            off->y -= 1.0f;
         }
         target = inner + off->y * ((outer - inner) / h);
         len = Vec3_HorizontalMagnitude(off);
-        Vec3_ScaleXZ(off, off, (1.0f) / len);
-        if (FAbs_FloatAsDouble(target - len) < (0.5f)) {
+        Vec3_ScaleXZ(off, off, 1.0f / len);
+        if (FAbs_FloatAsDouble(target - len) < 0.5f) {
             if (off && off && off) {
             }
         } else if (len < target) {
             target = len;
-            target += (0.5f);
+            target += 0.5f;
         } else {
             target = len;
-            target -= (0.5f);
+            target -= 0.5f;
         }
         Vec3_ScaleXZ(off, off, target);
-        Vec2_RotateY(off, off, (0.31415918f));
+        Vec2_RotateY(off, off, 0.31415918f);
         if ((int)(unsigned char)anchor->state == 2) {
             lost = 1;
         } else {
@@ -473,7 +473,7 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, flo
         }
     }
     if (lost || keep == 0) {
-        self->sprite.alpha -= (0.05f);
+        self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.alpha = 0.0f;
             return 1;
@@ -527,12 +527,12 @@ float gravity)
             pitch = Vec3_ToPitch(&nextPosition);
             if (Vec3_ToPitch(&item->velocity) < pitch) {
                 item->velocity.y += gravity;
-                if ((0.0f) < item->velocity.y) {
-                    item->velocity.y *= (0.8f);
+                if (0.0f < item->velocity.y) {
+                    item->velocity.y *= 0.8f;
                 }
             } else {
                 speed = Vec3_Magnitude_Wrapper(&item->velocity);
-                inverseLength = (1.0f) / Vec3_Magnitude_Wrapper(&nextPosition);
+                inverseLength = 1.0f / Vec3_Magnitude_Wrapper(&nextPosition);
                 Vec3_Scale(inverseLength * speed, &item->velocity, &nextPosition);
             }
             return 1;
@@ -620,7 +620,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
         nextPosition.y = groundY + *height;
         Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &item->position);
         speed = Vec3_Magnitude_Wrapper(&item->velocity);
-        inverseLength = (1.0f) / Vec3_Magnitude_Wrapper(&nextPosition);
+        inverseLength = 1.0f / Vec3_Magnitude_Wrapper(&nextPosition);
         Vec3_Scale(inverseLength * speed, &item->velocity, &nextPosition);
         return 1;
     }
@@ -664,13 +664,13 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     item->velocity.y = verticalVelocity;
     item->velocity.x *= horizontalScale;
     item->velocity.z *= horizontalScale;
-    wallYaw = BuildOrientationFromYaw((3.141592f) + Vec3_ToYaw(normal));
+    wallYaw = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(normal));
     yawDifference = BuildOrientationFromYaw(Vec3_ToYaw(&item->velocity) - wallYaw);
-    if ((1.0471973f) < FAbs_FloatAsDouble(yawDifference)) {
-        if ((0.0f) < yawDifference) {
-            yawDifference = BuildOrientationFromYaw(yawDifference - (1.0471973f));
+    if (1.0471973f < FAbs_FloatAsDouble(yawDifference)) {
+        if (0.0f < yawDifference) {
+            yawDifference = BuildOrientationFromYaw(yawDifference - 1.0471973f);
         } else {
-            yawDifference = BuildOrientationFromYaw((1.0471973f) + yawDifference);
+            yawDifference = BuildOrientationFromYaw(1.0471973f + yawDifference);
         }
         Vec2_RotateY(&item->velocity, &item->velocity, -yawDifference);
     }
@@ -717,7 +717,7 @@ Vec *outHitPosition)
 void Item_DecayVelocityScalar(ItemObject *item, float scalar)
 {
     if (item != 0) {
-        item->scale = (0.9f) * item->scale + (0.1f) * scalar;
+        item->scale = 0.9f * item->scale + 0.1f * scalar;
     }
 }
 
@@ -752,7 +752,7 @@ static inline void *ItemHoming_FindTarget(Vec *scanOrigin, void *owner, float cu
                 angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(
                     Vec3_HorizontalYawTo(scanOrigin, &candidatePosition) - currentYaw));
                 distance = Vec3_HorizontalDistance(scanOrigin, &candidatePosition);
-                if (angle < (0.785398f) && distance < (3e+02f) &&
+                if (angle < 0.785398f && distance < 300.0f &&
                     (bestDriver == 0 || angle < bestAngle)) {
                     bestDriver = driver;
                     bestAngle = angle;
@@ -792,7 +792,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
     if (item->common.homing != 0) {
         {
             float targetYaw = ItemHoming_GetTargetYaw(&origin, item->common.homing);
-            GetSpawnPosition(&directProbe, (0.0f), (0.0f), (15.0f));
+            GetSpawnPosition(&directProbe, 0.0f, 0.0f, 15.0f);
             Vec2_RotateY(&directProbe, &directProbe, targetYaw);
             Vec3_Add_DestFirst(&directProbe, &origin, &directProbe);
             directTo = directProbe;
@@ -815,10 +815,10 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
         turnFactor = turnFactors.value;
         for (index = 0; index < 3; index++, probeDistance++, turnFactor++) {
             ItemHoming_GetProbeTables(&probeDistances, &turnFactors);
-            GetSpawnPosition(&avoidProbe, (0.0f), (0.0f),
+            GetSpawnPosition(&avoidProbe, 0.0f, 0.0f,
                 *probeDistance);
             Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
-                (0.017453289f) * ((45.0f) * *turnFactor) + currentYaw));
+                0.017453289f * (45.0f * *turnFactor) + currentYaw));
             Vec3_Add_DestFirst(&avoidProbe, &origin, &avoidProbe);
             avoidTo = avoidProbe;
             avoidFrom = origin;
@@ -827,16 +827,16 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
                 float relativeYaw;
                 currentYaw -= Vec3_ToYaw(&avoidNormal);
                 relativeYaw = BuildOrientationFromYaw(currentYaw);
-                if ((0.0f) < BuildOrientationFromYaw(currentYaw)) {
-                    adjustment = BuildOrientationFromYaw((1.570796f) - relativeYaw);
+                if (0.0f < BuildOrientationFromYaw(currentYaw)) {
+                    adjustment = BuildOrientationFromYaw(1.570796f - relativeYaw);
                 } else {
-                    adjustment = BuildOrientationFromYaw((-1.570796f) - relativeYaw);
+                    adjustment = BuildOrientationFromYaw(-1.570796f - relativeYaw);
                 }
                 goto steer;
             }
         }
     }
-    adjustment = (0.0f);
+    adjustment = 0.0f;
 steer:
     if (adjustment) {
         Vec2_RotateY(&item->velocity, &item->velocity, adjustment);
@@ -861,18 +861,18 @@ float increment)
     if (maxSpeed < nextSpeed) {
         nextSpeed = maxSpeed;
     }
-    if ((0.0f) < nextSpeed) {
-        if ((0.0f) < speed) {
-            inverseSpeed = (1.0f) / speed;
+    if (0.0f < nextSpeed) {
+        if (0.0f < speed) {
+            inverseSpeed = 1.0f / speed;
             Vec3_Scale(inverseSpeed * nextSpeed, &item->velocity, &item->velocity);
         } else {
-            GetSpawnPosition(&item->velocity, (0.0f), (0.0f),
+            GetSpawnPosition(&item->velocity, 0.0f, 0.0f,
                 nextSpeed);
             Vec2_RotateY(&item->velocity, &item->velocity, item->rotation.y);
         }
     } else {
-        GetSpawnPosition(&item->velocity, (0.0f), (0.0f),
-            (0.0f));
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f,
+            0.0f);
     }
 }
 
@@ -883,11 +883,11 @@ float yaw, float length, float bend)
     Vec probe;
     float heightA, heightB;
     Vec positionCopy, probeCopy;
-    GetSpawnPosition(velocity, (0.0f), (0.0f), length);
+    GetSpawnPosition(velocity, 0.0f, 0.0f, length);
     Vec2_RotateY(velocity, velocity, yaw);
     positionCopy = position;
     if (ItemObject_GetGroundTypeAt(&positionCopy, &heightA, 0) != 0) {
-        GetSpawnPosition(&probe, (0.0f), (0.0f), (2e+01f));
+        GetSpawnPosition(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &position, &probe);
         probeCopy = probe;
@@ -896,7 +896,7 @@ float yaw, float length, float bend)
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
             Vec3_Subtract_DestFirst(velocity, &probe, &position);
-            reciprocal = (1.0f) / Vec3_Magnitude_Wrapper(velocity);
+            reciprocal = 1.0f / Vec3_Magnitude_Wrapper(velocity);
             Vec3_Scale(length * reciprocal, velocity, velocity);
         }
     }
@@ -916,7 +916,7 @@ float matrix[4][4], float inverse[4][4])
     Mtx44_Inverse_GaussJordan(inverse, matrix);
     transformCopy1 = localPosition;
     Mtx44_TransformVec3(&localPosition, inverse, &transformCopy1);
-    localPosition.x = (0.0f);
+    localPosition.x = 0.0f;
     transformCopy2 = localPosition;
     Mtx44_TransformVec3(&self->position, matrix, &transformCopy2);
 }
@@ -926,7 +926,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
     float matrix[4][4];
     Vec jointRelative;
     if (self != 0) {
-        self->sprite.alpha = (1.0f);
+        self->sprite.alpha = 1.0f;
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         if (origin != 0) {
             Mtx44_GetTranslation_RowMajor(&jointRelative,
@@ -966,7 +966,7 @@ int mode, float height, float yaw, float scale)
     case 0:
         break;
     case 1:
-        item->sprite.alpha += (0.1f);
+        item->sprite.alpha += 0.1f;
         if (1.0f < item->sprite.alpha) {
             item->sprite.alpha = 1.0f;
         }
@@ -978,7 +978,7 @@ int mode, float height, float yaw, float scale)
     Matrix4_Identity(localTransform);
     Mtx44_Scale_Uniform(item->scale, localTransform, localTransform);
     Matrix4_PreMultiplyRotY(yaw, localTransform, localTransform);
-    Matrix4_PreMultiplyTranslation((0.0f), height * item->scale, (0.0f), localTransform, localTransform);
+    Matrix4_PreMultiplyTranslation(0.0f, height * item->scale, 0.0f, localTransform, localTransform);
     Matrix4_Multiply(attachmentTransform, localTransform, attachmentTransform);
     DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, attachmentTransform);
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
@@ -1001,27 +1001,27 @@ Vec offset, Vec euler, int mode, float scale)
     case 0:
         break;
     case 1:
-        item->sprite.alpha += (0.1f);
+        item->sprite.alpha += 0.1f;
         if (1.0f < item->sprite.alpha) {
             item->sprite.alpha = 1.0f;
         }
         break;
     }
     switch (item->common.driver->chara) {
-    case CHARA_MARIO: characterScale = (1.0f); break;
-    case CHARA_LUIGI: characterScale = (1.0f); break;
-    case CHARA_WARIO: characterScale = (1.0f); break;
-    case CHARA_PEACH: characterScale = (1.0f); break;
-    case CHARA_BOWSER: characterScale = (1.0f); break;
-    case CHARA_TOAD: characterScale = (0.8f); break;
-    case CHARA_DK: characterScale = (1.0f); break;
-    case CHARA_YOSHI: characterScale = (1.0f); break;
-    case CHARA_PACMAN: characterScale = (1.0f); break;
-    case CHARA_MSPACMAN: characterScale = (1.0f); break;
-    case CHARA_BLINKY: characterScale = (1.0f); break;
-    case CHARA_WALUIGI: characterScale = (1.0f); break;
-    case CHARA_MAMETCH: characterScale = (1.0f); break;
-    default: characterScale = (0.0f); break;
+    case CHARA_MARIO: characterScale = 1.0f; break;
+    case CHARA_LUIGI: characterScale = 1.0f; break;
+    case CHARA_WARIO: characterScale = 1.0f; break;
+    case CHARA_PEACH: characterScale = 1.0f; break;
+    case CHARA_BOWSER: characterScale = 1.0f; break;
+    case CHARA_TOAD: characterScale = 0.8f; break;
+    case CHARA_DK: characterScale = 1.0f; break;
+    case CHARA_YOSHI: characterScale = 1.0f; break;
+    case CHARA_PACMAN: characterScale = 1.0f; break;
+    case CHARA_MSPACMAN: characterScale = 1.0f; break;
+    case CHARA_BLINKY: characterScale = 1.0f; break;
+    case CHARA_WALUIGI: characterScale = 1.0f; break;
+    case CHARA_MAMETCH: characterScale = 1.0f; break;
+    default: characterScale = 0.0f; break;
     }
     item->scale = scale * characterScale;
     eulerCopy = euler;
@@ -1058,31 +1058,31 @@ int mode, float baseScale)
     float scale;
     if (item == 0) return;
     switch (item->common.driver->chara) {
-    case CHARA_MARIO: characterScale = (1.0f); break;
-    case CHARA_LUIGI: characterScale = (1.0f); break;
-    case CHARA_WARIO: characterScale = (1.0f); break;
-    case CHARA_PEACH: characterScale = (1.0f); break;
-    case CHARA_BOWSER: characterScale = (1.0f); break;
-    case CHARA_TOAD: characterScale = (0.8f); break;
-    case CHARA_DK: characterScale = (1.0f); break;
-    case CHARA_YOSHI: characterScale = (1.0f); break;
-    case CHARA_PACMAN: characterScale = (1.0f); break;
-    case CHARA_MSPACMAN: characterScale = (1.0f); break;
-    case CHARA_BLINKY: characterScale = (1.0f); break;
-    case CHARA_WALUIGI: characterScale = (1.0f); break;
-    case CHARA_MAMETCH: characterScale = (1.0f); break;
-    default: characterScale = (0.0f); break;
+    case CHARA_MARIO: characterScale = 1.0f; break;
+    case CHARA_LUIGI: characterScale = 1.0f; break;
+    case CHARA_WARIO: characterScale = 1.0f; break;
+    case CHARA_PEACH: characterScale = 1.0f; break;
+    case CHARA_BOWSER: characterScale = 1.0f; break;
+    case CHARA_TOAD: characterScale = 0.8f; break;
+    case CHARA_DK: characterScale = 1.0f; break;
+    case CHARA_YOSHI: characterScale = 1.0f; break;
+    case CHARA_PACMAN: characterScale = 1.0f; break;
+    case CHARA_MSPACMAN: characterScale = 1.0f; break;
+    case CHARA_BLINKY: characterScale = 1.0f; break;
+    case CHARA_WALUIGI: characterScale = 1.0f; break;
+    case CHARA_MAMETCH: characterScale = 1.0f; break;
+    default: characterScale = 0.0f; break;
     }
     scale = baseScale * characterScale;
     switch (mode) {
     case 0: item->scale = scale; break;
     case 1:
-        item->sprite.alpha += (0.1f);
-        if ((1.0f) < item->sprite.alpha) item->sprite.alpha = (1.0f);
+        item->sprite.alpha += 0.1f;
+        if (1.0f < item->sprite.alpha) item->sprite.alpha = 1.0f;
         item->scale = scale;
         break;
     case 2:
-        item->scale += scale / (1e+01f);
+        item->scale += scale / 10.0f;
         if (scale < item->scale) item->scale = scale;
         break;
     }
@@ -1099,20 +1099,20 @@ int mode, float baseScale)
     Matrix4_PreMultiplyRotZ(rotation->z, local, local);
     Matrix4_PreMultiplyRotY(rotation->y, local, local);
     switch (item->common.driver->chara) {
-    case CHARA_MARIO: height = (0.5f); break;
-    case CHARA_LUIGI: height = (0.5f); break;
-    case CHARA_WARIO: height = (0.5f); break;
-    case CHARA_PEACH: height = (0.3f); break;
-    case CHARA_BOWSER: height = (0.3f); break;
-    case CHARA_TOAD: height = (0.3f); break;
-    case CHARA_DK: height = (0.5f); break;
-    case CHARA_YOSHI: height = (0.2f); break;
-    case CHARA_PACMAN: height = (0.5f); break;
-    case CHARA_MSPACMAN: height = (0.5f); break;
-    case CHARA_BLINKY: height = (0.5f); break;
-    case CHARA_WALUIGI: height = (0.5f); break;
-    case CHARA_MAMETCH: height = (0.5f); break;
-    default: height = (0.0f); break;
+    case CHARA_MARIO: height = 0.5f; break;
+    case CHARA_LUIGI: height = 0.5f; break;
+    case CHARA_WARIO: height = 0.5f; break;
+    case CHARA_PEACH: height = 0.3f; break;
+    case CHARA_BOWSER: height = 0.3f; break;
+    case CHARA_TOAD: height = 0.3f; break;
+    case CHARA_DK: height = 0.5f; break;
+    case CHARA_YOSHI: height = 0.2f; break;
+    case CHARA_PACMAN: height = 0.5f; break;
+    case CHARA_MSPACMAN: height = 0.5f; break;
+    case CHARA_BLINKY: height = 0.5f; break;
+    case CHARA_WALUIGI: height = 0.5f; break;
+    case CHARA_MAMETCH: height = 0.5f; break;
+    default: height = 0.0f; break;
     }
     renderScale = item->scale;
     Matrix4_PreMultiplyTranslation(offset->x * renderScale, offset->y * renderScale + height, offset->z * renderScale, local, local);
@@ -1153,20 +1153,20 @@ void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float 
             break;
         }
         switch (item->common.driver->chara) {
-        case CHARA_MARIO: factor = (1.0f); break;
-        case CHARA_LUIGI: factor = (1.0f); break;
-        case CHARA_WARIO: factor = (1.0f); break;
-        case CHARA_PEACH: factor = (1.0f); break;
-        case CHARA_BOWSER: factor = (1.0f); break;
-        case CHARA_TOAD: factor = (0.8f); break;
-        case CHARA_DK: factor = (1.0f); break;
-        case CHARA_YOSHI: factor = (1.0f); break;
-        case CHARA_PACMAN: factor = (1.0f); break;
-        case CHARA_MSPACMAN: factor = (1.0f); break;
-        case CHARA_BLINKY: factor = (1.0f); break;
-        case CHARA_WALUIGI: factor = (1.0f); break;
-        case CHARA_MAMETCH: factor = (1.0f); break;
-        default: factor = (0.0f); break;
+        case CHARA_MARIO: factor = 1.0f; break;
+        case CHARA_LUIGI: factor = 1.0f; break;
+        case CHARA_WARIO: factor = 1.0f; break;
+        case CHARA_PEACH: factor = 1.0f; break;
+        case CHARA_BOWSER: factor = 1.0f; break;
+        case CHARA_TOAD: factor = 0.8f; break;
+        case CHARA_DK: factor = 1.0f; break;
+        case CHARA_YOSHI: factor = 1.0f; break;
+        case CHARA_PACMAN: factor = 1.0f; break;
+        case CHARA_MSPACMAN: factor = 1.0f; break;
+        case CHARA_BLINKY: factor = 1.0f; break;
+        case CHARA_WALUIGI: factor = 1.0f; break;
+        case CHARA_MAMETCH: factor = 1.0f; break;
+        default: factor = 0.0f; break;
         }
         item->scale = scale * factor;
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(item->common.driver));
@@ -1178,22 +1178,22 @@ void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float 
         Mtx44_Translate(local, local, &handPosCopy);
         Matrix4_Identity(adjust);
         switch (item->common.driver->chara) {
-        case CHARA_MARIO: offset = (0.5f); break;
-        case CHARA_LUIGI: offset = (0.5f); break;
-        case CHARA_WARIO: offset = (0.5f); break;
-        case CHARA_PEACH: offset = (0.3f); break;
-        case CHARA_BOWSER: offset = (0.3f); break;
-        case CHARA_TOAD: offset = (0.3f); break;
-        case CHARA_DK: offset = (0.5f); break;
-        case CHARA_YOSHI: offset = (0.2f); break;
-        case CHARA_PACMAN: offset = (0.5f); break;
-        case CHARA_MSPACMAN: offset = (0.5f); break;
-        case CHARA_BLINKY: offset = (0.5f); break;
-        case CHARA_WALUIGI: offset = (0.5f); break;
-        case CHARA_MAMETCH: offset = (0.5f); break;
-        default: offset = (0.0f); break;
+        case CHARA_MARIO: offset = 0.5f; break;
+        case CHARA_LUIGI: offset = 0.5f; break;
+        case CHARA_WARIO: offset = 0.5f; break;
+        case CHARA_PEACH: offset = 0.3f; break;
+        case CHARA_BOWSER: offset = 0.3f; break;
+        case CHARA_TOAD: offset = 0.3f; break;
+        case CHARA_DK: offset = 0.5f; break;
+        case CHARA_YOSHI: offset = 0.2f; break;
+        case CHARA_PACMAN: offset = 0.5f; break;
+        case CHARA_MSPACMAN: offset = 0.5f; break;
+        case CHARA_BLINKY: offset = 0.5f; break;
+        case CHARA_WALUIGI: offset = 0.5f; break;
+        case CHARA_MAMETCH: offset = 0.5f; break;
+        default: offset = 0.0f; break;
         }
-        Matrix4_PreMultiplyTranslation((0.0f), height * item->scale + offset, (0.0f), adjust, adjust);
+        Matrix4_PreMultiplyTranslation(0.0f, height * item->scale + offset, 0.0f, adjust, adjust);
         Matrix4_PreMultiplyRotY(yaw, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
         Matrix4_Identity(adjust);
@@ -1294,7 +1294,7 @@ void Item_PropagateHitToDriversInRadius(HitItem *item, KartDriver *excluded)
         return;
     }
     radius = item->radiusScale * g_itemDescriptorTable[item->kind_01C].radius;
-    radius = (5.0f) + radius;
+    radius = 5.0f + radius;
     for (i = 0; i < 128; i++) {
         RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
         int classification;
@@ -1372,11 +1372,11 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         yaw = self->rotation.y;
         origin = self->position;
-        GetSpawnPosition(&self->velocity, (0.0f), (0.0f), (1e+01f));
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 10.0f);
         Vec2_RotateY(&self->velocity, &self->velocity, yaw);
         firstPosition = origin;
         if (ItemObject_GetGroundTypeAt(&firstPosition, &firstHeight, 0) != 0) {
-            GetSpawnPosition(&probe, (0.0f), (0.0f), (2e+01f));
+            GetSpawnPosition(&probe, 0.0f, 0.0f, 20.0f);
             Vec2_RotateY(&probe, &probe, yaw);
             Vec3_Add_DestFirst(&probe, &origin, &probe);
             secondPosition = probe;
@@ -1384,25 +1384,25 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
                 firstHeight = origin.y - firstHeight;
                 probe.y = secondHeight + firstHeight;
                 Vec3_Subtract_DestFirst(&self->velocity, &probe, &origin);
-                Vec3_Scale((1e+01f) * ((1.0f) / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity, &self->velocity);
+                Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity, &self->velocity);
             }
         }
         firstHeight = Vec3_ToYaw(&self->velocity);
         Vec2_RotateY(&self->velocity, &self->velocity, -firstHeight);
-        Vec2_RotateX(&self->velocity, &self->velocity, (-0.26179934f));
+        Vec2_RotateX(&self->velocity, &self->velocity, -0.26179934f);
         Vec2_RotateY(&self->velocity, &self->velocity, firstHeight);
         for (i = 0; i < 6; ++i) {
             effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &self->position);
-                GetSpawnPosition(&effect->vel, (0.0f), (0.0f), (1.0f));
+                GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 1.0f);
                 Vec2_RotateX(&effect->vel, &effect->vel,
-                    (0.017453289f) * Rand_RangeFloat((-1.8e+02f), (1.8e+02f)));
+                    0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 Vec2_RotateY(&effect->vel, &effect->vel,
-                    (0.017453289f) * Rand_RangeFloat((-1.8e+02f), (1.8e+02f)));
+                    0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 effect->flags[1] = 1;
                 effect->driver = self->common.driver;
-                GetSpawnPosition(&effect->offset, (1.0f), (1.0f), (1.0f));
+                GetSpawnPosition(&effect->offset, 1.0f, 1.0f, 1.0f);
             }
         }
         effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
@@ -1457,7 +1457,7 @@ const Vec *position, const Vec *direction)
     Vec3_Subtract_DestFirst(&relativePosition, position, direction);
     Vec2_RotateY(&approach, &approach, BuildOrientationFromYaw(
         -yaw + Vec3_HorizontalYawTo(&kartPosition, &relativePosition)));
-    Vec3_Scale((0.5f), &approach, &approach);
+    Vec3_Scale(0.5f, &approach, &approach);
     Vec3_Copy(out, &approach);
 }
 
@@ -1478,10 +1478,10 @@ float step)
         return 1;
     }
     Vec3_Copy(&position, &item->position);
-    targetY = (5e+01f) * item->scale;
-    lowProduct = ItemTrackedHoming_GetGain(item) * ((1e+01f) * item->scale);
+    targetY = 50.0f * item->scale;
+    lowProduct = ItemTrackedHoming_GetGain(item) * (10.0f * item->scale);
     lowSpeed = lowProduct;
-    highSpeed = ItemTrackedHoming_GetGain(item) * ((4e+01f) * item->scale);
+    highSpeed = ItemTrackedHoming_GetGain(item) * (40.0f * item->scale);
     if (FAbs_FloatAsDouble(targetY - velocity->y) < step) {
         velocity->y = targetY;
     } else if (velocity->y < targetY) {
@@ -1491,16 +1491,16 @@ float step)
     }
     desiredSpeed = velocity->y * ((highSpeed - lowSpeed) / targetY) + lowSpeed;
     currentSpeed = Vec3_HorizontalMagnitude(velocity);
-    Vec3_ScaleXZ(velocity, velocity, (1.0f) / currentSpeed);
-    if (FAbs_FloatAsDouble(desiredSpeed - currentSpeed) < (0.5f) * step) {
+    Vec3_ScaleXZ(velocity, velocity, 1.0f / currentSpeed);
+    if (FAbs_FloatAsDouble(desiredSpeed - currentSpeed) < 0.5f * step) {
         nextSpeed = desiredSpeed;
     } else if (currentSpeed < desiredSpeed) {
-        nextSpeed = currentSpeed + (0.5f) * step;
+        nextSpeed = currentSpeed + 0.5f * step;
     } else {
-        nextSpeed = currentSpeed - (0.5f) * step;
+        nextSpeed = currentSpeed - 0.5f * step;
     }
     Vec3_ScaleXZ(velocity, velocity, nextSpeed);
-    Vec2_RotateY(velocity, velocity, (0.017453289f) * ((18.0f) * step));
+    Vec2_RotateY(velocity, velocity, 0.017453289f * (18.0f * step));
     return item->state == ITEM_STATE_REACT;
 }
 
@@ -1521,7 +1521,7 @@ float distance, float heightAdjustment)
         Vec3_Subtract_DestFirst(&probe, &probe, origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
-        GetSpawnPosition(&probe, distance, (0.0f), (0.0f));
+        GetSpawnPosition(&probe, distance, 0.0f, 0.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &probe, origin);
         secondPosition = probe;
@@ -1549,7 +1549,7 @@ float distance, float heightAdjustment)
         Vec3_Subtract_DestFirst(&probe, &probe, origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
-        GetSpawnPosition(&probe, (0.0f), (0.0f), -distance);
+        GetSpawnPosition(&probe, 0.0f, 0.0f, -distance);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &probe, origin);
         secondPosition = probe;
@@ -1859,7 +1859,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, struct KartD
     Mtx44_Inverse_GaussJordan(inv, m);
     vCopy1 = v;
     Mtx44_TransformVec3(&v, inv, &vCopy1);
-    v.x = (0.0f);
+    v.x = 0.0f;
     vCopy2 = v;
     Mtx44_TransformVec3(out, m, &vCopy2);
 }
@@ -1868,81 +1868,81 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, const Vec *world, struct KartD
 float KartCharacterParam_GetBoostFxSizeFactor(const KartDriver* self)
 {
     switch (self->chara) {
-    case CHARA_MARIO: return (1.0f);
-    case CHARA_LUIGI: return (1.0f);
-    case CHARA_WARIO: return (1.1f);
-    case CHARA_PEACH: return (1.0f);
-    case CHARA_BOWSER: return (1.2f);
-    case CHARA_TOAD: return (1.0f);
-    case CHARA_DK: return (1.2f);
-    case CHARA_YOSHI: return (1.0f);
-    case CHARA_PACMAN: return (1.0f);
-    case CHARA_MSPACMAN: return (1.0f);
-    case CHARA_BLINKY: return (1.0f);
-    case CHARA_WALUIGI: return (1.0f);
-    case CHARA_MAMETCH: return (1.0f);
-    default: return (1.0f);
+    case CHARA_MARIO: return 1.0f;
+    case CHARA_LUIGI: return 1.0f;
+    case CHARA_WARIO: return 1.1f;
+    case CHARA_PEACH: return 1.0f;
+    case CHARA_BOWSER: return 1.2f;
+    case CHARA_TOAD: return 1.0f;
+    case CHARA_DK: return 1.2f;
+    case CHARA_YOSHI: return 1.0f;
+    case CHARA_PACMAN: return 1.0f;
+    case CHARA_MSPACMAN: return 1.0f;
+    case CHARA_BLINKY: return 1.0f;
+    case CHARA_WALUIGI: return 1.0f;
+    case CHARA_MAMETCH: return 1.0f;
+    default: return 1.0f;
     }
 }
 float KartFxParam_GetConst1p5(void)
 {
-    return (1.5f);
+    return 1.5f;
 }
 float KartCharacterParam_GetFxSizeFactor(const KartDriver* self)
 {
     switch (self->chara) {
-    case CHARA_MARIO: return (1.0f);
-    case CHARA_LUIGI: return (1.05f);
-    case CHARA_WARIO: return (1.1f);
-    case CHARA_PEACH: return (1.0f);
-    case CHARA_BOWSER: return (1.15f);
-    case CHARA_TOAD: return (0.95f);
-    case CHARA_DK: return (1.15f);
-    case CHARA_YOSHI: return (1.05f);
-    case CHARA_PACMAN: return (0.9f);
-    case CHARA_MSPACMAN: return (0.9f);
-    case CHARA_BLINKY: return (0.9f);
-    case CHARA_WALUIGI: return (1.05f);
-    case CHARA_MAMETCH: return (0.9f);
-    default: return (1.0f);
+    case CHARA_MARIO: return 1.0f;
+    case CHARA_LUIGI: return 1.05f;
+    case CHARA_WARIO: return 1.1f;
+    case CHARA_PEACH: return 1.0f;
+    case CHARA_BOWSER: return 1.15f;
+    case CHARA_TOAD: return 0.95f;
+    case CHARA_DK: return 1.15f;
+    case CHARA_YOSHI: return 1.05f;
+    case CHARA_PACMAN: return 0.9f;
+    case CHARA_MSPACMAN: return 0.9f;
+    case CHARA_BLINKY: return 0.9f;
+    case CHARA_WALUIGI: return 1.05f;
+    case CHARA_MAMETCH: return 0.9f;
+    default: return 1.0f;
     }
 }
 float KartCharacterParam_GetVfxBindHeightOffset(const KartDriver* self)
 {
     switch (self->chara) {
-    case CHARA_MARIO: return (0.5f);
-    case CHARA_LUIGI: return (0.5f);
-    case CHARA_WARIO: return (0.5f);
-    case CHARA_PEACH: return (0.3f);
-    case CHARA_BOWSER: return (0.3f);
-    case CHARA_TOAD: return (0.3f);
-    case CHARA_DK: return (0.5f);
-    case CHARA_YOSHI: return (0.2f);
-    case CHARA_PACMAN: return (0.5f);
-    case CHARA_MSPACMAN: return (0.5f);
-    case CHARA_BLINKY: return (0.5f);
-    case CHARA_WALUIGI: return (0.5f);
-    case CHARA_MAMETCH: return (0.5f);
-    default: return (0.0f);
+    case CHARA_MARIO: return 0.5f;
+    case CHARA_LUIGI: return 0.5f;
+    case CHARA_WARIO: return 0.5f;
+    case CHARA_PEACH: return 0.3f;
+    case CHARA_BOWSER: return 0.3f;
+    case CHARA_TOAD: return 0.3f;
+    case CHARA_DK: return 0.5f;
+    case CHARA_YOSHI: return 0.2f;
+    case CHARA_PACMAN: return 0.5f;
+    case CHARA_MSPACMAN: return 0.5f;
+    case CHARA_BLINKY: return 0.5f;
+    case CHARA_WALUIGI: return 0.5f;
+    case CHARA_MAMETCH: return 0.5f;
+    default: return 0.0f;
     }
 }
 float KartCharacterParam_GetKinopioBoostBonus(const KartDriver* self)
 {
     switch (self->chara) {
-    case CHARA_MARIO: return (1.0f);
-    case CHARA_LUIGI: return (1.0f);
-    case CHARA_WARIO: return (1.0f);
-    case CHARA_PEACH: return (1.0f);
-    case CHARA_BOWSER: return (1.0f);
-    case CHARA_TOAD: return (0.8f);
-    case CHARA_DK: return (1.0f);
-    case CHARA_YOSHI: return (1.0f);
-    case CHARA_PACMAN: return (1.0f);
-    case CHARA_MSPACMAN: return (1.0f);
-    case CHARA_BLINKY: return (1.0f);
-    case CHARA_WALUIGI: return (1.0f);
-    case CHARA_MAMETCH: return (1.0f);
-    default: return (0.0f);
+    case CHARA_MARIO: return 1.0f;
+    case CHARA_LUIGI: return 1.0f;
+    case CHARA_WARIO: return 1.0f;
+    case CHARA_PEACH: return 1.0f;
+    case CHARA_BOWSER: return 1.0f;
+    case CHARA_TOAD: return 0.8f;
+    case CHARA_DK: return 1.0f;
+    case CHARA_YOSHI: return 1.0f;
+    case CHARA_PACMAN: return 1.0f;
+    case CHARA_MSPACMAN: return 1.0f;
+    case CHARA_BLINKY: return 1.0f;
+    case CHARA_WALUIGI: return 1.0f;
+    case CHARA_MAMETCH: return 1.0f;
+    default: return 0.0f;
     }
 }
 int KartCharacterParam_GetIdentityIndex(const KartDriver* self)

@@ -82,7 +82,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     }
     if (sub->target == 0) {
         if (self->mode == 4 || self->mode == 9) {
-            self->velocity.y += (-0.1f);
+            self->velocity.y += -0.1f;
         }
     } else {
         if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
@@ -121,7 +121,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             case 1:
                 sub->launch = 0;
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 12));
-                Item_InitLaunchFromKart(1e+01f, 0.0f, self, &sub->anchor);
+                Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 Item_NextStep(self);
                 break;
             case 2:

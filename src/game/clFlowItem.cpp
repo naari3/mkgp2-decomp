@@ -242,7 +242,7 @@ static inline void ApplyFade(ItemSelectState *self, float fade) {
 }
 static inline unsigned int MakeCell(unsigned int resource,const float *y) {
  ResCtrl cell;
- cell.resId=resource;cell.flag=1;cell.x=(-640.0f);cell.y=*y;cell.z=1.0f;
+ cell.resId=resource;cell.flag=1;cell.x=-640.0f;cell.y=*y;cell.z=1.0f;
  cell.colors[0]=0xc3cdf0ff;cell.colors[1]=0xc3cdf0ff;cell.colors[2]=0xc3cdf0ff;cell.colors[3]=0xc3cdf0ff;
  cell.scaleX=0.6f;cell.scaleY=0.6f;
  return SpriteHandle_CreateDefault(&cell,6);
@@ -623,7 +623,7 @@ ItemGridState::ItemGridState() {
         for (col=0;col<4;++col) {
             this->texts[row][col]=new TextManager;
             this->texts[row][col]->SetTexture("");
-            this->texts[row][col]->advance=(-1.0f);
+            this->texts[row][col]->advance=-1.0f;
         }
     }
 
@@ -797,7 +797,7 @@ ItemSelectState::ItemSelectState() {
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
  auxBuffer=new TextManager;
  if(!isJapanese())auxBuffer->SetTexture("アイテムを３つ選んで下さい");
- else {auxBuffer->advance=(-4.7f);auxBuffer->SetTexture("3 items will be selected");}
+ else {auxBuffer->advance=-4.7f;auxBuffer->SetTexture("3 items will be selected");}
  auxBuffer->font=1;
  auxBuffer->SetPos(123.0f,194.0f);auxBuffer->ApplyAlign();
  auxBuffer->color=0xffffff00;
@@ -974,7 +974,7 @@ static inline void RefillChoice_InitTexts(RefillChoice *choice) {
     for (int i = 0; i < 4; ++i) {
         choice->text[i] = new TextManager;
         choice->text[i]->SetTexture("");
-        choice->text[i]->advance = (-1.0f);
+        choice->text[i]->advance = -1.0f;
         choice->text[i]->ApplyAlign();
     }
 }
@@ -991,7 +991,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     SpriteGroup_CreateOrInit(&choice->groups[1], &sRefillChoiceGroup1Id, 1, 0.0f, 0.0f);
     SpriteGroup_CreateOrInit(&choice->groups[2], &sRefillChoiceGroup2Id, 1, 0.0f, 0.0f);
     SpriteGroup_CreateOrInit(&choice->groups[3], &sRefillChoiceGroup3Id, 1, 0.0f, 0.0f);
-    SpriteGroup_CreateOrInit(&choice->groups[0], &sRefillChoiceGroup0Id, 0, (-640.0f), (-480.0f));
+    SpriteGroup_CreateOrInit(&choice->groups[0], &sRefillChoiceGroup0Id, 0, -640.0f, -480.0f);
     choice->groups[1]->sprite->layer = 6;
     choice->groups[2]->sprite->layer = 6;
     choice->groups[3]->sprite->layer = 6;
@@ -1009,9 +1009,9 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     SpriteGroup_CreateOrInit(&self->groups[1], &sItemSelectGroup1Id, 0, 0.0f, 192.0f);
     SpriteGroup_CreateOrInit(&self->groups[2], &sItemSelectGroup2Id, 0, 532.0f, 306.0f);
     SpriteGroup_CreateOrInit(&self->groups[6], &sItemSelectGroup6Id, 0, 316.0f, 118.0f);
-    SpriteGroup_CreateOrInit(&self->groups[3], &sItemSelectGroup3Id, 0, (-640.0f), (-480.0f));
-    SpriteGroup_CreateOrInit(&self->groups[4], &sItemSelectGroup4Id, 0, (-640.0f), (-480.0f));
-    SpriteGroup_CreateOrInit(&self->groups[5], &sItemSelectGroup5Id, 0, (-640.0f), (-480.0f));
+    SpriteGroup_CreateOrInit(&self->groups[3], &sItemSelectGroup3Id, 0, -640.0f, -480.0f);
+    SpriteGroup_CreateOrInit(&self->groups[4], &sItemSelectGroup4Id, 0, -640.0f, -480.0f);
+    SpriteGroup_CreateOrInit(&self->groups[5], &sItemSelectGroup5Id, 0, -640.0f, -480.0f);
     int character = CharacterOrder(g_characterId) * 3;
     self->groups[2]->SetAnimParamCached(0x17bc, character + 0x17bc);
     self->groups[2]->SetAnimParamCached(0x17bd, character + 0x17bd);
@@ -1058,7 +1058,7 @@ extern "C" void ItemSelect_FillRemainingSlots(ItemSelectState *self) {
 clFlowItem::clFlowItem() {
     this->frameCounter = 0;
     this->subState = 0;
-    this->fadeAlpha = (-1.0f);
+    this->fadeAlpha = -1.0f;
     this->nextSceneId = -1;
     this->itemGrid = 0;
     this->itemSelection = 0;
@@ -1252,7 +1252,7 @@ int clFlowItem::Update() {
     case 4:
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
-        this->fadeAlpha = (-1.0f);
+        this->fadeAlpha = -1.0f;
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     (int)(255.0f * ((float)this->frameCounter / 40.0f)));
@@ -1283,7 +1283,7 @@ int clFlowItem::Update() {
     if (this->fadeAlpha > 0.0f) {
         this->fadeAlpha = this->fadeAlpha - 0.016666668f;
         if (this->fadeAlpha < 0.0f) {
-            this->fadeAlpha = (-1.0f);
+            this->fadeAlpha = -1.0f;
         }
         TimerDisp_GetOrCreate()->SetTime(this->fadeAlpha);
     }

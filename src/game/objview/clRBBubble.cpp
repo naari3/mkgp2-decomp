@@ -190,7 +190,7 @@ void clRBBubble::Update() {
     if (!camera) return;
     CObj_GetEyePosition(camera,&eye);
     nearest=origin;
-    best=(-1.0f);
+    best=-1.0f;
     for(i=0;i<count;i++) {
         e=&emitters[i];
         CopyPos(&pos, GetJoint(e));

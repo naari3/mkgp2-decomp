@@ -82,7 +82,7 @@ clFlowClass::clFlowClass() {
     }
     InitBGM();
     SetupBgSprites(1);
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     InitRumbleController(1);
     if (g_gameMode == GAMEMODE_VS) {
         FlowGuide_Open(0x1ADE);
@@ -97,7 +97,7 @@ clFlowClass::~clFlowClass() {
         if (MenuInput_Get()) {
             MenuInput_SetEnabled(0);
         }
-        FlowTimer_Set((-1.0f));
+        FlowTimer_Set(-1.0f);
         DestroyRumbleController();
         ReleaseResource(0x166F);
         ReleaseResource(0x1AE0);
@@ -205,17 +205,17 @@ int clFlowClass::Update() {
                 if (this->left) this->left->SetScale(1.0f,1.0f);
                 if (this->right) this->right->SetScale(0.0f,1.0f);
             } else if (this->selection==1) {
-                if (this->left) this->left->SetScale((-1.0f),1.0f);
+                if (this->left) this->left->SetScale(-1.0f,1.0f);
                 if (this->right) this->right->SetScale(1.0f,1.0f);
             } else if (this->selection==2) {
                 if (this->left) this->left->SetScale(0.0f,1.0f);
-                if (this->right) this->right->SetScale((-1.0f),1.0f);
+                if (this->right) this->right->SetScale(-1.0f,1.0f);
             }
         } else {
             this->left->SetPos(320.0f,240.0f);
             this->right->SetScale(0.0f,0.0f);
             if (this->selection==1) { if (this->left) this->left->SetScale(1.0f,1.0f); }
-            else if (this->selection==2) { if (this->left) this->left->SetScale((-1.0f),1.0f); }
+            else if (this->selection==2) { if (this->left) this->left->SetScale(-1.0f,1.0f); }
         }
         if (this->left) this->left->AdvanceAnim(0.0165f);
         if (this->right) this->right->AdvanceAnim(0.0165f);
@@ -393,7 +393,7 @@ int clFlowClass::TickConfirm() {
         this->indicator = 0;
         this->selectedSpecial = 0;
         this->indicatorStarted = 0;
-        this->timeLeft = (-1.0f);
+        this->timeLeft = -1.0f;
         g_flowHintFade = -1;
         PlayDecideSE();
     }

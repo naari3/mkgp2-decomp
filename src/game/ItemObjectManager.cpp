@@ -344,7 +344,7 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     slot->center.y += 1.0f;
     Object_BindMatrixSource(mgr->shadowObj, mtx, 0);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX((-1.570796f), m, m);
+    Matrix4_PreMultiplyRotX(-1.570796f, m, m);
     Mtx44_Scale_Uniform(scale, m, m);
     Matrix4_PreMultiplyRotZ(lat, m, m);
     Matrix4_PreMultiplyRotX(fwd, m, m);

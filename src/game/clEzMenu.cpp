@@ -186,12 +186,12 @@ static inline void SetOption(clEzMenu *self) {
 }
 
 static inline void DrawSprites6(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) self->context->DrawAtZ(&self->sprites[i], (-1.0f));
+    for (int i = 0; i < 6; i++) self->context->DrawAtZ(&self->sprites[i], -1.0f);
 }
 /* The loop sits in an inline helper: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see docs/archive/per_fn_matching_strategy.md). */
 static inline void DrawFirstSprites(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) self->context->DrawAtZ(&self->sprites[i], (-1.0f));
+    for (int i = 0; i < 6; i++) self->context->DrawAtZ(&self->sprites[i], -1.0f);
 }
 
 /* fakematch (assumed function): nothing in the image constructs a clEzMenu
@@ -275,9 +275,9 @@ void clEzMenu::TickSelectToTitle() {
 }
 
 void clEzMenu::DrawTitleAndSelect() {
-    DrawRange(this, 6, 12, (-1.0f));
-    DrawRange(this, 12, 19, (-1.0f));
-    DrawRange(this, 0, 6, (-1.0f));
+    DrawRange(this, 6, 12, -1.0f);
+    DrawRange(this, 12, 19, -1.0f);
+    DrawRange(this, 0, 6, -1.0f);
 }
 
 void clEzMenu::TickSelectFadeIn() {
@@ -314,8 +314,8 @@ void clEzMenu::TickSelect() {
 }
 
 void clEzMenu::DrawSelect() {
-    DrawRange(this, 6, 12, (-1.0f));
-    DrawRange(this, 12, 19, (-1.0f));
+    DrawRange(this, 6, 12, -1.0f);
+    DrawRange(this, 12, 19, -1.0f);
 }
 
 void clEzMenu::TickSelectToOption() {
@@ -343,9 +343,9 @@ void clEzMenu::TickOptionToSelect() {
 }
 
 void clEzMenu::DrawSelectAndOption() {
-    DrawRange(this, 6, 12, (-1.0f));
-    DrawRange(this, 19, 26, (-1.0f));
-    DrawRange(this, 12, 19, (-1.0f));
+    DrawRange(this, 6, 12, -1.0f);
+    DrawRange(this, 19, 26, -1.0f);
+    DrawRange(this, 12, 19, -1.0f);
 }
 
 void clEzMenu::TickOption() {
@@ -367,8 +367,8 @@ void clEzMenu::TickOption() {
 }
 
 void clEzMenu::DrawOption() {
-    DrawRange(this, 6, 12, (-1.0f));
-    DrawRange(this, 19, 26, (-1.0f));
+    DrawRange(this, 6, 12, -1.0f);
+    DrawRange(this, 19, 26, -1.0f);
 }
 
 void clEzMenu::TickOptionToLevel() {
@@ -414,17 +414,17 @@ void clEzMenu::TickLevelToOption() {
 }
 
 void clEzMenu::DrawOptionAndLevel() {
-    DrawRange(this, 6, 12, (-1.0f));
-    DrawRange(this, 19, 26, (-1.0f));
-    DrawRange(this, 26, 32, (-1.0f));
-    DrawRange(this, 32, 35, (-1.0f));
+    DrawRange(this, 6, 12, -1.0f);
+    DrawRange(this, 19, 26, -1.0f);
+    DrawRange(this, 26, 32, -1.0f);
+    DrawRange(this, 32, 35, -1.0f);
 }
 
 void clEzMenu::TickLevel() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     float v = input->GetSteering();
-    if (v >= (-1.0f) && v <= (-0.6666f)) this->level = 0;
-    else if (v > (-0.6666f) && v <= (-0.3333f)) this->level = 1;
+    if (v >= -1.0f && v <= -0.6666f) this->level = 0;
+    else if (v > (-0.6666f) && v <= -0.3333f) this->level = 1;
     else if (v > (-0.3333f) && v <= 0.0f) this->level = 2;
     else if (v > 0.0f && v <= 0.3333f) this->level = 3;
     else if (v > 0.3333f && v <= 0.6666f) this->level = 4;
@@ -445,8 +445,8 @@ void clEzMenu::TickLevel() {
 }
 
 void clEzMenu::DrawLevel() {
-    DrawRange(this, 26, 32, (-1.0f));
-    DrawRange(this, 32, 35, (-1.0f));
+    DrawRange(this, 26, 32, -1.0f);
+    DrawRange(this, 32, 35, -1.0f);
 }
 
 /* The grey is written out in each call; a local holding the packed colour

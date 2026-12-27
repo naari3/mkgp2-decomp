@@ -818,7 +818,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.font = 1;
         tm.SetPos(287.0f, 395.0f);
         tm.SetScale(0.8f, 0.8f);
-        tm.advance = (-2.0f);
+        tm.advance = -2.0f;
         TextRenderer_Draw(ctx, &tm, 0);
     }
     Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, 0x14E9, 0);
@@ -1133,7 +1133,7 @@ void clCSSceneAccolade::Draw()
                 SPR(0, portrait, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha);
                 dy = 0.0f;
                 if (!FaceEffect_IsEmblemId__Fi(voice)) {
-                    dy = (-7.1428576f);
+                    dy = -7.1428576f;
                 }
                 yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;

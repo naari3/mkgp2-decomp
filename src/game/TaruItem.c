@@ -211,7 +211,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 sub->u00.directHit = 1;
-                Item_InitLaunchFromKart(5.0f, (-0.17453289f), self, &sub->anchor);
+                Item_InitLaunchFromKart(5.0f, -0.17453289f, self, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;

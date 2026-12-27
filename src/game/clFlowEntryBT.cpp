@@ -193,7 +193,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     delete dialog;
     Sprite_Destroy(icon, 1);
     Sprite_Destroy(fade, 1);
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
 }
 
 clFlowEntryBT::clFlowEntryBT() {

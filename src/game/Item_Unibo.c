@@ -104,7 +104,7 @@ void Item_Tick_UniboAttached(ItemObject *self)
         w->u14.t = 1.0f;
     }
     w->u18.angle = BuildOrientationFromYaw(-0.087266445f + w->u18.angle);
-    GetSpawnPosition(&self->position, 0.0f, 5.0f, 1e+01f * w->u14.t);
+    GetSpawnPosition(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
     Vec2_RotateY(&self->position, &self->position, w->u18.angle);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
     v = self->position;

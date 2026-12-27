@@ -85,7 +85,7 @@ extern "C" {
 
 ChallengeGoalCamera::ChallengeGoalCamera()
 {
-    this->scene = new clACamera("cam_challenge_goal.dat", (-1.0f), 0.0f);
+    this->scene = new clACamera("cam_challenge_goal.dat", -1.0f, 0.0f);
     clACamera *s = this->scene;
     if (s != 0) {
         s->Start(0.0f, 1.0f);

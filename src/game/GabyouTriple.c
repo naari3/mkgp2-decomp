@@ -103,7 +103,7 @@ void GabyouTripleParent_Update(ItemObject *self)
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
-        Item_RenderFlyingFromKart(self, sub->held, 1, (-0.5f), 0.0f, 0.6f);
+        Item_RenderFlyingFromKart(self, sub->held, 1, -0.5f, 0.0f, 0.6f);
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
@@ -281,7 +281,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         ItemHitRegistry_AddEntry(self, (unsigned char)self->subStep++);
         /* fall through */
     case ITEM_STEP_RUN:
-        self->velocity.y += (-0.1f);
+        self->velocity.y += -0.1f;
         Item_HomingScanAndSteer(self, &self->rotation.y, 1);
         break;
     case 2:
@@ -469,7 +469,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     }
     if (sub->target == 0) {
         if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += (-0.1f);
+            self->velocity.y += -0.1f;
         }
         pos2 = self->position;
         if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
@@ -477,7 +477,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             sub->u14.groundY = groundY;
         }
     } else {
-        sub->vel.y += (-0.1f);
+        sub->vel.y += -0.1f;
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         Mtx44_GetTranslation_RowMajor(&kartPos2, KartDriver_GetKartRootMtx(sub->target));
         Vec3_Add_DestFirst(&self->position, &kartPos2, &sub->anchor);

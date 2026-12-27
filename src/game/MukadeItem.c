@@ -333,7 +333,7 @@ static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *stat
             return;
         }
     }
-    if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += (-0.1f);
+    if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
     {
         float height;
         Vec pos = item->position;

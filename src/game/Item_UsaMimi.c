@@ -43,7 +43,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         self->step++;
     case ITEM_STEP_RUN:
-        self->velocity.y += (-0.1f);
+        self->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y - 3.0f * self->scale < groundY) {
                 self->position.y = groundY + 3.0f * self->scale;
@@ -68,7 +68,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     case 3:
-        self->velocity.y += (-0.1f);
+        self->velocity.y += -0.1f;
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
@@ -119,8 +119,8 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
                 if (e) {
                     Vec3_Copy(&e->pos, &hand);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
-                    Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                    Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+                    Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                     e->flags[0] = 0;
                     e->flags[1] = 1;
                     e->driver = sub->target;
@@ -272,7 +272,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
-                    Item_Throw(self, &sub->launch, 1e+01f, 0.0f, 0);
+                    Item_Throw(self, &sub->launch, 10.0f, 0.0f, 0);
                     break;
                 case 2:
                     Item_Discard(self, &sub->launch);

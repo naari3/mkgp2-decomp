@@ -192,7 +192,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
         }
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         Item_DecayVelocityScalar(item, 1.5f * KartFxParam_GetConst1p5(state->target));
-        state->vel.y += (-0.1f);
+        state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
         Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);
         break;
@@ -246,13 +246,13 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
         break;
     }
     if (state->driver == 0) {
-        if ((int)(unsigned char)item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += (-0.1f);
+        if ((int)(unsigned char)item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
             item->position.y += height - state->height;
             state->height = height;
         }
     } else {
-        state->delta.y += (-0.1f);
+        state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
         Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->driver));
         Vec3_Add_DestFirst(&item->position, &root, &state->offset);

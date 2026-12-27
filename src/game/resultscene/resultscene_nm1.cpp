@@ -65,7 +65,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     rank = 0;
     character = 0;
     sprite = (void *)-1;
-    scale = (-1.0f);
+    scale = -1.0f;
     alpha = 0.0f;
     detail = 0;
     if (!g_playerData.title) hasTitle = 0;
@@ -79,7 +79,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     anims[2] = 0;
     SpriteGroup_CreateOrInit(&anims[0], g_titleResultGroup0Id, 0, 320.0f, 240.0f);
     SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, 320.0f, 240.0f);
-    SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, (-26.0f), 45.0f);
+    SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, -26.0f, 45.0f);
     anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
     anims[1]->sprite->alpha = 0.0f;
     anims[1]->sprite->SetFlag(1);
@@ -91,14 +91,14 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     texts[0]->SetAlign(1);
     if (isJapanese() == 1) {
         texts[0]->SetScale(0.9f, 0.9f);
-        texts[0]->advance = (-2.0f);
+        texts[0]->advance = -2.0f;
     }
     texts[0]->ApplyAlign();
     texts[1] = new TextManager;
     texts[1]->SetTexture(get_title_name_global(RankLog_Get()));
     texts[1]->color = 0xFFFFFF00;
     texts[1]->SetAlign(1);
-    texts[1]->advance = (-1.0f);
+    texts[1]->advance = -1.0f;
     if (!isJapanese()) texts[1]->SetPos(355.0f, 191.0f);
     else texts[1]->SetPos(370.0f, 191.0f);
     texts[1]->ApplyAlign();
@@ -205,7 +205,7 @@ void clCSPartsGetTitle::Update() {
         break;
     case STATE_ASK_IN:
         if (timer <= 10.0f) {
-            float y = (-118.0f) * (timer / 10.0f) + 240.0f;
+            float y = -118.0f * (timer / 10.0f) + 240.0f;
             anims[0]->sprite->y = y;
             anims[1]->sprite->y = y;
         }
@@ -235,7 +235,7 @@ void clCSPartsGetTitle::Update() {
         }
         scale -= 0.016666668f;
         if (scale <= 0.0f) {
-            scale = (-1.0f);
+            scale = -1.0f;
             ChoicePanel_Choose(detail, 1, 0);
             ChoicePanel_Close(detail);
         }
@@ -243,7 +243,7 @@ void clCSPartsGetTitle::Update() {
             titleChanged = RSDetail_Accept(detail);
             state = STATE_ASK_CLOSE;
             timer = 0.0f;
-            scale = (-1.0f);
+            scale = -1.0f;
             RSSub_SaveTitle(this);
         }
         break;
@@ -261,7 +261,7 @@ void clCSPartsGetTitle::Update() {
             timer = 0.0f;
             g_flashFx->Hide();
             RSSub_DeletePrompt(this);
-            scale = (-1.0f);
+            scale = -1.0f;
         }
         break;
     }

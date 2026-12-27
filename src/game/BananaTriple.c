@@ -147,7 +147,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
                 return;
             }
         }
-        state->delta.y += (-0.1f);
+        state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.087266445f);
         break;
@@ -196,7 +196,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
             item->position.y += height - state->u14.groundY;
             state->u14.groundY = height;
         }
-        item->velocity.y += (-0.1f);
+        item->velocity.y += -0.1f;
         if ((int)(unsigned char)item->mode == ITEM_REACT_ITEM_HIT)
             item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.087266445f);
         else
@@ -477,9 +477,9 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             }
         } else {
             if (self->kind != ITEM_JUMBO_BANANA) {
-                result = Item_AdvanceFallingDrop(self, (-2.0f), &landed, &groundY);
+                result = Item_AdvanceFallingDrop(self, -2.0f, &landed, &groundY);
             } else {
-                result = Item_AdvanceFallingDrop(self, (-2.0f), &landed, &groundY);
+                result = Item_AdvanceFallingDrop(self, -2.0f, &landed, &groundY);
             }
             if (landed != 0) {
                 if (self->subStep == 2) {

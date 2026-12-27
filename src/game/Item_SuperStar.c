@@ -22,7 +22,7 @@ unsigned int g_superStarSpriteClass = 0x93;
 float g_superStarHandScale = 1.5f;
 float g_superStarSparkScale = 1.5f;
 float g_superStarRiseAccel = 0.02f;
-float g_superStarFadeHeight = 1e+01f;
+float g_superStarFadeHeight = 10.0f;
 float g_superStarVelDecay = 1.8000001f;
 
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)

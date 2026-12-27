@@ -552,7 +552,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
     if (w->target == 0) {
         float groundY;
         if (self->mode != 5) {
-            self->velocity.y += (-0.2f);
+            self->velocity.y += -0.2f;
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y += groundY - w->u14.groundY;
@@ -560,7 +560,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
         }
     } else {
         Vec kartPos;
-        w->motion.y += (-0.2f);
+        w->motion.y += -0.2f;
         Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
         Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->anchor);

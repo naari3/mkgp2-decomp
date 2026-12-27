@@ -155,7 +155,7 @@ void ShellPilePiece_Tick(ItemObject *self)
         }
         SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-15.0f), 15.0f));
+        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
         w->u14.spin = Vec3_Magnitude_Wrapper(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
         Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);
@@ -187,7 +187,7 @@ void ShellPilePiece_Tick(ItemObject *self)
         Vec3_Copy(&w->anchor, &cur);
     }
     Mtx44_GetTranslation_ColMajor(&self->position, m);
-    Vec3_Scale((-1.0f), &half, &self->position);
+    Vec3_Scale(-1.0f, &half, &self->position);
     Mtx44_Translate(m, m, half);
     Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
     Matrix4_PreMultiplyRotX(0.005235987f * w->u14.spin, m, m);

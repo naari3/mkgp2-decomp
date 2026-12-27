@@ -48,15 +48,15 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
     float s;
 
     Item_DecayVelocityScalar(self, 0.8f);
-    s = sin(0.017453289f * (7.2e+02f * sub->phase));
+    s = sin(0.017453289f * (720.0f * sub->phase));
     self->position.y = self->position.y - (5.0f * s + 5.0f);
     sub->phase += 0.004166667f;
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
-    s = sin(0.017453289f * (7.2e+02f * sub->phase));
+    s = sin(0.017453289f * (720.0f * sub->phase));
     self->position.y = self->position.y + (5.0f * s + 5.0f);
-    s = sin(0.017453289f * (3.6e+02f * sub->phase));
+    s = sin(0.017453289f * (360.0f * sub->phase));
     self->rotation.y = 0.2f * s + self->rotation.y;
     if (self->rotation.y < 6.283184f) {
         self->rotation.y += 6.283184f;

@@ -41,13 +41,13 @@ int clLiveTest::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     VoiceClip *clip = VoiceClip_Get(selection);
     float step = 0.1f * input->GetSteering();
-    if ((-0.025f) < step && step < 0.025f)
+    if (-0.025f < step && step < 0.025f)
         step = 0.0f;
     fraction += step;
     if (fraction >= 0.8f) {
         selection++;
         fraction -= 1.0f;
-    } else if (fraction <= (-0.8f)) {
+    } else if (fraction <= -0.8f) {
         selection--;
         fraction += 1.0f;
     }

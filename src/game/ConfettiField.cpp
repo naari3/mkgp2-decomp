@@ -142,7 +142,7 @@ void ConfettiField::Update() {
             PSMTXRotRad(rot, 'Z', spinSpeed * pieces[i].rot[2]);
             PSMTXConcat(pieces[i].mtx, rot, pieces[i].mtx);
             up.x = 0.0f;
-            up.y = (-1.0f);
+            up.y = -1.0f;
             up.z = 0.0f;
             v.x = pieces[i].mtx[0][2];
             v.y = pieces[i].mtx[1][2];

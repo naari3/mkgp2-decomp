@@ -125,7 +125,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, (-0.26179934f), 1.0f, item, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(context->driver))
                 item->sprite.animated = 0;
             else
@@ -166,7 +166,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item2_l_center_joint");
         else
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item_m_center_joint");
-        item->velocity.y += (-0.1f);
+        item->velocity.y += -0.1f;
         Item_DecayVelocityScalar(item, 3.0f);
         collision = ItemCollision_Check(item);
         switch (collision) {

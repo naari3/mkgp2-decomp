@@ -307,7 +307,7 @@ clFlow::clFlow() {
     g_screenFadeOut = 0;
     g_screenFadeY = 0.0f;
     g_screenFadeLevel = 0;
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     g_flowTimerDigitSprites[0] = new Sprite(0xA2, 1, 0);
     g_flowTimerDigitSprites[1] = new Sprite(0xA1, 1, 0);
     g_flowTimerDigitSprites[2] = new Sprite(0xA0, 1, 0);
@@ -561,7 +561,7 @@ int clFlow::Update() {
             Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
             g_flowGuideSprite->Preload();
             Sprite *sprite = g_flowGuideSprite;
-            sprite->x = (-26.0f);
+            sprite->x = -26.0f;
             sprite->y = 45.0f;
             g_flowGuideSprite->SetFlag(1);
             ++g_flowGuideState;
@@ -827,7 +827,7 @@ extern "C" int FlowGuide_Open(int value) {
     g_flowGuideSprite = new Sprite(0xC8, 0, 0);
     Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, value);
     g_flowGuideSprite->Preload();
-    SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
+    SpriteObj_SetPos(g_flowGuideSprite, -26.0f, 45.0f);
     g_flowGuideState = 0;
     return 1;
 }
@@ -852,7 +852,7 @@ int FlowGuide_SetText(int value) {
     sprite->SetupAnim(0x1DD, 0, 0);
     Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)value);
     g_flowGuideSprite->Preload();
-    SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
+    SpriteObj_SetPos(g_flowGuideSprite, -26.0f, 45.0f);
     g_flowGuideSprite->SetFlag(1);
     return 1;
 }
@@ -875,7 +875,7 @@ int FlowGuide_Close(void) {
     sprite->SetupAnim(0xC7, 0, 0);
     Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
     g_flowGuideSprite->Preload();
-    SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
+    SpriteObj_SetPos(g_flowGuideSprite, -26.0f, 45.0f);
     g_flowGuideSprite->SetFlag(0);
     g_flowGuideState = 2;
     return 1;
@@ -1052,8 +1052,8 @@ int FlowTimer_Set(float value) {
         g_flowTimerDigitStyle = -1;
         g_flowTimerRingStyle = -1;
         g_flowTimerSecond = -1;
-        g_flowTimerShown = (-1.0f);
-        g_flowTimerValue = (-1.0f);
+        g_flowTimerShown = -1.0f;
+        g_flowTimerValue = -1.0f;
         return 1;
     }
     crossed = 0;
