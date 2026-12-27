@@ -122,7 +122,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             WORK(ITEM(sub, i))->timers[0]--;
         }
 
-        if ((signed char)ITEM(sub, i)->hitState == ITEMHIT_HIT) {
+        if (ITEM(sub, i)->hitState == ITEMHIT_HIT) {
             for (j = 0; j < 3; j++) {
                 if (ITEM(sub, j) != 0) {
                     if ((signed char)ITEM(sub, i)->hitSource == ITEMHIT_SRC_ITEM) {

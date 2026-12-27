@@ -271,10 +271,10 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             Item_DecayVelocityScalar(self, 4.5f);
             kicked = 0;
-            if ((signed char)self->hitState == ITEMHIT_HIT) {
+            if (self->hitState == ITEMHIT_HIT) {
                 kicked = 1;
             }
-            if (w->hand != 0 && (signed char)w->hand->hitState == ITEMHIT_HIT) {
+            if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
                 Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
                 kicked = 1;
             }
@@ -406,10 +406,10 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             }
         }
         kicked = 0;
-        if ((signed char)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             kicked = 1;
         }
-        if (w->hand != 0 && (signed char)w->hand->hitState == ITEMHIT_HIT) {
+        if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
             Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
             kicked = 1;
         }
