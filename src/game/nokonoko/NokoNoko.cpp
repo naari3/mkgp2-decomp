@@ -305,8 +305,6 @@ void NokoNoko::Update() {
 
 extern double atan2(double y, double x);
 
-/* SDK and C library prototypes; see the note above */
-extern double atan2(double, double);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_SpawnWithDescriptor(int, Vec *);
 static inline void DrawEffect_SpawnWithDescriptor_ByValue(int kind, Vec pos) { DrawEffect_SpawnWithDescriptor(kind, &pos); }

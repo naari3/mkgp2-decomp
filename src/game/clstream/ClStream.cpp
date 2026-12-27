@@ -259,9 +259,6 @@ int ClStream_SetVolume(unsigned int i, unsigned char vol) {
     return 1;
 }
 
-/* MusyX, see the note above sndStreamMixParameter */
-extern void sndStreamMixParameter(unsigned int stid, unsigned char vol, unsigned char pan, unsigned char span, unsigned char fxvol);
-extern void sndStreamDeactivate(unsigned int stid);
 
 static inline void StopStream(ClStream *s) {
     if (s->state != CLSTREAM_IDLE) {
@@ -321,8 +318,6 @@ int ClStream_FadeOut(unsigned int index, unsigned char speed) {
 }
 
 
-/* dolphin/os.h needs the MSL C headers too */
-extern int OSRestoreInterrupts(int level);
 
 static inline void Lock(void) {
     if (g_ClStream_LockDepth++ == 0) {

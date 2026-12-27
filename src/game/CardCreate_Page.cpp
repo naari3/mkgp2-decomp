@@ -1225,8 +1225,6 @@ static inline void CardDataCheck_DrawItems(TestPage *self)
 extern "C"{
 extern int g_printFontSent;
 
-
-int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor);
 }
 
 /* ==== SpeakerTest_Page (0x8006FA1C) ==== */

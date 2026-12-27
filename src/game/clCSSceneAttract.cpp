@@ -1171,13 +1171,8 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
 
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
 extern "C" clNormal3D *SceneCache_AcquireNormal(SprScene *set, int id);
-extern "C" void *SceneCache_AcquireModel(SprScene *set, int id);
-extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm);
-extern "C" void clCSSceneAttract_DebugPrint(void);
-extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part, int arg);
-extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 inline SprInst::~SprInst() {}
 
