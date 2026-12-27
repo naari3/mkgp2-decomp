@@ -180,9 +180,6 @@ static inline f32 TObjClamp(f32 x, f32 lo, f32 hi)
     return x;
 }
 extern void* tobj_uv_mtx;
-extern f32 tobj_reflection_offset_u;
-extern f32 tobj_reflection_offset_v;
-extern int tobj_reflection_offset_on;
 void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
 {
     HSD_TObj* tobj = obj;
@@ -450,10 +447,6 @@ static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-extern void* tobj_uv_mtx;
-extern f32 tobj_reflection_offset_u;
-extern f32 tobj_reflection_offset_v;
-extern int tobj_reflection_offset_on;
 
 extern GXTexCoordID pos_texgen_coord;
 
@@ -676,10 +669,6 @@ void HSD_TObjSetupTextureCoordGen(HSD_TObj* tobj)
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-extern void* tobj_uv_mtx;
-extern f32 tobj_reflection_offset_u;
-extern f32 tobj_reflection_offset_v;
-extern int tobj_reflection_offset_on;
 static void TObjSetupTevModulateShadow(HSD_TObj* shadow)
 {
     static HSD_TevDesc tevdesc = {
@@ -1047,10 +1036,6 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-extern void* tobj_uv_mtx;
-extern f32 tobj_reflection_offset_u;
-extern f32 tobj_reflection_offset_v;
-extern int tobj_reflection_offset_on;
 static inline u32 SetupTexMapID2PTTexMtx(GXTexMapID id)
 {
     switch (id) {
@@ -1291,10 +1276,6 @@ s32 HSD_TObjAssignResources(HSD_TObj* tobj_top)
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-extern void* tobj_uv_mtx;
-extern f32 tobj_reflection_offset_u;
-extern f32 tobj_reflection_offset_v;
-extern int tobj_reflection_offset_on;
 static HSD_TexLODDesc default_lod = {
     GX_LIN_MIP_LIN, 0.0F, GX_FALSE, GX_FALSE, GX_ANISO_1,
 };
@@ -1421,10 +1402,6 @@ void HSD_TObjSetup(HSD_TObj* tobj)
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-extern void* tobj_uv_mtx;
-extern f32 tobj_reflection_offset_u;
-extern f32 tobj_reflection_offset_v;
-extern int tobj_reflection_offset_on;
 u32 HSD_TGTex2Index(GXTexGenSrc tgtex)
 {
     switch (tgtex) {
