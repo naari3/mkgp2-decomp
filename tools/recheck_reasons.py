@@ -13,6 +13,9 @@ the unit compiles to the same code). With --write, a unit that changed is
 then checked like a push:
 
   * main.dol is rebuilt and must match config/GNLJ82/build.sha1;
+  * tools/data_key_check.py on the unit must not find more misplaced keys
+    than before (fixable ones are fixed with --write): main.dol can match
+    while a literal's or a string's key names another object;
   * tools/extab_renumber.py on the unit must report ok (a stale entry with no
     RISKY one is fixed with --write; RISKY reverts the unit);
   * tools/host_check.py on the unit must report 0 new or worse.
@@ -134,6 +137,25 @@ def extab_ok(src):
     return ': ok' in out, 'extab renumbered'
 
 
+def misplaced(src):
+    _, out = run([sys.executable, '-I', 'tools/data_key_check.py', src])
+    m = re.search(r'misplaced (\d+) fixable (\d+)', out)
+    return (int(m[1]), int(m[2])) if m else (10 ** 6, 0)
+
+
+def keys_ok(src, before):
+    """The unit's other @N keys (literals, strings, .sdata) on the same objects."""
+    for _ in range(3):
+        bad, fixable = misplaced(src)
+        if bad <= before:
+            return True, 'data keys ok'
+        if not fixable:
+            break
+        run([sys.executable, '-I', 'tools/data_key_check.py', '--write', src])
+        run(['ninja', 'build/GNLJ82/main.dol'])
+    return False, 'data keys misplaced %d (was %d)' % (bad, before)
+
+
 def host_ok(src):
     _, out = run([sys.executable, '-I', 'tools/host_check.py', src])
     return '0 new or worse' in out, 'host_check ' + ('ok' if '0 new or worse' in out else 'NEW')
@@ -163,6 +185,7 @@ def main():
     for n, src in enumerate(units, 1):
         before = open(src, encoding='utf-8', errors='surrogateescape').read()
         rjson = open('tools/extab_user_renames.json', encoding='utf-8').read()
+        keys_before = misplaced(src)[0] if a.write else 0
         cmd = [sys.executable, '-I', DECL_TO_HEADER, '--all'] + (['--write'] if a.write else []) + [src]
         _, out = run(cmd)
         stays = re.findall(r'^  \S+: (.+?) stays \((.*)\)$', out, re.M)
@@ -175,7 +198,8 @@ def main():
             checks = []
             for attempt in (0, 1):
                 checks = []
-                for check in (lambda: image_ok(), lambda: extab_ok(src), lambda: host_ok(src)):
+                for check in (lambda: image_ok(), lambda: keys_ok(src, keys_before),
+                              lambda: image_ok(), lambda: extab_ok(src), lambda: host_ok(src)):
                     ok, what = check()
                     checks.append(what)
                     if not ok:
