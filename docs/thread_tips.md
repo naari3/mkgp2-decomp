@@ -13591,6 +13591,10 @@ unedited file before applying.
 - An explicit `X_dtor(p, 1)` is `delete p;` with the class declared and
   "__dt__...Fv" named in tools/extab_user_renames.json. With only a forward
   declaration the delete loses its `li r4,1`.
+- A run of equal stores (`flags[0] = 1; ... flags[13] = 1;`) can be a loop the
+  compiler unrolled: `for (i = 0; i < 14; i++) *flag++ = 1;` is exact where the
+  indexed loop is not (PlayerData::Reset, Sci2CardRW.cpp). Loops with a call in
+  the body are never unrolled this way.
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply

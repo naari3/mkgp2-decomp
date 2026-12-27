@@ -408,16 +408,8 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
 {
     PlayerData *alt = &g_playerDataBackup;
     PlayerData *data = &g_playerData;
-    /* fakematch (unrolled): a loop gives different code.
-     * natural: `for (i = 0; i < 8; i++) ranks[i] = 0;` */
-    ranks[0] = 0;
-    ranks[1] = 0;
-    ranks[2] = 0;
-    ranks[3] = 0;
-    ranks[4] = 0;
-    ranks[5] = 0;
-    ranks[6] = 0;
-    ranks[7] = 0;
+    unsigned char *rank = ranks;
+    for (int i = 0; i < 8; i++) *rank++ = 0;
     if (g_gameMode != GAMEMODE_GP) {
         int k = alt->lastClearCupClass;
         unsigned char m = alt->lastClearCupUra;
