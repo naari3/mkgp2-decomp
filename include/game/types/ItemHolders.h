@@ -3,8 +3,7 @@
 
 /* The two multi-model items of the accolade and showcase screens: the three
  * shells and the pump with its stand. clCSSceneAccolade.cpp has their
- * members; the constructors are linked as ItemTrio_Init and PumpPair_Init
- * (tools/extab_user_renames.json). */
+ * members. */
 struct clCSModel;
 
 struct PairHolder {

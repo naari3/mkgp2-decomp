@@ -14140,3 +14140,33 @@ tools/extab_user_renames.json the four keys clCGameKP.cpp has
 `__dt__26teSingleton<11clMenuInput>Fv`,
 `ms_instance__26teSingleton<11clMenuInput>`). Check that the function you
 change is one the game calls: main.cpp's copy is never called.
+
+## Turning a C-named function back into a member function
+
+When tools/extab_user_renames.json maps a member's mangled name to a C name
+(`"Update__8CardReadFv": "CardRead_Update"`) and the function is written as
+`extern "C" ... CardRead_Update(CardRead *self)`, it can become the member
+again without changing main.dol:
+
+1. `python3 -I tools/at_label_remap.py snapshot` on the defining unit and
+   every unit that calls it.
+2. Write it as a member (`self` becomes `this`, calls become `p->Update()`),
+   declare it in the class and drop the C prototypes.
+3. `python3 -I tools/rename_fn.py --write CardRead_Update=Update__8CardReadFv`
+   (or `--file pairs.tsv`). The json keys that now map a name to itself can
+   be deleted by hand.
+4. `python3 -I tools/at_label_remap.py apply --write` on the same units: the
+   edit renumbers the `@N` labels, and without this the build stops on
+   "symbols not found".
+5. Clean build, check the sha1, add a line to docs/notes/function_renames.md.
+
+Examples: clCardErrCheck's DrawScenes/UpdateScenes/HasEjectTask
+(MnCardSys.cpp) and the 32 step functions of the card flow
+(game/flowcard/*.hpp, extern "C" inline before), both matched first time.
+
+The same goes for a member that the source already defines as a member but
+whose symbol carries a C name through the json (`"__ct__9NameEntryFi":
+"NameEntry_ctor"` in every unit that uses it): rename the symbol to the
+mangled name and delete the keys that then map a name to itself. Leave the
+C name when a C unit calls the function by it (see also "Member functions
+with free-function symbol names" above, and `tools/symcheck.py`).

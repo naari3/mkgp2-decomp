@@ -727,7 +727,7 @@ void PlayCamera_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldObj) {
         lo = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][2];
         hi = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][3] + lo;
         src = sb->src;
-        if (sb->holdMode == 0) {
+        if (sb->holdMode == CAMHOLD_FOLLOW) {
             Vec sh = SBShake_GetOffset(&sb->shake);
             Mtx44_SetTrans(sb->camMtx, sh.x + src->mtx[12], sh.y + src->mtx[13], sh.z + src->mtx[14]);
             if (sb->fadeMode == 0) {
@@ -756,11 +756,11 @@ void PlayCamera_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldObj) {
             Vec sh = SBShake_GetOffset(&sb->shake);
             Vec pos;
             int mode = sb->holdMode;
-            if (mode == 1) {
+            if (mode == CAMHOLD_KART) {
                 pos.x = src->mtx[12];
                 pos.y = y + src->mtx[13];
                 pos.z = src->mtx[14];
-            } else if (mode == 3) {
+            } else if (mode == CAMHOLD_RISE) {
                 pos.x = src->mtx[12];
                 pos.y = y + src->mtx[13];
                 pos.z = src->mtx[14];
@@ -773,7 +773,7 @@ void PlayCamera_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldObj) {
                     at.z = sb->camPos.z;
                     CObj_SetEyePosition(lineCam, &at);
                 }
-            } else if (mode == 4) {
+            } else if (mode == CAMHOLD_FIXED) {
                 pos.x = sb->fixedPosition.x;
                 pos.y = sb->fixedPosition.y + y;
                 pos.z = sb->fixedPosition.z;
@@ -887,7 +887,7 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
       src(src_), coinJumpEnabled(coinJumpEnabled_), snapNext(1),
       view((float *)MemoryManager_AllocTagged(0x40, "playcamera.cpp", 0x8E)),
-      fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(0),
+      fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {
         introFade = 1.0f;

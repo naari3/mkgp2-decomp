@@ -33,10 +33,9 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self)
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-/* ---- clCamera.c ---- */
+/* ---- clCamera ---- */
 #include "game/types/math_fns.h"
 #include "game/Profiler.h"
-/* Inlined camera setters mirror CObjViewport.c's defensive wrappers. */
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
 #include "game/MathInline.h"
 
@@ -46,8 +45,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self)
 /* clCamera: 0x80030A48..0x80030D24.
  * Keep the SDK reference-counting helpers in C mode: their comparison result
  * type affects the inlined IR and the deleting destructor register allocation. */
-/* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24.
- * The view layout matches CObjDebugRender.c. */
+/* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24. */
 #include "game/types/HSD_ClassInfo.h"
 
 typedef struct HSDObj {
@@ -118,9 +116,9 @@ clCamera::clCamera(const char *name) {
             cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);
             farClip = HSD_CObjGetFar(cobj);
-            if (HSD_CObjGetProjectionType(cobj) == 1) {
+            if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
                 float aspect = HSD_CObjGetAspect(cobj);
-                Frustum_Build(projection, 0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip,
+                Frustum_Build(&frustum, 0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip,
                             farClip);
             } else {
                 DebugPrintf("************************************** \n");
@@ -147,7 +145,7 @@ unsigned char clCamera::Ready() {
 
 void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
-    Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), projection);
+    Cull_BeginFrame(HSD_CObjGetViewingMtxPtr(cobj), &frustum);
 }
 
 void clCamera::Render() { HSD_CObjEndCurrent(); }
@@ -277,9 +275,9 @@ int clCamera::SetPerspective(float fov, float aspectIn) {
         return 0;
     }
     HSD_CObjSetPerspective(this->cobj, fov, aspectIn);
-    if (HSD_CObjGetProjectionType(this->cobj) == 1) {
+    if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
         aspect = HSD_CObjGetAspect(this->cobj);
-        Frustum_Build(this->projection, 0.017453292f * HSD_CObjGetFov(this->cobj), aspect,
+        Frustum_Build(&this->frustum, 0.017453292f * HSD_CObjGetFov(this->cobj), aspect,
                     this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the
@@ -344,9 +342,9 @@ int clCamera::SetFarClip(float farPlane)
         return 0;
     }
     this->farClip = farPlane;
-    if (HSD_CObjGetProjectionType(this->cobj) == 1) {
+    if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
         aspect = HSD_CObjGetAspect(this->cobj);
-        Frustum_Build(this->projection, 0.017453292f * HSD_CObjGetFov(this->cobj),
+        Frustum_Build(&this->frustum, 0.017453292f * HSD_CObjGetFov(this->cobj),
                     aspect, this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the

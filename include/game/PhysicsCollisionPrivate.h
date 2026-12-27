@@ -28,7 +28,7 @@ struct PhysicsCollisionBody {
     char pad30[0x1C];
     Vec center;     /* 0x4C */
 };
-/* The record PhysicsState_SetCollidedObject stores (clEnemyRunInterface 0x124). */
+/* The record clEnemyRunInterface::SetCollidedObject stores (clEnemyRunInterface 0x124). */
 struct PhysicsCollisionHit {
     unsigned char hit;          /* 0x00 */
     char pad01[3];

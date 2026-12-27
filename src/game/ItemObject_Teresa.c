@@ -19,7 +19,7 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 
-/* ItemObject_Teresa_TrackToKart_Sub (0x800E3C30): Teresa (Boo) item that
+/* ItemObject_Teresa_BoundToVictimTick (0x800E3C30): Teresa (Boo) item that
  * flies to the target kart's joint 13 and follows it. It plays its laugh
  * animations, then fades out. If the target becomes invincible (status
  * flag 0x10000) it bursts into six pieces and vanishes; while the target
@@ -94,7 +94,7 @@ static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
     }
 }
 
-void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
+void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub)
 {
     float root[4][4];
     Vec trans;
@@ -167,7 +167,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     Item_EaseScale(self, 0.6f * KartFxParam_GetConst1p5(sub->target));
 }
 
-/* ItemObject_Teresa_GrabAndArc_Sub (0x800E40C8): Teresa (Boo) item held in
+/* ItemObject_Teresa_Tick_HeldAndHoming (0x800E40C8): Teresa (Boo) item held in
  * the character's hand, then thrown. Once thrown it homes in on the
  * tracked target and, on a hit, steals that kart's item (the ItemCollision
  * result picks the outcome) and switches to the track-to-kart state. Wall
@@ -196,7 +196,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
     }
 }
 
-void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
+void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub)
 {
     Vec kartPos;
     int alias;
@@ -322,7 +322,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
 }
 
 /* ItemObject_Tick_Kind2b_Teresa (0x800E4760): Teresa (Boo) item. State 1
- * runs the hold/throw/homing logic (ItemObject_Teresa_GrabAndArc_Sub);
+ * runs the hold/throw/homing logic (ItemObject_Teresa_Tick_HeldAndHoming);
  * state 2 plays the ending picked by the end code in mode: track the
  * robbed kart, burst into pieces, tether back to the owner, orbit the kart
  * or fade away. */
@@ -337,12 +337,12 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x2B);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
-        ItemObject_Teresa_GrabAndArc_Sub(self, sub);
+        ItemObject_Teresa_Tick_HeldAndHoming(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            ItemObject_Teresa_TrackToKart_Sub(self, sub);
+            ItemObject_Teresa_BoundToVictimTick(self, sub);
             break;
         case ITEM_REACT_BLOCKED:
             Teresa_Burst(self, sub);

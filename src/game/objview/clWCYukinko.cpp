@@ -11,9 +11,6 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/operator_new.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/MtxTypes.h"
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
@@ -33,12 +30,11 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-/* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
-/* SDK and C library prototypes; see the note above */
+/* An SDK or C library function that no game header declares. */
 extern void __assert(char *, int, char *);
 }
 // Original shared pool: short/long placements, origin, type names and resources.

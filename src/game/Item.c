@@ -227,7 +227,7 @@ void ItemHitRegistry_Reset(void) {
  * regions) follows; it shares this unit's float pool. The C++ headers come
  * first so the C parts find ItemObject, clHitReaction and the race slots
  * already defined. */
-/* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
+/* ==== Item_ComputeBiasedTargetPos (0x800d8e20) ==== */
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
@@ -269,7 +269,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
     }
     Vec3_Add_DestFirst(out, &kartPos, &d);
 }
-/* ==== game/Vec3_AddNormalizedXZ.c (0x800d8f6c) ==== */
+/* ==== Vec3_AddNormalizedXZ (0x800d8f6c) ==== */
 #include "game/MathInline.h"
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 {
@@ -399,7 +399,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
 }
 
 
-/* ==== game/Item_OrbitAnchorKart.c (0x800d9340) ==== */
+/* ==== Item_OrbitAnchorKart (0x800d9340) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
 int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, float dPitch)
@@ -467,7 +467,7 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, flo
     return 0;
 }
 
-/* ==== game/ItemMotion.c (0x800d957c) ==== */
+/* ==== motion: gravity, falling drop, wall bounce (0x800d957c) ==== */
 #include "game/ItemObjectManager.h"
 int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
@@ -664,7 +664,7 @@ Vec *outHitPosition)
     return 0;
 }
 
-/* ==== game/Item_DecayVelocityScalar.c (0x800d9d50) ==== */
+/* ==== Item_EaseScale (0x800d9d50) ==== */
 void Item_EaseScale(ItemObject *item, float scalar)
 {
     if (item != 0) {
@@ -672,7 +672,7 @@ void Item_EaseScale(ItemObject *item, float scalar)
     }
 }
 
-/* ==== game/ItemHoming.c (0x800d9d74) ==== */
+/* ==== homing (0x800d9d74) ==== */
 #include "game/types/Float3.h"
 #include "game/RaceContext.h"
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
@@ -784,7 +784,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
     }
 }
 
-/* ==== game/ItemAcceleration.c (0x800da118) ==== */
+/* ==== Item_AccelClampVelocity (0x800da118) ==== */
 void Item_AccelClampVelocity(ItemObject *item, float maxSpeed,
 float increment)
 {
@@ -814,7 +814,7 @@ float increment)
     }
 }
 
-/* ==== game/ItemLaunch.c (0x800da1e4) ==== */
+/* ==== launch from the kart (0x800da1e4) ==== */
 static inline void BendLaunchVelocity(Vec *velocity, Vec position,
 float yaw, float length, float bend)
 {
@@ -882,7 +882,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
     }
 }
 
-/* ==== game/ItemFlyingRender.c (0x800da63c) ==== */
+/* ==== flying items drawn from the kart (0x800da63c) ==== */
 /* How much a held item is scaled for each character, and how high above
  * the hand it sits. */
 static inline float Item_HeldScaleForChara(int chara)
@@ -954,7 +954,7 @@ int mode, float height, float yaw, float scale)
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
-/* ==== game/ItemCharacterRender.c (0x800da740) ==== */
+/* ==== Item_RenderCharacterScaledFromJoint12 (0x800da740) ==== */
 extern void KartDriver_BuildJoint12EulerTransform(SpriteSlot *render,
 KartDriver *driver, Vec offset, Vec euler,
 float scale);
@@ -982,7 +982,7 @@ Vec offset, Vec euler, int mode, float scale)
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
-/* ==== game/ItemHandheldRender.c (0x800da890) ==== */
+/* ==== Item_RenderHandheldByCharacter (0x800da890) ==== */
 void Item_RenderHandheldByCharacter(ItemObject *item,
 Vec offset, Vec rotation,
 int mode, float baseScale)
@@ -1034,7 +1034,7 @@ int mode, float baseScale)
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
-/* ==== game/GabyouItem.c (0x800dabbc) ==== */
+/* ==== Item_FadeIn and the hand joint transform (0x800dabbc) ==== */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 static inline void Item_FadeIn(ItemObject *item, float rate)
@@ -1083,7 +1083,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
 }
 
 
-/* ==== game/ItemObject_DecrementCategoryBudget.c (0x800dae88) ==== */
+/* ==== ItemObject_DecrementCategoryBudget (0x800dae88) ==== */
 struct ItemUseStats;
 void ItemObject_DecrementCategoryBudget(ItemObject *item) {
     if (item != 0) {
@@ -1091,7 +1091,7 @@ void ItemObject_DecrementCategoryBudget(ItemObject *item) {
     }
 }
 
-/* ==== game/ItemHitPropagation.c (0x800daebc) ==== */
+/* ==== hits passed on to the drivers (0x800daebc) ==== */
 typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/ItemObject.h"
@@ -1207,7 +1207,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     }
 }
 
-/* ==== game/ItemObject_TargetFirstHomingMatch.c (0x800db2b0) ==== */
+/* ==== ItemObject_TargetFirstHomingMatch (0x800db2b0) ==== */
 #include "game/ItemObjectPool.h"
 static inline ItemObject *find_homing(ItemObject *self, void *target) {
     int i;
@@ -1233,7 +1233,7 @@ void ItemObject_TargetFirstHomingMatch(ItemObject *self, void *target) {
     }
 }
 
-/* ==== game/ItemGroundExplosion.c (0x800db3c0) ==== */
+/* ==== ground explosion (0x800db3c0) ==== */
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
 /* Set the item off along `yaw`, following the slope of the ground ahead. */
@@ -1297,7 +1297,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
     }
 }
 
-/* ==== game/ItemObject_DispatchVtable1C_IfBoundedItem.cpp (0x800db6bc) ==== */
+/* ==== KartDriver_GrantItemIfBounded, KartDriver_CancelItem (0x800db6bc) ==== */
 C_REGION_END
 #pragma cplusplus on
 #include "game/types/KartDriver.h"
@@ -1319,7 +1319,7 @@ int KartDriver_CancelItem(KartDriver *kart) {
 }
 }
 
-/* ==== game/ItemTrackedHoming.c (0x800db784) ==== */
+/* ==== Item_ComputeYawRelativeApproach (0x800db784) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart,
@@ -1340,7 +1340,7 @@ Vec position, Vec direction)
     Vec3_Copy(out, &approach);
 }
 
-/* ==== game/ItemTrackedHomingState.c (0x800db864) ==== */
+/* ==== Item_AdvanceTrackedHomingState (0x800db864) ==== */
 static inline float ItemTrackedHoming_GetGain(ItemObject *item) { return item->common.gain; }
 int Item_AdvanceTrackedHomingState(ItemObject *item, Vec *velocity,
 float step)
@@ -1383,7 +1383,7 @@ float step)
     return item->state == ITEM_STATE_REACT;
 }
 
-/* ==== game/ItemGroundProbes.c (0x800dba00) ==== */
+/* ==== ground pitch probes (0x800dba00) ==== */
 float Item_ProbeLateralGroundPitch(Vec origin, float yaw,
 float distance, float heightAdjustment)
 {
@@ -1433,7 +1433,7 @@ float distance, float heightAdjustment)
     return pitch;
 }
 
-/* ==== game/Item_BendVelocityByGroundProbe.c (0x800dbd48) ==== */
+/* ==== Item_BendVelocityByGroundProbe (0x800dbd48) ==== */
 static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
 {
     *yaw = Vec3_ToYaw(vel);
@@ -1465,7 +1465,7 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
     BendInYawFrame(vel, pitch, &groundY);
 }
 
-/* ==== game/Item_BuildOrUpdateAttachTransform.c (0x800dbef8) ==== */
+/* ==== Item_BuildOrUpdateAttachTransform (0x800dbef8) ==== */
 #include "game/types/ItemObject.h"
 struct Accessory;
 struct HSD_JObj;
@@ -1562,7 +1562,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
 }
 
-/* ==== game/ItemObject_AllocItemSetEffect.c (0x800dc418) ==== */
+/* ==== ItemObject_AllocItemSetEffect (0x800dc418) ==== */
 extern void ItemObject_NullTick(struct ItemObject *self);
 ItemObject *ItemObject_AllocItemSetEffect(void)
 {
@@ -1584,7 +1584,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     return e;
 }
 
-/* ==== game/FindNearestDriverWithinConeAndRadius.c (0x800dc4c8) ==== */
+/* ==== FindNearestDriverWithinConeAndRadius (0x800dc4c8) ==== */
 #include "game/types/RaceContextSlot.h"
 void *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance,
 float yaw, float cone, float radius)
@@ -1619,7 +1619,7 @@ float yaw, float cone, float radius)
     return best;
 }
 
-/* ==== game/FinalLapCoinJump_CheckActiveForObject.c (0x800dc638) ==== */
+/* ==== FinalLapCoinJump_CheckActiveForObject (0x800dc638) ==== */
 unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
 {
     int active;
@@ -1639,13 +1639,13 @@ unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
     return 0;
 }
 
-/* ==== game/KartDriver_GetJoint13_WorldPos.c (0x800dc690) ==== */
+/* ==== KartDriver_GetJoint13_WorldPos (0x800dc690) ==== */
 void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver)
 {
     Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, 0xd));
 }
 
-/* ==== game/KartDriver_TransformWorldToLocalY0.c (0x800dc6d0) ==== */
+/* ==== KartDriver_TransformWorldToLocalY0 (0x800dc6d0) ==== */
 void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *kart)
 {
     float m[4][4];
@@ -1662,7 +1662,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *
     Mtx44_TransformVec3(out, m, vCopy2);
 }
 
-/* ==== game/KartCharacterParam.c (0x800dc784) ==== */
+/* ==== KartCharacterParam getters (0x800dc784) ==== */
 float KartCharacterParam_GetBoostFxSizeFactor(const KartDriver* self)
 {
     switch (self->chara) {
@@ -1737,7 +1737,7 @@ C_REGION_END
 
 /* ---- item hit delivery (0x800DCA70..0x800DD5FC) ---- */
 #pragma cplusplus on
-/* ---- ItemHit_Dispatch.cpp ---- */
+/* ---- ItemHit_Dispatch ---- */
 /* ItemHit_Dispatch (0x800DCA70): deliver an item hit to the kart it touched
  * (explicit kart, or the one in the item's hit-registry slot), show the hit
  * message, work out the impact point and spawn the hit effect there.
@@ -1971,7 +1971,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
 
 #pragma cplusplus reset
 
-/* ---- KartItem_QueryEffectStateFromIse.c ---- */
+/* ---- KartItem_QueryEffectStateFromIse ---- */
 
 
 #include "game/ItemEffectBusInline.h"
@@ -1999,7 +1999,7 @@ int KartItem_QueryEffectStateFromIse(KartDriver *self)
     return 1;
 }
 
-/* ---- KartItem_ApplyEffectToTarget.c ---- */
+/* ---- KartItem_ApplyEffectToTarget ---- */
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* Apply a hit item's effect to its target kart: mode 2/3 raise the
@@ -2080,7 +2080,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 }
 
 
-/* ---- ItemCollision_Check.cpp ---- */
+/* ---- ItemCollision_Check ---- */
 /* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to
  * the kart it touched and classify the contact from the kart's status flags.
  * Returns 0 (no contact), 1 (hit), 2 (blocked/guarded), 3, or 5 (lost).

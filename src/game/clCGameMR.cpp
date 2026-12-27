@@ -51,8 +51,6 @@ struct clCamera; struct clShadow;
 struct clCGameMRCoin; struct CourseEnvironment;
 #include "game/types/clCGameMR.h"
 
-/* TOP-END */
-
 extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"

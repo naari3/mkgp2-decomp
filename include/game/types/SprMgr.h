@@ -3,7 +3,7 @@
 
 #include "game/types/ResCtrl.h"
 
-/* The sprite slot state (g_sprSlotState, SprMgr_global.cpp): the current
+/* The sprite slot state (g_sprSlotState, sprite/Sprite.cpp): the current
  * sprite's id, position, scale and colour, and the ResCtrl it draws with. */
 typedef struct SprMgr {
     /* 0x00 */ int id;

@@ -16,7 +16,7 @@ struct JyugemuReverseFlag {
 
     static void SetEnable(unsigned char enable);
     JyugemuReverseFlag(void *driver);
-    ~JyugemuReverseFlag(); /* Jyugemu_ReverseFlag_Dtor */
+    ~JyugemuReverseFlag();
     int Tick();
     int Render();
     void SetState(unsigned char state);

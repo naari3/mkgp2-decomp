@@ -11,9 +11,7 @@ extern "C" {
 
 struct clObjCollChecker;
 struct CollisionObject;
-#ifndef CLOBJCOLLCHECKER_OWNER /* the callers' view; clObjCollChecker.cpp defines it as `void CollisionMgr_Render(void)` */
 void CollisionMgr_Render(void *p);
-#endif
 void CollisionMgr_Update(void *coll);
 
 #ifdef __cplusplus

@@ -1,4 +1,4 @@
-/* ---- BananaTriple_StuckOnDriverTick.c ---- */
+/* ---- BananaTriple_StuckOnDriverTick ---- */
 #include "game/ItemTimer.h"
 #include "game/types/c_region.h"
 #include "game/ItemOrbitInline.h"
@@ -148,7 +148,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state)
     else item->sprite.animated = 1;
 }
 
-/* ---- BananaTriple_OnImpactTick.c ---- */
+/* ---- BananaTriple_OnImpactTick ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 
@@ -192,7 +192,7 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-/* ---- BananaTriple_Tick_HeldAndHoming.c ---- */
+/* ---- BananaTriple_Tick_HeldAndHoming ---- */
 #include "game/types/c_region.h"
 /* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
@@ -248,7 +248,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
     float pitch;
     float roll;
     int result;
-    ItemObject *chained;
+    DrawEffect *chained;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -468,7 +468,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
             Item_HitOff(self);
             chained = w->chained;
             if (chained != 0) {
-                chained->step = 1;
+                chained->finished = 1;
             }
             w->chained = 0;
             if (self->kind != 0x35 && self->kind != 0x36) {
@@ -485,7 +485,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
 #pragma cplusplus reset
 #endif
 
-/* ---- BananaTriple_Dispatch.c ---- */
+/* ---- BananaTriple_Dispatch ---- */
 /* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
 #include "game/BananaTripleDispatchPrivate.h"
 
@@ -520,7 +520,7 @@ void BananaTriple_Dispatch(ItemObject *item)
             item->hitState = ITEMHIT_OFF;
             break;
         }
-        if (item->kind == ITEM_GOLD_BANANA) state->chained = (ItemObject *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        if (item->kind == ITEM_GOLD_BANANA) state->chained = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         BananaTriple_Tick_HeldAndHoming(item, state);
@@ -537,7 +537,7 @@ void BananaTriple_Dispatch(ItemObject *item)
         break;
     case ITEM_STATE_DONE:
         if (item->kind == ITEM_GOLD_BANANA) {
-            if (state->chained) state->chained->step = 1;
+            if (state->chained) state->chained->finished = 1;
             state->chained = 0;
         }
         if (item->kind != 0x35 && item->kind != 0x36) ItemObject_DecrementCategoryBudget(item);

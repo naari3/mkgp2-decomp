@@ -6,7 +6,6 @@
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/RainScreen.h"
-#include "game/types/reg_args.h"
 #include "../src/game/mapeffect/mapfx16a_private.h"
 #include "game/types/clDKRain.h"
 

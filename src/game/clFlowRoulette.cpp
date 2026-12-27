@@ -26,9 +26,6 @@
 #include "game/types/SpriteAnimSample.h"
 
 #include "game/types/operator_new.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 
 #include "game/SpriteAnimHandle_private.h"
 #include "game/types/ResCtrl.h"
@@ -51,7 +48,7 @@ extern "C" {
 #include "game/PlayerData.h"
 /* SpritePairOwner.h cannot be included here (the unit no longer builds
  * with it), so its tick is declared locally */
-/* SDK and C library prototypes; see the note above */
+/* An SDK or C library function that no game header declares. */
 unsigned int OSGetTick();
 #include "game/Rand.h"
 

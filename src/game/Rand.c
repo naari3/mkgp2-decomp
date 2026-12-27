@@ -1,23 +1,24 @@
 /* ---- Rand.c ---- */
-extern unsigned short rand(void);
+extern int rand(void);
 extern void srand(unsigned int seed);
+#include "game/Rand.h"
 #include "game/Debug.h"
 
 /* Rand_SetSeedDebug reseeds only while this is set (.sdata). */
 unsigned char g_randSeedDebugEnable = 1;
 
-unsigned short Rand15(void) {
+int Rand15(void) {
     return rand();
 }
 
-void Rand_SetSeedDebug(int seed) {
+void Rand_SetSeedDebug(unsigned int seed) {
     if (g_randSeedDebugEnable != 0) {
         srand(seed);
         DebugPrintf("***** RandSeed( %d ) *****\n", seed);
     }
 }
 
-/* ---- RandSeedDebug_SetEnable.c ---- */
+/* ---- RandSeedDebug_SetEnable ---- */
 extern unsigned char g_randSeedDebugEnable;
 
 unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
@@ -30,15 +31,17 @@ unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
     return prev;
 }
 
-/* ---- ReplayRandCursor.c ---- */
+/* ---- ReplayRandCursor_Reset ---- */
 unsigned int g_replayRandCursor;
 
-unsigned int ReplayRandCursor_Advance(void* self, unsigned int bound) {
-    unsigned int result = g_replayRandCursor % bound;
+/* The next index into a list of `count` items; the list itself and the last
+ * argument are not used. */
+int ReplayRandCursor_Advance(void *items, int count, int unused) {
+    int result = g_replayRandCursor % count;
     ++g_replayRandCursor;
     return result;
 }
 
-void ReplayRandCursor_Reset(void* self) {
+void ReplayRandCursor_Reset(void) {
     g_replayRandCursor = 0;
 }

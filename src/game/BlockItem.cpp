@@ -14,7 +14,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 
-/* ---- GabyouItemActive.cpp ---- */
+/* ---- the active block: lifetime, gravity, tether ---- */
 /* Active held/flight/ground state, 0x800F2D60..0x800F33DC.
  */
 extern "C" {
@@ -218,7 +218,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-/* ---- GabyouItemUpdate.cpp ---- */
+/* ---- BlockItem_Shatter and the update ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 extern "C" {
 #include "game/ShellPile.h"

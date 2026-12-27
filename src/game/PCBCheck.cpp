@@ -18,7 +18,6 @@
  * hold expanded calls of functions with a higher address. Functions marked
  * "no symbol" are expanded everywhere; their names are guesses.
  */
-#define PCBCHECK_OWNER
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
 #include "game/types/CourseSelectEntry.h"
@@ -40,7 +39,6 @@
 #include "game/TCPListenPoll.h"
 #include "game/PcbConn.h"
 #include "game/PcbListener.h"
-#include "game/types/reg_args.h"
 #include "game/types/mem_fns.h"
 #include "game/os_time.h"
 #include "game/MemoryManager_Alloc.h"
@@ -105,7 +103,6 @@ struct CardPointers { CardRow *row[4]; };
 extern "C" {
 int rand(void); /* MSL's; its headers are not on the game's include path */
 int CardSnapshot_ResolveCommonItems(CardRow **rows);
-void DisplayContext_Init(REG_ARGS1(void *self)); /* register-argument view (game/types/reg_args.h): the constructor of BootDispatcher's DisplayContext, called with the buffer still in r3 */
 
 /* .sbss 0x806D1188..0x806D11D0 */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */
@@ -1436,19 +1433,19 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.head.active = 1;
     slot->hdr.bytes.head.role = g_localPcbRole;
     slot->hdr.bytes.head.commHost = g_isCommHost;
-    slot->hdr.bytes.head.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12A0;
+    slot->hdr.bytes.head.flag2 = g_pcbSendHeadFlag2;
     slot->hdr.bytes.state.active = 1;
     slot->hdr.bytes.state.flag5 = g_battleLoadDone;
     PCB_HDR_SET_SCENE(slot->hdr, g_currentSceneState);
     slot->hdr.bytes.state.raceEnded = g_raceEnded;
     slot->hdr.bytes.state.entryPressed = g_pcbEntryPressed;
     slot->hdr.bytes.state.creditChanged = g_pcbCreditChanged;
-    slot->hdr.bytes.state.flag0 = clGame_bss_806D12AE;
+    slot->hdr.bytes.state.flag0 = g_pcbSendStateFlag0;
     slot->hdr.bytes.status.cardUse = g_cardUse;
     slot->hdr.bytes.status.camera = card;
     slot->hdr.bytes.status.confirmed = confirmed;
     slot->hdr.bytes.status.cardRw = g_backupData.cardRwAvailable;
-    slot->hdr.bytes.status.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12C4;
+    slot->hdr.bytes.status.flag2 = g_pcbSendStatusFlag2;
     slot->hdr.bytes.status.pcbHost = g_isPcbHost;
     slot->hdr.bytes.status.vsBonus = g_backupData.vsBonus;
     slot->info.display.screen = GetDisplayBufferIndex();
@@ -1460,7 +1457,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->info.classes.bytes.allCleared = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
     slot->info.classes.bytes.kart = g_kartVariant;
     PCB_CLASS_SET_WINS(slot->info.classes, g_consecutiveWinsTier);
-    slot->info.value = PCBComm_BuildBroadcastSlot_bss_806D12A8;
+    slot->info.value = g_pcbSendInfoValue;
     slot->info.items[0] = g_roundItemChoices[0];
     slot->info.items[1] = g_roundItemChoices[1];
     slot->info.items[2] = g_roundItemChoices[2];

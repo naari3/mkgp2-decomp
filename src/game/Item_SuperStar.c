@@ -82,7 +82,7 @@ typedef struct SparkOffsets {
 } SparkOffsets;
 
 #include "game/DrawEffectHitFx.h"
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
+#include "game/DrawEffectHitFx.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
 #include "game/SpriteSlot.h"

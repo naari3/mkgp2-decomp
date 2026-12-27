@@ -59,20 +59,37 @@ struct clActionScale;
 struct clActionDelay;
 }
 
+/* EffectSteering::inputMode: which action initStandard binds to `input`.
+ * VIBRATE runs for its own frame count, VIBRATE_UNTIMED for the whole
+ * effect (EffectSteering_InitForVibrate_Untimed). No Init function sets
+ * INPUT_VISCOSITY. */
+enum ESInputMode {
+    ESINPUT_NONE = 0,
+    ESINPUT_LOCK = 1,
+    ESINPUT_VIBRATE = 2,
+    ESINPUT_VISCOSITY = 3,
+    ESINPUT_VIBRATE_UNTIMED = 4,
+    ESINPUT_SPLIT = 5,
+    ESINPUT_SHAKE = 6,
+    ESINPUT_INPUT_VISCOSITY = 7,
+    ESINPUT_SCALE = 8,
+    ESINPUT_DELAY = 9
+};
+
 struct EffectSteering {
     clCarObject *owner;
     unsigned char mode;
     ESCounter counter;              /* 0x08 frames the effect runs */
-    int inputMode;                  /* 0x1C */
+    int inputMode;                  /* 0x1C ESInputMode */
     nsEffectSteering::clAction *input;                /* 0x20 */
-    AIOwn<nsEffectSteering::clActionLock> lock;       /* 0x24 mode 1 */
-    AIOwn<nsEffectSteering::clActionVibrate> vibrate; /* 0x28 modes 2 and 4 */
-    AIOwn<nsEffectSteering::clActionViscosity> viscosity; /* 0x2C mode 3 */
-    AIOwn<nsEffectSteering::clActionSplit> split;     /* 0x30 mode 5 */
-    AIOwn<nsEffectSteering::clActionShake> shake;     /* 0x34 mode 6 */
-    AIOwn<nsEffectSteering::clActionInputViscosity> inputViscosity; /* 0x38 mode 7 */
-    AIOwn<nsEffectSteering::clActionScale> scale;     /* 0x3C mode 8 */
-    AIOwn<nsEffectSteering::clActionDelay> delay;     /* 0x40 mode 9 */
+    AIOwn<nsEffectSteering::clActionLock> lock;       /* 0x24 ESINPUT_LOCK */
+    AIOwn<nsEffectSteering::clActionVibrate> vibrate; /* 0x28 ESINPUT_VIBRATE, _UNTIMED */
+    AIOwn<nsEffectSteering::clActionViscosity> viscosity; /* 0x2C ESINPUT_VISCOSITY */
+    AIOwn<nsEffectSteering::clActionSplit> split;     /* 0x30 ESINPUT_SPLIT */
+    AIOwn<nsEffectSteering::clActionShake> shake;     /* 0x34 ESINPUT_SHAKE */
+    AIOwn<nsEffectSteering::clActionInputViscosity> inputViscosity; /* 0x38 ESINPUT_INPUT_VISCOSITY */
+    AIOwn<nsEffectSteering::clActionScale> scale;     /* 0x3C ESINPUT_SCALE */
+    AIOwn<nsEffectSteering::clActionDelay> delay;     /* 0x40 ESINPUT_DELAY */
     float speed;                    /* 0x44 the speed the effect hands back */
     float force;                    /* 0x48 */
     EffectSteering(clCarObject *, unsigned char);

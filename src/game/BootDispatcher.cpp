@@ -1,9 +1,8 @@
 /* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the setting flag
- * accessors for the card reader, the camera and the service menu (once
- * VBlank.c: their bytes stand between the boot variables in
- * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
- * and BackupBuffer_InitAsTexture.c. */
-#define BOOTDISPATCHER_OWNER
+ * accessors for the card reader, the camera and the service menu (their
+ * bytes stand between the boot variables in .sbss, so they are this
+ * file's), then ServiceButton_Handler, the camera and
+ * BackupBuffer_InitAsTexture. */
 #include "game/BootDispatcher.h"
 #include <dolphin/os.h>
 #include "game/GameIds.h"
@@ -103,9 +102,9 @@ BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
-/* The frame end (Frame.c, ServiceButton_Handler) copies this colour into
+/* The frame end (ServiceButton_Handler) copies this colour into
  * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
-void Frame_SetClearColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+void Frame_SetClearColor(int r, int g, int b, int a) {
     g_frameClearColor.r = r;
     g_frameClearColor.g = g;
     g_frameClearColor.b = b;
@@ -116,7 +115,7 @@ unsigned char BootDeviceCheck_Get(void) {
     return g_bootDeviceCheck;
 }
 
-int CardRw_IsOn(void) {
+unsigned char CardRw_IsOn(void) {
     if (g_cardRwAvailable == 0) {
         return 0;
     }
@@ -215,6 +214,10 @@ inline void operator delete(void *p) { MemoryManager_TimedFree(p); }
 
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
+/* The boot text screen's cell size: width and height are a character cell
+ * in pixels (the columns and rows of g_bootTextCols / g_bootTextRows come
+ * from them). The first four words are zeroed by the constructor (fieldC
+ * not even that) and nothing reads them. */
 struct BootTextBuffer {
     unsigned int field0, field4, field8, fieldC, width, height;
     BootTextBuffer() { field4=0; field8=0; width=11; height=14; field0=0; }
@@ -600,7 +603,7 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
     }
 }
 
-extern "C" int HeapStats_DumpForTag(const char *tag)
+extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
 {
     long total;
     long used;

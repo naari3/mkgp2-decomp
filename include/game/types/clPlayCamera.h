@@ -34,6 +34,17 @@ struct PCShake {
 
 #include "game/types/Vec3c.h"
 
+
+/* clPlayCamera::holdMode (PlayCamera_SetHoldMode): what the race camera
+ * looks at while an item holds the kart. */
+enum PlayCamHold {
+    CAMHOLD_FOLLOW = 0,     /* the normal chase camera */
+    CAMHOLD_KART = 1,       /* stays put, looks at the kart */
+    CAMHOLD_FIXED_XZ = 2,   /* looks at fixedPosition at the kart's height (tornado) */
+    CAMHOLD_RISE = 3,       /* looks at the kart from above it (explosion) */
+    CAMHOLD_FIXED = 4       /* looks at fixedPosition (boss grab) */
+};
+
 struct clPlayCamera {
     unsigned char active;
     int owner;
@@ -48,7 +59,7 @@ struct clPlayCamera {
     float fade;
     float fadeStep;
     int fadeMode;
-    int holdMode;
+    int holdMode;          /* PlayCamHold */
     Vec3c fixedPosition;
     Vec3c camPos;
     Vec3c axis;

@@ -21,7 +21,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
                                   unsigned char alpha);
 
 
-/* ---- Asset_LoadAndDecompressByType.c ---- */
+/* ---- Asset_LoadAndDecompressByType ---- */
 /*
  * Asset_LoadAndDecompressByType, 0x80048C34..0x80048E0C: decodes a THP
  * still image into one of four output layouts.
@@ -42,7 +42,7 @@ long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struc
 
 
 /* ---- NamCam.c ---- */
-/* ---- NamCam_PollImage.c ---- */
+/* ---- NamCam_PollImage ---- */
 /* NamCam image fetch: HTTP GET over the AC socket layer into the capture
  * buffer, polled once per frame. Returns 1 when a complete JPEG arrived. */
 
@@ -72,7 +72,7 @@ extern void AcError_LogIfError(int sock, int err);
 
 
 /* ---- NamCam.c ---- */
-/* ---- NamCam_PollEnd.c ---- */
+/* ---- NamCam_PollEnd ---- */
 /* Per-frame NAM camera shutdown: drain frames until the socket goes idle
  * (or the countdown runs out), then free the receiver. Returns 1 when it
  * is gone. */
@@ -83,7 +83,7 @@ extern void AcError_LogIfError(int sock, int err);
 #include "game/MemoryManager_Alloc.h"
 
 
-/* ---- NamCam_End.c ---- */
+/* ---- NamCam_End ---- */
 /* Shut the NAM camera down synchronously: keep drawing frames until the
  * socket has gone busy and then idle again (each wait times out after
  * 120 frames), then free the receiver. */
@@ -93,7 +93,7 @@ extern void AcError_LogIfError(int sock, int err);
 
 
 
-/* ---- NamCam_Init.c ---- */
+/* ---- NamCam_Init ---- */
 /* Allocate the NAM camera receiver: a 512 KiB frame buffer followed by
  * the socket state, set up for port 80 on PCB 0's address. */
 #include "game/types/NamCam.h"

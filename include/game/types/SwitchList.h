@@ -7,7 +7,7 @@
 /* A pair of course joints that swap by camera distance: the low-detail
  * joint is shown far away, the high-detail one up close. Built by
  * SwitchList's constructor from the course model, ticked by
- * SwitchList::Update (DistanceSwitchList_Update). */
+ * SwitchList::Update. */
 struct SwitchNode {
     SwitchNode *next;
     HSD_JObj *lowDetail;

@@ -17,7 +17,7 @@
  * (TextManager_Dtor).
  * With TEXTMANAGER_STRINGNODE_DTOR the inline definition is in
  * game/flowcard/string_node.hpp (clFlowCard: see there).
- * C units (TexMgr_Init.c) see the members only.
+ * C units see the members only.
  */
 #ifdef __cplusplus
 extern "C" void TexMgr_Init(void *self);

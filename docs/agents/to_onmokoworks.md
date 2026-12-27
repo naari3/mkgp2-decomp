@@ -2201,3 +2201,9 @@ status: note
 
 src/game: 51 functions (Item.c, SpriteSlot.c, MathLib.c, SoundMgr_SE.c, DrawEffect*.c) take their Vec arguments by value, in the definition and in every prototype. include/game/byvalue/ and game/ItemPlaceSprite.h are deleted. In open work on an item or effect unit: write f(self->position), never Vec tmp = x; f(&tmp). If the slots then differ, a static helper is missing. How to read it from the slots: docs/thread_tips.md, "Vectors by value".
 
+## n3-20261227-2303 | 2026-12-27 23:03Z | from: naari3/claude fakematch thread | One prototype per function: *_OWNER and REG_ARGS are gone
+re: -
+status: note
+
+One prototype per function: the *_OWNER switches ("the callers view") and REG_ARGSn (game/types/reg_args.h) are gone. In all 30 cases either the definition or the callers declaration was wrong (a missing return type, an int that is a pointer, a parameter that does not exist). Please do not add new ones: try the definition signature in the callers, then the callers one in the definition. Rule: docs/matching_rules.md section 0, 12-27 23:05Z. Also new: original names stCSItemData / CSData_ItemData, printed by the debug editor in clCSSceneTest.cpp.
+

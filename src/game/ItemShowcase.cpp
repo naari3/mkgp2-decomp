@@ -11,7 +11,7 @@
 #include "game/types/clCSModel.h"
 #include "game/types/ItemHolders.h"
 #include "game/types/clCSAnim.h"
-#include "game/types/ShowXform.h"
+#include "game/types/stCSItemData.h"
 
 extern "C" {
 #include "game/csAnim.h"
@@ -198,12 +198,12 @@ ItemShowcase::ItemShowcase(int t) {
         pair = new PairHolder(7, 320.0f, 150.0f, 0.028f);
         pair->SetAlpha(alpha);
     } else {
-        ShowXform *xf = Item_GetDisplayXform(id);
+        stCSItemData *xf = Item_GetDisplayXform(id);
         model = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 150.0f);
-        model->SetPos(0.028f * xf->pos[0], 0.028f * xf->pos[1], 0.028f * xf->pos[2]);
-        model->SetRotation(0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
+        model->SetPos(0.028f * xf->pos.x, 0.028f * xf->pos.y, 0.028f * xf->pos.z);
+        model->SetRotation(0.017453292f * xf->rot.x, 0.017453292f * xf->rot.y, 0.017453292f * xf->rot.z);
         float s = 0.028f * xf->scale;
         model->SetScale(s, s, s);
         if (itemId == ITEM_TRIPLE_TERESA) {

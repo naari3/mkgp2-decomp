@@ -24,7 +24,8 @@ void Rand_SetSeedDebug(unsigned int);
 extern "C" {
 #endif
 
-unsigned int ReplayRandCursor_Advance(void* self, unsigned int bound);
+void ReplayRandCursor_Reset(void);
+int ReplayRandCursor_Advance(void *items, int count, int unused);
 
 #ifdef __cplusplus
 }

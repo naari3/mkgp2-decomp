@@ -13,7 +13,7 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clCSModel.h"
-#include "game/types/ShowXform.h"
+#include "game/types/stCSItemData.h"
 #include "game/types/ViewerEntry.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/TextManager.h"
@@ -253,20 +253,20 @@ void clItemViewer::LoadModel() {
         model = 0;
     }
     if (item < 0x9F) {
-        ShowXform *xf = Item_GetDisplayXform(item);
+        stCSItemData *xf = Item_GetDisplayXform(item);
         s = 0.02f * xf->scale;
         model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
-        model->SetPos(0.02f * xf->pos[0], 0.02f * xf->pos[1], 0.02f * xf->pos[2]);
-        model->SetRotation(0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
+        model->SetPos(0.02f * xf->pos.x, 0.02f * xf->pos.y, 0.02f * xf->pos.z);
+        model->SetRotation(0.017453292f * xf->rot.x, 0.017453292f * xf->rot.y, 0.017453292f * xf->rot.z);
         model->SetScale(s, s, s);
-        pos[0] = xf->pos[0];
-        pos[1] = xf->pos[1];
-        pos[2] = xf->pos[2];
-        rot[0] = xf->rot[0];
-        rot[1] = xf->rot[1];
-        rot[2] = xf->rot[2];
+        pos[0] = xf->pos.x;
+        pos[1] = xf->pos.y;
+        pos[2] = xf->pos.z;
+        rot[0] = xf->rot.x;
+        rot[1] = xf->rot.y;
+        rot[2] = xf->rot.z;
         scale = xf->scale;
     } else {
         const ViewerEntry *e = &g_itemViewerEntries[item - 0x9F];
@@ -274,15 +274,15 @@ void clItemViewer::LoadModel() {
         model = new clCSModel((void *)e->file, 0);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 240.0f);
-        model->SetPos(0.02f * e->xf.pos[0], 0.02f * e->xf.pos[1], 0.02f * e->xf.pos[2]);
-        model->SetRotation(0.017453292f * e->xf.rot[0], 0.017453292f * e->xf.rot[1], 0.017453292f * e->xf.rot[2]);
+        model->SetPos(0.02f * e->xf.pos.x, 0.02f * e->xf.pos.y, 0.02f * e->xf.pos.z);
+        model->SetRotation(0.017453292f * e->xf.rot.x, 0.017453292f * e->xf.rot.y, 0.017453292f * e->xf.rot.z);
         model->SetScale(s, s, s);
-        pos[0] = e->xf.pos[0];
-        pos[1] = e->xf.pos[1];
-        pos[2] = e->xf.pos[2];
-        rot[0] = e->xf.rot[0];
-        rot[1] = e->xf.rot[1];
-        rot[2] = e->xf.rot[2];
+        pos[0] = e->xf.pos.x;
+        pos[1] = e->xf.pos.y;
+        pos[2] = e->xf.pos.z;
+        rot[0] = e->xf.rot.x;
+        rot[1] = e->xf.rot.y;
+        rot[2] = e->xf.rot.z;
         scale = e->xf.scale;
     }
 }

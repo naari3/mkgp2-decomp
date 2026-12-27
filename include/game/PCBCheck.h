@@ -33,10 +33,7 @@ unsigned char PCBComm_ConfirmHostBattle(void);
 int PCBComm_Init(void);
 int PCBComm_PackAndTriggerCardSnapshot(void);
 int PCBComm_PromoteToClientConfirmed(void);
-#ifndef PCBCHECK_OWNER
-/* The callers pass ints; the definition takes two unsigned chars. */
-int PCBComm_Process(int receive, int send);
-#endif
+int PCBComm_Process(unsigned char receive, unsigned char send);
 void PCBComm_SetEntryPressed(void);
 int PcbComm_Shutdown(void);
 void SyncSlot_Reset(void);

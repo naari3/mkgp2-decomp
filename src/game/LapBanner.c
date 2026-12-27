@@ -118,7 +118,7 @@ static inline void set_rotation_y(struct clNormal3D *obj, float v) {
 C_REGION_END
 #pragma cplusplus on
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
- * model (Japanese or overseas variant) used by LapBannerScene.c and places
+ * model (Japanese or overseas variant) used by LapBannerScene and places
  * its root JObj. */
 #include "game/types/size_t.h"
 #include "game/BootDispatcher.h"

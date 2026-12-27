@@ -20,22 +20,16 @@
 char *g_demoYIDatName = "challenge_demo_YI.dat";
 char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
 char *g_demoYICoinJointPrefix = "YI_challengete_coin";
-struct LineBuffer {
-    unsigned int words[12];
-    float rect[4];
-    unsigned int tail[2];
-};
 
 #include "game/types/CollisionFile.h"
 #include "game/types/clCGameDemoYI.h"
 #include "game/JObjInline.h"
 #include "game/types/str_fns.h"
-/* Not from CObjLineBuffer.h, Cull_SphereInFrustum.h and CoinSystem.h: this
- * unit reads the camera's frustum as a LineBuffer and hands CoinSystem_Init
- * its DemoCoinSet, where the headers say CameraFrustum, float * and CoinSpawn *. */
+#include "game/CObjLineBuffer.h"
+#include "game/Cull_SphereInFrustum.h"
+/* Not from CoinSystem.h: this unit hands CoinSystem_Init its DemoCoinSet,
+ * where the header says CoinSpawn *. */
 extern "C" {
-LineBuffer *CObj_GetFrustum(clCamera *scene);
-void Cull_BeginFrame(void *view, LineBuffer *buf);
 void CoinRows_DrawTimed(void);
 void CoinSystem_TimedUpdate(void);
 void CoinRows_CollectAll(void);
@@ -155,9 +149,11 @@ void clCGameDemoYI::Draw() {
         DrawManager_Get()->ResetBuckets();
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
-        LineBuffer buf = *CObj_GetFrustum(scene);
-        for (int k = 0; k < 4; k++) buf.rect[k] += 20.0f;
-        Cull_BeginFrame(scene->GetViewMatrix_Cached(), &buf);
+        CameraFrustum frustum = *CObj_GetFrustum(scene);
+        /* sic: adds to the top plane's x, y, z and d. Widening the frustum
+         * would add to the d of each of the four planes. */
+        for (int k = 0; k < 4; k++) (&frustum.top.x)[k] += 20.0f;
+        Cull_BeginFrame(scene->GetViewMatrix_Cached(), &frustum);
         SceneFog_Apply();
         normal->RenderJObjTree(7);
         driver->RenderTimed(0, 1);

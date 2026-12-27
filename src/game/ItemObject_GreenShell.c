@@ -51,7 +51,7 @@ extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
+#include "game/DrawEffectHitFx.h"
 #include "game/SpriteSlot.h"
 
 static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)

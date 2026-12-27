@@ -14,7 +14,7 @@ CardTextLine g_steerCheckerLines[5][2] = {
       { 208.0f, 332.0f, (const char *)kMsgJvsIoError, 1, 255, 255, 255, 255 } }
 };
 }
-extern "C" void StrPcb_DrawErrorScreen(WelcomeObject *) {
+extern "C" void StrPcb_DrawErrorScreen(void) {
     CardDrawWelcome(0x80);
     StrPcb *pcb = StrPcb_GetInstance();
     if (!pcb->GetCommErrorFlag()) {

@@ -64,8 +64,8 @@ extern "C" unsigned char clPlaneHitManager_AddFace(clPlaneHitManager *self, cons
     return 1;
 }
 
-/* The C entry to Raycast for units that cannot see the class (its vector
- * needs the MSL C++ headers): CarBodyDamage.cpp and Terrain.c. */
+/* A plain C entry to Raycast, a function of its own in the binary:
+ * CarBodyDamage.cpp and Terrain.cpp call it. */
 extern "C" unsigned char clPlaneHitManager_RaycastThunk(clPlaneHitManager *self,
         const Vec *from, const Vec *to, Vec *out, Vec *normal) {
     return self->Raycast(from, to, out, normal);

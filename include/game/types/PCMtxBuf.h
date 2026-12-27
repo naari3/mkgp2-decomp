@@ -2,7 +2,7 @@
 #define GAME_TYPES_PCMTXBUF_H
 
 /* The play camera's heap-owned 4x4 view matrix. Defined in a header in the
- * original: with -sym on the destructor (PCMtxBuf_Dtor, 0x80064CD4) goes to
+ * original: with -sym on the destructor (~PCMtxBuf, 0x80064CD4) goes to
  * this header's .text, after ShadowBillboard.c's own functions and after
  * Mtx34Orthonormalize.h's. */
 #include "game/MemoryManager_Alloc.h"

@@ -554,9 +554,7 @@ static inline float StartSpeed(int kart) {
     return 10.0f * (1000.0f * TuningFactor(kart));
 }
 extern "C"{
-/* The two calls here set a third argument (0) that the definition in Rand.c,
- * and so Rand.h, does not have. */
-int ReplayRandCursor_Advance(void *, int, int);
+#include "game/Rand.h"
 }
 static inline int *ItemList(int kart) {
     int mode;

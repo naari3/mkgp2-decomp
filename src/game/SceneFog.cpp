@@ -58,21 +58,21 @@ static inline void Holder_Release(void) {
     g_sceneFog = 0;
 }
 
-static inline void Fog_SetEnd(HsdFog *o, float v) {
+static inline void Fog_SetEnd(HsdFog *o, float end) {
     if (o) {
-        o->end = v;
+        o->end = end;
     }
 }
 
-static inline void Fog_SetStart(HsdFog *o, float v) {
+static inline void Fog_SetStart(HsdFog *o, float start) {
     if (o) {
-        o->start = v;
+        o->start = start;
     }
 }
 
-static inline void Fog_SetType(HsdFog *o, int v) {
+static inline void Fog_SetType(HsdFog *o, int type) {
     if (o) {
-        o->type = v;
+        o->type = type;
     }
 }
 
@@ -110,21 +110,21 @@ void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b) {
     }
 }
 
-void SceneFog_SetEnd(float v) {
+void SceneFog_SetEnd(float end) {
     if (g_sceneFog) {
-        Fog_SetEnd(g_sceneFog, v);
+        Fog_SetEnd(g_sceneFog, end);
     }
 }
 
-void SceneFog_SetStart(float v) {
+void SceneFog_SetStart(float start) {
     if (g_sceneFog) {
-        Fog_SetStart(g_sceneFog, v);
+        Fog_SetStart(g_sceneFog, start);
     }
 }
 
-void SceneFog_SetType(int v) {
+void SceneFog_SetType(int type) {
     if (g_sceneFog) {
-        Fog_SetType(g_sceneFog, v);
+        Fog_SetType(g_sceneFog, type);
     }
 }
 

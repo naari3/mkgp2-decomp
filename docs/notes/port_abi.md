@@ -19,8 +19,8 @@ What the pairs turned out to be, and what to write:
 | --- | --- |
 | `A(); B();` where B's argument is A's result (still in r3) | `B(A());` and real prototypes. Same code. |
 | a function that only forwards its own arguments to the callee | give the wrapper its real parameters and pass them on. Same code in most cases. |
-| the value sits in a register across other instructions (`buf = Alloc(n); if (buf) Init();`) | `Init(REG_ARGS1(buf));` (`include/game/types/reg_args.h`: nothing under MWCC, the argument elsewhere). `MORE_REG_ARGSn` follows written arguments. Also usable in prototypes and parameter lists. |
-| the plain argument changes MWCC's code in a wrapper | `REG_ARGS`/`MORE_REG_ARGS` in the parameter list and the call, or `#ifdef __MWERKS__` around both (VfxSlot_SetScaleVec3.c) |
+| the value sits in a register across other instructions (`g_code = Insert(...); Set(g_code);`) | write the plain argument: MWCC still knows which register holds the value it just stored and emits no reload. (The `REG_ARGSn` macros that used to hide the argument from MWCC were never needed; removed 12-27.) |
+| the plain argument changes MWCC's code | the parameter does not exist: take it out of the definition and of every prototype (ReplayRandCursor_Reset, StrPcb_DrawErrorScreen) |
 | the definition has a parameter nothing ever passes or reads (`void fn(int p0)`) | remove it from the definition |
 
 Always try the plain form first and check the object hash; fall back to the
@@ -174,7 +174,7 @@ definitions stay `void`:
   three statements it gives the same object.
 - `fn_801E93A0`: `Scene_80164614.cpp` passed its "result" to
   `ReplayRandCursor_Reset`, which ignores its parameter. Now
-  `fn_801E93A0(); ReplayRandCursor_Reset(REG_ARGS1(0));`.
+  `fn_801E93A0(); ReplayRandCursor_Reset();`.
 
 When a new case turns up: read the tail of the callee's asm for what r3 holds
 at `blr`, write that as the return value, and check the object hash. If r3 is

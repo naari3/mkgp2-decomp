@@ -11,13 +11,15 @@ struct HSD_CObj;
 #include "game/types/HSD_LObj.h"
 #include "game/types/HSD_JObj.h"
 
+/* sysdolphin's shadow (libs/melee/src/sysdolphin/baselib/shadow.h): the
+ * members this file uses. intensity is the shadow's grey level; the game
+ * keeps its light in user_data. */
 struct HSD_Shadow {
     SRSList *objects;
     HSD_CObj *cobj; /* 0x04 */
     unsigned char pad08[0x18];
-    unsigned char flags; /* 0x20 */
-    unsigned char pad21[3];
-    HSD_LObj *lobj; /* 0x24 */
+    unsigned char intensity; /* 0x20 */
+    HSD_LObj *lobj; /* 0x24, user_data */
 };
 
 extern "C" {
@@ -36,12 +38,12 @@ static inline void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj)
     shadow->lobj = lobj;
 }
 
-static inline void HSD_ShadowSetFlags80(HSD_Shadow *shadow)
+static inline void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity)
 {
     if (shadow == 0) {
         __assert("shadow.h", 0x67, "shadow");
     }
-    shadow->flags = 0x80;
+    shadow->intensity = intensity;
 }
 
 #include "game/types/clShadow.h"
@@ -81,12 +83,12 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     HSD_ShadowSetLObj(m_shadow, m_lobj);
     switch (m_lobj->flags & 3) {
     case 1:
-        HSD_CObjSetProjectionType(m_shadow->cobj, 3);
+        HSD_CObjSetProjectionType(m_shadow->cobj, PROJ_ORTHO);
         DebugPrintf("LOBJ_INFINITE\n");
         break;
     case 2:
     case 3:
-        HSD_CObjSetProjectionType(m_shadow->cobj, 2);
+        HSD_CObjSetProjectionType(m_shadow->cobj, PROJ_FRUSTUM);
         DebugPrintf("LOBJ_POINT or SPOT\n");
         break;
     default:
@@ -97,7 +99,7 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     HSD_CObjSetNear(m_shadow->cobj, near);
     HSD_CObjSetFar(m_shadow->cobj, far);
     HSD_ShadowSetActive(m_shadow, 1);
-    HSD_ShadowSetFlags80(m_shadow);
+    HSD_ShadowSetIntensity(m_shadow, 0x80);
     interest.x = interest.y = interest.z = 0.0f;
 }
 

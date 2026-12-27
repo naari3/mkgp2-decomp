@@ -406,9 +406,6 @@ extern "C"{
 /* types/CoinInput.h defines it inline; the flow calls it out of line */
 void CGameCoin_ProcessInput(InputState *);
 #include "game/CardSession.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include <dolphin/gx/GXManage.h>
 
 int FlowTimer_UpdateDigits();

@@ -209,7 +209,7 @@ extern "C" {
 
 extern "C" clCSSceneNextRace *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 inline clCSSceneNextRace::clCSSceneNextRace() {
-    void *p;
+    CupRoundTable *p;
     panel = 0;
     active = 0;
     phase = PHASE_TITLE_IN;

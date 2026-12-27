@@ -3,6 +3,7 @@
 
 struct HSDObj;
 struct HSD_CObj;
+#include "game/types/CameraFrustum.h"
 #include "game/types/Scene3DDesc.h"
 
 struct clCamera {
@@ -40,7 +41,7 @@ struct clCamera {
     Scene3DDesc *desc; /* 0x2C */
     unsigned char pad30[0x4];
     float points[1024][3]; /* 0x34: the recorded path (x, y, z) */
-    float projection[18]; /* 0x3034: a CameraFrustum (Frustum_Build) */
+    CameraFrustum frustum; /* 0x3034 */
     float nearClip; /* 0x307C */
     float farClip; /* 0x3080 */
 };

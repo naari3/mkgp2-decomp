@@ -54,7 +54,6 @@
 #include "game/types/ItemShowcase.h"
 
 #include "game/types/Vec.h"
-#include "game/types/reg_args.h"
 #include "game/singleton.h"
 #include "game/types/clLineManager.h"
 struct CarDeletable { virtual void v0(); virtual void Destroy(int); };
@@ -634,14 +633,14 @@ int clGameSingle::Update()
     RankingMgr_UpdatePositions(this->ai);
 
     if (IsRaceStarted() == 1) {
-        float *cp0 = Path_LookupCheckpointOffset(g_pathManager, 0, 0);
-        float *cp1 = Path_LookupCheckpointOffset(g_pathManager, 0, 1);
+        Waypoint *cp0 = Path_LookupCheckpointOffset(g_pathManager, 0, 0);
+        Waypoint *cp1 = Path_LookupCheckpointOffset(g_pathManager, 0, 1);
         Vec a = {0.0f, 0.0f, 0.0f};
-        a.x = cp0[1];
-        a.z = cp0[3];
+        a.x = cp0->x;
+        a.z = cp0->z;
         Vec b = {0.0f, 0.0f, 0.0f};
-        b.x = cp1[1];
-        b.z = cp1[3];
+        b.x = cp1->x;
+        b.z = cp1->z;
         if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&a, &b) == 1) {
             this->jyugemuReverse->SetState(1);
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
@@ -726,7 +725,7 @@ int clGameSingle::Update()
                                    g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_playerKartSlot),
                                                            g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-            SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
+            SetRaceResultLatestPtr((void *)g_raceResultCode);
             if (g_finalRacePosition == 0) {
                 g_playerData.RecordRoundClear(g_cupId - 1, g_roundIndex, 1);
             } else {

@@ -1,8 +1,8 @@
 /*
  * 0x801954F4..0x80196028: clWater, the animated water models of the DK
  * courses (puddles, the jungle waterfall and its ripples, the dinosaur
- * course's ripples). Each model is a WaterGroup; each named joint of it an WaterItem
- * that is drawn only when its bounding sphere is in view and whose texture
+ * course's ripples). Each model is a WaterGroup; each named joint of it a
+ * WaterItem, drawn only when its bounding sphere is in view, whose texture
  * scrolls by the WaterItem's speed.
  *
  * One TU (was objview/fn_801954F4.c, fn_8019561C.c, fn_8019571C.c,

@@ -117,26 +117,24 @@ AnimEntry g_twinOverlayAnimB[6] = {
 
 
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
-/* ---- VfxSpritePopup.c ---- */
 
 C_REGION_END
 #pragma cplusplus on
 
-/* ---- VfxBannerSequence_Tick.c ---- */
+/* ---- VfxBannerSequence_Tick ---- */
 
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-/* ---- CelebPop17Spawn.c ---- */
 void CelebPop17_Update(DrawEffect *e);
-/* ---- CelebPop17Update.c ---- */
+/* ---- CelebPop17_Update ---- */
 /* CelebPop17_Update. Its per-pop tables are file statics, read from the
  * first static object of .rodata (the speed table) with addi+lwzx. The pop
  * number is the effect's variant and its countdown timers[0].
  */
-/* ---- CharaPop12_SpawnAll.c ---- */
+/* ---- CharaPop12_SpawnAll ---- */
 void CharaPop12_Update(ItemObject *self);
-/* ---- TwinSpriteOverlay.c ---- */
+/* ---- TwinSpriteOverlay ---- */
 /*
  * TwinSpriteOverlay @ 0x800B1670..0x800B1C88.
  *
@@ -155,8 +153,8 @@ typedef struct TwinOffsets {
 #include "game/DrawEffectPool.h"
 #include "game/singleton/DrawManager.h"
 #include "game/DrawEffectPool.h"
-/* ---- KartBurstShard_SpawnSet.c ---- */
-/* ---- CarrotItemEffect_Render.c ---- */
+/* ---- KartBurstShard_SpawnSet ---- */
+/* ---- CarrotItemEffect_Render ---- */
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/GXChannelPrivate.h"
@@ -216,7 +214,7 @@ static inline void Carrot_Billboard(float m[4][4])
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
-/* ---- KartPair3ArmUpdate.c ---- */
+/* ---- KartPair3ArmUpdate ---- */
 typedef struct Carrots {
     KartDriver *kart;      /* 0x00 */
     KartDriver *owner;     /* 0x04 */
@@ -232,7 +230,7 @@ typedef struct Carrots {
 } Carrots;
 #include "game/SoundMgr_SE.h"
 #include "game/types/math_fns.h"
-/* ---- EffectActor_BindKartTargetPair.c ---- */
+/* ---- EffectActor_BindKartTargetPair ---- */
 /* ---- KartShellRibbonDraw.c ---- */
 typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
@@ -256,9 +254,9 @@ static inline int Ribbon_GetKind(int id)
         return 2;
     }
 }
-/* ---- KartShellRibbon_DrawCb.c ---- */
+/* ---- KartShellRibbon_DrawCb ---- */
 typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
-/* ---- ParticleBurst.c ---- */
+/* ---- ParticleBurst ---- */
 /*
  * ParticleBurst @ 0x800B4164..0x800B4804.
  *
@@ -304,7 +302,7 @@ float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 struct DebrisResponder;
 #include "game/clItemBox.h"
-/* ---- DebrisArrayDraw.c ---- */
+/* ---- DebrisArray_DrawForward ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
 void DebrisArray_DrawForward(DrawEffect *);
 static inline void *GetDrawManager() {
@@ -312,7 +310,7 @@ static inline void *GetDrawManager() {
  if ((p = g_drawManager) == 0) p = 0;
  return p;
 }
-/* ---- DebrisArray.c ---- */
+/* ---- DebrisArray ---- */
 
 C_REGION_END
 #pragma cplusplus on
@@ -414,12 +412,12 @@ void DebrisArray_DrawCb(DrawEffect *self) {
  clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void (*)(void *))DebrisArray_DrawForward,self,self->pos.x,self->pos.y,self->pos.z,0.0f);
 }
 
-/* ---- DebrisArray_DrawForward.c ---- */
+/* ---- DebrisArray_DrawForward ---- */
 void DebrisArray_DrawForward(DrawEffect *self) {
     clItemBoxResponder_Rebind(self->work.responder);
 }
 
-/* ---- SpawnRisingTextAndBurst.c ---- */
+/* ---- SpawnRisingTextAndBurst ---- */
 void SpawnRisingTextAndBurst(DrawEffect *effect)
 {
     Vec3_Copy(&((ItemObject *)ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position, &effect->pos);
@@ -427,7 +425,7 @@ void SpawnRisingTextAndBurst(DrawEffect *effect)
     DrawEffect_Free(effect);
 }
 
-/* ---- RisingTextSprite_Update.c ---- */
+/* ---- RisingTextSprite_Update ---- */
 /* RisingTextSprite_Update (0x800B4804): screen-space text sprite (id 0x91)
  * that rises from the screen centre while growing, then is freed once it
  * leaves the top of the 640x480 view. Speed and growth come from the
@@ -619,7 +617,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
     }
 }
 
-/* ---- TripleBladeRing_Update.c ---- */
+/* ---- TripleBladeRing_Update ---- */
 /*
  * TripleBladeRing_Update (0x800B4094 size:0xD0) - matched 100%
  *
@@ -656,7 +654,7 @@ void TripleBladeRing_Update(TripleBladeRing *self)
     }
 }
 
-/* ---- TripleBladeRing_SetWorldYaw.c ---- */
+/* ---- TripleBladeRing_SetWorldYaw ---- */
 /*
  * TripleBladeRing_SetWorldYaw (0x800B3ED4 size:0x1C0)
  *
@@ -722,7 +720,7 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
     clDrawMan_AddSorted_DepthRange(mgr, (void (*)(void *))TripleBladeRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
-/* ---- TripleBladeRing.c ---- */
+/* ---- TripleBladeRing ---- */
 /*
  * TripleBladeRing_Draw (0x800B3C8C size:0x1AC) +
  * TripleBladeRing_DrawCb (0x800B3E38 size:0x9C)
@@ -815,7 +813,7 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver)
     }
 }
 
-/* ---- KartShellRibbon_Update.c ---- */
+/* ---- KartShellRibbon_Update ---- */
 /* KartShellRibbon_Update (0x800B3AA8): on its first tick it picks the
  * ribbon texture pair for the owner's player slot, from the cab/camera
  * state in arcade mode or from the PCB slot flags in mode 2. It falls back
@@ -1144,7 +1142,7 @@ void KartPair3ArmUpdate(ItemObject *self)
     }
 }
 
-/* ---- CarrotItemEffect_AddDraw.c ---- */
+/* ---- CarrotItemEffect_AddDraw ---- */
 /* CarrotItemEffect_AddDraw: queue CarrotItemEffect_Render in the sorted draw
  * list at the camera-transformed anchor (same shape as
  * TwinSpriteOverlay_AddDraw). */
@@ -1238,7 +1236,7 @@ void CarrotItemEffect_Render(ItemObject *self)
     }
 }
 
-/* ---- CarrotItemEffect_Update.c ---- */
+/* ---- CarrotItemEffect_Update ---- */
 /* CarrotItemEffect_Update (0x800B2164): the carrot worn on the driver's head.
  * The first tick sets up the sprite and the 600-frame life; the effect ends
  * early once its bus bit is gone (or, after 3 frames, when bit 16 is set it
@@ -1343,7 +1341,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     DrawEffect_Free(self);
 }
 
-/* ---- KartBurstShard_Update.c ---- */
+/* ---- KartBurstShard_Update ---- */
 /* KartBurstShard_Update (0x800B1DB0): one shard of the kart burst (resource
  * 0x81). It spins, drifts by its velocity, starts falling after a random
  * delay and follows the kart's movement for 20 frames. */
@@ -1389,7 +1387,7 @@ void KartBurstShard_Update(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* ---- KartFadeInEffect_Update.c ---- */
+/* ---- KartFadeInEffect_Update ---- */
 void KartFadeInEffect_Update(DrawEffect *self)
 {
     Vec root;
@@ -1566,7 +1564,7 @@ void TwinSpriteOverlay_Render(void *arg) {
     }
 }
 
-/* ---- KartAttachedSpin_Update.c ---- */
+/* ---- KartAttachedSpin_Update ---- */
 /* KartAttachedSpin_Update (0x800B1444): spinning sprite (id 0x96) launched
  * in a random direction from the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
@@ -1610,7 +1608,7 @@ void KartAttachedSpin_Update(ItemObject *self)
     DrawEffect_TickTimers(w->timers);
 }
 
-/* ---- CourseInteractMover_Update.c ---- */
+/* ---- CourseInteractMover_Update ---- */
 void CourseInteractMover_Update(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
@@ -1651,7 +1649,7 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* ---- CharaPop12_Update.c ---- */
+/* ---- CharaPop12_Update ---- */
 /* CharaPop12_Update (0x800B1014): one part (joint +0x10 of 14) of the
  * character "pop" model (sprite 0x9A) flying off: the other joints are
  * hidden, the part keeps its offset from the model origin and is flung

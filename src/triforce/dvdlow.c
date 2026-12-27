@@ -1,5 +1,4 @@
 /* Triforce replacement for dvdlow.c: DI commands go to the AM baseboard. */
-#include "game/types/reg_args.h"
 #include "triforce/dikey.h"
 #include <dolphin.h>
 #include <dolphin/dvd.h>
@@ -50,11 +49,11 @@ static DVDBuffer Prev;
 static DVDBuffer Curr;
 
 void __DVDLowSetWAType(u32 type, u32 location);
-/* The DVD library's private functions (src/dolphin/dvd/__dvd.h, outside this unit's include path) and random.c's: random.h declares AmRand_Seed with its argument, which the call here leaves in r3 (reg_args.h). */
+/* The DVD library's private functions (src/dolphin/dvd/__dvd.h, outside this unit's include path). */
 extern void __DVDSetOptionalCommandChecker(void (*)(DVDCommandBlock*, DVDLowCallback));
 extern void __DVDSetImmCommand(u32 cmd);
 extern void __DVDSetDmaCommand(u32 cmd);
-extern void AmRand_Seed(REG_ARGS1(u32 seed));
+#include "triforce/random.h"
 
 static void CommandChecker(DVDCommandBlock* block, DVDLowCallback cb);
 BOOL DI_DMA_Write_LowLevel(void* addr, u32 length, u32 offset, DVDLowCallback callback);
@@ -63,8 +62,8 @@ static BOOL DI_SendCommandAB(u32 arg, DVDLowCallback callback);
 static BOOL DI_StartKeyExchange(u32, u32, u32, DVDLowCallback callback);
 static BOOL DI_ContinueKeyExchange(void);
 
-void DI_InitMediaBoardCommands(REG_ARGS1(u32 seed)) { /* initialize.c passes 0; it stays in r3 */
-    AmRand_Seed(REG_ARGS1(seed));
+void DI_InitMediaBoardCommands(u32 seed) {
+    AmRand_Seed(seed);
     __DVDSetOptionalCommandChecker(CommandChecker);
     __DVDSetImmCommand(0x65);
     __DVDSetImmCommand(0x67);

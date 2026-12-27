@@ -1,7 +1,6 @@
 #ifndef GAME_CLGAME_H
 #define GAME_CLGAME_H
 
-#include "game/types/reg_args.h"
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -58,11 +57,10 @@ void SetCardUse(unsigned char);
 int SetCourseParams(int course, int longRound, int variant, int reverse);
 void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
+int PcbRole_PromoteToClientConfirmed(void);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *car);
-#ifndef CLGAME_OWNER /* clGame.cpp defines it with the parameter it reads */
-void SetRaceResultLatestPtr(REG_ARGS1(void *p));
-#endif
+void SetRaceResultLatestPtr(void *p);
 void SetReverseRoundFlag(int on);
 void SetSyncTarget(int);
 int SetTimerModeEnabled(int enable);
@@ -119,7 +117,7 @@ extern int g_syncCupId;
 }
 #endif
 
-#if defined(__cplusplus) && !defined(CLGAME_OWNER)
+#ifdef __cplusplus
 /* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
 extern "C++" { class clGame; }
 extern "C" clGame *g_clGameInstance;
@@ -132,10 +130,10 @@ extern "C" clGame *clGame_GetOrCreate(void);
 extern "C" {
 #endif
 struct clCamera;
-extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
-extern unsigned char PCBComm_BuildBroadcastSlot_bss_806D12A0;
-extern unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4;
-extern unsigned char clGame_bss_806D12AE;
+extern float g_pcbSendInfoValue;
+extern unsigned char g_pcbSendHeadFlag2;
+extern unsigned char g_pcbSendStatusFlag2;
+extern unsigned char g_pcbSendStateFlag0;
 extern unsigned char g_attractKind13Seen;
 extern int g_battleLoadDone;
 extern unsigned char g_cardUse;

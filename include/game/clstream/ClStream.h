@@ -18,11 +18,11 @@ unsigned char ClStream_Stop(unsigned int i);
 unsigned char ClStream_FadeOut(unsigned int index, unsigned int speed);
 int ClStream_PlayStereo(const char *left, const char *right, unsigned int rate);
 int ClStream_PlayMono(const char *path, unsigned int rate, unsigned int bus);
-void ClStream_SetAttractMode(unsigned char v);
-void ClStream_SetBus1Volume(unsigned char v);
-void ClStream_SetBus0Volume(unsigned char v);
-void ClStream_SetAttractVolume(unsigned char v);
-void ClStream_SetGameVolume(unsigned char v);
+void ClStream_SetAttractMode(unsigned char on);
+void ClStream_SetBus1Volume(unsigned char volume);
+void ClStream_SetBus0Volume(unsigned char volume);
+void ClStream_SetAttractVolume(unsigned char volume);
+void ClStream_SetGameVolume(unsigned char volume);
 void ClStream_Shutdown(void);
 void ClStream_Init(void);
 

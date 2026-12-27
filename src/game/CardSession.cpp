@@ -27,7 +27,7 @@ void CardSession_Reset(void) {
     g_cardSessionEjectRequested = 0;
     g_cardSessionEjectStarted = 0;
     g_cardSessionRwError = CARDRW_PENDING;
-    g_cardSessionEjectError = 0;
+    g_cardSessionEjectError = CARDRW_PENDING;
     card_ping_clear_pending_flag();
 }
 

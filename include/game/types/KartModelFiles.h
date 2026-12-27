@@ -3,7 +3,7 @@
 
 /* One row of the kart model table GetKartModelNameEntry returns: the
  * full, mid and low detail files ("cart_mario.dat", "cart_mario_mid.dat",
- * "cart_mario_low.dat"). KartDriver_InitFull loads the last two as its
+ * "cart_mario_low.dat"). KartDriver::InitFull loads the last two as its
  * lodMid/lodFar models. */
 typedef struct KartModelFiles {
     const char *full;

@@ -11,7 +11,6 @@
  * calls. The functions are written last address first, because deferred
  * inlining emits them in reverse. The file name is a guess.
  */
-#define SCI2CARDRW_OWNER
 #include "game/CardTrack.h"
 #include "game/bitread/TaPassword.h"
 #include "game/types/PlayerData.h"

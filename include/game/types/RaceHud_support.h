@@ -32,8 +32,6 @@
 
 #include "game/types/KartDriver.h"
 
-/* TOP-END */
-
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/SpriteHandle.h"

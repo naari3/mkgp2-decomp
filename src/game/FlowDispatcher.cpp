@@ -210,8 +210,7 @@ FlowDispatcher::~FlowDispatcher()
     }
 }
 
-/* ---- MainGameLoop.cpp ---- */
-#include "game/types/reg_args.h"
+/* ---- MainGameLoop ---- */
 #include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
 extern "C" {
@@ -228,7 +227,7 @@ struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootDeviceCheck_Get(void);
-void StrPcb_DrawErrorScreen(REG_ARGS1(void *unused)); /* the register-argument view of its definition; no header declares it */
+void StrPcb_DrawErrorScreen(void); /* no header declares it */
 #include "game/SpriteHandle.h"
 }
 #include "game/types/clInputInterface.h"
@@ -301,7 +300,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         do {
             Frame_Begin();
             if (g_pcbLinkError) DrawLinkErrorOverlay();
-            else StrPcb_DrawErrorScreen(REG_ARGS1(0)); /* the callee ignores its parameter */
+            else StrPcb_DrawErrorScreen();
             hud->Update();
             hud->Draw();
             for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);

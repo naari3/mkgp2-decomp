@@ -3,7 +3,7 @@
 
 /*
  * HudResSet: the challenge result record panel's sprite set
- * (game/clCSResultChallenge.cpp). The constructor (HudResSet_ctor) builds
+ * (game/clCSResultChallenge.cpp). The constructor builds
  * the member arrays itself and its exception table names their
  * destructors.
  *

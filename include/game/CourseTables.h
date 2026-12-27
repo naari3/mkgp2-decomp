@@ -4,7 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct ShowXform;
+struct stCSItemData;
 struct ItemClassColor;
 
 #ifdef __cplusplus
@@ -17,9 +17,7 @@ int Cup_GetModelResource(int cup, int mode);
 const char *Cup_GetName(int id, int lang);
 const char *Course_GetChallengeText(int course, int kind, int lang);
 struct ItemClassColor *ItemClass_GetColor(int id);
-#ifndef COURSETABLES_OWNER /* the callers' view; CourseTables.c defines it differently */
-struct ShowXform *Item_GetDisplayXform(int item);
-#endif
+struct stCSItemData *Item_GetDisplayXform(int item);
 
 #ifdef __cplusplus
 }

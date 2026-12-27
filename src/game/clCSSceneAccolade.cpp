@@ -44,7 +44,7 @@ void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/ItemTables.h"
 #include "game/CourseTables.h"
 #include "game/types/ItemClassColor.h"
-#include "game/types/ShowXform.h"
+#include "game/types/stCSItemData.h"
 extern const char *g_accoladeWinnerText[4];
 #include "game/clRom.h"
 #include "game/CoinMilage.h"
@@ -302,9 +302,8 @@ inline ObjPair::ObjPair() {
 }
 
 /* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders. The pair
- * constructor (linked as PumpPair_Init; the trio's as ItemTrio_Init) reaches
- * sPumpPair* and "it_w_09_pump.dat" through this file's section anchor
- * (docs/regalloc_patterns.md §13). */
+ * constructor reaches sPumpPair* and "it_w_09_pump.dat" through this
+ * file's section anchor (docs/regalloc_patterns.md §13). */
 
 #include "game/types/ItemHolders.h"
 
@@ -506,7 +505,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     /* local declaration order is load-bearing (register coloring) */
     int cup;
     unsigned char done;
-    ShowXform *pose;
+    stCSItemData *pose;
     RankSlot *slot;
     int cc;
     int n;
@@ -634,8 +633,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             itemModel = new clCSModel((void *)ItemRes_LookupByKey_Thunk(item), 1);
             itemModel->SetScreenScale(0.0f, 1.0f);
             itemModel->SetScreenPos(114.0f, 358.0f);
-            itemModel->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
-            itemModel->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
+            itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
+            itemModel->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
             {
                 float s = 0.02f * pose->scale;
                 itemModel->SetScale(s, s, s);

@@ -1338,12 +1338,12 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
 }
 
 
-void ClSound_SetReverb(unsigned char v) {
+void ClSound_SetReverb(unsigned char on) {
     int i;
-    if (g_soundReverbOn == v) {
+    if (g_soundReverbOn == on) {
         return;
     }
-    g_soundReverbOn = v;
+    g_soundReverbOn = on;
     for (i = 0; i < 32; i++) {
         if (g_soundVoices[i].id != -1) {
             g_soundVoices[i].flags |= (g_soundDefs[g_soundVoices[i].id & ~0x78000000].attributes & 2) ? 0 : 0x200;
@@ -1399,46 +1399,46 @@ void ClSound_UpdateListenerFromCourseCamera(void) {
 }
 
 
-void ClSound_SetAttractMode(unsigned char v) {
-    if (g_soundAttractMode != v) {
-        g_soundAttractMode = v;
-        ClStream_SetAttractMode(v);
+void ClSound_SetAttractMode(unsigned char on) {
+    if (g_soundAttractMode != on) {
+        g_soundAttractMode = on;
+        ClStream_SetAttractMode(on);
     }
 }
 
 extern unsigned char g_soundAttractVolume;
 
-void clSound_setAttractVolume(unsigned char v) {
-    if (v > 0x80) {
-        v = 0x80;
+void clSound_setAttractVolume(unsigned char volume) {
+    if (volume > 0x80) {
+        volume = 0x80;
     }
-    if (g_soundAttractVolume != v) {
-        g_soundAttractVolume = v;
-        ClStream_SetAttractVolume(v);
+    if (g_soundAttractVolume != volume) {
+        g_soundAttractVolume = volume;
+        ClStream_SetAttractVolume(volume);
     }
     DebugPrintf("clSound::setAttractVolume( %d )\n", g_soundAttractVolume);
 }
 
 extern unsigned char g_soundGameVolume;
 
-void ClSound_SetGameVolume(unsigned char v) {
-    if (v > 0x80) {
-        v = 0x80;
+void ClSound_SetGameVolume(unsigned char volume) {
+    if (volume > 0x80) {
+        volume = 0x80;
     }
-    if (g_soundGameVolume != v) {
-        g_soundGameVolume = v;
-        ClStream_SetGameVolume(v);
+    if (g_soundGameVolume != volume) {
+        g_soundGameVolume = volume;
+        ClStream_SetGameVolume(volume);
     }
 }
 
 extern unsigned char g_soundSystemVolume;
 
-void clSound_setSystemVolume(unsigned char v) {
-    if (v > 0x80) {
-        v = 0x80;
+void clSound_setSystemVolume(unsigned char volume) {
+    if (volume > 0x80) {
+        volume = 0x80;
     }
-    if (g_soundSystemVolume != v) {
-        g_soundSystemVolume = v;
+    if (g_soundSystemVolume != volume) {
+        g_soundSystemVolume = volume;
     }
     DebugPrintf("clSound::setSystemVolume( %d )\n", g_soundSystemVolume);
 }

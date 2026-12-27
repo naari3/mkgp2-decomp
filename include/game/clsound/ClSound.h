@@ -40,7 +40,7 @@ int ClSound_SetPan(unsigned int id, unsigned char vol);
 int ClSound_SetSurround(unsigned int id, unsigned char vol);
 int ClSound_SetPitch(unsigned int id, unsigned short vol);
 unsigned char ClSound_GetDefaultVolume(int i);
-void ClSound_SetReverb(unsigned char v);
+void ClSound_SetReverb(unsigned char on);
 
 /* 3D placement against the listener (the course camera). */
 void ClSound_UpdateListenerFromCourseCamera(void);
@@ -60,10 +60,10 @@ unsigned char clStream_IsPlaying(unsigned int id);
 /* Volume settings. */
 unsigned char ClSound_GetBgmVolume(void);
 unsigned char ClSound_CardVolumeLevel(int forcedId);
-void ClSound_SetGameVolume(unsigned char v);
-void ClSound_SetAttractMode(unsigned char v);
-void clSound_setAttractVolume(unsigned char v);
-void clSound_setSystemVolume(unsigned char v);
+void ClSound_SetGameVolume(unsigned char volume);
+void ClSound_SetAttractMode(unsigned char on);
+void clSound_setAttractVolume(unsigned char volume);
+void clSound_setSystemVolume(unsigned char volume);
 
 #ifdef __cplusplus
 }

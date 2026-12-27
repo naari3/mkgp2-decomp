@@ -10,9 +10,9 @@ extern "C" {
 
 void SceneFog_Create(void *desc);
 void SceneFog_Release(void);
-void SceneFog_SetType(int v);
-void SceneFog_SetStart(float v);
-void SceneFog_SetEnd(float v);
+void SceneFog_SetType(int type);
+void SceneFog_SetStart(float start);
+void SceneFog_SetEnd(float end);
 void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b);
 void SceneFog_Disable(void);
 void SceneFog_Apply(void);

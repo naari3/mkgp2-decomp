@@ -15,20 +15,14 @@ void BootDispatcher(unsigned char *serviceMode);
 void Frame_Begin(void);
 void Frame_PostDrawOverlay(void);
 void Frame_PostDraw_BackupBuffer(void);
-#ifndef BOOTDISPATCHER_OWNER /* the callers' view; BootDispatcher.cpp defines it differently */
 void Frame_SetClearColor(int r, int g, int b, int a);
-#endif
 void Frame_UpdatePerFrameState(void);
 void Game_Shutdown(void);
 unsigned char CameraAvailable_Get(void);
-#ifndef BOOTDISPATCHER_OWNER /* the callers' view; BootDispatcher.cpp defines it differently */
 int HeapStats_DumpForTag(const char *,int);
-#endif
 unsigned char CardRwAvailable_Get(void);
 void CardRwAvailable_Set(unsigned char enable);
-#ifndef BOOTDISPATCHER_OWNER /* the callers' view; BootDispatcher.cpp defines it differently */
 unsigned char CardRw_IsOn(void);
-#endif
 unsigned char CardRwOff_Get(void);
 void CardRwOff_Set(int);
 struct clCallback *Frame_SetHook(int idx, struct clCallback *hook);

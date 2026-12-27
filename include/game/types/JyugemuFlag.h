@@ -14,8 +14,8 @@ struct JyugemuFlag {
     clCamera *scene;
     struct KartDriver *driver;
 
-    JyugemuFlag(clCamera *scene); /* Jyugemu_Flag_Ctor */
-    ~JyugemuFlag();               /* Jyugemu_Flag_Dtor */
+    JyugemuFlag(clCamera *scene);
+    ~JyugemuFlag();
     int Update();
     int Tick();
     int Render();

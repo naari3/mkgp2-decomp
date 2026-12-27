@@ -1,4 +1,3 @@
-#define VFXSLOT_OWNER
 #include "game/VfxSlot.h"
 #include "game/types/VfxSlot.h"
 #include "game/types/Vec.h"
@@ -8,9 +7,9 @@
 #include "game/singleton/DrawManager.h"
 
 struct cLNormal3DWrap_Slot;
-extern void cLNormal3DWrap_Slot_ResolveJoint(struct cLNormal3DWrap_Slot * slot, void* joint); /* cLNormal3DWrap.cpp defines it taking the joint name (const char *); no header declares it */
+extern void cLNormal3DWrap_Slot_ResolveJoint(struct cLNormal3DWrap_Slot *slot, const char *joint); /* no header declares it */
 
-void VfxSlot_ResolveJoint(VfxSlot* vfx, void* joint)
+void VfxSlot_ResolveJoint(VfxSlot *vfx, const char *joint)
 {
     if (vfx->slot != 0) {
         cLNormal3DWrap_Slot_ResolveJoint(vfx->slot, joint);
@@ -240,7 +239,7 @@ void VfxSlot_BindResource(VfxSlot *self, int resource)
  * slot (lit == 0) also gets render flag 0x800. */
 
 
-void VfxSlot_BindResourceEx(VfxSlot *self, int resource, int lit)
+void VfxSlot_BindResourceEx(VfxSlot *self, unsigned int resource, int lit)
 {
     void *slot;
 

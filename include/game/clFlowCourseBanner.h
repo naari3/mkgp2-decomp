@@ -1,7 +1,7 @@
 #ifndef GAME_CLFLOWCOURSEBANNER_H
 #define GAME_CLFLOWCOURSEBANNER_H
 /* CourseBanner_Update, the banner's per-frame fade, defined in a header in the
- * original, included right before clFlowCourse_Update: with -inline deferred
+ * original, included right before clFlowCourse::Update: with -inline deferred
  * it is generated right after that function, and -sym on places it after
  * the unit's own functions. */
 #pragma push

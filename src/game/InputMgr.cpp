@@ -3,7 +3,7 @@
 #include "game/types/operator_new.h"
 #include "game/types/InputManager.h"
 
-/* ---- InputMgr_GetPlayer.c ---- */
+/* ---- InputManager::GetPlayer ---- */
 /* The manager holds one player input; any other index has none. */
 clInputInterface *InputManager::GetPlayer(unsigned int playerIdx) {
     if (playerIdx >= 1) {
@@ -12,7 +12,7 @@ clInputInterface *InputManager::GetPlayer(unsigned int playerIdx) {
     return (&input)[playerIdx];
 }
 
-/* ---- InputObj_TickAndDispatch.cpp ---- */
+/* ---- InputManager::TickAndDispatch ---- */
 void InputManager::TickAndDispatch() {
     clInputJAMMA::Tick();
     input->Read();

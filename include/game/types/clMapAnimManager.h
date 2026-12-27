@@ -8,8 +8,8 @@ struct ChildBinding;
 /* The map animation manager of imamura/MapAnim.cpp ("[ clMapAnimManager ]"):
  * 32 buckets of map animations, each a std::vector<clMapAnimBase *>
  * (0x180 bytes). MapAnim.cpp defines CLMAPANIMMANAGER_BUCKETS as that
- * vector; the other units only hold the object. The functions keep
- * their C names (clMapAnimManager_Ctor/_Dtor, MapAnim_*, TaskBucket_*). */
+ * vector; the other units only hold the object. The other functions keep
+ * their C names (MapAnim_*, TaskBucket_*). */
 struct clMapAnimManager {
 #ifdef CLMAPANIMMANAGER_BUCKETS
     CLMAPANIMMANAGER_BUCKETS buckets[32];

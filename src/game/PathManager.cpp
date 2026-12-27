@@ -2,9 +2,7 @@
  * 0x8003B314..0x8003D2FC. Most of it is still written as C functions on the
  * class layout; the constructor at the end is the class member. */
 extern "C" {
-#define PATHMANAGER_OWNER
 #include "game/PathManager.h"
-#include "game/types/PathSlot.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/PathManager_UpdateAllPrivate.h"
@@ -58,47 +56,13 @@ unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, fl
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;
 
-/*
- * 0x8003B454 - 0x8003B668 (3 functions, once PathManager_Lookups.c).
- *
- *   0x8003B454 Path_LookupCheckpointOffset  (size 0xD0)
- *   0x8003B524 Path_LookupMaxProgressOffset (size 0xD0)
- *   0x8003B5F4 PathManager_GetEntrySubStruct (size 0x74)
- *
- * Each takes a PathManager-like base pointer and a 0..7 slot index.
- * Per-slot stride is 0x98 bytes. The two Lookup* fns wrap a delta walk
- * around Path_GetTotalCount/Path_GetWaypointPtr starting from a per-slot
- * "current" field (offset 0x14 / 0x80). The Get* fn returns a pointer
- * into the per-slot substructure at offset 0x10.
- *
- * All three carry a Large-Frame extab/extabindex entry; we let CW auto-emit
- * them by wrapping each body with #pragma exceptions on/reset, same pattern
- * as PathManager_RefreshFinishPositions / AI_GetYaw / GetCourseSectionType.
- *
- * Matching tricks (CW 1.3.2):
- *  - To get `mulli r0; cmpwi; add r3, base, r0; lwz r0, off(r3); add iv, r0, delta`
- *    (instead of `mulli r3; addi r0, r3, off; lwzx r0, base, r0`), use
- *    explicit pointer arithmetic via a long-lived `PathSlot *slot` that is
- *    INCREMENTED in two steps:
- *       PathSlot *slot = (PathSlot *)self;
- *       slot += kartIndex;
- *       iv = slot->field + offsetDelta;
- *    Splitting the index addition from the cast and into a separate stmt
- *    forces CW to materialize slot in a register before the load. Inline
- *    forms (`((PathSlot*)self)[ki].field`, `((PathSlot*)self + ki)->field`,
- *    or `*(int*)(self + ki*0x98 + off)`) all collapse into addi+lwzx.
- *  - The wrap loops test at the top and leave with `break`
- *    (`for (;;) { if (iv >= 0) break; ... }`), NOT `while (iv < 0) { ... }`. The latter produces a do/while
- *    backward-test layout (`b test; loop:body; test:cmpwi/blt loop`), but
- *    target wants a top-tested forward-exit layout (`loop:cmpwi/bge exit;
- *    body; b loop`).
- */
+/* The waypoint offsetDelta steps from the kart's current one, wrapping round
+ * the path; 0 without a path or for a bad index. */
 
 #include "game/PathCursor.h"
 
-void *Path_LookupCheckpointOffset(PathManager *self, int kartIndex, int offsetDelta) {
+Waypoint *Path_LookupCheckpointOffset(PathManager *self, int kartIndex, int offsetDelta) {
     int iv;
-    int total;
 
     if (self->cursor.HasPathLoaded() == 0) {
         return 0;
@@ -110,31 +74,25 @@ void *Path_LookupCheckpointOffset(PathManager *self, int kartIndex, int offsetDe
         return 0;
     }
     {
-        PathSlot *slot = (PathSlot *)self;
-        slot += kartIndex;
-        iv = slot->ids[0] + offsetDelta;
+        iv = self->entries[kartIndex].node + offsetDelta;
     }
     if (offsetDelta >= 0) {
         for (;;) {
-            total = self->cursor.GetTotalCount();
-            if (iv < total) break;
-            total = self->cursor.GetTotalCount();
-            iv -= total;
+            if (iv < self->cursor.GetTotalCount()) break;
+            iv -= self->cursor.GetTotalCount();
         }
     } else {
         for (;;) {
             if (iv >= 0) break;
-            total = self->cursor.GetTotalCount();
-            iv += total;
+            iv += self->cursor.GetTotalCount();
         }
     }
     return self->cursor.GetWaypointPtr(iv);
 }
 
-extern "C++" void *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
+extern "C++" Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
 {
     int iv;
-    int total;
 
     if (cursor.HasPathLoaded() == 0) {
         return 0;
@@ -146,22 +104,17 @@ extern "C++" void *PathManager::LookupMaxProgressOffset(int kartIndex, int offse
         return 0;
     }
     {
-        PathSlot *slot = (PathSlot *)this;
-        slot += kartIndex;
-        iv = slot->maxProgress + offsetDelta;
+        iv = entries[kartIndex].maxNode + offsetDelta;
     }
     if (offsetDelta >= 0) {
         for (;;) {
-            total = cursor.GetTotalCount();
-            if (iv < total) break;
-            total = cursor.GetTotalCount();
-            iv -= total;
+            if (iv < cursor.GetTotalCount()) break;
+            iv -= cursor.GetTotalCount();
         }
     } else {
         for (;;) {
             if (iv >= 0) break;
-            total = cursor.GetTotalCount();
-            iv += total;
+            iv += cursor.GetTotalCount();
         }
     }
     return cursor.GetWaypointPtr(iv);
@@ -191,7 +144,7 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
  * function has an extab/extabindex entry (Large Frame: Yes / Saved GPR
  * r30-r31, body 0x10080000 / 0x00000000). #pragma exceptions on/reset wraps
  * the function so CW auto-emits the matching extab/extabindex layout
- * (same pattern as AI_GetYaw.c, GetCourseSectionType.c).
+ * (same pattern as AI_GetYaw).
  */
 
 #include "game/KartItem.h"
@@ -218,58 +171,33 @@ extern "C++" void PathManager::RefreshFinishPositions()
 
 #include "game/MathInline.h"
 
-/* ASSUMED: a function of its own that the linker dropped (every caller has
- * it inline). The unit's pool has the square root's 0.5 and 3.0 in front of
- * the constants PathManager_UpdateAll uses first (1/60, 1.0f), although the
- * only square root in UpdateAll is at its very end; a body generated in
- * front of UpdateAll explains that order. */
-float ParticipantDistance(UpdateManager *a, UpdateManager *b)
-{
-    float dx, dy, dz;
-    dy = *a->entries[0].py-*b->entries[0].py;
-    dx = *a->entries[0].px-*b->entries[0].px;
-    dz = *a->entries[0].pz-*b->entries[0].pz;
-    /* Square Y before the fused X term, as in the original. */
-    return MathInline_sqrtf((dx*dx + dy*dy) + dz*dz);
 }
 
-/* fakematch (byte offset): the other kart's entry is reached as
- * self + index * 0x98 (one PathEntry). natural: &self->entries[otherIndex].
- * (12-27, lane 1; the fable thread has not matched it either.) Also tried
- * 12-27 (lane 1): ParticipantDistance taking two PathEntry pointers and
- * self->entries[feedbackIndex] / self->entries[otherIndex] written out at
- * every use, with no walker: UpdateAll is further off (237 lines). */
-static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
+/* ASSUMED: a function of its own that the linker dropped (Distance has it
+ * inline). The unit's pool has the square root's 0.5 and 3.0 in front of the
+ * constants PathManager_UpdateAll uses first (1/60, 1.0f), although the only
+ * square root in UpdateAll is at its very end; a body generated in front of
+ * UpdateAll explains that order. It cannot hold Distance's -1.0f, which comes
+ * after them in the pool. */
+float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
 {
-    PathEntry *feedbackEntry;
-    int feedbackIndex;
-    UpdateManager *slot = self;
-    int otherIndex;
-    for (feedbackIndex = 0; feedbackIndex < 8; feedbackIndex++, slot = (UpdateManager *)((char *)slot + 0x98)) {
-        feedbackEntry = &slot->entries[0];
-        if (feedbackEntry == own && feedbackEntry->item && feedbackEntry->rankImproved == 1) {
-            for (otherIndex = 0; otherIndex < 8; otherIndex++) {
-                /* Original compares with this slot's rank before measuring otherIndex. */
-                if (slot->entries[0].rank == feedbackEntry->rank-1) {
-                    float distance;
-                    if (!self->cursor.HasPathLoaded()) distance = -1.0f;
-                    else {
-                        distance = ParticipantDistance(slot, (UpdateManager *)((char *)self + otherIndex*0x98));
-                    }
-                    if (distance > 800.0f) {
-                        feedbackEntry->item->PlayCoinSE();
-                        feedbackEntry->rankImproved = 0;
-                    }
-                    break;
-                }
-            }
-        }
-    }
+    float dx = ax - bx;
+    float dy = ay - by;
+    float dz = az - bz;
+    return MathInline_sqrtf((dx*dx + dy*dy) + dz*dz);
 }
+/* The distance between the karts of two entries; -1 without a path. */
+inline float PathManager::Distance(int a, int b)
+{
+    if (!cursor.HasPathLoaded()) return -1.0f;
+    return Point_Distance(*entries[a].px, *entries[a].py, *entries[a].pz, *entries[b].px, *entries[b].py, *entries[b].pz);
+}
+
+extern "C" {
 
 /* An accessor: compared directly, `slot` takes the register of `own`'s walker. */
 static inline int PathEntry_Slot(PathEntry *e) { return e->kart->slot; }
-int PathManager_UpdateAll(UpdateManager *self)
+int PathManager_UpdateAll(PathManager *self)
 {
     int node;
     PathEntry *e;
@@ -506,7 +434,22 @@ int PathManager_UpdateAll(UpdateManager *self)
     g_bestLapTime = own->bestLap;
     g_totalRaceTime = own->totalTime;
     g_courseObjectLap = node+1;
-    UpdateRankFeedback(self, own);
+    for (i = 0; i < 8; i++) {
+        int j;
+        e = &self->entries[i];
+        if (e == own && e->item && e->rankImproved == 1) {
+            for (j = 0; j < 8; j++) {
+                /* sic: tests entry i's own rank, not entry j's */
+                if (self->entries[i].rank == e->rank - 1) {
+                    if (self->Distance(i, j) > 800.0f) {
+                        e->item->PlayCoinSE();
+                        e->rankImproved = 0;
+                    }
+                    break;
+                }
+            }
+        }
+    }
     return count;
 }
 

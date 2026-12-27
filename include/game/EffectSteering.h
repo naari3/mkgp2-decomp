@@ -19,7 +19,7 @@ int EffectSteering_InitForScale(struct EffectSteering *self, float duration, flo
 int EffectSteering_InitForShake(struct EffectSteering *self, float duration, float value, float cycle, float final_value);
 int EffectSteering_InitForSplit(struct EffectSteering *self, int value, float duration);
 int EffectSteering_InitForVibrate(struct EffectSteering *self, float duration, float value, float input_duration);
-int EffectSteering_InitForVibrate_Sub(struct EffectSteering *self, float duration, float value);
+int EffectSteering_InitForVibrate_Untimed(struct EffectSteering *self, float duration, float value);
 int EffectSteering_InitForViscosity(struct EffectSteering *self, float duration, float value8, float value10, float valueC, float value14, float value18);
 int EffectSteering_InitForViscosity_Uniform(struct EffectSteering *self, float duration, float uniform_value, float value18);
 void EffectSteering_SetInputViscosityTarget(struct EffectSteering *self, float value);

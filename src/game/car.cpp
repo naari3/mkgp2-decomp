@@ -9,7 +9,7 @@
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
 #include "game/TornadoEffect.h"
-/* ---- was CarObject_Head.c (0x80049F3C) ---- */
+/* ---- clCarObject::SetReverse (0x80049F3C) ---- */
 #include "game/types/Vec.h"
 
 #include "game/KartMovement.h"
@@ -44,7 +44,7 @@ int g_coinVoiceOffsets[2] = { 7, 8 };
 #include "game/WrapInRange.h"
 extern void DebugOverlay_KartPhysics(KartMovement *physics); /* kartmove/DebugOverlay_KartPhysics.cpp has no header */
 
-/* ---- was UseItem__11clCarObjectFif.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
+/* ---- clCarObject::UseItem (0x8004A0A4): reads this unit's pool (0.1f) ---- */
 #include "game/types/C7ItemOwners.h"
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
@@ -161,37 +161,27 @@ short g_itemsUsableUnderTibikkoGunya[14] = {
 };
 
 
-/* item category tables inside the sSpeedCurves rodata blob
- * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
- *  +0x1f18 stride 0xc x1, +0x1f24 stride 0x10 x1) */
-typedef struct ItemCatEntry12 {
+/* The item tables CarObject's item state block looks an item up in (by id,
+ * ItemTable_Find); activeId / activeFlag go to ItemStateBlock::activeId and
+ * activeFlag. */
+typedef struct ExplosionItem {
     int id;                            /* 0x0 */
-    int valA;                          /* 0x4 */
-    int valB;                          /* 0x8 */
-} ItemCatEntry12;
+    int activeId;                      /* 0x4 */
+    int activeFlag;                    /* 0x8 */
+} ExplosionItem;
 
 typedef struct TornadoItem {
     int id;
-    int valA;
-    int valB;
+    int activeId;
+    int activeFlag;
 } TornadoItem;
 
-typedef struct ItemCatEntry16 {
+typedef struct BossGrabItem {
     int id;                            /* 0x0 */
-    int valA;                          /* 0x4 */
-    int valB;                          /* 0x8 */
-    int valC;                          /* 0xc */
-} ItemCatEntry16;
-
-typedef struct ItemCatEntry20 {
-    int id;                            /* 0x0 */
-    char pad_0x4[0x10];                /* stride 0x14 */
-} ItemCatEntry20;
-
-typedef struct ItemCatEntry24 {
-    int id;                            /* 0x0 */
-    char pad_0x4[0x14];                /* stride 0x18 */
-} ItemCatEntry24;
+    int duration;                      /* 0x4: ItemEffect_BossGrab's */
+    int activeId;                      /* 0x8 */
+    int activeFlag;                    /* 0xc */
+} BossGrabItem;
 
 /* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
 typedef struct IdFlagPair {
@@ -258,6 +248,26 @@ typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject
                                   void *effectState, void *mediaReq, void *itemObj,
                                   unsigned char kind, int isPrimary);
 
+/* ItemEffectDesc::steerKind: the EffectSteering_InitFor* call a lane makes. */
+enum ItemSteerKind {
+    ITEMSTEER_NONE = 0,
+    ITEMSTEER_LOCK = 1,
+    ITEMSTEER_VIBRATE = 2,
+    ITEMSTEER_VIBRATE_UNTIMED = 3,
+    ITEMSTEER_VISCOSITY_UNIFORM = 4,
+    ITEMSTEER_VISCOSITY = 5,
+    ITEMSTEER_SPLIT = 6,
+    ITEMSTEER_SHAKE = 7,
+    ITEMSTEER_SCALE = 8,
+    ITEMSTEER_DELAY = 9
+};
+/* ItemEffectDesc::speedKind: the EffectSpeed call. */
+enum ItemSpeedKind { ITEMSPEED_NONE = 0, ITEMSPEED_SPEED = 1, ITEMSPEED_GRIP = 2 };
+/* ItemEffectDesc::camKind: the screen effect started on the player's kart. */
+enum ItemCamKind { ITEMCAM_NONE = 0, ITEMCAM_FADE = 1, ITEMCAM_FLASH = 2, ITEMCAM_SPIN = 3 };
+/* ItemEffectDesc::impactKind. */
+enum ItemImpactKind { ITEMIMPACT_NONE = 0, ITEMIMPACT_STOP = 1 /* the kart stops dead and takes the impact */ };
+
 typedef struct ItemEffectDesc {
     int laneIdx;                       /* 0x0 */
     int itemId;                        /* 0x4 */
@@ -267,21 +277,22 @@ typedef struct ItemEffectDesc {
     int defaultDuration;                    /* 0x10 */
     unsigned char bySide;              /* 0x14: 1: the lane mode (1/2) and sign follow the side the item is on */
     char pad_0x15[0x3];
-    int steerKind18;                   /* 0x18 */
-    float steerParam1c;                /* 0x1c */
-    float steerScale20;                /* 0x20 */
-    float steerParam24;                /* 0x24 */
-    float steerParam28;                /* 0x28 */
-    float steerParam2c;                /* 0x2c */
-    float steerParam30;                /* 0x30 */
-    int speedKind34;                   /* 0x34 */
-    float speedParam38;                /* 0x38 */
-    float speedParam3c;                /* 0x3c */
-    int camKind40;                     /* 0x40 */
-    float camParam44;                  /* 0x44 */
-    int impactKind48;                  /* 0x48 */
+    int steerKind;                     /* 0x18: ItemSteerKind, the wheel effect */
+    float steerDuration;               /* 0x1c: seconds */
+    float steerScale;                  /* 0x20: the effect's value, times the lane's blend
+                                        * (SCALE takes it as is, SPLIT and DELAY as their count) */
+    float steerArg1;                   /* 0x24: the Init function's further arguments, in order */
+    float steerArg2;                   /* 0x28 */
+    float steerArg3;                   /* 0x2c */
+    float steerArg4;                   /* 0x30 */
+    int speedKind;                     /* 0x34: ItemSpeedKind */
+    float speedSeconds;                /* 0x38 */
+    float speedValue;                  /* 0x3c */
+    int camKind;                       /* 0x40: ItemCamKind */
+    float camDuration;                 /* 0x44: the screen effect's length */
+    int impactKind;                    /* 0x48: ItemImpactKind */
     char pad_0x4c[0x4];
-    ItemEffectApplyFn onApply50;       /* 0x50 */
+    ItemEffectApplyFn onApply;         /* 0x50 */
     char pad_0x54[0x10];
 } ItemEffectDesc;
 
@@ -306,28 +317,28 @@ typedef struct ObstacleHitEvent {
         char raw[0x1ec];
         struct {
             char pad_0x0[0x8];
-            int kind8;                 /* 0x8 */
+            int kind;                  /* 0x8: ItemObject::kind */
         } head;
     };
 } ObstacleHitEvent;
 
 /* trap effect table entry (stride 0x18, sTrapItems) */
 typedef struct TrapFxEntry {
-    int id;             /* 0x0 */
-    float scaleA;       /* 0x4: TryArm vector scale */
-    float scaleB;       /* 0x8: bus scale factor */
-    int mode;           /* 0xc */
-    int valC;           /* 0x10 */
-    int valD;           /* 0x14 */
+    int id;               /* 0x0 */
+    float velocityScale;  /* 0x4: the kart's velocity, scaled for ItemEffectDamp_TryArm */
+    float slipScale;      /* 0x8: the slip yaw rate's factor */
+    int timer;            /* 0xc: ItemEffectDamp_TryArm's */
+    int activeId;         /* 0x10 */
+    int activeFlag;       /* 0x14 */
 } TrapFxEntry;
 
 /* projectile effect table entry (stride 0x14, sProjectileItems) */
 typedef struct ProjFxEntry {
-    int id;             /* 0x0 */
-    float scaleA;       /* 0x4 */
-    int mode8;          /* 0x8 */
-    int valC;           /* 0xc */
-    int valD;           /* 0x10 */
+    int id;               /* 0x0 */
+    float velocityScale;  /* 0x4: the push, scaled for ItemEffectImpact_TryArm */
+    int timer;            /* 0x8: ItemEffectImpact_TryArm's */
+    int activeId;         /* 0xc */
+    int activeFlag;       /* 0x10 */
 } ProjFxEntry;
 
 /* 0x1EC-byte hit event record built on the stack and dispatched virtually:
@@ -495,7 +506,7 @@ static const TrapFxEntry sTrapItems[11] = {
     {284, 0.5f, 24.0f, 60, -1, -1},
     {97, 0.5f, 24.0f, 30, -1, -1},
 };
-static const ItemCatEntry12 sExplosionItems[9] = {
+static const ExplosionItem sExplosionItems[9] = {
     {112, -1, -1},
     {76, -1, -1},
     {99, -1, -1},
@@ -509,7 +520,7 @@ static const ItemCatEntry12 sExplosionItems[9] = {
 static const TornadoItem sTornadoItems[1] = {
     {79, -1, -1},
 };
-static const ItemCatEntry16 sBossGrabItems[1] = {
+static const BossGrabItem sBossGrabItems[1] = {
     {107, 60, -1, -1},
 };
 /* The items CarObject::HandleItemEffect takes on (321 and 322 have no names yet). */
@@ -561,8 +572,7 @@ inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
 inline ItemStateBlock::ItemStateBlock(clCarObject *o) : owner(o), guard(new C7ItemOwners(o)), curItemId(-1), activeId(-1), activeFlag(0) {}
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) : owner(o), active(act), itemId(-1), blend(0.0f) {}
 #include "game/types/CollisionObject.h"
-/* The two interfaces of a kart (keyed in dtor_80060024.cpp and
- * clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
+/* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 /* One instance, registered by the constructor (g_carObjectList). */
@@ -956,7 +966,7 @@ inline int ItemStateBlock::UpdateCurItem() {
         return CAR_EFFECT_NONE;
     }
     if (guard->PruneIfDeadAndReport() == 0) {
-        PlayCamera_SetHoldMode(owner->camera.p, 0);
+        PlayCamera_SetHoldMode(owner->camera.p, CAMHOLD_FOLLOW);
         CancelCurItem();
         return CAR_EFFECT_ENDED;
     }
@@ -2332,9 +2342,9 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
         return 0;
     }
     copy = *evt;
-    if (evt->head.kind8 == 0x32) {
-        id = 0x32;
-    } else if (evt->head.kind8 == 8) {
+    if (evt->head.kind == ITEM_BANANA) {
+        id = ITEM_BANANA;
+    } else if (evt->head.kind == 8) {
         id = 0x11c;
     } else {
         return 0;

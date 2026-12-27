@@ -8,7 +8,6 @@
  * .data 0x804E54F0..0x804E5518, .sdata 0x806D0090..0x806D00A0, .sdata2
  * 0x806DA6B0..0x806DA710, .bss 0x80679698..0x806796F0), compiled with -inline deferred: the definitions
  * are in reverse address order. docs/notes/rtti_classes.md, "clTPLLoad". */
-#define CLTPLLOAD_OWNER
 #include "game/clTPLLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/clTPLLoad.h"
@@ -93,7 +92,8 @@ void NamCamTexture_ctor(void *self_) {
 }
 
 /* Puts back the GX state NamCamTexture_ctor saved. */
-void NamCamTexture_Restore(NamCamTexture *s) {
+void NamCamTexture_Restore(void *self_) {
+    NamCamTexture *s = (NamCamTexture *)self_;
     if (s->saved) {
         GXSetScissor(s->gx.scissor[0], s->gx.scissor[1], s->gx.scissor[2], s->gx.scissor[3]);
         GXSetViewport(s->gx.viewport[0], s->gx.viewport[1], s->gx.viewport[2], s->gx.viewport[3], s->gx.viewport[4],

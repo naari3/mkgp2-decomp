@@ -4,7 +4,6 @@
  * functions that pick a player's emblem / name plate resources.
  * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
  */
-#define FACEEFFECT_OWNER
 #include "game/FaceEffect.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"

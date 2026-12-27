@@ -3,7 +3,7 @@
 
 /* The save record a card holds (0x1DC bytes). card_unpack fills it from a
  * version 2 card; the tag names in the comments are the card fields it reads
- * (PlayerData_FromLegacyCard converts an older card, LegacyCardData.h).
+ * (PlayerData::FromLegacyCard converts an older card, LegacyCardData.h).
  * Keep the member count at 42 or below and leave padding unnamed: a C++
  * copy of a struct with more than 42 members becomes an out-of-line
  * __as call, and named padding would be copied too. CardRW_DataRepair_Page
