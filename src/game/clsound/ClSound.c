@@ -16,8 +16,8 @@
  * not from code */
 typedef struct ClSoundRodataTail {
     ClSoundVec origin;
-    char s_00C[44];
-    char s_038[40];
+    char setSpeedFailed[44]; /* clStream messages nothing here prints */
+    char setPanFailed[40];
 } ClSoundRodataTail;
 
 #include "game/speed_curves.h"
