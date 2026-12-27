@@ -37,7 +37,7 @@ void TaRecord_InsertResult(unsigned short *name, int title, int titleParam, int 
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 /* SDK and C library prototypes; see the note above */
-void GXDrawDone();
+void GXDrawDone(); /* dolphin/gx brings the SDK libc, which clashes with the MSL headers this unit builds with */
 void PreviewModel_ClearLists();
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"

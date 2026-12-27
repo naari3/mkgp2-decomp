@@ -1396,7 +1396,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
 
 extern "C" {
 
-extern void GXDrawDone(void);
+#include <dolphin/gx/GXManage.h>
 extern void HSD_JObjUnref(void *);
 
 /* Linked as Object_DtorWithGXSync. */

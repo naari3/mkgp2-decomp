@@ -237,8 +237,8 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
 extern "C" {
 #include "dolphin/gx/GXGeometry.h"
 /* dolphin/gx/GXTexture.h takes GXTexObj * / GXTlutObj * and its enums; this unit passes void * and int */
-extern void GXLoadTexObj(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
-extern void GXLoadTlut(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
+extern void GXLoadTexObj(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
+extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
 }
 
 #include "game/types/clCamera.h"

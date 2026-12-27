@@ -425,7 +425,7 @@ void CGameCoin_ProcessInput(InputState *);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void GXDrawDone();
+#include <dolphin/gx/GXManage.h>
 
 int FlowTimer_UpdateDigits();
 #include "game/CreditMgr.h"

@@ -35,7 +35,7 @@ void *memcpy(void *dst, const void *src, unsigned int n);
 #include "sysdolphin/baselib/jobj.h"
 /* SDK and C library prototypes; see the note above */
 void DCFlushRange(void *p, unsigned int n);
-void GXInvalidateVtxCache(void);
+void GXInvalidateVtxCache(void); /* dolphin/gx brings the SDK libc, which clashes with the MSL headers this unit builds with */
 #include "game/clNormal3D.h"
 #include "game/clGame.h"
 }

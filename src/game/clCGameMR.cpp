@@ -57,13 +57,10 @@ extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "dolphin/gx/GXGeometry.h"
-extern void GXLoadPosMtxImm(void *mtx, unsigned int id); /* SDK; dolphin headers need MSL C */
+#include "dolphin/gx/GXTransform.h"
 #include "dolphin/gx/GXPixel.h"
-/* SDK prototypes: the dolphin headers need the MSL C headers, which this unit builds without. */
-extern void GXSetChanCtrl(int chan, unsigned char enable, int amb, int mat, unsigned int lights, int diff, int attn);
-extern void GXSetCullMode(int mode);
-extern void GXSetCurrentMtx(unsigned int id);
-extern void GXSetNumChans(unsigned char n);
+#include "dolphin/gx/GXLighting.h"
+#include "dolphin/gx/GXCull.h"
 #include "dolphin/gx/GXTev.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
@@ -186,7 +183,7 @@ static inline void DrawCardWalls(void)
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetNumChans(1);
-    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
