@@ -20,8 +20,11 @@ struct RoundResult {
     unsigned char challengeShown; /* 0x0C the accolade offered the coin challenge;
                                    RaceHudTransition then moves to cup + 8 */
     unsigned char showResult;   /* 0x0D RoundResult::UpdateShowResult */
-    unsigned char flagE;        /* 0x0E read by clMnSystem (card mode) */
-    unsigned char flagF;        /* 0x0F read by clMnSystem (card mode) */
+    /* 0x0E, 0x0F: only the constructor writes them (no store in the game
+     * reaches them), so clMnSystem's branch for a set flagE (play already
+     * confirmed; flagF picks its first state) never runs. */
+    unsigned char flagE;
+    unsigned char flagF;
     int ending;                 /* 0x10 clCSSceneEnding index, -1 for none */
     unsigned char done;         /* 0x14 */
     int coins;                  /* 0x18 coins collected this round */
