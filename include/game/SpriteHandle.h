@@ -20,6 +20,7 @@ void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_DrawAllLayersThunk2(void);
 unsigned char SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 void SpriteHandle_DrawSingleLayer(int);
+void SpriteHandle_InitSystem(void);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_ResetAll(void);
 #if defined(SPRITEHANDLE_ACTIVE_UCHAR)

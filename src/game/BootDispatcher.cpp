@@ -48,7 +48,6 @@ void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GX
 #include "game/types/InputManager.h"
 #include "sysdolphin/baselib/video.h"
 #include "game/TextRenderer_Draw.h"
-void SpriteHandle_InitSystem(void);
 
 
 #include "sysdolphin/baselib/initialize.h"

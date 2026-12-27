@@ -22,7 +22,7 @@ typedef float Matrix3x4[3][4];
 #include "game/types/HSD_CObj.h"
 
 #include "sysdolphin/baselib/cobj.h"
-extern void Frustum_Build(void *, float, float, float, float);
+#include "game/Cull_SphereInFrustum.h"
 #include "dolphin/gx/GXGet.h"
 #include "dolphin/gx/GXTransform.h"
 /* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
@@ -64,7 +64,6 @@ typedef struct HSDObj {
 
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
-void Frustum_Build(void *proj, float fov, float aspect, float near, float far);
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 
