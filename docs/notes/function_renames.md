@@ -3896,3 +3896,5 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   and game/ObjectBase.h are game/clJobRunner.h.
 - src/game/FlowCardCheck_hooks.cpp is gone: the four hooks are inline bodies in
   game/FlowCardCheckInterface.h.
+- src/game/csAnim_Reset.cpp is in csAnim.cpp: CSAnim_Reset is the member
+  clCSAnim::Reset (`Reset__8clCSAnimFv`).

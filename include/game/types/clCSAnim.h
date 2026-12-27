@@ -20,6 +20,7 @@ struct clCSAnim {
 #ifdef __cplusplus
     void DrawTrack(int layer, int id);
     void update(float x, float y, float alpha);
+    void Reset();
     void ResetTrack(int id);
     void PlayTrack(int id);
     void Append(clCSAnim *add);

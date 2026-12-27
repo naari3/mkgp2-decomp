@@ -1831,12 +1831,9 @@ game/CoinSystem.c:
 game/csAnim.cpp:
 	extab       start:0x8000D328 end:0x8000D360
 	extabindex  start:0x80024CB0 end:0x80024D04
-	.text       start:0x8013AB74 end:0x8013BA78
+	.text       start:0x8013AB74 end:0x8013BA90
 	.rodata     start:0x8035C678 end:0x8035C6B8
 	.sdata2     start:0x806D7480 end:0x806D74A0
-
-game/csAnim_Reset.cpp:
-	.text       start:0x8013BA78 end:0x8013BA90
 
 game/OrthoCam.cpp:
 	extab       start:0x8000D360 end:0x8000D3A8

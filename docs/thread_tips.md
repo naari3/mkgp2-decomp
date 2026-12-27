@@ -2395,6 +2395,20 @@ it as well: under `-sym on` it joins the section of the last generated
 function (MnCardRenew.cpp). clMnCardT02.cpp and DbgMenu.cpp have the same
 shape, but there the last generated function is one of the .cpp's own.
 
+### Three more shapes of "the last function is a file of its own" (12-27)
+
+- A small helper that every function of the file before inlines, standing
+  alone behind them (csAnim_Reset.cpp): the file is `-inline deferred,auto` and
+  the helper is its first definition. It is inlined everywhere and its own
+  copy is generated last.
+- Empty virtual functions behind the weak destructor of their class
+  (FlowCardCheck_hooks.cpp): bodies in the class, `virtual void SlideIn() {}`.
+  They are generated behind the destructor, in an order the source does not
+  choose.
+- One-line forwarders and an empty class (Scene_Draw, Scene_Update,
+  ObjectBase, WrapInRange): one file, clJobRunner.cpp, because the caller next
+  door would have inlined them had they been in its file.
+
 ### join_units.py follow-ups (12-18)
 
 Two things the tool did not carry over, both now handled by it:

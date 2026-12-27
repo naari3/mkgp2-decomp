@@ -2,53 +2,94 @@
  * clCSAnim (csAnim.cpp): keyframed sprite animation node list.
  * .text 0x8013AB74..0x8013BA90
  *
- * CSAnim_Reset (Reset) is inlined into its callers here; the weak
- * out-of-line copy CW emits is superseded by the strong definition in
- * csAnim_Reset.cpp, which sits at the address following this TU.
+ * Built with -inline deferred,auto: the functions are generated from the last
+ * to the first, so the source runs against the addresses.
  *
  * The clCSAnim destructor: deleting `next` inlines the dtor
  * recursively up to the inline depth limit, and only the innermost level
  * calls the ResCtrl member dtor out of line (weak copy __dt__7ResCtrlFv).
- *
- * clCSAnim::update (clCSAnim::update) is C++ with exceptions on.
  */
 
 extern "C" {
 #include "game/csAnim.h"
 #include "game/types/CSAnimKey.h"
-
-} /* extern "C" */
-#include "game/types/clCSAnim.h"
-extern "C" {
-typedef struct clCSAnim clCSAnim;
-
-/* .sdata2 0x806D7480..0x806D74A0 (owned): this flag word, the literals of
- * clCSAnim::update (1.0f, 255.0f, the int -> float conversion constant), then the
- * second flag word, defined after that function. */
-const int kCSAnimFlagDone = 4;
-extern const int kCSAnimFlagPlaying;
-/* .rodata 0x8035C678..0x8035C6B8 (owned) */
-
 #include "game/SpriteHandle.h"
 #include "game/Debug.h"
+} /* extern "C" */
+#include "game/types/clCSAnim.h"
+#include "game/types/operator_new.h"
 
-inline void CSAnim_Reset(clCSAnim *n) {
-    n->flags = 2;
-    n->frame = 0;
-    n->index = 0;
+/* .sdata2 0x806D7480..0x806D74A0: each flag word enters the pool at the first
+ * function that uses it. */
+static const int kCSAnimFlagPlaying = 1;
+static const int kCSAnimFlagDone = 4;
+
+void clCSAnim::Reset() {
+    flags = 2;
+    frame = 0;
+    index = 0;
 }
 
-void clCSAnim::DrawTrack(int layer, int id) {
-    if ((id < 0 || this->id == id) && this->keys && (this->flags & 4)) {
-        this->res.DrawOnce(layer);
+clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_)
+    : id(id_), keys(0) {
+    Reset();
+    next = 0;
+    if (keys_ == 0) {
+        return;
+    }
+    keys = (CSAnimKey *)keys_;
+    res.resId = resId;
+    res.mode = res20;
+    if (res20 <= -1 || res20 >= 5) {
+        res.mode = 0;
+    }
+    switch (mode) {
+    case 1:
+        res.blendMode = 1;
+        res.blendSrc = 4;
+        res.blendDst = 1;
+        break;
+    default:
+        res.blendMode = 1;
+        res.blendSrc = 4;
+        res.blendDst = 5;
+        break;
+    }
+}
+
+clCSAnim::~clCSAnim() {
+    if (next) {
+        delete next;
+    }
+}
+
+void clCSAnim::Append(clCSAnim *add) {
+    if (this->next) {
+        this->next->Append(add);
+        return;
+    }
+    this->next = add;
+}
+
+void clCSAnim::PlayTrack(int id) {
+    if ((id < 0 || this->id == id) && this->keys && !(this->flags & 1)) {
+        Reset();
+        this->flags |= kCSAnimFlagPlaying;
     }
     if (this->next) {
-        this->next->DrawTrack(layer, id);
+        this->next->PlayTrack(id);
     }
 }
 
-} /* extern "C" */
-/* clCSAnim::update. C++ with exceptions on: the function has an extab entry. */
+void clCSAnim::ResetTrack(int id) {
+    if (id < 0 || this->id == id) {
+        Reset();
+    }
+    if (this->next) {
+        this->next->ResetTrack(id);
+    }
+}
+
 static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
     return ((unsigned char)(255.0f * r) << 24) | ((unsigned char)(255.0f * g) << 16) |
            ((unsigned char)(255.0f * b) << 8) | (unsigned char)(int)a;
@@ -130,7 +171,7 @@ void clCSAnim::update(float x, float y, float alpha) {
                 this->res.SetColor(c);
                 return;
             } else {
-                CSAnim_Reset(this);
+                Reset();
                 return;
             }
         next:;
@@ -181,70 +222,11 @@ void clCSAnim::update(float x, float y, float alpha) {
         this->res.SetColor(c);
     }
 }
-extern "C" {
-
-const int kCSAnimFlagPlaying = 1;
-
-void clCSAnim::ResetTrack(int id) {
-    if (id < 0 || this->id == id) {
-        CSAnim_Reset(this);
+void clCSAnim::DrawTrack(int layer, int id) {
+    if ((id < 0 || this->id == id) && this->keys && (this->flags & 4)) {
+        this->res.DrawOnce(layer);
     }
     if (this->next) {
-        this->next->ResetTrack(id);
+        this->next->DrawTrack(layer, id);
     }
 }
-
-void clCSAnim::PlayTrack(int id) {
-    if ((id < 0 || this->id == id) && this->keys && !(this->flags & 1)) {
-        CSAnim_Reset(this);
-        this->flags |= kCSAnimFlagPlaying;
-    }
-    if (this->next) {
-        this->next->PlayTrack(id);
-    }
-}
-
-void clCSAnim::Append(clCSAnim *add) {
-    if (this->next) {
-        this->next->Append(add);
-        return;
-    }
-    this->next = add;
-}
-
-} /* extern "C" */
-#include "game/types/operator_new.h"
-
-clCSAnim::~clCSAnim() {
-    if (next) {
-        delete next;
-    }
-}
-
-clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_)
-    : id(id_), keys(0) {
-    CSAnim_Reset(this);
-    next = 0;
-    if (keys_ == 0) {
-        return;
-    }
-    keys = (CSAnimKey *)keys_;
-    res.resId = resId;
-    res.mode = res20;
-    if (res20 <= -1 || res20 >= 5) {
-        res.mode = 0;
-    }
-    switch (mode) {
-    case 1:
-        res.blendMode = 1;
-        res.blendSrc = 4;
-        res.blendDst = 1;
-        break;
-    default:
-        res.blendMode = 1;
-        res.blendSrc = 4;
-        res.blendDst = 5;
-        break;
-    }
-}
-
