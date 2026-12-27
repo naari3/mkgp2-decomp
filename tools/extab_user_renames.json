@@ -4048,7 +4048,10 @@
     "@988": "@etb_80008FE4",
     "@989": "@eti_80021ADC",
     "@993": "@etb_80008FEC",
-    "@994": "@eti_80021AE8"
+    "@994": "@eti_80021AE8",
+    "@582": "cLNormal3DWrap_data_803FE458",
+    "@581": "lbl_80312810",
+    "@583": "lbl_80312828"
   },
   "src/game/RsContinue00.cpp": {
     "OnRoundComplete__9clRankLogFv": "RankLog_OnRoundComplete",

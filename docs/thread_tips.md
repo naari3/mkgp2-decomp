@@ -2405,6 +2405,17 @@ in the same .rodata are therefore one deferred file, not two files and not
 two settings. Judge it only on the whole file: either half alone puts its own
 names early.
 
+The rule behind it, measured on cLNormal3DWrap.cpp: a class whose table is
+already needed when its destructor is parsed has table and names written there
+(own first, then base). If the destructor comes first, they wait for the end of
+the file (base first). So in a file that is not deferred, a constructor
+defined above the destructor does the same. A `dynamic_cast` or `typeid`
+before the destructor moves the names only, not the table.
+
+A file that seems to need `-inline noauto` for some calls and automatic
+inlining for others: try the default settings with the functions in address
+order first. A function defined below its caller is never expanded there.
+
 ### Three more shapes of "the last function is a file of its own" (12-27)
 
 - A small helper that every function of the file before inlines, standing
