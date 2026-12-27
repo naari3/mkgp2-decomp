@@ -10,13 +10,7 @@
  * out-animation), Update, Draw (called from the owning scene's Update, it
  * queues the 2D sprites) and Render (called from the scene's Draw).
  *
- * The base slots are empty functions in game/clCSPartsPedal.cpp
- * (Start__17clCSPartsInerfaceFv ...). How a unit sees them decides what it
- * emits, so the units differ:
- *   CLCSPARTS_INLINE_SLOTS  the slots have inline empty bodies: the unit
- *                           emits the vtable and the slots weak
- *                           (clCSPartsPedal.cpp, clCSSceneTest.cpp,
- *                           clCSSceneCardBrowse.cpp).
+ * The base slots do nothing; the linker keeps clCSPartsPedal.cpp's copies.
  *   CLCSPARTS_NO_CTOR       no inline constructor; the unit defines its own
  *                           (clCSPartsChallenge.cpp builds it from its .sdata2 labels).
  */

@@ -3,6 +3,7 @@
 C_REGION_BEGIN
 /*
  * 0x8014640C..0x801477BC: clCSPartsYNWindow, the yes/no (continue) window.
+ * -inline deferred: the functions are written in reverse address order.
  */
 C_REGION_END
 #include <stdarg.h>

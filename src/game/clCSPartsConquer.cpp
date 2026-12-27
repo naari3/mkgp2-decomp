@@ -7,7 +7,8 @@ C_REGION_BEGIN
  * clCSPartsConquer : clCSPartsInerface, the cup-conquered part of the result
  * screen (0x8014095C..0x80141450): trophy model zoom/spin, cup sprites and the
  * caption text. Built with -RTTI on: the unit emits the base list, vtable,
- * names and records of the class after its own data.
+ * names and records of the class after its own data. -inline deferred: the
+ * functions are written in reverse address order.
  *
  * The cup tables are file-static data of this unit: the scene ctor reaches
  * them through one pooled .rodata base (+0x2C/0x18C/0x1AC). The two zero

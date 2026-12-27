@@ -3,10 +3,9 @@
 
 #include "game/misc3d/Draw2D.h"
 
-/* clCSPartsPedal.cpp is the key unit: it sees the base slots inline and
- * emits the inline destructors below. clCSSceneCardBrowse.cpp sees the same
- * inline bodies (its weak base table is what leaves "clCSPartsInerface" at
- * the end of its string pool). */
+/* The linker keeps clCSPartsPedal.cpp's copies of the inline members below;
+ * clCSSceneCardBrowse.cpp's dropped ones leave "clCSPartsInerface" at the end
+ * of its string pool. */
 #define CLCSPARTSPEDAL_DTOR {}
 #include "game/types/clCSPartsInerface.h"
 

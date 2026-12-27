@@ -5,7 +5,8 @@
  *
  * One unit with its class data: base list and vtable in .data, the RTTI
  * names in .rodata after g_contPlayerIconKeyByState, the typeinfos in .sdata. The base
- * clCSPartsInerface is keyed in clCSPartsPedal.cpp.
+ * clCSPartsInerface's own table is clCSPartsPedal.cpp's.
+ * -inline deferred: the functions are written in reverse address order.
  */
 #include "game/sprite/Sprite.h"
 #include "game/CSParts.h"
