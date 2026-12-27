@@ -966,7 +966,7 @@ static inline void RaceDrawLogo(float alpha) {
         float h, w;
         w = kLogoSize[0];
         h = kLogoSize[1];
-        c.mode = 2;
+        c.mode = RESCTRL_TEV_COLOR;
         c.SetSize(w, h);
         c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
         c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f, 1.0f);
@@ -2283,7 +2283,7 @@ inline void clCSPartsTitle::Draw() {
             float w, h;
             w = kLogoSize[0];
             h = kLogoSize[1];
-            c.mode = 2;
+            c.mode = RESCTRL_TEV_COLOR;
             c.SetSize(w, h);
             c.SetColor(0xFFFFFFFF);
             c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f, 1.0f);
@@ -3248,7 +3248,7 @@ void clCSPartsNamcam2::Update() {
     if (0.0f < alpha) {
         ResCtrl c;
         c.Clear();
-        c.mode = 2;
+        c.mode = RESCTRL_TEV_COLOR;
         c.Show(320.0f, 240.0f, 1.0f);
         c.SetSize(640.0f, 480.0f);
         c.SetColor((unsigned char)(255.0f * alpha));
