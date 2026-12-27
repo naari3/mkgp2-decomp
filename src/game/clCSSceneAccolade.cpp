@@ -48,8 +48,6 @@ void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/types/ShowXform.h"
 extern const char *g_accoladeWinnerText[4];
 #include "game/clRom.h"
-/* SpriteHandle.cpp's; SpriteHandle.h (included further down) does not declare it */
-extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/resultscene/resultscene_nm1.h"
