@@ -14058,3 +14058,22 @@ nsMenuUtil::clSpriteNode was one: clCSPartsTARanking.cpp had it, and
 clMenuNode's empty Update and Draw, as strong definitions, and two header
 switches gave the other units their weak forms. With no destructor in the
 class and `Update() {}` / `Draw() {}` in clMenuNode, one form fits all units.
+
+### A base table ahead of the unit's own: a dropped class written last (12-27)
+
+clDKBirdB.cpp had two oddities: the base clMapEffectParts's table and name
+stood in front of the unit's own class, and the base's small functions came in
+the order Enable, destructor, Update, Draw. A header with strong definitions
+and a switch imitated that. With every member of the base inline in its class
+(one form for all units), a second class derived from the same base and
+written last in an `-inline deferred` file gives both at once: its table is
+made first and pulls the base's ahead, and the base's inline functions come
+out in the order in which that class's table and then the unit's need them.
+Of the 31 choices of members to declare, only those that override Update and
+Draw and not Enable give the target's order. The linker drops the unused class
+whole, table, name and functions; only its float constants stay in the pool.
+So "the base's name or table is first" plus "constants no function reads" is
+the mark of a dropped last class.
+The common form also owned 0x18 bytes that no source named (dnBress.cpp's
+dropped table) and showed clPCGrass.cpp to be -inline deferred,noauto, written
+last to first.

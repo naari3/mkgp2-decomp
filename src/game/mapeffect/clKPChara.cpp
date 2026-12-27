@@ -11,9 +11,8 @@
  * 0x806CFA50..0x806CFA78; the compiler emits the class names, RTTI, base
  * lists and vtables.
  */
-/* The base class has only inline virtuals here: its weak table is the
+/* The base class has only inline virtuals: this unit's dropped table is the
  * six zero words behind the clKPCharaData table (.data 0x80491200). */
-#define CLMAPEFFECTPARTS_WEAK_TABLE
 #include "game/types/clMapEffectParts.h"
 #include "game/GameIds.h"
 #include "game/types/clNormal3D.h"

@@ -1,20 +1,15 @@
 #ifndef GAME_TYPES_CLMAPEFFECTPARTS_H
 #define GAME_TYPES_CLMAPEFFECTPARTS_H
 
+/* The base of the course effects (birds, sea, candles...). Every member is
+ * inline, so each effect's file writes weak copies; the linker keeps
+ * clDKBirdB.cpp's, the first in link order. */
 struct clMapEffectParts {
-    virtual ~clMapEffectParts() {}
-#ifdef CLMAPEFFECTPARTS_WEAK_TABLE
-    /* All four virtuals inline: the unit writes a weak table, which the
-     * linker zero-fills when an earlier unit has one (clKPChara). */
-    inline virtual void Update();
-    inline virtual void Draw();
-    inline virtual void Enable(bool on);
-#else
-    virtual void Update();
-    virtual void Draw();
-    virtual void Enable(bool on); /* bool: clRBBubble::Enable tests the low byte */
-#endif
     clMapEffectParts() {}
+    virtual ~clMapEffectParts() {}
+    virtual void Update() {}
+    virtual void Draw() {}
+    virtual void Enable(bool on) {} /* bool: clRBBubble::Enable tests the low byte */
 };
 
 #endif /* GAME_TYPES_CLMAPEFFECTPARTS_H */

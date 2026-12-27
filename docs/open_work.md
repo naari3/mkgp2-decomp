@@ -368,10 +368,10 @@ Later on 12-25: dtk's zero `pad_*` objects before five more 32-byte aligned
 first objects (.data / .rodata: KartItemRender, Terrain_FlagsToTypeId,
 clEzNamCam2, G2DLoad, hw_dolphin) and every .sbss2 object (zero initialisers
 of local aggregates in NamCam, PcbConn, clCGameDN, clCSSceneAttract and
-DrawEffectKartFx) are owned now; 16 `auto_*` objects are left (24 before):
-the zero ranges above, MemoryManager_Alloc's dropped error strings
-(0x802E9E08) and 0x18 zero bytes between dnBress and clDNFlash (.data
-0x804EDFF0).
+DrawEffectKartFx) are owned now; 15 `auto_*` objects are left (24 before):
+the zero ranges above and MemoryManager_Alloc's dropped error strings
+(0x802E9E08). (The 0x18 zero bytes behind dnBress, .data 0x804EDFF0, are its
+dropped clMapEffectParts table, owned since 12-27.)
 Done 12-22 (lane 1): car.cpp (.sbss 0x806D1080..0x806D10A0),
 Terrain_FlagsToTypeId (.bss g_terrainDebugString), clMnSystem (g_cardMode),
 clEnemyThinkBox (.bss g_aiItemSlots..Read_U32 and .sbss 0x806D1920..),
