@@ -645,7 +645,7 @@ inline void ItemEffectLane::Clear(clCarObject *owner, struct EffectSteering *ste
         KartItemAudio_StopSEByItemId(owner->audio.p, id);
         ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, id);
         EffectState_ReleaseAndClear(steering);
-        MediaBoard_SendAndCheck(speed);
+        EffectSpeed_Stop(speed);
         ShadowBillboard_SetHeightOffset(owner->camera.p, 0.0f);
         itemId = -1;
         itemKind = -1;

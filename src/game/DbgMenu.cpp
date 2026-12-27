@@ -377,7 +377,7 @@ public:
     clHidaka_test02() {
         DrawManager_GetOrCreate();
         SpriteHandle_ResetAll();
-        DMAChannelManager_Init();
+        SceneDrawList_Init();
         ClRomTable_ClearPaths();
         ItemObjectManager_Init();
         VfxSlotMgr_Init();

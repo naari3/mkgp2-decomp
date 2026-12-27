@@ -77,7 +77,7 @@ void CameraAvailable_Set(int);
 void ServiceMenuOpen_Set(int);
 unsigned char CardRwAvailable_Get();
 unsigned char CameraAvailable_Get();
-unsigned char Backup_GetMinutesSinceBoot(int);
+unsigned char Backup_HoursSinceSaveAtLeast(int);
 #include "game/Sci2CardRW.h"
 void CardPrinterChecker_DrawStatusErrorLabel(int);
 int NamCam_Init();

@@ -2417,7 +2417,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
 
     DrawManager_GetOrCreate();
     SpriteHandle_ResetAll();
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

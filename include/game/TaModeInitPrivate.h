@@ -100,7 +100,7 @@ void SetSyncTarget(int target);
 #include "game/clGame.h"
 void RaceScene_ClearPlayerSlotPointers(void);
 void SetResourceLoadingFlag(int flag);
-void DMAChannelManager_Init(void);
+void SceneDrawList_Init(void);
 #include "game/TransitionEffect.h"
 void ClRomTable_ClearPaths(void);
 void ItemObjectManager_Init(void);

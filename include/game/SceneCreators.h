@@ -14,7 +14,7 @@ extern "C" {
 struct FlowObject *clEzTop_Create(void);
 struct FlowObject *clLiveTest_Create(void);
 struct FlowObject *clMiyazaki_Create(void);
-struct FlowObject *clMiyoshiCardCreate_Ctor(void);
+struct FlowObject *clMiyoshi_Create(void);
 struct FlowObject *clHidaka_Create(void);
 struct FlowObject *GameMode_Ending_Ctor(void);
 struct FlowObject *GameMode_DispatchSceneInit(void);

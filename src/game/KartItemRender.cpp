@@ -565,7 +565,7 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
 typedef void (*KartItemRenderCb)();
 
 
-extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int arg); /* game/DVDLoad.h does not declare it; DVDLoad.c defines it returning int with its own DVDLoadCallback type, and this unit casts its callbacks to KartItemRenderCb */
+extern void TevStageHook_Begin(KartItemRenderCb post, KartItemRenderCb pre, int arg); /* game/DVDLoad.h does not declare it; DVDLoad.c defines it returning int with its own DVDLoadCallback type, and this unit casts its callbacks to KartItemRenderCb */
 #include "game/DVDLoad.h"
 extern void HSD_MObjSetOverride(void *sound); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
@@ -727,35 +727,35 @@ void KartItem_DispatchEffectRenderByState(TornadoEffect *item)
     if (item->secondaryVisualState != 10) {
         if (item->itemCooldown > 0) {
             if (item->itemCooldown % 6 <= 3) {
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Post, (KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Pre,
+                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Post, (KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Pre,
                                    item->characterId);
             }
         } else {
             switch (item->visualState) {
             case 1:
                 if (item->visualStateFrames % 8 <= 4) {
-                    DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode1_Post, (KartItemRenderCb)KartItem_RenderCb_Mode1_Pre, item->characterId);
+                    TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode1_Post, (KartItemRenderCb)KartItem_RenderCb_Mode1_Pre, item->characterId);
                 }
                 break;
             case 2:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
+                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
                 break;
             case 3:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode3_Post, (KartItemRenderCb)KartItem_RenderCb_Mode3_Pre, item->characterId);
+                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode3_Post, (KartItemRenderCb)KartItem_RenderCb_Mode3_Pre, item->characterId);
                 break;
             case 4:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
+                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
                 break;
             case 5:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode5_Post, (KartItemRenderCb)KartItem_RenderCb_Mode5_Pre, item->characterId);
+                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode5_Post, (KartItemRenderCb)KartItem_RenderCb_Mode5_Pre, item->characterId);
                 break;
             case 6:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode6_Post, (KartItemRenderCb)KartItem_RenderCb_Mode6_Pre, item->characterId);
+                TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode6_Post, (KartItemRenderCb)KartItem_RenderCb_Mode6_Pre, item->characterId);
                 break;
             default:
                 if (item->shadowAreaFrames > 0) {
                     item->visualState = 7;
-                    DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode7_Post, (KartItemRenderCb)KartItem_RenderCb_Mode7_Pre, 0);
+                    TevStageHook_Begin((KartItemRenderCb)KartItem_RenderCb_Mode7_Post, (KartItemRenderCb)KartItem_RenderCb_Mode7_Pre, 0);
                 }
                 break;
             }
@@ -777,7 +777,7 @@ void KartItem_DispatchEffectRenderByState(TornadoEffect *item)
 void KartItem_EndRenderOverride(TornadoEffect *item)
 {
     if (item->secondaryVisualState != 10 && (item->visualState != 0 || item->itemCooldown % 6 <= 3)) {
-        DVDLoad_AsyncStop();
+        TevStageHook_End();
     }
     if (item->secondaryVisualState != 0) {
         HSD_MObjSetOverride(0);
@@ -799,7 +799,7 @@ void KartItem_FlushPendingRender(TornadoEffect *item)
 
     if ((state == 10 || item->visualState == 0) && state != 9) {
         if (state != 10 && (item->visualState != 0 || item->itemCooldown % 6 <= 3)) {
-            DVDLoad_AsyncStop();
+            TevStageHook_End();
         }
         if (item->secondaryVisualState != 0) {
             HSD_MObjSetOverride(0);

@@ -78,7 +78,7 @@ double asin(double x);
 void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);
 clDrawManager *DrawManager_GetOrCreate(void);
-void DMAChannelManager_Init(void);
+void SceneDrawList_Init(void);
 void ClRomTable_ClearPaths(void);
 #include "game/ItemObjectManager.h"
 void VfxSlotMgr_Init(void);
@@ -129,7 +129,7 @@ static inline void DemoScene_InitManagers(void)
 {
     SetResourceLoadingFlag(0);
     DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

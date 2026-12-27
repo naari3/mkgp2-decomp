@@ -372,7 +372,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
             g_miyazakiBrakeHeldFrames=0;
             {
                 Menu *streamMenu;
-                if (ListStreamFiles(streamMenu)) DMAChannelManager_Init();
+                if (ListStreamFiles(streamMenu)) SceneDrawList_Init();
             }
             break;
         case 4:

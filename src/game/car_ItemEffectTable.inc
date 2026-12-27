@@ -223,7 +223,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
         KartItemAudio_StopSEByItemId(owner->audio.get(), id);
         ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, id);
         EffectState_ReleaseAndClear(effectState);
-        MediaBoard_SendAndCheck(mediaReq);
+        EffectSpeed_Stop(mediaReq);
         ShadowBillboard_SetHeightOffset(owner->camera.get(), 0.0f);
         lane->itemId = -1;
         lane->itemKind = -1;
@@ -361,7 +361,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 EffectSpeed_ApplySpeedScale(mediaReq, d2->speedParam38, d2->speedParam3c);
                 break;
             case 2:
-                InterpolationStep(mediaReq, d2->speedParam38, d2->speedParam3c);
+                EffectSpeed_ApplyGripScale(mediaReq, d2->speedParam38, d2->speedParam3c);
                 break;
             }
         }
@@ -471,7 +471,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                 KartItemAudio_StopSEByItemId(own->audio.get(), id);
                 ItemEffectBus_ApplyItemEventClear(own->driver->itemBus, id);
                 EffectState_ReleaseAndClear(est);
-                MediaBoard_SendAndCheck(mreq);
+                EffectSpeed_Stop(mreq);
                 ShadowBillboard_SetHeightOffset(own->camera.get(), 0.0f);
                 cursor->itemId = -1;
                 cursor->timer = -1;
@@ -537,7 +537,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     EffectSpeed_ApplySpeedScale(mreq2, d2->speedParam38, d2->speedParam3c);
                                     break;
                                 case 2:
-                                    InterpolationStep(mreq2, d2->speedParam38, d2->speedParam3c);
+                                    EffectSpeed_ApplyGripScale(mreq2, d2->speedParam38, d2->speedParam3c);
                                     break;
                                 }
                             }

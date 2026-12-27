@@ -22,7 +22,7 @@ const FlowEntry g_sceneDefs[21] = {
     { GameMode_DispatchSceneInit, "GameMain", 0x10000 },
     { VolumeCalibration_Ctor, "Cab", 0 },
     { VSModeIntro_Ctor, "Miyoshi", 0x1000000 },
-    { clMiyoshiCardCreate_Ctor, "Miyoshi->main", 0x10000 },
+    { clMiyoshi_Create, "Miyoshi->main", 0x10000 },
     { YamanaScene_Create, "Yamana", 0 },
     { clHidaka_Create, "Hidaka", 0 },
     { clYokome_Create, "Yokome", 0 },

@@ -198,7 +198,7 @@ void VSMode_Init(void* self_)
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     TransitionEffect_GetOrCreate();
     ProcessSystemTick("clScreenEffect::create()");
     self->environment = new CourseEnvironment;

@@ -19,13 +19,13 @@ unsigned long g_dvdLastReadPage; /* last read end sector (>> 10) */
 #include "sysdolphin/baselib/mobj.h"
 #include "sysdolphin/baselib/state.h"
 
-void DVDLoad_DrawDoneCallback(int result)
+void TevStageHook_Dispatch(int result)
 {
     g_tevStageHookResult = result;
     g_tevStageHook(result, g_tevStageHookArg);
 }
 
-void DVDLoad_AsyncStop(void)
+void TevStageHook_End(void)
 {
     if (g_tevStageHookDone != 0) {
         g_tevStageHookDone(g_tevStageHookResult, g_tevStageHookArg);
@@ -36,12 +36,12 @@ void DVDLoad_AsyncStop(void)
     HSD_StateInvalidate(-1);
 }
 
-int DVDLoad_AsyncStart(DVDLoadCallback stage, DVDLoadCallback done, void *arg)
+int TevStageHook_Begin(DVDLoadCallback stage, DVDLoadCallback done, void *arg)
 {
     if (stage == 0 || g_tevStageHook != 0) {
         return 0;
     }
-    HSD_MObjSetTevStageCallback(DVDLoad_DrawDoneCallback);
+    HSD_MObjSetTevStageCallback(TevStageHook_Dispatch);
     g_tevStageHook = stage;
     g_tevStageHookDone = done;
     g_tevStageHookArg = arg;

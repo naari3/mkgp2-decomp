@@ -10234,7 +10234,7 @@
     "MapDebug_OnFileMenu__5view8Fv": "MapDebug_OnFileMenu",
     "Clear__4MenuFv__5view8FP4Menu": "Clear__4MenuFv",
     "strstr__5view8FPCcPCc": "strstr",
-    "DMAChannelManager_Init__5view8Fv": "DMAChannelManager_Init",
+    "DMAChannelManager_Init__5view8Fv": "SceneDrawList_Init",
     "MiyazakiConsole_OnCharacterMenu__5view8Fv": "MiyazakiConsole_OnCharacterMenu",
     "PlayerData_Reset__5view8FPvi": "Reset__10PlayerDataFUc",
     "clMiyazaki_MenuCallback__5view8FUiPviiUi": "clMiyazaki_MenuCallback",

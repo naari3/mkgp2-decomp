@@ -8,7 +8,7 @@ extern "C" {
 void MemoryManager_TimedFree(void *p);
 }
 
-extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o);
+extern "C" void EffectSpeed_Stop(SpeedInitOwner *o);
 
 
 extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";
@@ -86,7 +86,7 @@ extern "C" bool EffectSpeed_ApplySpeedScale(SpeedInitOwner *o, float sec, float 
 
 
 /* 0x80065458 */
-extern "C" bool InterpolationStep(SpeedInitOwner *o, float sec, float value) {
+extern "C" bool EffectSpeed_ApplyGripScale(SpeedInitOwner *o, float sec, float value) {
     if (!Start(o, SPEEDFX_GRIP_SCALE, (SpeedInitAction *const *)&o->mue.p, sec)) {
         return false;
     }
@@ -103,14 +103,14 @@ extern "C" bool EffectSpeed_TickTimer(SpeedInitOwner *o) {
         return false;
     }
     if (!Ramp(o) || !o->active->Process()) {
-        MediaBoard_SendAndCheck(o);
+        EffectSpeed_Stop(o);
     }
     return true;
 }
 
 
 /* 0x800652D4 */
-extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o) {
+extern "C" void EffectSpeed_Stop(SpeedInitOwner *o) {
     if (o->active) o->active->Reset();
     o->active = 0;
     o->mode = SPEEDFX_NONE;

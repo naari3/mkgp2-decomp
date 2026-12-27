@@ -278,7 +278,7 @@ clGameSingle::clGameSingle()
     VoiceSystem_Init();
     ProcessSystemTick("OK clLiveInit()");
     SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     heap = HeapStats_DumpForTag("clLightManager::init()", 0);
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();

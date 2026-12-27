@@ -253,7 +253,7 @@ static inline unsigned int CalendarSeconds(const OSCalendarTime *time)
         + time->hour * 3600 + time->min * 60 + time->sec;
 }
 
-unsigned char Backup_GetMinutesSinceBoot(unsigned int threshold)
+unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold)
 {
     OSCalendarTime boot;
     OSCalendarTime now;

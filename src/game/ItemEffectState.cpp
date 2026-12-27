@@ -135,7 +135,7 @@ int RearTargetPicker::FindRearTarget_v3(KartDriver *target, RearTarget *result) 
 
 
 /* 0x8007B44C */
-extern "C" RearTarget *ItemEffectMgr_GetPickedSlot(RearTargetPicker *self)
+extern "C" RearTarget *RearTargetPicker_GetTarget(RearTargetPicker *self)
 {
     if (self->cur.kart == 0) {
         return 0;
@@ -144,7 +144,7 @@ extern "C" RearTarget *ItemEffectMgr_GetPickedSlot(RearTargetPicker *self)
 }
 
 /* 0x8007B468: start over for an item type and choose its range test. */
-extern "C" void ItemEffectState_Init(RearTargetPicker *self, int type)
+extern "C" void RearTargetPicker_Init(RearTargetPicker *self, int type)
 {
     self->cur.Reset();
     self->type = type;
@@ -165,10 +165,10 @@ extern "C" void ItemEffectState_Init(RearTargetPicker *self, int type)
     }
 }
 
-/* ItemEffectMgr_TickPickLowestTimer @ 0x8007B534: runs the test over every
+/* RearTargetPicker_PickNearest @ 0x8007B534: runs the test over every
  * kart slot and picks the nearest hit, keeping the previous pick when it
  * still passes. */
-extern "C" int ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *self)
+extern "C" int RearTargetPicker_PickNearest(RearTargetPicker *self)
 {
     RearTarget entries[8];
     int i;

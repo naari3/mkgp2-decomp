@@ -396,7 +396,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
     SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     ProcessSystemTick(0);
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();

@@ -44,8 +44,8 @@ struct SpeedMueHolder {
     ~SpeedMueHolder() throw();
 };
 /* SpeedInitOwner::mode: which ramp is running. One at a time: a new
- * EffectSpeed_ApplySpeedScale / InterpolationStep is refused until
- * MediaBoard_SendAndCheck sets it back to NONE. */
+ * EffectSpeed_ApplySpeedScale / EffectSpeed_ApplyGripScale is refused until
+ * EffectSpeed_Stop sets it back to NONE. */
 enum SpeedEffectMode {
     SPEEDFX_NONE = 0,
     SPEEDFX_SPEED_SCALE = 1,  /* clActionSpeedScale */

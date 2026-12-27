@@ -16,8 +16,8 @@ extern void *clMenuInput_vtable_803FDF40[];
 #ifdef __cplusplus
 extern "C" {
 #endif
-void PostRace_StartScoreEntryFlow(void);
-void PostRace_StartScoreEntryFlow_WithCardSave(void);
+void Sci2Card_StartFullReceipt(void);
+void Sci2Card_StartTestReceipt(void);
 #ifdef __cplusplus
 }
 #endif

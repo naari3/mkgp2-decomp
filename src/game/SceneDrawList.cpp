@@ -73,7 +73,7 @@ extern "C" void SceneDrawList_Reset() {
 /* Set up the 32 transparent-draw slots (stride 0x14): each gets a
  * `new TDrawEntry` (operator new = Alloc, constructor =
  * TransparentDraw_ResetEntry through tools/extab_user_renames.json). */
-extern "C" void DMAChannelManager_Init(void) {
+extern "C" void SceneDrawList_Init(void) {
     int i;
 
     if (g_transparentDrawActive == 1) {

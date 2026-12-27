@@ -175,7 +175,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->currentItemId = -1;
     kart->throwBack = 0;
     if (kart->effectState != 0) {
-        ItemEffectState_Init(kart->effectState, -1);
+        RearTargetPicker_Init(kart->effectState, -1);
     }
     kart->showAccessory = 0;
     kart->homingMarker->SetTarget(0);
@@ -280,8 +280,8 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             ItemObject_SetDirection(obj, dir);
             ItemObject_SetOwner(obj, kart->contextSlot, kart);
             if (kart->itemKind == ITEMTARGET_RANGED && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
-                ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                ItemObject_SetHomingTarget(obj, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart);
+                RearTargetPicker_GetTarget(kart->effectState) != 0) {
+                ItemObject_SetHomingTarget(obj, RearTargetPicker_GetTarget(kart->effectState)->kart);
             }
         }
     }
@@ -392,9 +392,9 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
         float scale = 0.0f;
 
         if (kart->stageLength < 0.0f) {
-            if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
-                kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
+            if (kart->effectState != 0 && RearTargetPicker_GetTarget(kart->effectState) != 0) {
+                scale = RearTargetPicker_GetTarget(kart->effectState)->side;
+                kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(kart->effectState)->kart, kart);
             }
         } else {
             scale = kart->stageLength;
@@ -437,8 +437,8 @@ int ItemHandler_Shell(KartDriver *kart)
         float scale = 0.0f;
 
         if (kart->stageLength < 0.0f) {
-            if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
+            if (kart->effectState != 0 && RearTargetPicker_GetTarget(kart->effectState) != 0) {
+                int rank = RearTargetPicker_GetTarget(kart->effectState)->side;
 
                 if (rank == 1) {
                     rank = 2;
@@ -485,8 +485,8 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
         float scale = 0.0f;
 
         if (kart->stageLength < 0.0f) {
-            if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
+            if (kart->effectState != 0 && RearTargetPicker_GetTarget(kart->effectState) != 0) {
+                scale = RearTargetPicker_GetTarget(kart->effectState)->side;
             }
         } else {
             scale = kart->stageLength;
@@ -622,9 +622,9 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
     if (kart->animFrame >= 9.0f) {
         if (kart->iseActive == 1) {
             if (kart->itemKind == ITEMTARGET_RANGED && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
-                ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
-                RaceVoice_SetHomingTarget(kart->raceSlot, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart->raceSlot);
+                RearTargetPicker_GetTarget(kart->effectState) != 0) {
+                kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(kart->effectState)->kart, kart);
+                RaceVoice_SetHomingTarget(kart->raceSlot, RearTargetPicker_GetTarget(kart->effectState)->kart->raceSlot);
             }
             kart->seSlots[kart->currentISESlot]->StartCleanup(cleanupMode);
         }
@@ -1231,7 +1231,7 @@ unsigned char KartMovement_EquipItem(KartDriver *kart, int item) {
     kart->currentISESlot = slot;
     kart->currentItemId = item;
     if (kart->effectState != 0) {
-        ItemEffectState_Init(kart->effectState, (signed char)effect);
+        RearTargetPicker_Init(kart->effectState, (signed char)effect);
     }
     kart->a2BC = -1.0f;
     kart->chargeIconPending = 0;
@@ -2151,13 +2151,13 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
         itemType = ITEMTARGET_RANGED;
     else if (obj->currentItemId == ITEM_KINOKO_HOU_2)
         itemType = ITEMTARGET_RANGED;
-    if (obj->effectState) ItemEffectMgr_TickPickLowestTimer(obj->effectState);
+    if (obj->effectState) RearTargetPicker_PickNearest(obj->effectState);
     if (obj->currentItemId >= 0 && itemType == ITEMTARGET_RANGED && obj->effectState) {
-        if (!ItemEffectMgr_GetPickedSlot(obj->effectState)) {
+        if (!RearTargetPicker_GetTarget(obj->effectState)) {
             obj->homingMarker->SetTarget(0);
             obj->homingMarker->Start();
-        } else if (ItemEffectMgr_GetPickedSlot(obj->effectState)->repeat <= 1) {
-            KartDriver *target = ItemEffectMgr_GetPickedSlot(obj->effectState)->kart;
+        } else if (RearTargetPicker_GetTarget(obj->effectState)->repeat <= 1) {
+            KartDriver *target = RearTargetPicker_GetTarget(obj->effectState)->kart;
             if (target == (KartDriver *)-1) {
                 obj->homingMarker->SetTarget(0);
                 obj->homingMarker->Stop();

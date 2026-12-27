@@ -82,7 +82,7 @@ struct clCardPrinterChecker : clInterface {
         unsigned char needsCleaning=0;
         if (isEnglishVersion()==0) {
             if (g_backupData.card.printCount>=100) needsCleaning=1;
-        } else if (Backup_GetMinutesSinceBoot(0xA8)==1) needsCleaning=1;
+        } else if (Backup_HoursSinceSaveAtLeast(0xA8)==1) needsCleaning=1;
         if (!needsCleaning) { self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::Finish); return CHECK_OK; }
         DebugPrintf(messages+0x66C);
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::CleaningSelectInput); self->result=5;

@@ -229,7 +229,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_finalLapCoinJumpEnabled = 0;
     ProcessSystemTick("OK clGame::setting()");
     SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
