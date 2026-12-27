@@ -2,9 +2,8 @@
  * EggItem @ 0x800EADB4..0x800EBC00 (unit-claim #71, retrofit).
  *
  * Goro-Egg item (item kind 0x3B/0x3C): EggItem_OnGroundDriftTick_3B3C /
- * EggItem_Tick_HeldAndHoming_3B3C / EggItem_Dispatch_3B3C, promoted from the
- * asm_fn park to true C (automatic extab, -Cpp_exceptions on). Structural twin
- * of the Taru/Shell item units.
+ * EggItem_Tick_HeldAndHoming_3B3C / EggItem_Dispatch_3B3C (-Cpp_exceptions
+ * on). Structural twin of the Taru/Shell item units.
  *
  * Master state (unsigned char)self->state: 0 init, 1 active, 2 hit, 3 free.
  * Hit type (unsigned char)self->mode: 0 rebound, 3 tether, 4/7 shatter, 5/9 ground drift.

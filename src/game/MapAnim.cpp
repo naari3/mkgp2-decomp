@@ -743,7 +743,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
                 DebugPrintf("  [ Instance ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *name, 0x1C7);
                 continue;
             }
-            owner = task;
+            owner = task; /* a second name for task: without it the registers differ */
             MatrixChild *entry = new MatrixChild(owner->joint, child);
             owner->children.push_back(entry);
         }
@@ -772,14 +772,11 @@ static void AddAnimated(clMapAnimManager *self, const char *const *animated, int
 void clMapAnimManager::Update() {
     TaskBucket::iterator it;
     TaskBucket *bucket = buckets;
-    int i = 0;
-    do {
+    for (int i = 0; i < 32; i++, bucket++) {
         if (!bucket->empty()) {
             for (it = bucket->begin(); it != bucket->end(); ++it) (*it)->Update();
         }
-        ++i;
-        ++bucket;
-    } while (i < 32);
+    }
 }
 extern "C" {
 unsigned char clMapAnimManager::UpdateGroup(int group) {

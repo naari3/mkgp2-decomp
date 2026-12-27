@@ -50,7 +50,6 @@ struct FireFuncs {
 };
 
 extern "C" {
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"

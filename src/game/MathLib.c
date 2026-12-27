@@ -880,3 +880,40 @@ void Vec3_OrthoProjectThenScaleByLen(Vec3f *out, const Vec3f *dir, const Vec3f *
     out->y = r.y;
     out->z = r.z;
 }
+
+/* The two 3x4 / 4x4 transposes, the first functions in .text (were units of
+ * their own, Mtx_TransposeToMtx44.c and DbgScene_CopyMatrix3x4Transpose.c). */
+extern void PSMTX44Identity(float dst[4][4]); /* SDK; dolphin headers need MSL C */
+
+void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4])
+{
+    PSMTX44Identity(dst);
+    dst[0][0] = src[0][0];
+    dst[0][1] = src[1][0];
+    dst[0][2] = src[2][0];
+    dst[1][0] = src[0][1];
+    dst[1][1] = src[1][1];
+    dst[1][2] = src[2][1];
+    dst[2][0] = src[0][2];
+    dst[2][1] = src[1][2];
+    dst[2][2] = src[2][2];
+    dst[3][0] = src[0][3];
+    dst[3][1] = src[1][3];
+    dst[3][2] = src[2][3];
+}
+
+void DbgScene_CopyMatrix3x4Transpose(float dst[3][4], float src[4][4])
+{
+    dst[0][0] = src[0][0];
+    dst[1][0] = src[0][1];
+    dst[2][0] = src[0][2];
+    dst[0][1] = src[1][0];
+    dst[1][1] = src[1][1];
+    dst[2][1] = src[1][2];
+    dst[0][2] = src[2][0];
+    dst[1][2] = src[2][1];
+    dst[2][2] = src[2][2];
+    dst[0][3] = src[3][0];
+    dst[1][3] = src[3][1];
+    dst[2][3] = src[3][2];
+}

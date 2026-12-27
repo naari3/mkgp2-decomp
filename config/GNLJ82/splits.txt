@@ -1129,18 +1129,10 @@ game/DbgScene_InitAnimSlotArray.cpp:
 	.ctors      start:0x802E8900 end:0x802E8904
 	.bss        start:0x80618C68 end:0x80638068
 
-game/DbgScene_CopyMatrix3x4Transpose.c:
-	.text       start:0x800D2C28 end:0x800D2C8C
-
-game/Mtx_TransposeToMtx44.c:
-	extab       start:0x8000B0C4 end:0x8000B0CC
-	extabindex  start:0x800236B4 end:0x800236C0
-	.text       start:0x800D2C8C end:0x800D2D24
-
 game/MathLib.c:
-	extab       start:0x8000B0CC end:0x8000B1FC
-	extabindex  start:0x800236C0 end:0x80023888
-	.text       start:0x800D2D24 end:0x800D6568
+	extab       start:0x8000B0C4 end:0x8000B1FC
+	extabindex  start:0x800236B4 end:0x80023888
+	.text       start:0x800D2C28 end:0x800D6568
 	.sdata2     start:0x806D5920 end:0x806D5960
 
 game/SpriteSlot.c:
@@ -1699,7 +1691,7 @@ game/SpriteHandle.cpp:
 	.sbss       start:0x806D14F0 end:0x806D1508
 	.sdata2     start:0x806D6D88 end:0x806D6DD8
 
-game/ResourceTable_GetFlagsByte.c:
+game/ResourceTable.c:
 	.text       start:0x801223E8 end:0x80122BB0
 	.rodata     start:0x80332678 end:0x80355078
 	.data       start:0x80422208 end:0x8048DAA8
@@ -1899,18 +1891,13 @@ game/OrthoCam.cpp:
 	.sdata2     start:0x806D74A0 end:0x806D74C0
 
 game/CourseTables.c:
-	extab       start:0x8000D3A8 end:0x8000D3D0
-	extabindex  start:0x80024D58 end:0x80024D94
-	.text       start:0x8013BE98 end:0x8013C2D4
+	extab       start:0x8000D3A8 end:0x8000D3D8
+	extabindex  start:0x80024D58 end:0x80024DA0
+	.text       start:0x8013BE98 end:0x8013C334
 	.rodata     start:0x8035C6B8 end:0x803600E0
 	.data       start:0x8048E548 end:0x8048EA48
 	.sdata      start:0x806CF640 end:0x806CF648
 	.sdata2     start:0x806D74C0 end:0x806D7670
-
-game/GetTextureByIdAndLang.c:
-	extab       start:0x8000D3D0 end:0x8000D3D8
-	extabindex  start:0x80024D94 end:0x80024DA0
-	.text       start:0x8013C2D4 end:0x8013C334
 
 game/RenderTargetSingleton.cpp:
 	extab       start:0x8000D3D8 end:0x8000D400
@@ -2347,15 +2334,10 @@ game/LensFlare.cpp:
 	.sdata      start:0x806CFAB8 end:0x806CFAC8
 	.sdata2     start:0x806D8D48 end:0x806D8D90
 
-game/HomingTarget_Draw.cpp:
-	extab       start:0x8001094C end:0x80010954
-	extabindex  start:0x80026498 end:0x800264A4
-	.text       start:0x8017218C end:0x801721B0
-
 game/HomingMarker.cpp:
-	extab       start:0x80010954 end:0x80010A4C
-	extabindex  start:0x800264A4 end:0x8002651C
-	.text       start:0x801721B0 end:0x80173FA4
+	extab       start:0x8001094C end:0x80010A4C
+	extabindex  start:0x80026498 end:0x8002651C
+	.text       start:0x8017218C end:0x80173FA4
 	.rodata     start:0x8036E8B0 end:0x8036E978
 	.sdata      start:0x806CFAC8 end:0x806CFAD0
 	.sbss       start:0x806D15E0 end:0x806D15E8

@@ -921,7 +921,7 @@ typedef Vec3 FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/types/at_address.h"
-#include "game/ResourceTable_GetFlagsByte.h"
+#include "game/ResourceTable.h"
 #include "dolphin/gx/GXVert.h"
 #define FIFO GXWGFifo
 extern "C" {

@@ -73,6 +73,12 @@ struct SharedEffect {
 };
 
 
+/* EffectHandle::Draw, the first function of the unit (0x8017218C; was
+ * HomingTarget_Draw.cpp). */
+void EffectHandle::Draw() {
+    ref->Draw();
+}
+
 /* ---- SharedRef::Draw (was HomingTargetRef_Draw.cpp) ---- */
 /*
  * 0x801721B0..0x80172844: homing target marker draw: each active layer of

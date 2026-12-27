@@ -1,8 +1,8 @@
 #ifndef GAME_DBGSCENE_COPYMATRIX3X4TRANSPOSE_H
 #define GAME_DBGSCENE_COPYMATRIX3X4TRANSPOSE_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+/* DbgScene_CopyMatrix3x4Transpose is defined in src/game/MathLib.c (one of its two transposes);
+ * the callers' declaration, kept here so that they need not change. */
 
 
 #ifdef __cplusplus

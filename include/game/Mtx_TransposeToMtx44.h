@@ -1,8 +1,8 @@
 #ifndef GAME_MTX_TRANSPOSETOMTX44_H
 #define GAME_MTX_TRANSPOSETOMTX44_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+/* Mtx_TransposeToMtx44 is defined in src/game/MathLib.c (one of its two transposes);
+ * the callers' declaration, kept here so that they need not change. */
 
 
 #ifdef __cplusplus

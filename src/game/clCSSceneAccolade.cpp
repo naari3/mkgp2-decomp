@@ -46,11 +46,9 @@ void ProcessSystemTick(const char *msg);
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
 #include "game/InputMgr.h"
-/* the C++ runtime's array destructor helper (no header on the game units' path),
- * and ResourceTable_GetFlagsByte.c's face icon scale, which no public header declares */
+/* the C++ runtime's array destructor helper (no header on the game units' path) */
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-extern const float g_faceIconScaleX;
-extern const float g_faceIconScaleY;
+#include "game/ResourceTable.h"
 /* SpritePairOwner.h pulls in <memory> through FlowScene.h, and this unit
  * builds without the MSL C++ headers. */
 void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);

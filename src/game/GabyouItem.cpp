@@ -1,5 +1,4 @@
-/* ASM-derived partial ABI views; Ghidra types were unavailable.
- * Only GabyouItem_ReturnToHandTick, .text [800FA3D8,800FA6DC).
+/* GabyouItem_ReturnToHandTick, .text [800FA3D8,800FA6DC).
  * TransformVec3 takes its third vector by value (caller-owned copy).
  * Text and automatic EH/index match exactly. Keep the selected radius in
  * the scale expression so it remains a temporary across the magnitude call.
@@ -35,10 +34,8 @@ extern "C" {
 struct KartDriver;
 extern const GabyouReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 
-/* Complete ASM-derived flight/lock-on state machine. Ghidra unavailable.
- * Views are local to this TU and describe only observed fields.
- * Vec value arguments use the native C++ ABI and compiler-owned copies.
- * Text and compiler-owned EH match the target exactly. */
+/* The flight / lock-on state machine. Vec value arguments use the native
+ * C++ ABI and compiler-owned copies. */
 extern "C" {
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */

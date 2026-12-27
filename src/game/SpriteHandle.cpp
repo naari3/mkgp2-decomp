@@ -29,7 +29,7 @@ int g_tlutNameIds[16] = {
 
 extern unsigned char IsValidResourceId(int id);
 extern int ResourceTable_GetSlotIndex(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
-#include "game/ResourceTable_GetFlagsByte.h"
+#include "game/ResourceTable.h"
 extern int ResourceTable_GetGroupKey(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
 extern int ResourceTable_GetChainNextId(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
 #include "game/texPalette.h"

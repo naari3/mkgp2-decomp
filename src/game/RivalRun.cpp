@@ -16,9 +16,7 @@
 #include "game/types/clScreenEffect.h"
 extern "C" {
 #include "game/HudPartMask.h"
-/* Exact asm_fn implementation for the remaining RivalRun unit members. */
-/* Generated from the nine dtk auto_RivalRun_* target assembly fragments. */
-/* Keep function/extab/extabindex order aligned with the target ranges. */
+/* Definitions follow the target's function (and extab) order. */
 
 /* --- shared types for the native C members --- */
 #include "game/types/size_t.h"

@@ -8,7 +8,9 @@ A run is four or more consecutive lines `A[n]B = V;` with the same A, B and V
 and n counting up by one, e.g. `grp[0] = 0; ... grp[5] = 0;` or
 `text[6]->font = 0; ... text[11]->font = 0;`. --write turns each run into
 `for (int k = FIRST; k < END; k++) A[k]B = V;` (`--min N` changes the run
-length, `--var NAME` the index name).
+length, `--var NAME` the index name). Files ending in .c are only listed:
+MWCC's C does not take a declaration in the `for` (lane 1, 12-27), so there
+the index has to be declared at the top of the function by hand.
 
 MWCC -O4 unrolls such a loop back into the same stores, so the object
 usually stays byte-identical; still compile each file and compare (the
@@ -63,6 +65,10 @@ def main():
         for ln, n, text in runs:
             print('%s:%d: %d stores: %s' % (f, ln, n, text))
         total += len(runs)
+        if write and runs and f.endswith('.c'):
+            print('%s: C file, not written: `for (int k = ...)` is C99, which MWCC '
+                  'refuses in C; declare the index at the top of the function by hand' % f)
+            continue
         if write and runs:
             open(f, 'w', encoding='utf-8', errors='surrogateescape').write('\n'.join(out))
     print('%d runs' % total)

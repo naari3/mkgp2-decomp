@@ -1,8 +1,8 @@
 #ifndef GAME_GETTEXTUREBYIDANDLANG_H
 #define GAME_GETTEXTUREBYIDANDLANG_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+/* GetTextureByIdAndLang is defined in src/game/CourseTables.c (it reads
+ * g_langTexts there); the callers' declaration. */
 
 
 #ifdef __cplusplus

@@ -118,12 +118,6 @@ extern "C" {
  * the device id in useJvs and clears both channels (the unrolled channel
  * loop gives the target's mixed byte/word store order). Returns 1 if the
  * buffer is (now) non-NULL, otherwise 0.
- *
- * Singleton dtk reversed-extab group `auto_InitRumbleController_text` --
- * the function has an extab/extabindex entry (Large-Frame flag, saved
- * GPR range r31). #pragma exceptions on/reset wraps the function so CW
- * auto-emits the extab/extabindex entry (same pattern as AI_GetYaw.c,
- * GetCourseSectionType.c).
  */
 
 int InitRumbleController(int deviceId) {

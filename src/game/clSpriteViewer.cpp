@@ -3,7 +3,7 @@
  * factory, destructor, Update and Draw, written in reverse address order
  * because -inline deferred emits functions last-to-first. */
 #include "game/sprite/Sprite.h"
-#include "game/ResourceTable_GetFlagsByte.h"
+#include "game/ResourceTable.h"
 #include "game/SpriteBrowser_private.h"
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
