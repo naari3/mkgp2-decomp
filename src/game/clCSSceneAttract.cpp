@@ -1588,8 +1588,8 @@ inline void clCSPartsExplain::Update() {
     {
         Vec eye;
         Vec target;
-        CObj_GetEyePosition(this->cam, &eye);
-        CObj_GetInterest(this->cam, &target);
+        this->cam->GetEyePosition(&eye);
+        this->cam->GetInterest(&target);
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
     }
@@ -1911,8 +1911,8 @@ inline void clCSPartsSales::Update() {
     {
         Vec eye;
         Vec target;
-        CObj_GetEyePosition(this->cam, &eye);
-        CObj_GetInterest(this->cam, &target);
+        this->cam->GetEyePosition(&eye);
+        this->cam->GetInterest(&target);
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
     }
@@ -2339,7 +2339,7 @@ inline void clCSPartsRanking::Release() {
 inline void clCSPartsTitle::Draw() {
     if (on) {
         if (sprite != 0) {
-            SpriteAnim_Draw(sprite);
+            sprite->Draw();
         }
         if (lang != 0) {
             ResCtrl c;
@@ -2610,7 +2610,7 @@ void clCSPartsSales2::Update() {
         }
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
-            CObj_GetInterest((clCamera *)this->objs[this->mode], &scissor);
+            ((clCamera *)this->objs[this->mode])->GetInterest(&scissor);
             this->camera->SetViewport(scissor.x, scissor.y, scissor.z, 0.0f, 1.0f, 0.0f);
         }
     }
@@ -2765,15 +2765,15 @@ void clCSPartsSales2::Update() {
         Vec eye = *(const Vec *)&kSales2CamEye;
         Vec target = *(const Vec *)&kSales2CamTarget;
         if (this->objs[this->mode] != 0) {
-            CObj_GetEyePosition((clCamera *)this->objs[this->mode], &eye);
-            CObj_GetInterest((clCamera *)this->objs[this->mode], &target);
+            ((clCamera *)this->objs[this->mode])->GetEyePosition(&eye);
+            ((clCamera *)this->objs[this->mode])->GetInterest(&target);
         }
         ItemObjectManager_Update();
         VfxSlotMgr_Update(eye, target);
         SprSlot_ClearAll();
     }
     for (i = 0; i < 48; i++) {
-        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !Sprite_AdvanceAnim((Sprite *)this->sprites[i], 0.0165f) && this->mode != 20) {
+        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !((Sprite *)this->sprites[i])->AdvanceAnim(0.0165f) && this->mode != 20) {
             Sprite_Destroy((Sprite *)this->sprites[i], 1);
             this->sprites[i] = 0;
             this->spriteOn[i] = 3;
@@ -2885,7 +2885,7 @@ void clCSPartsSales2::Draw() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0 && this->spriteOn[i] == 2) {
-            SpriteAnim_Draw((Sprite *)this->sprites[i]);
+            ((Sprite *)this->sprites[i])->Draw();
         }
     }
     if (isEnglishVersion() == 1) {
@@ -3138,7 +3138,7 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
 void clCSPartsRogo2::Update() {
     SprSlot_ClearAll();
     if (sprite != 0) {
-        if (!Sprite_AdvanceAnim(sprite, 0.0165f)) {
+        if (!sprite->AdvanceAnim(0.0165f)) {
             delete sprite;
             sprite = 0;
             done = 1;
@@ -3167,7 +3167,7 @@ void clCSPartsRogo2::Update() {
 void clCSPartsRogo2::Draw() {
     float a;
     if (sprite != 0) {
-        SpriteAnim_Draw(sprite);
+        sprite->Draw();
     }
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
@@ -3249,10 +3249,10 @@ void clCSPartsNamcam2::Update() {
     }
     SprSlot_ClearAll();
     if (sprA != 0) {
-        Sprite_AdvanceAnim(sprA, 0.0165f);
+        sprA->AdvanceAnim(0.0165f);
     }
     if (sprA != 0) {
-        SpriteAnim_Draw(sprA);
+        sprA->Draw();
     }
     if (sprB != 0) {
         scroll += 4.0f;
@@ -3265,8 +3265,8 @@ void clCSPartsNamcam2::Update() {
             sprB->SetPos(left + ofs, 409.0f);
             sprB->rot = ofs;
         }
-        Sprite_AdvanceAnim(sprB, 0.0165f);
-        SpriteAnim_Draw(sprB);
+        sprB->AdvanceAnim(0.0165f);
+        sprB->Draw();
     }
     cam = this->cam;
     if (cam != 0 && GetVBlankFlag() && cam->active) {
@@ -3453,7 +3453,7 @@ void clCSPartsTitle::Update() {
         on = 1;
     }
     if (sprite != 0) {
-        Sprite_AdvanceAnim(sprite, 0.0165f);
+        sprite->AdvanceAnim(0.0165f);
     }
     prev = credits;
     credits = CreditMgr_GetCreditCount(0);

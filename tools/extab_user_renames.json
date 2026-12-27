@@ -4974,6 +4974,10 @@
     "@2421": "@eti_80024734"
   },
   "src/game/clCSSceneAttract.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "Draw__6SpriteFv": "SpriteAnim_Draw",
+    "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__6SpriteFv": "Sprite_Destroy",
