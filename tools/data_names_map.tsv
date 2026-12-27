@@ -8243,3 +8243,4 @@ g_dnBressTriggerRect	g_dnBressPlayerAreaRect
 g_dnBressSpawnOrigin	g_dnBressSmokeOrigin
 g_dnBressSpawnEnd	g_dnBressSmokeEnd
 g_dnBressSpawnSpread	g_dnBressSmokeSpread
+g_flowKartPositions	g_flowPanelOffsets

@@ -70,8 +70,8 @@ void CoinCounter::Show() {
     param.text[0] = "";
     param.text[1] = "コインを入れてください";
     param.text[2] = "";
-    param.mode = 0;
-    param.state = 0;
+    param.align = 0;
+    param.iconMode = 0;
     window->Open(&param);
 }
 

@@ -10,8 +10,8 @@ struct TextManager;
 typedef struct FlowPanelEntry {
     int resource[2];
     const char *text[3];
-    int mode;  /* text alignment (TexMgr_SetAlign) */
-    int state; /* icon mode */
+    int align;    /* text alignment (TexMgr_SetAlign); 1 centres the rows */
+    int iconMode; /* 2: the left icon sits in the middle; 3: the busy icon (saving) is shown */
 } FlowPanelEntry;
 
 /* The 0x68-byte message panel of the flow screens (also the coin window,
@@ -24,21 +24,21 @@ typedef struct FlowPanel {
     /* 0x0C */ int pad0C;
     /* 0x10 */ int alpha;
     /* 0x14 */ int layer;
-    /* 0x18 */ int mode;     /* text alignment of the open entry */
-    /* 0x1C */ int iconMode; /* the open entry's state */
+    /* 0x18 */ int align;    /* text alignment of the open entry */
+    /* 0x1C */ int iconMode; /* the open entry's iconMode */
     /* 0x20 */ unsigned char showBg;
     /* 0x21 */ unsigned char autoClose;
     /* 0x24 */ FlowPanelEntry pending;
     /* 0x40 */ int nextLayout;
     /* 0x44 */ unsigned char queued;
-    /* 0x48 */ struct Sprite *labelB;
-    /* 0x4C */ struct Sprite *labelA;
+    /* 0x48 */ struct Sprite *busyIcon; /* the saving animation (iconMode 3) */
+    /* 0x4C */ struct Sprite *frame;    /* the panel frame: open / close animation */
     /* 0x50 */ struct ResCtrl *icons[3];
     /* 0x5C */ struct TextManager *texts[3];
 #ifdef __cplusplus
     enum State {
         STATE_CLOSED = 0,
-        STATE_OPENING = 1,   /* Open: until the label animation ends */
+        STATE_OPENING = 1,   /* Open: until the frame animation ends */
         STATE_OPEN = 2,
         STATE_CLOSING = 3    /* Close */
     };

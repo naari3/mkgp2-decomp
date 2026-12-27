@@ -12,7 +12,7 @@ static inline FKPosition operator+(const FKPosition &a, const FKPosition &b) {
 static inline void FKSetSpritePos(Sprite *s, const FKPosition &p) { s->x=p.x; s->y=p.y; }
 static inline void FKShowIconAt(ResCtrl *icon, const FKPosition &p) { icon->flag=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
 extern "C" {
-extern const FKPosition g_flowKartPositions[];
+extern const FKPosition g_flowPanelOffsets[];
 }
 static inline void FKPlaceText(TextManager *t, const FKPosition &p) { t->SetPos(p.x,p.y); }
 static inline FKPosition FKOffset(float x,float y,const FKPosition &b) { FKPosition r; r.x=x+b.x; r.y=y+b.y; return r; }
