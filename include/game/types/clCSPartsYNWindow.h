@@ -32,7 +32,7 @@ class clCSPartsYNWindow : public clCSPartsInerface {
 public:
     int mode;
     float modeTimer;
-    int cur;
+    int cur;                /* 0: yes, 1: no (steering right moves to no) */
     XfSlot slots[2];
     int timer;
     clMnTimeSprTask *cd;    /* the countdown timer */
