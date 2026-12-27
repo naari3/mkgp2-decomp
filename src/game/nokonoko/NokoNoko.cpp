@@ -120,7 +120,7 @@ inline void NokoNoko::TurnBack() {
     this->model = NOKO_MODEL_WALK;
     this->timer = 0x78;
     this->speed = 0.0f;
-    this->radius = 0.026179934f;
+    this->turnRate = 0.026179934f;
 }
 
 extern struct clNormal3D *g_nokonokoModels[];
@@ -170,7 +170,7 @@ void NokoNoko::Update() {
     y0 = this->pos.y;
     z0 = this->pos.z;
     if (this->state < NOKO_KNOCKED) {
-        this->yaw += this->radius;
+        this->yaw += this->turnRate;
         if (this->yaw < 0.0f) {
             this->yaw += 6.283184f;
         }
@@ -201,7 +201,7 @@ void NokoNoko::Update() {
             this->model = g_nokoNokoKindTables[this->kindTable][this->kindIndex].model;
             this->timer = g_nokoNokoKindTables[this->kindTable][this->kindIndex].timer;
             this->speed = g_nokoNokoKindTables[this->kindTable][this->kindIndex].speed;
-            this->radius = g_nokoNokoKindTables[this->kindTable][this->kindIndex].radius;
+            this->turnRate = g_nokoNokoKindTables[this->kindTable][this->kindIndex].turnRate;
         }
         if (this->speed > 0.0f) {
             for (n = g_nokonokoHead; n != 0; n = n->next) {
@@ -357,7 +357,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     this->model = g_nokoNokoKindTables[this->kindTable][this->kindIndex].model;
     this->timer = g_nokoNokoKindTables[this->kindTable][this->kindIndex].timer;
     this->speed = g_nokoNokoKindTables[this->kindTable][this->kindIndex].speed;
-    this->radius = g_nokoNokoKindTables[this->kindTable][this->kindIndex].radius;
+    this->turnRate = g_nokoNokoKindTables[this->kindTable][this->kindIndex].turnRate;
     this->frame = 0.0f;
     for (i = 0; i < 21; i++) {
         PSVECSubtract(kNokoNokoPath, &this->pos, &d);
@@ -455,7 +455,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         this->model = NOKO_MODEL_KNOCKED;
         this->frame = 0.0f;
         this->speed = 0.0f;
-        this->radius = 0.0f;
+        this->turnRate = 0.0f;
         this->model2 = this->model;
         this->blend = 0.0f;
         this->frame2 = this->frame;
@@ -541,7 +541,7 @@ void NokoNoko_StopAllAlive(void) {
             p->model = NOKO_MODEL_STAND;
             p->timer = -1;
             p->speed = 0.0f;
-            p->radius = 0.0f;
+            p->turnRate = 0.0f;
         }
     }
 }
