@@ -64,7 +64,7 @@ void TornadoEffect_SetSquashY(TornadoEffect *e, float y);
 float TornadoEffect_GetSpinAngle(TornadoEffect *e);
 void TornadoEffect_SetSpinAngle(TornadoEffect *e, float v);
 void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v);
-void TornadoEffect_SetScale(struct TornadoEffect *e, float x, float y, float z, unsigned char now);
+void TornadoEffect_SetScale(struct TornadoEffect *e, unsigned char now, float x, float y, float z);
 void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
 void TornadoEffect_SetMatrixRow(TornadoEffect *e, float x, float y, float z);
 void TornadoEffect_SetSteer(TornadoEffect *e, float v);
@@ -649,7 +649,7 @@ void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src,
 }
 
 /* 0x80057A4C size:0x40 */
-void TornadoEffect_SetScale(TornadoEffect *e, float x, float y, float z, unsigned char now) {
+void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z) {
     if (now == 1) {
         e->scale.x = x;
         e->scale.y = y;

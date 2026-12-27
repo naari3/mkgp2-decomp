@@ -232,9 +232,9 @@ unsigned char ItemUnlock_Contains(int id) {
  * path for a key. */
 extern const char *ItemRes_LookupDatPathByKey(int key);
 
-const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
+const char *ItemRes_GetDatPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
 
-const char *ItemRes_LookupByKey_Thunk(int key) { return ItemRes_LookupDatPathByKey(key); }
+char *ItemRes_LookupByKey_Thunk(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
 
 /* An item's description (three lines), in Japanese while
  * isEnglishVersion() is 0. Unknown ids show row 0x146. */

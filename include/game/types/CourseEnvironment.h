@@ -50,7 +50,7 @@ public:
     float view[3][4];
     float projection[3];
     CollisionFile *collision;
-    void *archiveRegistration;
+    int archiveRegistration;
     clRom *archive;
     CourseZone *zones;
     CourseZoneSlot slots[32];

@@ -16,8 +16,8 @@ extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
 #include "game/speed_curves.h"
-#include "game/types/ItemBoxSpawnEntry.h"
-#include "game/types/CoinSpawn.h"
+#include "game/types/SpawnRow.h"
+#include "game/types/SpawnRow.h"
 #include "game/types/Vec.h"
 #include "game/TaDemoCamera.h"
 #include "game/types/CourseObject.h"
@@ -47,102 +47,102 @@ extern const char *mspacman_handle_dat[];
 extern const char *monster_handle_dat[];
 extern const char *waluigi_handle_dat[];
 extern const char *mametch_handle_dat[];
-extern ItemBoxSpawnEntry g_mrHighwayShortItemBoxes[];
-extern ItemBoxSpawnEntry g_mrHighwayLongItemBoxes[];
-extern ItemBoxSpawnEntry g_dkJungleShortItemBoxes[];
-extern ItemBoxSpawnEntry g_dkJungleLongItemBoxes[];
-extern ItemBoxSpawnEntry g_kpCastleShortItemBoxes[];
-extern ItemBoxSpawnEntry g_kpCastleLongItemBoxes[];
-extern ItemBoxSpawnEntry g_rbRoadShortItemBoxes[];
-extern ItemBoxSpawnEntry g_rbRoadLongItemBoxes[];
-extern ItemBoxSpawnEntry g_wcDcityShortItemBoxes[];
-extern ItemBoxSpawnEntry g_wcDcityLongItemBoxes[];
-extern ItemBoxSpawnEntry g_pcLandShortItemBoxes[];
-extern ItemBoxSpawnEntry g_pcLandLongItemBoxes[];
-extern ItemBoxSpawnEntry g_yiLandShortItemBoxes[];
-extern ItemBoxSpawnEntry g_yiLandLongItemBoxes[];
-extern ItemBoxSpawnEntry g_dnStadiumShortItemBoxes[];
-extern ItemBoxSpawnEntry g_dnStadiumLongItemBoxes[];
-extern ItemBoxSpawnEntry g_mrHighwayShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_mrHighwayLongRevItemBoxes[];
-extern ItemBoxSpawnEntry g_dkJungleShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_dkJungleLongRevItemBoxes[];
-extern ItemBoxSpawnEntry g_kpCastleShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_kpCastleLongRevItemBoxes[];
-extern ItemBoxSpawnEntry g_rbRoadShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_rbRoadLongRevItemBoxes[];
-extern ItemBoxSpawnEntry g_wcDcityShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_wcDcityLongRevItemBoxes[];
-extern ItemBoxSpawnEntry g_pcLandShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_pcLandLongRevItemBoxes[];
-extern ItemBoxSpawnEntry g_yiLandShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_yiLandLongRevItemBoxes[];
-extern ItemBoxSpawnEntry g_dnStadiumShortRevItemBoxes[];
-extern ItemBoxSpawnEntry g_dnStadiumLongRevItemBoxes[];
-extern CoinSpawn g_mrHighwayShortCoins[];
-extern CoinSpawn g_mrHighwayLongCoins[];
-extern CoinSpawn g_dkJungleShortCoins[];
-extern CoinSpawn g_dkJungleLongCoins[];
-extern CoinSpawn g_kpCastleShortCoins[];
-extern CoinSpawn g_kpCastleLongCoins[];
-extern CoinSpawn g_rbRoadShortCoins[];
-extern CoinSpawn g_rbRoadLongCoins[];
-extern CoinSpawn g_wcDcityShortCoins[];
-extern CoinSpawn g_wcDcityLongCoins[];
-extern CoinSpawn g_pcLandShortCoins[];
-extern CoinSpawn g_pcLandLongCoins[];
-extern CoinSpawn g_yiLandShortCoins[];
-extern CoinSpawn g_yiLandLongCoins[];
-extern CoinSpawn g_dnStadiumShortCoins[];
-extern CoinSpawn g_dnStadiumLongCoins[];
-extern CoinSpawn g_mrHighwayShortRevCoins[];
-extern CoinSpawn g_mrHighwayLongRevCoins[];
-extern CoinSpawn g_dkJungleShortRevCoins[];
-extern CoinSpawn g_dkJungleLongRevCoins[];
-extern CoinSpawn g_kpCastleShortRevCoins[];
-extern CoinSpawn g_kpCastleLongRevCoins[];
-extern CoinSpawn g_rbRoadShortRevCoins[];
-extern CoinSpawn g_rbRoadLongRevCoins[];
-extern CoinSpawn g_wcDcityShortRevCoins[];
-extern CoinSpawn g_wcDcityLongRevCoins[];
-extern CoinSpawn g_pcLandShortRevCoins[];
-extern CoinSpawn g_pcLandLongRevCoins[];
-extern CoinSpawn g_yiLandShortRevCoins[];
-extern CoinSpawn g_yiLandLongRevCoins[];
-extern CoinSpawn g_dnStadiumShortRevCoins[];
-extern CoinSpawn g_dnStadiumLongRevCoins[];
-extern CoinSpawn g_mrHighwayShortCoinsClass2[];
-extern CoinSpawn g_mrHighwayLongCoinsClass2[];
-extern CoinSpawn g_dkJungleShortCoinsClass2[];
-extern CoinSpawn g_dkJungleLongCoinsClass2[];
-extern CoinSpawn g_kpCastleShortCoinsClass2[];
-extern CoinSpawn g_kpCastleLongCoinsClass2[];
-extern CoinSpawn g_rbRoadShortCoinsClass2[];
-extern CoinSpawn g_rbRoadLongCoinsClass2[];
-extern CoinSpawn g_wcDcityShortCoinsClass2[];
-extern CoinSpawn g_wcDcityLongCoinsClass2[];
-extern CoinSpawn g_pcLandShortCoinsClass2[];
-extern CoinSpawn g_pcLandLongCoinsClass2[];
-extern CoinSpawn g_yiLandShortCoinsClass2[];
-extern CoinSpawn g_yiLandLongCoinsClass2[];
-extern CoinSpawn g_dnStadiumShortCoinsClass2[];
-extern CoinSpawn g_dnStadiumLongCoinsClass2[];
-extern CoinSpawn g_mrHighwayShortRevCoinsClass2[];
-extern CoinSpawn g_mrHighwayLongRevCoinsClass2[];
-extern CoinSpawn g_dkJungleShortRevCoinsClass2[];
-extern CoinSpawn g_dkJungleLongRevCoinsClass2[];
-extern CoinSpawn g_kpCastleShortRevCoinsClass2[];
-extern CoinSpawn g_kpCastleLongRevCoinsClass2[];
-extern CoinSpawn g_rbRoadShortRevCoinsClass2[];
-extern CoinSpawn g_rbRoadLongRevCoinsClass2[];
-extern CoinSpawn g_wcDcityShortRevCoinsClass2[];
-extern CoinSpawn g_wcDcityLongRevCoinsClass2[];
-extern CoinSpawn g_pcLandShortRevCoinsClass2[];
-extern CoinSpawn g_pcLandLongRevCoinsClass2[];
-extern CoinSpawn g_yiLandShortRevCoinsClass2[];
-extern CoinSpawn g_yiLandLongRevCoinsClass2[];
-extern CoinSpawn g_dnStadiumShortRevCoinsClass2[];
-extern CoinSpawn g_dnStadiumLongRevCoinsClass2[];
+extern SpawnRow g_mrHighwayShortItemBoxes[];
+extern SpawnRow g_mrHighwayLongItemBoxes[];
+extern SpawnRow g_dkJungleShortItemBoxes[];
+extern SpawnRow g_dkJungleLongItemBoxes[];
+extern SpawnRow g_kpCastleShortItemBoxes[];
+extern SpawnRow g_kpCastleLongItemBoxes[];
+extern SpawnRow g_rbRoadShortItemBoxes[];
+extern SpawnRow g_rbRoadLongItemBoxes[];
+extern SpawnRow g_wcDcityShortItemBoxes[];
+extern SpawnRow g_wcDcityLongItemBoxes[];
+extern SpawnRow g_pcLandShortItemBoxes[];
+extern SpawnRow g_pcLandLongItemBoxes[];
+extern SpawnRow g_yiLandShortItemBoxes[];
+extern SpawnRow g_yiLandLongItemBoxes[];
+extern SpawnRow g_dnStadiumShortItemBoxes[];
+extern SpawnRow g_dnStadiumLongItemBoxes[];
+extern SpawnRow g_mrHighwayShortRevItemBoxes[];
+extern SpawnRow g_mrHighwayLongRevItemBoxes[];
+extern SpawnRow g_dkJungleShortRevItemBoxes[];
+extern SpawnRow g_dkJungleLongRevItemBoxes[];
+extern SpawnRow g_kpCastleShortRevItemBoxes[];
+extern SpawnRow g_kpCastleLongRevItemBoxes[];
+extern SpawnRow g_rbRoadShortRevItemBoxes[];
+extern SpawnRow g_rbRoadLongRevItemBoxes[];
+extern SpawnRow g_wcDcityShortRevItemBoxes[];
+extern SpawnRow g_wcDcityLongRevItemBoxes[];
+extern SpawnRow g_pcLandShortRevItemBoxes[];
+extern SpawnRow g_pcLandLongRevItemBoxes[];
+extern SpawnRow g_yiLandShortRevItemBoxes[];
+extern SpawnRow g_yiLandLongRevItemBoxes[];
+extern SpawnRow g_dnStadiumShortRevItemBoxes[];
+extern SpawnRow g_dnStadiumLongRevItemBoxes[];
+extern SpawnRow g_mrHighwayShortCoins[];
+extern SpawnRow g_mrHighwayLongCoins[];
+extern SpawnRow g_dkJungleShortCoins[];
+extern SpawnRow g_dkJungleLongCoins[];
+extern SpawnRow g_kpCastleShortCoins[];
+extern SpawnRow g_kpCastleLongCoins[];
+extern SpawnRow g_rbRoadShortCoins[];
+extern SpawnRow g_rbRoadLongCoins[];
+extern SpawnRow g_wcDcityShortCoins[];
+extern SpawnRow g_wcDcityLongCoins[];
+extern SpawnRow g_pcLandShortCoins[];
+extern SpawnRow g_pcLandLongCoins[];
+extern SpawnRow g_yiLandShortCoins[];
+extern SpawnRow g_yiLandLongCoins[];
+extern SpawnRow g_dnStadiumShortCoins[];
+extern SpawnRow g_dnStadiumLongCoins[];
+extern SpawnRow g_mrHighwayShortRevCoins[];
+extern SpawnRow g_mrHighwayLongRevCoins[];
+extern SpawnRow g_dkJungleShortRevCoins[];
+extern SpawnRow g_dkJungleLongRevCoins[];
+extern SpawnRow g_kpCastleShortRevCoins[];
+extern SpawnRow g_kpCastleLongRevCoins[];
+extern SpawnRow g_rbRoadShortRevCoins[];
+extern SpawnRow g_rbRoadLongRevCoins[];
+extern SpawnRow g_wcDcityShortRevCoins[];
+extern SpawnRow g_wcDcityLongRevCoins[];
+extern SpawnRow g_pcLandShortRevCoins[];
+extern SpawnRow g_pcLandLongRevCoins[];
+extern SpawnRow g_yiLandShortRevCoins[];
+extern SpawnRow g_yiLandLongRevCoins[];
+extern SpawnRow g_dnStadiumShortRevCoins[];
+extern SpawnRow g_dnStadiumLongRevCoins[];
+extern SpawnRow g_mrHighwayShortCoinsClass2[];
+extern SpawnRow g_mrHighwayLongCoinsClass2[];
+extern SpawnRow g_dkJungleShortCoinsClass2[];
+extern SpawnRow g_dkJungleLongCoinsClass2[];
+extern SpawnRow g_kpCastleShortCoinsClass2[];
+extern SpawnRow g_kpCastleLongCoinsClass2[];
+extern SpawnRow g_rbRoadShortCoinsClass2[];
+extern SpawnRow g_rbRoadLongCoinsClass2[];
+extern SpawnRow g_wcDcityShortCoinsClass2[];
+extern SpawnRow g_wcDcityLongCoinsClass2[];
+extern SpawnRow g_pcLandShortCoinsClass2[];
+extern SpawnRow g_pcLandLongCoinsClass2[];
+extern SpawnRow g_yiLandShortCoinsClass2[];
+extern SpawnRow g_yiLandLongCoinsClass2[];
+extern SpawnRow g_dnStadiumShortCoinsClass2[];
+extern SpawnRow g_dnStadiumLongCoinsClass2[];
+extern SpawnRow g_mrHighwayShortRevCoinsClass2[];
+extern SpawnRow g_mrHighwayLongRevCoinsClass2[];
+extern SpawnRow g_dkJungleShortRevCoinsClass2[];
+extern SpawnRow g_dkJungleLongRevCoinsClass2[];
+extern SpawnRow g_kpCastleShortRevCoinsClass2[];
+extern SpawnRow g_kpCastleLongRevCoinsClass2[];
+extern SpawnRow g_rbRoadShortRevCoinsClass2[];
+extern SpawnRow g_rbRoadLongRevCoinsClass2[];
+extern SpawnRow g_wcDcityShortRevCoinsClass2[];
+extern SpawnRow g_wcDcityLongRevCoinsClass2[];
+extern SpawnRow g_pcLandShortRevCoinsClass2[];
+extern SpawnRow g_pcLandLongRevCoinsClass2[];
+extern SpawnRow g_yiLandShortRevCoinsClass2[];
+extern SpawnRow g_yiLandLongRevCoinsClass2[];
+extern SpawnRow g_dnStadiumShortRevCoinsClass2[];
+extern SpawnRow g_dnStadiumLongRevCoinsClass2[];
 extern float g_mrHighwayFinishLine[];
 extern float g_mrHighwayRevFinishLine[];
 extern Vec g_mrHighwayStartPos[];
@@ -461,7 +461,7 @@ CharacterData g_characterDataTable[15] = {
     { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
     { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 }
 };
-ItemBoxSpawnEntry g_mrHighwayShortItemBoxes[20] = {
+SpawnRow g_mrHighwayShortItemBoxes[20] = {
     { -52.8986f, 0.0f, -114.6492f, 1 },
     { -25.58319f, 0.0f, -114.0193f, 1 },
     { -0.526509f, 0.0f, -114.2725f, 1 },
@@ -483,7 +483,7 @@ ItemBoxSpawnEntry g_mrHighwayShortItemBoxes[20] = {
     { 1657.901f, 0.0f, 79.91244f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_mrHighwayLongItemBoxes[20] = {
+SpawnRow g_mrHighwayLongItemBoxes[20] = {
     { -52.8986f, 0.0f, -114.6492f, 1 },
     { -25.58319f, 0.0f, -114.0193f, 1 },
     { -0.526509f, 0.0f, -114.2725f, 1 },
@@ -505,7 +505,7 @@ ItemBoxSpawnEntry g_mrHighwayLongItemBoxes[20] = {
     { 1605.852f, 0.0f, -446.185f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dkJungleShortItemBoxes[20] = {
+SpawnRow g_dkJungleShortItemBoxes[20] = {
     { -86.14835f, 0.0f, -1310.474f, 1 },
     { -54.67465f, 0.0f, -1309.844f, 1 },
     { -20.2619f, 0.0f, -1310.097f, 1 },
@@ -527,7 +527,7 @@ ItemBoxSpawnEntry g_dkJungleShortItemBoxes[20] = {
     { 765.7872f, 0.0f, 793.2784f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dkJungleLongItemBoxes[16] = {
+SpawnRow g_dkJungleLongItemBoxes[16] = {
     { -1605.618f, 0.0f, -1253.853f, 1 },
     { -1582.971f, 0.0f, -1279.858f, 1 },
     { -1560.627f, 0.0f, -1311.124f, 1 },
@@ -545,7 +545,7 @@ ItemBoxSpawnEntry g_dkJungleLongItemBoxes[16] = {
     { -435.3376f, 0.0f, -358.8423f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_kpCastleShortItemBoxes[23] = {
+SpawnRow g_kpCastleShortItemBoxes[23] = {
     { -1197.941f, 0.0f, -433.7128f, 1 },
     { -1160.287f, 0.0f, -435.1073f, 1 },
     { -1121.238f, 0.0f, -433.7128f, 1 },
@@ -570,7 +570,7 @@ ItemBoxSpawnEntry g_kpCastleShortItemBoxes[23] = {
     { 657.7532f, 0.0f, -358.2309f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_kpCastleLongItemBoxes[24] = {
+SpawnRow g_kpCastleLongItemBoxes[24] = {
     { 2434.549f, 0.0f, 1420.595f, 1 },
     { 2458.731f, 0.0f, 1343.756f, 1 },
     { 2430.826f, 0.0f, 1719.317f, 1 },
@@ -596,7 +596,7 @@ ItemBoxSpawnEntry g_kpCastleLongItemBoxes[24] = {
     { 2451.028f, 0.0f, -2427.442f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_rbRoadShortItemBoxes[50] = {
+SpawnRow g_rbRoadShortItemBoxes[50] = {
     { 3881.94f, 0.0f, -535.4254f, 1 },
     { 3939.386f, 0.0f, -533.2637f, 1 },
     { 4004.455f, 0.0f, -536.3156f, 1 },
@@ -648,7 +648,7 @@ ItemBoxSpawnEntry g_rbRoadShortItemBoxes[50] = {
     { -3754.688f, 0.0f, 4401.783f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_rbRoadLongItemBoxes[50] = {
+SpawnRow g_rbRoadLongItemBoxes[50] = {
     { 5063.242f, 0.0f, -2405.822f, 1 },
     { 4894.982f, 0.0f, -2340.226f, 1 },
     { 4946.633f, 0.0f, -2338.243f, 1 },
@@ -700,7 +700,7 @@ ItemBoxSpawnEntry g_rbRoadLongItemBoxes[50] = {
     { 4973.904f, 0.0f, -2405.289f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_wcDcityShortItemBoxes[16] = {
+SpawnRow g_wcDcityShortItemBoxes[16] = {
     { -63.7765f, 0.0f, -2912.817f, 1 },
     { -26.12251f, 0.0f, -2914.211f, 1 },
     { 12.92642f, 0.0f, -2912.817f, 1 },
@@ -718,7 +718,7 @@ ItemBoxSpawnEntry g_wcDcityShortItemBoxes[16] = {
     { 1216.843f, 0.0f, -723.3733f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_wcDcityLongItemBoxes[23] = {
+SpawnRow g_wcDcityLongItemBoxes[23] = {
     { 1720.178f, 0.0f, -564.0788f, 1 },
     { 1772.604f, 0.0f, -532.8873f, 1 },
     { 1818.266f, 0.0f, -502.4792f, 1 },
@@ -743,7 +743,7 @@ ItemBoxSpawnEntry g_wcDcityLongItemBoxes[23] = {
     { 32.44947f, 0.0f, -2960.232f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_pcLandShortItemBoxes[24] = {
+SpawnRow g_pcLandShortItemBoxes[24] = {
     { -402.2565f, 0.0f, -3614.564f, 1 },
     { -948.6417f, 0.0f, -20.08275f, 1 },
     { -2704.336f, 0.0f, -933.5476f, 1 },
@@ -769,7 +769,7 @@ ItemBoxSpawnEntry g_pcLandShortItemBoxes[24] = {
     { -2285.556f, 0.0f, -6848.841f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_pcLandLongItemBoxes[29] = {
+SpawnRow g_pcLandLongItemBoxes[29] = {
     { -2781.051f, 0.0f, -2621.983f, 1 },
     { 9913.799f, 0.0f, -6907.391f, 1 },
     { 8050.728f, 0.0f, -1089.328f, 1 },
@@ -800,7 +800,7 @@ ItemBoxSpawnEntry g_pcLandLongItemBoxes[29] = {
     { 9955.941f, 0.0f, -6907.391f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_yiLandShortItemBoxes[51] = {
+SpawnRow g_yiLandShortItemBoxes[51] = {
     { -3689.787f, 0.0f, -15250.68f, 1 },
     { -3796.467f, 0.0f, -15271.87f, 1 },
     { -761.1266f, 0.0f, -5926.516f, 1 },
@@ -853,7 +853,7 @@ ItemBoxSpawnEntry g_yiLandShortItemBoxes[51] = {
     { -2795.223f, 0.0f, -11867.68f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_yiLandLongItemBoxes[54] = {
+SpawnRow g_yiLandLongItemBoxes[54] = {
     { 222.3083f, 0.0f, -9327.227f, 1 },
     { -76.54691f, 0.0f, -5985.833f, 1 },
     { -171.4389f, 0.0f, -6038.507f, 1 },
@@ -909,7 +909,7 @@ ItemBoxSpawnEntry g_yiLandLongItemBoxes[54] = {
     { -2891.864f, 0.0f, -9006.142f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dnStadiumShortItemBoxes[31] = {
+SpawnRow g_dnStadiumShortItemBoxes[31] = {
     { 517.1791f, 0.0f, -6309.389f, 1 },
     { 544.3808f, 0.0f, -6310.094f, 1 },
     { 575.1007f, 0.0f, -6310.022f, 1 },
@@ -942,7 +942,7 @@ ItemBoxSpawnEntry g_dnStadiumShortItemBoxes[31] = {
     { 1864.654f, 0.0f, -764.5389f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dnStadiumLongItemBoxes[31] = {
+SpawnRow g_dnStadiumLongItemBoxes[31] = {
     { 517.1791f, 0.0f, -6309.389f, 1 },
     { 544.3808f, 0.0f, -6310.094f, 1 },
     { 575.1007f, 0.0f, -6310.022f, 1 },
@@ -975,7 +975,7 @@ ItemBoxSpawnEntry g_dnStadiumLongItemBoxes[31] = {
     { 3051.166f, 0.0f, -603.1381f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_mrHighwayShortRevItemBoxes[20] = {
+SpawnRow g_mrHighwayShortRevItemBoxes[20] = {
     { -64.54198f, 0.0f, 1585.307f, 1 },
     { -37.22655f, 0.0f, 1585.937f, 1 },
     { -12.16991f, 0.0f, 1585.684f, 1 },
@@ -997,7 +997,7 @@ ItemBoxSpawnEntry g_mrHighwayShortRevItemBoxes[20] = {
     { 1680.99f, 0.0f, -1439.778f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_mrHighwayLongRevItemBoxes[29] = {
+SpawnRow g_mrHighwayLongRevItemBoxes[29] = {
     { -64.54198f, 0.0f, 1585.307f, 1 },
     { -37.22655f, 0.0f, 1585.937f, 1 },
     { -12.16991f, 0.0f, 1585.684f, 1 },
@@ -1028,7 +1028,7 @@ ItemBoxSpawnEntry g_mrHighwayLongRevItemBoxes[29] = {
     { -58.59867f, 0.0f, -3162.485f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dkJungleShortRevItemBoxes[20] = {
+SpawnRow g_dkJungleShortRevItemBoxes[20] = {
     { -86.14835f, 0.0f, -1310.474f, 1 },
     { -54.67465f, 0.0f, -1309.844f, 1 },
     { -20.2619f, 0.0f, -1310.097f, 1 },
@@ -1050,7 +1050,7 @@ ItemBoxSpawnEntry g_dkJungleShortRevItemBoxes[20] = {
     { 765.7872f, 0.0f, 793.2784f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dkJungleLongRevItemBoxes[27] = {
+SpawnRow g_dkJungleLongRevItemBoxes[27] = {
     { -78.06636f, 0.0f, 1184.412f, 1 },
     { -39.09991f, 0.0f, 1184.398f, 1 },
     { -1.48847f, 0.0f, 1183.317f, 1 },
@@ -1079,7 +1079,7 @@ ItemBoxSpawnEntry g_dkJungleLongRevItemBoxes[27] = {
     { -3552.316f, 0.0f, -2627.13f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_kpCastleShortRevItemBoxes[22] = {
+SpawnRow g_kpCastleShortRevItemBoxes[22] = {
     { 171.0617f, 0.0f, 2018.465f, 1 },
     { 171.5156f, 0.0f, 2174.038f, 1 },
     { 171.3288f, 0.0f, 2070.465f, 1 },
@@ -1103,7 +1103,7 @@ ItemBoxSpawnEntry g_kpCastleShortRevItemBoxes[22] = {
     { 1224.525f, 0.0f, -1618.028f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_kpCastleLongRevItemBoxes[22] = {
+SpawnRow g_kpCastleLongRevItemBoxes[22] = {
     { -1075.438f, 0.0f, 1878.114f, 1 },
     { -1144.81f, 0.0f, 2031.359f, 1 },
     { -1124.049f, 0.0f, 1899.855f, 1 },
@@ -1127,7 +1127,7 @@ ItemBoxSpawnEntry g_kpCastleLongRevItemBoxes[22] = {
     { 909.3392f, 0.0f, -3075.667f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_rbRoadShortRevItemBoxes[52] = {
+SpawnRow g_rbRoadShortRevItemBoxes[52] = {
     { -4750.344f, 0.0f, -533.6391f, 1 },
     { -4750.327f, 0.0f, -490.2535f, 1 },
     { -4747.013f, 0.0f, -439.4047f, 1 },
@@ -1181,7 +1181,7 @@ ItemBoxSpawnEntry g_rbRoadShortRevItemBoxes[52] = {
     { 5094.527f, 0.0f, 1810.665f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_rbRoadLongRevItemBoxes[50] = {
+SpawnRow g_rbRoadLongRevItemBoxes[50] = {
     { 4888.806f, 0.0f, 1851.261f, 1 },
     { 4940.736f, 0.0f, 1850.436f, 1 },
     { 4995.251f, 0.0f, 1852.419f, 1 },
@@ -1233,7 +1233,7 @@ ItemBoxSpawnEntry g_rbRoadLongRevItemBoxes[50] = {
     { -4869.758f, 0.0f, 1624.853f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_wcDcityShortRevItemBoxes[16] = {
+SpawnRow g_wcDcityShortRevItemBoxes[16] = {
     { 248.4622f, 0.0f, -3458.811f, 1 },
     { 266.8169f, 0.0f, -3496.873f, 1 },
     { 287.5316f, 0.0f, -3535.04f, 1 },
@@ -1251,7 +1251,7 @@ ItemBoxSpawnEntry g_wcDcityShortRevItemBoxes[16] = {
     { -210.7415f, 0.0f, 1252.328f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_wcDcityLongRevItemBoxes[24] = {
+SpawnRow g_wcDcityLongRevItemBoxes[24] = {
     { 248.4622f, 0.0f, -3458.811f, 1 },
     { 266.8169f, 0.0f, -3496.873f, 1 },
     { 287.5316f, 0.0f, -3535.04f, 1 },
@@ -1277,7 +1277,7 @@ ItemBoxSpawnEntry g_wcDcityLongRevItemBoxes[24] = {
     { -210.7415f, 0.0f, 1252.328f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_pcLandShortRevItemBoxes[24] = {
+SpawnRow g_pcLandShortRevItemBoxes[24] = {
     { -402.2565f, 0.0f, -3614.564f, 1 },
     { -948.6417f, 0.0f, -20.08275f, 1 },
     { -2704.336f, 0.0f, -933.5476f, 1 },
@@ -1303,7 +1303,7 @@ ItemBoxSpawnEntry g_pcLandShortRevItemBoxes[24] = {
     { -2285.556f, 0.0f, -6848.841f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_pcLandLongRevItemBoxes[29] = {
+SpawnRow g_pcLandLongRevItemBoxes[29] = {
     { -2781.051f, 0.0f, -2621.983f, 1 },
     { 9913.799f, 0.0f, -6907.391f, 1 },
     { 8050.728f, 0.0f, -1089.328f, 1 },
@@ -1334,7 +1334,7 @@ ItemBoxSpawnEntry g_pcLandLongRevItemBoxes[29] = {
     { 9955.941f, 0.0f, -6907.391f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_yiLandShortRevItemBoxes[51] = {
+SpawnRow g_yiLandShortRevItemBoxes[51] = {
     { -3689.787f, 0.0f, -15250.68f, 1 },
     { -3796.467f, 0.0f, -15271.87f, 1 },
     { -761.1266f, 0.0f, -5926.516f, 1 },
@@ -1387,7 +1387,7 @@ ItemBoxSpawnEntry g_yiLandShortRevItemBoxes[51] = {
     { -2795.223f, 0.0f, -11867.68f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_yiLandLongRevItemBoxes[54] = {
+SpawnRow g_yiLandLongRevItemBoxes[54] = {
     { 222.3083f, 0.0f, -9327.227f, 1 },
     { -76.54691f, 0.0f, -5985.833f, 1 },
     { -171.4389f, 0.0f, -6038.507f, 1 },
@@ -1443,7 +1443,7 @@ ItemBoxSpawnEntry g_yiLandLongRevItemBoxes[54] = {
     { -2891.864f, 0.0f, -9006.142f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dnStadiumShortRevItemBoxes[31] = {
+SpawnRow g_dnStadiumShortRevItemBoxes[31] = {
     { 517.1791f, 0.0f, -6309.389f, 1 },
     { 544.3808f, 0.0f, -6310.094f, 1 },
     { 575.1007f, 0.0f, -6310.022f, 1 },
@@ -1476,7 +1476,7 @@ ItemBoxSpawnEntry g_dnStadiumShortRevItemBoxes[31] = {
     { 1864.654f, 0.0f, -764.5389f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-ItemBoxSpawnEntry g_dnStadiumLongRevItemBoxes[31] = {
+SpawnRow g_dnStadiumLongRevItemBoxes[31] = {
     { 517.1791f, 0.0f, -6309.389f, 1 },
     { 544.3808f, 0.0f, -6310.094f, 1 },
     { 575.1007f, 0.0f, -6310.022f, 1 },
@@ -1509,7 +1509,7 @@ ItemBoxSpawnEntry g_dnStadiumLongRevItemBoxes[31] = {
     { 3051.166f, 0.0f, -603.1381f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayShortCoins[26] = {
+SpawnRow g_mrHighwayShortCoins[26] = {
     { 522.1963f, 0.0f, -2120.407f, 1 },
     { 462.7057f, 0.0f, -2093.516f, 1 },
     { 415.767f, 0.0f, -2069.61f, 1 },
@@ -1537,7 +1537,7 @@ CoinSpawn g_mrHighwayShortCoins[26] = {
     { 1582.126f, 0.0f, -1063.663f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayLongCoins[26] = {
+SpawnRow g_mrHighwayLongCoins[26] = {
     { 1235.602f, 0.0f, -52.04303f, 1 },
     { 1209.693f, 0.0f, 8.371677f, 1 },
     { 1186.795f, 0.0f, 71.49148f, 1 },
@@ -1565,7 +1565,7 @@ CoinSpawn g_mrHighwayLongCoins[26] = {
     { 2657.887f, 0.0f, -1875.35f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleShortCoins[26] = {
+SpawnRow g_dkJungleShortCoins[26] = {
     { 827.8377f, 0.0f, 52.56108f, 1 },
     { 184.0693f, 0.0f, 1685.152f, 1 },
     { 423.0266f, 0.0f, 1752.358f, 1 },
@@ -1593,7 +1593,7 @@ CoinSpawn g_dkJungleShortCoins[26] = {
     { 894.5462f, 0.0f, -241.5563f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleLongCoins[26] = {
+SpawnRow g_dkJungleLongCoins[26] = {
     { -2145.232f, 0.0f, -982.1869f, 1 },
     { 704.9206f, 0.0f, 481.2777f, 1 },
     { 652.8345f, 0.0f, 449.996f, 1 },
@@ -1621,7 +1621,7 @@ CoinSpawn g_dkJungleLongCoins[26] = {
     { -2309.112f, 0.0f, -2138.67f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleShortCoins[26] = {
+SpawnRow g_kpCastleShortCoins[26] = {
     { 1014.821f, 0.0f, 2133.283f, 1 },
     { 1007.141f, 0.0f, 2067.106f, 1 },
     { 1049.065f, 0.0f, 431.3789f, 1 },
@@ -1649,7 +1649,7 @@ CoinSpawn g_kpCastleShortCoins[26] = {
     { 1649.25f, 0.0f, -615.4512f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleLongCoins[26] = {
+SpawnRow g_kpCastleLongCoins[26] = {
     { 2681.821f, 0.0f, 2650.283f, 1 },
     { 2703.141f, 0.0f, 2466.106f, 1 },
     { 2662.065f, 0.0f, -1456.621f, 1 },
@@ -1677,7 +1677,7 @@ CoinSpawn g_kpCastleLongCoins[26] = {
     { 2613.25f, 0.0f, -3113.451f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadShortCoins[26] = {
+SpawnRow g_rbRoadShortCoins[26] = {
     { -3913.578f, 0.0f, 2652.972f, 1 },
     { -3921.009f, 0.0f, 2562.389f, 1 },
     { -6062.471f, 0.0f, -1330.389f, 1 },
@@ -1705,7 +1705,7 @@ CoinSpawn g_rbRoadShortCoins[26] = {
     { -3221.727f, 0.0f, -1418.927f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadLongCoins[26] = {
+SpawnRow g_rbRoadLongCoins[26] = {
     { -5892.978f, 0.0f, -14.43723f, 1 },
     { -3166.208f, 0.0f, 533.1524f, 1 },
     { -5575.049f, 0.0f, 1108.19f, 1 },
@@ -1733,7 +1733,7 @@ CoinSpawn g_rbRoadLongCoins[26] = {
     { -5335.881f, 0.0f, 2282.992f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityShortCoins[26] = {
+SpawnRow g_wcDcityShortCoins[26] = {
     { -165.1694f, 0.0f, -4801.01f, 1 },
     { -108.0797f, 0.0f, -4717.769f, 1 },
     { -82.81734f, 0.0f, -4634.383f, 1 },
@@ -1761,7 +1761,7 @@ CoinSpawn g_wcDcityShortCoins[26] = {
     { 1446.348f, 0.0f, -1262.882f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityLongCoins[26] = {
+SpawnRow g_wcDcityLongCoins[26] = {
     { -165.1694f, 0.0f, -4801.01f, 1 },
     { -108.0797f, 0.0f, -4717.769f, 1 },
     { -82.81734f, 0.0f, -4634.383f, 1 },
@@ -1789,7 +1789,7 @@ CoinSpawn g_wcDcityLongCoins[26] = {
     { 2835.269f, 0.0f, -2414.87f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandShortCoins[26] = {
+SpawnRow g_pcLandShortCoins[26] = {
     { -915.6126f, 0.0f, -4991.996f, 1 },
     { -2072.74f, 0.0f, 47.66587f, 1 },
     { -4196.914f, 0.0f, -664.3542f, 1 },
@@ -1817,7 +1817,7 @@ CoinSpawn g_pcLandShortCoins[26] = {
     { -363.1958f, 0.0f, -4675.803f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandLongCoins[26] = {
+SpawnRow g_pcLandLongCoins[26] = {
     { -4205.195f, 0.0f, -667.2379f, 1 },
     { -3828.426f, 0.0f, -5159.82f, 1 },
     { 9367.597f, 0.0f, -6268.801f, 1 },
@@ -1845,7 +1845,7 @@ CoinSpawn g_pcLandLongCoins[26] = {
     { 7761.841f, 0.0f, -3729.819f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandShortCoins[26] = {
+SpawnRow g_yiLandShortCoins[26] = {
     { -3656.109f, 0.0f, -12783.82f, 1 },
     { -1788.054f, 0.0f, -10260.63f, 1 },
     { -2164.248f, 0.0f, -10929.03f, 1 },
@@ -1873,7 +1873,7 @@ CoinSpawn g_yiLandShortCoins[26] = {
     { -3627.256f, 0.0f, -12747.97f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandLongCoins[26] = {
+SpawnRow g_yiLandLongCoins[26] = {
     { -3904.702f, 0.0f, -14421.76f, 1 },
     { -3829.558f, 0.0f, -14484.68f, 1 },
     { 165.8611f, 0.0f, -9947.515f, 1 },
@@ -1901,7 +1901,7 @@ CoinSpawn g_yiLandLongCoins[26] = {
     { -6108.548f, 0.0f, -12862.4f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumShortCoins[26] = {
+SpawnRow g_dnStadiumShortCoins[26] = {
     { 4591.351f, 0.0f, -6498.29f, 1 },
     { 4612.848f, 0.0f, -6561.385f, 1 },
     { 4587.872f, 0.0f, -6558.348f, 1 },
@@ -1929,7 +1929,7 @@ CoinSpawn g_dnStadiumShortCoins[26] = {
     { 1017.008f, 0.0f, -7487.525f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumLongCoins[26] = {
+SpawnRow g_dnStadiumLongCoins[26] = {
     { 763.559f, 0.0f, -7175.568f, 1 },
     { 738.7977f, 0.0f, -7118.629f, 1 },
     { 788.7982f, 0.0f, -7229.741f, 1 },
@@ -1957,7 +1957,7 @@ CoinSpawn g_dnStadiumLongCoins[26] = {
     { 4571.285f, 0.0f, -1909.377f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayShortRevCoins[26] = {
+SpawnRow g_mrHighwayShortRevCoins[26] = {
     { 522.1963f, 0.0f, -2120.407f, 1 },
     { 462.7057f, 0.0f, -2093.516f, 1 },
     { 415.767f, 0.0f, -2069.61f, 1 },
@@ -1985,7 +1985,7 @@ CoinSpawn g_mrHighwayShortRevCoins[26] = {
     { 1582.126f, 0.0f, -1063.663f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayLongRevCoins[26] = {
+SpawnRow g_mrHighwayLongRevCoins[26] = {
     { 1235.602f, 0.0f, -52.04303f, 1 },
     { 1209.693f, 0.0f, 8.371677f, 1 },
     { 1186.795f, 0.0f, 71.49148f, 1 },
@@ -2013,7 +2013,7 @@ CoinSpawn g_mrHighwayLongRevCoins[26] = {
     { 2657.887f, 0.0f, -1875.35f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleShortRevCoins[26] = {
+SpawnRow g_dkJungleShortRevCoins[26] = {
     { 827.8377f, 0.0f, 52.56108f, 1 },
     { 184.0693f, 0.0f, 1685.152f, 1 },
     { 423.0266f, 0.0f, 1752.358f, 1 },
@@ -2041,7 +2041,7 @@ CoinSpawn g_dkJungleShortRevCoins[26] = {
     { 894.5462f, 0.0f, -241.5563f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleLongRevCoins[26] = {
+SpawnRow g_dkJungleLongRevCoins[26] = {
     { -2145.232f, 0.0f, -982.1869f, 1 },
     { 704.9206f, 0.0f, 481.2777f, 1 },
     { 652.8345f, 0.0f, 449.996f, 1 },
@@ -2069,7 +2069,7 @@ CoinSpawn g_dkJungleLongRevCoins[26] = {
     { -2309.112f, 0.0f, -2138.67f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleShortRevCoins[26] = {
+SpawnRow g_kpCastleShortRevCoins[26] = {
     { 1014.821f, 0.0f, 2133.283f, 1 },
     { 1007.141f, 0.0f, 2067.106f, 1 },
     { 1049.065f, 0.0f, 431.3789f, 1 },
@@ -2097,7 +2097,7 @@ CoinSpawn g_kpCastleShortRevCoins[26] = {
     { 1649.25f, 0.0f, -615.4512f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleLongRevCoins[26] = {
+SpawnRow g_kpCastleLongRevCoins[26] = {
     { 2681.821f, 0.0f, 2650.283f, 1 },
     { 2703.141f, 0.0f, 2466.106f, 1 },
     { 2662.065f, 0.0f, -1456.621f, 1 },
@@ -2125,7 +2125,7 @@ CoinSpawn g_kpCastleLongRevCoins[26] = {
     { 2613.25f, 0.0f, -3113.451f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadShortRevCoins[26] = {
+SpawnRow g_rbRoadShortRevCoins[26] = {
     { -3913.578f, 0.0f, 2652.972f, 1 },
     { -3921.009f, 0.0f, 2562.389f, 1 },
     { -6062.471f, 0.0f, -1330.389f, 1 },
@@ -2153,7 +2153,7 @@ CoinSpawn g_rbRoadShortRevCoins[26] = {
     { -3221.727f, 0.0f, -1418.927f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadLongRevCoins[26] = {
+SpawnRow g_rbRoadLongRevCoins[26] = {
     { -5892.978f, 0.0f, -14.43723f, 1 },
     { -3166.208f, 0.0f, 533.1524f, 1 },
     { -5575.049f, 0.0f, 1108.19f, 1 },
@@ -2181,7 +2181,7 @@ CoinSpawn g_rbRoadLongRevCoins[26] = {
     { -5335.881f, 0.0f, 2282.992f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityShortRevCoins[26] = {
+SpawnRow g_wcDcityShortRevCoins[26] = {
     { -165.1694f, 0.0f, -4801.01f, 1 },
     { -108.0797f, 0.0f, -4717.769f, 1 },
     { -82.81734f, 0.0f, -4634.383f, 1 },
@@ -2209,7 +2209,7 @@ CoinSpawn g_wcDcityShortRevCoins[26] = {
     { 1446.348f, 0.0f, -1262.882f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityLongRevCoins[26] = {
+SpawnRow g_wcDcityLongRevCoins[26] = {
     { -165.1694f, 0.0f, -4801.01f, 1 },
     { -108.0797f, 0.0f, -4717.769f, 1 },
     { -82.81734f, 0.0f, -4634.383f, 1 },
@@ -2237,7 +2237,7 @@ CoinSpawn g_wcDcityLongRevCoins[26] = {
     { 2835.269f, 0.0f, -2414.87f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandShortRevCoins[26] = {
+SpawnRow g_pcLandShortRevCoins[26] = {
     { -915.6126f, 0.0f, -4991.996f, 1 },
     { -2072.74f, 0.0f, 47.66587f, 1 },
     { -4196.914f, 0.0f, -664.3542f, 1 },
@@ -2265,7 +2265,7 @@ CoinSpawn g_pcLandShortRevCoins[26] = {
     { -363.1958f, 0.0f, -4675.803f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandLongRevCoins[26] = {
+SpawnRow g_pcLandLongRevCoins[26] = {
     { -4205.195f, 0.0f, -667.2379f, 1 },
     { -3828.426f, 0.0f, -5159.82f, 1 },
     { 9367.597f, 0.0f, -6268.801f, 1 },
@@ -2293,7 +2293,7 @@ CoinSpawn g_pcLandLongRevCoins[26] = {
     { 7761.841f, 0.0f, -3729.819f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandShortRevCoins[26] = {
+SpawnRow g_yiLandShortRevCoins[26] = {
     { -3656.109f, 0.0f, -12783.82f, 1 },
     { -1788.054f, 0.0f, -10260.63f, 1 },
     { -2164.248f, 0.0f, -10929.03f, 1 },
@@ -2321,7 +2321,7 @@ CoinSpawn g_yiLandShortRevCoins[26] = {
     { -3627.256f, 0.0f, -12747.97f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandLongRevCoins[26] = {
+SpawnRow g_yiLandLongRevCoins[26] = {
     { -3904.702f, 0.0f, -14421.76f, 1 },
     { -3829.558f, 0.0f, -14484.68f, 1 },
     { 165.8611f, 0.0f, -9947.515f, 1 },
@@ -2349,7 +2349,7 @@ CoinSpawn g_yiLandLongRevCoins[26] = {
     { -6108.548f, 0.0f, -12862.4f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumShortRevCoins[26] = {
+SpawnRow g_dnStadiumShortRevCoins[26] = {
     { 4591.351f, 0.0f, -6498.29f, 1 },
     { 4612.848f, 0.0f, -6561.385f, 1 },
     { 4587.872f, 0.0f, -6558.348f, 1 },
@@ -2377,7 +2377,7 @@ CoinSpawn g_dnStadiumShortRevCoins[26] = {
     { 1017.008f, 0.0f, -7487.525f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumLongRevCoins[26] = {
+SpawnRow g_dnStadiumLongRevCoins[26] = {
     { 763.559f, 0.0f, -7175.568f, 1 },
     { 738.7977f, 0.0f, -7118.629f, 1 },
     { 788.7982f, 0.0f, -7229.741f, 1 },
@@ -2405,7 +2405,7 @@ CoinSpawn g_dnStadiumLongRevCoins[26] = {
     { 4571.285f, 0.0f, -1909.377f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayShortCoinsClass2[11] = {
+SpawnRow g_mrHighwayShortCoinsClass2[11] = {
     { 415.767f, 0.0f, -2069.61f, 1 },
     { 365.6551f, 0.0f, -2029.172f, 1 },
     { 315.972f, 0.0f, -1993.668f, 1 },
@@ -2418,7 +2418,7 @@ CoinSpawn g_mrHighwayShortCoinsClass2[11] = {
     { 238.3789f, 0.0f, -1911.808f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayLongCoinsClass2[11] = {
+SpawnRow g_mrHighwayLongCoinsClass2[11] = {
     { 1235.602f, 0.0f, -52.04303f, 1 },
     { 1209.693f, 0.0f, 8.371677f, 1 },
     { 1186.795f, 0.0f, 71.49148f, 1 },
@@ -2431,7 +2431,7 @@ CoinSpawn g_mrHighwayLongCoinsClass2[11] = {
     { 2179.718f, 0.0f, -4008.787f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleShortCoinsClass2[11] = {
+SpawnRow g_dkJungleShortCoinsClass2[11] = {
     { 827.8377f, 0.0f, 52.56108f, 1 },
     { 829.8544f, 0.0f, -34.19059f, 1 },
     { 73.41225f, 0.0f, -1510.865f, 1 },
@@ -2444,7 +2444,7 @@ CoinSpawn g_dkJungleShortCoinsClass2[11] = {
     { 824.1321f, 0.0f, -158.0939f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleLongCoinsClass2[11] = {
+SpawnRow g_dkJungleLongCoinsClass2[11] = {
     { 652.8345f, 0.0f, 449.996f, 1 },
     { -4664.651f, 0.0f, -2345.689f, 1 },
     { -4657.136f, 0.0f, -2191.832f, 1 },
@@ -2457,7 +2457,7 @@ CoinSpawn g_dkJungleLongCoinsClass2[11] = {
     { 654.0446f, 0.0f, 393.0107f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleShortCoinsClass2[11] = {
+SpawnRow g_kpCastleShortCoinsClass2[11] = {
     { 1585.515f, 0.0f, -1420.947f, 1 },
     { 1095.073f, 0.0f, 2067.852f, 1 },
     { 1649.797f, 0.0f, -1363.157f, 1 },
@@ -2470,7 +2470,7 @@ CoinSpawn g_kpCastleShortCoinsClass2[11] = {
     { 1649.25f, 0.0f, -615.4512f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleLongCoinsClass2[11] = {
+SpawnRow g_kpCastleLongCoinsClass2[11] = {
     { 2662.065f, 0.0f, -1456.621f, 1 },
     { -296.083f, 0.0f, -2005.012f, 1 },
     { 2695.075f, 0.0f, -1085.005f, 1 },
@@ -2483,7 +2483,7 @@ CoinSpawn g_kpCastleLongCoinsClass2[11] = {
     { 2613.25f, 0.0f, -3113.451f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadShortCoinsClass2[11] = {
+SpawnRow g_rbRoadShortCoinsClass2[11] = {
     { -3913.578f, 0.0f, 2652.972f, 1 },
     { -3912.699f, 0.0f, 2565.713f, 1 },
     { -6043.968f, 0.0f, -1275.167f, 1 },
@@ -2496,7 +2496,7 @@ CoinSpawn g_rbRoadShortCoinsClass2[11] = {
     { -3906.603f, 0.0f, 1365.588f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadLongCoinsClass2[11] = {
+SpawnRow g_rbRoadLongCoinsClass2[11] = {
     { -5892.978f, 0.0f, -14.43723f, 1 },
     { -3166.208f, 0.0f, 533.1524f, 1 },
     { -5575.049f, 0.0f, 1108.19f, 1 },
@@ -2509,7 +2509,7 @@ CoinSpawn g_rbRoadLongCoinsClass2[11] = {
     { -5615.748f, 0.0f, 1174.319f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityShortCoinsClass2[11] = {
+SpawnRow g_wcDcityShortCoinsClass2[11] = {
     { -165.1694f, 0.0f, -4801.01f, 1 },
     { -108.0797f, 0.0f, -4717.769f, 1 },
     { -82.81734f, 0.0f, -4634.383f, 1 },
@@ -2522,7 +2522,7 @@ CoinSpawn g_wcDcityShortCoinsClass2[11] = {
     { 367.6346f, 0.0f, 1539.975f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityLongCoinsClass2[11] = {
+SpawnRow g_wcDcityLongCoinsClass2[11] = {
     { 745.1244f, 0.0f, -3275.308f, 1 },
     { 646.2285f, 0.0f, -3323.481f, 1 },
     { 845.9426f, 0.0f, -3230.785f, 1 },
@@ -2535,7 +2535,7 @@ CoinSpawn g_wcDcityLongCoinsClass2[11] = {
     { 2058.726f, 0.0f, -750.3146f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandShortCoinsClass2[11] = {
+SpawnRow g_pcLandShortCoinsClass2[11] = {
     { -915.6126f, 0.0f, -4991.996f, 1 },
     { -3219.353f, 0.0f, -6163.94f, 1 },
     { -746.7767f, 0.0f, -4884.013f, 1 },
@@ -2548,7 +2548,7 @@ CoinSpawn g_pcLandShortCoinsClass2[11] = {
     { -363.1958f, 0.0f, -4675.803f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandLongCoinsClass2[11] = {
+SpawnRow g_pcLandLongCoinsClass2[11] = {
     { -3828.426f, 0.0f, -5159.82f, 1 },
     { 9367.597f, 0.0f, -6268.801f, 1 },
     { 8685.529f, 0.0f, -1502.369f, 1 },
@@ -2561,7 +2561,7 @@ CoinSpawn g_pcLandLongCoinsClass2[11] = {
     { 9265.041f, 0.0f, -6237.138f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandShortCoinsClass2[11] = {
+SpawnRow g_yiLandShortCoinsClass2[11] = {
     { -3701.911f, 0.0f, -12897.41f, 1 },
     { -1266.522f, 0.0f, -7269.989f, 1 },
     { -1248.433f, 0.0f, -7168.922f, 1 },
@@ -2574,7 +2574,7 @@ CoinSpawn g_yiLandShortCoinsClass2[11] = {
     { -1559.41f, 0.0f, -19285.12f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandLongCoinsClass2[11] = {
+SpawnRow g_yiLandLongCoinsClass2[11] = {
     { 182.1953f, 0.0f, -9715.258f, 1 },
     { 181.3171f, 0.0f, -9834.02f, 1 },
     { 220.1678f, 0.0f, -9717.611f, 1 },
@@ -2587,7 +2587,7 @@ CoinSpawn g_yiLandLongCoinsClass2[11] = {
     { -5953.085f, 0.0f, -12940.02f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumShortCoinsClass2[11] = {
+SpawnRow g_dnStadiumShortCoinsClass2[11] = {
     { 4545.684f, 0.0f, -6662.427f, 1 },
     { 4536.095f, 0.0f, -6746.511f, 1 },
     { 748.1428f, 0.0f, -7173.535f, 1 },
@@ -2600,7 +2600,7 @@ CoinSpawn g_dnStadiumShortCoinsClass2[11] = {
     { 963.1362f, 0.0f, -7420.303f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumLongCoinsClass2[11] = {
+SpawnRow g_dnStadiumLongCoinsClass2[11] = {
     { 2793.353f, 0.0f, -4759.195f, 1 },
     { 2552.918f, 0.0f, -5603.512f, 1 },
     { 2829.835f, 0.0f, -4770.548f, 1 },
@@ -2613,7 +2613,7 @@ CoinSpawn g_dnStadiumLongCoinsClass2[11] = {
     { 4566.432f, 0.0f, -1783.66f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayShortRevCoinsClass2[11] = {
+SpawnRow g_mrHighwayShortRevCoinsClass2[11] = {
     { 415.767f, 0.0f, -2069.61f, 1 },
     { 365.6551f, 0.0f, -2029.172f, 1 },
     { 315.972f, 0.0f, -1993.668f, 1 },
@@ -2626,7 +2626,7 @@ CoinSpawn g_mrHighwayShortRevCoinsClass2[11] = {
     { 238.3789f, 0.0f, -1911.808f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_mrHighwayLongRevCoinsClass2[11] = {
+SpawnRow g_mrHighwayLongRevCoinsClass2[11] = {
     { 1235.602f, 0.0f, -52.04303f, 1 },
     { 1209.693f, 0.0f, 8.371677f, 1 },
     { 1186.795f, 0.0f, 71.49148f, 1 },
@@ -2639,7 +2639,7 @@ CoinSpawn g_mrHighwayLongRevCoinsClass2[11] = {
     { 2179.718f, 0.0f, -4008.787f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleShortRevCoinsClass2[11] = {
+SpawnRow g_dkJungleShortRevCoinsClass2[11] = {
     { 827.8377f, 0.0f, 52.56108f, 1 },
     { 829.8544f, 0.0f, -34.19059f, 1 },
     { 73.41225f, 0.0f, -1510.865f, 1 },
@@ -2652,7 +2652,7 @@ CoinSpawn g_dkJungleShortRevCoinsClass2[11] = {
     { 824.1321f, 0.0f, -158.0939f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dkJungleLongRevCoinsClass2[11] = {
+SpawnRow g_dkJungleLongRevCoinsClass2[11] = {
     { 652.8345f, 0.0f, 449.996f, 1 },
     { -4664.651f, 0.0f, -2345.689f, 1 },
     { -4657.136f, 0.0f, -2191.832f, 1 },
@@ -2665,7 +2665,7 @@ CoinSpawn g_dkJungleLongRevCoinsClass2[11] = {
     { 654.0446f, 0.0f, 393.0107f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleShortRevCoinsClass2[11] = {
+SpawnRow g_kpCastleShortRevCoinsClass2[11] = {
     { 1585.515f, 0.0f, -1420.947f, 1 },
     { 1095.073f, 0.0f, 2067.852f, 1 },
     { 1649.797f, 0.0f, -1363.157f, 1 },
@@ -2678,7 +2678,7 @@ CoinSpawn g_kpCastleShortRevCoinsClass2[11] = {
     { 1649.25f, 0.0f, -615.4512f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_kpCastleLongRevCoinsClass2[11] = {
+SpawnRow g_kpCastleLongRevCoinsClass2[11] = {
     { 2662.065f, 0.0f, -1456.621f, 1 },
     { -296.083f, 0.0f, -2005.012f, 1 },
     { 2695.075f, 0.0f, -1085.005f, 1 },
@@ -2691,7 +2691,7 @@ CoinSpawn g_kpCastleLongRevCoinsClass2[11] = {
     { 2613.25f, 0.0f, -3113.451f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadShortRevCoinsClass2[11] = {
+SpawnRow g_rbRoadShortRevCoinsClass2[11] = {
     { -3913.578f, 0.0f, 2652.972f, 1 },
     { -3912.699f, 0.0f, 2565.713f, 1 },
     { -6043.968f, 0.0f, -1275.167f, 1 },
@@ -2704,7 +2704,7 @@ CoinSpawn g_rbRoadShortRevCoinsClass2[11] = {
     { -3906.603f, 0.0f, 1365.588f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_rbRoadLongRevCoinsClass2[11] = {
+SpawnRow g_rbRoadLongRevCoinsClass2[11] = {
     { -5892.978f, 0.0f, -14.43723f, 1 },
     { -3166.208f, 0.0f, 533.1524f, 1 },
     { -5575.049f, 0.0f, 1108.19f, 1 },
@@ -2717,7 +2717,7 @@ CoinSpawn g_rbRoadLongRevCoinsClass2[11] = {
     { -5615.748f, 0.0f, 1174.319f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityShortRevCoinsClass2[11] = {
+SpawnRow g_wcDcityShortRevCoinsClass2[11] = {
     { -165.1694f, 0.0f, -4801.01f, 1 },
     { -108.0797f, 0.0f, -4717.769f, 1 },
     { -82.81734f, 0.0f, -4634.383f, 1 },
@@ -2730,7 +2730,7 @@ CoinSpawn g_wcDcityShortRevCoinsClass2[11] = {
     { 367.6346f, 0.0f, 1539.975f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_wcDcityLongRevCoinsClass2[11] = {
+SpawnRow g_wcDcityLongRevCoinsClass2[11] = {
     { 745.1244f, 0.0f, -3275.308f, 1 },
     { 646.2285f, 0.0f, -3323.481f, 1 },
     { 845.9426f, 0.0f, -3230.785f, 1 },
@@ -2743,7 +2743,7 @@ CoinSpawn g_wcDcityLongRevCoinsClass2[11] = {
     { 2058.726f, 0.0f, -750.3146f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandShortRevCoinsClass2[11] = {
+SpawnRow g_pcLandShortRevCoinsClass2[11] = {
     { -915.6126f, 0.0f, -4991.996f, 1 },
     { -3219.353f, 0.0f, -6163.94f, 1 },
     { -746.7767f, 0.0f, -4884.013f, 1 },
@@ -2756,7 +2756,7 @@ CoinSpawn g_pcLandShortRevCoinsClass2[11] = {
     { -363.1958f, 0.0f, -4675.803f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_pcLandLongRevCoinsClass2[11] = {
+SpawnRow g_pcLandLongRevCoinsClass2[11] = {
     { -3828.426f, 0.0f, -5159.82f, 1 },
     { 9367.597f, 0.0f, -6268.801f, 1 },
     { 8685.529f, 0.0f, -1502.369f, 1 },
@@ -2769,7 +2769,7 @@ CoinSpawn g_pcLandLongRevCoinsClass2[11] = {
     { 9265.041f, 0.0f, -6237.138f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandShortRevCoinsClass2[11] = {
+SpawnRow g_yiLandShortRevCoinsClass2[11] = {
     { -3701.911f, 0.0f, -12897.41f, 1 },
     { -1266.522f, 0.0f, -7269.989f, 1 },
     { -1248.433f, 0.0f, -7168.922f, 1 },
@@ -2782,7 +2782,7 @@ CoinSpawn g_yiLandShortRevCoinsClass2[11] = {
     { -1559.41f, 0.0f, -19285.12f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_yiLandLongRevCoinsClass2[11] = {
+SpawnRow g_yiLandLongRevCoinsClass2[11] = {
     { 182.1953f, 0.0f, -9715.258f, 1 },
     { 181.3171f, 0.0f, -9834.02f, 1 },
     { 220.1678f, 0.0f, -9717.611f, 1 },
@@ -2795,7 +2795,7 @@ CoinSpawn g_yiLandLongRevCoinsClass2[11] = {
     { -5953.085f, 0.0f, -12940.02f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumShortRevCoinsClass2[11] = {
+SpawnRow g_dnStadiumShortRevCoinsClass2[11] = {
     { 4545.684f, 0.0f, -6662.427f, 1 },
     { 4536.095f, 0.0f, -6746.511f, 1 },
     { 748.1428f, 0.0f, -7173.535f, 1 },
@@ -2808,7 +2808,7 @@ CoinSpawn g_dnStadiumShortRevCoinsClass2[11] = {
     { 963.1362f, 0.0f, -7420.303f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-CoinSpawn g_dnStadiumLongRevCoinsClass2[11] = {
+SpawnRow g_dnStadiumLongRevCoinsClass2[11] = {
     { 2793.353f, 0.0f, -4759.195f, 1 },
     { 2552.918f, 0.0f, -5603.512f, 1 },
     { 2829.835f, 0.0f, -4770.548f, 1 },
@@ -3148,7 +3148,7 @@ CourseObject g_dnStadiumChallengeObjects[9] = {
     { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
     { 0 },
 };
-CoinSpawn *g_courseCoinTables[8][2][2][2] = {
+SpawnRow *g_courseCoinTables[8][2][2][2] = {
     g_mrHighwayShortCoins, g_mrHighwayShortCoinsClass2, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoinsClass2,
     g_mrHighwayLongCoins, g_mrHighwayLongCoinsClass2, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoinsClass2,
     g_dkJungleShortCoins, g_dkJungleShortCoinsClass2, g_dkJungleShortRevCoins, g_dkJungleShortRevCoinsClass2,
@@ -6342,7 +6342,7 @@ void *GetCourseItemBoxes(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].itemBoxes[g_courseVariantIdx];
 }
 
-CoinSpawn *GetCoinSpawnTable(void)
+SpawnRow *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;
     int cc = g_ccClass == CCCLASS_150 ? 1 : 0;

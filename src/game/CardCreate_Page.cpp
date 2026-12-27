@@ -2188,7 +2188,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             img->Start();
         } else if (self->sub == 0) {
             if (CameraAvailable_Get() && img->active) {
-                void *handle;
+                char *handle;
                 char info[0x10];
                 if (NamCam_PollImage(&handle, 0) == 1) {
                     NamCam_LoadImage(handle, img->tex, info);
@@ -2197,7 +2197,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             }
         } else {
             if (CameraAvailable_Get() && img->active) {
-                void *handle;
+                char *handle;
                 NamCam_PollImage(&handle, 0);
             }
         }

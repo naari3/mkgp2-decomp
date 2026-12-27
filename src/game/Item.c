@@ -87,7 +87,7 @@ int g_itemHitKind62Count;
 int g_itemHitKind46Count;
 int g_itemHitTotal;
 
-int ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
+unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
     int i;
     int j;
 

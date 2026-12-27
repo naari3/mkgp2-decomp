@@ -24,7 +24,7 @@ struct clCameraChecker : clInterface {
             return CHECK_ERROR;
         }
         char imageInfo[0x10];
-        void *handle;
+        char *handle;
         if (NamCam_PollImage(&handle,0)==0) return CHECK_BUSY;
         self->timeout=300;
         void *buffer=AllocArray(0x4B000);

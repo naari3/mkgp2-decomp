@@ -42,7 +42,7 @@ extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 #include "game/CourseTables.h"
 /* KartPreview.h queues a clCSModel *; the browser passes void *, so it keeps
  * its own view of the PreviewModel list calls (below too). */
-void PreviewModel_Queue(void *,int);
+void PreviewModel_Queue(class clCSModel *m, int layer);
 void PreviewModel_RenderLayer(int layer);
 class clRankLog;
 #include "game/RankLog.h"
@@ -321,7 +321,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     this->driver->SetScale(0.018f,0.018f,0.018f);
     this->driver->SetAlpha(alpha);
     this->driver->Animate();
-    PreviewModel_Queue(this->driver,layer);
+    PreviewModel_Queue((clCSModel *)this->driver, layer);
     texture=GetLangText(0x44,-1);
     imageX=268.0f+x;
     Draw2D_TextF0Alpha(layer,imageX,tp.y,alpha,texture);

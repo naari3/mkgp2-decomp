@@ -36,11 +36,11 @@ int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
     return -1;
 }
 
-clItemboxCheck::clItemboxCheck(const ItemBoxSpawnEntry *spawn) {
+clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     Vec points[20];
     Vec delta;
     int j, n;
-    const ItemBoxSpawnEntry *cur;
+    const SpawnRow *cur;
     count = 0;
     pts = 0;
     if (!spawn) return;
@@ -93,6 +93,6 @@ extern "C" void clItemboxCheck_Destroy(void) {
 
 extern "C" void clItemboxCheck_Create(const void *table) {
     if (g_itemboxCheck == 0) {
-        g_itemboxCheck = new clItemboxCheck(static_cast<const ItemBoxSpawnEntry *>(table));
+        g_itemboxCheck = new clItemboxCheck(static_cast<const SpawnRow *>(table));
     }
 }

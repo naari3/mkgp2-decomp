@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 int ItemHitRegistry_AddEntry(struct ItemObject *item);
-unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *self, int id, int flag);
+unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *item, int unused, int *outTotal);
 
 #ifdef __cplusplus
 }

@@ -11,12 +11,7 @@
 extern "C" {
 #endif
 
-/* bool; the C units, which have no bool, pass the byte it is. */
-#ifdef __cplusplus
-typedef bool RaceVoiceBool;
-#else
-typedef unsigned char RaceVoiceBool;
-#endif
+#include "game/types/c_bool.h"
 
 struct KartDriver;
 struct CarObject;
@@ -36,7 +31,7 @@ int RaceVoice_RestartIntro(int unused);
 int VoiceStream_Play(int id);
 int VoiceStream_Poll(void);
 int PlaySoundDSP(int soundId);
-RaceVoiceBool RaceVoice_IsSilent(void);
+bool RaceVoice_IsSilent(void);
 void RaceVoice_LiveTestButton(void);
 int RaceVoice_PlaySyncRecvVoice(void);
 
@@ -44,7 +39,7 @@ int RaceVoice_PlaySyncRecvVoice(void);
 int RaceVoice_OnItemUse(int kart, int item);
 void RaceVoice_OnItemMove(void *pos);
 int RaceVoice_OnItemBlocked(struct KartDriver *kart, struct KartDriver *target);
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, RaceVoiceBool childHit);
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool childHit);
 int RaceVoice_OnItemDeflected(struct KartDriver *kart, struct KartDriver *target);
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
 

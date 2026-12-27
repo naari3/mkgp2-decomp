@@ -97,8 +97,8 @@ void ItemObjectManager_Init(void);
 void VfxSlotMgr_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 #include "sysdolphin/baselib/lobj.h"
-struct CoinSpawn;
-int CoinSystem_Init(struct CoinSpawn *table, int mode);
+struct SpawnRow;
+int CoinSystem_Init(struct SpawnRow *table, int mode);
 int GetKartStartSlot(int displayIdx);
 struct KartDriver;
 void *CourseData_GetDefaultPathKey_Safe(void);

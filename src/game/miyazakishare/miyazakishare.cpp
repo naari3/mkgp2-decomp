@@ -605,11 +605,7 @@ extern "C" HSD_MObj *DObjGetMObj(HSD_DObj *dobj) {
 extern "C" HSD_DObj *DObjGetNext(HSD_DObj *dobj) {
     return dobj ? dobj->next : 0;
 }
-typedef struct FlagObj {
-    void *parent;
-    unsigned int flags;
-} FlagObj;
-extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
+extern "C" void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 extern "C" {
@@ -1637,17 +1633,17 @@ extern "C" {
  * from MObj_SetRenderModeFlags down to AdjustColorMObj_SetupTev (0x8018201C). */
 /* Sets render-mode flags on a material, first clearing the diffuse (0x3)
  * or alpha (0x6000) mode group a new flag replaces. */
-extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags) {
-    if (obj == 0) {
+extern "C" void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags) {
+    if (mobj == 0) {
         return;
     }
     if (flags & 3) {
-        obj->flags &= ~3;
+        mobj->rendermode &= ~3;
     }
     if (flags & 0x6000) {
-        obj->flags &= ~0x6000;
+        mobj->rendermode &= ~0x6000;
     }
-    obj->flags |= flags;
+    mobj->rendermode |= flags;
 }
 
 extern "C" int MObjDefaultClass_Override(void) {

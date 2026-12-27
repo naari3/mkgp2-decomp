@@ -690,7 +690,7 @@ extern "C" {
  * (types/Mtx34Orthonormalize.h) that ShadowBillboard emits; this unit calls
  * both out of line with its own Vec3c and float * views. */
 extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
-extern void Mtx34_Orthonormalize(float *mtx);
+extern void Mtx34_Orthonormalize(float (*m)[4]);
 }
 
 void KartMovement::OrientFromCorners() {
@@ -721,7 +721,7 @@ void KartMovement::OrientFromCorners() {
     this->orientation.m[2][1] = axes[2].y;
     this->orientation.m[2][2] = axes[2].z;
     this->orientation.m[3][1] = h;
-    Mtx34_Orthonormalize(&this->orientation.m[0][0]);
+    Mtx34_Orthonormalize(this->orientation.m);
 }
 
 /* Ground query with the usual depth. An ordinary function that its callers
@@ -889,7 +889,7 @@ static inline double QuatZ(const MovementQuat *q) { return q->z; }
 static inline double QuatW(const MovementQuat *q) { return q->w; }
 
 static inline void QSet(MovementQuat *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
-extern "C" void Mtx34_Orthonormalize(float *);
+extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
 /* The rotation is written out here: as an inline function it is over the
  * default size limit (inline_max_size 512). `z = qz = ...` keeps the three
@@ -942,7 +942,7 @@ void KartMovement::ApplyYaw() {
         rotation.m[2][2] = 1.0f - 2.0f*(xx+yy);
         Multiply(&this->orientation, &rotation);
         for (int i = 12; i > 0; i--) {}
-        Mtx34_Orthonormalize(&this->orientation.m[0][0]);
+        Mtx34_Orthonormalize(this->orientation.m);
     }
     this->orientation.m[3][0] = this->posXYZ.x;
     this->orientation.m[3][1] = this->posXYZ.y;

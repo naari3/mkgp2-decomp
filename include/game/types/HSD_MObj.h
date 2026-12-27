@@ -5,7 +5,9 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct HSD_MObj HSD_MObj;
 struct HSD_MObj {
-    /* 0x000 */ unsigned char pad_000[0x10];
+    /* 0x000 */ void *class_info;
+    /* 0x004 */ unsigned int rendermode;
+    /* 0x008 */ unsigned char pad_008[8];
     /* 0x010 */ void *buf;
     /* 0x014 */ unsigned char pad_014[0xF];
     /* 0x023 */ unsigned char x23;

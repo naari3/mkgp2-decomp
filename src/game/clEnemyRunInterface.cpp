@@ -1081,7 +1081,7 @@ void clEnemyRunInterface::AlignToGround(struct Vec *position, struct PhysicsGrou
     orientation->m[2][0] = frame[6];
     orientation->m[2][1] = frame[7];
     orientation->m[2][2] = frame[8];
-    Mtx34_Orthonormalize(orientation);
+    Mtx34_Orthonormalize(orientation->m);
     if (wasAirborne) {
         if (airborneHeight <= groundHeight) {
             spinning = 0;

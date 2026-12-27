@@ -27,15 +27,10 @@ char *g_demoYICoinJointPrefix = "YI_challengete_coin";
 #include "game/types/str_fns.h"
 #include "game/CObjLineBuffer.h"
 #include "game/Cull_SphereInFrustum.h"
-/* Not from CoinSystem.h: this unit hands CoinSystem_Init its DemoCoinSet,
- * where the header says CoinSpawn *. */
 extern "C" {
-void CoinRows_DrawTimed(void);
-void CoinSystem_TimedUpdate(void);
-void CoinRows_CollectAll(void);
+#include "game/CoinSystem.h"
 #include "game/types/clCSPlayDemoDeleteView.h"
 #include "game/clGame.h"
-void CoinSystem_Init(DemoCoinSet *coins, int mode); /* see above */
 }
 
 clCGameDemoYI::clCGameDemoYI() {
@@ -66,18 +61,18 @@ clCGameDemoYI::clCGameDemoYI() {
         sprintf(name, "%s_%d_joint", g_demoYICoinJointPrefix, i);
         HSD_JObj *jobj = normal->ResolveJointByName(name);
         if (jobj) {
-            coins.entries[i].x = HSD_JObjGetTranslationX(jobj);
-            coins.entries[i].y = HSD_JObjGetTranslationY(jobj);
-            coins.entries[i].z = HSD_JObjGetTranslationZ(jobj);
+            coins[i].x = HSD_JObjGetTranslationX(jobj);
+            coins[i].y = HSD_JObjGetTranslationY(jobj);
+            coins[i].z = HSD_JObjGetTranslationZ(jobj);
         } else {
-            coins.entries[i].x = 0.0f;
-            coins.entries[i].y = 0.0f;
-            coins.entries[i].z = 0.0f;
+            coins[i].x = 0.0f;
+            coins[i].y = 0.0f;
+            coins[i].z = 0.0f;
         }
-        coins.entries[i].flags = 1;
+        coins[i].flags = 1;
     }
-    coins.mode = 2;
-    CoinSystem_Init(&coins, 1);
+    coins[50].flags = 2;
+    CoinSystem_Init(coins, 1);
     CoinRows_CollectAll();
 }
 

@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void *ItemRes_LookupByKey_Thunk(int key);
+char *ItemRes_LookupByKey_Thunk(int key);
 int ItemUnlock_Get(int, int);
 int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte);
 const char *Item_GetShortDescription(int, int);

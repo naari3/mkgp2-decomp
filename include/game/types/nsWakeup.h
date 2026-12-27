@@ -81,8 +81,8 @@ unsigned char Backup_HoursSinceSaveAtLeast(unsigned int threshold);
 void CardPrinterChecker_DrawStatusErrorLabel(int code);
 int NamCam_Init();
 int NamCam_End(void);
-int NamCam_PollImage(void **, int);
-int NamCam_LoadImage(void *, void *, void *);
+int NamCam_PollImage(char **outData, unsigned int *outSize);
+int NamCam_LoadImage(void *imageData, void *dst, void *info);
 int NamCam_PollEnd();
 #include "game/MemoryManager_Alloc.h"
 int OSDisableInterrupts();

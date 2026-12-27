@@ -2,6 +2,7 @@
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
+#include "game/ItemBoxSpawn.h"
 #include "game/os_time.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -594,8 +595,6 @@ extern "C" {
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
-/* ItemBoxSpawn.cpp's; ItemBoxSpawn.h takes an ItemBoxSpawnEntry * */
-unsigned char IsSpawnTableTerminator(const SpawnRow *);
 }
 static inline void DestroyNormals() {
     clNormal3D **cursor = g_nokonokoModels;

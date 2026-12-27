@@ -127,12 +127,7 @@ extern void PlayCamera_Tick(clPlayCamera *, void *, int);
 extern void PlayCamera_TriggerSpinFlash(clPlayCamera *);
 #include "game/Tachometer.h"
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
-#ifdef __MWERKS__
-extern void TornadoEffect_SetScale(TornadoEffect *fx, int mode, float x, float y, float z);
-#else /* the definition's order (TornadoEffect.c) */
-extern void TornadoEffect_SetScale(TornadoEffect *fx, float x, float y, float z, unsigned char now);
-#define TornadoEffect_SetScale(fx, mode, x, y, z) TornadoEffect_SetScale(fx, x, y, z, mode)
-#endif
+extern void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
 /* the runtime's __unexpected (no game header) and CollisionObject's
  * constructor and destructor by their link names */
 extern void __unexpected();

@@ -644,25 +644,24 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
  */
 /* TU-local observed ownership and coin-row layouts. */
 C_REGION_END
-#include "game/types/CoinSpawn.h"
+#include "game/ItemBoxSpawn.h"
 extern "C" {
 extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 struct clRankLog;
 extern int g_coinsCollectedBySlot[4];
 #include "game/SpriteGroupCreate.h"
-unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
 #include "game/RankLog.h"
 #include "game/Terrain.h"
 #include "game/singleton/RankLog.h"
 }
-static inline void CoinFill(CoinSpawn *table, int mode)
+static inline void CoinFill(SpawnRow *table, int mode)
 {
         int i;
         int k;
         int offset;
-        CoinSpawn *cursor;
+        SpawnRow *cursor;
         cursor = table;
         /* fakematch (regalloc): the rows are walked by a byte offset kept
          * beside the index and the spawn cursor.
@@ -693,7 +692,7 @@ static inline void CoinFill(CoinSpawn *table, int mode)
             }
         }
 }
-extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
+extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
 {
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
     if (mode == COIN_KIND_NONE) goto fail;
@@ -710,7 +709,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;
     {
-        CoinSpawn *cursor = table;
+        SpawnRow *cursor = table;
         g_coinRowCount = 0;
         while (!IsSpawnTableTerminator(cursor)) {
             ++g_coinRowCount;

@@ -14,7 +14,7 @@ typedef struct CourseDir {
     char *model[4];             /* 0x10 */
     char *modelTimer[4];        /* 0x20 */
     struct CourseObject *objectTable[4];        /* 0x30 */
-    struct ItemBoxSpawnEntry *itemBoxes[4];     /* 0x40: clItemBoxManager placement table */
+    struct SpawnRow *itemBoxes[4];     /* 0x40: clItemBoxManager placement table */
     void *coins[4];             /* 0x50: coin placement (GetCoinSpawnTable) */
     char *collision[4];         /* 0x60 */
 } CourseDir;

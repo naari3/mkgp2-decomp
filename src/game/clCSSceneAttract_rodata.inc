@@ -1,4 +1,4 @@
-#include "game/types/CoinSpawn.h"
+#include "game/types/SpawnRow.h"
 /* .rodata 0x80363D30..0x803678D8, owned by game/clCSSceneAttract.cpp.
  * Generated from the DOL; objects are in link order. Pointer slots are
  * struct fields so the relocations survive. */
@@ -526,7 +526,7 @@ static const CourseSprTrack kSprTracksEnNoCard[30] = {
     {0, 0x00000000, 0x00000000},
 };
 /* The coins of the attract demo race (CoinSystem_Init; flags 2 ends it). */
-static const CoinSpawn kDemoCoinTable[10] = {
+static const SpawnRow kDemoCoinTable[10] = {
     {-64.2272f, 0.0f, -1.5167f, 0},
     {-48.475f, 0.0f, -16.8692f, 0},
     {-32.245f, 0.0f, -1.5167f, 0},

@@ -31,8 +31,7 @@ void SetKartVariant(int); /* clGame.cpp's (see the note on clGame.h below) */
 void SetSyncTarget(int);
 void ProcessSystemTick(const char *msg);
 #include "game/PlayStats.h"
-signed char
-GetDisplayBufferIndex(); /* clGame.h says int, but the caller takes the byte without a sign extension of its own, so this file keeps its own declarations instead of clGame.h */
+int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int);
 #include "game/types/mem_fns.h"
 }
@@ -67,8 +66,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     int buffer;
     int i;
     for (i = 0; i <= 3; ++i) {
-        buffer = GetDisplayBufferIndex();
-        memset(GetDisplayContext(i), buffer, 0x8000);
+        memset(GetDisplayContext(i), (char)GetDisplayBufferIndex(), 0x8000);
     }
     ProcessSystemTick(0);
 }

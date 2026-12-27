@@ -51,8 +51,8 @@ int Sci2Card_BuildScoreReceiptLine(int line);
 int Sci2Card_BuildTestReceiptLine(int line);
 char *Sci2Card_BuildItemGetReceiptLine(void);
 void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
-int CardSave_Tick_CaptureAndStart(void);
-int CardSave_Tick_PollCleaningResult(void);
+unsigned char CardSave_Tick_CaptureAndStart(void);
+unsigned char CardSave_Tick_PollCleaningResult(void);
 
 static const char sScoreReceiptTitleFormat[12] = "  \x11%-11s\x14";
 static const char sScoreReceiptCaptionFormat[] = "             %s %s";
@@ -1574,7 +1574,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
 }
 
 /* Finishes the running write, then takes a new card. */
-int CardSave_Tick_CaptureAndStart(void)
+unsigned char CardSave_Tick_CaptureAndStart(void)
 {
     if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
@@ -1610,7 +1610,7 @@ int CardSave_Tick_CaptureAndStart(void)
     return 0;
 }
 
-int CardSave_Tick_PollCleaningResult(void)
+unsigned char CardSave_Tick_PollCleaningResult(void)
 {
     Sci2Card *card;
     unsigned char status3;
@@ -1668,9 +1668,9 @@ int CardSave_Tick_PollCleaningResult(void)
 
 /* Card save state machine tick: runs the current step and returns its
  * result (0 when idle). */
-int CardSave_Tick(void)
+unsigned char CardSave_Tick(void)
 {
-    int ret = 0;
+    unsigned char ret = 0;
 
     if (g_cardSaveStep == CARDSAVE_START) {
         ret = CardSave_Tick_CaptureAndStart();

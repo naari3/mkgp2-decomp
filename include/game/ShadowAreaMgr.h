@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-unsigned char ShadowAreaMgr_QueryPoint(class clShadowManager *mgr, float x, float y, float z);
+unsigned char ShadowAreaMgr_QueryPoint(const class clShadowManager *mgr, float x, float y, float z);
 int ShadowAreaMgr_Destroy(void);
 /* teSingleton<clShadowManager>::ms_instance under its symbol name
  * (clShadowManager.cpp defines it through the singleton template). */

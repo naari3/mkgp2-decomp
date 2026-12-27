@@ -1172,7 +1172,7 @@ inline void clCSPartsNamcam::Update() {
     float fade;
     NamCamCapture *cam;
     unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
-    void *handle;
+    char *handle;
 
     if (state == STATE_DONE) {
         return;
@@ -3156,7 +3156,7 @@ void clCSPartsNamcam2::Update() {
     float fade;
     NamCamCapture *cam;
     char info[0xC];
-    void *handle;
+    char *handle;
 
     if (state == STATE_DONE) {
         return;
@@ -3763,7 +3763,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     lobjs = 0;
     scene = 0;
     clItemBoxManager_GetOrCreate((void *)kDemoCoinTable);
-    CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
+    CoinSystem_Init((SpawnRow *)kDemoCoinTable, 2);
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

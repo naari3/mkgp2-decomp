@@ -148,7 +148,7 @@ extern int g_battleRouletteCounter;
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/CoinSpawn.h"
+#include "game/types/SpawnRow.h"
 #include "game/types/RankEntry.h"
 
 #ifdef __cplusplus
@@ -160,7 +160,7 @@ const char *DebugOverlay_GetCupLabel(int i);
 const char *DebugOverlay_GetDaytimeLabel(int i);
 const char *DebugOverlay_GetLongRoundLabel(int i);
 const char *GetCharacterName(int i);
-struct CoinSpawn *GetCoinSpawnTable(void);
+struct SpawnRow *GetCoinSpawnTable(void);
 void *GetCourseAutoDrivePath(void);
 void PlayerData_ApplyItemUnlockById(int id);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);

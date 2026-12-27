@@ -174,7 +174,7 @@ void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
 }
 
 
-extern void MJObj_SetColorRGBA_Float(void *model, float r, float g, float b, float a);
+extern void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 
 
 void clNormal3D::SetColorRGBA(void *model, float r, float g, float b, float a)
@@ -187,7 +187,7 @@ void clNormal3D::SetColorRGBA(void *model, float r, float g, float b, float a)
         if (model == 0) {
             model = this->model ? this->model : this->root;
         }
-        MJObj_SetColorRGBA_Float(model, r, g, b, a);
+        MJObj_SetColorRGBA_Float((struct MJObj *)model, r, g, b, a);
     }
 }
 
@@ -201,7 +201,7 @@ void clNormal3D::SetColorAlphaOnly(float a, void *model)
         this->colorG = 1.0f;
         this->colorB = 1.0f;
         this->colorA = a;
-        MJObj_SetColorRGBA_Float(model, 1.0f, 1.0f, 1.0f, a);
+        MJObj_SetColorRGBA_Float((struct MJObj *)model, 1.0f, 1.0f, 1.0f, a);
     }
 }
 

@@ -215,14 +215,14 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
  * reset its animation and register the slot's draw callback. */
 
 struct clNormal3DNodeManager;
-extern struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(struct clNormal3DNodeManager *mgr, unsigned char resource, unsigned char flag);
+extern struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(struct clNormal3DNodeManager *mgr, int index, unsigned char flags);
 
 void VfxSlot_BindResource(VfxSlot *self, int resource)
 {
     self->active = 0;
     self->kind = 0x11;
     self->resource = resource;
-    self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource, 1);
+    self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
     cLNormal3DWrap_Slot_SetAnimSpeed(self->slot, 0.0f);
     self->scale = 1.0f;
     self->visible = 1;
@@ -250,7 +250,7 @@ void VfxSlot_BindResourceEx(VfxSlot *self, unsigned int resource, int lit)
         self->kind = 0x11;
     }
     self->resource = resource;
-    self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource, 1);
+    self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
     slot = self->slot;
     if (lit == 0) {
         cLNormal3DWrap_Slot_SetRenderFlags(slot, 0x800);
