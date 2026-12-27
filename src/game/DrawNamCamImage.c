@@ -2,7 +2,6 @@
 #include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/state.h"
-#define PIPE (*(volatile float *)0xCC008000)
 
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height,
                      int format, unsigned short left, unsigned short top, unsigned short right,
@@ -44,37 +43,25 @@ void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short 
     GXLoadTexObj(&texture, GX_TEXMAP0);
     GXSetTevOp(GX_TEVSTAGE0, GX_DECAL);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
-    GXSetZMode(0, GX_ALWAYS, 0);
-    GXSetAlphaUpdate(0);
-    GXSetBlendMode(1, 4, 5, 0);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+    GXSetAlphaUpdate(GX_FALSE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     PSMTXScale(model, 1.0f, 1.0f, 1.0f);
-    GXLoadPosMtxImm(model, 0);
-    GXBegin(0x80, 0, 4);
+    GXLoadPosMtxImm(model, GX_PNMTX0);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     {
         float z, negX, negY;
         negX = -x;
         z = -1.0f;
         negY = -y;
-        PIPE = negX;
-        PIPE = y;
-        PIPE = z;
-        PIPE = s0;
-        PIPE = t0;
-        PIPE = x;
-        PIPE = y;
-        PIPE = z;
-        PIPE = s1;
-        PIPE = t0;
-        PIPE = x;
-        PIPE = negY;
-        PIPE = z;
-        PIPE = s1;
-        PIPE = t1;
-        PIPE = negX;
-        PIPE = negY;
-        PIPE = z;
-        PIPE = s0;
-        PIPE = t1;
+        GXPosition3f32(negX, y, z);
+        GXTexCoord2f32(s0, t0);
+        GXPosition3f32(x, y, z);
+        GXTexCoord2f32(s1, t0);
+        GXPosition3f32(x, negY, z);
+        GXTexCoord2f32(s1, t1);
+        GXPosition3f32(negX, negY, z);
+        GXTexCoord2f32(s0, t1);
     }
     GXDrawDone();
     GXSetTexCopySrc(0, 0, outWidth, outHeight);
