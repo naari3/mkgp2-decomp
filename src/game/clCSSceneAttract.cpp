@@ -494,17 +494,9 @@ extern const char *g_attractKindNames[15] = {
     lbl_80367438, "NAMCO", "SALES", "EXPLAIN", "RANKING", "TITLE", "TITLE_C", "NAMCAM", lbl_80367444, lbl_80367454, lbl_80367464, lbl_80367470, lbl_8036747C, "NAMCAM2", 0,
 };
 
-/* ---- formerly SceneFactory_8014D540.cpp ---- */
-
-/* sdata symbols referenced from asm */
-/*
- * 0x8014D540..0x8014DD5C: scene factory and its object.
- */
-
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
 #include "game/types/List.h"
-/* TOP-END */
 
 extern "C" {
 #include "game/clCSPartsPlayDemo.h"
@@ -760,16 +752,6 @@ public:
 
 extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type);
 
-/* ---- formerly SceneCache_AcquireNormal.c ---- */
-
-/* ---- formerly SceneCache_Acquire.cpp ---- */
-/*
- * 0x8014DD80..0x8014E004: scene cache lookup / create.
- *
- * Returns the cached scene object for (id, type), bumping its reference
- * count, or creates it (normal model, 3D scene, animated-camera 3D scene or
- * scene model, named by the id's archive path) and appends it to the cache.
- */
 
 void *operator new(size_t);
 
@@ -780,12 +762,6 @@ void *operator new(size_t);
 #include "game/types/LObjList.h"
 
 
-/* ---- formerly SceneCache_AcquireModel.c / SceneCache_AcquireACamera.c ---- */
-
-/* TOP-END */
-
-
-/* ---- Scene_8014E0C4 ---- */
 
 #include "game/types/clLensFlare.h"
 
@@ -3773,6 +3749,12 @@ extern "C" inline void *SceneCache_AcquireACamera(SprScene *set, int id) {
 extern "C" inline void *SceneCache_AcquireModel(SprScene *set, int id) {
     return SceneCache_Acquire(set, id, 3);
 }
+/*
+ * SceneCache_Acquire (0x8014DD80): returns the cached object for (id, type),
+ * bumping its reference count, or builds it from g_attractModelFiles[id] and
+ * appends it to the cache: type 0 clNormal3D, 1 clCamera, 2 clACamera
+ * (started), 3 LObjList. Returns 0 if the allocation fails.
+ */
 extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;
