@@ -33,9 +33,7 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 
 #include "game/types/ChoicePanel.h"
 
-static inline clTimerDisp *ItemMsg_Get() {
-    return g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
-}
+#include "game/singleton/TimerDisp.h"
 
 struct clMnCardT01 : clMnCardT0Interface {
     /* Buy a card: yes writes a new one (card_save_trigger(0)). */
