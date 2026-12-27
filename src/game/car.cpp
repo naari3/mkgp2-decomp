@@ -966,7 +966,7 @@ inline int ItemStateBlock::UpdateCurItem() {
         return CAR_EFFECT_NONE;
     }
     if (guard->PruneIfDeadAndReport() == 0) {
-        PlayCamera_SetHoldMode(owner->camera.p, 0);
+        PlayCamera_SetHoldMode(owner->camera.p, CAMHOLD_FOLLOW);
         CancelCurItem();
         return CAR_EFFECT_ENDED;
     }
