@@ -446,9 +446,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self);
 /* The chain reaches its children, kart and flags (type, variant, visibility
  * check, colour = flags[0..3]) through &self->target. */
 
-#define CHILD(self, i) ((self)->children[i])
 
-#define KART(self) ((self)->driver)
 
 static inline int Chain_GetColorIndex(KartDriver *kart)
 {
@@ -1575,16 +1573,16 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
     if (self->work.flags[0] == 0) {
         switch (self->variant) {
         case 0:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(KART(c), 6));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 6));
             break;
         case 1:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(KART(c), 7));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 7));
             break;
         case 2:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(KART(c), 4));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 4));
             break;
         case 3:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(KART(c), 5));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 5));
             break;
         }
         {
@@ -1625,15 +1623,15 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (c->flags[0] == 0) {
             Vec3_Copy(&c->offset, &pos);
             for (i = 0; i < 5; i++) {
-                CHILD(c, i) = DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
-                if (CHILD(c, i) != 0) {
-                    CHILD(c, i)->work.flags[0] = i + 1;
-                    CHILD(c, i)->work.flags[1] = c->flags[1];
-                    CHILD(c, i)->work.driver = KART(c);
+                c->children[i] = DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
+                if (c->children[i] != 0) {
+                    c->children[i]->work.flags[0] = i + 1;
+                    c->children[i]->work.flags[1] = c->flags[1];
+                    c->children[i]->work.driver = c->driver;
                 }
             }
         }
-        idx = Chain_GetColorIndex(KART(c));
+        idx = Chain_GetColorIndex(c->driver);
         if (idx < 0) {
             c->flags[3] = 2;
         } else {
@@ -1645,39 +1643,39 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (c->flags[0] == 0) {
             if (6.0f < Vec3_DistanceSqrt(&pos, &c->offset)) {
                 for (i = 4; i >= 1; i--) {
-                    DrawEffect *cur = CHILD(c, i);
-                    if (cur != 0 && CHILD(c, i - 1) != 0) {
-                        Vec3_Copy(&cur->pos, &CHILD(c, i - 1)->pos);
-                        Vec3_Copy(&CHILD(c, i)->rot, &CHILD(c, i - 1)->rot);
-                        CHILD(c, i)->scale = CHILD(c, i - 1)->scale;
-                        CHILD(c, i)->work.flags[2] = CHILD(c, i - 1)->work.flags[2];
+                    DrawEffect *cur = c->children[i];
+                    if (cur != 0 && c->children[i - 1] != 0) {
+                        Vec3_Copy(&cur->pos, &c->children[i - 1]->pos);
+                        Vec3_Copy(&c->children[i]->rot, &c->children[i - 1]->rot);
+                        c->children[i]->scale = c->children[i - 1]->scale;
+                        c->children[i]->work.flags[2] = c->children[i - 1]->work.flags[2];
                     }
                 }
-                if (CHILD(c, 0) != 0) {
+                if (c->children[0] != 0) {
                     Vec3_Subtract_DestFirst(&d, &pos, &c->offset);
-                    Vec3_Copy(&CHILD(c, 0)->pos, &pos);
-                    CHILD(c, 0)->rot.x = Vec3_ToPitch(&d);
-                    CHILD(c, 0)->rot.y = Vec3_ToYaw(&d);
-                    CHILD(c, 0)->rot.z = Item_ProbeLateralGroundPitch(CHILD(c, 0)->pos,
-                                                                         CHILD(c, 0)->rot.y, 2.0f,
+                    Vec3_Copy(&c->children[0]->pos, &pos);
+                    c->children[0]->rot.x = Vec3_ToPitch(&d);
+                    c->children[0]->rot.y = Vec3_ToYaw(&d);
+                    c->children[0]->rot.z = Item_ProbeLateralGroundPitch(c->children[0]->pos,
+                                                                         c->children[0]->rot.y, 2.0f,
                                                                          1.0f);
-                    CHILD(c, 0)->scale = Vec3_Magnitude_Wrapper(&d);
-                    CHILD(c, 0)->work.flags[2] = 1;
+                    c->children[0]->scale = Vec3_Magnitude_Wrapper(&d);
+                    c->children[0]->work.flags[2] = 1;
                 }
                 for (i = 0; i < 5; i++) {
-                    if (CHILD(c, i) != 0) {
-                        Vec3_Copy(&CHILD(c, i)->slot.fixedPos, &pos);
+                    if (c->children[i] != 0) {
+                        Vec3_Copy(&c->children[i]->slot.fixedPos, &pos);
                     }
-                    Chain_BuildMatrix(CHILD(c, i), mc);
-                    Chain_UpdateEnds(CHILD(c, i));
+                    Chain_BuildMatrix(c->children[i], mc);
+                    Chain_UpdateEnds(c->children[i]);
                 }
                 for (i = 4; i > 0; i--) {
-                    Chain_Link(CHILD(c, i), CHILD(c, i - 1));
-                    if (CHILD(c, i) != 0 && CHILD(c, i - 1) != 0) {
-                        if (CHILD(c, i)->work.flags[2] == 0) {
-                            CHILD(c, i - 1)->slot.active |= 1;
+                    Chain_Link(c->children[i], c->children[i - 1]);
+                    if (c->children[i] != 0 && c->children[i - 1] != 0) {
+                        if (c->children[i]->work.flags[2] == 0) {
+                            c->children[i - 1]->slot.active |= 1;
                         } else {
-                            *(signed char *)&CHILD(c, i - 1)->slot.active &= ~1;  /* read as signed here (clrrwi) */
+                            *(signed char *)&c->children[i - 1]->slot.active &= ~1;  /* read as signed here (clrrwi) */
                         }
                     }
                 }
@@ -1692,16 +1690,16 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
                                                          1.0f);
             Chain_BuildMatrix(self, ms);
             Chain_UpdateEnds(self);
-            Chain_Link(CHILD(c, 0), self);
+            Chain_Link(c->children[0], self);
             Vec3_Copy(&self->slot.fixedPos, &pos);
         }
         if (self->finished == 1) {
             if (c->flags[0] == 0) {
                 for (i = 0; i < 5; i++) {
-                    if (CHILD(c, i) != 0) {
-                        CHILD(c, i)->finished = 1;
+                    if (c->children[i] != 0) {
+                        c->children[i]->finished = 1;
                     }
-                    CHILD(c, i) = 0;
+                    c->children[i] = 0;
                 }
             }
             self->state++;
@@ -1710,16 +1708,16 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (self->finished == 2) {
             self->slot.alpha -= 0.02f;
             for (i = 0; i < 5; i++) {
-                if (CHILD(c, i) != 0) {
-                    CHILD(c, i)->slot.alpha = self->slot.alpha;
+                if (c->children[i] != 0) {
+                    c->children[i]->slot.alpha = self->slot.alpha;
                 }
             }
             if (self->slot.alpha < 0.0f) {
                 for (i = 0; i < 5; i++) {
-                    if (CHILD(c, i) != 0) {
-                        DrawEffect_Free(CHILD(c, i));
+                    if (c->children[i] != 0) {
+                        DrawEffect_Free(c->children[i]);
                     }
-                    CHILD(c, i) = 0;
+                    c->children[i] = 0;
                 }
                 DrawEffect_Free(self);
                 return;
@@ -1736,9 +1734,9 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
     }
 
     if (c->flags[2]) {
-        if (KART(c)->effectsEnabled == 0) {
+        if (c->driver->effectsEnabled == 0) {
             self->slot.visible = 0;
-        } else if (FinalLapCoinJump_CheckActiveForObject(KART(c))) {
+        } else if (FinalLapCoinJump_CheckActiveForObject(c->driver)) {
             self->slot.visible = 0;
         } else {
             self->slot.visible = 1;
