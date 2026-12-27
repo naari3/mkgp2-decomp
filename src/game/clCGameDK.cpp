@@ -324,10 +324,10 @@ clCGameDK::clCGameDK() {
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
-    x34 = 0;
-    x36 = 0;
-    x38 = 0;
-    x3C = 0;
+    active = 0;
+    won = 0;
+    endDelay = 0;
+    resultFrames = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(2);
     PreloadEffectResources(9);
@@ -392,8 +392,8 @@ int clCGameDK::Update()
     Vec dir;
     int defeated;
 
-    if (x34 == 0) {
-        x34 = 1;
+    if (active == 0) {
+        active = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     input = GetInputManager()->GetPlayer(0);
@@ -415,7 +415,7 @@ int clCGameDK::Update()
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.2f);
         car->FrameUpdate(0);
-        if (x38 > 0) {
+        if (endDelay > 0) {
             car->UpdateCamera(scene, 0);
         } else {
             ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
@@ -459,8 +459,8 @@ int clCGameDK::Update()
         NkSetCounter(icons, Clamp_Int(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
-            x36 = 1;
-            x38 = 30;
+            won = 1;
+            endDelay = 30;
             NkGetRender(this)->itemResult = 0;
             g_raceEnded = 1;
         } else {
@@ -517,10 +517,10 @@ int clCGameDK::Update()
     NkUpdateIcons(icons);
     ScreenEffect_Get()->Tick();
     if (g_raceEnded == 1) {
-        if (x38 > 0) {
-            x38--;
+        if (endDelay > 0) {
+            endDelay--;
         } else {
-            if (x3C == 0) {
+            if (resultFrames == 0) {
                 int coins = 0;
                 CoinTable *divisor = NokoNokoChallenge_GetCoinDivisor();
                 if (divisor != 0) {
@@ -531,7 +531,7 @@ int clCGameDK::Update()
                     coins /= divisor->divisor;
                     SetChallengeCoins(coins);
                 }
-                if (x36 != 0) {
+                if (won != 0) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     car->GetDriver()->ResetOnGoal();
@@ -540,13 +540,13 @@ int clCGameDK::Update()
                     icons->exiting = 1;
                     car->GetDriver()->ResetOnTimeout();
                 }
-                SaveResult(coins, x36);
+                SaveResult(coins, won);
                 scene->SetMode(CAMERA_ORBIT);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();
             }
-            x3C++;
+            resultFrames++;
         }
     }
     if (g_raceSound != 0) {
@@ -559,7 +559,7 @@ int clCGameDK::Update()
 
 void clCGameDK::Draw()
 {
-    if (x34 == 0) {
+    if (active == 0) {
         return;
     }
     if (scene->Ready() == 1) {

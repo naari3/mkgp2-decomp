@@ -21,8 +21,11 @@ struct clCGameDK : clCGame {
     HudManager *hud;
     IconSet *icons;
     clWater *water;
-    unsigned char x34, x35, x36;
-    int x38, x3C;
+    unsigned char active;   /* set by the first Update; Draw waits for it */
+    unsigned char x35;
+    unsigned char won;      /* every NokoNoko defeated */
+    int endDelay;           /* frames left after the race ends before the result */
+    int resultFrames;       /* frames since the result was shown */
     int count;
     clCGameDKCoin *shots;
     clCGameDK();
