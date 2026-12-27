@@ -23,9 +23,7 @@ struct HSD_Shadow {
 extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "game/Debug.h"
-HSD_Shadow *HSD_ShadowAlloc(void); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_ShadowSetSize(HSD_Shadow *shadow, unsigned short w, unsigned short h); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_ShadowSetActive(HSD_Shadow *shadow, int active); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
+#include "sysdolphin/baselib/shadow.h"
 #include "sysdolphin/baselib/cobj.h"
 }
 
@@ -72,9 +70,8 @@ void HSD_ViewingRectAddSphere(SRViewingRect *rect, Vec *position, float radius);
 
 
 extern "C" {
-void HSD_ShadowRemove(HSD_Shadow *); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_ShadowDeleteObject(HSD_Shadow *, void *); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_ShadowAddObject(HSD_Shadow *, void *); /* sysdolphin/baselib/shadow.h with the definition's declaration did not replace this here (tried 12-25) */
+void HSD_ShadowDeleteObject(HSD_Shadow *, void *); /* shadow.c takes an HSD_JObj *; clShadow::AddObject and DeleteObject hand on their void * argument (sysdolphin/baselib/shadow.h leaves these two out) */
+void HSD_ShadowAddObject(HSD_Shadow *, void *); /* shadow.c takes an HSD_JObj *; clShadow::AddObject and DeleteObject hand on their void * argument (sysdolphin/baselib/shadow.h leaves these two out) */
 }
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
