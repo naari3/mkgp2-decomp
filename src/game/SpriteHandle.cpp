@@ -1710,6 +1710,12 @@ void SpriteLists_Clear(void) {
  * corner of the texture each vertex takes, per flip mode). Defined last: its
  * place in .rodata is after the clip tables of SpriteHandle::UpdateClipFlags. */
 extern "C" const SpriteUVTable g_spriteUVTable = { { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } } };
-/* Two debug texts after the table that nothing in the game reads. */
-extern "C" const char lbl_80332650[] = "id:%d, pos:%f,%f rot:%f";
-extern "C" const char lbl_80332668[] = "File = %4d : %s";
+/* ASSUMED: a debug print nothing calls (the linker drops it); only its two
+ * format strings are left in the target, after the table, kept by "active:"
+ * renames in tools/extab_user_renames.json. */
+extern "C" void OSReport(const char *fmt, ...);
+static void SpriteHandle_DebugReport(int id, float x, float y, float rot, int line, const char *file)
+{
+    OSReport("id:%d, pos:%f,%f rot:%f", id, x, y, rot);
+    OSReport("File = %4d : %s", line, file);
+}
