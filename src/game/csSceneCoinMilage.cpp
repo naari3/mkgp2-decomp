@@ -1484,7 +1484,7 @@ void clCSSceneCoinMilage::Update() {
         (*it)->Tick();
     }
     if (GetInput()->held == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
 }

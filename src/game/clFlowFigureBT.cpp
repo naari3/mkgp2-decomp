@@ -49,7 +49,7 @@ int clFlowFigureBT::Step() {
     }
     in = GetInputManager()->GetPlayer(0);
     if (in->IsHeld(0x400)) {
-        SetRumbleMode(1, 1, 1);
+        SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     go = 0;
     if (wait != 0) {
@@ -76,7 +76,7 @@ int clFlowFigureBT::Step() {
             ok = 1;
         }
         if (ok) {
-            SetRumbleMode(0, 1, 1);
+            SetRumbleMode(0, RUMBLE_FLASH, 1);
             if (sync <= 0.5f || in->GetHeld(0x400)) {
                 SetLocalPcbRole(0);
                 g_gameMode = GAMEMODE_GP;
