@@ -385,8 +385,6 @@ int ItemHandler_Star(KartDriver *kart, int buttons)
 #include "game/types/KartHelper.h"
 
 
-
-
 int KartItem_TickEffectStage_a(KartDriver *kart)
 {
     if (kart->stageTimer <= 0.0f) {
@@ -423,7 +421,6 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
-
 
 
 int ItemHandler_Shell(KartDriver *kart)
@@ -479,7 +476,6 @@ int ItemHandler_Shell(KartDriver *kart)
 
 
 #include "game/types/Vec3f.h"
-
 
 
 int KartItem_TickEffectStage_b(KartDriver *kart)
@@ -714,7 +710,6 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
 /*
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
-
 
 
 int KartItem_GetOrAssignId(KartDriver *kart) {
@@ -2331,9 +2326,6 @@ int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/R
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int); /* game/KartItem.h declares it with other types than this unit uses */
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
-}
-extern "C"{
-
 }
 extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float (*matrix)[4], int slot, int unused, int mode) {
     int heap = HeapStats_DumpForTag("driver", 0);

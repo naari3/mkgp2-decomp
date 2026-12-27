@@ -125,8 +125,6 @@ static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx)
 
 #include "game/types/KartTireFX.h"
 
-extern "C" {
-}
 
 KartTireFX::KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR)
