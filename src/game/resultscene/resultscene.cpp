@@ -487,10 +487,10 @@ clStaffrollTask::clStaffrollTask(int cup) {
     idx = cup;
     timer = 0.0f;
     drawPending = 0;
-    x18 = 0;
+    unused18 = 0;
     wait = 0.0f;
-    x20 = -1;
-    x24 = 0.0f;
+    unused20 = -1;
+    unused24 = 0.0f;
     fade = -1.0f;
     karts = new ResultKartSet;
     slides = new ResultFade(half);
