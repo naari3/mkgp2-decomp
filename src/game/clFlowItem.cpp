@@ -1021,11 +1021,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     self->groups[2]->SetAnimParamCached(0x17be, character + 0x17be);
     self->groups[4]->SetAnimParamCached(0x17e4, 0x17e5);
     self->groups[5]->SetAnimParamCached(0x17e4, 0x17e6);
-    GroupSprite(self->groups[1])->layer = 5;
-    GroupSprite(self->groups[2])->layer = 5;
-    GroupSprite(self->groups[3])->layer = 5;
-    GroupSprite(self->groups[4])->layer = 5;
-    GroupSprite(self->groups[5])->layer = 5;
+    for (int k = 1; k < 6; k++) GroupSprite(self->groups[k])->layer = 5;
     Sprite *sprite = GroupSprite(self->groups[3]);
     sprite->scaleX = 0.6f; sprite->scaleY = 0.6f;
     sprite = GroupSprite(self->groups[4]);
