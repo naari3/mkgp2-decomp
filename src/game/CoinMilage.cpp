@@ -57,7 +57,7 @@ static const float kParTime[8][2] = {
 };
 extern const int g_coinMilestoneCharas[13] = { 0, 3, 6, 9, 11, 7, 4, 12, 8, 10, 2, 5, 1 };
 extern const int g_coinMilestoneTickets[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-extern const int g_coinTicketAnimIds[10] = { 3140, 3136, 3135, 3137, 3138, 3141, 3143, 3139, 3144, 3142 };
+extern const int g_coinTicketAnimIds[10] = { 0xC44, 0xC40, 0xC3F, 0xC41, 0xC42, 0xC45, 0xC47, 0xC43, 0xC48, 0xC46 };
 extern const char kTicketChonmage[12] = "ちょんまげ";
 extern const char kTicketWanted[16] = "ウォンテッド";
 extern const char kTicketGeisha[12] = "げいしゃ";
