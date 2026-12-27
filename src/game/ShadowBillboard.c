@@ -70,7 +70,7 @@ void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled)
  * it. Those copies are what puts 0.5, 1.0, -1.0, 0.0, 0.1 and the
  * degree-to-radian factor at the head of the file's constants
  * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
- * ShadowBillboard_LerpMtx4x4. */
+ * PlayCamera_LerpMtx4x4. */
 float (*CObj_GetViewMatrix_Cached(struct clCamera *scene))[4];
 
 unsigned char SBShake_IsActive(const SBShake *sh) {
@@ -142,7 +142,7 @@ static inline void LerpRow(ShadowBillboard *sb, const float *target, float t, fl
 
 #pragma exceptions on
 
-void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float t)
+void PlayCamera_LerpMtx4x4(ShadowBillboard *sb, const float *target, float t)
 {
     int i;
 
@@ -164,17 +164,17 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 /* game/Scene3D.h takes struct clCamera *; this unit passes its LineCam view of the camera (and Vec positions) */
 void CObj_GetEyePosition(struct clCamera *scene, Vec *out);
 
-void ShadowBillboard_SetHeightOffset(ShadowBillboard *sb, float value)
+void PlayCamera_SetHeightOffset(ShadowBillboard *sb, float value)
 {
     sb->heightOffset = value;
 }
 
-int ShadowBillboard_IsRenderReady(ShadowBillboard *sb)
+int PlayCamera_IsRenderReady(ShadowBillboard *sb)
 {
     return sb->introFade > 0.0f;
 }
 
-void ShadowBillboard_SetFixedPosition(ShadowBillboard *sb, const Vec *v)
+void PlayCamera_SetFixedPosition(ShadowBillboard *sb, const Vec *v)
 {
     sb->fixedPosition.x = v->x;
     sb->fixedPosition.y = v->y;
@@ -280,8 +280,8 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
 };
 
 struct LineCam;
-void ShadowBillboard_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, void *worldObj);
-void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
+void PlayCamera_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, void *worldObj);
+void PlayCamera_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
 #include "game/types/Mtx34Orthonormalize.h"
 
 static inline void Vec3f_Set(Vec *v, float x, float y, float z) {
@@ -292,7 +292,7 @@ static inline void Vec3f_Set(Vec *v, float x, float y, float z) {
 
 #pragma exceptions on
 
-void ShadowBillboard_SetHoldMode(ShadowBillboard *sb, int value) {
+void PlayCamera_SetHoldMode(ShadowBillboard *sb, int value) {
     Vec cam;
     float len;
     float inv;
@@ -337,7 +337,7 @@ static inline void Vec3f_Zero(Vec *v) {
     *v = zero;
 }
 
-static const Vec sShadowZeroOffset = {0.0f, 0.0f, 0.0f}; /* ShadowBillboard_Tick */
+static const Vec sShadowZeroOffset = {0.0f, 0.0f, 0.0f}; /* PlayCamera_Tick */
 static const Vec sShakeZeroOffset = {0.0f, 0.0f, 0.0f};
 
 static inline Vec SBShake_GetOffset(SBShake *sh) {
@@ -420,8 +420,8 @@ static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
 }
 
 /* Four more functions that only leave their constants behind, between the
- * ones of ShadowBillboard_SetHoldMode and of
- * ShadowBillboard_Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
+ * ones of PlayCamera_SetHoldMode and of
+ * PlayCamera_Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
  * 90.0f). Mtx44S_RotY180 and SB_FadeAngle are used below.
  * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
  * generated at these two places, but the functions that did it are gone from
@@ -468,7 +468,7 @@ float SB_FadeAngle(float t) {
 
 #pragma exceptions on
 
-void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj) {
+void PlayCamera_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj) {
     float d;
 
     if (sb->spinFlash != 0) {
@@ -590,7 +590,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 }
                 Mtx44S_RotY180(&m);
                 Mtx44S_RotX(&m, 70.0f * -sb->tilt);
-                ShadowBillboard_LerpMtx4x4(sb, m.v, sb->src->lerpT);
+                PlayCamera_LerpMtx4x4(sb, m.v, sb->src->lerpT);
                 Mtx4x4_TransposeTo4x3(sb->camMtx, out);
                 {
                     Vec sh = SBShake_GetOffset(&sb->shake);
@@ -639,7 +639,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 }
                 Mtx44S_RotY180(&m);
                 Mtx44S_RotX(&m, 70.0f * -sb->tilt);
-                ShadowBillboard_LerpMtx4x4(sb, m.v, sb->src->lerpT);
+                PlayCamera_LerpMtx4x4(sb, m.v, sb->src->lerpT);
                 for (i = 0; i < 16; i++) {
                     m2.v[i] = sb->src->mtx58[i];
                 }
@@ -714,7 +714,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
 
 #pragma exceptions on
 
-void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldObj) {
+void PlayCamera_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldObj) {
     float y;
     float x;
     float lo;
@@ -813,13 +813,13 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
 
 /* rest of the play camera .rodata: Tick's zero vector, file name */
 
-void ShadowBillboard_SetTargetSaturation(ShadowBillboard *sb, float value) {
+void PlayCamera_SetTargetSaturation(ShadowBillboard *sb, float value) {
     sb->targetSaturation = value;
 }
 
 #pragma exceptions on
 
-int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
+int PlayCamera_TriggerSpinFlash(ShadowBillboard *sb) {
     if (sb->spinFlash == 1) {
         return 0;
     }
@@ -832,7 +832,7 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
 
 #pragma exceptions reset
 
-void ShadowBillboard_BeginFadeCleanup(ShadowBillboard *sb) {
+void PlayCamera_BeginFadeCleanup(ShadowBillboard *sb) {
     if (sb->fadeMode == 1) {
         return;
     }
@@ -841,7 +841,7 @@ void ShadowBillboard_BeginFadeCleanup(ShadowBillboard *sb) {
     sb->fadeMode = 1;
 }
 
-void ShadowBillboard_BeginBoostScale(ShadowBillboard *sb) {
+void PlayCamera_BeginBoostScale(ShadowBillboard *sb) {
     if (sb->fadeMode == 2) {
         return;
     }

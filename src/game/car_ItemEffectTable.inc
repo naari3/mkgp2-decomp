@@ -224,7 +224,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
         ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, id);
         EffectState_ReleaseAndClear(effectState);
         EffectSpeed_Stop(mediaReq);
-        ShadowBillboard_SetHeightOffset(owner->camera.get(), 0.0f);
+        PlayCamera_SetHeightOffset(owner->camera.get(), 0.0f);
         lane->itemId = -1;
         lane->timer = -1;
         lane->desc = 0;
@@ -372,7 +372,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 float f44 = d4->camParam44;
                 switch (camk) {
                 case 3:
-                    ShadowBillboard_TriggerSpinFlash(owner->camera.p);
+                    PlayCamera_TriggerSpinFlash(owner->camera.p);
                     TornadoEffect_SetSquashY(owner->tornado.p, 0.5f);
                     break;
                 case 1: {
@@ -472,7 +472,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                 ItemEffectBus_ApplyItemEventClear(own->driver->itemBus, id);
                 EffectState_ReleaseAndClear(est);
                 EffectSpeed_Stop(mreq);
-                ShadowBillboard_SetHeightOffset(own->camera.get(), 0.0f);
+                PlayCamera_SetHeightOffset(own->camera.get(), 0.0f);
                 cursor->itemId = -1;
                 cursor->timer = -1;
                 cursor->desc = 0;
@@ -548,7 +548,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     float f44 = d4->camParam44;
                                     switch (camk) {
                                     case 3:
-                                        ShadowBillboard_TriggerSpinFlash(own2->camera.get());
+                                        PlayCamera_TriggerSpinFlash(own2->camera.get());
                                         TornadoEffect_SetSquashY(own2->tornado.get(), 0.5f);
                                         break;
                                     case 1: {
@@ -646,7 +646,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
         }
         s = sin(3.1415927f * this->squashPhase);
         c = 1.0f - s;
-        ShadowBillboard_SetHeightOffset(this->owner->camera.get(), 4.0f - 4.0f * c);
+        PlayCamera_SetHeightOffset(this->owner->camera.get(), 4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;
         s = 1.1f * s + 0.1f;
         TornadoEffect_SetScale(fx, 1, s, c, 1.0f);

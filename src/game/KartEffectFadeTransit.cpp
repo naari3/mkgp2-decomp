@@ -6,9 +6,9 @@
 
 extern "C" {
 /* game/ShadowBillboard.h declares these on another camera type than this unit's clPlayCamera ("illegal function overloading") */
-void ShadowBillboard_SetHeightOffset(clPlayCamera *camera, float offset);
-void ShadowBillboard_BeginFadeCleanup(clPlayCamera *camera);
-void ShadowBillboard_BeginBoostScale(clPlayCamera *camera);
+void PlayCamera_SetHeightOffset(clPlayCamera *camera, float offset);
+void PlayCamera_BeginFadeCleanup(clPlayCamera *camera);
+void PlayCamera_BeginBoostScale(clPlayCamera *camera);
 #include "game/types/clScreenEffect.h"
 }
 
@@ -30,12 +30,12 @@ void KartEffectFadeTransit::Tick()
         limit = 8.0f / 60.0f;
         this->elapsed += 1.0f / 60.0f;
         if (this->elapsed <= limit) {
-            ShadowBillboard_SetHeightOffset(
+            PlayCamera_SetHeightOffset(
                 this->shadow,
                 -3.0f * ((limit - this->elapsed) / limit));
         }
         if (this->elapsed >= this->duration) {
-            ShadowBillboard_SetHeightOffset(this->shadow, 0.0f);
+            PlayCamera_SetHeightOffset(this->shadow, 0.0f);
             Clear();
 
             owner = this->kart;
@@ -46,7 +46,7 @@ void KartEffectFadeTransit::Tick()
                 owner->speedCurve.speedClass = 0;
             }
             TornadoEffect_SetWarpTransit(this->body, 0);
-            ShadowBillboard_BeginFadeCleanup(this->shadow);
+            PlayCamera_BeginFadeCleanup(this->shadow);
         }
     }
 }
@@ -84,10 +84,10 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
         this->kart->response = 0.6f;
         kart_set_level(this->kart, this->level, 0.0f);
         TornadoEffect_SetWarpTransit(this->body, 1);
-        ShadowBillboard_BeginBoostScale(this->shadow);
+        PlayCamera_BeginBoostScale(this->shadow);
         if (this->isPlayer == 1) {
             camera_effect()->Start(0.25f, SCREENFX_SHAKE);
-            ShadowBillboard_SetHeightOffset(this->shadow, -3.0f);
+            PlayCamera_SetHeightOffset(this->shadow, -3.0f);
         }
     }
 }
