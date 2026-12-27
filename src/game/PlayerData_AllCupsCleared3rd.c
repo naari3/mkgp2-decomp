@@ -1,3 +1,5 @@
+/* PlayerData_AllCupsCleared3rd: 1 when every cup of one cc class has cupRank 4
+ * or more, that is, its fourth round (round 3) cleared. */
 #include "game/PlayerDataProgressPrivate.h"
 #define ALLCUPSCLEARED3RD_INT
 #include "game/PlayerData_AllCupsCleared3rd.h"
