@@ -307,7 +307,7 @@ class clCSPartsSales2;
 
 void clCSSceneAttract_DebugPrint(void);
 void *clCSSceneAttract_Create(void);
-extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode);
+extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 }
@@ -1197,7 +1197,7 @@ extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
-extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
+extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 inline SprInst::~SprInst() {}
@@ -2494,7 +2494,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         lists[i] = 0;
         models[i] = 0;
     }
-    RaceScene_LoadModeModel(this, this->mode);
+    clCSPartsSales2_LoadModeModel(this, this->mode);
     enum { ToonSmoke = 149, ToonSmokeS = 150 };
     FileLoader_Open(g_effectModelTable[ToonSmoke].archive);
     FileLoader_Open(g_effectModelTable[ToonSmokeS].archive);
@@ -2503,7 +2503,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         int type = e->type;
         if (type == 4 || (unsigned int)(type - 5) <= 2 || type == 8) {
             if (e->scene < this->mode) {
-                RaceScene_ReleasePart(this, type, e->arg);
+                clCSPartsSales2_ApplyScriptPart(this, type, e->arg);
             }
         }
     }
@@ -2572,7 +2572,7 @@ void clCSPartsSales2::Update() {
     {
         int next = this->mode + 1;
         if (next < 21 && g_salesPages[this->mode].time - 15 <= this->timer) {
-            RaceScene_LoadModeModel(this, next);
+            clCSPartsSales2_LoadModeModel(this, next);
         }
     }
     if (g_salesPages[this->mode].id != -1) {
@@ -2674,7 +2674,7 @@ void clCSPartsSales2::Update() {
         case 6:
         case 7:
         case 8:
-            RaceScene_ReleasePart(this, this->script[this->scriptIdx].type, this->script[this->scriptIdx].arg);
+            clCSPartsSales2_ApplyScriptPart(this, this->script[this->scriptIdx].type, this->script[this->scriptIdx].arg);
             break;
         }
         this->scriptIdx++;
@@ -2974,7 +2974,10 @@ clCSPartsSales2::~clCSPartsSales2() {
 unsigned char clCSPartsSales2::IsDone() {
     return done;
 }
-extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) {
+/* Loads or frees what a script entry of type 4..8 names: 4 frees the karts,
+ * 5 builds the karts of character arg, 6 frees the environment, camera and
+ * lights, 7 loads the coin model, 8 loads sales sprite arg. */
+extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part, int arg) {
     int i;
 
     switch (part) {
@@ -3041,7 +3044,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
         break;
     }
 }
-extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode) {
+extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode) {
     const char *path;
 
     if (g_salesPages[mode].id == -1) {
