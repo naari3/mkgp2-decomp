@@ -316,8 +316,9 @@ bool CreditMgr_TryConfirmPlay(int slot) {
     return 1;
 }
 
+enum { RES_BANNER_JP_DIGIT_0 = 0x1B54, RES_BANNER_EN_DIGIT_0 = 0x3BA };
 /* The coin banner of the attract screen, Japanese images 0x1B4E.. or English
- * ones 0x3B5..; the digits 0..9 start at 0x1B54 (0x3BA). joined is how many
+ * ones 0x3B5..; the digits 0..9 start at the two RES_BANNER_*_DIGIT_0. joined is how many
  * linked cabinets have karts in (PcbSync_CountJoinedPcbsAdvancedKarts): with
  * two or more nothing is drawn and the blink only keeps time; otherwise the
  * blink alternates the joined count with the coins still needed, or with
@@ -354,7 +355,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     if (isEnglishVersion() == 0) {
         if (showIdle) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                 DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
             } else {
                 DrawBannerSprite(0x1B4E, 320.0f, 345.0f, color);
@@ -362,16 +363,16 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
             return;
         }
         int credits = CreditMgr_GetCoinsNeeded(slot);
-        int tens = credits / 10 + 0x1B54;
-        int ones = credits % 10 + 0x1B54;
+        int tens = credits / 10 + RES_BANNER_JP_DIGIT_0;
+        int ones = credits % 10 + RES_BANNER_JP_DIGIT_0;
         if (g_backupData.coin == 0) {
             if (CreditMgr_GetCoinCount(0, -1) == 0) {
                 if (sBlinkOn) {
-                    DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
+                    DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
                 } else {
                     DrawBannerSprite(0x1B4F, 215.0f, 345.0f, color);
-                    if (tens != 0x1B54) {
+                    if (tens != RES_BANNER_JP_DIGIT_0) {
                         DrawBannerSprite(tens, 275.0f, 345.0f, color);
                     }
                     DrawBannerSprite(ones, 291.0f, 345.0f, color);
@@ -380,7 +381,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
             } else {
                 DrawBannerSprite(0x1B4F, 189.0f, 345.0f, color);
                 DrawBannerSprite(0x1B50, 265.0f, 345.0f, color);
-                if (tens != 0x1B54) {
+                if (tens != RES_BANNER_JP_DIGIT_0) {
                     DrawBannerSprite(tens, 301.0f, 345.0f, color);
                 }
                 DrawBannerSprite(ones, 317.0f, 345.0f, color);
@@ -389,10 +390,10 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         } else {
             if (CreditMgr_GetCoinCount(0, -1) == 0) {
                 if (sBlinkOn) {
-                    DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
+                    DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
                 } else {
-                    if (tens != 0x1B54) {
+                    if (tens != RES_BANNER_JP_DIGIT_0) {
                         DrawBannerSprite(tens, 208.0f, 345.0f, color);
                     }
                     DrawBannerSprite(ones, 224.0f, 345.0f, color);
@@ -400,7 +401,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
                 }
             } else {
                 DrawBannerSprite(0x1B50, 199.0f, 345.0f, color);
-                if (tens != 0x1B54) {
+                if (tens != RES_BANNER_JP_DIGIT_0) {
                     DrawBannerSprite(tens, 235.0f, 345.0f, color);
                 }
                 DrawBannerSprite(ones, 251.0f, 345.0f, color);
@@ -410,7 +411,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     } else {
         if (showIdle) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + 0x3BA, 184.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_BANNER_EN_DIGIT_0, 184.0f, 345.0f, color);
                 DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
             } else {
                 DrawBannerSprite(0x3B5, 322.0f, 346.0f, color);
@@ -418,15 +419,15 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
             return;
         }
         int enCredits = CreditMgr_GetCoinsNeeded(slot);
-        int enTens = enCredits / 10 + 0x3BA;
-        int enOnes = enCredits % 10 + 0x3BA;
+        int enTens = enCredits / 10 + RES_BANNER_EN_DIGIT_0;
+        int enOnes = enCredits % 10 + RES_BANNER_EN_DIGIT_0;
         if (CreditMgr_GetCoinCount(0, -1) == 0) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + 0x3BA, 184.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_BANNER_EN_DIGIT_0, 184.0f, 345.0f, color);
                 DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
             } else {
                 DrawBannerSprite(0x3B8, 269.0f, 346.0f, color);
-                if (enTens != 0x3BA) {
+                if (enTens != RES_BANNER_EN_DIGIT_0) {
                     DrawBannerSprite(enTens, 355.0f, 346.0f, color);
                 }
                 DrawBannerSprite(enOnes, 371.0f, 346.0f, color);
@@ -435,7 +436,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         } else {
             DrawBannerSprite(0x3B8, 237.0f, 346.0f, color);
             DrawBannerSprite(0x3B7, 344.0f, 346.0f, color);
-            if (enTens != 0x3BA) {
+            if (enTens != RES_BANNER_EN_DIGIT_0) {
                 DrawBannerSprite(enTens, 388.0f, 346.0f, color);
             }
             DrawBannerSprite(enOnes, 404.0f, 346.0f, color);
