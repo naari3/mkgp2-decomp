@@ -162,6 +162,13 @@ clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(cl
 
 }
 
+/* A count's hundreds, tens and ones. */
+static inline void SplitDigits3(signed char *digits, const unsigned short &count) {
+    digits[0] = (int)count / 100;
+    digits[1] = ((int)count - digits[0] * 100) / 10;
+    digits[2] = (int)count - digits[0] * 100 - digits[1] * 10;
+}
+
 void clCSSceneCardBrowse::Destroy() { delete this; }
 
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
@@ -198,15 +205,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     lastItem = player->lastGetItem;
     wins = player->wins;
     losses = player->losses;
-    /* fakematch (copy): the same digit split is written out for both counts.
-     * natural: an inline SplitDigits3(digits, count) called twice (12-27,
-     * lane 2: changes the constructor, 11/12) */
-    digitsA[0] = (int)wins / 100;
-    digitsA[1] = ((int)wins - digitsA[0]*100)/10;
-    digitsA[2] = (int)wins - (unsigned char)digitsA[0]*100 - (unsigned char)digitsA[1]*10;
-    digitsB[0] = (int)losses / 100;
-    digitsB[1] = ((int)losses - digitsB[0]*100)/10;
-    digitsB[2] = (int)losses - (unsigned char)digitsB[0]*100 - (unsigned char)digitsB[1]*10;
+    SplitDigits3(digitsA, wins);
+    SplitDigits3(digitsB, losses);
     for (int i=0;i<4;++i) {
         time[i] = 0.0f;
         course[i] = 0;

@@ -758,6 +758,12 @@ void SprSlot_Commit(void) {
 }
 
 
+static inline void OffsetChannel(short &value, float base, short offset) {
+    value = (int)(255.0f * base) + offset;
+    if (value > 255) value -= 255;
+    if (value < 0) value = 0;
+}
+
 void SprSlot_SetColorOffset(short r, short g, short b, short a) {
     short red, green, blue, alpha;
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
@@ -765,21 +771,10 @@ void SprSlot_SetColorOffset(short r, short g, short b, short a) {
         g_sprSlotState.greenOffset = g;
         g_sprSlotState.blueOffset = b;
         g_sprSlotState.alphaOffset = a;
-        /* fakematch (copy): the same wrap and clamp is written out for each
-         * channel. natural: an inline OffsetChannel(value, offset) per
-         * channel (12-27, lane 2: changes this function, 41/42) */
-        red = (int)(255.0f * g_sprSlotState.red) + r;
-        if (red > 255) red -= 255;
-        if (red < 0) red = 0;
-        green = (int)(255.0f * g_sprSlotState.green) + g;
-        if (green > 255) green -= 255;
-        if (green < 0) green = 0;
-        blue = (int)(255.0f * g_sprSlotState.blue) + b;
-        if (blue > 255) blue -= 255;
-        if (blue < 0) blue = 0;
-        alpha = (int)(255.0f * g_sprSlotState.alpha) + a;
-        if (alpha > 255) alpha -= 255;
-        if (alpha < 0) alpha = 0;
+        OffsetChannel(red, g_sprSlotState.red, r);
+        OffsetChannel(green, g_sprSlotState.green, g);
+        OffsetChannel(blue, g_sprSlotState.blue, b);
+        OffsetChannel(alpha, g_sprSlotState.alpha, a);
         SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], red & 0xFF, green & 0xFF, blue & 0xFF);
         SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], (unsigned char)alpha);
     }

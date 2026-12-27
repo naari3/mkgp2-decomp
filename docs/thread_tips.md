@@ -13595,6 +13595,10 @@ unedited file before applying.
   compiler unrolled: `for (i = 0; i < 14; i++) *flag++ = 1;` is exact where the
   indexed loop is not (PlayerData::Reset, Sci2CardRW.cpp). Loops with a call in
   the body are never unrolled this way.
+- The same few lines written out per value (channels, counts) where an inline
+  helper "changes the code": pass by reference. An output as `short &value`
+  (Sprite.cpp OffsetChannel) or the input as `const unsigned short &count`
+  (clCSSceneCardBrowse.cpp SplitDigits3) is exact where by value is not.
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply
