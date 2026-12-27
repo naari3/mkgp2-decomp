@@ -375,16 +375,15 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
  * kart, lerped from the hand matrix. State 3 frees the item. */
 
 #include "game/types/MtxTypes.h"
-typedef float Mtx34[3][4];
 
-extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx34 */
+extern void Mtx_Lerp(Mtx *dst, Mtx *a, Mtx *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx */
 
 void HighBeamItem_Tick(ItemObject *self)
 {
     Mtx44 m;
     Mtx44 root;
     Mtx44 local;
-    Mtx34 m34;
+    Mtx m34;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -463,10 +462,10 @@ void HighBeamItem_Tick(ItemObject *self)
             Mtx44_Scale_Uniform(1.5f, local, local);
             Matrix4_Multiply(m, local, m);
             Mtx_TransposeFromMtx44(&m34, m);
-            Mtx_Lerp((Mtx34 *)self->sprite.matrix, &m34, (Mtx34 *)self->sprite.matrix, self->common.u14.tether);
-            Mtx44_GetTranslation_RowMajor(&self->position, (Mtx34 *)self->sprite.matrix);
+            Mtx_Lerp((Mtx *)self->sprite.matrix, &m34, (Mtx *)self->sprite.matrix, self->common.u14.tether);
+            Mtx44_GetTranslation_RowMajor(&self->position, (Mtx *)self->sprite.matrix);
             self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);
-            HighBeamItem_UpdateBeam(self->common.child, (Mtx34 *)self->sprite.matrix);
+            HighBeamItem_UpdateBeam(self->common.child, (Mtx *)self->sprite.matrix);
             break;
         }
         break;

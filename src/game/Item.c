@@ -1,3 +1,4 @@
+#include "game/types/MtxTypes.h"
 #include "game/types/c_region.h"
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
@@ -967,14 +968,12 @@ static inline float Item_HeldHeightForChara(int chara)
     default: return 0.0f;
     }
 }
-typedef float Matrix4[4][4];
-typedef float Matrix3x4[3][4];
 void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart);
 void Item_RenderFlyingFromKart(ItemObject *item, ItemObject *attachment,
 int mode, float height, float yaw, float scale)
 {
-    Matrix4 attachmentTransform;
-    Matrix4 localTransform;
+    Mtx44 attachmentTransform;
+    Mtx44 localTransform;
     if (item == 0) {
         return;
     }
@@ -1046,9 +1045,9 @@ void Item_RenderHandheldByCharacter(ItemObject *item,
 const Vec *offset, const Vec *rotation,
 int mode, float baseScale)
 {
-    Matrix4 root;
-    Matrix4 work;
-    Matrix4 local;
+    Mtx44 root;
+    Mtx44 work;
+    Mtx44 local;
     Vec rootPosition;
     Vec jointPosition;
     Vec translation;
@@ -1072,10 +1071,10 @@ int mode, float baseScale)
         if (scale < item->scale) item->scale = scale;
         break;
     }
-    Mtx_TransposeToMtx44(root, *(Matrix3x4 *)KartDriver_GetKartRootMtx(item->common.driver));
+    Mtx_TransposeToMtx44(root, *(Mtx *)KartDriver_GetKartRootMtx(item->common.driver));
     Mtx44_GetTranslation_ColMajor(&rootPosition, root);
     Mtx44_GetTranslation_RowMajor(&jointPosition,
-        *(Matrix3x4 *)KartDriver_GetJointByIdx(item->common.driver, 12));
+        *(Mtx *)KartDriver_GetJointByIdx(item->common.driver, 12));
     Matrix4_Copy(work, root);
     Matrix4_PreMultiplyTranslation(-rootPosition.x, -rootPosition.y, -rootPosition.z, work, work);
     translation = jointPosition;

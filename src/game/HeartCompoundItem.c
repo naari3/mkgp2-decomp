@@ -21,7 +21,6 @@
 #include "game/ItemObjectManager.h"
 
 #include "game/types/MtxTypes.h"
-typedef float Mtx34[3][4];
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSmokeFx.h"
@@ -177,7 +176,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void HeartCompoundItem_Update(ItemObject *self) {
-    Mtx34 jm;
+    Mtx jm;
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {

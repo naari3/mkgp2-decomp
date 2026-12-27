@@ -10,6 +10,7 @@
  * functions on struct clCamera until 12-24; they keep those names as
  * symbols (CObj_*, Scene3D_SetPerspective, Scene3D_GetPerspective; json). */
 #pragma cplusplus on
+#include "game/types/MtxTypes.h"
 #include "game/types/clCamera.h"
 #pragma cplusplus reset
 #include "game/types/c_region.h"
@@ -17,7 +18,6 @@ C_REGION_BEGIN
 #include "game/types/Vec.h"
 #include "game/Scene3D.h"
 
-typedef float Matrix3x4[3][4];
 
 #include "game/types/HSD_CObj.h"
 
@@ -28,9 +28,9 @@ typedef float Matrix3x4[3][4];
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/debug.h"
 
-static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
+static inline Mtx *Scene3D_GetView(struct clCamera *self)
 {
-    return !self->archive ? 0 : (Matrix3x4 *)HSD_CObjGetViewingMtxPtr(self->cobj);
+    return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
 /* ---- clCamera.c ---- */
@@ -321,7 +321,7 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
     float viewport[6];
     Vec point;
     Vec transformed;
-    Matrix3x4 *matrix;
+    Mtx *matrix;
 
     GXGetProjectionv(projection);
     GXGetViewportv(viewport);

@@ -1,3 +1,4 @@
+#include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/C7Mtx44Inline.h"
@@ -12,10 +13,9 @@
  * (docs/thread_tips.md, "MathLib"). The inline helpers that are left are
  * gathered in front of the functions. */
 
-typedef float Matrix4[4][4];
 
-void Matrix4_Identity(Matrix4 matrix);
-void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right);
+void Matrix4_Identity(Mtx44 matrix);
+void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right);
 void Matrix4_Copy(float *destination, float *source);
 void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *v);
 
@@ -395,9 +395,9 @@ void Matrix4_Copy(float *destination, float *source)
     for (i = 0; i < 16; ++i) destination[i] = source[i];
 }
 
-/* Contiguous observed Matrix4/Vec leaf operations. Shared constants stay external. */
+/* Contiguous observed Mtx44/Vec leaf operations. Shared constants stay external. */
 
-void Matrix4_Identity(Matrix4 matrix)
+void Matrix4_Identity(Mtx44 matrix)
 {
     matrix[0][0] = 1.0f;
     matrix[0][1] = 0.0f;
@@ -418,9 +418,9 @@ void Matrix4_Identity(Matrix4 matrix)
 }
 
 /* Compute into a separate matrix so either input may alias the output. */
-void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right)
+void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right)
 {
-    Matrix4 result;
+    Mtx44 result;
     int row;
     int column;
 
@@ -435,33 +435,33 @@ void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right)
     Matrix4_Copy((float *)out, (float *)result);
 }
 
-void Matrix4_PreMultiplyRotX(float angle, Matrix4 destination, Matrix4 source)
+void Matrix4_PreMultiplyRotX(float angle, Mtx44 destination, Mtx44 source)
 {
-    Matrix4 rotation;
+    Mtx44 rotation;
 
     C7_FillX(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyRotY(float angle, Matrix4 destination, Matrix4 source)
+void Matrix4_PreMultiplyRotY(float angle, Mtx44 destination, Mtx44 source)
 {
-    Matrix4 rotation;
+    Mtx44 rotation;
 
     C7_FillY(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyRotZ(float angle, Matrix4 destination, Matrix4 source)
+void Matrix4_PreMultiplyRotZ(float angle, Mtx44 destination, Mtx44 source)
 {
-    Matrix4 rotation;
+    Mtx44 rotation;
 
     C7_FillZ(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyTranslation(float x, float y, float z, Matrix4 destination, Matrix4 source)
+void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 destination, Mtx44 source)
 {
-    Matrix4 translation;
+    Mtx44 translation;
 
     Matrix4_Identity(translation);
     translation[3][0] = x;
