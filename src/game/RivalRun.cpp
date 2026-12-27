@@ -1011,10 +1011,10 @@ static inline void RivalRun_SetLane(void *follower, int lane) {
     }
 }
 
-#define RR_MILLISECONDS() (OSGetTick() / (*(unsigned long *)0x800000F8 / 4 / 1000))
+#include "game/os_time.h"
 
 static inline float RivalRun_RandF(void) {
-    return g_randTable64[RR_MILLISECONDS() % 64];
+    return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 
 extern "C++" void RIRival::Tactics() {
@@ -1123,7 +1123,7 @@ extern "C++" void RIRival::Tactics() {
             this->item = ITEM_BANANA;
         } else if (dist > 50.0f) {
             if (dist < 500.0f) {
-                r = (int)RR_MILLISECONDS() % (this->info->nearWeight[0] + this->info->nearWeight[1] + this->info->nearWeight[2]);
+                r = (int)OSTicksToMilliseconds(OSGetTick()) % (this->info->nearWeight[0] + this->info->nearWeight[1] + this->info->nearWeight[2]);
                 if (r < this->info->nearWeight[0]) {
                     this->item = ITEM_BLACK_KOURA;
                 } else if (r - this->info->nearWeight[0] < this->info->nearWeight[1]) {
@@ -1132,7 +1132,7 @@ extern "C++" void RIRival::Tactics() {
                     this->item = ITEM_MIDORI_KOURA;
                 }
             } else {
-                r = (int)RR_MILLISECONDS() % (this->info->farWeight[0] + this->info->farWeight[1] + this->info->farWeight[2]);
+                r = (int)OSTicksToMilliseconds(OSGetTick()) % (this->info->farWeight[0] + this->info->farWeight[1] + this->info->farWeight[2]);
                 if (r < this->info->farWeight[0]) {
                     this->item = ITEM_BLACK_KOURA;
                 } else if (r - this->info->farWeight[0] < this->info->farWeight[1]) {
