@@ -8,7 +8,7 @@
 struct clNormal3D;
 
 extern "C" {
-void PSMTXIdentity(Mtx m);
+#include "game/types/mtx_fns.h"
 int rand(void);
 }
 

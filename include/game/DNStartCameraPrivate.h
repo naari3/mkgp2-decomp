@@ -41,7 +41,7 @@ int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal
 int clNormal3D_Exec(struct clNormal3D *self);
 void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
-void PSMTXScale(Mtx m, float x, float y, float z);
+#include "game/types/mtx_fns.h"
 #include "game/KartItem.h"
 double atan2(double y, double x);
 int sprintf(char *buf, const char *fmt, ...);

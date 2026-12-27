@@ -443,8 +443,7 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
-/* Hand-written SDK declarations kept: <dolphin/mtx.h> cannot be included here: its dolphin/types.h clashes with this unit's own s8 etc. (tried 2026-12-27). */
-void PSMTXCopy(void *, void *); /* dolphin/mtx.h needs MSL's stdarg.h, not on the game units' include path */
+#include "game/types/mtx_fns.h"
 void Occluder_FreeAll(void);
 #include "game/clGame.h"
 void TransparentDraw_RemoveByOwner(void *); /* game/TransparentDraw.h takes the owner as an int; this unit passes a pointer */

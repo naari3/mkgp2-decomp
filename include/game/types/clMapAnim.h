@@ -10,7 +10,7 @@ extern "C" {
 HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjReqAnim(HSD_JObj *, float);
 void HSD_JObjDestroy(HSD_JObj *);
-void PSMTXCopy(const float (*)[4], float (*)[4]);
+#include "game/types/mtx_fns.h"
 void __assert(const char *, int, const char *);
 void DebugPrintf(const char *, ...);
 int strcmp(const char *, const char *);

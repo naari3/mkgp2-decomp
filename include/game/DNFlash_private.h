@@ -51,8 +51,7 @@ void __assert(const char *file, int line, const char *cond);
 #include "game/clNormal3D.h"
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXMultVec(float (*m)[4], Vec *src, Vec *dst);
+#include "game/types/mtx_fns.h"
 float *KartDriver_GetKartRootMtx(KartDriver *k);
 float *KartMovement_GetVelocityPtr(KartDriver *k);
 void DebugPrintf(const char *fmt, ...);
