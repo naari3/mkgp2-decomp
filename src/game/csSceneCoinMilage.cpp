@@ -14,8 +14,6 @@
  * address order. Class tables, base lists and RTTI come from the compiler;
  * FadeTrack's constructor is the .text of its own header, hence last.
  */
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/Rumble.h"

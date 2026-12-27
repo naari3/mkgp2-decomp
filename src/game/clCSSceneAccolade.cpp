@@ -242,7 +242,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 /* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor TextManager_Dtor). */
 #include "game/types/TextManager.h"
 
-#define CLCSPARTS_EXTERN_DTOR /* the base destructor stays out of line (clCSPartsPedal.cpp) */
 #include "game/types/clCSPartsPlatform.h"
 #include "game/types/clCSPartsResultStage.h"
 #include "game/types/clCSPartsWindowArrow.h"

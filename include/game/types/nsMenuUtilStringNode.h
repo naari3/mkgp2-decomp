@@ -2,9 +2,8 @@
 #define GAME_TYPES_NSMENUUTILSTRINGNODE_H
 /* nsMenuUtil::clStringNode (RTTI): one line of text as a menu row. Its
  * destructor and Draw are inline in the original: game/clFlowCard.cpp, the
- * first unit that builds one, keeps the weak copies and the table (it
- * defines NSMENUUTIL_STRINGNODE_INLINE and the two functions in its
- * flowcard/ headers); later units see them out of line. The includer provides
+ * first unit that builds one, keeps the weak copies and the table (the two
+ * functions are in its flowcard/ headers). The includer provides
  * TextManager and the TexMgr_* functions; the track and scale constants
  * are MENUNODE_ONE / MENUNODE_ZERO (types/nsMenuUtilNodes.h). Callers pass
  * delay 20 (clFlowBtPlease, clCSSceneAccoladeTA) or 0 (clFlowCard). */
@@ -45,13 +44,8 @@ public:
         text.advance = spacing;
         text.ApplyAlign();
     }
-#ifdef NSMENUUTIL_STRINGNODE_INLINE
     inline virtual ~clStringNode();
     inline virtual void Draw();
-#else
-    virtual ~clStringNode();
-    virtual void Draw();
-#endif
     TextManager text;
     int layer;
     unsigned char red, green, blue;

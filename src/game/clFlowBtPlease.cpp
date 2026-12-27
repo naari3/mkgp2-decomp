@@ -54,7 +54,6 @@ class clRankLog;
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 #define NSMENUUTIL_SPRITENODE_INLINE_DTOR
-#define NSMENUUTIL_STRINGNODE_INLINE
 #define MENUNODE_ZERO 0.0f
 #define MENUNODE_ONE 1.0f
 #include "game/types/nsMenuUtilNodes.h"

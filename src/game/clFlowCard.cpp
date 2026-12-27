@@ -4,7 +4,6 @@
 #include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions
  * (game/ChoicePanelInline.h). */
-#define CHOICEPANEL_INLINE
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -98,7 +97,6 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
  * unit's strings, behind clMenuNode's. */
 #define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #include "game/types/nsMenuUtilNodes.h"
-#define NSMENUUTIL_STRINGNODE_INLINE
 #include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;

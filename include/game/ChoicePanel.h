@@ -25,17 +25,5 @@
 
 struct ChoicePanel;
 
-#ifndef CHOICEPANEL_INLINE
-#ifdef __cplusplus
-extern "C" {
-#endif
-void ChoicePanel_dtor(struct ChoicePanel *p, int flag);
-void ChoicePanel_Draw(struct ChoicePanel *p);
-int ChoicePanel_Choose(struct ChoicePanel *p, int v, int unused);
-void ChoicePanel_Close(struct ChoicePanel *p);
-#ifdef __cplusplus
-}
-#endif
-#endif
 
 #endif /* GAME_CHOICEPANEL_H */

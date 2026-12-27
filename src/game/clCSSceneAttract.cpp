@@ -1,5 +1,3 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /*
  * 0x8014D540..0x80157F1C (from 0x80157940 the <list> code the compiler
  * generates for the scene cache): clCSSceneAttract, the attract (demo loop) scene,

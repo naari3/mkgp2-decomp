@@ -29,11 +29,7 @@ typedef float Mtx[3][4];
 
 
 
-/* The course camera: clACamera (DEMO_SCENE_INLINE_DTOR: this unit emits
- * the weak copy of its destructor). */
-#ifndef DEMO_SCENE_INLINE_DTOR
-#define CLACAMERA_EXTERN_DTOR
-#endif
+/* The course camera: clACamera. */
 #include "game/types/clACamera.h"
 
 #include "game/types/clNormal3D.h"

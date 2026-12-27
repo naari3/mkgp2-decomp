@@ -6,14 +6,9 @@
 /* clCSPartsPedal.cpp is the key unit: it sees the base slots inline and
  * emits the inline destructors below. clCSSceneCardBrowse.cpp sees the same
  * inline bodies (its weak base table is what leaves "clCSPartsInerface" at
- * the end of its string pool). A user that defines CLCSPARTS_EXTERN_DTOR
- * first sees declarations only. */
-#ifdef CLCSPARTS_EXTERN_DTOR
-#define CLCSPARTSPEDAL_DTOR ;
-#else
+ * the end of its string pool). */
 #define CLCSPARTS_INLINE_SLOTS
 #define CLCSPARTSPEDAL_DTOR {}
-#endif
 #include "game/types/clCSPartsInerface.h"
 
 

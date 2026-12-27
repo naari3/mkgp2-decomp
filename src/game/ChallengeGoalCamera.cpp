@@ -1,6 +1,5 @@
 /* clACamera and ChallengeGoalCamera are C++ classes: declare them before
  * the C part names them. */
-#define CLACAMERA_EXTERN_DTOR
 #include "game/types/clACamera.h"
 #include "game/Scene3D.h"
 #include "game/types/ChallengeGoalCamera.h"

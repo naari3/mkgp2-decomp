@@ -9,7 +9,6 @@
  */
 #include "game/types/clCSPartsInerface.h"
 #include "game/types/clCSModel.h"
-#define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 struct SpriteAnimHandle;
 

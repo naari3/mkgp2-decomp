@@ -1,5 +1,3 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /* Its tables leave Finish/Update/Draw pure (null slots). */
 #define CLYTASK_EMIT_VTABLES
 /* The counters with the header's inline destructors: the unit constructs

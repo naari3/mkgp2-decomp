@@ -14030,3 +14030,17 @@ last to first (`names in reverse function order` is the sign to look for).
 that unit. clCSSceneTest's title preview did that ahead of clCoinDisp.cpp,
 whose copy the target keeps, so its pointer has the derived class's type
 (clTitleDisp2 *), whose destructor is not inline.
+
+### Header switches that were not needed (12-27)
+
+Many shared class headers had a switch (`#define X_WEAK_TABLE`,
+`X_EXTERN_DTOR`, `X_INLINE_DTOR`) so that some units would see a declaration
+only and write no weak table or destructor. The linker drops such copies by
+itself, in most units without leaving a gap, so one form is right everywhere.
+Resolved both ways and rebuilt, one switch at a time: clSceneInterface,
+clCDispInterface, the counters, clCSPartsInerface's and clACamera's
+destructors, TextManager's constructor and eight more needed none.
+When only one unit objects to the common form, its class names usually come out
+in the other order: that unit is -inline deferred with its functions written
+last to first (HudManager, clCSSceneNextRaceGP / BT, clCSSceneGetRace).
+A unit whose json has an "@N" key needs the new number (MnCardSys).

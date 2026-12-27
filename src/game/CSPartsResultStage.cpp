@@ -9,7 +9,6 @@ C_REGION_BEGIN
  */
 C_REGION_END
 
-#define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"
 
 extern "C" {

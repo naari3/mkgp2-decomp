@@ -64,7 +64,6 @@ CourseSelectEntry g_courseSelectEntries[16] = {
 };
 
 #include "game/types/clJobRunner.h"
-#define CLFLOWPROCESS_PURE
 #include "game/types/clFlowProcess.h"
 /* The menu flow: owns the current menu scene (child) and the countdown,
  * coin and fade sprites shared by the menu screens. */

@@ -30,8 +30,8 @@ extern int g_gameMode;
  * its exception table has the four forwarders first and the dtor after the
  * badge constructor, as inline members give under -inline deferred, and
  * -sym on puts them in this header's .text after the unit's own. Users
- * before it in link order (clCSPartsPlatform, clCSPartsChallenge) must not see them, and the
- * others define CSPARTS_INLINE_DTOR and see only the dtor inline.
+ * before it in link order (clCSPartsPlatform, clCSPartsChallenge) must not see
+ * them; everyone sees the dtor inline.
  */
 #ifdef CSPARTS_MEMBERS
 extern "C" {
@@ -42,15 +42,11 @@ struct clCSParts : clCSPartsInerface {
     clCSAnim *model;
 
     clCSParts() { model = 0; }
-#if defined(CSPARTS_INLINE_DTOR) || defined(CSPARTS_MEMBERS)
     virtual ~clCSParts() {
         if (model) {
             delete model;
         }
     }
-#else
-    virtual ~clCSParts();
-#endif
 #ifdef CSPARTS_MEMBERS
     virtual void Start() { model->PlayTrack(-1); }
     virtual void Close() { model->ResetTrack(-1); }

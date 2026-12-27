@@ -26,7 +26,6 @@ const char *const g_printerErrorLabels[6][2][2] = {
 
 #include "game/types/va_list.h"
 
-#define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 #include "game/BootDispatcher.h"
 

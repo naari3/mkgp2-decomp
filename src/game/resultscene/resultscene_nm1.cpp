@@ -5,7 +5,6 @@
  * (game/resultscene_gettitle_panel.h). */
 struct Sprite;
 struct TextManager;
-#define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
 #include "game/resultscene/resultscene_nm1.h"

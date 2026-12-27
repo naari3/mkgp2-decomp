@@ -13,7 +13,6 @@ typedef float Mtx[3][4];
 
 #include <vector>
 
-#define CLMAPEFFECTPARTS_DTOR_EXTERN
 #include "game/types/clMapEffectParts.h"
 
 /* The DN challenge cup's opening demo (clCGameDemoDN.cpp). */

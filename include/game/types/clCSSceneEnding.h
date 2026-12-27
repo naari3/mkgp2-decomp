@@ -8,15 +8,8 @@
  *   without a card: clStaffrollTask, then clMessageTask on even endings
  *                   when every cup was cleared in 3rd place or better.
  * The scene and its tasks are defined in game/resultscene/resultscene.cpp.
- *
- * CLCSSCENEENDING_INLINE_CTOR: the inline scene constructor, for the unit
- * that declares g_cupId and DebugPrintf (resultscene_shared.h).
  */
 #include "game/types/clSceneInterface.h"
-/* No weak copy of the base destructor in these units. */
-#ifndef GAME_TYPES_CLCSPARTSINERFACE_H
-#define CLCSPARTS_EXTERN_DTOR
-#endif
 #include "game/types/clCSPartsPlatform.h"
 #include "game/types/ConfettiField.h"
 #include "game/types/ResCtrl.h"
@@ -28,7 +21,6 @@ struct ResultFlakes;
 
 struct clCSSceneEnding : clSceneInterface {
     struct clTaskInterface;
-#ifdef CLCSSCENEENDING_INLINE_CTOR
     clCSSceneEnding(int c) {
         cup = c;
         state = 0;
@@ -39,7 +31,6 @@ struct clCSSceneEnding : clSceneInterface {
             cup = 0;
         }
     }
-#endif
     virtual ~clCSSceneEnding();
     virtual void Destroy();
     virtual void Update();

@@ -1,7 +1,5 @@
 /* clMnCardT01 (0x801FB720..0x801FC614): the card menu's buy screen: asks
  * whether to buy a card and, once the coins are in, writes a new one. */
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"

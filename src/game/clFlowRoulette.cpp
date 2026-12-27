@@ -33,7 +33,6 @@
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 #include "game/types/ResCtrl.h"
-#define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clFlowRoulette.h"

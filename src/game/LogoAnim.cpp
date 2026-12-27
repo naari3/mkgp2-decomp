@@ -28,7 +28,6 @@ extern "C" {
  * tables and destructors, and clCTaskInterface frees through
  * MemoryManager_TimedFree. */
 #define CLYTASK_EMIT_VTABLES
-#define CLYTASK_CLASS_DELETE
 #include "game/types/clCSPartsGoal.h"
 
 extern "C" void clCSPartsGoal_Load(void) {
