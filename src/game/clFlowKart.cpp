@@ -398,7 +398,7 @@ int clFlowKart::HandleConfirm() {
         pd = &g_playerData;
         flag = 0;
         if (g_gameMode != GAMEMODE_VS) {
-            if (pd->volumeFlag == 0) {
+            if (pd->cardUse == 0) {
                 flag = 1;
             }
             if (pd->camera == 1) {

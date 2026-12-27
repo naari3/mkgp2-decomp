@@ -43,7 +43,7 @@ typedef struct LegacyCardData {
     /* 0x17B */ unsigned char title; /* TITLE */
     /* 0x17C */ unsigned char titleParam; /* TITLE-PARAM, bit 3 from TITLE-PARAM2 */
     /* 0x17D */ unsigned char camera; /* CAMERA-TAG */
-    /* 0x17E */ unsigned char volumeFlag;
+    /* 0x17E */ unsigned char cardUse;
     /* 0x17F */ unsigned char byte17F;
     /* 0x180 */ int language;
     /* 0x184 */ unsigned char byte184;

@@ -424,9 +424,9 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
         MemoryManager_TimedFree(pack);
     }
     if (publish == 1 && result == 1) {
-        self->volumeFlag = 1;
+        self->cardUse = 1;
         g_cardHasUra = 1;
-        SetCardUse(self->volumeFlag);
+        SetCardUse(self->cardUse);
     }
     return result;
 }

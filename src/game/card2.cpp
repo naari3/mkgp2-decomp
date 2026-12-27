@@ -471,7 +471,7 @@ static inline int RollRareItem(void) {
 
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
-void PlayerData::Reset(unsigned char updateVolume) {
+void PlayerData::Reset(unsigned char updateCardUse) {
     int i;
     int j;
     for (i = 0; i < 6; i++) this->name[i] = 0;
@@ -514,8 +514,8 @@ void PlayerData::Reset(unsigned char updateVolume) {
     this->title = 0;
     this->titleParam = 255;
     this->titleName = 0;
-    this->volumeFlag = 0;
-    if (updateVolume == 1) SetCardUse(this->volumeFlag);
+    this->cardUse = 0;
+    if (updateCardUse == 1) SetCardUse(this->cardUse);
     for (int cc = 0; cc < 3; cc++) {
         for (int cup = 0; cup < 8; cup++) {
             this->cupRank[cc][cup] = 0;
@@ -758,8 +758,8 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
             this->title = 0x72;
         }
     }
-    this->volumeFlag = 1;
-    SetCardUse(this->volumeFlag);
+    this->cardUse = 1;
+    SetCardUse(this->cardUse);
     if (unused == 0) {
         return;
     }
