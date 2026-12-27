@@ -883,7 +883,7 @@ objects. Users are taken from the built objects' undefined symbols.
 | sdata2_806DA080 | 21 | 139 | card2 18, PlayerDataCard 13 | lane 2 | two units read one pool |
 | rodata_8032D270 | 15 | 256 | DbgMenu | lane 1 | "clHidaka_test99": a class name with no class in the image (its comment) |
 | sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
-| rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment) |
+| rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment). Tried 12-27 (lane 3, unit compiled alone with the literal): exception::what inline (adds its own string), `throw()` on every member, ~exception out of line, a non-inline bad_cast constructor defined here, the destructor first: always "std::bad_cast" first. The RTTI records in .sdata already come out exception first, as in the target; only the two names are swapped |
 | rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
 
 Named pools still written as `lbl_` objects in their own unit (`restoration.py
