@@ -1018,7 +1018,7 @@ public:
     unsigned char active[11];
     char pad397;
     RaceUV uv[11];
-    void *sprites[48];
+    Sprite *sprites[48];
     int spriteOn[48];
     unsigned int stream;
     clCSModel *coin;
@@ -2569,7 +2569,7 @@ void clCSPartsSales2::Update() {
             int idx = this->script[this->scriptIdx].arg;
             for (j = 0; j < 48; j++) {
                 if (this->sprites[j] != 0 && j != idx) {
-                    delete (Sprite *)this->sprites[j];
+                    delete this->sprites[j];
                     this->sprites[j] = 0;
                     this->spriteOn[j] = 3;
                 }
@@ -2707,8 +2707,8 @@ void clCSPartsSales2::Update() {
         SprSlot_ClearAll();
     }
     for (i = 0; i < 48; i++) {
-        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !((Sprite *)this->sprites[i])->AdvanceAnim(0.0165f) && this->mode != 20) {
-            delete (Sprite *)this->sprites[i];
+        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !this->sprites[i]->AdvanceAnim(0.0165f) && this->mode != 20) {
+            delete this->sprites[i];
             this->sprites[i] = 0;
             this->spriteOn[i] = 3;
         }
@@ -2819,7 +2819,7 @@ void clCSPartsSales2::Draw() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0 && this->spriteOn[i] == 2) {
-            ((Sprite *)this->sprites[i])->Draw();
+            this->sprites[i]->Draw();
         }
     }
     if (isEnglishVersion() == 1) {
@@ -2915,7 +2915,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0) {
-            delete (Sprite *)this->sprites[i];
+            delete this->sprites[i];
         }
     }
     SetCourseScene3D(0);
