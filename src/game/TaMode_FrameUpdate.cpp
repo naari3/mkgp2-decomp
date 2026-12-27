@@ -495,7 +495,7 @@ int clGameTimeAttack::Update()
     (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000)
-        CoinJumpFlasher_Toggle(g_carObjects[0]);
+        CarObject_ToggleCoinJump(g_carObjects[0]);
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
         coins = 0;
@@ -613,9 +613,9 @@ int clGameTimeAttack::Update()
     }
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            if (g_finalLapCoinJumpEnabled == 1) CoinJumpFlasher_Toggle(g_carObjects[0]);
+            if (g_finalLapCoinJumpEnabled == 1) CarObject_ToggleCoinJump(g_carObjects[0]);
             (g_carObjects[0])->OnFallOff();
-            CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
+            CarObject_SetIsPlayer(g_carObjects[0], 0);
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(&g_playerData, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);

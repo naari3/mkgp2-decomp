@@ -60,11 +60,11 @@ extern "C" {
 int GetAnimState(KartDriver *);
 void ItemCategoryBudget_Decrement(struct ItemUseStats *budget, int category);
 void ItemHit_CommonKnockdown(void *owner, int slot);
-void KartDriver_GetJointMatrix4x3(struct KartDriver *driver, int joint, float m[4][4]);
+void KartDriver_GetJointMatrixTransposed(struct KartDriver *driver, int joint, float m[4][4]);
 void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
 void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
 void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
-int KartItem_GetOrAssignId(struct KartDriver *kart);
+int KartDriver_RecordRank(struct KartDriver *kart);
 void KartItem_SetVelocity(KartDriver *kart, Vec3 *vec);
 void KartReaction_Front(KartDriver *);
 void KartReaction_Side(KartDriver *);

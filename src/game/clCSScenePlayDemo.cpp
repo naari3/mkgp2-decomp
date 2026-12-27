@@ -287,7 +287,7 @@ unsigned char DemoRace::Tick() {
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             g_carObjects[0]->OnFallOff();
-            CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
+            CarObject_SetIsPlayer(g_carObjects[0], 0);
             g_itemSelects[0]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);

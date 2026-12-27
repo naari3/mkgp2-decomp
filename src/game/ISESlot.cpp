@@ -276,8 +276,8 @@ ISESlot::ISESlot() {
 
 /* The final-lap coin jump on the player's kart: the camera shows it every
  * other call while it is armed. (camera.p, not camera.get(): a call to an
- * inline member moves this function after CoinJumpFlasher_SetArmed.) */
-extern "C" void CoinJumpFlasher_Toggle(clCarObject *self) {
+ * inline member moves this function after CarObject_SetIsPlayer.) */
+extern "C" void CarObject_ToggleCoinJump(clCarObject *self) {
     if (self->isPlayer != 0) {
         if (self->coinJumpEnabled == 1) {
             self->coinJumpEnabled = 0;
@@ -288,6 +288,8 @@ extern "C" void CoinJumpFlasher_Toggle(clCarObject *self) {
     }
 }
 
-extern "C" void CoinJumpFlasher_SetArmed(clCarObject *self, unsigned char armed) {
-    self->isPlayer = armed;
+/* Cleared when the kart finishes or the demo ends: the wheel's force
+ * feedback and the other player-only effects stop for this kart. */
+extern "C" void CarObject_SetIsPlayer(clCarObject *self, unsigned char on) {
+    self->isPlayer = on;
 }

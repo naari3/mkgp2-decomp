@@ -103,7 +103,7 @@ struct KartDriver {
     /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
     /* 0x23C */ int rank;  /* race position, 0 = first (was airState; also: slot) */
     /* 0x240 */ int lap;
-    /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartItem_GetOrAssignId) */
+    /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartDriver_RecordRank) */
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; RenderObj_ToggleLapSegment flips it, PathManager, RivalRun and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];

@@ -2368,7 +2368,7 @@ for "inline member of a class from a later header".
 Joined later the same day: PlayCamera_ShakeSpinDtors.c and
 FinalLapCoinJump_SetEnable.c are the first functions of the play camera file
 (ShadowBillboard.c, playcamera.cpp in the original). The setter's object is
-CarObject +0x38, the camera (CoinJumpFlasher_Toggle passes it), and it writes
+CarObject +0x38, the camera (CarObject_ToggleCoinJump passes it), and it writes
 the camera's flag18/flag19. The two destructors are real out-of-line C++
 destructors now (`PCShake::~PCShake() {}`), with the member classes defined
 at the top of the file.
@@ -11152,7 +11152,7 @@ the code when a C unit became C++:
   ItemTracker.h said) gives the word copy back.
 - ISESlot_FrameUpdate's stack order (vec below its by-value copy) came out
   only with the aim step in an inline helper (AimItem).
-- A call to an inline member (`camera.get()`) moved CoinJumpFlasher_Toggle
+- A call to an inline member (`camera.get()`) moved CarObject_ToggleCoinJump
   after the next function; `camera.p` keeps the order.
 - In C++ `void (*)()` takes no arguments, so callbacks of other shapes
   need a cast.

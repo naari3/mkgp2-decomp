@@ -43,7 +43,7 @@ extern const float sShadowLerpRates[3] = {0.075f, 0.075f, 0.075f};
 
 /* The file's first functions, 0x8006178C..0x8006181C: the destructors of
  * the camera's shake and spin members, and the setter CarObject calls on
- * its camera (CoinJumpFlasher_Toggle). */
+ * its camera (CarObject_ToggleCoinJump). */
 #include "game/clGame.h"
 
 #pragma cplusplus on

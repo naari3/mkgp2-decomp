@@ -143,7 +143,7 @@ void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct KartDriver *
     Vec t;
 
     scale = scale / KartFxParam_GetConst1p5(driver);
-    KartDriver_GetJointMatrix4x3(driver, 12, joint);
+    KartDriver_GetJointMatrixTransposed(driver, 12, joint);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(euler->y, m, m);
     Matrix4_PreMultiplyRotZ(euler->z, m, m);
