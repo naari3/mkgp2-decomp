@@ -2275,17 +2275,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         KartAudioChannel_PlaySE(audio.get(), 0x4c);
     }
     mv = movement.get();
-    sq = mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y + mv->velocity.z * mv->velocity.z;
-    /* MathInline_sqrtf written out: sq = MathInline_sqrtf(sq) changes the code (12-27). */
-    if (sq > 0.0f) {
-        volatile float y;
-        double guess = __frsqrte(sq);
-        guess = 0.5 * guess * (3.0 - sq * (guess * guess));
-        guess = 0.5 * guess * (3.0 - sq * (guess * guess));
-        guess = 0.5 * guess * (3.0 - sq * (guess * guess));
-        y = (float)(sq * guess);
-        sq = y;
-    }
+    sq = MathInline_sqrtf(mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y + mv->velocity.z * mv->velocity.z);
     if (sq > 0.0f) {
         float k = 10.0f;
         *ox = k * (0.016666668f * mv->velocity.x);

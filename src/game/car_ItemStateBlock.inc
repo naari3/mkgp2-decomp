@@ -146,21 +146,6 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *source) { /* 0x8
     return 1;
 }
 
-/* MSL-style inline sqrtf (frsqrte + 3 NR steps, volatile store-reload);
- * consts referenced via lbl externs so no local rodata is emitted. */
-static inline float ItemEffect_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
-
 /* Returns the length the vector had. */
 static inline float ItemVecNormalize(float *v) {
     float len = KI_len3(v);
@@ -198,7 +183,7 @@ inline void ItemStateBlock::Explosion(int idx, const void *source) { /* 0x800516
     d.x = vx;
     d.y = vy;
     d.z = vz;
-    mag = ItemEffect_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
+    mag = MathInline_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
     if (mag <= 0.0f) {
         d.x = d.y = d.z = 0.0f;
     } else {

@@ -107,20 +107,9 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                             stepper->normal.x = -(tri->verts[next].z - tri->verts[e].z);
                             stepper->normal.y = 0.0f;
                             stepper->normal.z = tri->verts[next].x - tri->verts[e].x;
-                            len = stepper->normal.x * stepper->normal.x +
+                            len = MathInline_sqrtf(stepper->normal.x * stepper->normal.x +
                                   stepper->normal.y * stepper->normal.y +
-                                  stepper->normal.z * stepper->normal.z;
-                            /* MathInline_sqrtf written out: `len = MathInline_sqrtf(len);` does not match (12-27) */
-                            if (len > 0.0f) {
-                                double guess = __frsqrte(len);
-                                volatile float y;
-
-                                guess = 0.5 * guess * (3.0 - len * (guess * guess));
-                                guess = 0.5 * guess * (3.0 - len * (guess * guess));
-                                guess = 0.5 * guess * (3.0 - len * (guess * guess));
-                                y = (float)(len * guess);
-                                len = y;
-                            }
+                                  stepper->normal.z * stepper->normal.z);
                             inv = 1.0f / len;
                             stepper->normal.x *= inv;
                             stepper->normal.y *= inv;
@@ -237,19 +226,7 @@ extern "C" unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCel
                 hit->normal.x = -(wall->z1 - wall->z0);
                 hit->normal.y = 0.0f;
                 hit->normal.z = wall->x1 - wall->x0;
-                len = hit->normal.x * hit->normal.x + hit->normal.y * hit->normal.y +
-                      hit->normal.z * hit->normal.z;
-                /* MathInline_sqrtf written out: `len = MathInline_sqrtf(len);` does not match (12-27) */
-                if (len > 0.0f) {
-                    double guess = __frsqrte(len);
-                    volatile float y;
-
-                    guess = 0.5 * guess * (3.0 - len * (guess * guess));
-                    guess = 0.5 * guess * (3.0 - len * (guess * guess));
-                    guess = 0.5 * guess * (3.0 - len * (guess * guess));
-                    y = (float)(len * guess);
-                    len = y;
-                }
+                len = MathInline_sqrtf(hit->normal.x * hit->normal.x + hit->normal.y * hit->normal.y + hit->normal.z * hit->normal.z);
                 inv = 1.0f / len;
                 hit->normal.x *= inv;
                 hit->normal.y *= inv;

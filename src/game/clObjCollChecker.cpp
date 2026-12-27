@@ -10,7 +10,8 @@
 
 static inline void Col_Normalize(Vec *v) {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
-    /* MathInline_sqrtf written out: calling it does not match. */
+    /* MathInline_sqrtf written out: with the call only TestPair's four spill
+     * slots change places. */
     if (len > 0.0f) {
         volatile float y;
         double guess = __frsqrte(len);

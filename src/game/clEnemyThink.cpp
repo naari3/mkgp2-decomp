@@ -71,17 +71,6 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
 struct ItemVariants { int items[3]; };
 /* MathInline_sqrtf in place, written out: `value = MathInline_sqrtf(value)`
  * does not match. */
-static inline void ItemVectorLength(float &value) {
-    volatile float result;
-    if (value > 0.0f) {
-        double estimate = __frsqrte(value);
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        result = value * estimate;
-        value = result;
-    }
-}
 extern "C" const int kEnemyItemVariants[3];
 
 #include "game/clEnemyRunInterface.h"
@@ -593,9 +582,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     velocity.y = y;
     velocity.z = z;
     Vec3c direction(velocity.x, velocity.y, velocity.z);
-    float length = (float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
-                   (float)direction.z * (float)direction.z;
-    ItemVectorLength(length);
+    float length = MathInline_sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
+                   (float)direction.z * (float)direction.z);
     if (length <= 0.0f) {
         direction.z = 0.0f;
         direction.y = 0.0f;

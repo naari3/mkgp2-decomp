@@ -14214,3 +14214,12 @@ the plain form, but which plain form matters:
 | the same, stored | `x ? 1 : 0` (GameTestTopMenu_Page's `vsBonus`) |
 | `neg`, `andc`, `srwi 31` (`x > 0`) | `x > 0` returned (GlobalTimer_IsRunning); `x > 0 ? 1 : 0` when it goes into an int variable that is masked later (clCGame::SaveResult; plain `x > 0` leaves one more instruction) |
 | `srwi 31`, `addi -1`, `and` (negative to 0) | `x = x >= 0 ? x : 0;`. `if (x < 0) x = 0;` and `x < 0 ? 0 : x` branch (clCSSceneCardBrowse::DrawBasicData) |
+
+A square root spelled out over a variable (`len = x*x + y*y; if (len > 0.0f)
+{ ... __frsqrte ... len = y; }`) is the inline sqrtf **called with the whole
+expression**: `len = MathInline_sqrtf(x*x + y*y);`. `len = ...; len =
+MathInline_sqrtf(len);` leaves an extra register copy, which is why 13 copies
+of the body had stayed written out as "does not match" (Terrain, car,
+Vec3c.h, clEnemyThink, clEnemyRunInterface, KartMovement). When a statement
+stood between the sum and the root, it goes before both. clObjCollChecker's
+Col_Normalize is the one copy left (spill slots of TestPair).

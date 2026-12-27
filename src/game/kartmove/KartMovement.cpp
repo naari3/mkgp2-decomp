@@ -18,17 +18,7 @@ double sin(double);
 #include "game/kartmove/SpeedCurve.h"
 #include "game/kartmove/GroundHeight.h"
 
-#define KART_SPEED_ROOT(x) do { \
-    volatile float y; \
-    if ((x) > 0.0f) { \
-        double g = __frsqrte(x); \
-        g = 0.5 * g * (3.0 - (x) * (g * g)); \
-        g = 0.5 * g * (3.0 - (x) * (g * g)); \
-        g = 0.5 * g * (3.0 - (x) * (g * g)); \
-        y = (float)((x) * g); \
-        (x) = y; \
-    } \
-} while (0)
+#include "game/MathInline.h"
 
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
@@ -863,11 +853,9 @@ void KartMovement::UpdateGroundContact() {
         this->fallVelocity.y += 1.0f;
         if (this->fallVelocity.y > 0.0f) this->fallVelocity.y = 0.0f;
     }
-    float len = this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y);
-    KART_SPEED_ROOT(len);
+    float len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
     if (len > 0.0f) {
-        len = this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y);
-        KART_SPEED_ROOT(len);
+        len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
         if (len <= 0.0f) {
             this->groundNormal.z = 0.0f; this->groundNormal.y = 0.0f; this->groundNormal.x = 0.0f;
         } else {

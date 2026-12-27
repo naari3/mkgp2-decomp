@@ -50,29 +50,12 @@ inline float Car_Vec3CrossInPlace(Vec *a, const Vec *b) {
 
 inline float Car_Vec3Length(const Vec *v) {
     volatile float y;
-    float len = v->x * v->x + v->y * v->y + v->z * v->z;
-    if (len > 0.0f) {
-        double guess = __frsqrte(len);
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        y = (float)(len * guess);
-        len = y;
-    }
+    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     return len;
 }
 
 inline float Car_Vec3Normalize(Vec *v) {
-    float len = v->x * v->x + v->y * v->y + v->z * v->z;
-    if (len > 0.0f) {
-        volatile float y;
-        double guess = __frsqrte(len);
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        y = (float)(len * guess);
-        len = y;
-    }
+    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
         return 0.0f;
