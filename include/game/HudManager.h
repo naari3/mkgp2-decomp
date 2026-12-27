@@ -53,7 +53,7 @@ struct HudManager {
     int lap;
     float timeLeft;
     float bestLapTime; /* SetBestLapTime; no reader in this build */
-    float lapScale;
+    float lapTime;
     int style;
     HudPart *CreatePart(int idx, unsigned char force);
     void DrawMasked(unsigned int mask);
@@ -65,8 +65,8 @@ struct HudManager {
     }
     void HideAll();
     ~HudManager();
-    void SetLapScale(float v);
-    void SetSpeed(float v);
+    void SetLapTime(float v);
+    void SetTimeLeft(float v);
     void SetScale(float);
     void SetSpeedPercent(float);
     void SetKartSpeed(float);
