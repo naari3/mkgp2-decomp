@@ -13400,8 +13400,10 @@ identical card error checks and three copies of the fatal-error test under
 page-specific names. One static inline per helper, with every caller
 pointed at it, gave the same main.dol, and so did removing the empty
 `extern "C" { }` blocks whose includes had moved to headers (16 files).
-`python3 -I tools/merge_leftovers.py [--write] [FILE...]` reports both; it
-only removes the empty blocks. Bodies are compared as text, so copies that
+`python3 -I tools/merge_leftovers.py [--write] [FILE...]` reports both, and
+static inlines nothing calls (dropping those in 13 files also gave the same
+main.dol; ASSUMED CheckType/Probe helpers stay). It only removes the empty
+blocks. Bodies are compared as text, so copies that
 differ in braces or hex versus enum spelling (TestPage_DrawItems versus the
 page drawers, CardData_IsError) need a look by eye. Still reported outside
 lane 2's range: CarBodyDamage.cpp, TransitionEffect.cpp and KartMovement.cpp.
