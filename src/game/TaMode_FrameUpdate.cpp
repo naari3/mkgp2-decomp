@@ -192,7 +192,7 @@ void HitMessageOverlay_Destroy(void); /* game/HitMessageOverlay.h with the defin
 #include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
 /* kept local: with game/CoinSystem.h in place of the local copies this unit does not build */
-void CoinSystem_Shutdown(void);
+#include "game/types/clCSPlayDemoDeleteView.h"
 #include "game/CalcSoundDirection.h"
 #include "game/SceneDrawList.h"
 /* kept local: with game/clRom.h in place of the local copies this unit does not build */
