@@ -13727,3 +13727,27 @@ not.
 Units with their own teSingleton template (car.cpp, RankLog.cpp) define
 TESINGLETON_OWN before RankLog.h / TransitionEffect.h, which then only
 forward-declare the class.
+
+## A type name out of order can mean two files (12-27, fable thread)
+
+clMnPopup.cpp needed a data_order entry: "clMnTaskManager" stood before its
+base's name, with 4 zero bytes in front, and the next unit's .rodata had to
+be forced to 4-byte alignment. No arrangement of one file gave that. All
+three are the marks of a file boundary at 0x803C2548:
+
+- An 8-aligned string after a gap that 4-byte alignment does not explain is
+  the start of a file's .rodata.
+- The next unit's section then does not start 8-aligned: its functions belong
+  to the same file (here clMnTaskManager and clMnTaskInterface, 6 functions
+  in one deferred file, whose tables, records and names then come out in the
+  target's order).
+- The first half must not keep the type names it also makes. The linker
+  drops an unused string only from a unit without a pooled constant section
+  (`...rodata.0` in the relocations). In the merged unit three text getters
+  used the pool and every other function addressed its strings one by one, so
+  those getters and their tables are a file too (clMnPopupText.cpp).
+
+So where a unit mixes pooled and single-string functions, or a `#align4` key
+stands in tools/extab_user_renames.json, look for a wrong file boundary
+before the source. Left with that key: csSceneCoinMilage, clCGameDemoDK,
+clRsContinue, DbgMenu, GameMode_TitleSelect.

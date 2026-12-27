@@ -4,10 +4,11 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+#include "game/clMnPopupText.h"
 #include "game/types/FlowSceneList.h"
 
 /* The messages MsgPopup_Open shows: indexes into g_popupTextJp /
- * g_popupTextEn (clMnPopup.cpp), four lines each, named after the text.
+ * g_popupTextEn (clMnPopupText.cpp), four lines each, named after the text.
  * The A..D sets are the same texts for different card errors. */
 enum PopupMsg {
     POPUP_CARD_OUT = 0,             /* the card is dispensed */
@@ -67,10 +68,6 @@ void clMnTaskManager_Kill(FlowSceneList *, int);
 extern "C" {
 #endif
 
-int YesNo_GetButtonRes(int msg);
-int YesNo_GetButtonResAlt(int msg);
-const char *YesNo_GetText(int msg, int line);
-const char *YesNo_GetTextAlt(int msg, int line);
 void clMnPopupManager_Load(int);
 
 #ifdef __cplusplus

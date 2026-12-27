@@ -14,9 +14,9 @@ rule (docs/matching_rules.md §0).
 
 An object whose original place was 8-aligned and whose own size (the symbol's
 st_size, not the padding after it) is a multiple of 8 keeps 8-byte alignment;
-when it lands on a 4-byte boundary, 4 zero bytes go in front of it, and a run that ends its section may then grow the section
-(game/clMnPopup.cpp: the 16-byte "clMnTaskManager" name moves in front of the
-template base's name, as in the target).
+when it lands on a 4-byte boundary, 4 zero bytes go in front of it, and a run that ends its section may then grow the section.
+Before relying on that, check for a file boundary there: .rodata starts
+8-aligned (docs/thread_tips.md, "A type name out of order can mean two files").
 
 The order is declared per TU and section in tools/data_order.json:
 

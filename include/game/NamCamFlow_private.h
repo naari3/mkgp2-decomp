@@ -185,6 +185,6 @@ void TexMgr_SetScale(TextManager *, float, float);
 extern const char lbl_806DA5AC[1];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
 extern const int g_namCamMenuTimeShort, g_namCamMenuTime;
-extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopup.cpp */
+extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */
 }
 #endif

@@ -1,5 +1,5 @@
 /*
- * clMnLabel @ 0x80202180..0x80202BCC: the menu's title label (one of the
+ * clMnLabel @ 0x80202180..0x80202CC0: the menu's title label (one of the
  * kMnLabelResIds sprites). clMnLabel_Select switches it, sliding the old
  * title out and the new one in; the card menu (clMnCardT0) picks 0x10..0x12.
  */
@@ -7,7 +7,9 @@
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/FlowCountdown.h"
 #include "game/GameIds.h"
+#include "game/clMnLabel.h"
 #include "game/types/clMnTaskInterface.h"
+#include "game/types/clMnTaskManager.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 extern "C" const unsigned int kMnLabelResIds[22] = {
@@ -15,7 +17,7 @@ extern "C" const unsigned int kMnLabelResIds[22] = {
     0x8B3, 0x8B4, 0x8B5, 0x8B6, 0x8B7, 0x8B8, 0x8B9, 0x8BA, 0x8BB, 0x8BC, 0x1ADB
 };
 extern "C" {
-FlowSceneList *g_labelTasks;
+clMnTaskManager *g_labelTasks;
 int g_labelLayer;
 }
 
@@ -192,4 +194,25 @@ extern "C" int clMnLabel_Add(int cur) {
     int layer = g_labelLayer;
     g_labelTasks->Add(new clMnLabel(cur, layer, 0), 2);
     return 1;
+}
+
+extern "C" void clMnLabelManager_Free(void) {
+    if (g_labelTasks) {
+        delete g_labelTasks;
+        g_labelTasks = 0;
+    }
+    g_labelLayer = 0;
+    ReleaseResource(0x867);
+    ReleaseResource(0x868);
+    ReleaseResource(0x8A9);
+}
+
+extern "C" void clMnLabelManager_Load(int layer) {
+    if (g_labelTasks == 0) {
+        g_labelTasks = new clMnTaskManager;
+    }
+    g_labelLayer = layer;
+    PreloadResource(0x867);
+    PreloadResource(0x868);
+    PreloadResource(0x8A9);
 }

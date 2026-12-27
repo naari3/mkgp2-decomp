@@ -27,9 +27,6 @@ extern int g_cardMode;
 void card_force_backup_now(void);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
 void clMnSetting_SetCup(clMnSetting *mgr, int cup);
-void clMnLabelManager_Free(void);
-void clMnLabelManager_Load(int layer);
-int clMnLabel_Add(int cur);
 clMnTaskInterface *clMnBackTask_Create(int id);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"

@@ -3848,3 +3848,11 @@ class StrPcb moved from game/StrPcbLifetimePrivate.h to game/types/StrPcb.h; tha
 game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 - 2026-12-27 lane 3: DriveBehavior::GetWpType9Flag -> IsNoSpin, member flag15 -> noSpin (set by drive type 9; while set clEnemyThink keeps the run interface's grounded flag off, so StartSpin does nothing)
 - 2026-12-27 lane 3: DriveBehavior::HandleWpType -> ApplyDriveType; DriveBehavior::waypoint and DriveStep::waypoint -> item (the value is an item id, the index of g_enemyItemTable, not a waypoint)
+
+### clMnPopup.cpp split (2026-12-27)
+
+- clMnLabelManager_Free, clMnLabelManager_Load: moved to src/game/clMnLabel.cpp.
+- MsgPopup_GetText, MsgPopup_GetBadge, YesNo_GetText, YesNo_GetTextAlt,
+  YesNo_GetButtonRes, YesNo_GetButtonResAlt and all message tables: moved to
+  the new src/game/clMnPopupText.cpp (header game/clMnPopupText.h).
+- clMnTaskManager::Sort/Draw/Update/Kill: moved to src/game/clMnTaskInterface.cpp.

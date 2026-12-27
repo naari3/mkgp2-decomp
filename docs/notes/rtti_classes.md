@@ -2164,6 +2164,20 @@ RTTI records, the three names, and the weak `VHolder<PathFollower>` dtor.
 
 ### clMnPopup: 12 units merged into clMnPopup.cpp (lane 2, landed 2026-12-01)
 
+**Split again on 2026-12-27.** The range is parts of four files, and with
+them the type-name order comes out by itself (the data_order.json entry and
+its fakematch mark are gone):
+
+| File | .text | .rodata |
+|---|---|---|
+| clMnLabel.cpp (its last two functions, free/load) | ..0x80202CC0 | ..0x803C038C |
+| clMnPopupText.cpp (tables and their getters) | 0x80202CC0..0x80202F54 | 0x803C0390..0x803C24C8 |
+| clMnPopup.cpp (window and service) | 0x80202F54..0x802041C4 | 0x803C24C8..0x803C2548 |
+| clMnTaskInterface.cpp (clMnTaskManager, clMnTaskInterface) | 0x802041C4..0x80204474 | 0x803C2548..0x803C25A8 |
+
+How it showed: docs/thread_tips.md, "A type name out of order can mean two
+files". The notes below describe the merged unit.
+
 `game/clMnPopup.cpp` replaces `anon_80202BCC*.cpp`, `anon_8020314C*.cpp`
 and `anon_80203EA0*.cpp` except `anon_80203EA0_m2.cpp` (0x80202BCC..
 0x802043EC). Real classes clMnPopup and clMnPopupCoin (on the real
