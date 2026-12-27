@@ -536,8 +536,6 @@ C_REGION_END
  */
 
 
-/* TOP-END */
-
 extern "C" {
 
 }
@@ -610,8 +608,6 @@ C_REGION_END
 /*
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
-
-/* TOP-END */
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"

@@ -26,8 +26,6 @@ struct Occluder {
 #include "game/types/HSD_PObj.h"
 #include "game/types/HSD_JObj.h"
 
-/* TOP-END */
-
 extern "C" {
 float (*g_cullViewMtx)[4];
 CameraFrustum *g_cullFrustum;

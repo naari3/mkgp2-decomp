@@ -39,8 +39,6 @@ struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeG
 #include "game/types/clCGameDK.h"
 
 
-/* TOP-END */
-
 extern "C" {
 
 #include "game/clGame.h"
