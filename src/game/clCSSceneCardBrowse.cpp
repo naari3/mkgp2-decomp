@@ -88,23 +88,22 @@ static inline InputPlayer *player0(void)
     return GetInputManager()->GetPlayer(0);
 }
 
-static inline void DrawPage(clCSSceneCardBrowse *self, int page, int layer, float x, float y, float alpha)
-{
+inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y, float alpha) {
     switch (page) {
     case clCSSceneCardBrowse::PAGE_BASIC:
-        self->DrawBasicData(layer, x, y, alpha);
+        this->DrawBasicData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_ITEM:
-        self->DrawItemData(layer, x, y, alpha);
+        this->DrawItemData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_GRANDPRIX:
-        self->DrawGrandPrixData(layer, x, y, alpha);
+        this->DrawGrandPrixData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_VERSUS:
-        self->DrawVersusData(layer, x, y, alpha);
+        this->DrawVersusData(layer, x, y, alpha);
         break;
     case clCSSceneCardBrowse::PAGE_TIMEATTACK:
-        self->DrawTimeAttackData(layer, x, y, alpha);
+        this->DrawTimeAttackData(layer, x, y, alpha);
         break;
     }
 }
@@ -912,7 +911,7 @@ void clCSSceneCardBrowse::Update()
     case STATE_FADE_IN:
         timer += 1.0f;
         t = timer / 30.0f;
-        DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
+        DrawPage(page, 1, 0.0f, 0.0f, 1.0f);
         DrawScreenFill(2, 0.0f, 0.0f, 0.0f, 1.0f - t);
         if (timer >= 30.0f) {
             state = STATE_BROWSE;
@@ -921,14 +920,14 @@ void clCSSceneCardBrowse::Update()
         break;
     case STATE_BROWSE:
         UpdatePage(page);
-        DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
+        DrawPage(page, 1, 0.0f, 0.0f, 1.0f);
         break;
     case STATE_SLIDE:
         timer += 1.0f;
         t = timer / 15.0f;
-        DrawPage(this, nextPage, 1, 0.0f, 0.0f, t);
+        DrawPage(nextPage, 1, 0.0f, 0.0f, t);
         Draw2D_Sprite(1, 318.0f - 640.0f * t, 262.0f, 0x63f, 0);
-        DrawPage(this, page, 2, -640.0f * t, 0.0f, 1.0f);
+        DrawPage(page, 2, -640.0f * t, 0.0f, 1.0f);
         if (timer >= 15.0f) {
             page = nextPage;
             state = STATE_BROWSE;
@@ -936,14 +935,14 @@ void clCSSceneCardBrowse::Update()
         }
         break;
     case STATE_LEAVE:
-        DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
+        DrawPage(page, 1, 0.0f, 0.0f, 1.0f);
         state = STATE_FADE_OUT;
         timer = 0.0f;
         break;
     case STATE_FADE_OUT:
         timer += 1.0f;
         t = timer / 30.0f;
-        DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
+        DrawPage(page, 1, 0.0f, 0.0f, 1.0f);
         DrawScreenFill(2, 0.0f, 0.0f, 0.0f, t);
         if (timer >= 30.0f) {
             done = 1;

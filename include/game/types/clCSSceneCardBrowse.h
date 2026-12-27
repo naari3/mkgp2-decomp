@@ -65,5 +65,6 @@ struct clCSSceneCardBrowse : clSceneInterface {
     void DrawGrandPrixData(int layer, float x, float y, float alpha);
     void DrawItemData(int layer, float x, float y, float alpha);
     void DrawBasicData(int layer, float x, float y, float alpha);
+    void DrawPage(int page, int layer, float x, float y, float alpha);
 };
 #endif

@@ -71,5 +71,6 @@ struct clMnCardT01 : clMnCardT0Interface {
     void ChooseNo();
     void ChooseYes();
     void Select();
+    void StepSaveFade(InputState *input);
 };
 #endif

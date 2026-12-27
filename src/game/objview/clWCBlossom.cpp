@@ -67,30 +67,30 @@ extern "C" {
 float Saturate_Double(float, float, float);
 }
 
-static inline BlossomPetal *FindFreeParticle(clWCBlossom *self) {
-    for (BlossomPetal *p = self->particles; p < self->particles + 70; p++) {
+inline BlossomPetal * clWCBlossom::FindFreeParticle() {
+    for (BlossomPetal *p = this->particles; p < this->particles + 70; p++) {
         if (-1.0f == p->age) return p;
     }
     return 0;
 }
-static inline float PositionRandom(clWCBlossom *self, float scale, float base) {
-    if (self->positionRandom >= 64) self->positionRandom = 0;
-    return scale * g_randTable64[self->positionRandom++] + base;
+inline float clWCBlossom::PositionRandom(float scale, float base) {
+    if (this->positionRandom >= 64) this->positionRandom = 0;
+    return scale * g_randTable64[this->positionRandom++] + base;
 }
 
-static inline float VelocityRandom(clWCBlossom *self, float scale, float base) {
-    if (self->velocityRandom >= 48) self->velocityRandom = 0;
-    return scale * g_randTable48[self->velocityRandom++] + base;
+inline float clWCBlossom::VelocityRandom(float scale, float base) {
+    if (this->velocityRandom >= 48) this->velocityRandom = 0;
+    return scale * g_randTable48[this->velocityRandom++] + base;
 }
 
-static inline float SpinRandom(clWCBlossom *self, float scale, float base) {
-    if (self->spinRandom >= 48) self->spinRandom = 0;
-    return scale * g_randTable48[self->spinRandom++] + base;
+inline float clWCBlossom::SpinRandom(float scale, float base) {
+    if (this->spinRandom >= 48) this->spinRandom = 0;
+    return scale * g_randTable48[this->spinRandom++] + base;
 }
 
-static inline float PhaseRandom(clWCBlossom *self, float scale, float base) {
-    if (self->phaseRandom >= 48) self->phaseRandom = 0;
-    return scale * g_randTable48[self->phaseRandom++] + base;
+inline float clWCBlossom::PhaseRandom(float scale, float base) {
+    if (this->phaseRandom >= 48) this->phaseRandom = 0;
+    return scale * g_randTable48[this->phaseRandom++] + base;
 }
 
 void clWCBlossom::Update() {
@@ -109,28 +109,28 @@ void clWCBlossom::Update() {
         float distance = PSVECSquareMag(&delta);
         float facing = PSVECDotProduct(&delta, &this->directions[i].direction);
         if (distance < 9000000.0f && facing >= 0.0f) {
-            BlossomPetal *p = FindFreeParticle(this);
+            BlossomPetal *p = FindFreeParticle();
             if (p != 0) {
                 p->age = 0.0f;
-                p->position.x = PositionRandom(this, 50.0f, -25.0f) + kBlossomEmitters[i].start.x;
-                p->position.y = PositionRandom(this, 40.0f, -20.0f) + kBlossomEmitters[i].start.y;
-                p->position.z = PositionRandom(this, 50.0f, -25.0f) + kBlossomEmitters[i].start.z;
+                p->position.x = PositionRandom(50.0f, -25.0f) + kBlossomEmitters[i].start.x;
+                p->position.y = PositionRandom(40.0f, -20.0f) + kBlossomEmitters[i].start.y;
+                p->position.z = PositionRandom(50.0f, -25.0f) + kBlossomEmitters[i].start.z;
                 p->rotation.x = 0.0f;
                 p->rotation.y = 0.0f;
                 p->rotation.z = 0.0f;
                 p->alpha = 1.0f;
-                p->ageStep = VelocityRandom(this, 1.5f, 1.5f);
+                p->ageStep = VelocityRandom(1.5f, 1.5f);
                 p->velocity.x = p->ageStep * this->directions[i].direction.x;
                 p->velocity.y = p->ageStep * this->directions[i].direction.y;
                 p->velocity.z = p->ageStep * this->directions[i].direction.z;
-                PSMTXRotRad(rotation, 'Y', VelocityRandom(this, 1.0f, -0.5f));
+                PSMTXRotRad(rotation, 'Y', VelocityRandom(1.0f, -0.5f));
                 PSMTXMultVec(rotation, &p->velocity, &p->velocity);
-                p->spin.x = SpinRandom(this, 0.2f, -0.1f);
-                p->spin.y = SpinRandom(this, 0.2f, -0.1f);
-                p->spin.z = SpinRandom(this, 0.2f, -0.1f);
-                p->sway = PhaseRandom(this, 1.0f, 0.0f);
-                p->phase = PhaseRandom(this, 360.0f, 0.0f);
-                p->phaseStep = PhaseRandom(this, 5.0f, 3.0f);
+                p->spin.x = SpinRandom(0.2f, -0.1f);
+                p->spin.y = SpinRandom(0.2f, -0.1f);
+                p->spin.z = SpinRandom(0.2f, -0.1f);
+                p->sway = PhaseRandom(1.0f, 0.0f);
+                p->phase = PhaseRandom(360.0f, 0.0f);
+                p->phaseStep = PhaseRandom(5.0f, 3.0f);
             }
             if (this->cooldownRandom >= 64) this->cooldownRandom = 0;
             this->directions[i].cooldown = (int)(3.0f * g_randTable64[this->cooldownRandom++] + 7.0f);

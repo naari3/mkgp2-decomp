@@ -257,11 +257,11 @@ static const int taRounds[8][2] = {
 {0x1e6b, 0x1e6d},
 {0x1e67, 0x1e69}
 };
-static inline void SetTrackLabels(clFlowTaPlease *self, unsigned int round, int cup) {
-    self->sprite->SetAnimParam(0xA9C,(short)taLabels[cup][round][0]);
-    self->sprite->SetAnimParam(0xA9D,(short)taLabels[cup][round][1]);
-    self->sprite->SetAnimParam(0x1E5B,(short)taRounds[cup][round]);
-    self->sprite->SetAnimParam(0x1AB4,(short)taSymbols[cup][round]);
+inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
+    this->sprite->SetAnimParam(0xA9C,(short)taLabels[cup][round][0]);
+    this->sprite->SetAnimParam(0xA9D,(short)taLabels[cup][round][1]);
+    this->sprite->SetAnimParam(0x1E5B,(short)taRounds[cup][round]);
+    this->sprite->SetAnimParam(0x1AB4,(short)taSymbols[cup][round]);
 }
 inline void C8SetDigit(Sprite *s, int value, short *digit) { s->SetAnimParam(*digit,(short)(value+0x1A9A)); }
 clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
@@ -284,7 +284,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     params[3]=sprite->FindParam(0x1ED3);
     *params[1]=0x2901;
     *params[3]=0x23E5;
-    SetTrackLabels(this,g_longRoundFlag,g_cupId-1);
+    SetTrackLabels(g_longRoundFlag,g_cupId-1);
     float time=TaRecord_GetTime_Current(0);
     short *digit0=sprite->FindParam(0x1A9A);
     short *digit1=sprite->FindParam(0x1A9B);
@@ -348,13 +348,13 @@ static inline void EnterRace(int seed) {
     g_playerData.lastCharacter = g_characterId;
     FlowCoinDisplay_Show(-1);
 }
-static inline void UpdateFade(clFlowTaPlease *self) {
+inline void clFlowTaPlease::UpdateFade() {
     bool pressed = MenuInput_Get()->held == 1;
-    self->frames++;
-    if (self->frames == 100) SetRumbleOutput(0, 1);
-    if ((self->frames >= 240 || (pressed && self->frames >= 120)) && !self->leaving) {
-        self->leaving = 1;
-        self->frames = 0;
+    this->frames++;
+    if (this->frames == 100) SetRumbleOutput(0, 1);
+    if ((this->frames >= 240 || (pressed && this->frames >= 120)) && !this->leaving) {
+        this->leaving = 1;
+        this->frames = 0;
         SetRumbleOutput(0, 0);
     }
 }
@@ -387,7 +387,7 @@ int clFlowTaPlease::Update() {
         ((Sprite *)badge->sprite)->AdvanceAnim(0.0165f);
     }
     if (this->selection != -1) return this->selection;
-    UpdateFade(this);
+    UpdateFade();
     if (this->leaving == 1 && this->frames > 30.0f) {
         EnterRace(RaceSlot_FillRandomCpus(0, g_characterId, 0));
         this->selection = FLOW_FINISHED;

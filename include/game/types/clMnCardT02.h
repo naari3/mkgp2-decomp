@@ -46,5 +46,6 @@ struct clMnCardT02 : clMnCardT0Interface {
     char pad42[2];
     int lightTimer;
     clMnCardT02(int mode, int id);
+    unsigned char CardCreditReady();
 };
 #endif

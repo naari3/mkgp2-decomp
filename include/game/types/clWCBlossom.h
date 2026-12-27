@@ -42,6 +42,11 @@ struct clWCBlossom : clMapEffectParts {
     virtual ~clWCBlossom();
     virtual void Update();
     virtual void Draw();
+    BlossomPetal *FindFreeParticle();
+    float PositionRandom(float scale, float base);
+    float VelocityRandom(float scale, float base);
+    float SpinRandom(float scale, float base);
+    float PhaseRandom(float scale, float base);
 };
 
 #endif /* GAME_TYPES_CLWCBLOSSOM_H */

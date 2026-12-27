@@ -23,11 +23,11 @@ int g_cardT02WaitStep;
 #include "game/UISeHelpers.h"
 }
 
-static inline unsigned char CardCreditReady(clMnCardT02 *self) {
+inline unsigned char clMnCardT02::CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCoinsNeeded(self->slot) == 0) {
+    if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
         return 1;
     }
     return 0;
@@ -69,7 +69,7 @@ void clMnCardT02::Select() {
         timer = 1201;
     }
     this->coins = coins;
-    unsigned char ready = CardCreditReady(this);
+    unsigned char ready = CardCreditReady();
     if (ready && creditReady != ready && !readyShown && cursor > 0) {
         fader->Set(0, 15, 15);
         readyShown = 1;
@@ -336,7 +336,7 @@ void clMnCardT02::Update() {
                 timer = 1201;
             }
             this->coins = coins;
-            creditReady = CardCreditReady(this);
+            creditReady = CardCreditReady();
             this->state = STATE_MAIN;
         }
         break;

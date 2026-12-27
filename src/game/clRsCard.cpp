@@ -192,48 +192,48 @@ extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
 
 clRsCardT1::~clRsCardT1() { list->KillAll(); }
 
-static inline void SetError(clRsCardT1 *self, int error) {
+inline void clRsCardT1::SetError(int error) {
     switch (error) {
     case CARDRW_ERR_WRITE:
-        self->error = CARDRW_ERR_WRITE;
-        self->phase = clRsCardT1::PHASE_ERROR;
+        this->error = CARDRW_ERR_WRITE;
+        this->phase = clRsCardT1::PHASE_ERROR;
         break;
     case CARDRW_ERR_JAM:
-        self->error = CARDRW_ERR_JAM;
-        self->phase = clRsCardT1::PHASE_ERROR;
+        this->error = CARDRW_ERR_JAM;
+        this->phase = clRsCardT1::PHASE_ERROR;
         break;
     case CARDRW_ERR_PRINTER:
-        self->error = CARDRW_ERR_PRINTER;
-        self->phase = clRsCardT1::PHASE_ERROR;
+        this->error = CARDRW_ERR_PRINTER;
+        this->phase = clRsCardT1::PHASE_ERROR;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
     case 255:
-        self->error = CARDRW_ERR_SYSTEM;
-        self->phase = clRsCardT1::PHASE_ERROR;
+        this->error = CARDRW_ERR_SYSTEM;
+        this->phase = clRsCardT1::PHASE_ERROR;
         break;
     case CARDRW_ERR_LINK:
-        self->error = CARDRW_ERR_LINK;
-        self->phase = clRsCardT1::PHASE_ERROR;
+        this->error = CARDRW_ERR_LINK;
+        this->phase = clRsCardT1::PHASE_ERROR;
         break;
     }
 }
 void clRsCardT1::CheckErrors() {
     if (CardSession_IsFinished() == 1) {
         if (phase != PHASE_ERROR) {
-            SetError(this, Sci2Card_GetPrintErrorCode());
+            SetError(Sci2Card_GetPrintErrorCode());
         }
         if (phase != PHASE_ERROR) {
-            SetError(this, CardSession_GetRwError());
+            SetError(CardSession_GetRwError());
         }
         if (phase != PHASE_ERROR) {
-            SetError(this, CardSession_GetEjectError());
+            SetError(CardSession_GetEjectError());
         }
         if (phase != PHASE_ERROR && card_is_ejected()) {
             phase = PHASE_WAIT_EJECT;
         }
     } else if (CardSession_IsRwDone() == 1) {
-        SetError(this, CardSession_GetRwError());
+        SetError(CardSession_GetRwError());
     }
     switch (card_rw_get_substate()) {
     case CARDCMD_WRITE:

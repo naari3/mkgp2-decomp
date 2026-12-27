@@ -147,13 +147,13 @@ static int CheckDecide(clFlowRound *self);
 static void UpdateTile(clFlowRound *self, int j);
 static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale);
 
-static inline void SetTitle(clFlowRound *self, int idx) {
-    if (self->title != 0 && self->titleState == 1) {
-        self->titleIndex = idx;
-        self->title->SetupAnim(0x1BF, 0, 0);
-        self->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        self->title->Preload();
-        self->title->SetFlag(1);
+inline void clFlowRound::SetTitle(int idx) {
+    if (this->title != 0 && this->titleState == 1) {
+        this->titleIndex = idx;
+        this->title->SetupAnim(0x1BF, 0, 0);
+        this->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        this->title->Preload();
+        this->title->SetFlag(1);
     }
 }
 
@@ -416,7 +416,7 @@ int clFlowRound::Update() {
             this->SetTileState(prev, TILE_UNSELECTED);
             this->SetTileState(this->round, TILE_SELECTED);
             PlaceArrows(this);
-            SetTitle(this, this->round);
+            SetTitle(this->round);
             PlaySelectChangeSE();
             flag = this->modeFlag;
             if (flag != 0) {
@@ -547,7 +547,7 @@ int clFlowRound::Update() {
     if (this->title != 0 && this->title->AdvanceAnim(0.0165f) == 0) {
         if (this->titleState == 0) {
             this->titleState++;
-            SetTitle(this, this->titleIndex);
+            SetTitle(this->titleIndex);
         }
         if (this->titleState == 2) {
             delete this->title;
