@@ -1,11 +1,11 @@
+/* clObjCollChecker and CollisionObject, 0x80207E3C..0x80209330: the
+ * sphere/box overlap tests, the pair test and the per-frame update of the
+ * collision lists, and the collision object setters. */
 #define CLOBJCOLLCHECKER_OWNER
 #include "game/clObjCollChecker.h"
 #include "game/Collision.h"
 #include "game/CollisionObjectPrivate.h"
 
-/* clObjCollChecker and CollisionObject, 0x80207E3C..0x80209330: the
- * sphere/box overlap tests, the pair test and the per-frame update of the
- * collision lists, and the collision object setters. */
 
 #include "game/MathInline.h"
 

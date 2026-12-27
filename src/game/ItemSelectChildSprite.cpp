@@ -1,3 +1,4 @@
+/* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -5,7 +6,6 @@
 #include "game/KartChoiceOwnerPrivate.h"
 #include "game/clGame.h"
 
-/* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 
 extern "C" {
 #include "game/ItemTables.h"
