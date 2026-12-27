@@ -192,6 +192,8 @@ extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 #include "game/TransitionEffect.h"
 #include "game/MemoryManager_Alloc.h"
 
+/* clCamera::ApplyViewport and ::LinePath_Step (Scene3D.c), called from
+ * this C unit by their linker names */
 void CObj_ApplyViewport(void *cobj, Vec3f *pos);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 /* see CObj_GetEyePosition */

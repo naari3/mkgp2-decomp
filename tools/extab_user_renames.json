@@ -11207,7 +11207,6 @@
     "@3296": "@eti_8001FFD0"
   },
   "src/game/Item.c": {
-    "Item_BuildOrUpdateAttachTransform_p8": "Item_BuildOrUpdateAttachTransform",
     "@201": "@etb_8000B35C",
     "@202": "@eti_80023A20",
     "@218": "@etb_8000B364",

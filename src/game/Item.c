@@ -977,10 +977,8 @@ static inline float Item_HeldHeightForChara(int chara)
 }
 typedef float Matrix4[4][4];
 typedef float Matrix3x4[3][4];
-extern void Item_BuildOrUpdateAttachTransform_p8(Matrix4 out,
-void *attachment,
-void *driver);
-void Item_RenderFlyingFromKart(ItemObject *item, void *attachment,
+void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart);
+void Item_RenderFlyingFromKart(ItemObject *item, ItemObject *attachment,
 int mode, float height, float yaw, float scale)
 {
     Matrix4 attachmentTransform;
@@ -999,7 +997,7 @@ int mode, float height, float yaw, float scale)
         break;
     }
     item->scale = scale;
-    Item_BuildOrUpdateAttachTransform_p8(attachmentTransform, attachment,
+    Item_BuildOrUpdateAttachTransform(attachmentTransform, attachment,
         item->common.driver);
     Matrix4_Identity(localTransform);
     Mtx44_Scale_Uniform(item->scale, localTransform, localTransform);
