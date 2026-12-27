@@ -25,7 +25,7 @@ void DVDClose(DVDFileInfo *); /* dolphin/dvd.h needs MSL's stdarg.h, not on the 
 unsigned char DVDLoad_ReadChunkHandle(DVDFileInfo *, void *, unsigned int, unsigned int, int);
 void ZlibInflate_BufferToBuffer(void *, void *, unsigned int); /* defined as void *(const unsigned char *, void *, int); this unit calls it with these types */
 /* dolphin/os/OSCache.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-void DCFlushRange(void *, unsigned int); /* dolphin/os/OSCache.h needs MSL's stdarg.h, not on the game units' include path */
+#include "dolphin/os/OSCache.h"
 #include "game/Debug.h"
 /* dolphin/gx/GXTexture.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 void GXInitTlutObj(void *tlut, void *data, int format, unsigned short count); /* dolphin/gx/GXTexture.h needs MSL's stdarg.h, not on the game units' include path */
