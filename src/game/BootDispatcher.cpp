@@ -28,7 +28,7 @@ int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 void *AmBoot_GetRenderMode(int); /* amboot.c returns a const GXRenderModeObj *, and dolphin's GX headers clash with this unit's own GXTexObj; triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
-/* kept local: with triforce/amsys.h in place of the local copies this unit does not build */
+/* triforce/amsys.h returns an AmInfo *; this unit reads it as its BootState view */
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"

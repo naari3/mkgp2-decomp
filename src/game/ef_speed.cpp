@@ -4,7 +4,7 @@
 
 extern "C" {
 #include "game/car.h"
-/* kept local: with game/MemoryManager_Alloc.h in place of the local copies this unit does not build */
+/* game/MemoryManager_Alloc.h declares it with another type ("illegal function overloading") */
 void MemoryManager_TimedFree(void *p);
 }
 

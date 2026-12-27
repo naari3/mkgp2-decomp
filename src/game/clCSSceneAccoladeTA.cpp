@@ -610,12 +610,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     noRecord = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;
     time = g_totalRaceTime;
-    name.c[0] = 0;
-    name.c[1] = 0;
-    name.c[2] = 0;
-    name.c[3] = 0;
-    name.c[4] = 0;
-    name.c[5] = 0;
+    for (int k = 0; k < 6; k++) name.c[k] = 0;
     best = time;
     g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId, 1000.0f * g_totalRaceTime);
     if (TaPassword_GetText() != 0) {

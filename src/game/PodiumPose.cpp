@@ -398,12 +398,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = 0;
     cam = 0;
     lights = 0;
-    chars[0] = 0;
-    chars[1] = 0;
-    chars[2] = 0;
-    chars[3] = 0;
-    chars[4] = 0;
-    chars[5] = 0;
+    for (int k = 0; k < 6; k++) chars[k] = 0;
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(0x10);
     stage->SetFlags(0x40000000, 0);

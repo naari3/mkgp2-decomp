@@ -583,10 +583,7 @@ void RefillChoice::Update() {
             groups[0]->sprite->alpha = fade;
             int alpha = 255.0f * fade;
             unsigned int color = 0xffffff00 | (alpha & 0xff);
-            text[0]->color = color;
-            text[1]->color = color;
-            text[2]->color = color;
-            text[3]->color = color;
+            for (int k = 0; k < 4; k++) text[k]->color = color;
             text[0]->color = 0xe0202000 | (alpha & 0xff);
         }
     }
@@ -595,10 +592,7 @@ void RefillChoice::Update() {
         else groups[0]->Reload(0x1a3);
         phase = 0;
         groups[0]->sprite->alpha = 0.0f;
-        text[0]->color = 0xffffff00;
-        text[1]->color = 0xffffff00;
-        text[2]->color = 0xffffff00;
-        text[3]->color = 0xffffff00;
+        for (int k = 0; k < 4; k++) text[k]->color = 0xffffff00;
     }
     struct SpriteAnimHandle **group;
     const float *xs;
@@ -766,13 +760,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             SpriteHandle_SetActiveFlag(self->handle, 0);
         }
         if (self->timer == 22) {
-            self->groups[0]->sprite->alpha = 0.0f;
-            self->groups[1]->sprite->alpha = 0.0f;
-            self->groups[2]->sprite->alpha = 0.0f;
-            self->groups[3]->sprite->alpha = 0.0f;
-            self->groups[4]->sprite->alpha = 0.0f;
-            self->groups[5]->sprite->alpha = 0.0f;
-            self->groups[6]->sprite->alpha = 0.0f;
+            for (int k = 0; k < 7; k++) self->groups[k]->sprite->alpha = 0.0f;
             SpriteHandle_SetActiveFlag(self->handle, 0);
             self->done = 1;
             self->phase = ItemGridState::PHASE_DONE;
@@ -794,13 +782,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
     SpriteGroup_CreateOrInit(&self->groups[4], &sItemGridGroup4Id, 0, 320.0f, 326.0f);
     SpriteGroup_CreateOrInit(&self->groups[5], &sItemGridGroup5Id, 0, 522.0f, 326.0f);
     SpriteGroup_CreateOrInit(&self->groups[6], &sItemGridGroup6Id, 1, 310.0f, 163.0f);
-    self->groups[0]->sprite->layer = 6;
-    self->groups[1]->sprite->layer = 6;
-    self->groups[2]->sprite->layer = 6;
-    self->groups[3]->sprite->layer = 6;
-    self->groups[4]->sprite->layer = 6;
-    self->groups[5]->sprite->layer = 6;
-    self->groups[6]->sprite->layer = 6;
+    for (int k = 0; k < 7; k++) self->groups[k]->sprite->layer = 6;
     self->groups[2]->sprite->SetScale(0.8f);
     self->groups[6]->sprite->SetScale(0.6f);
     self->groups[3]->SetAnimParamCached(0x13b9, self->resources[0]);
@@ -1168,10 +1150,7 @@ clFlowItem::clFlowItem() {
         desc.x = 320.0f;
         desc.y = 240.0f;
         desc.z = 1.0f;
-        desc.colors[0] = 0;
-        desc.colors[1] = 0;
-        desc.colors[2] = 0;
-        desc.colors[3] = 0;
+        for (int k = 0; k < 4; k++) desc.colors[k] = 0;
         this->hudSpr[2] = SpriteHandle_CreateDefault(&desc, 5);
         SpriteHandle_SetActiveFlag(this->hudSpr[2], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[2]);
@@ -1183,10 +1162,7 @@ clFlowItem::clFlowItem() {
         desc.x = 320.0f;
         desc.y = 240.0f;
         desc.z = 1.0f;
-        desc.colors[0] = 0;
-        desc.colors[1] = 0;
-        desc.colors[2] = 0;
-        desc.colors[3] = 0;
+        for (int k = 0; k < 4; k++) desc.colors[k] = 0;
         this->hudSpr[3] = SpriteHandle_CreateDefault(&desc, 7);
         SpriteHandle_SetActiveFlag(this->hudSpr[3], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[3]);

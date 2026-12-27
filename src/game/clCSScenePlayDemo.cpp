@@ -460,10 +460,7 @@ DemoRace::DemoRace(int demo, int record) {
     ai = new AISystem(paths, collision, 0);
     ProcessSystemTick(0);
     g_sceneTransitionTimer = -1;
-    g_itemSelects[0] = 0;
-    g_itemSelects[1] = 0;
-    g_itemSelects[2] = 0;
-    g_itemSelects[3] = 0;
+    for (int k = 0; k < 4; k++) g_itemSelects[k] = 0;
     KartDriver *variant = RaceSlot_GetDriverPtr(slot);
     variant->localPlayer = 1;
     ItemSelect *select = new ItemSelect(slot, 0);

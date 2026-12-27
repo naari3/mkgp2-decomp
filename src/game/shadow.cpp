@@ -54,7 +54,7 @@ typedef struct SRViewingRect {
     int bits;
 } SRViewingRect;
 #include "sysdolphin/baselib/initialize.h"
-/* kept local: with sysdolphin/baselib/mtx.h in place of the local copies this unit does not build */
+/* sysdolphin/baselib/mtx.h takes a float (*)[4] and a float *; this unit passes a void * matrix and a Vec * */
 void HSD_MtxGetTranslate(void *mtx, Vec *out);
 void HSD_ShadowInit(HSD_Shadow *shadow);
 void HSD_ShadowStartRender(HSD_Shadow *shadow);

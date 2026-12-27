@@ -1,7 +1,7 @@
 #ifndef _STDIO_H_
 #define _STDIO_H_
 
-#include <stdarg.h>
+#include "libc/stdarg.h"
 
 /* MSL's FILE, kept at its size and alignment (0x48 bytes, word aligned):
  * no unit in this tree reads its fields, but making the type incomplete

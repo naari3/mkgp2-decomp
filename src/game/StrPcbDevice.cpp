@@ -15,7 +15,7 @@ extern long AmJvs_GetNodeCount(void); /* triforce/amjvs.h declares it with other
 extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* triforce/amjvs.h declares it with other types than this unit uses */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
-/* kept local: with triforce/amuart.h in place of the local copies this unit does not build */
+/* triforce/amuart.h declares it as long (long, unsigned char); this unit's int (int, u8) view */
 extern int AmUart_PutByte(int chan, u8 data);
 #include "game/types/mem_fns.h"
 #define OS_BUS_CLOCK (*(unsigned int *)0x800000F8)

@@ -137,7 +137,6 @@ struct InputManager;
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 #include "game/CardReward.h"
-/* kept local: with game/CourseTables.h in place of the local copies this unit does not build */
 extern ScaleVec *Item_GetDisplayXform(int item); /* game/CourseTables.h declares it with other types than this unit uses */
 #include "game/ItemShowcase.h"
 
@@ -244,7 +243,7 @@ extern char g_dbgParticleUsed[500];
 
 extern "C" {
 #include "dolphin/gx/GXGeometry.h"
-/* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
+/* dolphin/gx/GXTexture.h takes GXTexObj * / GXTlutObj * and its enums; this unit passes void * and int */
 extern void GXLoadTexObj(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
 extern void GXLoadTlut(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
 }
@@ -513,10 +512,7 @@ public:
     }
 public:
     clHidaka_test09() {
-        s[0] = 0;
-        s[1] = 0;
-        s[2] = 0;
-        s[3] = 0;
+        for (int k = 0; k < 4; k++) s[k] = 0;
         s[0] = new Sprite(0x13D, 1, 0);
         SetSpritePosition(0, 320.0f, 240.0f);
         s[1] = new Sprite(0x10B, 1, 0);
@@ -1449,10 +1445,7 @@ void clHidaka_test03::Draw()
         r.z = 1.0f;
         r.width = 640.0f;
         r.height = 480.0f;
-        r.colors[0] = -1;
-        r.colors[1] = -1;
-        r.colors[2] = -1;
-        r.colors[3] = -1;
+        for (int k = 0; k < 4; k++) r.colors[k] = -1;
         SpriteHandle_DrawOnce(&r, 0);
         SpriteHandle_DrawAllLayersThunk2();
     }

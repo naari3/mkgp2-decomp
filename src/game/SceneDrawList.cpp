@@ -14,7 +14,7 @@ TDrawSlot g_transparentDrawSlots[32];
 unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 #include "game/clRom.h"
 #include "game/types/clRom.h"
-/* kept local: with sysdolphin/baselib/archive.h in place of the local copies this unit does not build */
+/* sysdolphin/baselib/archive.h returns void *, which C++ does not convert to this unit's BuiltinSceneDesc * */
 BuiltinSceneDesc* HSD_ArchiveGetPublicAddress(void*, const char*);
 #include "game/TransparentDraw.h"
 }

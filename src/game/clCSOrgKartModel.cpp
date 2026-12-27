@@ -55,10 +55,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     driver = 0;
     driverAnim = 0;
     kartMtx = 0;
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
-    anims[3] = 0;
+    for (int k = 0; k < 4; k++) anims[k] = 0;
     pony = 0;
     ponyJoint = 0;
     if (character < 0 || character >= CHARA_COUNT) {

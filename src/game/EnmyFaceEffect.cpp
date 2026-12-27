@@ -922,7 +922,7 @@ typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/types/at_address.h"
 #include "game/ResourceTable_GetFlagsByte.h"
-volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000); /* the GX write-gather port, as the SDK names it, seen through this unit's union */
+#include "dolphin/gx/GXVert.h"
 #define FIFO GXWGFifo
 extern "C" {
 /* SDK and sysdolphin functions as this unit calls them: the SDK headers need
@@ -940,8 +940,7 @@ void GXSetTevOrder(int,int,int,int);
 void GXSetTevOp(int,int);
 void GXSetNumTexGens(int);
 void GXSetTexCoordGen2(int,int,int,int,int,int);
-void GXSetCurrentMtx(int);
-void GXLoadPosMtxImm(FaceMtx,int);
+#include "dolphin/gx/GXTransform.h"
 void GXBegin(int,int,int);
 #include "sysdolphin/baselib/state.h"
 #include "game/clGame.h"

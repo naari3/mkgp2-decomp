@@ -449,8 +449,8 @@ extern const char *g_defaultPlayerNames[13][2] = {
 #include "game/BootDispatcher.h"
 /* C library functions: MSL's <string.h> and <stdlib.h> are not on the game
    units' include path. */
-extern char *strcpy(char *, const char *);
-extern int rand(void);
+#include "libc/string.h"
+#include "libc/stdlib.h"
 extern const char *g_defaultPlayerNames[][2];
 #include "game/CardReward.h"
 #include "game/CoinMilage.h"

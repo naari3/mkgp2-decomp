@@ -1,8 +1,8 @@
 #ifndef _STDLIB_H_
 #define _STDLIB_H_
 
-#include <stddef.h>
-#include <wchar.h>
+#include "libc/stddef.h"
+#include "libc/wchar.h"
 
 #define RAND_MAX 32767
 
