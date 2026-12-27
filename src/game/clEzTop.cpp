@@ -52,7 +52,7 @@ extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
-void JobRunner_GetInstance();
+#include "game/types/clMnSetting.h"
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex(void);

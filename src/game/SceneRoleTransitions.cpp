@@ -20,7 +20,7 @@ clSceneInterface *clRsCard_Create(); /* CardSetupFlowDraw.cpp (card units) has n
 #include "game/clGame.h"
 
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-void HSD_StateInvalidate(unsigned int);
+#include "sysdolphin/baselib/state.h"
 #include "game/clMnPopup.h"
 }
 inline clRsContinue::clRsContinue()

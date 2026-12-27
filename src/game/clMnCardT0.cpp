@@ -18,7 +18,7 @@ int g_cardMenuStep;
 #include "game/SpriteHandle.h"
 #include "game/clMnPopup.h"
 /* sysdolphin state functions: no header in include/ declares them */
-void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 }
 struct clMnCardT0 : clMnTaskInterface {
     /* Steps of the card menu: open, show a notice (service mode / receipt

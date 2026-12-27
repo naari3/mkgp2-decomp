@@ -5,7 +5,7 @@
 
 extern "C" {
 /* MSL's; no header this unit includes declares it */
-extern void abort();
+extern void abort(); /* MSL_C/abort_exit.h gives the same code, but with it the unit fails the port's host check (tools/host_check.py) */
 }
 
 namespace std {

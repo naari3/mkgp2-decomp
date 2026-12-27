@@ -1,4 +1,4 @@
-/* The startup code includes no SDK or MSL header (only the linker symbols), so what it calls is declared here; memcpy and memset as void, since it ignores their results. */
+/* The startup code includes no SDK or MSL header (only the linker symbols), so what it calls is declared here; memcpy and memset as void, since it ignores their results. (MSL_C/abort_exit.h and game/types/mem_fns.h give the same code, but with them the unit fails the port's host check.) */
 extern void __init_hardware(void);
 extern void DBInit(void);
 extern void OSInit(void);

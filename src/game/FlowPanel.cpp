@@ -27,7 +27,6 @@
 #include "game/SpriteHandle.h"
 
 static inline void InitIcons(FlowPanel *panel) {
-    FlowPanel *cursor = panel;
     panel->state = FlowPanel::STATE_CLOSED;
     panel->layout = 0;
     panel->timer = 0;
@@ -38,8 +37,7 @@ static inline void InitIcons(FlowPanel *panel) {
     panel->labelB = 0;
     panel->labelA = 0;
     for (int i = 0; i < 3; i++) {
-        cursor->icons[0] = new ResCtrl;
-        cursor = (FlowPanel *)((char *)cursor + sizeof(ResCtrl *));
+        panel->icons[i] = new ResCtrl;
     }
 }
 

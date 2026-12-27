@@ -124,7 +124,7 @@ unsigned char PreloadResource(int id);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
 #include "game/Tachometer.h"
-void HitMessageOverlay_Init(void);
+#include "game/HitMessageOverlay.h"
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"

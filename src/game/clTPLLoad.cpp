@@ -12,6 +12,7 @@
 #include "game/clTPLLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/clTPLLoad.h"
+#include "game/types/clEnemyFace.h"
 void *operator new[](size_t);
 #include "game/types/operator_new.h"
 void operator delete[](void *);
@@ -100,7 +101,6 @@ void NamCamTexture_ctor(void *self_) {
 void GXSetScissor(unsigned int x, unsigned int y, unsigned int w, unsigned int h);
 void GXSetViewport(float x, float y, float w, float h, float nz, float fz);
 void GXSetProjectionv(const float *p);
-void GXSetCullMode(int mode);
 
 void NamCamTexture_Restore(NamCamTexture *s) {
     if (s->saved) {

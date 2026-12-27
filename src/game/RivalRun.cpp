@@ -644,13 +644,6 @@ clCGameRB *clCGameRB::CheckType(clJobRunner *p) { return dynamic_cast<clCGameRB 
 extern "C" {
 extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 
-/* === extracted from auto_RivalRun_Draw_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 #include "game/car.h"
@@ -658,12 +651,6 @@ extern void DrawEffect_TickAndCull();
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 #include "sysdolphin/baselib/state.h"
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- function index (1 fns, .text 0x8013558C..0x80135734) ---
- * [  0] 0x8013558C size:0x1A8   global RivalRun_Draw
- */
 
 } /* extern "C" */
 
@@ -703,13 +690,6 @@ void clCGameRB::Draw() {
 
 extern "C" {
 
-/* === extracted from auto_RivalRun_Update_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/ChallengeGoalCamera.h"
 struct InputManager;
 #include "game/InputMgr.h"
@@ -725,22 +705,13 @@ static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlot
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 
-/* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 unsigned int g_rivalRunCamEye[3];
 unsigned int g_rivalRunCamInterest[3];
 
-/* --- function index (1 fns, .text 0x80135734..0x80135B7C) ---
- * [  0] 0x80135734 size:0x448   global RivalRun_Update
- */
-
-/* --- forward decls --- */
 } /* extern "C" */
 #include "game/types/clInputInterface.h"
 
@@ -846,13 +817,6 @@ int clCGameRB::Update()
 }
 extern "C" {
 
-/* === extracted from auto_RivalRun_RivalAIUpda_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #ifdef __MWERKS__
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
@@ -862,10 +826,6 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 
 /* The g_rivalAi* tuning floats are defined above (C++ linkage). */
-
-/* --- function index (1 fns, .text 0x80135B7C..0x80135EFC) ---
- * [  0] 0x80135B7C size:0x380   global Update__7RIRivalFv
- */
 
 extern "C++" void RIRival::Update() {
     float steer;
@@ -961,26 +921,6 @@ extern "C++" void RIRival::Update() {
     }
 }
 
-/* === extracted from auto_RivalRun_UpdatePathF_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x80135EFC..0x80136148) ---
- * [  0] 0x80135EFC size:0x24C   global Update__14RRPathFollowerFPC3Vec
- */
-
-/* --- forward decls --- */
-/* --- asm function bodies (.text order = fn address order) --- */
 /*
  * RRPathFollower::Update 0x80135EFC size:0x24C
  *
@@ -1111,29 +1051,10 @@ extern "C++" void RRPathFollower::Update(const Vec *pos) {
     RR_Follow(this, pts, count - 1, pos, &rel);
 }
 
-/* === extracted from auto_RivalRun_RivalTactic_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 extern unsigned long OSGetTick(void);
 #include "game/Terrain.h"
 
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 #include "game/miyazakishare/DListUtil.h"
-
-/* --- function index (1 fns, .text 0x80136148..0x801367F4) ---
- * [  0] 0x80136148 size:0x6AC   global Tactics__7RIRivalFv
- */
-
-
-/* --- asm function bodies (.text order = fn address order) --- */
 
 static inline int RR_Lap(void *r) {
     return ((KartDriver *)r)->lapSegment;
@@ -1325,26 +1246,6 @@ extern "C++" void RIRival::Tactics() {
     }
 }
 
-/* === extracted from auto_RivalRun_CalcPathDis_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x801367F4..0x80136BA8) ---
- * [  0] 0x801367F4 size:0x3B4   global CalcDistance__14RRPathFollowerFP3VecP3Vec
- */
-
-
-/* --- asm function bodies (.text order = fn address order) --- */
 extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     Vec *pts = RR_Routes(this->lane)[this->route].pts;
     int count = RR_Routes(this->lane)[this->route].count;
@@ -1408,13 +1309,6 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     return dist;
 }
 
-/* === extracted from auto_RivalRun_Destroy_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
@@ -1424,17 +1318,8 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
 
-/* --- extern decls: sda21-referenced data --- */
 extern class clLineManager *g_courseData;
 extern clObjCollChecker *g_objCollChecker;
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x80136BA8..0x80136EA0) ---
- * [  0] 0x80136BA8 size:0x2F8   global __dt__9clCGameRBFv
- */
 
 /* --- native C++ island (deleting-destructor shape, see BiribiriLand.cpp) --- */
 
@@ -1517,13 +1402,6 @@ clCGameRB::~clCGameRB()
 }
 extern "C" {
 
-/* === extracted from auto_RivalRun_Init_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
 extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
@@ -1532,12 +1410,7 @@ extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but inc
 #include "sysdolphin/baselib/lobj.h"
 #include "sound/SoundChannels.h"
 
-/* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_totalLaps;
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 /* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 } /* extern "C" */

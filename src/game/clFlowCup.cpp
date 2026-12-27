@@ -41,27 +41,8 @@ extern "C" {
 extern CupName g_cupNames[];
 #include "game/SpriteHandle.h"
 
-/* === extracted from auto_clFlowCup_Draw_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/BootDispatcher.h"
 
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x801C7360..0x801C772C) ---
- * [  0] 0x801C7360 size:0x3CC   global Draw__9clFlowCupFv
- */
-
-/* --- forward decls --- */
-/* --- asm function bodies (.text order = fn address order) --- */
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
         ((Sprite *)spr)->Draw();
@@ -131,12 +112,6 @@ const CupSide g_cupArrowPositions[8] = {
 };
 extern short g_cupMusicIds[];
 
-/* --- function index (1 fns, .text 0x801C772C..0x801C88F4) ---
- * [  0] 0x801C772C size:0x11C8  global Update__9clFlowCupFv
- */
-
-/* --- forward decls --- */
-
 static inline void SetPairAlpha(clFlowCup *self, float a) {
     self->pairs[0].a->alpha = a;
     self->pairs[0].b->alpha = a;
@@ -165,28 +140,6 @@ static inline void SetX(Sprite *spr, float x) {
 }
 
 #include "game/SpritePosInline.h"
-
-
-
-/* === extracted from auto_clFlowCup_Dtor_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x801C88F4..0x801C8AB4) ---
- * [  0] 0x801C88F4 size:0x1C0   global __dt__9clFlowCupFv
- */
-
-/* --- forward decls --- */
 
 static void TurnArrow(Sprite **arrow, float deg);
 static void CreateMusic(clFlowCup *self);

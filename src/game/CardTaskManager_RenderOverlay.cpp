@@ -3,19 +3,7 @@
 extern "C" {
 
 /* sdata symbols referenced from asm */
-/* === extracted from auto_CardTaskManager_Rend_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
 
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 /* owned pool .rodata 0x80312850..0x80312DEC (tools/data2c.py) */
 extern const char kMsgChecking[12] = "CHECKING...";
 static const char *const g_cardTaskStateNames[6] = {

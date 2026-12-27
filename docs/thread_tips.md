@@ -13304,3 +13304,57 @@ result is thrown away, a static inline equal to a function of the same file.
 When only the offsets of `{0, 0, 0}` initialisers differ afterwards, a remaining
 static inline stands too early: put it next to its user, because each
 initialiser gets its .rodata where its function is written.
+
+PCBCheck.c (12-27) was the same case at 2,100 lines, and is C++
+(PCBCheck.cpp). What the reversed file allowed, in the order it was found:
+
+- three inline copies of its own functions became calls, and the fakematch in
+  `PCBComm_Process` went away with them;
+- a "defined returning int, callers read a byte" function is a `bool`
+  function: the caller's `clrlwi` is the bool, the callee's code is the same;
+- pointers walked by hand over a global array (`p += 0xA3C`) are plain
+  `g_pcbLinkSlots[i].member`;
+- constants passed to an inlined callee fold, so `f(-1)` can stand for a body
+  that shows no argument at all;
+- "this unit does not build with the shared header" was true only for the C
+  half: with the whole file C++ the real TextManager and its setters match.
+
+OSAlloc_Game.c (12-27) had its messages as one 920-byte table read by byte
+offset (`strings + 0x9C`). The functions stand in the image in the reverse of
+the SDK's order, so the file is the SDK's order with `-inline deferred,auto`;
+with `-rostr` and plain literals (`"OSCheckHeap: Failed " #cond " in %d"`) the
+compiler builds the same table and the same base register. The table's first
+six messages belong to a function nothing calls (OSDumpHeap): write it, the
+linker drops the code and keeps the strings. Sign to look for: one const char
+array with several `\0`-padded messages and numeric offsets into it.
+
+CourseEnvironment.cpp (12-27): the same for .data. `(CourseZone *)(tables +
+0x738)` with `char *tables = (char *)firstTable` stood for tables that are
+`static` in the original. Declared `static` with their real types and used by
+name, the compiler makes the pool base itself; as `extern "C"` objects every
+address is loaded on its own, which is why "naming the tables does not match"
+had been noted. A `static` table nobody reads stays in the image when the
+unit uses its .data pool, so an unread table at the start is no obstacle.
+The number of objects matters: DrawEffectKartFx.c's burst spawner needed three
+separate `static const Vec` colours. One array of three, `static` or not, has
+its address loaded on its own; three objects are reached from the pool base.
+
+### An object walked by hand (`cursor = (T *)((char *)cursor + 4)`) (12-27, fable thread)
+
+`for (i = 0, cursor = this; ...; cursor = (T *)((char *)cursor + 4))` with
+`cursor->x[0]`, or an `offset += sizeof(T)` beside the counter, is
+`x[i]`: the compiler makes the walking pointer itself. When the index form
+gives the right instructions with the counter and the pointer in each other's
+register (it had been noted as "compiles differently" in four files), the loop
+or its body was an inlined function:
+
+- the whole loop in an inline taking the object: Rumble.cpp (Rumble_Tick),
+  clFlowItem.cpp (RefillChoice_InitTexts);
+- the body in an inline, its `continue`s being `return`s:
+  clCSPartsContPlayerBT.cpp (SetTeam), clFlowRoulette.cpp (RandomState_Step);
+- index form alone, no other change: FlowPanel.cpp, PathManager.cpp
+  (`&self->entries[i]`), clRBShootingStar.cpp, clEzMenu.cpp (there the local
+  order counted: the counter declared after the colour).
+
+An offset local that only advances with the counter also hides a parameter
+nobody needs (clRBShootingStar's updateMatrices).

@@ -30,7 +30,7 @@
 extern "C" {
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 void GXBegin(int, int, unsigned short);
-void __assert(const char *, int, const char *);
+#include "sysdolphin/baselib/debug.h"
 #include "dolphin/mtx.h"
 #include "game/types/math_fns.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
@@ -57,7 +57,7 @@ void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
 #include "game/clTPLLoad.h"
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-void HSD_StateInvalidate(unsigned int);
+#include "sysdolphin/baselib/state.h"
 }
 
 #include "game/types/clTPLLoad.h"

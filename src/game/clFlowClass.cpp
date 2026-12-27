@@ -17,9 +17,8 @@ extern int g_gameMode, g_currentSceneState, g_ccClass;
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/clGame.h"
-/* PCBCheck.c's; PCBCheck.h's SyncSlot_GetRecv returns a PcbSyncSnapshot *, this unit reads bytes */
-unsigned char IsSyncReached();
-unsigned char *SyncSlot_GetRecv();
+#include "game/PCBCheck.h"
+#include "game/types/PcbLinkSlot.h"
 }
 static inline float interpolate(float start, float end, int frame, float duration) {
     float step = (end-start)/duration;
@@ -113,7 +112,7 @@ clFlowClass::~clFlowClass() {
         Sprite_Destroy(this->indicator, 1);
         SpriteSystem_ReleaseResources();
         if (g_gameMode == GAMEMODE_VS) {
-            g_ccClass = (SyncSlot_GetRecv()[1] >> 1) & 3;
+            g_ccClass = SyncSlot_GetRecv()->choice.bytes.mode;
         }
 }
 
@@ -259,7 +258,7 @@ int clFlowClass::Update() {
         if (this->extra) this->extra->AdvanceAnim(0.0165f);
         if (g_currentSceneState==FLOW_CLASS + 1) {
             SetSyncTarget(FLOW_CLASS + 1);
-            if (IsSyncReached()) { g_ccClass=(SyncSlot_GetRecv()[1] >> 1) & 3; this->result=FLOW_CHARA; }
+            if (IsSyncReached()) { g_ccClass=SyncSlot_GetRecv()->choice.bytes.mode; this->result=FLOW_CHARA; }
             if (this->result != FLOW_CLASS + 1) {
                 Sprite_Destroy(this->extra,1); this->extra=0;
                 this->selection=g_ccClass; this->advance=1; this->ticks=0; this->fading=0;

@@ -38,6 +38,7 @@ static MidRaceTrigger g_voiceMidRaceTriggers[5][2] = {
 
 #include "game/speed_curves.h"
 #include "game/types/PcbLinkSlot.h"
+#include "game/PCBCheck.h"
 
 /* The three "behind you" phrases TickReactionCalls rotates through (ASSUMED
  * a file-scope constant: the target places it ahead of every float constant
@@ -894,7 +895,6 @@ extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_goalTriggerPlayerIndex, g_goalFanfarePlayerId;
 RaceEntry *g_voiceRankEntries[8];
 
-extern PcbSyncSnapshot *SyncSlot_GetHostSend(void);
 
 extern VoiceQueueEntry g_voiceQueue[];
 

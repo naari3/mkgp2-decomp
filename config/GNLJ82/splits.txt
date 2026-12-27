@@ -628,7 +628,7 @@ game/CreditMgr.c:
 	.sbss       start:0x806D1178 end:0x806D1188
 	.sdata2     start:0x806D30A8 end:0x806D3148
 
-game/PCBCheck.c:
+game/PCBCheck.cpp:
 	extab       start:0x80008D0C end:0x80008E3C
 	extabindex  start:0x800217E8 end:0x80021920
 	.text       start:0x8008299C end:0x80086A0C

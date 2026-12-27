@@ -18,8 +18,14 @@ void CommBroadcast_ClearTable(void);
 int DrawLinkErrorOverlay(void);
 int CountPeersInBattleWithRole(int role);
 int CountPeersWithRole(int role);
-#ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */
+#ifdef __cplusplus
+bool IsSyncReached(void);
+bool PcbSlot_IsReadyByIndex(int pcbIdx);
+bool PcbSyncTable_MyFlagIsSet(void);
+#else
 unsigned char IsSyncReached(void);
+unsigned char PcbSlot_IsReadyByIndex(int pcbIdx);
+unsigned char PcbSyncTable_MyFlagIsSet(void);
 #endif
 unsigned char PCBComm_ConfirmHostBattle(void);
 int PCBComm_Init(void);
@@ -33,24 +39,15 @@ void PCBComm_SetEntryPressed(void);
 int PcbComm_Shutdown(void);
 void SyncSlot_Reset(void);
 int ResetIOPorts(void);
-#ifndef PCBCHECK_OWNER
-/* The callers read the slot as bytes; PCBCheck.c defines it returning
- * PcbLinkSlot * (types/PcbLinkSlot.h) and defines PCBCHECK_OWNER. */
 struct PcbLinkSlot *PcbSlot_GetByIndex(int pcbIdx);
-#endif
 int PcbSlot_GetSceneByIndex(int pcbIdx);
-#ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */
-unsigned char PcbSlot_IsReadyByIndex(int);
-#endif
 void PcbSlot_ResetScratchAreas(void);
 float PcbSyncTable_GetMyValue(void);
 unsigned char *PcbSyncTable_Ptr(void);
-#ifndef PCBCHECK_OWNER /* defined returning int; the callers read a byte */
 int PcbSync_AnyPeerAtState5(void);
-#endif
 int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 int SyncSlot_ApplyCourseChoice(void);
-unsigned char *SyncSlot_GetHostSend(void);
+struct PcbSyncSnapshot *SyncSlot_GetHostSend(void);
 struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
 #ifdef __cplusplus
@@ -82,7 +79,6 @@ extern "C" {
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 void CommBroadcast_SetKartRankNibble(int kart, int rank);
 float PcbSyncTable_LookupValueByState(int state);
-int PcbSyncTable_MyFlagIsSet(void);
 int PcbSync_AlwaysZero_Stub(void);
 int PcbSync_CountJoinedPcbs(void);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);

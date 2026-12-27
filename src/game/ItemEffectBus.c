@@ -4,22 +4,10 @@
 
 /* Item-effect state and driver action dispatch. Unconverted bodies retain the original assembly. */
 
-/* === extracted from auto_ItemEffectBus_Commit_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 extern void KartDriver_SetRightTireStage();
 extern void KartDriver_SetLeftTireStage();
 extern void KartDriver_SetTiresVisible();
 
-/* --- function index (1 fns, .text 0x8009107C..0x80091284) ---
- * [  0] 0x8009107C size:0x208   global ItemEffectBus_Commit
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask);
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered).
@@ -71,17 +59,6 @@ void *ItemEffectBus_Dtor(void *bus, short deleting)
     return bus;
 }
 
-/* === extracted from auto_03_800912C0_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- function index (1 fns, .text 0x800912C0..0x80091300) ---
- * [  0] 0x800912C0 size:0x40    global __ct__9EffectBusFP10KartDriver
- */
-
-/* --- forward decls --- */
 void __ct__9EffectBusFP10KartDriver(ItemEffectBus *bus, void *driver);
 
 /* Native body; exception tables are compiler emitted. */
@@ -139,22 +116,6 @@ const ItemEffectMask kItemConfirmMask_Unibo = 0x1000000000000ULL;
 const ItemEffectMask kItemConfirmMask_Pump = 0x40000000000ULL;
 const ItemEffectMask kTornadoCooldownClearMask = 0x10000ULL;
 
-/* === extracted from auto_ItemEffectBus_ClearB_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- extern decls: sda21-referenced data (64-bit mask constants) --- */
-
-/* --- function index (1 fns, .text 0x80091300..0x800913F8) ---
- * [  0] 0x80091300 size:0xF8    global ItemEffectBus_ClearByTable8
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags);
 
 /* Native body; exception tables are compiler emitted. */
@@ -189,20 +150,6 @@ void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags)
     ItemEffectBus_Commit(bus, bus->mask & ~clear);
 }
 
-/* === extracted from auto_ItemEffectBus_Regist_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- function index (1 fns, .text 0x800913F8..0x80091438) ---
- * [  0] 0x800913F8 size:0x40    global ItemEffectBus_RegisterBonkPosition
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *bus, float x, float y, float z);
 
 /* Native body; exception tables are compiler emitted. */
@@ -215,33 +162,8 @@ void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *bus, float x, float y, fl
     ItemEffectBus_Commit(bus, bus->mask | 0x100000000ULL);
 }
 
-/* === extracted from auto_ItemEffectBus_ApplyI_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x80091438..0x8009185C) ---
- * [  0] 0x80091438 size:0x424   global ItemEffectBus_ApplyItemEventClear
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-
-/* --- asm function bodies (.text order = fn address order) --- */
 static inline void KartDriver_SetNoItems(void *driver, unsigned char on)
 {
     ((struct KartDriver *)driver)->noItems = on;
@@ -417,32 +339,10 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     ItemEffectBus_ClearByTable8(bus, bits);
 }
 
-/* === extracted from auto_ItemEffectBus_ApplyI_text_1 === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern unsigned int jumptable_803FF968[];
 
-/* --- function index (1 fns, .text 0x8009185C..0x80091AC4) ---
- * [  0] 0x8009185C size:0x268   global ItemEffectBus_ApplyItemEventSet
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int mode);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-
-/* --- asm function bodies (.text order = fn address order) --- */
 void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int mode)
 {
     ItemEffectMask add = 0;
@@ -601,20 +501,6 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
     ItemEffectBus_Commit(bus, add);
 }
 
-/* === extracted from auto_ItemEffectBus_ArmTor_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- function index (1 fns, .text 0x80091AC4..0x80091B9C) ---
- * [  0] 0x80091AC4 size:0xD8    global ItemEffectBus_ArmTornadoAndQuery
- */
-
-/* --- forward decls --- */
 int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */
@@ -628,22 +514,6 @@ int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus)
     return (bus->mask & 0x100000000000000ULL) == 0;
 }
 
-/* === extracted from auto_ItemEffectBus_ApplyI_text_2 === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- extern decls: sda21-referenced data (64-bit mask constants) --- */
-
-/* --- function index (1 fns, .text 0x80091B9C..0x80091E40) ---
- * [  0] 0x80091B9C size:0x2A4   global ItemEffectBus_ApplyItemConfirm
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item);
 
 /* Native body; exception tables are compiler emitted. */
@@ -733,20 +603,6 @@ void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item)
     ItemEffectBus_Commit(bus, mask);
 }
 
-/* === extracted from auto_ItemEffectBus_ClearM_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- function index (1 fns, .text 0x80091E40..0x80091E78) ---
- * [  0] 0x80091E40 size:0x38    global ItemEffectBus_ClearMask
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_ClearMask(ItemEffectBus *bus, ItemEffectMask mask);
 
 /* Native body; exception tables are compiler emitted. */
@@ -755,20 +611,6 @@ void ItemEffectBus_ClearMask(ItemEffectBus *bus, ItemEffectMask mask)
     ItemEffectBus_Commit(bus, bus->mask & ~mask);
 }
 
-/* === extracted from auto_ItemEffectBus_OrMask_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- function index (1 fns, .text 0x80091E78..0x80091EA8) ---
- * [  0] 0x80091E78 size:0x30    global ItemEffectBus_OrMask
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_OrMask(ItemEffectBus *bus, ItemEffectMask mask);
 
 /* Native body; exception tables are compiler emitted. */
@@ -777,17 +619,6 @@ void ItemEffectBus_OrMask(ItemEffectBus *bus, ItemEffectMask mask)
     ItemEffectBus_Commit(bus, mask | bus->mask);
 }
 
-/* === extracted from auto_ItemEffectBus_TickTo_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-
-/* --- forward decls --- */
 void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */
@@ -803,20 +634,6 @@ void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus)
     ItemEffectBus_Commit(bus, bus->mask & ~clear);
 }
 
-/* === extracted from auto_ItemEffectBus_Snapsh_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- function index (1 fns, .text 0x80091F0C..0x80091F58) ---
- * [  0] 0x80091F0C size:0x4C    global ItemEffectBus_SnapshotAndClearSpawnFlags
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_SnapshotAndClearSpawnFlags(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */
@@ -826,22 +643,6 @@ void ItemEffectBus_SnapshotAndClearSpawnFlags(ItemEffectBus *bus)
     ItemEffectBus_Commit(bus, bus->mask & 0xFFFFFFFFFFFF3EFFULL);
 }
 
-/* === extracted from auto_ItemEffectBus_Snapsh_text_1 === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- function index (1 fns, .text 0x80091F58..0x80091FD4) ---
- * [  0] 0x80091F58 size:0x7C    global ItemEffectBus_SnapshotAndFullReset
- */
-
-/* --- forward decls --- */
 void ItemEffectBus_SnapshotAndFullReset(ItemEffectBus *bus);
 
 /* Native body; exception tables are compiler emitted. */

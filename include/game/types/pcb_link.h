@@ -23,7 +23,7 @@
 #endif
 /* h: the header union (BroadcastHeader) */
 #ifndef PCB_HDR_SET_SCENE
-#define PCB_HDR_SET_SCENE(h, v) ((h).word.scene = (v))
+#define PCB_HDR_SET_SCENE(h, v) ((h).fields.scene = (v))
 #endif
 /* c: the class union (ClassHeader) */
 /* s: pointer to a whole slot; field: the name its view gives the wins bit-field

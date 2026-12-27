@@ -4,7 +4,7 @@ lbl_802E908C	.rodata	0x3f0	0	0	src/game/BootDispatcher.cpp
 lbl_802E94FC	.rodata	0x10	0	0	src/game/BootDispatcher.cpp
 CObj_GlobalProjPushFrame_rodata_802E96B8	.rodata	0xc	2	0	src/game/Scene3D.c
 Terrain_WallEdgeTest_rodata_802E9828	.rodata	0x10	1	0	src/game/Terrain.c src/game/autodata/rodata_802E9828.c
-CourseEnvironment_rodata_802EB440	.rodata	0x90	3	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_rodata_802EB440	.rodata	0x90	3	0	src/game/CourseEnvironment.cpp
 sHandledEffectItems	.rodata	0x98	1	0	src/game/car.cpp
 KartItem_PerFrameStep_rodata_802ED9F4	.rodata	0xc	1	0	src/game/car.cpp
 CardSaveData_Parser_rodata_80315378	.rodata	0x3fc	1	0	include/game/CardChecksumPoolPrivate.h
@@ -130,21 +130,21 @@ ItemViewer_rodata_803F1208	.rodata	0xc	0	0	src/game/ItemViewer.cpp
 amcoin_tail_rodata_803F2668	.rodata	0x20	1	0	include/triforce/amcoin_private.h
 amcoin_tables_rodata_803F2688	.rodata	0xe0	1	0	include/triforce/amcoin_private.h
 KartDriver_InitFull_data_803F5928	.data	0x78	0	0	src/game/KartItem.cpp
-CourseEnvironment_data_803F62E8	.data	0x84	2	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F636C	.data	0x84	4	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6D00	.data	0x48	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6D48	.data	0x48	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6D90	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6DB4	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6DD8	.data	0x3c	2	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6E74	.data	0x3c	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6EB0	.data	0x3c	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6EEC	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6F10	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6F34	.data	0x3c	2	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6F70	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6F94	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
-CourseEnvironment_data_803F6FB8	.data	0x30	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F62E8	.data	0x84	2	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F636C	.data	0x84	4	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6D00	.data	0x48	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6D48	.data	0x48	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6D90	.data	0x24	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6DB4	.data	0x24	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6DD8	.data	0x3c	2	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6E74	.data	0x3c	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6EB0	.data	0x3c	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6EEC	.data	0x24	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6F10	.data	0x24	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6F34	.data	0x3c	2	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6F70	.data	0x24	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6F94	.data	0x24	1	0	src/game/CourseEnvironment.cpp
+CourseEnvironment_data_803F6FB8	.data	0x30	1	0	src/game/CourseEnvironment.cpp
 CarObject_HandleItemEffect_data_803F75D0	.data	0x1c	1	0	src/game/car.cpp
 lbl_803F776C	.data	0x14	0	0	src/game/autodata/data_803F776C.c
 teSingleton_clMenuInput_vtable_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp

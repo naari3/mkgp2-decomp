@@ -462,10 +462,8 @@ int PathManager_UpdateAll(UpdateManager *self)
         if (g_gameMode != GAMEMODE_VS || g_isCommHost) {
             for (i = 0; i < limit; i++) {
                 UpdateManager *scan;
-                UpdateManager *slot = self;
                 PathEntry *candidate;
-                slot = (UpdateManager *)((char *)slot + i*0x98);
-                candidate = &slot->entries[0];
+                candidate = &self->entries[i];
                 if (candidate->node < 0 || candidate->rank != -1) continue;
                 for (j = 0; j < limit; j++) {
                     scan = (UpdateManager *)((char *)self + j*0x98);
@@ -485,7 +483,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                     candidate->rank = rank;
                     candidate->kart->rank = rank;
                 }
-                if (slot->entries[0].rank == -1) i--;
+                if (self->entries[i].rank == -1) i--;
                 else if (rank < candidate->rank) candidate->rankImproved = 1;
                 else candidate->rankImproved = 0;
                 rank++;

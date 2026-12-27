@@ -36,13 +36,8 @@ int NamCam_GetImageHandle_bss_806D1074;
 NamCam *g_namCam;
 #include "game/OSAlloc_Game.h"
 
-long THPDecGetInfo(unsigned char *data, struct THPDecDesc *desc);
-unsigned long THPDecGetWorkSize(struct THPDecDesc *desc); /* thp/THPDec.h with the definition's declaration did not replace this here (tried 12-25) */
-long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, struct THPDecDesc *desc);
-void THPDecDecode(THPDecHandle *handle, void *tileY, void *tileU, void *tileV); /* thp/THPDec.h with the definition's declaration did not replace this here (tried 12-25) */
-void THPDecDecodeYUYV(THPDecHandle *handle, unsigned char *dst, unsigned long width, unsigned long height); /* thp/THPDec.h with the definition's declaration did not replace this here (tried 12-25) */
-void THPDecDecodePlanar(THPDecHandle *handle, unsigned char *tileY, unsigned char *tileU, unsigned char *tileV); /* thp/THPDec.h with the definition's declaration did not replace this here (tried 12-25) */
-void THPDecDecodeRGBA8(THPDecHandle *handle, unsigned char *dst, unsigned char alpha); /* thp/THPDec.h with the definition's declaration did not replace this here (tried 12-25) */
+#include "thp/THPDec.h"
+long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, struct THPDecDesc *desc); /* THPDec.c's file info (struct _THPFileInfo) is defined only there; thp/THPDec.h leaves this out */
 
 
 

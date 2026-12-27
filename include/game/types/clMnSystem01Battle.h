@@ -18,7 +18,7 @@
 
 #include "game/types/PlayerData.h"
 
-#include "game/types/SyncSlot.h"
+#include "game/types/PcbLinkSlot.h"
 
 #include "game/types/InputState.h"
 
@@ -27,8 +27,7 @@ extern void *teSingleton_clMenuInput_vtable_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 #include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *fmt, ...);
-SyncSlot *SyncSlot_GetRecv(void);
-SyncSlot *SyncSlot_GetHostSend(void);
+#include "game/PCBCheck.h"
 void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int layer);

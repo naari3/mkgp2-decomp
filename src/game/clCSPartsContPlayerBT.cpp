@@ -103,53 +103,52 @@ static inline int QuerySlotTeam(int i) {
     return t;
 }
 
+static inline void SetTeam(TeamIcon *ic, int t) {
+    if (ic->state == t) {
+        return;
+    }
+    if (t == 0) {
+        ic->locked = 0;
+    }
+    if (ic->locked == 1) {
+        return;
+    }
+    if (ic->state == 3 && t == 1) {
+        ic->state = 2;
+        ic->locked = 1;
+    } else {
+        ic->state = t;
+    }
+    if (ic->state == 0) {
+        ic->anim->SetKey(0x1567, 0x156B);
+        if (ic->isMe == 0) {
+            ic->anim->SetKey(0x156D, ic->slot + 0x1575);
+        }
+    } else {
+        ic->anim->SetKey(0x1567, ic->slot + 0x1567);
+        if (ic->isMe == 0) {
+            ic->anim->SetKey(0x156D, ic->slot + 0x156D);
+        } else {
+            ic->anim->SetKey(0x156D, ic->slot + 0x1571);
+        }
+    }
+    if (ic->state != 1 && ic->state != 3) {
+        ic->anim->SetKey(0x156C, 0x1ECD);
+    } else {
+        ic->anim->SetKey(0x156C, 0x156C);
+    }
+    ic->anim->SetKey(0x157A, g_contPlayerIconKeyByState[ic->state]);
+}
+
 void clCSPartsContPlayerBT::Update() {
-    TeamIcon *ic;
-    clCSPartsContPlayerBT *cursor;
     switch (state) {
     case STATE_INIT:
         state = STATE_TRACK;
         break;
     case STATE_TRACK: {
-        int i = 0;
-        for (cursor = this; i < 4; i++, cursor = (clCSPartsContPlayerBT *)((char *)cursor + sizeof(int))) {
-            cursor->team[0] = QuerySlotTeam(i);
-            ic = cursor->icons[0];
-            int t = cursor->team[0];
-            if (ic->state == t) {
-                continue;
-            }
-            if (t == 0) {
-                ic->locked = 0;
-            }
-            if (ic->locked == 1) {
-                continue;
-            }
-            if (ic->state == 3 && t == 1) {
-                ic->state = 2;
-                ic->locked = 1;
-            } else {
-                ic->state = t;
-            }
-            if (ic->state == 0) {
-                ic->anim->SetKey(0x1567, 0x156B);
-                if (ic->isMe == 0) {
-                    ic->anim->SetKey(0x156D, ic->slot + 0x1575);
-                }
-            } else {
-                ic->anim->SetKey(0x1567, ic->slot + 0x1567);
-                if (ic->isMe == 0) {
-                    ic->anim->SetKey(0x156D, ic->slot + 0x156D);
-                } else {
-                    ic->anim->SetKey(0x156D, ic->slot + 0x1571);
-                }
-            }
-            if (ic->state != 1 && ic->state != 3) {
-                ic->anim->SetKey(0x156C, 0x1ECD);
-            } else {
-                ic->anim->SetKey(0x156C, 0x156C);
-            }
-            ic->anim->SetKey(0x157A, g_contPlayerIconKeyByState[ic->state]);
+        for (int i = 0; i < 4; i++) {
+            team[i] = QuerySlotTeam(i);
+            SetTeam(icons[i], team[i]);
         }
         break;
     }

@@ -11,8 +11,6 @@ typedef clInputInterface InputPlayer;
 #include "game/types/TestPage.h"
 
 extern "C" {
-/* Shared test-menu string pool in .rodata. */
-extern char lbl_8030E598[];
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

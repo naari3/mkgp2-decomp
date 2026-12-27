@@ -92,12 +92,12 @@ static inline void initializeMatrix(clRBShootingStar *o, clCamera *scene, int in
     o->matrices[index].matrix[2][3] = joint->mtx[2][3];
     o->delay = (int)(30.0f + 30.0f * variation(o));
 }
-static inline void updateMatrices(clRBShootingStar *o, int &i, unsigned int &matrixOffset) {
+static inline void updateMatrices(clRBShootingStar *o, int &i) {
     unsigned int point;
     ShootingStar *p;
     StarSparkle *q;
-    for (i = 0, matrixOffset = 0; i < o->count; matrixOffset += sizeof(ShootingStar), i++) {
-        p = (ShootingStar *)((char *)o->matrices + matrixOffset);
+    for (i = 0; i < o->count; i++) {
+        p = &o->matrices[i];
         if (p->age < 0.0f) continue;
         if ((p->age += 1.0f) >= 89.0f) { p->age = -1.0f; continue; }
         if (p->age >= 20.0f) {
@@ -128,7 +128,6 @@ static inline void updateBillboards(clRBShootingStar *o) {
 void clRBShootingStar::Update() {
     int index;
     int matrixIndex;
-    unsigned int matrixOffset;
     clCamera *scene;
     if (count == 0) return;
     if (delay > 0) delay--;
@@ -141,7 +140,7 @@ void clRBShootingStar::Update() {
             initializeMatrix(this, scene, index);
         }
     }
-    updateMatrices(this, matrixIndex, matrixOffset);
+    updateMatrices(this, matrixIndex);
     updateBillboards(this);
 }
 

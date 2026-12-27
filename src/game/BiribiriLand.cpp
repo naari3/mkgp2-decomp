@@ -20,10 +20,6 @@ extern "C" {
 
 /* BiribiriLand: Render/Update/UpdateObstacles/Destroy native; Init retains its original asm. */
 
-/* === extracted from auto_BiribiriLand_Render_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
 #include "game/singleton.h"
 
 #include "game/CourseEnvironment.h"
@@ -438,27 +434,10 @@ extern "C" {
 
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
 
-/* === extracted from auto_BiribiriLand_Destroy_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-
-/* --- function index (1 fns, .text 0x80134D68..0x80134FF0) ---
- * [  0] 0x80134D68 size:0x288   global __dt__9clCGamePCFv
- */
-
-/* --- forward decls --- */
 
 } /* extern "C" */
 

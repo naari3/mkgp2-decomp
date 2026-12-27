@@ -299,7 +299,7 @@ extern int g_courseObjectLap;
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 #include "game/SpriteHandle.h"
 
 /* Update */
@@ -327,7 +327,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 #include "game/clRom.h"
 
 /* constructor */
-void SoundChannels_ClearAll();
+#include "sound/SoundChannels.h"
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"

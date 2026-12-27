@@ -23,10 +23,10 @@ extern "C" {
 #include "game/types/CardTaskManager.h"
 void BootStateStruct_RefreshIfDue();
 #include "dolphin/base/PPCArch.h"
-void AmBoot_GetSavedRegion(void *); /* triforce/amboot.h with the definition's declaration did not replace this here (tried 12-25) */
+#include "triforce/amboot.h"
 int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
-void *AmBoot_GetRenderMode(int); /* triforce/amboot.h with the definition's declaration did not replace this here (tried 12-25) */
+void *AmBoot_GetRenderMode(int); /* amboot.c returns a const GXRenderModeObj *, and dolphin's GX headers clash with this unit's own GXTexObj; triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
 /* kept local: with triforce/amsys.h in place of the local copies this unit does not build */
 BootState *AmSys_GetInfo();
@@ -38,8 +38,7 @@ void *OSGetArenaHi(); /* dolphin/os.h clashes with this unit's own GXTexObj */
 void *OSGetArenaLo(); /* dolphin/os.h clashes with this unit's own GXTexObj */
 #include "dolphin/os/OSAlloc.h"
 void OSSetArenaLo(void *); /* dolphin/os.h clashes with this unit's own GXTexObj */
-void HSD_SetInitParameter(int, ...); /* sysdolphin/baselib/initialize.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_InitComponent(void *); /* sysdolphin/baselib/initialize.h with the definition's declaration did not replace this here (tried 12-25) */
+void HSD_InitComponent(void *); /* initialize.c takes a GXRenderModeObj *, which this unit keeps as void * (see AmBoot_GetRenderMode) */
 void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GXTexObj */
 #include "game/Backup.h"
 #include "game/PlayStats.h"
@@ -47,7 +46,7 @@ void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GX
 #include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"
-void HSD_VISetBlack(int); /* sysdolphin/baselib/video.h with the definition's declaration did not replace this here (tried 12-25) */
+#include "sysdolphin/baselib/video.h"
 #include "game/TextRenderer_Draw.h"
 void SpriteHandle_InitSystem(void);
 
@@ -60,8 +59,6 @@ void GXSetTexCopyDst(int,int,int,int);
 void GXCopyTex(void *, int);
 void GXDrawDone();
 #include "game/types/ZProbe.h"
-void HSD_VICopyXFBAsync(int); /* sysdolphin/baselib/video.h with the definition's declaration did not replace this here (tried 12-25) */
-void HSD_VIDrawDoneXFBAll(); /* sysdolphin/baselib/video.h with the definition's declaration did not replace this here (tried 12-25) */
 /* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
 void GXInvalidateTexAll();
 #define SCI2CARD_GETORCREATE_ARG
@@ -75,10 +72,9 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 #include "game/clGame.h"
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
-void AmBoot_Reboot(int,void *); /* triforce/amboot.h with the definition's declaration did not replace this here (tried 12-25) */
 void *DVDGetFSTLocation(); /* with dolphin/dvd.h the code changes */
 #include "triforce/acsocket.h"
-void AmSrv_LinkARequest106(); /* triforce/amsrv.h with the definition's declaration did not replace this here (tried 12-25) */
+#include "triforce/amsrv.h"
 void BootPCBCheck_Init(void);
 void BootPCBCheck_Display(void);
 unsigned char BootPCBCheck_Poll(void);

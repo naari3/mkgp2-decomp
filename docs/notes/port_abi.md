@@ -397,7 +397,7 @@ integers. Every run of bit-fields is declared per storage unit with
 rewrites direct declarations and `--check` lists them (0 now; 235 members in
 22 files were rewritten).
 
-Left open: a view made of `u8` bit-fields over a `u16`/`u32` (PCBCheck.c
+Left open: a view made of `u8` bit-fields over a `u16`/`u32` (PCBCheck.cpp
 `union SlotFlags` member `bits`, `union PacketHead`). Each byte's bits are
 right now, but on a little-endian host the bytes themselves trade places.
 That is byte order, and stays with the port.
@@ -624,10 +624,10 @@ through include/game/types/pcb_link.h, the plain expressions by default
 
 | field | bytes | macros | used in |
 |---|---|---|---|
-| scene | header 1-2 | `PCB_HDR_SCENE(w)`, `PCB_HDR_SET_SCENE(h, v)` | PCBCheck.c (13 reads), fn_801D1890.cpp, PCBCheck.c (write) |
-| wins | class 0-1 (slot 6-7) | `PCB_CLASS_SET_WINS(c, v)`, `PCB_SLOT_WINS(s, field)` | PCBCheck.c, FaceEffect.cpp |
-| track | choice 0-1 | `PCB_CHOICE_SET_TRACK(c, v)` | PCBCheck.c |
-| id | flags 0-1 | `PCB_FLAGS_ID(f, view)`, `PCB_FLAGS_SET_ID(f, view, v)`, `PCB_FLAGS16_ID(h)` | PCBCheck.c |
+| scene | header 1-2 | `PCB_HDR_SCENE(w)`, `PCB_HDR_SET_SCENE(h, v)` | PCBCheck.cpp (13 reads), fn_801D1890.cpp, PCBCheck.cpp (write) |
+| wins | class 0-1 (slot 6-7) | `PCB_CLASS_SET_WINS(c, v)`, `PCB_SLOT_WINS(s, field)` | PCBCheck.cpp, FaceEffect.cpp |
+| track | choice 0-1 | `PCB_CHOICE_SET_TRACK(c, v)` | PCBCheck.cpp |
+| id | flags 0-1 | `PCB_FLAGS_ID(f, view)`, `PCB_FLAGS_SET_ID(f, view, v)`, `PCB_FLAGS16_ID(h)` | PCBCheck.cpp |
 
 The other bit-field units wider than a byte have no byte view next to them:
 the sound slot flags in clsound/fn_801913B0.c are only read as the same word,
@@ -704,7 +704,6 @@ Changed, object files unchanged unless noted:
 | `NameEntry_ctor_rodata_80399E9C` (autodata/rodata_80399830.c) | `unk32[35]` | rows with the layout of `KeyGroup` |
 | receipt text and 24x24 printer bitmaps in Sci2Card_BuildRetryReceiptLine.c (72 arrays) | `unsigned int[]` | `unsigned char[]` |
 | 3 arrays and 14 single words of Shift-JIS text in autodata/sdata2_806D3060.c, sdata2_806D5658.c, sdata2_806DB6E0.c | `unk32` / `unsigned int` | `unsigned char[]` |
-| `g_courseZoneObjectLists` (CourseEnvironment.cpp) | kind/variant bytes as `(void *)0x1010000` | `(void *)TEXT_WORD(1, 1, 0, 0)` |
 | "name    : " in PlayerData.c (ex autodata/rodata_8039D9A4.c) | raw words | `TEXT_WORD` |
 | `lbl_8041BC00` (autodata/data_8041A4F8.c), the effect model table | `char *[760]`, `mode` and `loop` as `(char *)0x1000000` | `EffectModelRow[152]`, both are bytes (2026-11-12: missed before because `byte_words.py` did not look at `char *` tables; on the PC every play-once effect, the swing of a thrown item for one, read mode 0 and never ended) |
 
@@ -827,7 +826,7 @@ Changed, all byte-identical under MWCC:
   `ZoneObjectRow` lists, the `CourseZoneRow g_courseZones_<cup>_<length>[]`
   tables (kind, four float corners, list pointer) and
   `CourseObjectRow g_courseObjects_vs[]`, all in
-  src/game/CourseEnvironment_tables.inc. All of them are still writable data.
+  src/game/CourseEnvironment.cpp. All of them are still writable data.
 - Shell pile configuration blocks (ex `src/game/autodata/data_8041EEC0.c`):
   now typed `ShellPilePieceDef` / `ShellPileConfig` statics in
   `src/game/ShellPile.c`, read by name, so nothing is word-packed any more.

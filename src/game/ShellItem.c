@@ -25,7 +25,6 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-/* --- extern decls: callees referenced from C bodies --- */
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/Item.h"
@@ -40,9 +39,6 @@ struct KartDriver;
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
 
-/* --- extern decls: sdata2 float tuning bank --- */
-
-/* --- extern decls: other data --- */
 static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 
 static inline void ShellItem_Fall(float *v, float g)

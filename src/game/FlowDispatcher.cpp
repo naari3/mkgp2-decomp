@@ -331,19 +331,6 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
  * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
 #include "game/types/size_t.h"
 extern "C" const char g_emptyLabel[];
-/* === extracted from auto_FlowDispatcher_Creat_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 #include "game/types/FlowEntry.h"
 

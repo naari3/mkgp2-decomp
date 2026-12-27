@@ -17,7 +17,6 @@
 #include "game/types/SpriteSlot.h"
 #include "game/SpriteSlot.h"
 
-/* --- extern decls: callees referenced from C bodies --- */
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
@@ -25,7 +24,6 @@
 struct KartDriver;
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
-/* --- extern decls: callees used only by TickActive --- */
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectCallbacks.h"
@@ -35,7 +33,6 @@ extern void ItemHitRegistry_AddEntry(void *self, int phase); /* the call passes 
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 #include "game/SoundMgr_SE.h"
 
-/* --- extern decls: large-data refs (@ha/@l pairs, asm_fn body only) --- */
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"

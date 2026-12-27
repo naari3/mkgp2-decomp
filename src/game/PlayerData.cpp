@@ -466,7 +466,7 @@ static inline int RollRareItem(void) {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void *memset(void *, int, unsigned long);
+#include "game/types/mem_fns.h"
 
 
 

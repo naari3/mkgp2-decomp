@@ -1,9 +1,5 @@
 #include "game/GameIds.h"
 /* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
-/* --- function index (1 fns, .text 0x800AB324..0x800AB6BC) ---
- * [  0] 0x800AB324 size:0x398   global Tachometer_RenderDigits
- */
-
 
 static inline int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {

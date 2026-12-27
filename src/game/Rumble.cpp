@@ -78,27 +78,28 @@ inline RumbleState::~RumbleState() {
 }
 inline void RumbleState::operator delete(void *p) { MemoryManager_TimedFree(p); }
 
-extern "C" void RumbleUpdate(void) {
+static inline void Rumble_Tick(RumbleState *r) {
     int ch;
-    RumbleState *cursor;
-    RumbleState *r = g_rumble;
-    if (!r) return;
     /* r->mode[ch], r->timer[ch], r->duration[ch] compile differently (tried
      * 2026-12-25): the cursor is the original's. */
-    for (ch = 0, cursor = r; ch < 2; cursor = (RumbleState *)((char *)cursor + 4), ++ch) {
-        switch (cursor->mode[0]) {
-        case 1: r->out[ch] = !r->out[ch]; cursor->mode[0] = 0; break;
-        case 2: if (cursor->timer[0] % 10 == 0) r->out[ch] = !r->out[ch]; break;
-        case 3: if (cursor->timer[0] % 4 == 0) r->out[ch] = !r->out[ch]; break;
+    for (ch = 0; ch < 2; ++ch) {
+        switch (r->mode[ch]) {
+        case 1: r->out[ch] = !r->out[ch]; r->mode[ch] = 0; break;
+        case 2: if (r->timer[ch] % 10 == 0) r->out[ch] = !r->out[ch]; break;
+        case 3: if (r->timer[ch] % 4 == 0) r->out[ch] = !r->out[ch]; break;
         case 4: r->out[ch] = !r->out[ch]; break;
         default: r->out[ch] = r->base[ch]; break;
         }
-        if (cursor->mode[0]) {
-            ++cursor->timer[0];
-            if (cursor->duration[0] >= 0 && cursor->timer[0] >= cursor->duration[0]) cursor->mode[0] = 0;
+        if (r->mode[ch]) {
+            ++r->timer[ch];
+            if (r->duration[ch] >= 0 && r->timer[ch] >= r->duration[ch]) r->mode[ch] = 0;
         }
     }
     RumbleApply(r);
+}
+
+extern "C" void RumbleUpdate(void) {
+    if (g_rumble) Rumble_Tick(g_rumble);
 }
 
 extern "C" void DestroyRumbleController(void) {

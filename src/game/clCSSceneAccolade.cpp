@@ -65,10 +65,10 @@ extern const char *g_accoladeWinnerText[4];
 /* SpriteHandle.cpp's; SpriteHandle.h (included further down) does not declare it */
 extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
-/* clGame.c's and PCBCheck.c's: clGame.h declares g_ccClass as int (this unit
- * uses long), and PCBCheck.h returns a PcbSyncSnapshot * */
+/* clGame.c's: clGame.h declares g_ccClass as int (this unit
+ * uses long) */
 void PlayerData_ApplyItemUnlockById(int id);
-struct GtSync *SyncSlot_GetRecv(void);
+#include "game/types/PcbLinkSlot.h"
 #include "game/resultscene/resultscene_nm1.h"
 
 #define ALLCUPSCLEARED3RD_INT
@@ -277,10 +277,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 #include "game/types/clCSPartsConquer.h"
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
-struct GtSync {
-    int f0;
-    int item;
-};
 
 /* pump trophy (item 0x9B): three stacked models */
 inline unsigned char IsCleared(int count, int round) {
@@ -626,7 +622,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             break;
         case GAMEMODE_VS:
             if (kart >= 0 && kart <= 3) {
-                item = SyncSlot_GetRecv()->item;
+                item = SyncSlot_GetRecv()->commonItem;
                 if (item <= 0 || item >= 0x115) {
                     item = 0;
                 }

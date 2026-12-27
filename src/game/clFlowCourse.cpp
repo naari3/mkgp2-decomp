@@ -159,7 +159,7 @@ struct InputManager *GetInputManager(void);
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
-unsigned char IsSyncReached();
+bool IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
 int GetDisplayBufferIndex(void);
 CourseRecvSlot *PcbSlot_GetByIndex(int);

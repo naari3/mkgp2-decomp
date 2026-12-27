@@ -468,6 +468,7 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 | 14 | LampTester.cpp + clAdjustment.cpp (+ clButtonLamp.cpp) (0x801DAA84..0x801DAF38) | tu_audit M5: resourceIds (.rodata) read by LampTester and clAdjustment, the two lamp status bytes (.sdata2) by clButtonLamp | lane 3 12-24 14:40Z: not one file. Joined, the .sdata2 packs the two status bytes right after LampTester's three floats (0xC), where the target has them at +0x10 after the 8-aligned end of LampTester's block; all three joined also put clAdjustment's RTTI name after clButtonLamp's two log strings in .rodata, where the target has it before. resourceIds and the status bytes are globals another file declares `extern` |
 | 15 | clFlowItem.cpp + ItemSelectChoiceInit.cpp (tu_audit M10 above 0x801D0000) | g_itemGridIds read by both; the second unit is RefillChoice's constructor with no data | done 12-24: one file, clFlowItem.cpp (the constructor is its first definition) |
 | 16 | clEnemyParam.cpp + EnemyParamAux.c (tu_audit M9 above 0x801D0000) | the getter returns clEnemyParam's kAIKartSpeedScales | not one file (fable thread, 12-24): .sbss has a four-byte hole between g_tableVariant (0x806D18B8) and g_enemyParamAux (0x806D18C0), the first unit's end padding |
+| 17 | clCSPartsPlayDemo.cpp + clCSScenePlayDemo.cpp (0x801634C4..0x8016504C) | text, extab, .data and .sdata run on from one into the other; the first has no .rodata, and its two RTTI names ("clCSPartsPlayDemo", "clCSSceneAttract::clTaskInterface") sit in the second's .rodata (lbl_80369C5C, lbl_80369C70), behind its named objects and before its code strings, while the second's own two RTTI names close its .rodata | lane 2, 12-27 01:00Z: not landed. The first is built `-inline deferred`, the second not. The second alone with its functions reversed and `-inline deferred` matches every function, but its own RTTI names then come right behind the named objects instead of at the end (main.dol differs); without `-inline deferred` they come at the end but the first unit's two names would too. One file needs a setting that puts one class's names early and the other's late; not found |
 
 Done on 12-24 without a merge (the data's owner was clear): rodata_803BFF40 to UISeHelpers.c, sdata_806CF0D0
 to Sci2Card_BuildRetryReceiptLine.c, data_803FE8D8 to
@@ -569,6 +570,31 @@ used to force an order.
   The four units also differ in flags (-Cpp_exceptions, -rostr,
   -inline deferred,noauto, -use_lmw_stmw), which a merged file has to
   settle with the original's pragmas.
+  Checked again 12-27 00:50Z (lane 2): AllCupsCleared3rd's present source
+  matches with GC/1.0, 1.1, 1.1p1, 1.2.5 and 1.2.5n and with none of 1.3 ..
+  3.0a5.2 (all 32 lines off, the same fully unrolled `lbz 443..449`).
+  Under GC/2.6 with PlayerData.cpp's flags (-use_lmw_stmw on -rostr
+  -inline deferred,auto) nothing moved either: the ppc_unroll_* pragmas
+  (speculative off, factor / instruction limits), optimization_level 1..3,
+  optimize_for_size, opt_unroll_count 0, scheduling off, loop index types,
+  pointer walks, do/while/goto loops, a `(*rank)[i]` row pointer and the
+  GetCupRank test as an inline (best: the plain loop, 32 lines). So the
+  merge stays blocked on this one function; PlayerDataCard keeps reading
+  PlayerData.cpp's pool by offset until it is solved.
+  The other way round (12-27 00:47Z): the other three units built with
+  GC/1.2.5n match only 6 of PlayerData.cpp's 20 functions, 3 of
+  PlayerDataCard's 12 and none of FromLegacyCard; with GC/1.3.2,
+  PlayerDataCard and FromLegacyCard match fully and PlayerData.cpp has two
+  functions 2 lines off (RecordCupClear, RecordRoundClear). So no single
+  compiler explains all four units. The kind of difference: the target
+  unrolls the loop fully but keeps the pointer step (`lbz 442(r3)`, then
+  six times `lbz 443(r3); addi r3,r3,1`, then `lbz 443(r3)`); GC/2.6 folds
+  every step into the offset (`lbz 0..7(r4)` after `addi r4,r4,442`). Hand
+  unrolling under GC/2.6 (`if (r[1] < 4) return 0; r++;` seven times,
+  `*++r`, a `r[1]`/`r++` loop, `*r++`) folds the steps the same way (27 to
+  38 lines off), so this is not one of the known source shapes (inline of
+  a same-unit function, hand unrolled loop, value class); it reads as the
+  older compiler's unroller.
 - **CardSetupFlowDraw.cpp + CardPrintFlow.cpp are one file, named
   CardPrintFlow.cpp** (lane 3, 12-24 12:00Z; not landed). Their extab,
   extabindex and .text are contiguous (0x8024B77C), CardPrintFlow has no

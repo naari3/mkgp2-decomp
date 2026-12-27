@@ -918,9 +918,7 @@ virtuals (`Draw` 0x800488EC, `Update` 0x800488F0, the key functions) and an
 inline destructor (0x800488F4), at the end of the unit. Its vtable is the
 last object of the unit's `.data` and its name the last of `.rodata`, so the
 unit took over `autodata/rodata_802EB03C.c` and `autodata/data_803F60B4.c`
-(now `src/game/CourseEnvironment_tables.inc`, included as data: the course
-code reaches the zone tables by pool offsets, so they stay as named
-objects) and the RTTI record `.sdata` 0x806CEDF0..0x806CEDF8.
+(now static tables in `src/game/CourseEnvironment.cpp`) and the RTTI record `.sdata` 0x806CEDF0..0x806CEDF8.
 
 - Normal mode is enough (the class is at the end of the file). Flags added:
   `-RTTI on -rostr`. The table strings became `extern const char` (C++

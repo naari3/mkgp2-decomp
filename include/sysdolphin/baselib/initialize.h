@@ -11,6 +11,7 @@ extern "C" {
 
 void HSD_EndRender(void);
 void HSD_StartRender(int);
+int HSD_SetInitParameter(int param, ...);
 
 #ifdef __cplusplus
 }
