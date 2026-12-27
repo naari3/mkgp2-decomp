@@ -71,7 +71,7 @@ void clMnCardRenew::Select() {
     if(in->held==1) {
         if(this->cursor==0) {
             UiSE_Decide2();
-            if(CreditMgr_GetCreditCount(this->slot)<=0) {
+            if(CreditMgr_GetCoinsNeeded(this->slot)<=0) {
                 this->state=STATE_CREATE;
                 this->subState=SUB_SAVE_START;
                 this->timer=-1;
@@ -252,7 +252,7 @@ void clMnCardRenew::Update() {
             this->coins=coins;
             unsigned char noCredit;
             if(CreditMgr_GetPlayState(CREDIT_SLOT_GAME)==PLAYSTATE_FREE_PLAY) noCredit=1;
-            else if(CreditMgr_GetCreditCount(this->slot)==0) noCredit=1; else noCredit=0;
+            else if(CreditMgr_GetCoinsNeeded(this->slot)==0) noCredit=1; else noCredit=0;
             this->unavailable=noCredit;
             this->state=STATE_MAIN;
             if(!this->choice) this->choice=new ChoicePanel(0,0,5);

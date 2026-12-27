@@ -51,7 +51,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     unsigned char noCredits, expired, multiple, changed, confirmed;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
         this->SetTimer(1200);
-        credits = CreditMgr_GetCreditCount(1);
+        credits = CreditMgr_GetCoinsNeeded(1);
         changed = 0;
         int coins = CreditMgr_GetCoinsPerCredit(1);
         if (coins > 1 && coins != credits) changed = 1;
@@ -67,7 +67,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
      * natural: `return Finish();` with the closing code in bool Finish() */
     virtual bool IsReady() {
     int oldCredits = credits;
-    credits = CreditMgr_GetCreditCount(1);
+    credits = CreditMgr_GetCoinsNeeded(1);
     if (oldCredits != credits) {
         changed = 1;
         SetTimer(1200);

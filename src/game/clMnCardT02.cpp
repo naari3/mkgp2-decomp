@@ -24,7 +24,7 @@ static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCreditCount(self->slot) == 0) {
+    if (CreditMgr_GetCoinsNeeded(self->slot) == 0) {
         return 1;
     }
     return 0;

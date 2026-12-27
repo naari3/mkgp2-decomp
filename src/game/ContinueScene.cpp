@@ -78,7 +78,7 @@ void CoinCounter::Show() {
 void CoinCounter::Update() {
     char buf[0x80];
     int idx;
-    int coinsNeeded = CreditMgr_GetCreditCount(slot);
+    int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
     window->Update(MenuInput_Get()->held == 1);
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;

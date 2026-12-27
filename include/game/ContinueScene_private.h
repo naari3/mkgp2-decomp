@@ -41,7 +41,7 @@ extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
+int CreditMgr_GetCoinsNeeded(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
 
 
@@ -72,7 +72,7 @@ static inline bool HasEnoughCredit() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCreditCount(CREDIT_SLOT_NEXT_RACE) == 0) {
+    if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE) == 0) {
         return 1;
     }
     return 0;

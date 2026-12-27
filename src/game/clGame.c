@@ -4438,7 +4438,7 @@ extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 
 
 clGame::clGame() {
-    bool noCredit;
+    bool creditReady;
 
     ItemTable_PopulateAliasedSlots();
     if (g_displayContextBanksInit != 1) {
@@ -4488,9 +4488,9 @@ clGame::clGame() {
     g_playerData.Reset(1);
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
-    noCredit = CreditMgr_GetCreditCount(0) <= 0;
+    creditReady = CreditMgr_GetCoinsNeeded(0) <= 0;
     g_attractKind13Seen = 0;
-    g_noCreditAtTitle = noCredit;
+    g_creditReadyAtTitle = creditReady;
     g_gameOverReturned = 0;
     g_allCupsComplete[0] = 0;
     g_allCupsComplete[1] = 0;

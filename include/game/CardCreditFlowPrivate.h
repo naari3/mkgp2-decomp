@@ -22,7 +22,7 @@ void CoinCounter_Draw(CoinCounter*);
 void FlowPanel_SetLayout(FlowPanel*,int);
 void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow();
-int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
+int CreditMgr_GetPlayState(int); int CreditMgr_GetCoinsNeeded(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Update(CoinCounter*); void CoinCounter_Show(CoinCounter*); void SpritePairOwner_dtor(SpritePairOwner*,int);
 #include "game/MemoryManager_Alloc.h"
 void SpritePairOwner_Tick(SpritePairOwner*);
@@ -34,7 +34,7 @@ void DebugPrintf(const char*,...);
 }
 static inline bool CreditUnavailable(clMnCardRenew *s) {
  if(CreditMgr_GetPlayState(CREDIT_SLOT_GAME)==PLAYSTATE_FREE_PLAY) return 1;
- if(CreditMgr_GetCreditCount(s->slot)==0) return 1;
+ if(CreditMgr_GetCoinsNeeded(s->slot)==0) return 1;
  return 0;
 }
 #endif

@@ -57,7 +57,7 @@ int clFlowFigureBT::Step() {
     } else if (MenuInput_Get()->held == 1) {
         go = 1;
     }
-    if (!g_noCreditAtTitle) {
+    if (!g_creditReadyAtTitle) {
         if (coins != CreditMgr_GetCoinCount(0, -1)) {
             go = 1;
         }

@@ -25,7 +25,7 @@ int clFlowTitle::PollEntry() {
     }
     player = InputMgr_GetPlayer(GetInputManager(), 0);
     confirmed = 0;
-    if (g_noCreditAtTitle == 1) {
+    if (g_creditReadyAtTitle == 1) {
         if (player->IsPressed(0x2100) && CreditMgr_TryConfirmPlay(0)) {
             confirmed = 1;
         }

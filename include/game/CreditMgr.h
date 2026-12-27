@@ -18,7 +18,7 @@ unsigned char CreditMgr_AcceptorIsAbsent(void);
 int CreditMgr_GetCoinCount(int a, int b);
 #endif
 int CreditMgr_GetCoinsPerCredit(int);
-int CreditMgr_GetCreditCount(int slot);
+int CreditMgr_GetCoinsNeeded(int slot);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_PollAcceptor(void);
 #ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_SetActiveSlot(int slot)` */
@@ -38,7 +38,7 @@ unsigned char CreditMgr_TryConfirmPlay(int slot);
 extern "C" {
 #endif
 #ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c is C, which has no bool, and defines an unsigned char */
-extern bool g_noCreditAtTitle;
+extern bool g_creditReadyAtTitle;
 #endif
 #ifdef __cplusplus
 }

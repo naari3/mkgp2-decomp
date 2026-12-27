@@ -69,7 +69,7 @@ extern "C" inline void CardBuy_TickChoice(CardBuy *self) {
             FlowPanel_SetLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         }
     } else if (self->panel->Choice() == 0) {
-        if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_RENEW) > 0) {
+        if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_RENEW) > 0) {
             CoinCounter_Show(self->credit.p);
             self->panel->state = 1;
             if (GetInput()) {

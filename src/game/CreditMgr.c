@@ -15,7 +15,7 @@ C_REGION_BEGIN
 int g_creditQueriedSlot; /* last queried slot */
 int g_creditActiveSlot; /* active slot */
 unsigned char g_testModeActive; /* polling disabled */
-unsigned char g_noCreditAtTitle;
+unsigned char g_creditReadyAtTitle;
 
 /* triforce/amcoin.h declares AmCoin_GetCreditString as char *(unsigned long) and the counters as CoinStats; this unit uses unsigned int (int) and its own counter views */
 unsigned int AmCoin_GetCreditString(int ch);
@@ -26,7 +26,7 @@ void AmCoin_GetSlots(CoinSlot *out);
 void AmCoin_GetConfig(CoinConfig *out);
 #include "game/PlayStats.h"
 #include "game/PlayStats.h"
-int CreditMgr_GetCreditCount(int slot);
+int CreditMgr_GetCoinsNeeded(int slot);
 
 #include "game/types/math_fns.h"
 
@@ -67,7 +67,7 @@ C_REGION_BEGIN
 #pragma defer_codegen on
 
 int CreditMgr_ResetState(void) {
-    g_noCreditAtTitle = 0;
+    g_creditReadyAtTitle = 0;
     g_testModeActive = 0;
     g_creditActiveSlot = 0;
     g_creditQueriedSlot = 0;
@@ -175,7 +175,9 @@ int CreditMgr_SetActiveSlot(int slot) {
     return 1;
 }
 
-int CreditMgr_GetCreditCount(int slot) {
+/* The coins still needed to start (0 once the credit is enough, -1 when
+ * AmCoin_GetCreditString fails). */
+int CreditMgr_GetCoinsNeeded(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
     unsigned int ok;
@@ -351,7 +353,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
 
     state = CreditMgr_GetPlayState(slot);
     if (state < PLAYSTATE_CAN_START) {
-        if (CreditMgr_GetCreditCount(slot) <= 0) {
+        if (CreditMgr_GetCoinsNeeded(slot) <= 0) {
             showIdle = 1;
         }
     } else {
@@ -382,7 +384,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
             }
             return;
         }
-        int credits = CreditMgr_GetCreditCount(slot);
+        int credits = CreditMgr_GetCoinsNeeded(slot);
         int tens = credits / 10 + 0x1B54;
         int ones = credits % 10 + 0x1B54;
         if (g_backupData.coin == 0) {
@@ -438,7 +440,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
             }
             return;
         }
-        int jpCredits = CreditMgr_GetCreditCount(slot);
+        int jpCredits = CreditMgr_GetCoinsNeeded(slot);
         int jpTens = jpCredits / 10 + 0x3BA;
         int jpOnes = jpCredits % 10 + 0x3BA;
         if (CreditMgr_GetCoinCount(0) == 0) {
