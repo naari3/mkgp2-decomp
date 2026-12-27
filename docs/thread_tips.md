@@ -13610,6 +13610,10 @@ unedited file before applying.
 - Vary the inline's boundary together with the indexing: TaPassword.cpp's
   ShufflePacked needed the table indexed at every use, the modulo in the
   caller and an `int` parameter for its `unsigned char` argument, all three.
+- A value set in two steps (`k = 0; k += x;`) stands for a copy the compiler
+  could not fold. Two ordinary sources of one: a `const int &` parameter bound
+  to a value of another type (an enum member: clEFacePoly::DrawPen), and a
+  `char` local between a bool and an unsigned char (clWarpAutoRun).
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply

@@ -34,6 +34,12 @@ public:
         TYPE_HIGE_MISSILE = 14,
         TYPE_HANAKUSO_BAKUDAN = 15
     };
+    /* clEFacePoly::models, the one drawn over the face */
+    enum Pen {
+        PEN_NONE = -1,
+        PEN_RAKUGAKI = 0,
+        PEN_PENCIL = 1
+    };
     virtual ~clEFacePolyEffect();
 
     int timer;
@@ -51,7 +57,7 @@ public:
     Vec3c pos2;
     float scale2;
     Mtx mtxC;
-    int mode;
+    Pen mode;
     unsigned char done;
     float alpha;
     int anim;
@@ -62,7 +68,7 @@ public:
         speed = 0.0f;
         scale = 1.0f;
         scale2 = 1.0f;
-        mode = -1;
+        mode = PEN_NONE;
         done = 0;
         alpha = 1.0f;
         anim = -1;
@@ -86,7 +92,7 @@ public:
         scale = 1.0f;
         scale2 = 1.0f;
         alpha = 1.0f;
-        mode = -1;
+        mode = PEN_NONE;
         anim = -1;
         type = 0;
         done = 0;
@@ -135,6 +141,7 @@ public:
     clEFacePoly(KartDriver *o, int nameRes, int photoRes, int emblemRes);
     void Update();
     void Draw();
+    void DrawPen(const int &pen, float (&projection)[3][4], float (&translation)[3][4], float (&temporary)[3][4]);
     void DrawPoly();
     void Trigger(int item);
 };

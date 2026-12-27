@@ -364,21 +364,11 @@ extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, u
 
 clWarpAutoRun::~clWarpAutoRun() {}
 
-/* fakematch (scheduling): the index is added to a zero, a local assigned
- * twice. The zero is dead once the addition is folded, and removing it makes
- * the compiler schedule the function a second time; the target needs that
- * (`li r0,0; lfs; stw; li r0,-1`, where one pass loads both integers first).
- * natural: `mgrId = id;`, 6 lines off under GC/2.6, 1.3.2, 2.0, 2.5 and 2.7
- * alike. `|=` for `+=` matches too, so does an inline that counts this way;
- * a bool or unsigned char local does not (6 lines), nor does `id != 0` (16)
- * or `if (id) index++` (18). Any unused intrinsic result
- * (`float d = __fabs(0.0f);`) also matches, and so does `#pragma scheduling
- * 603` on this function alone (on the whole file it breaks six others).
- * No match in 300000 forms without a value of this kind (2026-12-25: member
- * constructors, base classes, helpers, loops over `vel`, unused locals). */
+/* `index` is a char: the constructor is scheduled as if the bool went through
+ * one (assigned directly, or through an int or unsigned char, the first
+ * stores come in another order). */
 clWarpAutoRun::clWarpAutoRun(bool id) {
-    int index = 0;
-    index += id;
+    char index = id;
     state = WARPRUN_IDLE;
     zone = -1;
     timer = 0.0f;
