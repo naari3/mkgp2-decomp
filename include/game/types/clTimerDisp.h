@@ -5,7 +5,7 @@
  * clTimerDisp: the countdown clock of the card / continue screens (pulsing
  * ring sprites 0xA3..0xA6 plus a two-digit number). Defined in
  * game/TimerDisp.cpp; 0x5C bytes. The card flows share one through
- * g_flowCardFader.
+ * g_timerDisp.
  */
 struct Sprite;
 

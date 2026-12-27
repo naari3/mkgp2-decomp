@@ -8249,3 +8249,4 @@ baseCoins	g_baseCoins
 g_extraCoinsToAdd	g_challengeCoins
 g_kartChoicePos	g_faceRankHudPos
 g_kartChoiceHomePos	g_faceRankCenterPos
+g_flowCardFader	g_timerDisp

@@ -93,7 +93,7 @@ void clMnCardRenew::Select() {
         }
     }
     if(this->timer>0) --this->timer;
-    clTimerDisp *message=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
+    clTimerDisp *message=g_timerDisp ? g_timerDisp : (g_timerDisp=new clTimerDisp);
     message->SetTime((float)this->timer/60.0f);
     UiSE_CountdownTick(this->timer);
     if(oldCursor!=this->cursor) UiSE_SelectChange();
@@ -107,7 +107,7 @@ void clMnCardRenew::Select() {
             else this->state=STATE_FINISH;
         }
         g_cardRenewSaving=0;
-        clTimerDisp *message=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
+        clTimerDisp *message=g_timerDisp ? g_timerDisp : (g_timerDisp=new clTimerDisp);
         message->SetTime(-1.0f);
         this->mark->FadeOut();
     }

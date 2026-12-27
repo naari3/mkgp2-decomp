@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 struct clTimerDisp;
-extern struct clTimerDisp *g_flowCardFader;
+extern struct clTimerDisp *g_timerDisp;
 #ifdef __cplusplus
 }
 #endif

@@ -17,12 +17,12 @@ clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     clButtonLamp_GetInstance()->SetStatus(1);
     FlashFx_GetInstance();
     ItemDisplay_GetOrCreate();
-    g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
+    g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
 }
 clResultInterface::~clResultInterface() {
-    if (g_flowCardFader) {
-        delete g_flowCardFader;
-        g_flowCardFader = 0;
+    if (g_timerDisp) {
+        delete g_timerDisp;
+        g_timerDisp = 0;
     }
     SpriteHandle_TeardownHook();
     clButtonLamp_GetInstance()->SetStatus(0);
@@ -69,7 +69,7 @@ void clResultInterface::Draw() {
             child->Draw();
         }
         ItemDisplay_GetOrCreate()->Draw();
-        clTimerDisp *msg = g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
+        clTimerDisp *msg = g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
         msg->Draw();
         DrawScenes();
         for (int i = 0; i <= 7; ++i) {

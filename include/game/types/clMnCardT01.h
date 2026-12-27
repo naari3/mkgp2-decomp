@@ -34,7 +34,7 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/types/ChoicePanel.h"
 
 static inline clTimerDisp *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
+    return g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
 }
 
 struct clMnCardT01 : clMnCardT0Interface {

@@ -97,7 +97,7 @@ extern "C" {
  * with int). */
 extern long g_characterId;
 extern unsigned char g_roundItemChoices[3];
-clTimerDisp *g_flowCardFader;
+clTimerDisp *g_timerDisp;
 #include "game/ItemTables.h"
 unsigned char ItemUnlock_Contains(int);
 #include "game/ItemUnlockGrid.h"
@@ -344,10 +344,10 @@ void SetSyncTarget(int);
 #include "game/MenuInput.h"
 #include "game/singleton/TimerDisp.h"
 
-static inline void ItemMsg_Destroy(void) {
-    if (g_flowCardFader != 0) {
-        delete g_flowCardFader;
-        g_flowCardFader = 0;
+static inline void TimerDisp_Destroy(void) {
+    if (g_timerDisp != 0) {
+        delete g_timerDisp;
+        g_timerDisp = 0;
     }
 }
 
@@ -1131,7 +1131,7 @@ clFlowItem::~clFlowItem() {
 
     DestroyRumbleController();
     TimerDisp_GetOrCreate()->prio = 4;
-    ItemMsg_Destroy();
+    TimerDisp_Destroy();
     ItemDisplay_Destroy();
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {

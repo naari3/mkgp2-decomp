@@ -21,9 +21,9 @@ clResult::~clResult() {
     clMnPopupManager_Free();
     clMnYesNoManager_Free();
     ItemDisplay_Destroy();
-    if (g_flowCardFader) {
-        delete g_flowCardFader;
-        g_flowCardFader = 0;
+    if (g_timerDisp) {
+        delete g_timerDisp;
+        g_timerDisp = 0;
     }
     FlashFx_Destroy();
     RoundResult_Destroy();

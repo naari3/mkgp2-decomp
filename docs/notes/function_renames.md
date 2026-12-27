@@ -3460,3 +3460,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 3: clEnemyFace members icons (clEName3D, the name plates) -> names, rings (clENo3D, the player-number badges) -> badges, iconScale (their scale) -> labelScale.
 - 2026-12-27 lane 3: clCDispInterface::id is the race HUD panels' hide countdown (Start(delay) sets delay + 1, Update slides the panel out when it reaches 0; -1 none) -> hideTimer, in all eleven panels.
 - 2026-12-27 lane 3: SpeedHud.cpp is clTimDisp, the time-left display (HudManager passes the seconds left): local struct GaugeMark (the big digit of the last six seconds) -> LastSecondsDigit, sGaugeOrigin / sGaugeDigitPos -> sTimerOrigin / sTimerDigitPos, member low -> lastSeconds.
+- 2026-12-27 lane 3: g_flowCardFader is the shared countdown clock (a clTimerDisp, TimerDisp_GetOrCreate), not a fader -> g_timerDisp; BattleContinueScene's inline ItemMsg_Get -> TimerDisp_Get, clFlowItem's ItemMsg_Destroy -> TimerDisp_Destroy.
