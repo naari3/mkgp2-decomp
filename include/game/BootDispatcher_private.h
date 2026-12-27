@@ -30,7 +30,7 @@ struct BootState {
     unsigned char commVer;     /* 0x10 */
     unsigned char pad11;       /* AmInfo (amsys.c) padding; copied, never read */
     unsigned short boardId;    /* 0x12 */
-    unsigned short netVer;
+    union { unsigned short word; unsigned char part[2]; } netVer; /* 0x14, major and minor (amsys.c) */
     unsigned short pad16;      /* AmInfo pad16 */
     Word5 serial;              /* 0x18, "MAIN  BD ID" */
     Word5 mbSerial;            /* 0x2C, "MEDIA BD ID" */
@@ -51,7 +51,7 @@ struct BootState {
         commVer = o.commVer;
         pad11 = o.pad11;
         boardId = o.boardId;
-        netVer = o.netVer;
+        netVer.word = o.netVer.word;
         pad16 = o.pad16;
         serial = o.serial;
         mbSerial = o.mbSerial;

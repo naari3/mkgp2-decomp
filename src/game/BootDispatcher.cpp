@@ -587,7 +587,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     DebugPrintf("dvd location adrs %08x\n",DVDGetFSTLocation());
     for (;;) {
         BootState state=*AmSys_GetInfo();
-        if (((unsigned char *)&state)[0x14] && ((unsigned char *)&state)[0x15]) break;
+        if (state.netVer.part[0] && state.netVer.part[1]) break;
         BootWait wait;
         wait.Start();
         while (wait.Done() == 0) {}
