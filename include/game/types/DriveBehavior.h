@@ -1,9 +1,10 @@
 #ifndef GAME_TYPES_DRIVEBEHAVIOR_H
 #define GAME_TYPES_DRIVEBEHAVIOR_H
 
-/* An enemy kart's waypoint behaviour (clEnemyHitPosture.cpp): the queue of
- * waypoint-type reactions, the speed and turn values they set, and the
- * posture matrix clEnemyThink multiplies in. Holds a std::deque, so its
+/* How an item hit makes an enemy kart drive (clEnemyHitPosture.cpp): the
+ * queue of reaction steps, each an item id whose EnemyItemTable drive type
+ * says what to do, the speed and turn values they set, and the posture
+ * matrix clEnemyThink multiplies in. Holds a std::deque, so its
  * users build with the MSL C++ headers. */
 #include <deque>
 
@@ -11,7 +12,7 @@ struct KartDriver;
 struct TornadoEffect;
 
 struct DriveStep {
-    int waypoint;
+    int item;      /* index of g_enemyItemTable; 0 for the posture's lead-in step */
     int duration;
 };
 
@@ -43,21 +44,21 @@ public:
     float GetAcceleration();
     float GetSpeedFactor();
     unsigned char ShouldSpin();
-    void QueueItemReaction(int wp);
-    void HandleWpType(int waypoint);
+    void QueueItemReaction(int id);
+    void ApplyDriveType(int item);
 
     KartDriver *owner;
     TornadoEffect *tornado;
-    int waypoint;
+    int item;      /* the item of the step being played; 0: none */
     int remaining;
     int direction;
     unsigned char itemLocked;
-    unsigned char noSpin;    /* waypoint drive type 9: the run code may not start a spin */
+    unsigned char noSpin;    /* drive type 9: the run code may not start a spin */
     float speedScale;
     float acceleration;
     float speedFactor;
     float phase;
-    unsigned char spin;      /* ShouldSpin; set by waypoint type 12 */
+    unsigned char spin;      /* ShouldSpin; set by drive type 12 */
     unsigned char pad29[7];
     DriveMtx mtx;
     std::deque<DriveStep> queue;

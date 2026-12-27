@@ -7,7 +7,7 @@
  *    clEnemyHitNormal, the names come from the RTTI records), each with a
  *    4x4 rotation/translation pair and a frame timer, and the manager that
  *    owns one of each and plays the posture an item hit asks for;
- *  - the waypoint behaviour that queues {waypoint, duration} steps in a
+ *  - DriveBehavior, which queues the {item, duration} steps of an item hit in a
  *    std::deque (the MSL deque/cdeque members at the end of .text).
  *
  * Until 2026-12-01 this was 15 units (DriveBehavior_HandleWpType.c ..
@@ -685,7 +685,7 @@ DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(
     speedScale = 0.0f;
     speedFactor = 1.0f;
     acceleration = g_enemyDriveType34Accel;
-    waypoint = 0;
+    item = 0;
     remaining = 0;
     mtx.Identity();
 }
@@ -694,18 +694,18 @@ DriveBehavior::~DriveBehavior() { EnemyItemTable_Release(); }
 
 void DriveBehavior::Update() {
     mtx.Identity();
-    HandleWpType(waypoint);
+    ApplyDriveType(item);
     if (remaining > 0) {
         --remaining;
         if (remaining <= 0) {
             queue.pop_front();
             if (queue.size() == 0) {
                 remaining = 0;
-                waypoint = 0;
+                item = 0;
             } else {
                 remaining = queue.front().duration;
-                waypoint = queue.front().waypoint;
-                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), waypoint)) {
+                item = queue.front().item;
+                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
                 case 3:
                 case 4:
                     direction = 1;
@@ -743,17 +743,17 @@ float DriveBehavior::GetSpeedFactor() { return speedFactor; }
 
 unsigned char DriveBehavior::ShouldSpin() { return spin; }
 
-void DriveBehavior::QueueItemReaction(int wp) {
+void DriveBehavior::QueueItemReaction(int id) {
     DriveStep q;
     DriveStep p;
 
-    if (waypoint != 0) {
+    if (item != 0) {
         remaining = 0;
-        waypoint = 0;
+        item = 0;
         queue.clear();
     }
-    if (remaining <= 0 && waypoint == 0) {
-        switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), wp)) {
+    if (remaining <= 0 && item == 0) {
+        switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), id)) {
         case 3:
         case 4:
             direction = 1;
@@ -772,20 +772,20 @@ void DriveBehavior::QueueItemReaction(int wp) {
         case 10:
             break;
         }
-        p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), wp);
-        p.waypoint = wp;
+        p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), id);
+        p.item = id;
         queue.push_front(p);
-        q.duration = kEnemyPostureDurations[EnemyItemTable_GetPosture(EnemyItemTable_Get(), wp)];
-        q.waypoint = 0;
+        q.duration = kEnemyPostureDurations[EnemyItemTable_GetPosture(EnemyItemTable_Get(), id)];
+        q.item = 0;
         queue.push_front(q);
         remaining = q.duration;
-        waypoint = q.waypoint;
+        item = q.item;
     }
 }
 
 static inline float DriveWave(float phase) { return sin(3.1415927f * phase); }
 
-void DriveBehavior::HandleWpType(int waypoint) {
+void DriveBehavior::ApplyDriveType(int item) {
     float speed;
     float acceleration;
     float limit;
@@ -794,7 +794,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
     speed = 0.0f;
     limit = g_enemyWeaveLimit;
     step = g_enemyWeaveStep;
-    switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), waypoint)) {
+    switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
     case 3: {
         float current = speedScale;
         if (current > limit) {
@@ -878,7 +878,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
     }
     speedScale = speed;
     this->acceleration = acceleration;
-    speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), waypoint);
+    speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), item);
 }
 
 /* ------------------------------------------------------------------------ */
