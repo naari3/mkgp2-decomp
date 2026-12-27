@@ -2394,6 +2394,12 @@ A lone static initialiser behind header functions belongs to the unit before
 it as well: under `-sym on` it joins the section of the last generated
 function (MnCardRenew.cpp). clMnCardT02.cpp and DbgMenu.cpp have the same
 shape, but there the last generated function is one of the .cpp's own.
+Tried 12-27 for clMnCardT02: without `deferred` (functions in address order)
+the initialiser does follow the inline Finish, but the class table then comes
+behind Update's jump table; the target has it in front. So the file is
+deferred, and an inline function from a header, first needed by the
+constructor and dropped by the linker, is what is missing. Where the variable
+is defined in the source makes no difference.
 
 ### Which class writes its names first (clCSScenePlayDemo.cpp, 12-27)
 
