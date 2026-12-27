@@ -629,8 +629,7 @@ extern "C" void NokoNoko_Init(float value) {
     for (i = 0; i < 4; i++) {
         g_nokonokoModels[i] = 0;
     }
-    unsigned int tick = OSGetTick();
-    int seconds = (int)(tick / (*(volatile unsigned int *)0x800000F8 >> 2));
+    int seconds = OSTicksToSeconds(OSGetTick());
     g_nokonokoEnable = 0;
     g_nokonokoHitPos.x = 0.0f;
     g_nokonokoHitPos.y = 0.0f;
