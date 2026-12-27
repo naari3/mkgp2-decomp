@@ -1,4 +1,5 @@
-/* clFlowEntry: Draw, Update, destructor and constructor, 0x801BA318..0x801BA9A0.
+/* clFlowEntry, 0x801BA1A4..0x801BA9A0: Poll, then Draw, Update, the
+ * destructor and the constructor.
  * Deferred compilation emits the definitions below in reverse source order.
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.

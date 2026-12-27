@@ -1,5 +1,6 @@
 /*
- * 0x80167310..0x801674AC: MnPromptPair, opening and closing its prompts
+ * 0x80167310..0x80167744: MnPromptPair, opening and closing its prompts,
+ * then its Draw, Update, destructor and constructor
  * (types/MnPromptPair.h).
  */
 #include "game/types/clMnPedalTasks.h"

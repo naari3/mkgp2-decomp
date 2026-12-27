@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLFLOWCUP_H
 
 /* The cup select flow (game/clFlowCup.cpp; TickSlot animates its
- * cup icons, clFlowFigure_Unlocks.c refreshes the rounds). */
+ * cup icons, RefreshUnlocks refreshes the rounds). */
 #include "game/types/Sprite.h"
 #include "game/types/CupSide.h"
 #include "game/types/clFlowProcess.h"

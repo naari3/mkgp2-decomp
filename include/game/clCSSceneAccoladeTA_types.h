@@ -146,7 +146,7 @@ extern "C" {
 extern TaEntry g_taRaceRecord;
 #include "game/clFlowItem.h"
 #include "game/types/FlashFx.h"
-extern float g_totalRaceTime;
+#include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/BootDispatcher.h"
 void DebugPrintf(const char *fmt, ...);

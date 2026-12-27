@@ -147,15 +147,14 @@ extern "C" {
 extern class clCarObject *g_carObjects[4];
 extern unsigned char g_vsRandSeed[4];
 extern int g_vsKartSlot, g_vsSyncPhase;
-extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
-extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
-extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDone;
+#include "game/RaceClock.h"
+extern int g_sceneTransitionTimer, g_raceResultCode;
+extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish;
+extern unsigned char g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
-extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
 class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
-extern HudManager* g_raceHud;
 extern PathManager* g_vsPathManager;
 
 #include "game/PCBCheck.h"
@@ -555,8 +554,6 @@ clGameBattle::~clGameBattle() {
 #include "game/RankLog.h"
 #include "game/HitMessageOverlay.h"
 extern "C" {
-extern int g_tamagoPickCursor;
-extern int g_vsSharedSeed;
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
 extern unsigned char g_pcbLinkError;

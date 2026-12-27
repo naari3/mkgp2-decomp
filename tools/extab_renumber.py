@@ -1,26 +1,12 @@
 #!/usr/bin/env python3
-"""Re-number the anonymous `@N` extab renames of a TU after a source edit.
+"""Drop leftover `@N -> @etb_/@eti_` keys of a TU.
 
-Why: CW names its automatic extab/extabindex entries `@N`, and N shifts every
-time a literal, string or declaration is added or moved in the TU. The
-`@N -> @etb_/@eti_` entries in tools/extab_user_renames.json then point at the
-wrong objects (often a pooled float literal), the DOL breaks, and neither the
-objdiff % nor pragmasweep/cperm scores notice. Threads fixed this by hand
-(dump `objdump -t` of the raw .o, re-map, edit the json).
-
-What it does, per TU:
-  1. compiles the source with the exact mwcc command ninja uses, but stops
-     before tools/postprocess_extab_user.py (raw object, real @N names);
-  2. reads each extabindex entry (function, extab) of the raw object and of
-     the target object build/GNLJ82/obj/<tu>.o (@eti_/@etb_);
-  3. joins them by function name (raw names go through the TU's non-@ renames
-     first, so `__ct__...` -> `fn_...` style mappings are honoured);
-  4. replaces only the TU's `@N -> @etb_*/@eti_*` keys in the json.
-Other `@N` keys (e.g. `"@108": "global:lbl_..."` string literals) are kept as
-they are. Output per TU: ok / STALE (names differ; usually harmless while the
-old numbers point at nothing) / RISKY (an old @N now names a literal or other
-non-extab object; this broke main.dol in b853d71, though not every such case
-does). Run it whenever main.dol fails after an edit in a C++/EH TU.
+Since 2026-12-27 tools/postprocess_extab_user.py names the exception table
+symbols itself, from the split target object, so the json needs no such keys
+(before that they had to be renumbered after every edit, which is where this
+tool's name comes from). A key that is still there, e.g. from an older
+branch, is reported as STALE, or RISKY when its number now names a literal,
+and --write removes it. Other `@N` keys are kept as they are.
 
 Usage (repo root, after configure.py):
   python3 tools/extab_renumber.py src/game/kartmove/KartMovement_UpdateGroundContact.cpp   # dry run
@@ -177,9 +163,7 @@ def renumber(src: str, renames: dict) -> tuple[dict, list[str], list[str]]:
             continue  # e.g. a weak copy the linker drops; target has no entry
         ttab, tidx = theirs[tname]
         for a, b in ((tab, ttab), (idx, tidx)):
-            if is_anon(a) and b.startswith(("@etb_", "@eti_")):
-                new_at[a] = b
-            elif a != b and not is_anon(a) and named.get(a) != b:
+            if a != b and not is_anon(a) and named.get(a) != b:
                 problems.append(f"{fn}: named extab symbol {a} vs target {b} (not touched)")
     harmful = []
     for k, v in old.items():

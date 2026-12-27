@@ -199,7 +199,7 @@ clEnemyRunInterface::~clEnemyRunInterface() {
     owner = 0;
 }
 
-/* 0x801EFFA4..0x801F05A8 (was KartPhysics_UpdateSmoothing.cpp) */
+/* 0x801EFFA4..0x801F05A8 */
 /* Native reconstruction. */
 
 /* The world matrix reset: zero and one are loaded once and stored. */
@@ -281,7 +281,7 @@ void clEnemyRunInterface::UpdateSmoothing() {
 
 
 
-/* 0x801EED14..0x801EFFA4 (was KartPhysics_GroundedMovement.cpp) */
+/* 0x801EED14..0x801EFFA4 */
 /* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
 
 extern "C" {
@@ -642,7 +642,7 @@ void clEnemyRunInterface::GroundedMovement() {
 #undef Vec3_Lerp
 
 
-/* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
+/* 0x801EE7F0..0x801EECD8 */
 extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
@@ -753,7 +753,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 
 
 
-/* 0x801EE36C..0x801EE7F0 (was fn_801EE36C.cpp) */
+/* 0x801EE36C..0x801EE7F0 */
 /* KartPhysics_ApplyMovementForce matches. The transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
@@ -849,7 +849,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
 
 
 
-/* 0x801EDFEC..0x801EE36C (was KartPhysics_ApplyCollisionForce.cpp) */
+/* 0x801EDFEC..0x801EE36C */
 
 
 extern "C" {
@@ -983,7 +983,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
 
 
 
-/* 0x801ED798..0x801EDFEC (was fn_801ED798.cpp) */
+/* 0x801ED798..0x801EDFEC */
 /* Native candidate: 99.90619% text. Matrix multiplication and clearance
  * handling match; corner scaling retains eight FP register differences.
  * This TU stays NonMatching. */
@@ -1129,7 +1129,7 @@ void clEnemyRunInterface::AlignToGround(struct Vec *position, struct PhysicsGrou
 
 
 
-/* 0x801ED0E8..0x801ED798 (was PhysicsState_WallCollisionCheck.cpp) */
+/* 0x801ED0E8..0x801ED798 */
 
 /* `v` is const itself, not only what it points at: the compiler then keeps the
  * loads in the order written here. */
@@ -1270,7 +1270,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
 
 
 
-/* 0x801ECB88..0x801ED0E8 (was PhysicsState_KartCollisionCheck.cpp) */
+/* 0x801ECB88..0x801ED0E8 */
 
 
 static inline void WrapHitDegrees(float &yaw)
@@ -1406,7 +1406,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 
 
 
-/* 0x801ECB04..0x801ECB88 (was fn_801ECB04.c) */
+/* 0x801ECB04..0x801ECB88 */
 extern "C" {
 
 
@@ -1436,7 +1436,7 @@ void clEnemyRunInterface::StartSpin() {
 float clEnemyRunInterface::CalcSteering(float) {
     return 0.0f;
 }
-/* 0x801ECA14..0x801ECAFC (was fn_801ECA14.c) */
+/* 0x801ECA14..0x801ECAFC */
 extern "C" {
 /* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
@@ -1487,7 +1487,7 @@ static void TravelForward(clEnemyRunInterface *self) {
     self->position.z+=speed*LUTTrig_CosRad(self->yaw);
 }
 
-/* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
+/* 0x801EC9AC..0x801ECA14 */
 extern "C" {
 void clEnemyRunInterface::PickRunChance() {
     float value;
@@ -1502,7 +1502,7 @@ void clEnemyRunInterface::PickRunChance() {
 
 }
 
-/* 0x801EC99C..0x801EC9AC (was PhysicsState.c) */
+/* 0x801EC99C..0x801EC9AC */
 extern "C" {
 /*
  * PhysicsState byte-field setters.
@@ -1519,7 +1519,7 @@ void clEnemyRunInterface::SetBrake(unsigned char value) {
 }
 }
 
-/* 0x801EC894..0x801EC99C (was clEnemyRunInterface::AccelInterpolate.c) */
+/* 0x801EC894..0x801EC99C */
 extern "C" {
 /* clEnemyRunInterface::AccelInterpolate: step minimumSpeed and maximumSpeed
  * toward the requested minSpeed/maxSpeed by at most ten times the kart's
@@ -1550,7 +1550,7 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
 
 }
 
-/* 0x801EC734..0x801EC894 (was clEnemyRunInterface::GetSpeed.c) */
+/* 0x801EC734..0x801EC894 */
 extern "C" {
 
 void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
@@ -1598,7 +1598,7 @@ int clEnemyRunInterface::IsColliding() {
     }
     return result;
 }
-int clEnemyRunInterface::GetCollidedObject() { return (int)this->collidedObject; }
+void *clEnemyRunInterface::GetCollidedObject() { return this->collidedObject; }
 KartDriver *clEnemyRunInterface::GetCollidedKart() { return this->collidedKart; }
 Vec3c *clEnemyRunInterface::GetPositionPtr() { return &position; }
 float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }
@@ -1610,7 +1610,7 @@ float clEnemyRunInterface::GetAngularVelocity() { return this->angularVelocity; 
 float clEnemyRunInterface::GetSpeed() { return this->speed; }
 }
 
-/* 0x801EC700..0x801EC734 (was fn_801EC700.c) */
+/* 0x801EC700..0x801EC734 */
 extern "C" {
 
 int clEnemyRunInterface::GetPath() {
@@ -1624,7 +1624,7 @@ int clEnemyRunInterface::GetPath() {
 
 }
 
-/* 0x801EC6CC..0x801EC700 (was fn_801EC6CC.c) */
+/* 0x801EC6CC..0x801EC700 */
 extern "C" {
 
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
@@ -1637,7 +1637,7 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
 
 }
 
-/* 0x801EC698..0x801EC6CC (was fn_801EC698.c) */
+/* 0x801EC698..0x801EC6CC */
 extern "C" {
 
 int clEnemyRunInterface::GetWaypointIndex() const {

@@ -58,7 +58,6 @@ public:
 /* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
-/* ==== game/fn_801EC3DC.c (0x801ec3dc) ==== */
 #pragma cplusplus off
 #include "game/types/c_region.h"
 #include "game/types/KartTuningEntry.h"
@@ -73,7 +72,6 @@ __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __s
 C_REGION_END
 #pragma cplusplus reset
 
-/* ==== game/clEnemyThinkBox.cpp (0x801ebf48) ==== */
 #include "game/types/size_t.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/AIItemSlot.h"
@@ -125,7 +123,6 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
     return new clEnemyThinkBoxVScli;
 }
 
-/* ==== game/AI_SystemInit.cpp (0x801ebc8c) ==== */
 #include "game/types/clEnemyThink.h"
 #include "game/clEnemyThink.h"
 extern "C"{
@@ -206,7 +203,6 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
     }
 }
 
-/* ==== game/AI_SystemDtor.cpp (0x801ebaf4) ==== */
 extern "C" {
 #include "game/EnemyItemTable.h"
 }
@@ -231,12 +227,9 @@ AISystem::~AISystem()
     g_pathSystem = 0;
 }
 
-/* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
 #include "game/EnemyParamAux.h"
 extern "C"{
-/* No unit defines it yet (unowned .sbss 0x806D1348); the race headers that
- * need it each declare it. */
-extern int g_totalLaps;
+#include "game/RaceClock.h"
 static inline void SetSpeed(struct clEnemyThink *ctrl, float min, float max) {
     ctrl->SetTargetSpeed(10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
@@ -302,7 +295,6 @@ void RankingMgr_UpdatePositions(AISystem *self) {
 }
 }
 
-/* ==== game/AISystem_RenderAll.c (0x801eb91c) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
 #include "game/PathData.h"
@@ -320,7 +312,6 @@ void AISystem_RenderAll(void *self, int arg) {
 C_REGION_END
 #pragma cplusplus reset
 
-/* ==== game/PseudoRandom_NextIndex.c (0x801eb708) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
 #include "game/types/PcbLinkSlot.h"
@@ -342,12 +333,9 @@ int PseudoRandom_NextIndex(void) {
 C_REGION_END
 #pragma cplusplus reset
 
-/* ==== game/AI_UpdatePerFrameState.cpp (0x801eadc8) ==== */
 #include "game/types/Vec.h"
 typedef float Mtx[3][4];
 #include "game/types/mtx_fns.h"
-extern "C"{
-}
 struct AIFramePosition : Vec {
     AIFramePosition(float a, float b, float c) {
         x = a;
@@ -554,10 +542,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
     }
 }
 
-/* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
 #include "game/types/AIItemSlot.h"
-extern "C"{
-}
 static inline float TuningFactor(int kart) {
     int cup;
     int round;
@@ -607,7 +592,6 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
     }
 }
 
-/* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
 extern "C" {
 #include "MSL_C/arith.h"
 extern float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *, int, float, float);
@@ -785,7 +769,6 @@ static float FollowBonusNear(clEnemyThinkBoxGrandPrix *self, AIPairRecord *recor
     return bonus;
 }
 
-/* ==== game/AI_CalcItemSpeedBonus.c (0x801ea500) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
 static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) {
@@ -843,7 +826,6 @@ float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *self, int kart, flo
 C_REGION_END
 #pragma cplusplus reset
 
-/* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
 #include "game/clNormal3D.h"
 #include "game/car.h"
 extern "C"{
@@ -914,7 +896,6 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
     }
 }
 
-/* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
@@ -1037,11 +1018,6 @@ void clEnemyThinkBoxVSsvr::Update() {
     }
 }
 
-/* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
-extern "C"{
-}
-extern "C"{
-}
 static inline int ItemAt(const int *items, unsigned int index) {
     return items[index];
 }
@@ -1079,7 +1055,6 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     AIItemSlot_SetGrantedItem(kart, item);
 }
 
-/* ==== game/AI_CalcTargetSpeed_PairTracking.c (0x801e9a84) ==== */
 extern "C" {
 extern void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *, int);
 }
@@ -1132,7 +1107,6 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
     }
 }
 
-/* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
 extern "C"{
 #ifdef __MWERKS__
 extern unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
@@ -1199,7 +1173,6 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
 }
 }
 
-/* ==== game/fn_801E96BC.c (0x801e96bc) ==== */
 extern "C" {
 typedef Vec AIVec;
 static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
@@ -1260,9 +1233,6 @@ void clEnemyThinkBoxVScli::Update() {
     }
 }
 
-/* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
-extern "C"{
-}
 void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     struct clEnemyThink *ctrl = Read_U32[kart];
     int target;
@@ -1285,7 +1255,6 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     }
 }
 
-/* ==== game/AI_CalcVSTargetSpeed.c (0x801e93ac) ==== */
 void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
     struct clEnemyThink *ctrl;
     AIPairRecord *record;

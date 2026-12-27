@@ -6,7 +6,7 @@
 struct HSD_JObj;
 struct Proxy;
 
-/* A shadow caster bound to a model's joint tree (ShadowCaster.cpp): the
+/* A shadow caster bound to a model's joint tree (ShadowTree.cpp): the
  * tree's display objects sorted into a BBox octree, with proxy copies of
  * the flagged joints. CourseEnvironment keeps one per course model. */
 struct Caster {

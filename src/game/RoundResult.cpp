@@ -11,7 +11,7 @@
 #include "game/types/size_t.h"
 extern "C" {
 unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one RoundResult */
-extern int g_finalRacePosition;
+#include "game/RaceClock.h"
 #include "game/types/PlayerData.h"
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"

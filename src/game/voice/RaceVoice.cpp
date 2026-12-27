@@ -813,7 +813,7 @@ extern int g_voiceQueueTail;
 
 extern int g_currentVoiceDispatchId;
 extern signed char g_itemCallAttacker, g_itemCallAttackerRank;
-/* g_voiceCallState: the announcer call RaceVoice_Update ticks each frame. */
+/* g_voiceCallState: the announcer call Race_PerFrameTickAndAudio ticks each frame. */
 enum VoiceCallState {
     VOICECALL_NONE = 0,
     VOICECALL_ITEM_ATTACK = 7,          /* RaceVoice_TickItemAttackCall */

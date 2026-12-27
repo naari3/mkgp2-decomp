@@ -34,6 +34,9 @@ Two steps via llvm-objcopy:
    we fall back to scanning all rename keys against the object's local
    symbols if `.file` is missing.
 
+   The compiler's own entries (@N) need no mapping: they are named from the
+   split target object, paired by function (target_exception_names).
+
 Idempotent: if no .extab_user/.extabindex_user sections are present and no
 mapped symbols match, this is a no-op.
 """
@@ -179,6 +182,64 @@ def restore_mw_symbol_attributes(obj, records):
     obj.write_bytes(data)
 
 
+def exception_table_names(elf, renames=None) -> dict[str, list[tuple[str, str]]]:
+    """Function name -> its (extabindex symbol, extab symbol) pairs."""
+    from reorder_extab import parse_relas
+
+    renames = renames or {}
+    syms = elf.symbols()
+    at: dict[tuple[int, int], str] = {}
+    for s in syms:
+        if s["name"] and (s["info"] & 15) in (0, 1, 2):
+            at.setdefault((s["shndx"], s["value"]), s["name"])
+
+    def target(reloc) -> str:
+        s = syms[reloc["info"] >> 8]
+        if s["name"] and (s["info"] & 15) != 3 and reloc["addend"] == 0:
+            return s["name"]
+        return at.get((s["shndx"], s["value"] + reloc["addend"]), "")
+
+    out: dict[str, list[tuple[str, str]]] = {}
+    for rs in elf.secs:
+        if rs["type"] != 4 or elf.secs[rs["info"]]["name"] not in ("extabindex", ".extabindex_user"):
+            continue
+        rows: dict[int, dict[int, str]] = {}
+        for r in parse_relas(rs):
+            rows.setdefault(r["off"] // 12, {})[r["off"] % 12] = target(r)
+        for row, cells in sorted(rows.items()):
+            fn = cells.get(0, "")
+            name = renames.get(fn, fn)
+            if name:
+                out.setdefault(name, []).append((at.get((rs["info"], row * 12), ""), cells.get(8, "")))
+    return out
+
+
+def target_exception_names(obj: Path, elf, renames) -> dict[str, str]:
+    """The compiler's @N exception table symbols -> the target's names.
+
+    dtk calls them @etb_<address> and @eti_<address> in the split object
+    (build/<version>/obj/...); the two sides are paired by function name.
+    Only objdiff's data comparison reads these names, the link does not.
+    """
+    from reorder_extab import Elf
+
+    parts = list(obj.parts)
+    if "src" not in parts:
+        return {}
+    parts[parts.index("src")] = "obj"
+    split = Path(*parts)
+    if not split.is_file():
+        return {}
+    theirs = exception_table_names(Elf(split.read_bytes()))
+    names: dict[str, str] = {}
+    for fn, pairs in exception_table_names(elf, renames).items():
+        for mine, wanted in zip(pairs, theirs.get(fn, ())):
+            for a, b in zip(mine, wanted):
+                if a.startswith("@") and b.startswith(("@etb_", "@eti_")) and b not in names.values():
+                    names.setdefault(a, b)
+    return names
+
+
 def force_active(obj: Path, names: list[str]) -> None:
     """Set MWCC's force_active flag (0x08 at +5 of the 8-byte per-symbol
     record in .comment, see docs/comment_section.md) on the named symbols, so
@@ -226,14 +287,17 @@ def main() -> int:
     renames = load_tu_renames(obj)
     externs: list[str] = []
     actives: list[str] = []
-    # "#align4": ".rodata,.data" pins those sections to 4-byte alignment
-    # (tools/postprocess_data_align4_keep_comment.py) for a TU whose section
-    # starts on a 4-byte boundary in the target; MWCC always emits 8.
-    align4 = renames.pop("#align4", "")
+    # objcopy can reorder the symbol table, and .comment holds the linker's
+    # per-symbol attributes (alignment, weak, force_active) by symbol index:
+    # read them by name here, write them back below.
+    from reorder_extab import Elf
+    elf = Elf(obj.read_bytes())
+    plain = {src: dst.split(":", 1)[1] if dst.startswith(("extern:", "active:", "global:")) else dst
+             for src, dst in renames.items()}
+    renames = {**target_exception_names(obj, elf, plain), **renames}
     records = None
-    if renames.pop("#preserve_comment", ""):
-        from reorder_extab import Elf
-        records = mw_symbol_attributes(Elf(obj.read_bytes()), renames)
+    if any(section["name"] == ".comment" for section in elf.secs):
+        records = mw_symbol_attributes(elf, renames)
     for src, dst in renames.items():
         # "active:<name>" renames a TU-local object and sets its force_active
         # flag: the target keeps it although nothing references it.
@@ -277,15 +341,6 @@ def main() -> int:
         restore_mw_symbol_attributes(obj, records)
     if actives:
         force_active(obj, actives)
-    # "extab:syms" also pins the object symbols in the section (MWCC sometimes
-    # gives one extab entry 8-byte alignment; mwld then pads before it).
-    for section in filter(None, align4.split(",")):
-        section, _, syms = section.partition(":")
-        subprocess.check_call([
-            sys.executable,
-            str(Path(__file__).resolve().parent / "postprocess_data_align4_keep_comment.py"),
-            str(obj), section,
-        ] + ([syms] if syms else []))
     # Fakematch: functions moved into a declared .text order (tools/text_order.json,
     # tools/reorder_text.py). Runs before reorder_extab so the extab entries are
     # keyed by the final function names.

@@ -81,7 +81,7 @@ for i in range(min(len(a),len(b))):
         print(hex(i),hex(va),a[i],b[i]); n+=1
         if n>8: break
 PY
-      echo "(hint: DOL larger by a weak fn's size = unrenamed weak copy; off by 4/0x20 = DATA_ALIGN4_TUS; see TIPS.md)"
+      echo "(hint: DOL larger by a weak fn's size = unrenamed weak copy; off by 4/0x20 = a section that starts at 4 mod 8, so the unit is not whole; see TIPS.md)"
     fi
     return 1
   fi

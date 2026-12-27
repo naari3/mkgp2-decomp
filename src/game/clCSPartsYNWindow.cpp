@@ -2,7 +2,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * 0x80146410..0x80147468: clCSPartsYNWindow, the yes/no (continue) window.
+ * 0x8014640C..0x801477BC: clCSPartsYNWindow, the yes/no (continue) window.
  */
 C_REGION_END
 #include <stdarg.h>

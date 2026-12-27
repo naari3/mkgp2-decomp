@@ -59,7 +59,7 @@ extern "C" {
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 struct RaceSound; extern RaceSound *g_raceSound;
 
 #include "game/clDrawManager.h"

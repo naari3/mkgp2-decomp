@@ -2,7 +2,7 @@
 #define GAME_RACE_DIGIT_GAP_PRIVATE_H
 #include "game/RaceDigitsPrivate.h"
 extern "C" {
-extern int g_totalLaps;
+#include "game/RaceClock.h"
 extern const DigitPosition g_raceDigitPositions[2][4];
 int GetDisplayBufferIndex(void);
 unsigned char CardRwAvailable_Get();

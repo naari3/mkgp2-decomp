@@ -12,16 +12,8 @@ extern "C" {
 extern int g_sceneTransitionTimer;
 extern struct clScreenEffect *g_screenEffect;
 extern clCarObject *g_carObjects[];
-extern float g_raceTimeRemaining;
-extern int g_currentLap;
-extern int g_totalLaps;
-extern float g_currentLapTime;
-extern float g_bestLapTime;
-extern float g_totalRaceTime;
-extern int g_finalRacePosition;
-extern unsigned char g_finalLapBannerShown;
+#include "game/RaceClock.h"
 extern int g_raceResultCode;
-extern unsigned char g_lapChangePending;
 extern RaceSound *g_raceSound;
 extern unsigned char g_ezTopUseMenuSystem;
 

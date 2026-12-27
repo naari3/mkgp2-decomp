@@ -41,7 +41,7 @@ static inline Vec *GetPosition(HSD_JObj *j) {
 
 extern "C" {
 /* a .sbss word no source file defines yet (symbols.txt only); its users declare it */
-extern int g_totalLaps;
+#include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include "game/clPlaneHitManager.h"

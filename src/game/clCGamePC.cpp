@@ -154,7 +154,7 @@ struct clCGame;
 #include "game/types/KartModelFiles.h"
 #include "game/singleton/ScreenEffect.h"
 #include "game/singleton/DrawManager.h"
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
 }

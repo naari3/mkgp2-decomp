@@ -1,6 +1,7 @@
 /*
- * 0x80210078..0x80210A50: clCGameDemoYI, the kart demo scene on a course
- * with collision and a line of coins. A real class like clCGameDemoDN
+ * 0x80210078..0x80210A50: clCGameDemoYI, the demo scene of the coin
+ * challenge minigame (clCGameYI; challenge_demo_YI.dat): the player's kart
+ * on the course with collision and a line of coins. A real class like clCGameDemoDN
  * (clCGameDemoDN.cpp): the unit emits its base lists, vtable, RTTI and
  * names. -inline deferred, so the members are in reverse address order.
  */

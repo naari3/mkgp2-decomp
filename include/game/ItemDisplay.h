@@ -2,7 +2,7 @@
  * ItemDisplay singleton (game/ItemDisplay_*).
  *
  * Struct layout (size 0x14). Field offsets verified against
- * ItemDisplay_GetOrCreate @ 0x8020AE A8 store sequence:
+ * ItemDisplay_GetOrCreate's stores (0x8020AEA8):
  *   +0x00  Sprite *sprite          (stw r5=NULL, 0x0)
  *   +0x04  int     state           (stw r5=0,    0x4)
  *   +0x08  int     styleId         (stw r4=4,    0x8)

@@ -15,14 +15,19 @@ extern "C" {
 static const Vec2 sStartCenter = {320.0f, 198.0f};
 
 #include "game/types/clStartNum.h"
+
+/* clStartGo's zoom counter counts in 1/25600ths of the sprite's size. */
+enum StartGoScale { GO_SCALE_ONE = 25600 };
+/* clStartNum's in 1/256ths. */
+enum StartNumScale { NUM_SCALE_ONE = 256 };
 clStartGo::clStartGo(int layer_, int id_)
     : clCTaskInterface(id_), layer(layer_), state(STATE_ZOOM_IN), scale(new clIntCounter), fade1(new clIntCounter),
       fade2(new clIntCounter) {
-    PreloadResource(0x13A6);
-    scale->Set(0x1900, 0x6400, 10);
+    PreloadResource(RES_START_GO);
+    scale->Set(GO_SCALE_ONE / 4, GO_SCALE_ONE, 10);
     {
         ResCtrl rc;
-        rc.resId = 0x13A6;
+        rc.resId = RES_START_GO;
         rc.Show(sStartCenter.x, sStartCenter.y, 1.0f);
         sprites[0] = rc.CreateHandle(layer);
         rc.mode = 3;
@@ -40,10 +45,10 @@ clStartGo::~clStartGo() {
 
 extern "C" clStartGo *clStartGo_Create(int layer, int id) { return new clStartGo(layer, id); }
 
-extern "C" void clStartGo_Load(void) { PreloadResource(0x13A6); }
+extern "C" void clStartGo_Load(void) { PreloadResource(RES_START_GO); }
 
 extern "C" void clStartGo_Unload(void) {
-    ReleaseResource(0x13A6);
+    ReleaseResource(RES_START_GO);
     ReleaseResource(0x13AF);
 }
 
@@ -52,7 +57,7 @@ void clStartGo::Update() {
     switch (state) {
     case STATE_ZOOM_IN: {
         float s = (float)scale->Value();
-        s *= 3.90625e-05f;
+        s *= 1.0f / GO_SCALE_ONE;
         SpriteHandle_SetScale(sprites[0], s, s);
         SetVisible(0, 1);
         SetVisible(1, 0);
@@ -69,7 +74,7 @@ void clStartGo::Update() {
         SpriteHandle_SetCornerAlpha(sprites[1], scale->Value());
         scale->Step();
         if (scale->Done()) {
-            scale->Set(0x6400, 0xC800, 0xF);
+            scale->Set(GO_SCALE_ONE, 2 * GO_SCALE_ONE, 0xF);
             fade1->Set(0, 0, 1);
             fade2->Set(0xFF, 0, 0xF);
             state = STATE_ZOOM_OUT;
@@ -77,7 +82,7 @@ void clStartGo::Update() {
         break;
     case STATE_ZOOM_OUT: {
         float s = (float)scale->Value();
-        s *= 3.90625e-05f;
+        s *= 1.0f / GO_SCALE_ONE;
         SpriteHandle_SetCornerAlpha(sprites[0], fade2->Value());
         SpriteHandle_SetScale(sprites[0], s, s);
         SetVisible(0, 1);
@@ -113,9 +118,9 @@ clStartNum::~clStartNum() {
 
 extern "C" clStartNum *clStartNum_Create(int kind, int layer, int id) { return new clStartNum(kind, layer, id); }
 
-extern "C" void clStartNum_Load(void) { PreloadResource(0x13A3); }
+extern "C" void clStartNum_Load(void) { PreloadResource(RES_START_NUMBER_0 + 1); }
 
-extern "C" void clStartNum_Unload(void) { ReleaseResource(0x13A3); }
+extern "C" void clStartNum_Unload(void) { ReleaseResource(RES_START_NUMBER_0 + 1); }
 
 void clStartNum::Update() {
     float cx = sStartCenter.x;
@@ -150,13 +155,13 @@ void clStartNum::Update() {
         fade->Step();
         if (fade->Done()) {
             fade->Set(0xFF, 0, 0x2D);
-            scale->Set(0x100, 0x200, 0x2D);
+            scale->Set(NUM_SCALE_ONE, 2 * NUM_SCALE_ONE, 0x2D);
             state = STATE_ZOOM_OUT;
         }
         break;
     case STATE_ZOOM_OUT: {
         float s = (float)scale->Value();
-        s *= 0.00390625f;
+        s *= 1.0f / NUM_SCALE_ONE;
         SpriteHandle_SetCornerAlpha(sprites[0], fade->Value());
         SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetActiveFlag(sprites[2], 0);

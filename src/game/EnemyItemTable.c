@@ -1,3 +1,9 @@
+/*
+ * 0x801DB800..0x801DB928: the enemy item table, g_enemyItemTable (.data
+ * 0x8049BC30..), one EnemyItemReaction per item id; its field getters,
+ * and the release and lazy getter of the empty singleton that the
+ * getters take as their owner.
+ */
 #include "game/types/EnemyItemReaction.h"
 #include "game/EnemyItemTable.h"
 

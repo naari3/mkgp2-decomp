@@ -1,6 +1,5 @@
 /*
- * clResultType00, the GP result flow after a race (the file name is a
- * leftover). It runs one child scene at a time: accolade (when the race
+ * clResultType00, the GP result flow after a race. It runs one child scene at a time: accolade (when the race
  * ended normally), new title, coin mileage, new race unlocked, ending,
  * continue, and game over when the player does not continue.
  */

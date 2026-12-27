@@ -922,3 +922,8 @@ CourseEnvironment::CourseEnvironment() {
 }
 }
 
+/* The course's shadow volumes (g_shadowAreaMgr). Nothing here reads it; see
+ * YamanaScene_Create.cpp for why its slot is this unit's. */
+#include "game/types/teSingleton.h"
+class clShadowManager;
+template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;

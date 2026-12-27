@@ -24,6 +24,21 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-27 19:15Z: do not write `"@N": "@etb_..."` / `"@eti_..."` keys in
+  tools/extab_user_renames.json any more. tools/postprocess_extab_user.py
+  names the compiler's exception table symbols itself (paired by function
+  with the split target object); the 8428 keys are gone and nothing needs
+  renumbering after an edit except the data keys (`@N -> lbl_...`).
+  `global:` is only for a name another object file really refers to: 536 of
+  541 had no such user and are plain renames now, or gone.
+- 2026-12-27 19:00Z: the hand-set alignment options are gone:
+  `"#align4"` and `"#preserve_comment"` in tools/extab_user_renames.json,
+  and `DATA_ALIGN4_TUS`, `DATA_ALIGN4_WEAK_TUS`, `SDATA2_ALIGN4_TUS`,
+  `RODATA_ALIGN4_TUS`, `EXTAB_ALIGN4_TUS` in configure.py. The first
+  repaired damage our own objcopy step did, which
+  tools/postprocess_extab_user.py now prevents for every unit; the rest had
+  no effect any more. A unit whose section starts at 4 mod 8 is not whole.
+  Details: docs/thread_tips.md, "Alignment options removed".
 - 2026-12-25 01:10Z: item units switch hit detection with
   `Item_HitOn(item)` / `Item_HitOff(item)` (game/ItemHitInline.h)
   instead of the written-out tracker lock calls plus `hitState` store
@@ -416,8 +431,7 @@ below say the same thing.
   was a miss on our side, not the rule.)
 - **Shared lists:** insert new entries next to neighbours from the same address
   range in `configure.py`, `config/GNLJ82/splits.txt`, `symbols.txt`,
-  `tools/extab_user_renames.json`, `tools/extab_order.json`,
-  `DATA_ALIGN4_TUS`, `SDATA2_ALIGN4_TUS`. Never append at the end, never
+  `tools/extab_user_renames.json`, `tools/extab_order.json`. Never append at the end, never
   reformat or reorder lines you do not own.
 
 ## 2. What "done" means
@@ -550,9 +564,8 @@ without those flags ninja tries to download tools and fails.
   TU. For `.data`/`.rodata` labels use a rename
   `"@108": "global:lbl_XXXX"` in `tools/extab_user_renames.json`.
 - **`@N` numbers shift when source changes.** In a C++ TU with `@N` renames,
-  re-dump `objdump -t` of the raw mwcc object after any edit and fix the json;
-  an unrenamed `@N` becomes `@etb_...` and the SHA fails while the report still
-  says 100%.
+  re-dump `objdump -t` of the raw mwcc object after any edit and fix the json.
+  Exception table symbols need no keys since 12-27 (section 0).
 - **Pooled base registers.** `addi rX, rBase, 0x0` (or `lis/addi` once, then
   `rX + off`) means the original TU owned that data section and touched 3+
   objects in it. The fix is to give the TU its `.data`/`.rodata` range in
@@ -596,8 +609,8 @@ without those flags ninja tries to download tools and fails.
   __ct__11clEzNamCam2Fii (8/12), TaMode_FrameUpdate (6/21), fn_8023AC14 (4/22),
   Race_PerFrameTickAndAudio, fn_801F36D0, fn_80209C88, JvsRx_DecodeReplies.
 - **Jump tables** need the TU to own the table (`.data start:end:` in
-  `splits.txt`). If the owned range starts at 4 mod 8, add the TU to
-  `DATA_ALIGN4_TUS` (`.sdata2` equivalent: `SDATA2_ALIGN4_TUS`).
+  `splits.txt`). An owned range that starts at 4 mod 8 means the unit is
+  not whole: something in front of it belongs to the same file.
 - **Pooled `.bss` order (multi-TU merges):** a C TU emits pooled `.bss`
   objects in first-use order, a C++ TU in definition order. When one merged TU
   must own a `.bss` pool in address order, define the objects up front inside
@@ -635,9 +648,7 @@ without those flags ninja tries to download tools and fails.
   get automatic extab) is not blocked: the object then has two
   extab/extabindex pairs, and `reorder_extab.py` interleaves them once the
   merged TU's key in `tools/extab_order.json` lists every function that has an
-  extabindex row, in target order. Also: rename the automatic `@N` extab and
-  extabindex symbols to the target `@etb_`/`@eti_` names in the TU's
-  `tools/extab_user_renames.json` key; wrap a C++ part in
+  extabindex row, in target order. Also: wrap a C++ part in
   `#pragma cplusplus on` / `#pragma cplusplus off` (not `reset`); and put
   `#pragma exceptions off` / `reset` around a C function that keeps a manual
   entry, or it gets an automatic one too. Worked example: the

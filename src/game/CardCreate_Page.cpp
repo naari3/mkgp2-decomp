@@ -991,15 +991,12 @@ extern "C"{
 
 
 /* ==== BackupMemoryInitialize_Page (0x80066E10) ==== */
-extern "C"{
-
-}
 
 
-/* ==== NetDiag_QualityPage (0x80067494) ==== */
+/* ==== Bookkeeping_CharacterPage (0x80067494) ==== */
 
 
-/* ==== NetDiag_CounterPage (0x80067F74) ==== */
+/* ==== Bookkeeping_StaffGhostPage (0x80067F74) ==== */
 
 
 extern "C"{
@@ -1020,10 +1017,10 @@ static inline void DrawMenu(TestPage *self, MenuItem *items)
 }
 }
 
-/* ==== Stats_PacketStats_UI (0x8006830C) ==== */
+/* ==== Bookkeeping_TimeAttackPage (0x8006830C) ==== */
 
 
-/* ==== NetDiag_PacketPage (0x80068D00) ==== */
+/* ==== Bookkeeping_VersusPage (0x80068D00) ==== */
 
 
 extern "C"{
@@ -1035,27 +1032,24 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 }
 }
 
-/* ==== Stats_Display_UI (0x80069720) ==== */
+/* ==== Bookkeeping_GrandPrixPage (0x80069720) ==== */
 
 
-/* ==== NetDiag_PacketRatioPage (0x80069AB0) ==== */
+/* ==== Bookkeeping_CardPage (0x80069AB0) ==== */
 
 
 /* ==== OperationTime_Page (0x8006A160) ==== */
-extern "C"{
-
-}
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
     DrawText(self->text, 0x1A4, y, 7, 1.0f, "%04dh%02dm%02ds", secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
 
-/* ==== ClockSetting_Page (0x8006A500) ==== */
+/* ==== CloseSetting_Page (0x8006A500) ==== */
 typedef long long OSTime;
 
 
-/* ==== CabinetSetting_Page (0x8006AA84) ==== */
+/* ==== CardCostSetting_Page (0x8006AA84) ==== */
 
 
 /* ==== CardCreate_Page (0x8006AD0C) ==== */
@@ -1228,7 +1222,7 @@ extern int g_printFontSent;
 /* ==== SpeakerTest_Page (0x8006FA1C) ==== */
 
 
-/* ==== LampTest_Page (0x80070238) ==== */
+/* ==== MonitorTest_Page (0x80070238) ==== */
 #include "game/types/clAdjustment.h"
 extern "C"{
 
@@ -1305,9 +1299,12 @@ C_REGION_BEGIN
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/state.h"
+/* not <math.h>: inside this C region it breaks the host build (linkage)
+ * and changes the unit's report (tried) */
 extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
+/* this unit's .rodata base + 0x80, see lbl_8030E618 */
 extern struct FlashVectors lbl_8030E598_p27;
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v);
 
@@ -1325,7 +1322,7 @@ C_REGION_END
 #include "game/types/clInputJAMMA.h"
 
 
-/* ==== MonitorTest_Page (0x80071E1C) ==== */
+/* ==== IoTest_Page (0x80071E1C) ==== */
 extern "C"{
 
 extern int g_bootCountdownFrames;
@@ -1339,7 +1336,7 @@ static inline unsigned char MonitorTest_IsSettled(void)
 }
 
 
-/* ==== GameSetting (0x80072074) ==== */
+/* ==== GameSetting_Page_VariantA (0x80072074) ==== */
 
 extern "C"{
 
@@ -1382,7 +1379,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 }
 }
 
-/* ==== ServiceMenu_Page (0x80073B00) ==== */
+/* ==== clTestMode::Draw (0x80073B00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
 #include "game/TCPConn.h"

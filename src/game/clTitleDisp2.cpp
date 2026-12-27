@@ -48,7 +48,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         DebugPrintf("Cancel !!\n");
         return;
     }
-    strncpy(name, RankLog_Get()->GetTitleNameGlobal(), 0x200);
+    strncpy(name, RankLog_Get()->GetTitleNameGlobal(), sizeof(name));
     slide->Set(320.0f, 0.0f, 7);
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;

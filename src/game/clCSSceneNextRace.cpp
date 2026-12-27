@@ -65,7 +65,10 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     virtual ~clCSPartsYNWindowNR();
     /* fakematch (goto): both presses jump to the closing code after the
      * timer branch. Moving it into an inline member changes the code.
-     * natural: `return Finish();` with the closing code in bool Finish() */
+     * natural: `return Finish();` with the closing code in bool Finish().
+     * 12-27: a done flag, or the timer branch in a helper that returns whether
+     * to close, keeps the flag in a register (1 to 7 instructions more);
+     * `do { ... break; } while (0)` gives the same code as the goto. */
     virtual bool IsReady() {
     int oldNeeded = coinsNeeded;
     coinsNeeded = CreditMgr_GetCoinsNeeded(1);

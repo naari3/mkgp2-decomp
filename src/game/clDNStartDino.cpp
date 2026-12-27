@@ -1,12 +1,3 @@
-#include "game/miyazakishare/DListUtil.h"
-#include "game/Cull_SphereInFrustum.h"
-#include "game/Scene3D.h"
-#include "game/clNormal3D.h"
-#include "game/GameIds.h"
-#include "game/mapeffect/WeatherSystem.h"
-#include "game/types/TrackKey.h"
-#include "game/types/TrackGroup.h"
-#include "game/types/text_word.h"
 /*
  * 0x80229998..0x8022ACE4: clDNStartDino (Dino Dino Jungle start gate).
  * The start gate model (or the challenge variant) with two fire-breathing
@@ -20,6 +11,15 @@
  * in reverse address order). Was four units (DNStartDino.cpp, _hinoko,
  * _nm1, _tail) with an undefined Enable(int) as a dummy key.
  */
+#include "game/miyazakishare/DListUtil.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/Scene3D.h"
+#include "game/clNormal3D.h"
+#include "game/GameIds.h"
+#include "game/mapeffect/WeatherSystem.h"
+#include "game/types/TrackKey.h"
+#include "game/types/TrackGroup.h"
+#include "game/types/text_word.h"
 
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"

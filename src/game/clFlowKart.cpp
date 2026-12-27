@@ -1,3 +1,13 @@
+/*
+ * 0x801D7920..0x801D878C: clFlowKart, the character select step of the
+ * menu flow: the 3D kart of the selected character, its stats by
+ * enhancement level (g_kartSelectStatTable), its weight class and the
+ * coin mileage of its enhancements.
+ * The class's methods, tables and compiler-made RTTI are all here; the
+ * definitions are in reverse target-address order (deferred generation),
+ * and the mangled symbols keep their link names through
+ * tools/extab_user_renames.json.
+ */
 #include "game/clFlow.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/Scene3D.h"
@@ -5,10 +15,6 @@
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/PlayerData.h"
-/* clFlowKart owns its methods, lookup tables and compiler-generated RTTI.
- * Deferred generation requires definitions in reverse target-address order.
- * Mangled symbols retain the existing link names through extab_user_renames.
- */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/types/operator_new.h"
@@ -25,24 +31,54 @@ extern "C" {
 /* coin mileage for the first enhancement level per character */
 extern const int g_kartEnhancedFirstLevelMileage[13];
 const int g_kartEnhancedFirstLevelMileage[13] = {
-    0x0000001E, 0x000005BE, 0x000004CE,
-    0x00000096, 0x000002EE, 0x00000546, 0x0000010E, 0x00000276, 0x000003DE,
-    0x00000186, 0x00000456, 0x000001FE, 0x00000366,
+    30,    /* CHARA_MARIO */
+    1470,  /* CHARA_LUIGI */
+    1230,  /* CHARA_WARIO */
+    150,   /* CHARA_PEACH */
+    750,   /* CHARA_BOWSER */
+    1350,  /* CHARA_TOAD */
+    270,   /* CHARA_DK */
+    630,   /* CHARA_YOSHI */
+    990,   /* CHARA_PACMAN */
+    390,   /* CHARA_MSPACMAN */
+    1110,  /* CHARA_BLINKY */
+    510,   /* CHARA_WALUIGI */
+    870,   /* CHARA_MAMETCH */
 };
 /* coin mileage needed per character */
 extern const int g_kartEnhancedSecondLevelMileage[13];
 const int g_kartEnhancedSecondLevelMileage[13] = {
-    0x00000636, 0x00000BD6, 0x00000AE6, 0x000006AE, 0x00000906, 0x00000B5E,
-    0x00000726, 0x0000088E, 0x000009F6, 0x0000079E, 0x00000A6E, 0x00000816,
-    0x0000097E,
+    1590,  /* CHARA_MARIO */
+    3030,  /* CHARA_LUIGI */
+    2790,  /* CHARA_WARIO */
+    1710,  /* CHARA_PEACH */
+    2310,  /* CHARA_BOWSER */
+    2910,  /* CHARA_TOAD */
+    1830,  /* CHARA_DK */
+    2190,  /* CHARA_YOSHI */
+    2550,  /* CHARA_PACMAN */
+    1950,  /* CHARA_MSPACMAN */
+    2670,  /* CHARA_BLINKY */
+    2070,  /* CHARA_WALUIGI */
+    2430,  /* CHARA_MAMETCH */
 };
 /* weight class per character (0 light .. 3 heavy, by the values: Toad, Ms.
  * Pac-Man and Mametchi 0; Wario, Bowser and DK 3), the text 0x95 + class */
 extern const int g_characterWeightClass[13];
 const int g_characterWeightClass[13] = {
-    0x00000002, 0x00000002, 0x00000003, 0x00000001, 0x00000003, 0x00000000,
-    0x00000003, 0x00000001, 0x00000002, 0x00000000, 0x00000001, 0x00000002,
-    0x00000000,
+    2,     /* CHARA_MARIO */
+    2,     /* CHARA_LUIGI */
+    3,     /* CHARA_WARIO */
+    1,     /* CHARA_PEACH */
+    3,     /* CHARA_BOWSER */
+    0,     /* CHARA_TOAD */
+    3,     /* CHARA_DK */
+    1,     /* CHARA_YOSHI */
+    2,     /* CHARA_PACMAN */
+    0,     /* CHARA_MSPACMAN */
+    1,     /* CHARA_BLINKY */
+    2,     /* CHARA_WALUIGI */
+    0,     /* CHARA_MAMETCH */
 };
 /* No code in the image reads these 12 zero bytes (an unused table or Vec), so there is nothing to name it after. */
 extern const int lbl_8039E9A0[3] = {

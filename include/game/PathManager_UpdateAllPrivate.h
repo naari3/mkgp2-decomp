@@ -11,10 +11,9 @@ typedef struct UpdateManager {
     int bonusLap;
 } UpdateManager;
 extern int g_gameMode, g_cupId, g_longRoundFlag, g_reverseRoundFlag;
-extern int g_totalLaps, g_currentLap, g_finalRacePosition, g_courseObjectLap;
-extern unsigned char g_isCommHost, g_playDemoActive, g_lapChangePending;
-extern float g_raceTimeRemaining, g_lapBonusTimeDelta, g_currentLapTime;
-extern float g_bestLapTime, g_totalRaceTime;
+#include "game/RaceClock.h"
+extern int g_courseObjectLap;
+extern unsigned char g_isCommHost, g_playDemoActive;
 float *GetFinishLineSegment(void);
 #include "game/clGame.h"
 signed char CommBroadcast_GetKartLap(int);

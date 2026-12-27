@@ -17,8 +17,11 @@
 
 #include "game/clsound/ClSound.h"
 
-// This caller passes the full integer alpha, before the callee narrows it.
-#define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
+/* DListUtil.h (through these headers) declares DebugDraw_ScreenFill with
+ * byte arguments; this caller passes the full integer alpha before the
+ * callee narrows it, so that declaration is renamed away here and the unit
+ * declares its own below. */
+#define DebugDraw_ScreenFill DebugDraw_ScreenFill_ByteArgs
 #include "game/DemoKartScene.h"
 #include "game/types/clItemBoxManager.h"
 #undef DebugDraw_ScreenFill
@@ -27,8 +30,7 @@ extern "C" {
 extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
 extern struct clScreenEffect *g_screenEffect;
-extern int g_totalLaps;
-extern int g_currentLap;
+#include "game/RaceClock.h"
 void Jyugemu_Flag_Render(void *);
 void Jyugemu_ReverseFlag_Render(void *);
 void AISystem_RenderAll(void *, int);
@@ -49,9 +51,8 @@ void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 struct PathCheckpoint { int pad0; float x, y, z; };
 
 extern "C" {
-extern int g_battleRouletteCounter, g_finalRacePosition, g_raceResultCode;
-extern unsigned char g_raceEnded, g_raceTimerOn, g_finalLapBannerShown, g_lapChangePending;
-extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
+extern int g_battleRouletteCounter, g_raceResultCode;
+extern unsigned char g_raceEnded, g_raceTimerOn;
 extern const float g_attractFadeFrames;
 extern const Vec demoZero1, demoZero2;
 extern Vec g_playDemoEye, g_playDemoInterest;
@@ -100,7 +101,6 @@ extern enum CcClass g_ccClass;
 extern unsigned char g_roundItemChoices[3], g_isCommHost;
 extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_kartStartSlot, g_sceneTransitionTimer;
 extern DemoRaceLimits DEMO[8][6];
-extern float g_currentLapTime, g_lapBonusTimeDelta;
 void SpriteHandle_ResetAll();
 void EnemyItemDegu_ResetItemCycle();
 void ReplayRandCursor_Reset(REG_ARGS1(void *)); /* the callee ignores its parameter */

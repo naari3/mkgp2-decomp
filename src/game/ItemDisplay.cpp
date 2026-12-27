@@ -1,8 +1,7 @@
 /*
  * 0x8020AA98..0x8020AF08: the ItemDisplay singleton, the roulette sprite of
  * the item window (stop, hide, start, draw, per-frame update, destroy,
- * get-or-create). Joined from ItemDisplay::Stop.c, ItemDisplay.cpp,
- * ItemDisplay_m1.cpp, ItemDisplay_Destroy.c and ItemDisplay_GetOrCreate.c.
+ * get-or-create).
  */
 
 #include "game/sprite/Sprite.h"
@@ -113,7 +112,7 @@ extern "C" void ItemDisplay_Destroy(void) {
 extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
     ItemDisplay *self;
     if (g_pItemDisplay == 0) {
-        self = (ItemDisplay *)Alloc(0x14);
+        self = (ItemDisplay *)Alloc(sizeof(ItemDisplay));
         if (self != 0) {
             self->sprite = 0;
             self->state = ItemDisplay::STATE_IDLE;

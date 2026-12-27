@@ -244,6 +244,7 @@ game/LakituStart.cpp:
 	.rodata     start:0x802E9EB8 end:0x802E9F7C
 	.data       start:0x803F5910 end:0x803F5928
 	.sdata      start:0x806CEDB8 end:0x806CEDD8
+	.sbss       start:0x806D1050 end:0x806D1058
 	.sdata2     start:0x806D2510 end:0x806D2540
 
 game/KartItem.cpp:
@@ -270,12 +271,14 @@ game/CourseEnvironment.cpp:
 	.rodata     start:0x802EAF10 end:0x802EB4DC
 	.data       start:0x803F5CE8 end:0x803F74A8
 	.sdata      start:0x806CEDF0 end:0x806CEDF8
+	.sbss       start:0x806D1060 end:0x806D1068
 	.sdata2     start:0x806D2680 end:0x806D26B8
 
-game/YamanaScene_Create.c:
+game/YamanaScene_Create.cpp:
 	extab       start:0x80006848 end:0x80006850
 	extabindex  start:0x800200D8 end:0x800200E4
 	.text       start:0x8004893C end:0x8004895C
+	.sbss       start:0x806D1068 end:0x806D1070
 
 game/NamCam.c:
 	extab       start:0x80006850 end:0x80006888
@@ -797,7 +800,7 @@ game/clGameMain.cpp:
 	.data       start:0x8040E780 end:0x8040E7D0
 	.bss        start:0x805D2AE0 end:0x805D2B10
 	.sdata      start:0x806CF168 end:0x806CF188
-	.sbss       start:0x806D1358 end:0x806D1360
+	.sbss       start:0x806D1328 end:0x806D1360
 
 game/clGameSingle.cpp:
 	extab       start:0x8000981C end:0x80009A60
@@ -973,7 +976,7 @@ game/DrawEffectPool.cpp:
 	extabindex  start:0x80022934 end:0x800229A0
 	.text       start:0x800AF4F8 end:0x800AFDB4
 	.data       start:0x80419FB8 end:0x8041A000
-	.bss        start:0x805DF468 end:0x80618C68
+	.bss        start:0x805DF3D0 end:0x80618C68
 	.sbss       start:0x806D14A8 end:0x806D14B0
 	.sdata2     start:0x806D4FD8 end:0x806D4FF8
 
@@ -1086,7 +1089,7 @@ game/DbgScene_InitAnimSlotArray.cpp:
 	extabindex  start:0x800236A8 end:0x800236B4
 	.text       start:0x800D2BEC end:0x800D2C28
 	.ctors      start:0x802E8900 end:0x802E8904
-	.bss        start:0x80618C68 end:0x80638068
+	.bss        start:0x80618C68 end:0x80638300
 
 game/MathLib.c:
 	extab       start:0x8000B0C4 end:0x8000B1FC

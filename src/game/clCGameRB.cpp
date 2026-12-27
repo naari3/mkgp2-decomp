@@ -640,7 +640,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlot
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 
 Vec g_rivalRunCamEye;
 Vec g_rivalRunCamInterest;
@@ -1343,7 +1343,6 @@ extern void VfxSlotMgr_Init(); /* DrawEffectPool.h declares it, but including it
 #include "sysdolphin/baselib/lobj.h"
 #include "sound/SoundChannels.h"
 
-extern int g_totalLaps;
 
 /* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 } /* extern "C" */

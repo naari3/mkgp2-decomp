@@ -288,7 +288,7 @@ extern "C" {
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 extern unsigned char g_coinChallengeBonusPending[8];
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 extern int g_courseObjectLap;
 
 /* Draw */

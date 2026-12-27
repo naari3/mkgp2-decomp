@@ -1,9 +1,3 @@
-#define SPRITEHANDLE_ALPHA_INT /* SpritePairOwner.h below declares the int form */
-#include "game/ItemDisplay.h"
-#include "game/ChoicePanelClass.h"
-#include "game/ChoicePanel.h"
-#include "game/singleton.h"
-#include "game/types/clButtonLamp.h"
 /*
  * Network battle continue scene @ 0x8024E344..0x8024F40C.
  *
@@ -12,6 +6,12 @@
  * reuses CoinCounter from RsContinue00.cpp out of line and waits for the
  * host PCB through a clCSPartsContPlayerBT.
  */
+#define SPRITEHANDLE_ALPHA_INT /* SpritePairOwner.h below declares the int form */
+#include "game/ItemDisplay.h"
+#include "game/ChoicePanelClass.h"
+#include "game/ChoicePanel.h"
+#include "game/singleton.h"
+#include "game/types/clButtonLamp.h"
 
 #include "game/types/clMnCardClasses.h"
 #include <dolphin/os.h>

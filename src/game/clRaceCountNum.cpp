@@ -6,7 +6,9 @@
 #include "game/SpriteHandle.h"
 
 extern "C" {
-extern const int kRaceCountNumResIds[6] = {2846, 2846, 2847, 2848, 2849, 2850};
+/* The sprite resource of each kind (1..5); the constructor turns any other
+ * kind into 1, so entry 0 is never read. */
+extern const int kRaceCountNumResIds[6] = {0xB1E, 0xB1E, 0xB1F, 0xB20, 0xB21, 0xB22};
 #include "game/Tachometer.h"
 }
 

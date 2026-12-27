@@ -6,6 +6,9 @@
 #include "game/BootDispatcher.h"
 
 
+/* The number of sprite animations the viewer steps through. */
+enum FlashViewerLimit { FLASH_ANIMATION_COUNT = 0x1EC };
+
 struct clFlashViewer : clJobRunner {
     virtual int Update();
     virtual void Draw();
@@ -35,27 +38,27 @@ int clFlashViewer::Update() {
     clInputInterface *in = GetInputManager()->GetPlayer(0);
     if (in->GetAccelerator() > 0.6f) {
         if (in->IsPressed(0x2000)) {
-            if ((animation += 10) >= 0x1EC) {
-                animation -= 0x1EC;
+            if ((animation += 10) >= FLASH_ANIMATION_COUNT) {
+                animation -= FLASH_ANIMATION_COUNT;
             }
             changed = 1;
         }
         if (in->IsPressed(0x400)) {
             if ((animation -= 10) < 0) {
-                animation += 0x1EC;
+                animation += FLASH_ANIMATION_COUNT;
             }
             changed = 1;
         }
         if (repeat <= 0) {
             if (in->GetSteering() >= 0.5) {
-                if ((animation += 10) >= 0x1EC) {
-                    animation -= 0x1EC;
+                if ((animation += 10) >= FLASH_ANIMATION_COUNT) {
+                    animation -= FLASH_ANIMATION_COUNT;
                 }
                 changed = 1;
                 repeat = 10;
             } else if (in->GetSteering() <= -0.5f) {
                 if ((animation -= 10) < 0) {
-                    animation += 0x1EC;
+                    animation += FLASH_ANIMATION_COUNT;
                 }
                 changed = 1;
                 repeat = 10;
@@ -63,27 +66,27 @@ int clFlashViewer::Update() {
         }
     } else {
         if (in->IsPressed(0x2000)) {
-            if ((++animation) >= 0x1EC) {
+            if ((++animation) >= FLASH_ANIMATION_COUNT) {
                 animation = 0;
             }
             changed = 1;
         }
         if (in->IsPressed(0x400)) {
             if ((--animation) < 0) {
-                animation = 0x1EB;
+                animation = FLASH_ANIMATION_COUNT - 1;
             }
             changed = 1;
         }
         if (repeat <= 0) {
             if (in->GetSteering() >= 0.5) {
-                if ((++animation) >= 0x1EC) {
-                    animation -= 0x1EC;
+                if ((++animation) >= FLASH_ANIMATION_COUNT) {
+                    animation -= FLASH_ANIMATION_COUNT;
                 }
                 changed = 1;
                 repeat = 10;
             } else if (in->GetSteering() <= -0.5f) {
                 if ((--animation) < 0) {
-                    animation += 0x1EC;
+                    animation += FLASH_ANIMATION_COUNT;
                 }
                 changed = 1;
                 repeat = 10;

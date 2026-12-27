@@ -1,7 +1,8 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
- * 0x8014D540..0x80157940: clCSSceneAttract, the attract (demo loop) scene,
+ * 0x8014D540..0x80157F1C (from 0x80157940 the <list> code the compiler
+ * generates for the scene cache): clCSSceneAttract, the attract (demo loop) scene,
  * and the pages it steps through: clCSPartsTitle, Ranking, Namco, Nintendo,
  * Sales, Explain (with clCSPartsKart), Namcam, and the keyed Namcam2, Rogo2,
  * Sales2. Real classes: the unit emits their base lists, vtables, RTTI and
@@ -110,8 +111,8 @@ extern "C" {
 #include "game/KartItemRender.h"
 #include "game/types/clScreenEffect.h"
 #include "game/SpriteHandle.h"
-void *SceneCache_AcquireModel(class SprScene *set, int id);
-void *SceneCache_AcquireACamera(class SprScene *set, int id);
+struct LObjList *SceneCache_AcquireModel(class SprScene *set, int id);
+struct clACamera *SceneCache_AcquireACamera(class SprScene *set, int id);
 #include "triforce/amsys.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
@@ -236,8 +237,9 @@ struct CourseSprKey {
     float x, y, sx, sy, rot, r, g, b, a;
 };
 
+/* A sprite's path in the attract course demo; its keys end at time -1. */
 struct CourseSprTrack {
-    CourseSprKey *keys;
+    const CourseSprKey *keys;
     int id;
     int flags;
 };
@@ -756,7 +758,7 @@ public:
     clACamera *cam;
     LObjList *lobjs;
     clNormal3D *scene;
-    CourseSprTrack *tracks;
+    const CourseSprTrack *tracks;
     unsigned char bgmOn;
     unsigned char active;
     char pad2A[2];
@@ -955,35 +957,15 @@ static inline void RaceDrawLogo(float alpha) {
     }
 }
 
-struct CourseCamAnim {
-    void *vt;
-    struct HSD_CObj *cobj;
-    char pad8[0x3084 - 0x8];
-    unsigned char reset;
-    float speed;
-    float frame;
-};
-
 #include "game/JObjInline.h"
 
-static inline void CamAnim_SetFrame(CourseCamAnim *c, float f) {
+/* clACamera has no setter for its frame; Tick(-1.0f) then shows it as is. */
+static inline void CamAnim_SetFrame(clACamera *c, float f) {
     if (c->frame < 0.0f || f < 0.0f) {
         return;
     }
-    c->reset = 1;
+    c->restart = 1;
     c->frame = f;
-}
-
-static inline void CamAnim_Tick(CourseCamAnim *c) {
-    if (-1.0f != c->speed) {
-        if (c->reset) {
-            c->reset = 0;
-        } else {
-            c->frame += c->speed;
-        }
-        HSD_CObjReqAnim(c->cobj, c->frame);
-        HSD_CObjAnim(c->cobj);
-    }
 }
 
 #include "game/types/CourseEnvironment.h"
@@ -1018,7 +1000,7 @@ public:
     unsigned char active[11];
     char pad397;
     RaceUV uv[11];
-    void *sprites[48];
+    Sprite *sprites[48];
     int spriteOn[48];
     unsigned int stream;
     clCSModel *coin;
@@ -1027,7 +1009,8 @@ public:
 };
 
 static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
-    /* objs[mode], through a pointer moved by mode words */
+    /* objs[mode], through a pointer moved by mode words; indexing
+     * self->objs[mode] directly addresses it differently (tried) */
     clCSPartsSales2 *slot = (clCSPartsSales2 *)((char *)self + mode * 4);
     if (slot->objs[0] == 0) {
         slot->objs[0] = (RaceCam *)new clACamera(path);
@@ -1329,13 +1312,13 @@ inline void clCSPartsExplain::Update() {
             this->phaseT = 299.0f;
         }
     }
-    this->cam = (clACamera *)SceneCache_AcquireACamera(this->cache, this->phase);
-    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->cache, this->phase);
+    this->cam = SceneCache_AcquireACamera(this->cache, this->phase);
+    this->lobjs = SceneCache_AcquireModel(this->cache, this->phase);
     this->scene = SceneCache_AcquireNormal(this->cache, this->phase);
 
     if (this->cam != 0) {
-        CamAnim_SetFrame((CourseCamAnim *)this->cam, this->phaseT);
-        CamAnim_Tick((CourseCamAnim *)this->cam);
+        CamAnim_SetFrame(this->cam, this->phaseT);
+        this->cam->Tick(-1.0f);
     }
     if (this->scene != 0) {
         this->scene->SetAnimFrame(this->phaseT);
@@ -1704,12 +1687,12 @@ inline void clCSPartsSales::Update() {
             this->keyT = 0.0f;
         }
     }
-    this->cam = (clACamera *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
-    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->cam = SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->lobjs = SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
     this->scene = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
-        CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
-        CamAnim_Tick((CourseCamAnim *)this->cam);
+        CamAnim_SetFrame(this->cam, this->keyT);
+        this->cam->Tick(-1.0f);
     }
     if (this->scene != 0) {
         this->scene->SetAnimFrame(this->keyT);
@@ -1772,7 +1755,7 @@ inline void clCSPartsSales::Update() {
         ItemEffectBus_TickTornadoCooldown(this->drivers[n]->itemBus);
     }
     for (i = 0; this->tracks[i].keys != 0; i++) {
-        CourseSprKey *k = this->tracks[i].keys;
+        const CourseSprKey *k = this->tracks[i].keys;
         if (!(this->t < k[0].time)) {
             int id = this->tracks[i].id;
             int flags = this->tracks[i].flags;
@@ -1782,8 +1765,8 @@ inline void clCSPartsSales::Update() {
                     break;
                 }
                 if (!(this->t > k[j].time)) {
-                    CourseSprKey *b = &k[j];
-                    CourseSprKey *a = b - 1;
+                    const CourseSprKey *b = &k[j];
+                    const CourseSprKey *a = b - 1;
                     float f = (this->t - a->time) / (b->time - a->time);
                     this->list->Draw(0, id, flags,
                                 f * (b->x - a->x) + a->x, f * (b->y - a->y) + a->y,
@@ -2535,8 +2518,8 @@ void clCSPartsSales2::Update() {
     }
     if (g_salesPages[this->mode].id != -1) {
         if (this->objs[this->mode] != 0) {
-            CamAnim_SetFrame((CourseCamAnim *)this->objs[this->mode], (float)this->timer);
-            CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
+            CamAnim_SetFrame((clACamera *)this->objs[this->mode], (float)this->timer);
+            ((clACamera *)this->objs[this->mode])->Tick(-1.0f);
         }
         if (this->models[this->mode] != 0) {
             this->models[this->mode]->SetAnimFrame((float)this->timer);
@@ -2569,7 +2552,7 @@ void clCSPartsSales2::Update() {
             int idx = this->script[this->scriptIdx].arg;
             for (j = 0; j < 48; j++) {
                 if (this->sprites[j] != 0 && j != idx) {
-                    delete (Sprite *)this->sprites[j];
+                    delete this->sprites[j];
                     this->sprites[j] = 0;
                     this->spriteOn[j] = 3;
                 }
@@ -2586,7 +2569,7 @@ void clCSPartsSales2::Update() {
             break;
         }
         case 1: {
-            void *eff = DrawEffect_SpawnByType((unsigned char)this->script[this->scriptIdx].arg);
+            DrawEffect *eff = DrawEffect_SpawnByType((unsigned char)this->script[this->scriptIdx].arg);
             if (eff != 0) {
                 Vec pos = *(const Vec *)&kSales2ZeroPos;
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
@@ -2594,10 +2577,10 @@ void clCSPartsSales2::Update() {
                     if (jobj != 0) {
                         HSD_JObjSetupMatrix(jobj);
                         Mtx44_GetTranslation_RowMajor(&pos, jobj->mtx);
-                        Vec3_Copy(&((DrawEffect *)eff)->pos, &pos);
+                        Vec3_Copy(&eff->pos, &pos);
                     }
                 }
-                g_drawEffectTypeCallbacks[this->script[this->scriptIdx].arg]((DrawEffect *)eff);
+                g_drawEffectTypeCallbacks[this->script[this->scriptIdx].arg](eff);
             }
             break;
         }
@@ -2707,8 +2690,8 @@ void clCSPartsSales2::Update() {
         SprSlot_ClearAll();
     }
     for (i = 0; i < 48; i++) {
-        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !((Sprite *)this->sprites[i])->AdvanceAnim(0.0165f) && this->mode != 20) {
-            delete (Sprite *)this->sprites[i];
+        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !this->sprites[i]->AdvanceAnim(0.0165f) && this->mode != 20) {
+            delete this->sprites[i];
             this->sprites[i] = 0;
             this->spriteOn[i] = 3;
         }
@@ -2819,7 +2802,7 @@ void clCSPartsSales2::Draw() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0 && this->spriteOn[i] == 2) {
-            ((Sprite *)this->sprites[i])->Draw();
+            this->sprites[i]->Draw();
         }
     }
     if (isEnglishVersion() == 1) {
@@ -2915,7 +2898,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0) {
-            delete (Sprite *)this->sprites[i];
+            delete this->sprites[i];
         }
     }
     SetCourseScene3D(0);
@@ -3641,15 +3624,15 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     }
     if (isEnglishVersion() == 1) {
         if (Backup_IsCardRwAvailable() == 1) {
-            tracks = (CourseSprTrack *)kSprTracksEnCard;
+            tracks = kSprTracksEnCard;
         } else {
-            tracks = (CourseSprTrack *)kSprTracksEnNoCard;
+            tracks = kSprTracksEnNoCard;
         }
     } else {
         if (Backup_IsCardRwAvailable() == 1) {
-            tracks = (CourseSprTrack *)kSprTracksJpCard;
+            tracks = kSprTracksJpCard;
         } else {
-            tracks = (CourseSprTrack *)kSprTracksJpNoCard;
+            tracks = kSprTracksJpNoCard;
         }
     }
     ClRomTable_ClearPaths();
@@ -3704,11 +3687,11 @@ extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int n
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(noBgm);
 }
-extern "C" inline void *SceneCache_AcquireACamera(SprScene *set, int id) {
-    return SceneCache_Acquire(set, id, 2);
+extern "C" inline clACamera *SceneCache_AcquireACamera(SprScene *set, int id) {
+    return (clACamera *)SceneCache_Acquire(set, id, 2);
 }
-extern "C" inline void *SceneCache_AcquireModel(SprScene *set, int id) {
-    return SceneCache_Acquire(set, id, 3);
+extern "C" inline LObjList *SceneCache_AcquireModel(SprScene *set, int id) {
+    return (LObjList *)SceneCache_Acquire(set, id, 3);
 }
 /*
  * SceneCache_Acquire (0x8014DD80): returns the cached object for (id, type),

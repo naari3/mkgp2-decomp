@@ -1,11 +1,3 @@
-#include "game/mapeffect/WeatherSystem.h"
-#include "game/MtxTranslationInline.h"
-#include "game/KartItem.h"
-#include "game/clNormal3D.h"
-#include "game/types/clCarObject.h"
-#include "game/GameIds.h"
-#include "game/miyazakishare/DListUtil.h"
-#include "game/types/pmf.h"
 /*
  * 0x80226954..0x802280F8: clDNBress (dnBress.cpp), the dinosaur's fire
  * breath on Dino Dino Jungle (its joint is named DNA_ef_ice_joint). When the
@@ -22,6 +14,14 @@
  * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
+#include "game/mapeffect/WeatherSystem.h"
+#include "game/MtxTranslationInline.h"
+#include "game/KartItem.h"
+#include "game/clNormal3D.h"
+#include "game/types/clCarObject.h"
+#include "game/GameIds.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/types/pmf.h"
 
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"

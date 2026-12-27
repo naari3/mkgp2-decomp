@@ -11,6 +11,14 @@
 #include "game/types/Sprite.h"
 #include "game/types/clTimerDisp.h"
 
+/* The digit images (n is TIMER_DIGIT_0 + n); the digit animations name their
+ * digit parameters after the image they start with. From 5 seconds down
+ * (digit set 2) the second set is used. */
+enum TimerDigit {
+    TIMER_DIGIT_0 = 0x1842,
+    TIMER_LAST_DIGIT_0 = 0x184C
+};
+
 void clTimerDisp::Reset() { SetTime(-1.0f); }
 
 void clTimerDisp::Draw() {
@@ -61,15 +69,15 @@ void clTimerDisp::SetTime(float t) {
     }
     short *p = digits[digitSet][0];
     if (p) {
-        int base = 0x1842;
+        int base = TIMER_DIGIT_0;
         if (digitSet == 2) {
-            base = 0x184C;
+            base = TIMER_LAST_DIGIT_0;
         }
         *p = base + sec % 10;
     }
     p = digits[digitSet][1];
     if (p) {
-        *p = sec / 10 + 0x1842;
+        *p = sec / 10 + TIMER_DIGIT_0;
     }
     rings[ring]->SetPos(x, y);
     digitSpr[digitSet]->SetPos(x, 8.0f + y);
@@ -126,8 +134,8 @@ clTimerDisp::clTimerDisp() {
     digitSpr[2]->SetPos(x, 8.0f + y);
     digits[2][0] = 0;
     digits[2][1] = 0;
-    digits[0][0] = digitSpr[0]->FindParam(0x1842);
-    digits[0][1] = digitSpr[0]->FindParam(0x1843);
-    digits[1][0] = digitSpr[1]->FindParam(0x1842);
-    digits[2][0] = digitSpr[2]->FindParam(0x184C);
+    digits[0][0] = digitSpr[0]->FindParam(TIMER_DIGIT_0);
+    digits[0][1] = digitSpr[0]->FindParam(TIMER_DIGIT_0 + 1);
+    digits[1][0] = digitSpr[1]->FindParam(TIMER_DIGIT_0);
+    digits[2][0] = digitSpr[2]->FindParam(TIMER_LAST_DIGIT_0);
 }
