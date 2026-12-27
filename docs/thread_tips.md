@@ -14131,3 +14131,12 @@ function (clFloatCounter::Value).
   the function alone cannot.
 - Dossun_State1And2_HeldOrFly: both "kick" blocks have their sound's position
   among the outer function's copies, so there is no Kick helper.
+A hand-built menu input (`Alloc(0x28)`, then both clMenuInput tables stored
+through `*(void **)p`) can be `new clMenuInput` (12-27, lane 1 in main.cpp,
+lane 2 in clFlow and clFlowTitle): define CLMENUINPUT_CONSTRUCTED before
+the first include of game/types/InputState.h and give the unit's section of
+tools/extab_user_renames.json the four keys clCGameKP.cpp has
+(`__vt__11clMenuInput`, `__vt__26teSingleton<11clMenuInput>`,
+`__dt__26teSingleton<11clMenuInput>Fv`,
+`ms_instance__26teSingleton<11clMenuInput>`). Check that the function you
+change is one the game calls: main.cpp's copy is never called.
