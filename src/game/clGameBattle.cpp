@@ -396,7 +396,7 @@ void VSMode_Init(void* self_)
     if (!g_raceSound) g_raceSound = new RaceSound(1);
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
-    g_raceFrameCounterLo2digits = 0;
+    g_battleRouletteCounter = 0;
     switch (g_cupId) {
     case CUP_MR: PreloadEffectResources(1); break;
     case CUP_DK: PreloadEffectResources(2); break;

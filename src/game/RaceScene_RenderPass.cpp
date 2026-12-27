@@ -134,7 +134,7 @@ int g_raceEndExitTimer;
 int g_playerKartSlot;
 unsigned char g_lakituDropOrderIssued;
 HSD_LObj *g_raceRenderTarget;
-int g_raceSceneContextSwitch;
+int g_raceRandSeed;
 unsigned char g_fullThrottleHoldFlag;
 unsigned int g_prevFrameTimestampHi;
 unsigned int g_prevFrameTimestampLo;
@@ -264,7 +264,7 @@ clGameSingle::clGameSingle()
     float startY;
     int i;
 
-    HSD_RandSeedPtr = &g_raceSceneContextSwitch;
+    HSD_RandSeedPtr = &g_raceRandSeed;
     *HSD_RandSeedPtr = g_frameCounter;
     g_gameMode = GAMEMODE_GP;
     SetSyncTarget(SYNC_RACE_ENTER);
@@ -397,7 +397,7 @@ clGameSingle::clGameSingle()
         g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
-    g_raceFrameCounterLo2digits = 0;
+    g_battleRouletteCounter = 0;
     switch (g_cupId) {
     case CUP_MR:
         PreloadEffectResources(1);
@@ -586,7 +586,7 @@ int clGameSingle::Update()
         this->overlay = 0;
     }
 
-    g_raceFrameCounterLo2digits = rand() % 100;
+    g_battleRouletteCounter = rand() % 100;
     if (g_currentSceneState == SYNC_RACE_EXIT) {
         if (RaceVoice_IsSilent()) {
             if (--g_sceneTransitionTimer <= 0) {

@@ -64,7 +64,7 @@ extern const float lbl_806D47EC;
 extern const float lbl_806D47F4;
 
 #include "sysdolphin/baselib/random.h"
-extern int g_raceSceneContextSwitch;
+extern int g_raceRandSeed;
 extern int g_frameCounter;
 extern int g_vsPeerLap;
 extern int g_playerKartSlot;
@@ -89,7 +89,7 @@ extern int g_totalLaps;
 extern float g_raceTimeRemaining;
 extern float g_lapBonusTimeDelta;
 extern RaceSound *g_raceSound;
-extern int g_raceFrameCounterLo2digits;
+extern int g_battleRouletteCounter;
 extern HudManager *g_raceHud;
 extern unsigned char g_fullThrottleHoldFlag;
 extern unsigned int g_prevFrameTimestampLo;

@@ -141,7 +141,7 @@ extern unsigned char g_cardUse;
 extern int g_courseObjectLap;
 extern struct clCamera *g_courseScene3D;
 extern unsigned char g_lakituDropStarted;
-extern int g_raceFrameCounterLo2digits;
+extern int g_battleRouletteCounter;
 #ifdef __cplusplus
 }
 #endif

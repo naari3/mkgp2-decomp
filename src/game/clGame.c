@@ -4358,7 +4358,7 @@ unsigned char clGame_bss_806D12AE; /* 806D12AE */
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
 struct KartDriver *g_playerRenderObj; /* 806D12B4 */
-int g_raceFrameCounterLo2digits; /* 806D12B8 */
+int g_battleRouletteCounter; /* 806D12B8 */
 int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
 unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
@@ -6666,9 +6666,9 @@ void SetCardUse(unsigned char v)
 int BattleRoulette_TickAndGetCounter(void)
 {
     if (g_gameMode == GAMEMODE_VS) {
-        g_raceFrameCounterLo2digits++;
+        g_battleRouletteCounter++;
     }
-    return g_raceFrameCounterLo2digits;
+    return g_battleRouletteCounter;
 }
 
 unsigned char Input_IsItemButtonPressed(int buttons)

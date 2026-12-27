@@ -216,7 +216,7 @@ unsigned char DemoRace::Tick() {
         this->done = 1;
         return 1;
     }
-    g_raceFrameCounterLo2digits = (BattleRoulette_TickAndGetCounter() * 3 + 1) % 100;
+    g_battleRouletteCounter = (BattleRoulette_TickAndGetCounter() * 3 + 1) % 100;
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     float pedal;
     AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), this->paths, &pedal, 0);
@@ -486,7 +486,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_lapBonusTimeDelta = DEMO[g_cupId][g_longRoundFlag - 4].bonus;
     AutoDrivePath_Load();
     SetResourceLoadingFlag(1);
-    g_raceFrameCounterLo2digits = 0;
+    g_battleRouletteCounter = 0;
     switch (g_cupId) {
     case CUP_MR: PreloadEffectResources(1); break;
     case CUP_DK: PreloadEffectResources(2); break;
