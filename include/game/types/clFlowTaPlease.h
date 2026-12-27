@@ -9,7 +9,7 @@
  * (Sprite_CreateWithParams with fixed position, scale and angle). */
 struct C8ParamSprite {
     int field0,layer; float time,x,y,scaleX,scaleY,rot,alpha; char pad[0xC];
-    C8ParamSprite(int,int); ~C8ParamSprite();
+    C8ParamSprite(int resource, int mode); ~C8ParamSprite();
 };
 struct C8SpriteBox {
     /* mode: the badge fades in, or fades out and turns off. */
