@@ -30,14 +30,14 @@ extern "C" { RoundResult *g_roundResult; int g_cc150RaceCount; }
  * data puts the definition in this file. */
 extern "C" { int g_pendingEnding = -1; }
 
-void RoundResult::operator delete(void *) { memset(g_roundResultBuffer, 0, 0x24); }
+void RoundResult::operator delete(void *) { memset(g_roundResultBuffer, 0, sizeof(g_roundResultBuffer)); }
 
 static inline bool ShouldShowResult() {
     PlayerData *pd = &g_playerData;
     int mode = g_gameMode;
     int cup = g_cupId;
     int round = g_roundIndex;
-    if (mode == 0) {
+    if (mode == GAMEMODE_GP) {
         if (cup >= CUP_MR && cup <= CUP_DN) {
             if (round >= 0 && round <= 2 && g_finalRacePosition == 0) {
                 return 1;
@@ -48,7 +48,7 @@ static inline bool ShouldShowResult() {
                 return 1;
             }
         }
-    } else if (mode == 2) {
+    } else if (mode == GAMEMODE_VS) {
         if (g_finalRacePosition == 0) {
             return 1;
         }
