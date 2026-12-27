@@ -21,7 +21,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     coins=CreditMgr_GetCoinCount(0,-1);
     first=1;
     slot=CREDIT_SLOT_CARD_RENEW;
-    changing=0;
+    readyShown=0;
     creditReady=0;
     inputDelay=0;
     choice=0;
@@ -62,9 +62,9 @@ void clMnCardRenew::Select() {
     if(this->coins!=coins) this->timer=1201;
     this->coins=coins;
     bool ready=CreditReady(this);
-    if(ready && this->creditReady!=ready && this->changing==0 && this->cursor>0) {
+    if(ready && this->creditReady!=ready && this->readyShown==0 && this->cursor>0) {
         this->fader->Set(0,15,15);
-        this->changing=1;
+        this->readyShown=1;
         this->state=STATE_CHOOSE_YES;
         this->resumeState=STATE_MAIN;
     }

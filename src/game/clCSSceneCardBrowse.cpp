@@ -187,8 +187,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     page = PAGE_BASIC;
     driver = 0;
     player = &g_playerData;
-    stickHeld = 0;
-    toggleEnabled = 0;
+    brakeHeld = 0;
+    brakePressed = 0;
     timeout = 0x708;
     timeSpr = clMnTimeSprTask_Create(0,0);
     clMnTimeSprTask_SetPos(timeSpr,586.0f,55.0f);
@@ -801,7 +801,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
                 }
             }
         }
-        if (this->toggleEnabled) {
+        if (this->brakePressed) {
             UiSE_CursorMove();
             /* fakematch (cast): stored through a bool lvalue (the code tests
              * the bool result, not the byte).
@@ -862,15 +862,15 @@ void clCSSceneCardBrowse::Update()
         timeout--;
     }
     if (player0()->GetBrake() > 0.7f) {
-        if (stickHeld == 0) {
-            stickHeld = 1;
-            toggleEnabled = 1;
+        if (brakeHeld == 0) {
+            brakeHeld = 1;
+            brakePressed = 1;
         } else {
-            toggleEnabled = 0;
+            brakePressed = 0;
         }
     } else {
-        stickHeld = 0;
-        toggleEnabled = 0;
+        brakeHeld = 0;
+        brakePressed = 0;
     }
     if (state == STATE_BROWSE) {
         if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(0x2000)) {

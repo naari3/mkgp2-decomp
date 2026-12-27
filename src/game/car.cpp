@@ -1445,11 +1445,11 @@ clCarObject::~clCarObject()
     delete probe5c;
 }
 
-void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char active) { /* 0x8004E154 size:0x15C  ApplyInput__11clCarObjectFfffUc */
-    this->shownSteering = in1;
-    this->steerInput = in1;
-    this->accelInput = in2;
-    this->brakeInput = in3;
+void clCarObject::ApplyInput(float steer, float accel, float brake, unsigned char active) { /* 0x8004E154 size:0x15C  ApplyInput__11clCarObjectFfffUc */
+    this->shownSteering = steer;
+    this->steerInput = steer;
+    this->accelInput = accel;
+    this->brakeInput = brake;
     if (this->raceStarted != 1) {
         if (g_lakituDropStarted == 1) {
             this->startFrames++;
@@ -1478,11 +1478,11 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
     }
 }
 
-void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174  ApplyInputAI__11clCarObjectFUcffff */
-    this->shownSteering = in1;
-    this->steerInput = in1;
-    this->accelInput = in3;
-    this->brakeInput = in4;
+void clCarObject::ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake) { /* 0x8004DFE0 size:0x174  ApplyInputAI__11clCarObjectFUcffff */
+    this->shownSteering = steer;
+    this->steerInput = steer;
+    this->accelInput = accel;
+    this->brakeInput = brake;
     if (this->raceStarted != 1) {
         if (g_lakituDropStarted == 1) {
             this->startFrames++;
@@ -1509,7 +1509,7 @@ void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float
         }
         this->raceStarted = active;
     }
-    this->shownSteering = in2;
+    this->shownSteering = shownSteer;
 }
 void clCarObject::FrameUpdate(unsigned int buttons) { /* 0x8004DECC size:0x114  FrameUpdate__11clCarObjectFUi */
     ScopedTimer timer(0x28);

@@ -32,9 +32,10 @@ struct clCSSceneChangeSingle : clSceneInterface {
         STATE_DONE = 3
     };
     int state;
-    float xc;
-    int x10;
-    int x14;
+    /* unusedC..14: written by the constructor, never read */
+    float unusedC;
+    int unused10;
+    int unused14;
     FlowPanel *panel;
     clCSSceneChangeSingle();
     ~clCSSceneChangeSingle();
@@ -46,9 +47,9 @@ struct clCSSceneChangeSingle : clSceneInterface {
 extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) { return new clCSSceneChangeSingle; }
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     state = STATE_INTRO;
-    xc = 0.0f;
-    x10 = 0;
-    x14 = 1;
+    unusedC = 0.0f;
+    unused10 = 0;
+    unused14 = 1;
     panel = 0;
     panel = new FlowPanel;
     if (MenuInput_Get()) {

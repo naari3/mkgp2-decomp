@@ -1,5 +1,9 @@
 /*
- * Result item banner @ 0x8024F618..0x802506F8.
+ * In-race item banner @ 0x8024F618..0x802506F8, for the local player's
+ * kart only: TornadoEffect_Tick passes itemBus->heldItemType through
+ * KartItem_BroadcastParamToCarAndISE to Show, and the banner appears for a
+ * time bomb (ITEM_JIGEN_BAKUDAN_SMALL / _BIG), ITEM_HANDLE_KIN or
+ * ITEM_MEMAI_KIN. Not a result screen banner.
  *
  * clRubDisp (vtable __vt__9clRubDisp) owns a clRubMark (vtable __vt__9clRubMark,
  * four sprites) and a clRubBack (vtable __vt__9clRubBack, one sprite).

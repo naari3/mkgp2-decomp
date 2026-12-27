@@ -212,9 +212,9 @@ clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
 clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     state = STATE_INTRO;
     time = 0.0f;
-    x10 = 0;
-    x14 = 1;
-    x18 = g_nextRaceCountdownFrames + 1;
+    unused10 = 0;
+    unused14 = 1;
+    unused18 = g_nextRaceCountdownFrames + 1;
     x1c = 0;
     scroll = 640.0f;
     joined = 0;

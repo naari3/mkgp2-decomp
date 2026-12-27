@@ -113,10 +113,10 @@ struct clMnPedalFontLeft {
     }
 };
 
-#include "game/types/CountdownResStep.h"
+#include "game/types/AnimResStep.h"
 
 extern "C" {
-extern const CountdownResStep kPedalAnimSteps[14];
+extern const AnimResStep kPedalAnimSteps[14];
 
 
 

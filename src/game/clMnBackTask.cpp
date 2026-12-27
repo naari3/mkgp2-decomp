@@ -1,5 +1,8 @@
 /*
- * Countdown banner, gauge and character-class model tasks @ 0x80200240..0x80202180.
+ * Menu tasks @ 0x80200240..0x80202180: the select background (clMnBackTask,
+ * which fades in the 150cc model), the steering wheel and pedal prompt
+ * animations (clMnHandle*, clMnPedal*) and the menu time-limit counter
+ * (clMnTimeSprTask with its digits and lights).
  */
 
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
@@ -8,12 +11,12 @@
 #include "game/types/clMnPedalTasks.h"
 
 extern "C" {
-/* The background files and the countdown, gauge and class tables open the
- * unit's .rodata. */
+/* The background files, the wheel and pedal animation steps and the time
+ * counter tables open the unit's .rodata. */
 const char *const kSelectBgFiles[4] = {
     "select_bg.dat", "select_bg_150.dat", "select_bg_G.dat", "select_bg_R.dat"
 };
-const CountdownResStep kHandleAnimSteps[13] = {
+const AnimResStep kHandleAnimSteps[13] = {
     { 0, 2205 },
     { 24, 2206 },
     { 28, 2207 },
@@ -28,7 +31,7 @@ const CountdownResStep kHandleAnimSteps[13] = {
     { 110, 2204 },
     { 116, 2205 }
 };
-const CountdownResStep kPedalAnimSteps[14] = {
+const AnimResStep kPedalAnimSteps[14] = {
     { 0, 2179 },
     { 10, 2183 },
     { 14, 2184 },
@@ -273,7 +276,7 @@ extern "C" void clMnHandleTask_Close(clMnHandleTask *self) {
 
 void clMnHandleTask::Update() {
     int i;
-    const CountdownResStep *e = kHandleAnimSteps;
+    const AnimResStep *e = kHandleAnimSteps;
     int res = 0;
     for (i = 0; i < 13; i++, e++) {
         if (counter < e->threshold) {
