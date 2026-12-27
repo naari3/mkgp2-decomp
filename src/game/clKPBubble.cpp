@@ -24,7 +24,7 @@ typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
 /* on Vec3f and the local Mtx typedef; see above */
-void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
+void PSVECSubtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);
@@ -129,7 +129,7 @@ void clKPBubble::Update() {
                 }
                 it->delay = 60;
             }
-            Vec3_Subtract(&it->points[2], &it->points[1], &d);
+            PSVECSubtract(&it->points[2], &it->points[1], &d);
             PSVECScale(&d, &it->pos, it->t);
             PSVECAdd(&it->points[1], &it->pos, &it->pos);
             it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(3.1415927f * it->t);

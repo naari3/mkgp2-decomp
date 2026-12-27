@@ -73,8 +73,8 @@ int clCGameDemoWC::Update()
     current.x = this->matrix[0][3];
     current.y = this->matrix[1][3];
     current.z = this->matrix[2][3];
-    Vec3_Subtract(&current, &previous, &delta);
-    distance = -1.0f * Vec3_Magnitude(&delta);
+    PSVECSubtract(&current, &previous, &delta);
+    distance = -1.0f * PSVECMag(&delta);
     if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {

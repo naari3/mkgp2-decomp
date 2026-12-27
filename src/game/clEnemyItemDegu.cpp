@@ -13,7 +13,7 @@ extern "C" {
 int g_deguItemIndex;
 #include "game/KartItem.h"
 /* PhysicsCollisionPrivate.h declares it with const void * parameters. */
-float Vec3_Distance(Vec3 *, Vec3 *);
+float PSVECDistance(Vec3 *, Vec3 *);
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
@@ -167,7 +167,7 @@ void clEnemyItemDegu::Update() {
             src->target = target;
             src->targetSlot = dst;
             src->targetKart = dst->ownerKart;
-            src->targetDist = Vec3_Distance(&b, &a);
+            src->targetDist = PSVECDistance(&b, &a);
             dst->lockedBy = selfId;
             dst->lockCount++;
             if (RenderObj_UseItem(k, 0, 0)) {

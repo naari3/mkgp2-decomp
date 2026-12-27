@@ -193,7 +193,7 @@ static inline void MakePlane(float *plane, Vec3f *a, Vec3f *b, Vec3f *c)
     e2.y = c->y - a->y;
     e2.z = c->z - a->z;
     PSVECCrossProduct(&e1, &e2, &n);
-    Vec3_Normalize(&n, &n);
+    PSVECNormalize(&n, &n);
     plane[0] = n.x;
     plane[1] = n.y;
     plane[2] = n.z;
@@ -439,7 +439,7 @@ Occluder * Occluder::Init(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d) {
     this->center.x = 0.5f * (mx.v[0] + mn.v[0]);
     this->center.y = 0.5f * (mx.v[1] + mn.v[1]);
     this->center.z = 0.5f * (mx.v[2] + mn.v[2]);
-    Vec3_Subtract((Vec3f *)&mx, &this->center, (Vec3f *)&mx);
-    this->radius = Vec3_Magnitude((Vec3f *)&mx);
+    PSVECSubtract((Vec3f *)&mx, &this->center, (Vec3f *)&mx);
+    this->radius = PSVECMag((Vec3f *)&mx);
     return this;
 }

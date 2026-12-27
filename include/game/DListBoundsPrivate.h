@@ -16,9 +16,9 @@ extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void PSMTXMultVec(MtxPtr, const BoundsVec *, BoundsVec *);
-extern void Vec3_Subtract(const BoundsVec *, const BoundsVec *, BoundsVec *);
+extern void PSVECSubtract(const BoundsVec *, const BoundsVec *, BoundsVec *);
 extern float PSVECSquareMag(BoundsVec *);
-extern float Vec3_Magnitude(BoundsVec *);
+extern float PSVECMag(BoundsVec *);
 static inline unsigned int CmdSize__Bounds(unsigned char *p) {
     switch (*p) {
     case 0x00:

@@ -149,7 +149,7 @@ public:
         }
         prevPos = pos;
         Curve_QuadBezier(&p0, &p1, &p2, &pos, t);
-        Vec3_Subtract(&pos, &prevPos, &d);
+        PSVECSubtract(&pos, &prevPos, &d);
         if (0.0f != d.x || 0.0f != d.y || 0.0f != d.z) {
             heading = atan2(d.x, d.z);
         }

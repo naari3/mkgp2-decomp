@@ -109,8 +109,8 @@ inline JDCamera::JDCamera(clCamera *s) {
 
 inline GoalLine::GoalLine(const GoalLinePair *pair) {
     pts = g_reverseRoundFlag == 0 ? pair->fwd : pair->rev;
-    Vec3_Subtract(&pts[1], &pts[0], &dir);
-    Vec3_Normalize(&dir, &dir);
+    PSVECSubtract(&pts[1], &pts[0], &dir);
+    PSVECNormalize(&dir, &dir);
     normal.x = -dir.z;
     normal.y = dir.y;
     normal.z = dir.x;
@@ -619,7 +619,7 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
 
         CObj_GetInterest(cam->cobj, &eye);
         CObj_GetEyePosition(cam->cobj, &at);
-        Vec3_Subtract(&eye, &at, &d);
+        PSVECSubtract(&eye, &at, &d);
         len = MathInline_sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
         pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
@@ -871,8 +871,8 @@ static inline unsigned char IsInFront(GoalLine *goal, float *mtx) {
 
     pos.x = mtx[3];
     pos.z = mtx[11];
-    Vec3_Subtract(&pos, goal->pts, &d);
-    return Vec3_Dot(&d, &goal->normal) > 0.0f ? 1 : 0;
+    PSVECSubtract(&pos, goal->pts, &d);
+    return PSVECDotProduct(&d, &goal->normal) > 0.0f ? 1 : 0;
 }
 
 static inline unsigned char InRect(const Rect *r, const XZ &p) {
@@ -1019,7 +1019,7 @@ static inline unsigned char IsLeaving(clCGameDN *self) {
 
     return InStartZone(KartDriver_GetKartRootMtx(ro)) == 0
                ? 1
-               : (Vec3_Dot(KartMovement_GetVelocityPtr(ro), &goal->normal) < 0.0f ? 1 : 0);
+               : (PSVECDotProduct(KartMovement_GetVelocityPtr(ro), &goal->normal) < 0.0f ? 1 : 0);
 }
 
 static unsigned char AddDistance(clCGameDN *self);
@@ -1211,9 +1211,9 @@ void clCGameDN::PredictLanding() {
     root.x = m[3];
     root.y = m[7];
     root.z = m[11];
-    Vec3_Subtract(&land, &root, &dir);
+    PSVECSubtract(&land, &root, &dir);
     dir.y = 0.0f;
-    Vec3_Normalize(&dir, &dir);
+    PSVECNormalize(&dir, &dir);
     tgt.x = off * dir.z + land.x;
     tgt.z = off * dir.x + land.z;
     tgt.y = 5.0f + land.y;

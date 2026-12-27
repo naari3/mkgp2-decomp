@@ -39,7 +39,7 @@ void PSMTXConcat(const Mtx, const Mtx, Mtx);
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 /* SDK and C library prototypes; see the note above */
-extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
+extern void PSVECSubtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
 extern void __assert(char *, int, char *);
 }
@@ -189,7 +189,7 @@ void clWCYukinko::Update() {
         for (i = 0; i < count; i++) {
             entry = &items[i];
             Object_GetJObjPositionVec(entry->model, &pos);
-            Vec3_Subtract(&eye, &pos, &diff);
+            PSVECSubtract(&eye, &pos, &diff);
             distance = PSVECSquareMag(&diff);
             if (nearestDist < 0.0f || distance < nearestDist) {
                 nearestDist = distance;

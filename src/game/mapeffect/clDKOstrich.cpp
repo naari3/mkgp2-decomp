@@ -28,7 +28,7 @@ extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
-float Vec3_Dot(const Vec3f *, const Vec3f *);
+float PSVECDotProduct(const Vec3f *, const Vec3f *);
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
@@ -142,11 +142,11 @@ void clDKOstrich::Update() {
                 if (cam) {
                     Vec3f p, dir;
                     cam->GetEyePosition(&p);
-                    Vec3_Subtract(&d->start, &p, &p);
+                    PSVECSubtract(&d->start, &p, &p);
                     dir.x = cam->GetViewMatrix_Cached()[0][2];
                     dir.y = cam->GetViewMatrix_Cached()[1][2];
                     dir.z = cam->GetViewMatrix_Cached()[2][2];
-                    if (Vec3_Dot(&p, &dir) < 0.0f) {
+                    if (PSVECDotProduct(&p, &dir) < 0.0f) {
                         birds[i].pos = d->start;
                         birds[i].rot = d->rot;
                         birds[i].state = Ostrich::STATE_WAIT;

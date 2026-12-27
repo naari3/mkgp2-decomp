@@ -22,11 +22,11 @@ extern "C" {
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 extern void PSMTXCopy(const float *, float *);
-extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
+extern void PSVECSubtract(const Vec *, const Vec *, Vec *);
 extern float PSVECSquareMag(const Vec *);
-extern float Vec3_Magnitude(const Vec *);
-extern void Vec3_Normalize(const Vec *, Vec *);
-extern float Vec3_Dot(const Vec *, const Vec *);
+extern float PSVECMag(const Vec *);
+extern void PSVECNormalize(const Vec *, Vec *);
+extern float PSVECDotProduct(const Vec *, const Vec *);
 /* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
 extern int clStream_setVolume(unsigned int id, unsigned char vol);
 #include "game/StrPcbDevice.h"
@@ -410,7 +410,7 @@ void WeatherSystem::Update() {
                         if (k) {
                             float d;
                             KartPosition(k,&q);
-                            Vec3_Subtract(&q,&p,&delta);
+                            PSVECSubtract(&q,&p,&delta);
                             d=PSVECSquareMag(&delta);
                             if (nearest < 0) { dist=d; nearest=i; }
                             else if (d<dist) { nearest=i; dist=d; }
@@ -425,8 +425,8 @@ void WeatherSystem::Update() {
                     q.x=this->matrix[nearest][0][3];
                     q.y=this->matrix[nearest][1][3];
                     q.z=this->matrix[nearest][2][3];
-                    Vec3_Subtract(&p,&q,&delta);
-                    speed=Saturate_Double(Vec3_Magnitude(&delta)/18.0f,0.0f,1.0f);
+                    PSVECSubtract(&p,&q,&delta);
+                    speed=Saturate_Double(PSVECMag(&delta)/18.0f,0.0f,1.0f);
                     pitch=(int)(8191.0f*speed)+0x2000;
                     if (!(unsigned char)SoundMgr_IsActive(0x40000050)) { SoundMgr_PlaySE(0x40000050); SoundMgr_SetVolumeScale(0x40000050,0.8f); }
                     SoundMgr_SetPitch(0x40000050,pitch);
@@ -437,9 +437,9 @@ void WeatherSystem::Update() {
                         q.x=this->matrix[nearest][0][2];
                         q.y=this->matrix[nearest][1][2];
                         q.z=this->matrix[nearest][2][2];
-                        Vec3_Normalize(&q,&q);
-                        Vec3_Normalize(&delta,&delta);
-                        if (Vec3_Dot(&q,&delta) < 0.98f) {
+                        PSVECNormalize(&q,&q);
+                        PSVECNormalize(&delta,&delta);
+                        if (PSVECDotProduct(&q,&delta) < 0.98f) {
                             if (!(unsigned char)SoundMgr_IsActive(0x40000051)) { SoundMgr_PlaySE(0x40000051); SoundMgr_SetVolumeScale(0x40000051,0.8f); }
                             SoundMgr_SetPos(0x40000051,&p);
                         } else if ((unsigned char)SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);

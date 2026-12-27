@@ -13,8 +13,8 @@
 #include "game/types/clWCSnow.h"
 extern "C" {
 /* SDK and C library prototypes; see the note above */
-void Vec3_Normalize(const Vec3f *, Vec3f *);
-float Vec3_Dot(const Vec3f *, const Vec3f *);
+void PSVECNormalize(const Vec3f *, Vec3f *);
+float PSVECDotProduct(const Vec3f *, const Vec3f *);
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
@@ -140,11 +140,11 @@ void clWCSnow::Update() {
         oldPosition.z = position.z;
         scene->GetEyePosition(&position);
         scene->GetInterest(&eye);
-        Vec3_Subtract(&position, &oldPosition, &delta);
-        Vec3_Subtract(&eye, &position, &direction);
+        PSVECSubtract(&position, &oldPosition, &delta);
+        PSVECSubtract(&eye, &position, &direction);
         if (delta.x != 0.0f || delta.y != 0.0f || delta.z != 0.0f) {
-            Vec3_Normalize(&direction, &direction);
-            motion = Vec3_Dot(&delta, &direction);
+            PSVECNormalize(&direction, &direction);
+            motion = PSVECDotProduct(&delta, &direction);
             if (motion > 0.0f) {
                 if (enabled) motion *= 0.05f;
                 else motion *= 0.3f;

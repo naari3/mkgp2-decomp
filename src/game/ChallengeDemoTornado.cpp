@@ -86,15 +86,15 @@ int clCGameDemoPC::Update() {
     Vec cur;
     Mtx_GetTranslation(&cur, matrix);
     Vec d;
-    Vec3_Subtract(&cur, &prev, &d);
-    float dist = Vec3_Magnitude(&d);
+    PSVECSubtract(&cur, &prev, &d);
+    float dist = PSVECMag(&d);
     if (0.0f != dist && time > 0.0f) {
         Vec fwd;
         fwd.x = matrix[0][2];
         fwd.y = matrix[1][2];
         fwd.z = matrix[2][2];
-        Vec3_Normalize(&d, &d);
-        Vec3_Normalize(&fwd, &fwd);
+        PSVECNormalize(&d, &d);
+        PSVECNormalize(&fwd, &fwd);
         Vec c;
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * (float)asin(c.x + c.y + c.z);

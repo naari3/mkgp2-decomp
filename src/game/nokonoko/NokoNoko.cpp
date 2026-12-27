@@ -104,10 +104,10 @@ Vec g_nokonokoHitPos;
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
 #include "game/Terrain.h"
 /* SDK and C library prototypes; see the note above */
-extern float Vec3_Dot(Vec *a, Vec *b);
-extern float Vec3_Magnitude(Vec *v);
-extern void Vec3_Normalize(Vec *src, Vec *dst);
-extern void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
+extern float PSVECDotProduct(Vec *a, Vec *b);
+extern float PSVECMag(Vec *v);
+extern void PSVECNormalize(Vec *src, Vec *dst);
+extern void PSVECSubtract(const Vec *a, const Vec *b, Vec *out);
 
 inline void NokoNoko::SetModel(int model) {
     if (this->model != model) {
@@ -210,26 +210,26 @@ void NokoNoko::Update() {
         if (this->speed > 0.0f) {
             for (n = g_nokonokoHead; n != 0; n = n->next) {
                 if (n != this) {
-                    Vec3_Subtract(&n->pos, &this->pos, &d);
-                    if (Vec3_Magnitude(&d) < 20.0f) {
-                        Vec3_Normalize(&d, &d);
+                    PSVECSubtract(&n->pos, &this->pos, &d);
+                    if (PSVECMag(&d) < 20.0f) {
+                        PSVECNormalize(&d, &d);
                         fwd.x = LookupSin(this->yaw);
                         fwd.y = 0.0f;
                         fwd.z = LookupCos(this->yaw);
-                        if (Vec3_Dot(&d, &fwd) > 0.4f) {
+                        if (PSVECDotProduct(&d, &fwd) > 0.4f) {
                             TurnBack();
                         }
                     }
                 }
             }
             if (g_nokonokoHitRadius > 0.0f && (this->state == NOKO_WALK || this->state == NOKO_RUN)) {
-                Vec3_Subtract(&g_nokonokoHitPos, &this->pos, &d);
-                if (Vec3_Magnitude(&d) < 1.5f * (8.5f + g_nokonokoHitRadius)) {
-                    Vec3_Normalize(&d, &d);
+                PSVECSubtract(&g_nokonokoHitPos, &this->pos, &d);
+                if (PSVECMag(&d) < 1.5f * (8.5f + g_nokonokoHitRadius)) {
+                    PSVECNormalize(&d, &d);
                     fwd.x = LookupSin(this->yaw);
                     fwd.y = 0.0f;
                     fwd.z = LookupCos(this->yaw);
-                    if (Vec3_Dot(&d, &fwd) > 0.4f) {
+                    if (PSVECDotProduct(&d, &fwd) > 0.4f) {
                         TurnBack();
                     }
                 }
@@ -276,7 +276,7 @@ void NokoNoko::Update() {
     hitWall = 0;
     for (i = 0; i < 4; i++) {
         if (Terrain_RaycastWall(&from.v[i], &to.v[i], &fwd, &normal)) {
-            Vec3_Subtract(&fwd, &to.v[i], &d);
+            PSVECSubtract(&fwd, &to.v[i], &d);
             d.y = 0.0f;
             PSVECAdd(&this->pos, &d, &this->pos);
             for (j = i; j < 4; j++) {
@@ -365,7 +365,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     this->radius = g_nokoNokoKindTables[this->kindTable][this->kindIndex].radius;
     this->frame = 0.0f;
     for (i = 0; i < 21; i++) {
-        Vec3_Subtract(kNokoNokoPath, &this->pos, &d);
+        PSVECSubtract(kNokoNokoPath, &this->pos, &d);
         dist = PSVECSquareMag(&d);
         if ((int)i == 0 || dist < bestDist) {
             best = i;
@@ -379,17 +379,17 @@ NokoNoko::NokoNoko(Vec *pos) {
     if (next == 21) {
         next = 0;
     }
-    Vec3_Subtract(&kNokoNokoPath[next], &kNokoNokoPath[best], &d);
-    Vec3_Normalize(&d, &d);
-    Vec3_Subtract(&this->pos, &nearest, &rel);
-    t = Vec3_Dot(&rel, &d);
+    PSVECSubtract(&kNokoNokoPath[next], &kNokoNokoPath[best], &d);
+    PSVECNormalize(&d, &d);
+    PSVECSubtract(&this->pos, &nearest, &rel);
+    t = PSVECDotProduct(&rel, &d);
     nearest.x = d.x * t + nearest.x;
     nearest.y = d.y * t + nearest.y;
     nearest.z = d.z * t + nearest.z;
     rel.x = nearest.x - this->pos.x;
     rel.y = 0.0f;
     rel.z = nearest.z - this->pos.z;
-    Vec3_Normalize(&rel, &rel);
+    PSVECNormalize(&rel, &rel);
     this->yaw = atan2(rel.x, rel.z);
     if (Terrain_GetGroundHeight(&this->pos, &h, 0, 0)) {
         this->pos.y = h;
@@ -411,7 +411,7 @@ int NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     best = 0;
     for (n = g_nokonokoHead; n != 0; n = n->next) {
         if (n->state < NOKO_KNOCKED) {
-            Vec3_Subtract(pos, &n->pos, &diff);
+            PSVECSubtract(pos, &n->pos, &diff);
             if (best == 0) {
                 best = n;
                 bestDist = PSVECSquareMag(&diff);
@@ -445,8 +445,8 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
     d.x = pos->x - this->pos.x;
     d.y = pos->y - (8.5f + this->pos.y);
     d.z = pos->z - this->pos.z;
-    if (Vec3_Magnitude(&d) < r) {
-        Vec3_Normalize(&d, &d);
+    if (PSVECMag(&d) < r) {
+        PSVECNormalize(&d, &d);
         this->pos.x = pos->x - d.x * r;
         this->pos.y = pos->y - d.y * r;
         this->pos.z = pos->z - d.z * r;

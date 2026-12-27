@@ -157,8 +157,8 @@ struct RCDirLine {
         b.x = -150.0f;
         b.y = 0.0f;
         b.z = -3100.0f;
-        Vec3_Subtract(&b, &a, &dir);
-        Vec3_Normalize(&dir, &dir);
+        PSVECSubtract(&b, &a, &dir);
+        PSVECNormalize(&dir, &dir);
         normal.x = -dir.z;
         normal.y = dir.y;
         normal.z = dir.x;
@@ -168,8 +168,8 @@ struct RCDirLine {
 static inline int RC_PastGoal(Vec3 *p, RCDirLine *goal)
 {
     Vec3 v;
-    Vec3_Subtract(p, &goal->a, &v);
-    return Vec3_Dot(&v, &goal->normal) > 0.0f;
+    PSVECSubtract(p, &goal->a, &v);
+    return PSVECDotProduct(&v, &goal->normal) > 0.0f;
 }
 
 struct RCQuadPts { float p[4][2]; };
@@ -336,7 +336,7 @@ int clCGameWC::Update()
     {
         float (*m)[4] = (float (*)[4])KartDriver_GetKartRootMtx(car->GetDriver());
         Mtx_GetTranslation(&cur, m);
-        Vec3_Subtract(&cur, &prevPos, &delta);
+        PSVECSubtract(&cur, &prevPos, &delta);
         prevPos.x = cur.x;
         prevPos.y = cur.y;
         prevPos.z = cur.z;

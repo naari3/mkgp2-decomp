@@ -29,7 +29,7 @@ inline SwitchNode::SwitchNode(HSD_JObj *a,HSD_JObj *b) {
         hi.x-=center.x;
         hi.y-=center.y;
         hi.z-=center.z;
-        radius=Vec3_Magnitude(&hi);
+        radius=PSVECMag(&hi);
         distanceSquared=8179600.0f;
 }
 inline void SwitchList::Append(SwitchNode *n) {

@@ -282,7 +282,7 @@ void HSD_ShadowSetEyeFromLight(HSD_Shadow* shadow, HSD_LObj* lobj, f32 distance)
     case LOBJ_INFINITE:
         HSD_CObjGetInterest(shadow->camera, &interest);
         HSD_LObjGetPosition(lobj, &dir);
-        PSVECScale(&dir, &dir, distance / (__float_epsilon[0] + Vec3_Magnitude(&dir)));
+        PSVECScale(&dir, &dir, distance / (__float_epsilon[0] + PSVECMag(&dir)));
         PSVECAdd(&interest, &dir, &eye);
         HSD_CObjSetEyePosition(shadow->camera, &eye);
         break;

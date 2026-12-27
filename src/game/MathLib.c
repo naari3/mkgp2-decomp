@@ -20,13 +20,13 @@ void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right);
 void Matrix4_Copy(float *destination, float *source);
 void Mtx44_TransformVec3(Vec3f *out, float m[4][4], const Vec3f *v);
 
-extern float Vec3_Magnitude(const Vec3f *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
+extern float PSVECMag(const Vec3f *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
-extern void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
+extern void PSVECSubtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
 
 static inline void Vec3_NormalizeInline(Vec3f *out, Vec3f v)
 {
-    float mag = Vec3_Magnitude(&v);
+    float mag = PSVECMag(&v);
     if (0.0001f < mag) {
         out->x = v.x / mag;
         out->y = v.y / mag;
@@ -46,7 +46,7 @@ static inline void Vec3_ScaleByDot(Vec3f *out, const Vec3f *n, Vec3f a, Vec3f b)
 
 static inline float Vec3_Length(const Vec3f *v)
 {
-    return Vec3_Magnitude(v);
+    return PSVECMag(v);
 }
 
 static inline float Angle_Abs(float a)
@@ -280,7 +280,7 @@ void Vec3_Add_DestFirst(float *dst, float *a, float *b) {
 }
 
 void Vec3_Subtract_DestFirst(float *dst, float *a, float *b) {
-    Vec3_Subtract((void *)a, (void *)b, (void *)dst);
+    PSVECSubtract((void *)a, (void *)b, (void *)dst);
 }
 
 void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle) {
@@ -346,7 +346,7 @@ void Vec3_ScaleXZ(Vec3 *dst, const Vec3 *src, float scale) {
 }
 
 float Vec3_Magnitude_Wrapper(void *vec) {
-    return Vec3_Magnitude(vec);
+    return PSVECMag(vec);
 }
 
 float Vec3_HorizontalMagnitude(const float *v) {
@@ -378,7 +378,7 @@ void Vec3_ToYawPitch(float *v, float *outPitch, float *outYaw) {
 }
 
 void Vec3_Normalize_SafeXZY(float *dst, float *src) {
-    float mag = Vec3_Magnitude((void *)src);
+    float mag = PSVECMag((void *)src);
 
     if (0.0001f < mag) {
         dst[0] = src[0] / mag;
@@ -619,7 +619,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4])
     dir.y = 0.0f;
     dir.z = 1.0f;
     Mtx44_Xform(&dir, m, dir);
-    Vec3_Subtract(&dir, &pos, &dir);
+    PSVECSubtract(&dir, &pos, &dir);
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
@@ -635,7 +635,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4])
     dir.y = 0.0f;
     dir.z = 1.0f;
     Mtx44_Xform(&dir, m, dir);
-    Vec3_Subtract(&dir, &pos, &dir);
+    PSVECSubtract(&dir, &pos, &dir);
     return atan2(dir.x, dir.z);
 }
 
@@ -651,7 +651,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4])
     dir.y = 0.0f;
     dir.z = 0.0f;
     Mtx44_Xform(&dir, m, dir);
-    Vec3_Subtract(&dir, &pos, &dir);
+    PSVECSubtract(&dir, &pos, &dir);
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
@@ -667,7 +667,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw)
     dir.y = 0.0f;
     dir.z = 1.0f;
     Mtx44_Xform(&dir, m, dir);
-    Vec3_Subtract(&dir, &pos, &dir);
+    PSVECSubtract(&dir, &pos, &dir);
     GetAngles(&dir, pitch, yaw);
 }
 
@@ -686,7 +686,7 @@ float Mtx44_GetZAxisScale(float src[4][4])
     v.y = 0.0f;
     v.z = 1.0f;
     C7_Mtx44Xform(&v, m, v);
-    return Vec3_Magnitude(&v);
+    return PSVECMag(&v);
 }
 
 void Mtx_Copy(Mtx dst, const Mtx src) {
@@ -796,21 +796,21 @@ float Vec3_DistanceSqrt(const Vec3f *a, const Vec3f *b)
 float Vec3_HorizontalDistance(const Vec3f *a, const Vec3f *b)
 {
     Vec3f d;
-    Vec3_Subtract(a, b, &d);
+    PSVECSubtract(a, b, &d);
     return MathInline_sqrtf(d.x * d.x + d.z * d.z);
 }
 
 float Vec3_PitchTo(const Vec3f *from, const Vec3f *to)
 {
     Vec3f d;
-    Vec3_Subtract(to, from, &d);
+    PSVECSubtract(to, from, &d);
     return atan2(-d.y, MathInline_sqrtf(d.x * d.x + d.z * d.z));
 }
 
 float Vec3_HorizontalYawTo(const Vec3f *from, const Vec3f *to)
 {
     Vec3f d;
-    Vec3_Subtract(to, from, &d);
+    PSVECSubtract(to, from, &d);
     return atan2(d.x, d.z);
 }
 
@@ -852,7 +852,7 @@ void Vec3_OrthoProjectThenScaleByLen(Vec3f *out, const Vec3f *dir, const Vec3f *
 
     PSVECScale(dir, &neg, -1.0f);
     Vec3_ScaleByDot(&r, normal, *normal, neg);
-    Vec3_Subtract(&r, &neg, &r);
+    PSVECSubtract(&r, &neg, &r);
     Vec3_NormalizeInline(&r, r);
     PSVECScale(&r, &r, len);
     out->x = r.x;

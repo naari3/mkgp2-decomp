@@ -15,9 +15,9 @@
 #include "game/types/ZoneVolume.h"
 
 extern "C" {
-extern float Vec3_Magnitude(const Vec3 *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
-extern void Vec3_Normalize(const Vec3 *in, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
-extern void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
+extern float PSVECMag(const Vec3 *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
+extern void PSVECNormalize(const Vec3 *in, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
+extern void PSVECSubtract(const Vec3 *a, const Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
 #include "game/types/mtx_fns.h"
 extern void *clCSSceneAttract_Create(void);
 }
@@ -137,10 +137,10 @@ clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
     v.x = src->p[3].x - src->p[0].x;
     v.y = 0.0f;
     v.z = src->p[3].z - src->p[0].z;
-    lenU = Vec3_Magnitude(&u);
-    lenV = Vec3_Magnitude(&v);
-    Vec3_Normalize(&u, &u);
-    Vec3_Normalize(&v, &v);
+    lenU = PSVECMag(&u);
+    lenV = PSVECMag(&v);
+    PSVECNormalize(&u, &u);
+    PSVECNormalize(&v, &v);
     minX = maxX = src->p[0].x;
     minZ = maxZ = src->p[0].z;
     BoxZone_Extend(this, &src->p[1]);
@@ -169,11 +169,11 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
         if (j >= 4) {
             j -= 4;
         }
-        Vec3_Subtract(&p[j], &p[i], &d);
+        PSVECSubtract(&p[j], &p[i], &d);
         n[i].x = -d.z;
         n[i].y = d.y;
         n[i].z = d.x;
-        Vec3_Normalize(&n[i], &n[i]);
+        PSVECNormalize(&n[i], &n[i]);
         if (i == 0) {
             minX = maxX = p[i].x;
             minZ = maxZ = p[i].z;
@@ -219,8 +219,8 @@ unsigned char clAreaDataExact::Contains(Vec3 *pos) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        Vec3_Subtract(pos, &p[i], &d);
-        if (Vec3_Dot(&n[i], &d) < 0.0f) {
+        PSVECSubtract(pos, &p[i], &d);
+        if (PSVECDotProduct(&n[i], &d) < 0.0f) {
             return 0;
         }
     }
@@ -239,12 +239,12 @@ unsigned char clAreaDataSimple::Contains(Vec3 *pos) {
     if ((flags & 2) && pos->y < bottom) {
         return 0;
     }
-    Vec3_Subtract(pos, &origin, &d);
-    t = Vec3_Dot(&u, &d);
+    PSVECSubtract(pos, &origin, &d);
+    t = PSVECDotProduct(&u, &d);
     if (t < 0.0f || t > lenU) {
         return 0;
     }
-    t = Vec3_Dot(&v, &d);
+    t = PSVECDotProduct(&v, &d);
     if (t < 0.0f || t > lenV) {
         return 0;
     }

@@ -560,8 +560,8 @@ int clGameTimeAttack::Update()
         TaBookend *book = TaMode_GetDemoCameraBookend();
         if (book) {
             Vec direction;
-            Vec3_Subtract(&book->eye, &book->target, &direction);
-            Vec3_Normalize(&direction, &direction);
+            PSVECSubtract(&book->eye, &book->target, &direction);
+            PSVECNormalize(&direction, &direction);
             direction.x = 1000.0f * direction.x + book->target.x;
             direction.y = 100.0f + (1000.0f * direction.y + book->target.y);
             direction.z = 1000.0f * direction.z + book->target.z;

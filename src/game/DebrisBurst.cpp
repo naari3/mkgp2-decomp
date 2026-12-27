@@ -49,7 +49,7 @@ void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 #include "game/MemoryManager_Alloc.h"
 /* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
-void Vec3_Subtract(Vec3f *, const Vec3f *, Vec3f *);
+void PSVECSubtract(Vec3f *, const Vec3f *, Vec3f *);
 float PSVECSquareMag(Vec3f *);
 }
 
@@ -116,7 +116,7 @@ int CastleDebris::TriggerNear(Vec3 *at, float radius) {
     range = range * range;
     for (g = 0; g < 4; g++) {
         if (!this->groups[g].active) {
-            Vec3_Subtract(at, &sDebrisSpawn[g].pos, &d);
+            PSVECSubtract(at, &sDebrisSpawn[g].pos, &d);
             d.y = 0.0f;
             if (PSVECSquareMag(&d) < range) {
                 HSD_JObjSetFlagsAll(this->groups[g].root, JOBJ_HIDDEN);

@@ -1443,3 +1443,8 @@ TornadoEffect_ClearItemVisual
 TornadoEffect_SetPrimaryItemVisual
 TornadoEffect_SetSecondaryItemVisual
 KartEffectFade_CheckDriftShake
+PSVECSubtract
+PSVECNormalize
+PSVECMag
+PSVECDotProduct
+PSVECDistance

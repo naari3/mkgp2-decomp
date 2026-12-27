@@ -860,17 +860,17 @@ int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
     definition = &g_soundDefs[sound_id];
     near_distance = definition->near_distance;
     far_distance = definition->far_distance;
-    Vec3_Subtract(position, &s_listenerPos.pos, &delta);
-    distance = Vec3_Magnitude(&delta);
+    PSVECSubtract(position, &s_listenerPos.pos, &delta);
+    distance = PSVECMag(&delta);
     if (distance >= far_distance) { volume=0; surround=pan=64; }
     else {
         if (distance <= near_distance) volume=127;
         else volume=(int)(127.0f-127.0f*((distance-near_distance)/(far_distance-near_distance)));
-        distance=Vec3_Dot(&delta, &s_listenerRight);
+        distance=PSVECDotProduct(&delta, &s_listenerRight);
         if (distance >= near_distance) pan=0;
         else if (distance <= -near_distance) pan=127;
         else pan=(int)(64.0f-63.0f*(distance/near_distance));
-        distance=Vec3_Dot(&delta, &s_listenerForward);
+        distance=PSVECDotProduct(&delta, &s_listenerForward);
         if (distance >= near_distance) surround=127;
         else if (distance <= -near_distance) surround=0;
         else surround=(int)(64.0f+63.0f*(distance/near_distance));
@@ -1006,7 +1006,7 @@ int ClSound_SetPosNearest(unsigned int id, const ClSoundVec *pts, int n) {
     if (slot >= 0) {
         best = -1;
         for (i = 0; i < n; i++) {
-            Vec3_Subtract(&pts[i], &s_listenerPos.pos, &diff);
+            PSVECSubtract(&pts[i], &s_listenerPos.pos, &diff);
             d = PSVECSquareMag(&diff);
             if (best < 0) {
                 bestD = d;
@@ -1308,8 +1308,8 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
     if (id >= 490) return 0;
     near_distance = g_soundDefs[id].near_distance;
     far_distance = g_soundDefs[id].far_distance;
-    Vec3_Subtract(position, &s_listenerPos.pos, &delta);
-    distance = Vec3_Magnitude(&delta);
+    PSVECSubtract(position, &s_listenerPos.pos, &delta);
+    distance = PSVECMag(&delta);
     if (distance >= far_distance) {
         if (volume) *volume = 0;
         if (pan) *pan = 64;
@@ -1320,13 +1320,13 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
             else *volume = (int)(127.0f - 127.0f * ((distance-near_distance)/(far_distance-near_distance)));
         }
         if (pan) {
-            distance = Vec3_Dot(&delta, &s_listenerRight);
+            distance = PSVECDotProduct(&delta, &s_listenerRight);
             if (distance >= near_distance) *pan = 0;
             else if (distance <= -near_distance) *pan = 127;
             else *pan = (int)(64.0f - 63.0f*(distance/near_distance));
         }
         if (surround) {
-            distance = Vec3_Dot(&delta, &s_listenerForward);
+            distance = PSVECDotProduct(&delta, &s_listenerForward);
             if (distance >= near_distance) *surround = 127;
             else if (distance <= -near_distance) *surround = 0;
             else *surround = (int)(64.0f + 63.0f*(distance/near_distance));

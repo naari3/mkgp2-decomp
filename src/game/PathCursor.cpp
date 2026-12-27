@@ -129,10 +129,10 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     to.x = x - path->points[point].x;
     to.y = 0.0f;
     to.z = z - path->points[point].z;
-    dist = Vec3_Magnitude(&to);
-    Vec3_Normalize(&dir, &dir);
-    Vec3_Normalize(&to, &to);
-    dot = Vec3_Dot(&to, &dir);
+    dist = PSVECMag(&to);
+    PSVECNormalize(&dir, &dir);
+    PSVECNormalize(&to, &to);
+    dot = PSVECDotProduct(&to, &dir);
     if (dot < 0.0f) {
         return -1.0f;
     }

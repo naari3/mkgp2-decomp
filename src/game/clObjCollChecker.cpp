@@ -48,15 +48,15 @@ static inline void Col_BoxSupport(CollisionObject *o, Vec *ext, Vec *dir, Vec *o
     row.x = s[0][0];
     row.y = s[0][1];
     row.z = s[0][2];
-    out->x = Vec3_Dot(&row, dir);
+    out->x = PSVECDotProduct(&row, dir);
     row.x = s[1][0];
     row.y = s[1][1];
     row.z = s[1][2];
-    out->y = Vec3_Dot(&row, dir);
+    out->y = PSVECDotProduct(&row, dir);
     row.x = s[2][0];
     row.y = s[2][1];
     row.z = s[2][2];
-    out->z = Vec3_Dot(&row, dir);
+    out->z = PSVECDotProduct(&row, dir);
 }
 
 static inline int Col_GetType(const CollisionObject *o) { return o->type; }
@@ -80,14 +80,14 @@ float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) 
     float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
-    Vec3_Subtract(&b->pos, &a->pos, &dir);
+    PSVECSubtract(&b->pos, &a->pos, &dir);
     Col_Normalize(&dir);
     Col_Support(a, &dir, &sup);
-    float ra = Vec3_Magnitude(&sup);
-    Vec3_Subtract(&a->pos, &b->pos, &dir);
+    float ra = PSVECMag(&sup);
+    PSVECSubtract(&a->pos, &b->pos, &dir);
     Col_Normalize(&dir);
     Col_Support(b, &dir, &sup);
-    float sum = ra + Vec3_Magnitude(&sup);
+    float sum = ra + PSVECMag(&sup);
     sum = sum * sum;
     float d = MathInline_sqrtf(sum) - dist;
     if (d < 0.0f) {
@@ -100,7 +100,7 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
     float dist = MathInline_sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
-    Vec3_Subtract(&a->pos, &b->pos, &dir);
+    PSVECSubtract(&a->pos, &b->pos, &dir);
     Col_Normalize(&dir);
     float r = a->radius;
     if (b->type != 1) {
@@ -115,7 +115,7 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
         ext.z = r;
         Col_BoxSupport(b, &ext, &dir, &sup, row);
     }
-    float d = Vec3_Magnitude(&sup) - dist;
+    float d = PSVECMag(&sup) - dist;
     if (d < 0.0f) {
         d = -1.0f;
     }
@@ -155,7 +155,7 @@ static inline float Col_SphereSphere(CollisionObject *a, CollisionObject *b) {
 
 #define COL_RESOLVE(o, oth, from, to, dep)              \
     do {                                                \
-        Vec3_Subtract(from, to, &dir);                  \
+        PSVECSubtract(from, to, &dir);                  \
         Col_Normalize(&dir);                            \
         Col_GetSupport(o, &dir, &sup);                  \
         PSVECAdd(&sup, &(o)->pos, &sup);                \

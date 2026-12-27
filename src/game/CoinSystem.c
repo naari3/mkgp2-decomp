@@ -450,8 +450,8 @@ void CoinSystem_UpdateAll(void)
             if (GetCourseScene3D() != 0) {
                 CObj_GetEyePosition(GetCourseScene3D(), &eye);
                 CObj_GetInterest(GetCourseScene3D(), &at);
-                Vec3_Subtract(&eye, &at, &dir);
-                Vec3_Normalize(&dir, &dir);
+                PSVECSubtract(&eye, &at, &dir);
+                PSVECNormalize(&dir, &dir);
             } else {
                 dir.x = KartDriver_GetKartRootMtx(c->owner)[2];
                 dir.y = KartDriver_GetKartRootMtx(c->owner)[6];

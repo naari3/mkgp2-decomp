@@ -201,7 +201,7 @@ void MapEffectFA::Update() {
     if (scene) {
         Vec3f camera;
         scene->GetEyePosition(&camera);
-        Vec3_Subtract(&camera, &this->position, &delta);
+        PSVECSubtract(&camera, &this->position, &delta);
         this->yaw = atan2(delta.x, delta.z);
     }
     if (this->state == STATE_CAST && this->phase > 30.0f && !this->soundPlayed) {

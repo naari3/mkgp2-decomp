@@ -47,7 +47,7 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/clGame.h"
 /* SDK and C library prototypes; see the note above */
 void PSMTXMultVec(void *, Vec3f *, Vec3f *);
-void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
+void PSVECSubtract(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);
 }
 
@@ -218,7 +218,7 @@ void clLensFlare::Update() {
     edgeNeg.z = -1.0f;
     PSMTXMultVec(proj, &edge, &edge);
     PSMTXMultVec(proj, &edgeNeg, &edgeNeg);
-    Vec3_Subtract(&edgeNeg, &edge, &edgeNeg);
+    PSVECSubtract(&edgeNeg, &edge, &edgeNeg);
     Object_SetJObjRotationZ(model, 4.712389f + (float)atan2(v.y, v.x));
     if (probe.z < 0xFFFD34) {
         alpha -= 0x20;

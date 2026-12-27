@@ -19,7 +19,7 @@ void SwitchList::Update() {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec3f pos;
                 GetCourseScene3D()->GetEyePosition(&pos);
-                Vec3_Subtract(&entry->center, &pos, &pos);
+                PSVECSubtract(&entry->center, &pos, &pos);
                 if (PSVECSquareMag(&pos) > entry->distanceSquared) {
                     HSD_JObjClearFlags(entry->lowDetail, JOBJ_HIDDEN);
                     HSD_JObjSetFlags(entry->highDetail, JOBJ_HIDDEN);

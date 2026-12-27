@@ -527,7 +527,7 @@ inline unsigned char KoopaFireball::HitsPlayer(const Vec3 &pos) {
     float dy;
     for (int i = 0; i < 64; i++) {
         if (this->flames[i].life < 0.0f) continue;
-        Vec3_Subtract((Vec3 *)&pos, &this->flames[i].pos, &d);
+        PSVECSubtract((Vec3 *)&pos, &this->flames[i].pos, &d);
         d.y = 0.0f;
         if (!(PSVECSquareMag(&d) < 400.0f)) continue;
         dy = pos.y - d.y;
@@ -560,7 +560,7 @@ inline void CoinShell::LaunchFromJoint() {
         this->vel.x = this->aim.x - this->mtx[0][3];
         this->vel.y = this->aim.y - this->mtx[1][3];
         this->vel.z = this->aim.z - this->mtx[2][3];
-        Vec3_Normalize(&this->vel, &this->vel);
+        PSVECNormalize(&this->vel, &this->vel);
     }
 }
 
@@ -1054,13 +1054,13 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
                         this->dir.x = mtx[0][2];
                         this->dir.y = mtx[1][2];
                         this->dir.z = mtx[2][2];
-                        Vec3_Normalize(&this->dir, &this->dir);
+                        PSVECNormalize(&this->dir, &this->dir);
                     } else {
                         d.x = mtx[0][2];
                         d.y = mtx[1][2];
                         d.z = mtx[2][2];
-                        Vec3_Normalize(&d, &d);
-                        dot = Vec3_Dot(&d, &this->dir);
+                        PSVECNormalize(&d, &d);
+                        dot = PSVECDotProduct(&d, &this->dir);
                         if (dot < 0.0f) {
                             dot = -dot;
                         }
@@ -1526,8 +1526,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         fwd.x = kartMtx[0][2];
         fwd.y = kartMtx[1][2];
         fwd.z = kartMtx[2][2];
-        Vec3_Normalize(&side, &side);
-        Vec3_Normalize(&fwd, &fwd);
+        PSVECNormalize(&side, &side);
+        PSVECNormalize(&fwd, &fwd);
         eye.x = eye.x - 40.0f * fwd.x;
         eye.y = eye.y - 40.0f * fwd.y;
         eye.z = eye.z - 40.0f * fwd.z;
