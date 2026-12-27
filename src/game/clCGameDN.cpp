@@ -1,3 +1,11 @@
+/*
+ * 0x80210A50..0x802143E4: clCGameDN, the jump-distance minigame mode
+ * (types/clCGameDN.h): drive off the ramp, and the distance flown past the
+ * goal line is scored and paid out in coins. The constructor (0x80213210)
+ * builds the player kart, camera, HUD, goal lines and landing-grid
+ * objects; then Update, Draw, the per-frame physics, the gameplay states
+ * and the landing prediction.
+ */
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/KartModelFiles.h"
@@ -12,9 +20,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"
-/* clCGameDN::clCGameDN (0x80213210): constructor of the jump-distance
- * minigame mode. Builds the player kart, camera, HUD, goal lines and
- * landing-grid objects. */
 
 #include "game/types/size_t.h"
 #include "game/types/Vec.h"
