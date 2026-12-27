@@ -1420,7 +1420,7 @@ void clHidaka_test03::Draw()
     {
         ResCtrl r;
         r.Clear();
-        r.mode = 2;
+        r.mode = RESCTRL_TEV_COLOR;
         r.flag = 0;
         r.x = 0.0f;
         r.y = 0.0f;

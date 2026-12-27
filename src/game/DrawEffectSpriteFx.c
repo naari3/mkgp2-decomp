@@ -1853,7 +1853,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         {
         ResCtrl overlay;
         ResCtrl_Clear(&overlay);
-        overlay.mode = 2;
+        overlay.mode = RESCTRL_TEV_COLOR;
         overlay.flag = 1;
         overlay.x = 320.0f;
         overlay.y = 240.0f;
@@ -1915,7 +1915,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  case DRAWEFFECT_STATE_SETUP: {
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.mode=2; r.flag=1;
+    r.mode = RESCTRL_TEV_COLOR; r.flag=1;
     r.x=320.0f; r.y=240.0f; r.z=1.0f;
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
@@ -1942,7 +1942,7 @@ extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
  case DRAWEFFECT_STATE_SETUP: {
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.mode=2; r.flag=1;
+    r.mode = RESCTRL_TEV_COLOR; r.flag=1;
     r.x=320.0f; r.y=240.0f; r.z=1.0f;
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
