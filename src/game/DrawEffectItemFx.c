@@ -512,6 +512,10 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
     DrawEffect_TickTimers(self->timers);
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
 {
     DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
@@ -546,6 +550,10 @@ void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *mtx, float alpha)
 {
     float m[4][4];
@@ -579,6 +587,10 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self)
 {
     DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
@@ -1016,6 +1028,10 @@ void VfxEffect_UpdateChildPosScaleAlpha_Helper(DrawEffect *self, const Vec *pos,
 /* Three sprites (resources 0x5C..0x5E) following a point on the kart; each
  * runs its own two-stage scale and alpha curve over the effect's age. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
     int i;
     float matrix[4][4];
@@ -1307,6 +1323,10 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
 /* ---- Effect_TwoChild_Res8F_Update (0x800C6CB0) ---- */
 /* Parent of two sparks (resource 0x8F) and their looping sound. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
@@ -1339,6 +1359,10 @@ void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
 /* ---- VfxEffect_UpdateTwoChildSpinAndSound_Helper (0x800C6A40) ---- */
 /* Update two orbiting children and maintain their positional sound. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, const Vec *position, float scale, float alpha)
 {
     if (self != 0) {

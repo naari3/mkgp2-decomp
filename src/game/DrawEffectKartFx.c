@@ -1108,6 +1108,10 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
  * child effects (resources 0x5C-0x5E) pinned to a kart hand joint; each
  * child's scale/alpha follow a 3-key curve over the timer. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 {
     DrawEffectLinks *ext;
@@ -1737,6 +1741,10 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
  * fades the chain out.
  */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectItemChainIndicator_Tick(DrawEffect *self)
 {
     DrawEffectLinks *c = (DrawEffectLinks *)&self->target;
@@ -1922,6 +1930,10 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
 }
 
 /* children[0] is the effect both flames follow; [1] and [2] are the flames. */
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self)
 {
     DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
@@ -3524,6 +3536,10 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     int childIndex;
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
