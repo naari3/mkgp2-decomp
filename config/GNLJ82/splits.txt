@@ -201,7 +201,7 @@ game/Metrics.cpp:
 	.bss        start:0x805985A8 end:0x80598674
 	.sdata2     start:0x806D2448 end:0x806D2480
 
-game/VolumeCalibration.cpp:
+game/clCab.cpp:
 	extab       start:0x80005EA0 end:0x80005ED0
 	extabindex  start:0x8001FB2C end:0x8001FB5C
 	.text       start:0x80039E10 end:0x8003A154
@@ -595,7 +595,7 @@ game/DVDLoad.c:
 	.sbss       start:0x806D1140 end:0x806D1160
 	.sdata2     start:0x806D2FC8 end:0x806D2FD0
 
-game/TransitionEffect.cpp:
+game/clScreenEffect.cpp:
 	extab       start:0x80008820 end:0x800089FC
 	extabindex  start:0x80021638 end:0x800216F8
 	.text       start:0x8007E390 end:0x800806D4
@@ -826,7 +826,7 @@ game/clGameMain.cpp:
 	.sdata      start:0x806CF168 end:0x806CF188
 	.sbss       start:0x806D1358 end:0x806D1360
 
-game/RaceScene_RenderPass.cpp:
+game/clGameSingle.cpp:
 	extab       start:0x8000981C end:0x80009A60
 	extabindex  start:0x800222E0 end:0x80022310
 	.text       start:0x800A0BE8 end:0x800A28D4
@@ -842,7 +842,7 @@ game/BtMode_RenderFrame.cpp:
 	extabindex  start:0x80022310 end:0x8002231C
 	.text       start:0x800A28D4 end:0x800A2B90
 
-game/TaMode_FrameUpdate.cpp:
+game/clGameTimeAttack.cpp:
 	extab       start:0x80009A68 end:0x80009C5C
 	extabindex  start:0x8002231C end:0x80022340
 	.text       start:0x800A2B90 end:0x800A4578
@@ -868,7 +868,7 @@ game/Terrain_FlagsToTypeId.c:
 	.bss        start:0x805D2B40 end:0x805D2F40
 	.sdata2     start:0x806D48B0 end:0x806D4908
 
-game/VSModeIntro.cpp:
+game/clGameRuleSelector.cpp:
 	extab       start:0x80009C9C end:0x80009CC4
 	extabindex  start:0x800223A0 end:0x800223C4
 	.text       start:0x800A5578 end:0x800A58A0
@@ -905,7 +905,7 @@ game/WarpDashMgr.cpp:
 	.sdata      start:0x806CF238 end:0x806CF240
 	.sdata2     start:0x806D4DE8 end:0x806D4E28
 
-game/WarpZone_Dtor.cpp:
+game/clHitReaction.cpp:
 	extab       start:0x80009F80 end:0x80009F88
 	extabindex  start:0x800226A0 end:0x800226AC
 	.text       start:0x800AA888 end:0x800AA8FC
@@ -913,7 +913,7 @@ game/WarpZone_Dtor.cpp:
 	.data       start:0x80411DD0 end:0x80411DF8
 	.sdata      start:0x806CF240 end:0x806CF248
 
-game/ShadowAreaMgr.cpp:
+game/clShadowManager.cpp:
 	extab       start:0x80009F88 end:0x8000A074
 	extabindex  start:0x800226AC end:0x80022730
 	.text       start:0x800AA8FC end:0x800AB17C
@@ -978,7 +978,7 @@ game/GameMode_TitleSelect.cpp:
 	.sdata      start:0x806CF290 end:0x806CF2B0
 	.sdata2     start:0x806D4F34 end:0x806D4F3C
 
-game/ReverseChallenge.cpp:
+game/clCGameWC.cpp:
 	extab       start:0x8000A1EC end:0x8000A37C
 	extabindex  start:0x80022868 end:0x80022898
 	.text       start:0x800ACD60 end:0x800ADDA0
@@ -988,7 +988,7 @@ game/ReverseChallenge.cpp:
 	.sdata      start:0x806CF2B0 end:0x806CF2C8
 	.sdata2     start:0x806D4F40 end:0x806D4F90
 
-game/clCGameDemoWC/Dtor.cpp:
+game/clCGameDemoWC.cpp:
 	extab       start:0x8000A37C end:0x8000A468
 	extabindex  start:0x80022898 end:0x800228E0
 	.text       start:0x800ADDA0 end:0x800AE724
@@ -1708,7 +1708,7 @@ game/MiniGame.c:
 	.sdata      start:0x806CF460 end:0x806CF470
 	.sdata2     start:0x806D6E18 end:0x806D6E50
 
-game/ZoneList.cpp:
+game/clAreaData.cpp:
 	extab       start:0x8000BD9C end:0x8000BE44
 	extabindex  start:0x800247AC end:0x8002483C
 	.text       start:0x8012347C end:0x80123F34
@@ -1745,7 +1745,7 @@ game/ChallengeDemo_Create.cpp:
 	.text       start:0x80124DF8 end:0x80124F2C
 	.data       start:0x8048E1E0 end:0x8048E200
 
-game/ChallengeDemoShell.cpp:
+game/clCGameDemoDK.cpp:
 	extab       start:0x8000BF68 end:0x8000C044
 	extabindex  start:0x800248CC end:0x800248FC
 	.text       start:0x80124F2C end:0x80125948
@@ -1764,7 +1764,7 @@ game/clCGameDemoKP.cpp:
 	.sbss       start:0x806D1508 end:0x806D1510
 	.sdata2     start:0x806D6EF8 end:0x806D6F90
 
-game/ChallengeDemoObj.cpp:
+game/clCGameDemoMR.cpp:
 	extab       start:0x8000C18C end:0x8000C268
 	extabindex  start:0x8002492C end:0x8002495C
 	.text       start:0x80126CC4 end:0x80127584
@@ -1773,7 +1773,7 @@ game/ChallengeDemoObj.cpp:
 	.sdata      start:0x806CF4E0 end:0x806CF500
 	.sdata2     start:0x806D6F90 end:0x806D6FC8
 
-game/ChallengeDemoTornado.cpp:
+game/clCGameDemoPC.cpp:
 	extab       start:0x8000C268 end:0x8000C344
 	extabindex  start:0x8002495C end:0x8002498C
 	.text       start:0x80127584 end:0x80127ECC
@@ -1782,7 +1782,7 @@ game/ChallengeDemoTornado.cpp:
 	.sdata      start:0x806CF500 end:0x806CF520
 	.sdata2     start:0x806D6FC8 end:0x806D7008
 
-game/ChallengeDemoUra.cpp:
+game/clCGameDemoRB.cpp:
 	extab       start:0x8000C344 end:0x8000C444
 	extabindex  start:0x8002498C end:0x800249BC
 	.text       start:0x80127ECC end:0x801287F8
@@ -1831,7 +1831,7 @@ game/clCGameMR.cpp:
 	.sdata      start:0x806CF5C8 end:0x806CF5F0
 	.sdata2     start:0x806D7278 end:0x806D7318
 
-game/BiribiriLand.cpp:
+game/clCGamePC.cpp:
 	extab       start:0x8000CE64 end:0x8000D014
 	extabindex  start:0x80024B6C end:0x80024BA8
 	.text       start:0x801341E4 end:0x8013558C
@@ -1841,7 +1841,7 @@ game/BiribiriLand.cpp:
 	.sdata      start:0x806CF5F0 end:0x806CF60C
 	.sdata2     start:0x806D7318 end:0x806D7378
 
-game/RivalRun.cpp:
+game/clCGameRB.cpp:
 	extab       start:0x8000D014 end:0x8000D228
 	extabindex  start:0x80024BA8 end:0x80024C20
 	.text       start:0x8013558C end:0x801375D8
@@ -1926,7 +1926,7 @@ game/clCSPartsPedal.cpp:
 	.sdata      start:0x806CF668 end:0x806CF688
 	.sdata2     start:0x806D76F0 end:0x806D77A8
 
-game/ResultFx.cpp:
+game/clCSPartsChallenge.cpp:
 	extab       start:0x8000D668 end:0x8000D714
 	extabindex  start:0x80024F8C end:0x80024FE0
 	.text       start:0x8013EC58 end:0x8014017C

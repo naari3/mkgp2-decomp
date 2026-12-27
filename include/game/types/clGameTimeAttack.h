@@ -7,7 +7,7 @@ struct LakituStart; struct JyugemuFlag; struct JyugemuReverseFlag;
 struct FinalLapBanner; struct CourseEnvironment; struct clCamera;
 struct clShadow; struct HudManager; struct ItemShowcase;
 
-/* The time-attack race (src/game/TaMode_FrameUpdate.cpp). */
+/* The time-attack race (src/game/clGameTimeAttack.cpp). */
 struct clGameTimeAttack : clGameWorld {
     LakituStart *lakitu;           /* 0x04 */
     JyugemuFlag *jyugemuFlag;      /* 0x08 */

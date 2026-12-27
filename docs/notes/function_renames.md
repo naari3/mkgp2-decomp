@@ -3504,3 +3504,21 @@ PcbLink_Destroy	clButtonLamp_Destroy
   game/RaceHudResultTA.cpp -> game/clCSResultTA.cpp
   game/CourseMarker.cpp -> game/clDKBirdB.cpp
   game/mapeffect/Cave16ACtor.cpp -> game/mapeffect/clDKRain.cpp
+- 2026-12-27 lane 3: file renames, lane 1 range (mkgp2-pc patches apply by path), old -> new under src/:
+  game/ChallengeDemoShell.cpp -> game/clCGameDemoDK.cpp
+  game/ChallengeDemoObj.cpp -> game/clCGameDemoMR.cpp
+  game/ChallengeDemoTornado.cpp -> game/clCGameDemoPC.cpp
+  game/ChallengeDemoUra.cpp -> game/clCGameDemoRB.cpp
+  game/clCGameDemoWC/Dtor.cpp -> game/clCGameDemoWC.cpp
+  game/BiribiriLand.cpp -> game/clCGamePC.cpp
+  game/RivalRun.cpp -> game/clCGameRB.cpp
+  game/ReverseChallenge.cpp -> game/clCGameWC.cpp
+  game/VSModeIntro.cpp -> game/clGameRuleSelector.cpp
+  game/RaceScene_RenderPass.cpp -> game/clGameSingle.cpp
+  game/TaMode_FrameUpdate.cpp -> game/clGameTimeAttack.cpp
+  game/WarpZone_Dtor.cpp -> game/clHitReaction.cpp
+  game/TransitionEffect.cpp -> game/clScreenEffect.cpp
+  game/ShadowAreaMgr.cpp -> game/clShadowManager.cpp
+  game/ZoneList.cpp -> game/clAreaData.cpp
+  game/ResultFx.cpp -> game/clCSPartsChallenge.cpp
+  game/VolumeCalibration.cpp -> game/clCab.cpp

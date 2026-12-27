@@ -3,7 +3,7 @@
 
 #include "game/types/Vec.h"
 
-/* A rival's path follower (0x2C bytes, RivalRun.cpp): the constructor sets
+/* A rival's path follower (0x2C bytes, clCGameRB.cpp): the constructor sets
  * it up, Update fills in target, dir and endDist. */
 typedef struct RRPathFollower {
     unsigned char needsSearch; /* 0x00: request a waypoint search */

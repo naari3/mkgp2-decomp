@@ -8,7 +8,7 @@ struct FinalLapBanner; struct CourseEnvironment; struct clCamera;
 struct clShadow; struct HudManager; struct AISystem; struct clObjCollChecker;
 struct ItemShowcase;
 
-/* The single-player GP race (src/game/RaceScene_RenderPass.cpp). */
+/* The single-player GP race (src/game/clGameSingle.cpp). */
 class clGameSingle : public clGameWorld {
 public:
     clGameSingle();

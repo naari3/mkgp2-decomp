@@ -33,7 +33,7 @@ struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/types/clDrawManager.h"
 
 }
-/* --- native C++ island (deleting-destructor shape, see RivalRun.cpp) --- */
+/* --- native C++ island (deleting-destructor shape, see clCGameRB.cpp) --- */
 #include "game/types/clItemBoxManager.h"
 struct RCCarVirtual {
     virtual void key();

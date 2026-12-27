@@ -11,7 +11,7 @@ struct HSD_JObj;
 struct clWCBlossom;
 typedef float Mtx[3][4];
 
-/* The WC challenge cup's opening demo (clCGameDemoWC/). */
+/* The WC challenge cup's opening demo (clCGameDemoWC.cpp). */
 struct clCGameDemoWC : clCGameDemo {
     unsigned char first, pad5[3];
     float frame;

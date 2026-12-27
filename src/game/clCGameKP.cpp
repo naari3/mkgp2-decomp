@@ -126,7 +126,7 @@ void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inl
 
 /* The scene classes under their real names. clACamera's destructor is
  * inline, so this unit emits a weak copy of its table (the linker keeps
- * clCGameDemoWC/Dtor.cpp's and drops this one), which leaves the names
+ * clCGameDemoWC.cpp's and drops this one), which leaves the names
  * "clACamera", "clCamera" at the end of the pool as in the target. */
 #include "game/types/clACamera.h"
 

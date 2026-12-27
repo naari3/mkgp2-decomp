@@ -15,7 +15,7 @@ struct ZoneSrc {
 struct clAreaData;
 
 /* A trigger volume: a chain of clAreaData zones built from `count`
- * ZoneSrc records (ZoneList.cpp). Some callers name Contains by its mangled
+ * ZoneSrc records (clAreaData.cpp). Some callers name Contains by its mangled
  * name from C. */
 struct ZoneVolume {
     clAreaData *head;

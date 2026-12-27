@@ -291,7 +291,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     # nothing reads (the code that used it was optimised away) stays an
     # anonymous local and mwld strips it, closing the pool by its size
     # and it places each named literal by itself: padding inside the pool (a
-    # double after an odd number of floats) is closed (TaMode_FrameUpdate.cpp
+    # double after an odd number of floats) is closed (clGameTimeAttack.cpp
     # and clSpriteViewer.cpp lost 4 bytes that way)
     cutv = set(cv + wskip for cv, cz in cuts)
     ext = sorted((shift(v), z) for n, v, shndx, info, z in o.symsz if shndx == sd and z and v >= wskip and v not in cutv)

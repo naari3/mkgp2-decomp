@@ -1,7 +1,7 @@
 #ifndef GAME_TRANSITIONEFFECTMEMBERS_H
 #define GAME_TRANSITIONEFFECTMEMBERS_H
 
-/* Member holders of clScreenEffect (TransitionEffect.cpp). Under -sym on
+/* Member holders of clScreenEffect (clScreenEffect.cpp). Under -sym on
  * their out-of-line destructors go to this header's .text. */
 extern "C" void Object_DtorWithGXSync(void *, int);
 

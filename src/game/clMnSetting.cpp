@@ -38,7 +38,7 @@ extern const int g_namCamReviewTime = 120;
 extern const int g_countdownFrames = 1200;
 /* Buttons that skip or close the card menu pages (0x2000 and INPUT_ACCEL). */
 extern const int g_mnProceedButtons[2] = { 0x2100, 0 };
-/* Where the handle and pedal prompts sit (MnPromptPair.cpp, ResultFx.cpp). */
+/* Where the handle and pedal prompts sit (MnPromptPair.cpp, clCSPartsChallenge.cpp). */
 extern const float g_handlePromptX = 89.0f;
 extern const float g_handlePromptY = 458.0f;
 extern const float g_pedalPromptX = 315.0f;
