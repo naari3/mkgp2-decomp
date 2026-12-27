@@ -13617,6 +13617,12 @@ takes no @ number. If a failed build already ran chk.sh's apply, restore
 tools/extab_user_renames.json and take the snapshot again on the
 unedited file before applying.
 
+2026-12-27 (lane 3): a named enum is not always free either. Five
+enumerators added to two named enums in game/GameIds.h shifted the @N data
+keys of clFlow.cpp by five (main.dol still matched, data_key_check showed
+2 fixable). After adding enum values to a shared header, run
+`python3 -I tools/data_key_check.py` and fix with `--write`.
+
 - A byte-offset walker next to a counter (`p = (T *)((char *)base + off); off += sizeof(T)`): when `&base[i]` swaps the counter's or the count's register with the walker's, read the count through an inline accessor (`count = EntryCount(self)`; DisplayContext_Flush, exact, 11 lines without). When the walker is written inside the innermost of nested loops, drop the pointer and write `self->entries[j].x` each time (PathManager_UpdateAll, exact; a named `PathEntry *scan` is 20 lines off). Two walkers in one struct (`dy += 30; byteOffset += sizeof`) were a plain `line * 30` and `texts[line]` (clMnPopup). When the inner loop walks a list found through the outer element, write both loops with an index: with only the outer one indexed, the two walkers swap (CourseEnvironment::UpdateAndCullZones, exact with `&objects[n]`, 23 lines with `++objects`). Still open with the same swap: CoinSystem_Init (36 lines with the loop written in Init), clWCSnow (13 as an inline, 3 in Update), clRBShootingStar (7), FreeBoostChildren (19).
 
 ### Three more byte-offset forms written naturally (12-27)
