@@ -701,6 +701,8 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     memset(data, 0, 0xC);
     data->ura = 0;
     data->camera = 1;
+    /* fakematch (unrolled): a loop over items[0..11] gives different code.
+     * natural: `for (i = 0; i < 12; i++) data->items[i] = 1;` */
     data->items[0] = 1;
     data->items[1] = 1;
     data->items[2] = 1;

@@ -13680,8 +13680,8 @@
     "@334": "@eti_800273BC"
   },
   "src/game/PlayerData_FromLegacyCard.cpp": {
-    "@87": "@etb_800152BC",
-    "@88": "@eti_80028094"
+    "@98": "@etb_800152BC",
+    "@99": "@eti_80028094"
   },
   "src/game/nokonoko/BBox_HideAll.cpp": {
     "@103": "@etb_80011DAC",
