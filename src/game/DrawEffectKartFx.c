@@ -209,7 +209,7 @@ static inline void CoinJumpFx_UpdateParticleGrid_ByValue(void *fx, Vec pos, floa
 
 
 
-extern CameraView g_drawEffectCamera; /* game/DrawEffectPool.h declares it too, but with that header this unit builds a different image */
+#include "game/DrawEffectPool.h"
 
 
 
@@ -263,7 +263,7 @@ static inline float sinf(float x)
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
 
-extern struct clScreenEffect *g_screenEffect; /* game/types/clScreenEffect.h, which declares it, is C++ only */
+#include "game/singleton/ScreenEffect.h"
 
 #include "game/TransitionEffect.h"
 
@@ -323,7 +323,6 @@ extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 
 
-extern void DrawEffect_NoopUpdate(DrawEffect *self); /* game/DrawEffectPool.h: see g_drawEffectCamera */
 
 
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
@@ -576,7 +575,7 @@ struct Vec;
 
 
 
-extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst); /* mtx_fns.h takes a float[3][4]; this unit passes other matrix views */
+#include "game/types/mtx_fns.h"
 
 
 void EffectItemChainIndicator_Tick(DrawEffect *self);
