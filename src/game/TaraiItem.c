@@ -116,7 +116,7 @@ void TaraiItem_Tick_HeldAndHoming_393A(ItemObject *item, ItemWorkCommon *state)
                     if (fx != 0) {
                         Vec3_Copy(&fx->pos, &item->position);
                         fx->scale = item->scale;
-                        fx->driver = state->target;
+                        fx->work.driver = state->target;
                     }
                 }
                 break;

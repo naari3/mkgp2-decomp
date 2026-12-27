@@ -265,7 +265,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
-                e->driver = sub->target;
+                e->work.driver = sub->target;
                 if (self->mode == 0) {
                     e->variant = 1;
                 }
@@ -280,7 +280,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
-                e->driver = sub->target;
+                e->work.driver = sub->target;
                 if (self->mode == 0) {
                     e->variant = 1;
                 }

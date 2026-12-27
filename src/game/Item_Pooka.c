@@ -302,7 +302,7 @@ void Item_Tick_Pooka(ItemObject *self)
                     if (e != 0) {
                         JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
                         e->scale = self->scale;
-                        e->driver = sub->target;
+                        e->work.driver = sub->target;
                     }
                     SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
                     Item_Finish(self);
@@ -328,7 +328,7 @@ void Item_Tick_Pooka(ItemObject *self)
                 if (e != 0) {
                     JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
                     e->scale = self->scale;
-                    e->driver = sub->target;
+                    e->work.driver = sub->target;
                 }
                 SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
                 Item_Finish(self);
@@ -345,7 +345,7 @@ void Item_Tick_Pooka(ItemObject *self)
                 if (e != 0) {
                     JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
                     e->scale = self->scale;
-                    e->driver = sub->target;
+                    e->work.driver = sub->target;
                 }
                 SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
                 Item_Finish(self);

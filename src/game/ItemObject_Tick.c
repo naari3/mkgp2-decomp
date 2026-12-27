@@ -630,7 +630,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
         e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
-            e->driver = sub->driver;
+            e->work.driver = sub->driver;
         }
         sub->timers[0] = 2;
     }
@@ -718,7 +718,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
         spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (spark != 0) {
             Vec3_Copy(&spark->pos, &self->position);
-            spark->driver = work->driver;
+            spark->work.driver = work->driver;
         }
         work->timers[1] = 5;
     }

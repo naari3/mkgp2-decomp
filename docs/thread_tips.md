@@ -795,8 +795,8 @@ trees take about 10 GB with `--keep`.
   (DrawEffectCallbacks.c, 27 pieces). Try the file-wide flag before
   wrapping pieces in `#pragma push / use_lmw_stmw on / pop`.
 - A spawner callback that addresses its children from `self + 0xCC` is using
-  the `DrawEffectLinks` view (types/DrawEffect.h): take
-  `(DrawEffectLinks *)&self->target` once and index `children[]` from it.
+  the effect's 0x100-byte work area (types/DrawEffect.h): take
+  `DrawEffectWork *work = &self->work;` once and index `children[]` from it.
 - Effect code passes `Vec` BY VALUE to `Mtx44_TransformVec3`,
   `VfxSlot_SetPositionFromVec`, `VfxSlot_SetRotationXYZFromVec`, `Vec3_Lerp`
   and the ground probes: the `c1 = pos; f(&pos, m, &c1)` named copies in the
@@ -13453,7 +13453,7 @@ Spelled-out copies often fold into an inline without changing the code:
 the four timer countdowns (`ItemObject_TickTimers`, `DrawEffect_TickTimers`),
 Item.c's per-character scale and height tables, SpriteHandle's GX restore,
 Teresa_Burst. RaceVoice's race-call block (two copies in
-Race_PerFrameTickAndAudio) and the DrawEffectLinks views do not fold.
+Race_PerFrameTickAndAudio) does not fold.
 
 `python3 -I tools/inline_copies.py [FILE...]` lists places where a file
 spells out the body of one of its own static functions instead of calling
@@ -13575,3 +13575,16 @@ unedited file before applying.
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply
   ends in Matrix4_Copy, inlined.
+
+### A view kept in a register is a nested struct (12-27)
+
+About 30 DrawEffect callbacks kept `&effect->target` (0xCC) in a register and
+reached everything from there through a cast to a second struct. The members
+from 0xCC to the end are 0x100 bytes, and the kart effect controller's own
+state (KartFxState) is also 0x100 bytes there: DrawEffect ends in a work area,
+`DrawEffectWork work`, and those callbacks take its address. With the struct
+nested, 29 marks went away and every function kept its code, also the ones
+that write `effect->work.children[i]` directly. When many functions keep the
+address of the same inner member, look for the struct that starts there.
+The 2000 accesses were rewritten from clang's "no member named" errors (file,
+line and column) with `-ferror-limit=0` through tools/host_check.py.

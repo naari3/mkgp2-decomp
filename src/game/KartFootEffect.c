@@ -21,33 +21,33 @@ static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.
 #include "game/VfxSlot.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
-#define BANK (self->flags[0])
-#define ROLE (self->flags[1])
-#define SLOT (self->flags[2])
+#define BANK (self->work.flags[0])
+#define ROLE (self->work.flags[1])
+#define SLOT (self->work.flags[2])
 void KartFootEffect_Tick(DrawEffect *self) {
     Vec parent,delta,pos,attractor;
     float t0,t1,t2,s0,s1,s2,a0,a1,a2,phase,blend;
     Vec *camera;
-    if (self->driver) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(self->driver));
+    if (self->work.driver) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(self->work.driver));
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.resource=g_kartFootResources[BANK][ROLE][SLOT];
         VfxSlot_BindResourceEx(&self->slot,(unsigned char)self->slot.resource,0);
         if (ROLE==1) self->rot.z=0.017453289f*footRoleScale[SLOT];
-        self->foot.time=0.0f;
-        self->foot.keyOffset=footBase[BANK][SLOT];
-        if(self->driver) Vec3_Subtract_DestFirst(&self->offset,&self->pos,&parent);
+        self->work.foot.time=0.0f;
+        self->work.foot.keyOffset=footBase[BANK][SLOT];
+        if(self->work.driver) Vec3_Subtract_DestFirst(&self->work.offset,&self->pos,&parent);
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    self->foot.time+=0.6666667f;
-    phase=self->foot.time;
+    self->work.foot.time+=0.6666667f;
+    phase=self->work.foot.time;
     if(20.0f<phase) { DrawEffect_Free(self); return; }
     {int k=footKeyIdx[BANK][ROLE][SLOT];
-    t0=self->foot.keyOffset+footKeys[k][0];
-    t1=self->foot.keyOffset+footKeys[k][1];
-    t2=self->foot.keyOffset+footKeys[k][2];
+    t0=self->work.foot.keyOffset+footKeys[k][0];
+    t1=self->work.foot.keyOffset+footKeys[k][1];
+    t2=self->work.foot.keyOffset+footKeys[k][2];
     s0=footKeys[k][3];s1=footKeys[k][4];s2=footKeys[k][5];a0=footKeys[k][6];a1=footKeys[k][7];a2=footKeys[k][8];}
     if(phase<t0) { self->scale=0.0f; self->slot.alpha=0.0f; }
     else if(phase<t1) {
@@ -65,7 +65,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     case 2:self->scale*=0.3f;self->slot.alpha*=0.5f;break;
     }
     self->scale*=1.5f;
-    if(self->driver) Vec3_Add_DestFirst(&self->pos,&parent,&self->offset);
+    if(self->work.driver) Vec3_Add_DestFirst(&self->pos,&parent,&self->work.offset);
     camera=&g_drawEffectCamera.eye;
     phase=Vec3_DistanceSqrt(&self->pos,camera);
     if(100.0f<phase) self->scale*=0.002f*(phase-100.0f)+1.0f;
@@ -97,10 +97,10 @@ void KartFootEffect_Spawn(DrawEffect *self) {
                 child = DrawEffect_SpawnDirect(KartFootEffect_Tick);
                 if (child) {
                     Vec3_Copy(&child->pos, &self->pos);
-                    child->flags[0] = bank;
-                    child->flags[1] = role;
-                    child->flags[2] = slot;
-                    child->driver = self->driver;
+                    child->work.flags[0] = bank;
+                    child->work.flags[1] = role;
+                    child->work.flags[2] = slot;
+                    child->work.driver = self->work.driver;
                 }
             }
         }

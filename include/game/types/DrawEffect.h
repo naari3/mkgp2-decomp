@@ -12,12 +12,44 @@ struct DebrisResponder;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
  * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
- * frame with the entry. The header up to the slot matches ItemObject. The
- * members from 0x120 on mean what each callback makes of them; the names
- * are the common use. */
+ * frame with the entry. The header up to the slot matches ItemObject. */
 typedef struct DrawEffect DrawEffect;
 /* The per-frame update an entry runs (DrawEffect_SpawnDirect). */
 typedef void (*DrawEffectCallback)(DrawEffect *);
+/* The 0x100 bytes each callback uses its own way: what the effect follows, the
+ * effects it spawned, positions, parameters, timers. Most callbacks take
+ * `DrawEffectWork *work = &self->work;` once and go through it. The members
+ * from 0x54 on mean what each callback makes of them; the names are the
+ * common use. */
+typedef struct DrawEffectWork {
+    /* 0x00 */ union {
+        unsigned char *target;  /* object the effect follows */
+        struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
+        struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
+        struct AnimState *animations[2];
+    };
+    /* 0x08 */ unsigned char pad_08[0x8];
+    /* 0x10 */ union {
+        unsigned char *child;   /* first effect this one spawned */
+        DrawEffect *children[16];  /* effects this one spawned */
+    };
+    /* 0x50 */ struct KartDriver *driver;  /* kart the effect belongs to */
+    /* 0x54 */ Vec offset;   /* from the kart or the origin; also a velocity */
+    /* 0x60 */ Vec origin;
+    /* 0x6C */ Vec kartPos;
+    /* 0x78 */ unsigned char pad_78[0xC];
+    /* 0x84 */ union {
+        float param[6];  /* per effect; the named views are below */
+#include "game/types/DrawEffectParamViews.inc"
+    };
+    /* 0x9C */ unsigned char pad_9C[0x8];
+    /* 0xA4 */ int handle[2];  /* sprite handles, or texture ids (-1 = none) */
+    /* 0xAC */ unsigned char pad_AC[0x8];
+    /* 0xB4 */ unsigned int timers[4];
+    /* 0xC4 */ signed char flags[4];  /* per effect: phase, character, mode */
+    /* 0xC8 */ unsigned char pad_C8[0x38];
+} DrawEffectWork;
+
 struct DrawEffect {
     /* 0x000 */ signed char active;
     /* 0x001 */ unsigned char pad_001[0x3];
@@ -38,54 +70,8 @@ struct DrawEffect {
     /* 0x0C8 */ signed char inView;  /* result of the test */
     /* 0x0C9 */ signed char finished;  /* set by the owner to end the effect */
     /* 0x0CA */ unsigned char pad_0CA[0x2];
-    /* 0x0CC */ union {
-        unsigned char *target;  /* object the effect follows */
-        struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
-        struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
-        struct AnimState *animations[2];
-    };
-    /* 0x0D4 */ unsigned char pad_0D4[0x8];
-    /* 0x0DC */ union {
-        unsigned char *child;   /* first effect this one spawned */
-        DrawEffect *children[16];  /* effects this one spawned */
-    };
-    /* 0x11C */ struct KartDriver *driver;  /* kart the effect belongs to */
-    /* 0x120 */ Vec offset;   /* from the kart or the origin; also a velocity */
-    /* 0x12C */ Vec origin;
-    /* 0x138 */ Vec kartPos;
-    /* 0x144 */ unsigned char pad_144[0xC];
-    /* 0x150 */ union {
-        float param[6];  /* per effect; the named views are below */
-#include "game/types/DrawEffectParamViews.inc"
-    };
-    /* 0x168 */ unsigned char pad_168[0x8];
-    /* 0x170 */ int handle[2];  /* sprite handles, or texture ids (-1 = none) */
-    /* 0x178 */ unsigned char pad_178[0x8];
-    /* 0x180 */ unsigned int timers[4];
-    /* 0x190 */ signed char flags[4];  /* per effect: phase, character, mode */
-    /* 0x194 */ unsigned char pad_194[0x38];
+    /* 0x0CC */ DrawEffectWork work;
 };
-
-/* The members from 0x0CC on as the callbacks that take their address see
- * them: such a callback keeps `&self->target` in a register and reaches the
- * effects it spawned, its parameters and its timers from there. */
-typedef struct DrawEffectLinks {
-    /* 0x00 */ void *target;
-    /* 0x04 */ unsigned char pad_04[0xC];
-    /* 0x10 */ DrawEffect *children[16];
-    /* 0x50 */ struct KartDriver *driver;
-    /* 0x54 */ Vec offset;
-    /* 0x60 */ Vec origin;
-    /* 0x6C */ Vec kartPos;
-    /* 0x78 */ unsigned char pad_78[0xC];
-    /* 0x84 */ union {
-        float param[6];
-#include "game/types/DrawEffectParamViews.inc"
-    };
-    /* 0x9C */ unsigned char pad_9C[0x18];
-    /* 0xB4 */ unsigned int timers[4];
-    /* 0xC4 */ signed char flags[4];
-} DrawEffectLinks;
 
 /* The first two values of DrawEffect::state (and step): the first case of an
  * effect's `switch (state)` binds its resources and advances (falling

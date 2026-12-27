@@ -78,6 +78,6 @@ struct KartFxState {
 
 /* The state of a kart effect controller; effects linked to the controller
  * (star aura, sub-flames) read it through this. */
-#define KartFx_StateOf(controller) ((KartFxState *)&(controller)->target)
+#define KartFx_StateOf(controller) ((KartFxState *)&(controller)->work)
 
 #endif /* GAME_TYPES_KARTFXSTATE_H */

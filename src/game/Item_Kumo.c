@@ -94,12 +94,12 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e->flags[0] = 1;
-            e->flags[1] = 2;
-            e->flags[2] = 0;
-            e->driver = sub->target;
-            Vec3_Copy(&e->offset, &vel);
-            e->flags[3] = 1;
+            e->work.flags[0] = 1;
+            e->work.flags[1] = 2;
+            e->work.flags[2] = 0;
+            e->work.driver = sub->target;
+            Vec3_Copy(&e->work.offset, &vel);
+            e->work.flags[3] = 1;
         }
     }
     spos = self->position;
@@ -226,14 +226,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             case ITEM_YUKI_GUMO:
                 sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
                 if (sub->fx != 0) {
-                    sub->fx->flags[0] = 1;
+                    sub->fx->work.flags[0] = 1;
                     sub->fx->variant = 1;
                 }
                 break;
             case ITEM_AMA_GUMO:
                 sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
                 if (sub->fx != 0) {
-                    sub->fx->flags[0] = 1;
+                    sub->fx->work.flags[0] = 1;
                 }
                 sub->seLoop = 1;
                 break;
@@ -247,14 +247,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
                 ItemEffectBus_OrMask(sub->target->itemBus, 0x4000000000000000ULL);
             }
             if (sub->fx != 0) {
-                sub->fx->flags[1] = 1;
+                sub->fx->work.flags[1] = 1;
             }
             SoundMgr_PlaySE_Positional_ByValue(0x93, self->position, 0);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
             if ((self->kind == ITEM_AMA_GUMO || self->kind == ITEM_YUKI_GUMO) && sub->fx != 0) {
-                sub->fx->flags[0] = 0;
+                sub->fx->work.flags[0] = 0;
             }
             if (self->kind == ITEM_RAI_UN) {
                 if (sub->seCh >= 0) {

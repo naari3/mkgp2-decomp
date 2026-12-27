@@ -97,7 +97,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
             if (e) {
                 e->variant = 2;
                 Vec3_Copy(&e->pos, &self->position);
-                e->target = (unsigned char *)self->hitBy;
+                e->work.target = (unsigned char *)self->hitBy;
             }
         }
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -124,7 +124,7 @@ static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e->driver = sub->target;
+            e->work.driver = sub->target;
         }
     }
     self->sprite.animated = 0;
@@ -179,7 +179,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
             ItemHit_Dispatch(self, 0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
                 e = DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
-                e->driver = sub->target;
+                e->work.driver = sub->target;
             }
         }
         Item_HitOff(self);
@@ -488,7 +488,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         if (self->sprite.animated) {
             it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
             PlaceAtNozzle((unsigned char *)it, self);
-            ((DrawEffect *)it)->driver = sub->driver;
+            ((DrawEffect *)it)->work.driver = sub->driver;
             KartBurstShard_SpawnSet((DrawEffect *)it);
         }
         SoundMgr_PlaySE_Positional_ByValue(0xD0, self->position, 0);

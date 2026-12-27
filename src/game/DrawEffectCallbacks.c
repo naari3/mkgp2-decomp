@@ -71,7 +71,7 @@ void DrawEffect_TrailDot_Spawn(const Vec *pos, void *unused, signed char kind, c
             if (e != 0) {
                 Vec3_Copy(&e->pos, pos);
                 e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(dir));
-                e->flags[0] = kind;
+                e->work.flags[0] = kind;
             }
         }
     }
@@ -153,25 +153,25 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
                 TransformVelocity(&self->vel, m);
                 switch (strength) {
                 case 1:
-                    self->flags[1] = 1;
+                    self->work.flags[1] = 1;
                     break;
                 case 2:
-                    self->flags[1] = 1;
+                    self->work.flags[1] = 1;
                     break;
                 case 3:
-                    self->flags[1] = 2;
+                    self->work.flags[1] = 2;
                     break;
                 }
-                self->flags[3] = 2;
+                self->work.flags[3] = 2;
                 switch (ground) {
                 case 1:
-                    Vec3_Copy(&self->offset, &g_groundTint1);
+                    Vec3_Copy(&self->work.offset, &g_groundTint1);
                     break;
                 case 2:
-                    Vec3_Copy(&self->offset, &g_groundTint2);
+                    Vec3_Copy(&self->work.offset, &g_groundTint2);
                     break;
                 case 3:
-                    Vec3_Copy(&self->offset, &g_groundTint3);
+                    Vec3_Copy(&self->work.offset, &g_groundTint3);
                     break;
                 }
             }
@@ -214,8 +214,8 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
                 Vec2_RotateY(&self->vel, &self->vel,
                              BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw2));
                 TransformVelocity(&self->vel, m);
-                self->flags[0] = strength;
-                self->flags[1] = ground;
+                self->work.flags[0] = strength;
+                self->work.flags[1] = ground;
             }
             switch (strength) {
             case 1:
@@ -234,7 +234,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.0f;
-                self->flags[0] = strength;
+                self->work.flags[0] = strength;
             }
         }
         break;
@@ -283,29 +283,29 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.0f);
             switch (kind) {
             case 1:
-                e->flags[1] = 1;
+                e->work.flags[1] = 1;
                 break;
             case 2:
-                e->flags[1] = 1;
+                e->work.flags[1] = 1;
                 break;
             case 3:
-                e->flags[1] = 2;
+                e->work.flags[1] = 2;
                 break;
             }
             switch (type) {
             case 2:
-                e->flags[3] = 2;
+                e->work.flags[3] = 2;
                 break;
             case 3:
-                e->flags[3] = 0;
+                e->work.flags[3] = 0;
                 break;
             }
             switch (type) {
             case 2:
-                Vec3_Copy(&e->offset, &g_groundTint2);
+                Vec3_Copy(&e->work.offset, &g_groundTint2);
                 break;
             case 3:
-                Vec3_Copy(&e->offset, &g_groundTint3);
+                Vec3_Copy(&e->work.offset, &g_groundTint3);
                 break;
             }
         }
@@ -315,7 +315,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             e->pos.y += 1.0f;
-            e->flags[0] = kind;
+            e->work.flags[0] = kind;
         }
         break;
     case 5:
@@ -326,8 +326,8 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
             Vec3_Scale(0.9f, &e->vel, &e->vel);
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f));
             e->vel.y += 1.5f;
-            e->flags[0] = kind;
-            e->flags[1] = ground;
+            e->work.flags[0] = kind;
+            e->work.flags[1] = ground;
         }
         break;
     }
@@ -356,8 +356,8 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
-            e->flags[0] = ground;
-            e->target = (unsigned char *)owner;
+            e->work.flags[0] = ground;
+            e->work.target = (unsigned char *)owner;
         }
         break;
     case 4:
@@ -367,8 +367,8 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
             if (s != 0) {
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
-                s->target = (unsigned char *)owner;
-                s->flags[0] = ground;
+                s->work.target = (unsigned char *)owner;
+                s->work.flags[0] = ground;
             }
         }
         break;
@@ -382,33 +382,33 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x1B, 0);
-        switch (self->flags[0]) {
+        switch (self->work.flags[0]) {
         case 1:
-            self->flash.size = 1.5f;
+            self->work.flash.size = 1.5f;
             break;
         case 2:
-            self->flash.size = 3.0f;
+            self->work.flash.size = 3.0f;
             break;
         case 3:
-            self->flash.size = 4.5f;
+            self->work.flash.size = 4.5f;
             break;
         }
         pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
         VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot);
-        self->flash.t = 0.0f;
+        self->work.flash.t = 0.0f;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    self->flash.t += 0.1f;
-    if (1.0f < self->flash.t) {
+    self->work.flash.t += 0.1f;
+    if (1.0f < self->work.flash.t) {
         DrawEffect_Free(self);
         return;
     }
-    self->slot.alpha = 1.0f - self->flash.t;
-    self->scale = 2.0f * (self->flash.t * self->flash.size);
+    self->slot.alpha = 1.0f - self->work.flash.t;
+    self->scale = 2.0f * (self->work.flash.t * self->work.flash.size);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
 }
 
@@ -422,7 +422,7 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if ((int)(unsigned char)self->flags[1] == 4) {
+        if ((int)(unsigned char)self->work.flags[1] == 4) {
             if (Rand_RangeIntMax(16) % 2) {
                 VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
             } else {
@@ -433,35 +433,35 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
         } else {
             VfxSlot_BindResourceEx(&self->slot, 0x13, 0);
         }
-        if ((int)(unsigned char)self->flags[1] == 4) {
+        if ((int)(unsigned char)self->work.flags[1] == 4) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
         }
-        switch (self->flags[0]) {
+        switch (self->work.flags[0]) {
         case 1:
-            self->scaled.base = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
+            self->work.scaled.base = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 2:
-            self->scaled.base = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
+            self->work.scaled.base = 1.5f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 3:
-            self->scaled.base = 3.0f * Rand_RangeFloat(0.8f, 1.2f);
+            self->work.scaled.base = 3.0f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         }
-        if ((int)(unsigned char)self->flags[1] == 5) {
-            self->scaled.base *= 0.5f;
+        if ((int)(unsigned char)self->work.flags[1] == 5) {
+            self->work.scaled.base *= 0.5f;
         }
-        self->scaled.grow = 1.0f;
-        switch (self->flags[0]) {
+        self->work.scaled.grow = 1.0f;
+        switch (self->work.flags[0]) {
         case 1:
-            self->timers[0] = 5;
+            self->work.timers[0] = 5;
             break;
         case 2:
-            self->timers[0] = 15;
+            self->work.timers[0] = 15;
             break;
         case 3:
-            self->timers[0] = 35;
+            self->work.timers[0] = 35;
             break;
         }
         self->state++;
@@ -470,22 +470,22 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
     }
 
     self->vel.y -= 0.09f;
-    if (self->timers[0] == 0) {
-        self->scaled.grow -= 0.2f;
-        if (self->scaled.grow < 0.0f) {
+    if (self->work.timers[0] == 0) {
+        self->work.scaled.grow -= 0.2f;
+        if (self->work.scaled.grow < 0.0f) {
             DrawEffect_Free(self);
             return;
         }
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-    self->scale = self->scaled.base * self->scaled.grow;
+    self->scale = self->work.scaled.base * self->work.scaled.grow;
     {
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     for (i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->timers[i]);
+        DrawEffect_TickTimer(&self->work.timers[i]);
     }
 }
 
@@ -499,10 +499,10 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
     case 0:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            self->timers[0] = 3;
+            self->work.timers[0] = 3;
             self->step++;
         case DRAWEFFECT_STATE_RUN:
-            if (self->timers[0] == 0) {
+            if (self->work.timers[0] == 0) {
                 self->state++;
             }
             break;
@@ -511,40 +511,40 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
     case 1:
         VfxSlot_BindResource(&self->slot, 0x86);
         self->slot.alpha = 1.0f;
-        switch (self->flags[0]) {
+        switch (self->work.flags[0]) {
         case 1:
-            self->scaledFade.base = Rand_RangeFloat(0.8f, 1.2f);
+            self->work.scaledFade.base = Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 2:
-            self->scaledFade.base = Rand_RangeFloat(0.8f, 1.2f);
+            self->work.scaledFade.base = Rand_RangeFloat(0.8f, 1.2f);
             break;
         case 3:
-            self->scaledFade.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
+            self->work.scaledFade.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             break;
         }
-        self->scaledFade.grow = 1.0f;
-        switch (self->flags[0]) {
+        self->work.scaledFade.grow = 1.0f;
+        switch (self->work.flags[0]) {
         case 1:
-            self->scaledFade.fadeFrames = 10.0f;
+            self->work.scaledFade.fadeFrames = 10.0f;
             break;
         case 2:
-            self->scaledFade.fadeFrames = 20.0f;
+            self->work.scaledFade.fadeFrames = 20.0f;
             break;
         case 3:
-            self->scaledFade.fadeFrames = 40.0f;
+            self->work.scaledFade.fadeFrames = 40.0f;
             break;
         }
         self->state++;
     case 2:
-        if (self->timers[0] == 0) {
-            self->slot.alpha -= 1.0f / self->scaledFade.fadeFrames;
+        if (self->work.timers[0] == 0) {
+            self->slot.alpha -= 1.0f / self->work.scaledFade.fadeFrames;
             if (self->slot.alpha < 0.0f) {
                 DrawEffect_HideAndFree(self);
                 return;
             }
         }
-        self->scaledFade.grow += 0.1f;
-        self->scale = self->scaledFade.base * self->scaledFade.grow;
+        self->work.scaledFade.grow += 0.1f;
+        self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         {
             Vec pos = self->pos;
@@ -553,7 +553,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         break;
     }
-    DrawEffect_TickTimers(self->timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* DrawEffect_KartDustRing_Update (0x800CAE78): coloured dust puff
@@ -565,12 +565,12 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->target == 0) {
+        if (self->work.target == 0) {
             DrawEffect_Free(self);
             return;
         }
         VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
-        switch (self->flags[0]) {
+        switch (self->work.flags[0]) {
         case 1:
             Vec3_Copy(&self->slot.color, &g_groundTint1);
             break;
@@ -583,33 +583,33 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         }
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
-        self->scaled.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
-        self->scaled.grow = 1.0f;
-        self->offset.x = Rand_RangeFloat(-10.0f, 10.0f);
-        self->offset.y = -5.0f;
-        self->offset.z = Rand_RangeFloat(-10.0f, 10.0f);
-        self->timers[0] = Rand_RangeInt(5, 10);
+        self->work.scaled.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
+        self->work.scaled.grow = 1.0f;
+        self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
+        self->work.offset.y = -5.0f;
+        self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+        self->work.timers[0] = Rand_RangeInt(5, 10);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
-        self->scaled.grow += 0.1f;
+    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 || self->work.timers[0] == 0) {
+        self->work.scaled.grow += 0.1f;
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
             DrawEffect_HideAndFree(self);
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->item->position, &self->offset);
-    self->scale = self->scaled.base * self->scaled.grow;
+    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
+    self->scale = self->work.scaled.base * self->work.scaled.grow;
     {
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimers(self->timers);
+    DrawEffect_TickTimers(self->work.timers);
 }
 
 /* DrawEffect_KartSpark_Update (0x800CABEC): spark (resource 0x13/0x14, or
@@ -621,11 +621,11 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        if (self->target == 0) {
+        if (self->work.target == 0) {
             DrawEffect_Free(self);
             return;
         }
-        if ((int)(unsigned char)self->flags[0] == 4) {
+        if ((int)(unsigned char)self->work.flags[0] == 4) {
             if (Rand_RangeIntMax(15) < 10) {
                 VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
             } else {
@@ -637,41 +637,41 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
             VfxSlot_BindResourceEx(&self->slot, 0x13, 0);
         }
         self->slot.visible = 1;
-        if ((int)(unsigned char)self->flags[0] == 4) {
+        if ((int)(unsigned char)self->work.flags[0] == 4) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.4f;
         }
-        if ((int)(unsigned char)self->flags[0] == 4) {
-            self->scaled.base = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
+        if ((int)(unsigned char)self->work.flags[0] == 4) {
+            self->work.scaled.base = 2.0f * Rand_RangeFloat(0.5f, 1.5f);
         } else {
-            self->scaled.base = Rand_RangeFloat(0.5f, 1.5f);
+            self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         }
-        self->scaled.grow = 1.0f;
-        self->offset.x = Rand_RangeFloat(-10.0f, 10.0f);
-        self->offset.y = -5.0f;
-        self->offset.z = Rand_RangeFloat(-10.0f, 10.0f);
-        self->timers[0] = Rand_RangeInt(10, 40);
+        self->work.scaled.grow = 1.0f;
+        self->work.offset.x = Rand_RangeFloat(-10.0f, 10.0f);
+        self->work.offset.y = -5.0f;
+        self->work.offset.z = Rand_RangeFloat(-10.0f, 10.0f);
+        self->work.timers[0] = Rand_RangeInt(10, 40);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
+    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 || self->work.timers[0] == 0) {
         self->slot.alpha -= 0.2f;
         if (self->slot.alpha < 0.0f) {
             DrawEffect_HideAndFree(self);
             return;
         }
     }
-    Vec3_Add_DestFirst(&self->pos, &self->item->position, &self->offset);
-    self->scale = self->scaled.base * self->scaled.grow;
+    Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
+    self->scale = self->work.scaled.base * self->work.scaled.grow;
     {
         Vec pos = self->pos;
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     for (i = 0; i < 4; i++) {
-        DrawEffect_TickTimer(&self->timers[i]);
+        DrawEffect_TickTimer(&self->work.timers[i]);
     }
 }

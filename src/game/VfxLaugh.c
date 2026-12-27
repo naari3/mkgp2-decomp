@@ -14,11 +14,11 @@ void VfxLaugh_Tick(DrawEffect *self, const Vec *pos, signed char visible, float 
             unsigned char shown[3] = { 1, 1, 0 };
             signed char k;
 
-            self->flags[0]++;
-            if (self->flags[0] >= 15) {
-                self->flags[0] = 0;
+            self->work.flags[0]++;
+            if (self->work.flags[0] >= 15) {
+                self->work.flags[0] = 0;
             }
-            k = frames[self->flags[0] / 5];
+            k = frames[self->work.flags[0] / 5];
             Vec3_Copy(&self->pos, pos);
             self->rot.z = angles[k];
             self->scale = scale;
@@ -27,7 +27,7 @@ void VfxLaugh_Tick(DrawEffect *self, const Vec *pos, signed char visible, float 
             DrawEffect_UpdateSlotRotScale(self);
             self->slot.visible = shown[k];
         } else {
-            self->flags[0] = 0;
+            self->work.flags[0] = 0;
         }
     }
 }
@@ -38,7 +38,7 @@ void VfxLaughInner_Tick(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x56, 0);
         self->slot.visible = 1;
-        self->flags[0] = 0;
+        self->work.flags[0] = 0;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:

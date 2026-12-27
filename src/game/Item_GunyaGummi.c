@@ -137,12 +137,12 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
                     Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    e->flags[0] = 1;
-                    e->flags[1] = 3;
-                    e->driver = sub->target;
-                    e->flags[2] = 0;
-                    Vec3_Set(&e->offset, 1.0f, 0.0f, 0.5f);
-                    e->flags[3] = 1;
+                    e->work.flags[0] = 1;
+                    e->work.flags[1] = 3;
+                    e->work.driver = sub->target;
+                    e->work.flags[2] = 0;
+                    Vec3_Set(&e->work.offset, 1.0f, 0.0f, 0.5f);
+                    e->work.flags[3] = 1;
                 }
             }
             pos = self->position;

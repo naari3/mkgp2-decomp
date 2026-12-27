@@ -277,7 +277,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
         sub->fx = DrawEffect_SpawnDirect(KartShellRibbon_Update);
         if (sub->fx != 0) {
-            sub->fx->driver = sub->driver;
+            sub->fx->work.driver = sub->driver;
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         Item_StartActiveWithPriority(self, 3);

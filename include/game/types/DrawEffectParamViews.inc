@@ -1,4 +1,4 @@
-/* Members of the DrawEffect / DrawEffectLinks param unions: one view per
+/* Members of the DrawEffectWork param union: one view per
  * effect family, types in game/types/DrawEffectParams.h. */
         struct DrawEffectParams_foot foot;
         struct DrawEffectParams_scaled scaled;
@@ -44,3 +44,4 @@
         struct DrawEffectParams_tint tint;
         struct DrawEffectParams_fadeOut fadeOut;
         struct DrawEffectParams_starTrail starTrail;
+        struct DrawEffectParams_wheelPair wheelPair;

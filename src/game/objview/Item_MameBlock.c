@@ -163,7 +163,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 if (effect != 0) {
                     Vec3_Copy(&effect->pos, &self->position);
                     effect->scale = self->scale;
-                    effect->driver = state->target;
+                    effect->work.driver = state->target;
                 }
                 break;
             case ITEMCOLL_BLOCKED:
