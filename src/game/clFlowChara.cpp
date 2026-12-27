@@ -708,8 +708,8 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     } else {
         this->sprites[slot]->SetupAnim(anim, 0, 0);
     }
-    Sprite_SetAnimParam(this->sprites[slot], 0x169B, g_charaFrameParams[slot].animA);
-    Sprite_SetAnimParam(this->sprites[slot], 0x16A8, g_charaFrameParams[slot].animB);
+    this->sprites[slot]->SetAnimParam(0x169B, g_charaFrameParams[slot].animA);
+    this->sprites[slot]->SetAnimParam(0x16A8, g_charaFrameParams[slot].animB);
     this->sprites[slot]->Preload();
     this->sprites[slot]->SetPos(g_charaFrameParams[slot].step * g_charaFrameParams[slot].index + g_charaFrameParams[slot].baseX,
                                 g_charaFrameParams[slot].y);
@@ -793,14 +793,14 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     cursor = anims;
     stat = g_charaStatTable[this->variants[this->cursor]][character];
     i = 0;
-    while (i < 5 - stat[0]) { Sprite_SetAnimParam(this->stats[0], (short)*cursor, -1); ++cursor; ++i; }
+    while (i < 5 - stat[0]) { this->stats[0]->SetAnimParam((short)*cursor, -1); ++cursor; ++i; }
     cursor2 = anims;
     stat2 = stat + 1;
     j = 0;
-    while (j < 5 - *stat2) { Sprite_SetAnimParam(this->stats[1], (short)*cursor2, -1); ++cursor2; ++j; }
+    while (j < 5 - *stat2) { this->stats[1]->SetAnimParam((short)*cursor2, -1); ++cursor2; ++j; }
     k = 0;
     stat3 = stat + 2;
-    while (k < 5 - *stat3) { Sprite_SetAnimParam(this->stats[2], (short)*anims, -1); ++anims; ++k; }
+    while (k < 5 - *stat3) { this->stats[2]->SetAnimParam((short)*anims, -1); ++anims; ++k; }
     this->texMgr->SetTexture(GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
     this->texMgr->SetPos(100.0f, 389.0f);
     float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;

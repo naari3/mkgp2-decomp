@@ -257,12 +257,12 @@ static const int taRounds[8][2] = {
 {0x1e67, 0x1e69}
 };
 static inline void SetTrackLabels(clFlowTaPlease *self, unsigned int round, int cup) {
-    Sprite_SetAnimParam(self->sprite,0xA9C,(short)taLabels[cup][round][0]);
-    Sprite_SetAnimParam(self->sprite,0xA9D,(short)taLabels[cup][round][1]);
-    Sprite_SetAnimParam(self->sprite,0x1E5B,(short)taRounds[cup][round]);
-    Sprite_SetAnimParam(self->sprite,0x1AB4,(short)taSymbols[cup][round]);
+    self->sprite->SetAnimParam(0xA9C,(short)taLabels[cup][round][0]);
+    self->sprite->SetAnimParam(0xA9D,(short)taLabels[cup][round][1]);
+    self->sprite->SetAnimParam(0x1E5B,(short)taRounds[cup][round]);
+    self->sprite->SetAnimParam(0x1AB4,(short)taSymbols[cup][round]);
 }
-inline void C8SetDigit(Sprite *s, int value, short *digit) { Sprite_SetAnimParam(s,*digit,(short)(value+0x1A9A)); }
+inline void C8SetDigit(Sprite *s, int value, short *digit) { s->SetAnimParam(*digit,(short)(value+0x1A9A)); }
 clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
     SetSyncTarget(FLOW_TA_PLEASE);
     InputState *input=MenuInput_Get();
@@ -297,9 +297,9 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     C8SetDigit(sprite,Time_GetClockDigit(4,time),digit3);
     C8SetDigit(sprite,Time_GetClockDigit(5,time),digit4);
     C8SetDigit(sprite,Time_GetClockDigit(7,time),digit5);
-    Sprite_SetAnimParam(sprite,0x13B9,0x13DE);
-    Sprite_SetAnimParam(sprite,0x1E1D,0x1E20);
-    Sprite_SetAnimParam(sprite,0x17A4,0x17A6);
+    sprite->SetAnimParam(0x13B9,0x13DE);
+    sprite->SetAnimParam(0x1E1D,0x1E20);
+    sprite->SetAnimParam(0x17A4,0x17A6);
     sprite->Preload();
     prompt->SetFrontPos(256.0f,454.0f);
     prompt->SetFrontHandlePos(345.0f,450.0f);

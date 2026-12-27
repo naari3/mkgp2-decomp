@@ -609,6 +609,7 @@
     "@84": "global:SpriteViewer_name"
   },
   "src/game/clFlowNamcam.cpp": {
+    "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "Preload__6SpriteFv": "SpriteAnim_Preload",
     "SetFlag__6SpriteFi": "SpriteAnim_SetFlag",
@@ -2622,6 +2623,7 @@
     "@1710": "__RTTI__13clFlowProcess"
   },
   "src/game/clFlowTaPlease.cpp": {
+    "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",
     "Preload__6SpriteFv": "SpriteAnim_Preload",
@@ -8291,6 +8293,7 @@
     "@71": "@eti_8001FB50"
   },
   "src/game/clFlowChara.cpp": {
+    "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "IsRunning__6SpriteFv": "SpriteAnim_IsPlaying2",
@@ -8900,6 +8903,7 @@
     "@3761": "jumptable_803FDEFC"
   },
   "src/game/clFlow.cpp": {
+    "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",
     "Preload__6SpriteFv": "SpriteAnim_Preload",
@@ -11946,6 +11950,7 @@
     "@2451": "global:YesNoSpark_data_804EC4F0"
   },
   "src/game/clFlowEntry.cpp": {
+    "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
     "SetAnimTime__6SpriteFf": "Sprite_SetAnimTime",

@@ -112,19 +112,19 @@ clFlowNamcam::clFlowNamcam() {
     for(int i=0;i<11;i++) {
         if(i==0) {
             icons[i]=new Sprite(0x1b2,0,0);
-            Sprite_SetAnimParam(icons[i],0xc32,mileageCharacter[g_characterId][1]); icons[i]->Preload();
+            icons[i]->SetAnimParam(0xc32,mileageCharacter[g_characterId][1]); icons[i]->Preload();
             labels[i]=new Sprite(0x1ae,0,0);
-            Sprite_SetAnimParam(labels[i],0x1cb7,mileageCharacter[g_characterId][0]); labels[i]->Preload();
+            labels[i]->SetAnimParam(0x1cb7,mileageCharacter[g_characterId][0]); labels[i]->Preload();
         } else {
             if(available[i]) {
                 icons[i]=new Sprite(0x1b3,0,0);
-                Sprite_SetAnimParam(icons[i],0xc3f,mileageEntries[i-1].label); icons[i]->Preload();
+                icons[i]->SetAnimParam(0xc3f,mileageEntries[i-1].label); icons[i]->Preload();
                 icons[i]->alpha=0.7f;
                 icons[i]->SetScale(0.6f);
                 count++;
             } else icons[i]=new Sprite(0x1b1,1,0);
             labels[i]=new Sprite(0x1ae,0,0);
-            Sprite_SetAnimParam(labels[i],0x1cb7,mileageEntries[i-1].title); labels[i]->Preload();
+            labels[i]->SetAnimParam(0x1cb7,mileageEntries[i-1].title); labels[i]->Preload();
         }
         icons[i]->SetPos(51.0f*(float)i+65.0f,308.0f);
         icons[i]->SetFlag(1);

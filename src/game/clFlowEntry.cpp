@@ -47,7 +47,7 @@ clFlowEntry::clFlowEntry() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
     clean = 1;
-    Sprite_SetAnimParam((Sprite *)sprite, 0x1B18, (short)g_entryPeerAnimIds[peers]);
+    ((Sprite *)sprite)->SetAnimParam(0x1B18, (short)g_entryPeerAnimIds[peers]);
     if (!ServiceEnable_Get() || ServiceValue_Get()) {
         clean = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
@@ -63,7 +63,7 @@ clFlowEntry::clFlowEntry() {
     if (clean) {
         card_send_cleaning_cmd_init();
     } else {
-        Sprite_SetAnimParam((Sprite *)sprite, 0x1B21, 0x1B20);
+        ((Sprite *)sprite)->SetAnimParam(0x1B21, 0x1B20);
     }
 }
 
@@ -74,7 +74,7 @@ clFlowEntry::~clFlowEntry() {
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(0);
     }
-    if (sprite) Sprite_SetAnimParam((Sprite *)sprite, (short)g_entryPeerAnimIds[peers], 0x1B18);
+    if (sprite) ((Sprite *)sprite)->SetAnimParam((short)g_entryPeerAnimIds[peers], 0x1B18);
     delete card;
     Sprite_Destroy((Sprite *)sprite, 1);
     Sprite_Destroy((Sprite *)fade, 1);
@@ -86,7 +86,7 @@ int clFlowEntry::Update() {
     if (this->clean) card_cleaning_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
-        if (this->sprite) Sprite_SetAnimParam((Sprite *)this->sprite, (short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);
+        if (this->sprite) ((Sprite *)this->sprite)->SetAnimParam((short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);
         this->peers = peers;
     }
     this->timeLeft = PcbSyncTable_GetMyValue();
