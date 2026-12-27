@@ -12,7 +12,7 @@ enum RoundIndex {
 };
 #include "game/clGame.h"
 extern unsigned char g_cardUse;
-extern unsigned char PlayerData_HasItem(PlayerData *, int, int);
+extern unsigned char PlayerData_HasItem(PlayerData *p, int id, int aliases);
 extern void DebugPrintf(const char *, ...);
 
 static inline unsigned char IsSpecialItemRound(void) {

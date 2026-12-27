@@ -6,7 +6,7 @@
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
 #include "game/clNormal3D.h"
-unsigned char JObjTree_GetBounds(HSD_JObj *, Vec *, Vec *);
+unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max);
 #include "game/types/mtx_fns.h"
 }
 extern "C++" {
