@@ -12,6 +12,9 @@ static inline float CoinPcbGain(void)
 {
     return StrPcb_GetInstance()->gain;
 }
+/* MSL's abs, declared here so the inline below does not depend on what
+ * its includer brought in. */
+extern "C" int abs(int);
 
 /* Steering-wheel coin input: walks the wheel notch position one step at a
  * time towards the clamped stick position and turns notch crossings into

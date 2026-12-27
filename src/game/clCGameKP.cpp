@@ -97,7 +97,6 @@ int g_koopaFireballCooldown;
 #include "game/ServiceButtonPrivate.h"
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
-extern int abs(int);
 #include "game/CoinInputConst.h"
 struct clCGameKP;
 struct DefeatDemo;
