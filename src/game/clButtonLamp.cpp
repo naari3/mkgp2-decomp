@@ -23,45 +23,45 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
     if (self->enabled) {
         frame = self->frame;
         switch (self->mode[0]) {
-        case 1:
+        case LAMP_ON:
             self->out[0] = 1;
             break;
-        case 2:
+        case LAMP_BLINK_SLOW:
             if (frame % 10 == 0) {
                 self->out[0] = !self->out[0];
             }
             break;
-        case 3:
+        case LAMP_BLINK_FAST:
             if (frame % 4 == 0) {
                 self->out[0] = !self->out[0];
             }
             break;
-        case 4:
+        case LAMP_FLICKER:
             self->out[0] = !self->out[0];
             break;
-        case 0:
+        case LAMP_OFF:
         default:
             self->out[0] = 0;
             break;
         }
         switch (self->mode[1]) {
-        case 1:
+        case LAMP_ON:
             self->out[1] = 1;
             break;
-        case 2:
+        case LAMP_BLINK_SLOW:
             if (frame % 10 == 0) {
                 self->out[1] = !self->out[1];
             }
             break;
-        case 3:
+        case LAMP_BLINK_FAST:
             if (frame % 4 == 0) {
                 self->out[1] = !self->out[1];
             }
             break;
-        case 4:
+        case LAMP_FLICKER:
             self->out[1] = !self->out[1];
             break;
-        case 0:
+        case LAMP_OFF:
         default:
             self->out[1] = 0;
             break;
@@ -99,7 +99,7 @@ extern "C" { clButtonLamp *g_buttonLamp; }
 static inline void DeleteButtonLamp(void *p) {
     if (p != 0) {
         if (StrPcb_GetInstance() != 0) {
-            StrPcb_GetInstance()->ClearStatusBits(0xC);
+            StrPcb_GetInstance()->ClearStatusBits(s_lamp0StatusBit | s_lamp1StatusBit);
         }
         DebugPrintf("clButtonLamp _dt\n");
         MemoryManager_TimedFree(p);
