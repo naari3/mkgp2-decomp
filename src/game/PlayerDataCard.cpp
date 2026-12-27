@@ -6,7 +6,6 @@
  * probably one file in the original; PlayerData_AllCupsCleared3rd
  * (GC/1.2.5n) sits between them.
  */
-/* card_unpack: restores the player record from an unpacked card bitpack. */
 
 #include "game/types/PlayerData.h"
 #include "game/CardTrack.h"
@@ -22,9 +21,6 @@ typedef struct ItemUnlockEntry {
 #include "game/TextRenderer_Draw.h"
 extern "C" {
 #include "game/Debug.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mem_fns.h"
 #include "game/CardSaveParserPrivate.h"
 #include "game/BootDispatcher.h"
@@ -71,8 +67,8 @@ extern "C" {
 }
 
 extern "C" {
-int PlayerData_ReadCardVersion(void *, unsigned char *);
-unsigned char card_unpack(PlayerData *, void *, unsigned char);
+int PlayerData_ReadCardVersion(void *self, unsigned char *raw);
+unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 #include "game/CardSaveData_Parser.h"
 
 #include "game/MemoryManager_Alloc.h"
@@ -452,6 +448,7 @@ extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
     return version;
 }
 
+/* card_unpack: restores the player record from an unpacked card bitpack. */
 extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish) {
     const char *messages = cardPool;
     unsigned int country;
