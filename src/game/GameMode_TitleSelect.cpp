@@ -16,7 +16,7 @@
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 /* dolphin/demo/DEMOPuts.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-extern void DEMOPuts(int x, int y, int color, const char *text);
+#include "dolphin/demo/DEMOPuts.h"
 #include "game/clCSSceneCreators.h"
 #include "game/SpriteHandle.h"
 #include "game/clMenuInput.h"
