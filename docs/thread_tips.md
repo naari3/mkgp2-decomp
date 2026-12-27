@@ -13391,3 +13391,17 @@ Sci2CardRW.cpp's receipt code, changed the code and stays written out.
 `python3 -I tools/roll_runs.py [--write] FILE...` lists or rolls runs of
 four or more; compile and compare each file, apply at_label_remap, build
 clean.
+
+### Leftovers of merged page files (lane 2, 12-27)
+
+A file built from several merged units often keeps one copy of a helper per
+old file: CardCreate_Page.cpp had seven identical item-list drawers, five
+identical card error checks and three copies of the fatal-error test under
+page-specific names. One static inline per helper, with every caller
+pointed at it, gave the same main.dol, and so did removing the empty
+`extern "C" { }` blocks whose includes had moved to headers (16 files).
+`python3 -I tools/merge_leftovers.py [--write] [FILE...]` reports both; it
+only removes the empty blocks. Bodies are compared as text, so copies that
+differ in braces or hex versus enum spelling (TestPage_DrawItems versus the
+page drawers, CardData_IsError) need a look by eye. Still reported outside
+lane 2's range: CarBodyDamage.cpp, TransitionEffect.cpp and KartMovement.cpp.

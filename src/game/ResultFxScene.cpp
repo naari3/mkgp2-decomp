@@ -58,8 +58,6 @@ static const int s_cupParam[8][3] = {
 
 #include "game/types/ResCtrl.h"
 
-extern "C" {
-}
 
 #include "game/types/FxData.h"
 

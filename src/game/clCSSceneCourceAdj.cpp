@@ -72,9 +72,6 @@ struct clCSSceneCourceAdj : clSceneInterface {
 };
 extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSSceneCourceAdj; }
 void clCSSceneCourceAdj::Destroy() { delete this; }
-extern "C" {
-
-}
 
 extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
     GXDrawDone();

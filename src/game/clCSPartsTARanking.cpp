@@ -58,8 +58,6 @@ extern const short kTaRankingCourseAnims[][2];
 /* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
 
 #include "game/types/Sprite.h"
-extern "C" {
-}
 
 inline Cursor::Cursor() {
     on = 0; state = FADE_IN; timer = 0;

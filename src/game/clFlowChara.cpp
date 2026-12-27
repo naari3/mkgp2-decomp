@@ -167,13 +167,6 @@ extern "C" {
 #include "game/types/LObjList.h"
 
 /* ------------------------------------------------------------------ */
-extern "C" {
-
-
-
-
-
-}
 
 /* ------------------------------------------------------------------ */
 /* clFlowChara_Update (0x801C3D48) */
@@ -196,7 +189,6 @@ void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);
 void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
-
 
 
 #include "game/clCSOrgKartModel.h"
@@ -230,10 +222,6 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 /* clFlowChara as its destructor sees it: arrowsAndStats are leftArrow,
  * rightArrow and stats[3]. */
 
-extern "C" {
-
-
-}
 
 /* ------------------------------------------------------------------ */
 /* -inline deferred: the definitions below come in reverse address order. */

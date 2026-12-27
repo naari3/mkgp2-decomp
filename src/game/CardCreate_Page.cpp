@@ -1328,9 +1328,6 @@ C_REGION_END
 
 
 /* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
-extern "C" {
-
-}
 
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */

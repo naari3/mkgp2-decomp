@@ -80,8 +80,6 @@ ChallengeGoalCamera::~ChallengeGoalCamera()
 /* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
  * camera scene and starts its camera animation. */
 
-extern "C" {
-}
 
 ChallengeGoalCamera::ChallengeGoalCamera()
 {

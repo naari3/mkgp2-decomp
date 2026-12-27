@@ -55,8 +55,6 @@ static const Obj987Position sLongPositions[4] = {
 };
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 
-extern "C" {
-}
 
 clWCYukinko::clWCYukinko() {
     int i;

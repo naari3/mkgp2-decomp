@@ -349,10 +349,6 @@ inline void Zone::Append(Zone *zone) {
 }
 
 
-extern "C" {
-}
-
-
 ZoneVisibility::~ZoneVisibility() {
     if (zones) {
         delete zones;

@@ -290,9 +290,6 @@ extern DbgModel *g_drawManager;
 }
 
 
-extern "C" {
-}
-
 static inline void SceneBase_Init(void *p)
 {
     ((SceneHdr *)p)->vt = __vt__13clHidaka_base;
