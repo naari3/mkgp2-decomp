@@ -34,9 +34,6 @@ typedef enum PObjSetupFlag {
 
 #define TEX_COORD_REFLECTION 1
 #define TEX_COORD_HILIGHT 2
-#define GX_PNMTX0 0
-#define GX_TEXMTX0 30
-#define GX_MTX3x4 0
 
 /* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
 extern const PObjSetupFlag g_lightingSetupFlags;
@@ -44,15 +41,9 @@ extern const PObjSetupFlag g_lightingSetupFlags;
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/lobj.h"
-/* dolphin/gx/GXTransform.h clashes with this unit's own u32 */
-extern void GXSetCurrentMtx(u32 id);
-extern void GXLoadPosMtxImm(Mtx mtx, u32 id);
-extern void GXLoadNrmMtxImm(Mtx mtx, u32 id);
-extern void GXLoadTexMtxImm(Mtx mtx, u32 id, int type);
 extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping);
 struct TECnst;
 void GXChannel_PushChannelColors(struct TECnst *clist);
-extern void GXCallDisplayList(void *list, u32 nbytes);
 
 static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj)
 {
@@ -133,9 +124,6 @@ C_REGION_BEGIN
  * pool at 0x80311C68, -rostr).
  */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 #include "game/types/GXColor.h"
 
 /* HSD_TECnst (sysdolphin texp.h) */
@@ -151,14 +139,11 @@ typedef struct TECnst {
 
 
 #include "sysdolphin/baselib/debug.h"
-extern void GXPixModeSync(void); /* dolphin/gx/GXManage.h needs MSL's stdarg.h, not on the game units' include path */
 /* dolphin/gx/GXTev.h clashes with this unit's own u32 */
-extern void GXSetTevColor(int id, GXColor color);
-extern void GXSetTevKColor(int id, GXColor color);
 #include "sysdolphin/baselib/state.h"
-int g_tevKColorIds[4] = { 0, 1, 2, 3 }; /* GX_KCOLOR0..3 */
+GXTevKColorID g_tevKColorIds[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
 
-static const int kTevColorRegs[3] = { 1, 2, 3 }; /* GX_TEVREG0..2 */
+static const GXTevRegID kTevColorRegs[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };
 
 /* Game-side copy of sysdolphin's HSD_TExpSetReg (texp.c), built in extlib.cpp. */
 void GXChannel_PushChannelColors(TECnst *clist)

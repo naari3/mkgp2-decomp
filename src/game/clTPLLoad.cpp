@@ -12,12 +12,13 @@
 #include "game/clTPLLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/clTPLLoad.h"
-#include "game/types/clEnemyFace.h"
 void *operator new[](size_t);
 #include "game/types/operator_new.h"
 void operator delete[](void *);
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"
+#include <dolphin/gx.h>
+#include <dolphin/mtx.h>
 extern "C" {
 #include "game/texPalette.h"
 #include "game/MemoryManager_Alloc.h"
@@ -82,12 +83,6 @@ clTPLLoad::~clTPLLoad() {
 C_REGION_BEGIN
 #include "game/types/NamCamTexture.h"
 
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-void GXGetCullMode(int *mode);
-void GXGetProjectionv(float *proj);
-void GXGetViewportv(float *viewport);
-void GXGetScissor(unsigned int *left, unsigned int *top, unsigned int *width, unsigned int *height);
-
 void NamCamTexture_ctor(void *self_) {
     NamCamTexture *self = (NamCamTexture *)self_;
     self->saved = 1;
@@ -98,10 +93,6 @@ void NamCamTexture_ctor(void *self_) {
 }
 
 /* Puts back the GX state NamCamTexture_ctor saved. */
-void GXSetScissor(unsigned int x, unsigned int y, unsigned int w, unsigned int h);
-void GXSetViewport(float x, float y, float w, float h, float nz, float fz);
-void GXSetProjectionv(const float *p);
-
 void NamCamTexture_Restore(NamCamTexture *s) {
     if (s->saved) {
         GXSetScissor(s->gx.scissor[0], s->gx.scissor[1], s->gx.scissor[2], s->gx.scissor[3]);
@@ -143,13 +134,9 @@ OverlayView g_overlayView;
 RotData g_overlayRotation;
 float g_overlayViewMtx[3][4];
 }
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-extern "C" void GXSetProjection(float [4][4],int);
-extern "C" void GXLoadPosMtxImm(float [3][4],int);
-extern "C" void GXSetCurrentMtx(int);
 extern "C" void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
-    GXSetCullMode(2);
+    GXSetCullMode(GX_CULL_BACK);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     g_overlayView.left = 2048.0f;
     g_overlayView.right = 1024.0f;
@@ -157,10 +144,10 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
     g_overlayView.top = 512.0f;
     if (!(mode & 255)) {
         C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
-        GXSetProjection(projection, 1);
+        GXSetProjection(projection, GX_ORTHOGRAPHIC);
     } else {
         C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 300.0f, 301.0f);
-        GXSetProjection(projection, 1);
+        GXSetProjection(projection, GX_ORTHOGRAPHIC);
     }
     g_overlayView.x = 0;
     g_overlayView.y = 0;
@@ -192,8 +179,8 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
         target.z = 0.0f;
         C_MTXLookAt(g_overlayViewMtx, &eye, &up, &target);
     }
-    GXLoadPosMtxImm(g_overlayViewMtx, 0);
-    GXSetCurrentMtx(0);
+    GXLoadPosMtxImm(g_overlayViewMtx, GX_PNMTX0);
+    GXSetCurrentMtx(GX_PNMTX0);
 }
 
 /* The first function in .text, so the last definition. It reads the 2048 and

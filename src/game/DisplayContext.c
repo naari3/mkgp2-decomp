@@ -22,7 +22,7 @@ static const DebugVtxFmt sDebugVtxFmt[] = {
     {9, 0, 3, 0}, {11, 1, 3, 0}, {13, 1, 3, 0}, {255, 1, 3, 0}
 };
 
-typedef struct DebugTexObj { unsigned int words[8]; } DebugTexObj;
+#include <dolphin/gx/GXStruct.h>
 /* GX with int arguments: in C++ the SDK prototypes (dolphin/gx) take enum
  * types, which every argument here would need a cast for. */
 extern void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
@@ -62,7 +62,7 @@ void DrawGlyph(DisplayContext *self, TextEntry *entry, int s, int t, int dx, int
 
 void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
 {
-    DebugTexObj texture;
+    GXTexObj texture;
     void *image;
     int s, t, width;
     char *text;
@@ -196,7 +196,6 @@ void DisplayContext_Flush(DisplayContext *self)
 }
 
 
-/* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 #include <dolphin/os.h>
 
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {

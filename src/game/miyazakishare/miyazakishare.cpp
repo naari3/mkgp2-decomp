@@ -1574,11 +1574,9 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
  * such statements anywhere in the chain give the target; which conditions were
  * asserted is not recoverable. */
 #define MOBJBUF_ASSERT(cond) ((void)0)
-/* baselib/class.h does not declare hsdAllocMemPiece (class.c defines it);
- * memcpy is declared here rather than pulling MSL string.h into game code. */
+/* baselib/class.h does not declare hsdAllocMemPiece (class.c defines it). */
 extern "C" {
 void *hsdAllocMemPiece(unsigned int size);
-void *memcpy(void *dst, const void *src, unsigned long n);
 }
 extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src);
 extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src);
