@@ -1,7 +1,7 @@
 #ifndef GAME_CLCARDERRCHECK_H
 #define GAME_CLCARDERRCHECK_H
 
-/* The card error checks of clCardErrCheck.cpp: each maps a Sci2Card result
+/* The card error checks of MnCardSys.cpp: each maps a Sci2Card result
  * code to a CARDACT_* action (game/CardRwResult.h) and records it in
  * g_cardErrorAction. */
 

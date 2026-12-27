@@ -1,7 +1,7 @@
 #ifndef GAME_CARDSETUPFLOWDRAW_H
 #define GAME_CARDSETUPFLOWDRAW_H
 
-/* Data of CardSetupFlowDraw.cpp that other units use. */
+/* Data of clRsCard.cpp that other units use. */
 
 #include "game/types/PrintErrorCaption.h"
 

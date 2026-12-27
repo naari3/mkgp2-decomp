@@ -20,7 +20,7 @@ extern "C" { clMnSetting *g_mnSetting; }
 /* The menu's timing and layout settings, read by the card menu pages, the
  * name camera, the result screen and the prompt pair. They are objects with
  * a value no other file sees (clMnCardFadeLength.cpp copies one at start-up),
- * and their .sdata2 block follows clCardErrCheck.cpp's and precedes
+ * and their .sdata2 block follows MnCardSys.cpp's and precedes
  * clMnBackTask.cpp's. ASSUMED: this file defines them; by link order
  * UISeHelpers.c, clFloatCntSchedule.cpp or the head of clMnBackTask.cpp
  * could as well. */

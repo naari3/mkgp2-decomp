@@ -4,7 +4,7 @@
 #include "game/FlowScene.h"
 
 /* Owns a menu task list at +4 and runs it (vtable __vt__14clCardErrCheck:
- * the destructor only). Ctor / dtor in game/clCardErrCheck.cpp; it is a base
+ * the destructor only). Ctor / dtor in game/MnCardSys.cpp; it is a base
  * of clMnSystem (private) and of the race HUD scene. */
 struct clCardErrCheck {
     virtual ~clCardErrCheck();

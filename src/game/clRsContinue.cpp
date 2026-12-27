@@ -16,7 +16,7 @@ extern "C" {
 #include "game/ContinueScene.h"
 #include "game/clCSSceneChangeSingle.h"
 #include "game/clCSSceneNextRaceGP.h"
-clSceneInterface *clRsCard_Create(); /* CardSetupFlowDraw.cpp (card units) has no header yet */
+clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/clMnPopup.h"

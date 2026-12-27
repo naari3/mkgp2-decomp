@@ -8,7 +8,7 @@ Pick TYPE from the code that reads the table, not from the values; build and
 check the sha after each table, change the extern declarations by hand, and
 run at_label_remap / data_key_check (the @N numbering of the unit moves).
 Used on 12-23 for clGame.c's item box and coin tables (ItemBoxSpawnEntry /
-CoinSpawn, "fffi" rows), PlayerData.cpp's BitpackEntry layouts and
+CoinSpawn, "fffi" rows), card2.cpp's BitpackEntry layouts and
 CardTaskManager_RenderOverlay's CardTextLine rows."""
 import re,sys
 import struct

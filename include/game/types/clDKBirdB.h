@@ -6,7 +6,7 @@
 struct clNormal3D;
 struct DKBirdMarker;
 
-/* The DK course's birds that fly along a curve when a kart comes close (CourseMarker.cpp). */
+/* The DK course's birds that fly along a curve when a kart comes close (clDKBirdB.cpp). */
 class clDKBirdB : public clMapEffectParts {
 public:
     clDKBirdB();

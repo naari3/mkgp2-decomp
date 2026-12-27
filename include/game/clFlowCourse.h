@@ -24,7 +24,7 @@ struct CourseIcon {
 #include "game/types/CourseBanner.h"
 
 struct CourseSlot { Sprite *sprite; int state; };
-/* The course select flow scene (game/clFlowCourse.cpp). */
+/* The course select flow scene (game/flow_course.cpp). */
 struct clFlowCourse : clFlowProcess {
     /* state. advance steps to the next number, so the order matters. Versus
      * goes SELECT, VS_SYNC (wait for the other cabinets), VS_SHOW_PICK (the

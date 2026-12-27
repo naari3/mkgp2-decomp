@@ -32,7 +32,7 @@ enum CardReadStatus {
     CARDREAD_UPDATE_PENDING = 6  /* read, but its last update did not finish */
 };
 
-/* g_cardErrorAction, what the CardErr_Check* functions (clCardErrCheck.cpp)
+/* g_cardErrorAction, what the CardErr_Check* functions (MnCardSys.cpp)
  * tell the card screens to do after a command. */
 enum CardErrAction {
     CARDACT_NONE = 0,             /* the command succeeded */
