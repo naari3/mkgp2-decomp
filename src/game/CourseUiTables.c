@@ -1,3 +1,5 @@
+/* The course screens' id tables: course preview animations, cup panels,
+ * round labels, short course names and the record cursor's x position. */
 #define COURSEUITABLES_OWNER
 #include "game/CourseUiTables.h"
 /* --- owned .rodata 0x8039EA10..0x8039ECC8 (tools/own_data.py) --- */

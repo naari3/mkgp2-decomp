@@ -321,11 +321,11 @@ Menu::~Menu() {
     Clear();
 }
 
-extern "C" void DbgMenu_SetCallback(Menu *m, MenuCallback callback) {
-    m->callback = callback;
+void Menu::SetCallback(MenuCallback newCallback) {
+    callback = newCallback;
 }
 
-extern "C" void DbgMenu_AddItem(Menu *m, const char *name) {
+void Menu::AddItem(const char *name) {
     MenuItem *it = new MenuItem;
     unsigned long i;
     if (it == 0) {
@@ -339,14 +339,14 @@ extern "C" void DbgMenu_AddItem(Menu *m, const char *name) {
         }
     }
     it->name[i] = 0;
-    if (m->count == 0) {
-        m->head = it;
-        m->tail = it;
+    if (count == 0) {
+        head = it;
+        tail = it;
     } else {
-        m->tail->next = it;
-        m->tail = it;
+        tail->next = it;
+        tail = it;
     }
-    m->count++;
+    count++;
 }
 
 void Menu::Clear() {

@@ -2,6 +2,8 @@
  * the race time in clock digits and the rank it took in the time attack
  * records (TaRecord_GetLastInsertedRank), with that record's entry. */
 #include "game/types/RaceHud_support.h"
+#include "game/types/clRankLog.h"
+#include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
 #include "game/speed_curves.h"
 /* Eight row heights nothing reads (38 apart). */
@@ -113,13 +115,13 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     box->SetFrontPos(286.0f, 454.0f);
     box->SetFrontHandlePos(345.0f, 450.0f);
     unused6C = 0;
-    StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-    StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+    StrPcb_GetInstance()->ClearStatusBits(4);
+    StrPcb_GetInstance()->ClearStatusBits(8);
 }
 
 clCSResultTA::~clCSResultTA() {
     int i;
-    StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
+    StrPcb_GetInstance()->ClearStatusBits(4);
     if (text != 0) text->Finish();
     delete gauge;
     delete box;
@@ -140,7 +142,7 @@ void clCSResultTA::Update() {
     case STATE_RANK:
         clCSResultTA_DrawRank(this, 1.0f);
         if (145.0f == this->timer) {
-            StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
+            StrPcb_GetInstance()->SetStatusBits(4, 0);
             this->box->FadeIn();
         }
         if ((this->timer += 1.0f) >= 450.0f || (this->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
@@ -214,7 +216,7 @@ void clCSResultTA::Update() {
         if (p != 0) {
             int ra;
             int rb;
-            if (get_title_result(p, &ra, &rb, 0)) {
+            if (p->GetTitleResult(&ra, &rb, 0)) {
                 e->title = ra;
                 e->titleCount = rb;
             }

@@ -106,8 +106,8 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
             self->environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FLASH);
+            ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
+            ScreenEffect_Get()->RenderPass(SCREENFX_FLASH);
             if (IsRaceStarted() == 1) {
                 self->hud->DrawMasked(g_hudPartMask0);
             }
@@ -118,13 +118,13 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             self->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
             self->hud->DrawMasked(g_hudPartMask12);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_ROULETTE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
             self->scene->Render();
         }
         self->hud->DrawMasked(g_hudPartMask16);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
         if (self->finalObject != 0) {
             self->finalObject->Draw();
         }

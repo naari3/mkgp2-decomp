@@ -1,8 +1,8 @@
+/* Attract-mode join screen: counts the linked cabinets and waits for a coin
+ * or the start button to choose solo play or the battle entry. */
 extern "C" {
 int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 }
-/* Attract-mode join screen: counts the linked cabinets and waits for a coin
- * or the start button to choose solo play or the battle entry. */
 #include "game/clFlow.h"
 #include "game/types/InputManager.h"
 #include "game/GameIds.h"

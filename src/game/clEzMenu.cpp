@@ -1,4 +1,5 @@
 #include "game/types/pmf.h"
+#include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
 #include "game/InputButtons.h"
 /* The counters with every destructor inline, as in the other units that
@@ -247,8 +248,8 @@ void clEzMenu::TickTitleToSelect() {
     if (fade->Done()) {
         SetColorRange(this, 0, 6, 0xFFFFFF00);
         SetColorRange(this, 12, 19, 0xFFFFFFFF);
-        StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
-        StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+        StrPcb_GetInstance()->RunAndWaitIdle();
+        StrPcb_GetInstance()->ResetCommandsNeutral(1);
         state = STATE_SELECT;
         DebugHook_SetPhase(2);
     }
@@ -283,8 +284,8 @@ void clEzMenu::TickSelectFadeIn() {
     fade->Step();
     if (fade->Done()) {
         SetColorRange(this, 6, 19, 0xFFFFFFFF);
-        StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
-        StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+        StrPcb_GetInstance()->RunAndWaitIdle();
+        StrPcb_GetInstance()->ResetCommandsNeutral(1);
         state = STATE_SELECT;
         DebugHook_SetPhase(2);
     }

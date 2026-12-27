@@ -735,7 +735,7 @@ int clCGameDN::Update() {
     hud->FrameUpdate();
     UpdateTimer(timer);
     RumbleUpdate();
-    TransitionEffect_Tick(ScreenEffect_Get());
+    ScreenEffect_Get()->Tick();
     if (g_raceEnded == 1) {
         if (endDelay > 0) {
             endDelay--;
@@ -823,8 +823,8 @@ void clCGameDN::Draw() {
             env->RenderSubsystemPass2_Timed();
             Scene_DrawItemsAndFlush();
             env->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
@@ -842,7 +842,7 @@ void clCGameDN::Draw() {
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7F);
     }
 }

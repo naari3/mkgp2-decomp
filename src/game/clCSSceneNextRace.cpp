@@ -119,7 +119,7 @@ finish:
             clRankLog *t = RankLog_Get();
             if (t) {
                 t->ResetRaceStagingState();
-                RankLog_OnRoundComplete(t);
+                t->OnRoundComplete();
             }
         } else {
             SetCursor(1);

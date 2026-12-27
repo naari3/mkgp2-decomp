@@ -13,7 +13,6 @@
  * starts with " ", "" and then the constructor's four constants, ahead of
  * SetPos's, which this order does not give (docs/thread_tips.md). */
 #include "game/FlowPanelMsg.h"
-#include "game/FlowPanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
@@ -331,22 +330,22 @@ extern "C" const FKPosition g_flowPanelOffsets[10] = {
 extern "C" FlowPanelEntry *g_flowPanelTexts[2] = {
     (FlowPanelEntry *)sPanelTextsJP, (FlowPanelEntry *)sPanelTextsEN
 };
-extern "C" void FlowPanel_SetLayout(FlowPanel *self, int kind) {
-    if (self->Open(&g_flowPanelTexts[isEnglishVersion()][kind]) == 1) {
-        self->layout = kind;
+void FlowPanel::SetLayout(int kind) {
+    if (Open(&g_flowPanelTexts[isEnglishVersion()][kind]) == 1) {
+        layout = kind;
     } else {
-        self->nextLayout = kind;
+        nextLayout = kind;
     }
-    if (isEnglishVersion() == 1 && self->layout == FLOWMSG_RENEW_DUE) {
+    if (isEnglishVersion() == 1 && layout == FLOWMSG_RENEW_DUE) {
         FKPosition p;
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[4];
-        self->texts[0]->SetPos(p.x - 10.0f, p.y);
+        texts[0]->SetPos(p.x - 10.0f, p.y);
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[5];
-        self->texts[1]->SetPos(p.x - 10.0f, p.y);
+        texts[1]->SetPos(p.x - 10.0f, p.y);
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[6];
-        self->texts[2]->SetPos(p.x - 10.0f, p.y);
+        texts[2]->SetPos(p.x - 10.0f, p.y);
         for (int i = 0; i < 3; i++) {
-            self->texts[i]->SetScale(0.7f, 0.7f);
+            texts[i]->SetScale(0.7f, 0.7f);
         }
     }
 }

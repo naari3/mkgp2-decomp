@@ -1,3 +1,5 @@
+/* SpritePairOwner: a back and a front sprite (with their sprite handles)
+ * drawn as one, positioned together and faded in or out. */
 #include "game/SpritePairOwner.h"
 #include "game/types/ResCtrl.h"
 extern "C" {

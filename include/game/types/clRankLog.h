@@ -2,9 +2,8 @@
 #define GAME_TYPES_CLRANKLOG_H
 
 /* The title tracker singleton (game/RankLog.cpp): per-race stat counters
- * that pick the player's title after a race. The including unit declares
- * teSingleton first (RankLog.cpp has its own variant that publishes the
- * instance to g_rankLog). */
+ * that pick the player's title after a race. */
+#include "game/types/teSingleton.h"
 struct KartDriver;
 class clRankLog : public teSingleton<clRankLog> {
 public:
@@ -28,6 +27,18 @@ public:
     void UpdateTechnicalFlag(int v);
     void ResetPerRound(int slot, int newRound);
     void SetRaceResult(int slot, int result, int score);
+    bool GetTitleResult(int *title, int *param, int *name);
+    char *GetTitleNameGlobal();
+    char *GetTitleName(int title, unsigned char count, int unused, int name);
+    void FinalizeRaceWithRankSnapshot();
+    void FinalizeRacePlayCountThenTitle();
+    void HandleRaceResult(int result, int running);
+    void RefreshDerivedStats();
+    void OnRoundComplete();
+    void AccumDistanceCounter(int slot, unsigned char moving);
+    void OnAttract();
+    void OnRaceStart();
+    void UpdatePerFrame();
 };
 
 #endif /* GAME_TYPES_CLRANKLOG_H */

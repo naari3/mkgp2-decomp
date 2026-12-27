@@ -1,4 +1,5 @@
 #include <vector>
+#include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
 /* This unit holds the choice panel's functions
  * (game/resultscene_gettitle_panel.h). */
@@ -21,7 +22,7 @@ int has_title_changed(void) {
     int c;
     int b;
     clRankLog *t = RankLog_Get();
-    if (!t || !get_title_result(t, &a, &b, &c)) return 0;
+    if (!t || !t->GetTitleResult(&a, &b, &c)) return 0;
     if (a == 0) return 0;
     if (a == g_playerData.title && b == g_playerData.titleParam && c == g_playerData.titleName) return 0;
     return 1;
@@ -71,7 +72,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     detail = 0;
     if (!g_playerData.title) hasTitle = 0;
     clRankLog *tracker = RankLog_Get();
-    if (tracker) get_title_result(tracker, &title, &rank, &character);
+    if (tracker) tracker->GetTitleResult(&title, &rank, &character);
     InitRumbleController(1);
     PreloadResource(0x1ad9);
     PreloadResource(0x1ada);
@@ -86,7 +87,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     anims[1]->sprite->SetFlag(1);
     texts[0] = new TextManager;
     int charId = g_characterId;
-    texts[0]->SetTexture(get_title_name(RankLog_Get(), title, rank, charId, character));
+    texts[0]->SetTexture(RankLog_Get()->GetTitleName(title, rank, charId, character));
     texts[0]->color = 0xFFFFFF00;
     texts[0]->font = 1;
     texts[0]->SetAlign(1);
@@ -96,7 +97,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     }
     texts[0]->ApplyAlign();
     texts[1] = new TextManager;
-    texts[1]->SetTexture(get_title_name_global(RankLog_Get()));
+    texts[1]->SetTexture(RankLog_Get()->GetTitleNameGlobal());
     texts[1]->color = 0xFFFFFF00;
     texts[1]->SetAlign(1);
     texts[1]->advance = -1.0f;

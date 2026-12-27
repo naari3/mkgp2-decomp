@@ -106,7 +106,10 @@ extern "C" {
  * initializer is compiled at the end of the file, where the sizes are known
  * again); the end points as Vec[2] with the rectangle as its own table
  * 252; start, end and rectangle as one struct 316; as one float array read
- * through a cast 348. */
+ * through a cast 348. 12-27: with the sizes visible every way to write
+ * the read gives the same 252 (2D arrays, structs, casts, constant pointers and
+ * references, helpers, class statics), Vec constructors and operators 312,
+ * the spread array before the other tables 256. */
 inline const Vec *SmokeStart() {
     extern const Vec g_dnBressSmokeOrigin[];
     return g_dnBressSmokeOrigin;

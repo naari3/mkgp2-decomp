@@ -62,8 +62,8 @@ clFlowTitle::clFlowTitle() {
     g_continueAfterGpClear = 0;
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
     if (MenuInput_Get()) {
-        StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
-        StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
+        StrPcb_GetInstance()->ResetCommandsZero(1);
+        StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
     delete g_pInputState;
     g_pInputState = 0;
@@ -78,8 +78,8 @@ clFlowTitle::~clFlowTitle() {
     if (MenuInput_Get() == 0) {
         CreateInputState();
     }
-    StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
-    StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+    StrPcb_GetInstance()->ForceRunNeutral();
+    StrPcb_GetInstance()->ResetCommandsNeutral(1);
     SpriteHandle_ResetAll();
     g_flowTitleActive = 0;
 }

@@ -7,7 +7,7 @@ struct clCameraChecker : clInterface {
     int Entry() {
         CameraObject *self=this;
         --self->countdown;
-        if (StrPcb_IsInErrorState(StrPcb_GetInstance())==1 || self->countdown<0) {
+        if (StrPcb_GetInstance()->IsInErrorState()==1 || self->countdown<0) {
             self->step=PMF_OF_AS(CardStep, &clCameraChecker::DownloadWait);
             self->retries=3; self->timeout=300;
             NamCam_Init();
@@ -81,7 +81,7 @@ inline int nsWakeup::clCameraChecker::Tick() {
     timer.started=OSGetTick();
     int result=PMF_CALL(self, self->step)();
     unsigned char slow=(float)CardMicroseconds(OSGetTick()-timer.started)/1000000.0f >= 1.0f ? 1 : 0;
-    if (slow==1) StrPcb_DrainInputBuffer(StrPcb_GetInstance());
+    if (slow==1) StrPcb_GetInstance()->DrainInputBuffer();
     return result;
 }
 inline void nsWakeup::clCameraChecker::After() {

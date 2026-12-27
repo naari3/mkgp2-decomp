@@ -306,13 +306,13 @@ void clCGamePC::Draw()
         BiribiriDrawObstacles(this->obstacles);
         Scene_DrawItemsAndFlush();
         this->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
     this->hud->DrawAll();
-    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }
 int clCGamePC::Update()
@@ -389,7 +389,7 @@ int clCGamePC::Update()
     this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
     this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
     this->hud->FrameUpdate();
-    TransitionEffect_Tick(ScreenEffect_Get());
+    ScreenEffect_Get()->Tick();
     if (this->finished) {
         if (this->resultTimer == 0) {
             int time;

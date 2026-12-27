@@ -592,7 +592,7 @@ int clCGameYI::Update() {
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     UpdateCoinIcons(icons);
-    TransitionEffect_Tick(ScreenEffect_Get());
+    ScreenEffect_Get()->Tick();
     if (g_raceEnded == 1) {
         if (endDelay > 0) --endDelay;
         else {
@@ -638,16 +638,16 @@ void clCGameYI::Draw() {
             clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
             PresentOrNull(g_drawManager)->Dispatch();
             env->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_SHAKE);
-            TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_ROULETTE);
+            PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_IRIS);
+            PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_SHAKE);
+            PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_FADE);
+        PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7f);
     }
 }

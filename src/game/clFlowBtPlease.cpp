@@ -471,8 +471,7 @@ clFlowBtPlease::clFlowBtPlease() {
             }
             int number = slot->info.wins;
             clRankLog *titleSource = RankLog_Get();
-            const char *title = get_title_name(titleSource, slot->info.title[0], slot->info.title[1],
-                                               slot->info.display.character, slot->info.title[2]);
+            const char *title = titleSource->GetTitleName(slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
             if (!IsCardValid()) {
                 title = "\201@";
             }

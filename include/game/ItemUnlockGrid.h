@@ -12,6 +12,7 @@ extern "C" {
 
 int ItemUnlockGrid_FindRow(int id);   /* row of a player-resolved item ID; 0x24 has none */
 int ItemUnlock_FindColumn(int id);
+unsigned char ItemUnlock_Contains(int id); /* 1 when some grid cell holds the item */
 const char *ItemRes_GetDatPathByKey(int key);
 
 #ifdef __cplusplus

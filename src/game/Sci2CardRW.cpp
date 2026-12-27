@@ -1179,7 +1179,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             if (title == 0)
                 text = "";
             else
-                text = get_title_name_global(title);
+                text = title->GetTitleNameGlobal();
             sprintf(row, sScoreReceiptFormats[line].format, text);
         }
         strcat(output, row);

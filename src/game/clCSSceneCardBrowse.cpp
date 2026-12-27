@@ -333,7 +333,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     Draw2D_TextF0Alpha(layer,imageX,188.0f+y,alpha,GetLangText(0x45,-1));
     clRankLog *global=RankLog_Get();
     title="";
-    if (global) title=get_title_name_global(global);
+    if (global) title=global->GetTitleNameGlobal();
     if (isEnglishVersion()==1)
         Draw2D_TextF1ScaledAlpha(layer,nameX,nameY,1.0f,1.0f,alpha,title);
     else

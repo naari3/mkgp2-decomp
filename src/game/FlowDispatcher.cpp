@@ -293,9 +293,9 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         }
         StrPcb *pcb = StrPcb_GetInstance();
         if (pcb && BootDeviceCheck_Get() == 1) {
-            StrPcb_GetErrorCodeString(pcb);
-            if (StrPcb_HasError(pcb) == 1) error = 1;
-            if (StrPcb_GetCommErrorFlag(pcb) == 1) error = 1;
+            pcb->GetErrorCodeString();
+            if (pcb->HasError() == 1) error = 1;
+            if (pcb->GetCommErrorFlag() == 1) error = 1;
         }
     }
     if (error == 1) {

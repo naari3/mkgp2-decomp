@@ -89,7 +89,6 @@ void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
 void TexMgr_SetScale(TextManager *text, float sx, float sy);
 int GetCoinMilage(PlayerData *pd);
 class clRankLog;
-const char *get_title_name_global(clRankLog *mgr);
 extern clRankLog *g_rankLog;
 }
 

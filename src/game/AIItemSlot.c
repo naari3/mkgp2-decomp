@@ -1,3 +1,5 @@
+/* The CPU drivers' item slots (item to use, target, granted item, position
+ * and speed for each kart) and the enemy parameter table variant. */
 #include "game/ThinkBoxCreate.h"
 #include "game/AIItemSlot.h"
 

@@ -104,9 +104,9 @@ int clCab::Update()
     if (pad->IsPressed(0x401) == 1) {
         return -4;
     }
-    posData = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
+    posData = StrPcb_GetInstance()->GetReceivedPosData();
     if (pad->IsPressed(0x40) == 1) {
-        StrPcb_SetStatusBits(StrPcb_GetInstance(), 0xC, 0);
+        StrPcb_GetInstance()->SetStatusBits(0xC, 0);
     }
     return -2;
 }
@@ -116,7 +116,7 @@ clCab::~clCab()
     clInputJAMMA::SetSteeringCalibration(steer);
     clInputJAMMA::SetAccelCalibration(pedalRange[0].min);
     clInputJAMMA::SetBrakeCalibration(pedalRange[1].min);
-    StrPcb_SetPositionTarget(StrPcb_GetInstance(), (short)posData);
+    StrPcb_GetInstance()->SetPositionTarget((short)posData);
     g_backupData.steerCalib = steer;
     g_backupData.posCalib = posData;
     g_backupData.accelCalib = pedalRange[0].min;

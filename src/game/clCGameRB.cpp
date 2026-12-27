@@ -608,15 +608,15 @@ void clCGameRB::Draw() {
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             SINGLETON_INSTANCE(g_drawManager)->Dispatch();
             environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_SHAKE);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_ROULETTE);
+            SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_IRIS);
+            SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_SHAKE);
+            SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_FADE);
+        SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7F);
     }
 }
@@ -722,7 +722,7 @@ int clCGameRB::Update()
     SprSlot_ClearAll();
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
-    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
+    SINGLETON_INSTANCE(g_screenEffect)->Tick();
     if (finished) {
         if (resultFrames == 0) {
             if (won) {

@@ -86,7 +86,7 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
         TornadoEffect_SetWarpTransit(this->body, 1);
         ShadowBillboard_BeginBoostScale(this->shadow);
         if (this->isPlayer == 1) {
-            TransitionEffect_Start(camera_effect(), 0.25f, SCREENFX_SHAKE);
+            camera_effect()->Start(0.25f, SCREENFX_SHAKE);
             ShadowBillboard_SetHeightOffset(this->shadow, -3.0f);
         }
     }

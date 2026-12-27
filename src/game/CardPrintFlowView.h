@@ -1,7 +1,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clRsCardT1.h"
 extern "C" {
-#include "game/FlowPanel.h"
+#include "game/types/FlowPanel.h"
 #include "game/CardSession.h"
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"

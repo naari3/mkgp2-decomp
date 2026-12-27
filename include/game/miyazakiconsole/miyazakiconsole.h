@@ -89,6 +89,8 @@ struct Menu {
     unsigned int ReadInput();
     void Draw(int x, int y, unsigned char dim);
     void DeleteChildren();
+    void SetCallback(MenuCallback newCallback);
+    void AddItem(const char *name);
 };
 
 #endif

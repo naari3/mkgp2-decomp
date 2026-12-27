@@ -252,7 +252,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     driver.p->SetParticipantIndex(pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
-    KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
+    KartTuningEntry *tuning = GetEnemyParam()->GetKartTuningEntry(cup, round, id);
     if (tuning->runType % 2 == 1) {
         run.reset(new clEnemyRunType2(driver.p, tornado.p, kartId, pathId, characterId));
     } else {
@@ -355,11 +355,11 @@ void clEnemyThink::Update() {
                                   this->position.z);
         this->run.p->SetPosition(&exit.x);
         this->run.p->AddYaw(angle);
-        PhysicsState_RenewLine(this->run.p);
+        this->run.p->RenewLine();
         this->driver.p->ToggleLapSegment(-1);
         this->run.p->SetWarped(1);
     }
-    KartPhysics_UpdateSmoothing(this->run.p);
+    this->run.p->UpdateSmoothing();
     physics = this->run.p;
     physics->AddPush(this->steering.p->GetPush());
     SteerMgr *steering = this->steering.p;
@@ -371,7 +371,7 @@ void clEnemyThink::Update() {
     }
     ItemEffectBus *bus = this->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
-    this->Collide((KartDriver *)this->run.p->GetCollisionKartIdx());
+    this->Collide(this->run.p->GetCollidedKart());
     KCMatrix mat;
     KCMatrix *world = &mat;
     const float *baseRow = world->m[0];
@@ -381,8 +381,8 @@ void clEnemyThink::Update() {
         world->multiply<const float *&>(*rhs, row);
     }
     *world *= *(KCMatrix *)this->aux->GetMatrix();
-    *world *= *PhysicsState_GetOrientMatrixPtr(this->run.get());
-    AIPosition *pos = PhysicsState_GetPositionPtr(this->run.p);
+    *world *= *(KCMatrix *)this->run.get()->GetOrientMatrixPtr();
+    Vec3c *pos = this->run.p->GetPositionPtr();
     this->position.x = pos->x;
     this->position.y = pos->y;
     this->position.z = pos->z;
@@ -426,7 +426,7 @@ void clEnemyThink::Update() {
     }
     UpdateItemEffects();
     ItemEffectBus_TickTornadoCooldown(bus);
-    if (EnemyParam_IsDebugTextOn(GetEnemyParam())) {
+    if (GetEnemyParam()->IsDebugTextOn()) {
         int row = this->kartId + 0x14;
         float s = this->run.p->GetSpeed() / 1000.0f / 10.0f;
         int a = this->run.p->GetPath();
@@ -459,7 +459,7 @@ void clEnemyThink::PickRunChance() {
 
 int clEnemyThink::GetPathId() { return pathId; }
 
-KartDriver *clEnemyThink::GetDriver() { return (KartDriver *)driver.p; }
+KartDriver *clEnemyThink::GetDriver() { return driver.p; }
 
 int clEnemyThink::GetCollidedObject() {
     clEnemyRunInterface *phys = run.p;
@@ -633,7 +633,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
  * the target does. With the two reads written out (`driver.p->itemBus`, with
  * or without a local) the bus pointer is shared as well, one instruction
  * short; that form was held by `#pragma opt_common_subs off` until 12-24. */
-static inline KartDriver *ThinkDriver(clEnemyThink *think) { return (KartDriver *)think->driver.p; }
+static inline KartDriver *ThinkDriver(clEnemyThink *think) { return think->driver.p; }
 static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->itemBus; }
 
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {

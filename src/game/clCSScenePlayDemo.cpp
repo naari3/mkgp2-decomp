@@ -1,5 +1,6 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/KartModelFiles.h"
+#include "game/types/clEnemyParam.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
@@ -56,14 +57,14 @@ static inline void FillDemoItemList() {
     round = g_roundIndex;
     cup = g_cupId;
     mode = g_gameMode;
-    clEnemyParam_FillItemListIds(GetEnemyParam(), mode, cup, round);
+    GetEnemyParam()->FillItemListIds(mode, cup, round);
 }
 static inline int *GetDemoItemList() {
     int mode, cup, round;
     round = g_roundIndex;
     cup = g_cupId;
     mode = g_gameMode;
-    return AI_GetItemList(GetEnemyParam(), mode, cup, round, 0);
+    return GetEnemyParam()->GetItemList(mode, cup, round, 0);
 }
 
 #include "game/types/reg_args.h"
@@ -198,16 +199,16 @@ void DemoRace::Draw() {
             clItemBoxManager_Draw(ItemBoxManager_Get());
             DrawManager_FlushFrame();
             this->environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FLASH);
+            ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
+            ScreenEffect_Get()->RenderPass(SCREENFX_FLASH);
             if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawUIHelperIfActive();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_ROULETTE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
             this->scene->Render();
             HSD_LObjDeleteCurrentAll(0);
         }
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
         if (this->fade > 0.0f) {
             DebugDraw_ScreenFill(this->scene, 0, 0, 0, (int)(255.0f * this->fade), 0, 1.0f);
         }
@@ -286,7 +287,7 @@ unsigned char DemoRace::Tick() {
             }
         }
     }
-    TransitionEffect_Tick(ScreenEffect_Get());
+    ScreenEffect_Get()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {

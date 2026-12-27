@@ -1,4 +1,5 @@
 #include "game/FlowPanelMsg.h"
+#include "game/types/FlowPanel.h"
 #include "game/types/ResCtrl.h"
 #include "game/ChoicePanelClass.h"
 #include "game/NetJoin_private.h"
@@ -145,7 +146,7 @@ void clCSSceneNextRaceBT::Update() {
             waiter->BeginClose();
             clRankLog *log = RankLog_Get();
             if (log) {
-                RankLog_OnRoundComplete(log);
+                log->OnRoundComplete();
                 log->ResetRaceStagingState();
             }
             time = 0.0f;
@@ -233,7 +234,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     waiter = new clCSPartsContPlayerBT;
     waiter->SetLayer(1);
     panel = new FlowPanel;
-    FlowPanel_SetLayout(panel, FLOWMSG_PICTURE_18CF);
+    panel->SetLayout(FLOWMSG_PICTURE_18CF);
     panel->SetPos(320.0f, 180.0f);
     panel->autoClose = 0;
     panel->SetLayer(1);

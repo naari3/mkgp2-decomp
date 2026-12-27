@@ -24,12 +24,24 @@ enum ScreenEffectKind {
 extern "C" {
 #endif
 
+struct clScreenEffect *TransitionEffect_GetOrCreate(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+#ifndef TESINGLETON_OWN /* for units with their own teSingleton */
+#include "game/types/clScreenEffect.h"
+#endif
+extern "C" {
+#endif
+/* Methods of clScreenEffect (C++ calls the members), by the C names their symbols
+ * keep: the C units call these. */
 int TransitionEffect_Start(struct clScreenEffect *self, float duration, int mode);
 int TransitionEffect_SetQuadColor(struct clScreenEffect *self, int mode, float r, float g, float b, float alpha);
-struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 void TransitionEffect_RenderPass(struct clScreenEffect *self, int pass);
 void TransitionEffect_Tick(struct clScreenEffect *self);
-
 #ifdef __cplusplus
 }
 #endif

@@ -69,6 +69,10 @@ public:
     clScreenEffect();
     virtual ~clScreenEffect();
     static clScreenEffect *Create();
+    int Start(float duration, int mode);
+    int SetQuadColor(int mode, float r, float g, float b, float alpha);
+    void RenderPass(int pass);
+    void Tick();
 };
 extern "C" clScreenEffect *g_screenEffect;
 

@@ -585,7 +585,7 @@ int clCGameDK::Update()
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     NkUpdateIcons(icons);
-    TransitionEffect_Tick(ScreenEffect_Get());
+    ScreenEffect_Get()->Tick();
     if (g_raceEnded == 1) {
         if (x38 > 0) {
             x38--;
@@ -648,14 +648,14 @@ void clCGameDK::Draw()
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
         input->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }

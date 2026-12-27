@@ -17,7 +17,6 @@ class clRankLog;
 
 extern "C" {
 #include "game/RoundResult.h"
-#include "game/FlowPanel.h"
 #include "game/PlayStats.h"
 }
 
@@ -67,7 +66,7 @@ void clCSSceneNextRaceGP::Update() {
         if (time >= 30.0f) {
             time = 0.0f;
             state = STATE_MESSAGE;
-            FlowPanel_SetLayout(panel, FLOWMSG_PICTURE_18D1);
+            panel->SetLayout(FLOWMSG_PICTURE_18D1);
         }
         break;
     case STATE_MESSAGE:
@@ -106,7 +105,7 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
         g_cc150RaceCount++;
     }
     if (RankLog_Get()) {
-        RankLog_OnRoundComplete(RankLog_Get());
+        RankLog_Get()->OnRoundComplete();
         (RankLog_Get())->ResetRaceStagingState();
     }
     PlayStats_IncPlayCount();

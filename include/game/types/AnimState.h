@@ -32,6 +32,15 @@ struct AnimState {
 
 #ifdef __cplusplus
     AnimState(void *entries);
+    void Reset(void *entries);
+    void Init(AnimEntry *newEntries);
+    int Step();
+    void SetEnabledTimers(float t);
+    void SetGlobalScale(float scale);
+    float GetTotalScaleX();
+    float GetTotalScaleY();
+    float GetTotalScaleZ();
+    float GetTotalWeight();
 #endif
 };
 

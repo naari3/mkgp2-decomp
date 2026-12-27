@@ -353,8 +353,7 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
 }
 
 extern "C" {
-class clRankLog;
-extern unsigned char get_title_result(clRankLog *t, int *a, int *b, int *c);
+#include "game/types/clRankLog.h"
 
 #include "game/singleton/RankLog.h"
 
@@ -398,8 +397,6 @@ extern "C" {
 extern "C" {
 extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
-extern const char *get_title_name(clRankLog *, int, unsigned char, int, int);
-extern const char *get_title_name_global(clRankLog *);
 extern void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);
@@ -427,7 +424,7 @@ static inline bool RSDetail_Accept(ChoicePanel *d) {
 
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
     clRankLog *t = RankLog_Get();
-    if (s->titleChanged == 1 && t && get_title_result(t, &s->title, &s->rank, &s->character) == 1) {
+    if (s->titleChanged == 1 && t && t->GetTitleResult(&s->title, &s->rank, &s->character) == 1) {
         g_playerData.title = s->title;
         g_playerData.titleParam = s->rank;
         g_playerData.titleName = s->character;

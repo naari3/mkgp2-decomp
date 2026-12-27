@@ -61,10 +61,6 @@ static const int s_cupParam[8][3] = {
 
 #include "game/types/FxData.h"
 
-#include "game/types/Handle.h"
-
-#include "game/types/HandleF.h"
-
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
 extern "C" {
 int sResultSceneTopId = 122;

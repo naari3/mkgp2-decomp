@@ -125,7 +125,7 @@ int clGameMain::Update() {
     ret = scene->Update();
     log = RankLog_Get();
     if (log != 0) {
-        RankLog_UpdatePerFrame(log);
+        log->UpdatePerFrame();
     }
     return ret;
 }
@@ -168,7 +168,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     rec = RankLog_Get();
     if (rec != 0) {
         rec->initStartRace();
-        PlayerData_RefreshDerivedStats(rec);
+        rec->RefreshDerivedStats();
     }
     return new clGameMain;
 }

@@ -12,7 +12,6 @@
 #include "game/types/FlowPanel.h"
 
 extern "C" {
-#include "game/FlowPanel.h"
 #include "game/clGame.h"
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
@@ -80,7 +79,7 @@ void clCSSceneChangeSingle::Update() {
     bool pressed = MenuInput_Get()->held == 1;
     switch (state) {
     case STATE_INTRO:
-        FlowPanel_SetLayout(panel, FLOWMSG_NO_CHALLENGER);
+        panel->SetLayout(FLOWMSG_NO_CHALLENGER);
         panel->showBg = 0;
         state = STATE_MESSAGE;
         break;
