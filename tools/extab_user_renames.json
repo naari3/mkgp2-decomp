@@ -2187,7 +2187,7 @@
     "@1877": "lbl_8032112C",
     "@1878": "lbl_80321140"
   },
-  "src/game/clFlowKart_Init.c": {
+  "src/game/clFlowKart.cpp": {
     "SetPos__11TextManagerFff": "TexMgr_SetPos",
     "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
@@ -2268,7 +2268,7 @@
     "@302": "@etb_8000BD94",
     "@303": "@eti_800247A0"
   },
-  "src/game/EffectSteering.c": {
+  "src/game/EffectSteering.cpp": {
     "ResetWheel__11clCarObjectFv": "KartItem_ResetStrPcbToIdle",
     "SetWheelPosition__11clCarObjectFf": "KartItem_SetStrPcbIntensityFromSpeed",
     "SetWheelVibration__11clCarObjectFf": "KartItem_SetStrPcbVibrationLevel",
@@ -14218,7 +14218,7 @@
     "@57": "@etb_8000B974",
     "@58": "@eti_80024344"
   },
-  "src/game/DisplayBuffer.c": {
+  "src/game/DisplayBuffer.cpp": {
     "@8": "@etb_800174E4",
     "@9": "@eti_80028EBC",
     "@20": "@etb_800174EC",

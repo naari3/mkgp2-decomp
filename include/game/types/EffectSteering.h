@@ -2,7 +2,7 @@
 #define GAME_TYPES_EFFECTSTEERING_H
 
 /* The kart's steering-wheel effect (clEffectSteering in its debug text),
- * owned by clCarObject (car.cpp); members in game/EffectSteering.c. One
+ * owned by clCarObject (car.cpp); members in game/EffectSteering.cpp. One
  * clAction per effect type; `input` is the one running, picked by
  * initStandard from `inputMode`. */
 #include "game/AIOwn.h"

@@ -12,7 +12,7 @@ struct KartDriver;
 
 #include "game/types/Vec.h"
 
-/* The kart select flow scene (game/clFlowKart_Init.c). */
+/* The kart select flow scene (game/clFlowKart.cpp). */
 class clFlowKart : public clFlowProcess {
 public:
     virtual ~clFlowKart();
