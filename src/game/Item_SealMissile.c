@@ -107,7 +107,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
     float p0;
     int i;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(&w->target)));
+    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->target));
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sClampOffset);
     switch (self->step) {
@@ -134,7 +134,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         }
         break;
     case 2:
-        if (FinalLapCoinJump_CheckActiveForObject(*(void **)(&w->target))) {
+        if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
@@ -322,7 +322,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, 0.8f * KartFxParam_GetConst1p5(*(void **)(&w->target)));
+    Item_DecayVelocityScalar(self, 0.8f * KartFxParam_GetConst1p5(w->target));
 }
 
 
@@ -341,7 +341,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
     float p0;
     ItemEffectBus *bus;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(&w->target)));
+    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->target));
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sClampOffset59);
     switch (self->step) {
@@ -368,7 +368,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         }
         break;
     case 2:
-        if (FinalLapCoinJump_CheckActiveForObject(*(void **)(&w->target))) {
+        if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
@@ -506,7 +506,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f * KartFxParam_GetConst1p5(*(void **)(&w->target)));
+    Item_DecayVelocityScalar(self, 2.0f * KartFxParam_GetConst1p5(w->target));
 }
 
 /* Item_SealMissile_BounceSettle (0x801022E0): bounce-off/settle motion of a dropped item.
