@@ -95,7 +95,7 @@ extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
-struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
+struct RaceSound; extern RaceSound *g_raceSound;
 Vec3 g_suikaCamEye;
 Vec3 g_suikaCamInterest;
 #include "game/MemoryManager_Alloc.h"
@@ -311,7 +311,7 @@ static inline int GetChara() { return g_characterId; }
 
 #include "game/types/clCamera.h"
 #include "game/HudManager.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/clNormal3D.h"
 
 #include "game/types/ShotVec.h"
@@ -460,8 +460,8 @@ clCGameMR::clCGameMR() {
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
     checkpoints = new GoalLineSet(g_suikaBallFenceEdges);
     coins = 0;
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
 }
@@ -473,9 +473,9 @@ clCGameMR::~clCGameMR()
         delete this->coinBurst;
         FreeBufs(this);
         SoundMgr_Stop(0x24);
-        if (g_weatherSystem != 0) {
-            delete g_weatherSystem;
-            g_weatherSystem = 0;
+        if (g_raceSound != 0) {
+            delete g_raceSound;
+            g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
         delete this->scene;
@@ -683,8 +683,8 @@ int clCGameMR::Update()
         }
         this->state++;
     }
-    if (g_weatherSystem != 0) {
-        g_weatherSystem->Update();
+    if (g_raceSound != 0) {
+        g_raceSound->Update();
     }
     return -2;
 }

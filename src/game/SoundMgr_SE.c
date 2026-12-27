@@ -3,13 +3,13 @@
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
 extern int SoundMgr_Stop(unsigned int id);
-extern void WeatherSystem_CountDuckLoopBF(int on);
+extern void RaceSound_CountDuckLoopBF(int on);
 
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
 {
     if (id != 0) {
         if (id == 0xbf) {
-            WeatherSystem_CountDuckLoopBF(0);
+            RaceSound_CountDuckLoopBF(0);
         } else {
             if (channel > 0) {
                 id |= (channel & 0xf) << 27;
@@ -71,7 +71,7 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
         return;
     }
     if (se == 0xBF) {
-        WeatherSystem_CountDuckLoopBF(1);
+        RaceSound_CountDuckLoopBF(1);
         return;
     }
     if (ch > 0) {

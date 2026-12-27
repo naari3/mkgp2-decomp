@@ -91,7 +91,7 @@ unsigned char LakituStart::UpdateCountdown() {
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
             SyncSlot_GetHostSend()->choice.bytes.phase = 3;
-        } else WeatherSystem_StartRace();
+        } else RaceSound_StartRace();
     }
     if (this->frame < 120.0f) {
         if (this->phase < LAKITU_PHASE_DROP) {

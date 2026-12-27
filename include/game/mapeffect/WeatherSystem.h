@@ -3,9 +3,9 @@
 
 /* The race BGM / ambience controller and its sound-effect wrappers
  * (src/game/mapeffect/WeatherSystem.cpp). The SoundMgr_* functions forward
- * to ClSound unless g_weatherSystem is missing or muted. Only the
+ * to ClSound unless g_raceSound is missing or muted. Only the
  * functions other files call are declared here; the object itself is in
- * game/types/WeatherSystem.h.
+ * game/types/RaceSound.h.
  *
  * SoundMgr_IsActive is declared as its callers read it (the low byte);
  * WeatherSystem.c defines it returning int and so does not include this
@@ -18,17 +18,17 @@
 extern "C" {
 #endif
 
-struct WeatherSystem;
+struct RaceSound;
 
 /* Race events. */
-void WeatherSystem_StartRace(void);
-void WeatherSystem_OnLap(void);
-void WeatherSystem_OnFinalLap(void);
-void WeatherSystem_OnFinish(unsigned char on);
-void WeatherSystem_SetReverseWarning(unsigned char on);
-void WeatherSystem_SetDuckLoopA8(unsigned char on);
-void WeatherSystem_SetDuckLoopCA(unsigned char on);
-void WeatherSystem_CountDuckLoopBF(unsigned char on);
+void RaceSound_StartRace(void);
+void RaceSound_OnLap(void);
+void RaceSound_OnFinalLap(void);
+void RaceSound_OnFinish(unsigned char on);
+void RaceSound_SetReverseWarning(unsigned char on);
+void RaceSound_SetDuckLoopA8(unsigned char on);
+void RaceSound_SetDuckLoopCA(unsigned char on);
+void RaceSound_CountDuckLoopBF(unsigned char on);
 
 /* Sound effects. */
 int SoundMgr_PlaySE(int sound_id);
@@ -55,8 +55,8 @@ int SoundMgr_Calc3DParams(unsigned int id, const void *position, unsigned char *
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct WeatherSystem;
-extern struct WeatherSystem *g_weatherSystem;
+struct RaceSound;
+extern struct RaceSound *g_raceSound;
 #ifdef __cplusplus
 }
 #endif

@@ -34,7 +34,7 @@ float g_taFinishTime = 10000.0f;
 class clRankLog;
 class clCarObject;
 struct PathManager;
-struct WeatherSystem;
+struct RaceSound;
 class clShadow;
 /* One recorded frame of the time-attack ghost (16 bytes). */
 struct TaGhostFrame {
@@ -163,7 +163,7 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 
 extern "C" {
 #include "game/clGameBattle.h"
-extern struct WeatherSystem *g_weatherSystem;
+extern struct RaceSound *g_raceSound;
 #include "game/clGameMain.h"
 /* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
 TaGhostFrame *g_taGhostCursor;
@@ -335,7 +335,7 @@ clGameTimeAttack::clGameTimeAttack() {
     hud->SetTotalLaps(g_totalLaps);
     ProcessSystemTick("OK TIME setting!");
     CourseBgm_Load();
-    if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
+    if (!g_raceSound) g_raceSound = new RaceSound(1);
     g_taItemUseCooldown = 0;
     g_taBoostItemsLeft = 3;
     PreloadItemResources(0x17);
@@ -371,9 +371,9 @@ clGameTimeAttack::clGameTimeAttack() {
 clGameTimeAttack::~clGameTimeAttack()
 {
 
-    if (g_weatherSystem != 0) {
-        delete g_weatherSystem;
-        g_weatherSystem = 0;
+    if (g_raceSound != 0) {
+        delete g_raceSound;
+        g_raceSound = 0;
     }
     Frame_SetHook(0, 0);
     delete g_taGhostCar;
@@ -594,7 +594,7 @@ int clGameTimeAttack::Update()
             g_raceTimeRemaining = 0.0f;
             hud->ShowTimeUp();
             g_sceneTransitionTimer = 180;
-            WeatherSystem_OnFinish(0);
+            RaceSound_OnFinish(0);
         }
     }
     Tachometer_RenderDigits();
@@ -641,16 +641,16 @@ int clGameTimeAttack::Update()
             }
             hud->ShowFinish();
             scene->SetMode(1);
-            WeatherSystem_OnFinish(1);
+            RaceSound_OnFinish(1);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             ++finishFrames;
             g_taFinishTime = g_totalRaceTime;
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
-                WeatherSystem_OnFinalLap();
+                RaceSound_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(lapBanner);
-            } else WeatherSystem_OnLap();
+            } else RaceSound_OnLap();
             clRankLog *stats = RankLog_Get();
             if (stats) stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             g_lapChangePending = 0;
@@ -664,7 +664,7 @@ int clGameTimeAttack::Update()
     }
     hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxManager_Get());
-    if (g_weatherSystem) g_weatherSystem->Update();
+    if (g_raceSound) g_raceSound->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;
 }

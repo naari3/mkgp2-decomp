@@ -1,4 +1,4 @@
-/* The race sound controller g_weatherSystem (BGM, ambience, weather) and
+/* The race sound controller g_raceSound (BGM, ambience, weather) and
  * the SoundMgr_ front end that the rest of the game calls: each wrapper does
  * nothing while the controller does not exist, and the SE starters are
  * suppressed while it is muted.
@@ -11,7 +11,7 @@
  * karts, OnLap / OnFinalLap at a lap change, OnFinish(first place) at the
  * goal, SetReverseWarning from Lakitu's reverse-driving flag (SE 0x47).
  * Commands 6, 7 and 8 (item states and SE 0xBF) are not understood yet. */
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/GameIds.h"
 
 #include "game/types/Vec.h"
@@ -36,7 +36,7 @@ extern void clStream_fade(int, int);
 
 #include "game/clGame.h"
 unsigned char g_weatherFirstUpdatePending = 1;
-WeatherSystem *g_weatherSystem;
+RaceSound *g_raceSound;
 /* the two BGM streams of each cup */
 static const int kBgmIdList_Cup1[2] = { BGM_STG1, BGM_STG1_S };
 static const int kBgmIdList_Cup2[2] = { BGM_STG2, BGM_STG2_S };
@@ -70,7 +70,7 @@ extern int ClSound_Stop(unsigned int id);
 extern int ClSound_FadeOut(unsigned int id, unsigned char step);
 extern int ClSound_Calc3DParams(unsigned int id, const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
-/* WeatherSystem::Command's commands, one per wrapper below. */
+/* RaceSound::Command's commands, one per wrapper below. */
 enum WeatherCommand {
     WCMD_START_RACE = 0,
     WCMD_STOP = 1,
@@ -92,10 +92,10 @@ enum WeatherBgmRequest {
     WBGM_LAP = 3,         /* lap jingle (SE 0x49) */
     WBGM_FINAL_LAP = 4,   /* start the final-lap stream, fade the course one */
     WBGM_FINISH = 5,      /* SE 0x1E, fade everything */
-    WBGM_FINISH_ON = 6    /* the same with SE 0x1C (WeatherSystem_OnFinish(1)) */
+    WBGM_FINISH_ON = 6    /* the same with SE 0x1C (RaceSound_OnFinish(1)) */
 };
 
-WeatherSystem::WeatherSystem(unsigned char kind) {
+RaceSound::RaceSound(unsigned char kind) {
     this->kind = kind;
     volume = ClSound_CardVolumeLevel(-1);
     switch (g_cupId) {
@@ -125,7 +125,7 @@ WeatherSystem::WeatherSystem(unsigned char kind) {
     g_weatherFirstUpdatePending = 1;
 }
 
-WeatherSystem::~WeatherSystem() {
+RaceSound::~RaceSound() {
     ClSound_Stop(0x40000050);
     ClSound_Stop(0x40000051);
     if (bgm) {
@@ -145,186 +145,186 @@ WeatherSystem::~WeatherSystem() {
     ClSound_FadeOutGroup(7, 5);
 }
 
-void WeatherSystem_StartRace(void) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_START_RACE, 0);
+void RaceSound_StartRace(void) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_START_RACE, 0);
     }
 }
 
-void WeatherSystem_OnLap(void) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_LAP, 0);
+void RaceSound_OnLap(void) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_LAP, 0);
     }
 }
 
-void WeatherSystem_OnFinalLap(void) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_FINAL_LAP, 0);
+void RaceSound_OnFinalLap(void) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_FINAL_LAP, 0);
     }
 }
 
-void WeatherSystem_OnFinish(unsigned char on) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_FINISH, on != 0);
+void RaceSound_OnFinish(unsigned char on) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_FINISH, on != 0);
     }
 }
 
-void WeatherSystem_SetReverseWarning(unsigned char on) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_REVERSE_WARNING, on != 0);
+void RaceSound_SetReverseWarning(unsigned char on) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_REVERSE_WARNING, on != 0);
     }
 }
 
 /* The next three start/stop the looping SEs 0xA8, 0xCA and 0xBF (counted:
  * 0xBF plays while any request is open); Update fades them in
  * and out and ducks the BGM under them. */
-void WeatherSystem_SetDuckLoopA8(unsigned char on) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_DUCK_LOOP_A8, on != 0);
+void RaceSound_SetDuckLoopA8(unsigned char on) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_DUCK_LOOP_A8, on != 0);
     }
 }
 
-void WeatherSystem_SetDuckLoopCA(unsigned char on) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_DUCK_LOOP_CA, on != 0);
+void RaceSound_SetDuckLoopCA(unsigned char on) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_DUCK_LOOP_CA, on != 0);
     }
 }
 
-void WeatherSystem_CountDuckLoopBF(unsigned char on) {
-    if (g_weatherSystem) {
-        g_weatherSystem->Command(WCMD_DUCK_LOOP_BF, on != 0);
+void RaceSound_CountDuckLoopBF(unsigned char on) {
+    if (g_raceSound) {
+        g_raceSound->Command(WCMD_DUCK_LOOP_BF, on != 0);
     }
 }
 
 int SoundMgr_PlaySE(int sound_id) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted != 0) {
+    if (g_raceSound->muted != 0) {
         return 1;
     }
     return SoundMgr_Play(sound_id);
 }
 
 int SoundMgr_FadeOut(unsigned int id, unsigned char step) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
     return ClSound_FadeOut(id, step);
 }
 
 int SoundMgr_Stop(unsigned int id) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
     return ClSound_Stop(id);
 }
 
 int SoundMgr_IsActive(unsigned int id) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
     return ClSound_IsActive(id);
 }
 
 int SoundMgr_IsReady(unsigned int id) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 0;
     }
     return ClSound_IsReady(id);
 }
 
 int SoundMgr_SetPosXYZ(unsigned int id, float x, float y, float z) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetPosXYZ(id, x, y, z);
 }
 
 int SoundMgr_SetPos(unsigned int id, const void *pos) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetPos(id, pos);
 }
 
 int SoundMgr_SetPosNearest(unsigned int id, const void *points, int count) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetPosNearest(id, points, count);
 }
 
 int SoundMgr_SetVolumeScale(unsigned int id, float scale) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetVolumeScale(id, scale);
 }
 
 int SoundMgr_SetVolume(unsigned int id, int volume) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetVolume(id, volume);
 }
 
 int SoundMgr_SetPan(unsigned int id, unsigned char pan) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetPan(id, pan);
 }
 
 int SoundMgr_SetSurround(unsigned int id, unsigned char surround) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetSurround(id, surround);
 }
 
 int SoundMgr_SetPitch(unsigned int id, unsigned short pitch) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
-    if (g_weatherSystem->muted) {
+    if (g_raceSound->muted) {
         return 1;
     }
     return ClSound_SetPitch(id, pitch);
 }
 
 int SoundMgr_Calc3DParams(unsigned int id, const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround) {
-    if (g_weatherSystem == 0) {
+    if (g_raceSound == 0) {
         return 0;
     }
     return ClSound_Calc3DParams(id, position, volume, pan, surround);
 }
 
-void WeatherSystem::Command(unsigned int cmd, int on) {
+void RaceSound::Command(unsigned int cmd, int on) {
     if (this->bgm == 0) return;
     switch (cmd) {
     case WCMD_START_RACE:
@@ -356,7 +356,7 @@ void WeatherSystem::Command(unsigned int cmd, int on) {
         if (on != 0) {
             SoundMgr_PlaySE(0x47);
         } else {
-            if (g_weatherSystem != 0) ClSound_Stop(0x47);
+            if (g_raceSound != 0) ClSound_Stop(0x47);
         }
         break;
     case WCMD_DUCK_LOOP_A8:
@@ -383,7 +383,7 @@ static inline void KartPosition(KartDriver *k, Vec *p) {
     p->y=KartDriver_GetKartRootMtx(k)[7];
     p->z=KartDriver_GetKartRootMtx(k)[11];
 }
-void WeatherSystem::Update() {
+void RaceSound::Update() {
     if (g_weatherFirstUpdatePending) {
         int i;
         g_weatherFirstUpdatePending=0;

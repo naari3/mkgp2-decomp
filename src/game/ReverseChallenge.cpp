@@ -28,7 +28,7 @@ extern "C" {
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
+struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 
@@ -143,7 +143,7 @@ struct RCPlayerCar : CarObject {
 };
 #include "game/types/KartDriver.h"
 #include "game/HudManager.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 
 struct RCDirLine {
     Vec3 a;
@@ -243,8 +243,8 @@ clCGameWC::clCGameWC() {
     car->SetReverse(1);
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
 }
@@ -411,8 +411,8 @@ int clCGameWC::Update()
         }
         resultFrame++;
     }
-    if (g_weatherSystem != 0) {
-        g_weatherSystem->Update();
+    if (g_raceSound != 0) {
+        g_raceSound->Update();
     }
     return -2;
 }
@@ -451,9 +451,9 @@ void clCGameWC::Draw()
 
 clCGameWC::~clCGameWC()
 {
-        if (g_weatherSystem) {
-            delete g_weatherSystem;
-            g_weatherSystem = 0;
+        if (g_raceSound) {
+            delete g_raceSound;
+            g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
         delete scene;

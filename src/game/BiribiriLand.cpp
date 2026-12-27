@@ -1,6 +1,6 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/LakituStart.h"
@@ -422,8 +422,8 @@ int clCGamePC::Update()
         }
         this->resultTimer++;
     }
-    if (g_weatherSystem) {
-        g_weatherSystem->Update();
+    if (g_raceSound) {
+        g_raceSound->Update();
     }
     return -2;
 }
@@ -484,9 +484,9 @@ static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles)
 clCGamePC::~clCGamePC()
 {
     {
-        if (g_weatherSystem) {
-            delete g_weatherSystem;
-            g_weatherSystem = 0;
+        if (g_raceSound) {
+            delete g_raceSound;
+            g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
         delete this->scene;
@@ -529,7 +529,7 @@ struct BLPlayerCar : CarObject {
 };
 #include "game/types/KartDriver.h"
 #include "game/HudManager.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/clNormal3D.h"
 
 struct BLObstacles {
@@ -627,8 +627,8 @@ clCGamePC::clCGamePC() {
     PreloadEffectResources(0xA);
     obstacles = (BiribiriObstacles *)new BLObstacles;
     goal = new BLGoalLine;
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
 }

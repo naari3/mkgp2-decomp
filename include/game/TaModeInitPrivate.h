@@ -49,7 +49,7 @@ void operator delete(void *);
 
 #include "game/types/ItemSelect.h"
 
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 
 #include "game/HudManager.h"
 
@@ -88,7 +88,7 @@ extern unsigned char g_lapChangePending;
 extern int g_totalLaps;
 extern float g_raceTimeRemaining;
 extern float g_lapBonusTimeDelta;
-extern WeatherSystem *g_weatherSystem;
+extern RaceSound *g_raceSound;
 extern int g_raceFrameCounterLo2digits;
 extern HudManager *g_raceHud;
 extern unsigned char g_fullThrottleHoldFlag;

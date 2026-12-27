@@ -92,7 +92,7 @@ clGameBattle::clGameBattle()
 #include "game/types/AISystem.h"
 #include "game/HudManager.h"
 #include "game/types/ItemSelect.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/ItemShowcase.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/KartDriver.h"
@@ -393,7 +393,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK TIME setting!");
     self->hud->SetTotalLaps(g_totalLaps);
     CourseBgm_Load();
-    if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
+    if (!g_raceSound) g_raceSound = new RaceSound(1);
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
     g_raceFrameCounterLo2digits = 0;
@@ -469,9 +469,9 @@ clGameBattle::~clGameBattle() {
     VoiceSystem_Shutdown();
     g_battleLoadDone = 0;
     if (g_currentSceneState != SYNC_RACE_ENTER) {
-        if (g_weatherSystem) {
-            delete g_weatherSystem;
-            g_weatherSystem = 0;
+        if (g_raceSound) {
+            delete g_raceSound;
+            g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
         if (this->finalObject) {
@@ -771,10 +771,10 @@ int clGameBattle::Update()
     if (n != g_vsSyncPhase) {
         g_vsSyncPhase = n;
         if (n == 3) {
-            WeatherSystem_StartRace();
+            RaceSound_StartRace();
         }
         if (n == 4) {
-            WeatherSystem_OnFinalLap();
+            RaceSound_OnFinalLap();
         }
     }
 
@@ -1034,7 +1034,7 @@ int clGameBattle::Update()
             }
             g_sceneTransitionTimer = 0xB4;
             g_raceTimeRemaining = 0.0f;
-            WeatherSystem_OnFinish(0);
+            RaceSound_OnFinish(0);
             VoiceSystem_StartGoalFanfare();
         }
     }
@@ -1077,9 +1077,9 @@ int clGameBattle::Update()
             scene->SetMode(1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(flag, g_playerRenderObj);
-                WeatherSystem_OnFinish(1);
+                RaceSound_OnFinish(1);
             } else {
-                WeatherSystem_OnFinish(0);
+                RaceSound_OnFinish(0);
             }
             g_carObjects[g_vsMyPcb]->PlayCoinResultSE(g_finalRacePosition);
             g_raceEnded = 1;
@@ -1093,7 +1093,7 @@ int clGameBattle::Update()
             if (g_finalLapBannerShown) {
                 LapBannerScene_TriggerBannerAnim(lapBanner);
             } else {
-                WeatherSystem_OnLap();
+                RaceSound_OnLap();
             }
             stats = RankLog_Get();
             if (stats != 0) {
@@ -1108,8 +1108,8 @@ int clGameBattle::Update()
     hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxManager_Get());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem != 0) {
-        g_weatherSystem->Update();
+    if (g_raceSound != 0) {
+        g_raceSound->Update();
     }
     if (g_isCommHost) {
         /* host: publish each kart's next roulette value */

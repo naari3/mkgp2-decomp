@@ -22,7 +22,7 @@ extern int g_finalRacePosition;
 extern unsigned char g_finalLapBannerShown;
 extern int g_raceResultCode;
 extern unsigned char g_lapChangePending;
-extern WeatherSystem *g_weatherSystem;
+extern RaceSound *g_raceSound;
 extern unsigned char g_ezTopUseMenuSystem;
 
 void SetSyncTarget(int target);
@@ -45,13 +45,13 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void WeatherSystem_OnFinish(int flag);
+void RaceSound_OnFinish(int flag);
 #include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
-void WeatherSystem_OnFinalLap(void);
-void WeatherSystem_OnLap(void);
+void RaceSound_OnFinalLap(void);
+void RaceSound_OnLap(void);
 void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
 void CoinSystem_TimedUpdate(void);
 }
