@@ -25,7 +25,7 @@ inline int ItemStateBlock::TryStart(int itemId, void *source) { /* 0x800512E4 si
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
 static inline void TryStartBossGrab(ItemStateBlock *self, void *source, int idx) {
     clPlayCamera *bb2;
-    ItemEffect_BossGrab(self->guard.get(), &self->owner->movement->orientation, source, sBossGrabItems[idx].valA);
+    ItemEffect_BossGrab(self->guard.get(), &self->owner->movement->orientation, source, sBossGrabItems[idx].duration);
     bb2 = self->owner->camera.get();
     PlayCamera_SetHoldMode(bb2, 4);
     {
@@ -55,8 +55,8 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *source, int idx)
         m4->movementOffset.y = 0.0f;
         m4->movementOffset.z = 0.0f;
     }
-    self->activeId = sBossGrabItems[idx].valB;
-    self->activeFlag = sBossGrabItems[idx].valC;
+    self->activeId = sBossGrabItems[idx].activeId;
+    self->activeFlag = sBossGrabItems[idx].activeFlag;
 }
 inline int ItemStateBlock::TryStartByCategory(int itemId, void *source) { /* 0x80051304 size:0x344  TryStartByCategory__14ItemStateBlockFiPv */
     int idx;
@@ -130,8 +130,8 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *source) { /* 0x8
             vt.z = fz;
         }
         PlayCamera_SetFixedPosition(bb, &vt);
-        this->activeId = sTornadoItems[idx].valA;
-        this->activeFlag = sTornadoItems[idx].valB;
+        this->activeId = sTornadoItems[idx].activeId;
+        this->activeFlag = sTornadoItems[idx].activeFlag;
         return 0;
     }
     idx = ItemTable_Find(sBossGrabItems, 0x1, itemId);
@@ -235,7 +235,7 @@ inline void ItemStateBlock::Explosion(int idx, const void *source) { /* 0x800516
         p.z = fz;
     }
     PlayCamera_SetFixedPosition(bb, &p);
-    *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sExplosionItems[idx].valA;
+    *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sExplosionItems[idx].activeId;
 }
 
 /* Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv: matched 2026-11-10, see regalloc_patterns §83
@@ -270,19 +270,19 @@ inline void ItemStateBlock::Trap(int idx, void *source) { /* 0x80051834 size:0x2
                 if (t2 + sum < 0.0f) scale = -1.0f;
             }
         }
-        scale *= sTrapItems[idx].scaleB;
+        scale *= sTrapItems[idx].slipScale;
     }
     {
         KartMovement *mv = this->owner->movement.get();
         Vec3c v;
         ItemGetVelocity(&v, mv);
         Proj_scale(&v.x, 1.0f / 60.0f);
-        Proj_scale(&v.x, sTrapItems[idx].scaleA);
-        ItemEffectDamp_TryArm(this->guard.get(), &v, sTrapItems[idx].mode, mv->yaw, scale);
+        Proj_scale(&v.x, sTrapItems[idx].velocityScale);
+        ItemEffectDamp_TryArm(this->guard.get(), &v, sTrapItems[idx].timer, mv->yaw, scale);
     }
     {
         this->owner->driver->itemBus->slipYawRate = scale;
-        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sTrapItems[idx].valC;
+        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sTrapItems[idx].activeId;
     }
 }
 
@@ -297,10 +297,10 @@ inline void ItemStateBlock::Projectile(int idx, void *source) { /* 0x80051A70 si
     ItemGetVelocity(&ownVelocity, mv);
     Proj_scale(&d.x, KI_len3(&ownVelocity.x));
     Proj_scale(&d.x, 1.0f / 60.0f);
-    Proj_scale(&d.x, sProjectileItems[idx].scaleA);
-    ItemEffectImpact_TryArm(this->guard.get(), &d, &this->owner->movement->orientation, sProjectileItems[idx].mode8);
+    Proj_scale(&d.x, sProjectileItems[idx].velocityScale);
+    ItemEffectImpact_TryArm(this->guard.get(), &d, &this->owner->movement->orientation, sProjectileItems[idx].timer);
     {
-        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sProjectileItems[idx].valC;
+        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sProjectileItems[idx].activeId;
     }
 }
 

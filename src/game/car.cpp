@@ -161,37 +161,27 @@ short g_itemsUsableUnderTibikkoGunya[14] = {
 };
 
 
-/* item category tables inside the sSpeedCurves rodata blob
- * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
- *  +0x1f18 stride 0xc x1, +0x1f24 stride 0x10 x1) */
-typedef struct ItemCatEntry12 {
+/* The item tables CarObject's item state block looks an item up in (by id,
+ * ItemTable_Find); activeId / activeFlag go to ItemStateBlock::activeId and
+ * activeFlag. */
+typedef struct ExplosionItem {
     int id;                            /* 0x0 */
-    int valA;                          /* 0x4 */
-    int valB;                          /* 0x8 */
-} ItemCatEntry12;
+    int activeId;                      /* 0x4 */
+    int activeFlag;                    /* 0x8 */
+} ExplosionItem;
 
 typedef struct TornadoItem {
     int id;
-    int valA;
-    int valB;
+    int activeId;
+    int activeFlag;
 } TornadoItem;
 
-typedef struct ItemCatEntry16 {
+typedef struct BossGrabItem {
     int id;                            /* 0x0 */
-    int valA;                          /* 0x4 */
-    int valB;                          /* 0x8 */
-    int valC;                          /* 0xc */
-} ItemCatEntry16;
-
-typedef struct ItemCatEntry20 {
-    int id;                            /* 0x0 */
-    char pad_0x4[0x10];                /* stride 0x14 */
-} ItemCatEntry20;
-
-typedef struct ItemCatEntry24 {
-    int id;                            /* 0x0 */
-    char pad_0x4[0x14];                /* stride 0x18 */
-} ItemCatEntry24;
+    int duration;                      /* 0x4: ItemEffect_BossGrab's */
+    int activeId;                      /* 0x8 */
+    int activeFlag;                    /* 0xc */
+} BossGrabItem;
 
 /* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
 typedef struct IdFlagPair {
@@ -334,21 +324,21 @@ typedef struct ObstacleHitEvent {
 
 /* trap effect table entry (stride 0x18, sTrapItems) */
 typedef struct TrapFxEntry {
-    int id;             /* 0x0 */
-    float scaleA;       /* 0x4: TryArm vector scale */
-    float scaleB;       /* 0x8: bus scale factor */
-    int mode;           /* 0xc */
-    int valC;           /* 0x10 */
-    int valD;           /* 0x14 */
+    int id;               /* 0x0 */
+    float velocityScale;  /* 0x4: the kart's velocity, scaled for ItemEffectDamp_TryArm */
+    float slipScale;      /* 0x8: the slip yaw rate's factor */
+    int timer;            /* 0xc: ItemEffectDamp_TryArm's */
+    int activeId;         /* 0x10 */
+    int activeFlag;       /* 0x14 */
 } TrapFxEntry;
 
 /* projectile effect table entry (stride 0x14, sProjectileItems) */
 typedef struct ProjFxEntry {
-    int id;             /* 0x0 */
-    float scaleA;       /* 0x4 */
-    int mode8;          /* 0x8 */
-    int valC;           /* 0xc */
-    int valD;           /* 0x10 */
+    int id;               /* 0x0 */
+    float velocityScale;  /* 0x4: the push, scaled for ItemEffectImpact_TryArm */
+    int timer;            /* 0x8: ItemEffectImpact_TryArm's */
+    int activeId;         /* 0xc */
+    int activeFlag;       /* 0x10 */
 } ProjFxEntry;
 
 /* 0x1EC-byte hit event record built on the stack and dispatched virtually:
@@ -516,7 +506,7 @@ static const TrapFxEntry sTrapItems[11] = {
     {284, 0.5f, 24.0f, 60, -1, -1},
     {97, 0.5f, 24.0f, 30, -1, -1},
 };
-static const ItemCatEntry12 sExplosionItems[9] = {
+static const ExplosionItem sExplosionItems[9] = {
     {112, -1, -1},
     {76, -1, -1},
     {99, -1, -1},
@@ -530,7 +520,7 @@ static const ItemCatEntry12 sExplosionItems[9] = {
 static const TornadoItem sTornadoItems[1] = {
     {79, -1, -1},
 };
-static const ItemCatEntry16 sBossGrabItems[1] = {
+static const BossGrabItem sBossGrabItems[1] = {
     {107, 60, -1, -1},
 };
 /* The items CarObject::HandleItemEffect takes on (321 and 322 have no names yet). */
