@@ -116,7 +116,7 @@ clCamera::clCamera(const char *name) {
             cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);
             farClip = HSD_CObjGetFar(cobj);
-            if (HSD_CObjGetProjectionType(cobj) == 1) {
+            if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
                 float aspect = HSD_CObjGetAspect(cobj);
                 Frustum_Build(&frustum, 0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip,
                             farClip);
@@ -275,7 +275,7 @@ int clCamera::SetPerspective(float fov, float aspectIn) {
         return 0;
     }
     HSD_CObjSetPerspective(this->cobj, fov, aspectIn);
-    if (HSD_CObjGetProjectionType(this->cobj) == 1) {
+    if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
         aspect = HSD_CObjGetAspect(this->cobj);
         Frustum_Build(&this->frustum, 0.017453292f * HSD_CObjGetFov(this->cobj), aspect,
                     this->nearClip, this->farClip);
@@ -342,7 +342,7 @@ int clCamera::SetFarClip(float farPlane)
         return 0;
     }
     this->farClip = farPlane;
-    if (HSD_CObjGetProjectionType(this->cobj) == 1) {
+    if (HSD_CObjGetProjectionType(this->cobj) == PROJ_PERSPECTIVE) {
         aspect = HSD_CObjGetAspect(this->cobj);
         Frustum_Build(&this->frustum, 0.017453292f * HSD_CObjGetFov(this->cobj),
                     aspect, this->nearClip, this->farClip);

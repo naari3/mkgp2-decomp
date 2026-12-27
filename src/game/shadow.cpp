@@ -83,12 +83,12 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     HSD_ShadowSetLObj(m_shadow, m_lobj);
     switch (m_lobj->flags & 3) {
     case 1:
-        HSD_CObjSetProjectionType(m_shadow->cobj, 3);
+        HSD_CObjSetProjectionType(m_shadow->cobj, PROJ_ORTHO);
         DebugPrintf("LOBJ_INFINITE\n");
         break;
     case 2:
     case 3:
-        HSD_CObjSetProjectionType(m_shadow->cobj, 2);
+        HSD_CObjSetProjectionType(m_shadow->cobj, PROJ_FRUSTUM);
         DebugPrintf("LOBJ_POINT or SPOT\n");
         break;
     default:

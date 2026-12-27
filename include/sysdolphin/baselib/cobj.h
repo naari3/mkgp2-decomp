@@ -6,6 +6,12 @@
  * incomplete here, sysdolphin's Vec3 is the game's struct Vec, a Mtx /
  * MtxPtr is float (*)[4], and bool is int. */
 
+/* HSD_CObjGetProjectionType / HSD_CObjSetProjectionType: sysdolphin's
+ * values. */
+#define PROJ_PERSPECTIVE 1
+#define PROJ_FRUSTUM 2
+#define PROJ_ORTHO 3
+
 #ifdef __cplusplus
 extern "C" {
 #endif
