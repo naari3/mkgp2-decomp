@@ -865,7 +865,7 @@ extern signed char g_coinStreakCount;
 typedef struct VoiceSpeaker {
     int priority;
     KartDriver *kart;
-    unsigned char flag;
+    unsigned char shielded; /* the hit was blocked, deflected or held: no follow-up line */
     unsigned char pad09[7];
 } VoiceSpeaker;
 VoiceQueueEntry g_voiceQueue[64];
@@ -1035,11 +1035,11 @@ void VoiceIntro_PushRaceStart(void);
 short Voice_LookupCharacterLine(int course, int kart, short variant);
 float VoiceQueue_GetRemainingSeconds(void);
 int VoiceQueue_PushSimple(short id, short priority);
-unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
+unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush);
 int VoiceStream_Poll(void);
 void RaceVoice_OnItemMove(void *pos);
 void VoiceSystem_StartGoalFanfare(void);
-int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char flag);
+int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char shielded);
 int RaceVoice_MarkAnnounced(KartDriver *kart);
 int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b);
 int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target);
@@ -1075,7 +1075,7 @@ static inline void ResetVoiceQueue(void) {
     for (i = 0; i < 64; i++) {
         g_voiceQueue[i].id = 0;
         g_voiceQueue[i].priority = -1;
-        g_voiceQueue[i].flag = 0;
+        g_voiceQueue[i].samePriorityOnly = 0;
     }
     g_voiceQueueHead = 0;
     g_voiceQueueTail = 0;
@@ -1085,7 +1085,7 @@ static inline unsigned char VoiceQueue_CanPush(short priority, unsigned char flu
     VoiceQueueEntry *last;
     if (priority > 0 && g_voiceQueueHead != 0) {
         last = &g_voiceQueue[g_voiceQueueHead - 1];
-        if (last->flag) {
+        if (last->samePriorityOnly) {
             if (last->priority != priority) {
                 return 0;
             }
@@ -1328,7 +1328,7 @@ int VoiceSystem_Init(void) {
     g_voiceStreamTime = now;
     g_coinStreakLastTime = now;
     g_voiceCallStateTime = now;
-    g_voiceSpeaker.flag = 0;
+    g_voiceSpeaker.shielded = 0;
     g_voiceSystemInitDone = 1;
     g_voiceRaceStartLatched = 0;
     g_voiceBoostCallPlayed = 0;
@@ -1534,7 +1534,7 @@ int Race_PerFrameTickAndAudio(void) {
     }
     g_voiceSpeaker.priority = -1;
     g_voiceSpeaker.kart = 0;
-    g_voiceSpeaker.flag = 0;
+    g_voiceSpeaker.shielded = 0;
     {
         int k;
         for (k = 0; k < 8; entries++, k++) {
@@ -2400,7 +2400,7 @@ int RaceVoice_MarkAnnounced(KartDriver *kart) {
     return 1;
 }
 
-int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char flag) {
+int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char shielded) {
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2412,7 +2412,7 @@ int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char flag) {
     }
     g_voiceSpeaker.kart = kart;
     g_voiceSpeaker.priority = priority;
-    g_voiceSpeaker.flag = flag;
+    g_voiceSpeaker.shielded = shielded;
     return 1;
 }
 
@@ -2447,7 +2447,7 @@ int VoiceStream_Poll(void) {
     return 0;
 }
 
-unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush) {
+unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush) {
     if (id == -1) {
         return 0;
     }
@@ -2464,12 +2464,12 @@ unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsi
         id >= 0x36 && id <= 0xB7) {
         g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
         g_voiceQueue[g_voiceQueueHead].priority = priority;
-        g_voiceQueue[g_voiceQueueHead].flag = flag;
+        g_voiceQueue[g_voiceQueueHead].samePriorityOnly = samePriorityOnly;
         g_voiceQueueHead++;
     }
     g_voiceQueue[g_voiceQueueHead].id = id;
     g_voiceQueue[g_voiceQueueHead].priority = priority;
-    g_voiceQueue[g_voiceQueueHead].flag = flag;
+    g_voiceQueue[g_voiceQueueHead].samePriorityOnly = samePriorityOnly;
     g_voiceQueueHead++;
     return 1;
 }
@@ -2479,7 +2479,7 @@ int VoiceQueue_PushSimple(short id, short priority) {
     if (g_voiceQueueMuted && priority != -2) return 0;
     g_voiceQueue[g_voiceQueueHead].id = id;
     g_voiceQueue[g_voiceQueueHead].priority = priority;
-    g_voiceQueue[g_voiceQueueHead].flag = 0;
+    g_voiceQueue[g_voiceQueueHead].samePriorityOnly = 0;
     g_voiceQueueHead++;
     return 1;
 }
@@ -3660,7 +3660,7 @@ void RaceVoice_TickCountdownCall(void) {
                                            g_voiceSpeaker.kart->slot, 1),
                             8, 1, 1)) {
                         available = 1;
-                        if (g_voiceSpeaker.flag) available = 0;
+                        if (g_voiceSpeaker.shielded) available = 0;
                         if (Countdown_Item(g_voiceSpeaker.kart->raceSlot) &&
                             (Countdown_Item(g_voiceSpeaker.kart->raceSlot))->IsInWarpZone())
                             available = 0;

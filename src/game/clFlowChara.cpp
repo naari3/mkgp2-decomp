@@ -650,7 +650,7 @@ void clFlowChara::Draw() {
 int clFlowChara::HandleConfirm() {
     InputState *input;
     PlayerData *pd;
-    unsigned char flag;
+    unsigned char toNamcam;
 
     if (this->result != -1) {
         return this->result;
@@ -669,18 +669,18 @@ int clFlowChara::HandleConfirm() {
             this->result = FLOW_KART;
         } else {
             SetKartVariant(0);
-            flag = 0;
+            toNamcam = 0;
             if (g_gameMode != GAMEMODE_VS) {
                 if (pd->volumeFlag == 0) {
-                    flag = 1;
+                    toNamcam = 1;
                 }
                 if (pd->camera == 1) {
-                    flag = 1;
+                    toNamcam = 1;
                 }
             } else {
-                flag = 1;
+                toNamcam = 1;
             }
-            if (!flag) {
+            if (!toNamcam) {
                 if (g_gameMode == GAMEMODE_GP) {
                     this->result = FLOW_CUP;
                 } else {
