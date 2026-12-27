@@ -28,7 +28,7 @@ static inline int *MakeShuffledItems(int *table, int count) {
     return items;
 }
 
-int CardReward_PickForCategory(int chara) {
+int CardReward_PickForCharacter(int chara) {
     if (chara < 0 || chara >= CHARA_COUNT) {
         return -1;
     }
@@ -39,7 +39,7 @@ int CardReward_PickForCategory(int chara) {
     }
     if (result < 0) {
         int *ids = new int[5];
-        Shuffle(ids, g_cardRewardCategoryItems + chara * 5, 5);
+        Shuffle(ids, g_cardRewardCharaItems + chara * 5, 5);
         for (int i = 0; i < 5; i++) {
             if (!PlayerData_HasItem(pd, ids[i], 0)) {
                 result = ids[i];
@@ -49,7 +49,7 @@ int CardReward_PickForCategory(int chara) {
         delete[] ids;
     }
     if (result < 0) {
-        int *ids = MakeShuffledItems(g_cardRewardCategoryItems, 65);
+        int *ids = MakeShuffledItems(g_cardRewardCharaItems, 65);
         for (int i = 0; i < 65; i++) {
             if (!PlayerData_HasItem(pd, ids[i], 0)) {
                 result = ids[i];
@@ -217,8 +217,8 @@ int g_cardRewardRoundItems[32] = {
     ITEM_OJAMA_FRAME, ITEM_KAMEN, ITEM_USA_MIMI, ITEM_SUPER_STAR,
     ITEM_GUNYA_GUMMI, ITEM_PUMP, ITEM_BIKURI_HAKO, ITEM_MAGNET
 };
-/* Five items per character (the CardReward_PickForCategory argument). */
-int g_cardRewardCategoryItems[65] = {
+/* Five items per character (CardReward_PickForCharacter). */
+int g_cardRewardCharaItems[65] = {
     /* CHARA_MARIO */ ITEM_HAMMER_M, ITEM_BLOCK_M, ITEM_SPECIAL_COIN_M, ITEM_FIRE_BALL_M, ITEM_WANWAN,
     /* CHARA_LUIGI */ ITEM_HAMMER_L, ITEM_BLOCK_L, ITEM_SPECIAL_COIN_L, ITEM_FIRE_BALL_L, ITEM_WANWAN,
     /* CHARA_WARIO */ ITEM_BIYOYON_PUNCH, ITEM_ONARA, ITEM_NINNIKU, ITEM_HANAKUSO_BAKUDAN, ITEM_BOM_HEI,

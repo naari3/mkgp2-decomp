@@ -599,7 +599,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
                     maximum = index;
                     entry = CoinMilestone_Get(index);
                     if (entry != 0 && entry->type == 1) {
-                        CardReward_PickForCategory(character);
+                        CardReward_PickForCharacter(character);
                         int item = CardReward_GetPicked();
                         g_playerData.GrantItem(item, 1);
                         DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);

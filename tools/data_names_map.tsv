@@ -8251,3 +8251,4 @@ g_kartChoicePos	g_faceRankHudPos
 g_kartChoiceHomePos	g_faceRankCenterPos
 g_flowCardFader	g_timerDisp
 g_characterKartTextureIndex	g_characterWeightClass
+g_cardRewardCategoryItems	g_cardRewardCharaItems
