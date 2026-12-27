@@ -106,8 +106,8 @@ char g_titleTextBuf[0x200];
 
 typedef struct TitleEntry {
     int type;
-    char *en;
     char *jp;
+    char *en;
 } TitleEntry;
 
 #include "src/game/RankLog_rodata.inc"
@@ -394,9 +394,9 @@ static inline char *NameStr(int name)
         return g_rankLogEmptyText;
     }
     if (isEnglishVersion() == 0) {
-        return g_titleNames[name].en;
+        return g_titleNames[name].jp;
     }
-    return g_titleNames[name].jp;
+    return g_titleNames[name].en;
 }
 
 
@@ -406,9 +406,9 @@ static inline char *TitleStr(int title)
         return g_rankLogEmptyText;
     }
     if (isEnglishVersion() == 0) {
-        return RankLog_titleEntries[title].en;
+        return RankLog_titleEntries[title].jp;
     }
-    return RankLog_titleEntries[title].jp;
+    return RankLog_titleEntries[title].en;
 }
 
 
