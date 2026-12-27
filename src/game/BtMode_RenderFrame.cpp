@@ -105,8 +105,8 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             for (i = 0; i < 8; i++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart != 0) {
-                    KartItem_TriggerStateAction(kart);
-                    KartItem_IsAtStartSlot(kart);
+                    KartItem_UpdateHomingMarker(kart);
+                    KartItem_DrawHomingMarker(kart);
                 }
             }
             TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);

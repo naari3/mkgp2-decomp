@@ -836,8 +836,8 @@ void clGameSingle::Draw()
         for (i = 0; i < 8; i++) {
             KartDriver *kart = RaceSlot_GetDriverPtr(i);
             if (kart != 0) {
-                KartItem_TriggerStateAction(kart);
-                KartItem_IsAtStartSlot(kart);
+                KartItem_UpdateHomingMarker(kart);
+                KartItem_DrawHomingMarker(kart);
             }
         }
         g_carObjects[0]->Render(0);

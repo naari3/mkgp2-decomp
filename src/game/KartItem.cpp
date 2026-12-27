@@ -760,7 +760,8 @@ int KartItem_SetVelocity(KartDriver *kart, float *vec) {
     return 1;
 }
 
-int KartItem_IsAtStartSlot(KartDriver *kart) {
+/* Only the kart in g_kartStartSlot (the cabinet's own) draws its marker. */
+int KartItem_DrawHomingMarker(KartDriver *kart) {
     if (kart->raceSlot != g_kartStartSlot) {
         return 0;
     }
@@ -772,7 +773,7 @@ int KartItem_IsAtStartSlot(KartDriver *kart) {
 
 
 /* The kart item side is the KartDriver itself. */
-void KartItem_TriggerStateAction(KartDriver *item) {
+void KartItem_UpdateHomingMarker(KartDriver *item) {
     item->homingMarker->Update();
 }
 
