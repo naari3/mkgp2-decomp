@@ -13781,6 +13781,6 @@ front of the initialiser; that one joins the section of the function generated
 last (a std::vector<KeyGroup> helper here). It stays in clRsContinue.cpp.
 
 How to list such units: every section start in config/GNLJ82/splits.txt that
-is not 8-aligned and does not follow an autodata file. Left on 12-27:
-KartItemRender.cpp .data, PreloadEffectResources.c .data, clEzNamCam2.cpp
-.data, GameMode_TitleSelect.cpp .sdata2.
+is not 8-aligned and does not follow an autodata file. That gave
+PreloadItemResources.c + PreloadEffectResources.c too (one file since 12-27;
+its DATA_ALIGN4_TUS entry in configure.py is gone).

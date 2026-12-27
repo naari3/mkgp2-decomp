@@ -3863,3 +3863,7 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   members and the name-key page tables are in src/game/clRsCard.cpp.
 - __sinit_CardPrintFlow_cpp -> __sinit_clRsCard_cpp. ShowFullSize is gone.
 - g_nameKeyPages is `const char *[4][3]`.
+
+### PreloadEffectResources.c joined to PreloadItemResources.c (2026-12-27)
+
+- PreloadEffectResources is in src/game/PreloadItemResources.c now.

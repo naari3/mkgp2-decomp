@@ -15356,11 +15356,9 @@
   },
   "src/game/PreloadItemResources.c": {
     "@168": "@etb_8000B4AC",
-    "@169": "@eti_80023C18"
-  },
-  "src/game/PreloadEffectResources.c": {
-    "@36": "@etb_8000B4B4",
-    "@37": "@eti_80023C24"
+    "@169": "@eti_80023C18",
+    "@205": "@etb_8000B4B4",
+    "@206": "@eti_80023C24"
   },
   "src/game/NebanebaOilItem.c": {
     "@250": "@etb_8000B6E4",
