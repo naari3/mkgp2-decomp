@@ -26,7 +26,7 @@ struct BananaWork {
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec delta;   /* offset from the kart it orbits or sticks to */
     /* 0x040 */ Vec offset;  /* stuck on a kart: rebound offset */
-    /* 0x04C */ struct ItemObject *chained;  /* item spawned with this one (kind 0x33: spark effect) */
+    /* 0x04C */ struct DrawEffect *chained;  /* the gold banana's spark effect */
     /* 0x050 */ unsigned char pad_050[0x2C];
     /* 0x07C */ int approach;
     /* 0x080 */ unsigned char pad_080[0x10];

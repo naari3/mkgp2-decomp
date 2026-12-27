@@ -284,7 +284,7 @@ static const char sNozzleJoint[] = "item_jnt26_1_joint";
 static const char sBodyJoint[] = "item_jnt25_1_joint";
 
 /* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
-static inline void PlaceAtNozzle(unsigned char *fx, ItemObject *self)
+static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self)
 {
     float m[4][4];
     Vec jp;
@@ -294,7 +294,7 @@ static inline void PlaceAtNozzle(unsigned char *fx, ItemObject *self)
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
-    Mtx_TransposeFromMtx44(fx + 0x48, m);
+    Mtx_TransposeFromMtx44(fx->slot.mtx, m);
 }
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
@@ -320,7 +320,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     float r[4][4];
     Vec pos;
     float yaw;
-    ItemObject *it;  /* also holds the burst effect below */
+    ItemObject *it;  /* also holds the burst effect below: a variable of its own allocates differently */
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -454,7 +454,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         }
         if (self->sprite.animated) {
             it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
-            PlaceAtNozzle((unsigned char *)it, self);
+            PlaceAtNozzle((DrawEffect *)it, self);
             ((DrawEffect *)it)->work.driver = sub->driver;
             KartBurstShard_SpawnSet((DrawEffect *)it);
         }
