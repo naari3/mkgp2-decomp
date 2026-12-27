@@ -29,7 +29,7 @@ public:
     clCamera* scene;
     LObjList* model;
     KartDriver* drivers[2];
-    float matrix[12];
+    float matrix[3][4];
     Vec position;
     Sprite* sprites[6];
     TextManager* classText;  /* the character's weight class (g_characterWeightClass) */

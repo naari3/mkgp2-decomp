@@ -46,8 +46,7 @@ void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/clGame.h"
 /* SDK and C library prototypes; see the note above */
-void PSMTXMultVec(void *, Vec *, Vec *);
-void PSVECSubtract(Vec *, Vec *, Vec *);
+#include "game/types/mtx_fns.h"
 double atan2(double, double);
 }
 
@@ -180,8 +179,8 @@ clLensFlare::~clLensFlare() {
 
 void clLensFlare::Update() {
     clCamera *scene;
-    void *view;
-    void *proj;
+    float (*view)[4];
+    float (*proj)[4];
     CameraFrustum *pp;
     Vec v;
     float halfW;

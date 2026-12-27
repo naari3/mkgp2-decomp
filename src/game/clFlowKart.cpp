@@ -60,12 +60,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes: the axis goes to PSMTXRotRad as an int here (tried 2026-12-27). */
-void PSMTXScale(float*, float, float, float);
-void PSMTXTrans(float*, float, float, float);
-void PSMTXIdentity(float*);
-void PSMTXConcat(const float*, const float*, float*);
-void PSMTXRotRad(float*, int, float);
+#include "game/types/mtx_fns.h"
 #include "game/KartItem.h"
 #include "game/GetLangText.h"
 #include "game/BootDispatcher.h"
@@ -432,7 +427,7 @@ int clFlowKart::HandleConfirm() {
  * constants pooled) between UpdateDisplay and HandleConfirm, then inlined
  * into the ctor and stripped. */
 void clFlowKart::SetupDrivers(int character) {
-    float scaling[12], rotation[12], translation[12];
+    float scaling[3][4], rotation[3][4], translation[3][4];
 
     PSMTXScale(scaling, 0.85f, 0.85f, 0.85f);
     copy_position(&this->position, &s_position);

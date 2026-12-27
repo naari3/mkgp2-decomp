@@ -181,18 +181,9 @@ extern "C" {
 
 #include "game/clRom.h"
 extern "C" {
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-void PSMTXScale(CharaMatrix*, float, float, float);
-void PSMTXRotRad(CharaMatrix*, int, float);
-void PSMTXTrans(CharaMatrix*, float, float, float);
-void PSMTXIdentity(CharaMatrix*);
-void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
-
+#include "game/types/mtx_fns.h"
 
 #include "game/clCSOrgKartModel.h"
-/* SDK and C library prototypes; see the note above */
 void __assert(const char*, int, const char*);
 #include "sysdolphin/baselib/jobj.h"
 }
@@ -752,14 +743,14 @@ int clFlowChara::GetFrameIdxFromVisualIdx(int visualIdx) {
  * SetupCharacterDisplay and SetFrameSprite. */
 extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self) {
     CharaMatrix scale, rotation, translation;
-    PSMTXScale(&scale, 0.36f, 0.36f, 0.36f);
-    PSMTXRotRad(&rotation, 'y', 0.0f);
+    PSMTXScale(scale, 0.36f, 0.36f, 0.36f);
+    PSMTXRotRad(rotation, 'y', 0.0f);
     const float* pos = selectScale;
-    PSMTXTrans(&translation, pos[0], pos[1], pos[2]);
-    PSMTXIdentity(&self->matrix);
-    PSMTXConcat(&scale, &self->matrix, &self->matrix);
-    PSMTXConcat(&rotation, &self->matrix, &self->matrix);
-    PSMTXConcat(&translation, &self->matrix, &self->matrix);
+    PSMTXTrans(translation, pos[0], pos[1], pos[2]);
+    PSMTXIdentity(self->matrix);
+    PSMTXConcat(scale, self->matrix, self->matrix);
+    PSMTXConcat(rotation, self->matrix, self->matrix);
+    PSMTXConcat(translation, self->matrix, self->matrix);
 }
 
 void clFlowChara::SetupCharacterDisplay(int character) {

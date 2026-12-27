@@ -27,10 +27,7 @@ extern "C" {
 /* SDK and C library prototypes; see the note above */
 double tan(double);
 #include "sysdolphin/baselib/jobj.h"
-/* SDK and C library prototypes; see the note above */
-void PSMTXMultVec(float *, Vec *, Vec *);
-void PSMTXScale(Mtx, float, float, float);
-void PSMTXConcat(Mtx, float *, Mtx);
+#include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
@@ -55,7 +52,7 @@ void DemoVfx::Draw() {
     int layer;
     int i;
     clCamera *scene;
-    float *proj;
+    float (*proj)[4];
     float fov;
     float aspect;
     float tanHalf;
@@ -65,7 +62,7 @@ void DemoVfx::Draw() {
         return;
     }
     scene = GetCourseScene3D();
-    proj = scene->GetProjMatrix_Cached()[0];
+    proj = scene->GetProjMatrix_Cached();
     Scene3D_GetPerspective(scene, &fov, &aspect);
     tanHalf = tan(0.5f * (0.017453292f * fov));
     tanHalfX = tanHalf * aspect;
