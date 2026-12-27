@@ -192,9 +192,6 @@ extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 #include "game/TransitionEffect.h"
 #include "game/MemoryManager_Alloc.h"
 
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 void CObj_ApplyViewport(void *cobj, Vec3f *pos);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 /* kept local: with game/Scene3D.h in place of the local copies this unit does not build */
@@ -207,26 +204,7 @@ void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target,
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/math_fns.h"
 
-/* --- extern decls: sda21-referenced data --- */
 unsigned int g_pcCourseCamCount = 0x42;
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (from 0x80061954; 14 fns in the unit) ---
- * [  0] 0x80061954 size:0x134   global ShadowBillboard_SetHoldMode
- * [  1] 0x80061A88 size:0x1E14  global ShadowBillboard_Tick
- * [  2] 0x8006389C size:0x5B4   global ShadowBillboard_StepSimple
- * [  3] 0x80063E50 size:0x8     global ShadowBillboard_SetTargetSaturation
- * [  4] 0x80063E58 size:0x88    global ShadowBillboard_TriggerSpinFlash
- * [  5] 0x80063EE0 size:0x28    global ShadowBillboard_BeginFadeCleanup
- * [  6] 0x80063F08 size:0x28    global ShadowBillboard_BeginBoostScale
- * [  7] 0x80063F30 size:0x380   global Camera_RotateByYaw
- * [  8] 0x800642B0 size:0x5C    global __dt__12clPlayCameraFv
- * [  9] 0x8006430C size:0x614   global PlayCamera_Init
- * [ 10] 0x80064920 size:0x3B4   global Mtx34_Orthonormalize
- */
 
 /* per-course play camera overrides (0x7C-byte entries) */
 #include "game/types/PCCourseCamEntry.h"
@@ -300,13 +278,11 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
     { -1, -1, -1, -1, { { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } } } }
 };
 
-/* --- forward decls --- */
 struct LineCam;
 void ShadowBillboard_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, void *worldObj);
 void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
 #include "game/types/Mtx34Orthonormalize.h"
 
-/* --- function bodies --- */
 static inline void Vec3f_Set(Vec3f *v, float x, float y, float z) {
     v->x = x;
     v->y = y;

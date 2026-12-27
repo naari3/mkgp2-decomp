@@ -20,32 +20,17 @@
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 extern "C" {
-/* === extracted from auto_ReverseChallenge_Dto_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
 
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
 #include "game/RaceContext.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
 
-/* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x800ACD60..0x800ACFC0) ---
- * [  0] 0x800ACD60 size:0x260   global __dt__9clCGameWCFv
- */
 
 }
 /* --- native C++ island (deleting-destructor shape, see RivalRun.cpp) --- */
@@ -63,10 +48,6 @@ static inline void RCCameraRelease(clShadow *camera)
         delete camera;
 }
 
-/* === extracted from auto_ReverseChallenge_Ren_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
 /* --- extern decls --- */
 
 extern "C" {
@@ -79,12 +60,6 @@ extern "C" {
 #include "game/TransitionEffect.h"
 #include "sysdolphin/baselib/state.h"
 }
-
-
-
-/* --- function index (1 fns, .text 0x800ACFC0..0x800AD134) ---
- * [  0] 0x800ACFC0 size:0x174   global ReverseChallenge_Render
- */
 
 /* ReverseChallenge_Update (0x800AD134..0x800AD910): per-frame update of the
  * reverse-run challenge (drive the course backwards inside the start quad,
@@ -150,36 +125,15 @@ static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
     return 1;
 }
 
-
-/* --- function index (1 fns, .text 0x800AD134..0x800AD910) ---
- * [  0] 0x800AD134 size:0x7DC   global ReverseChallenge_Update
- */
 }
 extern "C" {
-/* === extracted from auto_ReverseChallenge_Ini_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
 
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/types/size_t.h"
 #include "game/clGameMain.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-
-/* --- function index (1 fns, .text 0x800AD910..0x800ADDA0) ---
- * [  0] 0x800AD910 size:0x490   global clCGameWC::clCGameWC
- */
 
 /* --- native C++ ctor (same shape as JumpDistanceMode_Init.c) --- */
 } 

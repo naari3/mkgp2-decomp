@@ -13335,3 +13335,6 @@ name, the compiler makes the pool base itself; as `extern "C"` objects every
 address is loaded on its own, which is why "naming the tables does not match"
 had been noted. A `static` table nobody reads stays in the image when the
 unit uses its .data pool, so an unread table at the start is no obstacle.
+The number of objects matters: DrawEffectKartFx.c's burst spawner needed three
+separate `static const Vec` colours. One array of three, `static` or not, has
+its address loaded on its own; three objects are reached from the pool base.

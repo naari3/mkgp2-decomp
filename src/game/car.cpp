@@ -93,9 +93,6 @@ static inline clRankLog *rank_log(void) {
 /* sdata symbols referenced from asm */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
 #include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
@@ -147,7 +144,6 @@ extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does
 #include "sysdolphin/baselib/random.h"
 extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
 
-/* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_lakituDropStarted;
 #include "game/clObjCollChecker.h"
 #include "game/types/clObjCollChecker.h"

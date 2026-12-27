@@ -211,11 +211,6 @@ static inline void ESSetVibration(EffectSteering *s, float v)
 
 #include "game/Debug.h"
 
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern "C" unsigned int jumptable_803F99E0[];
 extern "C" unsigned int jumptable_803F9A08[];
 

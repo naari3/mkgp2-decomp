@@ -15874,18 +15874,10 @@ ResourceTableEntry kResourceTableExt[4] = {
  * docs/archive/large_extab_group_strategy.md (Phase 3a).
  */
 
-/* === extracted from auto_03_801223E8_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: sda21-referenced data --- */
 /* The unit's initialised small data (.sdata 0x806CF458..0x806CF460). */
 unsigned int gResTableCacheKey = 0xFFFFFFFF;
 unsigned int gResTableCacheIdx = 0xFFFFFFFF;
 
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-
-/* --- forward decls --- */
 unsigned char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY);
 short ResourceTable_GetChainNextId(int id);
@@ -15894,8 +15886,6 @@ short ResourceTable_GetSlotIndex(int id);
 const char *ResourceTable_GetName(int id);
 short ResourceTable_GetGroupKey(int id);
 int IsValidResourceId(int id);
-
-/* --- asm function bodies (.text order = fn address order) --- */
 
 /* The lookup every getter below inlines: entries 0..0x2AFF are indexed
    directly, the four extension entries are searched by id, and the last

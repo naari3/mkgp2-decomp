@@ -1,24 +1,8 @@
-/* === extracted from auto_Tachometer_UpdateDis_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_tachometer_coinCount;
 extern float g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
 extern float g_tachometer_maxDisplaySpeed;
 
-/* --- function index (1 fns, .text 0x800AB220..0x800AB324) ---
- * [  0] 0x800AB220 size:0x104   global Tachometer_UpdateDisplaySpeed
- */
-
-/* --- forward decls --- */
-
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-
-/* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800AB220 size:0x104 */
 #pragma exceptions on
 /* Written with more than 30 statements, so that Tachometer_Init calls it

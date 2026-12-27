@@ -11,8 +11,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/speed_curves.h"
 
-#include "game/types/BurstEffect.h"
-typedef Vec BurstVec3;
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectCoinFx.h"
@@ -26,24 +24,24 @@ typedef Vec BurstVec3;
 /* Dust or a hit flash where the star is; the effects belong to the kart the
  * star holds, and the flash follows whatever hit the star. */
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw) {
-    BurstEffect *effect;
+    DrawEffect *effect;
     int count = 1;
     int signedKind;
     int i;
-    BurstVec3 velocity;
+    Vec velocity;
 
     STARITEM_ASSERT(item != 0);
     if (kind != 3) count = 5;
     signedKind = kind;
     for (i = 0; i < count; i++) {
         if (signedKind != 2) {
-            effect = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+            effect = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
         } else {
-            effect = (void *)DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            effect = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
         }
         if (effect != 0) {
-            effect->state = 2;
-            Vec3_Copy(&effect->position, &item->position);
+            effect->variant = 2;
+            Vec3_Copy(&effect->pos, &item->position);
             GetSpawnPosition(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             switch (signedKind) {
             case 0:
@@ -59,39 +57,23 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
                 GetSpawnPosition(&velocity, 0.0f, 0.0f, 0.0f);
                 break;
             }
-            Vec3_Copy(&effect->velocity, &velocity);
-            effect->owner = work->target;
-            if (kind == 2) effect->trackedDriver = item->hitBy;
+            Vec3_Copy(&effect->vel, &velocity);
+            effect->driver = work->target;
+            if (kind == 2) effect->item = item->hitBy;
         }
     }
 }
 
-/* === extracted from auto_StarItem_BoundToVict_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
 
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 #include "game/Item.h"
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
 
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
 static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
 
-/* --- function index (1 fns, .text 0x800FD948..0x800FDF24) ---
- * [  0] 0x800FD948 size:0x5DC   global StarItem_BoundToVictimTick
- */
-
-/* --- forward decls --- */
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 
@@ -168,11 +150,6 @@ static void StarItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 
 void StarItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-
-/* --- asm function bodies (.text order = fn address order) --- */
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
@@ -288,21 +265,6 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
     else item->sprite.animated = 1;
 }
 
-/* === extracted from auto_StarItem_FallRecover_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- function index (1 fns, .text 0x800FDF24..0x800FE1EC) ---
- * [  0] 0x800FDF24 size:0x2C8   global StarItem_FallRecoveryTick
- */
-
-/* --- forward decls --- */
 void StarItem_FallRecoveryTick(ItemObject *, ItemWorkCommon *);
 
 void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
@@ -358,13 +320,6 @@ void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     else item->sprite.animated = 1;
 }
 
-/* === extracted from auto_StarItem_FlightAndLo_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
 int ItemAlias_HitRemapLookup(int srcId);
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
@@ -377,25 +332,9 @@ int ItemAlias_HitRemapLookup(int srcId);
 #include "game/ItemSpriteInline.h"
 #include "game/ItemPlaceSprite.h"
 
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 #include "game/DrawEffectSmokeFx.h"
 
-/* --- function index (1 fns, .text 0x800FE1EC..0x800FEA94) ---
- * [  0] 0x800FE1EC size:0x8A8   global StarItem_FlightAndLockOnTick
- */
-
-/* --- forward decls --- */
 void StarItem_FlightAndLockOnTick(ItemObject *, ItemWorkCommon *);
-
-/* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
-
-/* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
-
-/* --- asm function bodies (.text order = fn address order) --- */
 
 void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
 {
@@ -510,7 +449,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
-            unsigned char *effect;
+            DrawEffect *effect;
             Item_HitOff(item);
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
             Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - 0.3f), &correction, &item->velocity);
@@ -520,10 +459,10 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
-            effect = (void *)DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+            effect = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
             if (effect != 0) {
-                Vec3_Copy((Vec *)(effect + 0x8C), &item->position);
-                GetSpawnPosition((Vec *)(effect + 0x98), 0.0f, 3.141592f + work->u14.angle, 0.0f);
+                Vec3_Copy(&effect->pos, &item->position);
+                GetSpawnPosition(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
             }
             Item_React(item, ITEM_REACT_WALL);
             return;
@@ -539,25 +478,6 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-/* === extracted from auto_StarItem_Tick_text === */
-/* Copy into the TU between forward decls and function bodies; */
-/* keep emit order = target section layout (do not sort). */
-
-/* --- extern decls: branch callees (bl/b targets) --- */
-/* Open prototype (`extern void Foo();`) accepts any call signature; */
-/* refine if the real prototype matters for header consumers. */
-
-/* --- extern decls: sda21-referenced data --- */
-
-/* --- extern decls: large-data refs (@ha/@l pairs) --- */
-/* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
-/* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-
-/* --- function index (1 fns, .text 0x800FEA94..0x800FEE8C) ---
- * [  0] 0x800FEA94 size:0x3F8   global StarItem_Tick
- */
-
-/* --- forward decls --- */
 void StarItem_Tick(ItemObject *item);
 
 void StarItem_Tick(ItemObject *item)

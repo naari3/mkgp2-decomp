@@ -28,7 +28,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
 
-/* --- extern decls: callees --- */
 extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
@@ -42,9 +41,6 @@ extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
 struct ItemWorkCommon;
 #include "game/ShellPile.h"
 
-/* --- extern decls: sdata2 float tuning bank --- */
-
-/* --- extern decls: other data --- */
 extern const char g_goroEggJointName[]; /* "item_goro_egg" joint name */
 extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name */
 

@@ -2942,18 +2942,20 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     if(e->timers[3]) --e->timers[3];
 }
 
-const Vec g_driftSparkColors[10] = {
+const Vec g_driftSparkColors[7] = {
     { 1.0f, 1.0f, 1.0f },
     { 1.0f, 0.8f, 0.8f },
     { 0.8f, 1.0f, 0.8f },
     { 0.8f, 0.8f, 1.0f },
     { 0.8f, 1.0f, 1.0f },
     { 1.0f, 0.8f, 1.0f },
-    { 1.0f, 1.0f, 0.8f },
-    { 1.0f, 0.3f, 0.5f },
-    { 1.0f, 0.8f, 0.0f },
-    { 0.7f, 0.3f, 1.0f }
+    { 1.0f, 1.0f, 0.8f }
 };
+
+/* the burst spawner's piece colours, by variant */
+static const Vec s_burstPink = { 1.0f, 0.3f, 0.5f };
+static const Vec s_burstYellow = { 1.0f, 0.8f, 0.0f };
+static const Vec s_burstPurple = { 0.7f, 0.3f, 1.0f };
 
 const ChargePlacement g_boostChargePlacements[11] = {
     { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
@@ -4623,10 +4625,6 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
 
 void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
 {
-    /* The three Vecs after the drift spark colours (g_driftSparkColors[7..9]),
-     * read through the .rodata base like the original. */
-    unsigned char *tbl = (unsigned char *)sSpeedCurves;
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->timers[0] = 30;
@@ -4667,13 +4665,13 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
             e->driver = self->driver;
             switch (self->variant) {
             case 0:
-                Vec3_Copy(&e->offset, (Vec *)(tbl + 0x664));
+                Vec3_Copy(&e->offset, &s_burstPink);
                 break;
             case 1:
-                Vec3_Copy(&e->offset, (Vec *)(tbl + 0x670));
+                Vec3_Copy(&e->offset, &s_burstYellow);
                 break;
             case 2:
-                Vec3_Copy(&e->offset, (Vec *)(tbl + 0x67C));
+                Vec3_Copy(&e->offset, &s_burstPurple);
                 break;
             }
         }
