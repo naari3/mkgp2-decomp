@@ -1,4 +1,3 @@
-#define CREDITMGR_OWNER
 #include "game/CreditMgr.h"
 /*
  * Credit manager: coin/credit banner, queries and acceptor polling,
@@ -27,7 +26,6 @@ void AmCoin_GetConfig(CoinConfig *out);
 
 #include "game/types/math_fns.h"
 
-int CreditMgr_GetCoinCount(unsigned char noClamp);
 
 }
 
@@ -88,7 +86,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
         return;
     }
     if (event == INSERT_COIN) {
-        coins = CreditMgr_GetCoinCount(1);
+        coins = CreditMgr_GetCoinCount(1, -1);
         per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
         if (per == -1) {
             event = INSERT_CREDIT;
@@ -239,7 +237,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     return n;
 }
 
-int CreditMgr_GetCoinCount(unsigned char noClamp) {
+int CreditMgr_GetCoinCount(bool noClamp, int player) {
     CoinConfig cfg;
     CoinSlot st[4];
     unsigned int ok;
@@ -367,7 +365,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         int tens = credits / 10 + 0x1B54;
         int ones = credits % 10 + 0x1B54;
         if (g_backupData.coin == 0) {
-            if (CreditMgr_GetCoinCount(0) == 0) {
+            if (CreditMgr_GetCoinCount(0, -1) == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
@@ -389,7 +387,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
                 DrawBannerSprite(0x1B51, 421.0f, 345.0f, color);
             }
         } else {
-            if (CreditMgr_GetCoinCount(0) == 0) {
+            if (CreditMgr_GetCoinCount(0, -1) == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
@@ -422,7 +420,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         int enCredits = CreditMgr_GetCoinsNeeded(slot);
         int enTens = enCredits / 10 + 0x3BA;
         int enOnes = enCredits % 10 + 0x3BA;
-        if (CreditMgr_GetCoinCount(0) == 0) {
+        if (CreditMgr_GetCoinCount(0, -1) == 0) {
             if (sBlinkOn) {
                 DrawBannerSprite(joined + 0x3BA, 184.0f, 345.0f, color);
                 DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);

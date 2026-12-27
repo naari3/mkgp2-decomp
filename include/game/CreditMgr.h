@@ -1,9 +1,7 @@
 #ifndef GAME_CREDITMGR_H
 #define GAME_CREDITMGR_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
+/* Credit manager (CreditMgr.cpp): coins, credits and the coin banner. */
 
 #include "game/CreditIds.h"
 
@@ -11,42 +9,21 @@
 extern "C" {
 #endif
 
-bool CreditMgr_AcceptorIsAbsent(void);
-#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.cpp defines it as `int CreditMgr_GetCoinCount(unsigned char noClamp)` */
-int CreditMgr_GetCoinCount(int a, int b);
-#endif
-int CreditMgr_GetCoinsPerCredit(int);
-int CreditMgr_GetCoinsNeeded(int slot);
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_PollAcceptor(void);
-bool CreditMgr_SetActiveSlot(int slot);
-bool CreditMgr_TryConfirmPlay(int slot);
-
-#ifdef __cplusplus
-}
-#endif
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
-#ifdef __cplusplus
-extern "C" {
-#endif
 extern bool g_creditReadyAtTitle;
 extern bool g_testModeActive;
-#ifdef __cplusplus
-}
-#endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
+bool CreditMgr_AcceptorIsAbsent(void);
 void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined);
+/* player is not used; the callers pass -1 or their player number. */
+int CreditMgr_GetCoinCount(bool noClamp, int player);
+int CreditMgr_GetCoinsNeeded(int slot);
+int CreditMgr_GetCoinsPerCredit(int slot);
+int CreditMgr_GetPlayState(int slot);
+int CreditMgr_PollAcceptor(void);
 void CreditMgr_PollInsertAndPlay(unsigned char silent);
 int CreditMgr_ResetState(void);
+bool CreditMgr_SetActiveSlot(int slot);
+bool CreditMgr_TryConfirmPlay(int slot);
 
 #ifdef __cplusplus
 }
