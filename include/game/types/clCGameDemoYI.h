@@ -10,7 +10,7 @@ struct CollisionFile;
 struct KartDriver;
 struct TornadoEffect;
 struct HSD_JObj;
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 /* The demo's coin table, handed to CoinSystem_Init. */
 struct DemoCoinSet {

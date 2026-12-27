@@ -55,7 +55,6 @@ typedef unsigned int u32;
 #include "game/DrawEffectPool.h"
 
 extern void SoundMgr_PlaySE(u32 se); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
-#include "game/byvalue/Mtx44_TransformVec3.h"
 extern int SoundMgr_SetVolume(unsigned int id, int volume); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
 extern void SoundMgr_SetPan(u32 se, int pan); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
 extern void SoundMgr_SetSurround(u32 se, int pan); /* as this unit reads it; game/mapeffect/WeatherSystem.h declares other scalar types (docs/open_work.md) */
@@ -110,24 +109,6 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
     SoundMgr_SetSurround(se, (int)pan_z);
 }
 
-#ifndef __MWERKS__
-/* MWCC passes a struct argument as the address of a copy the caller makes.
- * Many callers were written from the disassembly and do exactly that by hand:
- * they declare the position as a pointer and pass the address of their own
- * copy. Under MWCC that is the same call. Elsewhere those units are pointed
- * at this entry (`#define SoundMgr_PlaySE_Positional
- * SoundMgr_PlaySE_Positional_ByAddress` in front of their prototype). */
-void SoundMgr_PlaySE_Positional_ByAddress(u32 se, const Vec *pos, int ch)
-{
-    SoundMgr_PlaySE_Positional(se, *pos, ch);
-}
-
-/* The same for SoundMgr_PlaySE_WithChannel. */
-void SoundMgr_PlaySE_WithChannel_ByAddress(u32 id, const Vec *pos, int ch)
-{
-    SoundMgr_PlaySE_WithChannel(id, *pos, ch);
-}
-#endif
 
 /* ---- SoundMgr_CountActiveSEInstances.c ---- */
 /* Index of the first of the 8 channels on which the SE id is not playing,

@@ -2,15 +2,12 @@
 #include "game/Item.h"
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional();
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
-#endif
 extern void SoundMgr_PlaySE_WithChannel();
 extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 extern void SpriteSlot_SetPositionFromVec();
-extern void SpriteSlot_SetRotationQuatFromVec();
+extern void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec rot);
 extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
 #include "game/SpriteSlot.h"
 extern double sin(double);
@@ -20,10 +17,6 @@ extern void ItemObject_NullTick(struct ItemObject *self);
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
 void Tornado_FlightTick(ItemObject *self)
 {
-    Vec sePos;
-    Vec sePos2;
-    Vec v;
-    Vec v2;
     int j;
     TornadoFlightWork *sub;
     float phase;
@@ -101,12 +94,10 @@ void Tornado_FlightTick(ItemObject *self)
     if (sub->common.rollSeCh < 0) {
         sub->common.rollSeCh = SoundMgr_CountActiveSEInstances(0x82);
         if (sub->common.rollSeCh >= 0) {
-            sePos = self->position;
-            SoundMgr_PlaySE_Positional(0x82, &sePos, sub->common.rollSeCh);
+            SoundMgr_PlaySE_Positional(0x82, self->position, sub->common.rollSeCh);
         }
     } else {
-        sePos2 = self->position;
-        SoundMgr_PlaySE_WithChannel(0x82, &sePos2, sub->common.rollSeCh);
+        SoundMgr_PlaySE_WithChannel(0x82, self->position, sub->common.rollSeCh);
     }
 
     sub->phase += 0.0055555557f;
@@ -120,8 +111,7 @@ void Tornado_FlightTick(ItemObject *self)
             continue;
         }
         Vec3_Copy(&sub->children[j]->position, &self->position);
-        v = sub->children[j]->position;
-        SpriteSlot_SetPositionFromVec(&sub->children[j]->sprite, &v);
+        SpriteSlot_SetPositionFromVec(&sub->children[j]->sprite, sub->children[j]->position);
         phase = sub->phase;
         if (j == 2) {
             phase += 0.5f;
@@ -141,8 +131,7 @@ void Tornado_FlightTick(ItemObject *self)
             sub->children[j]->rotation.y = BuildOrientationFromYaw(25.132736f * phase + sub->children[j]->rotation.y);
             break;
         }
-        v2 = sub->children[j]->rotation;
-        SpriteSlot_SetRotationQuatFromVec(&sub->children[j]->sprite, &v2);
+        SpriteSlot_SetRotationQuatFromVec(&sub->children[j]->sprite, sub->children[j]->rotation);
         sub->children[j]->scale = self->scale;
         scale.y = sub->children[j]->scale;
         scale.x = scale.z = scale.y * sub->widthScale;

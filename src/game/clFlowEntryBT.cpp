@@ -135,7 +135,7 @@ int clFlowEntryBT::Update() {
                         dir = ip->dir;
                         edge = e;
                         if (e) {
-                            SetRumbleMode(0, 1, 1);
+                            SetRumbleMode(0, RUMBLE_FLASH, 1);
                         }
                     }
                 }
@@ -156,7 +156,7 @@ int clFlowEntryBT::Update() {
                     }
                 }
             } else if (sync > 3.0f && in->GetPressed(0x400)) {
-                SetRumbleMode(1, 1, 1);
+                SetRumbleMode(1, RUMBLE_FLASH, 1);
                 active = 1;
                 finished = 0;
                 dialog = new ChoicePanel(1, 0, 9);
@@ -172,7 +172,7 @@ int clFlowEntryBT::Update() {
         }
     }
     if (sync > 0.0f && in->GetPressed(0x2000)) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         PCBComm_SetEntryPressed();
     }
     return -1;

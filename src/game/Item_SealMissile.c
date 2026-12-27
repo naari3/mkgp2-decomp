@@ -1,4 +1,3 @@
-#define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -28,28 +27,12 @@ static const Vec sRenderRotation = { 3.141592f, 2.0943947f, -0.5235987f };
 static const Vec sClampOffset59 = { 0.0f, 1.0f, -6.0f };
 static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
 
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Mtx44_TransformVec3.h"
 struct SpriteSlot;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
-#endif
 #include "game/ItemObjectManager.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCallbacks.h"
-#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 #include "game/SoundMgr_SE.h"
-#define ITEM_RENDER_BY_VALUE
 #include "game/Item.h"
 
 
@@ -589,10 +572,6 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 struct Vec;
 #include "game/ItemAlias.h"
 struct KartDriver;
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -732,11 +711,6 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     }
 }
 
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 void Item_Tick_SealMissile(ItemObject *self)
 {

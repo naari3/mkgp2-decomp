@@ -124,21 +124,8 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
-extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_RENDER_BY_VALUE
-#endif
+#include "game/SoundMgr_SE.h"
 #include "game/Item.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int mode, float baseScale) { Item_RenderHandheldByCharacter(self, &ofs, &rot, mode, baseScale); }
-#define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-#endif
 #include "game/types/mem_fns.h"
 struct KartDriver;
 
@@ -149,7 +136,6 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
     ItemObject hit;
     float root[4][4];
     float m[4][4];
-    Vec pos;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -171,8 +157,7 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
                 }
                 if (w->blast | (unsigned char)(w->launch == 1)) {
                     if (w->sePlaying == 0) {
-                        pos = self->position;
-                        SoundMgr_PlaySE_Positional(0xBF, &pos, 0);
+                        SoundMgr_PlaySE_Positional(0xBF, self->position, 0);
                         w->sePlaying = 1;
                     }
                     self->subStep = 1;
@@ -272,12 +257,10 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
  * its scale pulses along a 4-segment keyframe curve. */
 
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
-extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);
-static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
+#include "game/DrawEffectCoinFx.h"
 /* by-value call sites; the parameter is laid out like the argument copy */
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
-extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec *pos);
-extern void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec *rot);
+extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec pos);
+extern void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec rot);
 extern void SpriteSlot_SetScaleXYZ(struct SpriteSlot *slot, float x, float y, float z);
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
@@ -297,11 +280,6 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
 {
     float root[4][4];
     Vec scale;
-    Vec a;
-    Vec b;
-    Vec local;
-    Vec pos;
-    Vec rot;
     float t;
     Vec *sp;
     ScaleCurve *c;
@@ -349,21 +327,16 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     if (1.0f < sub->u14.angle) {
         sub->u14.angle = 1.0f;
     }
-    b = sub->offset;
-    a = s_lightAttachmentRestOffset;
-    Vec3_Lerp(&sub->offset, &a, &b, sub->u14.angle);
+    Vec3_Lerp(&sub->offset, s_lightAttachmentRestOffset, sub->offset, sub->u14.angle);
     t = sub->u14.angle;
     self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
-        local = sub->offset;
-        Mtx44_TransformVec3(&self->position, root, &local);
+        Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     if (sub->applyTransform == 0) {
-        pos = self->position;
-        SpriteSlot_SetPositionFromVec(&self->sprite, &pos);
-        rot = self->rotation;
-        SpriteSlot_SetRotationQuatFromVec(&self->sprite, &rot);
+        SpriteSlot_SetPositionFromVec(&self->sprite, self->position);
+        SpriteSlot_SetRotationQuatFromVec(&self->sprite, self->rotation);
         t = 80.0f + self->sprite.frame;
         sp = &scale;
         Vec_SetUniform(sp, self->scale);
@@ -391,14 +364,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * its 600-frame life ends. */
 
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
-#ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale); /* with SpriteSlot.h in place of the local copies the unit's code changes */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
 {
@@ -406,7 +372,6 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
     float root[4][4];
     Vec scaled;
     Vec kart;
-    Vec local;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -444,8 +409,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
         if (w->driver != 0) {
             Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
             Vec3_Scale(KartFxParam_GetConst1p5(w->driver), &scaled, &w->offset);
-            local = scaled;
-            Mtx44_TransformVec3(&self->position, root, &local);
+            Mtx44_TransformVec3(&self->position, root, scaled);
         }
         if (w->driver != 0) {
             Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(w->driver));
@@ -496,7 +460,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     case 0:
         w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
-        SoundMgr_PlaySE_Positional_ByValue(0xC3, *&self->position, 0);
+        SoundMgr_PlaySE_Positional(0xC3, self->position, 0);
         self->step++;
     case 1:
         if (w->u14.angle < 3.141592f) {
@@ -543,7 +507,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     if (w->driver != 0) {
         float m[4][4];
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
-        Mtx44_TransformVec3_ByValue(&self->position, m, w->offset);
+        Mtx44_TransformVec3(&self->position, m, w->offset);
     }
     if (w->driver != 0) {
         self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
@@ -563,7 +527,6 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
 {
     float root[4][4];
     Vec v;
-    Vec local;
     float h;
     DrawEffect *e;
 
@@ -616,8 +579,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
             v.y = 5.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
         }
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
-        local = v;
-        Mtx44_TransformVec3(&self->position, root, &local);
+        Mtx44_TransformVec3(&self->position, root, v);
     }
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
@@ -637,13 +599,11 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
 {
     float root[4][4];
-    Vec se;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 2.0f;
-        se = self->position;
-        SoundMgr_PlaySE_Positional(0xAB, &se, 0);
+        SoundMgr_PlaySE_Positional(0xAB, self->position, 0);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -660,7 +620,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
-        Mtx44_TransformVec3_ByValue(&self->position, root, sub->offset);
+        Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     Item_HideDuringCoinJump(self, sub->driver);
 }
@@ -702,7 +662,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 
     if (work->driver != 0) {
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(work->driver));
-        Mtx44_TransformVec3_ByValue(&self->position, m, work->offset);
+        Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
     if (FinalLapCoinJump_CheckActiveForObject(work->driver)) {
@@ -728,29 +688,9 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * the kind's own tick. A child effect follows the item each frame. */
 
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void Effect_SparkSprayCompound_Init(struct DrawEffect *);
-#ifdef __MWERKS__ /* elsewhere DrawEffectCoinFx.h declares it */
-extern void Effect_BindRes25_Init(struct DrawEffect *);
-#endif
 #include "game/types/math_fns.h"
-#ifndef __MWERKS__ /* before the macros below rename its declarations */
 #include "game/DrawEffectCoinFx.h"
-#endif
-#ifdef __MWERKS__
-extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(effect, &pos, scale, alpha); }
-#define Effect_TwoChildPlace_AndForward_E4 Effect_TwoChildPlace_AndForward_E4_ByValue
-#endif
-#ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(effect, &pos, scale, alpha); }
-#define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
-#endif
-extern void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float m[4][4], float alpha); /* with DrawEffectCoinFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectCoinFx.h"
 
 static inline float sinf(float x)
 {
@@ -865,7 +805,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             if (sub->driver != 0) {
                 Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(sub->driver));
                 Mtx44_Inverse_GaussJordan(inv, inv);
-                Mtx44_TransformVec3_ByValue(&sub->offset, inv, self->position);
+                Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }
             Item_SetState(self, ITEM_STATE_REACT);
             break;
@@ -915,7 +855,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         switch (self->kind) {
         case ITEM_STAR:
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
-            Mtx44_TransformVec3_ByValue(&v, m, v);
+            Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
                 Effect_TwoChildPlace_AndForward_E4(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
@@ -925,7 +865,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         case ITEM_SPECIAL_COIN_L:
         case ITEM_SPECIAL_COIN_M:
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
-            Mtx44_TransformVec3_ByValue(&v, m, v);
+            Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
                 Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
             } else {
@@ -934,7 +874,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         case ITEM_FAIRY:
             Vec3_Set(&v, 0.0f, 1.5f, 0.0f);
-            Mtx44_TransformVec3_ByValue(&v, m, v);
+            Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
                 Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
             } else {
@@ -943,7 +883,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         case ITEM_MONSTER_SHIELD:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
-            Mtx44_TransformVec3_ByValue(&v, m, v);
+            Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
                 Effect_TwoChildPlace_AndForward_E4(sub->fx, v, self->scale, self->sprite.alpha);
             } else {
@@ -969,14 +909,6 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * child effect follows it each frame. */
 
 extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
-extern void Effect_BindRes31or34_Init(struct DrawEffect *);
-#ifdef __MWERKS__
-extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(effect, &pos, scale, alpha); }
-#define Effect_ApplyUvScrollAlong_E4 Effect_ApplyUvScrollAlong_E4_ByValue
-#endif
 
 void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 {
@@ -1079,7 +1011,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
         switch (self->kind) {
         case ITEM_WARIO_CAR:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
-            Mtx44_TransformVec3_ByValue(&v, m, v);
+            Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
                 Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
@@ -1095,7 +1027,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
             break;
         case ITEM_TAMAGO_BODY:
             Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
-            Mtx44_TransformVec3_ByValue(&v, m, v);
+            Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
                 Effect_TwoChildPlace_AndForward_E4(w->fx, v, 1.1f * (4.0f * self->scale), self->sprite.alpha);
             } else {
@@ -1125,15 +1057,6 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy); /* with SpriteSlot.h in place of the local copies the unit's code changes */
-extern void CoinJumpFx_SpawnSlots(struct DrawEffect *);
-#ifdef __MWERKS__
-extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(effect, &pos, scale, alpha); }
-#define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
-#endif
-#include "game/byvalue/Mtx44_Translate.h"
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 {
@@ -1337,14 +1260,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * boost bonus, and drives a child effect until the release flag is set
  * (kinds 0x14/0x15 play an SE when dropped). */
 
-#ifdef __MWERKS__
-extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void KartDriver_BuildJoint12EulerTransform(void *, struct KartDriver *, Vec *, Vec *, float);
-static inline void KartDriver_BuildJoint12EulerTransform_ByValue(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale) { KartDriver_BuildJoint12EulerTransform(slot, driver, &ofs, &rot, scale); }
-#define KartDriver_BuildJoint12EulerTransform KartDriver_BuildJoint12EulerTransform_ByValue
-#endif
+extern void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
 
 void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 {
@@ -1354,8 +1270,6 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     Vec rot;
     Vec rot2;
     Vec v;
-    Vec se1;
-    Vec se2;
     float k;
 
     switch (self->state) {
@@ -1452,12 +1366,10 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         case ITEM_OISII_BANANA:
             break;
         case ITEM_NIKU:
-            se1 = self->position;
-            SoundMgr_PlaySE_Positional(0xB4, &se1, 0);
+            SoundMgr_PlaySE_Positional(0xB4, self->position, 0);
             break;
         case ITEM_PRINCESS_DRINK:
-            se2 = self->position;
-            SoundMgr_PlaySE_Positional(0xB0, &se2, 0);
+            SoundMgr_PlaySE_Positional(0xB0, self->position, 0);
             break;
         }
         if (w->fx != 0) {
@@ -1500,7 +1412,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     default:
         Vec3_Set(&v, 0.0f, g_effectAnchorsKind0C[self->variant].y, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
-        Mtx44_TransformVec3_ByValue(&v, m, v);
+        Mtx44_TransformVec3(&v, m, v);
         break;
     }
     k = self->scale * g_effectAnchorsKind0C[self->variant].scale;
@@ -1538,40 +1450,12 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 #include "game/DrawEffectItemFx.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
-#endif
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-extern int SoundMgr_CountActiveSEInstances(int se); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-
-static inline void Shell_TrailSE(ItemObject *self)
-{
-    ShellHoldWork *w = (ShellHoldWork *)self->work;
-    Vec se5;
-    Vec se4;
-
-    if (w->driver->localPlayer != 0) {
-        if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0x91);
-            if (w->seCh >= 0) {
-                se4 = self->position;
-                SoundMgr_PlaySE_Positional(0x91, &se4, w->seCh);
-            }
-        } else {
-            se5 = self->position;
-            SoundMgr_PlaySE_WithChannel(0x91, &se5, w->seCh);
-        }
-    }
-}
 
 void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
 {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
     Vec lp;
     Vec rot;
-    Vec se;
-    Vec se2;
-    Vec se3;
     int done = 0;
 
     switch (self->state) {
@@ -1640,8 +1524,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
-            se = self->position;
-            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant].se, &se, 0);
+            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant].se, self->position, 0);
         }
     }
     if (w->grow < 1.0f) {
@@ -1685,12 +1568,10 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     if (w->fired != 0) {
         w->grow = 0.0f;
         if (self->kind == ITEM_BIYOYON_PUNCH) {
-            se2 = self->position;
-            SoundMgr_PlaySE_Positional(0xB6, &se2, 0);
+            SoundMgr_PlaySE_Positional(0xB6, self->position, 0);
             w->timers[0] = 0;
         } else if (self->kind != ITEM_PIKOPIKO_HAMMER && self->kind != ITEM_PIKOPIKO_HAMMER_W) {
-            se3 = self->position;
-            SoundMgr_PlaySE_Positional(0x67, &se3, 0);
+            SoundMgr_PlaySE_Positional(0x67, self->position, 0);
         }
         w->fired = 0;
     }
@@ -1715,9 +1596,9 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
-    Vec3_Lerp_ByValue(&lp, g_shellPoses[self->variant].far, g_shellPoses[self->variant].near, sinf(3.141592f * w->grow));
+    Vec3_Lerp(&lp, g_shellPoses[self->variant].far, g_shellPoses[self->variant].near, sinf(3.141592f * w->grow));
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
-        Vec3_Lerp_ByValue(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
+        Vec3_Lerp(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
     }
     rot.x = 0.017453289f * g_shellPoses[self->variant].rot.x;
     rot.y = 0.017453289f * g_shellPoses[self->variant].rot.y;
@@ -1734,7 +1615,16 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         } else {
             DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, 0.0f);
         }
-        Shell_TrailSE(self);
+        if (w->driver->localPlayer != 0) {
+            if (w->seCh < 0) {
+                w->seCh = SoundMgr_CountActiveSEInstances(0x91);
+                if (w->seCh >= 0) {
+                    SoundMgr_PlaySE_Positional(0x91, self->position, w->seCh);
+                }
+            } else {
+                SoundMgr_PlaySE_WithChannel(0x91, self->position, w->seCh);
+            }
+        }
     }
     ItemObject_TickTimers(w->timers);
 }

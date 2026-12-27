@@ -309,7 +309,7 @@ struct InputManager;
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
 #include "game/SpriteGroupCreate.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"
 

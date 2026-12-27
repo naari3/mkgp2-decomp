@@ -193,8 +193,6 @@ extern "C" {
 #include "game/SpriteHandle.h"
 }
 
-
-
 /* TimerDisplay::TimerDisplay (0x80213A64): builds the seven digit/label sprites
  * from one local ResCtrl descriptor, resetting it between sprites. */
 /* The descriptor is reset through a null-checking helper. The check folds
@@ -598,7 +596,7 @@ extern "C" {
 
 #include "game/Terrain.h"
 #include "game/LakituStart.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"

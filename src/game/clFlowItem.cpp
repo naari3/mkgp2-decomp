@@ -1152,10 +1152,10 @@ int clFlowItem::Update() {
     int id;
 
     if (GetInput()->held == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (GetInput()->held == 3 && this->subState == 3) {
-        SetRumbleMode(1, 1, 1);
+        SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
     switch (this->subState) {

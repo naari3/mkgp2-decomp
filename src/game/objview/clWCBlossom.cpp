@@ -1,5 +1,6 @@
-/* clWCBlossom: deferred generation, definitions in reverse address order.
- * The compiler emits the vtable, base list, RTTI records and class names. */
+/* clWCBlossom (0x80196028..0x80196AA0): deferred generation, definitions in
+ * reverse address order. The compiler emits the vtable, base list, RTTI
+ * records and class names. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"

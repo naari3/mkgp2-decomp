@@ -1,6 +1,4 @@
-#define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -26,12 +24,8 @@
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
 #define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
-static inline void SoundMgr_PlaySE_Positional_ByValue(int id, Vec pos, int ch) { SoundMgr_PlaySE_Positional(id, &pos, ch); }
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 typedef struct ScalarCurve4 {
     float t[4];
@@ -61,7 +55,6 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 {
     Vec pos;
     Vec vel;
-    Vec spos;
     int i;
     DrawEffect *e;
 
@@ -102,8 +95,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
             e->work.flags[3] = 1;
         }
     }
-    spos = self->position;
-    SoundMgr_PlaySE_Positional(0x87, &spos, 0);
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
 }
 
 /* Item_Kumo_FollowKart: held-item tick for the 0x71..0x73 item kinds. Spawns and
@@ -114,14 +106,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/ItemFinish.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
-#endif
 #include "game/DrawEffectItemFx.h"
-
-
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits)
 {
@@ -249,7 +234,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             if (sub->fx != 0) {
                 sub->fx->work.flags[1] = 1;
             }
-            SoundMgr_PlaySE_Positional_ByValue(0x93, self->position, 0);
+            SoundMgr_PlaySE_Positional(0x93, self->position, 0);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
@@ -399,7 +384,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             if (sub->seLoop != 0) {
                 sub->seCh = SoundMgr_CountActiveSEInstances(0x92);
                 if (sub->seCh >= 0) {
-                    SoundMgr_PlaySE_Positional_ByValue(0x92, self->position, sub->seCh);
+                    SoundMgr_PlaySE_Positional(0x92, self->position, sub->seCh);
                 }
             }
         } else {
@@ -411,7 +396,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             if (sub->seLoop != 0) {
                 sub->seCh = SoundMgr_CountActiveSEInstances(0x9B);
                 if (sub->seCh >= 0) {
-                    SoundMgr_PlaySE_Positional_ByValue(0x9B, self->position, sub->seCh);
+                    SoundMgr_PlaySE_Positional(0x9B, self->position, sub->seCh);
                 }
             }
         } else {
@@ -421,8 +406,6 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 }
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -589,14 +572,6 @@ void Item_Tick_Kumo(ItemObject *self)
 {
     CloudItemWork *sub = (CloudItemWork *)self->work;
     Vec jp;
-    Vec pos;
-    Vec rot;
-    Vec c1;
-    Vec c2;
-    Vec c3;
-    Vec c4;
-    Vec c5;
-    Vec c6;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -652,7 +627,7 @@ void Item_Tick_Kumo(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->fx) {
         switch (self->kind) {
@@ -660,23 +635,19 @@ void Item_Tick_Kumo(ItemObject *self)
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
-                c1 = jp;
-                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, &c1, self->scale, self->sprite.alpha);
+                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, jp, self->scale, self->sprite.alpha);
             } else {
-                c2 = jp;
-                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, &c2, self->scale, 0.0f);
+                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, jp, self->scale, 0.0f);
             }
             break;
         case ITEM_YUKI_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
-                c3 = jp;
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, &c3, self->scale,
+                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
                                                      self->sprite.alpha);
             } else {
-                c4 = jp;
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, &c4, self->scale,
+                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
                                                      0.0f);
             }
             break;
@@ -684,12 +655,10 @@ void Item_Tick_Kumo(ItemObject *self)
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {
-                c5 = jp;
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, &c5, self->scale,
+                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
                                                      self->sprite.alpha);
             } else {
-                c6 = jp;
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, &c6, self->scale,
+                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
                                                      0.0f);
             }
             break;

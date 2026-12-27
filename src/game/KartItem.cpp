@@ -112,7 +112,7 @@ int KartDriver::SetExpressionByIndex(int index) {
 /* AnimState_UpdateEquipped @ 0x8003DF8C: pose the equipped item on the
  * kart (with its draw-in spin) and fire it when the equip timer hits 30. */
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -186,10 +186,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
 }
 
 #include "game/types/mtx_fns.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/ItemObjectAccess.h"
-static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec v) { ItemObject_WritePositionTo(obj, &v); }
-#define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
 
@@ -336,8 +333,6 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-
-
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
  * with five the state machine no longer auto-inlines this handler. The
  * state machine is big, so its inline limit is halved to 256
@@ -355,7 +350,7 @@ int KartDriver::HandleStar(int buttons) {
     KARTITEM_ASSERT(this->itemResult >= 0);
     KARTITEM_ASSERT(this->starLocked <= 1);
     if (this->starLocked == 1) {
-        return;
+        return; /* no value, as in the target: `return 0;` does not match (12-27) */
     }
     if (Input_IsItemButtonPressed(buttons)) {
         UseItem(0, 0);
@@ -466,9 +461,6 @@ int KartDriver::HandleShell() {
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-
-
-
 int KartDriver::TickEffectStage_b() {
     if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;
@@ -547,9 +539,6 @@ int KartDriver::TickStunStateMachine() {
 
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
-
-
-
 
 int KartDriver::TickTrailingFx() {
     int slot = this->currentISESlot;
@@ -1444,7 +1433,6 @@ int KartDriver::ReactRear() {
 
 struct HSD_JObj;
 float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4];
-typedef float Mtx[3][4];
 static inline float (*KartDriver_GetRootMtx(KartDriver *self))[4] {
     if (self->model == 0 || self->driver == 0) {
         return 0;
@@ -2407,7 +2395,6 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     return 1;
 }
 
-static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     self->driver->BlendOrCopyTimed(self->animation->GetRootJObj(), to, 0.0f, 0);
 }

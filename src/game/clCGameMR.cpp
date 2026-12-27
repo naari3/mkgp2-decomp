@@ -87,7 +87,7 @@ struct InputManager;
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec *delta, float radius); /* SuikaBallObj.cpp has no header for it */
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
@@ -282,8 +282,6 @@ static inline bool GateList_Update(GoalLineSet *list, Vec *pos)
 }
 
 #include "game/HsdRefInline.h"
-
-
 
 static inline void FreeBufs(clCGameMR *self)
 {

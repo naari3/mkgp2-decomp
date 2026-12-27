@@ -144,7 +144,7 @@ int AttractJoin_Poll(clFlowFigure *self) {
     }
     InputPlayer *player = GetInputManager()->GetPlayer(0);
     if (player->IsHeld(0x400)) {
-        SetRumbleMode(1, 1, 1);
+        SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     unsigned char pressed = 0;
     if (self->inputDelay != 0) {
@@ -169,7 +169,7 @@ int AttractJoin_Poll(clFlowFigure *self) {
             confirmed = 1;
         }
         if (confirmed) {
-            SetRumbleMode(0, 1, 1);
+            SetRumbleMode(0, RUMBLE_FLASH, 1);
             if (self->syncValue <= 0.5f || player->GetHeld(0x400) != 0) {
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);

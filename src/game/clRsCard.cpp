@@ -154,11 +154,6 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager
     CardSession_RequestEject();
 }
 
-extern "C" {
-/* CardEntry's member functions (game/flowcard/card_entry.hpp, clFlowCard.cpp). */
-void CardEntry_Update(CardEntry *self);
-void CardEntry_Draw(CardEntry *self);
-}
 #include "game/types/PlayerData.h"
 extern "C" {
 
@@ -463,7 +458,7 @@ void clRsCard::Result() {
 
 void clRsCard::Receipt() {
     if (!this->entry) this->entry = new CardEntry(1);
-    CardEntry_Update(this->entry);
+    this->entry->Update();
     if (this->entry->IsDone() == 1) {
         if (this->entry->ok == 1) {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
@@ -521,7 +516,7 @@ void clRsCard::Update() {
             break;
         }
         this->list->Update();
-        if (this->entry) CardEntry_Draw(this->entry);
+        if (this->entry) this->entry->Draw();
         this->message->Update(0);
     }
 }

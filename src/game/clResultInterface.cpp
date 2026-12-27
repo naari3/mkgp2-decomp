@@ -1,3 +1,5 @@
+/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
+#define CLMENUINPUT_CONSTRUCTED
 /* Deferred generation: definitions are in reverse target-address order. */
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"

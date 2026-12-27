@@ -1,4 +1,5 @@
-/* The table of extra zone volumes that some courses add (g_zoneTable). */
+/* 0x8019032C..0x80190768: the table of extra zone volumes that some courses
+ * add (g_zoneTable). */
 #include "game/MathInline.h"
 #include "game/GameIds.h"
 

@@ -186,8 +186,6 @@ void PlayCamera_SetFixedPosition(ShadowBillboard *sb, const Vec *v)
 #include "game/ShadowBillboardPrivate.h"
 #include "game/singleton.h"
 
-
-
 extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 
 #include "game/TransitionEffect.h"
@@ -388,10 +386,6 @@ static inline void LineCamCObj_ClearFlag2(LineCamCObj *cobj) {
     cobj->flags &= ~2;
 }
 
-static inline void PCPath_Lerp(Vec *out, Vec to, Vec from, float t) {
-    Vec3_Lerp(out, &to, &from, t);
-}
-
 static inline double SB_fabsd(double x) {
     return __fabs(x);
 }
@@ -523,7 +517,7 @@ void PlayCamera_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj) {
             {
                 Vec out;
                 Vec at;
-                PCPath_Lerp(&out, g_pcCourseCams[sb->courseCam].seg[idx].b,
+                Vec3_Lerp(&out, g_pcCourseCams[sb->courseCam].seg[idx].b,
                             g_pcCourseCams[sb->courseCam].seg[idx].a, (float)rem / 120.0f);
                 CObj_SetEyePosition(lineCam, &out);
                 Vec3_Copy(&at, &g_pcCourseCams[sb->courseCam].seg[idx].c);

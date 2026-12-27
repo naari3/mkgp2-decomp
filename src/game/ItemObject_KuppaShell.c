@@ -21,36 +21,18 @@
  * timeout ends the flight. */
 
 struct SpriteSlot;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
 #include "game/Item.h"
 struct KartDriver;
 struct Vec;
 #include "game/ItemAlias.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
-#ifndef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
-#endif
 #include "game/SoundMgr_SE.h"
-#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 
 static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
 {
@@ -269,11 +251,6 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
  * pile, or keep rolling while it fades out. */
 
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
 {

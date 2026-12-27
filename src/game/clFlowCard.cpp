@@ -124,7 +124,6 @@ typedef nsMenuUtil::clStringNode TextNode;
 
 #include "game/types/CardEntry.h"
 
-extern "C" void CardEntry_Finish(CardEntry *self);
 
 /* 0x24: "buy a new card" step (main flow +0x20). */
 struct CardBuy {
@@ -156,6 +155,13 @@ struct CardBuy {
     unsigned char kicked;
     CardBuy(unsigned char rewrite);
     ~CardBuy();
+    void TickChoice();
+    void TickCreate();
+    void TickRewrite();
+    void Finish();
+    void TickEject();
+    void Update();
+    void Draw();
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
@@ -169,7 +175,6 @@ extern "C" {
 #include "game/CardSave_Tick.h"
 }
 
-extern "C" void CardBuy_Finish(CardBuy *self);
 
 static inline bool CardBuy_RWError(CardBuy *self) {
     switch (Sci2Card_GetPrintErrorCode()) {
@@ -222,6 +227,14 @@ struct CoinWait {
     Own<FlowPanel> msg;
     CoinWait();
     ~CoinWait();
+    void ShowReceiptTest();
+    void TickPanelOpen();
+    void TickChoice();
+    void TickCardSave();
+    void Finish();
+    void TickFinish();
+    void Update();
+    void Draw();
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
@@ -235,7 +248,6 @@ struct InputManager;
 #include "game/InputMgr.h"
 }
 
-extern "C" void CoinWait_Finish(CoinWait *self);
 
 /* 0x30: card check / cleaning / read step (main flow +0x0C). */
 struct CardRead {
@@ -273,6 +285,16 @@ struct CardRead {
     int pingFails;
     CardRead(unsigned char mode);
     ~CardRead();
+    void TickCleaning();
+    void TickRead();
+    void TickPing();
+    void TickCleanThenPing();
+    unsigned char ConsumeRetry();
+    void TickEject();
+    void Finish();
+    void TickRetryOut();
+    void Update();
+    void Draw();
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
@@ -294,10 +316,8 @@ extern "C" {
 #include "game/Sci2Card_Status.h"
 }
 
-extern "C" void CardRead_Finish(CardRead *self);
 
 
-extern "C" unsigned char CardRead_ConsumeRetry(CardRead *self);
 
 extern "C" {
 #include "game/clRom.h"
@@ -437,7 +457,7 @@ int clFlowCard::Update() {
     sprites->Advance();
     RumbleUpdate();
     if (state == STATE_READ) {
-        CardRead_Update(read);
+        read->Update();
         if (read->IsDone() == 1) {
             newCard = read->newCard;
             readOk = read->readOk;
@@ -465,7 +485,7 @@ int clFlowCard::Update() {
             }
         }
     } else if (state == STATE_BUY) {
-        CardBuy_Update(buy);
+        buy->Update();
         if (buy->IsDone() == 1) {
             delete buy;
             buy = 0;
@@ -480,7 +500,7 @@ int clFlowCard::Update() {
             }
         }
     } else if (state == STATE_ENTRY) {
-        CardEntry_Update(entry);
+        entry->Update();
         if (entry->IsDone() == 1) {
             if (entry->ok == 0) {
                 newCard = 0;
@@ -501,7 +521,7 @@ int clFlowCard::Update() {
             }
         }
     } else if (state == STATE_COIN) {
-        CoinWait_Update(coin);
+        coin->Update();
         if (coin->IsDone() == 1) {
             delete coin;
             coin = 0;
@@ -545,16 +565,16 @@ void clFlowCard::Draw() {
         ShowLabels(g_flowCardPromptLabels, 2, 5);
     }
     if (state == STATE_READ) {
-        CardRead_Draw(read);
+        read->Draw();
     } else if (state == STATE_COIN) {
-        CoinWait_Draw(coin);
+        coin->Draw();
     } else if (state == STATE_NAME) {
         name->Draw();
     } else if (state == STATE_CHECK) {
         print->Draw();
     } else if (state == STATE_BUY) {
-        CardBuy_Draw(buy);
+        buy->Draw();
     } else if (state == STATE_ENTRY) {
-        CardEntry_Draw(entry);
+        entry->Draw();
     }
 }

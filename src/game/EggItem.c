@@ -11,7 +11,6 @@
  */
 
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -31,7 +30,6 @@
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
@@ -91,8 +89,6 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
 void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
-    Vec wallVec;
-    Vec probePos;
     int landed;
     float groundY;
     float pitch;
@@ -123,14 +119,12 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
         AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_EaseScale(self, 3.0f);
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
-        wallVec = wallResult;
-        Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0, 0);
+        Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, 0);
     }
     FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
     if (Item_AdvanceFallingDrop(self, 3.0f, &landed, &groundY) != 0 && landed != 0) {
         self->velocity.y *= -0.1f;
-        probePos = self->position;
-        pitch = Item_ProbeLateralGroundPitch(&probePos, self->rotation.y, 5.0f,
+        pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                              self->position.y - groundY);
         if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
             if (0.0f < pitch) {
@@ -155,12 +149,6 @@ static inline void EggItem_StopRollSE(ItemWorkCommon *sub)
 void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
-    Vec localPos;
-    Vec localVel;
-    Vec wallVec;
-    Vec burstPos;
-    Vec burstVel;
-    Vec probePos;
     int landed;
     float groundY;
     int collision;
@@ -241,10 +229,8 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            localVel = self->velocity;
-            localPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            &localPos, &localVel);
+                                            self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         case ITEMCOLL_HELD:
@@ -270,8 +256,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
                 sub->u00.directHit = sub->u00.directHit - 1;
             }
             if (sub->u00.directHit != 0) {
-                wallVec = wallResult;
-                Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0xcb, 3);
+                Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0xcb, 3);
             } else {
                 Item_HitOffAndStop(self);
                 EggItem_StopRollSE(sub);
@@ -284,14 +269,11 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
         if (Item_AdvanceFallingDrop(self, (ratio < thr) ? 3.0f : 0.20000005f * ((ratio - thr) / thr) + 3.0f, &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
-                    burstVel = self->velocity;
-                    burstPos = self->position;
-                    DrawEffect_ItemHitOriented_Spawn(&burstPos, &burstVel, 3);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
                     sub->timers[1] = 3;
                 }
                 self->velocity.y *= -0.1f;
-                probePos = self->position;
-                pitch = Item_ProbeLateralGroundPitch(&probePos, self->rotation.y, 5.0f,
+                pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
                                                      self->position.y - groundY);
                 if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
                     if (0.0f < pitch) {
@@ -331,8 +313,6 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
 
 void EggItem_Dispatch(ItemObject *self)
 {
-    Vec pos;
-    Vec rot;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -374,7 +354,7 @@ void EggItem_Dispatch(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;
     }

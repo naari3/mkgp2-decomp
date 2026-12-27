@@ -6,7 +6,8 @@
 #include "game/types/ResCtrl.h"
 #include "game/FlowScene.h"
 
-/* Immediate-mode 2D helpers: clock digits, a screen fill, sprites and printf-style text. */
+/* 0x80167744..0x80169978: immediate-mode 2D helpers: clock digits, a screen
+ * fill, sprites and printf-style text. */
 
 extern "C" {
 #include <stdio.h>

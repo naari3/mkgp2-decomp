@@ -13,7 +13,6 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
-#define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
 #include "game/types/clEnemyThink.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -103,8 +102,6 @@ float g_enemyType2SteerGain = DegToRad(5.0f);
 }
 
 /* 0x801F0BD4 */
-
-
 
 /* 0x801F0644 */
 clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornado,int kart,int pathIndex,int character) {
@@ -279,8 +276,6 @@ void clEnemyRunInterface::UpdateSmoothing() {
     path->Update();
 }
 
-
-
 /* 0x801EED14..0x801EFFA4 */
 /* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
 
@@ -288,12 +283,6 @@ extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/clLineManager.h"
 #include "game/PathCursor.h"
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(Vec *out, Vec a, Vec b, float t) { Vec3_Lerp(out, &a, &b, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
-#endif
 #include "game/EnemyParamAux.h"
 }
 
@@ -750,9 +739,6 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
     return -amount;
 }
 
-
-
-
 /* 0x801EE36C..0x801EE7F0 */
 /* KartPhysics_ApplyMovementForce matches. The transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
@@ -846,8 +832,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
     if (itemHitMode == 2) TornadoEffect_SetWarpTransit(tornado, 1);
     else TornadoEffect_SetWarpTransit(tornado, 0);
 }
-
-
 
 /* 0x801EDFEC..0x801EE36C */
 
@@ -979,9 +963,6 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     this->push.y *= scale;
     this->push.z *= scale;
 }
-
-
-
 
 /* 0x801ED798..0x801EDFEC */
 /* Native candidate: 99.90619% text. Matrix multiplication and clearance
@@ -1127,8 +1108,6 @@ void clEnemyRunInterface::AlignToGround(struct Vec *position, struct PhysicsGrou
     }
 }
 
-
-
 /* 0x801ED0E8..0x801ED798 */
 
 /* `v` is const itself, not only what it points at: the compiler then keeps the
@@ -1268,8 +1247,6 @@ void clEnemyRunInterface::WallCollisionCheck() {
     }
 }
 
-
-
 /* 0x801ECB88..0x801ED0E8 */
 
 
@@ -1403,8 +1380,6 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     }
     return 1;
 }
-
-
 
 /* 0x801ECB04..0x801ECB88 */
 extern "C" {

@@ -8,8 +8,5 @@ extern float *KartDriver_GetKartRootMtx(struct KartDriver *kart);
 struct ItemObject;
 extern void ItemObject_FreeToPool(struct ItemObject *self);
 
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
 
 #endif

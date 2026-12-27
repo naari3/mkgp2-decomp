@@ -629,14 +629,7 @@ struct InputManager;
 #include "game/PathManager.h"
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
-#ifdef __MWERKS__
-extern void VfxSlotMgr_Update(Vec position, Vec target); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(Vec *, Vec *);
-static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }
-#define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
+#include "game/DrawEffectPoolFns.h"
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
@@ -750,10 +743,7 @@ int clCGameRB::Update()
 }
 extern "C" {
 
-#ifdef __MWERKS__
-#else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-#endif
 #include "game/ItemEffectBus.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/mtx_fns.h"
@@ -984,7 +974,7 @@ extern "C++" void RRPathFollower::Update(const Vec *pos) {
     RR_Follow(this, pts, count - 1, pos, &rel);
 }
 
-extern unsigned long OSGetTick(void); /* dolphin/os.h's OSTick form; the unit does not take the SDK headers */
+#include "game/ServiceButtonPrivate.h"
 #include "game/Terrain.h"
 
 #include "game/miyazakishare/DListUtil.h"

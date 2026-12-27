@@ -19,34 +19,18 @@
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */
 
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
-#define ITEM_RENDER_BY_VALUE
 #include "game/Item.h"
-#include "game/byvalue/Item_BounceOffWall.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 
 #include "game/KartItem.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
 #define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 struct KartDriver;
 #include "game/ShellPile.h"
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
 {
-    Vec sound;
     ShellPile_Spawn(item, state);
-    sound = item->position;
-    SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
+    SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
     item->sprite.animated = 0;
     item->state = ITEM_STATE_DONE;
     item->step = ITEM_STEP_SETUP;
@@ -75,7 +59,6 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
 
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
 {
-    Vec sound;
     Vec base;
     Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->target));
     switch (item->step) {
@@ -85,17 +68,9 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
         break;
     case ITEM_STEP_RUN: break;
     }
-    /* fakematch (copy): this block spells out TaruItem_Shatter.
-     * natural: TaruItem_Shatter(item, state) (12-27, lane 2: the call
-     * changes the function). */
     if (state->timers[0] == 0) {
         if (state->directHit) ItemHit_Dispatch(item, 0, 0, state->target);
-        ShellPile_Spawn(item, state);
-        sound = item->position;
-        SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        TaruItem_Shatter(item, state);
     } else {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
@@ -159,22 +134,14 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
  * sub = self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
  * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
 
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCallbacks.h"
-#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
-static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
 
 #include "game/BananaTriple.h"
 
@@ -332,7 +299,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
                 if (sub->rollSeCh < 0) {
                     sub->rollSeCh = SoundMgr_CountActiveSEInstances(0xbd);
                     if (sub->rollSeCh >= 0) {
-                        SoundMgr_PlaySE_Positional_ByValue(0xbd, self->position, sub->rollSeCh);
+                        SoundMgr_PlaySE_Positional(0xbd, self->position, sub->rollSeCh);
                     }
                 } else {
                     SoundMgr_PlaySE_WithChannel(0xbd, self->position, sub->rollSeCh);
@@ -354,6 +321,16 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
         Item_React(self, ITEM_REACT_TIMEOUT);
         return;
     }
+}
+
+static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state)
+{
+    TaruItem_Shatter(item, state);
+}
+
+static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state)
+{
+    TaruItem_Shatter(item, state);
 }
 
 void TaruItem_Dispatch(ItemObject *item)
@@ -380,10 +357,10 @@ void TaruItem_Dispatch(ItemObject *item)
             TaruItem_TetherToKart(item, state);
             break;
         case ITEM_REACT_ITEM_HIT:
-            TaruItem_Shatter(item, state);
+            TaruItem_HitByItem(item, state);
             break;
         case ITEM_REACT_WALL:
-            TaruItem_Shatter(item, state);
+            TaruItem_HitWall(item, state);
             break;
         case ITEM_REACT_FELL: TaruItem_OnGroundDriftTick(item, state); break;
         case ITEM_REACT_TIMEOUT: TaruItem_OnGroundDriftTick(item, state); break;

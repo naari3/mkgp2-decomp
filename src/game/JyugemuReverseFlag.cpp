@@ -22,7 +22,6 @@ unsigned char g_jyugemuReverseFlagEnabled = 1;
 #include "game/types/JyugemuReverseFlag.h"
 
 #include "game/types/JointTransform.h"
-static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 #include "game/JObjInline.h"
 #include "game/types/clCamera.h"
 

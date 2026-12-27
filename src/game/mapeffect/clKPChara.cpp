@@ -21,7 +21,7 @@
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 extern "C" {
 #include "game/Cull_SphereInFrustum.h"

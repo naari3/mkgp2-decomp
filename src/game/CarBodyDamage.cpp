@@ -407,10 +407,6 @@ static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
         v->z *= inverse;
     }
 }
-static inline float Dot(const Vec3c* a, const Vec3c* b) {
-    float x=a->x*b->x, y=a->y*b->y, z=a->z*b->z;
-    return z+(x+y);
-}
 static inline void Scale(Vec3c* a, float scale) {
     a->x*=scale; a->y*=scale; a->z*=scale;
 }

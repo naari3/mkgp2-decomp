@@ -1,6 +1,6 @@
-/* clItemboxCheck (name from its debug output): the item box positions of a
- * course reduced to at most 20 distinct XZ points, and the singleton that
- * holds it. */
+/* clItemboxCheck (name from its debug output), 0x8016C850..0x8016CC04: the
+ * item box positions of a course reduced to at most 20 distinct XZ points,
+ * and the singleton that holds it. */
 
 #include "game/types/Vec.h"
 #include "game/mapeffect/clItemboxCheck.h"

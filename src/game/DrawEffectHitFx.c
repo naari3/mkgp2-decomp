@@ -6,38 +6,18 @@
 
 typedef struct { const char *joints[3]; } StarJoints;
 
-
-
-
-
 #include "game/types/math_fns.h"
 
-extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
-
-
-static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
+#include "game/DrawEffectHitFx.h"
 
 #include "game/DrawEffectPool.h"
 
-
-
-
 /* rear-wheel joint table {2, 3} */
-
-
-
-
-
 
 /* The item a flash tracks. */
 #include "game/types/ItemObject.h"
 #include "game/Item.h"
 #include "game/VfxSlot.h"
-
-
-
-
-
 
 extern void Effect_StarBurst_Update(DrawEffect *self);
 
@@ -51,15 +31,12 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *grou
     DrawEffect_Free(effect);
 }
 
-
-
-
 void Effect_HitFlash_Update(DrawEffect *effect);
 void Effect_ExplosionPiece_Update(DrawEffect *effect);
 void Effect_KartOrbitSpark_Update(DrawEffect *effect);
 void Effect_SparkPlain_Update(DrawEffect *effect);
 void Effect_StarBurst_Update(DrawEffect *effect);
-void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha);
+void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha);
 void Effect_SparkSprayCompound_Update(DrawEffect *effect);
 void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec position, float scale, float intensity);
 void VfxEffect_InitVariantAndResetPos(DrawEffect *self, unsigned char variant, float x, float y, float z);
@@ -111,7 +88,7 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
                     Vec3_Scale(1.0f/limit, &delta, &delta);
                     Vec3_Add_DestFirst(&group->children[i]->pos,&effect->pos,&delta);
                 }
-                VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot,group->children[i]->pos);
+                VfxSlot_SetPositionFromVec(&group->children[i]->slot,group->children[i]->pos);
                 if(effect->variant==2 || effect->variant==3)
                     VfxSlot_SetRotationZ(0.017453289f*Rand_RangeFloat(-180.0f,180.0f), &group->children[i]->slot);
                 scale=0.9f*((16.0f-(ordinal-8.0f))/16.0f)+0.1f;
@@ -214,11 +191,11 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     }
 }
 
-void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha) {
+void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group;
         DrawEffect *child;
-        Vec3_Copy(&effect->pos, position);
+        Vec3_Copy(&effect->pos, &position);
         effect->scale = scale;
         group = &effect->work;
         effect->slot.alpha = alpha;
@@ -227,9 +204,9 @@ void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, fl
             if (child) {
                 Vec offset;
                 Vec3_Scale(scale, &offset, &child->work.offset);
-                Vec3_Add_DestFirst(&child->pos, position, &offset);
+                Vec3_Add_DestFirst(&child->pos, &position, &offset);
                 child->pos.y += child->work.twinkle.yOffset;
-                VfxSlot_SetPositionFromVec_ByValue(&child->slot, child->pos);
+                VfxSlot_SetPositionFromVec(&child->slot, child->pos);
                 DrawEffect_UpdateSlotRotScale(child);
                 child->slot.alpha = alpha;
                 if (!group->children[i]->finished) child->slot.visible = 1;
@@ -358,7 +335,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     }
     }
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
+    VfxSlot_SetPositionFromVec(&effect->slot, effect->pos);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
 }
 
@@ -438,7 +415,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     case 1: effect->slot.alpha = effect->work.piece.alpha; break;
     case 2: effect->slot.alpha = 0.2f * effect->work.piece.alpha; break;
     }
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
+    VfxSlot_SetPositionFromVec(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     ItemObject_TickTimers(effect->work.timers);
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
@@ -508,7 +485,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         Vec3_Add_DestFirst(&effect->pos, &effect->work.item->position, &effect->work.offset);
     }
     effect->scale = effect->work.hitBurst.size * effect->work.hitBurst.life;
-    VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
+    VfxSlot_SetPositionFromVec(&effect->slot, effect->pos);
     VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
     {
         float anisotropy, scale;

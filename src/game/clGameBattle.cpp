@@ -581,7 +581,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag); /* the deleting destructor o
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
@@ -590,8 +590,6 @@ void __dt__11LakituStartFv(void *lakitu, int flag); /* the deleting destructor o
 #include "game/singleton/ItemBoxManager.h"
 #include "game/QuantizeInput.h"
 }
-
-
 
 /* both sides seed their random streams from the byte the host sent */
 static inline void VsSeedRandom(void)

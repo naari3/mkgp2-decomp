@@ -70,12 +70,12 @@ void VfxSlot_SetRotationZ(float rotation, VfxSlot* vfx)
 /* Rotate a bound VfxSlot's model from a vector. */
 
 
-void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, const Vec *rot)
+void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, Vec rot)
 {
     void *model = self->slot;
 
     if (model != 0) {
-        cLNormal3DWrap_Slot_SetRotationXYZ(model, rot->x, rot->y, rot->z);
+        cLNormal3DWrap_Slot_SetRotationXYZ(model, rot.x, rot.y, rot.z);
     }
 }
 
@@ -90,12 +90,12 @@ void VfxSlot_SetRotationXYZ(VfxSlot* vfx, float x, float y, float z)
 /* Position a bound VfxSlot's model from a vector. */
 
 
-void VfxSlot_SetPositionFromVec(VfxSlot *self, const Vec *pos)
+void VfxSlot_SetPositionFromVec(VfxSlot *self, Vec pos)
 {
     void *model = self->slot;
 
     if (model != 0) {
-        cLNormal3DWrap_Slot_SetPositionXYZ(model, pos->x, pos->y, pos->z);
+        cLNormal3DWrap_Slot_SetPositionXYZ(model, pos.x, pos.y, pos.z);
     }
 }
 

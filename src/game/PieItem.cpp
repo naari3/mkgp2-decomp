@@ -21,54 +21,25 @@
 struct PieReturnMatrix { float m[4][4]; };
 struct PieReturnTable { float value[11]; };
 extern "C" {
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_BEND_BY_VALUE
-#endif
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_LOCALY0_BY_VALUE
-#endif
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
 #include "game/Item.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 struct KartDriver;
 extern const PieReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 
 /* The flight / lock-on state machine. Vec value arguments use the native
  * C++ ABI and compiler-owned copies. */
 extern "C" {
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Item_BendVelocityByGroundProbe_ByValue(Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
-#define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
-#endif
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec world, struct KartDriver *kart) { KartDriver_TransformWorldToLocalY0(out, &world, kart); }
-#define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
-#endif
 struct SpriteSlot;
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemAlias.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 struct Vec;
 #include "game/types/math_fns.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
+#include "game/DrawEffectCallbacks.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }
-#define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
 }
 
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
@@ -96,15 +67,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 static inline bool TickDecayLifetime(ItemObject *item, float decay) {
     item->sprite.alpha -= decay;

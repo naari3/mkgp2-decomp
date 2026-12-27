@@ -1034,7 +1034,7 @@
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@732": "active:lbl_803BFF08"
+    "@745": "active:lbl_803BFF08"
   },
   "src/game/clMnSetting.cpp": {
     "__nw__FUl": "Alloc",
@@ -1095,9 +1095,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "DrawScenes__14clCardErrCheckFv": "clMnCardT0Interface_DrawOwner",
-    "HasEjectTask__14clCardErrCheckFv": "FlowSceneHost_HasEjectTask",
-    "UpdateScenes__14clCardErrCheckFv": "FlowSceneHost_UpdateScenes",
     "__RTTI__16clSceneInterface": "SceneBase_RTTI_806D0308",
     "__RTTI__16clEzTopInterface": "CardMenuRoot_RTTI_806D0310"
   },
@@ -2906,11 +2903,12 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/clResultInterface.cpp": {
+    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
+    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
+    "__dt__26teSingleton<11clMenuInput>Fv": "clMenuInputSingleton_Dtor",
+    "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "DrawScenes__14clCardErrCheckFv": "clMnCardT0Interface_DrawOwner",
-    "HasEjectTask__14clCardErrCheckFv": "FlowSceneHost_HasEjectTask",
-    "UpdateScenes__14clCardErrCheckFv": "FlowSceneHost_UpdateScenes",
     "__ct__15ResultListOwnerFv": "__ct__14clCardErrCheckFv",
     "__dt__15ResultListOwnerFv": "__dt__14clCardErrCheckFv"
   },

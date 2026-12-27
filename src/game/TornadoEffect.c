@@ -24,19 +24,8 @@ struct DrawEffect;
 void DrawEffect_SetTerrainTypes(struct DrawEffect *fx, signed char, signed char);
 void DrawEffect_SetWarpTransit(struct DrawEffect *fx, int);
 #include "game/ItemGroundProbe.h"
-#ifdef __MWERKS__
 /* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
 struct DrawEffect *DrawEffect_SpawnWithDescriptor(int, Vec);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-struct DrawEffect;
-#include "game/DrawEffectPool.h"
-static inline struct DrawEffect *DrawEffect_SpawnWithDescriptor_ByValue(unsigned char type, Vec pos)
-{
-    return DrawEffect_SpawnWithDescriptor(type, &pos);
-}
-#define DrawEffect_SpawnWithDescriptor DrawEffect_SpawnWithDescriptor_ByValue
-#endif
 struct clNormal3D;
 #include "game/clNormal3D.h"
 

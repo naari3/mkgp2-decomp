@@ -278,7 +278,7 @@ void clCSSceneAccoladeTA::Update() {
         return;
     }
     if (GetInput()->held == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         pressed = 1;
     }
     switch (state) {

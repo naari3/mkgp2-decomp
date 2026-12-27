@@ -197,7 +197,7 @@ C_REGION_BEGIN
  *   4 gone, 5/8 drop delay, 6/9 drop flight, 7/10 homing to the kart. */
 
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/types/RoundResult.h"
 

@@ -154,16 +154,7 @@ extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/ItemEffectBus.h"
 #include "game/MathLib.h"
 #include "game/shadow.h"
-#ifdef __MWERKS__
-/* by value: MWCC passes a struct argument by address, so this matches the
- * definition in DrawEffectPool.cpp (const MgrVec *) and keeps the calls as written */
-void VfxSlotMgr_Update(struct Vec eye, struct Vec target);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md.
- * The call is rewritten by a macro; the callers pass named locals. */
-extern void VfxSlotMgr_Update(struct Vec *, struct Vec *);
-#define VfxSlotMgr_Update(eye, target) VfxSlotMgr_Update(&(eye), &(target))
-#endif
+#include "game/DrawEffectPoolFns.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/KartPreview.h"
 struct clRom;

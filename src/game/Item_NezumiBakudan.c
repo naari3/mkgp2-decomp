@@ -1,5 +1,4 @@
 #include "game/types/ItemObject.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -30,7 +29,7 @@ extern "C" {
 
 #include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSpawn.h"
-extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectItemFx.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -167,15 +166,6 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 #endif
 
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
-#ifdef __MWERKS__
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, float, float);
-static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *self, Vec pos, float scale, float alpha) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(self, &pos, scale, alpha); }
-#define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
-#endif
-extern void Effect_Burst_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
 {
@@ -183,8 +173,6 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     ItemObject *o;
     DrawEffect *fx;
     Vec wp;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -264,7 +252,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");

@@ -26,25 +26,16 @@
  * is not in the stolen state its lifetime is cut short. */
 
 struct SpriteSlot;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+#include "game/SoundMgr_SE.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemFinish.h"
 
-
-
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
 {
     Vec jpos;
-    Vec se;
     DrawEffect *e;
     int i;
 
@@ -64,8 +55,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
             e->work.flags[3] = 1;
         }
     }
-    se = self->position;
-    SoundMgr_PlaySE_Positional(0x87, &se, 0);
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
     Item_Finish(self);
 }
 
@@ -110,9 +100,6 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     Vec trans;
     Vec target;
     Vec diff;
-    Vec se1;
-    Vec se2;
-    Vec local;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -121,16 +108,14 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
         sub->timers[0] = 1800;
         sub->timers[2] = 10;
         sub->u14.groundY = 0.0f;
-        se1 = self->position;
-        SoundMgr_PlaySE_Positional(0x88, &se1, 0);
+        SoundMgr_PlaySE_Positional(0x88, self->position, 0);
         self->step++;
     case ITEM_STEP_RUN:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 3);
         }
         if (sub->timers[0] == 0 && self->sprite.state == SPRITE_ANIM_WRAP) {
-            se2 = self->position;
-            SoundMgr_PlaySE_Positional(0x88, &se2, 0);
+            SoundMgr_PlaySE_Positional(0x88, self->position, 0);
             Item_StartSpriteAnim(self, 4);
             sub->timers[1] = 40;
             self->step++;
@@ -165,8 +150,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
         Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(sub->target, 13));
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
-        local = target;
-        Mtx44_TransformVec3(&target, root, &local);
+        Mtx44_TransformVec3(&target, root, target);
         sub->u14.groundY += 0.05f;
         if (1.0f < sub->u14.groundY) {
             sub->u14.groundY = 1.0f;
@@ -190,8 +174,6 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
  * hits, landing and timeouts end it with their own end codes in mode. */
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -345,11 +327,6 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
  * robbed kart, burst into pieces, tether back to the owner, orbit the kart
  * or fade away. */
 
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
 {

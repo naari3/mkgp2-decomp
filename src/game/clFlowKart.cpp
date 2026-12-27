@@ -419,7 +419,7 @@ int clFlowKart::HandleConfirm() {
     GetInputManager()->GetPlayer(0);
     state = MenuInput_Get();
     if (state->held == 1 || timeLeft < 0.0f) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (selection == 0) {
             SetKartVariant(0);
         } else {

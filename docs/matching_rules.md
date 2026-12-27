@@ -24,6 +24,13 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-27 22:40Z: a function whose callers pass a `Vec` by value takes it
+  by value: one prototype, `f(self->position)` at every call. The pointer
+  definitions, `Vec tmp = x; f(&tmp)`, the `_ByValue` / `_ByAddress` pairs,
+  `include/game/byvalue/` and `game/ItemPlaceSprite.h` are gone (51
+  functions). Never write the copy by hand; when the stack slots then
+  differ, a static helper is missing, not a copy. Details:
+  docs/thread_tips.md, "Vectors by value".
 - 2026-12-27 20:20Z: nothing is reordered after compiling any more.
   tools/reorder_data.py, tools/reorder_text.py and their json files are
   deleted: the last entry (clEzMenu) went when its three "null slots" turned
@@ -86,12 +93,6 @@ below say the same thing.
   `GetRankLog` / `Transition` copy or write `SINGLETON_INSTANCE(g_...)`
   for these five at a call site; include the header and call the accessor.
   Details: docs/thread_tips.md, "One accessor per singleton".
-- 2026-12-24 23:05Z: the by-value helper copies of the item and effect
-  units (`extern` + `static inline X_ByValue` + `#define X X_ByValue`, the
-  same three lines in up to 30 files) live in `include/game/byvalue/X.h`,
-  one header per function. A caller includes the ones it needs; the unit
-  that defines `X` must not. Details: docs/thread_tips.md, "By-value
-  helpers in one header each".
 - 2026-12-24 14:30Z: `game/ItemSelectChoiceInit.cpp` is gone, joined into
   `game/clFlowItem.cpp` as its first definition (RefillChoice's
   constructor). A `[unit-claim]` on clFlowItem.cpp covers it.

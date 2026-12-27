@@ -27,16 +27,13 @@
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/Item.h"
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 struct KartDriver;
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 
 static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 
@@ -98,7 +95,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:
-        Vec3_AddNormalizedXZ(self, &sub->vel.x, sub->anchor);
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[0] == 0) {
             Item_SetStep(self, 2);
         }
@@ -139,13 +136,10 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
 void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
 {
     float groundY;
-    Vec pos;
-    Vec pos2;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        pos = self->position;
-        ItemObject_GetGroundTypeAt(&pos, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -169,8 +163,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     if (self->mode != 5) {
         DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
     }
-    pos2 = self->position;
-    if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
         self->position.y = self->position.y + (groundY - sub->u14.groundY);
         sub->u14.groundY = groundY;
     }
@@ -196,9 +189,6 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     Vec kartPos;
     Vec relPos;
     Vec wallResult;
-    Vec posCopy;
-    Vec localPos;
-    Vec localVel;
     int collision;
     float speedCap;
     float scaleF;
@@ -255,8 +245,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             Item_HitOnWithShadow(self);
-            posCopy = self->position;
-            ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
@@ -315,10 +304,8 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            localVel = self->velocity;
-            localPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            &localPos, &localVel);
+                                            self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -419,7 +406,7 @@ void DokuKinokoItem_Update(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;
     }

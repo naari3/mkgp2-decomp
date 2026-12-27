@@ -20,7 +20,7 @@
 #include "game/types/clCamera.h"
 #include "game/types/operator_new.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 extern "C" {
 #include "game/types/mtx_fns.h"

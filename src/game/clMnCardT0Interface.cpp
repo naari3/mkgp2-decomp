@@ -6,7 +6,6 @@
 /* Its table leaves Finish/Update/Draw pure (null slots). */
 #include "game/types/clMnCardClasses.h"
 #include "game/types/PlayerData.h"
-#include "game/types/FlowController.h"
 
 clMnCardT0Interface::~clMnCardT0Interface() { list->KillAll(); }
 

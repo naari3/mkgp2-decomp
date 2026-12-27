@@ -800,16 +800,8 @@ trees take about 10 GB with `--keep`.
   `DrawEffectWork *work = &self->work;` once and index `children[]` from it.
 - Effect code passes `Vec` BY VALUE to `Mtx44_TransformVec3`,
   `VfxSlot_SetPositionFromVec`, `VfxSlot_SetRotationXYZFromVec`, `Vec3_Lerp`
-  and the ground probes: the `c1 = pos; f(&pos, m, &c1)` named copies in the
-  sources are stand-ins for those argument temporaries. MWCC lays the
-  temporaries out below every named local, in order of use (first use
-  highest). So in one function either every such call is spelled with a named
-  copy (declared in order of use, last) or every one is by value; mixing the
-  two moves stack slots. Where a file needs both, keep the pointer prototype
-  and call the by-value sites through a `static inline f_ByValue(..., Vec v)`
-  wrapper: its parameter is allocated like an argument temporary
-  (DrawEffectItemFx.c). A proper restoration would make the prototypes
-  by-value in DrawEffectAccess.h (44 users).
+  and the ground probes: never write the
+  copy as a local. See "Vectors by value" at the end of this page.
 - `-inline deferred` C++ class files: Jyugemu flags (JyugemuFlag.cpp,
   JyugemuReverseFlag.cpp) follow the MapEffectFA pattern; when a member
   only matches as "wrapper calling an inline member", keep the inline member
@@ -7131,11 +7123,6 @@ before), then tools/fix_at_keys.py on the users and a full link:
   1 of the 10 places written with `(unsigned int *)` casts.
 - `Item_BeginOrbitHitter(item, &work->anchor)` (game/ItemOrbitInline.h):
   zero velocity, shadow off, offset from hitBy, 29 of 31.
-- `Item_PlaceSprite(item)` (game/ItemPlaceSprite.h): rot/pos copies and
-  SpriteSlot_SetTransform, 15 of 28; elsewhere the inline's own locals
-  move the frame (retried with the header declaring only
-  SpriteSlot_SetTransform: the same 13). The caller's pos/rot locals can
-  then be deleted.
 - Second round (03:30Z): `Item_HitOffKeepTarget(item, &work->target)` and
   `Item_HitOnWithShadow(item)` (game/ItemHitInline.h), 67 of 67 and 41 of
   41; `Item_HideDuringCoinJump(item, kart)` (game/ItemSpriteInline.h), the
@@ -7268,21 +7255,10 @@ before), then tools/fix_at_keys.py on the users and a full link:
 - Not foldable: `SpriteHandle_SetActiveFlag(h, on); SpriteHandle_RecomputeCull(h);`
   (53 places in 16 HUD units). As an inline taking the handle, every
   place changes: the handle (`sprites[i]`) is read once instead of twice.
-- Not foldable either: the `#ifdef __MWERKS__` by-value extern blocks of
-  Item_ProbeLateralGroundPitch / Item_ProbeForwardGroundPitch /
-  Item_RenderHandheldByCharacter in eleven item units. Replaced by the
-  game/byvalue/ header (whose helper copies the Vec and passes its
-  address), every one of those units changes: under MWCC these units
-  pass the struct by value to the extern directly, and that is the code
-  the target has.
 - A new inline header should declare the few functions it calls rather
   than include their owner header: many item units keep by-value
   declarations of SpriteSlot functions that clash with game/SpriteSlot.h,
   and the first try of ItemSpriteAnim.h failed in 9 units for that alone.
-- Not folded: the file-local `VfxSlot_SetPositionFromVec_ByValue` copies
-  in DrawEffectHitFx, SmokeFx, KartFx and ItemFx: game/byvalue's header
-  `#define`s the plain name to the by-value one, and these units also
-  call the pointer form.
 - Also repeated, not tried yet: `Item_HitOn(o);
   o->sprite.castShadow = 1;` (37), `o->rotation.y =
   Vec3_ToYaw(&o->velocity); ItemTracker_SetTrackPhase(o, 0);` (27), the
@@ -14124,3 +14100,43 @@ destructors.
 
 A function that loads its members before `stwu` may be a const member
 function (clFloatCounter::Value).
+
+## Vectors by value (2026-12-27)
+
+- MWCC passes a struct argument as the address of a copy the caller makes,
+  so `void f(Vec p)` and `void f(const Vec *p)` compile the same body, and
+  `Vec tmp = x; f(&tmp);` looks like `f(x)`. It is `f(x)`. 51 functions
+  (Item.c, SpriteSlot.c, MathLib.c, SoundMgr_SE.c, DrawEffect*.c) had a
+  pointer definition, a by-value view and copies by hand; they are by value.
+- Find more: a function whose callers always pass `&tmp` where `tmp` was
+  assigned just before and is not read again (Vec3_OrthoProjectThenScaleByLen,
+  DrawEffect_TrailDot_Spawn and eight more were found that way).
+- The stack slots then say which code sat in a helper. From high to low:
+  the outer function's locals and its by-value copies in source order, then
+  each inlined helper in call order (its by-value copies above its locals),
+  then the helpers' own helpers. A copy that sits too low is in a helper, one
+  that sits too high is written in the outer function.
+- That gave back, in Item_Pooka, Item_HigeMissile, TaruItem, BlockItem,
+  Item_BikuriHako, Item_Tick_Killer2Shot, Item_KannsyakuDama and
+  Item_MameBlock, one static function per reaction (Rebound, HitByItem,
+  HitWall ...), even where two of them only call the same Shatter: with the
+  call in the switch itself the slots are in another order.
+- And it removes helpers that were invented to make a copy (PCPath_Lerp,
+  LerpPos, SetLaunchGround, DeflectSpeaker, ApplyTransform).
+- Mtx44_FromEulerXYZTrans is Matrix4_PreMultiplyRotX/Y/Z and Mtx44_Translate
+  called one after the other. With the calls the stack was right at once and
+  23 instructions differed; they matched when Matrix4_Multiply copied its
+  result element by element instead of calling Matrix4_Copy (its own code is
+  the same either way). An inlining caller can tell apart two spellings that
+  the function alone cannot.
+- Dossun_State1And2_HeldOrFly: both "kick" blocks have their sound's position
+  among the outer function's copies, so there is no Kick helper.
+A hand-built menu input (`Alloc(0x28)`, then both clMenuInput tables stored
+through `*(void **)p`) can be `new clMenuInput` (12-27, lane 1 in main.cpp,
+lane 2 in clFlow and clFlowTitle): define CLMENUINPUT_CONSTRUCTED before
+the first include of game/types/InputState.h and give the unit's section of
+tools/extab_user_renames.json the four keys clCGameKP.cpp has
+(`__vt__11clMenuInput`, `__vt__26teSingleton<11clMenuInput>`,
+`__dt__26teSingleton<11clMenuInput>Fv`,
+`ms_instance__26teSingleton<11clMenuInput>`). Check that the function you
+change is one the game calls: main.cpp's copy is never called.

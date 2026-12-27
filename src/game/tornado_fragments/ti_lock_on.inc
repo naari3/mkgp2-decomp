@@ -2,19 +2,14 @@
 #include "game/ItemTracker.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
-extern void DrawEffect_ItemHitFx_Spawn();
-extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind);
+extern void DrawEffect_ItemHitFx_Spawn(Vec at, struct ItemObject *owner);
+extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind);
 extern short ItemAlias_HitRemapLookup();
 
 #include "game/clGame.h"
 
 void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
 {
-    Vec pos;
-    Vec vel;
-    Vec fxPos;
-    Vec fxVel;
-    Vec hitPos;
     int landed;
     float groundY;
     ItemObject *child;
@@ -64,9 +59,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             break;
         case 3:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
-            vel = self->velocity;
-            pos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &pos, &vel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
@@ -111,11 +104,8 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
                 self->position.y = groundY;
                 self->velocity.y = 0.0f;
                 if (work->timers[1] == 0) {
-                    fxVel = self->velocity;
-                    fxPos = self->position;
-                    DrawEffect_ItemHitOriented_Spawn(&fxPos, &fxVel, 3);
-                    hitPos = self->position;
-                    DrawEffect_ItemHitFx_Spawn(&hitPos, self);
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitFx_Spawn(self->position, self);
                     work->timers[1] = 3;
                 }
                 if (self->subStep == 1) {

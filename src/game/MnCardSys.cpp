@@ -1,11 +1,11 @@
 /*
- * clMnCardT0Interface flow callbacks, card-system result tasks and Sci2Card
+ * clCardErrCheck (the card error watcher of the menus and the race HUD),
+ * card-system result tasks and Sci2Card
  * error mapping @ 0x801FD800..0x801FE150.
  */
 
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
-#include "game/types/FlowController.h"
 #include "game/types/clCardErrCheck.h"
 #include "game/clCardErrCheck.h"
 
@@ -18,27 +18,30 @@ extern int g_cardErrorAction;
 
 #include "game/types/clMnCardClasses.h"
 
-extern "C" void clMnCardT0Interface_DrawOwner(FlowController *self) { self->owner->Draw(); }
+void clCardErrCheck::DrawScenes() { list->Draw(); }
 
-static inline bool IsSceneActive(FlowController *self) { return self->owner->Find(100) != 0; }
+static inline bool IsSceneActive(clCardErrCheck *self) { return self->list->Find(100) != 0; }
 
-extern "C" void FlowSceneHost_UpdateScenes(FlowController *self) {
-    bool active = IsSceneActive(self);
+/* Opens the card error menu (task 100) when a card error asks for one and
+ * none is up, then runs the list. */
+void clCardErrCheck::UpdateScenes() {
+    bool active = IsSceneActive(this);
     if (!active) {
         if (g_cardErrorAction == CARDACT_ERROR_DEVICE) {
             card_eject_init();
             g_playerData.Reset(1);
-            FlowSceneList *owner = self->owner;
+            FlowSceneList *owner = list.get();
             owner->Add(new clMnCardErr(100), 0);
         } else if (g_cardErrorAction == CARDACT_ERROR_LINK || g_cardErrorAction == CARDACT_CARD_EMPTY) {
-            FlowSceneList *owner = self->owner;
+            FlowSceneList *owner = list.get();
             owner->Add(new clMnCardErr(100), 0);
         }
     }
-    self->owner->Update();
+    list->Update();
 }
 
-extern "C" bool FlowSceneHost_HasEjectTask(FlowController *self) { return self->owner->Find(100) != 0; }
+/* True while the card error menu is up. */
+bool clCardErrCheck::HasEjectTask() { return list->Find(100) != 0; }
 
 clCardErrCheck::~clCardErrCheck() { list->KillAll(); }
 

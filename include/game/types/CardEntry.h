@@ -43,6 +43,13 @@ struct CardEntry {
     unsigned char unused2C; /* cleared by the constructor, never read */
     CardEntry(unsigned char withItems);
     ~CardEntry();
+    void TickPanelOpen();
+    void TickChoice();
+    void TickAccepted();
+    void Finish();
+    void TickEject();
+    void Update();
+    void Draw();
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;

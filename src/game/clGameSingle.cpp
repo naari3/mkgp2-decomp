@@ -24,8 +24,6 @@
 
 #include "game/types/RaceParams.h"
 
-
-
 #include "game/types/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
@@ -54,9 +52,6 @@
 #include "game/HudManager.h"
 
 #include "game/types/ItemShowcase.h"
-
-
-
 
 #include "game/types/Vec.h"
 #include "game/types/reg_args.h"
@@ -182,7 +177,7 @@ struct InputManager;
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 
 
 #include "game/CObjLineBuffer.h"
@@ -207,11 +202,6 @@ extern class clLineManager *g_courseData;
 #include "game/singleton/DrawManager.h"
 #include "game/QuantizeInput.h"
 }
-
-
-
-
-
 
 #include "game/HsdRefInline.h"
 

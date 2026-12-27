@@ -17,7 +17,6 @@
 #include "game/SoundMgr_SE.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 

@@ -72,7 +72,7 @@ struct InputManager;
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
-extern void VfxSlotMgr_Update(Vec *, Vec *); /* on this unit's Vec; DrawEffectPool.cpp takes Vec * */
+#include "game/DrawEffectPoolFns.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"
 #include "game/RaceClock.h"
@@ -94,7 +94,7 @@ int g_koopaFireballCooldown;
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/clMenuInput.h"
-extern unsigned long OSGetTick(void); /* SDK; dolphin headers need MSL C */
+#include "game/ServiceButtonPrivate.h"
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 extern int abs(int);
@@ -1636,7 +1636,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         ItemObjectManager_Update();
         CoinVec_Copy(&at2, &at);
         CoinVec_Copy(&eye2, &eye);
-        VfxSlotMgr_Update(&eye2, &at2);
+        VfxSlotMgr_Update(eye2, at2);
     }
     if (g_raceSound != 0) {
         g_raceSound->Update();

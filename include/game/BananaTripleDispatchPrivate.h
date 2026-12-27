@@ -16,16 +16,7 @@ struct DrawEffect;
 struct SpriteSlot;
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-static inline void Mtx44_Translate_ByValue(float a0[4][4], float a1[4][4], Vec a2) { Mtx44_Translate(a0, a1, &a2); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
 extern void Mtx_TransposeFromMtx44(void *dst, float src[4][4]);
-#ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(ItemObject *, Vec, float, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_SparkSpray_PlaceChildren(ItemObject *, Vec *, float, float);
-static inline void Effect_SparkSpray_PlaceChildren_ByValue(ItemObject *a0, Vec a1, float a2, float a3) { Effect_SparkSpray_PlaceChildren(a0, &a1, a2, a3); }
-#define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
-#endif
 
 #endif

@@ -127,12 +127,6 @@ C_REGION_END
 
 
 #include "game/JObjInline.h"
-static inline void dirty_matrix(HSD_JObj *jobj)
-{
-    if (jobj != 0) {
-        if (!HSD_JObjMtxIsDirty(jobj)) HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
 
 FinalLapBanner::FinalLapBanner(void *drv)
 {

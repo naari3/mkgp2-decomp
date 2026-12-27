@@ -506,7 +506,7 @@ static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
         if (!entry->clut) {
             GXLoadTexObj(&entries[s->texIndex].texObj, GX_TEXMAP7);
         } else {
-            GXLoadTlut(&entries[s->texIndex].tlutObj, 0);
+            GXLoadTlut(&entries[s->texIndex].tlutObj, GX_TLUT0);
             GXLoadTexObj(&entries[s->texIndex].texObj, GX_TEXMAP7);
         }
     }
@@ -593,7 +593,7 @@ void TPLHolder::Draw(G2DSprite *s) {
 static inline void LoadSpriteMatrix(G2DSprite *s) {
     PSMTXScale(s->matrix, s->u1 - s->u0, s->v0 - s->v1, 1.0f);
     PSMTXTransApply(s->matrix, s->matrix, s->u0, s->v1, 0.0f);
-    GXLoadTexMtxImm(s->matrix, 30, GX_MTX2x4);
+    GXLoadTexMtxImm(s->matrix, GX_TEXMTX0, GX_MTX2x4);
 }
 
 /* 0x801F7344: selects texture 0 and resets the description. */
@@ -852,5 +852,5 @@ void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char f
     }
     PSMTXScale(matrix, u1 - u0, v0 - v1, 1.0f);
     PSMTXTransApply(matrix, matrix, u0, v1, 0.0f);
-    GXLoadTexMtxImm(matrix, 30, GX_MTX2x4);
+    GXLoadTexMtxImm(matrix, GX_TEXMTX0, GX_MTX2x4);
 }

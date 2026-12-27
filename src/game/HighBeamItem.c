@@ -19,11 +19,7 @@ const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 #include "game/SoundMgr_SE.h"
 #include "game/ItemObjectManager.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemDispose.h"
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
 #include "game/Item.h"
 
 void OnaraItem_Tick(ItemObject *self)
@@ -93,25 +89,9 @@ void OnaraItem_Tick(ItemObject *self)
  * centre, a wall splash where a wall cuts the reach short, and two ground
  * shockwave rings, each tilted to the ground and faded with the distance. */
 
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to, Vec *hit, Vec *normal) { return ItemObject_RaycastWallStub(&from, &to, hit, normal); }
-#define ItemObject_RaycastWallStub ItemObject_RaycastWallStub_ByValue
 #include "game/types/math_fns.h"
-#include "game/byvalue/Mtx44_Translate.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 
 static inline float HighBeam_Scale(ItemObject *self)
 {
@@ -374,17 +354,16 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
  * out. While thrown it rides in front of the
  * kart, lerped from the hand matrix. State 3 frees the item. */
 
-typedef float Mtx44[4][4];
-typedef float Mtx34[3][4];
+#include "game/types/MtxTypes.h"
 
-extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx34 */
+extern void Mtx_Lerp(Mtx *dst, Mtx *a, Mtx *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx */
 
 void HighBeamItem_Tick(ItemObject *self)
 {
     Mtx44 m;
     Mtx44 root;
     Mtx44 local;
-    Mtx34 m34;
+    Mtx m34;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -463,10 +442,10 @@ void HighBeamItem_Tick(ItemObject *self)
             Mtx44_Scale_Uniform(1.5f, local, local);
             Matrix4_Multiply(m, local, m);
             Mtx_TransposeFromMtx44(&m34, m);
-            Mtx_Lerp((Mtx34 *)self->sprite.matrix, &m34, (Mtx34 *)self->sprite.matrix, self->common.u14.tether);
-            Mtx44_GetTranslation_RowMajor(&self->position, (Mtx34 *)self->sprite.matrix);
+            Mtx_Lerp((Mtx *)self->sprite.matrix, &m34, (Mtx *)self->sprite.matrix, self->common.u14.tether);
+            Mtx44_GetTranslation_RowMajor(&self->position, (Mtx *)self->sprite.matrix);
             self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);
-            HighBeamItem_UpdateBeam(self->common.child, (Mtx34 *)self->sprite.matrix);
+            HighBeamItem_UpdateBeam(self->common.child, (Mtx *)self->sprite.matrix);
             break;
         }
         break;

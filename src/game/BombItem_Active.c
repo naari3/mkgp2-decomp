@@ -19,26 +19,13 @@ static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 #include "game/DrawEffectItemFx.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
 #include "game/DrawEffectSpawn.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/Item.h"
-#include "game/byvalue/Item_RenderHandheldByCharacter.h"
 struct KartDriver;
 struct Vec;
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
-#ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
-#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
-#endif
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -47,17 +34,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #include "game/ItemSpriteInline.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
-#ifdef __MWERKS__
-extern Vec JointByName_GetWorldPosition(void *, const char *); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void JointByName_GetWorldPosition(Vec *, struct SpriteSlot *, const char *);
-static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char *name) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, holder, name); return port_ret; }
-#define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
-#endif
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
+#include "game/SpriteSlot.h"
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their
  * constants open the unit's pool. */
@@ -245,9 +222,6 @@ void BombItem_Update(ItemObject *item)
     ItemWorkCommon *work = &item->common;
     ItemObject *spawn;
     Vec joint;
-    Vec position;
-    Vec rotation;
-    Vec effectPosition;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         work->active = 1;
@@ -303,13 +277,10 @@ void BombItem_Update(ItemObject *item)
         return;
     }
     Item_Move(item);
-    rotation = item->rotation;
-    position = item->position;
-    SpriteSlot_SetTransform(&item->sprite, &position, &rotation, item->scale);
+    SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
-    joint = JointByName_GetWorldPosition(&item->sprite, "item_effect_joint");
-    effectPosition = joint;
-    VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, &effectPosition, item->scale, item->sprite.alpha);
+    JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
+    VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, joint, item->scale, item->sprite.alpha);
     ItemObject_TickTimers(work->timers);
 }
 

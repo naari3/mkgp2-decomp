@@ -2,6 +2,7 @@
  * .text 0x801C3470..0x801C53A0, .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4.
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
+#include "game/types/MtxTypes.h"
 #include "game/types/KartModelFiles.h"
 #include "game/clFlow.h"
 #include "game/LObjList.h"
@@ -179,7 +180,7 @@ extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 }
-static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
+static inline Mtx* CharaJointMatrix(HSD_JObj* joint)
 {
     if (!joint) __assert("jobj.h", 0x47C, "jobj");
     if (joint) {
@@ -583,12 +584,12 @@ int clFlowChara::Update()
             this->normals[this->selection]->DriveAnimMatrix();
         }
         if (this->alternateNormals[this->selection] && this->joint) {
-            CharaMatrix* matrix = CharaJointMatrix(this->joint);
+            Mtx* matrix = CharaJointMatrix(this->joint);
             this->alternateNormals[this->selection]->SetAnimBinding(*matrix, 0);
             this->alternateNormals[this->selection]->Exec();
             this->alternateNormals[this->selection]->DriveAnimMatrix();
         } else if (this->models[this->selection] && this->joint) {
-            CharaMatrix* matrix = CharaJointMatrix(this->joint);
+            Mtx* matrix = CharaJointMatrix(this->joint);
             this->models[this->selection]->kartMtx = *matrix;
             this->models[this->selection]->Update();
         }
@@ -734,7 +735,7 @@ int clFlowChara::GetFrameIdxFromVisualIdx(int visualIdx) {
  * dropped by the linker; its 0.36 sits in the pool between the constants of
  * SetupCharacterDisplay and SetFrameSprite. */
 extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self) {
-    CharaMatrix scale, rotation, translation;
+    Mtx scale, rotation, translation;
     PSMTXScale(scale, 0.36f, 0.36f, 0.36f);
     PSMTXRotRad(rotation, 'y', 0.0f);
     const float* pos = selectScale;

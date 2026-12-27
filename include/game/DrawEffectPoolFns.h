@@ -6,7 +6,7 @@
  * allocator). */
 
 struct DrawEffect;
-struct Vec;
+#include "game/types/Vec.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,6 +15,7 @@ extern "C" {
 void VfxSlotMgr_Init(void);
 void DrawEffect_TickAndCull(void);
 void VfxSlotMgr_Shutdown(void);
+void VfxSlotMgr_Update(Vec position, Vec target);
 
 #ifdef __cplusplus
 }

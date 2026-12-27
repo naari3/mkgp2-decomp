@@ -11,7 +11,7 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/types/Mtx44.h"
+#include "game/types/MtxTypes.h"
 #include "game/types/CameraView.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
@@ -19,7 +19,6 @@
 #include "game/clGame.h"
 
 #include "game/Mtx_TransposeToMtx44.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/SoundMgr_SE.h"
@@ -43,12 +42,10 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
 
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec g;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        g = self->position;
-        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
@@ -182,9 +179,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_BounceOffWall.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -194,13 +188,11 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
-    Vec posCopy;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -372,12 +364,12 @@ void Item_Tick_Kamen(ItemObject *self)
     cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
-    Matrix4_Identity(m.m);
-    Mtx44_Scale_Uniform(self->scale, m.m, m.m);
-    Matrix4_PreMultiplyRotZ(self->rotation.z, m.m, m.m);
-    Matrix4_PreMultiplyRotX(pitch, m.m, m.m);
-    Matrix4_PreMultiplyRotY(yaw, m.m, m.m);
-    Mtx44_Translate(m.m, m.m, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m.m);
+    Matrix4_Identity(m);
+    Mtx44_Scale_Uniform(self->scale, m, m);
+    Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+    Matrix4_PreMultiplyRotX(pitch, m, m);
+    Matrix4_PreMultiplyRotY(yaw, m, m);
+    Mtx44_Translate(m, m, self->position);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     ItemObject_TickTimers(sub->timers);
 }

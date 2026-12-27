@@ -106,6 +106,9 @@ main(void)
     Game_Shutdown();
 }
 
+/* Nothing calls input_state or CreateInputState, but removing either one
+ * changes the build (tried 12-27): the definitions are part of the unit's
+ * shape, and `new clMenuInput` makes it emit the class's weak tables. */
 static inline InputState *input_state(void)
 {
     return SINGLETON_INSTANCE(g_pInputState);

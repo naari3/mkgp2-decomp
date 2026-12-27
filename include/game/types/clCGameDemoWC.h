@@ -9,7 +9,7 @@ struct KartDriver;
 struct TornadoEffect;
 struct HSD_JObj;
 struct clWCBlossom;
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 /* The WC challenge cup's opening demo (clCGameDemoWC.cpp). */
 struct clCGameDemoWC : clCGameDemo {

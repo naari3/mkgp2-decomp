@@ -26,9 +26,6 @@
 
 
 struct SpriteSlot;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
 
 static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub)
@@ -86,8 +83,7 @@ void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
         }
         break;
     case 1: {
-        Vec dir = w->u34.vel;
-        Vec3_AddNormalizedXZ(self, &w->offset, &dir);
+        Vec3_AddNormalizedXZ(self, &w->offset, w->u34.vel);
         if (w->timers[0] == 0) {
             self->step = 2;
             self->subStep = 0;
@@ -139,15 +135,12 @@ void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/byvalue/DrawEffect_ItemHitBurst_Spawn.h"
+#include "game/DrawEffectCallbacks.h"
 
 void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub)
 {
@@ -377,11 +370,6 @@ HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
 {

@@ -17,7 +17,6 @@ float g_jyugemuFlagAnimEndFrame = 120.0f;
 
 #include "game/types/JointTransform.h"
 #include "game/clNormal3D.h"
-static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 #include "game/JObjInline.h"
 JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     clNormal3D *n;

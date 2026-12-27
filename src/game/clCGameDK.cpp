@@ -42,8 +42,6 @@ struct VObj {
 
 #include "game/types/HsdObj.h"
 
-
-
 #include "game/types/clJobRunner.h"
 struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 #include "game/types/clCGame.h"
@@ -88,25 +86,9 @@ extern void __dt__5Vec3cFv(); /* the out-of-line Vec3c destructor (see the note 
 
 #pragma section R ".extab_user"
 
-
-
-
-
-
-
 #pragma section R ".extabindex_user"
 
-
-
-
-
-
-
 }
-
-
-
-
 
 /* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode ctor). */
 struct IconPos { float x, y; };
@@ -126,10 +108,6 @@ static const IconPos s_iconPos[8] = {
 };
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check retains the original RTTI-name pool order. */
-
-
-
-
 
 /* clCGameDK::Update (0x801289B8): per-frame update of the Noko Noko
  * challenge. Same frame shape as clCGameYI::Update; adds the
@@ -187,7 +165,7 @@ struct InputManager;
 #include "game/Debug.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"
 }
@@ -234,11 +212,6 @@ static inline bool NkShouldHoldBrake(float accel, float brake) {
     return holding;
 }
 
-
-
-
-
-
 /* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko
  * challenge mode, the same minigame-ctor shape as clCGameDN::clCGameDN.
  * The TU owns .rodata 0x803561E8..0x80356708, so the icon table and the
@@ -259,8 +232,6 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/RaceSound.h"
 #include "game/types/clNormal3D.h"
 
-
-
 #include "game/types/ShotVec.h"
 inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
@@ -277,10 +248,6 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
  * RTTI type check preserves the original name pool. */
-
-
-
-
 
 static inline int NkFindFreeShot(clCGameCoinBase *s) {
     int idx = 0;
@@ -328,22 +295,6 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
         NkFireShot(shots, &hit, &dir);
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #include "game/RaceGameSetup.h"
 

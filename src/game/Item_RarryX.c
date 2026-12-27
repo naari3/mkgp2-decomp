@@ -13,28 +13,18 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
-#include "game/byvalue/Item_RenderHandheldByCharacter.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/DrawEffectItemFx.h"
-#ifdef __MWERKS__
 struct SpriteSlot;
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 static inline void Item_RarryX_Smoke(ItemObject *self)
 {
@@ -176,7 +166,6 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     ItemObject_TickTimers(w->timers);
 }
 
-#include "game/byvalue/Vec3_Lerp.h"
 #include "game/Item_WaraiBukuro.h"
 
 

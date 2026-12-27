@@ -7,12 +7,12 @@
 #include <dolphin/vi/vifuncs.h>
 #include <dolphin/gx/GXManage.h>
 #include <dolphin/gx/GXTexture.h>
-struct ServiceColor { unsigned char r,g,b,a; };
+#include "game/types/BootColor.h"
 extern "C" {
 extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_cardRwOff;
 extern struct CardTaskManager *g_cardTaskManager;
 extern unsigned int *g_bootTimer;
-extern ServiceColor g_frameClearColor;
+extern BootColor g_frameClearColor;
 struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 struct InputManager;

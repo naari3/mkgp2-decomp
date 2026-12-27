@@ -2,8 +2,8 @@
 #include "game/miyazakiconsole/DbgMenu.h"
 #include "game/miyazakiconsole/console_draw_private.h"
 
-/* Debug menu stack (Miyazaki's console): a chain of menus from the root to
- * the top one, plus one optional popup.
+/* 0x801801CC..0x80181790. Debug menu stack (Miyazaki's console): a chain of
+ * menus from the root to the top one, plus one optional popup.
  * Built with deferred inlining, which emits the functions in reverse source
  * order: the file reads from DbgMenu_Push down to Menu::DeleteChildren. */
 

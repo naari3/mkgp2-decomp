@@ -239,7 +239,7 @@ int AI_RollItemUseProbability(int kart) {
 
 extern ItemTargeting g_itemTargetingTable[];
 
-int AI_CheckTargetInRange(int item, const Vec *from, const Vec *to, float heading) {
+int AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
     float diff;
 
     if (item < 0 || item > 0x115) {
@@ -250,17 +250,17 @@ int AI_CheckTargetInRange(int item, const Vec *from, const Vec *to, float headin
         if (g_itemTargetingTable[item].range < 0.0f) {
             return 1;
         }
-        if (Vec3_DistanceSqrt(from, to) < g_itemTargetingTable[item].range) {
+        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
             return 1;
         }
         break;
     case 0:
     case 1:
-        if (Vec3_DistanceSqrt(from, to) < g_itemTargetingTable[item].range) {
+        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
             if (g_itemTargetingTable[item].mode == 0) {
-                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(from, to) - heading));
+                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - heading));
             } else {
-                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(from, to) - (3.141592f + heading)));
+                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
             }
             if (diff < 0.017453289f * g_itemTargetingTable[item].angle) {
                 return 1;

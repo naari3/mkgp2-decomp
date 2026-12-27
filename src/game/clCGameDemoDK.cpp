@@ -120,8 +120,7 @@ int clCGameDemoDK::Update() {
                 t.y = hj->mtx[1][3];
                 t.z = hj->mtx[2][3];
                 t.y += 5.0f;
-                Vec p = t;
-                DrawEffect_SpawnWithDescriptor(2, &p);
+                DrawEffect_SpawnWithDescriptor(2, t);
             }
         }
     }

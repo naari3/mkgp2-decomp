@@ -1,4 +1,3 @@
-#define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -27,29 +26,18 @@
 
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSpawn.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
-#endif
 #include "game/types/math_fns.h"
 
 /* DrawEffectItemFx.h declares these two, but it gives
  * DrawEffect_KartImpactRing_AdvanceByVfxDelta the pointer form, against this
  * unit's by-value view further down. */
-extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
-extern void DrawEffect_Cb_UVScroll_Tick();
+#include "game/DrawEffectItemFx.h"
 #include "game/BananaTriple.h"
 
 
@@ -199,7 +187,6 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 {
     Vec initialRoot;
@@ -262,26 +249,9 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 /* Held/launch/homing state for the Onchi Speaker item. */
 
 extern int ItemAlias_HitRemapLookup(int srcId);
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-
-static inline void SetLaunchGround(ItemObject *item, ItemWorkCommon *state)
-{
-    ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
-}
-
-static inline void DeflectSpeaker(ItemObject *item, ItemWorkCommon *state)
-{
-    Vec vel, pos;
-    RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(item));
-    state->counter = 0;
-    vel = item->velocity;
-    pos = item->position;
-    Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &pos, &vel);
-    Item_FlyFreeFor(item, &state->timers[1], 5);
-}
 
 static inline void PlayImpactSound(ItemObject *item)
 {
@@ -329,7 +299,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             Item_StartSpriteAnim(item, 1);
-            SetLaunchGround(item, state);
+            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
             state->u14.groundY = item->position.y - state->u14.groundY;
             state->timers[0] = 300;
             state->timers[1] = 0;
@@ -357,7 +327,10 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
         case 3:
-            DeflectSpeaker(item, state);
+            RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(item));
+            state->counter = 0;
+            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
+            Item_FlyFreeFor(item, &state->timers[1], 5);
             break;
         case 4:
             Item_ReportHitKeepTarget(item, &state->driver, &state->target);
@@ -396,20 +369,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-#ifdef __MWERKS__
 struct DrawEffect;
-extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/DrawEffectItemFx.h"
-static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(struct DrawEffect *self, Vec origin, float speed, float alpha) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(self, &origin, speed, alpha); }
-#define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
-#endif
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
 {
     OnchiSpeakerTickState *state = (OnchiSpeakerTickState *)item->work;

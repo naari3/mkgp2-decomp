@@ -61,25 +61,8 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
     return tri->plane[2] * (z - tri->verts[0].z) + (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
 }
 
-static inline int Terrain_OtherIndex(int index)
-{
-    return (index + 1) & 1;
-}
 
-static inline float Terrain_sqrtf(float x)
-{
-    volatile float y;
-
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 /* The edge cursor advances through the triangle's object representation.
  * The starting edge and its successor use the same vertex array. */
@@ -127,7 +110,7 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                             len = stepper->normal.x * stepper->normal.x +
                                   stepper->normal.y * stepper->normal.y +
                                   stepper->normal.z * stepper->normal.z;
-                            /* Terrain_sqrtf written out: `len = Terrain_sqrtf(len);` does not match (12-27) */
+                            /* MathInline_sqrtf written out: `len = MathInline_sqrtf(len);` does not match (12-27) */
                             if (len > 0.0f) {
                                 double guess = __frsqrte(len);
                                 volatile float y;
@@ -181,7 +164,7 @@ extern "C" unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
         stepper->delta[2] = 0.0f;
         return 0;
     }
-    inv = 1.0f / Terrain_sqrtf(lenSq);
+    inv = 1.0f / MathInline_sqrtf(lenSq);
     dx *= inv;
     dz *= inv;
     stepper->pos.x += 2.0f * dx;
@@ -256,7 +239,7 @@ extern "C" unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCel
                 hit->normal.z = wall->x1 - wall->x0;
                 len = hit->normal.x * hit->normal.x + hit->normal.y * hit->normal.y +
                       hit->normal.z * hit->normal.z;
-                /* Terrain_sqrtf written out: `len = Terrain_sqrtf(len);` does not match (12-27) */
+                /* MathInline_sqrtf written out: `len = MathInline_sqrtf(len);` does not match (12-27) */
                 if (len > 0.0f) {
                     double guess = __frsqrte(len);
                     volatile float y;

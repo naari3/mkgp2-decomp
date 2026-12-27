@@ -1,4 +1,4 @@
-/* clKPSekizou: placed stone statue map effect. */
+/* clKPSekizou (0x8016FC14..0x8016FE44): placed stone statue map effect. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/HSD_JObj.h"
 

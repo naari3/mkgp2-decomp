@@ -1,4 +1,5 @@
-/* clPCFruit: animated fruit joints in Pac-Man Stadium. */
+/* clPCFruit (0x8018CD68..0x8018D068): animated fruit joints in Pac-Man
+ * Stadium. */
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clMapEffectParts.h"

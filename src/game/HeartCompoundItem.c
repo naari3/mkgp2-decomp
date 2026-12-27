@@ -20,29 +20,18 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 
-typedef float Mtx44[4][4];
-typedef float Mtx34[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
-#include "game/byvalue/Item_RenderHandheldByCharacter.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/RaceContext.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemSpriteInline.h"
 struct SpriteSlot;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
@@ -177,7 +166,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void HeartCompoundItem_Update(ItemObject *self) {
-    Mtx34 jm;
+    Mtx jm;
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {

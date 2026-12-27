@@ -1,7 +1,6 @@
 /* Item_MameBlock (0x80198ABC..0x801998F8): the MameBlock item: its tick
  * (Item_Tick_MameBlock, with the seek for the nearest kart ahead) and its
  * hit on a kart (Item_MameBlock_HitKart). */
-#define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/ItemTimer.h"
 #include "game/MathLib.h"
 #include "game/ItemMotionInline.h"
@@ -24,15 +23,7 @@ struct KartDriver;
 #include "game/KartItem.h"
 /* Item.h functions; Item.h is not included because it declares
  * FindNearestDriverWithinConeAndRadius by pointer (see below) */
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_NEAREST_BY_VALUE
-#endif
 #include "game/Item.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3_Lerp(out, &from, &to, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
-#endif
 /* Item.h functions, see the note at the top */
 #include "game/ItemAlias.h"
 /* Item.h */
@@ -41,8 +32,7 @@ static inline void Vec3_Lerp_ByValue(Vec *out, Vec from, Vec to, float t) { Vec3
 #include "game/SoundMgr_SE.h"
 /* Item.h */
 
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
 
 /* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
@@ -230,15 +220,6 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
 
 
 #include "game/clGame.h"
-/* the call passes the position by value, unlike Item.h's pointer form;
- * see docs/notes/port_abi.md */
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
-#define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
-#endif
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
 
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
@@ -319,12 +300,41 @@ float g_mameBlockHeldScale = 2.0f;
 #include "game/ItemSpriteInline.h"
 /* Item.h functions, see the note at the top */
 struct SpriteSlot;
+static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state)
+{
+    switch (self->subStep) {
+    case 0:
+        Item_ShowFadingIn(self);
+        self->subStep++;
+        break;
+    case 1:
+        break;
+    }
+    Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
+    if (FinalLapCoinJump_CheckActiveForObject(state->driver)) self->sprite.animated = 0;
+    else self->sprite.animated = 1;
+    switch (state->launch) {
+    case 1:
+        self->sprite.animated = 1;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+        self->sprite.alpha = 1.0f;
+        state->launch = 0;
+        Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
+        Item_NextStep(self);
+        break;
+    case 2:
+        state->launch = 0;
+        self->sprite.animated = 0;
+        self->state = ITEM_STATE_DONE;
+        self->step = 0;
+        break;
+    default:
+        Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
+        break;
+    }
+}
+
 void Item_Tick_MameBlock(ItemObject *self) {
-    /* Preserve the by-value vector copies used by these pointer ABIs. */
-    Vec transformPos;
-    Vec transformRot;
-    Vec heldRot;
-    Vec heldPos;
     ItemWorkCommon *state = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -336,38 +346,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
-            switch (self->subStep) {
-            case 0:
-                Item_ShowFadingIn(self);
-                self->subStep++;
-                break;
-            case 1:
-                break;
-            }
-            heldRot = g_mameBlockHeldRot;
-            heldPos = g_mameBlockHeldPos;
-            Item_RenderHandheldByCharacter(self, &heldPos, &heldRot, 1, g_mameBlockHeldScale);
-            if (FinalLapCoinJump_CheckActiveForObject(state->driver)) self->sprite.animated = 0;
-            else self->sprite.animated = 1;
-            switch (state->launch) {
-            case 1:
-                self->sprite.animated = 1;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                self->sprite.alpha = 1.0f;
-                state->launch = 0;
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
-                Item_NextStep(self);
-                break;
-            case 2:
-                state->launch = 0;
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
-                break;
-            default:
-                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
-                break;
-            }
+            Item_MameBlock_Held(self, state);
             break;
         case ITEM_STEP_RUN:
             Item_MameBlock_Seek(self, state);
@@ -401,9 +380,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    transformRot = self->rotation;
-    transformPos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &transformPos, &transformRot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(state->timers);
 }
 

@@ -88,7 +88,7 @@ struct InputManager;
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 #include "game/DrawEffectPool.h"
 
 #include "game/RaceClock.h"
@@ -98,8 +98,6 @@ extern const RCQuadPtsC g_reverseStartQuad = {
 };
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
-
-#define RCF(x) (*(const float *)&(x))
 
 static inline unsigned char RC_InsideStartQuad(Vec *p, float *n)
 {

@@ -10,7 +10,7 @@
  * addressed off one hoisted base.
  */
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 

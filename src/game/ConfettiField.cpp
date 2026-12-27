@@ -2,12 +2,13 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * Confetti particle field drawn into the result render targets: 72 quads
+ * 0x8014017C..0x8014095C: the confetti particle field drawn into the result
+ * render targets: 72 quads
  * spawned from the 48/64-entry random tables, spun and dropped each frame.
  */
 C_REGION_END
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/types/text_word.h"
 
@@ -22,7 +23,7 @@ const unsigned int kConfettiColors[6] = {
 #include "game/PreviewLight.h"
 
 /* sysdolphin state function: only another unit's private header declares it */
-extern void HSD_StateSetCullMode(int mode);
+#include "game/GXChannelPrivate.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/mtx_fns.h"

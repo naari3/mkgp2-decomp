@@ -13,19 +13,20 @@ extern int Terrain_FlagsToTypeId(unsigned int flags);
 }
 #endif
 
-static inline signed char ItemGround_QueryType(Vec *pos, float *height, int hit)
+static inline signed char ItemGround_QueryType(Vec *pos, float *height, Vec *normal)
 {
     unsigned int flags;
 #ifdef __MWERKS__
-    /* The original passes its four-byte argument as the three-float normal output. */
-    Vec *normal = (Vec *)&hit;
+    /* sic: the address of the parameter, so the three floats of the normal
+     * land on the stack and the caller's Vec is never filled. */
+    Vec *out = (Vec *)&normal;
 #else
-    Vec normalOut;
-    Vec *normal = &normalOut;
-    (void)hit;
+    Vec unused;
+    Vec *out = &unused;
+    (void)normal;
 #endif
 
-    if (!Terrain_GetGroundHeightWithPenetration(pos, height, normal, &flags, 10.0f)) {
+    if (!Terrain_GetGroundHeightWithPenetration(pos, height, out, &flags, 10.0f)) {
         return 0;
     }
     flags = Terrain_ApplyCup2FlagPatch(flags);

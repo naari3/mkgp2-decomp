@@ -144,10 +144,10 @@ float *ItemObject_GetPositionPtr(ItemObject *item) {
 #include "game/types/ItemObject.h"
 
 
-void ItemObject_WritePositionTo(ItemObject *item, const Vec *position)
+void ItemObject_WritePositionTo(ItemObject *item, Vec position)
 {
     if (item != 0) {
-        Vec3_Copy(&item->position, position);
+        Vec3_Copy(&item->position, &position);
     }
 }
 

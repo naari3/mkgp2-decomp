@@ -8,7 +8,7 @@
 
 #include "game/GameIds.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 #include "game/types/clEFacePoly.h"
 
 extern "C" {

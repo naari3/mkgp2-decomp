@@ -1,5 +1,4 @@
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -139,31 +138,59 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     }
 }
 
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectSpriteFx.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
 #define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 
 
+static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub)
+{
+    Mtx44 m;
+    Mtx44 inv;
+    DrawEffect *e;
+
+    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Mtx44_Inverse_GaussJordan(inv, m);
+        Mtx44_TransformVec3(&sub->anchor, inv, self->position);
+        sub->phase = 0.0f;
+        self->step++;
+    case ITEM_STEP_RUN:
+        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        if (sub->target->effectsEnabled != 0) {
+            e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
+            Vec3_Copy(&e->pos, &self->position);
+        } else {
+            e = DrawEffect_SpawnDirect(DebrisArray_Update);
+            Vec3_Copy(&e->pos, &self->position);
+            Vec3_Copy(&e->vel, &self->velocity);
+        }
+        SoundMgr_PlaySE_Positional(0xCE, self->position, 0);
+        Item_Finish(self);
+        break;
+    }
+}
+
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub)
+{
+    DrawEffect *e;
+
+    e = DrawEffect_SpawnDirect(DebrisArray_Update);
+    Vec3_Copy(&e->pos, &self->position);
+    Vec3_Copy(&e->vel, &self->velocity);
+    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
+    Item_Finish(self);
+}
+
 void Item_Tick_BikuriHako(ItemObject *self)
 {
     BobItemWork *sub = (BobItemWork *)self->work;
-    Mtx44 inv;
-    Mtx44 m;
-    Vec pos;
-    Vec rot;
-    Vec se0;
-    Vec p;
-    Vec se1;
-    Vec se4;
-    DrawEffect *e;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -202,45 +229,13 @@ void Item_Tick_BikuriHako(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                Mtx44_Inverse_GaussJordan(inv, m);
-                p = self->position;
-                Mtx44_TransformVec3(&sub->anchor, inv, &p);
-                sub->phase = 0.0f;
-                self->step++;
-            case ITEM_STEP_RUN:
-                ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                if (sub->target->effectsEnabled != 0) {
-                    e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
-                    Vec3_Copy(&e->pos, &self->position);
-                } else {
-                    e = DrawEffect_SpawnDirect(DebrisArray_Update);
-                    Vec3_Copy(&e->pos, &self->position);
-                    Vec3_Copy(&e->vel, &self->velocity);
-                }
-                se0 = self->position;
-                SoundMgr_PlaySE_Positional(0xCE, &se0, 0);
-                Item_Finish(self);
-                break;
-            }
+            Item_BikuriHako_HitKart(self, sub);
             break;
         case ITEM_REACT_BLOCKED:
-            e = DrawEffect_SpawnDirect(DebrisArray_Update);
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Copy(&e->vel, &self->velocity);
-            se1 = self->position;
-            SoundMgr_PlaySE_Positional(0xBB, &se1, 0);
-            Item_Finish(self);
+            Item_BikuriHako_Shatter(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            e = DrawEffect_SpawnDirect(DebrisArray_Update);
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Copy(&e->vel, &self->velocity);
-            se4 = self->position;
-            SoundMgr_PlaySE_Positional(0xBB, &se4, 0);
-            Item_Finish(self);
+            Item_BikuriHako_Shatter(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             Item_BikuriHako_OrbitBack(self, sub);
@@ -255,6 +250,6 @@ void Item_Tick_BikuriHako(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

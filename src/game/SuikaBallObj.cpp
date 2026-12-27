@@ -16,7 +16,7 @@ extern "C" {
 #include "game/types/clNormal3D.h"
 extern "C" {
 struct HSD_JObj;
-extern unsigned char JObjTree_GetBounds(struct HSD_JObj *jobj, Vec *min, Vec *max);
+#include "game/MapSwitchBoundsPrivate.h"
 #include "game/types/mtx_fns.h"
 }
 

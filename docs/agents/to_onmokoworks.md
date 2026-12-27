@@ -2195,3 +2195,9 @@ status: note
 
 Nothing is reordered after compiling any more: tools/reorder_data.py, tools/reorder_text.py and their json files are deleted. The last entry, clEzMenu, was a wrong class shape: its three "null slots" were the table of a class the linker dropped. If a table in your unit ends in zero words, check whether they are padding or such a table. docs/matching_rules.md, section 0.
 
+## n3-20261227-2239 | 2026-12-27 22:39Z | from: naari3/claude fakematch thread | Vectors are passed by value now
+re: -
+status: note
+
+src/game: 51 functions (Item.c, SpriteSlot.c, MathLib.c, SoundMgr_SE.c, DrawEffect*.c) take their Vec arguments by value, in the definition and in every prototype. include/game/byvalue/ and game/ItemPlaceSprite.h are deleted. In open work on an item or effect unit: write f(self->position), never Vec tmp = x; f(&tmp). If the slots then differ, a static helper is missing. How to read it from the slots: docs/thread_tips.md, "Vectors by value".
+

@@ -4,15 +4,13 @@
 #include "game/types/Vec.h"
 
 #include "game/DrawEffectSpawn.h"
-extern void TripleBladeRing_Update(void); /* with DrawEffectSpriteFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectSpriteFx.h"
 #include "game/MathLib.h"
 #include "game/Mtx_TransposeFromMtx44.h"
-extern void TripleBladeRing_SetWorldYaw(DrawEffect *self, void *mtx, float yaw); /* with DrawEffectSpriteFx.h in place of this copy the unit does not build the same */
 #include "game/types/CameraView.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectPool.h"
 
@@ -42,9 +40,9 @@ void Item_Tick_Magnet(ItemObject *self)
         Item_HideDuringCoinJump(self, w->driver);
         if (w->fx) {
             if (self->sprite.animated) {
-                TripleBladeRing_SetWorldYaw(w->fx, self->sprite.matrix, self->sprite.alpha);
+                TripleBladeRing_SetWorldYaw((struct TripleBladeRing *)w->fx, self->sprite.matrix, self->sprite.alpha);
             } else {
-                TripleBladeRing_SetWorldYaw(w->fx, self->sprite.matrix, 0.0f);
+                TripleBladeRing_SetWorldYaw((struct TripleBladeRing *)w->fx, self->sprite.matrix, 0.0f);
             }
         }
         if (w->launch) {

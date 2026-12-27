@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_CLFLOWCHARA_H
 #define GAME_TYPES_CLFLOWCHARA_H
 
+#include "game/types/MtxTypes.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/ResCtrl.h"
 
-typedef float CharaMatrix[3][4];
 
 struct Sprite;
 struct clCamera;
@@ -45,7 +45,7 @@ public:
     float timeLeft;               /* 0x06C */
     clCamera* owner;                /* 0x070 the 3D scene camera */
     LObjList* lightList;            /* 0x074 */
-    CharaMatrix matrix;             /* 0x078 */
+    Mtx matrix;             /* 0x078 */
     int variants[13];               /* 0x0A8 */
     clNormal3D* normals[13];       /* 0x0DC */
     clNormal3D* alternateNormals[13]; /* 0x110 */

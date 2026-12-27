@@ -14,7 +14,7 @@ void *operator new(size_t size);
 void operator delete(void *p) throw();
 }
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/texPalette.h"
 #include "game/types/WGPipe.h"

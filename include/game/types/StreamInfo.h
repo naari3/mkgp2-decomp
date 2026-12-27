@@ -1,8 +1,9 @@
 #ifndef GAME_TYPES_STREAMINFO_H
 #define GAME_TYPES_STREAMINFO_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* The 0x60-byte header at the start of a streamed track's file: ClStream
+ * reads it in the first block and copies it to its own buffer. Lengths and
+ * loop points are in bytes; ClStream halves them before use. */
 typedef struct StreamInfo StreamInfo;
 struct StreamInfo {
     /* 0x000 */ unsigned char pad_000[0x4];

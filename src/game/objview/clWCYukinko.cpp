@@ -1,5 +1,6 @@
-/* clWCYukinko: deferred definitions follow reverse target address order.
- * The compiler owns the class vtable, base list, RTTI and type names. */
+/* clWCYukinko (0x80197F24..0x80198ABC): deferred definitions follow reverse
+ * target address order. The compiler owns the class vtable, base list, RTTI
+ * and type names. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -13,7 +14,7 @@
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
 struct YukinkoEntry {
