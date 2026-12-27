@@ -4,9 +4,9 @@
  * source runs from clTPLLoad (the last address) back to OverlayView_Setup. */
 /* clTPLexp: a counted handle on a loaded TPL palette. clTPLLoad: the same
  * plus one texture descriptor per palette entry, with half-texel UV bounds.
- * One unit (.text 0x801F6860..0x801F6BD0, .rodata 0x803BED98..0x803BEDB0,
+ * One unit (.text 0x801F6574..0x801F6BD0, .rodata 0x803BED98..0x803BEDB0,
  * .data 0x804E54F0..0x804E5518, .sdata 0x806D0090..0x806D00A0, .sdata2
- * 0x806DA700..0x806DA708), compiled with -inline deferred: the definitions
+ * 0x806DA6B0..0x806DA710, .bss 0x80679698..0x806796F0), compiled with -inline deferred: the definitions
  * are in reverse address order. docs/notes/rtti_classes.md, "clTPLLoad". */
 #define CLTPLLOAD_OWNER
 #include "game/clTPLLoad.h"

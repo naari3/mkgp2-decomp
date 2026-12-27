@@ -3,7 +3,9 @@
 #include "game/Collision.h"
 #include "game/CollisionObjectPrivate.h"
 
-/* Sphere/box overlap tests (0x80207E3C..0x80208E30). */
+/* clObjCollChecker and CollisionObject, 0x80207E3C..0x80209330: the
+ * sphere/box overlap tests, the pair test and the per-frame update of the
+ * collision lists, and the collision object setters. */
 
 #include "game/MathInline.h"
 
@@ -122,7 +124,6 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
     return d;
 }
 
-/* Sphere/box overlap tests (0x80207E3C..0x80208E30). */
 
 /* Box support offset along dir, with ext added to the half extents. */
 
