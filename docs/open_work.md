@@ -1066,11 +1066,12 @@ is.
   HudPart needs clCDispInterface's weak-table switch
   (CLCDISPINTERFACE_WEAK_TABLE) worked out for HudManager and the
   TitleNameHud headers.
-- clEzTop/clFlow/CardSetupFlowDraw/clCGameDK/clCGameMR/ReverseChallenge
-  still call some destructors by their mangled names; clEzTop's three
-  became `delete` with main.dol unchanged, so the others are worth the same
-  test. clRsCard's receipt is a SetupReceipt * passed to
-  CardEntry's destructor (card area, lane 2).
+- Destructors still called by their mangled names (checked 12-27): clEzTop,
+  clFlow, clCGameDK, clCGameMR and clCGameWC have none left. Left:
+  clCSSceneAttract (`__dt__12HomingMarkerFv`, lane 2's range), car.cpp
+  (`__dt__15CollisionObjectFv` declared), clGameBattle (`__dt__11LakituStartFv`;
+  the file has a mkgp2-pc patch) and clRsCard's receipt, a SetupReceipt *
+  passed to CardEntry's destructor (card area, lane 2).
 - GetRaceContextPtr (0x8009C15C), CollisionTest_CalcPenetration's checker
   and the SpriteHandle/clNormal3D re-declarations are below 0x801D0000 or
   shared with lane 2's files; lane 2's tools/helpers/redecl_void_params.py
