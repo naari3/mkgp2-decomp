@@ -1,6 +1,5 @@
 /*
- * clGameOver, the GAME OVER scene (the file name is a leftover: nothing here
- * is about kart choice). The constructor ends the play session and clears
+ * clGameOver, the GAME OVER scene. The constructor ends the play session and clears
  * the display contexts; the destructor resets the game for the next player.
  * fade is a full-screen black sprite that fades in over 30 frames.
  */

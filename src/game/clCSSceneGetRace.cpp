@@ -1,8 +1,9 @@
-/* clCSSceneGetRace (0x80224ECC..0x802253EC): a banner (sprite animation 0x68)
- * shown after a Grand Prix race whose result improved the rank, except
- * after rounds 3 and 7. A black screen fades in, the banner fades in and is
- * held for 120 frames or until the button, then it fades out and the black
- * screen is taken away; in every other case the scene is done at once.
+/* clCSSceneGetRace (0x80224ECC..0x802253EC): the "new race" banner (sprite
+ * animation 0x68; clResultType00 runs it after the coin mileage), shown after
+ * a Grand Prix race whose result improved the rank, except after rounds 3
+ * and 7. A black screen fades in, the banner fades in and is held for 120
+ * frames or until the button, then it fades out and the black screen is
+ * taken away; in every other case the scene is done at once.
  * One TU with RTTI, so it owns the vtable __vt__16clCSSceneGetRace, the base list
  * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings. */
 #include "game/clCSSceneGetRace_private.h"

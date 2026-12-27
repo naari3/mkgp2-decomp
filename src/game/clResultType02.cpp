@@ -1,4 +1,4 @@
-/* clResultType02, the battle result flow (the file name is a leftover):
+/* clResultType02, the battle result flow:
  * accolade, coin mileage, continue (clRsContinueBT), game over. */
 #define STRIPPED_HEADER_FUNCTION HudAlternate_StrippedHeaderFunction
 #include "game/types/StrippedHeaderFunction.h"
