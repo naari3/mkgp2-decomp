@@ -13943,3 +13943,21 @@ code, tables and records.
   compiles; one form in the first 300 already had 33 of the 36 pairs right.
 - A unit deferred with `-inline deferred` puts classes at the top of the
   source behind everything else.
+
+## A base's name ahead of the first helper class: a sibling's weak table was dropped (12-27 20:35Z, fable thread)
+
+- Three probes and one helper in clFlowGpPlease.cpp went at once: the unit
+  constructs clSpriteNode, whose virtuals are inline, so it writes a weak
+  copy of the table that the linker drops. In a unit that reads neither
+  .data nor .rodata through a section base the drop leaves no gap at all:
+  table, base list, record and own name go, and only the base's name stays,
+  at the place the dropped class had. So "there is no room for a dropped
+  table in .data" is not an argument against one.
+- When a base class's name stands ahead of the first derived class, or a
+  constant stands ahead of its only user, first look for a class the unit
+  constructs whose destructor is declared out of line in our header, and
+  give it its inline destructor and virtuals.
+- clCSSceneAttract.cpp: `delete g_pInputState` through the real class (not
+  VObj) gives the place of clMenuInput's weak tables. The callees of a
+  function are asked for from the last to the first, so the first statement
+  of the constructor comes after the scenes it creates below.

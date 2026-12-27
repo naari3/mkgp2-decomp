@@ -6,12 +6,9 @@
  * `-inline deferred,noauto -sym on`, GC/2.6, definitions in reverse address
  * order. The row classes live in three headers so that their inline
  * functions get per-header .text sections in the target's order.
- * One marked FAKEMATCH (docs/notes/rtti_classes.md, "clFlowGpPlease"):
- * - The never-called dynamic_cast probes at the end of the file allocate
- *   the RTTI names in the target's order (clMenuNode before clItemInfoNode).
- *   Without them only those two names swap. 12-27: where clItemInfoNode's
- *   constructor, destructor and Draw stand (12 forms) does not change that,
- *   and .data has no room for a dropped table that would name clMenuNode.
+ * clSpriteNode's weak table and functions, which the linker drops, fix the
+ * order of the class names and of the float pool (docs/notes/rtti_classes.md,
+ * "clFlowGpPlease").
  */
 #include <list>
 #include "game/GameIds.h"
@@ -23,11 +20,7 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
-/* for the inline clMenuNode destructor in FlowGpPleaseNodes.h, which passes its void * sprite */
-void Sprite_Destroy(void *, int);
 #include "game/CardReward.h"
-
-
 }
 
 #include "game/FlowGpPleaseNodes.h"
@@ -201,9 +194,3 @@ int clFlowGpPlease::Poll() {
     }
     return next;
 }
-
-/* FAKEMATCH: never called, see the top of the file. Parsing the casts
- * allocates the RTTI names in the target's order. */
-static inline void *clFlowGpPlease_Probe(clFlowGpPlease *p) { return dynamic_cast<void *>(p); }
-static inline void *clFlowProcess_Probe(clFlowProcess *p) { return dynamic_cast<void *>(p); }
-static inline void *clMenuNode_Probe(nsMenuUtil::clMenuNode *p) { return dynamic_cast<void *>(p); }

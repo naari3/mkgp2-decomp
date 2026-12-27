@@ -2,7 +2,8 @@
 #define GAME_TYPES_NSMENUUTIL_H
 
 #include "game/sprite/Sprite.h"
-/* nsMenuUtil menu rows as clCSPartsTARanking.cpp sees them. The inline
+/* nsMenuUtil menu rows as clCSPartsTARanking.cpp and clFlowGpPlease.cpp see
+ * them. The inline
  * ~clMenuNode is this header's .text under -sym on (0x80145DB0), and
  * clSpriteNode::Draw (types/nsMenuUtilNodes.h) follows it (0x80145E14). */
 #include "game/types/ResCtrl.h"
@@ -11,6 +12,9 @@
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 #include "game/types/nsMenuUtilNodes.h"
+#ifdef NSMENUUTIL_SPRITENODE_INLINE_DTOR
+inline nsMenuUtil::clSpriteNode::~clSpriteNode() {}
+#endif
 inline void nsMenuUtil::clSpriteNode::Draw() {
     ResCtrl rc;
     rc.resId = resId;

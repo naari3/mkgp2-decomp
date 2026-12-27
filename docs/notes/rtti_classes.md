@@ -1433,6 +1433,16 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   (~clItemInfoNode). clItemInfoNode::Draw is an `inline` defined in the
   .cpp so it stays in the main file's section, right after Init.
   The extab came out right with no declaration.
+- **Name order solved, no probes (2026-12-27).** The unit builds
+  nsMenuUtil::clSpriteNode rows, and that class's destructor is inline here
+  (`NSMENUUTIL_SPRITENODE_INLINE_DTOR`), so the unit writes a weak copy of
+  its table. The linker drops the table, its base list, its record and its
+  name without leaving a gap (nothing in this unit reads .data or .rodata
+  through a section base), but the base's name "nsMenuUtil::clMenuNode",
+  made with it, stays and stands in front of clItemInfoNode's. The dropped
+  copy of clSpriteNode::Draw is also what puts 255 ahead of
+  clFilterNode::Draw's 640 and 480, so the assumed `FilterAlpha` went too,
+  and the rows come from the shared `game/types/nsMenuUtil.h`.
 
 ### clInputJAMMA (GC/1.3.2, 2026-12-01, lane 2)
 
