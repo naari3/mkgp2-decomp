@@ -43,7 +43,7 @@ typedef clInputInterface InputPlayer;
  * this file reads its copy and the original kept it all the same (probably a
  * constant of a header both continue screens include). */
 extern "C" {
-extern const int g_countdownFrames;
+#include "game/clMnSetting.h"
 #pragma force_active on
 extern const int g_battleContinueCountdownFrames = g_countdownFrames;
 #pragma force_active reset

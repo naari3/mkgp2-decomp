@@ -34,7 +34,7 @@ LineBuffer *CObj_GetLineBufferPtr(clCamera *scene);
 void Cull_BeginFrame(void *view, LineBuffer *buf);
 void CoinRows_DrawTimed(void);
 void CoinSystem_TimedUpdate(void);
-void CoinSystem_Shutdown(void);
+#include "game/types/clCSPlayDemoDeleteView.h"
 void CoinRows_CollectAll(void);
 #include "game/clGame.h"
 void CoinSystem_Init(DemoCoinSet *coins, int mode); /* see above */

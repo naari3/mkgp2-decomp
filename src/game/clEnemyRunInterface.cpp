@@ -84,7 +84,7 @@ void KartPhysics_ApplyCollisionForce(class clEnemyRunInterface *);
 void PhysicsState_WallCollisionCheck(class clEnemyRunInterface *);
 int PhysicsState_KartCollisionCheck(class clEnemyRunInterface *);
 void KartPhysics_AlignToGround(class clEnemyRunInterface *, Vec3 *, PhysicsGroundMatrix *, float);
-Waypoint *Path_GetWaypointPtr(PathCursor *path, int index);
+#include "game/PathCursor.h"
 }
 
 #include "game/clEnemyParam.h"

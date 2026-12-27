@@ -133,7 +133,7 @@ extern int g_coinMilestoneRewards[57];
 extern "C" {
 
 /* no unit defines the race timers yet (docs/open_work.md) */
-extern float g_totalRaceTime;
+#include "game/types/RaceHud_support.h"
 #include "game/RoundResult.h"
 
 static inline int TimeRank(float d) {

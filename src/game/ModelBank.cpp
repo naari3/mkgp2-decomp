@@ -174,8 +174,7 @@ static ObjEntry sDefaultModels2[] = { { 50, 14 }, { 105, 13 }, { 74, 13 }, { 64,
 extern "C" ObjEntry *g_itemModelSetsService[3] = { sServiceModels0, sServiceModels1, sServiceModels2 };
 extern "C" ObjEntry *g_itemModelSetsDefault[3] = { sDefaultModels0, sDefaultModels1, sDefaultModels2 };
 
-extern "C" /* Item box model set owned by g_itemModelSet; deleted through its inline dtor. */
-struct HSD_Obj;
+#include "sysdolphin/baselib/aobj.h"
 #include "game/types/ObjEntry.h"
 #include "game/types/ItemModelSet.h"
 extern "C" {

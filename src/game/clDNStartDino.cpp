@@ -79,7 +79,7 @@ extern const float lbl_806DB56C;
 extern const float lbl_806DB570;
 extern const char lbl_806DB574[7];
 extern const char lbl_806DB57C[5];
-void __assert(const char *file, int line, const char *cond);
+#include "sysdolphin/baselib/debug.h"
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"

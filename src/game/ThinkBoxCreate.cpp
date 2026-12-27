@@ -613,7 +613,7 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 
 /* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
 extern "C" {
-extern int abs(int);
+#include "MSL_C/arith.h"
 extern float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *, int, float, float);
 extern void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *, int);
 static inline void SetInitialSpeed(int kart) {
@@ -922,7 +922,6 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
-extern int Waypoint_FindNearest(struct PathCursor *path, float *outDist, float x, float y, float z, float maxDist);
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *player, float pz) {
     if (record && record->driver) {
         float *m = KartDriver_GetKartRootMtx(record->driver);
@@ -1045,7 +1044,6 @@ void clEnemyThinkBoxVSsvr::Update() {
 
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
 extern "C"{
-float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 }
 extern "C"{
 }
@@ -1270,7 +1268,6 @@ void clEnemyThinkBoxVScli::Update() {
 
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
-float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 }
 void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     struct clEnemyThink *ctrl = Read_U32[kart];

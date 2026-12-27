@@ -943,7 +943,7 @@ void GXSetTexCoordGen2(int,int,int,int,int,int);
 void GXSetCurrentMtx(int);
 void GXLoadPosMtxImm(FaceMtx,int);
 void GXBegin(int,int,int);
-void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/clNormal3D.h"

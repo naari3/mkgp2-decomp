@@ -27,7 +27,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void *memset(void *, int, unsigned long);
+#include "game/types/mem_fns.h"
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 #include "game/BootDispatcher.h"
 #include "game/ItemRes_LookupDatPathByKey.h"
@@ -78,7 +78,6 @@ extern "C" {
 
 /* ---- PlayerData_LoadFromCard.cpp ---- */
 extern "C" {
-void *memcpy(void *, const void *, unsigned long);
 int PlayerData_ReadCardVersion(void *, u8 *);
 u8 card_unpack(PlayerData *, void *, u8);
 #include "game/CardSaveData_Parser.h"
