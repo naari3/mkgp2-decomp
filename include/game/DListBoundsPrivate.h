@@ -3,8 +3,7 @@
 #include "game/types/gx_data.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
-#include "game/types/DListVec.h"
-typedef DListVec BoundsVec;
+#include "game/types/Vec.h"
 typedef float (*MtxPtr)[4];
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
@@ -15,10 +14,7 @@ extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
-extern void PSMTXMultVec(MtxPtr, const BoundsVec *, BoundsVec *);
-extern void PSVECSubtract(const BoundsVec *, const BoundsVec *, BoundsVec *);
-extern float PSVECSquareMag(BoundsVec *);
-extern float PSVECMag(BoundsVec *);
+#include "game/types/mtx_fns.h"
 static inline unsigned int CmdSize__Bounds(unsigned char *p) {
     switch (*p) {
     case 0x00:
@@ -53,7 +49,7 @@ static inline unsigned int CmdSize__Bounds(unsigned char *p) {
 }
 
 
-static inline unsigned char ReadPosition__Bounds(unsigned char *p, BoundsVec *out) {
+static inline unsigned char ReadPosition__Bounds(unsigned char *p, Vec *out) {
     int i;
     for (i=0;i<22;++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr==255) break;
@@ -82,11 +78,11 @@ static inline void SetupMatrix__Bounds(HSD_JObj *j) {
     if (!j) __assert("jobj.h",0x47c,"jobj");
     if (j && MatrixDirty__Bounds(j)) HSD_JObjSetupMatrixSub(j);
 }
-static inline void Transform__Bounds(HSD_JObj *j, BoundsVec *v) {
+static inline void Transform__Bounds(HSD_JObj *j, Vec *v) {
     SetupMatrix__Bounds(j);
     PSMTXMultVec((MtxPtr)((char *)j+0x44),v,v);
 }
-static inline void Extend__Bounds(BoundsVec *lo, BoundsVec *hi, BoundsVec *v) {
+static inline void Extend__Bounds(Vec *lo, Vec *hi, Vec *v) {
     if (0.0f==lo->x && 0.0f==lo->y && 0.0f==lo->z &&
         0.0f==hi->x && 0.0f==hi->y && 0.0f==hi->z) {
         lo->x=v->x; lo->y=v->y; lo->z=v->z;

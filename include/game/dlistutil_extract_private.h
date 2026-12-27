@@ -5,9 +5,9 @@
 #include <sysdolphin/baselib/jobj.h>
 
 /* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
-#include "game/types/DListVec.h"
-typedef DListVec Vec;
-extern void PSMTXMultVec(MtxPtr, const Vec *, Vec *);
+#include "game/types/Vec.h"
+typedef Vec Vec;
+#include "game/types/mtx_fns.h"
 
 /* Private views of the display-list descriptors used by these extractors. */
 #include "game/types/DListVtxDesc.h"
