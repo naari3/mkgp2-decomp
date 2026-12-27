@@ -8,6 +8,7 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 
 #include "game/PCBCheck.h"
+#include "game/types/PcbLinkSlot.h"
 #include "game/clNormal3D.h"
 /* Tuning of the start sequence: the frame Lakitu lets go, the frame the
  * animation ends, his offset from the start position and his heading. */
@@ -50,7 +51,6 @@ static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i)
         JObj_Hide(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
 }
-struct SyncFlags { BITFIELDS2(unsigned char countdown:5, unsigned char flags:3) };
 unsigned char LakituStart::UpdateCountdown() {
     if (!this->model) return 0;
     if (this->frame >= g_lakituStartEndFrame) return 0;
@@ -90,7 +90,7 @@ unsigned char LakituStart::UpdateCountdown() {
         this->released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
-            ((SyncFlags *)SyncSlot_GetHostSend())->countdown = 3;
+            SyncSlot_GetHostSend()->choice.bytes.phase = 3;
         } else WeatherSystem_StartRace();
     }
     if (this->frame < 120.0f) {

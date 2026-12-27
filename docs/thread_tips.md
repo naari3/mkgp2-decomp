@@ -13304,3 +13304,17 @@ result is thrown away, a static inline equal to a function of the same file.
 When only the offsets of `{0, 0, 0}` initialisers differ afterwards, a remaining
 static inline stands too early: put it next to its user, because each
 initialiser gets its .rodata where its function is written.
+
+PCBCheck.c (12-27) was the same case at 2,100 lines, and is C++
+(PCBCheck.cpp). What the reversed file allowed, in the order it was found:
+
+- three inline copies of its own functions became calls, and the fakematch in
+  `PCBComm_Process` went away with them;
+- a "defined returning int, callers read a byte" function is a `bool`
+  function: the caller's `clrlwi` is the bool, the callee's code is the same;
+- pointers walked by hand over a global array (`p += 0xA3C`) are plain
+  `g_pcbLinkSlots[i].member`;
+- constants passed to an inlined callee fold, so `f(-1)` can stand for a body
+  that shows no argument at all;
+- "this unit does not build with the shared header" was true only for the C
+  half: with the whole file C++ the real TextManager and its setters match.

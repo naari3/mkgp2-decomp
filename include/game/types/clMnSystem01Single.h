@@ -17,7 +17,6 @@
 
 #include "game/types/PlayerData.h"
 
-#include "game/types/SyncSlot.h"
 
 #include "game/types/InputState.h"
 

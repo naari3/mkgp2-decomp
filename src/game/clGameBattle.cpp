@@ -96,7 +96,6 @@ clGameBattle::clGameBattle()
 #include "game/types/ItemShowcase.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/KartDriver.h"
-struct VSHostFlags { BITFIELDS2(unsigned char ready:1, unsigned char rest:7) };
 struct VSRaceRow { signed char laps; float remaining, bonus; };
 
 /* Laps, time limit and time bonus of a versus race: [cup][class][round]. */
@@ -292,7 +291,7 @@ void VSMode_Init(void* self_)
     }
     ProcessSystemTick("OK Player car center!");
     if (SyncSlot_GetHostSend())
-        ((VSHostFlags*)(SyncSlot_GetHostSend() + 2))->ready = 0;
+        SyncSlot_GetHostSend()->start.ready = 0;
     self->lakitu = new LakituStart("jyugemu_start.dat", g_vsKartSlot,
         0.0f, 0.0f, 0.0f);
     LakituStart_SetCountdownHoldFrames(self->lakitu, 0x4E20);
@@ -634,20 +633,12 @@ static inline void VsSeedRandom(void)
     ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
 }
 
-struct VsSyncBits {
-    unsigned char phase : 5;
-    unsigned char lo : 3;
-    unsigned char b1;
-    unsigned char ready : 1;
-    unsigned char rest : 7;
-};
-
 static inline int VsRank(KartDriver *r) { return r->humanRank; }
 int clGameBattle::Update()
 {
     clInputInterface *pad;
     unsigned int held[4];
-    unsigned char *send;
+    PcbSyncSnapshot *send;
     long long now;
     clRankLog *stats;
 
@@ -745,10 +736,10 @@ int clGameBattle::Update()
     if (!g_vsReadySent && Live_IsConnectReady()) {
         g_vsReadySent = 1;
         if (SyncSlot_GetHostSend() != 0) {
-            ((VsSyncBits *)SyncSlot_GetHostSend())->ready = 1;
+            SyncSlot_GetHostSend()->start.ready = 1;
         }
     }
-    if (g_vsWaitingForReady && ((VsSyncBits *)SyncSlot_GetRecv())->ready == 1) {
+    if (g_vsWaitingForReady && SyncSlot_GetRecv()->start.ready == 1) {
         if (lakitu != 0) {
             LakituStart_SetCountdownHoldFrames(lakitu, -1);
         }
@@ -801,7 +792,7 @@ int clGameBattle::Update()
         }
     }
 
-    int n = ((VsSyncBits *)SyncSlot_GetRecv())->phase;
+    int n = SyncSlot_GetRecv()->choice.bytes.phase;
     if (n != g_vsSyncPhase) {
         g_vsSyncPhase = n;
         if (n == 3) {
@@ -937,8 +928,8 @@ int clGameBattle::Update()
         if (g_isCommHost == 1) {
             slot->rouletteResult = g_itemSelects[i]->result;
         }
-        if (send != 0 && ((VsSyncBits *)send)->phase < 4 && g_carObjects[i]->GetDriver()->lap == 1) {
-            ((VsSyncBits *)send)->phase = 4;
+        if (send != 0 && send->choice.bytes.phase < 4 && g_carObjects[i]->GetDriver()->lap == 1) {
+            send->choice.bytes.phase = 4;
         }
     }
 

@@ -234,8 +234,8 @@ void clMnSystem::OnTaskDone(int st) {
 
 #include "game/clMnLabel.h"
 #include "game/ModelBank.h"
+#include "game/PCBCheck.h"
 extern "C" {
-unsigned char PcbSyncTable_MyFlagIsSet(void);
 clSceneInterface *clMnSystem01Battle_Create(void);
 clSceneInterface *clMnSystem01Single_Create(void);
 }
@@ -481,7 +481,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
     }
     fade->Set(0xFF, 0, 0xF);
     if (SyncSlot_GetHostSend() != 0) {
-        SyncSlot_GetHostSend()->kind = 1;
+        SyncSlot_GetHostSend()->choice.bytes.phase = 1;
     }
     bgmStarted = false;
     AddInitialTask(list.p);
@@ -562,7 +562,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
-        if (SyncSlot_GetRecv()->kind == 1) {
+        if (SyncSlot_GetRecv()->choice.bytes.phase == 1) {
             ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
             clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             bgmStarted = true;
