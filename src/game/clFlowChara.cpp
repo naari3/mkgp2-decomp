@@ -141,7 +141,6 @@ struct InputManager;
 }
 
 /* ------------------------------------------------------------------ */
-/* 0x801C4EA8: the clFlowChara constructor. */
 extern "C" {
 
 #include "game/clGame.h"
@@ -206,6 +205,7 @@ extern "C" {
 extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self);
 }
 
+/* 0x801C4EA8 */
 clFlowChara::clFlowChara() {
     int i;
     int j;

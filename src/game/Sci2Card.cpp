@@ -137,8 +137,6 @@ extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
     return s_card;
 }
 
-/* 0x80076BBC: the link state machine. Sends the pending frame and ENQ,
- * waits for the card reader, then receives and verifies its reply. */
 /* Tick's ENQ byte and the count of the receive loop. The type's name is made
  * up. That the two share an object is known from the byte's store, which waits
  * for m_rxLen = 0. The count is reached through a pointer: the address
@@ -148,6 +146,8 @@ struct EnqBuffer {
     int available;
 };
 
+/* 0x80076BBC: the link state machine. Sends the pending frame and ENQ,
+ * waits for the card reader, then receives and verifies its reply. */
 void Sci2Card::Tick()
 {
     unsigned char *data;
