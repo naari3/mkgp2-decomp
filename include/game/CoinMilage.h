@@ -37,12 +37,12 @@ int CoinMilestone_PopUnlocked(void);
 short CoinTicket_GetAnimId(int i);
 const char *CoinTicket_GetText(int id);
 int GetBaseCoins(void);
-int GetBattleBonus(void);
+int GetTaTimeBonus(void);
 int GetCoinMilageBeforeRace(void);
 int GetEarnedCoins(void);
-int GetExtraBattleBonus(void);
+int GetTaExtraBonus(void);
 int GetPositionBonus(void);
-int GetWinBonus(void);
+int GetCoinGoalBonus(void);
 
 #ifdef __cplusplus
 }

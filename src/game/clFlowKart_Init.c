@@ -30,8 +30,8 @@ const int g_kartEnhancedFirstLevelMileage[13] = {
     0x00000186, 0x00000456, 0x000001FE, 0x00000366,
 };
 /* coin mileage needed per character */
-extern const int g_kartEnhancedUnlockThreshold[13];
-const int g_kartEnhancedUnlockThreshold[13] = {
+extern const int g_kartEnhancedSecondLevelMileage[13];
+const int g_kartEnhancedSecondLevelMileage[13] = {
     0x00000636, 0x00000BD6, 0x00000AE6, 0x000006AE, 0x00000906, 0x00000B5E,
     0x00000726, 0x0000088E, 0x000009F6, 0x0000079E, 0x00000A6E, 0x00000816,
     0x0000097E,
@@ -186,7 +186,7 @@ clFlowKart::clFlowKart() {
     resource.y = 192.0f;
     resource.z = 1.0f;
     character = g_characterId;
-    if (GetCoinMilage(&g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
+    if (GetCoinMilage(&g_playerData) < g_kartEnhancedSecondLevelMileage[character]) {
         resource.SetColor(-256);
     }
     InitRumbleController(1);
@@ -392,7 +392,7 @@ int clFlowKart::HandleConfirm() {
             SetKartVariant(0);
         } else {
             int chara = g_characterId;
-            if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[chara]) {
+            if (GetCoinMilage(&g_playerData) >= g_kartEnhancedSecondLevelMileage[chara]) {
                 SetKartVariant(3);
             } else {
                 SetKartVariant(2);
@@ -459,7 +459,7 @@ void clFlowKart::UpdateDisplay(int kart) {
         if (GetCoinMilage(&g_playerData) >= g_kartEnhancedFirstLevelMileage[kart]) {
             level = 1;
         }
-        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) {
+        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedSecondLevelMileage[kart]) {
             level = 2;
         }
         if (!IsCardValid()) {

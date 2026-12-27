@@ -17,7 +17,7 @@ typedef clInputInterface InputPlayer;
 #include "game/types/clFlowProcess.h"
 
 extern "C" {
-int g_figureBTPeerCountFrames[5] = {
+int g_figureBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 struct InputManager;
@@ -151,7 +151,7 @@ int clFlowFigureBT::Update() {
     n = CountPeersInBattleWithRole(role);
     if (peerCount != n) {
         if (sprites[1] != 0) {
-            Sprite_SetAnimParam(sprites[1], g_figureBTPeerCountFrames[peerCount], g_figureBTPeerCountFrames[n]);
+            Sprite_SetAnimParam(sprites[1], g_figureBTPeerAnimIds[peerCount], g_figureBTPeerAnimIds[n]);
         }
         peerCount = n;
     }
@@ -175,7 +175,7 @@ clFlowFigureBT::~clFlowFigureBT() {
     DestroyRumbleController();
     ReleaseResource(0x1B4C);
     ReleaseResource(0x1E86);
-    Sprite_SetAnimParam(sprites[1], g_figureBTPeerCountFrames[peerCount], 0x1B18);
+    Sprite_SetAnimParam(sprites[1], g_figureBTPeerAnimIds[peerCount], 0x1B18);
     delete sprites[0];
     delete sprites[1];
     delete sprites[2];
@@ -203,7 +203,7 @@ clFlowFigureBT::clFlowFigureBT() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    Sprite_SetAnimParam(sprites[1], 0x1B18, g_figureBTPeerCountFrames[peerCount]);
+    Sprite_SetAnimParam(sprites[1], 0x1B18, g_figureBTPeerAnimIds[peerCount]);
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(1);
     }
