@@ -4,8 +4,7 @@
 struct clNormal3D;
 
 /* The start-countdown Lakitu (0x58 bytes): drops in with the start lights
- * and lifts off when the race starts. Constructor LakituStart_Init.cpp,
- * the rest LakituStart.cpp. */
+ * and lifts off when the race starts (LakituStart.cpp). */
 /* LakituStart::phase, from the animation frame: the countdown lights
  * 3, 2, 1 (each with sound effect 69) and GO (70); 5 is never used. */
 enum LakituStartPhase {
