@@ -90,7 +90,7 @@ typedef struct THPDecDesc {
 
 #define NULL ((void*)0)
 /* SDK functions as this unit calls them: the SDK headers pull libc/stdio.h, which needs MSL's <stdarg.h>, not on this unit's path (checked 12-25). */
-void* memset(void* dst, int c, unsigned long n);
+void* memset(void* dst, int c, unsigned long n); /* game/types/mem_fns.h gives the same code, but with it the unit fails the port's host check (tools/host_check.py) */
 
 #define OSRoundUp32B(x) (((u32) (x) + 32 - 1) & ~(32 - 1))
 #define THPROUNDUP(a, b) ((((s32) (a)) + ((s32) (b) - 1L)) / ((s32) (b)))
