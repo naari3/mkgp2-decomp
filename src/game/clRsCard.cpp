@@ -57,7 +57,7 @@ const char *g_nameKeyPages[4][3] = {
 extern const int g_cardFadeFrames = g_mnFadeFrames;
 }
 
-struct SetupReceipt;
+#include "game/types/CardEntry.h"
 
 #include "game/types/clRsCardT1.h"
 
@@ -113,7 +113,7 @@ struct clRsCard : clSceneInterface {
     int state, selection;
     NameEntry *name;
     std::auto_ptr<FlowPanel> message;
-    SetupReceipt *receipt;
+    CardEntry *entry;
     clRsCard();
     ~clRsCard();
     virtual void Destroy();
@@ -125,7 +125,6 @@ struct clRsCard : clSceneInterface {
     void Select();
     void Initial();
 };
-struct SetupReceipt { int phase; char pad[0x1C]; unsigned char accepted; char tail[15]; SetupReceipt(int); unsigned char Done() { return phase == 5 ? true : false; } };
 #include "game/types/clMnCardRenew.h"
 #include "game/clMnBackTask.h"
 extern "C" {
@@ -157,14 +156,9 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager
 }
 
 extern "C" {
-/* clFlowCard.h declares these on struct CardEntry; this file drives the
-   entry through its SetupReceipt view, so it keeps its own declarations. */
-void CardEntry_Draw(SetupReceipt *);
-}
-extern "C" {
-/* SetupReceipt views of clFlowCard.h's CardEntry functions (see above) */
-void CardEntry_Update(SetupReceipt *);
-void __dt__9CardEntryFv(SetupReceipt *, int);
+/* CardEntry's member functions (game/flowcard/card_entry.hpp, clFlowCard.cpp). */
+void CardEntry_Update(CardEntry *self);
+void CardEntry_Draw(CardEntry *self);
 }
 #include "game/types/PlayerData.h"
 extern "C" {
@@ -350,7 +344,7 @@ void clRsCardT1::Draw() {
 }
 
 clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
-    state(STATE_INITIAL), selection(0), name(0), message(new FlowPanel), receipt(0) {
+    state(STATE_INITIAL), selection(0), name(0), message(new FlowPanel), entry(0) {
     if (MenuInput_Get()) SetInput(1);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new NameEntry(IsAsciiKeyboard());
@@ -470,10 +464,10 @@ void clRsCard::Result() {
 }
 
 void clRsCard::Receipt() {
-    if (!this->receipt) this->receipt = new SetupReceipt(1);
-    CardEntry_Update(this->receipt);
-    if (this->receipt->Done() == 1) {
-        if (this->receipt->accepted == 1) {
+    if (!this->entry) this->entry = new CardEntry(1);
+    CardEntry_Update(this->entry);
+    if (this->entry->IsDone() == 1) {
+        if (this->entry->ok == 1) {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 FlowSceneList *list = this->list.get();
                 list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
@@ -487,8 +481,8 @@ void clRsCard::Receipt() {
                 this->state = STATE_PRINT;
             }
         } else this->state = STATE_CLOSE;
-        __dt__9CardEntryFv(this->receipt, 1);
-        this->receipt = 0;
+        delete this->entry;
+        this->entry = 0;
     }
 }
 
@@ -529,7 +523,7 @@ void clRsCard::Update() {
             break;
         }
         this->list->Update();
-        if (this->receipt) CardEntry_Draw(this->receipt);
+        if (this->entry) CardEntry_Draw(this->entry);
         this->message->Update(0);
     }
 }

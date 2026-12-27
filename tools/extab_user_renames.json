@@ -2273,7 +2273,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
-    "__ct__12SetupReceiptFi": "CardEntry_ctor",
+    "__ct__9CardEntryFUc": "CardEntry_ctor",
     "__ct__9NameEntryFi": "NameEntry_ctor",
     "Draw__9NameEntryFv": "NameEntry_Draw",
     "Update__9NameEntryFv": "NameEntry_Update",
