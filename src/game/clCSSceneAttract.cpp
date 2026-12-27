@@ -110,8 +110,8 @@ extern "C" {
 #include "game/KartItemRender.h"
 #include "game/types/clScreenEffect.h"
 #include "game/SpriteHandle.h"
-void *SceneCache_AcquireModel(class SprScene *set, int id);
-void *SceneCache_AcquireACamera(class SprScene *set, int id);
+struct LObjList *SceneCache_AcquireModel(class SprScene *set, int id);
+struct clACamera *SceneCache_AcquireACamera(class SprScene *set, int id);
 #include "triforce/amsys.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
@@ -1310,8 +1310,8 @@ inline void clCSPartsExplain::Update() {
             this->phaseT = 299.0f;
         }
     }
-    this->cam = (clACamera *)SceneCache_AcquireACamera(this->cache, this->phase);
-    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->cache, this->phase);
+    this->cam = SceneCache_AcquireACamera(this->cache, this->phase);
+    this->lobjs = SceneCache_AcquireModel(this->cache, this->phase);
     this->scene = SceneCache_AcquireNormal(this->cache, this->phase);
 
     if (this->cam != 0) {
@@ -1685,8 +1685,8 @@ inline void clCSPartsSales::Update() {
             this->keyT = 0.0f;
         }
     }
-    this->cam = (clACamera *)SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
-    this->lobjs = (LObjList *)SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->cam = SceneCache_AcquireACamera(this->list, g_salesCameraKeys[this->keyIdx].id);
+    this->lobjs = SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
     this->scene = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
         CamAnim_SetFrame(this->cam, this->keyT);
@@ -3685,11 +3685,11 @@ extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int n
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(noBgm);
 }
-extern "C" inline void *SceneCache_AcquireACamera(SprScene *set, int id) {
-    return SceneCache_Acquire(set, id, 2);
+extern "C" inline clACamera *SceneCache_AcquireACamera(SprScene *set, int id) {
+    return (clACamera *)SceneCache_Acquire(set, id, 2);
 }
-extern "C" inline void *SceneCache_AcquireModel(SprScene *set, int id) {
-    return SceneCache_Acquire(set, id, 3);
+extern "C" inline LObjList *SceneCache_AcquireModel(SprScene *set, int id) {
+    return (LObjList *)SceneCache_Acquire(set, id, 3);
 }
 /*
  * SceneCache_Acquire (0x8014DD80): returns the cached object for (id, type),
