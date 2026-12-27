@@ -14163,3 +14163,9 @@ again without changing main.dol:
 Examples: clCardErrCheck's DrawScenes/UpdateScenes/HasEjectTask
 (MnCardSys.cpp) and the 32 step functions of the card flow
 (game/flowcard/*.hpp, extern "C" inline before), both matched first time.
+
+The same goes for a member that the source already defines as a member but
+whose symbol carries a C name through the json (`"__ct__9NameEntryFi":
+"NameEntry_ctor"` in every unit that uses it): rename the symbol to the
+mangled name and delete the keys that then map a name to itself. Leave the
+C name when a C unit calls the function by it.
