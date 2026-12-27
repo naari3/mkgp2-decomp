@@ -9,7 +9,7 @@
 #include "game/types/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
-#include "game/Scene_80164614Private.h"
+#include "game/clCSScenePlayDemoPrivate.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
 #include "game/types/DemoRace.h"

@@ -1,5 +1,7 @@
-#ifndef GAME_SCENE_80164614_PRIVATE_H
-#define GAME_SCENE_80164614_PRIVATE_H
+#ifndef GAME_CLCSSCENEPLAYDEMOPRIVATE_H
+#define GAME_CLCSSCENEPLAYDEMOPRIVATE_H
+/* Declarations for clCSScenePlayDemo.cpp (the attract-mode demo race scene
+ * and its DemoRace): the race globals and functions the unit uses. */
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 #include "game/clGameMain.h"
@@ -7,7 +9,83 @@
 #include "game/LakituStart.h"
 #include "game/RaceContext.h"
 #include "game/Scene3D.h"
-#include "game/Scene_80163EF4Private.h"
+#include "game/types/reg_args.h"
+#include "game/clItemBoxManager.h"
+#include "game/LapBanner.h"
+#include "game/RaceContext.h"
+
+#include "game/mapeffect/WeatherSystem.h"
+
+#include "game/clsound/ClSound.h"
+
+
+// This caller passes the full integer alpha, before the callee narrows it.
+#define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
+#include "game/DemoKartScene.h"
+#include "game/clItemBoxManager.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/LakituStart.h"
+#include "game/LapBanner.h"
+#include "game/Scene3D.h"
+#undef DebugDraw_ScreenFill
+
+extern "C" {
+extern class clCarObject *g_carObjects[4];
+extern struct ItemSelect *g_itemSelects[4];
+extern struct clScreenEffect *g_screenEffect;
+extern int g_totalLaps;
+extern int g_currentLap;
+void Jyugemu_Flag_Render(void *);
+void Jyugemu_ReverseFlag_Render(void *);
+void AISystem_RenderAll(void *, int);
+void CollisionMgr_Render(void *);
+void AutoDrive_DebugDraw();
+struct KartDriver *RaceSlot_GetDriverPtr(int);
+void CoinRows_DrawTimed();
+#include "game/TransitionEffect.h"
+#include "game/ItemSelect.h"
+#include "sysdolphin/baselib/lobj.h"
+void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
+}
+
+#include "game/singleton/ItemBoxManager.h"
+#include "game/singleton/ScreenEffect.h"
+
+
+struct Checkpoint163 { int pad0; float x, y, z; };
+
+extern "C" {
+extern int g_battleRouletteCounter, g_finalRacePosition, g_raceResultCode;
+extern unsigned char g_raceEnded, g_raceTimerOn, g_finalLapBannerShown, g_lapChangePending;
+extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
+extern const float g_attractFadeFrames;
+extern const Vec demoZero1, demoZero2;
+extern Vec g_playDemoEye, g_playDemoInterest;
+int BattleRoulette_TickAndGetCounter();
+#include "game/clGame.h"
+struct KartDriver;
+float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, int);
+unsigned char IsRaceStarted();
+#include "game/car.h"
+#include "game/ItemSelect.h"
+#include "game/ThinkBoxCreate.h"
+Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
+void Jyugemu_ReverseFlag_SetState(void *, int);
+void CollisionMgr_Update(void *);
+void PathManager_UpdateAll(struct PathManager *);
+void Jyugemu_Flag_Tick(void *);
+void Jyugemu_ReverseFlag_Tick(void *);
+#include "game/TransitionEffect.h"
+#include "game/ISESlot.h"
+
+int GetKartSlotCharId(int);
+void RaceResult_StoreLatest(int, int, float, float);
+int RaceResult_InsertSortedRank(int, int, float, float);
+#include "game/CObjLineBuffer.h"
+void Jyugemu_Flag_SetKartDriver(void *, void *);
+void CoinSystem_TimedUpdate();
+float Saturate_Double(float, float, float);
+}
 struct HSD_LObj;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/PathManager.h"
@@ -81,4 +159,4 @@ void PreloadEffectResources(int);
 
 void PreloadItemResources(int);
 }
-#endif
+#endif /* GAME_CLCSSCENEPLAYDEMOPRIVATE_H */

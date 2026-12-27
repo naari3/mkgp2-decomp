@@ -9,7 +9,7 @@
  * The byte arguments of SetMObjFlag, SetJObjDObjsFlag and
  * JObjTree_SetAdjustColorAlpha are declared int, the way most callers pass
  * them (the definitions store only the low byte). clCGameDemoKP.cpp and
- * Scene_80163C68Private.h redeclare one function with the byte or int view
+ * clCSScenePlayDemoPrivate.h redeclare one function with the byte or int view
  * their call sites show, renaming this declaration out of the way. */
 
 #ifdef __cplusplus
