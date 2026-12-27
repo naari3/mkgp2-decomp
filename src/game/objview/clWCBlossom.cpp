@@ -24,9 +24,6 @@ static const BlossomEmitter kBlossomEmitters[7] = {
 
 extern "C" {
 #include "game/clGame.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mtx_fns.h"
 }
 clWCBlossom::clWCBlossom() {
@@ -67,7 +64,6 @@ clWCBlossom::~clWCBlossom() {
 }
 
 extern "C" {
-/* SDK and C library prototypes; see the note above */
 float Saturate_Double(float, float, float);
 }
 
@@ -165,7 +161,6 @@ typedef struct HSD_DObj HSD_DObj;
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
-/* SDK and C library prototypes; see the note above */
 struct clNormal3D;
 }
 
