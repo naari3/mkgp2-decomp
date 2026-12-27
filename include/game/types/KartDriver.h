@@ -160,9 +160,9 @@ struct KartDriver {
     /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
     /* 0x380 */ struct clRubStar *rubStar;
 #ifdef __cplusplus
-    /* KartDriver_New_Full; start is the start matrix. */
+    /* start is the start matrix. */
     KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode);
-    KartDriver(); /* KartDriver_New_Empty */
+    KartDriver();
     void Init();  /* DisplayStruct_Init: clears the members */
     ~KartDriver(); /* link name KartDriver_Dtor */
     inline void DetachModel();

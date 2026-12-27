@@ -47,7 +47,7 @@ struct HudManager {
     std::auto_ptr<clCTaskManager> list;
     int phase;
     int warnSecond;
-    struct PathManager *path; /* HUD_Init's argument; the course and mirror
+    struct PathManager *path; /* HUDInitView's constructor argument; the course and mirror
                                * displays are pointed at it */
     clCDispInterface *parts[HUD_PART_COUNT];
     int lap;

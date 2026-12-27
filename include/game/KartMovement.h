@@ -107,7 +107,7 @@ struct KartMovement {
     /* +0x320 */ KartAudioChannel *audioChannel;
     /* No copy constructor of its own: clCGameDN's jump-distance mode copies
      * the kart with the compiler-generated one (__ct__12KartMovementFRC12KartMovement, emitted in clCGameDN.cpp). */
-    /* KartMovement_Init (car.cpp creates one per kart). */
+    /* The constructor (car.cpp creates one per kart). */
     KartMovement(int slot, const KartParamSet *params, KartAudioChannel *audio, float x, float z, float angle);
     ~KartMovement();
     void SetReverse(int v);

@@ -55,7 +55,7 @@ template <class T> struct Own {
 #include "game/TexMgr.h"
 #include "game/TextRenderer_Draw.h"
 
-/* Row of text sprites (ctor TextRow_ctor, dtor __dt__7TextRowFv). */
+/* Row of text sprites (TextRow::TextRow and ~TextRow). */
 struct TextRow {
     PtrVec<TextManager *> sprites;
     int layer;
