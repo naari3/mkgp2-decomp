@@ -7,7 +7,7 @@
 #include "game/CardRwResult.h"
 inline TextManager::~TextManager() {}
 extern "C" {
-#include "game/CardSetupFlowDraw.h"
+#include "game/clRsCard.h"
 #include "game/SpriteHandle.h"
 #include "game/GetLangText.h"
 }

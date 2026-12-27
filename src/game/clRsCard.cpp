@@ -40,7 +40,7 @@ extern "C" const char g_rttiName_clYTaskInterface[] = "clYTaskInterface";
 extern "C" const char g_rttiName_clMnTaskInterface[] = "clMnTaskInterface";
 extern "C" const char g_rttiName_clMnPedalSprTask[] = "clMnPedalSprTask";
 extern "C" const char g_rttiName_clMnHandleTask[] = "clMnHandleTask";
-#include "game/CardSetupFlowDraw.h"
+#include "game/clRsCard.h"
 extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
     { CARDERRNO_LINK, CARDERRTEX_LINK },
