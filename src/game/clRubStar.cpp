@@ -1,3 +1,16 @@
+/*
+ * Kart alert panel @ 0x802506F8..0x80250F34 (vtable __vt__9clRubStar).
+ *
+ * Watches the kart slots for a kart carrying the 0x8000 state flag and
+ * shows its driver's name (or character name) with two sprites; OnItem
+ * keeps the panel up while the local kart holds a time bomb or a handle or
+ * dizzy germ (items 0x2E..0x31).
+ *
+ * Built with -inline deferred: the functions are in the reverse of their
+ * .text order. The unit's .rodata starts with the speed table of
+ * game/speed_curves.h; Refresh reaches its messages and the "no name" buffer
+ * through that section's base.
+ */
 /* The counters' destructors are inline here: the unit writes weak tables
  * for clCounterInterface and clFloatCounter, which the linker drops; their
  * names stay at the end of .rodata (0x803F1048). */
@@ -6,18 +19,6 @@
 #define SPRITEHANDLE_ACTIVE_UCHAR
 #include "game/types/bitfields.h"
 #include "game/TextRenderer_Draw.h"
-/*
- * Kart alert panel @ 0x802506F8..0x80250F34 (vtable __vt__9clRubStar).
- *
- * Watches the kart slots for a kart carrying the 0x8000 state flag and
- * shows its driver's name (or character name) with two sprites; OnItem
- * keeps the panel up while the local kart holds items 0x2E..0x31.
- *
- * Built with -inline deferred: the functions are in the reverse of their
- * .text order. The unit's .rodata starts with the speed table of
- * game/speed_curves.h; Refresh reaches its messages and the "no name" buffer
- * through that section's base.
- */
 
 #include "game/FlowScene.h"
 #include "game/types/Vec2.h"
@@ -70,12 +71,12 @@ static inline bool HasFlag(KartDriver *k, unsigned long long mask) { return (k->
 clRubStar::clRubStar()
     : active(0), hold(0), hidden(1), fader(new clFloatCounter(0.0f)), text(0), kart(0), timer(0), item(-1) {
     ResCtrl rc;
-    rc.resId = 0x1ECD;
+    rc.resId = RES_BLANK;
     rc.Show(sBase.x + sOffsets[0].x, sBase.y + sOffsets[0].y, 1.0f);
     sprites[0] = new SpriteBox(&rc, 4);
     sprites[0]->SetActive(0);
     rc.Clear();
-    rc.resId = 0x1ECD;
+    rc.resId = RES_BLANK;
     rc.Show(sBase.x + sOffsets[1].x, sBase.y + sOffsets[1].y, 1.0f);
     sprites[1] = new SpriteBox(&rc, 4);
     sprites[1]->SetActive(0);
@@ -105,7 +106,8 @@ void clRubStar::OnItem(int id, KartDriver *k) {
         if (pl == k) {
             int old = item;
             item = id;
-            if (id == 0x2E || id == 0x2F || id == 0x30 || id == 0x31) {
+            if (id == ITEM_JIGEN_BAKUDAN_SMALL || id == ITEM_JIGEN_BAKUDAN_BIG || id == ITEM_HANDLE_KIN ||
+                id == ITEM_MEMAI_KIN) {
                 if (old != item) {
                     if (timer == 0) {
                         timer = 0x9A;
@@ -219,7 +221,7 @@ void clRubStar::Refresh() {
         if (local == 1) {
             sprites[1]->SetResource(0x14AC + slot);
         } else {
-            sprites[1]->SetResource(0x1ECD);
+            sprites[1]->SetResource(RES_BLANK);
         }
         if (name[0] != 0xFFFF) {
             text->SetTextureW(name);

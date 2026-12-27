@@ -13888,3 +13888,26 @@ were compiled; what they show about GC/2.6:
   keys had stale numbers). `global:` had 5 real users left of 541. Notes in
   this file that tell you to renumber extab keys are out of date;
   tools/extab_renumber.py only removes such keys now.
+- Then the data keys (`@N -> lbl_...`, 2102): the script pairs a function's or
+  table's relocations with the target's at the same offset, repeats that for
+  the tables it has just named, and takes section and offset for the rest
+  (not in .sdata2, where dropped weak constants shift the offsets). Matched
+  data in the report: 85.20 %, no unit lower than with the hand keys.
+  clEzMenu.cpp keeps one key because tools/data_order.json names the object.
+  Notes in this file about fix_at_keys.py, rekey.py, helpers/remap or
+  renumbering keys are history.
+
+## 12-27: a unit reading its own static through an extern name
+
+Before keeping such a trick, compile the plain form and compare with symbol
+names normalised: the only difference left may be the symbol name, which the
+rename step sets anyway. clWCBlossom's emitter table, TextRenderer_Draw's glyph
+table and clEzMenu's two state tables were plain static tables all along.
+ModelBank's destroyLog is not: as an external const it moves to .data.
+Most `active:` keys were not needed either: 19 of 20 could go with the DOL
+unchanged (try each one by itself).
+- 2026-12-27 lane 2: when a rebase conflict in tools/extab_user_renames.json
+  is settled by taking main's side, the data keys (`@N -> lbl_...`,
+  `jumptable_...`) of files you edited keep main's old numbers. main.dol
+  still matches, so only `python3 -I tools/data_key_check.py` shows it;
+  `--write` fixes the `FIX` lines it prints.

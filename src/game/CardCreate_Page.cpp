@@ -23,32 +23,9 @@ C_REGION_BEGIN
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 #include "game/types/text_word.h"
 
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct data_803FDF28_rodata_8031125C_Pool {
-    char s_000[12];
-} data_803FDF28_rodata_8031125C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct data_803FDF28_rodata_80311268_Pool {
-    char s_000[12];
-} data_803FDF28_rodata_80311268_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct data_803FDF28_rodata_80311274_Pool {
-    char s_000[12];
-} data_803FDF28_rodata_80311274_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct data_803FDF28_rodata_80311280_Pool {
-    char s_000[12];
-} data_803FDF28_rodata_80311280_Pool;
-/* 8-aligned in the original: probably the first object of a TU */
-/* decl: FlashVectors / char */
+/* 8-aligned in the original: probably the first object of a TU. Its
+ * address is also the base FlashFadeOverlay_Draw reads a FlashVectors from
+ * (lbl_8030E598_p27, see lbl_8030E618). */
 const char lbl_8030E598[] __attribute__((aligned(8))) = "50cc URA";
 static const char * s_cardCreateCc0Names[3] = {
     "Non",

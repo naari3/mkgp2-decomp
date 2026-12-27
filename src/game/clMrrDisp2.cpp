@@ -302,7 +302,7 @@ draw:
         if (visible) {
             r.DrawOnce(layer);
         }
-        r.mode = 3;
+        r.mode = RESCTRL_TEV_TINT;
         r.SetColor(MaskColor(flash->Value()));
         if (visible) {
             r.DrawOnce(layer);

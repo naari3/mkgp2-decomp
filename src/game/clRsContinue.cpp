@@ -23,7 +23,7 @@ clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header 
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(ROUTE_CONTINUE), list(new clMnTaskManager), fader(new clIntCounter) {
-    PreloadResource(0x1ECD);
+    PreloadResource(RES_BLANK);
     PreloadResource(0x72F);
     PreloadResource(0x734);
     PreloadResource(0x730);
@@ -235,7 +235,7 @@ void clRsContinueBT::Start(int route) {
             break;
         case ROUTE_CARD:
             SetLocalPcbRole(0);
-            SetSyncTarget(0x33);
+            SetSyncTarget(SYNC_TO_CARD);
             child = clRsCard_Create();
             break;
         default:

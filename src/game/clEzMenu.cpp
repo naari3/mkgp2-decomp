@@ -142,11 +142,6 @@ static clEzMenuMethod liveB[clEzMenu::STATE_COUNT] = {
     PMF_OF(&clEzMenu::DrawLevel),
     PMF_OF(&clEzMenu::DrawNone)
 };
-#ifndef __MWERKS__
-/* The build gives the two static PMF tables their shared legacy names. */
-#define clEzMenu_data_804E5050 ((clEzMenuMethod *)liveA)
-#define clEzMenu_data_804E51A0 ((clEzMenuMethod *)liveB)
-#endif
 
 static inline unsigned int MenuRGBA(unsigned int r, unsigned int g, unsigned int b, unsigned int a) {
     return (r << 24) | ((g & 255) << 16) | ((b & 255) << 8) | (a & 255);
@@ -219,11 +214,11 @@ clEzMenu::~clEzMenu() {
     delete context;
 }
 
-void clEzMenu::Update() { PMF_CALL(this, clEzMenu_data_804E5050[state % STATE_COUNT])(); }
+void clEzMenu::Update() { PMF_CALL(this, liveA[state % STATE_COUNT])(); }
 
 void clEzMenu::Draw() {
     G2D_Begin(0);
-    PMF_CALL(this, clEzMenu_data_804E51A0[state % STATE_COUNT])();
+    PMF_CALL(this, liveB[state % STATE_COUNT])();
     G2D_End();
 }
 

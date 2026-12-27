@@ -4,8 +4,8 @@
 Run after a full build. For each json key `@N -> name` whose name is not at XXXXXXXX
 in main.elf (the address comes from the name's _XXXXXXXX suffix or its
 symbols.txt entry): if main.elf has an unnamed @M at XXXXXXXX that the unit's object also defines, move the key.
-With --write the json is edited as text. Rebuild, run again until nothing is fixable, then
-run tools/extab_renumber.py on the changed units (a moved key can free an extab @N)."""
+With --write the json is edited as text. Rebuild, run again until nothing is fixable.
+Only keys with a prefix (active:, extern:, global:) and clEzMenu's are left since 12-27."""
 import sys,re,json,subprocess
 write='--write' in sys.argv; only=[a for a in sys.argv[1:] if a!='--write']
 nm=subprocess.run(['build/binutils/powerpc-eabi-nm','build/GNLJ82/main.elf'],capture_output=True,text=True).stdout

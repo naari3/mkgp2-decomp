@@ -163,7 +163,7 @@ void clCpopSuccess::Intro() {
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
     rc.DrawOnce(layer);
-    rc.mode = 3;
+    rc.mode = RESCTRL_TEV_TINT;
     rc.SetColor(a1 | 0xFFFFFF00);
     rc.DrawOnce(layer);
     float gs = scale[2].Value();
@@ -233,7 +233,7 @@ void clCpopSuccess::Hold() {
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
     rc.DrawOnce(layer);
-    rc.mode = 3;
+    rc.mode = RESCTRL_TEV_TINT;
     rc.SetColor(a1 | 0xFFFFFF00);
     rc.DrawOnce(layer);
     float gx = scale[2].Value();

@@ -197,10 +197,10 @@ ItemShowcase::ItemShowcase(int t) {
     glow = 0.0f;
     PreviewModel_InitLists();
     int id = itemId;
-    if (id == 0x9B) {
+    if (id == ITEM_BANANA_TRAIN) {
         triple = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
         triple->SetAlpha(alpha);
-    } else if (id == 0x9D) {
+    } else if (id == ITEM_PUMP) {
         pair = new PairHolder(7, 320.0f, 150.0f, 0.028f);
         pair->SetAlpha(alpha);
     } else {

@@ -7,6 +7,7 @@
  * methods reach the raw Sprite through .p or operator->.
  */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/Sprite.h"
 struct SpritePtr {
@@ -23,7 +24,7 @@ struct SpritePtr {
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
 const KartInfoEntry g_kartInfoPanelEntries[] = {
-    { 415, { 6052, 7709, 5049 }, 7885, { 7887, 7889, 7891 } },
+    { 0x19F, { 0x17A4, 0x1E1D, 0x13B9 }, RES_BLANK, { 0x1ECF, 0x1ED1, 0x1ED3 } },
 };
 
 static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned char r, unsigned char g,
@@ -153,9 +154,9 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
             }
         }
     }
-    sprite->SetAnimParam(g_kartInfoPanelEntries[kind].name, 0x1ECD);
+    sprite->SetAnimParam(g_kartInfoPanelEntries[kind].name, RES_BLANK);
     for (int j = 0; j < 3; j++) {
-        sprite->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], 0x1ECD);
+        sprite->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], RES_BLANK);
     }
     sprite->SetAnimTime(t);
 }

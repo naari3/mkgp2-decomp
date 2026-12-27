@@ -13,6 +13,9 @@ extern "C" {
 void DebugPrintf(const char *, ...);
 }
 
+/* x8, xc and the arrays a1..f4 and x134: only Init writes them (some
+ * entries 1, how many depending on the card reader's state); no code in
+ * the binary reads them, so they keep placeholder names. */
 struct clMnCardInfo {
     virtual ~clMnCardInfo() {}
     int checkCount;

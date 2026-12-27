@@ -3,10 +3,21 @@
  * active slot setter, destructor, constructor and the resource preload.
  */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
 #include "game/SpriteHandle.h"
 #include "game/CreditMgr.h"
+
+/* The images of the counter's slots: the separator, the digits (n is
+ * RES_CREDIT_DIGIT_0 + n), and the mark shown instead of the separator
+ * while the coin acceptor does not answer. The constructor finds each slot
+ * by the image it starts with. */
+enum CreditHudImage {
+    RES_CREDIT_SLASH = 0x1D62,
+    RES_CREDIT_DIGIT_0 = 0x1D63,
+    RES_CREDIT_UNAVAILABLE = 0x1D6D
+};
 
 void CreditHud::Draw() { sprite.p->Draw(); }
 
@@ -19,11 +30,11 @@ void CreditHud::Update() {
     unsigned int ok = CreditMgr_PollAcceptor();
     unsigned char free = 0;
     if (ok == 0) {
-        *slash = 0x1D6D;
-        *coin10 = 0x1ECD;
-        *coin1 = 0x1ECD;
-        *per10 = 0x1ECD;
-        *per1 = 0x1ECD;
+        *slash = RES_CREDIT_UNAVAILABLE;
+        *coin10 = RES_BLANK;
+        *coin1 = RES_BLANK;
+        *per10 = RES_BLANK;
+        *per1 = RES_BLANK;
     } else {
         int slot = g_creditHudSlot;
         if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
@@ -40,17 +51,17 @@ void CreditHud::Update() {
         if (free == 1) {
             per = 0;
         }
-        *slash = 0x1D62;
-        *coin10 = (coins / 10) % 10 + 0x1D63;
-        *coin1 = coins % 10 + 0x1D63;
-        *per10 = (per / 10) % 10 + 0x1D63;
-        *per1 = per % 10 + 0x1D63;
-        if (*coin10 == 0x1D63) {
-            *coin10 = 0x1ECD;
+        *slash = RES_CREDIT_SLASH;
+        *coin10 = (coins / 10) % 10 + RES_CREDIT_DIGIT_0;
+        *coin1 = coins % 10 + RES_CREDIT_DIGIT_0;
+        *per10 = (per / 10) % 10 + RES_CREDIT_DIGIT_0;
+        *per1 = per % 10 + RES_CREDIT_DIGIT_0;
+        if (*coin10 == RES_CREDIT_DIGIT_0) {
+            *coin10 = RES_BLANK;
         }
-        if (*per10 == 0x1D63) {
+        if (*per10 == RES_CREDIT_DIGIT_0) {
             *per10 = *per1;
-            *per1 = 0x1ECD;
+            *per1 = RES_BLANK;
         }
     }
     sprite.p->AdvanceAnim(0.0165f);
@@ -63,11 +74,11 @@ CreditHud::~CreditHud() { ReleaseResource(0x46); }
 CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
     sprite.p->layer = 7;
     sprite.p->SetPos(560.0f, 453.0f);
-    coin10 = sprite.p->FindParam(0x1D63);
-    coin1 = sprite.p->FindParam(0x1D64);
-    per10 = sprite.p->FindParam(0x1D65);
-    per1 = sprite.p->FindParam(0x1D66);
-    slash = sprite.p->FindParam(0x1D62);
+    coin10 = sprite.p->FindParam(RES_CREDIT_DIGIT_0);
+    coin1 = sprite.p->FindParam(RES_CREDIT_DIGIT_0 + 1);
+    per10 = sprite.p->FindParam(RES_CREDIT_DIGIT_0 + 2);
+    per1 = sprite.p->FindParam(RES_CREDIT_DIGIT_0 + 3);
+    slash = sprite.p->FindParam(RES_CREDIT_SLASH);
     int m = mode;
     if (m <= -1 || m >= 4) {
         m = 0;

@@ -5,7 +5,7 @@
 #include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
-#include "game/EffectFA_private.h"
+#include "game/MapEffectFAPrivate.h"
 
 /* The model and joint the effects share, and how many effects use them. */
 extern "C" {

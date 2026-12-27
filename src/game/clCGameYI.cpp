@@ -458,7 +458,7 @@ clCGameYI::clCGameYI() {
     targetCoins=(int)*MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
     CoinIcons* display=icons;
     SpriteLayer_SetResource(display->icons[5],0x14BA);
-    SpriteLayer_SetResource(display->icons[4],0x1ECD);
+    SpriteLayer_SetResource(display->icons[4],RES_BLANK);
     awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
     int highRound=(g_roundIndex>=4) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound],1);

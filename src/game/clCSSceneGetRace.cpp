@@ -109,7 +109,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
     Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, 320.0f, 220.0f);
     spr[0]->alpha = 0.0f;
     ResCtrl rc;
-    rc.mode = 2;
+    rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0);

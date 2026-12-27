@@ -26,6 +26,7 @@
 typedef clInputInterface InputPlayer;
 
 #include "game/types/clHidaka_base.h"
+#include "game/types/clCSSceneAttract.h"
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
  * with -sym on its members go to that file's .text after this one's). */
@@ -203,8 +204,8 @@ typedef struct SceneJoint {
 #include "game/types/DbgParticle.h"
 
 extern "C" {
-extern void ModelView_Draw(DbgModel *p); /* clCSSceneAccolade.cpp's; no header declares it */
-extern unsigned char ModelView_UpdateDone(DbgModel *view);
+extern void ModelView_Draw(class clCSSceneAttract *scene); /* clCSSceneAccolade.cpp's; no header declares it */
+extern unsigned char ModelView_UpdateDone(class clCSSceneAttract *scene);
 /* the GX headers take enums; this unit passes ints */
 #include "dolphin/gx/GXPixel.h"
 #include "dolphin/gx/GXCull.h"
@@ -292,17 +293,6 @@ extern clItemBoxManager *g_itemBoxManager;
 
 #include "game/types/operator_new.h"
 
-/* clCSSceneAttract(int mode, void *arg) seen from here: test08 plays one
- * attract part (movie cut, logo, demo) and drives it through
- * clCSSceneAccolade.cpp's ModelView_UpdateDone / ModelView_Draw. The
- * constructor is bridged in tools/extab_user_renames.json. With
- * types/clCSSceneAttract.h included instead, the unit's data keys move and
- * 31 names are lost (12-27, lane 1). */
-class MenuJointView {
-    char opaque[0x44];
-public:
-    MenuJointView(int, int);
-};
 #include "game/types/CourseEnvironment.h"
 
 class clHidaka_test00 : public clHidaka_base {
@@ -587,7 +577,7 @@ public:
     virtual unsigned char Update();
     virtual void Draw();
     virtual ~clHidaka_test08();
-    DbgModel *view;
+    clCSSceneAttract *view; /* the attract part chosen: a movie cut, a logo or a demo */
     int sel;
     clHidaka_test08() { view = 0; sel = 0x1C; }
 };
@@ -1618,7 +1608,7 @@ unsigned char clHidaka_test08::Update()
         sel = (sel + 0x22) % 0x22;
         OverlayText(2, 0, 0, "%s", t.e[sel].name);
         if (pad->IsPressed(1)) {
-            view = (DbgModel *)new MenuJointView(t.e[sel].a, t.e[sel].b);
+            view = new clCSSceneAttract(t.e[sel].a, (void *)t.e[sel].b);
         }
     } else if (ModelView_UpdateDone(view)) {
         delete view;

@@ -3,6 +3,7 @@
  * floats below make its .sdata2 (-rostr). */
 extern "C" {
 #include "game/types/ItemDescriptor.h"
+#include "game/GameIds.h"
 #include "game/types/ResCtrl.h"
 #include "src/game/ItemAliasSprite_tables.inc"
 
@@ -182,7 +183,7 @@ int Item_GetCategory(int idx) {
 int ItemUnlockGrid_FindRow(int id) {
     PlayerData *playerData;
     int row, column;
-    if (id == 0x24) {
+    if (id == ITEM_STAR) {
         return -1;
     }
     playerData = &g_playerData;

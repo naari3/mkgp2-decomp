@@ -7,19 +7,11 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
 extern "C" {
-/* a .rodata table (symbols.txt) no source file defines yet */
-extern struct BlossomEmitter kBlossomEmitters[7];
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
-#ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
-#define kEmitters kBlossomEmitters
-#endif
-#ifdef __MWERKS__
-static const BlossomEmitter kEmitters[7] = {
-#else /* declared above without const */
-BlossomEmitter kEmitters[7] = {
-#endif
+/* The lines petals start from. */
+static const BlossomEmitter kBlossomEmitters[7] = {
     {{222.0f, 130.0f, -1600.0f}, {100.0f, 70.0f, -1700.0f}},
     {{222.0f, 130.0f, -1300.0f}, {100.0f, 70.0f, -1300.0f}},
     {{222.0f, 130.0f, -998.0f}, {100.0f, 70.0f, -900.0f}},
@@ -57,7 +49,7 @@ clWCBlossom::clWCBlossom() {
     directions = (BlossomWind *)AllocArray(0x70);
     particles = (BlossomPetal *)AllocArray(0x13B0);
     for (i = 0; i < 7; i++) {
-        PSVECSubtract(&kEmitters[i].end, &kEmitters[i].start, &directions[i].direction);
+        PSVECSubtract(&kBlossomEmitters[i].end, &kBlossomEmitters[i].start, &directions[i].direction);
         PSVECNormalize(&directions[i].direction, &directions[i].direction);
         directions[i].cooldown = 0;
     }

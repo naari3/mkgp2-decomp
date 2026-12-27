@@ -467,13 +467,13 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     unsigned int titleParam;
     unsigned int titleParam2;
     unsigned int rank;
-    unsigned int stat14;
-    unsigned int stat18;
-    unsigned int stat19;
-    unsigned int stat1A;
-    unsigned int stat1C;
-    unsigned int stat20;
-    unsigned int stat24;
+    unsigned int raceTime;
+    unsigned int cup;
+    unsigned int longRound;
+    unsigned int reverse;
+    unsigned int ccClass;
+    unsigned int character;
+    unsigned int kart;
     unsigned int flag;
     unsigned int getItem;
     unsigned int itemPack;
@@ -532,20 +532,20 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
             self->cupRank[i][j] = rank & 0xF;
         }
     }
-    bitpack_read_field_by_name(pack, messages + 0x15C8, &stat14, 0);
-    bitpack_read_field_by_name(pack, messages + 0x15D8, &stat18, 0);
-    bitpack_read_field_by_name(pack, messages + 0x15E8, &stat19, 0);
-    bitpack_read_field_by_name(pack, messages + 0x15F8, &stat1A, 0);
-    bitpack_read_field_by_name(pack, messages + 0x1618, &stat1C, 0);
-    bitpack_read_field_by_name(pack, messages + 0x1628, &stat20, 0);
-    bitpack_read_field_by_name(pack, messages + 0x1638, &stat24, 0);
-    self->raceTime = stat14;
-    self->cup = stat18;
-    self->longRound = stat19 != 0;
-    self->reverse = stat1A != 0;
-    self->ccClass = stat1C;
-    self->character = stat20;
-    self->kart = stat24;
+    bitpack_read_field_by_name(pack, messages + 0x15C8, &raceTime, 0);
+    bitpack_read_field_by_name(pack, messages + 0x15D8, &cup, 0);
+    bitpack_read_field_by_name(pack, messages + 0x15E8, &longRound, 0);
+    bitpack_read_field_by_name(pack, messages + 0x15F8, &reverse, 0);
+    bitpack_read_field_by_name(pack, messages + 0x1618, &ccClass, 0);
+    bitpack_read_field_by_name(pack, messages + 0x1628, &character, 0);
+    bitpack_read_field_by_name(pack, messages + 0x1638, &kart, 0);
+    self->raceTime = raceTime;
+    self->cup = cup;
+    self->longRound = longRound != 0;
+    self->reverse = reverse != 0;
+    self->ccClass = ccClass;
+    self->character = character;
+    self->kart = kart;
     for (unsigned int i = 0; i < 8; i++) {
         for (int j = 0; j < 4; j++) {
             bitpack_read_field_by_name(pack, ((const char *const *)(messages + 0x170C))[i], &flag, j);

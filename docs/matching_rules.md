@@ -24,11 +24,19 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-27 19:35Z: no `"@N": "name"` keys at all in
+  tools/extab_user_renames.json: tools/postprocess_extab_user.py also names
+  strings, tables and literals itself, by the relocations that refer to them.
+  2102 more keys are gone. A few `extern:` and `global:` keys and one
+  `active:` key (MnCardSys.cpp; they change the link) and one of clEzMenu.cpp's (tools/data_order.json names it)
+  stay. After an edit there is nothing to renumber; the remapping tools
+  (fix_at_keys.py, rekey.py, helpers/remap and others) are deleted.
+  `python3 -I tools/extab_renumber.py SRC --write` removes keys an older
+  branch or tool brings back.
 - 2026-12-27 19:15Z: do not write `"@N": "@etb_..."` / `"@eti_..."` keys in
   tools/extab_user_renames.json any more. tools/postprocess_extab_user.py
   names the compiler's exception table symbols itself (paired by function
-  with the split target object); the 8428 keys are gone and nothing needs
-  renumbering after an edit except the data keys (`@N -> lbl_...`).
+  with the split target object); the 8428 keys are gone.
   `global:` is only for a name another object file really refers to: 536 of
   541 had no such user and are plain renames now, or gone.
 - 2026-12-27 19:00Z: the hand-set alignment options are gone:
@@ -563,9 +571,9 @@ without those flags ninja tries to download tools and fails.
   literal under the target's global name when the target defines it in this
   TU. For `.data`/`.rodata` labels use a rename
   `"@108": "global:lbl_XXXX"` in `tools/extab_user_renames.json`.
-- **`@N` numbers shift when source changes.** In a C++ TU with `@N` renames,
-  re-dump `objdump -t` of the raw mwcc object after any edit and fix the json.
-  Exception table symbols need no keys since 12-27 (section 0).
+- **`@N` numbers shift when source changes.** Only the few `@N` keys with a
+  prefix still depend on them (section 0, 12-27): re-dump `objdump -t` of the
+  raw mwcc object after an edit of such a unit and fix the json.
 - **Pooled base registers.** `addi rX, rBase, 0x0` (or `lis/addi` once, then
   `rX + off`) means the original TU owned that data section and touched 3+
   objects in it. The fix is to give the TU its `.data`/`.rodata` range in

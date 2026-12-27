@@ -610,7 +610,7 @@ extern "C" void PlayerData_RecordCupClear(PlayerData *, int, int, int);
 #include "game/RankLog.h"
 
 int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
-    SetSyncTarget(0x34);
+    SetSyncTarget(SYNC_PLAY_END);
     return 0xD;
 }
 

@@ -1,25 +1,19 @@
 #!/usr/bin/env python3
-"""Drop leftover `@N -> @etb_/@eti_` keys of a TU.
+"""Drop leftover `@N` keys of units in tools/extab_user_renames.json.
 
-Since 2026-12-27 tools/postprocess_extab_user.py names the exception table
-symbols itself, from the split target object, so the json needs no such keys
-(before that they had to be renumbered after every edit, which is where this
-tool's name comes from). A key that is still there, e.g. from an older
-branch, is reported as STALE, or RISKY when its number now names a literal,
-and --write removes it. Other `@N` keys are kept as they are.
+Since 2026-12-27 tools/postprocess_extab_user.py names the compiler's
+anonymous symbols (exception tables, strings, tables, literals) itself, from
+the split target object, so the json needs no `"@N": "name"` keys; before
+that they had to be renumbered after every edit, which is where this tool's
+name comes from. Keys with a prefix (`active:`, `extern:`, `global:`) and
+the keys of units in tools/data_order.json still do something and are kept.
 
-Usage (repo root, after configure.py):
-  python3 tools/extab_renumber.py src/game/kartmove/KartMovement_UpdateGroundContact.cpp   # dry run
-  python3 tools/extab_renumber.py src/game/Foo.cpp --write
-  python3 tools/extab_renumber.py --all-changed [--write]  # TUs changed vs origin/main
-Exit code 1 when a dry run finds stale entries (usable as a pre-push check).
-Only fix TUs you hold the claim for; the json is shared.
-After --write, the object is rebuilt by ninja on the next build (the json is
-an implicit dependency since the build-deps change; on older checkouts touch
-the source).
+Usage (repo root):
+  python3 -I tools/extab_renumber.py src/game/Foo.cpp [...]     # report
+  python3 -I tools/extab_renumber.py src/game/Foo.cpp --write   # remove
+  python3 -I tools/extab_renumber.py --all [--write]
+Exit code 1 when a report finds keys to remove.
 """
-from __future__ import annotations
-
 import argparse
 import json
 import os
@@ -132,110 +126,44 @@ def extabindex_entries(path: Path) -> list[tuple[str, str, str]]:
     return out
 
 
-def renumber(src: str, renames: dict) -> tuple[dict, list[str], list[str]]:
-    """Return (new mapping for the TU, problems, harmful).
-
-    harmful: old @N keys that now name something other than an extab entry in
-    the raw object (e.g. a pooled float literal). Those renames corrupt the
-    object (postprocess_sdata2 / dtk then see a wrong name) and break the DOL.
-    """
-    built, target = src_to_obj(src)
-    problems: list[str] = []
-    old = dict(renames.get(src, {}))
-    if not target.exists():
-        return old, [f"no target object {target} (run ninja once)"], []
-    with tempfile.TemporaryDirectory() as td:
-        cmd = mwcc_command(built, td)
-        r = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True)
-        raw = Path(td) / built.name
-        if r.returncode != 0 or not raw.exists():
-            return old, [f"compile failed:\n{r.stdout}{r.stderr}"], []
-        mine = extabindex_entries(raw)
-        raw_secs = symbol_sections(raw)
-    theirs = {fn: (tab, idx) for fn, tab, idx in extabindex_entries(target)}
-    named = {k: v for k, v in old.items() if not is_anon(k)}
-    new_at: dict[str, str] = {}
-    for fn, tab, idx in mine:
-        tname = named.get(fn, fn)
-        if tname.startswith(("extern:", "global:")):
-            tname = tname.split(":", 1)[1]
-        if tname not in theirs:
-            continue  # e.g. a weak copy the linker drops; target has no entry
-        ttab, tidx = theirs[tname]
-        for a, b in ((tab, ttab), (idx, tidx)):
-            if a != b and not is_anon(a) and named.get(a) != b:
-                problems.append(f"{fn}: named extab symbol {a} vs target {b} (not touched)")
-    harmful = []
-    for k, v in old.items():
-        if is_anon(k) and v.startswith(("@etb_", "@eti_")) and k in raw_secs \
-                and raw_secs[k] not in ("extab", "extabindex"):
-            harmful.append(f"{k} is now a {raw_secs[k]} object but is renamed to {v}")
-    if not new_at and not any(is_anon(k) for k in old):
-        return old, problems, harmful
-    # Rebuild in the original key order: non-@ keys stay, the @ extab block is
-    # replaced where it first appeared.
-    result: dict[str, str] = {}
-    inserted = False
-    for k, v in old.items():
-        if is_anon(k) and v.startswith(("@etb_", "@eti_")):
-            if not inserted:
-                result.update(sorted(new_at.items(), key=lambda kv: int(kv[0][1:])))
-                inserted = True
-            continue
-        result[k] = v
-    if not inserted:
-        result.update(sorted(new_at.items(), key=lambda kv: int(kv[0][1:])))
-    return result, problems, harmful
-
-
-def changed_tus() -> list[str]:
-    out = subprocess.run(["git", "diff", "--name-only", "origin/main", "--", "src"],
-                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return [l for l in out.split() if l.endswith((".c", ".cpp"))]
+def droppable(src: str, renames: dict) -> list[str]:
+    """The @N keys of the unit that the build derives by itself."""
+    if src in json.loads((ROOT / "tools" / "data_order.json").read_text(encoding="utf-8")):
+        return []
+    return [k for k, v in renames.get(src, {}).items()
+            if is_anon(k) and not v.startswith(("active:", "extern:", "global:"))]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("src", nargs="*")
-    ap.add_argument("--all-changed", action="store_true", help="every src/ file changed vs origin/main")
+    ap.add_argument("--all", action="store_true", help="every unit in the json")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
-    os.chdir(ROOT)
-    tus = list(a.src) + (changed_tus() if a.all_changed else [])
-    if not tus:
-        ap.error("give a source path or --all-changed")
     text = RENAMES.read_text(encoding="utf-8")
     renames = json.loads(text)
-    stale = bad = 0
-    for src in tus:
-        src = Path(src).as_posix()
-        old = renames.get(src, {})
-        new, problems, harmful = renumber(src, renames)
-        ext = lambda m: {k: v for k, v in m.items() if is_anon(k) and v.startswith(("@etb_", "@eti_"))}
-        old_at, new_at = ext(old), ext(new)
-        if old_at == new_at:
-            print(f"{src}: ok ({len(old_at)} @N extab renames)")
-        else:
-            stale += 1
-            bad += bool(harmful)
-            print(f"{src}: {'RISKY' if harmful else 'STALE'}")
-            for k in sorted(set(old_at) | set(new_at), key=lambda s: int(s[1:])):
-                if old_at.get(k) != new_at.get(k):
-                    print(f"    {k}: {old_at.get(k, '-')} -> {new_at.get(k, '-')}")
-            for h in harmful:
-                print(f"    !! {h}")
-            if a.write:
-                renames[src] = new
-        for p in problems:
-            print(f"    note: {p}")
+    units = [k for k in renames if k.startswith("src/")] if a.all else [Path(s).as_posix() for s in a.src]
+    if not units:
+        ap.error("give a source path or --all")
+    stale = 0
+    for src in units:
+        keys = droppable(src, renames)
+        if not keys:
+            if not a.all:
+                print(f"{src}: ok")
+            continue
+        stale += 1
+        print(f"{src}: {len(keys)} @N keys {'removed' if a.write else 'not needed'}")
+        if a.write:  # edited as text, so the rest of the file keeps its form
+            start = text.index(f'"{src}": {{')
+            end = text.index("}", start)
+            block = text[start:end]
+            for k in keys:
+                block = re.sub(r'\n    "%s": "[^"\n]*",?' % k, "", block)
+            text = text[:start] + re.sub(r",(\s*)$", r"\1", block) + text[end:]
     if a.write and stale:
-        RENAMES.write_text(json.dumps(renames, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"wrote {RENAMES.relative_to(ROOT)}")
-        for src in tus:  # make ninja rebuild even without the json dependency
-            Path(src).touch()
-    if stale and not a.write:
-        print(f"{stale} TU(s) stale ({bad} RISKY = a rename now hits a non-extab object). "
-              "Re-run with --write to fix.")
+        json.loads(text)
+        RENAMES.write_text(text, encoding="utf-8")
     return 1 if stale and not a.write else 0
 
 

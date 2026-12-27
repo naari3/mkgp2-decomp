@@ -505,6 +505,8 @@ extern "C" {
 
 #include "game/types/NamCamCapture.h"
 
+/* The NamCam page: the live camera picture (NamCamCapture), unless the
+ * camera is switched off in the settings. */
 struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     virtual void Release();
     virtual ~clCSPartsNamcam();
@@ -558,7 +560,7 @@ struct SprCacheVal {
  * out; the copy is G2DSprite's assignment. */
 struct SprDraw {
     char pad0[0x2C];
-    int f2C;            /* G2DDrawDesc::drawMode */
+    int drawMode;       /* G2DSprite::drawMode */
     char pad30[0x94 - 0x30];
     SprDraw() {}
     SprDraw(const SprDraw &o) { *(G2DSprite *)this = *(const G2DSprite *)&o; }
@@ -677,6 +679,8 @@ static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned in
 
 #include "game/types/clItemBoxResponder.h"
 
+/* One demo kart of the explain page: a KartDriver with its tornado effect,
+ * which answers item boxes with its position. */
 class clCSPartsKart : public clItemBoxResponder {
 public:
     virtual ~clCSPartsKart();
@@ -699,6 +703,8 @@ public:
 
 #include "game/types/HomingMarker.h"
 
+/* The explain page: two karts on a course model under an animated camera,
+ * the first locking on to the second with a homing marker. */
 class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -743,6 +749,9 @@ extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
+/* The course demo page: six karts on the course under keyed camera
+ * animations, with sprite tracks (CourseSprTrack), a lens flare and
+ * confetti. */
 class clCSPartsSales : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -786,6 +795,8 @@ public:
 
 #include "game/types/NamCamTexture.h"
 
+/* The Nintendo logo page (at_sp_nintendo_j.tpl, e_at_sp_nintendo.tpl in
+ * English), on white. */
 class clCSPartsNintendo : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -817,6 +828,7 @@ public:
     NamCamTexture tex;
 };
 
+/* The Namco logo page (at_sp_namco.tpl, e_at_sp_namco.tpl in English). */
 class clCSPartsNamco : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -844,6 +856,7 @@ public:
     NamCamTexture tex;
 };
 
+/* The ranking page of one cup (the scene steps through the six). */
 class clCSPartsRanking : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -866,6 +879,8 @@ public:
     int cup;
 };
 
+/* The title page: the title sprite for the region, shown for `duration`
+ * frames with a fade at each end. */
 class clCSPartsTitle : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -877,7 +892,7 @@ public:
         lang = Backup_GetRegion();
         state = 0;
         alpha = 0.0f;
-        f10 = flag;
+        unused10 = flag;
         timer = 0;
         duration = arg;
         on = 0;
@@ -896,7 +911,7 @@ public:
     int lang;
     int state;
     float alpha;
-    unsigned char f10;
+    unsigned char unused10; /* 1 when the scene draws the page at once (step 5), 0 for step 6; nothing reads it */
     int timer;
     int duration;
     unsigned char on;
@@ -904,6 +919,8 @@ public:
     Sprite *sprite;
 };
 
+/* The keyed NamCam page: the camera picture with a banner and a
+ * scrolling ticker. */
 class clCSPartsNamcam2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsNamcam2();
@@ -972,6 +989,9 @@ static inline void CamAnim_SetFrame(clACamera *c, float f) {
 
 #include "game/types/clShadow.h"
 
+/* The keyed demo: up to 21 scenes (camera, lights and model each) played
+ * in turn, with karts, sprites and a coin, driven by an AttractScriptEntry
+ * script. */
 class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsSales2();
@@ -1656,7 +1676,7 @@ inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int fla
         ((G2DSprite *)&inst.d)->SetBlend(4, 1);
     }
     if (flags & 2) {
-        inst.d.f2C = 1;
+        inst.d.drawMode = 1;
     }
     SprList_PushBack(&layers[layer], &inst);
 }

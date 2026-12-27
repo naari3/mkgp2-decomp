@@ -11,7 +11,7 @@
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
-#include "game/mapobject/mapobject17b_debug_private.h"
+#include "game/mapobject/clMiyazakiPrivate.h"
 #include "dolphin/dvd.h"
 
 #include "game/types/Vec.h"

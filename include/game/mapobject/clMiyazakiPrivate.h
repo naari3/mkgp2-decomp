@@ -1,5 +1,5 @@
-#ifndef MAPOBJECT17B_DEBUG_PRIVATE_H
-#define MAPOBJECT17B_DEBUG_PRIVATE_H
+#ifndef GAME_MAPOBJECT_CLMIYAZAKIPRIVATE_H
+#define GAME_MAPOBJECT_CLMIYAZAKIPRIVATE_H
 
 #include "game/mapobject/mapobject.h"
 #include "game/FlowScene.h"

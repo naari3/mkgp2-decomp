@@ -1003,11 +1003,6 @@ int FlowTimer_Set(float value) {
 }
 
 /* ==== FlowTimer_UpdateDigits (0x801B7EF8) ==== */
-typedef struct CountdownSprites {
-    void *digits[3];
-    void *transitions[4];
-    unsigned short *glyphs[5];
-} CountdownSprites;
 /* MSL's <math.h> is not on the game units' include path */
 extern double modf(double, double *);
 

@@ -85,7 +85,7 @@ clRubMark::clRubMark()
         rc.resId = isEnglishVersion() == 0 ? 0x1557 : 0xD77;
         sprites[0] = rc.CreateHandle(3);
         sprites[2] = rc.CreateHandle(3);
-        rc.mode = 3;
+        rc.mode = RESCTRL_TEV_TINT;
         sprites[1] = rc.CreateHandle(3);
         sprites[3] = rc.CreateHandle(3);
         for (i = 0; i < 4; i++) {

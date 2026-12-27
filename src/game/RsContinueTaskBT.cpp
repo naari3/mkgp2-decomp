@@ -78,7 +78,7 @@ static inline bool HasEnoughCredit() {
 #include "game/clGame.h"
 
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
-    main.mode = 2;
+    main.mode = RESCTRL_TEV_COLOR;
     main.SetSize(640.0f, 480.0f);
     main.Show(320.0f, 240.0f, 1.0f);
     labels[0].resId = 0x1B12;
@@ -242,7 +242,7 @@ void clRsContinueTaskBT::Select() {
         } else {
             g_continueChosen = 0;
             SetLocalPcbRole(0);
-            SetSyncTarget(0x34);
+            SetSyncTarget(SYNC_PLAY_END);
             state = STATE_CLOSE;
             cursor = 1;
             {
@@ -257,7 +257,7 @@ void clRsContinueTaskBT::Select() {
         cursor = 1;
         g_continueChosen = 0;
         SetLocalPcbRole(0);
-        SetSyncTarget(0x34);
+        SetSyncTarget(SYNC_PLAY_END);
         ChoicePanel_Choose(detail, 1, 0);
         ChoicePanel_Update(detail, 0, 0);
         ChoicePanel_Close(detail);
@@ -285,7 +285,7 @@ confirmed_:
     }
     confirmed = 1;
     state = STATE_WAIT_OTHERS;
-    SetSyncTarget(0x32);
+    SetSyncTarget(SYNC_NEXT_RACE);
 }
 
 void clRsContinueTaskBT::Cancel() {

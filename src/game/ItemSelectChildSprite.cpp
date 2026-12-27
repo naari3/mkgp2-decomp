@@ -361,7 +361,7 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     rc.resId = 0x13b7;
     handles[0] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
-    rc.mode = 3;
+    rc.mode = RESCTRL_TEV_TINT;
     handles[1] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }

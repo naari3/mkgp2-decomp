@@ -1,16 +1,12 @@
-#ifndef GAME_VOICEBROWSER_PRIVATE_H
-#define GAME_VOICEBROWSER_PRIVATE_H
+#ifndef GAME_CLLIVETESTPRIVATE_H
+#define GAME_CLLIVETESTPRIVATE_H
+
+/* What clLiveTest.cpp uses from the voice code that no header declares. */
 
 #include "game/voice/RaceVoice.h"
 #include "game/TestMenuPage.h"
 #include "game/os_time.h"
 #include "game/types/VoiceClip.h"
-struct VoiceBrowser {
-    void *vtable;
-    void *context;
-    int selection;
-    float fraction;
-};
 extern "C" {
 int VoiceClip_WrapId(int);
 #include "game/DisplayContext.h"
