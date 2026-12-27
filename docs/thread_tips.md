@@ -13906,3 +13906,8 @@ table and clEzMenu's two state tables were plain static tables all along.
 ModelBank's destroyLog is not: as an external const it moves to .data.
 Most `active:` keys were not needed either: 19 of 20 could go with the DOL
 unchanged (try each one by itself).
+- 2026-12-27 lane 2: when a rebase conflict in tools/extab_user_renames.json
+  is settled by taking main's side, the data keys (`@N -> lbl_...`,
+  `jumptable_...`) of files you edited keep main's old numbers. main.dol
+  still matches, so only `python3 -I tools/data_key_check.py` shows it: fix
+  each `FIX file @old @new name` line it prints (by hand, as text).
