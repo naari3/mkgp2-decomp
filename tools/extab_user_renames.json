@@ -1660,7 +1660,6 @@
     "@5493": "@eti_800204BC",
     "@5563": "@etb_8000715C",
     "@5564": "@eti_8002048C",
-    "@5601": "logic_error_bases",
     "CarObject_GetWallPoint__FP12KartMovement": "CarObject_GetWallPoint",
     "ItemTable_Find<11ProjFxEntry>__FPC11ProjFxEntryii": "ItemTable_FindProjectileItem",
     "ItemTable_Find<11TrapFxEntry>__FPC11TrapFxEntryii": "ItemTable_FindTrapItem",

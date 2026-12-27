@@ -1352,15 +1352,15 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     : clItemBoxResponder(&position.x), clHitReaction(),
       kartSlot(slot), character(chara), ccClass(a18), kartType(a1c), isPlayer(player), keepWheelState(flag),
       audio(new ("car.cpp", 0x180) KartAudioChannel(character, player, player,
-            ((int (*)(int))GetKartStartSlot)(kartSlot), worldMatrix)),
+            GetKartStartSlot(kartSlot), worldMatrix)),
       movement(new ("car.cpp", 0x181) KartMovement(kartSlot,
             GetKartParamBlock(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
       driver(new ("car.cpp", 0x182) KartDriver(kartSlot, character, worldMatrix,
-            ((int (*)(int))GetKartStartSlot)(kartSlot), 0, a1c)),
+            GetKartStartSlot(kartSlot), 0, a1c)),
       input(new ("car.cpp", 0x183) InputCmd(0x3c)),
       tornado(new ("car.cpp", 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character, isPlayer, y)),
       camera(new ("car.cpp", 0x185) clPlayCamera(character, a1c,
-            ((int (*)(int))GetKartStartSlot)(kartSlot), movement.get(), player, camArg, 0, z)),
+            GetKartStartSlot(kartSlot), movement.get(), player, camArg, 0, z)),
       fade(new ("car.cpp", 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
       stateBlock(new ("car.cpp", 0x187) ItemStateBlock(this)),
       steering(new ("car.cpp", 0x188) EffectSteering(this, isPlayer)),
@@ -1604,7 +1604,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  C
         break;
     }
     default:
-        ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
+        DebugPrintf("clCarObject::clBodyDamageEffector result is error\n");
         break;
     }
     (this->effectTable.p)->TickLanes();
