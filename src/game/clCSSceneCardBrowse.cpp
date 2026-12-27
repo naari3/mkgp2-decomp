@@ -29,7 +29,6 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 #include "game/SpriteHandle.h"
 #include "sysdolphin/baselib/state.h"
-void PreviewModel_RenderLayer(int i);
 struct InputManager;
 #include "game/InputMgr.h"
 /* clGame.cpp's; clGame.h fails the host build of this unit (linkage) */
@@ -44,6 +43,7 @@ extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 /* KartPreview.h queues a clCSModel *; the browser passes void *, so it keeps
  * its own view of the PreviewModel list calls (below too). */
 void PreviewModel_Queue(void *,int);
+void PreviewModel_RenderLayer(int layer);
 class clRankLog;
 #include "game/RankLog.h"
 
