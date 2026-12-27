@@ -378,9 +378,9 @@ clCGameDK::clCGameDK() {
     goalCam = new ChallengeGoalCamera;
     water = new clWater;
     ProcessSystemTick(0);
-    Scene3D_GetPerspective(scene, &camA, &camB);
+    scene->GetPerspective(&camA, &camB);
     camA += 10.0f;
-    Scene3D_SetPerspective(scene, camA, camB);
+    scene->SetPerspective(camA, camB);
     hud = new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_UNUSED_17, 0);

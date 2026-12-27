@@ -24,6 +24,7 @@ unsigned char g_jyugemuReverseFlagEnabled = 1;
 #include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 #include "game/JObjInline.h"
+#include "game/types/clCamera.h"
 
 void JyugemuReverseFlag::SetEnable(unsigned char enable) {
     g_jyugemuReverseFlagEnabled = enable;
@@ -78,8 +79,8 @@ int JyugemuReverseFlag::Tick() {
     HSD_JObjSetTranslateZ(Object_GetRootJObj(this->model), matrix[11]);
     camera = GetCourseScene3D();
     if (camera) {
-        CObj_GetEyePosition(camera, &eye);
-        CObj_GetInterest(camera, &target);
+        camera->GetEyePosition(&eye);
+        camera->GetInterest(&target);
         PSVECSubtract(&target, &eye, &direction);
         direction.y = 0.0f;
         PSVECNormalize(&direction, &direction);

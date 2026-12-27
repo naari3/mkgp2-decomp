@@ -92,7 +92,7 @@ void clEnemyFace::Sort() {
     const float *m;
     FaceDepthRange(scene);
     Vec eye;
-    CObj_GetEyePosition(scene, &eye);
+    scene->GetEyePosition(&eye);
     KartDriver *player = g_playerRenderObj;
     for (int i = 0; i < 4; i++) {
         if (karts[i]) {
@@ -102,7 +102,7 @@ void clEnemyFace::Sort() {
             world[i].z = m[11];
             float w;
             Vec3c p(world[i].x, world[i].y, world[i].z);
-            CObj_ProjectPoint(scene, &screen[i].x, &screen[i].y, &w, &screen[i].z, p.x, p.y, p.z);
+            scene->ProjectPoint(&screen[i].x, &screen[i].y, &w, &screen[i].z, p.x, p.y, p.z);
             if (screen[i].z > 1.0f) {
                 labelScale[i] = 0.0f;
                 faceScale[i] = 0.0f;
@@ -121,7 +121,7 @@ void clEnemyFace::Sort() {
                     labelScale[i] = (2500.0f - d) / 2500.0f;
                     world[i].y = -(15.0f * labelScale[i] - world[i].y);
                     p.y = 38.0f * faceScale[i] + world[i].y;
-                    CObj_ProjectPoint(scene, &screen[i].x, &screen[i].y, &w, &screen[i].z, p.x, p.y, p.z);
+                    scene->ProjectPoint(&screen[i].x, &screen[i].y, &w, &screen[i].z, p.x, p.y, p.z);
                     float dx = m[3] - KartDriver_GetKartRootMtx(player)[3];
                     float dz = m[11] - KartDriver_GetKartRootMtx(player)[11];
                     dist[i] = dx * dx + dz * dz;

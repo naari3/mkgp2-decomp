@@ -13647,3 +13647,14 @@ SpecialFaceNative(&src->data[i]))` with `src->data` and `src->count` read in
 the loop, no locals; clGameTimeAttack reads the ghost frame as
 `g_taGhostCursor[g_taGhostFrame].steer`, `.accel`, ... six times, where a
 frame pointer gives other registers.
+
+### C-name calls to member calls
+
+A call such as `CObj_SetEyePosition(cam, &v)` usually compiles to the same
+bytes as `cam->SetEyePosition(&v)` once the class header is included and the
+unit's key in `tools/extab_user_renames.json` maps the mangled name to the C
+name. Where the bytes differ, the class declaration is wrong, not the call:
+a `clrlwi. r0,r3,24` after the call means the method returns `bool`
+(`ItemShowcase::Update`), an `extsh` before it means the parameter is `short`
+(`Sprite::SetAnimParam(short, short)`). `delete p` on a class that is only
+forward declared drops the `li r4,1`; include its header.

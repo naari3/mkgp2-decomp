@@ -474,7 +474,7 @@ static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles)
     if (obstacles) {
         int i;
         for (i = 0; i < 7; i++)
-            Object_DtorWithGXSync(obstacles->model[i], 1);
+            delete obstacles->model[i];
         MemoryManager_TimedFree(obstacles);
     }
 }
@@ -610,9 +610,9 @@ clCGamePC::clCGamePC() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    Scene3D_GetPerspective(scene, &camA, &camB);
+    scene->GetPerspective(&camA, &camB);
     camA += 10.0f;
-    Scene3D_SetPerspective(scene, camA, camB);
+    scene->SetPerspective(camA, camB);
     hud = new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_UNUSED_17, 0);

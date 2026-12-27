@@ -92,6 +92,7 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
 
 #include "game/ChoicePanelInline.h"
 #include "game/singleton/RankLog.h"
+#include "game/types/clRankLog.h"
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     /* state: Update's steps of the battle continue prompt */
@@ -155,7 +156,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     prompt.p->SetFrontHandlePos(400.0f, 450.0f);
     prompt.p->SetBackPos(193.0f, 450.0f);
     prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    SpritePairOwner_Reset(prompt.p);
+    prompt.p->Reset();
 }
 
 clRsContinueTaskBT::~clRsContinueTaskBT() {
@@ -232,7 +233,7 @@ void clRsContinueTaskBT::Select() {
                 }
             } else if (!ready) {
                 g_continueChosen = 0;
-                CoinCounter_Show(counter);
+                counter->Show();
                 state = STATE_COIN_COUNT;
                 if (!active) {
                     ChoicePanel_Choose(detail, 0, 0);
@@ -247,7 +248,7 @@ void clRsContinueTaskBT::Select() {
             {
                 clRankLog *log = RankLog_Get();
                 if (log) {
-                    TitleStats_ResetRaceStagingState(log);
+                    log->ResetRaceStagingState();
                 }
             }
         }
@@ -264,7 +265,7 @@ void clRsContinueTaskBT::Select() {
         {
             clRankLog *log = RankLog_Get();
             if (log) {
-                TitleStats_ResetRaceStagingState(log);
+                log->ResetRaceStagingState();
             }
         }
     }
@@ -357,7 +358,7 @@ void clRsContinueTaskBT::Update() {
                         clRankLog *log = RankLog_Get();
                         if (log) {
                             RankLog_OnRoundComplete(log);
-                            TitleStats_ResetRaceStagingState(log);
+                            log->ResetRaceStagingState();
                         }
                     }
                 }
@@ -371,7 +372,7 @@ void clRsContinueTaskBT::Update() {
         Confirm();
         break;
     case STATE_COIN_COUNT:
-        CoinCounter_Update(counter);
+        counter->Update();
         if (counter->done == 1) {
             state = STATE_SELECT;
         }
@@ -402,7 +403,7 @@ void clRsContinueTaskBT::Update() {
     }
     waiter->Update();
     list->Update();
-    SpritePairOwner_Tick(prompt.p);
+    prompt.p->Tick();
     if (detail) {
         if (state == STATE_COIN_COUNT) {
             ChoicePanel_Update(detail, 0, 0);
@@ -410,7 +411,7 @@ void clRsContinueTaskBT::Update() {
             ChoicePanel_Update(detail, in->dir, 0);
         }
     }
-    CoinCounter_Update(counter);
+    counter->Update();
     CourseBanner_Update(panel.get());
 }
 
@@ -422,7 +423,7 @@ void clRsContinueTaskBT::Draw() {
         ChoicePanel_Draw(detail);
     }
     if (counter) {
-        CoinCounter_Draw(counter);
+        counter->Draw();
     }
     {
         CourseBanner *p = panel.get();

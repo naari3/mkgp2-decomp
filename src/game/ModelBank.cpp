@@ -192,7 +192,7 @@ inline ItemModelSet::~ItemModelSet() {
     clNormal3D **o;
     int i;
     for (i = 0; i < 3; i++) {
-        Object_DtorWithGXSync(extra[i], 1);
+        delete extra[i];
         extra[i] = 0;
         if (CardRwAvailable_Get() && !CardRwOff_Get()) {
             e = g_itemModelSetsService[i];
@@ -201,7 +201,7 @@ inline ItemModelSet::~ItemModelSet() {
         }
         for (o = objs[i]; e->id != -1; o++, e++) {
             if (*o != 0) {
-                Object_DtorWithGXSync(*o, 1);
+                delete *o;
                 *o = 0;
             }
         }

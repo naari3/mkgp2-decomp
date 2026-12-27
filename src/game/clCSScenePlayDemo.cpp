@@ -172,8 +172,8 @@ void DemoRace::Draw() {
             Scene_DrawTransparentAndFog(&this->scene);
             clCamera_DebugDraw(this->scene);
             Object_RenderJObjIfWithinRange(this->lakitu);
-            Jyugemu_Flag_Render(this->flag);
-            Jyugemu_ReverseFlag_Render(this->reverseFlag);
+            this->flag->Render();
+            this->reverseFlag->Render();
             LapBannerScene_RenderIfActive(this->banner);
             this->environment->RenderObjects_Timed();
             this->environment->RenderSubsystemPass2_Timed();
@@ -255,17 +255,17 @@ unsigned char DemoRace::Tick() {
         w.x = b->x;
         w.z = b->z;
         if (JObj_IsForwardDotBelowThreshold(g_carObjects[0]->GetDriver(), &v, &w) == 1)
-            Jyugemu_ReverseFlag_SetState(this->reverseFlag, 1);
-        else Jyugemu_ReverseFlag_SetState(this->reverseFlag, 0);
+            this->reverseFlag->SetState(1);
+        else this->reverseFlag->SetState(0);
     }
-    CollisionMgr_Update(this->collision);
+    this->collision->Update();
     if (!this->ready) this->ready = 1;
     g_carObjects[0]->UpdateCamera(this->scene, 0);
     ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(this->paths);
     this->lakitu->UpdateCountdown();
-    Jyugemu_Flag_Tick(this->flag);
-    Jyugemu_ReverseFlag_Tick(this->reverseFlag);
+    this->flag->Tick();
+    this->reverseFlag->Tick();
     LapBannerScene_UpdateAndDriveAnim(this->banner);
     this->environment->UpdateAndCullZones_Timed();
     this->scene->GetEyePosition(&g_playDemoEye);
@@ -438,8 +438,8 @@ DemoRace::DemoRace(int demo, int record) {
     paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot), -1)->full);
     float nearPlane, farPlane;
-    Scene3D_GetPerspective(scene, &nearPlane, &farPlane);
-    Scene3D_SetPerspective(scene, 10.0f + nearPlane, farPlane);
+    scene->GetPerspective(&nearPlane, &farPlane);
+    scene->SetPerspective(10.0f + nearPlane, farPlane);
     scene->SetFarClip(GetCourseFarPlane());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);

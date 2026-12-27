@@ -46,7 +46,7 @@ void SpriteAnimHandle::SetKey(int key, int param) {
                 break;
             }
             if (key == keys[i]) {
-                Sprite_SetAnimParam(sprite, params[i], param);
+                sprite->SetAnimParam(params[i], param);
                 params[i] = param;
                 break;
             }
@@ -63,7 +63,7 @@ void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
                 break;
             }
             if (oldParam == params[i]) {
-                Sprite_SetAnimParam(sprite, oldParam, newParam);
+                sprite->SetAnimParam(oldParam, newParam);
                 params[i] = newParam;
                 break;
             }
@@ -80,7 +80,7 @@ static inline void SpriteAnimParamBlock_Flush(SpriteAnimHandle *block) {
                 break;
             }
             if (block->params[i] != block->keys[i]) {
-                Sprite_SetAnimParam(block->sprite, block->params[i], block->keys[i]);
+                block->sprite->SetAnimParam(block->params[i], block->keys[i]);
                 block->params[i] = block->keys[i];
             }
         }
@@ -116,7 +116,7 @@ void SpriteAnimHandle::Flush() {
         for (int i = 0; i < 50; ++i) {
             if (keys[i] == -1) break;
             if (params[i] != keys[i]) {
-                Sprite_SetAnimParam(sprite, params[i], keys[i]);
+                sprite->SetAnimParam(params[i], keys[i]);
                 params[i] = keys[i];
             }
         }

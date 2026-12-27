@@ -57,7 +57,6 @@ extern "C" {
 #include "game/PlayerData.h"
 /* SpritePairOwner.h cannot be included here (the unit no longer builds
  * with it), so its tick is declared locally */
-void SpritePairOwner_Tick(SpritePairOwner *);
 /* SDK and C library prototypes; see the note above */
 unsigned int OSGetTick();
 #include "game/Rand.h"
@@ -344,7 +343,7 @@ int clFlowRoulette::Update() {
         if (this->groups[i]) this->groups[i]->sprite->AdvanceAnim(0.0165f);
     }
     SpriteHandle_RecomputeCull(this->sprite[0]);
-    SpritePairOwner_Tick(this->child.payload);
+    this->child.payload->Tick();
     if (this->stage <= STAGE_PRESSED) {
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) this->timeLeft = -1.0f;

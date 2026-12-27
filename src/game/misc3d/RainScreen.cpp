@@ -84,7 +84,7 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
 /* Frees the model. */
 extern "C++" RainScreen::~RainScreen() {
     if (model != 0) {
-        Object_DtorWithGXSync(model, 1);
+        delete model;
     }
 }
 }

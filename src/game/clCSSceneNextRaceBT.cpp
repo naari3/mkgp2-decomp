@@ -253,7 +253,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     prompt->SetFrontHandlePos(254.0f, 452.0f);
     prompt->SetBackPos(347.0f, 450.0f);
     prompt->SetBackHandlePos(433.0f, 452.0f);
-    SpritePairOwner_Reset(prompt);
+    prompt->Reset();
     prompt->FadeIn();
     text->tm()->SetAlign(2);
     text->tm()->ApplyAlign();

@@ -34,7 +34,7 @@ struct Sprite {
     void SetLayer(int l) { layer = l; }
     void SetAlpha(float a) { alpha = a; }
     void SetScaleY(float sy) { scaleY = sy; }
-    void SetAnimParam(int key, short value);
+    void SetAnimParam(short key, short value);
     /* Members defined in game/sprite/Sprite.cpp; their symbols keep the old
      * C names (SpriteAnim_* / Sprite_*), which C units still call. */
     const char * GetName();

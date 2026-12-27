@@ -120,7 +120,7 @@ clRsContinueTask::clRsContinueTask(int id)
     prompt.p->SetFrontHandlePos(400.0f, 450.0f);
     prompt.p->SetBackPos(193.0f, 450.0f);
     prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    SpritePairOwner_Reset(prompt.p);
+    prompt.p->Reset();
 }
 
 clRsContinueTask::~clRsContinueTask() {
@@ -331,7 +331,7 @@ void clRsContinueTask::Update() {
         break;
     }
     list->Update();
-    SpritePairOwner_Tick(prompt.p);
+    prompt.p->Tick();
     if (this->detail) {
         if (state == STATE_COIN_COUNT) {
             ChoicePanel_Update(this->detail, 0, 0);
@@ -378,6 +378,7 @@ extern "C" {
 /* clGame.cpp defines it with an int argument, which the call below leaves in r3 (reg_args.h); clGame.h does not declare it */
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 #include "game/PCBCheck.h"
+#include "game/types/clRankLog.h"
 }
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
@@ -423,7 +424,7 @@ void clRsContinue00::Update() {
                 if (g_continueChosen == 1) {
                     TitleStats_ResetRaceStagingState(log);
                 } else {
-                    RankLog_Reset(log);
+                    log->Reset();
                 }
             }
         }

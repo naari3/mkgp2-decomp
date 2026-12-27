@@ -339,9 +339,9 @@ clGameSingle::clGameSingle()
     {
         float x;
         float y;
-        Scene3D_GetPerspective(scene, &x, &y);
+        scene->GetPerspective(&x, &y);
         x += 10.0f;
-        Scene3D_SetPerspective(scene, x, y);
+        scene->SetPerspective(x, y);
     }
     scene->SetFarClip(GetCourseFarPlane());
     g_lakituStartAnimDone = 0;
@@ -581,7 +581,7 @@ int clGameSingle::Update()
             LakituStart_SetCountdownHoldFrames(this->lakitu, -1);
         }
     }
-    if (this->overlay != 0 && ItemShowcase_Update(this->overlay)) {
+    if (this->overlay != 0 && this->overlay->Update()) {
         delete this->overlay;
         this->overlay = 0;
     }
@@ -679,7 +679,7 @@ int clGameSingle::Update()
         }
     }
 
-    CollisionMgr_Update(this->coll);
+    this->coll->Update();
     if (!g_rendererActivated) {
         g_rendererActivated = 1;
     }
@@ -690,7 +690,7 @@ int clGameSingle::Update()
         delete this->lakitu;
         this->lakitu = 0;
     }
-    Jyugemu_Flag_Tick(this->jyugemuFlag);
+    this->jyugemuFlag->Tick();
     this->jyugemuReverse->Tick();
     LapBannerScene_UpdateAndDriveAnim(this->lapBanner);
     this->environment->UpdateAndCullZones_Timed();
@@ -823,7 +823,7 @@ void clGameSingle::Draw()
         if (this->lakitu != 0) {
             Object_RenderJObjIfWithinRange(this->lakitu);
         }
-        Jyugemu_Flag_Render(this->jyugemuFlag);
+        this->jyugemuFlag->Render();
         this->jyugemuReverse->Render();
         LapBannerScene_RenderIfActive(this->lapBanner);
         this->environment->RenderObjects_Timed();

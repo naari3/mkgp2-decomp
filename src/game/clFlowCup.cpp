@@ -127,7 +127,7 @@ static inline void PlayCupMusic(clFlowCup *self, int sel) {
     if (self->music != 0 && self->musicState == 1) {
         self->musicSel = sel;
         self->music->SetupAnim(0x183, 0, 0);
-        Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[self->musicSel]);
+        self->music->SetAnimParam(0x1744, g_cupMusicIds[self->musicSel]);
         self->music->Preload();
         self->music->SetFlag(1);
     }
@@ -283,7 +283,7 @@ clFlowCup::clFlowCup() {
     this->RefreshUnlocks(round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
-        Sprite_SetAnimParam(icons[k], 0x1777, g_cupIconIds[k].label);
+        icons[k]->SetAnimParam(0x1777, g_cupIconIds[k].label);
         Sprite_SetPos(icons[k], 640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
         icons[k]->SetScale(0.7f);
     }
@@ -296,7 +296,7 @@ clFlowCup::clFlowCup() {
     } else {
         pageTitle = new Sprite(0x38, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         pageCaption = new Sprite(0xC8, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        Sprite_SetAnimParam(pageCaption, 0x1AD4, 0x1AE3);
+        pageCaption->SetAnimParam(0x1AD4, 0x1AE3);
     }
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(1);
@@ -385,7 +385,7 @@ int clFlowCup::Update() {
             } else {
                 this->pageTitle->SetupAnim(0x184, 1, 0);
                 this->pageCaption->SetupAnim(0x1DD, 1, 0);
-                Sprite_SetAnimParam(this->pageCaption, 0x1AD4, 0x1AE3);
+                this->pageCaption->SetAnimParam(0x1AD4, 0x1AE3);
             }
         }
         if (this->timer == 40) {
@@ -445,7 +445,7 @@ int clFlowCup::Update() {
                     this->switchBack->SetupAnim(0x185, 1, 0);
                     this->switchTitle->SetupAnim(0x184, 1, 0);
                     this->switchCaption->SetupAnim(0x1DD, 1, 0);
-                    Sprite_SetAnimParam(this->switchCaption, 0x1AD4, 0x1AE3);
+                    this->switchCaption->SetAnimParam(0x1AD4, 0x1AE3);
                     this->mode = clFlowCup::PAGE_FIRST;
                     this->round = 7;
                     this->state = clFlowCup::STATE_PAGE_TURN;
@@ -528,7 +528,7 @@ int clFlowCup::Update() {
             if (this->music != 0 && this->musicState == 1) {
                 this->musicState = 2;
                 this->music->SetupAnim(0x35, 0, 0);
-                Sprite_SetAnimParam(this->music, 0x1744, g_cupMusicIds[this->musicSel]);
+                this->music->SetAnimParam(0x1744, g_cupMusicIds[this->musicSel]);
                 this->music->Preload();
             }
             this->showPageBack = 0;
@@ -568,7 +568,7 @@ int clFlowCup::Update() {
                 this->pageBack->SetupAnim(0x185, 1, 0);
                 this->pageTitle->SetupAnim(0x184, 1, 0);
                 this->pageCaption->SetupAnim(0x1DD, 0, 0);
-                Sprite_SetAnimParam(this->pageCaption, 0x1AD4, 0x1AE3);
+                this->pageCaption->SetAnimParam(0x1AD4, 0x1AE3);
                 this->pageCaption->Preload();
             } else {
                 this->round = 0;
@@ -744,11 +744,11 @@ static inline void ShowTile(clFlowCup *self, CupSlot *slot, int index, int anim,
     if (!slot->sprite) slot->sprite = new Sprite(anim, 0, 0);
     else slot->sprite->SetupAnim(anim, 0, 0);
     if (self->mode == clFlowCup::PAGE_FIRST && index == 7 && self->lastCupOpen == 0)
-        Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+        slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
     else if (self->mode == clFlowCup::PAGE_SECOND && index == 7 && self->lastCupOpenSecond == 0)
-        Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-    else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
-    Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
+        slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
+    else slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index].label);
+    slot->sprite->SetAnimParam(0x1780, g_cupIconIds[index].sub);
     slot->sprite->Preload();
     slot->sprite->SetPos(g_cupIconIds[index].x, dy + g_cupIconIds[index].y);
 }
@@ -811,11 +811,11 @@ unsigned char clFlowCup::TickSlot(int index) {
             if(!slot->sprite) slot->sprite=new Sprite(0x181,0,0);
             else slot->sprite->SetupAnim(0x181,0,0);
             if(this->mode == clFlowCup::PAGE_FIRST && index == 7 && !this->lastCupOpen)
-                Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
+                slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index+1].label);
             else if(this->mode == clFlowCup::PAGE_SECOND && index == 7 && !this->lastCupOpenSecond)
-                Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
-            else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
-            Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
+                slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index+1].label);
+            else slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index].label);
+            slot->sprite->SetAnimParam(0x1780, g_cupIconIds[index].sub);
             slot->sprite->Preload();
             slot->sprite->SetPos(g_cupIconIds[index].x,15.0f+g_cupIconIds[index].y);
             slot->sprite->SetScale(1.0f);
@@ -892,7 +892,7 @@ static void CreateMusic(clFlowCup *self) {
         self->musicState = 0;
         self->musicSel = 0;
         self->music = new Sprite(0x36, 0, 0);
-        Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[0]);
+        self->music->SetAnimParam(0x1744, g_cupMusicIds[0]);
         self->music->Preload();
         Sprite_SetPos(self->music, 320.0f, 370.0f);
     }

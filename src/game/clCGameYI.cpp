@@ -446,7 +446,7 @@ clCGameYI::clCGameYI() {
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
     scene=new clCamera(GetKartModelNameEntry(g_characterId,-1)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
     float projectionX,projectionZ;
-    Scene3D_GetPerspective(scene,&projectionX,&projectionZ);
+    scene->GetPerspective(&projectionX, &projectionZ);
     projectionX+=10.0f; scene->SetPerspective(projectionX, projectionZ);
     hud=new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0); hud->RegisterOverlay(HUD_UNUSED_17, 0);
@@ -572,8 +572,8 @@ int clCGameYI::Update() {
             g_raceEnded = 1;
         }
     }
-    CObj_GetEyePosition(scene, &eye);
-    CObj_GetInterest(scene, &interest);
+    scene->GetEyePosition(&eye);
+    scene->GetInterest(&interest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {

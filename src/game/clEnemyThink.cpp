@@ -267,7 +267,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
 
 clEnemyThink::~clEnemyThink() {
     if (path && pathId != -1) {
-        Path_ResetCursorForKart(path, pathId);
+        path->ResetCursorForKart(pathId);
     }
 }
 

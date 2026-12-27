@@ -57,6 +57,8 @@ static inline struct clDrawManager *DrawMan(void)
 #include "game/singleton/ScreenEffect.h"
 
 #include "game/SceneDrawInline.h"
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
 
 extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
 {
@@ -82,8 +84,8 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             }
             clCamera_DebugDraw(self->scene);
             Object_RenderJObjIfWithinRange(self->lakitu);
-            Jyugemu_Flag_Render(self->jyugemuFlag);
-            Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
+            self->jyugemuFlag->Render();
+            self->jyugemuReverse->Render();
             LapBannerScene_RenderIfActive(self->lapBanner);
             self->environment->RenderObjects_Timed();
             self->environment->RenderSubsystemPass2_Timed();

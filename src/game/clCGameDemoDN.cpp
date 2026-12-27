@@ -116,8 +116,8 @@ int clCGameDemoDN::Update() {
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     Vec eye;
     Vec target;
-    CObj_GetEyePosition(scene, &eye);
-    CObj_GetInterest(scene, &target);
+    scene->GetEyePosition(&eye);
+    scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     for (clNormal3D **m = models.begin(); m != models.end(); m++) {

@@ -76,8 +76,8 @@ clFlowEntry::~clFlowEntry() {
     }
     if (sprite) sprite->SetAnimParam((short)g_entryPeerAnimIds[peers], 0x1B18);
     delete choice;
-    Sprite_Destroy(sprite, 1);
-    Sprite_Destroy(fade, 1);
+    delete sprite;
+    delete fade;
     FlowTimer_Set(-1.0f);
 }
 

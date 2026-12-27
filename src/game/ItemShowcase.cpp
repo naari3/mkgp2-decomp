@@ -67,9 +67,9 @@ void ItemShowcase::Draw() {
     }
 }
 
-int ItemShowcase::Update() {
+bool ItemShowcase::Update() {
     if (timer == 0) {
-        return 1;
+        return true;
     }
     timer--;
     if (timer < 20.0f) {
@@ -110,7 +110,7 @@ int ItemShowcase::Update() {
     if (anim != 0) {
         anim->update(0.0f, 0.0f, alpha);
     }
-    return 0;
+    return false;
 }
 
 /*

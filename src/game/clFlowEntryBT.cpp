@@ -88,7 +88,7 @@ int clFlowEntryBT::Update() {
     n = CountPeersInBattleWithRole(g_localPcbRole);
     if (peerCount != n) {
         if (icon != 0) {
-            Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], g_entryBTPeerAnimIds[n]);
+            icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], g_entryBTPeerAnimIds[n]);
         }
         peerCount = n;
     }
@@ -186,7 +186,7 @@ clFlowEntryBT::~clFlowEntryBT() {
         MenuInput_SetEnabled(0);
     }
     if (icon != 0) {
-        Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], 6936);
+        icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], 6936);
     }
     delete dialog;
     delete icon;
@@ -208,7 +208,7 @@ clFlowEntryBT::clFlowEntryBT() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     cleaning = 1;
-    Sprite_SetAnimParam(icon, 6936, g_entryBTPeerAnimIds[peerCount]);
+    icon->SetAnimParam(6936, g_entryBTPeerAnimIds[peerCount]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         cleaning = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
@@ -224,6 +224,6 @@ clFlowEntryBT::clFlowEntryBT() {
     if (cleaning) {
         card_send_cleaning_cmd_init();
     } else {
-        Sprite_SetAnimParam(icon, 6945, 6944);
+        icon->SetAnimParam(6945, 6944);
     }
 }

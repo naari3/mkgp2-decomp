@@ -531,7 +531,7 @@ void clCSSceneAccoladeTA::Update() {
     }
     timer += 1.0f;
     course.p->AdvanceAnim(0.0165f);
-    SpritePairOwner_Tick(prompt.p);
+    prompt.p->Tick();
     RumbleUpdate();
     Blink *b = blink.p;
     if (b->active) {
@@ -628,7 +628,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     record->Start();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->firstClear;
-    SpritePairOwner_Reset(prompt.p);
+    prompt.p->Reset();
     prompt.p->SetFrontPos(286.0f, 454.0f);
     prompt.p->SetFrontHandlePos(345.0f, 450.0f);
     entry = 0;

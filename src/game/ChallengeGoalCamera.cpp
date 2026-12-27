@@ -54,8 +54,8 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam,
     self->scene->GetInterest(&scissor);
     PSMTXMultVec(m, &proj, &proj);
     PSMTXMultVec(m, &scissor, &scissor);
-    CObj_SetEyePosition(cam, &proj);
-    CObj_SetInterest(cam, &scissor);
+    cam->SetEyePosition(&proj);
+    cam->SetInterest(&scissor);
     if (g_raceCamera != 0) {
         g_raceCamera->SetViewport(m[0][3], m[1][3], m[2][3], m[0][1], m[1][1], m[2][1]);
     }

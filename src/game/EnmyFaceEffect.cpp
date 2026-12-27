@@ -1268,7 +1268,7 @@ void clEFacePoly::DrawPoly() {
     offset.x = 0.0f;
     clCamera *scene = GetCourseScene3D();
     if (scene) {
-        CObj_GetEyePosition(scene, &eye);
+        scene->GetEyePosition(&eye);
         offset.x = eye.x - pos.x;
         offset.z = eye.z - pos.z;
         PSVECNormalize(&offset, &offset);

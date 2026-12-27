@@ -86,12 +86,12 @@ clMnCardT01::clMnCardT01(int id)
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);
     counter = new CoinCounter(2);
-    SpritePairOwner_Reset(prompt.p);
+    prompt.p->Reset();
     prompt.p->SetFrontPos(346.0f, 454.0f);
     prompt.p->SetFrontHandlePos(400.0f, 450.0f);
     prompt.p->SetBackPos(193.0f, 450.0f);
     prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    SpritePairOwner_Tick(prompt.p);
+    prompt.p->Tick();
     prompt.p->FadeIn();
     window->showBg = 1;
 }
@@ -145,7 +145,7 @@ void clMnCardT01::Select() {
                     goto purchase;
                 }
             } else {
-                CoinCounter_Show(counter);
+                counter->Show();
                 state = STATE_WAIT_PROMPT;
                 if (!creditReady && !ready) {
                     if (retries < 1) {
@@ -330,9 +330,9 @@ void clMnCardT01::Update() {
             ChoicePanel_Update(detail, SINGLETON_INSTANCE(g_pInputState)->dir, 0);
         }
     }
-    CoinCounter_Update(counter);
+    counter->Update();
     UpdateKart(window.get());
-    SpritePairOwner_Tick(prompt.p);
+    prompt.p->Tick();
 }
 
 void clMnCardT01::Draw() {
@@ -340,7 +340,7 @@ void clMnCardT01::Draw() {
         ChoicePanel_Draw(detail);
     }
     if (counter) {
-        CoinCounter_Draw(counter);
+        counter->Draw();
     }
     window->Draw();
     prompt.p->Draw();

@@ -18,7 +18,7 @@ struct ItemShowcase {
     ItemShowcase(int t);
     ~ItemShowcase();
     void Draw();
-    int Update();
+    bool Update();
 };
 
 #endif /* GAME_TYPES_ITEMSHOWCASE_H */

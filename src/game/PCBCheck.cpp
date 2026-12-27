@@ -106,7 +106,6 @@ extern "C" {
 int rand(void);
 long long __div2i(long long numerator, long long denominator); /* compiler runtime helper, no header */
 int CardSnapshot_ResolveCommonItems(CardRow **rows);
-void DisplayContext_Dtor(struct DisplayContext *self, int del);
 void DisplayContext_Init(REG_ARGS1(void *self)); /* register-argument view (game/types/reg_args.h): the constructor of BootDispatcher's DisplayContext, called with the buffer still in r3 */
 
 /* .sbss 0x806D1188..0x806D11D0 */
@@ -819,7 +818,7 @@ int BootPCBCheck_Exit(void) {
         return 0;
     }
     if (g_displayContext == 0) {
-        DisplayContext_Dtor(g_displayContext, 1);
+        delete g_displayContext;
         g_displayContext = 0;
     }
     g_bootPcbCheckDisplay = 0;

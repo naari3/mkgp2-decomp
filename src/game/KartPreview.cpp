@@ -528,24 +528,24 @@ clCSKartModel::~clCSKartModel() {
     int i;
     {
         if (kart) {
-            Object_DtorWithGXSync(kart, 1);
+            delete kart;
         }
         if (tires) {
-            Object_DtorWithGXSync(tires, 1);
+            delete tires;
         }
         if (driver) {
-            Object_DtorWithGXSync(driver, 1);
+            delete driver;
         }
         if (bonePose) {
-            Object_DtorWithGXSync(bonePose, 1);
+            delete bonePose;
         }
         for (i = 0; i < 4; i++) {
             if (anims[i]) {
-                Object_DtorWithGXSync(anims[i], 1);
+                delete anims[i];
             }
         }
         if (ponytail) {
-            Object_DtorWithGXSync(ponytail, 1);
+            delete ponytail;
         }
         OrthoCam_Release();
         PreviewLight_Release();

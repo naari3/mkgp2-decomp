@@ -63,7 +63,7 @@ void DemoVfx::Draw() {
     }
     scene = GetCourseScene3D();
     proj = scene->GetProjMatrix_Cached();
-    Scene3D_GetPerspective(scene, &fov, &aspect);
+    scene->GetPerspective(&fov, &aspect);
     tanHalf = tan(0.5f * (0.017453292f * fov));
     tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
