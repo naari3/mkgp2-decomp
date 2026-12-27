@@ -555,7 +555,6 @@ void NokoNoko_UpdateAll(void) {
     }
 }
 
-extern struct clNormal3D *g_nokonokoModels[4];
 /* SDK and C library prototypes; see the note above */
 extern unsigned int OSGetTick(void);
 #include "game/MemoryManager_Alloc.h"

@@ -899,8 +899,6 @@ extern unsigned char g_voiceGoalTriggered;
 RaceEntry *g_voiceRankEntries[8];
 
 
-extern VoiceQueueEntry g_voiceQueue[];
-
 
 
 extern unsigned char g_voiceSystemInitDone;

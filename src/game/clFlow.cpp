@@ -365,7 +365,6 @@ clFlow::clFlow() {
 extern "C"{
 extern Sprite *g_flowTimerDigitSprites[3];
 extern Sprite *g_flowTimerRingSprites[4];
-extern "C" InputState *g_pInputState;
 }
 clFlow::~clFlow() {
     ReleaseResource(0x186E);
