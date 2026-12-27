@@ -3,7 +3,8 @@
 
 /* One of the eight per-race result slots (clGame.c, g_rankSlots):
  * RankSlot_AppendOrUpdate fills one, SetCourseParams and the cold reset clear
- * all eight. The HUD reads the same slots as HudRankSlot. */
+ * all eight. flag18, flag19, value20 and value24 are written (always 0 by
+ * the callers) but nothing reads them. */
 typedef struct RankSlot RankSlot;
 struct RankSlot {
     /* 0x000 */ unsigned char localPlayer;  /* a kart driven on this cabinet */

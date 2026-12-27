@@ -51,7 +51,7 @@ public:
     Sprite *indicator;           /* 0x2C */
     Sprite *sprites[3];          /* 0x30 one per class */
     Sprite *extra;               /* 0x3C title (anims 0x45..0x47) */
-    int unknown40;               /* 0x40 */
+    int unused40;                /* 0x40: the constructor clears it, nothing reads it */
     Sprite *left, *right;        /* 0x44 */
     int ticks;                   /* 0x4C */
     float startX, startY;        /* 0x50 */
