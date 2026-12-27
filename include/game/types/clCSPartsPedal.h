@@ -6,7 +6,6 @@
 /* The linker keeps clCSPartsPedal.cpp's copies of the inline members below;
  * clCSSceneCardBrowse.cpp's dropped ones leave "clCSPartsInerface" at the end
  * of its string pool. */
-#define CLCSPARTSPEDAL_DTOR {}
 #include "game/types/clCSPartsInerface.h"
 
 
@@ -29,7 +28,7 @@ private:
 class clCSPartsHandle : public clCSPartsInerface {
 public:
     clCSPartsHandle(int mode);
-    virtual ~clCSPartsHandle() CLCSPARTSPEDAL_DTOR
+    virtual ~clCSPartsHandle() {}
     virtual void Update();
     virtual void Draw();
 private:
@@ -40,7 +39,7 @@ private:
 class clCSPartsPageChange : public clCSPartsInerface {
 public:
     clCSPartsPageChange();
-    virtual ~clCSPartsPageChange() CLCSPARTSPEDAL_DTOR
+    virtual ~clCSPartsPageChange() {}
     virtual void Update();
     virtual void Draw();
 private:
