@@ -20,6 +20,7 @@ C_REGION_BEGIN
 #include "game/types/Vec.h"
 
 struct DrawEffect;
+/* game/DrawEffectKartFx.h declares these on another view of the effect */
 void DrawEffect_SetTerrainTypes(struct DrawEffect *fx, signed char, signed char);
 void DrawEffect_SetWarpTransit(struct DrawEffect *fx, int);
 #include "game/ItemGroundProbe.h"
@@ -91,10 +92,13 @@ void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
 
+/* clDrawManager::AddSorted and clNormal3D::GetJObjRotationY under their C
+ * names: this part of the file is C and cannot call the members. */
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern unsigned int TornadoEffect_bss_806D10A8;
 extern struct clDrawManager *g_drawManager;
+/* game/DrawEffectKartFx.h declares these on another view of the effect */
 extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *fx, int on);
 extern void DrawEffect_SetAverageTireStrength(struct DrawEffect *fx, float l, float r);
 extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
@@ -119,6 +123,7 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
     return 1;
 }
 
+/* libm's double cos and sin; the unit takes no math header */
 extern double cos(double x);
 extern double sin(double x);
 
