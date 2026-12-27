@@ -1071,6 +1071,7 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
  * owned-pointer holders built from tagged new-expressions; the compiler
  * extab destroys the built members/bases when a later ctor throws.
  * Mangled names are bridged in tools/extab_user_renames.json. */
+/* fakematch (cast): g_carObjectList is teSingleton<clCollPlayer>::ms_instance, declared unsigned int and read through this view. natural: clCollPlayer *g_carObjectList. 12-27, lane 1: that emits ShakeWheel and TryStartByCategory ahead of SetReverse. */
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 
 /* fakematch (byte offset): this and KartItem_CalcMaxSpeedWithBonus_inl
