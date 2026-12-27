@@ -46,7 +46,7 @@ unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags)
     return r;
 }
 
-/* ---- Terrain_TractionSlip.c ---- */
+/* ---- traction and slip ---- */
 /*
  * Terrain traction and slip factors for a face's flags, 0x800A5284..0x800A5384.
  * One unit: the two functions share their float literals.
@@ -123,7 +123,7 @@ float Terrain_GetSlipFactor(unsigned int flags)
     return Terrain_SlipForFlags(f, cup);
 }
 
-/* ---- Terrain_FlagsToDebugString.c ---- */
+/* ---- Terrain_FlagsToDebugString ---- */
 /* Terrain_FlagsToDebugString (0x800A5384): debug name for a terrain flag
  * word ("ROAD_ISIDATAMI_..."). In cup 2 a bit-0x80 surface reads as 0x40
  * and the slip bits are remapped. */

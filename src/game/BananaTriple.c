@@ -1,4 +1,4 @@
-/* ---- BananaTriple_StuckOnDriverTick.c ---- */
+/* ---- BananaTriple_StuckOnDriverTick ---- */
 #include "game/ItemTimer.h"
 #include "game/types/c_region.h"
 #include "game/ItemOrbitInline.h"
@@ -148,7 +148,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state)
     else item->sprite.animated = 1;
 }
 
-/* ---- BananaTriple_OnImpactTick.c ---- */
+/* ---- BananaTriple_OnImpactTick ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 
@@ -192,7 +192,7 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-/* ---- BananaTriple_Tick_HeldAndHoming.c ---- */
+/* ---- BananaTriple_Tick_HeldAndHoming ---- */
 #include "game/types/c_region.h"
 /* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
@@ -485,7 +485,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
 #pragma cplusplus reset
 #endif
 
-/* ---- BananaTriple_Dispatch.c ---- */
+/* ---- BananaTriple_Dispatch ---- */
 /* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
 #include "game/BananaTripleDispatchPrivate.h"
 

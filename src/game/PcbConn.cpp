@@ -10,7 +10,7 @@
 #include "game/Backup.h"
 extern "C" {
 
-/* ---- PcbConn_GetStateName.c ---- */
+/* ---- PcbConn_GetStateName ---- */
 #include "game/TCPConn.h"
 
 const char *PcbConn_GetStateName(TCPConn *self)
@@ -18,7 +18,7 @@ const char *PcbConn_GetStateName(TCPConn *self)
     return PcbConnStateIdToName(self->state);
 }
 
-/* ---- TCPConnRecv.c ---- */
+/* ---- receive ---- */
 /* Observed receive fields only; no complete TCPConn layout is claimed. */
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
@@ -111,7 +111,7 @@ int TCPConn_PollRecv(TCPConn *self)
     return result;
 }
 
-/* ---- TCPConnPoll.c: steps ---- */
+/* ---- TCPConnPoll: steps ---- */
 
 
 /* The three steps of TCPConn_Poll, in the order of their error strings in
@@ -200,7 +200,7 @@ static unsigned char TCPConn_PollOpen(TCPConn* self)
 }
 
 
-/* ---- PcbConn_TryReceiveAck.c ---- */
+/* ---- PcbConn_TryReceiveAck ---- */
 /* Wait for and consume a pending TCP acknowledgement, 0x80086CCC..0x80086D6C. */
 
 
@@ -227,7 +227,7 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
     return 1;
 }
 
-/* ---- TCPConnSend.c ---- */
+/* ---- send ---- */
 /* Only fields observed by the send path are modeled. */
 
 
@@ -330,7 +330,7 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
     return msgPtr[1] - 4;
 }
 
-/* ---- TCPConnEnqueue.c ---- */
+/* ---- TCPConn_EnqueueMessage ---- */
 
 /* Only fields observed by the enqueue routine. */
 
@@ -367,7 +367,7 @@ int TCPConn_EnqueueMessage(TCPConn* self, unsigned short type,
     return 1;
 }
 
-/* ---- PcbConn_RecycleIfOver.c ---- */
+/* ---- PcbConn_RecycleIfOver ---- */
 
 int PcbConn_RecycleIfOver(TCPConn *conn)
 {
@@ -380,7 +380,7 @@ int PcbConn_RecycleIfOver(TCPConn *conn)
     return 1;
 }
 
-/* ---- TCPConn_Reset.c ---- */
+/* ---- TCPConn_Reset ---- */
 /* TCPConn_Reset @ 0x80087170 (size 0x68)
  *
  * Marks a TCP connection as resetting and seeds the retry/timeout counter
@@ -414,7 +414,7 @@ int TCPConn_Reset(TCPConn *conn) {
     return ret;
 }
 
-/* ---- TCPConnPoll.c ---- */
+/* ---- TCPConnPoll ---- */
 /* Only fields observed in the polling state machine are modeled here. */
 
 unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
@@ -441,7 +441,7 @@ unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
     return 0;
 }
 
-/* ---- TCPConnCloseInit.c ---- */
+/* ---- TCPConnCloseInit ---- */
 
 /* Observed TCP connection fields, not a complete runtime class declaration. */
 
@@ -526,7 +526,7 @@ void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
     self->address = PcbIdToIp_GetCached(self->channel);
 }
 
-/* ---- PcbConn_Close.cpp ---- */
+/* ---- destructor ---- */
 } /* extern "C" */
 /* TCP connection destructor, 0x80087760..0x80087880. */
 
@@ -585,7 +585,7 @@ PcbConn::~PcbConn()
 }
 extern "C" {
 
-/* ---- PcbConn_MarkDisabled.c ---- */
+/* ---- PcbConn_MarkDisabled ---- */
 
 void PcbConn_MarkDisabled(TCPConn *conn) {
     conn->active = 0;

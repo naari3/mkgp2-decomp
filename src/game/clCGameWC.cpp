@@ -130,7 +130,7 @@ extern "C" {
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 
-/* --- native C++ ctor (same shape as JumpDistanceMode_Init.c) --- */
+/* --- native C++ ctor --- */
 } 
 
 #include "game/types/CourseEnvironment.h"

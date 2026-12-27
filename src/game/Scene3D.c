@@ -33,10 +33,9 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self)
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-/* ---- clCamera.c ---- */
+/* ---- clCamera ---- */
 #include "game/types/math_fns.h"
 #include "game/Profiler.h"
-/* Inlined camera setters mirror CObjViewport.c's defensive wrappers. */
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
 #include "game/MathInline.h"
 
@@ -46,8 +45,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self)
 /* clCamera: 0x80030A48..0x80030D24.
  * Keep the SDK reference-counting helpers in C mode: their comparison result
  * type affects the inlined IR and the deleting destructor register allocation. */
-/* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24.
- * The view layout matches CObjDebugRender.c. */
+/* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24. */
 #include "game/types/HSD_ClassInfo.h"
 
 typedef struct HSDObj {

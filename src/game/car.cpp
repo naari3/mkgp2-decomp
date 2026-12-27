@@ -561,8 +561,7 @@ inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
 inline ItemStateBlock::ItemStateBlock(clCarObject *o) : owner(o), guard(new C7ItemOwners(o)), curItemId(-1), activeId(-1), activeFlag(0) {}
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) : owner(o), active(act), itemId(-1), blend(0.0f) {}
 #include "game/types/CollisionObject.h"
-/* The two interfaces of a kart (keyed in dtor_80060024.cpp and
- * clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
+/* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 /* One instance, registered by the constructor (g_carObjectList). */

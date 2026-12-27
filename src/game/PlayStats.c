@@ -1,5 +1,5 @@
 /* ---- PlayStats.c ---- */
-/* ---- PlayStats_Accumulate.c ---- */
+/* ---- counters added up after a race ---- */
 #include "game/PlayStats.h"
 #include "game/types/PlayerData.h"
 #include "game/GameIds.h"
@@ -253,7 +253,7 @@ void PlayStats_IncVsPeerCount(void) {
     }
 }
 
-/* ---- PlayStats_Counters.c ---- */
+/* ---- milestone counters ---- */
 /*
  * Operator play statistics counters, 0x8008D87C..0x8008DC70.
  * Every counter saturates at 99999999.
@@ -423,7 +423,7 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
     }
 }
 
-/* ---- PlayStats_Session.c ---- */
+/* ---- play session ---- */
 /*
  * Play session bookkeeping for the operator statistics,
  * 0x8008DC70..0x8008DE60.
@@ -527,7 +527,7 @@ int PlayStats_PublishStatsBlockShadow(void)
     return 1;
 }
 
-/* ---- PlayStats_CopyStatsBlock.c ---- */
+/* ---- PlayStats_CopyStatsBlock ---- */
 /*
  * Statistics block copy, 0x8008DE60..0x8008E33C (GC/2.6).
  * The copy is three runs of struct copies. MWCC schedules each group of
@@ -616,8 +616,8 @@ void PlayStats_CopyStatsBlock(PlayStatsBlock *dst, const PlayStatsBlock *src)
     dst->p5[24] = src->p5[24];
 }
 
-/* ---- PlayStats_Clear.c ---- */
-/* ---- PlayStats_Clear.c ---- */
+/* ---- PlayStats_Clear ---- */
+/* ---- PlayStats_Clear ---- */
 #include "game/types/mem_fns.h"
 
 #include "game/types/PlayStats.h"
@@ -627,11 +627,11 @@ void PlayStats_Clear(void) {
     memset(&g_playStats, 0, sizeof(PlayStats));
 }
 
-/* ---- PlayStats_ShutdownStub.c ---- */
+/* ---- PlayStats_ShutdownStub ---- */
 void PlayStats_ShutdownStub(void) {
 }
 
-/* ---- PlayStats_LoadOrInitForBoot.c ---- */
+/* ---- PlayStats_LoadOrInitForBoot ---- */
 #include "game/types/BackupData.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"

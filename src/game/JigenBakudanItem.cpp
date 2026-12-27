@@ -14,7 +14,7 @@
 #include "game/types/Vec.h"
 #include "game/types/CameraView.h"
 
-/* ---- GabyouItemHit.cpp ---- */
+/* ---- orbit, tether and hit ---- */
 /* ASM-derived partial views; no Ghidra type access was available.
  * Matches (0.0f literals in the spray Vec3_Set).
  * The sole residual is the first velocity setup's scratch FP scheduling:
@@ -141,7 +141,7 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-/* ---- GabyouItemImpact.cpp ---- */
+/* ---- JigenBakudanItem_OnImpactTick ---- */
 /* Impact state for item types 0x2e..0x31. Views contain only observed fields.
  * Target and callees audited from disassembly; Ghidra was unavailable.
  * Ground/audio positions are copied by-value in the observed ABI. Literal
@@ -220,7 +220,7 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-/* ---- GabyouItemHeld.cpp ---- */
+/* ---- JigenBakudanItem_Tick_HeldAndHoming ---- */
 /* Held/launch/homing/attached-effect phases, reconstructed from the target
  * 800E6F78..800E7EC4. These local views describe only observed fields. */
 #include "game/types/KartDriver.h"
@@ -546,7 +546,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
 }
 }
 
-/* ---- GabyouItemDispatch.cpp ---- */
+/* ---- JigenBakudanItem_Dispatch ---- */
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
 void JigenBakudanItem_Dispatch(ItemObject *item)
 {

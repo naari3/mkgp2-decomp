@@ -1,8 +1,8 @@
 /* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the setting flag
- * accessors for the card reader, the camera and the service menu (once
- * VBlank.c: their bytes stand between the boot variables in
- * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
- * and BackupBuffer_InitAsTexture.c. */
+ * accessors for the card reader, the camera and the service menu (their
+ * bytes stand between the boot variables in .sbss, so they are this
+ * file's), then ServiceButton_Handler, the camera and
+ * BackupBuffer_InitAsTexture. */
 #include "game/BootDispatcher.h"
 #include <dolphin/os.h>
 #include "game/GameIds.h"
@@ -102,7 +102,7 @@ BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
-/* The frame end (Frame.c, ServiceButton_Handler) copies this colour into
+/* The frame end (ServiceButton_Handler) copies this colour into
  * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
 void Frame_SetClearColor(int r, int g, int b, int a) {
     g_frameClearColor.r = r;

@@ -167,7 +167,7 @@ static inline float Lerp1(float a, float b, float t)
     return a * t + b * (1.0f - t);
 }
 
-/* Same compiler setup as Vec3_ToPitch.c: GC/2.7 (no qualifier needed here). */
+/* Same compiler setup as Vec3_ToPitch: GC/2.7 (no qualifier needed here). */
 
 #include "game/MathInline.h"
 
@@ -251,7 +251,7 @@ void Vec2_RotateY(Vec *out, const Vec *in, float angle) {
  * (LUTTrig_SinRad / LUTTrig_CosRad, game/LUT_Trig.c). Each fn rotates the two
  * off-axis components and passes the on-axis component through. Each has
  * an extab/extabindex entry (compiled with -Cpp_exceptions on, CW
- * auto-emit, same as sibling Vec3_Scale.c).
+ * auto-emit, same as Vec3_Scale).
  *
  * Load-bearing idioms for the fp scratch register assignment
  * (target: passthrough=f0, t=b*c temp=f2, b=f3, a=f4, fmadds result=f1):
@@ -304,7 +304,7 @@ float Vec3_ToPitch(const float *v) {
     return atan2(-v[1], MathInline_sqrtf(v[0] * v[0] + v[2] * v[2]));
 }
 
-/* Same compiler setup as Vec3_ToYawPitch.c: GC/2.7; the const source lets the
+/* Same compiler setup as Vec3_ToYawPitch: GC/2.7; the const source lets the
  * loads schedule ahead of the LR save. */
 
 float Vec3_ToYaw(const float *v) {

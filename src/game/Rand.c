@@ -18,7 +18,7 @@ void Rand_SetSeedDebug(unsigned int seed) {
     }
 }
 
-/* ---- RandSeedDebug_SetEnable.c ---- */
+/* ---- RandSeedDebug_SetEnable ---- */
 extern unsigned char g_randSeedDebugEnable;
 
 unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
@@ -31,7 +31,7 @@ unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
     return prev;
 }
 
-/* ---- ReplayRandCursor.c ---- */
+/* ---- ReplayRandCursor_Reset ---- */
 unsigned int g_replayRandCursor;
 
 /* The next index into a list of `count` items; the list itself and the last

@@ -210,7 +210,7 @@ FlowDispatcher::~FlowDispatcher()
     }
 }
 
-/* ---- MainGameLoop.cpp ---- */
+/* ---- MainGameLoop ---- */
 #include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
 extern "C" {

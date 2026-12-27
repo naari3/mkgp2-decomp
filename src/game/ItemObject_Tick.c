@@ -1629,7 +1629,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     ItemObject_TickTimers(w->timers);
 }
 
-/* ---- ItemObject_Tick_AwaitInitThenFree.c ---- */
+/* ---- ItemObject_Tick_AwaitInitThenFree ---- */
 /* A placeholder item: it waits for the launch request, then frees itself. */
 
 void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)

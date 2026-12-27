@@ -1,4 +1,4 @@
-/* ---- RaceContextSlotGet.c ---- */
+/* ---- RaceContextSlot_GetIfAlive ---- */
 /* Observed slot view; the complete runtime class is not yet established. */
 extern "C" {
 #include "game/RaceContext.h"
@@ -24,7 +24,7 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
 }
 
 /* ---- RaceContext.cpp ---- */
-/* ---- ItemObjectManager_PerFrameUpdate.c ---- */
+/* ---- ItemObjectManager_PerFrameUpdate ---- */
 /* ItemObjectManager_PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's
  * matrices and position from its source (a matrix or a position vector)
@@ -161,7 +161,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
     }
 }
 
-/* ---- RaceContextSlot.c ---- */
+/* ---- RaceContextSlot ---- */
 #include "game/types/RaceContextSlot.h"
 
 #include "game/ItemObjectAccess.h"
@@ -229,7 +229,7 @@ int RaceContextSlot_AllocItem(RaceContextSlot* slots, int id, struct ItemObject*
     return -1;
 }
 
-/* ---- RaceContextSlotDriver.c ---- */
+/* ---- slot drivers ---- */
 #include "game/types/RaceContextSlot.h"
 
 static inline void Slot_InitDriver(RaceContextSlot* slots, int index, int type,
@@ -297,7 +297,7 @@ RaceContextArray::RaceContextArray()
 
 extern "C" {
 
-/* ---- ISE_ScaleColumnDirectionByMagnitude.c ---- */
+/* ---- ISE_ScaleColumnDirectionByMagnitude ---- */
 #include "game/types/RaceContextSlot.h"
 
 #include "game/PathCursor.h"
@@ -318,7 +318,7 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
     return 1;
 }
 
-/* ---- ItemObject_TryAcquireTarget.c ---- */
+/* ---- ItemObject_TryAcquireTarget ---- */
 /* ItemObject_TryAcquireTarget (0x800A4F64): homing lock-on test. The target
  * must be free, within maxDist and inside +-halfAngle degrees of the item's
  * heading. Karts of types 0..3 that designate this seeker take priority.
@@ -374,7 +374,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     return 1;
 }
 
-/* ---- RaceContextSlot_Dtor.c ---- */
+/* ---- RaceContextSlot_Dtor ---- */
 
 extern "C++" RaceContextSlot::~RaceContextSlot() {}
 
