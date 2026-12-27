@@ -551,6 +551,7 @@ struct CollisionMatrix {
         for (int i = 0; i < 16; ++i) kart->orientation.v[i] = out[i];
     }
 };
+static inline void Copy(Matrix44& dst, const Matrix44& src) { for (int i = 0; i < 16; ++i) dst.v[i] = src.v[i]; }
 static inline float PlainDot(const Vec3c& a, const Vec3c& b) {
     float x = a.x*b.x;
     float y = a.y*b.y;
@@ -1077,11 +1078,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     this->prevYaw = this->yaw;
     Matrix44 matrix;
-    /* fakematch (cast): this and the three other Matrix44 copies below go
-     * float by float through casts.
-     * natural: matrix = this->orientation; (12-27, lane 2: the struct copy
-     * changes this function, 18/32 against 19/32) */
-    for (int i = 0; i < 16; ++i) ((float *)&matrix)[i] = ((float *)&this->orientation)[i];
+    Copy(matrix, this->orientation);
     Car_Mtx44PreRotateY(&matrix, (float)(0.017453292519943295 * (1.2f * this->steerTurn)));
     matrix.m[3][0] = 0.0f; matrix.m[3][1] = 0.0f; matrix.m[3][2] = 0.0f;
     this->heading.x = 0.0f; this->heading.y = 0.0f;
@@ -1305,7 +1302,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     this->hit = 0;
     CollisionUpdate();
     this->hit = collision;
-    for (int i = 0; i < 16; ++i) ((float *)&this->previous)[i] = ((float *)&this->orientation)[i];
+    Copy(this->previous, this->orientation);
     float offset = 0.0f;
     offset *= 0.25f;
     this->previous.m[3][1] = this->previous.m[3][1] - offset;
@@ -1329,7 +1326,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             this->supportPoint.y = height;
         }
     }
-    for (int i = 0; i < 16; ++i) ((float *)&this->matrixD8)[i] = ((float *)&this->orientation)[i];
+    Copy(this->matrixD8, this->orientation);
     Clear(this->positionOffset);
 }
 
@@ -1411,7 +1408,7 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     rotation.m[2][2] = c; rotation.m[0][2] = -sn;
     MatrixMultiply(&rotation, &rotation, &orientation);
     orientation = rotation;
-    for (int i = 0; i < 16; i++) ((float *)&previous)[i] = ((float *)&orientation)[i];
+    Copy(previous, orientation);
     Identity(&matrixD8);
     heading.Set(0.0f, 0.0f, 0.0f);
     velocityDelta.Set(0.0f, 0.0f, 0.0f);

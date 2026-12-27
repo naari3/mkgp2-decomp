@@ -344,24 +344,10 @@ inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
         if (maxZ < source.vertices[i].z) maxZ = source.vertices[i].z;
 }
 
-/* fakematch (byte offset): the face sources are walked by a byte offset
- * kept beside the index. natural: new SpecialFaceNative(&data[i]) with
- * data typed as const SpecialFaceSource *. 12-27, lane 1: that changes the
- * code. */
 clPlaneHitManager::clPlaneHitManager(const FaceSourceGroup *src, int extra) {
     faces.reserve(src->count + extra);
-    int count;
-    const unsigned char *data;
-    int offset;
-    int i;
-    data = (const unsigned char *)src->data;
-    i = 0;
-    count = src->count;
-    offset = 0;
-    for (; i < count; offset += sizeof(SpecialFaceSource), i++) {
-        SpecialFaceNative *face = new SpecialFaceNative((const SpecialFaceSource *)(data + offset));
-        faces.push_back(face);
-    }
+    for (int i = 0; i < src->count; i++)
+        faces.push_back(new SpecialFaceNative(&src->data[i]));
 }
 
 /* The counter is a plain int compared with size(). */

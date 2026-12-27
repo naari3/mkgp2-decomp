@@ -13594,3 +13594,19 @@ that write `effect->work.children[i]` directly. When many functions keep the
 address of the same inner member, look for the struct that starts there.
 The 2000 accesses were rewritten from clang's "no member named" errors (file,
 line and column) with `-ferror-limit=0` through tools/host_check.py.
+
+### Index every loop of the function at once (12-27)
+
+CardSaveData_Parser had four marked byte-pointer loops. Each one written
+alone with `dest->winGhost[group][i]` was 17 to 60 lines off, only registers;
+all of them together, and the two unmarked pointer walks (the name and the GP
+results) as `dest->name[i]` and `kCupResultFields[group]`, gave the exact
+code. A walker variable left in one loop shifts the registers of the others.
+What also mattered there: outputs passed to a helper by `const u32 &`, and one
+local per value in it instead of one reused for two.
+
+clPlaneHitManager's constructor is `faces.push_back(new
+SpecialFaceNative(&src->data[i]))` with `src->data` and `src->count` read in
+the loop, no locals; clGameTimeAttack reads the ghost frame as
+`g_taGhostCursor[g_taGhostFrame].steer`, `.accel`, ... six times, where a
+frame pointer gives other registers.
