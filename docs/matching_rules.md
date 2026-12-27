@@ -27,8 +27,8 @@ below say the same thing.
 - 2026-12-27 19:35Z: no `"@N": "name"` keys at all in
   tools/extab_user_renames.json: tools/postprocess_extab_user.py also names
   strings, tables and literals itself, by the relocations that refer to them.
-  2102 more keys are gone. Only `active:`, `extern:` and `global:` keys (they
-  change the link) and one of clEzMenu.cpp's (tools/data_order.json names it)
+  2102 more keys are gone. A few `extern:` and `global:` keys and one
+  `active:` key (MnCardSys.cpp; they change the link) and one of clEzMenu.cpp's (tools/data_order.json names it)
   stay. After an edit there is nothing to renumber; the remapping tools
   (fix_at_keys.py, rekey.py, helpers/remap and others) are deleted.
   `python3 -I tools/extab_renumber.py SRC --write` removes keys an older

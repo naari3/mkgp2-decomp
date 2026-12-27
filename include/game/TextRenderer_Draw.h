@@ -12,9 +12,6 @@ struct TextManager;
 extern "C" {
 #endif
 
-/* The card character table (TextRenderer_Draw.cpp .data): card code, Shift-JIS code, glyph sprites. */
-extern CharEntry g_glyphTable[];
-
 void TexMgr_Apply(void *mgr);
 void TexMgr_ApplyAlign(struct TextManager *label);
 void TexMgr_SetAlign(struct TextManager *text, int align);

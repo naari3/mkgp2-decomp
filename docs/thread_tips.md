@@ -13896,3 +13896,13 @@ were compiled; what they show about GC/2.6:
   clEzMenu.cpp keeps one key because tools/data_order.json names the object.
   Notes in this file about fix_at_keys.py, rekey.py, helpers/remap or
   renumbering keys are history.
+
+## 12-27: a unit reading its own static through an extern name
+
+Before keeping such a trick, compile the plain form and compare with symbol
+names normalised: the only difference left may be the symbol name, which the
+rename step sets anyway. clWCBlossom's emitter table, TextRenderer_Draw's glyph
+table and clEzMenu's two state tables were plain static tables all along.
+ModelBank's destroyLog is not: as an external const it moves to .data.
+Most `active:` keys were not needed either: 19 of 20 could go with the DOL
+unchanged (try each one by itself).
