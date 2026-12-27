@@ -64,8 +64,6 @@ static inline u8 AllCupsCleared(PlayerData *p, int cc) {
     return ok;
 }
 
-/* ---- PlayerData_LoadFromCard.cpp ---- */
-/* ---- PlayerData_ReadCardVersion.cpp ---- */
 #include "game/types/size_t.h"
 typedef unsigned char u8;
 #include "game/types/Bitpack.h"
@@ -76,7 +74,6 @@ extern "C" {
 #include "game/PlayerData.h"
 }
 
-/* ---- PlayerData_LoadFromCard.cpp ---- */
 extern "C" {
 int PlayerData_ReadCardVersion(void *, u8 *);
 u8 card_unpack(PlayerData *, void *, u8);
@@ -86,7 +83,6 @@ u8 card_unpack(PlayerData *, void *, u8);
 }
 #include "game/types/operator_new.h"
 
-/* ---- card_pack.cpp ---- */
 /* card_pack: packs the player record into the 0x45-byte card image.
  * The flag tables are written masked to 2 bits ((x == 1) & 3), which is what
  * emits the target's extrwi 2,25. */
