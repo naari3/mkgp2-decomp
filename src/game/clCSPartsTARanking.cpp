@@ -6,7 +6,6 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 
-/* sdata symbols referenced from asm */
 /*
  * 0x80144430..0x80146160: clCSPartsTARanking (the time attack ranking board)
  * and its rows, nsMenuUtil::clMenuNode / clSpriteNode. Compiled with

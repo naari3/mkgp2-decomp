@@ -48,7 +48,6 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/ItemModelTables.h"
 
-/* sdata symbols referenced from asm */
 /*
  * 0x8014E0C4..0x80157940: scene objects (kart/driver demo scene, menu
  * panels and their list helpers).

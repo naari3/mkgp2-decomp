@@ -16,7 +16,6 @@
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
 
-/* sdata symbols referenced from asm */
 #include "game/types/size_t.h"
 
 #include "game/types/VObj.h"
