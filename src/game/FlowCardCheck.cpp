@@ -1,3 +1,6 @@
+/* The card check pages (0x80232884..0x802379E8), which show what the card
+ * holds: clFlowCCDate, clFlowCCGP (GP results), clFlowCCBattle,
+ * clFlowCCItem and clFlowCCCharaItem (items). */
 #include "game/sprite/Sprite.h"
 #include "game/FlowCardCheckPages_private.h"
 #include "game/GameIds.h"
