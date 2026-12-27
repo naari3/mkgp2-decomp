@@ -773,7 +773,7 @@ int Object_StartAnim(clNormal3D *obj, float frame, float speed, float endFrame)
 /* clNormal3D_Exec (0x80032AAC): per-frame update of a clNormal3D model.
  * Advances and loops the animation frame, then requests and runs the
  * joint/material/shape animation under the profiler timers. When the
- * rotations were converted to quaternions (see Object_DriveAnimAndSkin),
+ * rotations were converted to quaternions (see clNormal3D::DriveAnimAndSkin),
  * the saved rotations are restored first and converted again afterwards. */
 typedef void (*AnimCallback)(void);
 extern "C" {

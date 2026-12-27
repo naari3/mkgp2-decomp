@@ -561,7 +561,7 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
  */
 
 /* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and a
- * channel (Mode1_Post); the Post ones are cast to the common type. */
+ * channel (KartItem_RenderCb_Mode1_Post); the Post ones are cast to the common type. */
 typedef void (*KartItemRenderCb)();
 
 

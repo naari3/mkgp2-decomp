@@ -865,7 +865,7 @@ static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
     m->velocity.y = v.y;
     m->velocity.z = v.z;
 }
-/* CarObject_MainUpdate: the function is C++ (the quaternion has a constructor
+/* clCarObject::MainUpdate: the function is C++ (the quaternion has a constructor
  * and an empty destructor, which is why its four zero stores and its stack
  * slot survive). What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
@@ -1534,7 +1534,7 @@ void clCarObject::FrameUpdate(unsigned int buttons) { /* 0x8004DECC size:0x114  
     }
 }
 
-void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
+void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     ItemEffectBus *bus;
     ItemSecondaryLane *slot;
 
@@ -1645,7 +1645,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  C
     ItemEffectBus_TickTornadoCooldown(bus);
 }
 
-void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWarpAndDash */
+void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     KartMovement *mv = this->movement.get();
     WarpDashMgr *mgr;
     int zone;
@@ -1706,7 +1706,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
     }
 }
 
-void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_UpdateCoinSpeedBonus */
+void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     ItemEffectBus *bus;
     float outA;
     float outB;
@@ -1771,7 +1771,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_Update
         }
     }
 }
-void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44  KartItem_PerFrameStep */
+void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
     float mtxPrev[16];          /* sp+0xa0 */
     float mtxC[16];             /* sp+0x60 */
     Vec3 v_scaled = {0.0f, 0.0f, 0.0f};
@@ -1950,7 +1950,7 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
     HSD_FObjForceLinearInterp(1);
     this->fade.p->Tick();
 }
-void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
+void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     float *mtx;             /* r30: movement->mtx98 */
     unsigned char cond;
     unsigned char b;
@@ -2196,7 +2196,7 @@ void clCarObject::StartDrift() {
     TornadoEffect_SetTargetLean(this->tornado.p, (this->steerInput < 0.0f) ? 7.0f : -7.0f);
 }
 
-void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B49C size:0x520  KartItem_ApplyImpactImpulseAndRumble */
+void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B49C size:0x520 */
     float mtx[16];
     Vec3c dv;
     float *const d = &dv.x;

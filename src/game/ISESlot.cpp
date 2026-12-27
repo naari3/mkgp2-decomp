@@ -213,7 +213,7 @@ int ISESlot::Deactivate() {
  *       the owner; a negative link index aborts the init. On success fills
  *       the parameter fields, resets state to 5 and raises the armed
  *       flag.
- *   ISESlot_Dtor      @ 0x80049E40 (size 0x84) -- deleting-dtor shaped
+ *   ISESlot::~ISESlot @ 0x80049E40 (size 0x84) -- deleting-dtor shaped
  *       teardown: same disarm sequence as ISESlot::Deactivate (notify
  *       the bound ItemObject with byte 2 unless type 0x51), then
  *       optionally MemoryManager_TimedFree(self) when the short flag

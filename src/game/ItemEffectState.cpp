@@ -12,7 +12,7 @@
  * over the eight kart slots and the nearest hit becomes the current target.
  *
  * The three `&RearTargetPicker::FindRearTarget_vN` constants of
- * RearTargetPicker_Init are the 12-byte records at .data 0x803FE078
+ * the RearTargetPicker constructor are the 12-byte records at .data 0x803FE078
  * (the compiler writes them in the order the function names them). */
 
 extern "C" {

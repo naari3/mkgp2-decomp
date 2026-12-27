@@ -210,8 +210,8 @@ static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag)
     e->secondaryVisualState = r;
 }
 
-/* ApplyItemVisual_Compact's steps, as inlined at the end of Primary (the
- * self-call there passes no eq). */
+/* TornadoEffect_SetPrimaryItemVisual's steps, as inlined at the end of
+ * TornadoEffect_ClearItemVisual (the self-call there passes no eq). */
 static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
 {
     int prev = e->primaryItem;
@@ -1051,7 +1051,7 @@ C_REGION_END
 
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z);
 
-/* TornadoEffect_Ctor @ 0x80056EC0 (size 0x5C). The three Vec3c members have
+/* TornadoEffect::TornadoEffect @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c_Dtor), which gives the exception
  * table its destroy-member actions. */
 TornadoEffect::TornadoEffect(unsigned char a, KartDriver *b, float x, float y, int c, unsigned char d, float z)

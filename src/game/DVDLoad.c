@@ -5,7 +5,7 @@
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
- * functions are historical; KartItem_FlushRender is the user.) */
+ * functions are historical; KartItem_FlushPendingRender is the user.) */
 typedef void (*DVDLoadCallback)(int result, void *arg);
 
 int g_tevStageHookResult;             /* last stage result */

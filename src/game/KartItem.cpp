@@ -2660,7 +2660,7 @@ KartDriver::~KartDriver()
     RaceSlot_SetDriverPtr((int)(unsigned long)raceSlot, 0);
 }
 
-/* ---- KartDriver::Init (0x80045B50, DisplayStruct_Init) ---- */
+/* ---- KartDriver::Init (0x80045B50) ---- */
 /* Clears the members; both constructors below run it first. */
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
