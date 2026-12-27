@@ -24,7 +24,7 @@ const FlowEntry g_sceneDefs[21] = {
     { VSModeIntro_Ctor, "Miyoshi", 0x1000000 },
     { clMiyoshiCardCreate_Ctor, "Miyoshi->main", 0x10000 },
     { YamanaScene_Create, "Yamana", 0 },
-    { DbgScene00_SpriteViewer_Ctor, "Hidaka", 0 },
+    { clHidaka_Create, "Hidaka", 0 },
     { clYokome_Create, "Yokome", 0 },
     { clMiyazaki_Create, "Miyazaki", 0 },
     { OpenFullServiceMenu, "TestMode", 0 },
