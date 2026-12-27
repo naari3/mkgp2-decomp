@@ -20,14 +20,14 @@ extern "C" {
 #include "game/types/math_fns.h"
 
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/MathInline.h"
 
 /* Course-side warp node: four ground corners plus entry/exit points. */
 typedef struct WarpNode {
-    Vec3f corner[4]; /* 0x00 */
-    Vec3f exitPos;   /* 0x30 */
-    Vec3f exitAim;   /* 0x3C */
+    Vec corner[4]; /* 0x00 */
+    Vec exitPos;   /* 0x30 */
+    Vec exitAim;   /* 0x3C */
     float speed;     /* 0x48 */
 } WarpNode;
 
@@ -243,7 +243,7 @@ struct WarpVec {
     ~WarpVec() {}
 };
 
-static inline float WarpVec_Dot(const WarpVec &a, const Vec3 &b) {
+static inline float WarpVec_Dot(const WarpVec &a, const Vec &b) {
     float x = a.x * b.x;
     float y = a.y * b.y;
     float z = a.z * b.z;
@@ -521,13 +521,13 @@ unsigned char clWarpAutoRun::HasZone() {
     return zone != -1;
 }
 
-static inline void WarpZone_SetVec(Vec3 *v, float x, float y, float z) {
+static inline void WarpZone_SetVec(Vec *v, float x, float y, float z) {
     v->x = x;
     v->y = y;
     v->z = z;
 }
 
-static inline void WarpZone_Normalize(Vec3 *v) {
+static inline void WarpZone_Normalize(Vec *v) {
     float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
         v->z = 0.0f;

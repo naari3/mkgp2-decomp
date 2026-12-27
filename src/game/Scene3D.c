@@ -14,7 +14,7 @@
 #pragma cplusplus reset
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/Scene3D.h"
 
 typedef float Matrix3x4[3][4];
@@ -95,7 +95,7 @@ static inline void HSD_CObjUnref(HSDObj *cobj)
     }
 }
 
-static const Vec3 s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
+static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
 C_REGION_END
 #pragma cplusplus on
@@ -325,8 +325,8 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
 {
     float projection[7];
     float viewport[6];
-    Vec3 point;
-    Vec3 transformed;
+    Vec point;
+    Vec transformed;
     Matrix3x4 *matrix;
 
     GXGetProjectionv(projection);

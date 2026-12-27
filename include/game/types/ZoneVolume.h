@@ -6,7 +6,7 @@
 /* One trigger zone as stored in the course tables: four corners, the zone
  * flags (4 = exact quad, else a box) and its vertical extent. */
 struct ZoneSrc {
-    Vec3 p[4];
+    Vec p[4];
     unsigned int flags;
     float top;
     float bottom;
@@ -21,7 +21,7 @@ struct ZoneVolume {
     clAreaData *head;
     ZoneVolume(const ZoneSrc *src, int count);
     ~ZoneVolume();
-    unsigned char Contains(Vec3 *pos);
+    unsigned char Contains(Vec *pos);
     void Draw();
 };
 

@@ -16,7 +16,7 @@ public:
     unsigned char loaded; /* 0x00 */
     float frontSpin;      /* 0x04 */
     float rearSpin;       /* 0x08 */
-    Vec3 scale;           /* 0x0C */
+    Vec scale;           /* 0x0C */
     int leftStage;        /* 0x18 */
     int rightStage;       /* 0x1C */
     clNormal3D *model;    /* 0x20 */

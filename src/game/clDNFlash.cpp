@@ -52,13 +52,13 @@ template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
 #define BOX(i) g_dnFlashTriggerBoxes[i]
 /* Bounds of the trigger boxes. Dynamically initialized: the compiler's
  * static initializer is __sinit_clDNFlash_cpp, Min<float> / Max<float> follow it. */
-const Vec3f g_dnFlashAreaMin[4] = {
+const Vec g_dnFlashAreaMin[4] = {
     { Min(BOX(0).a.x, BOX(0).b.x), 0.0f, Min(BOX(0).a.z, BOX(0).b.z) },
     { Min(BOX(1).a.x, BOX(1).b.x), 0.0f, Min(BOX(1).a.z, BOX(1).b.z) },
     { Min(BOX(2).a.x, BOX(2).b.x), 0.0f, Min(BOX(2).a.z, BOX(2).b.z) },
     { Min(BOX(3).a.x, BOX(3).b.x), 0.0f, Min(BOX(3).a.z, BOX(3).b.z) },
 };
-const Vec3f g_dnFlashAreaMax[4] = {
+const Vec g_dnFlashAreaMax[4] = {
     { Max(BOX(0).a.x, BOX(0).b.x), 0.0f, Max(BOX(0).a.z, BOX(0).b.z) },
     { Max(BOX(1).a.x, BOX(1).b.x), 0.0f, Max(BOX(1).a.z, BOX(1).b.z) },
     { Max(BOX(2).a.x, BOX(2).b.x), 0.0f, Max(BOX(2).a.z, BOX(2).b.z) },
@@ -117,7 +117,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
     HSD_JObj *jobj = Object_GetRootJObj(path);
     HSD_JObj *next = 0;
     for (; jobj; jobj = next) {
-        Vec3f p;
+        Vec p;
         GetTranslation(jobj, &p);
         PSMTXMultVec(lm, &p, &p);
         int area = AreaIndexV(p);

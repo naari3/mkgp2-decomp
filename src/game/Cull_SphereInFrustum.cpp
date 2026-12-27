@@ -5,9 +5,9 @@
 #include "game/types/size_t.h"
 #include "game/Cull_SphereInFrustum.h"
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 struct OccluderShape {
-    Vec3f pts[4];
+    Vec pts[4];
     float zmax;
     float planes[5][4];
 };
@@ -15,11 +15,11 @@ struct Occluder {
     Occluder *next;
     Occluder *activeNext;
     OccluderShape shape;
-    Vec3f center;
+    Vec center;
     float radius;
 
-    inline Occluder(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
-    Occluder * Init(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
+    inline Occluder(Vec *a, Vec *b, Vec *c, Vec *d);
+    Occluder * Init(Vec *a, Vec *b, Vec *c, Vec *d);
 };
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
@@ -32,13 +32,13 @@ float (*g_cullViewMtx)[4];
 float *g_cullFrustum;
 Occluder *g_occluders;
 Occluder *g_activeOccluders;
-Vec3f g_cullViewCenter;
+Vec g_cullViewCenter;
 #include "game/types/mtx_fns.h"
 #include "game/PathCursor.h"
 #include "game/MemoryManager_Alloc.h"
 
 #include "sysdolphin/baselib/jobj.h"
-unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *corner0, Vec3f *corner1, Vec3f *corner2, Vec3f *corner3);
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 #include "game/types/math_fns.h"
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);
@@ -46,7 +46,7 @@ void Occluder_CollectFromJObj(HSD_JObj *jobj);
 
 }
 
-static inline unsigned char SphereInViewFrustum(Vec3f *p, Vec3f *v, float r)
+static inline unsigned char SphereInViewFrustum(Vec *p, Vec *v, float r)
 {
     v->z = g_cullViewMtx[2][0] * p->x + g_cullViewMtx[2][1] * p->y + g_cullViewMtx[2][2] * p->z + g_cullViewMtx[2][3];
     if (v->z - r > g_cullFrustum[16]) {
@@ -72,7 +72,7 @@ static inline unsigned char SphereInViewFrustum(Vec3f *p, Vec3f *v, float r)
     return 1;
 }
 
-static inline unsigned char SphereNotOccluded(Occluder *o, Vec3f *v, float r)
+static inline unsigned char SphereNotOccluded(Occluder *o, Vec *v, float r)
 {
     if (o->shape.zmax < v->z + r) {
         return 1;
@@ -96,7 +96,7 @@ static inline unsigned char SphereNotOccluded(Occluder *o, Vec3f *v, float r)
 }
 
 /* Same frustum test as SphereInViewFrustum, writing the view-space centre to g_cullViewCenter. */
-static inline unsigned char SphereInViewFrustumGlobal(Vec3f *p, float r)
+static inline unsigned char SphereInViewFrustumGlobal(Vec *p, float r)
 {
     g_cullViewCenter.z = g_cullViewMtx[2][0] * p->x + g_cullViewMtx[2][1] * p->y + g_cullViewMtx[2][2] * p->z + g_cullViewMtx[2][3];
     if (g_cullViewCenter.z - r > g_cullFrustum[16]) {
@@ -123,12 +123,12 @@ static inline unsigned char SphereInViewFrustumGlobal(Vec3f *p, float r)
     return 1;
 }
 
-extern "C" unsigned char Cull_SphereInFrustum(Vec3f *p, float r)
+extern "C" unsigned char Cull_SphereInFrustum(Vec *p, float r)
 {
     return SphereInViewFrustumGlobal(p, r);
 }
 
-extern "C" unsigned char Cull_SphereVisibleEx(Vec3f *p, Vec3f *out, float r)
+extern "C" unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r)
 {
     if (out == 0) {
         out = &g_cullViewCenter;
@@ -144,7 +144,7 @@ extern "C" unsigned char Cull_SphereVisibleEx(Vec3f *p, Vec3f *out, float r)
     return 1;
 }
 
-extern "C" unsigned char Cull_SphereVisible(Vec3f *p, float r)
+extern "C" unsigned char Cull_SphereVisible(Vec *p, float r)
 {
     if (!SphereInViewFrustumGlobal(p, r)) {
         return 0;
@@ -166,7 +166,7 @@ extern "C" void Cull_BeginFrame(float (*m)[4], float *frustum)
     g_activeOccluders = 0;
     tail = 0;
     for (o = g_occluders; o != 0; o = o->next) {
-        Vec3f v;
+        Vec v;
         if (SphereInViewFrustum(&o->center, &v, o->radius) && Occluder_ProjectToView(&o->shape)) {
             if (tail == 0) {
                 g_activeOccluders = o;
@@ -181,11 +181,11 @@ extern "C" void Cull_BeginFrame(float (*m)[4], float *frustum)
     }
 }
 
-static inline void MakePlane(float *plane, Vec3f *a, Vec3f *b, Vec3f *c)
+static inline void MakePlane(float *plane, Vec *a, Vec *b, Vec *c)
 {
-    Vec3f e1;
-    Vec3f e2;
-    Vec3f n;
+    Vec e1;
+    Vec e2;
+    Vec n;
     e1.x = b->x - a->x;
     e1.y = b->y - a->y;
     e1.z = b->z - a->z;
@@ -202,10 +202,10 @@ static inline void MakePlane(float *plane, Vec3f *a, Vec3f *b, Vec3f *c)
 
 extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
 {
-    Vec3f v0;
-    Vec3f v1;
-    Vec3f v2;
-    Vec3f v3;
+    Vec v0;
+    Vec v1;
+    Vec v2;
+    Vec v3;
     if (g_cullViewMtx == 0 || s == 0) {
         return 0;
     }
@@ -223,7 +223,7 @@ extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
     if (v3.z > s->zmax) {
         s->zmax = v3.z;
     }
-    Vec3f origin;
+    Vec origin;
     origin.x = 0.0f;
     origin.y = 0.0f;
     origin.z = 0.0f;
@@ -259,7 +259,7 @@ extern "C" void Occluder_FreeAll(void)
 
 #include "game/types/operator_new.h"
 
-inline Occluder::Occluder(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d)
+inline Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d)
 {
     this->Init(a, b, c, d);
 }
@@ -282,7 +282,7 @@ static inline HSD_DObj *DObjNext(HSD_DObj *d)
 #include "game/JObjNav.h"
 extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
-    Vec3f v[4];
+    Vec v[4];
 
     if (root) {
         HSD_JObj *jobj = root;
@@ -331,9 +331,9 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 
 extern "C" void Frustum_Build(float *frustum, float fovy, float aspect, float zfar, float znear)
 {
-    Vec3f origin;
-    Vec3f b;
-    Vec3f c;
+    Vec origin;
+    Vec b;
+    Vec c;
     if (frustum != 0) {
         frustum[16] = -zfar;
         frustum[17] = -znear;
@@ -379,7 +379,7 @@ struct OccVec {
     float v[3];
 };
 
-static inline void OccVecMax(OccVec *m, Vec3f *p)
+static inline void OccVecMax(OccVec *m, Vec *p)
 {
     if (p->x > m->v[0]) {
         m->v[0] = p->x;
@@ -392,7 +392,7 @@ static inline void OccVecMax(OccVec *m, Vec3f *p)
     }
 }
 
-static inline void OccVecMin(OccVec *m, Vec3f *p)
+static inline void OccVecMin(OccVec *m, Vec *p)
 {
     if (p->x < m->v[0]) {
         m->v[0] = p->x;
@@ -405,7 +405,7 @@ static inline void OccVecMin(OccVec *m, Vec3f *p)
     }
 }
 
-static inline void OccVecSet(Vec3f *dst, Vec3f *src)
+static inline void OccVecSet(Vec *dst, Vec *src)
 {
     dst->x = src->x;
     dst->y = src->y;
@@ -414,7 +414,7 @@ static inline void OccVecSet(Vec3f *dst, Vec3f *src)
 
 /* Occluder from four corner points: stores the quad and a bounding sphere
  * (center of the AABB, radius to its max corner). */
-Occluder * Occluder::Init(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d) {
+Occluder * Occluder::Init(Vec *a, Vec *b, Vec *c, Vec *d) {
     OccVec mx;
     OccVec mn;
 
@@ -439,7 +439,7 @@ Occluder * Occluder::Init(Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d) {
     this->center.x = 0.5f * (mx.v[0] + mn.v[0]);
     this->center.y = 0.5f * (mx.v[1] + mn.v[1]);
     this->center.z = 0.5f * (mx.v[2] + mn.v[2]);
-    PSVECSubtract((Vec3f *)&mx, &this->center, (Vec3f *)&mx);
-    this->radius = PSVECMag((Vec3f *)&mx);
+    PSVECSubtract((Vec *)&mx, &this->center, (Vec *)&mx);
+    this->radius = PSVECMag((Vec *)&mx);
     return this;
 }

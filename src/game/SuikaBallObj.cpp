@@ -9,14 +9,14 @@
 #include "game/clNormal3D.h"
 extern "C" {
 #include "game/SuikaBallObjPhysicsPrivate.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 }
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clNormal3D.h"
 extern "C" {
 struct HSD_JObj;
-extern unsigned char JObjTree_GetBounds(struct HSD_JObj *jobj, Vec3 *min, Vec3 *max);
+extern unsigned char JObjTree_GetBounds(struct HSD_JObj *jobj, Vec *min, Vec *max);
 #include "game/types/mtx_fns.h"
 }
 
@@ -48,8 +48,8 @@ SuikaBallObj::SuikaBallObj(const char *file)
     clNormal3D *p = new clNormal3D(file, 0);
     obj = p;
     if (p != 0) {
-        Vec3 min = { 0.0f, 0.0f, 0.0f };
-        Vec3 max = { 0.0f, 0.0f, 0.0f };
+        Vec min = { 0.0f, 0.0f, 0.0f };
+        Vec max = { 0.0f, 0.0f, 0.0f };
         if (JObjTree_GetBounds(Object_GetRootJObj(obj), &min, &max)) {
             radius = 0.5f * (max.x - min.x);
         }

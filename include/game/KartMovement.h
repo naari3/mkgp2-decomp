@@ -114,7 +114,7 @@ struct KartMovement {
     float CalcMaxSpeed(int);  /* the callers pass 1 */
     float CalcCurrentSpeed(int) const;
     float CalcSpeedWithCoinBonus(unsigned char bonus) const;
-    void SetPosition(Vec3 *pos, unsigned char flag);
+    void SetPosition(Vec *pos, unsigned char flag);
     float GetWheelDrop(int i);
     void SetTravelProgress(float p);
     unsigned char TryJump(float f);
@@ -124,7 +124,7 @@ struct KartMovement {
     void OrientFromCorners();
     void RotateByYaw(float angle);
     void PitchUpAndLift(float, float, float); /* the arguments are not used */
-    void AddHorizontalImpulse(const Vec3 *input);
+    void AddHorizontalImpulse(const Vec *input);
     void CollisionUpdate();
     void UpdateSuspension();
     void UpdateGroundContact();

@@ -22,7 +22,7 @@ struct MapEffectFA {
         STATE_CAST = 3,
         STATE_FADE_OUT = 4
     };
-    Vec3f position;
+    Vec position;
     float radius;
     unsigned char active, released;
     char pad12[2];

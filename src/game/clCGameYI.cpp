@@ -267,7 +267,7 @@ extern "C" CoinSpawn *g_coinChallengeCoinSets[3][2] = {
     {g_coinChallengeCoinsClass2, g_coinChallengeCoinsClass2}
 };
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 #include "game/types/HsdObj.h"
 
@@ -533,7 +533,7 @@ int clCGameYI::Update() {
     int after;
     InputPlayer *input;
     float accelerator, brake;
-    Vec3 eye, interest;
+    Vec eye, interest;
     if (active == 0) active = 1;
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (g_raceEnded != 1) {

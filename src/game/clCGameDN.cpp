@@ -17,7 +17,7 @@
  * landing-grid objects. */
 
 #include "game/types/size_t.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/XZ.h"
 #include "game/MiniGame.h"
 #include "game/types/Rect.h"
@@ -608,8 +608,8 @@ static inline float Wave(const JDCamera *c) { return LUTTrig_CosRad(0.017453292f
 static inline float Square(const float &a) { return a * a; }
 
 static inline void UpdateIntroCamera(JDCamera *cam) {
-    Vec3 eye, at, pos, d;
-    Vec3 save, hit, normal;
+    Vec eye, at, pos, d;
+    Vec save, hit, normal;
     switch (cam->state) {
     case 0:
         break;
@@ -697,7 +697,7 @@ static inline void UpdateTimer(TimerDisplay *timer) {
 
 int clCGameDN::Update() {
     int i;
-    Vec3 eye, interest;
+    Vec eye, interest;
 
     if (ready == 0) {
         ready = 1;
@@ -866,8 +866,8 @@ static inline float WrapAngle(float a) {
 }
 
 static inline unsigned char IsInFront(GoalLine *goal, float *mtx) {
-    Vec3 pos = {0.0f, 0.0f, 0.0f};
-    Vec3 d;
+    Vec pos = {0.0f, 0.0f, 0.0f};
+    Vec d;
 
     pos.x = mtx[3];
     pos.z = mtx[11];
@@ -1030,7 +1030,7 @@ void clCGameDN::UpdateGameplay() {
         if (car->IsAirborne() == 1) {
             if (IsLeaving(this) != 1) {
                 float *mtx = KartDriver_GetKartRootMtx(car->GetDriver());
-                Vec3 pos;
+                Vec pos;
                 float ground;
 
                 pos.x = mtx[3];
@@ -1134,7 +1134,7 @@ void clCGameDN::UpdateGameplay() {
     }
 }
 
-static inline float DistXZ(const Vec3 *a, const Vec3 *b) {
+static inline float DistXZ(const Vec *a, const Vec *b) {
     return MathInline_sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
@@ -1143,7 +1143,7 @@ static inline float DistXZ(const Vec3 *a, const Vec3 *b) {
  * in the float pool before the caller's 6.0f) and dropped by the linker. */
 static unsigned char AddDistance(clCGameDN *self) {
     float *mtx = KartDriver_GetKartRootMtx(self->car->GetDriver());
-    Vec3 pos;
+    Vec pos;
     float len;
     int shown;
     TimerDisplay *display;

@@ -19,7 +19,7 @@ struct CastleDebris {
     ~CastleDebris();
     void Draw();
     void Update();
-    int TriggerNear(Vec3 *at, float radius);
+    int TriggerNear(Vec *at, float radius);
     int CountActive();
     unsigned char AllActive();
 };

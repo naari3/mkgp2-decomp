@@ -91,7 +91,7 @@ void clEnemyFace::Sort() {
     }
     const float *m;
     FaceDepthRange(scene);
-    Vec3f eye;
+    Vec eye;
     CObj_GetEyePosition(scene, &eye);
     KartDriver *player = g_playerRenderObj;
     for (int i = 0; i < 4; i++) {

@@ -43,7 +43,7 @@ extern "C" {
 float AI_CalcDistanceSpeedBonus(int, int, int);
 float AI_CalcLapSpeedBonus(int, int, int, int);
 unsigned char AI_CheckItemSuppression(int, int, int);
-unsigned char AI_CheckTargetInRange(int, Vec3 *, Vec3 *, float);
+unsigned char AI_CheckTargetInRange(int, Vec *, Vec *, float);
 int AI_GetHitCooldown(int kart);
 unsigned char AI_RollItemUseProbability(int);
 unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);

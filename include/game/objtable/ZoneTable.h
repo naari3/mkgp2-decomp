@@ -11,7 +11,7 @@ struct ZoneTable {
     int count;
     ZoneTable();
     ~ZoneTable();
-    int FindContaining(Vec3 *pos);
+    int FindContaining(Vec *pos);
 };
 
 extern "C" {

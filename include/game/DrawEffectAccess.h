@@ -2,7 +2,7 @@
 #define GAME_DRAWEFFECTACCESS_H
 
 /* Declarations for DrawEffect pool entries (see DrawEffectPool.h) and the
- * VfxSlot / Vec3 helpers their per-frame callbacks call. */
+ * VfxSlot / Vec helpers their per-frame callbacks call. */
 #include "game/types/Vec.h"
 #include "game/types/DrawEffect.h"
 

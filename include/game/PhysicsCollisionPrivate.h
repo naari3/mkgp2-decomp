@@ -26,7 +26,7 @@ struct PhysicsCollisionBody {
     char pad00[0x2C];
     int kartIndex;              /* 0x2C: index into Read_U32 (the kart controllers) */
     char pad30[0x1C];
-    Vec3 center;     /* 0x4C */
+    Vec center;     /* 0x4C */
 };
 /* The record PhysicsState_SetCollidedObject stores (clEnemyRunInterface 0x124). */
 struct PhysicsCollisionHit {
@@ -34,11 +34,11 @@ struct PhysicsCollisionHit {
     char pad01[3];
     PhysicsCollisionBody *other; /* 0x04 */
     float penetration;          /* 0x08 */
-    Vec3 direction;  /* 0x0C */
+    Vec direction;  /* 0x0C */
 };
 
 extern "C" {
-extern const Vec3 g_enemyRunGroundCorners[4];
+extern const Vec g_enemyRunGroundCorners[4];
 extern void *Read_U32[];
 extern struct clObjCollChecker *g_objCollChecker;
 void *AI_GetDriver(void *);

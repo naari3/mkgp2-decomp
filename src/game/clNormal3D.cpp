@@ -14,7 +14,7 @@
 #include "game/types/Quat.h"
 #include "game/types/ScopedTimer.h"
 #include "game/types/size_t.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 extern "C" {
 /* Object_GetFirstChildJObj: the first child of `target`, or of the
@@ -823,7 +823,7 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
-void EulerToQuat(Vec3 *, Quat *);
+void EulerToQuat(Vec *, Quat *);
 void __assert(char *, int, char *);
 }
 static inline unsigned char Dirty(HSD_JObj *j) {
@@ -913,7 +913,7 @@ static inline void ConvertRotations(clNormal3D *self, int &index) {
     for (index = 0; index < self->count; index++) {
         HSD_JObj *joint = self->table[index];
         if (joint) {
-            Vec3 angles;
+            Vec angles;
             Quat rotation;
             GetRotation(joint, &rotation);
             angles.x = rotation.x;

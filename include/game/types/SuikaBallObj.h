@@ -13,10 +13,10 @@ struct SuikaBallObj {
     /* 0x000 */ struct clNormal3D *obj;
     /* 0x004 */ float radius;  /* half the model's width */
     /* 0x008 */ float mtx[3][4];
-    /* 0x038 */ Vec3 pos;
-    /* 0x044 */ Vec3 velocity;
+    /* 0x038 */ Vec pos;
+    /* 0x044 */ Vec velocity;
     /* 0x050 */ float spin;
-    /* 0x054 */ Vec3 spinAxis;
+    /* 0x054 */ Vec spinAxis;
     /* 0x060 */ unsigned char hit;
     /* 0x061 */ unsigned char goal;  /* past the goal line: ground drag from now on */
     /* 0x062 */ unsigned char pad_062[0x2];

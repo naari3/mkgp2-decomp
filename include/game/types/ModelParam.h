@@ -4,7 +4,7 @@
 #include "game/types/Vec3f.h"
 
 typedef struct ModelParam {
-    Vec3f pos;
+    Vec pos;
     float rotX;
     float rotY;
     float rotZ;

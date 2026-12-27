@@ -25,7 +25,7 @@
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/C7ItemCtorPrivate.h"
 
@@ -160,10 +160,10 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
         mesh = 0;
     }
     if (mesh != 0) {
-        Vec3f from = { base.x, start.v[13] + 25.0f, base.z };
-        Vec3f to = { base.x, start.v[13] - axis.y, base.z };
-        Vec3f hit;
-        Vec3f normal;
+        Vec from = { base.x, start.v[13] + 25.0f, base.z };
+        Vec to = { base.x, start.v[13] - axis.y, base.z };
+        Vec hit;
+        Vec normal;
         if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
@@ -184,10 +184,10 @@ inline void nsCarBodyDamage::clFlyDamage::Snap() {
         mesh = 0;
     }
     if (mesh != 0) {
-        Vec3f from = { start.v[12], start.v[13] + 25.0f, start.v[14] };
-        Vec3f to = { start.v[12], start.v[13] - vel.y, start.v[14] };
-        Vec3f hit;
-        Vec3f normal;
+        Vec from = { start.v[12], start.v[13] + 25.0f, start.v[14] };
+        Vec to = { start.v[12], start.v[13] - vel.y, start.v[14] };
+        Vec hit;
+        Vec normal;
         if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
@@ -210,10 +210,10 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
         mesh = 0;
     }
     if (mesh != 0) {
-        Vec3f from = { pos.x, start.v[13], pos.z };
-        Vec3f to = { pos.x, start.v[13] - 5.0f, pos.z };
-        Vec3f hit;
-        Vec3f normal;
+        Vec from = { pos.x, start.v[13], pos.z };
+        Vec to = { pos.x, start.v[13] - 5.0f, pos.z };
+        Vec hit;
+        Vec normal;
         if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
@@ -346,7 +346,7 @@ int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity
 }
 }
 
-static inline void CopyVector(Vec3 *out, const Vec3 *v) {
+static inline void CopyVector(Vec *out, const Vec *v) {
     float z = v->z;
     float y = v->y;
     float x = v->x;
@@ -355,7 +355,7 @@ static inline void CopyVector(Vec3 *out, const Vec3 *v) {
     out->z = z;
 }
 /* out = a x b; out may be a or b. */
-static inline void CrossVector(Vec3 *out, const Vec3 *a, const Vec3 *b) {
+static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     float x, y, z;
     x = a->y * b->z - a->z * b->y;
     y = a->z * b->x - a->x * b->z;
@@ -896,7 +896,7 @@ bool nsCarBodyDamage::clTornadoDamage::Tick() {
 }
 
 /* Defined here, after the tornado functions: the initializer templates of
- * its two Vec3f locals come after theirs in .rodata. */
+ * its two Vec locals come after theirs in .rodata. */
 
 /* 0x80055C08 */
 bool nsCarBodyDamage::clDamage::Tick() {

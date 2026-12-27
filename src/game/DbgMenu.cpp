@@ -207,7 +207,7 @@ typedef struct SceneJoint {
     int sel;
 } SceneJoint;
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 #include "game/types/DbgParticle.h"
 
@@ -357,19 +357,19 @@ public:
     int lr;
     int rev;
     int variant;
-    Vec3 pos;
-    Vec3 target;
+    Vec pos;
+    Vec target;
     float yaw;
     float pitch;
     float dist;
     enum Mode { MODE_MOVE_ALL, MODE_MOVE_TARGET, MODE_MOVE_START, MODE_MOVE_END, MODE_TEST };
     int mode; /* the viewer mode the overlay names (Draw) */
     int savedMode;
-    Vec3 saved;
+    Vec saved;
     float t;
-    Vec3 a;
-    Vec3 b;
-    Vec3 c;
+    Vec a;
+    Vec b;
+    Vec c;
     CourseEnvironment *env;
     clCamera *scene;
     clNormal3D *obj;
@@ -602,9 +602,9 @@ static inline void DbgScene_Setup2D(void)
 {
     float proj[4][4];
     float view[3][4];
-    Vec3 eye;
-    Vec3 up;
-    Vec3 at;
+    Vec eye;
+    Vec up;
+    Vec at;
     float d;
 
     GXSetZCompLoc(GX_FALSE);
@@ -740,7 +740,7 @@ static inline struct clItemBoxManager *ItemBoxMan(void)
     return (struct clItemBoxManager *)(m == 0 ? 0 : m);
 }
 
-static inline void OrbitOffset(Vec3 *v, clHidaka_test02 *self, float d)
+static inline void OrbitOffset(Vec *v, clHidaka_test02 *self, float d)
 {
     Vec3_Set(v, 0.0f, 0.0f, d);
     Vec2_RotateX(v, v, self->pitch);
@@ -774,7 +774,7 @@ static inline int Zoom(clHidaka_test02 *self, int changed)
     return changed;
 }
 
-static inline void LerpPos(clHidaka_test02 *self, Vec3 b, Vec3 a)
+static inline void LerpPos(clHidaka_test02 *self, Vec b, Vec a)
 {
     Vec3_Lerp(&self->pos, &b, &a, self->t);
 }
@@ -1263,7 +1263,7 @@ void clHidaka_test02::UpdateCamera()
     case MODE_MOVE_ALL: {
         int changed = TurnYawPitch(this);
         if (0.1f < this->zoomP || 0.1f < this->zoomN) {
-            Vec3 v;
+            Vec v;
             OrbitOffset(&v, this, 3.0f * this->zoomP);
             Vec3_Add_DestFirst(&this->pos, &this->pos, &v);
             OrbitOffset(&v, this, -3.0f * this->zoomN);
@@ -1271,7 +1271,7 @@ void clHidaka_test02::UpdateCamera()
             changed = 1;
         }
         if (changed) {
-            Vec3 v;
+            Vec v;
             OrbitOffset(&v, this, this->dist);
             Vec3_Add_DestFirst(&this->target, &this->pos, &v);
             Vec3_Copy(&this->c, &this->target);
@@ -1283,7 +1283,7 @@ void clHidaka_test02::UpdateCamera()
     case MODE_MOVE_TARGET: {
         int changed = Zoom(this, TurnYawPitch(this));
         if (changed) {
-            Vec3 v;
+            Vec v;
             OrbitOffset(&v, this, this->dist);
             Vec3_Add_DestFirst(&this->target, &this->pos, &v);
             Vec3_Copy(&this->c, &this->target);
@@ -1294,7 +1294,7 @@ void clHidaka_test02::UpdateCamera()
     case MODE_MOVE_END: {
         int changed = Zoom(this, TurnYawPitch(this));
         if (changed) {
-            Vec3 v;
+            Vec v;
             OrbitOffset(&v, this, this->dist);
             Vec3_Subtract_DestFirst(&this->pos, &this->target, &v);
             if (this->mode == MODE_MOVE_START) {

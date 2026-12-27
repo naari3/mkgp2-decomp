@@ -11,7 +11,7 @@
 extern "C" {
 #include "game/clNormal3D.h"
 void DebugPrintf(const char *, ...);
-void PSVECSubtract(const Vec3f *, const Vec3f *, Vec3f *);
+void PSVECSubtract(const Vec *, const Vec *, Vec *);
 double atan2(double, double);
 void __assert(char *, int, char *);
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
@@ -20,11 +20,11 @@ void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
 
 struct AirShipPathState {
     HSD_JObj *joint[4];
-    const Vec3f *points;
+    const Vec *points;
     int count, index;
-    Vec3f control[3];
+    Vec control[3];
     float time;
-    Vec3f position;
+    Vec position;
     float yaw;
 };
 
@@ -84,7 +84,7 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
     }
 }
 
-static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec3f *translate) {
+static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec *translate) {
     if (jobj == 0) {
         __assert("jobj.h", 0x3A9, "jobj");
     }

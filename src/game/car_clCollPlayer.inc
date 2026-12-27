@@ -33,11 +33,11 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
             float *mt = (*na)->movement.p->orientation.m[0];
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
-            Vec3 halfA = sSweepHalfExtentA;
+            Vec halfA = sSweepHalfExtentA;
             halfA.x = 0.017453292f * scrA[0];
             halfA.y = 0.017453292f * scrA[1];
             halfA.z = 0.017453292f * scrA[2];
-            Vec3 centerA = sSweepCentreA;
+            Vec centerA = sSweepCentreA;
             centerA.x = mt[12];
             centerA.y = mt[13];
             centerA.z = mt[14];
@@ -50,11 +50,11 @@ inline void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunColl
                     mt = (*nb)->movement.p->orientation.m[0];
                     Mtx4x4_TransposeTo4x3(mt, mtxB);
                     HSD_MtxGetRotation(mtxB, scrB);
-                    Vec3 halfB = sSweepHalfExtentB;
+                    Vec halfB = sSweepHalfExtentB;
                     halfB.x = 0.017453292f * scrB[0];
                     halfB.y = 0.017453292f * scrB[1];
                     halfB.z = 0.017453292f * scrB[2];
-                    Vec3 centerB = sSweepCentreB;
+                    Vec centerB = sSweepCentreB;
                     centerB.x = mt[12];
                     centerB.y = mt[13];
                     centerB.z = mt[14];

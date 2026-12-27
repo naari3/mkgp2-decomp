@@ -30,7 +30,7 @@ typedef struct clWarpAutoRun {
     float timer;         /* 0x08 */
     float yaw;           /* 0x0C */
     float yawTarget;     /* 0x10 */
-    Vec3f vel;           /* 0x14 */
+    Vec vel;           /* 0x14 */
     unsigned char mgrId; /* 0x20 */
 } clWarpAutoRun;
 

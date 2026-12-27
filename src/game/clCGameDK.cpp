@@ -20,7 +20,6 @@
 
 #include "game/types/Vec.h"
 
-#include "game/types/Vec3.h"
 #define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
 #include "game/HudManager.h"
@@ -180,7 +179,7 @@ struct IconSet {
 };
 
 extern "C" {
-Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
+Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
 #include "game/RaceContext.h"
 struct InputManager;
 #include "game/InputMgr.h"

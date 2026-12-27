@@ -13,8 +13,8 @@ struct HomingMarker {
     SharedRef *ref;
     KartDriver *driver;
     KartDriver *kart; /* the locked kart, 0 for none */
-    Vec3f target;
-    Vec3f cur;
+    Vec target;
+    Vec cur;
     float phase;
     unsigned int wobble;
     float blend;

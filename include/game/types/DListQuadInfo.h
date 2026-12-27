@@ -6,7 +6,7 @@
 /* One world-space quad that DList_GetWorldQuads (DListUtil.c) extracts from
  * a joint's display list; clKPTrap.cpp reads them. */
 typedef struct DListQuadInfo {
-    Vec3 vertex[4];
+    Vec vertex[4];
     int flags;
     float value1;
     float value2;

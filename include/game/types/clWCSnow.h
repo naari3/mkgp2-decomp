@@ -23,7 +23,7 @@ struct clWCSnow : clMapEffectParts {
     int delay;
     unsigned char reset, enabled;
     unsigned char pad16[2];
-    Vec3f position;
+    Vec position;
     int randomX, randomY, randomParam, randomDelay;
     clWCSnow();
     virtual ~clWCSnow();

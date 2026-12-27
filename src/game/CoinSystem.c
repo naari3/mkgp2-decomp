@@ -17,7 +17,7 @@
  * this was an original TU boundary.
  */
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Coin.h"
@@ -196,7 +196,6 @@ C_REGION_BEGIN
  *   0 respawn wait, 1 rise, 2 idle spin, 3 collected (sparkle + count),
  *   4 gone, 5/8 drop delay, 6/9 drop flight, 7/10 homing to the kart. */
 
-#include "game/types/Vec.h"
 
 typedef float Mtx[3][4];
 

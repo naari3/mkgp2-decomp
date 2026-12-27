@@ -23,7 +23,7 @@ struct PCSpin {
 struct PCShake {
     int timer;
     int unusedBC;
-    Vec3f offset;
+    Vec offset;
     PCShake() : timer(0), unusedBC(0) {
         offset.x = 0.0f;
         offset.y = 0.0f;

@@ -206,7 +206,7 @@ inline void clItemBox::DrawModel() {
 
 void clItemBox::Draw()
 {
-    Vec3f view;
+    Vec view;
 
     if (state == ITEMBOX_GONE) {
         return;
@@ -234,7 +234,7 @@ extern "C" {
 #include "game/StrPcbDevice.h"
 }
 
-inline void DebrisBurst::Burst(const Vec3 *pos, float dx, float dy, float dz) {
+inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     unsigned int i;
     float rx;
     float ry;

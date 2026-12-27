@@ -7,7 +7,7 @@
 struct RivalAvoidanceCandidate {
     int id;
     float distance, angle;
-    Vec3 position;
+    Vec position;
     RivalAvoidanceCandidate() {
         id=-1;
         distance=1200000000.0f;

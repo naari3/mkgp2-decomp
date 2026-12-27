@@ -7,8 +7,8 @@
 struct clNormal3D;
 
 struct LavaSpark {
-    Vec3f pos;
-    Vec3f vel;
+    Vec pos;
+    Vec vel;
     float drag;
     float gravity;
 };
@@ -17,7 +17,7 @@ struct LavaSparkBurst {
     unsigned char active;
     char pad01[0x3];
     float t;
-    Vec3f pos;
+    Vec pos;
     float size;
     float scale;
     unsigned char visible;

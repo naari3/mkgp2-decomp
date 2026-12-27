@@ -8,19 +8,19 @@ struct clNormal3D;
 
 /* The wind a petal is blown by, and frames until it changes. */
 struct BlossomWind {
-    Vec3f direction;
+    Vec direction;
     int cooldown;
 };
 
 /* One falling petal. */
 struct BlossomPetal {
     float age;
-    Vec3f position;
-    Vec3f rotation;
+    Vec position;
+    Vec rotation;
     float ageStep;
     float alpha;
-    Vec3f velocity;
-    Vec3f spin;
+    Vec velocity;
+    Vec spin;
     float sway;
     float phase;
     float phaseStep;
@@ -28,8 +28,8 @@ struct BlossomPetal {
 
 /* A line petals start from, per course variant. */
 struct BlossomEmitter {
-    Vec3f start;
-    Vec3f end;
+    Vec start;
+    Vec end;
 };
 
 /* Falling blossoms (objview/clWCBlossom.cpp). */

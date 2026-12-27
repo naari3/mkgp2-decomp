@@ -48,7 +48,7 @@ struct CarObject {
     /* 0x058 */ struct CollisionObject *probe58;
     /* 0x05C */ struct CollisionObject *probe5c;
     /* 0x060 */ float worldMatrix[12];  /* KartMovement::orientation transposed to 4x3 */
-    /* 0x090 */ Vec3 position;  /* copied from the orientation's translation row */
+    /* 0x090 */ Vec position;  /* copied from the orientation's translation row */
     /* 0x09C */ float steerInput;  /* ApplyInput__11clCarObjectFfffUc: steering, accelerator, brake, passed to KartMovement::PhysicsStep */
     /* 0x0A0 */ float accelInput;
     /* 0x0A4 */ float brakeInput;

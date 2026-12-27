@@ -71,8 +71,8 @@ struct HSD_JObj {
     /* 0x014 */ unsigned int flags;
     /* 0x018 */ struct HSD_DObj *dobj;
     /* 0x01C */ Quat rotate;
-    /* 0x02C */ Vec3 scale;
-    /* 0x038 */ Vec3 translate;
+    /* 0x02C */ Vec scale;
+    /* 0x038 */ Vec translate;
     /* 0x044 */ float mtx[3][4];
     /* 0x074 */ struct Vec *scl;
     /* 0x078 */ void *envelopemtx;

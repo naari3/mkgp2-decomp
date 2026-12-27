@@ -12,7 +12,7 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/CharacterData.h"
 #include "game/types/operator_new.h"
@@ -91,7 +91,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     tireJoints[1] = ResolveJointByName(tires, "cart_tireset_fr_joint");
     tireJoints[2] = ResolveJointByName(tires, "cart_tireset_rl_joint");
     tireJoints[3] = ResolveJointByName(tires, "cart_tireset_rr_joint");
-    Vec3 t;
+    Vec t;
     sprintf(buf, "%s_cart_tire_fl_joint", drivers[character]);
     HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
     HSD_JObjSetTranslate(tireJoints[0], &t);

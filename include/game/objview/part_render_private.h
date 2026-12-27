@@ -7,7 +7,7 @@ struct HSD_DObj;
 extern "C" {
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
-void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
+void PSMTXMultVec(const Mtx, const Vec *, Vec *);
 void PSMTXScale(Mtx, float, float, float);
 void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);

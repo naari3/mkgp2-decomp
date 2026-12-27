@@ -34,8 +34,8 @@ struct clDNBress : clMapEffectParts {
     clNormal3D *fx;
     HSD_JObj *joint;
     float unused20;
-    Vec3f pos;
-    Vec3f dir;
+    Vec pos;
+    Vec dir;
     int randIdx;
     unsigned char sePlaying;
     int cooldown;
@@ -43,7 +43,7 @@ struct clDNBress : clMapEffectParts {
     int phase;              /* the g_dnBressPhaseFrames row of the current step (0 windup, 1 breath, 2 recover); written, never read */
     int timer;
     float unused54;
-    Vec3f unused58;
+    Vec unused58;
     unsigned char hidden;
     int breathFrame;        /* frames into the current breath loop; reseeks the animation at g_dnBressPhaseFrames[1] */
     BressParticle breath[20];   /* the breath puffs (spawn / upd) */

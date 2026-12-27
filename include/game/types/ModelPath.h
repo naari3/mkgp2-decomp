@@ -4,7 +4,7 @@
 #include "game/types/Vec3f.h"
 
 typedef struct ModelPath {
-    const Vec3f *points;
+    const Vec *points;
     int count;
     float speed;
 } ModelPath;

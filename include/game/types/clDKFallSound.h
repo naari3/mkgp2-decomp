@@ -8,7 +8,7 @@ struct HSD_JObj;
 
 /* The DK course's waterfall sound sources (clDKFallSound.cpp). */
 struct clDKFallSound : clMapEffectParts {
-    Vec3f *positions;
+    Vec *positions;
     int count;
     unsigned char playing;
     virtual ~clDKFallSound();

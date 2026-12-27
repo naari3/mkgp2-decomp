@@ -6,7 +6,7 @@
 /* A special collision face of a course as stored: up to four corners (the
  * tables use three) and the corner count. */
 typedef struct SpecialFaceSource {
-    Vec3f vertices[4];
+    Vec vertices[4];
     int count;
 } SpecialFaceSource;
 

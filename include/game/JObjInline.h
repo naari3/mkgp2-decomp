@@ -91,7 +91,7 @@ static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quat *q)
     q->w = jobj->rotate.w;
 }
 
-static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec3 *s)
+static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec *s)
 {
     if (!jobj) {
         __assert("jobj.h", 0x316, "jobj");
@@ -104,7 +104,7 @@ static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec3 *s)
     }
 }
 
-static inline void HSD_JObjGetScale(HSD_JObj *jobj, Vec3 *s)
+static inline void HSD_JObjGetScale(HSD_JObj *jobj, Vec *s)
 {
     if (!jobj) {
         __assert("jobj.h", 0x351, "jobj");
@@ -114,7 +114,7 @@ static inline void HSD_JObjGetScale(HSD_JObj *jobj, Vec3 *s)
     s->z = jobj->scale.z;
 }
 
-static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3 *t)
+static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec *t)
 {
     if (!jobj) {
         __assert("jobj.h", 0x3a9, "jobj");
@@ -127,7 +127,7 @@ static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3 *t)
     }
 }
 
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3 *t)
+static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec *t)
 {
     if (!jobj) {
         __assert("jobj.h", 0x3e4, "jobj");

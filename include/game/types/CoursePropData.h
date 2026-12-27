@@ -4,7 +4,7 @@
 #include "game/types/Vec3f.h"
 
 typedef struct CoursePropData {
-    Vec3f position;
+    Vec position;
     float yaw;
     int kind;
 } CoursePropData;

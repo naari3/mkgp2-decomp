@@ -8,7 +8,7 @@
  * two directions' placement tables. */
 typedef struct CourseDir {
     float *finishLine;          /* 0x00: two points, x y z each */
-    Vec3f *startPos;            /* 0x04 */
+    Vec *startPos;            /* 0x04 */
     float startYaw;             /* 0x08 */
     char *autoDrivePath;              /* 0x0C */
     char *model[4];             /* 0x10 */

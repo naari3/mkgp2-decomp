@@ -62,8 +62,8 @@ unsigned char LakituStart::UpdateCountdown() {
     g_lakituDropStarted = 1;
     clCamera *cam = GetCourseScene3D();
     if (cam) {
-        Vec3f offset, result;
-        Vec3f eye, at, dir;
+        Vec offset, result;
+        Vec eye, at, dir;
         CObj_GetEyePosition(cam, &eye);
         CObj_GetInterest(cam, &at);
         PSVECSubtract(&at, &eye, &dir);
@@ -81,7 +81,7 @@ unsigned char LakituStart::UpdateCountdown() {
         HSD_JObjSetTranslateY(Object_GetRootJObj(this->model), result.y);
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
         HSD_JObjSetTranslateZ(Object_GetRootJObj(this->model), result.z);
-        Vec3f rotation;
+        Vec rotation;
         rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
         HSD_JObjSetRotationY(Object_GetRootJObj(this->model), rotation.y);
     }
@@ -176,7 +176,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
         matrix[0][3] = sx + g_lakituStartOffsetX;
         matrix[1][3] = 0.0f;
         matrix[2][3] = sz + g_lakituStartOffsetZ;
-        Vec3f p;
+        Vec p;
         p.x = sx;
         p.z = sz;
         Terrain_GetGroundHeight(&p, &p.y, 0, 0);

@@ -9,7 +9,7 @@ struct HSD_DObj;
 struct clNormal3D;
 struct clLavaSplash;
 
-typedef Vec3f BoxVec;
+typedef Vec BoxVec;
 struct BoxSlot {
     BoxVec points[3]; BoxVec pos; float rx, ry, rz, t; int delay;  /* rz is never changed from 0 */
     unsigned char visible; char pad[3];

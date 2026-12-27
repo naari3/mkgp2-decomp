@@ -24,7 +24,7 @@ struct SharedRef {
     int id; /* Phase */
     float t;
     unsigned char active;
-    Vec3f pos;
+    Vec pos;
     RefSub subs[5];
 
     inline void SetActive(unsigned char on);

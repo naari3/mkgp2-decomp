@@ -33,7 +33,7 @@ C_REGION_BEGIN
 
 typedef FinalLapBanner LapBannerScene;
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 
 #include "sysdolphin/baselib/debug.h"
@@ -146,7 +146,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
         return;
     }
     clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
-    Vec3 pos = { 0.8f, 0.8f, 0.8f };
+    Vec pos = { 0.8f, 0.8f, 0.8f };
     HSD_JObjSetScale(Object_GetRootJObj(obj), &pos);
     driver = (KartDriver *)drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
 }
@@ -167,9 +167,9 @@ void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
 int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
     float *mtx;
     struct clCamera *cobj;
-    Vec3 at;
-    Vec3 eye;
-    Vec3 dir;
+    Vec at;
+    Vec eye;
+    Vec dir;
 
     if (self->obj == 0) {
         return 0;

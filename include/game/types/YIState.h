@@ -49,7 +49,7 @@ static inline float QuadCross(float edgeX, float posZ, float edgeZ, float posX) 
     return edgeX * posZ - edgeZ * posX;
 }
 
-static inline unsigned char InQuad(const float *q, const Vec3f *p) {
+static inline unsigned char InQuad(const float *q, const Vec *p) {
     float z0, x3, z3, x2, z2, pz, px, x1, z1, x0;
     x0 = q[0]; px = p->x; z0 = q[1]; z1 = q[3]; x1 = q[2]; pz = p->z;
     if ((QuadCross(x1 - x0, pz - z0, z1 - z0, px - x0) <= 0.0f) == 0) {
@@ -70,7 +70,7 @@ static inline unsigned char InQuad(const float *q, const Vec3f *p) {
 }
 
 inline void YIState::Update() {
-    Vec3f pos;
+    Vec pos;
 
     if (!IsRaceStarted()) {
         if (!introSeOn) {

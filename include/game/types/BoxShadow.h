@@ -4,7 +4,7 @@
 #include "game/types/Vec3f.h"
 
 typedef struct BoxShadow {
-    Vec3f pos;
+    Vec pos;
     float scale;
 } BoxShadow;
 

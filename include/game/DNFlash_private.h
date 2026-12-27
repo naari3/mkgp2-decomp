@@ -37,22 +37,22 @@ struct KartDriver;
 #include "game/types/FlashPart.h"
 
 struct TriggerBox {
-    Vec3f a;
-    Vec3f b;
+    Vec a;
+    Vec b;
 };
 
 #include "game/types/clDNFlash.h"
 
 extern "C" {
 #include "game/clGame.h"
-extern const Vec3f g_dnFlashAreaMin[4];
-extern const Vec3f g_dnFlashAreaMax[4];
+extern const Vec g_dnFlashAreaMin[4];
+extern const Vec g_dnFlashAreaMax[4];
 void __assert(const char *file, int line, const char *cond);
 #include "game/clNormal3D.h"
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
+void PSMTXMultVec(float (*m)[4], Vec *src, Vec *dst);
 float *KartDriver_GetKartRootMtx(KartDriver *k);
 float *KartMovement_GetVelocityPtr(KartDriver *k);
 void DebugPrintf(const char *fmt, ...);
@@ -89,7 +89,7 @@ static inline int AreaIndex(float x, float z) {
     return ix + iz * 3;
 }
 
-static inline int AreaIndexV(const Vec3f &p) {
+static inline int AreaIndexV(const Vec &p) {
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {
@@ -110,7 +110,7 @@ static inline int AreaIndexV(const Vec3f &p) {
     return ix + iz * 3;
 }
 
-static inline void GetTranslation(HSD_JObj *jobj, Vec3f *out) {
+static inline void GetTranslation(HSD_JObj *jobj, Vec *out) {
     if (jobj == 0) {
         __assert("jobj.h", 0x3E4, "jobj");
     }

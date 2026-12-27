@@ -25,7 +25,7 @@ public:
     KartDriver *owner;
     TornadoEffect *tornado;
     int kartId,pathId,characterId;
-    Vec3 corners[4];             /* 0x1C: ground probe points (KartPhysics_AlignToGround) */
+    Vec corners[4];             /* 0x1C: ground probe points (KartPhysics_AlignToGround) */
     Vec3c position,previous;
     unsigned char active;
     char reserved65[3];
@@ -56,7 +56,7 @@ public:
     float fallingVelocity;
     unsigned char airborne;
     char reserved16D[3];
-    Vec3 targetPosition,velocity;
+    Vec targetPosition,velocity;
     unsigned char warped;
     char reserved189[3];
     int currentPath,previousPath;

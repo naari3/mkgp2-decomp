@@ -462,28 +462,28 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         tireSetRR = ResolveJointByName(tires, sKPKartJoint3);
 
         {
-            Vec3 v;
+            Vec v;
             sprintf(buf, sKPFmtDriver0, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetFL, &v);
         }
         {
-            Vec3 v;
+            Vec v;
             sprintf(buf, sKPFmtDriver1, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetFR, &v);
         }
         {
-            Vec3 v;
+            Vec v;
             sprintf(buf, sKPFmtDriver2, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetRL, &v);
         }
         {
-            Vec3 v;
+            Vec v;
             sprintf(buf, sKPFmtDriver3, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             HSD_JObjGetTranslation(src, &v);

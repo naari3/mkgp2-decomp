@@ -3,7 +3,7 @@
  * table precedes the compiler-emitted base list and vtable in .data. */
 #include "game/types/clEnemyItemInterface.h"
 #include "game/GameIds.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
 #include "game/types/size_t.h"
@@ -13,7 +13,7 @@ extern "C" {
 int g_deguItemIndex;
 #include "game/KartItem.h"
 /* PhysicsCollisionPrivate.h declares it with const void * parameters. */
-float PSVECDistance(Vec3 *, Vec3 *);
+float PSVECDistance(Vec *, Vec *);
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
@@ -161,7 +161,7 @@ void clEnemyItemDegu::Update() {
             src = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
             dst = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), target);
             dstDriver = dst->ownerKart;
-            Vec3 b, a;
+            Vec b, a;
             Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(kart), &a);
             Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(dstDriver), &b);
             src->target = target;

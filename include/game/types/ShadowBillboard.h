@@ -8,7 +8,7 @@ struct ShadowBillboardSrc;
 typedef struct SBShake {
     int timer;
     int unusedBC;
-    Vec3f offset;
+    Vec offset;
 } SBShake;
 
 /* The camera billboard ShadowBillboard.c drives; _Lerp and _Setters use it too. */
@@ -30,9 +30,9 @@ struct ShadowBillboard {
     /* 0x064 */ float fadeStep;
     /* 0x068 */ int fadeMode;
     /* 0x06C */ int holdMode;
-    /* 0x070 */ Vec3f fixedPosition;
-    /* 0x07C */ Vec3f camPos;
-    /* 0x088 */ Vec3f axis;
+    /* 0x070 */ Vec fixedPosition;
+    /* 0x07C */ Vec camPos;
+    /* 0x088 */ Vec axis;
     /* 0x094 */ float unused94;
     /* 0x098 */ float targetSaturation;
     /* 0x09C */ float saturation;

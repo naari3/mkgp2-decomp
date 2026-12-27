@@ -6,7 +6,7 @@
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MathInline.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 
 extern "C" {
@@ -39,7 +39,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     this->model = new clNormal3D("jyugemu_reverse.dat", 0);
     if (this->model == 0) return;
     clNormal3D_SetAnimLoop(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
-    Vec3 scale = { 0.75f, 0.75f, 0.75f };
+    Vec scale = { 0.75f, 0.75f, 0.75f };
     HSD_JObjSetScale(Object_GetRootJObj(this->model), &scale);
     this->driver = (KartDriver *)driver_; /* the constructor takes a void * (FPv) */
 }
@@ -53,7 +53,7 @@ int JyugemuReverseFlag::Tick() {
     float bob;
     float *matrix;
     clCamera *camera;
-    Vec3 target, eye, direction;
+    Vec target, eye, direction;
     if (!this->model) return 0;
     if (!this->driver) return 0;
     if (!g_jyugemuReverseFlagEnabled) return 0;

@@ -16,7 +16,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -76,7 +76,7 @@ extern void GXSetNumChans(unsigned char n);
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern const Vec3 g_suikaBallFenceEdges[4][2];
+extern const Vec g_suikaBallFenceEdges[4][2];
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 struct InputManager;
@@ -87,7 +87,7 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
-extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius); /* SuikaBallObj.cpp has no header for it */
+extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec *delta, float radius); /* SuikaBallObj.cpp has no header for it */
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
 #include "game/byvalue/VfxSlotMgr_Update.h"
@@ -96,8 +96,8 @@ extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 struct RaceSound; extern RaceSound *g_raceSound;
-Vec3 g_suikaCamEye;
-Vec3 g_suikaCamInterest;
+Vec g_suikaCamEye;
+Vec g_suikaCamInterest;
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
@@ -162,7 +162,7 @@ static const JointSetDesc s_jointSets[3] = {
     { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", g_monteJointNames, 6 },
     { "MH_challenge_poihana.dat", "MH_challenge_poihana_set.dat", g_poihanaJointNames, 8 },
 };
-extern "C" const Vec3 g_suikaBallFenceEdges[4][2] = {
+extern "C" const Vec g_suikaBallFenceEdges[4][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },
     { { 1166.56f, 0.0f, 949.29f }, { 1142.48f, 0.0f, 1045.98f } },
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
@@ -221,9 +221,8 @@ static inline void DrawCardWalls(void)
 /* The goal line's end points and the ball's start height and depth stay
  * named: the pool has the first end point before the second, while the
  * literals of these by-value arguments are numbered last argument first. */
-#include "game/types/Vec.h"
 struct GoalSegment {
-    Vec3 p0, p1, dir, normal;
+    Vec p0, p1, dir, normal;
     GoalSegment(Vec a, Vec b) { Set(a, b); }
     /* From the six coordinates: the two points are locals, filled in order
      * (a's constants are pooled ahead of b's), and go to Set() by value. */
@@ -251,21 +250,21 @@ struct GoalSegment {
 struct GoalLineSet {
     GoalSegment *lines[4];
     int next;
-    GoalLineSet(const Vec3 (*tbl)[2]) {
+    GoalLineSet(const Vec (*tbl)[2]) {
         next = 0;
         for (int i = 0; i < 4; i++) {
             lines[i] = new GoalSegment(tbl[i][0], tbl[i][1]);
         }
     }
 };
-static inline float Gate_Side(GoalSegment *gate, Vec3 *pos)
+static inline float Gate_Side(GoalSegment *gate, Vec *pos)
 {
-    Vec3 rel;
+    Vec rel;
     PSVECSubtract(pos, &gate->p0, &rel);
     return PSVECDotProduct(&rel, &gate->normal);
 }
 
-static inline bool Gate_IsPassed(GoalSegment *gate, Vec3 *pos)
+static inline bool Gate_IsPassed(GoalSegment *gate, Vec *pos)
 {
     if (Gate_Side(gate, pos) > 0.0f) {
         return true;
@@ -273,7 +272,7 @@ static inline bool Gate_IsPassed(GoalSegment *gate, Vec3 *pos)
     return false;
 }
 
-static inline bool GateList_Update(GoalLineSet *list, Vec3 *pos)
+static inline bool GateList_Update(GoalLineSet *list, Vec *pos)
 {
     if (list->next >= 4) {
         return false;
@@ -351,7 +350,7 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 }
 
 /* Deferred code generation emits these in target address order. */
-static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, float kz, float spread)
+static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, float kz, float spread)
 {
     if (IsCardValid()) {
         int i;
@@ -387,7 +386,7 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, fl
 #include "game/RaceGameSetup.h"
 
 clCGameMR::clCGameMR() {
-    Vec3 pos;
+    Vec pos;
     float camA, camB;
 
     courseData = (const MRCourseData *)MiniGame_GetCourseData();
@@ -527,8 +526,8 @@ int clCGameMR::Update()
 {
     InputPlayer *pad;
     float (*mtx)[4];
-    Vec3 delta;
-    Vec3 pos;
+    Vec delta;
+    Vec pos;
 
     if (this->active == 0) {
         this->active = 1;
@@ -711,7 +710,7 @@ void clCGameMR::Draw()
             SuikaSlot *slot = &this->slots[i];
             for (int j = 0; j < slot->count; j++) {
                 if (slot->bufB[j] != 0 && slot->bufA[j] != 0) {
-                    Vec3 v;
+                    Vec v;
                     Quat q;
                     HSD_JObjGetTranslation(slot->bufB[j], &v);
                     HSD_JObjSetTranslate(slot->bufA[j], &v);

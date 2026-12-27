@@ -646,7 +646,7 @@ struct TlutObjData {
 
 #include "game/types/SavedGXState.h"
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 
 
@@ -771,9 +771,9 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
 extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
     float proj[4][4];
     float view[3][4];
-    Vec3 pos;
-    Vec3 up;
-    Vec3 at;
+    Vec pos;
+    Vec up;
+    Vec at;
     float n;
     float f;
     int i;

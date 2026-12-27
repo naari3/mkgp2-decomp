@@ -1,7 +1,7 @@
 #include "game/KartAudioChannel.h"
 #include "game/types/SoundSource.h"
 #include "game/GameIds.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/BootDispatcher.h"
 #include "game/StrPcbDevice.h"
 #include "game/Terrain_FlagsToTypeId.h"
@@ -171,7 +171,7 @@ void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId) {
  *
  * If self->muted == 0 and self->mtx != NULL, every played SE is
  * followed by a positional update (SoundMgr_SetPos) using the translation
- * column of the 3x4 matrix at self->mtx ([3], [7], [11]). The Vec3 is
+ * column of the 3x4 matrix at self->mtx ([3], [7], [11]). The Vec is
  * KartAudioChannel_PlaySE's local, initialised with zeroes (one image in .rodata,
  * kKartAudioZeroPos in symbols.txt, shared by every expansion) and then
  * overwritten component-wise.
@@ -462,7 +462,7 @@ void KartAudioChannel_PlaySE(KartAudioChannel *self, unsigned int mask) {
     if (self->muted == 0) {
         float *mtx = (float *)self->source;
         if (mtx != 0) {
-            Vec3 pos = { 0.0f, 0.0f, 0.0f };
+            Vec pos = { 0.0f, 0.0f, 0.0f };
             pos.x = mtx[3];
             pos.y = mtx[7];
             pos.z = mtx[11];
@@ -476,7 +476,7 @@ static inline void KartAudio_FollowSource(KartAudioChannel *self, unsigned int s
 {
     if (self->source != 0) {
         float *mtx = (float *)self->source;
-        Vec3 pos = { 0.0f, 0.0f, 0.0f };
+        Vec pos = { 0.0f, 0.0f, 0.0f };
         pos.x = mtx[3];
         pos.y = mtx[7];
         pos.z = mtx[11];

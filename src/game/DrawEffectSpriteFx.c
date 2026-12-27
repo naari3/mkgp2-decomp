@@ -30,7 +30,6 @@ C_REGION_BEGIN
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/AnimState.h"
 #include "game/types/KartDriver.h"
-#include "game/types/Vec3.h"
 #include "game/types/TwinYaws.h"
 #include "game/types/CameraView.h"
 #include "game/types/PlayerData.h"
@@ -155,11 +154,11 @@ void CharaPop12_Update(ItemObject *self);
  * twice, billboarded towards the camera at two fixed screen offsets.
  */
 typedef struct TwinOffsets {
-    Vec3 v[3];
+    Vec v[3];
 } TwinOffsets;
 #include "game/Scene3D.h"
 #include "game/cLNormal3DWrap.h"
-extern void PSMTXMultVec(void *m, Vec3 *src, Vec3 *dst); /* dolphin/mtx.h has its own Vec */
+extern void PSMTXMultVec(void *m, Vec *src, Vec *dst); /* dolphin/mtx.h has its own Vec */
 #include "game/clDrawManager.h"
 #include "game/DrawEffectPool.h"
 #include "game/singleton/DrawManager.h"
@@ -1166,7 +1165,7 @@ void KartPair3ArmUpdate(ItemObject *self)
  * list at the camera-transformed anchor (same shape as
  * TwinSpriteOverlay_AddDraw). */
 void CarrotItemEffect_AddDraw(char *self) {
-    Vec3 p = {0.0f, 0.0f, 1.0f};
+    Vec p = {0.0f, 0.0f, 1.0f};
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(), (void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
 }
@@ -1515,7 +1514,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
 }
 
 void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
-    Vec3 p = {0.0f, 0.0f, 1.0f};
+    Vec p = {0.0f, 0.0f, 1.0f};
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(),
                                     TwinSpriteOverlay_Render, self, p.x, p.y, p.z,
@@ -1523,7 +1522,7 @@ void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
 }
 
 /* Screen offsets of the twin overlay sprites; Render copies the first three. */
-const Vec3 g_twinSpriteOffsets[7] = {
+const Vec g_twinSpriteOffsets[7] = {
     {300.0f, -40.0f, 0.0f},
     {340.0f, -100.0f, 0.0f},
     {0.0f, 0.0f, 0.0f},
@@ -1540,12 +1539,12 @@ void TwinSpriteOverlay_Render(void *arg) {
     TwinOffsets offsets;
     float m[4][4];
     float m34[3][4];
-    Vec3 pos;
-    Vec3 o;
-    Vec3 t;
-    Vec3 p;
-    Vec3 at;
-    Vec3 eye;
+    Vec pos;
+    Vec o;
+    Vec t;
+    Vec p;
+    Vec at;
+    Vec eye;
     struct cLNormal3DWrap_Slot *wrap;
     float scaleX;
     float scaleY;

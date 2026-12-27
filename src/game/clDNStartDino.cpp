@@ -26,7 +26,7 @@
 
 typedef float Mtx[3][4];
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/GXChannel.h"
@@ -82,8 +82,8 @@ extern const char lbl_806DB57C[5];
 
 struct Hinoko {
     unsigned char active;
-    Vec3f pos[2];
-    Vec3f dir[2];
+    Vec pos[2];
+    Vec dir[2];
     clNormal3D *model;
     HSD_JObj *joints[3];
     Ember embers[20];
@@ -97,7 +97,7 @@ struct Hinoko {
             model = 0;
         }
     }
-    void SetPos(const Vec3f *p) {
+    void SetPos(const Vec *p) {
         pos[0].x = p[0].x;
         pos[0].y = p[0].y;
         pos[0].z = p[0].z;
@@ -105,7 +105,7 @@ struct Hinoko {
         pos[1].y = p[1].y;
         pos[1].z = p[1].z;
     }
-    void SetDir(const Vec3f *d) {
+    void SetDir(const Vec *d) {
         dir[0].x = d[0].x;
         dir[0].y = d[0].y;
         dir[0].z = d[0].z;
@@ -1192,7 +1192,7 @@ extern const float kEmberScaleBase[3] = {1.0f, 0.2f, 1.0f};
 extern const float kGateShowArea[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
 extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 
-Vec3f g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
+Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
 
 static inline float JObjGetTranslationX(HSD_JObj *jobj) {
     if (jobj == 0) {
@@ -1243,7 +1243,7 @@ static inline float (*JObjGetMtx(HSD_JObj *jobj))[4] {
     return jobj->mtx;
 }
 
-static inline void SetEmberPosition(Ember *ember, const Vec3f *position, float velocityZ) {
+static inline void SetEmberPosition(Ember *ember, const Vec *position, float velocityZ) {
     float half;
     float vx, vy, vz;
     float sx, sy, sz;
@@ -1375,7 +1375,7 @@ clDNStartDino::~clDNStartDino() {
 }
 
 void clDNStartDino::Update() {
-    Vec3f local;
+    Vec local;
     if (gate == 0 || fire == 0) {
         return;
     }
@@ -1521,8 +1521,8 @@ void clDNStartDino::MovePuff(FirePuff *p) {
 }
 
 void clDNStartDino::UpdateVisible() {
-    Vec3f eye;
-    Vec3f challengeEye;
+    Vec eye;
+    Vec challengeEye;
 
     hideFire = 1;
     hideGate = 1;

@@ -5,7 +5,7 @@
 #include "game/types/Vec3.h"
 
 struct PukupukuPlacement {
-    Vec3 pos;
+    Vec pos;
     float bob, yaw, roll, t;
     int timer;
 };
