@@ -13801,8 +13801,8 @@
     "@29": "@eti_800290D8"
   },
   "src/game/ItemAlias.c": {
-    "@133": "@etb_8000B2BC",
-    "@134": "@eti_80023978"
+    "@116": "@etb_8000B2BC",
+    "@117": "@eti_80023978"
   },
   "src/game/ItemObject_Dossun.c": {
     "@138": "@etb_8000B60C",

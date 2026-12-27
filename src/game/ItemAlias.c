@@ -23,10 +23,14 @@
 
 #include "game/types/mem_fns.h"
 
-#include "game/ItemAliasInline.h"
 
 
 struct ItemObject;
+
+/* Defined further down. ItemAlias.h declares the slot lookup with the
+ * callers' unsigned char view, so this file cannot include it. */
+int ItemAlias_DestToSource(int destId, unsigned char *foundOut);
+int ItemAliasTable_LookupSlotIndex(int id);
 
 /* The functions, written last first: with -inline deferred the compiler emits
  * them in reverse order, and inlines the ones defined further down. */
@@ -37,7 +41,7 @@ void ItemTable_PopulateAliasedSlots(void)
 
     for (id = 0x9F; id < 0x115; id++) {
         signed char found;
-        int src = ItemAlias_FindSource(id, &found);
+        int src = ItemAlias_DestToSource(id, (unsigned char *)&found);
         if (found) {
             memcpy(&g_itemClassTable[id], &g_itemClassTable[src], sizeof(ItemClassRow));
         }
@@ -88,9 +92,6 @@ int ItemAliasTable_LookupSlotIndex(int id)
 }
 
 
-/* defined further down; ItemAlias.h has the callers' unsigned char view */
-int ItemAliasTable_LookupSlotIndex(int id);
-
 static inline int ItemAlias_SourceAtIndex(int i) {
     if (i >= 0x9b) {
         return 0;
@@ -104,47 +105,30 @@ int ItemAlias_HitRemapLookup(int srcId) {
 
 
 int ItemAlias_DestToSource(int destId, unsigned char *foundOut) {
-    ItemAliasEntry *p;
     int i;
-    p = g_itemAliasTable;
-    i = 0;
-    {
-        int k;
-        for (k = 0; k < 0x9b; k++) {
-            if (destId == p->flags) {
-                if (foundOut != 0) {
-                    *foundOut = 1;
-                }
-                return g_itemAliasTable[i].source;
+    for (i = 0; i < 0x9b; i++) {
+        if (destId == g_itemAliasTable[i].flags) {
+            if (foundOut != 0) {
+                *foundOut = 1;
             }
-            p++;
-            i += 1;
+            return g_itemAliasTable[i].source;
         }
     }
-    if (foundOut == 0) {
-        return destId;
+    if (foundOut != 0) {
+        *foundOut = 0;
     }
-    *foundOut = 0;
     return destId;
 }
 
 
 int ItemAlias_SourceToDest(int srcId) {
-    ItemAliasEntry *p;
     int i;
-    p = g_itemAliasTable;
-    i = 0;
-    for (;;) {
-        int k;
-        for (k = 0; k < 0x9b; k++) {
-            if (srcId == p->source) {
-                return g_itemAliasTable[i].flags;
-            }
-            p++;
-            i += 1;
+    for (i = 0; i < 0x9b; i++) {
+        if (srcId == g_itemAliasTable[i].source) {
+            return g_itemAliasTable[i].flags;
         }
-        return 0;
     }
+    return 0;
 }
 
 
