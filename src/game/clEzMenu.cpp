@@ -16,7 +16,12 @@
  * base's. The rest of the class data is in the target's order since the unit
  * is built with -inline deferred, which generates the functions from the last
  * to the first; the source therefore starts with the constructor
- * (docs/thread_tips.md, "The order of class tables at the end of a unit"). */
+ * (docs/thread_tips.md, "The order of class tables at the end of a unit").
+ * natural: a constructor that builds the counter
+ * (`fade = std::auto_ptr<clIntCounter>(new clIntCounter)`) and stands after
+ * ~clEzMenu in the source gives every table its place. The static initialiser
+ * then follows ~clEzMenu, not the header functions: one more dropped function,
+ * at the top of the source, is missing. */
 #define CLSCENEINTERFACE_WEAK_TABLE
 #define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clEzMenu.h"

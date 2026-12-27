@@ -8958,6 +8958,17 @@ unit, and a constructor the linker dropped, defined after `~clEzMenu`.
 The data order (tools/data_order.json) is still moved; this is what was
 measured about it (GC/2.6, no `-inline deferred`, `-sym on -RTTI on`).
 
+12-27: with `-inline deferred` the tables come out right when the dropped
+constructor builds the counter (`fade = std::auto_ptr<clIntCounter>(new
+clIntCounter)`) and is generated before `~clEzMenu`: it refers to the
+clSceneInterface, clCounterInterface and clIntCounter tables in that order.
+But then `~clEzMenu` is the last function generated and `__sinit` lands behind
+it; the image has it in a header's section. Whatever was generated last is a
+second dropped function nothing else shows, so the entry stays. An inline
+`~clEzMenu` in the header does not help (its table pulls it in first), nor does
+an Init method in place of the constructor (clSceneInterface's table comes
+first then).
+
 How the compiler orders things, each checked by a scratch compile:
 
 - Tables are written at the end of the unit from a stack: the class whose
@@ -13786,3 +13797,22 @@ PreloadItemResources.c + PreloadEffectResources.c too (one file since 12-27;
 its DATA_ALIGN4_TUS entry in configure.py is gone) and main.cpp (the scene
 table, main() and GameMode_TitleSelect.cpp: four files before 12-27). An 8-byte
 .sbss slot no file defined, next to such a file, was main.cpp's as well.
+
+### An array walked by an offset that is copied from the index (12-27)
+
+clWCSnow::Update and clRBShootingStar::Update (and, by the look of it,
+CoinSystem_Init and CourseEnvironment::Load) walk an array as
+`li j,0; mr off,j; ... add p,base,off; ... addi off,off,size; addi j,j,1`.
+Only a hand-written offset gives that so far (fakematch). About 17,000 forms
+were compiled; what they show about GC/2.6:
+
+- `p = &array[j]` makes the same loop. The compiler's own offset is newer than
+  the function's variables and older than the locals of an inlined function,
+  and newer variables get the better register. So the loop has to stand in the
+  function itself, with p declared before j, to get the image's registers.
+- There `j = 0` is folded into the offset (`li off,0`), when j is set by one
+  constant only. A j that an earlier loop used too keeps the `mr`, but it then
+  counts as a new variable, which swaps it with p.
+- Nothing gave both. The best form is one instruction off in both functions;
+  accessors, references, templates, nested inlines and other index types all
+  fall into the groups above.
