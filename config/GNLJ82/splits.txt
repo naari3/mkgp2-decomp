@@ -1129,18 +1129,10 @@ game/DbgScene_InitAnimSlotArray.cpp:
 	.ctors      start:0x802E8900 end:0x802E8904
 	.bss        start:0x80618C68 end:0x80638068
 
-game/DbgScene_CopyMatrix3x4Transpose.c:
-	.text       start:0x800D2C28 end:0x800D2C8C
-
-game/Mtx_TransposeToMtx44.c:
-	extab       start:0x8000B0C4 end:0x8000B0CC
-	extabindex  start:0x800236B4 end:0x800236C0
-	.text       start:0x800D2C8C end:0x800D2D24
-
 game/MathLib.c:
-	extab       start:0x8000B0CC end:0x8000B1FC
-	extabindex  start:0x800236C0 end:0x80023888
-	.text       start:0x800D2D24 end:0x800D6568
+	extab       start:0x8000B0C4 end:0x8000B1FC
+	extabindex  start:0x800236B4 end:0x80023888
+	.text       start:0x800D2C28 end:0x800D6568
 	.sdata2     start:0x806D5920 end:0x806D5960
 
 game/SpriteSlot.c:

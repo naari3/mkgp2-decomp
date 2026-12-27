@@ -644,8 +644,6 @@ config.libs = [
             Object(Matching, "game/DrawEffectCallbacks.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DrawEffectCoinFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DbgScene_InitAnimSlotArray.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),  #g2
-            Object(Matching, "game/DbgScene_CopyMatrix3x4Transpose.c"),  #g2
-            Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemClassTable.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/ItemModelTables.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/AnimState.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto"]),  #g2
