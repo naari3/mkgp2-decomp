@@ -236,8 +236,9 @@ struct CourseSprKey {
     float x, y, sx, sy, rot, r, g, b, a;
 };
 
+/* A sprite's path in the attract course demo; its keys end at time -1. */
 struct CourseSprTrack {
-    CourseSprKey *keys;
+    const CourseSprKey *keys;
     int id;
     int flags;
 };
@@ -756,7 +757,7 @@ public:
     clACamera *cam;
     LObjList *lobjs;
     clNormal3D *scene;
-    CourseSprTrack *tracks;
+    const CourseSprTrack *tracks;
     unsigned char bgmOn;
     unsigned char active;
     char pad2A[2];
@@ -1752,7 +1753,7 @@ inline void clCSPartsSales::Update() {
         ItemEffectBus_TickTornadoCooldown(this->drivers[n]->itemBus);
     }
     for (i = 0; this->tracks[i].keys != 0; i++) {
-        CourseSprKey *k = this->tracks[i].keys;
+        const CourseSprKey *k = this->tracks[i].keys;
         if (!(this->t < k[0].time)) {
             int id = this->tracks[i].id;
             int flags = this->tracks[i].flags;
@@ -1762,8 +1763,8 @@ inline void clCSPartsSales::Update() {
                     break;
                 }
                 if (!(this->t > k[j].time)) {
-                    CourseSprKey *b = &k[j];
-                    CourseSprKey *a = b - 1;
+                    const CourseSprKey *b = &k[j];
+                    const CourseSprKey *a = b - 1;
                     float f = (this->t - a->time) / (b->time - a->time);
                     this->list->Draw(0, id, flags,
                                 f * (b->x - a->x) + a->x, f * (b->y - a->y) + a->y,
@@ -3621,15 +3622,15 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     }
     if (isEnglishVersion() == 1) {
         if (Backup_IsCardRwAvailable() == 1) {
-            tracks = (CourseSprTrack *)kSprTracksEnCard;
+            tracks = kSprTracksEnCard;
         } else {
-            tracks = (CourseSprTrack *)kSprTracksEnNoCard;
+            tracks = kSprTracksEnNoCard;
         }
     } else {
         if (Backup_IsCardRwAvailable() == 1) {
-            tracks = (CourseSprTrack *)kSprTracksJpCard;
+            tracks = kSprTracksJpCard;
         } else {
-            tracks = (CourseSprTrack *)kSprTracksJpNoCard;
+            tracks = kSprTracksJpNoCard;
         }
     }
     ClRomTable_ClearPaths();
