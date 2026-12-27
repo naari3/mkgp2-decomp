@@ -9,6 +9,7 @@ extern "C" {
 
 /* The update callback of each DrawEffect type, read by the spawn functions. */
 #include "game/DrawEffectSpriteFx.h"
+CameraView g_drawEffectCamera;
 #include "game/DrawEffectBurstFx.h"
 #include "game/KartFootEffect.h"
 #include "game/DrawEffectKartFx.h"
