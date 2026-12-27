@@ -4119,6 +4119,9 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
 
 const PhaseTable g_wheelSpawnPhases = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
 
+/* fakematch (cast): the same register-kept view of &self->target as the
+ * DrawEffectLinks users, as a WheelPairState (not tried without it).
+ * natural: `self->children[i]` without the view */
 void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
 {
     WheelPairState *d = (WheelPairState *)(&self->target);
