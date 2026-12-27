@@ -35,7 +35,7 @@ extern unsigned char ClSound_PlayBgmStream(int, int);
 extern void clStream_fade(int, int);
 
 #include "game/clGame.h"
-unsigned char g_weatherSystemInitialized = 1;
+unsigned char g_weatherFirstUpdatePending = 1;
 WeatherSystem *g_weatherSystem;
 /* the two BGM streams of each cup */
 static const int kBgmIdList_Cup1[2] = { BGM_STG1, BGM_STG1_S };
@@ -122,7 +122,7 @@ WeatherSystem::WeatherSystem(unsigned char kind) {
     duck = 1.0f;
     muted = 0;
     player = -1;
-    g_weatherSystemInitialized = 1;
+    g_weatherFirstUpdatePending = 1;
 }
 
 WeatherSystem::~WeatherSystem() {
@@ -384,9 +384,9 @@ static inline void KartPosition(KartDriver *k, Vec *p) {
     p->z=KartDriver_GetKartRootMtx(k)[11];
 }
 void WeatherSystem::Update() {
-    if (g_weatherSystemInitialized) {
+    if (g_weatherFirstUpdatePending) {
         int i;
-        g_weatherSystemInitialized=0;
+        g_weatherFirstUpdatePending=0;
         for (i=0;i<8;++i) {
             KartDriver *k=RaceSlot_GetDriverPtr(i);
             if (k) {
