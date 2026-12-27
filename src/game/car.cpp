@@ -28,7 +28,8 @@ extern "C" {
 float g_boostBlendLevel;
 float g_boostBlendScale;
 int g_carObjectCount;
-unsigned int g_carObjectList;
+class clCollPlayer;
+clCollPlayer *g_carObjectList;
 int g_coinVoiceAlternate;
 signed char g_coinVoiceAlternateInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
@@ -1049,8 +1050,8 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
  * owned-pointer holders built from tagged new-expressions; the compiler
  * extab destroys the built members/bases when a later ctor throws.
  * Mangled names are bridged in tools/extab_user_renames.json. */
-/* fakematch (cast): g_carObjectList is teSingleton<clCollPlayer>::ms_instance, declared unsigned int and read through this view. natural: clCollPlayer *g_carObjectList. 12-27, lane 1: that emits ShakeWheel and TryStartByCategory ahead of SetReverse. 12-27 16:30, lane 1: main.dol DOES match with `class clCollPlayer; clCollPlayer *g_carObjectList;`, every read written `(g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)` (also in MainUpdate, and in ~clCarObject's `if` with `delete g_carObjectList`, no local l), but the compiler's @N numbering then starts 3 lower, so the extab keys are RISKY (@5200/@5201 become .rodata objects) and the mark stays. An inline accessor in place of the written-out ternary costs 2 numbers per call and its definition 3, and puts the numbering off elsewhere. The file with the natural form: /mnt/project-files/lane1/car.cpp.natural-gCarList. */
-#define gCarList (*(clCollPlayer **)&g_carObjectList)
+/* g_carObjectList is teSingleton<clCollPlayer>::ms_instance; every read
+ * maps a null instance to 0 (the singleton's accessor, written out). */
 
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     int i;
@@ -1374,13 +1375,13 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     driver.p->hitReaction = this;
-    if ((gCarList == 0 ? (clCollPlayer *)0 : gCarList) == 0) {
+    if ((g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList) == 0) {
         new clCollPlayer();
     }
     g_carObjectCount++;
     if (g_gameMode != GAMEMODE_TA) {
         clCarObject *me = this;
-        clCollPlayer *l = gCarList == 0 ? (clCollPlayer *)0 : gCarList;
+        clCollPlayer *l = (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList);
         l->list.push_back(me);
     }
     {
@@ -1398,7 +1399,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     if (g_gameMode != GAMEMODE_TA) {
-        (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->frame = 0;
+        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->frame = 0;
     }
     g_playerCarObject = this;
 }
@@ -1413,14 +1414,13 @@ clCarObject::~clCarObject()
     }
     {
         clCarObject *const me = this;
-        (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->list.remove(me);
+        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->list.remove(me);
     }
     {
-        clCollPlayer *l = gCarList;
-        if ((l == 0 ? (clCollPlayer *)0 : l) != 0) {
+        if ((g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList) != 0) {
             if (--g_carObjectCount <= 0) {
-                delete l;
-                gCarList = 0;
+                delete g_carObjectList;
+                g_carObjectList = 0;
             }
         }
     }
@@ -1621,9 +1621,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->Tick();
     GetInputManager()->GetPlayer(0);
     {
-        clCollPlayer *m;
-        if (g_carObjectList == 0) { m = 0; } else { m = (clCollPlayer *)g_carObjectList; }
-        m->RunCollisionSweep();
+        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->RunCollisionSweep();
     }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
