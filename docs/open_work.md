@@ -810,7 +810,7 @@ is the tail of that file"). Left as autodata:
   the order in which the two address bases and the 0.5 load are created, not
   one expression.
 
-## unk members left in include/game (lanes 1 and 3, 12-23)
+## unk members left in include/game (lanes 1 and 3, 12-23; checked 12-27, unchanged)
 
 Checked 12-23: every remaining `unk` member in include/game has no reader in
 the source, so its use cannot name it. KartMovement.h unk34, unk1C0, unk1D4,
