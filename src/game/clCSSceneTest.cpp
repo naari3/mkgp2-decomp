@@ -31,7 +31,8 @@ class clRankLog;
 #include "game/singleton/RankLog.h"
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
-void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);
+void TaRecord_InsertResult(unsigned short *name, int title, int titleParam, int titleName,
+                           int chara, float time);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"

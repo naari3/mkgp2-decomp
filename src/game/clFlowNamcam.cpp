@@ -38,7 +38,7 @@ struct InputManager;
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 void GXTexModeSync(void);
-void DrawNamCamImage(void *ctx, void *tex, int w, int height, int fmt, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, int, int, int);
+void DrawNamCamImage(void *ctx, void *tex, int w, int height, int fmt, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, int outWidth, int outHeight, int outFormat);
 #include "game/CardCreate_Page.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"

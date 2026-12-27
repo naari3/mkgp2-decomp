@@ -166,7 +166,7 @@ extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int, int);
 /* (still course_update's block; see the note above) */
-int SetCourseParams(int, int, int, int);
+int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetSyncTarget(int);
 bool IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
