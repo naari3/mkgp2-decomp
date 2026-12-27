@@ -18,6 +18,9 @@ struct MnPromptPair {
     void CloseHandle();
     void ShowHandle();
     void ClosePedal();
+    /* Both restart the pedal prompt; they differ only in its label sprite:
+     * type 0 (resource 0x88D, the yes/no window) or type 1 (0x88E, the
+     * message window and the cup trophy). */
     void ShowPedal();
     void ShowPedalAlt();
     void Draw();
