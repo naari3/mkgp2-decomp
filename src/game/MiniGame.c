@@ -691,13 +691,13 @@ void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameF
         won = ((unsigned int)(-coins & ~coins)) >> 31;
     }
     if ((won & 0xff) == 1) {
-        WeatherSystem_OnFinish(1);
+        RaceSound_OnFinish(1);
         if (g_cupId == CUP_RB_CHALLENGE) {
             ClSound_StopGroup(g_characterId + 9);
         }
         SoundMgr_PlaySE(g_nokoNokoResultSounds[characterId][0]);
     } else {
-        WeatherSystem_OnFinish(0);
+        RaceSound_OnFinish(0);
         if (g_cupId == CUP_RB_CHALLENGE) {
             ClSound_StopGroup(g_characterId + 9);
         }

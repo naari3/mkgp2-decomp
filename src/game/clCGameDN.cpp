@@ -97,7 +97,7 @@ inline TimerDisplay::~TimerDisplay() {
         SpriteHandle_Destroy(digits[i]);
     }
 }
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/clCSModel.h"
 
 inline JDCamera::JDCamera(clCamera *s) {
@@ -356,8 +356,8 @@ clCGameDN::clCGameDN() {
     grid = new LandingGrid("mario_coin.dat", "k_kira13.dat", &s_markerPos, s_gridX, s_gridY);
     coinIdx = 0;
     coinCount = 0;
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
     InitRumbleController(0);
@@ -371,9 +371,9 @@ clCGameDN::~clCGameDN() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (g_weatherSystem != 0) {
-        delete g_weatherSystem;
-        g_weatherSystem = 0;
+    if (g_raceSound != 0) {
+        delete g_raceSound;
+        g_raceSound = 0;
     }
     Frame_SetHook(0, 0);
     delete grid;
@@ -773,8 +773,8 @@ int clCGameDN::Update() {
             resultFrames++;
         }
     }
-    if (g_weatherSystem) {
-        g_weatherSystem->Update();
+    if (g_raceSound) {
+        g_raceSound->Update();
     }
     return -2;
 }

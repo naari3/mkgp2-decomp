@@ -1,7 +1,7 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/KartModelFiles.h"
 #include "game/DrawManagerFrame.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
 #include "game/Scene_80164614Private.h"
@@ -297,25 +297,25 @@ unsigned char DemoRace::Tick() {
             if (g_finalRacePosition == 0) {
                 this->flag->SetKartDriver(g_carObjects[0]->GetDriver());
                 KartMovement_ResetOnGoal(g_carObjects[0]->GetDriver());
-                WeatherSystem_OnFinish(1);
+                RaceSound_OnFinish(1);
             } else {
                 KartMovement_ResetOnTimeout(g_carObjects[0]->GetDriver());
-                WeatherSystem_OnFinish(0);
+                RaceSound_OnFinish(0);
             }
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             if (this->time > 60.0f) this->time = 60.0f;
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
-                WeatherSystem_OnFinalLap();
+                RaceSound_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(this->banner);
-            } else WeatherSystem_OnLap();
+            } else RaceSound_OnLap();
             g_lapChangePending = 0;
         }
     }
     clItemBoxManager_Update(ItemBoxManager_Get());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem) g_weatherSystem->Update();
+    if (g_raceSound) g_raceSound->Update();
     if (this->time > 0.0f) this->time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;

@@ -61,7 +61,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
-struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
+struct RaceSound; extern RaceSound *g_raceSound;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
@@ -260,7 +260,7 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
 #include "game/HudManager.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/clNormal3D.h"
 
 
@@ -408,8 +408,8 @@ clCGameDK::clCGameDK() {
     NokoNoko_Init(speed);
     icons = new IconSet(count, s_iconPos);
     shots = new clCGameDKCoin("mario_coin.dat", "k_kira13.dat");
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
 }
@@ -418,9 +418,9 @@ clCGameDK::clCGameDK() {
 
 clCGameDK::~clCGameDK()
 {
-        if (g_weatherSystem != 0) {
-            delete g_weatherSystem;
-            g_weatherSystem = 0;
+        if (g_raceSound != 0) {
+            delete g_raceSound;
+            g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
         delete shots;
@@ -620,8 +620,8 @@ int clCGameDK::Update()
             x3C++;
         }
     }
-    if (g_weatherSystem != 0) {
-        g_weatherSystem->Update();
+    if (g_raceSound != 0) {
+        g_raceSound->Update();
     }
     return -2;
 }

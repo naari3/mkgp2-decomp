@@ -1,10 +1,10 @@
-#ifndef GAME_TYPES_WEATHERSYSTEM_H
-#define GAME_TYPES_WEATHERSYSTEM_H
+#ifndef GAME_TYPES_RACESOUND_H
+#define GAME_TYPES_RACESOUND_H
 
-/* The race BGM / ambience controller g_weatherSystem (0x1B4 bytes,
+/* The race BGM / ambience controller g_raceSound (0x1B4 bytes,
  * game/mapeffect/WeatherSystem.cpp). The constructor fills it, Update runs it
  * once a frame, Command takes the scene's commands. */
-typedef struct WeatherSystem {
+typedef struct RaceSound {
     /* 0x000 */ unsigned char kind;     /* 0 = no BGM */
     /* 0x001 */ unsigned char volume;   /* ClSound_CardVolumeLevel */
     /* 0x002 */ unsigned char pad_002[0x2];
@@ -22,11 +22,11 @@ typedef struct WeatherSystem {
     /* 0x030 */ int player;
     /* 0x034 */ float matrix[8][3][4];
 #ifdef __cplusplus
-    WeatherSystem(unsigned char kind);
-    ~WeatherSystem();
+    RaceSound(unsigned char kind);
+    ~RaceSound();
     void Update();
     void Command(unsigned int cmd, int on);
 #endif
-} WeatherSystem;
+} RaceSound;
 
-#endif /* GAME_TYPES_WEATHERSYSTEM_H */
+#endif /* GAME_TYPES_RACESOUND_H */

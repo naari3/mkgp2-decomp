@@ -49,7 +49,7 @@
 
 #include "game/types/ItemSelect.h"
 
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 
 #include "game/HudManager.h"
 
@@ -393,8 +393,8 @@ clGameSingle::clGameSingle()
     }
     ProcessSystemTick("OK TIME setting!");
     CourseBgm_Load();
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
     g_raceFrameCounterLo2digits = 0;
@@ -498,9 +498,9 @@ clGameSingle::~clGameSingle()
 {
 
         VoiceSystem_Shutdown();
-        if (g_weatherSystem != 0) {
-            delete g_weatherSystem;
-            g_weatherSystem = 0;
+        if (g_raceSound != 0) {
+            delete g_raceSound;
+            g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
         if (this->overlay != 0) {
@@ -707,7 +707,7 @@ int clGameSingle::Update()
             if (!g_raceEnded) {
                 this->hud->ShowTimeUp();
                 g_sceneTransitionTimer = 0x3C;
-                WeatherSystem_OnFinish(0);
+                RaceSound_OnFinish(0);
                 VoiceSystem_StartGoalFanfare();
                 g_nonFirstFinishFlag = 1;
             }
@@ -757,11 +757,11 @@ int clGameSingle::Update()
             this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
                 this->jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
-                WeatherSystem_OnFinish(1);
+                RaceSound_OnFinish(1);
                 PlayStats_OnRace1stPlace_Stub();
                 g_nonFirstFinishFlag = 0;
             } else {
-                WeatherSystem_OnFinish(0);
+                RaceSound_OnFinish(0);
                 g_nonFirstFinishFlag = 1;
             }
             g_carObjects[0]->PlayCoinResultSE(g_finalRacePosition);
@@ -774,10 +774,10 @@ int clGameSingle::Update()
             }
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
-                WeatherSystem_OnFinalLap();
+                RaceSound_OnFinalLap();
                 LapBannerScene_TriggerBannerAnim(this->lapBanner);
             } else {
-                WeatherSystem_OnLap();
+                RaceSound_OnLap();
             }
             clRankLog *stats = RankLog_Get();
             if (stats != 0) {
@@ -795,8 +795,8 @@ int clGameSingle::Update()
     this->hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxManager_Get());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem != 0) {
-        g_weatherSystem->Update();
+    if (g_raceSound != 0) {
+        g_raceSound->Update();
     }
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
         return 2;

@@ -1,4 +1,4 @@
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/clItemBoxManager.h"
 #include "game/WarpZoneQuery.h"
@@ -728,11 +728,11 @@ int clCGameRB::Update()
             if (won) {
                 SetCoinCount(NokoNokoChallenge_GetCoinDivisor()->divisor);
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
-                WeatherSystem_OnFinish(1);
+                RaceSound_OnFinish(1);
             } else {
                 SetCoinCount(0);
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                WeatherSystem_OnFinish(0);
+                RaceSound_OnFinish(0);
             }
             SaveResult(won ? 15 : 0, won);
             g_raceEnded = 1;
@@ -743,8 +743,8 @@ int clCGameRB::Update()
         resultFrames++;
     }
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
-    if (g_weatherSystem) {
-        g_weatherSystem->Update();
+    if (g_raceSound) {
+        g_raceSound->Update();
     }
     return -2;
 }
@@ -1304,9 +1304,9 @@ static inline void RRDestroyRival(RIRival *rival)
 clCGameRB::~clCGameRB()
 {
     {
-        if (g_weatherSystem) {
-            delete g_weatherSystem;
-            g_weatherSystem = 0;
+        if (g_raceSound) {
+            delete g_raceSound;
+            g_raceSound = 0;
         }
         Frame_SetHook(0, 0);
         g_objCollChecker = 0;
@@ -1355,7 +1355,7 @@ static inline int RIGetChara() { return (int)g_characterId; }
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/HudManager.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 
 #include "game/RaceGameSetup.h"
 
@@ -1430,8 +1430,8 @@ clCGameRB::clCGameRB() {
     PreloadItemResources(0x3D);
     PreloadItemResources(0x3E);
     PreloadItemResources(0x6C);
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     SetResourceLoadingFlag(1);
 }

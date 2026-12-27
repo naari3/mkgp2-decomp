@@ -20,8 +20,8 @@ extern void SoundMgr_SetPitch(); /* game/mapeffect/WeatherSystem.h declares it w
 extern unsigned char SoundMgr_IsActive(unsigned int id);
 
 #include "game/Debug.h"
-extern void WeatherSystem_SetDuckLoopCA(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
-extern void WeatherSystem_SetDuckLoopA8(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
+extern void RaceSound_SetDuckLoopCA(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
+extern void RaceSound_SetDuckLoopA8(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
 
 /* Surface sound of a ground type; the list ends with ground 0. */
 typedef struct SurfaceSE {
@@ -87,7 +87,7 @@ void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId) {
     case 0x24:
     case 0x28:
         if (self->muted == 1) {
-            WeatherSystem_SetDuckLoopCA(1);
+            RaceSound_SetDuckLoopCA(1);
         }
         break;
     case 0x1D:
@@ -149,7 +149,7 @@ void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId) {
         break;
     case 0x3C:
         if (self->muted == 1) {
-            WeatherSystem_SetDuckLoopA8(1);
+            RaceSound_SetDuckLoopA8(1);
         }
         break;
     case 0x98:
@@ -200,7 +200,7 @@ void KartItemAudio_StopSEByItemId(KartAudioChannel *self, int itemId) {
     case 0x24:
     case 0x28:
         if (self->muted == 1) {
-            WeatherSystem_SetDuckLoopCA(0);
+            RaceSound_SetDuckLoopCA(0);
         }
         break;
     case 0x21:
@@ -210,7 +210,7 @@ void KartItemAudio_StopSEByItemId(KartAudioChannel *self, int itemId) {
         break;
     case 0x3C:
         if (self->muted == 1) {
-            WeatherSystem_SetDuckLoopA8(0);
+            RaceSound_SetDuckLoopA8(0);
         }
         break;
     case 0x19:

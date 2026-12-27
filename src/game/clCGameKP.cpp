@@ -76,7 +76,7 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *); /* on this unit's Vec3; DrawEffec
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"
 extern float g_raceTimeRemaining;
-struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
+struct RaceSound; extern RaceSound *g_raceSound;
 
 extern float Saturate_Double(float, float, float); /* with StrPcbDevice.h in place of this copy the unit does not build the same */
 extern float g_koopaFlameScaleMin;
@@ -681,7 +681,7 @@ struct PlayerDriver : KartDriver {
 #include "game/types/TornadoEffect.h"
 #include "game/types/KartAudioChannel.h"
 #include "game/HudManager.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/EffectHandle.h"
 #include "game/types/CastleDebris.h"
 #include "game/types/DemoVfx.h"
@@ -913,8 +913,8 @@ clCGameKP::clCGameKP() {
     skydome = env->ResolveJointInSlot0("KP_castle_kp01_skydome_joint");
     skycloud = env->ResolveJointInSlot0("KP_castle_kp03_skycloud_joint");
     particles = new clCGameKPCoin("mario_coin.dat", "k_kira13.dat");
-    if (g_weatherSystem == 0) {
-        g_weatherSystem = new WeatherSystem(1);
+    if (g_raceSound == 0) {
+        g_raceSound = new RaceSound(1);
     }
     InitRumbleController(0);
     SetResourceLoadingFlag(1);
@@ -936,9 +936,9 @@ clCGameKP::clCGameKP() {
 clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete particles;
     DestroyRumbleController();
-    if (g_weatherSystem != 0) {
-        delete g_weatherSystem;
-        g_weatherSystem = 0;
+    if (g_raceSound != 0) {
+        delete g_raceSound;
+        g_raceSound = 0;
     }
     Frame_SetHook(0, 0);
     SetCourseScene3D(0);
@@ -1620,7 +1620,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 rival->StartPose();
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
                 scene->SetMode(1);
-                WeatherSystem_OnFinish(0);
+                RaceSound_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }
             SaveResult(coins, defeated);
@@ -1648,8 +1648,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         CoinVec_Copy(&eye2, &eye);
         VfxSlotMgr_Update(&eye2, &at2);
     }
-    if (g_weatherSystem != 0) {
-        g_weatherSystem->Update();
+    if (g_raceSound != 0) {
+        g_raceSound->Update();
     }
     RumbleUpdate();
     return -2;

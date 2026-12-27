@@ -34,7 +34,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     this->model = 0;
     this->phase = 1.0f;
     this->timer = 180;
-    WeatherSystem_SetReverseWarning(0);
+    RaceSound_SetReverseWarning(0);
     this->state = 0;
     this->model = new clNormal3D("jyugemu_reverse.dat", 0);
     if (this->model == 0) return;
@@ -117,9 +117,9 @@ void JyugemuReverseFlag::SetState(unsigned char state_) {
     }
 
     if (state_ == 1) {
-        WeatherSystem_SetReverseWarning(1);
+        RaceSound_SetReverseWarning(1);
     } else {
-        WeatherSystem_SetReverseWarning(0);
+        RaceSound_SetReverseWarning(0);
     }
     this->state = state_;
 }

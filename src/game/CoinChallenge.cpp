@@ -278,7 +278,7 @@ typedef clInputInterface InputPlayer;
 #include "game/types/clCamera.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clShadow.h"
-#include "game/types/WeatherSystem.h"
+#include "game/types/RaceSound.h"
 #include "game/types/LakituStart.h"
 #include "game/types/CourseEnvironment.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -463,16 +463,16 @@ clCGameYI::clCGameYI() {
     int highRound=(g_roundIndex>=4) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound],1);
     CoinSystem_RespawnWaitingCoins();
-    if(!g_weatherSystem) g_weatherSystem=new WeatherSystem(1);
+    if(!g_raceSound) g_raceSound=new RaceSound(1);
     SetResourceLoadingFlag(1);
 }
 
 #include "game/RaceGameTeardown.h"
 
 clCGameYI::~clCGameYI() {
-    if (g_weatherSystem != 0) {
-        delete g_weatherSystem;
-        g_weatherSystem = 0;
+    if (g_raceSound != 0) {
+        delete g_raceSound;
+        g_raceSound = 0;
     }
     Frame_SetHook(0, 0);
     delete scene;
@@ -615,7 +615,7 @@ int clCGameYI::Update() {
             ++resultFrames;
         }
     }
-    if (g_weatherSystem) g_weatherSystem->Update();
+    if (g_raceSound) g_raceSound->Update();
     return -2;
 }
 
