@@ -289,7 +289,7 @@ extern "C" {
 
 float KartMovement::GetWheelDrop(int i) {
     const KartParamSet *r = config;
-    float v = wheelValues[i];
+    float v = wheelCompression[i];
     float d = v - r->driveWheelRadius;
     if (i < 2) {
         d = v - r->wheelRadius;
@@ -323,16 +323,16 @@ unsigned char KartMovement::TryJump(float f) {
     float zero;
 
     n = 0;
-    if (wheelFlags[0] == 1) {
+    if (wheelGrounded[0] == 1) {
         n++;
     }
-    if (wheelFlags[1] == 1) {
+    if (wheelGrounded[1] == 1) {
         n++;
     }
-    if (wheelFlags[2] == 1) {
+    if (wheelGrounded[2] == 1) {
         n++;
     }
-    if (wheelFlags[3] == 1) {
+    if (wheelGrounded[3] == 1) {
         n++;
     }
     if (n <= 1 || liftVelocity.y > (zero = 0.0f)) {
@@ -635,10 +635,10 @@ void KartMovement::CollisionUpdate() {
                         if (speed > maxSpeed) speed = maxSpeed;
                         this->speedCurve.progress = speed;
                         int count = 0;
-                        if (this->wheelFlags[0] == 1) count = 1;
-                        if (this->wheelFlags[1] == 1) ++count;
-                        if (this->wheelFlags[2] == 1) ++count;
-                        if (this->wheelFlags[3] == 1) ++count;
+                        if (this->wheelGrounded[0] == 1) count = 1;
+                        if (this->wheelGrounded[1] == 1) ++count;
+                        if (this->wheelGrounded[2] == 1) ++count;
+                        if (this->wheelGrounded[3] == 1) ++count;
                         if (count > 1 && !(this->liftVelocity.y > 0.0f)) {
                             this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
                             SetJumpNormal(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
@@ -738,8 +738,8 @@ void KartMovement::UpdateSuspension() {
         return;
     }
     for (i = 0; i < 4; i++) {
-        float v = this->wheelValues[i];
-        if (this->wheelFlags[i] == 1) {
+        float v = this->wheelCompression[i];
+        if (this->wheelGrounded[i] == 1) {
             SuspParam *p = &g_suspParams[i >> 1];
             float *tgt = &p->target;
             float d = *tgt - v;
@@ -754,7 +754,7 @@ void KartMovement::UpdateSuspension() {
                     v = *tgt;
                 }
             }
-            this->wheelValues[i] = v;
+            this->wheelCompression[i] = v;
             this->elems[i].y += v;
         }
     }
@@ -818,7 +818,7 @@ void KartMovement::UpdateGroundContact() {
         float h, compression;
         Vec n;
         Vec *corner = &this->elems[i];
-        this->wheelFlags[i] = 1;
+        this->wheelGrounded[i] = 1;
         TransformCorner(corner, &this->orientation, (Vec *)&this->config->box[i]);
         h = 0.0f;
         if (Terrain_GetGroundHeightWithPenetration(corner, &h, &n, 0, 20.0f) == 1) {
@@ -827,7 +827,7 @@ void KartMovement::UpdateGroundContact() {
                 if (compression >= 0.0f) {
                     if (compression > g_suspParams[i >> 1].limit) {
                         compression = g_suspParams[i >> 1].limit;
-                        this->wheelFlags[i] = 0;
+                        this->wheelGrounded[i] = 0;
                         h = corner->y;
                     } else {
                         contact = 1;
@@ -846,16 +846,16 @@ void KartMovement::UpdateGroundContact() {
                     float delta = clearance - d;
                     if (lift < delta) lift = delta;
                     h = corner->y;
-                    this->wheelFlags[i] = 1;
-                } else { this->wheelFlags[i] = 0; h = corner->y; }
+                    this->wheelGrounded[i] = 1;
+                } else { this->wheelGrounded[i] = 0; h = corner->y; }
             }
         } else {
             DebugPrintf("fall out 2\n");
             h = this->elems[i].y;
-            compression = this->wheelValues[i];
+            compression = this->wheelCompression[i];
         }
         this->elems[i].y = h;
-        this->wheelValues[i] = compression;
+        this->wheelCompression[i] = compression;
     }
     for (int j = 0; j < 4; j++) this->elems[j].y += lift;
     if (contact == 1) {
@@ -1045,10 +1045,10 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     Scale(this->movementOffset, this->movementOffset.decay);
     this->yawThresholdExceeded = 0;
     if (this->hitTimer > 0) --this->hitTimer;
-    if (this->wheelFlags[0] == 0) wheelsOff = 1;
-    if (this->wheelFlags[1] == 0) ++wheelsOff;
-    if (this->wheelFlags[2] == 0) ++wheelsOff;
-    if (this->wheelFlags[3] == 0) ++wheelsOff;
+    if (this->wheelGrounded[0] == 0) wheelsOff = 1;
+    if (this->wheelGrounded[1] == 0) ++wheelsOff;
+    if (this->wheelGrounded[2] == 0) ++wheelsOff;
+    if (this->wheelGrounded[3] == 0) ++wheelsOff;
     if (wheelsOff == 4) this->airborne = 1;
     else {
         if (this->airborne == 1) this->landed = 1;
@@ -1427,10 +1427,10 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; unk24C = 1.0f; unk250 = 0.0f;
     unk1C0 = 0.0f; landed = 0;
     groundNormal.Set(0.0f, 1.0f, 0.0f);
-    wheelFlags[0] = 1; wheelValues[0] = g_suspParams[0].target;
-    wheelFlags[1] = 1; wheelValues[1] = g_suspParams[0].target;
-    wheelFlags[2] = 1; wheelValues[2] = g_suspParams[1].target;
-    wheelFlags[3] = 1; wheelValues[3] = g_suspParams[1].target;
+    wheelGrounded[0] = 1; wheelCompression[0] = g_suspParams[0].target;
+    wheelGrounded[1] = 1; wheelCompression[1] = g_suspParams[0].target;
+    wheelGrounded[2] = 1; wheelCompression[2] = g_suspParams[1].target;
+    wheelGrounded[3] = 1; wheelCompression[3] = g_suspParams[1].target;
     supportPoint.Set(0.0f, 0.0f, 0.0f);
     liftVelocity.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;
