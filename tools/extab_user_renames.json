@@ -307,14 +307,13 @@
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor"
   },
-  "src/game/SpriteAnimParamBlock.cpp": {
+  "src/game/SpriteAnimHandle.cpp": {
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
+    "SetFlag__6SpriteFi": "SpriteAnim_SetFlag",
     "Load__6SpriteFiUcPs": "SpriteAnim_Load",
     "Release__6SpriteFv": "SpriteAnim_Release",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "Flush__16SpriteAnimHandleFv": "SpriteAnimHandle_Flush",
-    "extab_SpriteAnimParamBlock_Reload": "@etb_8001CDA4",
-    "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
@@ -4684,13 +4683,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806CF8D8"
-  },
-  "src/game/SpriteGroupCreate.cpp": {
-    "Release__6SpriteFv": "SpriteAnim_Release",
-    "SetFlag__6SpriteFi": "SpriteAnim_SetFlag",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/HomingMarker.cpp": {
     "GetKartRootMtx__10KartDriverFv": "KartDriver_GetKartRootMtx",

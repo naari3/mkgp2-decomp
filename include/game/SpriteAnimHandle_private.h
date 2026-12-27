@@ -16,29 +16,17 @@ struct SpriteAnimHandle {
     short keys[50];
     short params[50];
     ~SpriteAnimHandle();
-#ifndef SPRITE_HANDLE_OUTLINE
-    SpriteAnimHandle(int resource) : sprite(0) {
-        sprite = new Sprite(resource, 1, 0);
-        short *src = sprite->data->params;
-        for (int i = 0; i < 50; ++i) {
-            keys[i] = src[i];
-            params[i] = src[i];
-            if (src[i] == -1) break;
-        }
-    }
-    SpriteAnimHandle(const int *source) : sprite(0) {
-        int resource = *source;
-        sprite = new Sprite(resource, 1, 0);
-        short *src = sprite->data->params;
-        for (int i = 0; i < 50; ++i) {
-            keys[i] = src[i];
-            params[i] = src[i];
-            if (src[i] == -1) break;
-        }
-    }
-#else
     SpriteAnimHandle(int resource);
-#endif
+    /* Fill keys and params from the sprite's own list. (Reload expands this;
+     * the constructor has the loop written out.) */
+    void LoadKeys() {
+        short *src = sprite->data->params;
+        for (int i = 0; i < 50; ++i) {
+            keys[i] = src[i];
+            params[i] = src[i];
+            if (src[i] == -1) break;
+        }
+    }
     void Flush();
 #ifdef __cplusplus
     void SetKey(int key, int param);

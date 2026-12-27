@@ -74,10 +74,8 @@ int sResultSceneMarkerId = 118;
 
 #include "game/types/clCSPartsInerface.h"
 
-#define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 #include "game/SpriteGroupCreate.h"
-extern "C" void SpriteAnimHandle_Destroy(struct SpriteAnimHandle *h, int flag);
 
 static inline float Lerp(float a, float b, float r) {
     float d = b - a;

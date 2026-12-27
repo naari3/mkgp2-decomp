@@ -12,7 +12,6 @@
 #include "game/CSParts.h"
 #include "game/clGame.h"
 
-#define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 #include "game/PCBCheck.h"
 

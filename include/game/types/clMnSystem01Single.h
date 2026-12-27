@@ -25,7 +25,7 @@ extern "C" {
 #include "game/clGame.h"
 extern int g_cardMode;
 void card_force_backup_now(void);
-unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
+bool PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
 void clMnSetting_SetCup(clMnSetting *mgr, int cup);
 clMnTaskInterface *clMnBackTask_Create(int id);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);

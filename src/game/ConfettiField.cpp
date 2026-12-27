@@ -37,7 +37,6 @@ struct Confetti {
     int color;
 };
 
-#define CONFETTIFIELD_RAND
 #include "game/types/ConfettiField.h"
 
 #include <dolphin/gx/GXStruct.h>

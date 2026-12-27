@@ -1,0 +1,141 @@
+/*
+ * SpriteAnimHandle (a Sprite with a cached copy of its animation parameters)
+ * and the small helpers behind it, 0x8023EF38..0x8023F76C: create a sprite
+ * once, whether the card can be used, the VS bonus setting. -inline deferred:
+ * the functions are written in reverse address order.
+ */
+#include "game/sprite/Sprite.h"
+#include "game/types/Sprite.h"
+#include "game/types/SpriteAnimData.h"
+#include "game/SpriteAnimHandle_private.h"
+#include "game/SpritePairOwner.h"
+#include "game/types/SpriteResourceId.h"
+extern "C" {
+#include "game/types/BackupData.h"
+#include "game/PCBCheck.h"
+#include "game/types/PcbLinkSlot.h"
+}
+#include "game/SpriteGroupCreate.h"
+
+/* The VS bonus setting: this cabinet's link status, or the saved setting
+ * while the link is not ready. */
+unsigned char VsBonus_IsEnabled(void) {
+    if (PcbSlot_IsReadyByIndex(0)) {
+        return PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus != 0;
+    } else {
+        return g_backupData.vsBonus;
+    }
+}
+
+/* Whether the card can be used now, from the saved settings and this
+ * cabinet's link status. */
+unsigned char IsCardValid(void) {
+    BackupData *p = &g_backupData;
+    int state = p->region;
+
+    if (state == 2) {
+        return 0;
+    }
+    if (state == 1) {
+        if (p->cardRw == 0) {
+            return 0;
+        }
+        if (p->cardRwAvailable == 0) {
+            return 0;
+        }
+        if (p->cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 && (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
+            PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
+    if (!*self) {
+        *self = new Sprite(resource->id, 1, 0);
+        (*self)->SetPos(x, y);
+        (*self)->SetFlag(enabled);
+    }
+}
+
+void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y) {
+    if (*out == 0) {
+        *out = new SpriteAnimHandle(*resource);
+        (*out)->sprite->SetPos(x, y);
+        (*out)->sprite->SetFlag(mode);
+    }
+}
+
+SpriteAnimHandle::SpriteAnimHandle(int resource) : sprite(0) {
+    sprite = new Sprite(resource, 1, 0);
+    short *src = sprite->data->params;
+    for (int i = 0; i < 50; ++i) {
+        keys[i] = src[i];
+        params[i] = src[i];
+        if (src[i] == -1) break;
+    }
+}
+
+SpriteAnimHandle::~SpriteAnimHandle() {
+    Flush();
+    if (sprite) {
+        delete sprite;
+        sprite = 0;
+    }
+}
+
+void SpriteAnimHandle::Flush() {
+    if (sprite) {
+        for (int i = 0; i < 50; ++i) {
+            if (keys[i] == -1) break;
+            if (params[i] != keys[i]) {
+                sprite->SetAnimParam(params[i], keys[i]);
+                params[i] = keys[i];
+            }
+        }
+        sprite->Release();
+    }
+}
+
+void SpriteAnimHandle::Reload(int resource) {
+    Flush();
+    if (sprite) {
+        sprite->Load(resource, 1, 0);
+        LoadKeys();
+    }
+}
+
+void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
+    int i;
+
+    if (sprite) {
+        for (i = 0; i < 50; i++) {
+            if (keys[i] == -1) {
+                break;
+            }
+            if (oldParam == params[i]) {
+                sprite->SetAnimParam(oldParam, newParam);
+                params[i] = newParam;
+                break;
+            }
+        }
+    }
+}
+
+void SpriteAnimHandle::SetKey(int key, int param) {
+    int i;
+
+    if (sprite) {
+        for (i = 0; i < 50; i++) {
+            if (keys[i] == -1) {
+                break;
+            }
+            if (key == keys[i]) {
+                sprite->SetAnimParam(params[i], param);
+                params[i] = param;
+                break;
+            }
+        }
+    }
+}

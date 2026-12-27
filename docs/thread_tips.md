@@ -1477,7 +1477,7 @@ EnemyParamAux.c, KartInfoPanel.cpp (5 units, owns its kinds table now),
 UISeHelpers.c (+ the three UI_PlaySe units), ItemTables.c (8 item table
 accessors), CoinMilage.cpp (CoinBonus, AddCoinsFromExtraStage, CoinReward,
 CoinMilestoneTable: imamura/CoinMilage.cpp by its debug string), clCpop.cpp
-(+ TextRow_SetAlpha, FlowFaderI_ctor), SpriteGroupCreate.cpp (+ CreateOnce,
+(+ TextRow_SetAlpha, FlowFaderI_ctor), SpriteAnimHandle.cpp (+ CreateOnce,
 IsCardValid, CardSlotFlag), RaceDigitList.cpp (+ RaceFloatListInsert,
 RaceDigitPositions), CupRoundTable.c (its getters moved out of
 GlyphLookup.c), CollisionFile.cpp, clButtonLamp.cpp (StatusOutput_Update +
@@ -5858,7 +5858,7 @@ the C++ conversion first.
   `x[i + 1].field` next to `x[i].other`, or a constructor argument stored
   through a cast into the first array element.
 
-- 12-23, more done: SpriteAnimHandle destructor (SpriteAnimParamBlock.cpp;
+- 12-23, more done: SpriteAnimHandle destructor (SpriteAnimHandle.cpp;
   its users still call SpriteAnimHandle_Destroy(x, 1) and can become
   `delete x` with the `__dt__16SpriteAnimHandleFv` key), TextRow constructor
   (clCpop.cpp; the vector member constructs itself, no stores for it),

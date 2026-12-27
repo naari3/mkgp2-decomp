@@ -2816,7 +2816,7 @@ game/PlayerDataCard.cpp:
 	extabindex  start:0x800280A0 end:0x800280D0
 	.text       start:0x801D43C4 end:0x801D5C88
 
-game/PlayerData_AllCupsCleared3rd.c:
+game/PlayerData_AllCupsCleared3rd.cpp:
 	.text       start:0x801D5C88 end:0x801D5D68
 
 game/card2.cpp:
@@ -3707,15 +3707,10 @@ game/ItemSelectChildSprite.cpp:
 	.data       start:0x804EE618 end:0x804EE638
 	.sdata2     start:0x806DBDA8 end:0x806DBDC8
 
-game/SpriteAnimParamBlock.cpp:
-	extab       start:0x8001CD94 end:0x8001CDD4
-	extabindex  start:0x8002AF14 end:0x8002AF5C
-	.text       start:0x8023EF38 end:0x8023F444
-
-game/SpriteGroupCreate.cpp:
-	extab       start:0x8001CDD4 end:0x8001CE24
-	extabindex  start:0x8002AF5C end:0x8002AF8C
-	.text       start:0x8023F444 end:0x8023F76C
+game/SpriteAnimHandle.cpp:
+	extab       start:0x8001CD94 end:0x8001CE24
+	extabindex  start:0x8002AF14 end:0x8002AF8C
+	.text       start:0x8023EF38 end:0x8023F76C
 
 game/LapDispControls.cpp:
 	extab       start:0x8001CE24 end:0x8001CEE4

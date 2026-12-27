@@ -17,7 +17,6 @@ void operator delete(void *p) throw();
 #include "game/types/Vec2.h"
 
 #include "game/types/Sprite.h"
-#define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 
 #include "game/types/TextManager.h"

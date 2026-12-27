@@ -19,7 +19,6 @@
  * "no symbol" are expanded everywhere; their names are guesses.
  */
 #define PCBCHECK_OWNER
-#define ALLCUPSCLEARED3RD_INT
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"

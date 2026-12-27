@@ -55,7 +55,7 @@ void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
-unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
+bool PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int round);
 }
 

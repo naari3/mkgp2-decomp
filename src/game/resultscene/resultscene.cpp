@@ -539,7 +539,7 @@ struct ResultParamsSprite {
 extern "C" {
 #include "game/clGame.h"
 
-unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
+unsigned char IsCardValid(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int);
 /* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();

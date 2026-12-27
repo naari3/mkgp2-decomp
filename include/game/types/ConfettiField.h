@@ -5,11 +5,13 @@
  * The confetti that falls over the attract demo, the accolade screen, the
  * challenge result and the ending: 72 spinning quads, game/ConfettiField.cpp.
  * 0x24 bytes. The scenes `new` one and call its Update and Draw.
- *
- * game/ConfettiField.cpp defines CONFETTIFIELD_RAND (and declares the two
- * random tables) for the inline table readers.
  */
 struct Confetti;
+
+extern "C" {
+extern float g_randTable48[];
+extern float g_randTable64[64];
+}
 
 struct ConfettiField {
     int rand64Idx;       /* position in the 64-entry random table */
@@ -26,7 +28,6 @@ struct ConfettiField {
     ~ConfettiField();
     void Draw();
     void Update();
-#ifdef CONFETTIFIELD_RAND
     float Rand48() {
         if (++rand48Idx >= 48) {
             rand48Idx = 0;
@@ -39,7 +40,6 @@ struct ConfettiField {
         }
         return g_randTable64[rand64Idx];
     }
-#endif
 };
 
 #endif /* GAME_TYPES_CONFETTIFIELD_H */
