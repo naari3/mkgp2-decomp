@@ -280,9 +280,26 @@ clFlowRoulette::~clFlowRoulette()
     SpriteHandle_ResetAll();
 }
 
+static inline void RandomState_Step(RandomState *roll) {
+    int item;
+    if (--roll->counter == 0 && roll->active != 1) {
+        do {
+            item = roll->table[Rand15() % roll->count].id;
+            switch (item) {
+            case -2: item = roll->unlocked[1]; break;
+            case -3: item = roll->unlocked[2]; break;
+            case -4: item = roll->unlocked[0]; break;
+            case -5: item = roll->unlocked[3]; break;
+            case -6: item = roll->unlocked[4]; break;
+            }
+        } while (item == roll->last);
+        roll->last = item;
+        roll->counter = 6;
+    }
+}
+
 /* clFlowRoulette::Update @ 0x801CBD58 */
 int clFlowRoulette::Update() {
-    clFlowRoulette *cursor;
     int i;
     RumbleUpdate();
     ++this->ticks;
@@ -314,35 +331,18 @@ int clFlowRoulette::Update() {
             SetRumbleOutput(0, 1);
         }
     }
-    /* Both loops walk the object four bytes at a time; written as this->random[i]
-     * and this->groups[i] they compile differently (tried 2026-12-25). */
-    for (i = 0, cursor = this; i < 3; ++i, cursor = (clFlowRoulette *)((char *)cursor + 4)) {
-        RandomState *roll = cursor->random[0];
+    for (i = 0; i < 3; ++i) {
+        RandomState_Step(this->random[i]);
         int item, value;
-        if (--roll->counter == 0 && roll->active != 1) {
-            do {
-                item = roll->table[Rand15() % roll->count].id;
-                switch (item) {
-                case -2: item = roll->unlocked[1]; break;
-                case -3: item = roll->unlocked[2]; break;
-                case -4: item = roll->unlocked[0]; break;
-                case -5: item = roll->unlocked[3]; break;
-                case -6: item = roll->unlocked[4]; break;
-                }
-            } while (item == roll->last);
-            roll->last = item;
-            roll->counter = 6;
-        }
-        item = cursor->random[0]->last;
-        cursor->groups[0]->SetKey(0x13b9, Item_GetIconSprite(item, 0));
+        item = this->random[i]->last;
+        this->groups[i]->SetKey(0x13b9, Item_GetIconSprite(item, 0));
         value = Item_GetOverlayIcon(item);
-        cursor->groups[0]->SetKey(0x1e1d, value < 0 ? -1 : value + 0x1e1d);
+        this->groups[i]->SetKey(0x1e1d, value < 0 ? -1 : value + 0x1e1d);
         value = Item_GetTier(item);
-        cursor->groups[0]->SetKey(0x17a4, value < 0 ? -1 : value + 0x17a3);
+        this->groups[i]->SetKey(0x17a4, value < 0 ? -1 : value + 0x17a3);
     }
-    clFlowRoulette *animCursor;
-    for (i = 0, animCursor = this; i < 5; ++i, animCursor = (clFlowRoulette *)((char *)animCursor + 4)) {
-        if (animCursor->groups[0]) animCursor->groups[0]->sprite->AdvanceAnim(0.0165f);
+    for (i = 0; i < 5; ++i) {
+        if (this->groups[i]) this->groups[i]->sprite->AdvanceAnim(0.0165f);
     }
     SpriteHandle_RecomputeCull(this->sprite[0]);
     SpritePairOwner_Tick(this->child.payload);

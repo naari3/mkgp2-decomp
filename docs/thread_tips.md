@@ -13338,3 +13338,23 @@ unit uses its .data pool, so an unread table at the start is no obstacle.
 The number of objects matters: DrawEffectKartFx.c's burst spawner needed three
 separate `static const Vec` colours. One array of three, `static` or not, has
 its address loaded on its own; three objects are reached from the pool base.
+
+### An object walked by hand (`cursor = (T *)((char *)cursor + 4)`) (12-27, fable thread)
+
+`for (i = 0, cursor = this; ...; cursor = (T *)((char *)cursor + 4))` with
+`cursor->x[0]`, or an `offset += sizeof(T)` beside the counter, is
+`x[i]`: the compiler makes the walking pointer itself. When the index form
+gives the right instructions with the counter and the pointer in each other's
+register (it had been noted as "compiles differently" in four files), the loop
+or its body was an inlined function:
+
+- the whole loop in an inline taking the object: Rumble.cpp (Rumble_Tick),
+  clFlowItem.cpp (RefillChoice_InitTexts);
+- the body in an inline, its `continue`s being `return`s:
+  clCSPartsContPlayerBT.cpp (SetTeam), clFlowRoulette.cpp (RandomState_Step);
+- index form alone, no other change: FlowPanel.cpp, PathManager.cpp
+  (`&self->entries[i]`), clRBShootingStar.cpp, clEzMenu.cpp (there the local
+  order counted: the counter declared after the colour).
+
+An offset local that only advances with the counter also hides a parameter
+nobody needs (clRBShootingStar's updateMatrices).

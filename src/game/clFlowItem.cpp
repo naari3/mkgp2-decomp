@@ -1036,6 +1036,15 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     for (q = 0; q < 5; ++q)
         SpriteHandle_RecomputeCull(self->sprites[q]);
 }
+static inline void RefillChoice_InitTexts(RefillChoice *choice) {
+    for (int i = 0; i < 4; ++i) {
+        choice->text[i] = new TextManager;
+        choice->text[i]->SetTexture("");
+        choice->text[i]->advance = (-1.0f);
+        choice->text[i]->ApplyAlign();
+    }
+}
+
 
 extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     SpriteGroup_CreateOrInit(&self->groups[8], &sItemSelectGroup8Id, 1, 55.0f, 245.0f);
@@ -1058,16 +1067,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
         choice->resource = 0x13be;
     }
     choice->groups[0]->sprite->alpha = 0.0f;
-    int i;
-    /* A text[i] index or a TextManager ** walk changes the code: the target
-     * steps a RefillChoice pointer by one slot and stores through text[0]. */
-    RefillChoice *cursor = choice;
-    for (i = 0; i < 4; ++i, cursor = (RefillChoice *)((char *)cursor + 4)) {
-        cursor->text[0] = new TextManager;
-        cursor->text[0]->SetTexture("");
-        cursor->text[0]->advance = (-1.0f);
-        cursor->text[0]->ApplyAlign();
-    }
+    RefillChoice_InitTexts(choice);
     choice->phase = 0;
     choice->active = 1;
     self->resultCode = 0;
