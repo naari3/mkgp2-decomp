@@ -760,7 +760,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
     case clCSSceneCardBrowse::PAGE_BASIC:
         if (MenuInput_Get()) {
             int dir = MenuInput_Get()->dir;
-            if (dir == 1) {
+            if (dir == INPUT_STEP_NEXT) {
                 if (this->volume < 4) {
                     UiSE_CursorMove();
                     this->volume++;
@@ -770,7 +770,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
                     unsigned char v = this->volume;
                     if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
                 }
-            } else if (dir == -1) {
+            } else if (dir == INPUT_STEP_PREV) {
                 if (this->volume != 0) {
                     UiSE_CursorMove();
                     this->volume--;
@@ -794,12 +794,12 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
     case clCSSceneCardBrowse::PAGE_ITEM:
         if (MenuInput_Get()) {
             int dir = MenuInput_Get()->dir;
-            if (dir == 1) {
+            if (dir == INPUT_STEP_NEXT) {
                 UiSE_CursorMove();
                 this->selItem++;
                 if (this->selItem >= 60) this->selItem = 0;
                 this->blink2 = 0.0f;
-            } else if (dir == -1) {
+            } else if (dir == INPUT_STEP_PREV) {
                 UiSE_CursorMove();
                 this->selItem--;
                 if (this->selItem < 0) this->selItem = 59;

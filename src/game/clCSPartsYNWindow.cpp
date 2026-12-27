@@ -460,11 +460,11 @@ bool clCSPartsYNWindow::IsReady()
         return 1;
     }
     if (this->cur == 0) {
-        if (GetInputManager()->GetPlayer(0)->IsPressed(0x20)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_PLUS)) {
             Select(this, 1);
         }
     } else {
-        if (GetInputManager()->GetPlayer(0)->IsPressed(0x10)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_MINUS)) {
             Select(this, 0);
         }
     }

@@ -438,7 +438,7 @@ void clStaffrollTask::Update() {
             Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, 0x2afc, 0);
         }
     }
-    if ((GetInputManager()->GetPlayer(0)->IsPressed(0x2000) || GetInputManager()->GetPlayer(0)->IsPressed(0x100)) &&
+    if ((GetInputManager()->GetPlayer(0)->IsPressed(0x2000) || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL)) &&
         fade < 0.0f) {
         if (clStream_IsPlaying(BGM_SYS_END)) clStream_fade(BGM_SYS_END, 1);
         fade = 0.0f;

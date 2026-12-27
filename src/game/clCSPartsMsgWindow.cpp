@@ -123,7 +123,7 @@ void clCSPartsMsgWindow::Update()
         this->sx = 1.0f;
         this->sy = 1.0f;
         this->fade = 1.0f;
-        if (this->t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(0x100) ||
+        if (this->t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
             GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
             this->state = STATE_CLOSE;
             this->t = 0.0f;
