@@ -22,8 +22,7 @@ C_REGION_BEGIN
 struct DrawEffect;
 void DrawEffect_SetTerrainTypes(struct DrawEffect *fx, signed char, signed char);
 void DrawEffect_SetWarpTransit(struct DrawEffect *fx, int);
-unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);
-int Terrain_FlagsToTypeId(unsigned int);
+#include "game/ItemGroundProbe.h"
 #ifdef __MWERKS__
 struct DrawEffect *DrawEffect_SpawnWithDescriptor(int, Vec);
 #else
@@ -99,8 +98,7 @@ extern struct clDrawManager *g_drawManager;
 extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *fx, int on);
 extern void DrawEffect_SetAverageTireStrength(struct DrawEffect *fx, float l, float r);
 extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
-extern void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
-extern void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
+#include "game/KartItem.h"
 extern float Object_GetJObjRotationY(struct clNormal3D *obj);
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)

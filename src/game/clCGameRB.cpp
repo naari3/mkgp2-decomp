@@ -578,7 +578,7 @@ extern "C" {
 extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 
 #include "game/CourseEnvironment.h"
-extern void DrawEffect_TickAndCull();
+#include "game/DrawEffectPool.h"
 #include "game/car.h"
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
