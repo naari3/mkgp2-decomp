@@ -95,16 +95,16 @@ void clRsCardT1::CheckErrors() {
     switch (card_rw_get_substate()) {
     case CARDCMD_WRITE:
     case CARDCMD_PRINT:
-        if (kart->layout != FLOWMSG_SAVING) {
-            kart->Close();
-            FlowPanel_SetLayout(kart.get(), FLOWMSG_SAVING);
+        if (message->layout != FLOWMSG_SAVING) {
+            message->Close();
+            FlowPanel_SetLayout(message.get(), FLOWMSG_SAVING);
         }
         break;
     case CARDCMD_EJECT_START:
     case CARDCMD_EJECT:
-        if (kart->layout != FLOWMSG_TAKE_CARD) {
-            kart->Close();
-            FlowPanel_SetLayout(kart.get(), FLOWMSG_TAKE_CARD);
+        if (message->layout != FLOWMSG_TAKE_CARD) {
+            message->Close();
+            FlowPanel_SetLayout(message.get(), FLOWMSG_TAKE_CARD);
         }
         break;
     }
