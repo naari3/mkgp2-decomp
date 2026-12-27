@@ -27,6 +27,6 @@ struct clKPBubble : clMapEffectParts {
     int selected;
     BoxSlot *slots;
     int count;
-    clKPBubble(HSD_JObj *);
+    clKPBubble(HSD_JObj *root);
 };
 #endif /* GAME_TYPES_CLKPBUBBLE_H */

@@ -50,7 +50,7 @@ unsigned char CardSession_PollFsmStatus(void);
 unsigned char CardSavedata_LoadShadow_TriggerUnused(void);
 int CardRW_GetSubState(void);
 #ifndef SCI2CARDRW_OWNER /* its callers ignore the result and pass an int */
-void card_save_trigger(int);
+void card_save_trigger(int rewrite);
 #endif
 unsigned char CardPrintJob_TickFontTransfer(void);
 unsigned char CardPrintJob_KickFontTransfer(void);
