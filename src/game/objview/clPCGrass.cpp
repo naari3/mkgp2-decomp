@@ -43,7 +43,7 @@ void clPCGrass::Update() {
     for (i=0; i<count; i++) {
         if (models[i]) {
             n=0;
-            root=Archive_GetRootJObj(models[i]);
+            root=Object_GetRootJObj(models[i]);
             for (j=JObjChild(root); j; j=JObjNext(j)) {
                 if (n & 1) HSD_JObjSetScaleY(j, odd);
                 else HSD_JObjSetScaleY(j, even);

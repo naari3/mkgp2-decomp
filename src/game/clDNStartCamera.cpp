@@ -17,8 +17,8 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     hidden = 0;
     cam = new clNormal3D("DNA_cameraman_a.dat", 0);
     flash = new clNormal3D("ef_camflash.dat", 1);
-    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(flash), 1);
-    HSD_JObjSetFlags(Archive_GetRootJObj(flash), 0x200);
+    JObjTree_SetMObjBufferPreset(Object_GetRootJObj(flash), 1);
+    HSD_JObjSetFlags(Object_GetRootJObj(flash), 0x200);
     clNormal3D_SetAnimLoop(cam, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (at) {
         cam->SetJObjPositionX(JObjGetTranslationX(at));
@@ -111,7 +111,7 @@ void clDNStartCamera::Draw() {
         return;
     }
     Object_RenderJObjTree(cam, 7);
-    GXChannel ch(Archive_GetRootJObj(flash), HSD_JObjGetDObj(Archive_GetRootJObj(flash)), 0x40000000, 1);
+    GXChannel ch(Object_GetRootJObj(flash), HSD_JObjGetDObj(Object_GetRootJObj(flash)), 0x40000000, 1);
     for (int i = 0; i < 6; i++) {
         if (flashes[i].fp.active) {
             PSMTXScale(m, flashes[i].fp.scale, flashes[i].fp.scale, flashes[i].fp.scale);

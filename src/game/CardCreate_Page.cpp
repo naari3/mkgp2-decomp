@@ -2390,7 +2390,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             if (CameraAvailable_Get() && img->active) {
                 void *handle;
                 char info[0x10];
-                if (NamCam_GetImageHandle(&handle, 0) == 1) {
+                if (NamCam_PollImage(&handle, 0) == 1) {
                     NamCam_LoadImage(handle, img->buf, info);
                     img->loaded = 1;
                 }
@@ -2398,7 +2398,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         } else {
             if (CameraAvailable_Get() && img->active) {
                 void *handle;
-                NamCam_GetImageHandle(&handle, 0);
+                NamCam_PollImage(&handle, 0);
             }
         }
         pl = InputMgr_GetPlayer(GetInputManager(), 0);

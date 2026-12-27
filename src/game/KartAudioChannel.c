@@ -172,7 +172,7 @@ void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId) {
  * If self->muted == 0 and self->mtx != NULL, every played SE is
  * followed by a positional update (SoundMgr_SetPos) using the translation
  * column of the 3x4 matrix at self->mtx ([3], [7], [11]). The Vec3 is
- * KartAudio_Play's local, initialised with zeroes (one image in .rodata,
+ * KartAudioChannel_PlaySE's local, initialised with zeroes (one image in .rodata,
  * kKartAudioZeroPos in symbols.txt, shared by every expansion) and then
  * overwritten component-wise.
  *

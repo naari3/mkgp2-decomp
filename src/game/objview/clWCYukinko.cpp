@@ -216,7 +216,7 @@ void clWCYukinko::Update() {
 
 static inline void DrawParticles(Owner *o, float (*view)[4], int& i) {
     YukinkoParticle *p;
-        GXChannel ch(Archive_GetRootJObj(o->model), HSD_JObjGetDObj(Archive_GetRootJObj(o->model)), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(o->model), HSD_JObjGetDObj(Object_GetRootJObj(o->model)), 0x40000000, 1);
         Mtx m;
         for (i = 0; i < 60; i++) {
             p = &o->particles[i];

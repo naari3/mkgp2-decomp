@@ -162,7 +162,7 @@ DemoVfx::DemoVfx() {
     int i;
 
     model = new clNormal3D(sHinokoModel, 1);
-    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
+    JObjTree_SetMObjBufferPreset(Object_GetRootJObj(model), 1);
     roots[0] = ResolveJointByName(model, "_hinoko_o_joint");
     roots[1] = ResolveJointByName(model, "_hinoko_r_joint");
     roots[2] = ResolveJointByName(model, "_hinoko_y_joint");

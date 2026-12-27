@@ -617,7 +617,7 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
     }
     bus = kart->itemBus;
     ItemEffectBus_ApplyItemEventSet(bus, this->item, 0);
-    TornadoEffect_ApplyItemVisual_Secondary(effect, this->item, 1);
+    TornadoEffect_SetSecondaryItemVisual(effect, this->item, 1);
     if (item == 0x6b || item == 0x102) {
         ItemEffectBus_OrMask(bus, 0x20000000000ULL);
     }
@@ -657,7 +657,7 @@ void SteerMgr::SetHold(int hold) { this->hold = hold; }
 void SteerMgr::ClearItem() {
     ItemEffectBus *bus = kart->itemBus;
     ItemEffectBus_ApplyItemEventClear(bus, item);
-    TornadoEffect_ApplyItemVisual_Primary(effect, item);
+    TornadoEffect_ClearItemVisual(effect, item);
     item = 0;
     timer = 0;
     scale = 1.0f;

@@ -1277,7 +1277,7 @@ inline void clCSPartsNamcam::Update() {
     }
     cam = this->cam;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
-        if (NamCam_GetImageHandle(&handle, 0) == 1) {
+        if (NamCam_PollImage(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
         }
@@ -1793,13 +1793,13 @@ inline void clCSPartsSales::Update() {
             if (this->t == kDemoItemEvents[i].time) {
                 if (kDemoItemEvents[i].set) {
                     ItemEffectBus_ApplyItemEventSet(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item, 1);
-                    TornadoEffect_ApplyItemVisual_Secondary(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item, 1);
+                    TornadoEffect_SetSecondaryItemVisual(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item, 1);
                     if (kDemoItemEvents[i].item == 50) {
                         this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.20943947f;
                     }
                 } else {
                     ItemEffectBus_ApplyItemEventClear(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item);
-                    TornadoEffect_ApplyItemVisual_Primary(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item);
+                    TornadoEffect_ClearItemVisual(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item);
                     if (kDemoItemEvents[i].item == 50) {
                         this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
                     }
@@ -3270,7 +3270,7 @@ void clCSPartsNamcam2::Update() {
     }
     cam = this->cam;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
-        if (NamCam_GetImageHandle(&handle, 0) == 1) {
+        if (NamCam_PollImage(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
         }

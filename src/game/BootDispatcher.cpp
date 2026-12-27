@@ -101,8 +101,8 @@ unsigned char g_bootStatsOverlay;
 CardTaskManager *g_cardTaskManager;
 unsigned char g_cardRwAvailable;
 unsigned char g_cameraAvailable;
-unsigned char g_serviceLatchAux96;
-unsigned char g_serviceLatchAux97;
+unsigned char g_cardRwCheckFailed;
+unsigned char g_cameraCheckFailed;
 unsigned char g_cardRwOff;
 unsigned char g_cameraOff;
 BootTimer *g_bootTimer;
@@ -144,8 +144,9 @@ void CameraOff_Set(int value) {
     }
 }
 
-void ServiceLatchAux97_Set(unsigned char value) {
-    g_serviceLatchAux97 = value;
+/* Set when the boot camera check times out; nothing reads it. */
+void CameraCheckFailed_Set(unsigned char value) {
+    g_cameraCheckFailed = value;
 }
 
 void CameraAvailable_Set(unsigned char enable) {
@@ -167,8 +168,9 @@ void CardRwOff_Set(int value) {
     g_cardRwOff = g_cardRwAvailable != 0 ? value : 1;
 }
 
-void ServiceLatchAux96_Set(unsigned char value) {
-    g_serviceLatchAux96 = value;
+/* Set when the boot card reader check fails; nothing reads it. */
+void CardRwCheckFailed_Set(unsigned char value) {
+    g_cardRwCheckFailed = value;
 }
 
 void CardRwAvailable_Set(unsigned char enable) {
@@ -492,8 +494,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     g_cameraAvailable=0;
     g_cameraOff=1;
     g_cardRwOff=1;
-    g_serviceLatchAux96=0;
-    g_serviceLatchAux97=0;
+    g_cardRwCheckFailed=0;
+    g_cameraCheckFailed=0;
     HSD_InitComponent(component);
     VIWaitForRetrace(); VIWaitForRetrace();
     g_bootTimer=(BootTimer *)Alloc(4);

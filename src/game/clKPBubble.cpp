@@ -54,8 +54,8 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     if (!modelA || !modelB || !archive) return;
     Object_SetJObjScaleXYZ(modelA,3.0f,3.0f,3.0f);
     Object_SetJObjScaleXYZ(modelB,3.0f,3.0f,3.0f);
-    HSD_JObjSetFlags(Archive_GetRootJObj(archive), JOBJ_BILLBOARD);
-    nodes = HSD_JObjGetDObj(Archive_GetRootJObj(modelB));
+    HSD_JObjSetFlags(Object_GetRootJObj(archive), JOBJ_BILLBOARD);
+    nodes = HSD_JObjGetDObj(Object_GetRootJObj(modelB));
     for (d = nodes; d; d = d->next) HSD_DObjSetFlags(d,1);
     for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) ++count;
     if (count == 0) return;
@@ -223,7 +223,7 @@ void clKPBubble::Draw() {
         }
     }
 
-    GXChannel ch(Archive_GetRootJObj(archive), HSD_JObjGetDObj(Archive_GetRootJObj(archive)), 0x40000000, 1);
+    GXChannel ch(Object_GetRootJObj(archive), HSD_JObjGetDObj(Object_GetRootJObj(archive)), 0x40000000, 1);
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (i = 0; i < 10; i++) {

@@ -346,7 +346,7 @@ struct JointSet {
  */
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
-        cam->AddObject(Archive_GetRootJObj(suikaBall->obj));
+        cam->AddObject(Object_GetRootJObj(suikaBall->obj));
     }
 }
 

@@ -114,7 +114,7 @@ RainScreen::RainScreen() {
     clNormal3D *m = new clNormal3D("rain_l.dat", 0);
     model = m;
     if (m != 0) {
-        jobj = Archive_GetRootJObj(model);
+        jobj = Object_GetRootJObj(model);
         i = 0;
         HSD_JObjSetFlags(jobj, JOBJ_BILLBOARD);
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {

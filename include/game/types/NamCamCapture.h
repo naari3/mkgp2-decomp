@@ -42,7 +42,7 @@ struct NamCamCapture {
 
         if (CameraAvailable_Get() != 0) {
             if (active != 0) {
-                if (NamCam_GetImageHandle(&handle, 0) == 1) {
+                if (NamCam_PollImage(&handle, 0) == 1) {
                     NamCam_LoadImage(handle, tex, &out);
                     ready = 1;
                 }

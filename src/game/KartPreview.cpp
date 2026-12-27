@@ -515,7 +515,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);
         }
         clNormal3D_SetAnimLoop(bonePose, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(bonePose), Archive_GetRootJObj(driver), 0.0f, 0);
+        ObjectTree_BlendOrCopy_Timed(driver, Object_GetRootJObj(bonePose), Object_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
             kart->SetFlags(0x40000000, 0);
             driver->SetFlags(0x40000000, 0);
@@ -590,7 +590,7 @@ void clCSKartModel::Animate() {
             anim = this->anims[1];
         }
         clNormal3D_SetAnimLoop(this->bonePose, this->frame, anim, 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(this->driver, Archive_GetRootJObj(this->bonePose), Archive_GetRootJObj(this->driver), 0.0f, 0);
+        ObjectTree_BlendOrCopy_Timed(this->driver, Object_GetRootJObj(this->bonePose), Object_GetRootJObj(this->driver), 0.0f, 0);
         Object_DriveAnimMatrix(this->driver);
         if (this->ponytail) {
             clNormal3D_Exec(this->ponytail);

@@ -148,7 +148,7 @@ void NokoNoko::Draw() {
     if (this->model2 != NOKO_MODEL_NONE) {
         g_nokonokoModels[this->model2]->SetAnimFrame(this->frame2);
         clNormal3D_Exec(g_nokonokoModels[this->model2]);
-        ObjectTree_BlendOrCopy_Timed(g_nokonokoModels[this->model], Archive_GetRootJObj(g_nokonokoModels[this->model2]), Archive_GetRootJObj(g_nokonokoModels[this->model]), this->blend, Archive_GetRootJObj(g_nokonokoModels[this->model]));
+        ObjectTree_BlendOrCopy_Timed(g_nokonokoModels[this->model], Object_GetRootJObj(g_nokonokoModels[this->model2]), Object_GetRootJObj(g_nokonokoModels[this->model]), this->blend, Object_GetRootJObj(g_nokonokoModels[this->model]));
     }
     if (this->model == NOKO_MODEL_KNOCKED) {
         Object_SetColorAlphaOnly(g_nokonokoModels[this->model], 1.0f - this->frame / 60.0f, 0);

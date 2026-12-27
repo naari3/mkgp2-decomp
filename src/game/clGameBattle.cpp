@@ -537,7 +537,6 @@ clGameBattle::~clGameBattle() {
         ProcessSystemTick("all rom free!");
     }
 }
-/* ==== VSMode_FrameUpdate ==== */
 
 /* sdata symbols referenced from asm */
 /*

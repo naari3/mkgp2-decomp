@@ -195,8 +195,8 @@ int KartTireFX::ApplyAndRender() {
         HSD_JObjSetRotationX(this->rotRR, this->rearSpin);
     }
     this->ShowGearStageJObjs();
-    HSD_JObjSetMtxDirty(Archive_GetRootJObj(this->model));
-    HSD_JObjCheckDependAll(Archive_GetRootJObj(this->model));
+    HSD_JObjSetMtxDirty(Object_GetRootJObj(this->model));
+    HSD_JObjCheckDependAll(Object_GetRootJObj(this->model));
     Object_RenderJObjTree(this->model, 7);
     return 1;
 }

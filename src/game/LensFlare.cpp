@@ -105,7 +105,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     MObjDefaultClass_Restore();
     if (model) {
         Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
-        for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
+        for (dobj = HSD_JObjGetDObj(Object_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
                 MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                 dobjs[dobjCount] = dobj;
@@ -147,7 +147,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
         MObjDefaultClass_Restore();
         if (model) {
             Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
-            for (dobj = HSD_JObjGetDObj(Archive_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
+            for (dobj = HSD_JObjGetDObj(Object_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 if (dobjCount < 10) {
                     MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                     dobjs[dobjCount] = dobj;

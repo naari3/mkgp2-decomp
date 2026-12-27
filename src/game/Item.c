@@ -1156,7 +1156,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
 struct ItemUseStats;
 void ItemObject_DecrementCategoryBudget(ItemObject *item) {
     if (item != 0) {
-        ItemCategoryBudget_Decrement(item->common.driver->itemStats, item->kind);
+        ItemUseStats_DecrementForItem(item->common.driver->itemStats, item->kind);
     }
 }
 

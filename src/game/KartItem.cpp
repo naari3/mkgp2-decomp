@@ -1964,7 +1964,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
             clNormal3D *anim = obj->parts[obj->currentState];
             ScopedTimer timer(24);
             obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, anim);
-            { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+            { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
             float end;
             if (obj->currentState == KARTANIM_WIN)
                 end = GetCharacterDataEntry(obj->chara)->winAnimEnd;
@@ -1976,9 +1976,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
             obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->hitDir]);
             if (obj->localPlayer) {
                 obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[0]);
-                { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); };
+                { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->returnBlend, Object_GetRootJObj(obj->driver)); };
             } else {
-                { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
             };
             if ((obj->returnBlend += obj->speed) >= 1.0f) {
                 obj->currentState = 0;
@@ -1993,25 +1993,25 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     ScopedTimer blendTimer(24);
                     if (obj->localPlayer) {
                         obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->previousState]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->stateBlend, Archive_GetRootJObj(obj->driver)); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->stateBlend, Object_GetRootJObj(obj->driver)); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
                     obj->stateBlend += obj->blendStep;
                 } else {
                     ScopedTimer copyTimer(24);
                     clNormal3D_Exec(obj->parts[obj->currentState]);
                     obj->other->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[obj->currentState]);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                 }
             } else {
                 ScopedTimer timer(24);
                 obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->turnBank + obj->hitDir]);
                 if (obj->localPlayer) {
                     obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->currentState]);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); };
+                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->returnBlend, Object_GetRootJObj(obj->driver)); };
                 } else {
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                 };
                 obj->returnBlend += obj->speed;
                 if (obj->returnBlend >= 1.0f) {
@@ -2029,9 +2029,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     ScopedTimer blendTimer(24);
                     if (obj->localPlayer) {
                         obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->turnTransition, Object_GetRootJObj(obj->driver)); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
                     float step = 0.1f;
                     float value = obj->turnTransition + step;
@@ -2039,7 +2039,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     if (value >= 1.0f) obj->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                 }
             } else if (0.9f < obj->turnBlend) {
                 obj->turnBank = 10;
@@ -2050,9 +2050,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     ScopedTimer blendTimer(24);
                     if (obj->localPlayer) {
                         obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->turnTransition, Object_GetRootJObj(obj->driver)); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
                     float step = 0.1f;
                     float value = obj->turnTransition + step;
@@ -2060,7 +2060,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     if (value >= 1.0f) obj->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                 }
             } else if (obj->turnBlend < (-0.9f)) {
                 obj->turnBank = 15;
@@ -2071,9 +2071,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     ScopedTimer blendTimer(24);
                     if (obj->localPlayer) {
                         obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->turnTransition, Object_GetRootJObj(obj->driver)); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
                     float step = 0.1f;
                     float value = obj->turnTransition + step;
@@ -2081,7 +2081,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     if (value >= 1.0f) obj->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                 }
             } else {
                 ScopedTimer timer(24);
@@ -2090,9 +2090,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     ScopedTimer blendTimer(24);
                     if (obj->localPlayer) {
                         obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->turnBank + obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), 1.0f - obj->turnTransition, Archive_GetRootJObj(obj->driver)); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), 1.0f - obj->turnTransition, Object_GetRootJObj(obj->driver)); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                     };
                     float value = obj->turnTransition - 0.1f;
                     obj->turnTransition = value;
@@ -2102,7 +2102,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                     }
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
                 }
             }
         }
@@ -2329,7 +2329,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     }
     self->freezeAnim = 1;
     self->animation->DriveAnimAndSkin(30.0f, 0.0f, self->parts[0]);
-    ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), Archive_GetRootJObj(self->driver), 0.0f, 0);
+    ObjectTree_BlendOrCopy_Timed(self->driver, Object_GetRootJObj(self->animation), Object_GetRootJObj(self->driver), 0.0f, 0);
     HeapStats_DumpForTag("model", heap);
     self->wheel[0] = ResolveJointByName(self->model, mario_cart_tire_fl_joint[characterId]);
     self->wheel[1] = ResolveJointByName(self->model, mario_cart_tire_fr_joint[characterId]);
@@ -2420,7 +2420,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     if (g_raceCamera) {
         self->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
         clShadow *camera = g_raceCamera;
-        camera->AddObject(Archive_GetRootJObj(self->shadow));
+        camera->AddObject(Object_GetRootJObj(self->shadow));
     } else
         self->shadow = 0;
     self->accessory = 0;
@@ -2438,7 +2438,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
 
 static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
-    ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, 0.0f, 0);
+    ObjectTree_BlendOrCopy_Timed(self->driver, Object_GetRootJObj(self->animation), to, 0.0f, 0);
 }
 int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode) {
     VoiceSystem_BindKartDriver(slot,id,characterId,this);
@@ -2489,7 +2489,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         }
     }
     this->animation->DriveAnimAndSkin(30.0f, 0.0f, this->parts[0]);
-    BlendRoots(this,Archive_GetRootJObj(this->driver));
+    BlendRoots(this,Object_GetRootJObj(this->driver));
     HeapStats_DumpForTag("model",heap);
     this->wheel[0]=ResolveJointByName(this->model,mario_cart_tire_fl_joint[characterId]);
     this->wheel[1]=ResolveJointByName(this->model,mario_cart_tire_fr_joint[characterId]);
@@ -2571,7 +2571,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         if (mode==2 || mode==3) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
         else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
         clShadow *camera = g_raceCamera;
-        camera->AddObject(Archive_GetRootJObj(this->shadow));
+        camera->AddObject(Object_GetRootJObj(this->shadow));
     } else this->shadow=0;
     this->accessory=new clNormal3D(sBazookaModelFile,0);
     if (this->accessory) {
@@ -2622,7 +2622,7 @@ inline void KartDriver::DetachModel()
 {
     clShadow *camera = g_raceCamera;
     if (camera != 0 && shadow != 0) {
-        camera->DeleteObject(Archive_GetRootJObj(shadow));
+        camera->DeleteObject(Object_GetRootJObj(shadow));
     }
 }
 
@@ -2660,7 +2660,7 @@ KartDriver::~KartDriver()
     RaceSlot_SetDriverPtr((int)(unsigned long)raceSlot, 0);
 }
 
-/* ---- KartDriver::Init (0x80045B50, DisplayStruct_Init) ---- */
+/* ---- KartDriver::Init (0x80045B50) ---- */
 /* Clears the members; both constructors below run it first. */
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"

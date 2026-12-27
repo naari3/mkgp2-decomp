@@ -14,7 +14,7 @@ struct clNormal3D;
 extern "C" {
 #endif
 
-struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
+struct HSD_JObj *Object_GetRootJObj(struct clNormal3D *);
 void JObjTree_TranslateAndMul(struct clNormal3D *object, float u, float v, struct HSD_JObj *jobj);
 void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 void JObj_SetRotationQuat(struct clNormal3D *model, float x, float y, float z);

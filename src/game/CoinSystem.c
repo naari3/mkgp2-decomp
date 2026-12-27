@@ -147,7 +147,7 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        GXChannel ch(Archive_GetRootJObj(g_coinSparkleModel), HSD_JObjGetDObj(Archive_GetRootJObj(g_coinSparkleModel)), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(g_coinSparkleModel), HSD_JObjGetDObj(Object_GetRootJObj(g_coinSparkleModel)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
                 for (i = 0; i < 5; i++) {
@@ -705,7 +705,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
     g_itemCoinModel->SetFlags(0x40000000, 0);
     g_marioCoinModel->SetFlags(0x40000000, 0);
-    HSD_JObjSetFlags(Archive_GetRootJObj(g_coinSparkleModel), 0x200);
+    HSD_JObjSetFlags(Object_GetRootJObj(g_coinSparkleModel), 0x200);
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;
     {

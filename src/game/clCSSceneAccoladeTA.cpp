@@ -41,7 +41,7 @@ struct TextManager;
 #include "game/clCSSceneAccoladeTA_types.h"
 #include "game/ChoicePanelInline.h"
 
-void DrawResultSprite(int layer, float x, float y, float alpha, int resource, int flags);
+#include "game/misc3d/Draw2D.h"
 /* Shared tables nothing here reads. */
 #include "game/popup_tables.h"
 /* The cup and course title sprites, the values of CSPartsResultStage.cpp's
@@ -98,8 +98,8 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
     Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, 0x152F, 0);
-    DrawResultSprite(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
-    DrawResultSprite(1, 173.0f, 132.0f, alpha, 0x1530, 0);
+    Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
+    Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, 0x1530, 0);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
             digits[i]->Start();
@@ -157,9 +157,9 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         }
     }
     if (rank == 0) {
-        DrawResultSprite(1, 298.0f, 363.0f, alpha, 0x153D, 0);
-        DrawResultSprite(1, 504.0f, 363.0f, alpha, 0x153E, 0);
-        DrawResultSprite(1, 320.0f, 362.0f, alpha, 0x153F, 0);
+        Draw2D_SpriteAlpha(1, 298.0f, 363.0f, alpha, 0x153D, 0);
+        Draw2D_SpriteAlpha(1, 504.0f, 363.0f, alpha, 0x153E, 0);
+        Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, 0x153F, 0);
     }
 }
 RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0), state(0), timer(0), done(0) {

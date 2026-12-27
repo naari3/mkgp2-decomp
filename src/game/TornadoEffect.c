@@ -56,13 +56,13 @@ typedef union { float m[4][4]; float f[16]; } TEMtx;
 
 /* Callers stand in front of their callees in this file. */
 #ifdef __MWERKS__
-void TornadoEffect_ApplyItemVisual_Primary(); /* TE_ReapplyCompact passes two arguments */
+void TornadoEffect_ClearItemVisual(); /* TE_ReapplyCompact passes two arguments */
 #else
-void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq);
+void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item, int eq);
 #endif
 void TornadoEffect_TriggerShadowArea(TornadoEffect *e);
-void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag);
-void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag);
+void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag);
+void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag);
 void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned char reset);
 void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out);
 void TornadoEffect_SetSquashY(TornadoEffect *e, float y);
@@ -210,8 +210,8 @@ static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag)
     e->secondaryVisualState = r;
 }
 
-/* ApplyItemVisual_Compact's steps, as inlined at the end of Primary (the
- * self-call there passes no eq). */
+/* TornadoEffect_SetPrimaryItemVisual's steps, as inlined at the end of
+ * TornadoEffect_ClearItemVisual (the self-call there passes no eq). */
 static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
 {
     int prev = e->primaryItem;
@@ -222,9 +222,9 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
 
     if (prev != -1) {
 #ifdef __MWERKS__
-        TornadoEffect_ApplyItemVisual_Primary(e, prev);
+        TornadoEffect_ClearItemVisual(e, prev);
 #else
-        TornadoEffect_ApplyItemVisual_Primary(e, prev, 0); /* eq is never read */
+        TornadoEffect_ClearItemVisual(e, prev, 0); /* eq is never read */
 #endif
     }
     e->primaryItem = item;
@@ -290,7 +290,7 @@ void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
     e->shadowAreaFrames = 2;
 }
 
-void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
+void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
 {
     int prev = e->primaryItem;
     int eq = item == prev;
@@ -299,7 +299,7 @@ void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
     int r2;
 
     if (prev != -1) {
-        TornadoEffect_ApplyItemVisual_Primary(e, prev, eq);
+        TornadoEffect_ClearItemVisual(e, prev, eq);
     }
     e->primaryItem = item;
     r = 0;
@@ -357,14 +357,14 @@ void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
     }
 }
 
-void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag)
+void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
 {
     int prev = e->secondaryItem;
     int eq = item == prev;
     unsigned char same = eq != 0;
     int r;
     if (prev != -1) {
-        TornadoEffect_ApplyItemVisual_Primary(e, prev, eq);
+        TornadoEffect_ClearItemVisual(e, prev, eq);
     }
     e->secondaryItem = item;
     r = 0;
@@ -459,7 +459,7 @@ void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int fla
 
 /* Undoes the visual state of an item; then re-applies whichever item is
  * still active. */
-void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
+void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item, int eq)
 {
     int r = 0;
     int r2 = 0;
@@ -587,7 +587,7 @@ void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
     if (prev != -1) {
         TE_ReapplyCompact(e, prev, 1);
     } else if (e->secondaryItem != -1) {
-        TornadoEffect_ApplyItemVisual_Secondary(e, e->secondaryItem, 1);
+        TornadoEffect_SetSecondaryItemVisual(e, e->secondaryItem, 1);
     }
 }
 
@@ -1051,7 +1051,7 @@ C_REGION_END
 
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z);
 
-/* TornadoEffect_Ctor @ 0x80056EC0 (size 0x5C). The three Vec3c members have
+/* TornadoEffect::TornadoEffect @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c_Dtor), which gives the exception
  * table its destroy-member actions. */
 TornadoEffect::TornadoEffect(unsigned char a, KartDriver *b, float x, float y, int c, unsigned char d, float z)

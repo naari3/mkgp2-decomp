@@ -492,7 +492,7 @@ void clEzNamCam2::Update() {
         if (loadDelay <= 0) {
             void *handle;
             unsigned char descriptor[12];
-            if (NamCam_GetImageHandle(&handle, 0) == 1) {
+            if (NamCam_PollImage(&handle, 0) == 1) {
                 if (NamCam_LoadImage(handle, capture->pixels, descriptor) == 1) {
                     source = capture->buffers.p;
                     sourcePixels = capture->pixels;

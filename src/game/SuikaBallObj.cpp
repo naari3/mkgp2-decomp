@@ -50,7 +50,7 @@ SuikaBallObj::SuikaBallObj(const char *file)
     if (p != 0) {
         Vec3 min = { 0.0f, 0.0f, 0.0f };
         Vec3 max = { 0.0f, 0.0f, 0.0f };
-        if (JObjTree_GetBounds(Archive_GetRootJObj(obj), &min, &max)) {
+        if (JObjTree_GetBounds(Object_GetRootJObj(obj), &min, &max)) {
             radius = 0.5f * (max.x - min.x);
         }
         PSMTXIdentity(mtx);

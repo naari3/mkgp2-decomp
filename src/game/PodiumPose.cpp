@@ -199,10 +199,10 @@ static inline void PodiumProps_Acquire(void) {
         g_podiumPropA = new clNormal3D("trpy_hanyou.dat", 0);
         g_podiumPropB = new clNormal3D("flower.dat", 0);
         if (g_podiumPropA) {
-            g_podiumPropJointA = Archive_GetRootJObj(g_podiumPropA);
+            g_podiumPropJointA = Object_GetRootJObj(g_podiumPropA);
         }
         if (g_podiumPropB) {
-            g_podiumPropJointB = Archive_GetRootJObj(g_podiumPropB);
+            g_podiumPropJointB = Object_GetRootJObj(g_podiumPropB);
         }
     }
     ++g_podiumPropRefs;
@@ -562,7 +562,7 @@ void clCSPartsPlatform::Render() {
     if (cam->Ready()) {
         lights->ApplyForCObj();
         cam->DebugFlush();
-        root = Archive_GetRootJObj(stage);
+        root = Object_GetRootJObj(stage);
         front = !root ? 0 : root->child;
         back = !front ? 0 : front->next;
         Object_RenderJObjTree(stage, 1);

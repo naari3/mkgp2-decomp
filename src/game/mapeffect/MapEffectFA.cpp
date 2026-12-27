@@ -80,8 +80,8 @@ const MapEffectDef g_magicEffectDefs[6] = {
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);
-        HSD_JObjSetFlagsAll(Archive_GetRootJObj(g_mapEffectFAModels[i]), JOBJ_BILLBOARD);
-        JObjTree_SetMObjBuffers(Archive_GetRootJObj(g_mapEffectFAModels[i]), g_mobjBufferMode1);
+        HSD_JObjSetFlagsAll(Object_GetRootJObj(g_mapEffectFAModels[i]), JOBJ_BILLBOARD);
+        JObjTree_SetMObjBuffers(Object_GetRootJObj(g_mapEffectFAModels[i]), g_mobjBufferMode1);
     }
 }
 

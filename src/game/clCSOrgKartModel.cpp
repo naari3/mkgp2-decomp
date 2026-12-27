@@ -137,7 +137,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
             anims[i] = new clNormal3D(cd->anims[animIds[i]], 0);
         }
         clNormal3D_SetAnimLoop(driverAnim, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
+        ObjectTree_BlendOrCopy_Timed(driver, Object_GetRootJObj(driverAnim), Object_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
             kart->SetFlags(0x40000000, 0);
             driver->SetFlags(0x40000000, 0);
@@ -184,7 +184,7 @@ void clCSOrgKartModel::Update() {
             a = anims[1];
         }
         clNormal3D_SetAnimLoop(driverAnim, animTime, a, 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
+        ObjectTree_BlendOrCopy_Timed(driver, Object_GetRootJObj(driverAnim), Object_GetRootJObj(driver), 0.0f, 0);
         Object_DriveAnimMatrix(driver);
         if (pony != 0) {
             clNormal3D_Exec(pony);

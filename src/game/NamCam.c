@@ -42,7 +42,7 @@ long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struc
 
 
 /* ---- NamCam.c ---- */
-/* ---- NamCam_GetImageHandle.c ---- */
+/* ---- NamCam_PollImage.c ---- */
 /* NamCam image fetch: HTTP GET over the AC socket layer into the capture
  * buffer, polled once per frame. Returns 1 when a complete JPEG arrived. */
 
@@ -72,7 +72,7 @@ extern void AcError_LogIfError(int sock, int err);
 
 
 /* ---- NamCam.c ---- */
-/* ---- NamCam_TickShutdownCountdown.c ---- */
+/* ---- NamCam_PollEnd.c ---- */
 /* Per-frame NAM camera shutdown: drain frames until the socket goes idle
  * (or the countdown runs out), then free the receiver. Returns 1 when it
  * is gone. */
@@ -102,7 +102,7 @@ extern void AcError_LogIfError(int sock, int err);
 #include "game/Backup.h"
 
 
-int NamCam_GetImageHandle(char **outData, unsigned int *outSize);
+int NamCam_PollImage(char **outData, unsigned int *outSize);
 int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, void *tileU, void *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
@@ -140,7 +140,7 @@ int NamCam_End(void)
     ok = 1;
     while (g_namCam->sock.state != NAMCAM_SOCK_CLOSE) {
         Frame_PostDrawOverlay();
-        NamCam_GetImageHandle(&handle1, 0);
+        NamCam_PollImage(&handle1, 0);
         Frame_UpdatePerFrameState();
         g_namCam->sock.countdown--;
         if (g_namCam->sock.countdown <= 0) {
@@ -152,7 +152,7 @@ int NamCam_End(void)
         g_namCam->sock.countdown = 0x78;
         while (g_namCam->sock.state == NAMCAM_SOCK_CLOSE) {
             Frame_PostDrawOverlay();
-            NamCam_GetImageHandle(&handle2, 0);
+            NamCam_PollImage(&handle2, 0);
             Frame_UpdatePerFrameState();
             g_namCam->sock.countdown--;
             if (g_namCam->sock.countdown <= 0) {
@@ -165,7 +165,7 @@ int NamCam_End(void)
     return 1;
 }
 
-int NamCam_TickShutdownCountdown(void)
+int NamCam_PollEnd(void)
 {
     char *handle;
 
@@ -173,7 +173,7 @@ int NamCam_TickShutdownCountdown(void)
         DebugPrintf("waring no init end\n");
         return 1;
     }
-    NamCam_GetImageHandle(&handle, 0);
+    NamCam_PollImage(&handle, 0);
     g_namCam->sock.countdown--;
     if (g_namCam->sock.countdown <= 0) {
         MemoryManager_TimedFree(g_namCam);
@@ -198,7 +198,7 @@ int NamCam_TickShutdownCountdown(void)
     return 0;
 }
 
-int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
+int NamCam_PollImage(char **outData, unsigned int *outSize)
 {
     char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";
     int n;
@@ -381,7 +381,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
 }
 
 /* ASSUMED, not in the target: a fetch that does the four steps in one go.
- * What shows that such a function stood here (behind NamCam_GetImageHandle,
+ * What shows that such a function stood here (behind NamCam_PollImage,
  * so generated in front of it):
  * - .rodata holds the request text twice (0x802EB4E0 and +0x1C), and
  *   GetImageHandle copies only the first one: a second local array with the

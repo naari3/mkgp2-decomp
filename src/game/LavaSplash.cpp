@@ -89,7 +89,7 @@ clLavaSplash::clLavaSplash() {
         }
     }
     if (modelC) {
-        HSD_JObjSetFlags(Archive_GetRootJObj(modelC), JOBJ_BILLBOARD);
+        HSD_JObjSetFlags(Object_GetRootJObj(modelC), JOBJ_BILLBOARD);
     }
     randIdx = 0;
 }
@@ -182,7 +182,7 @@ void clLavaSplash::Draw() {
         }
     }
     {
-        GXChannel ch(Archive_GetRootJObj(modelA), HSD_JObjGetDObj(Archive_GetRootJObj(modelA)), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(modelA), HSD_JObjGetDObj(Object_GetRootJObj(modelA)), 0x40000000, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible && b->scale > 0.0f) {
@@ -206,7 +206,7 @@ void clLavaSplash::Draw() {
         }
     }
     {
-        GXChannel ch(Archive_GetRootJObj(modelC), HSD_JObjGetDObj(Archive_GetRootJObj(modelC)), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(modelC), HSD_JObjGetDObj(Object_GetRootJObj(modelC)), 0x40000000, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible) {

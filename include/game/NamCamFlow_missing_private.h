@@ -41,7 +41,7 @@ void *GetDisplayContext(int);
 void DrawNamCamImage(void *, void *, int, int, int,
     unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
 void PCBComm_ResendDisplayContext();
-int NamCam_GetImageHandle(void **, int);
+int NamCam_PollImage(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
 extern const float lbl_806DA580, lbl_806DA584, lbl_806DA58C;
 extern const float lbl_806DA5B4, lbl_806DA5B8, lbl_806DA5BC, lbl_806DA5C0;
