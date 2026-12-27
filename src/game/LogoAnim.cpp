@@ -2,10 +2,11 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
- * A small sprite animation object (resource 0x139F): two layers of the
- * same sprite are scaled and faded in, held, and scaled back out from a
- * frame timer: clCSPartsGoal : clCTaskInterface : clYTaskInterface. The unit
- * emits all three vtables, records and names.
+ * 0x80141450..0x80141A6C: the goal logo (resource 0x139F) that the GP and
+ * time-attack result boards put up (clCSResultGP, clCSResultTA): two
+ * layers of the same sprite are scaled and faded in, held, and split apart
+ * to the sides from a frame timer. clCSPartsGoal : clCTaskInterface :
+ * clYTaskInterface; the unit emits all three vtables, records and names.
  *
  * Built with `-inline deferred` and `-sym on` like the original, so the
  * definitions below are in reverse address order, and the inline members
