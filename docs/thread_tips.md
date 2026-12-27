@@ -13909,5 +13909,5 @@ unchanged (try each one by itself).
 - 2026-12-27 lane 2: when a rebase conflict in tools/extab_user_renames.json
   is settled by taking main's side, the data keys (`@N -> lbl_...`,
   `jumptable_...`) of files you edited keep main's old numbers. main.dol
-  still matches, so only `python3 -I tools/data_key_check.py` shows it: fix
-  each `FIX file @old @new name` line it prints (by hand, as text).
+  still matches, so only `python3 -I tools/data_key_check.py` shows it;
+  `--write` fixes the `FIX` lines it prints.
