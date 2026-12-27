@@ -1,6 +1,6 @@
 /* imamura/MapAnim.cpp: clMapAnimManager (task buckets of map animations),
  * clMapAnim (key-frame joint tracks) and clMapAnimHSD, with the course track
- * tables. Was JointTracks.cpp + TaskBuckets.cpp. */
+ * tables. */
 #include "game/types/text_word.h"
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"

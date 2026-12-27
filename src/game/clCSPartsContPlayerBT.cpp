@@ -1,6 +1,6 @@
 /*
  * clCSPartsContPlayerBT: a row of four player icons, one per linked
- * cabinet slot (was TeamIconRow). Update reads each slot's state from the
+ * cabinet slot. Update reads each slot's state from the
  * PCB sync table and switches the icon's sprite keys.
  *
  * One unit with its class data: base list and vtable in .data, the RTTI

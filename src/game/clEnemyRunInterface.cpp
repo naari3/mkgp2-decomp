@@ -1,6 +1,6 @@
 /* clEnemyRunInterface and its two steering variants, clEnemyRunType1 and
- * clEnemyRunType2: the enemy-run TU 0x801EC404..0x801F0CBC, merged from 27
- * units (docs/notes/rtti_classes.md, "clEnemyRun").
+ * clEnemyRunType2: the enemy-run TU 0x801EC404..0x801F0CBC
+ * (docs/notes/rtti_classes.md, "clEnemyRun").
  *
  * The class data (base lists, virtual tables, RTTI records and type names)
  * is the compiler's. Built with -inline deferred, so the definitions are
