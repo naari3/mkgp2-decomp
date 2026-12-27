@@ -8,6 +8,7 @@
  */
 
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/CObjLineBuffer.h"
 #include "game/types/Vec3f.h"
@@ -196,8 +197,8 @@ void clLensFlare::Update() {
         probe.active = 0;
         return;
     }
-    view = CObj_GetViewMatrix_Cached(scene);
-    proj = CObj_GetProjMatrix_Cached(scene);
+    view = scene->GetViewMatrix_Cached();
+    proj = scene->GetProjMatrix_Cached();
     pp = CObj_GetLineBufferPtr(scene);
     PSMTXMultVec(view, &pos, &v);
     if (v.z > 0.0f) {

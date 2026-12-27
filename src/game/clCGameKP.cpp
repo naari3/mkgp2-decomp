@@ -290,7 +290,7 @@ inline void KoopaFireball::Draw() {
     if (this->jobj == 0) {
         return;
     }
-    proj = CObj_GetProjMatrix_Cached(GetCourseScene3D());
+    proj = GetCourseScene3D()->GetProjMatrix_Cached();
     GXChannel channel(Archive_GetRootJObj(this->model), HSD_JObjGetDObj(Archive_GetRootJObj(this->model)), 0x40000000, 1);
     for (i = 0; i < 64; i++) {
         if (this->flames[i].life < 0.0f) {
@@ -1631,7 +1631,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         }
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
-            CObj_GetInterest(defeatDemo->scene, &coinPos);
+            defeatDemo->scene->GetInterest(&coinPos);
             CoinShot_Spawn(particles, 2, coinPos, 10.0f);
             CoinShot_Spawn(particles, 2, coinPos, 25.0f);
             CoinShot_Spawn(particles, 2, coinPos, 50.0f);
@@ -1643,8 +1643,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             return TransitionToResult();
         }
     } else {
-        CObj_GetEyePosition(scene, &eye);
-        CObj_GetInterest(scene, &at);
+        scene->GetEyePosition(&eye);
+        scene->GetInterest(&at);
         ItemObjectManager_Update();
         CoinVec_Copy(&at2, &at);
         CoinVec_Copy(&eye2, &eye);

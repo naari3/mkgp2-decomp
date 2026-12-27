@@ -272,8 +272,8 @@ unsigned char DemoRace::Tick() {
     Jyugemu_ReverseFlag_Tick(this->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(this->banner);
     this->environment->UpdateAndCullZones_Timed();
-    CObj_GetEyePosition(this->scene, &g_playDemoEye);
-    CObj_GetInterest(this->scene, &g_playDemoInterest);
+    this->scene->GetEyePosition(&g_playDemoEye);
+    this->scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {

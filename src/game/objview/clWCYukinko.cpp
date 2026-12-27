@@ -1,6 +1,7 @@
 /* clWCYukinko: deferred definitions follow reverse target address order.
  * The compiler owns the class vtable, base list, RTTI and type names. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
@@ -182,7 +183,7 @@ void clWCYukinko::Update() {
     Vec3f eye, pos, diff;
     float nearestDist, distance;
     if (count != 0) {
-        CObj_GetEyePosition(GetCourseScene3D(), &eye);
+        GetCourseScene3D()->GetEyePosition(&eye);
         nearestDist = -1.0f;
         Vec3f nearest = {0.0f, 0.0f, 0.0f};
         for (i = 0; i < count; i++) {
@@ -238,7 +239,7 @@ void clWCYukinko::Draw() {
     Vec3f pos;
     Vec3f projected;
     if (count != 0) {
-        view = CObj_GetProjMatrix_Cached(GetCourseScene3D());
+        view = GetCourseScene3D()->GetProjMatrix_Cached();
         for (i = 0; i < count; i++) {
             items = this->items;
             Object_GetJObjPositionVec(items[i].model, &pos);

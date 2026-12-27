@@ -16,6 +16,7 @@
 
 
 #include "game/SceneFog.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -1015,7 +1016,7 @@ inline void clMapEffectKP::Update() {
     if (GetCourseScene3D()) {
         Vec3f pos;
 
-        CObj_GetEyePosition(GetCourseScene3D(), &pos);
+        GetCourseScene3D()->GetEyePosition(&pos);
         if (zone->Contains(&pos)) {
             zoneFog += 0.016666668f;
         } else {
@@ -1129,7 +1130,7 @@ inline void clReverbCtrl::Update() {
     if (GetCourseScene3D() && vol) {
         Vec3f pos;
 
-        CObj_GetEyePosition(GetCourseScene3D(), &pos);
+        GetCourseScene3D()->GetEyePosition(&pos);
         ClSound_SetReverb(vol->Contains(&pos));
     }
 }

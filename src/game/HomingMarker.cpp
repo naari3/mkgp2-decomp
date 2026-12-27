@@ -1,6 +1,7 @@
 /* ---- HomingMarker.cpp ---- */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"
+#include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec3f.h"
 #include "game/types/SlotDesc.h"
@@ -203,7 +204,7 @@ void EffectHandle::Update() {
 
     scene = GetCourseScene3D();
     if (scene) {
-        CObj_ProjectPoint(scene, &screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y,
+        scene->ProjectPoint(&screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y,
                           anchor.z);
     }
     blend += 0.033333335f;
@@ -533,7 +534,7 @@ void HomingMarker::Update() {
         this->target.x = 5.0f * m[1] + this->target.x;
         this->target.y = 5.0f * m[5] + this->target.y;
         this->target.z = 5.0f * m[9] + this->target.z;
-        CObj_ProjectPoint(scene, &this->target.x, &this->target.y, &this->target.z, &depth,
+        scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth,
                           this->target.x, this->target.y, this->target.z);
     }
     state = this->ref->id;

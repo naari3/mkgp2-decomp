@@ -1,5 +1,6 @@
 // clWCSnow: compiler-emitted RTTI and virtual table, deferred function order.
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/objview/part_render_private.h"
 #include "game/types/clMapEffectParts.h"
@@ -126,7 +127,7 @@ void clWCSnow::Update() {
     scene = GetCourseScene3D();
     if (scene == 0) return;
     if (reset) {
-        CObj_GetEyePosition(scene, &position);
+        scene->GetEyePosition(&position);
         reset = 0;
     } else {
         Vec3f oldPosition;
@@ -137,8 +138,8 @@ void clWCSnow::Update() {
         oldPosition.x = position.x;
         oldPosition.y = position.y;
         oldPosition.z = position.z;
-        CObj_GetEyePosition(scene, &position);
-        CObj_GetInterest(scene, &eye);
+        scene->GetEyePosition(&position);
+        scene->GetInterest(&eye);
         Vec3_Subtract(&position, &oldPosition, &delta);
         Vec3_Subtract(&eye, &position, &direction);
         if (delta.x != 0.0f || delta.y != 0.0f || delta.z != 0.0f) {
@@ -199,7 +200,7 @@ void clWCSnow::Draw() {
     float height;
     scene = GetCourseScene3D();
     if (scene != 0) {
-        view = CObj_GetProjMatrix_Cached(scene);
+        view = scene->GetProjMatrix_Cached();
         float angle;
         float aspect;
         Vec3f pos;

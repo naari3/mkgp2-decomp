@@ -569,8 +569,8 @@ int clCGameDK::Update()
         }
     }
     shots->Update();
-    CObj_GetEyePosition(scene, &g_nokoNokoCamEye);
-    CObj_GetInterest(scene, &g_nokoNokoCamInterest);
+    scene->GetEyePosition(&g_nokoNokoCamEye);
+    scene->GetInterest(&g_nokoNokoCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_nokoNokoCamEye, g_nokoNokoCamInterest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {

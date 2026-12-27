@@ -12,6 +12,7 @@
  * and vtable.
  */
 #include "game/types/clMapEffectParts.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/HSD_TObj.h"
@@ -188,7 +189,7 @@ void clRBBubble::Update() {
     if (!count) return;
     camera=GetCourseScene3D();
     if (!camera) return;
-    CObj_GetEyePosition(camera,&eye);
+    camera->GetEyePosition(&eye);
     nearest=origin;
     best=-1.0f;
     for(i=0;i<count;i++) {

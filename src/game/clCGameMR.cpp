@@ -648,8 +648,8 @@ int clCGameMR::Update()
         clNormal3D_Exec(slot->objB);
     }
     this->coinBurst->Update();
-    CObj_GetEyePosition(this->scene, &g_suikaCamEye);
-    CObj_GetInterest(this->scene, &g_suikaCamInterest);
+    this->scene->GetEyePosition(&g_suikaCamEye);
+    this->scene->GetInterest(&g_suikaCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_suikaCamEye, g_suikaCamInterest);
     if (IsRaceStarted() && this->finished == 0 && g_raceTimeRemaining >= 0.0f) {

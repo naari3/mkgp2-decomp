@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/RainScreen.h"
 #include "game/types/reg_args.h"
@@ -72,8 +73,8 @@ void clDKRain::Update() {
 
     cam = GetCourseScene3D();
     if (cam) {
-        CObj_GetEyePosition(cam, &p);
-        view = CObj_GetViewMatrix_Cached(cam)[0];
+        cam->GetEyePosition(&p);
+        view = cam->GetViewMatrix_Cached()[0];
         p.x = 30.0f * view[2] + p.x;
         p.y = 30.0f * view[6] + p.y;
         p.z = 30.0f * view[10] + p.z;

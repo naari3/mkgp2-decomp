@@ -2,6 +2,7 @@
  * distance (SwitchList). A unit of its own: the clModel code after it
  * (mapobject.cpp) reaches its .rodata from its own section start. */
 #include "game/mapobject/mapobject.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 
@@ -17,7 +18,7 @@ void SwitchList::Update() {
         if (0.0f != entry->radius) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec3f pos;
-                CObj_GetEyePosition(GetCourseScene3D(), &pos);
+                GetCourseScene3D()->GetEyePosition(&pos);
                 Vec3_Subtract(&entry->center, &pos, &pos);
                 if (PSVECSquareMag(&pos) > entry->distanceSquared) {
                     HSD_JObjClearFlags(entry->lowDetail, JOBJ_HIDDEN);

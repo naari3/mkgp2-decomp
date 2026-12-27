@@ -1002,6 +1002,8 @@
     "@247": "@eti_80020DE0"
   },
   "src/game/BiribiriLand.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "@653": "@etb_8000CE64",
     "@654": "@eti_80024B6C",
@@ -1065,6 +1067,7 @@
     "@380": "lbl_8036D608"
   },
   "src/game/DemoVfx.cpp": {
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@45": "@etb_80010628",
@@ -1118,6 +1121,8 @@
     "__RTTI__16clMapEffectParts": "global:clMapEffectParts_RTTI_806CFAA8"
   },
   "src/game/LensFlare.cpp": {
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "#preserve_comment": "1",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@199": "@etb_800108AC",
@@ -1167,6 +1172,7 @@
     "@117": "ShadowCaster_rodata_80370864"
   },
   "src/game/mapeffect/mapeffect.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "mapeffect_rodata_80371A34$localstatic3$NewKPZone__Fv": "mapeffect_rodata_80371A34",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -1343,6 +1349,7 @@
     "@1878": "@eti_80025FAC"
   },
   "src/game/objview/clWCBlossom.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "kEmitters": "global:kBlossomEmitters",
     "__RTTI__11clWCBlossom": "global:__RTTI__11clWCBlossom",
@@ -1768,6 +1775,8 @@
     "@1646": "ItemSelectState_SelectMessageEn"
   },
   "src/game/RivalRun.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "ResetCursorForKart__11PathManagerFi": "Path_ResetCursorForKart",
     "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
@@ -3274,6 +3283,7 @@
     "@1514": "lbl_803C35A0"
   },
   "src/game/ZoneVisibility.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "AllocArray",
@@ -3368,6 +3378,8 @@
     "@178": "lbl_8036050C"
   },
   "src/game/PodiumPose.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "#preserve_comment": "1",
     "__nw__FUl": "Alloc",
@@ -4670,6 +4682,8 @@
     "@107": "lbl_804EDF58"
   },
   "src/game/ChallengeDemoShell.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4695,6 +4709,8 @@
     "@501": "lbl_80355A38"
   },
   "src/game/ChallengeDemoObj.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4721,6 +4737,8 @@
     "@441": "global:lbl_803560D4"
   },
   "src/game/ChallengeDemoTornado.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -4744,6 +4762,8 @@
     "@452": "global:lbl_80356150"
   },
   "src/game/ChallengeDemoUra.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5223,6 +5243,8 @@
     "@704": "sdata_806CF750_data_8048EEE8"
   },
   "src/game/clCGameDK.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "#preserve_comment": "1",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5252,6 +5274,9 @@
     "@1465": "lbl_803566F4"
   },
   "src/game/clCGameKP.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "DrawRace__9clCGameKPFv": "clCGameKP_DrawRace",
     "InitFields__9clCGameKPFv": "CGameCoin_InitFields",
@@ -5299,6 +5324,8 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
@@ -5344,6 +5371,8 @@
     "@267": "@eti_800244D0"
   },
   "src/game/clCGameDemoKP.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5786,6 +5815,8 @@
     "@106": "@eti_800270A4"
   },
   "src/game/mapeffect/clDKOstrich.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5818,6 +5849,8 @@
     "@237": "lbl_8036CED0"
   },
   "src/game/mapeffect/Cave16ACtor.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@92": "@eti_80026090",
     "@91": "@etb_800102E0",
@@ -6601,6 +6634,9 @@
     "@1867": "sdata_806CF1C0_data_8041CB88"
   },
   "src/game/objview/clWCSnow.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@137": "global:lbl_8037DB08",
     "@139": "global:lbl_8037DB14",
@@ -6620,6 +6656,8 @@
     "__RTTI__16clMapEffectParts": "global:clMapEffectParts_RTTI_806CFCD8"
   },
   "src/game/objview/clWCYukinko.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__RTTI__11clWCYukinko": "global:__RTTI__11clWCYukinko",
     "__RTTI__16clMapEffectParts": "global:clMapEffectParts_RTTI_806CFCE8",
@@ -6838,6 +6876,7 @@
     "@992": "jumptable_803FE3A4"
   },
   "src/game/mapeffect/MapEffectFA.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -7064,6 +7103,7 @@
     "@2151": "@eti_80028A9C"
   },
   "src/game/objview/clRBShootingStar.cpp": {
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -7541,6 +7581,7 @@
     "@888": "lbl_803EEC28"
   },
   "src/game/mapobject/DistanceSwitch.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "Update__10SwitchListFv": "DistanceSwitchList_Update",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@39": "global:SwitchList_ct_rodata_80371E98",
@@ -8200,6 +8241,7 @@
     "@498": "lbl_806D955C"
   },
   "src/game/objview/clRBBubble.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -9877,6 +9919,8 @@
     "@82": "@eti_80025CAC"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive",
     "ProcessPickup__10ItemSelectFP11clCarObjectiUiif": "ItemBox_ProcessPickup",
@@ -12481,6 +12525,7 @@
     "@515": "@eti_8002AF80"
   },
   "src/game/HomingMarker.cpp": {
+    "ProjectPoint__8clCameraFPfPfPfPffff": "CObj_ProjectPoint",
     "__dt__9TPLHolderFv": "TPLHolder_dtor",
     "__dt__9G2DSpriteFv": "EffectSlot_dtor",
     "@30": "@etb_8001094C",
