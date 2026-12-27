@@ -155,7 +155,7 @@ struct OptionDrawPoint { float x, y; };
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
  * 0x8015AE3C..0x8015AFCC: deleting destructor of the scene object built by
- * clCSSceneCardBrowse_ctor (vtable __vt__19clCSSceneCardBrowse, base vtable __vt__16clSceneInterface).
+ * the clCSSceneCardBrowse constructor (vtable __vt__19clCSSceneCardBrowse, base vtable __vt__16clSceneInterface).
  */
 
 extern "C" {

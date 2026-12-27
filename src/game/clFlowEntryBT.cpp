@@ -18,7 +18,7 @@
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-/* Flow base (ctor InitializeFrameSelection, dtor __dt__13clFlowProcessFv). */
+/* Flow base (clFlowProcess constructor and destructor). */
 #include "game/types/clFlowProcess.h"
 
 extern "C" {

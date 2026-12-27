@@ -124,7 +124,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
 
 extern "C" {
 
-/* === BiribiriLand_Update === */
+/* === clCGamePC::Update === */
 extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 } /* extern "C" */
 #include "game/types/clInputInterface.h"

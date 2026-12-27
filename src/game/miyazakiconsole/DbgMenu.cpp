@@ -5,7 +5,7 @@
 /* Debug menu stack (Miyazaki's console): a chain of menus from the root to
  * the top one, plus one optional popup.
  * Built with deferred inlining, which emits the functions in reverse source
- * order: the file reads from DbgMenu_Push down to DbgMenu_DeleteChildren. */
+ * order: the file reads from DbgMenu_Push down to Menu::DeleteChildren. */
 
 #include "game/types/clInputInterface.h"
 #include "game/InputButtons.h"

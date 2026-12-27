@@ -46,7 +46,7 @@ extern unsigned long strlen(const char *);
 }
 
 /* The record panel's sprite set, as real classes: the constructor
- * (HudResSet_ctor) builds the member arrays itself and its exception table
+ * (the HudResSet constructor) builds the member arrays itself and its exception table
  * names their destructors (game/types/HudResSet.h). */
 #include "game/types/ResCtrl.h"
 
@@ -166,7 +166,7 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
  * with 90 and the int-to-float constant (Record_SpawnSpark), then 180, 0
  * (Record_WaitExit) and 160 (Record_WaitIntro), in front of the HudManager
  * functions' literals; the rise's 60 200 550 30 70 108 0.75 138 stand
- * between ChallengeResultHud_AnimExtra's and Draw's. -inline deferred
+ * between HudResSet::AnimExtra's and Draw's. -inline deferred
  * compiles the file from the bottom up, so these were ordinary functions at
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */

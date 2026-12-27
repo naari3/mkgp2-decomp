@@ -1,5 +1,5 @@
 /* RaceScene_RenderFrame (0x8009DD64): VS-mode counterpart of
- * RaceScene_RenderPass. Only draws once the scene is running, and draws
+ * clGameSingle::Draw. Only draws once the scene is running, and draws
  * the other karts before the local one. */
 
 #include "game/SceneFog.h"

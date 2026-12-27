@@ -13430,3 +13430,10 @@ which are now marked fakematches. Try the fable thread's two forms first
 (a small static inline that reads the count or the compared value, and the
 element pointer taken inside the loop). `python3 -I tools/byte_walks.py
 [FILE...]` lists the walks not already under a fakematch comment.
+
+### Old function names in comments (lane 2, 12-27)
+
+`python3 -I tools/stale_names.py [FILE...]` lists comments that still use a
+name docs/notes/function_renames.md has replaced, with the current one
+(mangled names shown as Class::Method). "was X.c" / "formerly" section
+markers are skipped on purpose. Lane 2's range is clean as of 12-27.

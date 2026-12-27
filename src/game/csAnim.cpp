@@ -6,7 +6,7 @@
  * out-of-line copy CW emits is superseded by the strong definition in
  * csAnim_Reset.cpp, which sits at the address following this TU.
  *
- * clCSAnim_dtor is the clCSAnim destructor: deleting `next` inlines the dtor
+ * The clCSAnim destructor: deleting `next` inlines the dtor
  * recursively up to the inline depth limit, and only the innermost level
  * calls the ResCtrl member dtor out of line (weak copy __dt__7ResCtrlFv).
  *
