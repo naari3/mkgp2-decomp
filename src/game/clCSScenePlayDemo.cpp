@@ -42,10 +42,6 @@ static const DemoEntry163 demoEntries[4] = {
     {11, 8, 1, 0, 0, "playlog8_long.bin"},
 };
 #include "game/types/shared_data.h"
-#ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
-#define demoZero1 demoZero1
-#define demoZero2 demoZero2
-#endif
 extern "C" const Vec demoZero1 = {0.0f, 0.0f, 0.0f};
 extern "C" const Vec demoZero2 = {0.0f, 0.0f, 0.0f};
 extern "C" const char lbl_80369C5C[0x12] = "clCSPartsPlayDemo";
