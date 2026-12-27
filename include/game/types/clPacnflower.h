@@ -15,8 +15,8 @@ struct clPacnflower : clMapEffectParts {
     virtual void Draw();
     clNormal3D *model;
     float radius, yoff;
-    Vec *pos;
-    float *rot;
+    const Vec *pos;
+    const float *rot;
     ObjViewFrame *frames;
     int count;
     clPacnflower();
