@@ -50,25 +50,31 @@ extern "C" {
 #include "game/shared_unused_vecs.h"
 /* Three zero floats after them; nothing reads them either. */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
-static const int kCpuNameRes[30] = {0x00000C49, 0x00000C4A, 0x00000C4B, 0x00000C4C, 0x00000C51, 0x00000C52, 0x00000C53, 0x00000C54, 0x00000C59, 0x00000C5A, 0x00000C5B, 0x00000C5C, 0x00000C5E, 0x00000C61, 0x00000C62, 0x00000C4D, 0x00000C4E, 0x00000C4F, 0x00000C50, 0x00000C55, 0x00000C56, 0x00000C57, 0x00000C58, 0x00000C5D, 0x00000C5A, 0x00000C5B, 0x00000C60, 0x00000C5F, 0x00000C61, 0x00000C62};
-static const int kNameRes[13] = {
-    0x00000C32, /* CHARA_MARIO */
-    0x00000C33, /* CHARA_LUIGI */
-    0x00000C3C, /* CHARA_WARIO */
-    0x00000C36, /* CHARA_PEACH */
-    0x00000C3E, /* CHARA_BOWSER */
-    0x00000C3B, /* CHARA_TOAD */
-    0x00000C3D, /* CHARA_DK */
-    0x00000C37, /* CHARA_YOSHI */
-    0x00000C34, /* CHARA_PACMAN */
-    0x00000C3A, /* CHARA_MSPACMAN */
-    0x00000C38, /* CHARA_BLINKY */
-    0x00000C35, /* CHARA_WALUIGI */
-    0x00000C39 /* CHARA_MAMETCH */
+static const int kCpuNameRes[30] = {
+    0xC49, 0xC4A, 0xC4B, 0xC4C, 0xC51, 0xC52, 0xC53, 0xC54, 0xC59, 0xC5A,
+    0xC5B, 0xC5C, 0xC5E, 0xC61, 0xC62, 0xC4D, 0xC4E, 0xC4F, 0xC50, 0xC55,
+    0xC56, 0xC57, 0xC58, 0xC5D, 0xC5A, 0xC5B, 0xC60, 0xC5F, 0xC61, 0xC62
 };
-static const int kFlagRes[4] = {0x00002B00, 0x00002B01, 0x00002B02, 0x00002B03};
-static const int kEmblemRes[4] = {0x00000C24, 0x00000C25, 0x00000C26, 0x00000C27};
-static const int kModeRes[10] = {0x00000C66, 0x00000C66, 0x00000C68, 0x00000C69, 0x00000C6B, 0x00000C6A, 0x00000C67, 0x00000C63, 0x00000C65, 0x00000C64};
+static const int kNameRes[13] = {
+    0xC32, /* CHARA_MARIO */
+    0xC33, /* CHARA_LUIGI */
+    0xC3C, /* CHARA_WARIO */
+    0xC36, /* CHARA_PEACH */
+    0xC3E, /* CHARA_BOWSER */
+    0xC3B, /* CHARA_TOAD */
+    0xC3D, /* CHARA_DK */
+    0xC37, /* CHARA_YOSHI */
+    0xC34, /* CHARA_PACMAN */
+    0xC3A, /* CHARA_MSPACMAN */
+    0xC38, /* CHARA_BLINKY */
+    0xC35, /* CHARA_WALUIGI */
+    0xC39 /* CHARA_MAMETCH */
+};
+static const int kFlagRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
+static const int kEmblemRes[4] = {0xC24, 0xC25, 0xC26, 0xC27};
+static const int kModeRes[10] = {
+    0xC66, 0xC66, 0xC68, 0xC69, 0xC6B, 0xC6A, 0xC67, 0xC63, 0xC65, 0xC64
+};
 /* element type read off the values (all floats), not from code */
 const float lbl_803DB4B8[56] = {
     1.0f, 4.0f, 0.5f, 6.5f, 0.0f, 0.0f, 0.0f, 0.0f,
@@ -217,6 +223,8 @@ static inline unsigned char IsEmblemId(int id) {
     return r;
 }
 
+/* Same body as NameResOf; calling it instead keeps `res` in another
+ * register, so the copy stays. */
 int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
     int res;
     if ((slot < 0 || slot > 3) && slot != 6) {
@@ -253,10 +261,7 @@ int FaceEffect_GetEmblemRes(int slot) {
 }
 
 unsigned char FaceEffect_IsEmblemId(int id) {
-    if (id >= 0xC3F && id <= 0xC48) {
-        return 1;
-    }
-    return 0;
+    return IsEmblemId(id);
 }
 
 int FaceEffect_EmblemIndex(int id) {
@@ -613,6 +618,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             Object_DriveAnimMatrix(model);
             Object_RenderJObjTree(model, 7);
         }
+        /* x and y are loaded before ResCtrl_Clear; the locals keep that. */
         float px2 = x;
         float py2 = y;
         ResCtrl_Clear(&r);

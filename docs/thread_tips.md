@@ -13400,8 +13400,33 @@ identical card error checks and three copies of the fatal-error test under
 page-specific names. One static inline per helper, with every caller
 pointed at it, gave the same main.dol, and so did removing the empty
 `extern "C" { }` blocks whose includes had moved to headers (16 files).
-`python3 -I tools/merge_leftovers.py [--write] [FILE...]` reports both; it
-only removes the empty blocks. Bodies are compared as text, so copies that
+`python3 -I tools/merge_leftovers.py [--write] [FILE...]` reports both, and
+static inlines nothing calls (dropping those in 13 files also gave the same
+main.dol; ASSUMED CheckType/Probe helpers stay). It only removes the empty
+blocks. Bodies are compared as text, so copies that
 differ in braces or hex versus enum spelling (TestPage_DrawItems versus the
 page drawers, CardData_IsError) need a look by eye. Still reported outside
 lane 2's range: CarBodyDamage.cpp, TransitionEffect.cpp and KartMovement.cpp.
+
+### Repeated extern declarations (lane 2, 12-27)
+
+Merged files often declare one global again in each former part (RaceVoice
+had 56 repeats, clFlow 96). A repeat with the same type compiles to nothing,
+so it can go: `python3 -I tools/dup_externs.py [--write] [FILE...]` lists
+and drops them (variables only, no namespaced files). Declarations of one
+name with different types are printed but left alone: they are views of the
+same object to fix by hand (RaceVoice's pending speaker was three structs
+over one global; one struct gave the same main.dol). Run
+tools/merge_leftovers.py --write afterwards for extern "C" blocks it empties.
+
+### Byte-offset array walks (lane 2, 12-27)
+
+`(T *)((unsigned char *)base + offset)` with `offset += sizeof(T)` beside the
+real index is a decompiler's array walk. Indexing (`&base[i]`) gave the same
+main.dol in clMnPopup's text cursor and clFlowCourse's slot, row and icon
+loops; it changed the code in CoinSystem, PlayerData's course flags,
+DListUtil's quads, clNormal3D's joint table, clRBShootingStar and clWCSnow,
+which are now marked fakematches. Try the fable thread's two forms first
+(a small static inline that reads the count or the compared value, and the
+element pointer taken inside the loop). `python3 -I tools/byte_walks.py
+[FILE...]` lists the walks not already under a fakematch comment.

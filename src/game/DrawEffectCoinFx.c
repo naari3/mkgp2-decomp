@@ -116,7 +116,7 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
             group->children[4]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if(group->children[4]) {
                 VfxSlot_BindResourceEx(&group->children[4]->slot,0x2C,0);
-                VfxSlot_SetUVScroll(&group->children[4]->slot,0.0f,(-0.033333335f));
+                VfxSlot_SetUVScroll(&group->children[4]->slot,0.0f,-0.033333335f);
                 group->children[4]->slot.visible=0;
                 group->coinJump.spin=0.0f;
             }
@@ -161,13 +161,13 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                     if(i==0) {
                         group->coinJump.childPhase[index]+=0.5f;
                         if(90.0f<group->coinJump.childPhase[index]) group->coinJump.childPhase[index]-=90.0f;
-                        child->rot.z=BuildOrientationFromYaw(0.017453289f*((-6.0f)*group->coinJump.childPhase[index]));
-                        child->scale*=(-0.006666667f)*group->coinJump.childPhase[index]+1.0f;
+                        child->rot.z=BuildOrientationFromYaw(0.017453289f*(-6.0f*group->coinJump.childPhase[index]));
+                        child->scale*=-0.006666667f*group->coinJump.childPhase[index]+1.0f;
                         if(0.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=15.0f)
                             child->slot.alpha*=0.06666667f*group->coinJump.childPhase[index];
                         else if(15.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=70.0f) { }
                         else if(70.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=90.0f)
-                            child->slot.alpha*=(-0.05f)*(group->coinJump.childPhase[index]-70.0f)+1.0f;
+                            child->slot.alpha*=-0.05f*(group->coinJump.childPhase[index]-70.0f)+1.0f;
                     } else {
                         Vec delta;
                         float inv;
@@ -178,8 +178,8 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                         Vec3_Scale(scale*(5.0f*inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
                         if(0.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=30.0f)
-                            child->scale*=(-0.003333334f)*group->coinJump.childPhase[index]+1.0f;
-                        else child->scale*=(-0.026666665f)*(group->coinJump.childPhase[index]-30.0f)+0.9f;
+                            child->scale*=-0.003333334f*group->coinJump.childPhase[index]+1.0f;
+                        else child->scale*=-0.026666665f*(group->coinJump.childPhase[index]-30.0f)+0.9f;
                         if(0.0f<=group->coinJump.childPhase[index] && group->coinJump.childPhase[index]<=15.0f)
                             child->slot.alpha*=0.06666667f*group->coinJump.childPhase[index];
                     }
@@ -244,7 +244,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  effect->ramp.t+=0.1f;
  effect->scale=45.0f*effect->ramp.t;
  Matrix4_Identity(matrix);
- Matrix4_PreMultiplyRotX((-1.570796f), matrix, matrix);
+ Matrix4_PreMultiplyRotX(-1.570796f, matrix, matrix);
  Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
  Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
  Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
@@ -444,7 +444,7 @@ void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, const Vec *position, fl
         effect->slot.alpha = alpha;
         effect->slot.visible = 1;
         effect->turn.yaw = BuildOrientationFromYaw(0.10471973f + effect->turn.yaw);
-        yaw = BuildOrientationFromYaw((-0.5235987f) + Vec3_HorizontalYawTo(&effect->pos, camera));
+        yaw = BuildOrientationFromYaw(-0.5235987f + Vec3_HorizontalYawTo(&effect->pos, camera));
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
         Matrix4_PreMultiplyRotY(effect->turn.yaw, matrix, matrix);
@@ -666,8 +666,8 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         case 0x3D: VfxSlot_BindResourceEx(&effect->slot, g_spinBurstResIdsA[Rand_RangeIntMax(4)], 0); break;
         case 0x3F: VfxSlot_BindResourceEx(&effect->slot, g_spinBurstResIdsB[Rand_RangeIntMax(4)], 0); break;
         }
-        effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        effect->roll.step = 0.017453289f * Rand_RangeFloat((-20.0f), 20.0f);
+        effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        effect->roll.step = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f);
         effect->timers[0] = Rand_RangeInt(0, 15);
         if (effect->driver) {
             Vec root;
@@ -711,7 +711,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
         speed=Rand_RangeFloat(0.7f,1.3f);
         GetSpawnPosition(&effect->vel,speed,0.0f,0.0f);
         Vec2_RotateZ(&effect->vel,&effect->vel,0.017453289f*Rand_RangeFloat(30.0f,60.0f));
-        if(effect->flags[0]) effect->vel.x *= (-1.0f);
+        if(effect->flags[0]) effect->vel.x *= -1.0f;
         Vec3_Copy(&effect->offset,&effect->pos);
         GetSpawnPosition(&effect->origin,0.0f,0.0f,0.0f);
         even = ((Rand_RangeIntMax(15)%2) == 0) ? 1 : 0;
@@ -735,7 +735,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
         effect->scaled.grow -= 0.05f;
         if(effect->scaled.grow < 0.0f) { DrawEffect_Free(effect); return; }
     }
-    effect->vel.y += (-0.05f);
+    effect->vel.y += -0.05f;
     effect->vel.x *= 0.99f;
     effect->rot.z=atan2(effect->vel.x,effect->vel.y);
     if(effect->flags[0]) effect->rot.z=BuildOrientationFromYaw(1.570796f+effect->rot.z);

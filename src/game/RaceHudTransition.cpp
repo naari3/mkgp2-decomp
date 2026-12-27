@@ -13,14 +13,27 @@ void FlashFx_Destroy(); void PreviewLight_Release(); void CardName_ReleaseTextur
 }
 extern "C" clResult *clResult_Create() { return new clResult; }
 clResult::~clResult() {
-    CupRoundTable_Destroy(); JobRunner_Destroy(); PreviewModel_FreeLists(); clMnSetting_Destroy();
-        clMnLabelManager_Free(); clMnPopupManager_Free(); clMnYesNoManager_Free(); ItemDisplay_Destroy();
-        if(g_flowCardFader) { delete g_flowCardFader; g_flowCardFader=0; }
-        FlashFx_Destroy(); RoundResult_Destroy(); PreviewLight_Release(); CardName_ReleaseTexture();
-        delete g_pInputState;
-        g_pInputState=0;
-        TaPassword_ClearSavedText(); delete display;
-        if(g_continueChosen==1) PlayStats_TickActiveSessionSeconds();
+    CupRoundTable_Destroy();
+    JobRunner_Destroy();
+    PreviewModel_FreeLists();
+    clMnSetting_Destroy();
+    clMnLabelManager_Free();
+    clMnPopupManager_Free();
+    clMnYesNoManager_Free();
+    ItemDisplay_Destroy();
+    if (g_flowCardFader) {
+        delete g_flowCardFader;
+        g_flowCardFader = 0;
+    }
+    FlashFx_Destroy();
+    RoundResult_Destroy();
+    PreviewLight_Release();
+    CardName_ReleaseTexture();
+    delete g_pInputState;
+    g_pInputState = 0;
+    TaPassword_ClearSavedText();
+    delete display;
+    if (g_continueChosen == 1) PlayStats_TickActiveSessionSeconds();
 }
 int clResult::Update() {
     SprSlot_ClearAll();
@@ -28,7 +41,7 @@ int clResult::Update() {
         if (scene) {
             if (scene) {
                 scene->Destroy();
-                scene=0;
+                scene = 0;
             }
         }
         SpriteHandle_ResetAll();
@@ -37,7 +50,7 @@ int clResult::Update() {
         SpriteSystem_End(1);
         CardName_ReleaseTexture();
         if (RoundResult_GetInstance()->challengeShown) {
-            g_cupId+=8;
+            g_cupId += 8;
             return 4;
         }
         RoundResult_Destroy();

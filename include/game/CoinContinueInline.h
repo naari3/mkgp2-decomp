@@ -58,6 +58,7 @@ inline void CoinContinue::Select() {
         TaPassword_ClearSavedText();
         state = 2;
     } else if (detail.p->Choice() == 0) {
+        /* fakematch (cast): see clCSSceneAccoladeTA.cpp (the same TaEntry store). */
         *(TaEntry *)&g_playerData.raceTime = g_taRaceRecord;
         state = 2;
     }

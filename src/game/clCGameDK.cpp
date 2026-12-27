@@ -204,12 +204,6 @@ static inline KartDriver *NkGetRender(clCGameDK *self) {
 }
 
 /* HSD joint accessors keep their own assertions when inlined by callers. */
-static inline unsigned int NkGetJointFlags(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    return jobj->flags;
-}
 
 #include "game/JObjInline.h"
 

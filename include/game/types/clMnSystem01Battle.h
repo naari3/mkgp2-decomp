@@ -12,7 +12,6 @@
 
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
 #include "game/types/clSceneInterface.h"
-#include "game/types/clSceneInterface.h"
 
 #include "game/types/clMnSetting.h"
 

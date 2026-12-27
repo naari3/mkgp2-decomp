@@ -183,10 +183,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) 
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #include "game/Item_WaraiBukuro.h"
 
-static inline void RenderHeld(ItemObject *self)
-{
-    Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
-}
 
 void Item_Tick_RarryX(ItemObject *self)
 {

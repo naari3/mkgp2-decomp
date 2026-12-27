@@ -16,7 +16,7 @@ struct clFRnkDisp : clCDispInterface {
         PHASE_HIDDEN = 5
     };
     /* state: KartChoiceOwner_UpdateChoice moves the face to the centre
-     * while the hit icon (other, a clFaceEffect) plays, then back */
+     * while the hit icon (faceEffect) plays, then back */
     enum State {
         STATE_IDLE = 0,
         STATE_MOVE_IN = 1,
@@ -29,8 +29,8 @@ struct clFRnkDisp : clCDispInterface {
     virtual void Draw();
     virtual void Request();
     int layer, phase, choice;
-    clFaceRank *child;
-    clFaceEffect *other;
+    clFaceRank *faceRank;
+    clFaceEffect *faceEffect;
     std::auto_ptr<clFloatCounter> fade, scale;
     KartDriver *render;
     int state, selected;

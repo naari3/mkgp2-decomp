@@ -155,17 +155,9 @@ static inline void SetAlphaRange(clEzMenu *self, int from, int to, unsigned char
     for (i = from; i < to; ++i) self->sprites[i].SetColor(c);
 }
 
-static inline void SetAlpha2(clEzMenu *self, int from, int to, int nextFrom, int nextTo, unsigned char alpha) {
-    SetAlphaRange(self, from, to, alpha);
-    SetAlphaRange(self, nextFrom, nextTo, alpha);
-}
 
 static inline void DrawRange(clEzMenu *self, int from, int to, float z) {
     for (int i = from; i < to; i++) self->context->DrawAtZ(&self->sprites[i], z);
-}
-static inline void SetColor2(clEzMenu *self, int a, int b, int x, int y, unsigned int c) {
-    SetColorRange(self, a, b, c);
-    SetColorRange(self, x, y, c);
 }
 
 // Shared option artwork; inlined by both input handlers.
@@ -185,9 +177,6 @@ static inline void SetOption(clEzMenu *self) {
     }
 }
 
-static inline void DrawSprites6(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) self->context->DrawAtZ(&self->sprites[i], -1.0f);
-}
 /* The loop sits in an inline helper: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see docs/archive/per_fn_matching_strategy.md). */
 static inline void DrawFirstSprites(clEzMenu *self) {

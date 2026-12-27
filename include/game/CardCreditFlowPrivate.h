@@ -18,12 +18,12 @@ extern "C" {
 extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int g_cardRenewFadeLength;
 #include "game/clFlowItem.h"
-void CoinCounter_Update(CoinCounter*);
+void CoinCounter_Draw(CoinCounter*);
 void clFlowKart_SetupTextLayout(FlowPanel*,int);
 void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
-void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CoinCounter*); void CoinCounter_Show(CoinCounter*); void SpritePairOwner_dtor(SpritePairOwner*,int);
+void CreditHud_SetActiveSlot(int); void CoinCounter_Update(CoinCounter*); void CoinCounter_Show(CoinCounter*); void SpritePairOwner_dtor(SpritePairOwner*,int);
 #include "game/MemoryManager_Alloc.h"
 void SpritePairOwner_Tick(SpritePairOwner*);
 void SpritePairOwner_Reset(SpritePairOwner*);

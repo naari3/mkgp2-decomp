@@ -52,7 +52,7 @@ GXTexObj *BackupBuffer_InitAsTexture(void); /* game/BootDispatcher.h does not de
 
 static inline void ScreenProjection(Mtx44 projection)
 {
-    C_MTXOrtho(projection, 240.0f, (-240.0f), (-320.0f),
+    C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f,
                320.0f, 100.0f, 1000.0f);
     GXSetProjection(projection, GX_ORTHOGRAPHIC);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f,
@@ -312,7 +312,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
     Vec position;
     position.x = 0.0f;
     position.y = 0.0f;
-    position.z = (-500.0f) * fade + (-1000.0f) * (1.0f - fade);
+    position.z = -500.0f * fade + (-1000.0f) * (1.0f - fade);
     PSMTXMultVec(matrix, &position, &position);
     Object_SetJObjPositionXYZ(self->holder.object, position.x, position.y, position.z);
     Object_SetJObjScaleXYZ(self->holder.object, 40.0f, 40.0f, 40.0f);

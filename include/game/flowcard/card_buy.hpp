@@ -246,7 +246,7 @@ extern "C" inline void CardBuy_Update(CardBuy *self) {
         if (self->state != CardBuy::STATE_CHOICE) {
             ChoicePanel_Update(self->panel.p, 0, 0);
         }
-        CoinCounter_Draw(self->credit.p);
+        CoinCounter_Update(self->credit.p);
     }
     FlowTimer_Set(self->timeLeft);
 }
@@ -265,7 +265,7 @@ extern "C" inline void CardBuy_Draw(CardBuy *self) {
             ChoicePanel_Draw(self->panel.p);
         }
         self->msg.p->Draw();
-        CoinCounter_Update(self->credit.p);
+        CoinCounter_Draw(self->credit.p);
     }
 }
 

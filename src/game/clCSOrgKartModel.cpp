@@ -106,34 +106,34 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     sprintf(buf, "%s_cart_tire_rr_joint", drivers[character]);
     HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
     HSD_JObjSetTranslate(tireJoints[3], &t);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_rl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_rr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_fl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_fr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_rl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_rr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_fl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_fr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_rl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_rr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_fl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_fr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_rl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_rr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_fl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_fr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_rl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_rr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_fl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_fr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_rl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_rr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_fl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_fr_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_rl_joint"), 0x10);
-    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_rr_joint"), 0x10);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_rl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_rr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_fl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_fr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_rl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_kaku_tire_rr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_fl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_fr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_rl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_tire_rr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_fl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_fr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_rl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_oil_grid_rr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_fl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_fr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_rl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_grid_rr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_fl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_fr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_rl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_punk_tire_rr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_fl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_fr_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_rl_joint"), JOBJ_HIDDEN);
+    HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_snow_tire_rr_joint"), JOBJ_HIDDEN);
     if (withDriver == 1) {
         for (int i = 0; i < 4; i++) {
             anims[i] = new clNormal3D(cd->anims[animIds[i]], 0);
@@ -191,7 +191,7 @@ void clCSOrgKartModel::Update() {
         if (pony != 0) {
             clNormal3D_Exec(pony);
         }
-        float t = animTime;
+        float t = animTime; /* the copy keeps one load and one store */
         t += 1.0f;
         animTime = t;
         if (t >= animEnd) {
@@ -233,9 +233,9 @@ void clCSOrgKartModel::SetViewOffset(float x, float y) {
     this->viewY = y;
 }
 
-/* ---- was ObjGroup.c (0x8021A430..0x8021A7BC): the setters that apply a
+/* 0x8021A430..0x8021A7BC (once ObjGroup.c): the setters that apply a
  * colour or a transform to every model of the kart (kart and tires, then
- * the driver pair, then the pony). Emitted first, so written last. ---- */
+ * the driver pair, then the pony). Emitted first, so written last. */
 extern "C" void ObjGroup_SetPos(clCSOrgKartModel *g, float x, float y, float z) {
     if (g->kart != 0) {
         Object_SetJObjPositionXYZ(g->kart, x, y, z);

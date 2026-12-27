@@ -367,7 +367,7 @@ void StrPcb_OutputTick(StrPcb *pcb)
     pcb->positionAck = 0;
     g_strPcbLastOutputTick.m_start = OSGetTick();
     delta = Saturate_Int(pcb->positionTarget + pcb->positionOffset, 0, 0x3FF);
-    delta = Saturate_Int(delta - pcb->position, (-96.0f) * pcb->gain, 96.0f * pcb->gain);
+    delta = Saturate_Int(delta - pcb->position, -96.0f * pcb->gain, 96.0f * pcb->gain);
     if (pcb->linkState == 1) {
         delta = 0;
     }

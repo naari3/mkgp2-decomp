@@ -1572,7 +1572,7 @@ static SND_AUX_REVERBHI ClSound_ReverbHI;
 static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
-extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
+extern unsigned char ClSound_Initialized, g_soundAttractMode;
 extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
 extern unsigned int ARInit(unsigned int *, unsigned int);
 extern void ARQInit(void);

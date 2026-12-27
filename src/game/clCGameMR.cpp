@@ -50,7 +50,6 @@ struct SuikaSlot {
 struct clCamera; struct clShadow;
 struct clCGameMRCoin; struct CourseEnvironment;
 #include "game/types/clCGameMR.h"
-typedef clCGameMR SuikaBall;
 
 /* TOP-END */
 
@@ -293,7 +292,7 @@ static inline bool GateList_Update(GoalLineSet *list, Vec3 *pos)
 
 
 
-static inline void FreeBufs(SuikaBall *self)
+static inline void FreeBufs(clCGameMR *self)
 {
     GoalLineSet *bufs = self->checkpoints;
     if (bufs != 0) {

@@ -388,7 +388,7 @@ void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, void *source,
                 Vec3_Scale(effect->scale, &temp, &temp);
                 Vec2_RotateX(&temp, &temp, tilt);
                 Vec2_RotateY(&temp, &temp, orientation);
-                temp.y += (-1.5f) * effect->scale;
+                temp.y += -1.5f * effect->scale;
                 Vec3_Copy(&child->offset, &child->origin);
                 Vec3_Copy(&child->origin, &temp);
                 Vec3_Add_DestFirst(&temp, &effect->pos, &temp);
@@ -487,19 +487,19 @@ void Effect_SmokeCloud_Update(DrawEffect *e)
                 if (p != 0) {
                     VfxSlot_BindResourceEx(&p->slot, 0x6D, 0);
                     Vec3_Copy(&p->pos, &e->pos);
-                    p->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+                    p->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
                     VfxSlot_SetRotationZ(p->rot.z, &p->slot);
                     p->scale = Rand_RangeFloat(0.6f, 0.8f);
                     Vec3_Scale(0.15f, &p->vel, &e->vel);
-                    p->vel.x = 0.045f * Rand_RangeFloat((-1.0f), 1.0f) + p->vel.x;
-                    p->vel.y = 0.045f * Rand_RangeFloat((-1.0f), 1.0f) + p->vel.y;
-                    p->vel.z = 0.045f * Rand_RangeFloat((-1.0f), 1.0f) + p->vel.z;
+                    p->vel.x = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + p->vel.x;
+                    p->vel.y = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + p->vel.y;
+                    p->vel.z = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + p->vel.z;
                     p->slot.visible = 0;
                     p->slot.alpha = 1.0f;
                     GetSpawnPosition(&p->slot.color, 1.0f, 0.3f, 0.5f);
-                    p->offset.x = 0.5f * Rand_RangeFloat((-1.0f), 1.0f);
-                    p->offset.y = 0.5f * Rand_RangeFloat((-1.0f), 1.0f);
-                    p->offset.z = 0.5f * Rand_RangeFloat((-1.0f), 1.0f);
+                    p->offset.x = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+                    p->offset.y = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+                    p->offset.z = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
                     p->puff.reach = 0.01f;
                     p->timers[0] = 10;
                     p->flags[0] = 1;
@@ -625,11 +625,11 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
         case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 1;
             self->pulseFan.t = 0.0f;
-            self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+            self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
             if (Rand_RangeIntMax(15) % 2) {
                 self->pulseFan.spinDir = 1.0f;
             } else {
-                self->pulseFan.spinDir = (-1.0f);
+                self->pulseFan.spinDir = -1.0f;
             }
             self->pulseFan.size = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             self->step++;
@@ -764,7 +764,7 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
         self->scale = 0.0f;
         self->state++;
     case 1:
-        self->vel.y += (-0.05f);
+        self->vel.y += -0.05f;
         self->vel.x *= 0.99f;
         self->vel.z *= 0.99f;
         self->scale += 0.2f;
@@ -946,12 +946,12 @@ void EffectVfx88_DustHelix_Tick(DrawEffect *self)
         } else {
             self->timers[0] = 10;
         }
-        self->rot.x = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->rot.y = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->tumble.spinX = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
-        self->tumble.spinY = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        self->rot.x = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.y = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->tumble.spinX = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->tumble.spinY = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
         GetSpawnPosition(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
-        Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+        Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
         if (self->driver != 0) {
             Mtx44_GetTranslation_RowMajor(&self->offset, KartDriver_GetKartRootMtx(self->driver));
         }
@@ -970,7 +970,7 @@ void EffectVfx88_DustHelix_Tick(DrawEffect *self)
 
     self->rot.x = BuildOrientationFromYaw(self->rot.x + self->tumble.spinX);
     self->rot.y = BuildOrientationFromYaw(self->rot.y + self->tumble.spinY);
-    self->vel.y = self->tumble.fall * ((-0.2f) * FAbs_FloatAsDouble((float)cos(self->rot.x)) + (-0.05f));
+    self->vel.y = self->tumble.fall * (-0.2f * FAbs_FloatAsDouble((float)cos(self->rot.x)) + (-0.05f));
     Vec3_ScaleXZ(&self->vel, &self->vel, 0.8f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->driver != 0) {

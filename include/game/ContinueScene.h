@@ -11,9 +11,9 @@ struct clSceneInterface;
 extern "C" {
 #endif
 
-void CoinCounter_Draw(struct CoinCounter *p);
-void CoinCounter_Show(struct CoinCounter *p);
 void CoinCounter_Update(struct CoinCounter *p);
+void CoinCounter_Show(struct CoinCounter *p);
+void CoinCounter_Draw(struct CoinCounter *p);
 /* The continue scene's factory; it returns the new scene as the scene interface. */
 struct clSceneInterface *clRsContinue00_Create(void);
 

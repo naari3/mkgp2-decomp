@@ -37,7 +37,6 @@ static inline void CreateInputState() {
 
 extern "C" {
 #include "game/CreditMgr.h"
-extern unsigned char g_flowTitleActive;
 #include "game/clFlow.h"
 /* Returns the attract-mode clAttract (ZoneList_Attract.cpp), a clJobRunner. */
 clJobRunner *clAttract_Create(void);

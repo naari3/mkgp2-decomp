@@ -39,7 +39,6 @@ struct Cursor {
 };
 typedef std::auto_ptr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
-typedef clCSPartsTARanking RankPanel;
 #define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
 
@@ -101,15 +100,6 @@ static inline void DrawItem(PanelItem *p)
             SpriteHandle_DrawAllLayersThunk2();
         }
     }
-}
-static inline void SetEntry(PanelItem *e, float y)
-{
-    e->tracks[0].from = 1.0f;
-    e->tracks[0].to = 0.0f;
-    e->tracks[0].speed = y;
-    e->tracks[0].t = 0.0f;
-    e->tracks[0].value = 1.0f;
-    e->tracks[0].active = 1;
 }
 
 static inline void PanelItem_Tick(PanelItem *p)

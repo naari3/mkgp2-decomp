@@ -76,7 +76,7 @@ void CoinCounter::Show() {
     window->Open(&param);
 }
 
-void CoinCounter::Draw() {
+void CoinCounter::Update() {
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(slot);
@@ -99,7 +99,7 @@ void CoinCounter::Draw() {
     }
 }
 
-void CoinCounter::Update() {
+void CoinCounter::Draw() {
     window->Draw();
     if (done == 1) {
         return;
@@ -283,11 +283,11 @@ void clRsContinueTask::Confirm() {
 void clRsContinueTask::Update() {
     InputState *in = MenuInput_Get();
     if (in->held == 1) {
-        clButtonLamp *mode = clButtonLamp_GetInstance();
-        mode->mode[0] = 4;
+        clButtonLamp *lamp = clButtonLamp_GetInstance();
+        lamp->mode[0] = 4;
     } else {
-        clButtonLamp *mode = clButtonLamp_GetInstance();
-        mode->mode[0] = 1;
+        clButtonLamp *lamp = clButtonLamp_GetInstance();
+        lamp->mode[0] = 1;
     }
     switch (this->state) {
     case -1: break;
@@ -334,14 +334,14 @@ void clRsContinueTask::Update() {
             ChoicePanel_Update(this->detail, in->dir, 0);
         }
     }
-    this->counter->Draw();
+    this->counter->Update();
 }
 
 void clRsContinueTask::Draw() {
     list->Draw();
     prompt.p->Draw();
     if (detail) ChoicePanel_Draw(detail);
-    if (counter) counter->window->Draw();
+    if (counter) counter->Draw();
 }
 
 

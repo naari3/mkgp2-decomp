@@ -164,9 +164,6 @@ static const float kDigitPositions[3][4] = {
     {375.0f, 328.0f, 286.0f, 244.0f},
 };
 
-static inline const ItemPose *ItemPoses() {
-    return kItemPoses;
-}
 
 static inline InputState *GetInput() {
     return g_pInputState == 0 ? (InputState *)0 : g_pInputState;
@@ -448,9 +445,8 @@ struct MilageCoin {
 };
 
 #include "game/types/clSceneInterface.h"
-typedef clSceneInterface SceneBase;
 
-struct clCSSceneCoinMilage : SceneBase {
+struct clCSSceneCoinMilage : clSceneInterface {
     /* state: the step Update runs */
     enum State {
         STATE_INTRO = 0,     /* waits for the item display */

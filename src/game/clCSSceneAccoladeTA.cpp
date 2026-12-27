@@ -627,6 +627,13 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         DebugPrintf("record:%f \n", TaPassword_GetRecord());
     }
     if (noRecord == 0) {
+        /* fakematch (cast): the run is stored over PlayerData raceTime..kart as
+         * one TaEntry copy.
+         * natural: a TA record struct inside PlayerData (g_playerData.ta =
+         * g_taRaceRecord). 12-27, lane 2: with the record nested, RankLog's
+         * whole-PlayerData copy (g_playerDataAtRaceStart = g_playerData) comes
+         * out 8 instructions shorter; storing the seven fields one by one
+         * changes this unit's code. */
         *(TaEntry *)&g_playerData.raceTime = g_taRaceRecord;
     }
     int res;

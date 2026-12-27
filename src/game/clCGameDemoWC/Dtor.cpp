@@ -27,7 +27,7 @@ clCGameDemoWC::clCGameDemoWC()
     joint = 0;
     PSMTXIdentity(matrix);
     DemoScene_InitManagers();
-    scene = new clACamera(g_challengeMapWCFile, (-1.0f), 0.0f);
+    scene = new clACamera(g_challengeMapWCFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapWCFile, 0);
     clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -61,7 +61,7 @@ int clCGameDemoWC::Update()
     this->normal->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->normal);
     SceneSetFrame(this->scene, this->frame);
-    this->scene->Tick((-1.0f));
+    this->scene->Tick(-1.0f);
     this->blossom->Update();
     previous.x = this->matrix[0][3];
     previous.y = this->matrix[1][3];
@@ -74,7 +74,7 @@ int clCGameDemoWC::Update()
     current.y = this->matrix[1][3];
     current.z = this->matrix[2][3];
     Vec3_Subtract(&current, &previous, &delta);
-    distance = (-1.0f) * Vec3_Magnitude(&delta);
+    distance = -1.0f * Vec3_Magnitude(&delta);
     if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {

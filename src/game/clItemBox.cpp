@@ -355,8 +355,6 @@ BoxParticle::BoxParticle() : age(0.0f)
 {
 }
 
-extern "C" {
-}
 
 #include "game/types/Vec3c.h"
 inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {

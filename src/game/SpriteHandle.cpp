@@ -636,8 +636,6 @@ struct TlutObjData {
     unsigned int words[3];
 };
 
-typedef ResourceSlot ResEntry;
-
 #include "game/types/TEXHeader.h"
 
 #include "game/types/TEXDescriptor.h"
@@ -661,7 +659,6 @@ void GXGetProjectionv(float *); /* SDK; dolphin headers need MSL C */
 void GXGetScissor(unsigned int *, unsigned int *, unsigned int *, unsigned int *); /* SDK; dolphin headers need MSL C */
 void GXGetViewportv(float *); /* SDK; dolphin headers need MSL C */
 extern unsigned int g_spriteCachedTexSlots[];
-extern ResEntry g_spriteResSlots[600];
 extern int g_spriteResRefCounts[600];
 #include "game/LUT_Trig.h"
 signed char ResourceTable_GetFlagsByte(int id); /* the definition returns unsigned char; with the definitions' types for the four ResourceTable_* the unit's code changes */
@@ -676,7 +673,7 @@ SpriteListHolder g_spriteListHolder;
 extern "C" {
 unsigned int g_spriteCachedTexSlots[0x10];
 SavedGXState g_spriteSavedGXState;
-ResEntry g_spriteResSlots[600];
+ResourceSlot g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
@@ -892,22 +889,12 @@ extern "C" void SpriteHandle_SetActiveFlag(int h, unsigned char on) {
     }
 }
 
-static inline ResEntry *FindResEntry(int id) {
-    int key = ResourceTable_GetGroupKey(id);
-    int i;
-    for (i = 0; i < 600; i++) {
-        if (key == g_spriteResSlots[i].group) {
-            return &g_spriteResSlots[i];
-        }
-    }
-    return 0;
-}
 
 extern "C" void SpriteLayer_SetResource(int h, int id) {
     if (h != 0) {
         SpriteHandle *s = &g_SpriteHandlePool[(h - 1) % 500];
         if (s->tevMode != 2 && s->resId != id && IsValidResourceId(id)) {
-            ResEntry *e = FindResEntry(id);
+            ResourceSlot *e = FindSlot(ResourceTable_GetGroupKey(id));
             unsigned int slot;
             TEXDescriptor *d;
             float texW, texH;
@@ -916,7 +903,7 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
                 if (!PreloadResource(id)) {
                     return;
                 }
-                e = FindResEntry(id);
+                e = FindSlot(ResourceTable_GetGroupKey(id));
             }
             s->baseResId = id;
             s->resId = id;
@@ -956,10 +943,10 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
             s->hasTex2 = 0;
             id = ResourceTable_GetChainNextId(id);
             if (id != -1) {
-                ResEntry *e2 = FindResEntry(id);
+                ResourceSlot *e2 = FindSlot(ResourceTable_GetGroupKey(id));
                 if (e2 == 0) {
                     PreloadResource(id);
-                    e2 = FindResEntry(id);
+                    e2 = FindSlot(ResourceTable_GetGroupKey(id));
                 }
                 if (e2 != 0) {
                     float w2, h2;
@@ -1194,12 +1181,12 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep)
         return 0;
     }
     ResourceTable_GetGroupKey(baseId);
-    ResEntry *e = FindResEntry(resId);
+    ResourceSlot *e = FindSlot(ResourceTable_GetGroupKey(resId));
     if (e == 0) {
         if (!PreloadResource(resId)) {
             return 0;
         }
-        e = FindResEntry(resId);
+        e = FindSlot(ResourceTable_GetGroupKey(resId));
     }
     SpriteNode *node = g_spriteList->Alloc();
     int index = node->index;
@@ -1297,10 +1284,10 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep)
     if (h->tevMode != 2) {
         resId = res->chainId;
         if (resId != -1) {
-            ResEntry *e2 = FindResEntry(resId);
+            ResourceSlot *e2 = FindSlot(ResourceTable_GetGroupKey(resId));
             if (e2 == 0) {
                 PreloadResource(resId);
-                e2 = FindResEntry(resId);
+                e2 = FindSlot(ResourceTable_GetGroupKey(resId));
             }
             if (e2 != 0) {
                 float w2;
@@ -1404,7 +1391,7 @@ extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
 extern "C" void ResEntry_ReleaseAll(void) {
     int i;
     for (i = 0; i < 600; i++) {
-        ResEntry *e = &g_spriteResSlots[i];
+        ResourceSlot *e = &g_spriteResSlots[i];
         if (e->palette != 0 && e->id < 0x2B00) {
             TEXReleasePalette(&e->palette);
         }
@@ -1437,7 +1424,7 @@ extern "C" int ReleaseResource(int id) {
         ReleaseResource(n);
     }
     int key = ResourceTable_GetGroupKey(SpriteResId_Resolve(a));
-    ResEntry *e = g_spriteResSlots;
+    ResourceSlot *e = g_spriteResSlots;
     for (int i = 0; i < 600; e++, i++) {
         if (key == e->group) {
             g_spriteResRefCounts[i]--;

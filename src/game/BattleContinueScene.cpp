@@ -15,11 +15,7 @@
 
 #include "game/types/clMnCardClasses.h"
 
-typedef long long OSTime;
-extern "C" OSTime OSGetTime(void);
-#define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
+#include <dolphin/os.h>
 
 #include "game/types/SpritePairOwner.h"
 
@@ -69,7 +65,6 @@ extern "C" {
 #include "game/PCBCheck.h"
 struct InputManager;
 #include "game/InputMgr.h"
-#include "game/InputMgr.h"
 }
 
 static inline clTimerDisp *ItemMsg_Get() {
@@ -97,7 +92,6 @@ static inline float ElapsedMs(OSTime start) {
 }
 
 #include "game/types/CoinPromptHolder.h"
-#include "game/PCBCheck.h"
 #include "game/RankLog.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
@@ -405,7 +399,7 @@ void clRsContinueTaskBT::Update() {
         Confirm();
         break;
     case STATE_COIN_COUNT:
-        CoinCounter_Draw(counter);
+        CoinCounter_Update(counter);
         if (counter->done == 1) {
             state = STATE_SELECT;
         }
@@ -444,7 +438,7 @@ void clRsContinueTaskBT::Update() {
             ChoicePanel_Update(detail, in->dir, 0);
         }
     }
-    CoinCounter_Draw(counter);
+    CoinCounter_Update(counter);
     CourseBanner_Update(panel.get());
 }
 
@@ -456,7 +450,7 @@ void clRsContinueTaskBT::Draw() {
         ChoicePanel_Draw(detail);
     }
     if (counter) {
-        CoinCounter_Update(counter);
+        CoinCounter_Draw(counter);
     }
     {
         CourseBanner *p = panel.get();

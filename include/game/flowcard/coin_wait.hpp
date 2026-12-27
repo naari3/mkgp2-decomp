@@ -181,7 +181,7 @@ extern "C" inline void CoinWait_Update(CoinWait *self) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
     self->msg.p->Update(0);
-    CoinCounter_Draw(self->credit.p);
+    CoinCounter_Update(self->credit.p);
 }
 
 inline CoinWait::~CoinWait() {
@@ -196,7 +196,7 @@ extern "C" inline void CoinWait_Draw(CoinWait *self) {
             ChoicePanel_Draw(self->panel.p);
         }
         self->msg.p->Draw();
-        CoinCounter_Update(self->credit.p);
+        CoinCounter_Draw(self->credit.p);
     }
 }
 

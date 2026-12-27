@@ -254,11 +254,6 @@ static inline int RoundIndex_Get(void)
     return g_roundIndex;
 }
 
-static inline void PreloadItem(int item)
-{
-    PreloadItemResources(item);
-    PreloadResource(Item_GetResourceId(item));
-}
 
 static inline void KartRender_SetItemSelect(void *render, ItemSelect *sel)
 {

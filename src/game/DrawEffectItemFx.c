@@ -483,8 +483,8 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
         self->impactRing.size = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
         self->impactRing.fade = 1.0f;
         self->impactRing.peakAlpha = 0.6f * Rand_RangeFloat(0.6f, 1.0f);
-        self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->impactRing.spin = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->impactRing.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
         self->timers[0] = 20;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -1105,7 +1105,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
                     Vec offset;
                     GetSpawnPosition(&piece->vel, 0.0f, 0.0f, 1.0f);
                     Vec2_RotateY(&piece->vel, &piece->vel,
-                        BuildOrientationFromYaw(angle + 0.017453289f * Rand_RangeFloat((-5.0f), 5.0f)));
+                        BuildOrientationFromYaw(angle + 0.017453289f * Rand_RangeFloat(-5.0f, 5.0f)));
                     Vec3_Scale(effect->scale * Rand_RangeFloat(15.0f, 30.0f), &offset, &piece->vel);
                     Vec3_Add_DestFirst(&piece->pos, &effect->pos, &offset);
                     Vec3_Scale(effect->scale * Rand_RangeFloat(0.5f, 1.0f), &piece->vel, &piece->vel);
@@ -1280,7 +1280,7 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
         Vec2_RotateX(&effect->vel, &effect->vel,
             0.017453289f * Rand_RangeFloat(0.0f, 60.0f));
         Vec2_RotateY(&effect->vel, &effect->vel,
-            0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+            0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
         Vec3_Scale(effect->scale, &effect->vel, &effect->vel);
         effect->scale *= Rand_RangeFloat(3.0f, 6.0f);
         VfxSlot_SetScaleUniform(effect->scale, &effect->slot);

@@ -255,7 +255,7 @@ static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
                 /* Original compares with this slot's rank before measuring otherIndex. */
                 if (slot->entries[0].rank == feedbackEntry->rank-1) {
                     float distance;
-                    if (!PathManager_HasPathLoaded(&self->cursor)) distance = (-1.0f);
+                    if (!PathManager_HasPathLoaded(&self->cursor)) distance = -1.0f;
                     else {
                         distance = ParticipantDistance(slot, (UpdateManager *)((char *)self + otherIndex*0x98));
                     }

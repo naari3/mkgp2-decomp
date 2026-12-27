@@ -125,9 +125,6 @@ C_REGION_END
 #include "game/types/operator_new.h"
 
 
-extern "C" {
-}
-
 #include "game/JObjInline.h"
 static inline void dirty_matrix(HSD_JObj *jobj)
 {

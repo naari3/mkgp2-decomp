@@ -7,10 +7,10 @@ class clEzTopInterface : public clSceneInterface {
 public:
     clEzTopInterface();
     virtual ~clEzTopInterface() {}
-    int cup, longRound, variant, reverse, startAnim, timer, itemCount, randomItem;
+    int cup, longRound, variant, reverse, startAnim, timer, enemyMax, randomItem;
     int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, gate;
     int jumpMode;
-    int selection;
+    int enemyLevel;
 };
 
 #endif

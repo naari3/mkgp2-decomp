@@ -43,8 +43,6 @@ typedef Matrix44 FxMatrix;
 
 #include "game/types/Vec3c.h"
 
-extern "C" {
-}
 
 #include "game/types/C7ItemOwners.h"
 #include "game/types/clDamageAction.h"
@@ -288,11 +286,12 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const FxMatrix *pose,
 }
 
 /* 0x80053168..0x80053290 (was ItemState_InitKeyframeBufferAndArm.c) */
-extern "C" {
-}
 namespace unit_ItemState_InitKeyframeBufferAndArm {
 extern "C" {
 
+/* JumpMtx_Identity, QuakeMtx_Identity and ImpactMtx_Identity below have the
+ * same body. One copy at file scope, outside the merged files' namespaces,
+ * gave another main.dol (12-27), so each file keeps its own. */
 static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one)
 {
     int i;
@@ -369,8 +368,6 @@ static inline void CrossVector(Vec3 *out, const Vec3 *a, const Vec3 *b) {
 /* 0x800532D4..0x8005399C (was ExplosionTumble_Init.cpp) */
 namespace unit_ExplosionTumble_Init {
 
-extern "C" {
-}
 struct C7Quat { float x,y,z,w; ~C7Quat() {} };
 static inline void Normalize(Vec3c* v) {
     float length=MathInline_sqrtf(v->z*v->z+(v->x*v->x+v->y*v->y));
@@ -483,8 +480,6 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
 }
 
 /* 0x8005399C..0x80053AE0 (was ItemEffectJump_Init.c) */
-extern "C" {
-}
 namespace unit_ItemEffectJump_Init {
 extern "C" {
 
@@ -533,8 +528,6 @@ namespace unit_ItemEffect_TornadoLift {
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]
  * in registers across both matrix copies as in the target. */
 
-extern "C" {
-}
 
 extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const FxMatrix *pose)
 {
@@ -572,8 +565,6 @@ extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const FxMatrix *pose
 }
 
 /* 0x80053C70..0x80053D80 (was ItemEffectQuake_Init.c) */
-extern "C" {
-}
 namespace unit_ItemEffectQuake_Init {
 extern "C" {
 
@@ -638,12 +629,7 @@ extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity
 }
 
 /* 0x80053E68..0x80053E8C (was ItemEffectDamp_Init.c) */
-extern "C" {
-}
 namespace unit_ItemEffectDamp_Init {
-extern "C" {
-
-}
 }
 void nsCarBodyDamage::clSlipDamage::Init()
 {
@@ -774,8 +760,6 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
 }
 
 /* 0x8005453C..0x80054660 (was ItemEffectImpact_Init.c) */
-extern "C" {
-}
 namespace unit_ItemEffectImpact_Init {
 extern "C" {
 

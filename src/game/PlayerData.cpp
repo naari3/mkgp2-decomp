@@ -692,6 +692,12 @@ void PlayerData::SetMissGp() {
     }
 }
 
+/* fakematch (cast): both markers step to the flag through two byte-offset
+ * PlayerData pointers (the class row, then the course).
+ * natural: `&completed[cc - 1][g_cupId - 1][g_longRoundFlag +
+ * g_reverseRoundFlag * 2]` (or visited). 12-27, lane 2: that, the same with
+ * the flat index, and `(unsigned char *)completed[cc - 1] + index` all
+ * change both functions. */
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
@@ -706,6 +712,7 @@ void PlayerData::MarkCourseCompleted() {
     }
 }
 
+/* fakematch (cast): the same flag walk as MarkCourseCompleted above. */
 void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;

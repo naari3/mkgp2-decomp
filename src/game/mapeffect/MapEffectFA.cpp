@@ -253,13 +253,6 @@ extern "C" {
 }
 #include "game/JObjInline.h"
 
-static inline void SetupMatrix(HSD_JObj *j) {
-    if (!j) return;
-    if (HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
-}
-static inline void Dirty(HSD_JObj *j) {
-    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
-}
 void MapEffectFA::Draw() {
     if (this->state == STATE_IDLE) return;
     Object_SetJObjPositionVec(g_mapEffectFASharedModel, &this->position);

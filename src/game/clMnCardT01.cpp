@@ -272,14 +272,14 @@ void clMnCardT01::Update() {
         if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);
         else ChoicePanel_Update(this->detail, SINGLETON_INSTANCE(g_pInputState)->dir, 0);
     }
-    CoinCounter_Draw(this->counter);
+    CoinCounter_Update(this->counter);
     UpdateKart(this->window.get());
     SpritePairOwner_Tick(this->prompt.p);
 }
 
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
-    if (counter) CoinCounter_Update(counter);
+    if (counter) CoinCounter_Draw(counter);
     window->Draw();
     prompt.p->Draw();
 }

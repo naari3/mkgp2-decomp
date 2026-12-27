@@ -47,8 +47,6 @@ public:
     const char * GetArchive();
 };
 
-extern "C" {
-}
 
 class cLNormal3DWrap_Slot {
 public:

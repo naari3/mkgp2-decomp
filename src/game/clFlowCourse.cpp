@@ -645,13 +645,10 @@ int clFlowCourse::Update() {
         {
             Sprite *sprite;
             CourseLayout *row;
-            int i, slotOffset, rowOffset;
-            for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
-                 slotOffset += sizeof(this->slots[0]), rowOffset += sizeof(CourseLayout), ++i) {
-                sprite = reinterpret_cast<CourseSlot *>(
-                    reinterpret_cast<unsigned char *>(this) + slotOffset + offsetof(clFlowCourse, slots))->sprite;
-                row = reinterpret_cast<CourseLayout *>(
-                    reinterpret_cast<unsigned char *>(g_courseRowLayouts) + rowOffset);
+            int i;
+            for (i = 0; i < 18; ++i) {
+                sprite = this->slots[i].sprite;
+                row = &g_courseRowLayouts[i];
                 if (sprite) sprite->x = this->scrollX + row->x;
             }
         }
@@ -664,13 +661,10 @@ int clFlowCourse::Update() {
         {
             Sprite *sprite;
             CourseLayout *row;
-            int i, slotOffset, rowOffset;
-            for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
-                 slotOffset += sizeof(this->slots[0]), rowOffset += sizeof(CourseLayout), ++i) {
-                sprite = reinterpret_cast<CourseSlot *>(
-                    reinterpret_cast<unsigned char *>(this) + slotOffset + offsetof(clFlowCourse, slots))->sprite;
-                row = reinterpret_cast<CourseLayout *>(
-                    reinterpret_cast<unsigned char *>(g_courseRowLayouts) + rowOffset);
+            int i;
+            for (i = 0; i < 18; ++i) {
+                sprite = this->slots[i].sprite;
+                row = &g_courseRowLayouts[i];
                 if (sprite) sprite->x = this->scrollX + row->x;
             }
         }
@@ -1042,7 +1036,7 @@ namespace course_update {
  * literals (640, 1, 0, 255) open the unit's float pool as in the target;
  * Update's call is inlined and the linker drops this copy. ASSUMED name. */
 void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
-    for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(self->icons[0])) {
+    for (int i = 0; i < 4; ++i) {
         if (i != GetDisplayBufferIndex()) {
             int role = g_localPcbRole;
             if (PcbSlot_GetByIndex(i)->HasRole(role)) {
@@ -1051,8 +1045,7 @@ void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
                 pageX = layout->x;
                 float a;
                 if (self->selection >= 8) pageX -= 640.0f;
-                CourseIcon **slot = reinterpret_cast<CourseIcon **>(
-                    reinterpret_cast<unsigned char *>(self) + offset + offsetof(clFlowCourse, icons));
+                CourseIcon **slot = &self->icons[i];
                 CourseIcon *icon = *slot;
                 a = ShowPeerIcon(*icon, *layout, pageX);
                 if (self->state >= 3) a = 0.0f;
