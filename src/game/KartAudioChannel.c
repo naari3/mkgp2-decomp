@@ -430,10 +430,10 @@ void KartAudioChannel_SetMode(KartAudioChannel *self, int state)
 {
     if (self->mode != state) {
         switch (self->mode) {
-        case 0:
+        case KARTAUDIO_GRIP:
             SoundMgr_Stop(CHANNEL_SE(self, 0x51));
             break;
-        case 1:
+        case KARTAUDIO_DRIFT:
             SoundMgr_Stop(CHANNEL_SE(self, 0x52));
             break;
         default:
@@ -515,10 +515,10 @@ void KartAudioChannel_Update(KartAudioChannel *self)
         self->loopLevel = 0.0f;
         if (self->loopPlaying == 1) {
             switch (self->mode) {
-            case 0:
+            case KARTAUDIO_GRIP:
                 SoundMgr_Stop(CHANNEL_SE(self, 0x51));
                 break;
-            case 1:
+            case KARTAUDIO_DRIFT:
                 SoundMgr_Stop(CHANNEL_SE(self, 0x52));
                 break;
             }
@@ -528,10 +528,10 @@ void KartAudioChannel_Update(KartAudioChannel *self)
         self->loopPlaying = 1;
         if (self->enabled == 1) {
             switch (self->mode) {
-            case 0:
+            case KARTAUDIO_GRIP:
                 KartAudioChannel_PlaySE(self, 0x51);
                 break;
-            case 1:
+            case KARTAUDIO_DRIFT:
                 KartAudioChannel_PlaySE(self, 0x52);
                 break;
             }
@@ -539,10 +539,10 @@ void KartAudioChannel_Update(KartAudioChannel *self)
     }
     if (self->loopPlaying == 1) {
         switch (self->mode) {
-        case 0:
+        case KARTAUDIO_GRIP:
             SoundMgr_SetPitch(CHANNEL_SE(self, 0x51), 16380.0f * self->loopLevel);
             break;
-        case 1:
+        case KARTAUDIO_DRIFT:
             SoundMgr_SetPitch(CHANNEL_SE(self, 0x52), 16380.0f * self->loopLevel);
             break;
         }
@@ -607,7 +607,7 @@ void KartAudioChannel_Init(KartAudioChannel *self, int charId, unsigned char fla
     self->loopPlaying = 0;
     self->engineTarget = 0.0f;
     self->engineLevel = 0.0f;
-    self->mode = 0;
+    self->mode = KARTAUDIO_GRIP;
     self->pendingStopSE = -1;
     self->stopTimer = 0;
     self->surfaceSE = -1;

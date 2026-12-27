@@ -2108,7 +2108,7 @@ void clCarObject::EndDrift() {
     TornadoEffect_SetFullTireStrength(this->tornado.p, 0);
     TornadoEffect_SetTargetLean(this->tornado.p, 0.0f);
     ItemEffectBus_ClearMask(this->driver.p->itemBus, 0x40ULL);
-    KartAudioChannel_SetMode(this->audio.p, 0);
+    KartAudioChannel_SetMode(this->audio.p, KARTAUDIO_GRIP);
     sl = this->secondary.p;
     if (sl->itemId >= 0) {
         switch (sl->itemId) {
@@ -2145,7 +2145,7 @@ void clCarObject::StartDrift() {
     this->drifting = 1;
     this->driftTime = 0.0f;
     this->movement.p->jumpBoost = 1;
-    KartAudioChannel_SetMode(this->audio.p, 1);
+    KartAudioChannel_SetMode(this->audio.p, KARTAUDIO_DRIFT);
     TornadoEffect_SetFullTireStrength(this->tornado.p, 1);
     TornadoEffect_SetTargetLean(this->tornado.p, (this->steerInput < 0.0f) ? 7.0f : -7.0f);
 }
