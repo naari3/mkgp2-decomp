@@ -66,35 +66,6 @@ struct SlotIcon {
 #include "game/types/clCSPartsContPlayerBT.h"
 #include "game/SpriteHandle.h"
 
-int clCSPartsContPlayerBT::CountFlagged() {
-    int n = 0;
-    for (int i = 0; i < 4; i++) {
-        if (slotState[i] == 1 || slotState[i] == 3) {
-            n++;
-        }
-    }
-    return n;
-}
-
-void clCSPartsContPlayerBT::BeginClose() {
-    if (closing != 1) {
-        closing = 1;
-        state = STATE_CLOSING;
-    }
-}
-
-void clCSPartsContPlayerBT::SetLayer(int layer) {
-    for (int i = 0; i < 4; i++) {
-        icons[i]->anim->sprite->layer = layer;
-    }
-}
-
-void clCSPartsContPlayerBT::Draw() {
-    for (int i = 0; i < 4; i++) {
-        icons[i]->anim->sprite->Draw();
-    }
-}
-
 static inline int QuerySlotState(int i) {
     int role = g_localPcbRole;
     int t = SLOT_ABSENT;
@@ -154,48 +125,6 @@ static inline void SetSlotState(SlotIcon *ic, int t) {
     ic->anim->SetKey(0x157A, g_contPlayerIconKeyByState[ic->state]);
 }
 
-void clCSPartsContPlayerBT::Update() {
-    switch (state) {
-    case STATE_INIT:
-        state = STATE_TRACK;
-        break;
-    case STATE_TRACK: {
-        for (int i = 0; i < 4; i++) {
-            slotState[i] = QuerySlotState(i);
-            SetSlotState(icons[i], slotState[i]);
-        }
-        break;
-    }
-    case STATE_CLOSING:
-        timer++;
-        if (timer >= 15) {
-            state = STATE_CLOSED;
-        }
-        break;
-    }
-    frame++;
-    for (int i = 0; i < 4; i++) {
-        icons[i]->anim->sprite->AdvanceAnim(0.0165f);
-    }
-}
-
-clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
-    for (int i = 0; i < 4; i++) {
-        if (icons[i] != 0) {
-            delete icons[i];
-            icons[i] = 0;
-        }
-    }
-    ReleaseResource(0x157B);
-    ReleaseResource(0x1579);
-    ReleaseResource(0x157A);
-    ReleaseResource(0x156C);
-    ReleaseResource(RES_SLOT_LABEL_ABSENT);
-    ReleaseResource(RES_SLOT_LABEL_0);
-    ReleaseResource(RES_SLOT_FRAME_0);
-    ReleaseResource(RES_SLOT_FRAME_ABSENT_0);
-}
-
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     state = STATE_INIT;
     unused1C = 0.0f;
@@ -222,4 +151,75 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
         o->x = 143.0f * i + 105.0f;
         o->y = 387.0f;
     }
+}
+
+clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
+    for (int i = 0; i < 4; i++) {
+        if (icons[i] != 0) {
+            delete icons[i];
+            icons[i] = 0;
+        }
+    }
+    ReleaseResource(0x157B);
+    ReleaseResource(0x1579);
+    ReleaseResource(0x157A);
+    ReleaseResource(0x156C);
+    ReleaseResource(RES_SLOT_LABEL_ABSENT);
+    ReleaseResource(RES_SLOT_LABEL_0);
+    ReleaseResource(RES_SLOT_FRAME_0);
+    ReleaseResource(RES_SLOT_FRAME_ABSENT_0);
+}
+
+void clCSPartsContPlayerBT::Update() {
+    switch (state) {
+    case STATE_INIT:
+        state = STATE_TRACK;
+        break;
+    case STATE_TRACK: {
+        for (int i = 0; i < 4; i++) {
+            slotState[i] = QuerySlotState(i);
+            SetSlotState(icons[i], slotState[i]);
+        }
+        break;
+    }
+    case STATE_CLOSING:
+        timer++;
+        if (timer >= 15) {
+            state = STATE_CLOSED;
+        }
+        break;
+    }
+    frame++;
+    for (int i = 0; i < 4; i++) {
+        icons[i]->anim->sprite->AdvanceAnim(0.0165f);
+    }
+}
+
+void clCSPartsContPlayerBT::Draw() {
+    for (int i = 0; i < 4; i++) {
+        icons[i]->anim->sprite->Draw();
+    }
+}
+
+void clCSPartsContPlayerBT::SetLayer(int layer) {
+    for (int i = 0; i < 4; i++) {
+        icons[i]->anim->sprite->layer = layer;
+    }
+}
+
+void clCSPartsContPlayerBT::BeginClose() {
+    if (closing != 1) {
+        closing = 1;
+        state = STATE_CLOSING;
+    }
+}
+
+int clCSPartsContPlayerBT::CountFlagged() {
+    int n = 0;
+    for (int i = 0; i < 4; i++) {
+        if (slotState[i] == 1 || slotState[i] == 3) {
+            n++;
+        }
+    }
+    return n;
 }

@@ -58,7 +58,6 @@ struct clCSModel;
 
 /* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
  * units), and the model page's parts. */
-#define CLCSPARTS_INLINE_SLOTS
 #include "game/types/clCSPartsInerface.h"
 #include "game/types/clCSResultGP.h"
 #include "game/types/clCSResultTA.h"

@@ -38,19 +38,11 @@ struct clCSPartsInerface {
     clCSPartsInerface();
 #endif
     virtual ~clCSPartsInerface() {}
-#ifdef CLCSPARTS_INLINE_SLOTS
     virtual void Start() {}
     virtual void Close() {}
     virtual void Update() {}
     virtual void Draw() {}
     virtual void Render() {}
-#else
-    virtual void Start();
-    virtual void Close();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Render();
-#endif
     void SetPos(float px, float py) { x = px; y = py; }
     /* Layers 0..7 only; others are ignored. */
     void SetLayer(int l) {

@@ -2,10 +2,10 @@
 #define GAME_TYPES_CLCSRESULTGP_H
 
 /* The GP result board (game/clCSResultGP.cpp): the six podium entries,
- * the goal logo and the rank rank. */
+ * the goal logo and the rank badge. */
 #include "game/types/clYTaskInterface.h"
 
-struct clCSParts;
+struct clCSPartsResultRank;
 struct clCSKartModel;
 
 struct clCSResultGPEntry {
@@ -28,9 +28,9 @@ public:
     int layer;
     float t;
     unsigned char on;
-    clCTaskInterface *goal;
+    clCTaskInterface *goal;  /* the goal logo, a clCSPartsGoal */
     int unused20;    /* never used */
-    clCSParts *rank; /* a clCSPartsResultRank */
+    clCSPartsResultRank *rank;
     int unused28;    /* written, never read */
     clCSResultGPEntry e[6];
     int highlight;

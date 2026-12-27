@@ -7,7 +7,6 @@
  * emits the inline destructors below. clCSSceneCardBrowse.cpp sees the same
  * inline bodies (its weak base table is what leaves "clCSPartsInerface" at
  * the end of its string pool). */
-#define CLCSPARTS_INLINE_SLOTS
 #define CLCSPARTSPEDAL_DTOR {}
 #include "game/types/clCSPartsInerface.h"
 
