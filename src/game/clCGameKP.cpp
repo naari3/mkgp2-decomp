@@ -76,7 +76,7 @@ struct InputManager;
 extern void VfxSlotMgr_Update(Vec *, Vec *); /* on this unit's Vec; DrawEffectPool.cpp takes Vec * */
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 struct RaceSound; extern RaceSound *g_raceSound;
 
 extern float g_koopaFlameScaleMin;

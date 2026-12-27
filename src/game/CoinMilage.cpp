@@ -148,7 +148,6 @@ extern int g_coinMilestoneRewards[57];
 
 extern "C" {
 
-/* no unit defines the race timers yet (docs/open_work.md) */
 #include "game/types/RaceHud_support.h"
 #include "game/RoundResult.h"
 

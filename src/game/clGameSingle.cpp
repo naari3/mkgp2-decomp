@@ -141,17 +141,7 @@ unsigned int g_prevFrameTimestampLo;
 #include "game/Backup.h"
 extern int g_vsPeerLap;
 extern class clCarObject *g_carObjects[4];
-extern int g_finalRacePosition;
-extern float g_bestLapTime;
-extern float g_currentLapTime;
-extern float g_totalRaceTime;
-extern int g_currentLap;
-extern unsigned char g_finalLapBannerShown;
-extern unsigned char g_lapChangePending;
-extern int g_totalLaps;
-extern float g_raceTimeRemaining;
-extern float g_lapBonusTimeDelta;
-extern HudManager *g_raceHud;
+#include "game/RaceClock.h"
 
 #include "game/clGame.h"
 #include "game/SceneDrawList.h"

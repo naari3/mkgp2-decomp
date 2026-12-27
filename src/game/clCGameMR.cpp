@@ -94,7 +94,7 @@ extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec 
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 struct RaceSound; extern RaceSound *g_raceSound;
 Vec g_suikaCamEye;
 Vec g_suikaCamInterest;

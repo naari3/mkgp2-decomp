@@ -797,7 +797,7 @@ game/clGameMain.cpp:
 	.data       start:0x8040E780 end:0x8040E7D0
 	.bss        start:0x805D2AE0 end:0x805D2B10
 	.sdata      start:0x806CF168 end:0x806CF188
-	.sbss       start:0x806D1358 end:0x806D1360
+	.sbss       start:0x806D1328 end:0x806D1360
 
 game/clGameSingle.cpp:
 	extab       start:0x8000981C end:0x80009A60

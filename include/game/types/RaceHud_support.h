@@ -60,7 +60,7 @@ extern clRankLog *g_rankLog;
 void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);
-extern float g_totalRaceTime;
+#include "game/RaceClock.h"
 void clCSResultGP_Load(void);
 
 }

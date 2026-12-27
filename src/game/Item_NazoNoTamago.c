@@ -31,7 +31,7 @@
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
-extern int g_tamagoPickCursor; /* .sbss 0x806D134C, which no unit defines yet (clGameBattle writes it) */
+#include "game/RaceClock.h"
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {

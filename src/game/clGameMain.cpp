@@ -1,4 +1,5 @@
 #include "game/clGameMain.h"
+#include "game/RaceClock.h"
 #include "game/objtable/ZoneTable.h"
 #include "game/types/clCarObject.h"
 /* clGameMain: the race game mode job (clJobRunner) and the race scene globals
@@ -33,11 +34,8 @@ class clRankLog;
 
 extern "C" {
 #include "game/Sci2CardRW.h"
-struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
 #include "sysdolphin/baselib/fobj.h"
-extern int g_tamagoPickCursor;
-extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
 #include "game/ChallengeDemo_Create.h"
 #include "game/RankLog.h"
@@ -48,6 +46,21 @@ extern int g_vsSharedSeed;
 }
 
 #include "game/types/clDrawManager.h"
+
+HudManager *g_raceHud;
+float g_raceTimeRemaining;
+float g_lapBonusTimeDelta;
+float g_bestLapTime;
+float g_currentLapTime;
+float g_totalRaceTime;
+int g_finalRacePosition;
+int g_currentLap;
+int g_totalLaps;
+int g_tamagoPickCursor;
+int g_vsSharedSeed;
+unsigned char g_finalLapBannerShown;
+unsigned char g_lapChangePending;
+struct clObjCollChecker *g_objCollChecker;
 
 /* The built-in light GetCourseLightDesc() returns and HSD_LObjLoadDesc() reads:
  * an HSD_WObjDesc for its position and an HSD_LightDesc (layouts as in

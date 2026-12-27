@@ -17,9 +17,7 @@
 extern "C" {
 #include "game/clGameBattle.h"
 #include "game/GameIds.h"
-/* .sbss 0x806D1348 and 0x806D1344, which no unit defines yet (docs/open_work.md) */
-extern int g_totalLaps;
-extern int g_currentLap;
+#include "game/RaceClock.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 

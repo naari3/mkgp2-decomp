@@ -60,7 +60,7 @@ extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f
 extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
 
 
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"

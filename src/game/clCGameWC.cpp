@@ -91,7 +91,7 @@ struct InputManager;
 #include "game/byvalue/VfxSlotMgr_Update.h"
 #include "game/DrawEffectPool.h"
 
-extern float g_raceTimeRemaining;
+#include "game/RaceClock.h"
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }

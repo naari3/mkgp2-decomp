@@ -37,7 +37,7 @@ void PathFollower::AdvanceWaypoint() { cursor->Advance(); }
 #include "game/clEnemyParam.h"
 extern "C" {
 #include "game/clGame.h"
-extern int g_totalLaps; /* no unit defines the race timers yet (docs/open_work.md) */
+#include "game/RaceClock.h"
 extern const int g_pathFollowerCooldown;
 }
 
