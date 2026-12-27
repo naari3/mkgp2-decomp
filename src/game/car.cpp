@@ -2430,7 +2430,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     }
 }
 
-unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
+unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 */
     int id;
     ItemEffectBus *bus;
     int id2;
@@ -2523,7 +2523,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
 }
-void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
+void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 */
     if (KartItemAudio_IsVoicedItem(this->audio.get(), channel) && victim != this->driver.get()) {
         SoundObj_PlaySE(this->audio.get(), 0xb);
     }

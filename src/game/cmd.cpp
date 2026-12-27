@@ -212,8 +212,7 @@ void InputCmd_SetGlobalConfig(int jumpMode)
 
 }
 
-/* Linked as InputCmdSampleView_ctor; `new InputCmdSampleView[n]` runs it for
- * every sample. */
+/* `new InputCmdSampleView[n]` runs it for every sample. */
 InputCmdSampleView::InputCmdSampleView()
 {
     live = 0;

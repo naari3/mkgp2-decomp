@@ -632,7 +632,7 @@ PathManager::~PathManager()
     DetachAll();
 }
 
-/* PathManager_Init @ 0x8003D1F4: the path manager constructor. The path
+/* PathManager::PathManager @ 0x8003D1F4. The path
  * manager embeds the path cursor at offset 0 (PathCursor_InitFromPath /
  * PathCursor_Free); types/PathManager.h has the layout. */
 

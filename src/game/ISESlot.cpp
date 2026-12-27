@@ -218,7 +218,7 @@ int ISESlot::Deactivate() {
  *       the bound ItemObject with byte 2 unless type 0x51), then
  *       optionally MemoryManager_TimedFree(self) when the short flag
  *       is > 0. Returns self in r3.
- *   ISESlot_Construct @ 0x80049EC4 (size 0x18) -- zero the pointer/flag
+ *   ISESlot::ISESlot @ 0x80049EC4 (size 0x18) -- zero the pointer/flag
  *       fields (no extab entry, hence #pragma exceptions off).
  *
  * CW 1.3.2, -Cpp_exceptions on (extab entries for Init: 0x280A0000
@@ -266,7 +266,7 @@ ISESlot::~ISESlot() {
     }
 }
 
-/* The constructor (ISESlot_Construct), for KartItem's ten slots. */
+/* The constructor, for KartItem's ten slots. */
 ISESlot::ISESlot() {
     owner = 0;
     kartIdx = 0;

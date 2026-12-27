@@ -2804,7 +2804,7 @@ void KartDriver::Init()
     }
 }
 
-/* The two constructors (KartDriver_New_Full, KartDriver_New_Empty). The
+/* The two constructors (full and empty). The
  * full one then builds the models and parts in KartDriver::InitFull. */
 KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode)
 {
