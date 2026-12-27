@@ -1,7 +1,7 @@
 #ifndef GAME_CLCSPARTSPLAYDEMO_H
 #define GAME_CLCSPARTSPLAYDEMO_H
 
-/* Functions of clCSPartsPlayDemo.cpp that other units call. */
+/* Functions of clCSScenePlayDemo.cpp that other units call. */
 
 struct clCSPartsPlayDemo;
 

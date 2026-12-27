@@ -3900,3 +3900,4 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   clCSAnim::Reset (`Reset__8clCSAnimFv`).
 - src/game/TextDraw_ReleaseGlyphs.cpp and GlyphLookup.c are in
   TextRenderer_Draw.cpp.
+- src/game/clCSPartsPlayDemo.cpp is in clCSScenePlayDemo.cpp.

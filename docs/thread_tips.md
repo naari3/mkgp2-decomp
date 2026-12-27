@@ -2395,6 +2395,16 @@ it as well: under `-sym on` it joins the section of the last generated
 function (MnCardRenew.cpp). clMnCardT02.cpp and DbgMenu.cpp have the same
 shape, but there the last generated function is one of the .cpp's own.
 
+### Which class writes its names first (clCSScenePlayDemo.cpp, 12-27)
+
+In a file built `-inline deferred` with RTTI on, the class whose virtual
+functions are generated first writes its RTTI names (own name, then base) ahead
+of the string literals of the code; the classes after it write theirs (base,
+then own name) behind all of them. Two classes with one early and one late
+in the same .rodata are therefore one deferred file, not two files and not
+two settings. Judge it only on the whole file: either half alone puts its own
+names early.
+
 ### Three more shapes of "the last function is a file of its own" (12-27)
 
 - A small helper that every function of the file before inlines, standing
