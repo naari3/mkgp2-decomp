@@ -41,7 +41,7 @@ public:
     unsigned char pad7;
     int count;                   /* 0x08 sprites still animating */
     int selection;               /* 0x0C cursor: 0..2 */
-    int unused10;                /* 0x10: no code reads or writes it */
+    int unused10;                /* 0x10: no source names it */
     int state;                   /* 0x14 */
     int selectedSpecial;         /* 0x18 cursor on the third entry */
     int indicatorStarted;        /* 0x1C */
