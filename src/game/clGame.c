@@ -5,16 +5,16 @@
  * sit in this unit's .rodata/.sdata2 and its tables follow the unit's .data.
  *
  * -inline deferred: the functions are defined in reverse address order;
- * the data definitions come first, in address order. The C parts are
- * compiled as C (C_REGION, `#pragma cplusplus`). */
+ * the data definitions come first, in address order. The whole file is
+ * C++; the functions and data the rest of the game names unmangled are in
+ * extern "C" blocks. */
 #define CLGAME_OWNER
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/text_word.h"
 #include "game/GameIds.h"
 #include "game/CreditMgr.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
+extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
 #include "game/speed_curves.h"
@@ -4329,8 +4329,7 @@ typedef struct RaceKartSlot {
     unsigned char pad17;
 } RaceKartSlot;
 
-C_REGION_END
-#pragma cplusplus on
+}
 #include "game/bitread/TaPassword.h"
 extern "C" {
 RaceKartSlot g_raceKartSlots[8];
@@ -4393,9 +4392,6 @@ PlayerData g_playerDataBackup;
 unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot g_rankSlots[8];
 }
-C_REGION_BEGIN
-
-C_REGION_END
 /* clGame: the race context singleton. */
 #include "game/types/teSingleton.h"
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
@@ -4404,11 +4400,11 @@ C_REGION_END
 #include "game/types/StrippedHeaderFunction.h"
 #include "game/types/clGame.h"
 static inline void SetDefaultCourseParams(void);
-C_REGION_BEGIN
+extern "C" {
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
-C_REGION_END
+}
 
 /* Generated here, after clGame_GetOrCreate, in the original (the
  * compiler alone would put it after the constructor); see
@@ -4430,10 +4426,10 @@ extern "C" clGame *clGame_GetOrCreate(void)
     return (clGame *)SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
 }
 
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== RaceContext_InitDefaults.c ==== */
-C_REGION_END
+}
 
 extern "C" {
 #include "game/ItemAlias.h"
@@ -4506,10 +4502,10 @@ clGame::clGame() {
 }
 
 
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== RaceContext_Dtor.c ==== */
-C_REGION_END
+}
 /* The title tracker singleton; only its virtual destructor is used here. */
 #include "game/types/clRankLog.h"
 extern "C" clRankLog *g_rankLog;
@@ -4519,8 +4515,7 @@ clGame::~clGame()
     delete g_rankLog;
     g_rankLog = 0;
 }
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== ProcessSystemTick.c ==== */
 /*
@@ -4648,8 +4643,7 @@ void PlayerData_ApplyItemUnlockById(int id)
 
 
 /* ==== SetCourseParams.c ==== */
-C_REGION_END
-#pragma cplusplus on
+}
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
@@ -4783,8 +4777,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 }
 
 #undef g_raceSlotCounters
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
 #include "game/types/text_word.h"
@@ -6359,7 +6352,7 @@ void *GetCourseItemBoxes(void)
 CoinSpawn *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;
-    int cc = g_ccClass == CCCLASS_150;
+    int cc = g_ccClass == CCCLASS_150 ? 1 : 0;
     int lr = g_longRoundFlag;
     int rev = g_reverseRoundFlag;
 
@@ -7160,4 +7153,4 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     }
     return NameCheck_ScanBannedWords(buf) == 1;
 }
-C_REGION_END
+}
