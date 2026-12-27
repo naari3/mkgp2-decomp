@@ -78,7 +78,7 @@ void *TCPConn_AllocTxBuffer(int *out_size)
 }
 
 unsigned int GlobalTimer_IsRunning(void) {
-    return ((unsigned int)(-g_globalTimer) & ~(unsigned int)g_globalTimer) >> 31;
+    return g_globalTimer > 0;
 }
 
 void Timer_Decrement(void) {

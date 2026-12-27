@@ -850,7 +850,7 @@ config.libs = [
             Object(Matching, "game/ZoneList_Attract.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/LogoAnim.cpp", extab_padding=b"\x00\x00", extra_cflags=["-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
             Object(Matching, "game/clCSPartsMsgWindow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-RTTI on", "-rostr", "-inline deferred"]),
-            Object(Matching, "game/clCSPartsChallenge.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
+            MslObject(Matching, "game/clCSPartsChallenge.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/ConfettiField.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-i include/libc"]),
             Object(Matching, "game/clCSPartsConquer.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clCSPartsPlatform.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),

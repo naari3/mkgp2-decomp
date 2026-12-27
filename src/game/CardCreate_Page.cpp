@@ -1232,10 +1232,6 @@ static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 typedef struct TestPage TestPage;
 
 
-static inline unsigned int GameSetting_Flag(unsigned int value)
-{
-    return ((0U - value) | value) >> 31;
-}
 
 
 /* ==== GameTestTopMenu_Page (0x80073878) ==== */
@@ -1439,8 +1435,8 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
             if (self->data->cabinet != 1 && self->cursor == 5) ++self->cursor;
         }
         if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-            self->data->cardRwAvailable = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
-            self->data->vsBonus = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
+            self->data->cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
+            self->data->vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (GameSetting_Pressed(pl, 0x1000)) {
             if (self->cursor == 0) {
@@ -1596,8 +1592,8 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
             if (self->data->cabinet != 1 && self->cursor == 6) ++self->cursor;
         }
         if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-            self->data->cardRwAvailable = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
-            self->data->vsBonus = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
+            self->data->cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
+            self->data->vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (GameSetting_Pressed(pl, 0x1000)) {
             if (self->cursor == 0) {
@@ -1774,7 +1770,7 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
             if (self->data->cabinet != 1 && self->cursor == 4) ++self->cursor;
         }
         if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-            self->data->vsBonus = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
+            self->data->vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
         if (GameSetting_Pressed(pl, 0x1000)) {
             if (self->cursor == 0) {

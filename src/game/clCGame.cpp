@@ -682,7 +682,7 @@ void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameF
     int characterId = g_characterId;
     if (IsCardValid() == 1) {
         /* With a card, any coin counts as a win: coins > 0. */
-        won = ((unsigned int)(-coins & ~coins)) >> 31;
+        won = coins > 0 ? 1 : 0;
     }
     if ((won & 0xff) == 1) {
         RaceSound_OnFinish(1);

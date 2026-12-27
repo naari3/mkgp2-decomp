@@ -17,7 +17,8 @@ int PlayerData_GetStreak(struct PlayerData *p);
 unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
 unsigned char RoundCupIsCompleted(struct PlayerData *p, int cc, int cup, int ura);
 unsigned char RoundIsUnlocked(struct PlayerData *p, int round);
-void* card_pack(void* source, void* destination, int mode);
+/* mode is never read; every caller passes 1 */
+int card_pack(struct PlayerData *self, unsigned char *out, int mode);
 
 #ifdef __cplusplus
 }

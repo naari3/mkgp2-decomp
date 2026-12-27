@@ -34,11 +34,7 @@ extern int g_cardRewardCharaItems[65];
 extern enum CcClass g_ccClass;
 extern int g_cardRewardCommonItems;
 extern int g_cardRewardRandomItem;
-/* PlayerDataCard.h declares card_pack(void *, void *, int) returning a
- * pointer; CardReward.cpp calls it with the PlayerData first, so this unit
- * keeps its own declarations of that unit's functions. */
-unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
-void card_pack(PlayerData *pd, void *buf, int mode);
+#include "game/PlayerDataCard.h"
 }
 
 static inline bool CardOK() {

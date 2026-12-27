@@ -79,7 +79,6 @@ void ClRomTable_ClearPaths(void);
 #include "game/SceneDrawList.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
-void clDrawMan_EndFrame_NoOp(DrawManager *);
 struct TornadoEffect;
 void TornadoEffect_Tick(struct TornadoEffect *e, int display);
 void TornadoEffect_Dtor(TornadoEffect *t, int del);

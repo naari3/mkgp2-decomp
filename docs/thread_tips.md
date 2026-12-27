@@ -14201,3 +14201,16 @@ whose symbol carries a C name through the json (`"__ct__9NameEntryFi":
 mangled name and delete the keys that then map a name to itself. Leave the
 C name when a C unit calls the function by it (see also "Member functions
 with free-function symbol names" above, and `tools/symcheck.py`).
+
+## Bit tricks in the source are comparisons (2026-12-27)
+
+Nobody wrote `(-x | x) >> 31`; it is what GC/2.6 makes of a comparison whose
+value is used. All five places of src/game that spelled one out match with
+the plain form, but which plain form matters:
+
+| target | source |
+| --- | --- |
+| `neg`, `or`, `srwi 31` (`x != 0`), then tested | `x ? true : false`, or an inline `if (x) return true; return false;`. `x != 0`, `(bool)x` and `!x` are folded into the test (clCSPartsChallenge::HasPedal). |
+| the same, stored | `x ? 1 : 0` (GameTestTopMenu_Page's `vsBonus`) |
+| `neg`, `andc`, `srwi 31` (`x > 0`) | `x > 0` returned (GlobalTimer_IsRunning); `x > 0 ? 1 : 0` when it goes into an int variable that is masked later (clCGame::SaveResult; plain `x > 0` leaves one more instruction) |
+| `srwi 31`, `addi -1`, `and` (negative to 0) | `x = x >= 0 ? x : 0;`. `if (x < 0) x = 0;` and `x < 0 ? 0 : x` branch (clCSSceneCardBrowse::DrawBasicData) |

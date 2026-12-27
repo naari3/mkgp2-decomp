@@ -259,7 +259,7 @@ int PlayerData_GetStreak(PlayerData *p) {
 /* card_pack: packs the player record into the 0x45-byte card image.
  * The flag tables are written masked to 2 bits ((x == 1) & 3), which is what
  * emits the target's extrwi 2,25. */
-extern "C" int card_pack(PlayerData *self, unsigned char *out) {
+extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     const char *messages = cardPool;
     Bitpack pack;
     unsigned char buf[CARD_TRACK_BYTES];
