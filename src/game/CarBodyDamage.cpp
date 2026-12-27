@@ -289,6 +289,9 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const FxMatrix *pose,
 namespace unit_ItemState_InitKeyframeBufferAndArm {
 extern "C" {
 
+/* JumpMtx_Identity, QuakeMtx_Identity and ImpactMtx_Identity below have the
+ * same body. One copy at file scope, outside the merged files' namespaces,
+ * gave another main.dol (12-27), so each file keeps its own. */
 static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one)
 {
     int i;
