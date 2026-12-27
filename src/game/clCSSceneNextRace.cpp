@@ -62,6 +62,9 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     }
     virtual ~clCSPartsYNWindowNR();
+    /* fakematch (goto): both presses jump to the closing code after the
+     * timer branch. Moving it into an inline member changes the code.
+     * natural: `return Finish();` with the closing code in bool Finish() */
     virtual bool IsReady() {
     int oldCredits = credits;
     credits = CreditMgr_GetCreditCount(1);
