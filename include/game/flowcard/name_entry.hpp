@@ -190,12 +190,6 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #endif
 }
 
-#ifdef FADETRACK_EXTERN_CTOR
-/* ASSUMED place: the target has this constructor at the end of this
- * header's .text, behind NameEntry's constructor. */
-inline FadeTrack::FadeTrack() : speed(0.0f), t(0.0f) {}
-#endif
-
 inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite(0x150, 1, 0)), state(STATE_OPEN), mode((unsigned char)ascii == 1 ? 0 : 2),
       col(0), row(0), timeLeft(99.0f) {
     Sprite *f = frame.get();

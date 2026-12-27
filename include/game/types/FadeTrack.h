@@ -6,43 +6,32 @@
  * value runs from `from` to `to` while t goes 0 -> 1 in steps of speed.
  * 0x18 bytes; a node has five.
  *
- * Every unit that builds menu nodes has its own copy of the constructor
- * (json-renamed: FadeTrack_ctor, RankingTween_ctor, GpTween_ctor ...) and
- * reads 0.0f / 1.0f from the shared .sdata2 labels it was matched with, so
- * a unit may define before the include:
- *   FADETRACK_ZERO, FADETRACK_ONE  the two constants (default literals);
- *   FADETRACK_EXTERN_CTOR          declare the constructor only. The unit
- *                                  defines it inline in its own header when
- *                                  -sym on must place it in that header's
- *                                  .text (FlowGpPleaseNodes.h,
- *                                  flowcard/name_entry.hpp).
+ * The class has no constructor of its own. The one that zeroes speed and t is
+ * the compiler's: under -sym on it has no header section, it lands in the
+ * .text of whichever file the function made just before it is from (behind
+ * NameEntry's constructor in clFlowCard, in the main .text of
+ * clCSPartsTARanking). So the two fields are ASSUMED to be a member with a
+ * written constructor; `Pace` and its name are not seen anywhere.
+ * The target has six copies of the constructor, one per unit that builds
+ * rows; tools/extab_user_renames.json gives each its own name.
  */
-#ifndef FADETRACK_ZERO
-#define FADETRACK_ZERO 0.0f
-#endif
-#ifndef FADETRACK_ONE
-#define FADETRACK_ONE 1.0f
-#endif
-
 struct FadeTrack {
     unsigned char active;
     float from;
     float to;
-    float speed;
-    float t;
+    struct Pace {
+        float speed;
+        float t;
+        Pace() : speed(0.0f), t(0.0f) {}
+    } pace;
     float value;
-#ifdef FADETRACK_EXTERN_CTOR
-    FadeTrack();
-#else
-    FadeTrack() : speed(FADETRACK_ZERO), t(FADETRACK_ZERO) {}
-#endif
     float Get() { return value; }
     /* Start from f towards e; t restarts at 0. */
     void Set(float f, float e, float s) {
         from = f;
         to = e;
-        speed = s;
-        t = FADETRACK_ZERO;
+        pace.speed = s;
+        pace.t = 0.0f;
         value = f;
         active = 1;
     }
@@ -50,17 +39,17 @@ struct FadeTrack {
     void SetAll(float f, float e, float s, float t0, float v) {
         from = f;
         to = e;
-        speed = s;
-        t = t0;
+        pace.speed = s;
+        pace.t = t0;
         value = v;
         active = 1;
     }
     void Step() {
         if (active == 1) {
-            value = from * (FADETRACK_ONE - t) + to * t;
-            t += speed;
-            if (t > FADETRACK_ONE) {
-                t = FADETRACK_ONE;
+            value = from * (1.0f - pace.t) + to * pace.t;
+            pace.t += pace.speed;
+            if (pace.t > 1.0f) {
+                pace.t = 1.0f;
             }
         }
     }

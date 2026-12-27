@@ -56,12 +56,12 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     this->cupRank[2][5] = 0;
     this->wins = 0;
     this->losses = 0;
-    int a = 0;
-    int b = 0;
-    int c = 0;
-    GetSnapshotRankLog()->GetTitleResult(&a, &b, &c);
+    int title = 0;
+    int param = 0;
+    int name = 0;
+    GetSnapshotRankLog()->GetTitleResult(&title, &param, &name);
     this->title = 0x71;
-    this->titleName = c;
+    this->titleName = name;
     this->playsLeft = card->remain;
     this->update = card->update;
     return 1;

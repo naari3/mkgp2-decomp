@@ -14,9 +14,9 @@
 static const int lbl_806DB590[2] = { 7661, 7667 };
 /* The tire-sprite textures, palettes and TLUTs LoadEffect loads (.sdata,
  * explicit zeros). */
-void *g_tireSpriteTextures[2] = { 0, 0 };
+GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };
 TEXPalette *g_tireSpritePalettes[2] = { 0, 0 };
-void *g_tireSpriteTluts[2] = { 0, 0 };
+GXTlutObj *g_tireSpriteTluts[2] = { 0, 0 };
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
@@ -24,10 +24,10 @@ extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.
 
 
 void TireSprite_Load() {
-    void **textures;
+    GXTexObj **textures;
     TEXPalette **palettes;
     const int *resources;
-    void **tluts;
+    GXTlutObj **tluts;
     int i;
     unsigned int n;
     unsigned int k;
@@ -54,8 +54,8 @@ void TireSprite_Load() {
             return;
         }
         n = (*palettes)->numDescriptors;
-        *textures = AllocArray(n << 5);
-        *tluts = AllocArray(n * 0xC);
+        *textures = (GXTexObj *)AllocArray(n * sizeof(GXTexObj));
+        *tluts = (GXTlutObj *)AllocArray(n * sizeof(GXTlutObj));
         for (k = 0; k < n; k++) {
             if (TEXGetPaletteEntry(*palettes, k)->clut) {
                 TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);
@@ -99,10 +99,10 @@ void TireSprite_Queue(TireSprite *s) {
 
 static inline void LoadTireSpriteResources() {
     DebugPrintf("Start LoadEffect - tire sprite\012");
-    void **tluts;
+    GXTlutObj **tluts;
     const int *resources;
     TEXPalette **palettes;
-    void **textures;
+    GXTexObj **textures;
     int i;
     i = 0;
     textures = g_tireSpriteTextures;
@@ -116,8 +116,8 @@ static inline void LoadTireSpriteResources() {
         TEXLoadPalette_Retry(palettes, path);
         if (*palettes == 0) return;
         unsigned int count = (*palettes)->numDescriptors;
-        *textures = AllocArray(count << 5);
-        *tluts = AllocArray(count * 0xC);
+        *textures = (GXTexObj *)AllocArray(count * sizeof(GXTexObj));
+        *tluts = (GXTlutObj *)AllocArray(count * sizeof(GXTlutObj));
         for (unsigned int k = 0; k < count; ++k) {
             if (TEXGetPaletteEntry(*palettes, k)->clut) {
                 TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);
@@ -162,33 +162,35 @@ void TireSprite_Draw__FP10TireSprite(TireSprite *s) {
             return;
         }
     }
-    GXSetCullMode(2);
+    GXSetCullMode(GX_CULL_BACK);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxDesc(0xB, 1);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-    GXSetVtxDesc(0xD, 1);
-    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
-    GXSetVtxDesc(0xE, 1);
-    GXSetVtxAttrFmt(0, 0xE, 1, 4, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
     GXSetNumChans(1);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetNumTevStages(2);
-    GXSetBlendMode(1, 4, 5, 0);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevOrder(1, 1, 1, 0xFF);
-    GXSetTevOp(0, 0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+    /* Stage 0: the tire texture times the vertex colour; stage 1 keeps that
+     * colour and multiplies its alpha by the second texture's. */
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
     GXSetNumTexGens(2);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    GXSetTexCoordGen2(1, 1, 5, 0x3C, 0, 0x7D);
-    GXSetTevColorIn(1, 0, 0xF, 0xF, 0xF);
-    GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-    GXSetTevAlphaIn(1, 7, 4, 0, 7);
-    GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
-    GXLoadTexObj(g_tireSpriteTextures[0], 0);
-    GXLoadTlut(g_tireSpriteTluts[0], 0);
-    GXLoadTexObj(g_tireSpriteTextures[1], 1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+    GXSetTevColorIn(GX_TEVSTAGE1, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
+    GXSetTevColorOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_TEXA, GX_CA_APREV, GX_CA_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXLoadTexObj(g_tireSpriteTextures[0], GX_TEXMAP0);
+    GXLoadTlut(g_tireSpriteTluts[0], GX_TLUT0);
+    GXLoadTexObj(g_tireSpriteTextures[1], GX_TEXMAP1);
     int flip = s->flip;
     float u = 0.0f;
     float v = u;
@@ -202,11 +204,11 @@ void TireSprite_Draw__FP10TireSprite(TireSprite *s) {
         v = 0.5f;
     }
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj, m);
-    GXSetCurrentMtx(0);
-    GXLoadPosMtxImm(m, 0);
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXLoadPosMtxImm(m, GX_PNMTX0);
     unsigned int color = 0xFFFFFF00;
     color = (color & ~0xFF) | ((int)(255.0f * s->alpha) & 0xFF);
-    GXBegin(0x80, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     DrawTireVertices(s, color, u, v);
     HSD_StateInvalidate(-1);
 }

@@ -2,7 +2,6 @@
 #define GAME_NAMCAMFLOW_PRIVATE_H
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
-#define FLOWSCENE_NO_COUNTERS /* game/NamCamCounters.h below */
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
@@ -64,7 +63,6 @@ struct NamCamSessionHolder {
     ~NamCamSessionHolder() throw() { delete p; }
 };
 
-#include "game/NamCamCounters.h"
 
 /* Plain access view of clEzNamCam2 for the helper functions. */
 struct NamCamFlow {

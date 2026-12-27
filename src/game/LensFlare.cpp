@@ -17,12 +17,7 @@
 
 #include "game/types/HSD_DObj.h"
 
-struct GXRenderModeObj {
-    unsigned int viTVmode;
-    unsigned short fbWidth;
-    unsigned short efbHeight;
-    unsigned short xfbHeight;
-};
+#include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
 
 #include "game/types/CameraFrustum.h"
 

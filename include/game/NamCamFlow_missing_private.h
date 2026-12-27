@@ -2,7 +2,7 @@
 #define GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 #include "game/types/clButtonLamp.h"
 extern "C" {
-void *memcpy(void *, const void *, unsigned long);
+void *memcpy(void *, const void *, size_t);
 void DCFlushRange(void *, unsigned long);
 unsigned long GXGetTexBufferSize(unsigned short, unsigned short, unsigned long, unsigned char, unsigned char);
 void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, unsigned char);

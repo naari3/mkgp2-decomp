@@ -7,7 +7,8 @@ C_REGION_BEGIN
  * clCSPartsConquer : clCSPartsInerface, the cup-conquered part of the result
  * screen (0x8014095C..0x80141450): trophy model zoom/spin, cup sprites and the
  * caption text. Built with -RTTI on: the unit emits the base list, vtable,
- * names and records of the class after its own data.
+ * names and records of the class after its own data. -inline deferred: the
+ * functions are written in reverse address order.
  *
  * The cup tables are file-static data of this unit: the scene ctor reaches
  * them through one pooled .rodata base (+0x2C/0x18C/0x1AC). The two zero
@@ -85,22 +86,105 @@ static inline float Lerp(float a, float b, float r) {
 
 #include "game/types/clCSPartsConquer.h"
 
-void clCSPartsConquer::Stop() {
-    if (state >= STATE_GROW && state != STATE_DONE_6 && state >= STATE_TO_SLOT && state < STATE_FADE) {
-        trophy->Draw();
+clCSPartsConquer::clCSPartsConquer() {
+    int cc;
+    int cup;
+    int special;
+    int need;
+    int i;
+
+    state = STATE_DONE;
+    t = 0.0f;
+    cupTextId = -1;
+    slot = -1;
+    cc = g_ccClass;
+    cup = g_cupId;
+    special = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 1 : 0;
+    if (g_roundIndex <= 3) {
+        special = 0;
+    }
+    if (special == 1) {
+        frameOff = 0;
+        frameOn = 2;
+    } else {
+        frameOff = 0;
+        frameOn = 1;
+    }
+    if (cup - 1 < 0 || cup - 1 >= 8) {
+        return;
+    }
+    cupTextId = cup + 0x9A4;
+    need = special == 1 ? 9 : 4;
+    for (i = 0; i < 8; i++) {
+        int c = s_cupOrder[i] - 1;
+        cleared[i] = g_playerData.cupRank[cc][c] >= need;
+        if (c == cup - 1) {
+            slot = i;
+        }
+    }
+    cleared[slot] = 0;
+    if (slot < 0) {
+        return;
+    }
+    trophy = new clCSModel((void *)s_trophyFiles[slot][special], 1);
+    trophy->SetScreenPos(320.0f, 300.0f);
+    trophy->SetScale(0.0f, 0.0f, 0.0f);
+    trophy->SetColor(1.17f, 1.17f, 1.17f, 1.0f);
+    state = STATE_GROW;
+    t = 0.0f;
+    for (i = 0; i < 5; i++) {
+        anims[i] = 0;
+    }
+    SpriteGroup_CreateOrInit(&anims[0], &sResultSceneTopId, 0, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[1], &sResultSceneBottomId, 0, 320.0f, 384.0f);
+    SpriteGroup_CreateOrInit(&anims[3], &sResultSceneTopFxId, 1, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[4], &sResultSceneBottomFxId, 1, 320.0f, 384.0f);
+    anims[0]->SetAnimParamCached(0x1529, s_cupAnim[slot]);
+    anims[3]->sprite->alpha = 0.0f;
+    anims[4]->sprite->alpha = 0.0f;
+    {
+        SpriteAnimSample pos;
+        anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
+    }
+    for (i = 0; i < 8; i++) {
+        if (cleared[i] == 1) {
+            anims[1]->SetAnimParamCached(s_cupParam[i][0], s_cupParam[i][frameOn]);
+        }
+    }
+    tm.font = 1;
+    tm.SetAlign(1);
+    tm.advance = -3.0f;
+    tm.color = 0xE0E02000;
+    tm.SetPos(320.0f, 326.0f);
+    tm.SetTexture(GetLangText(0x5C, -1), Cup_GetName(g_cupId, -1));
+    tm.ApplyAlign();
+    bgmStarted = 0;
+}
+
+clCSPartsConquer::~clCSPartsConquer() {
+    int i;
+
+    if (trophy) {
+        delete trophy;
+    }
+    for (i = 0; i < 8; i++) {
+        ReleaseResource(s_cupAnim[i]);
+        ReleaseResource(s_cupParam[i][0]);
+        ReleaseResource(s_cupParam[i][1]);
+    }
+    for (int j = 0; j < 5; j++) {
+        if (anims[j]) {
+            delete anims[j];
+            anims[j] = 0;
+        }
     }
 }
 
-void clCSPartsConquer::Draw() {
-    int i;
-
-    trophy->Draw();
-    for (i = 0; i < 5; i++) {
-        if (anims[i]) {
-            anims[i]->sprite->Draw();
-        }
+unsigned char clCSPartsConquer::IsDone() {
+    if (state < STATE_GROW || state == STATE_DONE_6) {
+        return 1;
     }
-    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 4);
+    return 0;
 }
 
 void clCSPartsConquer::Update() {
@@ -196,103 +280,20 @@ void clCSPartsConquer::Update() {
     }
 }
 
-unsigned char clCSPartsConquer::IsDone() {
-    if (state < STATE_GROW || state == STATE_DONE_6) {
-        return 1;
-    }
-    return 0;
-}
-
-clCSPartsConquer::~clCSPartsConquer() {
+void clCSPartsConquer::Draw() {
     int i;
 
-    if (trophy) {
-        delete trophy;
-    }
-    for (i = 0; i < 8; i++) {
-        ReleaseResource(s_cupAnim[i]);
-        ReleaseResource(s_cupParam[i][0]);
-        ReleaseResource(s_cupParam[i][1]);
-    }
-    for (int j = 0; j < 5; j++) {
-        if (anims[j]) {
-            delete anims[j];
-            anims[j] = 0;
-        }
-    }
-}
-
-clCSPartsConquer::clCSPartsConquer() {
-    int cc;
-    int cup;
-    int special;
-    int need;
-    int i;
-
-    state = STATE_DONE;
-    t = 0.0f;
-    cupTextId = -1;
-    slot = -1;
-    cc = g_ccClass;
-    cup = g_cupId;
-    special = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 1 : 0;
-    if (g_roundIndex <= 3) {
-        special = 0;
-    }
-    if (special == 1) {
-        frameOff = 0;
-        frameOn = 2;
-    } else {
-        frameOff = 0;
-        frameOn = 1;
-    }
-    if (cup - 1 < 0 || cup - 1 >= 8) {
-        return;
-    }
-    cupTextId = cup + 0x9A4;
-    need = special == 1 ? 9 : 4;
-    for (i = 0; i < 8; i++) {
-        int c = s_cupOrder[i] - 1;
-        cleared[i] = g_playerData.cupRank[cc][c] >= need;
-        if (c == cup - 1) {
-            slot = i;
-        }
-    }
-    cleared[slot] = 0;
-    if (slot < 0) {
-        return;
-    }
-    trophy = new clCSModel((void *)s_trophyFiles[slot][special], 1);
-    trophy->SetScreenPos(320.0f, 300.0f);
-    trophy->SetScale(0.0f, 0.0f, 0.0f);
-    trophy->SetColor(1.17f, 1.17f, 1.17f, 1.0f);
-    state = STATE_GROW;
-    t = 0.0f;
+    trophy->Draw();
     for (i = 0; i < 5; i++) {
-        anims[i] = 0;
-    }
-    SpriteGroup_CreateOrInit(&anims[0], &sResultSceneTopId, 0, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[1], &sResultSceneBottomId, 0, 320.0f, 384.0f);
-    SpriteGroup_CreateOrInit(&anims[3], &sResultSceneTopFxId, 1, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[4], &sResultSceneBottomFxId, 1, 320.0f, 384.0f);
-    anims[0]->SetAnimParamCached(0x1529, s_cupAnim[slot]);
-    anims[3]->sprite->alpha = 0.0f;
-    anims[4]->sprite->alpha = 0.0f;
-    {
-        SpriteAnimSample pos;
-        anims[1]->sprite->Sample((short)s_cupParam[slot][frameOff], &pos);
-    }
-    for (i = 0; i < 8; i++) {
-        if (cleared[i] == 1) {
-            anims[1]->SetAnimParamCached(s_cupParam[i][0], s_cupParam[i][frameOn]);
+        if (anims[i]) {
+            anims[i]->sprite->Draw();
         }
     }
-    tm.font = 1;
-    tm.SetAlign(1);
-    tm.advance = -3.0f;
-    tm.color = 0xE0E02000;
-    tm.SetPos(320.0f, 326.0f);
-    tm.SetTexture(GetLangText(0x5C, -1), Cup_GetName(g_cupId, -1));
-    tm.ApplyAlign();
-    bgmStarted = 0;
+    TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 4);
+}
+
+void clCSPartsConquer::Stop() {
+    if (state >= STATE_GROW && state != STATE_DONE_6 && state >= STATE_TO_SLOT && state < STATE_FADE) {
+        trophy->Draw();
+    }
 }

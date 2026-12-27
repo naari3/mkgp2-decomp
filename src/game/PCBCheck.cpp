@@ -103,7 +103,7 @@ struct CardPointers { CardRow *row[4]; };
 #include "game/TextRenderer_Draw.h"
 
 extern "C" {
-int rand(void);
+int rand(void); /* MSL's; its headers are not on the game's include path */
 long long __div2i(long long numerator, long long denominator); /* compiler runtime helper, no header */
 int CardSnapshot_ResolveCommonItems(CardRow **rows);
 void DisplayContext_Init(REG_ARGS1(void *self)); /* register-argument view (game/types/reg_args.h): the constructor of BootDispatcher's DisplayContext, called with the buffer still in r3 */

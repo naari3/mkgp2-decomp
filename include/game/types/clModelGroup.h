@@ -13,9 +13,7 @@ struct clModelGroup {
     clNormal3D *obj;
     clModel *models;
     clModelGroup(ModelEntry *entry);
-#ifdef CLMODELGROUP_DTOR
     ~clModelGroup();
-#endif
     void Append(clModelGroup *node);
 };
 

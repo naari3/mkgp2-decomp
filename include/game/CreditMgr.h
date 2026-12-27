@@ -51,7 +51,7 @@ extern bool g_creditReadyAtTitle;
 extern "C" {
 #endif
 
-void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int frame);
+void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined);
 void CreditMgr_PollInsertAndPlay(unsigned char silent);
 int CreditMgr_ResetState(void);
 

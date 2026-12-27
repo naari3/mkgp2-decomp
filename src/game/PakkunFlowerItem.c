@@ -125,7 +125,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
 #include "game/speed_curves.h"
 #include "game/ItemObjectManager.h"
 
-const PaceKey PakkunFlower_LaunchAndTickStateMachine_rodata_80330794 = {
+const PaceKey g_pakkunHandPaceKeys = {
     { 0.0f, 25.0f, 40.0f, 60.0f },
     { 1.0f, 0.8f, 1.2f, 1.0f }
 };
@@ -328,7 +328,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         case ITEM_STEP_RUN:
             if (w->hand != 0) {
                 x = w->hand->sprite.frame;
-                k = PakkunFlower_LaunchAndTickStateMachine_rodata_80330794;
+                k = g_pakkunHandPaceKeys;
                 PaceKey_Eval(&k, x, &w->pace);
                 if (w->hand->sprite.state == SPRITE_ANIM_DONE) {
                     w->timers[0] = 0;

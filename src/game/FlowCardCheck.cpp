@@ -1280,7 +1280,7 @@ int clFlowCardCheck::Update() {
         break;
     case STATE_BROWSE:
         if (in->held == 3) {
-            SetRumbleMode(1, 1, 1);
+            SetRumbleMode(1, RUMBLE_FLASH, 1);
             UiSE_SelectChange();
             if (prevPage < 0) {
                 prevPage = page;

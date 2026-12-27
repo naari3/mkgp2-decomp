@@ -19,7 +19,6 @@ static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 #include "game/DrawEffectItemFx.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame); /* SpriteSlot.h brings JointByName.h, whose pointer form clashes with the struct-return view above */
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */

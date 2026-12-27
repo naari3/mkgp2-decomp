@@ -20,8 +20,7 @@
 struct clPlaneHitManager;
 
 extern "C" {
-extern struct clPlaneHitManager *g_specialFaceMesh;
-unsigned char clPlaneHitManager_RaycastThunk(struct clPlaneHitManager *mesh, Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
+#include "game/clPlaneHitManager.h"
 
 unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float ax, float az, float bx, float bz, float cx,
                                          float cz, float dx, float dz, float *out);
@@ -128,6 +127,7 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                             len = stepper->normal.x * stepper->normal.x +
                                   stepper->normal.y * stepper->normal.y +
                                   stepper->normal.z * stepper->normal.z;
+                            /* Terrain_sqrtf written out: `len = Terrain_sqrtf(len);` does not match (12-27) */
                             if (len > 0.0f) {
                                 double guess = __frsqrte(len);
                                 volatile float y;
@@ -256,6 +256,7 @@ extern "C" unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCel
                 hit->normal.z = wall->x1 - wall->x0;
                 len = hit->normal.x * hit->normal.x + hit->normal.y * hit->normal.y +
                       hit->normal.z * hit->normal.z;
+                /* Terrain_sqrtf written out: `len = Terrain_sqrtf(len);` does not match (12-27) */
                 if (len > 0.0f) {
                     double guess = __frsqrte(len);
                     volatile float y;

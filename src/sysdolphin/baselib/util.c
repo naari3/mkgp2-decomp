@@ -1,9 +1,5 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef int s32;
-typedef float Mtx[3][4];
-
-#include "game/types/GXColor.h"
+#include <dolphin/gx/GXStruct.h>
+#include <dolphin/mtx.h>
 
 /* debug.c's; no sysdolphin header declares it */
 #include "sysdolphin/baselib/debug.h"

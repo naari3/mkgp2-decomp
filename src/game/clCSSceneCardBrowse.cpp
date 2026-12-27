@@ -209,7 +209,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     InitRumbleController(1);
     SetRumbleOutput(0,1);
     SetRumbleOutput(1,1);
-    SetRumbleMode(1,2,-1);
+    SetRumbleMode(1, RUMBLE_BLINK_SLOW,-1);
     PreloadResource(0x63f);
     PreloadResource(0x640);
     PreloadResource(0x642);
@@ -760,7 +760,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
     case clCSSceneCardBrowse::PAGE_BASIC:
         if (MenuInput_Get()) {
             int dir = MenuInput_Get()->dir;
-            if (dir == 1) {
+            if (dir == INPUT_STEP_NEXT) {
                 if (this->volume < 4) {
                     UiSE_CursorMove();
                     this->volume++;
@@ -770,7 +770,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
                     unsigned char v = this->volume;
                     if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
                 }
-            } else if (dir == -1) {
+            } else if (dir == INPUT_STEP_PREV) {
                 if (this->volume != 0) {
                     UiSE_CursorMove();
                     this->volume--;
@@ -794,12 +794,12 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
     case clCSSceneCardBrowse::PAGE_ITEM:
         if (MenuInput_Get()) {
             int dir = MenuInput_Get()->dir;
-            if (dir == 1) {
+            if (dir == INPUT_STEP_NEXT) {
                 UiSE_CursorMove();
                 this->selItem++;
                 if (this->selItem >= 60) this->selItem = 0;
                 this->blink2 = 0.0f;
-            } else if (dir == -1) {
+            } else if (dir == INPUT_STEP_PREV) {
                 UiSE_CursorMove();
                 this->selItem--;
                 if (this->selItem < 0) this->selItem = 59;
@@ -849,7 +849,7 @@ void clCSSceneCardBrowse::Update()
     }
     if (state == STATE_BROWSE) {
         if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(0x2000)) {
-            SetRumbleMode(0, 4, 10);
+            SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = STATE_LEAVE;

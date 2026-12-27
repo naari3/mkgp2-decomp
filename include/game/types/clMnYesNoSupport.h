@@ -27,7 +27,6 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 
 #include "game/types/clMnTaskInterface.h"
 
-#define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
 extern "C" {

@@ -4,37 +4,10 @@
 /* GX channel: binds an HSD JObj/DObj pair (with its MObj and first PObj)
  * as the current GX render state.  Used by extlib.cpp
  * (0x8007D11C..0x8007DC08).  The HSD types below are minimal views of the
- * sysdolphin baselib objects; GX enums mirror <dolphin/gx/GXEnum.h>. */
+ * sysdolphin baselib objects; GX types are the SDK's. */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef float Mtx[3][4];
-typedef float (*MtxPtr)[4];
-
-typedef enum _GXAttr {
-    GX_VA_PNMTXIDX,
-    GX_VA_TEX0MTXIDX,
-    GX_VA_TEX1MTXIDX,
-    GX_VA_TEX2MTXIDX,
-    GX_VA_TEX3MTXIDX,
-    GX_VA_TEX4MTXIDX,
-    GX_VA_TEX5MTXIDX,
-    GX_VA_TEX6MTXIDX,
-    GX_VA_TEX7MTXIDX,
-    GX_VA_POS,
-    GX_VA_NULL = 0xFF
-} GXAttr;
-typedef enum _GXAttrType { GX_NONE, GX_DIRECT, GX_INDEX8, GX_INDEX16 } GXAttrType;
-typedef int GXCompCnt;
-typedef int GXCompType;
-typedef enum _GXVtxFmt { GX_VTXFMT0 } GXVtxFmt;
-typedef enum _GXCullMode { GX_CULL_NONE, GX_CULL_FRONT, GX_CULL_BACK, GX_CULL_ALL } GXCullMode;
-
-extern void GXSetArray(GXAttr attr, void *base_ptr, u8 stride);
-extern void GXClearVtxDesc(void);
-extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
-extern void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
+#include <dolphin/gx.h>
+#include <dolphin/mtx.h>
 
 typedef struct HSD_VtxDescList {
     GXAttr attr;          /* 0x00 */

@@ -16,13 +16,13 @@ PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_p
 
 extern "C" {
 int has_title_changed(void) {
-    int a;
-    int c;
-    int b;
+    int title;
+    int titleName;
+    int titleParam;
     clRankLog *t = RankLog_Get();
-    if (!t || !t->GetTitleResult(&a, &b, &c)) return 0;
-    if (a == 0) return 0;
-    if (a == g_playerData.title && b == g_playerData.titleParam && c == g_playerData.titleName) return 0;
+    if (!t || !t->GetTitleResult(&title, &titleParam, &titleName)) return 0;
+    if (title == 0) return 0;
+    if (title == g_playerData.title && titleParam == g_playerData.titleParam && titleName == g_playerData.titleName) return 0;
     return 1;
 }
 }
@@ -146,7 +146,7 @@ void clCSPartsGetTitle::Update() {
     InputState *in = MenuInput_Get();
     bool pressed = RSInput_Pressed(in);
     int i;
-    if (pressed == 1) SetRumbleMode(0, 1, 1);
+    if (pressed == 1) SetRumbleMode(0, RUMBLE_FLASH, 1);
     switch (state) {
     case STATE_OPEN:
         if (0.0f == timer) prompt->SetFrontHandleActive(1);

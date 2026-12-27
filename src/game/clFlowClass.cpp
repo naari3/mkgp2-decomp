@@ -165,7 +165,7 @@ int clFlowClass::Update() {
         clInputInterface *player = GetInputManager()->GetPlayer(0);
         if (g_gameMode != GAMEMODE_VS) {
             if (player->GetHeld(0x400)) {
-                SetRumbleMode(1,1,1);
+                SetRumbleMode(1, RUMBLE_FLASH,1);
                 if (!this->mode) {
                     this->sprites[1]->SetPos(208.0f,204.0f);
                     this->sprites[2]->SetPos(431.0f,204.0f);
@@ -364,7 +364,7 @@ int clFlowClass::TickConfirm() {
     this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
     if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (MenuInput_Get()) {
             MenuInput_SetEnabled(0);
         }

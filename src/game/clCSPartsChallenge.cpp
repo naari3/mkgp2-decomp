@@ -52,18 +52,7 @@ int sResultFxGroup2Id = 67;
 int sResultFxGroup1Id = 335;
 }
 
-/* The result-screen parts base. Its non-inline virtuals are defined in
- * clCSPartsPedal.cpp (they are the key), so only its inline members are
- * emitted here, as weak copies that mwld drops. */
-#define CLCSPARTS_NO_CTOR
 #include "game/types/clCSPartsInerface.h"
-inline clCSPartsInerface::clCSPartsInerface() {
-    obj = 0;
-    finished = 0;
-    x = 0.0f;
-    y = 0.0f;
-    alpha = 1.0f;
-}
 
 #include "game/types/Handle.h"
 

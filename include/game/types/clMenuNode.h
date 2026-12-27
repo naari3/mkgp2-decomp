@@ -2,29 +2,26 @@
 #define GAME_TYPES_CLMENUNODE_H
 
 /*
- * nsMenuUtil::clMenuNode (RTTI): one row of a menu or ranking list, a sprite
- * with five FadeTrack channels (alpha, scale x, scale y, x, y) that start
- * after `delay` frames. 0x88 bytes. Update and Draw are keyed in
- * game/clCSPartsTARanking.cpp.
- *
- * The users see the sprite through their own views, so a unit may define
- * MENUNODE_SPRITE (default: Sprite from types/Sprite.h) before including.
- *
- * Every unit defines the inline destructor itself, where its -sym on .text
- * placement wants it (in the unit or in its own header), as
- *     inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
- * or with `delete sprite;` (clFlowCard, csSceneCoinMilage).
+ * The rows of a menu or ranking list, nsMenuUtil:: (RTTI names). Every
+ * inline member is in this one header: under -sym on they share its .text,
+ * and the order the compiler makes them in is the target's in all six units
+ * that use them (docs/thread_tips.md, "One header for a class family"). The
+ * linker keeps the first copy of each: game/clCSPartsTARanking.cpp's
+ * clMenuNode and clSpriteNode, game/clFlowGpPlease.cpp's clFilterNode.
  */
 #include "game/types/FadeTrack.h"
-
-#ifndef MENUNODE_SPRITE
 #include "game/types/Sprite.h"
-#define MENUNODE_SPRITE Sprite
-#endif
+#include "game/types/ResCtrl.h"
+extern "C" {
+#include "game/SpriteHandle.h"
+}
 
 namespace nsMenuUtil {
+
+/* One row: a sprite with five FadeTrack channels (alpha, scale x, scale y,
+ * x, y) that start after `delay` frames. 0x88 bytes. */
 struct clMenuNode {
-    clMenuNode(MENUNODE_SPRITE *s, int d) : sprite(s), delay(d) {
+    clMenuNode(Sprite *s, int d) : sprite(s), delay(d) {
         active = 0;
         flush = 0;
         tracks[0].active = 0;
@@ -42,27 +39,16 @@ struct clMenuNode {
         tracks[3].active = 0;
         tracks[4].active = 0;
     }
-    inline virtual ~clMenuNode();
-#ifdef MENUNODE_WEAK_TABLE
-    /* For a unit whose own copy of the table was dropped at link
-     * (clFlowBtPlease): all three virtuals inline, so the table is weak. */
-    inline virtual void Update();
-    inline virtual void Draw();
-#else
-    virtual void Update();
-    virtual void Draw();
-#endif
-    MENUNODE_SPRITE *sprite;
+    virtual ~clMenuNode() { delete sprite; }
+    virtual void Update() {}
+    virtual void Draw() {}
+    Sprite *sprite;
     int delay;              /* frames before the row appears */
     FadeTrack tracks[5];    /* alpha, scale x, scale y, x, y */
     unsigned char active;   /* the row has appeared */
     unsigned char flush;    /* flush the sprite layers after Draw */
     unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
-#ifdef MENUNODE_FRAME_DT
-    /* The per-frame step and draw, for units that define MENUNODE_FRAME_DT
-     * (their frame time label) and declare Sprite_AdvanceAnim,
-     * SpriteAnim_Draw and SpriteHandle_DrawAllLayersThunk2. The other units
-     * write the same loop out in their list code. */
+    /* The per-frame step and draw. */
     void Tick() {
         if (delay > 0) {
             delay--;
@@ -90,7 +76,7 @@ struct clMenuNode {
                 if (tracks[4].active == 1) {
                     sprite->y = tracks[4].value;
                 }
-                sprite->AdvanceAnim(MENUNODE_FRAME_DT);
+                sprite->AdvanceAnim(0.0165f);
             }
         }
     }
@@ -105,8 +91,68 @@ struct clMenuNode {
             }
         }
     }
-#endif
 };
+
+/* One resource label. No destructor is written: the compiler's own is weak
+ * and stands in clCSPartsTARanking.cpp's main .text. The callers pass layer 7
+ * and delay 20 (flow menus) or 30 (clFlowCard). */
+class clSpriteNode : public clMenuNode {
+public:
+    clSpriteNode(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)
+        : clMenuNode(0, delay), resId(id), layer(layer_), flip(flip_) {
+        tracks[3].SetAll(x, x, 1.0f, 0.0f, x);
+        tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
+    }
+    virtual void Draw() {
+        ResCtrl rc;
+        rc.resId = resId;
+        rc.Show(tracks[3].Get(), tracks[4].Get(), 1.0f);
+        if (tracks[0].active == 1) {
+            rc.SetColor(0xFFFFFF00 | ((int)(255.0f * tracks[0].Get()) & 0xFF));
+        }
+        float sx = 1.0f;
+        float sy = 1.0f;
+        if (tracks[1].active == 1) {
+            sx = tracks[1].Get();
+        }
+        if (tracks[2].active == 1) {
+            sy = tracks[2].Get();
+        }
+        rc.scaleX = sx;
+        rc.scaleY = sy;
+        if (flip) {
+            rc.blendMode = 1;
+            rc.blendSrc = 4;
+            rc.blendDst = 1;
+        }
+        rc.DrawOnce(layer);
+    }
+    short resId;
+    char pad8A[2];
+    int layer;
+    unsigned char flip;
+};
+
+/* A full-screen colour fill. */
+class clFilterNode : public clMenuNode {
+public:
+    clFilterNode(int frames = 0, unsigned char r_ = 0, unsigned char g_ = 0, unsigned char b_ = 0, int layer_ = 7)
+        : clMenuNode(0, frames), r(r_), g(g_), b(b_), layer(layer_) {}
+    virtual ~clFilterNode() {}
+    virtual void Draw() {
+        ResCtrl ctrl;
+        ctrl.mode = RESCTRL_TEV_COLOR;
+        ctrl.SetSize(640.0f, 480.0f);
+        ctrl.Show(320.0f, 240.0f, 1.0f);
+        unsigned char a = (unsigned char)(255.0f * tracks[0].value);
+        ctrl.SetColor((r << 24) | (g << 16) | (b << 8) | a);
+        ctrl.DrawOnce(layer);
+    }
+    unsigned char r, g, b;
+    char pad8B;
+    int layer;
+};
+
 }
 
 #endif /* GAME_TYPES_CLMENUNODE_H */

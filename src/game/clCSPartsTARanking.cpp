@@ -15,7 +15,7 @@
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
 
-#include "game/types/nsMenuUtil.h"
+#include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
 typedef nsMenuUtil::clSpriteNode PanelIcon;
 #include <string.h>
@@ -39,8 +39,6 @@ struct Cursor {
 };
 typedef std::auto_ptr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
-#define FADETRACK_EXTERN_CTOR
-#include "game/types/FadeTrack.h"
 
 extern "C" {
 #include "game/SpriteHandle.h"
@@ -140,12 +138,6 @@ using namespace std;
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
-extern "C++" void nsMenuUtil::clMenuNode::Update() {}
-
-extern "C++" void nsMenuUtil::clMenuNode::Draw() {}
-
-extern "C++" nsMenuUtil::clSpriteNode::~clSpriteNode() {}
-
 extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), cursor(new Cursor)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
@@ -195,9 +187,6 @@ extern "C++" void clCSPartsTARanking::AdjustColumns()
         xs[0x12] = 16.0f + xs[0x11];
     }
 }
-
-/* This unit's copy of the menu node track constructor (linked as Tween_ctor). */
-FadeTrack::FadeTrack() : speed(0.0f), t(0.0f) {}
 
 void clCSPartsTARanking::Show() {
     float time;

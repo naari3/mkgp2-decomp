@@ -4305,9 +4305,8 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
  * with a little random drift; it sinks and fades out after 10 frames.
  *
  * The local `joints` initializer is the TU's own .sdata2 at 0x806D51B4
- * (4 mod 8: SDATA2_ALIGN4_TUS), and the 0.0f literal is redirected to the
- * shared pool's 0.0f by postprocess_sdata2.py, with its stray 4 bytes
- * trimmed by postprocess_sdata2_trim.py. */
+ * (4 mod 8), and the 0.0f literal is redirected to the shared pool's 0.0f
+ * by postprocess_sdata2.py. */
 
 void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *self)
 {

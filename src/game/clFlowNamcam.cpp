@@ -37,7 +37,7 @@ struct InputManager;
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void GXTexModeSync(void);
+#include <dolphin/gx/GXManage.h>
 void DrawNamCamImage(void *ctx, void *tex, int w, int height, int fmt, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, int outWidth, int outHeight, int outFormat);
 #include "game/CardCreate_Page.h"
 #include "game/PCBCheck.h"
@@ -388,7 +388,7 @@ int clFlowNamcam::Confirm() {
         cursorR->AdvanceAnim(0.0165f);
     }
     if (confirmed != 0) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         delete cursorL;
         delete cursorR;
         cursorL = 0;

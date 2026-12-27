@@ -462,7 +462,7 @@ int clFlowCup::Update() {
             CountDown(this);
             GetInputManager()->GetPlayer(0);
             if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
-                SetRumbleMode(0, 1, 1);
+                SetRumbleMode(0, RUMBLE_FLASH, 1);
                 if (MenuInput_Get() != 0) {
                     MenuInput_SetEnabled(0);
                 }

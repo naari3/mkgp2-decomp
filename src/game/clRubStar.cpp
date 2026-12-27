@@ -59,8 +59,6 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 #include "game/types/SpriteBox.h"
 #include "game/types/TextManager.h"
 #include "game/clGame.h"
-/* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
-inline TextManager::~TextManager() {}
 
 static inline bool HasFlag(KartDriver *k, unsigned long long mask) { return (k->itemBus->mask & mask) != 0; }
 

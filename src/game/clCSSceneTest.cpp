@@ -37,7 +37,7 @@ void TaRecord_InsertResult(unsigned short *name, int title, int titleParam, int 
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 /* SDK and C library prototypes; see the note above */
-void GXDrawDone();
+void GXDrawDone(); /* dolphin/gx brings the SDK libc, which clashes with the MSL headers this unit builds with */
 void PreviewModel_ClearLists();
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
@@ -58,7 +58,6 @@ struct clCSModel;
 
 /* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
  * units), and the model page's parts. */
-#define CLCSPARTS_INLINE_SLOTS
 #include "game/types/clCSPartsInerface.h"
 #include "game/types/clCSResultGP.h"
 #include "game/types/clCSResultTA.h"

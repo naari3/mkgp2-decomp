@@ -51,9 +51,11 @@ extern "C" {
 int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
 unsigned char g_vsFirstFinishPending = 1;
-int BtMode_Init_data_806CF14C = -1;
+/* g_btUnreadPcb, g_btUnreadFlag, g_vsUnreadA and g_vsUnreadB are reset
+ * when a battle or a versus race starts and never read anywhere. */
+int g_btUnreadPcb = -1;
 extern int g_vsPeerLap;
-extern unsigned char BtMode_Init_bss_806D130C;
+extern unsigned char g_btUnreadFlag;
 }
 
 /* clGameBattle::clGameBattle @ 0x800A05D0: battle-mode constructor. Sets game mode 2
@@ -73,8 +75,8 @@ clGameBattle::clGameBattle()
     VoiceSystem_Init();
     ProcessSystemTick("OK clGame::clLive()");
     DebugPrintf("---LOAD ----------------------------------------\n");
-    BtMode_Init_data_806CF14C = -1;
-    BtMode_Init_bss_806D130C = 0;
+    g_btUnreadPcb = -1;
+    g_btUnreadFlag = 0;
 }
 
 /* ==== VSMode_Init ==== */
@@ -148,7 +150,7 @@ extern unsigned char g_vsRandSeed[4];
 extern int g_vsKartSlot, g_vsSyncPhase;
 #include "game/RaceClock.h"
 extern int g_sceneTransitionTimer, g_raceResultCode;
-extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish;
+extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern unsigned int *HSD_RandSeedPtr;
@@ -379,8 +381,8 @@ void VSMode_Init(void* self_)
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
-    VSMode_Init_bss_806D1304 = 0;
-    VSMode_Init_bss_806D1308 = 0;
+    g_vsUnreadA = 0;
+    g_vsUnreadB = 0;
     g_vsFirstFinishPending = 1;
     g_vsFirstFrameDone = 0;
     g_vsFramesSinceFinish = 0;
@@ -1143,9 +1145,9 @@ PathManager *g_vsPathManager;
 HSD_LObj *g_vsShadowLight;
 int g_vsSyncPhase;
 int g_vsFramesSinceFinish;
-int VSMode_Init_bss_806D1304;
-int VSMode_Init_bss_806D1308;
-unsigned char BtMode_Init_bss_806D130C;
+int g_vsUnreadA;
+int g_vsUnreadB;
+unsigned char g_btUnreadFlag;
 int g_vsNoInputFrames;
 int g_vsSeedDelay;
 unsigned char g_vsReadySent;

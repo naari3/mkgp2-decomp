@@ -20,8 +20,6 @@
 #include "game/SpriteHandle.h"
 #include "game/KartPreview.h"
 #include "game/ItemTables.h"
-/* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
-inline TextManager::~TextManager() {}
 
 extern "C" {
 #pragma push

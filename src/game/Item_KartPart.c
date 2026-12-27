@@ -57,7 +57,6 @@ extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *, Vec *, float, f
 static inline void DrawEffect_KartWheel_TripleChildUpdate_ByValue(void *child, Vec pos, float scale, float alpha) { DrawEffect_KartWheel_TripleChildUpdate(child, &pos, scale, alpha); }
 #define DrawEffect_KartWheel_TripleChildUpdate DrawEffect_KartWheel_TripleChildUpdate_ByValue
 #endif
-extern void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec pos, float scale, float alpha); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */

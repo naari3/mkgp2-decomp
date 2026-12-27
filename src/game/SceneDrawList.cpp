@@ -11,7 +11,7 @@ unsigned char g_transparentDrawActive;
 int g_sceneDrawListNextId;
 struct TDrawObj *g_transparentDrawHead;
 TDrawSlot g_transparentDrawSlots[32];
-unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
+unsigned int g_sceneDrawListUnreadLimit = 8; /* set to 8 here and in Init, never read */
 #include "game/clRom.h"
 #include "game/types/clRom.h"
 /* sysdolphin/baselib/archive.h returns void *, which C++ does not convert to this unit's BuiltinSceneDesc * */
@@ -86,7 +86,7 @@ extern "C" void SceneDrawList_Init(void) {
         }
         g_transparentDrawSlots[i].entry = new TDrawEntry;
     }
-    DMAChannelManager_Init_data_806CEF20 = 8;
+    g_sceneDrawListUnreadLimit = 8;
     g_sceneDrawListNextId = 0;
     g_transparentDrawHead = 0;
     g_transparentDrawActive = 1;

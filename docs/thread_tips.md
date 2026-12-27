@@ -9213,7 +9213,7 @@ table and g_namCamTexCoords (0x804E5290..0x804E52C0) are three things:
   not in clFlowBtPlease's pool, so that file never saw the body.
 - Five zero words with no base list in front are a class with no base:
   here nsMenuUtil::clMenuNode with Update and Draw inline
-  (MENUNODE_WEAK_TABLE). A zero word after it is the section's padding.
+  (every unit has them inline now). A zero word after it is the section's padding.
 - Trying it costs one scratch compile: the object's .data and .rodata
   grow by exactly the leftover's size and nothing else moves
   (compare section sizes of the two objects, then run the full build).
@@ -14044,3 +14044,55 @@ When only one unit objects to the common form, its class names usually come out
 in the other order: that unit is -inline deferred with its functions written
 last to first (HudManager, clCSSceneNextRaceGP / BT, clCSSceneGetRace).
 A unit whose json has an "@N" key needs the new number (MnCardSys).
+
+### A destructor nobody wrote sits in the unit's own .text (12-27)
+
+With -sym on, an inline member written in a header goes to that header's
+.text section. The destructor the compiler makes for a class that declares
+none (the base's is virtual) is weak too, but goes to the unit's main .text,
+after the functions, whatever header the class is in. So a small weak
+destructor at the end of a unit's main .text, while the class's other inline
+members are in the header's section, means the class has no written
+destructor: remove the declaration and any empty definition.
+nsMenuUtil::clSpriteNode was one: clCSPartsTARanking.cpp had it, and
+clMenuNode's empty Update and Draw, as strong definitions, and two header
+switches gave the other units their weak forms. With no destructor in the
+class and `Update() {}` / `Draw() {}` in clMenuNode, one form fits all units.
+
+### A base table ahead of the unit's own: a dropped class written last (12-27)
+
+clDKBirdB.cpp had two oddities: the base clMapEffectParts's table and name
+stood in front of the unit's own class, and the base's small functions came in
+the order Enable, destructor, Update, Draw. A header with strong definitions
+and a switch imitated that. With every member of the base inline in its class
+(one form for all units), a second class derived from the same base and
+written last in an `-inline deferred` file gives both at once: its table is
+made first and pulls the base's ahead, and the base's inline functions come
+out in the order in which that class's table and then the unit's need them.
+Of the 31 choices of members to declare, only those that override Update and
+Draw and not Enable give the target's order. The linker drops the unused class
+whole, table, name and functions; only its float constants stay in the pool.
+So "the base's name or table is first" plus "constants no function reads" is
+the mark of a dropped last class.
+The common form also owned 0x18 bytes that no source named (dnBress.cpp's
+dropped table) and showed clPCGrass.cpp to be -inline deferred,noauto, written
+last to first.
+
+### One header for a class family (12-27)
+
+The menu rows (nsMenuUtil::clMenuNode, clSpriteNode, clFilterNode, FadeTrack)
+had five headers and every unit defined ~clMenuNode, FadeTrack's constructor
+or clFilterNode's members itself, "where its -sym on .text wants them". Six
+special placements were one fact: a function the compiler writes by itself
+(an implicit constructor or destructor) has no file, so under -sym on it lands
+in the section of the function generated just before it. FadeTrack's
+constructor is such a one: in clFlowCard it follows NameEntry's constructor,
+in clCSPartsTARanking it stands in the middle of the main .text, and in the
+other four it follows the dropped ~clMenuNode, which made it look like a
+section of its own. With no constructor written (the two zeroed fields are a
+member that has one) and every row class whole in types/clMenuNode.h, all six
+units come out right with no definition of their own.
+So when the same small function wants a different place in every unit, ask
+first whether anybody wrote it. And put a class's inline members back in the
+class: definitions spread over private headers to place them are a sign that
+one other function in the family is described wrongly.

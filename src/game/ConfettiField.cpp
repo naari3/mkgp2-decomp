@@ -40,13 +40,11 @@ struct Confetti {
 #define CONFETTIFIELD_RAND
 #include "game/types/ConfettiField.h"
 
-struct GXColorRGBA {
-    unsigned char r, g, b, a;
-};
+#include <dolphin/gx/GXStruct.h>
 
 union ConfettiColor {
     unsigned int rgba;
-    GXColorRGBA c;
+    GXColor c;
 };
 
 #include <dolphin/gx/GXVert.h>

@@ -1,28 +1,17 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-/* clCSPartsMsgWindow: real six-slot sprite-parts descendant with the
- * additional message callback. Compiler-emitted RTTI/vtable and original
- * text-buffer initializer belong to this unit. Deferred definitions are
- * in reverse address order. */
+/* clCSPartsMsgWindow (0x80141A6C..0x8014219C): the result screens' message
+ * window (sprite 0x57F). It pops open, stays until the pedal, button 0x2000
+ * or 180 frames, and closes; a subclass draws the message in DrawMessage
+ * (clCSPartsAppearGhost). The unit emits the class's RTTI and vtable.
+ * Deferred definitions are in reverse address order. px2/py2/sx2/sy2 are
+ * animated but nothing draws with them. */
 C_REGION_END
 #include "game/Rumble.h"
 
 typedef struct { char c[256]; } TextBuf;
-#ifdef __MWERKS__
-typedef struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list[1];
-typedef __va_list va_list;
-extern "C" void *__va_arg(va_list v_list, int type);
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-#else
-#include <stdarg.h>
-#endif
+#include "game/types/va_list.h"
 
 extern "C" {
 /* MSL's <stdio.h> is not on the game units' include path */
@@ -123,12 +112,12 @@ void clCSPartsMsgWindow::Update()
         this->sx = 1.0f;
         this->sy = 1.0f;
         this->fade = 1.0f;
-        if (this->t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(0x100) ||
+        if (this->t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
             GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
             this->state = STATE_CLOSE;
             this->t = 0.0f;
             this->prompts->ClosePedal();
-            SetRumbleMode(0, 1, 1);
+            SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
         break;
     case STATE_CLOSE:

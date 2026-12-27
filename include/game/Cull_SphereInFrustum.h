@@ -31,6 +31,7 @@ extern "C" {
 #endif
 
 void Occluder_CollectFromJObj(struct HSD_JObj *root);
+void Occluder_FreeAll(void);
 
 #ifdef __cplusplus
 }

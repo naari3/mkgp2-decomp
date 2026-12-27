@@ -1,4 +1,5 @@
-/* clPCGrass (0x8018D068..0x8018D64C): the PC course's grass. */
+/* clPCGrass (0x8018D068..0x8018D64C): the PC course's grass. -inline deferred:
+ * the functions are written in reverse address order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/JObjTree.h"
 #include "game/types/clMapEffectParts.h"
@@ -9,56 +10,15 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/MemoryManager_Alloc.h"
 }
-/* The functions stand in address order. Float_Abs is defined after Update, so
- * Update calls it. */
-extern "C" float Float_Abs(float x);
 static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
 extern "C" void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
-void clPCGrass::Draw() {
-    int i;
-
-    if (models == 0 || count == 0) {
-        return;
+extern "C" float Float_Abs(float x) {
+    if (x < 0.0f) {
+        return -x;
     }
-    for (i = 0; i < count; i++) {
-        if (models[i] != 0) {
-            models[i]->RenderJObjTree(7);
-        }
-    }
-}
-
-
-void clPCGrass::Update() {
-    float a, odd, even;
-    int i, n;
-    HSD_JObj *j, *root;
-    if (models == 0 || count == 0) return;
-    angle += 1.0f;
-    a=angle;
-    if (a >= 60.0f) angle = a - 60.0f;
-    odd = 0.3f * Float_Abs(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
-    even = 0.3f * Float_Abs(LUT_CosineDeg(3.0f * angle)) + 1.0f;
-    for (i=0; i<count; i++) {
-        if (models[i]) {
-            n=0;
-            root=models[i]->GetRootJObj();
-            for (j=JObjChild(root); j; j=JObjNext(j)) {
-                if (n & 1) HSD_JObjSetScaleY(j, odd);
-                else HSD_JObjSetScaleY(j, even);
-                n++;
-            }
-        }
-    }
-}
-
-clPCGrass::~clPCGrass() {
-    int i;
-    if (count > 0) {
-        for (i=0; i<count; i++) delete models[i];
-        MemoryManager_Free(models);
-    }
+    return x;
 }
 
 clPCGrass::clPCGrass() {
@@ -87,9 +47,47 @@ clPCGrass::clPCGrass() {
         }
     }
 }
-extern "C" float Float_Abs(float x) {
-    if (x < 0.0f) {
-        return -x;
+
+clPCGrass::~clPCGrass() {
+    int i;
+    if (count > 0) {
+        for (i=0; i<count; i++) delete models[i];
+        MemoryManager_Free(models);
     }
-    return x;
+}
+
+void clPCGrass::Update() {
+    float a, odd, even;
+    int i, n;
+    HSD_JObj *j, *root;
+    if (models == 0 || count == 0) return;
+    angle += 1.0f;
+    a=angle;
+    if (a >= 60.0f) angle = a - 60.0f;
+    odd = 0.3f * Float_Abs(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
+    even = 0.3f * Float_Abs(LUT_CosineDeg(3.0f * angle)) + 1.0f;
+    for (i=0; i<count; i++) {
+        if (models[i]) {
+            n=0;
+            root=models[i]->GetRootJObj();
+            for (j=JObjChild(root); j; j=JObjNext(j)) {
+                if (n & 1) HSD_JObjSetScaleY(j, odd);
+                else HSD_JObjSetScaleY(j, even);
+                n++;
+            }
+        }
+    }
+}
+
+void clPCGrass::Draw() {
+    int i;
+
+    if (models == 0 || count == 0) {
+        return;
+    }
+    for (i = 0; i < count; i++) {
+        if (models[i] != 0) {
+            models[i]->RenderJObjTree(7);
+        }
+    }
 }

@@ -1,5 +1,4 @@
 /* Its tables leave Finish/Update/Draw pure (null slots). */
-#define CLYTASK_EMIT_VTABLES
 /* The counters with the header's inline destructors: the unit constructs
  * them and so carries weak copies of their tables. The linker keeps another
  * unit's; the type names ("clFloatCounter", "clCounterInterface",

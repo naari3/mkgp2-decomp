@@ -98,7 +98,7 @@ expression,
 gives the target code in both units (the `elapsed` local of the old
 attempts is what moved the `m_startTick` load), `char buf[0x200]` matches
 once the asm cookie writes are gone, and the canonical copy lives in
-`game/FlowScopedTimer.h` with the compiler's extab entry (-sym on gives the
+`game/types/ScopedTimer.h` (inline) with the compiler's extab entry (-sym on gives the
 order). The text below is kept as history.
 
 Commits `871c087` and `b8f8bf4` prove the H1 structure was fundamentally right:

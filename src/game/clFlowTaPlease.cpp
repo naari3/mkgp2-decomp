@@ -269,7 +269,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     InputState *input=MenuInput_Get();
     input->enabled=1; input->held=0; input->edge=0;
     sprite=new Sprite(0x9F,0,0);
-    flag=0; state=0; selection=-1;
+    leaving=0; frames=0; selection=-1;
     SetupBgSprites(0);
     text=new C8Text;
     text->SetTexture(Item_GetLocalizedName(0x7D));
@@ -351,11 +351,11 @@ static inline void EnterRace(int seed) {
 }
 static inline void UpdateFade(clFlowTaPlease *self) {
     bool pressed = MenuInput_Get()->held == 1;
-    self->state++;
-    if (self->state == 100) SetRumbleOutput(0, 1);
-    if ((self->state >= 240 || (pressed && self->state >= 120)) && !self->flag) {
-        self->flag = 1;
-        self->state = 0;
+    self->frames++;
+    if (self->frames == 100) SetRumbleOutput(0, 1);
+    if ((self->frames >= 240 || (pressed && self->frames >= 120)) && !self->leaving) {
+        self->leaving = 1;
+        self->frames = 0;
         SetRumbleOutput(0, 0);
     }
 }
@@ -389,9 +389,9 @@ int clFlowTaPlease::Update() {
     }
     if (this->selection != -1) return this->selection;
     UpdateFade(this);
-    if (this->flag == 1 && this->state > 30.0f) {
+    if (this->leaving == 1 && this->frames > 30.0f) {
         EnterRace(RaceSlot_FillRandomCpus(0, g_characterId, 0));
-        this->selection = 42;
+        this->selection = FLOW_FINISHED;
     }
     return this->selection;
 }
@@ -413,7 +413,7 @@ void clFlowTaPlease::Draw()
     for (i = 0; i < 3; i++) {
         TextRenderer_Draw(mgr, this->texts[i], 5);
     }
-    if (this->flag == 1) {
+    if (this->leaving == 1) {
         ResCtrl ctrl;
         ctrl.mode = RESCTRL_TEV_COLOR;
         ctrl.SetSize(640.0f, 480.0f);
@@ -428,5 +428,5 @@ void clFlowTaPlease::Draw()
  * generated first (and dropped by the linker), which is why the pool starts
  * with 30 and the int-to-float double ahead of Draw's 640. */
 static float FadeRatio(clFlowTaPlease *self) {
-    return self->state / 30.0f;
+    return self->frames / 30.0f;
 }

@@ -10,15 +10,7 @@
  * out-animation), Update, Draw (called from the owning scene's Update, it
  * queues the 2D sprites) and Render (called from the scene's Draw).
  *
- * The base slots are empty functions in game/clCSPartsPedal.cpp
- * (Start__17clCSPartsInerfaceFv ...). How a unit sees them decides what it
- * emits, so the units differ:
- *   CLCSPARTS_INLINE_SLOTS  the slots have inline empty bodies: the unit
- *                           emits the vtable and the slots weak
- *                           (clCSPartsPedal.cpp, clCSSceneTest.cpp,
- *                           clCSSceneCardBrowse.cpp).
- *   CLCSPARTS_NO_CTOR       no inline constructor; the unit defines its own
- *                           (clCSPartsChallenge.cpp builds it from its .sdata2 labels).
+ * The base slots do nothing; the linker keeps clCSPartsPedal.cpp's copies.
  */
 struct clCSPartsInerface {
     int obj;                 /* sprite layer (SetLayer) */
@@ -26,7 +18,6 @@ struct clCSPartsInerface {
     float x, y;
     float alpha;
 
-#ifndef CLCSPARTS_NO_CTOR
     clCSPartsInerface() {
         obj = 0;
         finished = 0;
@@ -34,23 +25,12 @@ struct clCSPartsInerface {
         y = 0.0f;
         alpha = 1.0f;
     }
-#else
-    clCSPartsInerface();
-#endif
     virtual ~clCSPartsInerface() {}
-#ifdef CLCSPARTS_INLINE_SLOTS
     virtual void Start() {}
     virtual void Close() {}
     virtual void Update() {}
     virtual void Draw() {}
     virtual void Render() {}
-#else
-    virtual void Start();
-    virtual void Close();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Render();
-#endif
     void SetPos(float px, float py) { x = px; y = py; }
     /* Layers 0..7 only; others are ignored. */
     void SetLayer(int l) {

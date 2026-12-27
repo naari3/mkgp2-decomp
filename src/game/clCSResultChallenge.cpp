@@ -53,7 +53,6 @@ static inline void HudRes_FillColors(ResCtrl *r, unsigned int c) {
 
 /* ResTrio's destructor is this file's: its copy lies at the end of the main
  * .text, behind the HudResSet constructor that needs it. */
-#define RESTRIO_EXTERN_DTOR
 #include "game/types/ResTrio.h"
 inline ResTrio::~ResTrio() {}
 #include "game/types/clCSResultChallenge.h"

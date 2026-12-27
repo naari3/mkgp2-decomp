@@ -51,7 +51,6 @@ template <class T> struct Own {
 #include "game/types/TextSprite.h"
 
 /* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
-#define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 #include "game/TexMgr.h"
 
@@ -249,15 +248,8 @@ struct Blink {
     }
 };
 
-#include "game/types/FadeTrack.h"
-
-/* The menu rows are nsMenuUtil::clMenuNode (keyed in game/clCSPartsTARanking.cpp). */
-#define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
-#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
-#include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clStringNode TextNode;
 #include "game/flowcard/name_entry.hpp"

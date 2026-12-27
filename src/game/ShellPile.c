@@ -15,7 +15,7 @@
 #include "game/clGame.h"
 
 /* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
-/* item kind 0x37 (ShellPile_data_8041EEC0) */
+/* item kind 0x37 (ITEM_TARU) */
 static ShellPilePieceDef sPieces37[18] = {
     { "item_hahen_taru_futa_joint", { -1.85f, 0.0f, 0.0f }, 0.0f },
     { "item_hahen_taru_futa_joint", { 1.85f, 0.0f, 0.0f }, 0.0f },
@@ -37,7 +37,7 @@ static ShellPilePieceDef sPieces37[18] = {
     { "item_hahen_taru4_joint", { -0.5562f, 0.9682f, -1.0339f }, -90.0f }
 };
 static ShellPileConfig sPile37 = { 59, "item_center_taru_joint", "item_taru_joint", 18, 1, { 0 }, sPieces37, 1.0f };
-/* item kind 0x38 (lbl_8041F57C) */
+/* item kind 0x38 (ITEM_GOROGOR_TAMAGO) */
 static ShellPilePieceDef sPieces38[8] = {
     { "item_hahen_1_joint", { -0.8641f, 2.4943f, 0.349f }, 0.0f },
     { "item_hahen_2_joint", { -0.3348f, -2.3975f, -1.5395f }, 0.0f },
@@ -49,7 +49,7 @@ static ShellPilePieceDef sPieces38[8] = {
     { "item_hahen_8_joint", { -1.5214f, 1.1684f, -0.9563f }, 0.0f }
 };
 static ShellPileConfig sPile38 = { 60, "item_center_joint", "item_goro_egg_joint", 8, 1, { 0 }, sPieces38, 1.0f };
-/* item kind 0x77 (lbl_8041F8C8) */
+/* item kind 0x77 (ITEM_NAZO_NO_TAMAGO) */
 static ShellPilePieceDef sPieces77[8] = {
     { "item_hahen_1_joint", { -0.8641f, 2.4943f, 0.349f }, 0.0f },
     { "item_hahen_2_joint", { -0.3348f, -2.3975f, -1.5395f }, 0.0f },
@@ -61,7 +61,7 @@ static ShellPilePieceDef sPieces77[8] = {
     { "item_hahen_8_joint", { 1.5214f, 1.1684f, -0.9563f }, 0.0f }
 };
 static ShellPileConfig sPile77 = { 114, "item_center_joint", "item_mystery_egg_joint", 8, 1, { 0 }, sPieces77, 1.0f };
-/* item kind 0x41 (lbl_8041FC14) */
+/* item kind 0x41 (ITEM_KUPPA_NO_KOURA) */
 static ShellPilePieceDef sPieces41[8] = {
     { "it_n_01_model1_joint", { 0.3961f, -0.0363f, 2.7422f }, 0.0f },
     { "it_n_01_model2_joint", { -0.6787f, -1.2048f, 0.1429f }, 0.0f },
@@ -73,7 +73,7 @@ static ShellPilePieceDef sPieces41[8] = {
     { "it_n_01_model8_joint", { 0.0417f, 2.2928f, 0.9503f }, 0.0f }
 };
 static ShellPileConfig sPile41 = { 69, "it_n_01_center_joint", "it_n_01_model_joint", 8, 1, { 0 }, sPieces41, 1.0f };
-/* item kind 0x43 (lbl_8041FF60) */
+/* item kind 0x43 (ITEM_BLOCK_L) */
 static ShellPilePieceDef sPieces43[11] = {
     { "item2_block_hahen1_joint", { 1.02f, 0.55f, -1.5637f }, 0.0f },
     { "item2_block_hahen2_joint", { -1.775f, 0.55f, -0.5313f }, 0.0f },
@@ -88,7 +88,7 @@ static ShellPilePieceDef sPieces43[11] = {
     { "item2_block_hahen11_joint", { -1.2763f, 0.55f, 1.78f }, 0.0f }
 };
 static ShellPileConfig sPile43 = { 71, "item2_l_center_joint", "item2_l_block_joint", 11, 0, { 0 }, sPieces43, 1.0f };
-/* item kind 0x44 (lbl_804203B4) */
+/* item kind 0x44 (ITEM_BLOCK_M) */
 static ShellPilePieceDef sPieces44[11] = {
     { "item_block_hahen1_joint", { 1.02f, 0.55f, -1.5637f }, 0.0f },
     { "item_block_hahen2_joint", { -1.775f, 0.55f, -0.5313f }, 0.0f },

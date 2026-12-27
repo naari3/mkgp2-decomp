@@ -72,7 +72,7 @@ Vec g_carrotEffectOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 1.7f, -1.0f }
 };
-/* element type read off the values (all small integers), not from code */
+/* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimA_track0[5] = {
     0, 2, 150, 210, -1
 };
@@ -92,7 +92,7 @@ AnimEntry g_twinOverlayAnimA[5] = {
     { ANIMTRACK_VALUE, { 0, 0, 0 }, &g_twinOverlayAnimA_track11 },
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
-/* element type read off the values (all small integers), not from code */
+/* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0[4] = {
     0, 7, 210, -1
 };
@@ -102,7 +102,7 @@ float g_twinOverlayAnimB_track8[3] = {
 float g_twinOverlayAnimB_track9[3] = {
     0.1f, 1.0f, 2.0f
 };
-/* element type read off the values (all small integers), not from code */
+/* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0b[4] = {
     0, 150, 210, -1
 };
@@ -166,6 +166,7 @@ typedef struct TwinOffsets {
 /* ---- CarrotItemEffect_Render.c ---- */
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
+/* declared in extlib's private GXChannelPrivate.h, with the GXCullMode type */
 extern void HSD_StateSetCullMode(int mode);
 #include "game/FaceEffect.h"
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
@@ -1853,7 +1854,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         {
         ResCtrl overlay;
         ResCtrl_Clear(&overlay);
-        overlay.mode = 2;
+        overlay.mode = RESCTRL_TEV_COLOR;
         overlay.flag = 1;
         overlay.x = 320.0f;
         overlay.y = 240.0f;
@@ -1915,7 +1916,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  case DRAWEFFECT_STATE_SETUP: {
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.mode=2; r.flag=1;
+    r.mode = RESCTRL_TEV_COLOR; r.flag=1;
     r.x=320.0f; r.y=240.0f; r.z=1.0f;
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
@@ -1942,7 +1943,7 @@ extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
  case DRAWEFFECT_STATE_SETUP: {
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.mode=2; r.flag=1;
+    r.mode = RESCTRL_TEV_COLOR; r.flag=1;
     r.x=320.0f; r.y=240.0f; r.z=1.0f;
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;

@@ -7,11 +7,8 @@
  * base list, clDKBirdB table) and .sdata (model name pointer, two records).
  *
  * -inline deferred, so the definitions below are in reverse address order.
- * clMapEffectParts is declared in game/types/clMapEffectParts.h (inline dtor) and
- * its Update and Draw are defined in game/clMapEffectParts_impl.h, included
- * last: the key function Update is then seen last, its inline destructor is
- * generated first, and under -sym on the two headers' .text follows the
- * file's (Enable, defined here first, is the file's last function).
+ * clMapEffectParts's members are inline in game/types/clMapEffectParts.h, and
+ * -sym on puts them in that header's .text after the file's.
  */
 
 #include "game/miyazakishare/DListUtil.h"
@@ -69,8 +66,6 @@ static const MarkerPath sPaths[3] = {
 /* The flock of birds on the DK course: three markers that fly along a curve
  * when a kart comes close. */
 #include "game/types/clDKBirdB.h"
-
-void clMapEffectParts::Enable(bool) {}
 
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
@@ -147,14 +142,30 @@ void clDKBirdB::Draw() {
     }
 }
 
-/* ASSUMED: a function the linker dropped. The pool starts with 1.0f and
- * 0.0f, in that order, ahead of Draw's 30; under -inline deferred that is
- * code written after Draw (generated first). Its name and body are not
- * known; this one restarts a marker's flight. */
-void clDKBirdB_RestartMarker(DKBirdMarker *m) {
-    m->state = DKBIRD_FLY;
-    m->frame = 1.0f;
-    m->t = 0.0f;
+/* ASSUMED: a second map effect, written last in the file, that nothing uses
+ * and the linker dropped whole. What shows it: the base's table and name stand
+ * in front of clDKBirdB's, which takes another class whose table is made
+ * first; the base's inline members come out as Enable, destructor, Update,
+ * Draw only when that class overrides Update and Draw and not Enable; and the
+ * pool starts with 1.0f and 0.0f, ahead of clDKBirdB::Draw's 30. Its name,
+ * its members and the bodies are not known. */
+class clDroppedMapEffect : public clMapEffectParts {
+public:
+    clDroppedMapEffect();
+    virtual ~clDroppedMapEffect();
+    virtual void Update();
+    virtual void Draw();
+    float scale;
+    float frame;
+};
+
+clDroppedMapEffect::clDroppedMapEffect() {
+    scale = 1.0f;
+    frame = 0.0f;
 }
 
-#include "game/clMapEffectParts_impl.h"
+clDroppedMapEffect::~clDroppedMapEffect() {}
+
+void clDroppedMapEffect::Update() {}
+
+void clDroppedMapEffect::Draw() {}

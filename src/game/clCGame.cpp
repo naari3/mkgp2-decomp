@@ -140,27 +140,27 @@ const int g_mgCoinDK[6] = {
     1,
     1
 };
-/* element type read off the values (all small integers), not from code */
+/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc0h0[4] = {
     3, 6, 9, 15
 };
-/* element type read off the values (all small integers), not from code */
+/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc0h1[4] = {
     3, 6, 9, 15
 };
-/* element type read off the values (all small integers), not from code */
+/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc1h0[4] = {
     3, 6, 9, 15
 };
-/* element type read off the values (all small integers), not from code */
+/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc1h1[4] = {
     3, 6, 9, 15
 };
-/* element type read off the values (all small integers), not from code */
+/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc2h0[4] = {
     3, 6, 9, 15
 };
-/* element type read off the values (all small integers), not from code */
+/* read through g_nokoNokoCoinTables as CoinTable::byCount */
 const int g_mgCoinKP_cc2h1[4] = {
     3, 6, 9, 15
 };
@@ -222,27 +222,21 @@ const int g_mgTimeLimit[8][3][2] = {
     { { 60, 50 }, { 60, 50 }, { 60, 50 } },
     { { 30, 30 }, { 30, 30 }, { 30, 30 } }
 };
-/* element type read off the values (all floats), not from code */
 const MRCourseData g_mgCourseMR_cc0h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
-/* element type read off the values (all floats), not from code */
 const MRCourseData g_mgCourseMR_cc0h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
-/* element type read off the values (all floats), not from code */
 const MRCourseData g_mgCourseMR_cc1h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
-/* element type read off the values (all floats), not from code */
 const MRCourseData g_mgCourseMR_cc1h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };
-/* element type read off the values (all floats), not from code */
 const MRCourseData g_mgCourseMR_cc2h0 = {
     0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
 };
-/* element type read off the values (all floats), not from code */
 const MRCourseData g_mgCourseMR_cc2h1 = {
     0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
 };

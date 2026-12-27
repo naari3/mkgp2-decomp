@@ -4,7 +4,8 @@
 /* The time attack result board (game/clCSResultTA.cpp). */
 #include "game/types/clYTaskInterface.h"
 
-struct clCSParts;
+struct clCSPartsResultTimeNum;
+struct clCSPartsResultStage;
 struct clCSPartsAppearGhost;
 struct SpritePairOwner;
 
@@ -32,8 +33,8 @@ public:
     float time;
     float unused30;  /* written, never read */
     clCTaskInterface *goal;  /* the goal logo, clCSPartsGoal */
-    clCSParts *banner;     /* the cup banner, clCSPartsResultStage */
-    clCSParts *digits[9];  /* clCSPartsResultTimeNum */
+    clCSPartsResultStage *banner;  /* the cup banner */
+    clCSPartsResultTimeNum *digits[9];
     clCSPartsAppearGhost *ghostMsg;
     int unused64;    /* written, never read */
     SpritePairOwner *box;

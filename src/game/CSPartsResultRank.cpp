@@ -8,11 +8,10 @@ C_REGION_BEGIN
  * the result screen. clCSPartsResultRank_Preload preloads the resources the badge can use.
  * Built with deferred inlining, so functions are emitted in reverse order,
  * and with -sym on: clCSParts's members are in the class body
- * (CSPARTS_MEMBERS) and go to CSParts.h's .text after this file's.
+ * and go to CSParts.h's .text after this file's.
  */
 C_REGION_END
 
-#define CSPARTS_MEMBERS
 #include "game/CSParts.h"
 
 #include "game/clGame.h"

@@ -34,7 +34,8 @@ extern const float g_shadowBillboardCamTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 60.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 55.0f, 10.0f}},
 };
-extern const float lbl_802EE4C0[3] = {1.0f, 0.7f, 0.9f};
+/* nothing reads these three */
+extern const float sUnreadCameraScales[3] = {1.0f, 0.7f, 0.9f};
 extern const float sShadowLerpRates[3] = {0.075f, 0.075f, 0.075f};
 
 #include "game/MathInline.h"

@@ -245,7 +245,6 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_React(self, ITEM_REACT_TIMEOUT);
 }
 
-extern void ItemObject_FreeToPool(ItemObject *self); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 
 void Item_Tick_UsaMimi(ItemObject *self)
 {

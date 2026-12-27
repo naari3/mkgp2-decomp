@@ -5,6 +5,8 @@
  * so the functions are in reverse address order; the ==== markers give each
  * function's address.
  */
+/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
+#define CLMENUINPUT_CONSTRUCTED
 #include "game/sprite/Sprite.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
@@ -239,26 +241,9 @@ inline Sprite::Sprite(int anim, int loop, float x, float y) {
     float scale = 1.0f;
     Sprite_CreateWithParams(this, anim, loop, x, y, scale, scale, 0.0f, 0.0f);
 }
-extern "C"{ extern void *teSingleton_clMenuInput_vtable_803FDF28[], *clMenuInput_vtable_803FDF40[]; void *Alloc(unsigned long); }
 inline void CourseEnsureInput() {
     if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
-        InputState *p = (InputState *)Alloc(0x28);
-        if (p) {
-            *(void **)p = teSingleton_clMenuInput_vtable_803FDF28;
-            g_pInputState = p;
-            *(void **)p = clMenuInput_vtable_803FDF40;
-            p->enabled = 0;
-            p->flag5 = 1;
-            p->armed = 1;
-            p->notch = 0;
-            p->idleTimer = 0;
-            p->cooldown = 0;
-            p->dir = INPUT_STEP_NONE;
-            p->held = 0;
-            p->edge = 0;
-            p->buttons = 0;
-            p->prevButtons = 0;
-        }
+        new clMenuInput;
     }
     StrPcb_GetInstance()->ForceRunNeutral();
     StrPcb_GetInstance()->ResetCommandsNeutral(1);
@@ -425,7 +410,7 @@ void CGameCoin_ProcessInput(InputState *);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void GXDrawDone();
+#include <dolphin/gx/GXManage.h>
 
 int FlowTimer_UpdateDigits();
 #include "game/CreditMgr.h"

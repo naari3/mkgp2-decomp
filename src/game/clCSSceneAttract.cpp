@@ -743,7 +743,6 @@ extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int
 
 #include "game/types/ConfettiField.h"
 
-#define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
 /* The course demo page: six karts on the course under keyed camera

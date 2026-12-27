@@ -10,9 +10,7 @@
  * and their base clMenuNode have only inline virtuals here, so the unit
  * writes weak tables for them after clPlayerPlate's table; the linker
  * keeps the earlier units' copies and zero-fills these
- * (docs/notes/rtti_classes.md, "clFlowBtPlease"). The bodies of the
- * rows' destructors and Draw are not defined in this file: their
- * literals are not in its pool.
+ * (docs/notes/rtti_classes.md, "clFlowBtPlease").
  */
 #include "game/types/SpriteAnimSample.h"
 #include <list>
@@ -49,18 +47,9 @@ class clRankLog;
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
 
-#define MENUNODE_SPRITE Sprite
-#define MENUNODE_WEAK_TABLE
 #include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
-#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
-#define MENUNODE_ZERO 0.0f
-#define MENUNODE_ONE 1.0f
-#include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
 #include "game/types/TextManager.h"
-/* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
-inline TextManager::~TextManager() {}
 
 namespace nsFlowBtPlease {
 /* One player's name plate with the driver model. */
@@ -181,43 +170,7 @@ static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; 
 
 static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
     for (; node != end; ++node) {
-        nsMenuUtil::clMenuNode *entry = *node;
-        if (entry->delay > 0) {
-            --entry->delay;
-        } else {
-            if (entry->delay <= 0) {
-                entry->active = 1;
-            }
-            for (int j = 0; j < 5; ++j) {
-                FadeTrack *track = &entry->tracks[j];
-                if (track->active == 1) {
-                    track->value = track->from * (1.0f - track->t) + track->to * track->t;
-                    track->t += track->speed;
-                    if (track->t > 1.0f) {
-                        track->t = 1.0f;
-                    }
-                }
-            }
-            entry->Update();
-            if (entry->sprite) {
-                if (entry->tracks[0].active == 1) {
-                    entry->sprite->alpha = entry->tracks[0].value;
-                }
-                if (entry->tracks[1].active == 1) {
-                    entry->sprite->scaleX = entry->tracks[1].value;
-                }
-                if (entry->tracks[2].active == 1) {
-                    entry->sprite->scaleY = entry->tracks[2].value;
-                }
-                if (entry->tracks[3].active == 1) {
-                    entry->sprite->x = entry->tracks[3].value;
-                }
-                if (entry->tracks[4].active == 1) {
-                    entry->sprite->y = entry->tracks[4].value;
-                }
-                entry->sprite->AdvanceAnim(0.0165f);
-            }
-        }
+        (*node)->Tick();
     }
 }
 
@@ -244,8 +197,8 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
 /* clPlayerPlate has no key function (Update and Draw are inline, its
  * destructor is implicit), so its vtable is emitted where the constructor
  * first uses it and the three virtuals are generated right after it. The
- * implicit destructor goes to the .text of RankingSpriteOwner_private.h
- * (-sym on), after FadeTrack's constructor (0x801D3354, 0x801D3364). */
+ * implicit destructor goes to the .text of clMenuNode.h (-sym on), after
+ * FadeTrack's constructor (0x801D3354, 0x801D3364). */
 
 inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     back.p->Draw();
@@ -549,16 +502,7 @@ static int WaitSync(clFlowBtPlease *self) {
 
 static inline void DrawNodes(RankingFlowIter it, RankingFlowIter end) {
     for (; it != end; ++it) {
-        nsMenuUtil::clMenuNode *e = *it;
-        if (e->active) {
-            if (e->sprite != 0) {
-                e->sprite->Draw();
-            }
-            e->Draw();
-            if (e->flush == 1) {
-                SpriteHandle_DrawAllLayersThunk2();
-            }
-        }
+        (*it)->Render();
     }
 }
 void clFlowBtPlease::Draw() { DrawNodes(list.begin(), list.end()); }

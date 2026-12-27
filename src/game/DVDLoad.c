@@ -225,7 +225,6 @@ extern int DVDReadAsyncPrio(void *info, void *buf, long len, long offset, void *
 /* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern long DVDGetCommandBlockStatus(void *block);
 extern u32 OSGetTick(void);
-extern s64 OSGetTime(void);
 
 
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)

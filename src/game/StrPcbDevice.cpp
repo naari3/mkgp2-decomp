@@ -5,10 +5,7 @@ extern "C" {
 unsigned int OSGetTick(void);
 #include "game/types/mem_fns.h"
 #include "game/BootDispatcher.h"
-void AmUart_Open0(u8 *tx, int txSize, u8 *rx, int rxSize, void *owner);
-void AmUart_Close0(void);
-int AmUart_GetRxCount(int chan, int *count);
-unsigned char AmUart_GetByte(int chan);
+#include "triforce/amuart.h"
 
 extern u8 g_strPcbRespBuf[3];
 extern int g_strPcbRespLen;
@@ -16,7 +13,7 @@ extern int g_strPcbRespLen;
 
 #include "game/types/Stopwatch.h"
 
-void *operator new(size_t size);
+#include "game/types/operator_new.h"
 
 extern "C" StrPcb *g_strPcbInstance;
 
@@ -80,8 +77,6 @@ extern long AmJvs_GetNodeCount(void);
 extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
-/* triforce/amuart.h declares it as long (long, unsigned char); this unit's int (int, u8) view */
-extern int AmUart_PutByte(int chan, u8 data);
 #include "game/types/mem_fns.h"
 #include "game/os_time.h"
 inline void StrPcb::SetCommError()
@@ -307,7 +302,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
 #define STRPCB_ASSERT(cond) ((void)0)
 
 void StrPcb::InputTick() {
-    int count;
+    long count;
 
     STRPCB_ASSERT(this != 0);
     if (linkState == 4) {
@@ -656,7 +651,7 @@ void StrPcb::BeginEffect(int effect) {
 
 void StrPcb::DrainInputBuffer() {
     int i;
-    int count;
+    long count;
 
     AcLib_Update();
     Jvs_SendMainBoardId();
@@ -730,7 +725,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     errorCode[1] = 0;
     errorCode[2] = 0;
     stickyError = 0;
-    AmUart_Open0(g_strPcbUartTxBuf, 0x200, g_strPcbUartRxBuf, 0x200, this);
+    AmUart_Open0(g_strPcbUartTxBuf, 0x200, g_strPcbUartRxBuf, 0x200, (u8 *)&flags); /* Open0 copies its 3 settings bytes from flags */
     {
         Stopwatch sw;
         sw.Start();
@@ -738,7 +733,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
         }
     }
     for (int i = 0; i < 20; i++) {
-        int count;
+        long count;
         if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
             while (count-- > 0) {
                 AmUart_GetByte(0);

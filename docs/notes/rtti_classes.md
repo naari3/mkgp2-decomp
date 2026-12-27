@@ -1434,8 +1434,7 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   .cpp so it stays in the main file's section, right after Init.
   The extab came out right with no declaration.
 - **Name order solved, no probes (2026-12-27).** The unit builds
-  nsMenuUtil::clSpriteNode rows, and that class's destructor is inline here
-  (`NSMENUUTIL_SPRITENODE_INLINE_DTOR`), so the unit writes a weak copy of
+  nsMenuUtil::clSpriteNode rows, and that class's virtuals are all inline, so the unit writes a weak copy of
   its table. The linker drops the table, its base list, its record and its
   name without leaving a gap (nothing in this unit reads .data or .rodata
   through a section base), but the base's name "nsMenuUtil::clMenuNode",
@@ -1895,6 +1894,10 @@ both are marked FAKEMATCHes:
   Unk14 (0x8016A26C) first. `tools/text_order.json` moves it
   (`tools/reorder_text.py`); `tools/extab_order.json` already puts the base
   destructor's extab entry first.
+
+**12-27: simpler.** The base is all inline in types/clMapEffectParts.h and the
+file ends with a second, dropped map effect class (docs/thread_tips.md, "A base
+table ahead of the unit's own"). What follows is the earlier form.
 
 Solved 2026-12-02 without either FAKEMATCH or order tool: `-inline deferred`
 with the definitions in reverse address order, `-sym on`, the class in
@@ -2357,14 +2360,14 @@ RankingCtorTables_801D286C.h are gone.
   the base lists can point at it. A real inline definition would need our
   mwld to zero-fill dropped weak tables instead of removing them, and the
   records would still come out of a GC/1.3.2 compile.
-  **12-24 (fable thread): done that way.** Our mwld does zero-fill them,
+  (12-27: the row classes are whole in types/clMenuNode.h, bodies included, in every unit.) **12-24 (fable thread): done that way.** Our mwld does zero-fill them,
   and it drops the three records because they are the last objects of the
   unit's .sdata. The unit declares the three row classes with inline
-  virtuals it never defines (NSMENUUTIL_SPRITENODE_INLINE_DTOR,
+  virtuals it never defines (clSpriteNode's destructor,
   NSMENUUTIL_STRINGNODE_INLINE, no NSMENUUTIL_FILTERNODE_EXTERN): their
   Draw functions' literals (640, 480, 255) are not in this unit's pool,
   so the bodies were not seen here. clMenuNode's Update and Draw are
-  inline too (MENUNODE_WEAK_TABLE): its weak table is the five zero words
+  inline too (in every unit since 12-27): its weak table is the five zero words
   at 0x8049B5B0, and the unit's .data ends at 0x8049B5C8. Both autodata
   files and their force_active entries are gone.
 - Kept as before: the clPlayerPlate argument computation in the

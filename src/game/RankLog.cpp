@@ -327,7 +327,6 @@ extern TitleCheckFn g_otherModeTitleChecks[1];
 unsigned char TitleCheck_AlwaysFalse(void);
 TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
 TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
-#define PLAYERDATA_GETSTREAK_SCHAR
 #include "game/PlayerDataCard.h"
 
 /* defined in RankLog_titlecheck.inc, further down */

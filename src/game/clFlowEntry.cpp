@@ -116,13 +116,13 @@ int clFlowEntry::Update() {
                 if (input) {
                     dir = input->dir;
                     held = input->Decided();
-                    if (held) SetRumbleMode(0, 1, 1);
+                    if (held) SetRumbleMode(0, RUMBLE_FLASH, 1);
                 }
             }
             if (this->choice) ChoicePanel_Update(this->choice, dir, held);
         } else if (!this->done && this->timeLeft > 3.0f) {
             if (pad->GetPressed(0x400)) {
-                SetRumbleMode(1, 1, 1);
+                SetRumbleMode(1, RUMBLE_FLASH, 1);
                 this->cardMode = 1;
                 this->choice = new ChoicePanel(1, 0, 9);
                 this->choice->showFrame = 1;
@@ -185,7 +185,7 @@ int clFlowEntry::Poll() {
             this->next = FLOW_CARD;
         }
     } else if (pad->GetPressed(0x2000) != 0) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         PCBComm_SetEntryPressed();
     }
     return this->next;

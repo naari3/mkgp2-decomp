@@ -135,7 +135,7 @@ struct InputManager;
 /* The head of the unit's .sdata (0x806CF320..0x806CF330). */
 extern "C" {
 int g_sprMng2TestResStopCount = 13;
-float data_8041A4F8_data_806CF324[2] = { 0.0f, 1.0f };
+float g_dbgParticleResScale[2] = { 0.0f, 1.0f };
 int g_scrollListCount = 6;
 }
 int g_dbgPaletteColors[16] = {
@@ -164,14 +164,14 @@ int g_sprMng2TestResStops[13] = {
     5305, 144, 239, 333, 423, 7885, 9189, 1014,
     5047, 5049, 1267, 7052, 5041
 };
-/* element type read off the values (all small integers), not from code */
-int data_8041A4F8_data_8041C894[3] = {
+/* key frames 0 and 29, then loop (-2) */
+int g_dbgParticleResKeys[3] = {
     0, 29, -2
 };
 AnimEntry g_dbgParticleResTree[4] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &data_8041A4F8_data_8041C894 },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_dbgParticleResKeys },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_dbgParticleResScale },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_dbgParticleResScale },
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 ScrollEntry g_scrollListEntries[6] = {
@@ -184,7 +184,6 @@ ScrollEntry g_scrollListEntries[6] = {
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
-extern void *__vt__13clHidaka_base[]; /* clHidaka_base's vtable by its link name */
 int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
@@ -237,8 +236,8 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
 extern "C" {
 #include "dolphin/gx/GXGeometry.h"
 /* dolphin/gx/GXTexture.h takes GXTexObj * / GXTlutObj * and its enums; this unit passes void * and int */
-extern void GXLoadTexObj(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
-extern void GXLoadTlut(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
+extern void GXLoadTexObj(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
+extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
 }
 
 #include "game/types/clCamera.h"
@@ -1420,7 +1419,7 @@ void clHidaka_test03::Draw()
     {
         ResCtrl r;
         r.Clear();
-        r.mode = 2;
+        r.mode = RESCTRL_TEV_COLOR;
         r.flag = 0;
         r.x = 0.0f;
         r.y = 0.0f;

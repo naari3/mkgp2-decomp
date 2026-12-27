@@ -742,7 +742,7 @@ void TickDecision(clFlowCourse *self) {
     self->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
     if (CourseInput()->held == 1 || self->timeLeft < 0.0f) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (CourseInput()) {
             InputState *input = CourseInput();
             input->enabled = 0; input->held = 0; input->edge = 0;

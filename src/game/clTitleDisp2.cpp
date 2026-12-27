@@ -8,7 +8,6 @@
 
 /* FlowScene.h sees the TextManager destructor out of line; the stack
  * TextManager in Update emits it. */
-inline TextManager::~TextManager() {}
 #include "game/GlyphTable.h"
 extern "C" {
 #include "libc/string.h"
