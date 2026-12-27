@@ -229,7 +229,7 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
     unsigned int i;
 
     if (GetCourseScene3D() != 0) {
-        CObj_GetEyePosition(GetCourseScene3D(), &camera);
+        GetCourseScene3D()->GetEyePosition(&camera);
     }
     for (i = 0; i < 9; i++) {
         float lift;
@@ -375,8 +375,8 @@ int clCGamePC::Update()
             KartMovement_ResetOnGoal(this->car->GetDriver());
         }
     }
-    CObj_GetEyePosition(this->scene, &g_biribiriCamEye);
-    CObj_GetInterest(this->scene, &g_biribiriCamInterest);
+    this->scene->GetEyePosition(&g_biribiriCamEye);
+    this->scene->GetInterest(&g_biribiriCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_biribiriCamEye, g_biribiriCamInterest);
     if (IsRaceStarted() && this->finished == 0 && g_raceTimeRemaining >= 0.0f) {

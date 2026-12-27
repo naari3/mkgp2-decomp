@@ -696,8 +696,8 @@ int clCGameRB::Update()
     PathManager_UpdateAll(participants);
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
-    CObj_GetEyePosition(scene, &g_rivalRunCamEye);
-    CObj_GetInterest(scene, &g_rivalRunCamInterest);
+    scene->GetEyePosition(&g_rivalRunCamEye);
+    scene->GetInterest(&g_rivalRunCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_rivalRunCamEye, g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {

@@ -1,6 +1,7 @@
 /* clWCBlossom: deferred generation, definitions in reverse address order.
  * The compiler emits the vtable, base list, RTTI records and class names. */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
@@ -112,7 +113,7 @@ void clWCBlossom::Update() {
     Vec3f camera;
     Vec3f delta;
     Mtx rotation;
-    CObj_GetEyePosition(scene, &camera);
+    scene->GetEyePosition(&camera);
     for (int i = 0; i < 7; i++) {
         if (this->directions[i].cooldown > 0) {
             this->directions[i].cooldown--;

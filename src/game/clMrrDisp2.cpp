@@ -308,7 +308,6 @@ draw:
     Update();
 }
 
-/* ---- clMrrDisp2 ---- */
 #include "game/types/clMrrFace.h"
 
 extern "C" {

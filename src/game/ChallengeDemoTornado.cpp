@@ -112,8 +112,8 @@ int clCGameDemoPC::Update() {
     ItemEffectBus_TickTornadoCooldown(driver->itemBus);
     Vec eye;
     Vec target;
-    CObj_GetEyePosition(scene, &eye);
-    CObj_GetInterest(scene, &target);
+    scene->GetEyePosition(&eye);
+    scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {

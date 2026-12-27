@@ -287,7 +287,7 @@ unsigned char clAccoladeTask::IsFinished() {
 }
 
 clAccoladeTask::~clAccoladeTask() {
-    Sprite_Destroy(sprite, 1);
+    delete sprite;
     delete confetti;
     delete platform;
     SpriteHandle_ResetAll();

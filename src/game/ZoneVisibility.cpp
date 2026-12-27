@@ -1,5 +1,6 @@
 /* ---- ZoneVisibilityUpdate.cpp ---- */
 #include "game/mapobject/mapobject.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 
@@ -16,7 +17,7 @@ void ZoneVisibility::Update() {
     if (!this->zones) return;
     clCamera *scene = GetCourseScene3D();
     if (!scene) return;
-    CObj_GetEyePosition(scene, &pos);
+    scene->GetEyePosition(&pos);
     this->cur = -1;
     for (zone = this->zones; zone; zone = zone->next) {
         unsigned char contains;

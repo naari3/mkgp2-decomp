@@ -94,8 +94,8 @@ int clCGameDemoMR::Update() {
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     Vec eye;
     Vec target;
-    CObj_GetEyePosition(scene, &eye);
-    CObj_GetInterest(scene, &target);
+    scene->GetEyePosition(&eye);
+    scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 0xF : -2;

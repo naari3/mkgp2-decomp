@@ -360,11 +360,14 @@ clFlowChara::~clFlowChara() {
     }
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
-    Sprite_Destroy(leftArrow, 1);
-    Sprite_Destroy(rightArrow, 1);
-    Sprite_Destroy(stats[0], 1);
-    Sprite_Destroy(stats[1], 1);
-    Sprite_Destroy(stats[2], 1);
+    delete leftArrow;
+    delete rightArrow;
+    /* fakematch (unrolled): the three stat sprites are deleted one by one.
+     * natural: for (i = 0; i < 3; i++) delete stats[i]; (12-27, lane 2:
+     * the destructor's code changes). */
+    delete stats[0];
+    delete stats[1];
+    delete stats[2];
     if (texMgr != 0) {
         MemoryManager_TimedFree(texMgr);
     }
@@ -388,10 +391,10 @@ clFlowChara::~clFlowChara() {
     ReleaseResource(0x16A8);
     {
         for (i = 0; i < CHARA_COUNT; i++) {
-            Sprite_Destroy(sprites[i], 1);
+            delete sprites[i];
         }
     }
-    Sprite_Destroy(header, 1);
+    delete header;
     SpriteSystem_ReleaseResources();
 }
 
@@ -518,7 +521,7 @@ int clFlowChara::Update()
             const float* range = displayScale;
             clNormal3D_SetAnimLoop(self->normals[self->selection], range[2], 0, 1.0f, range[2], range[3]);
             g_flowHintFade = -1;
-            Sprite_Destroy(self->leftArrow, 1); Sprite_Destroy(self->rightArrow, 1);
+            delete self->leftArrow; delete self->rightArrow;
             self->leftArrow = 0; self->rightArrow = 0; self->pending = 1;
         }
         break;
@@ -539,8 +542,8 @@ int clFlowChara::Update()
             delete self->owner;
             delete self->lightList;
             self->owner = 0; self->lightList = 0; self->display = 0;
-            Sprite_Destroy(self->header, 1); self->header = 0;
-            Sprite_Destroy(self->stats[0], 1); Sprite_Destroy(self->stats[1], 1); Sprite_Destroy(self->stats[2], 1);
+            delete self->header; self->header = 0;
+            delete self->stats[0]; delete self->stats[1]; delete self->stats[2];
             self->stats[0] = 0; self->stats[1] = 0; self->stats[2] = 0;
             SetRumbleOutput(0, 0);
         }
@@ -705,8 +708,8 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     } else {
         this->sprites[slot]->SetupAnim(anim, 0, 0);
     }
-    Sprite_SetAnimParam(this->sprites[slot], 0x169B, g_charaFrameParams[slot].animA);
-    Sprite_SetAnimParam(this->sprites[slot], 0x16A8, g_charaFrameParams[slot].animB);
+    this->sprites[slot]->SetAnimParam(0x169B, g_charaFrameParams[slot].animA);
+    this->sprites[slot]->SetAnimParam(0x16A8, g_charaFrameParams[slot].animB);
     this->sprites[slot]->Preload();
     this->sprites[slot]->SetPos(g_charaFrameParams[slot].step * g_charaFrameParams[slot].index + g_charaFrameParams[slot].baseX,
                                 g_charaFrameParams[slot].y);
@@ -780,9 +783,9 @@ void clFlowChara::SetupCharacterDisplay(int character) {
         clNormal3D_SetAnimLoop(this->alternateNormals[this->selection], 1.0f, 0, 1.0f, initialTime, initialTime);
     }
     this->joint = (HSD_JObj *)ResolveJointByName(this->normals[this->selection], "demo_chara_kart_null_joint");
-    Sprite_Destroy(this->stats[0], 1);
-    Sprite_Destroy(this->stats[1], 1);
-    Sprite_Destroy(this->stats[2], 1);
+    delete this->stats[0];
+    delete this->stats[1];
+    delete this->stats[2];
     this->stats[0] = new Sprite(0x16B, 1, 240.0f, 314.0f);
     this->stats[1] = new Sprite(0x16B, 1, 240.0f, 337.0f);
     this->stats[2] = new Sprite(0x16B, 1, 240.0f, 360.0f);
@@ -790,14 +793,14 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     cursor = anims;
     stat = g_charaStatTable[this->variants[this->cursor]][character];
     i = 0;
-    while (i < 5 - stat[0]) { Sprite_SetAnimParam(this->stats[0], (short)*cursor, -1); ++cursor; ++i; }
+    while (i < 5 - stat[0]) { this->stats[0]->SetAnimParam((short)*cursor, -1); ++cursor; ++i; }
     cursor2 = anims;
     stat2 = stat + 1;
     j = 0;
-    while (j < 5 - *stat2) { Sprite_SetAnimParam(this->stats[1], (short)*cursor2, -1); ++cursor2; ++j; }
+    while (j < 5 - *stat2) { this->stats[1]->SetAnimParam((short)*cursor2, -1); ++cursor2; ++j; }
     k = 0;
     stat3 = stat + 2;
-    while (k < 5 - *stat3) { Sprite_SetAnimParam(this->stats[2], (short)*anims, -1); ++anims; ++k; }
+    while (k < 5 - *stat3) { this->stats[2]->SetAnimParam((short)*anims, -1); ++anims; ++k; }
     this->texMgr->SetTexture(GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
     this->texMgr->SetPos(100.0f, 389.0f);
     float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;

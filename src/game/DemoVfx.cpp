@@ -7,6 +7,7 @@
 typedef float Mtx[3][4];
 
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/types/Vec3f.h"
 #include "game/types/HSD_JObj.h"
@@ -64,7 +65,7 @@ void DemoVfx::Draw() {
         return;
     }
     scene = GetCourseScene3D();
-    proj = CObj_GetProjMatrix_Cached(scene)[0];
+    proj = scene->GetProjMatrix_Cached()[0];
     Scene3D_GetCameraPos(scene, &fov, &aspect);
     tanHalf = tan(0.5f * (0.017453292f * fov));
     tanHalfX = tanHalf * aspect;

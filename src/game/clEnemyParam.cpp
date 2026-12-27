@@ -23,9 +23,11 @@ struct clEnemyParam4Player {
     }
 };
 
-extern "C" { clEnemyParam *g_clEnemyParam;
+extern "C" {
+clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
-int g_tableVariant; }
+int g_tableVariant;
+}
 
 #include "game/ThinkBoxCreate.h"
 extern "C" {
@@ -44,9 +46,9 @@ extern "C" {
 #include "game/types/PathVariantEntry.h"
 #include "game/clGame.h"
 #include "game/types/HitCooldownEntry.h"
-/* ---- the hit cooldown and path rule lookups (0x801DC888, formerly
- * AI_GetHitCooldown.c and PathRule.c): they search tables this file
- * defines, and their counts stand between the other tables' counts. ---- */
+/* The hit cooldown and path rule lookups (0x801DC888): they search tables
+ * this file defines, and their counts stand between the other tables'
+ * counts. */
 extern int g_aiHitCooldownCount;
 extern HitCooldownEntry g_aiHitCooldownTable[];
 

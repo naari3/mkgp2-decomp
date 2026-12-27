@@ -462,7 +462,7 @@ int strcmp(const char *, const char *);
 #include "game/Terrain.h"
 struct FaceSourceGroup;
 #include "game/clRom.h"
-clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones);
+clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect.cpp has no header of its own */
 #include "game/Cull_SphereInFrustum.h"
 #include "game/os_time.h"
 #include "game/Debug.h"

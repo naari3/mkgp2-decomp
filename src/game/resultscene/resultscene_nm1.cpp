@@ -269,7 +269,7 @@ void clCSPartsGetTitle::Update() {
     for (i = 0; i < 3; i++) {
         if (anims[i]) anims[i]->sprite->AdvanceAnim(0.0165f);
     }
-    if (prompt) SpritePairOwner_Tick(prompt);
+    if (prompt) prompt->Tick();
     if (detail) {
         if (state == STATE_ASK) ChoicePanel_Update(detail, in->dir, RSInput_Pressed(in));
         else ChoicePanel_Update(detail, 0, 0);

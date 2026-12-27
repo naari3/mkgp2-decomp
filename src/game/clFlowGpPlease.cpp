@@ -70,6 +70,9 @@ clFlowGpPlease::clFlowGpPlease() {
     MenuInput_SetEnabled(1);
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = 320.0f; sprite->y = 240.0f;
+    /* fakematch (call): Sprite::SetAnimParam by its C name here and below.
+     * natural: sprite->SetAnimParam(0xa9c, ...) (12-27, lane 2: as member
+     * calls the unit matches 4 of 12 functions). */
     Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
     Sprite_SetAnimParam(sprite, 0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
     sprite->Preload();

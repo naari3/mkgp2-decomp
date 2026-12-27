@@ -11,6 +11,7 @@
  * emits the class names, RTTI, base list and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
@@ -140,11 +141,11 @@ void clDKOstrich::Update() {
                 clCamera *cam = GetCourseScene3D();
                 if (cam) {
                     Vec3f p, dir;
-                    CObj_GetEyePosition(cam, &p);
+                    cam->GetEyePosition(&p);
                     Vec3_Subtract(&d->start, &p, &p);
-                    dir.x = CObj_GetViewMatrix_Cached(cam)[0][2];
-                    dir.y = CObj_GetViewMatrix_Cached(cam)[1][2];
-                    dir.z = CObj_GetViewMatrix_Cached(cam)[2][2];
+                    dir.x = cam->GetViewMatrix_Cached()[0][2];
+                    dir.y = cam->GetViewMatrix_Cached()[1][2];
+                    dir.z = cam->GetViewMatrix_Cached()[2][2];
                     if (Vec3_Dot(&p, &dir) < 0.0f) {
                         birds[i].pos = d->start;
                         birds[i].rot = d->rot;

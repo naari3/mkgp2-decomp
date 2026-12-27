@@ -501,8 +501,8 @@ void clCSPartsPlatform::Update() {
         }
     }
     if (started) {
-        CObj_GetEyePosition(cam, &eye);
-        CObj_GetInterest(cam, &viewport);
+        cam->GetEyePosition(&eye);
+        cam->GetInterest(&viewport);
         switch (state) {
         case CAM_WAIT:
             if (timer >= g_podiumCamPhaseFrames[0]) {

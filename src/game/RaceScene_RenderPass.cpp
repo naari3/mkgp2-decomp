@@ -507,7 +507,7 @@ clGameSingle::~clGameSingle()
         }
         SetActiveCamera(0, 0);
         if (this->overlay != 0) {
-            ItemShowcase_dtor(this->overlay, 1);
+            delete this->overlay;
             this->overlay = 0;
         }
         ProcessSystemTick("OK Prize free!");
@@ -585,7 +585,7 @@ int clGameSingle::Update()
         }
     }
     if (this->overlay != 0 && ItemShowcase_Update(this->overlay)) {
-        ItemShowcase_dtor(this->overlay, 1);
+        delete this->overlay;
         this->overlay = 0;
     }
 
@@ -868,7 +868,7 @@ void clGameSingle::Draw()
     this->hud->DrawMasked(g_hudPartMask16);
     TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
     if (this->overlay != 0) {
-        ItemShowcase_Draw(this->overlay);
+        this->overlay->Draw();
     }
     HSD_StateInvalidate(0x7F);
 }

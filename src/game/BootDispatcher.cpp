@@ -48,7 +48,6 @@ void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GX
 #include "game/types/InputManager.h"
 #include "sysdolphin/baselib/video.h"
 #include "game/TextRenderer_Draw.h"
-void SpriteHandle_InitSystem(void);
 
 
 #include "sysdolphin/baselib/initialize.h"
@@ -75,9 +74,7 @@ void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, u
 void *DVDGetFSTLocation(); /* with dolphin/dvd.h the code changes */
 #include "triforce/acsocket.h"
 #include "triforce/amsrv.h"
-void BootPCBCheck_Init(void);
-void BootPCBCheck_Display(void);
-unsigned char BootPCBCheck_Poll(void);
+unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
 #include "game/PCBCheck.h"
 #include "game/DisplayContext.h"
 extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */

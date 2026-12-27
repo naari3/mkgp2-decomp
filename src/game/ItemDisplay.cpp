@@ -33,7 +33,7 @@ void ItemDisplay::Hide() {
     }
     state = STATE_CLOSE;
     sprite->SetupAnim(0xC7, 1, 0);
-    Sprite_SetAnimParam(sprite, 0x1AD4, currentItemId);
+    sprite->SetAnimParam(0x1AD4, currentItemId);
 }
 
 void ItemDisplay::Start(int item) {
@@ -44,11 +44,11 @@ void ItemDisplay::Start(int item) {
     state = STATE_OPEN;
     if (sprite == 0) {
         sprite = new Sprite(0xC8, 0, 0);
-        Sprite_SetAnimParam(sprite, 0x1AD4, item);
+        sprite->SetAnimParam(0x1AD4, item);
         sprite->Preload();
     } else {
         sprite->SetupAnim(0xC8, 1, 0);
-        Sprite_SetAnimParam(sprite, 0x1AD4, item);
+        sprite->SetAnimParam(0x1AD4, item);
     }
     currentItemId = item;
     pendingItemId = -1;
@@ -69,7 +69,7 @@ void ItemDisplay::Update() {
     case STATE_OPEN:
         if (!sprite->IsPlaying()) {
             sprite->SetupAnim(0x1DD, 1, 0);
-            Sprite_SetAnimParam(sprite, 0x1AD4, currentItemId);
+            sprite->SetAnimParam(0x1AD4, currentItemId);
             state = STATE_SHOWN;
         }
         break;

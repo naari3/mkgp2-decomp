@@ -43,7 +43,6 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *corner0,
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);
 void Occluder_CollectFromJObj(HSD_JObj *jobj);
-void Frustum_Build(float *frustum, float fovy, float aspect, float zfar, float znear);
 
 }
 

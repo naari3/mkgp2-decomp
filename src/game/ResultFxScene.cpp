@@ -177,7 +177,7 @@ void clCSPartsConquer::Update() {
         if (t >= 80.0f) {
             for (i = 0; i < 5; i++) {
                 if (anims[i]) {
-                    SpriteAnimHandle_Destroy(anims[i], 1);
+                    delete anims[i];
                     anims[i] = 0;
                 }
             }
@@ -220,7 +220,7 @@ clCSPartsConquer::~clCSPartsConquer() {
     }
     for (int j = 0; j < 5; j++) {
         if (anims[j]) {
-            SpriteAnimHandle_Destroy(anims[j], 1);
+            delete anims[j];
             anims[j] = 0;
         }
     }

@@ -272,8 +272,8 @@ unsigned char DemoRace::Tick() {
     Jyugemu_ReverseFlag_Tick(this->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(this->banner);
     this->environment->UpdateAndCullZones_Timed();
-    CObj_GetEyePosition(this->scene, &g_playDemoEye);
-    CObj_GetInterest(this->scene, &g_playDemoInterest);
+    this->scene->GetEyePosition(&g_playDemoEye);
+    this->scene->GetInterest(&g_playDemoInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
@@ -299,7 +299,7 @@ unsigned char DemoRace::Tick() {
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
             this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
-                Jyugemu_Flag_SetKartDriver(this->flag, g_carObjects[0]->GetDriver());
+                this->flag->SetKartDriver(g_carObjects[0]->GetDriver());
                 KartMovement_ResetOnGoal(g_carObjects[0]->GetDriver());
                 WeatherSystem_OnFinish(1);
             } else {
@@ -444,7 +444,7 @@ DemoRace::DemoRace(int demo, int record) {
     float nearPlane, farPlane;
     Scene3D_GetCameraPos(scene, &nearPlane, &farPlane);
     Scene3D_SetupProjection(scene, 10.0f + nearPlane, farPlane);
-    CObj_UpdatePerspParam(scene, RaceScene_GetPerspFovyForCup());
+    scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
     lakitu = new LakituStart("jyugemu_start.dat", slot, 0.0f, 0.0f, 0.0f);

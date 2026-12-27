@@ -129,7 +129,7 @@ clCGameDemoWC::~clCGameDemoWC()
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;
-    Object_DtorWithGXSync(normal, 1);
+    delete normal;
     delete blossom;
     delete tornado;
     delete driver;

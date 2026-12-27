@@ -2,6 +2,7 @@
  * functions in reverse source order (target: draw, update, destructor,
  * constructor). */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
 #include "game/EffectFA_private.h"
@@ -199,7 +200,7 @@ void MapEffectFA::Update() {
     Vec3f delta = {0.0f, 0.0f, 0.0f};
     if (scene) {
         Vec3f camera;
-        CObj_GetEyePosition(scene, &camera);
+        scene->GetEyePosition(&camera);
         Vec3_Subtract(&camera, &this->position, &delta);
         this->yaw = atan2(delta.x, delta.z);
     }

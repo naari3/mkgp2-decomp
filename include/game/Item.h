@@ -78,7 +78,7 @@ void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, Vec offset, 
 #else
 void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, const void *offset, const void *euler, int mode, float scale);
 #endif
-void Item_RenderFlyingFromKart(struct ItemObject *self, void *obj, int mode, float x, float y, float z);
+void Item_RenderFlyingFromKart(struct ItemObject *self, struct ItemObject *held, int mode, float height, float yaw, float scale);
 #ifdef ITEM_RENDER_BY_VALUE
 void Item_RenderHandheldByCharacter(struct ItemObject *self, Vec offset, Vec rotation, int mode, float baseScale);
 #else

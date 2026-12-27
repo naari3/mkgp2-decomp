@@ -77,7 +77,6 @@ clTPLLoad::~clTPLLoad() {
     }
 }
 
-/* ---- NamCamTexture_ctor ---- */
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -98,7 +97,6 @@ void NamCamTexture_ctor(void *self_) {
     GXGetScissor(&self->gx.scissor[0], &self->gx.scissor[1], &self->gx.scissor[2], &self->gx.scissor[3]);
 }
 
-/* ---- NamCamTexture_Restore ---- */
 /* Puts back the GX state NamCamTexture_ctor saved. */
 void GXSetScissor(unsigned int x, unsigned int y, unsigned int w, unsigned int h);
 void GXSetViewport(float x, float y, float w, float h, float nz, float fz);
@@ -116,7 +114,6 @@ void NamCamTexture_Restore(NamCamTexture *s) {
 C_REGION_END
 #pragma cplusplus reset
 
-/* ---- OverlayView_Setup ---- */
 /* Overlay projection and camera setup (OverlayView_Setup).
  * Owns the view rectangle, rotation and matrix .bss pool at
  * 0x80679698..0x806796F0, addressed from one section base.

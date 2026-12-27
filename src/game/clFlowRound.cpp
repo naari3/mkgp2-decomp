@@ -325,22 +325,22 @@ clFlowRound::~clFlowRound() {
     FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupBannerRes[g_cupRoundResRow[g_cupId]]);
     ReleaseResource(g_roundMirrorLabels[0]);
-    Sprite_Destroy(arrowRight, 1);
-    Sprite_Destroy(arrowLeft, 1);
-    Sprite_Destroy(sprEC, 1);
-    Sprite_Destroy(title, 1);
-    Sprite_Destroy(spr28, 1);
-    Sprite_Destroy(sprF0, 1);
+    delete arrowRight;
+    delete arrowLeft;
+    delete sprEC;
+    delete title;
+    delete spr28;
+    delete sprF0;
     {
         owned = modeFlag;
 
         if (owned != 0) {
-            Sprite_Destroy(owned->spr, 1);
+            delete owned->spr;
             MemoryManager_TimedFree(owned);
         }
     }
     for (i = 0; i < 4; i++) {
-        Sprite_Destroy(slots[i].spr, 1);
+        delete slots[i].spr;
     }
     SpriteSystem_ReleaseResources();
 }
@@ -444,7 +444,7 @@ int clFlowRound::Update() {
                     this->SetTileState(i, TILE_DISMISS);
                 }
             }
-            Sprite_Destroy(this->spr28, 1);
+            delete this->spr28;
             FlowGuide_Close();
             g_flowHintFade = -1;
             this->spr28 = 0;
@@ -556,7 +556,7 @@ int clFlowRound::Update() {
             SetTitle(this, this->titleIndex);
         }
         if (this->titleState == 2) {
-            Sprite_Destroy(this->title, 1);
+            delete this->title;
             this->title = 0;
             this->titleState++;
         }
@@ -755,7 +755,7 @@ static void UpdateTile(clFlowRound *self, int j) {
             break;
         case TILE_DISMISS:
         case TILE_LEAVE:
-            Sprite_Destroy(slot->spr, 1);
+            delete slot->spr;
             slot->state = TILE_NONE;
             slot->spr = 0;
             break;

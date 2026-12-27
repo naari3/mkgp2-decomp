@@ -12,6 +12,7 @@ extern "C" {
 #endif
 
 void Cull_BeginFrame(float (*m)[4], float *frustum);
+void Frustum_Build(float *frustum, float fovy, float aspect, float zfar, float znear);
 unsigned char Cull_SphereInFrustum(Vec3f *p, float r);
 unsigned char Cull_SphereVisible(Vec3f *p, float r);
 unsigned char Cull_SphereVisibleEx(Vec3f *p, Vec3f *out, float r);

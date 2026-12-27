@@ -710,13 +710,17 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
 clCSSceneAccolade::~clCSSceneAccolade() {
         PreviewModel_FreeLists();
         if (this->itemFader != 0) {
-            Sprite_Destroy(this->itemFader, 1);
+            delete this->itemFader;
             this->itemFader = 0;
         }
         delete this->platform;
         delete this->resultStage;
         delete this->windowArrow;
         delete this->confetti;
+        /* fakematch (call): the prompt goes through its destructor's C name.
+         * natural: delete this->prompt; (needs SpritePairOwner.h, which this
+         * unit cannot include, see above; 12-27, lane 2: with only the
+         * forward declaration the delete changes the destructor). */
         SpritePairOwner_dtor(this->prompt, 1);
         if (this->itemTrio != 0) {
             delete this->itemTrio;
