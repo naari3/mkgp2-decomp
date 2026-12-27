@@ -21,12 +21,13 @@ struct C8SpriteBox {
 };
 typedef TextManager C8Text;
 struct clFlowTaPlease : clFlowProcess {
-    int state,selection;
+    int frames;         /* counts up; again from 0 once leaving */
+    int selection;      /* the next FlowStep, -1 until chosen */
     Sprite *sprite;
     C8Text *text;
     C8Text *texts[3];
     short *params[4];
-    unsigned char flag;
+    unsigned char leaving;  /* fading to the race (after 240 frames, or the pedal after 120) */
     std::auto_ptr<SpritePairOwner> prompt;
     std::auto_ptr<C8SpriteBox> box;
     virtual ~clFlowTaPlease();
