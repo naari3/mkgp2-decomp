@@ -90,13 +90,9 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect);
 void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float scale,float alpha);
 void CoinJumpFx_SpawnSlots(DrawEffect *effect);
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
     int i,j;
-    DrawEffectLinks *group=(DrawEffectLinks *)&effect->target;
+    DrawEffectWork *group=&effect->work;
     switch(effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for(i=0;i<2;++i) {
@@ -147,14 +143,10 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
 
 /* Spawns the sprites CoinJumpFx_UpdateParticleGrid places. */
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float scale,float alpha) {
     if(effect) {
         float particleScale=1.8f*scale;
-        DrawEffectLinks *group=(DrawEffectLinks *)&effect->target;
+        DrawEffectWork *group=&effect->work;
         DrawEffect *child;
         int i;
         int j;
@@ -224,33 +216,33 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  float root[4][4];
  float inverse[4][4];
  float matrix[4][4];
- Mtx_TransposeToMtx44(root,KartDriver_GetKartRootMtx(effect->driver));
+ Mtx_TransposeToMtx44(root,KartDriver_GetKartRootMtx(effect->work.driver));
  switch(effect->state) {
  case DRAWEFFECT_STATE_SETUP: {
   VfxSlot_BindResource(&effect->slot,0x3A);
   VfxSlot_SetMatrixSourceEnabled(&effect->slot,1);
   Mtx44_Inverse_GaussJordan(inverse,root);
-  Mtx44_TransformVec3_ByValue(&effect->offset,inverse,effect->pos);
+  Mtx44_TransformVec3_ByValue(&effect->work.offset,inverse,effect->pos);
   effect->slot.alpha=1.0f;
-  effect->ramp.t=0.0f;
-  effect->timers[0]=10;
+  effect->work.ramp.t=0.0f;
+  effect->work.timers[0]=10;
   ++effect->state;
   break;
  }
  case DRAWEFFECT_STATE_RUN: break;
  }
- if(effect->timers[0]==0) {
+ if(effect->work.timers[0]==0) {
   effect->slot.alpha-=0.4f;
   if(effect->slot.alpha<0.0f) {DrawEffect_Free(effect);return;}
  }
- Mtx44_TransformVec3_ByValue(&effect->pos,root,effect->offset);
+ Mtx44_TransformVec3_ByValue(&effect->pos,root,effect->work.offset);
  if(ItemObject_GetGroundTypeAt(effect->pos,&effect->pos.y,0)) {
   effect->rot.x=Item_ProbeForwardGroundPitch_ByValue(effect->pos,0.0f,10.0f,0.0f);
   effect->rot.z=Item_ProbeLateralGroundPitch_ByValue(effect->pos,0.0f,10.0f,0.0f);
   effect->pos.y+=5.0f;
  }
- effect->ramp.t+=0.1f;
- effect->scale=45.0f*effect->ramp.t;
+ effect->work.ramp.t+=0.1f;
+ effect->scale=45.0f*effect->work.ramp.t;
  Matrix4_Identity(matrix);
  Matrix4_PreMultiplyRotX(-1.570796f, matrix, matrix);
  Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
@@ -258,18 +250,14 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
  Mtx44_Translate_ByValue(matrix,matrix,effect->pos);
  Mtx_TransposeFromMtx44(effect->slot.mtx,matrix);
- if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
+ if(FinalLapCoinJump_CheckActiveForObject(effect->work.driver)) effect->slot.visible=0;
  else effect->slot.visible=1;
- DrawEffect_TickTimers(effect->timers);
+ DrawEffect_TickTimers(effect->work.timers);
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
     int i;
-    DrawEffectLinks *group=(DrawEffectLinks *)&effect->target;
+    DrawEffectWork *group=&effect->work;
     Vec root;
     if(group->driver) Mtx44_GetTranslation_RowMajor(&root,KartDriver_GetKartRootMtx(group->driver));
     switch(effect->state) {
@@ -366,12 +354,8 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
     }
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
+    DrawEffectWork *group = &effect->work;
     int i;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -405,13 +389,9 @@ void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
     }
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, const Vec *position, float scale, float alpha) {
     if (effect) {
-        DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
+        DrawEffectWork *group = &effect->work;
         Vec3_Copy(&effect->pos, position);
         effect->scale = 0.6f * scale;
         effect->slot.alpha = alpha;
@@ -434,7 +414,7 @@ void Effect_BindRes25_Init(DrawEffect *effect) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&effect->slot, 0x25);
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
-        effect->turn.yaw = 0.0f;
+        effect->work.turn.yaw = 0.0f;
         effect->slot.visible = 0;
         ++effect->state;
         break;
@@ -460,11 +440,11 @@ void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, const Vec *position, fl
         effect->scale = 0.5f * scale;
         effect->slot.alpha = alpha;
         effect->slot.visible = 1;
-        effect->turn.yaw = BuildOrientationFromYaw(0.10471973f + effect->turn.yaw);
+        effect->work.turn.yaw = BuildOrientationFromYaw(0.10471973f + effect->work.turn.yaw);
         yaw = BuildOrientationFromYaw(-0.5235987f + Vec3_HorizontalYawTo(&effect->pos, camera));
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotY(effect->turn.yaw, matrix, matrix);
+        Matrix4_PreMultiplyRotY(effect->work.turn.yaw, matrix, matrix);
         Matrix4_PreMultiplyRotX(0.5235987f, matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
         Mtx44_Translate_ByValue(matrix, matrix, effect->pos);
@@ -476,27 +456,27 @@ void Effect_SeC2_PositionalUpdate(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.visible = 0;
-        effect->timers[0] = 0;
-        effect->flags[0] = -1;
+        effect->work.timers[0] = 0;
+        effect->work.flags[0] = -1;
         ++effect->state;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (effect->finished) {
-        if (effect->flags[0] >= 0) {
-            SoundMgr_StopSE_OrSpecial(0xC2, effect->flags[0]);
-            effect->flags[0] = -1;
+        if (effect->work.flags[0] >= 0) {
+            SoundMgr_StopSE_OrSpecial(0xC2, effect->work.flags[0]);
+            effect->work.flags[0] = -1;
         }
         DrawEffect_Free(effect);
         return;
     }
-    if (effect->flags[0] < 0) {
-        effect->flags[0] = SoundMgr_CountActiveSEInstances(0xC2);
-        if (effect->flags[0] >= 0)
-            SoundMgr_PlaySE_Positional(0xC2, effect->pos, effect->flags[0]);
+    if (effect->work.flags[0] < 0) {
+        effect->work.flags[0] = SoundMgr_CountActiveSEInstances(0xC2);
+        if (effect->work.flags[0] >= 0)
+            SoundMgr_PlaySE_Positional(0xC2, effect->pos, effect->work.flags[0]);
     } else {
-        SoundMgr_PlaySE_WithChannel(0xC2, effect->pos, effect->flags[0]);
+        SoundMgr_PlaySE_WithChannel(0xC2, effect->pos, effect->work.flags[0]);
     }
 }
 
@@ -526,12 +506,8 @@ void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, float matrix[4][4], floa
     }
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
+    DrawEffectWork *group = &effect->work;
     int i;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -561,13 +537,9 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     }
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChildRotate_FromPhase150(DrawEffect *effect, Vec *position, float scale, float alpha) {
     if (effect) {
-        DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
+        DrawEffectWork *group = &effect->work;
         if (group->flags[0]) {
             group->twoChild.fade += 0.05f;
             if (1.0f < group->twoChild.fade) group->twoChild.fade = 1.0f;
@@ -617,11 +589,11 @@ void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, const Vec *position, float
     float reciprocal;
     if (!effect) return;
     if (effect->variant) {
-        float uv = Vec3_DistanceSqrt(&effect->offset, position) / 100.0f;
+        float uv = Vec3_DistanceSqrt(&effect->work.offset, position) / 100.0f;
         if (0.033333335f < uv) uv = 0.033333335f;
         if (uv < 0.001f) uv = 0.001f;
         VfxSlot_SetUVScroll(&effect->slot, uv, 0.0f);
-        Vec3_Copy(&effect->offset, position);
+        Vec3_Copy(&effect->work.offset, position);
     }
     effect->scale = scale;
     Vec3_Copy(&effect->pos, position);
@@ -635,13 +607,9 @@ void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, const Vec *position, float
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
     int i;
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
+    DrawEffectWork *group = &effect->work;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
@@ -671,19 +639,19 @@ void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
 void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float matrix[4][4], float alpha) {
     if (effect) {
         Mtx44_GetTranslation_ColMajor(&effect->pos, matrix);
-        if (effect->children[0]) {
-            Mtx_TransposeFromMtx44(effect->children[0]->slot.mtx, matrix);
-            Vec3_Copy(&effect->children[0]->pos, &effect->pos);
-            effect->children[0]->slot.alpha = alpha;
-            effect->children[0]->slot.visible = 1;
+        if (effect->work.children[0]) {
+            Mtx_TransposeFromMtx44(effect->work.children[0]->slot.mtx, matrix);
+            Vec3_Copy(&effect->work.children[0]->pos, &effect->pos);
+            effect->work.children[0]->slot.alpha = alpha;
+            effect->work.children[0]->slot.visible = 1;
         }
-        if (effect->children[1]) {
-            Vec3_Copy(&effect->children[1]->pos, &effect->pos);
-            effect->children[1]->scale = Mtx44_GetZAxisScale(matrix);
-            effect->children[1]->slot.alpha = alpha;
-            effect->children[1]->slot.visible = 1;
-            VfxSlot_SetPositionFromVec_ByValue(&effect->children[1]->slot, effect->children[1]->pos);
-            VfxSlot_SetScaleUniform(effect->children[1]->scale, &effect->children[1]->slot);
+        if (effect->work.children[1]) {
+            Vec3_Copy(&effect->work.children[1]->pos, &effect->pos);
+            effect->work.children[1]->scale = Mtx44_GetZAxisScale(matrix);
+            effect->work.children[1]->slot.alpha = alpha;
+            effect->work.children[1]->slot.visible = 1;
+            VfxSlot_SetPositionFromVec_ByValue(&effect->work.children[1]->slot, effect->work.children[1]->pos);
+            VfxSlot_SetScaleUniform(effect->work.children[1]->scale, &effect->work.children[1]->slot);
         }
     }
 }
@@ -696,36 +664,36 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         case 0x3F: VfxSlot_BindResourceEx(&effect->slot, g_spinBurstResIdsB[Rand_RangeIntMax(4)], 0); break;
         }
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        effect->roll.step = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f);
-        effect->timers[0] = Rand_RangeInt(0, 15);
-        if (effect->driver) {
+        effect->work.roll.step = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f);
+        effect->work.timers[0] = Rand_RangeInt(0, 15);
+        if (effect->work.driver) {
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->driver));
-            Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &root);
+            Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->work.driver));
+            Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &root);
         }
         effect->state = 1;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    if (!effect->timers[0]) {
+    if (!effect->work.timers[0]) {
         effect->slot.alpha -= 0.03f;
         if (effect->slot.alpha < 0.0f) { DrawEffect_Free(effect); return; }
     }
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->roll.step);
+    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->work.roll.step);
     effect->vel.y -= 0.1f;
-    if (!effect->driver) {
+    if (!effect->work.driver) {
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
     } else {
         Vec root;
-        Vec3_Add_DestFirst(&effect->offset, &effect->offset, &effect->vel);
-        Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->driver));
-        Vec3_Add_DestFirst(&effect->pos, &root, &effect->offset);
+        Vec3_Add_DestFirst(&effect->work.offset, &effect->work.offset, &effect->vel);
+        Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->work.driver));
+        Vec3_Add_DestFirst(&effect->pos, &root, &effect->work.offset);
     }
-    DrawEffect_HideDuringCoinJump(effect, effect->driver);
+    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    ItemObject_TickTimers(effect->timers);
+    ItemObject_TickTimers(effect->work.timers);
 }
 
 void Effect_DustScatter_Update(DrawEffect *effect) {
@@ -736,57 +704,57 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
         int even;
         Vec3_Add_DestFirst(&cameraPoint,&g_drawEffectCamera.eye,&effect->vel);
         Mtx44_TransformVec3_ByValue(&cameraPoint,g_drawEffectCamera.view,cameraPoint);
-        if(0.0f < cameraPoint.x) effect->flags[0]=0; else effect->flags[0]=1;
+        if(0.0f < cameraPoint.x) effect->work.flags[0]=0; else effect->work.flags[0]=1;
         speed=Rand_RangeFloat(0.7f,1.3f);
         Vec3_Set(&effect->vel,speed,0.0f,0.0f);
         Vec2_RotateZ(&effect->vel,&effect->vel,0.017453289f*Rand_RangeFloat(30.0f,60.0f));
-        if(effect->flags[0]) effect->vel.x *= -1.0f;
-        Vec3_Copy(&effect->offset,&effect->pos);
-        Vec3_Set(&effect->origin,0.0f,0.0f,0.0f);
+        if(effect->work.flags[0]) effect->vel.x *= -1.0f;
+        Vec3_Copy(&effect->work.offset,&effect->pos);
+        Vec3_Set(&effect->work.origin,0.0f,0.0f,0.0f);
         even = ((Rand_RangeIntMax(15)%2) == 0) ? 1 : 0;
         if(even) {
-            if(!effect->flags[0]) VfxSlot_BindResourceEx(&effect->slot,0x50,0);
+            if(!effect->work.flags[0]) VfxSlot_BindResourceEx(&effect->slot,0x50,0);
             else VfxSlot_BindResourceEx(&effect->slot,0x51,0);
         } else {
-            if(!effect->flags[0]) VfxSlot_BindResourceEx(&effect->slot,0x52,0);
+            if(!effect->work.flags[0]) VfxSlot_BindResourceEx(&effect->slot,0x52,0);
             else VfxSlot_BindResourceEx(&effect->slot,0x53,0);
         }
-        effect->scaled.base=0.4f*Rand_RangeFloat(0.7f,1.3f);
-        effect->scaled.grow=1.0f;
-        effect->timers[0]=30;
-        if(effect->driver) Mtx44_GetTranslation_RowMajor(&effect->kartPos,KartDriver_GetKartRootMtx(effect->driver));
+        effect->work.scaled.base=0.4f*Rand_RangeFloat(0.7f,1.3f);
+        effect->work.scaled.grow=1.0f;
+        effect->work.timers[0]=30;
+        if(effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.kartPos,KartDriver_GetKartRootMtx(effect->work.driver));
         ++effect->state;
         break;
     }
     case DRAWEFFECT_STATE_RUN: break;
     }
-    if(!effect->timers[0]) {
-        effect->scaled.grow -= 0.05f;
-        if(effect->scaled.grow < 0.0f) { DrawEffect_Free(effect); return; }
+    if(!effect->work.timers[0]) {
+        effect->work.scaled.grow -= 0.05f;
+        if(effect->work.scaled.grow < 0.0f) { DrawEffect_Free(effect); return; }
     }
     effect->vel.y += -0.05f;
     effect->vel.x *= 0.99f;
     effect->rot.z=atan2(effect->vel.x,effect->vel.y);
-    if(effect->flags[0]) effect->rot.z=BuildOrientationFromYaw(1.570796f+effect->rot.z);
+    if(effect->work.flags[0]) effect->rot.z=BuildOrientationFromYaw(1.570796f+effect->rot.z);
     else effect->rot.z=BuildOrientationFromYaw(effect->rot.z-1.570796f);
-    Vec3_Add_DestFirst(&effect->origin,&effect->origin,&effect->vel);
-    if(effect->driver) {
+    Vec3_Add_DestFirst(&effect->work.origin,&effect->work.origin,&effect->vel);
+    if(effect->work.driver) {
         Vec kartPosition, delta;
-        Mtx44_GetTranslation_RowMajor(&kartPosition,KartDriver_GetKartRootMtx(effect->driver));
-        Vec3_Subtract_DestFirst(&delta,&kartPosition,&effect->kartPos);
-        Vec3_Add_DestFirst(&effect->offset,&effect->offset,&delta);
-        Vec3_Copy(&effect->kartPos,&kartPosition);
+        Mtx44_GetTranslation_RowMajor(&kartPosition,KartDriver_GetKartRootMtx(effect->work.driver));
+        Vec3_Subtract_DestFirst(&delta,&kartPosition,&effect->work.kartPos);
+        Vec3_Add_DestFirst(&effect->work.offset,&effect->work.offset,&delta);
+        Vec3_Copy(&effect->work.kartPos,&kartPosition);
     }
     {
         Vec worldDelta;
-        Mtx44_TransformVec3_ByValue(&worldDelta,g_drawEffectCamera.world,effect->origin);
+        Mtx44_TransformVec3_ByValue(&worldDelta,g_drawEffectCamera.world,effect->work.origin);
         Vec3_Subtract_DestFirst(&worldDelta,&worldDelta,&g_drawEffectCamera.eye);
-        Vec3_Add_DestFirst(&effect->pos,&effect->offset,&worldDelta);
+        Vec3_Add_DestFirst(&effect->pos,&effect->work.offset,&worldDelta);
     }
-    effect->scale=effect->scaled.base*effect->scaled.grow;
+    effect->scale=effect->work.scaled.base*effect->work.scaled.grow;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot,effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    DrawEffect_TickTimers(effect->timers);
-    if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
+    DrawEffect_TickTimers(effect->work.timers);
+    if(FinalLapCoinJump_CheckActiveForObject(effect->work.driver)) effect->slot.visible=0;
     else effect->slot.visible=1;
 }

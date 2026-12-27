@@ -264,11 +264,12 @@ static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
     }
 }
 
+/* An accessor: compared directly, `slot` takes the register of `own`'s walker. */
+static inline int PathEntry_Slot(PathEntry *e) { return e->kart->slot; }
 int PathManager_UpdateAll(UpdateManager *self)
 {
     int node;
     PathEntry *e;
-    UpdateManager *displaySlot;
     int count;
     int i;
     float *finish;
@@ -278,11 +279,10 @@ int PathManager_UpdateAll(UpdateManager *self)
     finish = GetFinishLineSegment();
     if (!PathManager_HasPathLoaded(&self->cursor)) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        for (count = 0, displaySlot = self; count < 8; count++, displaySlot = (UpdateManager *)((char *)displaySlot + 0x98)) {
-            own = &displaySlot->entries[0];
+        for (count = 0; count < 8; count++) {
+            own = &self->entries[count];
             if (own->kart) {
-                node = own->kart->slot;
-                if (node == GetDisplayBufferIndex()) break;
+                if (PathEntry_Slot(own) == GetDisplayBufferIndex()) break;
             }
         }
     } else own = &self->entries[0];
@@ -455,17 +455,15 @@ int PathManager_UpdateAll(UpdateManager *self)
         rank++;
         if (g_gameMode != GAMEMODE_VS || g_isCommHost) {
             for (i = 0; i < limit; i++) {
-                UpdateManager *scan;
                 PathEntry *candidate;
                 candidate = &self->entries[i];
                 if (candidate->node < 0 || candidate->rank != -1) continue;
                 for (j = 0; j < limit; j++) {
-                    scan = (UpdateManager *)((char *)self + j*0x98);
-                    if (scan->entries[0].node < 0 || scan->entries[0].rank != -1) continue;
-                    if (candidate->lap < scan->entries[0].lap) candidate = &scan->entries[0];
-                    else if (candidate->lap == scan->entries[0].lap) {
-                        if (candidate->progress < scan->entries[0].progress) candidate = &scan->entries[0];
-                        else if (candidate->progress == scan->entries[0].progress && scan->entries[0].distance < candidate->distance) candidate = &scan->entries[0];
+                    if (self->entries[j].node < 0 || self->entries[j].rank != -1) continue;
+                    if (candidate->lap < self->entries[j].lap) candidate = &self->entries[j];
+                    else if (candidate->lap == self->entries[j].lap) {
+                        if (candidate->progress < self->entries[j].progress) candidate = &self->entries[j];
+                        else if (candidate->progress == self->entries[j].progress && self->entries[j].distance < candidate->distance) candidate = &self->entries[j];
                     }
                 }
                 if (!g_playDemoActive) {

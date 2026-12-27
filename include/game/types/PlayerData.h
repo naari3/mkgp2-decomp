@@ -60,12 +60,12 @@ struct PlayerData {
     /* 0x19C */ unsigned char titleParam; /* TITLE-PARAM, default 0xFF */
     /* 0x19D */ unsigned char camera; /* CAMERA-TAG: NamCam photo on, default 1 */
     /* 0x19E */ unsigned char live; /* LIVE-TAG: voice stream on, default 1 */
-    /* 0x19F */ unsigned char volumeFlag; /* passed to SetCardUse */
+    /* 0x19F */ unsigned char cardUse; /* the game runs with a card (g_cardUse, SetCardUse) */
     /* 0x1A0 */ unsigned char locTestCard; /* set when a version 0 card was read: a location test card (the card texts say so; the test menu shows "THIS CARD IS A SPECIAL CARD"); its data is not saved and the card flows offer a renewal (slot 4) */
     /* 0x1A4 */ unsigned int country; /* COUNTRY, isEnglishVersion() at reset */
     /* 0x1A8 */ unsigned char allItems; /* set when every item is unlocked */
     /* 0x1AC */ int playCount; /* PLAYCOUNT-TAG */
-    /* 0x1B0 */ unsigned char special; /* PlayerData::Construct's locTest (the card-create pages' LOC TEST row): no plays left, no rewards granted */
+    /* 0x1B0 */ unsigned char writeLocTest; /* PlayerData::Construct's locTest (the card-create pages' LOC TEST row): no plays left, no rewards; the next write saves the card as version 0, a location test card, and clears it */
     /* 0x1B1 */ unsigned char titleName; /* third TitleDecode output */
     /* 0x1B4 */ int coinMilage; /* COIN_MILAGE_TAG */
     /* 0x1B8 */ signed char variant; /* LAST_CHARA_TAG */
@@ -91,7 +91,7 @@ struct PlayerData {
     int GetCupRank(int cc, int cup);
     unsigned char IsCupCleared150(int cup, int ura);
     unsigned char FromLegacyCard(struct LegacyCardData *card);
-    void Reset(unsigned char updateVolume);
+    void Reset(unsigned char updateCardUse);
     void GrantItem(int id, unsigned char select);
     unsigned char HasExtraItem();
     int CountItems();

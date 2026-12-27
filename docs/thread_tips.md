@@ -795,8 +795,8 @@ trees take about 10 GB with `--keep`.
   (DrawEffectCallbacks.c, 27 pieces). Try the file-wide flag before
   wrapping pieces in `#pragma push / use_lmw_stmw on / pop`.
 - A spawner callback that addresses its children from `self + 0xCC` is using
-  the `DrawEffectLinks` view (types/DrawEffect.h): take
-  `(DrawEffectLinks *)&self->target` once and index `children[]` from it.
+  the effect's 0x100-byte work area (types/DrawEffect.h): take
+  `DrawEffectWork *work = &self->work;` once and index `children[]` from it.
 - Effect code passes `Vec` BY VALUE to `Mtx44_TransformVec3`,
   `VfxSlot_SetPositionFromVec`, `VfxSlot_SetRotationXYZFromVec`, `Vec3_Lerp`
   and the ground probes: the `c1 = pos; f(&pos, m, &c1)` named copies in the
@@ -13453,7 +13453,7 @@ Spelled-out copies often fold into an inline without changing the code:
 the four timer countdowns (`ItemObject_TickTimers`, `DrawEffect_TickTimers`),
 Item.c's per-character scale and height tables, SpriteHandle's GX restore,
 Teresa_Burst. RaceVoice's race-call block (two copies in
-Race_PerFrameTickAndAudio) and the DrawEffectLinks views do not fold.
+Race_PerFrameTickAndAudio) does not fold.
 
 `python3 -I tools/inline_copies.py [FILE...]` lists places where a file
 spells out the body of one of its own static functions instead of calling
@@ -13559,3 +13559,38 @@ them). Give the enum a name (`enum PageState { ... }`): a named enum
 takes no @ number. If a failed build already ran chk.sh's apply, restore
 tools/extab_user_renames.json and take the snapshot again on the
 unedited file before applying.
+
+- A byte-offset walker next to a counter (`p = (T *)((char *)base + off); off += sizeof(T)`): when `&base[i]` swaps the counter's or the count's register with the walker's, read the count through an inline accessor (`count = EntryCount(self)`; DisplayContext_Flush, exact, 11 lines without). When the walker is written inside the innermost of nested loops, drop the pointer and write `self->entries[j].x` each time (PathManager_UpdateAll, exact; a named `PathEntry *scan` is 20 lines off). Two walkers in one struct (`dy += 30; byteOffset += sizeof`) were a plain `line * 30` and `texts[line]` (clMnPopup). When the inner loop walks a list found through the outer element, write both loops with an index: with only the outer one indexed, the two walkers swap (CourseEnvironment::UpdateAndCullZones, exact with `&objects[n]`, 23 lines with `++objects`). Still open with the same swap: CoinSystem_Init (36 lines with the loop written in Init), clWCSnow (13 as an inline, 3 in Update), clRBShootingStar (7), FreeBoostChildren (19).
+
+### Three more byte-offset forms written naturally (12-27)
+
+- A table row picked by a global flag and reached several times: read the
+  flag once into a local and index the whole table at every use
+  (`int round = g_longRoundFlag; g_raceResultRankEntries[round][i].time`).
+  A pointer to the row (`e = table[flag]`) or the flag read again at each
+  use both changed RaceResult_InsertSortedRank.
+- A row used before and after a call: take its address first
+  (`entry = &RankLog_titleEntries[title];`), not the table's.
+- A range check on `cc` followed by `(cc - 1) * 32`: give `cc - 1` its own
+  local (`int row = cc - 1; completed[row][0][index]`), else the -1 is folded
+  into the member offset (PlayerData::MarkCourseCompleted).
+- The same long expression written out at every use can be the exact form:
+  `mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key` three
+  times in one loop, no pointer to the table row (car.cpp).
+- A flat array of floats indexed by two scaled numbers is a table of
+  structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
+- A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply
+  ends in Matrix4_Copy, inlined.
+
+### A view kept in a register is a nested struct (12-27)
+
+About 30 DrawEffect callbacks kept `&effect->target` (0xCC) in a register and
+reached everything from there through a cast to a second struct. The members
+from 0xCC to the end are 0x100 bytes, and the kart effect controller's own
+state (KartFxState) is also 0x100 bytes there: DrawEffect ends in a work area,
+`DrawEffectWork work`, and those callbacks take its address. With the struct
+nested, 29 marks went away and every function kept its code, also the ones
+that write `effect->work.children[i]` directly. When many functions keep the
+address of the same inner member, look for the struct that starts there.
+The 2000 accesses were rewritten from clang's "no member named" errors (file,
+line and column) with `-ferror-limit=0` through tools/host_check.py.

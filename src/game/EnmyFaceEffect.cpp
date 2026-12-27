@@ -1188,7 +1188,9 @@ void clEFacePoly::Draw() { DrawPoly(); }
  * to it. No instruction comes of it, but the value then sits in a register
  * numbered after the other locals and gets r27; natural:
  * `kind=effect->mode;` (r18, 13 lines). An index of 0 into a local
- * array does the same. Until 12-26 the function was built with opt_lifetimes
+ * array does the same. Tried 12-27: the mode through an inline accessor
+ * (31 lines), the model part as an inline taking it (13 to 31), a second
+ * variable for the first use (13). Until 12-26 the function was built with opt_lifetimes
  * off, which kept `kind` one variable for both uses (423 lines without). */
 void clEFacePoly::DrawPoly() {
     FaceDrawVec vertices[8];

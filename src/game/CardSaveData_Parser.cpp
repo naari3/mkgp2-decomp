@@ -571,9 +571,9 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
     if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) return 0;
     MemoryManager_TimedFree(pack);
     if (publish == 1 && result == 1) {
-        dest->volumeFlag = 1;
+        dest->cardUse = 1;
         g_cardHasUra = dest->ura >= 1;
-        SetCardUse(dest->volumeFlag);
+        SetCardUse(dest->cardUse);
     }
     return result;
 }
@@ -720,9 +720,9 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     data->lastGetItem = 0xFF;
     data->title = 0;
     data->titleParam = 0xFF;
-    data->volumeFlag = 0;
+    data->cardUse = 0;
     if (applyVolume == 1) {
-        SetCardUse(data->volumeFlag);
+        SetCardUse(data->cardUse);
     }
     for (int cup = 0; cup < 6; cup++) {
         for (int slot = 0; slot < 4; slot++) {

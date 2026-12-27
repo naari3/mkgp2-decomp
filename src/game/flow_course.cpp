@@ -568,7 +568,7 @@ int clFlowCourse::Update() {
     case clFlowCourse::STATE_VS_SYNC:
         SetSyncTarget(FLOW_COURSE_BT + 1);
         if (IsSyncReached()) {
-            if (g_playerData.volumeFlag) this->nextFlow = FLOW_ITEM;
+            if (g_playerData.cardUse) this->nextFlow = FLOW_ITEM;
             else this->nextFlow = FLOW_ROULETTE;
             CourseBanner *banner = this->banner;
             if (banner->state == CourseBanner::STATE_FADE_IN || banner->state == CourseBanner::STATE_SHOWN) {

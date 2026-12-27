@@ -91,8 +91,8 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
         Vec2_RotateY(&velocity,&velocity,item->rotation.y);
     }
     Vec3_Copy(&effect->vel,&velocity);
-    effect->driver=context->target;
-    if(kind==1) effect->target=(unsigned char *)item->hitBy;
+    effect->work.driver=context->target;
+    if(kind==1) effect->work.target=(unsigned char *)item->hitBy;
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {

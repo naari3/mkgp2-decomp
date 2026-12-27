@@ -1,8 +1,8 @@
 /*
  * EggItem @ 0x800EADB4..0x800EBC00 (unit-claim #71, retrofit).
  *
- * Goro-Egg item (item kind 0x38, ITEM_GOROGOR_TAMAGO): EggItem_OnGroundDriftTick_38 /
- * EggItem_Tick_HeldAndHoming_38 / EggItem_Dispatch_38 (-Cpp_exceptions
+ * Goro-Egg item (item kind 0x38, ITEM_GOROGOR_TAMAGO): EggItem_OnGroundDriftTick /
+ * EggItem_Tick_HeldAndHoming / EggItem_Dispatch (-Cpp_exceptions
  * on). Structural twin of the Taru/Shell item units.
  *
  * Master state self->state: 0 init, 1 active, 2 hit, 3 free.
@@ -43,7 +43,7 @@ struct ItemWorkCommon;
 extern const char g_goroEggJointName[]; /* "item_goro_egg" joint name */
 extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name */
 
-/* Plain static helpers of EggItem_Dispatch_38, inlined there: defined
+/* Plain static helpers of EggItem_Dispatch, inlined there: defined
  * here, their constants open the unit's pool. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -88,7 +88,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void EggItem_OnGroundDriftTick_38(ItemObject *self, ItemWorkCommon *sub)
+void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     Vec wallVec;
@@ -152,7 +152,7 @@ static inline void EggItem_StopRollSE(ItemWorkCommon *sub)
     }
 }
 
-void EggItem_Tick_HeldAndHoming_38(ItemObject *self, ItemWorkCommon *sub)
+void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     Vec localPos;
@@ -329,7 +329,7 @@ void EggItem_Tick_HeldAndHoming_38(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void EggItem_Dispatch_38(ItemObject *self)
+void EggItem_Dispatch(ItemObject *self)
 {
     Vec pos;
     Vec rot;
@@ -343,7 +343,7 @@ void EggItem_Dispatch_38(ItemObject *self)
         Item_StartActiveWithPriority(self, 4);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
-        EggItem_Tick_HeldAndHoming_38(self, sub);
+        EggItem_Tick_HeldAndHoming(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -362,10 +362,10 @@ void EggItem_Dispatch_38(ItemObject *self)
             Item_Finish(self);
             break;
         case ITEM_REACT_FELL:
-            EggItem_OnGroundDriftTick_38(self, sub);
+            EggItem_OnGroundDriftTick(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            EggItem_OnGroundDriftTick_38(self, sub);
+            EggItem_OnGroundDriftTick(self, sub);
             break;
         }
         break;

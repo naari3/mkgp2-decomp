@@ -371,12 +371,12 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     for (int i = 0; i < 3; i++) {
         bitpack_write_field(&pack, g_cardAppCode[i], messages + 0x128C, i);
     }
-    if (self->special == 0) {
+    if (self->writeLocTest == 0) {
         bitpack_write_field(&pack, 2, g_cardTagVersion, 0);
     } else {
         bitpack_write_field(&pack, 0, g_cardTagVersion, 0);
     }
-    self->special = 0;
+    self->writeLocTest = 0;
     bitpack_write_field(&pack, 0, messages + 0x1298, 0);
     sum = 0;
     p = buf;
@@ -424,9 +424,9 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
         MemoryManager_TimedFree(pack);
     }
     if (publish == 1 && result == 1) {
-        self->volumeFlag = 1;
+        self->cardUse = 1;
         g_cardHasUra = 1;
-        SetCardUse(self->volumeFlag);
+        SetCardUse(self->cardUse);
     }
     return result;
 }

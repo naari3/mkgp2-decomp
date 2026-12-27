@@ -65,8 +65,8 @@ public:
     void StartSpin();
     void SetAccel(unsigned char value);
     void SetBrake(unsigned char value);
-    void AccelInterpolate(float a, float b);
-    void SetSpeedImmediate(float a, float b);
+    void AccelInterpolate(float minSpeed, float maxSpeed);
+    void SetSpeedImmediate(float minSpeed, float maxSpeed);
     void SetYawBias(float v);
     void SetTurnStep(float v);
     void SetGrounded(unsigned char v);

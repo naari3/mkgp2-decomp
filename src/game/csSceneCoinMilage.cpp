@@ -83,10 +83,10 @@ extern "C" {
 #include "game/MenuInput.h"
 #include "game/types/FlashFx.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-int rand(void);
-double cos(double x);
-int sprintf(char *buf, const char *fmt, ...);
-char *strcpy(char *dst, const char *src);
+#include "libc/stdlib.h"
+#include "game/types/math_fns.h"
+#include "game/types/str_fns.h"
+#include "libc/string.h"
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
 /* Not from CourseTables.h and TextRenderer_Draw.h: this unit's texts are

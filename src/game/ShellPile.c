@@ -287,12 +287,12 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            fx->flags[0] = 0;
-            fx->flags[1] = 3;
-            fx->flags[2] = 0;
-            fx->driver = owner->target;
-            Vec3_Set(&fx->offset, 1.0f, 1.0f, 1.0f);
-            fx->flags[3] = 0;
+            fx->work.flags[0] = 0;
+            fx->work.flags[1] = 3;
+            fx->work.flags[2] = 0;
+            fx->work.driver = owner->target;
+            Vec3_Set(&fx->work.offset, 1.0f, 1.0f, 1.0f);
+            fx->work.flags[3] = 0;
         }
     }
 }

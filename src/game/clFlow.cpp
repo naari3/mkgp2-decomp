@@ -241,9 +241,9 @@ int FlowTimer_Set(float);
 void FlowCoinDisplay_Show(int);
 }
 
-inline Sprite::Sprite(int a, int b, float x, float y) {
+inline Sprite::Sprite(int anim, int loop, float x, float y) {
     float scale = 1.0f;
-    Sprite_CreateWithParams(this, a, b, x, y, scale, scale, 0.0f, 0.0f);
+    Sprite_CreateWithParams(this, anim, loop, x, y, scale, scale, 0.0f, 0.0f);
 }
 extern "C"{ extern void *teSingleton_clMenuInput_vtable_803FDF28[], *clMenuInput_vtable_803FDF40[]; void *Alloc(unsigned long); }
 inline void CourseEnsureInput() {

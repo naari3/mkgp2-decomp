@@ -24,7 +24,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         w->timers[0] = 1800;
         w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx4B_StubInit);
         if (w->fx != 0) {
-            w->fx->driver = w->driver;
+            w->fx->work.driver = w->driver;
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE: {

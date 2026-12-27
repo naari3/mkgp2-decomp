@@ -48,7 +48,7 @@ static inline void Item80107040_Smoke(ItemObject *self)
             e->variant = 0;
             Vec3_Copy(&e->pos, &self->position);
             e->scale = self->scale;
-            e->driver = w->target;
+            e->work.driver = w->target;
         }
         SoundMgr_PlaySE_Positional(0x87, self->position, 0);
         self->step++;

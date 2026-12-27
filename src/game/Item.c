@@ -1346,9 +1346,9 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
                     0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 Vec2_RotateY(&effect->vel, &effect->vel,
                     0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                effect->flags[1] = 1;
-                effect->driver = self->common.driver;
-                Vec3_Set(&effect->offset, 1.0f, 1.0f, 1.0f);
+                effect->work.flags[1] = 1;
+                effect->work.driver = self->common.driver;
+                Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
             }
         }
         effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
@@ -1356,8 +1356,8 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
             Mtx_TransposeToMtx44(inverseMatrix, KartDriver_GetKartRootMtx(self->common.driver));
             Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
             transformPosition = self->position;
-            Mtx44_TransformVec3(&effect->offset, inverseMatrix, &transformPosition);
-            effect->driver = self->common.driver;
+            Mtx44_TransformVec3(&effect->work.offset, inverseMatrix, &transformPosition);
+            effect->work.driver = self->common.driver;
         }
         soundPosition = self->position;
         SoundMgr_PlaySE_Positional(0x62, &soundPosition, 0);
@@ -2040,7 +2040,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
     if (e != 0) {
         Vec3_Copy(&e->pos, &out);
-        e->driver = target;
+        e->work.driver = target;
     }
 }
 

@@ -3,7 +3,7 @@
  * per-frame update, the result overlays, the display setters, the
  * constructor and destructor, and the scene list lookups.
  *
- * The manager owns a clCTaskManager at +0x00 and 23 HUD part slots at +0x10.
+ * The manager owns a clCTaskManager (list) and HUD_PART_COUNT (23) part slots (parts).
  * The task list members this unit uses are generated here; the linker keeps
  * Find and Contains from this unit (the first one that calls them).
  */

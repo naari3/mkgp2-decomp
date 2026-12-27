@@ -38,7 +38,7 @@ void OnaraItem_Tick(ItemObject *self)
         if (self->common.launch) {
             glow = DrawEffect_SpawnDirect(Effect_KartWaveGlow_Update);
             if (glow != 0) {
-                glow->driver = self->common.driver;
+                glow->work.driver = self->common.driver;
             }
             Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(self->common.driver));
             SoundMgr_PlaySE_Positional(0xB7, pos, 0);

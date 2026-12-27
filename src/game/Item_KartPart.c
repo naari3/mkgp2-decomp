@@ -77,9 +77,9 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e->flags[0] = 1;
-            e->flags[1] = 2;
-            e->driver = w->target;
+            e->work.flags[0] = 1;
+            e->work.flags[1] = 2;
+            e->work.driver = w->target;
             switch (self->kind) {
             case ITEM_ONBORO_HANDLE:
                 k = idx[0][i];
@@ -92,12 +92,12 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
                 break;
             }
             if (k == 0) {
-                e->flags[2] = 2;
+                e->work.flags[2] = 2;
             } else {
-                e->flags[2] = 0;
+                e->work.flags[2] = 0;
             }
-            Vec3_Copy(&e->offset, &pos.v[k]);
-            e->flags[3] = 1;
+            Vec3_Copy(&e->work.offset, &pos.v[k]);
+            e->work.flags[3] = 1;
         }
     }
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
@@ -479,11 +479,11 @@ void Item_Tick_KartPart(ItemObject *self)
     }
     if (w->fx != 0) {
         if (self->kind == ITEM_DEKATIBI_TIYA) {
-            w->fx->ramp.t = w->frame / 140.0f;
+            w->fx->work.ramp.t = w->frame / 140.0f;
         } else {
-            w->fx->ramp.t += 0.007142857f;
-            if (1.0f < w->fx->ramp.t) {
-                w->fx->ramp.t -= 1.0f;
+            w->fx->work.ramp.t += 0.007142857f;
+            if (1.0f < w->fx->work.ramp.t) {
+                w->fx->work.ramp.t -= 1.0f;
             }
         }
         if (self->sprite.animated) {

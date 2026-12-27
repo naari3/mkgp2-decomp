@@ -118,8 +118,8 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
             state->timers[2] = 0;
             state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_UVScroll_Tick);
             if (state->effect) {
-                state->effect->driver = state->target;
-                state->effect->target = (unsigned char *)item;
+                state->effect->work.driver = state->target;
+                state->effect->work.target = (unsigned char *)item;
             }
             item->subStep++;
             break;
@@ -143,7 +143,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
             smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KartWheelSmokeOrbital_Tick);
             if (smoke) {
                 JointByName_GetWorldPosition(&smoke->pos, &item->sprite, g_onchiSpeakerJointName);
-                smoke->driver = state->target;
+                smoke->work.driver = state->target;
             }
             state->timers[2] = 10;
         }

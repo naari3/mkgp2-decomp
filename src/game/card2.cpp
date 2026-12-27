@@ -471,7 +471,7 @@ static inline int RollRareItem(void) {
 
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
-void PlayerData::Reset(unsigned char updateVolume) {
+void PlayerData::Reset(unsigned char updateCardUse) {
     int i;
     int j;
     for (i = 0; i < 6; i++) this->name[i] = 0;
@@ -514,8 +514,8 @@ void PlayerData::Reset(unsigned char updateVolume) {
     this->title = 0;
     this->titleParam = 255;
     this->titleName = 0;
-    this->volumeFlag = 0;
-    if (updateVolume == 1) SetCardUse(this->volumeFlag);
+    this->cardUse = 0;
+    if (updateCardUse == 1) SetCardUse(this->cardUse);
     for (int cc = 0; cc < 3; cc++) {
         for (int cup = 0; cup < 8; cup++) {
             this->cupRank[cc][cup] = 0;
@@ -524,7 +524,7 @@ void PlayerData::Reset(unsigned char updateVolume) {
     for (i = 0; i < 3; i++) g_allCupsComplete[i] = 0;
     this->playCount = 0;
     this->allItems = 0;
-    this->special = 0;
+    this->writeLocTest = 0;
     this->locTestCard = 0;
 }
 
@@ -541,10 +541,10 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
     strcpy((char *)this->name, g_defaultPlayerNames[character][isEnglishVersion()]);
     this->wins = wins;
     this->coinMilage = mileage;
-    this->special = locTest;
+    this->writeLocTest = locTest;
     if (used == 1) this->playsLeft = 0;
     if (locTest == 1) this->playsLeft = 0;
-    if (this->special != 1) {
+    if (this->writeLocTest != 1) {
         int modes[3] = { count, clears100, clears150 };
         int cc;
         int pass;
@@ -694,36 +694,27 @@ void PlayerData::SetMissGp() {
     }
 }
 
-/* fakematch (cast): both markers step to the flag through two byte-offset
- * PlayerData pointers (the class row, then the course).
- * natural: `&completed[cc - 1][g_cupId - 1][g_longRoundFlag +
- * g_reverseRoundFlag * 2]` (or visited). 12-27, lane 2: that, the same with
- * the flat index, and `(unsigned char *)completed[cc - 1] + index` all
- * change both functions. */
+/* The course index runs over the whole [cup][reverse * 2 + long] table of the
+ * class, so the cup is left at 0 below. */
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
-    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
-    p = (PlayerData *)((unsigned char *)p + index);
-    unsigned char *flag = &p->completed[0][0][0];
-    if (*flag == 0) {
+    int row = cc - 1;
+    if (completed[row][0][index] == 0) {
         RoundResult *result = RoundResult_GetInstance();
         result->firstClear = 1;
-        *flag = 1;
+        completed[row][0][index] = 1;
     }
 }
 
-/* fakematch (cast): the same flag walk as MarkCourseCompleted above. */
 void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
-    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
-    p = (PlayerData *)((unsigned char *)p + index);
-    unsigned char *flag = &p->visited[0][0][0];
-    if (*flag == 0) {
-        *flag = 1;
+    int row = cc - 1;
+    if (visited[row][0][index] == 0) {
+        visited[row][0][index] = 1;
     }
 }
 
@@ -767,8 +758,8 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
             this->title = 0x72;
         }
     }
-    this->volumeFlag = 1;
-    SetCardUse(this->volumeFlag);
+    this->cardUse = 1;
+    SetCardUse(this->cardUse);
     if (unused == 0) {
         return;
     }

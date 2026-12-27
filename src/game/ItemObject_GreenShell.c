@@ -123,7 +123,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
                 Vec3_Scale(0.2f, &s, &self->velocity);
                 Vec3_Lerp(&e->vel, v, s, 0.5f);
                 e->scale = 0.4f * self->scale;
-                e->driver = w->target;
+                e->work.driver = w->target;
             }
         }
         break;

@@ -78,6 +78,10 @@ static inline QuadVector &normalize(QuadVector &v) {
     return v;
 }
 
+/* A frame from four corners: a and b are the front pair, c and d the back
+ * pair, with a and c on one side and b and d on the other. Writes the side
+ * axis (from the a-c edge towards the b-d edge) to out[0..2], the forward
+ * axis (back towards front) to out[6..8], and the corners' mean height. */
 extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
                                          QuadVector *d, float *out, float *height) {
     const QuadVector &ab = midpoint(a, b, 0.5f);

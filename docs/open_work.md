@@ -573,6 +573,17 @@ used to force an order.
   were tried under GC/2.6 (C and C++, -inline deferred, every single
   opt_* pragma off, -O3/-O2/size, index types, pointer walks, while/do,
   the CupRank inline): the best is the plain loop, 9 instructions off.
+  Fable thread, 12-27: about 90 more forms under GC/2.6, C and in place
+  inside PlayerData.cpp; not solved, but what decides it is known. GC/2.6
+  does keep `lbz 443(r3); addi r3,r3,1` when the row's base is the address
+  of a global: `g_playerData.cupRank[cc][i] < 4` in the same loop gives the
+  target's loop exactly (the other differences are the `lis`/`addi` for the
+  address), and CompletionStage in PlayerData.cpp shows the same chain. A base that
+  is a parameter, `this`, a loaded pointer, a call result or a join of
+  those always folds into 442..449; a join with the address of a global
+  keeps the chain. The target has no such address, so the open question is
+  which source has one that vanishes later. A global used elsewhere in the
+  function, or a function before it, does not change the result.
   The four units also differ in flags (-Cpp_exceptions, -rostr,
   -inline deferred,noauto, -use_lmw_stmw), which a merged file has to
   settle with the original's pragmas.

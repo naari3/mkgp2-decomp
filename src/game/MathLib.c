@@ -432,14 +432,7 @@ void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right)
                 + right[3][column] * left[row][3];
         }
     }
-    for (row = 0; row < 4; ++row) {
-        for (column = 0; column < 4; ++column) {
-            /* fakematch (cast): the unsigned index changes how the row offset
-             * is computed. natural: result[row][column] (12-27, lane 2:
-             * main.dol differs without it) */
-            out[row][column] = result[(unsigned int)row][column];
-        }
-    }
+    Matrix4_Copy((float *)out, (float *)result);
 }
 
 void Matrix4_PreMultiplyRotX(float angle, Matrix4 destination, Matrix4 source)

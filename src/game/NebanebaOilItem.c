@@ -77,8 +77,8 @@ static void NebanebaOilItem_SpawnHitFlash(Vec pos, void *driver)
             Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
             Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             fx->variant = 0;
-            fx->driver = driver;
-            fx->target = 0;
+            fx->work.driver = driver;
+            fx->work.target = 0;
         }
     }
 }
@@ -100,8 +100,8 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target)
                 Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             }
             fx->variant = 0;
-            fx->driver = 0;
-            fx->target = target;
+            fx->work.driver = 0;
+            fx->work.target = target;
         }
     }
 }

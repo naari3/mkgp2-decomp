@@ -662,7 +662,7 @@ int clFlowChara::HandleConfirm() {
             SetKartVariant(0);
             toNamcam = 0;
             if (g_gameMode != GAMEMODE_VS) {
-                if (pd->volumeFlag == 0) {
+                if (pd->cardUse == 0) {
                     toNamcam = 1;
                 }
                 if (pd->camera == 1) {

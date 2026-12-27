@@ -25,7 +25,7 @@ struct clRsCardT1 : clMnTaskInterface {
     virtual void Draw();
     std::auto_ptr<FlowSceneList> list;
     std::auto_ptr<clIntCounter> fader;
-    std::auto_ptr<FlowPanel> kart;
+    std::auto_ptr<FlowPanel> message;
     int phase, error;
     clRsCardT1();
     void DrawError();

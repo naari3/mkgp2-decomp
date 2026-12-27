@@ -29,9 +29,9 @@ typedef struct NokoKind NokoKind;
 struct NokoKind {
     /* 0x000 */ int state;  /* NokoState */
     /* 0x004 */ int model;  /* NokoModel */
-    /* 0x008 */ int timer;  /* also: extra */
+    /* 0x008 */ int timer;  /* frames this step lasts */
     /* 0x00C */ float speed;
-    /* 0x010 */ float radius;  /* also: turn */
+    /* 0x010 */ float turnRate;
 };
 
 #endif /* GAME_TYPES_NOKOKIND_H */

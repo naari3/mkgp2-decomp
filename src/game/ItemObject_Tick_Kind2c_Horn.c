@@ -120,7 +120,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         e = DrawEffect_SpawnDirect(Effect_KartTrailRes3A_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
-            e->driver = w->driver;
+            e->work.driver = w->driver;
             Effect_KartTrailRes3A_Update(e);
         }
         SoundMgr_PlaySE_Positional(0x8D, self->position, 0);

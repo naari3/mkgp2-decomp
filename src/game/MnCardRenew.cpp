@@ -4,7 +4,7 @@
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
-#include "game/CardCreditFlowPrivate.h"
+#include "game/MnCardRenewPrivate.h"
 #include "game/ChoicePanelInline.h"
 #include "game/shared_param_table.h"
 #include "game/popup_tables.h"

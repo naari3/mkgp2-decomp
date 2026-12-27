@@ -58,8 +58,8 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
                 break;
             }
             Vec3_Copy(&effect->vel, &velocity);
-            effect->driver = work->target;
-            if (kind == 2) effect->item = item->hitBy;
+            effect->work.driver = work->target;
+            if (kind == 2) effect->work.item = item->hitBy;
         }
     }
 }

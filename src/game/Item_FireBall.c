@@ -52,15 +52,15 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
             }
             Vec3_Copy(&e->vel, &dir);
             if (type == 0) {
-                e->driver = work->driver;
+                e->work.driver = work->driver;
             } else {
-                e->driver = work->target;
+                e->work.driver = work->target;
             }
             if (type == 6) {
-                e->target = (unsigned char *)src->hitBy;
+                e->work.target = (unsigned char *)src->hitBy;
             }
             if (type == 3 || type == 4 || type == 5) {
-                e->flags[0] = 1;
+                e->work.flags[0] = 1;
             }
         }
     }
@@ -465,7 +465,7 @@ void Item_Tick_FireBall(ItemObject *self)
         w->fx->scale = self->scale;
         w->fx->slot.alpha = self->sprite.alpha;
         *(unsigned char *)&w->fx->slot.visible = self->sprite.animated; /* stored as a plain byte: the target reloads after it */
-        w->fx->param[1] = self->sprite.frame / 15.0f;
+        w->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);

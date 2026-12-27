@@ -13,11 +13,11 @@ struct NokoNoko {
     /* 0x00C */ int state;  /* NokoState (NokoKind.h) */
     /* 0x010 */ int model;  /* NokoModel (NokoKind.h) */
     /* 0x014 */ float frame;
-    /* 0x018 */ int timer;  /* also: extra, owner_id */
+    /* 0x018 */ int timer;  /* frames left in the current NokoKind step */
     /* 0x01C */ Vec pos;
     /* 0x028 */ float yaw;
-    /* 0x02C */ float speed;  /* also: t1 */
-    /* 0x030 */ float radius;  /* also: t2, turn */
+    /* 0x02C */ float speed;
+    /* 0x030 */ float turnRate; /* added to yaw each frame */
     /* 0x034 */ int model2; /* NokoModel blended from */
     /* 0x038 */ float blend;
     /* 0x03C */ float frame2;

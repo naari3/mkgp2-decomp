@@ -62,7 +62,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
-            e->driver = sub->driver;
+            e->work.driver = sub->driver;
         }
         sub->timers[0] = 5;
     }

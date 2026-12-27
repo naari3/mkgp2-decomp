@@ -49,7 +49,7 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
     int n;
     int i;
 
-    if ((int)g_backupData.region == 2 || g_playerData.volumeFlag == 0) {
+    if ((int)g_backupData.region == 2 || g_playerData.cardUse == 0) {
         g_playStatsFinishRank = 1;
         return;
     }

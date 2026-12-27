@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_DRAWEFFECTPARAMS_H
 #define GAME_TYPES_DRAWEFFECTPARAMS_H
 
-/* The per-effect views of DrawEffect::param (and DrawEffectLinks::param).
+/* The per-effect views of DrawEffectWork::param.
  * Each names the words one effect (or a family of effects that use them the
  * same way) keeps; DrawEffectParamViews.inc puts them beside `float param[6]`
- * in both unions. The views are tagged so that they add no unnamed types
+ * there. The views are tagged so that they add no unnamed types
  * (and no @N numbers) to the units that include DrawEffect.h. */
 
 struct DrawEffectParams_foot {
@@ -205,5 +205,9 @@ struct DrawEffectParams_starTrail {
     float size;
     float reach;  /* how far it may trail behind; grows by 2 a frame */
 };  /* star power sparkle A */
+struct DrawEffectParams_wheelPair {
+    float angle;  /* wobble phase, turned by speed each frame */
+    float speed;  /* picked again every 30 to 60 frames */
+};  /* rear-wheel pair (DrawEffect_Cb_KartWheel_DualSpawn) */
 
 #endif

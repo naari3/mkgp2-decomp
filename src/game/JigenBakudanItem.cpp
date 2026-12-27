@@ -99,7 +99,7 @@ static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *cont
         Item_Finish(item);
 }
 
-void JigenBakudanItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
+void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->kind) {
     case ITEM_JIGEN_BAKUDAN_SMALL: {
@@ -133,12 +133,12 @@ void JigenBakudanItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *contex
                         0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
                     Vec2_RotateY(&effect->vel, &effect->vel,
                         0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    effect->flags[0] = 1;
-                    effect->flags[1] = 1;
-                    effect->flags[2] = 1;
-                    effect->driver = context->target;
-                    Vec3_Set(&effect->offset, 0.5f, 0.5f, 1.0f);
-                    effect->flags[3] = 1;
+                    effect->work.flags[0] = 1;
+                    effect->work.flags[1] = 1;
+                    effect->work.flags[2] = 1;
+                    effect->work.driver = context->target;
+                    Vec3_Set(&effect->work.offset, 0.5f, 0.5f, 1.0f);
+                    effect->work.flags[3] = 1;
                 }
             }
             SoundMgr_PlaySE_Positional(0x87, item->position, 0);
@@ -182,7 +182,7 @@ static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *conte
     Vec3_Set((Vec *)&item->sprite.r, scale, scale, scale);
 }
 
-void JigenBakudanItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
+void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
     Vec currentTranslation;
@@ -271,7 +271,7 @@ static inline void Recover(ItemObject *item, int kind)
     Item_React(item, kind);
 }
 
-void JigenBakudanItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *context)
+void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
     switch (item->step) {
@@ -285,7 +285,7 @@ void JigenBakudanItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             Item_BeginFadeIn(item);
-            if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->flags[0] = 1;
+            if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 1;
             context->timers[0] = 0;
             ++item->subStep;
         case ITEM_STEP_RUN:
@@ -311,7 +311,7 @@ void JigenBakudanItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon
                 context->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
                 item->sprite.alpha = 1.0f;
-                if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->flags[0] = 0;
+                if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 0;
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);
                 ++item->step;
                 item->subStep = 0;
@@ -577,7 +577,7 @@ void JigenBakudanItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon
 
 /* ---- GabyouItemDispatch.cpp ---- */
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
-void JigenBakudanItem_Dispatch_2Eto31(ItemObject *item)
+void JigenBakudanItem_Dispatch(ItemObject *item)
 {
     unsigned int ones, tens;
     int childIndex;
@@ -620,22 +620,22 @@ void JigenBakudanItem_Dispatch_2Eto31(ItemObject *item)
         }
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        JigenBakudanItem_Tick_HeldAndHoming_2Eto31(item, context);
+        JigenBakudanItem_Tick_HeldAndHoming(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case ITEM_REACT_BLOCKED: JigenBakudanItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_BLOCKED: JigenBakudanItem_OnHitFlush(item, context); break;
         case ITEM_REACT_TETHER: JigenBakudanItem_TetherToKart(item, context); break;
-        case ITEM_REACT_ITEM_HIT: JigenBakudanItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_ITEM_HIT: JigenBakudanItem_OnHitFlush(item, context); break;
         case ITEM_REACT_PUSHED: JigenBakudanItem_OrbitBack(item, context); break;
-        case ITEM_REACT_WALL: JigenBakudanItem_OnHitFlush_2Eto31(item, context); break;
-        case ITEM_REACT_FELL: JigenBakudanItem_OnImpactTick_2Eto31(item, context); break;
-        case ITEM_REACT_TIMEOUT: JigenBakudanItem_OnImpactTick_2Eto31(item, context); break;
+        case ITEM_REACT_WALL: JigenBakudanItem_OnHitFlush(item, context); break;
+        case ITEM_REACT_FELL: JigenBakudanItem_OnImpactTick(item, context); break;
+        case ITEM_REACT_TIMEOUT: JigenBakudanItem_OnImpactTick(item, context); break;
         case ITEM_REACT_HIT_KART:
-            if (!context->u00.impactReady) JigenBakudanItem_OnHitFlush_2Eto31(item, context);
+            if (!context->u00.impactReady) JigenBakudanItem_OnHitFlush(item, context);
             else if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                JigenBakudanItem_OnImpactTick_2Eto31(item, context);
-            else JigenBakudanItem_OnHitFlush_2Eto31(item, context);
+                JigenBakudanItem_OnImpactTick(item, context);
+            else JigenBakudanItem_OnHitFlush(item, context);
             break;
         case 2: break;
         case ITEM_REACT_LANDED: break;

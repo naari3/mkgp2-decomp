@@ -43,7 +43,7 @@ extern void Effect_StarBurst_Update(DrawEffect *self);
 
 extern void Effect_SparkPlain_Update(DrawEffect *self);
 
-static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectLinks *group) {
+static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *group) {
     int index;
     for (index = 0; index < 8; ++index) {
         DrawEffect_FreeAndClear(&group->children[index]);
@@ -68,14 +68,10 @@ void Effect_Cluster16_Update(DrawEffect *effect);
 /* ---- Effect_Cluster16_Update (0x800C6074) ---- */
 /* A trail of sixteen sprites that follow one another. */
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_Cluster16_Update(DrawEffect *effect) {
     int i;
     int shift;
-    DrawEffectLinks *group=(DrawEffectLinks *)&effect->target;
+    DrawEffectWork *group=&effect->work;
     float ordinal;
     int spawn;
     switch(effect->state) {
@@ -177,13 +173,9 @@ void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec position, float s
     }
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     int freeIndex;
-    DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
+    DrawEffectWork *group = &effect->work;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         group->timers[0] = 0;
@@ -205,7 +197,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
                 }
                 if (group->children[freeIndex]) {
                     Vec3_Copy(&group->children[freeIndex]->pos, &effect->pos);
-                    group->children[freeIndex]->flags[0] = group->flags[0];
+                    group->children[freeIndex]->work.flags[0] = group->flags[0];
                 }
                 switch (effect->variant) {
                 case 0: group->timers[0] = 15; break;
@@ -222,25 +214,21 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     }
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * the same members through the effect itself change this function's code.
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha) {
     if (effect) {
-        DrawEffectLinks *group;
+        DrawEffectWork *group;
         DrawEffect *child;
         Vec3_Copy(&effect->pos, position);
         effect->scale = scale;
-        group = (DrawEffectLinks *)&effect->target;
+        group = &effect->work;
         effect->slot.alpha = alpha;
         { int i; for (i = 0; i < 8; ++i) {
             child = group->children[i];
             if (child) {
                 Vec offset;
-                Vec3_Scale(scale, &offset, &child->offset);
+                Vec3_Scale(scale, &offset, &child->work.offset);
                 Vec3_Add_DestFirst(&child->pos, position, &offset);
-                child->pos.y += child->twinkle.yOffset;
+                child->pos.y += child->work.twinkle.yOffset;
                 VfxSlot_SetPositionFromVec_ByValue(&child->slot, child->pos);
                 DrawEffect_UpdateSlotRotScale(child);
                 child->slot.alpha = alpha;
@@ -257,31 +245,31 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
     default:
         break;
     case 0:
-        if (!effect->flags[0]) VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
+        if (!effect->work.flags[0]) VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
         else VfxSlot_BindResourceEx(&effect->slot, 3, 0);
         if ((unsigned char)effect->slot.resource == 3) {
             StarJoints joints = { { "muteki_muteki_b_joint", "muteki_muteki_p_joint", "muteki_muteki_y_joint" } };
             VfxSlot_ResolveJoint(&effect->slot, joints.joints[Rand_RangeIntMax(15) % 3]);
         }
         effect->slot.visible = 0;
-        effect->pulse.size = 0.8f * Rand_RangeFloat(0.8f, 1.2f);
-        effect->pulse.t = 0.0f;
-        Vec3_Set(&effect->offset,
+        effect->work.pulse.size = 0.8f * Rand_RangeFloat(0.8f, 1.2f);
+        effect->work.pulse.t = 0.0f;
+        Vec3_Set(&effect->work.offset,
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= -1.0f;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= -1.0f;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= -1.0f;
-        effect->pulse.yOffset = 0.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->work.offset.x *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->work.offset.y *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->work.offset.z *= -1.0f;
+        effect->work.pulse.yOffset = 0.0f;
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         ++effect->state;
         effect->step = 0;
     case 1:
         effect->rot.z = BuildOrientationFromYaw(0.034906577f + effect->rot.z);
-        effect->scale = effect->pulse.size * (1.0f - FAbs_FloatAsDouble((float)sin(0.017453289f * (180.0f * effect->pulse.t + 90.0f))));
-        effect->pulse.t += 0.033333335f;
-        if (1.0f < effect->pulse.t) {
+        effect->scale = effect->work.pulse.size * (1.0f - FAbs_FloatAsDouble((float)sin(0.017453289f * (180.0f * effect->work.pulse.t + 90.0f))));
+        effect->work.pulse.t += 0.033333335f;
+        if (1.0f < effect->work.pulse.t) {
             effect->slot.visible = 0;
             effect->finished = 1;
             ++effect->state;
@@ -299,26 +287,26 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
     case 0:
         VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
         effect->slot.visible = 0;
-        effect->twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
-        effect->twinkle.phase = 0.0f;
-        Vec3_Set(&effect->offset,
+        effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
+        effect->work.twinkle.phase = 0.0f;
+        Vec3_Set(&effect->work.offset,
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= -1.0f;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= -1.0f;
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= -1.0f;
-        effect->twinkle.yOffset = 0.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->work.offset.x *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->work.offset.y *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->work.offset.z *= -1.0f;
+        effect->work.twinkle.yOffset = 0.0f;
         ++effect->state;
     case 1:
-        effect->twinkle.yOffset -= 0.1f;
-        effect->twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->twinkle.phase);
+        effect->work.twinkle.yOffset -= 0.1f;
+        effect->work.twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->work.twinkle.phase);
         {
-            float oscillation = (float)sin(effect->twinkle.phase);
-            effect->scale = effect->twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
+            float oscillation = (float)sin(effect->work.twinkle.phase);
+            effect->scale = effect->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
         }
-        effect->twinkle.size -= 0.02f;
-        if (effect->twinkle.size < 0.0f) {
+        effect->work.twinkle.size -= 0.02f;
+        if (effect->work.twinkle.size < 0.0f) {
             effect->slot.visible = 0;
             effect->finished = 1;
             ++effect->state;
@@ -331,45 +319,45 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
-        effect->twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
-        effect->twinkle.phase = 0.0f;
+        effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
+        effect->work.twinkle.phase = 0.0f;
         effect->pos.x += Rand_RangeFloat(-1.5f, 1.5f);
         effect->pos.y += Rand_RangeFloat(-0.5f, 1.5f);
         effect->pos.z += Rand_RangeFloat(-1.5f, 1.5f);
-        if (effect->driver) {
+        if (effect->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-            Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &translation);
+            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+            Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &translation);
         } else {
-            Vec3_Copy(&effect->offset, &effect->pos);
+            Vec3_Copy(&effect->work.offset, &effect->pos);
         }
-        effect->twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
-        effect->twinkle.phase = 0.0f;
+        effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
+        effect->work.twinkle.phase = 0.0f;
         ++effect->state;
     case DRAWEFFECT_STATE_RUN:
     {
         float wave, pulse;
-        effect->offset.y -= 0.1f;
-        effect->twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->twinkle.phase);
-        wave = (float)sin(effect->twinkle.phase);
+        effect->work.offset.y -= 0.1f;
+        effect->work.twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->work.twinkle.phase);
+        wave = (float)sin(effect->work.twinkle.phase);
         pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
-        effect->scale = effect->twinkle.size * pulse;
-        if (effect->driver) {
+        effect->scale = effect->work.twinkle.size * pulse;
+        if (effect->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-            Vec3_Add_DestFirst(&effect->pos, &translation, &effect->offset);
+            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+            Vec3_Add_DestFirst(&effect->pos, &translation, &effect->work.offset);
         } else {
-            Vec3_Copy(&effect->pos, &effect->offset);
+            Vec3_Copy(&effect->pos, &effect->work.offset);
         }
-        effect->twinkle.size -= 0.02f;
-        if (effect->twinkle.size < 0.0f) {
+        effect->work.twinkle.size -= 0.02f;
+        if (effect->work.twinkle.size < 0.0f) {
             DrawEffect_Free(effect);
             return;
         }
         break;
     }
     }
-    DrawEffect_HideDuringCoinJump(effect, effect->driver);
+    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
 }
@@ -379,81 +367,81 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     Vec delta;
     switch (effect->state) {
     case 0:
-        switch (effect->flags[2]) {
+        switch (effect->work.flags[2]) {
         case 0: VfxSlot_BindResourceEx(&effect->slot, 0x6D, 0); break;
         case 1: VfxSlot_BindResourceEx(&effect->slot, 0x6F, 0); break;
         case 2: VfxSlot_BindResourceEx(&effect->slot, 0x6E, 0); break;
         }
-        Vec3_Copy(&effect->slot.color, &effect->offset);
-        if (effect->flags[0] == 0) effect->piece.grow = 1.0f;
-        else effect->piece.grow = 0.0f;
-        switch (effect->flags[1]) {
-        case 1: effect->piece.size = 0.5f * Rand_RangeFloat(0.8f, 1.2f); break;
-        case 2: effect->piece.size = Rand_RangeFloat(0.8f, 1.2f); break;
-        case 3: effect->piece.size = 1.5f * Rand_RangeFloat(0.8f, 1.2f); break;
-        case 4: effect->piece.size = 2.5f * Rand_RangeFloat(0.8f, 1.2f); break;
+        Vec3_Copy(&effect->slot.color, &effect->work.offset);
+        if (effect->work.flags[0] == 0) effect->work.piece.grow = 1.0f;
+        else effect->work.piece.grow = 0.0f;
+        switch (effect->work.flags[1]) {
+        case 1: effect->work.piece.size = 0.5f * Rand_RangeFloat(0.8f, 1.2f); break;
+        case 2: effect->work.piece.size = Rand_RangeFloat(0.8f, 1.2f); break;
+        case 3: effect->work.piece.size = 1.5f * Rand_RangeFloat(0.8f, 1.2f); break;
+        case 4: effect->work.piece.size = 2.5f * Rand_RangeFloat(0.8f, 1.2f); break;
         }
-        if (effect->flags[0] == 0) effect->piece.alpha = 0.0f;
-        else effect->piece.alpha = 1.0f;
+        if (effect->work.flags[0] == 0) effect->work.piece.alpha = 0.0f;
+        else effect->work.piece.alpha = 1.0f;
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        effect->piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
-        if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-        Vec3_Set(&effect->origin, 0.0f, 0.0f, 0.0f);
-        effect->timers[0] = 15;
-        effect->piece.pull = 1.0f;
+        effect->work.piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
+        if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.offset, KartDriver_GetKartRootMtx(effect->work.driver));
+        Vec3_Set(&effect->work.origin, 0.0f, 0.0f, 0.0f);
+        effect->work.timers[0] = 15;
+        effect->work.piece.pull = 1.0f;
         ++effect->state;
         break;
     case 1:
         {
             float limit;
-            effect->piece.grow += 0.3f;
+            effect->work.piece.grow += 0.3f;
             limit = 1.0f;
-            if (limit <= effect->piece.grow) effect->piece.grow = limit;
+            if (limit <= effect->work.piece.grow) effect->work.piece.grow = limit;
         }
         {
             float limit;
-            effect->piece.alpha += 0.3f;
+            effect->work.piece.alpha += 0.3f;
             limit = 1.0f;
-            if (limit <= effect->piece.alpha) effect->piece.alpha = limit;
+            if (limit <= effect->work.piece.alpha) effect->work.piece.alpha = limit;
         }
-        if (1.0f <= effect->piece.grow && 1.0f <= effect->piece.alpha) ++effect->state;
+        if (1.0f <= effect->work.piece.grow && 1.0f <= effect->work.piece.alpha) ++effect->state;
         break;
     case 2:
-        effect->piece.grow += 0.005f;
-        effect->piece.alpha -= 0.02f;
-        if (effect->piece.alpha < 0.0f) { DrawEffect_Free(effect); return; }
+        effect->work.piece.grow += 0.005f;
+        effect->work.piece.alpha -= 0.02f;
+        if (effect->work.piece.alpha < 0.0f) { DrawEffect_Free(effect); return; }
         break;
     }
-    if (effect->timers[0] == 0) {
-        effect->piece.pull -= 0.033333335f;
-        if (effect->piece.pull < 0.0f) effect->piece.pull = 0.0f;
+    if (effect->work.timers[0] == 0) {
+        effect->work.piece.pull -= 0.033333335f;
+        if (effect->work.piece.pull < 0.0f) effect->work.piece.pull = 0.0f;
     }
     Vec3_Scale(0.95f, &effect->vel, &effect->vel);
     effect->vel.y += 0.01f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-    if (effect->driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-        Vec3_Subtract_DestFirst(&delta, &translation, &effect->offset);
-        Vec3_Scale(effect->piece.pull, &delta, &delta);
+    if (effect->work.driver) {
+        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+        Vec3_Subtract_DestFirst(&delta, &translation, &effect->work.offset);
+        Vec3_Scale(effect->work.piece.pull, &delta, &delta);
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
-        Vec3_Copy(&effect->offset, &translation);
-        Vec3_Copy(&effect->origin, &delta);
+        Vec3_Copy(&effect->work.offset, &translation);
+        Vec3_Copy(&effect->work.origin, &delta);
     }
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->piece.spin);
-    switch (effect->flags[2]) {
-    case 0: effect->scale = 3.0f * (effect->piece.grow * effect->piece.size); break;
-    case 1: effect->scale = 2.0f * (effect->piece.grow * effect->piece.size); break;
-    case 2: effect->scale = 2.0f * (effect->piece.grow * effect->piece.size); break;
+    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->work.piece.spin);
+    switch (effect->work.flags[2]) {
+    case 0: effect->scale = 3.0f * (effect->work.piece.grow * effect->work.piece.size); break;
+    case 1: effect->scale = 2.0f * (effect->work.piece.grow * effect->work.piece.size); break;
+    case 2: effect->scale = 2.0f * (effect->work.piece.grow * effect->work.piece.size); break;
     }
-    switch (effect->flags[3]) {
-    case 0: effect->slot.alpha = 0.5f * effect->piece.alpha; break;
-    case 1: effect->slot.alpha = effect->piece.alpha; break;
-    case 2: effect->slot.alpha = 0.2f * effect->piece.alpha; break;
+    switch (effect->work.flags[3]) {
+    case 0: effect->slot.alpha = 0.5f * effect->work.piece.alpha; break;
+    case 1: effect->slot.alpha = effect->work.piece.alpha; break;
+    case 2: effect->slot.alpha = 0.2f * effect->work.piece.alpha; break;
     }
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    ItemObject_TickTimers(effect->timers);
-    DrawEffect_HideDuringCoinJump(effect, effect->driver);
+    ItemObject_TickTimers(effect->work.timers);
+    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
 }
 
 void Effect_HitFlash_Update(DrawEffect *effect) {
@@ -468,35 +456,35 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         case 3: VfxSlot_BindResourceEx(&effect->slot, 0x57, 0); break;
         case 4: VfxSlot_BindResourceEx(&effect->slot, 0x58, 0); break;
         }
-        effect->hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);
+        effect->work.hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);
         switch (effect->variant) {
         case 0: break;
-        case 1: effect->hitBurst.size *= 3.0f; break;
+        case 1: effect->work.hitBurst.size *= 3.0f; break;
         case 2: break;
-        case 3: effect->hitBurst.size *= 0.3f; break;
-        case 4: effect->hitBurst.size *= 0.3f; break;
+        case 3: effect->work.hitBurst.size *= 0.3f; break;
+        case 4: effect->work.hitBurst.size *= 0.3f; break;
         }
-        if (effect->flags[0]) effect->hitBurst.size *= 3.0f;
-        effect->hitBurst.life = 1.0f;
-        effect->hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
+        if (effect->work.flags[0]) effect->work.hitBurst.size *= 3.0f;
+        effect->work.hitBurst.life = 1.0f;
+        effect->work.hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        effect->hitBurst.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
-        effect->timers[0] = 30;
-        if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-        if (effect->item) {
-            Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &effect->item->position);
+        effect->work.hitBurst.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        effect->work.timers[0] = 30;
+        if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.offset, KartDriver_GetKartRootMtx(effect->work.driver));
+        if (effect->work.item) {
+            Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &effect->work.item->position);
             Rand_RangeFloat(-5.0f, 5.0f);
             Rand_RangeFloat(-5.0f, 5.0f);
             Rand_RangeFloat(-5.0f, 5.0f);
-            effect->hitBurst.homing = Rand_RangeFloat(0.5f, 1.5f);
+            effect->work.hitBurst.homing = Rand_RangeFloat(0.5f, 1.5f);
         }
         ++effect->state;
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    if (effect->timers[0] == 0) {
-        effect->hitBurst.life -= 0.05f;
-        if (effect->hitBurst.life < 0.0f) {
+    if (effect->work.timers[0] == 0) {
+        effect->work.hitBurst.life -= 0.05f;
+        if (effect->work.hitBurst.life < 0.0f) {
             DrawEffect_Free(effect);
             return;
         }
@@ -504,30 +492,30 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     effect->vel.y += -0.05f;
     effect->vel.x *= 0.99f;
     effect->vel.z *= 0.99f;
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->hitBurst.spin);
-    if (FAbs_FloatAsDouble(effect->hitBurst.stretch) < 0.01f) effect->hitBurst.stretch = 0.0f;
-    else if (effect->hitBurst.stretch < 0.0f) effect->hitBurst.stretch += 0.01f;
-    else effect->hitBurst.stretch -= 0.01f;
+    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->work.hitBurst.spin);
+    if (FAbs_FloatAsDouble(effect->work.hitBurst.stretch) < 0.01f) effect->work.hitBurst.stretch = 0.0f;
+    else if (effect->work.hitBurst.stretch < 0.0f) effect->work.hitBurst.stretch += 0.01f;
+    else effect->work.hitBurst.stretch -= 0.01f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
-    if (effect->driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
-        Vec3_Subtract_DestFirst(&delta, &translation, &effect->offset);
+    if (effect->work.driver) {
+        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+        Vec3_Subtract_DestFirst(&delta, &translation, &effect->work.offset);
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
-        Vec3_Copy(&effect->offset, &translation);
+        Vec3_Copy(&effect->work.offset, &translation);
     }
-    if (effect->item) {
-        if (Item_AdvanceTrackedHomingState(effect->item, &effect->offset, effect->hitBurst.homing) == 1) effect->timers[0] = 0;
-        Vec3_Add_DestFirst(&effect->pos, &effect->item->position, &effect->offset);
+    if (effect->work.item) {
+        if (Item_AdvanceTrackedHomingState(effect->work.item, &effect->work.offset, effect->work.hitBurst.homing) == 1) effect->work.timers[0] = 0;
+        Vec3_Add_DestFirst(&effect->pos, &effect->work.item->position, &effect->work.offset);
     }
-    effect->scale = effect->hitBurst.size * effect->hitBurst.life;
+    effect->scale = effect->work.hitBurst.size * effect->work.hitBurst.life;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, effect->pos);
     VfxSlot_SetRotationZ(effect->rot.z, &effect->slot);
     {
         float anisotropy, scale;
-        anisotropy = effect->hitBurst.stretch;
+        anisotropy = effect->work.hitBurst.stretch;
         scale = effect->scale;
         VfxSlot_SetScaleVec3(&effect->slot, scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
-    ItemObject_TickTimers(effect->timers);
-    DrawEffect_HideDuringCoinJump(effect, effect->driver);
+    ItemObject_TickTimers(effect->work.timers);
+    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
 }

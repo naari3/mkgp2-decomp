@@ -100,7 +100,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state)
 }
 
 #pragma exceptions on
-void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
+void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state)
 {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
@@ -166,7 +166,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
 
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
-void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
+void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state)
 {
     float height;
     switch (item->step) {
@@ -207,7 +207,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
 
 /* ---- BananaTriple_Tick_HeldAndHoming.c ---- */
 #include "game/types/c_region.h"
-/* BananaTriple_Tick_HeldAndHoming_32to36 (0x800E8CAC): banana variants
+/* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
  * lying on the ground (state 2). w is the item's work area (BananaWork).
  * Compiled as C++: the hit call's last parameter is a bool, and the int
@@ -283,7 +283,7 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self)
     }
 }
 
-void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
+void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
 {
     Vec n;
     int landed;
@@ -532,7 +532,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 /* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
 #include "game/BananaTripleDispatchPrivate.h"
 
-void BananaTriple_Dispatch_32to36(ItemObject *item)
+void BananaTriple_Dispatch(ItemObject *item)
 {
     float matrix[4][4];
     Vec position;
@@ -566,16 +566,16 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         if (item->kind == ITEM_GOLD_BANANA) state->chained = (ItemObject *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        BananaTriple_Tick_HeldAndHoming_32to36(item, state);
+        BananaTriple_Tick_HeldAndHoming(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case ITEM_REACT_HIT_KART: BananaTriple_StuckOnDriverTick_32to36(item, state); break;
+        case ITEM_REACT_HIT_KART: BananaTriple_StuckOnDriverTick(item, state); break;
         case ITEM_REACT_TETHER: BananaTriple_TetherToKart(item, state); break;
-        case ITEM_REACT_ITEM_HIT: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
+        case ITEM_REACT_ITEM_HIT: BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state); break;
         case ITEM_REACT_PUSHED: BananaTriple_OrbitBack(item, state); break;
-        case ITEM_REACT_FELL: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
-        case ITEM_REACT_TIMEOUT: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
+        case ITEM_REACT_FELL: BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state); break;
+        case ITEM_REACT_TIMEOUT: BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state); break;
         }
         break;
     case ITEM_STATE_DONE:

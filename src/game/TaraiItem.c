@@ -53,7 +53,7 @@ static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void TaraiItem_Tick_HeldAndHoming_393A(ItemObject *item, ItemWorkCommon *state)
+void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
 {
     struct Heights { float values[11]; } heights;
     Vec root, joint;
@@ -116,7 +116,7 @@ void TaraiItem_Tick_HeldAndHoming_393A(ItemObject *item, ItemWorkCommon *state)
                     if (fx != 0) {
                         Vec3_Copy(&fx->pos, &item->position);
                         fx->scale = item->scale;
-                        fx->driver = state->target;
+                        fx->work.driver = state->target;
                     }
                 }
                 break;
@@ -191,7 +191,7 @@ void TaraiItem_Tick_HeldAndHoming_393A(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void TaraiItem_TickActive_393A(ItemObject *item, ItemWorkCommon *state)
+void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
 {
     Vec bind;
     Vec wall;
@@ -347,7 +347,7 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
     Item_EaseScale(item, 3.0f);
 }
 
-void TaraiItem_Dispatch_393A(ItemObject *item)
+void TaraiItem_Dispatch(ItemObject *item)
 {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
@@ -356,12 +356,12 @@ void TaraiItem_Dispatch_393A(ItemObject *item)
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        TaraiItem_TickActive_393A(item, state);
+        TaraiItem_TickActive(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            TaraiItem_Tick_HeldAndHoming_393A(item, state);
+            TaraiItem_Tick_HeldAndHoming(item, state);
             break;
         case ITEM_REACT_ITEM_HIT:
             TaraiItem_FallAndFade(item, state);
