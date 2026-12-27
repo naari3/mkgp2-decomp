@@ -85,7 +85,7 @@ void KartImpactRingItem_Update(struct ItemObject *self);
 void TaraiItem_Dispatch_393A(struct ItemObject *self);
 void PowItem_Update(struct ItemObject *self);
 void ShellItem_Update(struct ItemObject *self);
-void StarItem_Tick(struct ItemObject *self);
+void RakugakiPenItem_Tick(struct ItemObject *self);
 void TaruItem_Dispatch_37(struct ItemObject *self);
 void TornadoItem_HoldTick(struct ItemObject *self);
 void TornadoLaunch_Tick(struct ItemObject *self);

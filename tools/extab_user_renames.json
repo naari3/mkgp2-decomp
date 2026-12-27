@@ -1942,7 +1942,7 @@
     "@352": "@eti_80023FE4",
     "@293": "jumptable_804217F8"
   },
-  "src/game/StarItem.c": {
+  "src/game/RakugakiPenItem.c": {
     "@97": "@etb_8000B78C",
     "@98": "@eti_80024068",
     "@238": "@etb_8000B794",

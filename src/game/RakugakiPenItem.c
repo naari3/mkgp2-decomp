@@ -19,10 +19,10 @@
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps the two tick functions from auto-inlining this one, which the unit
  * used to get from `#pragma auto_inline off`. */
-#define STARITEM_ASSERT(cond) ((void)0)
+#define RAKUGAKIPEN_ASSERT(cond) ((void)0)
 
-/* Dust or a hit flash where the star is; the effects belong to the kart the
- * star holds, and the flash follows whatever hit the star. */
+/* Dust or a hit flash where the pen is; the effects belong to the kart the
+ * pen holds, and the flash follows whatever hit the pen. */
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw) {
     DrawEffect *effect;
     int count = 1;
@@ -30,7 +30,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     int i;
     Vec velocity;
 
-    STARITEM_ASSERT(item != 0);
+    RAKUGAKIPEN_ASSERT(item != 0);
     if (kind != 3) count = 5;
     signedKind = kind;
     for (i = 0; i < count; i++) {
@@ -77,17 +77,17 @@ static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 
-static inline float StarItem_Blend(float a, float b, float t)
+static inline float RakugakiPenItem_Blend(float a, float b, float t)
 {
     return a * (1.0f - t) + b * t;
 }
 
-static inline float StarItem_Add(float a, float b)
+static inline float RakugakiPenItem_Add(float a, float b)
 {
     return a + b;
 }
 
-static void StarItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
+static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -119,7 +119,7 @@ static void StarItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
     Item_DecayVelocityScalar(item, 1.0f);
 }
 
-static void StarItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
+static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -134,7 +134,7 @@ static void StarItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-static void StarItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
+static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -148,14 +148,14 @@ static void StarItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-void StarItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
+void RakugakiPenItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
 #include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 
-void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
+void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
     Vec endpoint, root, fallingRoot, initialPosition, rotatedEndpoint, rotatedPosition, localPosition;
@@ -189,7 +189,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             rotatedPosition = work->anchor;
             rotatedEndpoint = endpoint;
             Vec3_Lerp(&work->anchor, &rotatedEndpoint, &rotatedPosition, work->u14.t);
-            Vec2_RotateY(&work->anchor, &work->anchor, StarItem_Blend(yaw, 0.0f, work->u14.t));
+            Vec2_RotateY(&work->anchor, &work->anchor, RakugakiPenItem_Blend(yaw, 0.0f, work->u14.t));
             work->u14.t += work->u18.step;
             if (1.0f < work->u14.t) {
                 Vec3_Copy(&work->anchor, &endpoint);
@@ -225,7 +225,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         Mtx44_TransformVec3(&item->position, joint, &localPosition);
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, 15));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
-        item->rotation.y = BuildOrientationFromYaw(StarItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
+        item->rotation.y = BuildOrientationFromYaw(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
         Item_DecayVelocityScalar(item, 0.8f * KartFxParam_GetConst1p5(work->target));
         if (item->subStep == 3 && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
@@ -265,9 +265,9 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
     else item->sprite.animated = 1;
 }
 
-void StarItem_FallRecoveryTick(ItemObject *, ItemWorkCommon *);
+void RakugakiPenItem_FallRecoveryTick(ItemObject *, ItemWorkCommon *);
 
-void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
+void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
 {
     Vec initialRoot, followingRoot, initialPosition, groundPosition;
     float ground;
@@ -334,9 +334,9 @@ int ItemAlias_HitRemapLookup(int srcId);
 
 #include "game/DrawEffectSmokeFx.h"
 
-void StarItem_FlightAndLockOnTick(ItemObject *, ItemWorkCommon *);
+void RakugakiPenItem_FlightAndLockOnTick(ItemObject *, ItemWorkCommon *);
 
-void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
+void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
 {
     Vec joint, wallNormal, wallPoint, correction, renderPos, renderRot, groundPos, hitPos, approachPos, approachVelocity, burstPos;
     switch (item->step) {
@@ -478,9 +478,9 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-void StarItem_Tick(ItemObject *item);
+void RakugakiPenItem_Tick(ItemObject *item);
 
-void StarItem_Tick(ItemObject *item)
+void RakugakiPenItem_Tick(ItemObject *item)
 {
     ItemWorkCommon *work = (ItemWorkCommon *)item->work;
 
@@ -489,33 +489,33 @@ void StarItem_Tick(ItemObject *item)
         SpriteSlot_InitNonLoop(&item->sprite, 0x54);
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
-        StarItem_FlightAndLockOnTick(item, work);
+        RakugakiPenItem_FlightAndLockOnTick(item, work);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            StarItem_BoundToVictimTick(item, work);
+            RakugakiPenItem_BoundToVictimTick(item, work);
             break;
         case ITEM_REACT_BLOCKED:
-            StarItem_FallRecoveryTick(item, work);
+            RakugakiPenItem_FallRecoveryTick(item, work);
             break;
         case ITEM_REACT_TETHER:
-            StarItem_TetherToKart(item, work);
+            RakugakiPenItem_TetherToKart(item, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            StarItem_FallRecoveryTick(item, work);
+            RakugakiPenItem_FallRecoveryTick(item, work);
             break;
         case ITEM_REACT_PUSHED:
-            StarItem_OrbitBack(item, work);
+            RakugakiPenItem_OrbitBack(item, work);
             break;
         case ITEM_REACT_WALL:
-            StarItem_SpinDownTick(item, work);
+            RakugakiPenItem_SpinDownTick(item, work);
             break;
         case ITEM_REACT_FELL:
-            StarItem_FallRecoveryTick(item, work);
+            RakugakiPenItem_FallRecoveryTick(item, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            StarItem_FallRecoveryTick(item, work);
+            RakugakiPenItem_FallRecoveryTick(item, work);
             break;
         }
         break;
