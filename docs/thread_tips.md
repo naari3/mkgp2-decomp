@@ -13888,3 +13888,11 @@ were compiled; what they show about GC/2.6:
   keys had stale numbers). `global:` had 5 real users left of 541. Notes in
   this file that tell you to renumber extab keys are out of date;
   tools/extab_renumber.py only removes such keys now.
+- Then the data keys (`@N -> lbl_...`, 2102): the script pairs a function's or
+  table's relocations with the target's at the same offset, repeats that for
+  the tables it has just named, and takes section and offset for the rest
+  (not in .sdata2, where dropped weak constants shift the offsets). Matched
+  data in the report: 85.20 %, no unit lower than with the hand keys.
+  clEzMenu.cpp keeps one key because tools/data_order.json names the object.
+  Notes in this file about fix_at_keys.py, rekey.py, helpers/remap or
+  renumbering keys are history.

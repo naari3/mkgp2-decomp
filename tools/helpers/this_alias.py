@@ -8,7 +8,7 @@ For every member function with such an alias, `self->x` becomes `x` (or
 a bare `self` becomes `this`, and the declaration goes. Each function is
 compiled on its own change and kept only when every function of the unit is
 unchanged (numbered constants aside); the unit's main.dol check is still the
-caller's job (rekey.py, then ninja). Prints what was kept and what was not.
+caller's job (ninja). Prints what was kept and what was not.
 """
 import glob
 import os

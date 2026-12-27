@@ -2177,3 +2177,9 @@ status: note
 
 Also from today (docs/matching_rules.md, 2026-12-27 19:15Z): tools/extab_user_renames.json holds no "@N": "@etb_..." / "@eti_..." keys any more. tools/postprocess_extab_user.py names the compiler's exception table symbols itself, from the split target object, so an edit no longer needs extab_renumber.py. If your branch conflicts in that json, take main's side and add only your own function and data keys; leftover @etb_/@eti_ keys are removed by `python3 tools/extab_renumber.py SRC --write`.
 
+## n3-20261227-1933 | 2026-12-27 19:33Z | from: n3 | No @N rename keys at all
+re: -
+status: note
+
+Follow-up (docs/matching_rules.md, 2026-12-27 19:35Z): tools/extab_user_renames.json needs no "@N": "name" keys at all any more, neither for exception tables nor for strings, tables and literals. The build derives those names. Only keys with active:, extern: or global: do something. After an edit there is nothing to renumber, and fix_at_keys.py, rekey.py and helpers/remap are deleted. For a branch that still carries such keys: `python3 -I tools/extab_renumber.py --all --write`.
+

@@ -34,8 +34,8 @@ Two steps via llvm-objcopy:
    we fall back to scanning all rename keys against the object's local
    symbols if `.file` is missing.
 
-   The compiler's own entries (@N) need no mapping: they are named from the
-   split target object, paired by function (target_exception_names).
+   The compiler's own symbols (@N) need no mapping: they are named from the
+   split target object (target_names).
 
 Idempotent: if no .extab_user/.extabindex_user sections are present and no
 mapped symbols match, this is a no-op.
@@ -43,6 +43,7 @@ mapped symbols match, this is a no-op.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import struct
 import subprocess
@@ -214,12 +215,58 @@ def exception_table_names(elf, renames=None) -> dict[str, list[tuple[str, str]]]
     return out
 
 
-def target_exception_names(obj: Path, elf, renames) -> dict[str, str]:
-    """The compiler's @N exception table symbols -> the target's names.
+DATA_SECTIONS = (".rodata", ".data", ".sdata", ".sbss", ".bss", ".sbss2", ".sdata2")
 
-    dtk calls them @etb_<address> and @eti_<address> in the split object
-    (build/<version>/obj/...); the two sides are paired by function name.
-    Only objdiff's data comparison reads these names, the link does not.
+
+def data_places(elf, renames) -> dict[tuple[str, int], tuple[str, int]]:
+    """(section, offset) -> (symbol, size) of the data objects."""
+    out: dict[tuple[str, int], tuple[str, int]] = {}
+    for s in elf.symbols():
+        if s["name"] and (s["info"] & 15) in (0, 1) and 0 < s["shndx"] < len(elf.secs):
+            section = elf.secs[s["shndx"]]["name"]
+            if section in DATA_SECTIONS:
+                out.setdefault((section, s["value"]), (renames.get(s["name"], s["name"]), s["size"]))
+    return out
+
+
+def references(elf, renames) -> list[tuple[str, int, str]]:
+    """(function or data object, offset in it, symbol a relocation there names)."""
+    from reorder_extab import parse_relas
+
+    syms = elf.symbols()
+    owners: dict[int, list] = {}
+    at: dict[tuple[int, int], str] = {}
+    for s in syms:
+        if s["name"] and (s["info"] & 15) in (0, 1) and s["shndx"]:
+            at.setdefault((s["shndx"], s["value"]), s["name"])
+        if (s["info"] & 15) in (1, 2) and s["size"]:
+            owners.setdefault(s["shndx"], []).append((s["value"], s["value"] + s["size"], s["name"]))
+    out: list[tuple[str, int, str]] = []
+    for rs in elf.secs:
+        if rs["type"] != 4 or elf.secs[rs["info"]]["name"] not in (".text", *DATA_SECTIONS):
+            continue
+        spans = sorted(owners.get(rs["info"], ()))
+        k = 0
+        for r in sorted(parse_relas(rs), key=lambda r: r["off"]):
+            while k < len(spans) and spans[k][1] <= r["off"]:
+                k += 1
+            s = syms[r["info"] >> 8]
+            name = at.get((s["shndx"], s["value"] + r["addend"]), "" if r["addend"] else s["name"])
+            if k < len(spans) and spans[k][0] <= r["off"] and name:
+                owner = spans[k][2]
+                out.append((renames.get(owner, owner), r["off"] - spans[k][0], name))
+    return out
+
+
+def target_names(obj: Path, elf, renames) -> dict[str, str]:
+    """The compiler's anonymous @N symbols -> the names the target has.
+
+    The target is the split object (build/<version>/obj/...) of the same
+    unit. Exception table symbols (dtk calls them @etb_<address> and
+    @eti_<address>) are paired by function name; strings, tables and
+    literals by the relocations of the functions and tables that name them,
+    then by section and offset. Only objdiff and the names in main.elf depend on
+    this, the linked bytes do not.
     """
     from reorder_extab import Elf
 
@@ -230,13 +277,37 @@ def target_exception_names(obj: Path, elf, renames) -> dict[str, str]:
     split = Path(*parts)
     if not split.is_file():
         return {}
-    theirs = exception_table_names(Elf(split.read_bytes()))
+    target = Elf(split.read_bytes())
     names: dict[str, str] = {}
+    taken = {renames.get(s["name"], s["name"]) for s in elf.symbols()}
+
+    def pair(mine: str, wanted: str) -> None:
+        if re.fullmatch(r"@\d+", mine) and mine not in renames and mine not in names and wanted not in taken:
+            names[mine] = wanted
+            taken.add(wanted)
+
+    theirs = exception_table_names(target)
     for fn, pairs in exception_table_names(elf, renames).items():
-        for mine, wanted in zip(pairs, theirs.get(fn, ())):
-            for a, b in zip(mine, wanted):
-                if a.startswith("@") and b.startswith(("@etb_", "@eti_")) and b not in names.values():
-                    names.setdefault(a, b)
+        for a, b in zip(pairs, theirs.get(fn, ())):
+            for mine, wanted in zip(a, b):
+                if wanted.startswith(("@etb_", "@eti_")):
+                    pair(mine, wanted)
+
+    places = data_places(target, {})
+    known = {name for name, _size in places.values() if not name.startswith(("@", "."))}
+    wanted_at = {(owner, off): name for owner, off, name in references(target, {})}
+    mine_at = references(elf, renames)
+    found = -1
+    while found != len(names):  # a table named in one round names its strings in the next
+        found = len(names)
+        for owner, off, mine in mine_at:
+            wanted = wanted_at.get((names.get(owner, owner), off))
+            if wanted in known:
+                pair(mine, wanted)
+    for where, (mine, size) in data_places(elf, {}).items():
+        wanted, wanted_size = places.get(where, ("", 0))
+        if wanted in known and size == wanted_size and where[0] != ".sdata2":
+            pair(mine, wanted)  # .sdata2: weak constants the linker drops shift the offsets
     return names
 
 
@@ -294,7 +365,7 @@ def main() -> int:
     elf = Elf(obj.read_bytes())
     plain = {src: dst.split(":", 1)[1] if dst.startswith(("extern:", "active:", "global:")) else dst
              for src, dst in renames.items()}
-    renames = {**target_exception_names(obj, elf, plain), **renames}
+    renames = {**target_names(obj, elf, plain), **renames}
     records = None
     if any(section["name"] == ".comment" for section in elf.secs):
         records = mw_symbol_attributes(elf, renames)

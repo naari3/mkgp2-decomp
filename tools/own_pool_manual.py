@@ -10,8 +10,7 @@ the source by hand, then run this: it compiles the unit, checks that its
 .sdata2 is exactly the target bytes LO..HI, cuts that run out of the autodata
 file, adds the unit's `.sdata2` line to splits.txt and drops the unit's
 `extern:lbl_` rename keys in the run. Then: `ninja build/GNLJ82/config.json`
-(shows a split that ends inside a symbol), tools/extab_renumber.py --write
-for the unit, and a clean build. OWN_POOL_DROP_WEAK=1 leaves the unit's
+(shows a split that ends inside a symbol), and a clean build. OWN_POOL_DROP_WEAK=1 leaves the unit's
 weak .sdata2 objects out of the comparison (the linker drops the copies
 after the first unit's); OWN_POOL_KEEP_WEAK=name,... keeps the named
 ones this unit defines first.

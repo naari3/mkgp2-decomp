@@ -16,13 +16,7 @@ then checked like a push:
   * tools/data_key_check.py on the unit must not find more misplaced keys
     than before (fixable ones are fixed with --write): main.dol can match
     while a literal's or a string's key names another object;
-  * tools/extab_renumber.py on the unit must report ok (a stale entry with no
-    RISKY one is fixed with --write; RISKY reverts the unit);
   * tools/host_check.py on the unit must report 0 new or worse.
-
-When main.dol or extab fails, the header has moved the unit's `@N` numbers;
-tools/fix_at_keys.py --rank HEAD puts the json's keys back on the same
-objects and the checks run once more.
 
 A unit that fails any of these goes back to what it was, and the report
 lists the lines it had removed with the check that failed (decl_to_header
@@ -125,18 +119,6 @@ def image_ok():
     return sha == expected_sha(), 'main.dol ' + sha[:12]
 
 
-def extab_ok(src):
-    _, out = run([sys.executable, '-I', 'tools/extab_renumber.py', src])
-    last = out.strip().split('\n')[-1] if out.strip() else ''
-    if ': ok' in last:
-        return True, 'extab ok'
-    if 'RISKY' in out and not re.search(r'\b0 RISKY', out):
-        return False, 'extab RISKY'
-    run([sys.executable, '-I', 'tools/extab_renumber.py', '--write', src])
-    _, out = run([sys.executable, '-I', 'tools/extab_renumber.py', src])
-    return ': ok' in out, 'extab renumbered'
-
-
 def misplaced(src):
     _, out = run([sys.executable, '-I', 'tools/data_key_check.py', src])
     m = re.search(r'misplaced (\d+) fixable (\d+)', out)
@@ -196,22 +178,12 @@ def main():
             status = 'decl_to_header: ' + (out.strip().split('\n') or ['?'])[-1][:150]
         if a.write and got:
             checks = []
-            for attempt in (0, 1):
-                checks = []
-                for check in (lambda: image_ok(), lambda: keys_ok(src, keys_before),
-                              lambda: image_ok(), lambda: extab_ok(src), lambda: host_ok(src)):
-                    ok, what = check()
-                    checks.append(what)
-                    if not ok:
-                        break
-                if ok or attempt or 'host_check' in checks[-1]:
+            for check in (lambda: image_ok(), lambda: keys_ok(src, keys_before),
+                          lambda: image_ok(), lambda: host_ok(src)):
+                ok, what = check()
+                checks.append(what)
+                if not ok:
                     break
-                # the header moved the unit's @N numbers: put the json's keys back
-                # on the same objects, then check again
-                run([sys.executable, '-I', 'tools/fix_at_keys.py', '--rank', 'HEAD', src])
-                checks_before = ', '.join(checks)
-            if attempt and ok:
-                checks.insert(0, 'keys fixed after ' + checks_before)
             if ok:
                 replaced += got
                 status += ' (' + ', '.join(checks) + ')'
