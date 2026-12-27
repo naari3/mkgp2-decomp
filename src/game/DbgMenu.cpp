@@ -380,7 +380,7 @@ public:
         DMAChannelManager_Init();
         SoundChannels_ClearAll();
         ItemObjectManager_Init();
-        CourseObjectManager_Init();
+        VfxSlotMgr_Init();
         state = 0;
         inited = 0;
         sel = 0;

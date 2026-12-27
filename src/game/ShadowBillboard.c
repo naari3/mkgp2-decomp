@@ -533,13 +533,13 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 if (sb->effectLevel < 0.0f) {
                     sb->effectLevel = 0.0f;
                 }
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
             } else if (100.0f < (float)rem) {
                 sb->effectLevel += 0.05f;
                 if (1.0f < sb->effectLevel) {
                     sb->effectLevel = 1.0f;
                 }
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
             }
         } else if (sb->coinJumpEnabled == 0) {
             float x;
@@ -548,7 +548,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             float hi;
             float v;
             if (sb->effectLevel) {
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 sb->effectLevel = 0.0f;
             }
             {
@@ -624,7 +624,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             float hi;
             float v;
             if (sb->effectLevel) {
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 sb->effectLevel = 0.0f;
             }
             {
@@ -825,7 +825,7 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
     }
     SBSpin_Start(sb);
     if (sb->active == 1) {
-        CameraEffect_Apply(g_screenEffect == 0 ? 0 : g_screenEffect, 0.15f, SCREENFX_IRIS);
+        TransitionEffect_Start(g_screenEffect == 0 ? 0 : g_screenEffect, 0.15f, SCREENFX_IRIS);
     }
     return 1;
 }

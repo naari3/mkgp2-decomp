@@ -36,14 +36,14 @@ int GetStartPosition(int idx, float *x, float *y, float *z);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char IsRaceStarted(void);
 int IsTimerModeEnabled(void);
-void ItemUse_ResetAllKartUseSlots(void);
+void RankSlot_ResetAll(void);
 unsigned char NameCheck_CardName(const unsigned short *name);
 void PlayerData_ResetForFlow(void);
 void ProcessSystemTick(const char *msg);
 void RaceFlow_ResetState_FullColdInit(void);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
-float RaceScene_GetPerspFovyForCup(void);
+float GetCourseFarPlane(void);
 int RaceSlot_GetDriverId(int);
 int RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
@@ -65,7 +65,7 @@ void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void SetReverseRoundFlag(int on);
 void SetSyncTarget(int);
 int SetTimerModeEnabled(int enable);
-int VSMode_SeedRandomItemSequence(int, int, int);
+int RaceSlot_FillRandomCpus(int, int, int);
 
 #ifdef __cplusplus
 }
@@ -122,7 +122,7 @@ extern int g_syncCupId;
 /* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
 extern "C++" { class clGame; }
 extern "C" clGame *g_clGameInstance;
-extern "C" clGame *RaceContext_EnsureSingleton(void);
+extern "C" clGame *clGame_GetOrCreate(void);
 #endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the

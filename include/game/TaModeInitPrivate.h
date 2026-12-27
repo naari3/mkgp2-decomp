@@ -104,7 +104,7 @@ void DMAChannelManager_Init(void);
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
-void CourseObjectManager_Init(void);
+void VfxSlotMgr_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 #include "sysdolphin/baselib/lobj.h"
 void CoinSystem_Init(int table, int mode);

@@ -2420,7 +2420,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     DMAChannelManager_Init();
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     switch (Backup_GetRegion()) {
     case 1:
         if (IsCardValid() == 1) {
@@ -3717,7 +3717,7 @@ inline clCSPartsSales::clCSPartsSales(int a)
     }
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     g_kartStartSlot = -1;
     for (i = 0; i < 6; i++) {
         PSMTXIdentity(mtx[i]);
@@ -3854,7 +3854,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     g_kartStartSlot = -1;
     for (i = 0; i < 2; i++) {
         objs[i] = new clCSPartsKart(kDemoKartCharas[i], i);

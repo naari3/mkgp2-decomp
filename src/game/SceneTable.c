@@ -34,6 +34,6 @@ const FlowEntry g_sceneDefs[21] = {
     { clSpriteViewer_Create, "Sprite Viewer", 0 },
     { clFlashViewer_Create, "Flash  Viewer", 0 },
     { clLiveTest_Create, "Live Test", 0 },
-    { GameMode_CharacterSelect_Ctor, "Ending", 0 },
+    { GameMode_Ending_Ctor, "Ending", 0 },
     { 0, 0, 0 }
 };

@@ -12,7 +12,7 @@ struct Vec;
 extern "C" {
 #endif
 
-void CourseObjectManager_Init(void);
+void VfxSlotMgr_Init(void);
 void DrawEffect_TickAndCull(void);
 void VfxSlotMgr_Shutdown(void);
 

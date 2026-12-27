@@ -23,7 +23,7 @@ int PcbListener_TakeAcceptedSocket(TCPListenState* self)
     return self->acceptedSocket;
 }
 
-int PCBCheck_StateSet(TCPListenState* self)
+int PcbListener_Rearm(TCPListenState* self)
 {
     if (self->socket < 0) {
         return 0;

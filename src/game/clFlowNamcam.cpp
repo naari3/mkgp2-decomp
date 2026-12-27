@@ -221,7 +221,7 @@ int clFlowNamcam::Update() {
         } else {
             if (--syncWait <= 0) {
                 if (captured != 0) {
-                    ResetIOPorts();
+                    PCBComm_ResendDisplayContext();
                 }
                 next = FLOW_COURSE_BT;
             }

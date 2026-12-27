@@ -18,7 +18,7 @@ static inline void RaceGame_InitManagers(void)
     TransitionEffect_GetOrCreate();
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
 }
 
 /* After the race camera is set: run one system tick, then reset the
@@ -26,7 +26,7 @@ static inline void RaceGame_InitManagers(void)
 static inline void RaceGame_StartRace(void)
 {
     ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     g_pcbSlotMode = 0;
     clItemBoxManager_GetOrCreate(0);
 }

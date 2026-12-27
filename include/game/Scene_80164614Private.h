@@ -61,7 +61,7 @@ void DVDClose(DVDFile163 *);
 void RaceSlot_ResetAll();
 void HSD_FObjForceLinearInterp(int);
 void SetLocalPcbRole(int);
-void ItemUse_ResetAllKartUseSlots();
+void RankSlot_ResetAll();
 void RaceScene_ClearPlayerSlotPointers();
 #include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
@@ -73,7 +73,7 @@ void KartItem_SetPlayerName(struct KartDriver *, PlayerData *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 struct KartModelFiles *GetKartModelNameEntry(int, int);
-float RaceScene_GetPerspFovyForCup();
+float GetCourseFarPlane();
 
 void CourseBgm_Load();
 void PreloadEffectResources(int);

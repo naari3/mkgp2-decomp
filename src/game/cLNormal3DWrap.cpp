@@ -197,7 +197,7 @@ extern "C" void cLNormal3DWrap_Slot_AdvanceAnimFrame(cLNormal3DWrap_Slot *slot)
     slot->animFrame += slot->animSpeed;
 }
 
-extern "C" void cLNormal3DWrap_Slot_GetOrLoadJointTransform(cLNormal3DWrap_Slot *slot, float *out)
+extern "C" void cLNormal3DWrap_Slot_GetPosition(cLNormal3DWrap_Slot *slot, float *out)
 {
     if (slot->matrixSource == 0) {
         out[0] = slot->pos.x;

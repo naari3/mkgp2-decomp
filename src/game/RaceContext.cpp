@@ -268,7 +268,7 @@ int RaceContextSlot_AllocDriver(RaceContextSlot* slots, int type, int id,
 }
 
 
-void RankingTable_Init(RaceContextSlot* slots)
+void RaceContext_ClearSlots(RaceContextSlot* slots)
 {
     int index;
     for (index = 0; index < 128; index++) {
@@ -288,11 +288,11 @@ void RankingTable_Init(RaceContextSlot* slots)
 
 RaceContextArray::~RaceContextArray() {}
 
-/* The constructor resets every slot with RankingTable_Init, which the
+/* The constructor resets every slot with RaceContext_ClearSlots, which the
  * compiler inlines. */
 RaceContextArray::RaceContextArray()
 {
-    RankingTable_Init(slots);
+    RaceContext_ClearSlots(slots);
 }
 
 extern "C" {

@@ -77,7 +77,7 @@ void *TCPConn_AllocTxBuffer(unsigned int *out_size)
     return 0;
 }
 
-unsigned int IsGlobalTimerExpired(void) {
+unsigned int GlobalTimer_IsRunning(void) {
     return ((unsigned int)(-g_globalTimer) & ~(unsigned int)g_globalTimer) >> 31;
 }
 
@@ -101,7 +101,7 @@ void FreeMediaBuffers(void)
 
 /* Allocate the buffers and give every cabinet but this one an address range
  * of 0xE000, 0x1C000 apart. */
-void InitGlobalTimer(void) {
+void TCPConn_InitBuffers(void) {
     int i;
     int addr;
     int skip;

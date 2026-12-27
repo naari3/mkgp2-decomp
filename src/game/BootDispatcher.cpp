@@ -504,7 +504,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     GameBoot_Init();
     PlayStats_LoadOrInitForBoot();
-    RaceContext_EnsureSingleton();
+    clGame_GetOrCreate();
     if (g_backupData.card.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
     BackupData *config=&g_backupData;
     ServiceEnable_Set(config->cardRwAvailable);
@@ -589,7 +589,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         while (wait.Done() == 0) {}
         RefreshBootState();
     }
-    AcSock_CloseAll(); AmSrv_LinkARequest106(); InitGlobalTimer(); PCBComm_Init();
+    AcSock_CloseAll(); AmSrv_LinkARequest106(); TCPConn_InitBuffers(); PCBComm_Init();
     SetBootColor(g_frameClearColor);
     BootPCBCheck_Init();
     while (BootPCBCheck_Poll()) {
@@ -601,7 +601,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
             Frame_UpdatePerFrameState();
         if (ServiceButton_Handler()==1) Game_Shutdown();
     }
-    BootNotice_CheckEnterCondition();
+    BootPCBCheck_Exit();
     if (!g_backupData.debugDisplay) {
         SetSyncTarget(55);
         BootNotice notice;

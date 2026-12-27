@@ -270,7 +270,7 @@ clGameSingle::clGameSingle()
     SetSyncTarget(SYNC_RACE_ENTER);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
-    ItemUse_ResetAllKartUseSlots();
+    RankSlot_ResetAll();
     g_finalLapCoinJumpEnabled = 0;
     g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
@@ -286,7 +286,7 @@ clGameSingle::clGameSingle()
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     ItemObjectManager_Init();
     heap = HeapStats_DumpForTag("ObjectWorkInit()", heap);
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     heap = HeapStats_DumpForTag("EffectWorkInit()", heap);
     environment = new CourseEnvironment;
     heap = HeapStats_DumpForTag("map", heap);
@@ -299,7 +299,7 @@ clGameSingle::clGameSingle()
     g_raceCamera = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
     ProcessSystemTick("OK shadow!");
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     heap = HeapStats_DumpForTag("itembox", heap);
     CoinSystem_Init(0, COIN_KIND_MARIO);
@@ -343,7 +343,7 @@ clGameSingle::clGameSingle()
         x += 10.0f;
         Scene3D_SetupProjection(scene, x, y);
     }
-    scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
+    scene->UpdatePerspParam(GetCourseFarPlane());
     g_lakituStartAnimDone = 0;
     coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);
@@ -537,7 +537,7 @@ clGameSingle::~clGameSingle()
         }
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
-        RankingTable_Init(GetRaceContextPtr());
+        RaceContext_ClearSlots(GetRaceContextPtr());
         ClRomTable_PurgeAll();
         this->lakitu = 0;
         this->jyugemuFlag = 0;

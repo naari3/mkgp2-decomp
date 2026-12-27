@@ -181,7 +181,7 @@ static inline void InitializeSlot(int i, int flag) {
             AI_PickRunChance(ctrl);
         }
     } else if (driver >= 0 && driver <= 3) {
-        g_aiPairRecords[i].driver = CarObjects_FindByEventType(driver, &g_aiPairRecords[i].kartId);
+        g_aiPairRecords[i].driver = CarObjects_FindBySlot(driver, &g_aiPairRecords[i].kartId);
     }
     g_aiPairRecords[i].avoidState = 0;
     g_aiPairRecords[i].avoidTimer = -1;

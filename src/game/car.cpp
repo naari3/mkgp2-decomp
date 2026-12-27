@@ -1657,7 +1657,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
                             this->movement->yaw, this->movement->velocity.x, this->movement->velocity.y,
                             this->movement->velocity.z);
         if (this->isPlayer == 1) {
-            CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.2f, SCREENFX_ROULETTE);
+            TransitionEffect_Start(SINGLETON_INSTANCE(g_screenEffect), 1.2f, SCREENFX_ROULETTE);
         }
         if (this->inWarpZone == 0 && this->isPlayer == 1) {
             SoundObj_PlaySE(this->audio.get(), 0x12);

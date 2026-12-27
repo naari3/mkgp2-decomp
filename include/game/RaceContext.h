@@ -14,7 +14,7 @@ struct Vec;
 int ISE_ScaleColumnDirectionByMagnitude(struct RaceContextSlot *slot, struct RaceContextSlot *target, struct Vec *out, float scale);
 void ItemObjectManager_PerFrameUpdate(struct RaceContextSlot *slots);
 struct RaceContextSlot *RaceContextSlot_GetIfAlive(struct RaceContextSlot *slots, int idx);
-void RankingTable_Init(struct RaceContextSlot *slots);
+void RaceContext_ClearSlots(struct RaceContextSlot *slots);
 
 #ifdef __cplusplus
 }

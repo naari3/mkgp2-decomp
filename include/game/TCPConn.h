@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 void FreeMediaBuffers(void);
-void InitGlobalTimer(void);
+void TCPConn_InitBuffers(void);
 const char *PcbConnStateIdToName(int state_id);
 void Timer_Decrement(void);
 
@@ -26,7 +26,7 @@ void Timer_Decrement(void);
 extern "C" {
 #endif
 
-unsigned int IsGlobalTimerExpired(void);
+unsigned int GlobalTimer_IsRunning(void);
 int TCPConn_FreeTxBuffer(void *buffer);
 
 #ifdef __cplusplus

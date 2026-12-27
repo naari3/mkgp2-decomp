@@ -40,7 +40,7 @@ void G2D_End();
 void *GetDisplayContext(int);
 void DrawNamCamImage(void *, void *, int, int, int,
     unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
-void ResetIOPorts();
+void PCBComm_ResendDisplayContext();
 int NamCam_GetImageHandle(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
 extern const float lbl_806DA580, lbl_806DA584, lbl_806DA58C;

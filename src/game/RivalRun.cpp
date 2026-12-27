@@ -1337,7 +1337,7 @@ extern "C" {
 
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
-extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
+extern void VfxSlotMgr_Init(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "sysdolphin/baselib/lobj.h"

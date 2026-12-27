@@ -10,7 +10,7 @@ struct TCPListenState;
 extern "C" {
 #endif
 
-int PCBCheck_StateSet(TCPListenState* self);
+int PcbListener_Rearm(TCPListenState* self);
 const char *PcbListener_GetStateName(TCPListenState *self);
 int PcbListener_TakeAcceptedSocket(TCPListenState* self);
 unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause);

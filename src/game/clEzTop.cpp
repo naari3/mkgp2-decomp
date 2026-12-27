@@ -57,7 +57,7 @@ void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
 #include "game/types/clMnSetting.h"
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
-int VSMode_SeedRandomItemSequence(int, int, int);
+int RaceSlot_FillRandomCpus(int, int, int);
 int GetDisplayBufferIndex(void);
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
@@ -138,7 +138,7 @@ clEzTop::~clEzTop() {
     delete display;
     SetTimerModeEnabled(timer);
     SetCourseParams(cup, longRound, variant, reverse);
-    int slot = VSMode_SeedRandomItemSequence(0, character, enemyMax);
+    int slot = RaceSlot_FillRandomCpus(0, character, enemyMax);
     g_lakituStartAnimDone = startAnim != 0;
     g_autoAccelerate = role == 0 ? randomItem != 0 : false;
     RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);

@@ -219,7 +219,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_gameMode = GAMEMODE_TA;
     SetSyncTarget(SYNC_RACE_ENTER);
     g_isCommHost = 0;
-    ItemUse_ResetAllKartUseSlots();
+    RankSlot_ResetAll();
     RaceScene_ClearPlayerSlotPointers();
     RaceSlot_ResetAll();
     g_spawnedKartCount = 1;
@@ -233,7 +233,7 @@ clGameTimeAttack::clGameTimeAttack() {
     TransitionEffect_GetOrCreate();
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
@@ -242,7 +242,7 @@ clGameTimeAttack::clGameTimeAttack() {
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     clItemBoxManager_GetOrCreate(0);
     CoinSystem_Init(0, 2);
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
@@ -403,7 +403,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     ClRomTable_PurgeAll();
     lakitu = 0;
     jyugemuFlag = 0;

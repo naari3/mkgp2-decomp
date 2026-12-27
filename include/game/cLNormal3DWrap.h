@@ -12,8 +12,8 @@ extern "C" {
 #endif
 
 struct cLNormal3DWrap_Slot;
-#ifndef CLNORMAL3DWRAP_OWNER /* the callers' view; cLNormal3DWrap.cpp defines it as `void cLNormal3DWrap_Slot_GetOrLoadJointTransform(cLNormal3DWrap_Slot *slot, float *out)` */
-void cLNormal3DWrap_Slot_GetOrLoadJointTransform(struct cLNormal3DWrap_Slot *slot, struct Vec *out);
+#ifndef CLNORMAL3DWRAP_OWNER /* the callers' view; cLNormal3DWrap.cpp defines it as `void cLNormal3DWrap_Slot_GetPosition(cLNormal3DWrap_Slot *slot, float *out)` */
+void cLNormal3DWrap_Slot_GetPosition(struct cLNormal3DWrap_Slot *slot, struct Vec *out);
 #endif
 void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *model);
 #ifndef CLNORMAL3DWRAP_OWNER /* the callers' view; cLNormal3DWrap.cpp defines it as `void cLNormal3DWrap_Slot_SetMatrixSource(cLNormal3DWrap_Slot *slot, void *src)` */

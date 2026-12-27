@@ -66,7 +66,7 @@ static inline void NamCamCopyCapture(NamCamFlow *self) {
             (unsigned short)((int)lbl_806DA5BC - width),
             (unsigned short)((int)lbl_806DA5C0 - height), 128, 128, 4);
         G2D_Begin(0);
-        if (self->camera == 1) ResetIOPorts();
+        if (self->camera == 1) PCBComm_ResendDisplayContext();
     }
 }
 

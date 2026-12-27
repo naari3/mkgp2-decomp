@@ -67,7 +67,7 @@ clGameBattle::clGameBattle()
     SetSyncTarget(SYNC_RACE_ENTER);
     RaceSlot_ResetAll();
     g_spawnedKartCount = 4;
-    ItemUse_ResetAllKartUseSlots();
+    RankSlot_ResetAll();
     g_finalLapCoinJumpEnabled = 0;
     RaceScene_ClearPlayerSlotPointers();
     g_vsPeerLap = 0;
@@ -211,9 +211,9 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK shadow!");
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     CoinSystem_Init(0, 2);
 
@@ -303,7 +303,7 @@ void VSMode_Init(void* self_)
     Scene3D_GetCameraPos(self->scene, &projectionX, &projectionZ);
     projectionX += 10.0f;
     Scene3D_SetupProjection(self->scene, projectionX, projectionZ);
-    self->scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
+    self->scene->UpdatePerspParam(GetCourseFarPlane());
     ProcessSystemTick("OK jugemu & etc!!");
     self->collision = new clObjCollChecker;
     g_objCollChecker = self->collision;
@@ -510,7 +510,7 @@ clGameBattle::~clGameBattle() {
         }
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
-        RankingTable_Init(GetRaceContextPtr());
+        RaceContext_ClearSlots(GetRaceContextPtr());
         ClRomTable_PurgeAll();
         this->lakitu = 0;
         this->flag = 0;
@@ -685,7 +685,7 @@ int clGameBattle::Update()
                 return -2;
             }
         }
-    } else if (!CommBroadcast_ScanForMySyncMatch()) {
+    } else if (!CommBroadcast_PendingCount()) {
         /* client: wait for the host's frame */
         unsigned char got;
         do {
@@ -693,7 +693,7 @@ int clGameBattle::Update()
             Frame_UpdatePerFrameState();
             Timer_Decrement();
             PCBComm_Process(0, 1);
-            got = CommBroadcast_ScanForMySyncMatch();
+            got = CommBroadcast_PendingCount();
             if (g_pcbLinkError == 1) {
                 return -2;
             }

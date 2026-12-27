@@ -41,7 +41,7 @@ struct InputManager;
 int clFlowEntryBT::Step() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);
     if (waiting) {
-        if (PcbSync_CountPeersAtSyncTargetPair_0_or_1() == 0) {
+        if (PcbSync_CountConfirmedAtEntryOrFigure() == 0) {
             delete dialog;
             waiting = 0;
             startTime = OSGetTime();

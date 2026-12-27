@@ -231,7 +231,7 @@ struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get(void);
-void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused)); /* the register-argument view of its definition; no header declares it */
+void StrPcb_DrawErrorScreen(REG_ARGS1(void *unused)); /* the register-argument view of its definition; no header declares it */
 #include "game/SpriteHandle.h"
 }
 #include "game/types/clInputInterface.h"
@@ -304,7 +304,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         do {
             Frame_Begin();
             if (g_pcbLinkError) DrawLinkErrorOverlay();
-            else CardTaskWelcome_DrawStatus(REG_ARGS1(0)); /* the callee ignores its parameter */
+            else StrPcb_DrawErrorScreen(REG_ARGS1(0)); /* the callee ignores its parameter */
             hud->Update();
             hud->Draw();
             for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);

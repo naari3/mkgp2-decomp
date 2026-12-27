@@ -870,7 +870,7 @@ clCGameKP::clCGameKP() {
     g_raceCamera = 0;
     ProcessSystemTick(0);
     cmd = new InputCmd(0x3C);
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     g_pcbSlotMode = 0;
     clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);

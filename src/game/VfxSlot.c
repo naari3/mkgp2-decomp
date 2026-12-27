@@ -150,7 +150,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
         return;
     }
     if (!(flags & 8)) {
-        cLNormal3DWrap_Slot_GetOrLoadJointTransform(self->slot, &pos);
+        cLNormal3DWrap_Slot_GetPosition(self->slot, &pos);
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }

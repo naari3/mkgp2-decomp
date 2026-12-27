@@ -270,7 +270,7 @@ static inline unsigned char SparkFlag(ItemEffectBus *s) {
 }
 
 static inline void ResetShadow(DrawEffect *e) {
-    if (e->flags[1]) ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), SCREENFX_QUAD,
+    if (e->flags[1]) TransitionEffect_SetQuadColor(PresentOrNull(g_screenEffect), SCREENFX_QUAD,
         0.0f, 0.0f, 0.0f, 0.0f);
     e->flags[1] = 0;
 }
@@ -757,7 +757,7 @@ static inline void RenderIfUnmasked(VfxSlot *self)
         Vec position;
         void *manager;
         if (self->alpha <= 0.0f) return;
-        cLNormal3DWrap_Slot_GetOrLoadJointTransform(self->slot, &position);
+        cLNormal3DWrap_Slot_GetPosition(self->slot, &position);
         manager = DrawManager_Get();
         clDrawMan_AddSorted_DepthRange(manager, (void (*)(void *))EffectVfx_KartChild_SetRotQuatAndRender,
                                        self, position.x, position.y, position.z, 0.0f);
@@ -786,7 +786,7 @@ void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);
 void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value);
 void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right);
 void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right);
-DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value);
+DrawEffect *DrawEffect_SetTarget(DrawEffect *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self);
@@ -4032,7 +4032,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
         e->slot.alpha = e->tint.alpha;
         if (e->driver->effectsEnabled == 0) ResetShadow(e);
         else {
-            ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), SCREENFX_QUAD, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
+            TransitionEffect_SetQuadColor(PresentOrNull(g_screenEffect), SCREENFX_QUAD, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
             e->flags[1] = 1;
         }
         break;
@@ -5181,7 +5181,7 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     DrawEffect_Free(self);
 }
 
-DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value)
+DrawEffect *DrawEffect_SetTarget(DrawEffect *self, int value)
 {
     if (self != 0) {
         self->target = (unsigned char *)value;

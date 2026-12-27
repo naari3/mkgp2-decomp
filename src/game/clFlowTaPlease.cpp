@@ -389,7 +389,7 @@ int clFlowTaPlease::Update() {
     if (this->selection != -1) return this->selection;
     UpdateFade(this);
     if (this->flag == 1 && this->state > 30.0f) {
-        EnterRace(VSMode_SeedRandomItemSequence(0, g_characterId, 0));
+        EnterRace(RaceSlot_FillRandomCpus(0, g_characterId, 0));
         this->selection = 42;
     }
     return this->selection;

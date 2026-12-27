@@ -1416,7 +1416,7 @@ clTestMode::clTestMode(int pageId_)
 {
     Sprite *spr;
     g_testModeActive = 1;
-    InitGlobalTimer();
+    TCPConn_InitBuffers();
     PCBComm_Init();
     ClSound_StopAll();
     clStream_StopAll();
