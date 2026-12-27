@@ -1,3 +1,6 @@
+/* resultscene (0x8015BED4..0x8015F0FC): clCSSceneEnding, the ending scene,
+ * and its tasks: the staff roll (clStaffrollTask), the accolade
+ * (clAccoladeTask) and the messages (clMessageTask). */
 /* -inline deferred -sym on. ~SpriteHolder (resultscene_shared.h) and the
  * inline half of clCSSceneEnding::clTaskInterface (types/clCSSceneEnding.h)
  * are generated behind clCSSceneEnding::Update, which names them, and sit
