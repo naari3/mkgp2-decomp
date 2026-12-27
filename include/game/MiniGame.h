@@ -9,7 +9,7 @@ struct clCGame;
 
 /* What MiniGame_GetCourseData returns for the MR course (clCGameMR: the
  * watermelon ball's physics, SuikaBallObj::SetParams), for the DK course
- * (clCGameDK, ResultFx) and for the KP course (clCGameKP). */
+ * (clCGameDK, clCSPartsChallenge) and for the KP course (clCGameKP). */
 typedef struct MRCourseData {
     float inner;
     float outer;
@@ -33,7 +33,7 @@ typedef struct KPCourseData {
 } KPCourseData;
 
 /* What MiniGame_GetCourseData returns for the RB course: the rival's tuning
- * (RivalRun: RIRival::RIRival copies the two timers; the rival AI reads the
+ * (clCGameRB: RIRival::RIRival copies the two timers; the rival AI reads the
  * rest). */
 typedef struct RIRivalInfo {
     int holdFrames;     /* 0x00 */

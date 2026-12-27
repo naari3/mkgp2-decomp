@@ -105,7 +105,7 @@ struct KartDriver {
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartDriver_RecordRank) */
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
-    /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; RenderObj_ToggleLapSegment flips it, PathManager, RivalRun and clCrsDisp read it */
+    /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; RenderObj_ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */

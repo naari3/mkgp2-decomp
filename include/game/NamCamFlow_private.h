@@ -124,7 +124,7 @@ struct NamCamText : TextManager {
 /* The photo-taking scene. */
 class clEzNamCam2 : public clNamcamMenuInterface {
 public:
-    /* state: Update's steps (NamCamFlow, the helpers' view, has it too) */
+    /* state: Update's steps (clEzNamCam2, the helpers' view, has it too) */
     enum State {
         STATE_FADE_IN = 0,
         STATE_COUNTDOWN = 1,   /* NamCam_TickCountdown; without a camera it skips to REVIEW */

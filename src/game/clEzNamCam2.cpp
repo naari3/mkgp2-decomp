@@ -390,7 +390,7 @@ void clEzNamCamDebug::Update() {}
 
 /* The two sprite requests are written out member by member: with them the
  * function has 31 statements, one more than automatic inlining takes, so
- * NamCamFlow::Draw calls it as the target does (docs/thread_tips.md, the 30
+ * clEzNamCam2::Draw calls it as the target does (docs/thread_tips.md, the 30
  * statement rule). */
 extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
     ResCtrl rc;

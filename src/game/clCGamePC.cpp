@@ -18,7 +18,7 @@ extern "C" {
 #include "game/types/size_t.h"
 #include "game/BiribiriLand_private.h"
 
-/* BiribiriLand: Render/Update/UpdateObstacles/Destroy native; Init retains its original asm. */
+/* clCGamePC: Render/Update/UpdateObstacles/Destroy native; Init retains its original asm. */
 
 #include "game/singleton.h"
 

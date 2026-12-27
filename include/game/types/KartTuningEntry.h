@@ -20,7 +20,7 @@ typedef struct KartTuningEntry {
     int runType;            /* 0x2C odd: AIRun2, even: AIRun1 (clEnemyThink) */
     float steerGain;        /* 0x30 clEnemyRunInterface steering gain */
     int unk34[7];           /* 0..9, or -1 in unused rows */
-    int avoidMode;          /* 0x50 1: no path avoidance (ThinkBoxCreate); 0 in every row */
+    int avoidMode;          /* 0x50 1: no path avoidance (clEnemyThinkBox); 0 in every row */
     int unk54[2];
 } KartTuningEntry;
 
