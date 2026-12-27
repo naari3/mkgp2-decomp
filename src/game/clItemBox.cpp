@@ -216,7 +216,7 @@ void clItemBox::Draw()
     DrawModel();
 }
 
-/* clItemBox_TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
+/* clItemBox::TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
  * the debris step (state 2) and burst all 15 debris pieces out of the box:
  * each flies in a random direction (flipped to the hit's side), biased by
  * 1.5x the hit direction, with a random scale and spin. */

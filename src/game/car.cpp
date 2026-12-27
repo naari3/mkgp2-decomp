@@ -9,7 +9,7 @@
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
 #include "game/TornadoEffect.h"
-/* ---- was CarObject_Head.c (0x80049F3C) ---- */
+/* ---- clCarObject::SetReverse (0x80049F3C) ---- */
 #include "game/types/Vec.h"
 
 #include "game/KartMovement.h"
@@ -44,7 +44,7 @@ int g_coinVoiceOffsets[2] = { 7, 8 };
 #include "game/WrapInRange.h"
 extern void DebugOverlay_KartPhysics(KartMovement *physics); /* kartmove/DebugOverlay_KartPhysics.cpp has no header */
 
-/* ---- was UseItem__11clCarObjectFif.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
+/* ---- clCarObject::UseItem (0x8004A0A4): reads this unit's pool (0.1f) ---- */
 #include "game/types/C7ItemOwners.h"
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {

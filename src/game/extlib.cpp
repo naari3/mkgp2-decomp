@@ -12,7 +12,7 @@ extern "C" {
  * the unit in front of this file and ahead of every later unit's. */
 int g_texPaletteHeap = -1;
 
-/* ==== was GXChannel_PushTransform.c ==== */
+/* ==== GXChannel::PushTransform ==== */
 /* GXChannel::PushTransform @ 0x8007D11C: draw a bound GX channel with a
  * new model matrix.
  *
@@ -107,7 +107,7 @@ int GXChannel::PushTransform(Mtx mtx)
     }
 }
 
-/* ==== was GXChannel_PushChannelColors.c ==== */
+/* ==== GXChannel_PushChannelColors ==== */
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -284,7 +284,7 @@ C_REGION_END
 #pragma cplusplus reset
 
 extern "C" void HSD_ClearVtxDesc(void);
-/* ==== was GXChannel_Unbind.c ==== */
+/* ==== GXChannel::Unbind ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */
 int GXChannel::Unbind()
@@ -301,7 +301,7 @@ int GXChannel::Unbind()
     return 1;
 }
 
-/* ==== was GXChannel_Bind.c ==== */
+/* ==== GXChannel::Bind ==== */
 /* GXChannel::Bind @ 0x8007D834: make a GX channel current.
  *
  * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
@@ -387,7 +387,7 @@ int GXChannel::Bind()
     return 1;
 }
 
-/* ==== was dtor_8007D9C4.c ==== */
+/* ==== GXChannel destructor ==== */
 /* GXChannel's destructor: unbinds the channel if it is still bound (the
  * deleting form frees with operator delete = MemoryManager_TimedFree). */
 
@@ -396,7 +396,7 @@ GXChannel::~GXChannel()
     Unbind();
 }
 
-/* ==== was GXChannel_Init.c ==== */
+/* ==== GXChannel constructor ==== */
 /* GXChannel::GXChannel @ 0x8007DA5C: the constructor.
  *
  * Stores the JObj, DObj and MObj setup argument, clears the bound state and,
