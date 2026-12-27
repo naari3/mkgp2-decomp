@@ -765,6 +765,9 @@ void SprSlot_SetColorOffset(short r, short g, short b, short a) {
         g_sprSlotState.greenOffset = g;
         g_sprSlotState.blueOffset = b;
         g_sprSlotState.alphaOffset = a;
+        /* fakematch (copy): the same wrap and clamp is written out for each
+         * channel. natural: an inline OffsetChannel(value, offset) per
+         * channel (12-27, lane 2: changes this function, 41/42) */
         red = (int)(255.0f * g_sprSlotState.red) + r;
         if (red > 255) red -= 255;
         if (red < 0) red = 0;
