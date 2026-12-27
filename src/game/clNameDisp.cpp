@@ -15,7 +15,6 @@
  * mwld keeps the copies of HitMessageOverlay.cpp and clCoinDisp.cpp and
  * zero-fills these; only clFloatCounter's base list at 0x804EE898, a local,
  * is left between them. */
-#define CLCOUNTERS_INLINE_DTORS
 #include "game/RaceDigitGapPrivate.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"

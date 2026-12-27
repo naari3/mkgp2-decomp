@@ -26,7 +26,6 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
 
-#define CLCOUNTERS_INLINE_DTORS /* this unit emits the counters' tables */
 #include "game/types/clCounters.h"
 
 /* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */

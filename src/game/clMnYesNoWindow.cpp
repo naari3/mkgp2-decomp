@@ -6,7 +6,6 @@
  * them and so carries weak copies of their tables. The linker keeps another
  * unit's; the type names ("clFloatCounter", "clCounterInterface",
  * "clIntCounter") stay behind in this unit's .rodata. */
-#define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clMnYesNo.h"
 #include "game/types/ResCtrl.h"
 #include "game/TextRenderer_Draw.h"
