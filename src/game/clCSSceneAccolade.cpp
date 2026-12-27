@@ -302,9 +302,8 @@ inline ObjPair::ObjPair() {
 }
 
 /* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders. The pair
- * constructor (linked as PumpPair_Init; the trio's as ItemTrio_Init) reaches
- * sPumpPair* and "it_w_09_pump.dat" through this file's section anchor
- * (docs/regalloc_patterns.md §13). */
+ * constructor reaches sPumpPair* and "it_w_09_pump.dat" through this
+ * file's section anchor (docs/regalloc_patterns.md §13). */
 
 #include "game/types/ItemHolders.h"
 
