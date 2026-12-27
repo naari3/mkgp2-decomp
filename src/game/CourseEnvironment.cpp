@@ -160,7 +160,7 @@ static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_a[] = {
     { 0, -1, -1, "YIA_gearB_a.dat", "YI_land_YIA_anime_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F62E8[] = {
+static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_b[] = {
     { 0, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
     { 0, -1, -1, "YIA_kanransya.dat", "YI_land_YIA_anime_joint" },
     { 0, -1, -1, "YIA_eggB.dat", "YI_land_YIA_anime_joint" },
@@ -173,7 +173,7 @@ static ZoneObject CourseEnvironment_data_803F62E8[] = {
     { 0, -1, -1, "YIA_gearB_b.dat", "YI_land_YIA_anime_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F636C[] = {
+static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_b_2[] = {
     { 0, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
     { 0, -1, -1, "YIA_kanransya.dat", "YI_land_YIA_anime_joint" },
     { 0, -1, -1, "YIA_eggB.dat", "YI_land_YIA_anime_joint" },
@@ -195,7 +195,7 @@ static ZoneObject g_zoneObjects_YIA_balloon_to_booB_c[] = {
 };
 static CourseZone g_courseZones_YI_short[] = {
     { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_balloon_to_gearB_a },
-    { 1, -5349.6f, -9107.2f, -883.0f, -12222.4f, -1526.1f, -16966.2f, -5819.1f, -17871.3f, CourseEnvironment_data_803F62E8 },
+    { 1, -5349.6f, -9107.2f, -883.0f, -12222.4f, -1526.1f, -16966.2f, -5819.1f, -17871.3f, g_zoneObjects_YIA_balloon_to_gearB_b },
     { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_warp_n },
     { 1, -2114.2f, -597.3f, 1030.9f, 1299.4f, 984.9f, -5906.1f, -1765.7f, -5127.2f, g_zoneObjects_YIA_start },
     { 1, -3192.7f, -4877.9f, 1499.1f, -7294.8f, -1086.4f, -14322.7f, -5699.2f, -11342.9f, g_zoneObjects_YIA_egg_a },
@@ -206,7 +206,7 @@ static CourseZone g_courseZones_YI_short[] = {
 };
 static CourseZone g_courseZones_YI_short_reverse[] = {
     { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_balloon_to_gearB_a },
-    { 1, -5349.6f, -9107.2f, -883.0f, -12222.4f, -1386.7f, -17791.9f, -5679.8f, -18697.0f, CourseEnvironment_data_803F62E8 },
+    { 1, -5349.6f, -9107.2f, -883.0f, -12222.4f, -1386.7f, -17791.9f, -5679.8f, -18697.0f, g_zoneObjects_YIA_balloon_to_gearB_b },
     { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_warp_r },
     { 1, -2114.2f, -597.3f, 1030.9f, 1299.4f, 984.9f, -5906.1f, -1765.7f, -5127.2f, g_zoneObjects_YIA_start },
     { 1, -3192.7f, -4877.9f, 1499.1f, -7294.8f, -1086.4f, -14322.7f, -5699.2f, -11342.9f, g_zoneObjects_YIA_egg_a },
@@ -218,8 +218,8 @@ static CourseZone g_courseZones_YI_short_reverse[] = {
 static CourseZone g_courseZones_YI_long[] = {
     { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_balloon_to_gearB_a },
     { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_warp_n },
-    { 1, -803.7f, -10879.3f, 633.0f, -11358.7f, -1486.1f, -17071.3f, -2247.0f, -14411.6f, CourseEnvironment_data_803F636C },
-    { 1, -2247.0f, -14411.6f, -1486.1f, -17071.3f, -6650.8f, -13451.3f, -5654.6f, -12401.0f, CourseEnvironment_data_803F636C },
+    { 1, -803.7f, -10879.3f, 633.0f, -11358.7f, -1486.1f, -17071.3f, -2247.0f, -14411.6f, g_zoneObjects_YIA_balloon_to_gearB_b_2 },
+    { 1, -2247.0f, -14411.6f, -1486.1f, -17071.3f, -6650.8f, -13451.3f, -5654.6f, -12401.0f, g_zoneObjects_YIA_balloon_to_gearB_b_2 },
     { 1, -3139.3f, -10185.9f, -4026.8f, -8884.8f, -2115.6f, -7577.9f, -100.2f, -8161.5f, g_zoneObjects_YIA_balloon_to_booB_c },
     { 1, -100.2f, -8161.5f, -2115.6f, -7577.9f, -3819.0f, -5264.4f, -2511.0f, -4350.8f, g_zoneObjects_YIA_balloon_to_booB_c },
     { 1, -1125.8f, 1059.2f, 1437.6f, -407.6f, 828.5f, -5097.8f, -1609.3f, -6300.6f, g_zoneObjects_YIA_start },
@@ -234,8 +234,8 @@ static CourseZone g_courseZones_YI_long[] = {
 static CourseZone g_courseZones_YI_long_reverse[] = {
     { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_balloon_to_gearB_a },
     { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_warp_r },
-    { 1, -803.7f, -10879.3f, 633.0f, -11358.7f, -1486.1f, -17071.3f, -2247.0f, -14411.6f, CourseEnvironment_data_803F636C },
-    { 1, -2247.0f, -14411.6f, -1486.1f, -17071.3f, -6650.8f, -13451.3f, -5654.6f, -12401.0f, CourseEnvironment_data_803F636C },
+    { 1, -803.7f, -10879.3f, 633.0f, -11358.7f, -1486.1f, -17071.3f, -2247.0f, -14411.6f, g_zoneObjects_YIA_balloon_to_gearB_b_2 },
+    { 1, -2247.0f, -14411.6f, -1486.1f, -17071.3f, -6650.8f, -13451.3f, -5654.6f, -12401.0f, g_zoneObjects_YIA_balloon_to_gearB_b_2 },
     { 1, -3139.3f, -10185.9f, -4026.8f, -8884.8f, -2115.6f, -7577.9f, -100.2f, -8161.5f, g_zoneObjects_YIA_balloon_to_booB_c },
     { 1, -100.2f, -8161.5f, -2115.6f, -7577.9f, -3819.0f, -5264.4f, -2511.0f, -4350.8f, g_zoneObjects_YIA_balloon_to_booB_c },
     { 1, -1125.8f, 1059.2f, 1437.6f, -407.6f, 828.5f, -5097.8f, -1609.3f, -6300.6f, g_zoneObjects_YIA_start },
@@ -295,7 +295,7 @@ static ZoneObject g_zoneObjects_DNA_dino_fr_to_dino_br[] = {
     { 0, -1, -1, "DNA_dino_br.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6D00[] = {
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_airship_as_2[] = {
     { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_as.dat", "DN_stadium_DNA_all_joint" },
@@ -303,7 +303,7 @@ static ZoneObject CourseEnvironment_data_803F6D00[] = {
     { 0, -1, -1, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6D48[] = {
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_airship_as_3[] = {
     { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_asr.dat", "DN_stadium_DNA_all_joint" },
@@ -311,17 +311,17 @@ static ZoneObject CourseEnvironment_data_803F6D48[] = {
     { 0, -1, -1, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6D90[] = {
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_f[] = {
     { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6DB4[] = {
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_fr[] = {
     { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6DD8[] = {
+static ZoneObject g_zoneObjects_DNA_BtunnelA_a_to_Rlamp_a[] = {
     { 0, -1, -1, "DNA_BtunnelA_a.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_d.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_d_ef.dat", "DN_stadium_DNA_all_joint" },
@@ -340,48 +340,48 @@ static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_br[] = {
     { 0, -1, -1, "DNA_dino_br.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6E74[] = {
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_2[] = {
     { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_al.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6EB0[] = {
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_3[] = {
     { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_alr.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6EEC[] = {
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_f_2[] = {
     { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6F10[] = {
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_fr_2[] = {
     { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6F34[] = {
+static ZoneObject g_zoneObjects_DNA_BtunnelA_a_to_Rlamp_a_2[] = {
     { 0, -1, -1, "DNA_BtunnelA_a.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_d.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_d_ef.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_Rlamp_a.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6F70[] = {
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_f_3[] = {
     { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6F94[] = {
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_fr_3[] = {
     { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
     { -1, -1, -1, 0, 0 }
 };
-static ZoneObject CourseEnvironment_data_803F6FB8[] = {
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_4[] = {
     { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
     { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
@@ -395,43 +395,43 @@ static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a[] = {
     { -1, -1, -1, 0, 0 }
 };
 static CourseZone g_courseZones_DN_short[] = {
-    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6D00 },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_DNA_waluigi_tv_to_airship_as_2 },
     { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_f },
     { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -4000.0f, g_zoneObjects_DNA_dino_f_to_dino_b },
     { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
 };
 static CourseZone g_courseZones_DN_short_reverse[] = {
-    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6D48 },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_DNA_waluigi_tv_to_airship_as_3 },
     { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_fr },
     { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -4000.0f, g_zoneObjects_DNA_dino_fr_to_dino_br },
     { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
 };
 static CourseZone g_courseZones_DN_long[] = {
-    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6E74 },
-    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6D90 },
-    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6DD8 },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_2 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_c_to_dino_f },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, g_zoneObjects_DNA_BtunnelA_a_to_Rlamp_a },
     { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, g_zoneObjects_DNA_dino_c_to_dino_b },
     { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
 };
 static CourseZone g_courseZones_DN_long_reverse[] = {
-    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6EB0 },
-    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6DB4 },
-    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6DD8 },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_3 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_c_to_dino_fr },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, g_zoneObjects_DNA_BtunnelA_a_to_Rlamp_a },
     { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, g_zoneObjects_DNA_dino_c_to_dino_br },
     { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
 };
 static CourseZone g_courseZones_DN_long_vs[] = {
-    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6FB8 },
-    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6EEC },
-    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6F34 },
-    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, CourseEnvironment_data_803F6F70 },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_DNA_waluigi_tv_to_spotlight_a_4 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_c_to_dino_f_2 },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, g_zoneObjects_DNA_BtunnelA_a_to_Rlamp_a_2 },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, g_zoneObjects_DNA_dino_c_to_dino_f_3 },
     { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
 };
 static CourseZone g_courseZones_DN_long_vs_reverse[] = {
     { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_DNA_waluigi_tv_to_spotlight_a },
-    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6F10 },
-    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6F34 },
-    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, CourseEnvironment_data_803F6F94 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_c_to_dino_fr_2 },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, g_zoneObjects_DNA_BtunnelA_a_to_Rlamp_a_2 },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, g_zoneObjects_DNA_dino_c_to_dino_fr_3 },
     { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
 };
 static CourseObject g_courseObjects_vs[] = {
