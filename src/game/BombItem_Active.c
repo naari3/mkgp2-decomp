@@ -308,7 +308,7 @@ void BombItem_Update(ItemObject *item)
     position = item->position;
     SpriteSlot_SetTransform(&item->sprite, &position, &rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
-    joint = JointByName_GetWorldPosition(&item->sprite, (char *)"item_effect_joint");
+    joint = JointByName_GetWorldPosition(&item->sprite, "item_effect_joint");
     effectPosition = joint;
     VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, &effectPosition, item->scale, item->sprite.alpha);
     ItemObject_TickTimers(work->timers);
