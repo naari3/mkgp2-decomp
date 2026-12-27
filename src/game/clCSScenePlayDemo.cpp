@@ -519,5 +519,5 @@ DemoRace::DemoRace(int demo, int record) {
     time = 2700.0f;
     fade = 0.0f;
     heldItemFrames = 0;
-    pad58 = 0;
+    unused58 = 0;
 }

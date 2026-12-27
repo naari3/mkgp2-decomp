@@ -52,7 +52,7 @@ struct DemoRace {
     clCamera *scene;     /* 0x4C the course clCamera */
     int pad50;
     int heldItemFrames;       /* 0x54 */
-    int pad58;
+    int unused58;             /* 0x58 cleared by the constructor, never read */
 #ifdef __cplusplus
     DemoRace(int demo, int record); /* demo: index into demoEntries */
     ~DemoRace();
