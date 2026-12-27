@@ -172,7 +172,7 @@ clFlowKart::clFlowKart() {
     float z, initialScale;
     int character;
     SetSyncTarget(FLOW_KART);
-    PreloadResource(0x167f);
+    PreloadResource(RES_CHARA_NAME);
     selection = 1;
     result = -1;
     state = STATE_OPEN;
@@ -243,7 +243,7 @@ clFlowKart::~clFlowKart() {
     if (classText != 0) {
         MemoryManager_TimedFree(classText);
     }
-    ReleaseResource(0x167F);
+    ReleaseResource(RES_CHARA_NAME);
 }
 
 int clFlowKart::Update() {

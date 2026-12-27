@@ -7,6 +7,7 @@
 #include "game/types/clCamera.h"
 #include "libc/stddef.h"
 #include "game/types/PathManager.h"
+#include "game/GameIds.h"
 
 clEFace3D::~clEFace3D() { delete model; }
 
@@ -77,11 +78,11 @@ clEnemyFace::~clEnemyFace() {
 clEnemyFace *EnemyFace_Create(PathManager *path, int prio) { return new clEnemyFace(path, prio); }
 
 void EnemyFace_Preload() {
-    PreloadResource(0xC2F);
-    PreloadResource(0xC30);
-    PreloadResource(0xC31);
-    PreloadResource(0xC29);
-    PreloadResource(0xC49);
+    PreloadResource(RES_CP_SWIRL);
+    PreloadResource(RES_CP_SPLASH);
+    PreloadResource(RES_CP_DROP);
+    PreloadResource(RES_CP_RANK_BADGE_1);
+    PreloadResource(RES_CP_FACE_MARIO);
     PreloadResource(0xC32);
 }
 

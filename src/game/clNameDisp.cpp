@@ -63,7 +63,7 @@ extern const HudSelectionPosition g_nameDispTextPos[4] = {
 clNoDisp::clNoDisp(int layer_)
     : layer(layer_), sprite(0), state(STATE_WAIT), index(1), slide(new clFloatCounter),
       scale(new clFloatCounter) {
-    PreloadResource(0xC29);
+    PreloadResource(RES_CP_RANK_BADGE_1);
     slide->Set(220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     int resource = 0xC29;
@@ -87,7 +87,7 @@ clNoDisp::clNoDisp(int layer_)
 }
 
 clNoDisp::~clNoDisp() {
-    ReleaseResource(0xc29);
+    ReleaseResource(RES_CP_RANK_BADGE_1);
     SpriteHandle_Destroy(sprite);
 }
 

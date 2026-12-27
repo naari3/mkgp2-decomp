@@ -128,7 +128,7 @@ void clMnLabel::Finish() { delete this; }
 
 clMnLabel::~clMnLabel() {
     if (g_ccClass != CCCLASS_50) {
-        ReleaseResource(0x8C5);
+        ReleaseResource(RES_SEL_150CC_BAND);
     }
     list->KillAll();
     delete[] bg;
@@ -139,7 +139,7 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
       fade(new clFloatCounter), slideOut(new clFloatCounter), slideIn(new clFloatCounter),
       scale(new clFloatCounter) {
     if (g_ccClass != CCCLASS_50) {
-        PreloadResource(0x8C5);
+        PreloadResource(RES_SEL_150CC_BAND);
     }
     bg = new clFloatCounter[2];
     bg->Set(320.0f, -320.0f, 480);
@@ -203,7 +203,7 @@ extern "C" void clMnLabelManager_Free(void) {
     g_labelLayer = 0;
     ReleaseResource(RES_SEL_MARIO_KART_GLOW);
     ReleaseResource(RES_SEL_SPARKLE);
-    ReleaseResource(0x8A9);
+    ReleaseResource(RES_SEL_NEXT_ROUND_QUESTION);
 }
 
 extern "C" void clMnLabelManager_Load(int layer) {
@@ -213,5 +213,5 @@ extern "C" void clMnLabelManager_Load(int layer) {
     g_labelLayer = layer;
     PreloadResource(RES_SEL_MARIO_KART_GLOW);
     PreloadResource(RES_SEL_SPARKLE);
-    PreloadResource(0x8A9);
+    PreloadResource(RES_SEL_NEXT_ROUND_QUESTION);
 }

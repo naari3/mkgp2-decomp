@@ -116,7 +116,10 @@ static const float kItemX[12] = {86.0f, 128.0f, 170.0f, 212.0f, 254.0f, 296.0f, 
 static const float kItemY[5] = {154.0f, 185.0f, 216.0f, 247.0f, 278.0f};
 static const Vec2 kCharaGrpPos[11] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {173.0f, 146.0f}, {471.0f, 146.0f}, {173.0f, 208.0f}, {471.0f, 208.0f}, {173.0f, 271.0f}, {471.0f, 271.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}};
 static const Vec2 kCharaTextPos[8] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {455.0f, 104.0f}, {296.0f, 103.0f}, {125.0f, 328.0f}, {325.0f, 332.0f}, {325.0f, 354.0f}, {325.0f, 376.0f}};
-static const int kCharaFrames[2][6][2] = {{{0x1D23, 0x1D24}, {0x1D27, RES_BLANK}, {0x1D2F, RES_BLANK}, {0x1D2C, RES_BLANK}, {0x1D2D, RES_BLANK}, {0x1D26, RES_BLANK}}, {{0x1D2E, RES_BLANK}, {0x1D28, RES_BLANK}, {0x1D25, 0x1D2B}, {0x1D29, RES_BLANK}, {0x1D2A, RES_BLANK}, {RES_BLANK, RES_BLANK}}};
+static const int kCharaFrames[2][6][2] = {
+    {{RES_HEAD_MARIO, RES_HEAD_LUIGI}, {RES_HEAD_PEACH, RES_BLANK}, {RES_HEAD_BOWSER, RES_BLANK}, {RES_HEAD_TOAD, RES_BLANK}, {RES_HEAD_WARIO, RES_BLANK}, {RES_HEAD_WALUIGI, RES_BLANK}},
+    {{RES_HEAD_DK, RES_BLANK}, {RES_HEAD_YOSHI, RES_BLANK}, {RES_HEAD_PACMAN, RES_HEAD_MSPACMAN}, {RES_HEAD_BLINKY, RES_BLANK}, {RES_HEAD_MAMETCH, RES_BLANK}, {RES_BLANK, RES_BLANK}}
+};
 static const int kCharaGroups[2][6] = { { 0, 3, 4, 5, 2, 11 }, { 6, 7, 8, 10, 12, -1 } };
 static const float kCharaY[3] = {146.0f, 208.0f, 271.0f};
 static const int kCharaParams[5] = {0x13B9, 0x13BA, 0x13BB, 0x13BC, 0x13BD};
@@ -152,8 +155,8 @@ static inline void ProcessItemInput(clFlowCCItem *page) {
 }
 
 static inline void SetCharaGroupFrame(SpriteAnimHandle *group, const int &which, int index) {
-    group->SetAnimParamCached(0x1D23, kCharaFrames[which][index][0]);
-    group->SetAnimParamCached(0x1D24, kCharaFrames[which][index][1]);
+    group->SetAnimParamCached(RES_HEAD_MARIO, kCharaFrames[which][index][0]);
+    group->SetAnimParamCached(RES_HEAD_LUIGI, kCharaFrames[which][index][1]);
 }
 
 static inline void SetSpecialCharaCards(SpriteAnimHandle *group, int res) {

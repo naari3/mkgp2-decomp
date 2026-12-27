@@ -106,9 +106,9 @@ void clCSSceneAccoladeTA::Destroy() { delete this; }
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
-    Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, 0x152F, 0);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 154.0f, 1.25f, 1.0f, alpha, RES_TA_BAND, 0);
     Draw2D_SpriteAlpha(1, 254.0f, 32.0f, alpha, s_courseRes[g_cupId - 1][g_longRoundFlag], 0);
-    Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, 0x1530, 0);
+    Draw2D_SpriteAlpha(1, 173.0f, 132.0f, alpha, RES_TA_TIME, 0);
     for (int i = 0; i < 9; i++) {
         if (0.0f == k) {
             digits[i]->Start();
@@ -118,8 +118,8 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         digits[i]->Update();
         digits[i]->Draw();
     }
-    Draw2D_SpriteScaledAlpha(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
-    Draw2D_SpriteScaledAlpha(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, RES_TA_LINE, 1);
+    Draw2D_SpriteScaledAlpha(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, RES_TA_LINE, 1);
     const float *lx = &kLapX[isEnglishVersion()];
     const float *vx = &kValueX[isEnglishVersion()];
     if (rank >= 0) {
@@ -166,9 +166,9 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         }
     }
     if (rank == 0) {
-        Draw2D_SpriteAlpha(1, 298.0f, 363.0f, alpha, 0x153D, 0);
-        Draw2D_SpriteAlpha(1, 504.0f, 363.0f, alpha, 0x153E, 0);
-        Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, 0x153F, 0);
+        Draw2D_SpriteAlpha(1, 298.0f, 363.0f, alpha, RES_TA_BANNER, 0);
+        Draw2D_SpriteAlpha(1, 504.0f, 363.0f, alpha, RES_TA_BANNER_TIP, 0);
+        Draw2D_SpriteAlpha(1, 320.0f, 362.0f, alpha, RES_TA_NEW_COURSE_RECORD, 0);
     }
 }
 RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0), state(0), timer(0), done(0) {

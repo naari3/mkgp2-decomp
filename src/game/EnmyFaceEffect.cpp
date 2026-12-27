@@ -854,8 +854,8 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     pos.x = pos.y = pos.z = 0.0f;
     models[0] = new clNormal3D("it_j_00_rakugaki_pen.dat", 0);
     models[1] = new clNormal3D("it_v_02_pencil.dat", 0);
-    PreloadResource(0xC28);
-    PreloadResource(0xC49);
+    PreloadResource(RES_CP_CROWN);
+    PreloadResource(RES_CP_FACE_MARIO);
     PreloadResource(0xC32);
     PreloadResource(nameRes);
     PreloadResource(photoRes);

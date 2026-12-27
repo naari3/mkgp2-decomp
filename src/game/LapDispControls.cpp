@@ -8,11 +8,12 @@ static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530
 static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
 #include "game/types/clLapDisp.h"
 #include "game/SpriteHandle.h"
+#include "game/GameIds.h"
 clLapDisp::clLapDisp(int mode_, int layer_)
     : layer(layer_), state(STATE_WAIT), position(mode_), fade(new clFloatCounter),
       scale(new clFloatCounter), currentLap(0), currentLapFloor(1) {
-    PreloadResource(0xB3B);
-    PreloadResource(0xB3C);
+    PreloadResource(RES_CP_LAP);
+    PreloadResource(RES_CP_LAP_1);
     if (g_longRoundFlag == 1) {
         totalLaps = 6;
     } else {
@@ -22,7 +23,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
     scale->Set(1.0f, 1.2f, 4);
     ResCtrl res;
     res.Clear();
-    res.resId = 0xB3B;
+    res.resId = RES_CP_LAP;
     for (int i = 0; i < 3; ++i) {
         sprites[i] = res.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(sprites[i], 0);

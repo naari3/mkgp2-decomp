@@ -39,7 +39,7 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
         }
     }
     PreloadResource(resource);
-    PreloadResource(0xc28);
+    PreloadResource(RES_CP_CROWN);
     PreloadResource(texture);
     ResCtrl res;
     res.Clear();
@@ -61,7 +61,7 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
         sprites[1] = res.CreateHandle(layer);
     }
     res.Clear();
-    res.resId = 0xc28;
+    res.resId = RES_CP_CROWN;
     sprites[3] = res.CreateHandle(layer);
     for (int i = 0; i < 4; ++i) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
@@ -122,9 +122,9 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
 clFRnkDisp::clFRnkDisp(int layer_)
     : layer(layer_), phase(PHASE_WAIT), hudRow(1), faceRank(0), faceEffect(0), fade(new clFloatCounter),
       scale(new clFloatCounter), render(0), state(STATE_IDLE), selected(0), x(0.0f), y(0.0f), vx(0.0f), vy(0.0f) {
-    PreloadResource(0xc2f);
-    PreloadResource(0xc30);
-    PreloadResource(0xc31);
+    PreloadResource(RES_CP_SWIRL);
+    PreloadResource(RES_CP_SPLASH);
+    PreloadResource(RES_CP_DROP);
     fade->Set(440.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     if (CardRwAvailable_Get() && !CardRwOff_Get() && Sci2Card_IsCardInReader()) {

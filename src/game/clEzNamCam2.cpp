@@ -168,11 +168,11 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     PreloadResource(0x50C);
     PreloadResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
-        PreloadResource(0x50D);
+        PreloadResource(RES_NAMCAM_CAMERA_UNAVAILABLE);
         PreloadResource(kNamCamModes[whichPlayer][0]);
         PreloadResource(kNamCamIcons[whichPlayer][0]);
     } else {
-        PreloadResource(0x1A7);
+        PreloadResource(RES_NAMCAM_CAMERA_UNAVAILABLE_E);
         PreloadResource(kNamCamModes[whichPlayer][1]);
         PreloadResource(kNamCamIcons[whichPlayer][1]);
     }
@@ -228,11 +228,11 @@ clEzNamCam2::~clEzNamCam2() {
     ReleaseResource(0x50C);
     ReleaseResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
-        ReleaseResource(0x50D);
+        ReleaseResource(RES_NAMCAM_CAMERA_UNAVAILABLE);
         ReleaseResource(kNamCamModes[player][0]);
         ReleaseResource(kNamCamIcons[player][0]);
     } else {
-        ReleaseResource(0x1A7);
+        ReleaseResource(RES_NAMCAM_CAMERA_UNAVAILABLE_E);
         ReleaseResource(kNamCamModes[player][1]);
         ReleaseResource(kNamCamIcons[player][1]);
     }

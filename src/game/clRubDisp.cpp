@@ -11,6 +11,7 @@
 
 #include "game/FlowCountdown.h"
 #include "game/SpriteHandle.h"
+#include "game/GameIds.h"
 
 extern "C" {
 extern const int kItemBannerResIds[4][2];
@@ -278,17 +279,17 @@ void clRubBack::Update() {
 
 clRubDisp::clRubDisp() : icon(new clRubMark), flash(new clRubBack) {
     if (isEnglishVersion() == 0) {
-        PreloadResource(0x1557);
+        PreloadResource(RES_POP_HIT_THE_RIVAL);
     } else {
-        PreloadResource(0xD77);
+        PreloadResource(RES_POP_HIT_THE_RIVAL_E);
     }
 }
 
 clRubDisp::~clRubDisp() {
     if (isEnglishVersion() == 0) {
-        ReleaseResource(0x1557);
+        ReleaseResource(RES_POP_HIT_THE_RIVAL);
     } else {
-        ReleaseResource(0xD77);
+        ReleaseResource(RES_POP_HIT_THE_RIVAL_E);
     }
 }
 

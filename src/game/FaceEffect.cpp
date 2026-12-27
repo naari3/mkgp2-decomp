@@ -423,9 +423,9 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     i40 = 0;
     model = 0;
     alpha = 0.0f;
-    PreloadResource(0xC2F);
-    PreloadResource(0xC30);
-    PreloadResource(0xC31);
+    PreloadResource(RES_CP_SWIRL);
+    PreloadResource(RES_CP_SPLASH);
+    PreloadResource(RES_CP_DROP);
     PreloadResource(0xC6C);
     model = new clNormal3D("it_v_02_pencil.dat", 0);
     model->SetJObjFlagsAll(0x200);
@@ -438,9 +438,9 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
 
 clFaceEffect::~clFaceEffect() {
     ReleaseResource(0x540);
-    ReleaseResource(0xC2F);
-    ReleaseResource(0xC30);
-    ReleaseResource(0xC31);
+    ReleaseResource(RES_CP_SWIRL);
+    ReleaseResource(RES_CP_SPLASH);
+    ReleaseResource(RES_CP_DROP);
     if (model) {
         delete model;
         model = 0;
