@@ -216,6 +216,8 @@ extern "C++" void PathManager::RefreshFinishPositions()
 /* One sixtieth of a second: the time a frame adds to a lap. */
 #define FRAME_TIME (1.0f / 60.0f)
 
+#include "game/MathInline.h"
+
 /* ASSUMED: a function of its own that the linker dropped (every caller has
  * it inline). The unit's pool has the square root's 0.5 and 3.0 in front of
  * the constants PathManager_UpdateAll uses first (1/60, 1.0f), although the
@@ -228,18 +230,7 @@ float ParticipantDistance(UpdateManager *a, UpdateManager *b)
     dx = *a->entries[0].px-*b->entries[0].px;
     dz = *a->entries[0].pz-*b->entries[0].pz;
     /* Square Y before the fused X term, as in the original. */
-    dy = (dx*dx + dy*dy) + dz*dz;
-    if (dy > 0.0f) {
-        double guess = __frsqrte(dy);
-        guess = 0.5*guess*(3.0-dy*(guess*guess));
-        guess = 0.5*guess*(3.0-dy*(guess*guess));
-        guess = 0.5*guess*(3.0-dy*(guess*guess));
-        {
-            volatile float rounded = (float)(dy*guess);
-            dy = rounded;
-        }
-    }
-    return dy;
+    return MathInline_sqrtf((dx*dx + dy*dy) + dz*dz);
 }
 
 /* fakematch (byte offset): the other kart's entry is reached as
