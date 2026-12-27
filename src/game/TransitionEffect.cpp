@@ -139,18 +139,6 @@ static inline void ScreenVertexFormat(bool textured)
         GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     }
 }
-static inline void ScreenColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
-{
-    *(volatile unsigned char *)0xCC008000 = r;
-    *(volatile unsigned char *)0xCC008000 = g;
-    *(volatile unsigned char *)0xCC008000 = b;
-    *(volatile unsigned char *)0xCC008000 = a;
-}
-static inline void ScreenPosition(float x, float y)
-{
-    *(volatile float *)0xCC008000 = x;
-    *(volatile float *)0xCC008000 = y;
-}
 static inline void RestoreScreenChannel()
 {
     GXSetChanCtrl(GX_COLOR0A0, GX_ENABLE, GX_SRC_VTX, GX_SRC_VTX,
@@ -193,14 +181,14 @@ static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned cha
     y0 = -240.0f;
     x1 = 320.0f;
     y1 = 240.0f;
-    ScreenPosition(x0, y0);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y0);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y1);
-    ScreenColor(r,g,b,a);
-    ScreenPosition(x0, y1);
-    ScreenColor(r,g,b,a);
+    GXPosition2f32(x0, y0);
+    GXColor4u8(r,g,b,a);
+    GXPosition2f32(x1, y0);
+    GXColor4u8(r,g,b,a);
+    GXPosition2f32(x1, y1);
+    GXColor4u8(r,g,b,a);
+    GXPosition2f32(x0, y1);
+    GXColor4u8(r,g,b,a);
 }
 static inline void ScreenTableQuad(float ox, float oy)
 {
@@ -225,9 +213,9 @@ static inline void ScreenTableQuad(float ox, float oy)
     };
     TransitionTextureVertex *v = verts;
     for (int i = 0; i < 16; ++i) {
-        ScreenPosition((v[0].x - 320.0f) + ox, (v[0].y - 240.0f) + oy);
-        *(volatile unsigned int *)0xCC008000 = v[0].color;
-        ScreenPosition(0.0015625f * v[0].u, 0.0020833334f * v[0].v);
+        GXPosition2f32((v[0].x - 320.0f) + ox, (v[0].y - 240.0f) + oy);
+        GXColor1u32(v[0].color);
+        GXTexCoord2f32(0.0015625f * v[0].u, 0.0020833334f * v[0].v);
         ++v;
     }
 }
@@ -384,9 +372,9 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *
     float ox = 0.0f, oy = 0.0f;
     for (int i = 0; i < 16; ++i) {
         TransitionTextureVertex *v = &verts[i];
-        ScreenPosition((v->x - 320.0f) + ox, (v->y - 240.0f) + oy);
-        *(volatile unsigned int *)0xCC008000 = v->color;
-        ScreenPosition(0.0015625f * v->u, 0.0020833334f * v->v);
+        GXPosition2f32((v->x - 320.0f) + ox, (v->y - 240.0f) + oy);
+        GXColor1u32(v->color);
+        GXTexCoord2f32(0.0015625f * v->u, 0.0020833334f * v->v);
     }
     RestoreScreenChannel();
 }
@@ -441,18 +429,18 @@ extern "C" void TransitionEffect_RenderPass(clScreenEffect *self, int pass)
         x1 = 320.0f;
         t1 = 1.0f;
         y1 = 240.0f;
-        ScreenPosition(x0, y0);
-        ScreenColor(255,255,255,fadeAlpha);
-        ScreenPosition(t0, t0);
-        ScreenPosition(x1, y0);
-        ScreenColor(255,255,255,fadeAlpha);
-        ScreenPosition(t1, t0);
-        ScreenPosition(x1, y1);
-        ScreenColor(255,255,255,fadeAlpha);
-        ScreenPosition(t1, t1);
-        ScreenPosition(x0, y1);
-        ScreenColor(255,255,255,fadeAlpha);
-        ScreenPosition(t0, t1);
+        GXPosition2f32(x0, y0);
+        GXColor4u8(255,255,255,fadeAlpha);
+        GXTexCoord2f32(t0, t0);
+        GXPosition2f32(x1, y0);
+        GXColor4u8(255,255,255,fadeAlpha);
+        GXTexCoord2f32(t1, t0);
+        GXPosition2f32(x1, y1);
+        GXColor4u8(255,255,255,fadeAlpha);
+        GXTexCoord2f32(t1, t1);
+        GXPosition2f32(x0, y1);
+        GXColor4u8(255,255,255,fadeAlpha);
+        GXTexCoord2f32(t0, t1);
         RestoreScreenChannel();
         break;
     }
@@ -473,14 +461,14 @@ extern "C" void TransitionEffect_RenderPass(clScreenEffect *self, int pass)
         y0 = -240.0f;
         x1 = 320.0f;
         y1 = 240.0f;
-        ScreenPosition(x0, y0);
-        *(volatile unsigned int *)0xCC008000 = 255;
-        ScreenPosition(x1, y0);
-        *(volatile unsigned int *)0xCC008000 = 255;
-        ScreenPosition(x1, y1 - payload->radius);
-        *(volatile unsigned int *)0xCC008000 = 0;
-        ScreenPosition(x0, y1 - payload->radius);
-        *(volatile unsigned int *)0xCC008000 = 0;
+        GXPosition2f32(x0, y0);
+        GXColor1u32(255);
+        GXPosition2f32(x1, y0);
+        GXColor1u32(255);
+        GXPosition2f32(x1, y1 - payload->radius);
+        GXColor1u32(0);
+        GXPosition2f32(x0, y1 - payload->radius);
+        GXColor1u32(0);
         RestoreScreenChannel();
         break;
     }
