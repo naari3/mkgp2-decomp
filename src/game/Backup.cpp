@@ -692,9 +692,9 @@ static inline void SnapshotBootBackup() {
     g_backupShadowCopy.large = g_backupData.large;
     g_backupShadowCopy.tail = g_backupData.tail;
 }
-/* fakematch (byte offset): byte 0x2A is BootHead::debugDisplay. natural: a BootBackup * argument and backup->head.debugDisplay = 0. 12-27, lane 1: that changes the code; so does g_backupData.head.debugDisplay = 0 written in GameBoot_Init (both store through r30, the address kept from earlier, where the target loads g_backupData's address afresh into r4 and passes that same register to BackupWriteSlot1). */
-static inline void FinishBootBackup(char *backup) {
-    backup[0x2a] = 0;
+/* The record goes in as void *, the type BackupWriteSlot1 has in the SDK. */
+static inline void FinishBootBackup(void *backup) {
+    ((BootBackup *)backup)->head.debugDisplay = 0;
     if (g_backupAvailable && g_backupBusy == 0) {
         BackupWriteSlot1(0, (BootBackup *)backup);
         SnapshotBootBackup();
@@ -728,7 +728,7 @@ extern "C" void GameBoot_Init() {
     } else CreditMgr_ResetState(0);
     SnapshotBootBackup();
     PcbIdToIpAndModify(0);
-    FinishBootBackup((char *)&g_backupData);
+    FinishBootBackup(&g_backupData);
     /* __TIME__ and __DATE__ of the original build. */
     g_buildTime = "20:29:25";
     g_buildDate = "Feb  6 2007";
