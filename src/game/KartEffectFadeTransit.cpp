@@ -9,7 +9,7 @@ extern "C" {
 void ShadowBillboard_SetHeightOffset(clPlayCamera *camera, float offset);
 void ShadowBillboard_BeginFadeCleanup(clPlayCamera *camera);
 void ShadowBillboard_BeginBoostScale(clPlayCamera *camera);
-extern struct clScreenEffect *g_screenEffect;
+#include "game/types/clScreenEffect.h"
 }
 
 /* ASSUMED: a function the linker dropped. The unit's literal pool starts

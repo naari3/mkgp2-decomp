@@ -12528,12 +12528,12 @@
   },
   "src/game/KartEffectFadeTransit.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@45": "@etb_8000754C",
-    "@46": "@eti_800206E4",
-    "@84": "@etb_80007554",
-    "@85": "@eti_800206F0",
-    "@100": "@etb_8000755C",
-    "@101": "@eti_800206FC"
+    "@62": "@etb_8000754C",
+    "@63": "@eti_800206E4",
+    "@101": "@etb_80007554",
+    "@102": "@eti_800206F0",
+    "@117": "@etb_8000755C",
+    "@118": "@eti_800206FC"
   },
   "src/game/sprite/Sprite.cpp": {
     "@657": "@etb_80012980",
