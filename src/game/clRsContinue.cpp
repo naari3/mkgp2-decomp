@@ -235,7 +235,7 @@ void clRsContinueBT::Start(int route) {
             break;
         case ROUTE_CARD:
             SetLocalPcbRole(0);
-            SetSyncTarget(0x33);
+            SetSyncTarget(SYNC_TO_CARD);
             child = clRsCard_Create();
             break;
         default:

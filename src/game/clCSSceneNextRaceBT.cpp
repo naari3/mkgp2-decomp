@@ -42,7 +42,7 @@ void clCSSceneNextRaceBT::Update() {
     }
     if (count < 30) {
         if (++count == 30) {
-            SetSyncTarget(0x32);
+            SetSyncTarget(SYNC_NEXT_RACE);
         }
     }
     bool pressed;
@@ -146,7 +146,7 @@ void clCSSceneNextRaceBT::Update() {
             g_continueChosen = 1;
             UiSE_Decide2();
             if (joined == 1) {
-                SetSyncTarget(0xD);
+                SetSyncTarget(FLOW_CHARA);
                 SetLocalPcbRole(0);
                 g_continueAsBattleGuest = 0;
             }
@@ -269,7 +269,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     scrollMin = -text->cursorX;
     text->tm()->SetAlign(0);
     text->tm()->ApplyAlign();
-    SetSyncTarget(0x31);
+    SetSyncTarget(FLOW_ENTRY_BT);
     SetLocalPcbRole(5);
     PlayStats_IncPlayCount();
 }

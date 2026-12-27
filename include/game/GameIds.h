@@ -109,6 +109,19 @@ enum RaceSyncStep {
     SYNC_RACE_EXIT = 0x2D
 };
 
+/* The sync targets of the scenes after a race, named after the scenes that
+ * set them: the coin mileage scene waits for the peers; the player goes on
+ * to the next linked race; the player goes to the card menu; the player's
+ * play is over (game over, continue declined, a challenge minigame
+ * finished). The continue screens of a linked game set FLOW_ENTRY_BT.
+ * clCSPartsContPlayerBT also reads 0x2E, which no unit of the game sets. */
+enum ResultSyncTarget {
+    SYNC_COIN_MILAGE = 0x2F,
+    SYNC_NEXT_RACE = 0x32,
+    SYNC_TO_CARD = 0x33,
+    SYNC_PLAY_END = 0x34
+};
+
 /* Sync targets outside the flow and the race: the service (test) menu is
  * open (ServiceButton_Handler does nothing then), and the boot PCB check
  * is shown. */

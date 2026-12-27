@@ -84,18 +84,18 @@ static inline int QuerySlotTeam(int i) {
     int t = 0;
     int syncRole = PcbSyncTable_Ptr()[i + 4];
     if (syncRole == role) {
-        if (PcbSlot_GetSceneByIndex(i) == 0x2D || PcbSlot_GetSceneByIndex(i) == 0x2E ||
-            PcbSlot_GetSceneByIndex(i) == 0x2F) {
+        if (PcbSlot_GetSceneByIndex(i) == SYNC_RACE_EXIT || PcbSlot_GetSceneByIndex(i) == 0x2E ||
+            PcbSlot_GetSceneByIndex(i) == SYNC_COIN_MILAGE) {
             t = 1;
         }
-        if (PcbSlot_GetSceneByIndex(i) == 0x31) {
+        if (PcbSlot_GetSceneByIndex(i) == FLOW_ENTRY_BT) {
             t = 1;
         }
-        if (PcbSlot_GetSceneByIndex(i) == 0x32) {
+        if (PcbSlot_GetSceneByIndex(i) == SYNC_NEXT_RACE) {
             t = 2;
         }
     }
-    if (PcbSlot_GetSceneByIndex(i) == 0x30) {
+    if (PcbSlot_GetSceneByIndex(i) == FLOW_FIGURE_BT) {
         t = 3;
     }
     return t;

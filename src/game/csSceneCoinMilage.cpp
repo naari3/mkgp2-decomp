@@ -1481,7 +1481,7 @@ void clCSSceneCoinMilage::Update() {
         StateNext();
         break;
     case STATE_SYNC:
-        SetSyncTarget(0x2F);
+        SetSyncTarget(SYNC_COIN_MILAGE);
         if (IsSyncReached() == 1) {
             timer = 0;
             wait = 0;

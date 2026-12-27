@@ -387,7 +387,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
     CardSession_AbortForService();
     CardSession_Start(0);
     if (g_gameMode == GAMEMODE_VS) {
-        SetSyncTarget(0x31);
+        SetSyncTarget(FLOW_ENTRY_BT);
         PcbRole_PromoteToClientConfirmed(
             REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
         PCBComm_PromoteToClientConfirmed();

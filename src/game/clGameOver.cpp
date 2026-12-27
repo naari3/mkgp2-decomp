@@ -39,7 +39,7 @@ void *GetDisplayContext(int);
 }
 
 clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
-    SetSyncTarget(0x34);
+    SetSyncTarget(SYNC_PLAY_END);
     g_gameOverReturned = 1;
     ProcessSystemTick(0);
     PlayStats_EndPlaySession();
