@@ -928,11 +928,6 @@ extern OSTime g_voiceStreamTime;
 
 extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void);
 
-typedef struct VoiceInitBss {
-    VoiceQueueEntry queue[64];
-    int speaker[4];
-    RaceEntry entries[8];
-} VoiceInitBss;
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 extern unsigned char g_voiceSpareFlag;
