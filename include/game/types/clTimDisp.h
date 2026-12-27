@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLTIMDISP_H
 #define GAME_TYPES_CLTIMDISP_H
 
-/* clTimDisp: the speed gauge of the race HUD (game/SpeedHud.cpp). */
+/* clTimDisp: the speed gauge of the race HUD (game/clTimDisp.cpp). */
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }

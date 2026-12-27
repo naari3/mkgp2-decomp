@@ -8,7 +8,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 struct clRubMark;
 struct clRubBack;
 
-/* The item roulette banner, KartDriver::rubDisp (ItemBanner.cpp): the item
+/* The item roulette banner, KartDriver::rubDisp (clRubDisp.cpp): the item
  * icon and its flash behind it. */
 struct clRubDisp {
     virtual ~clRubDisp();

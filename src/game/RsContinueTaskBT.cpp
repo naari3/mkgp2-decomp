@@ -9,7 +9,7 @@
  *
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
  * its vtable (bridged to __vt__18clRsContinueTaskBT) and RTTI. It
- * reuses CoinCounter from ContinueScene.cpp out of line and waits for the
+ * reuses CoinCounter from RsContinue00.cpp out of line and waits for the
  * host PCB through a clCSPartsContPlayerBT.
  */
 
@@ -26,7 +26,7 @@ typedef clInputInterface InputPlayer;
 
 #include "game/types/CourseBanner.h"
 
-/* The countdown length constant (see ContinueScene.cpp, g_continueTimerStart):
+/* The countdown length constant (see RsContinue00.cpp, g_continueTimerStart):
  * a dynamic const, so the file ends with its static initializer. Nothing in
  * this file reads its copy and the original kept it all the same (probably a
  * constant of a header both continue screens include). */

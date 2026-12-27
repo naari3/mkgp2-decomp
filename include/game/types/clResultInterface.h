@@ -6,7 +6,7 @@
  * (clResultType00 GP, clResultType01 time attack, clResultType02 battle;
  * types/clResultType0N.h). It runs one result scene at a time in child:
  * Enter(state) starts the scene for a state, Leave(state) closes it and
- * picks the next. Methods in game/RaceHudDraw.cpp.
+ * picks the next. Methods in game/clResultInterface.cpp.
  *
  * clCardErrCheck is a private base (the card error task list), so the
  * public RTTI ancestry leaves it out, as for clMnSystem.

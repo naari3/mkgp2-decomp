@@ -3036,7 +3036,7 @@ game/clEnemyItemDegu.cpp:
 	.sbss       start:0x806D1918 end:0x806D1920
 	.sdata2     start:0x806DA3D8 end:0x806DA3E0
 
-game/ThinkBoxCreate.cpp:
+game/clEnemyThinkBox.cpp:
 	extab       start:0x80016AB8 end:0x80016BDC
 	extabindex  start:0x800289AC end:0x80028AA8
 	.text       start:0x801E93AC end:0x801EC404
@@ -3072,7 +3072,7 @@ game/clEzMenu.cpp:
 game/autodata/sdata2_806DA570.c:
 	.sdata2     start:0x806DA570 end:0x806DA600
 
-game/NamCamFlow.cpp:
+game/clEzNamCam2.cpp:
 	extab       start:0x80016FB4 end:0x800173D8
 	extabindex  start:0x80028D24 end:0x80028E44
 	.text       start:0x801F2B70 end:0x801F4EB0
@@ -3423,7 +3423,7 @@ game/clCGameDN.cpp:
 	.sdata2     start:0x806DAD68 end:0x806DAE18
 	.sbss2      start:0x806DCF60 end:0x806DCF70
 
-game/CoinChallenge.cpp:
+game/clCGameYI.cpp:
 	extab       start:0x8001A194 end:0x8001A318
 	extabindex  start:0x80029FA8 end:0x80029FE4
 	.text       start:0x802143E4 end:0x80215508
@@ -3578,7 +3578,7 @@ game/clCSSceneNextRaceGP.cpp:
 	.sdata      start:0x806D0530 end:0x806D0540
 	.sdata2     start:0x806DB3D0 end:0x806DB3E0
 
-game/clDNBress.cpp:
+game/dnBress.cpp:
 	extab       start:0x8001BA88 end:0x8001BB78
 	extabindex  start:0x8002A6BC end:0x8002A71C
 	.text       start:0x80226954 end:0x802280F8
@@ -3714,7 +3714,7 @@ game/clFlowItem.cpp:
 	.sbss       start:0x806D1A88 end:0x806D1A90
 	.sdata2     start:0x806DB888 end:0x806DB970
 
-game/KartChoice.cpp:
+game/clFRnkDisp.cpp:
 	extab       start:0x8001C938 end:0x8001CA3C
 	extabindex  start:0x8002ACC8 end:0x8002AD34
 	.text       start:0x8023B318 end:0x8023C394
@@ -3723,7 +3723,7 @@ game/KartChoice.cpp:
 	.sdata      start:0x806D0798 end:0x806D07B0
 	.sdata2     start:0x806DB970 end:0x806DB9A8
 
-game/KartChoiceFinish.cpp:
+game/clGameOver.cpp:
 	extab       start:0x8001CA3C end:0x8001CAAC
 	extabindex  start:0x8002AD34 end:0x8002AD70
 	.text       start:0x8023C394 end:0x8023C8B0
@@ -3845,7 +3845,7 @@ game/clRecDisp.cpp:
 	.sdata      start:0x806D0860 end:0x806D0878
 	.sdata2     start:0x806DBF28 end:0x806DBF58
 
-game/RaceHudTransition.cpp:
+game/clResult.cpp:
 	extab       start:0x8001DA54 end:0x8001DAFC
 	extabindex  start:0x8002B31C end:0x8002B34C
 	.text       start:0x80248028 end:0x802483B4
@@ -3853,7 +3853,7 @@ game/RaceHudTransition.cpp:
 	.data       start:0x804EEAE0 end:0x804EEB00
 	.sdata      start:0x806D0878 end:0x806D0888
 
-game/HudFlow.cpp:
+game/clResultType00.cpp:
 	extab       start:0x8001DAFC end:0x8001DB48
 	extabindex  start:0x8002B34C end:0x8002B388
 	.text       start:0x802483B4 end:0x80248904
@@ -3861,7 +3861,7 @@ game/HudFlow.cpp:
 	.data       start:0x804EEB00 end:0x804EEB84
 	.sdata      start:0x806D0888 end:0x806D08A0
 
-game/HudResultFlow.cpp:
+game/clResultType01.cpp:
 	extab       start:0x8001DB48 end:0x8001DB94
 	extabindex  start:0x8002B388 end:0x8002B3C4
 	.text       start:0x80248904 end:0x80248CEC
@@ -3869,7 +3869,7 @@ game/HudResultFlow.cpp:
 	.data       start:0x804EEB88 end:0x804EEC0C
 	.sdata      start:0x806D08A0 end:0x806D08B8
 
-game/HudAlternate.cpp:
+game/clResultType02.cpp:
 	extab       start:0x8001DB94 end:0x8001DBE0
 	extabindex  start:0x8002B3C4 end:0x8002B400
 	.text       start:0x80248CEC end:0x80249054
@@ -3877,7 +3877,7 @@ game/HudAlternate.cpp:
 	.data       start:0x804EEC10 end:0x804EEC94
 	.sdata      start:0x806D08B8 end:0x806D08D0
 
-game/RaceHudDraw.cpp:
+game/clResultInterface.cpp:
 	extab       start:0x8001DBE0 end:0x8001DC50
 	extabindex  start:0x8002B400 end:0x8002B430
 	.text       start:0x80249054 end:0x802494BC
@@ -3911,7 +3911,7 @@ game/CardPrintFlow.cpp:
 	.sbss       start:0x806D1AA0 end:0x806D1AB8
 	.sdata2     start:0x806DBFA0 end:0x806DBFC8
 
-game/SceneRoleTransitions.cpp:
+game/clRsContinue.cpp:
 	extab       start:0x8001E26C end:0x8001E570
 	extabindex  start:0x8002B52C end:0x8002B610
 	.text       start:0x8024BE64 end:0x8024CFE8
@@ -3920,7 +3920,7 @@ game/SceneRoleTransitions.cpp:
 	.sdata      start:0x806D0940 end:0x806D0970
 	.sdata2     start:0x806DBFC8 end:0x806DBFE0
 
-game/ContinueScene.cpp:
+game/RsContinue00.cpp:
 	extab       start:0x8001E570 end:0x8001E78C
 	extabindex  start:0x8002B610 end:0x8002B700
 	.text       start:0x8024CFE8 end:0x8024E344
@@ -3931,7 +3931,7 @@ game/ContinueScene.cpp:
 	.sbss       start:0x806D1AB8 end:0x806D1AC0
 	.sdata2     start:0x806DBFE0 end:0x806DC038
 
-game/BattleContinueScene.cpp:
+game/RsContinueTaskBT.cpp:
 	extab       start:0x8001E78C end:0x8001E958
 	extabindex  start:0x8002B700 end:0x8002B778
 	.text       start:0x8024E344 end:0x8024F40C
@@ -3951,7 +3951,7 @@ game/RoundResult.cpp:
 	.sdata      start:0x806D09C8 end:0x806D09D0
 	.sbss       start:0x806D1AC8 end:0x806D1AD0
 
-game/ItemBanner.cpp:
+game/clRubDisp.cpp:
 	extab       start:0x8001E988 end:0x8001EBD4
 	extabindex  start:0x8002B7A8 end:0x8002B838
 	.text       start:0x8024F618 end:0x802506F8
@@ -3961,7 +3961,7 @@ game/ItemBanner.cpp:
 	.sdata2     start:0x806DC088 end:0x806DC0A8
 	.sbss2      start:0x806DCF70 end:0x806DCF78
 
-game/KartAlertPanel.cpp:
+game/clRubStar.cpp:
 	extab       start:0x8001EBD4 end:0x8001EC90
 	extabindex  start:0x8002B838 end:0x8002B874
 	.text       start:0x802506F8 end:0x80250F34
@@ -3970,7 +3970,7 @@ game/KartAlertPanel.cpp:
 	.sdata      start:0x806D09E8 end:0x806D09F0
 	.sdata2     start:0x806DC0A8 end:0x806DC0F8
 
-game/RacePopups.cpp:
+game/clStartNum.cpp:
 	extab       start:0x8001EC90 end:0x8001EE38
 	extabindex  start:0x8002B874 end:0x8002B910
 	.text       start:0x80250F34 end:0x80251CD0
@@ -3979,7 +3979,7 @@ game/RacePopups.cpp:
 	.sdata      start:0x806D09F0 end:0x806D0A10
 	.sdata2     start:0x806DC0F8 end:0x806DC118
 
-game/SpeedHud.cpp:
+game/clTimDisp.cpp:
 	extab       start:0x8001EE38 end:0x8001EF8C
 	extabindex  start:0x8002B910 end:0x8002B940
 	.text       start:0x80251CD0 end:0x802529C8
@@ -3988,7 +3988,7 @@ game/SpeedHud.cpp:
 	.sdata      start:0x806D0A10 end:0x806D0A20
 	.sdata2     start:0x806DC118 end:0x806DC140
 
-game/TitleNameHudUpdate.cpp:
+game/clTitleDisp2.cpp:
 	extab       start:0x8001EF8C end:0x8001F078
 	extabindex  start:0x8002B940 end:0x8002B988
 	.text       start:0x802529C8 end:0x80253294

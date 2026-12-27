@@ -371,7 +371,7 @@ struct KeyLabel {
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
 
 /* The head of .rodata: a zero vector, then the tables of two shared headers
- * (nothing here reads them; CardCreditFlow.cpp and ContinueScene.cpp have
+ * (nothing here reads them; CardCreditFlow.cpp and RsContinue00.cpp have
  * them too), then the name entry's tables. */
 static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/shared_param_table.h"

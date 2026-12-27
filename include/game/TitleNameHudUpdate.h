@@ -10,7 +10,7 @@ struct HudPart;
 extern "C" {
 #endif
 
-#ifndef TITLENAMEHUDUPDATE_OWNER /* the callers' view; TitleNameHudUpdate.cpp defines it as `clTitleDisp2 *clTitleDisp2_Create(int layer)` */
+#ifndef TITLENAMEHUDUPDATE_OWNER /* the callers' view; clTitleDisp2.cpp defines it as `clTitleDisp2 *clTitleDisp2_Create(int layer)` */
 struct HudPart *clTitleDisp2_Create(int layer);
 #endif
 void clTitleDisp2_Load(void);

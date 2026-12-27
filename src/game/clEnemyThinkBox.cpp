@@ -73,7 +73,7 @@ __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __s
 C_REGION_END
 #pragma cplusplus reset
 
-/* ==== game/ThinkBoxCreate.cpp (0x801ebf48) ==== */
+/* ==== game/clEnemyThinkBox.cpp (0x801ebf48) ==== */
 #include "game/types/size_t.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/AIItemSlot.h"

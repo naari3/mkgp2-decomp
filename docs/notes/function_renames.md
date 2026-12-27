@@ -3471,3 +3471,23 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 3: HudManager::SetSpeed -> SetTimeLeft (SetTimeLeft__10HudManagerFf; every caller passes g_raceTimeRemaining to clTimDisp), HudManager::SetLapScale -> SetLapTime (SetLapTime__10HudManagerFf; g_currentLapTime to clRecDisp), member lapScale -> lapTime.
 - 2026-12-27 lane 3: g_humanPlayerCount -> g_raceRewardItem (set from CardReward_GetItem / the battle sync's commonItem / clEzTop's default item; ItemShowcase shows that item).
 - 2026-12-27 lane 2: RankSlot::active / enabled are KartDriver::localPlayer and the finished flag (KartDriver_RecordFinishRank) -> localPlayer / finished (RankSlot_AppendOrUpdate params too); clCSSceneAccolade::playerActive (rank slot 0's) -> winnerIsLocal.
+- 2026-12-27 lane 3: file renames (mkgp2-pc patches apply by path), old -> new under src/:
+  game/ContinueScene.cpp -> game/RsContinue00.cpp
+  game/BattleContinueScene.cpp -> game/RsContinueTaskBT.cpp
+  game/clDNBress.cpp -> game/dnBress.cpp
+  game/KartChoiceFinish.cpp -> game/clGameOver.cpp
+  game/KartChoice.cpp -> game/clFRnkDisp.cpp
+  game/HudFlow.cpp -> game/clResultType00.cpp
+  game/HudResultFlow.cpp -> game/clResultType01.cpp
+  game/HudAlternate.cpp -> game/clResultType02.cpp
+  game/RaceHudTransition.cpp -> game/clResult.cpp
+  game/RaceHudDraw.cpp -> game/clResultInterface.cpp
+  game/SceneRoleTransitions.cpp -> game/clRsContinue.cpp
+  game/ItemBanner.cpp -> game/clRubDisp.cpp
+  game/KartAlertPanel.cpp -> game/clRubStar.cpp
+  game/RacePopups.cpp -> game/clStartNum.cpp
+  game/SpeedHud.cpp -> game/clTimDisp.cpp
+  game/TitleNameHudUpdate.cpp -> game/clTitleDisp2.cpp
+  game/NamCamFlow.cpp -> game/clEzNamCam2.cpp
+  game/ThinkBoxCreate.cpp -> game/clEnemyThinkBox.cpp
+  game/CoinChallenge.cpp -> game/clCGameYI.cpp
