@@ -1007,8 +1007,8 @@ OSTime g_goalCloseCallTime;
 
 /* ---- the unit's functions ---- */
 short RaceVoice_RemapVoiceId(short id);
-float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k);
-float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k);
+float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other);
+float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other);
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry);
 RaceEntry *RaceVoice_FindEntryByPlayer(int player);
 void RaceVoice_TickHitCallMode1(void);
@@ -4419,25 +4419,29 @@ unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     return 0;
 }
 
-float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k) {
+/* The ground distance from self to other when other is behind self, not more
+ * than about 53 degrees off its axis and within 500; -1 otherwise, also for
+ * self itself and karts the item bus hides. KartDistanceAhead is the same
+ * in front, within 900. */
+float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     float *m;
     float dist;
-    float d;
-    float e;
-    Vec a;
-    Vec b;
+    float sideDot;
+    float fwdDot;
+    Vec side;
+    Vec fwd;
     Vec v;
-    if (self == k) {
+    if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(k->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(other->itemBus, 0x80)) {
         return -1.0f;
     }
-    if ((k->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
         return -1.0f;
     }
     m = KartDriver_GetKartRootMtx(self);
-    KartDriver_GetJointPosition(k, -1, &v);
+    KartDriver_GetJointPosition(other, -1, &v);
     v.x -= m[3];
     v.y = 0.0f;
     v.z -= m[11];
@@ -4445,46 +4449,46 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k) {
     if (PSVECMag(&v) > 500.0f) {
         return -1.0f;
     }
-    a.x = m[0];
-    a.y = 0.0f;
-    a.z = m[8];
-    b.x = m[2];
-    b.y = 0.0f;
-    b.z = m[10];
+    side.x = m[0];
+    side.y = 0.0f;
+    side.z = m[8];
+    fwd.x = m[2];
+    fwd.y = 0.0f;
+    fwd.z = m[10];
     PSVECNormalize(&v, &v);
-    PSVECNormalize(&a, &a);
-    PSVECNormalize(&b, &b);
-    d = PSVECDotProduct(&a, &v);
-    e = PSVECDotProduct(&b, &v);
-    if (e > 0.0f) {
+    PSVECNormalize(&side, &side);
+    PSVECNormalize(&fwd, &fwd);
+    sideDot = PSVECDotProduct(&side, &v);
+    fwdDot = PSVECDotProduct(&fwd, &v);
+    if (fwdDot > 0.0f) {
         return -1.0f;
     }
-    d = (float)__fabs(d);
-    if (d > 0.8f) {
+    sideDot = (float)__fabs(sideDot);
+    if (sideDot > 0.8f) {
         return -1.0f;
     }
     return dist;
 }
 
-float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
+float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     float *m;
     float dist;
-    float d;
-    float e;
-    Vec a;
-    Vec b;
+    float sideDot;
+    float fwdDot;
+    Vec side;
+    Vec fwd;
     Vec v;
-    if (self == k) {
+    if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(k->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(other->itemBus, 0x80)) {
         return -1.0f;
     }
-    if ((k->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
         return -1.0f;
     }
     m = KartDriver_GetKartRootMtx(self);
-    KartDriver_GetJointPosition(k, -1, &v);
+    KartDriver_GetJointPosition(other, -1, &v);
     v.x -= m[3];
     v.y = 0.0f;
     v.z -= m[11];
@@ -4492,22 +4496,22 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
     if (PSVECMag(&v) > 900.0f) {
         return -1.0f;
     }
-    a.x = m[0];
-    a.y = 0.0f;
-    a.z = m[8];
-    b.x = m[2];
-    b.y = 0.0f;
-    b.z = m[10];
+    side.x = m[0];
+    side.y = 0.0f;
+    side.z = m[8];
+    fwd.x = m[2];
+    fwd.y = 0.0f;
+    fwd.z = m[10];
     PSVECNormalize(&v, &v);
-    PSVECNormalize(&a, &a);
-    PSVECNormalize(&b, &b);
-    d = PSVECDotProduct(&a, &v);
-    e = PSVECDotProduct(&b, &v);
-    if (e < 0.0f) {
+    PSVECNormalize(&side, &side);
+    PSVECNormalize(&fwd, &fwd);
+    sideDot = PSVECDotProduct(&side, &v);
+    fwdDot = PSVECDotProduct(&fwd, &v);
+    if (fwdDot < 0.0f) {
         return -1.0f;
     }
-    d = (float)__fabs(d);
-    if (d > 0.8f) {
+    sideDot = (float)__fabs(sideDot);
+    if (sideDot > 0.8f) {
         return -1.0f;
     }
     return dist;
