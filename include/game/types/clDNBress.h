@@ -19,7 +19,7 @@ struct clDNBress : clMapEffectParts {
     /* state: the fire breath's cycle (frames per type in
      * g_dnBressPhaseFrames) */
     enum State {
-        STATE_WAIT_KART = 0,   /* until a kart comes near */
+        STATE_WAIT_KART = 0,   /* until the race leader (else the player) comes near */
         STATE_WINDUP = 1,
         STATE_BREATHE = 2,     /* Breathe */
         STATE_RECOVER = 3,
@@ -46,7 +46,7 @@ struct clDNBress : clMapEffectParts {
     Vec3f x58;
     unsigned char hidden;
     int breathFrame;        /* frames into the current breath loop; reseeks the animation at g_dnBressPhaseFrames[1] */
-    BressParticle parts[20];
+    BressParticle breath[20];   /* the breath puffs (spawn / upd) */
     BressParticle smoke[4];
     BressParticle *freeSlot;
     SpawnFn spawn;
