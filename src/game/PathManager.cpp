@@ -325,7 +325,7 @@ int PathManager_UpdateAll(PathManager *self)
         if (0.0f == g_raceTimeRemaining || e->node < 0 || e->lap >= 10) continue;
         crossed = 0;
         if (g_gameMode == GAMEMODE_VS && !g_isCommHost) {
-            if (e->lap != CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
+            if (e->lap != (signed char)CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
         } else if (e->maxProgress > self->cursor.GetTotalCount()-10 && e->crossedEnd == 1) {
             if (Math_Segment2DIntersect(e->previous[0], e->previous[2], *e->px, *e->pz, finish[0], finish[2], finish[3], finish[5], &t, u) == 1) crossed = 1;
         }
@@ -343,7 +343,7 @@ int PathManager_UpdateAll(PathManager *self)
                     if (e->item) e->item->PlayCoinMissSE();
                 }
                 e->lap++;
-                if (g_gameMode == GAMEMODE_VS && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,(signed char)e->lap);
+                if (g_gameMode == GAMEMODE_VS && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,e->lap);
                 if (e->lap >= g_totalLaps) {
                     if (!g_playDemoActive) e->rank = e->kart->RecordFinishRank(1);
                     if (e->kart->rank == 0) e->kart->ResetOnGoal();

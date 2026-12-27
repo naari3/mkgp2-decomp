@@ -44,14 +44,14 @@ JyugemuFlag::~JyugemuFlag() {
  * member does, so the work sits in an inline member. */
 inline int JyugemuFlag::Update() {
     clCamera *scene;
-    float *matrix;
+    float (*matrix)[4];
     if (!this->model) return 0;
     if (!this->driver) return 0;
     scene = this->scene;
     matrix = this->driver->GetKartRootMtx();
-    HSD_JObjSetTranslateX(this->model->GetRootJObj(), scene->offsetX + matrix[3]);
-    HSD_JObjSetTranslateY(this->model->GetRootJObj(), scene->offsetY + matrix[7]);
-    HSD_JObjSetTranslateZ(this->model->GetRootJObj(), scene->offsetZ + matrix[11]);
+    HSD_JObjSetTranslateX(this->model->GetRootJObj(), scene->offsetX + matrix[0][3]);
+    HSD_JObjSetTranslateY(this->model->GetRootJObj(), scene->offsetY + matrix[1][3]);
+    HSD_JObjSetTranslateZ(this->model->GetRootJObj(), scene->offsetZ + matrix[2][3]);
     HSD_JObjSetRotationY(this->model->GetRootJObj(), 0.017453292f * this->scene->yaw);
     this->model->Exec();
     this->model->DriveAnimMatrix();

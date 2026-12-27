@@ -12,7 +12,6 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
@@ -331,7 +330,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
         Item_EaseScale(item,2.0f);
         switch(ItemCollision_Check(item)) {
         case ITEMCOLL_HIT: {
-            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->kind),0);
+            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),ItemAlias_HitRemapLookup(item->kind),0);
             ItemHit_Dispatch(item,0,0,0);
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);

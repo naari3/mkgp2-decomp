@@ -311,7 +311,7 @@ clMnCard::~clMnCard() {
     clMnYesNoManager_Free();
     CardName_ReleaseTexture();
 }
-extern "C" clMnCard *clMnCard_Create() { return new clMnCard; }
+extern "C" struct clSceneInterface *clMnCard_Create() { return new clMnCard; }
 void clMnCard::Destroy() { delete this; }
 void clMnCard::Update() {
     if (done == 0) {

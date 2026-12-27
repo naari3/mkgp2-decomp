@@ -1531,11 +1531,11 @@ float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
     return 0;
 }
 
-float *KartDriver::GetKartRootMtx() {
+float (*KartDriver::GetKartRootMtx())[4] {
     if (model == 0 || driver == 0) {
         return 0;
     }
-    return model->GetJObjLocalMatrix()[0];
+    return model->GetJObjLocalMatrix();
 }
 
 static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj) {

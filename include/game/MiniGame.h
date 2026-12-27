@@ -81,7 +81,8 @@ extern unsigned int __vt__7clCGame[];
 extern "C" {
 #endif
 
-void *MiniGame_CreateByCupId(void);
+struct clJobRunner;
+struct clJobRunner *MiniGame_CreateByCupId(void);
 
 #ifdef __cplusplus
 }

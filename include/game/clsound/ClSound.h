@@ -4,17 +4,13 @@
 /* The sound effect and BGM stream driver (src/game/clsound/ClSound.c):
  * MusyX voices addressed by sound id, their 3D placement against the
  * camera listener, the BGM stream slots and the volume settings. Only
- * the functions other files call are declared here.
- *
- * mapeffect/WeatherSystem.cpp keeps its own prototypes: its SoundMgr_*
- * wrappers pass the volume as an int and read SoundMgr_Play and
- * ClSound_IsActive as int, and the target shows that view there. */
+ * the functions other files call are declared here. */
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct ClSoundVec;
+struct Vec;
 
 /* System. */
 void ClSound_InitSoundSystem(void);
@@ -27,34 +23,34 @@ unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
 /* Sound effects, by sound id. */
 unsigned char SoundMgr_Play(unsigned int id);
-int ClSound_Stop(unsigned int id);
-int ClSound_StopGroup(unsigned int group);
-int ClSound_StopAll(void);
-int ClSound_FadeOut(unsigned int id, unsigned char speed);
-int ClSound_FadeOutGroup(unsigned int group, unsigned char speed);
-int ClSound_IsReady(unsigned int id);
+unsigned char ClSound_Stop(unsigned int id);
+unsigned char ClSound_StopGroup(unsigned int group);
+unsigned char ClSound_StopAll(void);
+unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed);
+unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed);
+unsigned char ClSound_IsReady(unsigned int id);
 unsigned char ClSound_IsActive(unsigned int id);
-int ClSound_SetVolume(unsigned int id, unsigned char vol);
-int ClSound_SetVolumeScale(unsigned int id, float f);
-int ClSound_SetPan(unsigned int id, unsigned char vol);
-int ClSound_SetSurround(unsigned int id, unsigned char vol);
-int ClSound_SetPitch(unsigned int id, unsigned short vol);
+unsigned char ClSound_SetVolume(unsigned int id, unsigned char vol);
+unsigned char ClSound_SetVolumeScale(unsigned int id, float f);
+unsigned char ClSound_SetPan(unsigned int id, unsigned char vol);
+unsigned char ClSound_SetSurround(unsigned int id, unsigned char vol);
+unsigned char ClSound_SetPitch(unsigned int id, unsigned short vol);
 unsigned char ClSound_GetDefaultVolume(int i);
 void ClSound_SetReverb(unsigned char on);
 
 /* 3D placement against the listener (the course camera). */
 void ClSound_UpdateListenerFromCourseCamera(void);
-int ClSound_SetPos(unsigned int id, const struct ClSoundVec *pos);
-int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z);
-int ClSound_SetPosNearest(unsigned int id, const struct ClSoundVec *pts, int n);
-int ClSound_Calc3DParams(unsigned int id, const struct ClSoundVec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
+unsigned char ClSound_SetPos(unsigned int id, const struct Vec *pos);
+unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z);
+unsigned char ClSound_SetPosNearest(unsigned int id, const struct Vec *pts, int n);
+unsigned char ClSound_Calc3DParams(unsigned int id, const struct Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
 /* BGM stream slots. */
-unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int rate);
-int clStream_stop(unsigned int id);
-int clStream_StopAll(void);
-int clStream_fade(unsigned int id, unsigned int speed);
-int clStream_setVolume(unsigned int id, unsigned char vol);
+unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate);
+unsigned char clStream_stop(unsigned int id);
+unsigned char clStream_StopAll(void);
+unsigned char clStream_fade(unsigned int id, unsigned char speed);
+unsigned char clStream_setVolume(unsigned int id, unsigned char vol);
 unsigned char clStream_IsPlaying(unsigned int id);
 
 /* Volume settings. */

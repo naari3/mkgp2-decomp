@@ -188,8 +188,6 @@ extern "C" {
 #include "game/types/clDrawManager.h"
 #include "game/ClRomTable_PurgeAll.h"
 /* int alpha and colour, as ItemAliasSprite.h and SpritePairOwner.h above */
-#define SPRITEHANDLE_ALPHA_INT
-#define SPRITEHANDLE_RGB_INT
 #include "game/SpriteHandle.h"
 }
 
@@ -425,8 +423,8 @@ static inline float MultiplySpeed(float factor, float speed) { return factor * s
 void JumpGauge::Update(clCarObject *car) {
     if ((running || start) && car != 0) {
         Vec3c pos;
-        float *m = car->GetDriver()->GetKartRootMtx();
-        pos.Set(m[3], m[7], m[11]);
+        float (*m)[4] = car->GetDriver()->GetKartRootMtx();
+        pos.Set(m[0][3], m[1][3], m[2][3]);
         if (start == 1) {
             start = 0;
             if (!running && !landed) {
@@ -480,9 +478,9 @@ void JumpGauge::Update(clCarObject *car) {
                 landed = 1;
             }
             m = car->GetDriver()->GetKartRootMtx();
-            float x = m[3];
-            float y = m[7];
-            float z = m[11];
+            float x = m[0][3];
+            float y = m[1][3];
+            float z = m[2][3];
             float cur[16];
             memcpy(cur, car->GetTransformMatrix(), 0x40);
             for (int i = 0; i < 16; i++) {
@@ -868,12 +866,12 @@ static inline float WrapAngle(float a) {
     return a;
 }
 
-static inline unsigned char IsInFront(GoalLine *goal, float *mtx) {
+static inline unsigned char IsInFront(GoalLine *goal, float (*mtx)[4]) {
     Vec pos = {0.0f, 0.0f, 0.0f};
     Vec d;
 
-    pos.x = mtx[3];
-    pos.z = mtx[11];
+    pos.x = mtx[0][3];
+    pos.z = mtx[2][3];
     PSVECSubtract(&pos, goal->pts, &d);
     return PSVECDotProduct(&d, &goal->normal) > 0.0f ? 1 : 0;
 }
@@ -894,11 +892,11 @@ static inline unsigned char InRect(const Rect *r, const XZ &p) {
     return 1;
 }
 
-static inline unsigned char InStartZone(float *mtx) {
+static inline unsigned char InStartZone(float (*mtx)[4]) {
     XZ p = {0.0f, 0.0f};
 
-    p.x = mtx[3];
-    p.z = mtx[11];
+    p.x = mtx[0][3];
+    p.z = mtx[2][3];
     return InRect(&g_jumpDistanceStartZone, p);
 }
 
@@ -911,7 +909,7 @@ void clCGameDN::HandlePhysics() {
     float brake;
     float accel;
     float goalSteer;
-    float *mtx;
+    float (*mtx)[4];
 
     pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state < STATE_HOP) {
@@ -1008,8 +1006,8 @@ void clCGameDN::HandlePhysics() {
     {
         XZ p = {0.0f, 0.0f};
 
-        p.x = mtx[3];
-        p.z = mtx[11];
+        p.x = mtx[0][3];
+        p.z = mtx[2][3];
         if (InRect((const Rect *)g_jumpDistanceGoalZone, p) == 1) {
             pastGoal = 1;
         }
@@ -1032,13 +1030,13 @@ void clCGameDN::UpdateGameplay() {
     case STATE_DRIVE:
         if (car->IsAirborne() == 1) {
             if (IsLeaving(this) != 1) {
-                float *mtx = car->GetDriver()->GetKartRootMtx();
+                float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
                 Vec pos;
                 float ground;
 
-                pos.x = mtx[3];
-                pos.y = mtx[7];
-                pos.z = mtx[11];
+                pos.x = mtx[0][3];
+                pos.y = mtx[1][3];
+                pos.z = mtx[2][3];
                 ground = 0.0f;
                 Terrain_GetGroundHeight(&pos, &ground, 0, 0);
                 if (pos.y - ground >= 6.0f) {
@@ -1145,16 +1143,16 @@ static inline float DistXZ(const Vec *a, const Vec *b) {
  * stand-alone copy is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f
  * in the float pool before the caller's 6.0f) and dropped by the linker. */
 static unsigned char AddDistance(clCGameDN *self) {
-    float *mtx = self->car->GetDriver()->GetKartRootMtx();
+    float (*mtx)[4] = self->car->GetDriver()->GetKartRootMtx();
     Vec pos;
     float len;
     int shown;
     TimerDisplay *display;
     CoinTable *tbl;
 
-    pos.x = mtx[3];
-    pos.y = mtx[7];
-    pos.z = mtx[11];
+    pos.x = mtx[0][3];
+    pos.y = mtx[1][3];
+    pos.z = mtx[2][3];
     len = DistXZ(&pos, &self->last);
     self->distance += 3.6f * len / 100.0f;
     self->last = pos;
@@ -1181,7 +1179,7 @@ void clCGameDN::PredictLanding() {
     Vec tgt;
     Vec hitPos;
     Vec hitN;
-    float *m;
+    float (*m)[4];
     JDCamera *cam;
     unsigned char grounded;
     int i;
@@ -1211,9 +1209,9 @@ void clCGameDN::PredictLanding() {
     land.y = sim->posXYZ.y;
     land.z = sim->posXYZ.z;
     m = car->GetDriver()->GetKartRootMtx();
-    root.x = m[3];
-    root.y = m[7];
-    root.z = m[11];
+    root.x = m[0][3];
+    root.y = m[1][3];
+    root.z = m[2][3];
     PSVECSubtract(&land, &root, &dir);
     dir.y = 0.0f;
     PSVECNormalize(&dir, &dir);

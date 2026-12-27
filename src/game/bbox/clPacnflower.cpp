@@ -80,19 +80,11 @@ clPacnflower::~clPacnflower() {
 
 extern "C" {
 
-/* the sound wrappers as this file reads them (see mapeffect/WeatherSystem.h),
- * and the vector helpers no shared header declares */
-extern unsigned char SoundMgr_IsActive(unsigned int id);
-extern unsigned char SoundMgr_PlaySE(int);
-extern void SoundMgr_SetPosNearest(int id, const Vec *points, int count);
+/* the vector helpers no shared header declares */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/KartItem.h"
 /* as above */
 #include "game/types/mtx_fns.h"
-extern unsigned char SoundMgr_IsReady(int);
-extern unsigned char SoundMgr_Calc3DParams(int, const Vec *, unsigned char *, unsigned char *, unsigned char *);
-extern void SoundMgr_SetVolume(int id, unsigned char volume);
-extern int SoundMgr_SetPan(unsigned int id, unsigned char pan);
-extern int SoundMgr_SetSurround(unsigned int id, unsigned char surround);
 }
 static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {
     step = frame->time + step;
@@ -121,9 +113,9 @@ void clPacnflower::Update() {
             kart = RaceSlot_GetDriverPtr(j);
             if (kart) {
                 Vec p;
-                p.x = kart->GetKartRootMtx()[3];
-                p.y = kart->GetKartRootMtx()[7];
-                p.z = kart->GetKartRootMtx()[11];
+                p.x = kart->GetKartRootMtx()[0][3];
+                p.y = kart->GetKartRootMtx()[1][3];
+                p.z = kart->GetKartRootMtx()[2][3];
                 PSVECSubtract(&p, &pos[i], &p);
                 if (PSVECSquareMag(&p) < 90000.0f) {
                     if (f->active == 0) {

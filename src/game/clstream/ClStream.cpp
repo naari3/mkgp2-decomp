@@ -216,7 +216,7 @@ void ClStream::FillChunk() {
     }
 }
 
-int ClStream_IsActive(unsigned int i) {
+unsigned char ClStream_IsActive(unsigned int i) {
     if (!g_ClStream_Initialized) {
         return 0;
     }
@@ -226,7 +226,7 @@ int ClStream_IsActive(unsigned int i) {
     return g_ClStreams[i].state != CLSTREAM_IDLE;
 }
 
-int ClStream_SetVolume(unsigned int i, unsigned char vol) {
+unsigned char ClStream_SetVolume(unsigned int i, unsigned char vol) {
     ClStream *s;
     ClStream *p;
     if (!g_ClStream_Initialized) {
@@ -268,7 +268,7 @@ static inline void StopStream(ClStream *s) {
     }
 }
 
-int ClStream_Stop(unsigned int i) {
+unsigned char ClStream_Stop(unsigned int i) {
     ClStream *s;
     if (!g_ClStream_Initialized) {
         return 1;
@@ -289,7 +289,7 @@ int ClStream_Stop(unsigned int i) {
     return 1;
 }
 
-int ClStream_FadeOut(unsigned int index, unsigned char speed) {
+unsigned char ClStream_FadeOut(unsigned int index, unsigned char speed) {
     unsigned int bits;
     ClStream *p;
     if (!g_ClStream_Initialized) {

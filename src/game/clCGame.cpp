@@ -517,7 +517,7 @@ extern "C" int IsUraCourseFromSubMode(void) {
     return g_roundIndex > 3 ? 1 : 0;
 }
 
-void *MiniGame_CreateByCupId(void) {
+struct clJobRunner *MiniGame_CreateByCupId(void) {
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
 
@@ -598,7 +598,8 @@ struct clRankLog;
 
 #include "game/PlayerDataCard.h"
 #include "game/singleton/RankLog.h"
-extern "C" void PlayerData_RecordCupClear(PlayerData *, int, int, int);
+struct PlayerData;
+extern "C" void PlayerData_RecordCupClear(struct PlayerData *self, int cup, int mode, unsigned char update);
 #include "game/PlayStats.h"
 #include "game/RankLog.h"
 

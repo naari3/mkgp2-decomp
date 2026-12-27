@@ -10,7 +10,8 @@
 extern "C" {
 #endif
 
-unsigned int EnemyRun_GetWaypointIndex(clEnemyRunInterface *ctx);
+struct clEnemyRunInterface;
+int EnemyRun_GetWaypointIndex(const struct clEnemyRunInterface *self);
 
 #ifdef __cplusplus
 }

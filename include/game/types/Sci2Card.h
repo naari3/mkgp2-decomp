@@ -16,7 +16,7 @@ extern "C" {
 void *AllocArray(unsigned int size);
 void MemoryManager_Free(void *ptr);
 void *memset(void *dst, int val, unsigned int n);
-int AmUart_SetMaxRead(int ch, int arg);
+int AmUart_SetMaxRead(int ch, unsigned short max);
 int AmUart_Close1(void);
 int AmUart_PutByte(int ch, unsigned char c);
 int AmUart_GetRxCount(int ch, int *count);

@@ -12,8 +12,8 @@ extern int g_courseObjectLap;
 extern unsigned char g_isCommHost, g_playDemoActive;
 float *GetFinishLineSegment(void);
 #include "game/clGame.h"
-signed char CommBroadcast_GetKartLap(int);
-void CommBroadcast_SetKartLap(int, signed char);
+unsigned char CommBroadcast_GetKartLap(int kart);
+void CommBroadcast_SetKartLap(int kart, signed char lap);
 int CommBroadcast_GetKartRankNibble(int);
 void CommBroadcast_SetKartRankNibble(int, int);
 unsigned char Math_Segment2DIntersect(float, float, float, float, float, float, float, float, float *, float *);

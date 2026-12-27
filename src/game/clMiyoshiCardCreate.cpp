@@ -97,7 +97,7 @@ struct InputManager;
 
 #include "game/WrapInRange.h"
 }
-extern "C" clMiyoshi *clMiyoshi_Create() { return new clMiyoshi; }
+extern "C" struct clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
     MemoryManager_TimedFree(g_miyoshiState);
     g_miyoshiState = 0;

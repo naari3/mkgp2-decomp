@@ -33,7 +33,7 @@ extern "C" {
 extern int g_cupId;
 extern int g_longRoundFlag;
 
-extern char *g_mrHighwayChallengeJointNames[];
+extern const char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
 extern const char *luigi_handle_dat[];
 extern const char *wario_handle_dat[];
@@ -203,18 +203,18 @@ extern float g_testCourseFinishLine[];
 extern Vec g_testCourseStartPos[];
 extern float g_testCourseRevFinishLine[];
 extern Vec g_testCourseRevStartPos[];
-extern char *g_testCourseJointNames[];
-extern char *g_mrHighwayJointNames[];
-extern char *g_dkJungleJointNames[];
-extern char *g_wcDcityJointNames[];
-extern char *g_pcLandJointNames[];
-extern char *g_kpCastleJointNames[];
-extern char *g_rbRoadJointNames[];
-extern char *g_yiLandJointNames[];
-extern char *g_dnStadiumJointNames[];
-extern char *g_dkJungleChallengeJointNames[];
-extern char *g_pcLandChallengeJointNames[];
-extern char *g_kpCastleChallengeJointNames[];
+extern const char *g_testCourseJointNames[];
+extern const char *g_mrHighwayJointNames[];
+extern const char *g_dkJungleJointNames[];
+extern const char *g_wcDcityJointNames[];
+extern const char *g_pcLandJointNames[];
+extern const char *g_kpCastleJointNames[];
+extern const char *g_rbRoadJointNames[];
+extern const char *g_yiLandJointNames[];
+extern const char *g_dnStadiumJointNames[];
+extern const char *g_dkJungleChallengeJointNames[];
+extern const char *g_pcLandChallengeJointNames[];
+extern const char *g_kpCastleChallengeJointNames[];
 
 KartModelFiles g_kartModelFileNames[3][13] = {
     "cart_mario.dat", "cart_mario_mid.dat", "cart_mario_low.dat", "cart_luigi.dat",
@@ -3201,91 +3201,91 @@ Vec g_testCourseRevStartPos[8] = {
     { 30.0f, 0.0f, 1360.0f },
     { -30.0f, 0.0f, 1410.0f },
 };
-char *g_testCourseJointNames[18] = {
+const char *g_testCourseJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
     "MR_highway_long_alpha_joint", 0, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
     "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
-char *g_mrHighwayJointNames[18] = {
+const char *g_mrHighwayJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
     "MR_highway_long_alpha_joint", 0, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
     "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
-char *g_dkJungleJointNames[18] = {
+const char *g_dkJungleJointNames[18] = {
     "DK_jungle_share_road_joint", "DK_jungle_short_road_joint", "DK_jungle_long_road_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_short_occlusion_joint", "DK_jungle_long_occlusion_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_opac_joint", "DK_jungle_alpha_joint", "DK_jungle_short_alpha_joint",
     "DK_jungle_long_alpha_joint", 0, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
     "DK_jungle_short_reverse_joint", "DK_jungle_long_reverse_joint",
 };
-char *g_wcDcityJointNames[18] = {
+const char *g_wcDcityJointNames[18] = {
     "WC_dcity_share_road_joint", "WC_dcity_short_road_joint", "WC_dcity_long_road_joint", "WC_dcity_short_branch_joint",
     "WC_dcity_long_branch_joint", "WC_dcity_short_occlusion_joint", "WC_dcity_long_occlusion_joint", "WC_dcity_short_branch_joint",
     "WC_dcity_long_branch_joint", "WC_dcity_opac_joint", "WC_dcity_alpha_joint", "WC_dcity_short_alpha_joint",
     "WC_dcity_long_alpha_joint", 0, "WC_dcity_short_normal_joint", "WC_dcity_long_normal_joint",
     "WC_dcity_short_reverse_joint", "WC_dcity_long_reverse_joint",
 };
-char *g_pcLandJointNames[18] = {
+const char *g_pcLandJointNames[18] = {
     "PC_land_share_road_joint", "PC_land_short_road_joint", "PC_land_long_road_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_short_occlusion_joint", "PC_land_long_occlusion_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_opac_joint", "PC_land_alpha_joint", "PC_land_short_alpha_joint",
     "PC_land_long_alpha_joint", 0, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
     "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
-char *g_kpCastleJointNames[18] = {
+const char *g_kpCastleJointNames[18] = {
     "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
     "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
     "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
     "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
     "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint",
 };
-char *g_rbRoadJointNames[18] = {
+const char *g_rbRoadJointNames[18] = {
     "RB_road_share_road_joint", "RB_road_short_road_joint", "RB_road_long_road_joint", "RB_road_short_branch_joint",
     "RB_road_long_branch_joint", "RB_road_short_occlusion_joint", "RB_road_long_occlusion_joint", "RB_road_short_branch_joint",
     "RB_road_long_branch_joint", "RB_road_opac_joint", "RB_road_alpha_joint", "RB_road_short_alpha_joint",
     "RB_road_long_alpha_joint", 0, "RB_road_short_normal_joint", "RB_road_long_normal_joint",
     "RB_road_short_reverse_joint", "RB_road_long_reverse_joint",
 };
-char *g_yiLandJointNames[18] = {
+const char *g_yiLandJointNames[18] = {
     "YI_land_share_road_joint", "YI_land_short_road_joint", "YI_land_long_road_joint", "YI_land_short_branch_joint",
     "YI_land_long_branch_joint", "YI_land_short_occlusion_joint", "YI_land_long_occlusion_joint", "YI_land_short_branch_joint",
     "YI_land_long_branch_joint", "YI_land_opac_joint", "YI_land_alpha_joint", "YI_land_short_alpha_joint",
     "YI_land_long_alpha_joint", 0, "YI_land_short_normal_joint", "YI_land_long_normal_joint",
     "YI_land_short_reverse_joint", "YI_land_long_reverse_joint",
 };
-char *g_dnStadiumJointNames[18] = {
+const char *g_dnStadiumJointNames[18] = {
     "DN_stadium_share_road_joint", "DN_stadium_short_road_joint", "DN_stadium_long_road_joint", "DN_stadium_short_branch_joint",
     "DN_stadium_long_branch_joint", "DN_stadium_short_occlusion_joint", "DN_stadium_long_occlusion_joint", "DN_stadium_short_branch_joint",
     "DN_stadium_long_branch_joint", "DN_stadium_opac_joint", "DN_stadium_alpha_joint", "DN_stadium_short_alpha_joint",
     "DN_stadium_long_alpha_joint", 0, "DN_stadium_short_normal_joint", "DN_stadium_long_normal_joint",
     "DN_stadium_short_reverse_joint", "DN_stadium_long_reverse_joint",
 };
-char *g_mrHighwayChallengeJointNames[18] = {
+const char *g_mrHighwayChallengeJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
     "MR_highway_long_alpha_joint", 0, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
     "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
-char *g_dkJungleChallengeJointNames[18] = {
+const char *g_dkJungleChallengeJointNames[18] = {
     "DK_jungle_share_road_joint", "DK_jungle_short_road_joint", "DK_jungle_long_road_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_short_occlusion_joint", "DK_jungle_long_occlusion_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_opac_joint", "DK_jungle_alpha_joint", "DK_jungle_short_alpha_joint",
     "DK_jungle_long_alpha_joint", 0, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
     "DK_jungle_short_reverse_joint", "DK_jungle_long_reverse_joint",
 };
-char *g_pcLandChallengeJointNames[18] = {
+const char *g_pcLandChallengeJointNames[18] = {
     "PC_land_share_road_joint", "PC_land_short_road_joint", "PC_land_long_road_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_short_occlusion_joint", "PC_land_long_occlusion_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_opac_joint", "PC_land_alpha_joint", "PC_land_short_alpha_joint",
     "PC_land_long_alpha_joint", 0, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
     "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
-char *g_kpCastleChallengeJointNames[18] = {
+const char *g_kpCastleChallengeJointNames[18] = {
     "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
     "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
     "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
@@ -6254,7 +6254,7 @@ const char *GetCollisionBinFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
 }
 
-char **GetJointNameTable(void)
+const char **GetJointNameTable(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6720,7 +6720,7 @@ struct TaBookend *TaMode_GetDemoCameraBookend(void)
 extern NameCode *wcscpy(NameCode *, const NameCode *); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/Debug.h"
 extern unsigned int wcslen(const unsigned short *);
-extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
+extern NameBool NameCheck_ScanBannedWords(NameCode *name);
 
 
 #include "game/types/namecode_str.h"

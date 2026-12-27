@@ -259,9 +259,9 @@ void CoinSystem_UpdateAll(void)
             if (p->state != COIN_IDLE) {
                 continue;
             }
-            d0.x = kart->GetKartRootMtx()[3] - p->cur.x;
-            d0.y = kart->GetKartRootMtx()[7] - p->cur.y;
-            d0.z = kart->GetKartRootMtx()[11] - p->cur.z;
+            d0.x = kart->GetKartRootMtx()[0][3] - p->cur.x;
+            d0.y = kart->GetKartRootMtx()[1][3] - p->cur.y;
+            d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
             flags = CoinKart_GetFlags(kart);
             if (flags->mask & COIN_HOMING_BIT) {
@@ -356,9 +356,9 @@ void CoinSystem_UpdateAll(void)
                 }
             }
             b = c->timer / 20.0f;
-            c->cur.x = c->owner->GetKartRootMtx()[3];
-            c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[7]);
-            c->cur.z = c->owner->GetKartRootMtx()[11];
+            c->cur.x = c->owner->GetKartRootMtx()[0][3];
+            c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[1][3]);
+            c->cur.z = c->owner->GetKartRootMtx()[2][3];
             c->scale = 1.0f - b;
             for (i = 0; i < 5; i++) {
                 if (c->sparks[i].life >= 0.0f) {
@@ -406,16 +406,16 @@ void CoinSystem_UpdateAll(void)
             if (c->spin >= 6.283184f) {
                 c->spin -= 6.283184f;
             }
-            a = c->owner->GetKartRootMtx()[3] + 60.0f * c->owner->GetVelocityPtr()->x;
-            b = c->owner->GetKartRootMtx()[7] + 60.0f * c->owner->GetVelocityPtr()->y;
-            tz = c->owner->GetKartRootMtx()[11] + 60.0f * c->owner->GetVelocityPtr()->z;
+            a = c->owner->GetKartRootMtx()[0][3] + 60.0f * c->owner->GetVelocityPtr()->x;
+            b = c->owner->GetKartRootMtx()[1][3] + 60.0f * c->owner->GetVelocityPtr()->y;
+            tz = c->owner->GetKartRootMtx()[2][3] + 60.0f * c->owner->GetVelocityPtr()->z;
             k = 1.0f - c->timer / 60.0f;
             c->cur.x = a - k * (a - c->cur.x);
             c->cur.y = b - k * (b - c->cur.y);
             c->cur.z = tz - k * (tz - c->cur.z);
-            d7.x = c->owner->GetKartRootMtx()[3] - c->cur.x;
-            d7.y = c->owner->GetKartRootMtx()[7] - c->cur.y;
-            d7.z = c->owner->GetKartRootMtx()[11] - c->cur.z;
+            d7.x = c->owner->GetKartRootMtx()[0][3] - c->cur.x;
+            d7.y = c->owner->GetKartRootMtx()[1][3] - c->cur.y;
+            d7.z = c->owner->GetKartRootMtx()[2][3] - c->cur.z;
             range = PSVECSquareMag(&d7);
             c->timer += 1.2f - k;
             if (c->timer < 30.0f) {
@@ -449,27 +449,27 @@ void CoinSystem_UpdateAll(void)
             {
             float t;
             t = c->timer / 20.0f;
-            c->cur.x = c->owner->GetKartRootMtx()[3];
-            c->cur.y = c->owner->GetKartRootMtx()[7];
-            c->cur.z = c->owner->GetKartRootMtx()[11];
+            c->cur.x = c->owner->GetKartRootMtx()[0][3];
+            c->cur.y = c->owner->GetKartRootMtx()[1][3];
+            c->cur.z = c->owner->GetKartRootMtx()[2][3];
             if (GetCourseScene3D() != 0) {
                 CObj_GetEyePosition(GetCourseScene3D(), &eye);
                 CObj_GetInterest(GetCourseScene3D(), &at);
                 PSVECSubtract(&eye, &at, &dir);
                 PSVECNormalize(&dir, &dir);
             } else {
-                dir.x = c->owner->GetKartRootMtx()[2];
-                dir.y = c->owner->GetKartRootMtx()[6];
-                dir.z = c->owner->GetKartRootMtx()[10];
+                dir.x = c->owner->GetKartRootMtx()[0][2];
+                dir.y = c->owner->GetKartRootMtx()[1][2];
+                dir.z = c->owner->GetKartRootMtx()[2][2];
             }
             PSMTXRotRad(m, 'Y', 3.141592f + c->rot);
             PSMTXMultVec(m, &dir, &dir);
             PSVECScale(&dir, &dir, t * (50.0f * c->owner->GetVelocityMagnitude()));
             PSVECAdd(&c->cur, &dir, &c->cur);
             s = LUT_Sin12Bit(180.0f * t);
-            dir.x = c->owner->GetKartRootMtx()[1];
-            dir.y = c->owner->GetKartRootMtx()[5];
-            dir.z = c->owner->GetKartRootMtx()[9];
+            dir.x = c->owner->GetKartRootMtx()[0][1];
+            dir.y = c->owner->GetKartRootMtx()[1][1];
+            dir.z = c->owner->GetKartRootMtx()[2][1];
             PSVECScale(&dir, &dir, 15.0f * s + 10.0f);
             PSVECAdd(&c->cur, &dir, &c->cur);
             c->spin += 0.5235987f;
@@ -504,16 +504,16 @@ void CoinSystem_UpdateAll(void)
             if (c->spin >= 6.283184f) {
                 c->spin -= 6.283184f;
             }
-            b = c->owner->GetKartRootMtx()[3] + 30.0f * c->owner->GetVelocityPtr()->x;
-            a = c->owner->GetKartRootMtx()[7] + 30.0f * c->owner->GetVelocityPtr()->y;
-            tz = c->owner->GetKartRootMtx()[11] + 30.0f * c->owner->GetVelocityPtr()->z;
+            b = c->owner->GetKartRootMtx()[0][3] + 30.0f * c->owner->GetVelocityPtr()->x;
+            a = c->owner->GetKartRootMtx()[1][3] + 30.0f * c->owner->GetVelocityPtr()->y;
+            tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;
             k = 1.0f - c->timer / 30.0f;
             c->cur.x = b - k * (b - c->cur.x);
             c->cur.y = a - k * (a - c->cur.y);
             c->cur.z = tz - k * (tz - c->cur.z);
-            d10.x = c->owner->GetKartRootMtx()[3] - c->cur.x;
-            d10.y = c->owner->GetKartRootMtx()[7] - c->cur.y;
-            d10.z = c->owner->GetKartRootMtx()[11] - c->cur.z;
+            d10.x = c->owner->GetKartRootMtx()[0][3] - c->cur.x;
+            d10.y = c->owner->GetKartRootMtx()[1][3] - c->cur.y;
+            d10.z = c->owner->GetKartRootMtx()[2][3] - c->cur.z;
             range = PSVECSquareMag(&d10);
             c->timer += 1.2f - k;
             c->scale -= 0.012f;

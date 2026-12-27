@@ -27,7 +27,7 @@ void BootStateStruct_RefreshIfDue();
 #include "triforce/amboot.h"
 int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
-const GXRenderModeObj *AmBoot_GetRenderMode(unsigned int); /* triforce/amboot.h leaves it out */
+const GXRenderModeObj* AmBoot_GetRenderMode(unsigned long i); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
 /* triforce/amsys.h returns an AmInfo *; this unit reads it as its BootState view */
 BootState *AmSys_GetInfo();

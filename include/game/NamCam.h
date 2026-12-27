@@ -9,9 +9,9 @@
 extern "C" {
 #endif
 
-void NamCam_End(void);
+int NamCam_End(void);
 int NamCam_PollImage(void *out, int outSize);
-void NamCam_Init(void);
+int NamCam_Init(void);
 void NamCam_LoadImage(void *handle, void *buf, void *out);
 
 #ifdef __cplusplus

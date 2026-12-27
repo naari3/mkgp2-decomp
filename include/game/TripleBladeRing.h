@@ -54,7 +54,7 @@ struct TripleBladeRing {
 
 void TripleBladeRing_Draw(TripleBladeRing *self);
 void TripleBladeRing_DrawCb(TripleBladeRing *self);
-void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float yaw);
+void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, float worldMtx[3][4], float yaw);
 void TripleBladeRing_Update(TripleBladeRing *self);
 
 #endif /* GAME_TRIPLEBLADERING_H */

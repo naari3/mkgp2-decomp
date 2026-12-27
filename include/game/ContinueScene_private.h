@@ -54,7 +54,8 @@ void TitleStats_ResetRaceStagingState(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
 bool PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
-unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int round);
+struct PlayerData;
+unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
 }
 
 #include "game/singleton/TimerDisp.h"

@@ -12,7 +12,7 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clCSSceneCardBrowse.h"
 
-extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
+extern "C" struct clSceneInterface *clCSSceneCardBrowse_Create(void) {
     return new clCSSceneCardBrowse;
 }
 
@@ -149,7 +149,7 @@ extern void PreviewModel_FreeLists(void);
 
 extern "C" {
 /* KartPreview.cpp's (it returns int); see the PreviewModel_Queue note above */
-void PreviewModel_InitLists();
+int PreviewModel_InitLists(void);
 clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
 }

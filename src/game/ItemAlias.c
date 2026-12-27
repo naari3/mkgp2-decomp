@@ -27,10 +27,7 @@
 
 struct ItemObject;
 
-/* Defined further down. ItemAlias.h declares the slot lookup with the
- * callers' unsigned char view, so this file cannot include it. */
-int ItemAlias_DestToSource(int destId, unsigned char *foundOut);
-int ItemAliasTable_LookupSlotIndex(int id);
+#include "game/ItemAlias.h"
 
 /* The functions, written last first: with -inline deferred the compiler emits
  * them in reverse order, and inlines the ones defined further down. */
@@ -41,7 +38,7 @@ void ItemTable_PopulateAliasedSlots(void)
 
     for (id = 0x9F; id < 0x115; id++) {
         signed char found;
-        int src = ItemAlias_DestToSource(id, (unsigned char *)&found);
+        int src = ItemAlias_DestToSource(id, &found);
         if (found) {
             memcpy(&g_itemClassTable[id], &g_itemClassTable[src], sizeof(ItemClassRow));
         }
@@ -73,7 +70,7 @@ unsigned char ItemClass_IsSelectable(int id)
 }
 
 
-unsigned char ItemClass_GetCategory(int id)
+signed char ItemClass_GetCategory(int id)
 {
     return g_itemClassTable[id].category;
 }
@@ -104,7 +101,7 @@ int ItemAlias_HitRemapLookup(int srcId) {
 }
 
 
-int ItemAlias_DestToSource(int destId, unsigned char *foundOut) {
+int ItemAlias_DestToSource(int destId, signed char *foundOut) {
     int i;
     for (i = 0; i < 0x9b; i++) {
         if (destId == g_itemAliasTable[i].flags) {

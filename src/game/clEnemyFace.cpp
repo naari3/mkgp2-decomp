@@ -90,7 +90,7 @@ void clEnemyFace::Sort() {
     if (scene == 0) {
         return;
     }
-    const float *m;
+    float (*m)[4];
     FaceDepthRange(scene);
     Vec eye;
     scene->GetEyePosition(&eye);
@@ -98,9 +98,9 @@ void clEnemyFace::Sort() {
     for (int i = 0; i < 4; i++) {
         if (karts[i]) {
             m = karts[i]->GetKartRootMtx();
-            world[i].x = m[3];
-            world[i].y = 60.0f + m[7];
-            world[i].z = m[11];
+            world[i].x = m[0][3];
+            world[i].y = 60.0f + m[1][3];
+            world[i].z = m[2][3];
             float w;
             Vec3c p(world[i].x, world[i].y, world[i].z);
             scene->ProjectPoint(&screen[i].x, &screen[i].y, &w, &screen[i].z, p.x, p.y, p.z);
@@ -123,8 +123,8 @@ void clEnemyFace::Sort() {
                     world[i].y = -(15.0f * labelScale[i] - world[i].y);
                     p.y = 38.0f * faceScale[i] + world[i].y;
                     scene->ProjectPoint(&screen[i].x, &screen[i].y, &w, &screen[i].z, p.x, p.y, p.z);
-                    float dx = m[3] - player->GetKartRootMtx()[3];
-                    float dz = m[11] - player->GetKartRootMtx()[11];
+                    float dx = m[0][3] - player->GetKartRootMtx()[0][3];
+                    float dz = m[2][3] - player->GetKartRootMtx()[2][3];
                     dist[i] = dx * dx + dz * dz;
                 }
             }

@@ -30,7 +30,6 @@ struct SpriteSlot;
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemFinish.h"
 
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
@@ -199,7 +198,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
 void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub)
 {
     Vec kartPos;
-    int alias;
+    short alias;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:

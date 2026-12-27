@@ -15917,7 +15917,7 @@ void ResourceTable_GetScaleXY(int id, float *outX, float *outY) {
     *outY = sy;
 }
 
-short ResourceTable_GetChainNextId(int id) {
+int ResourceTable_GetChainNextId(int id) {
     ResourceTableEntry *entry;
 
     entry = ResourceTable_Find(id);
@@ -15958,7 +15958,7 @@ void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
     *outY = y;
 }
 
-short ResourceTable_GetSlotIndex(int id) {
+int ResourceTable_GetSlotIndex(int id) {
     ResourceTableEntry *entry;
 
     entry = ResourceTable_Find(id);
@@ -15996,7 +15996,7 @@ const char *ResourceTable_GetFilePathPtr(int id) {
     return g_namcamPhotoPaths[id - 0x2b00];
 }
 
-short ResourceTable_GetGroupKey(int id) {
+int ResourceTable_GetGroupKey(int id) {
     ResourceTableEntry *entry;
 
     entry = ResourceTable_Find(id);
@@ -16006,7 +16006,7 @@ short ResourceTable_GetGroupKey(int id) {
     return 0;
 }
 
-int IsValidResourceId(int id) {
+unsigned char IsValidResourceId(int id) {
     if (id > -1 && id < 0x2b04) {
         return 1;
     }

@@ -50,7 +50,7 @@ struct clSpriteViewer : clJobRunner {
     }
 };
 
-extern "C" clSpriteViewer *clSpriteViewer_Create() { return new clSpriteViewer; }
+extern "C" struct clJobRunner *clSpriteViewer_Create() { return new clSpriteViewer; }
 
 clSpriteViewer::~clSpriteViewer() { delete sprite; }
 

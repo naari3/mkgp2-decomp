@@ -26,7 +26,6 @@
 
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSpawn.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -248,7 +247,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 
 /* Held/launch/homing state for the Onchi Speaker item. */
 
-extern int ItemAlias_HitRemapLookup(int srcId);
+#include "game/ItemAlias.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"

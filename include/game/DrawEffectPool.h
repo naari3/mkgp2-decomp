@@ -47,11 +47,12 @@ static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DrawEffect_SetVariant(DrawEffect *self, unsigned char variant);
+struct DrawEffect;
+void DrawEffect_SetVariant(struct DrawEffect *self, unsigned char variant);
 void DrawEffect_Free(DrawEffect *self);
 void DrawEffect_NoopUpdate(DrawEffect *self);
-DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx);
-DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
+struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
+struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
 void DrawEffect_TickAndCull(void);

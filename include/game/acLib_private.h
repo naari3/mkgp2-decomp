@@ -40,19 +40,19 @@ struct MediaRequestSlot {
 extern "C" {
 NetResetState *Net_GetResetState(void);
 void DVDCmd67Sync(void *info, int hot);
-void AmSys_Shutdown(void);
+int AmSys_Shutdown(void);
 void DIKey_Restore(void);
 int AmJvs_GetCoins(unsigned char board, int *a, unsigned char *b);
 int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
 void AmCoin_UpdateChute(int id, unsigned char b, int a, unsigned int pressed);
 int AmSys_IsReady(void);
-void AmJvs_Update(void);
+int AmJvs_Update(void);
 unsigned char AmJvs_GetNodeCount(void);
 MediaRequest *AmCoin_PopEvent(void);
 int AmJvs_DecCoin(unsigned char port, unsigned char arg, unsigned short len);
-void AmSys_SaveCoinBackup(void);
+int AmSys_SaveCoinBackup(void);
 int AmSys_IsStarted(void);
-void AmSys_Update(void);
+int AmSys_Update(void);
 int acLibUpdateMedia(void);
 int AcLib_PollBoardCoins(int board, int id);
 }
@@ -68,7 +68,7 @@ extern int g_coinHistoryPos;
 extern const char *g_acLibVersion;
 int AmSys_Init(int a, int b, int c);
 int AmJvs_InitStep(void);
-void AmCoin_SetChuteModes(int a, int b);
+int AmCoin_SetChuteModes(unsigned long mode1, unsigned long mode2);
 }
 
 #endif

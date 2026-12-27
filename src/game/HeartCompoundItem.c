@@ -11,7 +11,6 @@
 #include "game/types/DrawEffect.h"
 #include "game/JointByName.h"
 #include "game/Item.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/RaceContextSlot.h"

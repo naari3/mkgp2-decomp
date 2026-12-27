@@ -31,7 +31,8 @@ void DebugPrintf(const char *fmt, ...);
 clMnTaskInterface *clMnBackTask_Create(int id);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"
-clSceneInterface *clMnCard_Create(void);
+struct clSceneInterface;
+struct clSceneInterface *clMnCard_Create(void);
 clSceneInterface *clEzNamCam2_Create(int player, int mode);
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"

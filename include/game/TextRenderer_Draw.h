@@ -34,7 +34,7 @@ void CardName_ReleaseTexture(void);
 void TextDraw_ReleaseLargeGlyphs(void *text);
 void TextDraw_ReleaseNormalGlyphs(void *text);
 unsigned short CardChar_ToGlyphCode(unsigned short c);
-unsigned short CardChar_ToSjis(unsigned short);
+unsigned short CardChar_ToSjis(unsigned short c);
 unsigned short wchar_to_card_char(const unsigned short *);
 
 #ifdef __cplusplus

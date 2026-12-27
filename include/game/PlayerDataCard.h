@@ -13,8 +13,8 @@ extern "C" {
 unsigned char PlayerData_IsCurrentCupStageCleared(struct PlayerData *p);
 /* RankLog's title checks read the streak as a signed byte; with the
  * definition's int its code changes */
-signed char PlayerData_GetStreak(struct PlayerData *p);
-unsigned char PlayerData_HasReachedRound(struct PlayerData *p, int cc, int cup, int round);
+int PlayerData_GetStreak(struct PlayerData *p);
+unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
 unsigned char RoundCupIsCompleted(struct PlayerData *p, int cc, int cup, int ura);
 unsigned char RoundIsUnlocked(struct PlayerData *p, int round);
 void* card_pack(void* source, void* destination, int mode);

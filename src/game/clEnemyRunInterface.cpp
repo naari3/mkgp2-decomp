@@ -1313,7 +1313,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     }
     if (!hit && g_objCollChecker) {
         for (int slot = 0; slot < 4; ++slot) {
-            PhysicsCollisionCar *car = GetPlayerCarBySlot(slot);
+            PhysicsCollisionCar *car = (PhysicsCollisionCar *)GetPlayerCarBySlot(slot);
             if (car) {
                 float *matrix = ((clCarObject *)car)->GetTransformMatrix();
                 float rotationMatrix[12];

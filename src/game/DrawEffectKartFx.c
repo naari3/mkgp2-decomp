@@ -324,7 +324,6 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
 
 typedef struct BurnChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } BurnChildCursor;
 
-extern float Mtx44_GetPitchOfNegX(const void *); /* MathLib.c defines it on a float[3][4]; this unit passes other matrix views */
 
 static inline int BurnCharacter(KartDriver *kart) {
     int c;
@@ -624,11 +623,13 @@ static inline void RenderIfUnmasked(VfxSlot *self)
 }
 
 void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
-void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);
-void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value);
-void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right);
+struct DrawEffect;
+void DrawEffect_SetWarpTransit(struct DrawEffect *self, unsigned char value);
+struct DrawEffect;
+void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *self, unsigned char value);
+void DrawEffect_SetTerrainTypes(struct DrawEffect *self, signed char left, signed char right);
 void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right);
-DrawEffect *DrawEffect_SetTarget(DrawEffect *self, int value);
+struct DrawEffect *DrawEffect_SetTarget(struct DrawEffect *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self);
@@ -4976,7 +4977,7 @@ void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right
     }
 }
 
-void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right)
+void DrawEffect_SetTerrainTypes(struct DrawEffect *self, signed char left, signed char right)
 {
     if (self != 0) {
         KartFx_StateOf(self)->state[0] = left;

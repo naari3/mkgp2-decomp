@@ -31,7 +31,7 @@ unsigned char PcbSyncTable_MyFlagIsSet(void);
 #endif
 unsigned char PCBComm_ConfirmHostBattle(void);
 int PCBComm_Init(void);
-int PCBComm_PackAndTriggerCardSnapshot(void);
+unsigned char PCBComm_PackAndTriggerCardSnapshot();
 int PCBComm_PromoteToClientConfirmed(void);
 int PCBComm_Process(unsigned char receive, unsigned char send);
 void PCBComm_SetEntryPressed(void);
@@ -78,7 +78,7 @@ extern "C" {
 unsigned char CommBroadcast_PendingCount(void);
 void CommBroadcast_SetKartRankNibble(int kart, int rank);
 float PcbSyncTable_LookupValueByState(int state);
-int PcbSync_AlwaysZero_Stub(void);
+unsigned char PcbSync_AlwaysZero_Stub(void);
 int PcbSync_CountJoinedPcbs(void);
 int PcbSync_CountConfirmedAtEntryOrFigure(void);
 int PcbSync_CountConfirmedAtEntryOrBattle(void);

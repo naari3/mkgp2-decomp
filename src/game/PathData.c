@@ -14,12 +14,12 @@ int kDummyOnePointPath[8] = {
 void *g_pathFollowerGlobalAlloc;
 /* CourseData_GetPath (clLineManager.cpp) takes two arguments; this caller
  * passes the reverse flag as a third one, so it keeps its own prototype. */
-extern struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int variant, int reverse);
+extern struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int idx);
 #include "game/MemoryManager_Alloc.h"
 
 /* AISystem_RenderAll calls this after clEnemyThink::Render for each kart, with the
  * path follower global and 0. Empty in this build (a path debug draw). */
-void PathFollower_Render(void) {}
+void PathFollower_Render(void *pf, int arg) {}
 
 static inline struct clLineManager *GetCourseData(void) {
     return g_courseData == 0 ? 0 : g_courseData;
@@ -44,7 +44,7 @@ void *PathData_GetByContext(void *self, int variant) {
     } else if (variant >= 6) {
         variant = 5;
     }
-    return CourseData_GetPath(GetCourseData(), variant, reverse);
+    return CourseData_GetPath(GetCourseData(), variant);
 }
 
 static inline void FreeIfSet(void *p) {

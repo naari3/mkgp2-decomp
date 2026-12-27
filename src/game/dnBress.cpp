@@ -280,8 +280,8 @@ void clDNBress::Breathe() {
     hidden = 1;
     KartDriver *k;
     if ((k = g_playerRenderObj) != 0) {
-        float x = k->GetKartRootMtx()[3];
-        float z = k->GetKartRootMtx()[11];
+        float x = k->GetKartRootMtx()[0][3];
+        float z = k->GetKartRootMtx()[2][3];
         if (InRect(x, z, g_dnBressPlayerAreaRect) == 1) {
             hidden = 0;
             if (!sePlaying) {
@@ -529,9 +529,9 @@ void clDNBress::Update() {
             d.x = jobj->translate.x;
             d.y = jobj->translate.y;
             d.z = jobj->translate.z;
-            d.x = kart->GetKartRootMtx()[3] - d.x;
+            d.x = kart->GetKartRootMtx()[0][3] - d.x;
             d.y = 0.0f;
-            d.z = kart->GetKartRootMtx()[11] - d.z;
+            d.z = kart->GetKartRootMtx()[2][3] - d.z;
             if (PSVECSquareMag(&d) < g_dnBressTriggerDistSq[type]) {
                 state = STATE_WINDUP;
             }

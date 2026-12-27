@@ -15,7 +15,8 @@ struct DrawEffect;
 #include "game/SpriteSlot.h"
 struct SpriteSlot;
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-extern void Mtx_TransposeFromMtx44(void *dst, float src[4][4]);
+struct ItemObject;
+extern int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
+#include "game/MathLib.h"
 
 #endif

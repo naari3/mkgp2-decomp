@@ -84,10 +84,10 @@ void clDNStartCamera::Update() {
         return;
     }
     hidden = 1;
-    const float *m = k->GetKartRootMtx();
+    const float (*m)[4] = k->GetKartRootMtx();
     float a;
-    float x = m[3];
-    float z = m[11];
+    float x = m[0][3];
+    float z = m[2][3];
     if (x >= g_dnStartCameraArea[0] && x <= g_dnStartCameraArea[2] && z >= g_dnStartCameraArea[1] &&
         z <= g_dnStartCameraArea[3]) {
         hidden = 0;

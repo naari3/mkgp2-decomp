@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void PreloadItemResources(int id);
+void PreloadItemResources(int item);
 
 #ifdef __cplusplus
 }

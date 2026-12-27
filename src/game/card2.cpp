@@ -391,9 +391,7 @@ static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
 /* defined further down; -inline deferred inlines it into PlayerData_HasItem */
 int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx);
 
-/* ItemAlias.h declares the list as unsigned char *; this unit passes its
-   signed item lists, so it keeps the signed view. */
-extern int ItemAlias_DestToSource(int, signed char *);
+#include "game/ItemAlias.h"
 
 #include "game/CoinMilestone.h"
 /* The default player names (.data 0x8049B608); their strings come right

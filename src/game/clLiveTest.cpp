@@ -37,7 +37,7 @@ struct clLiveTest : clJobRunner {
 /* --- owned .rodata 0x803993A0..0x8039979C (tools/own_data.py): the shared table --- */
 #include "game/speed_curves.h"
 
-extern "C" clLiveTest *clLiveTest_Create() { return new clLiveTest; }
+extern "C" struct clJobRunner *clLiveTest_Create() { return new clLiveTest; }
 
 clLiveTest::~clLiveTest() {
     if (g_displayContext == 0) {

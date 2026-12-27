@@ -14101,6 +14101,37 @@ destructors.
 A function that loads its members before `stwu` may be a const member
 function (clFloatCounter::Value).
 
+## One prototype per function (2026-12-27)
+
+A caller that seems to need its own prototype ("int alpha here, unsigned char
+there") nearly always had the types wrong around the call. `python3
+tools/helpers/proto_check.py` lists what is left. What settled about 350 of 477:
+
+- `f(255.0f * x)` into an `unsigned char` parameter compiles to `fctiwz; stfd;
+  lwz r4` with no `clrlwi`; `f((int)(255.0f * x))` adds the `clrlwi`. So a call
+  "with an int prototype" after a float is the byte prototype without the cast.
+- A byte variable passed to a byte parameter is a plain `mr`; an `int`
+  variable adds `clrlwi`. No `clrlwi` means the variable is that small type
+  itself, and so is the parameter it came from: follow it up through the
+  callers (SpriteHandle_SetActiveFlag -> ApplyLayout -> Update ->
+  ItemSelect::ProcessPickup are all `unsigned char active`).
+- A value converted into `unsigned char v` and then stored in a register as
+  is, with no `clrlwi` before the first use, went through a small inline
+  setter that takes the byte (SetSpriteAlpha in clFlowItem.cpp).
+- `x == 1` compiled as `clrlwi; cmplwi` where the definition "returns int":
+  the definition's result variable is a byte too (NokoNoko_CheckHitAndKill).
+  `neg; or; srwi` before the call is a `bool` parameter
+  (RaceVoice_OnItemHitKart); `srwi r3,r0,5` without a mask in the definition
+  is a `bool` result (RaceVoice_IsSilent).
+- An argument the definition does not have can be the register of the
+  statement before: `ItemHitRegistry_AddEntry(self, self->subStep++)` was
+  `self->subStep++; ItemHitRegistry_AddEntry(self);`.
+- An argument the call really sets up is an unused parameter of the
+  definition (TornadoEffect_SpawnHitEffect's last four floats).
+- Compare whole objects, not only `objdump -d` by function name: a unit with
+  weak members has several `.text` sections, objdump takes labels from the
+  wrong one, and a tool that keys on the name silently skips code.
+
 ## Vectors by value (2026-12-27)
 
 - MWCC passes a struct argument as the address of a copy the caller makes,

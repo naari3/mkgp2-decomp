@@ -207,7 +207,7 @@ extern "C" {
 #include "game/CardReward.h"
 }
 
-extern "C" clCSSceneNextRace *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
+extern "C" struct clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 inline clCSSceneNextRace::clCSSceneNextRace() {
     CupRoundTable *p;
     panel = 0;

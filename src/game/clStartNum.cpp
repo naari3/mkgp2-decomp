@@ -43,7 +43,7 @@ clStartGo::~clStartGo() {
     }
 }
 
-extern "C" clStartGo *clStartGo_Create(int layer, int id) { return new clStartGo(layer, id); }
+extern "C" struct clCTaskInterface *clStartGo_Create(int layer, int id) { return new clStartGo(layer, id); }
 
 extern "C" void clStartGo_Load(void) { PreloadResource(RES_START_GO); }
 
@@ -116,7 +116,7 @@ clStartNum::~clStartNum() {
     }
 }
 
-extern "C" clStartNum *clStartNum_Create(int kind, int layer, int id) { return new clStartNum(kind, layer, id); }
+extern "C" struct clCTaskInterface *clStartNum_Create(int kind, int layer, int id) { return new clStartNum(kind, layer, id); }
 
 extern "C" void clStartNum_Load(void) { PreloadResource(RES_START_NUMBER_0 + 1); }
 

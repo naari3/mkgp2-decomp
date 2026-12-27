@@ -14,7 +14,7 @@
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 
-extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
+extern "C" struct clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
 
 void clCSSceneGetRace::Destroy() { delete this; }
 
@@ -72,7 +72,7 @@ void clCSSceneGetRace::Update() {
     }
     switch (state) {
     case STATE_FADE_IN:
-        SpriteHandle_SetCornerAlpha(fade, (int)(255.0f * (timer / 30.0f)));
+        SpriteHandle_SetCornerAlpha(fade, 255.0f * (timer / 30.0f));
         if (timer >= 30) {
             state = STATE_SHOW_IN;
             timer = 0;
@@ -100,7 +100,7 @@ void clCSSceneGetRace::Update() {
         break;
     case STATE_FADE_OUT: {
         float alpha = 0.0f;
-        SpriteHandle_SetCornerAlpha(fade, (int)alpha);
+        SpriteHandle_SetCornerAlpha(fade, alpha);
     }
         if (timer >= 30) {
             done = 1;

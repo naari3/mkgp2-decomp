@@ -306,7 +306,6 @@ extern "C" {
 #include "game/types/ItemObjectManager.h"
 #include "game/ItemGroundProbe.h"
 
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 

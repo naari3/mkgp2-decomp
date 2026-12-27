@@ -25,6 +25,6 @@ typedef struct TCPListenState {
     /* 0x38 */ unsigned char acceptedTail[8];
 } TCPListenState;
 #include "triforce/acsocket.h"
-extern int TCPConn_LogError(int, int, const char *);
+extern int TCPConn_LogError(int result, unsigned int socket, const char *context);
 #include "game/types/mem_fns.h"
 #endif

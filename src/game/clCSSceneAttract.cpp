@@ -291,7 +291,8 @@ struct AttractScriptEntry {
 class clCSPartsSales2;
 
 void clCSSceneAttract_DebugPrint(void);
-void *clCSSceneAttract_Create(void);
+struct clSceneInterface;
+struct clSceneInterface *clCSSceneAttract_Create(void);
 extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
@@ -567,7 +568,7 @@ struct SprInst {
 
 static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
 
-extern "C" void G2D_Begin(int mode);
+extern "C" void G2D_Begin(unsigned int mode);
 extern "C" void G2D_End(void);
 
 /* The attract parts' resources: scene objects and sprite textures cached
@@ -3263,7 +3264,7 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
 unsigned char clCSPartsNamcam2::IsDone() {
     return state == STATE_DONE;
 }
-extern "C" void *clCSSceneAttract_Create(void) {
+extern "C" struct clSceneInterface *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
 }
 extern "C" void clCSSceneAttract_DebugPrint(void) {

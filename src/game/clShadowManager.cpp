@@ -102,7 +102,7 @@ inline u8 ShadowAreaEntry::Contains(const Vec3f &p) const
     return TRUE;
 }
 
-extern "C" int ShadowAreaMgr_QueryPoint(const ShadowAreaMgr *self, float x, float y, float z)
+extern "C" unsigned char ShadowAreaMgr_QueryPoint(const ShadowAreaMgr *self, float x, float y, float z)
 {
     Vec3f p(x, y, z);
     int i = self->count;

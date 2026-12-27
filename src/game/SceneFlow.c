@@ -15,7 +15,7 @@ SceneCleanupNode g_sceneCleanupHead;
 int g_sceneFlowCleanupTag;
 #include "game/PathManager.h"
 
-int SceneFlow_DefaultGetZero(void) {
+int SceneFlow_DefaultGetZero(int unused) {
     return 0;
 }
 

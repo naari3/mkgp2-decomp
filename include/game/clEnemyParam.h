@@ -41,7 +41,7 @@ unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
 int AI_GetHitCooldown(int kart);
 unsigned char AI_RollItemUseProbability(int);
-int EnemyParam_RollRandRange(clEnemyThink *self);
+int EnemyParam_RollRandRange(struct clEnemyThink *self);
 int EnemyRunChance_GetFrames(int);
 float EnemyRunChance_GetRate(int);
 int EnemyRunChance_Pick(int);

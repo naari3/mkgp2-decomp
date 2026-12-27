@@ -54,7 +54,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     Vec wallN;
     Vec wallPos;
     int collision;
-    int alias;
+    short alias;
     int lastHit;
     float s;
 
@@ -140,7 +140,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
 #include "game/types/MtxTypes.h"
 
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectSpriteFx.h"

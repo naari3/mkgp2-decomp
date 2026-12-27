@@ -1,5 +1,4 @@
 extern "C" {
-#define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
@@ -210,7 +209,7 @@ void clCSPartsChallenge::Update() {
     case 5:
         u = t / 15.0f;
         SpriteHandle_SetScale(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
-        SpriteHandle_SetCornerAlpha(sprite, (int)(255.0f * u));
+        SpriteHandle_SetCornerAlpha(sprite, 255.0f * u);
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;

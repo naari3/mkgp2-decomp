@@ -95,9 +95,9 @@ inline void clKPCharaData_NokoPata::Update() {
     for (i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
-            v.x = k->GetKartRootMtx()[3];
-            v.y = k->GetKartRootMtx()[7];
-            v.z = k->GetKartRootMtx()[11];
+            v.x = k->GetKartRootMtx()[0][3];
+            v.y = k->GetKartRootMtx()[1][3];
+            v.z = k->GetKartRootMtx()[2][3];
             PSVECSubtract(&v, (const Vec *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) near = 1;
             break;

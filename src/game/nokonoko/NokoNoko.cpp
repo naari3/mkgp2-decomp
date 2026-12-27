@@ -387,7 +387,7 @@ NokoNoko::NokoNoko(Vec *pos) {
 
 /* NokoNoko_FindNearest (0x801887BC): nearest live NokoNoko (state < 4) to a point. */
 
-int NokoNoko_FindNearest(const Vec *pos, Vec *out) {
+unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     NokoNoko *best;
     NokoNoko *n;
     float bestDist;
@@ -466,8 +466,8 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
 /* NokoNoko_CheckHitAndKill (0x801888B8): knocks out every NokoNoko inside the
  * sphere; returns 1 if any was hit, and out (if given) gets the last hit point.
  * With NokoNoko disabled or no sphere the return value is undefined. */
-int NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
-    int hit;
+unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
+    unsigned char hit;
     NokoNoko *n;
     float r;
 
@@ -475,7 +475,7 @@ int NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
 #ifdef __MWERKS__
         return; /* sic: original returns whatever is in r3 */
 #else /* C++ needs a value: r3 still holds pos here (matching_rules 54) */
-        return (int)(unsigned long)pos;
+        return (unsigned char)(unsigned long)pos;
 #endif
     }
     hit = 0;

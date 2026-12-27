@@ -667,7 +667,7 @@ void TripleBladeRing_Update(TripleBladeRing *self)
  * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
  * be worked around with `#pragma opt_common_subs off`.
  */
-void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float yaw)
+void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, float worldMtx[3][4], float yaw)
 {
     int i;
 

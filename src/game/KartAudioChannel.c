@@ -13,15 +13,9 @@
  * .rodata order. */
 #include "game/types/KartAudioChannel.h"
 
-extern int SoundMgr_Stop(unsigned int id); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
-extern int SoundMgr_PlaySE(unsigned int id); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
-extern int SoundMgr_SetPos(unsigned int id, const void *pos); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
-extern void SoundMgr_SetPitch(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
-extern unsigned char SoundMgr_IsActive(unsigned int id);
+#include "game/mapeffect/WeatherSystem.h"
 
 #include "game/Debug.h"
-extern void RaceSound_SetDuckLoopCA(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
-extern void RaceSound_SetDuckLoopA8(); /* game/mapeffect/WeatherSystem.h declares it with other types than this unit uses */
 
 /* Surface sound of a ground type; the list ends with ground 0. */
 typedef struct SurfaceSE {
@@ -68,11 +62,11 @@ void KartAudioChannel_DebugPrint(float en, float et, float sn, float st) {
 }
 
 void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId) {
-    unsigned char aliasScratch[4];
+    signed char aliasScratch;
     int srcId;
 
     if (itemId < 0x115) {
-        srcId = ItemAlias_DestToSource(itemId & 0xFF, aliasScratch);
+        srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     } else {
         srcId = itemId;
     }
@@ -124,11 +118,11 @@ void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId) {
 }
 
 void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId) {
-    unsigned char aliasScratch[4];
+    signed char aliasScratch;
     int srcId;
 
     if (itemId < 0x115) {
-        srcId = ItemAlias_DestToSource(itemId & 0xFF, aliasScratch);
+        srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     } else {
         srcId = itemId;
     }
@@ -181,11 +175,11 @@ void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId) {
  * (jumptable_803F9968 in .data).
  */
 void KartItemAudio_StopSEByItemId(KartAudioChannel *self, int itemId) {
-    unsigned char aliasScratch[4];
+    signed char aliasScratch;
     int srcId;
 
     if (itemId < 0x115) {
-        srcId = ItemAlias_DestToSource(itemId & 0xFF, aliasScratch);
+        srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     } else {
         srcId = itemId;
     }
@@ -304,14 +298,14 @@ void KartAudioChannel_PlayVoice(KartAudioChannel *self, int ofs)
  * emits only for objects defined in the same file: the tables at the top.
  */
 void KartItemAudio_PlaySEByItemId(KartAudioChannel *self, int itemId) {
-    unsigned char aliasScratch[4];
+    signed char aliasScratch;
     int srcId;
 
     if (!KartItemAudio_IsVoicedItem(self, itemId)) {
         return;
     }
     if (itemId < 0x115) {
-        srcId = ItemAlias_DestToSource(itemId & 0xFF, aliasScratch);
+        srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     } else {
         srcId = itemId;
     }
@@ -546,10 +540,10 @@ void KartAudioChannel_Update(KartAudioChannel *self)
     if (self->loopPlaying == 1) {
         switch (self->mode) {
         case 0:
-            SoundMgr_SetPitch(CHANNEL_SE(self, 0x51), (int)(16380.0f * self->loopLevel));
+            SoundMgr_SetPitch(CHANNEL_SE(self, 0x51), 16380.0f * self->loopLevel);
             break;
         case 1:
-            SoundMgr_SetPitch(CHANNEL_SE(self, 0x52), (int)(16380.0f * self->loopLevel));
+            SoundMgr_SetPitch(CHANNEL_SE(self, 0x52), 16380.0f * self->loopLevel);
             break;
         }
     }

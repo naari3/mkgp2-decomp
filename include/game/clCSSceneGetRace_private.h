@@ -27,9 +27,7 @@ extern "C" {
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"
 void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
-void SpriteHandle_RecomputeCull(int sprite);
+#include "game/SpriteHandle.h"
 }
 
 static inline void DeleteSprite(Sprite *&s) {

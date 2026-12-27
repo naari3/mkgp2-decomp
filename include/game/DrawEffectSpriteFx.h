@@ -37,7 +37,7 @@ void KartAttachedSpin_Update(struct ItemObject *self);
 void KartBurstShard_SpawnSet(struct DrawEffect *self);
 void KartShellRibbon_Update(struct DrawEffect *self);
 void SpawnRisingTextAndBurst(struct DrawEffect *effect);
-void TripleBladeRing_SetWorldYaw(struct TripleBladeRing *self, void *worldMtx, float yaw);
+void TripleBladeRing_SetWorldYaw(struct TripleBladeRing *self, float worldMtx[3][4], float yaw);
 void TripleBladeRing_Update(struct TripleBladeRing *self);
 void TwinSpriteOverlay_Update(struct DrawEffect *self);
 void VfxBannerSequence_Tick(struct DrawEffect *self);

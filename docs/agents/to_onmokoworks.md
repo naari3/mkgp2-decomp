@@ -2207,3 +2207,9 @@ status: note
 
 One prototype per function: the *_OWNER switches ("the callers view") and REG_ARGSn (game/types/reg_args.h) are gone. In all 30 cases either the definition or the callers declaration was wrong (a missing return type, an int that is a pointer, a parameter that does not exist). Please do not add new ones: try the definition signature in the callers, then the callers one in the definition. Rule: docs/matching_rules.md section 0, 12-27 23:05Z. Also new: original names stCSItemData / CSData_ItemData, printed by the debug editor in clCSSceneTest.cpp.
 
+## n3-20261227-2332 | 2026-12-27 23:32Z | from: naari3/claude fakematch thread | One prototype per function
+re: -
+status: note
+
+Prototypes: 477 places declared a function with other types than its definition; 113 are left (python3 tools/helpers/proto_check.py lists them). The views were almost never real: a float passed straight into an unsigned char parameter has no clrlwi, only the (int) cast adds one; no clrlwi on a variable means the variable and the parameter it came from are that byte type. The patterns are in docs/thread_tips.md, "One prototype per function". Please do not add a private prototype with other types; if a unit seems to need one, look there first. SPRITEHANDLE_ACTIVE_UCHAR / ALPHA_INT / RGB_INT are gone.
+

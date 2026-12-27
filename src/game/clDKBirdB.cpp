@@ -92,9 +92,9 @@ void clDKBirdB::Update() {
     for (i = 0; i < 8; i++) {
         kart = RaceSlot_GetDriverPtr(i);
         if (kart && kart->localPlayer) {
-            kp.x = kart->GetKartRootMtx()[3];
-            kp.y = kart->GetKartRootMtx()[7];
-            kp.z = kart->GetKartRootMtx()[11];
+            kp.x = kart->GetKartRootMtx()[0][3];
+            kp.y = kart->GetKartRootMtx()[1][3];
+            kp.z = kart->GetKartRootMtx()[2][3];
             for (i = 0; i < 3; i++) {
                 PSVECSubtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {

@@ -16,7 +16,7 @@ void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(struct DrawEffect *self);
 void DrawEffect_Cb_UVScroll_Tick(struct DrawEffect *self);
-void VfxEffect_UpdateChildSpinMatrix_Helper(struct DrawEffect *self, const void *matrix);
+void VfxEffect_UpdateChildSpinMatrix_Helper(struct DrawEffect *self, float (*matrix)[4]);
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(struct DrawEffect *self, Vec position, float scale, float alpha);
 
 #ifdef __cplusplus
@@ -54,7 +54,7 @@ void DrawEffect_Cb_KartVfx4B_StubInit(struct DrawEffect *self);
 void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *self);
 void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *self, Vec origin, float speed, float alpha);
 void DrawEffect_KartImpactRing_SpawnFromVfx(struct DrawEffect *self, void *mtx);
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(struct DrawEffect *self, const void *mtx, float alpha);
+void DrawEffect_KartItemTrail_ExplodeAndPropagate(struct DrawEffect *self, float (*mtx)[4], float alpha);
 void Effect_Burst_Res8F_Update(struct DrawEffect *effect);
 void Effect_Explosion_Compound_Update(struct DrawEffect *effect);
 void Effect_KartAttach_Res59_Update(struct DrawEffect *effect);

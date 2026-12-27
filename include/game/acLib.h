@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void AcLib_Update(void);
+int AcLib_Update(void);
 
 #ifdef __cplusplus
 }

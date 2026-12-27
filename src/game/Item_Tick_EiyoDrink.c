@@ -10,7 +10,6 @@
 
 #include "game/types/MtxTypes.h"
 
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectSpawn.h"
 /* The unit's initialised small data (.sdata 0x806CF428..0x806CF440). */

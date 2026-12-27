@@ -11,8 +11,9 @@
 extern "C" {
 #endif
 
-int AI_GetItemType(struct clEnemyThink *self);
-int AI_GetWaypointIndex(struct clEnemyThink *self);
+struct clEnemyThink;
+unsigned int AI_GetItemType(const struct clEnemyThink *self);
+unsigned int AI_GetWaypointIndex(const struct clEnemyThink *self);
 
 #ifdef __cplusplus
 }

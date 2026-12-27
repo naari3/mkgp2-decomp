@@ -10,7 +10,7 @@ extern "C" {
 /* Item-alias sprite render hook, called by ItemSelectChildSprite::Draw before
  * the sprite layer is drawn. It is empty: the sprite handles are drawn by
  * SpriteHandle_DrawSingleLayer. */
-void ItemAliasSprite_Render(void) {}
+void ItemAliasSprite_Render(struct ItemAliasSprite *self) {}
 
 #pragma push
 #pragma exceptions on
@@ -86,7 +86,7 @@ void ItemAliasSprite::Draw() {
         SpriteHandle_SetRGB(self->handles[1], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
         SpriteHandle_SetCornerAlpha(self->handles[1], color & 255);
     }
-    int on = 0;
+    unsigned char on = 0;
     if (self->active && show) {
         on = 1;
     }
@@ -105,7 +105,7 @@ static inline int ResolveItem(int item, signed char *alias) {
         *alias = 0;
     }
     unsigned int index;
-    unsigned char scratch;
+    signed char scratch;
     if (item < 0 || item >= 0x147) {
         index = 0x146;
     } else {
@@ -241,12 +241,12 @@ const char *ItemRes_LookupByKey_Thunk(int key) { return ItemRes_LookupDatPathByK
 
 const char *Item_GetDescription(int id, int variant) {
     int index;
-    unsigned char aliasScratch[8];
+    signed char aliasScratch;
 
     if (id < 0 || id >= 0x147) {
         index = 0x146;
     } else {
-        index = g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, aliasScratch)];
+        index = g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
     }
     if (variant < 0 || variant > 2) {
         variant = 0;
@@ -263,12 +263,12 @@ const char *Item_GetDescription(int id, int variant) {
 
 const char *Item_GetShortDescription(int id, int variant) {
     int index;
-    unsigned char aliasScratch[8];
+    signed char aliasScratch;
 
     if (id < 0 || id >= 0x147) {
         index = 0x146;
     } else {
-        index = g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, aliasScratch)];
+        index = g_itemIdToIndexTable[ItemAlias_DestToSource((unsigned char)id, &aliasScratch)];
     }
     if (variant < 0 || variant > 2) {
         variant = 0;
@@ -303,40 +303,40 @@ const char *Item_GetLocalizedName(int id) {
 unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
     unsigned int descriptorIndex;
     int aliasedItemId;
-    unsigned char aliasScratch[8];
+    signed char aliasScratch;
 
     if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
+        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
     return g_itemDescriptors[descriptorIndex].overlayIcon;
 }
 
-unsigned int Item_GetTier(unsigned int itemDestId) {
+int Item_GetTier(int itemDestId) {
     unsigned int descriptorIndex;
     int aliasedItemId;
-    unsigned char aliasScratch[8];
+    signed char aliasScratch;
 
     if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
+        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
     return g_itemDescriptors[descriptorIndex].tier;
 }
 
-unsigned int Item_GetResourceId(unsigned int itemDestId) {
+int Item_GetResourceId(int itemDestId) {
     unsigned int descriptorIndex;
     int aliasedItemId;
-    unsigned char aliasScratch[8];
+    signed char aliasScratch;
 
     if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
+        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
     return g_itemDescriptors[descriptorIndex].resourceId;
@@ -347,10 +347,10 @@ unsigned int Item_GetResourceId(unsigned int itemDestId) {
  * alias flag byte that ItemAlias_DestToSource writes (0 for item id 0).
  */
 
-unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte) {
+int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
     int aliasedItemId;
-    unsigned char aliasScratch[16];
+    signed char aliasScratch;
 
     if (outAliasByte != 0) {
         *outAliasByte = 0;
@@ -358,9 +358,9 @@ unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAlias
     if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
-        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
+        aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
         if ((outAliasByte != 0) && ((int)itemDestId != 0)) {
-            *outAliasByte = aliasScratch[0];
+            *outAliasByte = aliasScratch;
         }
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }

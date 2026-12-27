@@ -1,14 +1,14 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
-extern int SoundMgr_CountActiveSEInstances(int se);
-extern void SoundMgr_PlaySE_Positional();
-extern void SoundMgr_PlaySE_WithChannel();
+extern int SoundMgr_CountActiveSEInstances(unsigned int id);
+extern void SoundMgr_PlaySE_Positional(unsigned long se, Vec pos, int ch);
+extern void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel);
 extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
-extern void SpriteSlot_SetPositionFromVec();
+extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *self, Vec v);
 extern void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec rot);
-extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
+extern void SpriteSlot_SetScaleXYZ(struct SpriteSlot *slot, float x, float y, float z);
 #include "game/SpriteSlot.h"
 extern double sin(double);
 

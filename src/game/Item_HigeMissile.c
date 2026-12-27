@@ -3,7 +3,6 @@
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -117,7 +116,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    (short)ItemAlias_HitRemapLookup(self->kind), 0);
+                    ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -312,8 +311,8 @@ void Item_Tick_HigeMissile(ItemObject *self)
         Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(&m34, m);
-        VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, &m34);
+        Mtx_TransposeFromMtx44(m34.m, m);
+        VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m34.m);
     }
     ItemObject_TickTimers(sub->timers);
 }

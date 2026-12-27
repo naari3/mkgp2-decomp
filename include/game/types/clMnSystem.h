@@ -39,7 +39,7 @@ void ServiceMode_UpdateScheduleGate(void);
 #include "game/Backup.h"
 clSceneInterface *clCSSceneAttract_Create(void);
 clMnSystem01 *clMnSystem01_Create(void);
-void CGameCoin_ProcessInput(InputState *in);
+void CGameCoin_ProcessInput(InputState *s);
 void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);
 }

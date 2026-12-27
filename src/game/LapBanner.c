@@ -148,7 +148,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
+void *LapBannerScene_Dtor(struct FinalLapBanner *self, short flag) {
     if (self != 0) {
         Object_DtorWithGXSync(self->obj, 1);
         self->obj = 0;
@@ -159,8 +159,8 @@ void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
     return self;
 }
 
-int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
-    float *mtx;
+int LapBannerScene_UpdateAndDriveAnim(struct FinalLapBanner *self) {
+    float (*mtx)[4];
     struct clCamera *cobj;
     Vec at;
     Vec eye;
@@ -180,9 +180,9 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
 
     mtx = KartDriver_GetKartRootMtx(self->driver);
 
-    set_position_x(self->obj, mtx[3]);
-    set_position_y(self->obj, 28.0f + mtx[7]);
-    set_position_z(self->obj, mtx[11]);
+    set_position_x(self->obj, mtx[0][3]);
+    set_position_y(self->obj, 28.0f + mtx[1][3]);
+    set_position_z(self->obj, mtx[2][3]);
 
     cobj = GetCourseScene3D();
     if (cobj != 0) {
@@ -199,7 +199,7 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
     return 1;
 }
 
-int LapBannerScene_RenderIfActive(LapBannerScene *self) {
+int LapBannerScene_RenderIfActive(struct FinalLapBanner *self) {
     struct clNormal3D *obj = self->obj;
 
     if (obj == 0) {
@@ -212,7 +212,7 @@ int LapBannerScene_RenderIfActive(LapBannerScene *self) {
     return 1;
 }
 
-void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
+void LapBannerScene_TriggerBannerAnim(struct FinalLapBanner *self) {
 
     self->active = 1;
     self->timer = 0.0f;

@@ -9,7 +9,6 @@
 #include "game/ItemObjectManager.h"
 
 #include "game/DrawEffectSpawn.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/DrawEffectCoinFx.h"
 /* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
 int g_mameDrinkSpriteClass = 136;

@@ -80,7 +80,7 @@ public:
 
 clFlowProcess::clFlowProcess() {}
 clFlowProcess::~clFlowProcess() {}
-extern "C" clFlow *clFlow_Create(void) {
+extern "C" struct clJobRunner *clFlow_Create(void) {
     return new clFlow;
 }
 
@@ -141,8 +141,6 @@ extern "C"{
 #include "game/DisplayBuffer.h"
 #include "game/AIItemSlot.h"
 /* the int views SpritePairOwner.h and ItemAliasSprite.h already give here */
-#define SPRITEHANDLE_ALPHA_INT
-#define SPRITEHANDLE_RGB_INT
 #include "game/SpriteHandle.h"
 #include "game/clRom.h"
 #include "game/clJobRunner.h"
@@ -404,7 +402,7 @@ extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 }
 extern "C"{
 /* types/CoinInput.h defines it inline; the flow calls it out of line */
-void CGameCoin_ProcessInput(InputState *);
+void CGameCoin_ProcessInput(InputState *s);
 #include "game/CardSession.h"
 #include <dolphin/gx/GXManage.h>
 
@@ -801,7 +799,7 @@ int FlowGuide_Close(void) {
 }
 
 /* ==== FlowGuide_IsActive (0x801B87B0) ==== */
-int FlowGuide_IsActive(void) {
+unsigned char FlowGuide_IsActive(void) {
     if (g_flowGuideSprite != 0) {
         return 1;
     }

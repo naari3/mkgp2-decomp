@@ -20,7 +20,8 @@ struct RaceHudScene : clSceneInterface, FlowSceneHost {
 #include "game/types/clTimerDisp.h"
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void FlashFx_GetInstance();
+struct FlashFx;
+struct FlashFx *FlashFx_GetInstance(void);
 
 #include "game/clFlowItem.h"
 }

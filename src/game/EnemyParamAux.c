@@ -14,7 +14,7 @@ void *g_enemyParamAux;
 #include "game/clEnemyParam.h"
 
 float EnemyParam_GetSlipScalePercent(void) { return 60.0f; }
-void *EnemyParam_GetKartSpeedScales(void) { return kAIKartSpeedScales; }
+float *EnemyParam_GetKartSpeedScales(void) { return (float *)kAIKartSpeedScales; }
 int EnemyParam_GetStartPhaseSeconds(void) { return 4; }
 int PathFollower_GetCooldown2Seconds(void) { return 5; }
 int PathFollower_GetCooldownSeconds(void) { return 5; }

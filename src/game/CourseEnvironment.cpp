@@ -467,7 +467,8 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect
 #include "game/os_time.h"
 #include "game/Debug.h"
 #include "game/ShadowTree.h"
-void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int); /* game/WarpDashMgr.h needs MSL's vector, not on the game units' include path */
+struct WarpDashMgr;
+struct WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id); /* game/WarpDashMgr.h needs MSL's vector, not on the game units' include path */
 #include "game/ShadowAreaMgr.h"
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
 extern int g_bboxNodeCount, g_bboxEntryCount;

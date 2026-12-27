@@ -431,7 +431,7 @@ int SyncSlot_ApplyCourseChoice(void) {
     return 1;
 }
 
-int PcbSync_AlwaysZero_Stub(void)
+unsigned char PcbSync_AlwaysZero_Stub(void)
 {
     return 0;
 }
@@ -441,7 +441,7 @@ bool IsSyncReached(void)
     return (signed char)g_pcbHostSnapshots[0].scene == g_currentSceneState;
 }
 
-int PcbSync_AllKartsInValidSelectState(void)
+unsigned char PcbSync_AllKartsInValidSelectState(void)
 {
     unsigned int state;
     int i;
@@ -484,7 +484,7 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     return n;
 }
 
-int PcbSync_AnyJoinedIsHost(void)
+unsigned char PcbSync_AnyJoinedIsHost(void)
 {
     int i;
 
@@ -587,7 +587,7 @@ int PcbSync_AnyPeerConfirmed(void)
     return 0;
 }
 
-int PCBComm_ConfirmHostLobby(void)
+unsigned char PCBComm_ConfirmHostLobby(void)
 {
     int scene = g_currentSceneState;
     unsigned char role = g_pcbSyncTable.roles[g_myPcbId - 1];
@@ -769,7 +769,7 @@ int PCBComm_ResendDisplayContext(void) {
     return 1;
 }
 
-int PCBComm_PackAndTriggerCardSnapshot(void)
+unsigned char PCBComm_PackAndTriggerCardSnapshot(void)
 {
     if (g_localPcbRole == 0) return 0;
     card_pack(&g_playerData, g_pcbCardSnapshots[g_myPcbId - 1], 1);
@@ -822,7 +822,7 @@ int BootPCBCheck_Exit(void) {
     return 1;
 }
 
-int BootPCBCheck_Poll(void)
+unsigned char BootPCBCheck_Poll(void)
 {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     int n = 0;
@@ -925,7 +925,7 @@ int CommBroadcast_GetKartRankNibble(int kart)
     return ((CommRankNibbles *)entry->rankNibbles)->kart3;
 }
 
-void CommBroadcast_SetKartLap(int kart, unsigned char lap)
+void CommBroadcast_SetKartLap(int kart, signed char lap)
 {
     CommBroadcast_CurrentEntry()->lap[kart] = lap;
 }

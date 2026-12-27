@@ -349,10 +349,10 @@ int clCGamePC::Update()
     BiribiriLand_UpdateObstacles(this->obstacles);
     if (this->finished == 0) {
         Vec pos;
-        float *mtx = this->car->GetDriver()->GetKartRootMtx();
-        pos.x = mtx[3];
-        pos.y = mtx[7];
-        pos.z = mtx[11];
+        float (*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
+        pos.x = mtx[0][3];
+        pos.y = mtx[1][3];
+        pos.z = mtx[2][3];
         if (BiribiriCheckObstacleHit(this->obstacles, &pos)) {
             ItemObject info;
             this->car->GetDriver()->ReactRear();

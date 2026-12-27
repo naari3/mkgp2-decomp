@@ -2,7 +2,6 @@
 #include "game/types/c_region.h"
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #pragma cplusplus on
 #include "game/voice/RaceVoice.h"
@@ -233,7 +232,6 @@ struct DrawEffect;
 #include "game/DrawEffectPool.h"
 struct VfxSlot;
 #include "game/DrawEffectAccess.h"
-#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/KartItem.h"
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
@@ -290,13 +288,8 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
 #include "game/clGame.h"
-/* ItemAlias.h returns short and clashes with this file's
- * ItemAlias_DestToSource(int, int) view. */
-extern int ItemAlias_HitRemapLookup(int srcId);
-extern int ItemAlias_DestToSource(int alias, int zero);
-extern u8 ItemAliasTable_LookupSlotIndex(u8 source);
-void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition,
-int *state)
+#include "game/ItemAlias.h"
+void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, unsigned int *state)
 {
     Vec kartPosition;
     int allowed;
@@ -379,7 +372,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
         alias = ItemAlias_HitRemapLookup(item->kind);
         driver = item->common.target;
         if (driver != 0 && alias != -1) {
-            if (ItemAliasTable_LookupSlotIndex(
+            if ((u8)ItemAliasTable_LookupSlotIndex(
                 (u8)ItemAlias_DestToSource(alias, 0)) < 0x44) {
                 dispatcher = driver->hitReaction;
                 dispatcher->GrantItem(alias, 0);
@@ -402,7 +395,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
 /* ==== Item_OrbitAnchorKart (0x800d9340) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
-int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, float dPitch)
+int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch)
 {
     ItemObject *anchor;
     int lost;
@@ -955,9 +948,8 @@ int mode, float height, float yaw, float scale)
 }
 
 /* ==== Item_RenderCharacterScaledFromJoint12 (0x800da740) ==== */
-extern void KartDriver_BuildJoint12EulerTransform(SpriteSlot *render,
-KartDriver *driver, Vec offset, Vec euler,
-float scale);
+struct SpriteSlot;
+extern void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
 void Item_RenderCharacterScaledFromJoint12(ItemObject *item,
 Vec offset, Vec euler, int mode, float scale)
 {
@@ -1302,11 +1294,10 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/types/KartDriver.h"
 extern "C"{
-int ItemAlias_DestToSource(int, int);
-unsigned char ItemAliasTable_LookupSlotIndex(unsigned char);
+#include "game/ItemAlias.h"
 void KartDriver_GrantItemIfBounded(KartDriver *kart, int id, unsigned char force) {
     if (kart != 0 && id != -1) {
-        if (ItemAliasTable_LookupSlotIndex(ItemAlias_DestToSource(id, 0)) < 0x44) {
+        if ((unsigned char)ItemAliasTable_LookupSlotIndex((unsigned char)ItemAlias_DestToSource(id, 0)) < 0x44) {
             kart->hitReaction->GrantItem(id, force);
         }
     }
@@ -1640,7 +1631,7 @@ unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
 }
 
 /* ==== KartDriver_GetJoint13_WorldPos (0x800dc690) ==== */
-void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver)
+void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 {
     Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, 0xd));
 }
@@ -1682,7 +1673,7 @@ float KartCharacterParam_GetBoostFxSizeFactor(const KartDriver* self)
     default: return 1.0f;
     }
 }
-float KartFxParam_GetConst1p5(void)
+float KartFxParam_GetConst1p5(struct KartDriver *kart)
 {
     return 1.5f;
 }
@@ -1754,12 +1745,9 @@ C_REGION_END
 extern "C" {
 #include "game/ItemClassTable.h"
 
-/* ItemAlias.h declares this, but its ItemAlias_DestToSource(int, unsigned char *)
- * clashes with this file's (int, int) view. */
-extern int ItemAlias_SourceToDest(unsigned char id);
 #include "game/types/mem_fns.h"
 #include "game/HitMessageOverlay.h"
-extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls); /* KartVariantBindings.cpp defines it as (KartDriver *, int, int) and has no header */
+extern void KartSlot_RecordItemHit(struct KartDriver *variant, int resource, int value); /* KartVariantBindings.cpp defines it as (KartDriver *, int, int) and has no header */
 }
 
 static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
@@ -1842,7 +1830,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     if (w->aliased == 0) {
         hit = target->hitReaction->ApplyIncomingItem(self, -1);
     } else {
-        alias = ItemAlias_SourceToDest(ItemAlias_HitRemapLookup(self->kind));
+        alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(self->kind));
         if (self->kind == 0x63) {
             alias = 0x14;
         }
@@ -2016,9 +2004,6 @@ C_REGION_END
  * the address of their own copy. Same call. */
 
 extern "C" {
-/* ItemAlias.h declares this, but its ItemAlias_DestToSource(int, unsigned char *)
- * clashes with this file's (int, int) view. */
-signed char ItemClass_GetCategory(int kind);
 struct clRankLog;
 #include "game/RankLog.h"
 extern struct clRankLog *g_rankLog;

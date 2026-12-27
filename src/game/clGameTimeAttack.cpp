@@ -198,7 +198,7 @@ extern class clShadow *g_raceCamera;
 #include "game/CalcSoundDirection.h"
 #include "game/SceneDrawList.h"
 /* game/clRom.h declares it with another type ("illegal function overloading") */
-void clRom_PurgeAll(void);
+int clRom_PurgeAll(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
@@ -618,7 +618,7 @@ int clGameTimeAttack::Update()
             CarObject_SetIsPlayer(g_carObjects[0], 0);
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;
-            int rank = TaRecord_InsertResult(&g_playerData, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
+            int rank = TaRecord_InsertResult(g_playerData.name, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
             jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
             if (g_ccClass == CCCLASS_150) {
                 if (g_taGhostEnabled) {

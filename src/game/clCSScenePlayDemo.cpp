@@ -500,7 +500,7 @@ void DemoRace::Draw() {
         }
         ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
         if (this->fade > 0.0f) {
-            DebugDraw_ScreenFill(this->scene, 0, 0, 0, (int)(255.0f * this->fade), 0, 1.0f);
+            DebugDraw_ScreenFill(this->scene, 0, 0, 0, 255.0f * this->fade, 0, 1.0f);
         }
         HSD_StateInvalidate(0x7f);
     }
@@ -576,7 +576,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
-extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(int demo, int record) {
+extern "C" struct clSceneInterface *clCSScenePlayDemo_Create(int demo, int record) {
     return new clCSScenePlayDemo(demo, record);
 }
 

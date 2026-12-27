@@ -45,7 +45,8 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/PlayerDataCard.h"
 #include "game/ItemAlias.h"
-unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
+struct PlayerData;
+unsigned char PlayerData_LoadFromCard(struct PlayerData *self, const void *raw, unsigned char publish);
 int Sci2Card_BuildScoreReceiptLine(int line);
 int Sci2Card_BuildTestReceiptLine(int line);
 char *Sci2Card_BuildItemGetReceiptLine(void);
@@ -383,7 +384,7 @@ static inline unsigned char CardCleaning_Begin(void)
 static inline int Receipt_ItemClass(int item)
 {
     signed char alias;
-    int source = ItemAlias_DestToSource(item, (unsigned char *)&alias);
+    int source = ItemAlias_DestToSource(item, &alias);
     int i;
     for (i = 0; i < 67; i++) {
         if (source == sReceiptClassedItems[i]) return alias;
@@ -767,7 +768,7 @@ unsigned char card_ping_state_machine(void)
     return 0;
 }
 
-unsigned int card_is_ejected(void)
+unsigned char card_is_ejected(void)
 {
     return g_cardEjected != 0;
 }
@@ -1252,7 +1253,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             TaPassword_Clear();
             record = TaPassword_GetSavedText();
             if (record == 0) {
-                TaPassword_Build(player, player->character, player->kart, player->ccClass,
+                TaPassword_Build(player->name, player->character, player->kart, player->ccClass,
                     player->cup, player->longRound, player->reverse, GetCoinMilage(player),
                     player->title, player->titleParam, player->titleName, 0, player->raceTime / 1000.0f);
                 record = TaPassword_GetText();

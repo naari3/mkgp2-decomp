@@ -260,8 +260,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
 namespace unit_ItemEffect_BossGrab {
 /* Boss grab item effect: copies the pose into the grab state. */
 
-extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const FxMatrix *pose,
-                                   const void *item, int duration)
+extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const struct Matrix44 *pose, const void *item, int duration)
 {
     if (owners->active != 0) return 0;
     owners->active = owners->spin.p;
@@ -333,7 +332,7 @@ namespace unit_ItemStateSlotC_TryArm {
 extern "C" {
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
-int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, FxMatrix *pose)
+int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose)
 {
     if (owners->active != 0) {
         return 0;
@@ -525,7 +524,7 @@ namespace unit_ItemEffect_TornadoLift {
  * in registers across both matrix copies as in the target. */
 
 
-extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const FxMatrix *pose)
+extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const struct Matrix44 *pose)
 {
     nsCarBodyDamage::clTornadoDamage *st;
     int i;
@@ -643,7 +642,7 @@ namespace unit_ItemEffectImpact_TryArm {
 extern "C" {
 
 /* 0x80053E8C: arm the impact action if none is running. */
-int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, FxMatrix *pose, int timer)
+int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, struct Matrix44 *pose, int timer)
 {
     if (owners->active != 0) {
         return 0;

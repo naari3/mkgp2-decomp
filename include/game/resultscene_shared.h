@@ -155,7 +155,7 @@ extern void SpriteHandle_ResetAll(void);
 
 extern "C" {
 #include "game/clFlowItem.h"
-extern void SpriteHandle_Destroy(void *h);
+#include "game/SpriteHandle.h"
 extern int ReleaseResource(int id);
 }
 
@@ -197,7 +197,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
     bool titleChanged;
     char pad2e[2];
     int title, rank, character;
-    void *sprite;
+    int sprite;
     TextManager *texts[2];
     struct SpriteAnimHandle *anims[3];
     SpritePairOwner *prompt;
@@ -353,7 +353,7 @@ extern "C" {
 
 #include "game/singleton/RankLog.h"
 
-int has_title_changed(void) ;
+unsigned char has_title_changed();
 }
 
 extern "C" {
@@ -392,14 +392,10 @@ extern "C" {
 extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
 extern void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
-extern void SpriteHandle_SetActiveFlag(void *, int);
-extern void SpriteHandle_SetPos(void *, float, float);
-extern void SpriteHandle_RecomputeCull(void *);
 }
 
 extern "C" {
 
-extern void SpriteHandle_SetCornerAlpha(void *, int);
 #include "game/types/FlashFx.h"
 
 static inline bool RSInput_Pressed(InputState *in) {

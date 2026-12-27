@@ -21,7 +21,8 @@ static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-extern void VfxEffect_InitVariantAndResetPos(DrawEffect *self, int variant, float x, float y, float z); /* DrawEffectHitFx.c takes the variant as unsigned char; this unit passes an int */
+struct DrawEffect;
+extern void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z); /* DrawEffectHitFx.c takes the variant as unsigned char; this unit passes an int */
 #include "game/ItemAlias.h"
 
 typedef struct BurstPos {
@@ -36,8 +37,6 @@ typedef struct KartPartScaleKeys {
 #include "game/DrawEffectSmokeFx.h"
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/SoundMgr_SE.h"
-#include "game/Mtx_TransposeFromMtx44.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"

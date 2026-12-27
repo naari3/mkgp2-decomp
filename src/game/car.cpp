@@ -374,7 +374,8 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 #include "game/voice/RaceVoice.h"
 extern "C" {
 float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
-unsigned char CarObject_GetDrift(clCarObject *self, float *outTime);
+struct clCarObject;
+unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
 /* defined further down in this unit */
 void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -2350,7 +2351,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
         return 0;
     }
     bus = Car_GetItemBus(this);
-    if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
+    if (!(unsigned char)ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
         return 0;
     }
     switch (this->stateBlock->TryStart(id, &copy)) {
@@ -2407,7 +2408,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
     bus = Car_GetItemBus(this);
-    if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
+    if (!(unsigned char)ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
         if (this->drifting == 1) {
             if (ItemEffectBus_HasFlag(bus, 0x40ULL) == 1) {
                 stats = rank_log();
@@ -2513,7 +2514,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 return 0;
             }
         }
-        rm = (float (*)[4])victim->GetKartRootMtx();
+        rm = victim->GetKartRootMtx();
         drv = this->driver.p;
         if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
             float *t;

@@ -172,9 +172,9 @@ unsigned char TitleCheck_NewClearedCountStep(void)
         return 0;
     }
     if (g_ccClass == CCCLASS_100) {
-        int cur = PlayerData_GetStreak(&g_playerData);
+        signed char cur = PlayerData_GetStreak(&g_playerData);
 
-        if (cur != PlayerData_GetStreak(&g_playerDataAtRaceStart) && (signed char)cur > 0 && cur <= 16) {
+        if (cur != (signed char)PlayerData_GetStreak(&g_playerDataAtRaceStart) && cur > 0 && cur <= 16) {
             SetTitle(cur + 0x1B, 0);
             return 1;
         }

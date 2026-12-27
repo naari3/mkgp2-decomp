@@ -10,8 +10,6 @@
 extern "C" {
 #include "game/ItemTables.h"
 }
-#define SPRITEHANDLE_ALPHA_INT
-#define SPRITEHANDLE_RGB_INT
 #include "game/SpriteHandle.h"
 
 /* Original shared animation curves and child layout pool at 0x803E5878. */
@@ -39,7 +37,7 @@ extern const float childCurves[18][7][2] = {
 extern const float childOrigins[4][2] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
 extern const float childEffectPositions[2][2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
 extern const float childOffsets[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
+static inline void DrawEffect(ItemSelectChildSprite *self, unsigned char active) {
     ItemSelectChildEffect *effect = self->effect;
     float sx = effect->scale;
     float sy = effect->scale * effect->fade->Value();
@@ -59,9 +57,9 @@ static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
         effect->active = 1;
     }
 }
-static inline void DrawOverlay(ItemSelectChildSprite *self, int active) {
+static inline void DrawOverlay(ItemSelectChildSprite *self, unsigned char active) {
     ItemSelectChildOverlay *overlay;
-    int pulse;
+    unsigned char pulse;
     overlay = self->overlay;
     float scale = overlay->scale * overlay->fade->Value();
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
@@ -119,7 +117,7 @@ static inline void SetPartPos(ItemSelectChildOverlay *part, float y, float x) {
     part->x = px;
     part->y = py;
 }
-void ItemSelectChildSprite::ApplyLayout(int active) {
+void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     ResCtrl rc;
     float scale;
     float x;
@@ -133,7 +131,7 @@ void ItemSelectChildSprite::ApplyLayout(int active) {
     SetItemScale(item, scale);
     item->color = color;
     item->active = active;
-    if ((unsigned char)active) {
+    if (active) {
         item->Draw();
     }
     SetPartPos(effect, y + (childOffsets[1] + childOrigins[variant][1]),
@@ -208,7 +206,7 @@ static inline unsigned char HasOverlayFlag(ItemEffectBus *status) {
     }
     return 1;
 }
-void ItemSelectChildSprite::Update(int active) {
+void ItemSelectChildSprite::Update(unsigned char active) {
     switch (state) {
     case STATE_WAIT:
         if (g_countdownPhase < 4) {

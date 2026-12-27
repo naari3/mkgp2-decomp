@@ -51,7 +51,7 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
 
 int JyugemuReverseFlag::Tick() {
     float bob;
-    float *matrix;
+    float (*matrix)[4];
     clCamera *camera;
     Vec target, eye, direction;
     if (!this->model) return 0;
@@ -73,9 +73,9 @@ int JyugemuReverseFlag::Tick() {
     }
     bob = 40.0f * (float)sin(this->phase);
     matrix = this->driver->GetKartRootMtx();
-    HSD_JObjSetTranslateX(this->model->GetRootJObj(), matrix[3]);
-    HSD_JObjSetTranslateY(this->model->GetRootJObj(), 28.0f + matrix[7] + bob);
-    HSD_JObjSetTranslateZ(this->model->GetRootJObj(), matrix[11]);
+    HSD_JObjSetTranslateX(this->model->GetRootJObj(), matrix[0][3]);
+    HSD_JObjSetTranslateY(this->model->GetRootJObj(), 28.0f + matrix[1][3] + bob);
+    HSD_JObjSetTranslateZ(this->model->GetRootJObj(), matrix[2][3]);
     camera = GetCourseScene3D();
     if (camera) {
         camera->GetEyePosition(&eye);

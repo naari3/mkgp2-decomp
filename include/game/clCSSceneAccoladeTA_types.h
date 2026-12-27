@@ -154,7 +154,7 @@ float Course_GetRecordCursorX(int cup, int lng);
 
 
 
-void TextRow_SetAlpha(TextRow *row, int alpha);
+void TextRow_SetAlpha(struct TextRow *row, unsigned char alpha);
 void TextRow_Layout(TextRow *row);
 void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
 void TextRow_Draw(TextRow *row);
@@ -164,7 +164,7 @@ int GetCoinMilage(PlayerData *pd);
 int TaRecord_GetLastInsertedRank(void);
 float TaRecord_GetTime_Current(int idx);
 RecName *TaRecord_GetEntry_Current(int rank);
-unsigned char has_title_changed(void);
+unsigned char has_title_changed();
 float Saturate_Double(float x, float lo, float hi);
 }
 

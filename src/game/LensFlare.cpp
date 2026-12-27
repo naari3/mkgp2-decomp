@@ -241,12 +241,12 @@ void clLensFlare::Update() {
 
 void clLensFlare::Draw() {
     int j;
-    int frame;
+    unsigned char frame;
     int i;
     float t;
 
     if (model != 0 && alpha != 0) {
-        frame = (int)((float)alpha * spread);
+        frame = (float)alpha * spread;
         for (i = 0; i < dobjCount; i++) {
             if (dobjs[i]) {
                 for (j = 0; j < dobjCount; j++) {

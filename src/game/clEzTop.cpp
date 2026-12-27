@@ -69,7 +69,7 @@ int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int RaceSlot_FillRandomCpus(int, int, int);
 int GetDisplayBufferIndex(void);
 int RaceSlot_InitSlot(int, int, int, int, int);
-int RaceSlot_SetItemSlotByte(int, int, unsigned char);
+int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v);
 void SetKartVariant(int);
 #include "game/WrapInRange.h"
 #include "game/CupRoundTable.h"
@@ -134,7 +134,7 @@ unsigned char g_ezTopUseMenuSystem = 1;
 int g_ezTopDefaultItems[3] = {114, 115, 115};
 }
 
-extern "C" clEzTop *clEzTop_Create() {
+extern "C" struct clJobRunner *clEzTop_Create() {
     if (g_ezTopFirstCreate == 1) {
         g_ezTopUseMenuSystem = 0;
         g_ezTopFirstCreate = 0;
@@ -474,7 +474,7 @@ void clEzTopForText::Update() {
                             items[0] = 1;
                         }
                     }
-                } while (ItemClass_IsSelectable(items[0]) == 0);
+                } while ((signed char)ItemClass_IsSelectable(items[0]) == 0);
             }
         }
         break;
@@ -508,7 +508,7 @@ void clEzTopForText::Update() {
                             items[1] = 1;
                         }
                     }
-                } while (ItemClass_IsSelectable(items[1]) == 0);
+                } while ((signed char)ItemClass_IsSelectable(items[1]) == 0);
             }
         }
         break;
@@ -542,7 +542,7 @@ void clEzTopForText::Update() {
                             items[2] = 1;
                         }
                     }
-                } while (ItemClass_IsSelectable(items[2]) == 0);
+                } while ((signed char)ItemClass_IsSelectable(items[2]) == 0);
             }
         }
         break;

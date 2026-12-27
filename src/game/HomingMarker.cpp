@@ -503,14 +503,14 @@ void HomingMarker::Update() {
 
     scene = GetCourseScene3D();
     if (scene && this->kart) {
-        float *m = this->kart->GetKartRootMtx();
+        float (*m)[4] = this->kart->GetKartRootMtx();
 
-        this->target.x = m[3];
-        this->target.y = m[7];
-        this->target.z = m[11];
-        this->target.x = 5.0f * m[1] + this->target.x;
-        this->target.y = 5.0f * m[5] + this->target.y;
-        this->target.z = 5.0f * m[9] + this->target.z;
+        this->target.x = m[0][3];
+        this->target.y = m[1][3];
+        this->target.z = m[2][3];
+        this->target.x = 5.0f * m[0][1] + this->target.x;
+        this->target.y = 5.0f * m[1][1] + this->target.y;
+        this->target.z = 5.0f * m[2][1] + this->target.z;
         scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth,
                           this->target.x, this->target.y, this->target.z);
     }

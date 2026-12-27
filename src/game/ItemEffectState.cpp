@@ -31,7 +31,7 @@ static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned lon
 
 int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
-    float *matrix;
+    float (*matrix)[4];
     float dot;
     if (!target) return 0;
     if (target == kart) return 0;
@@ -41,17 +41,17 @@ int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) 
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    delta.x -= matrix[3];
+    delta.x -= matrix[0][3];
     delta.y = 0.0f;
-    delta.z -= matrix[11];
+    delta.z -= matrix[2][3];
     result->distance = PSVECMag(&delta);
     if (result->distance > 820.0f) return 0;
-    right.x = matrix[0];
+    right.x = matrix[0][0];
     right.y = 0.0f;
-    right.z = matrix[8];
-    forward.x = matrix[2];
+    right.z = matrix[2][0];
+    forward.x = matrix[0][2];
     forward.y = 0.0f;
-    forward.z = matrix[10];
+    forward.z = matrix[2][2];
     PSVECNormalize(&delta, &delta);
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);
@@ -65,7 +65,7 @@ int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) 
 
 int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
-    float *matrix;
+    float (*matrix)[4];
     float dot;
     if (!target) return 0;
     if (target == kart) return 0;
@@ -75,18 +75,18 @@ int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) 
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    if ((float)__fabs(delta.y - matrix[7]) > 40.0f) return 0;
-    delta.x -= matrix[3];
+    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) return 0;
+    delta.x -= matrix[0][3];
     delta.y = 0.0f;
-    delta.z -= matrix[11];
+    delta.z -= matrix[2][3];
     result->distance = PSVECMag(&delta);
     if (result->distance > 80.0f) return 0;
-    right.x = matrix[0];
+    right.x = matrix[0][0];
     right.y = 0.0f;
-    right.z = matrix[8];
-    forward.x = matrix[2];
+    right.z = matrix[2][0];
+    forward.x = matrix[0][2];
     forward.y = 0.0f;
-    forward.z = matrix[10];
+    forward.z = matrix[2][2];
     PSVECNormalize(&delta, &delta);
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);
@@ -100,7 +100,7 @@ int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) 
 
 int RearTargetPicker::FindRearTarget_v3(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
-    float *matrix;
+    float (*matrix)[4];
     float dot;
     if (!target) return 0;
     if (target == kart) return 0;
@@ -110,18 +110,18 @@ int RearTargetPicker::FindRearTarget_v3(KartDriver *target, RearTarget *result) 
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    if ((float)__fabs(delta.y - matrix[7]) > 40.0f) return 0;
-    delta.x -= matrix[3];
+    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) return 0;
+    delta.x -= matrix[0][3];
     delta.y = 0.0f;
-    delta.z -= matrix[11];
+    delta.z -= matrix[2][3];
     result->distance = PSVECMag(&delta);
     if (result->distance > 40.0f) return 0;
-    right.x = matrix[0];
+    right.x = matrix[0][0];
     right.y = 0.0f;
-    right.z = matrix[8];
-    forward.x = matrix[2];
+    right.z = matrix[2][0];
+    forward.x = matrix[0][2];
     forward.y = 0.0f;
-    forward.z = matrix[10];
+    forward.z = matrix[2][2];
     PSVECNormalize(&delta, &delta);
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);

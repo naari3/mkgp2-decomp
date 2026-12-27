@@ -20,7 +20,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
 #else
 void SoundMgr_PlaySE_Positional(unsigned int se, struct Vec pos, int ch);
 #endif
-void SoundMgr_PlaySE_WithChannel(unsigned int id, struct Vec pos, int ch);
+void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel);
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
 
 #ifdef __cplusplus

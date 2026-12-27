@@ -15,13 +15,12 @@ static inline void NamCamTexCoord(unsigned char index) {
 
 extern "C" {
 #include "game/types/BackupData.h"
-bool IsSyncReached();
+bool IsSyncReached(void);
 void G2D_End();
 #include "game/G2DLoad.h"
 void *GetDisplayContext(int);
-void DrawNamCamImage(void *, void *, int, int, int,
-    unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
-void PCBComm_ResendDisplayContext();
+void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
+int PCBComm_ResendDisplayContext(void);
 int NamCam_PollImage(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
 extern const float lbl_806DA580, lbl_806DA584, lbl_806DA58C;
@@ -35,7 +34,7 @@ extern short g_namCamQuadPos[8], g_namCamTexCoords[16];
 extern short g_namCamPhotoPosX, g_namCamPhotoPosY;
 extern float g_namCamFrameScale;
 void NamCamTexture_ctor(void *);
-void OverlayView_Setup(int);
+void OverlayView_Setup(unsigned int mode);
 void NamCamTexture_Restore(void *);
 void NamCam_TickCountdown(NamCamFlow *);
 void NamCam_DrawLabels(NamCamFlow *);

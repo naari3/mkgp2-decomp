@@ -576,7 +576,7 @@ void clEnemyThink::SetMatrixYaw(float v) {
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     ItemEffectBus *bus = driver->itemBus;
     int item = itemObj->kind;
-    if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) {
+    if (!(unsigned char)ItemEffectBus_ArmTornadoAndQuery(bus, item)) {
         return 0;
     }
     if (cooldown > 0) {
@@ -640,7 +640,7 @@ static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->item
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;
     ItemEffectBus *status;
-    float *m;
+    float (*m)[4];
     float dx, dy, dz;
     float distance, strength;
     if (!other) {
@@ -655,9 +655,9 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     }
     DriverItemBus(ThinkDriver(this))->nextTarget = other;
     m = other->GetKartRootMtx();
-    dx = m[3] - position.x;
-    dy = m[7] - position.y;
-    dz = m[11] - position.z;
+    dx = m[0][3] - position.x;
+    dy = m[1][3] - position.y;
+    dz = m[2][3] - position.z;
     distance = MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
     dx /= distance;
     dy /= distance;

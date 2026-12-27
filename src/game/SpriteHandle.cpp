@@ -2,7 +2,6 @@
 #include <dolphin/gx.h>
 #include "game/types/c_region.h"
 #include "game/clItemBoxManager.h"
-#define SPRITEHANDLE_OWNER
 #include "game/SpriteHandle.h"
 #include "game/DisplayBuffer.h"
 extern "C" {

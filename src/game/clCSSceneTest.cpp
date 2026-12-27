@@ -31,8 +31,7 @@ class clRankLog;
 #include "game/singleton/RankLog.h"
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
-void TaRecord_InsertResult(unsigned short *name, int title, int titleParam, int titleName,
-                           int chara, float time);
+int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
@@ -457,7 +456,7 @@ public:
     virtual void Draw();
 };
 
-extern "C" clCSSceneTest *clCSSceneTest_Create(unsigned int id, unsigned int value) {
+extern "C" struct clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value) {
     return new clCSSceneTest(id, value);
 }
 

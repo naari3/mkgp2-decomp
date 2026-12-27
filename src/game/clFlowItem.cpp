@@ -96,8 +96,6 @@ clTimerDisp *g_timerDisp;
 #include "game/PlayerData.h"
 
 #include "game/SpriteGroupCreate.h"
-#define SPRITEHANDLE_ACTIVE_UCHAR
-#define SPRITEHANDLE_ALPHA_INT
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
 #include "game/UISeHelpers.h"
@@ -227,10 +225,13 @@ static inline float SlideX(int offset, float x) {
     float slide = 640.0f * (offset * k);
     return slide + x;
 }
+static inline void SetSpriteAlpha(int sprite, unsigned char alpha) {
+    SpriteHandle_SetCornerAlpha(sprite, alpha);
+}
 static inline void ApplyFade(ItemSelectState *self, float fade) {
-    int alpha = 255.0f * fade;
-    SpriteHandle_SetCornerAlpha(self->sprites[1], alpha);
-    SpriteHandle_SetCornerAlpha(self->sprites[2], alpha);
+    unsigned char alpha = 255.0f * fade;
+    SetSpriteAlpha(self->sprites[1], alpha);
+    SetSpriteAlpha(self->sprites[2], alpha);
     SpriteHandle_SetActiveFlag(self->sprites[1], 1);
     SpriteHandle_SetActiveFlag(self->sprites[2], 1);
     unsigned int color = -256;
@@ -1168,9 +1169,9 @@ int clFlowItem::Update() {
         if (this->frameCounter <= 10) {
             SpriteHandle_SetActiveFlag(this->hudSpr[1], 1);
             SpriteHandle_SetActiveFlag(this->hudSpr[0], 1);
-            alpha = (int)(255.0f * ((float)this->frameCounter / 10.0f));
-            SpriteHandle_SetCornerAlpha(this->hudSpr[1], alpha);
-            SpriteHandle_SetCornerAlpha(this->hudSpr[0], alpha);
+            unsigned char alpha = 255.0f * ((float)this->frameCounter / 10.0f);
+            SetSpriteAlpha(this->hudSpr[1], alpha);
+            SetSpriteAlpha(this->hudSpr[0], alpha);
         }
         if (this->itemSelection->shownFlag == 1) {
             i = 0;
@@ -1238,7 +1239,7 @@ int clFlowItem::Update() {
         this->fadeAlpha = -1.0f;
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
-                                    (int)(255.0f * ((float)this->frameCounter / 40.0f)));
+                                    255.0f * ((float)this->frameCounter / 40.0f));
         if (this->frameCounter >= 0x28) {
             if (g_gameMode == GAMEMODE_VS) {
                 this->nextSceneId = 0x27;

@@ -33,7 +33,6 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0
 };
 #include "game/VfxSlot.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/Cull_SphereInFrustum.h"
 
 /* Callback of an effect that only holds a model for its owner. */
@@ -56,7 +55,7 @@ void DrawEffect_Free(DrawEffect *self)
     }
 }
 
-DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx)
+DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4])
 {
     float m[4][4];
     DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);

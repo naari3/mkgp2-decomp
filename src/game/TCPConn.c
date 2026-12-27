@@ -56,7 +56,7 @@ int TCPConn_FreeTxBuffer(void *buffer)
 
 /* Take a free buffer: mark it busy, clear it and return it; *out_size gets
  * its size, or 0 when all six are in use. */
-void *TCPConn_AllocTxBuffer(unsigned int *out_size)
+void *TCPConn_AllocTxBuffer(int *out_size)
 {
     MediaBuffer *buf = g_mediaBuffers;
     int i;

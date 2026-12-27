@@ -11,7 +11,7 @@ extern struct ItemSelect *g_itemSelects[4];
 extern clLineManager *g_courseData; /* PathCursor.h has it too; its inlines clash with this unit's PSVECMag */
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
-void SceneFlow_SetPlayDemoActive(unsigned char);
+void SceneFlow_SetPlayDemoActive(unsigned char flag);
 #include "game/clGame.h"
 void CoinSystem_Shutdown();
 void AutoDrivePath_Free();

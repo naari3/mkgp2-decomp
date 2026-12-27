@@ -19,7 +19,8 @@
 #include "game/sprite/Sprite.h"
 /* The target passes the value as a const short here (it changes register
  * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
-int Sprite_SetAnimParam(Sprite *, short key, const short value);
+struct Sprite;
+int Sprite_SetAnimParam(struct Sprite *, short key, const short value);
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/PlayerData.h"
 #include "game/RankingSpriteOwner_private.h"

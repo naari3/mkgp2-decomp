@@ -16,7 +16,7 @@ extern "C" {
 #include "game/DemoKartScene.h"
 #include "game/clGame.h"
 
-void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, const float *mtx)
+void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4])
 {
     Vec scissor;
     Vec proj;

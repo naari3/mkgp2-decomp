@@ -10,7 +10,8 @@ extern "C" {
 #endif
 
 void TireSprite_Load(void);
-void TireSprite_Queue(void);
+struct TireSprite;
+void TireSprite_Queue(struct TireSprite *s);
 
 #ifdef __cplusplus
 }

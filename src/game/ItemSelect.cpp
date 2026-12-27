@@ -201,7 +201,7 @@ static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot
     return 1;
 }
 
-void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int buttons, int frame, float value) {
+void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value) {
     KartDriver *kart = car->GetDriver();
     if (this->queuedItem >= 0 && !::IsBusy(this, car)) {
         GiveItem(this, car, this->queuedItem);
@@ -219,7 +219,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             else ClearLights();
         }
     }
-    if (this->hud) this->hud->Update(frame);
+    if (this->hud) this->hud->Update(active);
     if (this->timer > 0) {
         if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
             if (this->timer > 1 && this->spinning && Input_IsItemButtonPressed(buttons)) {

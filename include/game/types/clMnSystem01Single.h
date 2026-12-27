@@ -30,7 +30,8 @@ void clMnSetting_SetCup(clMnSetting *mgr, int cup);
 clMnTaskInterface *clMnBackTask_Create(int id);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"
-clSceneInterface *clMnCard_Create(void);
+struct clSceneInterface;
+struct clSceneInterface *clMnCard_Create(void);
 clSceneInterface *clEzNamCam2_Create(int player, int mode);
 clSceneInterface *clCSSceneCardBrowse_Create(void);
 #include "game/SpriteHandle.h"

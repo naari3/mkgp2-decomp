@@ -386,7 +386,7 @@ int clCGameDK::Update()
 {
     clInputInterface *input;
     float accel, brake;
-    float *mtx;
+    float (*mtx)[4];
     Vec pos;
     Vec hit;
     Vec dir;
@@ -431,9 +431,9 @@ int clCGameDK::Update()
     water->Update();
 
     mtx = car->GetDriver()->GetKartRootMtx();
-    pos.x = mtx[3];
-    pos.y = mtx[7];
-    pos.z = mtx[11];
+    pos.x = mtx[0][3];
+    pos.y = mtx[1][3];
+    pos.z = mtx[2][3];
     Vec3c vel;
     Vec target;
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
@@ -465,23 +465,23 @@ int clCGameDK::Update()
             g_raceEnded = 1;
         } else {
             mtx = car->GetDriver()->GetKartRootMtx();
-            pos.x = mtx[3];
-            pos.y = mtx[7];
-            pos.z = mtx[11];
+            pos.x = mtx[0][3];
+            pos.y = mtx[1][3];
+            pos.z = mtx[2][3];
             if (NokoNoko_FindNearest(&pos, &target)) {
                 PSVECSubtract(&target, &pos, &target);
                 PSVECNormalize(&target, &target);
-                pos.x = mtx[2];
-                pos.y = mtx[6];
-                pos.z = mtx[10];
+                pos.x = mtx[0][2];
+                pos.y = mtx[1][2];
+                pos.z = mtx[2][2];
                 PSVECNormalize(&pos, &pos);
                 float dot = PSVECDotProduct(&target, &pos);
                 if (dot > 0.5f) {
                     NkGetRender(this)->stageLength = 0.0f;
                 } else if (dot > -0.4f) {
-                    pos.x = mtx[0];
-                    pos.y = mtx[4];
-                    pos.z = mtx[8];
+                    pos.x = mtx[0][0];
+                    pos.y = mtx[1][0];
+                    pos.z = mtx[2][0];
                     PSVECNormalize(&pos, &pos);
                     if (PSVECDotProduct(&target, &pos) > 0.0f) {
                         NkGetRender(this)->stageLength = 1.0f;

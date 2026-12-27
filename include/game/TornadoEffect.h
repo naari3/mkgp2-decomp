@@ -22,7 +22,7 @@ void TornadoEffect_SetFullTireStrength(struct TornadoEffect *e, unsigned char on
 void TornadoEffect_SuppressTireEffect(struct TornadoEffect *t);
 void TornadoEffect_SetTireStrengthAndRate(struct TornadoEffect *obj, float a, float b);
 void TornadoEffect_SubmitRender(struct TornadoEffect *fx);
-void TornadoEffect_Tick(struct TornadoEffect *obj, int score);
+void TornadoEffect_Tick(struct TornadoEffect *e, int display);
 void TornadoEffect_SetMatrixRow(struct TornadoEffect *e, float x, float y, float z);
 void TornadoEffect_SetSquashY(struct TornadoEffect *e, float y);
 void TornadoEffect_SetSecondaryVisualState(struct TornadoEffect *e, int v, unsigned char reset);

@@ -7,7 +7,7 @@ extern unsigned char g_zlibOutBuf[0x6000];  /* output staging buffer */
 
 #include "game/types/mem_fns.h"
 
-void *ZlibInflate_BufferToBuffer(const unsigned char *src, void *dst, int srcLen)
+void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen)
 {
     int remain;
     unsigned char *out;
@@ -27,7 +27,7 @@ void *ZlibInflate_BufferToBuffer(const unsigned char *src, void *dst, int srcLen
     strm.avail_out = 0x6000;
     out = dst;
     remain = srcLen - 8;
-    input = src + 8;
+    input = (const unsigned char *)src + 8;
     err = 0;
     while (err != 1) {
         if (strm.avail_in == 0) {

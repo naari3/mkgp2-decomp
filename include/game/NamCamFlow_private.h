@@ -12,7 +12,7 @@ extern "C" unsigned char PreloadResource(int id);
 
 /* Private views of the camera capture flow, inferred from target accesses. */
 #include "game/MemoryManager_Alloc.h"
-extern "C" void NamCam_End();
+extern "C" int NamCam_End(void);
 
 struct NamCamByteHolder {
     unsigned char *p;
@@ -152,7 +152,8 @@ extern const float lbl_806DA588, lbl_806DA590, lbl_806DA594;
 extern const float lbl_806DA5C8, lbl_806DA5D8, lbl_806DA5DC;
 extern const int g_namCamSkipTime;
 int GetDisplayBufferIndex(void);
-void *SyncSlot_GetRecv();
+struct PcbSyncSnapshot;
+struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 #include "game/clGame.h"
 extern const float lbl_806DA598, lbl_806DA5A8;
 extern const float lbl_806DA578[2];
@@ -173,7 +174,7 @@ extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int g_namCamReviewTime;
 int ReleaseResource(int id);
 void CardName_ReleaseTexture();
-void NamCam_Init();
+int NamCam_Init(void);
 unsigned char CameraAvailable_Get();
 unsigned char CameraOff_Get();
 void SetSyncTarget(int);

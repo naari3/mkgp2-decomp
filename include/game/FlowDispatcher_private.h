@@ -6,7 +6,7 @@ extern const char g_emptyLabel[4];
 void DebugPrintf(const char *, ...);
 void SpriteHandlePool_GC();
 void SpriteHandle_ResetAll();
-void SceneFlow_DefaultGetZero(int);
+int SceneFlow_DefaultGetZero(int unused);
 void SceneFlow_InitCleanupList();
 void SceneFlow_SetCleanupTag(int);
 #include "game/BootDispatcher.h"

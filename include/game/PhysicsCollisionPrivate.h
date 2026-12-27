@@ -41,12 +41,12 @@ extern "C" {
 extern const Vec g_enemyRunGroundCorners[4];
 extern struct clEnemyThink *g_enemyThinks[];
 extern struct clObjCollChecker *g_objCollChecker;
-PhysicsCollisionCar *GetPlayerCarBySlot(int);
+struct clCarObject *GetPlayerCarBySlot(int slot);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);
 #include "game/clObjCollChecker.h"
 #include "game/types/mtx_fns.h"
-void TornadoEffect_SpawnHitEffect(void *, float, float, float, float, float, float, float);
+void TornadoEffect_SpawnHitEffect(struct TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
 double atan2(double, double);
 struct KartDriver;
 #include "game/KartItem.h"

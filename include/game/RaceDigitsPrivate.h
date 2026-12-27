@@ -14,7 +14,7 @@ extern const DigitMap g_raceDigitMap;
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 /* Defined in clFloatCntScheduler.cpp, which has no header. */
-int RecTime_GetDigit(int, float);
+unsigned int RecTime_GetDigit(int pos, float time);
 }
 struct DigitPanel {
     /* state: the race HUD panel's steps (the same in clRecDisp, DigitPanel,

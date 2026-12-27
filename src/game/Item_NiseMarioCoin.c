@@ -2,8 +2,6 @@
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/Item.h"
-#include "game/Mtx_TransposeFromMtx44.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #include "game/ItemTimer.h"
 #include "game/types/BobItemWork.h"

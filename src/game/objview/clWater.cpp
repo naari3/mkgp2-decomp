@@ -26,7 +26,7 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 /* miyazakishare.cpp's; it takes its own Vec view of the corners */
-void JObjTree_GetBounds(HSD_JObj *jobj, Vec *min, Vec *max);
+unsigned char JObjTree_GetBounds(struct HSD_JObj *root, Vec *min, Vec *max);
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -240,7 +240,7 @@ clWater::~clWater() {
 
 void clWater::Update() {
     struct KartDriver *kart;
-    float *m;
+    float (*m)[4];
     WaterGroup *g;
     WaterItem *e;
 
@@ -248,10 +248,10 @@ void clWater::Update() {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
             m = kart->GetKartRootMtx();
             inside = 1;
-            if (m[3] < sBounds[0]) return;
-            if (m[3] > sBounds[1]) return;
-            if (m[11] < sBounds[2]) return;
-            if (m[11] > sBounds[3]) return;
+            if (m[0][3] < sBounds[0]) return;
+            if (m[0][3] > sBounds[1]) return;
+            if (m[2][3] < sBounds[2]) return;
+            if (m[2][3] > sBounds[3]) return;
         }
         inside = 0;
         for (g = groups; g != 0; g = g->next) {

@@ -20,7 +20,8 @@ extern "C" {
 #include "game/CreditMgr.h"
 #include "game/clFlow.h"
 /* Returns the attract-mode clAttract (ZoneList_Attract.cpp), a clJobRunner. */
-clJobRunner *clAttract_Create(void);
+struct clJobRunner;
+struct clJobRunner *clAttract_Create(void);
 }
 
 #include "game/types/clFlowTitle.h"

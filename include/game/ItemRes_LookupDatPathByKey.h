@@ -12,11 +12,9 @@ extern "C" {
 #endif
 
 /* code = idx | hi << 6, sub = lo, from the packed title byte (0x42 = hi 0xF). */
-void calc_title_params(void *unused, unsigned short *code, unsigned char *sub,
-                       unsigned char title, unsigned char lo, unsigned char idx);
+void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, unsigned char title, unsigned char lo, int idx);
 /* The inverse: title byte, sub and index from code and lo. */
-void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx,
-                 unsigned short code, unsigned char lo);
+void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx, unsigned int code, int lo);
 
 #ifdef __cplusplus
 }

@@ -446,7 +446,7 @@ unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
 /* Observed TCP connection fields, not a complete runtime class declaration. */
 
 extern void* TCPConn_AllocTxBuffer(int* size);
-extern void *TCPConn_GetChannelDest(int channel, int mode);
+extern int TCPConn_GetChannelDest(int channel, int index);
 
 static inline void TCPConn_CloseSocket(TCPConn* self)
 {
@@ -506,7 +506,7 @@ void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
     self->channel = channel;
     self->connectPhase = 0;
     self->mode = mode;
-    self->ioBuffer = TCPConn_GetChannelDest(channel, mode);
+    self->ioBuffer = (void *)TCPConn_GetChannelDest(channel, mode);
     self->sendPending = 0;
     self->recvPending = 0;
     self->portCycle = 8;

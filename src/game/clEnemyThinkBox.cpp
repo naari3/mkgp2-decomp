@@ -360,11 +360,11 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
         p = &g_aiPairRecords[i];
         if (p && p->driver) {
             driver = p->driver;
-            float *mtx = driver->GetKartRootMtx();
+            float (*mtx)[4] = driver->GetKartRootMtx();
             float z, y, x;
-            x = mtx[3];
-            y = mtx[7];
-            z = mtx[11];
+            x = mtx[0][3];
+            y = mtx[1][3];
+            z = mtx[2][3];
             p->rankDifference = driver->rank - player->rank;
             p->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
             p->nearestKart = -1;
@@ -379,9 +379,9 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
             for (int j = 0; j < 8; ++j) {
                 AIPairRecord *other = &g_aiPairRecords[j];
                 if (p != other && other->driver) {
-                    float *m = other->driver->GetKartRootMtx();
+                    float (*m)[4] = other->driver->GetKartRootMtx();
                     Vec v;
-                    float y = m[7], z = m[11], x = m[3];
+                    float y = m[1][3], z = m[2][3], x = m[0][3];
                     v.x = x;
                     v.y = y;
                     v.z = z;
@@ -429,8 +429,8 @@ void clEnemyThinkBoxGrandPrix::Update() {
     ++this->frame;
     if (maxFrames < this->frame) this->frame = maxFrames;
     KartDriver *player = this->car->GetDriver();
-    float *mtx = player->GetKartRootMtx();
-    float px = mtx[3], py = mtx[7], pz = mtx[11];
+    float (*mtx)[4] = player->GetKartRootMtx();
+    float px = mtx[0][3], py = mtx[1][3], pz = mtx[2][3];
     int pairIndex;
     FrameUpdatePairs(pairIndex, player, px, py, pz);
     int waypoint;
@@ -440,13 +440,13 @@ void clEnemyThinkBoxGrandPrix::Update() {
         waypoint = g_aiPairRecords[this->selectedKart].waypoint;
     {
         int nearest = -1;
-        AIFramePosition pos(mtx[3], mtx[7], mtx[11]);
+        AIFramePosition pos(mtx[0][3], mtx[1][3], mtx[2][3]);
         distance = 10000000.0f;
         for (int i = 0; i < 8; ++i) {
             AIPairRecord *p = &g_aiPairRecords[i];
             if (p && p->driver && p->driver != player && p->catchupTimer >= 0) {
-                float *m = p->driver->GetKartRootMtx();
-                float y = m[7], x = m[3], z = m[11];
+                float (*m)[4] = p->driver->GetKartRootMtx();
+                float y = m[1][3], x = m[0][3], z = m[2][3];
                 AIFramePosition v(x, y, z);
                 FrameVecSubtract(&v, &pos);
                 float d = FrameVecSquare(&v);
@@ -895,14 +895,14 @@ extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
     if (record && record->driver) {
-        float *m = record->driver->GetKartRootMtx();
+        float (*m)[4] = record->driver->GetKartRootMtx();
         float z, y, x;
         AIPairRecord *other;
         int i;
         Vec from;
-        x = m[3];
-        y = m[7];
-        z = m[11];
+        x = m[0][3];
+        y = m[1][3];
+        z = m[2][3];
         record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
         record->nearestKart = -1;
         record->nearestDriver = 0;
@@ -914,12 +914,12 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
         from.z = z;
         for (i = 0, other = base; i < 8; ++i, ++other) {
             if (record != other && other->driver) {
-                float *n = other->driver->GetKartRootMtx();
+                float (*n)[4] = other->driver->GetKartRootMtx();
                 Vec to;
                 float distance;
-                float ny = n[7];
-                float nz = n[11];
-                float nx = n[3];
+                float ny = n[1][3];
+                float nz = n[2][3];
+                float nx = n[0][3];
                 to.x = nx;
                 to.y = ny;
                 to.z = nz;
@@ -985,8 +985,8 @@ void clEnemyThinkBoxVSsvr::Update() {
         player = 0;
     Vec position = {0.0f, 0.0f, 0.0f};
     if (player) {
-        position.x = player->GetKartRootMtx()[3];
-        position.z = player->GetKartRootMtx()[11];
+        position.x = player->GetKartRootMtx()[0][3];
+        position.z = player->GetKartRootMtx()[2][3];
         position.y = 0.0f;
     }
     base = g_aiPairRecords;
@@ -1170,7 +1170,7 @@ typedef Vec AIVec;
 static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
     AIPairRecord *other;
     int j;
-    float *m;
+    float (*m)[4];
     j = 0;
     record->nearestKart = -1;
     record->nearestDriver = (KartDriver *)j;
@@ -1183,9 +1183,9 @@ static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, con
             float d;
             float px, py, pz;
             m = other->driver->GetKartRootMtx();
-            px = m[3];
-            py = m[7];
-            pz = m[11];
+            px = m[0][3];
+            py = m[1][3];
+            pz = m[2][3];
             p->x = px;
             p->y = py;
             p->z = pz;
@@ -1212,10 +1212,10 @@ void clEnemyThinkBoxVScli::Update() {
     for (i = 0; i < 8; ++i) {
         record = &base[i];
         if (record && record->driver) {
-            float *m = record->driver->GetKartRootMtx();
-            float x = m[3];
-            float y = m[7];
-            float z = m[11];
+            float (*m)[4] = record->driver->GetKartRootMtx();
+            float x = m[0][3];
+            float y = m[1][3];
+            float z = m[2][3];
             record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
             pos.x = x;
             pos.y = y;

@@ -36,7 +36,8 @@ class clRankLog;
 
 /* Defined further down. PlayerDataCard.h has the callers' unsigned char view,
  * which this file cannot include beside the definition. */
-extern "C" int PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round);
+struct PlayerData;
+extern "C" unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
 
 /* card_unpack and card_pack test the rank through a byte: with the int
  * result used directly, card_unpack's code changes. */
@@ -84,7 +85,7 @@ unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 
 extern "C" {
 /* ura: the reverse (URA) side of the cup, rounds 4-7. */
-int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
+unsigned char RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -104,7 +105,7 @@ int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
 }
 
 extern "C" {
-int PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
+unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
     int need;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
@@ -130,7 +131,7 @@ int PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
 }
 
 extern "C" {
-int RoundIsUnlocked(PlayerData *p, int round) {
+unsigned char RoundIsUnlocked(PlayerData *p, int round) {
     int need;
     int cc = g_ccClass;
     int cup = g_cupId;

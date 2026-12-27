@@ -7,7 +7,7 @@
  * entries one call at a time.
  * natural: a loop over each run (12-27, lane 2: the loops change the
  * function). PreloadEffectResources below is the same. */
-void PreloadItemResources(unsigned int item) {
+void PreloadItemResources(int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
     case ITEM_HAMMER_L:
         FileLoader_Open(g_itemDescriptorTable[1].model);

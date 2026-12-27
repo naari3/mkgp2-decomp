@@ -226,7 +226,7 @@ struct KartDriver {
     int ReactRear();
     void GetJointPosition(int idx, struct Vec *out);
     void GetJointMatrixTransposed(int idx, float out[4][4]);
-    float *GetKartRootMtx();
+    float (*GetKartRootMtx())[4];
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);
     int SetLeftTireStage(int value);

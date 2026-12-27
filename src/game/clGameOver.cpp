@@ -18,7 +18,6 @@ extern unsigned char g_gameOverReturned;
 class clRankLog;
 struct InputManager;
 #include "game/InputMgr.h"
-#define SPRITEHANDLE_ALPHA_INT /* as SpritePairOwner.h above */
 #include "game/SpriteHandle.h"
 #include "game/CardSession.h"
 void SetKartVariant(int); /* clGame.cpp's (see the note on clGame.h below) */

@@ -492,7 +492,8 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
     w->spr[2]->alpha = alpha;
 }
 
-extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void);
+struct clSceneInterface;
+extern "C" struct clSceneInterface *clCSSceneCoinMilage_Create(void);
 void clGetCoinSum::Draw() {
         (spr.get())->Draw();
         if (isEnglishVersion() == 0) {
@@ -816,7 +817,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
 }
-extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void) {
+extern "C" struct clSceneInterface *clCSSceneCoinMilage_Create(void) {
     return new clCSSceneCoinMilage;
 }
 void clCSSceneCoinMilage::Destroy() {

@@ -32,8 +32,7 @@
 struct ItemObject;
 #include "game/Item.h"
 struct KartDriver;
-extern void ItemHitRegistry_AddEntry(void *self, int phase); /* the call passes a second argument that the definition, int ItemHitRegistry_AddEntry(HitItem *), does not read */
-extern unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *self, int entryId, int mode);
+#include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
@@ -44,8 +43,6 @@ extern unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *self, int en
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSmokeFx.h"
-#include "game/Mtx_TransposeFromMtx44.h"
-#include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
@@ -259,7 +256,8 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 0x384;
         sub->timers[1] = 0;
         sub->timers[2] = 0;
-        ItemHitRegistry_AddEntry(self, (unsigned char)self->subStep++);
+        self->subStep++;
+        ItemHitRegistry_AddEntry(self);
         /* fall through */
     case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;

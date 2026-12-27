@@ -21,7 +21,7 @@ typedef struct CourseDir {
 
 typedef struct CourseData {
     char *pad_0;                 /* 0x000 */
-    char **jointNames[4];       /* 0x004 */
+    const char **jointNames[4];       /* 0x004 */
     char *collisionBin[4];      /* 0x014 */
     CourseDir dir[2];           /* 0x024 */
     char *variantTable[4];      /* 0x104 */

@@ -234,7 +234,7 @@ static inline float WarpAutoRun_cosf(float x) {
 /* --- forward decls --- */
 #include "game/WarpZoneQuery.h"
 void WarpDashMgr_Cleanup(void);
-WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
+struct WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
 
 } /* extern "C" */
 struct WarpVec {

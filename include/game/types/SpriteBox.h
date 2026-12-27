@@ -26,7 +26,7 @@ struct SpriteBox {
             SpriteHandle_SetActiveFlag(handle, on);
         }
     }
-    void SetAlpha(int a) {
+    void SetAlpha(unsigned char a) {
         if (handle >= 0) {
             SpriteHandle_SetCornerAlpha(handle, a);
         }

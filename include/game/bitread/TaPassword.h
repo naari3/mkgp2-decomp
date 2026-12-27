@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-void TaPassword_Build(const void *name, int chara, int kart, int ccClass, int cup,
+void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccClass, int cup,
                       int longRound, int reverse, int coins, int title, int titleParam,
                       int titleName,
                       int saveBackup, float time);
