@@ -182,7 +182,7 @@ Vec g_raceCamInterest;
 #include "game/clEzTop.h"
 
 #include "game/ItemShowcase.h"
-int rand(void); /* libc/stdlib.h needs MSL's stddef.h, not on the game units' include path */
+int rand(void); /* libc/stdlib.h gives the same code, but it pulls in libc/wchar.h, whose wchar_t typedef the port's clang rejects in C++ (tools/host_check.py) */
 #include "game/PathManager.h"
 struct InputManager;
 #include "game/InputMgr.h"
