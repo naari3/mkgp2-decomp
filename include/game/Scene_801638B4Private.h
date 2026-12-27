@@ -16,7 +16,7 @@ void DebugPrintf(const char *, ...);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 #include "game/clGame.h"
 void CoinSystem_Shutdown();
-void CourseBgm_Free();
+void AutoDrivePath_Free();
 void HSD_FObjForceLinearInterp(int);
 void RandSeedDebug_SetEnable(unsigned char);
 void SpriteHandle_ResetAll();

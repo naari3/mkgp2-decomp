@@ -1411,7 +1411,7 @@ the function comparison but the joined object had one extab entry and 4
 bytes of pool less than the units (whole dol shifted by 0x20): taken out;
 the batch check compares section sizes with the split ranges since then. Stopped by declarations that differ between the blocks: Object.c +
 Object_DriveAnimAndSkin.cpp, NamCam_PollImage.c + NamCam.c,
-InputCmdDetect.c + InputCmdLifetime.cpp, CourseBgm_Free + Load,
+InputCmdDetect.c + InputCmdLifetime.cpp, AutoDrivePath_Free + Load,
 Backup_Clear* (3), PlayStats_Clear + ShutdownStub + LoadOrInitForBoot,
 csAnim.c + csAnim_Reset.c, RainScreen.c + objview/RainScreen_Ctor.cpp.
 PathCursor.c + ResetToPath + Free + InitFromPath compiles but the check
@@ -1419,7 +1419,7 @@ has no address for the stripped static `PathCursor_Sqrt` (teach
 batchjoin's check about stripped locals, then it probably joins).
 
 Hand-fixed joins (12-04): CourseBgm.c (Free + Load; the two blocks typed
-`g_courseBgm` differently), Backup_Clear.c (ClearBookkeeping + ClearHiScores
+`g_autoDrivePath` differently), Backup_Clear.c (ClearBookkeeping + ClearHiScores
 + ClearAll), PlayStats_Clear.c (+ ShutdownStub + LoadOrInitForBoot),
 PlayStats.c (Accumulate + Counters + Session; the `BackupShadow` view of
 g_backupData became `(PlayStats *)g_backupData.stats`), NamCam.c (+
@@ -2589,8 +2589,8 @@ optimization_level 2/3, peephole.
 
 `g_coinVoiceOffsets` (CarObject_Head.c), `g_itemBoxBoundChannel`
 (clItemBox.cpp), `g_multiItemByCount` (ItemSelect.c, .data),
-`g_pcCourseCamCount` (ShadowBillboard.c), `g_soundDirLookahead` /
-`g_soundDirLastSegment` (CalcSoundDirection.c),
+`g_pcCourseCamCount` (ShadowBillboard.c), `g_autoDriveLookahead` /
+`g_autoDriveLastSegment` (CalcSoundDirection.c),
 `DMAChannelManager_Init_data_806CEF20` (SceneDrawList.cpp) and
 `g_sineLutIndexMask` (LUT_Trig.c) are now defined in the unit that uses them.
 The recipe: definition in the source, a `.sdata` (or `.data`) range for the
@@ -11212,7 +11212,7 @@ noauto work), Item.c, KartItem.c, ThinkBoxCreate.cpp, clFlow.cpp
 Files that mkgp2-pc patches (as of 12-23), to leave out of whitespace
 sweeps; the patch names are older unit names, mapped to today's files:
 BootDispatcher.cpp, CoinChallenge.cpp, CollisionFile*, CalcSoundDirection.c
-(CourseBgm_Load), DVDLoad.c, Debug.c, Scene3D.c (DebugTextOutput),
+(AutoDrivePath_Load), DVDLoad.c, Debug.c, Scene3D.c (DebugTextOutput),
 DrawNamCamImage.c, EnemyItemTable.c, FlowDispatcher.cpp (Flow_TransitionTo,
 MainGameLoop), GabyouItem*, Backup.c (GameBoot_Init), Item.c, KartItem.c
 (ItemHandler_Star), KartFx*, MukadeItem.c, clCGameDK.cpp

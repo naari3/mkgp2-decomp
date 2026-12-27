@@ -83,7 +83,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             ItemObjectManager_Render();
             AISystem_RenderAll(self->ai, 1);
             CollisionMgr_Render(self->collision);
-            SoundDirection_DebugDraw();
+            AutoDrive_DebugDraw();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
                 if (i != g_vsMyPcb && g_carObjects[i] != 0) {

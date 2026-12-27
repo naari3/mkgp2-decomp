@@ -214,7 +214,7 @@ void VSMode_Init(void* self_)
     VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     RaceContext_ClearSlots(GetRaceContextPtr());
-    clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
+    clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
     CoinSystem_Init(0, 2);
 
     PcbLinkSlot* table = g_pcbLinkSlots;
@@ -392,7 +392,7 @@ void VSMode_Init(void* self_)
     g_lapBonusTimeDelta = row[-1][g_ccClass][g_longRoundFlag].bonus;
     ProcessSystemTick("OK TIME setting!");
     self->hud->SetTotalLaps(g_totalLaps);
-    CourseBgm_Load();
+    AutoDrivePath_Load();
     if (!g_raceSound) g_raceSound = new RaceSound(1);
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
@@ -526,7 +526,7 @@ clGameBattle::~clGameBattle() {
         g_raceCamera = 0;
         delete g_screenEffect;
         g_screenEffect = 0;
-        CourseBgm_Free();
+        AutoDrivePath_Free();
         SceneDrawList_Reset();
         ProcessSystemTick("effect autorun light free!");
         delete g_courseData;
@@ -843,7 +843,7 @@ int clGameBattle::Update()
             slot->brake = 0.0f;
         } else if (g_carObjects[i]->GetDriver()->goalReached == 1) {
             /* finished: drive automatically */
-            accel = CalcSoundDirection(g_carObjects[i]->GetDriver(), g_vsPathManager, &steer, g_carPathIds[i]);
+            accel = AutoDrive_CalcInput(g_carObjects[i]->GetDriver(), g_vsPathManager, &steer, g_carPathIds[i]);
             brake = 0.0f;
             started = 1;
             h = 0;

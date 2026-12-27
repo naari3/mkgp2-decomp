@@ -115,7 +115,7 @@ void KartItem_SetRankIcon(struct KartDriver *renderObj, int displayIdx);
 void *CourseData_GetDefaultPathKey_Safe(void);
 struct KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 
-void CourseBgm_Load(void);
+void AutoDrivePath_Load(void);
 void PreloadEffectResources(int set);
 
 void PreloadItemResources(int item);

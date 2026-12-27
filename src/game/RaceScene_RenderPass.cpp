@@ -300,7 +300,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
     ProcessSystemTick("OK shadow!");
     RaceContext_ClearSlots(GetRaceContextPtr());
-    clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
+    clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
     heap = HeapStats_DumpForTag("itembox", heap);
     CoinSystem_Init(0, COIN_KIND_MARIO);
     heap = HeapStats_DumpForTag("coin", heap);
@@ -392,7 +392,7 @@ clGameSingle::clGameSingle()
         g_lapBonusTimeDelta = kRaceParamsTable[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
     }
     ProcessSystemTick("OK TIME setting!");
-    CourseBgm_Load();
+    AutoDrivePath_Load();
     if (g_raceSound == 0) {
         g_raceSound = new RaceSound(1);
     }
@@ -552,7 +552,7 @@ clGameSingle::~clGameSingle()
         g_itemBoxManager = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
-        CourseBgm_Free();
+        AutoDrivePath_Free();
         SceneDrawList_Reset();
         delete g_screenEffect;
         g_screenEffect = 0;
@@ -568,8 +568,8 @@ clGameSingle::~clGameSingle()
 int clGameSingle::Update()
 {
     InputPlayer *pad;
-    float steer;
     float accel;
+    float steer;
     float brake;
     unsigned int held;
     unsigned char started;
@@ -613,13 +613,13 @@ int clGameSingle::Update()
     if (g_raceEnded != 1) {
         unsigned long long now = OSGetTime();
 
-        steer = QuantizeInput(pad->GetAccelerator());
+        accel = QuantizeInput(pad->GetAccelerator());
         brake = QuantizeInput(pad->GetBrake());
         if (g_ccClass != CCCLASS_150) {
             if (!IsRaceStarted()) {
                 g_prevFrameTimestampLo = (unsigned int)now;
                 g_prevFrameTimestampHi = (unsigned int)(now >> 32);
-            } else if (steer < 0.1f && brake < 0.1f) {
+            } else if (accel < 0.1f && brake < 0.1f) {
                 if (!g_fullThrottleHoldFlag) {
                     long long prev = ((long long)g_prevFrameTimestampHi << 32) | g_prevFrameTimestampLo;
                     long long ms = OSTicksToMilliseconds((long long)(now - prev));
@@ -628,7 +628,7 @@ int clGameSingle::Update()
                     }
                 }
                 if (g_fullThrottleHoldFlag) {
-                    steer = 1.0f;
+                    accel = 1.0f;
                 }
             } else {
                 g_prevFrameTimestampLo = (unsigned int)now;
@@ -636,18 +636,18 @@ int clGameSingle::Update()
                 g_prevFrameTimestampHi = (unsigned int)(now >> 32);
             }
         }
-        accel = QuantizeInput(pad->GetSteering());
+        steer = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
         held = pad->GetPressed(0xE7FF);
     } else {
-        accel = CalcSoundDirection(g_carObjects[0]->GetDriver(), g_pathManager, &steer, 0);
+        steer = AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), g_pathManager, &accel, 0);
         brake = 0.0f;
         started = 1;
         held = 0;
     }
-    g_carObjects[0]->ApplyInput(accel, steer, brake, started);
+    g_carObjects[0]->ApplyInput(steer, accel, brake, started);
     g_carObjects[0]->FrameUpdate(held);
-    g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, steer);
+    g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, accel);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CarObject_ToggleCoinJump(g_carObjects[0]);
     }
@@ -830,7 +830,7 @@ void clGameSingle::Draw()
         this->environment->RenderSubsystemPass2_Timed();
         AISystem_RenderAll(this->ai, 1);
         CollisionMgr_Render(this->coll);
-        SoundDirection_DebugDraw();
+        AutoDrive_DebugDraw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         for (i = 0; i < 8; i++) {

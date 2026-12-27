@@ -23,7 +23,7 @@ extern Vec g_playDemoEye, g_playDemoInterest;
 int BattleRoulette_TickAndGetCounter();
 #include "game/clGame.h"
 struct KartDriver;
-float CalcSoundDirection(struct KartDriver *, struct PathManager *, float *, int);
+float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, int);
 int KartMovement_GetCurrentItemId(struct KartDriver *);
 unsigned char IsRaceStarted();
 #include "game/car.h"

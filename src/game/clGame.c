@@ -6335,7 +6335,7 @@ void *CourseVariantTableLookup(void)
 
 /* Despite the name: the course's item box placement table, passed to
  * clItemBoxManager_GetOrCreate. */
-void *GetCourseBgmEntry(void)
+void *GetCourseItemBoxes(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6374,7 +6374,7 @@ CoinSpawn *GetCoinSpawnTable(void)
     return g_courseCoinTables[cup][lr][rev][0];
 }
 
-void *GetCourseBgmFilePath(void)
+void *GetCourseAutoDrivePath(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6385,7 +6385,7 @@ void *GetCourseBgmFilePath(void)
     if (g_courseVariantIdx < 0) {
         return 0;
     }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].autoDrivePath;
 }
 
 unsigned char IsRaceStarted(void)
