@@ -984,7 +984,7 @@ extern "C++" void RRPathFollower::Update(const Vec *pos) {
     RR_Follow(this, pts, count - 1, pos, &rel);
 }
 
-extern unsigned long OSGetTick(void);
+extern unsigned long OSGetTick(void); /* dolphin/os.h's OSTick form; the unit does not take the SDK headers */
 #include "game/Terrain.h"
 
 #include "game/miyazakishare/DListUtil.h"

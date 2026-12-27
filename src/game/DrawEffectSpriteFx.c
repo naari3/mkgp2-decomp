@@ -166,6 +166,7 @@ typedef struct TwinOffsets {
 /* ---- CarrotItemEffect_Render.c ---- */
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
+/* declared in extlib's private GXChannelPrivate.h, with the GXCullMode type */
 extern void HSD_StateSetCullMode(int mode);
 #include "game/FaceEffect.h"
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha

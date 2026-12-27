@@ -435,8 +435,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 
 #include "game/Item.h"
 extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
-extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
+#include "game/ItemPlaceSprite.h"
 
 void WanwanItem_Tick(ItemObject *self)
 {

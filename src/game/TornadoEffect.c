@@ -25,6 +25,7 @@ void DrawEffect_SetTerrainTypes(struct DrawEffect *fx, signed char, signed char)
 void DrawEffect_SetWarpTransit(struct DrawEffect *fx, int);
 #include "game/ItemGroundProbe.h"
 #ifdef __MWERKS__
+/* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
 struct DrawEffect *DrawEffect_SpawnWithDescriptor(int, Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -104,6 +105,7 @@ extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *fx, int on);
 extern void DrawEffect_SetAverageTireStrength(struct DrawEffect *fx, float l, float r);
 extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
 #include "game/KartItem.h"
+/* clNormal3D::GetJObjRotationY by its C name, as AddSorted above */
 extern float Object_GetJObjRotationY(struct clNormal3D *obj);
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)

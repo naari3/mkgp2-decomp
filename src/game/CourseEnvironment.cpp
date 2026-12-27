@@ -445,7 +445,6 @@ extern "C" {
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
-void Occluder_FreeAll(void);
 #include "game/clGame.h"
 void TransparentDraw_RemoveByOwner(void *); /* game/TransparentDraw.h takes the owner as an int; this unit passes a pointer */
 /* The special-face manager (game/types/clPlaneHitManager.h) as far as this
