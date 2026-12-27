@@ -8244,3 +8244,5 @@ g_dnBressSpawnOrigin	g_dnBressSmokeOrigin
 g_dnBressSpawnEnd	g_dnBressSmokeEnd
 g_dnBressSpawnSpread	g_dnBressSmokeSpread
 g_flowKartPositions	g_flowPanelOffsets
+positionBonus	g_positionBonus
+baseCoins	g_baseCoins
