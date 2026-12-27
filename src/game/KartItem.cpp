@@ -681,11 +681,7 @@ void KartItem_SetPlayerName(KartDriver *obj, unsigned short *src)
         obj->playerName[0] = 0;
         return;
     }
-    obj->playerName[0] = src[0];
-    obj->playerName[1] = src[1];
-    obj->playerName[2] = src[2];
-    obj->playerName[3] = src[3];
-    obj->playerName[4] = src[4];
+    for (int i = 0; i < 5; i++) obj->playerName[i] = src[i];
     obj->playerName[5] = 0;
 }
 
