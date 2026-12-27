@@ -20,8 +20,7 @@
 struct clPlaneHitManager;
 
 extern "C" {
-extern struct clPlaneHitManager *g_specialFaceMesh;
-unsigned char clPlaneHitManager_RaycastThunk(struct clPlaneHitManager *mesh, Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
+#include "game/clPlaneHitManager.h"
 
 unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float ax, float az, float bx, float bz, float cx,
                                          float cz, float dx, float dz, float *out);
