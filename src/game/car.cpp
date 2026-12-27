@@ -29,8 +29,8 @@ float g_boostBlendLevel;
 float g_boostBlendScale;
 int g_carObjectCount;
 unsigned int g_carObjectList;
-int g_coinSeAlternate;
-signed char g_coinSeAlternateInit;
+int g_coinVoiceAlternate;
+signed char g_coinVoiceAlternateInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
 struct clScreenEffect *g_screenEffect;
 /* teSingleton<clRankLog>::ms_instance: the first unit that reads it in link
@@ -2722,12 +2722,12 @@ void clCarObject::PlayCoinMissSE() { /* PlayCoinMissSE__11clCarObjectFv */
 }
 
 void clCarObject::PlayCoinSE() { /* PlayCoinSE__11clCarObjectFv */
-    if (g_coinSeAlternateInit == 0) {
-        g_coinSeAlternate = 0;
-        g_coinSeAlternateInit = 1;
+    if (g_coinVoiceAlternateInit == 0) {
+        g_coinVoiceAlternate = 0;
+        g_coinVoiceAlternateInit = 1;
     }
-    g_coinSeAlternate = WrapInRange(g_coinSeAlternate + 1, 0, 1);
-    KartAudioChannel_PlayVoice(this->audio.get(), g_coinVoiceOffsets[g_coinSeAlternate]);
+    g_coinVoiceAlternate = WrapInRange(g_coinVoiceAlternate + 1, 0, 1);
+    KartAudioChannel_PlayVoice(this->audio.get(), g_coinVoiceOffsets[g_coinVoiceAlternate]);
 }
 
 void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObjectFi */
