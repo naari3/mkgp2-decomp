@@ -13996,3 +13996,11 @@ FaceEffect.cpp and clCSSceneAttract.cpp), and pool-order stand-ins.
 Checked the same way without a match (for each, every function the unit calls
 and the constants it reads, in order): clCSPartsTARanking, clDKBirdB,
 CourseEnvironment, KartEffectFadeTransit, Terrain, ef_speed, Draw2D, NokoNoko.
+
+clMnYesNoWindow.cpp is one more case of "a one-line Create stays a call when the
+constructor has 30 statements or fewer and an estimate over 512" (12-25 section
+on `-inline noauto`): its constructor had 44 written out. With the buttons'
+place as a member and the two button blocks as a step of the constructor it has
+28, and the `auto_inline off` pragma around clMnYesNoWindow_Create went.
+`MWCC_TRACE_STMT=<name> python3 -I tools/inltrace.py UNIT AUTO` lists the
+statements by source line.

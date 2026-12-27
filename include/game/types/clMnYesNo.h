@@ -78,6 +78,16 @@ struct clMnYesNoInterface : clMnTaskInterface {
         c.DrawOnce(lay);
     }
 
+    /* The button's place in a window of this kind. */
+    void Place(int kind, float px) {
+        if (kind == 0xD) {
+            x = px;
+            y = 242.0f;
+        } else {
+            x = px;
+            y = 262.0f;
+        }
+    }
     void SetSelected(bool sel) {
         if (selected != sel) {
             if (sel) {
@@ -221,6 +231,10 @@ struct clMnYesNoWindow : clMnTaskInterface {
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
+    /* A step of the constructor (ASSUMED), expanded there: without it the
+     * constructor has over 30 statements, and then clMnYesNoWindow_Create
+     * would be expanded in YesNo_Open. */
+    inline void InitButtons(int kind_);
 };
 
 #endif
