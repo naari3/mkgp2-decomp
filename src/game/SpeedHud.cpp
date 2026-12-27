@@ -68,7 +68,7 @@ struct GaugeMark {
     ~GaugeMark() { SpriteHandle_Destroy(sprite); }
     void Start(int d) {
         active = 1;
-        Tween_Set(scale.get(), 0x1E, 2.5f, 1.0f);
+        scale->Set(2.5f, 1.0f, 0x1E);
         fade->Set(-0x100, 0x100, 0x1E);
         if (d >= 0 && d <= 5) {
             SpriteLayer_SetResource(sprite, d + 0xB35);
@@ -86,7 +86,7 @@ struct GaugeMark {
             scale->Step();
             fade->Step();
             if (scale->Done()) {
-                Tween_Set(scale.get(), 1, 1.0f, 1.0f);
+                scale->Set(1.0f, 1.0f, 1);
             }
             if (fade->Done()) {
                 fade->Set(0xFF, 0xFF, 1);
@@ -98,7 +98,7 @@ struct GaugeMark {
             }
             side = g_gameMode == GAMEMODE_TA ? 1 : 0;
             px = x + sGaugeDigitPos[side][6].x;
-            s = Tween_GetValue(scale.get());
+            s = scale->Value();
             SpriteHandle_SetPos(sprite, px, sGaugeDigitPos[side][6].y);
             SpriteHandle_SetScale(sprite, s, s);
             SpriteHandle_SetActiveFlag(sprite, 1);
@@ -117,9 +117,9 @@ clTimDisp::clTimDisp(int layer_)
     PreloadResource(0xB34);
     PreloadResource(0xB2A);
     PreloadResource(0xB35);
-    Tween_Set(slide.get(), 7, 220.0f, 0.0f);
-    Tween_Set(digitScale.get(), 4, 0.9f, 1.08f);
-    Tween_Set(iconScale.get(), 4, 1.0f, 1.2f);
+    slide->Set(220.0f, 0.0f, 7);
+    digitScale->Set(0.9f, 1.08f, 4);
+    iconScale->Set(1.0f, 1.2f, 4);
     {
         ResCtrl rc;
         rc.resId = 0xB29;
@@ -170,8 +170,8 @@ void clTimDisp::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            Tween_Set(digitScale.get(), 4, 0.9f, 1.08f);
-            Tween_Set(iconScale.get(), 4, 1.0f, 1.2f);
+            digitScale->Set(0.9f, 1.08f, 4);
+            iconScale->Set(1.0f, 1.2f, 4);
         }
         break;
     case STATE_POP_GROW:
@@ -179,8 +179,8 @@ void clTimDisp::Update() {
         iconScale->Step();
         if (digitScale->Done()) {
             state = STATE_POP_SHRINK;
-            Tween_Set(digitScale.get(), 4, 1.08f, 0.9f);
-            Tween_Set(iconScale.get(), 4, 1.2f, 1.0f);
+            digitScale->Set(1.08f, 0.9f, 4);
+            iconScale->Set(1.2f, 1.0f, 4);
         }
         break;
     case STATE_POP_SHRINK:
@@ -213,7 +213,7 @@ void clTimDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = STATE_SLIDE_OUT;
-            Tween_Set(slide.get(), 7, 0.0f, 220.0f);
+            slide->Set(0.0f, 220.0f, 7);
         }
     }
     {
@@ -236,12 +236,12 @@ void clTimDisp::Update() {
             side = 1;
         }
         if (side == 0) {
-            off = Tween_GetValue(slide.get());
+            off = slide->Value();
         } else {
-            off = -Tween_GetValue(slide.get());
+            off = -slide->Value();
         }
-        ds = Tween_GetValue(digitScale.get());
-        is = Tween_GetValue(iconScale.get());
+        ds = digitScale->Value();
+        is = iconScale->Value();
         {
             int res = 0xB29;
             if (low) {

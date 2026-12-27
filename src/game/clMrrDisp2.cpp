@@ -551,7 +551,7 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
 }
 
 void clMrrDisp2::UpdateFaces() {
-    float fade = Tween_GetValue(this->fade.get());
+    float fade = this->fade->Value();
     clCarObject *player = GetPlayerCarObject();
     if (player) {
         RivalPosition position;
@@ -720,7 +720,7 @@ void clMrrDisp2::Update() {
     case STATE_WAIT:
         if (g_countdownPhase < 4) {
             state = STATE_FADE_IN;
-            Tween_Set(fade.get(), 7, 220.0f, 0.0f);
+            fade->Set(220.0f, 0.0f, 7);
         }
         break;
     case STATE_FADE_IN:
@@ -743,7 +743,7 @@ void clMrrDisp2::Update() {
         --id;
         if (id == 0) {
             state = STATE_FADE_OUT;
-            Tween_Set(fade.get(), 7, 0.0f, 220.0f);
+            fade->Set(0.0f, 220.0f, 7);
         }
     }
     UpdateFaces();

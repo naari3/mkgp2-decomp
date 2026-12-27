@@ -2192,6 +2192,8 @@
     "@1878": "lbl_80321140"
   },
   "src/game/clFlowKart_Init.c": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -3008,6 +3010,8 @@
     "@123": "lbl_803BFFAC"
   },
   "src/game/clMnBackTask.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__RTTI__17clMnTimeLightsSpr": "global:__RTTI__17clMnTimeLightsSpr",
@@ -3133,6 +3137,8 @@
     "@2296": "data_804EC190_data_804EC30C"
   },
   "src/game/clMnLabel.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -3765,6 +3771,8 @@
     "@78": "@eti_8002B79C"
   },
   "src/game/ItemBanner.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@606": "@etb_8001E988",
     "@607": "@eti_8002B7A8",
@@ -3795,6 +3803,8 @@
     "@1003": "lbl_803F0AC8"
   },
   "src/game/KartAlertPanel.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "@425": "lbl_806DC0A8",
     "@427": "lbl_806DC0B0",
     "@428": "lbl_806DC0B8",
@@ -3878,6 +3888,8 @@
     "@863": "lbl_803F10A4"
   },
   "src/game/SpeedHud.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@749": "@etb_8001EE38",
     "@750": "@eti_8002B910",
@@ -3903,6 +3915,8 @@
     "@754": "lbl_806DC13C"
   },
   "src/game/TitleNameHudUpdate.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "#preserve_comment": "1",
     "@638": "@etb_8001EF8C",
@@ -5776,6 +5790,8 @@
     "@959": "global:lbl_803DC348"
   },
   "src/game/ItemSelectChildSprite.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "IsPlaying__6SpriteFv": "SpriteAnim_IsPlaying",
     "SetAnimTime__6SpriteFf": "Sprite_SetAnimTime",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -9375,6 +9391,7 @@
     "@539": "@eti_8002B340"
   },
   "src/game/LapDispControls.cpp": {
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "@615": "@etb_8001CE24",
     "@616": "@eti_8002AF8C",
     "@620": "@etb_8001CE2C",
@@ -9409,6 +9426,7 @@
     "@39": "lbl_8039981C"
   },
   "src/game/clRnkDisp.cpp": {
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "Set__14clFloatCounterFffs": "Tween_Set",
     "@681": "@etb_8001DC50",
@@ -11831,6 +11849,11 @@
     "@126": "@eti_80029BC4"
   },
   "src/game/clMnYesNoWindow.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "#preserve_comment": "1",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",

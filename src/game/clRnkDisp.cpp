@@ -46,7 +46,7 @@ void clRnkDisp::SetPosition(int newPosition) {
         p = 0;
     }
     if (position != p) {
-        Tween_Set(scale.get(), 4, 1.0f, 1.2f);
+        scale->Set(1.0f, 1.2f, 4);
     }
     position = p;
 }
@@ -58,7 +58,7 @@ void clRnkDisp::Update() {
         }
         return;
     case STATE_SLIDE_IN:
-        offset = Tween_GetValue(fade.get());
+        offset = fade->Value();
         fade->Step();
         if (fade->Done()) {
             offset = 0.0f;
@@ -67,12 +67,12 @@ void clRnkDisp::Update() {
         break;
     case STATE_READY:
         if (g_countdownPhase <= 2) {
-            Tween_Set(scale.get(), 4, 1.0f, 1.2f);
+            scale->Set(1.0f, 1.2f, 4);
             state = STATE_POP;
         }
         break;
     case STATE_POP:
-        if (scale->Done() && 1.0f == Tween_GetValue(scale.get())) {
+        if (scale->Done() && 1.0f == scale->Value()) {
             state = STATE_SHOWN;
         }
         break;
@@ -85,14 +85,14 @@ void clRnkDisp::Update() {
     case STATE_SPIN_OUT:
         if (scale->Done()) {
             state = STATE_SHRINK;
-            Tween_Set(scale.get(), 15, 1.5f, 0.95f);
-            Tween_Set(rotation.get(), 1, 0.0f, 0.0f);
+            scale->Set(1.5f, 0.95f, 15);
+            rotation->Set(0.0f, 0.0f, 1);
         }
         break;
     case STATE_SHRINK:
         if (scale->Done()) {
             state = STATE_FADE_OUT;
-            Tween_Set(fade.get(), 5, 0.95f, 0.1f);
+            fade->Set(0.95f, 0.1f, 5);
         }
         break;
     case STATE_FADE_OUT:
@@ -118,8 +118,8 @@ void clRnkDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = STATE_SPIN_OUT;
-            Tween_Set(scale.get(), 15, 1.0f, 1.5f);
-            Tween_Set(rotation.get(), 15, 0.0f, 6.2744584f);
+            scale->Set(1.0f, 1.5f, 15);
+            rotation->Set(0.0f, 6.2744584f, 15);
         }
     }
     int resource;
@@ -130,8 +130,8 @@ void clRnkDisp::Update() {
         float x = sRankPos[0] - offset;
         float y = sRankPos[1];
         active = 1;
-        float rotationValue = Tween_GetValue(rotation.get());
-        float scaleValue = Tween_GetValue(scale.get());
+        float rotationValue = rotation->Value();
+        float scaleValue = scale->Value();
         for (int i = 0; i < 2; i++) {
             SpriteLayer_SetResource(sprites[i], resource);
             SpriteHandle_SetPos(sprites[i], x, y);
@@ -146,11 +146,11 @@ void clRnkDisp::Update() {
     scale->Step();
     rotation->Step();
     if (scale->Done()) {
-        float value = Tween_GetValue(scale.get());
+        float value = scale->Value();
         if (1.2f == value) {
-            Tween_Set(scale.get(), 4, 1.2f, 1.0f);
+            scale->Set(1.2f, 1.0f, 4);
         } else if (1.0f == value) {
-            Tween_Set(scale.get(), 1, 1.0f, 1.0f);
+            scale->Set(1.0f, 1.0f, 1);
         }
     }
     alpha->Step();
