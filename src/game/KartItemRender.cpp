@@ -570,13 +570,7 @@ extern void TevStageHook_Begin(KartItemRenderCb post, KartItemRenderCb pre, int 
 extern void HSD_MObjSetOverride(void *sound); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
 
-/* dolphin/gx/GXTev.h clashes with this unit's own GXColor */
-extern void GXSetTevOrder(int stage, int coord, int map, int color);
-extern void GXSetTevColor(int reg, GXColor color);
-extern void GXSetTevColorIn(int stage, int a, int b, int c, int d);
-extern void GXSetTevColorOp(int stage, int op, int bias, int scale, unsigned char clamp, int reg);
-extern void GXSetTevSwapModeTable(int id, int r, int g, int b, int a);
-extern void GXSetTevSwapMode(int stage, int sel, int swap);
+#include <dolphin/gx/GXTev.h>
 #include "sysdolphin/baselib/mobj.h"
 struct DrawEffect;
 #include "game/DrawEffectKartFx.h"
@@ -594,7 +588,7 @@ TornadoEffect::~TornadoEffect() {
 
 extern "C" {
 
-void KartItem_RenderCb_Mode1_Post(int stage, unsigned int channel)
+void KartItem_RenderCb_Mode1_Post(GXTevStageID stage, unsigned int channel)
 {
     static const GXColor color = { 0x00, 0x80, 0x80, 0x00 };
 
@@ -628,14 +622,14 @@ void KartItem_RenderCb_Mode1_Post(int stage, unsigned int channel)
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
 
-void KartItem_RenderCb_Mode1_Pre(int stage)
+void KartItem_RenderCb_Mode1_Pre(GXTevStageID stage)
 {
     HSD_MObjSetTevStageCallback(0);
     GXSetTevSwapModeTable(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
     GXSetTevSwapMode(stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
 }
 
-void KartItem_RenderCb_Mode2or4_Post(int stage)
+void KartItem_RenderCb_Mode2or4_Post(GXTevStageID stage)
 {
     static const GXColor color = { 0x80, 0x80, 0x00, 0x00 };
 
@@ -650,7 +644,7 @@ void KartItem_RenderCb_Mode2or4_Pre(void)
     HSD_MObjSetTevStageCallback(0);
 }
 
-void KartItem_RenderCb_Mode6_Post(int stage) {
+void KartItem_RenderCb_Mode6_Post(GXTevStageID stage) {
     static const GXColor color = { 0x20, 0x00, 0x80, 0x00 };
 
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
@@ -664,7 +658,7 @@ void KartItem_RenderCb_Mode6_Pre(void)
     HSD_MObjSetTevStageCallback(0);
 }
 
-void KartItem_RenderCb_Mode5_Post(int stage) {
+void KartItem_RenderCb_Mode5_Post(GXTevStageID stage) {
     static const GXColor color = { 0x80, 0x80, 0x80, 0x00 };
 
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
@@ -678,7 +672,7 @@ void KartItem_RenderCb_Mode5_Pre(void)
     HSD_MObjSetTevStageCallback(0);
 }
 
-void KartItem_RenderCb_Mode3_Post(int stage) {
+void KartItem_RenderCb_Mode3_Post(GXTevStageID stage) {
     static const GXColor color = { 0x00, 0x80, 0x00, 0x00 };
 
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
@@ -692,7 +686,7 @@ void KartItem_RenderCb_Mode3_Pre(void)
     HSD_MObjSetTevStageCallback(0);
 }
 
-void KartItem_RenderCb_DefaultCycle_Post(int stage) {
+void KartItem_RenderCb_DefaultCycle_Post(GXTevStageID stage) {
     static const GXColor color = { 0x80, 0x00, 0x00, 0x00 };
 
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
@@ -706,7 +700,7 @@ void KartItem_RenderCb_DefaultCycle_Pre(void)
     HSD_MObjSetTevStageCallback(0);
 }
 
-void KartItem_RenderCb_Mode7_Post(int stage) {
+void KartItem_RenderCb_Mode7_Post(GXTevStageID stage) {
     static const GXColor color1 = { 0x00, 0x00, 0x00, 0x00 };
     static const GXColor color2 = { 0x64, 0x64, 0x64, 0x00 };
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
