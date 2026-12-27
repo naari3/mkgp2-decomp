@@ -11,9 +11,8 @@
 #include "game/types/MtxTypes.h"
 
 #include "game/Mtx_TransposeToMtx44.h"
-extern void Effect_BindRes25_Init(struct DrawEffect *); /* with DrawEffectCoinFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectSpawn.h"
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float yaw);
 /* The unit's initialised small data (.sdata 0x806CF428..0x806CF440). */
 int g_eiyoDrinkSpriteClass = 131;
 float g_eiyoDrinkHandHeight = 5.0f;

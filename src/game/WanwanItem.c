@@ -1,3 +1,4 @@
+#include "game/ItemObjectManager.h"
 /* The wanwan (item 0x4D, it_l_05_wanwan.dat; this unit was TornadoItem.c,
  * built from tornado_fragments/ti_launch_fade, ti_active and ti_launch). */
 #include "src/game/tornado_fragments/ti_shared.h"
@@ -9,7 +10,6 @@
 /* The launch tick's tether and fade-out blocks. Plain static functions
  * defined ahead of WanwanItem_TickActive: they are generated (and their
  * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
-extern signed char ItemObject_GetGroundTypeAt(Vec, void *, int);
 
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work)
 {
@@ -106,9 +106,8 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
-extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
-extern unsigned char ItemObject_RaycastWallStub(); /* game/ItemObjectManager.h clashes with this unit's ItemObject_GetGroundTypeAt (void * view) */
-extern void SoundMgr_PlaySE_Positional(); /* passed by value (game/SoundMgr_SE.h) the compiler's copies take other stack slots */
+#include "game/DrawEffectCallbacks.h"
+#include "game/SoundMgr_SE.h"
 
 #include "game/ItemSpriteInline.h"
 #include "game/ItemAlias.h"
@@ -392,7 +391,6 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 }
 
 #include "game/Item.h"
-extern signed char ItemObject_GetGroundTypeAt(Vec, void *, int);
 
 void WanwanItem_Tick(ItemObject *self)
 {

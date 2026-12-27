@@ -230,15 +230,12 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 extern "C" {
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame); /* with SpriteSlot.h in place of these copies the unit's code changes */
 void SpriteSlot_SetScale(struct SpriteSlot *slot, float s); /* with SpriteSlot.h in place of these copies the unit's code changes */
-#ifdef __MWERKS__
-#else
-#endif
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 struct DrawEffect;
-void Effect_TwoChild_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectItemFx.h"
 
 static inline void Recover(ItemObject *item, int kind)
 {

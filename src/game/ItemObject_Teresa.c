@@ -27,7 +27,7 @@
 
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+#include "game/SoundMgr_SE.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/Mtx_TransposeToMtx44.h"

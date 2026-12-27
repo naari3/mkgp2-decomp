@@ -33,7 +33,7 @@ typedef struct KartPartScaleKeys {
     float v[12];
 } KartPartScaleKeys;
 
-extern void DrawEffect_KartWheel_TripleChildSpawn(struct DrawEffect *); /* with DrawEffectSmokeFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectSmokeFx.h"
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/SoundMgr_SE.h"
 #include "game/Mtx_TransposeFromMtx44.h"
@@ -43,7 +43,6 @@ extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec pos, float scale, float alpha);
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */

@@ -10,12 +10,8 @@ struct Vec;
 extern "C" {
 #endif
 
-#ifdef __MWERKS__
-void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
-#else
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
-#endif
-void DrawEffect_ItemHitOriented_Spawn(Vec, Vec, int);
+void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char strength);
 
 #ifdef __cplusplus
 }

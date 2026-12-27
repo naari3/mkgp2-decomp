@@ -10,12 +10,9 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
+#include "game/SoundMgr_SE.h"
 
 
-extern int SoundMgr_CountActiveSEInstances(int se); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 #include "game/Mtx_TransposeToMtx44.h"
 
 void Item_Tick_UniboAttached(ItemObject *self)

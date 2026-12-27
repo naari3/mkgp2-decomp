@@ -11,7 +11,7 @@
 #include "game/ItemObjectManager.h"
 
 #ifdef __MWERKS__
-extern void Effect_KartOrbitSpark_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectHitFx.h"
 #else /* with its parameter, as the definition has it */
 #include "game/DrawEffectHitFx.h"
 #endif
@@ -81,9 +81,7 @@ typedef struct SparkOffsets {
     Vec spark;
 } SparkOffsets;
 
-#ifdef __MWERKS__ /* elsewhere DrawEffectHitFx.h declares it with its parameter */
-extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
-#endif
+#include "game/DrawEffectHitFx.h"
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
 #include "game/ItemStateInline.h"
 struct SpriteSlot;

@@ -8,7 +8,7 @@ typedef struct { const char *joints[3]; } StarJoints;
 
 #include "game/types/math_fns.h"
 
-extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
+#include "game/DrawEffectHitFx.h"
 
 #include "game/DrawEffectPool.h"
 

@@ -94,7 +94,7 @@ int g_koopaFireballCooldown;
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/clMenuInput.h"
-extern unsigned long OSGetTick(void); /* SDK; dolphin headers need MSL C */
+#include "game/ServiceButtonPrivate.h"
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 extern int abs(int);

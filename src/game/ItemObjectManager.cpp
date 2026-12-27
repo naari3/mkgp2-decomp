@@ -143,9 +143,9 @@ unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, Vec *outPos, Vec *out
 /* ---- ItemObject_GetGroundTypeAt.c ---- */
 #include "game/ItemGroundProbe.h"
 
-signed char ItemObject_GetGroundTypeAt(Vec position, float *height, int hit)
+signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
 {
-    return ItemGround_QueryType(&position, height, hit);
+    return ItemGround_QueryType(&position, height, normal);
 }
 
 /* ---- ItemObject_SpawnWithAlias.c ---- */

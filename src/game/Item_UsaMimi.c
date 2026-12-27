@@ -82,7 +82,6 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/DrawEffectSpriteFx.h"
-extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *)); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"

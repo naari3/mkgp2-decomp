@@ -56,6 +56,7 @@ void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
 void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 float Vec3_ToPitch(const Vec *v);
 float Vec3_ToYaw(const Vec *v);
+void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal);
 void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw);
 void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 

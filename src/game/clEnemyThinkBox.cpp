@@ -1105,9 +1105,6 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
 }
 
 extern "C"{
-#ifdef __MWERKS__
-extern unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
-#endif
 void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     AIPairRecord *record = &g_aiPairRecords[kart];

@@ -37,8 +37,7 @@ struct SpriteSlot;
 /* DrawEffectItemFx.h declares these two, but it gives
  * DrawEffect_KartImpactRing_AdvanceByVfxDelta the pointer form, against this
  * unit's by-value view further down. */
-extern void DrawEffect_Cb_KartWheelSmokeOrbital_Tick();
-extern void DrawEffect_Cb_UVScroll_Tick();
+#include "game/DrawEffectItemFx.h"
 #include "game/BananaTriple.h"
 
 
@@ -371,7 +370,6 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 }
 
 struct DrawEffect;
-extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *, Vec, float, float);
 void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
 {
     OnchiSpeakerTickState *state = (OnchiSpeakerTickState *)item->work;

@@ -26,9 +26,7 @@ struct SpriteSlot;
 struct KartDriver;
 struct Vec;
 #include "game/ItemAlias.h"
-#ifndef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
-#endif
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

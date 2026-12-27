@@ -304,7 +304,7 @@ void NokoNoko::Update() {
 
 extern double atan2(double y, double x);
 
-extern void DrawEffect_SpawnWithDescriptor(int, Vec);
+#include "game/DrawEffectPool.h"
 
 /* ASSUMED: a function the linker dropped. the constructor's 3 follows
  * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10
@@ -552,7 +552,7 @@ void NokoNoko_UpdateAll(void) {
 }
 
 /* SDK and C library prototypes; see the note above */
-extern unsigned int OSGetTick(void);
+#include "game/ServiceButtonPrivate.h"
 #include "game/MemoryManager_Alloc.h"
 
 void NokoNoko_Shutdown(void) {

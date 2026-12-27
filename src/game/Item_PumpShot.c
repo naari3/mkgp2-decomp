@@ -21,7 +21,7 @@ struct Vec;
 struct KartDriver;
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSpriteFx.h"
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int flag); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+#include "game/SoundMgr_SE.h"
 #include "game/clGame.h"
 
 

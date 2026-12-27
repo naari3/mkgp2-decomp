@@ -743,10 +743,7 @@ int clCGameRB::Update()
 }
 extern "C" {
 
-#ifdef __MWERKS__
-#else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-#endif
 #include "game/ItemEffectBus.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/mtx_fns.h"
@@ -977,7 +974,7 @@ extern "C++" void RRPathFollower::Update(const Vec *pos) {
     RR_Follow(this, pts, count - 1, pos, &rel);
 }
 
-extern unsigned long OSGetTick(void); /* dolphin/os.h's OSTick form; the unit does not take the SDK headers */
+#include "game/ServiceButtonPrivate.h"
 #include "game/Terrain.h"
 
 #include "game/miyazakishare/DListUtil.h"

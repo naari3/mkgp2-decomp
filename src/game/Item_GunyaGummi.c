@@ -102,7 +102,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
-extern void SoundMgr_PlaySE_Positional(int id, Vec, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+#include "game/SoundMgr_SE.h"
 
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 {

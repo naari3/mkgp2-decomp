@@ -29,7 +29,7 @@ extern "C" {
 
 #include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSpawn.h"
-extern void Effect_TwoChild_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectItemFx.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -166,8 +166,6 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 #endif
 
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec pos, float scale, float alpha);
-extern void Effect_Burst_Res8F_Update(struct DrawEffect *); /* with DrawEffectItemFx.h in place of this copy the unit does not build the same */
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
 {

@@ -124,8 +124,7 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+#include "game/SoundMgr_SE.h"
 #include "game/Item.h"
 #include "game/types/mem_fns.h"
 struct KartDriver;
@@ -258,7 +257,7 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
  * its scale pulses along a 4-segment keyframe curve. */
 
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
-extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);
+#include "game/DrawEffectCoinFx.h"
 /* by-value call sites; the parameter is laid out like the argument copy */
 extern void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec pos);
 extern void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec rot);
@@ -689,17 +688,9 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * the kind's own tick. A child effect follows the item each frame. */
 
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void Effect_SparkSprayCompound_Init(struct DrawEffect *);
-#ifdef __MWERKS__ /* elsewhere DrawEffectCoinFx.h declares it */
-extern void Effect_BindRes25_Init(struct DrawEffect *);
-#endif
 #include "game/types/math_fns.h"
-#ifndef __MWERKS__ /* before the macros below rename its declarations */
 #include "game/DrawEffectCoinFx.h"
-#endif
-extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float alpha);
-extern void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float m[4][4], float alpha); /* with DrawEffectCoinFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectCoinFx.h"
 
 static inline float sinf(float x)
 {
@@ -918,8 +909,6 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * child effect follows it each frame. */
 
 extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
-extern void Effect_BindRes31or34_Init(struct DrawEffect *);
-extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scale, float alpha);
 
 void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 {
@@ -1068,8 +1057,6 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy); /* with SpriteSlot.h in place of the local copies the unit's code changes */
-extern void CoinJumpFx_SpawnSlots(struct DrawEffect *);
-extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec pos, float scale, float alpha);
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 {
@@ -1463,8 +1450,6 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 #include "game/DrawEffectItemFx.h"
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-extern int SoundMgr_CountActiveSEInstances(int se); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 
 void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
 {

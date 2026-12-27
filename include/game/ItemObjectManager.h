@@ -16,7 +16,7 @@ void ItemObjectManager_Render(void);
 void ItemObjectManager_Reset(void);
 void ItemObjectManager_Update(void);
 struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
-signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
+signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, Vec *normal);
 struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 void ItemObject_FreeToPool(struct ItemObject *self);
 

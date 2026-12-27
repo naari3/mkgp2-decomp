@@ -31,8 +31,7 @@ macro only when the object changes.
 A caller that passes `Vec pos` makes a copy and passes its address, so the
 definition takes `Vec pos` too, and there is one prototype. Until 2026-12-27
 51 definitions took a pointer and other compilers got `_ByValue` wrappers;
-those are gone. What is left is a struct return declared as a leading result
-pointer (JointByName_GetWorldPosition, BombItem_Active.c).
+those are gone.
 
 ### K&R prototypes and floats
 

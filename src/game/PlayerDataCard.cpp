@@ -26,7 +26,7 @@ extern "C" {
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 #include "game/types/mem_fns.h"
-extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
+#include "game/CardSaveParserPrivate.h"
 #include "game/BootDispatcher.h"
 #include "game/ItemRes_LookupDatPathByKey.h"
 /* The base of card2.cpp's constant pool (defined there as float[255]):

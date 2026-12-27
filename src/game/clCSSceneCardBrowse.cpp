@@ -37,7 +37,7 @@ void SetSyncTarget(int id);
 #include "game/UISeHelpers.h"
 #include "game/GetLangText.h"
 #include "game/ItemTables.h"
-extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
+#include "game/clGame.h"
 #include "game/types/ItemClassColor.h"
 #include "game/CourseTables.h"
 /* KartPreview.h queues a clCSModel *; the browser passes void *, so it keeps

@@ -22,7 +22,7 @@ const unsigned int kConfettiColors[6] = {
 #include "game/PreviewLight.h"
 
 /* sysdolphin state function: only another unit's private header declares it */
-extern void HSD_StateSetCullMode(int mode);
+#include "game/GXChannelPrivate.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/mtx_fns.h"

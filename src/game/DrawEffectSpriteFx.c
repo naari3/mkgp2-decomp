@@ -135,11 +135,7 @@ void CelebPop17_Update(DrawEffect *e);
  * number is the effect's variant and its countdown timers[0].
  */
 /* ---- CharaPop12_SpawnAll.c ---- */
-#ifdef __MWERKS__
-extern void CharaPop12_Update();
-#else
 void CharaPop12_Update(ItemObject *self);
-#endif
 /* ---- TwinSpriteOverlay.c ---- */
 /*
  * TwinSpriteOverlay @ 0x800B1670..0x800B1C88.
@@ -164,7 +160,7 @@ typedef struct TwinOffsets {
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
 /* declared in extlib's private GXChannelPrivate.h, with the GXCullMode type */
-extern void HSD_StateSetCullMode(int mode);
+#include "game/GXChannelPrivate.h"
 #include "game/FaceEffect.h"
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)

@@ -23,7 +23,7 @@ struct Vec;
 #include "game/Item.h"
 struct KartDriver;
 struct SpriteSlot;
-extern void Effect_Cluster16_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
+#include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
@@ -44,7 +44,6 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 }
 
 
-extern void Effect_SparkSprayCompound_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 #include "game/ItemFinish.h"

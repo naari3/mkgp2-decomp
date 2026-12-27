@@ -607,8 +607,6 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 /* DrawEffectCallbacks.c reads no second argument (void *unused); this file passes the velocity */
 extern void DrawEffect_TrailDot_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
-extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec velocity,
-Vec normal); /* MathLib.c defines it on Vec */
 #include "game/ItemObjectManager.h"
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
 {
@@ -1760,7 +1758,7 @@ extern "C" {
  * clashes with this file's (int, int) view. */
 extern int ItemAlias_SourceToDest(unsigned char id);
 #include "game/types/mem_fns.h"
-extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag); /* with HitMessageOverlay.h in place of this copy the unit does not build the same (it returns int and takes unsigned char) */
+#include "game/HitMessageOverlay.h"
 extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls); /* KartVariantBindings.cpp defines it as (KartDriver *, int, int) and has no header */
 }
 
@@ -1821,7 +1819,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     KartDriver *target;
     int hit;
     unsigned char alias;
-    int flag;
+    unsigned char flag;
     float r;
     float m;
     float s;
@@ -2016,10 +2014,6 @@ C_REGION_END
 
 /* The item hit code passes the position by value; the C parts above pass
  * the address of their own copy. Same call. */
-static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
-{
-    SoundMgr_PlaySE_Positional(id, pos, flags);
-}
 
 extern "C" {
 /* ItemAlias.h declares this, but its ItemAlias_DestToSource(int, unsigned char *)
@@ -2050,7 +2044,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     switch (mode) {
     case 2:
         if (bus->mask & 0x40) {
-            SoundMgr_PlaySE_PositionalCopy(0xD4, item->position, 0);
+            SoundMgr_PlaySE_Positional(0xD4, item->position, 0);
         }
     case 3:
         if (bus != 0) {
@@ -2238,7 +2232,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         switch (result) {
         case ITEMCOLL_BLOCKED:
             if (st->mask & 0x40) {
-                SoundMgr_PlaySE_PositionalCopy(0xD4, self->position, 0);
+                SoundMgr_PlaySE_Positional(0xD4, self->position, 0);
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {

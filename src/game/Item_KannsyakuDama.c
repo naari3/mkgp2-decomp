@@ -15,15 +15,13 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 
+#include "game/ItemObjectManager.h"
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 struct KartDriver;
-struct Vec;
-extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, Vec *n);
-extern void Vec3_OrthoProjectThenScaleByLen(struct Vec *dst, Vec v, Vec n); /* MathLib.c defines it on Vec */
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
@@ -284,9 +282,8 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimers(sub->timers);
 }
 
-extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *)); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
+#include "game/ItemObjectManager.h"
 #include "game/Item_WaraiBukuro.h"
-
 void Item_Tick_KannsyakuDama(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;

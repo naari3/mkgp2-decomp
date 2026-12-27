@@ -40,12 +40,6 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#ifdef __MWERKS__
-/* By value without the inline copy helper: with it NebanebaOilItem_TickActive gets
- * other registers. */
-extern float Item_ProbeForwardGroundPitch(Vec origin, float yaw, float distance, float heightAdjustment);
-#else
-#endif
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */

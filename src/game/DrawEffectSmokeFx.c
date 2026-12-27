@@ -17,9 +17,8 @@
 
 #include "game/types/math_fns.h"
 
-extern void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
+#include "game/DrawEffectSmokeFx.h"
 
-extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec pos, float scale, float alpha);
 
 #include "game/DrawEffectPool.h"
 

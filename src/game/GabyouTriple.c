@@ -38,9 +38,6 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
  * PowerPC both travel in the same register, elsewhere they do not. */
-#ifdef __MWERKS__
-#else
-#endif
 #include "game/types/math_fns.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/DrawEffectSpawn.h"
