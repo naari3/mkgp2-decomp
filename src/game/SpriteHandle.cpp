@@ -432,6 +432,19 @@ void SpriteHandle::Draw() {
     }
 }
 
+/* Puts back the GX state the 2D pass changed and the one saved before it. */
+static inline void SpriteHandle_End2D(void) {
+    GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
+    GXSetZCompLoc(1);
+    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
+    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
+    GXSetProjectionv(g_spriteSavedGXState.proj);
+    GXSetCullMode(g_spriteSavedGXState.cullMode);
+    HSD_StateInvalidate(-1);
+}
+
 extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     int is3D = 0;
     int useColor = 0;
@@ -470,20 +483,8 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     }
     g_spriteCachedUseTex2 = useTex2;
 
-    /* fakematch (copy): the mode block spells out SpriteHandle_End2D.
-     * natural: SpriteHandle_End2D() (12-27, lane 2: untested; any edit here
-     * moves the unit's `active:` string labels, see thread_tips). */
     if (modeChanged) {
-        GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
-        GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
-        GXSetZCompLoc(1);
-        GXSetZMode(1, GX_LEQUAL, 1);
-        GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
-        GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2],
-            g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
-        GXSetProjectionv(g_spriteSavedGXState.proj);
-        GXSetCullMode(g_spriteSavedGXState.cullMode);
-        HSD_StateInvalidate(-1);
+        SpriteHandle_End2D();
         SpriteHandle_Begin2D(h->posMode);
     }
     GXSetBlendMode(h->blendType, h->blendSrc, h->blendDst, h->blendOp);
@@ -756,19 +757,6 @@ inline void ResCtrl::Reset() {
 
 static inline SpriteHandle *GetHandle(int h) {
     return &g_SpriteHandlePool[(h - 1) % 500];
-}
-
-/* Puts back the GX state the 2D pass changed and the one saved before it. */
-static inline void SpriteHandle_End2D(void) {
-    GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
-    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
-    GXSetZCompLoc(1);
-    GXSetZMode(1, GX_LEQUAL, 1);
-    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
-    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
-    GXSetProjectionv(g_spriteSavedGXState.proj);
-    GXSetCullMode(g_spriteSavedGXState.cullMode);
-    HSD_StateInvalidate(-1);
 }
 
 extern "C" void SpriteHandle_DrawAllLayers(void) {
