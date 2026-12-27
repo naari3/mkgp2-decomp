@@ -115,7 +115,7 @@ struct IconPos { float x, y; };
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
-/* Ten consecutive ids (0x14BA..0x14C3) after them; no code in this file
+/* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no code in this file
  * reads the array. */
 static const int sUnusedIds[10] = {
     0x14BA, 0x14BB, 0x14BC, 0x14BD, 0x14BE, 0x14BF, 0x14C0, 0x14C1, 0x14C2, 0x14C3
@@ -151,15 +151,15 @@ struct IconSet {
     IconSet(int count, const IconPos *pos) {
         PreloadResource(0x14B9);
         PreloadResource(0x14C4);
-        PreloadResource(0x14BA);
+        PreloadResource(RES_COIN_DIGIT_0);
         icons[0].resId = 0x14B9;
         icons[1].resId = 0x14C7;
         icons[2].resId = 0x14C5;
         icons[3].resId = RES_BLANK;
-        icons[4].resId = 0x14BA;
+        icons[4].resId = RES_COIN_DIGIT_0;
         icons[5].resId = 0x14C4;
-        icons[6].resId = count / 10 + 0x14BA;
-        icons[7].resId = count % 10 + 0x14BA;
+        icons[6].resId = count / 10 + RES_COIN_DIGIT_0;
+        icons[7].resId = count % 10 + RES_COIN_DIGIT_0;
         icons[5].scaleX = 0.8f;
         icons[5].scaleY = 0.8f;
         icons[6].scaleX = 0.6f;
@@ -206,8 +206,8 @@ static inline void NkSetCounter(IconSet *icons, int shown) {
     int tens = (shown - ones) / 10;
     icons->icons[3].Clear();
     icons->icons[4].Clear();
-    icons->icons[3].resId = tens != 0 ? tens + 0x14BA : RES_BLANK;
-    icons->icons[4].resId = ones + 0x14BA;
+    icons->icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
+    icons->icons[4].resId = ones + RES_COIN_DIGIT_0;
     icons->icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
     icons->icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
 }
