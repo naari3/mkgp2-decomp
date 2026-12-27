@@ -7,7 +7,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 }
 #include "game/types/clCDispInterface.h"
 class clFloatCounter;
-struct GaugeMark;
+struct LastSecondsDigit;
 struct clTimDisp : clCDispInterface {
     /* state: the race HUD panel's steps (the same in clRecDisp, DigitPanel,
      * clTimDisp and clLapDisp) */
@@ -29,9 +29,9 @@ struct clTimDisp : clCDispInterface {
     std::auto_ptr<clFloatCounter> iconScale;
     float value;
     unsigned char showDigits;
-    unsigned char low;
+    unsigned char lastSeconds; /* 6 seconds or less: only the big digit */
     int lastDigit;
-    GaugeMark *mark;
+    LastSecondsDigit *mark;
     clTimDisp(int layer_);
     ~clTimDisp();
     void SetValue(float v);
