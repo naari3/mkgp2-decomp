@@ -184,7 +184,7 @@ void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definiti
 #include "game/SpriteHandle.h"
 #include "game/clEnemyParam.h"
 #include "game/singleton/RankLog.h"
-long long OSGetTime(void); /* with game/os_time.h and dolphin/vi/vifuncs.h in place of this and VIWaitForRetrace, extab_renumber reports RISKY */
+#include "game/os_time.h"
 
 /* Small getters: their results are inline temps, numbered above every optimizer
  * temp, so they are coloured first (cc takes r20 in the car loop; row keeps r4). */
@@ -593,7 +593,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PlayerData.h"
 #include "game/ISESlot.h"
-void VIWaitForRetrace(void); /* see OSGetTime */
+#include "dolphin/vi/vifuncs.h"
 #include "game/TCPConn.h"
 #include "game/AIItemSlot.h"
 #include "game/ThinkBoxCreate.h"
