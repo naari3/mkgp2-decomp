@@ -388,7 +388,7 @@ int clFlowNamcam::Confirm() {
         cursorR->AdvanceAnim(0.0165f);
     }
     if (confirmed != 0) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         delete cursorL;
         delete cursorR;
         cursorL = 0;

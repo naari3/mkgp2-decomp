@@ -146,7 +146,7 @@ void clCSPartsGetTitle::Update() {
     InputState *in = MenuInput_Get();
     bool pressed = RSInput_Pressed(in);
     int i;
-    if (pressed == 1) SetRumbleMode(0, 1, 1);
+    if (pressed == 1) SetRumbleMode(0, RUMBLE_FLASH, 1);
     switch (state) {
     case STATE_OPEN:
         if (0.0f == timer) prompt->SetFrontHandleActive(1);

@@ -377,7 +377,7 @@ int clFlowRoulette::Decide() {
     unsigned char automatic=0;
     if(this->timeLeft<=0.0f && this->stage<STAGE_STOP1) automatic=1;
     if(input->held==1 || automatic) {
-        SetRumbleMode(0,1,1);
+        SetRumbleMode(0, RUMBLE_FLASH,1);
         ++this->stage;
         if(this->stage==STAGE_PRESSED) {
             if(this->groups[4]) {

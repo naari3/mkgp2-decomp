@@ -644,7 +644,7 @@ int clFlowChara::HandleConfirm() {
         input = 0;
     }
     if (input->held == 1 || this->timeLeft < 0.0f) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         pd = &g_playerData;
         g_characterId = (CharacterId)GetFrameIdxFromVisualIdx(this->selection);
         if (this->variants[this->cursor] >= 1) {

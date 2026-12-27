@@ -627,7 +627,7 @@ static int CheckDecide(clFlowRound *self) {
         GetInputManager()->GetPlayer(0);
         if (MenuInput_Get()->held == 1 || self->timeLeft < 0.0f) {
             input_reset();
-            SetRumbleMode(0, 1, 1);
+            SetRumbleMode(0, RUMBLE_FLASH, 1);
             {
                 int r = self->round;
                 int base = 0;

@@ -86,7 +86,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         if (GetCursor() == 0) {
             if (coinsNeeded > 0) {
                 if (pressed) {
-                    SetRumbleMode(0, 1, 1);
+                    SetRumbleMode(0, RUMBLE_FLASH, 1);
                     StartSlotAnim(0);
                     if (!confirmed) {
                         confirmed = 1;
@@ -94,13 +94,13 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
                     }
                 }
             } else if (pressed) {
-                SetRumbleMode(0, 4, 10);
+                SetRumbleMode(0, RUMBLE_FLICKER, 10);
                 goto finish;
             }
             if (state == INPUT_STEP_NEXT) SetCursor(1);
         } else {
             if (pressed) {
-                SetRumbleMode(0, 4, 10);
+                SetRumbleMode(0, RUMBLE_FLICKER, 10);
                 goto finish;
             }
             if (state == INPUT_STEP_PREV) {

@@ -128,7 +128,7 @@ void clCSPartsMsgWindow::Update()
             this->state = STATE_CLOSE;
             this->t = 0.0f;
             this->prompts->ClosePedal();
-            SetRumbleMode(0, 1, 1);
+            SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
         break;
     case STATE_CLOSE:

@@ -209,7 +209,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     InitRumbleController(1);
     SetRumbleOutput(0,1);
     SetRumbleOutput(1,1);
-    SetRumbleMode(1,2,-1);
+    SetRumbleMode(1, RUMBLE_BLINK_SLOW,-1);
     PreloadResource(0x63f);
     PreloadResource(0x640);
     PreloadResource(0x642);
@@ -849,7 +849,7 @@ void clCSSceneCardBrowse::Update()
     }
     if (state == STATE_BROWSE) {
         if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(0x2000)) {
-            SetRumbleMode(0, 4, 10);
+            SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = STATE_LEAVE;
