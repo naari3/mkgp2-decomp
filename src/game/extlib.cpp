@@ -42,7 +42,6 @@ typedef enum PObjSetupFlag {
 extern const PObjSetupFlag g_lightingSetupFlags;
 
 #include "game/types/mtx_fns.h"
-extern u32 PSMTXInvXpose(Mtx src, Mtx dst);
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/lobj.h"
 /* dolphin/gx/GXTransform.h clashes with this unit's own u32 */
