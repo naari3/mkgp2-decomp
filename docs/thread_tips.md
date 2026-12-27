@@ -13966,7 +13966,7 @@ code, tables and records.
 
 clCSSceneAttract.cpp had a FAKEMATCH that only placed seven constants (320,
 100, 1000, 640, 480, 90, 16) between clCSPartsNamcam2::Draw and Update. What
-the seven are was one search away: list, for every function of the game, the
+the seven are was one search away: `python3 -I tools/const_users.py 320,100,...` lists, for every function of the game, the
 .sdata2 floats it reads, and look for the function that has them all. Exactly
 one did, FlashFadeOverlay_Draw, which clCSPartsNamcam2::Draw calls. So it was
 an inline member of a shared header (NamCamCapture::Draw), too big to be
