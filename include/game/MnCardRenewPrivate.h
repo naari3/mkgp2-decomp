@@ -18,18 +18,16 @@ extern "C" {
 extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int g_cardRenewFadeLength;
 #include "game/clFlowItem.h"
-void CoinCounter_Draw(CoinCounter*);
-void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
-void PlayerData_ResetForFlow();
-int CreditMgr_GetPlayState(int); int CreditMgr_GetCoinsNeeded(int); void CreditMgr_TryConfirmPlay(int);
-void CreditHud_SetActiveSlot(int); void CoinCounter_Update(CoinCounter*); void CoinCounter_Show(CoinCounter*); void SpritePairOwner_dtor(SpritePairOwner*,int);
+#include "game/UISeHelpers.h"
+#include "game/clMnSetting.h"
+#include "game/CreditMgr.h"
+void PlayerData_ResetForFlow(void); /* clGame.cpp's */
+void CreditHud_SetActiveSlot(int slot); /* CreditHud.cpp's; CreditHud.h is the class's */
 #include "game/MemoryManager_Alloc.h"
-void SpritePairOwner_Tick(SpritePairOwner*);
-void SpritePairOwner_Reset(SpritePairOwner*);
-void card_save_trigger(int); unsigned char CardSave_Tick(); int CardErr_CheckSave(int); int CardRW_GetSubState();
-int CardErr_CheckEject(int);
+#include "game/CardSave_Tick.h"
+#include "game/clCardErrCheck.h"
 #include "game/Sci2CardRW.h"
-void DebugPrintf(const char*,...);
+#include "game/Debug.h"
 }
 /* True when the game can start: free play, or enough coins are in
  * (CreditMgr_GetCoinsNeeded returns the coins still missing). */
