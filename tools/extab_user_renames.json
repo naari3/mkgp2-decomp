@@ -971,6 +971,8 @@
     "@195": "@eti_80023EDC"
   },
   "src/game/TransparentDraw.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry",
     "extab_TransparentDraw_DestroyEntry": "@etb_800080B8",
     "extab_TransparentDraw_SortAndDispatch": "@etb_800080C0",
@@ -1505,6 +1507,7 @@
     "@1393": "lbl_8037DDD4"
   },
   "src/game/car.cpp": {
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "@2103": "@etb_800068D0",
     "@2104": "@eti_800201A4",
     "@2113": "@etb_800068D8",
@@ -2162,6 +2165,9 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "RefreshFinishPositions__11PathManagerFv": "PathManager_RefreshFinishPositions",
@@ -6751,6 +6757,7 @@
     "@542": "lbl_802E98D0"
   },
   "src/game/clDrawManager.cpp": {
+    "UnprojectPoint__8clCameraFfffPfPfPf": "CObj_UnprojectPoint",
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "AllocArray",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -6855,6 +6862,7 @@
     "@42": "@eti_800211E8"
   },
   "src/game/TransitionEffect.cpp": {
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "ms_instance__29teSingleton<14clScreenEffect>": "g_screenEffect",
@@ -6890,8 +6898,7 @@
     "@926": "@eti_80021668",
     "@967": "@etb_800089F4",
     "@968": "@eti_80021674",
-    "@991": "lbl_806D3058",
-    "@992": "jumptable_803FE3A4"
+    "@991": "lbl_806D3058"
   },
   "src/game/mapeffect/MapEffectFA.cpp": {
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
@@ -9580,6 +9587,9 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "Draw__12ItemShowcaseFv": "ItemShowcase_Draw",
     "SetMode__8clCameraFUc": "CObj_SetMode",
@@ -11136,6 +11146,8 @@
     "@1193": "@eti_80020D20"
   },
   "src/game/KartItem.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "Decrement__12ItemUseStatsFi": "ItemUseStats_Decrement",
     "Increment__12ItemUseStatsFi": "ItemUseStats_Increment",
     "GetEquippedItemId__12ItemUseStatsFv": "ItemUseStats_GetEquippedItemId",
@@ -11556,6 +11568,8 @@
     "@365": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "Update__10SwitchListFv": "DistanceSwitchList_Update",
     "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
     "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",

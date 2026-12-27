@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
+#include "game/types/clCamera.h"
 #include "game/types/ItemClassRow.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
@@ -1837,7 +1838,7 @@ int KartDriver::Render(int mode) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
-    CObj_GetEyePosition(GetCourseScene3D(), &camPos);
+    GetCourseScene3D()->GetEyePosition(&camPos);
     Object_GetJObjPositionVec(this->model, &pos);
     dist = PSVECSquareDistance(&pos, &camPos);
     if (dist >= 2560000.0f) {
@@ -1914,7 +1915,6 @@ void C_MTXConcat(const Mtx, const Mtx, Mtx); /* dolphin/mtx.h clashes with this 
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
-float (*CObj_GetViewMatrix_Cached(struct clCamera *))[4];
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
 extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float steering, float spin) {
@@ -2261,7 +2261,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
             forward.x = matrix[0][0];
             forward.y = 0.0f;
             forward.z = matrix[2][0];
-            float(*view)[4] = CObj_GetViewMatrix_Cached(GetCourseScene3D());
+            float(*view)[4] = GetCourseScene3D()->GetViewMatrix_Cached();
             Vec3_Normalize(&forward, &forward);
             Vec3f camera;
             camera.x = view[0][2];

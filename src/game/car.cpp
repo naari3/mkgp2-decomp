@@ -3,6 +3,7 @@
  * which generates them from the last to the first, so the image has them the
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
 #include "game/car.h"
+#include "game/types/clCamera.h"
 #include <list>
 #include <vector>
 #include "game/WarpZoneQuery.h"
@@ -1958,13 +1959,13 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
     int st;
 
     mtx = this->movement.p->previous.m[0];
-    if (GetCourseScene3D() != 0 && CObj_GetViewMatrix_Cached(GetCourseScene3D()) != 0) {
+    if (GetCourseScene3D() != 0 && GetCourseScene3D()->GetViewMatrix_Cached() != 0) {
         float *vm;
         KartMovement *mv2;
         int i;
         float m[16];
 
-        vm = CObj_GetViewMatrix_Cached(GetCourseScene3D())[0];
+        vm = GetCourseScene3D()->GetViewMatrix_Cached()[0];
         mv2 = this->movement.p;
         Vec3c vel(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
         for (i = 0; i < 16; i++) {
