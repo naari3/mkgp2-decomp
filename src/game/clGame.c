@@ -4560,9 +4560,9 @@ extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
 
-static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
+static inline void ResetRankSlot(RankSlot *slot, float zero, int finished)
 {
-    slot->active = 0;
+    slot->localPlayer = 0;
     slot->name[0] = 0;
     slot->slot = -1;
     slot->character = -1;
@@ -4571,7 +4571,7 @@ static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
     slot->icon = 0;
     slot->value20 = zero;
     slot->value24 = zero;
-    slot->enabled = enabled;
+    slot->finished = finished;
 }
 
 
@@ -6562,8 +6562,8 @@ typedef struct RankSlotName {
 } RankSlotName;
 
 
-int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, RankSlotName *name,
-                            unsigned char flag18, unsigned char flag19, int icon, unsigned char enabled,
+int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int character, RankSlotName *name,
+                            unsigned char flag18, unsigned char flag19, int icon, unsigned char finished,
                             float value20, float value24, int index)
 {
     int slot = g_rankSlotCount;
@@ -6577,7 +6577,7 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
     }
     p = &g_rankSlots[slot];
     g_rankSlotCount = slot + 1;
-    p->active = kart;
+    p->localPlayer = localPlayer;
     p->slot = slotIndex;
     p->character = character;
     p->flag18 = flag18;
@@ -6585,7 +6585,7 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
     p->icon = icon;
     p->value20 = value20;
     p->value24 = value24;
-    p->enabled = enabled;
+    p->finished = finished;
     if (name == 0) {
         p->name[0] = 0;
     } else {
@@ -6619,7 +6619,7 @@ void RankSlot_ResetAll(void)
 
     for (i = 0; i < 8; i++) {
         RankSlot *s = &g_rankSlots[i];
-        s->active = 0;
+        s->localPlayer = 0;
         s->name[0] = 0;
         s->slot = -1;
         s->character = -1;
@@ -6628,7 +6628,7 @@ void RankSlot_ResetAll(void)
         s->icon = 0;
         s->value20 = 0.0f;
         s->value24 = 0.0f;
-        s->enabled = 1;
+        s->finished = 1;
     }
     g_rankSlotCount = 0;
 }

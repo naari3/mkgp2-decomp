@@ -3470,3 +3470,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 3: AICourseTuning bonus/count/bonusAlt/value (+2) → bonkPenalty/bonkFrames/hitPenalty/hitFrames (+2), from the clEnemyParam4Player getters ThinkBox reads.
 - 2026-12-27 lane 3: HudManager::SetSpeed -> SetTimeLeft (SetTimeLeft__10HudManagerFf; every caller passes g_raceTimeRemaining to clTimDisp), HudManager::SetLapScale -> SetLapTime (SetLapTime__10HudManagerFf; g_currentLapTime to clRecDisp), member lapScale -> lapTime.
 - 2026-12-27 lane 3: g_humanPlayerCount -> g_raceRewardItem (set from CardReward_GetItem / the battle sync's commonItem / clEzTop's default item; ItemShowcase shows that item).
+- 2026-12-27 lane 2: RankSlot::active / enabled are KartDriver::localPlayer and the finished flag (KartDriver_RecordFinishRank) -> localPlayer / finished (RankSlot_AppendOrUpdate params too); clCSSceneAccolade::playerActive (rank slot 0's) -> winnerIsLocal.

@@ -237,7 +237,7 @@ int CalcEarnedCoins(void) {
     }
     rank = 3;
     for (i = 0; i < 3; i++) {
-        if (RankSlot_GetByIndex(i)->active == 1) {
+        if (RankSlot_GetByIndex(i)->localPlayer == 1) {
             rank = i;
         }
     }
@@ -275,7 +275,7 @@ int CalcEarnedCoins(void) {
         g_taTimeBonus = kTaTimeBonus150cc[k];
         if (!RoundResult_GetInstance()->firstClear) {
             if (IsCourseCleared(CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)) == 1) {
-                g_taExtraBonus = RankSlot_GetByIndex(0)->active ? kPerfectBonus[cc] : 0;
+                g_taExtraBonus = RankSlot_GetByIndex(0)->localPlayer ? kPerfectBonus[cc] : 0;
             }
         }
     }

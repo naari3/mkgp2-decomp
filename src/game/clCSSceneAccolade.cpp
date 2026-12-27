@@ -416,7 +416,7 @@ public:
     unsigned char service;  /* service mode on (CardRwAvailable_Get, value != 1) */
     unsigned char pad2E[2];
     int kart;
-    /* 0x034 */ unsigned char playerActive;
+    /* 0x034 */ unsigned char winnerIsLocal;
     /* 0x035 */ unsigned char pad_035[0x3];
     /* 0x038 */ int item;
     /* 0x03C */ clCSModel *itemModel;
@@ -582,16 +582,16 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     ProcessSystemTick(0);
     slot = RankSlot_GetByIndex(0);
     kart = slot->slot;
-    playerActive = slot->active;
+    winnerIsLocal = slot->localPlayer;
     cc = g_ccClass;
     cup = g_cupId;
     round = g_roundIndex;
     PlayerData_AllCupsCleared3rd(&g_playerData, cc);
     sync = 0;
-    if (slot->enabled) {
+    if (slot->finished) {
         switch (g_gameMode) {
         case GAMEMODE_GP:
-            if (playerActive) {
+            if (winnerIsLocal) {
                 if (cup >= CUP_MR && cup <= CUP_DN && round >= 0 && round <= 7) {
                     item = CardReward_GetItem();
                     if (item <= 0 || item >= 0x115) {
@@ -626,10 +626,10 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                 if (item <= 0 || item >= 0x115) {
                     item = 0;
                 }
-                if (item != 0 && playerActive == 1) {
+                if (item != 0 && winnerIsLocal == 1) {
                     PlayerData_ApplyItemUnlockById(item);
                 }
-                if (playerActive == 1 && VsBonus_IsEnabled() == 1) {
+                if (winnerIsLocal == 1 && VsBonus_IsEnabled() == 1) {
                     sync = 1;
                 }
             }
@@ -650,7 +650,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         RoundResult *info = RoundResult_GetInstance();
         info->challengeShown = 1;
     }
-    if (item != 0 && playerActive == 1) {
+    if (item != 0 && winnerIsLocal == 1) {
         pose = Item_GetDisplayXform(item);
         if (item == ITEM_BANANA_TRAIN) {
             itemTrio = new ObjTrio;
@@ -675,7 +675,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
     itemFader = 0;
     if (item != 0) {
-        if (playerActive == 1) {
+        if (winnerIsLocal == 1) {
             itemFader = new Sprite(0x40, 1, 0);
             itemFader->SetPos(113.0f, 374.0f);
         } else {
@@ -694,7 +694,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     }
     PreloadResource(0x14E5);
     if (item != 0) {
-        if (playerActive) {
+        if (winnerIsLocal) {
             PreloadResource(0x14E7);
             PreloadResource(0x14E8);
             PreloadResource(0x14E2);
@@ -917,7 +917,7 @@ void clCSSceneAccolade::Update() {
     case STATE_PRIZE_IN:
         this->resultStage->Update();
         this->resultStage->Draw();
-        if (this->playerActive != 0) {
+        if (this->winnerIsLocal != 0) {
             this->DrawItem(this->t / 30.0f);
         } else {
             this->DrawPrize(this->t / 30.0f);
@@ -930,7 +930,7 @@ void clCSSceneAccolade::Update() {
     case STATE_PRIZE_SHOW:
         this->resultStage->Update();
         this->resultStage->Draw();
-        if (this->playerActive != 0) {
+        if (this->winnerIsLocal != 0) {
             this->DrawItem(1.0f);
         } else {
             this->DrawPrize(1.0f);
@@ -943,7 +943,7 @@ void clCSSceneAccolade::Update() {
     case STATE_PRIZE_OUT:
         this->resultStage->Update();
         this->resultStage->Draw();
-        if (this->playerActive != 0) {
+        if (this->winnerIsLocal != 0) {
             this->DrawItem(1.0f - this->t / 30.0f);
         } else {
             this->DrawPrize(1.0f - this->t / 30.0f);
