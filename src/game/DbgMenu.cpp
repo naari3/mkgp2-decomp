@@ -184,7 +184,6 @@ ScrollEntry g_scrollListEntries[6] = {
 };
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
-extern void *__vt__13clHidaka_base[]; /* clHidaka_base's vtable by its link name */
 int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
