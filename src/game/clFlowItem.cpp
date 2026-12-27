@@ -206,20 +206,22 @@ static inline int RecordRefill(ItemSelectState *self, PlayerData *playerData,
     return column;
 }
 
+/* The character's index in the order this screen's character sprites use
+ * (sprite 0x1D23 + index). */
 static inline int CharacterOrder(int id) {
-    if (id == 0) return 0;
-    if (id == 1) return 1;
-    if (id == 8) return 2;
-    if (id == 11) return 3;
-    if (id == 3) return 4;
-    if (id == 7) return 5;
-    if (id == 10) return 6;
-    if (id == 12) return 7;
-    if (id == 9) return 8;
-    if (id == 5) return 9;
-    if (id == 2) return 10;
-    if (id == 6) return 11;
-    if (id == 4) return 12;
+    if (id == CHARA_MARIO) return 0;
+    if (id == CHARA_LUIGI) return 1;
+    if (id == CHARA_PACMAN) return 2;
+    if (id == CHARA_WALUIGI) return 3;
+    if (id == CHARA_PEACH) return 4;
+    if (id == CHARA_YOSHI) return 5;
+    if (id == CHARA_BLINKY) return 6;
+    if (id == CHARA_MAMETCH) return 7;
+    if (id == CHARA_MSPACMAN) return 8;
+    if (id == CHARA_TOAD) return 9;
+    if (id == CHARA_WARIO) return 10;
+    if (id == CHARA_DK) return 11;
+    if (id == CHARA_BOWSER) return 12;
     return 0;
 }
 static inline float SlideX(int offset, float x) {
