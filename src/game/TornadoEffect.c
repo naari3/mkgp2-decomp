@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 C_REGION_BEGIN
 /* The kart's visual controller (TornadoEffect): wheel and tire effects, the
  * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
@@ -231,7 +232,7 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     r = 0;
     r2 = 0;
     switch (item) {
-    case 0x19:
+    case ITEM_KYODAIKA_KINOKO:
         if (!same) {
             e->scaleMode = 2;
             e->targetScale.x = 1.5f;
@@ -239,38 +240,38 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
             e->targetScale.z = 1.5f;
         }
         break;
-    case 0x1B:
+    case ITEM_NURUNURU_KINOKO:
         r = 4;
         break;
-    case 0x0E:
-    case 0x10:
-    case 0x15:
-    case 0x16:
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x24:
-    case 0x28:
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_STAR:
+    case ITEM_MONSTER_SHIELD:
         r = 2;
         break;
-    case 0x0C:
-    case 0x0D:
-    case 0x0F:
-    case 0x11:
-    case 0x13:
-    case 0x14:
-    case 0x18:
-    case 0x25:
-    case 0x26:
-    case 0x27:
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+    case ITEM_GENKI_KINOKO:
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+    case ITEM_FAIRY:
         r = 5;
         break;
-    case 0x1D:
+    case ITEM_HEAVY_KINOKO:
         r2 = 9;
         TornadoEffect_bss_806D10A8++;
         break;
-    case 0x1C:
-    case 0x21:
+    case ITEM_TOUMEI_KINOKO:
+    case ITEM_REIKONKA:
         r2 = 10;
         TornadoEffect_bss_806D10A8++;
         break;
@@ -305,7 +306,7 @@ void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
     r = 0;
     r2 = 0;
     switch (item) {
-    case 0x19:
+    case ITEM_KYODAIKA_KINOKO:
         if (!same) {
             e->scaleMode = 2;
             e->targetScale.x = 1.5f;
@@ -313,38 +314,38 @@ void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
             e->targetScale.z = 1.5f;
         }
         break;
-    case 0x1B:
+    case ITEM_NURUNURU_KINOKO:
         r = 4;
         break;
-    case 0x0E:
-    case 0x10:
-    case 0x15:
-    case 0x16:
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x24:
-    case 0x28:
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_STAR:
+    case ITEM_MONSTER_SHIELD:
         r = 2;
         break;
-    case 0x0C:
-    case 0x0D:
-    case 0x0F:
-    case 0x11:
-    case 0x13:
-    case 0x14:
-    case 0x18:
-    case 0x25:
-    case 0x26:
-    case 0x27:
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+    case ITEM_GENKI_KINOKO:
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+    case ITEM_FAIRY:
         r = 5;
         break;
-    case 0x1D:
+    case ITEM_HEAVY_KINOKO:
         r2 = 9;
         TornadoEffect_bss_806D10A8++;
         break;
-    case 0x1C:
-    case 0x21:
+    case ITEM_TOUMEI_KINOKO:
+    case ITEM_REIKONKA:
         r2 = 10;
         TornadoEffect_bss_806D10A8++;
         break;
@@ -380,20 +381,20 @@ void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
     }
     if (r == 0) {
         switch (item) {
-        case 0x5C:
+        case ITEM_DEKATIBI_TIYA:
             if (e->mode == 0 && !same) {
                 e->wheelScaleMode = 2;
                 e->wheelScaleStep = 0.1f;
             }
             r = 6;
             break;
-        case 0x5D:
+        case ITEM_KAKUKAKU_TIYA:
             if (!same) {
                 e->wheelScale = 1.2f;
             }
             r = 6;
             break;
-        case 0x51:
+        case ITEM_ONARA:
         case 0x67:
         case 0x117:
         case 0x119:
@@ -403,23 +404,23 @@ void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
         case 0x53:
             r = 5;
             break;
-        case 0x2B:
-        case 0x2D:
+        case ITEM_TERESA:
+        case ITEM_HARISENBON:
         case 0x36:
-        case 0x46:
-        case 0x47:
-        case 0x4A:
+        case ITEM_GABYOU:
+        case ITEM_DOKU_KINOKO:
+        case ITEM_NEBANEBA_OIL:
         case 0x4B:
-        case 0x5B:
+        case ITEM_ONBORO_HANDLE:
             r = 6;
             break;
-        case 0x8:
+        case ITEM_DENGEKI_STICK:
         case 0x116:
         case 0x118:
         case 0x11C:
             r = 1;
             break;
-        case 0x92:
+        case ITEM_TIBIKKO_GUSURI:
             if (!same) {
                 e->scaleMode = 2;
                 e->targetScale.x = 0.75f;
@@ -436,7 +437,7 @@ void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
             }
             e->renderFrames = 0x3C;
             break;
-        case 0x6B:
+        case ITEM_BOSS_GARAGA:
             if (!same) {
                 e->scaleMode = 2;
                 e->targetScale.x = 0.2f;
@@ -444,9 +445,9 @@ void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
                 e->targetScale.z = 0.2f;
             }
             break;
-        case 0x50:
+        case ITEM_PIE:
             break;
-        case 0x95:
+        case ITEM_USA_MIMI:
             break;
         }
     }
@@ -477,81 +478,81 @@ void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item, int eq)
     }
     if (r == 0) {
         switch (item) {
-        case 0x51:
+        case ITEM_ONARA:
         case 0x67:
         case 0x117:
         case 0x119:
         case 0x11D:
             r = 6;
             break;
-        case 0x19:
-        case 0x92:
+        case ITEM_KYODAIKA_KINOKO:
+        case ITEM_TIBIKKO_GUSURI:
             e->scaleMode = 2;
             e->targetScale.x = 1.0f;
             e->targetScale.y = 1.0f;
             e->targetScale.z = 1.0f;
             break;
-        case 0x98:
+        case ITEM_GUNYA_GUMMI:
             e->scaleMode = 3;
             e->targetScale.x = 1.0f;
             e->targetScale.y = 1.0f;
             e->targetScale.z = 1.0f;
             break;
-        case 0x0E:
-        case 0x10:
-        case 0x15:
-        case 0x16:
-        case 0x1E:
-        case 0x1F:
-        case 0x20:
-        case 0x24:
-        case 0x28:
+        case ITEM_POWER_ESA:
+        case ITEM_STAR_BANANA:
+        case ITEM_PRINCESS_DRINK:
+        case ITEM_MIRACLE_KINOKO:
+        case ITEM_WARIO_CAR:
+        case ITEM_SHELL_BODY:
+        case ITEM_TAMAGO_BODY:
+        case ITEM_STAR:
+        case ITEM_MONSTER_SHIELD:
             r = 2;
             break;
-        case 0x0C:
-        case 0x0D:
-        case 0x0F:
-        case 0x11:
-        case 0x13:
-        case 0x14:
-        case 0x18:
-        case 0x25:
-        case 0x26:
-        case 0x27:
+        case ITEM_CAKE:
+        case ITEM_NINNIKU:
+        case ITEM_MONSTER_ESA:
+        case ITEM_MELON:
+        case ITEM_OISII_BANANA:
+        case ITEM_NIKU:
+        case ITEM_GENKI_KINOKO:
+        case ITEM_SPECIAL_COIN_L:
+        case ITEM_SPECIAL_COIN_M:
+        case ITEM_FAIRY:
             r = 5;
             break;
-        case 0x1B:
+        case ITEM_NURUNURU_KINOKO:
             r = 4;
             break;
-        case 0x2B:
-        case 0x2D:
+        case ITEM_TERESA:
+        case ITEM_HARISENBON:
         case 0x36:
-        case 0x46:
-        case 0x47:
-        case 0x4A:
+        case ITEM_GABYOU:
+        case ITEM_DOKU_KINOKO:
+        case ITEM_NEBANEBA_OIL:
         case 0x4B:
-        case 0x5B:
-        case 0x5C:
-        case 0x5D:
+        case ITEM_ONBORO_HANDLE:
+        case ITEM_DEKATIBI_TIYA:
+        case ITEM_KAKUKAKU_TIYA:
             r = 6;
             break;
         case 0x53:
             r = 5;
             break;
-        case 0x08:
+        case ITEM_DENGEKI_STICK:
         case 0x116:
         case 0x118:
         case 0x11C:
             r = 1;
             break;
-        case 0x1D:
+        case ITEM_HEAVY_KINOKO:
             r2 = 9;
             break;
-        case 0x1C:
-        case 0x21:
+        case ITEM_TOUMEI_KINOKO:
+        case ITEM_REIKONKA:
             r2 = 10;
             break;
-        case 0x6B:
+        case ITEM_BOSS_GARAGA:
             e->scaleMode = 2;
             e->targetScale.x = 1.0f;
             e->targetScale.y = 1.0f;

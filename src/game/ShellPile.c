@@ -127,25 +127,25 @@ void ShellPilePiece_Tick(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         switch (w->u00.kind) {
-        case 0x37:
+        case ITEM_TARU:
             cfg = &sPile37;
             break;
-        case 0x38:
+        case ITEM_GOROGOR_TAMAGO:
             cfg = &sPile38;
             break;
-        case 0x77:
+        case ITEM_NAZO_NO_TAMAGO:
             cfg = &sPile77;
             break;
-        case 0x41:
+        case ITEM_KUPPA_NO_KOURA:
             cfg = &sPile41;
             break;
-        case 0x43:
+        case ITEM_BLOCK_L:
             cfg = &sPile43;
             break;
-        case 0x44:
+        case ITEM_BLOCK_M:
             cfg = &sPile44;
             break;
-        case 0x42:
+        case ITEM_HEART:
             break;
         }
         SpriteSlot_InitNonLoop(&self->sprite, cfg->anim);
