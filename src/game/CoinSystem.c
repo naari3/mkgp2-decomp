@@ -664,6 +664,11 @@ static inline void CoinFill(CoinSpawn *table, int mode)
         int offset;
         CoinSpawn *cursor;
         cursor = table;
+        /* fakematch (regalloc): the rows are walked by a byte offset kept
+         * beside the index and the spawn cursor.
+         * natural: `Coin *c = &g_coinRows[i];` and c->pos.x = ... (12-27,
+         * lane 2: CoinSystem_Init 74 lines off with g_coinRows[i].field, 179
+         * with a Coin pointer). */
         for (i = 0, offset = i; i < g_coinRowCount;
              ++cursor, offset += sizeof(Coin), ++i) {
             float height;
