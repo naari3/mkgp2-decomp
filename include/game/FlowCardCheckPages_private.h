@@ -84,7 +84,7 @@ public:
     virtual ~clFlowCCBattle();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };
@@ -101,7 +101,7 @@ public:
     virtual ~clFlowCCGP();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };
@@ -120,7 +120,7 @@ public:
     virtual ~clFlowCCCharaItem();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };
@@ -143,7 +143,7 @@ public:
     virtual ~clFlowCCItem();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void SlideOut();
     virtual void OnHidden();
@@ -162,7 +162,7 @@ public:
     virtual ~clFlowCCDate();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };

@@ -10,7 +10,7 @@ public:
     virtual ~clFlowCCInterface();
     virtual int Update() = 0;
     virtual void Draw() = 0;
-    virtual void Unk14() = 0;
+    virtual void Unused14() = 0;  /* empty in every page; nothing calls it */
     virtual void SlideIn() {}
     virtual void SlideOut() {}
     virtual void OnShown() {}

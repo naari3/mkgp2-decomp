@@ -406,7 +406,7 @@ void clFlowCCDate::OnHidden() {
     }
 }
 
-void clFlowCCDate::Unk14() {}
+void clFlowCCDate::Unused14() {}
 
 clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), paramId(0x1E1D), first(0), indicator(0) {
     PlayerData *pd = &g_playerData;
@@ -620,7 +620,7 @@ void clFlowCCItem::SlideOut() {
     }
 }
 
-void clFlowCCItem::Unk14() {}
+void clFlowCCItem::Unused14() {}
 
 clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0), cursorGroup(0), cursorSlot(0), first(1), resId(0x13B9), paramId(0x1E1D) {
     PlayerData *pd = &g_playerData;
@@ -853,7 +853,7 @@ void clFlowCCCharaItem::SlideIn() {}
 
 void clFlowCCCharaItem::OnHidden() {}
 
-void clFlowCCCharaItem::Unk14() {}
+void clFlowCCCharaItem::Unused14() {}
 
 clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     PlayerData *pd = &g_playerData;
@@ -1038,7 +1038,7 @@ void clFlowCCGP::SlideIn() {}
 
 void clFlowCCGP::OnHidden() {}
 
-void clFlowCCGP::Unk14() {}
+void clFlowCCGP::Unused14() {}
 
 clFlowCCBattle::clFlowCCBattle() : blink(0) {
     PlayerData *pd = &g_playerData;
@@ -1204,7 +1204,7 @@ void clFlowCCBattle::SlideIn() {}
 
 void clFlowCCBattle::OnHidden() {}
 
-void clFlowCCBattle::Unk14() {}
+void clFlowCCBattle::Unused14() {}
 
 clFlowCardCheck::clFlowCardCheck()
     : stickLatch(0), page(PAGE_DATE), prevPage(-1), timer(0), state(STATE_START), timeLeft(30.0f), result(-1), indicator(0) {
