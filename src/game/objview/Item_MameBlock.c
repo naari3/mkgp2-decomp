@@ -1,4 +1,5 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
+#include "game/ItemTimer.h"
 #include "game/MathLib.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -402,9 +403,6 @@ void Item_Tick_MameBlock(ItemObject *self) {
     transformRot = self->rotation;
     transformPos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &transformPos, &transformRot, self->scale);
-    if (state->timers[0] != 0) state->timers[0]--;
-    if (state->timers[1] != 0) state->timers[1]--;
-    if (state->timers[2] != 0) state->timers[2]--;
-    if (state->timers[3] != 0) state->timers[3]--;
+    ItemObject_TickTimers(state->timers);
 }
 
