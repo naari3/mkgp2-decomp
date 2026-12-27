@@ -502,57 +502,57 @@ void clMnSelYes::DrawCredits() {
         oy = 8.0f;
     }
     bool show = 0;
-    int credits = 0;
+    int coinsNeeded = 0;
     if (kind == 1) {
-        if (CreditMgr_GetPlayState(2) == 3) {
+        if (CreditMgr_GetPlayState(CREDIT_SLOT_CARD_BUY) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCoinsNeeded(2);
+            coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY);
         }
     } else if (kind == 2 || kind == 10) {
-        if (CreditMgr_GetPlayState(3) == 3) {
+        if (CreditMgr_GetPlayState(CREDIT_SLOT_CARD_RENEW) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCoinsNeeded(3);
+            coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_RENEW);
         }
     } else if (kind == 11 || kind == 12) {
-        if (CreditMgr_GetPlayState(4) == 3) {
+        if (CreditMgr_GetPlayState(CREDIT_SLOT_CARD_REWRITE) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCoinsNeeded(4);
+            coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_REWRITE);
         }
     } else if (kind == 3 || kind == 4) {
-        if (CreditMgr_GetPlayState(1) == 3) {
+        if (CreditMgr_GetPlayState(CREDIT_SLOT_NEXT_RACE) == PLAYSTATE_FREE_PLAY) {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCoinsNeeded(1);
+            coinsNeeded = CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE);
         }
     }
-    if (credits <= 0) {
-        noCredits = 1;
+    if (coinsNeeded <= 0) {
+        creditReady = 1;
     }
     if (show) {
-        if (!noCredits) {
+        if (!creditReady) {
             if (!isEnglishVersion()) {
                 if (g_backupData.coin == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
-                        texts[0].SetTexture("　コインを%d枚", credits);
+                        texts[0].SetTexture("　コインを%d枚", coinsNeeded);
                     } else {
-                        texts[0].SetTexture("　コインをあと%d枚", credits);
+                        texts[0].SetTexture("　コインをあと%d枚", coinsNeeded);
                     }
                 } else if (CreditMgr_GetCoinCount(0, -1) == 0) {
-                    texts[0].SetTexture("　%d00円", credits);
+                    texts[0].SetTexture("　%d00円", coinsNeeded);
                 } else {
-                    texts[0].SetTexture("　あと%d00円", credits);
+                    texts[0].SetTexture("　あと%d00円", coinsNeeded);
                 }
                 texts[1].SetTexture("　 入れてください");
             } else {
                 texts[0].SetTexture("　Please insert");
-                texts[1].SetTexture("　 %d coin(s)", credits);
+                texts[1].SetTexture("　 %d coin(s)", coinsNeeded);
             }
         } else {
             texts[0].SetTexture(text0);
