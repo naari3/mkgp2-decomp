@@ -22,7 +22,7 @@ extern "C" {
 #include "game/types/LegacyCardData.h"
 #include "game/types/BitpackEntry.h"
 
-/* .data: the item list of each item variant (Items.cpp reads them), and
+/* .data: the item list of each item variant (the Items.cpp block below reads them), and
  * the header schema of the packed card record. */
 const int *g_variantItemTables[6] = {
     kVariantItems0, kVariantItems1,
