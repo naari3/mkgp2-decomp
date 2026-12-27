@@ -208,12 +208,6 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
 
 /* ==== game/AI_SystemDtor.cpp (0x801ebaf4) ==== */
 extern "C" {
-void EnemyParam_ReleaseAux();
-void EnemyItemTable_ReleaseAux();
-void PathFollower_ReleaseAuxAlloc();
-void PathFollower_ReleaseGlobalAlloc();
-void clEnemyParam4Player_Release();
-void clEnemyParam_Release();
 #include "game/EnemyItemTable.h"
 }
 

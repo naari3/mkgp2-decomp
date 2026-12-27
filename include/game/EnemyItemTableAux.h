@@ -8,6 +8,7 @@ extern "C" {
 #endif
 
 void *EnemyItemTable_GetAux(void);
+void EnemyItemTable_ReleaseAux(void);
 
 #ifdef __cplusplus
 }

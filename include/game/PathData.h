@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 void *PathFollower_EnsureGlobalAlloc(void);
+void PathFollower_ReleaseGlobalAlloc(void);
 void PathFollower_Render(void *pf, int arg);
 
 #ifdef __cplusplus

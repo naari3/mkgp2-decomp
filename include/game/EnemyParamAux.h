@@ -13,6 +13,7 @@ float *EnemyParam_GetKartSpeedScales(void);
 int PathFollower_GetCooldown2Seconds(void);
 int PathFollower_GetCooldownSeconds(void);
 void *EnemyParam_GetAux(void);
+void EnemyParam_ReleaseAux(void);
 float EnemyParam_GetSlipScalePercent(void);
 int EnemyParam_GetStartPhaseSeconds(void);
 

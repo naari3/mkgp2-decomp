@@ -14,6 +14,8 @@ extern "C" {
 
 /* The parameter object is a singleton; these read the tables and ignore it. */
 clEnemyParam *GetEnemyParam(void);
+void clEnemyParam_Release(void);
+void clEnemyParam4Player_Release(void); /* the four-player parameter singleton */
 
 #ifdef __cplusplus
 }
