@@ -365,9 +365,12 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     }
 }
 
-/* The photo position debug scene. Nothing in the game creates it, so the
+/* fakematch (assumed function): the photo position debug scene, rebuilt from
+ * what it leaves behind (matching_rules §0, 2026-12-02 12:55Z: invented
+ * print functions stay fakematches). Nothing in the game creates it, so the
  * linker drops its code, table and record; its coordinates, strings and
- * class name stay in the unit's .rodata (0x803BE5A4..0x803BE658). */
+ * class name stay in the unit's .rodata (0x803BE5A4..0x803BE658). The bodies
+ * are ours. */
 #include "game/Profiler.h"
 class clEzNamCamDebug : public clNamcamMenuInterface {
 public:
