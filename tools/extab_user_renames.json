@@ -4975,6 +4975,9 @@
     "@2376": "@eti_80024734"
   },
   "src/game/clCSSceneAttract.cpp": {
+    "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
+    "__dt__10KartDriverFv": "KartDriver_Dtor",
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv": "__dt__9LayerListFv",
     "__ct__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv": "__ct__9LayerListFv",
     "__dt__Q23std52list<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv": "__dt__8SprListCFv",
@@ -5297,6 +5300,7 @@
     "@1465": "lbl_803566F4"
   },
   "src/game/clCGameKP.cpp": {
+    "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
