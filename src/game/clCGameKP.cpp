@@ -1601,7 +1601,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 } else {
                     coins = 0;
                 }
-                SetCoinCount(coins);
+                SetChallengeCoins(coins);
             }
             if (defeated) {
                 koopa->reqState = BossKoopa::KOOPA_STOPPED;

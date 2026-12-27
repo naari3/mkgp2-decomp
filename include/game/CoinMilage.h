@@ -13,8 +13,8 @@ extern "C" {
 void CalcEarnedCoins(void);
 int CoinMilestone_FindIndex(int);
 struct CoinMilestone *CoinMilestone_Get(int);
-int GetCoinCount(void);
-void SetCoinCount(int);
+int GetChallengeCoins(void);
+void SetChallengeCoins(int);
 
 #ifdef __cplusplus
 }
@@ -29,7 +29,7 @@ void SetCoinCount(int);
 extern "C" {
 #endif
 
-void AddCoinsFromExtraStage(void);
+void AddChallengeCoins(void);
 void CheckEarnedCoinMilestones(PlayerData *pd);
 int CoinMilestone_GetChara(int id);
 int CoinMilestone_GetTicket(int id);

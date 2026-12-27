@@ -406,7 +406,7 @@ int clCGamePC::Update()
                     }
                 }
             }
-            SetCoinCount(coins);
+            SetChallengeCoins(coins);
             if (this->success) {
                 this->hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
                 this->scene->SetMode(1);

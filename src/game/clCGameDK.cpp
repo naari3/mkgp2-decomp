@@ -600,7 +600,7 @@ int clCGameDK::Update()
                         coins = count;
                     }
                     coins /= divisor->divisor;
-                    SetCoinCount(coins);
+                    SetChallengeCoins(coins);
                 }
                 if (x36 != 0) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));

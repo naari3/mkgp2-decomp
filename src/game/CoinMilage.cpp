@@ -127,7 +127,7 @@ extern "C" {
 /* The bonuses of the last race; -1 = not awarded. */
 int g_coinGoalBonus = -1;
 int g_positionBonus = -1;
-int g_extraCoinsToAdd = -1;
+int g_challengeCoins = -1;
 int g_taTimeBonus = -1;
 int g_taExtraBonus = -1;
 int g_coinMilestoneRewardPos;
@@ -222,7 +222,7 @@ int CalcEarnedCoins(void) {
     g_baseCoins = 0;
     g_coinGoalBonus = 0;
     g_positionBonus = -1;
-    g_extraCoinsToAdd = -1;
+    g_challengeCoins = -1;
     g_taTimeBonus = -1;
     g_taExtraBonus = -1;
     g_coinMilageBeforeRace = GetCoinMilage(&g_playerData);
@@ -291,13 +291,13 @@ int CalcEarnedCoins(void) {
     }
 }
 
-void AddCoinsFromExtraStage(void) {
+void AddChallengeCoins(void) {
     int total;
-    if (g_extraCoinsToAdd < 0) {
-        g_extraCoinsToAdd = 0;
+    if (g_challengeCoins < 0) {
+        g_challengeCoins = 0;
     }
     total = g_earnedCoins;
-    total += g_extraCoinsToAdd;
+    total += g_challengeCoins;
     g_earnedCoins = total;
 }
 
@@ -360,14 +360,14 @@ int GetCoinGoalBonus(void) { return g_coinGoalBonus; }
 
 int GetPositionBonus(void) { return g_positionBonus; }
 
-int GetCoinCount(void) { return g_extraCoinsToAdd; }
+int GetChallengeCoins(void) { return g_challengeCoins; }
 
 int GetTaTimeBonus(void) { return g_taTimeBonus; }
 
 int GetTaExtraBonus(void) { return g_taExtraBonus; }
 
 int GetCoinMilageBeforeRace(void) { return g_coinMilageBeforeRace; }
-void SetCoinCount(int n) { g_extraCoinsToAdd = n; }
+void SetChallengeCoins(int n) { g_challengeCoins = n; }
 
 /* The milestone table (type 0..4, param = index within the type). Its
  * entries are constructed, so the compiler fills it from the unit's static

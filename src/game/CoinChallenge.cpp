@@ -597,7 +597,7 @@ int clCGameYI::Update() {
         if (endDelay > 0) --endDelay;
         else {
             if (resultFrames == 0) {
-                SetCoinCount(awards);
+                SetChallengeCoins(awards);
                 if (won != 0) {
                     KartDriver *render = car->GetDriver();
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), render->coins);

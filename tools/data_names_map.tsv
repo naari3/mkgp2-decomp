@@ -8246,3 +8246,4 @@ g_dnBressSpawnSpread	g_dnBressSmokeSpread
 g_flowKartPositions	g_flowPanelOffsets
 positionBonus	g_positionBonus
 baseCoins	g_baseCoins
+g_extraCoinsToAdd	g_challengeCoins
