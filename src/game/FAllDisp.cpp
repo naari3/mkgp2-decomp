@@ -1,10 +1,10 @@
-#include "game/types/text_word.h"
 /*
  * 0x80231D4C..0x802321D4: clFAllDisp, the pulsing "ALL" banner (resource
  * 0xC6F) that slides in above the face icons.
  * Owns .rodata 0x803DB630..0x803DB6E0: the leading block holds the RTTI names
  * of weak classes whose copies the linker dropped.
  */
+#include "game/types/text_word.h"
 
 #include "game/FlowScene.h"
 #include "game/SpriteHandle.h"

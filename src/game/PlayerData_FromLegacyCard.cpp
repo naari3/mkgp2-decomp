@@ -1,5 +1,5 @@
-#include "game/singleton.h"
 /* Convert a version 0/1 card record into PlayerData. */
+#include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 class clRankLog;

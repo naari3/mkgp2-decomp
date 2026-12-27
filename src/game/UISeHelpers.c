@@ -1,10 +1,10 @@
-#include "game/UISeHelpers.h"
-#include "game/clsound/ClSound.h"
-#include "game/BootDispatcher.h"
 /*
  * UI sound-effect helpers @ 0x801FE150..0x801FE3BC: small SoundMgr_Play
  * wrappers used by the menu and result scenes, one unit.
  */
+#include "game/UISeHelpers.h"
+#include "game/clsound/ClSound.h"
+#include "game/BootDispatcher.h"
 
 /* .rodata 0x803BFF40..0x803BFF68: the card menus' countdowns in frames, by
  * menu (clMnCardT0 reads [0], clMnCardT01 [1]; the retry timeouts are read
