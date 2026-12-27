@@ -1007,20 +1007,20 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
 extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
-        s->color[0] = (s->color[0] & 0xFFFFFF00) | a;
-        s->color[1] = (s->color[1] & 0xFFFFFF00) | a;
-        s->color[2] = (s->color[2] & 0xFFFFFF00) | a;
-        s->color[3] = (s->color[3] & 0xFFFFFF00) | a;
+        int i;
+        for (i = 0; i < 4; i++) {
+            s->color[i] = (s->color[i] & 0xFFFFFF00) | a;
+        }
     }
 }
 
 extern "C" void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
-        s->color[0] = (s->color[0] & 0xFF) | (r << 24) | (g << 16) | (b << 8);
-        s->color[1] = (s->color[1] & 0xFF) | (r << 24) | (g << 16) | (b << 8);
-        s->color[2] = (s->color[2] & 0xFF) | (r << 24) | (g << 16) | (b << 8);
-        s->color[3] = (s->color[3] & 0xFF) | (r << 24) | (g << 16) | (b << 8);
+        int i;
+        for (i = 0; i < 4; i++) {
+            s->color[i] = (s->color[i] & 0xFF) | (r << 24) | (g << 16) | (b << 8);
+        }
     }
 }
 
@@ -1028,12 +1028,9 @@ extern "C" void SpriteHandle_SetUV(int h, float *uv) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         s->hasUV = 1;
-        s->uv[0] = uv[0];
-        s->uv[1] = uv[1];
-        s->uv[2] = uv[2];
-        s->uv[3] = uv[3];
-        s->uv[4] = uv[4];
-        s->uv[5] = uv[5];
+        for (int i = 0; i < 6; i++) {
+            s->uv[i] = uv[i];
+        }
         s->dirty = 1;
     }
 }
@@ -1215,10 +1212,9 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep)
     }
     h->scaleX = res->scaleX;
     h->scaleY = res->scaleY;
-    h->color[0] = res->colors[0];
-    h->color[1] = res->colors[1];
-    h->color[2] = res->colors[2];
-    h->color[3] = res->colors[3];
+    for (int i = 0; i < 4; i++) {
+        h->color[i] = res->colors[i];
+    }
     h->flip = 0;
     if (res->flipX) {
         h->flip |= 1;
