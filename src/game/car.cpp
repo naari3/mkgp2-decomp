@@ -724,7 +724,8 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_ItemEffectTable.inc"
 #include "src/game/car_ItemStateBlock.inc"
 #include "src/game/car_WallPoint.inc"
-static inline void OnHit_Sub3(float *o, float x, float y, float z, const float *q) { o[0] = x - q[12]; o[1] = y - q[13]; o[2] = z - q[14]; }
+/* o = (x, y, z) minus the translation of the 4x4 matrix q */
+static inline void OnHit_SubTranslation(float *o, float x, float y, float z, const float *q) { o[0] = x - q[12]; o[1] = y - q[13]; o[2] = z - q[14]; }
 static inline unsigned char OnHit_Test(ItemEffectBus *bus, unsigned long long mask) {
     return Flags_Test(bus->mask, mask);
 }
@@ -2550,7 +2551,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 Vec3c d;        /* sp+0x8 */
                 float *pd = &d.x;
                 float dot;
-                OnHit_Sub3(pd, rm[0][3], rm[1][3], rm[2][3], pA);
+                OnHit_SubTranslation(pd, rm[0][3], rm[1][3], rm[2][3], pA);
                 dot = pd[0] * pA[0] + pd[1] * pA[1] + pd[2] * pA[2];
                 if (dot > 0.0f) {
                     drv->ReactSide();
