@@ -113,7 +113,7 @@ extern "C" void ItemDisplay_Destroy(void) {
 extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
     ItemDisplay *self;
     if (g_pItemDisplay == 0) {
-        self = (ItemDisplay *)Alloc(0x14);
+        self = (ItemDisplay *)Alloc(sizeof(ItemDisplay));
         if (self != 0) {
             self->sprite = 0;
             self->state = ItemDisplay::STATE_IDLE;
