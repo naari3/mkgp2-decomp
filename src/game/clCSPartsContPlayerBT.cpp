@@ -17,7 +17,7 @@
 
 /* Value of sprite key 0x157A per icon state. */
 extern "C" const int g_contPlayerIconKeyByState[4] = {
-    5499, 5498, 5497, 5498
+    0x157B, 0x157A, 0x1579, 0x157A
 };
 
 struct TeamIcon {
