@@ -29,7 +29,7 @@ static inline void FaceDepthRange(clCamera *scene) {
     HSD_CObjGetFar(cobj);
 }
 
-clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), param(p), holder(0) {
+clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), prio(p), holder(0) {
     for (int i = 0; i < 4; i++) {
         karts[i] = 0;
         faces[i] = 0;
@@ -47,9 +47,9 @@ clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), param(p), holder(
             int slot = e->kart->slot;
             if (slot != GetDisplayBufferIndex(e->kart) && slot != 6) {
                 karts[i] = e->kart;
-                faces[i] = new clEFace3D(e->kart, param);
-                names[i] = new clEName3D(e->kart, param);
-                badges[i] = new clENo3D(e->kart, param);
+                faces[i] = new clEFace3D(e->kart, prio);
+                names[i] = new clEName3D(e->kart, prio);
+                badges[i] = new clENo3D(e->kart, prio);
             }
         }
         dist[i] = 0.0f;
@@ -73,7 +73,7 @@ clEnemyFace::~clEnemyFace() {
     }
 }
 
-clEnemyFace *EnemyFace_Create(PathManager *path, int param) { return new clEnemyFace(path, param); }
+clEnemyFace *EnemyFace_Create(PathManager *path, int prio) { return new clEnemyFace(path, prio); }
 
 void EnemyFace_Preload() {
     PreloadResource(0xC2F);
