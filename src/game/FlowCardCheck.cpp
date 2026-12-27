@@ -423,10 +423,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
             x = kItemX[col];
             y = kItemY[row];
             cards[i].Show(x, y, 1.0f);
-            cards[i].colors[0] = 0xC3CDF0FF;
-            cards[i].colors[1] = 0xC3CDF0FF;
-            cards[i].colors[2] = 0xC3CDF0FF;
-            cards[i].colors[3] = 0xC3CDF0FF;
+            for (int c = 0; c < 4; c++) cards[i].colors[c] = 0xC3CDF0FF;
             cards[i].scaleX = 0.6f;
             cards[i].scaleY = 0.6f;
             handles[i] = SpriteHandle_CreateDefault(&cards[i], 4);
