@@ -1,4 +1,8 @@
-
+/* Frames from four corners. Built with -inline deferred: the functions are
+ * generated from the last to the first, so the source runs against the
+ * addresses. The copy of Vec3c's inline destructor (0x80036E40) is the first
+ * in link order; every other unit's is dropped by the linker. */
+#include "game/types/Vec3c.h"
 
 struct QuadVector {
     float x, y, z;
@@ -30,19 +34,15 @@ struct QuadVector {
 extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
                                          QuadVector *d, float *out, float *height);
 
-/* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
- * and 1.0f, but the code that survives uses 0.5f first (the midpoints) and
- * 1.0f only after the square root's constants. Something generated in front
- * used 0.0f and then 1.0f; its name and body are not known. */
-extern "C" void QuadFrame_Unused(float *frame) {
-    frame[1] = 0.0f;
-    frame[0] = 1.0f;
-}
-
-/* The four corners packed as one array of 12 floats. */
-extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float *height) {
-    QuadFrame_FromCornerPtrs((QuadVector *)corners, (QuadVector *)(corners + 3), (QuadVector *)(corners + 6),
-                             (QuadVector *)(corners + 9), frame, height);
+/* ASSUMED: a function the linker dropped, behind the ones that survive. Nothing left in
+ * the file asks for the out-of-line ~Vec3c it holds, and the destructor's
+ * exception table comes last, so what asked for it was generated last: a
+ * function with a Vec3c alive over a call. Its name and body are not known. */
+extern "C" void PSVECCrossProduct(const Vec *a, const Vec *b, Vec *out);
+extern "C" void QuadFrame_UnusedVector(float *frame) {
+    Vec3c side;
+    PSVECCrossProduct((Vec *)&frame[3], (Vec *)&frame[6], &side);
+    *(Vec *)frame = side;
 }
 
 #include "game/MathInline.h"
@@ -104,4 +104,19 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
     forward = QuadVector(side, forward, QuadVector::Cross);
     normalize(forward);
     *height = (b->y + a->y + d->y + c->y) / 4.0f;
+}
+
+/* The four corners packed as one array of 12 floats. */
+extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float *height) {
+    QuadFrame_FromCornerPtrs((QuadVector *)corners, (QuadVector *)(corners + 3), (QuadVector *)(corners + 6),
+                             (QuadVector *)(corners + 9), frame, height);
+}
+
+/* ASSUMED: another dropped function. The file's pool starts with 0.0f
+ * and 1.0f, but the code that survives uses 0.5f first (the midpoints) and
+ * 1.0f only after the square root's constants. Something generated in front
+ * used 0.0f and then 1.0f; its name and body are not known. */
+extern "C" void QuadFrame_Unused(float *frame) {
+    frame[1] = 0.0f;
+    frame[0] = 1.0f;
 }

@@ -926,7 +926,7 @@ RsContinue00.cpp owns it).
   So Terrain.c saw a non-const declaration while the object lies in
   .rodata: it is defined `const` in another file. By link order that file
   is one of the data-less units between clRom.cpp and StrPcbDevice.cpp:
-  CollisionFile_FixupPointers.c, TerrainStepperDtor.c and Vec3cDtor.c (StrPcb_988.c and StrPcb.c until 12-24), QuadFrame.cpp;
+  CollisionFile_FixupPointers.c, QuadFrame.cpp;
   nothing yet says which),
   rodata_803F1C9C (MWRTTI bad_cast
   strings, runtime library).

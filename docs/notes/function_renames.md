@@ -3878,3 +3878,13 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   include/game/types/FlowObject.h is gone, use game/types/clJobRunner.h.
 - FlowDispatcher_Dtor is `__dt__14FlowDispatcherFv`; main() calls it with
   `delete`.
+
+### Small files joined to the file before them (2026-12-27)
+
+- src/game/Terrain.c is src/game/Terrain.cpp and holds TerrainStepperDtor.c:
+  TerrainStepper_Dtor is `__dt__14TerrainStepperFv`. It owns its constants;
+  lbl_806D2398 is kNoGround.
+- src/game/Vec3cDtor.c is in QuadFrame.cpp: Vec3c_Dtor is `__dt__5Vec3cFv`.
+- src/game/clMnCardRenewFadeLength.cpp is in MnCardRenew.cpp.
+- CollisionGlobals::arg is an int; g_collisionData is declared in
+  game/Terrain.h.

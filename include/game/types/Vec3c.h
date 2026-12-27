@@ -4,7 +4,7 @@
 #include "game/types/Vec.h"
 
 /* The game's vector class: a Vec with constructors and an empty destructor.
- * The destructor is the shared weak Vec3c_Dtor (0x80036E40): every unit
+ * The destructor is weak (0x80036E40, the copy of QuadFrame.cpp): every unit
  * that has a local or a member of this type emits a copy and names it in
  * its exception tables. Copies from a Vec or another Vec3c copy the base
  * as a block (three words), the three-float constructor stores floats.

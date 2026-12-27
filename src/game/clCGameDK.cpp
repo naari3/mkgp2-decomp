@@ -83,7 +83,7 @@ struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern void Vec3c_Dtor(); /* the out-of-line Vec3c destructor (see the note further down) */
+extern void __dt__5Vec3cFv(); /* the out-of-line Vec3c destructor (see the note further down) */
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/MemoryManager_Alloc.h"
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count); /* runtime helper (Runtime.PPCEABI.H/NMWException.cpp), no game header */
@@ -139,13 +139,13 @@ static const IconPos s_iconPos[8] = {
  * challenge. Same frame shape as clCGameYI::Update; adds the
  * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
  * counter icons and the nearest-shell arrow. */
-/* empty out-of-line dtor is Vec3c_Dtor (renamed in extab_user_renames.json) */
+/* empty out-of-line dtor is __dt__5Vec3cFv (renamed in extab_user_renames.json) */
 #include "game/types/Vec3c.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/ISESlot.h"
 /* The ISESlot's ItemObject, seen only up to sprite.object (0x18): ItemObject.h
- * brings KartDriver.h, whose Vec3c makes this unit emit a weak Vec3c_Dtor the
+ * brings KartDriver.h, whose Vec3c makes this unit emit a weak __dt__5Vec3cFv the
  * binary does not have. */
 struct NkModel { char pad[0x18]; struct clNormal3D *model; };
 struct IconSet {
