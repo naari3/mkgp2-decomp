@@ -14,7 +14,7 @@ struct clRsContinueTask : clMnCardT0Interface {
         STATE_SELECT = 2,       /* Select: continue or quit */
         STATE_CANCEL = 3,       /* Cancel */
         STATE_CONFIRM = 4,      /* Confirm */
-        STATE_COIN_COUNT = 5,   /* the coin counter after a coin went in */
+        STATE_COIN_COUNT = 5,   /* Continue without enough credit: the "N more coins" panel */
         STATE_CLOSE = 7,
         STATE_FINISH = 8        /* until the list and the panel are closed */
     };
@@ -24,7 +24,7 @@ struct clRsContinueTask : clMnCardT0Interface {
     virtual void Draw();
     int retries;
     int coins;
-    unsigned char noCredit;
+    unsigned char creditReady;
     unsigned char started;
     unsigned char align32[2];
     CoinCounter *counter;

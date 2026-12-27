@@ -61,11 +61,12 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-static inline bool IsNoCredit() {
-    if (CreditMgr_GetPlayState(0) == 3) {
+/* Free play, or no more coins needed for one more race. */
+static inline bool HasEnoughCredit() {
+    if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCreditCount(1) == 0) {
+    if (CreditMgr_GetCreditCount(CREDIT_SLOT_NEXT_RACE) == 0) {
         return 1;
     }
     return 0;
@@ -101,7 +102,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
         STATE_WAIT_OTHERS = 3,   /* continued: until the host confirms the battle */
         STATE_CANCEL = 4,        /* Cancel */
         STATE_CONFIRM = 5,       /* Confirm */
-        STATE_COIN_COUNT = 6,    /* the coin counter after a coin went in */
+        STATE_COIN_COUNT = 6,    /* Continue without enough credit: the "N more coins" panel */
         STATE_UNUSED7 = 7,
         STATE_DECIDED = 8,
         STATE_CLOSE = 9,
@@ -110,7 +111,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     float timeLeft;
     int unused2C;
     int coins;
-    unsigned char noCredit;
+    unsigned char creditReady;
     unsigned char started;
     int unused38;
     int waiting;
@@ -135,7 +136,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 /* Deferred generation: definitions in reverse target order. */
 
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
-    : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0), unused38(0),
+    : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0, -1)), creditReady(0), started(0), unused38(0),
       waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
       prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new CourseBanner) {
     SetLocalPcbRole(5);
@@ -147,9 +148,9 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     detail->SetRect(213.0f, 217.0f, 426.0f, 217.0f);
     fader->Set(0, 0x1E, 0x1E);
     state = STATE_FADE_IN;
-    CreditMgr_SetActiveSlot(1);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     waiter = new clCSPartsContPlayerBT;
-    counter = new CoinCounter(1);
+    counter = new CoinCounter(CREDIT_SLOT_NEXT_RACE);
     prompt.p->SetFrontPos(346.0f, 454.0f);
     prompt.p->SetFrontHandlePos(400.0f, 450.0f);
     prompt.p->SetBackPos(193.0f, 450.0f);
@@ -159,7 +160,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
 
 clRsContinueTaskBT::~clRsContinueTaskBT() {
     ButtonLamp_SetMode(LAMP_ON);
-    CreditMgr_SetActiveSlot(0);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
     if (detail) {
         delete detail;
         detail = 0;
@@ -180,7 +181,7 @@ void clRsContinueTaskBT::Finish() { delete this; }
 
 void clRsContinueTaskBT::Select() {
     InputState *in;
-    bool noCred;
+    bool ready;
     bool active;
     int mode;
     int c;
@@ -212,24 +213,24 @@ void clRsContinueTaskBT::Select() {
         }
     }
     coins = CreditMgr_GetCoinCount(0, -1);
-    noCred = IsNoCredit();
+    ready = HasEnoughCredit();
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
     ItemMsg_Get()->SetTime(timeLeft);
-    if (timeLeft > 0.5f && noCred && noCredit != noCred && !started && cursor > 0) {
+    if (timeLeft > 0.5f && ready && creditReady != ready && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
         state = STATE_CANCEL;
     }
     if (in->held == 1) {
         if (cursor == 0) {
-            if (noCred) {
+            if (ready) {
                 if (timeLeft > 0.5f) {
                     if (CreditMgr_TryConfirmPlay(1)) {
                         goto confirmed_;
                     }
                 }
-            } else if (!noCred) {
+            } else if (!ready) {
                 g_continueChosen = 0;
                 CoinCounter_Show(counter);
                 state = STATE_COIN_COUNT;
@@ -267,7 +268,7 @@ void clRsContinueTaskBT::Select() {
             }
         }
     }
-    noCredit = noCred;
+    creditReady = ready;
     return;
 
 confirmed_:
@@ -318,7 +319,7 @@ void clRsContinueTaskBT::Update() {
         fader->Step();
         if (fader->Done()) {
             coins = CreditMgr_GetCoinCount(0, -1);
-            noCredit = IsNoCredit();
+            creditReady = HasEnoughCredit();
             state = STATE_SELECT;
             prompt.p->FadeIn();
         }
