@@ -378,7 +378,7 @@ public:
         DrawManager_GetOrCreate();
         SpriteHandle_ResetAll();
         DMAChannelManager_Init();
-        SoundChannels_ClearAll();
+        ClRomTable_ClearPaths();
         ItemObjectManager_Init();
         VfxSlotMgr_Init();
         state = 0;

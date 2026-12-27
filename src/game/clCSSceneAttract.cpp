@@ -2418,7 +2418,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     DrawManager_GetOrCreate();
     SpriteHandle_ResetAll();
     DMAChannelManager_Init();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
     switch (Backup_GetRegion()) {
@@ -3715,7 +3715,7 @@ inline clCSPartsSales::clCSPartsSales(int a)
             tracks = (CourseSprTrack *)kSprTracksEnNoCard;
         }
     }
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
     g_kartStartSlot = -1;
@@ -3852,7 +3852,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     scene = 0;
     clItemBoxManager_GetOrCreate((void *)kDemoCoinTable);
     CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
     g_kartStartSlot = -1;

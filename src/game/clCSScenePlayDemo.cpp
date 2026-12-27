@@ -399,7 +399,7 @@ DemoRace::DemoRace(int demo, int record) {
     DMAChannelManager_Init();
     ProcessSystemTick(0);
     TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ProcessSystemTick(0);
     ItemObjectManager_Init();
     ProcessSystemTick(0);

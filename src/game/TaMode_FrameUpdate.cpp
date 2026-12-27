@@ -231,7 +231,7 @@ clGameTimeAttack::clGameTimeAttack() {
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");

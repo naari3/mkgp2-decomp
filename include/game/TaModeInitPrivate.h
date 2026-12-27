@@ -102,7 +102,7 @@ void RaceScene_ClearPlayerSlotPointers(void);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
 #include "game/TransitionEffect.h"
-void SoundChannels_ClearAll(void);
+void ClRomTable_ClearPaths(void);
 void ItemObjectManager_Init(void);
 void VfxSlotMgr_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);

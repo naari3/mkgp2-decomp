@@ -281,7 +281,7 @@ clGameSingle::clGameSingle()
     DMAChannelManager_Init();
     heap = HeapStats_DumpForTag("clLightManager::init()", 0);
     TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     heap = HeapStats_DumpForTag("clScreenEffect() & clEffectManager()", heap);
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     ItemObjectManager_Init();
