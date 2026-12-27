@@ -120,6 +120,16 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 #include "game/clGame.h"
 
+/* The chomp (wanwan) while held and once let go. Step 1 holds it at the
+ * kart's hand until the item is launched (work->launch 1) or dropped (2).
+ * Step 2 runs on the ground. It homes on work->homing when it has one;
+ * otherwise, for the first 600 frames and once work->timers[1] has run
+ * out, it steers each frame towards the middle of two wall probes 45
+ * degrees either side and turns away from walls straight ahead. The next
+ * 180 frames it keeps its heading, and after that its next landing ends
+ * the run. Hitting a
+ * kart, being hit, a wall, the last landing or falling off ends the run:
+ * the item moves to ITEM_STATE_REACT with a mode saying which. */
 void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 {
     Vec probes[2];
