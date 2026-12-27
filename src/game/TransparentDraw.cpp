@@ -50,10 +50,7 @@ int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
     self->desc.next = 0;
     self->desc.flags = desc->flags;
     self->desc.attnflags = desc->attnflags;
-    self->desc.color[0] = desc->color[0];
-    self->desc.color[1] = desc->color[1];
-    self->desc.color[2] = desc->color[2];
-    self->desc.color[3] = desc->color[3];
+    for (int k = 0; k < 4; k++) self->desc.color[k] = desc->color[k];
 
     if (desc->position != 0) {
         self->desc.position = &self->position;

@@ -11,6 +11,7 @@ struct clCallback;
 extern "C" {
 #endif
 
+void BootDispatcher(unsigned char *serviceMode);
 void Frame_Begin(void);
 void Frame_PostDrawOverlay(void);
 void Frame_PostDraw_BackupBuffer(void);

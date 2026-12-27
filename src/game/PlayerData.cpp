@@ -494,6 +494,8 @@ void PlayerData::Reset(unsigned char updateVolume) {
     this->lastClearCupUra = 0;
     this->cardState = CARDVER_CURRENT;
     this->streak = 0;
+    /* fakematch (unrolled): a loop gives different code.
+     * natural: `for (i = 0; i < 14; i++) this->unlockFlags[i] = 1;` */
     this->unlockFlags[0] = 1;
     this->unlockFlags[1] = 1;
     this->unlockFlags[2] = 1;

@@ -13454,3 +13454,13 @@ the four timer countdowns (`ItemObject_TickTimers`, `DrawEffect_TickTimers`),
 Item.c's per-character scale and height tables, SpriteHandle's GX restore,
 Teresa_Burst. RaceVoice's race-call block (two copies in
 Race_PerFrameTickAndAudio) and the DrawEffectLinks views do not fold.
+
+`python3 -I tools/inline_copies.py [FILE...]` lists places where a file
+spells out the body of one of its own static functions instead of calling
+it (candidates; TaruItem_Shatter and Dossun_Kick did not fold).
+
+`python3 -I tools/unrolled_loops.py [FILE...]` lists hand-unrolled loops
+(four or more lines differing only in an index that counts up). A loop
+keeps main.dol for some and not for others; mark the ones that do not
+fold. In SpriteHandle.cpp any edit near its draw code trips the `active:`
+string labels in extab_user_renames.json, so those runs are untested.

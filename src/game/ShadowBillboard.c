@@ -6,8 +6,8 @@ C_REGION_BEGIN
  * playcamera.cpp of the original (the name in its own strings):
  * ShadowBillboard (matrix blend, setters, update/flash) and the play camera,
  * 0x8006178C..0x80064D28.
- * Tick uses native matrix and camera updates. PlayCamera_Init is the C++
- * constructor of clPlayCamera; its mangled name and the member dtors are
+ * Tick uses native matrix and camera updates. The clPlayCamera
+ * constructor's mangled name and the member dtors are
  * bridged to the C symbols via tools/extab_user_renames.json.
  * The TU owns .rodata 0x802EE320..0x802EE510 (camera table, lerp weights,
  * zero vectors, "playcamera.cpp"), addressed as one pooled base, and its

@@ -588,13 +588,12 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src)
 void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t)
 {
     float s = 1.0f - t;
-    int i;
+    int i, j;
 
     for (i = 0; i < 4; i++) {
-        out[i][0] = t * a[i][0] + s * b[i][0];
-        out[i][1] = t * a[i][1] + s * b[i][1];
-        out[i][2] = t * a[i][2] + s * b[i][2];
-        out[i][3] = t * a[i][3] + s * b[i][3];
+        for (j = 0; j < 4; j++) {
+            out[i][j] = t * a[i][j] + s * b[i][j];
+        }
     }
 }
 
@@ -694,13 +693,12 @@ void Mtx_Copy(Mtx dst, const Mtx src) {
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t)
 {
     float s = 1.0f - t;
-    int i;
+    int i, j;
 
     for (i = 0; i < 3; i++) {
-        out[i][0] = t * a[i][0] + s * b[i][0];
-        out[i][1] = t * a[i][1] + s * b[i][1];
-        out[i][2] = t * a[i][2] + s * b[i][2];
-        out[i][3] = t * a[i][3] + s * b[i][3];
+        for (j = 0; j < 4; j++) {
+            out[i][j] = t * a[i][j] + s * b[i][j];
+        }
     }
 }
 
@@ -861,23 +859,10 @@ void Vec3_OrthoProjectThenScaleByLen(Vec3f *out, const Vec3f *dir, const Vec3f *
 
 /* The two 3x4 / 4x4 transposes, the first functions in .text (were units of
  * their own, Mtx_TransposeToMtx44.c and DbgScene_CopyMatrix3x4Transpose.c). */
-extern void PSMTX44Identity(float dst[4][4]); /* SDK; dolphin headers need MSL C */
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4])
 {
-    PSMTX44Identity(dst);
-    dst[0][0] = src[0][0];
-    dst[0][1] = src[1][0];
-    dst[0][2] = src[2][0];
-    dst[1][0] = src[0][1];
-    dst[1][1] = src[1][1];
-    dst[1][2] = src[2][1];
-    dst[2][0] = src[0][2];
-    dst[2][1] = src[1][2];
-    dst[2][2] = src[2][2];
-    dst[3][0] = src[0][3];
-    dst[3][1] = src[1][3];
-    dst[3][2] = src[2][3];
+    Mtx_TransposeToMtx44_Inline(dst, src);
 }
 
 void DbgScene_CopyMatrix3x4Transpose(float dst[3][4], float src[4][4])

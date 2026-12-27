@@ -632,6 +632,9 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
 
+/* fakematch (byte offset): the zone list is walked by a byte offset.
+ * natural: zone = &this->zones[j], j++. 12-27, lane 1: that changes the
+ * code. */
 int CourseEnvironment::Load(int course) {
     ZoneObject *o;
     CourseEnvironment *slotOwner;

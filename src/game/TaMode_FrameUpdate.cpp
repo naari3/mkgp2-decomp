@@ -499,6 +499,7 @@ int clGameTimeAttack::Update()
     if (g_taGhostEnabled) {
         coins = 0;
         if (g_taGhostFrame < g_taGhostFrameCount) {
+            /* fakematch (byte offset): steer read as float index frame * 4. natural: g_taGhostCursor[g_taGhostFrame].steer or frame->steer. 12-27, lane 1: both change the code. */
             steer = ((float *)g_taGhostCursor)[g_taGhostFrame * 4];
             TaGhostFrame *frame = &g_taGhostCursor[g_taGhostFrame];
             accel = frame->accel;

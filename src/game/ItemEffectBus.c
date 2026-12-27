@@ -89,18 +89,24 @@ void __ct__9EffectBusFP10KartDriver(ItemEffectBus *bus, void *driver)
  * -inline deferred and the file reversed), so they cannot be written inline. */
 typedef struct ItemEventBits { unsigned int bits; } ItemEventBits;
 
-const ItemEffectMask lbl_806D34B8 = 0x6003AULL;
-const ItemEffectMask lbl_806D34C0 = 0x0ULL;
-const ItemEffectMask lbl_806D34C8 = 0x0ULL;
-const ItemEffectMask lbl_806D34D0 = 0x0ULL;
-const ItemEffectMask lbl_806D34D8 = 0x1000004000A0000ULL;
-const ItemEffectMask lbl_806D34E0 = 0x180300004C0ULL;
-const ItemEffectMask lbl_806D34E8 = 0x0ULL;
-const ItemEffectMask lbl_806D34F0 = 0x2700000ULL;
-const ItemEventBits lbl_806D34F8 = { 0x1 };
-const ItemEventBits lbl_806D34FC = { 0x80 };
-const ItemEventBits lbl_806D3500 = { 0x20 };
-const ItemEventBits lbl_806D3504 = { 0x10 };
+/* ItemEffectBus_ClearByTable8's masks, one per flag bit, and the flags
+ * ItemEffectBus_ApplyItemEventClear picks per item. The group names come
+ * from the items of each case: handling (Teresa, tacks, oil, pie, broken
+ * handle, odd tyres), weather (clouds, the off-key speaker), buffs (shield,
+ * star, coins, drinks) and bombs (mouse bomb, fake coin). Flags 0x2, 0x4,
+ * 0x8 and 0x40 have empty masks; car.cpp passes 0x40. */
+const ItemEffectMask kItemClearMask_Handling = 0x6003AULL;
+const ItemEffectMask kItemClearMask_Flag02 = 0x0ULL;
+const ItemEffectMask kItemClearMask_Flag04 = 0x0ULL;
+const ItemEffectMask kItemClearMask_Flag08 = 0x0ULL;
+const ItemEffectMask kItemClearMask_Bomb = 0x1000004000A0000ULL;
+const ItemEffectMask kItemClearMask_Buff = 0x180300004C0ULL;
+const ItemEffectMask kItemClearMask_Flag40 = 0x0ULL;
+const ItemEffectMask kItemClearMask_Weather = 0x2700000ULL;
+const ItemEventBits kItemClearGroup_Handling = { 0x1 };
+const ItemEventBits kItemClearGroup_Weather = { 0x80 };
+const ItemEventBits kItemClearGroup_Buff = { 0x20 };
+const ItemEventBits kItemClearGroup_Bomb = { 0x10 };
 const ItemEffectMask kItemConfirmMask_KyuusyuuKinoko = 0x0ULL;
 const ItemEffectMask kItemConfirmMask_Shield = 0x40ULL;
 const ItemEffectMask kItemConfirmMask_NurunuruKinoko = 0x0ULL;
@@ -124,28 +130,28 @@ void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags)
     ItemEffectMask clear = 0;
 
     if (flags & 0x1) {
-        clear |= lbl_806D34B8;
+        clear |= kItemClearMask_Handling;
     }
     if (flags & 0x2) {
-        clear |= lbl_806D34C0;
+        clear |= kItemClearMask_Flag02;
     }
     if (flags & 0x4) {
-        clear |= lbl_806D34C8;
+        clear |= kItemClearMask_Flag04;
     }
     if (flags & 0x8) {
-        clear |= lbl_806D34D0;
+        clear |= kItemClearMask_Flag08;
     }
     if (flags & 0x10) {
-        clear |= lbl_806D34D8;
+        clear |= kItemClearMask_Bomb;
     }
     if (flags & 0x20) {
-        clear |= lbl_806D34E0;
+        clear |= kItemClearMask_Buff;
     }
     if (flags & 0x40) {
-        clear |= lbl_806D34E8;
+        clear |= kItemClearMask_Flag40;
     }
     if (flags & 0x80) {
-        clear |= lbl_806D34F0;
+        clear |= kItemClearMask_Weather;
     }
     ItemEffectBus_Commit(bus, bus->mask & ~clear);
 }
@@ -190,13 +196,13 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case ITEM_DEKATIBI_TIYA:
     case ITEM_KAKUKAKU_TIYA:
     case 0x8D:
-        bits = lbl_806D34F8.bits;
+        bits = kItemClearGroup_Handling.bits;
         break;
     case ITEM_ONCHI_SPEAKER:
     case ITEM_RAI_UN:
     case ITEM_YUKI_GUMO:
     case ITEM_AMA_GUMO:
-        bits = lbl_806D34FC.bits;
+        bits = kItemClearGroup_Weather.bits;
         break;
     case ITEM_CAKE:
     case ITEM_NINNIKU:
@@ -225,14 +231,14 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case ITEM_MONSTER_SHIELD:
     case ITEM_EIYO_DRINK:
     case ITEM_MAME_DRINK:
-        bits = lbl_806D3500.bits;
+        bits = kItemClearGroup_Buff.bits;
         break;
     case ITEM_KYUUSYUU_KINOKO:
     case ITEM_HANSYA_SHIELD:
         KartDriver_SetNoItems(bus->driver, 0);
         /* `|=` (bits is still 0 here), not `=`: the load goes through a temporary that
          * takes r0, so the zero above is `li r4` (regalloc_patterns 125). */
-        bits |= lbl_806D3500.bits;
+        bits |= kItemClearGroup_Buff.bits;
         break;
     case ITEM_HAMMER_L:
     case ITEM_HAMMER_M:
@@ -270,7 +276,7 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x11C:
     case 0x121:
         bus->slipYawRate = 0.0f;
-        bits = lbl_806D3504.bits;
+        bits = kItemClearGroup_Bomb.bits;
         break;
     case ITEM_JUMP_FUUIN_MISILE:
         ItemEffectBus_ClearMaskI(bus, 0x800000ULL);

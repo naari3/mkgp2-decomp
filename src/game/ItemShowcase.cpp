@@ -13,22 +13,12 @@
 
 #include "game/types/ItemHolders.h"
 
-
 #include "game/types/clCSAnim.h"
-
-struct ShowAnimSet {
-    char a[0x18C];
-    char b[0x4D0 - 0x18C];
-    char c[0x6B8 - 0x4D0];
-};
 
 #include "game/types/ShowXform.h"
 
 extern "C" {
-
-
 #include "game/csAnim.h"
-
 }
 
 #include "game/types/ItemShowcase.h"

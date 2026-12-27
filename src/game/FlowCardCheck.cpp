@@ -423,10 +423,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
             x = kItemX[col];
             y = kItemY[row];
             cards[i].Show(x, y, 1.0f);
-            cards[i].colors[0] = 0xC3CDF0FF;
-            cards[i].colors[1] = 0xC3CDF0FF;
-            cards[i].colors[2] = 0xC3CDF0FF;
-            cards[i].colors[3] = 0xC3CDF0FF;
+            for (int c = 0; c < 4; c++) cards[i].colors[c] = 0xC3CDF0FF;
             cards[i].scaleX = 0.6f;
             cards[i].scaleY = 0.6f;
             handles[i] = SpriteHandle_CreateDefault(&cards[i], 4);
@@ -453,6 +450,8 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
         for (int col = 0; col < 12; col++) if (pd->unlockFlags[kCards[row][col]] == 1) ++count;
     }
     text[3]->SetTexture(GetTextureByIdAndLang(0x7F, -1), count, 60);
+    /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+     * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
     text[5]->SetTexture(" ");
     text[6]->SetTexture(" ");
@@ -462,6 +461,8 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     text[1]->advance = -2.0f;
     text[3]->advance = -1.0f;
     text[4]->advance = -1.0f;
+    /* fakematch (unrolled): a loop over the eight texts changes the code.
+     * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(kItemTextPos[i].x, kItemTextPos[i].y);` */
     text[0]->SetPos(kItemTextPos[0].x, kItemTextPos[0].y);
     text[1]->SetPos(kItemTextPos[1].x, kItemTextPos[1].y);
     text[2]->SetPos(kItemTextPos[2].x, kItemTextPos[2].y);
@@ -666,6 +667,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     }
     if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) ++unlockedCount;
     text[3]->SetTexture(GetTextureByIdAndLang(0x7F, -1), unlockedCount, 56);
+    /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+     * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
     text[5]->SetTexture(" ");
     text[6]->SetTexture(" ");
@@ -675,6 +678,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     text[1]->advance = -2.0f;
     text[3]->advance = -1.0f;
     text[4]->advance = -1.0f;
+    /* fakematch (unrolled): a loop over the eight texts changes the code.
+     * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(kCharaTextPos[i].x, kCharaTextPos[i].y);` */
     text[0]->SetPos(kCharaTextPos[0].x, kCharaTextPos[0].y);
     text[1]->SetPos(kCharaTextPos[1].x, kCharaTextPos[1].y);
     text[2]->SetPos(kCharaTextPos[2].x, kCharaTextPos[2].y);
@@ -684,6 +689,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     text[6]->SetPos(kCharaTextPos[6].x, kCharaTextPos[6].y);
     text[7]->SetPos(kCharaTextPos[7].x, kCharaTextPos[7].y);
     if (unlockedCount == 0) {
+        /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+         * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture("");` */
         text[4]->SetTexture("");
         text[5]->SetTexture("");
         text[6]->SetTexture("");
@@ -792,6 +799,8 @@ void clFlowCCCharaItem::Select(int delta) {
         if (oldGroup == cursorGroup && oldSlot == cursorSlot) return;
         if (n >= max) {
             if (oldSlot < 0) {
+                /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+                 * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture("");` */
                 text[4]->SetTexture("");
                 text[5]->SetTexture("");
                 text[6]->SetTexture("");

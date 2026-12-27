@@ -288,9 +288,8 @@ void RankingTable_Init(RaceContextSlot* slots)
 
 /* ---- the slot array ---- */
 /* The 128 slots are one object, g_raceContexts (clGame.c). Its destructor
- * and constructor are linked under their old names RaceContextArray_Dtor
- * and RaceContextArray_Init, the slot's under RaceContextSlot_Init and
- * RaceContextSlot_Dtor (both at the end of this file);
+ * and constructor are the RaceContextArray members; the slot's are linked
+ * under their old names RaceContextSlot_Init and RaceContextSlot_Dtor (both at the end of this file);
  * tools/extab_user_renames.json. */
 #include "game/types/RaceContextArray.h"
 #include "game/MemoryManager_Alloc.h"

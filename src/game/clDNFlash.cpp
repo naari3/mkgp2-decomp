@@ -18,10 +18,10 @@ static inline int SpawnArea(const float *xLimits, const float *zLimits, float x,
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {
-        if (x < g_dnFlashAreaX[i]) { ix = i; break; }
+        if (x < xLimits[i]) { ix = i; break; }
     }
     for (int i = 0; i < 3; i++) {
-        if (z > g_dnFlashAreaZ[i]) { iz = i; break; }
+        if (z > zLimits[i]) { iz = i; break; }
     }
     if (ix < 0 || iz < 0) return -1;
     return ix + iz * 3;

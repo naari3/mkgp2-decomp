@@ -1787,41 +1787,11 @@ float KartCharacterParam_GetFxSizeFactor(const KartDriver* self)
 }
 float KartCharacterParam_GetVfxBindHeightOffset(const KartDriver* self)
 {
-    switch (self->chara) {
-    case CHARA_MARIO: return 0.5f;
-    case CHARA_LUIGI: return 0.5f;
-    case CHARA_WARIO: return 0.5f;
-    case CHARA_PEACH: return 0.3f;
-    case CHARA_BOWSER: return 0.3f;
-    case CHARA_TOAD: return 0.3f;
-    case CHARA_DK: return 0.5f;
-    case CHARA_YOSHI: return 0.2f;
-    case CHARA_PACMAN: return 0.5f;
-    case CHARA_MSPACMAN: return 0.5f;
-    case CHARA_BLINKY: return 0.5f;
-    case CHARA_WALUIGI: return 0.5f;
-    case CHARA_MAMETCH: return 0.5f;
-    default: return 0.0f;
-    }
+    return Item_HeldHeightForChara(self->chara);
 }
 float KartCharacterParam_GetKinopioBoostBonus(const KartDriver* self)
 {
-    switch (self->chara) {
-    case CHARA_MARIO: return 1.0f;
-    case CHARA_LUIGI: return 1.0f;
-    case CHARA_WARIO: return 1.0f;
-    case CHARA_PEACH: return 1.0f;
-    case CHARA_BOWSER: return 1.0f;
-    case CHARA_TOAD: return 0.8f;
-    case CHARA_DK: return 1.0f;
-    case CHARA_YOSHI: return 1.0f;
-    case CHARA_PACMAN: return 1.0f;
-    case CHARA_MSPACMAN: return 1.0f;
-    case CHARA_BLINKY: return 1.0f;
-    case CHARA_WALUIGI: return 1.0f;
-    case CHARA_MAMETCH: return 1.0f;
-    default: return 0.0f;
-    }
+    return Item_HeldScaleForChara(self->chara);
 }
 int KartCharacterParam_GetIdentityIndex(const KartDriver* self)
 {

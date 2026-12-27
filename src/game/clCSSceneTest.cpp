@@ -91,6 +91,19 @@ extern "C" ParamEntry *Item_GetDisplayXform(int);
 #include "game/TitleNameHudUpdate.h"
 
 /* Sprite/sound id viewer (scene 3). */
+/* Auto-repeat count of the test pages: counts up while the accelerator is
+ * held and down while the brake is, wrapping between 18 and 20. */
+static inline void TickPedalRepeat(int *repeat)
+{
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() > 0.7f) {
+        if (*repeat < 0) *repeat = 0;
+        else if (++*repeat > 20) *repeat = 18;
+    } else if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() > 0.7f) {
+        if (*repeat > 0) *repeat = 0;
+        else if (--*repeat < -20) *repeat = -18;
+    } else *repeat = 0;
+}
+
 class clCSPartsSpriteTest : public clCTaskInterface {
 public:
     unsigned char quit;
@@ -102,13 +115,7 @@ public:
     virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
         if (quit == 1) { finishState = 1; return; }
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() > 0.7f) {
-            if (repeat < 0) repeat = 0;
-            else if (++repeat > 20) repeat = 18;
-        } else if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() > 0.7f) {
-            if (repeat > 0) repeat = 0;
-            else if (--repeat < -20) repeat = -18;
-        } else repeat = 0;
+        TickPedalRepeat(&repeat);
         int step = 0;
         if (repeat == 1 || repeat == 20) {
             if (InputMgr_GetPlayer(GetInputManager(), 0)->IsHeld(0x2000)) step = 10;
@@ -147,13 +154,7 @@ public:
     virtual void Finish() { delete this; }
     virtual ~clCSPartsTitleTest() { clTitleDisp2_Unload(); SpriteHandle_ResetAll(); }
     virtual void Update() {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() > 0.7f) {
-            if (repeat < 0) repeat = 0;
-            else if (++repeat > 20) repeat = 18;
-        } else if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() > 0.7f) {
-            if (repeat > 0) repeat = 0;
-            else if (--repeat < -20) repeat = -18;
-        } else repeat = 0;
+        TickPedalRepeat(&repeat);
         unsigned char changed = 0;
         int step = 0;
         if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(1)) {
@@ -259,13 +260,7 @@ public:
         int iconC;
         ItemClassColor *params;
         if (quit == 1) { finishState = 1; return; }
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() > 0.7f) {
-            if (repeat < 0) repeat = 0;
-            else if (++repeat > 20) repeat = 18;
-        } else if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() > 0.7f) {
-            if (repeat > 0) repeat = 0;
-            else if (--repeat < -20) repeat = -18;
-        } else repeat = 0;
+        TickPedalRepeat(&repeat);
         if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
             if (++cursor >= 7) cursor = 0;
             editRepeat = 0;
@@ -387,25 +382,7 @@ public:
             finishState = 1;
             return;
         }
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() > 0.7f) {
-            if (repeat < 0) {
-                repeat = 0;
-            } else {
-                if (++repeat > 20) {
-                    repeat = 18;
-                }
-            }
-        } else if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() > 0.7f) {
-            if (repeat > 0) {
-                repeat = 0;
-            } else {
-                if (--repeat < -20) {
-                    repeat = -18;
-                }
-            }
-        } else {
-            repeat = 0;
-        }
+        TickPedalRepeat(&repeat);
         if (repeat == 1 || repeat == 20) {
             if (InputMgr_GetPlayer(GetInputManager(), 0)->IsHeld(0x2000)) {
                 titleId += 10;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List casts of a struct member to the type it already has.
+"""List casts of a struct member or a g_ global to the type it already has.
 
 `(signed char)item->hitState` where every member called hitState in
 include/ or src/ is declared `signed char` is a cast a person would not write; it
@@ -60,6 +60,26 @@ def main():
             for m in cast.finditer(line):
                 t = types.get(m.group(3))
                 if t and t == {norm(m.group(1))}:
+                    print(f'{f}:{n}: ({m.group(1)}){m.group(2)}')
+                    total += 1
+    # Globals: (T)g_name where every declaration of g_name is T.
+    gdecl = re.compile(r'^\s*(?:extern\s+)?(?:volatile\s+)?(' + TYPES + r')\s+(g_\w+)\s*(?:=[^;]*)?;')
+    gtypes = defaultdict(set)
+    for root, _, names in [w for top in ('include', 'src') for w in os.walk(top)]:
+        for name in names:
+            if name.endswith(('.h', '.inc', '.c', '.cpp')):
+                for line in open(os.path.join(root, name), errors='replace'):
+                    m = gdecl.match(line)
+                    if m:
+                        gtypes[m.group(2)].add(norm(m.group(1)))
+                    elif re.search(r'\b(g_\w+)\s*(?:\[[^\]]*\])*\s*(?:=[^;]*)?;', line) and \
+                            re.match(r'^\s*(?:extern\s+)?[\w\s*]+\b(g_\w+)\s*(?:\[|=|;)', line):
+                        gtypes[re.match(r'^\s*(?:extern\s+)?[\w\s*]+\b(g_\w+)', line).group(1)].add('other')
+    gcast = re.compile(r'\((' + TYPES + r')\)\s*(g_\w+)\b(?!\s*(?:\(|\[|->|\.))')
+    for f in files:
+        for n, line in enumerate(open(f, errors='replace'), 1):
+            for m in gcast.finditer(line):
+                if gtypes.get(m.group(2)) == {norm(m.group(1))}:
                     print(f'{f}:{n}: ({m.group(1)}){m.group(2)}')
                     total += 1
     print(f'{total} casts', file=sys.stderr)

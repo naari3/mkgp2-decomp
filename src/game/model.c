@@ -127,14 +127,14 @@ int MJObj_InitMember_RGBA(void *obj)
 {
     MJObj *self = obj;
     int ret = hsdJObj.parent.init(self);
+    int i;
 
     if (ret != 0) {
         return ret;
     }
-    self->rgba[0] = 0xff;
-    self->rgba[1] = 0xff;
-    self->rgba[2] = 0xff;
-    self->rgba[3] = 0xff;
+    for (i = 0; i < 4; i++) {
+        self->rgba[i] = 0xff;
+    }
     return 0;
 }
 

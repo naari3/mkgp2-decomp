@@ -147,7 +147,7 @@ extern "C" {
 #include "game/types/BackupData.h"
 extern class clCarObject *g_carObjects[4];
 extern unsigned char g_vsRandSeed[4];
-extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap;
+extern int g_vsKartSlot, g_vsSyncPhase;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDone;
@@ -459,7 +459,6 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
-extern PathManager *g_vsPathManager;
 
 #include "game/ItemShowcase.h"
 
@@ -541,11 +540,10 @@ clGameBattle::~clGameBattle() {
 /* ==== VSMode_FrameUpdate ==== */
 
 /* sdata symbols referenced from asm */
-extern unsigned char g_vsIdleAutoSteer[4];
 /*
  * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
- * update: the net-play version of RaceScene_FrameUpdate (same file layout as
- * src/game/RaceScene_FrameUpdate.cpp). The host simulates all karts from the
+ * update: the net-play version of clGameSingle::Update (same file layout as
+ * src/game/RaceScene_RenderPass.cpp). The host simulates all karts from the
  * inputs in the ring buffer and publishes positions / ranks / time; clients
  * apply them. Returns the next scene id (0xD after the result sync, 4 on the
  * debug exit button) or -2 to stay.
@@ -564,22 +562,7 @@ extern int g_vsSharedSeed;
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
 extern unsigned char g_pcbLinkError;
-extern unsigned char g_vsReadySent;
-extern unsigned char g_vsWaitingForReady;
-extern int g_finalRacePosition;
-extern float g_raceTimeRemaining;
-extern int g_vsSyncPhase;
 #include "game/ThinkBoxCreate.h"
-extern unsigned char g_vsFirstFrameDone;
-extern int g_currentLap;
-extern int g_totalLaps;
-extern float g_currentLapTime;
-extern float g_bestLapTime;
-extern float g_totalRaceTime;
-extern unsigned char g_finalLapBannerShown;
-extern int g_vsKartSlot;
-extern int g_vsFramesSinceFinish;
-extern unsigned char g_lapChangePending;
 #include "game/clEzTop.h"
 
 void VSMode_Init(void *self);

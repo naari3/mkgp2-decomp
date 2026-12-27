@@ -242,6 +242,9 @@ float ParticipantDistance(UpdateManager *a, UpdateManager *b)
     return dy;
 }
 
+/* fakematch (byte offset): the other kart's entry is reached as
+ * self + index * 0x98 (one PathEntry). natural: &self->entries[otherIndex].
+ * (12-27, lane 1; the fable thread has not matched it either.) */
 static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
 {
     PathEntry *feedbackEntry;
@@ -629,7 +632,7 @@ PathManager::~PathManager()
     DetachAll();
 }
 
-/* PathManager_Init @ 0x8003D1F4: the path manager constructor. The path
+/* PathManager::PathManager @ 0x8003D1F4. The path
  * manager embeds the path cursor at offset 0 (PathCursor_InitFromPath /
  * PathCursor_Free); types/PathManager.h has the layout. */
 

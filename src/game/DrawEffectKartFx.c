@@ -22,6 +22,7 @@
 /* Shared effect parameter pool, addressed from one section base. */
 #include "game/speed_curves.h"
 #include "game/PCBCheck.h"
+#include "game/types/PcbLinkSlot.h"
 #include "game/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
@@ -420,7 +421,7 @@ static inline int BurnCharacter(KartDriver *kart) {
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        if ((((unsigned int)((unsigned char *)PcbSlot_GetByIndex(kart->slot))[6] >> 1)&3U)<2U) return -1;
+        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < 2) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
         if (g_cupId >= CUP_MR_CHALLENGE) return -1;
@@ -470,7 +471,7 @@ static inline int CharacterIndex(KartDriver *kart) {
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        if ((((unsigned int)((unsigned char *)PcbSlot_GetByIndex(kart->slot))[6] >> 1) & 3U) < 2U) return -1;
+        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < 2) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
         if (g_cupId >= CUP_MR_CHALLENGE) return -1;
@@ -501,7 +502,7 @@ static inline int KartFx_GetCharacter(KartDriver *driver)
         return -1;
     }
     if (g_gameMode == GAMEMODE_VS) {
-        if (((unsigned int)((unsigned char *)PcbSlot_GetByIndex(slot))[6] >> 1 & 3) < 2) {
+        if (PcbSlot_GetByIndex(slot)->info.classes.bytes.kart < 2) {
             return -1;
         }
     } else {
@@ -579,9 +580,9 @@ void EffectItemChainIndicator_Tick(DrawEffect *self);
 /* The chain reaches its children, kart and flags (type, variant, visibility
  * check, colour = flags[0..3]) through &self->target. */
 
-#define CHILD(c, i) ((c)->children[i])
+#define CHILD(self, i) ((self)->children[i])
 
-#define KART(c) ((c)->driver)
+#define KART(self) ((self)->driver)
 
 static inline int Chain_GetColorIndex(KartDriver *kart)
 {
@@ -596,7 +597,7 @@ static inline int Chain_GetColorIndex(KartDriver *kart)
         return -1;
     }
     if (g_gameMode == GAMEMODE_VS) {
-        if ((unsigned int)((((unsigned char *)PcbSlot_GetByIndex(ch))[6] >> 1) & 3) < 2) {
+        if (PcbSlot_GetByIndex(ch)->info.classes.bytes.kart < 2) {
             return -1;
         }
     } else if (g_kartVariant < 2) {
@@ -1110,7 +1111,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 {
@@ -1741,10 +1742,6 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
  * fades the chain out.
  */
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectItemChainIndicator_Tick(DrawEffect *self)
 {
     DrawEffectLinks *c = (DrawEffectLinks *)&self->target;
@@ -1932,7 +1929,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
 /* children[0] is the effect both flames follow; [1] and [2] are the flames. */
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self)
 {
@@ -3538,7 +3535,7 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     int childIndex;
@@ -4120,7 +4117,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
 const PhaseTable g_wheelSpawnPhases = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
 
 /* fakematch (cast): the same register-kept view of &self->target as the
- * DrawEffectLinks users, as a WheelPairState (not tried without it).
+ * DrawEffectLinks users, as a WheelPairState; without it the code changes.
  * natural: `self->children[i]` without the view */
 void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
 {

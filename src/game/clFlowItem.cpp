@@ -773,10 +773,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         self->groups[group]->SetAnimParamCached(0x1ecf, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed1, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed3, 0x1ecd);
-        self->texts[i][0]->color = 0xffffff00;
-        self->texts[i][1]->color = 0xffffff00;
-        self->texts[i][2]->color = 0xffffff00;
-        self->texts[i][3]->color = 0xffffff00;
+        for (int k = 0; k < 4; k++) self->texts[i][k]->color = 0xffffff00;
     }
     PresentationParams(self);
     self->timer = 0;
@@ -1021,11 +1018,7 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     self->groups[2]->SetAnimParamCached(0x17be, character + 0x17be);
     self->groups[4]->SetAnimParamCached(0x17e4, 0x17e5);
     self->groups[5]->SetAnimParamCached(0x17e4, 0x17e6);
-    GroupSprite(self->groups[1])->layer = 5;
-    GroupSprite(self->groups[2])->layer = 5;
-    GroupSprite(self->groups[3])->layer = 5;
-    GroupSprite(self->groups[4])->layer = 5;
-    GroupSprite(self->groups[5])->layer = 5;
+    for (int k = 1; k < 6; k++) GroupSprite(self->groups[k])->layer = 5;
     Sprite *sprite = GroupSprite(self->groups[3]);
     sprite->scaleX = 0.6f; sprite->scaleY = 0.6f;
     sprite = GroupSprite(self->groups[4]);

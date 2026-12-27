@@ -158,11 +158,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
         cells[i].alpha = cells2[i].alpha = 0.0f;
         cells[i].frame = cells2[i].frame = 0;
         cells[i].visible = cells2[i].visible = 0;
-        cells[i].slots[0].age = cells2[i].slots[0].age = -1;
-        cells[i].slots[1].age = cells2[i].slots[1].age = -1;
-        cells[i].slots[2].age = cells2[i].slots[2].age = -1;
-        cells[i].slots[3].age = cells2[i].slots[3].age = -1;
-        cells[i].slots[4].age = cells2[i].slots[4].age = -1;
+        for (int k = 0; k < 5; k++) cells[i].slots[k].age = cells2[i].slots[k].age = -1;
     }
 }
 
@@ -416,10 +412,6 @@ clCGameDN::~clCGameDN() {
 #include "game/types/mem_fns.h"
 static inline float MultiplySpeed(float factor, float speed) {
     return factor * speed;
-}
-
-static inline void AddLift(clCarObject *car, float lift) {
-    car->GetDriver()->swayPhase += lift;
 }
 
 void JumpGauge::Update(clCarObject *car) {
@@ -1023,24 +1015,6 @@ static inline unsigned char IsLeaving(clCGameDN *self) {
     GoalLine *goal = self->lines[0];
 
     return InStartZone(KartDriver_GetKartRootMtx(ro)) == 0 ? 1 : (Vec3_Dot(KartMovement_GetVelocityPtr(ro), &goal->normal) < 0.0f ? 1 : 0);
-}
-
-static inline void CheckTakeoff(clCGameDN *self) {
-    KartDriver *ro;
-    GoalLine *goal;
-
-    if (self->pastGoal == 0) {
-        ro = self->car->GetDriver();
-        goal = self->lines[0];
-        if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
-            if (InStartZone(KartDriver_GetKartRootMtx(self->car->GetDriver())) == 1) {
-                self->speed = KartMovement_GetVelocityMagnitude(self->car->GetDriver());
-                self->PredictLanding();
-                self->introCam->state = 2;
-                self->state = clCGameDN::STATE_FLIGHT;
-            }
-        }
-    }
 }
 
 static unsigned char AddDistance(clCGameDN *self);

@@ -1,8 +1,8 @@
 /*
  * Trivial deleting destructor @ 0x80036E40 (size 0x3C, 15 instr).
  *
- * vtable-dispatched dtor with 13+ callers across KartMovement_Init,
- * WarpZone_*, WarpDashMgr_Init etc. Body is byte-identical to its
+ * vtable-dispatched dtor with 13+ callers across the KartMovement and
+ * WarpDashMgr constructors, WarpZone_* etc. Body is byte-identical to its
  * dead-code twin TerrainStepper_Dtor (see game/TerrainStepperDtor.c) but the two
  * functions live in separate vtable slots so the binary keeps both.
  *

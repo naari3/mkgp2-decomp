@@ -61,10 +61,10 @@ extern "C" {
 #include "sysdolphin/baselib/state.h"
 }
 
-/* ReverseChallenge_Update (0x800AD134..0x800AD910): per-frame update of the
+/* clCGameWC::Update (0x800AD134..0x800AD910): per-frame update of the
  * reverse-run challenge (drive the course backwards inside the start quad,
  * reach the goal plane before the timer runs out). Same frame as
- * MiniGame_CoinChallenge_Update. */
+ * clCGameYI::Update. */
 
 #include "game/types/Vec3.h"
 #include "game/types/RCQuadPtsC.h"

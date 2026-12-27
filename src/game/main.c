@@ -1,33 +1,16 @@
 #include "game/types/reg_args.h"
 #include "game/BootDispatcher.h"
-/* main @ 0x800AC894 (size 0x68)
- *
- * Top-level game lifecycle wrapper (a.k.a. RunGameMain). Called from
- * FUN_80003154 (program init).
- *
- * Flow:
- *   1. BootDispatcher(bootScratch)          -- boot 4 段階; bootScratch[0] = test_mode flag
- *   2. DeadCounters_PostBootReset()                        -- post-boot 中間処理
- *   3. FlowDispatcher_Create(&g_sceneDefs, mode)     -- main scene allocation
- *                                              mode default 3; if test mode -> 12
- *   4. MainGameLoop()                       -- per-frame game loop
- *   5. FlowDispatcher_Dtor(scene, 1)                -- scene shutdown
- *   6. Game_Shutdown()                        -- 後始末
- *
- * extab/extabindex (auto-emitted by CW with #pragma exceptions on):
- *   extab      @ 0x8000A150 size 0x8
- *   extabindex @ 0x800227E4 size 0xC  -> { main, 0x68, @etb_8000A150 }
+/* main @ 0x800AC894 (size 0x68): boot, build the scene dispatcher (test
+ * mode when the boot asked for it), run the game loop, shut down. Called
+ * from __start.
  *
  * Match notes:
- *   - bootScratch is 16 bytes, NOT 20. Ghidra plate "local_18[20]" includes the
- *     r31 spill slot at +0x1C. Real layout: r1+0x8..0x17 = 16-byte buf,
- *     r1+0x1C = r31 spill. Picking [20] forces CW 1.3.2 to round up to 32
- *     (16-byte multiple) and yields frame -0x30 instead of target's -0x20.
- *   - mode must be written with default-then-override (mode=3; if (...) mode=12;)
- *     rather than ternary, so CW emits r3 (lbl) load AFTER the cmp/branch.
+ *   - The boot buffer is 16 bytes (r1+0x8..0x17; r31 is saved at +0x1C).
+ *     A 20-byte buffer rounds the frame up to 0x30 instead of 0x20.
+ *   - mode is set to 3 and then overridden, not chosen with ?:, so the
+ *     g_sceneDefs load comes after the compare.
  */
 
-extern void BootDispatcher(void *scratch);
 #include "game/Profiler.h"
 #include "game/types/FlowEntry.h"
 extern struct FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int mode); /* FlowDispatcher.cpp's functions have no C header: game/types/FlowDispatcher.h is C++ (a struct with a constructor), and main.c is C */
@@ -37,14 +20,14 @@ extern void FlowDispatcher_Dtor(void *scene, int flag); /* FlowDispatcher::~Flow
 extern const FlowEntry g_sceneDefs[];
 
 void main(void) {
-    unsigned char bootScratch[16];
+    unsigned char serviceMode[16]; /* BootDispatcher sets [0] to 1 for test mode */
     struct FlowDispatcher *scene;
     int mode;
 
-    BootDispatcher(bootScratch);
+    BootDispatcher(serviceMode);
     DeadCounters_PostBootReset();
     mode = 3;
-    if (bootScratch[0] == 1) {
+    if (serviceMode[0] == 1) {
         mode = 12;
     }
     scene = FlowDispatcher_Create(g_sceneDefs, mode);

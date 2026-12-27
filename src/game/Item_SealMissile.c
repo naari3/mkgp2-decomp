@@ -151,7 +151,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null2_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.flags = 4;
             Item_StartSpriteAnim(self, 3);
@@ -300,7 +300,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             GetSpawnPosition(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             Item_StartSpriteAnim(self, 4);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null2_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -384,7 +384,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_kase_joint", JOBJ_HIDDEN, 1);
             Item_StartSpriteAnim(self, 3);
             w->timers[0] = 1200;
             w->timers[1] = 0;
@@ -484,7 +484,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             GetSpawnPosition(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             Item_StartSpriteAnim(self, 4);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_kase_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);

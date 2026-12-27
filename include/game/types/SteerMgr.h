@@ -123,7 +123,7 @@ public:
     float GetScale();
     float *GetPush();
     void ForcePosture(int state);
-    void ApplyItemHit(int item, char *other);
+    void ApplyItemHit(int item, struct ItemObject *other);
     void SetHold(int hold);
     void ClearItem();
 

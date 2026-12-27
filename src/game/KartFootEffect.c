@@ -2,7 +2,6 @@
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/Vec.h"
 
-/* Actor is opaque in Ghidra; named accessors document the observed layout. */
 #include "game/speed_curves.h"
 static const float footKeys[5][9] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},

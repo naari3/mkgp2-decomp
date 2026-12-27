@@ -84,7 +84,7 @@ const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 
 } /* extern "C" */
 /* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530):
- * StrPcb_Init addresses them all from one base register, which MWCC only
+ * the StrPcb constructor addresses them all from one base register, which MWCC only
  * does for data defined in the same TU. */
 extern "C" {
 u8 g_strPcbUartRxBuf[0x200];

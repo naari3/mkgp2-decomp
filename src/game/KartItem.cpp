@@ -681,11 +681,7 @@ void KartItem_SetPlayerName(KartDriver *obj, unsigned short *src)
         obj->playerName[0] = 0;
         return;
     }
-    obj->playerName[0] = src[0];
-    obj->playerName[1] = src[1];
-    obj->playerName[2] = src[2];
-    obj->playerName[3] = src[3];
-    obj->playerName[4] = src[4];
+    for (int i = 0; i < 5; i++) obj->playerName[i] = src[i];
     obj->playerName[5] = 0;
 }
 
@@ -2710,14 +2706,8 @@ void KartDriver::Init()
     animation = 0;
     other = 0;
     homingMarker = 0;
-    wheel[0] = 0;
-    wheel[1] = 0;
-    wheel[2] = 0;
-    wheel[3] = 0;
-    ground[0] = 0;
-    ground[1] = 0;
-    ground[2] = 0;
-    ground[3] = 0;
+    for (int i = 0; i < 4; i++) wheel[i] = 0;
+    for (int i = 0; i < 4; i++) ground[i] = 0;
     engine = 0;
     mufflerL = 0;
     mufflerR = 0;
@@ -2804,7 +2794,7 @@ void KartDriver::Init()
     }
 }
 
-/* The two constructors (KartDriver_New_Full, KartDriver_New_Empty). The
+/* The two constructors (full and empty). The
  * full one then builds the models and parts in KartDriver::InitFull. */
 KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode)
 {

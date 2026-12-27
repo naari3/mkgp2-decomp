@@ -709,19 +709,8 @@ static inline void KartDriver_TakeCoins(KartDriver *driver, int count)
     driver->coins = left;
 }
 
-static inline float KartItem_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        x = y;
-    }
-    return x;
-}
-static inline float KI_len3(const float *p) { return KartItem_sqrtf(p[2] * p[2] + (p[0] * p[0] + p[1] * p[1])); }
+#include "game/MathInline.h"
+static inline float KI_len3(const float *p) { return MathInline_sqrtf(p[2] * p[2] + (p[0] * p[0] + p[1] * p[1])); }
 /* The item effects and the state block: inline functions in files of their
  * own. They are too large to be expanded, so each is generated behind its
  * first user (docs/thread_tips.md, "car.cpp: tables in the original order"). */
@@ -770,7 +759,7 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
     mv->movementOffset.x += v[0];
     mv->movementOffset.y += v[1];
     mv->movementOffset.z += v[2];
-    len = KartItem_sqrtf(mv->movementOffset.x * mv->movementOffset.x + mv->movementOffset.y * mv->movementOffset.y + mv->movementOffset.z * mv->movementOffset.z);
+    len = MathInline_sqrtf(mv->movementOffset.x * mv->movementOffset.x + mv->movementOffset.y * mv->movementOffset.y + mv->movementOffset.z * mv->movementOffset.z);
     if (len > mv->movementOffset.scale) {
         float k = mv->movementOffset.scale / len;
         mv->movementOffset.x *= k;
@@ -783,7 +772,7 @@ static inline void KI_sub3(float *o, float x, float y, float z, const float *q) 
 
 /* Returns the length the vector had. */
 static inline float TickNormalize(Vec3c *v) {
-    float len = KartItem_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
         return 0.0f;
@@ -861,7 +850,7 @@ static inline void PfsVecSet(Vec3c *v, float x, float y, float z) { v->x = x; v-
 static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) { PfsVecSet(d, s->x, s->y, s->z); }
 static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) { float x = a->y * b->z - a->z * b->y; float y = a->z * b->x - a->x * b->z; float z = a->x * b->y - a->y * b->x; PfsVecSet(o, x, y, z); }
 static inline void PfsVecNormalize(Vec3c *v) {
-    float len = KartItem_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
+    float len = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
     } else {
@@ -1071,8 +1060,12 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
  * owned-pointer holders built from tagged new-expressions; the compiler
  * extab destroys the built members/bases when a later ctor throws.
  * Mangled names are bridged in tools/extab_user_renames.json. */
+/* fakematch (cast): g_carObjectList is teSingleton<clCollPlayer>::ms_instance, declared unsigned int and read through this view. natural: clCollPlayer *g_carObjectList. 12-27, lane 1: that emits ShakeWheel and TryStartByCategory ahead of SetReverse. */
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 
+/* fakematch (byte offset): this and KartItem_CalcMaxSpeedWithBonus_inl
+ * below read the key of each speed point by a byte offset kept beside the
+ * index. natural: e->pts[i].key. 12-27, lane 1: that changes the code. */
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     const SpeedTable *e;
     int off;
@@ -2329,6 +2322,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     }
     mv = movement.get();
     sq = mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y + mv->velocity.z * mv->velocity.z;
+    /* MathInline_sqrtf written out: sq = MathInline_sqrtf(sq) changes the code (12-27). */
     if (sq > 0.0f) {
         volatile float y;
         double guess = __frsqrte(sq);
@@ -2426,7 +2420,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     }
 }
 
-unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
+unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 */
     int id;
     ItemEffectBus *bus;
     int id2;
@@ -2519,7 +2513,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
 }
-void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
+void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 */
     if (KartItemAudio_IsVoicedItem(this->audio.get(), channel) && victim != this->driver.get()) {
         SoundObj_PlaySE(this->audio.get(), 0xb);
     }

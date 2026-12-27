@@ -106,8 +106,8 @@ char g_titleTextBuf[0x200];
 
 typedef struct TitleEntry {
     int type;
-    char *en;
-    char *jp;
+    const char *jp;
+    const char *en;
 } TitleEntry;
 
 #include "src/game/RankLog_rodata.inc"
@@ -394,21 +394,21 @@ static inline char *NameStr(int name)
         return g_rankLogEmptyText;
     }
     if (isEnglishVersion() == 0) {
-        return g_titleNames[name].en;
+        return g_titleNames[name].jp;
     }
-    return g_titleNames[name].jp;
+    return g_titleNames[name].en;
 }
 
 
-static inline char *TitleStr(int title)
+static inline const char *TitleStr(int title)
 {
     if (title < 0 || title >= 0xBB) {
         return g_rankLogEmptyText;
     }
     if (isEnglishVersion() == 0) {
-        return RankLog_titleEntries[title].en;
+        return RankLog_titleEntries[title].jp;
     }
-    return RankLog_titleEntries[title].jp;
+    return RankLog_titleEntries[title].en;
 }
 
 
@@ -731,11 +731,13 @@ char *get_title_name_global(clRankLog *self)
     return get_title_name(self, g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
+/* fakematch (byte offset): the title row is read by a byte offset.
+ * natural: tbl[title].type. 12-27, lane 1: that changes the code. */
 char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name)
 {
     int off;
     const TitleEntry *tbl;
-    char *tstr;
+    const char *tstr;
 
     if (title < 0 || title >= 0xBB) {
         DebugPrintf("TitleID error %d - game/ranklog.cpp Line.719\n", title);

@@ -36,7 +36,6 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { Vfx
 
 
 
-/* Target-observed field view; live Ghidra types were unavailable. */
 
 
 
@@ -71,7 +70,7 @@ void Effect_Cluster16_Update(DrawEffect *effect);
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_Cluster16_Update(DrawEffect *effect) {
     int i;
@@ -180,7 +179,7 @@ void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec position, float s
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     int freeIndex;
@@ -225,7 +224,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha) {
     if (effect) {
