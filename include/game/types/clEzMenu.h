@@ -33,10 +33,6 @@ struct clEzMenu : clSceneInterface {
     virtual void Destroy() { delete this; }
     virtual void Update();
     virtual void Draw();
-    /* Three additional null vtable slots in the target; original names unknown. */
-    virtual void Slot18() = 0;
-    virtual void Slot1C() = 0;
-    virtual void Slot20() = 0;
     TPLHolder *context;
     G2DSprite *sprites;
     std::auto_ptr<clIntCounter> fade;

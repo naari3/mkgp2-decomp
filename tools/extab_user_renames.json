@@ -3649,8 +3649,7 @@
     "__dt__9G2DSpriteFv": "EffectSlot_dtor",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_TimedFree",
-    "__RTTI__18clCounterInterface": "clCounterInterface_RTTI_806D0000",
-    "@1281": "data_804E5248_data_804E5278"
+    "__RTTI__18clCounterInterface": "clCounterInterface_RTTI_806D0000"
   },
   "src/game/clMslDisp.cpp": {
     "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",

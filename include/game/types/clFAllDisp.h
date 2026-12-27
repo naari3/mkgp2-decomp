@@ -13,7 +13,6 @@ struct clFloatCounter;
 class clFAllDisp {
 public:
     virtual ~clFAllDisp();
-    virtual void _pure() = 0;
     unsigned char visible;
     float x, y;
     std::auto_ptr<clIntCounter> fade;
