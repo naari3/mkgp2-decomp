@@ -33,7 +33,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         state = 0;
     } else {
         clMnSetting_GetInstance()->Reset();
-        if (clMnSetting_GetInstance()->mode == 0) {
+        if (clMnSetting_GetInstance()->mode == GAMEMODE_GP) {
             g_ccClass = CCCLASS_150;
         }
         role = g_localPcbRole;
@@ -193,7 +193,7 @@ void clMnSystem::OnTaskDone(int st) {
             role = clMnSetting_GetInstance()->role;
             if (g_playConfirmed) {
                 if (role > 0) {
-                    mode = 2;
+                    mode = GAMEMODE_VS;
                     clMnSetting_GetInstance()->mode = mode;
                 }
                 state = 3;
@@ -239,13 +239,13 @@ clMnSystem01::clMnSystem01() : task(0) {
     ModelBank_GetInstance();
     ItemModelSet_GetInstance();
     if (g_localPcbRole > 1 || PcbSyncTable_MyFlagIsSet() > 1) {
-        mode = 2;
+        mode = GAMEMODE_VS;
         clMnSetting_GetInstance()->mode = mode;
     } else {
-        mode = 0;
+        mode = GAMEMODE_GP;
         clMnSetting_GetInstance()->mode = mode;
     }
-    if (clMnSetting_GetInstance()->mode == 2) {
+    if (clMnSetting_GetInstance()->mode == GAMEMODE_VS) {
         task = clMnSystem01Battle_Create();
     } else {
         task = clMnSystem01Single_Create();
