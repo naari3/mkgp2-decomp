@@ -1,4 +1,5 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
+#define CLCOUNTERS_INLINE_DTORS
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -39,9 +40,6 @@ extern const float childCurves[18][7][2] = {
 extern const float childOrigins[4][2] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.0f, 40.0f}, {147.0f, 40.0f}};
 extern const float childEffectPositions[2][2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
 extern const float childOffsets[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-extern const char childIntCounterName[] = "clIntCounter";
-extern const char childCounterInterfaceName[] = "clCounterInterface";
-extern const char childFloatCounterName[] = "clFloatCounter";
 static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
     ItemSelectChildEffect *effect = self->effect;
     float sx = effect->scale;
