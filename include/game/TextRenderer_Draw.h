@@ -4,6 +4,7 @@
 /* The text renderer's functions (TextRenderer_Draw.cpp), as defined there. */
 
 #include "game/types/CharEntry.h"
+#include "game/GlyphLookup.h"
 
 struct TextManager;
 
@@ -24,7 +25,7 @@ void TexMgr_Init(void *self);
 void TexMgr_SetPos(struct TextManager *text, float x, float y);
 void TexMgr_SetScale(struct TextManager *text, float sx, float sy);
 void TexMgr_SetTexture(struct TextManager *self, const char *format, ...);
-void TexMgr_SetTextureW(struct TextManager *self, const unsigned short *format, ...);
+void TexMgr_SetTextureW(struct TextManager *self, const void *format, ...);
 void TextRenderer_Draw(void *a, struct TextManager *tm, int layer);
 void *TextRenderer_GetInstance(void);
 
@@ -41,6 +42,9 @@ extern "C" {
 #endif
 
 void CardName_ReleaseTexture(void);
+/* A TextManager *; taken as one, the registers differ from the target. */
+void TextDraw_ReleaseLargeGlyphs(void *text);
+void TextDraw_ReleaseNormalGlyphs(void *text);
 unsigned short CardChar_ToGlyphCode(unsigned short c);
 unsigned short CardChar_ToSjis(unsigned short);
 unsigned short wchar_to_card_char(const unsigned short *);

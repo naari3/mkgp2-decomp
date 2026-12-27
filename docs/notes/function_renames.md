@@ -3898,3 +3898,5 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   game/FlowCardCheckInterface.h.
 - src/game/csAnim_Reset.cpp is in csAnim.cpp: CSAnim_Reset is the member
   clCSAnim::Reset (`Reset__8clCSAnimFv`).
+- src/game/TextDraw_ReleaseGlyphs.cpp and GlyphLookup.c are in
+  TextRenderer_Draw.cpp.

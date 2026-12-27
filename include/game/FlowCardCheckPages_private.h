@@ -47,9 +47,6 @@ struct InputManager *GetInputManager(void);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/SpriteGroupCreate.h"
 void SetSyncTarget(int target); /* clGame.cpp's */
-/* TextDraw_ReleaseGlyphs.cpp's, which has no header of its own */
-void TextDraw_ReleaseLargeGlyphs(TextManager *tm);
-void TextDraw_ReleaseNormalGlyphs(TextManager *tm);
 #include "game/BootDispatcher.h"
 extern unsigned char g_allCupsComplete[4];
 }

@@ -6732,6 +6732,10 @@
     "@719": "@eti_800290A8",
     "@736": "@etb_800176C8",
     "@737": "@eti_800290B4",
+    "@758": "@etb_800176D0",
+    "@759": "@eti_800290C0",
+    "@774": "@etb_800176D8",
+    "@775": "@eti_800290CC",
     "sGlyphTable": "global:g_glyphTable"
   },
   "src/game/TextRow.cpp": {
