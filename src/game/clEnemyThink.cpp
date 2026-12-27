@@ -246,14 +246,14 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     m[13] = y;
     m[14] = z;
     Mtx4x4_TransposeTo4x3(m, matrix);
-    driver.p->hitReaction = this;
+    driver->hitReaction = this;
     if (path) {
         pathId = path->RegisterCarObject(&position.x, &position.y, &position.z, 0, driver.p, -1);
         if (pathId == -1) {
             DebugPrintf("clEnemyThink : entry error.\n");
         }
     }
-    driver.p->SetParticipantIndex(pathId);
+    driver->SetParticipantIndex(pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
     KartTuningEntry *tuning = GetEnemyParam()->GetKartTuningEntry(cup, round, id);
@@ -321,61 +321,61 @@ void clEnemyThink::Update() {
     this->previous.x = this->position.x;
     this->previous.y = this->position.y;
     this->previous.z = this->position.z;
-    if (this->steering.p->IsBlocking()) {
-        this->run.p->SetAccel(0);
+    if (this->steering->IsBlocking()) {
+        this->run->SetAccel(0);
     } else {
-        this->run.p->SetAccel(1);
+        this->run->SetAccel(1);
     }
-    if (this->steering.p->IsDone()) {
-        this->run.p->SetBrake(0);
+    if (this->steering->IsDone()) {
+        this->run->SetBrake(0);
     } else {
-        this->run.p->SetBrake(1);
+        this->run->SetBrake(1);
     }
     DriveBehavior *aux = this->aux.p;
-    float steeringScale = this->steering.p->GetScale();
+    float steeringScale = this->steering->GetScale();
     float auxScale = aux->GetSpeedFactor();
     float scale = auxScale * steeringScale;
     if (scale < 1.0f) {
-        this->run.p->SetSpeedImmediate(this->minSpeed * scale, this->maxSpeed * scale);
+        this->run->SetSpeedImmediate(this->minSpeed * scale, this->maxSpeed * scale);
     } else {
-        this->run.p->AccelInterpolate(this->minSpeed * scale, this->maxSpeed * scale);
+        this->run->AccelInterpolate(this->minSpeed * scale, this->maxSpeed * scale);
     }
     clEnemyRunInterface *physics = this->run.p;
-    physics->SetYawBias(this->aux.p->GetSpeedScale());
+    physics->SetYawBias(this->aux->GetSpeedScale());
     physics = this->run.p;
-    physics->SetTurnStep(this->aux.p->GetAcceleration());
+    physics->SetTurnStep(this->aux->GetAcceleration());
     unsigned char grounded = 0;
-    if (this->steering.p->GetState() == 0 && !this->aux.p->IsNoSpin()) {
+    if (this->steering->GetState() == 0 && !this->aux->IsNoSpin()) {
         grounded = 1;
     }
-    this->run.p->SetGrounded(grounded);
-    this->run.p->SetWarped(0);
+    this->run->SetGrounded(grounded);
+    this->run->SetWarped(0);
     WarpDashMgr *warp = WarpDashMgr_GetInstance(0);
     int zone = WarpZone_FindContaining(warp, this->position.x, this->position.y, this->position.z);
-    if ((zone != -1 && g_cupId == CUP_YI) || zone == this->driver.p->lapSegment) {
+    if ((zone != -1 && g_cupId == CUP_YI) || zone == this->driver->lapSegment) {
         AIPosition exit;
         float angle;
         WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, this->position.x, this->position.y,
                                   this->position.z);
-        this->run.p->SetPosition(&exit.x);
-        this->run.p->AddYaw(angle);
-        this->run.p->RenewLine();
-        this->driver.p->ToggleLapSegment(-1);
-        this->run.p->SetWarped(1);
+        this->run->SetPosition(&exit.x);
+        this->run->AddYaw(angle);
+        this->run->RenewLine();
+        this->driver->ToggleLapSegment(-1);
+        this->run->SetWarped(1);
     }
-    this->run.p->UpdateSmoothing();
+    this->run->UpdateSmoothing();
     physics = this->run.p;
-    physics->AddPush(this->steering.p->GetPush());
+    physics->AddPush(this->steering->GetPush());
     SteerMgr *steering = this->steering.p;
-    steering->SetHold(this->run.p->IsColliding());
-    this->steering.p->Update();
-    this->aux.p->Update();
-    if (this->aux.p->ShouldSpin()) {
-        this->run.p->StartSpin();
+    steering->SetHold(this->run->IsColliding());
+    this->steering->Update();
+    this->aux->Update();
+    if (this->aux->ShouldSpin()) {
+        this->run->StartSpin();
     }
-    ItemEffectBus *bus = this->driver.p->itemBus;
+    ItemEffectBus *bus = this->driver->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
-    this->Collide(this->run.p->GetCollidedKart());
+    this->Collide(this->run->GetCollidedKart());
     KCMatrix mat;
     KCMatrix *world = &mat;
     const float *baseRow = world->m[0];
@@ -385,8 +385,8 @@ void clEnemyThink::Update() {
         world->multiply<const float *&>(*rhs, row);
     }
     *world *= *(KCMatrix *)this->aux->GetMatrix();
-    *world *= *(KCMatrix *)this->run.get()->GetOrientMatrixPtr();
-    Vec3c *pos = this->run.p->GetPositionPtr();
+    *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
+    Vec3c *pos = this->run->GetPositionPtr();
     this->position.x = pos->x;
     this->position.y = pos->y;
     this->position.z = pos->z;
@@ -400,21 +400,21 @@ void clEnemyThink::Update() {
     mat = scaled;
     Vec rotation, bounds, center, velocity;
     HalfStep(this, velocity);
-    PSMTXMultVec((const float(*)[4])this->driver.p->GetKartRootMtx(), &sKartCentreOffset, &center);
+    PSMTXMultVec((const float(*)[4])this->driver->GetKartRootMtx(), &sKartCentreOffset, &center);
     PSVECAdd(&center, &velocity, &center);
     bounds = sKartBounds;
     PSVECScale(&bounds, &bounds, this->fa4);
-    float z = this->driver.p->GetJObjRootIfReady()->GetJObjRotationZ();
-    float heading = this->run.p->GetHeading();
-    rotation.x = this->driver.p->GetJObjRootIfReady()->GetJObjRotationX();
+    float z = this->driver->GetJObjRootIfReady()->GetJObjRotationZ();
+    float heading = this->run->GetHeading();
+    rotation.x = this->driver->GetJObjRootIfReady()->GetJObjRotationX();
     rotation.y = heading;
     rotation.z = z;
-    this->extra.p->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
-    this->run.p->SetCollidedObject(this->extra.p);
+    this->extra->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
+    this->run->SetCollidedObject(this->extra.p);
     Mtx4x4_TransposeTo4x3(&mat, this->matrix);
-    float speed = this->run.p->GetSpeed();
-    float angular = this->run.p->GetAngularVelocity();
-    this->driver.p->ItemStateMachine_Timed(0, angular, speed);
+    float speed = this->run->GetSpeed();
+    float angular = this->run->GetAngularVelocity();
+    this->driver->ItemStateMachine_Timed(0, angular, speed);
     Vec offset;
     TornadoEffect *tornado = UpdateTerrainColors(this, mat);
     const Vec *offsetData = &sKartAttachOffset;
@@ -432,9 +432,9 @@ void clEnemyThink::Update() {
     ItemEffectBus_TickTornadoCooldown(bus);
     if (GetEnemyParam()->IsDebugTextOn()) {
         int row = this->kartId + 0x14;
-        float s = this->run.p->GetSpeed() / 1000.0f / 10.0f;
-        int a = this->run.p->GetPath();
-        int b = this->run.p->GetWaypointIndex();
+        float s = this->run->GetSpeed() / 1000.0f / 10.0f;
+        int a = this->run->GetPath();
+        int b = this->run->GetWaypointIndex();
         OverlayText(1, 1, row, "GRID %d: speed %6.2f(km/h) line %d-%d", this->kartId, a, b, s);
     }
 }
@@ -444,10 +444,10 @@ extern "C" {
 void clEnemyThink::Render(int arg) {
     if (path != 0) {
         KartItem_DispatchEffectRenderByState(tornado.p);
-        driver.p->RenderTimed(1, arg);
+        driver->RenderTimed(1, arg);
         KartItem_EndRenderOverride(tornado.p);
         KartItem_FlushRenderIfReady(tornado.p);
-        driver.p->RenderTimed(2, arg);
+        driver->RenderTimed(2, arg);
         KartItem_FlushPendingRender(tornado.p);
         TornadoEffect_SubmitRender(tornado.p);
     }
@@ -543,8 +543,8 @@ void clEnemyThink::SetItemRestore(int enable) {
 
 void clEnemyThink::SetItemTarget(void *target) {
     if (item.p != 0) {
-        if (!aux.p->IsItemLocked()) {
-            item.p->SetTarget((unsigned int)target);
+        if (!aux->IsItemLocked()) {
+            item->SetTarget((unsigned int)target);
         }
     }
 }
@@ -577,7 +577,7 @@ void clEnemyThink::SetMatrixYaw(float v) {
 
 /* 0x801E68B4: an item hits this kart */
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
-    ItemEffectBus *bus = driver.p->itemBus;
+    ItemEffectBus *bus = driver->itemBus;
     int item = itemObj->kind;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) {
         return 0;
@@ -618,14 +618,14 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
         TornadoEffect_SetPrimaryItemVisual(tornado.p, item, 1);
-        run.p->SetItemHitMode(1);
+        run->SetItemHitMode(1);
         return 1;
     case 2:
         ItemDegu(this)->Cancel();
         break;
     }
-    steering.p->ApplyItemHit(item, itemObj);
-    aux.p->QueueItemReaction(item);
+    steering->ApplyItemHit(item, itemObj);
+    aux->QueueItemReaction(item);
     KartItemAudio_PlaySEByItemId(audio.p, item);
     return 1;
 }
@@ -634,7 +634,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 /* The kart this controller drives, and a kart's item bus. Collide reaches
  * the bus through both, twice: the compiler then shares the driver pointer
  * but reads the bus again for `nextTarget = other` (`lwz r5, 0x304(r7)`), as
- * the target does. With the two reads written out (`driver.p->itemBus`, with
+ * the target does. With the two reads written out (`driver->itemBus`, with
  * or without a local) the bus pointer is shared as well, one instruction
  * short; that form was held by `#pragma opt_common_subs off` until 12-24. */
 static inline KartDriver *ThinkDriver(clEnemyThink *think) { return think->driver.p; }
@@ -676,7 +676,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     position.y += dy;
     position.z += dz;
     if (((status->mask & 0x20000000) != 0)) {
-        steering.p->ForcePosture(2);
+        steering->ForcePosture(2);
     }
     return 1;
 }
@@ -705,7 +705,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
 }
 
 int clEnemyThink::CancelItem() {
-    int result = driver.p->CancelIfNotForced();
+    int result = driver->CancelIfNotForced();
     ItemDegu(this)->Cancel();
     return result;
 }
@@ -720,7 +720,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     ItemDegu(this)->SetItem(itemId, 0);
     KartAudioChannel_PlayVoice(audio.p, 9);
     if (kyuusyuuTimer > 0) {
-        ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, ITEM_KYUUSYUU_KINOKO);
+        ItemEffectBus_ApplyItemEventClear(driver->itemBus, ITEM_KYUUSYUU_KINOKO);
         TornadoEffect_ClearItemVisual(tornado.p, ITEM_KYUUSYUU_KINOKO);
         category = -1;
         kyuusyuuTimer = 0;
@@ -751,7 +751,7 @@ void clEnemyThink::UpdateItemEffects() {
             this->restoreItem = 0;
         }
     }
-    bus = this->driver.p->itemBus;
+    bus = this->driver->itemBus;
     if (this->cooldown > 0) {
         --this->cooldown;
         ItemEffectBus_OrMask(bus, 0x80000000000000ULL);
@@ -759,7 +759,7 @@ void clEnemyThink::UpdateItemEffects() {
         ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
     }
     ItemDegu(this)->Tick();
-    bus = this->driver.p->itemBus;
+    bus = this->driver->itemBus;
     catalog = EnemyItemTable_Get();
     category = ItemDegu(this)->GetEffectCategory();
     if (this->category != category) {
@@ -817,10 +817,10 @@ void clEnemyThink::UpdateItemEffects() {
             ResetEffects(this, -1);
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_DASH_KINOKO);
             TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_DASH_KINOKO, 1);
-            this->run.p->SetItemHitMode(1);
+            this->run->SetItemHitMode(1);
             break;
         case 24:
-            this->steering.p->ClearItem();
+            this->steering->ClearItem();
             this->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_SPECIAL_COIN_M);
             TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_SPECIAL_COIN_M, 1);
@@ -875,7 +875,7 @@ void clEnemyThink::UpdateItemEffects() {
             this->fa4 = 1.0f;
             this->category = -1;
         }
-        this->run.p->SetScale(this->fa4);
+        this->run->SetScale(this->fa4);
     }
     EffectTimer_Expire(this, bus, this->specialCoinTimer, ITEM_SPECIAL_COIN_M);
     EffectTimer_Expire(this, bus, this->starTimer, ITEM_SUPER_STAR);
@@ -926,13 +926,13 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     *a = 0.0f;
     *b = 0.0f;
     *c = 0.0f;
-    if (driver.p->goalReached == 1) {
+    if (driver->goalReached == 1) {
         return 0;
     }
     if (item.p == 0) {
         return 0;
     }
-    if (aux.p->IsItemLocked()) {
+    if (aux->IsItemLocked()) {
         return 0;
     }
     current = category;

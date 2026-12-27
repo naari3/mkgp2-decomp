@@ -10,7 +10,6 @@
 extern "C" {
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
-#include "game/types/NokoNoko.h"
 #include "game/types/Quad.h"
 #include "game/types/SpawnRow.h"
 
@@ -305,8 +304,6 @@ void NokoNoko::Update() {
 
 extern double atan2(double y, double x);
 
-/* SDK and C library prototypes; see the note above */
-extern double atan2(double, double);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_SpawnWithDescriptor(int, Vec *);
 static inline void DrawEffect_SpawnWithDescriptor_ByValue(int kind, Vec pos) { DrawEffect_SpawnWithDescriptor(kind, &pos); }
@@ -557,7 +554,6 @@ void NokoNoko_UpdateAll(void) {
     }
 }
 
-extern struct clNormal3D *g_nokonokoModels[4];
 /* SDK and C library prototypes; see the note above */
 extern unsigned int OSGetTick(void);
 #include "game/MemoryManager_Alloc.h"
@@ -597,7 +593,6 @@ void NokoNoko_Shutdown(void) {
 } /* extern "C" */
 /* Observed allocation sizes; external constructors own unobserved fields.
  * Automatic new-expression cleanup replaces the old manual exception tables. */
-#include "game/types/SpawnRow.h"
 extern "C" {
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];

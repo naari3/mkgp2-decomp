@@ -8,8 +8,8 @@
 #include "game/types/clResultType02.h"
 extern "C" {
 extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
-void CupRoundTable_GetInstance(); void CardSession_Reset();
-void SetKartVariantOnPlayer(PlayerData *,int);
+#include "game/CardSession.h"
+#include "game/PlayerData.h"
 }
 struct clResult : clJobRunner {
     virtual int Update();
@@ -22,8 +22,8 @@ struct clResult : clJobRunner {
         mode=0; scene=0;
         display=new CreditHud(0);
         CupRoundTable_GetInstance(); CardSession_Reset();
-        g_playerData.SetVariant(g_characterId);
-        SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
+        g_playerData.SetLastCharacter(g_characterId);
+        PlayerData_SetLastKart(&g_playerData,g_kartVariant);
         (RoundResult_GetInstance())->UpdateShowResult();
         g_continueChosen=0; g_continueAfterGpClear=0; g_continueAsBattleGuest=0;
         if(g_gameMode==GAMEMODE_GP) mode=0; else if(g_gameMode==GAMEMODE_TA) mode=1; else mode=2;

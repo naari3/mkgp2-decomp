@@ -20,6 +20,7 @@ void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_InitSystem(void);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_ResetAll(void);
+void ResEntry_ReleaseAll(void);
 #if defined(SPRITEHANDLE_ACTIVE_UCHAR)
 /* clRubStar and Sprite.cpp truncate the flag at the call, as the
  * definition's unsigned char asks; they define SPRITEHANDLE_ACTIVE_UCHAR. */

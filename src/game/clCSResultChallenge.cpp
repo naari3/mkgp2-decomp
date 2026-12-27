@@ -32,7 +32,6 @@ struct InputManager;
 #include "game/LUT_Trig.h"
 /* MSL's <stdlib.h> is not on the game units' include path */
 int rand(void);
-extern void CardName_ReleaseTexture();
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
 #include "game/Debug.h"

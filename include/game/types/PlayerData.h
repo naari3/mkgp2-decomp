@@ -72,8 +72,8 @@ struct PlayerData {
     /* 0x1B0 */ unsigned char writeLocTest; /* PlayerData::Construct's locTest (the card-create pages' LOC TEST row): no plays left, no rewards; the next write saves the card as version 0, a location test card, and clears it */
     /* 0x1B1 */ unsigned char titleName; /* third TitleDecode output */
     /* 0x1B4 */ int coinMilage; /* COIN_MILAGE_TAG */
-    /* 0x1B8 */ signed char variant; /* LAST_CHARA_TAG */
-    /* 0x1B9 */ signed char kartVariant; /* LAST_KART_TAG */
+    /* 0x1B8 */ signed char lastCharacter; /* LAST_CHARA_TAG: the character last played (enum CharacterId) */
+    /* 0x1B9 */ signed char lastKart; /* LAST_KART_TAG: the kart variant last played (g_kartVariant, 0..3; the card keeps bit 0) */
     /* 0x1BA */ unsigned char cupRank[3][8]; /* RESULT-GP-50/100/150-xx */
     /* 0x1D4 */ unsigned int lastClearCupClass; /* LAST-CLEAR-CUP-CLASS-TAG */
     /* 0x1D8 */ unsigned char lastClearCupUra; /* LAST-CLEAR-CUP-URA-TAG (round >= 4) */
@@ -90,7 +90,7 @@ struct PlayerData {
     void SetMissGp();
     void GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana, int unused);
     void IncPlayCount();
-    void SetVariant(int v);
+    void SetLastCharacter(int character); /* out of range (0..12) stores 0 */
     void IncStreak();
     int GetCupRank(int cc, int cup);
     unsigned char IsCupCleared150(int cup, int ura);

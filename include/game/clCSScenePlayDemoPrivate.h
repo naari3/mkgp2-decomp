@@ -12,21 +12,15 @@
 #include "game/types/reg_args.h"
 #include "game/clItemBoxManager.h"
 #include "game/LapBanner.h"
-#include "game/RaceContext.h"
 
 #include "game/mapeffect/WeatherSystem.h"
 
 #include "game/clsound/ClSound.h"
 
-
 // This caller passes the full integer alpha, before the callee narrows it.
 #define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
 #include "game/DemoKartScene.h"
-#include "game/clItemBoxManager.h"
 #include "game/types/clItemBoxManager.h"
-#include "game/LakituStart.h"
-#include "game/LapBanner.h"
-#include "game/Scene3D.h"
 #undef DebugDraw_ScreenFill
 
 extern "C" {
@@ -51,7 +45,6 @@ void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 #include "game/singleton/ItemBoxManager.h"
 #include "game/singleton/ScreenEffect.h"
 
-
 /* What Path_LookupCheckpointOffset returns: a path point, position at +4. */
 struct PathCheckpoint { int pad0; float x, y, z; };
 
@@ -68,7 +61,6 @@ struct KartDriver;
 float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, int);
 unsigned char IsRaceStarted();
 #include "game/car.h"
-#include "game/ItemSelect.h"
 #include "game/ThinkBoxCreate.h"
 PathCheckpoint *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
 void Jyugemu_ReverseFlag_SetState(void *, int);
@@ -76,7 +68,6 @@ void CollisionMgr_Update(void *);
 void PathManager_UpdateAll(struct PathManager *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
-#include "game/TransitionEffect.h"
 #include "game/ISESlot.h"
 
 int GetKartSlotCharId(int);
@@ -111,13 +102,11 @@ extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_ka
 extern DemoRaceLimits DEMO[8][6];
 extern float g_currentLapTime, g_lapBonusTimeDelta;
 void SpriteHandle_ResetAll();
-#include "game/types/reg_args.h"
 void EnemyItemDegu_ResetItemCycle();
 void ReplayRandCursor_Reset(REG_ARGS1(void *)); /* the callee ignores its parameter */
 void srand(unsigned int seed);
 void Rand_SetSeedDebug(int);
 unsigned char RandSeedDebug_SetEnable(unsigned char);
-#include "game/clGame.h"
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
@@ -135,9 +124,7 @@ void HSD_FObjForceLinearInterp(int);
 void SetLocalPcbRole(int);
 void RankSlot_ResetAll();
 void RaceScene_ClearPlayerSlotPointers();
-#include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
-#include "sysdolphin/baselib/lobj.h"
 void CoinSystem_Init(int, int);
 float GetCourseStartYaw();
 struct KartDriver;

@@ -8,7 +8,7 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clRom.h"
-#include "game/types/TerrainGrid.h"
+#include "game/Terrain.h"
 
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_DObj.h"
@@ -24,7 +24,6 @@ int g_romActiveCount;     /* live count */
 int g_romActiveCountPeak; /* peak count */
 unsigned char g_resourceLoadingFlag;
 #include "game/clPlaneHitManager.h"
-extern CollisionGlobals g_collisionData; /* defined in Terrain.c (the fable thread's unit); game/Terrain.h does not declare it yet */
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *a, const char *b);
 #include "game/DVDLoad.h"

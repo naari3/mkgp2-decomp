@@ -43,7 +43,7 @@ struct TerrainStepper {
         samples[index].onTriangle = Terrain_FindTriangleAtPosition(this, x, y, z);
     }
 
-    ~TerrainStepper() {} /* out of line: TerrainStepper_Dtor */
+    ~TerrainStepper();
 #endif
 };
 

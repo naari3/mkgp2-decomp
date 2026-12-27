@@ -21,9 +21,8 @@ struct InputManager;
 #include "game/InputMgr.h"
 #define SPRITEHANDLE_ALPHA_INT /* as SpritePairOwner.h above */
 #include "game/SpriteHandle.h"
-void SetKartVariant(int);
-void CardSession_Reset();
-void ResEntry_ReleaseAll();
+#include "game/CardSession.h"
+void SetKartVariant(int); /* clGame.cpp's (see the note on clGame.h below) */
 #include "game/clRom.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"

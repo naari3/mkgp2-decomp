@@ -38,7 +38,6 @@ extern "C" const Vec2f kWobbleAmplitude[3] = {
 
 #include "game/types/TPLHolder.h"
 
-
 extern "C" {
 extern const SlotDesc kMarkerSlots[4];
 }
@@ -75,7 +74,6 @@ struct SharedEffect {
     }
 };
 
-
 /* EffectHandle::Draw, the first function of the unit (0x8017218C; was
  * HomingTarget_Draw.cpp). */
 void EffectHandle::Draw() {
@@ -88,13 +86,6 @@ void EffectHandle::Draw() {
  * the marker is pushed to its shared sprite slot (position, scale, rotation,
  * color) and drawn.
  */
-
-
-
-
-
-
-
 
 extern "C" {
 SharedEffect *g_homingSharedEffect;
@@ -184,17 +175,11 @@ void SharedRef::Draw() {
  * wobble offsets and the zero initializer of the screen position).
  */
 
-
-
-
-
-
 inline void SharedRef::SetPos(float x, float y, float z) {
     pos.x = x;
     pos.y = y;
     pos.z = z;
 }
-
 
 extern "C" {
 #include "game/clGame.h"
@@ -221,7 +206,6 @@ void EffectHandle::Update() {
 }
 
 }
-
 
 /* Homing-target marker animation. Constants and colors are owned by adjacent TUs. */
 static inline float Interpolate(const float &from, const float &to, float t) {
@@ -404,9 +388,6 @@ void SharedRef::Update() {
  * tools/extab_user_renames.json.
  */
 
-
-
-
 inline void SharedRef::SetActive(unsigned char on) {
     if (active != on) {
         active = on;
@@ -416,7 +397,6 @@ inline void SharedRef::SetActive(unsigned char on) {
         }
     }
 }
-
 
 inline void SharedRef::Arm() {
     if (id == PHASE_OFF) {
@@ -454,9 +434,6 @@ inline SharedRef::~SharedRef() {
         g_homingSharedEffectRefs = 0;
     }
 }
-
-
-
 
 #include "game/types/HomingMarker.h"
 
@@ -629,7 +606,6 @@ int HomingMarker::Start() {
     }
     return 1;
 }
-
 
 HomingMarker::~HomingMarker() {
     delete ref;

@@ -90,13 +90,11 @@ CupName g_cupNames[9] = {
 #include "game/clGame.h"
 #include "game/PlayerDataCard.h"
 
-
 /* === clFlowCup::Update === */
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/MenuInputEnable.h"
 #include "game/PlayerData_AllCupsCleared3rd.h"
-
 
 const CupSide g_cupArrowPositions[8] = {
     { 52.0f, 192.0f, -130.0f, 132.0f, 192.0f, -50.0f },
@@ -189,8 +187,6 @@ static inline int GetRound(clFlowCup *self) {
 /* === .data 0x8049AD58..0x8049AE70 (owned by this TU) === */
 
 }
-
-
 
 clFlowCup::clFlowCup() {
     int i;
@@ -718,11 +714,6 @@ void clFlowCup::Draw() {
 }
 
 /* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
-#include "game/sprite/Sprite.h"
-#include "game/types/Sprite.h"
-extern "C" {
-#include "game/clGame.h"
-}
 
 /* Plain static helpers: each is generated on its own (in reverse source
  * order under -inline deferred), which is what puts their constants in the
@@ -840,7 +831,6 @@ unsigned char clFlowCup::TickSlot(int index) {
     return 1;
 }
 
-#include "game/types/PlayerData.h"
 /* Figure flow round availability, 801C64DC: which rounds of the cup page are
  * open. Under -inline deferred it is generated last, so it comes first in
  * .text. */

@@ -24,7 +24,6 @@ extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-#include "game/types/clCSSceneCardBrowse.h"
 
 #include "game/clMnBackTask.h"
 extern "C" {
@@ -54,7 +53,6 @@ class clRankLog;
 /* The TU .rodata 0x803678D8..0x80367F68: shared curve, color and layout
  * tables, followed by the scene text pool. */
 #include "game/speed_curves.h"
-#include "game/SpriteHandle.h"
 #include "game/InputButtons.h"
 #include "game/singleton/RankLog.h"
 
@@ -190,7 +188,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     badge->SetPos(77.0f,453.0f);
     prompt = new clCSPartsPedal;
     item = new clCSPartsHandle(0);
-    character = (signed char)player->variant;
+    character = (signed char)player->lastCharacter;
     camera = player->camera;
     volume = player->volume;
     if (character >= CHARA_COUNT) character = 0;

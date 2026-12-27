@@ -83,8 +83,6 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 /* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
  * (CourseIcon *), so this file keeps a void * view and cannot include
  * SpriteHandle.h (PreloadResource below comes from it too). */
-extern "C" {
-}
 #include "game/clFlowCourse_Update_private.h"
 namespace course_update {
 
@@ -92,7 +90,6 @@ namespace course_update {
 
 typedef course_rows::RowLayout CourseLayout;
 struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
-#include "game/types/CourseSelectEntry.h"
 #include "game/types/clInputInterface.h"
 /* Shared constant pool, 8039B990..8039BF3C. The leading three scales and
  * eighteen seven-key XY curves are also read by the course slot helpers.
@@ -168,7 +165,6 @@ extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int, int);
-#include "game/InputMgr.h"
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
@@ -186,7 +182,6 @@ static inline void SetSpritePosition(Sprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
 }
-
 
 static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
     unsigned char alpha = (unsigned char)(int)(255.0f*a);
@@ -270,7 +265,6 @@ static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
 }
-
 
 inline CoursePulse::CoursePulse() {
     active = 0; flag = 0; timer = 0;

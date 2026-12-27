@@ -4,12 +4,17 @@
 #include "game/types/clResult.h"
 #include "game/types/InputState.h"
 #include "game/clMnLabel.h"
+#include "game/sprite/Sprite.h"
 extern "C" {
-void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void SpriteSystem_End(int); void CardSession_Step();
 #include "game/clFlowItem.h"
-void CupRoundTable_Destroy(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
-void clMnSetting_Destroy(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
-void FlashFx_Destroy(); void PreviewLight_Release(); void CardName_ReleaseTexture(); void TaPassword_ClearSavedText();
+#include "game/KartPreview.h"
+#include "game/clMnSetting.h"
+#include "game/clMnPopup.h"
+#include "game/clMnYesNoWindow.h"
+#include "game/PreviewLight.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/bitread/TaPassword.h"
+void FlashFx_Destroy(); /* FlashFx.cpp's; its header, types/FlashFx.h, is the class's (CreditHud.h) */
 #include "game/PlayStats.h"
 }
 extern "C" clResult *clResult_Create() { return new clResult; }

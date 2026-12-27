@@ -179,7 +179,7 @@ clEzTop::~clEzTop() {
         g_raceCounter = 1;
         SetTableVariant(2);
     }
-    g_playerData.variant = character;
+    g_playerData.lastCharacter = character;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }

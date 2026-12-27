@@ -156,10 +156,6 @@ void clFlowEntry::Draw() {
 #include "game/types/reg_args.h"
 typedef clInputInterface InputPlayer;
 
-extern "C" {
-#include "game/InputMgr.h"
-}
-
 /* Update calls this and does not inline it: the unit is built with
  * -inline deferred,noauto, so only functions marked inline are inlined. */
 int clFlowEntry::Poll() {

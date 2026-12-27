@@ -34,7 +34,6 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
 #include "game/clsound/ClSound.h"
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
-#include "game/types/ClStream.h"
 ClStream g_ClStreams[5];
 unsigned char g_ClStream_Initialized;
 unsigned char g_clStreamAttractMode;
@@ -217,7 +216,6 @@ void ClStream::FillChunk() {
     }
 }
 
-
 int ClStream_IsActive(unsigned int i) {
     if (!g_ClStream_Initialized) {
         return 0;
@@ -258,10 +256,6 @@ int ClStream_SetVolume(unsigned int i, unsigned char vol) {
     }
     return 1;
 }
-
-/* MusyX, see the note above sndStreamMixParameter */
-extern void sndStreamMixParameter(unsigned int stid, unsigned char vol, unsigned char pan, unsigned char span, unsigned char fxvol);
-extern void sndStreamDeactivate(unsigned int stid);
 
 static inline void StopStream(ClStream *s) {
     if (s->state != CLSTREAM_IDLE) {
@@ -319,10 +313,6 @@ int ClStream_FadeOut(unsigned int index, unsigned char speed) {
     }
     return 1;
 }
-
-
-/* dolphin/os.h needs the MSL C headers too */
-extern int OSRestoreInterrupts(int level);
 
 static inline void Lock(void) {
     if (g_ClStream_LockDepth++ == 0) {
@@ -403,7 +393,6 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char rate)
     return i;
 }
 
-
 int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
     unsigned int i;
     ClStream *s;
@@ -429,13 +418,11 @@ int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
     return i;
 }
 
-
 void ClStream_SetAttractMode(unsigned char v) {
     if (g_clStreamAttractMode != v) {
         g_clStreamAttractMode = v;
     }
 }
-
 
 void ClStream_SetBus1Volume(unsigned char v) {
     if (g_clStreamBus1Volume != v) {
@@ -443,20 +430,17 @@ void ClStream_SetBus1Volume(unsigned char v) {
     }
 }
 
-
 void ClStream_SetBus0Volume(unsigned char v) {
     if (g_clStreamBus0Volume != v) {
         g_clStreamBus0Volume = v;
     }
 }
 
-
 void ClStream_SetAttractVolume(unsigned char v) {
     if (g_clStreamAttractVolume != v) {
         g_clStreamAttractVolume = v;
     }
 }
-
 
 void ClStream_SetGameVolume(unsigned char v) {
     if (g_clStreamGameVolume != v) {
@@ -487,7 +471,6 @@ void ClStream_Shutdown(void) {
     }
     g_ClStream_Initialized = 0;
 }
-
 
 /* MusyX, see the note above sndStreamMixParameter */
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,

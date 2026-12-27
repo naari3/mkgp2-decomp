@@ -78,9 +78,9 @@ static inline float RandomParam(clWCSnow *o, float lo, float hi) {
 
 /* fakematch (byte offset): the flakes are walked by a byte offset kept
  * beside the index.
- * natural: q = &o->particles[j]. 12-27, lane 2: that changes Update by 92
- * lines. 12-27, lane 1: o->particles[j] written out at every use, with no
- * pointer, is further off (202 lines; the frame grows by 0x10). */
+ * natural: `p = &particles[i]` in a loop of Update itself, which is one
+ * instruction off (docs/thread_tips.md, "An array walked by an offset that is
+ * copied from the index"). */
 static inline void UpdateParticles(clWCSnow *o, float motion) {
     {
         int j;

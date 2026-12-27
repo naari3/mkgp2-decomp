@@ -8,6 +8,7 @@ extern "C" {
 #endif
 
 void *PathFollower_EnsureAuxAlloc(void);
+void PathFollower_ReleaseAuxAlloc(void);
 
 #ifdef __cplusplus
 }

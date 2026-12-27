@@ -116,15 +116,15 @@ extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* Kart
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
-extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard); /* the clPlayCamera view of ShadowBillboard.c, as above; defined returning int */
+extern unsigned char PlayCamera_IsRenderReady(clPlayCamera *billboard); /* the clPlayCamera view of ShadowBillboard.c, as above; defined returning int */
 /* ShadowBillboard.c, seen as this unit's clPlayCamera: game/ShadowBillboard.h takes a ShadowBillboard * (and Tick a LineCam *), which this unit does not build with */
-extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);
-extern void ShadowBillboard_SetHeightOffset(clPlayCamera *bb, float v);
-extern void ShadowBillboard_SetTargetSaturation(clPlayCamera *, float);
-extern void ShadowBillboard_SetFixedPosition(clPlayCamera *bb, Vec3c *vec);
-extern void ShadowBillboard_StepSimple(clPlayCamera *, void *, int);
-extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
-extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
+extern void PlayCamera_SetHoldMode(clPlayCamera *bb, int mode);
+extern void PlayCamera_SetHeightOffset(clPlayCamera *bb, float v);
+extern void PlayCamera_SetTargetSaturation(clPlayCamera *, float);
+extern void PlayCamera_SetFixedPosition(clPlayCamera *bb, Vec3c *vec);
+extern void PlayCamera_StepSimple(clPlayCamera *, void *, int);
+extern void PlayCamera_Tick(clPlayCamera *, void *, int);
+extern void PlayCamera_TriggerSpinFlash(clPlayCamera *);
 #include "game/Tachometer.h"
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
 #ifdef __MWERKS__
@@ -636,7 +636,7 @@ inline void ItemEffectLane::Clear(clCarObject *owner, struct EffectSteering *ste
         ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, id);
         EffectState_ReleaseAndClear(steering);
         EffectSpeed_Stop(speed);
-        ShadowBillboard_SetHeightOffset(owner->camera.p, 0.0f);
+        PlayCamera_SetHeightOffset(owner->camera.p, 0.0f);
         itemId = -1;
         timer = -1;
         desc = 0;
@@ -989,7 +989,7 @@ inline int ItemStateBlock::UpdateCurItem() {
         return CAR_EFFECT_NONE;
     }
     if (guard->PruneIfDeadAndReport() == 0) {
-        ShadowBillboard_SetHoldMode(owner->camera.p, 0);
+        PlayCamera_SetHoldMode(owner->camera.p, 0);
         CancelCurItem();
         return CAR_EFFECT_ENDED;
     }
@@ -1309,7 +1309,7 @@ void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size
     unsigned char b;
 
     if (this->stateBlock->guard.get()->IsActive() == 1) {
-        ShadowBillboard_StepSimple(this->camera.get(), lineCam, worldObj);
+        PlayCamera_StepSimple(this->camera.get(), lineCam, worldObj);
     } else {
         mv = this->movement.get();
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
@@ -1325,8 +1325,8 @@ void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size
             sel = 1.5f;
         }
         bb = this->camera.get();
-        ShadowBillboard_SetTargetSaturation(bb, Saturate_Double(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
-        ShadowBillboard_Tick(this->camera.get(), lineCam, worldObj);
+        PlayCamera_SetTargetSaturation(bb, Saturate_Double(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
+        PlayCamera_Tick(this->camera.get(), lineCam, worldObj);
         g_raceCamera->SetViewport(
             this->movement->orientation.m[3][0], this->movement->orientation.m[3][1], this->movement->orientation.m[3][2],
             this->movement->orientation.m[2][0], this->movement->orientation.m[2][1], this->movement->orientation.m[2][2]);
@@ -2092,7 +2092,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi */
     if (this->coinJumpEnabled == 0 || this->isPlayer == 0 ||
-        ShadowBillboard_IsRenderReady(this->camera.get()) == 1) {
+        PlayCamera_IsRenderReady(this->camera.get()) == 1) {
         if (this->kartSlot == 4) {
             TornadoEffect_SetSecondaryVisualState(this->tornado.get(), 10, 0);
         }

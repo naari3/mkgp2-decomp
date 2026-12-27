@@ -85,9 +85,6 @@ extern "C" clFlow *clFlow_Create(void) {
 }
 
 extern "C" {
-#include "game/types/CourseSelectEntry.h"
-
-#include "game/types/CupCourseEntry.h"
 
 extern CourseSelectEntry g_courseSelectEntries[];
 extern CupCourseEntry g_cupCourseEntries[][8];
@@ -365,8 +362,6 @@ clFlow::clFlow() {
 extern "C"{
 extern Sprite *g_flowTimerDigitSprites[3];
 extern Sprite *g_flowTimerRingSprites[4];
-extern "C" InputState *g_pInputState;
-void FlowCoinDisplay_Show(int player);
 }
 clFlow::~clFlow() {
     ReleaseResource(0x186E);
@@ -419,7 +414,6 @@ C_REGION_BEGIN
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
 C_REGION_END
-#include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
 extern "C"{
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
@@ -653,8 +647,6 @@ C_REGION_BEGIN
 
 /* ==== clFlow::Draw (0x801B8BD8) ==== */
 C_REGION_END
-#include "game/FlowScene.h"
-#include "game/SpritePairOwner.h"
 void clFlow::Draw() {
     if (g_flowBgSprite) g_flowBgSprite->Draw();
     if (g_flowBannerSprite) g_flowBannerSprite->Draw();
@@ -1064,9 +1056,6 @@ int FlowTimer_UpdateDigits(void) {
 
 C_REGION_END
 
-#include "game/SpritePairOwner.h"
-
-
 extern "C" void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
     if (player == -1 && g_flowCoinSprite == 0) return;
@@ -1120,21 +1109,17 @@ void PlaySelectChangeSE(void) {
     SoundMgr_Play(5);
 }
 
-
 void PlayCursorMoveSE(void) {
     SoundMgr_Play(6);
 }
-
 
 void PlayDecideSE(void) {
     SoundMgr_Play(8);
 }
 
-
 void PlayKeyPressSE(void) {
     SoundMgr_Play(9);
 }
-
 
 void PlayNameDecideSE(void) {
     SoundMgr_Play(8);
@@ -1193,7 +1178,6 @@ void PlayCourseNameVoice(unsigned int course) {
     }
     SoundMgr_Play(id);
 }
-
 
 void StartScreenFade(float duration) {
     if (g_screenFadeIn == 0) {

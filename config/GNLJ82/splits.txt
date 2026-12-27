@@ -98,9 +98,6 @@ game/clNormal3D.cpp:
 	.rodata     start:0x802E9780 end:0x802E9800
 	.sdata2     start:0x806D2340 end:0x806D2380
 
-game/autodata/sdata2_806D2380.c:
-	.sdata2     start:0x806D2380 end:0x806D23B0
-
 game/clRom.cpp:
 	extab       start:0x80005BC0 end:0x80005C18
 	extabindex  start:0x8001F814 end:0x8001F880
@@ -108,33 +105,22 @@ game/clRom.cpp:
 	.rodata     start:0x802E9800 end:0x802E9828
 	.sbss       start:0x806D0FE0 end:0x806D0FF8
 
-game/autodata/rodata_802E9828.c:
-	.rodata     start:0x802E9828 end:0x802E9838
-
 game/CollisionFile_FixupPointers.c:
 	.text       start:0x80035220 end:0x80035268
 
-game/Terrain.c:
-	extab       start:0x80005C18 end:0x80005C90
-	extabindex  start:0x8001F880 end:0x8001F8D4
-	.text       start:0x80035268 end:0x80036988
+game/Terrain.cpp:
+	extab       start:0x80005C18 end:0x80005C98
+	extabindex  start:0x8001F880 end:0x8001F8E0
+	.text       start:0x80035268 end:0x800369C4
+	.rodata     start:0x802E9828 end:0x802E9838
 	.sdata      start:0x806CED58 end:0x806CED60
-
-game/TerrainStepperDtor.c:
-	extab       start:0x80005C90 end:0x80005C98
-	extabindex  start:0x8001F8D4 end:0x8001F8E0
-	.text       start:0x80036988 end:0x800369C4
+	.sdata2     start:0x806D2380 end:0x806D23B0
 
 game/QuadFrame.cpp:
-	extab       start:0x80005C98 end:0x80005CA8
-	extabindex  start:0x8001F8E0 end:0x8001F8F8
-	.text       start:0x800369C4 end:0x80036E40
+	extab       start:0x80005C98 end:0x80005CB0
+	extabindex  start:0x8001F8E0 end:0x8001F904
+	.text       start:0x800369C4 end:0x80036E7C
 	.sdata2     start:0x806D23B0 end:0x806D23D8
-
-game/Vec3cDtor.c:
-	extab       start:0x80005CA8 end:0x80005CB0
-	extabindex  start:0x8001F8F8 end:0x8001F904
-	.text       start:0x80036E40 end:0x80036E7C
 
 game/StrPcbDevice.cpp:
 	extab       start:0x80005CB0 end:0x80005D7C
@@ -3786,17 +3772,13 @@ game/MapAnim.cpp:
 game/MnCardRenew.cpp:
 	extab       start:0x8001CF90 end:0x8001D09C
 	extabindex  start:0x8002B094 end:0x8002B10C
-	.text       start:0x80241C1C end:0x80242DE0
+	.text       start:0x80241C1C end:0x80242DEC
+	.ctors      start:0x802E895C end:0x802E8960
 	.rodata     start:0x803EEF00 end:0x803EF5B0
 	.data       start:0x804EE6D8 end:0x804EE760
 	.sdata      start:0x806D07E8 end:0x806D0808
-	.sbss       start:0x806D1A90 end:0x806D1A98
+	.sbss       start:0x806D1A90 end:0x806D1AA0
 	.sdata2     start:0x806DBE08 end:0x806DBE60
-
-game/clMnCardRenewFadeLength.cpp:
-	.text       start:0x80242DE0 end:0x80242DEC
-	.ctors      start:0x802E895C end:0x802E8960
-	.sbss       start:0x806D1A98 end:0x806D1AA0
 
 game/clMrrDisp2.cpp:
 	extab       start:0x8001D09C end:0x8001D430

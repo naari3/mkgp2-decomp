@@ -113,15 +113,12 @@ extern "C" {
 void *SceneCache_AcquireModel(class SprScene *set, int id);
 void *SceneCache_AcquireACamera(class SprScene *set, int id);
 #include "triforce/amsys.h"
-int isEnglishVersion(void);
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/PCBCheck.h"
-extern unsigned char Sci2Card_GetReceiptTestFlag(void);
-extern unsigned char CardRwAvailable_Get(void);
+#include "game/Sci2CardRW.h"
 #include "game/Backup.h"
-extern unsigned char CardRwOff_Get(void);
 #include <dolphin/gx/GXEnum.h>
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXCull.h>
@@ -132,15 +129,12 @@ extern unsigned char CardRwOff_Get(void);
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/gx/GXTransform.h>
-unsigned char CameraAvailable_Get(void);
 #include "game/NamCam.h"
 #include "game/Rumble.h"
 #include "game/texPalette.h"
 class clRankLog;
 #include "game/RankLog.h"
-unsigned char CameraOff_Get(void);
 #include "game/singleton/RankLog.h"
-extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
@@ -254,7 +248,6 @@ struct CourseItemEvent {
     int item;
     unsigned char set;
 };
-
 
 #include "game/types/HsdObj.h"
 
@@ -497,7 +490,6 @@ extern const char *g_attractKindNames[15] = {
 
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
-#include "game/types/List.h"
 
 extern "C" {
 #include "game/clCSPartsPlayDemo.h"
@@ -582,7 +574,6 @@ struct SprInst {
 };
 
 static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
-
 
 extern "C" void G2D_Begin(int mode);
 extern "C" void G2D_End(void);
@@ -706,7 +697,6 @@ public:
 
 #include "game/types/HomingMarker.h"
 
-
 class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -739,14 +729,10 @@ public:
 
 extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type);
 
-
-
 /* clACamera: the 3D scene that plays its camera animation. */
 #include "game/types/clACamera.h"
 
 #include "game/types/LObjList.h"
-
-
 
 #include "game/types/clLensFlare.h"
 
@@ -952,7 +938,6 @@ public:
     float alpha;
 };
 
-
 static inline void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
@@ -979,7 +964,6 @@ struct CourseCamAnim {
     float frame;
 };
 
-
 #include "game/JObjInline.h"
 
 static inline void CamAnim_SetFrame(CourseCamAnim *c, float f) {
@@ -1005,7 +989,6 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
 #include "game/types/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
-#include "game/BootDispatcher.h"
 
 class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:
@@ -1071,8 +1054,6 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
         }
     }
 }
-
-
 
 inline VObjPair::VObjPair() {
     int k;
@@ -1141,7 +1122,6 @@ static inline float (*JObjGetMtxPtr(HSD_JObj *j))[4] {
     return j->mtx;
 }
 
-
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
@@ -1160,7 +1140,6 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     }
 }
 
-
 static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
     PSMTXCopy(m, o->mtx);
     o->pos[0] = o->mtx[0][3];
@@ -1176,13 +1155,8 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
 
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
 extern "C" clNormal3D *SceneCache_AcquireNormal(SprScene *set, int id);
-extern "C" void *SceneCache_AcquireModel(SprScene *set, int id);
-extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm);
-extern "C" void clCSSceneAttract_DebugPrint(void);
-extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part, int arg);
-extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 inline SprInst::~SprInst() {}
 

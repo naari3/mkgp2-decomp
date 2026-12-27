@@ -67,7 +67,6 @@ static inline u8 AllCupsCleared(PlayerData *p, int cc) {
 #include "game/types/size_t.h"
 typedef unsigned char u8;
 #include "game/types/Bitpack.h"
-#include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
 #include "util/bitpack.h"
@@ -88,11 +87,6 @@ u8 card_unpack(PlayerData *, void *, u8);
  * emits the target's extrwi 2,25. */
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-#include "game/types/PlayerData.h"
-
-#include "game/types/Bitpack.h"
-
 
 /* The functions, written last first: with -inline deferred the compiler
  * emits them in reverse order, and inlines the ones defined further down
@@ -303,13 +297,13 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     bitpack_write_field(&pack, self->live == 1 ? 1 : 0, messages + 0x167C, 0);
     bitpack_write_field(&pack, self->playsLeft, g_cardTagRemain, 0);
     bitpack_write_field(&pack, self->update == 1 ? 1 : 0, g_cardTagUpdate, 0);
-    chara = (u8)self->variant;
+    chara = (u8)self->lastCharacter;
     chara = (signed char)chara;
     if (chara >= CHARA_COUNT) {
         chara = 0;
     }
     bitpack_write_field(&pack, chara, messages + 0x12B0, 0);
-    bitpack_write_field(&pack, self->kartVariant & 1, messages + 0x12C0, 0);
+    bitpack_write_field(&pack, self->lastKart & 1, messages + 0x12C0, 0);
     title = 0;
     title2 = 0;
     calc_title_params(g_rankLog == 0 ? 0 : g_rankLog, &title, &title2, self->title, self->titleParam,
@@ -383,7 +377,6 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     memcpy(out, buf, CARD_TRACK_BYTES);
 }
 
-
 extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
     const char *messages = PlayerData_GrantItem_rodata_8039C718;
     u8 result;
@@ -427,7 +420,6 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     return result;
 }
 
-
 extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     const char *const messages = PlayerData_GrantItem_rodata_8039C718;
     Bitpack pack;
@@ -465,7 +457,6 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     DebugPrintf(messages + 0x19A0, version);
     return version;
 }
-
 
 extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     const char *messages = PlayerData_GrantItem_rodata_8039C718;
@@ -506,9 +497,9 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
         return 0;
     }
     bitpack_read_field_by_name(pack, messages + 0x12B0, &value, 0);
-    self->variant = value;
+    self->lastCharacter = value;
     bitpack_read_field_by_name(pack, messages + 0x12C0, &value, 0);
-    self->kartVariant = value;
+    self->lastKart = value;
     bitpack_read_field_by_name(pack, g_cardTagTitle, &title, 0);
     bitpack_read_field_by_name(pack, messages + 0x12D0, &titleParam, 0);
     bitpack_read_field_by_name(pack, messages + 0x1608, &titleParam2, 0);
@@ -592,9 +583,9 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     bitpack_read_field_by_name(pack, messages + 0x1664, &clear, 0);
     self->lastClearCupUra = clear != 0;
     if (publish == 1) {
-        g_characterId = (CharacterId)self->variant;
+        g_characterId = (CharacterId)self->lastCharacter;
         int variant = 2;
-        if (self->kartVariant == 0) {
+        if (self->lastKart == 0) {
             variant = 0;
         }
         SetKartVariant(variant);
@@ -610,5 +601,4 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     }
     return 1;
 }
-
 

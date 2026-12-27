@@ -351,7 +351,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             }
             break;
         case 2:
-            pd->variant = clMnSetting_GetInstance()->chara;
+            pd->lastCharacter = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
                 state = 3;
             } else if (g_playerData.camera == 0) {
@@ -509,7 +509,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 2:
-            pd->variant = clMnSetting_GetInstance()->chara;
+            pd->lastCharacter = clMnSetting_GetInstance()->chara;
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
                 state = 3;
             } else {

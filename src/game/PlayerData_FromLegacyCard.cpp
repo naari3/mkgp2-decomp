@@ -15,7 +15,7 @@ static inline clRankLog *GetSnapshotRankLog() {
 unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     if (card == 0) return 0;
     for (int i = 0; i < 6; i++) this->name[i] = card->name[i];
-    this->variant = card->chara;
+    this->lastCharacter = card->chara;
     for (int i = 0; i < 60; i++) {
         int item = Items_ResolveOwnedAlias(card, i);
         if (Items_PlayerOwnsAnyAlias(card, item, 1) == 1) {

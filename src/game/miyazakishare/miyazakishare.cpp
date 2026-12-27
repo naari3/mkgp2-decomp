@@ -625,24 +625,7 @@ typedef struct FlagObj {
     void *parent;
     unsigned int flags;
 } FlagObj;
-extern "C" {
-
-
-
-
-
-
-
-}
 extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
-
-
-
-
-
-
-
-
 
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 extern "C" {
@@ -809,13 +792,7 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out
 
 }
 
-
-
 extern "C" {
-
-
-
-
 
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius);
 
@@ -824,11 +801,6 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi);
 int JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max);
 
 int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
-
-
-
-
-
 
 /* LUT_Sin12Bit
  *
@@ -1587,7 +1559,6 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
     }
 }
 
-
 /* ---- MObjBuffer (0x80182684..0x80182A5C) ---- */
 #pragma push
 /* JObj material-buffer setters: JObjTree_SetMObjBuffers walks a JObj tree recursively,
@@ -1671,7 +1642,6 @@ extern "C" {
  * fctiwz scratch slot), so wrap with #pragma exceptions on / reset to let
  * CW auto-emit the singleton extab + extabindex entries (one each).
  */
-
 
 /* The AdjustColorMObj material class (an HSD_MObj subclass with a constant
  * colour of its own) and the helpers that install it and set its alpha over
@@ -1765,7 +1735,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **
     HSD_TExpAlphaIn(tev, 5, t, 7, 0, 5, c2, 5, t);
     return tev;
 }
-
 
 void Curve_SinArcPoint(const Vec *a, const Vec *b, const Vec *c, Vec *out, float t) {
     Vec dir;

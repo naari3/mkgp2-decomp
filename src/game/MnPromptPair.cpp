@@ -57,8 +57,6 @@ void MnPromptPair::ShowPedalAlt() {
  * and constructor (types/MnPromptPair.h). A prompt that has finished is
  * deleted (Finish) and dropped.
  */
-#include "game/types/clMnPedalTasks.h"
-#include "game/types/MnPromptPair.h"
 
 extern "C" {
 

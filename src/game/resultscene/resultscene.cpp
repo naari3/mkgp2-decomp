@@ -145,7 +145,6 @@ extern const int EndingIntroSpriteIds[6] = {
 };
 }
 
-
 void clCSSceneEnding::clTaskInterface::Update() {}
 
 void clCSSceneEnding::clTaskInterface::Draw() {}
@@ -542,8 +541,6 @@ struct ResultParamsSprite {
 extern "C" {
 #include "game/clGame.h"
 
-
-
 unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
@@ -605,7 +602,6 @@ void clCSSceneEnding::Update() {
 
 /* 0x8015BED4..0x8015BF18: draw the running task of the ending. */
 #include "game/types/clCSSceneEnding.h"
-
 
 void clCSSceneEnding::Draw() {
     if (!done && task) {

@@ -17,7 +17,11 @@ static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
 extern "C" {
 unsigned char g_cardRenewSaving;
 int g_cardRenewWriteStep;
+#include "game/clMnSetting.h"
 }
+/* Frames of the message fade: copied from the shared constant by the static
+ * initialiser, which stands behind the header functions (-sym on). */
+extern const int g_cardRenewFadeLength = g_mnFadeFrames;
 clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     resumeState=STATE_MAIN;
     mode=mode_;

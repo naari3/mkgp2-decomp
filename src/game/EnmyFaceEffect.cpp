@@ -1342,10 +1342,13 @@ void clEFacePoly::DrawPoly() {
 }
 
 /*
- * Never called, so the linker strips the code, but its format string
+ * fakematch (assumed function): an invented print function that only places
+ * a string (matching_rules §0, 2026-12-02 12:55Z). Never called, so the
+ * linker strips the code, but its format string
  * stays in .rodata between the clEFacePoly RTTI name and the model names.
  * The real body is unknown; it follows the draw function in the source
- * (its string precedes the draw function's).
+ * (its string precedes the draw function's). Tried 12-27: the text as a
+ * const char array of its own lands in another section.
  */
 static void ReportLoadErrors(int line) { OSReport("Can't Load File!! - EnmyFaceEffect.cpp,&d\n", line); }
 

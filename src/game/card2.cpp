@@ -15,7 +15,6 @@
 
 extern "C" {
 
-
 #define PAIR(a, b) (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1)
 
 static inline int ExcludePairs(PlayerData *p, int n) {
@@ -36,7 +35,6 @@ static inline int ExcludePairs(PlayerData *p, int n) {
     }
     return n;
 }
-
 
 #include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
@@ -327,19 +325,11 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
     return -1;
 }
 
-
-
-
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/RoundResult.h"
 
-#include "game/PlayerDataProgressPrivate.h"
-
-#include "game/PlayerDataProgressPrivate.h"
-
 #include "game/types/text_word.h"
 
-#include "game/PlayerDataProgressPrivate.h"
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
 
@@ -378,7 +368,6 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     return all;
 }
 
-#include "game/PlayerDataProgressPrivate.h"
 /* Same test as RankReached above without the unsigned index of the class
  * row; the two readers were compiled from different spellings. */
 static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
@@ -460,15 +449,10 @@ static inline int RollRareItem(void) {
     return (rand() % 20 == 0) ? 1 : 0;
 }
 
-
-
-#include "game/types/PlayerData.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 #include "game/types/mem_fns.h"
-
-
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
 void PlayerData::Reset(unsigned char updateCardUse) {
@@ -487,8 +471,8 @@ void PlayerData::Reset(unsigned char updateCardUse) {
     memset(this, 0, 12);
     this->camera = 1;
     this->live = 1;
-    this->variant = 0;
-    this->kartVariant = 0;
+    this->lastCharacter = 0;
+    this->lastKart = 0;
     this->coinMilage = 0;
     this->lastClearCupClass = 0;
     this->lastClearCupUra = 0;
@@ -826,18 +810,18 @@ void PlayerData::IncPlayCount() {
     }
 }
 
-void PlayerData::SetVariant(int v) {
-    if (v < 0 || v >= 13) {
-        v = 0;
+void PlayerData::SetLastCharacter(int character) {
+    if (character < 0 || character >= 13) {
+        character = 0;
     }
-    this->variant = v;
+    this->lastCharacter = character;
 }
 
-void SetKartVariantOnPlayer(PlayerData *p, int v) {
-    if (v < 0 || v >= 4) {
-        v = 0;
+void PlayerData_SetLastKart(PlayerData *p, int kart) {
+    if (kart < 0 || kart >= 4) {
+        kart = 0;
     }
-    p->kartVariant = v;
+    p->lastKart = kart;
 }
 
 void AddCoinMilage(PlayerData *p, int n) {

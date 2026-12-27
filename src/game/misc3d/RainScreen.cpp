@@ -37,7 +37,6 @@ void RainScreen::Draw() {
     }
 }
 
-
 #include "game/types/CameraFrustum.h"
 
 /* The two rain layers: distance, texture repeat and scroll. */
@@ -78,8 +77,6 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     this->scale = frustum->left.z * -layer->depth / frustum->left.x / 5.0f;
     TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)GetMObj(this->dobjs[0])), layer->u, layer->v);
 }
-
-
 
 /* Frees the model. */
 extern "C++" RainScreen::~RainScreen() {

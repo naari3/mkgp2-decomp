@@ -29,7 +29,6 @@ extern signed char g_charaStatTable[3][13][3];
 #include "game/clNormal3D.h"
 struct HSD_JObj;
 
-
 #include "game/GetLangText.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/BootDispatcher.h"
@@ -132,7 +131,6 @@ float g_charaArrowPos[13][2] = {
 /* SetFrameSprite (0x801C37E8): (re)create one frame sprite of clFlowChara. */
 #include "game/types/Sprite.h"
 
-
 /* ------------------------------------------------------------------ */
 /* HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
 
@@ -151,9 +149,6 @@ extern "C" {
 #include "game/PlayerData.h"
 #include "game/SpriteGroupCreate.h"
 }
-
-#include "game/types/InputState.h"
-
 
 #include "game/types/clFlowProcess.h"
 
@@ -176,7 +171,6 @@ extern "C" {
 #include "game/types/clFlowChara.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clCSOrgKartModel.h"
-#include "game/types/Sprite.h"
 #include "game/types/HSD_JObj.h"
 
 #include "game/clRom.h"
@@ -206,7 +200,6 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 #include "game/MenuInput.h"
 /* clFlowChara as its destructor sees it: arrowsAndStats are leftArrow,
  * rightArrow and stats[3]. */
-
 
 /* ------------------------------------------------------------------ */
 /* -inline deferred: the definitions below come in reverse address order. */
@@ -267,7 +260,7 @@ clFlowChara::clFlowChara() {
     texMgr = new TextManager;
     for (i = 0; i < 0xd; i++) {
         int f = GetFrameIdxFromVisualIdx(i);
-        if (f == (signed char)g_playerData.variant) {
+        if (f == (signed char)g_playerData.lastCharacter) {
             selection = i;
             break;
         }
