@@ -12748,8 +12748,8 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/DrawNamCamImage.c": {
-    "@187": "@etb_80008798",
-    "@188": "@eti_8002156C"
+    "@195": "@etb_80008798",
+    "@196": "@eti_8002156C"
   },
   "src/game/clCSPartsWindowArrow.cpp": {
     "__nw__FUl": "Alloc",
