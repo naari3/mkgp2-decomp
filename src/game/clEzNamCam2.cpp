@@ -466,7 +466,7 @@ void clEzNamCam2::Update() {
         sync->mode[0] = 0;
         if (self->timer > 0) --self->timer;
         if (input->IsPressed(0x2500) || self->timer <= 0) {
-            SetSyncTarget(20);
+            SetSyncTarget(FLOW_NAMCAM + 1); /* the photo step's second wait */
             self->state = clEzNamCam2::STATE_SYNC;
         }
         break;
