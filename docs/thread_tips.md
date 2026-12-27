@@ -14124,5 +14124,10 @@ function (clFloatCounter::Value).
 - And it removes helpers that were invented to make a copy (PCPath_Lerp,
   LerpPos, SetLaunchGround, DeflectSpeaker, ApplyTransform).
 - Mtx44_FromEulerXYZTrans is Matrix4_PreMultiplyRotX/Y/Z and Mtx44_Translate
-  called one after the other: written so, the stack is right and 23
-  instructions differ (order inside the first product); not solved yet.
+  called one after the other. With the calls the stack was right at once and
+  23 instructions differed; they matched when Matrix4_Multiply copied its
+  result element by element instead of calling Matrix4_Copy (its own code is
+  the same either way). An inlining caller can tell apart two spellings that
+  the function alone cannot.
+- Dossun_State1And2_HeldOrFly: both "kick" blocks have their sound's position
+  among the outer function's copies, so there is no Kick helper.

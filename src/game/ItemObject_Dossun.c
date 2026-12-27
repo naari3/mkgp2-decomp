@@ -158,17 +158,6 @@ struct Vec;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 
-static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
-{
-    self->hitState = ITEMHIT_OFF;
-    SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-    Item_ApplyHitImpulse(self);
-    self->velocity.y = 3.0f;
-    self->velocity.x *= 0.1f;
-    self->velocity.z *= 0.1f;
-    Item_React(self, 4);
-}
-
 static inline float Dossun_ClampPitch(float p)
 {
     if (0.17453289f < FAbs_FloatAsDouble(p)) {
@@ -235,9 +224,6 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         Item_HomingScanAndSteer(self, 0, 1);
         self->rotation.y = BuildOrientationFromYaw(0.17453289f + self->rotation.y);
         Item_EaseScale(self, 5.0f);
-        /* fakematch (copy): this block spells out Dossun_Kick.
-         * natural: Dossun_Kick(...) (12-27, lane 2: the call changes the
-         * function). */
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
@@ -245,7 +231,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             self->velocity.y = 3.0f;
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
-            Item_React(self, 4);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
             break;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
@@ -398,7 +384,13 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         }
         if (self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
-            Dossun_Kick(self, w);
+            self->hitState = ITEMHIT_OFF;
+            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            Item_ApplyHitImpulse(self);
+            self->velocity.y = 3.0f;
+            self->velocity.x *= 0.1f;
+            self->velocity.z *= 0.1f;
+            Item_React(self, ITEM_REACT_ITEM_HIT);
         }
         break;
     }

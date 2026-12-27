@@ -54,38 +54,9 @@ static inline float Angle_Abs(float a)
 #include "game/types/math_fns.h"
 
 
-/* Native reconstruction of the target X/Y/Z composition and translation.
- * Keep the LUT assignments in target order; these follow Matrix4RotXY/Z. */
-
-static inline void Mtx44MulLocal(float out[4][4], float a[4][4], float b[4][4])
-{
-    float tmp[4][4];
-    int i, j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            tmp[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j] + a[i][3] * b[3][j];
-        }
-    }
-    out[0][0] = tmp[0][0];
-    out[0][1] = tmp[0][1];
-    out[0][2] = tmp[0][2];
-    out[0][3] = tmp[0][3];
-    out[1][0] = tmp[1][0];
-    out[1][1] = tmp[1][1];
-    out[1][2] = tmp[1][2];
-    out[1][3] = tmp[1][3];
-    out[2][0] = tmp[2][0];
-    out[2][1] = tmp[2][1];
-    out[2][2] = tmp[2][2];
-    out[2][3] = tmp[2][3];
-    out[3][0] = tmp[3][0];
-    out[3][1] = tmp[3][1];
-    out[3][2] = tmp[3][2];
-    out[3][3] = tmp[3][3];
-}
-
 #include "game/LUT_Trig.h"
+
+/* The three rotation matrices. The sines and cosines go in this order. */
 
 static inline void C7_FillX(float rotation[4][4], float angle)
 {
@@ -426,7 +397,24 @@ void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right)
                 + right[3][column] * left[row][3];
         }
     }
-    Matrix4_Copy((float *)out, (float *)result);
+    /* not Matrix4_Copy: Mtx44_FromEulerXYZTrans, which inlines this four
+     * times, shows the elements copied one by one */
+    out[0][0] = result[0][0];
+    out[0][1] = result[0][1];
+    out[0][2] = result[0][2];
+    out[0][3] = result[0][3];
+    out[1][0] = result[1][0];
+    out[1][1] = result[1][1];
+    out[1][2] = result[1][2];
+    out[1][3] = result[1][3];
+    out[2][0] = result[2][0];
+    out[2][1] = result[2][1];
+    out[2][2] = result[2][2];
+    out[2][3] = result[2][3];
+    out[3][0] = result[3][0];
+    out[3][1] = result[3][1];
+    out[3][2] = result[3][2];
+    out[3][3] = result[3][3];
 }
 
 void Matrix4_PreMultiplyRotX(float angle, Mtx44 destination, Mtx44 source)
@@ -730,29 +718,13 @@ float BuildOrientationFromYaw(float angle)
     return angle;
 }
 
-/* The four steps are Matrix4_PreMultiplyRotX/Y/Z and Mtx44_Translate inlined;
- * written as those calls the stack is right and 23 instructions differ. */
 void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles)
 {
-    float rotationX[4][4];
-    float rotationY[4][4];
-    float rotationZ[4][4];
-    float tr[4][4];
-    Vec t;
-
     Matrix4_Identity(dst);
-    C7_FillX(rotationX, angles.x);
-    Mtx44MulLocal(dst, dst, rotationX);
-    C7_FillY(rotationY, angles.y);
-    Mtx44MulLocal(dst, dst, rotationY);
-    C7_FillZ(rotationZ, angles.z);
-    Mtx44MulLocal(dst, dst, rotationZ);
-    t = translation;
-    Matrix4_Identity(tr);
-    tr[3][0] = t.x;
-    tr[3][1] = t.y;
-    tr[3][2] = t.z;
-    Mtx44MulLocal(dst, dst, tr);
+    Matrix4_PreMultiplyRotX(angles.x, dst, dst);
+    Matrix4_PreMultiplyRotY(angles.y, dst, dst);
+    Matrix4_PreMultiplyRotZ(angles.z, dst, dst);
+    Mtx44_Translate(dst, dst, translation);
 }
 
 void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v)
