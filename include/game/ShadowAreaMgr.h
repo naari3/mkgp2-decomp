@@ -10,6 +10,7 @@ extern "C" {
 #endif
 
 unsigned char ShadowAreaMgr_QueryPoint(class clShadowManager *mgr, float x, float y, float z);
+int ShadowAreaMgr_Destroy(void);
 
 #ifdef __cplusplus
 }

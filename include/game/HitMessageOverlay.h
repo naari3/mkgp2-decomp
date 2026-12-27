@@ -21,6 +21,9 @@ extern "C" {
 #endif
 
 int HitMessageOverlay_Show(struct KartDriver *src, struct KartDriver *dst, unsigned char playSe);
+int HitMessageOverlay_Init(void);
+int HitMessageOverlay_Destroy(void);
+int HitMessageOverlay_FrameUpdate(void);
 
 #ifdef __cplusplus
 }

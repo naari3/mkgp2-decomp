@@ -174,7 +174,7 @@ extern PathManager* g_vsPathManager;
 #include "game/car.h"
 #include "game/KartItem.h"
 #include "game/Tachometer.h"
-void HitMessageOverlay_Init(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
+#include "game/HitMessageOverlay.h"
 
 
 #include "game/CalcSoundDirection.h"
@@ -464,7 +464,6 @@ extern PathManager *g_vsPathManager;
 #include "game/ItemShowcase.h"
 
 #include "game/ClRomTable_PurgeAll.h"
-void HitMessageOverlay_Destroy(void); /* game/HitMessageOverlay.h with the definition's declaration did not replace this here (tried 12-25) */
 
 }
 clGameBattle::~clGameBattle() {
@@ -609,7 +608,6 @@ extern void VfxSlotMgr_Update(VsVec *, VsVec *);
 static inline void VfxSlotMgr_Update_ByValue(VsVec position, VsVec target) { VfxSlotMgr_Update(&position, &target); }
 #undef VfxSlotMgr_Update
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-void HitMessageOverlay_FrameUpdate(void); /* defined returning int; game/HitMessageOverlay.h does not declare it */
 
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
