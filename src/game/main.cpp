@@ -69,12 +69,12 @@ extern const FlowEntry g_sceneDefs[21] = {
 
 extern "C" {
 unsigned char g_yesNoHideButtonText;
-int DemoFlow_ResetTwoFlags_bss_806D14A4; /* only ever cleared, here */
+int g_demoFlowUnreadFlag; /* only ever cleared, here */
 
 void DemoFlow_ResetTwoFlags(void)
 {
     g_yesNoHideButtonText = 0;
-    DemoFlow_ResetTwoFlags_bss_806D14A4 = 0;
+    g_demoFlowUnreadFlag = 0;
 }
 }
 

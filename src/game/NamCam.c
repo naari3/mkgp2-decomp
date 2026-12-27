@@ -32,7 +32,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
 #include "game/types/NamCamSocket.h"
 #include "game/types/NamCam.h"
 char g_namCamInitialized;
-int NamCam_GetImageHandle_bss_806D1074;
+int g_namCamUnreadImage; /* cleared on the first poll, never read */
 NamCam *g_namCam;
 #include "game/OSAlloc_Game.h"
 
@@ -204,7 +204,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize)
     int n;
 
     if (!g_namCamInitialized) {
-        NamCam_GetImageHandle_bss_806D1074 = 0;
+        g_namCamUnreadImage = 0;
         g_namCamInitialized = 1;
     }
     switch (NAMCAM_CONN->state) {
