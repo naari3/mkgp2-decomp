@@ -2151,6 +2151,7 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "RefreshFinishPositions__11PathManagerFv": "PathManager_RefreshFinishPositions",
     "CompareKartProgress__11PathManagerFii": "Race_CompareKartProgress",
@@ -9509,6 +9510,8 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
+    "Draw__12ItemShowcaseFv": "ItemShowcase_Draw",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "RefreshFinishPositions__11PathManagerFv": "PathManager_RefreshFinishPositions",
     "SetRaceResult__9clRankLogFiii": "RankLog_SetRaceResult",

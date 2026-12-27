@@ -475,7 +475,7 @@ clGameBattle::~clGameBattle() {
         }
         SetActiveCamera(0, 0);
         if (this->finalObject) {
-            ItemShowcase_dtor(this->finalObject, 1);
+            delete this->finalObject;
             this->finalObject = 0;
         }
         ProcessSystemTick("OK Prize free!");
@@ -727,7 +727,7 @@ int clGameBattle::Update()
         g_vsWaitingForReady = 0;
     }
     if (finalObject != 0 && ItemShowcase_Update(finalObject)) {
-        ItemShowcase_dtor(finalObject, 1);
+        delete finalObject;
         finalObject = 0;
     }
 
