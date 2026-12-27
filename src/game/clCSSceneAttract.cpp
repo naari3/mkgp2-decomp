@@ -1938,18 +1938,10 @@ inline void clCSPartsSales::Release() {
 }
 /* The menu input singleton (clMenuInput.cpp). The unit sees it with its
  * inline destructors and emits weak tables for it, which the linker drops
- * (zero-filled in place, as in the target). Where they sit is the order the
- * class is first referenced in the generated code: after clCSPartsSales and
- * before clCSPartsNintendo, so from clCSSceneAttract::Draw. The two deletes
- * in the constructors go through VObj and must not reference it first; the
- * reference in Draw has no code (fakematch, see docs/notes/rtti_classes.md). */
+ * (zero-filled in place, as in the target); the delete in the constructors
+ * asks for them. */
 #include "game/types/clMenuInput.h"
-extern VObj *g_pInputState;
-static inline void DropMenuInput(int drop) {
-    if (drop) {
-        delete (clMenuInput *)g_pInputState;
-    }
-}
+#include "game/MenuInput.h"
 inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -3583,7 +3575,6 @@ void clCSSceneAttract::Update() {
     RumbleUpdate();
 }
 void clCSSceneAttract::Draw() {
-    DropMenuInput(0);
     if (!done) {
         if (scene != 0) {
             scene->Draw();

@@ -554,12 +554,10 @@ How it matches:
 - **Weak tables.** The unit also emits weak tables for clMenuInput (with
   teSingleton<clMenuInput>) and clACamera (with clCamera's RTTI), which mwld
   drops and zero-fills in place; only the local type_info of the bases and
-  the base lists survive, as in the target. clMenuInput's must be queued
-  between clCSPartsSales and clCSPartsNintendo, so the two
-  `delete g_pInputState` in the constructors go through `VObj *` and
-  `clCSSceneAttract::Draw` references clMenuInput through
-  `DropMenuInput(0)`, an inline call with no code (fakematch). A `delete`
-  in an `if (0)` block is queued at the wrong time.
+  the base lists survive, as in the target. clMenuInput's come
+  between clCSPartsSales and clCSPartsNintendo, which the plain
+  `delete g_pInputState` of the constructors gives (2026-12-27; the
+  `DropMenuInput(0)` helper used before is gone).
 - **NamCamTexture's destructor is inline and empty**: the target's
   constructors name the out-of-line copy 0x80080330 in their unwind actions
   but the page destructors never call it.
