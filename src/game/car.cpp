@@ -610,7 +610,6 @@ public:
     std::list<clCarObject *> list; /* 0x4: the karts */
     int frame;              /* 0x10: the sweep runs every g_carObjectCount frames */
 };
-#define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
 inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == 4 && g_gameMode == GAMEMODE_TA;

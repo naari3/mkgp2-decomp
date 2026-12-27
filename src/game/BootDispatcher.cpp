@@ -50,7 +50,6 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 
 #include "sysdolphin/baselib/initialize.h"
 #include "game/types/ZProbe.h"
-#define SCI2CARD_GETORCREATE_ARG
 #include "game/Sci2Card.h"
 #include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();

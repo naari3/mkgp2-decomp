@@ -7,7 +7,6 @@
  * advances their frames; Draw draws those whose zone mask includes the
  * camera's zone and whose bounding sphere is in view (see clModel::Draw).
  */
-#define CLMODELGROUP_DTOR
 #include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"

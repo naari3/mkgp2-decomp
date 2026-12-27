@@ -12,12 +12,8 @@ extern "C" {
 
 unsigned char Sci2Card_SendCmdCleaning(struct Sci2Card *);
 struct Sci2Card *Sci2Card_Singleton_Get(void);
-#ifdef SCI2CARD_GETORCREATE_ARG
 /* BootDispatcher's call leaves 0 in r3, as if the function took an int */
 void Sci2Card_Singleton_GetOrCreate(int);
-#else
-struct Sci2Card *Sci2Card_Singleton_GetOrCreate(void);
-#endif
 void Sci2Card_Shutdown(void);
 
 /* Sci2Card member functions by the C names the link gives them

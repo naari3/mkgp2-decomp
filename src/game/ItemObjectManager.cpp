@@ -233,7 +233,6 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 #include "game/os_time.h"
 #include "game/types/clNormal3D.h"
 
-#define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
 static inline void DestroySlots(ItemObject *first)
 {

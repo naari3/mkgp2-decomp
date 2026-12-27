@@ -1874,7 +1874,6 @@ int KartDriver::Render(int mode) {
 extern "C"{
 int KartDriver_Render_p26(KartDriver *driver, int mode, int context); /* link name of KartDriver::Render (tools/extab_user_renames.json): the target also passes context in r5, which the member call does not */
 }
-#define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
 void KartDriver::RenderTimed(int mode, int context) {
     ScopedTimer timer(23);

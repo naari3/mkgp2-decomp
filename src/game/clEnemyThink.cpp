@@ -165,7 +165,6 @@ extern "C" {
 extern "C" {
 }
 
-#define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
 
 /* ==== definitions, last first ============================================

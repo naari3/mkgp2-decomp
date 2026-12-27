@@ -32,7 +32,6 @@ int rand(void);
 /* The tick stamp class of the card code (its destructor is the shared empty
  * one at 0x8002F978): two of this unit's globals are stopwatches, so the
  * unit has a static initializer that registers them for destruction. */
-#define STOPWATCH_DTOR_EXTERN
 #include "game/types/Stopwatch.h"
 extern "C" {
 #include "game/Sci2CardRW.h"

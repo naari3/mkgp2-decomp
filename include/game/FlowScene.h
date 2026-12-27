@@ -50,16 +50,8 @@ int CreditMgr_GetCoinCount(int slot, int mode);
 /* clMnTaskManager: the menus' task list. */
 #include "game/types/clMnTaskManager.h"
 
-/* The counters: clCounterInterface and its float / int children. A unit
- * that sees another declaration of them (game/NamCamCounters.h) defines
- * FLOWSCENE_NO_COUNTERS and gets only the names here. */
-#ifdef FLOWSCENE_NO_COUNTERS
-class clCounterInterface;
-class clFloatCounter;
-class clIntCounter;
-#else
+/* The counters: clCounterInterface and its float / int children. */
 #include "game/types/clCounters.h"
-#endif /* FLOWSCENE_NO_COUNTERS */
 
 /* Base of the card / continue flow scenes; ctor and the key destructor are
  * in game/clMnCardT0Interface.cpp. */

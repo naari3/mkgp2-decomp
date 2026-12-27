@@ -16,7 +16,6 @@
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/types/StrippedHeaderFunction.h"
-#define CLTASKINTERFACE_INLINE
 #include "game/resultscene_shared.h"
 
 #include "game/speed_curves.h"
