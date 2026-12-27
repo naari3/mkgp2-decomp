@@ -1,8 +1,8 @@
 #include <vector>
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
-/* This unit holds the choice panel's functions
- * (game/resultscene_gettitle_panel.h). */
+/* 0x8015F0FC..0x801622C8: the get-title scene (clCSSceneGetTitle) and the
+ * choice panel's functions (game/resultscene_gettitle_panel.h). */
 struct Sprite;
 struct TextManager;
 #include "game/resultscene_shared.h"

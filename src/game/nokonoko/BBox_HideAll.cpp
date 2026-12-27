@@ -1,6 +1,7 @@
-/* Shadow-tree visibility: Visible recurses into the children and hides a
- * culled subtree with Hide, which clears every list with HideList. The calls are auto-inlined into each other: the TU is
- * built with -inline deferred (which also emits the functions in reverse source
+/* 0x801891C4..0x80189808, shadow-tree visibility: Visible recurses into the
+ * children and hides a culled subtree with Hide, which clears every list
+ * with HideList. The calls are auto-inlined into each other: the TU is built
+ * with -inline deferred (which also emits the functions in reverse source
  * order, giving the target's Hide, HideList, Visible).
  *
  * ASSUMED: HideList and Hide carry one compiled-out assertion

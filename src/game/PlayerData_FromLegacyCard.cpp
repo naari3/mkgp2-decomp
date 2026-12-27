@@ -1,4 +1,4 @@
-/* Convert a version 0/1 card record into PlayerData. */
+/* 0x801D4118..0x801D43C4: convert a version 0/1 card record into PlayerData. */
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
