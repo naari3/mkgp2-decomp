@@ -30,8 +30,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
-/* MSL's <stdlib.h> is not on the game units' include path */
-int rand(void);
+#include <stdlib.h>
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
 #include "game/Debug.h"
