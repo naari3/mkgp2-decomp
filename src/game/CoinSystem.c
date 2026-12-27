@@ -215,6 +215,12 @@ static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart)
     return kart->itemBus;
 }
 
+/* One frame of the course's coins. First each kart (with fewer than 99
+ * coins) picks up the idle coins within 24 units, or within 240 units with
+ * the coin magnet bit set, which sends them homing instead. Then every coin
+ * steps its state: waiting to respawn (at most one coin starts rising every
+ * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
+ * when collected, and the dropped coins' wait and fall. */
 void CoinSystem_UpdateAll(void)
 {
     float s;

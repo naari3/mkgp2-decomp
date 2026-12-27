@@ -3536,3 +3536,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 2: RaceScene_LoadModeModel -> clCSPartsSales2_LoadModeModel, RaceScene_ReleasePart -> clCSPartsSales2_ApplyScriptPart (it loads or frees what an attract script entry names).
 - 2026-12-27 lane 2: kSprTracksEnCard/EnNoCard and kSprTracksJpCard/JpNoCard swapped names (clCSSceneAttract): the tables isEnglishVersion() picks use the e_at_sp_* textures.
 - 2026-12-27 lane 2: clFlowEntry: card -> choice (a ChoicePanel; the CardReader view in clFlowEntry.cpp is gone, ChoicePanel::Choice() reads it), sprite and fade typed Sprite * (the casts are gone). The mkgp2-pc patch clFlowEntry.cpp.patch has these in its context.
+- 2026-12-27 lane 2: RaceVoice_TickHitCallMode1 -> RaceVoice_TickChildHitCall; RaceVoice_OnItemHitKart's mode parameter -> childHit (1 only from NebanebaOil's child); VOICECALL_HIT_MODE1 -> VOICECALL_CHILD_HIT.

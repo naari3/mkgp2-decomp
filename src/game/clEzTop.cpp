@@ -20,6 +20,7 @@
  * docs/notes/rtti_classes.md, "clEzTop".
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
+#include "game/GameIds.h"
 #include "game/clEzTop.h"
 #include "game/clMnSystem.h"
 #include "game/types/clSceneInterface.h"
@@ -46,8 +47,10 @@ extern "C" {
 /* Not from clGame.h: the race setup below writes g_raceCounter twice in a row, which
  * the compiler keeps only with the volatile below, and clGame.h declares it
  * plain (its other users need that). */
-extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
-extern int g_ccClass, g_kartVariant, g_raceRewardItem;
+extern int g_cupId, g_localPcbRole, g_gameMode, g_roundIndex;
+extern enum CharacterId g_characterId;
+extern enum CcClass g_ccClass;
+extern int g_kartVariant, g_raceRewardItem;
 extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamFlag;
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
@@ -61,7 +64,7 @@ extern volatile int g_raceCounter;
 void SpriteHandle_ResetAll();
 #include "game/clRom.h"
 #include "game/types/clMnSetting.h"
-/* clGame.c's, not from clGame.h (see the note on g_raceCounter above). */
+/* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int RaceSlot_FillRandomCpus(int, int, int);
 int GetDisplayBufferIndex(void);
@@ -72,7 +75,7 @@ void SetKartVariant(int);
 #include "game/CupRoundTable.h"
 #include "game/ItemAlias.h"
 #include "game/Profiler.h"
-/* clGame.c's, not from clGame.h (see the note on g_raceCounter above). */
+/* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);
@@ -147,7 +150,7 @@ clEzTop::~clEzTop() {
     g_lakituStartAnimDone = startAnim != 0;
     g_autoAccelerate = role == 0 ? randomItem != 0 : false;
     RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
-    g_characterId = character;
+    g_characterId = (CharacterId)character;
     signed char firstItem = g_ezTopDefaultItems[0];
     g_itemChoiceMode = modeFlag;
     RaceSlot_SetItemSlotByte(slot, 0, firstItem);
@@ -316,7 +319,7 @@ clEzTopForText::~clEzTopForText() {
     delete widgets[0];
     JobRunner_Destroy();
     CupRoundTable_Destroy();
-    g_ccClass = cc;
+    g_ccClass = (CcClass)cc;
     InputCmd_SetJumpMode(jumpMode);
 }
 

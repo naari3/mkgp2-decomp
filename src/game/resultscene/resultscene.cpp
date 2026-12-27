@@ -1,5 +1,3 @@
-/* ---- resultscene.cpp ---- */
-
 /* -inline deferred -sym on. ~SpriteHolder (resultscene_shared.h) and the
  * inline half of clCSSceneEnding::clTaskInterface (types/clCSSceneEnding.h)
  * are generated behind clCSSceneEnding::Update, which names them, and sit
@@ -487,10 +485,10 @@ clStaffrollTask::clStaffrollTask(int cup) {
     idx = cup;
     timer = 0.0f;
     drawPending = 0;
-    x18 = 0;
+    unused18 = 0;
     wait = 0.0f;
-    x20 = -1;
-    x24 = 0.0f;
+    unused20 = -1;
+    unused24 = 0.0f;
     fade = -1.0f;
     karts = new ResultKartSet;
     slides = new ResultFade(half);
@@ -600,7 +598,6 @@ void clCSSceneEnding::Update() {
     }
 }
 
-/* ---- clCSSceneEnding_Draw.cpp ---- */
 /* 0x8015BED4..0x8015BF18: draw the running task of the ending. */
 #include "game/types/clCSSceneEnding.h"
 

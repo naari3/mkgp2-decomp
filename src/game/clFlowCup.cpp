@@ -1,10 +1,8 @@
-/* ---- clFlowCup.cpp ---- */
-
+/* clFlowCup (0x801C64DC..0x801C9288): the cup select page of the flow, with
+ * the figure screen's per-cup round availability (RefreshUnlocks). */
 /* Figure screen: the first label of each cup (+8 for the second page). */
 extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849};
 
-/* sdata symbols referenced from asm */
-/* clFlowCup extab bundle: generated from target assembly. */
 /*
  * clFlowCup::Draw    @ 0x801C7360 (0x3CC)
  * clFlowCup::Update  @ 0x801C772C (0x11C8)
@@ -842,7 +840,6 @@ unsigned char clFlowCup::TickSlot(int index) {
     return 1;
 }
 
-/* ---- clFlowFigure_Unlocks.c ---- */
 #include "game/types/PlayerData.h"
 /* Figure flow round availability, 801C64DC: which rounds of the cup page are
  * open. Under -inline deferred it is generated last, so it comes first in

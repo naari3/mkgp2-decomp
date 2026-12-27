@@ -445,7 +445,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
         this->hitGuardFrames = this->hitGuardFrames - 1;
     }
     this->TickStatus();
-    /* fakematch (byte offset): the lanes are walked through a view based at the table, 0x28 bytes before lanes[0], stepped by 0x18. natural: &this->lanes[i] / &this->lanes[n], or a cursor started at lanes and incremented. 12-27, lane 1: both change the code. */
+    /* fakematch (byte offset): the lanes are walked through a view based at the table, 0x28 bytes before lanes[0], stepped by 0x18. natural: &this->lanes[i] / &this->lanes[n], or a cursor started at lanes and incremented. 12-27, lane 1: both change the code. this->lanes[i] / this->lanes[n] written out at every use (no row pointer) differs only in registers: the walker lands in r31 where the target has r27; the same with int i or i and expired declared first. */
     cursor = (ItemLaneRunCursor *)this;
     expired = 0;
     for (i = 0; i < 2; i++) {

@@ -819,7 +819,7 @@ enum VoiceCallState {
     VOICECALL_ITEM_ATTACK = 7,          /* RaceVoice_TickItemAttackCall */
     VOICECALL_COUNTDOWN = 8,            /* RaceVoice_TickCountdownCall */
     VOICECALL_HIT = 14,                 /* RaceVoice_TickHitCall */
-    VOICECALL_HIT_MODE1 = 15,           /* RaceVoice_TickHitCallMode1 */
+    VOICECALL_CHILD_HIT = 15,           /* RaceVoice_TickChildHitCall */
     VOICECALL_ITEM_USE_AFTER_CLIP = 110, /* RaceVoice_TickItemUseCall once the item clip has played */
     VOICECALL_ITEM_USE = 111            /* RaceVoice_TickItemUseCall at once */
 };
@@ -1011,7 +1011,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other);
 float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other);
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry);
 RaceEntry *RaceVoice_FindEntryByPlayer(int player);
-void RaceVoice_TickHitCallMode1(void);
+void RaceVoice_TickChildHitCall(void);
 void RaceVoice_TickHitCall(void);
 void RaceVoice_TickItemUseCall(void);
 static int VoiceCallTimedOut(void);
@@ -1043,7 +1043,7 @@ int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b);
 int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target);
 int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target);
 int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target);
-int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char mode);
+int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char childHit);
 int RaceVoice_OnItemHitWall(KartDriver *kart);
 void VoiceSystem_CountCoinStreak(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps);
@@ -1482,7 +1482,7 @@ int Race_PerFrameTickAndAudio(void) {
                         RaceVoice_TickItemUseCall();
                 }
                 if (g_voiceCallState == VOICECALL_HIT) RaceVoice_TickHitCall();
-                if (g_voiceCallState == VOICECALL_HIT_MODE1) RaceVoice_TickHitCallMode1();
+                if (g_voiceCallState == VOICECALL_CHILD_HIT) RaceVoice_TickChildHitCall();
             } else {
                 RaceVoice_TickOpeningCall();
                 RaceVoice_TickFirstLapCall();
@@ -1512,7 +1512,7 @@ int Race_PerFrameTickAndAudio(void) {
                             RaceVoice_TickItemUseCall();
                     }
                     if (g_voiceCallState == VOICECALL_HIT) RaceVoice_TickHitCall();
-                    if (g_voiceCallState == VOICECALL_HIT_MODE1) RaceVoice_TickHitCallMode1();
+                    if (g_voiceCallState == VOICECALL_CHILD_HIT) RaceVoice_TickChildHitCall();
                 } else {
                     RaceVoice_TickOpeningCall();
                     RaceVoice_TickFirstLapCall();
@@ -2096,7 +2096,9 @@ int RaceVoice_OnItemHitWall(KartDriver *kart) {
 }
 
 /* Queues one of two or three alternative lines, picked by the voice tick. */
-int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char mode) {
+/* childHit: the item's child made the hit (NebanebaOil's spill); the call
+ * then uses lines 0x1ED/0x1EE and RaceVoice_TickChildHitCall. */
+int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char childHit) {
     short voice;
     clCarObject *held;
     if (!g_voiceSystemInitDone) return 0;
@@ -2235,7 +2237,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
             return 1;
         }
     }
-    if (!mode) {
+    if (!childHit) {
         g_itemCallAttacker = kart->raceSlot;
         g_itemCallTarget = target->raceSlot;
         if (g_raceEntryArray[g_itemCallAttacker].participant || g_raceEntryArray[g_itemCallTarget].participant) {
@@ -2254,7 +2256,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
             }
         }
     }
-    if (mode) {
+    if (childHit) {
         g_itemCallAttacker = kart->raceSlot;
         g_itemCallTarget = target->raceSlot;
         if (g_raceEntryArray[g_itemCallAttacker].participant || g_raceEntryArray[g_itemCallTarget].participant) {
@@ -2265,7 +2267,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, un
                     VoiceQueue_Push(ItemVoiceWalk(maps, item_p34x, 0), 15, 1, 1);
                     if ((g_voiceTickCounter & 1) == 0) VoiceQueue_Push(0x1ED, 15, 1, 1);
                     else VoiceQueue_Push(0x1EE, 15, 1, 1);
-                    g_voiceCallState = VOICECALL_HIT_MODE1;
+                    g_voiceCallState = VOICECALL_CHILD_HIT;
                     g_itemCallAttackerRank = g_raceEntryArray[g_itemCallAttacker].rank;
                     g_itemCallTargetRank = g_raceEntryArray[g_itemCallTarget].rank;
                 }
@@ -4355,7 +4357,7 @@ void RaceVoice_TickHitCall(void) {
     }
 }
 
-void RaceVoice_TickHitCallMode1(void) {
+void RaceVoice_TickChildHitCall(void) {
     if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
         if (g_itemCallAttackerRank > g_raceEntryArray[g_itemCallAttacker].rank) {
             if ((g_itemCallAttackerRank + g_raceEntryArray[g_itemCallAttacker].rank) % 2 == 0) {

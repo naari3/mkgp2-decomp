@@ -494,22 +494,8 @@ void PlayerData::Reset(unsigned char updateCardUse) {
     this->lastClearCupUra = 0;
     this->cardState = CARDVER_CURRENT;
     this->streak = 0;
-    /* fakematch (unrolled): a loop gives different code.
-     * natural: `for (i = 0; i < 14; i++) this->unlockFlags[i] = 1;` */
-    this->unlockFlags[0] = 1;
-    this->unlockFlags[1] = 1;
-    this->unlockFlags[2] = 1;
-    this->unlockFlags[3] = 1;
-    this->unlockFlags[4] = 1;
-    this->unlockFlags[5] = 1;
-    this->unlockFlags[6] = 1;
-    this->unlockFlags[7] = 1;
-    this->unlockFlags[8] = 1;
-    this->unlockFlags[9] = 1;
-    this->unlockFlags[10] = 1;
-    this->unlockFlags[11] = 1;
-    this->unlockFlags[12] = 1;
-    this->unlockFlags[13] = 1;
+    unsigned char *flag = this->unlockFlags;
+    for (i = 0; i < 14; i++) *flag++ = 1;
     this->lastGetItem = PLAYERDATA_NO_LAST_ITEM;
     this->title = 0;
     this->titleParam = 255;
@@ -554,7 +540,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
         for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
             count = modes[cc];
             if (count > 0) {
-                g_ccClass = cc;
+                g_ccClass = (CcClass)cc;
                 for (pass = 0; pass < count; pass++) {
                     for (cup = CUP_MR; cup < CUP_DN + 1; cup++) {
                         g_cupId = cup;

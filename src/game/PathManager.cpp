@@ -235,7 +235,10 @@ float ParticipantDistance(UpdateManager *a, UpdateManager *b)
 
 /* fakematch (byte offset): the other kart's entry is reached as
  * self + index * 0x98 (one PathEntry). natural: &self->entries[otherIndex].
- * (12-27, lane 1; the fable thread has not matched it either.) */
+ * (12-27, lane 1; the fable thread has not matched it either.) Also tried
+ * 12-27 (lane 1): ParticipantDistance taking two PathEntry pointers and
+ * self->entries[feedbackIndex] / self->entries[otherIndex] written out at
+ * every use, with no walker: UpdateAll is further off (237 lines). */
 static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
 {
     PathEntry *feedbackEntry;

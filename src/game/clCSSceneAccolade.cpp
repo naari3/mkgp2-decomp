@@ -16,7 +16,6 @@
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
 
-/* sdata symbols referenced from asm */
 #include "game/types/size_t.h"
 
 #include "game/types/VObj.h"
@@ -32,11 +31,10 @@
 
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
+#include "game/clGame.h"
+#include "game/types/SpritePairOwner.h"
 extern "C" {
 #include "game/GetLangText.h"
-/* declared in clGame.h too, which this unit cannot include: it reads
- * g_ccClass as long (below), clGame.h as int */
-extern int g_cupId;
 struct RankSlot *RankSlot_GetByIndex(int i);
 void ProcessSystemTick(const char *msg);
 extern unsigned int TextManager_Dtor[];
@@ -45,9 +43,6 @@ struct InputManager;
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/ResourceTable.h"
-/* SpritePairOwner.h pulls in <memory> through FlowScene.h, and this unit
- * builds without the MSL C++ headers. */
-void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
 #include "game/FaceEffect.h"
 #include "game/ItemTables.h"
@@ -59,9 +54,6 @@ extern const char *g_accoladeWinnerText[4];
 /* SpriteHandle.cpp's; SpriteHandle.h (included further down) does not declare it */
 extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
-/* clGame.c's: clGame.h declares g_ccClass as int (this unit
- * uses long) */
-void PlayerData_ApplyItemUnlockById(int id);
 #include "game/types/PcbLinkSlot.h"
 #include "game/resultscene/resultscene_nm1.h"
 
@@ -69,13 +61,6 @@ void PlayerData_ApplyItemUnlockById(int id);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
-/* fakematch (type): declared long here, int everywhere else (clGame.h).
- * The conversion into the int local loads it straight into its callee-saved
- * register.
- * natural: clGame.h's `extern int g_ccClass;` (12-27, lane 2: one function
- * changes with int). */
-extern long g_ccClass;
-extern int g_roundIndex;
 #include "game/clFlow.h"
 
 }
@@ -401,7 +386,7 @@ public:
     /* 0x00C */ clCSPartsResultStage *resultStage;
     /* 0x010 */ clCSPartsWindowArrow *windowArrow;
     /* 0x014 */ ConfettiField *confetti;
-    /* 0x018 */ struct SpritePairOwner *prompt;  /* never created here; only destroyed */
+    /* 0x018 */ SpritePairOwner *prompt;  /* never created here; only destroyed */
     /* 0x01C */ unsigned char pad_01C[0x4];
     /* 0x020 */ unsigned char updated;
     /* 0x021 */ unsigned char fanfareOn;
@@ -713,11 +698,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         delete this->resultStage;
         delete this->windowArrow;
         delete this->confetti;
-        /* fakematch (call): the prompt goes through its destructor's C name.
-         * natural: delete this->prompt; (needs SpritePairOwner.h, which this
-         * unit cannot include, see above; 12-27, lane 2: with only the
-         * forward declaration the delete changes the destructor). */
-        SpritePairOwner_dtor(this->prompt, 1);
+        delete this->prompt;
         if (this->itemTrio != 0) {
             delete this->itemTrio;
         }

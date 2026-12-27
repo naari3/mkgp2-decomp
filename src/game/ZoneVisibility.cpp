@@ -1,4 +1,3 @@
-/* ---- ZoneVisibilityUpdate.cpp ---- */
 #include "game/mapobject/mapobject.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -39,9 +38,9 @@ void ZoneVisibility::Update() {
 }
 }
 
-/* ---- ZoneVisibility.cpp ---- */
 /*
- * 0x80174090..0x80174698: the zone visibility table that shows or hides
+ * ZoneVisibility (0x80173FA4..0x80174698; the constructor from 0x80174090):
+ * the zone visibility table that shows or hides
  * course joints depending on which floor zone the camera is in. The
  * constructor picks a joint-name list and a
  * zone list for the current cup and round, resolves the joints, and builds a

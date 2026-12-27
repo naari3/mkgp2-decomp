@@ -5,16 +5,16 @@
  * sit in this unit's .rodata/.sdata2 and its tables follow the unit's .data.
  *
  * -inline deferred: the functions are defined in reverse address order;
- * the data definitions come first, in address order. The C parts are
- * compiled as C (C_REGION, `#pragma cplusplus`). */
+ * the data definitions come first, in address order. The whole file is
+ * C++; the functions and data the rest of the game names unmangled are in
+ * extern "C" blocks. */
 #define CLGAME_OWNER
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/text_word.h"
 #include "game/GameIds.h"
 #include "game/CreditMgr.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
+extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
 #include "game/speed_curves.h"
@@ -4329,8 +4329,7 @@ typedef struct RaceKartSlot {
     unsigned char pad17;
 } RaceKartSlot;
 
-C_REGION_END
-#pragma cplusplus on
+}
 #include "game/bitread/TaPassword.h"
 extern "C" {
 RaceKartSlot g_raceKartSlots[8];
@@ -4339,7 +4338,7 @@ RaceKartSlot g_raceKartSlots[8];
  * three follow the class below. */
 unsigned char g_courseRanksInitialized; /* 806D1258 */
 unsigned char g_displayContextBanksInit; /* 806D1259 */
-int g_characterId; /* 806D125C */
+enum CharacterId g_characterId; /* 806D125C */
 unsigned char g_raceStarted; /* 806D1260 */
 unsigned char g_roundItemChoices[3]; /* 806D1264 */
 int g_longRoundFlag; /* 806D1268 */
@@ -4372,7 +4371,7 @@ int g_raceCounter; /* 806D12C0 */
 unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
 signed char g_isPcbHost; /* 806D12C5 */
 int g_raceRewardItem; /* 806D12C8: the item of this race's card reward (ItemShowcase), -1 or 0 for none */
-int g_ccClass; /* 806D12CC */
+enum CcClass g_ccClass; /* 806D12CC */
 int g_consecutiveWinsTier; /* 806D12D0 */
 unsigned char g_finalLapCoinJumpEnabled; /* 806D12D4 */
 unsigned char g_nonFirstFinishFlag; /* 806D12D5 */
@@ -4393,9 +4392,6 @@ PlayerData g_playerDataBackup;
 unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot g_rankSlots[8];
 }
-C_REGION_BEGIN
-
-C_REGION_END
 /* clGame: the race context singleton. */
 #include "game/types/teSingleton.h"
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
@@ -4404,11 +4400,11 @@ C_REGION_END
 #include "game/types/StrippedHeaderFunction.h"
 #include "game/types/clGame.h"
 static inline void SetDefaultCourseParams(void);
-C_REGION_BEGIN
+extern "C" {
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
 /* Lazily created race context singleton. */
-C_REGION_END
+}
 
 /* Generated here, after clGame_GetOrCreate, in the original (the
  * compiler alone would put it after the constructor); see
@@ -4430,10 +4426,10 @@ extern "C" clGame *clGame_GetOrCreate(void)
     return (clGame *)SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
 }
 
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== RaceContext_InitDefaults.c ==== */
-C_REGION_END
+}
 
 extern "C" {
 #include "game/ItemAlias.h"
@@ -4451,11 +4447,8 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (g_displayContextBanksInit != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            /* fakematch (cast): cabinet is already signed char, but the
-             * function does not match without the cast.
-             * natural: `signed char cabinet = g_backupData.cabinet;` */
-            signed char cabinet = (signed char)g_backupData.cabinet;
-            signed char fill = (signed char)(cabinet - 1);
+            char cabinet = g_backupData.cabinet;
+            char fill = cabinet - 1;
             memset(g_displayContextBanks + bank * 0x8000, fill, 0x8000);
         }
         g_displayContextBanksInit = 1;
@@ -4506,10 +4499,10 @@ clGame::clGame() {
 }
 
 
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== RaceContext_Dtor.c ==== */
-C_REGION_END
+}
 /* The title tracker singleton; only its virtual destructor is used here. */
 #include "game/types/clRankLog.h"
 extern "C" clRankLog *g_rankLog;
@@ -4519,8 +4512,7 @@ clGame::~clGame()
     delete g_rankLog;
     g_rankLog = 0;
 }
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== ProcessSystemTick.c ==== */
 /*
@@ -4565,7 +4557,7 @@ extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
 extern unsigned char g_raceStarted;
 extern int g_reverseRoundFlag;
-extern int g_ccClass;
+extern enum CcClass g_ccClass;
 
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int finished)
@@ -4648,8 +4640,7 @@ void PlayerData_ApplyItemUnlockById(int id)
 
 
 /* ==== SetCourseParams.c ==== */
-C_REGION_END
-#pragma cplusplus on
+}
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
@@ -4676,10 +4667,9 @@ extern "C" {
  *    int local or the literal 1 is propagated and leaves p and the 1 in
  *    each other's registers (53 lines); the enum local stays a variable,
  *    which is all `opt_dead_assignments off` was doing here;
- *  - the constructor reads the cabinet as `signed char cabinet = (signed
- *    char)g_backupData.cabinet;` and fills with `(signed char)(cabinet -
- *    1)`: the target sign-extends twice, and the pragma was keeping the
- *    first extension as well.
+ *  - the constructor reads the cabinet into a plain `char` and fills with
+ *    a second one: the target sign-extends twice, and the pragma was
+ *    keeping the first extension as well.
  * The enum local and the cabinet read are now in the source below, and the
  * two pragmas are gone. Two things keep the second routine in place. (1) An `inline`
  * SetCourseParams is not generated out of line, and the image has it at
@@ -4783,8 +4773,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 }
 
 #undef g_raceSlotCounters
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
 #include "game/types/text_word.h"
@@ -6359,7 +6348,7 @@ void *GetCourseItemBoxes(void)
 CoinSpawn *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;
-    int cc = g_ccClass == CCCLASS_150;
+    int cc = g_ccClass == CCCLASS_150 ? 1 : 0;
     int lr = g_longRoundFlag;
     int rev = g_reverseRoundFlag;
 
@@ -7160,4 +7149,4 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     }
     return NameCheck_ScanBannedWords(buf) == 1;
 }
-C_REGION_END
+}

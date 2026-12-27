@@ -3,7 +3,7 @@
 
 /* A kart driver's animations (KartDriver::parts, currentState, the state
  * argument of SetAnimState): the index into a character's animation file
- * list (CharacterData::anims, e.g. wario_handle_dat in clGame.c, the only
+ * list (CharacterData::anims, e.g. wario_handle_dat in clGame.cpp, the only
  * list with every slot filled). Named after those files: KARTANIM_JUMP is
  * "<chara>_jump.dat". FART / PICK are Wario's item variants of the slot
  * before them, ITEM_ the variants while holding an item, PA / GOO the open

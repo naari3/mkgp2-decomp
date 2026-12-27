@@ -89,7 +89,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     blinkT = 0.0f;
     state = STATE_RANK;
     time = g_totalRaceTime;
-    f30 = -1.0f;
+    unused30 = -1.0f;
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     ghostAppeared = RoundResult_GetInstance()->firstClear;
@@ -105,13 +105,13 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     }
     text = new clCSPartsGoal(ly, 0);
     gauge = new clCSPartsResultStage;
-    f64 = 0;
+    unused64 = 0;
     gauge->SetLayer(ly);
     box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
     SpritePairOwner_Reset(box);
     box->SetFrontPos(286.0f, 454.0f);
     box->SetFrontHandlePos(345.0f, 450.0f);
-    f6C = 0;
+    unused6C = 0;
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
@@ -121,10 +121,7 @@ clCSResultTA::~clCSResultTA() {
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     if (text != 0) text->Finish();
     delete gauge;
-    /* fakematch (call): the box goes through its destructor's C name.
-     * natural: delete box; (12-27, lane 2: with the __dt__ rename key the
-     * destructor's code changes). */
-    SpritePairOwner_dtor(box, 1);
+    delete box;
     if (ghostMsg != 0) delete ghostMsg;
     for (i = 0; i < 9; i++) delete digits[i];
 }
@@ -209,7 +206,7 @@ void clCSResultTA::Update() {
             x += -20.0f + 21.0f * (t - 25.0f) / 5.0f;
         }
         Draw2D_Sprite(this->layer, x, 60.0f, 0x8AE, 0);
-        this->f6C = 0;
+        this->unused6C = 0;
         e = TaRecord_GetEntry_Current(this->rank);
         wcscpy(e, this->name);
         p = StrTitle_GetInstance();

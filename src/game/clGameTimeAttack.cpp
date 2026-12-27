@@ -500,14 +500,12 @@ int clGameTimeAttack::Update()
     if (g_taGhostEnabled) {
         coins = 0;
         if (g_taGhostFrame < g_taGhostFrameCount) {
-            /* fakematch (byte offset): steer read as float index frame * 4. natural: g_taGhostCursor[g_taGhostFrame].steer or frame->steer. 12-27, lane 1: both change the code. */
-            steer = ((float *)g_taGhostCursor)[g_taGhostFrame * 4];
-            TaGhostFrame *frame = &g_taGhostCursor[g_taGhostFrame];
-            accel = frame->accel;
-            brake = frame->brake;
-            started = frame->started;
-            signed char item = frame->item;
-            coins = frame->coins;
+            steer = g_taGhostCursor[g_taGhostFrame].steer;
+            accel = g_taGhostCursor[g_taGhostFrame].accel;
+            brake = g_taGhostCursor[g_taGhostFrame].brake;
+            started = g_taGhostCursor[g_taGhostFrame].started;
+            signed char item = g_taGhostCursor[g_taGhostFrame].item;
+            coins = g_taGhostCursor[g_taGhostFrame].coins;
             ++g_taGhostFrame;
             if (g_taGhostCar && g_taGhostItemUses > 0) {
                 KartDriver *render = (g_taGhostCar)->GetDriver();

@@ -126,6 +126,8 @@ struct InputManager;
 #include "game/Profiler.h"
 #include "game/BootDispatcher.h"
 #include "game/clDrawManager.h"
+#include "game/types/clDrawManager.h"
+#include "game/singleton/DrawManager.h"
 #include "game/SceneDrawList.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
@@ -280,8 +282,13 @@ static const char *s_testCourseJointNames[10] = {
     "test_course_start_gate_joint",
     "test_course_coconut_joint",
 };
-extern DbgModel *g_itemBoxManager;
-extern DbgModel *g_drawManager;
+/* The course's item boxes (types/clItemBoxManager.h, whose <list> brings
+ * constants this unit does not have); only deleted here. */
+class clItemBoxManager {
+public:
+    virtual ~clItemBoxManager();
+};
+extern clItemBoxManager *g_itemBoxManager;
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clItemBoxManager.h"
 }
@@ -722,22 +729,6 @@ static inline void Vtx(float *p, float *t)
     GXFIFO.f32 = t[1];
     GXFIFO.f32 = t[0];
     GXFIFO.f32 = t[1];
-}
-
-/* fakematch (cast): the managers are reached through a DbgModel view and a
- * null-checked cast, as if converting from a base class.
- * natural: clDrawManager.h's g_drawManager used directly (12-27, lane 2:
- * that changes clHidaka_test02::Draw); the same for g_itemBoxManager. */
-static inline struct clDrawManager *DrawMan(void)
-{
-    DbgModel *m = g_drawManager;
-    return (struct clDrawManager *)(m == 0 ? 0 : m);
-}
-
-static inline struct clItemBoxManager *ItemBoxMan(void)
-{
-    DbgModel *m = g_itemBoxManager;
-    return (struct clItemBoxManager *)(m == 0 ? 0 : m);
 }
 
 static inline void OrbitOffset(Vec *v, clHidaka_test02 *self, float d)
@@ -1350,7 +1341,7 @@ void clHidaka_test02::UpdateCamera()
     CObj_SetEyePosition(this->scene, &this->pos);
     CObj_SetInterest(this->scene, &this->target);
     SetCourseScene3D(this->scene);
-    clItemBoxManager_Update(ItemBoxMan());
+    clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     this->env->UpdateAndCullZones_Timed();
     if (this->quit) {
         delete g_itemBoxManager;
@@ -1369,11 +1360,11 @@ void clHidaka_test02::UpdateCamera()
 void clHidaka_test02::Draw()
 {
     if (scene != 0 && env != 0 && scene->Ready()) {
-        clDrawMan_Buckets_Reset(DrawMan());
+        clDrawMan_Buckets_Reset(DrawManager_Get());
         scene->DebugFlush();
         env->RenderObjects_Timed();
         env->RenderSubsystemPass2_Timed();
-        clItemBoxManager_Draw(ItemBoxMan());
+        clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         obj->SetJObjFlagsAll(0x800);
         Object_SetJObjPositionVec(obj, &target);
         Object_SetJObjScaleXYZ(obj, 1.0f, 1.0f, 1.0f);
@@ -1381,8 +1372,8 @@ void clHidaka_test02::Draw()
         clNormal3D_Exec(obj);
         Object_SetColorRGBA(obj, 0, 1.0f, 1.0f, 1.0f, 1.0f);
         Object_RenderJObjTree(obj, 7);
-        clDrawMan_EndFrame_NoOp(DrawMan());
-        clDrawMan_Buckets_Dispatch(DrawMan());
+        clDrawMan_EndFrame_NoOp(DrawManager_Get());
+        clDrawMan_Buckets_Dispatch(DrawManager_Get());
         scene->Render();
     }
 }

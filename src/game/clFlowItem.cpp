@@ -15,6 +15,7 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/clGame.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/clTimerDisp.h"
 #include "game/SpriteAnimParamBlock.h"
@@ -90,12 +91,6 @@ static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f}
 static const int choiceResources[3] = {0x1424, 0x1423, 0x1425};
 
 extern "C" {
-/* fakematch (type): declared long here, int everywhere else. The
- * conversion into the int local gives GridItem a fresh read that keeps the
- * selection stores in order.
- * natural: `extern int g_characterId;` (12-27, lane 2: one function changes
- * with int). */
-extern long g_characterId;
 extern unsigned char g_roundItemChoices[3];
 clTimerDisp *g_timerDisp;
 #include "game/ItemTables.h"
@@ -333,9 +328,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
 
 #include "game/types/clFlowProcess.h"
 
-/* Not from clGame.h, which says int for g_characterId (this unit needs long, above). */
 extern "C" {
-extern int g_gameMode;
 void SetSyncTarget(int);
 }
 

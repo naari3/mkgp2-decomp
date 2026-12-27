@@ -43,7 +43,7 @@ static inline bool ShouldShowResult() {
                 return 1;
             }
         } else {
-            int cc = g_ccClass;
+            CcClass cc = g_ccClass;
             if (!RoundCupIsCompleted(pd, cc, cup, PlayerData_AllCupsCleared3rd(pd, cc)) && g_raceEnded) {
                 return 1;
             }

@@ -189,46 +189,13 @@ static inline void ClearPacked(void) {
     for (i = 0; i < 25; i++) g_taPasswordBits[i] = 0;
 }
 
-static inline uintptr_t SwapRowOffset(unsigned char schedule) {
-    return schedule * sizeof(g_taPasswordSwaps[0]);
-}
-
-static inline unsigned char ShufflePacked(unsigned int seed) {
-    const int (*swap)[2];
-    unsigned char schedule = seed % 6;
-    /* fakematch (permuter): the scale and table address use separate registers.
-     * natural: swap = g_taPasswordSwaps[schedule];
-     * Tried (12-24), all 9 lines off with the scale in the register the
-     * target gives the table address: the row as a const local, an
-     * enum-typed index, &row[0], *(table + i), i[table], byte-pointer
-     * sums in both orders, table[0] + i * 12. With the schedule computed
-     * by the caller and passed in (index or row) 79 lines.
-     * 12-25 (lane 1): tools/helpers/formclimb.py over 300 forms (schedule
-     * as unsigned char / int / `const unsigned int &`, the row through a const
-     * table pointer, by-value and const-reference helpers, the swap loop as
-     * an inline, index or pointer walks): best 10 lines (the natural form).
-     * 12-25 (lane 2, tools/helpers/formclimb.py, 240 forms): schedule as
-     * unsigned char / unsigned / int, the row through an inline taking int,
-     * unsigned, `const int &` or the table, a const row pointer, the swap loop
-     * indexed, tmp as int, the modulo in an inline: none below 10 lines.
-     * 12-25 (fable thread): the row pointer or the schedule assigned twice,
-     * the row picked by a helper through a reference or pointer, the pointer
-     * advanced from the first row, six loops: 10 lines again. Same cause as
-     * clCSSceneCourceAdj.cpp's `entry`: natural forms give the result's
-     * register to the table address, the target gives it to the scaled
-     * index. */
-    {
-        uintptr_t address = SwapRowOffset(schedule);
-        address += (uintptr_t)g_taPasswordSwaps;
-        swap = (const int (*)[2])address;
+/* Swaps the pairs of one of the six tables. */
+static inline void ShufflePacked(int schedule) {
+    for (int n = 0; g_taPasswordSwaps[schedule][n][0] != -1; n++) {
+        unsigned char tmp = g_taPasswordBits[g_taPasswordSwaps[schedule][n][0]];
+        g_taPasswordBits[g_taPasswordSwaps[schedule][n][0]] = g_taPasswordBits[g_taPasswordSwaps[schedule][n][1]];
+        g_taPasswordBits[g_taPasswordSwaps[schedule][n][1]] = tmp;
     }
-    while ((*swap)[0] != -1) {
-        unsigned char tmp = g_taPasswordBits[(*swap)[0]];
-        g_taPasswordBits[(*swap)[0]] = g_taPasswordBits[(*swap)[1]];
-        g_taPasswordBits[(*swap)[1]] = tmp;
-        swap++;
-    }
-    return schedule;
 }
 
 static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
@@ -276,7 +243,8 @@ void TaPassword_Build(const unsigned short *name, int chara, int kart,
     WriteField(28, (unsigned char)(seed & 0x300));
     WriteField(29, (unsigned char)(seed & 0xC00));
 
-    schedule = ShufflePacked(seed);
+    schedule = seed % 6;
+    ShufflePacked(schedule);
     rotation = seed % 5;
     {
         unsigned char *p;

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CHARACTERDATA_H
 #define GAME_TYPES_CHARACTERDATA_H
 
-/* One row of clGame.c's g_characterDataTable (0x2C bytes), returned by
+/* One row of clGame.cpp's g_characterDataTable (0x2C bytes), returned by
  * GetCharacterDataEntry; KartItem.cpp has two more rows for the robot
  * driver. The model files are the character's "_hyouji", "_bone_a",
  * "_bone_b", "lod_" and "mirror_" files. */

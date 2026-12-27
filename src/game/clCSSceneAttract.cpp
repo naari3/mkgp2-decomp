@@ -48,7 +48,6 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/ItemModelTables.h"
 
-/* sdata symbols referenced from asm */
 /*
  * 0x8014E0C4..0x80157940: scene objects (kart/driver demo scene, menu
  * panels and their list helpers).
@@ -555,7 +554,7 @@ struct SceneCacheEntry {
 struct SprCacheVal {
     unsigned int key;
     int ref;
-    void *res;
+    TPLHolder *res;
 };
 
 /* A G2DSprite's storage (0x94 bytes). G2DSprite's destructor is out of line
@@ -571,25 +570,18 @@ struct SprDraw {
 
 /* One queued sprite draw: its texture holder and sprite. */
 struct SprInst {
-    void *res;
+    TPLHolder *res;
     SprDraw d;
-    SprInst(void *r) {
+    SprInst(TPLHolder *r) {
         G2DNodeDesc_ctor(&d);
         res = r;
     }
     ~SprInst();
 };
 
-class SprRes {
-public:
-    void *p;
-    SprRes(char *name);
-};
-
-static inline void *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
+static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
 
 
-extern "C" void TPLHolder_dtor(void *obj, int flag);
 extern "C" void G2D_Begin(int mode);
 extern "C" void G2D_End(void);
 
@@ -615,7 +607,7 @@ public:
             G2D_Begin(0);
             e = layers[layer].end();
             for (n = layers[layer].begin(); n != e; ++n) {
-                ((TPLHolder *)n->res)->DrawAtZ((G2DSprite *)&n->d, -1.0f);
+                n->res->DrawAtZ((G2DSprite *)&n->d, -1.0f);
             }
             G2D_End();
             layers[layer].clear();
@@ -631,7 +623,7 @@ public:
                     (*n).ref = 0;
                 } else {
                     if ((*n).res != 0) {
-                        TPLHolder_dtor((*n).res, 1);
+                        delete (*n).res;
                     }
                     n = cache.erase(n);
                     continue;
@@ -649,10 +641,7 @@ public:
         while (cache.size() != 0) {
             SprCacheVal &v = *cache.begin();
             if (v.res != 0) {
-                /* fakematch (call): the holder goes through its destructor's
-                 * C name. natural: delete v.res; (12-27, lane 2: one more
-                 * function of the unit differs). */
-                TPLHolder_dtor(v.res, 1);
+                delete v.res;
             }
             cache.erase(cache.begin());
         }
@@ -666,7 +655,7 @@ public:
     }
 };
 
-static inline void *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) {
+static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) {
     if (key >= 12) {
         return 0;
     }
@@ -683,7 +672,7 @@ static inline void *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key
         SprCacheVal v;
         v.key = key;
         v.ref = 1;
-        v.res = new SprRes((char *)g_attractSpriteFiles[key]);
+        v.res = new TPLHolder((char *)g_attractSpriteFiles[key]);
         cache->push_back(v);
         return v.res;
     }
@@ -1666,7 +1655,7 @@ static inline void SprList_PushBack(std::list<SprInst> *l, SprInst *h) {
 inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a) {
     float hw;
     float hh;
-    void *res;
+    TPLHolder *res;
     SprEntry *e;
 
     if (layer >= 2) {
@@ -1700,8 +1689,8 @@ inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int fla
         return;
     }
     SprInst inst(res);
-    ((TPLHolder *)res)->InitSprite((G2DSprite *)&inst.d);
-    ((TPLHolder *)inst.res)->SelectTexture((G2DSprite *)&inst.d, 0);
+    res->InitSprite((G2DSprite *)&inst.d);
+    inst.res->SelectTexture((G2DSprite *)&inst.d, 0);
     ((G2DSprite *)&inst.d)->SetRect((G2DRect *)&e->x, 0, 0);
     ((G2DSprite *)&inst.d)->SetPos(x, y, 1.0f);
     ((G2DSprite *)&inst.d)->SetScale(sx, sy);
@@ -3356,7 +3345,7 @@ clCSSceneAttract::clCSSceneAttract() {
     bannerPhase = 0;
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
-    f38 = 0;
+    unused38 = 0;
     if (g_backupData.region == 2) {
         rumble = 0;
     } else {
@@ -3895,7 +3884,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     bannerPhase = 0;
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
-    f38 = 0;
+    unused38 = 0;
     course = 0;
     demoIndex = 0;
     SpriteHandle_ResetAll();

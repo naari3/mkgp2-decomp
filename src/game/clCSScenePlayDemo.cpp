@@ -386,7 +386,7 @@ DemoRace::DemoRace(int demo, int record) {
     RaceSlot_ResetAll();
     int sequence = RaceSlot_FillRandomCpus(0, demoEntries[index].character, 5);
     RaceSlot_InitSlot(sequence, 0, demoEntries[index].character, 1, 0);
-    g_characterId = demoEntries[index].character;
+    g_characterId = (CharacterId)demoEntries[index].character;
     HSD_FObjForceLinearInterp(1);
     g_itemChoiceMode = 1;
     SetLocalPcbRole(0);

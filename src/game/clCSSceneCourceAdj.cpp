@@ -165,37 +165,11 @@ void clCSSceneCourceAdj::Update() {
     {
         g_adjViewerModel->SetJObjPositionX(g_adjModelX);
         g_adjViewerModel->SetJObjPositionZ(g_adjModelZ);
-        /* fakematch (hand): natural code is `entry = &g_adjCourseModels[g_adjCourse]`.
-           The target keeps the scaled index in the entry register and adds the
-           table base to it, so the offset has to be a named value first.
-           Tried 12-23, all with the same two registers swapped (index in r0,
-           base in r4; 4 words): the pointer as above, a reference, the table
-           through a local `models`, the index through a local, direct
-           `g_adjCourseModels[g_adjCourse].x` three times, `entry = table;
-           entry += index;` and `index + table`.
-           12-24 (lane 3), same swap: `models` declared once at the top of
-           Update and assigned in both blocks, two inline accessors
-           (table, then &table[i]), `entry` declared at the top.
-           12-25, still different: the index cast to unsigned, long or short,
-           `g_adjCourse[g_adjCourseModels]`, one inline accessor (by value,
-           by const reference, returning a pointer or a reference, taking
-           the table), a non-const entry or table, one-element rows.
-           12-25 (lane 1): g_adjCourse declared long, unsigned int or short.
-           12-25 (fable thread), same swap: the drawing in an inline taking the
-           entry, the index or its three fields, a table class with operator[],
-           byte arithmetic in one expression in either order; the index, the
-           table or the entry as a local assigned twice, and the size computed
-           in two steps or by an inline (2750 forms).
-           12-25 14:50Z: the table defined behind the function, the entry
-           copied by value, the first field read through the index and the
-           rest through the pointer (what amnet.c needed). The PCode: here the
-           table address is formed in the entry's register and the index is
-           added; the target forms `index * 36` there. */
-        int off = g_adjCourse * 36;
-        off += (int)g_adjCourseModels;
-        const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;
-        float size = 2.0f * entry->iconScale;
-        Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f, size, size, 0.017453292f * -entry->iconY, 0.4f, entry->icon, 0);
+        Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f,
+                                    2.0f * g_adjCourseModels[g_adjCourse].iconScale,
+                                    2.0f * g_adjCourseModels[g_adjCourse].iconScale,
+                                    0.017453292f * -g_adjCourseModels[g_adjCourse].iconY, 0.4f,
+                                    g_adjCourseModels[g_adjCourse].icon, 0);
         struct HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) HSD_CObjSetEyePosition(camera, &g_adjEyePos);
     }

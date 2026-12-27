@@ -29,7 +29,7 @@ float Course_GetRecordCursorX(int cup, int longRound) { return g_courseRecordCur
 
 short GetCourseShortIdByCupAndMirror(int cup, int round) { return g_courseShortIds[cup - 1][round % 2]; }
 
-int Round_GetLabelAnimId(int i) { return g_roundLabelAnimIds[i]; }
+short Round_GetLabelAnimId(int i) { return g_roundLabelAnimIds[i]; }
 
 short Cup_GetPanelSpriteId(int i) { return g_cupPanelSpriteIds[i]; }
 

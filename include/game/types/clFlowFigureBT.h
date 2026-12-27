@@ -7,7 +7,7 @@
 struct Sprite;
 
 struct clFlowFigureBT : clFlowProcess {
-    unsigned char f04;
+    unsigned char unused04; /* never used */
     signed char peerCount;
     signed char role;
     signed char wait;

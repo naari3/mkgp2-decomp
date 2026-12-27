@@ -190,7 +190,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     gauge = new clCSPartsResultRank;
     gauge->SetLayer(ly);
     gauge->Start();
-    f28 = 0;
+    unused28 = 0;
     for (i = 0; i < 6; i++) {
         e[i].phase = clCSResultGPEntry::PHASE_NONE;
         e[i].t = 0.0f;

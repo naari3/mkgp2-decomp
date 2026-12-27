@@ -54,8 +54,8 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x803FE86C	nsWakeup::clButtonChecker	nsWakeup::clInterface	__vt__Q28nsWakeup15clButtonChecker	game/CardTaskManager_RenderOverlay.cpp	clInterface_Ready,CardTaskWaitInput_Dtor,CardTaskWaitInput_StateInit,CardTaskWaitInput_DrawByButtons,CardTaskWaitInput_StepPoll,clButtonChecker_After	0
 0x803FE898	nsWakeup::clSteerChecker	nsWakeup::clInterface	__vt__Q28nsWakeup14clSteerChecker	game/CardTaskManager_RenderOverlay.cpp	clSteerChecker_Ready,CardTaskBase_Dtor,CardTaskWelcome_StateInit,CardTaskWelcome_DrawByPhase,CardTaskWelcome_TickCounter,clSteerChecker_After	0
 0x803FE8B8	nsWakeup::clInterface		CardTaskObject_vtable_803FE8B8	game/CardTaskManager_RenderOverlay.cpp	clInterface_Ready,__dt__Q28nsWakeup11clInterfaceFv,clInterface_Init,clInterface_Draw,0,clInterface_After	0
-0x8040E4D0	clGame	teSingleton<clGame>	__vt__6clGame	game/clGame.c	__dt__6clGameFv	0
-0x8040E4DC	teSingleton<clGame>		__vt__20teSingleton<6clGame>	game/clGame.c	__dt__20teSingleton<6clGame>Fv	0
+0x8040E4D0	clGame	teSingleton<clGame>	__vt__6clGame	game/clGame.cpp	__dt__6clGameFv	0
+0x8040E4DC	teSingleton<clGame>		__vt__20teSingleton<6clGame>	game/clGame.cpp	__dt__20teSingleton<6clGame>Fv	0
 0x8040E734	clGameBattle	clGameWorld	__vt__12clGameBattle	game/clGameBattle.cpp	__dt__12clGameBattleFv,VSMode_FrameUpdate,RaceScene_RenderFrame	0
 0x8040E76C	clGameWorld		__vt__11clGameWorld	game/clGameBattle.cpp	__dt__11clGameWorldFv	0
 0x8040E7BC	clGameMain	clJobRunner	__vt__10clGameMain	game/clGameMain.cpp	Update__10clGameMainFv,Draw__10clGameMainFv,__dt__10clGameMainFv	0

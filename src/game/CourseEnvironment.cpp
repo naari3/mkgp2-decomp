@@ -634,7 +634,9 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
 
 /* fakematch (byte offset): the zone list is walked by a byte offset.
  * natural: zone = &this->zones[j], j++. 12-27, lane 1: that changes the
- * code. Likewise slotOwner/nextSlot are `this` moved on by one slot per
+ * code: this->zones[j] written out at every use differs only in registers
+ * (j, o and slotOwner rotate among r26, r28 and r29), whatever the order
+ * of the declarations (60 orders tried). Likewise slotOwner/nextSlot are `this` moved on by one slot per
  * slot used, so that slotOwner->slots[0] is this->slots[used]. */
 int CourseEnvironment::Load(int course) {
     ZoneObject *o;

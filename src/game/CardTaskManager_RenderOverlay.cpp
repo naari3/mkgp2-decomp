@@ -1,8 +1,9 @@
+/* CardTaskManager (0x80089C58..0x8008C930): the start-up device checks that
+ * BootDispatcher runs as nsWakeup tasks (the steering handle, the buttons,
+ * the card reader and the camera), with the CHECKING / OK / NG overlay. */
 #include "game/types/nsWakeup.h"
 #include "game/types/text_word.h"
 extern "C" {
-
-/* sdata symbols referenced from asm */
 
 /* owned pool .rodata 0x80312850..0x80312DEC (tools/data2c.py) */
 extern const char kMsgChecking[12] = "CHECKING...";

@@ -1,4 +1,7 @@
-/* ---- HomingMarker.cpp ---- */
+/* HomingMarker (0x8017218C..0x80173FA4): the lock-on marker a homing item
+ * shows over its target. EffectHandle and SharedRef draw its layers,
+ * HomingMarker follows and locks the target; ClampFloat and WrapFloat close
+ * the unit. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"
 #include "game/types/clCamera.h"
@@ -79,7 +82,7 @@ void EffectHandle::Draw() {
     ref->Draw();
 }
 
-/* ---- SharedRef::Draw (was HomingTargetRef_Draw.cpp) ---- */
+/* ---- SharedRef::Draw ---- */
 /*
  * 0x801721B0..0x80172844: homing target marker draw: each active layer of
  * the marker is pushed to its shared sprite slot (position, scale, rotation,
@@ -174,7 +177,6 @@ void SharedRef::Draw() {
 
 }
 
-/* ---- HomingTarget_Update.cpp ---- */
 /*
  * 0x80172844..0x80172948: homing target handle update: projects the world
  * anchor to the screen and eases the marker toward it. The TU owns the homing
@@ -221,7 +223,6 @@ void EffectHandle::Update() {
 }
 
 
-/* ---- HomingMarkerUpdate.cpp ---- */
 /* Homing-target marker animation. Constants and colors are owned by adjacent TUs. */
 static inline float Interpolate(const float &from, const float &to, float t) {
     return t * (to - from) + from;
@@ -392,7 +393,6 @@ void SharedRef::Update() {
     }
 }
 
-/* ---- HomingMarker.cpp ---- */
 /*
  * 0x801734B0..0x80173F5C: homing target markers. Small helpers (cached
  * position update, handle reset and arm), the destructor and constructor of
@@ -652,7 +652,6 @@ HomingMarker::HomingMarker(KartDriver *driver) {
     blend = 0.0f;
 }
 
-/* ---- FloatClampWrap.cpp ---- */
 /*
  * 0x80173F5C..0x80173FA4: float clamp and wrap helpers.
  */

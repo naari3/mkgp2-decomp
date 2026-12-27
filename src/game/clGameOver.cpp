@@ -30,7 +30,7 @@ void ResEntry_ReleaseAll();
 #include "game/types/clRankLog.h"
 #include "game/singleton/RankLog.h"
 #include "game/MenuInputEnable.h"
-/* clGame.c functions, declared here because this file does not include clGame.h (GetDisplayBufferIndex below) */
+/* clGame.cpp functions, declared here because this file does not include clGame.h (GetDisplayBufferIndex below) */
 void SetSyncTarget(int);
 void ProcessSystemTick(const char *msg);
 #include "game/PlayStats.h"

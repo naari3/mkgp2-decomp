@@ -13577,6 +13577,39 @@ unedited file before applying.
 - The same long expression written out at every use can be the exact form:
   `mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key` three
   times in one loop, no pointer to the table row (car.cpp).
+- A global read into an int local straight into its saved register, or read
+  afresh for an int parameter, where an `int` global is folded: the global has
+  an enum type (`extern enum CcClass g_ccClass;`, clCSSceneAccolade.cpp,
+  clFlowItem.cpp). `long` gives the same code and was the fake. A local that
+  then changes registers takes the enum type too (`CcClass cc = g_ccClass;`,
+  RoundResult.cpp).
+- "The cast changes nothing but the code needs it" usually means a declared
+  type is wrong. Found 12-27: `char` against `signed char` (clGame.c cabinet),
+  a table declared `const` (clRecDisp.cpp), `bool` members on both sides of a
+  copy (PlayerData::camera), a function returning `short` (CourseUiTables.c).
+  Change the declaration before trying other wordings.
+- An explicit `X_dtor(p, 1)` is `delete p;` with the class declared and
+  "__dt__...Fv" named in tools/extab_user_renames.json. With only a forward
+  declaration the delete loses its `li r4,1`.
+- A run of equal stores (`flags[0] = 1; ... flags[13] = 1;`) can be a loop the
+  compiler unrolled: `for (i = 0; i < 14; i++) *flag++ = 1;` is exact where the
+  indexed loop is not (PlayerData::Reset, Sci2CardRW.cpp). Loops with a call in
+  the body are never unrolled this way.
+- The same few lines written out per value (channels, counts) where an inline
+  helper "changes the code": pass by reference. An output as `short &value`
+  (Sprite.cpp OffsetChannel) or the input as `const unsigned short &count`
+  (clCSSceneCardBrowse.cpp SplitDigits3) is exact where by value is not.
+- A `goto` out of a loop past a default is an inline that returns
+  (Sprite.cpp SetSlotBlend, Item.c Item_HomingSteerAngle). An inline's locals
+  lie on the stack in the reverse of the order they had when written in the
+  caller: reverse the declarations when only stack offsets differ.
+- "The result's register holds the scaled index, the table is added to it": the
+  row was never named. Index the table at every use AND drop the locals that
+  hold a value used twice in one call (`2.0f * table[i].iconScale` written for
+  both scales, clCSSceneCourceAdj.cpp). Either change alone does nothing.
+- Vary the inline's boundary together with the indexing: TaPassword.cpp's
+  ShufflePacked needed the table indexed at every use, the modulo in the
+  caller and an `int` parameter for its `unsigned char` argument, all three.
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply
@@ -13594,3 +13627,19 @@ that write `effect->work.children[i]` directly. When many functions keep the
 address of the same inner member, look for the struct that starts there.
 The 2000 accesses were rewritten from clang's "no member named" errors (file,
 line and column) with `-ferror-limit=0` through tools/host_check.py.
+
+### Index every loop of the function at once (12-27)
+
+CardSaveData_Parser had four marked byte-pointer loops. Each one written
+alone with `dest->winGhost[group][i]` was 17 to 60 lines off, only registers;
+all of them together, and the two unmarked pointer walks (the name and the GP
+results) as `dest->name[i]` and `kCupResultFields[group]`, gave the exact
+code. A walker variable left in one loop shifts the registers of the others.
+What also mattered there: outputs passed to a helper by `const u32 &`, and one
+local per value in it instead of one reused for two.
+
+clPlaneHitManager's constructor is `faces.push_back(new
+SpecialFaceNative(&src->data[i]))` with `src->data` and `src->count` read in
+the loop, no locals; clGameTimeAttack reads the ghost frame as
+`g_taGhostCursor[g_taGhostFrame].steer`, `.accel`, ... six times, where a
+frame pointer gives other registers.

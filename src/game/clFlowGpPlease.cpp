@@ -19,15 +19,8 @@
 
 extern "C" {
 #include "game/clGame.h"
-/* the views this file's calls show: CourseUiTables.h returns short from
- * Course_GetPreviewAnimId and sprite/Sprite.h takes short keys (int here, as
- * the header notes), so neither header is included here; Sprite_Destroy and
- * Round_GetLabelAnimId have no header. */
-int Course_GetPreviewAnimId(int, int, int);
-void Sprite_SetAnimParam(Sprite *, int, int);
+#include "game/CourseUiTables.h"
 void Sprite_Destroy(void *, int);
-int Round_GetLabelAnimId(int);
-short Cup_GetPanelSpriteId(int);
 #include "game/CardReward.h"
 
 
@@ -70,11 +63,8 @@ clFlowGpPlease::clFlowGpPlease() {
     MenuInput_SetEnabled(1);
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->x = 320.0f; sprite->y = 240.0f;
-    /* fakematch (call): Sprite::SetAnimParam by its C name here and below.
-     * natural: sprite->SetAnimParam(0xa9c, ...) (12-27, lane 2: as member
-     * calls the unit matches 4 of 12 functions). */
-    Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
-    Sprite_SetAnimParam(sprite, 0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
+    sprite->SetAnimParam(0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
+    sprite->SetAnimParam(0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
     sprite->Preload();
     sprite->layer = 0;
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
@@ -93,7 +83,7 @@ clFlowGpPlease::clFlowGpPlease() {
     }
     sprite = new Sprite(0x195, 1, 0);
     sprite->x = 320.0f; sprite->y = 150.0f;
-    Sprite_SetAnimParam(sprite, 0x1732, Round_GetLabelAnimId(g_roundIndex));
+    sprite->SetAnimParam(0x1732, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     sprite = new Sprite(0x194, 1, 0);

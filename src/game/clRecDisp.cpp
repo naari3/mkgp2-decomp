@@ -52,7 +52,7 @@ float g_recDigitOffsets[3][10][2] = {
 };
 /* Where the panels stand: in the other modes, and in time attack. The lap
  * lines from the fourth on are 18 below the one before. */
-RecPanelPositions g_recDigitPanelPositions[2] = {
+const RecPanelPositions g_recDigitPanelPositions[2] = {
     {
         { 32.0f, 116.0f },
         {
@@ -283,15 +283,7 @@ clRecDisp::clRecDisp(int mode_, int layer_)
     CopyPosition(main.get(), g_recDigitPanelPositions[variant].total);
     main->variant = 1;
     others[0].reset(new DigitPanel(layer));
-    /* fakematch (scheduling): the cast changes nothing in the value, but the
-     * second row's address is then formed on its own and its x is read before
-     * its y. natural: `g_recDigitPanelPositions[variant].laps[0]`, one pair of
-     * instructions swapped. Tried 12-26, all with that pair or worse: a loop
-     * over the first lap, a lap index, x/y copied by struct, array, reference
-     * or in either order, the row as a local, five spellings of `variant`.
-     * Until 12-26 the whole file was built with `#pragma optimization_level
-     * 3` for this one pair. */
-    CopyPosition(others[0].get(), ((const RecPanelPositions *)g_recDigitPanelPositions)[variant].laps[0]);
+    CopyPosition(others[0].get(), g_recDigitPanelPositions[variant].laps[0]);
     slide->Set(220.0f, 0.0f, 7);
 }
 

@@ -181,7 +181,8 @@ public:
 
 class clFlowCCDate : public clFlowCCInterface {
 public:
-    unsigned char datePage, dateMode, leverLatched;
+    bool datePage;            /* PlayerData::camera while the page is open */
+    unsigned char dateMode, leverLatched;
     int flashTimer;
     SpritePairOwner *indicator;
     SpriteAnimHandle *grp[6];

@@ -1357,7 +1357,7 @@ namespace view8 {
 /* Defined here, after the file menu handler: its strings sit in the pool
  * between MiyazakiConsole_OnCharacterMenu's and MapDebug_OnFileMenu's. */
 static void OpenCharacterConsole(unsigned int sub,Menu *&m) {
-    g_characterId=sub;
+    g_characterId = (CharacterId)sub;
     m=DbgMenu_Push("Console");
     DbgMenu_SetCallback(m,(MenuCallback)MiyazakiConsole_OnCharacterMenu);
     DbgMenu_AddItem(m,"Accolade");

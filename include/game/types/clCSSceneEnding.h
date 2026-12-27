@@ -111,10 +111,10 @@ struct clStaffrollTask : clCSSceneEnding::clTaskInterface {
     int idx;
     float timer;
     unsigned char drawPending; /* set by Update, cleared by Draw */
-    int x18;                /* x18, x20, x24: set by the constructor only */
+    int unused18;           /* unused18, unused20, unused24: set by the constructor only */
     float wait;             /* frames since the last picture change */
-    int x20;
-    float x24;
+    int unused20;
+    float unused24;
     float fade;             /* frames of the fade out, negative before it */
     ResultKartSet *karts;
     ResultFade *slides;

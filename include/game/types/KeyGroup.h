@@ -13,7 +13,7 @@ struct KeyGroup {
         short x;
         short y;
     } label;
-    int x14;
+    int labelRes; /* 0x190D..0x1911; DrawKeyGroup computes the label sprite itself (name_entry.hpp) */
     signed char cols[4];
     bool HasCol(int c) {
         for (int i = 0; i < 4; i++) {

@@ -347,7 +347,7 @@ static inline unsigned int AllocStream(void) {
             g_ClStreams[i].mask = 0;
             g_ClStreams[i].pos = 0;
             g_ClStreams[i].fill = 0;
-            g_ClStreams[i].x68 = 0;
+            g_ClStreams[i].unused68 = 0;
             return i;
         }
     }

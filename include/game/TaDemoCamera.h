@@ -3,7 +3,7 @@
 
 #include "game/types/Vec.h"
 
-/* Where the camera stands and looks before a time-attack race (clGame.c). */
+/* Where the camera stands and looks before a time-attack race (clGame.cpp). */
 struct TaBookend { Vec eye, target; };
 
 #ifdef __cplusplus

@@ -2901,7 +2901,11 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     /* fakematch (cast): a byte cursor walks the effect's children[1..4].
      * natural: `work->children[i]` with `work = &e->work`, which only puts
      * the `i = 1` one instruction too early (12-27; the same with do / while
-     * loops, an inline accessor or `work` used in the whole function). */
+     * loops, an inline accessor or `work` used in the whole function).
+     * Lane 1, 12-27: e->work.children[i] at every use, no `work`, is 30
+     * lines off (the walker is based at e, not at e->work); `work` in a block
+     * of its own, with or without `i` declared there, gives the early `i = 1`
+     * again; i from 0 with children[i + 1] is 40 lines off. */
     cursor=(BurnChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(BurnChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {

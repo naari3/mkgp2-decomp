@@ -7,6 +7,7 @@
  * order, and the reward tables they read.
  */
 
+#include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 
 struct RewardItemList {
@@ -29,7 +30,7 @@ extern int g_cardRewardItem;
 int CardSnapshot_ResolveCommonItems(void **cards);
 extern int g_cardRewardPicked;
 extern int g_cardRewardCharaItems[65];
-extern int g_ccClass;
+extern enum CcClass g_ccClass;
 extern int g_cardRewardCommonItems;
 extern int g_cardRewardRandomItem;
 unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int cup, int round);

@@ -1,3 +1,6 @@
+/* The card menu (0x801F9F04..0x801FAB58): clMnCard, the scene, and
+ * clMnCardT0, which opens and then runs the read (clMnCardT00), buy
+ * (clMnCardT01) or renew (clMnCardT02) screen. */
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
 #include "game/types/clButtonLamp.h"

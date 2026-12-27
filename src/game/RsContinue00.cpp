@@ -375,7 +375,7 @@ extern "C" {
 #include "game/CardSession.h"
 #include "game/singleton/RankLog.h"
 #include "game/MenuInputEnable.h"
-/* clGame.c defines it with an int argument, which the call below leaves in r3 (reg_args.h); clGame.h does not declare it */
+/* clGame.cpp defines it with an int argument, which the call below leaves in r3 (reg_args.h); clGame.h does not declare it */
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 #include "game/PCBCheck.h"
 }

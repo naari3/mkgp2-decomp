@@ -9,8 +9,8 @@
  * RaceVoice.cpp itself does not include this header: two declarations are
  * the callers' view, which the target shows differs from the definition.
  *   - RaceVoice_OnItemHitKart is defined with (short item, unsigned char
- *     mode), but every caller passes item as an int (the callers sign-extend
- *     ItemAlias_HitRemapLookup's short result), and C++ callers pass mode as
+ *     childHit), but every caller passes item as an int (the callers sign-extend
+ *     ItemAlias_HitRemapLookup's short result), and C++ callers pass childHit as
  *     a bool (normalised at the call).
  *   - RaceVoice_IsSilent is defined returning unsigned int, but callers
  *     test only the low byte. */
@@ -46,9 +46,9 @@ int RaceVoice_OnItemUse(int kart, int item);
 void RaceVoice_OnItemMove(void *pos);
 int RaceVoice_OnItemBlocked(struct KartDriver *kart, struct KartDriver *target);
 #ifdef __cplusplus
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, bool mode);
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, bool childHit);
 #else
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, unsigned char mode);
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, unsigned char childHit);
 #endif
 int RaceVoice_OnItemDeflected(struct KartDriver *kart, struct KartDriver *target);
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);

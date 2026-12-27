@@ -14,6 +14,7 @@ struct RankSlot;
 
 struct clCamera;
 
+#include "game/GameIds.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -59,7 +60,7 @@ void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *car);
-#ifndef CLGAME_OWNER /* clGame.c defines it with the parameter it reads */
+#ifndef CLGAME_OWNER /* clGame.cpp defines it with the parameter it reads */
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 #endif
 void SetReverseRoundFlag(int on);
@@ -81,8 +82,8 @@ struct RaceContextSlot;
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_cardHasUra;
-extern int g_ccClass;
-extern int g_characterId;
+extern enum CcClass g_ccClass;
+extern enum CharacterId g_characterId;
 extern int g_consecutiveWinsTier;
 extern int g_countdownPhase;
 extern int g_courseVariantIdx;

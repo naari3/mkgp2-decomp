@@ -36,7 +36,7 @@ struct ClStream {
     /* 0x060 */ unsigned char head;
     /* 0x061 */ unsigned char pad_061[0x3];
     /* 0x064 */ unsigned int mask;  /* two bits per buffer of the ring: 1 reading, 3 played (free to refill) */
-    /* 0x068 */ unsigned char x68;
+    /* 0x068 */ unsigned char unused68; /* cleared on open, never read */
     /* 0x069 */ unsigned char pad_069[0x3];
     /* 0x06C */ unsigned int pos;
     /* 0x070 */ unsigned int fill;
