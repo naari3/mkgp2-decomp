@@ -795,6 +795,8 @@ public:
 
 #include "game/types/NamCamTexture.h"
 
+/* The Nintendo logo page (at_sp_nintendo_j.tpl, e_at_sp_nintendo.tpl in
+ * English), on white. */
 class clCSPartsNintendo : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -826,6 +828,7 @@ public:
     NamCamTexture tex;
 };
 
+/* The Namco logo page (at_sp_namco.tpl, e_at_sp_namco.tpl in English). */
 class clCSPartsNamco : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -853,6 +856,7 @@ public:
     NamCamTexture tex;
 };
 
+/* The ranking page of one cup (the scene steps through the six). */
 class clCSPartsRanking : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -875,6 +879,8 @@ public:
     int cup;
 };
 
+/* The title page: the title sprite for the region, shown for `duration`
+ * frames with a fade at each end. */
 class clCSPartsTitle : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -886,7 +892,7 @@ public:
         lang = Backup_GetRegion();
         state = 0;
         alpha = 0.0f;
-        f10 = flag;
+        unused10 = flag;
         timer = 0;
         duration = arg;
         on = 0;
@@ -905,7 +911,7 @@ public:
     int lang;
     int state;
     float alpha;
-    unsigned char f10;
+    unsigned char unused10; /* 1 when the scene draws the page at once (step 5), 0 for step 6; nothing reads it */
     int timer;
     int duration;
     unsigned char on;
