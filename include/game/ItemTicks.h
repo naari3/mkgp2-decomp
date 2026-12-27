@@ -80,7 +80,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(struct ItemObject *self);
 void ItemObject_Tick_Kind3dTo3f_GreenShell(struct ItemObject *self);
 void ItemObject_Tick_Kind40_Enraku(struct ItemObject *self);
 void ItemObject_Tick_Kind41_KuppaShell(struct ItemObject *self);
-void ItemObject_TickHornBlastShockwave(struct ItemObject *self);
+void ItemObject_Tick_Kind2a_Conga(struct ItemObject *self);
 void KartImpactRingItem_Update(struct ItemObject *self);
 void TaraiItem_Dispatch_393A(struct ItemObject *self);
 void NebanebaOilItem_Update(struct ItemObject *self);
