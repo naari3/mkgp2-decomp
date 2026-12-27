@@ -112,7 +112,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         Profiler_DrawBar(2, 10, 39);
         Profiler_DrawBar(2, 11, 19);
         Profiler_DrawBar(2, 12, 15);
-        OverlayText(1, 2, 16, "clRom          %04d", clRom_GetActiveCount());
+        OverlayText(1, 2, 16, "clRom          %04d", clRom_GetPeakCount());
         OverlayText(1, 2, 17, "cLNormal3DWrap %04d", cLNormal3DWrap_Mgr_GetPeakActiveCount());
         break;
     case 3:

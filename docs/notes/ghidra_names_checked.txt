@@ -1001,3 +1001,14 @@ Sci2Card_PopulateRankRowByMode
 Sci2Card_GetReceiptStringEntry
 CardPrintJob_GetFontPagePayload
 NameCheck_CardName
+JObj_GetNext
+JObj_GetChild
+DObj_GetNext
+Archive_GetCurrent
+DVDFile_LoadSync
+clRom_DumpListOverlay
+SetResourceLoadingFlag
+clRom_PurgeAll
+clRom_Release
+FileLoader_Open
+Collision_RegisterSpecialFaces

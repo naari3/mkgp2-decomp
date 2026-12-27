@@ -60,7 +60,7 @@ HSD_DObj *DObj_GetNext(HSD_DObj *self)
     return 0;
 }
 
-unsigned int clRom_GetActiveCount(void)
+unsigned int clRom_GetPeakCount(void)
 {
     return g_romActiveCountPeak;
 }
@@ -191,7 +191,9 @@ extern "C" clRom *FileLoader_Open(const char *name)
     return p;
 }
 
-extern "C" void Object_ReleaseAnimResource_Impl(clRom *p)
+/* Keeps only the archive's data block (HSD_ArchiveTakeData) and frees the
+ * archive around it; rawBlock marks the rom as holding the bare block. */
+extern "C" void clRom_TakeArchiveData(clRom *p)
 {
     if (p->archive == 0 || p->rawBlock == 1) {
         return;
