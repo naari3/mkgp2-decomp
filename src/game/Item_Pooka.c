@@ -251,7 +251,6 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 }
 
 
-extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"

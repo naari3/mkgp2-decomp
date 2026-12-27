@@ -1479,7 +1479,6 @@ void ClSound_DrawDebugEvents(void) {
     if (ClSound_Initialized) DrawSoundEvents();
 }
 
-extern void ClSound_UpdateVoices(void);
 
 static inline void UpdateSoundEvents(void) {
     SoundEvent *next;

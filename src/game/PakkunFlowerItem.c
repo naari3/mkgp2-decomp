@@ -149,7 +149,6 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
-extern void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *self, PakkunFlowerWork *w);
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
@@ -451,7 +450,6 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
  * item's top joint, scaled by the spin pace. */
 
 #include "game/ItemAlias.h"
-extern void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/ItemDispose.h"

@@ -239,7 +239,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/SpriteSlot.h"
-extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_PumpShot(ItemObject *self)
 {
@@ -579,8 +578,6 @@ AnimEntry g_pumpAnimB[7] = {
     { ANIMTRACK_SCALE_Z, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
-extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
-extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
 
 void Item_Tick_Pump(ItemObject *self)
 {

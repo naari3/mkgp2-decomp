@@ -431,8 +431,6 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
  * sub-state, sub-state 3 reels the item back to the kart's joint 13 before
  * it is retired. */
 
-extern void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
-extern void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
 
 void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
 {

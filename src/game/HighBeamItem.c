@@ -377,7 +377,6 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
-extern void HighBeamItem_InitOrDestroyBeam(ItemObject *self);
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx34 */
 
 void HighBeamItem_Tick(ItemObject *self)

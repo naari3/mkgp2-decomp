@@ -584,8 +584,6 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
-extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
 
 void Item_Tick_Kumo(ItemObject *self)
 {

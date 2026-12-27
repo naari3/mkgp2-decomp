@@ -241,7 +241,6 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
  * cloud effect follows the item's "enraku_smoke" joint. */
 
 #include "game/BananaTriple.h"
-extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }

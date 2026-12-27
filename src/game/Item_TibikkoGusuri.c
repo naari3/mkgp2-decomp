@@ -184,8 +184,6 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 
 static inline void Item_Explode(ItemObject *self)
 {

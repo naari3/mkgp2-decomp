@@ -269,8 +269,6 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_PrincessBird(ItemObject *self)
 {

@@ -141,7 +141,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
 typedef float Mtx44[4][4];
 
-extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemSpriteInline.h"

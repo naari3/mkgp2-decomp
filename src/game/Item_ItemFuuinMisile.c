@@ -232,8 +232,6 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 {

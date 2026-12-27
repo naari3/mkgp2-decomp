@@ -236,7 +236,6 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
 
-extern void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
 
 void HandOverItem_Tick(ItemObject *self)
 {

@@ -268,7 +268,6 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
 
-extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */

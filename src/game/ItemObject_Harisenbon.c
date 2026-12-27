@@ -382,8 +382,6 @@ HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub);
-extern void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *sub);
 
 static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
 {

@@ -261,8 +261,6 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 
 #include "game/DrawEffectPool.h"
 

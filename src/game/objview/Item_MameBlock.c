@@ -316,8 +316,6 @@ float g_mameBlockHeldScale = 2.0f;
 #include "game/ItemSpriteInline.h"
 /* Item.h functions, see the note at the top */
 struct SpriteSlot;
-extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
-extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
 void Item_Tick_MameBlock(ItemObject *self) {
     /* Preserve the by-value vector copies used by these pointer ABIs. */
     Vec transformPos;

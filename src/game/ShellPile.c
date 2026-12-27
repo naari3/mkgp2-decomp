@@ -202,7 +202,6 @@ void ShellPilePiece_Tick(ItemObject *self)
  * its rest pose in the item's (or a named joint's) matrix and is flung away
  * from the item's center. Not used in game mode 2. */
 
-extern void ShellPilePiece_Tick(ItemObject *self);
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 

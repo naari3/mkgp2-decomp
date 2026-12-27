@@ -350,8 +350,6 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub);
-extern void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub);
 
 void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
 {
