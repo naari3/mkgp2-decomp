@@ -1532,29 +1532,30 @@ void clEnemyRunInterface::SetBrake(unsigned char value) {
 
 /* 0x801EC894..0x801EC99C (was clEnemyRunInterface::AccelInterpolate.c) */
 extern "C" {
-/* clEnemyRunInterface::AccelInterpolate: step the current accel values at +0x6C/+0x74
- * toward the requested a/b by the kart's tuned accel rate. */
+/* clEnemyRunInterface::AccelInterpolate: step minimumSpeed and maximumSpeed
+ * toward the requested minSpeed/maxSpeed by at most ten times the kart's
+ * tuned accel rate per call, and store the requests as the targets. */
 
 static inline float AccelRate(KartTuningEntry *entry) {
     return 1000.0f * entry->accelRate;
 }
 
-void clEnemyRunInterface::AccelInterpolate(float a, float b) {
+void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
     int round = g_roundIndex;
     int cup = g_cupId;
     float step = 10.0f * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, this->kartId));
-    float d = a - this->minimumSpeed;
+    float d = minSpeed - this->minimumSpeed;
     if (step < d) this->minimumSpeed += step;
     else if (d < -step) this->minimumSpeed -= step;
-    else this->minimumSpeed = a;
-    this->targetMinimumSpeed = a;
+    else this->minimumSpeed = minSpeed;
+    this->targetMinimumSpeed = minSpeed;
     {
-        float d = b - this->maximumSpeed;
+        float d = maxSpeed - this->maximumSpeed;
         if (step < d) this->maximumSpeed += step;
         else if (d < -step) this->maximumSpeed -= step;
-        else this->maximumSpeed = b;
+        else this->maximumSpeed = maxSpeed;
     }
-    this->targetMaximumSpeed = b;
+    this->targetMaximumSpeed = maxSpeed;
 }
 
 
@@ -1563,11 +1564,11 @@ void clEnemyRunInterface::AccelInterpolate(float a, float b) {
 /* 0x801EC734..0x801EC894 (was clEnemyRunInterface::GetSpeed.c) */
 extern "C" {
 
-void clEnemyRunInterface::SetSpeedImmediate(float a, float b) {
-    this->minimumSpeed = a;
-    this->targetMinimumSpeed = a;
-    this->maximumSpeed = b;
-    this->targetMaximumSpeed = b;
+void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
+    this->minimumSpeed = minSpeed;
+    this->targetMinimumSpeed = minSpeed;
+    this->maximumSpeed = maxSpeed;
+    this->targetMaximumSpeed = maxSpeed;
 }
 void clEnemyRunInterface::SetYawBias(float v) { this->yawBias = v; }
 void clEnemyRunInterface::SetTurnStep(float v) { this->turnStep = v; }
