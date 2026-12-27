@@ -386,11 +386,11 @@ extern "C++" ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
     lastSlot = -1;
     result = -1;
     timer = 0;
-    pad_68 = 0;
+    unused68 = 0;
     usesLeft = 0;
     active = 1;
     spinning = 0;
-    pad_74 = 0;
+    unused74 = 0;
     queuedItem = -1;
     hud = new ItemSelectChildSprite(player);
     playSE = player;

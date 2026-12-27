@@ -12,9 +12,11 @@ typedef struct ItemSelect {
     ItemSlot slots[10];       /* 0x04 */
     int slot, lastSlot, result; /* 0x54 */
     unsigned char spinning, active, pad62[2]; /* 0x60 */
-    int timer, pad_68;
+    int timer;                /* 0x64 */
+    int unused68;             /* 0x68: 0 in the constructor; nothing reads it */
     int usesLeft;             /* 0x6C uses of the held item (1, or 3 for a triple); ITEMSELECT_USES_PENDING while it spins */
-    int queuedItem, pad_74;   /* 0x70 */
+    int queuedItem;           /* 0x70 */
+    int unused74;             /* 0x74: 0 in the constructor; nothing reads it */
     struct ItemSelectChildSprite *hud; /* 0x78 */
     unsigned char playSE, pad7d[3]; /* 0x7C: the player's roulette (sound, button lights) */
     int cooldown;             /* 0x80 */
