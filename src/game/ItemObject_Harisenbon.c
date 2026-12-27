@@ -18,7 +18,7 @@
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
 
-/* ItemObject_Harisenbon_BoundOrbit_Sub (0x800E5380): per-frame motion of a
+/* ItemObject_Harisenbon_BoundToVictimTick (0x800E5380): per-frame motion of a
  * harisenbon bound to a kart. State 0 picks a hit rebound or captures the
  * launch offset, state 1 slides along the bound direction, state 2 bounces
  * up once and then fades out. The world position is always the kart
@@ -63,7 +63,7 @@ static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub)
     }
 }
 
-void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
+void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w)
 {
     Vec kartPos;
 
@@ -125,7 +125,7 @@ void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
     }
 }
 
-/* ItemObject_Harisenbon_GrabAndArc_Sub (0x800E55E4): harisenbon
+/* ItemObject_Harisenbon_Tick_HeldAndHoming (0x800E55E4): harisenbon
  * held in the character's hand, then thrown. Thrown it homes in and lunges;
  * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
@@ -142,7 +142,7 @@ void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectCallbacks.h"
 
-void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub)
+void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub)
 {
     Vec normal;
     Vec vel;
@@ -359,7 +359,7 @@ void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub)
 
 /* ItemObject_Tick_Kind2d_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
  * with its two child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
- * (ItemObject_Harisenbon_GrabAndArc_Sub); state 2 plays the ending picked
+ * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
  * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
  * out). Every frame the children follow the parent's null joint, scaled by
  * a keyframe curve of the parent's animation. */
@@ -442,12 +442,12 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
         }
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
-        ItemObject_Harisenbon_GrabAndArc_Sub(self, sub);
+        ItemObject_Harisenbon_Tick_HeldAndHoming(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            ItemObject_Harisenbon_BoundOrbit_Sub(self, sub);
+            ItemObject_Harisenbon_BoundToVictimTick(self, sub);
             break;
         case ITEM_REACT_TETHER:
             Harisenbon_TetherToKart(self, sub);
