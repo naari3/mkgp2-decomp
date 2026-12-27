@@ -589,7 +589,7 @@ public:
     virtual unsigned char Update();
     virtual void Draw();
     virtual ~clHidaka_test13();
-    void *obj;
+    ItemShowcase *obj;
     clHidaka_test13() {
         SetupRaceDefaults();
         obj = new ItemShowcase(0x12C);
@@ -1772,8 +1772,9 @@ unsigned char clHidaka_test13::Update()
     if (Pad0()->IsPressed(1) == 1) {
         return 1;
     }
+    /* The C name: obj->Update() returns int, and the test then changes the code. */
     if (obj != 0 && ItemShowcase_Update(obj)) {
-        ItemShowcase_dtor(obj, 1);
+        delete obj;
         obj = 0;
     }
     return 0;
@@ -1782,14 +1783,14 @@ unsigned char clHidaka_test13::Update()
 void clHidaka_test13::Draw()
 {
     if (obj != 0) {
-        ItemShowcase_Draw(obj);
+        obj->Draw();
     }
 }
 
 clHidaka_test13::~clHidaka_test13()
 {
     if (obj != 0) {
-        ItemShowcase_dtor(obj, 1);
+        delete obj;
         obj = 0;
     }
 }
