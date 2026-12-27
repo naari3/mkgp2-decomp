@@ -251,7 +251,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
 {
     EnrakuWork *w = (EnrakuWork *)(self->work);
-    ItemObject *o;
     Vec jp;
     Vec d;
 
@@ -287,24 +286,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             Enraku_Fall(self, w);
             break;
         case ITEM_REACT_TIMEOUT:
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                o = ItemObject_SpawnWithAlias(0x65, 0xFF);
-                if (o != 0) {
-                    o->common.aliased = w->shellColor;
-                    o->common.aliasKind = w->shellTimer;
-                    Vec3_Copy(&o->position, &self->position);
-                    Vec3_Copy(&o->velocity, &self->velocity);
-                    o->common.owner = w->owner;
-                    o->common.driver = w->driver;
-                }
-                Enraku_KillSmoke(w);
-                self->step++;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            Item_FadeOut(self, 0.1f);
+            Enraku_SpawnAndFade(self, w);
             break;
         }
         break;

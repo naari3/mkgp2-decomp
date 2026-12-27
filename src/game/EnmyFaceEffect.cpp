@@ -945,8 +945,7 @@ void GXLoadPosMtxImm(FaceMtx,int);
 void GXBegin(int,int,int);
 void HSD_StateInvalidate(int);
 #include "game/clGame.h"
-/* The same for these (see above). */
-void HSD_CObjGetViewingMtx(void *,FaceMtx);
+#include "sysdolphin/baselib/cobj.h"
 #include "game/clNormal3D.h"
 }
 

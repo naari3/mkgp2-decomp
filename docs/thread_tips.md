@@ -7403,6 +7403,31 @@ When a store to a local waits for a store through a pointer, the local's
 address escapes (optimizer/Alias.c): it is passed to a call, stored, compared
 as a register, or shares an object with something that is.
 
+## When a local is folded into its use, from the compiler's source (12-26)
+
+IRO_ExpressionPropagation (build/mweppc, optimizer/IroPropagate.c) runs twice,
+at the start of each optimizer pass. It moves `x = expr` into the use of x if
+all of these hold at that moment; break one and x keeps its own register:
+
+- the use is the only one in the basic block, and x is not used in another
+  block. A second use counts even if it is dead and removed later;
+- definition and use are in the same basic block. A branch between them counts
+  even if it is removed later;
+- nothing between them writes what expr reads (a call, a store through a
+  pointer);
+- the assignment is not itself part of an expression (`f(x = expr)`);
+- the types are identical, and expr is not volatile.
+
+Copies (`x = y`) are folded across blocks (IRO_CopyAndConstantPropagation), but
+not into a deeper loop, and not when the types differ.
+
+So a branch on a local that is constant (`int off = 0; if (off) {...}`) between
+the two, or an empty test inside a test, keeps x with no code. Both marks of
+NamCamFlow.cpp match exactly that way. They stay marked: nothing in the image
+shows that such a branch existed. It does not help in WarpDashMgr, TaPassword,
+clDNStartDino, RivalRun (4 lines instead of 5) or Terrain. Use the list to
+decide which natural form to look for, not as a new way to force a match.
+
 ## An inline's parameter that is written gets a copy only if it is set before use
 
 A by-value parameter that the helper changes later (a running minimum) is the
@@ -13062,6 +13087,24 @@ file as it was before 0b57b94fa. Results of the first pass over
 - Look-alikes that are not copies: TextRenderer_Draw's LookupNarrow (another
   glyph range), sibling functions with the same shape (WeatherSystem's
   SoundMgr_*, FlowCardCheck's Draw members, clEzMenu's Tick* steps).
+- The address rule (12-26): automatic inlining expands only a callee that
+  was generated before its caller, and with or without `-inline deferred`
+  that is a callee at a lower address in the same unit. A real function at
+  a higher address than its user (FaceEffect_GetNameRes, amsock's
+  NetSock_PollReply / PollReplyRaw against NetReply / NetReplyRaw,
+  NetSys_RequestIp against NetRequest0) cannot be the source of the
+  expanded code, so the copy was in the original too; written as
+  `return Helper(id);` the real function differs in its return registers
+  (tried for FaceEffect and amsock). The tool prints `[real fn above: copy
+  needed]` or `[real fn below: call may work]` for written-out copies.
+- Libraries: amnet.c's LockedSend / SendChan (amnet_priv.h) are
+  Net_SendChannel / NetChan_Reply, both below their users, but under
+  `-inline auto` Net_SendChannel has an estimate of 521 (over 512) and stays
+  a call. The rest of the library hits are siblings (GXLight's
+  GXInitLight* / GXGetLight*, OSCache, fobj's FObjAnim*, the *Amnesia
+  functions, amexi's ReadReg / WriteBlock / ReadBlock address phase) or SDK
+  code taken from the reference sources (musyx, THPDec, robj's
+  inlined_HSD_RObjGetByType).
 
 An estimate over 512 leaks to the callers even when nothing recurses: a one-line
 `X *X_Create() { return new X; }` stays a call when X's constructor is a
@@ -13198,3 +13241,22 @@ opt_propagation off`. What did it:
 - Tried with these forms and unchanged: ItemAliasSprite::Draw (91 lines),
   Terrain_GetGroundHeightWithPenetration (one swapped pair), Hinoko's ember
   position (12), RIRival's constructor (4), CardSaveData_Parser (36).
+
+### Local copies of prototypes in a merged C file (12-26, fable thread)
+
+- `{ extern Vec f(const float *m, Vec v); dst = f(m, v); }` (a struct result
+  and a struct argument through a block-scope prototype) is the same code as
+  an inline that takes the out pointer and the vector by value and passes
+  `&v` on: `game/byvalue/Mtx44_TransformVec3.h`. An inline that returns the
+  vector is not (a second copy). If one function passes the address of its
+  own copy, include the header, `#undef` the name and call `..._ByValue`.
+- A by-value call whose last argument is loaded after the vector copies is
+  `Item_PlaceSprite` or `Item_PlaceSpriteVia` (`pos`, `rot` as locals), not
+  the `_ByValue` inline, which loads it first.
+- GX FIFO writes one word at a time through a private union are the SDK's
+  `GXPosition3f32` / `GXColor1u32` / `GXTexCoord2f32`; with those the
+  quad loops match with plain indices (`out[i].x`, `uv[idx[i][0]][0]`), no
+  walking pointers. The union was what asked for the pointers.
+- "including it renumbers the unit's @N" is no reason to keep a local copy:
+  regenerate the unit's names in `tools/extab_user_renames.json` afterwards
+  (docs above), and those of every unit that `data_key_check.py` then lists.

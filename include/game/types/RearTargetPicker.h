@@ -12,7 +12,7 @@ struct RearTargetPicker;
 PMF_TYPE(RearTargetTest, RearTargetPicker, int, (KartDriver *target, RearTarget *result));
 
 struct RearTargetPicker {
-    int type;            /* 0x00: item type the test was chosen for */
+    int type;            /* 0x00: enum ItemTargetPick the test was chosen for */
     int picked;          /* 0x04: kart slot of the current target, -1 none */
     KartDriver *kart;    /* 0x08: the kart that holds the item */
     RearTargetTest find; /* 0x0C */

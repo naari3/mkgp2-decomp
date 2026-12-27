@@ -49,17 +49,6 @@ static inline float Vec3_Length(const Vec3f *v)
     return Vec3_Magnitude(v);
 }
 
-static inline float Angle_Wrap(float a)
-{
-    while (a > 3.141592f) {
-        a -= 6.283184f;
-    }
-    while (a <= -3.141592f) {
-        a += 6.283184f;
-    }
-    return a;
-}
-
 static inline float Angle_Abs(float a)
 {
     return a < 0.0f ? -a : a;
@@ -848,7 +837,7 @@ float Vec3_HorizontalYawTo(const Vec3f *from, const Vec3f *to)
 
 float AngleStepTowards_Shortest(float cur, float target, float step)
 {
-    float diff = Angle_Wrap(target - cur);
+    float diff = BuildOrientationFromYaw(target - cur);
 
     if (Angle_Abs(diff) < step) {
         return target;
@@ -858,12 +847,12 @@ float AngleStepTowards_Shortest(float cur, float target, float step)
     } else {
         cur = cur - step;
     }
-    return Angle_Wrap(cur);
+    return BuildOrientationFromYaw(cur);
 }
 
 float AngleStepForward_OrSnap(float cur, float target, float step)
 {
-    float diff = Angle_Wrap(target - cur);
+    float diff = BuildOrientationFromYaw(target - cur);
 
     if (Angle_Abs(diff) < step) {
         return target;
@@ -873,7 +862,7 @@ float AngleStepForward_OrSnap(float cur, float target, float step)
     } else {
         cur = cur + step;
     }
-    return Angle_Wrap(cur);
+    return BuildOrientationFromYaw(cur);
 }
 
 void Vec3_OrthoProjectThenScaleByLen(Vec3f *out, const Vec3f *dir, const Vec3f *normal)

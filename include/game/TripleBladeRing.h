@@ -18,11 +18,8 @@
 #ifndef GAME_TRIPLEBLADERING_H
 #define GAME_TRIPLEBLADERING_H
 
-typedef struct TBRVec3 {
-    float x;
-    float y;
-    float z;
-} TBRVec3;
+#include "game/types/Vec.h"
+
 
 typedef struct TripleBladeRing TripleBladeRing;
 
@@ -46,7 +43,7 @@ struct TripleBladeRing {
     void (*drawFn)(TripleBladeRing *self);  /* 0x78 */
     TripleBladeRing *drawArg;               /* 0x7C */
     unsigned char _pad80[0x8C - 0x80];
-    TBRVec3 pos;                            /* 0x8C: world position */
+    Vec pos;                                /* 0x8C: world position */
     unsigned char _pad98[0xB4 - 0x98];
     char initFlag;                          /* 0xB4 */
     unsigned char _padB5[0xC9 - 0xB5];

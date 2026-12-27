@@ -59,10 +59,7 @@ struct DrawEffect {
 #include "game/types/DrawEffectParamViews.inc"
     };
     /* 0x168 */ unsigned char pad_168[0x8];
-    /* 0x170 */ union {
-        int id;     /* texture / sprite id, -1 = none */
-        void *ptr;  /* sprite handle */
-    } handle[2];
+    /* 0x170 */ int handle[2];  /* sprite handles, or texture ids (-1 = none) */
     /* 0x178 */ unsigned char pad_178[0x8];
     /* 0x180 */ unsigned int timers[4];
     /* 0x190 */ signed char flags[4];  /* per effect: phase, character, mode */

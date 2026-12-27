@@ -157,6 +157,50 @@ def functions(path):
     return res
 
 
+def load_addresses():
+    """Function name -> address from config/GNLJ82/symbols.txt. C++ names are
+    found by their plain name (`Fn__...`) or `Method__<n>Class...`."""
+    addr = {}
+    try:
+        for ln in open('config/GNLJ82/symbols.txt'):
+            m = re.match(r'(\S+) = \.text:0x([0-9A-Fa-f]+);', ln)
+            if not m:
+                continue
+            sym, a = m.group(1), int(m.group(2), 16)
+            addr.setdefault(sym, a)
+            mm = re.match(r'(~?\w+?)__(\d+)(\w+?)F', sym)
+            if mm and len(mm.group(3)) >= int(mm.group(2)):
+                cls = mm.group(3)[:int(mm.group(2))]
+                meth = mm.group(1)
+                if meth == '__ct':
+                    meth = cls
+                elif meth == '__dt':
+                    meth = '~' + cls
+                addr.setdefault(cls + '::' + meth, a)
+            mm = re.match(r'(\w+?)__F', sym)
+            if mm:
+                addr.setdefault(mm.group(1), a)
+    except OSError:
+        pass
+    return addr
+
+
+def order_note(addr, f, g):
+    """Automatic inlining expands only a callee generated before its caller:
+    with or without -inline deferred that is a callee at a lower address in
+    the same unit. A copy of a function that lies above its user (or in
+    another unit) cannot become a call that the compiler expands."""
+    fa = addr.get(f.name) or addr.get(f.name.split('::')[-1])
+    ga = addr.get(g.name) or addr.get(g.name.split('::')[-1])
+    if g.inline:
+        return ''
+    if os.path.splitext(f.file)[0] != os.path.splitext(g.file)[0]:
+        return '  [other unit]'
+    if fa is None or ga is None:
+        return ''
+    return '  [real fn below: call may work]' if fa < ga else '  [real fn above: copy needed]'
+
+
 def shingles(lines):
     return [lines[i] + '\0' + lines[i + 1] for i in range(len(lines) - 1)]
 
@@ -276,11 +320,12 @@ def main():
             seen.add(key)
             hits.append((r, n, kind, f, g, g.nums[lo], g.nums[hi - 1]))
     hits.sort(key=lambda h: (-h[0], -h[1]))
+    addr = load_addresses()
     if a.top:
         hits = hits[:a.top]
     for r, n, kind, f, g, l0, l1 in hits:
-        print('%.2f %3d  %-11s  %s  (%s:%d)\n                  in %s  %s:%d-%d' % (
-            r, n, kind, f.name, f.file, f.line, g.name, g.file, l0, l1))
+        print('%.2f %3d  %-11s  %s  (%s:%d)\n                  in %s  %s:%d-%d%s' % (
+            r, n, kind, f.name, f.file, f.line, g.name, g.file, l0, l1, order_note(addr, f, g)))
     print('%d candidates in %d functions of %d files' % (len(hits), len(fns), len(files)),
           file=sys.stderr)
 
