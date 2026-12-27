@@ -139,7 +139,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_ShowFadingIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.8797927f, 1.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(2.0f, 2.8797927f, 1.2f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:

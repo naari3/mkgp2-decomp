@@ -203,7 +203,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                GabyouItem_BuildLocalTransformFromHandJoint(0.5f, 2.0943947f, 1.0f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(0.5f, 2.0943947f, 1.0f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:

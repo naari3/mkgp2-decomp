@@ -107,7 +107,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            sub->child = ItemObject_AllocGabyou();
+            sub->child = ItemObject_AllocItemSetEffect();
             SpriteSlot_SetScale(&self->sprite, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;

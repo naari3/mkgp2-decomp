@@ -1239,9 +1239,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
-        GabyouItem_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
     } else {
-        GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
         tbl = s_pulseTable;

@@ -232,7 +232,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
             self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;

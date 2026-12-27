@@ -263,7 +263,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            w->gabyou = ItemObject_AllocGabyou();
+            w->gabyou = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:

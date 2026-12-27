@@ -386,7 +386,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
         Item_BeginFadeIn(self);
         self->subStep++;
     case ITEM_STEP_RUN:
-        GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
         if (w->anim) {
             struct AnimState *anim;
             float y;

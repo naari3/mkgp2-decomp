@@ -320,7 +320,7 @@ void Item_Tick_Kamen(ItemObject *self)
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:

@@ -32,10 +32,10 @@ void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float 
 #else
 void *FindNearestDriverWithinConeAndRadius(const Vec *pos, void *kart, int flag, float yaw, float cone, float radius);
 #endif
-void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
+void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
 void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-struct ItemObject *ItemObject_AllocGabyou(void);
+struct ItemObject *ItemObject_AllocItemSetEffect(void);
 void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
 int Item_AdvanceFallingDrop(struct ItemObject *self, float clearance, int *landed, float *outGroundY);

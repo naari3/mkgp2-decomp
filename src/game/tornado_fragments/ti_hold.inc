@@ -83,7 +83,7 @@ void TornadoItem_HoldTick(ItemObject *self)
     }
 
     Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, 12));
-    GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
+    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
     for (; i < 3; i++) {

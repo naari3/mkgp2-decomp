@@ -126,7 +126,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(context->driver))
                 item->sprite.animated = 0;
             else

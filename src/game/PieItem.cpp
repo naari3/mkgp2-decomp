@@ -312,7 +312,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
         switch(item->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite,1);
-            context->child=ItemObject_AllocGabyou();
+            context->child=ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(item);
             ++item->subStep;
         case 1:

@@ -398,7 +398,7 @@ void HighBeamItem_Tick(ItemObject *self)
             self->sprite.alpha = 0.0f;
             self->step++;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
             Item_HideDuringCoinJump(self, self->common.driver);
             switch (self->common.launch) {
             case 1:

@@ -65,7 +65,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             self->subStep++;
             /* fall through */
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(work->driver) != 0) {
                 self->sprite.animated = 0;
             } else {

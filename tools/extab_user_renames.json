@@ -11197,7 +11197,7 @@
     "@3296": "@eti_8001FFD0"
   },
   "src/game/Item.c": {
-    "GabyouItem_BuildOrUpdateAttachTransform_p8": "GabyouItem_BuildOrUpdateAttachTransform",
+    "Item_BuildOrUpdateAttachTransform_p8": "Item_BuildOrUpdateAttachTransform",
     "@201": "@etb_8000B35C",
     "@202": "@eti_80023A20",
     "@218": "@etb_8000B364",
@@ -13793,6 +13793,20 @@
     "@351": "@eti_80023F54",
     "@409": "@etb_8000B6DC",
     "@410": "@eti_80023F60"
+  },
+  "src/game/Item_BikuuriBall.c": {
+    "@257": "@etb_8000B964",
+    "@258": "@eti_8002432C",
+    "@334": "@etb_8000B96C",
+    "@335": "@eti_80024338"
+  },
+  "src/game/Item_Tick_EiyoDrink.c": {
+    "@47": "@etb_8000BA24",
+    "@48": "@eti_8002444C"
+  },
+  "src/game/Item_Tick_MameDrink.c": {
+    "@47": "@etb_8000BAB4",
+    "@48": "@eti_80024524"
   },
   "src/game/NebanebaOilItem.c": {
     "@250": "@etb_8000B6E4",
