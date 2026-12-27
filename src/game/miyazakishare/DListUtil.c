@@ -1,6 +1,5 @@
-#include "game/types/c_region.h"
 #include "game/Scene3D.h"
-C_REGION_BEGIN
+extern "C" {
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
 #include "game/types/Vec.h"
@@ -598,8 +597,7 @@ static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
 extern void PSVECScale(const Vec *src, Vec *dst, float scale);
 extern void PSVECAdd(const Vec *a, const Vec *b, Vec *out);
 
-C_REGION_END
-#pragma cplusplus on
+}
 #include "game/miyazakishare/DListUtil.h"
 /* the material class (baselib/mobj.c), read through this unit's own
  * MObjClassView of its method table rather than baselib's class type */
@@ -629,8 +627,7 @@ typedef struct FlagObj {
     void *parent;
     unsigned int flags;
 } FlagObj;
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 
 
@@ -638,8 +635,7 @@ C_REGION_BEGIN
 
 
 
-C_REGION_END
-#pragma cplusplus on
+}
 extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
 
@@ -649,14 +645,11 @@ extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
 
 
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern "C" void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 static inline unsigned char HasAttr__DList_Indices(int attr) {
     int i;
@@ -817,13 +810,11 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec
 }
 #include "game/Debug.h"
 
-C_REGION_END
-#pragma cplusplus on
+}
 
 
 
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 
 
@@ -1265,16 +1256,12 @@ advance:
 }
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
-    /* A function-local static: an initialised local `v` would be copied
-     * before the null checks, the target copies after them. */
-    static const BoundsVec zero = {0.0f, 0.0f, 0.0f};
-    BoundsVec v;
     HSD_PObj *pobj;
     unsigned int n;
     unsigned char *p, *end;
     unsigned int size, i;
     if (!d || !lo || !hi) return 0;
-    v = zero;
+    BoundsVec v = {0.0f, 0.0f, 0.0f};
     pobj=d ? d->pobj : 0;
     if (!pobj) return 0;
     for (; pobj; pobj=pobj->next) {
@@ -1563,8 +1550,7 @@ unsigned char DList_SetSequentialIndices(DListPObj *pobj, int attr) {
     return 1;
 }
 
-C_REGION_END
-#pragma cplusplus on
+}
 
 /* Shift the texture matrices of one texture object, of a display-object
  * list, and of a whole joint tree.
@@ -1607,7 +1593,6 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
 
 /* ---- MObjBuffer (0x80182684..0x80182A5C) ---- */
 #pragma push
-#pragma cplusplus on
 /* JObj material-buffer setters: JObjTree_SetMObjBuffers walks a JObj tree recursively,
  * JObj_SetMObjBuffers sets every DObj's MObj buffer with MObj_SetBuffer. The calls are
  * auto-inlined into each other; -inline deferred lets a function inline callees
@@ -1673,13 +1658,11 @@ extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
         memcpy(mobj->buf, src, 0xc);
     }
 }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 #pragma pop
 
 /* ---- DebugDrawMObj (0x80181790..0x80182684) ---- */
-C_REGION_END
-#pragma cplusplus on
+}
 /* LUT_Sin12Bit
  *
  * 0x80186998 (size 0x30). 12-bit indexed lookup into a 4096-entry float
