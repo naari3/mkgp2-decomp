@@ -3,20 +3,20 @@
 typedef unsigned int u32;
 #include "game/types/RefillChoice.h"
 struct ItemSelectState {
-    RefillChoice *iconArray;
+    RefillChoice *refill;  /* the item chooser (cursor and the items picked) */
     struct SpriteAnimHandle *groups[9];
     u32 sprites[5];
     u32 itemSprites[66];
-    TextManager *auxBuffer;
+    TextManager *prompt;   /* "pick three items" */
     /* phase: SLIDE_IN brings the item table in (ItemSel_Begin), DIM_IN and
      * DIM_OUT fade the overlay sprite, PICK takes three items, and PICKED
-     * sets doneFlag 90 frames later; WAIT does nothing. resultCode counts
+     * sets doneFlag 90 frames later; WAIT does nothing. phaseFrames counts
      * the frames of the phase. */
     enum Phase {
         PHASE_IDLE, PHASE_SLIDE_IN, PHASE_WAIT, PHASE_DIM_IN, PHASE_DIM_OUT,
         PHASE_PICK, PHASE_PICKED
     };
-    int fadeAlpha,slotIndex,resultCode,phase;
+    int fadeAlpha,slotIndex,phaseFrames,phase;
     unsigned char doneFlag,shownFlag,pad15a[2];
     struct Slot { int col, row, item; } slots[3];
     ItemSelectState();
