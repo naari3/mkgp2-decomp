@@ -61,10 +61,6 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
     return tri->plane[2] * (z - tri->verts[0].z) + (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
 }
 
-static inline int Terrain_OtherIndex(int index)
-{
-    return (index + 1) & 1;
-}
 
 #include "game/MathInline.h"
 

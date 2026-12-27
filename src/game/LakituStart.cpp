@@ -48,9 +48,6 @@ extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)
 }
 
 #include "game/JObjInline.h"
-static inline void Dirty(HSD_JObj *j) {
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT) && j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
-}
 static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i)
         self->model->HideJObj(self->model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);

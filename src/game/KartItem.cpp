@@ -2395,7 +2395,6 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     return 1;
 }
 
-static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     self->driver->BlendOrCopyTimed(self->animation->GetRootJObj(), to, 0.0f, 0);
 }
