@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_KARTPREVIEW_H
 #define GAME_TYPES_KARTPREVIEW_H
 
+#include "game/types/Vec.h"
+
 struct clNormal3D;
 struct KartTireFX;
 struct HSD_JObj;
@@ -18,7 +20,7 @@ struct KartPreview {
     /* 0x010 */ struct clNormal3D *effect;  /* chara->effect */
     /* 0x014 */ struct clNormal3D *parts[49]; /* chara->parts: the animations, indexed by animNext */
     /* 0x0D8 */ int unkD8;                  /* 0 at Clear */
-    /* 0x0DC */ float vel[3];
+    /* 0x0DC */ Vec vel;
     /* 0x0E8 */ int characterId;
     /* 0x0EC */ int animCur;
     /* 0x0F0 */ int animNext;               /* the animation requests set it */
