@@ -50,8 +50,8 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam,
         HSD_CObjReqAnim(a->cobj, a->frame);
         HSD_CObjAnim(a->cobj);
     }
-    CObj_GetEyePosition((struct clCamera *)self->scene, &proj);
-    CObj_GetInterest((struct clCamera *)self->scene, &scissor);
+    self->scene->GetEyePosition(&proj);
+    self->scene->GetInterest(&scissor);
     PSMTXMultVec(m, &proj, &proj);
     PSMTXMultVec(m, &scissor, &scissor);
     CObj_LoadIntoGX(cam, &proj);

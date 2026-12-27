@@ -11720,6 +11720,8 @@
     "@659": "@eti_80024014"
   },
   "src/game/ChallengeGoalCamera.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "__nw__FUl": "Alloc",
     "SetViewport__8clShadowFffffff": "SceneRender_SetViewportRect",
     "__dl__FPv": "MemoryManager_TimedFree",
