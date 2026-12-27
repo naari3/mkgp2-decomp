@@ -726,11 +726,11 @@ int clCGameRB::Update()
     if (finished) {
         if (resultFrames == 0) {
             if (won) {
-                SetCoinCount(NokoNokoChallenge_GetCoinDivisor()->divisor);
+                SetChallengeCoins(NokoNokoChallenge_GetCoinDivisor()->divisor);
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), 15);
                 RaceSound_OnFinish(1);
             } else {
-                SetCoinCount(0);
+                SetChallengeCoins(0);
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
                 RaceSound_OnFinish(0);
             }

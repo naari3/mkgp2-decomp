@@ -395,7 +395,7 @@ int clCGameWC::Update()
                     }
                 }
             }
-            SetCoinCount(coins);
+            SetChallengeCoins(coins);
             if (cleared) {
                 hud->ShowChallengeResult(1, CalcResultText(1, 0), (int)g_raceTimeRemaining);
                 scene->SetMode(1);

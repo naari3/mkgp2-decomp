@@ -754,7 +754,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         return;
     }
     if (g_cupId >= CUP_MR_CHALLENGE) {
-        AddCoinsFromExtraStage();
+        AddChallengeCoins();
     } else if (g_gameMode != GAMEMODE_TA) {
         CalcEarnedCoins();
     }
@@ -798,7 +798,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         bonus2 = GetTaExtraBonus();
     } else if (g_gameMode == GAMEMODE_GP) {
         bonus1 = GetPositionBonus();
-        bonus2 = GetCoinCount();
+        bonus2 = GetChallengeCoins();
     } else {
         bonus1 = GetPositionBonus();
         bonus2 = -1;

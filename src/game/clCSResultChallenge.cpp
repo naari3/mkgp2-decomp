@@ -292,7 +292,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, int id)
     : clCTaskInterface(id), active(act), layer(ly), state(STATE_COUNT), t(0.0f), score(score),
       coinModel(new clCSModel((void *)"mario_coin.dat", 0)), sparkModel(new clCSModel((void *)"k_kira13.dat", 1)),
-      confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), score, ly)) {
+      confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetChallengeCoins(), 0, 15), score, ly)) {
     int i;
     glow = 0;
     if (active == 1) {

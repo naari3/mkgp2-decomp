@@ -664,7 +664,7 @@ int clCGameMR::Update()
     TransitionEffect_Tick(ScreenEffect_Get());
     if (this->finished != 0) {
         if (this->state == 0) {
-            SetCoinCount(this->coins);
+            SetChallengeCoins(this->coins);
             ClSound_FadeOut(0xd5, 2);
             if (this->goalReached != 0) {
                 KartMovement_ResetOnGoal(this->car->GetDriver());

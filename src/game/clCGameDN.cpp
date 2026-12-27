@@ -748,7 +748,7 @@ int clCGameDN::Update() {
                     coinCount = 15;
                 }
                 grid->pending = coinCount - grid->next;
-                SetCoinCount(coinCount);
+                SetChallengeCoins(coinCount);
                 ok = MiniGame_GetTargetDistance();
                 distance = this->distance;
                 ok = distance >= (float)ok;

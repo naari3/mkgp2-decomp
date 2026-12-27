@@ -18,7 +18,7 @@
 #include "game/HitMessageOverlay.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"
-#include "game/types/LineTable.h"
+#include "game/types/PhotoResTable.h"
 
 #include "game/types/KartDriver.h"
 
@@ -33,8 +33,8 @@ extern "C" {
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-/* Sound effect per character, the frame-update scale per line kind and the
- * generic voice lines (a local of Show). */
+/* Sound effect per character, the frame-update scale per name kind and the
+ * camera photo resources (a local of Show). */
 extern const int g_hitCharaSE[11] = {
     235, 256, 277, 298, 319, 341, 362, 383,
     404, 425, 446
@@ -44,8 +44,8 @@ extern const float g_hitMessageScales[3] = {
 };
 
 unsigned char g_hitMessageEnabled = 1;
-int g_hitMessageRes = -1;
-int g_hitMessageLineRes = -1;
+int g_hitMessageNameRes = -1;
+int g_hitMessagePhotoRes = -1;
 
 unsigned char g_hitMessageActive;
 int g_hitMessageFrame;
@@ -71,8 +71,8 @@ extern "C" int HitMessageOverlay_Init(void)
     }
     g_hitMessageEnabled = 1;
     g_hitMessageActive = 1;
-    g_hitMessageRes = -1;
-    g_hitMessageLineRes = -1;
+    g_hitMessageNameRes = -1;
+    g_hitMessagePhotoRes = -1;
     g_hitMessageFrame = 0;
     g_hitMessageBlinkFrame = 0;
     g_hitMessageSwing = 0.0f;
@@ -122,7 +122,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     if (!g_hitMessageActive) {
         return 0;
     }
-    if (g_hitMessageRes == -1) {
+    if (g_hitMessageNameRes == -1) {
         return 0;
     }
 
@@ -132,7 +132,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         Tween_Set(g_hitMessageSlideTween, 0x10, 0.0f, 140.0f);
     }
     if (g_hitMessageFrame == 0xB6) {
-        g_hitMessageRes = -1;
+        g_hitMessageNameRes = -1;
     }
 
     g_hitMessageSwing += g_hitMessageSwingSpeed;
@@ -152,7 +152,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         Tween_Set(g_hitMessageBlinkTween, 10, 1.0f, 0.0f);
     }
 
-    if (g_hitMessageRes == -1) {
+    if (g_hitMessageNameRes == -1) {
         return 0;
     }
 
@@ -166,9 +166,9 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     c.rotation = 0.017453292f * g_hitMessageSwing;
     SpriteHandle_DrawOnce(&c, 4);
 
-    if (g_hitMessageLineRes != -1) {
+    if (g_hitMessagePhotoRes != -1) {
         ResCtrl_Clear(&c);
-        c.resId = g_hitMessageLineRes;
+        c.resId = g_hitMessagePhotoRes;
         c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.SetScaleXY(0.56f, 0.62f);
         c.rotation = 0.017453292f * g_hitMessageSwing;
@@ -184,10 +184,10 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         SpriteHandle_DrawOnce(&c, 4);
     }
 
-    if (g_hitMessageRes != -1) {
+    if (g_hitMessageNameRes != -1) {
         ResCtrl_Clear(&c);
         off = 0.0f;
-        c.resId = g_hitMessageRes;
+        c.resId = g_hitMessageNameRes;
         if (g_hitMessageScaleIndex == 1) {
             off = -10.0f;
         }
@@ -212,7 +212,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
 
 extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
 {
-    int line;
+    int nameRes;
     int set;
 
     if (src == 0 || dst == 0) {
@@ -230,39 +230,39 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     if (playSe == 1) {
         SoundMgr_PlaySE(g_hitCharaSE[src->chara]);
     }
-    line = -1;
-    LineTable voices = { { 11008, 11009, 11010, 11011 } };
+    nameRes = -1;
+    PhotoResTable photos = { { 11008, 11009, 11010, 11011 } };
     set = src->slot;
     if (g_gameMode == GAMEMODE_GP) {
         if (set != 6 && g_namCamFlag == 1) {
-            line = FaceEffect_GetNameRes(set, src->chara, 1);
-            g_hitMessageLineRes = voices.lines[set];
+            nameRes = FaceEffect_GetNameRes(set, src->chara, 1);
+            g_hitMessagePhotoRes = photos.res[set];
             g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(set);
-            g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(line) == 1 ? 1 : 0) + 1;
+            g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
         } else {
-            line = FaceEffect_GetNameRes(6, src->chara, 1);
-            g_hitMessageLineRes = -1;
+            nameRes = FaceEffect_GetNameRes(6, src->chara, 1);
+            g_hitMessagePhotoRes = -1;
             g_hitMessageEmblemRes = -1;
             g_hitMessageScaleIndex = 0;
         }
     }
     if (g_gameMode == GAMEMODE_VS) {
         if (set != 6) {
-            if (FaceEffect_GetSlotRes(&g_hitMessageLineRes, &line, &g_hitMessageEmblemRes, set, src->chara) == 0) {
-                line = FaceEffect_GetNameRes(6, src->chara, 0);
+            if (FaceEffect_GetSlotRes(&g_hitMessagePhotoRes, &nameRes, &g_hitMessageEmblemRes, set, src->chara) == 0) {
+                nameRes = FaceEffect_GetNameRes(6, src->chara, 0);
                 g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(src->slot);
                 g_hitMessageScaleIndex = 0;
             } else {
-                g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(line) == 1 ? 1 : 0) + 1;
+                g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(nameRes) == 1 ? 1 : 0) + 1;
             }
         } else {
-            line = FaceEffect_GetNameRes(6, src->chara, 1);
-            g_hitMessageLineRes = -1;
+            nameRes = FaceEffect_GetNameRes(6, src->chara, 1);
+            g_hitMessagePhotoRes = -1;
             g_hitMessageEmblemRes = -1;
             g_hitMessageScaleIndex = 0;
         }
     }
-    g_hitMessageRes = line;
+    g_hitMessageNameRes = nameRes;
     g_hitMessageFrame = 0;
     g_hitMessageBlinkFrame = 0;
     g_hitMessageSwing = 0.0f;

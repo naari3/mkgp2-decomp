@@ -130,7 +130,7 @@ struct clMnSelYes : clMnYesNoInterface {
     std::auto_ptr<clFloatCounter> fader74;
     std::auto_ptr<clFloatCounter> fader78;
     TextManager *texts;
-    bool noCredits;
+    bool creditReady; /* no more coins needed: the button shows its own text */
     clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
         fader70(new clIntCounter), fader74(new clFloatCounter(0.0f)), fader78(new clFloatCounter(0.0f)) {
         PreloadResource(0x729);
@@ -143,7 +143,7 @@ struct clMnSelYes : clMnYesNoInterface {
         TexMgr_SetTexture(&texts[0], text0);
         texts[1].font = 1;
         TexMgr_SetTexture(&texts[1], text1);
-        noCredits = 0;
+        creditReady = 0;
     }
     ~clMnSelYes();
     virtual void Finish();
