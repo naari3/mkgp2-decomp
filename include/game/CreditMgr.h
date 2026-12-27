@@ -21,7 +21,8 @@ int CreditMgr_GetCoinsPerCredit(int slot);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_PollAcceptor(void);
 void CreditMgr_PollInsertAndPlay(unsigned char silent);
-int CreditMgr_ResetState(void);
+/* initialized is not used; GameBoot_Init passes 1 when it had to write a fresh backup. */
+int CreditMgr_ResetState(int initialized);
 bool CreditMgr_SetActiveSlot(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
 

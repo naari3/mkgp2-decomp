@@ -671,8 +671,7 @@ typedef char BootBackupSizeCheck[sizeof(BootBackup) == 0x6a20 ? 1 : -1];
 struct BootDescriptor { unsigned int words[2]; int size, type; };
 extern "C" {
 BootDescriptor g_backupReadDesc;
-/* game/CreditMgr.h declares it with no argument; this unit's call passes one */
-void CreditMgr_ResetState(int);
+#include "game/CreditMgr.h"
 /* triforce/ambackup.h takes (unsigned long, void *, struct BackupConfig *); this unit passes its BootBackup / BootDescriptor views */
 int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
 }

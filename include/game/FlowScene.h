@@ -40,8 +40,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 
 extern "C" {
 #include "game/BootDispatcher.h"
-bool CreditMgr_SetActiveSlot(int slot);
-int CreditMgr_GetCoinCount(bool noClamp, int player);
+#include "game/CreditMgr.h"
 }
 
 #include "game/types/FlowSceneList.h"

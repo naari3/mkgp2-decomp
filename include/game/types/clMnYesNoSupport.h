@@ -31,7 +31,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 
 extern "C" {
 #include "game/BootDispatcher.h"
-int CreditMgr_GetCoinCount(bool noClamp, int player);
+#include "game/CreditMgr.h"
 }
 
 

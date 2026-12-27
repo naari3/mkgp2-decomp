@@ -28,7 +28,7 @@ void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
 void Sci2Card_Tick(struct Sci2Card *); void AcLib_Update();
 unsigned int OSGetTick();
 void ClSound_Update(); void FrameUpdate();
-void CreditMgr_PollInsertAndPlay(int);
+#include "game/CreditMgr.h"
 void PcbComm_Shutdown(); void FreeMediaBuffers();
 void Sci2Card_Shutdown();
 void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();

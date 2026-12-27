@@ -39,7 +39,7 @@ void AmCoin_GetConfig(CoinConfig *out);
 static void DrawBannerSprite(int id, float x, float y, unsigned int color);
 
 extern "C" {
-int CreditMgr_ResetState(void) {
+int CreditMgr_ResetState(int initialized) {
     g_creditReadyAtTitle = 0;
     g_testModeActive = 0;
     g_creditActiveSlot = 0;

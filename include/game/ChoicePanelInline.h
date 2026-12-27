@@ -35,8 +35,7 @@ extern BackupData g_backupData;
 extern void UiSE_Decide2(void);
 extern void UiSE_SelectChange(void);
 extern int Clamp_Int(int v, int lo, int hi);
-extern int CreditMgr_GetCoinsNeeded(int slot);
-extern int CreditMgr_GetCoinsPerCredit(int slot);
+#include "game/CreditMgr.h"
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm);
 void ChoicePanel_StartConfirm(ChoicePanel *o);

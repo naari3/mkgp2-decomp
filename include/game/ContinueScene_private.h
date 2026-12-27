@@ -40,9 +40,7 @@ extern PlayerData g_playerData;
 extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCoinsNeeded(int slot);
-bool CreditMgr_TryConfirmPlay(int slot);
+#include "game/CreditMgr.h"
 
 
 
