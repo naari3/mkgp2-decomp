@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern int g_ccClass;
+extern enum CcClass g_ccClass;
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
 float Vec3_ToYaw(const Vec *v);
 void Vec3_Set(Vec *out, float x, float y, float z);

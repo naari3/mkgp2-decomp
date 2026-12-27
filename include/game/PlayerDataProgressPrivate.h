@@ -1,6 +1,8 @@
 #ifndef PLAYER_DATA_PROGRESS_PRIVATE_H
 #define PLAYER_DATA_PROGRESS_PRIVATE_H
-extern int g_cupId, g_reverseRoundFlag, g_ccClass, g_longRoundFlag;
+#include "game/GameIds.h"
+extern int g_cupId, g_reverseRoundFlag, g_longRoundFlag;
+extern enum CcClass g_ccClass;
 #include "game/types/RoundResult.h"
 
 #include "game/types/PlayerData.h"

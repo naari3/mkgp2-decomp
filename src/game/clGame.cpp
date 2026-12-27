@@ -4338,7 +4338,7 @@ RaceKartSlot g_raceKartSlots[8];
  * three follow the class below. */
 unsigned char g_courseRanksInitialized; /* 806D1258 */
 unsigned char g_displayContextBanksInit; /* 806D1259 */
-int g_characterId; /* 806D125C */
+enum CharacterId g_characterId; /* 806D125C */
 unsigned char g_raceStarted; /* 806D1260 */
 unsigned char g_roundItemChoices[3]; /* 806D1264 */
 int g_longRoundFlag; /* 806D1268 */
@@ -4371,7 +4371,7 @@ int g_raceCounter; /* 806D12C0 */
 unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
 signed char g_isPcbHost; /* 806D12C5 */
 int g_raceRewardItem; /* 806D12C8: the item of this race's card reward (ItemShowcase), -1 or 0 for none */
-int g_ccClass; /* 806D12CC */
+enum CcClass g_ccClass; /* 806D12CC */
 int g_consecutiveWinsTier; /* 806D12D0 */
 unsigned char g_finalLapCoinJumpEnabled; /* 806D12D4 */
 unsigned char g_nonFirstFinishFlag; /* 806D12D5 */
@@ -4560,7 +4560,7 @@ extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
 extern unsigned char g_raceStarted;
 extern int g_reverseRoundFlag;
-extern int g_ccClass;
+extern enum CcClass g_ccClass;
 
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int finished)

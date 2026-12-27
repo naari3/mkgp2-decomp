@@ -13577,6 +13577,12 @@ unedited file before applying.
 - The same long expression written out at every use can be the exact form:
   `mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key` three
   times in one loop, no pointer to the table row (car.cpp).
+- A global read into an int local straight into its saved register, or read
+  afresh for an int parameter, where an `int` global is folded: the global has
+  an enum type (`extern enum CcClass g_ccClass;`, clCSSceneAccolade.cpp,
+  clFlowItem.cpp). `long` gives the same code and was the fake. A local that
+  then changes registers takes the enum type too (`CcClass cc = g_ccClass;`,
+  RoundResult.cpp).
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply

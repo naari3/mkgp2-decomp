@@ -255,7 +255,7 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 
 #include "game/types/CourseData.h"
 extern "C" {
-extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
+extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
 /* PCBCheck.h (which returns int) cannot be included: it clashes with this
  * file's CourseRecvSlot * view of PcbSlot_GetByIndex. */
 unsigned char PCBComm_PackAndTriggerCardSnapshot();

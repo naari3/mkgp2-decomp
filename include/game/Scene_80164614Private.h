@@ -1,5 +1,6 @@
 #ifndef GAME_SCENE_80164614_PRIVATE_H
 #define GAME_SCENE_80164614_PRIVATE_H
+#include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 #include "game/clGameMain.h"
 #include "game/clEnemyParam.h"
@@ -33,7 +34,8 @@ struct DemoRodata163 {
 extern "C" {
 extern const float Scene_80164614_rodata_80369798[255];
 extern unsigned int *HSD_RandSeedPtr;
-extern int g_gameMode, g_ccClass, g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex, g_reverseRoundFlag;
+extern int g_gameMode, g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex, g_reverseRoundFlag;
+extern enum CcClass g_ccClass;
 extern unsigned char g_roundItemChoices[3], g_isCommHost;
 extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_kartStartSlot, g_sceneTransitionTimer;
 extern RaceLimits163 DEMO[8][6];

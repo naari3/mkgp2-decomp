@@ -654,7 +654,7 @@ int clFlowChara::HandleConfirm() {
     if (input->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         pd = &g_playerData;
-        g_characterId = GetFrameIdxFromVisualIdx(this->selection);
+        g_characterId = (CharacterId)GetFrameIdxFromVisualIdx(this->selection);
         if (this->variants[this->cursor] >= 1) {
             SetKartVariant(2);
             this->result = FLOW_KART;

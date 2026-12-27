@@ -13,7 +13,7 @@
 #include "game/speed_curves.h"
 
 extern "C" {
-extern int g_gameMode, g_currentSceneState, g_ccClass;
+extern int g_gameMode, g_currentSceneState; extern enum CcClass g_ccClass;
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/clGame.h"
@@ -116,7 +116,7 @@ clFlowClass::~clFlowClass() {
         delete this->indicator;
         SpriteSystem_ReleaseResources();
         if (g_gameMode == GAMEMODE_VS) {
-            g_ccClass = SyncSlot_GetRecv()->choice.bytes.mode;
+            g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode;
         }
 }
 
@@ -262,7 +262,7 @@ int clFlowClass::Update() {
         if (this->extra) this->extra->AdvanceAnim(0.0165f);
         if (g_currentSceneState==FLOW_CLASS + 1) {
             SetSyncTarget(FLOW_CLASS + 1);
-            if (IsSyncReached()) { g_ccClass=SyncSlot_GetRecv()->choice.bytes.mode; this->result=FLOW_CHARA; }
+            if (IsSyncReached()) { g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode; this->result=FLOW_CHARA; }
             if (this->result != FLOW_CLASS + 1) {
                 delete this->extra; this->extra=0;
                 this->selection=g_ccClass; this->advance=1; this->ticks=0; this->fading=0;

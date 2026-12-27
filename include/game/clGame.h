@@ -14,6 +14,7 @@ struct RankSlot;
 
 struct clCamera;
 
+#include "game/GameIds.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -81,8 +82,8 @@ struct RaceContextSlot;
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_cardHasUra;
-extern int g_ccClass;
-extern int g_characterId;
+extern enum CcClass g_ccClass;
+extern enum CharacterId g_characterId;
 extern int g_consecutiveWinsTier;
 extern int g_countdownPhase;
 extern int g_courseVariantIdx;

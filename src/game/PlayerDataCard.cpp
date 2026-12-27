@@ -596,7 +596,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     bitpack_read_field_by_name(pack, messages + 0x1664, &clear, 0);
     self->lastClearCupUra = clear != 0;
     if (publish == 1) {
-        g_characterId = self->variant;
+        g_characterId = (CharacterId)self->variant;
         int variant = 2;
         if (self->kartVariant == 0) {
             variant = 0;

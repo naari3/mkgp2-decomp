@@ -554,7 +554,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
         for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
             count = modes[cc];
             if (count > 0) {
-                g_ccClass = cc;
+                g_ccClass = (CcClass)cc;
                 for (pass = 0; pass < count; pass++) {
                     for (cup = CUP_MR; cup < CUP_DN + 1; cup++) {
                         g_cupId = cup;

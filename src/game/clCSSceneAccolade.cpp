@@ -32,11 +32,9 @@
 
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
+#include "game/clGame.h"
 extern "C" {
 #include "game/GetLangText.h"
-/* declared in clGame.h too, which this unit cannot include: it reads
- * g_ccClass as long (below), clGame.h as int */
-extern int g_cupId;
 struct RankSlot *RankSlot_GetByIndex(int i);
 void ProcessSystemTick(const char *msg);
 extern unsigned int TextManager_Dtor[];
@@ -59,9 +57,6 @@ extern const char *g_accoladeWinnerText[4];
 /* SpriteHandle.cpp's; SpriteHandle.h (included further down) does not declare it */
 extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
-/* clGame.cpp's: clGame.h declares g_ccClass as int (this unit
- * uses long) */
-void PlayerData_ApplyItemUnlockById(int id);
 #include "game/types/PcbLinkSlot.h"
 #include "game/resultscene/resultscene_nm1.h"
 
@@ -69,13 +64,6 @@ void PlayerData_ApplyItemUnlockById(int id);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
-/* fakematch (type): declared long here, int everywhere else (clGame.h).
- * The conversion into the int local loads it straight into its callee-saved
- * register.
- * natural: clGame.h's `extern int g_ccClass;` (12-27, lane 2: one function
- * changes with int). */
-extern long g_ccClass;
-extern int g_roundIndex;
 #include "game/clFlow.h"
 
 }

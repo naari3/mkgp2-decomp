@@ -375,7 +375,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     total = 0;
     bitpack_read_field_by_name(pack, "ITEMPACK-LAST-TAG", &total, 0);
     dest->itemPackLast = total;
-    if (publish == 1) g_characterId = dest->chara;
+    if (publish == 1) g_characterId = (CharacterId)dest->chara;
     return 1;
 }
 
@@ -437,7 +437,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
         }
     }
     if (publish_character == 1) {
-        g_characterId = dest->chara;
+        g_characterId = (CharacterId)dest->chara;
     }
     if (!flag0) flag0 = 1;
     else if (!flag1) flag1 = 1;
