@@ -15,9 +15,8 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clButtonLamp.h"
 C_REGION_BEGIN
-/* 18 TUs merged by tools/merge_tus.py, .text 0x801b7ef8..0x801ba034.
- * Each section is the preprocessed original TU with its names suffixed _pN
- * (tools/extab_user_renames.json maps the symbols back). */
+/* Made from 18 units by tools/merge_tus.py (they held .text
+ * 0x801B7EF8..0x801BA034). */
 /* ==== .bss pool: countdown sprites, used through the section anchor by FlowTimer_UpdateDigits and __ct__6clFlowFv ==== */
 /* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
