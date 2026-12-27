@@ -1170,6 +1170,11 @@ disagree, and the caller's type is what produces its code:
 - ShadowBillboard.c (the original playcamera.cpp): compiled whole as C++, ShadowBillboard_Tick and
   ShadowBillboard_StepSimple copy the Vec that SBShake_GetOffset returns through an extra stack
   temporary (frame +0x10) and extab grows by 0x20, so it stays a .c with C regions.
+  Tried again 12-27 15:55Z (lane 3) on the C++ build, SBShake_GetOffset written as one ternary
+  return, as one local returned at the end, returning `const Vec &`, and its four callers binding
+  `const Vec &sh = ...`: none matches (StepSimple 242..323 diff lines against 400 before, Tick
+  271..2121 against 211, label names included). The target copies the offset into one temporary per call site and reads
+  it back through a pointer; the C++ build adds a second one.
 - Scene3D.c (clCamera): as C++, `Vec v = s_cameraOrigin` (file-scope const) becomes float loads
   instead of the target's word copy (CObj_ProjectPoint, ~clCamera) and the data stops matching.
 - clGame.c is clGame.cpp since 12-27: compiled whole as C++ it matches once the card-name check's
