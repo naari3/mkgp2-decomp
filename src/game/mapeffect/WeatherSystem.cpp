@@ -33,8 +33,8 @@ extern float PSVECDotProduct(const Vec *, const Vec *);
 extern int clStream_setVolume(unsigned int id, unsigned char vol);
 #include "game/StrPcbDevice.h"
 /* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
-extern unsigned char ClSound_PlayBgmStream(int, int);
-extern void clStream_fade(int, int);
+extern unsigned char ClSound_PlayBgmStream(int id, int rate);
+extern void clStream_fade(int id, int speed);
 
 #include "game/clGame.h"
 unsigned char g_weatherFirstUpdatePending = 1;
@@ -54,7 +54,7 @@ static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 extern unsigned char ClSound_CardVolumeLevel(int forcedId);
 extern unsigned char clStream_IsPlaying(unsigned int id);
 extern void clStream_stop(int);
-extern void ClSound_FadeOutGroup(int, int);
+extern void ClSound_FadeOutGroup(int group, int speed);
 #include "game/MemoryManager_Alloc.h"
 /* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
 extern int SoundMgr_Play(int id);

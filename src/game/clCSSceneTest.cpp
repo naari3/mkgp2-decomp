@@ -45,8 +45,8 @@ void PreviewModel_ClearLists();
  * Item_GetDisplayXform on ShowXform, and this file copies those records as
  * ParamEntry words (below). */
 struct ItemClassColor *ItemClass_GetColor(int);
-char *Chara_GetName(int, int);
-int Cup_GetModelResource(int, int);
+char *Chara_GetName(int id, int lang);
+int Cup_GetModelResource(int course, int mode);
 }
 struct clCSModel;
 

@@ -164,7 +164,7 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-short GetCourseShortIdByCupAndMirror(int, int);
+short GetCourseShortIdByCupAndMirror(int cup, int round);
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetSyncTarget(int);

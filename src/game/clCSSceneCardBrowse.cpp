@@ -150,7 +150,7 @@ extern void PreviewModel_FreeLists(void);
 extern "C" {
 /* KartPreview.cpp's (it returns int); see the PreviewModel_Queue note above */
 void PreviewModel_InitLists();
-clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
+clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
 }
 
