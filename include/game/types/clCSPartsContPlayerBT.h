@@ -24,7 +24,7 @@ struct clCSPartsContPlayerBT : clCSPartsInerface {
     };
     virtual void Update();
     int state;
-    float x1C;
+    float unused1C; /* cleared by the constructor, never read */
     int frame;
     int timer;
     unsigned char closing;

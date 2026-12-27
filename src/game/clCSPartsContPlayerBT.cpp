@@ -183,7 +183,7 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
 
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     state = STATE_INIT;
-    x1C = 0.0f;
+    unused1C = 0.0f;
     frame = 0;
     timer = 0;
     closing = 0;
