@@ -3,6 +3,10 @@
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
+/* The card commands are polled each frame: the *_state_machine, *_PollState
+ * and Wait* functions return 0 while the command runs and 1 once it is over,
+ * its result then in Sci2Card_GetPrintErrorCode (a CardRwResult). The
+ * *_init, Begin* and *_StartFlow calls send the command. */
 
 
 #include "game/CardRwResult.h"
