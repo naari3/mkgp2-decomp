@@ -9,7 +9,6 @@
  * factory's jump table in .data), so the functions are written from the last
  * address to the first.
  */
-#define MINIGAME_OWNER
 #include "game/MiniGame.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"

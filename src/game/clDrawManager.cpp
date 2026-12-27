@@ -1,4 +1,3 @@
-#define CLDRAWMANAGER_OWNER
 #include "game/clDrawManager.h"
 #include "game/types/clCamera.h"
 #include "game/types/size_t.h"
