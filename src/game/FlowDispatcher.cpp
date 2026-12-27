@@ -218,8 +218,7 @@ extern "C" {
 #include "game/types/BackupData.h"
 #include "game/Sci2CardRW.h"
 #include "game/BootDispatcher.h"
-#include "game/Scene_Draw.h"
-int Scene_Update(clJobRunner *);
+#include "game/clJobRunner.h"
 #include "dolphin/gx/GXManage.h"
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);

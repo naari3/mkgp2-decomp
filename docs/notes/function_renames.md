@@ -3891,3 +3891,6 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   game/Terrain.h.
 - 2026-12-27 lane 2: PlayerData::SetVariant → PlayerData::SetLastCharacter (SetVariant__10PlayerDataFi → SetLastCharacter__10PlayerDataFi); member PlayerData.variant (0x1B8) → lastCharacter. Private headers: Scene_80163C68Private.h, Scene_80163EF4Private.h and Scene_80164614Private.h → clCSScenePlayDemoPrivate.h (one file), Scene_8016234CPrivate.h → clCSSceneNextRacePrivate.h, Scene_8015B790_private.h → clCSSceneCourceAdjPrivate.h, types/RaceLimits163.h → types/DemoRaceLimits.h (RaceLimits163 → DemoRaceLimits); GpPleaseUpdate_private.h removed.
 - 2026-12-27 lane 2: SetKartVariantOnPlayer → PlayerData_SetLastKart; member PlayerData.kartVariant (0x1B9) → lastKart.
+- src/game/WrapInRange.c, Scene_Draw.cpp, Scene_Update.cpp and ObjectBase.cpp
+  are one file, src/game/clJobRunner.cpp (`-inline deferred`); game/Scene_Draw.h
+  and game/ObjectBase.h are game/clJobRunner.h.

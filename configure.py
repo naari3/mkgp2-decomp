@@ -567,12 +567,9 @@ config.libs = [
         "objects": [
             Object(Matching, "game/OSAlloc_Game.c", extra_cflags=["-Cpp_exceptions on", "-inline deferred,auto", "-rostr"]),
             Object(Matching, "game/PrintState.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred"]),
-            Object(Matching, "game/WrapInRange.c"),
-            Object(Matching, "game/Scene_Update.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/ObjectBase.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
+            Object(Matching, "game/clJobRunner.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
                         Object(Matching, "game/clNormal3D.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/texPalette.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
-            Object(Matching, "game/Scene_Draw.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clCSPartsWindowArrow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             MslObject(Matching, "game/clRsCard.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,noauto", "-sym on", "-rostr", "-use_lmw_stmw on", "-i src/game", *cflags_msl_cpp]),
             MslObject(Matching, "game/clRsContinue.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", *cflags_msl_cpp]),

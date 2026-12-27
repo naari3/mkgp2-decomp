@@ -11046,11 +11046,15 @@
     "@444": "@eti_8002B208",
     "@445": "lbl_803EF658"
   },
-  "src/game/ObjectBase.cpp": {
-    "@7": "@etb_80005700",
-    "@8": "@eti_8001F400",
-    "@13": "lbl_802E8F38",
-    "__dl__FPv": "MemoryManager_TimedFree"
+  "src/game/clJobRunner.cpp": {
+    "@27": "@etb_800056F0",
+    "@28": "@eti_8001F3E8",
+    "@30": "@etb_800056F8",
+    "@31": "@eti_8001F3F4",
+    "@34": "@etb_80005700",
+    "@35": "@eti_8001F400",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@22": "lbl_802E8F38"
   },
   "src/game/clCSSceneNextRace.cpp": {
     "OnRoundComplete__9clRankLogFv": "RankLog_OnRoundComplete",

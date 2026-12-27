@@ -11,7 +11,7 @@ extern "C" {
 #include "game/Profiler.h"
 struct InputManager;
 #include "game/InputMgr.h"
-#include "game/ObjectBase.h"
+#include "game/clJobRunner.h"
 #include "game/MemoryManager_Alloc.h"
 
 

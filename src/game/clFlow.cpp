@@ -145,7 +145,7 @@ extern "C"{
 #define SPRITEHANDLE_RGB_INT
 #include "game/SpriteHandle.h"
 #include "game/clRom.h"
-#include "game/ObjectBase.h"
+#include "game/clJobRunner.h"
 }
 #include "game/FlowScene.h"
 /* The flow scenes (each defined in its own unit), seen here only to be
