@@ -186,10 +186,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
 }
 
 #include "game/types/mtx_fns.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/ItemObjectAccess.h"
-static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec v) { ItemObject_WritePositionTo(obj, &v); }
-#define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
 
@@ -336,8 +333,6 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-
-
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
  * with five the state machine no longer auto-inlines this handler. The
  * state machine is big, so its inline limit is halved to 256
@@ -466,9 +461,6 @@ int KartDriver::HandleShell() {
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-
-
-
 int KartDriver::TickEffectStage_b() {
     if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;
@@ -547,9 +539,6 @@ int KartDriver::TickStunStateMachine() {
 
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
-
-
-
 
 int KartDriver::TickTrailingFx() {
     int slot = this->currentISESlot;

@@ -20,7 +20,6 @@
 #include "game/clGame.h"
 
 #include "game/types/math_fns.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps Item_Tick_OjamaFrame from auto-inlining this function, which the
@@ -31,12 +30,10 @@
 
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec g;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        g = self->position;
-        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
@@ -140,22 +137,18 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpriteFx.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemHitInline.h"
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
-    Vec posCopy;
     void *o;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -256,7 +249,6 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/DrawEffectSpawn.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"

@@ -9,16 +9,7 @@
 
 #include "game/DrawEffectPool.h"
 
-
-
-
-
 #include "game/types/math_fns.h"
-
-
-
-
-
 
 void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self);
@@ -60,7 +51,6 @@ void DrawEffect_Splatter_Update(DrawEffect *self)
 
 void DrawEffect_SparkDescend_Update(DrawEffect *self)
 {
-    Vec pos;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -87,15 +77,13 @@ void DrawEffect_SparkDescend_Update(DrawEffect *self)
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->work.timers);
 }
 
 void DrawEffect_SmokePuff_Update(DrawEffect *self)
 {
-    Vec pos;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -115,8 +103,7 @@ void DrawEffect_SmokePuff_Update(DrawEffect *self)
         }
         break;
     }
-    pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, &pos);
+    VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -152,12 +139,10 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     for (i = 0; i < 2; i++) {
         if (links->children[i] != 0) {
             Vec d;
-            Vec p;
             Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
             Vec3_Scale(dist[i] * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
             Vec3_Add_DestFirst(&links->children[i]->pos, &self->pos, &d);
-            p = links->children[i]->pos;
-            VfxSlot_SetPositionFromVec(&links->children[i]->slot, &p);
+            VfxSlot_SetPositionFromVec(&links->children[i]->slot, links->children[i]->pos);
         }
     }
 }
@@ -224,8 +209,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
 
     self->scale = 8.0f * (2.0f * (self->work.scaled.base * self->work.scaled.grow));
     {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     }
     {
         float w = 3.0f * self->scale;
@@ -236,7 +220,6 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
 
 void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
 {
-    Vec pos;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -252,8 +235,7 @@ void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
             self->scale = 0.3f;
             break;
         }
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->state++;
         break;
@@ -298,12 +280,10 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
     self->vel.y = -0.2f * FAbs_FloatAsDouble((float)cos(self->rot.x)) + (-0.05f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     }
     {
-        Vec rot = self->rot;
-        VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
+        VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer((unsigned int *)(&self->work.timers[0]));
@@ -397,8 +377,7 @@ void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.sparkle.base * self->work.sparkle.grow;
     {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     }
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);

@@ -9,9 +9,6 @@
 
 
 struct ItemObject;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
 #include "game/Item.h"
 
 
@@ -22,32 +19,15 @@ Vec g_groundTint2 = { 1.0f, 1.0f, 0.9f };
 
 Vec g_groundTint3 = { 0.65f, 0.55f, 0.25f };
 
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
-
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-
 extern void DrawEffect_KartSpark_Update(DrawEffect *self);
 
 
 #include "game/DrawEffectHitFx.h"
-static inline void VfxSlot_SetRotationXYZFromVec_ByValue(void *slot, Vec rot) { VfxSlot_SetRotationXYZFromVec(slot, &rot); }
-#define VfxSlot_SetRotationXYZFromVec VfxSlot_SetRotationXYZFromVec_ByValue
 
 
 static inline void TransformVelocity(Vec *v, float m[4][4])
 {
-    Vec local = *v;
-    Mtx44_TransformVec3(v, m, &local);
+    Mtx44_TransformVec3(v, m, *v);
 }
 
 extern void DrawEffect_HitFlash_Update(DrawEffect *effect);
@@ -56,21 +36,21 @@ extern void DrawEffect_HitFlash_Update(DrawEffect *effect);
 void DrawEffect_KartDustRing_Update(DrawEffect *self);
 void DrawEffect_SmokeRingTimed_Update(DrawEffect *self);
 void DrawEffect_KartSparkTier_Update(DrawEffect *self);
-void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner);
-void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind);
-void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
-void DrawEffect_TrailDot_Spawn(const Vec *pos, void *unused, signed char kind, const Vec *dir);
+void DrawEffect_ItemHitFx_Spawn(Vec at, struct ItemObject *owner);
+void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind);
+void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
+void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
 
-void DrawEffect_TrailDot_Spawn(const Vec *pos, void *unused, signed char kind, const Vec *dir)
+void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
     DrawEffect *e;
 
     if (kind != 0) {
-        if (!(500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, pos))) {
+        if (!(500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos))) {
             e = DrawEffect_SpawnDirect(DrawEffect_HitFlash_Update);
             if (e != 0) {
-                Vec3_Copy(&e->pos, pos);
-                e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(dir));
+                Vec3_Copy(&e->pos, &pos);
+                e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&dir));
                 e->work.flags[0] = kind;
             }
         }
@@ -88,7 +68,7 @@ void DrawEffect_TrailDot_Spawn(const Vec *pos, void *unused, signed char kind, c
  * also leaves a timed smoke ring. `strength` (1..3) sets the piece count
  * and the angular spread. Pieces fan out on the local ground slope. */
 
-void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
+void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength)
 {
     float m[4][4];
     Vec p;
@@ -104,10 +84,10 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
     float yaw2;
     float yaw;
 
-    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, pos)) {
+    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos)) {
         return;
     }
-    Vec3_Copy(&p, pos);
+    Vec3_Copy(&p, &pos);
     ground = ItemObject_GetGroundTypeAt(p, &p.y, 0);
     if (ground == 0) {
         return;
@@ -117,7 +97,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
-    speed = FAbs_FloatAsDouble(vel->y);
+    speed = FAbs_FloatAsDouble(vel.y);
     if (speed < 3.0f) {
         speed = 3.0f;
     }
@@ -246,7 +226,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
  * specific impact effect (debris, smoke ring or sparks) at a hit position
  * near the camera. */
 
-void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
+void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind)
 {
     float m[4][4];
     Vec p;
@@ -256,10 +236,10 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
     DrawEffect *e;
     int type;
 
-    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, pos)) {
+    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos)) {
         return;
     }
-    Vec3_Copy(&p, pos);
+    Vec3_Copy(&p, &pos);
     ground = ItemObject_GetGroundTypeAt(p, &p.y, 0);
     if (ground == 0) {
         return;
@@ -269,7 +249,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
-    Vec3_Magnitude_Wrapper(vel);
+    Vec3_Magnitude_Wrapper(&vel);
     type = ground;
     switch (type) {
     case 1:
@@ -322,7 +302,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
         e = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
-            Vec3_Copy(&e->vel, vel);
+            Vec3_Copy(&e->vel, &vel);
             Vec3_Scale(0.9f, &e->vel, &e->vel);
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f));
             e->vel.y += 1.5f;
@@ -333,17 +313,17 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
     }
 }
 
-void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
+void DrawEffect_ItemHitFx_Spawn(Vec at, struct ItemObject *owner)
 {
     Vec pos;
     DrawEffect *e;
     signed char ground;
     int i;
 
-    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, at)) {
+    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &at)) {
         return;
     }
-    Vec3_Copy(&pos, at);
+    Vec3_Copy(&pos, &at);
     ground = ItemObject_GetGroundTypeAt(pos, &pos.y, 0);
     if (ground == 0) {
         return;
@@ -377,7 +357,6 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
 
 void DrawEffect_HitFlash_Update(DrawEffect *self)
 {
-    Vec pos;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -393,8 +372,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
             self->work.flash.size = 4.5f;
             break;
         }
-        pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
         VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot);
         self->work.flash.t = 0.0f;
         self->state++;
@@ -480,8 +458,7 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     for (i = 0; i < 4; i++) {
@@ -547,8 +524,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
         {
-            Vec pos = self->pos;
-            VfxSlot_SetPositionFromVec(&self->slot, &pos);
+            VfxSlot_SetPositionFromVec(&self->slot, self->pos);
         }
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         break;
@@ -605,8 +581,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->work.timers);
@@ -667,8 +642,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
     {
-        Vec pos = self->pos;
-        VfxSlot_SetPositionFromVec(&self->slot, &pos);
+        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     for (i = 0; i < 4; i++) {

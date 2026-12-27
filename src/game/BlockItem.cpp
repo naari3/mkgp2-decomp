@@ -18,33 +18,16 @@
 /* Active held/flight/ground state, 0x800F2D60..0x800F33DC.
  */
 extern "C" {
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
 #include "game/Item.h"
 struct KartDriver;
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/byvalue/DrawEffect_ItemHitBurst_Spawn.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }
-#define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&origin, yaw, distance, heightAdjustment); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
+#include "game/DrawEffectCallbacks.h"
 
 }
 /* Observed block item fields; no unobserved layout is asserted. */
@@ -240,6 +223,13 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 extern "C" {
 #include "game/ShellPile.h"
 
+static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context)
+{
+    ShellPile_Spawn(item, context);
+    SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
+    Item_Finish(item);
+}
+
 void BlockItem_Update(ItemObject *item)
 {
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
@@ -268,17 +258,13 @@ void BlockItem_Update(ItemObject *item)
     case ITEM_STATE_REACT:
         switch ((signed char)item->mode) {
         case ITEM_REACT_HIT_KART:
-            ShellPile_Spawn(item, context);
-            SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
-            Item_Finish(item);
+            BlockItem_Shatter(item, context);
             break;
         case ITEM_REACT_TETHER:
             TetherToKart(item, context);
             break;
         case ITEM_REACT_ITEM_HIT:
-            ShellPile_Spawn(item, context);
-            SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
-            Item_Finish(item);
+            BlockItem_Shatter(item, context);
             break;
         case ITEM_REACT_FELL:
             TickExpiry(item, context, (signed char)item->mode);
@@ -299,8 +285,7 @@ void BlockItem_Update(ItemObject *item)
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
-        Vec matrixPosition = item->position;
-        Mtx44_Translate(matrix, matrix, &matrixPosition);
+        Mtx44_Translate(matrix, matrix, item->position);
         Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
     ItemObject_TickTimers(context->timers);

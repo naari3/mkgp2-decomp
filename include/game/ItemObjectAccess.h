@@ -13,7 +13,7 @@ void ItemObject_SetWorkByte(struct ItemObject *item, int index, unsigned char va
 void ItemObject_SetHomingTarget(struct ItemObject *item, struct KartDriver *target);
 void ItemObject_SetOwner(struct ItemObject *item, int ownerSlot, struct KartDriver *owner);
 void ItemObject_SetLaunch(struct ItemObject *item, int value);
-void ItemObject_WritePositionTo(struct ItemObject *item, const struct Vec *position);
+void ItemObject_WritePositionTo(struct ItemObject *item, Vec position);
 void ItemObject_SetDirection(struct ItemObject *item, struct Vec direction);
 float *ItemObject_GetPositionPtr(struct ItemObject *item);
 #ifdef __cplusplus

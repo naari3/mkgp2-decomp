@@ -1,6 +1,5 @@
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/MathLib.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
@@ -14,27 +13,14 @@
 
 
 extern int SoundMgr_CountActiveSEInstances(int se); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
-#endif
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 extern void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 #include "game/Mtx_TransposeToMtx44.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
-
-static inline void ApplyTransform(ItemObject *self)
-{
-    Item_PlaceSprite(self);
-}
 
 void Item_Tick_UniboAttached(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    Vec v;
     float m[4][4];
 
     switch (self->state) {
@@ -64,14 +50,10 @@ void Item_Tick_UniboAttached(ItemObject *self)
         if (w->seCh < 0) {
             w->seCh = SoundMgr_CountActiveSEInstances(0xCC);
             if (w->seCh >= 0) {
-                Vec sePos = self->position;
-
-                SoundMgr_PlaySE_Positional(0xCC, &sePos, w->seCh);
+                SoundMgr_PlaySE_Positional(0xCC, self->position, w->seCh);
             }
         } else {
-            Vec sePos = self->position;
-
-            SoundMgr_PlaySE_WithChannel(0xCC, &sePos, w->seCh);
+            SoundMgr_PlaySE_WithChannel(0xCC, self->position, w->seCh);
         }
     }
     if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
@@ -107,11 +89,10 @@ void Item_Tick_UniboAttached(ItemObject *self)
     Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
     Vec2_RotateY(&self->position, &self->position, w->u18.angle);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
-    v = self->position;
-    Mtx44_TransformVec3(&self->position, m, v);
+    Mtx44_TransformVec3(&self->position, m, self->position);
     self->rotation.y = BuildOrientationFromYaw(-0.17453289f + self->rotation.y);
     self->scale = 0.8f * w->u14.t;
-    ApplyTransform(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
 

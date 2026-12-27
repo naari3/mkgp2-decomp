@@ -12,7 +12,6 @@ extern void TripleBladeRing_SetWorldYaw(DrawEffect *self, void *mtx, float yaw);
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectPool.h"
 

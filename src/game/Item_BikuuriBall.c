@@ -16,15 +16,11 @@
 #include "game/ItemTracker.h"
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
-
-
 
 static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -221,7 +217,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);
     }

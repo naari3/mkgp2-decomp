@@ -44,19 +44,7 @@ const Vec g_enrakuHeldRotation[1] = {
     { 0.0f, 0.0f, -1.570796f }
 };
 const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_BEND_BY_VALUE
-#endif
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_LOCALY0_BY_VALUE
-#endif
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
-#define ITEM_RENDER_BY_VALUE
 #include "game/Item.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 struct KartDriver;
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
@@ -164,7 +152,6 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state)
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state)
 {
@@ -223,39 +210,9 @@ extern "C" {
 #include "game/types/Vec.h"
 
 #include "game/DrawEffectCallbacks.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
-#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
-#endif
 #include "game/ItemAlias.h"
 #include "game/ItemHitRegistry.h"
-#ifdef __MWERKS__
 struct Vec;
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
-#define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
-#endif
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, Vec src, struct KartDriver *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
-#define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
-#endif
 
 #include "game/clGame.h"
 #include "game/ItemStateInline.h"

@@ -1,5 +1,4 @@
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -53,7 +52,6 @@ static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
-    Vec dir;
     Vec pos;
 
     switch (self->step) {
@@ -61,8 +59,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
         self->step++;
     case ITEM_STEP_RUN:
-        dir = sub->anchor;
-        Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         if (sub->timers[1] == 0) {
             if (sub->directHit) {
                 ItemHit_Dispatch(self, 0, 0, sub->target);
@@ -107,7 +104,6 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -117,9 +113,6 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
-    Vec g;
-    Vec apPos;
-    Vec apVel;
     Vec se;
     int hit;
 
@@ -152,8 +145,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            g = self->position;
-            ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[1] = 300;
             sub->timers[2] = 0;
@@ -183,9 +175,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            apVel = self->velocity;
-            apPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[2] = 5;
             break;
@@ -233,14 +223,11 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec g1;
-    Vec g2;
     float gy;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        g1 = self->position;
-        ItemObject_GetGroundTypeAt(&g1, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         if (self->mode != 5) {
             sub->timers[1] = 10;
         } else {
@@ -263,8 +250,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     if (self->mode != 5) {
         self->velocity.y += -0.1f;
     }
-    g2 = self->position;
-    if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
         self->position.y = self->position.y + (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
@@ -275,8 +261,6 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 void Item_Tick_PetitMonster(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -331,7 +315,7 @@ void Item_Tick_PetitMonster(ItemObject *self)
         sub->timers[0] = 30;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 

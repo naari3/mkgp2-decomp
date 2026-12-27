@@ -69,18 +69,12 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/SoundMgr_SE.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
-
-
-
 
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
@@ -336,11 +330,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/types/math_fns.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { SpriteSlot_SetPositionFromVec(slot, &pos); }
-#define SpriteSlot_SetPositionFromVec SpriteSlot_SetPositionFromVec_ByValue
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/Mtx_TransposeFromMtx44.h"
 #include "game/ItemDispose.h"

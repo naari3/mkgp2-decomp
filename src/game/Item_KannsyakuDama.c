@@ -22,8 +22,8 @@
 #include "game/ItemHitInline.h"
 struct KartDriver;
 struct Vec;
-extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
-extern void Vec3_OrthoProjectThenScaleByLen(struct Vec *dst, Vec *v, Vec *n); /* MathLib.c defines it on Vec */
+extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, Vec *n);
+extern void Vec3_OrthoProjectThenScaleByLen(struct Vec *dst, Vec v, Vec n); /* MathLib.c defines it on Vec */
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
@@ -94,16 +94,6 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub)
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
-    Vec local;
-    Vec bend;
-    Vec apPos;
-    Vec apVel;
-    Vec bias;
-    Vec wall;
-    Vec gpos;
-    Vec ppos;
-    Vec vel;
-    Vec nrm2;
     float gy;
     int hit;
     float pitch;
@@ -119,10 +109,8 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = 1.0f;
         self->scale = 0.8f * KartFxParam_GetConst1p5(sub->driver);
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
-        local = self->position;
-        KartDriver_TransformWorldToLocalY0(&self->position, &local, sub->driver);
-        bend = self->position;
-        Item_BendVelocityByGroundProbe(&self->velocity, &bend, Vec3_ToYaw(&sub->dir), 5.0f,
+        KartDriver_TransformWorldToLocalY0(&self->position, self->position, sub->driver);
+        Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&sub->dir), 5.0f,
                                        g_kannsyakuDamaPieceBends[self->variant].pitch);
         Vec2_RotateY(&self->velocity, &self->velocity, g_kannsyakuDamaPieceBends[self->variant].yaw);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -154,9 +142,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         }
         if (self->subStep == 1 && hit == ITEMCOLL_DEFLECTED) {
             sub->homing = 0;
-            apVel = self->velocity;
-            apPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
             break;
@@ -165,8 +151,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
             ItemHit_Dispatch(self, 0, 0, 0);
         }
         Item_HitOffKeepTarget(self, &sub->target);
-        bias = self->position;
-        Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
+        Item_ComputeBiasedTargetPos(&self->position, self->position, sub->target);
         Item_Stop(self);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
@@ -194,23 +179,18 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     }
     if (self->subStep == 1) {
         if (Item_CheckWallCollision(self, &n, 0)) {
-            wall = n;
-            Item_BounceOffWall(0.2f, 0.0f, self, &wall, 0, 0);
+            Item_BounceOffWall(0.2f, 0.0f, self, n, 0, 0);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
-        gpos = self->position;
-        if (ItemObject_GetGroundTypeAt(&gpos, &gy, &n)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &gy, &n)) {
             if (self->position.y < 1.5f * self->scale + gy) {
                 self->position.y = 1.5f * self->scale + gy;
-                ppos = self->position;
-                pitch = Item_ProbeForwardGroundPitch(&ppos, self->rotation.y, 1.0f,
+                pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 1.0f,
                                                      1.5f * self->scale);
                 Vec3_Set(&n, 0.0f, 1.0f, 0.0f);
                 Vec2_RotateX(&n, &n, pitch);
                 Vec2_RotateY(&n, &n, self->rotation.y);
-                nrm2 = n;
-                vel = self->velocity;
-                Vec3_OrthoProjectThenScaleByLen(&self->velocity, &vel, &nrm2);
+                Vec3_OrthoProjectThenScaleByLen(&self->velocity, self->velocity, n);
                 Vec3_Scale(0.5f, &self->velocity, &self->velocity);
                 if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
                     Item_Stop(self);
@@ -235,16 +215,29 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/DrawEffectItemFx.h"
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
 unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
 
+static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub)
+{
+    DrawEffect *e;
+
+    SoundMgr_PlaySE_Positional(0x94, self->position, 0);
+    e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
+    if (e) {
+        Vec3_Copy(&e->pos, &self->position);
+        e->work.driver = sub->target;
+        if (self->mode == 0) {
+            e->variant = 1;
+        }
+    }
+    Item_Finish(self);
+}
+
 void Item_KannsyakuDama_PieceTick(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
     DrawEffect *e;
     int cb;
 
@@ -260,31 +253,13 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (cb = (signed char)self->mode) {
         case ITEM_REACT_HIT_KART:
-            SoundMgr_PlaySE_Positional(0x94, self->position, 0);
-            e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
-            if (e) {
-                Vec3_Copy(&e->pos, &self->position);
-                e->work.driver = sub->target;
-                if (self->mode == 0) {
-                    e->variant = 1;
-                }
-            }
-            Item_Finish(self);
+            Item_KannsyakuDama_Burst(self, sub);
             break;
         case ITEM_REACT_TETHER:
             Item_KannsyakuDama_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            SoundMgr_PlaySE_Positional(0x94, self->position, 0);
-            e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
-            if (e) {
-                Vec3_Copy(&e->pos, &self->position);
-                e->work.driver = sub->target;
-                if (self->mode == 0) {
-                    e->variant = 1;
-                }
-            }
-            Item_Finish(self);
+            Item_KannsyakuDama_Burst(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             Item_KannsyakuDama_OrbitBack(self, sub);
@@ -305,7 +280,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 
@@ -360,7 +335,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         }
         break;
     }
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
     }

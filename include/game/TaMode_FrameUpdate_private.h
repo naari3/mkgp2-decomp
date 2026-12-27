@@ -29,14 +29,6 @@ void PathManager_UpdateAll(PathManager *path);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void ItemObjectManager_Update(void);
-#ifdef __MWERKS__
-void VfxSlotMgr_Update(Vec position, Vec target);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(Vec *, Vec *);
-static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
-#define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
 void RaceSound_OnFinish(int on);
 #include "game/Tachometer.h"
 #include "game/TransitionEffect.h"

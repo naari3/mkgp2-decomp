@@ -19,7 +19,6 @@
 #include "game/clGame.h"
 
 #include "game/Mtx_TransposeToMtx44.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/SoundMgr_SE.h"
@@ -43,12 +42,10 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
 
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec g;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        g = self->position;
-        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
@@ -182,9 +179,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_BounceOffWall.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -194,13 +188,11 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
-    Vec posCopy;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;

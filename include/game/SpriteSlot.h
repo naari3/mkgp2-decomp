@@ -19,16 +19,9 @@ void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, flo
 void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, struct Vec *pos);
+void SpriteSlot_SetPositionFromVec(struct SpriteSlot *slot, Vec pos);
 void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-/* The definition takes pos and rot by address. SPRITESLOT_TRANSFORM_BY_VALUE
- * gives the by-value view that most item units were matched with (MWCC
- * passes the address of a copy, so the call is the same). */
-#ifdef SPRITESLOT_TRANSFORM_BY_VALUE
 void SpriteSlot_SetTransform(struct SpriteSlot *slot, struct Vec pos, struct Vec rot, float scale);
-#else
-void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
-#endif
 void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
 void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 

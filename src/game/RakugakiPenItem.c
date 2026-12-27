@@ -153,7 +153,6 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 
 void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 {
@@ -173,7 +172,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             Item_Stop(item);
             Mtx44_Inverse_GaussJordan(inverse, joint);
             initialPosition = item->position;
-            Mtx44_TransformVec3(&work->anchor, inverse, &initialPosition);
+            Mtx44_TransformVec3(&work->anchor, inverse, initialPosition);
             Vec3_Copy(&work->vel, &work->anchor);
             work->u14.t = 0.0f;
             work->u18.step = 1.0f / (FAbs_FloatAsDouble(Vec3_ToYaw(&work->anchor)) / 0.17453289f);
@@ -188,7 +187,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
             rotatedPosition = work->anchor;
             rotatedEndpoint = endpoint;
-            Vec3_Lerp(&work->anchor, &rotatedEndpoint, &rotatedPosition, work->u14.t);
+            Vec3_Lerp(&work->anchor, rotatedEndpoint, rotatedPosition, work->u14.t);
             Vec2_RotateY(&work->anchor, &work->anchor, RakugakiPenItem_Blend(yaw, 0.0f, work->u14.t));
             work->u14.t += work->u18.step;
             if (1.0f < work->u14.t) {
@@ -222,7 +221,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             break;
         }
         localPosition = work->anchor;
-        Mtx44_TransformVec3(&item->position, joint, &localPosition);
+        Mtx44_TransformVec3(&item->position, joint, localPosition);
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, 15));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y = BuildOrientationFromYaw(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
@@ -274,7 +273,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         initialPosition = item->position;
-        ItemObject_GetGroundTypeAt(&initialPosition, &work->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY, 0);
         if (item->mode != 5) work->timers[0] = 10;
         else work->timers[0] = 0;
         if (item->mode == 5) item->velocity.y = 0.0f;
@@ -299,7 +298,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     if (work->target == 0) {
         if (item->mode != 5) item->velocity.y += -0.1f;
         groundPosition = item->position;
-        if (ItemObject_GetGroundTypeAt(&groundPosition, &ground, 0)) {
+        if (ItemObject_GetGroundTypeAt(groundPosition, &ground, 0)) {
             item->position.y += ground - work->u14.groundY;
             work->u14.groundY = ground;
         }
@@ -321,16 +320,11 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
 }
 
 int ItemAlias_HitRemapLookup(int srcId); /* defined short; read as short (ItemAlias.h) the code changes */
-#ifdef __MWERKS__
-#else /* this unit passes the two vectors as addresses of its own copies (Item.c) */
-#define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
-#endif
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 
 #include "game/DrawEffectSmokeFx.h"
 
@@ -354,7 +348,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case ITEM_STEP_RUN:
             renderRot = sRenderRotation;
             renderPos = sRenderOffset;
-            Item_RenderCharacterScaledFromJoint12(item, &renderPos, &renderRot, 1, 1.0f);
+            Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
             if (FinalLapCoinJump_CheckActiveForObject(work->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             switch (work->launch) {
@@ -374,7 +368,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             groundPos = item->position;
-            ItemObject_GetGroundTypeAt(&groundPos, &work->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(groundPos, &work->u14.groundY, 0);
             work->u14.groundY = item->position.y - work->u14.groundY;
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 2.0f);
@@ -527,7 +521,7 @@ void RakugakiPenItem_Tick(ItemObject *item)
     Item_Move(item);
     {
         Vec pos, rot;
-        Item_PlaceSprite(item);
+        SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     }
     if (work->timers[0] != 0) {
         work->timers[0]--;

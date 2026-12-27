@@ -9,7 +9,7 @@
 /* The launch tick's tether and fade-out blocks. Plain static functions
  * defined ahead of WanwanItem_TickActive: they are generated (and their
  * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
-extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
+extern signed char ItemObject_GetGroundTypeAt(Vec, void *, int);
 
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work)
 {
@@ -55,14 +55,11 @@ static void Slow(ItemObject *self)
 
 static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
 {
-    Vec initialPos;
-    Vec pos;
     float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        initialPos = self->position;
-        ItemObject_GetGroundTypeAt(&initialPos, &work->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY, 0);
         if (self->mode != 5) {
             work->timers[0] = 10;
         } else {
@@ -83,8 +80,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
         }
     }
     Fall(self);
-    pos = self->position;
-    if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
         self->position.y = self->position.y + (groundY - work->u14.groundY);
         work->u14.groundY = groundY;
     }
@@ -110,7 +106,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength); /* the by-address view: passed by value (game/DrawEffectCallbacks.h) the compiler's copies take other stack slots */
+extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
 extern unsigned char ItemObject_RaycastWallStub(); /* game/ItemObjectManager.h clashes with this unit's ItemObject_GetGroundTypeAt (void * view) */
 extern void SoundMgr_PlaySE_Positional(); /* passed by value (game/SoundMgr_SE.h) the compiler's copies take other stack slots */
 
@@ -139,25 +135,6 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
     Vec hit2;
     Vec side;
     Vec wallNormal;
-    Vec sePos;
-    Vec rayFrom;
-    Vec rayTo;
-    Vec lerpA;
-    Vec lerpB;
-    Vec rayFrom2;
-    Vec rayTo2;
-    Vec rayFrom3;
-    Vec rayTo3;
-    Vec pos;
-    Vec vel;
-    Vec sePos2;
-    Vec bounce;
-    Vec sePos3;
-    Vec sePos4;
-    Vec burstPos;
-    Vec burstVel;
-    Vec bendPos;
-    Vec bendPos2;
     int landed;
     int hit;
     Vec *p;
@@ -252,8 +229,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             SpriteSlot_SetScale(&self->sprite, 1.0f);
         }
         if (work->timers[3] == 0) {
-            sePos = self->position;
-            SoundMgr_PlaySE_Positional(0xac, &sePos, 0);
+            SoundMgr_PlaySE_Positional(0xac, self->position, 0);
             work->timers[3] = 30;
         }
         if (work->homing != 0) {
@@ -270,23 +246,17 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                     Vec3_Set(p, 0.0f, 0.0f, 100.0f);
                     Vec2_RotateY(p, p, ang);
                     Vec3_Add_DestFirst(p, p, &self->position);
-                    rayTo = *p;
-                    rayFrom = self->position;
-                    if (ItemObject_RaycastWallStub(&rayFrom, &rayTo, &hitPos, &hitNormal) != 0) {
+                    if (ItemObject_RaycastWallStub(self->position, *p, &hitPos, &hitNormal) != 0) {
                         p->x = hitPos.x;
                         p->z = hitPos.z;
                     }
                 }
-                lerpB = probes[1];
-                lerpA = probes[0];
-                Vec3_Lerp(&mid, &lerpA, &lerpB, 0.5f);
+                Vec3_Lerp(&mid, probes[0], probes[1], 0.5f);
                 work->u14.angle = Vec3_HorizontalYawTo(&self->position, &mid);
                 Vec3_Set(&ahead, 0.0f, 0.0f, 100.0f);
                 Vec2_RotateY(&ahead, &ahead, work->u14.angle);
                 Vec3_Add_DestFirst(&ahead, &ahead, &self->position);
-                rayTo2 = ahead;
-                rayFrom2 = self->position;
-                if (ItemObject_RaycastWallStub(&rayFrom2, &rayTo2, &hit2, &hit2) != 0) {
+                if (ItemObject_RaycastWallStub(self->position, ahead, &hit2, &hit2) != 0) {
                     for (i = 0; i < 2; i++) {
                         if (i != 0) {
                             ang = BuildOrientationFromYaw((-1.570796f) + work->u14.angle);
@@ -296,9 +266,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                         Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
                         Vec2_RotateY(&side, &side, ang);
                         Vec3_Add_DestFirst(&side, &side, &self->position);
-                        rayTo3 = side;
-                        rayFrom3 = self->position;
-                        if (ItemObject_RaycastWallStub(&rayFrom3, &rayTo3, &hit2, &hit2) != 0) {
+                        if (ItemObject_RaycastWallStub(self->position, side, &hit2, &hit2) != 0) {
                             if (i == 0) {
                                 Vec2_RotateY(&self->velocity, &self->velocity, (-0.17453289f));
                             } else {
@@ -338,9 +306,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         case 3:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
             work->homing = 0;
-            vel = self->velocity;
-            pos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &pos, &vel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             work->u14.angle = self->rotation.y;
             work->timers[1] = 30;
@@ -366,8 +332,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         if (self->hitState == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            sePos2 = self->position;
-            SoundMgr_PlaySE_Positional(0xcb, &sePos2, 0);
+            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
             {
@@ -382,8 +347,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             return;
         }
         if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
-            bounce = wallNormal;
-            Item_BounceOffWall(0.5f, 0.0f, self, &bounce, 0, 3);
+            Item_BounceOffWall(0.5f, 0.0f, self, wallNormal, 0, 3);
             if (self->subStep == 1) {
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
                 work->u14.angle = self->rotation.y;
@@ -401,20 +365,14 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         }
         if (Item_AdvanceFallingDrop(self, (-3.0f), &landed, 0) != 0) {
             if (landed != 0) {
-                sePos3 = self->position;
-                SoundMgr_PlaySE_Positional(0xad, &sePos3, 0);
-                sePos4 = self->position;
-                SoundMgr_PlaySE_Positional(0xb5, &sePos4, 0);
-                burstVel = self->velocity;
-                burstPos = self->position;
-                DrawEffect_ItemHitBurst_Spawn(&burstPos, &burstVel, 3);
+                SoundMgr_PlaySE_Positional(0xad, self->position, 0);
+                SoundMgr_PlaySE_Positional(0xb5, self->position, 0);
+                DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                 if (self->subStep != 3) {
-                    bendPos = self->position;
-                    Item_BendVelocityByGroundProbe(&self->velocity, &bendPos, work->u14.angle, Vec3_Magnitude_Wrapper(&self->velocity), (-0.26179934f));
+                    Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle, Vec3_Magnitude_Wrapper(&self->velocity), (-0.26179934f));
                     return;
                 }
-                bendPos2 = self->position;
-                Item_BendVelocityByGroundProbe(&self->velocity, &bendPos2, Vec3_ToYaw(&self->velocity), Vec3_Magnitude_Wrapper(&self->velocity), (-0.5235987f));
+                Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity), Vec3_Magnitude_Wrapper(&self->velocity), (-0.5235987f));
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
                 self->state = ITEM_STATE_REACT;
@@ -434,13 +392,10 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 }
 
 #include "game/Item.h"
-extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
-#include "game/ItemPlaceSprite.h"
+extern signed char ItemObject_GetGroundTypeAt(Vec, void *, int);
 
 void WanwanItem_Tick(ItemObject *self)
 {
-    Vec pos;
-    Vec rot;
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
@@ -480,9 +435,7 @@ void WanwanItem_Tick(ItemObject *self)
     }
 
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     if (work->timers[0] != 0) {
         work->timers[0]--;
     }

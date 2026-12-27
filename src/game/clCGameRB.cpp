@@ -629,14 +629,7 @@ struct InputManager;
 #include "game/PathManager.h"
 #include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
-#ifdef __MWERKS__
-extern void VfxSlotMgr_Update(Vec position, Vec target); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(Vec *, Vec *);
-static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlotMgr_Update(&position, &target); }
-#define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
+#include "game/DrawEffectPoolFns.h"
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"

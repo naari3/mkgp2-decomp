@@ -20,34 +20,14 @@
  * state on a kart hit, a wall stop, a fall or a timeout. */
 
 struct Vec;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_BEND_BY_VALUE
-#define ITEM_LOCALY0_BY_VALUE
-#endif
 #include "game/Item.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
-#define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
-#endif
-#ifdef __MWERKS__
 struct KartDriver;
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void KartDriver_TransformWorldToLocalY0_ByValue(struct Vec *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
-#define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
-#endif
 struct SpriteSlot;
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 extern void Effect_Cluster16_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectSpawn.h"
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
 extern int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float targetHeight, float heightStep, float gravity);
 
 static inline float sinf(float x)
@@ -67,31 +47,13 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
-#include "game/byvalue/Vec3_Lerp.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *, Vec *, float, float);
-static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &pos, scale, alpha); }
-#define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
-#endif
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
 #include "game/SpriteSlot.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
 static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
 {

@@ -829,9 +829,6 @@ C_REGION_END
 #include "game/clNormal3D.h"
 #include "game/car.h"
 extern "C"{
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec from, Vec to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
-#define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
 #include "game/ItemUnlockGrid.h"
 }
 static inline void Decrement(int timer, int &result) {

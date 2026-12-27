@@ -2,7 +2,6 @@
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
@@ -23,8 +22,6 @@
 #include "game/types/MtxTypes.h"
 
 #include "game/DrawEffectSpawn.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 #include "game/DrawEffectCoinFx.h"
 
@@ -82,8 +79,6 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     Vec t2;
     Vec t3;
     Vec t4;
-    Vec b;
-    Vec a;
     float w;
 
     switch (self->step) {
@@ -151,9 +146,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             Vec3_Copy(&sub->anchor, &t2);
         }
         if (1.0f != sub->u14.t || !(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
-            a = self->position;
-            b = sub->anchor;
-            Vec3_Lerp(&self->position, &b, &a, sub->u14.t);
+            Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
         w = sub->u14.t;
@@ -279,8 +272,6 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
@@ -291,8 +282,6 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
-    Vec a;
-    Vec b;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -306,9 +295,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->scale = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
-            b = g_bossGaragaHeldRotation;
-            a = g_bossGaragaHeldOffset;
-            Item_RenderHandheldByCharacter(self, &a, &b, 2, 1.6f);
+            Item_RenderHandheldByCharacter(self, g_bossGaragaHeldOffset, g_bossGaragaHeldRotation, 2, 1.6f);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
@@ -444,6 +431,6 @@ void Item_Tick_BossGaraga(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

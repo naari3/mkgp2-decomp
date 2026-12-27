@@ -17,7 +17,7 @@
 void Matrix4_Identity(Mtx44 matrix);
 void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right);
 void Matrix4_Copy(float *destination, float *source);
-void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *v);
+void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v);
 
 #include <dolphin/mtx.h>
 
@@ -148,8 +148,6 @@ static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v)
     out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
 }
 
-
-
 /* Measure the transformed +Z vector after removing the matrix translation. */
 
 /* The source matrix is not const: GC/2.6 gives a pointer to const its own alias set and schedules the loads differently. */
@@ -186,8 +184,6 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw)
  * SDK's C_MTX44Inverse, but dst-first and without a return value). Leaves
  * dst partially reduced if src is singular. */
 
-
-
 #define SWAPF(a, b) \
     {               \
         float t = a; \
@@ -214,8 +210,6 @@ static inline float Vec3_sqrtf(float x) {
     }
     return x;
 }
-
-
 
 #include "game/Rand.h"
 
@@ -379,11 +373,11 @@ void Vec3_Normalize_SafeXZY(float *dst, float *src) {
     }
 }
 
-void Vec3_Lerp(float *out, const float *first, const float *second, float t)
+void Vec3_Lerp(float *out, Vec first, Vec second, float t)
 {
-    float x = Lerp1(first[0], second[0], t);
-    float y = Lerp1(first[1], second[1], t);
-    float z = Lerp1(first[2], second[2], t);
+    float x = Lerp1(first.x, second.x, t);
+    float y = Lerp1(first.y, second.y, t);
+    float z = Lerp1(first.z, second.z, t);
     out[0] = x;
     out[1] = y;
     out[2] = z;
@@ -470,14 +464,14 @@ void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 destination
     Matrix4_Multiply(destination, source, translation);
 }
 
-void Mtx44_Translate(float dst[4][4], float src[4][4], const Vec *t)
+void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t)
 {
     float tr[4][4];
 
     Matrix4_Identity(tr);
-    tr[3][0] = t->x;
-    tr[3][1] = t->y;
-    tr[3][2] = t->z;
+    tr[3][0] = t.x;
+    tr[3][1] = t.y;
+    tr[3][2] = t.z;
     Matrix4_Multiply(dst, src, tr);
 }
 
@@ -736,7 +730,9 @@ float BuildOrientationFromYaw(float angle)
     return angle;
 }
 
-void Mtx44_FromEulerXYZTrans(float dst[4][4], const Vec *translation, const Vec *angles)
+/* The four steps are Matrix4_PreMultiplyRotX/Y/Z and Mtx44_Translate inlined;
+ * written as those calls the stack is right and 23 instructions differ. */
+void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles)
 {
     float rotationX[4][4];
     float rotationY[4][4];
@@ -745,13 +741,13 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], const Vec *translation, const Vec 
     Vec t;
 
     Matrix4_Identity(dst);
-    C7_FillX(rotationX, angles->x);
+    C7_FillX(rotationX, angles.x);
     Mtx44MulLocal(dst, dst, rotationX);
-    C7_FillY(rotationY, angles->y);
+    C7_FillY(rotationY, angles.y);
     Mtx44MulLocal(dst, dst, rotationY);
-    C7_FillZ(rotationZ, angles->z);
+    C7_FillZ(rotationZ, angles.z);
     Mtx44MulLocal(dst, dst, rotationZ);
-    t = *translation;
+    t = translation;
     Matrix4_Identity(tr);
     tr[3][0] = t.x;
     tr[3][1] = t.y;
@@ -759,11 +755,11 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], const Vec *translation, const Vec 
     Mtx44MulLocal(dst, dst, tr);
 }
 
-void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *v)
+void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v)
 {
-    float y = v->y;
-    float x = v->x;
-    float z = v->z;
+    float y = v.y;
+    float x = v.x;
+    float z = v.z;
     out->x = m[3][0] + (z * m[2][0] + (x * m[0][0] + y * m[1][0]));
     out->y = m[3][1] + (z * m[2][1] + (x * m[0][1] + y * m[1][1]));
     out->z = m[3][2] + (z * m[2][2] + (x * m[0][2] + y * m[1][2]));
@@ -825,14 +821,14 @@ float AngleStepForward_OrSnap(float cur, float target, float step)
     return BuildOrientationFromYaw(cur);
 }
 
-void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *dir, const Vec *normal)
+void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal)
 {
-    float len = Vec3_Length(dir);
+    float len = Vec3_Length(&dir);
     Vec r;
     Vec neg;
 
-    PSVECScale(dir, &neg, -1.0f);
-    Vec3_ScaleByDot(&r, normal, *normal, neg);
+    PSVECScale(&dir, &neg, -1.0f);
+    Vec3_ScaleByDot(&r, &normal, normal, neg);
     PSVECSubtract(&r, &neg, &r);
     Vec3_NormalizeInline(&r, r);
     PSVECScale(&r, &r, len);

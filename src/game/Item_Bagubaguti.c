@@ -20,7 +20,6 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
@@ -197,7 +196,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 

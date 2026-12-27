@@ -11,15 +11,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/Mtx_TransposeToMtx44.h"
 extern void Effect_BindRes25_Init(struct DrawEffect *); /* with DrawEffectCoinFx.h in place of this copy the unit does not build the same */
-#include "game/byvalue/Mtx44_TransformVec3.h"
-#ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float yaw); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *, Vec *, float, float);
-static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *effect, Vec pos, float scale, float yaw) { Effect_BuildYawPitchScaleMtx_48(effect, &pos, scale, yaw); }
-#define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
-#endif
+extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec pos, float scale, float yaw);
 /* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
 int g_mameDrinkSpriteClass = 136;
 float g_mameDrinkHandYaw = 2.7925262f;

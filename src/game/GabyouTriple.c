@@ -28,10 +28,6 @@
 
 #include "game/types/MtxTypes.h"
 
-
-
-
-
 #include "game/MathLib.h"
 struct ItemObject;
 #include "game/Item.h"
@@ -51,11 +47,8 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSmokeFx.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/Mtx_TransposeFromMtx44.h"
 #include "game/Mtx_TransposeToMtx44.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
@@ -249,15 +242,6 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     float dpitchL;
     Vec wallNormal;
     Vec sum;
-    Vec posCopy4;
-    Vec velCopy;
-    Vec bounce;
-    Vec probe;
-    Vec fxPos;
-    Vec fxVel;
-    Vec posCopy;
-    Vec posCopy2;
-    Vec posCopy3;
     float peak;
     float angle;
     float rise;
@@ -298,10 +282,8 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case ITEMCOLL_DEFLECTED:
         if (self->subStep != 3 && hit == ITEMCOLL_DEFLECTED) {
             sub->counter = 0;
-            velCopy = self->velocity;
-            posCopy4 = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            &posCopy4, &velCopy);
+                                            self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         }
@@ -338,14 +320,12 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
     if (self->subStep != 3) {
         if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
-            bounce = wallNormal;
-            Item_BounceOffWall(0.2f, 0.0f, self, &bounce, 0, 1);
+            Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
     }
     Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
-    probe = sum;
-    if (ItemObject_GetGroundTypeAt(&probe, &groundY, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
         switch (self->subStep) {
     case 1:
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
@@ -358,9 +338,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         if (sub->timers[1] == 0) {
-            fxVel = self->velocity;
-            fxPos = self->position;
-            DrawEffect_ItemHitOriented_Spawn(&fxPos, &fxVel, 1);
+            DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
             sub->timers[1] = 3;
         }
         slope = 1.6666666f;
@@ -376,8 +354,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         rise = rise * self->scale;
         self->position.y = groundY + rise;
-        posCopy = self->position;
-        pitch = Item_ProbeForwardGroundPitch(&posCopy, self->rotation.y, 5.0f, rise);
+        pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
         self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
         if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
             Item_Stop(self);
@@ -387,11 +364,9 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 3:
         self->position.y = groundY;
-        posCopy2 = self->position;
-        dpitch = Item_ProbeForwardGroundPitch(&posCopy2, self->rotation.y, 5.0f, 0.0f);
+        dpitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, dpitch, 0.087266445f);
-        posCopy3 = self->position;
-        dpitchL = Item_ProbeLateralGroundPitch(&posCopy3, self->rotation.y, 5.0f, 0.0f);
+        dpitchL = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
         self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, dpitchL, 0.087266445f);
         break;
         }
@@ -417,14 +392,11 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
     Vec kartPos2;
-    Vec pos;
-    Vec pos2;
     float groundY;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        pos = self->position;
-        ItemObject_GetGroundTypeAt(&pos, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
@@ -471,8 +443,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         if (self->mode != ITEM_REACT_TIMEOUT) {
             self->velocity.y += -0.1f;
         }
-        pos2 = self->position;
-        if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
             self->position.y = self->position.y + (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }

@@ -16,11 +16,7 @@
  * fades the item out once it runs down. The kind (0xCB) picks the spin and
  * the drift of the falling item. */
 
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/ItemFinish.h"
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_PROBE_BY_VALUE
-#endif
 #include "game/Item.h"
 
 
@@ -152,27 +148,9 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
 
 struct Vec;
 #include "game/SoundMgr_SE.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitRegistry.h"
-#ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
-#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
-#endif
 #include "game/DrawEffectItemFx.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&pos, yaw, distance, heightAdjustment); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemStateInline.h"
@@ -479,8 +457,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         {
-            Vec pos = *&self->position;
-            Mtx44_Translate(m, m, &pos);
+            Mtx44_Translate(m, m, self->position);
         }
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }

@@ -70,14 +70,14 @@ void KartFootEffect_Tick(DrawEffect *self) {
     phase=Vec3_DistanceSqrt(&self->pos,camera);
     if(100.0f<phase) self->scale*=0.002f*(phase-100.0f)+1.0f;
     pos=self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot,&pos);
+    VfxSlot_SetPositionFromVec(&self->slot,pos);
     DrawEffect_UpdateSlotRotScale(self);
     if((unsigned char)self->slot.resource==0x22) {
         Vec3_Subtract_DestFirst(&delta,&self->pos,camera);
         {float inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
         Vec3_Scale(0.1f*inv, &delta, &delta);
         Vec3_Add_DestFirst(&delta,&self->pos,&delta);
-        }attractor=delta;VfxSlot_SetPositionFromVec(&self->slot,&attractor);
+        }attractor=delta;VfxSlot_SetPositionFromVec(&self->slot,attractor);
     }
 }
 

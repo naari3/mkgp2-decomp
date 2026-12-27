@@ -38,8 +38,6 @@ public:
 
 #include "game/types/DbgMenuEntry.h"
 
-
-
 #include "game/types/clJobRunner.h"
 class clHidaka : public clJobRunner {
 public:
@@ -61,12 +59,7 @@ typedef struct ResNode {
     void *data;
 } ResNode;
 
-
-
-
 #include "game/types/Sprite.h"
-
-
 
 #include "game/types/ResCtrl.h"
 
@@ -245,8 +238,6 @@ extern clItemBoxManager *g_itemBoxManager;
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clItemBoxManager.h"
 }
-
-
 
 #define Pad0() GetInputManager()->GetPlayer(0)
 
@@ -723,11 +714,6 @@ static inline int Zoom(clHidaka_test02 *self, int changed)
         changed = 1;
     }
     return changed;
-}
-
-static inline void LerpPos(clHidaka_test02 *self, Vec b, Vec a)
-{
-    Vec3_Lerp(&self->pos, &b, &a, self->t);
 }
 
 /* Resource scripts are arrays of fixed-size tagged records. Keep the current
@@ -1257,7 +1243,7 @@ void clHidaka_test02::UpdateCamera()
         break;
     }
     case MODE_TEST: {
-        LerpPos(this, this->b, this->a);
+        Vec3_Lerp(&this->pos, this->b, this->a, this->t);
         this->t += 0.008333334f;
         if (1.0f < this->t) {
             this->mode = this->savedMode;

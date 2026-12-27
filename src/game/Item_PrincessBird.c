@@ -21,9 +21,6 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemFinish.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
 #define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 
@@ -62,8 +59,6 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
-    Vec dir;
-    Vec pos;
     int i;
     DrawEffect *e;
 
@@ -80,8 +75,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     case 1:
-        dir = sub->anchor;
-        Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
         Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
         if (sub->timers[0] == 0) {
@@ -103,8 +97,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
                     e->work.driver = sub->target;
                 }
             }
-            pos = self->position;
-            SoundMgr_PlaySE_Positional(0xAE, &pos, 0);
+            SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
             sub->timers[0] = 60;
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -124,22 +117,15 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 
 
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
-    Vec g;
-    Vec snd1;
-    Vec apPos;
-    Vec apVel;
-    Vec snd2;
     int hit;
 
     switch (self->step) {
@@ -175,13 +161,11 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 0);
             Item_StartSpriteAnim(self, 0);
-            g = self->position;
-            ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
-            snd1 = self->position;
-            SoundMgr_PlaySE_Positional(0xAE, &snd1, 0);
+            SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -223,9 +207,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            apVel = self->velocity;
-            apPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -243,8 +225,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
-                snd2 = self->position;
-                SoundMgr_PlaySE_Positional(0xAE, &snd2, 0);
+                SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -313,7 +294,7 @@ void Item_Tick_PrincessBird(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 

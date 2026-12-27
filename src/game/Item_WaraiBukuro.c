@@ -21,11 +21,7 @@
 
 extern void VfxLaughInner_Tick(struct DrawEffect *); /* VfxLaugh.c has no header */
 struct SpriteSlot;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define SPRITESLOT_TRANSFORM_BY_VALUE
-#endif
 #include "game/SpriteSlot.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -291,13 +287,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
 
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(*&self->position, &w->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
         } else {
@@ -331,7 +326,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
         if (self->mode != 5) {
             self->velocity.y += -0.1f;
         }
-        if (ItemObject_GetGroundTypeAt(*&self->position, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y += groundY - w->u14.groundY;
             w->u14.groundY = groundY;
         }
@@ -359,8 +354,6 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 }
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
@@ -476,21 +469,9 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 
-#ifdef __MWERKS__
 struct DrawEffect;
 extern void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha); /* VfxLaugh.c has no header */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxLaugh_Tick(struct DrawEffect *, Vec *, unsigned char, float, float);
-static inline void VfxLaugh_Tick_ByValue(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha) { VfxLaugh_Tick(self, &pos, visible, scale, alpha); }
-#define VfxLaugh_Tick VfxLaugh_Tick_ByValue
-#endif
 
 void Item_Tick_WaraiBukuro(ItemObject *self)
 {

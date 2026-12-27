@@ -15,7 +15,7 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
+#include "game/ItemObjectManager.h"
 
 
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -85,7 +85,6 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *)); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/SoundMgr_SE.h"
 
 static inline void SetForward(void *p, float z)
@@ -149,14 +148,11 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -309,7 +305,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 

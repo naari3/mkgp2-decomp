@@ -88,7 +88,7 @@ struct InputManager;
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
-#include "game/byvalue/VfxSlotMgr_Update.h"
+#include "game/DrawEffectPoolFns.h"
 #include "game/DrawEffectPool.h"
 
 #include "game/RaceClock.h"

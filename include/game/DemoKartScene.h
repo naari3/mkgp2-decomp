@@ -27,8 +27,6 @@ void operator delete(void *p) throw();
 
 #include "game/types/HSD_JObj.h"
 
-
-
 /* The course camera: clACamera. */
 #include "game/types/clACamera.h"
 
@@ -62,6 +60,7 @@ struct DemoBase : DemoRoot {
 
 #include "game/types/InputPlayer.h"
 
+#include "game/DrawEffectPoolFns.h"
 extern "C" {
 extern class clShadow *g_raceCamera;
 void __assert(char *file, int line, char *expr);
@@ -77,23 +76,12 @@ clDrawManager *DrawManager_GetOrCreate(void);
 void SceneDrawList_Init(void);
 void ClRomTable_ClearPaths(void);
 #include "game/ItemObjectManager.h"
-void VfxSlotMgr_Init(void);
 #include "game/SceneDrawList.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
 void TornadoEffect_Dtor(TornadoEffect *t, int del);
-void DrawEffect_TickAndCull(void);
-#ifdef __MWERKS__
-void VfxSlotMgr_Update(Vec eye, Vec target);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(Vec *, Vec *);
-static inline void VfxSlotMgr_Update_ByValue(Vec eye, Vec target) { VfxSlotMgr_Update(&eye, &target); }
-#define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
-void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void clRom_PurgeAll(void);
 }

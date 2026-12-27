@@ -112,7 +112,6 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
 
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/Mtx_TransposeFromMtx44.h"
-#include "game/byvalue/Mtx44_Translate.h"
 
 void ShellPilePiece_Tick(ItemObject *self)
 {

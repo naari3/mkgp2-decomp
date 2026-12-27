@@ -2,7 +2,6 @@
 #include "game/types/ScopedTimer.h"
 #include "game/MathLib.h"
 #include "game/types/clNormal3DNodeManager.h"
-#include "game/types/Matrix.h"
 
 extern "C" {
 #include "game/DrawEffectPool.h"
@@ -72,14 +71,14 @@ DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, const void *mtx)
     return e;
 }
 
-DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos)
+DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos)
 {
     DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
     }
     if (e != 0) {
-        Vec3_Copy(&e->pos, pos);
+        Vec3_Copy(&e->pos, &pos);
     }
     return e;
 }
@@ -150,31 +149,20 @@ extern "C" void VfxSlotMgr_Shutdown() {
     TireSprite_Release();
 }
 
-/* The effect camera and the per-frame slot update. MgrVec is a plain
- * three-float vector; the update copies both inputs before it rebuilds the
- * camera (the compiler copies them as words). */
-struct MgrVec {
-    float x,y,z;
-};
-struct EulerAngles { float x,y,z; };
+/* The effect camera and the per-frame slot update. */
 extern "C" {
-void Vec3_ToYawPitch(const MgrVec*,float*,float*); /* MathLib.c defines it on a float *; game/MathLib.h does not declare it */
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec*,EulerAngles*);
-static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles angles) { Mtx44_FromEulerXYZTrans(m,&v,&angles); }
-#define Mtx44_FromEulerXYZTrans Mtx44_FromEulerXYZTrans_ByValue
 DrawEffect g_drawEffectSlots[0x200];
 }
-static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
-    EulerAngles rotation;
-    MgrVec direction;
-    Vec3_Subtract_DestFirst((Vec *)&direction,(const Vec *)&target,(const Vec *)&origin);
+static inline void BuildCamera(Vec origin,const Vec &target) {
+    Vec rotation;
+    Vec direction;
+    Vec3_Subtract_DestFirst(&direction,&target,&origin);
     Vec3_ToYawPitch(&direction,&rotation.x,&rotation.y);
     rotation.z=0.0f;
-    Mtx44_FromEulerXYZTrans((Matrix *)g_drawEffectCamera.world,origin,rotation);
+    Mtx44_FromEulerXYZTrans(g_drawEffectCamera.world,origin,rotation);
     Mtx44_Inverse_GaussJordan(g_drawEffectCamera.view,g_drawEffectCamera.world);
-    Vec3_Copy(&g_drawEffectCamera.eye,(const Vec *)&origin);
-    Vec3_Copy(&g_drawEffectCamera.target,(const Vec *)&target);
+    Vec3_Copy(&g_drawEffectCamera.eye,&origin);
+    Vec3_Copy(&g_drawEffectCamera.target,&target);
 }
 static inline void UpdateSlots(DrawEffect *slot) {
     int i=0;
@@ -189,10 +177,10 @@ static inline void UpdateSlots(DrawEffect *slot) {
         ++slot;
     } while(i<512);
 }
-extern "C" void VfxSlotMgr_Update(const MgrVec *position,const MgrVec *target) {
+extern "C" void VfxSlotMgr_Update(Vec position,Vec target) {
     ScopedTimer timer(25);
-    MgrVec eye=*position;
-    MgrVec lookAt=*target;
+    Vec eye=position;
+    Vec lookAt=target;
     BuildCamera(eye,lookAt);
     UpdateSlots(g_drawEffectSlots);
 }

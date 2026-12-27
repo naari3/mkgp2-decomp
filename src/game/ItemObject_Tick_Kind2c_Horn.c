@@ -9,13 +9,12 @@
 #include "game/GameIds.h"
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
-#include "game/types/FloatTriple.h"
 
 #include "game/speed_curves.h"
 
 /* Hand offset and rotation of the held horn, and the rest scale of both bells. */
-static const FloatTriple sHornOffset = { 0.0f, 0.0f, 0.0f };
-static const FloatTriple sHornRotation = { 3.141592f, 3.141592f, 0.0f };
+static const Vec sHornOffset = { 0.0f, 0.0f, 0.0f };
+static const Vec sHornRotation = { 3.141592f, 3.141592f, 0.0f };
 
 #include "game/types/ScaleKey.h"
 #include "game/Item.h"
@@ -39,9 +38,6 @@ ScaleKey g_hornScaleKeys[2][3] = {
 };
 #include "game/SpriteSlot.h"
 struct SpriteSlot;
-#ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (Item.c) */
-#define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
-#endif
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
@@ -65,8 +61,6 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
     Vec pos;
-    FloatTriple a;
-    FloatTriple b;
     DrawEffect *e;
     float *out;
     ScaleKey *k;
@@ -104,9 +98,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         return;
     }
 
-    b = sHornRotation;
-    a = sHornOffset;
-    Item_RenderCharacterScaledFromJoint12(self, &a, &b, 0, 1.3f);
+    Item_RenderCharacterScaledFromJoint12(self, sHornOffset, sHornRotation, 0, 1.3f);
     if (w->blast != 0) {
         Vec3_Copy(&pos, &self->position);
         Item_StartSpriteAnim(self, 1);

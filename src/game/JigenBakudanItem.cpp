@@ -34,33 +34,11 @@ extern "C" {
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCoinFx.h"
 void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex); /* with SpriteSlot.h in place of these copies the unit's code changes */
-#ifdef __MWERKS__
 struct SpriteSlot;
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float); /* with SpriteSlot.h in place of these copies the unit's code changes */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
-static inline void SpriteSlot_SetTransform_ByValue(struct SpriteSlot *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
 void SpriteSlot_TickAnim(struct SpriteSlot *slot); /* with SpriteSlot.h in place of these copies the unit's code changes */
 #include "game/Mtx_TransposeFromMtx44.h"
-#ifdef __MWERKS__
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, float, float);
-static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *self, Vec position, float scale, float alpha) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(self, &position, scale, alpha); }
-#define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
-#endif
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *effect, Vec position, float scale, float alpha) { Effect_TwoChildRotate_FromPhase150(effect, &position, scale, alpha); }
-#define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
-#endif
-
-
+void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
 
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
@@ -172,8 +150,6 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
  * The 1.0f scale literal (1.0f) fixes the counter store schedule.
  * Native text is 816 bytes; automatic extab/extabindex are exact. */
 extern "C" {
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/KartItem.h"
 
 static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
@@ -257,7 +233,6 @@ void SpriteSlot_SetScale(struct SpriteSlot *slot, float s); /* with SpriteSlot.h
 #ifdef __MWERKS__
 #else
 #endif
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"

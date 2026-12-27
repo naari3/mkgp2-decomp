@@ -1,6 +1,5 @@
 /* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
@@ -16,20 +15,13 @@
 
 #include "game/ItemTracker.h"
 struct Vec;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_NEAREST_BY_VALUE
-#endif
 #include "game/Item.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemAlias.h"
 struct KartDriver;
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSpriteFx.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag) { SoundMgr_PlaySE_Positional(se, (float *)&pos, flag); }
+extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int flag); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 #include "game/clGame.h"
 
 
@@ -42,12 +34,10 @@ static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int flag)
 
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec gpos;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        gpos = self->position;
-        ItemObject_GetGroundTypeAt(&gpos, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
@@ -135,13 +125,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallN;
     Vec wallPos;
-    Vec bendPos;
-    Vec posCopy;
-    Vec sePos;
-    Vec localPos;
-    Vec localVel;
-    Vec sePos4;
-    Vec sePos7;
     float speedCap;
     int collision;
     DrawEffect *e;
@@ -149,12 +132,10 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
-        bendPos = self->position;
-        Item_BendVelocityByGroundProbe(&self->velocity, &bendPos, self->rotation.y, speedCap, 0.0f);
+        Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, speedCap, 0.0f);
         Item_HitOn(self);
         self->sprite.castShadow = 1;
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -183,17 +164,14 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
             }
         }
         Item_HitOff(self);
-        sePos = self->position;
-        SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos, 0);
+        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        localVel = self->velocity;
-        localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
+                                        self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -207,8 +185,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_HitOff(self);
         if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);
-            sePos4 = self->position;
-            SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos4, 0);
+            SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -221,8 +198,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->position.z = wallPos.z;
         Item_Stop(self);
         self->rotation.y = Vec3_ToYaw(&wallN);
-        sePos7 = self->position;
-        SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos7, 0);
+        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
@@ -243,8 +219,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 void Item_Tick_PumpShot(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -280,7 +254,7 @@ void Item_Tick_PumpShot(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 
@@ -288,14 +262,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 
 #include "game/AnimState.h"
 #include "game/Mtx_TransposeFromMtx44.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
-#define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
-#endif
 #include "game/KartItem.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/Mtx_TransposeToMtx44.h"
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
@@ -491,7 +458,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
             ((DrawEffect *)it)->work.driver = sub->driver;
             KartBurstShard_SpawnSet((DrawEffect *)it);
         }
-        SoundMgr_PlaySE_Positional_ByValue(0xD0, self->position, 0);
+        SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
         sub->fire = 0;
     }
 }

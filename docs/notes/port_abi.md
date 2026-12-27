@@ -22,38 +22,17 @@ What the pairs turned out to be, and what to write:
 | the value sits in a register across other instructions (`buf = Alloc(n); if (buf) Init();`) | `Init(REG_ARGS1(buf));` (`include/game/types/reg_args.h`: nothing under MWCC, the argument elsewhere). `MORE_REG_ARGSn` follows written arguments. Also usable in prototypes and parameter lists. |
 | the plain argument changes MWCC's code in a wrapper | `REG_ARGS`/`MORE_REG_ARGS` in the parameter list and the call, or `#ifdef __MWERKS__` around both (VfxSlot_SetScaleVec3.c) |
 | the definition has a parameter nothing ever passes or reads (`void fn(int p0)`) | remove it from the definition |
-| a struct by value (`Vec pos`), which MWCC passes as the address of a caller-made copy, called from units that pass that address by hand | outside MWCC those units are pointed at a `_ByAddress` entry defined beside the function: `#ifndef __MWERKS__ #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress #endif` in front of their prototype (also `Item_RenderCharacterScaledFromJoint12`) |
 
 Always try the plain form first and check the object hash; fall back to the
 macro only when the object changes.
 
-### The reverse: the caller declares a struct by value, the definition takes its address
+### Structs by value
 
-About 330 caller/callee pairs (45 callees: `Mtx44_TransformVec3`,
-`ItemObject_GetGroundTypeAt`, `VfxSlot_SetPositionFromVec`, `Mtx44_Translate`,
-`VfxSlotMgr_Update`, `SoundMgr_PlaySE_WithChannel`, ...) declare
-`void Foo(Mtx44 m, Vec3 v)` and call `Foo(m, pos)` while the definition is
-`void Foo(float (*m)[4], Vec3 *v)`; some also declare a `Vec3` return where
-the definition has a leading result pointer. MWCC produces exactly that
-(address of a caller-made copy, hidden result pointer first), so the objects
-match. For other compilers each such prototype is wrapped:
-
-```c
-#ifdef __MWERKS__
-extern void SoundMgr_PlaySE_WithChannel(int se, Vec3 pos, int ch);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SoundMgr_PlaySE_WithChannel(int, Vec3 *, int);
-static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec3 pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
-#endif
-```
-
-The MWCC branch is the original line, so the objects cannot change, and the
-call sites are untouched. Write the same block when a new unit declares one
-of these callees by value. (`Scene_8014E0C4.cpp` uses a function-like macro
-for `VfxSlotMgr_Update` because the struct is still incomplete at that
-point.)
+A caller that passes `Vec pos` makes a copy and passes its address, so the
+definition takes `Vec pos` too, and there is one prototype. Until 2026-12-27
+51 definitions took a pointer and other compilers got `_ByValue` wrappers;
+those are gone. What is left is a struct return declared as a leading result
+pointer (JointByName_GetWorldPosition, BombItem_Active.c).
 
 ### K&R prototypes and floats
 
@@ -510,14 +489,10 @@ functions.
 
 - One cast: Scene_8014E0C4.cpp calls `SetSubList_EraseRange` (returns `ListPos`, takes
   two `ListPos` by value) as `(ListIter *ret, List *, ListIter *, ListIter *)`.
-- 316 prototypes of 38 functions pass a `Vec3`-like struct by value where the
-  definition takes a pointer (`Mtx44_TransformVec3`, `ItemObject_GetGroundTypeAt`,
-  `VfxSlot_SetPositionFromVec`, `Mtx44_Translate`, ...). The callers are right
-  (they make the copy); the definitions were written with pointers.
-- 52 prototypes of 5 functions do the reverse (`SoundMgr_PlaySE_Positional`
-  takes `Vec pos` by value, many callers declare `Vec *pos` and copy by hand).
+- The 368 prototypes of 43 functions that disagreed on `Vec` against `Vec *`
+  agree since 2026-12-27 (all by value).
 
-These stay as they are (decided 2026-11-10): the port drops `byval` on every
+The port no longer depends on it, but: the port drops `byval` on every
 game definition, declaration and call in the host IR (mkgp2-pc
 port/tools/mwcc_byvalue.py), so a struct argument is always the address of the
 caller's copy, as under MWCC, and both spellings meet. The tool is a census

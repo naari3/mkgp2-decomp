@@ -11,7 +11,6 @@
 #include "game/ItemObjectManager.h"
 
 #include "game/DrawEffectItemFx.h"
-#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/ItemStateInline.h"
 
 void KartImpactRingItem_Update(ItemObject *self)

@@ -14,9 +14,6 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 
 #include "game/MathLib.h"
 struct ItemObject;
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_BEND_BY_VALUE
-#endif
 #include "game/Item.h"
 struct KartDriver;
 #include "game/ItemAlias.h"
@@ -25,11 +22,6 @@ struct Vec;
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemStateInline.h"
 #include "game/DrawEffectSpriteFx.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
-#define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
-#endif
 
 #define ITEM(sub, i) ((sub)->items[i])
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
@@ -166,8 +158,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
             {
-                Vec v = tgt;
-                Mtx44_TransformVec3(&tgt, m, &v);
+                Mtx44_TransformVec3(&tgt, m, tgt);
             }
         }
 
@@ -185,11 +176,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         }
 
         {
-            Vec pos;
-            Vec rot;
-            rot = ITEM(sub, i)->rotation;
-            pos = ITEM(sub, i)->position;
-            SpriteSlot_SetTransform(&ITEM(sub, i)->sprite, &pos, &rot, ITEM(sub, i)->scale);
+            SpriteSlot_SetTransform(&ITEM(sub, i)->sprite, ITEM(sub, i)->position, ITEM(sub, i)->rotation, ITEM(sub, i)->scale);
         }
     }
 

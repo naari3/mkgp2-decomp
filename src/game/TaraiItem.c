@@ -16,7 +16,6 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -25,10 +24,6 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/BananaTriple.h"
-#ifdef __MWERKS__
-#else /* this unit passes the two vectors as addresses of its own copies (Item.c) */
-#define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
-#endif
 
 /* Enter the retreat phase with the requested number of remaining tethers. */
 static inline void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
@@ -98,7 +93,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
         {
             Vec a, b = item->position;
             a = joint;
-            Vec3_Lerp(&item->position, &a, &b, state->u14.groundY);
+            Vec3_Lerp(&item->position, a, b, state->u14.groundY);
         }
         if (state->u18.lift <= 0.0f) {
             int effect = KartItem_QueryEffectStateFromIse(state->target);
@@ -108,8 +103,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
                 RaceVoice_OnItemHitKart(state->driver, state->target, (short)ItemAlias_HitRemapLookup(item->kind), 0);
                 ItemHit_Dispatch(item, 0, &item->position, state->target);
                 {
-                    Vec pos = item->position;
-                    SoundMgr_PlaySE_Positional(0x85, pos, 0);
+                    SoundMgr_PlaySE_Positional(0x85, item->position, 0);
                 }
                 {
                     DrawEffect *fx = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
@@ -125,8 +119,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
             case 3:
                 if (effect == 3) RaceVoice_OnItemDeflected(state->driver, state->target);
                 {
-                    Vec pos = item->position;
-                    SoundMgr_PlaySE_Positional(0x85, pos, 0);
+                    SoundMgr_PlaySE_Positional(0x85, item->position, 0);
                 }
                 break;
             case 4:
@@ -199,12 +192,10 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
     case ITEM_STEP_SETUP:
         if (item->variant != 0) {
             float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
-            Vec probe = item->position;
-            Item_BendVelocityByGroundProbe(&item->velocity, &probe, item->rotation.y,
+            Item_BendVelocityByGroundProbe(&item->velocity, item->position, item->rotation.y,
                 speed, 0.0f);
             {
-                Vec pos = item->position;
-                KartDriver_TransformWorldToLocalY0(&item->position, &pos, state->driver);
+                KartDriver_TransformWorldToLocalY0(&item->position, item->position, state->driver);
             }
             item->scale = 3.0f;
             item->sprite.alpha = 1.0f;
@@ -224,10 +215,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             bind = g_taraiBindOffset;
             bind.x = 1.8f + KartCharacterParam_GetVfxBindHeightOffset(state->driver);
             {
-                Vec offset;
-                Vec rotation = g_taraiBindRotation;
-                offset = bind;
-                Item_RenderCharacterScaledFromJoint12(item, &offset, &rotation, 1, 3.0f);
+                Item_RenderCharacterScaledFromJoint12(item, bind, g_taraiBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
             case 1:
@@ -249,8 +237,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             item->hitState = ITEMHIT_ACTIVE;
             item->sprite.castShadow = 1;
             {
-                Vec pos = item->position;
-                ItemObject_GetGroundTypeAt(&pos, &state->u14.groundY, 0);
+                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
             }
             state->u14.groundY = item->position.y - state->u14.groundY;
             state->timers[0] = 300;
@@ -270,8 +257,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
         item->rotation.x = 0.26179934f * (float)sin(state->u18.lift);
         Item_EaseScale(item, 3.0f);
         {
-            Vec pos = item->position;
-            state->target = FindNearestDriverWithinConeAndRadius(&pos, state->driver, 0,
+            state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
                 Vec3_ToYaw(&item->velocity), 0.785398f, 30.0f);
         }
         if (state->target != 0) {
@@ -316,8 +302,7 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
     switch (item->step) {
     case ITEM_STEP_SETUP:
         {
-            Vec pos = item->position;
-            ItemObject_GetGroundTypeAt(&pos, &state->u14.groundY, 0);
+            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
         }
         if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
         else state->timers[0] = 0;
@@ -338,7 +323,7 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
     {
         float height;
         Vec pos = item->position;
-        if (ItemObject_GetGroundTypeAt(&pos, &height, 0)) {
+        if (ItemObject_GetGroundTypeAt(pos, &height, 0)) {
             item->position.y += height - state->u14.groundY;
             state->u14.groundY = height;
         }
@@ -386,10 +371,7 @@ void TaraiItem_Dispatch(ItemObject *item)
     }
     Item_Move(item);
     {
-        Vec pos;
-        Vec rotation = item->rotation;
-        pos = item->position;
-        SpriteSlot_SetTransform(&item->sprite, &pos, &rotation, item->scale);
+        SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     }
     ItemObject_TickTimers(state->timers);
 }

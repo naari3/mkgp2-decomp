@@ -7,7 +7,6 @@
  * handlers. The oil's own work area starts at +0xEC.
  */
 
-#define ITEM_VECS_BY_VALUE
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -41,18 +40,11 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-#include "game/byvalue/Item_BounceOffWall.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #ifdef __MWERKS__
 /* By value without the inline copy helper: with it NebanebaOilItem_TickActive gets
  * other registers. */
 extern float Item_ProbeForwardGroundPitch(Vec origin, float yaw, float distance, float heightAdjustment);
 #else
-/* The definitions take the vectors by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_ProbeForwardGroundPitch.h"
 #endif
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and

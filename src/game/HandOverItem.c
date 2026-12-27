@@ -1,4 +1,3 @@
-#define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
 /* ---- HandOverItem_HandToHandTick.c ---- */
 #include "game/types/ItemObject.h"
@@ -9,36 +8,18 @@
 #include "game/types/Vec.h"
 
 #include "game/SpriteSlot.h"
-#ifdef __MWERKS__ /* the host calls wrap the pointer form */
-#define ITEM_NEAREST_BY_VALUE
-#endif
 #include "game/Item.h"
 struct KartDriver;
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-#include "game/byvalue/Mtx44_TransformVec3.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
-#define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
-#endif
 #include "game/types/math_fns.h"
-#ifndef __MWERKS__
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
-#endif
 struct Vec;
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 
 #include "game/ItemObjectPool.h"
 const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
-
-
 
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
 {
@@ -255,6 +236,6 @@ void HandOverItem_Tick(ItemObject *self)
         ItemObject_FreeToPool(self);
         return;
     }
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

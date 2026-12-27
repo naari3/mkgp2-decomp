@@ -1,5 +1,4 @@
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -19,14 +18,12 @@
 
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
-#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/byvalue/DrawEffect_ItemHitBurst_Spawn.h"
+#include "game/DrawEffectCallbacks.h"
 
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
@@ -310,10 +307,8 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
     }
     Item_Move(self);
     {
-        Vec pos;
-        Vec rot;
 
-        Item_PlaceSpriteVia(self, &pos, &rot);
+        SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);

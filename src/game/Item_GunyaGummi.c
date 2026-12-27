@@ -17,7 +17,6 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 
 #include "game/Mtx_TransposeFromMtx44.h"
@@ -41,7 +40,6 @@ static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
 void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 {
     float m[4][4];
-    Vec pos;
     float groundY;
 
     switch (self->step) {
@@ -55,8 +53,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         if (1.570796f < self->rotation.x) {
             self->rotation.x = 1.570796f;
         }
-        pos = self->position;
-        if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y < groundY) {
                 self->rotation.x = 1.570796f;
                 self->position.y = 1.0f + groundY;
@@ -103,19 +100,14 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int id, void *, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
+extern void SoundMgr_PlaySE_Positional(int id, Vec, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
 
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 {
     Vec root;
     Vec kpos;
-    Vec pos;
     int i;
     DrawEffect *e;
 
@@ -145,8 +137,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
                     e->work.flags[3] = 1;
                 }
             }
-            pos = self->position;
-            SoundMgr_PlaySE_Positional(0x87, &pos, 0);
+            SoundMgr_PlaySE_Positional(0x87, self->position, 0);
             self->step++;
         }
         break;
@@ -170,11 +161,8 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 
 #include "game/types/math_fns.h"
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, int n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 /* by-value call sites; the parameter is laid out like the argument copy */
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 /* by-value call sites; the parameter is laid out like the argument copy */
-static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 {
@@ -222,7 +210,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         return;
     case ITEMCOLL_DEFLECTED:
         w->approach = 0;
-        Item_ComputeYawRelativeApproach_ByValue(&self->velocity, ItemTracker_GetTargetKart(self),
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                         self->position, self->velocity);
         Item_FlyFreeFor(self, &w->timers[1], 5);
         break;
@@ -234,10 +222,10 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (Item_CheckWallCollision(self, &n, 0)) {
-        Item_BounceOffWall_ByValue(0.05f, 2.0f, self, n, 0xCB, 2);
+        Item_BounceOffWall(0.05f, 2.0f, self, n, 0xCB, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
     }
-    if (ItemObject_GetGroundTypeAt_ByValue(self->position, &y, 0)) {
+    if (ItemObject_GetGroundTypeAt(self->position, &y, 0)) {
         if (self->position.y < y) {
             self->position.y = y;
             self->velocity.y = 1.5f;
@@ -255,19 +243,12 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 {
     Vec wallResult;
-    Vec posCopy;
-    Vec localPos;
-    Vec localVel;
-    Vec sePos;
-    Vec wallVec;
-    Vec sePos2;
     int collision;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt((Vec *)&posCopy, &sub->u14.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
@@ -299,10 +280,8 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->approach = 0;
-        localVel = self->velocity;
-        localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
+                                        self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -316,8 +295,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         Item_HitOff(self);
         if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_KnockUp(self, 0.05f);
-            sePos = self->position;
-            SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
+            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -326,11 +304,9 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     }
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         Item_HitOff(self);
-        wallVec = wallResult;
-        Item_BounceOffWall(0.05f, 2.0f, self, &wallVec, 0xcb, 2);
+        Item_BounceOffWall(0.05f, 2.0f, self, wallResult, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
-        sePos2 = self->position;
-        SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
+        SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         Item_SetStep(self, 2);
         return;
     }
@@ -370,7 +346,6 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/ItemPlaceSprite.h"
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
 {
@@ -479,6 +454,6 @@ void Item_Tick_GunyaGummi(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSprite(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

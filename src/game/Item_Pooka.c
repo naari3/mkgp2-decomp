@@ -1,5 +1,4 @@
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -22,13 +21,10 @@
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
-
-
 
 static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k)
 {
@@ -83,14 +79,13 @@ static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     Item_CheckOpenAnim(self);
 }
 
-static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *startProbe, Vec *groundProbe)
+static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 {
     float gy;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        *startProbe = self->position;
-        ItemObject_GetGroundTypeAt(startProbe, &sub->u18.groundY, 0);
+        ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
         if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -115,8 +110,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *
         self->velocity.y += -0.1f;
     }
     if (sub->u00.directHit != 0) {
-        *groundProbe = self->position;
-        if (ItemObject_GetGroundTypeAt(groundProbe, &gy, 0)) {
+        if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
             self->position.y = self->position.y + (gy - sub->u18.groundY);
             sub->u18.groundY = gy;
         }
@@ -126,7 +120,6 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *
 
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec g;
     int hit;
 
     switch (self->step) {
@@ -161,8 +154,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOnWithShadow(self);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 2.0f);
-            g = self->position;
-            ItemObject_GetGroundTypeAt(&g, &sub->u18.groundY, 0);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
             sub->u18.groundY = self->position.y - sub->u18.groundY;
             sub->u1C.scaleRatio = self->scale / sub->u14.size;
             sub->timers[0] = 300;
@@ -256,15 +248,58 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 #include "game/SoundMgr_SE.h"
 #include "game/ItemDispose.h"
 
+static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub)
+{
+    DrawEffect *e;
+    e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
+    if (e != 0) {
+        JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
+        e->scale = self->scale;
+        e->work.driver = sub->target;
+    }
+    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
+    Item_Finish(self);
+}
+
+static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec t;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        sub->u18.scaleRatio = self->scale / sub->u14.size;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        if (sub->u00.directHit != 0) {
+            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        }
+        Item_Pooka_Burst(self, sub);
+        return;
+    }
+    Item_CheckOpenAnim(self);
+    Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+    Item_GrowScale(self, sub, &sub->u18.scaleRatio);
+}
+
+static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *sub)
+{
+    Item_Pooka_Burst(self, sub);
+}
+
+static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub)
+{
+    Item_Pooka_Burst(self, sub);
+}
+
 void Item_Tick_Pooka(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
-    Vec c;
-    Vec t;
-    Vec fellGroundProbe;
-    Vec fellStartProbe;
     Vec timeoutGroundProbe;
     Vec timeoutStartProbe;
     float s;
@@ -282,80 +317,25 @@ void Item_Tick_Pooka(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-                sub->u18.scaleRatio = self->scale / sub->u14.size;
-                self->step++;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            if (sub->timers[0] == 0) {
-                if (sub->u00.directHit != 0) {
-                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                }
-                {
-                    DrawEffect *e;
-                    Vec snd;
-
-                    e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
-                    if (e != 0) {
-                        JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
-                        e->scale = self->scale;
-                        e->work.driver = sub->target;
-                    }
-                    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
-                    Item_Finish(self);
-                }
-                break;
-            }
-            Item_CheckOpenAnim(self);
-            c = sub->anchor;
-            Vec3_AddNormalizedXZ(self, &sub->vel, &c);
-            Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
-            Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-            Item_GrowScale(self, sub, &sub->u18.scaleRatio);
+            Item_Pooka_Rebound(self, sub);
             break;
         case ITEM_REACT_TETHER:
             Item_Pooka_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            {
-                DrawEffect *e;
-                Vec snd;
-
-                e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
-                if (e != 0) {
-                    JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
-                    e->scale = self->scale;
-                    e->work.driver = sub->target;
-                }
-                SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
-                Item_Finish(self);
-            }
+            Item_Pooka_HitByItem(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             Item_Pooka_OrbitBack(self, sub);
             break;
         case ITEM_REACT_WALL:
-            {
-                DrawEffect *e;
-
-                e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
-                if (e != 0) {
-                    JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
-                    e->scale = self->scale;
-                    e->work.driver = sub->target;
-                }
-                SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
-                Item_Finish(self);
-            }
+            Item_Pooka_HitWall(self, sub);
             break;
         case ITEM_REACT_FELL:
-            Item_Pooka_TickFallFade(self, sub, &fellStartProbe, &fellGroundProbe);
+            Item_Pooka_TickFallFade(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_Pooka_TickFallFade(self, sub, &timeoutStartProbe, &timeoutGroundProbe);
+            Item_Pooka_TickFallFade(self, sub);
             break;
         }
         break;
@@ -364,7 +344,7 @@ void Item_Tick_Pooka(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     s = 1.0f / sub->u14.size;
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_left_reg_chn2_joint", s, s, s);
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_light_reg_chn3_joint", s, s, s);

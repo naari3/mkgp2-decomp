@@ -2,7 +2,6 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -22,8 +21,6 @@
 
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
@@ -150,15 +147,47 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 struct SpriteSlot;
 #include "game/Item_WaraiBukuro.h"
 
+static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub)
+{
+    ItemObject *o;
+
+    o = ItemObject_SpawnWithAlias(0x64, 0xFF);
+    if (o) {
+        Vec3_Copy(&o->position, &self->position);
+        o->common.owner = sub->owner;
+        o->common.driver = sub->driver;
+    }
+    Item_Finish(self);
+}
+
+static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec kartPos;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        if (sub->u00.directHit != 0) {
+            ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        }
+        Item_Killer2Shot_Shatter(self, sub);
+    } else {
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+        Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
+    }
+}
+
 void Item_Tick_Killer2Shot(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     float m[3][4];
-    Vec pos;
-    Vec rot;
-    Vec hitVel;
-    Vec kartPos;
-    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -172,52 +201,16 @@ void Item_Tick_Killer2Shot(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-                Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-                self->step++;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            if (sub->timers[0] == 0) {
-                if (sub->u00.directHit != 0) {
-                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                }
-                o = ItemObject_SpawnWithAlias(0x64, 0xFF);
-                if (o) {
-                    Vec3_Copy(&o->position, &self->position);
-                    o->common.owner = sub->owner;
-                    o->common.driver = sub->driver;
-                }
-                Item_Finish(self);
-            } else {
-                hitVel = sub->anchor;
-                Vec3_AddNormalizedXZ(self, &sub->vel, &hitVel);
-                Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
-                Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
-            }
+            Item_Killer2Shot_Rebound(self, sub);
             break;
         case ITEM_REACT_TETHER:
             Item_Killer2Shot_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            o = ItemObject_SpawnWithAlias(0x64, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            Item_Finish(self);
+            Item_Killer2Shot_Shatter(self, sub);
             break;
         case ITEM_REACT_WALL:
-            o = ItemObject_SpawnWithAlias(0x64, 0xFF);
-            if (o) {
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            Item_Finish(self);
+            Item_Killer2Shot_Shatter(self, sub);
             break;
         case ITEM_REACT_FELL:
             Item_Killer2Shot_Fade(self, sub);
@@ -230,7 +223,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
     VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m);

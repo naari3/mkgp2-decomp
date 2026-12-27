@@ -1,5 +1,4 @@
 #include "game/SoundMgr_SE.h"
-#include "game/ItemPlaceSprite.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
@@ -20,8 +19,6 @@
 #include "game/DrawEffectSpawn.h"
 
 #include "game/ItemObjectManager.h"
-#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
-#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemFinish.h"
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
@@ -103,7 +100,6 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -212,8 +208,6 @@ static inline void Item_Explode(ItemObject *self)
 void Item_Tick_TibikkoGusuri(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -279,7 +273,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
         return;
     }
     Item_Move(self);
-    Item_PlaceSpriteVia(self, &pos, &rot);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 

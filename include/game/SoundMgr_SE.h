@@ -16,7 +16,7 @@ extern "C" {
 int SoundMgr_CountActiveSEInstances(unsigned int id);
 #ifdef SOUNDMGR_PLAYSE_POS_PTR
 /* The pointer view: the caller passes the address of its own copy. */
-void SoundMgr_PlaySE_Positional(unsigned int se, struct Vec *pos, int ch);
+void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
 #else
 void SoundMgr_PlaySE_Positional(unsigned int se, struct Vec pos, int ch);
 #endif

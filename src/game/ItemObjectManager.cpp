@@ -135,17 +135,17 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
 /* ---- ItemObject_RaycastWallStub.c ---- */
 #include "game/Terrain.h"
 
-unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal)
+unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, Vec *outPos, Vec *outNormal)
 {
-    return Terrain_RaycastWall(from, to, outPos, outNormal);
+    return Terrain_RaycastWall(&from, &to, outPos, outNormal);
 }
 
 /* ---- ItemObject_GetGroundTypeAt.c ---- */
 #include "game/ItemGroundProbe.h"
 
-signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit)
+signed char ItemObject_GetGroundTypeAt(Vec position, float *height, int hit)
 {
-    return ItemGround_QueryType(position, height, hit);
+    return ItemGround_QueryType(&position, height, hit);
 }
 
 /* ---- ItemObject_SpawnWithAlias.c ---- */
@@ -307,9 +307,6 @@ extern "C" {
 #include "game/ItemGroundProbe.h"
 
 #include "game/Mtx_TransposeFromMtx44.h"
-#include "game/byvalue/Item_ProbeForwardGroundPitch.h"
-#include "game/byvalue/Item_ProbeLateralGroundPitch.h"
-#include "game/byvalue/Mtx44_Translate.h"
 #include "game/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 

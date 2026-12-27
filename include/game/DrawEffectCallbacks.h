@@ -13,10 +13,9 @@ extern "C" {
 #ifdef __MWERKS__
 void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
 #else
-/* The definition takes the structs by address; see docs/notes/port_abi.md. */
-void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
+void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
 #endif
-void DrawEffect_ItemHitOriented_Spawn(struct Vec *, struct Vec *, int);
+void DrawEffect_ItemHitOriented_Spawn(Vec, Vec, int);
 
 #ifdef __cplusplus
 }
