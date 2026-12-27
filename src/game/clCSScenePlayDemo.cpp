@@ -4,7 +4,7 @@
 #include "game/types/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
-/* clCSScenePlayDemo (0x801636B4..0x8016504C): the attract play demo, a
+/* clCSScenePlayDemo (0x801634C4..0x8016504C): the attract play demo, a
  * one-kart DemoRace that replays recorded inputs (types/DemoRace.h). */
 #include "game/types/RaceSound.h"
 #include "game/GameIds.h"

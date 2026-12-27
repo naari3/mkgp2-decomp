@@ -17,7 +17,7 @@
 #include <vector>
 #include <memory>
 /*
- * 0x801BAA88..0x801C1F88: clFlowCard, the card flow that runs after
+ * 0x801BA9A0..0x801C1F88: clFlowCard, the card flow that runs after
  * credits go in: it reads (or cleans) the player's magnetic card, offers
  * the "insert card / play without card" choice, prints a new card and
  * shows card reader errors.  Each step is its own small scene object

@@ -1,5 +1,5 @@
 /*
- * ShadowTree.cpp, 0x801746A8..0x801752B8: a shadow caster bound to a model's
+ * ShadowTree.cpp, 0x80174698..0x801752C0: a shadow caster bound to a model's
  * joint tree. Setup walks the tree once to optionally swap flagged joints for
  * proxy copies (restored by the proxy destructor), measures the model's
  * bounds, and registers every display object with the shadow set.

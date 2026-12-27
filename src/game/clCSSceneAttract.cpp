@@ -1,7 +1,8 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
- * 0x8014D540..0x80157940: clCSSceneAttract, the attract (demo loop) scene,
+ * 0x8014D540..0x80157F1C (from 0x80157940 the <list> code the compiler
+ * generates for the scene cache): clCSSceneAttract, the attract (demo loop) scene,
  * and the pages it steps through: clCSPartsTitle, Ranking, Namco, Nintendo,
  * Sales, Explain (with clCSPartsKart), Namcam, and the keyed Namcam2, Rogo2,
  * Sales2. Real classes: the unit emits their base lists, vtables, RTTI and
