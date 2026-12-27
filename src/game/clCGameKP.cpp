@@ -1359,7 +1359,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         && rival->AnimThrowShell()) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
-                        SetRumbleMode(0, 4, 0x1E);
+                        SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
                         SoundMgr_PlaySE(0x68);
                         shellSet->Launch();
                         busy = 1;
