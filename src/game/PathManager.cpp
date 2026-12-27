@@ -242,6 +242,10 @@ float ParticipantDistance(UpdateManager *a, UpdateManager *b)
     return dy;
 }
 
+/* fakematch (byte offset): the other kart's entry is reached as
+ * self + index * 0x98 (one PathEntry) here and in PathManager_UpdateAll's
+ * rank pass. natural: &self->entries[j]. 12-27, lane 1: that changes the
+ * code in PathManager_UpdateAll. */
 static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
 {
     PathEntry *feedbackEntry;
@@ -270,6 +274,7 @@ static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
     }
 }
 
+/* fakematch (byte offset): see UpdateRankFeedback. */
 int PathManager_UpdateAll(UpdateManager *self)
 {
     int node;
