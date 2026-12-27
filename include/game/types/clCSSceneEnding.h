@@ -3,12 +3,11 @@
 
 /*
  * clCSSceneEnding (RTTI): the ending after the last cup. It runs a short
- * sequence of tasks, one at a time (game/clCSSceneEnding_Update.cpp):
+ * sequence of tasks, one at a time (Update):
  *   with a card:    clAccoladeTask, clStaffrollTask, clMessageTask;
  *   without a card: clStaffrollTask, then clMessageTask on even endings
  *                   when every cup was cleared in 3rd place or better.
- * The tasks live in game/resultscene/resultscene.cpp, Draw in
- * game/resultscene/resultscene.cpp.
+ * The scene and its tasks are defined in game/resultscene/resultscene.cpp.
  *
  * CLCSSCENEENDING_INLINE_CTOR: the inline scene constructor, for the unit
  * that declares g_cupId and DebugPrintf (resultscene_shared.h).
