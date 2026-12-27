@@ -328,59 +328,13 @@ extern "C" {
 #include "game/types/KartModelFiles.h"
 
 
-/* .rodata 0x803600E0: anim indices and the model/joint name strings */
-typedef struct KPStrings {
-    char wingJoint[0x1C];      /* 0x40 */
-    char wingModel[0x0C];      /* 0x5C */
-    char fmtHead[0x18];        /* 0x68 */
-    char fmtHandL[0x18];       /* 0x80 */
-    char fmtHandR[0x18];       /* 0x98 */
-    char kartModel[0x10];      /* 0xB0 */
-    char kartJoint[4][0x18];   /* 0xC0 */
-    char fmtDriver[4][0x18];   /* 0x120 */
-    char hidden[20][0x18];     /* 0x180 */
-} KPStrings;
 
 #include "game/types/str_fns.h"
 
-/* .rodata 0x803600E0..0x80360440 (TU-owned). The ctor addresses everything
- * from the section start, so the tables it reads are statics. */
+/* .rodata 0x803600E0..0x80360440 (TU-owned): these anim ids, then the
+ * model and joint name literals of the constructor. */
 extern const int g_kartPreviewAnimIds[4];
 const int g_kartPreviewAnimIds[4] = {0, 5, 42, 43};
-#define sKPPonyJoint "chara_peach_pony_null_joint"
-#define sKPPonyModel "pony.dat"
-#define sKPFmtHandGoo "chara_%s_hand_goo_joint"
-#define sKPFmtHandPa "chara_%s_hand_pa_joint"
-#define sKPFmtHandFin "chara_%s_hand_fin_joint"
-#define sKPTireModel "cart_tire.dat"
-#define sKPKartJoint0 "cart_tireset_fl_joint"
-#define sKPKartJoint1 "cart_tireset_fr_joint"
-#define sKPKartJoint2 "cart_tireset_rl_joint"
-#define sKPKartJoint3 "cart_tireset_rr_joint"
-#define sKPFmtDriver0 "%s_cart_tire_fl_joint"
-#define sKPFmtDriver1 "%s_cart_tire_fr_joint"
-#define sKPFmtDriver2 "%s_cart_tire_rl_joint"
-#define sKPFmtDriver3 "%s_cart_tire_rr_joint"
-#define sKPHidden0 "cart_big_tire_fl_joint"
-#define sKPHidden1 "cart_big_tire_fr_joint"
-#define sKPHidden2 "cart_big_tire_rl_joint"
-#define sKPHidden3 "cart_big_tire_rr_joint"
-#define sKPHidden4 "cart_kaku_tire_fl_joint"
-#define sKPHidden5 "cart_kaku_tire_fr_joint"
-#define sKPHidden6 "cart_kaku_tire_rl_joint"
-#define sKPHidden7 "cart_kaku_tire_rr_joint"
-#define sKPHidden8 "cart_oil_tire_fl_joint"
-#define sKPHidden9 "cart_oil_tire_fr_joint"
-#define sKPHidden10 "cart_oil_tire_rl_joint"
-#define sKPHidden11 "cart_oil_tire_rr_joint"
-#define sKPHidden12 "cart_punk_grid_fl_joint"
-#define sKPHidden13 "cart_punk_grid_fr_joint"
-#define sKPHidden14 "cart_punk_grid_rl_joint"
-#define sKPHidden15 "cart_punk_grid_rr_joint"
-#define sKPHidden16 "cart_punk_tire_fl_joint"
-#define sKPHidden17 "cart_punk_tire_fr_joint"
-#define sKPHidden18 "cart_punk_tire_rl_joint"
-#define sKPHidden19 "cart_punk_tire_rr_joint"
 /* Character name stems of the preview model files (.data). */
 char *g_kartPreviewCharaNames[CHARA_COUNT] = {
     "mario",
@@ -438,74 +392,74 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         driver->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
         case CHARA_PEACH:
-            ponytailJoint = driver->ResolveJointByName(sKPPonyJoint);
-            ponytail = new clNormal3D(sKPPonyModel, flag);
+            ponytailJoint = driver->ResolveJointByName("chara_peach_pony_null_joint");
+            ponytail = new clNormal3D("pony.dat", flag);
             ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
             break;
         }
-        sprintf(buf, sKPFmtHandGoo, g_kartPreviewCharaNames[chara]);
+        sprintf(buf, "chara_%s_hand_goo_joint", g_kartPreviewCharaNames[chara]);
         handGooJoint = driver->ResolveJointByName(buf);
-        sprintf(buf, sKPFmtHandPa, g_kartPreviewCharaNames[chara]);
+        sprintf(buf, "chara_%s_hand_pa_joint", g_kartPreviewCharaNames[chara]);
         handPaJoint = driver->ResolveJointByName(buf);
-        sprintf(buf, sKPFmtHandFin, g_kartPreviewCharaNames[chara]);
+        sprintf(buf, "chara_%s_hand_fin_joint", g_kartPreviewCharaNames[chara]);
         handFinJoint = driver->ResolveJointByName(buf);
         HSD_JObjSetFlags(handPaJoint, JOBJ_HIDDEN);
         HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
-        tires = new clNormal3D(sKPTireModel, flag);
-        tireSetFL = tires->ResolveJointByName(sKPKartJoint0);
-        tireSetFR = tires->ResolveJointByName(sKPKartJoint1);
-        tireSetRL = tires->ResolveJointByName(sKPKartJoint2);
-        tireSetRR = tires->ResolveJointByName(sKPKartJoint3);
+        tires = new clNormal3D("cart_tire.dat", flag);
+        tireSetFL = tires->ResolveJointByName("cart_tireset_fl_joint");
+        tireSetFR = tires->ResolveJointByName("cart_tireset_fr_joint");
+        tireSetRL = tires->ResolveJointByName("cart_tireset_rl_joint");
+        tireSetRR = tires->ResolveJointByName("cart_tireset_rr_joint");
 
         {
             Vec v;
-            sprintf(buf, sKPFmtDriver0, g_kartPreviewCharaNames[chara]);
+            sprintf(buf, "%s_cart_tire_fl_joint", g_kartPreviewCharaNames[chara]);
             src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetFL, &v);
         }
         {
             Vec v;
-            sprintf(buf, sKPFmtDriver1, g_kartPreviewCharaNames[chara]);
+            sprintf(buf, "%s_cart_tire_fr_joint", g_kartPreviewCharaNames[chara]);
             src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetFR, &v);
         }
         {
             Vec v;
-            sprintf(buf, sKPFmtDriver2, g_kartPreviewCharaNames[chara]);
+            sprintf(buf, "%s_cart_tire_rl_joint", g_kartPreviewCharaNames[chara]);
             src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetRL, &v);
         }
         {
             Vec v;
-            sprintf(buf, sKPFmtDriver3, g_kartPreviewCharaNames[chara]);
+            sprintf(buf, "%s_cart_tire_rr_joint", g_kartPreviewCharaNames[chara]);
             src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetRR, &v);
         }
 
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden0), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden1), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden2), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden3), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden4), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden5), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden6), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden7), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden8), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden9), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden10), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden11), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden12), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden13), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden14), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden15), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden16), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden17), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden18), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden19), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_fl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_fr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_rl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_big_tire_rr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_fl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_fr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_rl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_kaku_tire_rr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_fl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_fr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_rl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_oil_tire_rr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_fl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_fr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_rl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_grid_rr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_fl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_fr_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_rl_joint"), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName("cart_punk_tire_rr_joint"), JOBJ_HIDDEN);
 
         for (i = 0; i < 4; i++) {
             anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);
