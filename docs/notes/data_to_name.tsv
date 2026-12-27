@@ -127,8 +127,8 @@ ContinueScene_rodata_803F0848	.rodata	0x18	1	0	include/game/ContinueScene_privat
 ContinueScene_rodata_803F0860	.rodata	0x54	1	0	include/game/ContinueScene_private.h src/game/ContinueScene.cpp
 sdata_806D0728_rodata_803F08B4	.rodata	0x114	0	0	src/game/autodata/rodata_803F08B4.c
 ItemViewer_rodata_803F1208	.rodata	0xc	0	0	src/game/ItemViewer.cpp
-amcoin_tail_rodata_803F2668	.rodata	0x20	1	0	include/triforce/amcoin_private.h
-amcoin_tables_rodata_803F2688	.rodata	0xe0	1	0	include/triforce/amcoin_private.h
+DefaultConfig	.rodata	0x20	1	0	include/triforce/amcoin_private.h
+CoinTable	.rodata	0xe0	1	0	include/triforce/amcoin_private.h
 KartDriver_InitFull_data_803F5928	.data	0x78	0	0	src/game/KartItem.cpp
 CourseEnvironment_data_803F62E8	.data	0x84	2	0	src/game/CourseEnvironment.cpp
 CourseEnvironment_data_803F636C	.data	0x84	4	0	src/game/CourseEnvironment.cpp
@@ -168,10 +168,10 @@ clCSSceneGetRace_data_804EDF08	.data	0xc	0	0	src/game/clCSSceneGetRace.cpp
 clRsContinue00_Update_data_804EEF78	.data	0xc	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
 clRsContinue00_Update_data_804EEF84	.data	0x14	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
 Sci2Card_bss_805AC5F0	.bss	0x10	0	0	src/game/Sci2Card_BuildRetryReceiptLine.c
-amcoin_bss_80690E20	.bss	0x10	1	0	include/triforce/amcoin_private.h
-amcoin_bss_80690E30	.bss	0x10	1	0	include/triforce/amcoin_private.h
-amcoin_state_bss_80690E40	.bss	0x278	1	0	include/triforce/amcoin_private.h
-THPDec_bss_806A4A40	.bss	0x230	10	0	src/thp/THPDec.c
+StrBuf	.bss	0x10	1	0	include/triforce/amcoin_private.h
+Event	.bss	0x10	1	0	include/triforce/amcoin_private.h
+Coin	.bss	0x278	1	0	include/triforce/amcoin_private.h
+THPPerfRecords	.bss	0x230	10	0	src/thp/THPDec.c
 DMAChannelManager_Init_data_806CEF20	.sdata	0x4	0	1	src/game/SceneDrawList.cpp
 SetCourseParams_data_806CF10C	.sdata	0x4	0	2	src/game/clGame.c
 BtMode_Init_data_806CF14C	.sdata	0x4	0	1	src/game/clGameBattle.cpp

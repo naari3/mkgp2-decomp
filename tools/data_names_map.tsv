@@ -8253,3 +8253,9 @@ g_flowCardFader	g_timerDisp
 g_characterKartTextureIndex	g_characterWeightClass
 g_cardRewardCategoryItems	g_cardRewardCharaItems
 g_humanPlayerCount	g_raceRewardItem
+amcoin_state_bss_80690E40	Coin
+amcoin_bss_80690E20	StrBuf
+amcoin_bss_80690E30	Event
+amcoin_tables_rodata_803F2688	CoinTable
+amcoin_tail_rodata_803F2668	DefaultConfig
+THPDec_bss_806A4A40	THPPerfRecords
