@@ -330,7 +330,7 @@ public:
         state = 0;
         inited = 0;
         sel = 0;
-        cup = 1;
+        cup = CUP_MR;
         lr = 0;
         rev = 0;
         variant = 0;
