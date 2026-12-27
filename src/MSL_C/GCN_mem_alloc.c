@@ -12,11 +12,9 @@ extern volatile OSHeapHandle __OSCurrHeap;
 void* OSGetArenaLo(void);
 void* OSGetArenaHi(void);
 void OSSetArenaLo(void* newLo);
-void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps);
+#include "game/OSAlloc_Game.h"
 OSHeapHandle OSCreateHeap(void* start, void* end);
 OSHeapHandle OSSetCurrentHeap(OSHeapHandle heap);
-void* OSAllocFromHeap(OSHeapHandle heap, unsigned long size);
-void OSFreeToHeap(OSHeapHandle heap, void* ptr);
 
 #define OSRoundUp32B(x) (((unsigned long)(x) + 32 - 1) & ~(32 - 1))
 #define OSRoundDown32B(x) (((unsigned long)(x)) & ~(32 - 1))
