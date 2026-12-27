@@ -3825,10 +3825,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/Metrics.cpp": {
-    "__sinit_Metrics_c": "MetricsTable_Init",
-    "__arraydtor$65": "MetricsTable_Shutdown"
-  },
   "src/game/LakituStart.cpp": {
     "ShowJObj__10clNormal3DFP8HSD_JObjUi": "JObj_Show",
     "SetAnimLoop__10clNormal3DFfP10clNormal3Dfff": "clNormal3D_SetAnimLoop",
