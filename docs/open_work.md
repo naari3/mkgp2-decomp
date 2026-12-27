@@ -299,8 +299,9 @@ from the card units and the singleton pointers. BootDispatcher.cpp owns its
 .bss and .sbss since 12-22 (VBlank.c merged into it); left there:
 0x806D0FC8..0x806D0FE0 (the boot text console, used by BootDispatcher only
 but linked behind CObjLineBuffer's data, so another unit defines it).
+12-27: the units between are Scene3D.c and clNormal3D.cpp; nothing says which.
 Also done 12-22: PathManager, PathCursor, TornadoEffect, LObjList,
-texPalette, OSAlloc_Game. Four pointers below 0x806D1140 have no owner yet
+texPalette, OSAlloc_Game. Done 12-27 (see "12-27 recount" below): four pointers below 0x806D1140 have no owner yet
 (g_vsPeerLap, g_shadowAreaMgr, g_pInputState, g_specialFaceMesh): each is
 an 8-byte unit of its own, and none of the units whose text lies between
 the .sbss neighbours uses it, so the defining unit only holds the pointer
@@ -324,11 +325,10 @@ KartPreview. Left there, with the reason:
   the pedal branch clears g_taAutoAccel before it stores the time.
 - g_spriteProfileTimes (.bss 0x80657208): only SpriteHandle reads it, but
   with it inside SpriteHandle.cpp the code addresses the unit's .bss from
-  0x20 further on, so the target's section starts after it.
-- lbl_805DF3D0 (.bss 0x805DF3D0, 0x98 bytes): read by four of the seven
-  DrawEffect*Fx files; which one defines it is open.
+  0x20 further on, so the target's section starts after it. 12-27: a static
+  member, a file static and a specialised template member do the same; a
+  plain template static member goes to the end of the section.
 - Above 0x801D0000 (lane 1, 12-24 21:20Z): clEzNamCam2's 0x806D1960..0x806D1968 is a function-local static with its guard (done). CupRoundTable 0x806D1980..0x806D19A8 and clYokome's 0x806D1A00..0x806D1A28 (the singleton pointer, then its storage 0x20 further on): done 12-25 06:55Z, the storage is declared `__attribute__((aligned(32)))`; nothing fills the gap.
-- DbgMenu's .bss 0x80638068..0x80638300 (lane 1, 12-24 21:40Z): it follows g_dbgParticles, which DbgScene_InitAnimSlotArray.cpp (DbgMenu's own static initializer) defines, so that file is the place. Not done: the two palette sets are 0x50 and 0x54 apart while the PaletteSet the code reads is 0x14 bytes, so 0x3C bytes behind each are unaccounted for (a bigger type whose rest nothing reads, or objects nothing reads); defining only the three objects packs them.
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
   several users, owner not decided.
 - DbgMenu .bss 0x80638068..0x80638300 (g_dbgParticleUsed, the akabei and
@@ -402,7 +402,7 @@ Left there, with the reason:
 Lane 1, 12-23 evening: g_drawEffectSlots is one 0x39800-byte array (0x200
 entries of 0x1CC) owned by DrawEffectPool.cpp; symbols.txt had cut it at
 0x80606060 and called the tail KartItem_FlushRender_bss_80606060.
-g_drawEffectCamera in front of it stays unowned: defined in DrawEffectPool
+g_drawEffectCamera in front of it stayed unowned until 12-27: defined in DrawEffectPool
 with that file's Camera (MgrVec has a user constructor) it adds a static
 initializer the original does not have. g_itemBoxManager is the
 teSingleton<clItemBoxManager> instance (left with the template);
@@ -438,7 +438,20 @@ unit between them uses it; Debug_BBA, __global_destructor_chain and
 errno belong to the runtime libraries. The race timers 0x806D1328..0x806D1358 (g_raceHud ..
 g_lapChangePending) sit between Rand.c's and clGameMain.cpp's .sbss, two
 units that are next to each other in text and each hold one 8-byte slot,
-so no unit in text order is left to define them.
+so no unit in text order is left to define them (solved 12-27: they are
+clGameMain.cpp's own, in front of its g_objCollChecker).
+
+12-27 recount (fable thread): 27 named variables had no source; 8 are left.
+Owned now: the race clock g_raceHud .. g_lapChangePending (clGameMain.cpp,
+declared in game/RaceClock.h), g_drawEffectCamera (DrawEffectPool.cpp, as a
+plain CameraView), DbgMenu's particle flags and palette sets
+(DbgScene_InitAnimSlotArray.cpp), g_shadowAreaMgr (CourseEnvironment.cpp)
+and g_pInputState (YamanaScene_Create.cpp): two slots of 8 bytes, two units
+between the neighbours; g_vsPeerLap (LakituStart.cpp, ASSUMED: KartItem.cpp
+is the other candidate). Left: the boot text console's five (Scene3D.c or
+clNormal3D.cpp), g_spriteProfileTimes (some unit between Item.c and
+SpriteHandle.cpp), g_dvdLoadCallback, and Debug_BBA /
+__global_destructor_chain / errno of the libraries.
 
 ## Units that may once have been one file (lane 2, 12-24 13:20Z)
 
