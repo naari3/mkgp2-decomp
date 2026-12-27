@@ -159,7 +159,6 @@ typedef struct TwinOffsets {
 /* ---- CarrotItemEffect_Render.c ---- */
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
-/* declared in extlib's private GXChannelPrivate.h, with the GXCullMode type */
 #include "game/GXChannelPrivate.h"
 #include "game/FaceEffect.h"
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
@@ -175,7 +174,7 @@ static inline unsigned char SpriteFx_SetupGX(void)
     GXSetCurrentMtx(GX_PNMTX0);
     GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
     GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
-    HSD_StateSetCullMode(0);
+    HSD_StateSetCullMode(GX_CULL_NONE);
     GXSetZMode(1, GX_LEQUAL, 1);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(1);
@@ -584,7 +583,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
     int b;
     int i;
 
-    HSD_StateSetCullMode(0);
+    HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, 0x40000002);
     GXSetZMode(1, GX_LEQUAL, 1);
     n = 0.02f;
