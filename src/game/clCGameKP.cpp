@@ -343,7 +343,7 @@ struct KartAudioChannel;
 #include "game/types/clCGameKP.h"
 
 /* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the target reads the seven floats after it. */
-extern "C" const float clCGameKP_rodata_80356B2C[7] = { 0.0f, 0.0f, 0.0f, 60.0f, 200.0f, 70.0f, 70.0f };
+extern "C" const float g_kpUnreadFloats[7] = { 0.0f, 0.0f, 0.0f, 60.0f, 200.0f, 70.0f, 70.0f };
 static const ZoneSrc s_shellPathData = {
     { { -78.0f, 0.0f, -198.0f }, { 54.0f, 0.0f, -198.0f }, { 305.0f, 0.0f, 325.0f }, { -267.0f, 0.0f, 318.0f } },
     4, 0.0f, 0.0f,
