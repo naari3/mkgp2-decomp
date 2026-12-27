@@ -35,15 +35,13 @@
 #include "game/types/SpritePairOwner.h"
 extern "C" {
 #include "game/GetLangText.h"
-struct RankSlot *RankSlot_GetByIndex(int i);
-void ProcessSystemTick(const char *msg);
 extern unsigned int TextManager_Dtor[];
 struct InputManager;
 #include "game/InputMgr.h"
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/ResourceTable.h"
-extern void HSD_StateInvalidate(int n);
+#include "sysdolphin/baselib/state.h"
 #include "game/FaceEffect.h"
 #include "game/ItemTables.h"
 #include "game/CourseTables.h"
