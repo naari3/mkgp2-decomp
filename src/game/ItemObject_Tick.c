@@ -1260,7 +1260,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * boost bonus, and drives a child effect until the release flag is set
  * (kinds 0x14/0x15 play an SE when dropped). */
 
-extern void KartDriver_BuildJoint12EulerTransform(void *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
+extern void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec ofs, Vec rot, float scale);
 
 void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 {

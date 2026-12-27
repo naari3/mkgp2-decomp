@@ -33,7 +33,7 @@ struct ItemObject;
 #include "game/Item.h"
 struct KartDriver;
 extern void ItemHitRegistry_AddEntry(void *self, int phase); /* the call passes a second argument that the definition, int ItemHitRegistry_AddEntry(HitItem *), does not read */
-extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
+extern unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *self, int entryId, int mode);
 #include "game/ItemAlias.h"
 /* The definition takes three floats. Declaring `target` as double is what
  * makes MWCC pass the double pitch values below without rounding them first; on
