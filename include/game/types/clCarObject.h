@@ -75,11 +75,11 @@ public:
     unsigned char boosting;                  /* 0xdc */
     int boostBlend;                            /* 0xe0 */
     float rumbleSign, shownSteering;                     /* 0xe4 */
-    int unkEC, prevRank;                       /* 0xec */
+    int unkEC, prevRank;                       /* 0xec (unkEC: 0 in the constructor; nothing reads it) */
     unsigned char inWarpZone;                  /* 0xf4 */
     int rumbleCooldown;                            /* 0xf8 */
     unsigned char fellOff, coinSePending, coinBonusEnabled, coinJumpEnabled;   /* 0xfc */
-    int unk100;                           /* 0x100 */
+    int unk100;                           /* 0x100: 0 in the constructor; nothing reads it */
     struct ItemSelect *itemSelect;            /* 0x104: the kart's ItemSelect */
     bool autoDrive;
     unsigned char resultSePlayed;     /* 0x108 */
