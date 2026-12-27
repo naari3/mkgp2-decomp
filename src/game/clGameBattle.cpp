@@ -857,7 +857,7 @@ int clGameBattle::Update()
                     s_vsIdleSince[i] = now;
                 } else if (steer < 0.1f && brake < 0.1f) {
                     if (!g_vsIdleAutoSteer[i]) {
-                        long long ms = (now - s_vsIdleSince[i]) / ((*(unsigned int *)0x800000F8 / 4) / 1000);
+                        long long ms = OSTicksToMilliseconds(now - s_vsIdleSince[i]);
                         if ((float)ms / 1000.0f >= 4.0f) {
                             g_vsIdleAutoSteer[i] = 1;
                         }

@@ -622,7 +622,7 @@ int clGameSingle::Update()
             } else if (steer < 0.1f && brake < 0.1f) {
                 if (!g_fullThrottleHoldFlag) {
                     long long prev = ((long long)g_prevFrameTimestampHi << 32) | g_prevFrameTimestampLo;
-                    long long ms = (long long)(now - prev) / ((*(unsigned int *)0x800000F8 / 4) / 1000);
+                    long long ms = OSTicksToMilliseconds((long long)(now - prev));
                     if ((float)ms / 1000.0f >= 4.0f) {
                         g_fullThrottleHoldFlag = 1;
                     }

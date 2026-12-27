@@ -4,6 +4,7 @@
  * and BackupBuffer_InitAsTexture.c. */
 #define BOOTDISPATCHER_OWNER
 #include "game/BootDispatcher.h"
+#include "game/os_time.h"
 #include "game/GameIds.h"
 #include "game/clstream/ClStream.h"
 #include "game/StrPcbDevice.h"
@@ -264,9 +265,7 @@ extern "C" BootTextBuffer *g_bootTextBuffer;
 static inline unsigned char BootState_IsDue(void)
 {
     BootTimer *timer = g_bootTimer;
-    if ((float)((OSGetTick() - timer->lastTick) * 8 /
-                (*(unsigned int *)0x800000F8 / 4 / 125000)) /
-            1000000.0f >= SAFE) {
+    if ((float)OSTicksToMicroseconds(OSGetTick() - timer->lastTick) / 1000000.0f >= SAFE) {
         return 1;
     }
     return 0;

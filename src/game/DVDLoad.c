@@ -219,10 +219,7 @@ float DVDLoad_GetLastReadSec(void) {
 
 typedef long long s64;
 
-#define OS_BUS_CLOCK (*(u32 *)0x800000F8)
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
-#define OSTicksToMicroseconds(ticks) ((ticks) * 8 / (OS_TIMER_CLOCK / 125000))
+#include "game/os_time.h"
 
 extern int DVDReadAsyncPrio(void *info, void *buf, long len, long offset, void *cb, long prio);
 /* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
@@ -275,7 +272,7 @@ int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length, s32 offset
     u32 end = file->startAddr + file->length - 1;
     int countdown;
     if (g_dvdLastReadPage == (file->startAddr >> 10)) {
-        while (((OSGetTick() - g_dvdLastReadTick) * 8 / (OS_TIMER_CLOCK / 125000)) < 66) {}
+        while (OSTicksToMicroseconds(OSGetTick() - g_dvdLastReadTick) < 66) {}
     }
     if (!DVDReadAsyncPrio(file, dst, length, offset, 0, 2)) return 0;
     countdown = 16;
