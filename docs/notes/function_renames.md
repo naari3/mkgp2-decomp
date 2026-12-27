@@ -3467,3 +3467,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 2: clFlowChara.cpp: characterAnims holds the 13 characters' FlowCaption ids (FlowCaption_Open / _SetValue / _Decide) -> characterCaptions; g_tierCursorPosTable is the arrow sprites' position per selected character -> g_charaArrowPos.
 - 2026-12-27 lane 2: clMnCardT01: creditOnly / creditOnlyShown / IsCreditOnly are 1 when the card can be bought now (free play or enough coins) -> creditReady / readyShown / CardCreditReady, as in clMnCardT02.
 - 2026-12-27 lane 3: type CountdownResStep (frame threshold -> resource steps of the wheel and pedal prompt animations) -> AnimResStep, header types/CountdownResStep.h -> types/AnimResStep.h; clMnBackTask.cpp's file comment no longer calls its tasks a countdown banner, gauge and class models.
+- 2026-12-27 lane 3: AICourseTuning bonus/count/bonusAlt/value (+2) → bonkPenalty/bonkFrames/hitPenalty/hitFrames (+2), from the clEnemyParam4Player getters ThinkBox reads.

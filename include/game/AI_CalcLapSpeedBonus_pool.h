@@ -4,9 +4,12 @@
 /* Native AI parameter tables, in original pool order. */
 typedef struct AIBaseSpeed { float min, max; } AIBaseSpeed; /* 145..180, 160..200 in the race table */
 typedef struct AICourseTuning {
-    float speedFactor, boostBonus, leadGap, brakePenalty, trailGap, bonus;
-    int count; float bonusAlt; int value;
-    float bonus2; int count2; float bonus2Alt; int value2;
+    float speedFactor, boostBonus, leadGap, brakePenalty, trailGap;
+    /* ThinkBox's bonk and hit slow-downs. The *2 set is used when
+     * g_nonFirstFinishFlag is set: the player's last race ended in a time-up
+     * or below first place. */
+    float bonkPenalty; int bonkFrames; float hitPenalty; int hitFrames;
+    float bonkPenalty2; int bonkFrames2; float hitPenalty2; int hitFrames2;
 } AICourseTuning;
 /* C++ gives a namespace-scope const internal linkage: these tables are
  * read from other files. */
