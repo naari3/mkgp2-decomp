@@ -25,7 +25,7 @@ extern "C" OSTime OSGetTime(void);
 
 struct SpriteBox;
 
-#include "game/types/TextSprite.h"
+#include "game/types/TextManager.h"
 
 #include "game/types/SpritePairOwner.h"
 
@@ -122,7 +122,7 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     clCSPartsContPlayerBT *waiter;
     FlowPanel *panel;
     SpriteBox *box;
-    TextSprite *text;
+    TextManager *text;
     SpritePairOwner *prompt;
     NetJoinPopup *popup;
     clCSSceneNextRaceBT();

@@ -48,15 +48,16 @@ template <class T> struct Own {
 
 #include "game/types/PtrVec.h"
 
-#include "game/types/TextSprite.h"
+#include "game/types/TextManager.h"
 
 /* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
 #include "game/types/TextManager.h"
 #include "game/TexMgr.h"
+#include "game/TextRenderer_Draw.h"
 
 /* Row of text sprites (ctor TextRow_ctor, dtor __dt__7TextRowFv). */
 struct TextRow {
-    PtrVec<TextSprite *> sprites;
+    PtrVec<TextManager *> sprites;
     int layer;
     int align;
     int visible;
@@ -150,8 +151,6 @@ clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
 short Course_GetPreviewAnimId(int cup, int round, int second);
 float Course_GetRecordCursorX(int cup, int lng);
-void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);
-void TexMgr_Apply(void *mgr);
 
 
 

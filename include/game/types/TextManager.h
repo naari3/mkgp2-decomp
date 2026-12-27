@@ -11,8 +11,7 @@
  * does not return this) fills the fields. Where a unit needs it out of line
  * (new[], arrays) the weak copy is __ct__11TextManagerFv (kept from
  * clCSResultChallenge), which tools/extab_user_renames.json maps
- * __ct__11TextManagerFv to. Some units still spell the class TexMgr /
- * TextSprite / ...Text, with a constructor mapped to TexMgr_Init.
+ * __ct__11TextManagerFv to.
  *
  * The empty destructor is inline; units that use it emit a weak copy
  * (TextManager_Dtor).

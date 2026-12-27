@@ -191,12 +191,12 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     rc.SetScaleXY(1.25f, 1.0f);
     box = new SpriteBox(&rc, 1);
     box->Cull();
-    text = new TextSprite;
+    text = new TextManager;
     text->font = 1;
     ((TextManager *)text)
         ->SetTexture(GetLangText(
             0x74, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
-    text->tm()->SetPos(scroll, 320.0f);
+    text->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
     prompt->SetFrontPos(170.0f, 450.0f);
     prompt->SetFrontHandlePos(254.0f, 452.0f);
@@ -204,11 +204,11 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     prompt->SetBackHandlePos(433.0f, 452.0f);
     prompt->Reset();
     prompt->FadeIn();
-    text->tm()->SetAlign(2);
-    text->tm()->ApplyAlign();
+    text->SetAlign(2);
+    text->ApplyAlign();
     scrollMin = -text->cursorX;
-    text->tm()->SetAlign(0);
-    text->tm()->ApplyAlign();
+    text->SetAlign(0);
+    text->ApplyAlign();
     SetSyncTarget(FLOW_ENTRY_BT);
     SetLocalPcbRole(5);
     PlayStats_IncPlayCount();
@@ -382,7 +382,7 @@ void clCSSceneNextRaceBT::Update() {
         if (scroll <= -scrollMin) {
             scroll = scrollMin;
         }
-        text->tm()->SetPos(scroll, 320.0f);
+        text->SetPos(scroll, 320.0f);
         waiter->Update();
         panel->Update(0);
         box->Cull();
@@ -403,7 +403,7 @@ void clCSSceneNextRaceBT::Update() {
 void clCSSceneNextRaceBT::Draw() {
     waiter->Draw();
     panel->Draw();
-    TextRenderer_Draw(TextRenderer_GetInstance(), text->tm(), 1);
+    TextRenderer_Draw(TextRenderer_GetInstance(), text, 1);
     prompt->Draw();
     list->Draw();
     if (popup) {
