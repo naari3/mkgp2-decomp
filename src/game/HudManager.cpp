@@ -113,7 +113,7 @@ HudPart *HudManager::CreatePart(int idx, unsigned char force) {
     case HUD_COIN:
         return clCoinDisp_Create(1);
     case HUD_TITLE:
-        if (ServiceEnable_Get() && !ServiceValue_Get()) {
+        if (CardRwAvailable_Get() && !CardRwOff_Get()) {
             if (Sci2Card_IsCardInReader()) {
                 return clTitleDisp2_Create(1);
             }

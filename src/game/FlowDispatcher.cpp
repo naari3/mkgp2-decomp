@@ -230,7 +230,7 @@ unsigned char ServiceButton_Handler(void);
 struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
-unsigned char BootConfigFlag_Get(void);
+unsigned char BootDeviceCheck_Get(void);
 void StrPcb_DrawErrorScreen(REG_ARGS1(void *unused)); /* the register-argument view of its definition; no header declares it */
 #include "game/SpriteHandle.h"
 }
@@ -292,7 +292,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             }
         }
         StrPcb *pcb = StrPcb_GetInstance();
-        if (pcb && BootConfigFlag_Get() == 1) {
+        if (pcb && BootDeviceCheck_Get() == 1) {
             StrPcb_GetErrorCodeString(pcb);
             if (StrPcb_HasError(pcb) == 1) error = 1;
             if (StrPcb_GetCommErrorFlag(pcb) == 1) error = 1;

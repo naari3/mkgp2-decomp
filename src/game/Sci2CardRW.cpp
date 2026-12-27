@@ -373,7 +373,7 @@ static inline void CardCleaning_Send(void)
 static inline unsigned char CardCleaning_Begin(void)
 {
     g_cleaningBusy = 1;
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         CardCleaning_Skip();
         return 1;
     }
@@ -527,7 +527,7 @@ char *Sci2Card_BuildItemGetReceiptLine(void)
 
 void Sci2Card_ResetRetryAndStatus(void)
 {
-    if (ServiceLatch_CheckTriggered()) {
+    if (CardRw_IsOn()) {
         Sci2Card_Singleton_Get()->ResetRetryCount();
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardUnpackStatus = CARDREAD_NONE;
@@ -546,7 +546,7 @@ int Sci2Card_PollResponseStatusTri(void)
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         return 0;
     }
     card = Sci2Card_Singleton_Get();
@@ -593,7 +593,7 @@ int card_rw_get_substate(void)
 unsigned char card_eject_init(void)
 {
     Command_Begin();
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -606,7 +606,7 @@ unsigned char card_eject_init(void)
 unsigned char card_eject_state_machine(void)
 {
     Sci2Card *card;
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -668,7 +668,7 @@ unsigned char card_send_cleaning_cmd_init(void)
         return 1;
     }
     g_cleaningBusy = 1;
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         CardCleaning_Skip();
         return 1;
     }
@@ -679,7 +679,7 @@ unsigned char card_send_cleaning_cmd_init(void)
 unsigned char card_cleaning_state_machine(void)
 {
     Sci2Card *card;
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardInReader = 0;
         g_cardUnpackStatus = CARDREAD_NONE;
         g_cardPrintErrorCode = CARDRW_OK;
@@ -732,7 +732,7 @@ void card_ping_clear_pending_flag(void)
 unsigned char card_send_ping_cmd_init(void)
 {
     Command_Begin();
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -747,7 +747,7 @@ unsigned char card_send_ping_cmd_init(void)
 unsigned char card_ping_state_machine(void)
 {
     Sci2Card *card;
-    if (!ServiceLatch_CheckTriggered() || g_cardInReader == 1) {
+    if (!CardRw_IsOn() || g_cardInReader == 1) {
         g_cardPrintErrorCode = CARDRW_OK;
         g_cardInReader = 0;
         return 1;
@@ -785,7 +785,7 @@ unsigned int card_is_ejected(void)
 unsigned char card_send_read_cmd_init_dup_unused(void)
 {
     Command_Begin();
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -797,7 +797,7 @@ unsigned char card_read_state_machine(void)
 {
     Sci2Card *card;
 
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -848,7 +848,7 @@ unsigned char card_read_state_machine(void)
 unsigned char card_send_read_cmd_init(void)
 {
     Command_Begin();
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
     } else {
         Sci2Card *card = Sci2Card_Singleton_Get();
@@ -860,7 +860,7 @@ unsigned char card_send_read_cmd_init(void)
 
 unsigned char card_read_tick(void)
 {
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         return 1;
     }
     if (card_read_state_machine() == 1) {
@@ -879,7 +879,7 @@ unsigned char card_rw_kick_state_machine(void)
     }
     g_cardSaveStartTick.m_start = OSGetTick();
     Command_Begin();
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -893,7 +893,7 @@ unsigned char card_rw_kick_state_machine(void)
 /* Writes the card, prints the receipt and ejects the card. */
 unsigned char card_rw_state_machine(void)
 {
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -968,7 +968,7 @@ unsigned char card_rw_state_machine(void)
 /* Writes the card and prints the receipt; the card stays in. */
 unsigned char card_rw_state_machine_short(void)
 {
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1023,7 +1023,7 @@ unsigned char card_rw_state_machine_short(void)
 /* The eject steps of card_rw_state_machine alone. */
 unsigned char Sci2Card_EjectAndFinalize_Step(void)
 {
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1065,7 +1065,7 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void)
 unsigned char Sci2Card_WriteTrackData_StartFlow(void)
 {
     Command_Begin();
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1077,7 +1077,7 @@ unsigned char Sci2Card_WriteTrackData_StartFlow(void)
 unsigned char Sci2Card_WriteTrackData_PollState(void)
 {
     Sci2Card *card;
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1417,7 +1417,7 @@ int Sci2Card_BuildRetryReceiptLine(int line)
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char retry)
 {
     g_cardReceiptRetry = retry;
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdRetriesLeft = CARDCMD_RETRIES;
@@ -1449,7 +1449,7 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
 {
     Sci2Card *card;
 
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1476,7 +1476,7 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
 /* start the font transfer of a print job. */
 unsigned char CardPrintJob_KickFontTransfer(void)
 {
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         Command_Begin();
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
@@ -1494,7 +1494,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     Sci2Card *card;
     void *payload;
 
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1550,7 +1550,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
     Sci2Card *card;
 
     Command_Begin();
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1585,7 +1585,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
 /* Finishes the running write, then takes a new card. */
 int CardSave_Tick_CaptureAndStart(void)
 {
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1626,7 +1626,7 @@ int CardSave_Tick_PollCleaningResult(void)
     unsigned char status2;
     unsigned char status1;
 
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
@@ -1813,7 +1813,7 @@ unsigned char Sci2Card_WaitPingStatus(void)
 /* arm the card registration once the service latch fires. */
 void CardRegister_KickoffArm(void)
 {
-    if (ServiceLatch_CheckTriggered()) {
+    if (CardRw_IsOn()) {
         g_registerReceiptPending = 1;
     }
 }
@@ -1821,7 +1821,7 @@ void CardRegister_KickoffArm(void)
 /* print the registration receipt after a card session. */
 void CardRegister_Session_Tick(void)
 {
-    if (!ServiceLatch_CheckTriggered() || g_abortReceiptPending == 1 ||
+    if (!CardRw_IsOn() || g_abortReceiptPending == 1 ||
         g_registerReceiptStep < 0 || g_registerReceiptPending == 0) {
         return;
     }
@@ -1854,7 +1854,7 @@ void CardRegister_Session_Tick(void)
 /* abort a pending card session when the service latch fires. */
 unsigned char CardSession_OnServiceTriggerAbort(void)
 {
-    if (!ServiceLatch_CheckTriggered()) {
+    if (!CardRw_IsOn()) {
         return 1;
     }
     if (g_cardInReader == 0) {
@@ -1869,7 +1869,7 @@ unsigned char CardSession_OnServiceTriggerAbort(void)
  * poll the printer and emit receipt lines until the job is finished. */
 void Sci2Card_PollAndAdvanceState(void)
 {
-    if (ServiceLatch_CheckTriggered() && g_abortReceiptPending != 0) {
+    if (CardRw_IsOn() && g_abortReceiptPending != 0) {
         if (++g_abortReceiptStep == 1) {
             Sci2Card_PrintReceipt_StartFlow(RECEIPT_BODY, 0, 0);
         } else if (g_abortReceiptStep > 1) {

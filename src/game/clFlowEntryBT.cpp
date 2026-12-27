@@ -209,7 +209,7 @@ clFlowEntryBT::clFlowEntryBT() {
     state = -1;
     cleaning = 1;
     Sprite_SetAnimParam(icon, 6936, g_entryBTPeerAnimIds[peerCount]);
-    if (!ServiceEnable_Get() || ServiceValue_Get()) {
+    if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         cleaning = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         cleaning = 0;

@@ -251,7 +251,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 0, 0);
     Render_SetReady(g_carObjects[0]->GetDriver());
     KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), &g_playerData);
-    if (GetVBlankFlag() && !g_playerData.camera) KartItem_SetRankIcon(g_carObjects[0]->GetDriver(), 0);
+    if (CameraAvailable_Get() && !g_playerData.camera) KartItem_SetRankIcon(g_carObjects[0]->GetDriver(), 0);
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);

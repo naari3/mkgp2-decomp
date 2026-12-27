@@ -73,10 +73,10 @@ unsigned char Sci2Card_WaitPingStatus();
 void ServiceLatchAux96_Set(int);
 void ServiceLatchAux97_Set(int);
 #include "game/BootDispatcher.h"
-void VBlankEnable_Set(int);
-void ServiceButtonExtra_Set(int);
-unsigned char ServiceEnable_Get();
-unsigned char GetVBlankFlag();
+void CameraAvailable_Set(int);
+void ServiceMenuOpen_Set(int);
+unsigned char CardRwAvailable_Get();
+unsigned char CameraAvailable_Get();
 unsigned char Backup_GetMinutesSinceBoot(int);
 #include "game/Sci2CardRW.h"
 void CardPrinterChecker_DrawStatusErrorLabel(int);

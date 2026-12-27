@@ -897,3 +897,4 @@ HSD_JObjReqAnimAllByFlags
 HSD_JObjReqAnimAll
 HSD_RObjReqAnimAllByFlags
 HSD_ArchiveGetPublicAddress
+BootStateStruct_Get

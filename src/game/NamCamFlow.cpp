@@ -158,8 +158,8 @@ clNamcamMenuInterface::~clNamcamMenuInterface() {}
 
 clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whichPlayer),
     state(STATE_FADE_IN), list(new clMnTaskManager) {
-    if (!GetVBlankFlag()) camera = 0;
-    else if (VBlankValue_Get() == 1) camera = 0;
+    if (!CameraAvailable_Get()) camera = 0;
+    else if (CameraOff_Get() == 1) camera = 0;
     else camera = 1;
     SetSyncTarget(FLOW_NAMCAM);
     TextRenderer_GetInstance();
@@ -546,8 +546,8 @@ NamCamSession::NamCamSession() : image(new NamCamImage), buffers(new NamCamBuffe
 
 clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamSession),
     player(whichPlayer), fade(new clIntCounter), color(0) {
-    if (!GetVBlankFlag()) timer = g_namCamMenuTimeShort;
-    else if (VBlankValue_Get() == 1) timer = g_namCamMenuTimeShort;
+    if (!CameraAvailable_Get()) timer = g_namCamMenuTimeShort;
+    else if (CameraOff_Get() == 1) timer = g_namCamMenuTimeShort;
     else timer = g_namCamMenuTime;
     fade->Set(255, 0, 22);
 }

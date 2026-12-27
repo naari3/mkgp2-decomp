@@ -145,7 +145,7 @@ extern ItemSelectChildSprite *g_taSound;
 extern float g_taFinishTime;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 void RaceSlot_ResetAll();
-unsigned char GetVBlankFlag();
+unsigned char CameraAvailable_Get();
 void *DVDFile_LoadSync(const char *);
 int KartMovement_EquipItem(struct KartDriver *kart, int item);
 int IsTimerModeEnabled();

@@ -145,7 +145,7 @@ clFlowNamcam::clFlowNamcam() {
     SetupBgSprites(0); g_confirmFlag=0;
     unsigned char allow=1;
     if(g_gameMode != GAMEMODE_VS && !g_playerData.camera) allow=0;
-    if(!allow || !GetVBlankFlag() || VBlankValue_Get() == 1) {
+    if(!allow || !CameraAvailable_Get() || CameraOff_Get() == 1) {
         if(g_gameMode == GAMEMODE_GP) next=FLOW_CUP;
         else if(g_gameMode == GAMEMODE_TA) next=FLOW_COURSE;
         skip=1; prompt=0; ticks=0xd2;

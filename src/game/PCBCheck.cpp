@@ -1434,7 +1434,7 @@ void PCBComm_BuildBroadcastSlot(void)
     int card = 1;
     int confirmed = 1;
     if (g_playerData.camera == 0) card = 0;
-    if (!GetVBlankFlag() || VBlankValue_Get() == 1) confirmed = 0;
+    if (!CameraAvailable_Get() || CameraOff_Get() == 1) confirmed = 0;
     if (g_confirmFlag == 0) confirmed = 0;
     slot->hdr.bytes.head.active = 1;
     slot->hdr.bytes.head.role = g_localPcbRole;

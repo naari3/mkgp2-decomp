@@ -90,7 +90,7 @@ void clMnCardT0::Start() {
     int mode;
     clMnTaskInterface *p;
 
-    if (ServiceValue_Get()) {
+    if (CardRwOff_Get()) {
         self->fade->Set(0, 0x78, 0x78);
         MsgPopup_Open(POPUP_CARDS_UNAVAILABLE);
         self->state = STATE_NOTICE;

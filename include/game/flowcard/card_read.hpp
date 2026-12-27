@@ -19,7 +19,7 @@ inline CardRead::CardRead(unsigned char m)
     pingFails = 0;
     msg->showBg = 1;
     msg.p->SetLayer(5);
-    if (ServiceValue_Get() || !ServiceEnable_Get()) {
+    if (CardRwOff_Get() || !CardRwAvailable_Get()) {
         msg->autoClose = 1;
         FlowPanel_SetLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;

@@ -5,8 +5,8 @@ extern "C" {
 extern int g_totalLaps;
 extern const DigitPosition g_raceDigitPositions[2][4];
 int GetDisplayBufferIndex(void);
-unsigned char ServiceEnable_Get();
-unsigned char ServiceValue_Get();
+unsigned char CardRwAvailable_Get();
+unsigned char CardRwOff_Get();
 unsigned char Sci2Card_IsCardInReader();
 }
 struct AdvanceCard : DigitHudBase {

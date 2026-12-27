@@ -186,7 +186,7 @@ int CardTaskManager::Tick() {
     state = task->state;
     if (state == CHECK_OK || state == CHECK_NG || state == CHECK_ABORT) {
         task->After();
-        ServiceButtonExtra_Set(0);
+        ServiceMenuOpen_Set(0);
         if (state == CHECK_ABORT) {
             return BOOTRUN_TEST_MODE;
         }

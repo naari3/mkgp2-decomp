@@ -142,7 +142,7 @@ void clRsContinueGP::Finish(int route) {
                 fader->Set(0, 255, 15);
                 this->route = ROUTE_FADE_OUT;
             } else {
-                if (ServiceEnable_Get() && !ServiceValue_Get()) {
+                if (CardRwAvailable_Get() && !CardRwOff_Get()) {
                     this->route = ROUTE_CARD;
                 } else {
                     fader->Set(0, 255, 15);
@@ -192,7 +192,7 @@ void clRsContinueTA::Finish(int route) {
             if (g_continueChosen) {
                 fader->Set(0, 255, 15);
                 this->route = ROUTE_FADE_OUT;
-            } else if (ServiceEnable_Get() && !ServiceValue_Get()) {
+            } else if (CardRwAvailable_Get() && !CardRwOff_Get()) {
                 this->route = ROUTE_CARD;
             } else {
                 fader->Set(0, 255, 15);
@@ -263,7 +263,7 @@ void clRsContinueBT::Finish(int route) {
                     this->route = ROUTE_CHANGE_SINGLE;
                 }
             } else {
-                if (ServiceEnable_Get() && !ServiceValue_Get()) {
+                if (CardRwAvailable_Get() && !CardRwOff_Get()) {
                     this->route = ROUTE_CARD;
                 } else {
                     fader->Set(0, 255, 15);

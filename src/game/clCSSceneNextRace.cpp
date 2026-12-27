@@ -211,7 +211,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     phase = PHASE_TITLE_IN;
     timer = 0.0f;
     service = 1;
-    if (!ServiceEnable_Get() || ServiceValue_Get() == 1) service = 0;
+    if (!CardRwAvailable_Get() || CardRwOff_Get() == 1) service = 0;
     cup = RoundResult_GetInstance()->nextCup;
     round = RoundResult_GetInstance()->nextRound;
     course = -1;

@@ -120,9 +120,9 @@ int isEnglishVersion(void);
 #include "sysdolphin/baselib/state.h"
 #include "game/PCBCheck.h"
 extern unsigned char Sci2Card_GetReceiptTestFlag(void);
-extern unsigned char ServiceEnable_Get(void);
+extern unsigned char CardRwAvailable_Get(void);
 #include "game/Backup.h"
-extern unsigned char ServiceValue_Get(void);
+extern unsigned char CardRwOff_Get(void);
 #include <dolphin/gx/GXEnum.h>
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXCull.h>
@@ -133,13 +133,13 @@ extern unsigned char ServiceValue_Get(void);
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/gx/GXTransform.h>
-unsigned char GetVBlankFlag(void);
+unsigned char CameraAvailable_Get(void);
 #include "game/NamCam.h"
 #include "game/Rumble.h"
 #include "game/texPalette.h"
 class clRankLog;
 #include "game/RankLog.h"
-unsigned char VBlankValue_Get(void);
+unsigned char CameraOff_Get(void);
 #include "game/singleton/RankLog.h"
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
@@ -540,7 +540,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
         japanese = isEnglishVersion();
         noCam = 0;
         cam = 0;
-        if (VBlankValue_Get()) {
+        if (CameraOff_Get()) {
             noCam = 1;
         }
         if (noCam == 0) {
@@ -1276,7 +1276,7 @@ inline void clCSPartsNamcam::Update() {
         Draw2D_Sprite(1, 320.0f, 160.0f, 0x50D, 0);
     }
     cam = this->cam;
-    if (cam != 0 && GetVBlankFlag() && cam->active) {
+    if (cam != 0 && CameraAvailable_Get() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
@@ -3210,7 +3210,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     scroll = 0.0f;
     alpha = 1.0f;
     mode = isEnglishVersion();
-    if (!VBlankValue_Get()) {
+    if (!CameraOff_Get()) {
         NamCamCapture *c;
         logo = 0;
         cam = new NamCamCapture;
@@ -3269,7 +3269,7 @@ void clCSPartsNamcam2::Update() {
         sprB->Draw();
     }
     cam = this->cam;
-    if (cam != 0 && GetVBlankFlag() && cam->active) {
+    if (cam != 0 && CameraAvailable_Get() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
@@ -3650,7 +3650,7 @@ void clCSSceneAttract::Draw() {
         }
         ServiceMode_UpdateScheduleGate();
         if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
-            if (!ServiceEnable_Get() || ServiceValue_Get()) {
+            if (!CardRwAvailable_Get() || CardRwOff_Get()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1553, 0);
             } else if (Sci2Card_GetReceiptTestFlag()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1554, 0);

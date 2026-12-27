@@ -79,7 +79,7 @@ struct clMnSystem01Single : clSceneInterface {
         SetMode(g_gameMode);
     }
     void SelectFirstState() {
-        if (ServiceEnable_Get() && !ServiceValue_Get()) {
+        if (CardRwAvailable_Get() && !CardRwOff_Get()) {
             state = 1;
         } else {
             state = 2;

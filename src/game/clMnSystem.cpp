@@ -459,7 +459,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
     if (MenuInput_Get() == 0) {
         CreateInputState();
     }
-    if (ServiceEnable_Get() && !ServiceValue_Get()) {
+    if (CardRwAvailable_Get() && !CardRwOff_Get()) {
         state = 1;
     } else {
         state = 2;
@@ -487,7 +487,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
         PlayerData *pd = &g_playerData;
         switch (st) {
         case 0:
-            if (ServiceEnable_Get() && !ServiceValue_Get()) {
+            if (CardRwAvailable_Get() && !CardRwOff_Get()) {
                 if (Sci2Card_IsCardInReader()) {
                     state = 4;
                 } else {

@@ -511,12 +511,12 @@ void ServiceMode_UpdateScheduleGate(void) {
     OSCalendarTime time;
 
     if (PcbSync_AlwaysZero_Stub() || g_scheduleGateReload != 0) {
-        g_scheduleGateValue = ServiceValue_Get();
+        g_scheduleGateValue = CardRwOff_Get();
         g_scheduleGateReload = 0;
     }
-    if (ServiceEnable_Get() && g_scheduleGateValue != 1) {
+    if (CardRwAvailable_Get() && g_scheduleGateValue != 1) {
         OSTicksToCalendarTime(OSGetTime(), &time);
-        ServiceValue_Set(in_window(&time));
+        CardRwOff_Set(in_window(&time));
     }
 }
 

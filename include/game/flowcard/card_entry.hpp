@@ -113,7 +113,7 @@ extern "C" inline void CardEntry_TickPanelOpen(CardEntry *self) {
             self->state = CardEntry::STATE_NOTICE;
             self->timeLeft = -1.0f;
             self->ok = 0;
-        } else if (ServiceValue_Get()) {
+        } else if (CardRwOff_Get()) {
             ChoicePanel_Choose(self->panel.p, 1, 0);
             self->msg->autoClose = 1;
             FlowPanel_SetLayout(self->msg.p, FLOWMSG_CARDS_UNAVAILABLE);

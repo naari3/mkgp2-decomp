@@ -131,7 +131,7 @@ clNoDisp::clNoDisp(int layer_)
     } else {
         state = STATE_HIDDEN;
     }
-    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader()) {
+    if (CardRwAvailable_Get() && !CardRwOff_Get() && Sci2Card_IsCardInReader()) {
         index = 0;
     }
     ResCtrl ctrl;
@@ -235,7 +235,7 @@ clNameDisp::clNameDisp(int layer_)
         const char *s = isEnglishVersion() == 0 ? kanaLabels[character] : latinLabels[character];
         text->SetTexture(s);
     }
-    if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader()) {
+    if (CardRwAvailable_Get() && !CardRwOff_Get() && Sci2Card_IsCardInReader()) {
         index = 0;
     }
     if (g_gameMode == GAMEMODE_VS) {

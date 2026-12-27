@@ -810,7 +810,7 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver)
         int lines[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
         int slot = driver->slot;
         if (g_gameMode == GAMEMODE_GP) {
-            if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera && g_namCamFlag &&
+            if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamFlag &&
                 slot != 6) {
                 ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 ids[1] = lines[slot];

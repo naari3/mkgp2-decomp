@@ -14,7 +14,7 @@ inline CoinWait::CoinWait()
     CreditMgr_SetActiveSlot(CREDIT_SLOT_CARD_BUY);
     FlowCoinDisplay_Show(-1);
     FlowCoinDisplay_Show(2);
-    if (ServiceValue_Get()) {
+    if (CardRwOff_Get()) {
         msg->autoClose = 1;
         FlowPanel_SetLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;

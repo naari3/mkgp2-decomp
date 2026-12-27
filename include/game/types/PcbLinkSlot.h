@@ -58,7 +58,7 @@ typedef struct PcbStateByte {
                unsigned char active:1, unsigned char entryPressed:1 /* g_pcbEntryPressed */, unsigned char creditChanged:1 /* g_pcbCreditChanged */, unsigned char flag0:1)
 } PcbStateByte;
 typedef struct PcbStatusByte {
-    BITFIELDS8(unsigned char cardUse:1, unsigned char camera:1 /* g_playerData.camera != 0 */, unsigned char confirmed:1 /* g_confirmFlag and the VBlank flag */, unsigned char cardRw:1,
+    BITFIELDS8(unsigned char cardUse:1, unsigned char camera:1 /* g_playerData.camera != 0 */, unsigned char confirmed:1 /* g_confirmFlag and the camera available and on */, unsigned char cardRw:1,
                unsigned char unused3:1, unsigned char flag2:1, unsigned char pcbHost:1 /* g_isPcbHost */, unsigned char vsBonus:1)
 } PcbStatusByte;
 /* word: the scene sits in bits 22..15 (PCB_HDR_SCENE in pcb_link.h). */
