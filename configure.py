@@ -1610,7 +1610,8 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     rule = rule.replace(hook, " && $python tools/postprocess_extab_user.py $out" + hook, 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
-    for tu in ("triforce/jvsio", "game/CObjLineBuffer"):
+    for tu in ("triforce/jvsio", "game/CObjLineBuffer", "game/JigenBakudanItem", "game/PieItem",
+               "game/clFlowTitle_PollEntry"):
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/{tu}.o: mwcc_sjis "

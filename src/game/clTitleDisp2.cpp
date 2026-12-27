@@ -1,6 +1,7 @@
 /* clTitleDisp2, the HUD part that shows the player's title and name. */
 #define TITLENAMEHUDUPDATE_OWNER
 #include "game/TitleNameHudUpdate.h"
+#include "game/types/ResCtrl.h"
 #include "game/types/sjis_word.h"
 #include "game/GameIds.h"
 #include "game/types/clTitleDisp2.h"
@@ -72,7 +73,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
                 rc.resId = buf + 0xBC7;
             }
         }
-        sprites[0] = SpriteHandle_CreateDefault(&rc, layer);
+        sprites[0] = rc.CreateHandle(layer);
     }
     {
         ResCtrl rc;
@@ -88,7 +89,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
             for (i = 1, j = 0; i < count; i++, j++) {
                 int code;
                 float s;
-                ResCtrl_Clear(&rc);
+                rc.Clear();
                 code = text.glyphs[j];
                 if (code == 0xFFFF) {
                     break;
@@ -99,7 +100,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
                 rc.scaleY = s;
                 xs[j] = x;
                 x += *pw;
-                sprites[i] = SpriteHandle_CreateDefault(&rc, layer);
+                sprites[i] = rc.CreateHandle(layer);
             }
             for (j = 0; j < count; j++) {
                 SpriteHandle_SetActiveFlag(sprites[j], 0);

@@ -375,7 +375,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 Vec position;
                 Vec3_Set(&position,self->position.x,self->position.y,self->position.z);
                 Vec other;
-                Mtx44_GetTranslation_RowMajor(&other,KartDriver_GetKartRootMtx(pair->nearestDriver));
+                Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&other,&other,&position);
                 Vec2_RotateY(&other,&other,-self->matrixYaw);
                 if (self->avoidanceMode==0) {
@@ -389,7 +389,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
             }
             case 2: case 3: {
                 Vec other;
-                Mtx44_GetTranslation_RowMajor(&other,KartDriver_GetKartRootMtx(pair->nearestDriver));
+                Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
                 float leftDistance=0.0f;
                 int left=-1, right=-1;
                 float rightDistance=leftDistance;
@@ -1408,9 +1408,9 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
         ApplyHitMovement(movement, self->position, self->previous, 1.0f);
         if (penetration >= 3.0f) {
             float yaw = RelativeHitYaw((float)atan2(self->previous.x - centerX, self->previous.z - centerZ), self->matrixYaw);
-            if (yaw > 180.0f && yaw < 360.0f) KartReaction_Front(render);
-            else if (yaw > 0.0f && yaw < 180.0f) KartReaction_Side(render);
-            else KartReaction_Rear(render);
+            if (yaw > 180.0f && yaw < 360.0f) render->ReactFront();
+            else if (yaw > 0.0f && yaw < 180.0f) render->ReactSide();
+            else render->ReactRear();
         }
     }
     return 1;
@@ -1432,7 +1432,7 @@ void clEnemyRunInterface::StartSpin() {
         }
         if (!busy) {
             this->spinning = 1;
-            SetAnimSpin(this->owner);
+            this->owner->SetAnimSpin();
             this->vectorA8.y = 2.5f;
             this->vectorB4.x = 0.0f;
             this->vectorB4.y = 0.0f;

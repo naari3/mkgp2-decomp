@@ -284,7 +284,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 Profiler_ResetWriteIndex();
             }
             if (g_backupData.debugDisplay) {
-                clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+                clInputInterface *input = GetInputManager()->GetPlayer(0);
                 int change = 0;
                 if (input->IsPressed(0x40) == 1) change = -1;
                 else if (input->IsPressed(0x80) == 1) change = 1;
@@ -317,7 +317,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             }
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
-        } while (!InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x1000));
+        } while (!GetInputManager()->GetPlayer(0)->IsPressed(0x1000));
         delete hud;
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();

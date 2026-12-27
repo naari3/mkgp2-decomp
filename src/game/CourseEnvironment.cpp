@@ -1,5 +1,6 @@
 #define CLMAPEFFECT_OWNER
 #include "game/CourseEnvironment.h"
+#include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffect.h"
 struct clNormal3D;
@@ -38,11 +39,11 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, str
         lo = hi - 2.0f;
     }
     if (lo <= pos.z && pos.z <= hi) {
-        Object_BindMatrixSource(obj, mtx, 0);
-        Object_DriveAnimMatrix(obj);
-        Object_RenderJObjTree(obj, 7);
+        obj->BindMatrixSource(mtx, 0);
+        obj->DriveAnimMatrix();
+        obj->RenderJObjTree(7);
     }
-    next = Object_GetFirstChildJObj(obj, node);
+    next = obj->GetFirstChildJObj(node);
     if (next) ObjectChain_RenderInZRange(cam, arg, next, obj, hi, lo);
 }
 C_REGION_END
@@ -508,7 +509,7 @@ void CourseEnvironment::RenderObjects() {
             if (this->subsystem) this->subsystem->Draw(1);
             this->models[0]->RenderJObjEx(this->joint2C, 7);
         } else {
-            Object_RenderJObjTree(this->models[0], 7);
+            this->models[0]->RenderJObjTree(7);
             if (this->subsystem) this->subsystem->Draw(1);
         }
     }
@@ -522,7 +523,7 @@ void CourseEnvironment::RenderObjects() {
         for (int j = 0; this->objects[j].filename; ++j) {
             CourseObject *o = &this->objects[j];
             if (o->model && o->joint) {
-                HSD_JObj *joint = Object_GetFirstChildJObj(o->model, o->joint);
+                HSD_JObj *joint = o->model->GetFirstChildJObj(o->joint);
                 if (joint) {
                     o = &this->objects[j];
                     ObjectChain_RenderInZRange((ChainCamera *)this, (void *)o->mode, joint, o->model, o->nearZ, o->farZ);
@@ -534,7 +535,7 @@ void CourseEnvironment::RenderObjects() {
         for (i = 0; i < 32; ++i) {
             CourseZoneSlot *s = &this->slots[i];
             if (s->references && s->model) {
-                HSD_JObj *joint = Object_GetFirstChildJObj(s->model, s->joint);
+                HSD_JObj *joint = s->model->GetFirstChildJObj(s->joint);
                 if (joint) ObjectChain_RenderInZRange((ChainCamera *)this, 0, joint, s->model, -1.0f, -1.0f);
                 this->zoneManager->DrawGroup(i);
             }
@@ -565,11 +566,11 @@ void CourseEnvironment::UpdateAndCullZones() {
     this->view[1][3] = 0.0f;
     this->view[0][3] = 0.0f;
     GetCourseScene3D()->GetEyePosition(this->projection);
-    for (i = 0; i < 8; ++i) if (this->models[i]) Object_DriveAnimMatrix(this->models[i]);
-    if (this->secondaryModel) Object_DriveAnimMatrix(this->secondaryModel);
+    for (i = 0; i < 8; ++i) if (this->models[i]) this->models[i]->DriveAnimMatrix();
+    if (this->secondaryModel) this->secondaryModel->DriveAnimMatrix();
     if (g_gameMode != GAMEMODE_VS && this->objects) {
         for (int j = 0; this->objects[j].filename; ++j) {
-            if (this->objects[j].model) clNormal3D_Exec(this->objects[j].model);
+            if (this->objects[j].model) this->objects[j].model->Exec();
         }
     }
     if (this->zoneVisibility) this->zoneVisibility->Update();
@@ -610,10 +611,10 @@ void CourseEnvironment::UpdateAndCullZones() {
             CourseZoneSlot *s = &this->slots[i];
             if (s->references) {
                 if (s->filename) {
-                    if (s->model && !this->zoneManager->UpdateGroup(i)) clNormal3D_Exec(s->model);
+                    if (s->model && !this->zoneManager->UpdateGroup(i)) s->model->Exec();
                 } else if (s->joint) {
-                    if (s->references == 100) JObj_Hide(this->models[0], s->joint, JOBJ_HIDDEN);
-                    else if (s->references < 100) JObj_Show(this->models[0], s->joint, JOBJ_HIDDEN);
+                    if (s->references == 100) this->models[0]->HideJObj(s->joint, JOBJ_HIDDEN);
+                    else if (s->references < 100) this->models[0]->ShowJObj(s->joint, JOBJ_HIDDEN);
                 }
             }
         }
@@ -624,7 +625,7 @@ void CourseEnvironment::UpdateAndCullZones_Timed() {
     UpdateAndCullZones();
 }
 HSD_JObj *CourseEnvironment::ResolveJointInSlot0(const char *name) {
-    if (this->models[0]) return ResolveJointByName(this->models[0], name);
+    if (this->models[0]) return this->models[0]->ResolveJointByName(name);
     return 0;
 }
 
@@ -660,9 +661,9 @@ int CourseEnvironment::Load(int course) {
         for (int i = 0; this->objects[i].filename; ++i) {
             ProcessSystemTick(0);
             this->objects[i].model = new clNormal3D(this->objects[i].filename, 0);
-            this->objects[i].joint = ResolveJointByName(this->models[0], this->objects[i].jointName);
+            this->objects[i].joint = this->models[0]->ResolveJointByName(this->objects[i].jointName);
             if (this->objects[i].model && g_gameMode != GAMEMODE_VS)
-                clNormal3D_SetAnimLoop(this->objects[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+                this->objects[i].model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     ProcessSystemTick(0);
@@ -717,17 +718,17 @@ int CourseEnvironment::Load(int course) {
                         slot->filename = o->filename;
                         slot->jointName = o->jointName;
                         slot->model = new clNormal3D(slot->filename, 0);
-                        slot->joint = ResolveJointByName(this->models[0], slot->jointName);
+                        slot->joint = this->models[0]->ResolveJointByName(slot->jointName);
                         slot->references = 0;
                         if (slot->model)
-                            clNormal3D_SetAnimLoop(slot->model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+                            slot->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
                     } else {
                         slot->filename = 0;
                         slot->jointName = o->jointName;
                         slot->model = 0;
-                        slot->joint = ResolveJointByName(this->models[0], slot->jointName);
+                        slot->joint = this->models[0]->ResolveJointByName(slot->jointName);
                         slot->references = 0;
-                        if (slot->joint) JObj_Hide(this->models[0], slot->joint, JOBJ_HIDDEN);
+                        if (slot->joint) this->models[0]->HideJObj(slot->joint, JOBJ_HIDDEN);
                     }
                     this->zoneManager->LoadCupGroup(slot->filename, used, slot->model);
                     o->slot = used;
@@ -739,71 +740,71 @@ int CourseEnvironment::Load(int course) {
         }
     } else this->zones = 0;
     ProcessSystemTick(0);
-    this->joint0 = ResolveJointByName(this->models[0], names[0]);
-    this->joint4 = ResolveJointByName(this->models[0], names[1]);
-    this->joint8 = ResolveJointByName(this->models[0], names[2]);
-    this->joint18 = ResolveJointByName(this->models[0], names[3]);
-    this->joint1C = ResolveJointByName(this->models[0], names[4]);
-    HSD_JObj *shortJoint = ResolveJointByName(this->models[0], names[5]);
-    HSD_JObj *longJoint = ResolveJointByName(this->models[0], names[6]);
-    this->joint28 = ResolveJointByName(this->models[0], names[9]);
-    this->joint2C = ResolveJointByName(this->models[0], names[10]);
-    this->joint30 = ResolveJointByName(this->models[0], names[11]);
-    this->joint34 = ResolveJointByName(this->models[0], names[12]);
-    this->joint38 = ResolveJointByName(this->models[0], names[14]);
-    this->joint3C = ResolveJointByName(this->models[0], names[15]);
-    this->joint40 = ResolveJointByName(this->models[0], names[16]);
-    this->joint44 = ResolveJointByName(this->models[0], names[17]);
-    if (names[13]) this->joint48 = ResolveJointByName(this->models[0], names[13]);
+    this->joint0 = this->models[0]->ResolveJointByName(names[0]);
+    this->joint4 = this->models[0]->ResolveJointByName(names[1]);
+    this->joint8 = this->models[0]->ResolveJointByName(names[2]);
+    this->joint18 = this->models[0]->ResolveJointByName(names[3]);
+    this->joint1C = this->models[0]->ResolveJointByName(names[4]);
+    HSD_JObj *shortJoint = this->models[0]->ResolveJointByName(names[5]);
+    HSD_JObj *longJoint = this->models[0]->ResolveJointByName(names[6]);
+    this->joint28 = this->models[0]->ResolveJointByName(names[9]);
+    this->joint2C = this->models[0]->ResolveJointByName(names[10]);
+    this->joint30 = this->models[0]->ResolveJointByName(names[11]);
+    this->joint34 = this->models[0]->ResolveJointByName(names[12]);
+    this->joint38 = this->models[0]->ResolveJointByName(names[14]);
+    this->joint3C = this->models[0]->ResolveJointByName(names[15]);
+    this->joint40 = this->models[0]->ResolveJointByName(names[16]);
+    this->joint44 = this->models[0]->ResolveJointByName(names[17]);
+    if (names[13]) this->joint48 = this->models[0]->ResolveJointByName(names[13]);
     if (!this->secondaryModel) { this->joint20 = 0; this->joint24 = 0; }
     else {
-        this->joint20 = ResolveJointByName(this->secondaryModel, names[7]);
-        this->joint24 = ResolveJointByName(this->secondaryModel, names[8]);
+        this->joint20 = this->secondaryModel->ResolveJointByName(names[7]);
+        this->joint24 = this->secondaryModel->ResolveJointByName(names[8]);
     }
     ProcessSystemTick(0);
     if (this->models[0]) {
         if (this->joint0) this->models[0]->SetFlags(0x4000000, this->joint0);
         if (!g_longRoundFlag) {
             if (this->joint4) this->models[0]->SetFlags(0x4000000, this->joint4);
-            if (this->joint18) JObj_Show(this->models[0], this->joint18, JOBJ_HIDDEN);
-            if (this->joint4) JObj_Show(this->models[0], this->joint4, JOBJ_HIDDEN);
-            if (this->joint30) JObj_Show(this->models[0], this->joint30, JOBJ_HIDDEN);
-            if (this->joint20) JObj_Show(this->secondaryModel, this->joint20, JOBJ_HIDDEN);
-            if (this->joint1C) JObj_Hide(this->models[0], this->joint1C, JOBJ_HIDDEN);
-            if (this->joint8) JObj_Hide(this->models[0], this->joint8, JOBJ_HIDDEN);
-            if (this->joint34) JObj_Hide(this->models[0], this->joint34, JOBJ_HIDDEN);
-            if (this->joint24) JObj_Hide(this->secondaryModel, this->joint24, JOBJ_HIDDEN);
+            if (this->joint18) this->models[0]->ShowJObj(this->joint18, JOBJ_HIDDEN);
+            if (this->joint4) this->models[0]->ShowJObj(this->joint4, JOBJ_HIDDEN);
+            if (this->joint30) this->models[0]->ShowJObj(this->joint30, JOBJ_HIDDEN);
+            if (this->joint20) this->secondaryModel->ShowJObj(this->joint20, JOBJ_HIDDEN);
+            if (this->joint1C) this->models[0]->HideJObj(this->joint1C, JOBJ_HIDDEN);
+            if (this->joint8) this->models[0]->HideJObj(this->joint8, JOBJ_HIDDEN);
+            if (this->joint34) this->models[0]->HideJObj(this->joint34, JOBJ_HIDDEN);
+            if (this->joint24) this->secondaryModel->HideJObj(this->joint24, JOBJ_HIDDEN);
             if (!g_reverseRoundFlag) {
-                if (this->joint38) JObj_Show(this->models[0], this->joint38, JOBJ_HIDDEN);
-                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, JOBJ_HIDDEN);
-                if (this->joint40) JObj_Hide(this->models[0], this->joint40, JOBJ_HIDDEN);
-                if (this->joint44) JObj_Hide(this->models[0], this->joint44, JOBJ_HIDDEN);
+                if (this->joint38) this->models[0]->ShowJObj(this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) this->models[0]->HideJObj(this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) this->models[0]->HideJObj(this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) this->models[0]->HideJObj(this->joint44, JOBJ_HIDDEN);
             } else {
-                if (this->joint38) JObj_Hide(this->models[0], this->joint38, JOBJ_HIDDEN);
-                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, JOBJ_HIDDEN);
-                if (this->joint40) JObj_Show(this->models[0], this->joint40, JOBJ_HIDDEN);
-                if (this->joint44) JObj_Hide(this->models[0], this->joint44, JOBJ_HIDDEN);
+                if (this->joint38) this->models[0]->HideJObj(this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) this->models[0]->HideJObj(this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) this->models[0]->ShowJObj(this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) this->models[0]->HideJObj(this->joint44, JOBJ_HIDDEN);
             }
         } else {
             if (this->joint8) this->models[0]->SetFlags(0x4000000, this->joint8);
-            if (this->joint1C) JObj_Show(this->models[0], this->joint1C, JOBJ_HIDDEN);
-            if (this->joint8) JObj_Show(this->models[0], this->joint8, JOBJ_HIDDEN);
-            if (this->joint34) JObj_Show(this->models[0], this->joint34, JOBJ_HIDDEN);
-            if (this->joint24) JObj_Show(this->secondaryModel, this->joint24, JOBJ_HIDDEN);
-            if (this->joint18) JObj_Hide(this->models[0], this->joint18, JOBJ_HIDDEN);
-            if (this->joint4) JObj_Hide(this->models[0], this->joint4, JOBJ_HIDDEN);
-            if (this->joint30) JObj_Hide(this->models[0], this->joint30, JOBJ_HIDDEN);
-            if (this->joint20) JObj_Show(this->secondaryModel, this->joint20, JOBJ_HIDDEN);
+            if (this->joint1C) this->models[0]->ShowJObj(this->joint1C, JOBJ_HIDDEN);
+            if (this->joint8) this->models[0]->ShowJObj(this->joint8, JOBJ_HIDDEN);
+            if (this->joint34) this->models[0]->ShowJObj(this->joint34, JOBJ_HIDDEN);
+            if (this->joint24) this->secondaryModel->ShowJObj(this->joint24, JOBJ_HIDDEN);
+            if (this->joint18) this->models[0]->HideJObj(this->joint18, JOBJ_HIDDEN);
+            if (this->joint4) this->models[0]->HideJObj(this->joint4, JOBJ_HIDDEN);
+            if (this->joint30) this->models[0]->HideJObj(this->joint30, JOBJ_HIDDEN);
+            if (this->joint20) this->secondaryModel->ShowJObj(this->joint20, JOBJ_HIDDEN);
             if (!g_reverseRoundFlag) {
-                if (this->joint38) JObj_Hide(this->models[0], this->joint38, JOBJ_HIDDEN);
-                if (this->joint3C) JObj_Show(this->models[0], this->joint3C, JOBJ_HIDDEN);
-                if (this->joint40) JObj_Hide(this->models[0], this->joint40, JOBJ_HIDDEN);
-                if (this->joint44) JObj_Hide(this->models[0], this->joint44, JOBJ_HIDDEN);
+                if (this->joint38) this->models[0]->HideJObj(this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) this->models[0]->ShowJObj(this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) this->models[0]->HideJObj(this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) this->models[0]->HideJObj(this->joint44, JOBJ_HIDDEN);
             } else {
-                if (this->joint38) JObj_Hide(this->models[0], this->joint38, JOBJ_HIDDEN);
-                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, JOBJ_HIDDEN);
-                if (this->joint40) JObj_Hide(this->models[0], this->joint40, JOBJ_HIDDEN);
-                if (this->joint44) JObj_Show(this->models[0], this->joint44, JOBJ_HIDDEN);
+                if (this->joint38) this->models[0]->HideJObj(this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) this->models[0]->HideJObj(this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) this->models[0]->HideJObj(this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) this->models[0]->ShowJObj(this->joint44, JOBJ_HIDDEN);
             }
         }
     }
@@ -823,13 +824,13 @@ int CourseEnvironment::Load(int course) {
     this->objectManager = new SwitchList(this->models[0]);
     if (this->models[0]) {
         if (!g_longRoundFlag) Occluder_CollectFromJObj(shortJoint); else Occluder_CollectFromJObj(longJoint);
-        JObj_Hide(this->models[0], shortJoint, JOBJ_HIDDEN);
-        JObj_Hide(this->models[0], longJoint, JOBJ_HIDDEN);
+        this->models[0]->HideJObj(shortJoint, JOBJ_HIDDEN);
+        this->models[0]->HideJObj(longJoint, JOBJ_HIDDEN);
     }
     ProcessSystemTick(0);
     OSGetTime();
-    if (this->models[0]) this->renderers[0] = new Caster(Object_GetRootJObj(this->models[0]), 1);
-    if (this->secondaryModel) this->secondaryRenderer = new Caster(Object_GetRootJObj(this->secondaryModel), 1);
+    if (this->models[0]) this->renderers[0] = new Caster(this->models[0]->GetRootJObj(), 1);
+    if (this->secondaryModel) this->secondaryRenderer = new Caster(this->secondaryModel->GetRootJObj(), 1);
     OSGetTime();
     DebugPrintf("Octree\n");
     DebugPrintf("  clOctree    :%d(%dbyte)\n", g_bboxNodeCount, g_bboxNodeCount * 64);

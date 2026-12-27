@@ -116,7 +116,7 @@ int clYokome::Update() {
     InputPlayer *in;
 
     updateStart = OSGetTick();
-    in = InputMgr_GetPlayer(GetInputManager(), 0);
+    in = GetInputManager()->GetPlayer(0);
     if (task == 0) {
         if (in->IsPressed(1) == 1) {
             task = CreateJob(g_yokomeJobs[sel].type);

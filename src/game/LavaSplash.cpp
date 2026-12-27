@@ -84,11 +84,11 @@ clLavaSplash::clLavaSplash() {
     if (fluidOut) {
         for (i = 0; i < 8; i++) {
             sprintf(name, "magma_fluid3_mf%d_joint", i + 1);
-            joints[i] = ResolveJointByName(fluidOut, name);
+            joints[i] = fluidOut->ResolveJointByName(name);
         }
     }
     if (drop) {
-        HSD_JObjSetFlags(Object_GetRootJObj(drop), JOBJ_BILLBOARD);
+        HSD_JObjSetFlags(drop->GetRootJObj(), JOBJ_BILLBOARD);
     }
     randIdx = 0;
 }
@@ -181,7 +181,7 @@ void clLavaSplash::Draw() {
         }
     }
     {
-        GXChannel ch(Object_GetRootJObj(fluidIn), HSD_JObjGetDObj(Object_GetRootJObj(fluidIn)), 0x40000000, 1);
+        GXChannel ch(fluidIn->GetRootJObj(), HSD_JObjGetDObj(fluidIn->GetRootJObj()), 0x40000000, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible && b->scale > 0.0f) {
@@ -199,13 +199,13 @@ void clLavaSplash::Draw() {
                 HSD_JObjSetFlags(joints[i], JOBJ_HIDDEN);
             }
             HSD_JObjClearFlags(joints[(int)(b->t / 2.0f)], JOBJ_HIDDEN);
-            Object_SetJObjPositionVec(fluidOut, &b->pos);
-            Object_SetJObjScaleXYZ(fluidOut, b->size, b->size, b->size);
-            Object_RenderJObjTree(fluidOut, 7);
+            fluidOut->SetJObjPositionVec(&b->pos);
+            fluidOut->SetJObjScaleXYZ(b->size, b->size, b->size);
+            fluidOut->RenderJObjTree(7);
         }
     }
     {
-        GXChannel ch(Object_GetRootJObj(drop), HSD_JObjGetDObj(Object_GetRootJObj(drop)), 0x40000000, 1);
+        GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), 0x40000000, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible) {

@@ -67,9 +67,9 @@ struct WaterItem {
         radius = 0.0f;
         params = p;
         if (params->name == 0) {
-            jobj = Object_GetRootJObj(model);
+            jobj = model->GetRootJObj();
         } else {
-            jobj = ResolveJointByName(model, params->name);
+            jobj = model->ResolveJointByName(params->name);
         }
         if (jobj == 0) {
             DebugPrintf(" ****** ERROR : symbol is not found!\n");
@@ -249,7 +249,7 @@ void clWater::Update() {
 
     if (type == CUP_DN) {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
-            m = KartDriver_GetKartRootMtx(kart);
+            m = kart->GetKartRootMtx();
             inside = 1;
             if (m[3] < sBounds[0]) return;
             if (m[3] > sBounds[1]) return;

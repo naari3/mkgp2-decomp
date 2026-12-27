@@ -1,5 +1,6 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/KartModelFiles.h"
+#include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
 /* clCSScenePlayDemo (0x801636B4..0x8016504C): the attract play demo, a
  * one-kart DemoRace that replays recorded inputs (types/DemoRace.h). */
@@ -187,8 +188,8 @@ void DemoRace::Draw() {
             for (int i = 0; i < 8; i++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart) {
-                    KartItem_UpdateHomingMarker(kart);
-                    KartItem_DrawHomingMarker(kart);
+                    kart->UpdateHomingMarker();
+                    kart->DrawHomingMarker();
                 }
             }
             g_carObjects[0]->Render(0);
@@ -223,11 +224,11 @@ unsigned char DemoRace::Tick() {
     float pedal;
     AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), this->paths, &pedal, 0);
     pedal = 1.0f;
-    if (KartMovement_GetCurrentItemId(g_carObjects[0]->GetDriver()) != -1)
+    if (g_carObjects[0]->GetDriver()->GetCurrentItemId() != -1)
         this->heldItemFrames++;
     else this->heldItemFrames = 0;
     if (this->recording == 1) {
-        InputPlayer *p = InputMgr_GetPlayer(GetInputManager(), 0);
+        InputPlayer *p = GetInputManager()->GetPlayer(0);
         this->inputs[this->inputIndex].steer = p->GetSteering();
         this->inputs[this->inputIndex].pedal = p->GetAccelerator();
         this->inputs[this->inputIndex].brake = p->GetBrake();
@@ -256,7 +257,7 @@ unsigned char DemoRace::Tick() {
         Vec w = demoZero2;
         w.x = b->x;
         w.z = b->z;
-        if (JObj_IsForwardDotBelowThreshold(g_carObjects[0]->GetDriver(), &v, &w) == 1)
+        if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&v, &w) == 1)
             this->reverseFlag->SetState(1);
         else this->reverseFlag->SetState(0);
     }
@@ -298,10 +299,10 @@ unsigned char DemoRace::Tick() {
             this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
                 this->flag->SetKartDriver(g_carObjects[0]->GetDriver());
-                KartMovement_ResetOnGoal(g_carObjects[0]->GetDriver());
+                g_carObjects[0]->GetDriver()->ResetOnGoal();
                 RaceSound_OnFinish(1);
             } else {
-                KartMovement_ResetOnTimeout(g_carObjects[0]->GetDriver());
+                g_carObjects[0]->GetDriver()->ResetOnTimeout();
                 RaceSound_OnFinish(0);
             }
             g_raceEnded = 1;
@@ -431,7 +432,7 @@ DemoRace::DemoRace(int demo, int record) {
         g_carObjects[0] = new clCarObject(0, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1);
     KartDriver *render = g_carObjects[0]->GetDriver();
     render->effectsEnabled = 1;
-    KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), &g_playerData);
+    g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     SetPlayerCarObject(g_carObjects[0]);
     ProcessSystemTick(0);

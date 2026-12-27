@@ -21,6 +21,7 @@
  */
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/GameIds.h"
+#include "game/types/InputManager.h"
 #include "game/clEzTop.h"
 #include "game/clMnSystem.h"
 #include "game/types/clSceneInterface.h"
@@ -360,7 +361,7 @@ const char *kEzEnemyLevelNames[3] = {"LOW", "NORMAL", "HIGH"};
 
 bool EzBrakePressed(InputPlayer *player);
 void clEzTopForText::Update() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char pressed = input->IsPressed(1);
     switch (row) {
     case ROW_STAGE:
@@ -422,7 +423,7 @@ void clEzTopForText::Update() {
         break;
     case ROW_ROUND:
         if (pressed == 1) {
-            if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(1) == 1) {
+            if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
                 roundIndex++;
                 roundIndex = WrapInRange(roundIndex, 0, 7);
             }
@@ -450,7 +451,7 @@ void clEzTopForText::Update() {
         unsigned char held;
         unsigned char down;
         InputPlayer *player;
-        player = InputMgr_GetPlayer(GetInputManager(), 0);
+        player = GetInputManager()->GetPlayer(0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
@@ -484,7 +485,7 @@ void clEzTopForText::Update() {
         unsigned char held;
         unsigned char down;
         InputPlayer *player;
-        player = InputMgr_GetPlayer(GetInputManager(), 0);
+        player = GetInputManager()->GetPlayer(0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
@@ -518,7 +519,7 @@ void clEzTopForText::Update() {
         unsigned char held;
         unsigned char down;
         InputPlayer *player;
-        player = InputMgr_GetPlayer(GetInputManager(), 0);
+        player = GetInputManager()->GetPlayer(0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);

@@ -115,10 +115,10 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
 }
 
 void clCSSceneCourceAdj::Update() {
-    if (InputMgr_GetPlayer(GetInputManager(),0)->GetAccelerator() > 0.7f) {
+    if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
         if (g_adjCourseRepeat < 0) g_adjCourseRepeat = 0;
         else if (++g_adjCourseRepeat > 20) g_adjCourseRepeat = 18;
-    } else if (InputMgr_GetPlayer(GetInputManager(),0)->GetBrake() > 0.7f) {
+    } else if (GetInputManager()->GetPlayer(0)->GetBrake() > 0.7f) {
         if (g_adjCourseRepeat > 0) g_adjCourseRepeat = 0;
         else if (--g_adjCourseRepeat < -20) g_adjCourseRepeat = -18;
     } else g_adjCourseRepeat = 0;
@@ -133,10 +133,10 @@ void clCSSceneCourceAdj::Update() {
         g_adjModelZ = 0.0f;
         return;
     }
-    if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
         if (++g_adjAxis >= 3) g_adjAxis = 0;
     } else {
-        float axis = InputMgr_GetPlayer(GetInputManager(),0)->GetSteering();
+        float axis = GetInputManager()->GetPlayer(0)->GetSteering();
         if (axis > 0.2f) {
             if (g_adjValueRepeat < 0) g_adjValueRepeat = 0;
             else if (++g_adjValueRepeat > 20) g_adjValueRepeat = 18;
@@ -148,7 +148,7 @@ void clCSSceneCourceAdj::Update() {
     float step = 0.0f;
     if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) { const float *steps = viewerSteps; step = steps[g_adjAxis]; }
     if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) { const float *steps = viewerSteps; step = -steps[g_adjAxis]; }
-    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x2000)) step *= 10.0f;
+    if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step *= 10.0f;
     if (0.0f != step) {
         switch (g_adjAxis) {
         case 0: g_adjModelX += step; break;
@@ -179,7 +179,7 @@ void clCSSceneCourceAdj::Draw() {
     if (g_adjViewerScene != 0 && g_adjViewerModel != 0) {
         if (g_adjViewerScene->Ready() == 1) {
             g_adjViewerScene->DebugFlush();
-            Object_RenderJObjTree(g_adjViewerModel, 7);
+            g_adjViewerModel->RenderJObjTree(7);
             g_adjViewerScene->Render();
         }
     }

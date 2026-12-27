@@ -52,8 +52,6 @@ void __assert(const char *file, int line, const char *cond);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 #include "game/types/mtx_fns.h"
-float *KartDriver_GetKartRootMtx(KartDriver *k);
-float *KartMovement_GetVelocityPtr(KartDriver *k);
 void DebugPrintf(const char *fmt, ...);
 int rand(void);
 }

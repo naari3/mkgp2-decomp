@@ -197,7 +197,7 @@ extern "C" {
  * the reset call instead of being substituted into its use. */
 static inline void ResetDesc(ResCtrl *rc) {
     if (rc) {
-        ResCtrl_Clear(rc);
+        rc->Clear();
     }
 }
 inline TimerDisplay::TimerDisplay(int input) {
@@ -211,26 +211,26 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.x = g_jumpDistanceHudPos[0];
     desc.y = g_jumpDistanceHudPos[1];
     desc.z = 1.0f;
-    digits[0] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[0] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = 0x1ecd;
     desc.flag = 1;
     desc.x = g_jumpDistanceHudPos[2];
     desc.y = g_jumpDistanceHudPos[3];
     desc.z = 1.0f;
-    digits[1] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[1] = desc.CreateHandle(4);
     desc.flag = 1;
     desc.x = g_jumpDistanceHudPos[4];
     desc.y = g_jumpDistanceHudPos[5];
     desc.z = 1.0f;
-    digits[2] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[2] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = 0x1b73;
     desc.flag = 1;
     desc.x = g_jumpDistanceHudPos[6];
     desc.y = g_jumpDistanceHudPos[7];
     desc.z = 1.0f;
-    digits[3] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
     int id = 0x1ecd;
@@ -243,7 +243,7 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.y = g_jumpDistanceHudPos[9];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
-    digits[4] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[4] = desc.CreateHandle(4);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
     desc.resId = tens + 0x1b73;
@@ -252,7 +252,7 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.y = g_jumpDistanceHudPos[11];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
-    digits[5] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[5] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = input % 10 + 0x1b73;
     desc.flag = 1;
@@ -260,7 +260,7 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.y = g_jumpDistanceHudPos[13];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
-    digits[6] = SpriteHandle_CreateDefault(&desc, 4);
+    digits[6] = desc.CreateHandle(4);
 }
 
 #include "game/RaceGameSetup.h"
@@ -317,7 +317,7 @@ clCGameDN::clCGameDN() {
         KartDriver *r = car->GetDriver();
         r->localPlayer = 1;
     }
-    KartMovement_EquipItem(car->GetDriver(), ITEM_DASH_KINOKO);
+    car->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     itemSlot = new ItemSelectChildSprite(0);
     itemSlot->SetItem(ITEM_DASH_KINOKO, 0);
     SetPlayerCarObject(car);
@@ -422,7 +422,7 @@ static inline float MultiplySpeed(float factor, float speed) { return factor * s
 void JumpGauge::Update(clCarObject *car) {
     if ((running || start) && car != 0) {
         Vec3c pos;
-        float *m = KartDriver_GetKartRootMtx(car->GetDriver());
+        float *m = car->GetDriver()->GetKartRootMtx();
         pos.Set(m[3], m[7], m[11]);
         if (start == 1) {
             start = 0;
@@ -476,7 +476,7 @@ void JumpGauge::Update(clCarObject *car) {
                 }
                 landed = 1;
             }
-            m = KartDriver_GetKartRootMtx(car->GetDriver());
+            m = car->GetDriver()->GetKartRootMtx();
             float x = m[3];
             float y = m[7];
             float z = m[11];
@@ -754,10 +754,10 @@ int clCGameDN::Update() {
                 ok = distance >= (float)ok;
                 if (reached != 0) {
                     hud->ShowChallengeResult(1, CalcResultText(1, ok), (int)distance);
-                    KartMovement_ResetOnGoal(car->GetDriver());
+                    car->GetDriver()->ResetOnGoal();
                 } else {
                     hud->ShowChallengeResult(0, CalcResultText(0, ok), (int)distance);
-                    KartMovement_ResetOnTimeout(car->GetDriver());
+                    car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(coinCount, reached);
                 {
@@ -910,7 +910,7 @@ void clCGameDN::HandlePhysics() {
     float goalSteer;
     float *mtx;
 
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && state < STATE_HOP) {
         steer = pad->GetSteering();
         brake = pad->GetBrake();
@@ -930,7 +930,7 @@ void clCGameDN::HandlePhysics() {
         buttons = 0;
         if (IsRaceStarted() == 1) {
             buttons = pad->GetPressed(0xE7FF);
-            if (Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) && RenderObj_UseItem(car->GetDriver(), 0, 0)) {
+            if (Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) && car->GetDriver()->UseItem(0, 0)) {
                 car->ApplyBoost(5, 3.0f);
                 itemSlot->SetItem(-1, 0);
                 SetRumbleOutput(0, 0);
@@ -946,8 +946,8 @@ void clCGameDN::HandlePhysics() {
     } else if (state == STATE_LANDED) {
         float heading;
 
-        if (KartMovement_GetVelocityMagnitude(car->GetDriver()) > speed) {
-            speed = KartMovement_GetVelocityMagnitude(car->GetDriver());
+        if (car->GetDriver()->GetVelocityMagnitude() > speed) {
+            speed = car->GetDriver()->GetVelocityMagnitude();
         }
         steer = 0.0f;
         heading = car->movement.p->yaw;
@@ -977,15 +977,15 @@ void clCGameDN::HandlePhysics() {
         goalSteer = 0.0f;
         ro = car->GetDriver();
         goal = lines[2];
-        if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
+        if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
-                if (KartMovement_GetVelocityPtr(car->GetDriver())->z > 0.0f) {
+                if (car->GetDriver()->GetVelocityPtr()->z > 0.0f) {
                     goalSteer = 0.0f;
                 }
             } else {
                 goalSteer = -0.0f;
-                if (KartMovement_GetVelocityPtr(car->GetDriver())->z < 0.0f) {
+                if (car->GetDriver()->GetVelocityPtr()->z < 0.0f) {
                     goalSteer = 0.0f;
                 }
             }
@@ -999,9 +999,9 @@ void clCGameDN::HandlePhysics() {
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
+        ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
     }
-    mtx = KartDriver_GetKartRootMtx(car->GetDriver());
+    mtx = car->GetDriver()->GetKartRootMtx();
     {
         XZ p = {0.0f, 0.0f};
 
@@ -1017,9 +1017,9 @@ static inline unsigned char IsLeaving(clCGameDN *self) {
     KartDriver *ro = self->car->GetDriver();
     GoalLine *goal = self->lines[0];
 
-    return InStartZone(KartDriver_GetKartRootMtx(ro)) == 0
+    return InStartZone(ro->GetKartRootMtx()) == 0
                ? 1
-               : (PSVECDotProduct(KartMovement_GetVelocityPtr(ro), &goal->normal) < 0.0f ? 1 : 0);
+               : (PSVECDotProduct(ro->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
 }
 
 static unsigned char AddDistance(clCGameDN *self);
@@ -1029,7 +1029,7 @@ void clCGameDN::UpdateGameplay() {
     case STATE_DRIVE:
         if (car->IsAirborne() == 1) {
             if (IsLeaving(this) != 1) {
-                float *mtx = KartDriver_GetKartRootMtx(car->GetDriver());
+                float *mtx = car->GetDriver()->GetKartRootMtx();
                 Vec pos;
                 float ground;
 
@@ -1062,9 +1062,9 @@ void clCGameDN::UpdateGameplay() {
                 if (pastGoal == 0) {
                     ro = car->GetDriver();
                     goal = lines[0];
-                    if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
-                        if (InStartZone(KartDriver_GetKartRootMtx(car->GetDriver())) == 1) {
-                            speed = KartMovement_GetVelocityMagnitude(car->GetDriver());
+                    if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+                        if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                            speed = car->GetDriver()->GetVelocityMagnitude();
                             PredictLanding();
                             introCam->state = 2;
                             state = STATE_FLIGHT;
@@ -1089,9 +1089,9 @@ void clCGameDN::UpdateGameplay() {
             if (pastGoal == 0) {
                 ro = car->GetDriver();
                 goal = lines[0];
-                if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
-                    if (InStartZone(KartDriver_GetKartRootMtx(car->GetDriver())) == 1) {
-                        speed = KartMovement_GetVelocityMagnitude(car->GetDriver());
+                if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+                    if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
+                        speed = car->GetDriver()->GetVelocityMagnitude();
                         PredictLanding();
                         introCam->state = 2;
                         state = STATE_FLIGHT;
@@ -1112,13 +1112,13 @@ void clCGameDN::UpdateGameplay() {
         KartDriver *ro = car->GetDriver();
         GoalLine *goal = lines[1];
 
-        if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
+        if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
             state = STATE_STOPPING;
         }
         break;
     }
     case STATE_STOPPING:
-        if (0.0f == KartMovement_GetVelocityMagnitude(car->GetDriver())) {
+        if (0.0f == car->GetDriver()->GetVelocityMagnitude()) {
             introCam->state = 0;
             g_raceEnded = 1;
             reached = 1;
@@ -1142,7 +1142,7 @@ static inline float DistXZ(const Vec *a, const Vec *b) {
  * stand-alone copy is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f
  * in the float pool before the caller's 6.0f) and dropped by the linker. */
 static unsigned char AddDistance(clCGameDN *self) {
-    float *mtx = KartDriver_GetKartRootMtx(self->car->GetDriver());
+    float *mtx = self->car->GetDriver()->GetKartRootMtx();
     Vec pos;
     float len;
     int shown;
@@ -1207,7 +1207,7 @@ void clCGameDN::PredictLanding() {
     land.x = sim->posXYZ.x;
     land.y = sim->posXYZ.y;
     land.z = sim->posXYZ.z;
-    m = KartDriver_GetKartRootMtx(car->GetDriver());
+    m = car->GetDriver()->GetKartRootMtx();
     root.x = m[3];
     root.y = m[7];
     root.z = m[11];

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/InputManager.h"
 #include "game/VoiceBrowser_private.h"
 #include "game/types/clJobRunner.h"
 
@@ -38,7 +39,7 @@ clLiveTest::~clLiveTest() {
 }
 
 int clLiveTest::Update() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     VoiceClip *clip = VoiceClip_Get(selection);
     float step = 0.1f * input->GetSteering();
     if (-0.025f < step && step < 0.025f)
@@ -74,7 +75,7 @@ int clLiveTest::Update() {
 
 void clLiveTest::Draw() {
     if (context) {
-        float axis = InputMgr_GetPlayer(GetInputManager(), 0)->GetSteering();
+        float axis = GetInputManager()->GetPlayer(0)->GetSteering();
         if (axis < (-0.8f))
             DrawText(context, 60, 90, 4, 1.0f, "      +++++++++++++++++++++");
         else if (axis < (-0.25f))

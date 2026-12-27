@@ -29,7 +29,7 @@ void clRsCardT1::DrawError() {
     ctrl.SetSize(640.0f, 480.0f);
     ShowFullSize(ctrl, 320.0f, 240.0f);
     ctrl.SetColor(255);
-    SpriteHandle_DrawOnce(&ctrl, 6);
+    ctrl.DrawOnce(6);
     TextManager text;
     text.SetAlign(1);
     text.font = 1;

@@ -260,9 +260,9 @@ void VSMode_Init(void* self_)
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
             g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), peer->info.classes.bytes.kart, human, -1, 1, 0);
-            KartItem_SetPlayerName(g_carObjects[i]->GetDriver(), peer->info.name);
+            g_carObjects[i]->GetDriver()->SetPlayerName(peer->info.name);
             if (g_namCamFlag)
-                KartItem_SetRankIcon(g_carObjects[i]->GetDriver(), cameraPeer);
+                g_carObjects[i]->GetDriver()->SetRankIcon(cameraPeer);
             VoiceSystem_BindKartCarObject(slot, g_carObjects[i]);
         } else {
             g_carObjects[i] = 0;
@@ -658,7 +658,7 @@ int clGameBattle::Update()
         return -2;
     }
 
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CarObject_ToggleCoinJump(GetPlayerCarObject());
     }
@@ -935,7 +935,7 @@ int clGameBattle::Update()
         Vec b = {0.0f, 0.0f, 0.0f};
         b.x = cp1[1];
         b.z = cp1[3];
-        if (JObj_IsForwardDotBelowThreshold(g_playerRenderObj, &a, &b) == 1) {
+        if (g_playerRenderObj->IsForwardDotBelowThreshold(&a, &b) == 1) {
             reverseFlag->SetState(1);
             stats = RankLog_Get();
             if (stats != 0) {
@@ -960,7 +960,7 @@ int clGameBattle::Update()
                     Vec q = {0.0f, 0.0f, 0.0f};
                     q.x = c1[1];
                     q.z = c1[3];
-                    if (JObj_IsForwardDotBelowThreshold(render, &p, &q) == 1) {
+                    if (render->IsForwardDotBelowThreshold(&p, &q) == 1) {
                         RaceVoice_TickOvertakeTimer(render->raceSlot);
                     } else {
                         RaceVoice_ResetOvertakeCountdown(render->raceSlot);

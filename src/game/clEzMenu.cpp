@@ -1,4 +1,5 @@
 #include "game/types/pmf.h"
+#include "game/types/InputManager.h"
 #include "game/InputButtons.h"
 /* The counters with every destructor inline, as in the other units that
  * own one (types/clCounters.h), and clSceneInterface without a key
@@ -228,7 +229,7 @@ void clEzMenu::TickTitleFadeIn() {
 }
 
 void clEzMenu::TickTitleWait() {
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
         fade->Set(255, 0, 22);
         sprites[18].SetCenter((Vec2f *)&menuSelectRects[selection], 1.0f);
         state = STATE_TITLE_TO_SELECT;
@@ -290,7 +291,7 @@ void clEzMenu::TickSelectFadeIn() {
 }
 
 void clEzMenu::TickSelect() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     if (input->IsPressed(INPUT_STEER_MINUS) == 1) {
         selection = 0;
     } else if (input->IsPressed(INPUT_STEER_PLUS) == 1) {
@@ -346,7 +347,7 @@ void clEzMenu::DrawSelectAndOption() {
 }
 
 void clEzMenu::TickOption() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     if (input->IsPressed(INPUT_STEER_MINUS) == 1) {
         option = 0;
     } else if (input->IsPressed(INPUT_STEER_PLUS) == 1) {
@@ -421,7 +422,7 @@ void clEzMenu::DrawOptionAndLevel() {
 }
 
 void clEzMenu::TickLevel() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     float v = input->GetSteering();
     if (v >= -1.0f && v <= -0.6666f) {
         level = 0;

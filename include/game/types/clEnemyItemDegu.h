@@ -15,7 +15,7 @@ public:
     unsigned int HasItem();
     unsigned int GetEffectCategory();
     void Cancel();
-    void SetItem(int, int);
+    void SetItem(int, unsigned char);
     unsigned char IsIdle();
     void Tick();
     inline void Equip(int);

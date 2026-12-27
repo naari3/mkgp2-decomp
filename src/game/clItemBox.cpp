@@ -77,15 +77,15 @@ void clItemBoxManager_LoadAssets(void)
 {
     if (g_itemBoxModel == 0) {
         g_itemBoxModel = new clNormal3D("item_box.dat", 1);
-        JObj_Hide(g_itemBoxModel, ResolveJointByName(g_itemBoxModel, "item_box_hahen_null1_joint"), JOBJ_HIDDEN);
-        g_itemBoxJointB = ResolveJointByName(g_itemBoxModel, "item_box_b_box_joint");
-        g_itemBoxJointA = ResolveJointByName(g_itemBoxModel, "item_box_a_box_joint");
+        g_itemBoxModel->HideJObj(g_itemBoxModel->ResolveJointByName("item_box_hahen_null1_joint"), JOBJ_HIDDEN);
+        g_itemBoxJointB = g_itemBoxModel->ResolveJointByName("item_box_b_box_joint");
+        g_itemBoxJointA = g_itemBoxModel->ResolveJointByName("item_box_a_box_joint");
         HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
     }
     if (g_itemBoxDebrisModel == 0) {
         g_itemBoxDebrisModel = new clNormal3D("item_box.dat", 0);
-        JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, "item_box_item_box_null_joint"), JOBJ_HIDDEN);
-        g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, "item_box_hahen_null1_joint");
+        g_itemBoxDebrisModel->HideJObj(g_itemBoxDebrisModel->ResolveJointByName("item_box_item_box_null_joint"), JOBJ_HIDDEN);
+        g_itemBoxDebrisJoint = g_itemBoxDebrisModel->ResolveJointByName("item_box_hahen_null1_joint");
     }
     g_itemBoxChannelB = new GXChannel(g_itemBoxJointB, HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
     g_itemBoxChannelA = new GXChannel(g_itemBoxJointA, HSD_JObjGetDObj(g_itemBoxJointA), 1, 0);
@@ -194,9 +194,9 @@ extern int clItemBoxResponder_DrawDebris(DebrisBurst *self);
 }
 
 inline void clItemBox::DrawModel() {
-    Object_SetColorAlphaOnly(g_itemBoxModel, this->scale, 0);
-    Object_SetJObjPositionXYZ(g_itemBoxModel, this->position.x, 8.0f + this->position.y, this->position.z);
-    Object_SetJObjRotationY(g_itemBoxModel, 0.017453292519943295 * (360.0f * this->rotation));
+    g_itemBoxModel->SetColorAlphaOnly(this->scale, 0);
+    g_itemBoxModel->SetJObjPositionXYZ(this->position.x, 8.0f + this->position.y, this->position.z);
+    g_itemBoxModel->SetJObjRotationY(0.017453292519943295 * (360.0f * this->rotation));
     if (g_itemBoxBoundChannel == 0) {
         g_itemBoxChannelA->PushTransform(g_itemBoxModel->GetJObjLocalMatrix());
     } else {

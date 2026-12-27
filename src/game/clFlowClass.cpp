@@ -162,7 +162,7 @@ int clFlowClass::Update() {
         break;
     }
     case STATE_SELECT: {
-        clInputInterface *player = InputMgr_GetPlayer(GetInputManager(),0);
+        clInputInterface *player = GetInputManager()->GetPlayer(0);
         if (g_gameMode != GAMEMODE_VS) {
             if (player->GetHeld(0x400)) {
                 SetRumbleMode(1,1,1);
@@ -362,7 +362,7 @@ int clFlowClass::TickConfirm() {
     AnimIds normal = {{10, 0, 5}};
     if (this->result != -1) return this->result;
     this->timeLeft -= 0.016666668f;
-    InputMgr_GetPlayer(GetInputManager(), 0);
+    GetInputManager()->GetPlayer(0);
     if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         if (MenuInput_Get()) {

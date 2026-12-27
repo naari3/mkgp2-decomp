@@ -18,9 +18,6 @@ typedef float Mtx[3][4];
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-HSD_JObj *Object_GetRootJObj(clNormal3D *);
-HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 void DebugPrintf(const char *fmt, ...);
 #include "game/types/mtx_fns.h"
 double atan2(double y, double x);

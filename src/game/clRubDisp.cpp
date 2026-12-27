@@ -45,7 +45,7 @@ struct clRubBack {
             ResCtrl rc;
             rc.resId = isEnglishVersion() == 0 ? 0x155C : 0xD7C;
             rc.SetColor(0xFFFFFF00);
-            sprite = SpriteHandle_CreateDefault(&rc, 3);
+            sprite = rc.CreateHandle(3);
         }
     }
     void Update();
@@ -80,14 +80,14 @@ clRubMark::clRubMark()
     fade1->Set(0, 0, 9);
     {
         ResCtrl rc;
-        ResCtrl_Clear(&rc);
+        rc.Clear();
         rc.SetColor(0xFFFFFF00);
         rc.resId = isEnglishVersion() == 0 ? 0x1557 : 0xD77;
-        sprites[0] = SpriteHandle_CreateDefault(&rc, 3);
-        sprites[2] = SpriteHandle_CreateDefault(&rc, 3);
+        sprites[0] = rc.CreateHandle(3);
+        sprites[2] = rc.CreateHandle(3);
         rc.mode = 3;
-        sprites[1] = SpriteHandle_CreateDefault(&rc, 3);
-        sprites[3] = SpriteHandle_CreateDefault(&rc, 3);
+        sprites[1] = rc.CreateHandle(3);
+        sprites[3] = rc.CreateHandle(3);
         for (i = 0; i < 4; i++) {
             SpriteHandle_SetActiveFlag(sprites[i], 0);
             SpriteHandle_RecomputeCull(sprites[i]);

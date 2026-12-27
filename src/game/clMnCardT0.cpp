@@ -198,7 +198,7 @@ void clMnCardT0::Update() {
 
     int saveTimer;
     clMnTaskInterface *saveTask;
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     switch (state) {
     case STATE_OPEN:
         Start();

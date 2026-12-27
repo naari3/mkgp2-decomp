@@ -2,6 +2,7 @@
  * clMapAnim (key-frame joint tracks) and clMapAnimHSD, with the course track
  * tables. Was JointTracks.cpp + TaskBuckets.cpp. */
 #include "game/types/text_word.h"
+#include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/types/clMapAnim.h"
 /* --- owned .rodata 0x803E5D38..0x803EEE30 (tools/own_data.py) --- */
@@ -748,7 +749,7 @@ static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group
     }
     cursor = first;
     for (; cursor->name; ++cursor) {
-        HSD_JObj *joint = ResolveJointByName(model, cursor->name);
+        HSD_JObj *joint = model->ResolveJointByName(cursor->name);
         if (!joint) {
             DebugPrintf("  [ Anim Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", cursor->name,
                         0x18E);
@@ -770,7 +771,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
     bucket = &buckets[group];
     cursor = binding;
     for (; cursor->name; ++cursor) {
-        HSD_JObj *joint = ResolveJointByName(model, cursor->name);
+        HSD_JObj *joint = model->ResolveJointByName(cursor->name);
         if (!joint) {
             DebugPrintf("  [ Instance Original ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n",
                         cursor->name, 0x1B1);
@@ -779,7 +780,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
         clMapAnim *task = new clMapAnim(joint, &kTrk_None);
         bucket->push_back(task);
         for (name = cursor->children; *name; ++name) {
-            HSD_JObj *child = ResolveJointByName(model, *name);
+            HSD_JObj *child = model->ResolveJointByName(*name);
             if (!child) {
                 DebugPrintf("  [ Instance ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *name, 0x1C7);
                 continue;
@@ -798,7 +799,7 @@ static void AddAnimated(clMapAnimManager *self, const char *const *animated, int
     }
     cursor = animated;
     for (; *cursor; ++cursor) {
-        HSD_JObj *joint = ResolveJointByName(model, *cursor);
+        HSD_JObj *joint = model->ResolveJointByName(*cursor);
         if (!joint) {
             DebugPrintf("  [ Anim HSD Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *cursor, 0x1ED);
             continue;

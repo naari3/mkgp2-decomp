@@ -207,8 +207,8 @@ static inline void NkSetCounter(IconSet *icons, int shown) {
     if (shown > 99) shown = 99;
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
-    ResCtrl_Clear(&icons->icons[3]);
-    ResCtrl_Clear(&icons->icons[4]);
+    icons->icons[3].Clear();
+    icons->icons[4].Clear();
     icons->icons[3].resId = tens != 0 ? tens + 0x14BA : 0x1ECD;
     icons->icons[4].resId = ones + 0x14BA;
     icons->icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
@@ -225,7 +225,7 @@ static inline void NkUpdateIcons(IconSet *icons) {
         }
     }
     for (i = 0; i < 8; i++) {
-        SpriteHandle_DrawOnce(&icons->icons[i], 0);
+        icons->icons[i].DrawOnce(0);
     }
 }
 
@@ -372,7 +372,7 @@ clCGameDK::clCGameDK() {
         r->localPlayer = 1;
     }
     SetPlayerCarObject(car);
-    KartMovement_EquipItem(car->GetDriver(), 6);
+    car->GetDriver()->EquipItem(6);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
@@ -466,7 +466,7 @@ int clCGameDK::Update()
         x34 = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    input = InputMgr_GetPlayer(GetInputManager(), 0);
+    input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
             accel = input->GetAccelerator();
@@ -488,11 +488,11 @@ int clCGameDK::Update()
         if (x38 > 0) {
             car->UpdateCamera(scene, 0);
         } else {
-            ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
+            ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
         }
     }
-    if (IsRaceStarted() == 1 && g_raceEnded != 1 && KartMovement_CanReceiveItem(car->GetDriver(), 1)) {
-        RenderObj_UseItem(car->GetDriver(), 0, 0);
+    if (IsRaceStarted() == 1 && g_raceEnded != 1 && car->GetDriver()->CanReceiveItem(1)) {
+        car->GetDriver()->UseItem(0, 0);
         NkGetRender(this)->itemResult = -1;
     }
     ClSound_UpdateListenerFromCourseCamera();
@@ -500,7 +500,7 @@ int clCGameDK::Update()
     this->input->UpdateAndCullZones_Timed();
     water->Update();
 
-    mtx = KartDriver_GetKartRootMtx(car->GetDriver());
+    mtx = car->GetDriver()->GetKartRootMtx();
     pos.x = mtx[3];
     pos.y = mtx[7];
     pos.z = mtx[11];
@@ -509,10 +509,10 @@ int clCGameDK::Update()
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
 
     {
-        ISESlot *slot = KartItem_GetCurrentISESlot(car->GetDriver());
+        ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
         NkModel *obj = slot != 0 ? (NkModel *)slot->item : 0;
         if (obj != 0 && obj->model != 0) {
-            HSD_JObj *joint = ResolveJointByName(obj->model, "item_center_joint");
+            HSD_JObj *joint = obj->model->ResolveJointByName("item_center_joint");
             if (joint != 0) {
                 HSD_JObjSetupMatrix(joint);
                 pos.x = joint->mtx[0][3];
@@ -534,7 +534,7 @@ int clCGameDK::Update()
             NkGetRender(this)->itemResult = 0;
             g_raceEnded = 1;
         } else {
-            mtx = KartDriver_GetKartRootMtx(car->GetDriver());
+            mtx = car->GetDriver()->GetKartRootMtx();
             pos.x = mtx[3];
             pos.y = mtx[7];
             pos.z = mtx[11];
@@ -604,11 +604,11 @@ int clCGameDK::Update()
                 if (x36 != 0) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
-                    KartMovement_ResetOnGoal(car->GetDriver());
+                    car->GetDriver()->ResetOnGoal();
                 } else {
                     hud->ShowChallengeResult(0, CalcResultText(0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
-                    KartMovement_ResetOnTimeout(car->GetDriver());
+                    car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(coins, x36);
                 scene->SetMode(1);

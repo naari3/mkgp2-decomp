@@ -23,8 +23,6 @@ void AISystem_RenderAll(void *, int);
 void CollisionMgr_Render(void *);
 void AutoDrive_DebugDraw();
 struct KartDriver *RaceSlot_GetDriverPtr(int);
-void KartItem_UpdateHomingMarker(struct KartDriver *);
-int KartItem_DrawHomingMarker(struct KartDriver *);
 void CoinRows_DrawTimed();
 #include "game/TransitionEffect.h"
 #include "game/ItemSelect.h"

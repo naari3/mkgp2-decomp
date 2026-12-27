@@ -4,6 +4,7 @@
 struct HSD_JObj;
 #include "game/types/AnimRow.h"
 struct Quat;
+struct Vec;
 
 /* A model loaded from a .dat archive (clNormal3D::Load). 0x5C bytes. The
  * class file is src/game/clNormal3D.cpp; the destructor there is
@@ -64,6 +65,33 @@ struct clNormal3D {
     int DriveAnimAndSkin(float frame, float speed, clNormal3D *source);
     int SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj);
     int RenderJObjEx(HSD_JObj *jobj, int mode);
+    HSD_JObj *GetFirstChildJObj(HSD_JObj *target);
+    void TranslateAndMul(float x, float y, HSD_JObj *jobj);
+    void SetColorRGBA(void *model, float r, float g, float b, float a);
+    void SetColorAlphaOnly(float a, void *model);
+    void ShowJObj(HSD_JObj *jobj, unsigned int flags);
+    void HideJObj(HSD_JObj *jobj, unsigned int flags);
+    void SetRotationQuat(float x, float y, float z);
+    void SetJObjRotationZ(float rotation);
+    void SetJObjRotationY(float rotation);
+    void SetJObjRotationX(float rotation);
+    void SetJObjScaleXYZ(float scale_x, float scale_y, float scale_z);
+    void SetJObjPositionXYZ(float position_x, float position_y, float position_z);
+    void SetJObjPositionVec(const Vec *position);
+    float GetJObjRotationY();
+    int GetJObjPositionVec(Vec *position);
+    void BlendOrCopyTimed(HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend);
+    void BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, float weight);
+    int CountJObjs(HSD_JObj *jobj, int count);
+    int StartAnim(float frame, float speed, float endFrame);
+    int Exec();
+    int SetAnimLoop(float frame, clNormal3D *source, float speed, float loopFrame, float endFrame);
+    HSD_JObj *ResolveJointByName(const char *name);
+    HSD_JObj *GetRootJObj();
+    int ClearAnimBinding();
+    int BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj);
+    int RenderJObjTree(int mode);
+    int DriveAnimMatrix();
 };
 
 #endif /* GAME_TYPES_CLNORMAL3D_H */

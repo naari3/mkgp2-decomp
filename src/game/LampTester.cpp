@@ -22,7 +22,7 @@ void clAdjustment::Update() {
     rc.x = 320.0f;
     rc.y = 240.0f;
     rc.z = 1.0f;
-    SpriteHandle_DrawOnce(&rc, 0);
+    rc.DrawOnce(0);
 }
 
 #pragma push

@@ -17,7 +17,7 @@ void clMslDisp::Update() {
         c.blendMode = 1;
         c.blendSrc = 1;
         c.blendDst = 1;
-        SpriteHandle_DrawOnce(&c, 3);
+        c.DrawOnce(3);
     }
 }
 

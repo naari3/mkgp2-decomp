@@ -276,7 +276,7 @@ int clCGameWC::Update()
         started = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    input = InputMgr_GetPlayer(GetInputManager(), 0);
+    input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
             a = input->GetAccelerator();
@@ -293,7 +293,7 @@ int clCGameWC::Update()
         if (HandleBrakeInput(holding) == 1) {
             accel = 1.0f;
         }
-        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(car->GetDriver()));
+        Mtx44_GetTranslation_RowMajor(&pos, car->GetDriver()->GetKartRootMtx());
         if (RC_InsideStartQuad(&pos, (float *)edges) == 1) {
             int yaw = car->movement->yaw;
             if (yaw < 0) {
@@ -315,7 +315,7 @@ int clCGameWC::Update()
         scene->GetEyePosition(&eye);
         scene->GetInterest(&at);
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(car->GetDriver()));
+        Mtx44_GetTranslation_RowMajor(&kartPos, car->GetDriver()->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
         Vec2_RotateY(&off, &off, 3.141592f);
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
@@ -328,13 +328,13 @@ int clCGameWC::Update()
         car->SetSpeedScale(0.5f);
         car->FrameUpdate(0);
         ChallengeGoalCamera_Update(goalCam, scene,
-                                   KartDriver_GetKartRootMtx(car->GetDriver()));
+                                   car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     {
-        float (*m)[4] = (float (*)[4])KartDriver_GetKartRootMtx(car->GetDriver());
+        float (*m)[4] = (float (*)[4])car->GetDriver()->GetKartRootMtx();
         Mtx_GetTranslation(&cur, m);
         PSVECSubtract(&cur, &prevPos, &delta);
         prevPos.x = cur.x;
@@ -352,12 +352,12 @@ int clCGameWC::Update()
     }
     if (finished == 0) {
         RCDirLine *goal;
-        Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(car->GetDriver()));
+        Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
         goal = dirLine;
         if (RC_PastGoal(&p, goal)) {
             cleared = 1;
             finished = 1;
-            KartMovement_ResetOnGoal(car->GetDriver());
+            car->GetDriver()->ResetOnGoal();
         }
     }
     scene->GetEyePosition(&g_reverseChallengeCamEye);
@@ -370,7 +370,7 @@ int clCGameWC::Update()
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 finished = 1;
-                KartMovement_ResetOnTimeout(car->GetDriver());
+                car->GetDriver()->ResetOnTimeout();
             }
         }
     }

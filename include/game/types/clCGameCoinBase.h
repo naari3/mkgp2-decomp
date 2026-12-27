@@ -18,7 +18,6 @@ struct CoinShot {
     CoinShotTrail trail[20];
 };
 
-extern "C" void Object_DtorWithGXSync(void *, int);
 
 struct clCGameCoinBase {
     virtual ~clCGameCoinBase();

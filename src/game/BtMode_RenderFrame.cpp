@@ -75,7 +75,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             if (g_taGhostCar != 0) {
                 if (!IsRaceStarted()) {
                     /* the ghost's held item stays hidden until the start */
-                    ItemObject *item = KartItem_GetCurrentISESlot(g_taGhostCar->GetDriver())->item;
+                    ItemObject *item = g_taGhostCar->GetDriver()->GetCurrentISESlot()->item;
                     if (item != 0) {
                         item->sprite.animated = 0;
                     }
@@ -107,8 +107,8 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             for (i = 0; i < 8; i++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart != 0) {
-                    KartItem_UpdateHomingMarker(kart);
-                    KartItem_DrawHomingMarker(kart);
+                    kart->UpdateHomingMarker();
+                    kart->DrawHomingMarker();
                 }
             }
             TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);

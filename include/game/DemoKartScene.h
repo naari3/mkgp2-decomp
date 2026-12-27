@@ -82,20 +82,12 @@ void SceneDrawList_Init(void);
 void ClRomTable_ClearPaths(void);
 #include "game/ItemObjectManager.h"
 void VfxSlotMgr_Init(void);
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-int clNormal3D_Exec(struct clNormal3D *self);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-void Object_DriveAnimMatrix(clNormal3D *n);
-void Object_DtorWithGXSync(void *n, int del);
-HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
 #include "game/SceneDrawList.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
 void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
 void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
-void KartDriver_RenderTimed(KartDriver *driver, int mode, int context);
-int RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
 void TornadoEffect_Dtor(TornadoEffect *t, int del);
 void DrawEffect_TickAndCull(void);

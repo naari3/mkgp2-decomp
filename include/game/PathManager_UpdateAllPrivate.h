@@ -25,9 +25,6 @@ void CommBroadcast_SetKartLap(int, signed char);
 int CommBroadcast_GetKartRankNibble(int);
 void CommBroadcast_SetKartRankNibble(int, int);
 unsigned char Math_Segment2DIntersect(float, float, float, float, float, float, float, float, float *, float *);
-int KartDriver_RecordFinishRank(KartDriver *, int);
 #include "game/KartItem.h"
 #include "game/ISESlot.h"
-void KartItem_SetGoalReached(KartDriver *, int);
-void KartMovement_SetRemainingLaps(KartDriver *, int);
 #endif

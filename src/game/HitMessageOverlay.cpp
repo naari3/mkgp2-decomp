@@ -156,7 +156,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         return 0;
     }
 
-    ResCtrl_Clear(&c);
+    c.Clear();
     c.resId = 0xC6E;
     c.blendMode = 1;
     c.blendSrc = 4;
@@ -164,28 +164,28 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
     c.SetScaleXY(0.78999996f, 0.85f);
     c.rotation = 0.017453292f * g_hitMessageSwing;
-    SpriteHandle_DrawOnce(&c, 4);
+    c.DrawOnce(4);
 
     if (g_hitMessagePhotoRes != -1) {
-        ResCtrl_Clear(&c);
+        c.Clear();
         c.resId = g_hitMessagePhotoRes;
         c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.SetScaleXY(0.56f, 0.62f);
         c.rotation = 0.017453292f * g_hitMessageSwing;
-        SpriteHandle_DrawOnce(&c, 4);
+        c.DrawOnce(4);
     }
 
     if (g_hitMessageEmblemRes != -1) {
-        ResCtrl_Clear(&c);
+        c.Clear();
         c.resId = g_hitMessageEmblemRes;
         c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.scaleY = c.scaleX = 0.9f;
         c.rotation = 0.017453292f * g_hitMessageSwing;
-        SpriteHandle_DrawOnce(&c, 4);
+        c.DrawOnce(4);
     }
 
     if (g_hitMessageNameRes != -1) {
-        ResCtrl_Clear(&c);
+        c.Clear();
         off = 0.0f;
         c.resId = g_hitMessageNameRes;
         if (g_hitMessageScaleIndex == 1) {
@@ -194,18 +194,18 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         c.Show(450.0f, off + (36.0f + (34.0f - g_hitMessageSlideTween->Value())), 1.0f);
         c.SetScale(g_hitMessageScales[g_hitMessageScaleIndex]);
         c.rotation = 0.017453292f * g_hitMessageSwing;
-        SpriteHandle_DrawOnce(&c, 4);
+        c.DrawOnce(4);
     }
 
     {
         float blink = g_hitMessageBlinkTween->Value();
         unsigned int col = (unsigned int)(255.0f * blink) | 0xFFFFFF00;
-        ResCtrl_Clear(&c);
+        c.Clear();
         c.resId = 0xC6C;
         c.Show(450.0f, 56.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
         c.SetScale(0.4f * blink + 0.8f);
         c.SetColor(col);
-        SpriteHandle_DrawOnce(&c, 4);
+        c.DrawOnce(4);
     }
     return 1;
 }

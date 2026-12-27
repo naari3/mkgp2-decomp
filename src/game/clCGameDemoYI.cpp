@@ -6,6 +6,9 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/types/KartDriver.h"
+#include "game/types/InputManager.h"
+#include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
@@ -53,19 +56,19 @@ clCGameDemoYI::clCGameDemoYI() {
     scene = new clACamera(g_demoYIDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_demoYIDatName, 0);
-    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, g_demoYIPlayerJointName);
+    joint = normal->ResolveJointByName(g_demoYIPlayerJointName);
     ProcessSystemTick(0);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
     for (int i = 0; i < 50; i++) {
         char name[0x40];
         sprintf(name, "%s_%d_joint", g_demoYICoinJointPrefix, i);
-        HSD_JObj *jobj = ResolveJointByName(normal, name);
+        HSD_JObj *jobj = normal->ResolveJointByName(name);
         if (jobj) {
             coins.entries[i].x = HSD_JObjGetTranslationX(jobj);
             coins.entries[i].y = HSD_JObjGetTranslationY(jobj);
@@ -107,7 +110,7 @@ int clCGameDemoYI::Update() {
         }
     }
     normal->SetAnimFrame(time);
-    clNormal3D_Exec(normal);
+    normal->Exec();
     DemoScene_SeekCamera(scene, time);
     scene->Tick(-1.0f);
     Vec prev;
@@ -133,7 +136,7 @@ int clCGameDemoYI::Update() {
         asin(c.x + c.y + c.z);
     }
     float speed = 0.06981111f * dist;
-    RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, speed);
+    driver->ItemStateMachine_Timed(0, 0.0f, speed);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     CoinSystem_TimedUpdate();
     Vec eye;
@@ -142,7 +145,7 @@ int clCGameDemoYI::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 0xF : -2;
 }
 
 void clCGameDemoYI::Draw() {
@@ -154,8 +157,8 @@ void clCGameDemoYI::Draw() {
         for (int k = 0; k < 4; k++) buf.rect[k] += 20.0f;
         Cull_BeginFrame(scene->GetViewMatrix_Cached(), &buf);
         SceneFog_Apply();
-        Object_RenderJObjTree(normal, 7);
-        KartDriver_RenderTimed(driver, 0, 1);
+        normal->RenderJObjTree(7);
+        driver->RenderTimed(0, 1);
         CoinRows_DrawTimed();
         Scene_DrawItemsAndFlush();
         float t = time;

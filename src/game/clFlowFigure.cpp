@@ -4,6 +4,7 @@ int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 /* Attract-mode join screen: counts the linked cabinets and waits for a coin
  * or the start button to choose solo play or the battle entry. */
 #include "game/clFlow.h"
+#include "game/types/InputManager.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
@@ -141,7 +142,7 @@ int AttractJoin_Poll(clFlowFigure *self) {
     if (self->next != -1) {
         return self->next;
     }
-    InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *player = GetInputManager()->GetPlayer(0);
     if (player->IsHeld(0x400)) {
         SetRumbleMode(1, 1, 1);
     }

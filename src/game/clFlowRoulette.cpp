@@ -182,13 +182,13 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
         }
     }
     ResCtrl local;
-    ResCtrl_Clear(&local);
+    local.Clear();
     local.resId = 0x17AB;
     local.flag = 1;
     local.x = 320.0f;
     local.y = 360.0f;
     local.z = 1.0f;
-    sprite[0] = SpriteHandle_CreateDefault(&local, 5);
+    sprite[0] = local.CreateHandle(5);
     if ((character = g_characterId) < 0 || character >= CHARA_COUNT) character = 0;
     {
         PlayerData *pd = &g_playerData;
@@ -197,7 +197,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
     }
     child.payload->SetFrontPos(346.0f, 454.0f);
     child.payload->SetFrontHandlePos(400.0f, 450.0f);
-    ResCtrl_Clear(&resource);
+    resource.Clear();
     resource.resId = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
     for (i = 0; i < 3; ++i) {

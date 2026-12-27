@@ -12,7 +12,6 @@ extern int g_tachometer_ccOffset;
 
 C_REGION_END
 #pragma cplusplus on
-extern "C" int SpriteHandle_CreateDefault(void *ctrl, int layer);
 
 #include "game/types/ResCtrl.h"
 
@@ -46,18 +45,18 @@ extern "C" int Tachometer_Init(void)
     {
         ResCtrl rc;
         rc.resId = g_tachGlyphRes[0][g_tachUnit];
-        g_tachSprites[1] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
+        g_tachSprites[1] = (unsigned int)rc.CreateHandle(4);
     }
     {
         ResCtrl rc;
         rc.resId = needle[g_tachUnit];
-        g_tachSprites[0] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
+        g_tachSprites[0] = (unsigned int)rc.CreateHandle(4);
     }
     {
         ResCtrl rc;
         rc.resId = digit[g_tachUnit];
         for (i = 2; i < 5; i++) {
-            g_tachSprites[i] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
+            g_tachSprites[i] = (unsigned int)rc.CreateHandle(4);
         }
     }
     for (i = 0; i < 5; i++) {

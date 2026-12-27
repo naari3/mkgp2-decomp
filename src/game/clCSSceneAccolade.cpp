@@ -833,8 +833,8 @@ void clCSSceneAccolade::Update() {
         this->done = 1;
         return;
     }
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
-        InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x100) ||
+        GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
         SetRumbleMode(0, 1, 1);
         hit = 1;
     }

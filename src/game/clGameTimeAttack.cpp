@@ -6,6 +6,7 @@
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
 #include "game/types/KartModelFiles.h"
+#include "game/types/InputManager.h"
 #include "game/os_time.h"
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
@@ -250,8 +251,8 @@ clGameTimeAttack::clGameTimeAttack() {
     GetStartPosition(g_taKartSlot, &startX, 0, &startY);
     g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 0, 0);
     Render_SetReady(g_carObjects[0]->GetDriver());
-    KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), &g_playerData);
-    if (CameraAvailable_Get() && !g_playerData.camera) KartItem_SetRankIcon(g_carObjects[0]->GetDriver(), 0);
+    g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
+    if (CameraAvailable_Get() && !g_playerData.camera) g_carObjects[0]->GetDriver()->SetRankIcon(0);
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
@@ -279,7 +280,7 @@ clGameTimeAttack::clGameTimeAttack() {
         g_taGhostCursor = (TaGhostFrame *)g_taGhostFileData;
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
-            KartMovement_EquipItem(g_taGhostCar->GetDriver(), 0x17);
+            g_taGhostCar->GetDriver()->EquipItem(0x17);
             ItemEffectBus_OrMask(g_taGhostCar->GetDriver()->itemBus, 0x8000000000ULL);
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
@@ -339,7 +340,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taItemUseCooldown = 0;
     g_taBoostItemsLeft = 3;
     PreloadItemResources(0x17);
-    KartMovement_EquipItem(g_carObjects[0]->GetDriver(), 0x17);
+    g_carObjects[0]->GetDriver()->EquipItem(0x17);
     g_taSound = new ItemSelectChildSprite(0);
     if (g_taSound) g_taSound->SetItem(0x117, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
@@ -433,7 +434,7 @@ clGameTimeAttack::~clGameTimeAttack()
 
 int clGameTimeAttack::Update()
 {
-    clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (g_sceneTransitionTimer > 0 && --g_sceneTransitionTimer == 0) {
         SetSyncTarget(SYNC_RACE_EXIT);
         void *stats = RankLog_Get();
@@ -470,9 +471,9 @@ int clGameTimeAttack::Update()
         started = IsRaceStarted();
         if (IsRaceStarted() == 1 && g_taBoostItemsLeft > 0) {
             KartDriver *render = (g_carObjects[0])->GetDriver();
-            if (KartMovement_GetCurrentItemId(render) != -1) {
+            if (render->GetCurrentItemId() != -1) {
                 if (!(g_carObjects[0])->IsInWarpZone()) {
-                    if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
+                    if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && render->UseItem(0, 0)) {
                         clRankLog *stats = RankLog_Get();
                         if (stats) stats->OnPlayerVictory(GetDisplayBufferIndex(), 0);
                         (g_carObjects[0])->ApplyBoost(5, 3.0f);
@@ -485,7 +486,7 @@ int clGameTimeAttack::Update()
                         g_taItemUseCooldown = 30;
                     }
                 }
-            } else KartMovement_EquipItem(render, 0x17);
+            } else render->EquipItem(0x17);
         }
     } else {
         steer = AutoDrive_CalcInput((g_carObjects[0])->GetDriver(), g_taPathManager, &accel, 0);
@@ -509,13 +510,13 @@ int clGameTimeAttack::Update()
             ++g_taGhostFrame;
             if (g_taGhostCar && g_taGhostItemUses > 0) {
                 KartDriver *render = (g_taGhostCar)->GetDriver();
-                if (KartMovement_GetCurrentItemId(render) != -1) {
+                if (render->GetCurrentItemId() != -1) {
                     if (item == 1) {
-                        RenderObj_UseItem(render, 0, 0);
+                        render->UseItem(0, 0);
                         (g_taGhostCar)->ApplyBoost(5, 3.0f);
                         --g_taGhostItemUses;
                     }
-                } else KartMovement_EquipItem(render, 0x17);
+                } else render->EquipItem(0x17);
             }
         } else if (g_taGhostCar) {
             steer = AutoDrive_CalcInput((g_taGhostCar)->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);

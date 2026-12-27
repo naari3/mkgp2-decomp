@@ -136,7 +136,7 @@ clNoDisp::clNoDisp(int layer_)
     }
     ResCtrl ctrl;
     ctrl.resId = resource;
-    sprite = SpriteHandle_CreateDefault(&ctrl, layer);
+    sprite = ctrl.CreateHandle(layer);
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_RecomputeCull(sprite);
     if (g_gameMode != GAMEMODE_VS) {

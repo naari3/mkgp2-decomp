@@ -14,7 +14,6 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
-#include "game/types/clNormal3D.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
 
@@ -105,7 +104,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBBubble\n");
     emitters = 0; count = 0; models = 0; parts = 0; rand64 = 0; rand48 = 0;
     if (root == 0) return;
-    HSD_JObj *joint = ResolveJointByName(root, sJointName);
+    HSD_JObj *joint = root->ResolveJointByName(sJointName);
     if (joint == 0) return;
     HSD_JObj *j;
     for (j = child(joint); j; j = next(j)) count++;
@@ -234,7 +233,7 @@ void clRBBubble::Draw() {
     inv[1][3] = 0.0f;
     inv[2][3] = 0.0f;
     for (i = 0; i < BUBBLE_SIZES; i++) {
-        GXChannel ch(Object_GetRootJObj(models[i]), HSD_JObjGetDObj(Object_GetRootJObj(models[i])), 0x40000000, 1);
+        GXChannel ch(models[i]->GetRootJObj(), HSD_JObjGetDObj(models[i]->GetRootJObj()), 0x40000000, 1);
         for (j = 0; j < BUBBLE_PARTICLES; j++) {
             p = &parts[j];
             if (p->type == i && Cull_SphereVisible(&p->pos, 10.0f)) {
@@ -243,7 +242,7 @@ void clRBBubble::Draw() {
                 m[0][3] = p->offset * inv[0][0] + p->pos.x;
                 m[1][3] = p->pos.y;
                 m[2][3] = p->offset * inv[2][0] + p->pos.z;
-                Object_SetColorAlphaOnly(models[i], p->alpha, 0);
+                models[i]->SetColorAlphaOnly(p->alpha, 0);
                 ch.PushTransform(m);
             }
         }

@@ -464,7 +464,7 @@ int clFlowCup::Update() {
         switch (st) {
         case -1:
             CountDown(this);
-            InputMgr_GetPlayer(GetInputManager(), 0);
+            GetInputManager()->GetPlayer(0);
             if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
                 SetRumbleMode(0, 1, 1);
                 if (MenuInput_Get() != 0) {

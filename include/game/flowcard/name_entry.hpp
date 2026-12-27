@@ -146,13 +146,13 @@ static inline void DrawKeyGroup(KeyBoard &board, int g) {
         ResCtrl rc;
         rc.resId = kg.img[n].res;
         rc.Show(kg.img[n].x, kg.img[n].y, 1.0f);
-        SpriteHandle_DrawOnce(&rc, 7);
+        rc.DrawOnce(7);
     }
     {
         ResCtrl lc;
         lc.resId = res;
         lc.Show(kg.label.x, kg.label.y, 1.0f);
-        SpriteHandle_DrawOnce(&lc, 7);
+        lc.DrawOnce(7);
     }
 }
 
@@ -614,16 +614,16 @@ inline void NameEntry::DrawKeys() {
                 rc.blendDst = 1;
                 unsigned char al = (int)(255.0f * a);
                 rc.SetColor(PackColor(255, 255, 255, al));
-                SpriteHandle_DrawOnce(&rc, 7);
+                rc.DrawOnce(7);
             }
-            ResCtrl_Clear(&rc);
+            rc.Clear();
             rc.resId = k->res;
             rc.Show(k->x, k->y, 1.0f);
             float sy = k->blink == 1 ? 1.0f : 0.25f * CardSinF(3.141592653589793 * k->t) + 1.0f;
             float sx = k->blink == 1 ? 1.0f : 0.25f * CardSinF(3.141592653589793 * k->t) + 1.0f;
             rc.scaleX = sx;
             rc.scaleY = sy;
-            SpriteHandle_DrawOnce(&rc, 7);
+            rc.DrawOnce(7);
         }
     }
 }
@@ -649,7 +649,7 @@ inline void NameEntry::Draw() {
         if (i == name.pos) {
             rc.SetColor(0xE0E020FF);
         }
-        SpriteHandle_DrawOnce(&rc, 7);
+        rc.DrawOnce(7);
     }
     DrawKeyGroups(board);
     GetFader()->Draw();

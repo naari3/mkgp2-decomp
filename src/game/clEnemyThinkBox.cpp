@@ -376,7 +376,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
         p = &g_aiPairRecords[i];
         if (p && p->driver) {
             driver = p->driver;
-            float *mtx = KartDriver_GetKartRootMtx(driver);
+            float *mtx = driver->GetKartRootMtx();
             float z, y, x;
             x = mtx[3];
             y = mtx[7];
@@ -395,7 +395,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
             for (int j = 0; j < 8; ++j) {
                 AIPairRecord *other = &g_aiPairRecords[j];
                 if (p != other && other->driver) {
-                    float *m = KartDriver_GetKartRootMtx(other->driver);
+                    float *m = other->driver->GetKartRootMtx();
                     Vec v;
                     float y = m[7], z = m[11], x = m[3];
                     v.x = x;
@@ -445,7 +445,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
     ++this->frame;
     if (maxFrames < this->frame) this->frame = maxFrames;
     KartDriver *player = this->car->GetDriver();
-    float *mtx = KartDriver_GetKartRootMtx(player);
+    float *mtx = player->GetKartRootMtx();
     float px = mtx[3], py = mtx[7], pz = mtx[11];
     int pairIndex;
     FrameUpdatePairs(pairIndex, player, px, py, pz);
@@ -461,7 +461,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         for (int i = 0; i < 8; ++i) {
             AIPairRecord *p = &g_aiPairRecords[i];
             if (p && p->driver && p->driver != player && p->catchupTimer >= 0) {
-                float *m = KartDriver_GetKartRootMtx(p->driver);
+                float *m = p->driver->GetKartRootMtx();
                 float y = m[7], x = m[3], z = m[11];
                 AIFramePosition v(x, y, z);
                 FrameVecSubtract(&v, &pos);
@@ -884,9 +884,9 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
     } else {
         Vec from;
         Vec to;
-        Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(AI_GetDriver(ctrl)), &from);
+        AI_GetDriver(ctrl)->GetJObjRootIfReady()->GetJObjPositionVec(&from);
         float yaw = AI_GetYaw(ctrl);
-        Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(self->car->GetDriver()), &to);
+        self->car->GetDriver()->GetJObjRootIfReady()->GetJObjPositionVec(&to);
         if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
             if (AI_RollItemUseProbability(rank)) {
                 use = 1;
@@ -923,7 +923,7 @@ extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
     if (record && record->driver) {
-        float *m = KartDriver_GetKartRootMtx(record->driver);
+        float *m = record->driver->GetKartRootMtx();
         float z, y, x;
         AIPairRecord *other;
         int i;
@@ -942,7 +942,7 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
         from.z = z;
         for (i = 0, other = base; i < 8; ++i, ++other) {
             if (record != other && other->driver) {
-                float *n = KartDriver_GetKartRootMtx(other->driver);
+                float *n = other->driver->GetKartRootMtx();
                 Vec to;
                 float distance;
                 float ny = n[7];
@@ -1013,8 +1013,8 @@ void clEnemyThinkBoxVSsvr::Update() {
         player = 0;
     Vec position = {0.0f, 0.0f, 0.0f};
     if (player) {
-        position.x = KartDriver_GetKartRootMtx(player)[3];
-        position.z = KartDriver_GetKartRootMtx(player)[11];
+        position.x = player->GetKartRootMtx()[3];
+        position.z = player->GetKartRootMtx()[11];
         position.y = 0.0f;
     }
     base = g_aiPairRecords;
@@ -1067,7 +1067,7 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     if (AI_HasItemBoxHit(ctrl)) {
         AI_SetItemBoxHit(ctrl, 0);
         if (AI_IsItemIdle(ctrl)) {
-            if (KartMovement_CanReceiveItem(AI_GetDriver(ctrl), 1)) {
+            if (AI_GetDriver(ctrl)->CanReceiveItem(1)) {
                 int *items = ItemList(0);
                 int *p = items;
                 int count = 0;
@@ -1166,9 +1166,9 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
                 else if (record->nearestDriver) {
                     Vec from, to;
                     float yaw;
-                    Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(AI_GetDriver(ctrl)), &from);
+                    AI_GetDriver(ctrl)->GetJObjRootIfReady()->GetJObjPositionVec(&from);
                     yaw = AI_GetYaw(ctrl);
-                    Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(record->nearestDriver), &to);
+                    record->nearestDriver->GetJObjRootIfReady()->GetJObjPositionVec(&to);
                     if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
                         if (AI_RollItemUseProbability(decisionValue)) {
                             use = 1;
@@ -1222,7 +1222,7 @@ static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, con
         if (record != other && other->driver) {
             float d;
             float px, py, pz;
-            m = KartDriver_GetKartRootMtx(other->driver);
+            m = other->driver->GetKartRootMtx();
             px = m[3];
             py = m[7];
             pz = m[11];
@@ -1252,7 +1252,7 @@ void clEnemyThinkBoxVScli::Update() {
     for (i = 0; i < 8; ++i) {
         record = &base[i];
         if (record && record->driver) {
-            float *m = KartDriver_GetKartRootMtx(record->driver);
+            float *m = record->driver->GetKartRootMtx();
             float x = m[3];
             float y = m[7];
             float z = m[11];

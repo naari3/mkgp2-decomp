@@ -203,7 +203,7 @@ extern "C++" void PathManager::RefreshFinishPositions()
     playerIdx = 0;
     do {
         if (entries[playerIdx].node >= 0) {
-            entries[playerIdx].rank = KartDriver_RecordRank(entries[playerIdx].kart);
+            entries[playerIdx].rank = entries[playerIdx].kart->RecordRank();
         }
         playerIdx++;
     } while (playerIdx < 8);
@@ -417,15 +417,15 @@ int PathManager_UpdateAll(UpdateManager *self)
                 e->lap++;
                 if (g_gameMode == GAMEMODE_VS && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,(signed char)e->lap);
                 if (e->lap >= g_totalLaps) {
-                    if (!g_playDemoActive) e->rank = KartDriver_RecordFinishRank(e->kart,1);
-                    if (e->kart->rank == 0) KartMovement_ResetOnGoal(e->kart);
-                    else KartMovement_ResetOnTimeout(e->kart);
+                    if (!g_playDemoActive) e->rank = e->kart->RecordFinishRank(1);
+                    if (e->kart->rank == 0) e->kart->ResetOnGoal();
+                    else e->kart->ResetOnTimeout();
                     if (e->item && !e->kart->localPlayer) {
                         e->item->OnFallOff();
                         CarObject_SetIsPlayer(e->item,0);
                         e->item->PlayCoinResultSE(e->rank);
                     }
-                    KartItem_SetGoalReached(e->kart,1);
+                    e->kart->SetGoalReached(1);
                 } else if (e->kart->slot >= 0 && e->kart->slot <= 3 && e->lap-1 == self->bonusLap) {
                     if (IsTimerModeEnabled() == 1) g_raceTimeRemaining += g_lapBonusTimeDelta;
                     self->bonusLap++;
@@ -438,7 +438,7 @@ int PathManager_UpdateAll(UpdateManager *self)
             else e->lapTimes[e->lap] += FRAME_TIME;
         }
         if (!e->kart->goalReached) e->rank = -1;
-        KartMovement_SetRemainingLaps(e->kart,g_totalLaps-e->lap);
+        e->kart->SetRemainingLaps(g_totalLaps-e->lap);
         e->previous[0] = *e->px;
         e->previous[1] = *e->py;
         e->previous[2] = *e->pz;
@@ -493,7 +493,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                     if (rank < e->rank) e->rankImproved = 1; else e->rankImproved = 0;
                     e->rank = rank;
                     e->kart->rank = rank;
-                } else if (g_playDemoActive) e->rank = KartDriver_RecordFinishRank(e->kart,1);
+                } else if (g_playDemoActive) e->rank = e->kart->RecordFinishRank(1);
             }
         }
     }
@@ -609,7 +609,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, v
         e->lapTimes[i] = 0.0f;
     }
     if (kart != 0) {
-        KartItem_SetParticipantIndex((struct KartDriver *)kart, slot); /* kart comes in as a void * (FPfPfPfPvPvi) */
+        ((struct KartDriver *)kart)->SetParticipantIndex(slot); /* kart comes in as a void * (FPfPfPfPvPvi) */
     }
     return slot;
 }

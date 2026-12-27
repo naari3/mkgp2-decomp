@@ -49,12 +49,12 @@ clCoinDisp::clCoinDisp(int layer_)
         {
             ResCtrl a;
             a.resId = 0xBD4;
-            sprites[4] = SpriteHandle_CreateDefault(&a, layer);
+            sprites[4] = a.CreateHandle(layer);
         }
         {
             ResCtrl b;
             b.resId = 0xBD5;
-            sprites[5] = SpriteHandle_CreateDefault(&b, layer);
+            sprites[5] = b.CreateHandle(layer);
         }
     } else {
         sprites[4] = 0;
@@ -63,18 +63,18 @@ clCoinDisp::clCoinDisp(int layer_)
     {
         ResCtrl c;
         c.resId = 0xB73;
-        sprites[0] = SpriteHandle_CreateDefault(&c, layer);
+        sprites[0] = c.CreateHandle(layer);
     }
     {
         ResCtrl d;
         d.resId = 0xB74;
-        sprites[1] = SpriteHandle_CreateDefault(&d, layer);
+        sprites[1] = d.CreateHandle(layer);
     }
     {
         ResCtrl e;
         e.resId = 0xB69;
-        sprites[2] = SpriteHandle_CreateDefault(&e, layer);
-        sprites[3] = SpriteHandle_CreateDefault(&e, layer);
+        sprites[2] = e.CreateHandle(layer);
+        sprites[3] = e.CreateHandle(layer);
     }
     for (int i = 0; i < 6; i++) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);

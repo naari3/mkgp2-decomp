@@ -75,7 +75,7 @@ void clMapEffectParts::Enable(bool) {}
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D(sModelName, 0);
-    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     markers = (DKBirdMarker *)AllocArray(sizeof(DKBirdMarker) * 3);
     markers[0].state = DKBIRD_WAIT;
     markers[1].state = DKBIRD_WAIT;
@@ -97,9 +97,9 @@ void clDKBirdB::Update() {
     for (i = 0; i < 8; i++) {
         kart = RaceSlot_GetDriverPtr(i);
         if (kart && kart->localPlayer) {
-            kp.x = KartDriver_GetKartRootMtx(kart)[3];
-            kp.y = KartDriver_GetKartRootMtx(kart)[7];
-            kp.z = KartDriver_GetKartRootMtx(kart)[11];
+            kp.x = kart->GetKartRootMtx()[3];
+            kp.y = kart->GetKartRootMtx()[7];
+            kp.z = kart->GetKartRootMtx()[11];
             for (i = 0; i < 3; i++) {
                 PSVECSubtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
@@ -139,10 +139,10 @@ void clDKBirdB::Draw() {
     for (i = 0; i < 3; i++) {
         if (markers[i].state == DKBIRD_FLY && Cull_SphereVisible(&markers[i].pos, 30.0f)) {
             model->SetAnimFrame(markers[i].frame);
-            clNormal3D_Exec(model);
-            Object_SetJObjPositionVec(model, &markers[i].pos);
-            Object_SetJObjRotationY(model, markers[i].rotY);
-            Object_RenderJObjTree(model, 7);
+            model->Exec();
+            model->SetJObjPositionVec(&markers[i].pos);
+            model->SetJObjRotationY(markers[i].rotY);
+            model->RenderJObjTree(7);
         }
     }
 }

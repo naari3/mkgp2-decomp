@@ -48,16 +48,15 @@ extern "C" {
 
 /* 0x8003DCD4: true if the XZ angle between the object's forward axis and
  * from->to is wider than the (-0.4f) cosine threshold. */
-int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec *from, Vec *to)
-{
+unsigned char KartDriver::IsForwardDotBelowThreshold(Vec *from, Vec *to) {
     float *m;
     Vec fwd;
     Vec dir;
 
-    if (o->model == 0 || o->driver == 0) {
+    if (model == 0 || driver == 0) {
         m = 0;
     } else {
-        m = *o->model->GetJObjLocalMatrix();
+        m = *model->GetJObjLocalMatrix();
     }
     fwd.x = m[2];
     fwd.y = 0.0f;
@@ -79,35 +78,34 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec *from, Vec *to)
 /* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
  * joint for the shot (banana, poison banana, dash mushroom or killer) and
  * hide the other three. */
-int JObj_SetExpressionByIndex(KartDriver *self, int index)
-{
-    if (self->accessory == 0) {
+int KartDriver::SetExpressionByIndex(int index) {
+    if (accessory == 0) {
         return 0;
     }
     switch (index) {
     case 0:
-        if (self->bazookaBananaJoint) JObj_Show(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
-        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
+        if (bazookaBananaJoint) accessory->ShowJObj(bazookaBananaJoint, JOBJ_HIDDEN);
+        if (bazookaPoisonBananaJoint) accessory->HideJObj(bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (bazookaDashMushroomJoint) accessory->HideJObj(bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (bazookaKillerJoint) accessory->HideJObj(bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     case 1:
-        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaPoisonBananaJoint) JObj_Show(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
-        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
+        if (bazookaBananaJoint) accessory->HideJObj(bazookaBananaJoint, JOBJ_HIDDEN);
+        if (bazookaPoisonBananaJoint) accessory->ShowJObj(bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (bazookaDashMushroomJoint) accessory->HideJObj(bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (bazookaKillerJoint) accessory->HideJObj(bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     case 2:
-        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaDashMushroomJoint) JObj_Show(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
-        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
+        if (bazookaBananaJoint) accessory->HideJObj(bazookaBananaJoint, JOBJ_HIDDEN);
+        if (bazookaPoisonBananaJoint) accessory->HideJObj(bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (bazookaDashMushroomJoint) accessory->ShowJObj(bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (bazookaKillerJoint) accessory->HideJObj(bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     default:
-        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
-        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
-        if (self->bazookaKillerJoint) JObj_Show(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
+        if (bazookaBananaJoint) accessory->HideJObj(bazookaBananaJoint, JOBJ_HIDDEN);
+        if (bazookaPoisonBananaJoint) accessory->HideJObj(bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (bazookaDashMushroomJoint) accessory->HideJObj(bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (bazookaKillerJoint) accessory->ShowJObj(bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     }
     return 1;
@@ -197,57 +195,56 @@ static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Ve
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
 
-int AnimState_UpdateEquipped(KartDriver *kart)
-{
+int KartDriver::UpdateEquipped() {
     float (*bodyMtx)[4];
     HSD_JObj *jobj;
     Mtx m;
 
-    if (kart->accessory == 0) {
+    if (this->accessory == 0) {
         return 0;
     }
-    jobj = kart->handNull;
+    jobj = this->handNull;
     if (jobj == 0) {
         return 0;
     }
-    if (kart->showAccessory == 0) {
+    if (this->showAccessory == 0) {
         return 0;
     }
     bodyMtx = jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
-    if (kart->spinFrame >= 0) {
+    if (this->spinFrame >= 0) {
         Mtx rot;
 
-        PSMTXCopy(kart->matrixSource, m);
+        PSMTXCopy(this->matrixSource, m);
         m[0][3] = m[1][3] = m[2][3] = 0.0f;
-        PSMTXRotRad(rot, 'Y', 0.017453292f * -kart->spinAngle);
+        PSMTXRotRad(rot, 'Y', 0.017453292f * -this->spinAngle);
         PSMTXConcat(rot, m, m);
-        if (kart->spinFrame > 1 && kart->spinFrame < 11) {
-            if ((kart->spinAngle += 20.0f) >= 200.0f) {
-                kart->spinAngle = 200.0f;
+        if (this->spinFrame > 1 && this->spinFrame < 11) {
+            if ((this->spinAngle += 20.0f) >= 200.0f) {
+                this->spinAngle = 200.0f;
             }
-        } else if (kart->spinFrame > 26 && kart->spinFrame < 40) {
-            if ((kart->spinAngle -= 14.285714f) <= 0.0f) {
-                kart->spinAngle = 0.0f;
+        } else if (this->spinFrame > 26 && this->spinFrame < 40) {
+            if ((this->spinAngle -= 14.285714f) <= 0.0f) {
+                this->spinAngle = 0.0f;
             }
         }
-        kart->spinFrame++;
+        this->spinFrame++;
     } else {
-        PSMTXCopy(kart->matrixSource, m);
+        PSMTXCopy(this->matrixSource, m);
     }
     m[0][3] = bodyMtx[0][3];
     m[1][3] = bodyMtx[1][3];
     m[2][3] = bodyMtx[2][3];
-    Object_BindMatrixSource(kart->accessory, m, 0);
-    Object_DriveAnimMatrix(kart->accessory);
-    if (kart->equipTimer != 0) {
-        kart->equipTimer--;
-        if (kart->equipTimer == 0) {
-            ClearCurrentItem(kart);
-            kart->currentState = 0;
-            kart->animLoop = 1;
-            kart->returnBlend = 1.2f;
+    this->accessory->BindMatrixSource(m, 0);
+    this->accessory->DriveAnimMatrix();
+    if (this->equipTimer != 0) {
+        this->equipTimer--;
+        if (this->equipTimer == 0) {
+            ClearCurrentItem(this);
+            this->currentState = 0;
+            this->animLoop = 1;
+            this->returnBlend = 1.2f;
         }
-        if (kart->equipTimer == 30) {
+        if (this->equipTimer == 30) {
             int id = 0;
             int alias = 0xFF;
             ItemObject *obj;
@@ -255,21 +252,21 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             Vec pos;
             Vec dir;
 
-            if (kart->currentItemId == ITEM_BANANA_HOU_2) {
+            if (this->currentItemId == ITEM_BANANA_HOU_2) {
                 id = 0x35;
                 alias = 0x35;
-            } else if (kart->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
+            } else if (this->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
                 id = 0x36;
                 alias = 0x36;
-            } else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
+            } else if (this->currentItemId == ITEM_KINOKO_HOU_2) {
                 id = 0x49;
                 alias = 0x49;
-            } else if (kart->currentItemId == ITEM_KILLER_2) {
+            } else if (this->currentItemId == ITEM_KILLER_2) {
                 id = 0x70;
                 alias = 0x70;
             }
             obj = ItemObject_SpawnWithAlias(id, alias);
-            jobj = kart->bazookaItemJoint;
+            jobj = this->bazookaItemJoint;
             muzzleMtx = jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
             Mtx_GetTranslation(&pos, muzzleMtx);
             dir.x = m[0][2];
@@ -278,10 +275,10 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             PSVECNormalize(&dir, &dir);
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_SetDirection(obj, dir);
-            ItemObject_SetOwner(obj, kart->contextSlot, kart);
-            if (kart->itemKind == ITEMTARGET_RANGED && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
-                RearTargetPicker_GetTarget(kart->effectState) != 0) {
-                ItemObject_SetHomingTarget(obj, RearTargetPicker_GetTarget(kart->effectState)->kart);
+            ItemObject_SetOwner(obj, this->contextSlot, this);
+            if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->effectState != 0 &&
+                RearTargetPicker_GetTarget(this->effectState) != 0) {
+                ItemObject_SetHomingTarget(obj, RearTargetPicker_GetTarget(this->effectState)->kart);
             }
         }
     }
@@ -342,7 +339,6 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 #include "game/types/KartHelper.h"
 
 
-unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack); /* defined further down in this file */
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
  * with five the state machine no longer auto-inlines this handler. The
@@ -354,27 +350,26 @@ unsigned char RenderObj_UseItem(struct KartDriver *kart, unsigned char force, un
  * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
 
-int ItemHandler_Star(KartDriver *kart, int buttons)
-{
-    KARTITEM_ASSERT(kart != 0);
+int KartDriver::HandleStar(int buttons) {
+    KARTITEM_ASSERT(this != 0);
     KARTITEM_ASSERT(buttons != 0);
-    KARTITEM_ASSERT(kart->starTime >= 0.0f);
-    KARTITEM_ASSERT(kart->itemResult >= 0);
-    KARTITEM_ASSERT(kart->starLocked <= 1);
-    if (kart->starLocked == 1) {
+    KARTITEM_ASSERT(this->starTime >= 0.0f);
+    KARTITEM_ASSERT(this->itemResult >= 0);
+    KARTITEM_ASSERT(this->starLocked <= 1);
+    if (this->starLocked == 1) {
         return;
     }
     if (Input_IsItemButtonPressed(buttons)) {
-        RenderObj_UseItem(kart, 0, 0);
+        UseItem(0, 0);
     }
-    if (kart->itemResult > 10000) {
-        if (--kart->itemResult == 10000) {
-            kart->seSlots[kart->currentISESlot]->StopEffect(0, 1);
+    if (this->itemResult > 10000) {
+        if (--this->itemResult == 10000) {
+            this->seSlots[this->currentISESlot]->StopEffect(0, 1);
         }
     }
-    if ((kart->starTime -= 1.0f) < 0.0f) {
-        ClearCurrentItem(kart);
-        kart->hitDir = 0;
+    if ((this->starTime -= 1.0f) < 0.0f) {
+        ClearCurrentItem(this);
+        this->hitDir = 0;
     }
     return 1;
 }
@@ -386,33 +381,32 @@ int ItemHandler_Star(KartDriver *kart, int buttons)
 #include "game/types/KartHelper.h"
 
 
-int KartItem_TickEffectStage_a(KartDriver *kart)
-{
-    if (kart->stageTimer <= 0.0f) {
+int KartDriver::TickEffectStage_a() {
+    if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
-        if (kart->stageLength < 0.0f) {
-            if (kart->effectState != 0 && RearTargetPicker_GetTarget(kart->effectState) != 0) {
-                scale = RearTargetPicker_GetTarget(kart->effectState)->side;
-                kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(kart->effectState)->kart, kart);
+        if (this->stageLength < 0.0f) {
+            if (this->effectState != 0 && RearTargetPicker_GetTarget(this->effectState) != 0) {
+                scale = RearTargetPicker_GetTarget(this->effectState)->side;
+                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(this->effectState)->kart, this);
             }
         } else {
-            scale = kart->stageLength;
+            scale = this->stageLength;
         }
-        kart->animFrame = 30.0f * scale + kart->dt;
-        kart->seSlots[kart->currentISESlot]->StopEffect(0, 1);
+        this->animFrame = 30.0f * scale + this->dt;
+        this->seSlots[this->currentISESlot]->StopEffect(0, 1);
     }
-    kart->stageTimer = kart->stageTimer + kart->dt;
-    if (kart->stageTimer >= 26.0f && kart->stageArmed == 1) {
-        kart->stageArmed = 0;
-        if (kart->itemResult > 0 && --kart->itemResult == 0) {
-            ClearCurrentItem(kart);
-            kart->frameEnd = 2.0f + kart->animFrame;
+    this->stageTimer = this->stageTimer + this->dt;
+    if (this->stageTimer >= 26.0f && this->stageArmed == 1) {
+        this->stageArmed = 0;
+        if (this->itemResult > 0 && --this->itemResult == 0) {
+            ClearCurrentItem(this);
+            this->frameEnd = 2.0f + this->animFrame;
         }
     }
-    if (kart->stageTimer >= 29.0f && kart->itemResult != 0) {
-        kart->stageArmed = 1;
-        kart->stageTimer = 0.0f;
+    if (this->stageTimer >= 29.0f && this->itemResult != 0) {
+        this->stageArmed = 1;
+        this->stageTimer = 0.0f;
     }
     return 1;
 }
@@ -424,21 +418,20 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-int ItemHandler_Shell(KartDriver *kart)
-{
-    if (kart->animFrame < 10.0f) {
-        kart->animFrame = kart->animFrame + kart->dt;
-        if (kart->animFrame >= 10.0f) {
-            kart->stageTimer = 0.0f;
+int KartDriver::HandleShell() {
+    if (this->animFrame < 10.0f) {
+        this->animFrame = this->animFrame + this->dt;
+        if (this->animFrame >= 10.0f) {
+            this->stageTimer = 0.0f;
         }
         return 1;
     }
-    if (kart->stageTimer <= 0.0f) {
+    if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
-        if (kart->stageLength < 0.0f) {
-            if (kart->effectState != 0 && RearTargetPicker_GetTarget(kart->effectState) != 0) {
-                int rank = RearTargetPicker_GetTarget(kart->effectState)->side;
+        if (this->stageLength < 0.0f) {
+            if (this->effectState != 0 && RearTargetPicker_GetTarget(this->effectState) != 0) {
+                int rank = RearTargetPicker_GetTarget(this->effectState)->side;
 
                 if (rank == 1) {
                     rank = 2;
@@ -448,22 +441,22 @@ int ItemHandler_Shell(KartDriver *kart)
                 scale = rank;
             }
         } else {
-            scale = kart->stageLength;
+            scale = this->stageLength;
         }
-        kart->animFrame = 20.0f * scale + 10.0f + kart->dt;
-        kart->seSlots[kart->currentISESlot]->StopEffect(0, 1);
+        this->animFrame = 20.0f * scale + 10.0f + this->dt;
+        this->seSlots[this->currentISESlot]->StopEffect(0, 1);
     }
-    kart->stageTimer = kart->stageTimer + kart->dt;
-    if (kart->stageTimer >= 16.0f && kart->stageArmed == 1) {
-        kart->stageArmed = 0;
-        if (kart->itemResult > 0 && --kart->itemResult == 0) {
-            ClearCurrentItem(kart);
-            kart->frameEnd = 2.0f + kart->animFrame;
+    this->stageTimer = this->stageTimer + this->dt;
+    if (this->stageTimer >= 16.0f && this->stageArmed == 1) {
+        this->stageArmed = 0;
+        if (this->itemResult > 0 && --this->itemResult == 0) {
+            ClearCurrentItem(this);
+            this->frameEnd = 2.0f + this->animFrame;
         }
     }
-    if (kart->stageTimer >= 19.0f && kart->itemResult != 0) {
-        kart->stageArmed = 1;
-        kart->stageTimer = 0.0f;
+    if (this->stageTimer >= 19.0f && this->itemResult != 0) {
+        this->stageArmed = 1;
+        this->stageTimer = 0.0f;
     }
     return 1;
 }
@@ -478,47 +471,46 @@ int ItemHandler_Shell(KartDriver *kart)
 
 
 
-int KartItem_TickEffectStage_b(KartDriver *kart)
-{
-    if (kart->stageTimer <= 0.0f) {
+int KartDriver::TickEffectStage_b() {
+    if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
-        if (kart->stageLength < 0.0f) {
-            if (kart->effectState != 0 && RearTargetPicker_GetTarget(kart->effectState) != 0) {
-                scale = RearTargetPicker_GetTarget(kart->effectState)->side;
+        if (this->stageLength < 0.0f) {
+            if (this->effectState != 0 && RearTargetPicker_GetTarget(this->effectState) != 0) {
+                scale = RearTargetPicker_GetTarget(this->effectState)->side;
             }
         } else {
-            scale = kart->stageLength;
+            scale = this->stageLength;
         }
-        kart->animFrame = 20.0f * scale + kart->dt;
-        kart->seSlots[kart->currentISESlot]->StopEffect(0, 1);
+        this->animFrame = 20.0f * scale + this->dt;
+        this->seSlots[this->currentISESlot]->StopEffect(0, 1);
     }
-    kart->stageTimer = kart->stageTimer + kart->dt;
-    if (kart->stageTimer >= 13.0f && kart->stageArmed == 1) {
-        kart->stageArmed = 0;
-        if (kart->currentItemId == ITEM_PIKOPIKO_HAMMER || kart->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
+    this->stageTimer = this->stageTimer + this->dt;
+    if (this->stageTimer >= 13.0f && this->stageArmed == 1) {
+        this->stageArmed = 0;
+        if (this->currentItemId == ITEM_PIKOPIKO_HAMMER || this->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
             float *mtx;
             Vec pos;
 
             SoundMgr_PlaySE(0xC0);
-            if (kart->model == 0 || kart->driver == 0) {
+            if (this->model == 0 || this->driver == 0) {
                 mtx = 0;
             } else {
-                mtx = *kart->model->GetJObjLocalMatrix();
+                mtx = *this->model->GetJObjLocalMatrix();
             }
             pos.x = mtx[3];
             pos.y = mtx[7];
             pos.z = mtx[11];
             SoundMgr_SetPos(0xC0, &pos);
         }
-        if (kart->itemResult > 0 && --kart->itemResult == 0) {
-            ClearCurrentItem(kart);
-            kart->frameEnd = 2.0f + kart->animFrame;
+        if (this->itemResult > 0 && --this->itemResult == 0) {
+            ClearCurrentItem(this);
+            this->frameEnd = 2.0f + this->animFrame;
         }
     }
-    if (kart->stageTimer >= 19.0f && kart->itemResult != 0) {
-        kart->stageArmed = 1;
-        kart->stageTimer = 0.0f;
+    if (this->stageTimer >= 19.0f && this->itemResult != 0) {
+        this->stageArmed = 1;
+        this->stageTimer = 0.0f;
     }
     return 1;
 }
@@ -530,25 +522,24 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-int KartItem_TickStunStateMachine(KartDriver *kart)
-{
-    int slot = kart->currentISESlot;
+int KartDriver::TickStunStateMachine() {
+    int slot = this->currentISESlot;
 
     if (slot == -1) {
         return 0;
     }
-    if (kart->effectPhase == 0 && kart->animFrame >= 14.0f) {
-        kart->seSlots[slot]->StopEffect(0, 1);
-        kart->effectPhase = 1;
+    if (this->effectPhase == 0 && this->animFrame >= 14.0f) {
+        this->seSlots[slot]->StopEffect(0, 1);
+        this->effectPhase = 1;
     }
-    if (kart->itemResult != 0 && kart->animFrame >= 190.0f) {
-        kart->animFrame = 10.0f;
-        kart->itemResult--;
+    if (this->itemResult != 0 && this->animFrame >= 190.0f) {
+        this->animFrame = 10.0f;
+        this->itemResult--;
     }
-    if (kart->effectPhase == 1 && kart->animFrame >= 200.0f) {
-        kart->seSlots[kart->currentISESlot]->SetItemLaunch(1);
-        kart->effectPhase = 2;
-        ClearCurrentItem(kart);
+    if (this->effectPhase == 1 && this->animFrame >= 200.0f) {
+        this->seSlots[this->currentISESlot]->SetItemLaunch(1);
+        this->effectPhase = 2;
+        ClearCurrentItem(this);
     }
     return 1;
 }
@@ -562,44 +553,43 @@ int KartItem_TickStunStateMachine(KartDriver *kart)
 
 
 
-int KartItem_TickTrailingFx(KartDriver *kart)
-{
-    int slot = kart->currentISESlot;
+int KartDriver::TickTrailingFx() {
+    int slot = this->currentISESlot;
     int se;
 
     if (slot == -1) {
         return 0;
     }
-    if (kart->effectPhase == 0 && kart->animFrame >= 5.0f) {
-        kart->seSlots[slot]->StartCleanup(5);
-        kart->effectPhase = 1;
+    if (this->effectPhase == 0 && this->animFrame >= 5.0f) {
+        this->seSlots[slot]->StartCleanup(5);
+        this->effectPhase = 1;
     }
-    se = ((kart->raceSlot & 0xF) << 27) | 0xB3;
-    if (kart->effectPhase == 1) {
+    se = ((this->raceSlot & 0xF) << 27) | 0xB3;
+    if (this->effectPhase == 1) {
         float *mtx;
         Vec pos;
 
         if (!SoundMgr_IsActive(se)) {
             SoundMgr_PlaySE(se);
         }
-        if (kart->model == 0 || kart->driver == 0) {
+        if (this->model == 0 || this->driver == 0) {
             mtx = 0;
         } else {
-            mtx = *kart->model->GetJObjLocalMatrix();
+            mtx = *this->model->GetJObjLocalMatrix();
         }
         pos.x = mtx[3];
         pos.y = mtx[7];
         pos.z = mtx[11];
         SoundMgr_SetPos(se, &pos);
     }
-    if (kart->itemResult != 0 && kart->animFrame >= 85.0f) {
-        kart->animFrame = 15.0f;
-        kart->itemResult--;
+    if (this->itemResult != 0 && this->animFrame >= 85.0f) {
+        this->animFrame = 15.0f;
+        this->itemResult--;
     }
-    if (kart->effectPhase == 1 && kart->animFrame >= 85.0f) {
-        kart->seSlots[kart->currentISESlot]->SetItemLaunch(1);
-        kart->effectPhase = 2;
-        ClearCurrentItem(kart);
+    if (this->effectPhase == 1 && this->animFrame >= 85.0f) {
+        this->seSlots[this->currentISESlot]->SetItemLaunch(1);
+        this->effectPhase = 2;
+        ClearCurrentItem(this);
         SoundMgr_Stop(se);
     }
     return 1;
@@ -612,22 +602,21 @@ int KartItem_TickTrailingFx(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
-{
-    if (kart->currentISESlot == -1) {
+int KartDriver::CleanupItem(int cleanupMode) {
+    if (this->currentISESlot == -1) {
         return 0;
     }
-    if (kart->animFrame >= 9.0f) {
-        if (kart->iseActive == 1) {
-            if (kart->itemKind == ITEMTARGET_RANGED && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
-                RearTargetPicker_GetTarget(kart->effectState) != 0) {
-                kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(kart->effectState)->kart, kart);
-                RaceVoice_SetHomingTarget(kart->raceSlot, RearTargetPicker_GetTarget(kart->effectState)->kart->raceSlot);
+    if (this->animFrame >= 9.0f) {
+        if (this->iseActive == 1) {
+            if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->effectState != 0 &&
+                RearTargetPicker_GetTarget(this->effectState) != 0) {
+                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(RearTargetPicker_GetTarget(this->effectState)->kart, this);
+                RaceVoice_SetHomingTarget(this->raceSlot, RearTargetPicker_GetTarget(this->effectState)->kart->raceSlot);
             }
-            kart->seSlots[kart->currentISESlot]->StartCleanup(cleanupMode);
+            this->seSlots[this->currentISESlot]->StartCleanup(cleanupMode);
         }
-        kart->iseActive = 0;
-        ClearCurrentItem(kart);
+        this->iseActive = 0;
+        ClearCurrentItem(this);
     }
     return 1;
 }
@@ -637,22 +626,21 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 #include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
-void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int itemId)
-{
+void KartDriver::BroadcastParamToCarAndISE(int itemId) {
     clCarObject *car = GetPlayerCarObject();
     clRubStar *target;
 
     if (car != 0) {
         target = car->GetDriver()->rubStar;
         if (target != 0) {
-            target->OnItem(itemId, item);
+            target->OnItem(itemId, this);
         }
     }
-    if (item->localPlayer && item->rubDisp != 0) {
-        if (item->rubDispId == -1) {
-            item->rubDisp->Show(itemId);
+    if (this->localPlayer && this->rubDisp != 0) {
+        if (this->rubDispId == -1) {
+            this->rubDisp->Show(itemId);
         }
-        item->rubDispId = itemId;
+        this->rubDispId = itemId;
     }
 }
 
@@ -660,46 +648,40 @@ void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int itemId)
  * Small KartItem / RenderObj field accessors, 0x8003F364..0x8003F418.
  */
 
-void RenderObj_ToggleLapSegment(KartDriver *obj, int segment)
-{
+void KartDriver::ToggleLapSegment(int segment) {
     if (segment == -1) {
-        obj->lapSegment = (obj->lapSegment + 1) % 2;
+        lapSegment = (lapSegment + 1) % 2;
     } else {
-        obj->lapSegment = segment;
+        lapSegment = segment;
     }
 }
 
-void KartItem_SetRankIcon(KartDriver *obj, int value)
-{
-    obj->rankIcon = value;
+void KartDriver::SetRankIcon(int value) {
+    rankIcon = value;
 }
 
-void KartItem_SetPlayerName(KartDriver *obj, unsigned short *src)
-{
+void KartDriver::SetPlayerName(unsigned short *src) {
     if (src == 0) {
-        obj->playerName[0] = 0;
+        playerName[0] = 0;
         return;
     }
-    for (int i = 0; i < 5; i++) obj->playerName[i] = src[i];
-    obj->playerName[5] = 0;
+    for (int i = 0; i < 5; i++) playerName[i] = src[i];
+    playerName[5] = 0;
 }
 
-void KartItem_SetGoalReached(KartDriver *obj, unsigned char value)
-{
-    obj->goalReached = value;
+void KartDriver::SetGoalReached(unsigned char value) {
+    goalReached = value;
 }
 
-void *KartItem_GetCurrentISESlot(KartDriver *obj)
-{
-    if (obj->currentISESlot < 0) {
+ISESlot *KartDriver::GetCurrentISESlot() {
+    if (currentISESlot < 0) {
         return 0;
     }
-    return obj->seSlots[obj->currentISESlot];
+    return seSlots[currentISESlot];
 }
 
-void KartItem_SetParticipantIndex(KartDriver *obj, int value)
-{
-    obj->participantIndex = value;
+void KartDriver::SetParticipantIndex(int value) {
+    participantIndex = value;
 }
 
 /*
@@ -707,63 +689,63 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
  */
 
 
-int KartDriver_RecordRank(KartDriver *kart) {
-    if (kart->rankFixed == 1) {
-        return kart->rank;
+int KartDriver::RecordRank() {
+    if (rankFixed == 1) {
+        return rank;
     }
-    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, (struct RankSlotName *)kart->playerName, 0, 0,
-                                             kart->rankIcon, 1, 0.0f, 0.0f, kart->rank);
-    kart->rankFixed = 1;
-    return kart->rank;
+    rank = RankSlot_AppendOrUpdate(localPlayer, slot, chara, (struct RankSlotName *)playerName, 0, 0,
+                                             rankIcon, 1, 0.0f, 0.0f, rank);
+    rankFixed = 1;
+    return rank;
 }
 
-int KartDriver_RecordFinishRank(KartDriver *kart, unsigned char finished) {
-    if (kart->rankFixed == 1) {
-        return kart->rank;
+int KartDriver::RecordFinishRank(unsigned char finished) {
+    if (rankFixed == 1) {
+        return rank;
     }
-    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, (struct RankSlotName *)kart->playerName, 0, 0,
-                                             kart->rankIcon, finished, 0.0f, 0.0f, -1);
-    kart->rankFixed = 1;
-    return kart->rank;
+    rank = RankSlot_AppendOrUpdate(localPlayer, slot, chara, (struct RankSlotName *)playerName, 0, 0,
+                                             rankIcon, finished, 0.0f, 0.0f, -1);
+    rankFixed = 1;
+    return rank;
 }
 
 #include "game/types/KartDriver.h"
 
 /* The kart's movement side is the KartDriver itself. */
 
-void KartMovement_SetRemainingLaps(KartDriver *km, int laps) {
-    km->lap = (laps < 0) ? 0 : laps;
+void KartDriver::SetRemainingLaps(int laps) {
+    lap = (laps < 0) ? 0 : laps;
 }
 
 
-float KartMovement_GetVelocityMagnitude(KartDriver *km) {
-    return PSVECMag((Vec *)km->velocity);
+float KartDriver::GetVelocityMagnitude() {
+    return PSVECMag((Vec *)velocity);
 }
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
 
 
-float *KartMovement_GetVelocityPtr(KartDriver *kart) {
-    return kart->velocity;
+Vec *KartDriver::GetVelocityPtr() {
+    return (Vec *)velocity;
 }
 
-int KartItem_SetVelocity(KartDriver *kart, float *vec) {
+int KartDriver::SetVelocity(Vec *vec) {
     if (vec == 0) {
         return 0;
     }
-    kart->velocity[0] = vec[0];
-    kart->velocity[1] = vec[1];
-    kart->velocity[2] = vec[2];
+    velocity[0] = vec->x;
+    velocity[1] = vec->y;
+    velocity[2] = vec->z;
     return 1;
 }
 
 /* Only the kart in g_kartStartSlot (the cabinet's own) draws its marker. */
-int KartItem_DrawHomingMarker(KartDriver *kart) {
-    if (kart->raceSlot != g_kartStartSlot) {
+int KartDriver::DrawHomingMarker() {
+    if (raceSlot != g_kartStartSlot) {
         return 0;
     }
-    kart->homingMarker->Draw();
+    homingMarker->Draw();
     return 1;
 }
 
@@ -771,27 +753,27 @@ int KartItem_DrawHomingMarker(KartDriver *kart) {
 
 
 /* The kart item side is the KartDriver itself. */
-void KartItem_UpdateHomingMarker(KartDriver *item) {
-    item->homingMarker->Update();
+void KartDriver::UpdateHomingMarker() {
+    homingMarker->Update();
 }
 
 #include "game/types/KartDriver.h"
 
 /* The kart's movement side is the KartDriver itself. */
 
-unsigned char KartMovement_CanReceiveItem(KartDriver *km, unsigned char checkNoItems) {
-    int state = km->currentState;
+unsigned char KartDriver::CanReceiveItem(unsigned char checkNoItems) {
+    int state = currentState;
     if (state == KARTANIM_NONE) return 0;
     if (state == KARTANIM_NONE) return 0;
     if (state == KARTANIM_ITEM_ATTACK) return 0;
     if (state == KARTANIM_ITEM_B_ATTACK) return 0;
-    if (km->refusesItems == 1) return 0;
-    if ((checkNoItems != 0) && (km->noItems == 1)) return 0;
+    if (refusesItems == 1) return 0;
+    if ((checkNoItems != 0) && (noItems == 1)) return 0;
     return 1;
 }
 
-unsigned int GetAnimState(KartDriver *km) {
-    return km->currentState;
+int KartDriver::GetAnimState() {
+    return currentState;
 }
 
 /*
@@ -808,11 +790,11 @@ static inline void CancelCurrentItem(KartDriver *kart) {
 }
 
 
-int KartItem_CancelAndQueueDefault(KartDriver *kart) {
-    if (kart->hitDir == 0) {
+int KartDriver::CancelAndQueueDefault() {
+    if (this->hitDir == 0) {
         return 0;
     }
-    CancelCurrentItem(kart);
+    CancelCurrentItem(this);
     return 1;
 }
 
@@ -997,31 +979,31 @@ static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
 #include "game/ItemClassTable.h"
 #include "game/KartJointData.h"
 
-unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack) {
+unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) {
     ItemClassRow *itemClass;
     ItemUseStats *stats;
     if (!force) {
-        if (kart->currentState == KARTANIM_JUMP) {
+        if (this->currentState == KARTANIM_JUMP) {
             return 0;
         }
-        if (kart->currentState == KARTANIM_ITEM_JUMP) {
+        if (this->currentState == KARTANIM_ITEM_JUMP) {
             return 0;
         }
-        if (kart->currentState == KARTANIM_FART_JUMP) {
+        if (this->currentState == KARTANIM_FART_JUMP) {
             return 0;
         }
-        if (kart->currentState == KARTANIM_PICK_JUMP) {
+        if (this->currentState == KARTANIM_PICK_JUMP) {
             return 0;
         }
-        if (kart->hitDir == 0) {
+        if (this->hitDir == 0) {
             return 0;
         }
-        if (kart->currentISESlot == -1) {
+        if (this->currentISESlot == -1) {
             return 0;
         }
     }
-    itemClass = ItemClass_LookupBounded(kart->currentItemId);
-    stats = kart->itemStats;
+    itemClass = ItemClass_LookupBounded(this->currentItemId);
+    stats = this->itemStats;
     stats->used = 1;
     switch (ItemClass_LookupBounded(stats->itemId)->category) {
     case 1:
@@ -1048,134 +1030,134 @@ unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned 
         throwBack = 0;
     }
     if (throwBack == 1) {
-        kart->itemKind = ITEMTARGET_NONE;
-    } else if (kart->currentItemId == ITEM_BANANA_HOU_2) {
-        kart->itemKind = ITEMTARGET_RANGED;
-    } else if (kart->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-        kart->itemKind = ITEMTARGET_RANGED;
-    } else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
-        kart->itemKind = ITEMTARGET_RANGED;
+        this->itemKind = ITEMTARGET_NONE;
+    } else if (this->currentItemId == ITEM_BANANA_HOU_2) {
+        this->itemKind = ITEMTARGET_RANGED;
+    } else if (this->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
+        this->itemKind = ITEMTARGET_RANGED;
+    } else if (this->currentItemId == ITEM_KINOKO_HOU_2) {
+        this->itemKind = ITEMTARGET_RANGED;
     } else {
-        kart->itemKind = itemClass->targetPick;
+        this->itemKind = itemClass->targetPick;
     }
-    if (kart->currentItemId == ITEM_BIYOYON_PUNCH) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
-    } else if (kart->currentItemId == ITEM_NINNIKU) {
-        SetAnimState(kart, KARTANIM_ITEM_EAT, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-    } else if (kart->currentItemId == ITEM_ONARA) {
-        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-    } else if (kart->currentItemId == ITEM_PRINCESS_DRINK) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-    } else if (kart->currentItemId == ITEM_NIKU) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-    } else if (kart->currentItemId == ITEM_KILLER_2) {
-        SetAnimState(kart, KARTANIM_ITEM_EAT, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 50.0f);
-    } else if (kart->currentItemId == ITEM_HONOO_NO_MOTO) {
-        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 85.0f);
-    } else if (kart->currentItemId == ITEM_OISII_BANANA) {
-        SetAnimState(kart, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-    } else if (kart->currentItemId == ITEM_CONGA) {
-        SetAnimState(kart, 0x30, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 215.0f);
-    } else if (kart->currentItemId == ITEM_MONSTER_ESA) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-    } else if (kart->currentItemId == ITEM_BERO) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
+    if (this->currentItemId == ITEM_BIYOYON_PUNCH) {
+        SetAnimState(this, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
+    } else if (this->currentItemId == ITEM_NINNIKU) {
+        SetAnimState(this, KARTANIM_ITEM_EAT, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+    } else if (this->currentItemId == ITEM_ONARA) {
+        SetAnimState(this, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+    } else if (this->currentItemId == ITEM_PRINCESS_DRINK) {
+        SetAnimState(this, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+    } else if (this->currentItemId == ITEM_NIKU) {
+        SetAnimState(this, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+    } else if (this->currentItemId == ITEM_KILLER_2) {
+        SetAnimState(this, KARTANIM_ITEM_EAT, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 50.0f);
+    } else if (this->currentItemId == ITEM_HONOO_NO_MOTO) {
+        SetAnimState(this, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 85.0f);
+    } else if (this->currentItemId == ITEM_OISII_BANANA) {
+        SetAnimState(this, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+    } else if (this->currentItemId == ITEM_CONGA) {
+        SetAnimState(this, 0x30, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 215.0f);
+    } else if (this->currentItemId == ITEM_MONSTER_ESA) {
+        SetAnimState(this, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+    } else if (this->currentItemId == ITEM_BERO) {
+        SetAnimState(this, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 95.0f);
     } else if (throwBack == 1) {
-        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
-    } else if (kart->currentItemId == ITEM_TARU) {
-        SetAnimState(kart, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
+        SetAnimState(this, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+    } else if (this->currentItemId == ITEM_TARU) {
+        SetAnimState(this, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (itemClass->category == ITEMCAT_THROW) {
-        SetAnimState(kart, KARTANIM_ITEM_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(this, KARTANIM_ITEM_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     } else if (itemClass->category == ITEMCAT_PIE) {
-        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(this, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     } else if (itemClass->category == ITEMCAT_DROP) {
-        SetAnimState(kart, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(this, KARTANIM_ITEM_B_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     } else if (itemClass->category == ITEMCAT_DASH) {
-        SetAnimState(kart, KARTANIM_TURBO_LV1, (int)itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboWeight);
+        SetAnimState(this, KARTANIM_TURBO_LV1, (int)itemClass, 0, g_kartAnimTurboSpeed, g_kartAnimTurboBlendIn, g_kartAnimTurboBlendOut, g_kartAnimTurboWeight);
     } else if (itemClass->category == ITEMCAT_HAMMER) {
-        SetAnimState(kart, KARTANIM_HAMMER, (int)itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerWeight);
+        SetAnimState(this, KARTANIM_HAMMER, (int)itemClass, 0, g_kartAnimHammerSpeed, g_kartAnimHammerBlendIn, g_kartAnimHammerBlendOut, g_kartAnimHammerWeight);
     } else if (itemClass->category == ITEMCAT_FOOD) {
-        SetAnimState(kart, KARTANIM_ABSORPTION, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(this, KARTANIM_ABSORPTION, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     } else if (itemClass->category == ITEMCAT_CANNON) {
-        SetAnimState(kart, KARTANIM_BAZOOKA, (int)itemClass, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaWeight);
+        SetAnimState(this, KARTANIM_BAZOOKA, (int)itemClass, 0, g_kartAnimBazookaSpeed, g_kartAnimBazookaBlendIn, g_kartAnimBazookaBlendOut, g_kartAnimBazookaWeight);
     } else {
-        SetAnimState(kart, KARTANIM_ITEM_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
+        SetAnimState(this, KARTANIM_ITEM_ATTACK, (int)itemClass, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
     }
-    if (kart->currentItemId == ITEM_KLAXON) {
-        if (kart->starLocked == 1) {
-            kart->starLocked = 0;
-            kart->starTime = 60.0f;
+    if (this->currentItemId == ITEM_KLAXON) {
+        if (this->starLocked == 1) {
+            this->starLocked = 0;
+            this->starTime = 60.0f;
         }
-        kart->itemResult = 0x2716;
+        this->itemResult = 0x2716;
     } else {
-        kart->hitDir = 0;
+        this->hitDir = 0;
     }
-    if (kart->currentItemId == ITEM_HAMMER_L) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_HAMMER_M) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_KINOKO_HAMMER) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_PIKOPIKO_HAMMER) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_10T_HAMMER) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_MONSTER_HAMMER) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_HARISEN) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_BIYOYON_PUNCH) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_BERO) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_DENGEKI_STICK) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_FRYING_PAN) {
-        kart->itemResult = 20;
-    } else if (kart->currentItemId == ITEM_CONGA) {
-        kart->itemResult = 2;
-    } else if (kart->currentItemId == ITEM_HONOO_NO_MOTO) {
-        kart->itemResult = 3;
-    } else if (kart->currentItemId == ITEM_DODEKA_ENPITU) {
-        kart->itemResult = 10;
-    } else if (kart->currentItemId == ITEM_SPANNER) {
-        kart->itemResult = 10;
+    if (this->currentItemId == ITEM_HAMMER_L) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_HAMMER_M) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_KINOKO_HAMMER) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_PIKOPIKO_HAMMER) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_10T_HAMMER) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_MONSTER_HAMMER) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_HARISEN) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_BIYOYON_PUNCH) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_BERO) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_DENGEKI_STICK) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_FRYING_PAN) {
+        this->itemResult = 20;
+    } else if (this->currentItemId == ITEM_CONGA) {
+        this->itemResult = 2;
+    } else if (this->currentItemId == ITEM_HONOO_NO_MOTO) {
+        this->itemResult = 3;
+    } else if (this->currentItemId == ITEM_DODEKA_ENPITU) {
+        this->itemResult = 10;
+    } else if (this->currentItemId == ITEM_SPANNER) {
+        this->itemResult = 10;
     }
-    kart->spinAngle = 0.0f;
-    if (kart->currentItemId == ITEM_KILLER_2) {
-        kart->spinFrame = 0;
+    this->spinAngle = 0.0f;
+    if (this->currentItemId == ITEM_KILLER_2) {
+        this->spinFrame = 0;
     } else {
-        kart->spinFrame = -1;
+        this->spinFrame = -1;
     }
-    if (kart->currentItemId == ITEM_DENGEKI_STICK) {
-        kart->seSlots[kart->currentISESlot]->StopEffect(1, 1);
+    if (this->currentItemId == ITEM_DENGEKI_STICK) {
+        this->seSlots[this->currentISESlot]->StopEffect(1, 1);
     }
     if (itemClass->category == ITEMCAT_CANNON) {
-        kart->equipTimer = 0x2C;
+        this->equipTimer = 0x2C;
     }
     if (itemClass->category == ITEMCAT_THROW) {
-        kart->chargeIconPending = 1;
+        this->chargeIconPending = 1;
     }
     if (throwBack == 1) {
-        kart->throwBack = 1;
+        this->throwBack = 1;
     } else {
-        kart->throwBack = 0;
+        this->throwBack = 0;
     }
-    if (kart->currentItemId == ITEM_MAGIC_HAND) {
-        kart->noItems = 1;
-    } else if (kart->currentItemId == ITEM_HEART) {
-        kart->noItems = 1;
-    } else if (kart->currentItemId == ITEM_KYUUSYUU_KINOKO) {
-        kart->noItems = 1;
-    } else if (kart->currentItemId == ITEM_HANSYA_SHIELD) {
-        kart->noItems = 1;
+    if (this->currentItemId == ITEM_MAGIC_HAND) {
+        this->noItems = 1;
+    } else if (this->currentItemId == ITEM_HEART) {
+        this->noItems = 1;
+    } else if (this->currentItemId == ITEM_KYUUSYUU_KINOKO) {
+        this->noItems = 1;
+    } else if (this->currentItemId == ITEM_HANSYA_SHIELD) {
+        this->noItems = 1;
     } else {
-        kart->noItems = 0;
+        this->noItems = 0;
     }
-    kart->refusesItems = 1;
-    RaceVoice_OnItemUse(kart->raceSlot, kart->currentItemId);
+    this->refusesItems = 1;
+    RaceVoice_OnItemUse(this->raceSlot, this->currentItemId);
     return 1;
 }
 
@@ -1183,34 +1165,34 @@ static inline int GetItemKind(int id) {
     return ItemClass_LookupBounded(id)->category;
 }
 
-unsigned char KartMovement_EquipItem(KartDriver *kart, int item) {
+unsigned char KartDriver::EquipItem(int item) {
     ItemUseStats *state;
     int slot;
     unsigned char effect;
-    if (kart->currentState != KARTANIM_HANDLE) {
+    if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (kart->currentItemId == item) {
+    if (this->currentItemId == item) {
         return 0;
     }
-    if (kart->finished == 1) {
+    if (this->finished == 1) {
         return 0;
     }
-    state = kart->itemStats;
+    state = this->itemStats;
     state->equipped = 1;
     state->itemId = item;
-    slot = kart->currentISESlot;
+    slot = this->currentISESlot;
     if (slot != -1) {
-        ClearCurrentItem(kart);
+        ClearCurrentItem(this);
     }
     for (slot = 0; slot < 10; slot++) {
-        if (!kart->seSlots[slot]->IsActive()) {
+        if (!this->seSlots[slot]->IsActive()) {
             break;
         }
     }
     if (slot >= 10) {
-        SetAnimState(kart, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
-        kart->hitDir = 0;
+        SetAnimState(this, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
+        this->hitDir = 0;
         return 0;
     }
     effect = ItemClass_LookupBounded(item)->targetPick;
@@ -1221,198 +1203,198 @@ unsigned char KartMovement_EquipItem(KartDriver *kart, int item) {
     } else if (item == ITEM_KINOKO_HOU_2) {
         effect = ITEMTARGET_RANGED;
     }
-    kart->starLocked = 1;
-    kart->refusesItems = 0;
-    kart->iseActive = 1;
-    kart->noItems = 0;
-    kart->effectPhase = 0;
-    kart->currentISESlot = slot;
-    kart->currentItemId = item;
-    if (kart->effectState != 0) {
-        RearTargetPicker_Init(kart->effectState, (signed char)effect);
+    this->starLocked = 1;
+    this->refusesItems = 0;
+    this->iseActive = 1;
+    this->noItems = 0;
+    this->effectPhase = 0;
+    this->currentISESlot = slot;
+    this->currentItemId = item;
+    if (this->effectState != 0) {
+        RearTargetPicker_Init(this->effectState, (signed char)effect);
     }
-    kart->a2BC = -1.0f;
-    kart->chargeIconPending = 0;
-    kart->seSlots[slot]->Init(kart, kart->slot, kart->contextSlot, item);
-    SetAnimState(kart, KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
-    if (kart->chara == CHARA_WARIO && kart->currentItemId == ITEM_ONARA) {
-        kart->hitDir = 3;
-        kart->face = 0;
-    } else if (kart->chara == CHARA_WARIO && kart->currentItemId == ITEM_HANAKUSO_BAKUDAN) {
-        kart->hitDir = 4;
-        kart->face = 2;
-    } else if (kart->chara == CHARA_DK && kart->currentItemId == ITEM_JUMBO_BANANA) {
-        kart->hitDir = 3;
-        kart->face = 1;
-    } else if (kart->chara == CHARA_YOSHI && kart->currentItemId == ITEM_BERO) {
-        kart->hitDir = 3;
-        kart->face = 0;
-    } else if (ItemClass_LookupBounded(kart->currentItemId)->throwType == 0) {
-        kart->hitDir = 1;
-        kart->face = 1;
+    this->a2BC = -1.0f;
+    this->chargeIconPending = 0;
+    this->seSlots[slot]->Init(this, this->slot, this->contextSlot, item);
+    SetAnimState(this, KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
+    if (this->chara == CHARA_WARIO && this->currentItemId == ITEM_ONARA) {
+        this->hitDir = 3;
+        this->face = 0;
+    } else if (this->chara == CHARA_WARIO && this->currentItemId == ITEM_HANAKUSO_BAKUDAN) {
+        this->hitDir = 4;
+        this->face = 2;
+    } else if (this->chara == CHARA_DK && this->currentItemId == ITEM_JUMBO_BANANA) {
+        this->hitDir = 3;
+        this->face = 1;
+    } else if (this->chara == CHARA_YOSHI && this->currentItemId == ITEM_BERO) {
+        this->hitDir = 3;
+        this->face = 0;
+    } else if (ItemClass_LookupBounded(this->currentItemId)->throwType == 0) {
+        this->hitDir = 1;
+        this->face = 1;
     } else {
-        kart->hitDir = 2;
-        kart->face = 0;
+        this->hitDir = 2;
+        this->face = 0;
     }
-    if (GetItemKind(kart->currentItemId) == 9) {
-        if (kart->currentItemId == ITEM_BANANA_HOU_2) {
-            JObj_SetExpressionByIndex(kart, 0);
-        } else if (kart->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-            JObj_SetExpressionByIndex(kart, 1);
-        } else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
-            JObj_SetExpressionByIndex(kart, 2);
-        } else if (kart->currentItemId == ITEM_KILLER_2) {
-            JObj_SetExpressionByIndex(kart, 3);
+    if (GetItemKind(this->currentItemId) == 9) {
+        if (this->currentItemId == ITEM_BANANA_HOU_2) {
+            SetExpressionByIndex(0);
+        } else if (this->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
+            SetExpressionByIndex(1);
+        } else if (this->currentItemId == ITEM_KINOKO_HOU_2) {
+            SetExpressionByIndex(2);
+        } else if (this->currentItemId == ITEM_KILLER_2) {
+            SetExpressionByIndex(3);
         }
-        kart->showAccessory = 1;
+        this->showAccessory = 1;
     }
-    kart->spinFrame = -1;
-    if (kart->fAllDisp != 0) {
-        if (GetItemKind(kart->currentItemId) == 6) {
-            kart->fAllDisp->active = 1;
+    this->spinFrame = -1;
+    if (this->fAllDisp != 0) {
+        if (GetItemKind(this->currentItemId) == 6) {
+            this->fAllDisp->active = 1;
         }
-        if (GetItemKind(kart->currentItemId) == 7) {
-            kart->fAllDisp->active = 1;
+        if (GetItemKind(this->currentItemId) == 7) {
+            this->fAllDisp->active = 1;
         }
-        if (kart->currentItemId == ITEM_KILLER_2) {
-            kart->fAllDisp->active = 1;
-        }
-    }
-    if (kart->mslDisp != 0) {
-        if ((GetItemKind(kart->currentItemId) == 5 || GetItemKind(kart->currentItemId) == 9) &&
-            kart->currentItemId != ITEM_KILLER_2 && (signed char)effect == -1) {
-            kart->mslDisp->flag = 1;
+        if (this->currentItemId == ITEM_KILLER_2) {
+            this->fAllDisp->active = 1;
         }
     }
-    kart->chargeIconPending = 0;
+    if (this->mslDisp != 0) {
+        if ((GetItemKind(this->currentItemId) == 5 || GetItemKind(this->currentItemId) == 9) &&
+            this->currentItemId != ITEM_KILLER_2 && (signed char)effect == -1) {
+            this->mslDisp->flag = 1;
+        }
+    }
+    this->chargeIconPending = 0;
     return 1;
 }
 
 
-int KartItem_CancelIfNotForced(KartDriver *kart) {
+int KartDriver::CancelIfNotForced() {
     int item;
-    if (kart->currentISESlot == -1) {
+    if (this->currentISESlot == -1) {
         return -1;
     }
-    if (kart->equipTimer > 0) {
+    if (this->equipTimer > 0) {
         return -1;
     }
-    item = kart->currentItemId;
-    if (kart->hitDir != 0) {
-        CancelCurrentItem(kart);
+    item = this->currentItemId;
+    if (this->hitDir != 0) {
+        CancelCurrentItem(this);
     }
     return item;
 }
 
-int KartMovement_GetCurrentItemId(KartDriver *km) {
-    return km->currentItemId;
+int KartDriver::GetCurrentItemId() {
+    return currentItemId;
 }
 
 #include "game/types/CharacterData.h"
 
-void KartMovement_ResetOnTimeout(KartDriver *kart) {
-    ClearCurrentItem(kart);
-    kart->currentState = 0x2B;
-    kart->animFrame = 0.0f;
-    kart->dt = 1.0f;
-    kart->finished = 1;
-    kart->face = GetCharacterDataEntry(kart->chara)->pose;
-    if (kart->headHappyJoint != 0) {
-        JObj_Hide(kart->driver, kart->headHappyJoint, JOBJ_HIDDEN);
+void KartDriver::ResetOnTimeout() {
+    ClearCurrentItem(this);
+    this->currentState = 0x2B;
+    this->animFrame = 0.0f;
+    this->dt = 1.0f;
+    this->finished = 1;
+    this->face = GetCharacterDataEntry(this->chara)->pose;
+    if (this->headHappyJoint != 0) {
+        this->driver->HideJObj(this->headHappyJoint, JOBJ_HIDDEN);
     }
-    if (kart->headNormalJoint != 0) {
-        JObj_Hide(kart->driver, kart->headNormalJoint, JOBJ_HIDDEN);
+    if (this->headNormalJoint != 0) {
+        this->driver->HideJObj(this->headNormalJoint, JOBJ_HIDDEN);
     }
-    if (kart->headSadJoint != 0) {
-        JObj_Show(kart->driver, kart->headSadJoint, JOBJ_HIDDEN);
-    }
-}
-void KartMovement_ResetOnGoal(KartDriver *kart) {
-    ClearCurrentItem(kart);
-    kart->currentState = 0x2A;
-    kart->animLoop = 0;
-    kart->animFrame = 0.0f;
-    kart->dt = 1.0f;
-    kart->finished = 1;
-    kart->face = GetCharacterDataEntry(kart->chara)->goalPose;
-    if (kart->headHappyJoint != 0) {
-        JObj_Show(kart->driver, kart->headHappyJoint, JOBJ_HIDDEN);
-    }
-    if (kart->headNormalJoint != 0) {
-        JObj_Hide(kart->driver, kart->headNormalJoint, JOBJ_HIDDEN);
-    }
-    if (kart->headSadJoint != 0) {
-        JObj_Hide(kart->driver, kart->headSadJoint, JOBJ_HIDDEN);
+    if (this->headSadJoint != 0) {
+        this->driver->ShowJObj(this->headSadJoint, JOBJ_HIDDEN);
     }
 }
-int ItemHit_CommonKnockdown(KartDriver *kart) {
-    if (kart->currentState != KARTANIM_HANDLE) {
+void KartDriver::ResetOnGoal() {
+    ClearCurrentItem(this);
+    this->currentState = 0x2A;
+    this->animLoop = 0;
+    this->animFrame = 0.0f;
+    this->dt = 1.0f;
+    this->finished = 1;
+    this->face = GetCharacterDataEntry(this->chara)->goalPose;
+    if (this->headHappyJoint != 0) {
+        this->driver->ShowJObj(this->headHappyJoint, JOBJ_HIDDEN);
+    }
+    if (this->headNormalJoint != 0) {
+        this->driver->HideJObj(this->headNormalJoint, JOBJ_HIDDEN);
+    }
+    if (this->headSadJoint != 0) {
+        this->driver->HideJObj(this->headSadJoint, JOBJ_HIDDEN);
+    }
+}
+int KartDriver::KnockDown() {
+    if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (kart->hitDir != 0) {
+    if (this->hitDir != 0) {
         return 0;
     }
-    SetAnimState(kart, KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
+    SetAnimState(this, KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
     return 1;
 }
-int SetAnimWallHitA(KartDriver *kart) {
-    if (kart->currentState != KARTANIM_HANDLE) {
+int KartDriver::SetAnimWallHitA() {
+    if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (kart->wallHitTimer != 0) {
+    if (this->wallHitTimer != 0) {
         return 0;
     }
-    if (kart->currentItemId == ITEM_ONARA) {
+    if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    if (kart->hitDir == 0) {
-        SetAnimState(kart, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
-    } else if (kart->hitDir == 3) {
-        SetAnimState(kart, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (kart->hitDir == 4) {
-        SetAnimState(kart, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+    if (this->hitDir == 0) {
+        SetAnimState(this, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
+    } else if (this->hitDir == 3) {
+        SetAnimState(this, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+    } else if (this->hitDir == 4) {
+        SetAnimState(this, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
-        SetAnimState(kart, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
+        SetAnimState(this, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
     }
-    kart->animFrame = 30.0f;
-    kart->wallHitTimer = 0x3C;
+    this->animFrame = 30.0f;
+    this->wallHitTimer = 0x3C;
     return 1;
 }
-int SetAnimWallHitB(KartDriver *kart) {
-    if (kart->currentState != KARTANIM_HANDLE) {
+int KartDriver::SetAnimWallHitB() {
+    if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (kart->wallHitTimer != 0) {
+    if (this->wallHitTimer != 0) {
         return 0;
     }
-    if (kart->currentItemId == ITEM_ONARA) {
+    if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    if (kart->hitDir == 0) {
-        SetAnimState(kart, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (kart->hitDir == 3) {
-        SetAnimState(kart, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (kart->hitDir == 4) {
-        SetAnimState(kart, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+    if (this->hitDir == 0) {
+        SetAnimState(this, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+    } else if (this->hitDir == 3) {
+        SetAnimState(this, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+    } else if (this->hitDir == 4) {
+        SetAnimState(this, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
-        SetAnimState(kart, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
+        SetAnimState(this, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     }
-    kart->animFrame = 0.0f;
-    kart->wallHitTimer = 0x3C;
+    this->animFrame = 0.0f;
+    this->wallHitTimer = 0x3C;
     return 1;
 }
-int SetAnimSpin(KartDriver *kart) {
-    if (kart->currentState != KARTANIM_HANDLE) {
+int KartDriver::SetAnimSpin() {
+    if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (kart->hitDir == 0) {
-        SetAnimState(kart, KARTANIM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (kart->hitDir == 3) {
-        SetAnimState(kart, KARTANIM_FART_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (kart->hitDir == 4) {
-        SetAnimState(kart, KARTANIM_PICK_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+    if (this->hitDir == 0) {
+        SetAnimState(this, KARTANIM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+    } else if (this->hitDir == 3) {
+        SetAnimState(this, KARTANIM_FART_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+    } else if (this->hitDir == 4) {
+        SetAnimState(this, KARTANIM_PICK_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     } else {
-        SetAnimState(kart, KARTANIM_ITEM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
+        SetAnimState(this, KARTANIM_ITEM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     }
     return 1;
 }
@@ -1424,40 +1406,40 @@ typedef int s32;
 struct ItemEffectBus;
 struct KartHelper;
 
-int KartReaction_Front(KartDriver *self) {
-    if (self->animLoop == 0) {
+int KartDriver::ReactFront() {
+    if (this->animLoop == 0) {
         return 0;
     }
-    if (self->currentState != KARTANIM_HANDLE) {
+    if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (self->currentItemId == ITEM_ONARA) {
+    if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(self, KARTANIM_HIT_R, 0, 1, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut, g_kartAnimHitRWeight);
+    SetAnimState(this, KARTANIM_HIT_R, 0, 1, g_kartAnimHitRSpeed, g_kartAnimHitRBlendIn, g_kartAnimHitRBlendOut, g_kartAnimHitRWeight);
     return 1;
 }
-int KartReaction_Side(KartDriver *self) {
-    if (self->animLoop == 0) {
+int KartDriver::ReactSide() {
+    if (this->animLoop == 0) {
         return 0;
     }
-    if (self->currentState != KARTANIM_HANDLE) {
+    if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (self->currentItemId == ITEM_ONARA) {
+    if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(self, KARTANIM_HIT_L, 0, 1, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut, g_kartAnimHitLWeight);
+    SetAnimState(this, KARTANIM_HIT_L, 0, 1, g_kartAnimHitLSpeed, g_kartAnimHitLBlendIn, g_kartAnimHitLBlendOut, g_kartAnimHitLWeight);
     return 1;
 }
-int KartReaction_Rear(KartDriver *self) {
-    if (self->animLoop == 0) {
+int KartDriver::ReactRear() {
+    if (this->animLoop == 0) {
         return 0;
     }
-    if (self->currentItemId == ITEM_ONARA) {
+    if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    SetAnimState(self, KARTANIM_DAMAGE, 0, 1, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight);
+    SetAnimState(this, KARTANIM_DAMAGE, 0, 1, g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight);
     return 1;
 }
 
@@ -1470,21 +1452,21 @@ static inline float (*KartDriver_GetRootMtx(KartDriver *self))[4] {
     }
     return self->model->GetJObjLocalMatrix();
 }
-void KartDriver_GetJointPosition(KartDriver *self, int idx, float *out) {
+void KartDriver::GetJointPosition(int idx, Vec *out) {
     float(*mtx)[4];
     if (idx == -1) {
-        mtx = KartDriver_GetRootMtx(self);
+        mtx = KartDriver_GetRootMtx(this);
     } else {
-        mtx = KartDriver_GetJointByIdx(self, idx);
+        mtx = KartDriver_GetJointByIdx(this, idx);
     }
-    out[0] = mtx[0][3];
-    out[1] = mtx[1][3];
-    out[2] = mtx[2][3];
+    out->x = mtx[0][3];
+    out->y = mtx[1][3];
+    out->z = mtx[2][3];
 }
 
 #include "game/types/mtx_fns.h"
-void KartDriver_GetJointMatrixTransposed(KartDriver *self, int idx, float out[4][4]) {
-    float(*m)[4] = KartDriver_GetJointByIdx(self, idx);
+void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
+    float(*m)[4] = KartDriver_GetJointByIdx(this, idx);
     PSMTX44Identity(out);
     out[0][0] = m[0][0];
     out[0][1] = m[1][0];
@@ -1562,11 +1544,11 @@ float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
     return 0;
 }
 
-float *KartDriver_GetKartRootMtx(KartDriver *self) {
-    if (self->model == 0 || self->driver == 0) {
+float *KartDriver::GetKartRootMtx() {
+    if (model == 0 || driver == 0) {
         return 0;
     }
-    return self->model->GetJObjLocalMatrix()[0];
+    return model->GetJObjLocalMatrix()[0];
 }
 
 static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj) {
@@ -1686,21 +1668,21 @@ static inline void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
         }
     }
 }
-int KartDriver_SetUniformScale_4Wheels(KartDriver *self, float s) {
-    if (self->model == 0 || self->driver == 0) {
+int KartDriver::SetUniformScale_4Wheels(float s) {
+    if (model == 0 || driver == 0) {
         return 0;
     }
-    if (self->wheel[0] != 0) {
-        HSD_JObjSetScaleUniform(self->wheel[0], s);
+    if (wheel[0] != 0) {
+        HSD_JObjSetScaleUniform(wheel[0], s);
     }
-    if (self->wheel[1] != 0) {
-        HSD_JObjSetScaleUniform(self->wheel[1], s);
+    if (wheel[1] != 0) {
+        HSD_JObjSetScaleUniform(wheel[1], s);
     }
-    if (self->wheel[2] != 0) {
-        HSD_JObjSetScaleUniform(self->wheel[2], s);
+    if (wheel[2] != 0) {
+        HSD_JObjSetScaleUniform(wheel[2], s);
     }
-    if (self->wheel[3] != 0) {
-        HSD_JObjSetScaleUniform(self->wheel[3], s);
+    if (wheel[3] != 0) {
+        HSD_JObjSetScaleUniform(wheel[3], s);
     }
     return 1;
 }
@@ -1774,39 +1756,39 @@ int KartDriver::SetTirePitchAndPropeller(float pitch) {
     return 1;
 }
 
-int KartDriver_SetRightTireStage(KartDriver *self, int value) {
-    if (self->model == 0 || self->driver == 0) {
+int KartDriver::SetRightTireStage(int value) {
+    if (model == 0 || driver == 0) {
         return 0;
     }
-    if (self->tireFX != 0) {
-        self->tireFX->SetRightStage(value);
+    if (tireFX != 0) {
+        tireFX->SetRightStage(value);
     }
     return 1;
 }
 
-int KartDriver_SetLeftTireStage(KartDriver *self, int value) {
-    if (self->model == 0 || self->driver == 0) {
+int KartDriver::SetLeftTireStage(int value) {
+    if (model == 0 || driver == 0) {
         return 0;
     }
-    if (self->tireFX != 0) {
-        self->tireFX->SetLeftStage(value);
+    if (tireFX != 0) {
+        tireFX->SetLeftStage(value);
     }
     return 1;
 }
 
-int KartDriver_SetTiresVisible(KartDriver *self, int value) {
-    if (self->model == 0 || self->driver == 0) {
+int KartDriver::SetTiresVisible(int value) {
+    if (model == 0 || driver == 0) {
         return 0;
     }
-    if (self->tireFX != 0) {
-        self->tireFX->SetVisibleAll4Wheels(value);
+    if (tireFX != 0) {
+        tireFX->SetVisibleAll4Wheels(value);
     }
     return 1;
 }
 
-clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
-    clNormal3D *root = self->model;
-    if (root == 0 || self->driver == 0) {
+clNormal3D *KartDriver::GetJObjRootIfReady() {
+    clNormal3D *root = model;
+    if (root == 0 || driver == 0) {
         return 0;
     }
     return root;
@@ -1832,7 +1814,7 @@ int KartDriver::Render(int mode) {
         return 0;
     }
     GetCourseScene3D()->GetEyePosition(&camPos);
-    Object_GetJObjPositionVec(this->model, &pos);
+    this->model->GetJObjPositionVec(&pos);
     dist = PSVECSquareDistance(&pos, &camPos);
     if (dist >= 2560000.0f) {
         return 1;
@@ -1842,26 +1824,26 @@ int KartDriver::Render(int mode) {
     }
     if (!IsRaceStarted()) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            Object_RenderJObjTree(this->model, 7);
+            this->model->RenderJObjTree(7);
             if (this->tireFX != 0) {
                 this->tireFX->ApplyAndRender();
             }
         }
     } else if (this->lodFar != 0 && dist >= 78400.0f) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            Object_BindMatrixSource(this->lodFar, this->matrixSource, 0);
-            Object_DriveAnimMatrix(this->lodFar);
-            Object_RenderJObjTree(this->lodFar, 7);
+            this->lodFar->BindMatrixSource(this->matrixSource, 0);
+            this->lodFar->DriveAnimMatrix();
+            this->lodFar->RenderJObjTree(7);
         }
     } else if (this->lodMid != 0 && dist >= 40000.0f) {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            Object_BindMatrixSource(this->lodMid, this->matrixSource, 0);
-            Object_DriveAnimMatrix(this->lodMid);
-            Object_RenderJObjTree(this->lodMid, 7);
+            this->lodMid->BindMatrixSource(this->matrixSource, 0);
+            this->lodMid->DriveAnimMatrix();
+            this->lodMid->RenderJObjTree(7);
         }
     } else {
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_KART) {
-            Object_RenderJObjTree(this->model, 7);
+            this->model->RenderJObjTree(7);
         }
         if (mode == KART_RENDER_ALL || mode == KART_RENDER_TIRES) {
             if (this->tireFX != 0) {
@@ -1870,12 +1852,12 @@ int KartDriver::Render(int mode) {
         }
     }
     if (mode == KART_RENDER_ALL || mode == KART_RENDER_KART_AND_DRIVER || mode == KART_RENDER_DRIVER) {
-        Object_RenderJObjTree(this->driver, 7);
+        this->driver->RenderJObjTree(7);
         if (this->accessory != 0 && this->showAccessory != 0) {
-            Object_RenderJObjTree(this->accessory, 7);
+            this->accessory->RenderJObjTree(7);
         }
         if (this->ponytailJoint != 0 && this->ponytail != 0) {
-            Object_RenderJObjTree(this->ponytail, 7);
+            this->ponytail->RenderJObjTree(7);
         }
         if (this->fAllDisp != 0) {
             ((clFAllDisp *)this->fAllDisp)->Update();
@@ -1894,9 +1876,9 @@ int KartDriver_Render_p26(KartDriver *driver, int mode, int context); /* link na
 }
 #define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
-extern "C" void KartDriver_RenderTimed(KartDriver *driver, int mode, int context) {
+void KartDriver::RenderTimed(int mode, int context) {
     ScopedTimer timer(23);
-    KartDriver_Render_p26(driver, mode, context);
+    KartDriver_Render_p26(this, mode, context);
 }
 
 extern "C"{
@@ -1906,346 +1888,346 @@ extern "C"{
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float steering, float spin) {
+int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     float neutralFrame;
-    if (!obj->model || !obj->driver) return 0;
-    if (obj->visible == 0) return 0;
-    if (obj->visible > 0) --obj->visible;
-    if (obj->noItemsClearPending == 1) {
-        obj->noItemsClearPending = 0;
-        obj->noItems = 0;
+    if (!this->model || !this->driver) return 0;
+    if (this->visible == 0) return 0;
+    if (this->visible > 0) --this->visible;
+    if (this->noItemsClearPending == 1) {
+        this->noItemsClearPending = 0;
+        this->noItems = 0;
     }
-    ItemUseStats *stats = obj->itemStats;
+    ItemUseStats *stats = this->itemStats;
     stats->used = 0;
     stats->equipped = 0;
-    C_MTXTrans(obj->matrix, 0.0f, 0.0f, 0.0f);
-    C_MTXConcat(obj->matrixSource, obj->matrix, obj->matrix);
-    Object_DriveAnimMatrix(obj->model);
-    if (obj->steering > steering) {
-        if ((obj->steering -= g_kartSteerStep) < steering) obj->steering = steering;
+    C_MTXTrans(this->matrix, 0.0f, 0.0f, 0.0f);
+    C_MTXConcat(this->matrixSource, this->matrix, this->matrix);
+    this->model->DriveAnimMatrix();
+    if (this->steering > steering) {
+        if ((this->steering -= g_kartSteerStep) < steering) this->steering = steering;
     } else {
-        if ((obj->steering += g_kartSteerStep) > steering) obj->steering = steering;
+        if ((this->steering += g_kartSteerStep) > steering) this->steering = steering;
     }
-    obj->steering = steering;
-    if (obj->smoothSteering > steering) {
-        if ((obj->smoothSteering -= g_kartSteerStep) < steering) obj->smoothSteering = steering;
+    this->steering = steering;
+    if (this->smoothSteering > steering) {
+        if ((this->smoothSteering -= g_kartSteerStep) < steering) this->smoothSteering = steering;
     } else {
-        if ((obj->smoothSteering += g_kartSteerStep) > steering) obj->smoothSteering = steering;
+        if ((this->smoothSteering += g_kartSteerStep) > steering) this->smoothSteering = steering;
     }
-    if (-0.26f < obj->smoothSteering && obj->smoothSteering < 0.26f) {
-        if (obj->turnBlend < 0.0f) {
-            if ((obj->turnBlend += 0.045f) > 0.0f) obj->turnBlend = 0.0f;
-        } else if (obj->turnBlend > 0.0f) {
-            if ((obj->turnBlend -= 0.045f) < 0.0f) obj->turnBlend = 0.0f;
+    if (-0.26f < this->smoothSteering && this->smoothSteering < 0.26f) {
+        if (this->turnBlend < 0.0f) {
+            if ((this->turnBlend += 0.045f) > 0.0f) this->turnBlend = 0.0f;
+        } else if (this->turnBlend > 0.0f) {
+            if ((this->turnBlend -= 0.045f) < 0.0f) this->turnBlend = 0.0f;
         }
-    } else if (obj->smoothSteering < 0.0f) {
+    } else if (this->smoothSteering < 0.0f) {
         float limit = -1.0f;
-        float value = obj->turnBlend - 0.045f;
-        obj->turnBlend = value;
-        if (value < limit) obj->turnBlend = -1.0f;
+        float value = this->turnBlend - 0.045f;
+        this->turnBlend = value;
+        if (value < limit) this->turnBlend = -1.0f;
     } else {
         float step = 0.045f;
-        float value = obj->turnBlend + step;
-        obj->turnBlend = value;
-        if (value > 1.0f) obj->turnBlend = 1.0f;
+        float value = this->turnBlend + step;
+        this->turnBlend = value;
+        if (value > 1.0f) this->turnBlend = 1.0f;
     }
-    neutralFrame = 30.0f * (2.0f - (1.0f + obj->turnBlend));
-    if (!obj->freezeAnim) {
-        if (obj->currentState == KARTANIM_WIN || obj->currentState == KARTANIM_LOSES) {
-            clNormal3D *anim = obj->parts[obj->currentState];
+    neutralFrame = 30.0f * (2.0f - (1.0f + this->turnBlend));
+    if (!this->freezeAnim) {
+        if (this->currentState == KARTANIM_WIN || this->currentState == KARTANIM_LOSES) {
+            clNormal3D *anim = this->parts[this->currentState];
             ScopedTimer timer(24);
-            obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, anim);
-            { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+            this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, anim);
+            { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
             float end;
-            if (obj->currentState == KARTANIM_WIN)
-                end = GetCharacterDataEntry(obj->chara)->winAnimEnd;
+            if (this->currentState == KARTANIM_WIN)
+                end = GetCharacterDataEntry(this->chara)->winAnimEnd;
             else
-                end = GetCharacterDataEntry(obj->chara)->placedAnimEnd;
-            if ((obj->animFrame += obj->dt) >= end) obj->animFrame = 0.0f;
-        } else if (obj->currentState == KARTANIM_ITEM_HANDLE) {
+                end = GetCharacterDataEntry(this->chara)->placedAnimEnd;
+            if ((this->animFrame += this->dt) >= end) this->animFrame = 0.0f;
+        } else if (this->currentState == KARTANIM_ITEM_HANDLE) {
             ScopedTimer timer(24);
-            obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->hitDir]);
-            if (obj->localPlayer) {
-                obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[0]);
-                { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->returnBlend, Object_GetRootJObj(obj->driver)); };
+            this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->hitDir]);
+            if (this->localPlayer) {
+                this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[0]);
+                { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj()); };
             } else {
-                { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
             };
-            if ((obj->returnBlend += obj->speed) >= 1.0f) {
-                obj->currentState = 0;
-                obj->animLoop = 1;
+            if ((this->returnBlend += this->speed) >= 1.0f) {
+                this->currentState = 0;
+                this->animLoop = 1;
             }
-        } else if (obj->currentState != KARTANIM_HANDLE) {
-            if (obj->currentState != KARTANIM_NONE && obj->animFrame < obj->frameEnd) {
+        } else if (this->currentState != KARTANIM_HANDLE) {
+            if (this->currentState != KARTANIM_NONE && this->animFrame < this->frameEnd) {
                 ScopedTimer timer(24);
-                obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[obj->currentState]);
-                obj->animFrame += obj->dt;
-                if (obj->stateBlend < 1.0f) {
+                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[this->currentState]);
+                this->animFrame += this->dt;
+                if (this->stateBlend < 1.0f) {
                     ScopedTimer blendTimer(24);
-                    if (obj->localPlayer) {
-                        obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->previousState]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->stateBlend, Object_GetRootJObj(obj->driver)); };
+                    if (this->localPlayer) {
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->previousState]);
+                        { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->stateBlend, this->driver->GetRootJObj()); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                     };
-                    obj->stateBlend += obj->blendStep;
+                    this->stateBlend += this->blendStep;
                 } else {
                     ScopedTimer copyTimer(24);
-                    clNormal3D_Exec(obj->parts[obj->currentState]);
-                    obj->other->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[obj->currentState]);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                    this->parts[this->currentState]->Exec();
+                    this->other->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[this->currentState]);
+                    { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 }
             } else {
                 ScopedTimer timer(24);
-                obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->turnBank + obj->hitDir]);
-                if (obj->localPlayer) {
-                    obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->currentState]);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->returnBlend, Object_GetRootJObj(obj->driver)); };
+                this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->turnBank + this->hitDir]);
+                if (this->localPlayer) {
+                    this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->currentState]);
+                    { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj()); };
                 } else {
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 };
-                obj->returnBlend += obj->speed;
-                if (obj->returnBlend >= 1.0f) {
-                    obj->currentState = 0;
-                    obj->animLoop = 1;
+                this->returnBlend += this->speed;
+                if (this->returnBlend >= 1.0f) {
+                    this->currentState = 0;
+                    this->animLoop = 1;
                 }
             }
         } else {
-            if (-0.26f < obj->turnBlend && obj->turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
-                obj->turnBank = 5;
-                if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
+            if (-0.26f < this->turnBlend && this->turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
+                this->turnBank = 5;
+                if ((this->animFrame += this->animStep) > 60.0f) this->animFrame = 0.0f;
                 ScopedTimer timer(24);
-                obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[5 + obj->hitDir]);
-                if (obj->turnTransition < 1.0f) {
+                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[5 + this->hitDir]);
+                if (this->turnTransition < 1.0f) {
                     ScopedTimer blendTimer(24);
-                    if (obj->localPlayer) {
-                        obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->turnTransition, Object_GetRootJObj(obj->driver)); };
+                    if (this->localPlayer) {
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->hitDir]);
+                        { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                     };
                     float step = 0.1f;
-                    float value = obj->turnTransition + step;
-                    obj->turnTransition = value;
-                    if (value >= 1.0f) obj->turnTransition = 1.0f;
+                    float value = this->turnTransition + step;
+                    this->turnTransition = value;
+                    if (value >= 1.0f) this->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 }
-            } else if (0.9f < obj->turnBlend) {
-                obj->turnBank = 10;
-                if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
+            } else if (0.9f < this->turnBlend) {
+                this->turnBank = 10;
+                if ((this->animFrame += this->animStep) > 60.0f) this->animFrame = 0.0f;
                 ScopedTimer timer(24);
-                obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[10 + obj->hitDir]);
-                if (obj->turnTransition < 1.0f) {
+                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[10 + this->hitDir]);
+                if (this->turnTransition < 1.0f) {
                     ScopedTimer blendTimer(24);
-                    if (obj->localPlayer) {
-                        obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->turnTransition, Object_GetRootJObj(obj->driver)); };
+                    if (this->localPlayer) {
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->hitDir]);
+                        { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                     };
                     float step = 0.1f;
-                    float value = obj->turnTransition + step;
-                    obj->turnTransition = value;
-                    if (value >= 1.0f) obj->turnTransition = 1.0f;
+                    float value = this->turnTransition + step;
+                    this->turnTransition = value;
+                    if (value >= 1.0f) this->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 }
-            } else if (obj->turnBlend < (-0.9f)) {
-                obj->turnBank = 15;
-                if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
+            } else if (this->turnBlend < (-0.9f)) {
+                this->turnBank = 15;
+                if ((this->animFrame += this->animStep) > 60.0f) this->animFrame = 0.0f;
                 ScopedTimer timer(24);
-                obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[15 + obj->hitDir]);
-                if (obj->turnTransition < 1.0f) {
+                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[15 + this->hitDir]);
+                if (this->turnTransition < 1.0f) {
                     ScopedTimer blendTimer(24);
-                    if (obj->localPlayer) {
-                        obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), obj->turnTransition, Object_GetRootJObj(obj->driver)); };
+                    if (this->localPlayer) {
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->hitDir]);
+                        { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                     };
                     float step = 0.1f;
-                    float value = obj->turnTransition + step;
-                    obj->turnTransition = value;
-                    if (value >= 1.0f) obj->turnTransition = 1.0f;
+                    float value = this->turnTransition + step;
+                    this->turnTransition = value;
+                    if (value >= 1.0f) this->turnTransition = 1.0f;
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 }
             } else {
                 ScopedTimer timer(24);
-                obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->hitDir]);
-                if (obj->turnTransition > 0.0f) {
+                this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->hitDir]);
+                if (this->turnTransition > 0.0f) {
                     ScopedTimer blendTimer(24);
-                    if (obj->localPlayer) {
-                        obj->other->DriveAnimAndSkin(-1.0f, 0.0f, obj->parts[obj->turnBank + obj->hitDir]);
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->other), Object_GetRootJObj(obj->animation), 1.0f - obj->turnTransition, Object_GetRootJObj(obj->driver)); };
+                    if (this->localPlayer) {
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->turnBank + this->hitDir]);
+                        { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), 1.0f - this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
-                        { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                        { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                     };
-                    float value = obj->turnTransition - 0.1f;
-                    obj->turnTransition = value;
+                    float value = this->turnTransition - 0.1f;
+                    this->turnTransition = value;
                     if (value <= 0.0f) {
-                        obj->turnTransition = 0.0f;
-                        obj->turnBank = 0;
+                        this->turnTransition = 0.0f;
+                        this->turnBank = 0;
                     }
                 } else {
                     ScopedTimer copyTimer(24);
-                    { ObjectTree_BlendOrCopy_Timed(obj->driver, Object_GetRootJObj(obj->animation), Object_GetRootJObj(obj->driver), 0.0f, 0); };
+                    { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 }
             }
         }
     }
-    if (obj->positionJoint) {
+    if (this->positionJoint) {
         const float(*matrix)[4];
-        if (!obj->positionJoint)
+        if (!this->positionJoint)
             matrix = 0;
         else
-            matrix = HSD_JObjGetMtxPtr(obj->positionJoint);
-        obj->driver->SetAnimBinding((float(*)[4])matrix, 0);
+            matrix = HSD_JObjGetMtxPtr(this->positionJoint);
+        this->driver->SetAnimBinding((float(*)[4])matrix, 0);
     }
-    Object_DriveAnimMatrix(obj->driver);
-    if (obj->lastFace != obj->face) {
-        if (obj->face == 2) {
-            if (obj->handGoo) JObj_Hide(obj->driver, obj->handGoo, JOBJ_HIDDEN);
-            if (obj->handPa) JObj_Hide(obj->driver, obj->handPa, JOBJ_HIDDEN);
-            if (obj->handFinJoint) JObj_Show(obj->driver, obj->handFinJoint, JOBJ_HIDDEN);
-        } else if (obj->face == 1) {
-            if (obj->handGoo) JObj_Hide(obj->driver, obj->handGoo, JOBJ_HIDDEN);
-            if (obj->handPa) JObj_Show(obj->driver, obj->handPa, JOBJ_HIDDEN);
-            if (obj->handFinJoint) JObj_Hide(obj->driver, obj->handFinJoint, JOBJ_HIDDEN);
+    this->driver->DriveAnimMatrix();
+    if (this->lastFace != this->face) {
+        if (this->face == 2) {
+            if (this->handGoo) this->driver->HideJObj(this->handGoo, JOBJ_HIDDEN);
+            if (this->handPa) this->driver->HideJObj(this->handPa, JOBJ_HIDDEN);
+            if (this->handFinJoint) this->driver->ShowJObj(this->handFinJoint, JOBJ_HIDDEN);
+        } else if (this->face == 1) {
+            if (this->handGoo) this->driver->HideJObj(this->handGoo, JOBJ_HIDDEN);
+            if (this->handPa) this->driver->ShowJObj(this->handPa, JOBJ_HIDDEN);
+            if (this->handFinJoint) this->driver->HideJObj(this->handFinJoint, JOBJ_HIDDEN);
         } else {
-            if (obj->handGoo) JObj_Show(obj->driver, obj->handGoo, JOBJ_HIDDEN);
-            if (obj->handPa) JObj_Hide(obj->driver, obj->handPa, JOBJ_HIDDEN);
-            if (obj->handFinJoint) JObj_Hide(obj->driver, obj->handFinJoint, JOBJ_HIDDEN);
+            if (this->handGoo) this->driver->ShowJObj(this->handGoo, JOBJ_HIDDEN);
+            if (this->handPa) this->driver->HideJObj(this->handPa, JOBJ_HIDDEN);
+            if (this->handFinJoint) this->driver->HideJObj(this->handFinJoint, JOBJ_HIDDEN);
         }
-        obj->lastFace = obj->face;
+        this->lastFace = this->face;
     }
-    if (obj->currentState != KARTANIM_WIN && obj->currentState != KARTANIM_LOSES && obj->hitDir == 0) obj->face = 0;
-    obj->swayPhase += 98.67f;
-    float swayY = obj->sway * LUT_Sin12Bit(obj->swayPhase);
+    if (this->currentState != KARTANIM_WIN && this->currentState != KARTANIM_LOSES && this->hitDir == 0) this->face = 0;
+    this->swayPhase += 98.67f;
+    float swayY = this->sway * LUT_Sin12Bit(this->swayPhase);
     swayY = 0.2f * swayY;
-    steering = swayY + obj->engineRestY;
-    HSD_JObjSetTranslateY(obj->engine, steering);
-    swayY = obj->sway * LUT_Sin12Bit(obj->swayPhase);
+    steering = swayY + this->engineRestY;
+    HSD_JObjSetTranslateY(this->engine, steering);
+    swayY = this->sway * LUT_Sin12Bit(this->swayPhase);
     swayY = 0.08f * swayY;
-    steering = swayY + obj->bodyRestY;
-    HSD_JObjSetTranslateY(obj->body, steering);
-    if (obj->model && obj->driver && obj->tireFX) obj->tireFX->AddSpinBoth(spin);
-    KartDriver_SetEulerY_4Joints_LastMirrored_p27(obj, 0.6f * obj->steering);
-    signed char itemType = ItemClass_LookupBounded(obj->currentItemId)->targetPick;
-    if (obj->currentItemId == ITEM_BANANA_HOU_2)
+    steering = swayY + this->bodyRestY;
+    HSD_JObjSetTranslateY(this->body, steering);
+    if (this->model && this->driver && this->tireFX) this->tireFX->AddSpinBoth(spin);
+    KartDriver_SetEulerY_4Joints_LastMirrored_p27(this, 0.6f * this->steering);
+    signed char itemType = ItemClass_LookupBounded(this->currentItemId)->targetPick;
+    if (this->currentItemId == ITEM_BANANA_HOU_2)
         itemType = ITEMTARGET_RANGED;
-    else if (obj->currentItemId == ITEM_DOKU_BANANA_HOU_2)
+    else if (this->currentItemId == ITEM_DOKU_BANANA_HOU_2)
         itemType = ITEMTARGET_RANGED;
-    else if (obj->currentItemId == ITEM_KINOKO_HOU_2)
+    else if (this->currentItemId == ITEM_KINOKO_HOU_2)
         itemType = ITEMTARGET_RANGED;
-    if (obj->effectState) RearTargetPicker_PickNearest(obj->effectState);
-    if (obj->currentItemId >= 0 && itemType == ITEMTARGET_RANGED && obj->effectState) {
-        if (!RearTargetPicker_GetTarget(obj->effectState)) {
-            obj->homingMarker->SetTarget(0);
-            obj->homingMarker->Start();
-        } else if (RearTargetPicker_GetTarget(obj->effectState)->repeat <= 1) {
-            KartDriver *target = RearTargetPicker_GetTarget(obj->effectState)->kart;
+    if (this->effectState) RearTargetPicker_PickNearest(this->effectState);
+    if (this->currentItemId >= 0 && itemType == ITEMTARGET_RANGED && this->effectState) {
+        if (!RearTargetPicker_GetTarget(this->effectState)) {
+            this->homingMarker->SetTarget(0);
+            this->homingMarker->Start();
+        } else if (RearTargetPicker_GetTarget(this->effectState)->repeat <= 1) {
+            KartDriver *target = RearTargetPicker_GetTarget(this->effectState)->kart;
             if (target == (KartDriver *)-1) {
-                obj->homingMarker->SetTarget(0);
-                obj->homingMarker->Stop();
+                this->homingMarker->SetTarget(0);
+                this->homingMarker->Stop();
             } else {
-                obj->homingMarker->SetTarget(target);
-                obj->homingMarker->Start();
+                this->homingMarker->SetTarget(target);
+                this->homingMarker->Start();
             }
         }
     }
-    if (obj->throwBack == 1)
-        RenderObj_CleanupItem(obj, 6);
-    else if (obj->currentItemId == ITEM_KLAXON)
-        ItemHandler_Star(obj, input);
-    else if (obj->currentState == KARTANIM_BIYOYONPUNCH && obj->currentItemId == ITEM_BIYOYON_PUNCH)
-        ItemHandler_Shell(obj);
-    else if (obj->currentState == KARTANIM_ITEM_EAT && obj->currentItemId == ITEM_NINNIKU)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_FART_ATTACK && obj->currentItemId == ITEM_ONARA)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_BIYOYONPUNCH && obj->currentItemId == ITEM_PRINCESS_DRINK)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_BIYOYONPUNCH && obj->currentItemId == ITEM_NIKU)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_FART_ATTACK && obj->currentItemId == ITEM_HONOO_NO_MOTO)
-        KartItem_TickTrailingFx(obj);
-    else if (obj->currentState == KARTANIM_BIYOYONPUNCH && obj->currentItemId == ITEM_TARU)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_FART_ATTACK && obj->currentItemId == ITEM_OISII_BANANA)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == 0x30 && obj->currentItemId == ITEM_CONGA)
-        KartItem_TickStunStateMachine(obj);
-    else if (obj->currentState == KARTANIM_BIYOYONPUNCH && obj->currentItemId == ITEM_MONSTER_ESA)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_BIYOYONPUNCH && obj->currentItemId == ITEM_BERO)
-        KartItem_TickEffectStage_a(obj);
-    else if (obj->currentState == KARTANIM_ITEM_ATTACK)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_ITEM_B_ATTACK)
-        RenderObj_CleanupItem(obj, 6);
-    else if (obj->currentState == KARTANIM_ABSORPTION)
-        RenderObj_CleanupItem(obj, 3);
-    else if (obj->currentState == KARTANIM_TURBO_LV1)
-        RenderObj_CleanupItem(obj, 5);
-    else if (obj->currentState == KARTANIM_HAMMER)
-        KartItem_TickEffectStage_b(obj);
+    if (this->throwBack == 1)
+        CleanupItem(6);
+    else if (this->currentItemId == ITEM_KLAXON)
+        HandleStar(input);
+    else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_BIYOYON_PUNCH)
+        HandleShell();
+    else if (this->currentState == KARTANIM_ITEM_EAT && this->currentItemId == ITEM_NINNIKU)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_ONARA)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_PRINCESS_DRINK)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_NIKU)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_HONOO_NO_MOTO)
+        TickTrailingFx();
+    else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_TARU)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_OISII_BANANA)
+        CleanupItem(5);
+    else if (this->currentState == 0x30 && this->currentItemId == ITEM_CONGA)
+        TickStunStateMachine();
+    else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_MONSTER_ESA)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_BERO)
+        TickEffectStage_a();
+    else if (this->currentState == KARTANIM_ITEM_ATTACK)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_ITEM_B_ATTACK)
+        CleanupItem(6);
+    else if (this->currentState == KARTANIM_ABSORPTION)
+        CleanupItem(3);
+    else if (this->currentState == KARTANIM_TURBO_LV1)
+        CleanupItem(5);
+    else if (this->currentState == KARTANIM_HAMMER)
+        TickEffectStage_b();
     for (int i = 0; i < 10; ++i) {
-        if (obj->seSlots[i]->IsActive() == 1) obj->seSlots[i]->FrameUpdate();
+        if (this->seSlots[i]->IsActive() == 1) this->seSlots[i]->FrameUpdate();
     }
-    if (obj->shadow) {
-        if (!(obj->itemBus->mask & 0x8000000000ULL) &&
-            (!obj->localPlayer || !g_finalLapCoinJumpEnabled)) {
-            Object_BindMatrixSource(obj->shadow, obj->matrixSource, 0);
+    if (this->shadow) {
+        if (!(this->itemBus->mask & 0x8000000000ULL) &&
+            (!this->localPlayer || !g_finalLapCoinJumpEnabled)) {
+            this->shadow->BindMatrixSource(this->matrixSource, 0);
         } else {
             Mtx matrix;
-            PSMTXCopy(obj->matrixSource, matrix);
+            PSMTXCopy(this->matrixSource, matrix);
             matrix[1][3] += 100000.0f;
-            obj->shadow->SetAnimBinding(matrix, 0);
+            this->shadow->SetAnimBinding(matrix, 0);
         }
-        Object_DriveAnimMatrix(obj->shadow);
+        this->shadow->DriveAnimMatrix();
     }
-    if (obj->barJoint) {
-        obj->bouncePhase += 10.0f;
-        double bounce = __fabs(4.5f * LUT_Sin12Bit(obj->bouncePhase));
+    if (this->barJoint) {
+        this->bouncePhase += 10.0f;
+        double bounce = __fabs(4.5f * LUT_Sin12Bit(this->bouncePhase));
         steering = (float)bounce;
-        HSD_JObj *joint = obj->barJoint;
+        HSD_JObj *joint = this->barJoint;
         if (!joint) __assert("jobj.h", 0x2A4, "jobj");
         if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, sJObjNoQuatAssert);
         joint->rotate.x = (float)(0.017453292519943295 * steering);
         if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !HSD_JObjMtxIsDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
     }
-    if (obj->propellerJoint) obj->baseRotZ += 0.1f;
-    if (obj->ponytailJoint && obj->ponytail) {
-        if ((int)obj->ponytail->GetAnimFrame() % 30 == 0) {
+    if (this->propellerJoint) this->baseRotZ += 0.1f;
+    if (this->ponytailJoint && this->ponytail) {
+        if ((int)this->ponytail->GetAnimFrame() % 30 == 0) {
             int frame = 0;
-            float speed = PSVECMag((Vec *)&obj->velocity);
+            float speed = PSVECMag((Vec *)&this->velocity);
             if (speed > 0.6f)
                 frame = 90;
             else if (speed > 0.4f)
                 frame = 60;
             else if (speed > 0.2f)
                 frame = 30;
-            Object_StartAnim(obj->ponytail, (float)frame, 1.0f, (float)(frame + 30));
+            this->ponytail->StartAnim((float)frame, 1.0f, (float)(frame + 30));
         }
-        obj->ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(obj->ponytailJoint), 0);
-        clNormal3D_Exec(obj->ponytail);
-        Object_DriveAnimMatrix(obj->ponytail);
+        this->ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(this->ponytailJoint), 0);
+        this->ponytail->Exec();
+        this->ponytail->DriveAnimMatrix();
     }
-    AnimState_UpdateEquipped(obj);
-    if (obj->wallHitTimer != 0) --obj->wallHitTimer;
-    if (obj->fAllDisp) ((clFAllDisp *)obj->fAllDisp)->Draw();
-    if (obj->mslDisp) {
-        if (obj->mslDisp->flag == 1) {
+    UpdateEquipped();
+    if (this->wallHitTimer != 0) --this->wallHitTimer;
+    if (this->fAllDisp) ((clFAllDisp *)this->fAllDisp)->Draw();
+    if (this->mslDisp) {
+        if (this->mslDisp->flag == 1) {
             float(*matrix)[4];
-            if (!obj->model || !obj->driver)
+            if (!this->model || !this->driver)
                 matrix = 0;
             else
-                matrix = obj->model->GetJObjLocalMatrix();
+                matrix = this->model->GetJObjLocalMatrix();
             Vec forward;
             forward.x = matrix[0][0];
             forward.y = 0.0f;
@@ -2260,22 +2242,22 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
             float dot = PSVECDotProduct(&camera, &forward);
             if (dot > 0.25f) dot = 0.25f;
             if (dot < (-0.25f)) dot = -0.25f;
-            clMslDisp *overlay = obj->mslDisp;
+            clMslDisp *overlay = this->mslDisp;
             overlay->x = (float)((int)(560.0f * dot) + 310);
             overlay->y = (float)((int)(120.0f * (float)__fabs(dot)) + 180);
         }
-        obj->mslDisp->Update();
+        this->mslDisp->Update();
     }
-    if (obj->rubDispId != -1) obj->rubDisp->Update();
-    if (obj->rubStar) obj->rubStar->Update();
+    if (this->rubDispId != -1) this->rubDisp->Update();
+    if (this->rubStar) this->rubStar->Update();
     return 1;
 }
 
 
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int input, float steering, float spin) {
+int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
     ScopedTimer timer(22);
-    return RenderObj_ItemStateMachine(obj, input, steering, spin);
+    return ItemStateMachine(input, steering, spin);
 }
 
 
@@ -2289,147 +2271,147 @@ int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/R
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
 }
-extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float (*matrix)[4], int slot, int unused, int mode) {
+int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int mode) {
     int heap = HeapStats_DumpForTag("driver", 0);
     KartModelFiles *model = GetKartModelNameEntry(characterId, mode);
     CharacterData *character = GetCharacterDataEntry(characterId);
-    self->slot = id;
-    self->chara = characterId;
-    self->model = new clNormal3D((const char *)model->full, 0);
-    self->driver = new clNormal3D((const char *)character->driver_model, 0);
-    self->animation = new clNormal3D((const char *)character->bone_model, 0);
-    self->other = new clNormal3D((const char *)character->bone_b_model, 0);
-    self->rank = slot;
-    self->raceSlot = slot;
-    if (!self->model || !self->driver || !self->animation || !self->other) return 0;
-    RaceSlot_SetDriverPtr(self->raceSlot, self);
-    if ((int)(unsigned long)self->raceSlot == g_kartStartSlot)
-        self->localPlayer = 1;
+    this->slot = id;
+    this->chara = characterId;
+    this->model = new clNormal3D((const char *)model->full, 0);
+    this->driver = new clNormal3D((const char *)character->driver_model, 0);
+    this->animation = new clNormal3D((const char *)character->bone_model, 0);
+    this->other = new clNormal3D((const char *)character->bone_b_model, 0);
+    this->rank = slot;
+    this->raceSlot = slot;
+    if (!this->model || !this->driver || !this->animation || !this->other) return 0;
+    RaceSlot_SetDriverPtr(this->raceSlot, this);
+    if ((int)(unsigned long)this->raceSlot == g_kartStartSlot)
+        this->localPlayer = 1;
     else
-        self->localPlayer = 0;
-    self->matrixSource = matrix;
-    self->contextSlot = RaceContextSlot_AllocDriver(GetRaceContextPtr(), id, characterId, matrix, self, slot);
-    Object_BindMatrixSource(self->model, matrix, 0);
-    Object_BindMatrixSource(self->driver, matrix, 0);
-    self->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
+        this->localPlayer = 0;
+    this->matrixSource = matrix;
+    this->contextSlot = RaceContextSlot_AllocDriver(GetRaceContextPtr(), id, characterId, matrix, this, slot);
+    this->model->BindMatrixSource(matrix, 0);
+    this->driver->BindMatrixSource(matrix, 0);
+    this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i = 0; i < 49; ++i) {
         if (i == 0)
-            self->parts[i] = new clNormal3D((const char *)character->anims[i], 0);
+            this->parts[i] = new clNormal3D((const char *)character->anims[i], 0);
         else
-            self->parts[i] = 0;
+            this->parts[i] = 0;
     }
-    self->freezeAnim = 1;
-    self->animation->DriveAnimAndSkin(30.0f, 0.0f, self->parts[0]);
-    ObjectTree_BlendOrCopy_Timed(self->driver, Object_GetRootJObj(self->animation), Object_GetRootJObj(self->driver), 0.0f, 0);
+    this->freezeAnim = 1;
+    this->animation->DriveAnimAndSkin(30.0f, 0.0f, this->parts[0]);
+    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
     HeapStats_DumpForTag("model", heap);
-    self->wheel[0] = ResolveJointByName(self->model, mario_cart_tire_fl_joint[characterId]);
-    self->wheel[1] = ResolveJointByName(self->model, mario_cart_tire_fr_joint[characterId]);
-    self->wheel[2] = ResolveJointByName(self->model, mario_cart_tire_rl_joint[characterId]);
-    self->wheel[3] = ResolveJointByName(self->model, mario_cart_tire_rr_joint[characterId]);
-    self->ground[0] = ResolveJointByName(self->model, mario_cart_ground_fl_joint[characterId]);
-    self->ground[1] = ResolveJointByName(self->model, mario_cart_ground_fr_joint[characterId]);
-    self->ground[2] = ResolveJointByName(self->model, mario_cart_ground_rl_joint[characterId]);
-    self->ground[3] = ResolveJointByName(self->model, mario_cart_ground_rr_joint[characterId]);
-    self->engine = ResolveJointByName(self->model, mario_cart_engine_joint[characterId]);
-    self->body = ResolveJointByName(self->model, mario_cart_body_joint[characterId]);
-    self->mufflerL = ResolveJointByName(self->model, mario_cart_muffler_l_joint[characterId]);
-    self->mufflerR = ResolveJointByName(self->model, mario_cart_muffler_r_joint[characterId]);
-    self->teresa = ResolveJointByName(self->model, mario_cart_teresa_null_joint[characterId]);
-    self->info = ResolveJointByName(self->driver, mario_cart_info_null_joint[characterId]);
-    self->head = ResolveJointByName(self->driver, chara_mario_head_null_joint[characterId]);
-    self->handNull = ResolveJointByName(self->driver, chara_mario_r_hand_null_joint[characterId]);
-    self->handFinJoint = 0;
-    self->fireJoint = 0;
-    self->positionJoint = 0;
-    self->suspensionJoint = 0;
-    self->propellerJoint = 0;
-    self->baseRotZ = 0.0f;
-    self->wingJoint = 0;
-    self->barJoint = 0;
-    self->bouncePhase = 0.0f;
-    if (self->chara == CHARA_MAMETCH) {
-        self->handGoo = 0;
-        self->handPa = 0;
-        self->headHappyJoint = ResolveJointByName(self->driver, sMametchiHappyHeadJoint);
-        self->headNormalJoint = ResolveJointByName(self->driver, sMametchiNormalHeadJoint);
-        self->headSadJoint = ResolveJointByName(self->driver, sMametchiSadHeadJoint);
+    this->wheel[0] = this->model->ResolveJointByName(mario_cart_tire_fl_joint[characterId]);
+    this->wheel[1] = this->model->ResolveJointByName(mario_cart_tire_fr_joint[characterId]);
+    this->wheel[2] = this->model->ResolveJointByName(mario_cart_tire_rl_joint[characterId]);
+    this->wheel[3] = this->model->ResolveJointByName(mario_cart_tire_rr_joint[characterId]);
+    this->ground[0] = this->model->ResolveJointByName(mario_cart_ground_fl_joint[characterId]);
+    this->ground[1] = this->model->ResolveJointByName(mario_cart_ground_fr_joint[characterId]);
+    this->ground[2] = this->model->ResolveJointByName(mario_cart_ground_rl_joint[characterId]);
+    this->ground[3] = this->model->ResolveJointByName(mario_cart_ground_rr_joint[characterId]);
+    this->engine = this->model->ResolveJointByName(mario_cart_engine_joint[characterId]);
+    this->body = this->model->ResolveJointByName(mario_cart_body_joint[characterId]);
+    this->mufflerL = this->model->ResolveJointByName(mario_cart_muffler_l_joint[characterId]);
+    this->mufflerR = this->model->ResolveJointByName(mario_cart_muffler_r_joint[characterId]);
+    this->teresa = this->model->ResolveJointByName(mario_cart_teresa_null_joint[characterId]);
+    this->info = this->driver->ResolveJointByName(mario_cart_info_null_joint[characterId]);
+    this->head = this->driver->ResolveJointByName(chara_mario_head_null_joint[characterId]);
+    this->handNull = this->driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
+    this->handFinJoint = 0;
+    this->fireJoint = 0;
+    this->positionJoint = 0;
+    this->suspensionJoint = 0;
+    this->propellerJoint = 0;
+    this->baseRotZ = 0.0f;
+    this->wingJoint = 0;
+    this->barJoint = 0;
+    this->bouncePhase = 0.0f;
+    if (this->chara == CHARA_MAMETCH) {
+        this->handGoo = 0;
+        this->handPa = 0;
+        this->headHappyJoint = this->driver->ResolveJointByName(sMametchiHappyHeadJoint);
+        this->headNormalJoint = this->driver->ResolveJointByName(sMametchiNormalHeadJoint);
+        this->headSadJoint = this->driver->ResolveJointByName(sMametchiSadHeadJoint);
     } else {
-        self->handGoo = ResolveJointByName(self->driver, chara_mario_hand_goo_joint[characterId]);
-        self->handPa = ResolveJointByName(self->driver, chara_mario_hand_pa_joint[characterId]);
-        self->headHappyJoint = 0;
-        self->headNormalJoint = 0;
-        self->headSadJoint = 0;
+        this->handGoo = this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
+        this->handPa = this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
+        this->headHappyJoint = 0;
+        this->headNormalJoint = 0;
+        this->headSadJoint = 0;
     }
-    self->itemBus = (struct ItemEffectBus *)new EffectBus(self);
+    this->itemBus = (struct ItemEffectBus *)new EffectBus(this);
     if (mode == 2 || mode == 3)
-        self->positionJoint = ResolveJointByName(self->model, mario_cart_position_joint[characterId]);
+        this->positionJoint = this->model->ResolveJointByName(mario_cart_position_joint[characterId]);
     else
-        self->positionJoint = 0;
-    if (self->chara == CHARA_WALUIGI) {
+        this->positionJoint = 0;
+    if (this->chara == CHARA_WALUIGI) {
         if (mode == 2 || mode == 3)
-            self->suspensionJoint = ResolveJointByName(self->model, sWaluigiSuspensionJoint);
+            this->suspensionJoint = this->model->ResolveJointByName(sWaluigiSuspensionJoint);
         else
-            self->suspensionJoint = 0;
+            this->suspensionJoint = 0;
     } else
-        self->suspensionJoint = 0;
-    if (self->chara == CHARA_BLINKY) {
+        this->suspensionJoint = 0;
+    if (this->chara == CHARA_BLINKY) {
         if (mode == 2 || mode == 3) {
-            self->propellerJoint = ResolveJointByName(self->model, sMonsterKartPropellerJoint);
-            self->wingJoint = ResolveJointByName(self->model, sMonsterKartWingJoint);
+            this->propellerJoint = this->model->ResolveJointByName(sMonsterKartPropellerJoint);
+            this->wingJoint = this->model->ResolveJointByName(sMonsterKartWingJoint);
         } else {
-            self->wingJoint = 0;
-            self->propellerJoint = 0;
+            this->wingJoint = 0;
+            this->propellerJoint = 0;
         }
     } else {
-        self->wingJoint = 0;
-        self->propellerJoint = 0;
+        this->wingJoint = 0;
+        this->propellerJoint = 0;
     }
-    self->baseRotZ = 0.0f;
-    if (self->chara == CHARA_MAMETCH) {
+    this->baseRotZ = 0.0f;
+    if (this->chara == CHARA_MAMETCH) {
         if (mode == 2 || mode == 3)
-            self->barJoint = ResolveJointByName(self->model, sMametchiKartBarJoint);
+            this->barJoint = this->model->ResolveJointByName(sMametchiKartBarJoint);
         else
-            self->barJoint = 0;
+            this->barJoint = 0;
     } else
-        self->barJoint = 0;
-    self->bouncePhase = 0.0f;
-    if (self->chara == CHARA_PEACH) {
-        self->ponytailJoint = ResolveJointByName(self->driver, "chara_peach_pony_null_joint");
-        self->ponytail = new clNormal3D("peach_pony.dat", 0);
-        clNormal3D_SetAnimLoop(self->ponytail, 0.0f, 0, 1.0f, 0.0f, 30.0f);
+        this->barJoint = 0;
+    this->bouncePhase = 0.0f;
+    if (this->chara == CHARA_PEACH) {
+        this->ponytailJoint = this->driver->ResolveJointByName("chara_peach_pony_null_joint");
+        this->ponytail = new clNormal3D("peach_pony.dat", 0);
+        this->ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
     } else {
-        self->ponytailJoint = 0;
-        self->ponytail = 0;
+        this->ponytailJoint = 0;
+        this->ponytail = 0;
     }
-    if (self->headHappyJoint) JObj_Hide(self->driver, self->headHappyJoint, JOBJ_HIDDEN);
-    if (self->headNormalJoint) JObj_Show(self->driver, self->headNormalJoint, JOBJ_HIDDEN);
-    if (self->headSadJoint) JObj_Hide(self->driver, self->headSadJoint, JOBJ_HIDDEN);
-    self->engineRestY = KartDriver_GetJointByIdx(self, 8)[1][3];
-    self->bodyRestY = KartDriver_GetJointByIdx(self, 9)[1][3];
-    self->sway = 1.0f;
-    self->swayPhase = 0.0f;
+    if (this->headHappyJoint) this->driver->HideJObj(this->headHappyJoint, JOBJ_HIDDEN);
+    if (this->headNormalJoint) this->driver->ShowJObj(this->headNormalJoint, JOBJ_HIDDEN);
+    if (this->headSadJoint) this->driver->HideJObj(this->headSadJoint, JOBJ_HIDDEN);
+    this->engineRestY = KartDriver_GetJointByIdx(this, 8)[1][3];
+    this->bodyRestY = KartDriver_GetJointByIdx(this, 9)[1][3];
+    this->sway = 1.0f;
+    this->swayPhase = 0.0f;
     if (g_raceCamera) {
-        self->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
+        this->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
         clShadow *camera = g_raceCamera;
-        camera->AddObject(Object_GetRootJObj(self->shadow));
+        camera->AddObject(this->shadow->GetRootJObj());
     } else
-        self->shadow = 0;
-    self->accessory = 0;
-    self->fAllDisp = 0;
-    self->mslDisp = 0;
-    self->tireFX = new KartTireFX(characterId, mode, self->wheel[0], self->wheel[1], self->wheel[2], self->wheel[3]);
-    if (self->tireFX) self->tireFX->SetVisibleAll4Wheels(0);
-    self->effectState = 0;
-    self->itemStats = new ItemUseStats(self);
-    self->rubDisp = 0;
-    self->rubStar = 0;
-    self->rubDispId = -1;
+        this->shadow = 0;
+    this->accessory = 0;
+    this->fAllDisp = 0;
+    this->mslDisp = 0;
+    this->tireFX = new KartTireFX(characterId, mode, this->wheel[0], this->wheel[1], this->wheel[2], this->wheel[3]);
+    if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
+    this->effectState = 0;
+    this->itemStats = new ItemUseStats(this);
+    this->rubDisp = 0;
+    this->rubStar = 0;
+    this->rubDispId = -1;
     return 1;
 }
 
 static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
-    ObjectTree_BlendOrCopy_Timed(self->driver, Object_GetRootJObj(self->animation), to, 0.0f, 0);
+    self->driver->BlendOrCopyTimed(self->animation->GetRootJObj(), to, 0.0f, 0);
 }
 int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode) {
     VoiceSystem_BindKartDriver(slot,id,characterId,this);
@@ -2463,8 +2445,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if ((int)(unsigned long)this->raceSlot==g_kartStartSlot) this->localPlayer=1; else this->localPlayer=0;
     this->matrixSource=matrix;
     this->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,this,slot);
-    Object_BindMatrixSource(this->model,matrix,0);
-    Object_BindMatrixSource(this->driver,matrix,0);
+    this->model->BindMatrixSource(matrix, 0);
+    this->driver->BindMatrixSource(matrix, 0);
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i=0;i<49;++i) {
         if (g_cupId!=CUP_WC_CHALLENGE) {
@@ -2480,80 +2462,80 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         }
     }
     this->animation->DriveAnimAndSkin(30.0f, 0.0f, this->parts[0]);
-    BlendRoots(this,Object_GetRootJObj(this->driver));
+    BlendRoots(this,this->driver->GetRootJObj());
     HeapStats_DumpForTag("model",heap);
-    this->wheel[0]=ResolveJointByName(this->model,mario_cart_tire_fl_joint[characterId]);
-    this->wheel[1]=ResolveJointByName(this->model,mario_cart_tire_fr_joint[characterId]);
-    this->wheel[2]=ResolveJointByName(this->model,mario_cart_tire_rl_joint[characterId]);
-    this->wheel[3]=ResolveJointByName(this->model,mario_cart_tire_rr_joint[characterId]);
-    this->ground[0]=ResolveJointByName(this->model,mario_cart_ground_fl_joint[characterId]);
-    this->ground[1]=ResolveJointByName(this->model,mario_cart_ground_fr_joint[characterId]);
-    this->ground[2]=ResolveJointByName(this->model,mario_cart_ground_rl_joint[characterId]);
-    this->ground[3]=ResolveJointByName(this->model,mario_cart_ground_rr_joint[characterId]);
-    this->engine=ResolveJointByName(this->model,mario_cart_engine_joint[characterId]);
-    this->body=ResolveJointByName(this->model,mario_cart_body_joint[characterId]);
-    this->mufflerL=ResolveJointByName(this->model,mario_cart_muffler_l_joint[characterId]);
-    this->mufflerR=ResolveJointByName(this->model,mario_cart_muffler_r_joint[characterId]);
-    this->teresa=ResolveJointByName(this->model,mario_cart_teresa_null_joint[characterId]);
+    this->wheel[0]=this->model->ResolveJointByName(mario_cart_tire_fl_joint[characterId]);
+    this->wheel[1]=this->model->ResolveJointByName(mario_cart_tire_fr_joint[characterId]);
+    this->wheel[2]=this->model->ResolveJointByName(mario_cart_tire_rl_joint[characterId]);
+    this->wheel[3]=this->model->ResolveJointByName(mario_cart_tire_rr_joint[characterId]);
+    this->ground[0]=this->model->ResolveJointByName(mario_cart_ground_fl_joint[characterId]);
+    this->ground[1]=this->model->ResolveJointByName(mario_cart_ground_fr_joint[characterId]);
+    this->ground[2]=this->model->ResolveJointByName(mario_cart_ground_rl_joint[characterId]);
+    this->ground[3]=this->model->ResolveJointByName(mario_cart_ground_rr_joint[characterId]);
+    this->engine=this->model->ResolveJointByName(mario_cart_engine_joint[characterId]);
+    this->body=this->model->ResolveJointByName(mario_cart_body_joint[characterId]);
+    this->mufflerL=this->model->ResolveJointByName(mario_cart_muffler_l_joint[characterId]);
+    this->mufflerR=this->model->ResolveJointByName(mario_cart_muffler_r_joint[characterId]);
+    this->teresa=this->model->ResolveJointByName(mario_cart_teresa_null_joint[characterId]);
     if (special>=0) {
-        this->info=ResolveJointByName(this->driver,g_jointNameInfo);
-        this->head=ResolveJointByName(this->driver,g_jointNameHead);
-        this->handNull=ResolveJointByName(this->driver,g_jointNameHandNull);
+        this->info=this->driver->ResolveJointByName(g_jointNameInfo);
+        this->head=this->driver->ResolveJointByName(g_jointNameHead);
+        this->handNull=this->driver->ResolveJointByName(g_jointNameHandNull);
         this->handFinJoint=0;
-        this->handGoo=ResolveJointByName(this->driver,g_jointNameHandGoo);
-        this->handPa=ResolveJointByName(this->driver,g_jointNameHandPa);
+        this->handGoo=this->driver->ResolveJointByName(g_jointNameHandGoo);
+        this->handPa=this->driver->ResolveJointByName(g_jointNameHandPa);
         this->fireJoint=0;
         this->headHappyJoint=0;
         this->headNormalJoint=0;
         this->headSadJoint=0;
     } else {
-        this->info=ResolveJointByName(this->driver,mario_cart_info_null_joint[characterId]);
-        this->head=ResolveJointByName(this->driver,chara_mario_head_null_joint[characterId]);
-        this->handNull=ResolveJointByName(this->driver,chara_mario_r_hand_null_joint[characterId]);
-        this->handFinJoint=ResolveJointByName(this->driver,chara_mario_hand_fin_joint[characterId]);
-        if (this->chara==CHARA_BOWSER) this->fireJoint=ResolveJointByName(this->driver,"chara_koopa_fire_null_joint");
+        this->info=this->driver->ResolveJointByName(mario_cart_info_null_joint[characterId]);
+        this->head=this->driver->ResolveJointByName(chara_mario_head_null_joint[characterId]);
+        this->handNull=this->driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
+        this->handFinJoint=this->driver->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
+        if (this->chara==CHARA_BOWSER) this->fireJoint=this->driver->ResolveJointByName("chara_koopa_fire_null_joint");
         else this->fireJoint=0;
         if (this->chara==CHARA_MAMETCH) {
             this->handGoo=0;
             this->handPa=0;
-            this->headHappyJoint=ResolveJointByName(this->driver,sMametchiHappyHeadJoint);
-            this->headNormalJoint=ResolveJointByName(this->driver,sMametchiNormalHeadJoint);
-            this->headSadJoint=ResolveJointByName(this->driver,sMametchiSadHeadJoint);
+            this->headHappyJoint=this->driver->ResolveJointByName(sMametchiHappyHeadJoint);
+            this->headNormalJoint=this->driver->ResolveJointByName(sMametchiNormalHeadJoint);
+            this->headSadJoint=this->driver->ResolveJointByName(sMametchiSadHeadJoint);
         } else {
-            this->handGoo=ResolveJointByName(this->driver,chara_mario_hand_goo_joint[characterId]);
-            this->handPa=ResolveJointByName(this->driver,chara_mario_hand_pa_joint[characterId]);
+            this->handGoo=this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
+            this->handPa=this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
             this->headHappyJoint=0;
             this->headNormalJoint=0;
             this->headSadJoint=0;
         }
     }
     this->itemBus=(struct ItemEffectBus *)new EffectBus(this);
-    if (mode==2 || mode==3) this->positionJoint=ResolveJointByName(this->model,mario_cart_position_joint[characterId]);
+    if (mode==2 || mode==3) this->positionJoint=this->model->ResolveJointByName(mario_cart_position_joint[characterId]);
     else this->positionJoint=0;
     if (this->chara==CHARA_WALUIGI) {
-        if (mode==2 || mode==3) this->suspensionJoint=ResolveJointByName(this->model,sWaluigiSuspensionJoint);
+        if (mode==2 || mode==3) this->suspensionJoint=this->model->ResolveJointByName(sWaluigiSuspensionJoint);
         else this->suspensionJoint=0;
     } else this->suspensionJoint=0;
     if (this->chara==CHARA_BLINKY) {
         if (mode==2 || mode==3) {
-            this->propellerJoint=ResolveJointByName(this->model,sMonsterKartPropellerJoint);
-            this->wingJoint=ResolveJointByName(this->model,sMonsterKartWingJoint);
+            this->propellerJoint=this->model->ResolveJointByName(sMonsterKartPropellerJoint);
+            this->wingJoint=this->model->ResolveJointByName(sMonsterKartWingJoint);
         } else { this->wingJoint=0; this->propellerJoint=0; }
     } else { this->wingJoint=0; this->propellerJoint=0; }
     this->baseRotZ=0.0f;
     if (this->chara==CHARA_MAMETCH) {
-        if (mode==2 || mode==3) this->barJoint=ResolveJointByName(this->model,sMametchiKartBarJoint);
+        if (mode==2 || mode==3) this->barJoint=this->model->ResolveJointByName(sMametchiKartBarJoint);
         else this->barJoint=0;
     } else this->barJoint=0;
     this->bouncePhase=0.0f;
     if (this->chara==CHARA_PEACH) {
-        this->ponytailJoint=ResolveJointByName(this->driver,"chara_peach_pony_null_joint");
+        this->ponytailJoint=this->driver->ResolveJointByName("chara_peach_pony_null_joint");
         this->ponytail=new clNormal3D("peach_pony.dat",0);
-        clNormal3D_SetAnimLoop(this->ponytail,0.0f,0,1.0f,0.0f,30.0f);
+        this->ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
     } else { this->ponytailJoint=0; this->ponytail=0; }
-    if (this->headHappyJoint) JObj_Hide(this->driver,this->headHappyJoint, JOBJ_HIDDEN);
-    if (this->headNormalJoint) JObj_Show(this->driver,this->headNormalJoint, JOBJ_HIDDEN);
-    if (this->headSadJoint) JObj_Hide(this->driver,this->headSadJoint, JOBJ_HIDDEN);
+    if (this->headHappyJoint) this->driver->HideJObj(this->headHappyJoint, JOBJ_HIDDEN);
+    if (this->headNormalJoint) this->driver->ShowJObj(this->headNormalJoint, JOBJ_HIDDEN);
+    if (this->headSadJoint) this->driver->HideJObj(this->headSadJoint, JOBJ_HIDDEN);
     this->engineRestY=KartDriver_GetJointByIdx(this, 8)[1][3];
     this->bodyRestY=KartDriver_GetJointByIdx(this, 9)[1][3];
     this->sway=1.0f;
@@ -2562,17 +2544,17 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         if (mode==2 || mode==3) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
         else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
         clShadow *camera = g_raceCamera;
-        camera->AddObject(Object_GetRootJObj(this->shadow));
+        camera->AddObject(this->shadow->GetRootJObj());
     } else this->shadow=0;
     this->accessory=new clNormal3D(sBazookaModelFile,0);
     if (this->accessory) {
         this->showAccessory=0;
         this->equipTimer=0;
-        this->bazookaItemJoint=ResolveJointByName(this->accessory,sBazookaItemJoint);
-        this->bazookaBananaJoint=ResolveJointByName(this->accessory,sBazookaBananaJoint);
-        this->bazookaPoisonBananaJoint=ResolveJointByName(this->accessory,sBazookaPoisonBananaJoint);
-        this->bazookaDashMushroomJoint=ResolveJointByName(this->accessory,sBazookaDashMushroomJoint);
-        this->bazookaKillerJoint=ResolveJointByName(this->accessory,sBazookaKillerJoint);
+        this->bazookaItemJoint=this->accessory->ResolveJointByName(sBazookaItemJoint);
+        this->bazookaBananaJoint=this->accessory->ResolveJointByName(sBazookaBananaJoint);
+        this->bazookaPoisonBananaJoint=this->accessory->ResolveJointByName(sBazookaPoisonBananaJoint);
+        this->bazookaDashMushroomJoint=this->accessory->ResolveJointByName(sBazookaDashMushroomJoint);
+        this->bazookaKillerJoint=this->accessory->ResolveJointByName(sBazookaKillerJoint);
     }
     if (this->localPlayer==1) {
         this->fAllDisp=(struct KartHelper *)new HUD28();
@@ -2613,7 +2595,7 @@ inline void KartDriver::DetachModel()
 {
     clShadow *camera = g_raceCamera;
     if (camera != 0 && shadow != 0) {
-        camera->DeleteObject(Object_GetRootJObj(shadow));
+        camera->DeleteObject(shadow->GetRootJObj());
     }
 }
 

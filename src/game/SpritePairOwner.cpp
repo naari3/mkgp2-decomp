@@ -1,4 +1,5 @@
 #include "game/SpritePairOwner.h"
+#include "game/types/ResCtrl.h"
 extern "C" {
 void SpritePairOwner::SetBackHandleActive(int on) {
     if (handles[0] >= 0) {
@@ -114,13 +115,13 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
     ResCtrl rc;
     if (backHandle >= 0) {
         rc.resId = backHandle;
-        handles[1] = SpriteHandle_CreateDefault(&rc, layer);
+        handles[1] = rc.CreateHandle(layer);
         resources[1] = backHandle;
     }
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     if (frontHandle >= 0) {
         rc.resId = frontHandle;
-        handles[0] = SpriteHandle_CreateDefault(&rc, layer);
+        handles[0] = rc.CreateHandle(layer);
         resources[0] = frontHandle;
     }
 }

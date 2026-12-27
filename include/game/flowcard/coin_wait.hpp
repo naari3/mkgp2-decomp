@@ -55,7 +55,7 @@ extern "C" inline void CoinWait_TickPanelOpen(CoinWait *self) {
  * "An enum-typed local is not propagated"). */
 extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
     InputState *in = GetInput();
-    InputMgr_GetPlayer(GetInputManager(), 0);
+    GetInputManager()->GetPlayer(0);
     bool press = in->Decided();
     InputStep dir = in->dir;
     ChoicePanel_Update(self->panel.p, dir, press);

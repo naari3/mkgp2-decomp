@@ -29,9 +29,9 @@ void RainScreen::Draw() {
                     if (j == i) HSD_DObjClearFlags(this->dobjs[j], 1);
                     else HSD_DObjSetFlags(this->dobjs[j], 1);
                 }
-                Object_SetJObjPositionXYZ(this->model, this->pos.x, this->pos.y, this->pos.z);
-                Object_SetJObjScaleXYZ(this->model, this->scale, this->scale, this->scale);
-                Object_RenderJObjTree(this->model, 7);
+                this->model->SetJObjPositionXYZ(this->pos.x, this->pos.y, this->pos.z);
+                this->model->SetJObjScaleXYZ(this->scale, this->scale, this->scale);
+                this->model->RenderJObjTree(7);
             }
         }
     }
@@ -113,7 +113,7 @@ RainScreen::RainScreen() {
     clNormal3D *m = new clNormal3D("rain_l.dat", 0);
     model = m;
     if (m != 0) {
-        jobj = Object_GetRootJObj(model);
+        jobj = model->GetRootJObj();
         i = 0;
         HSD_JObjSetFlags(jobj, JOBJ_BILLBOARD);
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {

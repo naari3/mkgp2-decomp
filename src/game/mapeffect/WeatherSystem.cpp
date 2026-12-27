@@ -381,9 +381,9 @@ void RaceSound::Command(unsigned int cmd, int on) {
 }
 
 static inline void KartPosition(KartDriver *k, Vec *p) {
-    p->x=KartDriver_GetKartRootMtx(k)[3];
-    p->y=KartDriver_GetKartRootMtx(k)[7];
-    p->z=KartDriver_GetKartRootMtx(k)[11];
+    p->x=k->GetKartRootMtx()[3];
+    p->y=k->GetKartRootMtx()[7];
+    p->z=k->GetKartRootMtx()[11];
 }
 void RaceSound::Update() {
     if (g_weatherFirstUpdatePending) {
@@ -393,7 +393,7 @@ void RaceSound::Update() {
             KartDriver *k=RaceSlot_GetDriverPtr(i);
             if (k) {
                 if (k->localPlayer) this->player=i;
-                PSMTXCopy(KartDriver_GetKartRootMtx(k), &this->matrix[i][0][0]);
+                PSMTXCopy(k->GetKartRootMtx(), &this->matrix[i][0][0]);
             }
         }
     } else {
@@ -449,7 +449,7 @@ void RaceSound::Update() {
                 }
                 for (i=0;i<8;++i) {
                     k=RaceSlot_GetDriverPtr(i);
-                    if (k) PSMTXCopy(KartDriver_GetKartRootMtx(k), &this->matrix[i][0][0]);
+                    if (k) PSMTXCopy(k->GetKartRootMtx(), &this->matrix[i][0][0]);
                 }
             }
             if (this->loopA8On) {

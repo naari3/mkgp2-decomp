@@ -38,14 +38,14 @@ struct clCameraChecker : clInterface {
     }
     int WaitButton1000() {
         CameraObject *self=this;
-        if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)==1) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)==1) {
             self->result=2; self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton2400); CameraAvailable_Set(0);
         }
         return CHECK_ERROR;
     }
     int WaitButton2400() {
         CameraObject *self=this;
-        if (!InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x2400)) return CHECK_ERROR;
+        if (!GetInputManager()->GetPlayer(0)->IsPressed(0x2400)) return CHECK_ERROR;
         DebugPrintf("wait\n");
         self->result=0; self->step=PMF_OF_AS(CardStep, &clCameraChecker::ShutdownTick); return CHECK_ERROR;
     }

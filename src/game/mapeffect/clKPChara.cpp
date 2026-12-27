@@ -99,9 +99,9 @@ inline void clKPCharaData_NokoPata::Update() {
     for (i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
-            v.x = KartDriver_GetKartRootMtx(k)[3];
-            v.y = KartDriver_GetKartRootMtx(k)[7];
-            v.z = KartDriver_GetKartRootMtx(k)[11];
+            v.x = k->GetKartRootMtx()[3];
+            v.y = k->GetKartRootMtx()[7];
+            v.z = k->GetKartRootMtx()[11];
             PSVECSubtract(&v, (const Vec *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) near = 1;
             break;
@@ -166,7 +166,7 @@ clKPChara::clKPChara() {
     DebugPrintf(" CreateMapEffect : clKPChara\n");
     for (int i = 0; i < 3; i++) {
         models[i] = new clNormal3D(sKinds[i].resource, 0);
-        clNormal3D_SetAnimLoop(models[i], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        models[i]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     }
     nodes = 0;
     const CoursePropData **items = SelectCourseProps();
@@ -219,12 +219,11 @@ void clKPChara::Draw() {
         pos.y = pos.y + sKinds[d->kind].height;
         if (Cull_SphereVisible(&pos, sKinds[d->kind].radius)) {
             models[d->kind]->SetAnimFrame(node->frame);
-            clNormal3D_Exec(models[d->kind]);
-            Object_SetJObjPositionVec(models[d->kind], &d->position);
-            Object_SetJObjRotationY(models[d->kind], d->yaw);
-            Object_SetJObjScaleXYZ(models[d->kind], sKinds[d->kind].scale,
-                                   sKinds[d->kind].scale, sKinds[d->kind].scale);
-            Object_RenderJObjTree(models[d->kind], 7);
+            models[d->kind]->Exec();
+            models[d->kind]->SetJObjPositionVec(&d->position);
+            models[d->kind]->SetJObjRotationY(d->yaw);
+            models[d->kind]->SetJObjScaleXYZ(sKinds[d->kind].scale, sKinds[d->kind].scale, sKinds[d->kind].scale);
+            models[d->kind]->RenderJObjTree(7);
         }
     }
 }

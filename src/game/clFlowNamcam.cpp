@@ -386,7 +386,7 @@ int clFlowNamcam::Confirm() {
         PlaySoundDSP(0x278);
     }
     confirmed = 0;
-    player = InputMgr_GetPlayer(GetInputManager(), 0);
+    player = GetInputManager()->GetPlayer(0);
     if (cursorL != 0) {
         if (cursorL->AdvanceAnim(0.0165f) == 0) {
             confirmed = 1;

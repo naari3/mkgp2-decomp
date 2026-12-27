@@ -3539,3 +3539,113 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 2: kSprTracksEnCard/EnNoCard and kSprTracksJpCard/JpNoCard swapped names (clCSSceneAttract): the tables isEnglishVersion() picks use the e_at_sp_* textures.
 - 2026-12-27 lane 2: clFlowEntry: card -> choice (a ChoicePanel; the CardReader view in clFlowEntry.cpp is gone, ChoicePanel::Choice() reads it), sprite and fade typed Sprite * (the casts are gone). The mkgp2-pc patch clFlowEntry.cpp.patch has these in its context.
 - 2026-12-27 lane 2: RaceVoice_TickHitCallMode1 -> RaceVoice_TickChildHitCall; RaceVoice_OnItemHitKart's mode parameter -> childHit (1 only from NebanebaOil's child); VOICECALL_HIT_MODE1 -> VOICECALL_CHILD_HIT.
+
+## C functions that are members now (12-27, fable thread)
+
+The symbols keep the C names (tools/extab_user_renames.json) and the owner
+headers still declare them for the C units; C++ code calls the members.
+
+### clNormal3D (src/game/clNormal3D.cpp)
+
+| C name | Member |
+|---|---|
+| Object_GetFirstChildJObj | clNormal3D::GetFirstChildJObj |
+| JObjTree_TranslateAndMul | clNormal3D::TranslateAndMul |
+| Object_SetColorRGBA | clNormal3D::SetColorRGBA |
+| Object_SetColorAlphaOnly | clNormal3D::SetColorAlphaOnly |
+| JObj_Show | clNormal3D::ShowJObj |
+| JObj_Hide | clNormal3D::HideJObj |
+| JObj_SetRotationQuat | clNormal3D::SetRotationQuat |
+| Object_SetJObjRotationZ | clNormal3D::SetJObjRotationZ |
+| Object_SetJObjRotationY | clNormal3D::SetJObjRotationY |
+| Object_SetJObjRotationX | clNormal3D::SetJObjRotationX |
+| Object_SetJObjScaleXYZ | clNormal3D::SetJObjScaleXYZ |
+| Object_SetJObjPositionXYZ | clNormal3D::SetJObjPositionXYZ |
+| Object_SetJObjPositionVec | clNormal3D::SetJObjPositionVec |
+| Object_GetJObjRotationY | clNormal3D::GetJObjRotationY |
+| Object_GetJObjPositionVec | clNormal3D::GetJObjPositionVec |
+| ObjectTree_BlendOrCopy_Timed | clNormal3D::BlendOrCopyTimed |
+| ObjectTree_BlendQuatLerp | clNormal3D::BlendQuatLerp |
+| clNormal3D_CountJObjs | clNormal3D::CountJObjs |
+| Object_StartAnim | clNormal3D::StartAnim |
+| clNormal3D_Exec | clNormal3D::Exec |
+| clNormal3D_SetAnimLoop | clNormal3D::SetAnimLoop |
+| ResolveJointByName | clNormal3D::ResolveJointByName |
+| Object_GetRootJObj | clNormal3D::GetRootJObj |
+| Object_ClearAnimBinding | clNormal3D::ClearAnimBinding |
+| Object_BindMatrixSource | clNormal3D::BindMatrixSource |
+| Object_RenderJObjTree | clNormal3D::RenderJObjTree |
+| Object_DriveAnimMatrix | clNormal3D::DriveAnimMatrix |
+
+### ResCtrl (src/game/SpriteHandle.cpp)
+
+| C name | Member |
+|---|---|
+| ResCtrl_Clear | ResCtrl::Clear |
+| SpriteHandle_CreateDefault | ResCtrl::CreateHandle |
+| SpriteHandle_DrawOnce | ResCtrl::DrawOnce |
+| SpriteHandle_CreateEx | ResCtrl::CreateHandleEx |
+
+### InputManager (src/game/InputMgr.cpp)
+
+| C name | Member |
+|---|---|
+| InputMgr_GetPlayer | InputManager::GetPlayer |
+
+### KartDriver (src/game/KartItem.cpp)
+
+| C name | Member |
+|---|---|
+| JObj_IsForwardDotBelowThreshold | KartDriver::IsForwardDotBelowThreshold |
+| JObj_SetExpressionByIndex | KartDriver::SetExpressionByIndex |
+| AnimState_UpdateEquipped | KartDriver::UpdateEquipped |
+| ItemHandler_Star | KartDriver::HandleStar |
+| KartItem_TickEffectStage_a | KartDriver::TickEffectStage_a |
+| ItemHandler_Shell | KartDriver::HandleShell |
+| KartItem_TickEffectStage_b | KartDriver::TickEffectStage_b |
+| KartItem_TickStunStateMachine | KartDriver::TickStunStateMachine |
+| KartItem_TickTrailingFx | KartDriver::TickTrailingFx |
+| RenderObj_CleanupItem | KartDriver::CleanupItem |
+| KartItem_BroadcastParamToCarAndISE | KartDriver::BroadcastParamToCarAndISE |
+| RenderObj_ToggleLapSegment | KartDriver::ToggleLapSegment |
+| KartItem_SetRankIcon | KartDriver::SetRankIcon |
+| KartItem_SetPlayerName | KartDriver::SetPlayerName |
+| KartItem_SetGoalReached | KartDriver::SetGoalReached |
+| KartItem_GetCurrentISESlot | KartDriver::GetCurrentISESlot |
+| KartItem_SetParticipantIndex | KartDriver::SetParticipantIndex |
+| KartDriver_RecordRank | KartDriver::RecordRank |
+| KartDriver_RecordFinishRank | KartDriver::RecordFinishRank |
+| KartMovement_SetRemainingLaps | KartDriver::SetRemainingLaps |
+| KartMovement_GetVelocityMagnitude | KartDriver::GetVelocityMagnitude |
+| KartMovement_GetVelocityPtr | KartDriver::GetVelocityPtr |
+| KartItem_SetVelocity | KartDriver::SetVelocity |
+| KartItem_DrawHomingMarker | KartDriver::DrawHomingMarker |
+| KartItem_UpdateHomingMarker | KartDriver::UpdateHomingMarker |
+| KartMovement_CanReceiveItem | KartDriver::CanReceiveItem |
+| GetAnimState | KartDriver::GetAnimState |
+| KartItem_CancelAndQueueDefault | KartDriver::CancelAndQueueDefault |
+| RenderObj_UseItem | KartDriver::UseItem |
+| KartMovement_EquipItem | KartDriver::EquipItem |
+| KartItem_CancelIfNotForced | KartDriver::CancelIfNotForced |
+| KartMovement_GetCurrentItemId | KartDriver::GetCurrentItemId |
+| KartMovement_ResetOnTimeout | KartDriver::ResetOnTimeout |
+| KartMovement_ResetOnGoal | KartDriver::ResetOnGoal |
+| ItemHit_CommonKnockdown | KartDriver::KnockDown |
+| SetAnimWallHitA | KartDriver::SetAnimWallHitA |
+| SetAnimWallHitB | KartDriver::SetAnimWallHitB |
+| SetAnimSpin | KartDriver::SetAnimSpin |
+| KartReaction_Front | KartDriver::ReactFront |
+| KartReaction_Side | KartDriver::ReactSide |
+| KartReaction_Rear | KartDriver::ReactRear |
+| KartDriver_GetJointPosition | KartDriver::GetJointPosition |
+| KartDriver_GetJointMatrixTransposed | KartDriver::GetJointMatrixTransposed |
+| KartDriver_GetKartRootMtx | KartDriver::GetKartRootMtx |
+| KartDriver_SetUniformScale_4Wheels | KartDriver::SetUniformScale_4Wheels |
+| KartDriver_SetRightTireStage | KartDriver::SetRightTireStage |
+| KartDriver_SetLeftTireStage | KartDriver::SetLeftTireStage |
+| KartDriver_SetTiresVisible | KartDriver::SetTiresVisible |
+| KartDriver_GetJObjRootIfReady | KartDriver::GetJObjRootIfReady |
+| KartDriver_RenderTimed | KartDriver::RenderTimed |
+| RenderObj_ItemStateMachine | KartDriver::ItemStateMachine |
+| RenderObj_ItemStateMachine_Timed | KartDriver::ItemStateMachine_Timed |
+| KartDriver_Init | KartDriver::InitModels |

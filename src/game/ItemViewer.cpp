@@ -110,7 +110,7 @@ void clItemViewer::Update() {
     if (done == 1) {
         return;
     }
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     d = pad->GetBrake();
     d = pad->GetAccelerator() - d;
     if (pad->IsPressed(0x800)) {
@@ -199,7 +199,7 @@ void clItemViewer::Draw() {
     c = ((unsigned char)(int)(255.0f * color[0]) << 24) | ((unsigned char)(int)(255.0f * color[1]) << 16) |
         ((unsigned char)(int)(255.0f * color[2]) << 8) | 0xFF;
     rc.SetColor(c);
-    SpriteHandle_DrawOnce(&rc, 0);
+    rc.DrawOnce(0);
     SpriteHandle_DrawSingleLayer(0);
     if (model) {
         model->Draw();

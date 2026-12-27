@@ -908,14 +908,14 @@ void clMnPopup::Draw() {
     if (state < STATE_FINISH) {
         int msg = msgId;
         if (msg != POPUP_CARD_OUT && msg != POPUP_TAKE_CARD) {
-            SpriteHandle_DrawOnce(&ctrls[0], layer);
+            ctrls[0].DrawOnce(layer);
         }
         if (state < STATE_FADE_OUT) {
             int i;
-            SpriteHandle_DrawOnce(&ctrls[1], layer);
-            SpriteHandle_DrawOnce(&ctrls[2], layer);
+            ctrls[1].DrawOnce(layer);
+            ctrls[2].DrawOnce(layer);
             if (badge != 0) {
-                SpriteHandle_DrawOnce(&ctrls[3], layer);
+                ctrls[3].DrawOnce(layer);
             }
             for (i = 0; i < 4; i++) {
                 TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], layer);

@@ -25,6 +25,7 @@
 /* The head of .rodata: tables of shared headers, in this order. Nothing here
  * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */
 #include "game/speed_curves.h"
+#include "game/types/ResCtrl.h"
 #include "game/shared_param_table.h"
 static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/ItemDisplay.h"
@@ -197,12 +198,12 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     rc.Show(320.0f, 230.0f, 1.0f);
     label = new SpriteBox(&rc, 6);
     label->SetActive(0);
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0x1D08;
     rc.Show(190.0f, 228.0f, 1.0f);
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.mode = 2;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
@@ -554,7 +555,7 @@ void clCSSceneAccoladeTA::Draw() {
         bg.SetSize(640.0f, 480.0f);
         bg.Show(320.0f, 240.0f, 1.0f);
         bg.SetColor(c);
-        SpriteHandle_DrawOnce(&bg, 7);
+        bg.DrawOnce(7);
     }
     if (done != 1) {
         course.p->Draw();
@@ -565,7 +566,7 @@ void clCSSceneAccoladeTA::Draw() {
             band.SetSize(640.0f, 480.0f);
             band.Show(320.0f, 240.0f, 1.0f);
             band.SetColor(c2);
-            SpriteHandle_DrawOnce(&band, 0);
+            band.DrawOnce(0);
         }
         prompt.p->Draw();
         if (banner != 0) {

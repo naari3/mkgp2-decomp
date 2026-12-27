@@ -52,7 +52,7 @@ extern "C" {
 }
 
 static inline HSD_JObj *GetJObj(clNormal3D *m) {
-    HSD_JObj *jobj = Object_GetFirstChildJObj(m, 0);
+    HSD_JObj *jobj = m->GetFirstChildJObj(0);
     if (jobj == 0) {
         __assert("jobj.h", 0x3E4, "jobj");
     }
@@ -210,13 +210,13 @@ clDNBress::clDNBress(HSD_JObj *) {
         anim->LoadGroup("DNA_dino_er.dat", 0, model, kDinoEMotions);
     }
     if (model) {
-        clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     }
     if (model) {
         if (type == 0) {
-            joint = ResolveJointByName(model, "DNA_ef_ice_joint");
+            joint = model->ResolveJointByName("DNA_ef_ice_joint");
         } else {
-            joint = ResolveJointByName(model, "DNA_ef_ice_joint");
+            joint = model->ResolveJointByName("DNA_ef_ice_joint");
         }
     }
     if (joint == 0) {
@@ -225,9 +225,9 @@ clDNBress::clDNBress(HSD_JObj *) {
     }
     fx = new clNormal3D("ef_dino_bress.dat", 1);
     if (fx) {
-        JObj_Hide(fx, Object_GetRootJObj(fx), 4);
-        JObjTree_SetMObjBufferPreset(Object_GetRootJObj(fx), 1);
-        HSD_JObjSetFlags(Object_GetRootJObj(fx), 0x200);
+        fx->HideJObj(fx->GetRootJObj(), 4);
+        JObjTree_SetMObjBufferPreset(fx->GetRootJObj(), 1);
+        HSD_JObjSetFlags(fx->GetRootJObj(), 0x200);
     }
     for (int i = 0; i < 20; i++) {
         breath[i].active = 0;
@@ -277,8 +277,8 @@ void clDNBress::Breathe() {
     hidden = 1;
     KartDriver *k;
     if ((k = g_playerRenderObj) != 0) {
-        float x = KartDriver_GetKartRootMtx(k)[3];
-        float z = KartDriver_GetKartRootMtx(k)[11];
+        float x = k->GetKartRootMtx()[3];
+        float z = k->GetKartRootMtx()[11];
         if (InRect(x, z, g_dnBressPlayerAreaRect) == 1) {
             hidden = 0;
             if (!sePlaying) {
@@ -526,9 +526,9 @@ void clDNBress::Update() {
             d.x = jobj->translate.x;
             d.y = jobj->translate.y;
             d.z = jobj->translate.z;
-            d.x = KartDriver_GetKartRootMtx(kart)[3] - d.x;
+            d.x = kart->GetKartRootMtx()[3] - d.x;
             d.y = 0.0f;
-            d.z = KartDriver_GetKartRootMtx(kart)[11] - d.z;
+            d.z = kart->GetKartRootMtx()[11] - d.z;
             if (PSVECSquareMag(&d) < g_dnBressTriggerDistSq[type]) {
                 state = STATE_WINDUP;
             }
@@ -541,7 +541,7 @@ void clDNBress::Update() {
         if (timer == 0) {
             timer = 0;
             phase = 0;
-            clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
             anim->SeekMapAnims(0, 0);
         } else if (timer == g_dnBressWindupSoundFrame[type]) {
             HSD_JObj *jobj = joint;
@@ -590,7 +590,7 @@ void clDNBress::Update() {
     case STATE_OFF:
         break;
     }
-    Object_DriveAnimMatrix(model);
+    model->DriveAnimMatrix();
 }
 
 void clDNBress::Draw() {
@@ -603,18 +603,18 @@ void clDNBress::Draw() {
         return;
     }
     GetJObj(model);
-    Object_RenderJObjTree(model, 7);
+    model->RenderJObjTree(7);
     if (fx == 0) {
         return;
     }
-    GXChannel ch(Object_GetRootJObj(fx), HSD_JObjGetDObj(Object_GetRootJObj(fx)), 0x40000000, 1);
+    GXChannel ch(fx->GetRootJObj(), HSD_JObjGetDObj(fx->GetRootJObj()), 0x40000000, 1);
     for (int i = 0; i < 20; i++) {
         if (breath[i].active) {
             PSMTXScale(m, breath[i].scale, breath[i].scale, breath[i].scale);
             m[0][3] = breath[i].pos.x;
             m[1][3] = breath[i].pos.y;
             m[2][3] = breath[i].pos.z;
-            Object_SetColorRGBA(fx, 0, breath[i].c[0], breath[i].c[1], breath[i].c[2], breath[i].alpha);
+            fx->SetColorRGBA(0, breath[i].c[0], breath[i].c[1], breath[i].c[2], breath[i].alpha);
             ch.PushTransform(m);
         }
     }
@@ -627,7 +627,7 @@ void clDNBress::Draw() {
             m[0][3] = smoke[i].pos.x;
             m[1][3] = smoke[i].pos.y;
             m[2][3] = smoke[i].pos.z;
-            Object_SetColorRGBA(fx, 0, smoke[i].c[0], smoke[i].c[1], smoke[i].c[2], smoke[i].alpha);
+            fx->SetColorRGBA(0, smoke[i].c[0], smoke[i].c[1], smoke[i].c[2], smoke[i].alpha);
             ch.PushTransform(m);
         }
     }

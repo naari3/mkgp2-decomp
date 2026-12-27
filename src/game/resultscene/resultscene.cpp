@@ -10,6 +10,8 @@
  * clSceneInterface table (its destructor is generated behind
  * clCSSceneEnding_Create, not last). */
 #include <vector>
+#include "game/types/InputManager.h"
+#include "game/types/ResCtrl.h"
 #define STRIPPED_HEADER_FUNCTION resultscene_StrippedHeaderFunction
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
@@ -154,7 +156,7 @@ unsigned char clMessageTask::IsFinished() {
 
 void clMessageTask::Draw() {
     if (done != 1) {
-        SpriteHandle_DrawOnce(&message, 3);
+        message.DrawOnce(3);
         ((Sprite *)sprite.s)->Draw();
     }
 }
@@ -162,7 +164,7 @@ void clMessageTask::Draw() {
 void clMessageTask::Update() {
     InputPlayer *pl;
     if (done == 1) return;
-    pl = InputMgr_GetPlayer(GetInputManager(), 0);
+    pl = GetInputManager()->GetPlayer(0);
     switch (phase) {
     case 0: {
         float t = (float)timer / 30.0f;
@@ -213,8 +215,8 @@ void clAccoladeTask::Draw() {
     if (drawPending) {
         platform->Render();
         confetti->Draw();
-        SpriteHandle_DrawOnce(&dim, 0);
-        SpriteHandle_DrawOnce(&fade, 7);
+        dim.DrawOnce(0);
+        fade.DrawOnce(7);
         if (stage >= STAGE_ACCOLADE) sprite->Draw();
         for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
@@ -301,7 +303,7 @@ void clStaffrollTask::Draw() {
         ResultFlakes_Draw(flakes);
         SpriteHandle_DrawAllLayersThunk2();
         KartSet_Draw(karts);
-        SpriteHandle_DrawOnce(&fadeQuad, 7);
+        fadeQuad.DrawOnce(7);
         HSD_StateInvalidate(-1);
         drawPending = 0;
     }
@@ -439,7 +441,7 @@ void clStaffrollTask::Update() {
             Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, 0x2afc, 0);
         }
     }
-    if ((InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100)) &&
+    if ((GetInputManager()->GetPlayer(0)->IsPressed(0x2000) || GetInputManager()->GetPlayer(0)->IsPressed(0x100)) &&
         fade < 0.0f) {
         if (clStream_IsPlaying(BGM_SYS_END)) clStream_fade(BGM_SYS_END, 1);
         fade = 0.0f;

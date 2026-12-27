@@ -420,7 +420,7 @@ void clFlowTaPlease::Draw()
         ctrl.SetSize(640.0f, 480.0f);
         ctrl.Show(320.0f, 240.0f, 1.0f);
         ctrl.SetColor((unsigned char)(255.0f * FadeRatio(this)));
-        SpriteHandle_DrawOnce(&ctrl, 7);
+        ctrl.DrawOnce(7);
     }
 }
 

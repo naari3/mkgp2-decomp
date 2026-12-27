@@ -302,11 +302,11 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
     position.y = 0.0f;
     position.z = -500.0f * fade + (-1000.0f) * (1.0f - fade);
     PSMTXMultVec(matrix, &position, &position);
-    Object_SetJObjPositionXYZ(self->holder.object, position.x, position.y, position.z);
-    Object_SetJObjScaleXYZ(self->holder.object, 40.0f, 40.0f, 40.0f);
-    Object_SetColorRGBA(self->holder.object, 0, fade, fade, fade, fade);
-    JObjTree_TranslateAndMul(self->holder.object, 0.0f, angle, 0);
-    Object_RenderJObjTree(self->holder.object, 7);
+    self->holder.object->SetJObjPositionXYZ(position.x, position.y, position.z);
+    self->holder.object->SetJObjScaleXYZ(40.0f, 40.0f, 40.0f);
+    self->holder.object->SetColorRGBA(0, fade, fade, fade, fade);
+    self->holder.object->TranslateAndMul(0.0f, angle, 0);
+    self->holder.object->RenderJObjTree(7);
     float c;
     float alpha = 0.8f * self->fade;
     GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);

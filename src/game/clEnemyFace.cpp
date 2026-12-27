@@ -3,6 +3,7 @@
  * Built with -inline deferred: the definitions are in the reverse of their
  * .text order. */
 #include "game/types/clEnemyFace.h"
+#include "game/types/KartDriver.h"
 #include "game/types/clCamera.h"
 #include "libc/stddef.h"
 #include "game/types/PathManager.h"
@@ -96,7 +97,7 @@ void clEnemyFace::Sort() {
     KartDriver *player = g_playerRenderObj;
     for (int i = 0; i < 4; i++) {
         if (karts[i]) {
-            m = KartDriver_GetKartRootMtx(karts[i]);
+            m = karts[i]->GetKartRootMtx();
             world[i].x = m[3];
             world[i].y = 60.0f + m[7];
             world[i].z = m[11];
@@ -122,8 +123,8 @@ void clEnemyFace::Sort() {
                     world[i].y = -(15.0f * labelScale[i] - world[i].y);
                     p.y = 38.0f * faceScale[i] + world[i].y;
                     scene->ProjectPoint(&screen[i].x, &screen[i].y, &w, &screen[i].z, p.x, p.y, p.z);
-                    float dx = m[3] - KartDriver_GetKartRootMtx(player)[3];
-                    float dz = m[11] - KartDriver_GetKartRootMtx(player)[11];
+                    float dx = m[3] - player->GetKartRootMtx()[3];
+                    float dz = m[11] - player->GetKartRootMtx()[11];
                     dist[i] = dx * dx + dz * dz;
                 }
             }

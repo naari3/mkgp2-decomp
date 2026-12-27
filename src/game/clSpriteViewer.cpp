@@ -3,6 +3,7 @@
  * factory, destructor, Update and Draw, written in reverse address order
  * because -inline deferred emits functions last-to-first. */
 #include "game/sprite/Sprite.h"
+#include "game/types/InputManager.h"
 #include "game/ResourceTable.h"
 #include "game/SpriteBrowser_private.h"
 #include "game/types/clJobRunner.h"
@@ -47,7 +48,7 @@ extern "C" clSpriteViewer *clSpriteViewer_Create() { return new clSpriteViewer; 
 clSpriteViewer::~clSpriteViewer() { delete sprite; }
 
 int clSpriteViewer::Update() {
-    clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *in = GetInputManager()->GetPlayer(0);
     if (in->GetAccelerator() > 0.6f) {
         if (in->IsPressed(0x2000)) {
             if ((resource += 50) >= 0x2B00) {
@@ -122,7 +123,7 @@ int clSpriteViewer::Update() {
 }
 
 void clSpriteViewer::Draw() {
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= 0.6f) {
+    if (GetInputManager()->GetPlayer(0)->GetBrake() <= 0.6f) {
         OverlayText(2, 0, 0, "[SPRITE TEST MODE]");
         OverlayText(2, 0, 1, "ID   : %05d", resource);
         if (ResourceTable_GetFilePathPtr(resource) != 0) {

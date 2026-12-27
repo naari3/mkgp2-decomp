@@ -337,7 +337,7 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     float mtx[3][4];
 
     slot->center.y += 1.0f;
-    Object_BindMatrixSource(mgr->shadowObj, mtx, 0);
+    mgr->shadowObj->BindMatrixSource(mtx, 0);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(-1.570796f, m, m);
     Mtx44_Scale_Uniform(scale, m, m);
@@ -345,9 +345,9 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     Matrix4_PreMultiplyRotX(fwd, m, m);
     Mtx44_Translate(m, m, slot->center);
     Mtx_TransposeFromMtx44(mtx, m);
-    Object_DriveAnimMatrix(mgr->shadowObj);
-    Object_SetColorRGBA(mgr->shadowObj, 0, 0.0f, 0.0f, 0.0f, alpha * (0.5f * slot->sprite.alpha));
-    Object_RenderJObjTree(mgr->shadowObj, 7);
+    mgr->shadowObj->DriveAnimMatrix();
+    mgr->shadowObj->SetColorRGBA(0, 0.0f, 0.0f, 0.0f, alpha * (0.5f * slot->sprite.alpha));
+    mgr->shadowObj->RenderJObjTree(7);
 }
 
 void ItemObjectManager::RenderImpl()

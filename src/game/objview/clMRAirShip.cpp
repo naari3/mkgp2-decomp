@@ -74,10 +74,10 @@ clMRAirShip::clMRAirShip() {
         const Path186Def *def = &sShipDefs[i];
         /* fakematch (unrolled): a loop over the four joints changes the code.
          * natural: `for (k = 0; k < 4; k++) paths[i].joint[k] = ResolveJointByName(object, def->joint[k]);` */
-        paths[i].joint[0] = ResolveJointByName(object, def->joint[0]);
-        paths[i].joint[1] = ResolveJointByName(object, def->joint[1]);
-        paths[i].joint[2] = ResolveJointByName(object, def->joint[2]);
-        paths[i].joint[3] = ResolveJointByName(object, def->joint[3]);
+        paths[i].joint[0] = object->ResolveJointByName(def->joint[0]);
+        paths[i].joint[1] = object->ResolveJointByName(def->joint[1]);
+        paths[i].joint[2] = object->ResolveJointByName(def->joint[2]);
+        paths[i].joint[3] = object->ResolveJointByName(def->joint[3]);
         paths[i].points = def->points;
         paths[i].count = def->count;
         paths[i].index = 0;

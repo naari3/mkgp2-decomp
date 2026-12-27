@@ -24,7 +24,7 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     model = new clNormal3D(modelFile, 1);
     model->SetFlags(0x40000000, 0);
     trailModel = new clNormal3D(trailFile, 1);
-    HSD_JObjSetFlags(Object_GetRootJObj(trailModel), 0x200);
+    HSD_JObjSetFlags(trailModel->GetRootJObj(), 0x200);
     for (int i = 0; i < 6; i++) {
         shots[i].active = 0;
         shots[i].timer = 0;
@@ -64,7 +64,7 @@ static inline bool Trail_Spawn(CoinShotTrail *t, float a, float b)
 #ifdef CGAMECOIN_DK
 struct clCGameDKCoin : clCGameCoinBase {
     clCGameDKCoin(const char *modelFile, const char *trailFile) : clCGameCoinBase(modelFile, trailFile) {
-        Object_SetJObjScaleXYZ(model, 1.1f, 1.1f, 1.1f);
+        model->SetJObjScaleXYZ(1.1f, 1.1f, 1.1f);
     }
     virtual ~clCGameDKCoin() {}
     virtual void Update()
@@ -127,19 +127,19 @@ struct clCGameDKCoin : clCGameCoinBase {
     {
         for (int i = 0; i < 6; i++) {
             if (((ShotSet *)this)->shots[i].active) {
-                Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
-                Object_SetJObjRotationY(model, 0.017453289f * ((ShotSet *)this)->shots[i].rot);
-                Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
-                model->RenderJObjEx(Object_GetFirstChildJObj(model, 0), 7);
-                HSD_JObj *n = Object_GetFirstChildJObj(model, 0);
+                model->SetJObjPositionVec(&((ShotSet *)this)->shots[i].pos);
+                model->SetJObjRotationY(0.017453289f * ((ShotSet *)this)->shots[i].rot);
+                model->SetColorAlphaOnly(((ShotSet *)this)->shots[i].alpha, 0);
+                model->RenderJObjEx(model->GetFirstChildJObj(0), 7);
+                HSD_JObj *n = model->GetFirstChildJObj(0);
                 model->RenderJObjEx(n == 0 ? 0 : n->next, 7);
                 for (int j = 0; j < trailCount; j++) {
                     float f = ((ShotSet *)this)->shots[i].trail[j].age / 10.0f;
                     float sc = 2.0f - f;
-                    Object_SetJObjPositionVec(trailModel, &((ShotSet *)this)->shots[i].trail[j].pos);
-                    Object_SetJObjScaleXYZ(trailModel, sc, sc, sc);
-                    Object_SetColorAlphaOnly(trailModel, (1.0f - f) * ((ShotSet *)this)->shots[i].alpha, 0);
-                    Object_RenderJObjTree(trailModel, 7);
+                    trailModel->SetJObjPositionVec(&((ShotSet *)this)->shots[i].trail[j].pos);
+                    trailModel->SetJObjScaleXYZ(sc, sc, sc);
+                    trailModel->SetColorAlphaOnly((1.0f - f) * ((ShotSet *)this)->shots[i].alpha, 0);
+                    trailModel->RenderJObjTree(7);
                 }
             }
         }
@@ -213,19 +213,19 @@ struct clCGameMRCoin : clCGameCoinBase {
     {
         for (int i = 0; i < 6; i++) {
             if (((ShotSet *)this)->shots[i].active) {
-                Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
-                Object_SetJObjRotationY(model, 0.017453289f * ((ShotSet *)this)->shots[i].rot);
-                Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
-                model->RenderJObjEx(Object_GetFirstChildJObj(model, 0), 7);
-                HSD_JObj *n = Object_GetFirstChildJObj(model, 0);
+                model->SetJObjPositionVec(&((ShotSet *)this)->shots[i].pos);
+                model->SetJObjRotationY(0.017453289f * ((ShotSet *)this)->shots[i].rot);
+                model->SetColorAlphaOnly(((ShotSet *)this)->shots[i].alpha, 0);
+                model->RenderJObjEx(model->GetFirstChildJObj(0), 7);
+                HSD_JObj *n = model->GetFirstChildJObj(0);
                 model->RenderJObjEx(n == 0 ? 0 : n->next, 7);
                 for (int j = 0; j < trailCount; j++) {
                     float f = ((ShotSet *)this)->shots[i].trail[j].age / 10.0f;
                     float sc = 2.0f - f;
-                    Object_SetJObjPositionVec(trailModel, &((ShotSet *)this)->shots[i].trail[j].pos);
-                    Object_SetJObjScaleXYZ(trailModel, sc, sc, sc);
-                    Object_SetColorAlphaOnly(trailModel, (1.0f - f) * ((ShotSet *)this)->shots[i].alpha, 0);
-                    Object_RenderJObjTree(trailModel, 7);
+                    trailModel->SetJObjPositionVec(&((ShotSet *)this)->shots[i].trail[j].pos);
+                    trailModel->SetJObjScaleXYZ(sc, sc, sc);
+                    trailModel->SetColorAlphaOnly((1.0f - f) * ((ShotSet *)this)->shots[i].alpha, 0);
+                    trailModel->RenderJObjTree(7);
                 }
             }
         }
@@ -243,7 +243,7 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     model = new clNormal3D(modelFile, 1);
     model->SetFlags(0x40000000, 0);
     trailModel = new clNormal3D(trailFile, 1);
-    HSD_JObjSetFlags(Object_GetRootJObj(trailModel), 0x200);
+    HSD_JObjSetFlags(trailModel->GetRootJObj(), 0x200);
     for (int i = 0; i < 6; i++) {
         shots[i].active = 0;
         shots[i].timer = 0;
@@ -332,20 +332,20 @@ struct clCGameKPCoin : clCGameCoinBase {
 
         for (i = 0; i < 6; i++) {
             if (shots[i].active != 0) {
-                Object_SetJObjPositionVec(model, &shots[i].pos);
-                Object_SetJObjRotationY(model, 0.017453289f * shots[i].rot);
-                Object_SetJObjScaleXYZ(model, 1.2f, 1.2f, 1.2f);
-                Object_SetColorAlphaOnly(model, shots[i].alpha, 0);
-                model->RenderJObjEx(Object_GetFirstChildJObj(model, 0), 7);
-                node = Object_GetFirstChildJObj(model, 0);
+                model->SetJObjPositionVec(&shots[i].pos);
+                model->SetJObjRotationY(0.017453289f * shots[i].rot);
+                model->SetJObjScaleXYZ(1.2f, 1.2f, 1.2f);
+                model->SetColorAlphaOnly(shots[i].alpha, 0);
+                model->RenderJObjEx(model->GetFirstChildJObj(0), 7);
+                node = model->GetFirstChildJObj(0);
                 model->RenderJObjEx(node == 0 ? 0 : ((HSD_JObj *)node)->next, 7);
                 for (j = 0; j < trailCount; j++) {
                     t = shots[i].trail[j].age / 10.0f;
                     scale = 2.0f - t;
-                    Object_SetJObjPositionVec(trailModel, &shots[i].trail[j].pos);
-                    Object_SetJObjScaleXYZ(trailModel, scale, scale, scale);
-                    Object_SetColorAlphaOnly(trailModel, (1.0f - t) * shots[i].alpha, 0);
-                    Object_RenderJObjTree(trailModel, 7);
+                    trailModel->SetJObjPositionVec(&shots[i].trail[j].pos);
+                    trailModel->SetJObjScaleXYZ(scale, scale, scale);
+                    trailModel->SetColorAlphaOnly((1.0f - t) * shots[i].alpha, 0);
+                    trailModel->RenderJObjTree(7);
                 }
             }
         }

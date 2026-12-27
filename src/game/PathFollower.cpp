@@ -4,6 +4,7 @@
  * constants that closes the unit.
  */
 #include "game/PathFollowerPrivate.h"
+#include "game/types/KartDriver.h"
 #include "game/GameIds.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/types/AIPairRecord.h"
@@ -48,7 +49,7 @@ static inline void ResetFollower(PathFollower *self) {
         self->cursor.reset(new FollowerCursor(pathData));
     }
     Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(self->driver));
+    Mtx44_GetTranslation_RowMajor(&position, self->driver->GetKartRootMtx());
     FollowerLocate(self->cursor.get(), &position);
     Waypoint_Advance(self->cursor.get());
 }
@@ -172,7 +173,7 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
         cursor.reset(new FollowerCursor(pathData));
     }
     Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(driver));
+    Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
     FollowerLocate(cursor.get(), &position);
     Waypoint_Advance(cursor.get());
     mode = RULE_NONE;

@@ -17,24 +17,24 @@ void BananaField::Render() {
     if (this->model == 0 || this->items == 0 || this->count == 0) {
         return;
     }
-    Object_SetJObjRotationX(this->model, 0.0f);
-    Object_SetJObjRotationZ(this->model, 0.0f);
-    Object_SetColorAlphaOnly(this->model, 1.0f, 0);
+    this->model->SetJObjRotationX(0.0f);
+    this->model->SetJObjRotationZ(0.0f);
+    this->model->SetColorAlphaOnly(1.0f, 0);
     b = this->items;
     yofs = -5.0f;
     for (; b < this->items + this->count; b++) {
         if (b->state == BANANA_IDLE) {
-            Object_SetJObjPositionXYZ(this->model, b->pos.x, yofs + b->pos.y, b->pos.z);
-            Object_RenderJObjTree(this->model, 7);
+            this->model->SetJObjPositionXYZ(b->pos.x, yofs + b->pos.y, b->pos.z);
+            this->model->RenderJObjTree(7);
         }
     }
     for (b = this->items; b < this->items + this->count; b++) {
         if (b->state == BANANA_HIT) {
-            Object_SetJObjPositionXYZ(this->model, b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y, b->pos.z);
-            Object_SetJObjRotationX(this->model, 0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
-            Object_SetJObjRotationZ(this->model, 0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
-            Object_SetColorAlphaOnly(this->model, 1.0f - 0.05f * b->timer, 0);
-            Object_RenderJObjTree(this->model, 7);
+            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y, b->pos.z);
+            this->model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
+            this->model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
+            this->model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
+            this->model->RenderJObjTree(7);
         }
     }
 }
@@ -183,11 +183,11 @@ BananaField::BananaField(int course) {
     count = 0;
     hit = 0;
     model = new clNormal3D("it_a_01_banana.dat", 1);
-    Object_SetJObjScaleXYZ(model, 2.5f, 2.5f, 2.5f);
-    Object_SetJObjRotationY(model, 3.141592f);
-    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetJObjScaleXYZ(2.5f, 2.5f, 2.5f);
+    model->SetJObjRotationY(3.141592f);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     model->SetAnimFrame(153.0f);
-    clNormal3D_Exec(model);
+    model->Exec();
     spawn = g_bananaSpawnTables[course];
     count = 0;
     while (1) {

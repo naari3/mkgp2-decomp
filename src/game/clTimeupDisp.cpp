@@ -94,7 +94,7 @@ void clTimeupTime::Update() {
     rc.resId = 0x2AFA;
     rc.Show(320.0f, seq1->tween->Value(), 1.0f);
     rc.SetScaleXY(seq2->tween->Value(), seq3->tween->Value());
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     seq1->Update();
     seq2->Update();
     seq3->Update();

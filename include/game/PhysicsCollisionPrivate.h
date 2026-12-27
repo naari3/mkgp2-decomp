@@ -50,8 +50,6 @@ void HSD_MtxGetRotation(const void *, void *);
 void TornadoEffect_SpawnHitEffect(void *, float, float, float, float, float, float, float);
 double atan2(double, double);
 struct KartDriver;
-void KartReaction_Front(struct KartDriver *);
-void KartReaction_Side(struct KartDriver *);
 #include "game/KartItem.h"
 double cos(double);
 double sin(double);

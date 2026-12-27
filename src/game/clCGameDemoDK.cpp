@@ -4,6 +4,8 @@
  * frames listed in sShellHitFrames.
  */
 #include "game/DemoKartScene.h"
+#include "game/types/InputManager.h"
+#include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
@@ -38,15 +40,15 @@ clCGameDemoDK::clCGameDemoDK() {
     scene = new clACamera(g_challengeDemoDKFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeDemoDKFile, 0);
-    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, g_challengeDemoDKPlayerJoint);
-    KartMovement_EquipItem(driver, 6);
+    joint = normal->ResolveJointByName(g_challengeDemoDKPlayerJoint);
+    driver->EquipItem(6);
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
-    clNormal3D_SetAnimLoop(shells, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    shells->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
@@ -74,11 +76,11 @@ int clCGameDemoDK::Update() {
         }
     }
     normal->SetAnimFrame(time);
-    clNormal3D_Exec(normal);
+    normal->Exec();
     DemoScene_SeekCamera(scene, time);
     scene->Tick(-1.0f);
     shells->SetAnimFrame(time);
-    clNormal3D_Exec(shells);
+    shells->Exec();
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
@@ -102,7 +104,7 @@ int clCGameDemoDK::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
-    RenderObj_ItemStateMachine_Timed(driver, 0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     Vec t;
     Vec eye;
@@ -111,7 +113,7 @@ int clCGameDemoDK::Update() {
         if (time == sShellHitFrames[i]) {
             char name[0x100];
             sprintf(name, "challenge_demo_hit_%d_joint", i + 1);
-            HSD_JObj *hj = ResolveJointByName(shells, name);
+            HSD_JObj *hj = shells->ResolveJointByName(name);
             if (hj != 0) {
                 HSD_JObjSetupMatrix(hj);
                 t.x = hj->mtx[0][3];
@@ -124,14 +126,14 @@ int clCGameDemoDK::Update() {
         }
     }
     if (100.0f == time) {
-        RenderObj_UseItem(driver, 0, 0);
+        driver->UseItem(0, 0);
         driver->itemResult = -1;
     }
     scene->GetEyePosition(&eye);
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
         return 0xF;
     }
     return -2;
@@ -140,10 +142,10 @@ int clCGameDemoDK::Update() {
 void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        Object_RenderJObjTree(normal, 7);
-        Object_RenderJObjTree(shells, 7);
+        normal->RenderJObjTree(7);
+        shells->RenderJObjTree(7);
         if (time >= 100.0f) {
-            KartDriver_RenderTimed(driver, KART_RENDER_ALL, 1);
+            driver->RenderTimed(KART_RENDER_ALL, 1);
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
         }

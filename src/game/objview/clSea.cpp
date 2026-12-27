@@ -184,8 +184,8 @@ clSea::clSea() {
     }
     if (name == 0 || joint == 0) return;
     model = new clNormal3D(name, 0);
-    JObjTree_SetMObjBufferPreset(Object_GetRootJObj(model), 1);
-    wave = new WaveTex(ResolveJointByName(model, joint));
+    JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
+    wave = new WaveTex(model->ResolveJointByName(joint));
     wave->speedU = 1.0f;
     wave->speedV = 1.2f;
     wave->scaleU = 0.0001f;
@@ -217,6 +217,6 @@ void clSea::Update() {
 
 void clSea::Draw() {
     if (model != 0) {
-        Object_RenderJObjTree(model, 7);
+        model->RenderJObjTree(7);
     }
 }

@@ -11,9 +11,12 @@ struct clNormal3D;
 #endif
 
 #ifdef __cplusplus
+#include "game/types/clNormal3D.h"
 extern "C" {
 #endif
-
+void Object_DtorWithGXSync(void *, int);
+/* Methods of clNormal3D (C++ calls the members), by the C names their symbols
+ * keep: the C units call these. */
 struct HSD_JObj *Object_GetRootJObj(struct clNormal3D *);
 void JObjTree_TranslateAndMul(struct clNormal3D *object, float u, float v, struct HSD_JObj *jobj);
 void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
@@ -24,7 +27,6 @@ void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *so
 int Object_BindMatrixSource(struct clNormal3D *self, float (*mtx)[4], struct HSD_JObj *jobj);
 int Object_ClearAnimBinding(struct clNormal3D *self);
 int Object_DriveAnimMatrix(struct clNormal3D *self);
-void Object_DtorWithGXSync(void *, int);
 int Object_GetJObjPositionVec(struct clNormal3D *object, Vec *position);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
@@ -39,7 +41,6 @@ void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 int clNormal3D_Exec(struct clNormal3D *self);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-
 #ifdef __cplusplus
 }
 #endif

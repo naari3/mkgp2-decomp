@@ -7,6 +7,7 @@
 
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/types/clMnTimeSprTask.h"
+#include "game/types/ResCtrl.h"
 #include "game/clNormal3D.h"
 #include "game/types/clMnPedalTasks.h"
 
@@ -129,7 +130,7 @@ struct clMnBackTask : clMnTaskInterface {
     virtual void Draw();
 };
 
-static inline void SetModelAlpha(clNormal3D *m, float a) { Object_SetColorRGBA(m, 0, 1.0f, 1.0f, 1.0f, a); }
+static inline void SetModelAlpha(clNormal3D *m, float a) { m->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, a); }
 
 inline void VHolder<LObjList>::Reset(LObjList *q) throw() {
     if (p != q) {
@@ -151,16 +152,16 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
     scene.Reset(new clCamera(name));
     lobj.Reset(new LObjList(name, 1));
     model0.reset(new clNormal3D(name, 0));
-    clNormal3D_SetAnimLoop(model0.get(), 0.0f, 0, 0.5f, 0.0f, 0.0f);
+    model0.get()->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
     name = kSelectBgFiles[1];
     model1.reset(new clNormal3D(name, 1));
-    clNormal3D_SetAnimLoop(model1.get(), 0.0f, 0, 0.5f, 0.0f, 0.0f);
+    model1.get()->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
     if (ccClass != 0) {
         fade->Set(1.0f, 1.0f, 1);
-        Object_SetColorRGBA(model1.get(), 0, 1.0f, 1.0f, 1.0f, 1.0f);
+        model1.get()->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
     } else {
         fade->Set(0.0f, 0.0f, 1);
-        Object_SetColorRGBA(model1.get(), 0, 1.0f, 1.0f, 1.0f, 0.0f);
+        model1.get()->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 }
 
@@ -184,10 +185,10 @@ void clMnBackTask::Update() {
         clNormal3D *m = model1.get();
         SetModelAlpha(m, fade->Value());
     }
-    clNormal3D_Exec(model0.get());
-    clNormal3D_Exec(model1.get());
-    Object_DriveAnimMatrix(model0.get());
-    Object_DriveAnimMatrix(model1.get());
+    model0.get()->Exec();
+    model1.get()->Exec();
+    model0.get()->DriveAnimMatrix();
+    model1.get()->DriveAnimMatrix();
     fade->Step();
 }
 
@@ -196,8 +197,8 @@ void clMnBackTask::Draw() {
     if (scene.p->Ready()) {
         lobj.p->ApplyForCObj();
         scene.p->DebugFlush();
-        Object_RenderJObjTree(model0.get(), 7);
-        Object_RenderJObjTree(model1.get(), 7);
+        model0.get()->RenderJObjTree(7);
+        model1.get()->RenderJObjTree(7);
         scene.p->Render();
     }
 }
@@ -210,7 +211,7 @@ void clMnHandleFont::Draw() {
     ResCtrl ctrl;
     float s = mul * scale->Value();
     int col = fade->Value() | ~0xFF;
-    ResCtrl_Clear(&ctrl);
+    ctrl.Clear();
     ctrl.resId = 0x8A2;
     {
         float px = 60.0f * s + x;
@@ -219,7 +220,7 @@ void clMnHandleFont::Draw() {
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, layer);
+    ctrl.DrawOnce(layer);
     counter++;
     if (counter >= 60) {
         counter = 0;
@@ -289,7 +290,7 @@ void clMnHandleTask::Update() {
     ctrl.resId = res;
     ctrl.Show(x, y, 1.0f);
     ctrl.SetScale(s);
-    SpriteHandle_DrawOnce(&ctrl, layer);
+    ctrl.DrawOnce(layer);
     part->SetPos(x, y);
     part->mul = s;
     part->Draw();
@@ -346,12 +347,12 @@ void clMnPedalFontRight::Draw() {
     } else {
         offX += 61.0f * s;
     }
-    ResCtrl_Clear(&ctrl);
+    ctrl.Clear();
     ctrl.resId = res;
     ctrl.Show(x + offX, y + offY, 1.0f);
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, layer);
+    ctrl.DrawOnce(layer);
     counter++;
     if (counter >= 120) {
         counter = 0;
@@ -452,12 +453,12 @@ void clMnPedalFontLeft::Draw() {
         offX += 61.0f * s;
     }
     if (visible) {
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = res;
         ctrl.Show(x + offX, y + offY, 1.0f);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, layer);
+        ctrl.DrawOnce(layer);
     }
     counter++;
     if (counter >= 120) {
@@ -584,11 +585,11 @@ void clMnPedalSprTask::Update() {
         ResCtrl ctrl;
         float s = scale->Value();
         int col;
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = res;
         ctrl.Show(x, y, 1.0f);
         ctrl.SetScale(s);
-        SpriteHandle_DrawOnce(&ctrl, layer);
+        ctrl.DrawOnce(layer);
         switch (count) {
         case 0x12:
             resId = 0x88B;
@@ -600,12 +601,12 @@ void clMnPedalSprTask::Update() {
             break;
         }
         col = fade->Value() | ~0xFF;
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = resId;
         ctrl.Show(x, y, 1.0f);
         ctrl.SetScale(s);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, layer);
+        ctrl.DrawOnce(layer);
         partA->SetPos(x, y);
         partB->SetPos(x, y);
         partA->mul = s;
@@ -656,7 +657,7 @@ void clMnTimeNumSpr::Update() {
     int col = (fade->Value() & 0xFF) | ~0xFF;
     int d;
     d = Fraction_GetDigit(seconds, 1);
-    ResCtrl_Clear(&ctrl);
+    ctrl.Clear();
     ctrl.resId = kCountdownDigitResIds[d];
     {
         float px = kCountdownDigitOffsets[0][0] * s + x;
@@ -665,9 +666,9 @@ void clMnTimeNumSpr::Update() {
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, layer);
+    ctrl.DrawOnce(layer);
     d = Fraction_GetDigit(seconds, 0);
-    ResCtrl_Clear(&ctrl);
+    ctrl.Clear();
     ctrl.resId = kCountdownDigitResIds[d];
     {
         float px = kCountdownDigitOffsets[1][0] * s + x;
@@ -676,7 +677,7 @@ void clMnTimeNumSpr::Update() {
     }
     ctrl.SetScale(s);
     ctrl.SetColor(col);
-    SpriteHandle_DrawOnce(&ctrl, layer);
+    ctrl.DrawOnce(layer);
     scale->Step();
     fade->Step();
     if (scale->Done()) {
@@ -723,8 +724,8 @@ void clMnTimeLightsSpr::Update() {
             fade->Set(0xFF, 0, 0x30);
             active = 2;
         }
-        SpriteHandle_DrawOnce(&c[0], layer);
-        SpriteHandle_DrawOnce(&c[1], layer);
+        c[0].DrawOnce(layer);
+        c[1].DrawOnce(layer);
         break;
     case 2:
         c[0].SetColor(col);
@@ -733,7 +734,7 @@ void clMnTimeLightsSpr::Update() {
             c[0].SetColor(0xFFFFFF00);
             active = 3;
         }
-        SpriteHandle_DrawOnce(&c[0], layer);
+        c[0].DrawOnce(layer);
         break;
     case 3:
         active = 0;
@@ -794,7 +795,7 @@ void clMnTimeSprTask::Update() {
         int frac;
         ctrl.resId = 0x869;
         ctrl.Show(x, y, 1.0f);
-        SpriteHandle_DrawOnce(&ctrl, this->layer);
+        ctrl.DrawOnce(this->layer);
         frac = timer % 60;
         if (frac % 4 == 0) {
             clMnTaskInterface *t = this->list->Find(frac / 4);

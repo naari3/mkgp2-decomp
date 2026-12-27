@@ -95,7 +95,7 @@ int clFlowEntry::Update() {
     if (timeLeft < 6.0f && this->fade) this->fade->SetAnimTime(6.0f - timeLeft);
     if (this->sprite) this->sprite->AdvanceAnim(0.0165f);
     if (this->next == -1) {
-        clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
+        clInputInterface *pad = GetInputManager()->GetPlayer(0);
         if (this->cardMode) {
             int dir = 0;
             bool held = false;
@@ -169,7 +169,7 @@ int clFlowEntry::Poll() {
     if (this->next != -1) {
         return this->next;
     }
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     peers = CountPeersWithRole(1);
     if (PcbSync_CountJoinedPcbsAdvancedKarts() <= peers) {
         this->done = 1;

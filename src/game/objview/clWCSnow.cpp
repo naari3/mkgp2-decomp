@@ -208,7 +208,7 @@ void clWCSnow::Draw() {
         scene->GetPerspective(&angle, &aspect);
         height = tan(0.5f * (0.01745329238474369f * angle));
         width = height * aspect;
-        GXChannel ch(Object_GetRootJObj(model), HSD_JObjGetDObj(Object_GetRootJObj(model)), 0x40000000, 1);
+        GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
         Mtx m;
         for (i = 0; i < 50; i++) {
             p = &particles[i];
@@ -224,7 +224,7 @@ void clWCSnow::Draw() {
                 float z, py, px;
                 px = pos.x; py = pos.y; z = pos.z;
                 m[0][3] = px; m[1][3] = py; m[2][3] = z;
-                Object_SetColorAlphaOnly(model, p->alpha, 0);
+                model->SetColorAlphaOnly(p->alpha, 0);
                 ch.PushTransform(m);
             }
         }

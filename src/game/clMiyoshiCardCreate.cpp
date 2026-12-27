@@ -113,7 +113,7 @@ static inline bool MiyoshiState_IsDone(const MiyoshiState *state) {
 }
 
 int clMiyoshi::Update() {
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     unsigned char decide = input->IsPressed(1);
     unsigned char next = input->IsPressed(0x80);
     MiyoshiState *state = g_miyoshiState;

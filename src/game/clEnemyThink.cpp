@@ -251,7 +251,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
             DebugPrintf("clEnemyThink : entry error.\n");
         }
     }
-    KartItem_SetParticipantIndex(driver.p, pathId);
+    driver.p->SetParticipantIndex(pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
     KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
@@ -358,7 +358,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
         self->run.p->SetPosition(&exit.x);
         self->run.p->AddYaw(angle);
         PhysicsState_RenewLine(self->run.p);
-        RenderObj_ToggleLapSegment(self->driver.p, -1);
+        self->driver.p->ToggleLapSegment(-1);
         self->run.p->SetWarped(1);
     }
     KartPhysics_UpdateSmoothing(self->run.p);
@@ -398,13 +398,13 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     mat = scaled;
     Vec rotation, bounds, center, velocity;
     HalfStep(self, velocity);
-    PSMTXMultVec((const float(*)[4])KartDriver_GetKartRootMtx(self->driver.p), &sKartCentreOffset, &center);
+    PSMTXMultVec((const float(*)[4])self->driver.p->GetKartRootMtx(), &sKartCentreOffset, &center);
     PSVECAdd(&center, &velocity, &center);
     bounds = sKartBounds;
     PSVECScale(&bounds, &bounds, self->fa4);
-    float z = KartDriver_GetJObjRootIfReady(self->driver.p)->GetJObjRotationZ();
+    float z = self->driver.p->GetJObjRootIfReady()->GetJObjRotationZ();
     float heading = self->run.p->GetHeading();
-    rotation.x = KartDriver_GetJObjRootIfReady(self->driver.p)->GetJObjRotationX();
+    rotation.x = self->driver.p->GetJObjRootIfReady()->GetJObjRotationX();
     rotation.y = heading;
     rotation.z = z;
     self->extra.p->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
@@ -412,7 +412,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     Mtx4x4_TransposeTo4x3(&mat, self->matrix);
     float speed = self->run.p->GetSpeed();
     float angular = self->run.p->GetAngularVelocity();
-    RenderObj_ItemStateMachine_Timed(self->driver.p, 0, angular, speed);
+    self->driver.p->ItemStateMachine_Timed(0, angular, speed);
     Vec offset;
     TornadoEffect *tornado = UpdateTerrainColors(self, mat);
     const Vec *offsetData = &sKartAttachOffset;
@@ -442,10 +442,10 @@ extern "C" {
 void AI_Render(clEnemyThink *self, int arg) {
     if (self->path != 0) {
         KartItem_DispatchEffectRenderByState(self->tornado.p);
-        KartDriver_RenderTimed(self->driver.p, 1, arg);
+        self->driver.p->RenderTimed(1, arg);
         KartItem_EndRenderOverride(self->tornado.p);
         KartItem_FlushRenderIfReady(self->tornado.p);
-        KartDriver_RenderTimed(self->driver.p, 2, arg);
+        self->driver.p->RenderTimed(2, arg);
         KartItem_FlushPendingRender(self->tornado.p);
         TornadoEffect_SubmitRender(self->tornado.p);
     }
@@ -655,7 +655,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
         return 0;
     }
     DriverItemBus(ThinkDriver(this))->nextTarget = other;
-    m = KartDriver_GetKartRootMtx(other);
+    m = other->GetKartRootMtx();
     dx = m[3] - position.x;
     dy = m[7] - position.y;
     dz = m[11] - position.z;
@@ -703,7 +703,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
 }
 
 int clEnemyThink::CancelItem() {
-    int result = KartItem_CancelIfNotForced(driver.p);
+    int result = driver.p->CancelIfNotForced();
     ((clEnemyItemDegu *)item.p)->Cancel();
     return result;
 }

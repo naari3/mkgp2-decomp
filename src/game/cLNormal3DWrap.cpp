@@ -168,24 +168,24 @@ extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
     clNormal3D *obj = slot->model->GetInstance();
 
     if (slot->matrixSource != 0) {
-        Object_BindMatrixSource(obj, slot->matrixSource, 0);
-        Object_DriveAnimMatrix(obj);
+        obj->BindMatrixSource(slot->matrixSource, 0);
+        obj->DriveAnimMatrix();
     } else {
-        Object_ClearAnimBinding(obj);
-        Object_SetJObjPositionVec(obj, &slot->pos);
+        obj->ClearAnimBinding();
+        obj->SetJObjPositionVec(&slot->pos);
         obj->SetJObjScaleVec(slot->scale);
-        JObj_SetRotationQuat(obj, slot->rot[0], slot->rot[1], slot->rot[2]);
+        obj->SetRotationQuat(slot->rot[0], slot->rot[1], slot->rot[2]);
     }
-    Object_SetColorRGBA(obj, 0, slot->color[0], slot->color[1], slot->color[2], slot->color[3]);
+    obj->SetColorRGBA(0, slot->color[0], slot->color[1], slot->color[2], slot->color[3]);
     obj->ClearJObjFlagsAll(0x800);
     obj->SetJObjFlagsAll(slot->renderFlags);
     if (slot->uvMtxValid == 1) {
         HSD_TObjSetUVMtx(slot->uvMtx);
     }
-    clNormal3D_SetAnimLoop(obj, slot->animFrame, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop(slot->animFrame, 0, 1.0f, 0.0f, 0.0f);
     obj = slot->model->GetInstance();
     if (slot->joint == 0) {
-        Object_RenderJObjTree(obj, 7);
+        obj->RenderJObjTree(7);
     } else {
         obj->RenderJObjEx(slot->joint, 7);
     }
@@ -302,7 +302,7 @@ extern "C" void cLNormal3DWrap_Slot_SetAnimSpeed(cLNormal3DWrap_Slot *slot, floa
 
 extern "C" void cLNormal3DWrap_Slot_ResolveJoint(cLNormal3DWrap_Slot *slot, const char *name)
 {
-    slot->joint = ResolveJointByName(slot->model->GetInstance(), name);
+    slot->joint = slot->model->GetInstance()->ResolveJointByName(name);
 }
 
 cLNormal3DWrap_Slot::cLNormal3DWrap_Slot()

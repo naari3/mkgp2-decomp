@@ -22,8 +22,6 @@ extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
 extern const float g_faceRankHudPos[2][2];
 unsigned char PreloadResource(int id);
-void ResCtrl_Clear(ResCtrl *);
-int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_RecomputeCull(int);

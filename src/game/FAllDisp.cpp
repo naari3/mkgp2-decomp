@@ -33,10 +33,10 @@ void clFAllDisp::Draw() {
         float dy = -19.2f;
         r.Show(px, (y + dy) + slide->Value(), 1.0f);
         r.SetScale(s);
-        SpriteHandle_DrawOnce(&r, 3);
+        r.DrawOnce(3);
         r.mode = 3;
         r.SetColor(fade->Value() | 0xFFFFFF00);
-        SpriteHandle_DrawOnce(&r, 3);
+        r.DrawOnce(3);
     }
     fade->Step();
     slide->Step();

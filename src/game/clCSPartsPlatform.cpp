@@ -197,10 +197,10 @@ static inline void PodiumProps_Acquire(void) {
         g_podiumPropA = new clNormal3D("trpy_hanyou.dat", 0);
         g_podiumPropB = new clNormal3D("flower.dat", 0);
         if (g_podiumPropA) {
-            g_podiumPropJointA = Object_GetRootJObj(g_podiumPropA);
+            g_podiumPropJointA = g_podiumPropA->GetRootJObj();
         }
         if (g_podiumPropB) {
-            g_podiumPropJointB = Object_GetRootJObj(g_podiumPropB);
+            g_podiumPropJointB = g_podiumPropB->GetRootJObj();
         }
     }
     ++g_podiumPropRefs;
@@ -278,40 +278,40 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     }
     s = *scale * sPoseScale[this->kind];
     model = new clNormal3D(g_podiumSetModelFiles[this->kind], 0);
-    Object_SetJObjScaleXYZ(model, s, s, s);
-    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetJObjScaleXYZ(s, s, s);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     sprintf(nameA, sPoseJointFmt[0], g_podiumCharacterNames[kind]);
     sprintf(nameB, sPoseJointFmt[2], g_podiumCharacterNames[kind]);
     sprintf(nameC, sPoseJointFmt[1], g_podiumCharacterNames[kind]);
     sprintf(nameD, sPoseJointFmt[3], g_podiumCharacterNames[kind]);
     if (this->place == 0) {
-        head = ResolveJointByName(model, nameA);
-        propJointB = ResolveJointByName(model, sPoseJointFmt[4]);
-        propJointA = ResolveJointByName(model, sPoseJointFmt[5]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), JOBJ_HIDDEN);
+        head = model->ResolveJointByName(nameA);
+        propJointB = model->ResolveJointByName(sPoseJointFmt[4]);
+        propJointA = model->ResolveJointByName(sPoseJointFmt[5]);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameB), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameC), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameD), JOBJ_HIDDEN);
     } else if (this->place == 1) {
-        head = ResolveJointByName(model, nameB);
-        propJointB = ResolveJointByName(model, sPoseJointFmt[8]);
-        propJointA = ResolveJointByName(model, sPoseJointFmt[9]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), JOBJ_HIDDEN);
+        head = model->ResolveJointByName(nameB);
+        propJointB = model->ResolveJointByName(sPoseJointFmt[8]);
+        propJointA = model->ResolveJointByName(sPoseJointFmt[9]);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameA), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameC), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameD), JOBJ_HIDDEN);
     } else if (this->place == 2) {
-        head = ResolveJointByName(model, nameC);
-        propJointB = ResolveJointByName(model, sPoseJointFmt[6]);
-        propJointA = ResolveJointByName(model, sPoseJointFmt[7]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), JOBJ_HIDDEN);
+        head = model->ResolveJointByName(nameC);
+        propJointB = model->ResolveJointByName(sPoseJointFmt[6]);
+        propJointA = model->ResolveJointByName(sPoseJointFmt[7]);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameA), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameB), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameD), JOBJ_HIDDEN);
     } else {
-        head = ResolveJointByName(model, nameD);
-        propJointB = ResolveJointByName(model, sPoseJointFmt[10]);
-        propJointA = ResolveJointByName(model, sPoseJointFmt[11]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), JOBJ_HIDDEN);
+        head = model->ResolveJointByName(nameD);
+        propJointB = model->ResolveJointByName(sPoseJointFmt[10]);
+        propJointA = model->ResolveJointByName(sPoseJointFmt[11]);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameA), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameB), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(model->ResolveJointByName(nameC), JOBJ_HIDDEN);
     }
 }
 
@@ -326,7 +326,7 @@ void PoseChar::Draw() {
         DrawScaled();
         return;
     }
-    Object_RenderJObjTree(model, 7);
+    model->RenderJObjTree(7);
     if (place == 0 && g_podiumPropJointA && propJointA) {
         PSMTXCopy(HSD_JObjGetMtxPtr(propJointA), m);
         if (kind == CHARA_TOAD) {
@@ -335,15 +335,15 @@ void PoseChar::Draw() {
             PSMTXConcat(m, s, m);
         }
         JObjCopyMtx(g_podiumPropJointA, m);
-        Object_RenderJObjTree(g_podiumPropA, 7);
+        g_podiumPropA->RenderJObjTree(7);
     }
     if (place == 1 && g_podiumPropJointB && propJointA) {
         JObjCopyMtx(g_podiumPropJointB, HSD_JObjGetMtxPtr(propJointA));
-        Object_RenderJObjTree(g_podiumPropB, 7);
+        g_podiumPropB->RenderJObjTree(7);
     }
     if ((place == 0 || place == 2) && g_podiumPropJointB && propJointB) {
         JObjCopyMtx(g_podiumPropJointB, HSD_JObjGetMtxPtr(propJointB));
-        Object_RenderJObjTree(g_podiumPropB, 7);
+        g_podiumPropB->RenderJObjTree(7);
     }
 }
 
@@ -351,7 +351,7 @@ void PoseChar::DrawScaled() {
     Mtx a;
     Mtx b;
 
-    Object_RenderJObjTree(model, 7);
+    model->RenderJObjTree(7);
     if ((place == 0 || place == 1) && propJointA) {
         InvWorldScale(propJointA, a);
         a[0][0] *= 0.7f;
@@ -368,15 +368,15 @@ void PoseChar::DrawScaled() {
     }
     if (place == 0 && g_podiumPropJointA && propJointA) {
         JObjCopyMtx(g_podiumPropJointA, a);
-        Object_RenderJObjTree(g_podiumPropA, 7);
+        g_podiumPropA->RenderJObjTree(7);
     }
     if (place == 1 && g_podiumPropJointB && propJointA) {
         JObjCopyMtx(g_podiumPropJointB, a);
-        Object_RenderJObjTree(g_podiumPropB, 7);
+        g_podiumPropB->RenderJObjTree(7);
     }
     if ((place == 0 || place == 2) && g_podiumPropJointB && propJointB) {
         JObjCopyMtx(g_podiumPropJointB, b);
-        Object_RenderJObjTree(g_podiumPropB, 7);
+        g_podiumPropB->RenderJObjTree(7);
     }
 }
 
@@ -391,7 +391,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(0x10);
     stage->SetFlags(0x40000000, 0);
-    clNormal3D_SetAnimLoop(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    stage->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     cam = new clCamera("ceremony.dat");
     lights = new LObjList("ceremony.dat", 1);
     if (setCam == 1) {
@@ -442,9 +442,9 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     } else {
         place = -1;
     }
-    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
+    joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
     HSD_JObjGetTranslation(joint, &pos);
-    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
+    joint = stage->ResolveJointByName(g_ceremonyJointNames[slot]);
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
@@ -474,7 +474,7 @@ void clCSPartsPlatform::Update() {
     Vec eye;
     Vec viewport;
 
-    clNormal3D_Exec(stage);
+    stage->Exec();
     for (i = 0; i < 6; i++) {
         c = chars[i];
         if (c && c->kind >= 0 && c->kind < CHARA_COUNT) {
@@ -492,10 +492,10 @@ void clCSPartsPlatform::Update() {
                     c->frame = 0.0f;
                 }
             }
-            Object_SetJObjPositionVec(c->model, &c->pos);
-            JObj_SetRotationQuat(c->model, c->rot.x, c->rot.y, c->rot.z);
+            c->model->SetJObjPositionVec(&c->pos);
+            c->model->SetRotationQuat(c->rot.x, c->rot.y, c->rot.z);
             c->model->SetAnimFrame(c->frame);
-            clNormal3D_Exec(c->model);
+            c->model->Exec();
         }
     }
     if (started) {
@@ -560,10 +560,10 @@ void clCSPartsPlatform::Render() {
     if (cam->Ready()) {
         lights->ApplyForCObj();
         cam->DebugFlush();
-        root = Object_GetRootJObj(stage);
+        root = stage->GetRootJObj();
         front = !root ? 0 : root->child;
         back = !front ? 0 : front->next;
-        Object_RenderJObjTree(stage, 1);
+        stage->RenderJObjTree(1);
         stage->RenderJObjEx(back, 6);
         for (i = 5; i >= 0; i--) {
             if (chars[i]) {

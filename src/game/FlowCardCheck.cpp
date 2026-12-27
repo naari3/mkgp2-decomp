@@ -2,6 +2,8 @@
  * holds: clFlowCCDate, clFlowCCGP (GP results), clFlowCCBattle,
  * clFlowCCItem and clFlowCCCharaItem (items). */
 #include "game/sprite/Sprite.h"
+#include "game/types/InputManager.h"
+#include "game/types/ResCtrl.h"
 #include "game/FlowCardCheckPages_private.h"
 #include "game/GameIds.h"
 
@@ -296,7 +298,7 @@ clFlowCCDate::~clFlowCCDate() {
 }
 
 int clFlowCCDate::Update() {
-    InputPlayer *pl = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
     if (IsIdle() == 1) {
         unsigned char changed = 0;
@@ -419,7 +421,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
             int i = row * 12 + col;
             int res = 0x1422;
             if (pd->unlockFlags[kCards[row][col]] == 1) res = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]), 0);
-            ResCtrl_Clear(&cards[i]);
+            cards[i].Clear();
             cards[i].resId = res;
             float y;
             float x;
@@ -429,7 +431,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
             for (int c = 0; c < 4; c++) cards[i].colors[c] = 0xC3CDF0FF;
             cards[i].scaleX = 0.6f;
             cards[i].scaleY = 0.6f;
-            handles[i] = SpriteHandle_CreateDefault(&cards[i], 4);
+            handles[i] = cards[i].CreateHandle(4);
         }
     }
     ResCtrl rc;
@@ -440,7 +442,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     rc.Show(320.0f, 154.0f, 1.0f);
     rc.scaleX = 1.2f;
     rc.scaleY = 1.0f;
-    handle = SpriteHandle_CreateDefault(&rc, 4);
+    handle = rc.CreateHandle(4);
     for (i = 0; i < 8; i++) text[i] = new TextManager();
     text[0]->font = 1;
     text[1]->font = 1;
@@ -502,7 +504,7 @@ clFlowCCItem::~clFlowCCItem() {
 }
 
 int clFlowCCItem::Update() {
-    InputPlayer *pl = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
     if (IsIdle() == 1) {
         if (first == 0) {
@@ -515,10 +517,10 @@ int clFlowCCItem::Update() {
                 for (int col = 0; col < 12; col++) {
                     int i = row * 12 + col;
                     SpriteHandle_Destroy(handles[i]);
-                    handles[i] = SpriteHandle_CreateDefault(&cards[i], 5);
+                    handles[i] = cards[i].CreateHandle(5);
                 }
             }
-            ResCtrl_Clear(&rc);
+            rc.Clear();
             rc.blendMode = 1;
             rc.blendSrc = 1;
             rc.blendDst = 1;
@@ -527,7 +529,7 @@ int clFlowCCItem::Update() {
             rc.scaleX = 1.2f;
             rc.scaleY = 1.0f;
             SpriteHandle_Destroy(handle);
-            handle = SpriteHandle_CreateDefault(&rc, 6);
+            handle = rc.CreateHandle(6);
         }
         ProcessItemInput(this);
     } else {
@@ -739,7 +741,7 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
 }
 
 int clFlowCCCharaItem::Update() {
-    InputPlayer *pl = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
     if (IsIdle() == 1) {
         if (first == 1) { first = 0; cursorSlot = -1; Select(1); }
@@ -902,7 +904,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
         ResCtrl rc;
         rc.resId = 0x1599;
         rc.Show(kGPHandlePos[0].x, kGPHandlePos[0].y, 1.0f);
-        handles[0] = SpriteHandle_CreateDefault(&rc, 4);
+        handles[0] = rc.CreateHandle(4);
     }
     for (i = 0; i < 4; i++) {
         text[i] = new TextManager();
@@ -972,7 +974,7 @@ clFlowCCGP::~clFlowCCGP() {
 
 int clFlowCCGP::Update() {
     PlayerData *pd = &g_playerData;
-    InputPlayer *pl = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
     if (IsIdle() == 1) {
         if (first == 1) {
@@ -1025,7 +1027,7 @@ void clFlowCCGP::Draw() {
     ResCtrl rc;
     rc.resId = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 0x15F4 : 0x1ECD;
     rc.Show(kGPHandlePos[1].x + slide, kGPHandlePos[1].y, 1.0f);
-    SpriteHandle_DrawOnce(&rc, 4);
+    rc.DrawOnce(4);
 }
 
 void clFlowCCGP::SlideIn() {}
@@ -1115,7 +1117,7 @@ clFlowCCBattle::~clFlowCCBattle() {
 }
 
 int clFlowCCBattle::Update() {
-    InputPlayer &pl = *InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer &pl = *GetInputManager()->GetPlayer(0);
     UpdateSlide();
     if (IsIdle() != 1) {
         for (int i = 0; i < 3; i++) {
@@ -1265,7 +1267,7 @@ int clFlowCardCheck::Update() {
         state = STATE_BROWSE;
         SetRumbleOutput(0, 1);
         SetRumbleOutput(1, 1);
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() >= 0.5f) {
+        if (GetInputManager()->GetPlayer(0)->GetAccelerator() >= 0.5f) {
             stickLatch = 1;
         }
         break;
@@ -1324,11 +1326,11 @@ int clFlowCardCheck::Update() {
         }
         {
             struct InputManager *mgr = GetInputManager();
-            if (InputMgr_GetPlayer(mgr, 0)->GetAccelerator() < 0.5f) {
+            if (mgr->GetPlayer(0)->GetAccelerator() < 0.5f) {
                 stickLatch = 0;
             }
-            if (InputMgr_GetPlayer(mgr, 0)->GetPressed(0x2000) ||
-                (InputMgr_GetPlayer(mgr, 0)->GetAccelerator() >= 0.5f && stickLatch == 0) || timeLeft <= 0.0f) {
+            if (mgr->GetPlayer(0)->GetPressed(0x2000) ||
+                (mgr->GetPlayer(0)->GetAccelerator() >= 0.5f && stickLatch == 0) || timeLeft <= 0.0f) {
                 timeLeft = -1.0f;
                 UiSE_Decide2();
                 state = STATE_EXIT;

@@ -1,4 +1,6 @@
 #include "game/DNStartCameraPrivate.h"
+#include "game/types/KartDriver.h"
+#include "game/clNormal3D.h"
 
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
@@ -17,9 +19,9 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     hidden = 0;
     cam = new clNormal3D("DNA_cameraman_a.dat", 0);
     flash = new clNormal3D("ef_camflash.dat", 1);
-    JObjTree_SetMObjBufferPreset(Object_GetRootJObj(flash), 1);
-    HSD_JObjSetFlags(Object_GetRootJObj(flash), 0x200);
-    clNormal3D_SetAnimLoop(cam, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    JObjTree_SetMObjBufferPreset(flash->GetRootJObj(), 1);
+    HSD_JObjSetFlags(flash->GetRootJObj(), 0x200);
+    cam->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (at) {
         cam->SetJObjPositionX(JObjGetTranslationX(at));
         cam->SetJObjPositionY(JObjGetTranslationY(at));
@@ -28,7 +30,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     char c = 'a';
     for (int i = 0; i < 10; i++) {
         sprintf(name, "%s%c_joint", "cameraman_a_cameraman_", c++);
-        men[i] = ResolveJointByName(cam, name);
+        men[i] = cam->ResolveJointByName(name);
     }
     c = 'a';
     for (int i = 0; i < 6; i++) {
@@ -36,7 +38,7 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
         flashes[i].fp.Init();
         flashes[i].pt.used = 0;
         sprintf(name, "%s%c_joint", "cameraman_a_flash_", c++);
-        flashJoints[i] = ResolveJointByName(cam, name);
+        flashJoints[i] = cam->ResolveJointByName(name);
     }
 }
 
@@ -82,7 +84,7 @@ void clDNStartCamera::Update() {
         return;
     }
     hidden = 1;
-    const float *m = KartDriver_GetKartRootMtx(k);
+    const float *m = k->GetKartRootMtx();
     float a;
     float x = m[3];
     float z = m[11];
@@ -99,8 +101,8 @@ void clDNStartCamera::Update() {
         UpdateFlash(this, i);
     }
     if (hidden == 0) {
-        clNormal3D_Exec(cam);
-        Object_DriveAnimMatrix(cam);
+        cam->Exec();
+        cam->DriveAnimMatrix();
     }
 }
 
@@ -110,15 +112,15 @@ void clDNStartCamera::Draw() {
     if (hidden == 1) {
         return;
     }
-    Object_RenderJObjTree(cam, 7);
-    GXChannel ch(Object_GetRootJObj(flash), HSD_JObjGetDObj(Object_GetRootJObj(flash)), 0x40000000, 1);
+    cam->RenderJObjTree(7);
+    GXChannel ch(flash->GetRootJObj(), HSD_JObjGetDObj(flash->GetRootJObj()), 0x40000000, 1);
     for (int i = 0; i < 6; i++) {
         if (flashes[i].fp.active) {
             PSMTXScale(m, flashes[i].fp.scale, flashes[i].fp.scale, flashes[i].fp.scale);
             m[0][3] = flashes[i].fp.owner->pos.x;
             m[1][3] = flashes[i].fp.owner->pos.y;
             m[2][3] = flashes[i].fp.owner->pos.z;
-            Object_SetColorAlphaOnly(flash, flashes[i].fp.alpha, 0);
+            flash->SetColorAlphaOnly(flashes[i].fp.alpha, 0);
             ch.PushTransform(m);
         }
     }

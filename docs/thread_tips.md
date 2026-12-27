@@ -13677,3 +13677,28 @@ Before putting a new comment on line 1, dry-run that file's patch
 (`patch --dry-run -p1 < build/mkgp2-pc/port/patches/<path>.patch`); if it
 fails, put the comment after the first three lines instead (lane 2, 12-27:
 clCSScenePlayDemo.cpp, ClStream.cpp).
+
+### Turning a class's C functions into members in one sweep
+
+`X_Foo(X *self, ...)` definitions become `X::Foo(...)`, and all C++ callers
+`p->Foo(...)`. clNormal3D (27), ResCtrl (4), InputManager (1) and KartItem.cpp's
+KartDriver functions (53), about 2100 calls, all compiled to the same
+instructions (12-27). What needed attention:
+
+- Compare the order of the functions as well as their code. Only the link
+  shows it: ObjectTree_BlendOrCopy has to stay `extern "C"`, because as a
+  member MWCC puts the out-of-line copy of its inline helper right behind it.
+- A caller that differs shows a wrong declaration, as with the C prototypes:
+  `clEnemyItemDegu::SetItem`'s second parameter is `unsigned char`,
+  `IsForwardDotBelowThreshold` returns `unsigned char`, `GetAnimState` returns
+  `int`. clDKRain needed a two-word prototype for SetColorAlphaOnly only
+  because its real one was not used.
+- `struct Vec` seen first in C++ code is copied as floats, seen first in a C
+  region as words (clRBBubble): the class header must not come before the C
+  region there.
+- The owner header keeps the C prototypes for the C units, also when it is
+  read as C++: the port compiles those units as C++.
+- A unit without extab entries needs the rename step switched on in
+  configure.py (`_inject_jvs_metrics_ctor_bridge`).
+- After the sweep MWCC's `@N` numbers have moved in about 90 units: see
+  "Remapping a unit's @N keys".

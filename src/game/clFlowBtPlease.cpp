@@ -240,7 +240,7 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     PSMTXRotRad(rotate, 'y', 0.017453292f * self->placement->ry);
     PSMTXConcat(rotate, self->matrix, self->matrix);
     PSMTXConcat(translate, self->matrix, self->matrix);
-    RenderObj_ItemStateMachine_Timed(self->driver.p, 0, 0.0f, 0.0f);
+    self->driver.p->ItemStateMachine_Timed(0, 0.0f, 0.0f);
 }
 
 /* ---- definitions, highest address first (-inline deferred) ---- */
@@ -262,7 +262,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     if (scene->Ready()) {
         lights->ApplyForCObj();
         scene->DebugFlush();
-        KartDriver_RenderTimed(driver.p, KART_RENDER_ALL, 1);
+        driver.p->RenderTimed(KART_RENDER_ALL, 1);
         scene->Render();
         SetCourseScene3D(0);
     }
@@ -272,16 +272,16 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     if (alternate == 0) {
         ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
     }
-    SpriteHandle_DrawOnce(&ctrl, 6);
+    ctrl.DrawOnce(6);
     if (labelB >= 0) {
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = labelB;
         ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
         ctrl.SetScaleXY(0.6888889f, 0.6972477f);
-        SpriteHandle_DrawOnce(&ctrl, 6);
+        ctrl.DrawOnce(6);
     }
     if (labelA >= 0) {
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = labelA;
         float offset = 0.0f;
         if (labelVariant == 0) {
@@ -289,7 +289,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         }
         ctrl.Show(labelPos[3][0] + tracks[3].value, (y + labelPos[3][1]) - offset, 1.0f);
         ctrl.SetScale(0.6888889f);
-        SpriteHandle_DrawOnce(&ctrl, 6);
+        ctrl.DrawOnce(6);
     }
     front.p->Draw();
     if (hideMark != 1) {

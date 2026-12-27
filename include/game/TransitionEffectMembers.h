@@ -3,7 +3,6 @@
 
 /* Member holders of clScreenEffect (clScreenEffect.cpp). Under -sym on
  * their out-of-line destructors go to this header's .text. */
-extern "C" void Object_DtorWithGXSync(void *, int);
 
 extern "C++" { /* includers wrap this header in extern "C" */
 

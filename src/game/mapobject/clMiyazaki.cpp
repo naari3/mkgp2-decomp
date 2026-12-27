@@ -6,6 +6,7 @@
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
 #include "game/clsound/ClSound.h"
+#include "game/types/InputManager.h"
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
@@ -154,8 +155,6 @@ namespace view10 {
 
 extern "C++" {
 #include "game/types/clMnSystem.h"
-struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
 }
 
 }
@@ -166,7 +165,7 @@ int clMiyazaki::Update() {
     if (MenuInput_Get() != 0) CGameCoin_ProcessInput(MenuInput_Get());
     if (g_miyazakiScene != 0) {
         unsigned char close = 0;
-        if (view10::InputMgr_GetPlayer(view10::GetInputManager(), 0)->IsHeld(0x400)) {
+        if (GetInputManager()->GetPlayer(0)->IsHeld(0x400)) {
             if (++g_miyazakiCloseHoldFrames >= 60) close = 1;
         } else {
             g_miyazakiCloseHoldFrames = 0;
@@ -795,7 +794,7 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) {
         return;
     }
-    clNormal3D_SetAnimLoop(g_miyazakiViewerModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_miyazakiViewerModel->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     SetCourseScene3D(g_miyazakiViewerCamera);
     g_miyazakiViewerDrawId = SceneDrawList_RegisterArchive(g_miyazakiViewerModel->archive, 4);
     if (g_miyazakiViewerMode == 1) {
@@ -925,7 +924,7 @@ extern "C++" void MapDebug_UpdateEdit() {
     unsigned char left;
     right = 0;
     left = 0;
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (input->GetAccelerator() > 0.2f) {
         if (g_miyazakiAccelHeldFrames == 0) right = 1;
         g_miyazakiAccelHeldFrames++;
@@ -1140,7 +1139,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
                         const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0)
-                            HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
+                            HSD_JObjClearFlagsAll(g_miyazakiViewerModel->ResolveJointByName(name), JOBJ_HIDDEN);
                     }
                 } else {
                     for (int i = 1; ; i++) {
@@ -1148,8 +1147,8 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0) {
                             if ((unsigned int)i == selection)
-                                HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
-                            else HSD_JObjSetFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
+                                HSD_JObjClearFlagsAll(g_miyazakiViewerModel->ResolveJointByName(name), JOBJ_HIDDEN);
+                            else HSD_JObjSetFlagsAll(g_miyazakiViewerModel->ResolveJointByName(name), JOBJ_HIDDEN);
                         }
                     }
                 }
@@ -1187,8 +1186,8 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
         if (g_miyazakiViewerCamera && g_miyazakiViewerModel && g_miyazakiViewerCamera->Begin() == 1) {
             TransparentDraw_SortAndDispatch();
             ((clCamera *)g_miyazakiViewerCamera)->DebugFlush();
-            if (g_miyazakiViewerDrawNormals) clNormal3D_Exec(g_miyazakiViewerModel);
-            Object_RenderJObjTree(g_miyazakiViewerModel, 7);
+            if (g_miyazakiViewerDrawNormals) g_miyazakiViewerModel->Exec();
+            g_miyazakiViewerModel->RenderJObjTree(7);
             if (g_miyazakiViewerTool == 2) {
                 MapDebugDrawPath();
             }

@@ -24,7 +24,6 @@ extern const YesNoPos g_yesNoArrowStartPos;
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 #include "game/SpriteHandle.h"
-void ResCtrl_Clear(ResCtrl *ctrl);
 }
 
 struct clMnYesNoInterface : clMnTaskInterface {
@@ -71,12 +70,12 @@ struct clMnYesNoInterface : clMnTaskInterface {
     }
     /* Draws resource res at the absolute position (px, py). */
     void PutAbs(ResCtrl &c, int res, unsigned int col, float px, float py, int lay) {
-        ResCtrl_Clear(&c);
+        c.Clear();
         c.resId = res;
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
         c.Show(px, py, 1.0f);
-        SpriteHandle_DrawOnce(&c, lay);
+        c.DrawOnce(lay);
     }
 
     void SetSelected(bool sel) {
@@ -99,10 +98,10 @@ struct clMnYesNoInterface : clMnTaskInterface {
 
 /* Draws resource res of a clMnYesNoInterface member function at (ox, oy) in button space. */
 #define YN_PUT(c, res, col, ox, oy, lay) \
-    ResCtrl_Clear(&c);                    \
+    c.Clear();                    \
     c.resId = res;                      \
     Place(c, col, ox, oy);              \
-    SpriteHandle_DrawOnce(&c, lay)
+    c.DrawOnce(lay)
 
 /* Same as clMnYesNoInterface::SetSelected, with the condition re-evaluated in place. */
 #define YESNO_SET_SELECTED(b, cond)                                                     \

@@ -110,8 +110,6 @@ void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void CoinSystem_Init(int table, int mode);
 int GetKartStartSlot(int displayIdx);
 struct KartDriver;
-void KartItem_SetPlayerName(struct KartDriver *renderObj, PlayerData *playerData);
-void KartItem_SetRankIcon(struct KartDriver *renderObj, int displayIdx);
 void *CourseData_GetDefaultPathKey_Safe(void);
 struct KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 
@@ -147,7 +145,6 @@ extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go 
 void RaceSlot_ResetAll();
 unsigned char CameraAvailable_Get();
 void *DVDFile_LoadSync(const char *);
-int KartMovement_EquipItem(struct KartDriver *kart, int item);
 int IsTimerModeEnabled();
 void PlayStats_IncTaPlay();
 }

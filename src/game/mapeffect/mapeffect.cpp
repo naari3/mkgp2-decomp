@@ -302,7 +302,7 @@ struct clMoveTex : clMapEffectParts {
 
                 joints = new HSD_JObj *[count];
                 for (i = 0; i < count; i++) {
-                    joints[i] = ResolveJointByName(root, table[i].name);
+                    joints[i] = root->ResolveJointByName(table[i].name);
                 }
             }
         }
@@ -439,14 +439,14 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
     parts = new PartsList();
     if (parts) {
         parts->Add(0, 0, new clMoveTex(root, sMoveTexDN));
-        parts->Add(2, 2, new clDNFlash(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
-        parts->Add(4, 2, new clDNStartDino(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
+        parts->Add(2, 2, new clDNFlash(root->ResolveJointByName("DN_stadium_DNA_all_joint")));
+        parts->Add(4, 2, new clDNStartDino(root->ResolveJointByName("DN_stadium_DNA_all_joint")));
         if (g_gameMode != GAMEMODE_VS) {
             parts->Add(0x10, 0x24, new clDNLensflare());
-            parts->Add(0x20, 2, new clDNStartCamera(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
+            parts->Add(0x20, 2, new clDNStartCamera(root->ResolveJointByName("DN_stadium_DNA_all_joint")));
         }
         if (g_longRoundFlag == 1 && g_cupId != CUP_DN_CHALLENGE) {
-            parts->Add(1, 2, new clDNBress(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
+            parts->Add(1, 2, new clDNBress(root->ResolveJointByName("DN_stadium_DNA_all_joint")));
             parts->Add(0x10, 2, new clWater());
             parts->Add(0, 0, new clReverbCtrl(sReverbDNLong, 1));
         } else {
@@ -484,7 +484,7 @@ inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int zones) {
     if (parts) {
         parts->Add(1, 1, new clRBShootingStar(root));
         parts->Add(2, 2, new clRBBubble(root));
-        parts->Add(4, 0, new clRBSatellite(ResolveJointByName(root, "RB_road_eisei_joint")));
+        parts->Add(4, 0, new clRBSatellite(root->ResolveJointByName("RB_road_eisei_joint")));
         parts->Add(0, 0, new clMoveTex(root, sMoveTexRB));
         if (!g_longRoundFlag && g_courseVariantIdx == 2) {
             parts->Add(0, 0, new clReverbCtrl(sReverbRBVariant2, 3));
@@ -512,10 +512,10 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
         clMapEffectParts *b;
 
         parts->Add(1, 2, new clLavaSplash());
-        parts->Add(2, 2, new clKPSekizou(ResolveJointByName(root, "KP_castle_KP_sekizou_null_joint")));
-        parts->Add(4, 2, new clKPCandle(ResolveJointByName(root, "KP_castle_kp04_candle_joint")));
-        parts->Add(8, 0x22, new clKPThunder(ResolveJointByName(root, "KP_castle_kp021_thunder_joint")));
-        parts->Add(0x10, 2, new clKPBubble(ResolveJointByName(root, "KP_castle_KP_fb_null_joint")));
+        parts->Add(2, 2, new clKPSekizou(root->ResolveJointByName("KP_castle_KP_sekizou_null_joint")));
+        parts->Add(4, 2, new clKPCandle(root->ResolveJointByName("KP_castle_kp04_candle_joint")));
+        parts->Add(8, 0x22, new clKPThunder(root->ResolveJointByName("KP_castle_kp021_thunder_joint")));
+        parts->Add(0x10, 2, new clKPBubble(root->ResolveJointByName("KP_castle_KP_fb_null_joint")));
         parts->Add(0x20, 2, new clKPChara());
         switch (g_courseVariantIdx) {
         case 0:
@@ -548,15 +548,15 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
             ((clKPBubble *)b)->splash = (clLavaSplash *)a;
         }
     }
-    fragJoint = ResolveJointByName(root, "KP_castle_kp_frag_joint");
-    skydome = ResolveJointByName(root, "KP_castle_kp01_skydome_joint");
-    skycloud = ResolveJointByName(root, "KP_castle_kp03_skycloud_joint");
+    fragJoint = root->ResolveJointByName("KP_castle_kp_frag_joint");
+    skydome = root->ResolveJointByName("KP_castle_kp01_skydome_joint");
+    skycloud = root->ResolveJointByName("KP_castle_kp03_skycloud_joint");
     zone = NewKPZone();
     {
         HSD_JObj *j;
         HSD_JObj *p;
 
-        p = ResolveJointByName(root, "KP_castle_Ef_M2_06_isekifire_joint");
+        p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
             DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j));
         }
@@ -629,7 +629,7 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
             parts->Add(2, 2, new clDKOstrich());
             parts->Add(4, 2, new clDKBirdB());
         } else {
-            parts->Add(0x100, 0, new clDKFallSound(ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint")));
+            parts->Add(0x100, 0, new clDKFallSound(root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint")));
             parts->Add(0, 0, new clReverbCtrl(sReverbDKLong, 4));
         }
         parts->Add(0x10, 2, new clWater());
@@ -663,23 +663,23 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
     HSD_JObj *j;
     HSD_JObj *p;
 
-    p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_fire_joint");
+    p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
         DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 0);
     }
-    p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_fire_a_joint");
+    p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_a_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
         DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 1);
     }
-    p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_fire_b_joint");
+    p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_b_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
         DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 2);
     }
-    p = ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint");
+    p = root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
         DrawEffect_SpawnWithMatrix(7, JObjGetMtxPtr(j));
     }
-    p = ResolveJointByName(root, "DK_jungle_Ef_M2_08_noroshi_joint");
+    p = root->ResolveJointByName("DK_jungle_Ef_M2_08_noroshi_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
         DrawEffect_SpawnWithMatrix(10, JObjGetMtxPtr(j));
     }
@@ -694,10 +694,10 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     if (parts) {
         switch (g_courseVariantIdx) {
         case 0:
-            parts->Add(4, 4, new clLensFlare("halation.dat", ResolveJointByName(root, "MR_highway_sun_joint"), 1.0f, 1.0f));
+            parts->Add(4, 4, new clLensFlare("halation.dat", root->ResolveJointByName("MR_highway_sun_joint"), 1.0f, 1.0f));
             break;
         case 1:
-            parts->Add(4, 4, new clLensFlare("halation_tw.dat", ResolveJointByName(root, "MR_highway_sun_joint"), 1.0f, 1.0f));
+            parts->Add(4, 4, new clLensFlare("halation_tw.dat", root->ResolveJointByName("MR_highway_sun_joint"), 1.0f, 1.0f));
             break;
         case 2:
             parts->Add(0x40, 2, new clMRLightHouse());
@@ -713,7 +713,7 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
         parts->Add(0, 0, new clMoveTex(root, sMoveTexMR));
         parts->Add(0, 0, new clReverbCtrl(sReverbMR, 2));
     }
-    j = ResolveJointByName(root, "MR_highway_volcano_joint");
+    j = root->ResolveJointByName("MR_highway_volcano_joint");
     if (j) {
         DrawEffect_SpawnWithMatrix(0xB, JObjGetMtxPtr(j));
     }

@@ -49,10 +49,10 @@ struct clStartNum : clCTaskInterface {
         {
             ResCtrl rc;
             rc.resId = kind + 0x13A2;
-            sprites[0] = SpriteHandle_CreateDefault(&rc, layer);
-            sprites[1] = SpriteHandle_CreateDefault(&rc, layer);
+            sprites[0] = rc.CreateHandle(layer);
+            sprites[1] = rc.CreateHandle(layer);
             rc.mode = 3;
-            sprites[2] = SpriteHandle_CreateDefault(&rc, layer);
+            sprites[2] = rc.CreateHandle(layer);
             SpriteHandle_SetActiveFlag(sprites[2], 0);
         }
     }

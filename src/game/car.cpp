@@ -1145,7 +1145,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     }
     KartAudioChannel_PlaySE(audio.get(), 0x56);
     if (spin == 1) {
-        SetAnimSpin(driver.get());
+        driver.get()->SetAnimSpin();
         TornadoEffect_SuppressTireEffect(tornado.get());
         hopping = 1;
     }
@@ -1607,7 +1607,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                         TitleStats_IncTotalRaces(t, this->kartSlot);
                     }
                     KartAudioChannel_PlaySE(this->audio.p, 0x56);
-                    SetAnimSpin(this->driver.p);
+                    this->driver.p->SetAnimSpin();
                     TornadoEffect_SuppressTireEffect(this->tornado.p);
                     this->hopping = 1;
                 }
@@ -1618,7 +1618,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     }
     this->PerFrameStep(buttons);
     this->Tick();
-    InputMgr_GetPlayer(GetInputManager(), 0);
+    GetInputManager()->GetPlayer(0);
     {
         clCollPlayer *m;
         if (g_carObjectList == 0) { m = 0; } else { m = (clCollPlayer *)g_carObjectList; }
@@ -1684,7 +1684,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         this->movement.get()->SetPosition((Vec *)&pos, 1);
         this->movement->RotateByYaw(yaw);
         this->camera->RotateByYaw(yaw);
-        RenderObj_ToggleLapSegment(this->driver.get(), -1);
+        this->driver.get()->ToggleLapSegment(-1);
     }
 }
 
@@ -1764,7 +1764,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     v_scaled.x = 0.016666668f * this->movement.p->velocity.x;
     v_scaled.y = 0.016666668f * this->movement.p->velocity.y;
     v_scaled.z = 0.016666668f * this->movement.p->velocity.z;
-    KartItem_SetVelocity(this->driver.p, &v_scaled);
+    this->driver.p->SetVelocity(&v_scaled);
 
     {
         KartMovement *mv = this->movement.p;
@@ -1928,7 +1928,7 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
     if (this->isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }
-    RenderObj_ItemStateMachine_Timed(this->driver.p, buttons, -this->shownSteering, 0.0f);
+    this->driver.p->ItemStateMachine_Timed(buttons, -this->shownSteering, 0.0f);
     HSD_FObjForceLinearInterp(1);
     this->fade.p->Tick();
 }
@@ -2098,17 +2098,17 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi
             TornadoEffect_SetSecondaryVisualState(this->tornado.get(), 10, 0);
         }
         KartItem_DispatchEffectRenderByState(this->tornado.get());
-        KartDriver_RenderTimed(this->driver.get(), KART_RENDER_DRIVER, 1);
+        this->driver.get()->RenderTimed(KART_RENDER_DRIVER, 1);
         if (this->kartType > 1) {
             HSD_TObjSetReflectionOffset(this->postFxU, this->postFxV);
         }
-        KartDriver_RenderTimed(this->driver.get(), KART_RENDER_KART, 1);
+        this->driver.get()->RenderTimed(KART_RENDER_KART, 1);
         KartItem_EndRenderOverride(this->tornado.get());
         if (this->kartType > 1) {
             HSD_TObjClearReflectionOffset();
         }
         KartItem_FlushRenderIfReady(this->tornado.get());
-        KartDriver_RenderTimed(this->driver.get(), KART_RENDER_TIRES, 1);
+        this->driver.get()->RenderTimed(KART_RENDER_TIRES, 1);
         KartItem_FlushPendingRender(this->tornado.get());
     }
     TornadoEffect_SubmitRender(this->tornado.get());
@@ -2262,7 +2262,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
 }
 
 int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
-    int ret = KartItem_CancelIfNotForced(driver.get());
+    int ret = driver.get()->CancelIfNotForced();
     if (ret != -1 && itemSelect) {
         if (!itemSelect->OnDropAllCancel(driver.get())) {
             return -1;
@@ -2276,7 +2276,7 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
         return 0;
     }
     if (!force) {
-        if (KartMovement_GetCurrentItemId(driver.get()) >= 0) {
+        if (driver.get()->GetCurrentItemId() >= 0) {
             return 0;
         }
     }
@@ -2331,7 +2331,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     if (stats != 0) {
         TitleStats_OnItemBoxHit(stats, kartSlot);
     }
-    if (KartMovement_GetCurrentItemId(driver.get()) >= 0) {
+    if (driver.get()->GetCurrentItemId() >= 0) {
         return 1;
     }
     if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
@@ -2537,7 +2537,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 return 0;
             }
         }
-        rm = (float (*)[4])KartDriver_GetKartRootMtx(victim);
+        rm = (float (*)[4])victim->GetKartRootMtx();
         drv = this->driver.p;
         if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
             float *t;
@@ -2554,9 +2554,9 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 OnHit_Sub3(pd, rm[0][3], rm[1][3], rm[2][3], pA);
                 dot = pd[0] * pA[0] + pd[1] * pA[1] + pd[2] * pA[2];
                 if (dot > 0.0f) {
-                    KartReaction_Side(drv);
+                    drv->ReactSide();
                 } else {
-                    KartReaction_Front(drv);
+                    drv->ReactFront();
                 }
             }
         }
@@ -2668,7 +2668,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (item == 0x7D) {
         item = 0x17;
     }
-    if (!KartMovement_CanReceiveItem(this->driver.get(), 1)) {
+    if (!this->driver.get()->CanReceiveItem(1)) {
         return 0;
     }
     effect = (this->secondary.get())->Handle(item);
@@ -2683,7 +2683,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (distance < 0.1f) {
         close = 1;
     }
-    if (!RenderObj_UseItem(this->driver.get(), strong, close)) {
+    if (!this->driver.get()->UseItem(strong, close)) {
         return 0;
     }
     log = rank_log();

@@ -83,12 +83,12 @@ static const OstrichDesc sDescs[2] = {
 clDKOstrich::clDKOstrich() {
     DebugPrintf(" CreateMapEffect : clDKOstrich\n");
     model = new clNormal3D(sModel, 0);
-    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     zone = new ZoneVolume((const ZoneSrc *)sZone, 1);
     birds = (Ostrich *)AllocArray(0x40);
     const OstrichDesc *desc = sDescs;
     for (int i = 0; i < 2; ++i) {
-        birds[i].joint = ResolveJointByName(model, desc[i].joint);
+        birds[i].joint = model->ResolveJointByName(desc[i].joint);
         birds[i].pos = desc[i].start;
         birds[i].rot = desc[i].rot;
         birds[i].state = Ostrich::STATE_WAIT;
@@ -113,9 +113,9 @@ void clDKOstrich::Update() {
         KartDriver *kart = RaceSlot_GetDriverPtr(i);
         if (kart) {
             Vec p;
-            p.x = KartDriver_GetKartRootMtx(kart)[3];
-            p.y = KartDriver_GetKartRootMtx(kart)[7];
-            p.z = KartDriver_GetKartRootMtx(kart)[11];
+            p.x = kart->GetKartRootMtx()[3];
+            p.y = kart->GetKartRootMtx()[7];
+            p.z = kart->GetKartRootMtx()[11];
             if (zone->Contains(&p)) hit = 1;
         }
     }

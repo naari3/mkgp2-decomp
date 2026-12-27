@@ -246,11 +246,11 @@ inline ItemModelSet::ItemModelSet() {
                 *o = 0;
             }
             if (*o) {
-                Object_SetColorAlphaOnly(*o, 1.0f, 0);
+                (*o)->SetColorAlphaOnly(1.0f, 0);
             }
         }
         extra[i] = new clNormal3D("./item_box.dat", 1);
-        JObj_Hide(extra[i], ResolveJointByName(extra[i], "item_box_hahen_null1_joint"), 0x10);
+        extra[i]->HideJObj(extra[i]->ResolveJointByName("item_box_hahen_null1_joint"), 0x10);
     }
     DebugPrintf("Create item model...\n");
 }

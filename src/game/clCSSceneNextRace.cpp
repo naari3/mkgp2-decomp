@@ -11,6 +11,7 @@
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
 #include "game/types/teSingleton.h"
+#include "game/types/InputManager.h"
 #include "game/types/clRankLog.h"
 #include "game/MenuInput.h"
 #include "game/CupRoundTable.h"
@@ -76,8 +77,8 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int state = 0;
     unsigned char pressed = 0;
     if (MenuInput_Get()) state = MenuInput_Get()->dir;
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
-        InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) pressed = 1;
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x100) ||
+        GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) pressed = 1;
     if (!TickTimer()) {
         SetCursor(1);
     } else {

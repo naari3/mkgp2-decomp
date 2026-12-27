@@ -25,7 +25,7 @@ void clPCGrass::Draw() {
     }
     for (i = 0; i < count; i++) {
         if (models[i] != 0) {
-            Object_RenderJObjTree(models[i], 7);
+            models[i]->RenderJObjTree(7);
         }
     }
 }
@@ -44,7 +44,7 @@ void clPCGrass::Update() {
     for (i=0; i<count; i++) {
         if (models[i]) {
             n=0;
-            root=Object_GetRootJObj(models[i]);
+            root=models[i]->GetRootJObj();
             for (j=JObjChild(root); j; j=JObjNext(j)) {
                 if (n & 1) HSD_JObjSetScaleY(j, odd);
                 else HSD_JObjSetScaleY(j, even);

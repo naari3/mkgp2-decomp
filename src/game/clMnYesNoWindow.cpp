@@ -8,6 +8,7 @@
  * "clIntCounter") stay behind in this unit's .rodata. */
 #define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clMnYesNo.h"
+#include "game/types/ResCtrl.h"
 #include "game/TextRenderer_Draw.h"
 /* clMnCdAllow's start position, and the x / y offsets of the two button
  * sprites (0x72F, then 0x72E): named objects, the head of the .sdata2 pool
@@ -68,10 +69,10 @@ static inline void PlaceButton(clMnYesNoInterface *button, ResCtrl &c, unsigned 
 }
 
 #define PUT_BUTTON(c, res, col, ox, oy, lay) \
-    ResCtrl_Clear(&c); \
+    c.Clear(); \
     c.resId = res; \
     PlaceButton(this, c, col, ox, oy); \
-    SpriteHandle_DrawOnce(&c, lay)
+    c.DrawOnce(lay)
 
 static inline float SpriteX(const clMnYesNoInterface *button, float offset) {
     return offset * button->scaleX + (button->x + button->slideX);
@@ -96,18 +97,18 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     int lay = button->layer;
     unsigned int col = button->Color();
     float f = button->fade->Value();
-    ResCtrl_Clear(&c);
+    c.Clear();
     c.resId = 0x72F;
     PlaceButtonSprite(button, c, col, g_yesNoButtonSpriteX[0], g_yesNoButtonSpriteY[0]);
-    SpriteHandle_DrawOnce(&c, lay);
-    ResCtrl_Clear(&c);
+    c.DrawOnce(lay);
+    c.Clear();
     c.resId = 0x72E;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px = ButtonX(button, g_yesNoButtonSpriteX[1] + f);
     float py = SpriteY(button, g_yesNoButtonSpriteY[1]);
     c.Show(px, py, 1.0f);
-    SpriteHandle_DrawOnce(&c, lay);
+    c.DrawOnce(lay);
 }
 
 static inline float TextRow(float row, float origin) { return row + origin; }
@@ -128,22 +129,22 @@ static inline void DrawBackground(clMnSelYes *button) {
     int lay = button->layer;
     unsigned int col = button->Color();
     float f = -button->fade->Value();
-    ResCtrl_Clear(&c);
+    c.Clear();
     c.resId = 0x72F;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px = SpriteX(button, g_yesNoButtonSpriteX[0]);
     float py = SpriteY(button, g_yesNoButtonSpriteY[0]);
     c.Show(px, py, 1.0f);
-    SpriteHandle_DrawOnce(&c, lay);
-    ResCtrl_Clear(&c);
+    c.DrawOnce(lay);
+    c.Clear();
     c.resId = 0x72E;
     c.SetColor(col);
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px2 = SlidingX(button, g_yesNoButtonSpriteX[1], f);
     float py2 = SpriteY(button, g_yesNoButtonSpriteY[1]);
     c.Show(px2, py2, 1.0f);
-    SpriteHandle_DrawOnce(&c, lay);
+    c.DrawOnce(lay);
 }
 
 /*
@@ -450,7 +451,7 @@ void clMnSelYes::DrawLabel() {
         oy = 16.0f;
     }
     if (promptActive && state <= 1) {
-        ResCtrl_Clear(&c);
+        c.Clear();
         c.resId = 0x730;
         c.SetColor((col & ~0xFF) | fader70->Value());
         float sy = scaleY * fader78->Value();
@@ -459,7 +460,7 @@ void clMnSelYes::DrawLabel() {
         float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
         float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
         c.Show(px, py, 1.0f);
-        SpriteHandle_DrawOnce(&c, lay);
+        c.DrawOnce(lay);
     }
     if (!isEnglishVersion()) {
         int res = 0x729;
@@ -482,14 +483,14 @@ void clMnSelYes::DrawLabel() {
         py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         PutAbs(c, 0x729, col, px, py, lay);
     }
-    ResCtrl_Clear(&c);
+    c.Clear();
     c.resId = buttonRes;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(this, kYesLabelOffsetX[2] + f);
     float py = ButtonY(this, kYesLabelOffsetY[2] + oy);
     c.Show(px, py, 1.0f);
-    SpriteHandle_DrawOnce(&c, lay);
+    c.DrawOnce(lay);
 }
 
 void clMnSelYes::DrawCredits() {
@@ -691,7 +692,7 @@ void clMnCdAllowDraw::Update() {
     c.SetScale(s);
     c.flipX = flag == 0;
     c.flipY = 0;
-    SpriteHandle_DrawOnce(&c, layer);
+    c.DrawOnce(layer);
     offset->Step();
     scale->Step();
     alpha->Step();

@@ -252,7 +252,7 @@ int clFlowKart::Update() {
         if (HandleConfirm() != -1) {
             frame = 0;
             pending = 1;
-            KartMovement_ResetOnGoal(drivers[selection]);
+            drivers[selection]->ResetOnGoal();
             FlowGuide_Close();
             g_flowHintFade = -1;
             delete sprites[1];
@@ -305,10 +305,10 @@ int clFlowKart::Update() {
         sprites[2]->AdvanceAnim(0.0165f);
     }
     if (drivers[0]) {
-        RenderObj_ItemStateMachine_Timed(drivers[0], 0, 0.0f, 0.0f);
+        drivers[0]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
     }
     if (drivers[1]) {
-        RenderObj_ItemStateMachine_Timed(drivers[1], 0, 0.0f, 0.0f);
+        drivers[1]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
     }
     if (sprites[3]) {
         sprites[3]->AdvanceAnim(0.0165f);
@@ -331,7 +331,7 @@ void clFlowKart::Draw() {
             model->ApplyForCObj();
             scene->DebugFlush();
             if (drivers[selection] != 0) {
-                KartDriver_RenderTimed(drivers[selection], KART_RENDER_ALL, 1);
+                drivers[selection]->RenderTimed(KART_RENDER_ALL, 1);
             }
             scene->Render();
         }
@@ -346,7 +346,7 @@ void clFlowKart::Draw() {
         SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(), classText, 5);
         if (selection == 1) {
-            SpriteHandle_DrawOnce(&enhancedMark, 5);
+            enhancedMark.DrawOnce(5);
         }
     }
     if (sprites[0] != 0) {
@@ -381,7 +381,7 @@ int clFlowKart::HandleConfirm() {
         return result;
     }
     timeLeft -= 0.016666668f;
-    InputMgr_GetPlayer(GetInputManager(), 0);
+    GetInputManager()->GetPlayer(0);
     state = MenuInput_Get();
     if (state->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
@@ -442,10 +442,10 @@ void clFlowKart::SetupDrivers(int character) {
     this->drivers[0] = new KartDriver(6, character, this->matrix, 0, 0, 0);
     this->drivers[1] = new KartDriver(6, character, this->matrix, 0, 0, 2);
     if (this->drivers[0]) {
-        RenderObj_ItemStateMachine_Timed(this->drivers[0], 0, 0.0f, 0.0f);
+        this->drivers[0]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
     }
     if (this->drivers[1]) {
-        RenderObj_ItemStateMachine_Timed(this->drivers[1], 0, 0.0f, 0.0f);
+        this->drivers[1]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
     }
 }
 

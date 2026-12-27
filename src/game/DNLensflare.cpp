@@ -43,7 +43,7 @@ void clDNLensflare::Update() {
 }
 
 void clDNLensflare::Draw() {
-    const float *m = KartDriver_GetKartRootMtx(g_playerRenderObj);
+    const float *m = g_playerRenderObj->GetKartRootMtx();
     float x = m[3];
     float z = m[11];
     unsigned char away = 0;

@@ -94,30 +94,30 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         if (model != 0) {
             yaw += 3.141592f;
         }
-        Object_SetJObjPositionVec(obs->model[model], &obs->obstacles[i].a);
-        Object_SetJObjRotationY(obs->model[model], yaw);
-        Object_RenderJObjTree(obs->model[model], 7);
+        obs->model[model]->SetJObjPositionVec(&obs->obstacles[i].a);
+        obs->model[model]->SetJObjRotationY(yaw);
+        obs->model[model]->RenderJObjTree(7);
         if (g_biribiriObstacles[i].glow) {
             obs->model[5]->SetJObjPositionX(obs->obstacles[i].a.x);
             obs->model[5]->SetJObjPositionY(obs->obstacles[i].a.y + g_biribiriGlowYOffset);
             obs->model[5]->SetJObjPositionZ(obs->obstacles[i].a.z);
-            Object_SetJObjRotationY(obs->model[5], yaw);
-            Object_RenderJObjTree(obs->model[5], 7);
+            obs->model[5]->SetJObjRotationY(yaw);
+            obs->model[5]->RenderJObjTree(7);
         }
-        Object_SetJObjPositionVec(obs->model[model], &obs->obstacles[i].b);
-        Object_SetJObjRotationY(obs->model[model], yaw);
-        Object_RenderJObjTree(obs->model[model], 7);
+        obs->model[model]->SetJObjPositionVec(&obs->obstacles[i].b);
+        obs->model[model]->SetJObjRotationY(yaw);
+        obs->model[model]->RenderJObjTree(7);
         if (g_biribiriObstacles[i].glow) {
             obs->model[5]->SetJObjPositionX(obs->obstacles[i].b.x);
             obs->model[5]->SetJObjPositionY(obs->obstacles[i].b.y + g_biribiriGlowYOffset);
             obs->model[5]->SetJObjPositionZ(obs->obstacles[i].b.z);
-            Object_SetJObjRotationY(obs->model[5], yaw);
-            Object_RenderJObjTree(obs->model[5], 7);
+            obs->model[5]->SetJObjRotationY(yaw);
+            obs->model[5]->RenderJObjTree(7);
         }
         if (obs->obstacles[i].hit == 0) {
-            Object_SetJObjPositionVec(obs->model[6], &obs->obstacles[i].center);
-            Object_SetJObjRotationY(obs->model[6], yaw);
-            Object_RenderJObjTree(obs->model[6], 7);
+            obs->model[6]->SetJObjPositionVec(&obs->obstacles[i].center);
+            obs->model[6]->SetJObjRotationY(yaw);
+            obs->model[6]->RenderJObjTree(7);
         }
     }
 }
@@ -268,7 +268,7 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
             }
         }
     }
-    clNormal3D_Exec(obs->model[6]);
+    obs->model[6]->Exec();
     if (dist >= 0.0f) {
         if (!SoundMgr_IsActive(0x91)) {
             SoundMgr_PlaySE(0x91);
@@ -323,7 +323,7 @@ int clCGamePC::Update()
         this->visible = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    input = InputMgr_GetPlayer(GetInputManager(), 0);
+    input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         float accelerator;
         float brake;
@@ -343,7 +343,7 @@ int clCGamePC::Update()
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->SetSpeedScale(0.5f);
         this->car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(this->goalCamera, this->scene, KartDriver_GetKartRootMtx(this->car->GetDriver()));
+        ChallengeGoalCamera_Update(this->goalCamera, this->scene, this->car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     this->lakitu->UpdateCountdown();
@@ -351,13 +351,13 @@ int clCGamePC::Update()
     BiribiriLand_UpdateObstacles(this->obstacles);
     if (this->finished == 0) {
         Vec pos;
-        float *mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
+        float *mtx = this->car->GetDriver()->GetKartRootMtx();
         pos.x = mtx[3];
         pos.y = mtx[7];
         pos.z = mtx[11];
         if (BiribiriCheckObstacleHit(this->obstacles, &pos)) {
             ItemObject info;
-            KartReaction_Rear(this->car->GetDriver());
+            this->car->GetDriver()->ReactRear();
             memset(&info, 0, sizeof(info));
             info.position.x = pos.x;
             info.position.y = pos.y;
@@ -369,7 +369,7 @@ int clCGamePC::Update()
             this->success = 1;
             this->finished = 1;
             this->car->CancelEffects();
-            KartMovement_ResetOnGoal(this->car->GetDriver());
+            this->car->GetDriver()->ResetOnGoal();
         }
     }
     this->scene->GetEyePosition(&g_biribiriCamEye);
@@ -382,7 +382,7 @@ int clCGamePC::Update()
             g_raceTimeRemaining = 0.0f;
             this->finished = 1;
             this->car->CancelEffects();
-            KartMovement_ResetOnTimeout(this->car->GetDriver());
+            this->car->GetDriver()->ResetOnTimeout();
         }
     }
     this->hud->SetTimeLeft(g_raceTimeRemaining);
@@ -541,10 +541,10 @@ struct BLObstacles {
         for (i = 0; i < 7; i++) {
             model[i] = new clNormal3D(g_biribiriObjFiles[i], 0);
             if (i <= 5) {
-                Object_SetJObjScaleXYZ(model[i], 12.5f, 12.5f, 12.5f);
+                model[i]->SetJObjScaleXYZ(12.5f, 12.5f, 12.5f);
             }
         }
-        clNormal3D_SetAnimLoop(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        model[6]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         for (j = 0; j < 9; j++) {
             Vec d;
             obstacles[j].a.x = g_biribiriObstacles[j].a.x;

@@ -103,8 +103,8 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     model = new clNormal3D(res, 0);
     MObjDefaultClass_Restore();
     if (model) {
-        Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
-        for (dobj = HSD_JObjGetDObj(Object_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
+        model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
+        for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
                 MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                 dobjs[dobjCount] = dobj;
@@ -145,8 +145,8 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
         model = new clNormal3D(res, 0);
         MObjDefaultClass_Restore();
         if (model) {
-            Object_SetJObjScaleXYZ(model, 0.01f, 0.01f, 0.01f);
-            for (dobj = HSD_JObjGetDObj(Object_GetRootJObj(model)); dobj; dobj = HSD_DObjGetNext(dobj)) {
+            model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
+            for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 if (dobjCount < 10) {
                     MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                     dobjs[dobjCount] = dobj;
@@ -218,7 +218,7 @@ void clLensFlare::Update() {
     PSMTXMultVec(proj, &edge, &edge);
     PSMTXMultVec(proj, &edgeNeg, &edgeNeg);
     PSVECSubtract(&edgeNeg, &edge, &edgeNeg);
-    Object_SetJObjRotationZ(model, 4.712389f + (float)atan2(v.y, v.x));
+    model->SetJObjRotationZ(4.712389f + (float)atan2(v.y, v.x));
     if (probe.z < 0xFFFD34) {
         alpha -= 0x20;
     } else {
@@ -267,12 +267,10 @@ void clLensFlare::Draw() {
                 } else {
                     t = (float)(i - 1) / (float)(dobjCount - 2);
                 }
-                Object_SetJObjPositionXYZ(model, edgeNeg.x * t + edge.x,
-                                          edgeNeg.y * t + edge.y,
-                                          edgeNeg.z * t + edge.z);
+                model->SetJObjPositionXYZ(edgeNeg.x * t + edge.x, edgeNeg.y * t + edge.y, edgeNeg.z * t + edge.z);
                 t = scale * (0.01f * (1.5f * ((float)i / (float)dobjCount) + 1.0f));
-                Object_SetJObjScaleXYZ(model, t, t, t);
-                Object_RenderJObjTree(model, 7);
+                model->SetJObjScaleXYZ(t, t, t);
+                model->RenderJObjTree(7);
             }
         }
     }

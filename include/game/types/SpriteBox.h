@@ -9,7 +9,7 @@
  */
 struct SpriteBox {
     int handle;
-    SpriteBox(ResCtrl *rc, int layer) { handle = SpriteHandle_CreateDefault(rc, layer); }
+    SpriteBox(ResCtrl *rc, int layer) { handle = rc->CreateHandle(layer); }
     ~SpriteBox() {
         if (handle >= 0) {
             SpriteHandle_Destroy(handle);

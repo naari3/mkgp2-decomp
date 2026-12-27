@@ -2,6 +2,7 @@
  * the race time in clock digits and the rank it took in the time attack
  * records (TaRecord_GetLastInsertedRank), with that record's entry. */
 #include "game/types/RaceHud_support.h"
+#include "game/types/InputManager.h"
 #include "game/speed_curves.h"
 /* Eight row heights nothing reads (38 apart). */
 static const float sUnusedRowY[8] = { 37.0f, 75.0f, 113.0f, 151.0f, 189.0f, 227.0f, 265.0f, 303.0f };
@@ -48,7 +49,7 @@ inline clRankLog *StrTitle_GetInstance() {
 }
 
 inline unsigned char clCSResultTA_Pressed(int mask) {
-    return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(mask);
+    return GetInputManager()->GetPlayer(0)->IsPressed(mask);
 }
 
 inline void clCSResultTA_DrawRank(clCSResultTA *self, float alpha) {

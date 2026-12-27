@@ -80,8 +80,6 @@ extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
-int KartMovement_GetCurrentItemId(KartDriver *);
-unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
 void RankLog_OnPlayerVictory(clRankLog *, int, int);
 #include "game/TaDemoCamera.h"
 #include "game/types/mtx_fns.h"

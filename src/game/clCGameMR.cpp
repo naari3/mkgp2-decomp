@@ -345,7 +345,7 @@ struct JointSet {
  */
 inline void clCGameMR::AddBallToCamera(clShadow *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
-        cam->AddObject(Object_GetRootJObj(suikaBall->obj));
+        cam->AddObject(suikaBall->obj->GetRootJObj());
     }
 }
 
@@ -445,15 +445,15 @@ clCGameMR::clCGameMR() {
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];
         s->a = new clNormal3D(s_jointSets[i].model, 0);
-        clNormal3D_SetAnimLoop(s->a, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        s->a->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->b = new clNormal3D(s_jointSets[i].setModel, 0);
-        clNormal3D_SetAnimLoop(s->b, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        s->b->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->count = s_jointSets[i].count;
         s->ja = (void **)AllocArray(s->count * 4);
         s->jb = (void **)AllocArray(s->count * 4);
         for (int j = 0; j < s->count; j++) {
-            s->ja[j] = ResolveJointByName(s->a, s_jointSets[i].joints[j * 2]);
-            s->jb[j] = ResolveJointByName(s->b, s_jointSets[i].joints[j * 2 + 1]);
+            s->ja[j] = s->a->ResolveJointByName(s_jointSets[i].joints[j * 2]);
+            s->jb[j] = s->b->ResolveJointByName(s_jointSets[i].joints[j * 2 + 1]);
         }
     }
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
@@ -544,7 +544,7 @@ int clCGameMR::Update()
         this->bgmOn = 0;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1 && this->state >= 0) {
         float accel;
         float brake;
@@ -574,13 +574,13 @@ int clCGameMR::Update()
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->SetSpeedScale(0.5f);
         this->car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(this->goalCamera, this->scene, KartDriver_GetKartRootMtx(this->car->GetDriver()));
+        ChallengeGoalCamera_Update(this->goalCamera, this->scene, this->car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     this->lakitu->UpdateCountdown();
     this->environment->UpdateAndCullZones_Timed();
 
-    mtx = (float (*)[4])KartDriver_GetKartRootMtx(this->car->GetDriver());
+    mtx = (float (*)[4])this->car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
     PSVECSubtract(&pos, &this->prevPos, &delta);
     this->prevPos.x = pos.x;
@@ -588,7 +588,7 @@ int clCGameMR::Update()
     this->prevPos.z = pos.z;
     SuikaBallObj_UpdatePhysics(this->suikaBall, mtx, &delta, 12.0f);
     if (this->suikaBall->hit) {
-        KartReaction_Rear(this->car->GetDriver());
+        this->car->GetDriver()->ReactRear();
         SoundMgr_PlaySE(0x5d);
         this->speedScale = 0.3f;
     } else {
@@ -605,7 +605,7 @@ int clCGameMR::Update()
         float kx;
         float kz;
 
-        mtx = (float (*)[4])KartDriver_GetKartRootMtx(this->car->GetDriver());
+        mtx = (float (*)[4])this->car->GetDriver()->GetKartRootMtx();
         kx = mtx[0][3];
         kz = mtx[2][3];
         pos.x = this->suikaBall->pos.x;
@@ -640,8 +640,8 @@ int clCGameMR::Update()
 
     for (unsigned int i = 0; i < 3; i++) {
         SuikaSlot *slot = &this->slots[i];
-        clNormal3D_Exec(slot->objA);
-        clNormal3D_Exec(slot->objB);
+        slot->objA->Exec();
+        slot->objB->Exec();
     }
     this->coinBurst->Update();
     this->scene->GetEyePosition(&g_suikaCamEye);
@@ -653,7 +653,7 @@ int clCGameMR::Update()
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             this->finished = 1;
-            KartMovement_ResetOnTimeout(this->car->GetDriver());
+            this->car->GetDriver()->ResetOnTimeout();
         }
     }
     this->hud->SetTimeLeft(g_raceTimeRemaining);
@@ -666,7 +666,7 @@ int clCGameMR::Update()
             SetChallengeCoins(this->coins);
             ClSound_FadeOut(0xd5, 2);
             if (this->goalReached != 0) {
-                KartMovement_ResetOnGoal(this->car->GetDriver());
+                this->car->GetDriver()->ResetOnGoal();
                 this->hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
                 this->scene->SetMode(1);
                 SoundMgr_Play(0xd6);
