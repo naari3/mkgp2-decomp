@@ -1139,6 +1139,10 @@ int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int
     }
 }
 
+/* fakematch (cast): the output quads are stepped by a byte offset
+ * (QuadAtOffset__DList_WorldQuads, offset += sizeof(DListQuad)).
+ * natural: a quad index, &out[quad] and quad++. 12-27, lane 2: the index
+ * changes this function (28 lines). */
 unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
     int i;
     Vec pos[4];
