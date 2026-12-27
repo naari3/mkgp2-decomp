@@ -586,12 +586,11 @@ void CourseEnvironment::UpdateAndCullZones() {
             }
             s->references = 0;
         }
-        ZoneObject *objects;
-        int zoneOffset;
-        CourseZone *z;
-        for (zoneOffset = 0; (z = (CourseZone *)((char *)this->zones + zoneOffset))->kind != -1; zoneOffset += sizeof(CourseZone)) {
+        int zone;
+        for (zone = 0; this->zones[zone].kind != -1; zone++) {
+            CourseZone *z = &this->zones[zone];
             int kind = z->kind;
-            objects = z->objects;
+            ZoneObject *objects = z->objects;
             if (kind) {
                 if (!InsideEdge(z->x0, z->z0, z->x1, z->z1, camera[0], camera[2])) continue;
                 if (!InsideEdge(z->x1, z->z1, z->x2, z->z2, camera[0], camera[2])) continue;
@@ -600,9 +599,10 @@ void CourseEnvironment::UpdateAndCullZones() {
                 if (kind == 2) break;
             }
             if (objects) {
-                for (; objects->kind != -1; ++objects) {
-                    if (objects->variant == -1 || objects->variant == g_courseObjectLap)
-                        ++this->slots[objects->slot].references;
+                for (int n = 0; objects[n].kind != -1; ++n) {
+                    ZoneObject *o = &objects[n];
+                    if (o->variant == -1 || o->variant == g_courseObjectLap)
+                        ++this->slots[o->slot].references;
                 }
             }
         }
