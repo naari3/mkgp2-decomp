@@ -4667,10 +4667,9 @@ extern "C" {
  *    int local or the literal 1 is propagated and leaves p and the 1 in
  *    each other's registers (53 lines); the enum local stays a variable,
  *    which is all `opt_dead_assignments off` was doing here;
- *  - the constructor reads the cabinet as `signed char cabinet = (signed
- *    char)g_backupData.cabinet;` and fills with `(signed char)(cabinet -
- *    1)`: the target sign-extends twice, and the pragma was keeping the
- *    first extension as well.
+ *  - the constructor reads the cabinet into a plain `char` and fills with
+ *    a second one: the target sign-extends twice, and the pragma was
+ *    keeping the first extension as well.
  * The enum local and the cabinet read are now in the source below, and the
  * two pragmas are gone. Two things keep the second routine in place. (1) An `inline`
  * SetCourseParams is not generated out of line, and the image has it at
