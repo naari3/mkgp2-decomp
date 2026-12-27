@@ -31,8 +31,6 @@ typedef clInputInterface InputPlayer;
 
 #include "game/types/clCSSceneCardBrowse.h"
 
-/* TOP-END */
-
 #include "game/clMnBackTask.h"
 extern "C" {
 #include "game/SpriteHandle.h"
@@ -58,8 +56,8 @@ class clRankLog;
 
 }
 
-/* ---- formerly OptionMenuDraw.cpp: the TU .rodata 0x803678D8..0x80367F68 ---- */
-// Shared curve, color and layout tables, followed by the scene text pool.
+/* The TU .rodata 0x803678D8..0x80367F68: shared curve, color and layout
+ * tables, followed by the scene text pool. */
 #include "game/speed_curves.h"
 #include "game/SpriteHandle.h"
 #include "game/InputButtons.h"
@@ -149,22 +147,13 @@ static inline unsigned int Item_NameSprite(int n)
     return r;
 }
 
-/* ---- formerly OptionMenuDraw.cpp ---- */
 struct OptionDrawPoint { float x, y; };
-
-/* ---- formerly game/Scene_8015AE3C.cpp ---- */
-/*
- * 0x8015AE3C..0x8015AFCC: deleting destructor of the scene object built by
- * the clCSSceneCardBrowse constructor (vtable __vt__19clCSSceneCardBrowse, base vtable __vt__16clSceneInterface).
- */
 
 extern "C" {
 /* KartPreview.cpp's; see the PreviewModel_Queue note above */
 extern void PreviewModel_FreeLists(void);
 
 }
-
-/* ---- formerly game/Scene_8015AFCC.cpp ---- */
 
 extern "C" {
 /* KartPreview.cpp's (it returns int); see the PreviewModel_Queue note above */

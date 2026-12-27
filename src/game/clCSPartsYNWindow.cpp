@@ -11,8 +11,6 @@ C_REGION_END
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/SelSlot.h"
 
-/* TOP-END */
-
 #include "game/clMnBackTask.h"
 extern "C" {
 struct InputManager;

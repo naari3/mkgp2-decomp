@@ -8,8 +8,6 @@
 #include "game/types/CSAnimKey.h"
 #include "game/types/SelSlot.h"
 
-/* TOP-END */
-
 #define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"
 

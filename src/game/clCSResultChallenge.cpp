@@ -22,8 +22,6 @@
 
 struct HudResSet;
 
-/* TOP-END */
-
 extern "C" {
 #include "game/GetLangText.h"
 #include "game/SpriteHandle.h"

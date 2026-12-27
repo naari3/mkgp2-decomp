@@ -30,8 +30,6 @@
 
 #include "game/types/Spark.h"
 
-/* TOP-END */
-
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
 extern "C" {
