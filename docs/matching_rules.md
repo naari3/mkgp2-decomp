@@ -30,6 +30,7 @@ below say the same thing.
   out to be the dropped clCounterInterface table behind a shorter table.
   A class table with zero words at its end: check first whether they are
   padding or another class's table that the linker dropped.
+  clCSOrgKartModel's five "pure slots" were clCSModelInterface's table.
 - 2026-12-27 20:10Z: no `force_active` for data nothing reads. The list in
   config/GNLJ82/config.yml and five `#pragma force_active` blocks were not
   needed; one (Sci2CardRW.cpp, 16 bytes of .bss) is left. Try without first.
