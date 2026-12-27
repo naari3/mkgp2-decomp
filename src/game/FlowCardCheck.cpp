@@ -450,6 +450,8 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
         for (int col = 0; col < 12; col++) if (pd->unlockFlags[kCards[row][col]] == 1) ++count;
     }
     text[3]->SetTexture(GetTextureByIdAndLang(0x7F, -1), count, 60);
+    /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+     * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
     text[5]->SetTexture(" ");
     text[6]->SetTexture(" ");
@@ -459,6 +461,8 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     text[1]->advance = -2.0f;
     text[3]->advance = -1.0f;
     text[4]->advance = -1.0f;
+    /* fakematch (unrolled): a loop over the eight texts changes the code.
+     * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(kItemTextPos[i].x, kItemTextPos[i].y);` */
     text[0]->SetPos(kItemTextPos[0].x, kItemTextPos[0].y);
     text[1]->SetPos(kItemTextPos[1].x, kItemTextPos[1].y);
     text[2]->SetPos(kItemTextPos[2].x, kItemTextPos[2].y);
@@ -663,6 +667,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     }
     if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) ++unlockedCount;
     text[3]->SetTexture(GetTextureByIdAndLang(0x7F, -1), unlockedCount, 56);
+    /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+     * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
     text[5]->SetTexture(" ");
     text[6]->SetTexture(" ");
@@ -672,6 +678,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     text[1]->advance = -2.0f;
     text[3]->advance = -1.0f;
     text[4]->advance = -1.0f;
+    /* fakematch (unrolled): a loop over the eight texts changes the code.
+     * natural: `for (i = 0; i < 8; i++) text[i]->SetPos(kCharaTextPos[i].x, kCharaTextPos[i].y);` */
     text[0]->SetPos(kCharaTextPos[0].x, kCharaTextPos[0].y);
     text[1]->SetPos(kCharaTextPos[1].x, kCharaTextPos[1].y);
     text[2]->SetPos(kCharaTextPos[2].x, kCharaTextPos[2].y);
