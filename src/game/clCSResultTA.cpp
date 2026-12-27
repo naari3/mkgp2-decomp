@@ -12,7 +12,7 @@ static const float sUnusedRowY[8] = { 37.0f, 75.0f, 113.0f, 151.0f, 189.0f, 227.
 
 #include "game/types/clResultTask.h"
 
-/* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
+/* clCSPartsGoal, included without CLYTASK_CLASS_DELETE: this unit's
  * `new` must see no class operator delete, or the constructor's EH cleanup
  * calls a weak clCTaskInterface::operator delete the target does not have. */
 #include "game/types/clCSPartsGoal.h"
