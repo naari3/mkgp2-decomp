@@ -3,8 +3,6 @@
 
 struct CardTaskEntry;
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 /* g_cardTaskFactories: the boot checks, run in this order. */
 enum BootCheckKind {
     BOOTCHECK_HANDLE = 0, /* the steering wheel (only with steeringPower set) */
@@ -21,13 +19,15 @@ enum BootCheckRun {
     BOOTRUN_TEST_MODE = 3 /* a check aborted: go to the test mode */
 };
 
+/* The power-on checks screen (BootDispatcher): runs the checks one after
+ * another and lists them with their results. */
 typedef struct CardTaskManager CardTaskManager;
 struct CardTaskManager {
     /* 0x000 */ struct CardTaskEntry *entries;
     /* 0x004 */ int count;
-    /* 0x008 */ int current;
-    /* 0x00C */ int frame;
-    /* 0x010 */ int linger;
+    /* 0x008 */ int current;  /* the running check; count once all are done */
+    /* 0x00C */ int frame;    /* drives the spinner */
+    /* 0x010 */ int linger;   /* frames the results stay up (60) */
 #ifdef __cplusplus
     CardTaskManager(unsigned char handle, unsigned char card, unsigned char camera);
     ~CardTaskManager();
