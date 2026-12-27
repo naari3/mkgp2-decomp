@@ -21,6 +21,7 @@
 #define PCBCHECK_OWNER
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
+#include "game/types/CourseSelectEntry.h"
 #include "game/GameIds.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
@@ -427,8 +428,8 @@ void DebugOverlay_DumpPcbState(void)
 
 /* Takes the host's course choice (message 4). */
 int SyncSlot_ApplyCourseChoice(void) {
-    int *entry = (int *)GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
-    SetCourseParams(entry[0], entry[1], entry[2], g_pcbHostSnapshots[0].choice.bytes.option);
+    CourseSelectEntry *entry = GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
+    SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.option);
     g_syncCupId = PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value);
     return 1;
 }
