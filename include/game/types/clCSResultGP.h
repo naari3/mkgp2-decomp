@@ -29,9 +29,9 @@ public:
     float t;
     unsigned char on;
     clCTaskInterface *countText;
-    int f20;
+    int unused20;    /* never used */
     clCSParts *gauge; /* a clCSPartsResultRank */
-    int f28;
+    int unused28;    /* written, never read */
     clCSResultGPEntry e[6];
     int highlight;
     clCSResultGP(int layer, int id);

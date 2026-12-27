@@ -3346,7 +3346,7 @@ clCSSceneAttract::clCSSceneAttract() {
     bannerPhase = 0;
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
-    f38 = 0;
+    unused38 = 0;
     if (g_backupData.region == 2) {
         rumble = 0;
     } else {
@@ -3885,7 +3885,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     bannerPhase = 0;
     coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
-    f38 = 0;
+    unused38 = 0;
     course = 0;
     demoIndex = 0;
     SpriteHandle_ResetAll();

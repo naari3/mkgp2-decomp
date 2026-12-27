@@ -31,7 +31,7 @@ public:
     int bannerPhase;
     int coinsNeeded;
     unsigned char creditChanged;
-    int f38;
+    int unused38;        /* written, never read */
     bool rumble;
     int rogoShown;
 
