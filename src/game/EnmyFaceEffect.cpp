@@ -913,6 +913,9 @@ union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/types/at_address.h"
 #include "game/ResourceTable.h"
 #include "dolphin/gx/GXVert.h"
+/* The face quads write their vertices through a float temporary `f`: with
+ * GXPosition3f32 / GXColor1u32 / GXTexCoord2f32, or with the stores written
+ * straight to GXWGFifo, the loads are scheduled differently (tried 2026-12-27). */
 #define FIFO GXWGFifo
 extern "C" {
 #include <dolphin/gx.h>
