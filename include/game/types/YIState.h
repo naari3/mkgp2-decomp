@@ -12,13 +12,13 @@ struct YIState {
     float timedSeVolume;
     int shortSeFrames;
     int timedSeFrames;
-    int x28;
-    int x2c;
+    int unused28; /* never used */
+    int unused2C; /* cleared, never read */
 
     YIState() {
         shortSeFrames = 0;
         timedSeFrames = 0;
-        x2c = 0;
+        unused2C = 0;
         introSeOn = 0;
         shortSeOn = 0;
         loopSeOn = 0;
