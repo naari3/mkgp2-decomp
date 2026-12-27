@@ -1169,3 +1169,13 @@ disagree, and the caller's type is what produces its code:
 | `Input_IsItemButtonPressed` | `(int buttons)`; both it and IsRaceStarted are defined `unsigned char` since 12-24 14:40Z (same DOL) | none since 12-27: KartItem takes clGame.h (lane 1) |
 | `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h (clEnemyFace.cpp passes `e->kart`, which loads it), KartChoiceFinish |
 | signedness / volatile of data | `g_raceCounter` (volatile in clEzTop), `g_ccClass` (`long` in clCSSceneAccolade), `g_characterId` (`long` in clFlowItem, changes the DOL) | clEzTop, clCSSceneAccolade, clFlowItem. clCSSceneAttract takes clGame.h since 12-24 15:05Z (its `unsigned` g_courseVariantIdx / g_longRoundFlag views gave the same DOL as `int`) |
+
+## .c units whose original was C++ (2026-12-27, lane 3)
+
+- ShadowBillboard.c (the original playcamera.cpp): compiled whole as C++, ShadowBillboard_Tick and
+  ShadowBillboard_StepSimple copy the Vec that SBShake_GetOffset returns through an extra stack
+  temporary (frame +0x10) and extab grows by 0x20, so it stays a .c with C regions.
+- Scene3D.c (clCamera): as C++, `Vec v = s_cameraOrigin` (file-scope const) becomes float loads
+  instead of the target's word copy (CObj_ProjectPoint, ~clCamera) and the data stops matching.
+- clGame.c: C regions and a mkgp2-pc patch; not tried yet.
+- RankLog.cpp -> ranklog.cpp (the name in its strings) is case-only and left alone for Windows checkouts.
