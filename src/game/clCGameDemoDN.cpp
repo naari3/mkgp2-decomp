@@ -1,6 +1,8 @@
 /*
- * 0x8020F44C..0x80210078: kart demo scene with extra course objects and
- * three background models.
+ * 0x8020F44C..0x80210078: clCGameDemoDN, the demo scene of the Dino Dino
+ * Jungle challenge stadium (challenge_demo_dn.dat): the player's kart, the
+ * stadium's flashes, lens flare and start camera, and the first three of
+ * the stadium props (the Waluigi TV hangs from its joint).
  */
 
 #include "game/DemoKartScene.h"
