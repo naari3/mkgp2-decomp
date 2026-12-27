@@ -8,7 +8,7 @@
  *   bitpack_init                 fills the offsets from the schema
  *   bitpack_get_used_bits/bytes  the totals
  *   bitpack_write_field          util/bitpack.c
- *   bitpack_read_field_by_name   util/bitpack_read.c
+ *   bitpack_read_field_by_name   util/bitpack.c too
  *
  * The card units build one on the stack or with new, from a schema table
  * kept as raw words (the Bitpack(schema, ...) constructor).
