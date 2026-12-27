@@ -841,11 +841,11 @@ static void RiseStart(Vec3c &v) {
     v.y = -30.0f;
 }
 
-clEFacePoly::clEFacePoly(KartDriver *o, int a, int b, int c) {
+clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     hasPal = 0;
-    face = a;
-    left = b;
-    right = c;
+    nameRes = name;
+    photoRes = photo;
+    emblemRes = emblem;
     scale = 0.0f;
     palIdx = 0;
     kart = o;
@@ -857,11 +857,11 @@ clEFacePoly::clEFacePoly(KartDriver *o, int a, int b, int c) {
     PreloadResource(0xC28);
     PreloadResource(0xC49);
     PreloadResource(0xC32);
-    PreloadResource(face);
-    PreloadResource(left);
-    hasPal = FaceEffect_IsEmblemId(face);
+    PreloadResource(nameRes);
+    PreloadResource(photoRes);
+    hasPal = FaceEffect_IsEmblemId(nameRes);
     if (hasPal) {
-        palIdx = FaceEffect_EmblemIndex(face);
+        palIdx = FaceEffect_EmblemIndex(nameRes);
     }
 }
 
@@ -947,7 +947,7 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
         a = alternate;
         s = standard;
         for (j = 0; j < 4; ++j) {
-            if (self->left < 0) {
+            if (self->photoRes < 0) {
                 PSMTXMultVec(*matrix, n, q);
             } else if (self->hasPal == 1) {
                 PSMTXMultVec(*matrix, a, q);
@@ -1254,11 +1254,11 @@ void clEFacePoly::DrawPoly() {
         offset.x *= 0.1f;
         offset.z *= 0.1f;
     }
-    if (left > 0) {
+    if (photoRes > 0) {
         FaceDrawVec *draw = vertices;
         int i, j, quad;
         TransformQuads(draw, sQuadNormal, world, i, j);
-        if (!Resource_LoadTexUV(left, rect, 0)) {
+        if (!Resource_LoadTexUV(photoRes, rect, 0)) {
             DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 0x5e2);
             HSD_StateInvalidate(0x7e);
             return;
@@ -1266,11 +1266,11 @@ void clEFacePoly::DrawPoly() {
         FillFaceUV(uv, rect);
         DrawPlainQuads(draw, uv, &offset, quad);
     }
-    if (right > 0) {
+    if (emblemRes > 0) {
         FaceDrawVec *draw = vertices;
         int i, j, quad;
         TransformQuads(draw, sQuadRight, world, i, j);
-        Resource_LoadTexUV(right, rect, 0);
+        Resource_LoadTexUV(emblemRes, rect, 0);
         FillFaceUV(uv, rect);
         DrawQuads(draw, uv, &offset, quad);
     }
@@ -1278,7 +1278,7 @@ void clEFacePoly::DrawPoly() {
     float *uvBase;
     const FaceDrawVec *alternateBase = sQuadWide;
     BuildFaceQuads(this, vertexBase, alternateBase, world);
-    Resource_LoadTexUV(face, rect, 0);
+    Resource_LoadTexUV(nameRes, rect, 0);
     uvBase = uv;
     FillDisplacedFaceUV(uvBase, rect, &offset);
     {

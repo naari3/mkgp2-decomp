@@ -75,7 +75,7 @@ void *CourseData_GetDefaultPathKey_Safe();
 struct KartModelFiles *GetKartModelNameEntry(int, int);
 float GetCourseFarPlane();
 
-void CourseBgm_Load();
+void AutoDrivePath_Load();
 void PreloadEffectResources(int);
 
 void PreloadItemResources(int);

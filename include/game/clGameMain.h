@@ -22,7 +22,7 @@ extern "C" {
 #endif
 
 void *CourseData_GetDefaultPathKey_Safe(void);
-struct BuiltinLightDesc *GetCourseDataPtr(void);
+struct BuiltinLightDesc *GetCourseLightDesc(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 
 #ifdef __cplusplus

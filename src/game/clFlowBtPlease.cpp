@@ -543,7 +543,7 @@ static int WaitSync(clFlowBtPlease *self) {
             SyncSlot_ApplyCourseChoice();
             g_lakituStartAnimDone = 0;
             g_autoAccelerate = 0;
-            g_rendererGateFlag = 1;
+            g_raceTimerOn = 1;
             g_playerData.variant = g_characterId;
             self->state = FLOW_FINISHED;
         }

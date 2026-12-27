@@ -42,8 +42,8 @@ typedef struct Vec VsVec;
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[4];
-static VsVec s_vsProj;
-static VsVec s_vsScissor;
+static VsVec s_vsCamEye;
+static VsVec s_vsCamInterest;
 
 /* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
@@ -204,7 +204,7 @@ void VSMode_Init(void* self_)
     self->environment = new CourseEnvironment;
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    g_vsShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
+    g_vsShadowLight = HSD_LObjLoadDesc(GetCourseLightDesc());
     self->camera = new clShadow(1000.0f, 0.1f, 0x100, 0x100, g_vsShadowLight);
     Frame_SetHook(0, self->camera);
     g_raceCamera = self->camera;
@@ -214,7 +214,7 @@ void VSMode_Init(void* self_)
     VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     RaceContext_ClearSlots(GetRaceContextPtr());
-    clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
+    clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
     CoinSystem_Init(0, 2);
 
     PcbLinkSlot* table = g_pcbLinkSlots;
@@ -392,11 +392,11 @@ void VSMode_Init(void* self_)
     g_lapBonusTimeDelta = row[-1][g_ccClass][g_longRoundFlag].bonus;
     ProcessSystemTick("OK TIME setting!");
     self->hud->SetTotalLaps(g_totalLaps);
-    CourseBgm_Load();
+    AutoDrivePath_Load();
     if (!g_raceSound) g_raceSound = new RaceSound(1);
     SetResourceLoadingFlag(1);
     g_battleLoadDone = 1;
-    g_raceFrameCounterLo2digits = 0;
+    g_battleRouletteCounter = 0;
     switch (g_cupId) {
     case CUP_MR: PreloadEffectResources(1); break;
     case CUP_DK: PreloadEffectResources(2); break;
@@ -526,7 +526,7 @@ clGameBattle::~clGameBattle() {
         g_raceCamera = 0;
         delete g_screenEffect;
         g_screenEffect = 0;
-        CourseBgm_Free();
+        AutoDrivePath_Free();
         SceneDrawList_Reset();
         ProcessSystemTick("effect autorun light free!");
         delete g_courseData;
@@ -821,8 +821,8 @@ int clGameBattle::Update()
     now = OSGetTime();
     for (int i = 0; i < 4; i++) {
         CommKartSlot *slot = RingBuffer_GetKartSlot(i);
-        float accel;
-        float steer;
+        float steering;
+        float pedal;
         float brake;
         unsigned char started;
         unsigned int h;
@@ -833,28 +833,28 @@ int clGameBattle::Update()
         if (g_vsNoInputFrames > 0) {
             /* first frames after the start sync: no input */
             g_vsNoInputFrames--;
-            accel = 0.0f;
+            steering = 0.0f;
             brake = 0.0f;
             started = 0;
             h = 0;
-            slot->accel = 0.0f;
-            steer = 0.0f;
             slot->steer = 0.0f;
+            pedal = 0.0f;
+            slot->accel = 0.0f;
             slot->brake = 0.0f;
         } else if (g_carObjects[i]->GetDriver()->goalReached == 1) {
             /* finished: drive automatically */
-            accel = CalcSoundDirection(g_carObjects[i]->GetDriver(), g_vsPathManager, &steer, g_carPathIds[i]);
+            steering = AutoDrive_CalcInput(g_carObjects[i]->GetDriver(), g_vsPathManager, &pedal, g_carPathIds[i]);
             brake = 0.0f;
             started = 1;
             h = 0;
         } else {
-            accel = slot->accel;
-            steer = slot->steer;
+            steering = slot->steer;
+            pedal = slot->accel;
             brake = slot->brake;
             if (g_ccClass != CCCLASS_150) {
                 if (!IsRaceStarted()) {
                     s_vsIdleSince[i] = now;
-                } else if (steer < 0.1f && brake < 0.1f) {
+                } else if (pedal < 0.1f && brake < 0.1f) {
                     if (!g_vsIdleAutoSteer[i]) {
                         long long ms = OSTicksToMilliseconds(now - s_vsIdleSince[i]);
                         if ((float)ms / 1000.0f >= 4.0f) {
@@ -862,7 +862,7 @@ int clGameBattle::Update()
                         }
                     }
                     if (g_vsIdleAutoSteer[i]) {
-                        steer = 1.0f;
+                        pedal = 1.0f;
                     }
                 } else {
                     g_vsIdleAutoSteer[i] = 0;
@@ -890,15 +890,15 @@ int clGameBattle::Update()
         }
 
         if (i == g_vsMyPcb) {
-            g_carObjects[i]->ApplyInputAI(started, accel, QuantizeInput(pad->GetSteering()), steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, steering, QuantizeInput(pad->GetSteering()), pedal, brake);
         } else {
-            g_carObjects[i]->ApplyInputAI(started, accel, accel, steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, steering, steering, pedal, brake);
         }
         g_carObjects[i]->FrameUpdate(h);
         if (i == g_vsMyPcb) {
-            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 1, steer);
+            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 1, pedal);
         } else {
-            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 0, steer);
+            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 0, pedal);
         }
         if (g_isCommHost == 1) {
             slot->rouletteResult = g_itemSelects[i]->result;
@@ -1017,12 +1017,12 @@ int clGameBattle::Update()
         }
     }
 
-    scene->GetEyePosition(&s_vsProj);
-    scene->GetInterest(&s_vsScissor);
+    scene->GetEyePosition(&s_vsCamEye);
+    scene->GetInterest(&s_vsCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(s_vsProj, s_vsScissor);
+    VfxSlotMgr_Update(s_vsCamEye, s_vsCamInterest);
 
-    if (g_rendererGateFlag == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
         if (g_isCommHost == 1) {
             g_raceTimeRemaining -= 0.016666668f;
         } else {

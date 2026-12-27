@@ -22,18 +22,18 @@ struct clEFace3D {
     float scale;
     int param;
     int slot;
-    int a, b, c;
+    int nameRes, photoRes, emblemRes; /* FaceEffect_GetSlotRes */
     clEFacePoly *model;
 
-    clEFace3D(KartDriver *k, int p) : kart(k), position(0.0f, 0.0f, 0.0f), scale(1.0f), param(p), c(-1) {
+    clEFace3D(KartDriver *k, int p) : kart(k), position(0.0f, 0.0f, 0.0f), scale(1.0f), param(p), emblemRes(-1) {
         slot = kart->GetSlot();
-        c = -1;
-        a = -1;
-        b = -1;
-        if (g_gameMode == GAMEMODE_VS && !FaceEffect_GetSlotRes(&b, &a, &c, slot, k->chara)) {
-            a = FaceEffect_GetNameRes(6, k->chara, 0);
+        emblemRes = -1;
+        nameRes = -1;
+        photoRes = -1;
+        if (g_gameMode == GAMEMODE_VS && !FaceEffect_GetSlotRes(&photoRes, &nameRes, &emblemRes, slot, k->chara)) {
+            nameRes = FaceEffect_GetNameRes(6, k->chara, 0);
         }
-        model = new clEFacePoly(k, a, b, c);
+        model = new clEFacePoly(k, nameRes, photoRes, emblemRes);
     }
 };
 
@@ -46,14 +46,14 @@ struct clEnemyFace : clCDispInterface {
     int state;
     int param;
     FaceHolder holder;
-    clEName3D *icons[8];
-    clENo3D *rings[8];
+    clEName3D *names[8];   /* the driver name plates */
+    clENo3D *badges[8];    /* the player-number badges (network battle) */
     clEFace3D *faces[8];
     KartDriver *karts[8];
     Vec3c screen[8];
     float dist[8];
     int order[8];
-    float iconScale[8];
+    float labelScale[8];   /* scale of the name plate and badge */
     Vec3c world[8];
     float faceScale[8];
     char pad1D4[0x1DC - 0x1D4];

@@ -1,29 +1,31 @@
-/* The kart choice owner @ 0x8023B318..0x8023C394 (clFaceRank and the
- * choice requests). Built with -inline deferred, so the functions come out
- * in reverse source order: KartChoiceOwner_UpdateChoice, the first in
- * .text, is the last function of the file. */
+/* The face-rank HUD @ 0x8023B318..0x8023C394: clFaceRank (the player's face
+ * with the mark shown while leading) and clFRnkDisp, which slides it in and, when the
+ * item bus reports a hit or an item reaction, moves it to the centre while
+ * clFaceEffect plays that reaction. Built with -inline deferred, so the
+ * functions come out in reverse source order: clFRnkDisp_UpdateReaction,
+ * the first in .text, is the last function of the file. */
 #include "game/types/clFRnkDisp.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartChoiceOwnerPrivate.h"
 
-extern "C" const float g_kartChoicePos[2][2] = {
+extern "C" const float g_faceRankHudPos[2][2] = {
     {64.399994f, 372.8f},
     {64.399994f, 408.2f}
 };
-/* Where the face slides back to when no choice is held; the head of the
+/* Where the face moves while a reaction plays; the head of the
  * unit's .sdata2 pool (8 bytes, so a named object there, before the code's
  * literals). */
-extern "C" const float g_kartChoiceHomePos[2] = { 320.0f, 100.0f };
+extern "C" const float g_faceRankCenterPos[2] = { 320.0f, 100.0f };
 
 clFaceRank::clFaceRank(KartDriver *render_, int layer_)
-    : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(0xc24), alias(-1),
+    : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(0xc24), photo(-1),
       scale(1.0f) {
     unsigned char special = 0;
     if (g_gameMode == GAMEMODE_VS) {
         special = 1;
     }
-    if (FaceEffect_GetRes(&alias, &resource, &texture, render_->slot, render_->chara, special) == 1) {
+    if (FaceEffect_GetRes(&photo, &resource, &texture, render_->slot, render_->chara, special) == 1) {
         if (!special) {
             texture = 0xc24;
         }
@@ -40,9 +42,9 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     PreloadResource(texture);
     ResCtrl res;
     ResCtrl_Clear(&res);
-    res.resId = alias;
+    res.resId = photo;
     sprites[0] = SpriteHandle_CreateDefault(&res, layer);
-    if (alias < 0) {
+    if (photo < 0) {
         ResCtrl_Clear(&res);
         res.resId = resource;
         sprites[1] = SpriteHandle_CreateDefault(&res, layer);
@@ -81,7 +83,7 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
     sx = self->scale * (1.4f * g_faceIconScaleX);
     sy = self->scale * (1.4f * g_faceIconScaleY);
     int active = 0;
-    if (self->alias != -1) {
+    if (self->photo != -1) {
         SpriteHandle_SetPos(self->sprites[0], self->x, self->y);
         SpriteHandle_SetScale(self->sprites[0], sx, sy);
         SpriteHandle_SetCornerAlpha(self->sprites[0], 255);
@@ -97,7 +99,7 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
     SpriteHandle_RecomputeCull(self->sprites[2]);
     int offset = 0;
     float size = self->scale;
-    if (self->alias < 0) {
+    if (self->photo < 0) {
         size *= 1.4f;
     } else if (self->value == 0) {
         offset = -10;
@@ -117,7 +119,7 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
 }
 
 clFRnkDisp::clFRnkDisp(int layer_)
-    : layer(layer_), phase(PHASE_WAIT), choice(1), faceRank(0), faceEffect(0), fade(new clFloatCounter(0.0f)),
+    : layer(layer_), phase(PHASE_WAIT), hudRow(1), faceRank(0), faceEffect(0), fade(new clFloatCounter(0.0f)),
       scale(new clFloatCounter(0.0f)), render(0), state(STATE_IDLE), selected(0), x(0.0f), y(0.0f), vx(0.0f), vy(0.0f) {
     PreloadResource(0xc2f);
     PreloadResource(0xc30);
@@ -125,7 +127,7 @@ clFRnkDisp::clFRnkDisp(int layer_)
     fade->Set(440.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     if (CardRwAvailable_Get() && !CardRwOff_Get() && Sci2Card_IsCardInReader()) {
-        choice = 0;
+        hudRow = 0;
     }
     clCarObject *car = GetPlayerCarObject();
     if (car) {
@@ -185,8 +187,8 @@ void clFRnkDisp::Update() {
     case PHASE_SLIDE_OUT: {
         HideFaceRank(this->faceRank);
         phase = PHASE_HIDDEN;
-        this->x = g_kartChoicePos[choice][0];
-        this->y = g_kartChoicePos[choice][1];
+        this->x = g_faceRankHudPos[hudRow][0];
+        this->y = g_faceRankHudPos[hudRow][1];
         selected = 0;
         state = STATE_IDLE;
         break;
@@ -196,19 +198,19 @@ void clFRnkDisp::Update() {
     default:
         return;
     }
-    if (id > 0) {
-        --id;
-        if (id <= 0) {
-            id = 0;
+    if (hideTimer > 0) {
+        --hideTimer;
+        if (hideTimer <= 0) {
+            hideTimer = 0;
             phase = PHASE_SLIDE_OUT;
             fade->Set(0.0f, 440.0f, 7);
         }
     }
     float value = fade->Value();
     float x, y;
-    y = g_kartChoicePos[choice][1];
-    x = g_kartChoicePos[choice][0] - value;
-    KartChoiceOwner_UpdateChoice(this);
+    y = g_faceRankHudPos[hudRow][1];
+    x = g_faceRankHudPos[hudRow][0] - value;
+    clFRnkDisp_UpdateReaction(this);
     if (state != STATE_IDLE) {
         value = fade->Value();
         y = this->y;
@@ -253,8 +255,8 @@ void clFRnkDisp::Request() {
     }
 }
 
-/* Keep the event test and choice validation in the same inline operation. */
-static inline unsigned char TestChoiceFlag(ItemEffectBus *status, unsigned long long mask) {
+/* Keep the bus test and the reaction check in the same inline operation. */
+static inline unsigned char TestBusFlag(ItemEffectBus *status, unsigned long long mask) {
     unsigned char hit;
     if ((status->mask & mask) == 0) {
         hit = 0;
@@ -263,58 +265,58 @@ static inline unsigned char TestChoiceFlag(ItemEffectBus *status, unsigned long 
     }
     return hit;
 }
-static inline unsigned char ChoiceChanged(ItemEffectBus *status, int choice) {
-    unsigned char changed = TestChoiceFlag(status, 0x10000ULL);
+static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction) {
+    unsigned char changed = TestBusFlag(status, 0x10000ULL);
     if (changed) {
-        changed = choice != -1;
+        changed = reaction != -1;
     }
     return changed;
 }
-extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
+extern "C" void clFRnkDisp_UpdateReaction(clFRnkDisp *self) {
     ItemEffectBus *status = self->render->itemBus;
-    int choice = -1;
-    if (TestChoiceFlag(status, 0x800000000ULL)) {
-        choice = 0;
+    int reaction = -1;
+    if (TestBusFlag(status, 0x800000000ULL)) {
+        reaction = 0;
     } else if (status->mask & 0x1000000000ULL) {
-        choice = 4;
+        reaction = 4;
     } else if (status->mask & 0x200ULL) {
-        choice = 2;
+        reaction = 2;
     } else if (status->mask & 0x80000000000ULL) {
-        choice = 3;
+        reaction = 3;
     } else if (status->mask & 0x4000000000000ULL) {
-        choice = 5;
+        reaction = 5;
     } else if (status->mask & 0x8000000000000ULL) {
-        choice = 6;
+        reaction = 6;
     } else if (status->mask & 0x10000000000000ULL) {
         int n = KartSlot_GetHitFaceVariant(self->render);
         if (n < 0) {
-            choice = 7;
+            reaction = 7;
         } else {
-            choice = n + 7;
+            reaction = n + 7;
         }
     } else if (status->mask & 0x100000ULL) {
-        choice = -2;
+        reaction = -2;
     } else if (status->mask & 0x200000ULL) {
-        choice = -2;
+        reaction = -2;
     } else if (status->mask & 0x400000ULL) {
-        choice = -2;
+        reaction = -2;
     }
-    unsigned char changed = ChoiceChanged(status, choice);
+    unsigned char changed = ReactionChanged(status, reaction);
     if (changed) {
-        self->selected = choice;
+        self->selected = reaction;
     }
-    if (choice == -2) {
+    if (reaction == -2) {
         self->state = clFRnkDisp::STATE_RESET;
         self->faceEffect->Hide();
     }
     switch (self->state) {
     case clFRnkDisp::STATE_IDLE:
         if (changed) {
-            self->selected = choice;
-            self->x = g_kartChoicePos[self->choice][0];
-            self->y = g_kartChoicePos[self->choice][1];
-            self->vx = 0.2f * (g_kartChoiceHomePos[0] - self->x);
-            self->vy = 0.2f * (g_kartChoiceHomePos[1] - self->y);
+            self->selected = reaction;
+            self->x = g_faceRankHudPos[self->hudRow][0];
+            self->y = g_faceRankHudPos[self->hudRow][1];
+            self->vx = 0.2f * (g_faceRankCenterPos[0] - self->x);
+            self->vy = 0.2f * (g_faceRankCenterPos[1] - self->y);
             self->state = clFRnkDisp::STATE_MOVE_IN;
             self->faceEffect->SetMode(self->selected);
         }
@@ -324,9 +326,9 @@ extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
         self->vy *= 0.9f;
         self->x += self->vx;
         self->y += self->vy;
-        if (self->x >= g_kartChoiceHomePos[0]) {
-            self->x = g_kartChoiceHomePos[0];
-            self->y = g_kartChoiceHomePos[1];
+        if (self->x >= g_faceRankCenterPos[0]) {
+            self->x = g_faceRankCenterPos[0];
+            self->y = g_faceRankCenterPos[1];
             self->state = clFRnkDisp::STATE_SHOW;
             self->faceEffect->Force(self->selected);
         }
@@ -336,32 +338,32 @@ extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
             self->faceEffect->Request(self->selected);
         }
         if (self->faceEffect->IsIdle() == 1) {
-            self->vx = 0.2f * (g_kartChoicePos[self->choice][0] - self->x);
-            self->vy = 0.2f * (g_kartChoicePos[self->choice][1] - self->y);
+            self->vx = 0.2f * (g_faceRankHudPos[self->hudRow][0] - self->x);
+            self->vy = 0.2f * (g_faceRankHudPos[self->hudRow][1] - self->y);
             self->state = clFRnkDisp::STATE_MOVE_BACK;
         }
         break;
     case clFRnkDisp::STATE_MOVE_BACK:
         if (changed) {
-            self->vx = 0.2f * (g_kartChoiceHomePos[0] - self->x);
-            self->vy = 0.2f * (g_kartChoiceHomePos[1] - self->y);
+            self->vx = 0.2f * (g_faceRankCenterPos[0] - self->x);
+            self->vy = 0.2f * (g_faceRankCenterPos[1] - self->y);
             self->state = clFRnkDisp::STATE_MOVE_IN;
         } else {
             self->vx *= 0.9f;
             self->vy *= 0.9f;
             self->x += self->vx;
             self->y += self->vy;
-            if (self->x <= g_kartChoicePos[self->choice][0]) {
-                self->x = g_kartChoicePos[self->choice][0];
-                self->y = g_kartChoicePos[self->choice][1];
+            if (self->x <= g_faceRankHudPos[self->hudRow][0]) {
+                self->x = g_faceRankHudPos[self->hudRow][0];
+                self->y = g_faceRankHudPos[self->hudRow][1];
                 self->state = clFRnkDisp::STATE_RESET;
                 self->faceEffect->FadeOut();
             }
         }
         break;
     case clFRnkDisp::STATE_RESET:
-        self->x = g_kartChoicePos[self->choice][0];
-        self->y = g_kartChoicePos[self->choice][1];
+        self->x = g_faceRankHudPos[self->hudRow][0];
+        self->y = g_faceRankHudPos[self->hudRow][1];
         self->state = clFRnkDisp::STATE_IDLE;
         self->selected = 0;
         break;

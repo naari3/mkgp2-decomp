@@ -7,7 +7,7 @@
  * GameMode_DispatchSceneInit.c, CarObjects_FindByEventType.c,
  * RaceScene_PlayerSlots.c, CourseData_GetDefaultPathKey_Safe.c and
  * CourseData.c, in address order (normal mode). It owns the built-in light
- * GetCourseDataPtr() returns, the clGameMain vtable and the per-player slot
+ * GetCourseLightDesc() returns, the clGameMain vtable and the per-player slot
  * tables. kRaceParamsTable comes right after the vtable in .data, so it is
  * not this unit's (RaceScene_RenderPass.cpp, the next unit, defines it). */
 #include "game/sprite/Sprite.h"
@@ -49,7 +49,7 @@ extern int g_vsSharedSeed;
 
 #include "game/types/clDrawManager.h"
 
-/* The built-in light GetCourseDataPtr() returns and HSD_LObjLoadDesc() reads:
+/* The built-in light GetCourseLightDesc() returns and HSD_LObjLoadDesc() reads:
  * an HSD_WObjDesc for its position and an HSD_LightDesc (layouts as in
  * libs/melee/src/sysdolphin/baselib/wobj.h and lobj.h). flags 0x000D with
  * attnflags 0; the union member is the pointer to the shininess float. */
@@ -57,7 +57,7 @@ float g_courseLightShininess = 16.0f;
 BuiltinWObjDesc g_courseLightWObj = {
     0, { 0.0f, 10000.0f, 0.0f }, 0
 };
-BuiltinLightDesc g_courseDataInstance = {
+BuiltinLightDesc g_courseLightDesc = {
     0,
     0,
     0x000D,
@@ -227,6 +227,6 @@ extern "C" void *CourseData_GetDefaultPathKey_Safe(void) {
     return CourseData_GetDefaultPathKey(ptr);
 }
 
-extern "C" BuiltinLightDesc *GetCourseDataPtr(void) {
-    return &g_courseDataInstance;
+extern "C" BuiltinLightDesc *GetCourseLightDesc(void) {
+    return &g_courseLightDesc;
 }

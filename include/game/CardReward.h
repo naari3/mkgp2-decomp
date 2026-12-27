@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 int CardReward_GetPicked(void);
-int CardReward_PickForCategory(int character);
+int CardReward_PickForCharacter(int character);
 int CardReward_GetItem(void);
 int CardReward_Pick(int cup, int round);
 void CardReward_RollRandomItem(void);

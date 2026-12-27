@@ -121,9 +121,9 @@ public:
     virtual ~clEFacePoly();
 
     unsigned char hasPal;
-    int face;  /* resource ids of the face and of its two side parts */
-    int left;
-    int right;
+    int nameRes;   /* FaceEffect_GetRes: the name plate (or emblem) */
+    int photoRes;  /* the NamCam photo, -1 without one */
+    int emblemRes;
     Vec3c pos;
     float scale;
     int palIdx;
@@ -132,7 +132,7 @@ public:
     clNormal3D *models[2];
     int timer;
 
-    clEFacePoly(KartDriver *o, int a, int b, int c);
+    clEFacePoly(KartDriver *o, int nameRes, int photoRes, int emblemRes);
     void Update();
     void Draw();
     void DrawPoly();

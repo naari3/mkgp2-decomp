@@ -34,7 +34,7 @@ C_REGION_BEGIN
 extern int g_cupId;
 extern int g_longRoundFlag;
 
-extern char *Block2[];
+extern char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
 extern const char *luigi_handle_dat[];
 extern const char *wario_handle_dat[];
@@ -3265,7 +3265,7 @@ char *g_dnStadiumJointNames[18] = {
     "DN_stadium_long_alpha_joint", 0, "DN_stadium_short_normal_joint", "DN_stadium_long_normal_joint",
     "DN_stadium_short_reverse_joint", "DN_stadium_long_reverse_joint",
 };
-char *Block2[18] = {
+char *g_mrHighwayChallengeJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
@@ -3799,7 +3799,7 @@ CourseData g_courseParamTable[17][2] = {
     {
         { /* [9][0] */
             "MR_highway challenge",
-            { Block2, Block2, Block2, Block2 },
+            { g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames },
             { "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat" },
             {
                 {
@@ -3825,7 +3825,7 @@ CourseData g_courseParamTable[17][2] = {
         },
         { /* [9][1] */
             "MR_highway challenge",
-            { Block2, Block2, Block2, Block2 },
+            { g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames },
             { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" },
             {
                 {
@@ -4358,7 +4358,7 @@ unsigned char clGame_bss_806D12AE; /* 806D12AE */
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
 struct KartDriver *g_playerRenderObj; /* 806D12B4 */
-int g_raceFrameCounterLo2digits; /* 806D12B8 */
+int g_battleRouletteCounter; /* 806D12B8 */
 int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
 unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
@@ -5924,7 +5924,7 @@ int g_currentSceneState = 2;
 int g_kartVariant = -1;
 int g_kartStartSlot = -1;
 int g_spawnedKartCount = 8;
-unsigned char g_rendererGateFlag = 1;
+unsigned char g_raceTimerOn = 1;
 unsigned char g_namCamFlag = 1;
 int g_courseObjectLap = -1;
 int g_syncCupId = -1;
@@ -6335,7 +6335,7 @@ void *CourseVariantTableLookup(void)
 
 /* Despite the name: the course's item box placement table, passed to
  * clItemBoxManager_GetOrCreate. */
-void *GetCourseBgmEntry(void)
+void *GetCourseItemBoxes(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6374,7 +6374,7 @@ CoinSpawn *GetCoinSpawnTable(void)
     return g_courseCoinTables[cup][lr][rev][0];
 }
 
-void *GetCourseBgmFilePath(void)
+void *GetCourseAutoDrivePath(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6385,7 +6385,7 @@ void *GetCourseBgmFilePath(void)
     if (g_courseVariantIdx < 0) {
         return 0;
     }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].autoDrivePath;
 }
 
 unsigned char IsRaceStarted(void)
@@ -6666,9 +6666,9 @@ void SetCardUse(unsigned char v)
 int BattleRoulette_TickAndGetCounter(void)
 {
     if (g_gameMode == GAMEMODE_VS) {
-        g_raceFrameCounterLo2digits++;
+        g_battleRouletteCounter++;
     }
-    return g_raceFrameCounterLo2digits;
+    return g_battleRouletteCounter;
 }
 
 unsigned char Input_IsItemButtonPressed(int buttons)

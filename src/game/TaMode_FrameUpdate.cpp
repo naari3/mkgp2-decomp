@@ -237,7 +237,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    g_taShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
+    g_taShadowLight = HSD_LObjLoadDesc(GetCourseLightDesc());
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_taShadowLight);
     Frame_SetHook(0, camera);
     g_raceCamera = camera;
@@ -334,7 +334,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taFinishTime = 10000.0f;
     hud->SetTotalLaps(g_totalLaps);
     ProcessSystemTick("OK TIME setting!");
-    CourseBgm_Load();
+    AutoDrivePath_Load();
     if (!g_raceSound) g_raceSound = new RaceSound(1);
     g_taItemUseCooldown = 0;
     g_taBoostItemsLeft = 3;
@@ -346,7 +346,7 @@ clGameTimeAttack::clGameTimeAttack() {
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
     SetResourceLoadingFlag(1);
-    g_raceFrameCounterLo2digits = 0;
+    g_battleRouletteCounter = 0;
     switch (g_cupId) {
     case CUP_MR: PreloadEffectResources(1); break;
     case CUP_DK: PreloadEffectResources(2); break;
@@ -419,7 +419,7 @@ clGameTimeAttack::~clGameTimeAttack()
     g_itemBoxManager = 0;
     CoinSystem_Shutdown();
     g_raceCamera = 0;
-    CourseBgm_Free();
+    AutoDrivePath_Free();
     SceneDrawList_Reset();
     delete g_screenEffect;
     g_screenEffect = 0;
@@ -488,7 +488,7 @@ int clGameTimeAttack::Update()
             } else KartMovement_EquipItem(render, 0x17);
         }
     } else {
-        steer = CalcSoundDirection((g_carObjects[0])->GetDriver(), g_taPathManager, &accel, 0);
+        steer = AutoDrive_CalcInput((g_carObjects[0])->GetDriver(), g_taPathManager, &accel, 0);
         brake = 0.0f;
         started = 1;
     }
@@ -520,7 +520,7 @@ int clGameTimeAttack::Update()
                 } else KartMovement_EquipItem(render, 0x17);
             }
         } else if (g_taGhostCar) {
-            steer = CalcSoundDirection((g_taGhostCar)->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
+            steer = AutoDrive_CalcInput((g_taGhostCar)->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
             brake = 0.0f;
             started = IsRaceStarted();
         }
@@ -588,7 +588,7 @@ int clGameTimeAttack::Update()
     CObj_GetInterest(scene, &g_taCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_taCamEye, g_taCamInterest);
-    if (g_rendererGateFlag == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining <= 0.0f) {
             g_raceTimeRemaining = 0.0f;

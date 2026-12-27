@@ -1,10 +1,13 @@
 /*
- * Three-digit gauge HUD part @ 0x80251CD0..0x802529C8 (vtable __vt__9clTimDisp).
+ * clTimDisp, the race HUD's time-left display @ 0x80251CD0..0x802529C8
+ * (vtable __vt__9clTimDisp; HudManager feeds it the seconds left through
+ * SetValue). Not a speed gauge, whatever the file name says.
  *
- * clCDispInterface (vtable __vt__16clCDispInterface, dtor __dt__16clCDispInterfaceFv) is the base. The gauge
- * slides in once the countdown reaches phase 2, shows the value with up to
- * three digits (resources 0xB2A + digit), and pops a GaugeMark (resource
- * 0xB35 + digit) whenever the low range value changes.
+ * clCDispInterface (vtable __vt__16clCDispInterface, dtor __dt__16clCDispInterfaceFv) is the base. The
+ * display slides in once the countdown reaches phase 2 and shows the seconds
+ * with two or three digits (resources 0xB2A + digit); in the last six
+ * seconds a large LastSecondsDigit (resource 0xB35 + digit) pops each time
+ * the second changes.
  */
 
 #include "game/FlowScene.h"
@@ -18,12 +21,13 @@ extern "C" {
 #include "game/clFloatCntScheduler.h"
 }
 
-/* Gauge origin per side (left, right) and the digit positions behind it. */
-static const Vec2 sGaugeOrigin[2] = {
+/* The display's origin per side (left; right in time attack) and the digit
+ * positions behind it. */
+static const Vec2 sTimerOrigin[2] = {
     { 64.0f, 27.0f },
     { 573.0f, 29.0f }
 };
-static const Vec2 sGaugeDigitPos[2][9] = {
+static const Vec2 sTimerDigitPos[2][9] = {
     {
         { 94.0f, 59.0f },
         { 62.0f, 59.0f },
@@ -50,13 +54,13 @@ static const Vec2 sGaugeDigitPos[2][9] = {
 
 #include "game/types/clCDispInterface.h"
 
-struct GaugeMark {
+struct LastSecondsDigit {
     int sprite;
     std::auto_ptr<clFloatCounter> scale;
     std::auto_ptr<clIntCounter> fade;
     unsigned char active;
     float x;
-    GaugeMark(int layer)
+    LastSecondsDigit(int layer)
         : scale(new clFloatCounter(0.0f)), fade(new clIntCounter), active(0), x(0.0f) {
         ResCtrl rc;
         rc.resId = 0xB35;
@@ -65,7 +69,7 @@ struct GaugeMark {
         SpriteHandle_SetActiveFlag(sprite, 0);
         SpriteHandle_RecomputeCull(sprite);
     }
-    ~GaugeMark() { SpriteHandle_Destroy(sprite); }
+    ~LastSecondsDigit() { SpriteHandle_Destroy(sprite); }
     void Start(int d) {
         active = 1;
         scale->Set(2.5f, 1.0f, 0x1E);
@@ -97,9 +101,9 @@ struct GaugeMark {
                 SpriteHandle_SetRGB(sprite, c, c, c);
             }
             side = g_gameMode == GAMEMODE_TA ? 1 : 0;
-            px = x + sGaugeDigitPos[side][6].x;
+            px = x + sTimerDigitPos[side][6].x;
             s = scale->Value();
-            SpriteHandle_SetPos(sprite, px, sGaugeDigitPos[side][6].y);
+            SpriteHandle_SetPos(sprite, px, sTimerDigitPos[side][6].y);
             SpriteHandle_SetScale(sprite, s, s);
             SpriteHandle_SetActiveFlag(sprite, 1);
             SpriteHandle_RecomputeCull(sprite);
@@ -128,7 +132,7 @@ clTimDisp::clTimDisp(int layer_)
             SpriteHandle_SetActiveFlag(sprites[i], 0);
             SpriteHandle_RecomputeCull(sprites[i]);
         }
-        mark = new GaugeMark(layer);
+        mark = new LastSecondsDigit(layer);
     }
 }
 
@@ -208,10 +212,10 @@ void clTimDisp::Update() {
     default:
         return;
     }
-    if (id > 0) {
-        id--;
-        if (id <= 0) {
-            id = 0;
+    if (hideTimer > 0) {
+        hideTimer--;
+        if (hideTimer <= 0) {
+            hideTimer = 0;
             state = STATE_SLIDE_OUT;
             slide->Set(0.0f, 220.0f, 7);
         }
@@ -221,7 +225,7 @@ void clTimDisp::Update() {
         float v = value;
         float ds, is;
         if (v > 6.0f) {
-            low = 0;
+            lastSeconds = 0;
             if (v >= 100.0f) {
                 showDigits = 1;
             } else {
@@ -229,7 +233,7 @@ void clTimDisp::Update() {
             }
         } else {
             showDigits = 0;
-            low = 1;
+            lastSeconds = 1;
         }
         side = 0;
         if (g_gameMode == GAMEMODE_TA) {
@@ -244,12 +248,12 @@ void clTimDisp::Update() {
         is = iconScale->Value();
         {
             int res = 0xB29;
-            if (low) {
+            if (lastSeconds) {
                 res = 0xB34;
             }
-            x = sGaugeOrigin[side].x - off;
+            x = sTimerOrigin[side].x - off;
             SpriteLayer_SetResource(sprites[0], res);
-            SpriteHandle_SetPos(sprites[0], x, sGaugeOrigin[side].y);
+            SpriteHandle_SetPos(sprites[0], x, sTimerOrigin[side].y);
             SpriteHandle_SetScale(sprites[0], is, is);
             SpriteHandle_SetActiveFlag(sprites[0], 1);
             SpriteHandle_SetActiveFlag(sprites[3], 1);
@@ -257,14 +261,14 @@ void clTimDisp::Update() {
         if (showDigits) {
             for (int i = 0; i < 3; i++) {
                 int d = Fraction_GetDigit((int)v, i);
-                x = sGaugeDigitPos[side][i].x - off;
+                x = sTimerDigitPos[side][i].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
-                SpriteHandle_SetPos(sprites[3 - i], x, sGaugeDigitPos[side][i].y);
+                SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i].y);
                 SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
             SpriteHandle_SetActiveFlag(sprites[1], 1);
             SpriteHandle_SetActiveFlag(sprites[2], 1);
-        } else if (low) {
+        } else if (lastSeconds) {
             int d = Fraction_GetDigit((int)v, 0);
             if (d != lastDigit) {
                 mark->Start(d);
@@ -277,16 +281,16 @@ void clTimDisp::Update() {
         } else {
             for (i = 0; i < 2; i++) {
                 int d = Fraction_GetDigit((int)v, i);
-                x = sGaugeDigitPos[side][i + 3].x - off;
+                x = sTimerDigitPos[side][i + 3].x - off;
                 SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
-                SpriteHandle_SetPos(sprites[3 - i], x, sGaugeDigitPos[side][i + 3].y);
+                SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i + 3].y);
                 SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
             SpriteHandle_SetActiveFlag(sprites[1], 0);
             SpriteHandle_SetActiveFlag(sprites[2], 1);
         }
     }
-    if (!low) {
+    if (!lastSeconds) {
         mark->Hide();
     }
     mark->Update();
@@ -299,6 +303,6 @@ void clTimDisp::Draw() {}
 
 void clTimDisp::SetDelay(int n) {
     if (state < STATE_SLIDE_OUT) {
-        id = n + 1;
+        hideTimer = n + 1;
     }
 }

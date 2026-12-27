@@ -39,7 +39,8 @@ extern "C" {
 #include "game/UISeHelpers.h"
 #include "game/FlowPanel.h"
 }
-static inline unsigned char IsCreditOnly() {
+/* 1 when the card can be bought now: free play, or enough coins are in. */
+static inline unsigned char CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
@@ -50,8 +51,8 @@ static inline unsigned char IsCreditOnly() {
 }
 
 clMnCardT01::clMnCardT01(int id)
-    : clMnCardT0Interface(id), resumeState(STATE_MAIN), creditOnly(0), retries(0), coins(CreditMgr_GetCoinCount(0, -1)),
-      creditOnlyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
+    : clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0), coins(CreditMgr_GetCoinCount(0, -1)),
+      readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
       prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
     InputState *in;
     int jp;
@@ -110,7 +111,7 @@ extern "C" clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id);
 void clMnCardT01::Finish() { delete this; }
 void clMnCardT01::Select() {
     InputState *input;
-    unsigned char creditOnly;
+    unsigned char creditReady;
     input = MenuInput_Get();
     int result = detail->Choice();
     bool ready = result == 0;
@@ -128,23 +129,23 @@ void clMnCardT01::Select() {
         timer = g_cardMenuRetryTimeouts[1] + 1;
     }
     this->coins = coins;
-    creditOnly = IsCreditOnly();
-    if (creditOnly && this->creditOnly != creditOnly && !creditOnlyShown && cursor > 0) {
+    creditReady = CardCreditReady();
+    if (creditReady && this->creditReady != creditReady && !readyShown && cursor > 0) {
         fader->Set(0, 15, 15);
-        creditOnlyShown = 1;
+        readyShown = 1;
         state = STATE_CHOOSE_YES;
         resumeState = STATE_MAIN;
     }
     if (input->held == 1) {
         if (cursor == 0) {
-            if (creditOnly) {
+            if (creditReady) {
                 if (CreditMgr_GetCoinsNeeded(2) <= 0) {
                     goto purchase;
                 }
             } else {
                 CoinCounter_Show(counter);
                 state = STATE_WAIT_PROMPT;
-                if (!creditOnly && !ready) {
+                if (!creditReady && !ready) {
                     if (retries < 1) {
                         retries++;
                         timer = g_cardMenuRetryTimeouts[1] + 1;
@@ -177,7 +178,7 @@ void clMnCardT01::Select() {
             ChoicePanel_Close(detail);
         }
     }
-    this->creditOnly = creditOnly;
+    this->creditReady = creditReady;
     return;
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
@@ -244,15 +245,15 @@ void clMnCardT01::Update() {
                 timer = g_cardMenuRetryTimeouts[1] + 1;
             }
             this->coins = coins;
-            unsigned char credit;
+            unsigned char ready;
             if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
-                credit = 1;
+                ready = 1;
             } else if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) == 0) {
-                credit = 1;
+                ready = 1;
             } else {
-                credit = 0;
+                ready = 0;
             }
-            creditOnly = credit;
+            creditReady = ready;
             state = STATE_MAIN;
         }
         break;

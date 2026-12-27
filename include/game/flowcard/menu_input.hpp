@@ -4,7 +4,7 @@
 /* Small helpers of the card flow and the name entry: the menu input, a colour
  * and the countdown display. Used by clFlowCard.cpp and
  * clCSSceneAccoladeTA.cpp; the includer declares g_pInputState and
- * g_flowCardFader first. */
+ * g_timerDisp first. */
 #include "game/singleton.h"
 #include "game/types/InputState.h"
 #include "game/types/clTimerDisp.h"
@@ -37,7 +37,7 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 }
 
 static inline clTimerDisp *GetFader() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
+    return g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
 }
 
 #endif /* GAME_FLOWCARD_MENU_INPUT_HPP */

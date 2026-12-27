@@ -435,7 +435,7 @@ template <class T> static inline T *PresentOrNull(T *p) {
 clCGameYI::clCGameYI() {
     RaceGame_InitManagers(); SetReverseRoundFlag(0);
     env=new CourseEnvironment;
-    lights=HSD_LObjLoadDesc(GetCourseDataPtr());
+    lights=HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
     RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);

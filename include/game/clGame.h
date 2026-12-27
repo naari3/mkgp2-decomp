@@ -20,7 +20,7 @@ extern "C" {
 
 struct CharacterData *GetCharacterDataEntry(int id);
 const char *GetCollisionFilename(void);
-void *GetCourseBgmEntry(void);
+void *GetCourseItemBoxes(void);
 struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
@@ -108,7 +108,7 @@ extern struct KartDriver *g_playerRenderObj;
 extern struct clShadow *g_raceCamera;
 extern int g_raceCounter;
 extern unsigned char g_raceEnded;
-extern unsigned char g_rendererGateFlag;
+extern unsigned char g_raceTimerOn;
 extern int g_reverseRoundFlag;
 extern int g_roundIndex;
 extern unsigned char g_roundItemChoices[3];
@@ -141,7 +141,7 @@ extern unsigned char g_cardUse;
 extern int g_courseObjectLap;
 extern struct clCamera *g_courseScene3D;
 extern unsigned char g_lakituDropStarted;
-extern int g_raceFrameCounterLo2digits;
+extern int g_battleRouletteCounter;
 #ifdef __cplusplus
 }
 #endif
@@ -162,7 +162,7 @@ const char *DebugOverlay_GetDaytimeLabel(int i);
 const char *DebugOverlay_GetLongRoundLabel(int i);
 const char *GetCharacterName(int i);
 struct CoinSpawn *GetCoinSpawnTable(void);
-void *GetCourseBgmFilePath(void);
+void *GetCourseAutoDrivePath(void);
 void PlayerData_ApplyItemUnlockById(int id);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);
 struct RankEntry *RaceResult_GetRankEntry(int i);

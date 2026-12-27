@@ -2486,7 +2486,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_longRoundFlag = 1;
     g_courseVariantIdx = 0;
     env = new CourseEnvironment;
-    lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
+    lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseLightDesc());
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
     Frame_SetHook(0, camera);
     g_raceCamera = camera;

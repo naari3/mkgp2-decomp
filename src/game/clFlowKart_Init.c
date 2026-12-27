@@ -36,9 +36,10 @@ const int g_kartEnhancedSecondLevelMileage[13] = {
     0x00000726, 0x0000088E, 0x000009F6, 0x0000079E, 0x00000A6E, 0x00000816,
     0x0000097E,
 };
-/* texture index per character */
-extern const int g_characterKartTextureIndex[13];
-const int g_characterKartTextureIndex[13] = {
+/* weight class per character (0 light .. 3 heavy, by the values: Toad, Ms.
+ * Pac-Man and Mametchi 0; Wario, Bowser and DK 3), the text 0x95 + class */
+extern const int g_characterWeightClass[13];
+const int g_characterWeightClass[13] = {
     0x00000002, 0x00000002, 0x00000003, 0x00000001, 0x00000003, 0x00000000,
     0x00000003, 0x00000001, 0x00000002, 0x00000000, 0x00000001, 0x00000002,
     0x00000000,
@@ -174,20 +175,20 @@ clFlowKart::clFlowKart() {
     }
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
-    texture = new TextManager;
-    texture->SetTexture(GetLangText(g_characterKartTextureIndex[g_characterId] + 0x95, -1));
-    texture->SetPos(80.0f, 347.0f);
-    texture->advance = !isEnglishVersion() ? -2.0f : -2.5f;
-    resource.resId = 0x1d5c;
-    resource.scaleX = 0.7f;
-    resource.scaleY = 0.7f;
-    resource.flag = 1;
-    resource.x = 330.0f;
-    resource.y = 192.0f;
-    resource.z = 1.0f;
+    classText = new TextManager;
+    classText->SetTexture(GetLangText(g_characterWeightClass[g_characterId] + 0x95, -1));
+    classText->SetPos(80.0f, 347.0f);
+    classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
+    enhancedMark.resId = 0x1d5c;
+    enhancedMark.scaleX = 0.7f;
+    enhancedMark.scaleY = 0.7f;
+    enhancedMark.flag = 1;
+    enhancedMark.x = 330.0f;
+    enhancedMark.y = 192.0f;
+    enhancedMark.z = 1.0f;
     character = g_characterId;
     if (GetCoinMilage(&g_playerData) < g_kartEnhancedSecondLevelMileage[character]) {
-        resource.SetColor(-256);
+        enhancedMark.SetColor(-256);
     }
     InitRumbleController(1);
 }
@@ -208,8 +209,8 @@ clFlowKart::~clFlowKart() {
     delete sprites[3];
     delete sprites[4];
     delete sprites[5];
-    if (texture != 0) {
-        MemoryManager_TimedFree(texture);
+    if (classText != 0) {
+        MemoryManager_TimedFree(classText);
     }
     ReleaseResource(0x167F);
 }
@@ -347,9 +348,9 @@ void clFlowKart::Draw() {
         SprSlot_Create(g_kartSelectCharaSprites[g_characterId], 4, 0, 0, 0);
         SprSlot_SetPos(186.0f, 192.0f);
         SprSlot_Commit();
-        TextRenderer_Draw(TextRenderer_GetInstance(), texture, 5);
+        TextRenderer_Draw(TextRenderer_GetInstance(), classText, 5);
         if (selection == 1) {
-            SpriteHandle_DrawOnce(&resource, 5);
+            SpriteHandle_DrawOnce(&enhancedMark, 5);
         }
     }
     if (sprites[0] != 0) {

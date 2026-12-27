@@ -21,7 +21,7 @@ void Jyugemu_Flag_Render(void *);
 void Jyugemu_ReverseFlag_Render(void *);
 void AISystem_RenderAll(void *, int);
 void CollisionMgr_Render(void *);
-void SoundDirection_DebugDraw();
+void AutoDrive_DebugDraw();
 struct KartDriver *RaceSlot_GetDriverPtr(int);
 void KartItem_UpdateHomingMarker(struct KartDriver *);
 int KartItem_DrawHomingMarker(struct KartDriver *);

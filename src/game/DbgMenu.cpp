@@ -1244,7 +1244,7 @@ void clHidaka_test02::UpdateCamera()
         Vec3_Copy(&this->c, &this->target);
         Vec3_Copy(&this->a, &this->pos);
         Vec3_Copy(&this->b, &this->pos);
-        clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
+        clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
         this->inited = 1;
     }
     if (this->next) {

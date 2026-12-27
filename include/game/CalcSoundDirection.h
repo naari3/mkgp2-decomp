@@ -11,10 +11,10 @@ struct PathManager;
 extern "C" {
 #endif
 
-float CalcSoundDirection(struct KartDriver *render, struct PathManager *path, float *steer, int flag);
-void CourseBgm_Free(void);
-void CourseBgm_Load(void);
-void SoundDirection_DebugDraw(void);
+float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, float *outAccel, int index); /* returns the steering */
+void AutoDrivePath_Free(void);
+void AutoDrivePath_Load(void);
+void AutoDrive_DebugDraw(void);
 
 #ifdef __cplusplus
 }

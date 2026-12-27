@@ -410,10 +410,10 @@ void clRecDisp::Update() {
     default:
         return;
     }
-    if (id > 0) {
-        id--;
-        if (id <= 0) {
-            id = 0;
+    if (hideTimer > 0) {
+        hideTimer--;
+        if (hideTimer <= 0) {
+            hideTimer = 0;
             state = STATE_SLIDE_OUT;
             slide->Set(0.0f, 220.0f, 7);
             if (main.get()) {
@@ -475,6 +475,6 @@ void clRecDisp::Draw() {
 }
 void clRecDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
-        id = delay + 1;
+        hideTimer = delay + 1;
     }
 }

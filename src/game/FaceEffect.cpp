@@ -62,7 +62,7 @@ static const int kNameRes[13] = {
     0xC35, /* CHARA_WALUIGI */
     0xC39 /* CHARA_MAMETCH */
 };
-static const int kFlagRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
+static const int kPhotoRes[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
 static const int kEmblemRes[4] = {0xC24, 0xC25, 0xC26, 0xC27};
 static const int kModeRes[10] = {
     0xC66, 0xC66, 0xC68, 0xC69, 0xC6B, 0xC6A, 0xC67, 0xC63, 0xC65, 0xC64
@@ -176,7 +176,7 @@ static inline int EmblemResOf(int slot) {
     return kEmblemRes[slot];
 }
 
-static inline int NameResOf(int chara, int slot, unsigned char useSlot) {
+static inline int NameResOf(int chara, int slot, unsigned char useSlotWins) {
     if ((slot < 0 || slot > 3) && slot != 6) {
         slot = 0;
     }
@@ -186,7 +186,7 @@ static inline int NameResOf(int chara, int slot, unsigned char useSlot) {
     if (slot >= 0 && slot <= 3) {
         int res = kNameRes[chara];
         int tier;
-        if (useSlot == 1) {
+        if (useSlotWins == 1) {
             tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);
         } else {
             tier = g_consecutiveWinsTier;
@@ -218,7 +218,7 @@ static inline unsigned char IsEmblemId(int id) {
 
 /* Same body as NameResOf; calling it instead keeps `res` in another
  * register, so the copy stays. */
-int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
+int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
     int res;
     if ((slot < 0 || slot > 3) && slot != 6) {
         slot = 0;
@@ -229,7 +229,7 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
     if (slot >= 0 && slot <= 3) {
         res = kNameRes[chara];
         int tier;
-        if (useSlot == 1) {
+        if (useSlotWins == 1) {
             tier = PCB_SLOT_WINS(PcbSlot_GetByIndex(slot), info.classes.half.wins);
         } else {
             tier = g_consecutiveWinsTier;
@@ -273,9 +273,9 @@ short FaceEffect_GetEmblemId(int idx) {
     return sEmblems[idx].id;
 }
 
-unsigned char FaceEffect_GetRes(int *flag, int *name, int *emblem, int slot, int chara, unsigned char useSlot) {
+unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, int chara, unsigned char useSlotWins) {
     unsigned char ok;
-    if (useSlot == 1) {
+    if (useSlotWins == 1) {
         if (!CameraAvailable_Get()) {
             ok = 0;
         } else if (CameraOff_Get() == 1) {
@@ -297,27 +297,27 @@ unsigned char FaceEffect_GetRes(int *flag, int *name, int *emblem, int slot, int
         ok = 1;
     }
     if (ok == 1 && slot != 6) {
-        *flag = kFlagRes[slot];
-        *name = NameResOf(chara, slot, useSlot);
+        *photo = kPhotoRes[slot];
+        *name = NameResOf(chara, slot, useSlotWins);
         *emblem = EmblemResOf(slot);
         return 1;
     }
     *emblem = -1;
     *name = -1;
-    *flag = -1;
+    *photo = -1;
     return 0;
 }
 
-unsigned char FaceEffect_GetSlotRes(int *flag, int *name, int *emblem, int slot, int chara) {
+unsigned char FaceEffect_GetSlotRes(int *photo, int *name, int *emblem, int slot, int chara) {
     if (IsSlotActive(slot) == 1) {
-        *flag = kFlagRes[slot];
+        *photo = kPhotoRes[slot];
         *name = NameResOf(chara, slot, 1);
         *emblem = EmblemResOf(slot);
         return 1;
     }
     *emblem = -1;
     *name = -1;
-    *flag = -1;
+    *photo = -1;
     return 0;
 }
 

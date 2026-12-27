@@ -2015,7 +2015,7 @@ void clCSSceneCoinMilage::StateNext() {
                     found = 1;
                     break;
                 }
-                if (CardReward_PickForCategory(g_characterId) > 0) {
+                if (CardReward_PickForCharacter(g_characterId) > 0) {
                     found = 1;
                     break;
                 }

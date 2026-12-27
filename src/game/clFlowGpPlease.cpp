@@ -200,7 +200,7 @@ int clFlowGpPlease::Poll() {
         RaceSlot_SetItemSlotByte(slot, 0, g_roundItemChoices[0]);
         RaceSlot_SetItemSlotByte(slot, 1, g_roundItemChoices[1]);
         RaceSlot_SetItemSlotByte(slot, 2, g_roundItemChoices[2]);
-        g_rendererGateFlag = 1;
+        g_raceTimerOn = 1;
         g_playerData.variant = g_characterId;
         next = FLOW_FINISHED;
         MenuInput_SetEnabled(0);

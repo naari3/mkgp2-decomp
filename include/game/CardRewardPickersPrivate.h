@@ -28,7 +28,7 @@ extern int g_cardRewardItem;
 #include "game/CardReward.h"
 int CardSnapshot_ResolveCommonItems(void **cards);
 extern int g_cardRewardPicked;
-extern int g_cardRewardCategoryItems[65];
+extern int g_cardRewardCharaItems[65];
 extern int g_ccClass;
 extern int g_cardRewardCommonItems;
 extern int g_cardRewardRandomItem;

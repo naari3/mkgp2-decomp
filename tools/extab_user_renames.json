@@ -8314,7 +8314,7 @@
     "modelName25": "global:modelName25",
     "selectModels": "global:lbl_8039B14C",
     "selectScale": "global:selectScale",
-    "characterAnims": "global:characterAnims",
+    "characterCaptions": "global:characterCaptions",
     "statAnims": "global:statAnims",
     "__ct__6SpriteFiiff": "SpriteAnim_Create",
     "__nw__FUl": "Alloc",

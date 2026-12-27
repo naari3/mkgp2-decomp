@@ -159,7 +159,7 @@ extern void GXSetTevKColor(int id, GXColor color);
 #include "sysdolphin/baselib/state.h"
 int g_tevKColorIds[4] = { 0, 1, 2, 3 }; /* GX_KCOLOR0..3 */
 
-static const int id2[3] = { 1, 2, 3 }; /* GX_TEVREG0..2 */
+static const int kTevColorRegs[3] = { 1, 2, 3 }; /* GX_TEVREG0..2 */
 
 /* Game-side copy of sysdolphin's HSD_TExpSetReg (texp.c), built in extlib.cpp. */
 void GXChannel_PushChannelColors(TECnst *clist)
@@ -288,7 +288,7 @@ void GXChannel_PushChannelColors(TECnst *clist)
         }
         for (i = 4; i < 7; i++) {
             if (changed & (1 << i)) {
-                GXSetTevColor(id2[i - 4], reg[i]);
+                GXSetTevColor(kTevColorRegs[i - 4], reg[i]);
             }
         }
         HSD_StateInvalidate(0x10);

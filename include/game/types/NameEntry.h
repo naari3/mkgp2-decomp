@@ -6,7 +6,7 @@
  * game/flowcard/name_entry.hpp; clCSSceneAccoladeTA.cpp creates one).
  * Declare before including: OwnedSprite (std::auto_ptr<Sprite>), FadeObj
  * (nsMenuUtil::clMenuNode), and for the inline destructor SetInput,
- * g_flowCardFader and SetRumbleOutput. */
+ * g_timerDisp and SetRumbleOutput. */
 #include "game/types/KeyBoard.h"
 
 extern "C" int Glyph_GetLargeResource(unsigned short code);
@@ -113,9 +113,9 @@ struct NameEntry {
             }
         }
         SetInput(0);
-        if (g_flowCardFader != 0) {
-            delete g_flowCardFader;
-            g_flowCardFader = 0;
+        if (g_timerDisp != 0) {
+            delete g_timerDisp;
+            g_timerDisp = 0;
         }
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);

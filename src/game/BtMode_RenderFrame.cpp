@@ -87,7 +87,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             LapBannerScene_RenderIfActive(self->lapBanner);
             self->environment->RenderObjects_Timed();
             self->environment->RenderSubsystemPass2_Timed();
-            SoundDirection_DebugDraw();
+            AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();

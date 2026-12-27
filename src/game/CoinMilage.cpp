@@ -326,7 +326,7 @@ void CheckCoinMilestones(PlayerData *playerData, int add) {
         if (mileage >= m->threshold) {
             if (m->type == 1) {
                 int id;
-                CardReward_PickForCategory(g_characterId);
+                CardReward_PickForCharacter(g_characterId);
                 id = CardReward_GetPicked();
                 if (id < 0) {
                     id = 0;

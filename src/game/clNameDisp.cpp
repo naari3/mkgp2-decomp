@@ -193,8 +193,8 @@ void clNoDisp::Update() {
     default:
         return;
     }
-    if (id > 0 && --id <= 0) {
-        id = 0;
+    if (hideTimer > 0 && --hideTimer <= 0) {
+        hideTimer = 0;
         state = STATE_SLIDE_OUT;
         slide->Set(0.0f, 220.0f, 7);
     }
@@ -218,7 +218,7 @@ void clNoDisp::Draw() {}
 
 void clNoDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
-        id = delay + 1;
+        hideTimer = delay + 1;
     }
 }
 
@@ -299,9 +299,9 @@ void clNameDisp::Update() {
     case STATE_SHOWN:
         break;
     }
-    if (id > 0) {
-        if (--id <= 0) {
-            id = 0;
+    if (hideTimer > 0) {
+        if (--hideTimer <= 0) {
+            hideTimer = 0;
             state = STATE_SLIDE_OUT;
             slide->Set(0.0f, 220.0f, 7);
         }
@@ -368,6 +368,6 @@ static void *ProbeCounter() {
 
 void clNameDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
-        id = delay + 1;
+        hideTimer = delay + 1;
     }
 }

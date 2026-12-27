@@ -21,7 +21,7 @@ static const float displayScale[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
 static const char *const demoModels[13] = { "kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_pacman.dat", "kart_demo_waluigi.dat", "kart_demo_peach.dat", "kart_demo_yoshi.dat", "kart_demo_monster.dat", "kart_demo_mametch.dat", "kart_demo_mspacman.dat", "kart_demo_kinopio.dat", "kart_demo_wario.dat", "kart_demo_donkey.dat", "kart_demo_koopa.dat" };
 static const char *const selectModels[13] = { "select_mario.dat", "select_luigi.dat", "select_pacman.dat", "select_waluigi.dat", "select_peach.dat", "select_yoshi.dat", "select_monster.dat", "select_mametch.dat", "select_mspacman.dat", "select_kinopio.dat", "select_wario.dat", "select_donkey.dat", "select_koopa.dat" };
 static const float selectScale[3] = { 3.6f, 0.0f, 0.0f };
-static const short characterAnims[14] = { 7486, 7487, 7488, 7489, 7490, 7491, 7492, 7493, 7494, 7495, 7496, 5785, 5786, 0 };
+static const short characterCaptions[14] = { 7486, 7487, 7488, 7489, 7490, 7491, 7492, 7493, 7494, 7495, 7496, 5785, 5786, 0 };
 static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
 
 extern "C" {
@@ -116,7 +116,7 @@ FrameParam g_charaFrameParams[13] = {
     { 0x16A7, 0x16A8, 0x168B, 0, 0, 40.0f, 492.0f, 204.0f },
 };
 
-float g_tierCursorPosTable[13][2] = {
+float g_charaArrowPos[13][2] = {
     { 82.0f, 135.0f }, { 146.0f, 135.0f }, { 210.0f, 135.0f }, { 274.0f, 135.0f },
     { 338.0f, 135.0f }, { 402.0f, 135.0f }, { 466.0f, 135.0f }, { 115.0f, 203.0f },
     { 179.0f, 203.0f }, { 243.0f, 203.0f }, { 314.0f, 203.0f }, { 378.0f, 203.0f },
@@ -283,8 +283,8 @@ clFlowChara::clFlowChara() {
     }
     if (leftArrow != 0) {
         Sprite *spr = leftArrow;
-        float x = g_tierCursorPosTable[selection][0];
-        float y = g_tierCursorPosTable[selection][1];
+        float x = g_charaArrowPos[selection][0];
+        float y = g_charaArrowPos[selection][1];
 
         spr->x = x;
         spr->y = y;
@@ -292,8 +292,8 @@ clFlowChara::clFlowChara() {
     }
     if (rightArrow != 0) {
         Sprite *spr = rightArrow;
-        float x = 100.0f + g_tierCursorPosTable[selection][0];
-        float y = g_tierCursorPosTable[selection][1];
+        float x = 100.0f + g_charaArrowPos[selection][0];
+        float y = g_charaArrowPos[selection][1];
 
         spr->x = x;
         spr->y = y;
@@ -400,8 +400,8 @@ clFlowChara::~clFlowChara() {
 
 int clFlowChara::Update()
 {
-    struct SoundIds { short ids[13]; };
-    SoundIds soundCopy = *(const SoundIds*)characterAnims;
+    struct CaptionIds { short ids[13]; };
+    CaptionIds captions = *(const CaptionIds*)characterCaptions;
     RumbleUpdate();
     if (this->pending) { ++this->state; this->pending = 0; }
     ++this->frame;
@@ -458,7 +458,7 @@ int clFlowChara::Update()
         }
         if (this->frame == 13) {
             this->SetFrameSprite(0, 0x169, 16, 0.7f);
-            FlowCaption_Open(13, 0, soundCopy.ids[this->selection]);
+            FlowCaption_Open(13, 0, captions.ids[this->selection]);
         }
         if (this->frame == 22) {
             this->header = new Sprite(0x16A, 1, 0);
@@ -506,12 +506,12 @@ int clFlowChara::Update()
                 this->SetFrameSprite(previous, 0x168, -1, 0.7f);
                 this->SetFrameSprite(this->selection, 0x1E, -1, 1.0f);
                 this->SetupCharacterDisplay(this->GetFrameIdxFromVisualIdx(this->selection));
-                FlowCaption_SetValue(soundCopy.ids[this->selection]); PlaySelectChangeSE();
+                FlowCaption_SetValue(captions.ids[this->selection]); PlaySelectChangeSE();
             if (this->leftArrow) {
-                this->leftArrow->SetPos(g_tierCursorPosTable[this->selection][0], g_tierCursorPosTable[this->selection][1]);
+                this->leftArrow->SetPos(g_charaArrowPos[this->selection][0], g_charaArrowPos[this->selection][1]);
             }
             if (this->rightArrow) {
-                this->rightArrow->SetPos(100.0f + g_tierCursorPosTable[this->selection][0], g_tierCursorPosTable[this->selection][1]);
+                this->rightArrow->SetPos(100.0f + g_charaArrowPos[this->selection][0], g_charaArrowPos[this->selection][1]);
             }
             }
         }
@@ -536,8 +536,8 @@ int clFlowChara::Update()
         break;
     case STATE_CLOSE:
         if (this->frame == 14) {
-            if (this->result == FLOW_KART) FlowCaption_Decide(soundCopy.ids[this->selection]);
-            else FlowCaption_Close(soundCopy.ids[this->selection]);
+            if (this->result == FLOW_KART) FlowCaption_Decide(captions.ids[this->selection]);
+            else FlowCaption_Close(captions.ids[this->selection]);
             delete this->owner;
             delete this->lightList;
             this->owner = 0; this->lightList = 0; this->display = 0;

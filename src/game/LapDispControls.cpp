@@ -110,10 +110,10 @@ void clLapDisp::Update() {
     case STATE_SHOWN:
         break;
     }
-    if (id > 0) {
-        id--;
-        if (id <= 0) {
-            id = 0;
+    if (hideTimer > 0) {
+        hideTimer--;
+        if (hideTimer <= 0) {
+            hideTimer = 0;
             state = STATE_SLIDE_OUT;
             fade->Set(0.0f, -220.0f, 7);
         }
@@ -140,6 +140,6 @@ void clLapDisp::IsDone() {
 }
 void clLapDisp::SetTimeout(int time) {
     if (state < STATE_SLIDE_OUT) {
-        id = time + 1;
+        hideTimer = time + 1;
     }
 }

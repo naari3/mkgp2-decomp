@@ -186,10 +186,10 @@ struct clCSSceneNextRace : clSceneInterface {
     unsigned char pad11[3];
     /* phase: the title slides in, the credit fades in, the yes/no window
      * asks, everything slides out, then done. */
-    enum Phase { PHASE_TITLE_IN, PHASE_CREDIT_IN, PHASE_ASK, PHASE_LEAVE, PHASE_DONE = 99 };
+    enum Phase { PHASE_TITLE_IN, PHASE_INFO_IN, PHASE_ASK, PHASE_LEAVE, PHASE_DONE = 99 };
     int phase;
     float timer;
-    unsigned char service;
+    unsigned char cardRw;  /* card reader usable: without it no reward item is picked or shown */
     unsigned char pad1D[3];
     int cup, round;  /* the next race (RoundResult) */
     int course, variant;  /* from CupRoundTable; -1 without the table */
@@ -212,8 +212,8 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     active = 0;
     phase = PHASE_TITLE_IN;
     timer = 0.0f;
-    service = 1;
-    if (!CardRwAvailable_Get() || CardRwOff_Get() == 1) service = 0;
+    cardRw = 1;
+    if (!CardRwAvailable_Get() || CardRwOff_Get() == 1) cardRw = 0;
     cup = RoundResult_GetInstance()->nextCup;
     round = RoundResult_GetInstance()->nextRound;
     course = -1;
@@ -226,7 +226,7 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
         item = CardReward_Pick(cup, round);
         if (item <= 0 || item >= 0x115) {
             item = 0;
-        } else if (service == 0) {
+        } else if (cardRw == 0) {
             item = 0;
         }
         CupRoundTable_Destroy();
@@ -243,10 +243,10 @@ clCSSceneNextRace::~clCSSceneNextRace() {
     if (panel) delete panel;
     DestroyRumbleController();
 }
-static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
+static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
     Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant), 0);
     Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1), Course_GetName(s->cup, s->course, -1));
-    if (s->service && s->item != 0) {
+    if (s->cardRw && s->item != 0) {
         int special = (s->item >= 159) ? 1 : 0;
         int descriptor = Item_GetTier(s->item);
         Item_GetOverlayIcon(s->item);
@@ -269,12 +269,12 @@ void clCSSceneNextRace::Update() {
     switch (phase) {
     case PHASE_TITLE_IN:
         Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, 0x8a9, 0);
-        if (timer >= 30.0f) { phase = PHASE_CREDIT_IN; timer = 0.0f; }
+        if (timer >= 30.0f) { phase = PHASE_INFO_IN; timer = 0.0f; }
         break;
-    case PHASE_CREDIT_IN:
+    case PHASE_INFO_IN:
         {
             t = timer / 30.0f;
-            DrawCredit162(this, t);
+            DrawNextRaceInfo(this, t);
         }
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (timer >= 30.0f) {
@@ -288,7 +288,7 @@ void clCSSceneNextRace::Update() {
         break;
     case PHASE_ASK:
         {
-            DrawCredit162(this, 1.0f);
+            DrawNextRaceInfo(this, 1.0f);
         }
         Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
         if (panel) {
@@ -298,7 +298,7 @@ void clCSSceneNextRace::Update() {
         break;
     case PHASE_LEAVE: {
         t = timer / 30.0f;
-        DrawCredit162(this, 1.0f - t);
+        DrawNextRaceInfo(this, 1.0f - t);
         Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, 0x8a9, 0);
         if (timer >= 30.0f) { phase = PHASE_DONE; timer = 0.0f; }
         break;

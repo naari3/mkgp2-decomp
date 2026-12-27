@@ -14,8 +14,8 @@
 struct Checkpoint163 { int pad0; float x, y, z; };
 
 extern "C" {
-extern int g_raceFrameCounterLo2digits, g_finalRacePosition, g_raceResultCode;
-extern unsigned char g_raceEnded, g_rendererGateFlag, g_finalLapBannerShown, g_lapChangePending;
+extern int g_battleRouletteCounter, g_finalRacePosition, g_raceResultCode;
+extern unsigned char g_raceEnded, g_raceTimerOn, g_finalLapBannerShown, g_lapChangePending;
 extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
 extern const float g_attractFadeFrames;
 extern const Vec demoZero1, demoZero2;
@@ -23,7 +23,7 @@ extern Vec g_playDemoEye, g_playDemoInterest;
 int BattleRoulette_TickAndGetCounter();
 #include "game/clGame.h"
 struct KartDriver;
-float CalcSoundDirection(struct KartDriver *, struct PathManager *, float *, int);
+float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, int);
 int KartMovement_GetCurrentItemId(struct KartDriver *);
 unsigned char IsRaceStarted();
 #include "game/car.h"

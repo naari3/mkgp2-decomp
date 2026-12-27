@@ -57,8 +57,8 @@ struct InputManager;
 #include "game/InputMgr.h"
 }
 
-static inline clTimerDisp *ItemMsg_Get() {
-    return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
+static inline clTimerDisp *TimerDisp_Get() {
+    return g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
 }
 
 /* Free play, or no more coins needed for one more race. */
@@ -216,7 +216,7 @@ void clRsContinueTaskBT::Select() {
     ready = HasEnoughCredit();
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
-    ItemMsg_Get()->SetTime(timeLeft);
+    TimerDisp_Get()->SetTime(timeLeft);
     if (timeLeft > 0.5f && ready && creditReady != ready && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
@@ -333,7 +333,7 @@ void clRsContinueTaskBT::Update() {
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);
-        ItemMsg_Get()->SetTime(timeLeft);
+        TimerDisp_Get()->SetTime(timeLeft);
         if (waiter->CountFlagged() == 0 && waiting == 0) {
             waiting = 1;
             unused38 = 0;
@@ -385,7 +385,7 @@ void clRsContinueTaskBT::Update() {
     case STATE_CLOSE:
         ChoicePanel_Close(detail);
         prompt.p->FadeOut();
-        ItemMsg_Get()->Reset();
+        TimerDisp_Get()->Reset();
         ItemDisplay_GetOrCreate()->Hide();
         state = STATE_FINISH;
         break;

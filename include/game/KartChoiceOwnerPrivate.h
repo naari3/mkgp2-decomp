@@ -14,13 +14,13 @@ public:
     int layer;
     int sprites[4];
     float x, y;
-    int variant, resource, value, texture, alias;
+    int variant, resource, value, texture, photo;
     float scale;
     clFaceRank(KartDriver *, int);
 };
 extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
-extern const float g_kartChoicePos[2][2];
+extern const float g_faceRankHudPos[2][2];
 unsigned char PreloadResource(int id);
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
@@ -36,7 +36,7 @@ unsigned char Sci2Card_IsCardInReader();
 #include "game/clGame.h"
 #include "game/FaceEffect.h"
 int KartSlot_GetHitFaceVariant(KartDriver *);
-void KartChoiceOwner_UpdateChoice(clFRnkDisp *);
+void clFRnkDisp_UpdateReaction(clFRnkDisp *);
 void clFaceRank_Draw(clFaceRank *);
 }
 #endif

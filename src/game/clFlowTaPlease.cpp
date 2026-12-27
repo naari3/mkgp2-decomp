@@ -344,7 +344,7 @@ static inline void EnterRace(int seed) {
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
     InitPlayerSlot(seed, g_characterId);
-    g_rendererGateFlag = 1;
+    g_raceTimerOn = 1;
     ((PlayerCharacterView *)&g_playerData)->SetCharacter(g_characterId);
     FlowCoinDisplay_Show(-1);
 }
