@@ -4,7 +4,7 @@
 extern "C" {
 #include "game/DisplayContext.h"
 #include <game/DebugTextPrivate.h>
-#include <game/DisplayContextFlushPrivate.h>
+#include <dolphin/gx.h>
 #include "game/types/DisplayContext.h"
 
 /* The boot code's console (BootDispatcher, PCBCheck, the card screens use
@@ -15,28 +15,23 @@ DisplayContext *g_displayContext;
 static const unsigned short sDebugColors[] = {
     0x000F, 0x00FF, 0x0F0F, 0x0FFF, 0xF00F, 0xF0FF, 0xFF0F, 0xFFFF, 0x888F
 };
-static const DebugVtxDesc sDebugVtxDesc[] = {
-    {9, 1}, {11, 2}, {13, 1}, {255, 1}
+/* Glyph vertices: s16 position, a colour index into sDebugColors, s16
+ * texture coordinates. */
+static const GXVtxDescList sDebugVtxDesc[] = {
+    {GX_VA_POS, GX_DIRECT}, {GX_VA_CLR0, GX_INDEX8}, {GX_VA_TEX0, GX_DIRECT}, {GX_VA_NULL, GX_DIRECT}
 };
-static const DebugVtxFmt sDebugVtxFmt[] = {
-    {9, 0, 3, 0}, {11, 1, 3, 0}, {13, 1, 3, 0}, {255, 1, 3, 0}
+static const GXVtxAttrFmtList sDebugVtxFmt[] = {
+    {GX_VA_POS, GX_POS_XY, GX_S16, 0},
+    {GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA4, 0},
+    {GX_VA_TEX0, GX_TEX_ST, GX_S16, 0},
+    {GX_VA_NULL, GX_POS_XYZ, GX_S16, 0}
 };
-
-#include <dolphin/gx/GXStruct.h>
-/* GX with int arguments: in C++ the SDK prototypes (dolphin/gx) take enum
- * types, which every argument here would need a cast for. */
-extern void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
-extern void GXInitTexObjLOD(void *, int, int, float, float, float, unsigned char, unsigned char, int);
-extern void GXLoadTexObj(void *, int);
-extern void GXBegin(int, int, unsigned short);
 
 static inline void EmitTextVertex(short x, short y, unsigned char color, short s, short t)
 {
-    *(volatile short *)0xCC008000 = x;
-    *(volatile short *)0xCC008000 = y;
-    *(volatile unsigned char *)0xCC008000 = color;
-    *(volatile short *)0xCC008000 = s;
-    *(volatile short *)0xCC008000 = t;
+    GXPosition2s16(x, y);
+    GXColor1x8(color);
+    GXTexCoord2s16(s, t);
 }
 
 /* One glyph as a textured quad. An ordinary function that its caller expands:
@@ -53,7 +48,7 @@ void DrawGlyph(DisplayContext *self, TextEntry *entry, int s, int t, int dx, int
     short x1 = self->font->cellWidth * entry->scale + x0;
     short y0 = entry->y + dy;
     short y1 = self->font->cellHeight * entry->scale + y0;
-    GXBegin(0x80, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     EmitTextVertex(x0, y0, color, s0, t0);
     EmitTextVertex(x1, y0, color, s1, t0);
     EmitTextVertex(x1, y1, color, s1, t1);
@@ -96,9 +91,9 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
             text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
             if (loaded != image) {
                 GXInitTexObj(&texture, image, self->font->sheetWidth, self->font->sheetHeight,
-                             self->font->sheetFormat, 0, 0, 0);
-                GXInitTexObjLOD(&texture, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-                GXLoadTexObj(&texture, 7);
+                             (GXTexFmt)self->font->sheetFormat, GX_CLAMP, GX_CLAMP, GX_FALSE);
+                GXInitTexObjLOD(&texture, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+                GXLoadTexObj(&texture, GX_TEXMAP7);
                 loaded = image;
             }
             DrawGlyph(self, entry, s, t, dx, dy);
@@ -109,33 +104,6 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
 }
 
 #include "game/types/mtx_fns.h"
-/* GX, as the C code called it (no prototypes in scope there). */
-void GXGetCullMode(int *mode);
-void GXGetProjectionv(float *p);
-void GXGetViewportv(float *vp);
-void GXGetScissor(unsigned int *l, unsigned int *t, unsigned int *w, unsigned int *h);
-void GXSetChanCtrl(int chan, int enable, int amb, int mat, int lights, int diff, int attn);
-void GXSetProjection(float (*m)[4], int type);
-void GXSetScissor(unsigned int l, unsigned int t, unsigned int w, unsigned int h);
-void GXLoadPosMtxImm(float (*m)[4], int id);
-void GXSetCurrentMtx(int id);
-void GXLoadTexMtxImm(float (*m)[4], int id, int type);
-void GXSetNumTexGens(int n);
-void GXSetCullMode(int mode);
-void GXSetZMode(int cmp, int func, int upd);
-void GXSetNumChans(int n);
-void GXSetNumTevStages(int n);
-void GXSetTevOp(int stage, int mode);
-void GXSetTevOrder(int stage, int coord, int map, int color);
-void GXSetBlendMode(int type, int src, int dst, int op);
-void GXClearVtxDesc(void);
-void GXSetVtxDescv(const void *list);
-void GXSetVtxAttrFmtv(int fmt, const void *list);
-void GXSetArray(int attr, void *base, int stride);
-void GXSetProjectionv(float *p);
-extern void GXSetViewport(float left, float top, float width, float height, float nearZ, float farZ);
-void GXSetTexCoordGen2(int dst, int func, int src, int mtx, int normalize, int postmtx);
-
 /* An accessor: read straight into `count`, the member takes the register the
  * target gives the loop's offset. */
 static inline int DisplayContext_EntryCount(DisplayContext *self) { return self->count; }
@@ -149,48 +117,51 @@ void DisplayContext_Flush(DisplayContext *self)
     int i;
 
     if (self->count > 0) {
-        GXGetCullMode(&self->cull);
+        /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
+         * GX enum header there would bring the SDK's libc into every unit
+         * that includes it, and some of them build with MSL's. */
+        GXGetCullMode((GXCullMode *)&self->cull);
         GXGetProjectionv(self->projection);
         GXGetViewportv(self->viewport);
-        GXGetScissor(&self->scissor[0], &self->scissor[1], &self->scissor[2], &self->scissor[3]);
+        GXGetScissor((u32 *)&self->scissor[0], (u32 *)&self->scissor[1], (u32 *)&self->scissor[2], (u32 *)&self->scissor[3]);
         font = self->font;
-        GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         C_MTXOrtho(projection, 0.0f, 480.0f, 0.0f,
                    640.0f, 0.0f, -100.0f);
-        GXSetProjection(projection, 1);
+        GXSetProjection(projection, GX_ORTHOGRAPHIC);
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f,
                       0.0f, 1.0f);
         GXSetScissor(0, 0, 640, 480);
         PSMTXIdentity(position);
-        GXLoadPosMtxImm(position, 0);
-        GXSetCurrentMtx(0);
+        GXLoadPosMtxImm(position, GX_PNMTX0);
+        GXSetCurrentMtx(GX_PNMTX0);
         PSMTXScale(texture, 1.0f / font->sheetWidth,
                    1.0f / font->sheetHeight, 1.0f);
-        GXLoadTexMtxImm(texture, 30, 1);
+        GXLoadTexMtxImm(texture, GX_TEXMTX0, GX_MTX2x4);
         GXSetNumTexGens(1);
-        GXSetTexCoordGen2(0, 1, 4, 30, 0, 125);
-        GXSetCullMode(2);
-        GXSetChanCtrl(4, 0, 1, 1, 1, 0, 2);
-        GXSetZMode(0, 7, 0);
+        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY);
+        GXSetCullMode(GX_CULL_BACK);
+        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_NONE, GX_AF_NONE);
+        GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
         GXSetNumChans(1);
         GXSetNumTevStages(1);
-        GXSetTevOp(0, 0);
-        GXSetTevOrder(0, 0, 7, 4);
-        GXSetBlendMode(1, 4, 5, 0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
         GXClearVtxDesc();
         GXSetVtxDescv(sDebugVtxDesc);
-        GXSetVtxAttrFmtv(0, sDebugVtxFmt);
-        GXSetArray(11, (void *)sDebugColors, 2);
+        GXSetVtxAttrFmtv(GX_VTXFMT0, sDebugVtxFmt);
+        GXSetArray(GX_VA_CLR0, (void *)sDebugColors, sizeof(sDebugColors[0]));
         count = DisplayContext_EntryCount(self);
         for (i = 0; i < count; i++) {
             TextRenderer_DrawEntry(self, &self->entries[i]);
         }
-        GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
+        GXSetChanCtrl(GX_COLOR0A0, GX_TRUE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
         GXSetScissor(self->scissor[0], self->scissor[1], self->scissor[2], self->scissor[3]);
         GXSetViewport(self->viewport[0], self->viewport[1], self->viewport[2],
                       self->viewport[3], self->viewport[4], self->viewport[5]);
         GXSetProjectionv(self->projection);
-        GXSetCullMode(self->cull);
+        GXSetCullMode((GXCullMode)self->cull);
         self->count = 0;
     }
 }
