@@ -2,8 +2,10 @@
 #include "game/types/CSAnimKey.h"
 C_REGION_BEGIN
 /*
- * 0x80144258..0x80144430: clCSPartsResultTimeNum, a two-model digit part on
- * the result screen built from one resource id.
+ * 0x80144258..0x80144430: clCSPartsResultTimeNum, one character of the
+ * time on the time-attack result board (clCSResultTA::digits): the sprite
+ * res held on screen, and a copy over it whose alpha pulses (0 to 0.8 and
+ * back, 20 frames each way).
  */
 C_REGION_END
 
