@@ -58,11 +58,11 @@ struct clMnCardT01 : clMnCardT0Interface {
         SAVE_WAIT_POPUP
     };
     int resumeState;
-    unsigned char creditOnly; char pad2D[3];
+    unsigned char creditReady; char pad2D[3];
     int retries;
     TextManager *texts;
     int coins;
-    unsigned char creditOnlyShown; char pad3D[3];
+    unsigned char readyShown; char pad3D[3];
     int lightTimer;
     CoinCounter *counter;
     ChoicePanel *detail;
