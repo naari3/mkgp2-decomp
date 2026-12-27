@@ -3491,3 +3491,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
   game/NamCamFlow.cpp -> game/clEzNamCam2.cpp
   game/ThinkBoxCreate.cpp -> game/clEnemyThinkBox.cpp
   game/CoinChallenge.cpp -> game/clCGameYI.cpp
+- 2026-12-27 lane 2: Item_MameBlock_HitKart: u14 is the blend toward the kart (u14.t) in step 1 and the vertical speed when it flies off (new ItemWorkCommon u14.vy) in step 2, not groundY. The mkgp2-pc patch for Item_MameBlock.c has the Vec3_Lerp line as context and needs u14.t there.

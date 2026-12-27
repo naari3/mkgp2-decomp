@@ -36,6 +36,7 @@ struct ItemWorkCommon {
         float spin;     /* shell pile piece: tumble speed */
         float height;   /* rising or falling: offset added to the position */
         float size;     /* Pooka: grows to 5; the scale is size times the ratio in u18 or u1C */
+        float vy;       /* flying off after a hit: vertical speed */
     } u14;
     /* 0x018 */ union {
         float f;

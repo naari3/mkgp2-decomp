@@ -123,7 +123,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         case 2:
             break;
         case 0:
-            state->u14.groundY = 0.0f;
+            state->u14.t = 0.0f;
             state->u18.lift = 11.0f;
             state->timers[0] = 20;
             state->u1C.gravity = 0.0f;
@@ -134,10 +134,10 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         }
         {
             float step, value;
-            value = state->u14.groundY;
+            value = state->u14.t;
             step = 0.2f;
-            state->u14.groundY = value + step;
-            if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
+            state->u14.t = value + step;
+            if (1.0f < state->u14.t) state->u14.t = 1.0f;
         }
         if (state->timers[0] == 0) state->u1C.gravity += -0.1f;
         {
@@ -149,7 +149,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         }
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
         joint.y += self->scale + (state->u18.lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);
-        Vec3_Lerp(&self->position, joint, self->position, state->u14.groundY);
+        Vec3_Lerp(&self->position, joint, self->position, state->u14.t);
         if (state->u18.lift <= 0.0f) {
             result = KartItem_QueryEffectStateFromIse(state->target);
             KartItem_ApplyEffectToTarget(self, state->target, result);
@@ -175,7 +175,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             case ITEMCOLL_NO_HIT:
                 Item_SetStep(self, 2);
                 state->u00.count = 1;
-                state->u14.groundY = state->u1C.gravity;
+                state->u14.vy = state->u1C.gravity;
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
             }
@@ -193,7 +193,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     case 2:
         switch (self->subStep) {
         case 0:
-            if (state->u00.count == 0) state->u14.groundY = 2.0f;
+            if (state->u00.count == 0) state->u14.vy = 2.0f;
             state->timers[0] = 10;
             self->subStep++;
             break;
@@ -209,8 +209,8 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 return;
             }
         }
-        state->u14.groundY += -0.1f;
-        state->anchor.y += state->u14.groundY;
+        state->u14.vy += -0.1f;
+        state->anchor.y += state->u14.vy;
         Vec3_Add_DestFirst(&self->position, &root, &state->anchor);
         break;
     }
