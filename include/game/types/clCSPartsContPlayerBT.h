@@ -12,7 +12,7 @@
 #endif
 #include "game/types/clCSPartsInerface.h"
 
-struct TeamIcon;
+struct SlotIcon;
 
 struct clCSPartsContPlayerBT : clCSPartsInerface {
     /* state: tracks the four cabinets' answers until BeginClose */
@@ -28,8 +28,8 @@ struct clCSPartsContPlayerBT : clCSPartsInerface {
     int frame;
     int timer;
     unsigned char closing;
-    int team[4];
-    TeamIcon *icons[4];
+    int slotState[4];
+    SlotIcon *icons[4];
     clCSPartsContPlayerBT();
     virtual ~clCSPartsContPlayerBT();
     virtual void Draw();

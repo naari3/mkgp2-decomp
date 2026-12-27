@@ -474,31 +474,31 @@ SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
     unused2C = 0;
     rot.Init();
     trans.Init();
-    a0.reset(new clEnemyHitNormal);
-    a1.reset(new clEnemyHitSmall);
-    a2.reset(new clEnemyHitMedium);
-    a3.reset(new clEnemyHitLarge);
-    a4.reset(new clEnemyHitFuttobi);
-    a5.reset(new clEnemyHitGaraga);
-    a6.reset(new clEnemyHitPress);
-    a7.reset(new clEnemyHitAir);
-    a8.reset(new clEnemyHitSlip);
-    a9.reset(new clEnemyHitTornado);
-    a10.reset(new clEnemyHitJump);
+    normal.reset(new clEnemyHitNormal);
+    small.reset(new clEnemyHitSmall);
+    medium.reset(new clEnemyHitMedium);
+    large.reset(new clEnemyHitLarge);
+    futtobi.reset(new clEnemyHitFuttobi);
+    garaga.reset(new clEnemyHitGaraga);
+    press.reset(new clEnemyHitPress);
+    air.reset(new clEnemyHitAir);
+    slip.reset(new clEnemyHitSlip);
+    tornado.reset(new clEnemyHitTornado);
+    jump.reset(new clEnemyHitJump);
     for (i = 0; i < 11; i++) {
         actions[i] = 0;
     }
-    actions[0] = a0.get();
-    actions[1] = a1.get();
-    actions[2] = a2.get();
-    actions[3] = a3.get();
-    actions[4] = a4.get();
-    actions[5] = a5.get();
-    actions[6] = a6.get();
-    actions[7] = a7.get();
-    actions[8] = a8.get();
-    actions[9] = a9.get();
-    actions[10] = a10.get();
+    actions[0] = normal.get();
+    actions[1] = small.get();
+    actions[2] = medium.get();
+    actions[3] = large.get();
+    actions[4] = futtobi.get();
+    actions[5] = garaga.get();
+    actions[6] = press.get();
+    actions[7] = air.get();
+    actions[8] = slip.get();
+    actions[9] = tornado.get();
+    actions[10] = jump.get();
     push[0] = 0.0f;
     push[1] = 0.0f;
     push[2] = 0.0f;
@@ -512,7 +512,7 @@ void SteerMgr::Update() {
     trans.Identity();
     if (state == POSTURE_AIR && !hold) {
         state = POSTURE_PRESS;
-        cur = a6.get();
+        cur = press.get();
         cur->Start(0);
         timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), savedItem);
         timer += 30;
@@ -621,7 +621,7 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
     if (hold) {
         state = POSTURE_AIR;
         savedItem = this->item;
-        cur = a7.get();
+        cur = air.get();
         cur->Start(0);
         return;
     }

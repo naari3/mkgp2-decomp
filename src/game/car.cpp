@@ -298,8 +298,9 @@ typedef struct ItemLaneRunCursor {
 } ItemLaneRunCursor;
 
 /* obstacle hit event, copied by value (0x1EC bytes) before dispatch: an
- * ItemObject, but this unit sees ItemObject without its anonymous `work`
- * union (sizeof 0xEC), so the copy needs the full-size view. */
+ * ItemObject. Copying an ItemObject itself goes member by member (its
+ * arrays through __copy), where the target copies one 0x1EC-byte block,
+ * hence this view (checked 12-27, lane 1). */
 typedef struct ObstacleHitEvent {
     union { /* one block, so that C++ copies it as a whole */
         char raw[0x1ec];

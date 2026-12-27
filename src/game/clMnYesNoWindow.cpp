@@ -739,6 +739,24 @@ void clMnCdAllow::Update() {
 
 void clMnCdAllow::Draw() { list->Draw(); }
 
+/* Puts the two buttons in place and shows the preset choice. */
+inline void clMnYesNoWindow::InitButtons(int kind_) {
+    {
+        clMnYesNoInterface *b = CastYesNoButton(list->Find(0));
+        if (b) {
+            b->Place(kind_, 216.0f);
+            b->SetSelected(choice == 0);
+        }
+    }
+    {
+        clMnYesNoInterface *b = CastYesNoButton(list->Find(1));
+        if (b) {
+            b->Place(kind_, 442.0f);
+            b->SetSelected(choice != 0);
+        }
+    }
+}
+
 clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1),
       promptActive(0) {
@@ -750,32 +768,7 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
         FlowSceneList *l = list.get();
         l->Add(new clMnSelNo(kind_, layer_), 0);
     }
-    {
-        clMnYesNoInterface *b = CastYesNoButton(list->Find(0));
-        if (b) {
-            if (kind_ == 0xD) {
-                b->x = 216.0f;
-                b->y = 242.0f;
-            } else {
-                b->x = 216.0f;
-                b->y = 262.0f;
-            }
-            b->SetSelected(choice == 0);
-        }
-    }
-    {
-        clMnYesNoInterface *b = CastYesNoButton(list->Find(1));
-        if (b) {
-            if (kind_ == 0xD) {
-                b->x = 442.0f;
-                b->y = 242.0f;
-            } else {
-                b->x = 442.0f;
-                b->y = 262.0f;
-            }
-            b->SetSelected(choice != 0);
-        }
-    }
+    InitButtons(kind_);
     {
         FlowSceneList *l = list.get();
         l->Add(new clMnCdAllow(layer_), 0x14);
@@ -806,20 +799,9 @@ static void SetButtonPrompt(clMnSelYes *l, unsigned char v) {
 
 clMnYesNoWindow::~clMnYesNoWindow() {}
 
-/* fakematch (pragma): YesNo_Open calls this, the deferred inliner would inline it.
- * natural: no pragma; the joined unit then inlines the call (YesNo_Open 0x94 bytes).
- * Tried 12-24: with the constructor declared `inline` (too large to
- * expand) this function is no longer expanded in YesNo_Open and no pragma
- * is needed, but the constructor is then written right behind this
- * function, ahead of the destructor and SetButtonPrompt, and its literals
- * move ahead of SetButtonPrompt's. Under -inline deferred,noauto the unit
- * is 0x438 bytes short (other expansions are lost). */
-#pragma push
-#pragma auto_inline off
 extern "C" clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id) {
     return new clMnYesNoWindow(kind, defYes, layer, id);
 }
-#pragma pop
 
 void clMnYesNoWindow::Finish() { delete this; }
 

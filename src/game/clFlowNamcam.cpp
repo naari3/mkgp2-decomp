@@ -289,16 +289,6 @@ int clFlowNamcam::Update() {
     return Confirm();
 }
 
-/* ASSUMED: a function the linker dropped. The pool holds 240, 0, 1 between
- * Draw's and Update's constants (the deferred compile emits the file
- * last-defined first), and no surviving function uses them in that order;
- * only the constants are known, the body is a guess. */
-void clFlowNamcam_ResetSprite(Sprite *spr) {
-    spr->y = 240.0f;
-    spr->time = 0.0f;
-    spr->alpha = 1.0f;
-}
-
 /* ------------------------------------------------------------------ */
 /* Draw (0x801C569C)                                                  */
 /* ------------------------------------------------------------------ */
@@ -313,7 +303,7 @@ void clFlowNamcam::Draw() {
     dw = g_backupData.namCamOffsetX;
     dh = g_backupData.namCamOffsetY;
     if (skip == 0) {
-        FlashFadeOverlay_Draw(namcam, 98.0f, 2.0f,
+        namcam->Draw(98.0f, 2.0f,
                               542.0f, 286.0f, dw, dh);
     }
     for (i = 0; i < 0xb; i++) {

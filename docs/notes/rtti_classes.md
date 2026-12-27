@@ -554,12 +554,10 @@ How it matches:
 - **Weak tables.** The unit also emits weak tables for clMenuInput (with
   teSingleton<clMenuInput>) and clACamera (with clCamera's RTTI), which mwld
   drops and zero-fills in place; only the local type_info of the bases and
-  the base lists survive, as in the target. clMenuInput's must be queued
-  between clCSPartsSales and clCSPartsNintendo, so the two
-  `delete g_pInputState` in the constructors go through `VObj *` and
-  `clCSSceneAttract::Draw` references clMenuInput through
-  `DropMenuInput(0)`, an inline call with no code (fakematch). A `delete`
-  in an `if (0)` block is queued at the wrong time.
+  the base lists survive, as in the target. clMenuInput's come
+  between clCSPartsSales and clCSPartsNintendo, which the plain
+  `delete g_pInputState` of the constructors gives (2026-12-27; the
+  `DropMenuInput(0)` helper used before is gone).
 - **NamCamTexture's destructor is inline and empty**: the target's
   constructors name the out-of-line copy 0x80080330 in their unwind actions
   but the page destructors never call it.
@@ -1435,6 +1433,16 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   (~clItemInfoNode). clItemInfoNode::Draw is an `inline` defined in the
   .cpp so it stays in the main file's section, right after Init.
   The extab came out right with no declaration.
+- **Name order solved, no probes (2026-12-27).** The unit builds
+  nsMenuUtil::clSpriteNode rows, and that class's destructor is inline here
+  (`NSMENUUTIL_SPRITENODE_INLINE_DTOR`), so the unit writes a weak copy of
+  its table. The linker drops the table, its base list, its record and its
+  name without leaving a gap (nothing in this unit reads .data or .rodata
+  through a section base), but the base's name "nsMenuUtil::clMenuNode",
+  made with it, stays and stands in front of clItemInfoNode's. The dropped
+  copy of clSpriteNode::Draw is also what puts 255 ahead of
+  clFilterNode::Draw's 640 and 480, so the assumed `FilterAlpha` went too,
+  and the rows come from the shared `game/types/nsMenuUtil.h`.
 
 ### clInputJAMMA (GC/1.3.2, 2026-12-01, lane 2)
 

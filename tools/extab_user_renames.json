@@ -3279,10 +3279,8 @@
     "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "FlashFadeOverlay_Draw_p26": "FlashFadeOverlay_Draw",
     "__ct__14DisplayContextFv": "DisplayContext_Init",
-    "__ct__6SpriteFiiff": "SpriteAnim_Create",
-    "lbl_8030E598_p27": "lbl_8030E598"
+    "__ct__6SpriteFiiff": "SpriteAnim_Create"
   },
   "src/game/clFlow.cpp": {
     "ResetCommandsNeutral__6StrPcbFUc": "StrPcb_ResetCommands_Neutral",

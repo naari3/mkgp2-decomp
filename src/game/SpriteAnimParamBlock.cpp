@@ -24,13 +24,9 @@
  * target's i=r31 / cursor=r30 register assignment.
  */
 
-typedef struct SpriteAnimRes {
-    unsigned char pad00[0x1C];
-    short *params; /* +0x1C */
-} SpriteAnimRes;
-
 #include "game/sprite/Sprite.h"
 #include "game/types/Sprite.h"
+#include "game/types/SpriteAnimData.h"
 
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
@@ -92,7 +88,7 @@ static inline void SpriteAnimParamBlock_LoadKeys(SpriteAnimHandle *block) {
     int i;
     short *src;
 
-    src = ((SpriteAnimRes *)block->sprite->data)->params;
+    src = block->sprite->data->params;
     for (i = 0; i < 50; i++) {
         block->keys[i] = src[i];
         block->params[i] = src[i];
@@ -134,7 +130,7 @@ SpriteAnimHandle::~SpriteAnimHandle() {
 
 SpriteAnimHandle::SpriteAnimHandle(int resource) : sprite(0) {
         sprite = new Sprite(resource, 1, 0);
-        short *src = ((HandleSpriteView *)sprite)->res->params;
+        short *src = sprite->data->params;
         for (int i = 0; i < 50; ++i) {
             keys[i] = src[i];
             params[i] = src[i];

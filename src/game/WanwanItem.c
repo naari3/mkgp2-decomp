@@ -110,14 +110,13 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
-extern short ItemAlias_HitRemapLookup();
-extern unsigned char ItemObject_RaycastWallStub();
-extern void SoundMgr_PlaySE_Positional();
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength); /* the by-address view: passed by value (game/DrawEffectCallbacks.h) the compiler's copies take other stack slots */
+extern unsigned char ItemObject_RaycastWallStub(); /* game/ItemObjectManager.h clashes with this unit's ItemObject_GetGroundTypeAt (void * view) */
+extern void SoundMgr_PlaySE_Positional(); /* passed by value (game/SoundMgr_SE.h) the compiler's copies take other stack slots */
 
+#include "game/ItemSpriteInline.h"
+#include "game/ItemAlias.h"
+#include "game/SpriteSlot.h"
 #include "game/clGame.h"
 
 /* The chomp (wanwan) while held and once let go. Step 1 holds it at the

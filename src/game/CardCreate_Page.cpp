@@ -22,9 +22,7 @@ C_REGION_BEGIN
 #include "game/clMenuInput.h"
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
-/* 8-aligned in the original: probably the first object of a TU. Its
- * address is also the base FlashFadeOverlay_Draw reads a FlashVectors from
- * (lbl_8030E598_p27, see lbl_8030E618). */
+/* 8-aligned in the original: probably the first object of a TU. */
 const char lbl_8030E598[] __attribute__((aligned(8))) = "50cc URA";
 static const char * s_cardCreateCc0Names[3] = {
     "Non",
@@ -61,46 +59,12 @@ static const char * s_cardCreateCharacterNames[13] = {
     "MAMETCH",
 };
 const char *g_cardCreateItemModeNames[2] = { "Take Standard", "Take All" };
-/* element type read off the values (all floats), not from code; no symbol
- * reference reaches it, but FlashFadeOverlay_Draw
- * reads its first nine floats as the camera's eye, up and target, through
- * lbl_8030E598_p27 (this unit's .rodata base + 0x80) */
-const float lbl_8030E618[264] = {
-    0.0f, 0.0f, -300.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.7f, 0.9f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
-    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
-    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
-    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
-    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
-    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-    83.333336f, 5000.0f, 83.333336f
-};
+C_REGION_END
+#pragma cplusplus on
+#include "game/types/NamCamCapture.h"
+#include "game/speed_curves.h"
+#pragma cplusplus off
+C_REGION_BEGIN
 /* The "WINS" figure the card debug page shows for each rank. */
 static int s_cardCreateWins[16] = {
     0, 4, 9, 14, 19, 24, 29, 34,
@@ -1214,77 +1178,20 @@ extern "C"{
 extern Sprite *g_testModeSprite;
 #include "game/NamCam.h"
 }
-class CameraImage {
-  public:
-    CameraImage()
-    {
-        active = 0;
-        loaded = 0;
-        buf = 0;
-        buf = AllocArray(0x4B000);
-    }
-    ~CameraImage()
-    {
-        MemoryManager_Free(buf);
-        if (CameraAvailable_Get()) {
-            Stop();
-            buf = 0;
-        }
-    }
-    void Stop()
-    {
-        if (CameraAvailable_Get() && active) {
-            active = 0;
-            NamCam_End();
-        }
-    }
-    void Start()
-    {
-        if (CameraAvailable_Get()) {
-            if (active == 1) {
-                Stop();
-            }
-            active = 1;
-            loaded = 0;
-            NamCam_Init();
-        }
-    }
-    unsigned char active;
-    unsigned char loaded;
-    void *buf;
-};
-extern "C"void FlashFadeOverlay_Draw_p26(CameraImage *img, float x0, float y0, float x1, float y1, float dx, float dy);
 extern "C"{
 Sprite *g_testModeSprite;
-CameraImage *g_cameraTestImage;
+NamCamCapture *g_cameraTestImage;
 int g_printFontSent;
 }
 static inline void DestroyImage(void)
 {
-    CameraImage *p = g_cameraTestImage;
+    NamCamCapture *p = g_cameraTestImage;
     if (p != 0) {
         delete p;
         g_cameraTestImage = 0;
     }
 }
 
-
-/* ==== FlashFadeOverlay_Draw (0x80070EA8) ==== */
-#pragma cplusplus off
-C_REGION_BEGIN
-#include <dolphin/gx.h>
-#include <dolphin/mtx.h>
-#include "sysdolphin/baselib/state.h"
-/* not <math.h>: inside this C region it breaks the host build (linkage)
- * and changes the unit's report (tried) */
-extern double cos(double), sin(double);
-struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
-struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
-/* this unit's .rodata base + 0x80, see lbl_8030E618 */
-extern struct FlashVectors lbl_8030E598_p27;
-void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v);
-
-C_REGION_END
 
 /* ==== LampTestIndiv_Page (0x800712D8) ==== */
 #pragma cplusplus on
@@ -2260,82 +2167,9 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v)
-{
-    struct FlashVectors *vectors = &lbl_8030E598_p27;
-    Mtx44 projection;
-    Mtx view;
-    GXTexObj texture;
-    Vec eye, up, target;
-    float u0, v0, u1, v1, pu, pv;
-    if (CameraAvailable_Get() && self->enabled) {
-        GXSetZMode(0, GX_NEVER, 0);
-        GXSetZCompLoc(0);
-        GXSetCullMode(GX_CULL_BACK);
-        C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
-        GXSetProjection(projection, GX_ORTHOGRAPHIC);
-        GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
-        GXSetScissor(0, 0, 640, 480);
-        eye = vectors->eye;
-        if (!g_flashUpAngleInit) {
-            g_flashUpAngle = 90.0f;
-            g_flashUpAngleInit = 1;
-        }
-        up = vectors->up;
-        up.x = (float)cos((float)(0.017453292519943295 * g_flashUpAngle));
-        up.y = -(float)sin((float)(0.017453292519943295 * g_flashUpAngle));
-        target = vectors->target;
-        C_MTXLookAt(view, &eye, &up, &target);
-        GXLoadPosMtxImm(view, GX_PNMTX0);
-        GXInitTexObj(&texture, self->texture, 320, 240, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, 0);
-        GXLoadTexObj(&texture, GX_TEXMAP0);
-        GXSetNumTexGens(1);
-        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-        GXSetNumTevStages(1);
-        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
-        GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
-        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
-        GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
-        GXSetNumChans(1);
-        GXClearVtxDesc();
-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
-        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
-        GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-        GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
-        x0 -= 320.0f;
-        y0 -= 240.0f;
-        x1 -= 320.0f;
-        y1 -= 240.0f;
-        u0 = 0.003125f * (16.0f - u);
-        v0 = (1.0f / 240.0f) * (12.0f - v);
-        pu = 0.003125f * (16.0f + u);
-        pv = (1.0f / 240.0f) * (12.0f + v);
-        u1 = 1.0f - pu;
-        v1 = 1.0f - pv;
-        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        GXPosition2f32(x0, y0);
-        GXColor1u32(0xFFFFFFFF);
-        GXTexCoord2f32(u0, v0);
-        GXPosition2f32(x1, y0);
-        GXColor1u32(0xFFFFFFFF);
-        GXTexCoord2f32(u1, v0);
-        GXPosition2f32(x1, y1);
-        GXColor1u32(0xFFFFFFFF);
-        GXTexCoord2f32(u1, v1);
-        GXPosition2f32(x0, y1);
-        GXColor1u32(0xFFFFFFFF);
-        GXTexCoord2f32(u0, v1);
-        GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
-        HSD_StateInvalidate(0x7F);
-    }
-}
-
-
 extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 {
-    CameraImage *img;
+    NamCamCapture *img;
     InputPlayer *pl;
     if (phase == TESTPHASE_ENTER) {
         self->cursor = 2;
@@ -2349,7 +2183,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         }
         img = g_cameraTestImage;
         if (img == 0) {
-            img = new CameraImage;
+            img = new NamCamCapture;
             g_cameraTestImage = img;
             img->Start();
         } else if (self->sub == 0) {
@@ -2357,8 +2191,8 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                 void *handle;
                 char info[0x10];
                 if (NamCam_PollImage(&handle, 0) == 1) {
-                    NamCam_LoadImage(handle, img->buf, info);
-                    img->loaded = 1;
+                    NamCam_LoadImage(handle, img->tex, info);
+                    img->ready = 1;
                 }
             }
         } else {
@@ -2500,7 +2334,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, "EXIT");
             }
             if (g_cameraTestImage != 0) {
-                FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
+                g_cameraTestImage->Draw(98.0f, 2.0f, 542.0f, 286.0f,
                     (float)self->data->namCamOffsetX, (float)self->data->namCamOffsetY);
                 SprSlot_ClearAll();
                 g_testModeSprite->AdvanceAnim(0.0165f);

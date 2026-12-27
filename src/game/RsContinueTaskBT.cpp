@@ -2,7 +2,7 @@
  * Network battle continue scene @ 0x8024E344..0x8024F40C.
  *
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
- * its vtable (bridged to __vt__18clRsContinueTaskBT) and RTTI. It
+ * its vtable (__vt__18clRsContinueTaskBT) and RTTI. It
  * reuses CoinCounter from RsContinue00.cpp out of line and waits for the
  * host PCB through a clCSPartsContPlayerBT.
  */

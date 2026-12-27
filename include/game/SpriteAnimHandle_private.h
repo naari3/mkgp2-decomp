@@ -3,8 +3,7 @@
 
 #include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
-struct HandleAnimResource { char pad[0x1c]; short *params; };
-struct HandleSpriteView { char pad[0x28]; HandleAnimResource *res; };
+#include "game/types/SpriteAnimData.h"
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
@@ -20,7 +19,7 @@ struct SpriteAnimHandle {
 #ifndef SPRITE_HANDLE_OUTLINE
     SpriteAnimHandle(int resource) : sprite(0) {
         sprite = new Sprite(resource, 1, 0);
-        short *src = ((HandleSpriteView *)sprite)->res->params;
+        short *src = sprite->data->params;
         for (int i = 0; i < 50; ++i) {
             keys[i] = src[i];
             params[i] = src[i];
@@ -30,7 +29,7 @@ struct SpriteAnimHandle {
     SpriteAnimHandle(const int *source) : sprite(0) {
         int resource = *source;
         sprite = new Sprite(resource, 1, 0);
-        short *src = ((HandleSpriteView *)sprite)->res->params;
+        short *src = sprite->data->params;
         for (int i = 0; i < 50; ++i) {
             keys[i] = src[i];
             params[i] = src[i];

@@ -86,7 +86,8 @@ struct ScoreTextIds {
 };
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
-extern const float clCSResultChallenge_rodata_80362778[3] = {0.0f, 0.0f, 0.0f};
+/* nothing reads it; extern so it keeps its place in .rodata */
+extern const float challengeUnusedVec[3] = {0.0f, 0.0f, 0.0f};
 static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {0, 0}, {0x8D, 0x92}, {0x8E, 0x93}, {0x8E, 0x93},
@@ -195,14 +196,14 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     tail.res[2].scaleY = 0.0f;
     res[0].resId = 0x16D8;
     res[0].Show(535.0f, 380.0f, 1.0f);
-    v = coins / 10 + 0x14BA;
+    v = coins / 10 + RES_COIN_DIGIT_0;
     if (coins / 10 == 0) v = RES_BLANK;
     res[1].resId = v;
     res[1].Show(400.0f, 375.0f, 1.0f);
     res[3].resId = v;
     res[3].Show(400.0f, 375.0f, 1.0f);
     res[3].mode = RESCTRL_TEV_TINT;
-    v = coins % 10 + 0x14BA;
+    v = coins % 10 + RES_COIN_DIGIT_0;
     res[2].resId = v;
     res[2].Show(450.0f, 375.0f, 1.0f);
     res[4].resId = v;
@@ -314,7 +315,7 @@ clCSResultChallenge::~clCSResultChallenge() {
     counter->Finish();
     CardName_ReleaseTexture();
     ReleaseResource(0x16D8);
-    ReleaseResource(0x14BA);
+    ReleaseResource(RES_COIN_DIGIT_0);
     ReleaseResource(0x16D1);
     ReleaseResource(0x16D2);
 }
@@ -547,7 +548,7 @@ void clCSResultChallenge::TickHud() {
 
 extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D8);
-    PreloadResource(0x14BA);
+    PreloadResource(RES_COIN_DIGIT_0);
     PreloadResource(0x16D1);
     PreloadResource(0x16D2);
     TextManager tm;

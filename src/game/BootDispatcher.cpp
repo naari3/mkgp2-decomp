@@ -5,7 +5,7 @@
  * and BackupBuffer_InitAsTexture.c. */
 #define BOOTDISPATCHER_OWNER
 #include "game/BootDispatcher.h"
-#include "game/os_time.h"
+#include <dolphin/os.h>
 #include "game/GameIds.h"
 #include "game/clstream/ClStream.h"
 #include "game/StrPcbDevice.h"
@@ -16,7 +16,7 @@
 #include "game/TestMenuPage.h"
 #include "game/SpriteHandle.h"
 #include "game/types/clTestMode.h"
-#include "game/types/GXTexObj.h"
+#include <dolphin/gx.h>
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
@@ -28,20 +28,16 @@ void BootStateStruct_RefreshIfDue();
 #include "triforce/amboot.h"
 int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
-void *AmBoot_GetRenderMode(int); /* amboot.c returns a const GXRenderModeObj *, and dolphin's GX headers clash with this unit's own GXTexObj; triforce/amboot.h leaves it out */
+const GXRenderModeObj *AmBoot_GetRenderMode(unsigned int); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
 /* triforce/amsys.h returns an AmInfo *; this unit reads it as its BootState view */
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
 #include "game/SceneFlow.h"
-#include "game/SceneFlow.h"
-void *OSGetArenaHi(); /* dolphin/os.h clashes with this unit's own GXTexObj */
-void *OSGetArenaLo(); /* dolphin/os.h clashes with this unit's own GXTexObj */
 #include "dolphin/os/OSAlloc.h"
-void OSSetArenaLo(void *); /* dolphin/os.h clashes with this unit's own GXTexObj */
-void HSD_InitComponent(void *); /* initialize.c takes a GXRenderModeObj *, which this unit keeps as void * (see AmBoot_GetRenderMode) */
-void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GXTexObj */
+void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
+#include <dolphin/vi.h>
 #include "game/Backup.h"
 #include "game/PlayStats.h"
 #include "game/Sci2CardRW.h"
@@ -53,23 +49,12 @@ void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GX
 
 
 #include "sysdolphin/baselib/initialize.h"
-/* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
-unsigned int GXGetTexBufferSize(int,int,int,int,int);
-void GXSetTexCopySrc(int,int,int,int);
-void GXSetTexCopyDst(int,int,int,int);
-void GXCopyTex(void *, int);
-void GXDrawDone();
 #include "game/types/ZProbe.h"
-/* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
-void GXInvalidateTexAll();
 #define SCI2CARD_GETORCREATE_ARG
 #include "game/Sci2Card.h"
 #include "game/CreditMgr.h"
 unsigned char ServiceButton_Handler();
 #include "game/Sci2Card_Status.h"
-/* dolphin/gx/GXTexture.h clashes with this unit's own GXTexObj */
-void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
-void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
 #include "game/clGame.h"
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
@@ -82,20 +67,21 @@ unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h f
 extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
 
 
+}
+static const char *g_bootNoticeLines[10] = {
+    "             NOTICE", "", " THIS GAME IS FOR USE EXCLUSIVELY", "IN JAPAN.",
+    " THE SALE,EXPORT,USE OR OPERATION", "OF THIS GAME OUTSIDE OF JAPAN MAY", "BE  A VIOLATION OF INTERNATIONAL", "COPYRIGHT, TRADEMARK AND/OR OTHER",
+    "RELATED LAWS SUBJECTING THE VIOL-", "ATOR TO LEGAL PENALTIES."
+};
+#include "game/types/NamCamCapture.h"
+#include "game/speed_curves.h"
+extern "C" {
 /* The file's zero data, in address order (.bss 0x804FE060, .sbss 0x806D0F88). */
 GXTexObj g_backupBufferTexObj;
 /* One 640x480 RGB565 frame. */
 char g_backupBufferTexture[640 * 480 * 2];
 BootState g_bootState;
 
-/* ASSUMED: the up angle of the flash overlay's camera and its init guard, a
- * function-local `static float angle = 90.0f;` like the three camera helpers
- * of TransitionEffect.c. Its only user is FlashFadeOverlay_Draw
- * (CardCreate_Page.cpp), but the two bytes stand at the head of this file's
- * .sbss, so the helper was probably an inline function of a shared header and
- * the linker kept this file's copy of its static. */
-float g_flashUpAngle;
-signed char g_flashUpAngleInit;
 unsigned char g_serviceMenuOpen;
 unsigned char g_bootStatsOverlay;
 CardTaskManager *g_cardTaskManager;
@@ -202,36 +188,6 @@ void ServiceMenuOpen_Set(unsigned char value) {
 
 }
 
-static const char *g_bootNoticeLines[10] = {
-    "             NOTICE", "", " THIS GAME IS FOR USE EXCLUSIVELY", "IN JAPAN.",
-    " THE SALE,EXPORT,USE OR OPERATION", "OF THIS GAME OUTSIDE OF JAPAN MAY", "BE  A VIOLATION OF INTERNATIONAL", "COPYRIGHT, TRADEMARK AND/OR OTHER",
-    "RELATED LAWS SUBJECTING THE VIOL-", "ATOR TO LEGAL PENALTIES."
-};
-/* No code reads the next two tables or lbl_802E94FC below (no relocation
- * points at them); they keep address names because nothing tells what they
- * were. 802E908C looks like 18 speed curves of seven (distance, speed) points. */
-static const float lbl_802E905C[4][3] = {{0.0f,0.0f,-300.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f},{1.0f,0.7f,0.9f}};
-/* unread (see above): keeps its address name */
-static const float lbl_802E908C[18][7][2] = {
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
-    {{0.0f,0.0f},{500.0f,83.333336f},{1000.0f,83.333336f},{2000.0f,83.333336f},{3000.0f,83.333336f},{4000.0f,83.333336f},{5000.0f,83.333336f}},
-    {{0.0f,0.0f},{500.0f,83.333336f},{1000.0f,83.333336f},{2000.0f,83.333336f},{3000.0f,83.333336f},{4000.0f,83.333336f},{5000.0f,83.333336f}},
-    {{0.0f,0.0f},{500.0f,83.333336f},{1000.0f,83.333336f},{2000.0f,83.333336f},{3000.0f,83.333336f},{4000.0f,83.333336f},{5000.0f,83.333336f}},
-    {{0.0f,0.0f},{500.0f,83.333336f},{1000.0f,83.333336f},{2000.0f,83.333336f},{3000.0f,83.333336f},{4000.0f,83.333336f},{5000.0f,83.333336f}},
-    {{0.0f,0.0f},{500.0f,83.333336f},{1000.0f,83.333336f},{2000.0f,83.333336f},{3000.0f,83.333336f},{4000.0f,83.333336f},{5000.0f,83.333336f}},
-    {{0.0f,0.0f},{500.0f,83.333336f},{1000.0f,83.333336f},{2000.0f,83.333336f},{3000.0f,83.333336f},{4000.0f,83.333336f},{5000.0f,83.333336f}}
-};
 static const char lbl_802E947C[0x9] = "50cc URA";
 static const char lbl_802E9488[0xA] = "100cc URA";
 static const char lbl_802E9494[0xA] = "150cc URA";
@@ -459,7 +415,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     PPCMthid0(hid | 0x200);
     *serviceMode=0;
     unsigned char service=0;
-    void *component=0;
+    GXRenderModeObj *component=0;
     unsigned int bootInfo[64];
     AmBoot_GetSavedRegion(bootInfo);
     int isService = bootInfo[0];
@@ -476,7 +432,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     error.enabled=enabled;
     if (isService) mode=2;
     if (AcLib_Init(serviceArg, mode, &error) == 0) {
-        component=AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
+        component=(GXRenderModeObj *)AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
         BootState *state=AmSys_GetInfo();
         AmCoin_SetCreditMax(255);
         g_bootState=*state;

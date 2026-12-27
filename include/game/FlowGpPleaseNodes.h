@@ -16,29 +16,24 @@ static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned c
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
-#define MENUNODE_SPRITE Sprite
-#include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
+/* clSpriteNode's destructor is inline here, so the unit emits a weak copy of
+ * its table. The linker drops it, but it fixes the order of the class names
+ * and of the constants (docs/notes/rtti_classes.md, "clFlowGpPlease"). */
+#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
+#include "game/types/nsMenuUtil.h"
 /* Fade a node in over its alpha track. */
 static inline void FadeNodeIn(nsMenuUtil::clMenuNode *n) {
     n->tracks[0].SetAll(0.0f, 1.0f, 0.1f, 0.0f, 0.0f);
 }
-#include "game/types/nsMenuUtilNodes.h"
-unsigned char FilterAlpha(float value);
 inline nsMenuUtil::clFilterNode::~clFilterNode() {}
 inline void nsMenuUtil::clFilterNode::Draw() {
     ResCtrl ctrl;
     ctrl.mode = 2;
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
-    unsigned int color = PackRGBA(r, g, b, FilterAlpha(tracks[0].value));
+    unsigned int color = PackRGBA(r, g, b, (unsigned char)(255.0f * tracks[0].value));
     ctrl.SetColor(color);
     ctrl.DrawOnce(layer);
 }
-
-/* An ordinary function behind clFilterNode::Draw: it is generated ahead of
- * Draw, so its 255 is numbered before Draw's 640 and 480 as in the target.
- * Draw's call is inlined and the linker drops this copy. ASSUMED name. */
-unsigned char FilterAlpha(float value) { return (unsigned char)(255.0f * value); }
 
 #endif
