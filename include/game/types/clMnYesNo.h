@@ -82,15 +82,15 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void SetSelected(bool sel) {
         if (selected != sel) {
             if (sel) {
-                Tween_Set(fade.get(), 5, 0.0f, (-1.0f));
-                Tween_Set(pulse.get(), 5, 0.8f, 0.73f);
-                Tween_Set(zoomX.get(), 0xF, 1.0f, 1.06f);
-                Tween_Set(zoomY.get(), 0xF, 1.0f, 1.04f);
+                fade.get()->Set(0.0f, (-1.0f), 5);
+                pulse.get()->Set(0.8f, 0.73f, 5);
+                zoomX.get()->Set(1.0f, 1.06f, 0xF);
+                zoomY.get()->Set(1.0f, 1.04f, 0xF);
             } else {
-                Tween_Set(fade.get(), 5, 20.0f, 30.0f);
-                Tween_Set(pulse.get(), 5, 1.0f, 1.06f);
-                Tween_Set(zoomX.get(), 1, 1.0f, 1.0f);
-                Tween_Set(zoomY.get(), 1, 1.0f, 1.0f);
+                fade.get()->Set(20.0f, 30.0f, 5);
+                pulse.get()->Set(1.0f, 1.06f, 5);
+                zoomX.get()->Set(1.0f, 1.0f, 1);
+                zoomY.get()->Set(1.0f, 1.0f, 1);
             }
         }
         selected = sel;
@@ -109,15 +109,15 @@ struct clMnYesNoInterface : clMnTaskInterface {
     do {                                                                                \
         if ((b)->selected != (bool)(cond)) {                                            \
             if (cond) {                                                                 \
-                Tween_Set((b)->fade.get(), 5, 0.0f, (-1.0f));                \
-                Tween_Set((b)->pulse.get(), 5, 0.8f, 0.73f);                \
-                Tween_Set((b)->zoomX.get(), 0xF, 1.0f, 1.06f);            \
-                Tween_Set((b)->zoomY.get(), 0xF, 1.0f, 1.04f);            \
+                ((b)->fade.get())->Set(0.0f, (-1.0f), 5);                \
+                ((b)->pulse.get())->Set(0.8f, 0.73f, 5);                \
+                ((b)->zoomX.get())->Set(1.0f, 1.06f, 0xF);            \
+                ((b)->zoomY.get())->Set(1.0f, 1.04f, 0xF);            \
             } else {                                                                    \
-                Tween_Set((b)->fade.get(), 5, 20.0f, 30.0f);                \
-                Tween_Set((b)->pulse.get(), 5, 1.0f, 1.06f);                \
-                Tween_Set((b)->zoomX.get(), 1, 1.0f, 1.0f);              \
-                Tween_Set((b)->zoomY.get(), 1, 1.0f, 1.0f);              \
+                ((b)->fade.get())->Set(20.0f, 30.0f, 5);                \
+                ((b)->pulse.get())->Set(1.0f, 1.06f, 5);                \
+                ((b)->zoomX.get())->Set(1.0f, 1.0f, 1);              \
+                ((b)->zoomY.get())->Set(1.0f, 1.0f, 1);              \
             }                                                                           \
         }                                                                               \
         (b)->selected = (cond);                                                         \
@@ -136,13 +136,13 @@ struct clMnSelYes : clMnYesNoInterface {
         PreloadResource(0x729);
         PreloadResource(0x730);
         fader70->Set(0, 0, 1);
-        Tween_Set(fader74.get(), 1, 0.5f, 0.5f);
-        Tween_Set(fader78.get(), 1, 0.5f, 0.5f);
+        fader74.get()->Set(0.5f, 0.5f, 1);
+        fader78.get()->Set(0.5f, 0.5f, 1);
         texts = new TextManager[2];
         texts[0].font = 1;
-        TexMgr_SetTexture(&texts[0], text0);
+        texts[0].SetTexture(text0);
         texts[1].font = 1;
-        TexMgr_SetTexture(&texts[1], text1);
+        texts[1].SetTexture(text1);
         creditReady = 0;
     }
     ~clMnSelYes();
@@ -160,9 +160,9 @@ struct clMnSelNo : clMnYesNoInterface {
         PreloadResource(0x72A);
         texts = new TextManager[2];
         texts[0].font = 1;
-        TexMgr_SetTexture(&texts[0], text0);
+        texts[0].SetTexture(text0);
         texts[1].font = 1;
-        TexMgr_SetTexture(&texts[1], text1);
+        texts[1].SetTexture(text1);
     }
     ~clMnSelNo();
     virtual void Finish();
@@ -182,9 +182,9 @@ struct clMnCdAllowDraw : clMnTaskInterface {
     clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char flag_)
         : clMnTaskInterface(id), offset(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)), alpha(new clFloatCounter(0.0f)),
           layer(layer_), x(x_), y(y_), flag(flag_) {
-        Tween_Set(offset.get(), 0x14, 0.0f, 32.0f);
-        Tween_Set(scale.get(), 0xA, 0.8f, 1.0f);
-        Tween_Set(alpha.get(), 0xA, 0.0f, 1.0f);
+        offset.get()->Set(0.0f, 32.0f, 0x14);
+        scale.get()->Set(0.8f, 1.0f, 0xA);
+        alpha.get()->Set(0.0f, 1.0f, 0xA);
     }
     ~clMnCdAllowDraw();
     virtual void Finish();

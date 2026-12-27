@@ -12,7 +12,7 @@ struct RankingSpriteSlot {
     Sprite *p;
     RankingSpriteSlot() {}
     RankingSpriteSlot(Sprite *q) : p(q) {}
-    ~RankingSpriteSlot() throw() { Sprite_Destroy(p, 1); }
+    ~RankingSpriteSlot() throw() { delete p; }
 };
 struct RankingPlacement {
     float x, y, z, start, field10, field14, rx, ry;

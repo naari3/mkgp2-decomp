@@ -254,7 +254,7 @@ extern "C" inline void CardEntry_Update(CardEntry *self) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
     self->msg.p->Update(GetInput()->held == 1);
-    CoinCounter_Update(self->credit.p);
+    self->credit.p->Update();
     if (self->withItems == 0) {
         FlowTimer_Set(self->timeLeft);
     } else {
@@ -290,7 +290,7 @@ extern "C" inline void CardEntry_Draw(CardEntry *self) {
     } else {
         ChoicePanel_Draw(self->panel.p);
         self->msg.p->Draw();
-        CoinCounter_Draw(self->credit.p);
+        self->credit.p->Draw();
         for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
             (*it)->Render();
         }

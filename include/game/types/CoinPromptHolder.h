@@ -6,7 +6,7 @@
 struct CoinPromptHolder {
     SpritePairOwner *p;
     CoinPromptHolder(SpritePairOwner *q) : p(q) {}
-    ~CoinPromptHolder() throw() { SpritePairOwner_dtor(p, 1); }
+    ~CoinPromptHolder() throw() { delete p; }
 };
 
 #endif /* GAME_TYPES_COINPROMPTHOLDER_H */

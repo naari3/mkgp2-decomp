@@ -71,7 +71,7 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
         CoinWait_Finish(self);
     } else if (self->panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) > 0) {
-            CoinCounter_Show(self->credit.p);
+            self->credit.p->Show();
             self->state = CoinWait::STATE_CREDIT;
             self->panel->state = 1;
             if (GetInput()) {
@@ -181,7 +181,7 @@ extern "C" inline void CoinWait_Update(CoinWait *self) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
     self->msg.p->Update(0);
-    CoinCounter_Update(self->credit.p);
+    self->credit.p->Update();
 }
 
 inline CoinWait::~CoinWait() {
@@ -196,7 +196,7 @@ extern "C" inline void CoinWait_Draw(CoinWait *self) {
             ChoicePanel_Draw(self->panel.p);
         }
         self->msg.p->Draw();
-        CoinCounter_Draw(self->credit.p);
+        self->credit.p->Draw();
     }
 }
 

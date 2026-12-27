@@ -86,7 +86,7 @@ inline void YIState::Update() {
             SoundMgr_Stop(0x3E);
         }
     }
-    CObj_GetEyePosition(GetCourseScene3D(), &pos);
+    GetCourseScene3D()->GetEyePosition(&pos);
     if (!g_longRoundFlag) {
         if (InQuad(kYIShortRoundSoundQuad, &pos) == 1) {
             if (++shortSeFrames >= 0x78) {
