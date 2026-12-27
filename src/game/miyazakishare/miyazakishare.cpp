@@ -1,6 +1,5 @@
-#include "game/types/c_region.h"
 #include "game/Scene3D.h"
-C_REGION_BEGIN
+extern "C" {
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
 #include "game/types/Vec.h"
@@ -583,7 +582,7 @@ extern void GXSetTevOrder(int stage, int coord, int map, int color);
 extern void GXSetTevOp(int stage, int mode);
 extern void GXSetZMode(int enable, int func, int update);
 extern void GXSetBlendMode(int type, int src, int dst, int op);
-extern void PSMTXScale(float m[3][4], float x, float y, float z);
+#include "game/types/mtx_fns.h"
 extern void GXSetCurrentMtx(int id);
 extern void GXLoadPosMtxImm(float m[3][4], int id);
 extern void GXBegin(int prim, int fmt, int n);
@@ -595,11 +594,8 @@ static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = z;
 }
 /* on Vec, as above */
-extern void PSVECScale(const Vec *src, Vec *dst, float scale);
-extern void PSVECAdd(const Vec *a, const Vec *b, Vec *out);
 
-C_REGION_END
-#pragma cplusplus on
+}
 #include "game/miyazakishare/DListUtil.h"
 /* the material class (baselib/mobj.c), read through this unit's own
  * MObjClassView of its method table rather than baselib's class type */
@@ -629,8 +625,7 @@ typedef struct FlagObj {
     void *parent;
     unsigned int flags;
 } FlagObj;
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 
 
@@ -638,8 +633,7 @@ C_REGION_BEGIN
 
 
 
-C_REGION_END
-#pragma cplusplus on
+}
 extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
 
@@ -649,14 +643,9 @@ extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
 
 
-#pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" void PSMTXTrans(float m[3][4], float x, float y, float z);
-extern "C" void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 static inline unsigned char HasAttr__DList_Indices(int attr) {
     int i;
@@ -741,7 +730,7 @@ static inline unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx
     }
     return 0;
 }
-static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, BoundsVec *out) {
+static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, Vec *out) {
     int i;
     for (i=0;i<22;++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr==255) break;
@@ -797,7 +786,7 @@ static inline void ShiftWindow__DList_WorldQuads(Vec *pos) {
 #include "game/JObjInline.h"
 #include "game/JObjNav.h"
 
-static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec *out) {
+static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) break;
@@ -817,25 +806,23 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec
 }
 #include "game/Debug.h"
 
-C_REGION_END
-#pragma cplusplus on
+}
 
 
 
-#pragma cplusplus reset
-C_REGION_BEGIN
-
+extern "C" {
 
 
 
 
-int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius);
 
-int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi);
+int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius);
 
-int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max);
+int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi);
 
-int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, DListVec *corner0, DListVec *corner1, DListVec *corner2, DListVec *corner3);
+int JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max);
+
+int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 
 
 
@@ -932,8 +919,8 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
 
 /* Return the first quad, accepting quads and four vertices of a strip. */
 int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
-                  DListVec *corner0, DListVec *corner1, DListVec *corner2, DListVec *corner3) {
-    DListVec v[4];
+                  Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3) {
+    Vec v[4];
     unsigned int collected;
     unsigned char *display, *p, *end;
     unsigned int size, primitive, n, i;
@@ -984,7 +971,7 @@ int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj,
 /* Extract world-space faces, reversing winding and alternating strip parity. */
 int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, SpecialFaceSource *faces, int capacity) {
     unsigned int size;
-    DListVec v[4];
+    Vec v[4];
     SpecialFaceSource *face;
     int primitive;
     int n;
@@ -1229,7 +1216,7 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad
     return 0;
 }
 
-int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max) {
+int JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
     int depth;
@@ -1264,17 +1251,13 @@ advance:
     return 1;
 }
 
-int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
-    /* A function-local static: an initialised local `v` would be copied
-     * before the null checks, the target copies after them. */
-    static const BoundsVec zero = {0.0f, 0.0f, 0.0f};
-    BoundsVec v;
+int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
     HSD_PObj *pobj;
     unsigned int n;
     unsigned char *p, *end;
     unsigned int size, i;
     if (!d || !lo || !hi) return 0;
-    v = zero;
+    Vec v = {0.0f, 0.0f, 0.0f};
     pobj=d ? d->pobj : 0;
     if (!pobj) return 0;
     for (; pobj; pobj=pobj->next) {
@@ -1302,11 +1285,11 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
     return 1;
 }
 
-int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius) {
-    BoundsVec v = {0.0f, 0.0f, 0.0f};
-    BoundsVec lo = {0.0f, 0.0f, 0.0f};
-    BoundsVec hi = {0.0f, 0.0f, 0.0f};
-    BoundsVec center = {0.0f, 0.0f, 0.0f};
+int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius) {
+    Vec v = {0.0f, 0.0f, 0.0f};
+    Vec lo = {0.0f, 0.0f, 0.0f};
+    Vec hi = {0.0f, 0.0f, 0.0f};
+    Vec center = {0.0f, 0.0f, 0.0f};
     HSD_PObj *pobj;
     unsigned char *p, *end;
     unsigned int size,n,i;
@@ -1563,8 +1546,7 @@ unsigned char DList_SetSequentialIndices(DListPObj *pobj, int attr) {
     return 1;
 }
 
-C_REGION_END
-#pragma cplusplus on
+}
 
 /* Shift the texture matrices of one texture object, of a display-object
  * list, and of a whole joint tree.
@@ -1607,7 +1589,6 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
 
 /* ---- MObjBuffer (0x80182684..0x80182A5C) ---- */
 #pragma push
-#pragma cplusplus on
 /* JObj material-buffer setters: JObjTree_SetMObjBuffers walks a JObj tree recursively,
  * JObj_SetMObjBuffers sets every DObj's MObj buffer with MObj_SetBuffer. The calls are
  * auto-inlined into each other; -inline deferred lets a function inline callees
@@ -1673,13 +1654,11 @@ extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
         memcpy(mobj->buf, src, 0xc);
     }
 }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 #pragma pop
 
 /* ---- DebugDrawMObj (0x80181790..0x80182684) ---- */
-C_REGION_END
-#pragma cplusplus on
+}
 /* LUT_Sin12Bit
  *
  * 0x80186998 (size 0x30). 12-bit indexed lookup into a 4096-entry float

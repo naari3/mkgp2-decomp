@@ -43,7 +43,7 @@ public:
     float matrix[12];                     /* 0x48 */
     PathManager *path;                    /* 0x78 */
     int pathId, kartId, characterId;
-    int slot;                             /* 0x88: the kart slot again (ThinkBoxCreate passes i twice) */
+    int slot;                             /* 0x88: the kart slot again (clEnemyThinkBox passes i twice) */
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char itemBoxHit;                 /* 0x94: set when an item box hits */
     int restoreTimer;                     /* 0x98 */
@@ -55,7 +55,7 @@ public:
     int kyuusyuuTimer, shieldTimer, rakugakiTimer, hanakusoTimer, speedTimer; /* 0xC0 */
     int specialCoinTimer, starTimer, magnetTimer, uniboTimer, bananaTrainTimer, pumpTimer; /* 0xD4 */
     int itemTimer;                        /* 0xEC: EnemyParam_RollRandRange result; the item-use logic counts it down */
-    int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (ThinkBoxCreate) */
+    int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (clEnemyThinkBox) */
 };
 }
 

@@ -65,7 +65,7 @@ struct TextManager {
     void SetScale(float sx, float sy);
     void SetPosZ(float x, float y, float z);
     void SetPos(float x, float y);
-    /* 0x18 is set to 1 with the colour (ResultFx, ResultFxScene). */
+    /* 0x18 is set to 1 with the colour (clCSPartsChallenge, clCSPartsConquer). */
     void SetColor(unsigned int c) {
         font = 1;
         color = c;

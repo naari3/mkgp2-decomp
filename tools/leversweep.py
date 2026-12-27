@@ -1676,7 +1676,7 @@ SELFTEST = [
     ('game/AI_CalcVSTargetSpeed', 'AI_CalcVSTargetSpeed', '963b6e1~1', 'inline-to-named-locals'),
     ('game/JumpDistanceMode_Update', 'JumpDistanceMode_Update',
      [('JD_mul(d.x, d.x) + JD_mul(d.z, d.z)', 'd.x * d.x + d.z * d.z')], 'mul-fuse'),
-    ('game/clFlowKart_Init', 'clFlowKart_UpdateDisplay',
+    ('game/clFlowKart', 'clFlowKart_UpdateDisplay',
      [('    int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};\n', ''),
       ('static inline void HideParams(', 'static const int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};\n'
        'static inline void HideParams(')], 'local-array-init'),

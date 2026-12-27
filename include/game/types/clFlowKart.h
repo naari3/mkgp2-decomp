@@ -12,7 +12,7 @@ struct KartDriver;
 
 #include "game/types/Vec.h"
 
-/* The kart select flow scene (game/clFlowKart_Init.c). */
+/* The kart select flow scene (game/clFlowKart.cpp). */
 class clFlowKart : public clFlowProcess {
 public:
     virtual ~clFlowKart();
@@ -29,7 +29,7 @@ public:
     clCamera* scene;
     LObjList* model;
     KartDriver* drivers[2];
-    float matrix[12];
+    float matrix[3][4];
     Vec position;
     Sprite* sprites[6];
     TextManager* classText;  /* the character's weight class (g_characterWeightClass) */

@@ -87,8 +87,7 @@ extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, const Vec *, int);
 #include "game/KartItem.h"
 /* as above */
-extern void PSVECSubtract(const Vec *, const Vec *, Vec *);
-extern float PSVECSquareMag(Vec *);
+#include "game/types/mtx_fns.h"
 extern unsigned char SoundMgr_IsReady(int);
 extern unsigned char SoundMgr_Calc3DParams(int, const Vec *, unsigned char *, unsigned char *, unsigned char *);
 extern void SoundMgr_SetVolume(int, unsigned char);

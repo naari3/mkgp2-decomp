@@ -16,9 +16,7 @@ RivalWaypoint *g_autoDriveTarget;    /* .sbss 0x806D10E4 */
 int g_autoDrivePathEmptyEntries;  /* .sbss: leading empty entries */
 #include "game/PathManager.h"
 #include "game/KartItem.h"
-/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes (tried 2026-12-27). */
-extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);
-extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
+#include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/clGame.h"
@@ -33,8 +31,8 @@ void AutoDrive_DebugDraw(void) {
 }
 
 float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, float *outAccel, int index) {
-    float out[3];
-    float vec[3];
+    Vec out;
+    Vec vec;
     float mtx[3][4];
     PathEntry *entry;
     RivalWaypoint *point;
@@ -52,17 +50,17 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     g_autoDriveLastSegment = segment;
     point = Path_LookupMaxProgressOffset(path, index, g_autoDriveLookahead);
     g_autoDriveTarget = point;
-    vec[0] = point->x;
-    vec[1] = 0.0f;
-    vec[2] = point->z;
+    vec.x = point->x;
+    vec.y = 0.0f;
+    vec.z = point->z;
     PSMTXCopy((float (*)[4])KartDriver_GetKartRootMtx(kart), mtx);
-    vec[0] = -(vec[0] - mtx[0][3]);
-    vec[2] = vec[2] - mtx[2][3];
+    vec.x = -(vec.x - mtx[0][3]);
+    vec.z = vec.z - mtx[2][3];
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
-    PSMTXMultVec(mtx, vec, out);
-    steer = 57.29577951308232 * (float)atan2(out[0], out[2]);
+    PSMTXMultVec(mtx, &vec, &out);
+    steer = 57.29577951308232 * (float)atan2(out.x, out.z);
     if (steer > 13.0f) {
         steer = 1.0f;
     } else if (steer < -13.0f) {

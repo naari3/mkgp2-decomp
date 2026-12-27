@@ -24,7 +24,7 @@ void SpriteHandle_InitSystem(void);
 void SpriteHandle_RecomputeCull(int sprite);
 void SpriteHandle_ResetAll(void);
 #if defined(SPRITEHANDLE_ACTIVE_UCHAR)
-/* KartAlertPanel and Sprite.cpp truncate the flag at the call, as the
+/* clRubStar and Sprite.cpp truncate the flag at the call, as the
  * definition's unsigned char asks; they define SPRITEHANDLE_ACTIVE_UCHAR. */
 void SpriteHandle_SetActiveFlag(int sprite, unsigned char active);
 #elif !defined(SPRITEHANDLE_OWNER)
@@ -34,8 +34,8 @@ void SpriteHandle_SetActiveFlag(int sprite, int active);
 #endif
 #ifdef SPRITEHANDLE_ALPHA_INT
 /* The callers that pass the alpha as an int (no truncation at the call:
- * KartAlertPanel, Sprite.cpp, clFlowRoulette, ResultFx, ...) define
- * SPRITEHANDLE_ALPHA_INT; clCrsDisp, HudManager, SpeedHud and ItemBanner
+ * clRubStar, Sprite.cpp, clFlowRoulette, clCSPartsChallenge, ...) define
+ * SPRITEHANDLE_ALPHA_INT; clCrsDisp, HudManager, clTimDisp and clRubDisp
  * truncate, as the definition's unsigned char asks. Both forms are in the binary. */
 void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 #else

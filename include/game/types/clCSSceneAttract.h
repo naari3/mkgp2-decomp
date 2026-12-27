@@ -8,6 +8,9 @@ class clCSSceneAttract : public clSceneInterface {
 public:
     class clTaskInterface {
     public:
+        /* Every page counts its own steps up from 0 and parks on 9 when it is
+         * finished (IsDone). */
+        enum PageState { STATE_DONE = 9 };
         clTaskInterface() {}
         virtual ~clTaskInterface() {}
         virtual void Release() {}

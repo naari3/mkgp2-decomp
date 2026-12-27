@@ -44,13 +44,11 @@ extern "C" {
 void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
 /* SDK and C library prototypes; see the note above */
-void PSVECAdd(Vec *, Vec *, Vec *);
+#include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MemoryManager_Alloc.h"
 /* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
-void PSVECSubtract(Vec *, const Vec *, Vec *);
-float PSVECSquareMag(Vec *);
 }
 
 static const DebrisSpawn sDebrisSpawn[4] = {

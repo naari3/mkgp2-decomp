@@ -9,7 +9,7 @@
  * static initializer) goes into the section of the function generated
  * last. With -sym on that is this file's section, created last and so
  * behind every other header's, which is where the target has them:
- *   HudFlow, HudResultFlow, HudAlternate: the @8@ thunk behind Destroy;
+ *   clResultType00, 01, 02: the @8@ thunk behind Destroy;
  *   clGame.c: __sinit_clGame_c behind ~teSingleton<clGame>.
  *   resultscene.cpp: __sinit behind ~SpriteHolder.
  * Without it they land at the end of the main file's .text, in front of

@@ -1,7 +1,7 @@
 #ifndef GAME_MIYAZAKISHARE_DLISTUTIL_H
 #define GAME_MIYAZAKISHARE_DLISTUTIL_H
 
-/* Shared helpers of the miyazaki code (src/game/miyazakishare/DListUtil.c):
+/* Shared helpers of the miyazaki code (src/game/miyazakishare/miyazakishare.cpp):
  * table sine/cosine, curve points, JObj/MObj/TObj tree helpers and the
  * debug screen fill, and the display-list walkers that read a polygon
  * object's faces in world space.

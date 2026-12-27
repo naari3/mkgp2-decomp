@@ -8,7 +8,7 @@ void operator delete(void *);
 }
 #include "game/types/LakituStart.h"
 extern "C" {
-void PSMTXIdentity(Mtx);
+#include "game/types/mtx_fns.h"
 #include "game/clGame.h"
 #include "game/Terrain.h"
 void SetRaceStartFlag(int);

@@ -10,7 +10,7 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
-float PSVECSquareMag(const Vec *);
+#include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 
 void SwitchList::Update() {

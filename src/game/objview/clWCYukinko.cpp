@@ -33,14 +33,11 @@ extern "C" {
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 /* SDK and C library prototypes; see the note above */
-void PSMTXScale(Mtx, float, float, float);
-void PSMTXConcat(const Mtx, const Mtx, Mtx);
+#include "game/types/mtx_fns.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 /* SDK and C library prototypes; see the note above */
-extern void PSVECSubtract(const Vec *, const Vec *, Vec *);
-extern float PSVECSquareMag(const Vec *);
 extern void __assert(char *, int, char *);
 }
 // Original shared pool: short/long placements, origin, type names and resources.

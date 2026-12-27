@@ -1,4 +1,4 @@
-/* clAttract tail of ZoneList; kept as a separate nondeferred unit so its
+/* clAttract tail of clAreaData.cpp; kept as a separate nondeferred unit so its
  * class action follows the area-family tables without changing text order. */
 #include "game/types/size_t.h"
 extern "C" struct clSceneInterface *clCSSceneAttract_Create(void);

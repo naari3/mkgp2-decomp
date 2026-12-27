@@ -723,9 +723,7 @@ RaceVoiceCourseLine g_voiceLinesCup6Long[2] = {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern float PSVECMag(Vec *v);
-extern void PSVECNormalize(Vec *src, Vec *dst);
-extern float PSVECDotProduct(Vec *a, Vec *b);
+#include "game/types/mtx_fns.h"
 #include "game/ItemEffectBusInline.h"
 /* v lies between 0 and den (either sign): the segment parameter v/den is in [0, 1]. */
 #define WITHIN_SPAN(v, den) (((den) > 0.0f && 0.0f <= (v) && (v) <= (den)) || ((den) < 0.0f && (den) <= (v) && (v) <= 0.0f))

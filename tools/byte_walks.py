@@ -5,7 +5,7 @@
 together with `offset += sizeof(T)`, is how a decompiler writes an array
 walk. Often `&base[i]` and `i++` give the same code (clMnPopup's text
 cursor, 12-27); where they do not, the walk is a fakematch and needs a mark
-(CoinSystem's CoinFill, PlayerData's course flags, DListUtil's quads).
+(CoinSystem's CoinFill, PlayerData's course flags, miyazakishare's quads).
 
     python3 -I tools/byte_walks.py [FILES...]
 

@@ -144,11 +144,7 @@ RotData g_overlayRotation;
 float g_overlayViewMtx[3][4];
 }
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes (tried 2026-12-27). */
-extern "C" void C_MTXOrtho(float [4][4],float,float,float,float,float,float);
 extern "C" void GXSetProjection(float [4][4],int);
-/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes (tried 2026-12-27). */
-extern "C" void C_MTXLookAt(float [3][4],const float *,const float *,const float *);
 extern "C" void GXLoadPosMtxImm(float [3][4],int);
 extern "C" void GXSetCurrentMtx(int);
 extern "C" void OverlayView_Setup(unsigned int mode) {
@@ -179,22 +175,22 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
         OverlayRotation rotation(320.0f, 240.0f, 0.0f, -1.0f);
         dx = ((640 - g_overlayView.width) >> 1) - g_overlayView.x;
         dy = ((480 - g_overlayView.height) >> 1) - g_overlayView.y;
-        float target[3];
-        float up[3];
-        float eye[3];
+        Vec target;
+        Vec up;
+        Vec eye;
         g_overlayRotation = rotation;
-        up[0] = 0.0f;
-        up[1] = -1.0f;
-        up[2] = 0.0f;
+        up.x = 0.0f;
+        up.y = -1.0f;
+        up.z = 0.0f;
         sine = g_overlayRotation.values[2];
         cosine = g_overlayRotation.values[3];
-        eye[0] = 320.0f - sine * dy - cosine * dx;
-        eye[1] = 240.0f + sine * dx - cosine * dy;
-        eye[2] = -300.0f;
-        target[0] = eye[0];
-        target[1] = eye[1];
-        target[2] = 0.0f;
-        C_MTXLookAt(g_overlayViewMtx, eye, up, target);
+        eye.x = 320.0f - sine * dy - cosine * dx;
+        eye.y = 240.0f + sine * dx - cosine * dy;
+        eye.z = -300.0f;
+        target.x = eye.x;
+        target.y = eye.y;
+        target.z = 0.0f;
+        C_MTXLookAt(g_overlayViewMtx, &eye, &up, &target);
     }
     GXLoadPosMtxImm(g_overlayViewMtx, 0);
     GXSetCurrentMtx(0);

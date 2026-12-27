@@ -10,7 +10,7 @@
  * 0x14 bytes.
  *
  * The card, continue and menu screens drive lamp 0 (on while waiting for
- * the player, flickering while a prompt counts down); KartChoiceFinish and
+ * the player, flickering while a prompt counts down); clGameOver and
  * the rumble code also set lamp 1.
  *
  * CLBUTTONLAMP_CTOR: the inline constructor, for the unit that declares

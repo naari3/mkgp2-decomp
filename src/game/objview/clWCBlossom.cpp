@@ -34,7 +34,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void PSVECNormalize(const Vec *, Vec *);
+#include "game/types/mtx_fns.h"
 }
 clWCBlossom::clWCBlossom() {
     int i;
@@ -75,9 +75,6 @@ clWCBlossom::~clWCBlossom() {
 
 extern "C" {
 /* SDK and C library prototypes; see the note above */
-float PSVECSquareMag(const Vec *);
-float PSVECDotProduct(const Vec *, const Vec *);
-void PSMTXMultVec(const Mtx, const Vec *, Vec *);
 float Saturate_Double(float, float, float);
 }
 
@@ -176,7 +173,6 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 /* SDK and C library prototypes; see the note above */
-extern void PSMTXScale(Mtx m, float x, float y, float z);
 struct clNormal3D;
 }
 

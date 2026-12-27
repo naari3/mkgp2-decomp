@@ -24,9 +24,7 @@ typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
 /* on Vec and the local Mtx typedef; see above */
-void PSVECSubtract(Vec *, Vec *, Vec *);
-void PSVECScale(Vec *, Vec *, float);
-void PSVECAdd(Vec *, Vec *, Vec *);
+#include "game/types/mtx_fns.h"
 double atan2(double, double);
 
 /* as above */
@@ -35,7 +33,6 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/Cull_SphereInFrustum.h"
 
 /* as above */
-void PSMTXScale(Mtx, float, float, float);
 
 }
 

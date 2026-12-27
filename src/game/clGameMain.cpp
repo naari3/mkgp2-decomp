@@ -106,7 +106,7 @@ public:
     virtual ~clGameMain();
 };
 
-/* Same singleton accessor as TitleNameHud and ContinueScene. */
+/* Same singleton accessor as TitleNameHud and RsContinue00. */
 
 void clGameMain::Draw() {
     if (scene != 0) {

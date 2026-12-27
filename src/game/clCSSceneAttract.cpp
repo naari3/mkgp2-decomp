@@ -1237,7 +1237,7 @@ inline void clCSPartsNamcam::Draw() {
     }
 }
 inline unsigned char clCSPartsNamcam::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 inline void clCSPartsNamcam::Update() {
     float x;
@@ -1249,7 +1249,7 @@ inline void clCSPartsNamcam::Update() {
     unsigned int info[3]; /* THPDecGetInfo writes a 12-byte descriptor. */
     void *handle;
 
-    if (state == 9) {
+    if (state == STATE_DONE) {
         return;
     }
     if (scroll <= 149.0f) {
@@ -1312,7 +1312,7 @@ inline void clCSPartsNamcam::Update() {
         t += 1.0f;
         alpha = Saturate_Double(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
-            state = 9;
+            state = STATE_DONE;
         }
         break;
     }
@@ -1366,7 +1366,7 @@ inline void clCSPartsExplain::Draw() {
     }
 }
 inline unsigned char clCSPartsExplain::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 inline void clCSPartsExplain::Update() {
     int i;
@@ -1376,7 +1376,7 @@ inline void clCSPartsExplain::Update() {
     float fade;
     float s;
 
-    if (this->state == 9) {
+    if (this->state == STATE_DONE) {
         return;
     }
     if (!this->active) {
@@ -1607,7 +1607,7 @@ inline void clCSPartsExplain::Update() {
     }
     this->t += 1.0f;
     if (this->t >= 900.0f) {
-        this->state = 9;
+        this->state = STATE_DONE;
     }
 }
 inline clCSPartsExplain::~clCSPartsExplain() {
@@ -1683,7 +1683,7 @@ inline void clCSPartsSales::Draw() {
     }
 }
 inline unsigned char clCSPartsSales::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 /* push_back, written out: list<SprInst>::push_back is only instantiated
  * after Draw is compiled, too late to be expanded in it. */
@@ -1747,7 +1747,7 @@ inline void clCSPartsSales::Update() {
     int i;
     unsigned int n;
 
-    if (this->state == 9) {
+    if (this->state == STATE_DONE) {
         return;
     }
     if (!this->bgmOn) {
@@ -1928,7 +1928,7 @@ inline void clCSPartsSales::Update() {
         }
     }
     if (this->t >= 2100.0f) {
-        this->state = 9;
+        this->state = STATE_DONE;
     }
 }
 inline void SprScene::FreeScenes() {
@@ -2068,10 +2068,10 @@ inline void clCSPartsNintendo::Draw() {
     NamCamTexture_Restore(&tex);
 }
 inline unsigned char clCSPartsNintendo::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 inline void clCSPartsNintendo::Update() {
-    if (state != 9) {
+    if (state != STATE_DONE) {
         if (t < 30.0f) {
             alpha = 255.0f * Saturate_Double(t / 30.0f, 0.0f, 1.0f);
         } else if (t >= 90.0f) {
@@ -2081,7 +2081,7 @@ inline void clCSPartsNintendo::Update() {
         }
         t += 1.0f;
         if (t >= 120.0f) {
-            state = 9;
+            state = STATE_DONE;
         }
     }
 }
@@ -2150,10 +2150,10 @@ inline void clCSPartsNamco::Draw() {
     NamCamTexture_ctor(&tex);
 }
 inline unsigned char clCSPartsNamco::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 inline void clCSPartsNamco::Update() {
-    if (state != 9) {
+    if (state != STATE_DONE) {
         if (t < 30.0f) {
             alpha = 255.0f * Saturate_Double(t / 30.0f, 0.0f, 1.0f);
         } else if (t >= 90.0f) {
@@ -2163,7 +2163,7 @@ inline void clCSPartsNamco::Update() {
         }
         t += 1.0f;
         if (t >= 120.0f) {
-            state = 9;
+            state = STATE_DONE;
         }
     }
 }
@@ -2187,7 +2187,7 @@ inline void clCSPartsRanking::Draw() {
     }
 }
 inline unsigned char clCSPartsRanking::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 inline void clCSPartsRanking::Update() {
     float fade;
@@ -2203,7 +2203,7 @@ inline void clCSPartsRanking::Update() {
     int idR;
     float time;
     TaEntry *e;
-    if (state == 9) {
+    if (state == STATE_DONE) {
         return;
     }
     course = cup - 1;
@@ -2324,7 +2324,7 @@ inline void clCSPartsRanking::Update() {
         alpha = 0.0f;
     }
     if ((t += 1.0f) >= 300.0f) {
-        state = 9;
+        state = STATE_DONE;
     }
 }
 inline clCSPartsRanking::~clCSPartsRanking() {
@@ -2362,7 +2362,7 @@ inline void clCSPartsTitle::Draw() {
     }
 }
 inline unsigned char clCSPartsTitle::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 inline clCSPartsTitle::~clCSPartsTitle() {
     if (sprite != 0) {
@@ -3238,7 +3238,7 @@ void clCSPartsNamcam2::Update() {
     char info[0xC];
     void *handle;
 
-    if (state == 9) {
+    if (state == STATE_DONE) {
         return;
     }
     Draw2D_Sprite(0, 320.0f, 240.0f, 0x1499, 0);
@@ -3301,7 +3301,7 @@ void clCSPartsNamcam2::Update() {
         t += 1.0f;
         alpha = Saturate_Double(t / fade, 0.0f, 1.0f);
         if (t >= fade) {
-            state = 9;
+            state = STATE_DONE;
         }
         break;
     }
@@ -3355,7 +3355,7 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
     clRom_PurgeAll();
 }
 unsigned char clCSPartsNamcam2::IsDone() {
-    return state == 9;
+    return state == STATE_DONE;
 }
 extern "C" void *clCSSceneAttract_Create(void) {
     return new clCSSceneAttract;
@@ -3446,7 +3446,7 @@ void clCSPartsTitle::Update() {
     int prev;
     int start;
 
-    if (state == 9) {
+    if (state == STATE_DONE) {
         return;
     }
     if (!on) {
@@ -3472,7 +3472,7 @@ void clCSPartsTitle::Update() {
         alpha = 0.0f;
     }
     if (timer >= duration) {
-        state = 9;
+        state = STATE_DONE;
     }
 }
 void clCSSceneAttract::Update() {

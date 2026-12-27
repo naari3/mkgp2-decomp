@@ -30,7 +30,7 @@ extern int g_gameMode;
  * its exception table has the four forwarders first and the dtor after the
  * badge constructor, as inline members give under -inline deferred, and
  * -sym on puts them in this header's .text after the unit's own. Users
- * before it in link order (PodiumPose, ResultFx) must not see them, and the
+ * before it in link order (clCSPartsPlatform, clCSPartsChallenge) must not see them, and the
  * others define CSPARTS_INLINE_DTOR and see only the dtor inline.
  */
 #ifdef CSPARTS_MEMBERS

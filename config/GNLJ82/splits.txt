@@ -59,7 +59,7 @@ game/BootDispatcher.cpp:
 	.sbss       start:0x806D0F88 end:0x806D0FB0
 	.sdata2     start:0x806D2290 end:0x806D22C0
 
-game/SeqMenuScene.c:
+game/clMenu.cpp:
 	extab       start:0x80005880 end:0x800058A0
 	extabindex  start:0x8001F4CC end:0x8001F4FC
 	.text       start:0x8002F9B4 end:0x8002FD4C
@@ -377,7 +377,7 @@ game/cmd.cpp:
 	.sdata      start:0x806CEE50 end:0x806CEE58
 	.sdata2     start:0x806D2958 end:0x806D2978
 
-game/EffectSteering.c:
+game/EffectSteering.cpp:
 	extab       start:0x80007764 end:0x80007B4C
 	extabindex  start:0x80020990 end:0x80020BA0
 	.text       start:0x8005B118 end:0x8005D954
@@ -1698,7 +1698,7 @@ game/ResourceTable.c:
 	.sdata      start:0x806CF458 end:0x806CF460
 	.sdata2     start:0x806D6DD8 end:0x806D6E18
 
-game/MiniGame.c:
+game/clCGame.cpp:
 	extab       start:0x8000BCDC end:0x8000BD9C
 	extabindex  start:0x8002474C end:0x800247AC
 	.text       start:0x80122BB0 end:0x8012347C
@@ -2414,7 +2414,7 @@ game/miyazakiconsole/DbgMenu.cpp:
 	.sbss       start:0x806D1658 end:0x806D1678
 	.sdata2     start:0x806D9248 end:0x806D9260
 
-game/miyazakishare/DListUtil.c:
+game/miyazakishare/miyazakishare.cpp:
 	extab       start:0x80011B08 end:0x80011C38
 	extabindex  start:0x80026B1C end:0x80026CE4
 	.text       start:0x80181790 end:0x801869F8
@@ -2880,7 +2880,7 @@ game/card2.cpp:
 	.rodata     start:0x8039C718 end:0x8039E508
 	.data       start:0x8049B608 end:0x8049BB30
 
-game/clFlowKart_Init.c:
+game/clFlowKart.cpp:
 	extab       start:0x80015334 end:0x80015474
 	extabindex  start:0x80028130 end:0x80028178
 	.text       start:0x801D7920 end:0x801D878C
@@ -3090,7 +3090,7 @@ game/clEzTop.cpp:
 	.sdata      start:0x806D0050 end:0x806D008C
 	.sdata2     start:0x806DA600 end:0x806DA6A8
 
-game/DisplayBuffer.c:
+game/DisplayBuffer.cpp:
 	extab       start:0x800174E4 end:0x800174F4
 	extabindex  start:0x80028EBC end:0x80028ED4
 	.text       start:0x801F6454 end:0x801F6574

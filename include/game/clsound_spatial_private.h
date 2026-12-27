@@ -1,5 +1,7 @@
 #ifndef CLSOUND_SPATIAL_PRIVATE_H
 #define CLSOUND_SPATIAL_PRIVATE_H
+/* ClSoundVec stays its own struct: written as Vec, ClSound.c no longer
+ * builds the same (tried 2026-12-27). */
 typedef struct ClSoundVec { float x, y, z; } ClSoundVec;
 #include "game/types/ClSoundDef.h"
 typedef struct ClSoundVoice {

@@ -27,7 +27,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void PSVECAdd(Vec *, Vec *, Vec *);
+#include "game/types/mtx_fns.h"
 double sin(double);
 double cos(double);
 #include "game/clNormal3D.h"
@@ -40,7 +40,6 @@ void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/Cull_SphereInFrustum.h"
 /* SDK and C library prototypes; see the note above */
-void PSMTXScale(Mtx, float, float, float);
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing

@@ -4,8 +4,8 @@
 /* A race kart (car.cpp). The scenes create it with `new clCarObject`
  * (the constructor keeps its name CarObject_Init through the scenes' rename
  * keys) and hold it as clCarObject * (g_carObjects, GetPlayerCarObject).
- * The DK, DN and MR challenge scenes do the same; BiribiriLand and
- * ReverseChallenge build it through BLPlayerCar / RCPlayerCar helpers derived
+ * The DK, DN and MR challenge scenes do the same; clCGamePC and
+ * clCGameWC build it through BLPlayerCar / RCPlayerCar helpers derived
  * from the view below (their targets read g_characterId before
  * GetDisplayBufferIndex, as a helper's parameter does) and keep it as
  * clCarObject * after one cast.

@@ -2,7 +2,7 @@
  * Trigger-zone lists (box and quad zones chained through `next`, vtable at
  * +4). The area classes own their compiler-emitted vtables and RTTI. The
  * game-mode wrapper clAttract is in ZoneList_Attract.cpp; the mini-game
- * lookups that used to head this file are in MiniGame.c, whose translation
+ * lookups that used to head this file are in clCGame.cpp, whose translation
  * unit ends right before this one.
  *
  * Built with GC/2.7: the zone ctors schedule src loads across the stores
@@ -15,9 +15,7 @@
 #include "game/types/ZoneVolume.h"
 
 extern "C" {
-extern float PSVECMag(const Vec *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec; game/types/mtx_fns.h takes Vec * */
-extern void PSVECNormalize(const Vec *in, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec; game/types/mtx_fns.h takes Vec * */
-extern void PSVECSubtract(const Vec *a, const Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec; game/types/mtx_fns.h takes Vec * */
+#include "game/types/mtx_fns.h"
 #include "game/types/mtx_fns.h"
 extern void *clCSSceneAttract_Create(void);
 }

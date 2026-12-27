@@ -1482,8 +1482,7 @@ void KartDriver_GetJointPosition(KartDriver *self, int idx, float *out) {
     out[2] = mtx[2][3];
 }
 
-/* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
-extern void PSMTX44Identity(float m[4][4]); /* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
+#include "game/types/mtx_fns.h"
 void KartDriver_GetJointMatrixTransposed(KartDriver *self, int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx(self, idx);
     PSMTX44Identity(out);
@@ -1901,9 +1900,6 @@ extern "C" void KartDriver_RenderTimed(KartDriver *driver, int mode, int context
 }
 
 extern "C"{
-/* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
-void C_MTXTrans(Mtx, float, float, float); /* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
-void C_MTXConcat(const Mtx, const Mtx, Mtx); /* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */

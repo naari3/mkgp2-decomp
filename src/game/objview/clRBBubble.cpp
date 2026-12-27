@@ -49,18 +49,12 @@ void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 /* as above */
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
-void PSMTXInverse(float (*src)[4], float (*dst)[4]);
-void PSMTXMultVec(float (*m)[4], Vec *src, Vec *dst);
+#include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/cobj.h"
-void PSMTXCopy(const Mtx src, Mtx dst);
 #include "game/Cull_SphereInFrustum.h"
 /* as above */
-void PSMTXScale(Mtx m, float x, float y, float z);
-void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 #include "game/clGame.h"
 /* as above */
-void PSVECSubtract(const Vec *, const Vec *, Vec *);
-float PSVECSquareMag(const Vec *);
 void __assert(char *, int, char *);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"

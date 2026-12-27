@@ -5,7 +5,7 @@
 
 typedef struct DListJObjMatrix { char pad[0x44]; float mtx[3][4]; } DListJObjMatrix;
 
-#include "game/types/DListVec.h"
+#include "game/types/Vec.h"
 #include "game/types/SpecialFaceSource.h"
 #include "game/types/DListVtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
@@ -18,9 +18,9 @@ extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
-extern void PSMTXMultVec(float (*)[4], const DListVec *, DListVec *);
+#include "game/types/mtx_fns.h"
 
-static inline void ReadPosition__Faces(unsigned char *p, DListVec *out) {
+static inline void ReadPosition__Faces(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
         if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) break;

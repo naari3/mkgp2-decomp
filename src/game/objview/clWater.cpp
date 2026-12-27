@@ -25,13 +25,12 @@ struct HSD_JObj;
 extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
-/* DListUtil.c's; it takes its own BoundsVec view of the corners */
+/* miyazakishare.cpp's; it takes its own Vec view of the corners */
 void JObjTree_GetBounds(HSD_JObj *jobj, Vec *min, Vec *max);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void PSVECSubtract(Vec *a, Vec *b, Vec *out);
-float PSVECMag(Vec *v);
+#include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
