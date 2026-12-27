@@ -309,7 +309,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
         chara = 0;
     }
     bitpack_write_field(&pack, chara, messages + 0x12B0, 0);
-    bitpack_write_field(&pack, self->kartVariant & 1, messages + 0x12C0, 0);
+    bitpack_write_field(&pack, self->lastKart & 1, messages + 0x12C0, 0);
     title = 0;
     title2 = 0;
     calc_title_params(g_rankLog == 0 ? 0 : g_rankLog, &title, &title2, self->title, self->titleParam,
@@ -508,7 +508,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     bitpack_read_field_by_name(pack, messages + 0x12B0, &value, 0);
     self->lastCharacter = value;
     bitpack_read_field_by_name(pack, messages + 0x12C0, &value, 0);
-    self->kartVariant = value;
+    self->lastKart = value;
     bitpack_read_field_by_name(pack, g_cardTagTitle, &title, 0);
     bitpack_read_field_by_name(pack, messages + 0x12D0, &titleParam, 0);
     bitpack_read_field_by_name(pack, messages + 0x1608, &titleParam2, 0);
@@ -594,7 +594,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     if (publish == 1) {
         g_characterId = (CharacterId)self->lastCharacter;
         int variant = 2;
-        if (self->kartVariant == 0) {
+        if (self->lastKart == 0) {
             variant = 0;
         }
         SetKartVariant(variant);

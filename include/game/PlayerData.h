@@ -16,7 +16,7 @@ int GetCoinMilage(struct PlayerData *playerData);
 void AddCoinMilage(struct PlayerData *p, int n);
 unsigned char PlayerData_HasItem(struct PlayerData *pd, int id, int aliases);
 int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *pd, int idx);
-void SetKartVariantOnPlayer(struct PlayerData *p, int v); /* kartVariant, 0 outside 0..3 */
+void PlayerData_SetLastKart(struct PlayerData *p, int kart); /* lastKart, 0 outside 0..3 */
 
 /* The card record schemas: the version header and the 0x49 fields of the
  * whole record (PlayerDataCard.cpp packs and unpacks the card with them). */
