@@ -31,21 +31,21 @@ inline CoinWait::CoinWait()
     SetRumbleOutput(0, 1);
 }
 
-extern "C" inline void CoinWait_ShowReceiptTest(CoinWait *self) {
-    self->state = CoinWait::STATE_NOTICE;
-    self->timeLeft = -1.0f;
-    self->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
-    self->msg->autoClose = 1;
-    ChoicePanel_Choose(self->panel.p, 1, 0);
-    ChoicePanel_Close(self->panel.p);
+inline void CoinWait::ShowReceiptTest() {
+    this->state = CoinWait::STATE_NOTICE;
+    this->timeLeft = -1.0f;
+    this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
+    this->msg->autoClose = 1;
+    ChoicePanel_Choose(this->panel.p, 1, 0);
+    ChoicePanel_Close(this->panel.p);
 }
 
-extern "C" inline void CoinWait_TickPanelOpen(CoinWait *self) {
-    if (self->panel->state == 1) {
+inline void CoinWait::TickPanelOpen() {
+    if (this->panel->state == 1) {
         if (Sci2Card_GetReceiptTestFlag() == 1) {
-            CoinWait_ShowReceiptTest(self);
+            ShowReceiptTest();
         } else {
-            self->state = CoinWait::STATE_CHOICE;
+            this->state = CoinWait::STATE_CHOICE;
         }
     }
 }
@@ -53,74 +53,74 @@ extern "C" inline void CoinWait_TickPanelOpen(CoinWait *self) {
 /* `dir` is an InputStep local: a local of enum type stays a value of its
  * own, so its load is emitted ahead of the panel's (docs/thread_tips.md,
  * "An enum-typed local is not propagated"). */
-extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
+inline void CoinWait::TickChoice() {
     InputState *in = GetInput();
     GetInputManager()->GetPlayer(0);
     bool press = in->Decided();
     InputStep dir = in->dir;
-    ChoicePanel_Update(self->panel.p, dir, press);
+    ChoicePanel_Update(this->panel.p, dir, press);
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
-    if (self->coins != coins) {
-        self->timeLeft = 20.0f;
+    if (this->coins != coins) {
+        this->timeLeft = 20.0f;
     }
-    self->coins = coins;
-    if (self->panel->Choice() == 1) {
-        CoinWait_Finish(self);
-    } else if (self->panel->Choice() == 0) {
+    this->coins = coins;
+    if (this->panel->Choice() == 1) {
+        Finish();
+    } else if (this->panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) > 0) {
-            self->credit.p->Show();
-            self->state = CoinWait::STATE_CREDIT;
-            self->panel->state = 1;
+            this->credit.p->Show();
+            this->state = CoinWait::STATE_CREDIT;
+            this->panel->state = 1;
             if (GetInput()) {
                 SetInput(1);
             }
         } else {
             card_save_trigger(0);
-            self->state = CoinWait::STATE_SAVE;
-            self->timeLeft = -1.0f;
+            this->state = CoinWait::STATE_SAVE;
+            this->timeLeft = -1.0f;
             FlowTimer_Set(-1.0f);
             if (PlayerData_HasItem(&g_playerData, ITEM_GOLD_BANANA, 0) == 1 || PlayerData_HasItem(&g_playerData, ITEM_GOLD_TARAI, 0) == 1 ||
                 PlayerData_HasItem(&g_playerData, ITEM_GOLD_KOURA, 0) == 1) {
-                self->msg.p->SetLayout(FLOWMSG_GOLD_ITEM);
+                this->msg.p->SetLayout(FLOWMSG_GOLD_ITEM);
             } else {
-                self->msg.p->SetLayout(FLOWMSG_BASIC_ITEM);
+                this->msg.p->SetLayout(FLOWMSG_BASIC_ITEM);
             }
             return;
         }
     }
-    self->timeLeft -= 0.016666668f;
-    if (self->timeLeft < 0.0f) {
-        self->timeLeft = -0.1f;
+    this->timeLeft -= 0.016666668f;
+    if (this->timeLeft < 0.0f) {
+        this->timeLeft = -0.1f;
     }
-    FlowTimer_Set(self->timeLeft);
-    if (self->timeLeft <= 0.0f) {
-        ChoicePanel_Choose(self->panel.p, 1, 1);
-        CoinWait_Finish(self);
+    FlowTimer_Set(this->timeLeft);
+    if (this->timeLeft <= 0.0f) {
+        ChoicePanel_Choose(this->panel.p, 1, 1);
+        Finish();
     }
 }
 
-extern "C" inline void CoinWait_TickCardSave(CoinWait *self) {
+inline void CoinWait::TickCardSave() {
     if (CardSave_Tick()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_OK:
-            CoinWait_Finish(self);
+            Finish();
             CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_BUY);
             break;
         case CARDRW_CARD_EMPTY:
-            self->SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
+            this->SetError(CARDERRNO_NONE, CARDERRTEX_CARD_EMPTY);
             break;
         case CARDRW_ERR_EJECT_JAM:
         case CARDRW_ERR_SYSTEM:
-            self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+            this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
             break;
         case CARDRW_ERR_JAM:
-            self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+            this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
             break;
         case CARDRW_ERR_LINK:
-            self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+            this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
             break;
         case CARDRW_ERR_PRINTER:
             break;
@@ -128,75 +128,75 @@ extern "C" inline void CoinWait_TickCardSave(CoinWait *self) {
     }
 }
 
-extern "C" inline void CoinWait_Finish(CoinWait *self) {
-    self->state = CoinWait::STATE_CLOSE;
-    ChoicePanel_Close(self->panel.p);
-    if (self->msg->state != 0) {
-        self->msg.p->Close();
+inline void CoinWait::Finish() {
+    this->state = CoinWait::STATE_CLOSE;
+    ChoicePanel_Close(this->panel.p);
+    if (this->msg->state != 0) {
+        this->msg.p->Close();
     }
-    self->timeLeft = -1.0f;
+    this->timeLeft = -1.0f;
     FlowGuide_Close();
     FlowTimer_Set(-1.0f);
     SetRumbleOutput(0, 0);
 }
 
-extern "C" inline void CoinWait_TickFinish(CoinWait *self) {
-    CoinWait_Finish(self);
+inline void CoinWait::TickFinish() {
+    Finish();
 }
 
-extern "C" inline void CoinWait_Update(CoinWait *self) {
-    switch (self->state) {
+inline void CoinWait::Update() {
+    switch (this->state) {
     case CoinWait::STATE_OPEN:
-        CoinWait_TickPanelOpen(self);
+        TickPanelOpen();
         break;
     case CoinWait::STATE_CHOICE:
-        CoinWait_TickChoice(self);
+        TickChoice();
         break;
     case CoinWait::STATE_SAVE:
-        CoinWait_TickCardSave(self);
+        TickCardSave();
         break;
     case CoinWait::STATE_FINISH:
-        CoinWait_TickFinish(self);
+        TickFinish();
         break;
     case CoinWait::STATE_CLOSE:
-        if (self->panel->state == 6) {
-            self->state = CoinWait::STATE_DONE;
+        if (this->panel->state == 6) {
+            this->state = CoinWait::STATE_DONE;
         }
         break;
     case CoinWait::STATE_CREDIT:
-        if (self->credit->done == 1) {
-            self->state = CoinWait::STATE_CHOICE;
+        if (this->credit->done == 1) {
+            this->state = CoinWait::STATE_CHOICE;
         }
         break;
     case CoinWait::STATE_NOTICE:
-        if (self->msg->state == 0) {
-            self->state = CoinWait::STATE_DONE;
+        if (this->msg->state == 0) {
+            this->state = CoinWait::STATE_DONE;
         }
         break;
     case CoinWait::STATE_DONE:
     case CoinWait::STATE_ERROR:
         break;
     }
-    if (self->state != CoinWait::STATE_CHOICE) {
-        ChoicePanel_Update(self->panel.p, 0, 0);
+    if (this->state != CoinWait::STATE_CHOICE) {
+        ChoicePanel_Update(this->panel.p, 0, 0);
     }
-    self->msg.p->Update(0);
-    self->credit.p->Update();
+    this->msg.p->Update(0);
+    this->credit.p->Update();
 }
 
 inline CoinWait::~CoinWait() {
     FlowTimer_Set(-1.0f);
 }
 
-extern "C" inline void CoinWait_Draw(CoinWait *self) {
-    if (self->state == CoinWait::STATE_ERROR) {
-        DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
+inline void CoinWait::Draw() {
+    if (this->state == CoinWait::STATE_ERROR) {
+        DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
-        if (self->state != CoinWait::STATE_NOTICE) {
-            ChoicePanel_Draw(self->panel.p);
+        if (this->state != CoinWait::STATE_NOTICE) {
+            ChoicePanel_Draw(this->panel.p);
         }
-        self->msg.p->Draw();
-        self->credit.p->Draw();
+        this->msg.p->Draw();
+        this->credit.p->Draw();
     }
 }
 

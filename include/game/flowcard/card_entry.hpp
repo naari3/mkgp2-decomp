@@ -85,81 +85,81 @@ inline CardEntry::CardEntry(unsigned char items)
     nodes.push_back(n);
 }
 
-extern "C" inline void CardEntry_TickPanelOpen(CardEntry *self) {
-    if (self->panel->IsOpen() == 1) {
+inline void CardEntry::TickPanelOpen() {
+    if (this->panel->IsOpen() == 1) {
         if (Sci2Card_GetReceiptTestFlag() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-            ChoicePanel_Choose(self->panel.p, 1, 0);
-            self->msg->autoClose = 1;
-            self->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
-            self->state = CardEntry::STATE_NOTICE;
-            self->timeLeft = -1.0f;
-            self->ok = 0;
+            ChoicePanel_Choose(this->panel.p, 1, 0);
+            this->msg->autoClose = 1;
+            this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
+            this->state = CardEntry::STATE_NOTICE;
+            this->timeLeft = -1.0f;
+            this->ok = 0;
         } else if (CardRwOff_Get()) {
-            ChoicePanel_Choose(self->panel.p, 1, 0);
-            self->msg->autoClose = 1;
-            self->msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
-            self->state = CardEntry::STATE_NOTICE;
-            self->timeLeft = -1.0f;
-            self->ok = 0;
+            ChoicePanel_Choose(this->panel.p, 1, 0);
+            this->msg->autoClose = 1;
+            this->msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
+            this->state = CardEntry::STATE_NOTICE;
+            this->timeLeft = -1.0f;
+            this->ok = 0;
         } else {
-            self->state = CardEntry::STATE_CHOICE;
+            this->state = CardEntry::STATE_CHOICE;
             SetRumbleOutput(0, 1);
         }
     }
 }
 
-extern "C" inline void CardEntry_TickChoice(CardEntry *self) {
+inline void CardEntry::TickChoice() {
     int dir = GetInput()->dir;
     bool press = GetInput()->held == 1;
     if (press == 1) {
         SetRumbleMode(0, 1, 1);
     }
-    if (self->credit->done == 1) {
-        ChoicePanel_Update(self->panel.p, dir, press);
-        self->timeLeft -= 0.016666668f;
-        if (self->timeLeft < 0.0f) {
-            self->timeLeft = -1.0f;
+    if (this->credit->done == 1) {
+        ChoicePanel_Update(this->panel.p, dir, press);
+        this->timeLeft -= 0.016666668f;
+        if (this->timeLeft < 0.0f) {
+            this->timeLeft = -1.0f;
         }
     } else {
-        ChoicePanel_Update(self->panel.p, 0, 0);
+        ChoicePanel_Update(this->panel.p, 0, 0);
     }
-    if (self->panel->Choice() == 1 || self->timeLeft <= 0.0f) {
+    if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
         PlayerData_ResetForFlow();
-        ChoicePanel_Choose(self->panel.p, 1, 1);
-        self->state = CardEntry::STATE_EJECT;
+        ChoicePanel_Choose(this->panel.p, 1, 1);
+        this->state = CardEntry::STATE_EJECT;
         card_eject_init();
-        self->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
-        self->msg->autoClose = 0;
-        self->ok = 0;
-    } else if (self->panel->Choice() == 0) {
+        this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
+        this->msg->autoClose = 0;
+        this->ok = 0;
+    } else if (this->panel->Choice() == 0) {
         PlayStats_IncCardRewrite();
-        self->state = CardEntry::STATE_ACCEPTED;
-        self->timeLeft = -1.0f;
-        self->msg.p->SetLayout(FLOWMSG_DATA_TRANSFERRED);
-        self->msg->autoClose = 1;
-        self->ok = 1;
-        if (self->withItems == 0) {
+        this->state = CardEntry::STATE_ACCEPTED;
+        this->timeLeft = -1.0f;
+        this->msg.p->SetLayout(FLOWMSG_DATA_TRANSFERRED);
+        this->msg->autoClose = 1;
+        this->ok = 1;
+        if (this->withItems == 0) {
             g_playerData.cardState = CARDVER_CURRENT;
         }
     }
 }
 
-extern "C" inline void CardEntry_TickAccepted(CardEntry *self) {
-    if (self->msg->state == 0) {
-        CardEntry_Finish(self);
-        self->state = CardEntry::STATE_CLOSE;
+inline void CardEntry::TickAccepted() {
+    if (this->msg->state == 0) {
+        Finish();
+        this->state = CardEntry::STATE_CLOSE;
     }
 }
 
-extern "C" inline void CardEntry_Finish(CardEntry *self) {
-    ChoicePanel_Close(self->panel.p);
-    self->msg.p->Close();
-    if (self->withItems == 0) {
+inline void CardEntry::Finish() {
+    ChoicePanel_Close(this->panel.p);
+    this->msg.p->Close();
+    if (this->withItems == 0) {
         FlowGuide_Close();
     } else {
         ItemDisplay_GetOrCreate()->Hide();
     }
-    for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
         FadeObj *n = *it;
         n->tracks[0].Set(1.0f, 0.0f, 0.06666667f);
     }
@@ -191,58 +191,58 @@ static inline bool CardEntry_EjectDone(CardEntry *self) {
     return true;
 }
 
-extern "C" inline void CardEntry_TickEject(CardEntry *self) {
+inline void CardEntry::TickEject() {
     if (card_eject_state_machine() == 1) {
-        if (!CardEntry_EjectDone(self)) {
-            CardEntry_Finish(self);
-            self->state = CardEntry::STATE_CLOSE;
+        if (!CardEntry_EjectDone(this)) {
+            Finish();
+            this->state = CardEntry::STATE_CLOSE;
         }
     }
 }
 
-extern "C" inline void CardEntry_Update(CardEntry *self) {
-    switch (self->state) {
+inline void CardEntry::Update() {
+    switch (this->state) {
     case CardEntry::STATE_OPEN:
-        CardEntry_TickPanelOpen(self);
+        TickPanelOpen();
         break;
     case CardEntry::STATE_CHOICE:
-        CardEntry_TickChoice(self);
+        TickChoice();
         break;
     case CardEntry::STATE_ACCEPTED:
-        CardEntry_TickAccepted(self);
+        TickAccepted();
         break;
     case CardEntry::STATE_EJECT:
-        CardEntry_TickEject(self);
+        TickEject();
         break;
     case CardEntry::STATE_CLOSE:
-        if (self->credit->done != 0 && self->panel->state == 6 && self->msg->state == 0) {
-            self->state = CardEntry::STATE_DONE;
+        if (this->credit->done != 0 && this->panel->state == 6 && this->msg->state == 0) {
+            this->state = CardEntry::STATE_DONE;
         }
         break;
     case CardEntry::STATE_ERROR:
         break;
     case CardEntry::STATE_NOTICE:
-        if (self->msg->state == 0) {
+        if (this->msg->state == 0) {
             PlayerData_ResetForFlow();
-            self->state = CardEntry::STATE_EJECT;
+            this->state = CardEntry::STATE_EJECT;
             card_eject_init();
-            self->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
-            self->msg->autoClose = 0;
+            this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
+            this->msg->autoClose = 0;
         }
         break;
     }
-    if (self->state != CardEntry::STATE_CHOICE) {
-        ChoicePanel_Update(self->panel.p, 0, 0);
+    if (this->state != CardEntry::STATE_CHOICE) {
+        ChoicePanel_Update(this->panel.p, 0, 0);
     }
-    self->msg.p->Update(GetInput()->held == 1);
-    self->credit.p->Update();
-    if (self->withItems == 0) {
-        FlowTimer_Set(self->timeLeft);
+    this->msg.p->Update(GetInput()->held == 1);
+    this->credit.p->Update();
+    if (this->withItems == 0) {
+        FlowTimer_Set(this->timeLeft);
     } else {
-        GetFader()->SetTime(self->timeLeft);
+        GetFader()->SetTime(this->timeLeft);
         ItemDisplay_GetOrCreate()->Update();
     }
-    for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
         (*it)->Tick();
     }
 }
@@ -265,17 +265,17 @@ inline CardEntry::~CardEntry() {
     }
 }
 
-extern "C" inline void CardEntry_Draw(CardEntry *self) {
-    if (self->state == CardEntry::STATE_ERROR) {
-        DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
+inline void CardEntry::Draw() {
+    if (this->state == CardEntry::STATE_ERROR) {
+        DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
-        ChoicePanel_Draw(self->panel.p);
-        self->msg.p->Draw();
-        self->credit.p->Draw();
-        for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
+        ChoicePanel_Draw(this->panel.p);
+        this->msg.p->Draw();
+        this->credit.p->Draw();
+        for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {
             (*it)->Render();
         }
-        if (self->withItems == 1) {
+        if (this->withItems == 1) {
             GetFader()->Draw();
             ItemDisplay_GetOrCreate()->Draw();
         }
