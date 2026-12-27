@@ -95,7 +95,7 @@ clMnCardT01::clMnCardT01(int id)
 }
 
 clMnCardT01::~clMnCardT01() {
-    ItemMsg_Get()->SetTime(-1.0f);
+    TimerDisp_GetOrCreate()->SetTime(-1.0f);
     if (detail) {
         delete detail;
     }
@@ -161,7 +161,7 @@ void clMnCardT01::Select() {
     if (timer > 0) {
         timer--;
     }
-    ItemMsg_Get()->SetTime(timer / 60.0f);
+    TimerDisp_GetOrCreate()->SetTime(timer / 60.0f);
     UiSE_CountdownTick(timer);
     if (old != cursor) {
         UiSE_SelectChange();
@@ -182,7 +182,7 @@ void clMnCardT01::Select() {
     return;
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
-    ItemMsg_Get()->SetTime(-1.0f);
+    TimerDisp_GetOrCreate()->SetTime(-1.0f);
     prompt.p->FadeOut();
     ChoicePanel_Close(detail);
     UiSE_Decide2();
@@ -306,7 +306,7 @@ void clMnCardT01::Update() {
         break;
     case STATE_FINISH:
         prompt.p->FadeOut();
-        ItemMsg_Get()->SetTime(-1.0f);
+        TimerDisp_GetOrCreate()->SetTime(-1.0f);
         if (detail->state == 6) {
             state = STATE_DONE;
         }
