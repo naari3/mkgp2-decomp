@@ -421,7 +421,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     offset.y = offsetData->y;
     offset.z = offsetData->z;
     TransformOffset(&mat, &offset);
-    TornadoEffect_SetMatrixRow0_5c(tornado, offset.x, offset.y, offset.z);
+    TornadoEffect_SetMatrixRow(tornado, offset.x, offset.y, offset.z);
     TornadoEffect_SetModelMatrix(tornado, &mat.m[0][0]);
     TornadoEffect_Tick(self->tornado.p, 6);
     if (ShadowAreaMgr_QueryPoint(g_shadowAreaMgr, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {

@@ -45,7 +45,7 @@ void KartEffectFadeTransit::Tick()
                 }
                 owner->speedCurve.speedClass = 0;
             }
-            KartBody_SetWarpTransitFlag(this->body, 0);
+            TornadoEffect_SetWarpTransit(this->body, 0);
             ShadowBillboard_BeginFadeCleanup(this->shadow);
         }
     }
@@ -81,7 +81,7 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
         this->elapsed = 0.0f;
         this->kart->response = 0.6f;
         kart_set_level(this->kart, this->level, 0.0f);
-        KartBody_SetWarpTransitFlag(this->body, 1);
+        TornadoEffect_SetWarpTransit(this->body, 1);
         ShadowBillboard_BeginBoostScale(this->shadow);
         if (this->isPlayer == 1) {
             TransitionEffect_Start(camera_effect(), 0.25f, SCREENFX_SHAKE);

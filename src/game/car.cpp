@@ -126,10 +126,10 @@ extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
 #include "game/Tachometer.h"
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
 #ifdef __MWERKS__
-extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, int mode, float r, float g, float b);
+extern void TornadoEffect_SetScale(TornadoEffect *fx, int mode, float x, float y, float z);
 #else /* the definition's order (TornadoEffect.c) */
-extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, float r, float g, float b, unsigned char now);
-#define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
+extern void TornadoEffect_SetScale(TornadoEffect *fx, float x, float y, float z, unsigned char now);
+#define TornadoEffect_SetScale(fx, mode, x, y, z) TornadoEffect_SetScale(fx, x, y, z, mode)
 #endif
 /* the runtime's __unexpected (no game header) and CollisionObject's
  * constructor and destructor by their link names */
@@ -1172,7 +1172,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
 }
 
 void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 SetTireColorY__11clCarObjectFf */
-    TornadoEffect_SetColorY(tornado.get(), y);
+    TornadoEffect_SetSquashY(tornado.get(), y);
 }
 
 void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 SetVelocity__11clCarObjectFP3Vec */
@@ -1473,7 +1473,7 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
             } else {
                 this->movement.get()->SetTravelProgress(0.0f);
             }
-            TireEffect_ResetSpin(this->tornado.get(), 0.0f, 0.0f);
+            TornadoEffect_ResetTireStrength(this->tornado.get(), 0.0f, 0.0f);
         }
         this->raceStarted = active;
     }
@@ -1506,7 +1506,7 @@ void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float
             } else {
                 this->movement.get()->SetTravelProgress(0.0f);
             }
-            TireEffect_ResetSpin(this->tornado.get(), 0.0f, 0.0f);
+            TornadoEffect_ResetTireStrength(this->tornado.get(), 0.0f, 0.0f);
         }
         this->raceStarted = active;
     }
@@ -1574,7 +1574,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  C
         MediaBoard_PollCompletion(this->audio.p, 0.0f);
         KartAudioChannel_PlayColorMatchSE(this->audio.p, 0, 0.0f, 0);
         TornadoEffect_SetTerrainTypes(this->tornado.p, 0, 0);
-        TireEffect_ResetSpin(this->tornado.p, 0.0f, 0.0f);
+        TornadoEffect_ResetTireStrength(this->tornado.p, 0.0f, 0.0f);
         this->itemHitCooldown = 0x2d;
         break;
     case CAR_EFFECT_ENDED:
@@ -1690,9 +1690,9 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
         this->steerInput = 0.0f;
         this->accelInput = 1.0f;
         this->brakeInput = 0.0f;
-        KartBody_SetWarpTransitFlag(this->tornado.get(), 1);
+        TornadoEffect_SetWarpTransit(this->tornado.get(), 1);
     } else if (dash == WARPRUN_ENDED) {
-        KartBody_SetWarpTransitFlag(this->tornado.get(), 0);
+        TornadoEffect_SetWarpTransit(this->tornado.get(), 0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);
     zone = WarpZone_FindContaining(mgr, mv->orientation.m[3][0], mv->orientation.m[3][1], mv->orientation.m[3][2]);
@@ -2021,7 +2021,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         row.x = rx;
         row.y = ry;
         row.z = rz;
-        TornadoEffect_SetMatrixRow0_5c(this->tornado.p, rx, ry, rz);
+        TornadoEffect_SetMatrixRow(this->tornado.p, rx, ry, rz);
     }
     TornadoEffect_SetModelMatrix(this->tornado.p, mtx);
     TornadoEffect_SetSteer(this->tornado.p, this->steerInput);
@@ -2061,7 +2061,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
             }
             MediaBoard_PollCompletion(this->audio.p, 0.0f);
             KartAudioChannel_PlayColorMatchSE(this->audio.p, 0, 0, 0.0f);
-            TireEffect_ResetSpin(this->tornado.p, 0.0f, 0.0f);
+            TornadoEffect_ResetTireStrength(this->tornado.p, 0.0f, 0.0f);
             TornadoEffect_SuppressTireEffect(this->tornado.p);
         }
     }

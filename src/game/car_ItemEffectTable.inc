@@ -373,7 +373,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 switch (camk) {
                 case 3:
                     ShadowBillboard_TriggerSpinFlash(owner->camera.p);
-                    TornadoEffect_SetColorY(owner->tornado.p, 0.5f);
+                    TornadoEffect_SetSquashY(owner->tornado.p, 0.5f);
                     break;
                 case 1: {
                     clScreenEffect *cam;
@@ -549,7 +549,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     switch (camk) {
                                     case 3:
                                         ShadowBillboard_TriggerSpinFlash(own2->camera.get());
-                                        TornadoEffect_SetColorY(own2->tornado.get(), 0.5f);
+                                        TornadoEffect_SetSquashY(own2->tornado.get(), 0.5f);
                                         break;
                                     case 1: {
                                         clScreenEffect *cam;
@@ -649,7 +649,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
         ShadowBillboard_SetHeightOffset(this->owner->camera.get(), 4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;
         s = 1.1f * s + 0.1f;
-        TornadoEffect_SetColorRGBLerp(fx, 1, s, c, 1.0f);
+        TornadoEffect_SetScale(fx, 1, s, c, 1.0f);
     }
     if (ItemBus_TestFlags(bus, 0x2000000000000ULL) == 1) {
         this->runBlend24 += 0.016666668f;
@@ -691,7 +691,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
         return desc->itemId;
     }
     if ((unsigned char)ItemObject_GetWorkByte((struct ItemObject *)itemObj, 0) == 0) {
-        TornadoEffect_SetColorY(owner->tornado.get(), 0.01f);
+        TornadoEffect_SetSquashY(owner->tornado.get(), 0.01f);
         EffectSpeed_ApplySpeedScale((struct SpeedInitOwner *)mediaReq, 0.1f, 0.6f);
     } else {
         KartMovement *mov;

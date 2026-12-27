@@ -65,23 +65,23 @@ void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
 void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag);
 void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned char reset);
 void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out);
-void TornadoEffect_SetColorY(TornadoEffect *e, float y);
+void TornadoEffect_SetSquashY(TornadoEffect *e, float y);
 float TornadoEffect_GetSpinAngle(TornadoEffect *e);
 void TornadoEffect_SetSpinAngle(TornadoEffect *e, float v);
 void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v);
-void TornadoEffect_SetColorRGBLerp(TornadoEffect *e, float r, float g, float b, unsigned char now);
+void TornadoEffect_SetScale(TornadoEffect *e, float x, float y, float z, unsigned char now);
 void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z);
-void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *e, float x, float y, float z);
+void TornadoEffect_SetMatrixRow(TornadoEffect *e, float x, float y, float z);
 void TornadoEffect_SetSteer(TornadoEffect *e, float v);
 void TornadoEffect_SetModelMatrix(TornadoEffect *e, const float *m);
-void TireEffect_ResetSpin(TornadoEffect *e, float a, float b);
+void TornadoEffect_ResetTireStrength(TornadoEffect *e, float a, float b);
 void TornadoEffect_SetTireStrengthAndRate(TornadoEffect *e, float a, float b);
 void TornadoEffect_SuppressTireEffect(TornadoEffect *e);
 void TornadoEffect_ResumeTireEffect(TornadoEffect *e, float v);
 void TornadoEffect_SetTargetLean(TornadoEffect *e, float v);
 void TornadoEffect_SetFullTireStrength(TornadoEffect *e, unsigned char on);
 void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned int b);
-void KartBody_SetWarpTransitFlag(TornadoEffect *e, unsigned char on);
+void TornadoEffect_SetWarpTransit(TornadoEffect *e, unsigned char on);
 void TornadoEffect_StartWarpTransit(TornadoEffect *e);
 void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
@@ -649,19 +649,19 @@ void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src,
 }
 
 /* 0x80057A4C size:0x40 */
-void TornadoEffect_SetColorRGBLerp(TornadoEffect *e, float r, float g, float b, unsigned char now) {
+void TornadoEffect_SetScale(TornadoEffect *e, float x, float y, float z, unsigned char now) {
     if (now == 1) {
-        e->scale.x = r;
-        e->scale.y = g;
-        e->scale.z = b;
-        e->targetScale.x = r;
-        e->targetScale.y = g;
-        e->targetScale.z = b;
+        e->scale.x = x;
+        e->scale.y = y;
+        e->scale.z = z;
+        e->targetScale.x = x;
+        e->targetScale.y = y;
+        e->targetScale.z = z;
     } else {
         e->scaleMode = 3;
-        e->targetScale.x = r;
-        e->targetScale.y = g;
-        e->targetScale.z = b;
+        e->targetScale.x = x;
+        e->targetScale.y = y;
+        e->targetScale.z = z;
     }
 }
 
@@ -688,7 +688,7 @@ float TornadoEffect_GetSpinAngle(TornadoEffect *e) {
 }
 
 /* 0x800579D8 size:0x28 */
-void TornadoEffect_SetColorY(TornadoEffect *e, float y) {
+void TornadoEffect_SetSquashY(TornadoEffect *e, float y) {
     e->scaleMode = 1;
     e->targetScale.x = 1.0f;
     e->targetScale.y = y;
@@ -723,14 +723,14 @@ void TornadoEffect_SetSteer(TornadoEffect *e, float v) {
 }
 
 /* 0x800578C4 size:0x10 */
-void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *e, float x, float y, float z) {
+void TornadoEffect_SetMatrixRow(TornadoEffect *e, float x, float y, float z) {
     e->matrixRow.x = x;
     e->matrixRow.y = y;
     e->matrixRow.z = z;
 }
 
 /* 0x8005785C size:0x68 */
-void TireEffect_ResetSpin(TornadoEffect *e, float a, float b) {
+void TornadoEffect_ResetTireStrength(TornadoEffect *e, float a, float b) {
     e->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
     e->tireRate = Saturate_Double(b, 0.0f, 1.0f);
     e->tireStrength = e->initialTireStrength;
@@ -776,7 +776,7 @@ void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned in
 }
 
 /* 0x8005771C size:0x1C */
-void KartBody_SetWarpTransitFlag(TornadoEffect *e, unsigned char on) {
+void TornadoEffect_SetWarpTransit(TornadoEffect *e, unsigned char on) {
     e->warpTransit = on;
     if (e->warpTransit == 1) {
         e->warpFrames = -1;

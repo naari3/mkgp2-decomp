@@ -12371,7 +12371,7 @@ Still declared (tools/data_order.json). Two readings checked:
   the target's entry (108a0000 00000148 00180010 0 8200002c Vec3c_Dtor),
   so the hand-written ApplyImpact entry is gone (keys "@1210"/"@1211").
   Tick (Vec3c_Dtor on sp+0x14, the `s.row` slot, range from the return of
-  TornadoEffect_SetMatrixRow0_5c): a block-local `Vec3c row(k0, vy, k0)`
+  TornadoEffect_SetMatrixRow): a block-local `Vec3c row(k0, vy, k0)`
   in place of s.row moves the frame (231 lines); splitting the `s` struct
   into separate locals 550. Closest: s.row taken out of the struct (so
   the struct is sqD, col2c8, col2c4, vel, m) and the block-local Vec3c:
