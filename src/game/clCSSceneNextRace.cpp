@@ -44,18 +44,18 @@ class clRankLog;
 #include "game/singleton/RankLog.h"
 
 struct clCSPartsYNWindowNR;
-static inline unsigned char HasNoCredits(const clCSPartsYNWindowNR *panel);
+static inline unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
 
 struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int credits;
-    unsigned char noCredits, expired, multiple, changed, confirmed;
+    unsigned char creditReady, expired, multiple, changed, confirmed;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
         this->SetTimer(1200);
         credits = CreditMgr_GetCoinsNeeded(1);
         changed = 0;
         int coins = CreditMgr_GetCoinsPerCredit(1);
         if (coins > 1 && coins != credits) changed = 1;
-        noCredits = 0;
+        creditReady = 0;
         expired = 0;
         multiple = g_backupData.coin;
         confirmed = 0;
@@ -72,7 +72,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         changed = 1;
         SetTimer(1200);
     }
-    unsigned char noCredits = HasNoCredits(this);
+    unsigned char creditReady = IsCreditReady(this);
     int state = 0;
     unsigned char pressed = 0;
     if (MenuInput_Get()) state = MenuInput_Get()->dir;
@@ -103,12 +103,12 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
             }
             if (state == -1) {
                 SetCursor(0);
-            } else if (noCredits && noCredits != this->noCredits && !expired) {
+            } else if (creditReady && creditReady != this->creditReady && !expired) {
                 expired = 1;
                 SetCursor(0);
             }
         }
-        this->noCredits = noCredits;
+        this->creditReady = creditReady;
         return 0;
     }
 finish:
@@ -169,7 +169,9 @@ finish:
 }
 };
 
-static inline unsigned char HasNoCredits(const clCSPartsYNWindowNR *panel) {
+/* credits is the coins still missing (CreditMgr_GetCoinsNeeded): 0 or less
+ * means the next race can be paid for. */
+static inline unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel) {
     return panel->credits <= 0;
 }
 

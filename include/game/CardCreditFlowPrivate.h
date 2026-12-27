@@ -32,7 +32,9 @@ int CardErr_CheckEject(int);
 #include "game/Sci2CardRW.h"
 void DebugPrintf(const char*,...);
 }
-static inline bool CreditUnavailable(clMnCardRenew *s) {
+/* True when the game can start: free play, or enough coins are in
+ * (CreditMgr_GetCoinsNeeded returns the coins still missing). */
+static inline bool CreditReady(clMnCardRenew *s) {
  if(CreditMgr_GetPlayState(CREDIT_SLOT_GAME)==PLAYSTATE_FREE_PLAY) return 1;
  if(CreditMgr_GetCoinsNeeded(s->slot)==0) return 1;
  return 0;
