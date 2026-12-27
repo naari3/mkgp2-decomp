@@ -31,7 +31,6 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
             }
         }
     }
-
 }
 
 clTitleDisp2::clTitleDisp2(int layer_)
@@ -109,17 +108,13 @@ clTitleDisp2::clTitleDisp2(int layer_)
     }
 }
 
-
 clTitleDisp2::~clTitleDisp2() {
     for (int i = 0; i < count; i++) {
         SpriteHandle_Destroy(sprites[i]);
     }
 }
 
-extern "C" clTitleDisp2 *clTitleDisp2_Create(int layer) {
-    return new clTitleDisp2(layer);
-}
-
+extern "C" clTitleDisp2 *clTitleDisp2_Create(int layer) { return new clTitleDisp2(layer); }
 
 extern "C" void clTitleDisp2_Load() { PreloadResource(3015); }
 extern "C" void clTitleDisp2_Unload() { ReleaseResource(3015); }
@@ -190,9 +185,7 @@ void clTitleDisp2::Update() {
     }
 }
 
-void clTitleDisp2::Draw() {
-}
-
+void clTitleDisp2::Draw() {}
 
 void clTitleDisp2::SetDelay(int n) {
     if (state < STATE_SLIDE_OUT) {

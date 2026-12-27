@@ -25,21 +25,13 @@ const short g_roundLabelAnimIds[8] = { 5938, 5939, 5940, 5941, 5938, 5939, 5940,
 const short g_courseShortIds[8][2] = { 5864, 5863, 5867, 5868, 5885, 5886, 5887, 5888, 5889, 5890, 5891, 5892, 5861, 5862, 5865, 5866 };
 const float g_courseRecordCursorX[17] = { 450.0f, 420.0f, 376.0f, 460.0f, 430.0f, 386.0f, 430.0f, 460.0f, 490.0f, 418.0f, 500.0f, 516.0f, 410.0f, 415.0f, 460.0f, 510.0f, 0.0f };
 
-float Course_GetRecordCursorX(int cup, int longRound) {
-    return g_courseRecordCursorX[(cup - 1) * 2 + longRound];
-}
+float Course_GetRecordCursorX(int cup, int longRound) { return g_courseRecordCursorX[(cup - 1) * 2 + longRound]; }
 
-short GetCourseShortIdByCupAndMirror(int cup, int round) {
-    return g_courseShortIds[cup - 1][round % 2];
-}
+short GetCourseShortIdByCupAndMirror(int cup, int round) { return g_courseShortIds[cup - 1][round % 2]; }
 
-int Round_GetLabelAnimId(int i) {
-    return g_roundLabelAnimIds[i];
-}
+int Round_GetLabelAnimId(int i) { return g_roundLabelAnimIds[i]; }
 
-short Cup_GetPanelSpriteId(int i) {
-    return g_cupPanelSpriteIds[i];
-}
+short Cup_GetPanelSpriteId(int i) { return g_cupPanelSpriteIds[i]; }
 
 short Course_GetPreviewAnimId(int cup, int round, int second) {
     if (second == 0) {

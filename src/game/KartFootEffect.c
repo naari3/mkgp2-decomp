@@ -66,7 +66,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     }
     self->scale*=1.5f;
     if(self->driver) Vec3_Add_DestFirst(&self->pos,&parent,&self->offset);
-    camera=(Vec *)(&g_drawEffectCamera.eye);
+    camera=&g_drawEffectCamera.eye;
     phase=Vec3_DistanceSqrt(&self->pos,camera);
     if(100.0f<phase) self->scale*=0.002f*(phase-100.0f)+1.0f;
     pos=self->pos;

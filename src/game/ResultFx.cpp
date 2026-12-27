@@ -364,8 +364,8 @@ void clCSPartsChallenge::DrawCaption(float a) {
     TextManager t2;
     s = 0.1f * (1.0f - a) + 1.0f;
     if (g_backupData.region == 0) {
-        t0.SetTexture(Course_GetTexture(cup, 0, -1));
-        t1.SetTexture(Course_GetTexture(cup, 1, -1));
+        t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+        t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
         t2.SetTexture("");
         t0.SetPos(330.0f, 340.0f);
         t1.SetPos(330.0f, 374.0f);
@@ -374,9 +374,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
         t1.advance = -4.0f;
         t2.advance = -2.0f;
     } else if (IsCardValid() == 1) {
-        t0.SetTexture(Course_GetTexture(cup, 0, -1));
-        t1.SetTexture(Course_GetTexture(cup, 1, -1));
-        t2.SetTexture(Course_GetTexture(cup, 2, -1));
+        t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+        t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+        t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
         t0.SetPos(335.0f, 330.0f);
         t1.SetPos(335.0f, 355.0f);
         t2.SetPos(335.0f, 380.0f);
@@ -385,14 +385,14 @@ void clCSPartsChallenge::DrawCaption(float a) {
         switch (g_cupId) {
         case CUP_MR:
         case CUP_WC:
-            t0.SetTexture(Course_GetTexture(cup, 0, -1));
-            t1.SetTexture(Course_GetTexture(cup, 1, -1));
-            t2.SetTexture(Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
+            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+            t2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         case CUP_PC:
-            t0.SetTexture(Course_GetTexture(cup, 0, -1));
-            t1.SetTexture(Course_GetTexture(cup, 1, -1), MiniGame_GetTimerValue());
-            t2.SetTexture(Course_GetTexture(cup, 2, -1));
+            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            t1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
+            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         case CUP_DK: {
             const DKCourseData *cd = (const DKCourseData *)MiniGame_GetCourseData();
@@ -401,9 +401,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 n = 15;
             }
-            t0.SetTexture(Course_GetTexture(cup, 0, -1), n);
-            t1.SetTexture(Course_GetTexture(cup, 1, -1));
-            t2.SetTexture(Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
+            t0.SetTexture(Course_GetChallengeText(cup, 0, -1), n);
+            t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+            t2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         }
         case CUP_YI: {
@@ -413,9 +413,9 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 f = 75.0f;
             }
-            t0.SetTexture(Course_GetTexture(cup, 0, -1), (int)f);
-            t1.SetTexture(Course_GetTexture(cup, 1, -1), MiniGame_GetTimerValue());
-            t2.SetTexture(Course_GetTexture(cup, 2, -1));
+            t0.SetTexture(Course_GetChallengeText(cup, 0, -1), (int)f);
+            t1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
+            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         }
         case CUP_DN: {
@@ -425,16 +425,16 @@ void clCSPartsChallenge::DrawCaption(float a) {
             } else {
                 f = 70.0f;
             }
-            t0.SetTexture(Course_GetTexture(cup, 0, -1));
-            t1.SetTexture(Course_GetTexture(cup, 1, -1), (int)f);
-            t2.SetTexture(Course_GetTexture(cup, 2, -1));
+            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            t1.SetTexture(Course_GetChallengeText(cup, 1, -1), (int)f);
+            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         }
         case CUP_KP:
         case CUP_RB:
-            t0.SetTexture(Course_GetTexture(cup, 0, -1));
-            t1.SetTexture(Course_GetTexture(cup, 1, -1));
-            t2.SetTexture(Course_GetTexture(cup, 2, -1));
+            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         }
         t0.SetPos(335.0f, 330.0f);

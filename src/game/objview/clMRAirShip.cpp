@@ -12,7 +12,7 @@ extern "C" {
 #include "game/types/clMRAirShip.h"
 struct Path186Def {
     const char *joint[4];
-    Vec3f *points;
+    const Vec3f *points;
     int count;
 };
 static const Vec3f sRedShipPath[12] = {
@@ -41,10 +41,10 @@ static const Vec3f sGreenShipPath[9] = {
     {-440.0f, 485.0f, -4200.0f},
 };
 static const Path186Def sShipDefs[2] = {
-    {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, (Vec3f *)sRedShipPath, 12},
-    {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, (Vec3f *)sGreenShipPath, 9}
+    {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, sRedShipPath, 12},
+    {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, sGreenShipPath, 9}
 };
-static inline Vec3f *CyclicPoint(AirShipPathState *path, int count, int index) {
+static inline const Vec3f *CyclicPoint(AirShipPathState *path, int count, int index) {
     if (index >= count) index -= count;
     return &path->points[index];
 }
@@ -84,7 +84,7 @@ clMRAirShip::clMRAirShip() {
         paths[i].time = 0.0f;
         AirShipPathState *p = &paths[i];
         for (int control = 0; control < 3; control++) {
-            Vec3f *v = CyclicPoint(p, p->count, p->index + control);
+            const Vec3f *v = CyclicPoint(p, p->count, p->index + control);
             CopyPoint(&p->control[control], v);
         }
         p->control[0].x = 0.5f * (p->control[0].x+p->control[1].x);
@@ -114,9 +114,9 @@ void clMRAirShip::Update() {
             p->time -= 1.0f;
             p->index++;
             if (p->index >= p->count) p->index = 0;
-            { Vec3f *v = CyclicPoint(p, p->count, p->index); p->control[0].x = v->x; p->control[0].y = v->y; p->control[0].z = v->z; }
-            { Vec3f *v = CyclicPoint(p, p->count, p->index+1); p->control[1].x = v->x; p->control[1].y = v->y; p->control[1].z = v->z; }
-            { Vec3f *v = CyclicPoint(p, p->count, p->index+2); p->control[2].x = v->x; p->control[2].y = v->y; p->control[2].z = v->z; }
+            { const Vec3f *v = CyclicPoint(p, p->count, p->index); p->control[0].x = v->x; p->control[0].y = v->y; p->control[0].z = v->z; }
+            { const Vec3f *v = CyclicPoint(p, p->count, p->index+1); p->control[1].x = v->x; p->control[1].y = v->y; p->control[1].z = v->z; }
+            { const Vec3f *v = CyclicPoint(p, p->count, p->index+2); p->control[2].x = v->x; p->control[2].y = v->y; p->control[2].z = v->z; }
             p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
             p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
             p->control[0].z = 0.5f * (p->control[0].z + p->control[1].z);

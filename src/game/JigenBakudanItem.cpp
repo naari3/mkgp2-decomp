@@ -62,7 +62,7 @@ static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *effect
 
 
 
-static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
+static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -84,7 +84,7 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
     }
 }
 
-static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
+static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -99,7 +99,7 @@ static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
         Item_Finish(item);
 }
 
-void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
+void JigenBakudanItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->kind) {
     case ITEM_JIGEN_BAKUDAN_SMALL: {
@@ -182,7 +182,7 @@ static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *conte
     GetSpawnPosition((Vec *)&item->sprite.r, scale, scale, scale);
 }
 
-void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
+void JigenBakudanItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
     Vec currentTranslation;
@@ -271,7 +271,7 @@ static inline void Recover(ItemObject *item, int kind)
     Item_React(item, kind);
 }
 
-void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *context)
+void JigenBakudanItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
     switch (item->step) {
@@ -577,7 +577,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
 
 /* ---- GabyouItemDispatch.cpp ---- */
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
-void GabyouItem_Dispatch_2Eto31(ItemObject *item)
+void JigenBakudanItem_Dispatch_2Eto31(ItemObject *item)
 {
     unsigned int ones, tens;
     int childIndex;
@@ -620,22 +620,22 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         }
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        GabyouItem_Tick_HeldAndHoming_2Eto31(item, context);
+        JigenBakudanItem_Tick_HeldAndHoming_2Eto31(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case ITEM_REACT_BLOCKED: GabyouItem_OnHitFlush_2Eto31(item, context); break;
-        case ITEM_REACT_TETHER: GabyouItem_TetherToKart(item, context); break;
-        case ITEM_REACT_ITEM_HIT: GabyouItem_OnHitFlush_2Eto31(item, context); break;
-        case ITEM_REACT_PUSHED: GabyouItem_OrbitBack(item, context); break;
-        case ITEM_REACT_WALL: GabyouItem_OnHitFlush_2Eto31(item, context); break;
-        case ITEM_REACT_FELL: GabyouItem_OnImpactTick_2Eto31(item, context); break;
-        case ITEM_REACT_TIMEOUT: GabyouItem_OnImpactTick_2Eto31(item, context); break;
+        case ITEM_REACT_BLOCKED: JigenBakudanItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_TETHER: JigenBakudanItem_TetherToKart(item, context); break;
+        case ITEM_REACT_ITEM_HIT: JigenBakudanItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_PUSHED: JigenBakudanItem_OrbitBack(item, context); break;
+        case ITEM_REACT_WALL: JigenBakudanItem_OnHitFlush_2Eto31(item, context); break;
+        case ITEM_REACT_FELL: JigenBakudanItem_OnImpactTick_2Eto31(item, context); break;
+        case ITEM_REACT_TIMEOUT: JigenBakudanItem_OnImpactTick_2Eto31(item, context); break;
         case ITEM_REACT_HIT_KART:
-            if (!context->u00.impactReady) GabyouItem_OnHitFlush_2Eto31(item, context);
+            if (!context->u00.impactReady) JigenBakudanItem_OnHitFlush_2Eto31(item, context);
             else if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                GabyouItem_OnImpactTick_2Eto31(item, context);
-            else GabyouItem_OnHitFlush_2Eto31(item, context);
+                JigenBakudanItem_OnImpactTick_2Eto31(item, context);
+            else JigenBakudanItem_OnHitFlush_2Eto31(item, context);
             break;
         case 2: break;
         case ITEM_REACT_LANDED: break;
@@ -722,7 +722,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
     case ITEM_MEMAI_KIN:
         if (context->effect) {
             JointByName_GetWorldPosition(&cameraEffectPosition, &item->sprite, "item_center_joint");
-            Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, (Vec *)(&g_drawEffectCamera.eye));
+            Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, &g_drawEffectCamera.eye);
             float magnitude = Vec3_Magnitude_Wrapper(&cameraOffset);
             magnitude = 1.0f / magnitude;
             magnitude = 2.0f * magnitude;

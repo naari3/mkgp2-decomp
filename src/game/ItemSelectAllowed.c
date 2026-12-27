@@ -65,7 +65,9 @@ unsigned char IsItemSelectAllowed(void) {
     g_roundItemChoices[2] = selected[2];
     DebugPrintf("IsItemSelect : %d\n", IsSpecialItemRound() == 1);
     DebugPrintf("getCardUse   : %d\n", g_cardUse == 1);
-    if (IsSpecialItemRound() == 1 && g_cardUse == 1) return 1;
+    if (IsSpecialItemRound() == 1 && g_cardUse == 1) {
+        return 1;
+    }
     cup = g_cupId;
     round = g_roundIndex;
     selected[0] = SelectRoundItem(g_roundItemTable, cup, round, 0);
@@ -76,4 +78,3 @@ unsigned char IsItemSelectAllowed(void) {
     g_roundItemChoices[2] = selected[2];
     return 0;
 }
-

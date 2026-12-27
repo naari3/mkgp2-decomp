@@ -17,7 +17,8 @@ const int kItemBannerResIds[4][2] = {
 const float kItemBannerOffsets[4][2] = {
     { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },
 };
-int ItemAlias_DestToSource(int item, int *out); /* ItemAlias.h takes unsigned char *; this caller's out value is an int */
+int ItemAlias_DestToSource(int item,
+                           int *out); /* ItemAlias.h takes unsigned char *; this caller's out value is an int */
 }
 
 struct clRubBack {
@@ -32,8 +33,8 @@ struct clRubBack {
     std::auto_ptr<clFloatCounter> scale;
     std::auto_ptr<clIntCounter> fade;
     clRubBack()
-        : active(0), x(320.0f), y(118.0f), frame(0), loop(0), loops(6),
-          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
+        : active(0), x(320.0f), y(118.0f), frame(0), loop(0), loops(6), scale(new clFloatCounter(0.0f)),
+          fade(new clIntCounter) {
         Tween_Set(scale.get(), 0xD, 0.0f, 1.4f);
         fade->Set(0, 0xFF, 0xD);
         {
@@ -67,8 +68,8 @@ struct clRubMark {
 #include "game/types/clRubDisp.h"
 
 clRubMark::clRubMark()
-    : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0),
-      scale(new clFloatCounter(0.0f)), fade0(new clIntCounter), fade1(new clIntCounter) {
+    : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0), scale(new clFloatCounter(0.0f)),
+      fade0(new clIntCounter), fade1(new clIntCounter) {
     int i;
     Tween_Set(scale.get(), 0xD, 3.5f, 1.0f);
     fade0->Set(0, 0xFF, 0xD);
@@ -226,9 +227,7 @@ void clRubMark::Update() {
     }
 }
 
-clRubBack::~clRubBack() {
-    SpriteHandle_Destroy(sprite);
-}
+clRubBack::~clRubBack() { SpriteHandle_Destroy(sprite); }
 
 void clRubBack::Update() {
     if (active) {

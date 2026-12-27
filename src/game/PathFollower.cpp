@@ -12,39 +12,27 @@ extern "C" {
 #include "game/PathCursor.h"
 }
 
-void PathFollower::RequestPath(int value) {
-    this->requested = value;
-}
+void PathFollower::RequestPath(int value) { requested = value; }
 
 int PathFollower::FindNearestWaypoint(float x, float y, float z, float maxDist) {
-    return Waypoint_FindNearest(this->cursor.get(), 0, x, y, z, maxDist);
+    return Waypoint_FindNearest(cursor.get(), 0, x, y, z, maxDist);
 }
 
 Waypoint *PathFollower::GetWaypointAhead(int offset) {
-    FollowerCursor *path = this->cursor.get();
+    FollowerCursor *path = cursor.get();
     int total = Path_GetTotalCount(path);
     return Path_GetWaypointPtr(path, (offset + Path_GetTotalCount(path)) % total);
 }
 
-FollowerCursor *PathFollower::GetCursor() {
-    return this->cursor.get();
-}
+FollowerCursor *PathFollower::GetCursor() { return cursor.get(); }
 
-int PathFollower::GetWaypointIndex() const {
-    return Path_GetCurrentIndex(this->cursor.get());
-}
+int PathFollower::GetWaypointIndex() const { return Path_GetCurrentIndex(cursor.get()); }
 
-int PathFollower::GetPath() {
-    return this->path;
-}
+int PathFollower::GetPath() { return path; }
 
-void PathFollower::SetWaypointIndex(int index) {
-    PathCursor_SetIndex(this->cursor.get(), index);
-}
+void PathFollower::SetWaypointIndex(int index) { PathCursor_SetIndex(cursor.get(), index); }
 
-void PathFollower::AdvanceWaypoint() {
-    Waypoint_Advance(this->cursor.get());
-}
+void PathFollower::AdvanceWaypoint() { Waypoint_Advance(cursor.get()); }
 #include "game/clEnemyParam.h"
 extern "C" {
 #include "game/clGame.h"
@@ -52,8 +40,7 @@ extern int g_totalLaps; /* no unit defines the race timers yet (docs/open_work.m
 extern const int g_pathFollowerCooldown;
 }
 
-static inline void ResetFollower(PathFollower *self)
-{
+static inline void ResetFollower(PathFollower *self) {
     void *pathData = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), self->path);
     if (self->cursor.get()) {
         PathCursor_ResetToPath(self->cursor.get(), pathData);
@@ -67,113 +54,113 @@ static inline void ResetFollower(PathFollower *self)
 }
 
 void PathFollower::Update() {
-    if (g_gameMode != GAMEMODE_GP) return;
-    if (this->cooldown > 0) {
-        this->cooldown--;
+    if (g_gameMode != GAMEMODE_GP) {
         return;
     }
-    if (this->requested != -1) {
-        this->path = this->requested;
-        ResetFollower(this);
-        this->requested = -1;
-        this->cooldown = g_pathFollowerCooldown;
+    if (cooldown > 0) {
+        cooldown--;
+        return;
     }
-    AIPairRecord *input = &g_aiPairRecords[this->index];
-    switch (this->mode) {
+    if (requested != -1) {
+        path = requested;
+        ResetFollower(this);
+        requested = -1;
+        cooldown = g_pathFollowerCooldown;
+    }
+    AIPairRecord *input = &g_aiPairRecords[index];
+    switch (mode) {
     case RULE_BEHIND_PLAYER:
         if (input->rankDifference < 0) {
-            this->mode = RULE_NONE;
-            this->selection = -1;
+            mode = RULE_NONE;
+            selection = -1;
         }
         return;
     case RULE_AHEAD_OF_PLAYER:
         if (input->rankDifference > 0) {
-            this->mode = RULE_NONE;
-            this->selection = -1;
+            mode = RULE_NONE;
+            selection = -1;
         }
         return;
     case RULE_FINAL_LAP:
-        if (g_totalLaps - this->driver->lap != 0) {
-            this->mode = RULE_NONE;
-            this->selection = -1;
+        if (g_totalLaps - driver->lap != 0) {
+            mode = RULE_NONE;
+            selection = -1;
         }
         return;
     case RULE_FIRST_LAP:
-        if (g_totalLaps - 1 != g_totalLaps - this->driver->lap) {
-            this->mode = RULE_NONE;
-            this->selection = -1;
+        if (g_totalLaps - 1 != g_totalLaps - driver->lap) {
+            mode = RULE_NONE;
+            selection = -1;
         }
         return;
     case RULE_SECOND_TO_LAST_LAP:
-        if (g_totalLaps - this->driver->lap != 1) {
-            this->mode = RULE_NONE;
-            this->selection = -1;
+        if (g_totalLaps - driver->lap != 1) {
+            mode = RULE_NONE;
+            selection = -1;
         }
         return;
     }
-    int candidate = PathRule_FindNext(this->selection, -1);
+    int candidate = PathRule_FindNext(selection, -1);
     while (candidate != -1) {
         switch (PathRule_GetKind(candidate)) {
         case RULE_BEHIND_PLAYER:
             if (input->rankDifference > 0) {
-                this->mode = RULE_BEHIND_PLAYER;
-                this->path = PathRule_GetPath(candidate);
+                mode = RULE_BEHIND_PLAYER;
+                path = PathRule_GetPath(candidate);
                 ResetFollower(this);
-                this->cooldown = g_pathFollowerCooldown;
+                cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
         case RULE_AHEAD_OF_PLAYER:
             if (input->rankDifference < 0) {
-                this->mode = RULE_AHEAD_OF_PLAYER;
-                this->path = PathRule_GetPath(candidate);
+                mode = RULE_AHEAD_OF_PLAYER;
+                path = PathRule_GetPath(candidate);
                 ResetFollower(this);
-                this->cooldown = g_pathFollowerCooldown;
+                cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
         case RULE_FINAL_LAP:
-            if (g_totalLaps - this->driver->lap == 0) {
-                this->mode = RULE_FINAL_LAP;
-                this->path = PathRule_GetPath(candidate);
+            if (g_totalLaps - driver->lap == 0) {
+                mode = RULE_FINAL_LAP;
+                path = PathRule_GetPath(candidate);
                 ResetFollower(this);
-                this->cooldown = g_pathFollowerCooldown;
+                cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
         case RULE_FIRST_LAP:
-            if (g_totalLaps - 1 == g_totalLaps - this->driver->lap) {
-                this->mode = RULE_FIRST_LAP;
-                this->path = PathRule_GetPath(candidate);
+            if (g_totalLaps - 1 == g_totalLaps - driver->lap) {
+                mode = RULE_FIRST_LAP;
+                path = PathRule_GetPath(candidate);
                 ResetFollower(this);
-                this->cooldown = g_pathFollowerCooldown;
+                cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
         case RULE_SECOND_TO_LAST_LAP:
-            if (g_totalLaps - this->driver->lap == 1) {
-                this->mode = RULE_SECOND_TO_LAST_LAP;
-                this->path = PathRule_GetPath(candidate);
+            if (g_totalLaps - driver->lap == 1) {
+                mode = RULE_SECOND_TO_LAST_LAP;
+                path = PathRule_GetPath(candidate);
                 ResetFollower(this);
-                this->cooldown = g_pathFollowerCooldown;
+                cooldown = g_pathFollowerCooldown;
                 return;
             }
             break;
         }
-        candidate = PathRule_FindNext(this->selection, candidate);
+        candidate = PathRule_FindNext(selection, candidate);
     }
-    if (this->selection != this->driver->rank) {
-        this->selection = this->driver->rank;
-        this->path = PathVariant_Select(this->selection);
+    if (selection != driver->rank) {
+        selection = driver->rank;
+        path = PathVariant_Select(selection);
         ResetFollower(this);
     }
 }
 
-PathFollower::~PathFollower() {
-}
+PathFollower::~PathFollower() {}
 
-PathFollower::PathFollower(KartDriver *owner, int id)
-{
+PathFollower::PathFollower(KartDriver *owner, int id) {
     driver = owner;
     index = id;
     selection = driver->rank;
@@ -195,7 +182,7 @@ PathFollower::PathFollower(KartDriver *owner, int id)
 
 /*
  * The two cooldown lengths of the path follower in frames (static
- * initializer at 0x801DC4DC, after PathFollower_Init and its destructor).
+ * initializer at 0x801DC4DC, after the PathFollower constructor and destructor).
  * PathFollower::Update reads the first one across stores, which only a
  * const object allows: constants initialised from calls the compiler could
  * not fold. Nothing reads the second.

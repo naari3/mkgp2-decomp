@@ -19,7 +19,7 @@
  * In Reload the flush and template-copy loops are inline helpers; the
  * copy loop is a flat 50-element loop that CW unrolls 5x (ctr=10), which
  * leaves the dead `li r4,0` / `addi r4,r4,4` index update seen in the
- * target (the same fragment appears in SpriteAnimHandle_Create /
+ * target (the same fragment appears in the SpriteAnimHandle constructor /
  * SpriteGroup_CreateOrInit). Inlining the flush loop also gives the
  * target's i=r31 / cursor=r30 register assignment.
  */
@@ -38,19 +38,17 @@ typedef struct SpriteAnimRes {
 
 extern "C" {
 
-
-
 void SpriteAnimHandle::SetKey(int key, int param) {
     int i;
 
-    if (this->sprite) {
+    if (sprite) {
         for (i = 0; i < 50; i++) {
-            if (this->keys[i] == -1) {
+            if (keys[i] == -1) {
                 break;
             }
-            if (key == this->keys[i]) {
-                Sprite_SetAnimParam(this->sprite, this->params[i], param);
-                this->params[i] = param;
+            if (key == keys[i]) {
+                Sprite_SetAnimParam(sprite, params[i], param);
+                params[i] = param;
                 break;
             }
         }
@@ -60,14 +58,14 @@ void SpriteAnimHandle::SetKey(int key, int param) {
 void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
     int i;
 
-    if (this->sprite) {
+    if (sprite) {
         for (i = 0; i < 50; i++) {
-            if (this->keys[i] == -1) {
+            if (keys[i] == -1) {
                 break;
             }
-            if (oldParam == this->params[i]) {
-                Sprite_SetAnimParam(this->sprite, oldParam, newParam);
-                this->params[i] = newParam;
+            if (oldParam == params[i]) {
+                Sprite_SetAnimParam(sprite, oldParam, newParam);
+                params[i] = newParam;
                 break;
             }
         }
@@ -107,8 +105,8 @@ static inline void SpriteAnimParamBlock_LoadKeys(SpriteAnimHandle *block) {
 
 void SpriteAnimHandle::Reload(int arg) {
     SpriteAnimParamBlock_Flush(this);
-    if (this->sprite) {
-        this->sprite->Load(arg, 1, 0);
+    if (sprite) {
+        sprite->Load(arg, 1, 0);
         SpriteAnimParamBlock_LoadKeys(this);
     }
 }
@@ -118,7 +116,9 @@ extern "C" void SpriteAnimHandle_Flush(SpriteAnimHandle *self) {
     if (self->sprite) {
         int i;
         for (i = 0; i < 50; ++i) {
-            if (self->keys[i] == -1) break;
+            if (self->keys[i] == -1) {
+                break;
+            }
             if (self->params[i] != self->keys[i]) {
                 Sprite_SetAnimParam(self->sprite, self->params[i], self->keys[i]);
                 self->params[i] = self->keys[i];

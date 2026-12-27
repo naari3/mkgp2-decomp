@@ -5,27 +5,23 @@
 #include "game/types/clMslDisp.h"
 #include "game/SpriteHandle.h"
 
-
-void clMslDisp::Draw() {
-}
+void clMslDisp::Draw() {}
 
 void clMslDisp::Update() {
     ResCtrl c;
     if (flag) {
-        c.resId=0x1CB6;
-        float px=x;
-        float py=y;
-        c.Show(px,py,1.0f);
-        c.blendMode=1;
-        c.blendSrc=1;
-        c.blendDst=1;
-        SpriteHandle_DrawOnce(&c,3);
+        c.resId = 0x1CB6;
+        float px = x;
+        float py = y;
+        c.Show(px, py, 1.0f);
+        c.blendMode = 1;
+        c.blendSrc = 1;
+        c.blendDst = 1;
+        SpriteHandle_DrawOnce(&c, 3);
     }
 }
 
-clMslDisp::~clMslDisp() {
-    ReleaseResource(0x1CB6);
-}
+clMslDisp::~clMslDisp() { ReleaseResource(0x1CB6); }
 
 clMslDisp::clMslDisp() {
     flag = 0;

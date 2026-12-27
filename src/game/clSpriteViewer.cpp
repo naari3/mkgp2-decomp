@@ -42,64 +42,80 @@ struct clSpriteViewer : clJobRunner {
     }
 };
 
-extern "C" clSpriteViewer *clSpriteViewer_Create() {
-    return new clSpriteViewer;
-}
+extern "C" clSpriteViewer *clSpriteViewer_Create() { return new clSpriteViewer; }
 
-clSpriteViewer::~clSpriteViewer() {
-    Sprite_Destroy(sprite, 1);
-}
+clSpriteViewer::~clSpriteViewer() { Sprite_Destroy(sprite, 1); }
 
 int clSpriteViewer::Update() {
     clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
     if (in->GetAccelerator() > 0.6f) {
         if (in->IsPressed(0x2000)) {
-            if ((resource += 50) >= 0x2B00) resource -= 0x2B00;
+            if ((resource += 50) >= 0x2B00) {
+                resource -= 0x2B00;
+            }
             Reload();
         }
         if (in->IsPressed(0x400)) {
-            if ((resource -= 50) < 0) resource += 0x2B00;
+            if ((resource -= 50) < 0) {
+                resource += 0x2B00;
+            }
             Reload();
         }
         if (repeat <= 0) {
             if (in->GetSteering() >= 0.5) {
-                if ((resource += 50) >= 0x2B00) resource -= 0x2B00;
+                if ((resource += 50) >= 0x2B00) {
+                    resource -= 0x2B00;
+                }
                 Reload(resource);
                 repeat += 10;
             } else if (in->GetSteering() <= -0.5f) {
-                if ((resource -= 50) < 0) resource += 0x2B00;
+                if ((resource -= 50) < 0) {
+                    resource += 0x2B00;
+                }
                 Reload(resource);
                 repeat += 10;
             }
         }
     } else {
         if (in->IsPressed(0x2000)) {
-            if ((++resource) >= 0x2B00) resource -= 0x2B00;
+            if ((++resource) >= 0x2B00) {
+                resource -= 0x2B00;
+            }
             Reload();
         }
         if (in->IsPressed(0x400)) {
-            if ((--resource) < 0) resource += 0x2B00;
+            if ((--resource) < 0) {
+                resource += 0x2B00;
+            }
             Reload();
         }
         if (repeat <= 0) {
             if (in->GetSteering() >= 0.5) {
-                if ((++resource) >= 0x2B00) resource -= 0x2B00;
+                if ((++resource) >= 0x2B00) {
+                    resource -= 0x2B00;
+                }
                 Reload(resource);
                 repeat += 10;
             } else if (in->GetSteering() <= -0.5f) {
-                if ((--resource) < 0) resource += 0x2B00;
+                if ((--resource) < 0) {
+                    resource += 0x2B00;
+                }
                 Reload(resource);
                 repeat += 10;
             }
         }
     }
-    if (in->IsPressed(0x800)) resource = 0;
+    if (in->IsPressed(0x800)) {
+        resource = 0;
+    }
     if (in->GetBrake() > 0.6f) {
         sprite->SetPos(0.0f, 240.0f);
     } else {
         sprite->SetPos(320.0f, 240.0f);
     }
-    if (repeat > 0) repeat--;
+    if (repeat > 0) {
+        repeat--;
+    }
     SprSlot_ClearAll();
     sprite->AdvanceAnim(0.0165f);
     return -2;

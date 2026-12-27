@@ -1,19 +1,18 @@
-extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
-/* Attract-mode flow constructor. */
+extern "C" {
+int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
+}
+/* Attract-mode join screen: counts the linked cabinets and waits for a coin
+ * or the start button to choose solo play or the battle entry. */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/os_time.h"
-
 #include "game/types/Sprite.h"
-
 #include "game/types/InputState.h"
-
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
-
 #include "game/types/clFlowFigure.h"
 
 extern "C" {
@@ -25,15 +24,7 @@ extern "C" {
 #include "game/MenuInputEnable.h"
 }
 
-extern "C" {
-
-
-extern int AttractJoin_Poll(void *self);
-
-
-
-}
-
+extern "C" int AttractJoin_Poll(clFlowFigure *self);
 
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
@@ -46,36 +37,36 @@ clFlowFigure::clFlowFigure() {
     sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[4] = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     peerCount = CountPeersWithRole(1);
-    unused10 = -1;
+    next = -1;
     syncValue = PcbSyncTable_GetMyValue();
     coins = CreditMgr_GetCoinCount(0, -1);
     startTime = OSGetTime();
-    phase = 2;
+    inputDelay = 2;
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    Sprite_SetAnimParam(sprites[1], 0x1B18, g_figurePeerAnimIds[peerCount]);
+    Sprite_SetAnimParam(sprites[1], 6936, g_figurePeerAnimIds[peerCount]);
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(1);
     }
 }
 
 clFlowFigure::~clFlowFigure() {
-        if (MenuInput_Get()) {
-            MenuInput_SetEnabled(0);
-        }
-        SetRumbleOutput(0, 0);
-        SetRumbleOutput(1, 0);
-        DestroyRumbleController();
-        ReleaseResource(0x1B4C);
-        ReleaseResource(0x1E86);
-        Sprite_SetAnimParam(sprites[1], g_figurePeerAnimIds[peerCount], 0x1B18);
-        Sprite_Destroy(sprites[0], 1);
-        Sprite_Destroy(sprites[1], 1);
-        Sprite_Destroy(sprites[2], 1);
-        Sprite_Destroy(sprites[3], 1);
-        Sprite_Destroy(sprites[4], 1);
-        FlowTimer_Set(-1.0f);
+    if (MenuInput_Get()) {
+        MenuInput_SetEnabled(0);
+    }
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
+    ReleaseResource(0x1B4C);
+    ReleaseResource(0x1E86);
+    Sprite_SetAnimParam(sprites[1], g_figurePeerAnimIds[peerCount], 6936);
+    Sprite_Destroy(sprites[0], 1);
+    Sprite_Destroy(sprites[1], 1);
+    Sprite_Destroy(sprites[2], 1);
+    Sprite_Destroy(sprites[3], 1);
+    Sprite_Destroy(sprites[4], 1);
+    FlowTimer_Set(-1.0f);
 }
 
 int clFlowFigure::Update() {
@@ -128,8 +119,8 @@ void clFlowFigure::Draw() {
         SprSlot_Commit();
         if (sprites[4] != 0) {
             SprSlot_Create(0x1597, 4, 0, 0, 0);
-        SprSlot_SetPos(160.0f, 403.0f);
-        SprSlot_Commit();
+            SprSlot_SetPos(160.0f, 403.0f);
+            SprSlot_Commit();
             sprites[4]->Draw();
         }
     }
@@ -141,30 +132,31 @@ void clFlowFigure::Draw() {
     }
 }
 
-/* ---- AttractJoinInput (first in .text: -inline deferred emits in reverse order) ---- */
+/* AttractJoin_Poll comes first in .text: -inline deferred emits in reverse order. */
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
-struct AttractJoinState {
-    char pad00[6];
-    signed char inputDelay;
-    char pad07;
-    float brightness, coins;
-    int next;
-};
 extern "C" {
 #include "game/PlayStats.h"
-int AttractJoin_Poll(void *figure) {
-    AttractJoinState *self = (AttractJoinState *)figure;
-    if (self->next != -1) return self->next;
-    InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (player->IsHeld(0x400)) SetRumbleMode(1, 1, 1);
-    unsigned char pressed = 0;
-    if (self->inputDelay != 0) self->inputDelay--;
-    else if (MenuInput_Get()->held == 1) pressed = 1;
-    if (g_noCreditAtTitle == 0) {
-        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) pressed = 1;
+int AttractJoin_Poll(clFlowFigure *self) {
+    if (self->next != -1) {
+        return self->next;
     }
-    if (self->brightness <= 0.0f || CountPeersWithRole(1) == 0) {
+    InputPlayer *player = InputMgr_GetPlayer(GetInputManager(), 0);
+    if (player->IsHeld(0x400)) {
+        SetRumbleMode(1, 1, 1);
+    }
+    unsigned char pressed = 0;
+    if (self->inputDelay != 0) {
+        self->inputDelay--;
+    } else if (MenuInput_Get()->held == 1) {
+        pressed = 1;
+    }
+    if (g_noCreditAtTitle == 0) {
+        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+            pressed = 1;
+        }
+    }
+    if (self->syncValue <= 0.0f || CountPeersWithRole(1) == 0) {
         self->next = FLOW_TITLE;
     } else if (pressed) {
         unsigned char confirmed = 0;
@@ -172,10 +164,12 @@ int AttractJoin_Poll(void *figure) {
             confirmed = 1;
             PlayStats_IncPlayCount();
             PlayStats_BeginPlaySession();
-        } else if (CreditMgr_TryConfirmPlay(0)) confirmed = 1;
+        } else if (CreditMgr_TryConfirmPlay(0)) {
+            confirmed = 1;
+        }
         if (confirmed) {
             SetRumbleMode(0, 1, 1);
-            if (self->brightness <= 0.5f || player->GetHeld(0x400) != 0) {
+            if (self->syncValue <= 0.5f || player->GetHeld(0x400) != 0) {
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
                 self->next = FLOW_CARD;
@@ -186,10 +180,14 @@ int AttractJoin_Poll(void *figure) {
             }
             SetSyncTarget(self->next);
         } else {
-            if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) g_pcbCreditChanged = 1;
+            if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+                g_pcbCreditChanged = 1;
+            }
         }
     } else {
-        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) g_pcbCreditChanged = 1;
+        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+            g_pcbCreditChanged = 1;
+        }
     }
     self->coins = (float)CreditMgr_GetCoinCount(0, -1);
     return self->next;

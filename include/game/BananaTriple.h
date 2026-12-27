@@ -9,14 +9,14 @@
 extern "C" {
 #endif
 extern const char g_enrakuEffectJointName[];
-extern const Vec g_mukadeBindOffset;
-extern const Vec g_mukadeBindRotation;
+extern const Vec g_taraiBindOffset;
+extern const Vec g_taraiBindRotation;
 extern const Vec g_onchiSpeakerKartOffset;
 extern const Vec g_taruHeldOffset;
 extern const Vec g_taruHeldRotation;
 extern const char g_taruJointName[];
 extern const char g_taruShardJointName[];
-extern const float g_mukadeHeadHeights[];
+extern const float g_taraiHeadHeights[];
 extern const char g_onchiSpeakerJointName[];
 #ifdef __cplusplus
 }

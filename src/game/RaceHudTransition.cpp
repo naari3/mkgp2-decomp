@@ -33,7 +33,9 @@ clResult::~clResult() {
     g_pInputState = 0;
     TaPassword_ClearSavedText();
     delete display;
-    if (g_continueChosen == 1) PlayStats_TickActiveSessionSeconds();
+    if (g_continueChosen == 1) {
+        PlayStats_TickActiveSessionSeconds();
+    }
 }
 int clResult::Update() {
     SprSlot_ClearAll();
@@ -63,7 +65,9 @@ int clResult::Update() {
 }
 void clResult::Draw() {
     if (scene) {
-        if (!scene->done) scene->Draw();
+        if (!scene->done) {
+            scene->Draw();
+        }
         display->Draw();
         SpriteHandle_DrawSingleLayer(7);
     }

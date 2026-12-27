@@ -28,7 +28,8 @@ void ResEntry_ReleaseAll();
 void SetSyncTarget(int);
 void ProcessSystemTick(const char *msg);
 #include "game/PlayStats.h"
-signed char GetDisplayBufferIndex(); /* clGame.h says int, but the caller takes the byte without a sign extension of its own, so this file keeps its own declarations instead of clGame.h */
+signed char
+GetDisplayBufferIndex(); /* clGame.h says int, but the caller takes the byte without a sign extension of its own, so this file keeps its own declarations instead of clGame.h */
 void *GetDisplayContext(int);
 #include "game/types/mem_fns.h"
 }
@@ -70,12 +71,15 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), handle(-1), timer(0) {
 }
 
 clGameOver::~clGameOver() {
-    if (sprite) delete sprite;
+    if (sprite) {
+        delete sprite;
+    }
     SetKartVariant(0);
     g_gameMode = GAMEMODE_GP;
     CardSession_Reset();
-    if (RankLog_Get())
+    if (RankLog_Get()) {
         (RankLog_Get())->Reset();
+    }
     g_pendingEnding = -1;
     g_cc150RaceCount = 0;
     SpriteHandle_Destroy(handle);
@@ -88,14 +92,21 @@ clGameOver::~clGameOver() {
 }
 
 void clGameOver::Update() {
-    if (done == 1) return;
+    if (done == 1) {
+        return;
+    }
     unsigned char pressed;
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     pressed = 1;
-    if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= 0.5f)) pressed = 0;
+    if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= 0.5f)) {
+        pressed = 0;
+    }
     switch (state) {
     case STATE_PLAY:
-        if (!sprite->IsPlaying()) { state = STATE_WAIT; timer = 0; }
+        if (!sprite->IsPlaying()) {
+            state = STATE_WAIT;
+            timer = 0;
+        }
         if (pressed) {
             state = STATE_FADE;
             timer = 0;
@@ -112,7 +123,9 @@ void clGameOver::Update() {
         break;
     case STATE_FADE:
         SpriteHandle_SetCornerAlpha(handle, 255.0f * (timer / 30.0f));
-        if (timer >= 30) state = STATE_FINISH;
+        if (timer >= 30) {
+            state = STATE_FINISH;
+        }
         break;
     case STATE_FINISH:
         done = 1;
@@ -125,5 +138,8 @@ void clGameOver::Update() {
 }
 
 void clGameOver::Draw() {
-    if (done != 1) { sprite->Draw(); SpriteHandle_DrawAllLayersThunk2(); }
+    if (done != 1) {
+        sprite->Draw();
+        SpriteHandle_DrawAllLayersThunk2();
+    }
 }

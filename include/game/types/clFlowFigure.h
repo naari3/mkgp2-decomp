@@ -9,11 +9,11 @@ struct Sprite;
 struct clFlowFigure : clFlowProcess {
     unsigned char pad_4;
     signed char peerCount;
-    unsigned char phase;
+    signed char inputDelay; /* frames before the menu button counts */
     char pad_7;
-    float syncValue;
-    float coins;
-    int unused10;
+    float syncValue;        /* the sync countdown; at 0 the flow returns to the title */
+    float coins;            /* coin count seen last frame */
+    int next;               /* the flow chosen, -1 while waiting */
     char pad_14[4];
     OSTime startTime;
     Sprite *sprites[5];

@@ -1321,7 +1321,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             } else {
                 w->child->sprite.alpha = 0.0f;
             }
-            Vec3_Subtract_DestFirst(&d, (Vec *)(&g_drawEffectCamera.eye), &w->child->position);
+            Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &w->child->position);
             Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
             Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);

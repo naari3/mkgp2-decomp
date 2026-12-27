@@ -86,7 +86,8 @@ void clDNStartCamera::Update() {
     float a;
     float x = m[3];
     float z = m[11];
-    if (x >= g_dnStartCameraArea[0] && x <= g_dnStartCameraArea[2] && z >= g_dnStartCameraArea[1] && z <= g_dnStartCameraArea[3]) {
+    if (x >= g_dnStartCameraArea[0] && x <= g_dnStartCameraArea[2] && z >= g_dnStartCameraArea[1] &&
+        z <= g_dnStartCameraArea[3]) {
         hidden = 0;
         for (int i = 0; i < 10; i++) {
             a = JObjGetTranslationX(men[i]) - x;

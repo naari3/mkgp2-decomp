@@ -71,7 +71,7 @@ void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled)
  * degree-to-radian factor at the head of the file's constants
  * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
  * ShadowBillboard_LerpMtx4x4. */
-float *CObj_GetViewMatrix_Cached(struct clCamera *scene);
+float (*CObj_GetViewMatrix_Cached(struct clCamera *scene))[4];
 
 unsigned char SBShake_IsActive(const SBShake *sh) {
     return sh->timer > 0;
@@ -80,10 +80,10 @@ unsigned char SBShake_IsActive(const SBShake *sh) {
 void SBShake_SetFromView(SBShake *sh, float dir) {
     struct clCamera *scene = GetCourseScene3D();
     if (scene != 0) {
-        float *m = CObj_GetViewMatrix_Cached(scene);
-        sh->offset.x = 0.5f * (m[0] * dir);
-        sh->offset.y = 0.5f * (m[4] * dir);
-        sh->offset.z = 0.5f * (m[8] * dir);
+        float (*m)[4] = CObj_GetViewMatrix_Cached(scene);
+        sh->offset.x = 0.5f * (m[0][0] * dir);
+        sh->offset.y = 0.5f * (m[1][0] * dir);
+        sh->offset.z = 0.5f * (m[2][0] * dir);
     }
 }
 
@@ -161,7 +161,7 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 #include "game/types/ShadowBillboardSrc.h"
 
-/* game/Scene3D.h declares CObj_GetViewMatrix_Cached returning float (*)[4], this unit's view returns float * */
+/* game/Scene3D.h takes struct clCamera *; this unit passes its LineCam view of the camera (and Vec3f positions) */
 void CObj_GetEyePosition(struct clCamera *scene, Vec3f *out);
 
 void ShadowBillboard_SetHeightOffset(ShadowBillboard *sb, float value)
@@ -194,7 +194,7 @@ extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 
 void CObj_ApplyViewport(void *cobj, Vec3f *pos);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
-/* see CObj_GetEyePosition: game/Scene3D.h's CObj_GetViewMatrix_Cached clashes with this unit's */
+/* see CObj_GetEyePosition */
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 #include "game/Mtx4x4_TransposeTo4x3.h"

@@ -511,69 +511,83 @@ extern "C" const void *const kMapAnim_startGateGroups[13] = {(void *)TEXT_WORD('
 
 // -inline deferred: functions are emitted in reverse source order.
 clMapAnim::~clMapAnim() {
-    for (std::vector<MatrixChild *>::iterator it = children.begin(); it != children.end(); ++it)
+    for (std::vector<MatrixChild *>::iterator it = children.begin(); it != children.end(); ++it) {
         delete *it;
-
+    }
 }
 
 static float StepTrack(const TrackKey *keys, TrackState *state);
 
 static inline void SetTranslation(HSD_JObj *j, float v, int component, int line) {
-    if (!j) __assert("jobj.h", line, "jobj");
+    if (!j) {
+        __assert("jobj.h", line, "jobj");
+    }
     Transform(j)->translation[component] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        DirtyMatrix(j);
+    }
 }
 static inline void SetRotation(HSD_JObj *j, float v, int component, int line) {
-    if (!j) __assert("jobj.h", line, "jobj");
-    if (j->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", line + 1, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    if (!j) {
+        __assert("jobj.h", line, "jobj");
+    }
+    if (j->flags & JOBJ_USE_QUATERNION) {
+        __assert("jobj.h", line + 1, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    }
     Transform(j)->rotation[component] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        DirtyMatrix(j);
+    }
 }
 static inline void SetScale(HSD_JObj *j, float v, int component, int line) {
-    if (!j) __assert("jobj.h", line, "jobj");
+    if (!j) {
+        __assert("jobj.h", line, "jobj");
+    }
     Transform(j)->scale[component] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        DirtyMatrix(j);
+    }
 }
 
 void clMapAnim::Update() {
-    if (this->tracks->channels[0]) {
-        float v = StepTrack(this->tracks->channels[0], &this->state[0]);
-        SetTranslation(this->joint, v, 0, 0x3B8);
+    if (tracks->channels[0]) {
+        float v = StepTrack(tracks->channels[0], &state[0]);
+        SetTranslation(joint, v, 0, 0x3B8);
     }
-    if (this->tracks->channels[1]) {
-        float v = StepTrack(this->tracks->channels[1], &this->state[1]);
-        SetTranslation(this->joint, v, 1, 0x3C6);
+    if (tracks->channels[1]) {
+        float v = StepTrack(tracks->channels[1], &state[1]);
+        SetTranslation(joint, v, 1, 0x3C6);
     }
-    if (this->tracks->channels[2]) {
-        float v = StepTrack(this->tracks->channels[2], &this->state[2]);
-        SetTranslation(this->joint, v, 2, 0x3D4);
+    if (tracks->channels[2]) {
+        float v = StepTrack(tracks->channels[2], &state[2]);
+        SetTranslation(joint, v, 2, 0x3D4);
     }
-    if (this->tracks->channels[3]) {
-        float v = StepTrack(this->tracks->channels[3], &this->state[3]);
+    if (tracks->channels[3]) {
+        float v = StepTrack(tracks->channels[3], &state[3]);
         v = 0.017453292f * v;
-        SetRotation(this->joint, v, 0, 0x2A4);
+        SetRotation(joint, v, 0, 0x2A4);
     }
-    if (this->tracks->channels[4]) {
-        float v = StepTrack(this->tracks->channels[4], &this->state[4]);
+    if (tracks->channels[4]) {
+        float v = StepTrack(tracks->channels[4], &state[4]);
         v = 0.017453292f * v;
-        SetRotation(this->joint, v, 1, 0x2B8);
+        SetRotation(joint, v, 1, 0x2B8);
     }
-    if (this->tracks->channels[5]) {
-        float v = StepTrack(this->tracks->channels[5], &this->state[5]);
+    if (tracks->channels[5]) {
+        float v = StepTrack(tracks->channels[5], &state[5]);
         v = 0.017453292f * v;
-        SetRotation(this->joint, v, 2, 0x2CC);
+        SetRotation(joint, v, 2, 0x2CC);
     }
-    if (this->tracks->channels[6]) {
-        float v = StepTrack(this->tracks->channels[6], &this->state[6]);
-        SetScale(this->joint, v, 0, 0x325);
+    if (tracks->channels[6]) {
+        float v = StepTrack(tracks->channels[6], &state[6]);
+        SetScale(joint, v, 0, 0x325);
     }
-    if (this->tracks->channels[7]) {
-        float v = StepTrack(this->tracks->channels[7], &this->state[7]);
-        SetScale(this->joint, v, 1, 0x333);
+    if (tracks->channels[7]) {
+        float v = StepTrack(tracks->channels[7], &state[7]);
+        SetScale(joint, v, 1, 0x333);
     }
-    if (this->tracks->channels[8]) {
-        float v = StepTrack(this->tracks->channels[8], &this->state[8]);
-        SetScale(this->joint, v, 2, 0x341);
+    if (tracks->channels[8]) {
+        float v = StepTrack(tracks->channels[8], &state[8]);
+        SetScale(joint, v, 2, 0x341);
     }
 }
 
@@ -591,23 +605,28 @@ static float StepTrack(const TrackKey *keys, TrackState *state) {
     }
     const TrackKey *previous;
     int index = state->key;
-    if (index == 0) previous = keys;
-    else previous = &keys[index - 1];
+    if (index == 0) {
+        previous = keys;
+    } else {
+        previous = &keys[index - 1];
+    }
     const TrackKey *next = &keys[index];
     int frame = state->frame++;
     start = previous->frame;
     int elapsed = frame - start;
-    if (elapsed == 0) return previous->value;
-    return (float)elapsed / (float)(next->frame - start) *
-        (next->value - previous->value) + previous->value;
+    if (elapsed == 0) {
+        return previous->value;
+    }
+    return (float)elapsed / (float)(next->frame - start) * (next->value - previous->value) + previous->value;
 }
 
 void clMapAnim::Draw() {
-    if (!this->children.empty()) {
-        HSD_JObjClearFlagsAll(this->joint, JOBJ_HIDDEN);
-        for (std::vector<MatrixChild *>::iterator it = this->children.begin(); it != this->children.end(); ++it)
+    if (!children.empty()) {
+        HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
+        for (std::vector<MatrixChild *>::iterator it = children.begin(); it != children.end(); ++it) {
             HSD_JObjDispAll((*it)->joint, 0, 7, 0);
-        HSD_JObjSetFlagsAll(this->joint, JOBJ_HIDDEN);
+        }
+        HSD_JObjSetFlagsAll(joint, JOBJ_HIDDEN);
     }
 }
 
@@ -632,7 +651,9 @@ static inline void SeekTrack(const TrackKey *keys, TrackState *state, int frame)
         int key = 0;
         int length = TrackLength(keys);
         int localFrame = frame;
-        while (localFrame >= length) localFrame -= length;
+        while (localFrame >= length) {
+            localFrame -= length;
+        }
         i = 0;
         for (; (length = keys->frame) != -1; ++keys, ++i) {
             if (localFrame < length) {
@@ -645,27 +666,27 @@ static inline void SeekTrack(const TrackKey *keys, TrackState *state, int frame)
     }
 }
 
-static inline const TrackKey *GetTrack(const TrackSet *tracks, int channel) {
-    return tracks->channels[channel];
-}
+static inline const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tracks->channels[channel]; }
 
 void clMapAnim::Seek(int frame) {
-    SeekTrack(GetTrack(this->tracks, 0), &this->state[0], frame);
-    SeekTrack(GetTrack(this->tracks, 1), &this->state[1], frame);
-    SeekTrack(GetTrack(this->tracks, 2), &this->state[2], frame);
-    SeekTrack(GetTrack(this->tracks, 3), &this->state[3], frame);
-    SeekTrack(GetTrack(this->tracks, 4), &this->state[4], frame);
-    SeekTrack(GetTrack(this->tracks, 5), &this->state[5], frame);
-    SeekTrack(GetTrack(this->tracks, 6), &this->state[6], frame);
-    SeekTrack(GetTrack(this->tracks, 7), &this->state[7], frame);
-    SeekTrack(GetTrack(this->tracks, 8), &this->state[8], frame);
+    SeekTrack(GetTrack(tracks, 0), &state[0], frame);
+    SeekTrack(GetTrack(tracks, 1), &state[1], frame);
+    SeekTrack(GetTrack(tracks, 2), &state[2], frame);
+    SeekTrack(GetTrack(tracks, 3), &state[3], frame);
+    SeekTrack(GetTrack(tracks, 4), &state[4], frame);
+    SeekTrack(GetTrack(tracks, 5), &state[5], frame);
+    SeekTrack(GetTrack(tracks, 6), &state[6], frame);
+    SeekTrack(GetTrack(tracks, 7), &state[7], frame);
+    SeekTrack(GetTrack(tracks, 8), &state[8], frame);
 }
 
 clMapAnimManager::clMapAnimManager() {}
 
 clMapAnimManager::~clMapAnimManager() {
     for (int i = 0; i < 32; i++) {
-        for (TaskBucket::iterator it = buckets[i].begin(); it != buckets[i].end(); ++it) delete *it;
+        for (TaskBucket::iterator it = buckets[i].begin(); it != buckets[i].end(); ++it) {
+            delete *it;
+        }
         buckets[i].clear();
     }
 }
@@ -673,22 +694,36 @@ extern "C" {
 int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *model) {
     const TrackGroup *groups;
     switch (g_cupId) {
-    case CUP_YI: case CUP_YI_CHALLENGE: groups = kMapAnimGroups_YIA; break;
-    case CUP_DN: case CUP_DN_CHALLENGE: groups = kMapAnimGroups_DNA; break;
-    default: return 0;
+    case CUP_YI:
+    case CUP_YI_CHALLENGE:
+        groups = kMapAnimGroups_YIA;
+        break;
+    case CUP_DN:
+    case CUP_DN_CHALLENGE:
+        groups = kMapAnimGroups_DNA;
+        break;
+    default:
+        return 0;
     }
-    if (!groups) return 0;
+    if (!groups) {
+        return 0;
+    }
     return LoadGroup(name, group, model, groups);
 }
 
 static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, clNormal3D *model);
 static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model);
 
-int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model,
-                const TrackGroup *groups) {
-    if (!name) return 0;
-    if (!model) return 0;
-    if (!groups) return 0;
+int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, const TrackGroup *groups) {
+    if (!name) {
+        return 0;
+    }
+    if (!model) {
+        return 0;
+    }
+    if (!groups) {
+        return 0;
+    }
     const TrackGroup *cursor = groups;
     int index = 0;
     for (; cursor->name; ++cursor, ++index) {
@@ -708,12 +743,15 @@ static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group
     const TrackBinding *cursor;
     const TrackBinding *first;
     first = entry->tracks;
-    if (!first) return;
+    if (!first) {
+        return;
+    }
     cursor = first;
     for (; cursor->name; ++cursor) {
         HSD_JObj *joint = ResolveJointByName(model, cursor->name);
         if (!joint) {
-            DebugPrintf("  [ Anim Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", cursor->name, 0x18E);
+            DebugPrintf("  [ Anim Data ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", cursor->name,
+                        0x18E);
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, cursor->tracks);
@@ -726,13 +764,16 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
     const char *const *name;
     const ChildBinding *cursor;
     TaskBucket *bucket;
-    if (!binding) return;
-    bucket = &this->buckets[group];
+    if (!binding) {
+        return;
+    }
+    bucket = &buckets[group];
     cursor = binding;
     for (; cursor->name; ++cursor) {
         HSD_JObj *joint = ResolveJointByName(model, cursor->name);
         if (!joint) {
-            DebugPrintf("  [ Instance Original ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", cursor->name, 0x1B1);
+            DebugPrintf("  [ Instance Original ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n",
+                        cursor->name, 0x1B1);
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, &kTrk_None);
@@ -752,7 +793,9 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
 
 static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model) {
     const char *const *cursor;
-    if (!animated) return;
+    if (!animated) {
+        return;
+    }
     cursor = animated;
     for (; *cursor; ++cursor) {
         HSD_JObj *joint = ResolveJointByName(model, *cursor);
@@ -774,29 +817,41 @@ void clMapAnimManager::Update() {
     TaskBucket *bucket = buckets;
     for (int i = 0; i < 32; i++, bucket++) {
         if (!bucket->empty()) {
-            for (it = bucket->begin(); it != bucket->end(); ++it) (*it)->Update();
+            for (it = bucket->begin(); it != bucket->end(); ++it) {
+                (*it)->Update();
+            }
         }
     }
 }
 extern "C" {
 unsigned char clMapAnimManager::UpdateGroup(int group) {
-    TaskBucket *bucket = &this->buckets[group];
-    if (bucket->empty()) return 0;
-    for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) (*it)->Update();
+    TaskBucket *bucket = &buckets[group];
+    if (bucket->empty()) {
+        return 0;
+    }
+    for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) {
+        (*it)->Update();
+    }
     return 1;
 }
 void clMapAnimManager::DrawGroup(int group) {
-    TaskBucket *bucket = &this->buckets[group];
+    TaskBucket *bucket = &buckets[group];
     if (!bucket->empty()) {
-        for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) (*it)->Draw();
+        for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) {
+            (*it)->Draw();
+        }
     }
 }
 void clMapAnimManager::SeekMapAnims(int group, int value) {
-    if (group < 0 || (unsigned int)group >= this->buckets[group].size()) return;
-    TaskBucket *bucket = &this->buckets[group];
+    if (group < 0 || (unsigned int)group >= buckets[group].size()) {
+        return;
+    }
+    TaskBucket *bucket = &buckets[group];
     for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) {
         clMapAnim *p = dynamic_cast<clMapAnim *>(*it);
-        if (p) p->Seek(value);
+        if (p) {
+            p->Seek(value);
+        }
     }
 }
 }

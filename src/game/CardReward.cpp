@@ -6,9 +6,7 @@
  * the five former units share the helpers below and the .data tables. */
 extern "C" {
 
-int CardReward_GetPicked(void) {
-    return g_cardRewardPicked;
-}
+int CardReward_GetPicked(void) { return g_cardRewardPicked; }
 }
 
 static inline int *MakeShuffledItems(int *table, int count) {
@@ -63,7 +61,6 @@ int CardReward_PickForCategory(int chara) {
     g_cardRewardPicked = result;
     return result;
 }
-
 
 static inline bool HasAllItems(PlayerData *pd) {
     for (unsigned int k = 0; k < sizeof(g_rewardItemLists) / sizeof(g_rewardItemLists[0]); k++) {
@@ -125,7 +122,9 @@ int CardSnapshot_ResolveCommonItems(void **cards) {
     int *ids = new int[n];
     Shuffle(ids, g_rewardItemLists[category].items, n);
     int found[4];
-    for (int i = 0; i < 4; i++) found[i] = 0;
+    for (int i = 0; i < 4; i++) {
+        found[i] = 0;
+    }
     for (int i = 0; i < n; i++) {
         int item = ids[i];
         int c = CountOwners(snaps, item);
@@ -152,7 +151,6 @@ int CardReward_GetItem(void) {
     }
     return g_cardRewardItem;
 }
-
 
 extern "C" int g_cardRewardRoundItems[32];
 
@@ -200,7 +198,6 @@ int CardReward_Pick(int cup, int round) {
     g_cardRewardItem = result;
     return result;
 }
-
 
 // Shared reward tables: 0x804EC568..0x804EC754.
 // The category table is also read by the preceding picker TU.
@@ -306,8 +303,7 @@ void CardReward_RollRandomItem(void) {
             rows = specialRows;
             k = 0;
             for (i = 0; i < 4; i++) {
-                if (!PlayerData_HasItem(pd, items[i], 0) &&
-                    PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
+                if (!PlayerData_HasItem(pd, items[i], 0) && PlayerData_HasReachedRound(pd, 0, rows[i], cols[i]) &&
                     PlayerData_HasReachedRound(pd, 1, rows[i], cols[i])) {
                     list[k++] = items[i];
                 }

@@ -83,8 +83,8 @@ struct InputManager;
 
 #include "game/MemoryManager_Alloc.h"
 }
-static inline void copy_position(Vec* destination, const Vec* source) { *destination = *source; }
-static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->selection += state->dir; }
+static inline void copy_position(Vec *destination, const Vec *source) { *destination = *source; }
+static inline void ApplyFlowInput(clFlowKart *self, InputState *state) { self->selection += state->dir; }
 struct FKParams { int v[5]; };
 
 extern "C" {
@@ -141,7 +141,6 @@ short g_kartSelectCharaSprites[14] = {
 };
 
 }
-
 
 clFlowKart::clFlowKart() {
     Vec vector;
@@ -232,12 +231,9 @@ int clFlowKart::Update() {
     switch (state) {
     case STATE_OPEN:
         if (frame == 1) {
-            sprites[0] = new Sprite(0x16A, 1, 240.0f, 312.0f,
-                1.0f, 1.0f, 0.0f, 1.0f);
-            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f,
-                1.0f, 1.0f, 3.1415927f, 1.0f);
-            sprites[2] = new Sprite(0x9C, 1, 556.0f, 260.0f,
-                1.0f, 1.0f, 0.0f, 1.0f);
+            sprites[0] = new Sprite(0x16A, 1, 240.0f, 312.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f, 1.0f, 1.0f, 3.1415927f, 1.0f);
+            sprites[2] = new Sprite(0x9C, 1, 556.0f, 260.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             UpdateDisplay(g_characterId);
             FlowTimer_Set(timeLeft);
         }
@@ -252,12 +248,15 @@ int clFlowKart::Update() {
         int previous = selection;
         if (MenuInput_Get()) {
             ApplyFlowInput(this, MenuInput_Get());
-            if (selection > 1)
+            if (selection > 1) {
                 selection = 1;
-            if (selection < 0)
+            }
+            if (selection < 0) {
                 selection = 0;
-            if (previous != selection)
+            }
+            if (previous != selection) {
                 PlaySelectChangeSE();
+            }
             UpdateDisplay(g_characterId);
         }
         if (HandleConfirm() != -1) {
@@ -299,28 +298,37 @@ int clFlowKart::Update() {
         }
         break;
     case STATE_WAIT:
-        if (frame == 52)
+        if (frame == 52) {
             pending = 1;
+        }
         break;
     case STATE_DONE:
         return result;
     }
-    if (sprites[0])
+    if (sprites[0]) {
         Sprite_AdvanceAnim(sprites[0], 0.0165f);
-    if (sprites[1])
+    }
+    if (sprites[1]) {
         Sprite_AdvanceAnim(sprites[1], 0.0165f);
-    if (sprites[2])
+    }
+    if (sprites[2]) {
         Sprite_AdvanceAnim(sprites[2], 0.0165f);
-    if (drivers[0])
+    }
+    if (drivers[0]) {
         RenderObj_ItemStateMachine_Timed(drivers[0], 0, 0.0f, 0.0f);
-    if (drivers[1])
+    }
+    if (drivers[1]) {
         RenderObj_ItemStateMachine_Timed(drivers[1], 0, 0.0f, 0.0f);
-    if (sprites[3])
+    }
+    if (sprites[3]) {
         Sprite_AdvanceAnim(sprites[3], 0.0165f);
-    if (sprites[4])
+    }
+    if (sprites[4]) {
         Sprite_AdvanceAnim(sprites[4], 0.0165f);
-    if (sprites[5])
+    }
+    if (sprites[5]) {
         Sprite_AdvanceAnim(sprites[5], 0.0165f);
+    }
     return -1;
 }
 
@@ -351,15 +359,27 @@ void clFlowKart::Draw() {
             SpriteHandle_DrawOnce(&resource, 5);
         }
     }
-    if (sprites[0] != 0) SpriteAnim_Draw(sprites[0]);
-    if (selection == 0) {
-        if (sprites[2] != 0) SpriteAnim_Draw(sprites[2]);
-    } else {
-        if (sprites[1] != 0) SpriteAnim_Draw(sprites[1]);
+    if (sprites[0] != 0) {
+        SpriteAnim_Draw(sprites[0]);
     }
-    if (sprites[3] != 0) SpriteAnim_Draw(sprites[3]);
-    if (sprites[4] != 0) SpriteAnim_Draw(sprites[4]);
-    if (sprites[5] != 0) SpriteAnim_Draw(sprites[5]);
+    if (selection == 0) {
+        if (sprites[2] != 0) {
+            SpriteAnim_Draw(sprites[2]);
+        }
+    } else {
+        if (sprites[1] != 0) {
+            SpriteAnim_Draw(sprites[1]);
+        }
+    }
+    if (sprites[3] != 0) {
+        SpriteAnim_Draw(sprites[3]);
+    }
+    if (sprites[4] != 0) {
+        SpriteAnim_Draw(sprites[4]);
+    }
+    if (sprites[5] != 0) {
+        SpriteAnim_Draw(sprites[5]);
+    }
 }
 
 int clFlowKart::HandleConfirm() {
@@ -431,17 +451,27 @@ void clFlowKart::SetupDrivers(int character) {
     PSMTXConcat(translation, this->matrix, this->matrix);
     this->drivers[0] = new KartDriver(6, character, this->matrix, 0, 0, 0);
     this->drivers[1] = new KartDriver(6, character, this->matrix, 0, 0, 2);
-    if (this->drivers[0]) RenderObj_ItemStateMachine_Timed(this->drivers[0], 0, 0.0f, 0.0f);
-    if (this->drivers[1]) RenderObj_ItemStateMachine_Timed(this->drivers[1], 0, 0.0f, 0.0f);
+    if (this->drivers[0]) {
+        RenderObj_ItemStateMachine_Timed(this->drivers[0], 0, 0.0f, 0.0f);
+    }
+    if (this->drivers[1]) {
+        RenderObj_ItemStateMachine_Timed(this->drivers[1], 0, 0.0f, 0.0f);
+    }
 }
 
 void clFlowKart::UpdateDisplay(int kart) {
 
     int level = 0;
     if (selection >= 1) {
-        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedFirstLevelMileage[kart]) level = 1;
-        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;
-        if (!IsCardValid()) level = 1;
+        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedFirstLevelMileage[kart]) {
+            level = 1;
+        }
+        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) {
+            level = 2;
+        }
+        if (!IsCardValid()) {
+            level = 1;
+        }
     }
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
@@ -450,9 +480,15 @@ void clFlowKart::UpdateDisplay(int kart) {
     sprites[4] = new Sprite(0x16B, 1, 220.0f, 295.0f);
     sprites[5] = new Sprite(0x16B, 1, 220.0f, 318.0f);
     {
-    int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
-    for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) Sprite_SetAnimParam(sprites[3], arr[a], -1);
-    for (int b = 0; b < 5 - g_kartSelectStatTable[level][kart][1]; b++) Sprite_SetAnimParam(sprites[4], arr[b], -1);
-    for (int d = 0; d < 5 - g_kartSelectStatTable[level][kart][2]; d++) Sprite_SetAnimParam(sprites[5], arr[d], -1);
+        int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
+        for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) {
+            Sprite_SetAnimParam(sprites[3], arr[a], -1);
+        }
+        for (int b = 0; b < 5 - g_kartSelectStatTable[level][kart][1]; b++) {
+            Sprite_SetAnimParam(sprites[4], arr[b], -1);
+        }
+        for (int d = 0; d < 5 - g_kartSelectStatTable[level][kart][2]; d++) {
+            Sprite_SetAnimParam(sprites[5], arr[d], -1);
+        }
     }
 }

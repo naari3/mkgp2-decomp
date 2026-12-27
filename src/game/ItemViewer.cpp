@@ -98,13 +98,9 @@ static inline float WrapUnit(float v) {
     return v;
 }
 
-extern "C" clItemViewer *clItemViewer_Create(void) {
-    return new clItemViewer;
-}
+extern "C" clItemViewer *clItemViewer_Create(void) { return new clItemViewer; }
 
-void clItemViewer::Destroy() {
-    delete this;
-}
+void clItemViewer::Destroy() { delete this; }
 
 clItemViewer::~clItemViewer() {
     if (model) {
@@ -205,8 +201,7 @@ void clItemViewer::Draw() {
     rc.mode = 2;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
-    c = ((unsigned char)(int)(255.0f * color[0]) << 24) |
-        ((unsigned char)(int)(255.0f * color[1]) << 16) |
+    c = ((unsigned char)(int)(255.0f * color[0]) << 24) | ((unsigned char)(int)(255.0f * color[1]) << 16) |
         ((unsigned char)(int)(255.0f * color[2]) << 8) | 0xFF;
     rc.SetColor(c);
     SpriteHandle_DrawOnce(&rc, 0);

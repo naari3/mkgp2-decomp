@@ -166,13 +166,9 @@ static inline int TimeRank(float d) {
     return 3;
 }
 
-static inline int CourseClearIndex(int course, int reverse, int isLong) {
-    return isLong + course * 4 + reverse * 2;
-}
+static inline int CourseClearIndex(int course, int reverse, int isLong) { return isLong + course * 4 + reverse * 2; }
 
-static inline unsigned char IsCourseCleared(int index) {
-    return (&g_playerData.completed[1][0][0])[index];
-}
+static inline unsigned char IsCourseCleared(int index) { return (&g_playerData.completed[1][0][0])[index]; }
 
 } /* extern "C" */
 
@@ -209,21 +205,13 @@ int CoinMilestone_FindIndex(int mileage) {
     return -1;
 }
 
-int CoinMilestone_GetTicket(int i) {
-    return g_coinMilestoneTickets[i];
-}
+int CoinMilestone_GetTicket(int i) { return g_coinMilestoneTickets[i]; }
 
-int CoinMilestone_GetChara(int i) {
-    return g_coinMilestoneCharas[i];
-}
+int CoinMilestone_GetChara(int i) { return g_coinMilestoneCharas[i]; }
 
-const char *CoinTicket_GetText(int i) {
-    return g_coinTicketTexts[i][isEnglishVersion()];
-}
+const char *CoinTicket_GetText(int i) { return g_coinTicketTexts[i][isEnglishVersion()]; }
 
-int CoinTicket_GetAnimId(int i) {
-    return g_coinTicketAnimIds[i];
-}
+int CoinTicket_GetAnimId(int i) { return g_coinTicketAnimIds[i]; }
 
 int CalcEarnedCoins(void) {
     int cc;
@@ -314,9 +302,7 @@ void AddCoinsFromExtraStage(void) {
     g_earnedCoins = total;
 }
 
-void CheckEarnedCoinMilestones(PlayerData *playerData) {
-    CheckCoinMilestones(playerData, g_earnedCoins);
-}
+void CheckEarnedCoinMilestones(PlayerData *playerData) { CheckCoinMilestones(playerData, g_earnedCoins); }
 
 void CheckCoinMilestones(PlayerData *playerData, int add) {
     int i;
@@ -367,40 +353,22 @@ int CoinMilestone_PopUnlocked(void) {
     return g_coinMilestoneRewards[g_coinMilestoneRewardPos++];
 }
 
-int GetEarnedCoins(void) {
-    return g_earnedCoins;
-}
+int GetEarnedCoins(void) { return g_earnedCoins; }
 
-int GetBaseCoins(void) {
-    return baseCoins;
-}
+int GetBaseCoins(void) { return baseCoins; }
 
-int GetWinBonus(void) {
-    return winBonus;
-}
+int GetWinBonus(void) { return winBonus; }
 
-int GetPositionBonus(void) {
-    return positionBonus;
-}
+int GetPositionBonus(void) { return positionBonus; }
 
-int GetCoinCount(void) {
-    return g_extraCoinsToAdd;
-}
+int GetCoinCount(void) { return g_extraCoinsToAdd; }
 
-int GetBattleBonus(void) {
-    return battleBonus;
-}
+int GetBattleBonus(void) { return battleBonus; }
 
-int GetExtraBattleBonus(void) {
-    return extraBattleBonus;
-}
+int GetExtraBattleBonus(void) { return extraBattleBonus; }
 
-int GetCoinMilageBeforeRace(void) {
-    return g_coinMilageBeforeRace;
-}
-void SetCoinCount(int n) {
-    g_extraCoinsToAdd = n;
-}
+int GetCoinMilageBeforeRace(void) { return g_coinMilageBeforeRace; }
+void SetCoinCount(int n) { g_extraCoinsToAdd = n; }
 
 /* The milestone table (type 0..4, param = index within the type). Its
  * entries are constructed, so the compiler fills it from the unit's static

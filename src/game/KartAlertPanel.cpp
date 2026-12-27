@@ -30,7 +30,7 @@
 
 
 extern "C" {
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
+/* MSL <wchar.h>, which game units do not see. */
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 #include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"
@@ -67,17 +67,14 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
 inline TextManager::~TextManager() {}
 
-static inline bool HasFlag(KartDriver *k, unsigned long long mask) {
-    return (k->itemBus->mask & mask) != 0;
-}
+static inline bool HasFlag(KartDriver *k, unsigned long long mask) { return (k->itemBus->mask & mask) != 0; }
 
 #include "game/ItemEffectBusInline.h"
 
 #include "game/types/clRubStar.h"
 
 clRubStar::clRubStar()
-    : active(0), hold(0), hidden(1), fader(new clFloatCounter(0.0f)), text(0), kart(0),
-      timer(0), item(-1) {
+    : active(0), hold(0), hidden(1), fader(new clFloatCounter(0.0f)), text(0), kart(0), timer(0), item(-1) {
     ResCtrl rc;
     rc.resId = 0x1ECD;
     rc.Show(sBase.x + sOffsets[0].x, sBase.y + sOffsets[0].y, 1.0f);
@@ -217,7 +214,7 @@ void clRubStar::Refresh() {
             int chr = kart->chara;
             tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         }
-        unsigned short name[6] = { 0xFFFF, 0, 0, 0, 0, 0 };
+        unsigned short name[6] = {0xFFFF, 0, 0, 0, 0, 0};
         if (local) {
             PcbLinkSlot *p = PcbSlot_GetByIndex(slot);
             if (p->hdr.bytes.status.cardUse) {

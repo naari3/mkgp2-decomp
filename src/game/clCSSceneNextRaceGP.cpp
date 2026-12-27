@@ -51,14 +51,9 @@ struct clCSSceneNextRaceGP : clSceneInterface {
     void Draw();
 };
 
-void clCSSceneNextRaceGP::Draw() {
-    panel->Draw();
-}
+void clCSSceneNextRaceGP::Draw() { panel->Draw(); }
 
-static void NextRaceGP_CountFrame(float *time)
-{
-    *time += 1.0f;
-}
+static void NextRaceGP_CountFrame(float *time) { *time += 1.0f; }
 
 void clCSSceneNextRaceGP::Update() {
     bool pressed = MenuInput_Get()->held == 1;
@@ -101,9 +96,7 @@ clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
     }
 }
 
-void clCSSceneNextRaceGP::Destroy() {
-    delete this;
-}
+void clCSSceneNextRaceGP::Destroy() { delete this; }
 
 inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     state = STATE_INTRO;
@@ -121,6 +114,4 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     PlayStats_IncPlayCount();
 }
 
-extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) {
-    return new clCSSceneNextRaceGP;
-}
+extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) { return new clCSSceneNextRaceGP; }

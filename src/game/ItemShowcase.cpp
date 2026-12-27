@@ -230,4 +230,3 @@ ItemShowcase::ItemShowcase(int t) {
     anim->Append(new clCSAnim(0x96A, 0, 1, sparkleC, 0));
     anim->PlayTrack(-1);
 }
-

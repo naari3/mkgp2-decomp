@@ -59,7 +59,7 @@ struct ItemWorkCommon {
     } u1C;
     /* 0x020 */ union {
         float gain;    /* tracked homing: steering gain */
-        float wobble;  /* swing phase (MukadeItem) */
+        float wobble;  /* swing phase (TaraiItem) */
     };
     /* 0x024 */ int seCh;  /* looping SE channel, -1 = none */
     /* 0x028 */ unsigned char pad_028[0x8];

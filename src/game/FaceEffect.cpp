@@ -256,13 +256,9 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
     return kCpuNameRes[chara];
 }
 
-int FaceEffect_GetEmblemRes(int slot) {
-    return EmblemResOf(slot);
-}
+int FaceEffect_GetEmblemRes(int slot) { return EmblemResOf(slot); }
 
-unsigned char FaceEffect_IsEmblemId(int id) {
-    return IsEmblemId(id);
-}
+unsigned char FaceEffect_IsEmblemId(int id) { return IsEmblemId(id); }
 
 int FaceEffect_EmblemIndex(int id) {
     if (IsEmblemId(id) == 0) {
@@ -630,9 +626,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     }
 }
 
-void clFaceEffect::SetMode(int m) {
-    mode = m;
-}
+void clFaceEffect::SetMode(int m) { mode = m; }
 
 void clFaceEffect::Force(int m) {
     mode = m;
@@ -646,13 +640,9 @@ void clFaceEffect::Request(int m) {
     }
 }
 
-void clFaceEffect::FadeOut() {
-    state = STATE_FADE_OUT;
-}
+void clFaceEffect::FadeOut() { state = STATE_FADE_OUT; }
 
-void clFaceEffect::Hide() {
-    state = STATE_RESET;
-}
+void clFaceEffect::Hide() { state = STATE_RESET; }
 
 bool clFaceEffect::IsIdle() {
     int s = state;
@@ -662,4 +652,3 @@ bool clFaceEffect::IsIdle() {
     }
     return r;
 }
-

@@ -41,16 +41,16 @@ clPacnflower::clPacnflower() {
     switch (g_cupId) {
     case CUP_MR:
         resource = g_pacnflowerModelName;
-        pos = (Vec *)sPacnflowerPos;
-        rot = (float *)sPacnflowerRot;
+        pos = sPacnflowerPos;
+        rot = sPacnflowerRot;
         count = 2;
         radius = 90.0f;
         yoff = 45.0f;
         break;
     case CUP_DK:
         resource = g_pacnModelName;
-        pos = (Vec *)sPacnPos;
-        rot = (float *)sPacnRot;
+        pos = sPacnPos;
+        rot = sPacnRot;
         count = 5;
         radius = 90.0f;
         yoff = 45.0f;
@@ -84,13 +84,13 @@ extern "C" {
  * and the vector helpers no shared header declares */
 extern unsigned char SoundMgr_IsActive(unsigned int id);
 extern unsigned char SoundMgr_PlaySE(int);
-extern void SoundMgr_SetPosNearest(int, Vec *, int);
+extern void SoundMgr_SetPosNearest(int, const Vec *, int);
 #include "game/KartItem.h"
 /* as above */
-extern void Vec3_Subtract(Vec *, Vec *, Vec *);
+extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
 extern unsigned char SoundMgr_IsReady(int);
-extern unsigned char SoundMgr_Calc3DParams(int, Vec *, unsigned char *, unsigned char *, unsigned char *);
+extern unsigned char SoundMgr_Calc3DParams(int, const Vec *, unsigned char *, unsigned char *, unsigned char *);
 extern void SoundMgr_SetVolume(int, unsigned char);
 extern int SoundMgr_SetPan(unsigned int id, unsigned char pan);
 extern int SoundMgr_SetSurround(unsigned int id, unsigned char surround);
@@ -166,7 +166,7 @@ void clPacnflower::Draw() {
         return;
     }
     for (i = 0; i < count; i++) {
-        Vec *src = &pos[i];
+        const Vec *src = &pos[i];
         p.x = src->x;
         p.y = src->y;
         p.z = src->z;

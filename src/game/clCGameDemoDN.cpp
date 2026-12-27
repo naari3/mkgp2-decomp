@@ -158,4 +158,3 @@ void clCGameDemoDN::Draw() {
         HSD_StateInvalidate(0x7F);
     }
 }
-

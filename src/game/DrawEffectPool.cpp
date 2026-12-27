@@ -34,7 +34,7 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
 };
 #include "game/VfxSlot.h"
 #include "game/Mtx_TransposeToMtx44.h"
-signed char Cull_SphereVisibleEx(Vec *sphere, float *viewPos, float radius); /* game/Cull_SphereInFrustum.h declares it with other types than this unit uses */
+#include "game/Cull_SphereInFrustum.h"
 
 /* Callback of an effect that only holds a model for its owner. */
 void DrawEffect_NoopUpdate(DrawEffect *self)
@@ -101,7 +101,7 @@ DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback)
  * draw hook. */
 static inline void TickDrawEffectPool(void)
 {
-    float view[3];
+    Vec3f view;
     int i;
 
     for (i = 0; i < 0x200; i++) {
@@ -109,8 +109,8 @@ static inline void TickDrawEffectPool(void)
             if (g_drawEffectSlots[i].slot.active & 1) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
-                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter, view, g_drawEffectSlots[i].cullRadius);
-                if (g_drawEffectSlots[i].inView && view[2] < (-1000.0f)) {
+                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx((Vec3f *)&g_drawEffectSlots[i].cullCenter, &view, g_drawEffectSlots[i].cullRadius);
+                if (g_drawEffectSlots[i].inView && view.z < (-1000.0f)) {
                     g_drawEffectSlots[i].inView = 0;
                 }
             }

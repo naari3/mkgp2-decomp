@@ -40,13 +40,9 @@ clStartGo::~clStartGo() {
     }
 }
 
-extern "C" clStartGo *clStartGo_Create(int layer, int id) {
-    return new clStartGo(layer, id);
-}
+extern "C" clStartGo *clStartGo_Create(int layer, int id) { return new clStartGo(layer, id); }
 
-extern "C" void clStartGo_Load(void) {
-    PreloadResource(0x13A6);
-}
+extern "C" void clStartGo_Load(void) { PreloadResource(0x13A6); }
 
 extern "C" void clStartGo_Unload(void) {
     ReleaseResource(0x13A6);
@@ -109,8 +105,7 @@ void clStartGo::Update() {
     }
 }
 
-void clStartGo::Draw() {
-}
+void clStartGo::Draw() {}
 
 clStartNum::~clStartNum() {
     for (int i = 0; i < 3; i++) {
@@ -118,17 +113,11 @@ clStartNum::~clStartNum() {
     }
 }
 
-extern "C" clStartNum *clStartNum_Create(int kind, int layer, int id) {
-    return new clStartNum(kind, layer, id);
-}
+extern "C" clStartNum *clStartNum_Create(int kind, int layer, int id) { return new clStartNum(kind, layer, id); }
 
-extern "C" void clStartNum_Load(void) {
-    PreloadResource(0x13A3);
-}
+extern "C" void clStartNum_Load(void) { PreloadResource(0x13A3); }
 
-extern "C" void clStartNum_Unload(void) {
-    ReleaseResource(0x13A3);
-}
+extern "C" void clStartNum_Unload(void) { ReleaseResource(0x13A3); }
 
 void clStartNum::Update() {
     float cx = sStartCenter.x;

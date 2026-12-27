@@ -13,7 +13,7 @@
 #include "game/SpriteSlot.h"
 #include "game/clGame.h"
 
-/* TaruItem_OnGroundDriftTick_25 (0x800E9E94): the barrel rolling loose on
+/* TaruItem_OnGroundDriftTick_37 (0x800E9E94): the barrel rolling loose on
  * the ground.  After an optional linger time (none for kind 5) it fades out
  * and hands over to state 3.  Otherwise it falls, accelerates (class-
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
@@ -52,13 +52,13 @@ static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
     item->step = ITEM_STEP_SETUP;
 }
 
-/* Plain static helpers of TaruItem_Dispatch_25, inlined there: defined here,
+/* Plain static helpers of TaruItem_Dispatch_37, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition((Vec *)&item->velocity, 0.0f, 0.0f, 0.0f);
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         state->u14.tether = 0.0f;
         state->u18.tetherScale = item->scale;
@@ -101,7 +101,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void TaruItem_OnGroundDriftTick_25(ItemObject *self, ItemWorkCommon *sub)
+void TaruItem_OnGroundDriftTick_37(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec normal;
     int landed;
@@ -150,9 +150,9 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-/* TaruItem_Tick_HeldAndHoming_25 (0x800EA0E8): the barrel item while held
+/* TaruItem_Tick_HeldAndHoming_37 (0x800EA0E8): the barrel item while held
  * on the kart (state 1) and while rolling/homing after launch (state 2).
- * Structural twin of EggItem_Tick_HeldAndHoming_3B3C.
+ * Structural twin of EggItem_Tick_HeldAndHoming_38.
  * sub = self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
  * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
 
@@ -185,7 +185,7 @@ static inline void TaruItem_StopRollSE(ItemWorkCommon *sub)
     }
 }
 
-void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
+void TaruItem_Tick_HeldAndHoming_37(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     int landed;
@@ -286,7 +286,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             TaruItem_StopRollSE(sub);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
@@ -299,7 +299,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);
             } else {
                 Item_HitOff(self);
-                GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 TaruItem_StopRollSE(sub);
                 Item_React(self, ITEM_REACT_WALL);
                 return;
@@ -355,7 +355,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void TaruItem_Dispatch_25(ItemObject *item)
+void TaruItem_Dispatch_37(ItemObject *item)
 {
     ItemWorkCommon *state = (ItemWorkCommon *)item->work;
     float matrix[4][4];
@@ -368,7 +368,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         state->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:
-        TaruItem_Tick_HeldAndHoming_25(item, state);
+        TaruItem_Tick_HeldAndHoming_37(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
@@ -384,8 +384,8 @@ void TaruItem_Dispatch_25(ItemObject *item)
         case ITEM_REACT_WALL:
             TaruItem_Shatter(item, state);
             break;
-        case ITEM_REACT_FELL: TaruItem_OnGroundDriftTick_25(item, state); break;
-        case ITEM_REACT_TIMEOUT: TaruItem_OnGroundDriftTick_25(item, state); break;
+        case ITEM_REACT_FELL: TaruItem_OnGroundDriftTick_37(item, state); break;
+        case ITEM_REACT_TIMEOUT: TaruItem_OnGroundDriftTick_37(item, state); break;
         case ITEM_REACT_BLOCKED: case 2: case 6: case 8: break;
         }
         break;

@@ -18,12 +18,20 @@ static inline int SpawnArea(const float *xLimits, const float *zLimits, float x,
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {
-        if (x < xLimits[i]) { ix = i; break; }
+        if (x < xLimits[i]) {
+            ix = i;
+            break;
+        }
     }
     for (int i = 0; i < 3; i++) {
-        if (z > zLimits[i]) { iz = i; break; }
+        if (z > zLimits[i]) {
+            iz = i;
+            break;
+        }
     }
-    if (ix < 0 || iz < 0) return -1;
+    if (ix < 0 || iz < 0) {
+        return -1;
+    }
     return ix + iz * 3;
 }
 
@@ -40,9 +48,7 @@ static inline void StartPart(FlashPart *p, FlashPoint *pt) {
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */
 
-template <class T> T Max(const T &a, const T &b) {
-    return a > b ? a : b;
-}
+template <class T> T Max(const T &a, const T &b) { return a > b ? a : b; }
 
 #define BOX(i) g_dnFlashTriggerBoxes[i]
 /* Bounds of the trigger boxes. Dynamically initialized: the compiler's
@@ -72,9 +78,7 @@ void FlashPart::Init() {
     owner = 0;
 }
 
-void FlashPart::Start(FlashPoint *pt) {
-    StartPart(this, pt);
-}
+void FlashPart::Start(FlashPoint *pt) { StartPart(this, pt); }
 
 void FlashPart::Tick() {
     if (!active) {

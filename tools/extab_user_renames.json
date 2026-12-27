@@ -1660,7 +1660,6 @@
     "@5493": "@eti_800204BC",
     "@5563": "@etb_8000715C",
     "@5564": "@eti_8002048C",
-    "@5601": "logic_error_bases",
     "CarObject_GetWallPoint__FP12KartMovement": "CarObject_GetWallPoint",
     "ItemTable_Find<11ProjFxEntry>__FPC11ProjFxEntryii": "ItemTable_FindProjectileItem",
     "ItemTable_Find<11TrapFxEntry>__FPC11TrapFxEntryii": "ItemTable_FindTrapItem",
@@ -1799,12 +1798,12 @@
     "@466": "lbl_806D7378"
   },
   "src/game/EggItem.c": {
-    "extab_EggItem_OnGroundDriftTick_3B3C": "@etb_8000B5DC",
-    "extabindex_EggItem_OnGroundDriftTick_3B3C": "@eti_80023DE0",
-    "extab_EggItem_Tick_HeldAndHoming_3B3C": "@etb_8000B5E4",
-    "extabindex_EggItem_Tick_HeldAndHoming_3B3C": "@eti_80023DEC",
-    "extab_EggItem_Dispatch_3B3C": "@etb_8000B5EC",
-    "extabindex_EggItem_Dispatch_3B3C": "@eti_80023DF8",
+    "extab_EggItem_OnGroundDriftTick_38": "@etb_8000B5DC",
+    "extabindex_EggItem_OnGroundDriftTick_38": "@eti_80023DE0",
+    "extab_EggItem_Tick_HeldAndHoming_38": "@etb_8000B5E4",
+    "extabindex_EggItem_Tick_HeldAndHoming_38": "@eti_80023DEC",
+    "extab_EggItem_Dispatch_38": "@etb_8000B5EC",
+    "extabindex_EggItem_Dispatch_38": "@eti_80023DF8",
     "@202": "@etb_8000B5DC",
     "@203": "@eti_80023DE0",
     "@353": "@etb_8000B5E4",
@@ -1823,12 +1822,12 @@
     "@578": "@eti_80023F30"
   },
   "src/game/TaruItem.c": {
-    "extab_TaruItem_OnGroundDriftTick_25": "@etb_8000B5C4",
-    "extabindex_TaruItem_OnGroundDriftTick_25": "@eti_80023DBC",
-    "extab_TaruItem_Dispatch_25": "@etb_8000B5D4",
-    "extabindex_TaruItem_Dispatch_25": "@eti_80023DD4",
-    "extab_TaruItem_Tick_HeldAndHoming_25": "@etb_8000B5CC",
-    "extabindex_TaruItem_Tick_HeldAndHoming_25": "@eti_80023DC8",
+    "extab_TaruItem_OnGroundDriftTick_37": "@etb_8000B5C4",
+    "extabindex_TaruItem_OnGroundDriftTick_37": "@eti_80023DBC",
+    "extab_TaruItem_Dispatch_37": "@etb_8000B5D4",
+    "extabindex_TaruItem_Dispatch_37": "@eti_80023DD4",
+    "extab_TaruItem_Tick_HeldAndHoming_37": "@etb_8000B5CC",
+    "extabindex_TaruItem_Tick_HeldAndHoming_37": "@eti_80023DC8",
     "@125": "@etb_8000B5C4",
     "@126": "@eti_80023DBC",
     "@374": "@etb_8000B5CC",
@@ -1943,7 +1942,7 @@
     "@352": "@eti_80023FE4",
     "@293": "jumptable_804217F8"
   },
-  "src/game/StarItem.c": {
+  "src/game/RakugakiPenItem.c": {
     "@97": "@etb_8000B78C",
     "@98": "@eti_80024068",
     "@238": "@etb_8000B794",
@@ -1955,13 +1954,13 @@
     "@495": "@etb_8000B7AC",
     "@496": "@eti_80024098"
   },
-  "src/game/MukadeItem.c": {
-    "extab_MukadeItem_Tick_HeldAndHoming_3839": "@etb_8000B5F4",
-    "extab_MukadeItem_TickHeldOrSnake_3839": "@etb_8000B5FC",
-    "extab_MukadeItem_Dispatch_3839": "@etb_8000B604",
-    "extabindex_MukadeItem_Tick_HeldAndHoming_3839": "@eti_80023E04",
-    "extabindex_MukadeItem_TickHeldOrSnake_3839": "@eti_80023E10",
-    "extabindex_MukadeItem_Dispatch_3839": "@eti_80023E1C",
+  "src/game/TaraiItem.c": {
+    "extab_TaraiItem_Tick_HeldAndHoming_393A": "@etb_8000B5F4",
+    "extab_TaraiItem_TickActive_393A": "@etb_8000B5FC",
+    "extab_TaraiItem_Dispatch_393A": "@etb_8000B604",
+    "extabindex_TaraiItem_Tick_HeldAndHoming_393A": "@eti_80023E04",
+    "extabindex_TaraiItem_TickActive_393A": "@eti_80023E10",
+    "extabindex_TaraiItem_Dispatch_393A": "@eti_80023E1C",
     "@208": "@etb_8000B5F4",
     "@209": "@eti_80023E04",
     "@295": "@etb_8000B5FC",
@@ -7749,8 +7748,6 @@
     "@752": "@eti_80029000",
     "@874": "@etb_80017618",
     "@875": "@eti_8002900C",
-    "@878": "@etb_80017630",
-    "@879": "@eti_80029018",
     "@890": "@etb_80017638",
     "@891": "@eti_80029024",
     "@996": "@etb_80017640",
@@ -11062,9 +11059,6 @@
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "#preserve_comment": "1",
     "__ct__5HUD28Fv": "__ct__10clFAllDispFv",
-    "KartDriver_GetJointByIdx_p6": "KartDriver_GetJointByIdx",
-    "KartDriver_GetJointByIdx_p7": "KartDriver_GetJointByIdx",
-    "KartDriver_GetJointByIdx_p8": "KartDriver_GetJointByIdx",
     "KartDriver_Render_p26": "Render__10KartDriverFi",
     "KartDriver_SetEulerY_4Joints_LastMirrored_p27": "SetEulerY_4Joints_LastMirrored__10KartDriverFf",
     "RenderObj_ItemStateMachine_p28": "RenderObj_ItemStateMachine",
@@ -11170,28 +11164,28 @@
     "@2246": "@eti_8001FF40",
     "@2260": "@etb_80006278",
     "@2261": "@eti_8001FF4C",
-    "@2780": "@etb_80006290",
-    "@2781": "@eti_8001FF58",
-    "@2792": "@etb_80006430",
-    "@2793": "@eti_8001FF64",
-    "@2888": "@etb_80006448",
-    "@2889": "@eti_8001FF70",
-    "@3083": "@etb_800064E0",
-    "@3084": "@eti_8001FF7C",
-    "@3124": "@etb_80006668",
-    "@3125": "@eti_8001FF88",
-    "@3172": "@etb_80006670",
-    "@3173": "@eti_8001FF94",
-    "@3178": "@etb_80006688",
-    "@3179": "@eti_8001FFA0",
-    "@3184": "@etb_80006690",
-    "@3185": "@eti_8001FFAC",
-    "@3193": "@etb_80006698",
-    "@3194": "@eti_8001FFB8",
-    "@3289": "@etb_800066A0",
-    "@3290": "@eti_8001FFC4",
-    "@3314": "@etb_800066A8",
-    "@3315": "@eti_8001FFD0"
+    "@2761": "@etb_80006290",
+    "@2762": "@eti_8001FF58",
+    "@2773": "@etb_80006430",
+    "@2774": "@eti_8001FF64",
+    "@2869": "@etb_80006448",
+    "@2870": "@eti_8001FF70",
+    "@3064": "@etb_800064E0",
+    "@3065": "@eti_8001FF7C",
+    "@3105": "@etb_80006668",
+    "@3106": "@eti_8001FF88",
+    "@3153": "@etb_80006670",
+    "@3154": "@eti_8001FF94",
+    "@3159": "@etb_80006688",
+    "@3160": "@eti_8001FFA0",
+    "@3165": "@etb_80006690",
+    "@3166": "@eti_8001FFAC",
+    "@3174": "@etb_80006698",
+    "@3175": "@eti_8001FFB8",
+    "@3270": "@etb_800066A0",
+    "@3271": "@eti_8001FFC4",
+    "@3295": "@etb_800066A8",
+    "@3296": "@eti_8001FFD0"
   },
   "src/game/Item.c": {
     "GabyouItem_BuildOrUpdateAttachTransform_p8": "GabyouItem_BuildOrUpdateAttachTransform",
@@ -11649,7 +11643,7 @@
     "@363": "@etb_80008EF4",
     "@364": "@eti_80021A34"
   },
-  "src/game/GabyouItem.cpp": {
+  "src/game/PieItem.cpp": {
     "@280": "@etb_8000B73C",
     "@281": "@eti_80023FF0",
     "@329": "@etb_8000B744",
@@ -12454,10 +12448,10 @@
     "@53": "@eti_8002AF5C",
     "@473": "@etb_8001CDFC",
     "@474": "@eti_8002AF68",
-    "@492": "@etb_8001CE14",
-    "@493": "@eti_8002AF74",
-    "@501": "@etb_8001CE1C",
-    "@502": "@eti_8002AF80"
+    "@505": "@etb_8001CE14",
+    "@506": "@eti_8002AF74",
+    "@514": "@etb_8001CE1C",
+    "@515": "@eti_8002AF80"
   },
   "src/game/HomingMarker.cpp": {
     "__dt__9TPLHolderFv": "TPLHolder_dtor",
@@ -12733,13 +12727,13 @@
     "@133": "@etb_80005F10",
     "@134": "@eti_8001FBBC"
   },
-  "src/game/GabyouItemUpdate.cpp": {
+  "src/game/BlockItem.cpp": {
     "@298": "@etb_8000B68C",
     "@299": "@eti_80023EE8",
     "@386": "@etb_8000B694",
     "@387": "@eti_80023EF4"
   },
-  "src/game/GabyouItemHeld.cpp": {
+  "src/game/JigenBakudanItem.cpp": {
     "@169": "@etb_8000B584",
     "@170": "@eti_80023D5C",
     "@228": "@etb_8000B58C",
@@ -13779,7 +13773,17 @@
     "@62": "@etb_8000BA64",
     "@63": "@eti_800244AC"
   },
-  "src/game/PowItem.c": {
+  "src/game/DokuKinokoItem.c": {
+    "@183": "@etb_8000B6C4",
+    "@184": "@eti_80023F3C",
+    "@214": "@etb_8000B6CC",
+    "@215": "@eti_80023F48",
+    "@350": "@etb_8000B6D4",
+    "@351": "@eti_80023F54",
+    "@409": "@etb_8000B6DC",
+    "@410": "@eti_80023F60"
+  },
+  "src/game/NebanebaOilItem.c": {
     "@250": "@etb_8000B6E4",
     "@251": "@eti_80023F6C",
     "@489": "@etb_8000B6EC",
@@ -14110,7 +14114,101 @@
     "@429": "@eti_800242A8"
   },
   "src/game/Item_Tick_Bero.c": {
-    "@56": "@etb_8000B974",
-    "@57": "@eti_80024344"
+    "@57": "@etb_8000B974",
+    "@58": "@eti_80024344"
+  },
+  "src/game/DisplayBuffer.c": {
+    "@8": "@etb_800174E4",
+    "@9": "@eti_80028EBC",
+    "@20": "@etb_800174EC",
+    "@21": "@eti_80028EC8"
+  },
+  "src/game/KartVariantBindings.cpp": {
+    "@19": "@etb_8001CB2C",
+    "@20": "@eti_8002ADE8",
+    "@35": "@etb_8001CB34",
+    "@36": "@eti_8002ADF4"
+  },
+  "src/game/PathData.c": {
+    "@63": "@etb_80015908",
+    "@64": "@eti_8002837C",
+    "@74": "@etb_80015910",
+    "@75": "@eti_80028388",
+    "@82": "@etb_80015918",
+    "@83": "@eti_80028394"
+  },
+  "src/game/UISeHelpers.c": {
+    "@8": "@etb_80017CD4",
+    "@9": "@eti_8002939C",
+    "@14": "@etb_80017CDC",
+    "@15": "@eti_800293A8",
+    "@20": "@etb_80017CE4",
+    "@21": "@eti_800293B4",
+    "@34": "@etb_80017CEC",
+    "@35": "@eti_800293C0",
+    "@54": "@etb_80017CF4",
+    "@55": "@eti_800293CC",
+    "@64": "@etb_80017CFC",
+    "@65": "@eti_800293D8",
+    "@70": "@etb_80017D04",
+    "@71": "@eti_800293E4",
+    "@76": "@etb_80017D0C",
+    "@77": "@eti_800293F0",
+    "@82": "@etb_80017D14",
+    "@83": "@eti_800293FC",
+    "@88": "@etb_80017D1C",
+    "@89": "@eti_80029408",
+    "@94": "@etb_80017D24",
+    "@95": "@eti_80029414",
+    "@100": "@etb_80017D2C",
+    "@101": "@eti_80029420",
+    "@106": "@etb_80017D34",
+    "@107": "@eti_8002942C"
+  },
+  "src/game/Scene_Draw.cpp": {
+    "@5": "@etb_800056F0",
+    "@6": "@eti_8001F3E8"
+  },
+  "src/game/Vtable_CallSlot2.cpp": {
+    "@5": "@etb_800056F8",
+    "@6": "@eti_8001F3F4"
+  },
+  "src/game/Vec3cDtor.c": {
+    "@9": "@etb_80005CA8",
+    "@10": "@eti_8001F8F8"
+  },
+  "src/game/YamanaScene_Create.c": {
+    "@5": "@etb_80006848",
+    "@6": "@eti_800200D8"
+  },
+  "src/game/OperationClockState.c": {
+    "@11": "@etb_80009260",
+    "@12": "@eti_80021D1C",
+    "@21": "@etb_80009268",
+    "@22": "@eti_80021D28",
+    "@34": "@etb_80009270",
+    "@35": "@eti_80021D34",
+    "@42": "@etb_80009278",
+    "@43": "@eti_80021D40"
+  },
+  "src/game/Rand.c": {
+    "@5": "@etb_80009768",
+    "@6": "@eti_80022274",
+    "@14": "@etb_80009770",
+    "@15": "@eti_80022280",
+    "@24": "@etb_80009778",
+    "@25": "@eti_8002228C"
+  },
+  "src/game/VfxLaugh.c": {
+    "@45": "@etb_8000A5A0",
+    "@46": "@eti_80022A54",
+    "@54": "@etb_8000A5A8",
+    "@55": "@eti_80022A60"
+  },
+  "src/game/KartFootEffect.c": {
+    "@83": "@etb_8000A710",
+    "@84": "@eti_80022C04",
+    "@109": "@etb_8000A718",
+    "@110": "@eti_80022C10"
   }
 }

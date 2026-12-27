@@ -59,7 +59,9 @@ extern "C" {
 }
 #include "game/ItemEffectBusPrivate.h"
 static inline unsigned char HasFlag(unsigned long long flags, unsigned long long mask) {
-    if ((flags & mask) == 0) return 0;
+    if ((flags & mask) == 0) {
+        return 0;
+    }
     return 1;
 }
 static inline float Length(float value) {
@@ -242,7 +244,9 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     float m[16];
     int i;
     float *cursor = m;
-    for (i = 0; i < 16; ++i) *cursor++ = 0.0f;
+    for (i = 0; i < 16; ++i) {
+        *cursor++ = 0.0f;
+    }
     m[0] = m[5] = m[10] = m[15] = 1.0f;
     float y, z, x;
     z = position.z;
@@ -255,21 +259,28 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     driver.p->hitReaction = this;
     if (path) {
         pathId = path->RegisterCarObject(&position.x, &position.y, &position.z, 0, driver.p, -1);
-        if (pathId == -1) DebugPrintf("clEnemyThink : entry error.\n");
+        if (pathId == -1) {
+            DebugPrintf("clEnemyThink : entry error.\n");
+        }
     }
     KartItem_SetParticipantIndex(driver.p, pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
     KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
-    if (tuning->runType % 2 == 1)
+    if (tuning->runType % 2 == 1) {
         run.reset(new clEnemyRunType2(driver.p, tornado.p, kartId, pathId, characterId));
-    else
+    } else {
         run.reset(new clEnemyRunType1(driver.p, tornado.p, kartId, pathId, characterId));
-    if (IsTimerModeEnabled() == 1) item.reset(new clEnemyItemDegu(driver.p, tornado.p, kartId, characterId));
+    }
+    if (IsTimerModeEnabled() == 1) {
+        item.reset(new clEnemyItemDegu(driver.p, tornado.p, kartId, characterId));
+    }
 }
 
 clEnemyThink::~clEnemyThink() {
-    if (path && pathId != -1) Path_ResetCursorForKart(path, pathId);
+    if (path && pathId != -1) {
+        Path_ResetCursorForKart(path, pathId);
+    }
 }
 
 /* 0x801E8140: per-frame update with a profiler slot */
@@ -314,32 +325,39 @@ static inline void TransformPoint(const KCMatrix &mat, float x, float y, float z
 static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
 extern "C" void KartController_Update(clEnemyThink *self) {
-    if (!self->path) return;
+    if (!self->path) {
+        return;
+    }
     self->previous.x = self->position.x;
     self->previous.y = self->position.y;
     self->previous.z = self->position.z;
-    if (self->steering.p->IsBlocking())
+    if (self->steering.p->IsBlocking()) {
         self->run.p->SetAccel(0);
-    else
+    } else {
         self->run.p->SetAccel(1);
-    if (self->steering.p->IsDone())
+    }
+    if (self->steering.p->IsDone()) {
         self->run.p->SetBrake(0);
-    else
+    } else {
         self->run.p->SetBrake(1);
+    }
     DriveBehavior *aux = self->aux.p;
     float steeringScale = self->steering.p->GetScale();
     float auxScale = aux->GetSpeedFactor();
     float scale = auxScale * steeringScale;
-    if (scale < 1.0f)
+    if (scale < 1.0f) {
         self->run.p->SetSpeedImmediate(self->minSpeed * scale, self->maxSpeed * scale);
-    else
+    } else {
         self->run.p->AccelInterpolate(self->minSpeed * scale, self->maxSpeed * scale);
+    }
     clEnemyRunInterface *physics = self->run.p;
     physics->SetYawBias(self->aux.p->GetSpeedScale());
     physics = self->run.p;
     physics->SetTurnStep(self->aux.p->GetAcceleration());
     unsigned char grounded = 0;
-    if (self->steering.p->GetState() == 0 && !self->aux.p->GetWpType9Flag()) grounded = 1;
+    if (self->steering.p->GetState() == 0 && !self->aux.p->GetWpType9Flag()) {
+        grounded = 1;
+    }
     self->run.p->SetGrounded(grounded);
     self->run.p->SetWarped(0);
     WarpDashMgr *warp = WarpDashMgr_GetInstance(0);
@@ -362,7 +380,9 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     steering->SetHold(self->run.p->IsColliding());
     self->steering.p->Update();
     self->aux.p->Update();
-    if (self->aux.p->ShouldSpin()) self->run.p->StartSpin();
+    if (self->aux.p->ShouldSpin()) {
+        self->run.p->StartSpin();
+    }
     ItemEffectBus *bus = self->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
     self->Collide((KartDriver *)self->run.p->GetCollisionKartIdx());
@@ -415,8 +435,9 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     TornadoEffect_SetMatrixRow0_5c(tornado, offset.x, offset.y, offset.z);
     TornadoEffect_SetModelMatrix(tornado, &mat.m[0][0]);
     TornadoEffect_Tick(self->tornado.p, 6);
-    if (ShadowAreaMgr_QueryPoint(g_shadowAreaMgr, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1)
+    if (ShadowAreaMgr_QueryPoint(g_shadowAreaMgr, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
         TornadoEffect_TriggerShadowArea(self->tornado.p);
+    }
     AI_UpdateItemEffects(self);
     ItemEffectBus_TickTornadoCooldown(bus);
     if (EnemyParam_IsDebugTextOn(GetEnemyParam())) {
@@ -566,11 +587,17 @@ void AI_SetMatrixYaw(clEnemyThink *self, float v) {
 
 /* 0x801E68B4: an item hits this kart */
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
-    ItemEffectBus *bus = this->driver.p->itemBus;
+    ItemEffectBus *bus = driver.p->itemBus;
     int item = itemObj->kind;
-    if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) return 0;
-    if (this->cooldown > 0) return 0;
-    if (item <= 0 || item >= 0x115) return 0;
+    if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) {
+        return 0;
+    }
+    if (cooldown > 0) {
+        return 0;
+    }
+    if (item <= 0 || item >= 0x115) {
+        return 0;
+    }
     float y = itemObj->velocity.y;
     float x = itemObj->velocity.x;
     float z = itemObj->velocity.z;
@@ -596,18 +623,20 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         ItemVariants variants = *(const ItemVariants *)kEnemyItemVariants;
         item = variants.items[ItemObject_GetWorkByte(itemObj, 0)];
     }
-    this->cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
+    cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
     switch (EnemyItemTable_GetReaction(EnemyItemTable_Get(), item)) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
-        TornadoEffect_ApplyItemVisual_Compact(this->tornado.p, item, 1);
-        this->run.p->SetItemHitMode(1);
+        TornadoEffect_ApplyItemVisual_Compact(tornado.p, item, 1);
+        run.p->SetItemHitMode(1);
         return 1;
-    case 2: ((clEnemyItemDegu *)this->item.p)->Cancel(); break;
+    case 2:
+        ((clEnemyItemDegu *)this->item.p)->Cancel();
+        break;
     }
-    this->steering.p->ApplyItemHit(item, itemObj);
-    this->aux.p->QueueItemReaction(item);
-    KartItemAudio_PlaySEByItemId(this->audio.p, item);
+    steering.p->ApplyItemHit(item, itemObj);
+    aux.p->QueueItemReaction(item);
+    KartItemAudio_PlaySEByItemId(audio.p, item);
     return 1;
 }
 
@@ -627,15 +656,21 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     float *m;
     float dx, dy, dz;
     float distance, strength;
-    if (!other) return 0;
+    if (!other) {
+        return 0;
+    }
     status = other->itemBus;
-    if (HasFlag(DriverItemBus(ThinkDriver(this))->mask, 0x80) == 1) return 0;
-    if (HasFlag(status->mask, 0x80) == 1) return 0;
+    if (HasFlag(DriverItemBus(ThinkDriver(this))->mask, 0x80) == 1) {
+        return 0;
+    }
+    if (HasFlag(status->mask, 0x80) == 1) {
+        return 0;
+    }
     DriverItemBus(ThinkDriver(this))->nextTarget = other;
     m = KartDriver_GetKartRootMtx(other);
-    dx = m[3] - this->position.x;
-    dy = m[7] - this->position.y;
-    dz = m[11] - this->position.z;
+    dx = m[3] - position.x;
+    dy = m[7] - position.y;
+    dz = m[11] - position.z;
     distance = Length(dx * dx + dy * dy + dz * dz);
     dx /= distance;
     dy /= distance;
@@ -647,10 +682,12 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     dx *= strength;
     dy *= strength;
     dz *= strength;
-    this->position.x += dx;
-    this->position.y += dy;
-    this->position.z += dz;
-    if (((status->mask & 0x20000000) != 0)) this->steering.p->ForcePosture(2);
+    position.x += dx;
+    position.y += dy;
+    position.z += dz;
+    if (((status->mask & 0x20000000) != 0)) {
+        steering.p->ForcePosture(2);
+    }
     return 1;
 }
 
@@ -711,12 +748,16 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
     EnemyItemTable *catalog;
     int category;
     ItemEffectBus *bus;
-    if (!self->item.p) return;
+    if (!self->item.p) {
+        return;
+    }
     if (self->restoreTimer > 0) {
         --self->restoreTimer;
         if (self->restoreTimer <= 0) {
             self->restoreTimer = 0;
-            if (self->restoreItem != 0) ((clEnemyItemDegu *)self->item.p)->SetItem(self->restoreItem, 1);
+            if (self->restoreItem != 0) {
+                ((clEnemyItemDegu *)self->item.p)->SetItem(self->restoreItem, 1);
+            }
             self->restoreItem = 0;
         }
     }
@@ -724,8 +765,9 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
     if (self->cooldown > 0) {
         --self->cooldown;
         ItemEffectBus_OrMask(bus, 0x80000000000000ULL);
-    } else
+    } else {
         ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
+    }
     ((clEnemyItemDegu *)self->item.p)->Tick();
     bus = self->driver.p->itemBus;
     catalog = EnemyItemTable_Get();
@@ -837,9 +879,9 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
     EffectTimer_Expire(self, bus, self->hanakusoTimer, ITEM_HANAKUSO_BAKUDAN);
     if (self->speedTimer > 0) {
         --self->speedTimer;
-        if (self->speedTimer > 0)
+        if (self->speedTimer > 0) {
             self->fa4 = 2.0f;
-        else {
+        } else {
             self->fa4 = 1.0f;
             self->category = -1;
         }
@@ -868,8 +910,12 @@ static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &ma
     int rightColor = 0;
     TransformPoint(mat, sKartCorners[3].x, sKartCorners[3].y, sKartCorners[3].z, left);
     TransformPoint(mat, sKartCorners[2].x, sKartCorners[2].y, sKartCorners[2].z, right);
-    if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, 10.0f)) leftColor = color;
-    if (Terrain_GetGroundHeightWithPenetration(&right, &ground, &normal, &color, 10.0f)) rightColor = color;
+    if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, 10.0f)) {
+        leftColor = color;
+    }
+    if (Terrain_GetGroundHeightWithPenetration(&right, &ground, &normal, &color, 10.0f)) {
+        rightColor = color;
+    }
     TornadoEffect_SetTerrainTypes(tornado, leftColor, rightColor);
     return tornado;
 }

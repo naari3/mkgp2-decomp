@@ -6,9 +6,7 @@
 
 extern "C" const int resourceIds[4] = {0, 1, 3, 2};
 
-clAdjustment::~clAdjustment() {
-    SpriteHandle_ResetAll();
-}
+clAdjustment::~clAdjustment() { SpriteHandle_ResetAll(); }
 
 clAdjustment::clAdjustment(int mode) {
     count = 4;

@@ -100,13 +100,17 @@ DigitPanel::DigitPanel(int layer_)
     tweens = new clFloatCounter[10];
     if (!IsRaceStarted()) {
         slide->Set(220.0f, 0.0f, 7);
-        for (int i = 0; i < 10; i++) tweens[i].Set(220.0f, 1.0f, 7);
+        for (int i = 0; i < 10; i++) {
+            tweens[i].Set(220.0f, 1.0f, 7);
+        }
         reveal->Set(0, 10, 20);
     } else {
         state = STATE_SHOWN;
         offset = 0.0f;
         slide->Set(0.0f, 0.0f, 1);
-        for (int i = 0; i < 10; i++) tweens[i].Set(0.0f, 0.0f, 1);
+        for (int i = 0; i < 10; i++) {
+            tweens[i].Set(0.0f, 0.0f, 1);
+        }
         reveal->Set(0, 10, 20);
     }
     ResCtrl ctrl;
@@ -127,13 +131,17 @@ DigitPanel::DigitPanel(int layer_)
 void DigitPanel::Update() {
     switch (state) {
     case STATE_WAIT:
-        if (g_countdownPhase < 4) state = STATE_SLIDE_IN;
+        if (g_countdownPhase < 4) {
+            state = STATE_SLIDE_IN;
+        }
         return;
     case STATE_SLIDE_IN:
         offset = slide->Value();
         slide->Step();
         reveal->Step();
-        for (int i = 0; i < reveal->Value(); i++) tweens[i].Step();
+        for (int i = 0; i < reveal->Value(); i++) {
+            tweens[i].Step();
+        }
         if (tweens[9].Done()) {
             state = STATE_READY;
             offset = 0.0f;
@@ -162,12 +170,15 @@ void DigitPanel::Update() {
             scale = 1.0f;
         }
         break;
-    case STATE_SHOWN: break;
+    case STATE_SHOWN:
+        break;
     case STATE_SLIDE_OUT:
         offset = slide->Value();
         slide->Step();
         reveal->Step();
-        for (int i = 9; i >= reveal->Value(); i--) tweens[i].Step();
+        for (int i = 9; i >= reveal->Value(); i--) {
+            tweens[i].Step();
+        }
         if (tweens[0].Done()) {
             state = STATE_HIDDEN;
             offset = 220.0f;
@@ -178,28 +189,35 @@ void DigitPanel::Update() {
             return;
         }
         break;
-    default: return;
+    default:
+        return;
     }
     DigitMap map = {{0, 1, -1, 2, 3, -1, -1, 4, 5, 6}};
     int style = 0;
     if (g_gameMode == GAMEMODE_TA) {
         style = 1;
-        if (variant == 1) style = 2;
+        if (variant == 1) {
+            style = 2;
+        }
     }
     int resource;
     for (int i = 1; i < 10; i++) {
         float size = scale;
         if (style == 2) {
-            if (map.digits[i] >= 0)
+            if (map.digits[i] >= 0) {
                 resource = RecTime_GetDigit(map.digits[i], number) + 0xBE5;
-            else
+            } else {
                 resource = 0xBEF;
-            if (i >= 5) size *= 0.7f;
+            }
+            if (i >= 5) {
+                size *= 0.7f;
+            }
         } else {
-            if (map.digits[i] >= 0)
+            if (map.digits[i] >= 0) {
                 resource = RecTime_GetDigit(map.digits[i], number) + 0xB53;
-            else
+            } else {
                 resource = 0xB5D;
+            }
         }
         float value = tweens[i].Value();
         SpriteHandle_SetPos(sprites[i], position.x + g_recDigitOffsets[style][i][0] - value,
@@ -259,7 +277,9 @@ clRecDisp::clRecDisp(int mode_, int layer_)
         SpriteHandle_RecomputeCull(sprites[i]);
     }
     int variant = 0;
-    if (g_gameMode == GAMEMODE_TA) variant++;
+    if (g_gameMode == GAMEMODE_TA) {
+        variant++;
+    }
     main.reset(new DigitPanel(layer));
     CopyPosition(main.get(), g_recDigitPanelPositions[variant].total);
     main->variant = 1;
@@ -277,7 +297,9 @@ clRecDisp::clRecDisp(int mode_, int layer_)
 }
 
 clRecDisp::~clRecDisp() {
-    for (int i = 0; i < 4; ++i) SpriteHandle_Destroy(sprites[i]);
+    for (int i = 0; i < 4; ++i) {
+        SpriteHandle_Destroy(sprites[i]);
+    }
     list.clear();
 }
 
@@ -285,9 +307,15 @@ extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDi
 
 void clRecDisp::SetLapTime(int lap, float input) {
     float value = input;
-    if (lap >= g_totalLaps) return;
-    if (value < 0.0f) value = 0.0f;
-    if (value > 599.999f) value = 599.999f;
+    if (lap >= g_totalLaps) {
+        return;
+    }
+    if (value < 0.0f) {
+        value = 0.0f;
+    }
+    if (value > 599.999f) {
+        value = 599.999f;
+    }
     if (lastLap == lap) {
         list.front() = value;
     } else {
@@ -296,7 +324,9 @@ void clRecDisp::SetLapTime(int lap, float input) {
         if (lap < 5 && !others[lap].get()) {
             others[lap].reset(new DigitPanel(layer));
             int variant = 0;
-            if (g_gameMode == GAMEMODE_TA) variant++;
+            if (g_gameMode == GAMEMODE_TA) {
+                variant++;
+            }
             CopyPosition(others[lap].get(), g_recDigitPanelPositions[variant].laps[lap]);
         }
     }
@@ -306,7 +336,9 @@ static inline void BeginHidePanel(DigitPanel &panel) {
     if (panel.state < DigitPanel::STATE_SLIDE_OUT) {
         panel.state = DigitPanel::STATE_SLIDE_OUT;
         panel.slide->Set(0.0f, 220.0f, 7);
-        for (int i = 0; i < 10; i++) panel.tweens[i].Set(0.0f, 220.0f, 7);
+        for (int i = 0; i < 10; i++) {
+            panel.tweens[i].Set(0.0f, 220.0f, 7);
+        }
         panel.reveal->Set(10, 0, 20);
     }
 }
@@ -325,7 +357,9 @@ void clRecDisp::Update() {
     int cullIndex;
     switch (state) {
     case STATE_WAIT:
-        if (g_countdownPhase < 4) state = STATE_SLIDE_IN;
+        if (g_countdownPhase < 4) {
+            state = STATE_SLIDE_IN;
+        }
         return;
     case STATE_SLIDE_IN:
         offset = slide->Value();
@@ -358,7 +392,8 @@ void clRecDisp::Update() {
             scale = 1.0f;
         }
         break;
-    case STATE_SHOWN: break;
+    case STATE_SHOWN:
+        break;
     case STATE_SLIDE_OUT:
         offset = slide->Value();
         slide->Step();
@@ -371,8 +406,10 @@ void clRecDisp::Update() {
             }
         }
         break;
-    case STATE_HIDDEN: break;
-    default: return;
+    case STATE_HIDDEN:
+        break;
+    default:
+        return;
     }
     if (id > 0) {
         id--;
@@ -380,22 +417,39 @@ void clRecDisp::Update() {
             id = 0;
             state = STATE_SLIDE_OUT;
             slide->Set(0.0f, 220.0f, 7);
-            if (main.get()) BeginHidePanel(*main.get());
-            for (int i = 0; i < 5; i++)
-                if (others[i].get()) BeginHidePanel(*others[i].get());
+            if (main.get()) {
+                BeginHidePanel(*main.get());
+            }
+            for (int i = 0; i < 5; i++) {
+                if (others[i].get()) {
+                    BeginHidePanel(*others[i].get());
+                }
+            }
         }
     }
     int variant = 0;
-    if (g_gameMode == GAMEMODE_TA) variant = 1;
-    if (state != STATE_SHOWN) ShowHudSprites(*this, variant);
-    for (cullIndex = 0; cullIndex < 4; cullIndex++) SpriteHandle_RecomputeCull(sprites[cullIndex]);
+    if (g_gameMode == GAMEMODE_TA) {
+        variant = 1;
+    }
+    if (state != STATE_SHOWN) {
+        ShowHudSprites(*this, variant);
+    }
+    for (cullIndex = 0; cullIndex < 4; cullIndex++) {
+        SpriteHandle_RecomputeCull(sprites[cullIndex]);
+    }
     std::list<float>::iterator end = list.end();
     std::list<float>::iterator node = list.begin();
     if (main.get()) {
         float total = 0.0f;
-        for (; node != end; ++node) total += *node;
-        if (total < 0.0f) total = 0.0f;
-        if (total > 599.999f) total = 599.999f;
+        for (; node != end; ++node) {
+            total += *node;
+        }
+        if (total < 0.0f) {
+            total = 0.0f;
+        }
+        if (total > 599.999f) {
+            total = 599.999f;
+        }
         main->number = total;
         main->Update();
     }
@@ -403,8 +457,12 @@ void clRecDisp::Update() {
     for (int i = 0; i < 5; i++, ++node) {
         if (others[i].get()) {
             float value = *node;
-            if (value < 0.0f) value = 0.0f;
-            if (value > 599.999f) value = 599.999f;
+            if (value < 0.0f) {
+                value = 0.0f;
+            }
+            if (value > 599.999f) {
+                value = 599.999f;
+            }
             others[i]->number = value;
             others[i]->Update();
         }
@@ -412,8 +470,12 @@ void clRecDisp::Update() {
 }
 
 void clRecDisp::Draw() {
-    if (state == STATE_HIDDEN) return;
+    if (state == STATE_HIDDEN) {
+        return;
+    }
 }
 void clRecDisp::Start(int delay) {
-    if (state < STATE_SLIDE_OUT) id = delay + 1;
+    if (state < STATE_SLIDE_OUT) {
+        id = delay + 1;
+    }
 }

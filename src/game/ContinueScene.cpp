@@ -45,7 +45,6 @@ extern "C" {
 extern const int g_continueTimerStart = g_countdownFrames;
 }
 
-
 CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     InputState *in;
     window = new FlowPanel;
@@ -107,8 +106,8 @@ void CoinCounter::Draw() {
 }
 
 clRsContinueTask::clRsContinueTask(int id)
-    : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
-      counter(0), detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
+    : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0), counter(0),
+      detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
     state = STATE_INIT;
     timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);
@@ -132,13 +131,9 @@ clRsContinueTask::~clRsContinueTask() {
     }
 }
 
-extern "C" clRsContinueTask *clRsContinueTask_Create(int id) {
-    return new clRsContinueTask(id);
-}
+extern "C" clRsContinueTask *clRsContinueTask_Create(int id) { return new clRsContinueTask(id); }
 
-void clRsContinueTask::Finish() {
-    delete this;
-}
+void clRsContinueTask::Finish() { delete this; }
 
 void clRsContinueTask::Select() {
     bool noCred;
@@ -287,61 +282,77 @@ void clRsContinueTask::Update() {
     } else {
         ButtonLamp_SetMode(LAMP_ON);
     }
-    switch (this->state) {
-    case -1: break;
-    case STATE_INIT: break;
+    switch (state) {
+    case -1:
+        break;
+    case STATE_INIT:
+        break;
     case STATE_FADE_IN:
-        this->fader->Step();
-        if (this->fader->Done()) {
+        fader->Step();
+        if (fader->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
-            if (this->coins != coins) this->timer = g_continueTimerStart + 1;
+            if (this->coins != coins) {
+                timer = g_continueTimerStart + 1;
+            }
             this->coins = coins;
-            this->noCredit = IsNoCredit();
-            this->state = STATE_SELECT;
-            this->prompt.p->FadeIn();
+            noCredit = IsNoCredit();
+            state = STATE_SELECT;
+            prompt.p->FadeIn();
         }
         break;
-    case STATE_SELECT: Select(); break;
-    case STATE_CANCEL: Cancel(); break;
-    case STATE_CONFIRM: Confirm(); break;
+    case STATE_SELECT:
+        Select();
+        break;
+    case STATE_CANCEL:
+        Cancel();
+        break;
+    case STATE_CONFIRM:
+        Confirm();
+        break;
     case STATE_COIN_COUNT:
-        if (this->counter->done == 1) this->state = STATE_SELECT;
+        if (counter->done == 1) {
+            state = STATE_SELECT;
+        }
         break;
     case STATE_CLOSE:
         TimerDisp_GetOrCreate()->Reset();
-        this->prompt.p->FadeOut();
+        prompt.p->FadeOut();
         ChoicePanel_Close(this->detail);
-        this->state = STATE_FINISH;
+        state = STATE_FINISH;
         ItemDisplay_GetOrCreate()->Hide();
         break;
     case STATE_FINISH:
-        if (this->list->Count() <= 0) {
+        if (list->Count() <= 0) {
             if (detail->Closed() == 1) {
-                this->finishState = 1;
-                this->state = -1;
+                finishState = 1;
+                state = -1;
             }
         }
         break;
     }
-    this->list->Update();
-    SpritePairOwner_Tick(this->prompt.p);
+    list->Update();
+    SpritePairOwner_Tick(prompt.p);
     if (this->detail) {
-        if (this->state == STATE_COIN_COUNT) ChoicePanel_Update(this->detail, 0, 0);
-        else {
+        if (state == STATE_COIN_COUNT) {
+            ChoicePanel_Update(this->detail, 0, 0);
+        } else {
             InputState *in = MenuInput_Get();
             ChoicePanel_Update(this->detail, in->dir, 0);
         }
     }
-    this->counter->Update();
+    counter->Update();
 }
 
 void clRsContinueTask::Draw() {
     list->Draw();
     prompt.p->Draw();
-    if (detail) ChoicePanel_Draw(detail);
-    if (counter) counter->Draw();
+    if (detail) {
+        ChoicePanel_Draw(detail);
+    }
+    if (counter) {
+        counter->Draw();
+    }
 }
-
 
 struct clRsContinue00 : clSceneInterface {
     virtual ~clRsContinue00();
@@ -372,15 +383,15 @@ void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 #include "game/PCBCheck.h"
 }
 
-clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
-{
+clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
     ItemDisplay_GetOrCreate()->Start(0x1ADC);
     MenuInput_SetEnabled(1);
     CardSession_AbortForService();
     CardSession_Start(0);
     if (g_gameMode == GAMEMODE_VS) {
         SetSyncTarget(0x31);
-        PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
+        PcbRole_PromoteToClientConfirmed(
+            REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
         PCBComm_PromoteToClientConfirmed();
         FlowSceneList *target = list.get();
         target->Add(clRsContinueTaskBT_Create(0), 0x28);

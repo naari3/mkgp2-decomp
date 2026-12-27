@@ -14,19 +14,15 @@
 #include "game/types/operator_new.h"
 
 extern "C" {
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
+/* MSL <wchar.h>, which game units do not see. */
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 #include "game/TextRenderer_Draw.h"
 }
 
 #include "game/ItemEffectBusPrivate.h"
-
 #include "game/types/KartDriver.h"
-
 #include "game/types/PcbLinkSlot.h"
-
 #include "game/types/TextManager.h"
-
 
 static const char *kNamesJ[13] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ", "クッパ", "キノピオ", "ドンキー",
@@ -43,8 +39,6 @@ static const float kOffsetX[4] = {7.0f, 0.0f, 14.0f, 0.0f};
 #include "game/types/Vec3c.h"
 #include "game/types/clEName3D.h"
 
-
-
 /*
  * clENo3D (0x80230400..0x80230644): the player-number badge drawn next to a
  * rival's face icon in network battle mode.
@@ -55,8 +49,6 @@ static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
-
-
 
 clENo3D::clENo3D(KartDriver *k, int p) {
     kart = k;
@@ -69,8 +61,8 @@ clENo3D::clENo3D(KartDriver *k, int p) {
     resId = -1;
     int slot = k->slot;
     if (slot != 6) {
-        unsigned char *pcb = (unsigned char *)PcbSlot_GetByIndex(slot);
-        if (((pcb[0] >> 4) & 7) == g_localPcbRole) {
+        PcbLinkSlot *s = PcbSlot_GetByIndex(slot);
+        if (s->hdr.bytes.head.role == g_localPcbRole) {
             resId = slot + 0xC29;
         }
     }
@@ -156,7 +148,7 @@ clEName3D::clEName3D(KartDriver *k, int p) {
     } else {
         tex->SetAlign(1);
     }
-    tex->SetAlign(1);
+    tex->SetAlign(1); /* overrides the choice above; the binary makes all three calls */
     tex->SetMode(1);
     tex->ApplyAlign();
     TexMgr_Apply(tex);

@@ -35,7 +35,7 @@ extern "C" void DisplayBuffers_Reset(void) {
     state = g_displayBufferStates;
     link = g_displayBufferLinks;
     entry = g_displayBufferEntries;
-    for(i=0;i<=3;i++) {
+    for (i = 0; i <= 3; i++) {
         state->width = 128;
         state->height = 128;
         state->mode = 4;
@@ -54,6 +54,8 @@ extern "C" void DisplayBuffers_Reset(void) {
         state->flags[3] = 0;
         entry->link = link;
         link->value = 0;
-        state++; entry++; link++;
+        state++;
+        entry++;
+        link++;
     }
 }

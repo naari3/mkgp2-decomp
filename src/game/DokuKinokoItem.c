@@ -1,9 +1,10 @@
 /*
- * ShellItem @ 0x800F4C28..0x800F5B7C.
+ * DokuKinokoItem @ 0x800F4C28..0x800F5B7C (was ShellItem.c).
  *
- * Shell-family item unit (item ids 0x47/0x48/0x49):
- * ShellItem_TickReboundOrCarry / ShellItem_TickHitResolve /
- * ShellItem_TickActive / ShellItem_Update, on game/types/ItemObject.h.
+ * The poison and genkaku mushrooms (item ids 0x47/0x48/0x49;
+ * it_q_01_poison_kinoko.dat, it_q_05_magic_kinoko.dat):
+ * DokuKinokoItem_TickReboundOrCarry / DokuKinokoItem_TickHitResolve /
+ * DokuKinokoItem_TickActive / DokuKinokoItem_Update, on game/types/ItemObject.h.
  *
  * Master state self->state: 0 init, 1 active, 2 hit, 3 free.
  * Hit type self->mode: 0 rebound/carry, 3 tether, 4/5/7/9 settle,
@@ -39,12 +40,12 @@ struct KartDriver;
 
 static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 
-static inline void ShellItem_Fall(float *v, float g)
+static inline void DokuKinokoItem_Fall(float *v, float g)
 {
     *v = *v + g;
 }
 
-static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     int code;
 
@@ -66,7 +67,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void ShellItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     int code;
 
@@ -86,7 +87,7 @@ static void ShellItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
+void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
 
@@ -118,7 +119,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
         case 1:
             break;
         }
-        ShellItem_Fall(&sub->anchor.y, -0.1f);
+        DokuKinokoItem_Fall(&sub->anchor.y, -0.1f);
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.05f;
@@ -135,7 +136,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     Item_HideDuringCoinJump(self, sub->target);
 }
 
-void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
+void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
 {
     float groundY;
     Vec pos;
@@ -166,7 +167,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         }
     }
     if (self->mode != 5) {
-        ShellItem_Fall(&self->velocity.y, -0.1f);
+        DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
     }
     pos2 = self->position;
     if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
@@ -190,7 +191,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
+void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
     Vec relPos;
@@ -363,7 +364,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void ShellItem_Update(ItemObject *self)
+void DokuKinokoItem_Update(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
@@ -383,30 +384,30 @@ void ShellItem_Update(ItemObject *self)
         Item_StartActiveWithPriority(self, 2);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
-        ShellItem_TickActive(self, sub);
+        DokuKinokoItem_TickActive(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            ShellItem_TickReboundOrCarry(self, sub);
+            DokuKinokoItem_TickReboundOrCarry(self, sub);
             break;
         case ITEM_REACT_TETHER:
-            ShellItem_TetherToKart(self, sub);
+            DokuKinokoItem_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            ShellItem_TickHitResolve(self, sub);
+            DokuKinokoItem_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_PUSHED:
-            ShellItem_OrbitBack(self, sub);
+            DokuKinokoItem_OrbitBack(self, sub);
             break;
         case ITEM_REACT_WALL:
-            ShellItem_TickHitResolve(self, sub);
+            DokuKinokoItem_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_FELL:
-            ShellItem_TickHitResolve(self, sub);
+            DokuKinokoItem_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            ShellItem_TickHitResolve(self, sub);
+            DokuKinokoItem_TickHitResolve(self, sub);
             break;
         }
         break;

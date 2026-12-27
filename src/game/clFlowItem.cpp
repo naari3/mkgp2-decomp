@@ -15,6 +15,7 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/types/SpriteAnimSample.h"
 #include "game/types/clTimerDisp.h"
 #include "game/SpriteAnimParamBlock.h"
 #include "game/GameIds.h"
@@ -304,7 +305,6 @@ static inline unsigned char ChoiceOccupied(RefillChoice *self) {
     return occupied;
 }
 
-struct ChoicePoint { float x, y; char rest[0x28]; };
 /* Taken through this inline, not &g_playerData in place: in RefillChoice::Update
  * the plain address changes the code. */
 static inline PlayerData *ChoicePlayerData() {
@@ -510,21 +510,21 @@ void RefillChoice::Update() {
         if (++phase >= 40) {
             if (phase == 40) {
                 PlayerData *player = ChoicePlayerData();
-                ChoicePoint pos;
+                SpriteAnimSample pos;
                 // `group` (named, low vreg) and the named row/column locals are pushed
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
                 SpriteAnimHandle *group;
-                groups[0]->sprite->Sample(0x1ecd, (SpriteAnimSample *)(&pos));
+                groups[0]->sprite->Sample(0x1ecd, &pos);
                 text[0]->SetPos(pos.x, pos.y);
                 group = groups[0];
-                group->sprite->Sample(0x1ecf, (SpriteAnimSample *)(&pos));
+                group->sprite->Sample(0x1ecf, &pos);
                 text[1]->SetPos(pos.x, pos.y);
                 group = groups[0];
-                group->sprite->Sample(0x1ed1, (SpriteAnimSample *)(&pos));
+                group->sprite->Sample(0x1ed1, &pos);
                 text[2]->SetPos(pos.x, pos.y);
                 group = groups[0];
-                group->sprite->Sample(0x1ed3, (SpriteAnimSample *)(&pos));
+                group->sprite->Sample(0x1ed3, &pos);
                 text[3]->SetPos(pos.x, pos.y);
                 int row = this->row;
                 int column = this->column;

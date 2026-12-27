@@ -24,14 +24,9 @@ struct clFlashViewer : clJobRunner {
     }
 };
 
-extern "C" clFlashViewer *clFlashViewer_Create() {
-    return new clFlashViewer;
-}
+extern "C" clFlashViewer *clFlashViewer_Create() { return new clFlashViewer; }
 
-clFlashViewer::~clFlashViewer() {
-    Sprite_Destroy(sprite, 1);
-}
-
+clFlashViewer::~clFlashViewer() { Sprite_Destroy(sprite, 1); }
 
 int clFlashViewer::Update() {
     float dt = 0.016666f;
@@ -39,40 +34,56 @@ int clFlashViewer::Update() {
     clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
     if (in->GetAccelerator() > 0.6f) {
         if (in->IsPressed(0x2000)) {
-            if ((animation += 10) >= 0x1EC) animation -= 0x1EC;
+            if ((animation += 10) >= 0x1EC) {
+                animation -= 0x1EC;
+            }
             changed = 1;
         }
         if (in->IsPressed(0x400)) {
-            if ((animation -= 10) < 0) animation += 0x1EC;
+            if ((animation -= 10) < 0) {
+                animation += 0x1EC;
+            }
             changed = 1;
         }
         if (repeat <= 0) {
             if (in->GetSteering() >= 0.5) {
-                if ((animation += 10) >= 0x1EC) animation -= 0x1EC;
+                if ((animation += 10) >= 0x1EC) {
+                    animation -= 0x1EC;
+                }
                 changed = 1;
                 repeat = 10;
             } else if (in->GetSteering() <= -0.5f) {
-                if ((animation -= 10) < 0) animation += 0x1EC;
+                if ((animation -= 10) < 0) {
+                    animation += 0x1EC;
+                }
                 changed = 1;
                 repeat = 10;
             }
         }
     } else {
         if (in->IsPressed(0x2000)) {
-            if ((++animation) >= 0x1EC) animation = 0;
+            if ((++animation) >= 0x1EC) {
+                animation = 0;
+            }
             changed = 1;
         }
         if (in->IsPressed(0x400)) {
-            if ((--animation) < 0) animation = 0x1EB;
+            if ((--animation) < 0) {
+                animation = 0x1EB;
+            }
             changed = 1;
         }
         if (repeat <= 0) {
             if (in->GetSteering() >= 0.5) {
-                if ((++animation) >= 0x1EC) animation -= 0x1EC;
+                if ((++animation) >= 0x1EC) {
+                    animation -= 0x1EC;
+                }
                 changed = 1;
                 repeat = 10;
             } else if (in->GetSteering() <= -0.5f) {
-                if ((--animation) < 0) animation += 0x1EC;
+                if ((--animation) < 0) {
+                    animation += 0x1EC;
+                }
                 changed = 1;
                 repeat = 10;
             }
@@ -83,10 +94,15 @@ int clFlashViewer::Update() {
         sprite->SetFlag(1);
         dt = 0.0f;
     }
-    if (repeat > 0) repeat--;
+    if (repeat > 0) {
+        repeat--;
+    }
     if (in->IsPressed(0x800)) {
-        if (sprite->IsLooping()) sprite->SetFlag(0);
-        else sprite->SetFlag(1);
+        if (sprite->IsLooping()) {
+            sprite->SetFlag(0);
+        } else {
+            sprite->SetFlag(1);
+        }
     }
     SprSlot_ClearAll();
     sprite->AdvanceAnim(dt);

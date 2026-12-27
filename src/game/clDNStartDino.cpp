@@ -1386,84 +1386,84 @@ void clDNStartDino::Update() {
         return;
     }
     {
-    if (!IsRaceStarted()) {
-        hideGate = 0;
-        hideFire = 1;
-        Animate();
-        return;
-    }
-    UpdateVisible();
-    if (g_gameMode == GAMEMODE_VS) {
-        Animate();
-        return;
-    }
-    if (hideFire == 0) {
-        if (fireOn == 0) {
-            fireOn = 1;
-            hinoko->active = 1;
+        if (!IsRaceStarted()) {
+            hideGate = 0;
+            hideFire = 1;
+            Animate();
+            return;
         }
-    } else if (fireOn != 0) {
-        SoundMgr_Stop(0x34);
-        fireOn = 0;
-        hinoko->active = 0;
-    }
-    if (timer < 0) {
-        SoundMgr_Stop(0x34);
-        fireOn = 0;
-        hinoko->active = 0;
-    }
-    if (fireOn == 1) {
-        local.x = g_dnStartDinoFireDirX;
-        local.y = g_dnStartDinoFireDirY;
-        local.z = g_dnStartDinoFireDirZ;
-        float (*mm)[4] = JObjGetMtx(fireL);
-        PSMTXMultVecSR(mm, &local, &fireDir[0]);
-        firePos[0].x = mm[0][3];
-        firePos[0].y = mm[1][3];
-        firePos[0].z = mm[2][3];
-        mm = JObjGetMtx(fireR);
-        PSMTXMultVecSR(mm, &local, &fireDir[1]);
-        firePos[1].x = mm[0][3];
-        firePos[1].y = mm[1][3];
-        firePos[1].z = mm[2][3];
-        SoundMgr_SetPos(0x34, firePos);
-        hinoko->SetPos(firePos);
-        hinoko->SetDir(fireDir);
-    }
-    int nfree = 0;
-    for (int i = 0; i < 20; i++) {
-        if (!puffs[i].active) {
-            if (nfree < 2) {
-                freePuffs[nfree++] = &puffs[i];
+        UpdateVisible();
+        if (g_gameMode == GAMEMODE_VS) {
+            Animate();
+            return;
+        }
+        if (hideFire == 0) {
+            if (fireOn == 0) {
+                fireOn = 1;
+                hinoko->active = 1;
             }
-        } else {
-            FirePuff *p = &puffs[i];
-            MovePuff(p);
+        } else if (fireOn != 0) {
+            SoundMgr_Stop(0x34);
+            fireOn = 0;
+            hinoko->active = 0;
         }
-    }
-    if (hideFire == 0) {
-        if (cooldown == 0 && fireOn == 1) {
-            SpawnFire();
-        }
-        if (++timer > 180) {
-            f1C = lbl_806DB524;
-            timer = -125;
-        }
-        Animate();
-    } else {
         if (timer < 0) {
-            timer++;
+            SoundMgr_Stop(0x34);
+            fireOn = 0;
+            hinoko->active = 0;
         }
-        if (timer > 0) {
-            if (++timer > 180) {
-                timer = 0;
+        if (fireOn == 1) {
+            local.x = g_dnStartDinoFireDirX;
+            local.y = g_dnStartDinoFireDirY;
+            local.z = g_dnStartDinoFireDirZ;
+            float(*mm)[4] = JObjGetMtx(fireL);
+            PSMTXMultVecSR(mm, &local, &fireDir[0]);
+            firePos[0].x = mm[0][3];
+            firePos[0].y = mm[1][3];
+            firePos[0].z = mm[2][3];
+            mm = JObjGetMtx(fireR);
+            PSMTXMultVecSR(mm, &local, &fireDir[1]);
+            firePos[1].x = mm[0][3];
+            firePos[1].y = mm[1][3];
+            firePos[1].z = mm[2][3];
+            SoundMgr_SetPos(0x34, firePos);
+            hinoko->SetPos(firePos);
+            hinoko->SetDir(fireDir);
+        }
+        int nfree = 0;
+        for (int i = 0; i < 20; i++) {
+            if (!puffs[i].active) {
+                if (nfree < 2) {
+                    freePuffs[nfree++] = &puffs[i];
+                }
+            } else {
+                FirePuff *p = &puffs[i];
+                MovePuff(p);
             }
         }
-    }
-    if (cooldown != 0) {
-        cooldown--;
-    }
-    hinoko->Update();
+        if (hideFire == 0) {
+            if (cooldown == 0 && fireOn == 1) {
+                SpawnFire();
+            }
+            if (++timer > 180) {
+                f1C = lbl_806DB524;
+                timer = -125;
+            }
+            Animate();
+        } else {
+            if (timer < 0) {
+                timer++;
+            }
+            if (timer > 0) {
+                if (++timer > 180) {
+                    timer = 0;
+                }
+            }
+        }
+        if (cooldown != 0) {
+            cooldown--;
+        }
+        hinoko->Update();
     }
 }
 

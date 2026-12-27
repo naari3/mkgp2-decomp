@@ -14,9 +14,7 @@
 
 #include "game/types/clTimerDisp.h"
 
-void clTimerDisp::Reset() {
-    SetTime(-1.0f);
-}
+void clTimerDisp::Reset() { SetTime(-1.0f); }
 
 void clTimerDisp::Draw() {
     if (sec >= 0) {

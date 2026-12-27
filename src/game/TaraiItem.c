@@ -31,13 +31,13 @@
 #endif
 
 /* Enter the retreat phase with the requested number of remaining tethers. */
-static inline void MukadeItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
+static inline void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
 {
     Item_SetStep(item, 2);
     state->u00.count = count;
 }
 
-static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
+static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -53,7 +53,7 @@ static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
+void TaraiItem_Tick_HeldAndHoming_393A(ItemObject *item, ItemWorkCommon *state)
 {
     struct Heights { float values[11]; } heights;
     Vec root, joint;
@@ -90,7 +90,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
             state->u18.lift += state->u1C.gravity;
             if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
         }
-        heights = *(const struct Heights *)g_mukadeHeadHeights;
+        heights = *(const struct Heights *)g_taraiHeadHeights;
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
         joint.y += state->u18.lift + heights.values[KartCharacterParam_GetIdentityIndex(state->target)];
         state->u14.groundY += 0.20000000298023224f;
@@ -134,7 +134,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
                 Item_SetStep(item, 3);
                 return;
             case 5:
-                MukadeItem_BeginRetreat(item, state, 1);
+                TaraiItem_BeginRetreat(item, state, 1);
                 state->u14.groundY = state->u1C.gravity;
                 Vec3_Subtract_DestFirst(&state->anchor, &item->position, &root);
                 return;
@@ -142,7 +142,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
             if (state->u00.count != 0) state->u00.count--;
             if (state->u00.count != 0) item->subStep = 0;
             else {
-                MukadeItem_BeginRetreat(item, state, 0);
+                TaraiItem_BeginRetreat(item, state, 0);
                 Vec3_Subtract_DestFirst(&state->anchor, &item->position, &root);
                 return;
             }
@@ -191,7 +191,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
+void TaraiItem_TickActive_393A(ItemObject *item, ItemWorkCommon *state)
 {
     Vec bind;
     Vec wall;
@@ -221,11 +221,11 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         case ITEM_STEP_RUN:
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
-            bind = g_mukadeBindOffset;
+            bind = g_taraiBindOffset;
             bind.x = 1.8f + KartCharacterParam_GetVfxBindHeightOffset(state->driver);
             {
                 Vec offset;
-                Vec rotation = g_mukadeBindRotation;
+                Vec rotation = g_taraiBindRotation;
                 offset = bind;
                 Item_RenderCharacterScaledFromJoint12(item, &offset, &rotation, 1, 3.0f);
             }
@@ -311,7 +311,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
+static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -347,7 +347,7 @@ static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *stat
     Item_DecayVelocityScalar(item, 3.0f);
 }
 
-void MukadeItem_Dispatch_3839(ItemObject *item)
+void TaraiItem_Dispatch_393A(ItemObject *item)
 {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
@@ -356,27 +356,27 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        MukadeItem_TickHeldOrSnake_3839(item, state);
+        TaraiItem_TickActive_393A(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            MukadeItem_Tick_HeldAndHoming_3839(item, state);
+            TaraiItem_Tick_HeldAndHoming_393A(item, state);
             break;
         case ITEM_REACT_ITEM_HIT:
-            MukadeItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(item, state);
             break;
         case ITEM_REACT_PUSHED:
-            MukadeItem_OrbitBack(item, state);
+            TaraiItem_OrbitBack(item, state);
             break;
         case ITEM_REACT_WALL:
-            MukadeItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(item, state);
             break;
         case ITEM_REACT_FELL:
-            MukadeItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(item, state);
             break;
         case ITEM_REACT_TIMEOUT:
-            MukadeItem_FallAndFade(item, state);
+            TaraiItem_FallAndFade(item, state);
             break;
         }
         break;

@@ -6,9 +6,7 @@ extern "C" {
 #include "game/SpriteHandle.h"
 } /* extern "C" */
 
-void clAdjustment::Draw() {
-    SpriteHandle_DrawAllLayersThunk2();
-}
+void clAdjustment::Draw() { SpriteHandle_DrawAllLayersThunk2(); }
 
 #include "game/types/ResCtrl.h"
 
@@ -30,7 +28,5 @@ void clAdjustment::Update() {
 #pragma push
 #pragma exceptions off
 /* The selected lamp: Update indexes its resource table with it. */
-void clAdjustment::Select(int group) {
-    arg = group;
-}
+void clAdjustment::Select(int group) { arg = group; }
 #pragma pop

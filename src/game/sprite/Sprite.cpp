@@ -832,6 +832,11 @@ void SprSlot_Create(int id, int layer, short a, short b, short c) {
         if (a > 0 || b > 0 || c > 0) {
             g_sprSlotState.rc.mode = RESCTRL_TEV_ADD;
         }
+        /* fakematch (goto): the special-id blend is set inside the search
+         * loop and jumps past the default one.
+         * natural: break out of the loop, then if (i < 24) {...} else {...},
+         * or an inline IsSpecial(id) predicate (12-27, lane 2: both change
+         * SprSlot_Create). */
         for (i = 0; i < 24; i++) {
             if (id == g_sprSlotSpecialIds[i]) {
                 g_sprSlotState.rc.blendMode = 1;

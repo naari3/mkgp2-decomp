@@ -36,7 +36,10 @@ extern "C" {
 }
 
 #include "game/ItemSelectChildSprite.h"
-static inline void SetWidgetPosition(ItemSelectChildSprite *w, float x, float y) { w->x = x; w->baseY = y; }
+static inline void SetWidgetPosition(ItemSelectChildSprite *w, float x, float y) {
+    w->x = x;
+    w->baseY = y;
+}
 #include "game/CreditHud.h"
 
 extern "C" {
@@ -124,7 +127,10 @@ int g_ezTopDefaultItems[3] = {114, 115, 115};
 }
 
 extern "C" clEzTop *clEzTop_Create() {
-    if (g_ezTopFirstCreate == 1) { g_ezTopUseMenuSystem = 0; g_ezTopFirstCreate = 0; }
+    if (g_ezTopFirstCreate == 1) {
+        g_ezTopUseMenuSystem = 0;
+        g_ezTopFirstCreate = 0;
+    }
     return new clEzTop;
 }
 
@@ -144,35 +150,59 @@ clEzTop::~clEzTop() {
     RaceSlot_SetItemSlotByte(slot, 1, item);
     item = g_ezTopDefaultItems[2];
     RaceSlot_SetItemSlotByte(slot, 2, item);
-    g_roundItemChoices[0] = g_ezTopDefaultItems[0]; g_roundItemChoices[1] = g_ezTopDefaultItems[1];
+    g_roundItemChoices[0] = g_ezTopDefaultItems[0];
+    g_roundItemChoices[1] = g_ezTopDefaultItems[1];
     g_roundItemChoices[2] = g_ezTopDefaultItems[2];
-    g_gameMode = mode; g_roundIndex = roundIndex;
+    g_gameMode = mode;
+    g_roundIndex = roundIndex;
     g_rendererGateFlag = gate != 0;
     SetKartVariant(kart);
     g_namCamFlag = 1;
-    if (enemyLevel == 0) { g_raceCounter = 0; g_raceCounter = 1; SetTableVariant(1); }
-    else if (enemyLevel == 1) { g_raceCounter = 0; SetTableVariant(0); }
-    else { g_raceCounter = 0; g_raceCounter = 1; SetTableVariant(2); }
+    if (enemyLevel == 0) {
+        g_raceCounter = 0;
+        g_raceCounter = 1;
+        SetTableVariant(1);
+    } else if (enemyLevel == 1) {
+        g_raceCounter = 0;
+        SetTableVariant(0);
+    } else {
+        g_raceCounter = 0;
+        g_raceCounter = 1;
+        SetTableVariant(2);
+    }
     g_playerData.variant = character;
-    SpriteHandle_ResetAll(); clRom_PurgeAll();
+    SpriteHandle_ResetAll();
+    clRom_PurgeAll();
 }
 
 int clEzTop::Update() {
-    if (!scene) return 4;
-    if (!scene->done) scene->Update();
-    else {
+    if (!scene) {
+        return 4;
+    }
+    if (!scene->done) {
+        scene->Update();
+    } else {
         if (scene) {
-            timer = scene->timer; cup = scene->cup;
-            longRound = scene->longRound; variant = scene->variant;
-            reverse = scene->reverse; character = scene->character;
-            enemyMax = scene->enemyMax; startAnim = scene->startAnim;
-            randomItem = scene->randomItem; role = scene->role;
+            timer = scene->timer;
+            cup = scene->cup;
+            longRound = scene->longRound;
+            variant = scene->variant;
+            reverse = scene->reverse;
+            character = scene->character;
+            enemyMax = scene->enemyMax;
+            startAnim = scene->startAnim;
+            randomItem = scene->randomItem;
+            role = scene->role;
             modeFlag = scene->modeFlag;
-            g_ezTopDefaultItems[0] = scene->items[0]; g_ezTopDefaultItems[1] = scene->items[1];
+            g_ezTopDefaultItems[0] = scene->items[0];
+            g_ezTopDefaultItems[1] = scene->items[1];
             g_ezTopDefaultItems[2] = scene->items[2];
-            mode = scene->mode; roundIndex = scene->roundIndex;
-            gate = scene->gate; kart = scene->kart;
-            enemyLevel = scene->enemyLevel; g_humanPlayerCount = g_ezTopDefaultItems[0];
+            mode = scene->mode;
+            roundIndex = scene->roundIndex;
+            gate = scene->gate;
+            kart = scene->kart;
+            enemyLevel = scene->enemyLevel;
+            g_humanPlayerCount = g_ezTopDefaultItems[0];
         }
         scene->Destroy();
         scene = 0;
@@ -183,7 +213,9 @@ int clEzTop::Update() {
 
 void clEzTop::Draw() {
     if (scene) {
-        if (!scene->done) scene->Draw();
+        if (!scene->done) {
+            scene->Draw();
+        }
         display->Draw();
     }
 }
@@ -191,36 +223,86 @@ void clEzTop::Draw() {
 clEzTop::clEzTop() {
     scene = 0;
     DisplayBuffers_Reset();
-    cup = g_cupId; longRound = 0; variant = 0; reverse = 0; startAnim = 1; randomItem = 0;
-    role = g_localPcbRole; timer = 1; enemyMax = 5; character = g_characterId;
-    modeFlag = 1; menuId = 43; mode = g_gameMode; roundIndex = g_roundIndex;
-    gate = g_rendererGateFlag; kart = g_kartVariant;
-    if (kart < 0) kart = 0;
+    cup = g_cupId;
+    longRound = 0;
+    variant = 0;
+    reverse = 0;
+    startAnim = 1;
+    randomItem = 0;
+    role = g_localPcbRole;
+    timer = 1;
+    enemyMax = 5;
+    character = g_characterId;
+    modeFlag = 1;
+    menuId = 43;
+    mode = g_gameMode;
+    roundIndex = g_roundIndex;
+    gate = g_rendererGateFlag;
+    kart = g_kartVariant;
+    if (kart < 0) {
+        kart = 0;
+    }
     switch (GetTableVariant()) {
-    case 0: enemyLevel = 1; break;
-    case 1: enemyLevel = 0; break;
-    case 2: enemyLevel = 2; break;
-    default: enemyLevel = 1; break;
+    case 0:
+        enemyLevel = 1;
+        break;
+    case 1:
+        enemyLevel = 0;
+        break;
+    case 2:
+        enemyLevel = 2;
+        break;
+    default:
+        enemyLevel = 1;
+        break;
     }
     display = new CreditHud(0);
-    if (g_ezTopUseMenuSystem) scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
-    else scene = dynamic_cast<clEzTopInterface *>((clSceneInterface *)new clEzTopForText);
+    if (g_ezTopUseMenuSystem) {
+        scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
+    } else {
+        scene = dynamic_cast<clEzTopInterface *>((clSceneInterface *)new clEzTopForText);
+    }
     if (scene) {
-        scene->timer = timer; scene->cup = cup; scene->longRound = longRound;
-        scene->variant = variant; scene->reverse = reverse; scene->character = character;
-        scene->enemyMax = enemyMax; scene->startAnim = startAnim;
-        scene->randomItem = randomItem; scene->role = role; scene->modeFlag = modeFlag;
-        scene->items[0] = g_ezTopDefaultItems[0]; scene->items[1] = g_ezTopDefaultItems[1];
-        scene->items[2] = g_ezTopDefaultItems[2]; scene->kart = kart; scene->enemyLevel = enemyLevel;
+        scene->timer = timer;
+        scene->cup = cup;
+        scene->longRound = longRound;
+        scene->variant = variant;
+        scene->reverse = reverse;
+        scene->character = character;
+        scene->enemyMax = enemyMax;
+        scene->startAnim = startAnim;
+        scene->randomItem = randomItem;
+        scene->role = role;
+        scene->modeFlag = modeFlag;
+        scene->items[0] = g_ezTopDefaultItems[0];
+        scene->items[1] = g_ezTopDefaultItems[1];
+        scene->items[2] = g_ezTopDefaultItems[2];
+        scene->kart = kart;
+        scene->enemyLevel = enemyLevel;
     }
 }
 
 clEzTopInterface::clEzTopInterface() {
-    cup = g_cupId; longRound = 0; variant = 0; reverse = 0; startAnim = 1; randomItem = 0;
-    role = g_localPcbRole; timer = 1; enemyMax = 5; modeFlag = 1;
-    character = g_characterId; mode = g_gameMode; roundIndex = g_roundIndex;
-    cc = g_ccClass; gate = g_rendererGateFlag; kart = g_kartVariant; enemyLevel = 1;
-    if (kart < 0) kart = 0;
+    cup = g_cupId;
+    longRound = 0;
+    variant = 0;
+    reverse = 0;
+    startAnim = 1;
+    randomItem = 0;
+    role = g_localPcbRole;
+    timer = 1;
+    enemyMax = 5;
+    modeFlag = 1;
+    character = g_characterId;
+    mode = g_gameMode;
+    roundIndex = g_roundIndex;
+    cc = g_ccClass;
+    gate = g_rendererGateFlag;
+    kart = g_kartVariant;
+    enemyLevel = 1;
+    if (kart < 0) {
+        kart = 0;
+    }
 }
 
 clEzTopForText::~clEzTopForText() {
@@ -235,17 +317,19 @@ clEzTopForText::~clEzTopForText() {
 
 clEzTopForText::clEzTopForText() {
     repeatDelay = 0;
-    CupRoundTable_GetInstance(); JobRunner_GetInstance(); row = ROW_STAGE;
-    widgets[0] = new ItemSelectChildSprite(0); widgets[1] = new ItemSelectChildSprite(0); widgets[2] = new ItemSelectChildSprite(0);
+    CupRoundTable_GetInstance();
+    JobRunner_GetInstance();
+    row = ROW_STAGE;
+    widgets[0] = new ItemSelectChildSprite(0);
+    widgets[1] = new ItemSelectChildSprite(0);
+    widgets[2] = new ItemSelectChildSprite(0);
     SetWidgetPosition(widgets[0], 140.0f, 210.0f);
     SetWidgetPosition(widgets[1], 240.0f, 210.0f);
     SetWidgetPosition(widgets[2], 340.0f, 210.0f);
     jumpMode = InputCmd_GetGlobalConfig();
 }
 
-void clEzTopForText::Destroy() {
-    delete this;
-}
+void clEzTopForText::Destroy() { delete this; }
 
 extern "C" {
 /* fakematch (assumed object): the .sdata2 run puts "BATTLE" right after
@@ -270,84 +354,87 @@ bool EzBrakePressed(InputPlayer *player);
 void clEzTopForText::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     unsigned char pressed = input->IsPressed(1);
-    switch (this->row) {
+    switch (row) {
     case ROW_STAGE:
         if (pressed == 1) {
-            this->cup++;
-            this->cup = WrapInRange(this->cup, 0, 16);
+            cup++;
+            cup = WrapInRange(cup, 0, 16);
         }
         break;
     case ROW_STAGE_TYPE:
         if (pressed == 1) {
-            this->longRound++;
-            this->longRound = WrapInRange(this->longRound, 0, 1);
+            longRound++;
+            longRound = WrapInRange(longRound, 0, 1);
         }
         break;
     case ROW_DIRECTION:
         if (pressed == 1) {
-            this->reverse++;
-            this->reverse = WrapInRange(this->reverse, 0, 1);
+            reverse++;
+            reverse = WrapInRange(reverse, 0, 1);
         }
         break;
     case ROW_TIME_ZONE:
         if (pressed == 1) {
-            this->variant++;
-            this->variant = WrapInRange(this->variant, 0, 3);
+            variant++;
+            variant = WrapInRange(variant, 0, 3);
         }
         break;
     case ROW_PLAY_CHARA:
         if (pressed == 1) {
-            this->character++;
-            this->character = WrapInRange(this->character, 0, 12);
+            character++;
+            character = WrapInRange(character, 0, 12);
         }
         break;
     case ROW_KART_TYPE:
         if (pressed == 1) {
-            this->kart++;
-            this->kart = WrapInRange(this->kart, 0, 3);
+            kart++;
+            kart = WrapInRange(kart, 0, 3);
         }
         break;
     case ROW_GAME_MODE:
         if (pressed == 1) {
-            this->mode++;
-            this->mode = WrapInRange(this->mode, 0, 2);
+            mode++;
+            mode = WrapInRange(mode, 0, 2);
         }
         break;
     case ROW_ENEMY_MAX:
         if (pressed == 1) {
-            this->enemyMax++;
-            this->enemyMax = WrapInRange(this->enemyMax, 0, 7);
+            enemyMax++;
+            enemyMax = WrapInRange(enemyMax, 0, 7);
         }
         break;
     case ROW_TIME_COUNT:
         if (pressed == 1) {
-            if (this->gate == 0) this->gate = 1;
-            else this->gate = 0;
+            if (gate == 0) {
+                gate = 1;
+            } else {
+                gate = 0;
+            }
         }
         break;
     case ROW_ROUND:
         if (pressed == 1) {
             if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(1) == 1) {
-                this->roundIndex++;
-                this->roundIndex = WrapInRange(this->roundIndex, 0, 7);
+                roundIndex++;
+                roundIndex = WrapInRange(roundIndex, 0, 7);
             }
-            if (this->mode == 0) {
-                this->longRound = CupRoundTable_GetCourse(CupRoundTable_GetInstance(), this->cup, this->roundIndex);
-                this->variant = CupRoundTable_GetVariant(CupRoundTable_GetInstance(), this->cup, this->roundIndex);
-                this->reverse = CupRoundTable_GetRound(CupRoundTable_GetInstance(), this->cup, this->roundIndex);
+            if (mode == 0) {
+                longRound = CupRoundTable_GetCourse(CupRoundTable_GetInstance(), cup, roundIndex);
+                variant = CupRoundTable_GetVariant(CupRoundTable_GetInstance(), cup, roundIndex);
+                reverse = CupRoundTable_GetRound(CupRoundTable_GetInstance(), cup, roundIndex);
             }
         }
         break;
     case ROW_CLASS:
         if (pressed == 1) {
-            this->cc++;
-            this->cc = WrapInRange(this->cc, 0, 2);
+            cc++;
+            cc = WrapInRange(cc, 0, 2);
         }
         break;
     case ROW_JUMP_TYPE:
         if (pressed == 1) {
-            this->jumpMode++;
-            this->jumpMode = WrapInRange(this->jumpMode, JUMP_INPUT_ACCEL_AND_BRAKE, JUMP_INPUT_DOUBLE_ACCEL);
+            jumpMode++;
+            jumpMode = WrapInRange(jumpMode, JUMP_INPUT_ACCEL_AND_BRAKE, JUMP_INPUT_DOUBLE_ACCEL);
         }
         break;
     case ROW_ITEM_0: {
@@ -359,20 +446,27 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) this->repeatDelay = 0;
+        if (down == 1) {
+            repeatDelay = 0;
+        }
         if (held == 1) {
-            if (this->repeatDelay > 0) this->repeatDelay--;
-            else {
-                this->repeatDelay = 10;
+            if (repeatDelay > 0) {
+                repeatDelay--;
+            } else {
+                repeatDelay = 10;
                 do {
                     if (backward) {
-                        this->items[0]--;
-                        if (this->items[0] <= 1) this->items[0] = 276;
+                        items[0]--;
+                        if (items[0] <= 1) {
+                            items[0] = 276;
+                        }
                     } else {
-                        this->items[0]++;
-                        if (this->items[0] >= 277) this->items[0] = 1;
+                        items[0]++;
+                        if (items[0] >= 277) {
+                            items[0] = 1;
+                        }
                     }
-                } while (ItemClass_IsSelectable(this->items[0]) == 0);
+                } while (ItemClass_IsSelectable(items[0]) == 0);
             }
         }
         break;
@@ -386,20 +480,27 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) this->repeatDelay = 0;
+        if (down == 1) {
+            repeatDelay = 0;
+        }
         if (held == 1) {
-            if (this->repeatDelay > 0) this->repeatDelay--;
-            else {
-                this->repeatDelay = 10;
+            if (repeatDelay > 0) {
+                repeatDelay--;
+            } else {
+                repeatDelay = 10;
                 do {
                     if (backward) {
-                        this->items[1]--;
-                        if (this->items[1] <= 1) this->items[1] = 276;
+                        items[1]--;
+                        if (items[1] <= 1) {
+                            items[1] = 276;
+                        }
                     } else {
-                        this->items[1]++;
-                        if (this->items[1] >= 277) this->items[1] = 1;
+                        items[1]++;
+                        if (items[1] >= 277) {
+                            items[1] = 1;
+                        }
                     }
-                } while (ItemClass_IsSelectable(this->items[1]) == 0);
+                } while (ItemClass_IsSelectable(items[1]) == 0);
             }
         }
         break;
@@ -413,79 +514,94 @@ void clEzTopForText::Update() {
         down = player->IsPressed(1);
         held = player->IsHeld(1);
         backward = EzBrakePressed(player);
-        if (down == 1) this->repeatDelay = 0;
+        if (down == 1) {
+            repeatDelay = 0;
+        }
         if (held == 1) {
-            if (this->repeatDelay > 0) this->repeatDelay--;
-            else {
-                this->repeatDelay = 10;
+            if (repeatDelay > 0) {
+                repeatDelay--;
+            } else {
+                repeatDelay = 10;
                 do {
                     if (backward) {
-                        this->items[2]--;
-                        if (this->items[2] <= 1) this->items[2] = 276;
+                        items[2]--;
+                        if (items[2] <= 1) {
+                            items[2] = 276;
+                        }
                     } else {
-                        this->items[2]++;
-                        if (this->items[2] >= 277) this->items[2] = 1;
+                        items[2]++;
+                        if (items[2] >= 277) {
+                            items[2] = 1;
+                        }
                     }
-                } while (ItemClass_IsSelectable(this->items[2]) == 0);
+                } while (ItemClass_IsSelectable(items[2]) == 0);
             }
         }
         break;
     }
     case ROW_ENEMY_LEVEL:
         if (pressed == 1) {
-            this->enemyLevel++;
-            if (this->enemyLevel > 2) this->enemyLevel = 0;
+            enemyLevel++;
+            if (enemyLevel > 2) {
+                enemyLevel = 0;
+            }
         }
         break;
     }
-    this->widgets[0]->SetItem(this->items[0], 0);
-    this->widgets[1]->SetItem(this->items[1], 0);
-    this->widgets[2]->SetItem(this->items[2], 0);
-    this->widgets[0]->Update(1);
-    this->widgets[1]->Update(1);
-    this->widgets[2]->Update(1);
+    widgets[0]->SetItem(items[0], 0);
+    widgets[1]->SetItem(items[1], 0);
+    widgets[2]->SetItem(items[2], 0);
+    widgets[0]->Update(1);
+    widgets[1]->Update(1);
+    widgets[2]->Update(1);
     if (!input->IsHeld(1)) {
-        if (input->IsPressed(0x40) == 1) this->row--;
-        else if (input->IsPressed(0x80) == 1) this->row++;
-        else if (input->IsPressed(0x800)) this->row++;
+        if (input->IsPressed(0x40) == 1) {
+            row--;
+        } else if (input->IsPressed(0x80) == 1) {
+            row++;
+        } else if (input->IsPressed(0x800)) {
+            row++;
+        }
     }
-    this->row = WrapInRange(this->row, ROW_STAGE, ROW_ITEM_2);
-    if (input->IsPressed(0x400) == 1) this->done = 1;
+    row = WrapInRange(row, ROW_STAGE, ROW_ITEM_2);
+    if (input->IsPressed(0x400) == 1) {
+        done = 1;
+    }
 }
 
 void clEzTopForText::Draw() {
-    OverlayText(2, 0, this->row, ">>");
-    OverlayText(2, 3, 0, "stage       : %02d : %s", this->cup, DebugOverlay_GetCupLabel(this->cup));
-    OverlayText(2, 3, 1, "stage type  : %02d : %s", this->longRound, DebugOverlay_GetLongRoundLabel(this->longRound));
-    OverlayText(2, 3, 2, "direction   : %02d : %s", this->reverse, kEzDirectionNames[this->reverse]);
-    OverlayText(2, 3, 3, "time zone   : %02d : %s", this->variant, DebugOverlay_GetDaytimeLabel(this->variant));
-    OverlayText(2, 3, 4, "play chara  : %02d : %s", this->character, GetCharacterName(this->character));
+    OverlayText(2, 0, row, ">>");
+    OverlayText(2, 3, 0, "stage       : %02d : %s", cup, DebugOverlay_GetCupLabel(cup));
+    OverlayText(2, 3, 1, "stage type  : %02d : %s", longRound, DebugOverlay_GetLongRoundLabel(longRound));
+    OverlayText(2, 3, 2, "direction   : %02d : %s", reverse, kEzDirectionNames[reverse]);
+    OverlayText(2, 3, 3, "time zone   : %02d : %s", variant, DebugOverlay_GetDaytimeLabel(variant));
+    OverlayText(2, 3, 4, "play chara  : %02d : %s", character, GetCharacterName(character));
     OverlayText(2, 3, 5, "kart type   : %02d : %s", this->kart, kEzKartTypeNames[this->kart]);
     OverlayText(2, 3, 6, "game mode   : %02d : %s", this->mode, kEzGameModeNames[this->mode]);
-    OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", this->enemyMax, 7);
-    OverlayText(2, 3, 8, "time count  : %02d : %s", this->gate, kEzTimeCountNames[this->gate]);
-    OverlayText(2, 3, 9, "round       : %02d : Round %02d", this->roundIndex, this->roundIndex + 1);
-    OverlayText(2, 3, 10, "class       : %02d : %s", this->cc, kEzClassNames[this->cc]);
-    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", this->jumpMode, kEzJumpTypeNames[this->jumpMode]);
-    OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", this->enemyLevel, kEzEnemyLevelNames[this->enemyLevel]);
-    OverlayText(2, 3, 13, "Item-0      :%03d : %s : %s", this->items[0],
-                kEzItemCategoryNames[GetItemDataEntry_Bounded(this->items[0])->category],
-                GetItemDataEntry_Bounded(this->items[0])->name);
-    OverlayText(2, 3, 14, "Item-1      :%03d : %s : %s", this->items[1],
-                kEzItemCategoryNames[GetItemDataEntry_Bounded(this->items[1])->category],
-                GetItemDataEntry_Bounded(this->items[1])->name);
-    OverlayText(2, 3, 15, "Item-2      :%03d : %s : %s", this->items[2],
-                kEzItemCategoryNames[GetItemDataEntry_Bounded(this->items[2])->category],
-                GetItemDataEntry_Bounded(this->items[2])->name);
+    OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", enemyMax, 7);
+    OverlayText(2, 3, 8, "time count  : %02d : %s", gate, kEzTimeCountNames[gate]);
+    OverlayText(2, 3, 9, "round       : %02d : Round %02d", roundIndex, roundIndex + 1);
+    OverlayText(2, 3, 10, "class       : %02d : %s", cc, kEzClassNames[cc]);
+    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", jumpMode, kEzJumpTypeNames[jumpMode]);
+    OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", enemyLevel, kEzEnemyLevelNames[enemyLevel]);
+    OverlayText(2, 3, 13, "Item-0      :%03d : %s : %s", items[0],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(items[0])->category],
+                GetItemDataEntry_Bounded(items[0])->name);
+    OverlayText(2, 3, 14, "Item-1      :%03d : %s : %s", items[1],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(items[1])->category],
+                GetItemDataEntry_Bounded(items[1])->name);
+    OverlayText(2, 3, 15, "Item-2      :%03d : %s : %s", items[2],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(items[2])->category],
+                GetItemDataEntry_Bounded(items[2])->name);
     OverlayText(2, 3, 17, "[SELECT ITEM NAME]");
-    OverlayText(2, 3, 18, "Item0 : %s", GetItemDataEntry_Bounded(this->items[0])->name);
-    OverlayText(2, 3, 19, "Item1 : %s", GetItemDataEntry_Bounded(this->items[1])->name);
-    OverlayText(2, 3, 20, "Item2 : %s", GetItemDataEntry_Bounded(this->items[2])->name);
+    OverlayText(2, 3, 18, "Item0 : %s", GetItemDataEntry_Bounded(items[0])->name);
+    OverlayText(2, 3, 19, "Item1 : %s", GetItemDataEntry_Bounded(items[1])->name);
+    OverlayText(2, 3, 20, "Item2 : %s", GetItemDataEntry_Bounded(items[2])->name);
     OverlayText(2, 3, 22, "ITEM SELECT TEST->");
-    this->widgets[0]->Draw();
-    if (this->modeFlag == 1) {
-        this->widgets[1]->Draw();
-        this->widgets[2]->Draw();
+    widgets[0]->Draw();
+    if (modeFlag == 1) {
+        widgets[1]->Draw();
+        widgets[2]->Draw();
     }
 }
 
@@ -493,6 +609,4 @@ void clEzTopForText::Draw() {
  * function defined last: -inline deferred generates it first, so its 0.5f is
  * numbered ahead of Draw's ">>" as in the target; the three calls in Update
  * are inlined and the linker drops this copy. ASSUMED name. */
-bool EzBrakePressed(InputPlayer *player) {
-    return player->GetBrake() >= 0.5f;
-}
+bool EzBrakePressed(InputPlayer *player) { return player->GetBrake() >= 0.5f; }

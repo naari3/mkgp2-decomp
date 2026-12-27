@@ -89,25 +89,35 @@ inline ModelPair::ModelPair(int n) : id(n) {
         if (!models[i]) {
             switch (i) {
             case 0:
-                if (!(index > -1 && index < 13)) index = 0;
+                if (!(index > -1 && index < 13)) {
+                    index = 0;
+                }
                 desc = demoModels[index];
                 break;
             case 1:
-                if (!(index > -1 && index < 13)) index = 0;
+                if (!(index > -1 && index < 13)) {
+                    index = 0;
+                }
                 desc = selectModels[index];
                 break;
             }
-            if (desc) models[i] = new clNormal3D(desc, 0);
+            if (desc) {
+                models[i] = new clNormal3D(desc, 0);
+            }
         }
     }
 }
 inline ModelBank::ModelBank() {
     DebugPrintf("clCharSelTank _ct\n");
-    for (int i = 0; i < 13; i++) pairs[i] = new ModelPair(i);
+    for (int i = 0; i < 13; i++) {
+        pairs[i] = new ModelPair(i);
+    }
 }
 extern "C" ModelBank *g_modelBank;
 extern "C" ModelBank *ModelBank_GetInstance() {
-    if (!g_modelBank) g_modelBank = new ModelBank;
+    if (!g_modelBank) {
+        g_modelBank = new ModelBank;
+    }
     return g_modelBank;
 }
 
@@ -178,8 +188,7 @@ extern "C" {
 #include "game/Debug.h"
 }
 
-inline ItemModelSet::~ItemModelSet()
-{
+inline ItemModelSet::~ItemModelSet() {
     ObjEntry *e;
     clNormal3D **o;
     int i;
@@ -207,8 +216,7 @@ extern ItemModelSet *g_itemModelSet;
 
 #include "game/types/operator_new.h"
 
-extern "C" void ItemModelSet_Destroy(void)
-{
+extern "C" void ItemModelSet_Destroy(void) {
     if (g_itemModelSet != 0) {
         delete g_itemModelSet;
         g_itemModelSet = 0;
@@ -225,14 +233,22 @@ inline ItemModelSet::ItemModelSet() {
     for (int i = 0; i < 3; i++) {
         clNormal3D **o;
         ObjEntry *e;
-        if (ServiceEnable_Get() && !ServiceValue_Get()) e = g_itemModelSetsService[i];
-        else e = g_itemModelSetsDefault[i];
+        if (ServiceEnable_Get() && !ServiceValue_Get()) {
+            e = g_itemModelSetsService[i];
+        } else {
+            e = g_itemModelSetsDefault[i];
+        }
         o = objs[i];
         for (; e->id != -1; e++, o++) {
             const void *desc = ItemRes_GetDatPathByKey(e->id);
-            if (desc) *o = new clNormal3D((const char *)desc, 1);
-            else *o = 0;
-            if (*o) Object_SetColorAlphaOnly(*o, 1.0f, 0);
+            if (desc) {
+                *o = new clNormal3D((const char *)desc, 1);
+            } else {
+                *o = 0;
+            }
+            if (*o) {
+                Object_SetColorAlphaOnly(*o, 1.0f, 0);
+            }
         }
         extra[i] = new clNormal3D("./item_box.dat", 1);
         JObj_Hide(extra[i], ResolveJointByName(extra[i], "item_box_hahen_null1_joint"), 0x10);
@@ -240,6 +256,8 @@ inline ItemModelSet::ItemModelSet() {
     DebugPrintf("Create item model...\n");
 }
 extern "C" ItemModelSet *ItemModelSet_GetInstance() {
-    if (!g_itemModelSet) g_itemModelSet = new ItemModelSet;
+    if (!g_itemModelSet) {
+        g_itemModelSet = new ItemModelSet;
+    }
     return g_itemModelSet;
 }

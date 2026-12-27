@@ -1,4 +1,5 @@
-/* Countdown HUD, retained after the result-popup class split. */
+/* clCoinDisp: the coin count HUD (two digits, sliding in from the right
+ * during the start countdown). */
 #include "game/FlowScene.h"
 #include "game/types/clYTaskInterface.h"
 #include "game/GameIds.h"
@@ -7,8 +8,6 @@ extern "C" {
 #include "game/clFloatCntScheduler.h"
 #include "game/Tachometer.h"
 }
-
-/* ---- start countdown ---- */
 
 #define CLCDISPINTERFACE_WEAK_TABLE
 #include "game/types/clCDispInterface.h"
@@ -39,8 +38,7 @@ static const CountPos countPos[2][6] = {
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter(0.0f)),
-      zoom(new clFloatCounter(0.0f)) {
+    : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter(0.0f)), zoom(new clFloatCounter(0.0f)) {
     PreloadResource(0xB74);
     PreloadResource(0xB73);
     PreloadResource(0xBD4);
@@ -90,9 +88,7 @@ clCoinDisp::~clCoinDisp() {
     }
 }
 
-extern "C" clCoinDisp *clCoinDisp_Create(int layer) {
-    return new clCoinDisp(layer);
-}
+extern "C" clCoinDisp *clCoinDisp_Create(int layer) { return new clCoinDisp(layer); }
 
 extern "C" void clCoinDisp_Load(void) {
     PreloadResource(0xB74);
@@ -192,11 +188,10 @@ void clCoinDisp::Update() {
     }
 }
 
-void clCoinDisp::Draw() {
-}
+void clCoinDisp::Draw() {}
 
-void clCoinDisp::Start(int n) {
+void clCoinDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
-        id = n + 1;
+        id = delay + 1; /* frames until it slides out */
     }
 }

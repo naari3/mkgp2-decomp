@@ -13464,3 +13464,15 @@ it (candidates; TaruItem_Shatter and Dossun_Kick did not fold).
 keeps main.dol for some and not for others; mark the ones that do not
 fold. In SpriteHandle.cpp any edit near its draw code trips the `active:`
 string labels in extab_user_renames.json, so those runs are untested.
+
+## Item handlers named after the wrong item (lane 2, 12-27)
+
+`python3 -I tools/item_handler_names.py [substring]` prints, for each
+handler in g_itemClassTable (indexed by the ITEM_ id), the ids and debug
+names it serves, its file, and the item models that file loads. Several
+units were named by resemblance to another item: MukadeItem.c served the
+tarai (now TaraiItem.c), StarItem_Tick serves the rakugaki pen,
+BoomerangItem_Tick the pakkun flower, ShellItem the poison and magic
+mushrooms, PowItem the nebaneba oil, GabyouItem_Tick the pie,
+GabyouItem_Update the blocks, TornadoLaunch_Tick the wanwan; hex suffixes
+like `_3B3C` named other ids. Renames go in docs/notes/function_renames.md.
