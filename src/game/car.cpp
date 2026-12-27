@@ -1051,18 +1051,13 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
 /* fakematch (cast): g_carObjectList is teSingleton<clCollPlayer>::ms_instance, declared unsigned int and read through this view. natural: clCollPlayer *g_carObjectList. 12-27, lane 1: that emits ShakeWheel and TryStartByCategory ahead of SetReverse. */
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 
-/* fakematch (byte offset): this and KartItem_CalcMaxSpeedWithBonus_inl
- * below read the key of each speed point by a byte offset kept beside the
- * index. natural: e->pts[i].key. 12-27, lane 1: that changes the code. */
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
-    const SpeedTable *e;
-    int off;
     int i;
     float keySpeed;
 
     keySpeed = 0.0f;
-    for (i = 0, off = i; i < (e = &mv->speedCurve.speedTable[mv->speedCurve.speedClass])->count; off += 8, i++) {
-        if ((float)__fabs(*(const float *)((const char *)e->pts + off) - e->maxProgress) < 1.0f) {
+    for (i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
+        if ((float)__fabs(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key - mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
             keySpeed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
             break;
         }
@@ -1078,8 +1073,6 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
 #include "game/types/clShadow.h"
 
 static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
-    const SpeedTable *e;
-    int off;
     KartMovement *mv;
     int i;
     float keySpeed;
@@ -1087,8 +1080,8 @@ static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
 
     mv = self->movement.p;
     keySpeed = 0.0f;
-    for (i = 0, off = i; i < (e = &mv->speedCurve.speedTable[mv->speedCurve.speedClass])->count; off += 8, i++) {
-        if ((float)__fabs(*(const float *)((const char *)e->pts + off) - e->maxProgress) < 1.0f) {
+    for (i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
+        if ((float)__fabs(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key - mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
             keySpeed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
             break;
         }

@@ -13571,6 +13571,12 @@ unedited file before applying.
   use both changed RaceResult_InsertSortedRank.
 - A row used before and after a call: take its address first
   (`entry = &RankLog_titleEntries[title];`), not the table's.
+- A range check on `cc` followed by `(cc - 1) * 32`: give `cc - 1` its own
+  local (`int row = cc - 1; completed[row][0][index]`), else the -1 is folded
+  into the member offset (PlayerData::MarkCourseCompleted).
+- The same long expression written out at every use can be the exact form:
+  `mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key` three
+  times in one loop, no pointer to the table row (car.cpp).
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply

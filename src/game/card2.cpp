@@ -694,36 +694,27 @@ void PlayerData::SetMissGp() {
     }
 }
 
-/* fakematch (cast): both markers step to the flag through two byte-offset
- * PlayerData pointers (the class row, then the course).
- * natural: `&completed[cc - 1][g_cupId - 1][g_longRoundFlag +
- * g_reverseRoundFlag * 2]` (or visited). 12-27, lane 2: that, the same with
- * the flat index, and `(unsigned char *)completed[cc - 1] + index` all
- * change both functions. */
+/* The course index runs over the whole [cup][reverse * 2 + long] table of the
+ * class, so the cup is left at 0 below. */
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
-    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
-    p = (PlayerData *)((unsigned char *)p + index);
-    unsigned char *flag = &p->completed[0][0][0];
-    if (*flag == 0) {
+    int row = cc - 1;
+    if (completed[row][0][index] == 0) {
         RoundResult *result = RoundResult_GetInstance();
         result->firstClear = 1;
-        *flag = 1;
+        completed[row][0][index] = 1;
     }
 }
 
-/* fakematch (cast): the same flag walk as MarkCourseCompleted above. */
 void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
-    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
-    p = (PlayerData *)((unsigned char *)p + index);
-    unsigned char *flag = &p->visited[0][0][0];
-    if (*flag == 0) {
-        *flag = 1;
+    int row = cc - 1;
+    if (visited[row][0][index] == 0) {
+        visited[row][0][index] = 1;
     }
 }
 
