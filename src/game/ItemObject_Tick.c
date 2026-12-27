@@ -124,7 +124,6 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -272,8 +271,6 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
@@ -743,7 +740,6 @@ extern void Effect_BindRes25_Init(struct DrawEffect *);
 extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *, const Vec *, float, float);
 static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(effect, &pos, scale, alpha); }
 #define Effect_TwoChildPlace_AndForward_E4 Effect_TwoChildPlace_AndForward_E4_ByValue
 #endif
@@ -978,7 +974,6 @@ extern void Effect_BindRes31or34_Init(struct DrawEffect *);
 extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec pos, float scale, float alpha); /* the MWCC callers' by-value view; the definition takes the address (docs/notes/port_abi.md) */
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *, const Vec *, float, float);
 static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(effect, &pos, scale, alpha); }
 #define Effect_ApplyUvScrollAlong_E4 Effect_ApplyUvScrollAlong_E4_ByValue
 #endif

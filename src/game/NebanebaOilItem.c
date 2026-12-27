@@ -48,7 +48,6 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 #ifdef __MWERKS__
 /* By value without the inline copy helper: with it NebanebaOilItem_TickActive gets
  * other registers. */
-extern void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, Vec position, Vec direction);
 extern float Item_ProbeForwardGroundPitch(Vec origin, float yaw, float distance, float heightAdjustment);
 #else
 /* The definitions take the vectors by address; see docs/notes/port_abi.md. */
