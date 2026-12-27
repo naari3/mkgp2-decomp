@@ -55,7 +55,7 @@ clFlowClass::clFlowClass() {
     indicator = 0;
     elapsed = 0.0f;
     state = STATE_INTRO;
-    unknown40 = 0;
+    unused40 = 0;
     advance = 0;
     selection = 1;
     result = -1;
