@@ -366,7 +366,6 @@ extern "C"{
 extern Sprite *g_flowTimerDigitSprites[3];
 extern Sprite *g_flowTimerRingSprites[4];
 extern "C" InputState *g_pInputState;
-void FlowCoinDisplay_Show(int player);
 }
 clFlow::~clFlow() {
     ReleaseResource(0x186E);
