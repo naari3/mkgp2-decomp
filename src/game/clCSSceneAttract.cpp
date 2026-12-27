@@ -505,6 +505,8 @@ extern "C" {
 
 #include "game/types/NamCamCapture.h"
 
+/* The NamCam page: the live camera picture (NamCamCapture), unless the
+ * camera is switched off in the settings. */
 struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     virtual void Release();
     virtual ~clCSPartsNamcam();
@@ -677,6 +679,8 @@ static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned in
 
 #include "game/types/clItemBoxResponder.h"
 
+/* One demo kart of the explain page: a KartDriver with its tornado effect,
+ * which answers item boxes with its position. */
 class clCSPartsKart : public clItemBoxResponder {
 public:
     virtual ~clCSPartsKart();
@@ -699,6 +703,8 @@ public:
 
 #include "game/types/HomingMarker.h"
 
+/* The explain page: two karts on a course model under an animated camera,
+ * the first locking on to the second with a homing marker. */
 class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -743,6 +749,9 @@ extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
+/* The course demo page: six karts on the course under keyed camera
+ * animations, with sprite tracks (CourseSprTrack), a lens flare and
+ * confetti. */
 class clCSPartsSales : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -904,6 +913,8 @@ public:
     Sprite *sprite;
 };
 
+/* The keyed NamCam page: the camera picture with a banner and a
+ * scrolling ticker. */
 class clCSPartsNamcam2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsNamcam2();
@@ -972,6 +983,9 @@ static inline void CamAnim_SetFrame(clACamera *c, float f) {
 
 #include "game/types/clShadow.h"
 
+/* The keyed demo: up to 21 scenes (camera, lights and model each) played
+ * in turn, with karts, sprites and a coin, driven by an AttractScriptEntry
+ * script. */
 class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:
     virtual ~clCSPartsSales2();
