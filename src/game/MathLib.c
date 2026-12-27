@@ -169,18 +169,7 @@ static inline float Lerp1(float a, float b, float t)
 
 /* Same compiler setup as Vec3_ToPitch.c: GC/2.7 (no qualifier needed here). */
 
-static inline float Vec3_sqrtf(float x) {
-    volatile float y;
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
-    }
-    return x;
-}
+#include "game/MathInline.h"
 
 #include "game/Rand.h"
 
@@ -303,7 +292,7 @@ float Vec3_Magnitude_Wrapper(void *vec) {
 }
 
 float Vec3_HorizontalMagnitude(const float *v) {
-    return Vec3_sqrtf(v[0] * v[0] + v[2] * v[2]);
+    return MathInline_sqrtf(v[0] * v[0] + v[2] * v[2]);
 }
 
 /* Needs a GC/2.5+ compiler (2.5, 2.6 and 2.7 all match; 2.7 chosen) plus
@@ -312,7 +301,7 @@ float Vec3_HorizontalMagnitude(const float *v) {
  * them at the top. */
 
 float Vec3_ToPitch(const float *v) {
-    return atan2(-v[1], Vec3_sqrtf(v[0] * v[0] + v[2] * v[2]));
+    return atan2(-v[1], MathInline_sqrtf(v[0] * v[0] + v[2] * v[2]));
 }
 
 /* Same compiler setup as Vec3_ToYawPitch.c: GC/2.7; the const source lets the
@@ -323,7 +312,7 @@ float Vec3_ToYaw(const float *v) {
 }
 
 void Vec3_ToYawPitch(float *v, float *outPitch, float *outYaw) {
-    float horizontal = Vec3_sqrtf(v[0] * v[0] + v[2] * v[2]);
+    float horizontal = MathInline_sqrtf(v[0] * v[0] + v[2] * v[2]);
     float up = -v[1];
 
     *outYaw = atan2(v[0], v[2]);
