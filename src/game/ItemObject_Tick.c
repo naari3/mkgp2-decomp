@@ -124,7 +124,7 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */

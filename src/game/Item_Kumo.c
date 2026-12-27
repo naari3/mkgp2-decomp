@@ -26,7 +26,7 @@
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 #define SOUNDMGR_PLAYSE_POS_PTR

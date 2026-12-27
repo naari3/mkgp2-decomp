@@ -14,7 +14,7 @@
 
 
 extern int SoundMgr_CountActiveSEInstances(int se); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */

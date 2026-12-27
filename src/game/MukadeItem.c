@@ -25,7 +25,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/BananaTriple.h"
 #ifdef __MWERKS__
-#else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
+#else /* this unit passes the two vectors as addresses of its own copies (Item.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
 

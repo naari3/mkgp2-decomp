@@ -25,7 +25,7 @@ struct Vec;
 struct KartDriver;
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSpriteFx.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */

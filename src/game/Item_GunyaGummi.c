@@ -106,7 +106,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, void *, int ch); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
