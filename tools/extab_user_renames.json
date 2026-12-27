@@ -13468,7 +13468,7 @@
     "@706": "@etb_8000A9E0",
     "@707": "@eti_8002303C"
   },
-  "src/game/ItemObject_ChainShellPair.c": {
+  "src/game/ItemObject_Harisenbon.c": {
     "@159": "@etb_8000B56C",
     "@160": "@eti_80023D38",
     "@401": "@etb_8000B574",

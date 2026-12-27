@@ -74,7 +74,7 @@ void ItemObject_Tick_DispatchcTo15(struct ItemObject *self);
 void ItemObject_Tick_DispatchShellGroup(struct ItemObject *self);
 void ItemObject_Tick_Kind2b_Teresa(struct ItemObject *self);
 void ItemObject_Tick_Kind2c_Horn(struct ItemObject *self);
-void ItemObject_Tick_Kind2d_ChainShellPair(struct ItemObject *self);
+void ItemObject_Tick_Kind2d_Harisenbon(struct ItemObject *self);
 void ItemObject_Tick_Kind3b_Dossun(struct ItemObject *self);
 void ItemObject_Tick_Kind3c_OnchiSpeaker(struct ItemObject *self);
 void ItemObject_Tick_Kind3dTo3f_GreenShell(struct ItemObject *self);

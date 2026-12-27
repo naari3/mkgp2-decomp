@@ -52,7 +52,7 @@ ItemClassRow g_itemClassTable[278] = {
     { ItemObject_TickHornBlastShockwave, 1, 10, 0, 0, -1, { 0, 0, 0 }, "conga", 0, { 0, 0, 0 } },
     { ItemObject_Tick_Kind2b_Teresa, 1, 5, 0, 0, 6, { 0, 0, 0 }, "teresa", 2, { 0, 0, 0 } },
     { ItemObject_Tick_Kind2c_Horn, 1, 4, 0, 1, -1, { 0, 0, 0 }, "klaxon", 2, { 0, 0, 0 } },
-    { ItemObject_Tick_Kind2d_ChainShellPair, 1, 5, 0, 0, 6, { 0, 0, 0 }, "harisenbon", 2, { 0, 0, 0 } },
+    { ItemObject_Tick_Kind2d_Harisenbon, 1, 5, 0, 0, 6, { 0, 0, 0 }, "harisenbon", 2, { 0, 0, 0 } },
     { JigenBakudanItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, "jigen bakudan (SMALL)", 0, { 0, 0, 0 } },
     { JigenBakudanItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, "jigen bakudan (BIG)", 0, { 0, 0, 0 } },
     { JigenBakudanItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, "handle kin", 0, { 0, 0, 0 } },
