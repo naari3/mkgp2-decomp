@@ -2,8 +2,14 @@
 #define GAME_TYPES_MTX_FNS_H
 
 /* The SDK's matrix and vector functions (src/dolphin/mtx) as the game units
- * call them. <dolphin/mtx.h> itself cannot be used beside the game's own Vec:
- * it brings the SDK's copies of the types. */
+ * call them, with the same Vec as <dolphin/mtx.h> (same struct, same guard).
+ * This header cannot simply include <dolphin/mtx.h> yet: that brings
+ * dolphin/types.h, whose u32 (unsigned long), s32 (int) and __va_list clash
+ * with units that still define their own (tried 2026-12-27: clGameMain,
+ * extlib, KartItem, cLNormal3DWrap, PathFollower, DisplayContext,
+ * clCSScenePlayDemo, clEnemyThinkBox, clEnemyRunInterface, clObjCollChecker,
+ * clCGameDemoDN, DbgMenu, SpriteHandle failed). Units without such copies
+ * may include <dolphin/mtx.h> directly. */
 #include "game/types/Vec.h"
 
 #ifdef __cplusplus

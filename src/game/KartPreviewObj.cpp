@@ -50,7 +50,7 @@ void KartPreview::Draw() {
 extern "C" {
 struct HSD_JObj;
 struct HSD_JObj;
-float PSVECMag(float *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
+#include <dolphin/mtx.h>
 #include "game/KartJointData.h"
 }
 
@@ -244,7 +244,7 @@ int KartPreview::Update(float target) {
             float mag;
 
             t = 0;
-            mag = PSVECMag(this->vel);
+            mag = PSVECMag((Vec *)this->vel);
             if (mag > 0.6f) {
                 t = 90;
             } else if (mag > 0.4f) {

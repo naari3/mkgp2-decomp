@@ -144,8 +144,10 @@ RotData g_overlayRotation;
 float g_overlayViewMtx[3][4];
 }
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
+/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes (tried 2026-12-27). */
 extern "C" void C_MTXOrtho(float [4][4],float,float,float,float,float,float);
 extern "C" void GXSetProjection(float [4][4],int);
+/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes (tried 2026-12-27). */
 extern "C" void C_MTXLookAt(float [3][4],const float *,const float *,const float *);
 extern "C" void GXLoadPosMtxImm(float [3][4],int);
 extern "C" void GXSetCurrentMtx(int);

@@ -218,9 +218,9 @@ extern unsigned char ModelView_UpdateDone(DbgModel *view);
 #include "dolphin/gx/GXPixel.h"
 #include "dolphin/gx/GXCull.h"
 #include "dolphin/gx/GXTransform.h"
-/* dolphin/mtx.h clashes with this unit's own Vec */
+/* Hand-written SDK declarations kept: with <dolphin/mtx.h> this unit no longer builds the same (tried 2026-12-27). */
 #include "game/types/mtx_fns.h"
-/* dolphin/mtx.h clashes with this unit's own Vec */
+/* Hand-written SDK declarations kept: with <dolphin/mtx.h> this unit no longer builds the same (tried 2026-12-27). */
 #include "dolphin/gx/GXTev.h"
 #include "dolphin/gx/GXLighting.h"
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);

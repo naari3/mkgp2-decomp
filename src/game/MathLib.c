@@ -19,9 +19,7 @@ void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right);
 void Matrix4_Copy(float *destination, float *source);
 void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *v);
 
-extern float PSVECMag(const Vec *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
-extern void PSVECScale(const Vec *src, Vec *dst, float scale); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
-extern void PSVECSubtract(const Vec *a, const Vec *b, Vec *out);
+#include <dolphin/mtx.h>
 
 static inline void Vec3_NormalizeInline(Vec *out, Vec v)
 {
@@ -55,7 +53,6 @@ static inline float Angle_Abs(float a)
 
 #include "game/types/math_fns.h"
 
-extern float PSVECSquareDistance(const Vec *a, const Vec *b); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 /* Native reconstruction of the target X/Y/Z composition and translation.
  * Keep the LUT assignments in target order; these follow Matrix4RotXY/Z. */
@@ -126,7 +123,6 @@ static inline void C7_FillZ(float rotation[4][4], float angle)
     rotation[1][1] = cosine;
 }
 
-extern void PSMTX44Identity(float dst[4][4]); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4])
 {
@@ -152,9 +148,7 @@ static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v)
     out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
 }
 
-typedef float Mtx[3][4];
 
-extern void PSMTXCopy(const Mtx src, Mtx dst); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 /* Measure the transformed +Z vector after removing the matrix translation. */
 
@@ -192,10 +186,7 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw)
  * SDK's C_MTX44Inverse, but dst-first and without a return value). Leaves
  * dst partially reduced if src is singular. */
 
-typedef float Mtx44[4][4];
 
-extern void PSMTX44Copy(Mtx44 src, Mtx44 dst); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
-extern void PSMTX44Identity(Mtx44 m); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 #define SWAPF(a, b) \
     {               \
@@ -224,9 +215,7 @@ static inline float Vec3_sqrtf(float x) {
     return x;
 }
 
-extern void PSVECScale(const Vec *src, Vec *dst, float scale); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
-extern void PSVECAdd(float *a, float *b, float *dst); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 #include "game/Rand.h"
 
@@ -275,7 +264,7 @@ void Vec3_Set(float *dst, float x, float y, float z) {
 }
 
 void Vec3_Add_DestFirst(float *dst, float *a, float *b) {
-    PSVECAdd(a, b, dst);
+    PSVECAdd((Vec *)a, (Vec *)b, (Vec *)dst);
 }
 
 void Vec3_Subtract_DestFirst(float *dst, float *a, float *b) {

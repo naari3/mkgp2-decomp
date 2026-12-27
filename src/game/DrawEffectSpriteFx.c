@@ -158,6 +158,7 @@ typedef struct TwinOffsets {
 } TwinOffsets;
 #include "game/Scene3D.h"
 #include "game/cLNormal3DWrap.h"
+/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes (tried 2026-12-27). */
 extern void PSMTXMultVec(void *m, Vec *src, Vec *dst); /* dolphin/mtx.h has its own Vec */
 #include "game/clDrawManager.h"
 #include "game/DrawEffectPool.h"

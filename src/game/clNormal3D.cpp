@@ -42,6 +42,7 @@ DObjView *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern unsigned int HSD_JObjGetFlags(HSD_JObj *);
 TObjView *HSD_MObjGetTObj(MObjView *mobj);
 TObjView *HSD_TObjGetNext(TObjView *tobj);
+/* Hand-written SDK declarations kept: <dolphin/mtx.h> cannot be included here: its PSQUAT* take Quaternion, this unit's Quat is game/types/Quat.h (tried 2026-12-27). */
 void PSMTXTrans(Mtx m, float x, float y, float z);
 void PSMTXConcat(Mtx a, Mtx b, Mtx ab);
 HSD_JObj *JObj_GetNext(HSD_JObj *jobj);
@@ -702,6 +703,7 @@ extern "C" void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *sourc
  * lerped along the shorter arc (src's quaternion is compared against dst's
  * and dst's is negated when the sum is shorter than the difference). */
 
+/* Hand-written SDK declarations kept: <dolphin/mtx.h> cannot be included here: its PSQUAT* take Quaternion, this unit's Quat is game/types/Quat.h (tried 2026-12-27). */
 extern void PSQUATAdd(const Quat *p, const Quat *q, Quat *r);
 extern void PSQUATSubtract(const Quat *p, const Quat *q, Quat *r);
 extern float PSQUATDotProduct(const Quat *p, const Quat *q);
@@ -1218,6 +1220,7 @@ extern "C" HSD_JObj *Object_GetRootJObj(clNormal3D *model) {
 extern "C" {
 void HSD_JObjCheckDependAll(HSD_JObj *jobj);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *mtx, int mode, int rendermode);
+/* Hand-written SDK declarations kept: <dolphin/mtx.h> cannot be included here: its PSQUAT* take Quaternion, this unit's Quat is game/types/Quat.h (tried 2026-12-27). */
 void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 }
 

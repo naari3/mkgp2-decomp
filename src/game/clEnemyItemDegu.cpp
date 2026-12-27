@@ -13,7 +13,7 @@ extern "C" {
 int g_deguItemIndex;
 #include "game/KartItem.h"
 /* PhysicsCollisionPrivate.h declares it with const void * parameters. */
-float PSVECDistance(Vec *, Vec *);
+#include <dolphin/mtx.h>
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
