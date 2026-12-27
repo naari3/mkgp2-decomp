@@ -113,12 +113,6 @@ bool ItemShowcase::Update() {
     return false;
 }
 
-/*
- * 0x8020AF08..0x8020B4F8: item showcase (spinning item model / shell
- * effect with a sparkle animation set) shown on the item get screen.
- */
-
-
 extern "C" {
 
 #include "game/CourseTables.h"
