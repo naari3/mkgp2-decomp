@@ -332,7 +332,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 EffectSteering_InitForVibrate(effectState, d2->steerParam1c, prod, d2->steerParam24);
                 break;
             case 3:
-                EffectSteering_InitForVibrate_Sub(effectState, d2->steerParam1c, prod);
+                EffectSteering_InitForVibrate_Untimed(effectState, d2->steerParam1c, prod);
                 break;
             case 4:
                 EffectSteering_InitForViscosity_Uniform(effectState, d2->steerParam1c, prod, d2->steerParam24);
@@ -508,7 +508,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     EffectSteering_InitForVibrate(est2, d2->steerParam1c, prod, d2->steerParam24);
                                     break;
                                 case 3:
-                                    EffectSteering_InitForVibrate_Sub(est2, d2->steerParam1c, prod);
+                                    EffectSteering_InitForVibrate_Untimed(est2, d2->steerParam1c, prod);
                                     break;
                                 case 4:
                                     EffectSteering_InitForViscosity_Uniform(est2, d2->steerParam1c, prod, d2->steerParam24);
