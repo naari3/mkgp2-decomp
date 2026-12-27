@@ -1,11 +1,9 @@
 /*
- * ShellItem @ 0x800F4C28..0x800F5B7C (unit-claim #64, retrofit #68).
+ * ShellItem @ 0x800F4C28..0x800F5B7C.
  *
  * Shell-family item unit (item ids 0x47/0x48/0x49):
  * ShellItem_TickReboundOrCarry / ShellItem_TickHitResolve /
- * ShellItem_TickActive / ShellItem_Update, promoted from the asm_fn
- * park to true C. ItemObject_Partial layout is accessed by raw offsets
- * (no committed struct header yet); see Ghidra bmp_output plate comments.
+ * ShellItem_TickActive / ShellItem_Update, on game/types/ItemObject.h.
  *
  * Master state (unsigned char)self->state: 0 init, 1 active, 2 hit, 3 free.
  * Hit type (unsigned char)self->mode: 0 rebound/carry, 3 tether, 4/5/7/9 settle,

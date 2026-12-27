@@ -15,8 +15,6 @@
 
 /* ---- GabyouItemActive.cpp ---- */
 /* Active held/flight/ground state, 0x800F2D60..0x800F33DC.
- * Reconstructed from the complete target and actual callee disassembly.
- * Ghidra was unavailable. Views are local and describe observed fields only.
  */
 extern "C" {
 #ifdef __MWERKS__ /* the host calls wrap the pointer form */

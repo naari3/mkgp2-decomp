@@ -13380,6 +13380,7 @@ What still stops a unit:
 - Most of the remaining reasoned declarations are a game header that
   declares the same function with other types (illegal function
   overloading, 'Vec' redeclared by game/types/clEnemyFace.h).
+
 ### Hand-unrolled array stores roll back into loops (lane 2, 12-27)
 
 Runs like `grp[0] = 0; ... grp[5] = 0;` or `text[6]->font = 0; ...
