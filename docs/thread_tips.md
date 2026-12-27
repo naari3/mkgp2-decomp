@@ -13318,3 +13318,12 @@ PCBCheck.c (12-27) was the same case at 2,100 lines, and is C++
   that shows no argument at all;
 - "this unit does not build with the shared header" was true only for the C
   half: with the whole file C++ the real TextManager and its setters match.
+
+OSAlloc_Game.c (12-27) had its messages as one 920-byte table read by byte
+offset (`strings + 0x9C`). The functions stand in the image in the reverse of
+the SDK's order, so the file is the SDK's order with `-inline deferred,auto`;
+with `-rostr` and plain literals (`"OSCheckHeap: Failed " #cond " in %d"`) the
+compiler builds the same table and the same base register. The table's first
+six messages belong to a function nothing calls (OSDumpHeap): write it, the
+linker drops the code and keeps the strings. Sign to look for: one const char
+array with several `\0`-padded messages and numeric offsets into it.

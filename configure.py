@@ -565,7 +565,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(Matching, "game/OSAlloc_Game.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/OSAlloc_Game.c", extra_cflags=["-Cpp_exceptions on", "-inline deferred,auto", "-rostr"]),
             Object(Matching, "game/PrintState.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/WrapInRange.c"),
             Object(Matching, "game/Vtable_CallSlot2.cpp", extra_cflags=["-Cpp_exceptions on"]),
