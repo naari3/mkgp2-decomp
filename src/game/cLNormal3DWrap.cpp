@@ -106,10 +106,7 @@ public:
         uvMtxValid = 0;
         model = h;
         matrixSource = 0;
-        color[0] = 1.0f;
-        color[1] = 1.0f;
-        color[2] = 1.0f;
-        color[3] = 1.0f;
+        for (int k = 0; k < 4; k++) color[k] = 1.0f;
         pos.x = 0.0f;
         pos.y = 0.0f;
         pos.z = 0.0f;
