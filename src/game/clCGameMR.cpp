@@ -657,7 +657,7 @@ int clCGameMR::Update()
             KartMovement_ResetOnTimeout(this->car->GetDriver());
         }
     }
-    this->hud->SetSpeed(g_raceTimeRemaining);
+    this->hud->SetTimeLeft(g_raceTimeRemaining);
     this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
     this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
     this->hud->FrameUpdate();

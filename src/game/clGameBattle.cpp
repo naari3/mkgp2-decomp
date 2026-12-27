@@ -446,7 +446,7 @@ void VSMode_Init(void* self_)
         s_vsIdleSince[i] = time;
     }
     ProcessSystemTick("OK live setting");
-    g_humanPlayerCount = SyncSlot_GetRecv()->commonItem;
+    g_raceRewardItem = SyncSlot_GetRecv()->commonItem;
     self->finalObject = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_vsPathManager;
@@ -1045,10 +1045,10 @@ int clGameBattle::Update()
     Tachometer_RenderDigits();
     HitMessageOverlay_FrameUpdate();
     hud->SetCurrentLap(g_currentLap);
-    hud->SetSpeed(g_raceTimeRemaining);
+    hud->SetTimeLeft(g_raceTimeRemaining);
     hud->SetSpeedPercent(100.0f * GetPlayerCarObject()->GetSpeedRatio());
     hud->SetKartSpeed((GetPlayerCarObject())->GetCurrentSpeed());
-    hud->SetLapScale(g_currentLapTime);
+    hud->SetLapTime(g_currentLapTime);
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount(g_playerRenderObj->coins);

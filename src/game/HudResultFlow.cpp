@@ -1,3 +1,5 @@
+/* clResultType01, the time-attack result flow (the file name is a leftover):
+ * TA accolade, new title, coin mileage, continue (clRsContinueTA), game over. */
 #define STRIPPED_HEADER_FUNCTION HudResultFlow_StrippedHeaderFunction
 #include "game/types/StrippedHeaderFunction.h"
 #include "game/GameIds.h"

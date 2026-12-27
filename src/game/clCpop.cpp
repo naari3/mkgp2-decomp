@@ -38,12 +38,12 @@ static inline int PromptRes() { return IsCardValid() == 1 ? 0xB1A : 0xCD7; }
 /* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
     int layer;
-    std::auto_ptr<clFloatCntSchedule> key1;
-    std::auto_ptr<clFloatCntScheduler> seq1;
-    std::auto_ptr<clFloatCntSchedule> key2;
-    std::auto_ptr<clFloatCntScheduler> seq2;
-    std::auto_ptr<clFloatCntSchedule> key3;
-    std::auto_ptr<clFloatCntScheduler> seq3;
+    std::auto_ptr<clFloatCntSchedule> yKeys;
+    std::auto_ptr<clFloatCntScheduler> yAnim;
+    std::auto_ptr<clFloatCntSchedule> scaleXKeys;
+    std::auto_ptr<clFloatCntScheduler> scaleXAnim;
+    std::auto_ptr<clFloatCntSchedule> scaleYKeys;
+    std::auto_ptr<clFloatCntScheduler> scaleYAnim;
     clCpopFail1(int layer_, int id_);
     ~clCpopFail1();
     void Finish();
@@ -55,21 +55,21 @@ struct clCpopFail1 : clCTaskInterface {
 #include "src/game/clCpop_failfinish.inc"
 
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
-    key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
-    key1->Append(8, 280.0f);
-    key1->Append(7, 310.0f);
-    key1->Append(90, 310.0f);
-    key2.reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
-    key2->Append(8, 0.8f);
-    key2->Append(7, 1.0f);
-    key2->Append(90, 1.0f);
-    key3.reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
-    key3->Append(8, 1.25f);
-    key3->Append(7, 1.0f);
-    key3->Append(90, 1.0f);
-    seq1.reset(new clFloatCntScheduler(key1.get(), false));
-    seq2.reset(new clFloatCntScheduler(key2.get(), false));
-    seq3.reset(new clFloatCntScheduler(key3.get(), false));
+    yKeys.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
+    yKeys->Append(8, 280.0f);
+    yKeys->Append(7, 310.0f);
+    yKeys->Append(90, 310.0f);
+    scaleXKeys.reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
+    scaleXKeys->Append(8, 0.8f);
+    scaleXKeys->Append(7, 1.0f);
+    scaleXKeys->Append(90, 1.0f);
+    scaleYKeys.reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
+    scaleYKeys->Append(8, 1.25f);
+    scaleYKeys->Append(7, 1.0f);
+    scaleYKeys->Append(90, 1.0f);
+    yAnim.reset(new clFloatCntScheduler(yKeys.get(), false));
+    scaleXAnim.reset(new clFloatCntScheduler(scaleXKeys.get(), false));
+    scaleYAnim.reset(new clFloatCntScheduler(scaleYKeys.get(), false));
 }
 
 clCpopFail1::~clCpopFail1() {}
@@ -85,13 +85,13 @@ void clCpopFail1::Update() {
     } else {
         rc.resId = 0xCD8;
     }
-    rc.Show(320.0f, seq1->tween->Value(), 1.0f);
-    rc.SetScaleXY(seq2->tween->Value(), seq3->tween->Value());
+    rc.Show(320.0f, yAnim->tween->Value(), 1.0f);
+    rc.SetScaleXY(scaleXAnim->tween->Value(), scaleYAnim->tween->Value());
     SpriteHandle_DrawOnce(&rc, layer);
-    seq1->Update();
-    seq2->Update();
-    seq3->Update();
-    if (seq1->Done()) {
+    yAnim->Update();
+    scaleXAnim->Update();
+    scaleYAnim->Update();
+    if (yAnim->Done()) {
         finishState = 1;
     }
 }

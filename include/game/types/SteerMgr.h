@@ -129,14 +129,14 @@ public:
 
     KartDriver *kart;
     TornadoEffect *effect;
-    int pad08;
+    int unused08;   /* unused*: cleared by the constructor, never read */
     int state;
     unsigned char hold;
     int pad14;
-    int pad18;
+    int unused18;
     float push[3];
     int savedItem;
-    int pad2C;
+    int unused2C;
     int item;
     int timer;
     float scale;

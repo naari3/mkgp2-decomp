@@ -380,11 +380,11 @@ void HudManager::SetSpeedPercent(float) {}
 void HudManager::SetKartSpeed(float) {}
 
 /*
- * HUD manager: forward the lap scale to the slot 5 part @ 0x80253EC4..0x80253F2C.
+ * HUD manager: forward the current lap time to the clRecDisp @ 0x80253EC4..0x80253F2C.
  */
 
-void HudManager::SetLapScale(float v) {
-    lapScale = v;
+void HudManager::SetLapTime(float v) {
+    lapTime = v;
     if (parts[HUD_RECORD]) {
         AsRecDisp(parts[HUD_RECORD])->SetLapTime(lap - 1, v);
     }
@@ -414,10 +414,10 @@ void HudManager::SetCurrentLap(int currentLap) {
 }
 
 /*
- * HUD manager: speed gauge feed and destructor @ 0x80253FD8..0x8025421C.
+ * HUD manager: time left (timer and warning second) and destructor @ 0x80253FD8..0x8025421C.
  */
 
-void HudManager::SetSpeed(float v) {
+void HudManager::SetTimeLeft(float v) {
     if (parts[HUD_TIMER]) {
         AsTimDisp(parts[HUD_TIMER])->SetValue(v);
     }
@@ -466,7 +466,7 @@ HudManager::HudManager(PathManager *path_) : list(new clCTaskManager) {
     path = path_;
     lap = 0;
     timeLeft = 999.0f;
-    lapScale = 0.0f;
+    lapTime = 0.0f;
     bestLapTime = 0.0f;
     style = -1;
     memset(parts, 0, sizeof(parts));

@@ -1,3 +1,9 @@
+/*
+ * clGameOver, the GAME OVER scene (the file name is a leftover: nothing here
+ * is about kart choice). The constructor ends the play session and clears
+ * the display contexts; the destructor resets the game for the next player.
+ * fade is a full-screen black sprite that fades in over 30 frames.
+ */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/singleton.h"
@@ -34,7 +40,7 @@ void *GetDisplayContext(int);
 #include "game/types/mem_fns.h"
 }
 
-clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), handle(-1), timer(0) {
+clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     SetSyncTarget(0x34);
     g_gameOverReturned = 1;
     ProcessSystemTick(0);
@@ -58,9 +64,9 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), handle(-1), timer(0) {
     res.y = 240.0f;
     res.z = 1.0f;
     res.SetColor(0);
-    handle = SpriteHandle_CreateDefault(&res, 5);
-    SpriteHandle_SetActiveFlag(handle, 0);
-    SpriteHandle_RecomputeCull(handle);
+    fade = SpriteHandle_CreateDefault(&res, 5);
+    SpriteHandle_SetActiveFlag(fade, 0);
+    SpriteHandle_RecomputeCull(fade);
     int buffer;
     int i;
     for (i = 0; i <= 3; ++i) {
@@ -82,7 +88,7 @@ clGameOver::~clGameOver() {
     }
     g_pendingEnding = -1;
     g_cc150RaceCount = 0;
-    SpriteHandle_Destroy(handle);
+    SpriteHandle_Destroy(fade);
     SpriteHandle_ResetAll();
     ResEntry_ReleaseAll();
     clRom_PurgeAll();
@@ -110,19 +116,19 @@ void clGameOver::Update() {
         if (pressed) {
             state = STATE_FADE;
             timer = 0;
-            SpriteHandle_SetActiveFlag(handle, 1);
+            SpriteHandle_SetActiveFlag(fade, 1);
         }
         break;
     case STATE_WAIT:
         if (timer >= 40 || pressed) {
             timer = 0;
             state = STATE_FADE;
-            SpriteHandle_SetActiveFlag(handle, 1);
+            SpriteHandle_SetActiveFlag(fade, 1);
             clButtonLamp_GetInstance()->SetLamp0(0);
         }
         break;
     case STATE_FADE:
-        SpriteHandle_SetCornerAlpha(handle, 255.0f * (timer / 30.0f));
+        SpriteHandle_SetCornerAlpha(fade, 255.0f * (timer / 30.0f));
         if (timer >= 30) {
             state = STATE_FINISH;
         }
@@ -134,7 +140,7 @@ void clGameOver::Update() {
     }
     ++timer;
     sprite->AdvanceAnim(0.0165f);
-    SpriteHandle_RecomputeCull(handle);
+    SpriteHandle_RecomputeCull(fade);
 }
 
 void clGameOver::Draw() {

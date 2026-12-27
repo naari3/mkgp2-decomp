@@ -487,7 +487,7 @@ clGameSingle::clGameSingle()
         DebugPrintf("spr size is %d\n", texSize);
     }
     ProcessSystemTick("OK live setting");
-    g_humanPlayerCount = CardReward_GetItem();
+    g_raceRewardItem = CardReward_GetItem();
     overlay = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_pathManager;
@@ -717,10 +717,10 @@ int clGameSingle::Update()
     Tachometer_RenderDigits();
     HitMessageOverlay_FrameUpdate();
     this->hud->SetCurrentLap(g_currentLap);
-    this->hud->SetSpeed(g_raceTimeRemaining);
+    this->hud->SetTimeLeft(g_raceTimeRemaining);
     this->hud->SetSpeedPercent(100.0f * g_carObjects[0]->GetSpeedRatio());
     this->hud->SetKartSpeed(g_carObjects[0]->GetCurrentSpeed());
-    this->hud->SetLapScale(g_currentLapTime);
+    this->hud->SetLapTime(g_currentLapTime);
     this->hud->SetBestLapTime(g_bestLapTime);
     this->hud->SetRacePosition(g_finalRacePosition);
     this->hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);

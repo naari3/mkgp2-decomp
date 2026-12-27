@@ -1,5 +1,7 @@
 /*
- * Character-class selector flow task @ 0x80202180..0x80202BCC.
+ * clMnLabel @ 0x80202180..0x80202BCC: the menu's title label (one of the
+ * kMnLabelResIds sprites). clMnLabel_Select switches it, sliding the old
+ * title out and the new one in; the card menu (clMnCardT0) picks 0x10..0x12.
  */
 
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
@@ -17,7 +19,7 @@ FlowSceneList *g_labelTasks;
 int g_labelLayer;
 }
 
-/* Character-class selector (vtable __vt__9clMnLabel). */
+/* The title label task (vtable __vt__9clMnLabel). */
 struct clMnLabel : clMnTaskInterface {
     std::auto_ptr<FlowSceneList> list;
     int cur;

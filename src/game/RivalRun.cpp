@@ -720,7 +720,7 @@ int clCGameRB::Update()
         }
     }
     SprSlot_ClearAll();
-    hud->SetSpeed(g_raceTimeRemaining);
+    hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (finished) {

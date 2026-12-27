@@ -20,12 +20,12 @@ struct clEFace3D {
     KartDriver *kart;
     Vec3c position;
     float scale;
-    int param;
+    int prio;   /* sprite draw priority */
     int slot;
     int nameRes, photoRes, emblemRes; /* FaceEffect_GetSlotRes */
     clEFacePoly *model;
 
-    clEFace3D(KartDriver *k, int p) : kart(k), position(0.0f, 0.0f, 0.0f), scale(1.0f), param(p), emblemRes(-1) {
+    clEFace3D(KartDriver *k, int p) : kart(k), position(0.0f, 0.0f, 0.0f), scale(1.0f), prio(p), emblemRes(-1) {
         slot = kart->GetSlot();
         emblemRes = -1;
         nameRes = -1;
@@ -44,7 +44,7 @@ struct clEFace3D {
 struct clEnemyFace : clCDispInterface {
     virtual void Update();
     int state;
-    int param;
+    int prio;   /* sprite draw priority, passed to the name plate and badge */
     FaceHolder holder;
     clEName3D *names[8];   /* the driver name plates */
     clENo3D *badges[8];    /* the player-number badges (network battle) */
@@ -58,7 +58,7 @@ struct clEnemyFace : clCDispInterface {
     float faceScale[8];
     char pad1D4[0x1DC - 0x1D4];
 
-    clEnemyFace(struct PathManager *path, int param);
+    clEnemyFace(struct PathManager *path, int prio);
     virtual ~clEnemyFace();
     virtual void Draw();
     virtual void Enable(int on);

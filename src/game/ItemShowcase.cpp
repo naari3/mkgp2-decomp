@@ -27,11 +27,11 @@ ItemShowcase::~ItemShowcase() {
     if (model != 0) {
         delete model;
     }
-    if (shellA != 0) {
-        delete shellA;
+    if (triple != 0) {
+        delete triple;
     }
-    if (shellB != 0) {
-        delete shellB;
+    if (pair != 0) {
+        delete pair;
     }
     PreviewModel_FreeLists();
     if (loaded) {
@@ -51,12 +51,12 @@ void ItemShowcase::Draw() {
         if (model != 0) {
             PreviewModel_RenderLayer(7);
         }
-        if (shellA != 0) {
-            shellA->Queue();
+        if (triple != 0) {
+            triple->Queue();
             PreviewModel_RenderLayer(7);
         }
-        if (shellB != 0) {
-            shellB->Queue();
+        if (pair != 0) {
+            pair->Queue();
             PreviewModel_RenderLayer(7);
         }
         PreviewModel_RenderAll();
@@ -99,13 +99,13 @@ int ItemShowcase::Update() {
         model->SetAlpha(alpha);
         PreviewModel_Queue(model, 7);
     }
-    if (shellA != 0) {
-        shellA->SetAlpha(alpha);
-        shellA->Update();
+    if (triple != 0) {
+        triple->SetAlpha(alpha);
+        triple->Update();
     }
-    if (shellB != 0) {
-        shellB->SetAlpha(alpha);
-        shellB->Update();
+    if (pair != 0) {
+        pair->SetAlpha(alpha);
+        pair->Update();
     }
     if (anim != 0) {
         anim->update(0.0f, 0.0f, alpha);
@@ -186,10 +186,10 @@ ItemShowcase::ItemShowcase(int t) {
     loaded = false;
     glow = 0.0f;
     alpha = 0.0f;
-    shellA = 0;
-    shellB = 0;
+    triple = 0;
+    pair = 0;
     anim = 0;
-    itemId = g_humanPlayerCount;
+    itemId = g_raceRewardItem;
     if (itemId <= 0) {
         return;
     }
@@ -198,11 +198,11 @@ ItemShowcase::ItemShowcase(int t) {
     PreviewModel_InitLists();
     int id = itemId;
     if (id == 0x9B) {
-        shellA = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
-        shellA->SetAlpha(alpha);
+        triple = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
+        triple->SetAlpha(alpha);
     } else if (id == 0x9D) {
-        shellB = new PairHolder(7, 320.0f, 150.0f, 0.028f);
-        shellB->SetAlpha(alpha);
+        pair = new PairHolder(7, 320.0f, 150.0f, 0.028f);
+        pair->SetAlpha(alpha);
     } else {
         ShowXform *xf = Item_GetDisplayXform(id);
         model = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);

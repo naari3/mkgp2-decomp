@@ -13,8 +13,8 @@ struct ItemShowcase {
     float glow;
     float alpha;
     clCSAnim *anim;
-    TripleHolder *shellA;
-    PairHolder *shellB;
+    TripleHolder *triple; /* item 0x9B shows a triple holder, 0x9D a pair */
+    PairHolder *pair;
     ItemShowcase(int t);
     ~ItemShowcase();
     void Draw();

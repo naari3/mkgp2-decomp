@@ -1583,7 +1583,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
         }
     }
-    hud->SetSpeed(g_raceTimeRemaining);
+    hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
     {
         clScreenEffect *transition = g_screenEffect;

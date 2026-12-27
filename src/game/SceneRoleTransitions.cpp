@@ -1,3 +1,5 @@
+/* The continue scenes after a result: clRsContinue and its GP, TA and
+ * battle variants (the file name is a leftover). */
 #include "game/ItemDisplay.h"
 #include "game/types/clRsCardT1.h"
 #include "game/types/PlayerData.h"

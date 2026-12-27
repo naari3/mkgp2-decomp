@@ -145,7 +145,7 @@ CourseEnvironment_data_803F6F34	.data	0x3c	2	0	src/game/CourseEnvironment.cpp
 CourseEnvironment_data_803F6F70	.data	0x24	1	0	src/game/CourseEnvironment.cpp
 CourseEnvironment_data_803F6F94	.data	0x24	1	0	src/game/CourseEnvironment.cpp
 CourseEnvironment_data_803F6FB8	.data	0x30	1	0	src/game/CourseEnvironment.cpp
-CarObject_HandleItemEffect_data_803F75D0	.data	0x1c	1	0	src/game/car.cpp
+g_itemsUsableUnderTibikkoGunya	.data	0x1c	1	0	src/game/car.cpp
 lbl_803F776C	.data	0x14	0	0	src/game/autodata/data_803F776C.c
 teSingleton_clMenuInput_vtable_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
 clMenuInput_vtable_803FDF40	.data	0x10	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp

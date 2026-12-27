@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-HudPart *EnemyFace_Create(PathManager *path, int layer);
+HudPart *EnemyFace_Create(PathManager *path, int prio);
 void EnemyFace_Preload(void);
 void EnemyFace_Request(KartDriver *variant, int resource, int value);
 

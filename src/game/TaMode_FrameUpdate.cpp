@@ -599,10 +599,10 @@ int clGameTimeAttack::Update()
     }
     Tachometer_RenderDigits();
     hud->SetCurrentLap(g_currentLap);
-    hud->SetSpeed(g_raceTimeRemaining);
+    hud->SetTimeLeft(g_raceTimeRemaining);
     hud->SetSpeedPercent(100.0f * g_carObjects[0]->GetSpeedRatio());
     hud->SetKartSpeed((g_carObjects[0])->GetCurrentSpeed());
-    hud->SetLapScale(g_currentLapTime);
+    hud->SetLapTime(g_currentLapTime);
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount((g_carObjects[0])->GetDriver()->coins);

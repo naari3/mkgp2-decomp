@@ -49,8 +49,8 @@ int RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 struct RankSlotName;
-int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, struct RankSlotName *name,
-                            unsigned char flag18, unsigned char flag19, int icon, unsigned char enabled,
+int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int character, struct RankSlotName *name,
+                            unsigned char flag18, unsigned char flag19, int icon, unsigned char finished,
                             float value20, float value24, int index);
 struct RankSlot *RankSlot_GetByIndex(int i);
 void SetCardUse(unsigned char);
@@ -91,7 +91,7 @@ extern int g_currentSceneState;
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
-extern int g_humanPlayerCount;
+extern int g_raceRewardItem;
 extern unsigned char g_isCommHost;
 extern int g_itemChoiceMode;
 extern int g_kartStartSlot;

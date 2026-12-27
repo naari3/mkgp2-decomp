@@ -497,9 +497,9 @@ int clEnemyParam4Player_GetHitPenaltyFrames(clEnemyParam4Player *self) {
         return 0;
     }
     if (g_nonFirstFinishFlag) {
-        return t->value2;
+        return t->hitFrames2;
     }
-    return t->value;
+    return t->hitFrames;
 }
 
 float clEnemyParam4Player_GetHitPenalty(clEnemyParam4Player *self) {
@@ -508,9 +508,9 @@ float clEnemyParam4Player_GetHitPenalty(clEnemyParam4Player *self) {
         return 0.0f;
     }
     if (g_nonFirstFinishFlag) {
-        return t->bonus2Alt;
+        return t->hitPenalty2;
     }
-    return t->bonusAlt;
+    return t->hitPenalty;
 }
 
 int clEnemyParam4Player_GetBonkPenaltyFrames(clEnemyParam4Player *self) {
@@ -519,9 +519,9 @@ int clEnemyParam4Player_GetBonkPenaltyFrames(clEnemyParam4Player *self) {
         return 0;
     }
     if (g_nonFirstFinishFlag) {
-        return t->count2;
+        return t->bonkFrames2;
     }
-    return t->count;
+    return t->bonkFrames;
 }
 
 float clEnemyParam4Player_GetBonkPenalty(clEnemyParam4Player *self) {
@@ -530,9 +530,9 @@ float clEnemyParam4Player_GetBonkPenalty(clEnemyParam4Player *self) {
         return 0.0f;
     }
     if (g_nonFirstFinishFlag) {
-        return t->bonus2;
+        return t->bonkPenalty2;
     }
-    return t->bonus;
+    return t->bonkPenalty;
 }
 
 float clEnemyParam4Player_GetTrailGap(clEnemyParam4Player *self) {
