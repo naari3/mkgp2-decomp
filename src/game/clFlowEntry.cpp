@@ -40,14 +40,14 @@ clFlowEntry::clFlowEntry() {
     done = 0;
     cardMode = 0;
     cardDone = 0;
-    card = 0;
+    choice = 0;
     timeLeft = PcbSyncTable_GetMyValue();
     peers = CountPeersWithRole(1);
     sprite = new Sprite(0x1E5, 1, 0.0f, 0.0f);
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     next = -1;
     clean = 1;
-    ((Sprite *)sprite)->SetAnimParam(0x1B18, (short)g_entryPeerAnimIds[peers]);
+    sprite->SetAnimParam(0x1B18, (short)g_entryPeerAnimIds[peers]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         clean = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
@@ -63,7 +63,7 @@ clFlowEntry::clFlowEntry() {
     if (clean) {
         card_send_cleaning_cmd_init();
     } else {
-        ((Sprite *)sprite)->SetAnimParam(0x1B21, 0x1B20);
+        sprite->SetAnimParam(0x1B21, 0x1B20);
     }
 }
 
@@ -74,10 +74,10 @@ clFlowEntry::~clFlowEntry() {
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(0);
     }
-    if (sprite) ((Sprite *)sprite)->SetAnimParam((short)g_entryPeerAnimIds[peers], 0x1B18);
-    delete card;
-    Sprite_Destroy((Sprite *)sprite, 1);
-    Sprite_Destroy((Sprite *)fade, 1);
+    if (sprite) sprite->SetAnimParam((short)g_entryPeerAnimIds[peers], 0x1B18);
+    delete choice;
+    Sprite_Destroy(sprite, 1);
+    Sprite_Destroy(fade, 1);
     FlowTimer_Set(-1.0f);
 }
 
@@ -86,29 +86,29 @@ int clFlowEntry::Update() {
     if (this->clean) card_cleaning_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
-        if (this->sprite) ((Sprite *)this->sprite)->SetAnimParam((short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);
+        if (this->sprite) this->sprite->SetAnimParam((short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);
         this->peers = peers;
     }
     this->timeLeft = PcbSyncTable_GetMyValue();
     FlowTimer_Set(this->timeLeft);
     float timeLeft = this->timeLeft;
-    if (timeLeft < 6.0f && this->fade) ((Sprite *)this->fade)->SetAnimTime(6.0f - timeLeft);
-    if (this->sprite) ((Sprite *)this->sprite)->AdvanceAnim(0.0165f);
+    if (timeLeft < 6.0f && this->fade) this->fade->SetAnimTime(6.0f - timeLeft);
+    if (this->sprite) this->sprite->AdvanceAnim(0.0165f);
     if (this->next == -1) {
         clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
         if (this->cardMode) {
             int dir = 0;
             bool held = false;
             if (this->cardDone) {
-                int finished = this->card->Closed();
+                int finished = this->choice->Closed();
                 if (finished) {
-                    delete this->card;
-                    this->card = 0;
+                    delete this->choice;
+                    this->choice = 0;
                     this->cardMode = 0;
                 }
             } else if (this->timeLeft < 1.5f) {
-                ChoicePanel_Choose(this->card, 1, 0);
-                ChoicePanel_Close(this->card);
+                ChoicePanel_Choose(this->choice, 1, 0);
+                ChoicePanel_Close(this->choice);
                 this->cardDone = 1;
             } else {
                 InputState *input = MenuInput_Get();
@@ -118,21 +118,21 @@ int clFlowEntry::Update() {
                     if (held) SetRumbleMode(0, 1, 1);
                 }
             }
-            if (this->card) ChoicePanel_Update(this->card, dir, held);
+            if (this->choice) ChoicePanel_Update(this->choice, dir, held);
         } else if (!this->done && this->timeLeft > 3.0f) {
             if (pad->GetPressed(0x400)) {
                 SetRumbleMode(1, 1, 1);
                 this->cardMode = 1;
-                this->card = new ChoicePanel(1, 0, 9);
-                this->card->showFrame = 1;
+                this->choice = new ChoicePanel(1, 0, 9);
+                this->choice->showFrame = 1;
                 this->cardDone = 0;
             }
         }
         if (!this->done && this->next == -1) this->Poll();
     } else {
-        if (this->card) {
-            if (this->card->state == 6) return this->next;
-            else ChoicePanel_Update(this->card, 0, 0);
+        if (this->choice) {
+            if (this->choice->state == 6) return this->next;
+            else ChoicePanel_Update(this->choice, 0, 0);
         } else return this->next;
     }
     if (this->done) {
@@ -147,27 +147,14 @@ int clFlowEntry::Update() {
     return -1;
 }
 void clFlowEntry::Draw() {
-    if (sprite) ((Sprite *)sprite)->Draw();
-    if (timeLeft < 6.0f && fade) ((Sprite *)fade)->Draw();
-    if (card) ChoicePanel_Draw(card);
+    if (sprite) sprite->Draw();
+    if (timeLeft < 6.0f && fade) fade->Draw();
+    if (choice) ChoicePanel_Draw(choice);
 }
 
 /* ---- clFlowEntry::Poll (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/types/reg_args.h"
 typedef clInputInterface InputPlayer;
-
-struct CardReader {
-    char pad00[0x10];
-    int stage;
-    char pad14[4];
-    int result;
-    int GetResult() {
-        if (stage < 2) {
-            return 2;
-        }
-        return result;
-    }
-};
 
 extern "C" {
 #include "game/InputMgr.h"
@@ -189,11 +176,11 @@ int clFlowEntry::Poll() {
     } else if (PcbSyncTable_GetMyValue() <= 0.0f) {
         this->done = 1;
     } else if (this->cardMode && !this->cardDone) {
-        if (((CardReader *)this->card)->GetResult() == 1) {
-            ChoicePanel_Close(this->card);
+        if (this->choice->Choice() == 1) {
+            ChoicePanel_Close(this->choice);
             this->cardDone = 1;
-        } else if (((CardReader *)this->card)->GetResult() == 0) {
-            ChoicePanel_Close(this->card);
+        } else if (this->choice->Choice() == 0) {
+            ChoicePanel_Close(this->choice);
             this->cardDone = 1;
             g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);

@@ -4,6 +4,7 @@
 #include "game/types/clFlowProcess.h"
 
 struct ChoicePanel;
+struct Sprite;
 
 class clFlowEntry : public clFlowProcess {
 public:
@@ -14,8 +15,8 @@ public:
     clFlowEntry();
     unsigned char done, cardMode, cardDone, clean;
     int peers; float timeLeft; int next;
-    void *sprite, *fade;
-    ChoicePanel *card;
+    Sprite *sprite, *fade;
+    ChoicePanel *choice; /* the yes / no prompt of card mode */
 };
 
 #endif

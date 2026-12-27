@@ -3535,3 +3535,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 2: include/game/CardCreditFlowPrivate.h -> include/game/MnCardRenewPrivate.h (private header of src/game/MnCardRenew.cpp).
 - 2026-12-27 lane 2: RaceScene_LoadModeModel -> clCSPartsSales2_LoadModeModel, RaceScene_ReleasePart -> clCSPartsSales2_ApplyScriptPart (it loads or frees what an attract script entry names).
 - 2026-12-27 lane 2: kSprTracksEnCard/EnNoCard and kSprTracksJpCard/JpNoCard swapped names (clCSSceneAttract): the tables isEnglishVersion() picks use the e_at_sp_* textures.
+- 2026-12-27 lane 2: clFlowEntry: card -> choice (a ChoicePanel; the CardReader view in clFlowEntry.cpp is gone, ChoicePanel::Choice() reads it), sprite and fade typed Sprite * (the casts are gone). The mkgp2-pc patch clFlowEntry.cpp.patch has these in its context.
