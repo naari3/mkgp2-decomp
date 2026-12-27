@@ -88,7 +88,7 @@ void DokuKinokoItem_Update(struct ItemObject *self);
 void RakugakiPenItem_Tick(struct ItemObject *self);
 void TaruItem_Dispatch_37(struct ItemObject *self);
 void TornadoItem_HoldTick(struct ItemObject *self);
-void TornadoLaunch_Tick(struct ItemObject *self);
+void WanwanItem_Tick(struct ItemObject *self);
 
 #ifdef __cplusplus
 }

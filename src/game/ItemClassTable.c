@@ -84,7 +84,7 @@ ItemClassRow g_itemClassTable[278] = {
     { NebanebaOilItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "nebaneba oil", 2, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, "***", 0, { 0, 0, 0 } },
     { BombItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "bom hei", 3, { 0, 0, 0 } },
-    { TornadoLaunch_Tick, 1, 5, 0, 0, 6, { 0, 0, 0 }, "wanwan", 4, { 0, 0, 0 } },
+    { WanwanItem_Tick, 1, 5, 0, 0, 6, { 0, 0, 0 }, "wanwan", 4, { 0, 0, 0 } },
     { TornadoItem_HoldTick, 1, 5, 0, 0, -1, { 0, 0, 0 }, "tatumaki", 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, "***", 3, { 0, 0, 0 } },
     { PieItem_Tick, 1, 6, 0, 0, 2, { 0, 0, 0 }, "pie", 2, { 0, 0, 0 } },

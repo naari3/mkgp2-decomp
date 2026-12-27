@@ -1926,7 +1926,7 @@
     "@1184": "@eti_80020894",
     "@1182": "jumptable_803F98F4"
   },
-  "src/game/TornadoItem.c": {
+  "src/game/WanwanItem.c": {
     "@185": "@etb_8000B70C",
     "@186": "@eti_80023FA8",
     "@319": "@etb_8000B714",
