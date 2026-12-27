@@ -1095,7 +1095,7 @@ void clCSSceneAccolade::Draw()
                 continue;
             }
             photo = 0x2B00;
-            nameplate = 0x1ECD;
+            nameplate = RES_BLANK;
             if (g_gameMode == GAMEMODE_GP) {
                 ok = FaceEffect_GetRes(&photo, &nameplate, &emblem, slot->slot, slot->character, 0);
             } else {

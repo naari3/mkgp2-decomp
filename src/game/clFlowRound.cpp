@@ -289,7 +289,7 @@ clFlowRound::clFlowRound() {
         this->modePanel.y = 45.0f;
         this->modePanel.z = 1.0f;
     } else {
-        this->modePanel.resId = 0x1ECD;
+        this->modePanel.resId = RES_BLANK;
     }
     this->arrowLeft = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
     this->arrowRight = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
