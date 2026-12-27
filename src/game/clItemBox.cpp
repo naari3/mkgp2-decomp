@@ -50,28 +50,6 @@ void clItemBoxManager_TeardownAssets(void);
 void clItemBoxManager_LoadAssets(void);
 }
 
-/* Same body as clItemBoxManager_UnbindCurrent. Calling that instead gives
- * the same code (the unit is deferred), but the compiler numbers its labels
- * differently and extab_renumber.py then reports two renames that would
- * land on .sdata2 objects (RISKY, 12-26), so the copy stays for now. */
-static inline void clItemBoxManager_UnbindInline(void)
-{
-    switch (g_itemBoxBoundChannel) {
-    case 0:
-        g_itemBoxChannelA->Unbind();
-        break;
-    case 1:
-        g_itemBoxChannelB->Unbind();
-        break;
-    case 2:
-        g_itemBoxDebrisChannel->Unbind();
-        break;
-    default:
-        DebugPrintf("error id\n");
-        break;
-    }
-    g_itemBoxBoundChannel = -1;
-}
 
 void clItemBoxManager_LoadAssets(void)
 {
@@ -113,7 +91,7 @@ void clItemBoxManager_Bind(int index)
 {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
-        clItemBoxManager_UnbindInline();
+        clItemBoxManager_UnbindCurrent();
     }
     switch (index) {
     case 0:
@@ -134,7 +112,21 @@ void clItemBoxManager_Bind(int index)
 
 void clItemBoxManager_UnbindCurrent(void)
 {
-    clItemBoxManager_UnbindInline();
+    switch (g_itemBoxBoundChannel) {
+    case 0:
+        g_itemBoxChannelA->Unbind();
+        break;
+    case 1:
+        g_itemBoxChannelB->Unbind();
+        break;
+    case 2:
+        g_itemBoxDebrisChannel->Unbind();
+        break;
+    default:
+        DebugPrintf("error id\n");
+        break;
+    }
+    g_itemBoxBoundChannel = -1;
 }
 
 #include "game/Terrain.h"
@@ -434,12 +426,12 @@ extern "C" void clItemBoxResponder_Rebind(DebrisResponder *self)
 {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
-        clItemBoxManager_UnbindInline();
+        clItemBoxManager_UnbindCurrent();
     }
     g_itemBoxDebrisChannel->Bind();
     g_itemBoxBoundChannel = 2;
     clItemBoxResponder_DrawDebris(self->debris);
-    clItemBoxManager_UnbindInline();
+    clItemBoxManager_UnbindCurrent();
 }
 
 BoxParticle::~BoxParticle()
