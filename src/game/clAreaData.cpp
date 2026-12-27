@@ -2,7 +2,7 @@
  * Trigger-zone lists (box and quad zones chained through `next`, vtable at
  * +4). The area classes own their compiler-emitted vtables and RTTI. The
  * game-mode wrapper clAttract is in ZoneList_Attract.cpp; the mini-game
- * lookups that used to head this file are in MiniGame.c, whose translation
+ * lookups that used to head this file are in clCGame.cpp, whose translation
  * unit ends right before this one.
  *
  * Built with GC/2.7: the zone ctors schedule src loads across the stores

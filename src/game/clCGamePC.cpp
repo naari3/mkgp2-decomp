@@ -78,7 +78,7 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
 
 #include "game/types/clJobRunner.h"
 
-/* The mini-game base; its key function and table live in MiniGame.c. */
+/* The mini-game base; its key function and table live in clCGame.cpp. */
 #include "game/types/clCGame.h"
 
 /* The Biribiri land (electric gates) mini-game. */
@@ -139,7 +139,7 @@ struct InputManager;
 #include "game/KartItem.h"
 #include "game/MiniGame.h"
 #include "game/types/CoinTable.h"
-/* MiniGame.c's challenge helpers, as MiniGame.h declares them, except that
+/* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that
  * the brake flag is a bool here: this unit passes its condition directly
  * (no mask before the call), the others pass an int. */
 struct clCGame;

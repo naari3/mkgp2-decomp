@@ -2248,7 +2248,7 @@
     "@859": "@etb_800060A4",
     "@860": "@eti_8001FCC4"
   },
-  "src/game/MiniGame.c": {
+  "src/game/clCGame.cpp": {
     "MiniGame_CreateByCourseid__Fv": "MiniGame_CreateByCupId",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@166": "@etb_8000BCDC",
