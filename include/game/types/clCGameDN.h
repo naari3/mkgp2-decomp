@@ -114,10 +114,10 @@ struct clCGameDN : clCGame {
     float distance;
     Vec3 last;
     float speed;
-    unsigned char x6C, x6D;
+    unsigned char unused6C, unused6D;   /* only cleared, by the constructor */
     KartMovement *sim;
     float launchTimer;
-    unsigned char x78;
+    unsigned char unused78;             /* the same */
     LandingGrid *grid;
     int coinIdx;
     int coinCount;

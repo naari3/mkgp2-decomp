@@ -74,7 +74,6 @@ const float kCountdownDigitOffsets[2][2] = {
     { 14.0f, 2.0f }
 };
 #include "game/clGame.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "sysdolphin/baselib/state.h"
 #include "game/LObjList.h"
 #include "game/Scene3D.h"

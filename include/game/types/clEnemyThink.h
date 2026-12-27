@@ -22,7 +22,7 @@ struct TornadoEffect;
 struct KartDriver;
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
-    clEnemyThink(int chara, int id, int character, int arg);
+    clEnemyThink(int chara, int id, int character, int slot);
     virtual int Respond(float *x, float *y, float *z);
     virtual ~clEnemyThink();
     virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
@@ -42,7 +42,8 @@ public:
     AIPosition previous;                  /* 0x3C */
     float matrix[12];                     /* 0x48 */
     PathManager *path;                    /* 0x78 */
-    int pathId, kartId, characterId, arg7;
+    int pathId, kartId, characterId;
+    int slot;                             /* 0x88: the kart slot again (ThinkBoxCreate passes i twice) */
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char itemBoxHit;                 /* 0x94: set when an item box hits */
     int restoreTimer;                     /* 0x98 */

@@ -7,9 +7,14 @@
 extern "C" {
 #endif
 
-typedef struct {
+/* game/types/Vec.h defines the same struct under the same guard. */
+#ifndef VEC_DEFINED
+#define VEC_DEFINED
+typedef struct Vec {
 	f32 x, y, z;
-} Vec, *VecPtr, Point3d, *Point3dPtr;
+} Vec;
+#endif
+typedef Vec *VecPtr, Point3d, *Point3dPtr;
 
 typedef struct {
     s16 x, y, z;

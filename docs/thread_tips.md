@@ -13369,10 +13369,14 @@ What still stops a unit:
 
 - The SDK prototypes take enums. A struct member or parameter typed int
   needs a cast at the call (G2DLoad casts G2DSprite's blend fields).
-- Do not add an SDK include to a widely shared game header to type such a
-  member: <dolphin/types.h> pulls cmath.h, whose inline functions put 0.5
-  and 3.0 at the front of .sdata2 in every includer that does not already
-  have them (G2DSprite.h with <dolphin/gx/GXEnum.h> broke clEzMenu.cpp).
+- A new include renumbers the compiler's @N labels, so every includer of a
+  changed header needs `tools/extab_renumber.py --write` (G2DSprite.h with
+  <dolphin/gx/GXEnum.h> "broke" clEzMenu.cpp only through stale extab
+  names; the .o's .sdata2 always holds two unused doubles, ignore them).
+- The game's own copies of SDK types clash with the SDK headers. Vec now
+  shares the VEC_DEFINED guard between game/types/Vec.h and
+  <dolphin/mtx.h>; GXTexObj (game/types/GXTexObj.h, tag GXTexObj versus the
+  SDK's _GXTexObj) still clashes, which blocks clTPLLoad.cpp.
 - Most of the remaining reasoned declarations are a game header that
   declares the same function with other types (illegal function
   overloading, 'Vec' redeclared by game/types/clEnemyFace.h).

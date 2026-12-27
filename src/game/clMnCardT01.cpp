@@ -254,7 +254,7 @@ void clMnCardT01::Update() {
         break;
     }
     case STATE_WAIT_PROMPT:
-        if (*((unsigned char *)this->counter + 8) == 1) this->state = STATE_MAIN;
+        if (this->counter->done == 1) this->state = STATE_MAIN;
         break;
     case STATE_FINISH:
         this->prompt.p->FadeOut();

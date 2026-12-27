@@ -57,7 +57,7 @@ struct ItemGridState {
 
 extern "C" {
 // Shared item-selection palette and default item IDs.
-const int ItemSelectState_rodata_803DC0C0[15][3] = {
+const int kItemSelectPalette[15][3] = { /* RGB triples */
     {0, 0, 0},
     {96, 255, 0},
     {200, 64, 0},
@@ -90,7 +90,7 @@ static const int choiceResources[3] = {0x1424, 0x1423, 0x1425};
 
 extern "C" {
 /* s32 (long) in the original: the conversion into the int local gives
- * RefillItem a fresh read that keeps the selection stores in order. */
+ * GridItem a fresh read that keeps the selection stores in order. */
 extern long g_characterId;
 extern unsigned char g_roundItemChoices[3];
 clTimerDisp *g_flowCardFader;
@@ -156,23 +156,15 @@ inline ItemGridState::~ItemGridState() {
 
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
 static inline Sprite *GroupSprite(void *group) { return ((SpriteAnimHandle *)group)->sprite; }
-static inline int RefillItem(int column, int row) {
-    int character = g_characterId;
-    if (character < 0) character = 0;
-    if (character >= CHARA_COUNT) character = 0;
-    if (column >= 10) return ItemUnlock_Get(character, row);
-    const int (*items)[10] = g_itemGridIds;
-    return items[row][column];
-}
-static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
-    return self->iconArray;
-}
 static inline int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
+}
+static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
+    return self->iconArray;
 }
 static inline void SelectChoice(RefillChoice *choice, int slot, const int *resources) {
     PlayerData *playerData = &g_playerData;
@@ -211,7 +203,7 @@ static inline int RecordRefill(ItemSelectState *self, PlayerData *playerData,
     row = choice->row;
     self->slots[self->slotIndex].col = column;
     self->slots[self->slotIndex].row = row;
-    self->slots[self->slotIndex].item = RefillItem(column, row);
+    self->slots[self->slotIndex].item = GridItem(g_itemGridIds, column, row);
     int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->slotIndex].item);
     item = Item_GetIconSprite(unlocked, 0);
     return column;
@@ -247,25 +239,6 @@ static inline void ApplyFade(ItemSelectState *self, float fade) {
     unsigned int color = -256;
     color = (color & ~0xffU) | (alpha & 0xff);
     self->auxBuffer->color = color;
-}
-static inline int characterId() {
- int id=g_characterId; if(id<0) id=0; if(id>=CHARA_COUNT) id=0; return id;
-}
-static inline int portraitIndex() {
- if(g_characterId==CHARA_MARIO)return 0;
- else if(g_characterId==CHARA_LUIGI)return 1;
- else if(g_characterId==CHARA_PACMAN)return 2;
- else if(g_characterId==CHARA_WALUIGI)return 3;
- else if(g_characterId==CHARA_PEACH)return 4;
- else if(g_characterId==CHARA_YOSHI)return 5;
- else if(g_characterId==CHARA_BLINKY)return 6;
- else if(g_characterId==CHARA_MAMETCH)return 7;
- else if(g_characterId==CHARA_MSPACMAN)return 8;
- else if(g_characterId==CHARA_TOAD)return 9;
- else if(g_characterId==CHARA_WARIO)return 10;
- else if(g_characterId==CHARA_DK)return 11;
- else if(g_characterId==CHARA_BOWSER)return 12;
- else return 0;
 }
 static inline unsigned int MakeCell(unsigned int resource,const float *y) {
  ResCtrl cell;
@@ -317,15 +290,6 @@ static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, i
     self->itemIndices[i]=id;
     self->resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
 }
-static inline int ChoiceItem(RefillChoice *self) {
-    int character = g_characterId;
-    int row = self->row;
-    int column = self->column;
-    if (character < 0) character = 0;
-    if (character >= CHARA_COUNT) character = 0;
-    if (column >= 10) return ItemUnlock_Get(character, row);
-    return g_itemGridIds[row][column];
-}
 static inline unsigned char ChoiceOccupied(RefillChoice *self) {
     unsigned char occupied = 0;
     for (int i = 0; i < 2; i++) {
@@ -338,6 +302,8 @@ static inline unsigned char ChoiceOccupied(RefillChoice *self) {
 }
 
 struct ChoicePoint { float x, y; char rest[0x28]; };
+/* Taken through this inline, not &g_playerData in place: in RefillChoice::Update
+ * the plain address changes the code. */
 static inline PlayerData *ChoicePlayerData() {
     PlayerData *player = &g_playerData;
     return player;
@@ -349,24 +315,15 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
         if (self->row >= 6) self->row = 0;
     } while (ChoiceOccupied(self) == 1);
     PlayerData *player = ChoicePlayerData();
-    self->done = player->unlockFlags[ChoiceItem(self)];
+    self->done = player->unlockFlags[GridItem(g_itemGridIds, self->column, self->row)];
     resource = (short)Item_GetIconSprite(
-        PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItem(self)), 0);
+        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, self->column, self->row)), 0);
     if (!self->done) resource = 0x1422;
     self->groups[1]->SetAnimParamCached(self->resource, resource);
     self->groups[1]->sprite->SetFlag(1);
     self->resource = resource;
     return 1;
 }
-// ChoiceItem with the cursor read into locals by the caller (RefillChoice::Update phase 40).
-static inline int ChoiceItemRC(int row, int column) {
-    int character = g_characterId;
-    if (character < 0) character = 0;
-    if (character >= CHARA_COUNT) character = 0;
-    if (column >= 10) return ItemUnlock_Get(character, row);
-    return g_itemGridIds[row][column];
-}
-
 /* ------------------------------------------------------------------ */
 /* clFlowItem: the item-award flow scene that owns the selection.      */
 /* ------------------------------------------------------------------ */
@@ -391,9 +348,8 @@ static inline void ItemMsg_Destroy(void) {
     }
 }
 
+
 static inline InputState *GetInput(void) {
-    /* inverted-cond spelling: false arm (li 0) lays out first, matching the
-     * target's bne-to-value branch shape */
     return MenuInput_Get();
 }
 
@@ -539,7 +495,7 @@ void RefillChoice::Update() {
         }
         phase = 0;
     } else {
-        InputState *input = MenuInput_Get();
+        InputState *input = GetInput();
         horizontal = input->dir;
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(this);
@@ -569,7 +525,7 @@ void RefillChoice::Update() {
                 text[3]->SetPos(pos.x, pos.y);
                 int row = this->row;
                 int column = this->column;
-                int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItemRC(row, column));
+                int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row));
                 text[0]->SetTexture(Item_GetLocalizedName(descriptor));
                 text[1]->SetTexture(Item_GetLocalizedAsset(descriptor, 0));
                 text[2]->SetTexture(Item_GetLocalizedAsset(descriptor, 1));
@@ -635,9 +591,9 @@ void RefillChoice::MoveCursor(int step) {
                 }
             }
         } while (occupied == 1);
-        done = player->unlockFlags[ChoiceItem(this)];
+        done = player->unlockFlags[GridItem(g_itemGridIds, this->column, this->row)];
         int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
-            ChoiceItem(this)), 0);
+            GridItem(g_itemGridIds, this->column, this->row)), 0);
         if (!done) resource = 0x1422;
         groups[1]->SetAnimParamCached(this->resource, resource);
         groups[1]->sprite->SetFlag(1);
@@ -681,7 +637,7 @@ ItemGridState::ItemGridState() {
 }
 
 extern "C" void ItemGrid_Update(ItemGridState *self) {
-    InputState *input = MenuInput_Get();
+    InputState *input = GetInput();
     switch (self->phase) {
     case ItemGridState::PHASE_IDLE: break;
     case ItemGridState::PHASE_OPEN:
@@ -703,7 +659,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
     case ItemGridState::PHASE_CHOOSE: {
         float alpha = self->groups[3]->sprite->alpha;
         int textAlpha = (int)(255.0f * alpha);
-        int direction = MenuInput_Get()->dir;
+        int direction = GetInput()->dir;
         if (self->automatic) {
             alpha = 0.0f;
             direction = 1;
@@ -836,7 +792,7 @@ ItemSelectState::ItemSelectState() {
  res.resId=0x17bb;res.flag=1;res.x=322.0f;res.y=290.0f;res.z=1.0f;
  sprites[0]=SpriteHandle_CreateDefault(&res,5);
  ResCtrl_Clear(&res);
- res.resId=portraitIndex()+0x1d23;res.flag=1;res.x=532.0f;res.y=186.0f;res.z=1.0f;
+ res.resId=CharacterOrder(g_characterId)+0x1d23;res.flag=1;res.x=532.0f;res.y=186.0f;res.z=1.0f;
  sprites[1]=SpriteHandle_CreateDefault(&res,6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
  auxBuffer=new TextManager;
@@ -895,11 +851,7 @@ ItemSelectState::~ItemSelectState() {
     for(int i=0;i<9;i++) if(groups[i]) {delete groups[i];groups[i]=0;}
     for(int i=0;i<66;i++) {
         SpriteHandle_Destroy(itemSprites[i]);
-        int character=characterId();
-        int index;
-        if(i%11>=10) index=ItemUnlock_Get(character,i/11);
-        else index=g_itemGridIds[i/11][i%11];
-        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
+        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,GridItem(g_itemGridIds,i%11,i/11)),0));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
     ReleaseResource(0x17bb);ReleaseResource(0x1d23);ReleaseResource(0x17ed);ReleaseResource(0x1e3d);
@@ -912,7 +864,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     int m;
     int q;
     if (self->doneFlag == 1) return;
-    InputState *input = MenuInput_Get();
+    InputState *input = GetInput();
     PlayerData *playerData = &g_playerData;
     switch (self->phase) {
     case ItemSelectState::PHASE_IDLE: break;

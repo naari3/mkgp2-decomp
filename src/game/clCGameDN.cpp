@@ -51,7 +51,7 @@ extern const float g_jumpDistanceHudPos[14] = {
 };
 static const float s_gridX[5] = { 490.0f, 523.0f, 556.0f, 589.0f, 622.0f };
 static const float s_gridY[3] = { 43.0f, 78.0f, 113.0f };
-static const Vec s_markerScale = { 0.0f, 0.0f, -5.0f };
+static const Vec s_markerPos = { 0.0f, 0.0f, -5.0f };
 extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f };
 extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
 
@@ -81,10 +81,10 @@ struct clCamera;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/clCarObject.h"
+/* Read through inlines in the clCarObject call: written in place, the globals
+ * are loaded at another point and the code changes. */
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
-extern "C" {
-}
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
@@ -285,11 +285,11 @@ clCGameDN::clCGameDN() {
     target = 100.0f;
     distance = 0.0f;
     speed = 0.0f;
-    x6C = 0;
-    x6D = 0;
+    unused6C = 0;
+    unused6D = 0;
     sim = 0;
     launchTimer = 0.0f;
-    x78 = 0;
+    unused78 = 0;
     pastGoal = 0;
     RaceGame_InitManagers();
     env = new CourseEnvironment;
@@ -344,7 +344,7 @@ clCGameDN::clCGameDN() {
     }
     timer = new TimerDisplay(target);
     gauge = new JumpGauge;
-    grid = new LandingGrid("mario_coin.dat", "k_kira13.dat", &s_markerScale, s_gridX, s_gridY);
+    grid = new LandingGrid("mario_coin.dat", "k_kira13.dat", &s_markerPos, s_gridX, s_gridY);
     coinIdx = 0;
     coinCount = 0;
     if (g_weatherSystem == 0) {
@@ -411,10 +411,6 @@ clCGameDN::~clCGameDN() {
 
 #include "game/types/Vec3c.h"
 
-extern "C" {
-
-
-}
 
 
 #include "game/types/mem_fns.h"
@@ -592,7 +588,6 @@ void LandingGrid::Update() {
 
 extern "C" {
 
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "game/Terrain.h"
 #include "game/LakituStart.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -794,7 +789,6 @@ extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/singleton/ItemBoxManager.h"
 #include "game/singleton/DrawManager.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "sysdolphin/baselib/state.h"
 }
 
@@ -862,7 +856,6 @@ void clCGameDN::Draw() {
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "game/ChallengeGoalCamera.h"
 }
 
