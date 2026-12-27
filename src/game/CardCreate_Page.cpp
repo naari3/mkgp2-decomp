@@ -1096,7 +1096,8 @@ extern "C"{
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }
-static inline int Renew_CheckError()
+/* the error code of the card unit, for the card test and renew pages */
+static inline int CardRW_CheckError()
 {
     int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
@@ -1164,24 +1165,6 @@ static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
 /* ==== game/CardRW_Reprint_Page.c (0x8006c0f4) ==== */
 
 
-static inline int Reprint_CheckError()
-{
-    int error = CARDRW_OK;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
-    if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = CARDRW_ERR_LINK;
-    else if (Sci2Card_IsWriteError(card) == 1)
-        error = CARDRW_ERR_WRITE;
-    else if (Sci2Card_IsCardJam(card) == 1)
-        error = CARDRW_ERR_JAM;
-    else if (Sci2Card_IsPrinterError(card) == 1)
-        error = CARDRW_ERR_PRINTER;
-    else if (Sci2Card_IsSystemError(card) == 1)
-        error = CARDRW_ERR_SYSTEM;
-    else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = CARDRW_CARD_EMPTY;
-    return error;
-}
 static inline void Reprint_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
     int i;
@@ -1282,17 +1265,17 @@ static inline int CardDataTransfer_Begin(TestPage *self, int st)
     self->failed = 0;
     card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1) {
-        st = 0x65;
+        st = CARDRW_ERR_LINK;
     } else if (Sci2Card_IsWriteError(card) == 1) {
-        st = 0x66;
+        st = CARDRW_ERR_WRITE;
     } else if (Sci2Card_IsCardJam(card) == 1) {
-        st = 0x68;
+        st = CARDRW_ERR_JAM;
     } else if (Sci2Card_IsPrinterError(card) == 1) {
-        st = 0x69;
+        st = CARDRW_ERR_PRINTER;
     } else if (Sci2Card_IsSystemError(card) == 1) {
-        st = 0x6A;
+        st = CARDRW_ERR_SYSTEM;
     } else if (Sci2Card_IsCardEmpty(card) == 1) {
-        st = 2;
+        st = CARDRW_CARD_EMPTY;
     }
     return st;
 }
@@ -1373,24 +1356,6 @@ static inline void CardDataCheck_DrawItems(TestPage *self)
 /* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
 
 
-static inline int Print_CheckError()
-{
-    int error = CARDRW_OK;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
-    if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = CARDRW_ERR_LINK;
-    else if (Sci2Card_IsWriteError(card) == 1)
-        error = CARDRW_ERR_WRITE;
-    else if (Sci2Card_IsCardJam(card) == 1)
-        error = CARDRW_ERR_JAM;
-    else if (Sci2Card_IsPrinterError(card) == 1)
-        error = CARDRW_ERR_PRINTER;
-    else if (Sci2Card_IsSystemError(card) == 1)
-        error = CARDRW_ERR_SYSTEM;
-    else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = CARDRW_CARD_EMPTY;
-    return error;
-}
 static inline void Print_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
     int i;
@@ -1406,24 +1371,6 @@ static inline void Print_DrawItems(TestPage *self, MenuItem *it, int sel)
 /* ==== game/CardRW_DispenseTest_Page.c (0x8006e7d0) ==== */
 
 
-static inline int Dispense_CheckError()
-{
-    int error = CARDRW_OK;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
-    if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = CARDRW_ERR_LINK;
-    else if (Sci2Card_IsWriteError(card) == 1)
-        error = CARDRW_ERR_WRITE;
-    else if (Sci2Card_IsCardJam(card) == 1)
-        error = CARDRW_ERR_JAM;
-    else if (Sci2Card_IsPrinterError(card) == 1)
-        error = CARDRW_ERR_PRINTER;
-    else if (Sci2Card_IsSystemError(card) == 1)
-        error = CARDRW_ERR_SYSTEM;
-    else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = CARDRW_CARD_EMPTY;
-    return error;
-}
 static inline void Dispense_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
     int i;
@@ -1439,24 +1386,6 @@ static inline void Dispense_DrawItems(TestPage *self, MenuItem *it, int sel)
 /* ==== game/CardRW_ReadWriteTest_Page.c (0x8006ec24) ==== */
 
 
-static inline int ReadWrite_CheckError()
-{
-    int error = CARDRW_OK;
-    struct Sci2Card *card = Sci2Card_Singleton_Get();
-    if (Sci2Card_IsRetryExhausted(card) == 1)
-        error = CARDRW_ERR_LINK;
-    else if (Sci2Card_IsWriteError(card) == 1)
-        error = CARDRW_ERR_WRITE;
-    else if (Sci2Card_IsCardJam(card) == 1)
-        error = CARDRW_ERR_JAM;
-    else if (Sci2Card_IsPrinterError(card) == 1)
-        error = CARDRW_ERR_PRINTER;
-    else if (Sci2Card_IsSystemError(card) == 1)
-        error = CARDRW_ERR_SYSTEM;
-    else if (Sci2Card_IsCardEmpty(card) == 1)
-        error = CARDRW_CARD_EMPTY;
-    return error;
-}
 static inline void ReadWrite_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
     int i;
@@ -3238,7 +3167,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
                     self->blink = 0;
                     self->tick = g_readWriteTestSteps[self->step].tick;
                     self->error = CARDRW_OK;
-                    self->error = ReadWrite_CheckError();
+                    self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
@@ -3326,7 +3255,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
                     self->blink = 0;
                     self->tick = g_dispenseTestSteps[self->step].tick;
                     self->error = CARDRW_OK;
-                    self->error = Dispense_CheckError();
+                    self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
@@ -3403,7 +3332,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
                     self->blink = 0;
                     self->tick = g_printTestSteps[self->step].tick;
                     self->error = CARDRW_OK;
-                    self->error = Print_CheckError();
+                    self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
@@ -3759,7 +3688,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
                         self->error = CARDRW_OK;
                         self->failed = 0;
                         g_playerData = Repair_GetBackup(self)->card.player;
-                        self->error = Reprint_CheckError();
+                        self->error = CardRW_CheckError();
                         if (self->error != CARDRW_OK) {
                             self->failed = 1;
                             self->step = 6;
@@ -3883,7 +3812,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
                     self->tick = g_reprintSteps[self->step].tick;
                     self->error = CARDRW_OK;
                     self->failed = 0;
-                    self->error = Reprint_CheckError();
+                    self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
@@ -4087,7 +4016,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
                     self->tick = g_renewSteps[self->step].tick;
                     self->error = CARDRW_OK;
                     self->failed = 0;
-                    self->error = Renew_CheckError();
+                    self->error = CardRW_CheckError();
                     if (self->error != CARDRW_OK) {
                         self->failed = 1;
                         self->blink = 31;
