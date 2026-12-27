@@ -44,14 +44,14 @@ typedef struct LegacyCardData {
     /* 0x17C */ unsigned char titleParam; /* TITLE-PARAM, bit 3 from TITLE-PARAM2 */
     /* 0x17D */ unsigned char camera; /* CAMERA-TAG */
     /* 0x17E */ unsigned char cardUse;
-    /* 0x17F */ unsigned char byte17F;
+    /* 0x17F */ unsigned char unused17F; /* only cleared, by CardData_InitDefaults (also 184, 198) */
     /* 0x180 */ int language;
-    /* 0x184 */ unsigned char byte184;
+    /* 0x184 */ unsigned char unused184;
     /* 0x188 */ int playSundayCount; /* PLAY-SUNDAYCOUNT-TAG */
     /* 0x18C */ int playCount; /* PLAYCOUNT-TAG */
     /* 0x190 */ int playTotal; /* their sum */
     /* 0x194 */ unsigned int itemPackLast; /* ITEMPACK-LAST-TAG */
-    /* 0x198 */ unsigned char byte198;
+    /* 0x198 */ unsigned char unused198;
     /* 0x199 */ unsigned char pad199[7];
 } LegacyCardData;
 

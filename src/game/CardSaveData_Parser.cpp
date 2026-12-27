@@ -706,9 +706,9 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     data->playSundayCount = 0;
     data->playCount = 0;
     data->playTotal = 0;
-    data->byte184 = 0;
+    data->unused184 = 0;
     data->uraReset = data->ura;
-    data->byte198 = 0;
-    data->byte17F = 0;
+    data->unused198 = 0;
+    data->unused17F = 0;
 }
 }
