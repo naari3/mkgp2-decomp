@@ -12,7 +12,7 @@
  */
 typedef struct RoundResult RoundResult;
 struct RoundResult {
-    unsigned char rankImproved; /* 0x00 the cup rank went up (PlayerData_Record*Clear) */
+    unsigned char rankImproved; /* 0x00 the cup rank went up (PlayerData::Record*Clear) */
     unsigned char firstClear;   /* 0x01 this course was completed for the first time */
     unsigned char hasNext;      /* 0x02 nextCup / nextRound are set */
     int nextCup;                /* 0x04 */
