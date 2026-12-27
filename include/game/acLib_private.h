@@ -2,6 +2,9 @@
 #define GAME_ACLIB_PRIVATE_H
 
 #include "triforce/net_reset_state.h"
+#include <dolphin/os.h>
+#include <dolphin/vi.h>
+#include <dolphin/gx/GXManage.h>
 
 
 struct MediaConfig {
@@ -29,23 +32,16 @@ struct MediaRequestSlot {
     char pad10[0x1C];
 };
 
-/* The SDK and AM library functions as acLib.cpp calls them. Several read
+/* The AM library and Triforce disc functions as acLib.cpp calls them (the
+ * plain SDK ones come from the dolphin headers above). Several read
  * the results through other types than triforce/am*.h gives (AmCoin_PopEvent
  * as a MediaRequest, AmJvs_GetCoins' counters as ints), so the unit keeps
  * its own declarations. */
 extern "C" {
 NetResetState *Net_GetResetState(void);
-int sprintf(char *buf, const char *fmt, ...);
-void OSReport(const char *fmt, ...);
-void *memset(void *dst, int c, unsigned long n);
 void DVDCmd67Sync(void *info, int hot);
 void AmSys_Shutdown(void);
 void DIKey_Restore(void);
-void GXAbortFrame(void);
-void VISetBlack(int black);
-void VIFlush(void);
-void VIWaitForRetrace(void);
-void OSResetSystem(int reset, unsigned int code, int menu);
 int AmJvs_GetCoins(unsigned char board, int *a, unsigned char *b);
 int AmJvs_GetSwitches(unsigned char board, unsigned char **data, unsigned char *players, unsigned char *bits);
 void AmCoin_UpdateChute(int id, unsigned char b, int a, unsigned int pressed);
