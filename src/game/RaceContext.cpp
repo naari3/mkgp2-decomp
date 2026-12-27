@@ -166,6 +166,20 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
 
 #include "game/ItemObjectAccess.h"
 
+static inline void Slot_Clear(RaceContextSlot* slot)
+{
+    slot->type = RACESLOT_FREE;
+    slot->id = -1;
+    slot->phase = RACESLOT_PHASE_NONE;
+    slot->modeTimer = 0;
+    slot->srcMtx = 0;
+    slot->driverIndex = 0;
+    slot->word88 = 0;
+    slot->word8C = 0;
+    slot->target = -1;
+    slot->lockedBy = -1;
+}
+
 int RaceContextSlot_Free(RaceContextSlot* slots, int index)
 {
     RaceContextSlot* slot;
@@ -174,16 +188,7 @@ int RaceContextSlot_Free(RaceContextSlot* slots, int index)
     }
     slot = &slots[index];
     if (Slot_IsAlive(slot) == 1) {
-        slot->type = RACESLOT_FREE;
-        slot->id = -1;
-        slot->phase = RACESLOT_PHASE_NONE;
-        slot->modeTimer = 0;
-        slot->srcMtx = 0;
-        slot->driverIndex = 0;
-        slot->word88 = 0;
-        slot->word8C = 0;
-        slot->target = -1;
-        slot->lockedBy = -1;
+        Slot_Clear(slot);
     }
     return -1;
 }
@@ -262,19 +267,6 @@ int RaceContextSlot_AllocDriver(RaceContextSlot* slots, int type, int id,
     return -1;
 }
 
-static inline void Slot_Clear(RaceContextSlot* slot)
-{
-    slot->type = RACESLOT_FREE;
-    slot->id = -1;
-    slot->phase = RACESLOT_PHASE_NONE;
-    slot->modeTimer = 0;
-    slot->srcMtx = 0;
-    slot->driverIndex = 0;
-    slot->word88 = 0;
-    slot->word8C = 0;
-    slot->target = -1;
-    slot->lockedBy = -1;
-}
 
 void RankingTable_Init(RaceContextSlot* slots)
 {
