@@ -13603,6 +13603,10 @@ unedited file before applying.
   (Sprite.cpp SetSlotBlend, Item.c Item_HomingSteerAngle). An inline's locals
   lie on the stack in the reverse of the order they had when written in the
   caller: reverse the declarations when only stack offsets differ.
+- "The result's register holds the scaled index, the table is added to it": the
+  row was never named. Index the table at every use AND drop the locals that
+  hold a value used twice in one call (`2.0f * table[i].iconScale` written for
+  both scales, clCSSceneCourceAdj.cpp). Either change alone does nothing.
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply
