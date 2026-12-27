@@ -44,6 +44,9 @@ void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);
 }
 
+/* Builds the clMenuInput by hand: `new clMenuInput` here gets
+ * clMnSystem01Battle's constructor inlined into clMnSystem01Battle_Create,
+ * which the target calls (docs/open_work.md). */
 static inline void CreateInputState() {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
