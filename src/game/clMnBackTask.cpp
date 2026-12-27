@@ -705,7 +705,7 @@ void clMnTimeLightsSpr::Update() {
     int col = fade->Value() | ~0xFF;
     c[0].resId = kCountdownLightResIds[index];
     c[1].resId = kCountdownLightResIds[index];
-    c[1].mode = 3;
+    c[1].mode = RESCTRL_TEV_TINT;
     c[0].SetScale(s);
     c[1].SetScale(s);
     float px = s * kCountdownLightOffsets[index][0] + x;
