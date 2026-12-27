@@ -136,8 +136,8 @@ static const IconPos s_iconPos[8] = {
 
 
 
-/* NokoNokoChallenge_Update (0x801289B8): per-frame update of the Noko Noko
- * challenge. Same frame shape as MiniGame_CoinChallenge_Update; adds the
+/* clCGameDK::Update (0x801289B8): per-frame update of the Noko Noko
+ * challenge. Same frame shape as clCGameYI::Update; adds the
  * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
  * counter icons and the nearest-shell arrow. */
 /* empty out-of-line dtor is Vec3c_Dtor (renamed in extab_user_renames.json) */

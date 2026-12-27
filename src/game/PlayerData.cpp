@@ -4,7 +4,7 @@
  * functions are emitted last-defined first: the definitions below the data
  * stand in reverse address order (Reset first, GetCoinMilage last). The data
  * keeps its parse order: the item grant tables with the unit's pool (.rodata
- * 0x8039C718), the default player names, PlayerData_Construct's {0,0,0}
+ * 0x8039C718), the default player names, PlayerData::Construct's {0,0,0}
  * template, then the card field tables. The functions keep C linkage.
  * PlayerDataCard.cpp before it reads the same pools, but the GC/1.2.5n unit
  * PlayerData_AllCupsCleared3rd sits between the two.
@@ -409,7 +409,7 @@ extern int ItemAlias_DestToSource(int, signed char *);
 
 #include "game/CoinMilestone.h"
 /* The default player names (.data 0x8049B608); their strings come right
- * before PlayerData_Construct's pool slot. */
+ * before PlayerData::Construct's pool slot. */
 extern char lbl_806DA080[];
 extern char lbl_806DA088[];
 extern char lbl_806DA090[];

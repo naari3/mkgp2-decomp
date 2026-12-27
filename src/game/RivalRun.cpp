@@ -25,7 +25,7 @@ extern "C" {
 
 #include "game/MiniGame.h"
 
-/* rival driver block (built by RivalRun_RivalInit) */
+/* rival driver block (built by the RIRival constructor) */
 struct PathManager;
 class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
