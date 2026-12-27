@@ -41,6 +41,6 @@ void Tornado_HomingChildTick(ItemObject *self)
     Tornado_SetBusPosition(ctrl->position, sum.x, sum.y, sum.z);
     Vec3_Copy(&work->previousTargetPosition, &work->children[0]->position);
     if (work->finished != 0) {
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
     }
 }

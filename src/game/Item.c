@@ -233,7 +233,7 @@ struct DrawEffect;
 #include "game/DrawEffectPool.h"
 struct VfxSlot;
 #include "game/DrawEffectAccess.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/KartItem.h"
 void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, KartDriver *driver)
 {
@@ -265,7 +265,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, KartDriver *driver
         mag = 1.0f / mag;
         Vec3_ScaleXZ(&d, &d, mag * k);
     } else {
-        GetSpawnPosition(&d, 0.0f, d.y, k);
+        Vec3_Set(&d, 0.0f, d.y, k);
     }
     Vec3_Add_DestFirst(out, &kartPos, &d);
 }
@@ -309,7 +309,7 @@ int *state)
     Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
     Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
     Vec3_Copy(oldPosition, &item->velocity);
-    GetSpawnPosition(&item->velocity, 0.0f, 0.0f,
+    Vec3_Set(&item->velocity, 0.0f, 0.0f,
         0.0f);
     Vec3_Subtract_DestFirst(rebound, &item->position, &kartPosition);
     Vec3_Scale(13.0f * (1.0f / Vec3_Magnitude_Wrapper(rebound)), rebound, rebound);
@@ -696,7 +696,7 @@ Vec *outHitPosition)
 }
 
 /* ==== game/Item_DecayVelocityScalar.c (0x800d9d50) ==== */
-void Item_DecayVelocityScalar(ItemObject *item, float scalar)
+void Item_EaseScale(ItemObject *item, float scalar)
 {
     if (item != 0) {
         item->scale = 0.9f * item->scale + 0.1f * scalar;
@@ -777,7 +777,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
     origin = item->position;
     if (item->common.homing != 0) {
         float targetYaw = ItemHoming_GetTargetYaw(&origin, item->common.homing);
-        GetSpawnPosition(&directProbe, 0.0f, 0.0f, 15.0f);
+        Vec3_Set(&directProbe, 0.0f, 0.0f, 15.0f);
         Vec2_RotateY(&directProbe, &directProbe, targetYaw);
         Vec3_Add_DestFirst(&directProbe, &origin, &directProbe);
         directTo = directProbe;
@@ -799,7 +799,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
         turnFactor = turnFactors.value;
         for (index = 0; index < 3; index++, probeDistance++, turnFactor++) {
             ItemHoming_GetProbeTables(&probeDistances, &turnFactors);
-            GetSpawnPosition(&avoidProbe, 0.0f, 0.0f,
+            Vec3_Set(&avoidProbe, 0.0f, 0.0f,
                 *probeDistance);
             Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
                 0.017453289f * (45.0f * *turnFactor) + currentYaw));
@@ -850,12 +850,12 @@ float increment)
             inverseSpeed = 1.0f / speed;
             Vec3_Scale(inverseSpeed * nextSpeed, &item->velocity, &item->velocity);
         } else {
-            GetSpawnPosition(&item->velocity, 0.0f, 0.0f,
+            Vec3_Set(&item->velocity, 0.0f, 0.0f,
                 nextSpeed);
             Vec2_RotateY(&item->velocity, &item->velocity, item->rotation.y);
         }
     } else {
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f,
+        Vec3_Set(&item->velocity, 0.0f, 0.0f,
             0.0f);
     }
 }
@@ -867,11 +867,11 @@ float yaw, float length, float bend)
     Vec probe;
     float heightA, heightB;
     Vec positionCopy, probeCopy;
-    GetSpawnPosition(velocity, 0.0f, 0.0f, length);
+    Vec3_Set(velocity, 0.0f, 0.0f, length);
     Vec2_RotateY(velocity, velocity, yaw);
     positionCopy = position;
     if (ItemObject_GetGroundTypeAt(&positionCopy, &heightA, 0) != 0) {
-        GetSpawnPosition(&probe, 0.0f, 0.0f, 20.0f);
+        Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &position, &probe);
         probeCopy = probe;
@@ -1002,7 +1002,7 @@ int mode, float height, float yaw, float scale)
     Matrix4_PreMultiplyRotY(yaw, localTransform, localTransform);
     Matrix4_PreMultiplyTranslation(0.0f, height * item->scale, 0.0f, localTransform, localTransform);
     Matrix4_Multiply(attachmentTransform, localTransform, attachmentTransform);
-    DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, attachmentTransform);
+    Mtx_TransposeFromMtx44(item->sprite.matrix, attachmentTransform);
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
@@ -1097,7 +1097,7 @@ int mode, float baseScale)
     Matrix4_Identity(local);
     Mtx44_Scale_Uniform(item->scale, local, local);
     Matrix4_Multiply(work, local, work);
-    DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, work);
+    Mtx_TransposeFromMtx44(item->sprite.matrix, work);
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
@@ -1146,7 +1146,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Matrix4_Identity(adjust);
         Mtx44_Scale_Uniform(item->scale, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
-        DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, local);
+        Mtx_TransposeFromMtx44(item->sprite.matrix, local);
         Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
     }
 }
@@ -1319,11 +1319,11 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         yaw = self->rotation.y;
         origin = self->position;
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 10.0f);
+        Vec3_Set(&self->velocity, 0.0f, 0.0f, 10.0f);
         Vec2_RotateY(&self->velocity, &self->velocity, yaw);
         firstPosition = origin;
         if (ItemObject_GetGroundTypeAt(&firstPosition, &firstHeight, 0) != 0) {
-            GetSpawnPosition(&probe, 0.0f, 0.0f, 20.0f);
+            Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
             Vec2_RotateY(&probe, &probe, yaw);
             Vec3_Add_DestFirst(&probe, &origin, &probe);
             secondPosition = probe;
@@ -1342,14 +1342,14 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
             effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &self->position);
-                GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 1.0f);
+                Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
                 Vec2_RotateX(&effect->vel, &effect->vel,
                     0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 Vec2_RotateY(&effect->vel, &effect->vel,
                     0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 effect->flags[1] = 1;
                 effect->driver = self->common.driver;
-                GetSpawnPosition(&effect->offset, 1.0f, 1.0f, 1.0f);
+                Vec3_Set(&effect->offset, 1.0f, 1.0f, 1.0f);
             }
         }
         effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
@@ -1459,7 +1459,7 @@ float distance, float heightAdjustment)
     Vec firstPosition;
     Vec secondPosition;
     float pitch = 0.0f;
-    GetSpawnPosition(&probe, -distance, pitch, pitch);
+    Vec3_Set(&probe, -distance, pitch, pitch);
     Vec2_RotateY(&probe, &probe, yaw);
     Vec3_Add_DestFirst(&probe, &probe, origin);
     firstPosition = probe;
@@ -1468,7 +1468,7 @@ float distance, float heightAdjustment)
         Vec3_Subtract_DestFirst(&probe, &probe, origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
-        GetSpawnPosition(&probe, distance, 0.0f, 0.0f);
+        Vec3_Set(&probe, distance, 0.0f, 0.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &probe, origin);
         secondPosition = probe;
@@ -1487,7 +1487,7 @@ float distance, float heightAdjustment)
     Vec firstPosition;
     Vec secondPosition;
     float pitch = 0.0f;
-    GetSpawnPosition(&probe, pitch, pitch, distance);
+    Vec3_Set(&probe, pitch, pitch, distance);
     Vec2_RotateY(&probe, &probe, yaw);
     Vec3_Add_DestFirst(&probe, &probe, origin);
     firstPosition = probe;
@@ -1496,7 +1496,7 @@ float distance, float heightAdjustment)
         Vec3_Subtract_DestFirst(&probe, &probe, origin);
         pitch = Vec3_ToPitch(&probe);
     } else {
-        GetSpawnPosition(&probe, 0.0f, 0.0f, -distance);
+        Vec3_Set(&probe, 0.0f, 0.0f, -distance);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &probe, origin);
         secondPosition = probe;
@@ -1523,11 +1523,11 @@ void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float s
     float groundY;
     float probeY;
     Vec posCopy, probeCopy;
-    GetSpawnPosition(vel, 0.0f, 0.0f, speed);
+    Vec3_Set(vel, 0.0f, 0.0f, speed);
     Vec2_RotateY(vel, vel, yaw);
     posCopy = *pos;
     if (ItemObject_GetGroundTypeAt(&posCopy, &groundY, 0)) {
-        GetSpawnPosition(&probe, 0.0f, 0.0f, 20.0f);
+        Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, pos, &probe);
         probeCopy = probe;
@@ -1606,7 +1606,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Mtx44_Scale_Uniform(item->scale, sm, sm);
     Matrix4_PreMultiplyTranslation(0.0f, Item_HeldHeightForChara(kart->chara), 0.0f, sm, sm);
     Matrix4_Multiply(mtx, sm, mtx);
-    DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, mtx);
+    Mtx_TransposeFromMtx44(item->sprite.matrix, mtx);
     if (kart != 0) {
         frame = kart->animFrame;
         a = 78.0f * (frame / 60.0f);
@@ -1785,7 +1785,7 @@ float KartCharacterParam_GetVfxBindHeightOffset(const KartDriver* self)
 {
     return Item_HeldHeightForChara(self->chara);
 }
-float KartCharacterParam_GetKinopioBoostBonus(const KartDriver* self)
+float KartCharacterParam_GetHeldItemScale(const KartDriver* self)
 {
     return Item_HeldScaleForChara(self->chara);
 }

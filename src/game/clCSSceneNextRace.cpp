@@ -161,11 +161,11 @@ finish:
                 LABEL(this, 0, "　　　　　　to start", 76.0f);
             }
         } else {
-            TEXTURE(this, 0, (const char *)GetTextureByIdAndLang(0x4f, -1), -45.0f);
+            TEXTURE(this, 0, (const char *)GetLangText(0x4f, -1), -45.0f);
         }
     }
     DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    TEXTURE(this, 1, (const char *)GetTextureByIdAndLang(0x50, -1), -57.0f);
+    TEXTURE(this, 1, (const char *)GetLangText(0x50, -1), -57.0f);
 }
 };
 
@@ -251,7 +251,7 @@ static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
         ItemClassColor *color = ItemClass_GetColor(descriptor);
         Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item, 0), 0);
         if (special) Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
-        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, (const char *)GetTextureByIdAndLang(0x4c, -1));
+        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, (const char *)GetLangText(0x4c, -1));
         if (color) {
             Draw2D_TextF0RGBA(0, 332.0f, 141.0f, color->r, color->g, color->b, color->a * alpha, Item_GetLocalizedName(s->item));
         } else {

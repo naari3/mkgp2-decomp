@@ -66,7 +66,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         }
         sub->timers[0] = 5;
     }
-    Item_DecayVelocityScalar(self, g_superStarVelDecay);
+    Item_EaseScale(self, g_superStarVelDecay);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->u14.height;
@@ -155,7 +155,7 @@ void Item_Tick_SuperStar(ItemObject *self)
             sub->fx->finished = 1;
         }
         sub->fx = 0;
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_HideDuringCoinJump(self, sub->driver);

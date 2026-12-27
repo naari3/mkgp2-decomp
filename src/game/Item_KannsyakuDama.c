@@ -24,7 +24,7 @@ struct KartDriver;
 struct Vec;
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
 extern void Vec3_OrthoProjectThenScaleByLen(struct Vec *dst, Vec *v, Vec *n); /* MathLib.c defines it on Vec3f */
-extern void SpriteSlot_Container_Free(struct ItemObject *); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
+extern void ItemObject_FreeToPool(struct ItemObject *); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
@@ -46,7 +46,7 @@ static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
         Item_Finish(self);
     }
@@ -89,7 +89,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub)
     if (self->mode != 5) {
         self->velocity.y += -0.1f;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
@@ -140,7 +140,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
 
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     hit = ItemCollision_Check(self);
     switch (hit) {
     case ITEMCOLL_HIT:
@@ -206,7 +206,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
                 ppos = self->position;
                 pitch = Item_ProbeForwardGroundPitch(&ppos, self->rotation.y, 1.0f,
                                                      1.5f * self->scale);
-                GetSpawnPosition(&n, 0.0f, 1.0f, 0.0f);
+                Vec3_Set(&n, 0.0f, 1.0f, 0.0f);
                 Vec2_RotateX(&n, &n, pitch);
                 Vec2_RotateY(&n, &n, self->rotation.y);
                 nrm2 = n;
@@ -228,7 +228,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
     }
     }
 }
@@ -302,7 +302,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_Move(self);
@@ -356,7 +356,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
             Item_FreeAndClear(&w->child);
             w->launch = 0;
             self->sprite.animated = 0;
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
             return;
         }
         break;

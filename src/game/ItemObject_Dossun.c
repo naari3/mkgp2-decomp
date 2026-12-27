@@ -111,7 +111,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, 5.0f);
+    Item_EaseScale(self, 5.0f);
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
         self->velocity.y += -0.1f;
@@ -256,7 +256,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         }
         Item_HomingScanAndSteer(self, 0, 1);
         self->rotation.y = BuildOrientationFromYaw(0.17453289f + self->rotation.y);
-        Item_DecayVelocityScalar(self, 5.0f);
+        Item_EaseScale(self, 5.0f);
         /* fakematch (copy): this block spells out Dossun_Kick.
          * natural: Dossun_Kick(...) (12-27, lane 2: the call changes the
          * function). */
@@ -377,7 +377,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             }
             break;
         }
-        Item_DecayVelocityScalar(self, 5.0f);
+        Item_EaseScale(self, 5.0f);
         self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->u18.yaw, 0.17453289f);
         if (self->subStep == 1 || self->subStep == 2) {
             self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Dossun_ClampPitch(Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 10.0f, self->position.y - w->groundY)), 0.017453289f);
@@ -482,7 +482,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
             Vec pos = *&self->position;
             Mtx44_Translate(m, m, &pos);
         }
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
     DrawEffect_TickTimers(w->timers);
 }

@@ -19,7 +19,7 @@ extern "C" {
 #endif
 
 void CoinRows_DrawTimed(void);
-void CourseObjects_Activate(void);
+void CoinSystem_RespawnWaitingCoins(void);
 struct CoinSpawn;
 int CoinSystem_Init(struct CoinSpawn *table, int mode);
 void CoinSystem_Shutdown(void);

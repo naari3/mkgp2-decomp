@@ -86,14 +86,14 @@ void Tornado_FlightTick(ItemObject *self)
     case ITEM_STATE_DONE:
 
         for (i = 0; i < 3; i++) {
-            SpriteSlot_Container_Free(sub->children[i]);
+            ItemObject_FreeToPool(sub->children[i]);
             sub->children[i] = 0;
         }
         if (sub->common.rollSeCh >= 0) {
             SoundMgr_StopSE_OrSpecial(0x82, sub->common.rollSeCh);
             sub->common.rollSeCh = -1;
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
 

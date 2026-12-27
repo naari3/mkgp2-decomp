@@ -98,7 +98,7 @@ static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
     self->rotation.y = BuildOrientationFromYaw(self->rotation.y + w->spin);
     w->phase = BuildOrientationFromYaw(0.5235987f + w->phase);
     self->rotation.x = 0.785398f * sinf(w->phase);
-    Item_DecayVelocityScalar(self, 1.75f);
+    Item_EaseScale(self, 1.75f);
 }
 
 static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer)
@@ -117,7 +117,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
             if (e != 0) {
                 e->variant = self->kind;
                 Vec3_Copy(&e->pos, &self->position);
-                GetSpawnPosition(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
+                Vec3_Set(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
                 Vec2_RotateX(&v, &v, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&v, &v, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 Vec3_Scale(0.2f, &s, &self->velocity);
@@ -159,7 +159,7 @@ static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.75f);
+    Item_EaseScale(self, 1.75f);
     if (Item_OrbitAnchorKart(self, &w->launchPos, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -320,13 +320,13 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 }
                 switch (self->kind) {
                 case ITEM_MIDORI_KOURA:
-                    GetSpawnPosition(&w->eff->slot.color, 0.0f, 1.0f, 0.0f);
+                    Vec3_Set(&w->eff->slot.color, 0.0f, 1.0f, 0.0f);
                     break;
                 case ITEM_BLACK_KOURA:
-                    GetSpawnPosition(&w->eff->slot.color, 0.2f, 0.0f, 1.0f);
+                    Vec3_Set(&w->eff->slot.color, 0.2f, 0.0f, 1.0f);
                     break;
                 case ITEM_GOLD_KOURA:
-                    GetSpawnPosition(&w->eff->slot.color, 1.0f, 1.0f, 0.0f);
+                    Vec3_Set(&w->eff->slot.color, 1.0f, 1.0f, 0.0f);
                     break;
                 }
             }

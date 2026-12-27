@@ -72,7 +72,7 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(item, 2.0f);
+    Item_EaseScale(item, 2.0f);
     if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(item);
     }
@@ -111,7 +111,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
             return;
         }
     }
-    Item_DecayVelocityScalar(item, 2.0f);
+    Item_EaseScale(item, 2.0f);
     if (item->mode == 9) {
         item->velocity.y += -0.1f;
         item->rotation.x = BuildOrientationFromYaw(0.087266445f + item->rotation.x);
@@ -166,7 +166,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         case 2:
             break;
         }
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:

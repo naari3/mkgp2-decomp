@@ -257,7 +257,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
  Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
  Mtx44_Translate_ByValue(matrix,matrix,effect->pos);
- DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx,matrix);
+ Mtx_TransposeFromMtx44(effect->slot.mtx,matrix);
  if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
  else effect->slot.visible=1;
  DrawEffect_TickTimers(effect->timers);
@@ -468,7 +468,7 @@ void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, const Vec *position, fl
         Matrix4_PreMultiplyRotX(0.5235987f, matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
         Mtx44_Translate_ByValue(matrix, matrix, effect->pos);
-        DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
+        Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
     }
 }
 
@@ -520,7 +520,7 @@ void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, float matrix[4][4], floa
         }
         if (phase) effect->slot.visible = 1;
         else effect->slot.visible = 0;
-        DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
+        Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
         Mtx44_GetTranslation_ColMajor(&effect->pos, matrix);
         effect->scale = 1.0f;
     }
@@ -672,7 +672,7 @@ void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float matrix[4][4], 
     if (effect) {
         Mtx44_GetTranslation_ColMajor(&effect->pos, matrix);
         if (effect->children[0]) {
-            DbgScene_CopyMatrix3x4Transpose(effect->children[0]->slot.mtx, matrix);
+            Mtx_TransposeFromMtx44(effect->children[0]->slot.mtx, matrix);
             Vec3_Copy(&effect->children[0]->pos, &effect->pos);
             effect->children[0]->slot.alpha = alpha;
             effect->children[0]->slot.visible = 1;
@@ -738,11 +738,11 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
         Mtx44_TransformVec3_ByValue(&cameraPoint,g_drawEffectCamera.view,cameraPoint);
         if(0.0f < cameraPoint.x) effect->flags[0]=0; else effect->flags[0]=1;
         speed=Rand_RangeFloat(0.7f,1.3f);
-        GetSpawnPosition(&effect->vel,speed,0.0f,0.0f);
+        Vec3_Set(&effect->vel,speed,0.0f,0.0f);
         Vec2_RotateZ(&effect->vel,&effect->vel,0.017453289f*Rand_RangeFloat(30.0f,60.0f));
         if(effect->flags[0]) effect->vel.x *= -1.0f;
         Vec3_Copy(&effect->offset,&effect->pos);
-        GetSpawnPosition(&effect->origin,0.0f,0.0f,0.0f);
+        Vec3_Set(&effect->origin,0.0f,0.0f,0.0f);
         even = ((Rand_RangeIntMax(15)%2) == 0) ? 1 : 0;
         if(even) {
             if(!effect->flags[0]) VfxSlot_BindResourceEx(&effect->slot,0x50,0);

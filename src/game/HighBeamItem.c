@@ -152,11 +152,11 @@ void HighBeamItem_UpdateBeam(ItemObject *self, void *mtx)
     Mtx44_GetTranslation_ColMajor(&ctr, m);
     self->rotation.y = Mtx44_GetYawOfPosZ(m);
     self->rotation.x = Mtx44_GetPitchOfPosZ(m);
-    GetSpawnPosition(&self->position, 0.0f, 0.0f, 25.0f);
+    Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 10.0f * (1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver));
     Item_PropagateHitToDriversInRadius(self, w->driver);
-    GetSpawnPosition(&self->position, 0.0f, 0.0f, 50.0f);
+    Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->scale = 15.0f * HighBeam_Scale(self);
     Item_PropagateHitToDriversInRadius(self, w->driver);
@@ -183,7 +183,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, void *mtx)
         Vec3_Subtract_DestFirst(&d, &self->position, &ctr);
         Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&ctr, &hit), &d, &d);
         Vec3_Add_DestFirst(&hit, &ctr, &d);
-        GetSpawnPosition(&d, 0.0f, 0.0f, -1.0f);
+        Vec3_Set(&d, 0.0f, 0.0f, -1.0f);
         Vec2_RotateY(&d, &d, Vec3_ToYaw(&nrm));
         Vec3_Add_DestFirst(&hit, &hit, &d);
         reach = Vec3_HorizontalDistance(&ctr, &hit);
@@ -215,7 +215,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, void *mtx)
             Matrix4_PreMultiplyRotZ(e->rot.z, m2, m2);
             Matrix4_PreMultiplyRotY(e->rot.y, m2, m2);
             Mtx44_Translate(m2, m2, e->pos);
-            DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m2);
+            Mtx_TransposeFromMtx44(e->slot.mtx, m2);
             VfxSlot_TickAnim(&e->slot, 1);
             e->slot.visible = 1;
         } else {
@@ -259,7 +259,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, void *mtx)
                 Matrix4_PreMultiplyRotX(e->rot.x, m3, m3);
                 Matrix4_PreMultiplyRotY(e->rot.y, m3, m3);
                 Mtx44_Translate(m3, m3, e->pos);
-                DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m3);
+                Mtx_TransposeFromMtx44(e->slot.mtx, m3);
                 e->slot.visible = 1;
             } else {
                 e->slot.visible = 0;
@@ -311,7 +311,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, void *mtx)
                     Matrix4_PreMultiplyRotX(e->rot.x, m4, m4);
                     Matrix4_PreMultiplyRotY(e->rot.y, m4, m4);
                     Mtx44_Translate(m4, m4, e->pos);
-                    DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m4);
+                    Mtx_TransposeFromMtx44(e->slot.mtx, m4);
                     e->slot.visible = 1;
                 } else {
                     e->slot.visible = 0;
@@ -359,7 +359,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
             for (i = 1; i < 4; i++) {
                 DrawEffect_FreeAndClear(&work->fx[i]);
             }
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
         }
         break;
     }
@@ -462,7 +462,7 @@ void HighBeamItem_Tick(ItemObject *self)
             Matrix4_Identity(local);
             Mtx44_Scale_Uniform(1.5f, local, local);
             Matrix4_Multiply(m, local, m);
-            DbgScene_CopyMatrix3x4Transpose(&m34, m);
+            Mtx_TransposeFromMtx44(&m34, m);
             Mtx_Lerp((Mtx34 *)self->sprite.matrix, &m34, (Mtx34 *)self->sprite.matrix, self->common.u14.tether);
             Mtx44_GetTranslation_RowMajor(&self->position, (Mtx34 *)self->sprite.matrix);
             self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);

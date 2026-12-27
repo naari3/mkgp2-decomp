@@ -83,7 +83,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
-        Item_DecayVelocityScalar(self, 3.0f);
+        Item_EaseScale(self, 3.0f);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     }
 }
@@ -121,7 +121,7 @@ void EggItem_OnGroundDriftTick_38(ItemObject *self, ItemWorkCommon *sub)
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     self->rotation.y =
         AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         wallVec = wallResult;
         Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0, 0);
@@ -219,7 +219,7 @@ void EggItem_Tick_HeldAndHoming_38(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-        Item_DecayVelocityScalar(self, 3.0f);
+        Item_EaseScale(self, 3.0f);
         collision = ItemCollision_Check(self);
         switch (collision) {
         case ITEMCOLL_HIT:

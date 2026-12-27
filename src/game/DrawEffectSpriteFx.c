@@ -458,7 +458,7 @@ void RisingTextSprite_Update(ItemObject *self)
         SpriteSlot_InitLoop(&self->sprite, 0x91);
         self->sprite.flags = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        GetSpawnPosition(&self->position, 320.0f, 240.0f, 0.0f);
+        Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
         (w->timers[0]) = g_risingTextDuration;
@@ -479,7 +479,7 @@ void RisingTextSprite_Update(ItemObject *self)
             self->scale = g_risingTextMaxScale;
         }
         if (720.0f < self->position.y) {
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
             return;
         }
         break;
@@ -618,7 +618,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotZ(PARTICLES(self)[i].rot, m, m);
             Matrix4_PreMultiplyTranslation(x, y, z, m, m);
-            DbgScene_CopyMatrix3x4Transpose(m34, m);
+            Mtx_TransposeFromMtx44(m34, m);
             GXLoadPosMtxImm(m34, GX_PNMTX0);
             GXSetCurrentMtx(GX_PNMTX0);
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
@@ -782,7 +782,7 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(1.2f, 5.5f, (-0.5f), m, m);
             Matrix4_Multiply(m, m, (float (*)[4])fx->mtx);
-            DbgScene_CopyMatrix3x4Transpose(xf, m);
+            Mtx_TransposeFromMtx44(xf, m);
             cLNormal3DWrap_Slot_SetMatrixSource(slot, xf);
             cLNormal3DWrap_Slot_Render(slot);
 
@@ -792,7 +792,7 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation((-1.2f), 5.5f, (-0.5f), m, m);
             Matrix4_Multiply(m, m, (float (*)[4])fx->mtx);
-            DbgScene_CopyMatrix3x4Transpose(xf, m);
+            Mtx_TransposeFromMtx44(xf, m);
             cLNormal3DWrap_Slot_SetMatrixSource(slot, xf);
             cLNormal3DWrap_Slot_Render(slot);
         }
@@ -1143,7 +1143,7 @@ void KartPair3ArmUpdate(ItemObject *self)
         if (c->names[1] != -1) {
             ReleaseResource(c->names[1]);
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
 
@@ -1190,11 +1190,11 @@ void CarrotItemEffect_Render(ItemObject *self)
     for (i = 0; i < 3; i++) {
         float depth[3] = {0.0f, 0.01f, 0.02f};
         Vec pos;
-        GetSpawnPosition(&pos, carrots->pos[i].x, carrots->pos[i].y, depth[i]);
+        Vec3_Set(&pos, carrots->pos[i].x, carrots->pos[i].y, depth[i]);
         ScreenToWorld(&pos, pos);
         Carrot_Billboard(m[i]);
         Mtx44_Translate_ByValue(m[i], m[i], pos);
-        DbgScene_CopyMatrix3x4Transpose(m34[i], m[i]);
+        Mtx_TransposeFromMtx44(m34[i], m[i]);
     }
     for (i = 0; i < 3; i++) {
         Object_BindMatrixSource(self->sprite.object, m34[i], 0);
@@ -1296,7 +1296,7 @@ void CarrotItemEffect_Update(ItemObject *self)
     Item_HideDuringCoinJump(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
 
@@ -1306,7 +1306,7 @@ void CarrotItemEffect_Update(ItemObject *self)
         Mtx44_Scale_Uniform(2.0f, m, m);
         Mtx44_Translate_ByValue(m, m, g_carrotEffectOffsets[KartCharacterParam_GetIdentityIndex(self->common.target)]);
         Matrix4_Multiply(m, m, joint);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     }
 
@@ -1350,7 +1350,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     for (i = 0; i < 6; i++) {
         child = DrawEffect_SpawnDirect(KartBurstShard_Update);
         Vec3_Copy(&child->pos, &pos);
-        GetSpawnPosition(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
+        Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
         Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
         Vec2_RotateZ(&child->vel, &child->vel,
                      0.017453289f * (*angle + Rand_RangeFloat(-18.0f, 18.0f)));
@@ -1588,7 +1588,7 @@ void TwinSpriteOverlay_Render(void *arg) {
             Matrix4_PreMultiplyRotY(yaw, m, m);
             t = pos;
             Mtx44_Translate(m, m, &t);
-            DbgScene_CopyMatrix3x4Transpose(m34, m);
+            Mtx_TransposeFromMtx44(m34, m);
             cLNormal3DWrap_Slot_SetMatrixSource(wrap, m34);
             cLNormal3DWrap_Slot_Render(wrap);
         }
@@ -1605,7 +1605,7 @@ void KartAttachedSpin_Update(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x96);
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
+        Vec3_Set(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
         Vec2_RotateX(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-45.0f)));
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
         if (w->target != 0) {
@@ -1620,7 +1620,7 @@ void KartAttachedSpin_Update(ItemObject *self)
     if ((w->timers[0]) == 0) {
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
             return;
         }
     }
@@ -1654,7 +1654,7 @@ void CourseInteractMover_Update(ItemObject *self)
         break;
     }
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
@@ -1723,7 +1723,7 @@ void CharaPop12_Update(ItemObject *self)
     }
 
     if ((w->timers[0]) == 0) {
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     self->velocity.y += (-0.1f);
@@ -1738,7 +1738,7 @@ void CharaPop12_Update(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate_ByValue(m, m, self->position);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
     DrawEffect_TickTimers(w->timers);
 }

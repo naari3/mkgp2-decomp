@@ -20,7 +20,7 @@
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/ItemFinish.h"
 
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
@@ -32,7 +32,7 @@ static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -91,14 +91,14 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     Matrix4_Identity(m);
     Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
     Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
     Mtx44_Scale_PerAxis(m, m, 1.0f + sub->u14.groundY, 1.0f - sub->u14.groundY, 1.0f + sub->u14.groundY);
     Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
     Mtx44_Translate(m, m, self->position);
-    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
 }
 
 #include "game/DrawEffectHitFx.h"
@@ -134,14 +134,14 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);
-                    GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+                    Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
                     Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                     e->flags[0] = 1;
                     e->flags[1] = 3;
                     e->driver = sub->target;
                     e->flags[2] = 0;
-                    GetSpawnPosition(&e->offset, 1.0f, 0.0f, 0.5f);
+                    Vec3_Set(&e->offset, 1.0f, 0.0f, 0.5f);
                     e->flags[3] = 1;
                 }
             }
@@ -160,7 +160,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
     }
     Vec3_AddNormalizedXZ(self, &sub->offset, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->offset);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {
@@ -194,7 +194,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     self->velocity.y += -0.1f;
     {
         float s = sin(w->u14.groundY);
@@ -278,7 +278,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:
@@ -398,7 +398,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
             Mtx44_Scale_PerAxis(scale, scale, AnimState_GetTotalScaleX(anim), y, z);
             Mtx_TransposeToMtx44(m, self->sprite.matrix);
             Matrix4_Multiply(m, scale, m);
-            DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+            Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         }
         Item_HideDuringCoinJump(self, w->driver);
         switch (w->launch) {

@@ -13,17 +13,17 @@ extern "C" {
 extern int g_ccClass;
 void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
 float Vec3_ToYaw(const Vec *v);
-void GetSpawnPosition(Vec *out, float x, float y, float z);
+void Vec3_Set(Vec *out, float x, float y, float z);
 void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 void ItemTracker_SetTrackPhase(struct ItemObject *self, int phase);
 #ifdef __cplusplus
 }
 #endif
 
-/* Stop the item: zero velocity (GetSpawnPosition sets a vector). */
+/* Stop the item: zero velocity (Vec3_Set sets a vector). */
 static inline void Item_Stop(ItemObject *item)
 {
-    GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+    Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
 }
 
 /* Move the item by one frame of its velocity. */

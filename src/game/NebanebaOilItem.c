@@ -23,7 +23,7 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 struct KartDriver;
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
@@ -73,7 +73,7 @@ static void NebanebaOilItem_SpawnHitFlash(Vec pos, void *driver)
         fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
-            GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+            Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
             Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
             Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             fx->variant = 0;
@@ -95,7 +95,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target)
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             if (target == 0) {
-                GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+                Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             }
@@ -121,7 +121,7 @@ static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     code = Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f);
     if (code != 0) {
         Item_Finish(self);
@@ -181,7 +181,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     switch (self->mode) {
     case 5:
         break;
@@ -282,7 +282,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case 2:
             break;
         }
-        Item_DecayVelocityScalar(self, 3.0f);
+        Item_EaseScale(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
@@ -366,7 +366,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
             sub->effect = 0;
             ItemTracker_ReleaseLock(sub->child);
-            SpriteSlot_Container_Free(sub->child);
+            ItemObject_FreeToPool(sub->child);
             sub->child = 0;
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
@@ -523,7 +523,7 @@ void NebanebaOilItem_Update(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, mtx, mtx);
         Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
         Mtx44_Translate(mtx, mtx, self->position);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mtx);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, mtx);
     }
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;

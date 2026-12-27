@@ -14,7 +14,7 @@ float AngleStepForward_OrSnap(float current, float target, float step);
 float AngleStepTowards_Shortest(float cur, float target, float step);
 float BuildOrientationFromYaw(float yaw);
 float FAbs_FloatAsDouble(float x);
-void GetSpawnPosition(Vec *out, float x, float y, float z);
+void Vec3_Set(Vec *out, float x, float y, float z);
 void Matrix4_Copy(float dst[4][4], float src[4][4]);
 void Matrix4_Identity(float m[4][4]);
 void Matrix4_Multiply(float out[4][4], float left[4][4], float right[4][4]);

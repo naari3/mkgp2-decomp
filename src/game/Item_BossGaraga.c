@@ -55,7 +55,7 @@ static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -159,7 +159,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
         w = sub->u14.t;
         self->rotation.y =
             self->rotation.y * (1.0f - w) + w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
-        Item_DecayVelocityScalar(self, KartFxParam_GetConst1p5(sub->target));
+        Item_EaseScale(self, KartFxParam_GetConst1p5(sub->target));
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
             if (!(fl->mask & 0x400000000ULL)) {
@@ -172,7 +172,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
                 sub->fx = 0;
                 Mtx44_GetTranslation_RowMajor(&t3, KartDriver_GetKartRootMtx(sub->target));
                 Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
-                GetSpawnPosition(&sub->vel, 0.0f, 1.0f, 1.0f);
+                Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
                 Vec2_RotateY(&sub->vel, &sub->vel, BuildOrientationFromYaw(3.141592f + self->rotation.y));
                 self->step = 2;
                 self->subStep = 0;
@@ -275,7 +275,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
         break;
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
 }
 
 #include "game/ItemAlias.h"
@@ -338,7 +338,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
         RaceVoice_OnItemMove(&self->position);
-        Item_DecayVelocityScalar(self, 3.0f);
+        Item_EaseScale(self, 3.0f);
         switch (ItemCollision_Check(self)) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),

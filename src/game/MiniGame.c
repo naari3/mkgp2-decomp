@@ -1,7 +1,7 @@
 /*
  * Mini-game setup (.text 0x80122BB0..0x8012347C): the per-course tables and
  * their lookups, the mini-game base class clCGame, the factory
- * MiniGame_CreateByCourseid and the timer lookup. One translation unit: its
+ * MiniGame_CreateByCupId and the timer lookup. One translation unit: its
  * static initializer (__sinit_MiniGame_c, the last function) fills the last entry of
  * the 24 step tables, which sit between the first and the second pointer
  * table of this file's .data.
@@ -524,7 +524,7 @@ extern "C" int IsUraCourseFromSubMode(void) {
     return g_roundIndex > 3 ? 1 : 0;
 }
 
-void *MiniGame_CreateByCourseid(void) {
+void *MiniGame_CreateByCupId(void) {
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
 

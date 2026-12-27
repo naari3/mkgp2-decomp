@@ -111,7 +111,7 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
  * owning kart's motion, and fades out after 30 frames. */
 
 #include "game/Mtx_TransposeToMtx44.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/byvalue/Mtx44_Translate.h"
 
 void ShellPilePiece_Tick(ItemObject *self)
@@ -174,7 +174,7 @@ void ShellPilePiece_Tick(ItemObject *self)
     if (w->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
             return;
         }
     }
@@ -193,7 +193,7 @@ void ShellPilePiece_Tick(ItemObject *self)
     Matrix4_PreMultiplyRotX(0.005235987f * w->u14.spin, m, m);
     Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
     Mtx44_Translate(m, m, self->position);
-    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     ItemObject_TickTimers(w->timers);
 }
 
@@ -274,7 +274,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
             Matrix4_Identity(scale);
             Mtx44_Scale_Uniform(cfg->scale, scale, scale);
             Matrix4_Multiply(m, scale, m);
-            DbgScene_CopyMatrix3x4Transpose(e->sprite.matrix, m);
+            Mtx_TransposeFromMtx44(e->sprite.matrix, m);
             Vec3_Subtract_DestFirst(&e->velocity, &e->position, &center);
             e->scale = item->scale;
             ((ItemWorkCommon *)e->work)->target = owner->target;
@@ -284,14 +284,14 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
         fx = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &item->position);
-            GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
+            Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             fx->flags[0] = 0;
             fx->flags[1] = 3;
             fx->flags[2] = 0;
             fx->driver = owner->target;
-            GetSpawnPosition(&fx->offset, 1.0f, 1.0f, 1.0f);
+            Vec3_Set(&fx->offset, 1.0f, 1.0f, 1.0f);
             fx->flags[3] = 0;
         }
     }

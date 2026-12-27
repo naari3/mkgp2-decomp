@@ -45,7 +45,7 @@ struct InputManager;
 void SetSyncTarget(int id);
 #include "game/clsound/ClSound.h"
 #include "game/UISeHelpers.h"
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 #include "game/ItemTables.h"
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 #include "game/types/ItemClassColor.h"
@@ -330,7 +330,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
         Draw2D_TextF1Alpha(layer, 366.0f+x, rowOrigin.y, alpha, "1/5");
         Draw2D_TextF0Alpha(layer, 436.0f+x, 114.0f+y, alpha, "ページ");
     }
-    const char *texture = GetTextureByIdAndLang(0x46,-1);
+    const char *texture = GetLangText(0x46,-1);
     Draw2D_TextF0Alpha(layer, 30.0f+x, tp.y=156.0f+y, alpha, texture);
     texture = Chara_GetName(this->character,-1);
     Draw2D_TextF1Alpha(layer, 34.0f+x, nameY=184.0f+y, alpha, texture);
@@ -341,12 +341,12 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     this->driver->SetAlpha(alpha);
     this->driver->Animate();
     PreviewModel_Queue(this->driver,layer);
-    texture=GetTextureByIdAndLang(0x44,-1);
+    texture=GetLangText(0x44,-1);
     imageX=268.0f+x;
     Draw2D_TextF0Alpha(layer,imageX,tp.y,alpha,texture);
     nameX=388.0f+x;
     Draw2D_WTextF1Alpha(layer,nameX,152.0f+y,alpha,this->player->name);
-    Draw2D_TextF0Alpha(layer,imageX,188.0f+y,alpha,GetTextureByIdAndLang(0x45,-1));
+    Draw2D_TextF0Alpha(layer,imageX,188.0f+y,alpha,GetLangText(0x45,-1));
     clRankLog *global=RankLog_Get();
     title="";
     if (global) title=get_title_name_global(global);
@@ -354,10 +354,10 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
         Draw2D_TextF1ScaledAlpha(layer,nameX,nameY,1.0f,1.0f,alpha,title);
     else
         Draw2D_TextF1ScaledAlpha(layer,nameX,nameY,0.9f,1.0f,alpha,title);
-    Draw2D_TextF0Alpha(layer,imageX,220.0f+y,alpha,GetTextureByIdAndLang(0x48,-1));
+    Draw2D_TextF0Alpha(layer,imageX,220.0f+y,alpha,GetLangText(0x48,-1));
     count=this->player->playsLeft-1;
     count=count & (((unsigned int)count >> 31)-1);
-    Draw2D_TextF1Alpha(layer,nameX,216.0f+y,alpha,GetTextureByIdAndLang(0x49,-1),count);
+    Draw2D_TextF1Alpha(layer,nameX,216.0f+y,alpha,GetLangText(0x49,-1),count);
     rowOrigin.x=435.0f+x;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f+y, alpha, 0x643, 0);
     if (this->camera) {
@@ -382,7 +382,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
             Draw2D_SpriteAlpha(layer, rowOrigin.x+*positions, rowOrigin.y, alpha, 0x671+i, 0);
     }
     if(this->fade50<60.0f) {
-        texture=GetTextureByIdAndLang(0x4B,-1);
+        texture=GetLangText(0x4B,-1);
         Draw2D_TextF0RGBA(layer,428.0f+x,rowY,1.0f,0.0f,0.0f,alpha,texture);
     } else if(isEnglishVersion()==0)
         Draw2D_TextF0Alpha(layer,428.0f+x,rowY,alpha,"音量を変更できます。");
@@ -755,11 +755,11 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
                 if (isEnglishVersion() == 1) {
                     Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by,
                                 alpha,
-                                GetTextureByIdAndLang(0x39, -1));
+                                GetLangText(0x39, -1));
                 } else {
                     Draw2D_TextF0Alpha(layer, px - 10.0f, 32.0f + by,
                                 alpha,
-                                GetTextureByIdAndLang(0x39, -1));
+                                GetLangText(0x39, -1));
                 }
             }
             dy = 48.0f + by;

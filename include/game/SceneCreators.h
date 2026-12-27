@@ -20,7 +20,7 @@ struct FlowObject *GameMode_CharacterSelect_Ctor(void);
 struct FlowObject *GameMode_DispatchSceneInit(void);
 struct FlowObject *GameMode_StageSelect_Ctor(void);
 struct FlowObject *GameMode_Title_Ctor(void);
-struct FlowObject *MiniGame_CreateByCourseid(void);
+struct FlowObject *MiniGame_CreateByCupId(void);
 struct FlowObject *OpenFullServiceMenu(void);
 struct FlowObject *VolumeCalibration_Ctor(void);
 struct FlowObject *VSModeIntro_Ctor(void);

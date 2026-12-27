@@ -51,7 +51,7 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
-        Item_DecayVelocityScalar(self, 3.0f);
+        Item_EaseScale(self, 3.0f);
         Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
@@ -70,7 +70,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
         if (e) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
             Vec2_RotateY(&e->vel, &e->vel,
                          BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) +
@@ -80,7 +80,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
     e = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
-        GetSpawnPosition(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
+        Vec3_Set(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
     }
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;
@@ -106,7 +106,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -121,7 +121,7 @@ static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
         if (e) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->driver = sub->target;
@@ -164,7 +164,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_AccelForClass(self, 12.0f, 17.0f);
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:
@@ -276,7 +276,7 @@ void Item_Tick_PumpShot(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_Move(self);
@@ -287,7 +287,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
 
 #include "game/AnimState.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void *kart, int flag, float yaw, float cone, float radius) { return FindNearestDriverWithinConeAndRadius(&pos, kart, flag, yaw, cone, radius); }
@@ -327,7 +327,7 @@ static inline void PlaceAtNozzle(unsigned char *fx, ItemObject *self)
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
-    DbgScene_CopyMatrix3x4Transpose(fx + 0x48, m);
+    Mtx_TransposeFromMtx44(fx + 0x48, m);
 }
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
@@ -438,7 +438,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         Mtx44_Lerp(m, m, prev, sub->mount);
     }
     if (sub->child != 0) {
-        DbgScene_CopyMatrix3x4Transpose(sub->child->sprite.matrix, m);
+        Mtx_TransposeFromMtx44(sub->child->sprite.matrix, m);
         it = sub->child;
         Mtx44_GetTranslation_RowMajor(&it->position, it->sprite.matrix);
         sub->child->sprite.animated = self->sprite.animated;
@@ -446,7 +446,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     }
 
     self->scale = Mtx44_GetZAxisScale(m);
-    GetSpawnPosition(&self->position, 0.0f, 1.0f, 0.0f);
+    Vec3_Set(&self->position, 0.0f, 1.0f, 0.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
     self->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
@@ -458,7 +458,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     Matrix4_PreMultiplyRotX(self->rotation.x, r, r);
     Matrix4_PreMultiplyRotY(self->rotation.y, r, r);
     Mtx44_Translate(r, r, self->position);
-    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, r);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, r);
 
     /* The target tests both pointers as integers and loads them again below. */
     if (self->sprite.anim == 1 && *(unsigned int *)&sub->animA != 0 && *(unsigned int *)&sub->animB != 0) {
@@ -532,7 +532,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
     Matrix4_PreMultiplyRotY(1.570796f, m0, m0);
     Mtx_TransposeToMtx44(m1, self->sprite.matrix);
     Matrix4_Multiply(m1, m0, m1);
-    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m1);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
@@ -617,9 +617,9 @@ void Item_Tick_Pump(ItemObject *self)
             AnimStatePool_Free(sub->animB);
         }
         if (sub->child) {
-            SpriteSlot_Container_Free(sub->child);
+            ItemObject_FreeToPool(sub->child);
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     ItemObject_TickTimers(sub->timers);

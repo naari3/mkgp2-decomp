@@ -27,7 +27,7 @@
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)
 {
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
         Item_Finish(self);
@@ -43,7 +43,7 @@ static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -79,7 +79,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         break;
     }
     self->velocity.y = -1.0f;
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:

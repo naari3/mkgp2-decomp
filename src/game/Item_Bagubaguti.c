@@ -25,7 +25,7 @@
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
     int landed;
-    Item_DecayVelocityScalar(self, 2.4f);
+    Item_EaseScale(self, 2.4f);
     if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
@@ -87,7 +87,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     self->velocity.y += -0.1f;
-    Item_DecayVelocityScalar(self, 2.4f);
+    Item_EaseScale(self, 2.4f);
     if (sub->seCh < 0) {
         sub->seCh = SoundMgr_CountActiveSEInstances(0xD2);
         if (sub->seCh >= 0) {

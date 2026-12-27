@@ -151,7 +151,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             return;
         }
 
-        Item_DecayVelocityScalar(ITEM(sub, i), 2.5f);
+        Item_EaseScale(ITEM(sub, i), 2.5f);
         ITEM(sub, i)->velocity.x *= 0.95f;
         ITEM(sub, i)->velocity.z *= 0.95f;
         ITEM(sub, i)->velocity.y += -0.1f;
@@ -164,7 +164,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             Vec3_Copy(&tgt, &ITEM(sub, i - 1)->position);
         } else {
             Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
-            GetSpawnPosition(&tgt, 0.0f, 0.0f, -3.0f);
+            Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
             {
                 Vec v = tgt;
                 Mtx44_TransformVec3(&tgt, m, &v);
@@ -319,11 +319,11 @@ void Item_Tick_BananaTrain(ItemObject *self)
     case ITEM_STATE_DONE:
         for (i = 0; i < 3; i++) {
             if (ITEM(sub, i) != 0) {
-                SpriteSlot_Container_Free(ITEM(sub, i));
+                ItemObject_FreeToPool(ITEM(sub, i));
             }
             ITEM(sub, i) = 0;
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
 

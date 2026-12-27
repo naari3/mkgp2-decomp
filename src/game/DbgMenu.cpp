@@ -742,7 +742,7 @@ static inline struct clItemBoxManager *ItemBoxMan(void)
 
 static inline void OrbitOffset(Vec3 *v, clHidaka_test02 *self, float d)
 {
-    GetSpawnPosition(v, 0.0f, 0.0f, d);
+    Vec3_Set(v, 0.0f, 0.0f, d);
     Vec2_RotateX(v, v, self->pitch);
     Vec2_RotateY(v, v, self->yaw);
 }

@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
-void SpriteSlot_Container_Free(struct ItemObject *self);
+void ItemObject_FreeToPool(struct ItemObject *self);
 #ifdef __cplusplus
 }
 #endif
@@ -19,7 +19,7 @@ void SpriteSlot_Container_Free(struct ItemObject *self);
 static inline void Item_Dispose(ItemObject *item)
 {
     ItemObject_DecrementCategoryBudget(item);
-    SpriteSlot_Container_Free(item);
+    ItemObject_FreeToPool(item);
 }
 
 #endif /* GAME_ITEMDISPOSE_H */

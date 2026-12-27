@@ -72,14 +72,14 @@ inline CardEntry::CardEntry(unsigned char items)
     const float *pSp = &g_cardEntryCaptionSpacing[isEnglishVersion()];
     TextNode *n;
 
-    n = new TextNode(*pX, 100.0f, (const unsigned short *)GetTextureByIdAndLang(0x87, -1));
+    n = new TextNode(*pX, 100.0f, (const unsigned short *)GetLangText(0x87, -1));
     n->layer = 4;
     n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     n->SetSpacing((int)*pSp);
     n->scale = *pScale;
     nodes.push_back(n);
 
-    n = new TextNode(*pX, 126.0f, (const unsigned short *)GetTextureByIdAndLang(0x88, -1));
+    n = new TextNode(*pX, 126.0f, (const unsigned short *)GetLangText(0x88, -1));
     n->layer = 4;
     n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     n->SetSpacing((int)*pSp);
@@ -96,7 +96,7 @@ inline CardEntry::CardEntry(unsigned char items)
         list->push_back(n);
     }
 
-    n = new TextNode(*pX, 152.0f, (const unsigned short *)GetTextureByIdAndLang(0x89, -1));
+    n = new TextNode(*pX, 152.0f, (const unsigned short *)GetLangText(0x89, -1));
     n->layer = 4;
     n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     n->SetSpacing((int)*pSp);
@@ -191,7 +191,7 @@ static inline bool CardEntry_EjectDone(CardEntry *self) {
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
         break;
     case CARDRW_CARD_EMPTY:
-        self->errTex = GetTextureByIdAndLang(CARDERRTEX_CARD_EMPTY, -1);
+        self->errTex = GetLangText(CARDERRTEX_CARD_EMPTY, -1);
         self->state = CardEntry::STATE_ERROR;
         break;
     case CARDRW_ERR_EJECT_JAM:

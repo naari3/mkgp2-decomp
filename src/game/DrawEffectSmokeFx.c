@@ -239,7 +239,7 @@ void Effect_SmokeRing3_Update(DrawEffect *effect) {
         if (child) {
             SmokeVec angles = { { 0.0f, 2.0943947f, 4.1887894f } };
             SmokeVec tilts = { { -0.34906578f, 0.0f, 0.34906578f } };
-            GetSpawnPosition(&child->pos, 0.0f, 0.0f, 5.0f);
+            Vec3_Set(&child->pos, 0.0f, 0.0f, 5.0f);
             Vec2_RotateY(&group->children[i]->pos, &group->children[i]->pos, group->turn.yaw + angles.v[i]);
             Vec2_RotateX(&group->children[i]->pos, &group->children[i]->pos, tilts.v[i]);
             Vec3_Add_DestFirst(&group->children[i]->pos, &effect->pos, &group->children[i]->pos);
@@ -396,7 +396,7 @@ void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, void *source,
                     break;
                 }
                 child = ring->children[i];
-                GetSpawnPosition(&temp, 0.0f, 0.0f, 4.0f);
+                Vec3_Set(&temp, 0.0f, 0.0f, 4.0f);
                 Vec3_Scale(effect->scale, &temp, &temp);
                 Vec2_RotateX(&temp, &temp, tilt);
                 Vec2_RotateY(&temp, &temp, orientation);
@@ -453,7 +453,7 @@ void Effect_KartGlow_Update(DrawEffect *self)
 
     if (self->driver != 0) {
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->driver));
-        GetSpawnPosition(&self->pos, 0.0f, 8.0f, 8.0f);
+        Vec3_Set(&self->pos, 0.0f, 8.0f, 8.0f);
         Vec2_RotateY(&self->pos, &self->pos, self->turn.yaw);
         tmp = self->pos;
         Mtx44_TransformVec3(&self->pos, m, &tmp);
@@ -512,7 +512,7 @@ void Effect_SmokeCloud_Update(DrawEffect *e)
                     p->vel.z = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + p->vel.z;
                     p->slot.visible = 0;
                     p->slot.alpha = 1.0f;
-                    GetSpawnPosition(&p->slot.color, 1.0f, 0.3f, 0.5f);
+                    Vec3_Set(&p->slot.color, 1.0f, 0.3f, 0.5f);
                     p->offset.x = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
                     p->offset.y = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
                     p->offset.z = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
@@ -694,7 +694,7 @@ void EffectVfx4E_TextSplash_Tick(DrawEffect *self)
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
-        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&self->offset, 0.0f, 0.0f, 0.0f);
         self->splash.t = 0.0f;
         SoundMgr_PlaySE_Positional(0x8F, self->pos, 0);
         self->state++;
@@ -765,7 +765,7 @@ void EffectVfx4E_TextSplash_Tick(DrawEffect *self)
         Matrix4_PreMultiplyRotZ(self->rot.z, m, m);
         Matrix4_PreMultiplyRotX(self->rot.x, m, m);
         Mtx44_Translate(m, m, self->pos);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
+        Mtx_TransposeFromMtx44(self->slot.mtx, m);
     }
     DrawEffect_TickTimers(self->timers);
 }
@@ -978,7 +978,7 @@ void EffectVfx88_DustHelix_Tick(DrawEffect *self)
         self->rot.y = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         self->tumble.spinX = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
         self->tumble.spinY = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
+        Vec3_Set(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
         Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
         if (self->driver != 0) {
             Mtx44_GetTranslation_RowMajor(&self->offset, KartDriver_GetKartRootMtx(self->driver));

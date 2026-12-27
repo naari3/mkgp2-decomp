@@ -42,7 +42,7 @@ static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -88,7 +88,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
     if (self->mode == 9) {
         self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
 }
 
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
@@ -135,7 +135,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
 
-        Item_DecayVelocityScalar(self, 3.0f);
+        Item_EaseScale(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT: {

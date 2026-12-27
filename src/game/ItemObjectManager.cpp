@@ -70,12 +70,12 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     if (item->hitPriority == 1 || item->hitPriority == 2 || item->hitPriority == 3) {
         item->hitState = ITEMHIT_HIT;
         item->hitSource = ITEMHIT_SRC_KART;
-        GetSpawnPosition(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
+        Vec3_Set(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
         item->hitBy = this;
     } else if (item->hitPriority == 4) {
         this->hitState = ITEMHIT_HIT;
         this->hitSource = ITEMHIT_SRC_ITEM;
-        GetSpawnPosition(&this->hitImpulse, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&this->hitImpulse, 0.0f, 0.0f, 0.0f);
     }
 }
 
@@ -211,7 +211,7 @@ ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind)
 /* ---- SpriteSlot_Container_Free.c ---- */
 #include "game/ItemObjectPool.h"
 
-void SpriteSlot_Container_Free(ItemObject *item)
+void ItemObject_FreeToPool(ItemObject *item)
 {
     if (item != 0) {
         ItemPool_Release(item);
@@ -307,7 +307,7 @@ extern "C" {
 #include "game/types/ItemObjectManager.h"
 #include "game/ItemGroundProbe.h"
 
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/byvalue/Item_ProbeForwardGroundPitch.h"
 #include "game/byvalue/Item_ProbeLateralGroundPitch.h"
 #include "game/byvalue/Mtx44_Translate.h"
@@ -344,7 +344,7 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     Matrix4_PreMultiplyRotZ(lat, m, m);
     Matrix4_PreMultiplyRotX(fwd, m, m);
     Mtx44_Translate(m, m, slot->center);
-    DbgScene_CopyMatrix3x4Transpose(mtx, m);
+    Mtx_TransposeFromMtx44(mtx, m);
     Object_DriveAnimMatrix(mgr->shadowObj);
     Object_SetColorRGBA(mgr->shadowObj, 0, 0.0f, 0.0f, 0.0f, alpha * (0.5f * slot->sprite.alpha));
     Object_RenderJObjTree(mgr->shadowObj, 7);

@@ -252,7 +252,7 @@ void HandOverItem_Tick(ItemObject *self)
     case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         sub->driver->noItems = 0;
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_PlaceSprite(self);

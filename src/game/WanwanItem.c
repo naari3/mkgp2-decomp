@@ -15,7 +15,7 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         work->u14.tether = 0.0f;
         work->u18.tetherScale = self->scale;
@@ -50,7 +50,7 @@ static float TipForward(float x)
 
 static void Slow(ItemObject *self)
 {
-    Item_DecayVelocityScalar(self, 1.5f);
+    Item_EaseScale(self, 1.5f);
 }
 
 static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
@@ -237,7 +237,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, 0.087266445f);
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
-        Item_DecayVelocityScalar(self, 1.5f);
+        Item_EaseScale(self, 1.5f);
         if (self->sprite.anim == 1 && self->sprite.state == 1) {
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
@@ -258,7 +258,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                     } else {
                         ang = BuildOrientationFromYaw(0.785398f + work->u14.angle);
                     }
-                    GetSpawnPosition(p, 0.0f, 0.0f, 100.0f);
+                    Vec3_Set(p, 0.0f, 0.0f, 100.0f);
                     Vec2_RotateY(p, p, ang);
                     Vec3_Add_DestFirst(p, p, &self->position);
                     rayTo = *p;
@@ -272,7 +272,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 lerpA = probes[0];
                 Vec3_Lerp(&mid, &lerpA, &lerpB, 0.5f);
                 work->u14.angle = Vec3_HorizontalYawTo(&self->position, &mid);
-                GetSpawnPosition(&ahead, 0.0f, 0.0f, 100.0f);
+                Vec3_Set(&ahead, 0.0f, 0.0f, 100.0f);
                 Vec2_RotateY(&ahead, &ahead, work->u14.angle);
                 Vec3_Add_DestFirst(&ahead, &ahead, &self->position);
                 rayTo2 = ahead;
@@ -284,7 +284,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                         } else {
                             ang = BuildOrientationFromYaw(1.570796f + work->u14.angle);
                         }
-                        GetSpawnPosition(&side, 0.0f, 0.0f, 100.0f);
+                        Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
                         Vec2_RotateY(&side, &side, ang);
                         Vec3_Add_DestFirst(&side, &side, &self->position);
                         rayTo3 = side;
@@ -467,7 +467,7 @@ void WanwanItem_Tick(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
 

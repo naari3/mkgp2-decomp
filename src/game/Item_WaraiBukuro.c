@@ -81,7 +81,7 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &w->offset, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -144,7 +144,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 4);
-            GetSpawnPosition(&self->rotation, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&self->rotation, 0.0f, 0.0f, 0.0f);
             Mtx44_Inverse_GaussJordan(inv, m);
             Mtx44_TransformVec3(&w->offset, inv, self->position);
             w->u14.angle = 0.0f;
@@ -170,7 +170,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
             if (m0) {
                 Vec3_ScaleXZ(&w->offset, &w->offset, (1.0f / m0) * mag);
             } else {
-                GetSpawnPosition(&w->offset, 0.0f, w->offset.y, mag);
+                Vec3_Set(&w->offset, 0.0f, w->offset.y, mag);
             }
             y0 = Vec3_ToYaw(&w->offset);
             t = w->t;
@@ -242,7 +242,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * (float)sin(w->u14.angle));
         rot.y += 4.0f * FAbs_FloatAsDouble((float)cos(w->u14.angle)) + -4.0f;
         Mtx44_TransformVec3(&self->position, m, rot);
-        GetSpawnPosition(&fw, 0.0f, 0.0f, -10.0f);
+        Vec3_Set(&fw, 0.0f, 0.0f, -10.0f);
         Mtx44_TransformVec3(&fw, m, fw);
         self->rotation.y = Vec3_HorizontalYawTo(&self->position, &fw);
         if (boost && w->timers[1] == 0) {
@@ -255,7 +255,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->timers[0] = 10;
-            GetSpawnPosition(&w->vel, 0.0f, 2.0f, -1.0f);
+            Vec3_Set(&w->vel, 0.0f, 2.0f, -1.0f);
             Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 0.0f);
@@ -278,7 +278,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     }
-    Item_DecayVelocityScalar(self, 0.8f * KartFxParam_GetConst1p5(w->target));
+    Item_EaseScale(self, 0.8f * KartFxParam_GetConst1p5(w->target));
     if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
         self->sprite.animated = 0;
     } else {
@@ -414,7 +414,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_DecayVelocityScalar(self, 1.0f);
+        Item_EaseScale(self, 1.0f);
         switch (ItemCollision_Check(self)) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),

@@ -121,7 +121,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    Item_DecayVelocityScalar(self, 0.8f);
+    Item_EaseScale(self, 0.8f);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
@@ -205,7 +205,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
         }
         sub->fx = 0;
         sub->driver->noItems = 0;
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
 

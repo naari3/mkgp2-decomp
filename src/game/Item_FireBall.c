@@ -30,7 +30,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
                 e->variant = 4;
             }
             Vec3_Copy(&e->pos, &src->position);
-            GetSpawnPosition(&dir, 0.0f, 0.0f,
+            Vec3_Set(&dir, 0.0f, 0.0f,
                              1.5f * Rand_RangeFloat(0.8f, 1.2f));
             switch (type) {
             case 0:
@@ -47,7 +47,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
                              BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
                 break;
             case 6:
-                GetSpawnPosition(&dir, 0.0f, 0.0f, 0.0f);
+                Vec3_Set(&dir, 0.0f, 0.0f, 0.0f);
                 break;
             }
             Vec3_Copy(&e->vel, &dir);
@@ -92,7 +92,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.2f);
+    Item_EaseScale(self, 1.2f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -151,7 +151,7 @@ static void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
         self->position.y += self->velocity.y;
     }
     self->velocity.y += -0.5f;
-    Item_DecayVelocityScalar(self, 1.2f);
+    Item_EaseScale(self, 1.2f);
 }
 
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
@@ -216,7 +216,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     w->fx->variant = 3;
                     break;
                 }
-                GetSpawnPosition(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
+                Vec3_Set(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
             }
             SoundMgr_PlaySE_Positional(0xA9, self->position, 0);
             self->subStep++;
@@ -233,7 +233,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             }
             break;
         }
-        Item_DecayVelocityScalar(self, 1.2f);
+        Item_EaseScale(self, 1.2f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
@@ -342,7 +342,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
 static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { SpriteSlot_SetPositionFromVec(slot, &pos); }
 #define SpriteSlot_SetPositionFromVec SpriteSlot_SetPositionFromVec_ByValue
 #include "game/Mtx_TransposeToMtx44.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/ItemDispose.h"
 
 static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
@@ -382,7 +382,7 @@ static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
     Mtx44_GetTranslation_RowMajor(&tp, KartDriver_GetKartRootMtx(w->target));
     Vec3_Add_DestFirst(&self->position, &tp, &w->offset);
-    Item_DecayVelocityScalar(self, 1.2f);
+    Item_EaseScale(self, 1.2f);
 }
 
 void Item_Tick_FireBall(ItemObject *self)
@@ -458,7 +458,7 @@ void Item_Tick_FireBall(ItemObject *self)
         Matrix4_Identity(mB);
         Mtx44_Scale_Uniform(s, mB, mB);
         Matrix4_Multiply(mA, mB, mA);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mA);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, mA);
     }
     if (w->fx != 0) {
         Vec3_Copy(&w->fx->pos, &self->position);

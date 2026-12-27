@@ -38,11 +38,11 @@ void KartImpactRingItem_Update(ItemObject *self)
             w->u14.t = 1.0f;
         }
         self->scale = 5.0f * (4.0f * (9.0f * w->u14.t));
-        GetSpawnPosition(&self->position, 0.0f, 0.0f, 75.0f);
+        Vec3_Set(&self->position, 0.0f, 0.0f, 75.0f);
         Vec3_Scale(w->u14.t, &self->position, &self->position);
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
-        DbgScene_CopyMatrix3x4Transpose(m34, w->mtx);
+        Mtx_TransposeFromMtx44(m34, w->mtx);
         DrawEffect_KartImpactRing_SpawnFromVfx(w->fx, m34);
         Item_PropagateHitToDriversInRadius(self, w->driver);
         if (w->launch) {
@@ -55,7 +55,7 @@ void KartImpactRingItem_Update(ItemObject *self)
     }
     case ITEM_STATE_DONE:
         DrawEffect_FreeAndClear(&w->fx);
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     DrawEffect_TickTimers(w->timers);

@@ -4,7 +4,7 @@
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/Mtx_TransposeToMtx44.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -40,7 +40,7 @@ static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
@@ -61,7 +61,7 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
@@ -78,7 +78,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
         self->step++;
     case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
@@ -135,7 +135,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     v.z = 10.0f * (float)sin(sub->u14.angle);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
     Mtx44_TransformVec3(&self->position, m, v);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 #include "game/ItemObjectManager.h"
@@ -166,7 +166,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     switch (ItemCollision_Check(self)) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), 0x94, 0);
@@ -353,7 +353,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     Matrix4_PreMultiplyRotX(pitch, m.m, m.m);
     Matrix4_PreMultiplyRotY(yaw, m.m, m.m);
     Mtx44_Translate(m.m, m.m, self->position);
-    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m.m);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m.m);
     if (sub->fx != 0) {
         Vec3_Copy(&sub->fx->pos, &self->position);
         Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);

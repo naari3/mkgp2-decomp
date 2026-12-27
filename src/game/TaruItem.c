@@ -3,7 +3,7 @@
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
@@ -58,7 +58,7 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         state->u14.tether = 0.0f;
         state->u18.tetherScale = item->scale;
@@ -99,7 +99,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
     } else {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
         Vec3_Add_DestFirst(&item->position, &base, &state->vel);
-        Item_DecayVelocityScalar(item, 5.0f);
+        Item_EaseScale(item, 5.0f);
         item->rotation.x = BuildOrientationFromYaw(0.26179934f + item->rotation.x);
     }
 }
@@ -136,7 +136,7 @@ void TaruItem_OnGroundDriftTick_37(ItemObject *self, ItemWorkCommon *sub)
     Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-    Item_DecayVelocityScalar(self, 5.0f);
+    Item_EaseScale(self, 5.0f);
     if (Item_CheckWallCollision(self, &normal, 0)) {
         Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
     }
@@ -247,7 +247,7 @@ void TaruItem_Tick_HeldAndHoming_37(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-        Item_DecayVelocityScalar(self, 5.0f);
+        Item_EaseScale(self, 5.0f);
         collision = ItemCollision_Check(self);
         switch (collision) {
         case ITEMCOLL_HIT:
@@ -287,7 +287,7 @@ void TaruItem_Tick_HeldAndHoming_37(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             TaruItem_StopRollSE(sub);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
@@ -300,7 +300,7 @@ void TaruItem_Tick_HeldAndHoming_37(ItemObject *self, ItemWorkCommon *sub)
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);
             } else {
                 Item_HitOff(self);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+                Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
                 TaruItem_StopRollSE(sub);
                 Item_React(self, ITEM_REACT_WALL);
                 return;
@@ -402,7 +402,7 @@ void TaruItem_Dispatch_37(ItemObject *item)
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         Mtx44_Translate(matrix, matrix, item->position);
-        DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
+        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
     ItemObject_TickTimers(state->timers);
 }

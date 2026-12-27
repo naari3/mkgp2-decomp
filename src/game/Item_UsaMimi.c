@@ -27,7 +27,7 @@ static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
@@ -78,7 +78,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 #include "game/DrawEffectSpriteFx.h"
@@ -90,7 +90,7 @@ extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject 
 
 static inline void SetForward(void *p, float z)
 {
-    GetSpawnPosition(p, 0.0f, 0.0f, z);
+    Vec3_Set(p, 0.0f, 0.0f, z);
 }
 
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
@@ -125,7 +125,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
                     e->flags[1] = 1;
                     e->driver = sub->target;
                     e->flags[2] = 1;
-                    GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
+                    Vec3_Set(&e->offset, 1.0f, 1.0f, 1.0f);
                     e->flags[3] = 1;
                 }
             }
@@ -145,7 +145,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
     Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->vel);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 #include "game/ItemAlias.h"
@@ -178,7 +178,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:
@@ -245,7 +245,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_React(self, ITEM_REACT_TIMEOUT);
 }
 
-extern void SpriteSlot_Container_Free(ItemObject *self); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
+extern void ItemObject_FreeToPool(ItemObject *self); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 
 void Item_Tick_UsaMimi(ItemObject *self)
 {

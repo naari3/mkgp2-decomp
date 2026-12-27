@@ -22,7 +22,7 @@ enum CcClass {
 
 /* g_cupId. 1-8: the stages, named after the clMapEffect class each one
  * creates (mapeffect.cpp); 9-16: their challenge games, after the clCGame
- * class MiniGame_CreateByCourseid creates. "MARIO STAGE", "DK STAGE",
+ * class MiniGame_CreateByCupId creates. "MARIO STAGE", "DK STAGE",
  * "WARIO STAGE", "PAC-MAN STAGE", "BOWSER STAGE" and "RAINBOW STAGE" are
  * the menu names of 1-6. */
 enum CupId {

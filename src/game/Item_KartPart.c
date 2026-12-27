@@ -42,7 +42,7 @@ extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/SoundMgr_SE.h"
 #include "game/byvalue/Mtx44_Translate.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
@@ -74,7 +74,7 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->flags[0] = 1;
@@ -124,7 +124,7 @@ static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -179,7 +179,7 @@ static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
     }
     Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(w->target));
     Vec3_Add_DestFirst(&self->position, &p, &w->offset);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
@@ -216,7 +216,7 @@ static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
         self->position.y = self->position.y + (gy - w->u18.groundY);
         w->u18.groundY = gy;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
@@ -285,7 +285,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             break;
         }
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
@@ -437,7 +437,7 @@ void Item_Tick_KartPart(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
     if (self->kind == ITEM_DEKATIBI_TIYA) {
         if (self->sprite.anim != 1) {
@@ -463,7 +463,7 @@ void Item_Tick_KartPart(ItemObject *self)
         Matrix4_Identity(mB);
         Mtx44_Scale_PerAxis(mB, mB, scale.x, scale.y, scale.z);
         Matrix4_Multiply(mA, mB, mA);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mA);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, mA);
     }
     SpriteSlot_TickAnim(&self->sprite);
     switch (self->kind) {

@@ -88,7 +88,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         case ITEM_STEP_RUN:
             break;
         }
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
@@ -126,7 +126,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         } else if (ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             Item_HitOff(self);
             SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
         }
         break;
     case ITEM_STATE_REACT:
@@ -157,7 +157,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             case ITEM_STEP_RUN:
                 break;
             }
-            Item_DecayVelocityScalar(self, 2.0f);
+            Item_EaseScale(self, 2.0f);
             if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.0f, 0.0f)) {
                 Item_Finish(self);
             }
@@ -168,7 +168,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_Move(self);

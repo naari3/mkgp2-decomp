@@ -29,7 +29,7 @@ static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 0.6f);
+    Item_EaseScale(self, 0.6f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -96,7 +96,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
     Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    Item_DecayVelocityScalar(self, 0.6f);
+    Item_EaseScale(self, 0.6f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {
@@ -161,7 +161,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        Item_DecayVelocityScalar(self, 0.6f);
+        Item_EaseScale(self, 0.6f);
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         hit = ItemCollision_Check(self);
         switch (hit) {
@@ -270,7 +270,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
         self->position.y = self->position.y + (gy - sub->u18.tetherScale);
         sub->u18.tetherScale = gy;
     }
-    Item_DecayVelocityScalar(self, 0.6f);
+    Item_EaseScale(self, 0.6f);
 }
 
 void Item_Tick_ItemFuuinMisile(ItemObject *self)

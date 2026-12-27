@@ -42,10 +42,10 @@ void DrawEffect_Splatter_Update(DrawEffect *self)
         e = DrawEffect_SpawnDirect(DrawEffect_SparkDescend_Update);
         if (e != 0) {
             yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;
-            GetSpawnPosition(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
+            Vec3_Set(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
             Vec2_RotateY(&e->pos, &e->pos, yaw);
             Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.5f, 1.5f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.5f, 1.5f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, -30.0f));
             Vec2_RotateY(&e->vel, &e->vel, yaw);
         }
@@ -201,7 +201,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
     switch (self->state) {
     case 0:
         VfxSlot_BindResourceEx(&self->slot, 0x12, 0);
-        GetSpawnPosition(&self->slot.color, 1.0f, 1.0f, 1.0f);
+        Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
         self->scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->scaled.grow = 1.0f;
         self->slot.alpha = 0.0f;
@@ -361,17 +361,17 @@ void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
         self->slot.alpha = 0.0f;
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         if (self->variant == 0) {
-            GetSpawnPosition(&self->slot.color, 0.6f, 0.6f, 0.7f);
+            Vec3_Set(&self->slot.color, 0.6f, 0.6f, 0.7f);
             self->sparkle.base = Rand_RangeFloat(1.5f, 2.5f);
-            GetSpawnPosition(&self->vel, 0.0f, Rand_RangeFloat(0.15f, 0.25f), Rand_RangeFloat(0.05f, 0.15f));
+            Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(0.15f, 0.25f), Rand_RangeFloat(0.05f, 0.15f));
             Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
             self->timers[0] = 600;
             self->sparkle.fadeStep = 0.02f;
             self->sparkle.peakAlpha = 0.3f;
         } else {
-            GetSpawnPosition(&self->slot.color, 0.9f, 0.9f, 1.0f);
+            Vec3_Set(&self->slot.color, 0.9f, 0.9f, 1.0f);
             self->sparkle.base = Rand_RangeFloat(30.0f, 45.0f);
-            GetSpawnPosition(&self->vel, 0.0f, 1.0f, Rand_RangeFloat(0.9f, 1.0f));
+            Vec3_Set(&self->vel, 0.0f, 1.0f, Rand_RangeFloat(0.9f, 1.0f));
             Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
             self->timers[0] = 500;
             self->sparkle.fadeStep = 0.01f;

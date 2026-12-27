@@ -76,8 +76,8 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state)
         break;
     case ITEM_STEP_RUN: break;
     }
-    if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
-    else Item_DecayVelocityScalar(item, 8.0f);
+    if (item->kind != ITEM_JUMBO_BANANA) Item_EaseScale(item, 2.5f);
+    else Item_EaseScale(item, 8.0f);
     if (Item_OrbitAnchorKart(item, &state->delta, state->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(item);
     }
@@ -154,8 +154,8 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
         break;
     }
     Vec3_Add_DestFirst(&item->position, &root, &state->offset);
-    if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
-    else Item_DecayVelocityScalar(item, 8.0f);
+    if (item->kind != ITEM_JUMBO_BANANA) Item_EaseScale(item, 2.5f);
+    else Item_EaseScale(item, 8.0f);
     if (FinalLapCoinJump_CheckActiveForObject(state->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
 }
@@ -190,8 +190,8 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
             return;
         }
     }
-    if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
-    else Item_DecayVelocityScalar(item, 8.0f);
+    if (item->kind != ITEM_JUMBO_BANANA) Item_EaseScale(item, 2.5f);
+    else Item_EaseScale(item, 8.0f);
     if (item->mode != ITEM_REACT_TIMEOUT) {
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
             item->position.y += height - state->u14.groundY;
@@ -394,9 +394,9 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             BananaTriple_SetIdleAnim(self);
         }
         if (self->kind != ITEM_JUMBO_BANANA) {
-            Item_DecayVelocityScalar(self, 2.5f);
+            Item_EaseScale(self, 2.5f);
         } else {
-            Item_DecayVelocityScalar(self, 8.0f);
+            Item_EaseScale(self, 8.0f);
         }
         result = ItemCollision_Check(self);
         switch (result) {
@@ -517,7 +517,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             if (self->kind != 0x35 && self->kind != 0x36) {
                 ItemObject_DecrementCategoryBudget(self);
             }
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
         }
         break;
     }
@@ -584,7 +584,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
             state->chained = 0;
         }
         if (item->kind != 0x35 && item->kind != 0x36) ItemObject_DecrementCategoryBudget(item);
-        SpriteSlot_Container_Free(item);
+        ItemObject_FreeToPool(item);
         return;
     }
     Item_Move(item);
@@ -595,7 +595,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         Mtx44_Translate(matrix, matrix, item->position);
-        DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
+        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
     SpriteSlot_TickAnim(&item->sprite);
     if (item->kind == ITEM_GOLD_BANANA) {

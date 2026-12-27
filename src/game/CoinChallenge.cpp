@@ -462,7 +462,7 @@ clCGameYI::clCGameYI() {
     awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
     int highRound=(g_roundIndex>=4) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound],1);
-    CourseObjects_Activate();
+    CoinSystem_RespawnWaitingCoins();
     if(!g_weatherSystem) g_weatherSystem=new WeatherSystem(1);
     SetResourceLoadingFlag(1);
 }

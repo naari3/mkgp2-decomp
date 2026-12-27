@@ -157,7 +157,7 @@ void VfxEffect_InitVariantAndResetPos(DrawEffect *self, unsigned char variant, f
 {
     if (self != 0) {
         self->variant = variant;
-        GetSpawnPosition(&self->slot.color, x, y, z);
+        Vec3_Set(&self->slot.color, x, y, z);
     }
 }
 
@@ -266,7 +266,7 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         effect->slot.visible = 0;
         effect->pulse.size = 0.8f * Rand_RangeFloat(0.8f, 1.2f);
         effect->pulse.t = 0.0f;
-        GetSpawnPosition(&effect->offset,
+        Vec3_Set(&effect->offset,
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f));
@@ -301,7 +301,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
         effect->slot.visible = 0;
         effect->twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->twinkle.phase = 0.0f;
-        GetSpawnPosition(&effect->offset,
+        Vec3_Set(&effect->offset,
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f));
@@ -398,7 +398,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         effect->piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
         if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
-        GetSpawnPosition(&effect->origin, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&effect->origin, 0.0f, 0.0f, 0.0f);
         effect->timers[0] = 15;
         effect->piece.pull = 1.0f;
         ++effect->state;

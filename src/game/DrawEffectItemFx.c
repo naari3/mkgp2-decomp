@@ -309,7 +309,7 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->offset);
         pitch = BuildOrientationFromYaw(Vec3_ToPitch(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
         yaw = BuildOrientationFromYaw(Vec3_ToYaw(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.7f, 1.3f));
+        Vec3_Set(&self->vel, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.7f, 1.3f));
         Vec2_RotateX(&self->vel, &self->vel, pitch);
         Vec2_RotateY(&self->vel, &self->vel, yaw);
         self->flash.t = 0.0f;
@@ -394,7 +394,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x8E);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 1.5f);
+        Vec3_Set(&self->vel, 0.0f, 0.0f, 1.5f);
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
         self->rot.y = BuildOrientationFromYaw(self->rot.y - 1.570796f);
         rot = self->rot;
@@ -456,7 +456,7 @@ void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
         if (e != 0) {
             e->driver = self->driver;
             Vec3_Copy(&e->pos, &self->pos);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f,
+            Vec3_Set(&e->vel, 0.0f, 0.0f,
                              0.8f * Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(&e->vel, &e->vel,
                          BuildOrientationFromYaw(0.017453289f * (10.0f * Rand_RangeFloat(-1.0f, 1.0f)) + self->rot.x));
@@ -572,7 +572,7 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.0001f, inv, inv);
         Matrix4_PreMultiplyRotY(BuildOrientationFromYaw(atan2(local.x, local.z)), inv, inv);
         Matrix4_Multiply(m, inv, m);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
+        Mtx_TransposeFromMtx44(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
         self->slot.alpha = alpha;
         links = (DrawEffectLinks *)(&self->target);
@@ -647,13 +647,13 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         self->slot.active = 1;
         switch (self->variant) {
         case 0x66:
-            GetSpawnPosition(&self->slot.color, 0.7f, 0.3f, 1.0f);
+            Vec3_Set(&self->slot.color, 0.7f, 0.3f, 1.0f);
             break;
         case 0x65:
-            GetSpawnPosition(&self->slot.color, 1.0f, 0.3f, 0.5f);
+            Vec3_Set(&self->slot.color, 1.0f, 0.3f, 0.5f);
             break;
         case 0x67:
-            GetSpawnPosition(&self->slot.color, 1.0f, 0.8f, 0.0f);
+            Vec3_Set(&self->slot.color, 1.0f, 0.8f, 0.0f);
             break;
         }
         self->orb.alpha = 0.0f;
@@ -664,7 +664,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
     case 1:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            GetSpawnPosition(&self->origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
+            Vec3_Set(&self->origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                              Rand_RangeFloat(-1.0f, 1.0f));
             Vec3_Scale(16.0f, &self->origin, &self->origin);
             self->orb.alpha = 0.0f;
@@ -734,7 +734,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
     case 3:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
-            GetSpawnPosition(&self->vel, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&self->vel, 0.0f, 0.0f, 0.0f);
             self->orbAbsorb.t = 0.0f;
             self->orbAbsorb.startScale = self->scale;
             self->orbAbsorb.spin = 0.017453289f * Rand_RangeFloat(-5.0f, 5.0f);
@@ -931,7 +931,7 @@ void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, const void *matrix
         Matrix4_PreMultiplyRotZ(self->rot.z, spin, spin);
         Mtx44_Scale_Uniform(0.05f * pulse + 1.0f, spin, spin);
         Matrix4_Multiply(world, spin, world);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, world);
+        Mtx_TransposeFromMtx44(self->slot.mtx, world);
         Mtx44_GetTranslation_ColMajor(&self->pos, world);
         self->slot.visible = 1;
     }
@@ -1119,7 +1119,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
                 piece = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (piece) {
                     Vec offset;
-                    GetSpawnPosition(&piece->vel, 0.0f, 0.0f, 1.0f);
+                    Vec3_Set(&piece->vel, 0.0f, 0.0f, 1.0f);
                     Vec2_RotateY(&piece->vel, &piece->vel,
                         BuildOrientationFromYaw(angle + 0.017453289f * Rand_RangeFloat(-5.0f, 5.0f)));
                     Vec3_Scale(effect->scale * Rand_RangeFloat(15.0f, 30.0f), &offset, &piece->vel);
@@ -1128,7 +1128,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
                     if (!effect->flags[0]) piece->flags[1] = 4;
                     else piece->flags[1] = 2;
                     piece->flags[3] = 1;
-                    GetSpawnPosition(&piece->offset, 0.1f, 0.1f, 0.1f);
+                    Vec3_Set(&piece->offset, 0.1f, 0.1f, 0.1f);
                 }
                 angle = BuildOrientationFromYaw(1.0471973f + angle);
             }
@@ -1214,7 +1214,7 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
     Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
     Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
-    DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
+    Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
     ItemObject_TickTimers(effect->timers);
 }
 
@@ -1259,7 +1259,7 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
         Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
         Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
         Mtx44_Translate(matrix, matrix, effect->pos);
-        DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
+        Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
         effect->ramp.t = 0.0f;
         effect->flags[0] = -1;
         ++effect->state;
@@ -1291,7 +1291,7 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x72, 0);
-        GetSpawnPosition(&effect->vel, 0.0f,
+        Vec3_Set(&effect->vel, 0.0f,
             Rand_RangeFloat(3.0f, 5.0f), 0.0f);
         Vec2_RotateX(&effect->vel, &effect->vel,
             0.017453289f * Rand_RangeFloat(0.0f, 60.0f));
@@ -1417,7 +1417,7 @@ void Effect_Burst_Res8F_Update(DrawEffect *effect) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&effect->slot, 0x8F, 0);
         effect->timers[0] = Rand_RangeInt(2, 6);
-        GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.5f);
+        Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.5f);
         Vec2_RotateX(&effect->vel, &effect->vel, 0.017453289f * Rand_RangeFloatMax(360.0f));
         Vec2_RotateY(&effect->vel, &effect->vel, 0.017453289f * Rand_RangeFloatMax(360.0f));
         ++effect->state;

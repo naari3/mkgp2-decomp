@@ -2260,7 +2260,7 @@
     "@860": "@eti_8001FCC4"
   },
   "src/game/MiniGame.c": {
-    "MiniGame_CreateByCourseid__Fv": "MiniGame_CreateByCourseid",
+    "MiniGame_CreateByCourseid__Fv": "MiniGame_CreateByCupId",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@166": "@etb_8000BCDC",
     "@167": "@eti_8002474C",

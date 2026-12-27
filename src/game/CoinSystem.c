@@ -36,7 +36,7 @@ int g_coinSparkYIdx;
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
-void CourseObjects_Activate(void);
+void CoinSystem_RespawnWaitingCoins(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);
 }
@@ -57,7 +57,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus reset
 
-extern "C" void CourseObjects_Activate(void)
+extern "C" void CoinSystem_RespawnWaitingCoins(void)
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT) {
