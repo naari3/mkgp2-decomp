@@ -3300,7 +3300,11 @@
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
+    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
+    "__dt__26teSingleton<11clMenuInput>Fv": "clMenuInputSingleton_Dtor",
+    "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState"
   },
   "src/game/clDKFallSound.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
