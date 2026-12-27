@@ -3,7 +3,7 @@
 #include "game/types/clCDispInterface.h"
 #include "game/GameIds.h"
 /*
- * 0x80218F40..0x80219FF4: course minimap HUD (vtable clCrsDisp_vtable_804EDC2C, base
+ * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp, base
  * __vt__16clCDispInterface shared with the start countdown in clRaceCountNum.cpp).
  *
  * sprites[0] is the course map, [1] the blinking own-kart ring, [2] the

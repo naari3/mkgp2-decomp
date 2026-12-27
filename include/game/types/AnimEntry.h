@@ -1,8 +1,8 @@
 #ifndef GAME_TYPES_ANIMENTRY_H
 #define GAME_TYPES_ANIMENTRY_H
 
-/* One track of an AnimState description (AnimState_InitEntries in
- * AnimState_Step.c): the track type in the first byte, then the key table.
+/* One track of an AnimState description (AnimState::Init and
+ * Reset in AnimState.cpp): the track type in the first byte, then the key table.
  * A description is an array of these ended by ANIMTRACK_END. */
 enum AnimTrackType {
     ANIMTRACK_KEYS = 0,    /* key frame times (int), ended by -1, or by -2 to loop;

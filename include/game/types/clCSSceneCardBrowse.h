@@ -20,7 +20,7 @@ struct clCSSceneCardBrowse : clSceneInterface {
         STATE_LEAVE = 8,
         STATE_FADE_OUT = 9
     };
-    /* page / nextPage, after the CardBrowse_Draw*Data function each draws. */
+    /* page / nextPage, after the Draw*Data member each draws. */
     enum Page {
         PAGE_BASIC = 0,
         PAGE_ITEM = 1,

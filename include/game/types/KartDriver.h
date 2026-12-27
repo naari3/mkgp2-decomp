@@ -163,7 +163,7 @@ struct KartDriver {
     /* start is the start matrix. */
     KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode);
     KartDriver();
-    void Init();  /* DisplayStruct_Init: clears the members */
+    void Init();  /* clears the members */
     ~KartDriver(); /* link name KartDriver_Dtor */
     inline void DetachModel();
     int GetSlot() const { return slot; }
