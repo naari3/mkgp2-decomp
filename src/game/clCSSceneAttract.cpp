@@ -806,7 +806,7 @@ public:
     SprScene *list;
     TextManager *arr;
 
-    clCSPartsSales(int a);
+    clCSPartsSales(int noBgm); /* 0 on the attract loop's first pass: start the BGM */
 };
 
 #include "game/types/Sprite.h"
@@ -1194,7 +1194,7 @@ extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(voi
 extern "C" clNormal3D *SceneCache_AcquireNormal(SprScene *set, int id);
 extern "C" void *SceneCache_AcquireModel(SprScene *set, int id);
 extern "C" void *SceneCache_AcquireACamera(SprScene *set, int id);
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a);
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm);
 extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
@@ -3651,7 +3651,7 @@ void clCSSceneAttract::Draw() {
         HSD_StateInvalidate(-1);
     }
 }
-inline clCSPartsSales::clCSPartsSales(int a)
+inline clCSPartsSales::clCSPartsSales(int noBgm)
 {
     unsigned int j;
     int i;
@@ -3675,7 +3675,7 @@ inline clCSPartsSales::clCSPartsSales(int a)
     flare = 0;
     confetti = 0;
     pair = 0;
-    if ((unsigned char)a == 0) {
+    if ((unsigned char)noBgm == 0) {
         bgmOn = 1;
     }
     if (isEnglishVersion() == 1) {
@@ -3738,10 +3738,10 @@ inline clCSPartsSales::clCSPartsSales(int a)
     PreloadItemResources(0x39);
     PreloadItemResources(8);
 }
-extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int a) {
+extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();
-    return new clCSPartsSales(a);
+    return new clCSPartsSales(noBgm);
 }
 extern "C" inline void *SceneCache_AcquireACamera(SprScene *set, int id) {
     return SceneCache_Acquire(set, id, 2);
