@@ -22,11 +22,7 @@ extern struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int
 void PathFollower_Render(void) {}
 
 static inline struct clLineManager *GetCourseData(void) {
-    struct clLineManager *cd = g_courseData;
-    if (cd == 0) {
-        cd = 0;
-    }
-    return cd;
+    return g_courseData == 0 ? 0 : g_courseData;
 }
 
 void *PathData_GetByContext(void *self, int variant) {
