@@ -1,4 +1,6 @@
-/* ---- Sprite.cpp ---- */
+/* Sprite (0x8019F5BC..0x801A1798): the 2D animated sprite played from the
+ * sprite animation files, and the SprSlot_ calls that build one
+ * (g_sprSlotState, defined at the end). */
 extern "C" {
 #include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimData.h"
@@ -962,7 +964,6 @@ int SpriteSystem_EnsureInit(void) {
 }
 }
 
-/* ---- SprMgr_global.cpp ---- */
 /* The sprite slot manager's global object, 0x801A1714..0x801A1798: a static
  * initializer that constructs its ResCtrl member and registers the object
  * for destruction at exit, and the implicit destructor after it. */

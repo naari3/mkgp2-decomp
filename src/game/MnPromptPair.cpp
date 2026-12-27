@@ -1,4 +1,3 @@
-/* ---- MnPromptPair_Prompts.cpp ---- */
 /*
  * 0x80167310..0x801674AC: MnPromptPair, opening and closing its prompts
  * (types/MnPromptPair.h).
@@ -53,7 +52,6 @@ void MnPromptPair::ShowPedalAlt() {
 
 }
 
-/* ---- MnPromptPair.cpp ---- */
 /*
  * 0x801674AC..0x80167744: MnPromptPair's draw, update, deleting destructor
  * and constructor (types/MnPromptPair.h). A prompt that has finished is

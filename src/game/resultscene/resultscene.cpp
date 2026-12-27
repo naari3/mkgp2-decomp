@@ -1,5 +1,3 @@
-/* ---- resultscene.cpp ---- */
-
 /* -inline deferred -sym on. ~SpriteHolder (resultscene_shared.h) and the
  * inline half of clCSSceneEnding::clTaskInterface (types/clCSSceneEnding.h)
  * are generated behind clCSSceneEnding::Update, which names them, and sit
@@ -600,7 +598,6 @@ void clCSSceneEnding::Update() {
     }
 }
 
-/* ---- clCSSceneEnding_Draw.cpp ---- */
 /* 0x8015BED4..0x8015BF18: draw the running task of the ending. */
 #include "game/types/clCSSceneEnding.h"
 

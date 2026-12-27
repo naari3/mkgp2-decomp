@@ -1,4 +1,6 @@
-/* ---- ClSound.c ---- */
+/* ClSound (0x80190768..0x80194184): the sound front end: the BGM streams,
+ * the SE table and its groups, the card volume, and SoundHeap_Alloc /
+ * SoundHeap_Free at the end. */
 #include "game/clstream/ClStream.h"
 #include "game/Scene3D.h"
 #include "game/types/ClStreamSlot.h"
@@ -1690,7 +1692,6 @@ void ClSound_InitSoundSystem(void) {
     }
 }
 
-/* ---- SoundHeap.c ---- */
 /* The sound system's heap hooks: allocate from and free to the current OS heap. */
 void SoundHeap_Free(void *ptr) {
     OSFreeToHeap(__OSCurrHeap, ptr);
