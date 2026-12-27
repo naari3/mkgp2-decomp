@@ -748,24 +748,24 @@ clCSSceneAccolade::~clCSSceneAccolade() {
 }
 void clCSSceneAccolade::DrawItem(float alpha) {
     int item = this->item;
-    int a = Item_GetTier(item);
-    int b = Item_GetOverlayIcon(item);
-    int idA;
-    int idB;
-    if (a >= 0) {
-        idA = a + 0x503;
+    int tier = Item_GetTier(item);
+    int overlay = Item_GetOverlayIcon(item);
+    int tierSprite;
+    int overlaySprite;
+    if (tier >= 0) {
+        tierSprite = tier + 0x503;
     } else {
-        idA = -1;
+        tierSprite = -1;
     }
-    idB = b >= 0 ? b + 0x1E1D : -1;
-    ItemClassColor *col = ItemClass_GetColor(a);
+    overlaySprite = overlay >= 0 ? overlay + 0x1E1D : -1;
+    ItemClassColor *col = ItemClass_GetColor(tier);
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
     Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, 0x14E8, 0);
     Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, 0x14E2, 0);
     Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, 0x14EA, 0);
-    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idA, 0);
-    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idB, 0);
+    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, tierSprite, 0);
+    Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, overlaySprite, 0);
     Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item, 0), 0);
     Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
     Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetLangText(0x4D, -1));
