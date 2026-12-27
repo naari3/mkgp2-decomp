@@ -13544,3 +13544,10 @@ renamed functions, moved files. Most hits are deliberate history (the
 which you leave alone; lines saying was / formerly / renamed are skipped.
 In 0x800D0000-0x801D0000 seven were real (a moved file, three renamed
 functions, two constructors still called *_Init).
+
+2026-12-27 (lane 1): local names can change MWCC's register allocation.
+In clGameBattle::Update the two input locals (declared accel, steer) held
+the steering and the accelerator the wrong way round. Swapping the two
+names, declarations left in place, changed the code; renaming them to
+steering / pedal kept it identical. When a name-only fix of locals moves
+registers, try other names before giving up.

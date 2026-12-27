@@ -7,8 +7,8 @@
 
 /* one human kart's inputs and published state (0x28 bytes) */
 typedef struct CommKartSlot {
-    /* 0x00 */ float accel;
-    /* 0x04 */ float steer;
+    /* 0x00 */ float steer;  /* the PcbBroadcast input sample: steering, accelerator, brake, buttons */
+    /* 0x04 */ float accel;
     /* 0x08 */ float brake;
     /* 0x0C */ unsigned int held;
     /* 0x10 */ float pos[3];

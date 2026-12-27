@@ -821,8 +821,8 @@ int clGameBattle::Update()
     now = OSGetTime();
     for (int i = 0; i < 4; i++) {
         CommKartSlot *slot = RingBuffer_GetKartSlot(i);
-        float accel;
-        float steer;
+        float steering;
+        float pedal;
         float brake;
         unsigned char started;
         unsigned int h;
@@ -833,28 +833,28 @@ int clGameBattle::Update()
         if (g_vsNoInputFrames > 0) {
             /* first frames after the start sync: no input */
             g_vsNoInputFrames--;
-            accel = 0.0f;
+            steering = 0.0f;
             brake = 0.0f;
             started = 0;
             h = 0;
-            slot->accel = 0.0f;
-            steer = 0.0f;
             slot->steer = 0.0f;
+            pedal = 0.0f;
+            slot->accel = 0.0f;
             slot->brake = 0.0f;
         } else if (g_carObjects[i]->GetDriver()->goalReached == 1) {
             /* finished: drive automatically */
-            accel = AutoDrive_CalcInput(g_carObjects[i]->GetDriver(), g_vsPathManager, &steer, g_carPathIds[i]);
+            steering = AutoDrive_CalcInput(g_carObjects[i]->GetDriver(), g_vsPathManager, &pedal, g_carPathIds[i]);
             brake = 0.0f;
             started = 1;
             h = 0;
         } else {
-            accel = slot->accel;
-            steer = slot->steer;
+            steering = slot->steer;
+            pedal = slot->accel;
             brake = slot->brake;
             if (g_ccClass != CCCLASS_150) {
                 if (!IsRaceStarted()) {
                     s_vsIdleSince[i] = now;
-                } else if (steer < 0.1f && brake < 0.1f) {
+                } else if (pedal < 0.1f && brake < 0.1f) {
                     if (!g_vsIdleAutoSteer[i]) {
                         long long ms = OSTicksToMilliseconds(now - s_vsIdleSince[i]);
                         if ((float)ms / 1000.0f >= 4.0f) {
@@ -862,7 +862,7 @@ int clGameBattle::Update()
                         }
                     }
                     if (g_vsIdleAutoSteer[i]) {
-                        steer = 1.0f;
+                        pedal = 1.0f;
                     }
                 } else {
                     g_vsIdleAutoSteer[i] = 0;
@@ -890,15 +890,15 @@ int clGameBattle::Update()
         }
 
         if (i == g_vsMyPcb) {
-            g_carObjects[i]->ApplyInputAI(started, accel, QuantizeInput(pad->GetSteering()), steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, steering, QuantizeInput(pad->GetSteering()), pedal, brake);
         } else {
-            g_carObjects[i]->ApplyInputAI(started, accel, accel, steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, steering, steering, pedal, brake);
         }
         g_carObjects[i]->FrameUpdate(h);
         if (i == g_vsMyPcb) {
-            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 1, steer);
+            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 1, pedal);
         } else {
-            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 0, steer);
+            g_itemSelects[i]->ProcessPickup(g_carObjects[i], 0, h, 0, pedal);
         }
         if (g_isCommHost == 1) {
             slot->rouletteResult = g_itemSelects[i]->result;
