@@ -64,7 +64,7 @@ typedef struct JvsEvent {
     u8 node;
     u8 cmd;
     u8 err;
-    u8 pad;
+    u8 detail; /* err 0x20: the node's reply status byte; 0 otherwise */
 } JvsEvent;
 
 typedef struct JvsCmd {
