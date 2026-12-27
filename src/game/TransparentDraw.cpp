@@ -28,12 +28,12 @@ extern unsigned char g_transparentDrawActive;  /* .sbss: transparent draw system
 extern TDrawObj *g_transparentDrawHead;      /* .sbss: draw chain head */
 extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
 
-/* kept local: with sysdolphin/baselib/lobj.h in place of the local copies this unit does not build */
+/* sysdolphin/baselib/lobj.h returns struct HSD_LObj *; this unit keeps the light as its TDrawObj view */
 extern TDrawObj *HSD_LObjLoadDesc(void *);
 #include "game/MemoryManager_Alloc.h"
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
-/* kept local: with sysdolphin/baselib/lobj.h in place of the local copies this unit does not build */
+/* see HSD_LObjLoadDesc: lobj.h takes void * / struct HSD_LObj *, this unit its TDrawObj view */
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(TDrawObj *);
 

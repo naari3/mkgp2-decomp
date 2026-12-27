@@ -137,7 +137,6 @@ struct InputManager;
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 #include "game/CardReward.h"
-/* kept local: with game/CourseTables.h in place of the local copies this unit does not build */
 extern ScaleVec *Item_GetDisplayXform(int item); /* game/CourseTables.h declares it with other types than this unit uses */
 #include "game/ItemShowcase.h"
 
@@ -244,7 +243,7 @@ extern char g_dbgParticleUsed[500];
 
 extern "C" {
 #include "dolphin/gx/GXGeometry.h"
-/* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
+/* dolphin/gx/GXTexture.h takes GXTexObj * / GXTlutObj * and its enums; this unit passes void * and int */
 extern void GXLoadTexObj(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
 extern void GXLoadTlut(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
 }

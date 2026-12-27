@@ -31,7 +31,7 @@ int strcmp(const char *a, const char *b);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
-/* kept local: with sysdolphin/baselib/archive.h in place of the local copies this unit does not build */
+/* sysdolphin/baselib/archive.h takes a struct Archive *; this unit passes void * */
 void HSD_ArchiveFree(void *archive);
 #include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */

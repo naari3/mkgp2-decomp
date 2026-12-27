@@ -191,11 +191,10 @@ extern class clShadow *g_raceCamera;
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
-/* kept local: with game/CoinSystem.h in place of the local copies this unit does not build */
 #include "game/types/clCSPlayDemoDeleteView.h"
 #include "game/CalcSoundDirection.h"
 #include "game/SceneDrawList.h"
-/* kept local: with game/clRom.h in place of the local copies this unit does not build */
+/* game/clRom.h declares it with another type ("illegal function overloading") */
 void clRom_PurgeAll(void);
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/teSingleton.h"
