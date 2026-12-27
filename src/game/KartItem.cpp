@@ -1466,8 +1466,8 @@ int KartReaction_Rear(KartDriver *self) {
 }
 
 struct HSD_JObj;
+float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4];
 typedef float Mtx[3][4];
-extern float (*KartDriver_GetJointByIdx_p6(KartDriver *self, int idx))[4];
 static inline float (*KartDriver_GetRootMtx(KartDriver *self))[4] {
     if (self->model == 0 || self->driver == 0) {
         return 0;
@@ -1479,18 +1479,17 @@ void KartDriver_GetJointPosition(KartDriver *self, int idx, float *out) {
     if (idx == -1) {
         mtx = KartDriver_GetRootMtx(self);
     } else {
-        mtx = KartDriver_GetJointByIdx_p6(self, idx);
+        mtx = KartDriver_GetJointByIdx(self, idx);
     }
     out[0] = mtx[0][3];
     out[1] = mtx[1][3];
     out[2] = mtx[2][3];
 }
 
-extern float (*KartDriver_GetJointByIdx_p7(KartDriver *self, int idx))[4];
 /* dolphin/mtx.h clashes with this unit's own Vec */
 extern void PSMTX44Identity(float m[4][4]); /* dolphin/mtx.h clashes with this unit's own Vec */
 void KartDriver_GetJointMatrix4x3(KartDriver *self, int idx, float out[4][4]) {
-    float(*m)[4] = KartDriver_GetJointByIdx_p7(self, idx);
+    float(*m)[4] = KartDriver_GetJointByIdx(self, idx);
     PSMTX44Identity(out);
     out[0][0] = m[0][0];
     out[0][1] = m[1][0];
@@ -1509,61 +1508,61 @@ void KartDriver_GetJointMatrix4x3(KartDriver *self, int idx, float out[4][4]) {
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-static inline float (*JointMatrix_p8(HSD_JObj *jobj))[4] {
+static inline float (*JointMatrix(HSD_JObj *jobj))[4] {
     return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
-float (*KartDriver_GetJointByIdx_p8(KartDriver *driver, int idx))[4] {
+float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
     if (idx == 0) {
-        return JointMatrix_p8(driver->wheel[0]);
+        return JointMatrix(driver->wheel[0]);
     }
     if (idx == 1) {
-        return JointMatrix_p8(driver->wheel[1]);
+        return JointMatrix(driver->wheel[1]);
     }
     if (idx == 2) {
-        return JointMatrix_p8(driver->wheel[2]);
+        return JointMatrix(driver->wheel[2]);
     }
     if (idx == 3) {
-        return JointMatrix_p8(driver->wheel[3]);
+        return JointMatrix(driver->wheel[3]);
     }
     if (idx == 4) {
-        return JointMatrix_p8(driver->ground[0]);
+        return JointMatrix(driver->ground[0]);
     }
     if (idx == 5) {
-        return JointMatrix_p8(driver->ground[1]);
+        return JointMatrix(driver->ground[1]);
     }
     if (idx == 6) {
-        return JointMatrix_p8(driver->ground[2]);
+        return JointMatrix(driver->ground[2]);
     }
     if (idx == 7) {
-        return JointMatrix_p8(driver->ground[3]);
+        return JointMatrix(driver->ground[3]);
     }
     if (idx == 8) {
-        return JointMatrix_p8(driver->engine);
+        return JointMatrix(driver->engine);
     }
     if (idx == 9) {
-        return JointMatrix_p8(driver->body);
+        return JointMatrix(driver->body);
     }
     if (idx == 12) {
-        return JointMatrix_p8(driver->handNull);
+        return JointMatrix(driver->handNull);
     }
     if (idx == 13) {
-        return JointMatrix_p8(driver->teresa);
+        return JointMatrix(driver->teresa);
     }
     if (idx == 14) {
-        return JointMatrix_p8(driver->info);
+        return JointMatrix(driver->info);
     }
     if (idx == 15) {
-        return JointMatrix_p8(driver->head);
+        return JointMatrix(driver->head);
     }
     if (idx == 16 && driver->fireJoint != 0) {
-        return JointMatrix_p8(driver->fireJoint);
+        return JointMatrix(driver->fireJoint);
     }
     if (idx == 10) {
-        return JointMatrix_p8(driver->mufflerL);
+        return JointMatrix(driver->mufflerL);
     }
     if (idx == 11) {
-        return JointMatrix_p8(driver->mufflerR);
+        return JointMatrix(driver->mufflerR);
     }
     return 0;
 }
@@ -2314,12 +2313,10 @@ extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int input, floa
 #include "game/types/KartDriver.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/CharacterData.h"
-#include "game/types/JointMatrix.h"
 extern "C" {
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h declares it with other types than this unit uses */
-JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int); /* game/KartItem.h declares it with other types than this unit uses */
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
 }
@@ -2438,8 +2435,8 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     if (self->headHappyJoint) JObj_Hide(self->driver, self->headHappyJoint, JOBJ_HIDDEN);
     if (self->headNormalJoint) JObj_Show(self->driver, self->headNormalJoint, JOBJ_HIDDEN);
     if (self->headSadJoint) JObj_Hide(self->driver, self->headSadJoint, JOBJ_HIDDEN);
-    self->engineRestY = KartDriver_GetJointByIdx(self, 8)->value;
-    self->bodyRestY = KartDriver_GetJointByIdx(self, 9)->value;
+    self->engineRestY = KartDriver_GetJointByIdx(self, 8)[1][3];
+    self->bodyRestY = KartDriver_GetJointByIdx(self, 9)[1][3];
     self->sway = 1.0f;
     self->swayPhase = 0.0f;
     if (g_raceCamera) {
@@ -2588,8 +2585,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if (this->headHappyJoint) JObj_Hide(this->driver,this->headHappyJoint, JOBJ_HIDDEN);
     if (this->headNormalJoint) JObj_Show(this->driver,this->headNormalJoint, JOBJ_HIDDEN);
     if (this->headSadJoint) JObj_Hide(this->driver,this->headSadJoint, JOBJ_HIDDEN);
-    this->engineRestY=KartDriver_GetJointByIdx(this,8)->value;
-    this->bodyRestY=KartDriver_GetJointByIdx(this,9)->value;
+    this->engineRestY=KartDriver_GetJointByIdx(this, 8)[1][3];
+    this->bodyRestY=KartDriver_GetJointByIdx(this, 9)[1][3];
     this->sway=1.0f;
     this->swayPhase=0.0f;
     if (g_raceCamera) {
