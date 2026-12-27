@@ -13454,3 +13454,7 @@ the four timer countdowns (`ItemObject_TickTimers`, `DrawEffect_TickTimers`),
 Item.c's per-character scale and height tables, SpriteHandle's GX restore,
 Teresa_Burst. RaceVoice's race-call block (two copies in
 Race_PerFrameTickAndAudio) and the DrawEffectLinks views do not fold.
+
+`python3 -I tools/inline_copies.py [FILE...]` lists places where a file
+spells out the body of one of its own static functions instead of calling
+it (candidates; TaruItem_Shatter and Dossun_Kick did not fold).
