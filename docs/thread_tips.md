@@ -13980,7 +13980,9 @@ the first (CardCreate_Page.cpp's). The same member explains:
 - the angle and its guard at the head of BootDispatcher.cpp's .sbss: a static
   local of an inline function is written in every including unit too, and the
   linker keeps the first unit's. In an inline function CodeWarrior gives a
-  float static a guard byte even when its value is a constant.
+  float static a guard byte even when its value is a constant;
+- the assumed `clFlowNamcam_ResetSprite` (240, 0, 1 between Draw's and
+  Update's constants in clFlowNamcam.cpp), gone too.
 
 A callee that stays a call although it is inline has an estimate over 512
 (tools/inltrace.py). Here it was 507 without two things that leave no code:
@@ -13990,3 +13992,7 @@ the `(float)cos((float)x)` we had written out.
 Where to look next with this: other small vectors or statics that "nothing
 reads" at the place of a header (`sUnusedZero` behind the speed curves in
 FaceEffect.cpp and clCSSceneAttract.cpp), and pool-order stand-ins.
+
+Checked the same way without a match (for each, every function the unit calls
+and the constants it reads, in order): clCSPartsTARanking, clDKBirdB,
+CourseEnvironment, KartEffectFadeTransit, Terrain, ef_speed, Draw2D, NokoNoko.
