@@ -1216,10 +1216,9 @@ void CarrotItemEffect_Render(ItemObject *self)
         float uv[2][2];
         if (carrots->names[1] != -1) {
             if (!FaceEffect_IsEmblemId__Fi(carrots->names[0])) {
-                pts[0].y += 0.47f;
-                pts[1].y += 0.47f;
-                pts[2].y += 0.47f;
-                pts[3].y += 0.47f;
+                for (k = 0; k < 4; k++) {
+                    pts[k].y += 0.47f;
+                }
             } else {
                 float s = 1.4f;
                 for (k = 0; k < 4; k++) {
