@@ -195,7 +195,7 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
 }
 /* The destructor frees the entry table and the font buffer; `delete` is
  * MemoryManager_TimedFree. */
-DisplayContext::~DisplayContext() { /* DisplayContext_Dtor */
+DisplayContext::~DisplayContext() {
     if (this->entries != 0) {
         OSFreeToHeap(__OSCurrHeap, this->entries);
         this->entries = 0;
@@ -208,7 +208,7 @@ DisplayContext::~DisplayContext() { /* DisplayContext_Dtor */
 
 #include "game/types/mem_fns.h"
 
-DisplayContext::DisplayContext() { /* DisplayContext_Init */
+DisplayContext::DisplayContext() {
     this->font = 0;
     this->current.x = 0;
     this->current.y = 0;

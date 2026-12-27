@@ -305,8 +305,6 @@
   },
   "src/game/clMiyoshiCardCreate.cpp": {
     "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
-    "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -2648,8 +2646,6 @@
     "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
     "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
     "SetBrakeCalibration__12clInputJAMMAFi": "JvsInput_SetBrakeCalibration",
-    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
-    "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -2925,10 +2921,8 @@
     "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
     "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
     "SetBrakeCalibration__12clInputJAMMAFi": "JvsInput_SetBrakeCalibration",
-    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__ct__6SpriteFiiff": "SpriteAnim_Create"
   },
   "src/game/clFlow.cpp": {
@@ -3066,9 +3060,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clLiveTest.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__ct__14DisplayContextFv": "DisplayContext_Init",
-    "__dt__14DisplayContextFv": "DisplayContext_Dtor"
+    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer"
   },
   "src/game/clFlashViewer.cpp": {
     "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
@@ -3881,12 +3873,10 @@
   },
   "src/game/PCBCheck.cpp": {
     "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__ct__13TCPConnObjectFv": "PcbConn_MarkDisabled",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__14DisplayContextFv": "DisplayContext_Init"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/LapBanner.c": {
     "__nw__FUl": "Alloc",
@@ -4307,8 +4297,6 @@
     "DrawUIHelperIfActive__10ItemSelectFv": "ItemSelect_DrawUIHelperIfActive"
   },
   "src/game/DisplayContext.c": {
-    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
-    "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowTitle_PollEntry.cpp": {
