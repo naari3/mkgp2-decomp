@@ -2567,7 +2567,7 @@ void clCSPartsSales2::Update() {
             break;
         }
         case 1: {
-            void *eff = DrawEffect_SpawnByType((unsigned char)this->script[this->scriptIdx].arg);
+            DrawEffect *eff = DrawEffect_SpawnByType((unsigned char)this->script[this->scriptIdx].arg);
             if (eff != 0) {
                 Vec pos = *(const Vec *)&kSales2ZeroPos;
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
@@ -2575,10 +2575,10 @@ void clCSPartsSales2::Update() {
                     if (jobj != 0) {
                         HSD_JObjSetupMatrix(jobj);
                         Mtx44_GetTranslation_RowMajor(&pos, jobj->mtx);
-                        Vec3_Copy(&((DrawEffect *)eff)->pos, &pos);
+                        Vec3_Copy(&eff->pos, &pos);
                     }
                 }
-                g_drawEffectTypeCallbacks[this->script[this->scriptIdx].arg]((DrawEffect *)eff);
+                g_drawEffectTypeCallbacks[this->script[this->scriptIdx].arg](eff);
             }
             break;
         }
