@@ -43,6 +43,7 @@ struct CardEntry {
     unsigned char unused2C; /* cleared by the constructor, never read */
     CardEntry(unsigned char withItems);
     ~CardEntry();
+    bool EjectDone();
     void TickPanelOpen();
     void TickChoice();
     void TickAccepted();

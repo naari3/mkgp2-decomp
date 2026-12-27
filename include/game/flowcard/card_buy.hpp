@@ -152,7 +152,7 @@ inline void CardBuy::TickRewrite() {
         this->kicked = 1;
     }
     if (card_rw_state_machine()) {
-        if (!CardBuy_RWError(this)) {
+        if (!RWError()) {
             PlayerData_ResetForFlow();
             Finish();
             this->state = CardBuy::STATE_CLOSE;

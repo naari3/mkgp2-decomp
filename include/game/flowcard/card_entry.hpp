@@ -166,24 +166,24 @@ inline void CardEntry::Finish() {
     SetRumbleOutput(0, 0);
 }
 
-static inline bool CardEntry_EjectDone(CardEntry *self) {
+inline bool CardEntry::EjectDone() {
     switch (Sci2Card_GetPrintErrorCode()) {
     case CARDRW_ERR_PRINTER:
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
         break;
     case CARDRW_CARD_EMPTY:
-        self->errTex = GetLangText(CARDERRTEX_CARD_EMPTY, -1);
-        self->state = CardEntry::STATE_ERROR;
+        this->errTex = GetLangText(CARDERRTEX_CARD_EMPTY, -1);
+        this->state = STATE_ERROR;
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
-        self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+        this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         break;
     case CARDRW_ERR_JAM:
-        self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+        this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
         break;
     case CARDRW_ERR_LINK:
-        self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+        this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
         break;
     case CARDRW_OK:
         return false;
@@ -193,7 +193,7 @@ static inline bool CardEntry_EjectDone(CardEntry *self) {
 
 inline void CardEntry::TickEject() {
     if (card_eject_state_machine() == 1) {
-        if (!CardEntry_EjectDone(this)) {
+        if (!EjectDone()) {
             Finish();
             this->state = CardEntry::STATE_CLOSE;
         }

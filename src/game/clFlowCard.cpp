@@ -155,6 +155,7 @@ struct CardBuy {
     unsigned char kicked;
     CardBuy(unsigned char rewrite);
     ~CardBuy();
+    bool RWError();
     void TickChoice();
     void TickCreate();
     void TickRewrite();
@@ -176,24 +177,24 @@ extern "C" {
 }
 
 
-static inline bool CardBuy_RWError(CardBuy *self) {
+inline bool CardBuy::RWError() {
     switch (Sci2Card_GetPrintErrorCode()) {
     case CARDRW_ERR_WRITE:
-        self->SetError(CARDERRNO_WRITE, CARDERRTEX_WRITE);
+        this->SetError(CARDERRNO_WRITE, CARDERRTEX_WRITE);
         return true;
     case CARDRW_ERR_JAM:
-        self->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
+        this->SetError(CARDERRNO_JAM, CARDERRTEX_JAM);
         return true;
     case CARDRW_ERR_PRINTER:
-        self->SetError(CARDERRNO_PRINTER, CARDERRTEX_PRINTER);
+        this->SetError(CARDERRNO_PRINTER, CARDERRTEX_PRINTER);
         return true;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
     case 0xFF:
-        self->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
+        this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         return true;
     case CARDRW_ERR_LINK:
-        self->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
+        this->SetError(CARDERRNO_LINK, CARDERRTEX_LINK);
         return true;
     case CARDRW_OK:
         return false;
