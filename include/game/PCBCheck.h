@@ -14,6 +14,8 @@ struct PcbLinkSlot;
 extern "C" {
 #endif
 
+int BootPCBCheck_Display(void);
+int BootPCBCheck_Init(void);
 void CommBroadcast_ClearTable(void);
 int DrawLinkErrorOverlay(void);
 int CountPeersInBattleWithRole(int role);
