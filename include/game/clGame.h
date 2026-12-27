@@ -130,10 +130,10 @@ extern "C" clGame *clGame_GetOrCreate(void);
 extern "C" {
 #endif
 struct clCamera;
-extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
-extern unsigned char PCBComm_BuildBroadcastSlot_bss_806D12A0;
-extern unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4;
-extern unsigned char clGame_bss_806D12AE;
+extern float g_pcbSendInfoValue;
+extern unsigned char g_pcbSendHeadFlag2;
+extern unsigned char g_pcbSendStatusFlag2;
+extern unsigned char g_pcbSendStateFlag0;
 extern unsigned char g_attractKind13Seen;
 extern int g_battleLoadDone;
 extern unsigned char g_cardUse;

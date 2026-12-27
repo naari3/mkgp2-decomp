@@ -4354,19 +4354,19 @@ unsigned char g_autoAccelerate; /* 806D1290 */
 int g_gameMode; /* 806D1294 */
 int g_roundIndex; /* 806D1298 */
 int g_battleLoadDone; /* 806D129C: 1 once the battle scene is loaded; sent to the other cabinets */
-unsigned char PCBComm_BuildBroadcastSlot_bss_806D12A0; /* 806D12A0 */
+unsigned char g_pcbSendHeadFlag2; /* 806D12A0: sent in every PCB broadcast (PCBComm_BuildBroadcastSlot); nothing sets it */
 int g_localPcbRole; /* 806D12A4 */
-float PCBComm_BuildBroadcastSlot_bss_806D12A8; /* 806D12A8 */
+float g_pcbSendInfoValue; /* 806D12A8: the same, PcbBroadcast::info.value */
 unsigned char g_isCommHost; /* 806D12AC */
 unsigned char g_cardUse; /* 806D12AD */
-unsigned char clGame_bss_806D12AE; /* 806D12AE */
+unsigned char g_pcbSendStateFlag0; /* 806D12AE: the same; only the cold init clears it */
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
 struct KartDriver *g_playerRenderObj; /* 806D12B4 */
 int g_battleRouletteCounter; /* 806D12B8 */
 int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
-unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
+unsigned char g_pcbSendStatusFlag2; /* 806D12C4: the same, nothing sets it */
 signed char g_isPcbHost; /* 806D12C5 */
 int g_raceRewardItem; /* 806D12C8: the item of this race's card reward (ItemShowcase), -1 or 0 for none */
 enum CcClass g_ccClass; /* 806D12CC */
@@ -4590,7 +4590,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     TaPassword_Clear();
 
     g_cardUse = 0;
-    clGame_bss_806D12AE = 0;
+    g_pcbSendStateFlag0 = 0;
     g_cardHasUra = 0;
     g_namCamFlag = 0;
     g_raceCounter = 0;
