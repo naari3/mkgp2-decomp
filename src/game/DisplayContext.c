@@ -5,7 +5,6 @@ extern "C" {
 #include "game/DisplayContext.h"
 #include <game/DebugTextPrivate.h>
 #include <game/DisplayContextFlushPrivate.h>
-#include "game/types/va_list.h"
 #include "game/types/DisplayContext.h"
 
 /* The boot code's console (BootDispatcher, PCBCheck, the card screens use
@@ -24,8 +23,8 @@ static const DebugVtxFmt sDebugVtxFmt[] = {
 };
 
 typedef struct DebugTexObj { unsigned int words[8]; } DebugTexObj;
-/* SDK functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-extern char *OSGetFontTexture(const char *, void **, int *, int *, int *);
+/* GX with int arguments: in C++ the SDK prototypes (dolphin/gx) take enum
+ * types, which every argument here would need a cast for. */
 extern void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 extern void GXInitTexObjLOD(void *, int, int, float, float, float, unsigned char, unsigned char, int);
 extern void GXLoadTexObj(void *, int);
@@ -72,7 +71,7 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
     int height;
     void *loaded;
 
-    DebugFontHeader *font = self->font;
+    OSFontHeader *font = self->font;
     if (entry->color > 8) entry->color = 8;
     height = font->cellHeight;
     text = entry->text;
@@ -88,11 +87,13 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
             break;
         case ' ':
         case 0x8140:
-            text = OSGetFontTexture(text, &image, &s, &t, &width);
+            /* The int * arguments: this code is C at heart, where they pass
+             * for s32 * (long *); s32 locals change the register use. */
+            text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
             dx = width * entry->scale + dx;
             break;
         default:
-            text = OSGetFontTexture(text, &image, &s, &t, &width);
+            text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
             if (loaded != image) {
                 GXInitTexObj(&texture, image, self->font->sheetWidth, self->font->sheetHeight,
                              self->font->sheetFormat, 0, 0, 0);
@@ -143,7 +144,7 @@ void DisplayContext_Flush(DisplayContext *self)
     Mtx texture;
     Mtx position;
     Mtx44 projection;
-    DebugFontHeader *font;
+    OSFontHeader *font;
     int count;
     int i;
 
@@ -196,10 +197,7 @@ void DisplayContext_Flush(DisplayContext *self)
 
 
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
-extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
-extern int vsprintf(char *, const char *, va_list);
-extern char *strncpy(char *, const char *, unsigned long);
+#include <dolphin/os.h>
 
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
     char buf[sizeof(ctx->current.text)];
@@ -239,8 +237,6 @@ DisplayContext::~DisplayContext() { /* DisplayContext_Dtor */
 }
 
 #include "game/types/mem_fns.h"
-extern "C" unsigned short OSGetFontEncode(void);
-extern "C" int OSInitFont(void *fifo);
 
 DisplayContext::DisplayContext() { /* DisplayContext_Init */
     this->font = 0;
@@ -252,9 +248,9 @@ DisplayContext::DisplayContext() { /* DisplayContext_Init */
     this->count = 0;
     if (this->font == 0) {
         if (OSGetFontEncode() == 1) {
-            this->font = (struct DebugFontHeader *)OSAllocFromHeap(__OSCurrHeap, 0x120F00);
+            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_SJIS);
         } else {
-            this->font = (struct DebugFontHeader *)OSAllocFromHeap(__OSCurrHeap, 0x20120);
+            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_ANSI);
         }
         if (OSInitFont(this->font) == 0) {
             OSFreeToHeap(__OSCurrHeap, this->font);
