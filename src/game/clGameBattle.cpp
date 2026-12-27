@@ -585,11 +585,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag); /* the deleting destructor o
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(VsVec *, VsVec *);
-static inline void VfxSlotMgr_Update_ByValue(VsVec position, VsVec target) { VfxSlotMgr_Update(&position, &target); }
-#undef VfxSlotMgr_Update
-#define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
+#include "game/byvalue/VfxSlotMgr_Update.h"
 
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
