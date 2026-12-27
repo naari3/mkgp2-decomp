@@ -85,6 +85,9 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
         break;
     case ITEM_STEP_RUN: break;
     }
+    /* fakematch (copy): this block spells out TaruItem_Shatter.
+     * natural: TaruItem_Shatter(item, state) (12-27, lane 2: the call
+     * changes the function). */
     if (state->timers[0] == 0) {
         if (state->directHit) ItemHit_Dispatch(item, 0, 0, state->target);
         ShellPile_Spawn(item, state);

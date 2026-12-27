@@ -470,6 +470,9 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     }
     g_spriteCachedUseTex2 = useTex2;
 
+    /* fakematch (copy): the mode block spells out SpriteHandle_End2D.
+     * natural: SpriteHandle_End2D() (12-27, lane 2: untested; any edit here
+     * moves the unit's `active:` string labels, see thread_tips). */
     if (modeChanged) {
         GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
         GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
