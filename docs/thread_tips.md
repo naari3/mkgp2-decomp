@@ -13607,6 +13607,9 @@ unedited file before applying.
   row was never named. Index the table at every use AND drop the locals that
   hold a value used twice in one call (`2.0f * table[i].iconScale` written for
   both scales, clCSSceneCourceAdj.cpp). Either change alone does nothing.
+- Vary the inline's boundary together with the indexing: TaPassword.cpp's
+  ShufflePacked needed the table indexed at every use, the modulo in the
+  caller and an `int` parameter for its `unsigned char` argument, all three.
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply

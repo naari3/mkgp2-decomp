@@ -12098,8 +12098,8 @@
     "@182": "@eti_80026EAC",
     "@208": "@etb_80011E80",
     "@209": "@eti_80026EB8",
-    "@824": "@etb_80011E88",
-    "@825": "@eti_80026EC4"
+    "@817": "@etb_80011E88",
+    "@818": "@eti_80026EC4"
   },
   "src/game/FlowPanel.cpp": {
     "__dt__6SpriteFv": "Sprite_Destroy",
