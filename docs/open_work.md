@@ -441,7 +441,7 @@ units that are next to each other in text and each hold one 8-byte slot,
 so no unit in text order is left to define them (solved 12-27: they are
 clGameMain.cpp's own, in front of its g_objCollChecker).
 
-12-27 recount (fable thread): 27 named variables had no source; 8 are left.
+12-27 recount (fable thread): 30 named variables had no source; 10 are left.
 Owned now: the race clock g_raceHud .. g_lapChangePending (clGameMain.cpp,
 declared in game/RaceClock.h), g_drawEffectCamera (DrawEffectPool.cpp, as a
 plain CameraView), DbgMenu's particle flags and palette sets
