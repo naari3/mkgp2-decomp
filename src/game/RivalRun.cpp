@@ -1408,7 +1408,7 @@ extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but inc
 #include "sysdolphin/baselib/lobj.h"
 #include "sound/SoundChannels.h"
 
-extern unsigned int g_totalLaps;
+extern int g_totalLaps;
 
 /* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 } /* extern "C" */
