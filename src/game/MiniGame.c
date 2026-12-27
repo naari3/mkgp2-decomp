@@ -285,54 +285,46 @@ const float g_mgCourseDN[6] = {
 
 /* .data 0x8048DAA8..0x8048E138 */
 const float *g_miniGameCardCourseData[8][3][2] = {
-    (const float *)&g_mgCardMR_cc0h0,
-    (const float *)&g_mgCardMR_cc0h1,
-    (const float *)&g_mgCardMR_cc1h0,
-    (const float *)&g_mgCardMR_cc1h1,
-    (const float *)&g_mgCardMR_cc2h0,
-    (const float *)&g_mgCardMR_cc2h1,
-    (const float *)&g_mgCardDK[0],
-    (const float *)&g_mgCardDK[1],
-    (const float *)&g_mgCardDK[2],
-    (const float *)&g_mgCardDK[3],
-    (const float *)&g_mgCardDK[4],
-    (const float *)&g_mgCardDK[5],
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    (const float *)&g_mgCardKP_cc0h0,
-    (const float *)&g_mgCardKP_cc0h1,
-    (const float *)&g_mgCardKP_cc1h0,
-    (const float *)&g_mgCardKP_cc1h1,
-    (const float *)&g_mgCardKP_cc2h0,
-    (const float *)&g_mgCardKP_cc2h1,
-    (const float *)&g_mgCardRB_cc0h0,
-    (const float *)&g_mgCardRB_cc0h1,
-    (const float *)&g_mgCardRB_cc1h0,
-    (const float *)&g_mgCardRB_cc1h1,
-    (const float *)&g_mgCardRB_cc2h0,
-    (const float *)&g_mgCardRB_cc2h1,
-    &g_mgCardYI[0],
-    &g_mgCardYI[1],
-    &g_mgCardYI[2],
-    &g_mgCardYI[3],
-    &g_mgCardYI[4],
-    &g_mgCardYI[5],
-    &g_mgCardDN[0],
-    &g_mgCardDN[1],
-    &g_mgCardDN[2],
-    &g_mgCardDN[3],
-    &g_mgCardDN[4],
-    &g_mgCardDN[5]
+    {
+        { (const float *)&g_mgCardMR_cc0h0, (const float *)&g_mgCardMR_cc0h1 },
+        { (const float *)&g_mgCardMR_cc1h0, (const float *)&g_mgCardMR_cc1h1 },
+        { (const float *)&g_mgCardMR_cc2h0, (const float *)&g_mgCardMR_cc2h1 }
+    },
+    {
+        { (const float *)&g_mgCardDK[0], (const float *)&g_mgCardDK[1] },
+        { (const float *)&g_mgCardDK[2], (const float *)&g_mgCardDK[3] },
+        { (const float *)&g_mgCardDK[4], (const float *)&g_mgCardDK[5] }
+    },
+    {
+        { 0, 0 },
+        { 0, 0 },
+        { 0, 0 }
+    },
+    {
+        { 0, 0 },
+        { 0, 0 },
+        { 0, 0 }
+    },
+    {
+        { (const float *)&g_mgCardKP_cc0h0, (const float *)&g_mgCardKP_cc0h1 },
+        { (const float *)&g_mgCardKP_cc1h0, (const float *)&g_mgCardKP_cc1h1 },
+        { (const float *)&g_mgCardKP_cc2h0, (const float *)&g_mgCardKP_cc2h1 }
+    },
+    {
+        { (const float *)&g_mgCardRB_cc0h0, (const float *)&g_mgCardRB_cc0h1 },
+        { (const float *)&g_mgCardRB_cc1h0, (const float *)&g_mgCardRB_cc1h1 },
+        { (const float *)&g_mgCardRB_cc2h0, (const float *)&g_mgCardRB_cc2h1 }
+    },
+    {
+        { &g_mgCardYI[0], &g_mgCardYI[1] },
+        { &g_mgCardYI[2], &g_mgCardYI[3] },
+        { &g_mgCardYI[4], &g_mgCardYI[5] }
+    },
+    {
+        { &g_mgCardDN[0], &g_mgCardDN[1] },
+        { &g_mgCardDN[2], &g_mgCardDN[3] },
+        { &g_mgCardDN[4], &g_mgCardDN[5] }
+    }
 };
 /* Coin step tables, {threshold, coins} pairs ending in a {-1, -1} sentinel,
  * reached through g_nokoNokoCoinTables. The four groups A-D hold six copies
