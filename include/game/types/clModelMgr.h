@@ -5,8 +5,8 @@ struct ZoneVisibility;
 struct clModelGroup;
 
 /* The course's placed-object models (8 bytes): the model groups the course
- * table names (mapobject/fn_8017B1C0.cpp builds them from the course
- * model), drawn for the camera's zone in `zones`; Update and Draw walk the
+ * table names (the constructor in mapobject/mapobject.cpp builds them from the
+ * course model), drawn for the camera's zone in `zones`; Update and Draw walk the
  * groups. */
 struct clModelMgr {
     ZoneVisibility *zones;
