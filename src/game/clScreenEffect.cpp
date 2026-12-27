@@ -45,7 +45,7 @@ extern "C" {
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/clNormal3D.h"
-GXTexObj *BackupBuffer_InitAsTexture(void); /* game/BootDispatcher.h does not declare it: BootDispatcher.cpp has its own GXTexObj, and the header's other users see dolphin's */
+GXTexObj *BackupBuffer_InitAsTexture(void); /* BootDispatcher.cpp; its header stays free of the GX types */
 }
 #include "game/types/TransitionTextureVertex.h"
 #include "game/StrPcbDevice.h"

@@ -28,16 +28,15 @@ void BootStateStruct_RefreshIfDue();
 #include "triforce/amboot.h"
 int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
-void *AmBoot_GetRenderMode(int); /* amboot.c returns a const GXRenderModeObj *; triforce/amboot.h leaves it out */
+const GXRenderModeObj *AmBoot_GetRenderMode(unsigned int); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
 /* triforce/amsys.h returns an AmInfo *; this unit reads it as its BootState view */
 BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
 #include "game/SceneFlow.h"
-#include "game/SceneFlow.h"
 #include "dolphin/os/OSAlloc.h"
-void HSD_InitComponent(void *); /* initialize.c takes a GXRenderModeObj *, which this unit keeps as void * (see AmBoot_GetRenderMode) */
+void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include <dolphin/vi.h>
 #include "game/Backup.h"
 #include "game/PlayStats.h"
@@ -416,7 +415,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     PPCMthid0(hid | 0x200);
     *serviceMode=0;
     unsigned char service=0;
-    void *component=0;
+    GXRenderModeObj *component=0;
     unsigned int bootInfo[64];
     AmBoot_GetSavedRegion(bootInfo);
     int isService = bootInfo[0];
@@ -433,7 +432,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     error.enabled=enabled;
     if (isService) mode=2;
     if (AcLib_Init(serviceArg, mode, &error) == 0) {
-        component=AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
+        component=(GXRenderModeObj *)AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
         BootState *state=AmSys_GetInfo();
         AmCoin_SetCreditMax(255);
         g_bootState=*state;
