@@ -448,9 +448,6 @@ static inline int RollRareItem(void) {
     return (rand() % 20 == 0) ? 1 : 0;
 }
 
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mem_fns.h"
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */

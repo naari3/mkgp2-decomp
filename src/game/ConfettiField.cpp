@@ -25,9 +25,6 @@ const unsigned int kConfettiColors[6] = {
 extern void HSD_StateSetCullMode(int mode);
 #include "sysdolphin/baselib/displayfunc.h"
 #include "sysdolphin/baselib/cobj.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mtx_fns.h"
 #include "game/objview/part_render_private.h"
 #include "game/MemoryManager_Alloc.h"
