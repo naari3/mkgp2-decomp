@@ -329,7 +329,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     offset = sFollowOffset;
-    camera = (Vec *)(&g_drawEffectCamera.eye);
+    camera = &g_drawEffectCamera.eye;
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));
     Vec3_Add_DestFirst(&target, &kartPos, &offset);
     Vec3_Lerp(&self->position, target, self->position, sub->u14.grow);

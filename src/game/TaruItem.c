@@ -58,7 +58,7 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        GetSpawnPosition((Vec *)&item->velocity, 0.0f, 0.0f, 0.0f);
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         state->u14.tether = 0.0f;
         state->u18.tetherScale = item->scale;
@@ -286,7 +286,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             TaruItem_StopRollSE(sub);
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
@@ -299,7 +299,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);
             } else {
                 Item_HitOff(self);
-                GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 TaruItem_StopRollSE(sub);
                 Item_React(self, ITEM_REACT_WALL);
                 return;

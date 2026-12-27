@@ -722,7 +722,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
     case ITEM_MEMAI_KIN:
         if (context->effect) {
             JointByName_GetWorldPosition(&cameraEffectPosition, &item->sprite, "item_center_joint");
-            Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, (Vec *)(&g_drawEffectCamera.eye));
+            Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, &g_drawEffectCamera.eye);
             float magnitude = Vec3_Magnitude_Wrapper(&cameraOffset);
             magnitude = 1.0f / magnitude;
             magnitude = 2.0f * magnitude;
