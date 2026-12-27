@@ -1086,7 +1086,7 @@ game/DbgScene_InitAnimSlotArray.cpp:
 	extabindex  start:0x800236A8 end:0x800236B4
 	.text       start:0x800D2BEC end:0x800D2C28
 	.ctors      start:0x802E8900 end:0x802E8904
-	.bss        start:0x80618C68 end:0x80638068
+	.bss        start:0x80618C68 end:0x80638300
 
 game/MathLib.c:
 	extab       start:0x8000B0C4 end:0x8000B1FC

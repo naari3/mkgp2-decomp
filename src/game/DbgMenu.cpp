@@ -55,15 +55,7 @@ public:
 };
 typedef clHidaka DbgMenu;
 
-#include "game/types/TEXPalette.h"
-typedef struct PaletteSet {
-    TEXPalette *pal;
-    int count;
-    unsigned char *rgb;
-    unsigned char *ci;
-    int color;
-    void NextColor();
-} PaletteSet;
+#include "game/types/DbgPaletteSet.h"
 
 
 typedef struct ResNode {
@@ -196,9 +188,6 @@ int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
 signed char g_scrollListInit;
-/* no source unit defines these two yet (.bss 0x8063825C) */
-extern PaletteSet g_dbgAkabeiPalette;
-extern PaletteSet g_dbgJoutyuuPalette;
 }
 
 #include "game/types/JointTable.h"
@@ -227,8 +216,12 @@ extern unsigned char ModelView_UpdateDone(DbgModel *view);
 #include "dolphin/gx/GXLighting.h"
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
-extern Particle g_dbgParticles[500]; /* defined in DbgScene_InitAnimSlotArray.cpp, this unit's split-off initializer */
+/* these four are defined in DbgScene_InitAnimSlotArray.cpp, this unit's
+ * split-off initializer */
+extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];
+extern PaletteSet g_dbgAkabeiPalette[4];
+extern PaletteSet g_dbgJoutyuuPalette[4];
 }
 
 #include "game/types/WGPipe.h"
@@ -443,7 +436,7 @@ public:
     virtual ~clHidaka_test03();
 public:
     clHidaka_test03() {
-        LOAD_PALETTE_SET(g_dbgAkabeiPalette, "tpl2_JP_at_sp_c10_akabei_a.tpl")
+        LOAD_PALETTE_SET(g_dbgAkabeiPalette[0], "tpl2_JP_at_sp_c10_akabei_a.tpl")
     }
 };
 
@@ -463,7 +456,7 @@ public:
     virtual ~clHidaka_test05();
 public:
     clHidaka_test05() {
-        LOAD_PALETTE_SET(g_dbgJoutyuuPalette, "tpl2_sp_joutyuu.tpl")
+        LOAD_PALETTE_SET(g_dbgJoutyuuPalette[0], "tpl2_sp_joutyuu.tpl")
         Frame_SetClearColor(0, 0x80, 0, 0);
     }
 };
@@ -1471,10 +1464,10 @@ void clHidaka_test03::Draw()
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
-    set = &g_dbgAkabeiPalette;
+    set = &g_dbgAkabeiPalette[0];
     e0 = TEXGetPaletteEntry(set->pal, 0);
-    e1 = TEXGetPaletteEntry(g_dbgAkabeiPalette.pal, 1);
-    GXLoadTexObj(g_dbgAkabeiPalette.rgb, GX_TEXMAP0);
+    e1 = TEXGetPaletteEntry(g_dbgAkabeiPalette[0].pal, 1);
+    GXLoadTexObj(g_dbgAkabeiPalette[0].rgb, GX_TEXMAP0);
     if (e0->clut != 0) {
         GXLoadTlut(set->ci, 0);
     }
@@ -1555,7 +1548,7 @@ void clHidaka_test05::Draw()
     r.x = 0.0f;
     r.y = 0.0f;
     r.z = 1.0f;
-    DbgScene_DrawTexturedQuad(&g_dbgJoutyuuPalette, &r, 0);
+    DbgScene_DrawTexturedQuad(&g_dbgJoutyuuPalette[0], &r, 0);
 }
 
 clHidaka_test05::~clHidaka_test05()
