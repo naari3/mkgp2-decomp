@@ -98,7 +98,7 @@ public:
 
 /* Ranking curve samples, character names, panel placements and animation IDs. */
 #include "game/speed_curves.h"
-#include "game/ResourceTable_GetFlagsByte.h"
+#include "game/ResourceTable.h"
 /* Character names for the ranking board: katakana and full-width roman
  * (Shift-JIS). The short ones (MARIO, WARIO, ...) are .sdata2 strings. */
 static const char nameLuigiKana[12] = "ルイージ";

@@ -251,7 +251,7 @@ typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
 typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
-#include "game/ResourceTable_GetFlagsByte.h"
+#include "game/ResourceTable.h"
 extern unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
 static inline int Ribbon_GetKind(int id)
 {
