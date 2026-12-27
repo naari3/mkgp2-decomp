@@ -327,7 +327,7 @@ typedef struct ObstacleHitEvent {
         char raw[0x1ec];
         struct {
             char pad_0x0[0x8];
-            int kind8;                 /* 0x8 */
+            int kind;                  /* 0x8: ItemObject::kind */
         } head;
     };
 } ObstacleHitEvent;
@@ -2352,9 +2352,9 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
         return 0;
     }
     copy = *evt;
-    if (evt->head.kind8 == 0x32) {
-        id = 0x32;
-    } else if (evt->head.kind8 == 8) {
+    if (evt->head.kind == ITEM_BANANA) {
+        id = ITEM_BANANA;
+    } else if (evt->head.kind == 8) {
         id = 0x11c;
     } else {
         return 0;
