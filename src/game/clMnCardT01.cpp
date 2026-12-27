@@ -25,9 +25,9 @@ extern "C" {
 #include "game/ChoicePanelInline.h"
 static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
 static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
-    clIntCounter *f = (clIntCounter *)self->fader.get();
+    clIntCounter *f = self->fader.get();
     BuyFadeTick(f);
-    if (input->held == 1 || ((clIntCounter *)self->fader.get())->Done()) {
+    if (input->held == 1 || self->fader->Done()) {
         self->window->Close();
         self->subState = clMnCardT01::SAVE_WAIT_POPUP;
     }
@@ -191,7 +191,7 @@ purchase:
     state = STATE_SAVE;
     subState = SAVE_WRITE;
     card_save_trigger(0);
-    if (*(int *)window.get()) {
+    if (window->state) {
         window->Close();
     }
     if (g_playerData.HasExtraItem() == 1) {
@@ -239,9 +239,9 @@ void clMnCardT01::Update() {
         state = STATE_FADE_IN;
         break;
     case STATE_FADE_IN: {
-        clIntCounter *f = (clIntCounter *)fader.get();
+        clIntCounter *f = fader.get();
         BuyFadeTick(f);
-        if (((clIntCounter *)fader.get())->Done()) {
+        if (fader->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) {
                 timer = g_cardMenuRetryTimeouts[1] + 1;
