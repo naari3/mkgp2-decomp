@@ -731,12 +731,9 @@ char *get_title_name_global(clRankLog *self)
     return get_title_name(self, g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
-/* fakematch (byte offset): the title row is read by a byte offset.
- * natural: tbl[title].type. 12-27, lane 1: that changes the code. */
 char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name)
 {
-    int off;
-    const TitleEntry *tbl;
+    const TitleEntry *entry;
     const char *tstr;
 
     if (title < 0 || title >= 0xBB) {
@@ -747,10 +744,9 @@ char *get_title_name(clRankLog *self, int title, unsigned char count, int unused
         DebugPrintf("NameID error %d - game/ranklog.cpp Line.723\n", name);
         return "";
     }
-    tbl = RankLog_titleEntries;
-    off = title * (int)sizeof(TitleEntry);
+    entry = &RankLog_titleEntries[title];
     tstr = TitleStr(title);
-    switch (((const TitleEntry *)((const char *)tbl + off))->type) {
+    switch (entry->type) {
     case 0:
         sprintf(g_titleTextBuf, "%s%s", tstr, NameStr(name));
         break;

@@ -65,7 +65,6 @@ void CoinSystem_TimedUpdate(void);
 #include "game/QuantizeInput.h"
 
 
-struct TaBookend { Vec eye, target; };
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
@@ -84,7 +83,7 @@ int __ptmf_test(const void *);
 int KartMovement_GetCurrentItemId(KartDriver *);
 unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack);
 void RankLog_OnPlayerVictory(clRankLog *, int, int);
-TaBookend *TaMode_GetDemoCameraBookend(void);
+#include "game/TaDemoCamera.h"
 #include "game/types/mtx_fns.h"
 int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
 

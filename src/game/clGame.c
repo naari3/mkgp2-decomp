@@ -21,6 +21,7 @@ C_REGION_BEGIN
 #include "game/types/ItemBoxSpawnEntry.h"
 #include "game/types/CoinSpawn.h"
 #include "game/types/Vec.h"
+#include "game/TaDemoCamera.h"
 #include "game/types/CourseObject.h"
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
@@ -4258,34 +4259,41 @@ float g_cupFarPlanes8[2][4] = {
     {65535.0f, 65535.0f, 65535.0f, 65535.0f},
 };
 
-/* element type read off the values (all floats), not from code */
-float g_taDemoCameraBookends[204] = {
-    0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    -100.0f, 0.0f, 0.0f, 0.0f, -95.0f, -115.0f, 0.0f, 0.0f,
-    0.0f, 1000.0f, -95.0f, -115.0f, 0.0f, 0.0f, 0.0f, 1000.0f,
-    -95.0f, -50.0f, 0.0f, 0.0f, 0.0f, 1000.0f, -95.0f, -50.0f,
-    0.0f, 0.0f, 0.0f, 1000.0f, -95.0f, -70.0f, 0.0f, 0.0f,
-    0.0f, -1000.0f, -95.0f, -70.0f, 0.0f, 0.0f, 0.0f, -1000.0f,
-    -95.0f, -50.0f, 0.0f, 0.0f, 0.0f, -1000.0f, -3755.0f, 180.0f,
-    -4776.0f, -3972.0f, 500.0f, -3647.0f, -1140.0f, 30.0f, 800.0f, -1130.7f,
-    60.0f, 1000.0f, -1140.0f, 30.0f, 800.0f, -1130.7f, 60.0f, 1000.0f,
-    5250.0f, 400.0f, 100.0f, 0.0f, 0.0f, 0.0f, 5250.0f, 400.0f,
-    100.0f, 0.0f, 0.0f, 0.0f, -196.14f, 1306.5f, -4731.09f, -1005.6f,
-    1880.0f, -6343.12f, -803.0f, 1306.5f, -4731.09f, 71.933f, 1880.0f, -6343.12f,
-    739.2979f, 50.2515f, -4135.98f, 542.3983f, 172.7389f, -4558.9f, 3867.444f, 300.0f,
-    -914.565f, 302.506f, 300.7389f, -484.37f, 0.0f, 0.0f, -100.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, -100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    -100.0f, 0.0f, 0.0f, 0.0f
+struct TaBookend g_taDemoCameraBookends[17][2] = {  /* [cup][round] */
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{-95.0f, -115.0f, 0.0f}, {0.0f, 0.0f, 1000.0f}},
+     {{-95.0f, -115.0f, 0.0f}, {0.0f, 0.0f, 1000.0f}}},
+    {{{-95.0f, -50.0f, 0.0f}, {0.0f, 0.0f, 1000.0f}},
+     {{-95.0f, -50.0f, 0.0f}, {0.0f, 0.0f, 1000.0f}}},
+    {{{-95.0f, -70.0f, 0.0f}, {0.0f, 0.0f, -1000.0f}},
+     {{-95.0f, -70.0f, 0.0f}, {0.0f, 0.0f, -1000.0f}}},
+    {{{-95.0f, -50.0f, 0.0f}, {0.0f, 0.0f, -1000.0f}},
+     {{-3755.0f, 180.0f, -4776.0f}, {-3972.0f, 500.0f, -3647.0f}}},
+    {{{-1140.0f, 30.0f, 800.0f}, {-1130.7f, 60.0f, 1000.0f}},
+     {{-1140.0f, 30.0f, 800.0f}, {-1130.7f, 60.0f, 1000.0f}}},
+    {{{5250.0f, 400.0f, 100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{5250.0f, 400.0f, 100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{-196.14f, 1306.5f, -4731.09f}, {-1005.6f, 1880.0f, -6343.12f}},
+     {{-803.0f, 1306.5f, -4731.09f}, {71.933f, 1880.0f, -6343.12f}}},
+    {{{739.2979f, 50.2515f, -4135.98f}, {542.3983f, 172.7389f, -4558.9f}},
+     {{3867.444f, 300.0f, -914.565f}, {302.506f, 300.7389f, -484.37f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
+    {{{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}},
+     {{0.0f, 0.0f, -100.0f}, {0.0f, 0.0f, 0.0f}}},
 };
 
 /* Race context unit, .text 0x8009BAC4..0x8009DD64: race/rank/kart-slot
@@ -6434,22 +6442,14 @@ RaceContextSlot *GetRaceContextPtr(void)
     return g_raceContexts.slots;
 }
 
-/* fakematch (byte offset): the round's five entries are reached by a byte
- * offset (g_longRoundFlag * 0x50), and the last stores through it again.
- * natural: e = g_raceResultRankEntries[g_longRoundFlag] and e[i].x = ...
- * 12-27, lane 1: that changes the code. */
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
 {
-    RankEntry *e;
-    int off;
+    int round = g_longRoundFlag;
     int i;
     int j;
 
-    off = g_longRoundFlag * 0x50;
-    e = (RankEntry *)((unsigned char *)g_raceResultRankEntries + off);
-
     for (i = 0; i < 5; i++) {
-        if (0.0f == e[i].time || time <= e[i].time) {
+        if (0.0f == g_raceResultRankEntries[round][i].time || time <= g_raceResultRankEntries[round][i].time) {
             break;
         }
     }
@@ -6458,23 +6458,16 @@ int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
     }
     if (i != 4) {
         for (j = 4; j > i; j--) {
-            e[j].charId = e[j - 1].charId;
-            e[j].position = e[j - 1].position;
-            e[j].score = e[j - 1].score;
-            e[j].time = e[j - 1].time;
+            g_raceResultRankEntries[round][j].charId = g_raceResultRankEntries[round][j - 1].charId;
+            g_raceResultRankEntries[round][j].position = g_raceResultRankEntries[round][j - 1].position;
+            g_raceResultRankEntries[round][j].score = g_raceResultRankEntries[round][j - 1].score;
+            g_raceResultRankEntries[round][j].time = g_raceResultRankEntries[round][j - 1].time;
         }
     }
-    e[i].charId = charId;
-    {
-        unsigned char *u = (unsigned char *)g_raceResultRankEntries;
-        RankEntry *t;
-
-        u += off;
-        t = (RankEntry *)u + i;
-        t->position = pos;
-        t->score = score;
-        t->time = time;
-    }
+    g_raceResultRankEntries[round][i].charId = charId;
+    g_raceResultRankEntries[round][i].position = pos;
+    g_raceResultRankEntries[round][i].score = score;
+    g_raceResultRankEntries[round][i].time = time;
     return i;
 }
 
@@ -6715,11 +6708,7 @@ float GetCourseFarPlane(void)
 #include "game/types/RankSlot.h"
 
 
-/* fakematch (byte offset): the cup's and round's camera rows (12 and 6
- * floats) are reached by a byte offset. natural:
- * &g_taDemoCameraBookends[g_cupId * 12 + g_longRoundFlag * 6]. 12-27,
- * lane 1: that changes the code. */
-void *TaMode_GetDemoCameraBookend(void)
+struct TaBookend *TaMode_GetDemoCameraBookend(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6727,7 +6716,7 @@ void *TaMode_GetDemoCameraBookend(void)
     if (g_longRoundFlag < 0) {
         return 0;
     }
-    return (unsigned char *)g_taDemoCameraBookends + g_cupId * 0x30 + g_longRoundFlag * 0x18;
+    return &g_taDemoCameraBookends[g_cupId][g_longRoundFlag];
 }
 
 /* ==== card-name check ==== */
