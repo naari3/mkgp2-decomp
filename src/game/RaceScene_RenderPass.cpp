@@ -292,7 +292,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("map", heap);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     heap = HeapStats_DumpForTag("map manager", heap);
-    g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
+    g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseLightDesc());
     heap = HeapStats_DumpForTag("light", heap);
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceRenderTarget);
     Frame_SetHook(0, camera);

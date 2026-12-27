@@ -393,7 +393,7 @@ clCGameMR::clCGameMR() {
     courseData = (const MRCourseData *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
     environment = new CourseEnvironment;
-    lights = HSD_LObjLoadDesc(GetCourseDataPtr());
+    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);

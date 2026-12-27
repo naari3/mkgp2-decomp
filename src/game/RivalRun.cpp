@@ -1386,7 +1386,7 @@ clCGameRB::clCGameRB() {
     SetReverseRoundFlag(0);
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(6, 0, 0);
-    lights = HSD_LObjLoadDesc(GetCourseDataPtr());
+    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = 0;

@@ -34,7 +34,7 @@ C_REGION_BEGIN
 extern int g_cupId;
 extern int g_longRoundFlag;
 
-extern char *Block2[];
+extern char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
 extern const char *luigi_handle_dat[];
 extern const char *wario_handle_dat[];
@@ -3265,7 +3265,7 @@ char *g_dnStadiumJointNames[18] = {
     "DN_stadium_long_alpha_joint", 0, "DN_stadium_short_normal_joint", "DN_stadium_long_normal_joint",
     "DN_stadium_short_reverse_joint", "DN_stadium_long_reverse_joint",
 };
-char *Block2[18] = {
+char *g_mrHighwayChallengeJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
@@ -3799,7 +3799,7 @@ CourseData g_courseParamTable[17][2] = {
     {
         { /* [9][0] */
             "MR_highway challenge",
-            { Block2, Block2, Block2, Block2 },
+            { g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames },
             { "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat" },
             {
                 {
@@ -3825,7 +3825,7 @@ CourseData g_courseParamTable[17][2] = {
         },
         { /* [9][1] */
             "MR_highway challenge",
-            { Block2, Block2, Block2, Block2 },
+            { g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames, g_mrHighwayChallengeJointNames },
             { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" },
             {
                 {

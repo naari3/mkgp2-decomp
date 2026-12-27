@@ -204,7 +204,7 @@ void VSMode_Init(void* self_)
     self->environment = new CourseEnvironment;
     ProcessSystemTick("OK clMap()");
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
-    g_vsShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
+    g_vsShadowLight = HSD_LObjLoadDesc(GetCourseLightDesc());
     self->camera = new clShadow(1000.0f, 0.1f, 0x100, 0x100, g_vsShadowLight);
     Frame_SetHook(0, self->camera);
     g_raceCamera = self->camera;
