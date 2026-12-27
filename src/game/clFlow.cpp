@@ -2,10 +2,8 @@
  * 0x801B7B04..0x801BA1A4: clFlow, the menu flow, and clFlowProcess, the base
  * of the menu steps. One TU (the data puts the course tables, clFlow's table,
  * the jump tables and clFlowProcess's table in that order). -inline deferred,
- * so the functions are in reverse address order. The middle is the old
- * FlowTimer_UpdateDigits.c patchwork (tools/merge_tus.py; names suffixed _pN, mapped back
- * in tools/extab_user_renames.json); the clFlow members still read the object
- * through their part's view type.
+ * so the functions are in reverse address order; the ==== markers give each
+ * function's address.
  */
 #include "game/sprite/Sprite.h"
 #include "game/clGame.h"
@@ -134,7 +132,7 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 
 } /* extern "C" */
 
-/* ==== game/fn_801B9928.cpp (0x801b9928) ==== */
+/* ==== clFlow::clFlow (0x801B9928) ==== */
 C_REGION_END
 #include "game/types/operator_new.h"
 #include "game/types/MenuMode.h"
@@ -363,7 +361,7 @@ clFlow::clFlow() {
     clButtonLamp_GetInstance()->SetStatus(1);
 }
 
-/* ==== game/fn_801B9740.cpp (0x801b9740) ==== */
+/* ==== clFlow::~clFlow (0x801B9740) ==== */
 extern "C"{
 extern Sprite *g_flowTimerDigitSprites[3];
 extern Sprite *g_flowTimerRingSprites[4];
@@ -419,7 +417,7 @@ clFlow::~clFlow() {
 }
 C_REGION_BEGIN
 
-/* ==== game/Update__6clFlowFv.cpp (0x801b8ec0) ==== */
+/* ==== clFlow::Update (0x801B8EC0) ==== */
 C_REGION_END
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
@@ -653,7 +651,7 @@ int clFlow::Update() {
 }
 C_REGION_BEGIN
 
-/* ==== game/fn_801B8BD8.cpp (0x801b8bd8) ==== */
+/* ==== clFlow::Draw (0x801B8BD8) ==== */
 C_REGION_END
 #include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
@@ -707,7 +705,7 @@ void clFlow::Draw() {
 }
 C_REGION_BEGIN
 
-/* ==== game/SetupBgSprites.cpp (0x801b8a80) ==== */
+/* ==== SetupBgSprites (0x801B8A80) ==== */
 C_REGION_END
 extern "C" int SetupBgSprites(unsigned char enable) {
     if (g_flowBannerState >= 0 && enable == 1) {
@@ -742,7 +740,7 @@ extern "C" int SetupBgSprites(unsigned char enable) {
 }
 C_REGION_BEGIN
 
-/* ==== game/FlowModeBanner_SetAnim.c (0x801b89c8) ==== */
+/* ==== FlowModeBanner_SetAnim (0x801B89C8) ==== */
 extern "C" {
 int FlowModeBanner_SetAnim(unsigned char flag) {
     void *sprite = g_flowBannerSprite;
@@ -769,7 +767,7 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
 }
 } /* extern "C" */
 
-/* ==== game/FlowGuide_Open.cpp (0x801b8918) ==== */
+/* ==== FlowGuide_Open (0x801B8918) ==== */
 C_REGION_END
 static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
     sprite->x = x;
@@ -790,7 +788,7 @@ extern "C" int FlowGuide_Open(int value) {
 }
 C_REGION_BEGIN
 
-/* ==== game/FlowGuide_SetText.c (0x801b8874) ==== */
+/* ==== FlowGuide_SetText (0x801B8874) ==== */
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 int FlowGuide_SetText(int value) {
@@ -811,7 +809,7 @@ int FlowGuide_SetText(int value) {
 }
 } /* extern "C" */
 
-/* ==== game/FlowGuide_Close.c (0x801b87d8) ==== */
+/* ==== FlowGuide_Close (0x801B87D8) ==== */
 extern "C" {
 int FlowGuide_Close(void) {
     struct Sprite *sprite = g_flowGuideSprite;
@@ -830,7 +828,7 @@ int FlowGuide_Close(void) {
     return 1;
 }
 
-/* ==== game/FlowGuide_IsActive.c (0x801b87b0) ==== */
+/* ==== FlowGuide_IsActive (0x801B87B0) ==== */
 int FlowGuide_IsActive(void) {
     if (g_flowGuideSprite != 0) {
         return 1;
@@ -839,7 +837,7 @@ int FlowGuide_IsActive(void) {
 }
 } /* extern "C" */
 
-/* ==== game/FlowCaption_Open.cpp (0x801b85dc) ==== */
+/* ==== FlowCaption_Open (0x801B85DC) ==== */
 C_REGION_END
 extern "C"{
 int FlowCaption_Open(int kind, unsigned char alt, short param);
@@ -883,7 +881,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
 }
 C_REGION_BEGIN
 
-/* ==== game/FlowCaption_Decide.c (0x801b8540) ==== */
+/* ==== FlowCaption_Decide (0x801B8540) ==== */
 extern "C" {
 int FlowCaption_Decide(short value) {
     void *sprite = g_flowCaptionSprite;
@@ -903,7 +901,7 @@ int FlowCaption_Decide(short value) {
     return 1;
 }
 
-/* ==== game/FlowCaption_SetValue.c (0x801b84b4) ==== */
+/* ==== FlowCaption_SetValue (0x801B84B4) ==== */
 int FlowCaption_SetValue(short value) {
     void *sprite = g_flowCaptionSprite;
     if (sprite == 0) {
@@ -919,7 +917,7 @@ int FlowCaption_SetValue(short value) {
     return 1;
 }
 
-/* ==== game/FlowCaption_Exit.c (0x801b8434) ==== */
+/* ==== FlowCaption_Exit (0x801B8434) ==== */
 int FlowCaption_Exit(void) {
     void *sprite = g_flowCaptionSprite;
     if (sprite == 0) {
@@ -937,7 +935,7 @@ int FlowCaption_Exit(void) {
     return 1;
 }
 
-/* ==== game/FlowCaption_Close.c (0x801b8398) ==== */
+/* ==== FlowCaption_Close (0x801B8398) ==== */
 int FlowCaption_Close(short value) {
     void *sprite = g_flowCaptionSprite;
     if (sprite == 0) {
@@ -954,7 +952,7 @@ int FlowCaption_Close(short value) {
     return 1;
 }
 
-/* ==== game/InitBGM.c (0x801b833c) ==== */
+/* ==== InitBGM (0x801B833C) ==== */
 
 int InitBGM(void) {
     if (g_flowBgmStarted != 0) {
@@ -967,7 +965,7 @@ int InitBGM(void) {
     return 1;
 }
 
-/* ==== game/FlowTimer_Set.c (0x801b8154) ==== */
+/* ==== FlowTimer_Set (0x801B8154) ==== */
 extern signed char g_flowTimerBeepsLeft, g_flowTimerSecond;
 extern float g_flowTimerShown, g_flowTimerValue;
 
@@ -1012,7 +1010,7 @@ int FlowTimer_Set(float value) {
     return 1;
 }
 
-/* ==== game/FlowTimer_UpdateDigits.c (0x801b7ef8) ==== */
+/* ==== FlowTimer_UpdateDigits (0x801B7EF8) ==== */
 typedef struct CountdownSprites {
     void *digits[3];
     void *transitions[4];
