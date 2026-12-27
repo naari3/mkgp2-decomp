@@ -679,3 +679,16 @@ const char *Chara_GetName(int id, int lang) {
     }
     return g_langTexts[id + 4][lang];
 }
+
+/* g_langTexts by (id, lang); an id past the table gives the fallback, a
+ * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4; was
+ * GetTextureByIdAndLang.c.) */
+const char *GetTextureByIdAndLang(unsigned int id, int lang) {
+    if (id >= 0xA0) {
+        return g_langTextFallback;
+    }
+    if (lang < 0) {
+        lang = isJapanese();
+    }
+    return g_langTexts[id][lang];
+}

@@ -1891,18 +1891,13 @@ game/OrthoCam.cpp:
 	.sdata2     start:0x806D74A0 end:0x806D74C0
 
 game/CourseTables.c:
-	extab       start:0x8000D3A8 end:0x8000D3D0
-	extabindex  start:0x80024D58 end:0x80024D94
-	.text       start:0x8013BE98 end:0x8013C2D4
+	extab       start:0x8000D3A8 end:0x8000D3D8
+	extabindex  start:0x80024D58 end:0x80024DA0
+	.text       start:0x8013BE98 end:0x8013C334
 	.rodata     start:0x8035C6B8 end:0x803600E0
 	.data       start:0x8048E548 end:0x8048EA48
 	.sdata      start:0x806CF640 end:0x806CF648
 	.sdata2     start:0x806D74C0 end:0x806D7670
-
-game/GetTextureByIdAndLang.c:
-	extab       start:0x8000D3D0 end:0x8000D3D8
-	extabindex  start:0x80024D94 end:0x80024DA0
-	.text       start:0x8013C2D4 end:0x8013C334
 
 game/RenderTargetSingleton.cpp:
 	extab       start:0x8000D3D8 end:0x8000D400
