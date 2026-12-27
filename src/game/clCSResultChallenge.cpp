@@ -30,15 +30,11 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
-/* MSL's <stdlib.h> is not on the game units' include path */
-int rand(void);
+#include <stdlib.h>
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
 #include "game/Debug.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-extern unsigned long strlen(const char *);
+#include <string.h>
 
 }
 
@@ -200,7 +196,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     res[0].resId = 0x16D8;
     res[0].Show(535.0f, 380.0f, 1.0f);
     v = coins / 10 + 0x14BA;
-    if (coins / 10 == 0) v = 0x1ECD;
+    if (coins / 10 == 0) v = RES_BLANK;
     res[1].resId = v;
     res[1].Show(400.0f, 375.0f, 1.0f);
     res[3].resId = v;
@@ -213,12 +209,12 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     res[4].Show(450.0f, 375.0f, 1.0f);
     res[4].mode = RESCTRL_TEV_TINT;
     t = sRecordDigitTex[score / 100];
-    if (score / 100 == 0) t = 0x1ECD;
+    if (score / 100 == 0) t = RES_BLANK;
     res[5].resId = (short)t;
     res[8].resId = (short)t;
     res[8].mode = RESCTRL_TEV_TINT;
     t = sRecordDigitTex[(score / 10) % 10];
-    if (score / 10 == 0) t = 0x1ECD;
+    if (score / 10 == 0) t = RES_BLANK;
     res[6].resId = (short)t;
     res[9].resId = (short)t;
     res[9].mode = RESCTRL_TEV_TINT;
@@ -236,7 +232,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         texts[1].SetTexture("");
         texts[2].SetTexture("");
         for (int i = 5; i < 11; i++) {
-            res[i].resId = 0x1ECD;
+            res[i].resId = RES_BLANK;
         }
         texts[0].SetPos(80.0f, 360.0f);
         res[1].Show(400.0f, 355.0f, 1.0f);

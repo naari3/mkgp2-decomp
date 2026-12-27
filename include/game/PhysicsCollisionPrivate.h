@@ -24,7 +24,7 @@ struct PhysicsCollisionCar {
 /* The other kart's collision body, as a kart collision record names it. */
 struct PhysicsCollisionBody {
     char pad00[0x2C];
-    int kartIndex;              /* 0x2C: index into Read_U32 (the kart controllers) */
+    int kartIndex;              /* 0x2C: index into g_enemyThinks (the kart controllers) */
     char pad30[0x1C];
     Vec center;     /* 0x4C */
 };
@@ -39,7 +39,7 @@ struct PhysicsCollisionHit {
 
 extern "C" {
 extern const Vec g_enemyRunGroundCorners[4];
-extern struct clEnemyThink *Read_U32[];
+extern struct clEnemyThink *g_enemyThinks[];
 extern struct clObjCollChecker *g_objCollChecker;
 PhysicsCollisionCar *GetPlayerCarBySlot(int);
 void Mtx4x4_TransposeTo4x3(const void *, void *);

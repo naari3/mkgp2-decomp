@@ -11,7 +11,6 @@
 #define CLGAME_OWNER
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/text_word.h"
 #include "game/GameIds.h"
 #include "game/CreditMgr.h"
 extern "C" {
@@ -4776,7 +4775,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 extern "C" {
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
-#include "game/types/text_word.h"
 #include "game/NameCheck_ScanBanned_private.h"
 /* .rodata 0x8031866C..0x8031B7C0: the file names of the course tables above,
  * as literals there. */
@@ -6709,7 +6707,6 @@ struct TaBookend *TaMode_GetDemoCameraBookend(void)
 }
 
 /* ==== card-name check ==== */
-#include "game/types/text_word.h"
 /* NameCheck: card-name filter (0x80099994..0x8009B98C), merged from
  * NameCheck_CardName.c + NameCheck_ScanBanned.c.
  *

@@ -43,8 +43,8 @@ struct clFlowRound : clFlowProcess {
     float timeLeft;
     ResCtrl cupPanel;       /* cup picture, by how far the cup is cleared */
     Sprite *sprEC;
-    Sprite *sprF0;
-    ResCtrl modePanel;      /* mode 1 only (0x15F4); 0x1ECD (nothing) otherwise */
+    Sprite *guide;          /* the guide bar (sprite 0x1DD, as clFlow's), message 0x1AE4 */
+    ResCtrl modePanel;      /* mode 1 only (0x15F4); RES_BLANK otherwise */
     enum Rounds { ROUNDS_NORMAL, ROUNDS_URA };
     unsigned char mode;     /* ROUNDS_URA: the URA rounds (g_roundIndex 4-7) */
     float cupBannerAlpha;

@@ -230,7 +230,7 @@ void clCSOrgKartModel::SetViewOffset(float x, float y) {
     viewY = y;
 }
 
-/* 0x8021A430..0x8021A7BC (once ObjGroup.c): the setters that apply a
+/* 0x8021A430..0x8021A7BC: the setters that apply a
  * colour or a transform to every model of the kart (kart and tires, then
  * the driver pair, then the pony). Emitted first, so written last. */
 extern "C" void ObjGroup_SetPos(clCSOrgKartModel *g, float x, float y, float z) {

@@ -328,7 +328,6 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/RoundResult.h"
 
-#include "game/types/text_word.h"
 
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
@@ -449,9 +448,6 @@ static inline int RollRareItem(void) {
     return (rand() % 20 == 0) ? 1 : 0;
 }
 
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mem_fns.h"
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
@@ -836,9 +832,7 @@ int GetCoinMilage(PlayerData *p) {
 }
 
 /* ---- card field tables ---- */
-/* Several of the tables and strings below are read by nothing;
- * force_active keeps them, as the original link did. */
-#pragma force_active on
+/* Several of the tables and strings below are read by nothing. */
 
 /* .data 0x8049B608..0x8049BB30: the default player names and the card field
  * layout PlayerDataCard.cpp reads. The tags of 8 bytes or less live in .sdata2
@@ -1047,6 +1041,5 @@ extern const char lbl_8039E444[] = "所持アイテム数 : %d\n";
 extern const char lbl_8039E45C[] = "保存アイテム数 : %d\n";
 extern const char lbl_8039E474[] = "results(stage%02d) : %d, %d, %d\n";
 extern const char lbl_8039E498[] = "ghost[%d][%02d] - win : %d - %d\n";
-#pragma force_active reset
 
 }

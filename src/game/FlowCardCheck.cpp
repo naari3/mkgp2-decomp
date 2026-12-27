@@ -43,6 +43,9 @@ static int kGPGrp7[] = {0x157};
 static int kGPGrp8a[] = {0x15B};
 static int kGPGrp8b[] = {0x15A};
 static int kBattleGrp0[] = {0x151};
+/* The battle page's digit font: digits 0..9 are RES_WINS_DIGIT_0 + n. */
+enum CCBattleResource { RES_WINS_DIGIT_0 = 0x159B };
+
 static int kBattleGrp1[] = {0x154};
 static int kBattleGrp2[] = {0x18};
 
@@ -1048,15 +1051,18 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     SpriteGroup_CreateOrInit(&grp[0], kBattleGrp0, 0, kBattleGrpPos[0].x, kBattleGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kBattleGrp1, 0, kBattleGrpPos[1].x, kBattleGrpPos[1].y);
     SpriteGroup_CreateOrInit(&grp[2], kBattleGrp2, 0, kBattleGrpPos[2].x, kBattleGrpPos[2].y);
-    grp[1]->SetAnimParamCached(0x159D, 0x1ED3);
-    grp[1]->SetAnimParamCached(0x159C, 0x1ED1);
-    grp[1]->SetAnimParamCached(0x159B, 0x1ECF);
+    /* The win count: the animation's three digit slots (keyed by digit
+     * images 0..2) are first moved to keys of their own, 0x1ECF/0x1ED1/0x1ED3,
+     * so that setting one digit cannot hit another slot by its key. */
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, 0x1ED3);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, 0x1ED1);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0, 0x1ECF);
     short d;
-    d = pd->wins < 100 ? RES_BLANK : pd->wins / 100 % 10 + 0x159B;
+    d = pd->wins < 100 ? RES_BLANK : pd->wins / 100 % 10 + RES_WINS_DIGIT_0;
     grp[1]->SetAnimParamCached(0x1ED3, d);
-    d = pd->wins < 10 ? RES_BLANK : pd->wins / 10 % 10 + 0x159B;
+    d = pd->wins < 10 ? RES_BLANK : pd->wins / 10 % 10 + RES_WINS_DIGIT_0;
     grp[1]->SetAnimParamCached(0x1ED1, d);
-    grp[1]->SetAnimParamCached(0x1ECF, pd->wins % 10 + 0x159B);
+    grp[1]->SetAnimParamCached(0x1ECF, pd->wins % 10 + RES_WINS_DIGIT_0);
     grp[1]->SetAnimParamCached(0x15B0, RES_BLANK);
     grp[1]->SetAnimParamCached(0x15A8, RES_BLANK);
     grp[1]->SetAnimParamCached(0x15A7, RES_BLANK);
@@ -1113,7 +1119,7 @@ clFlowCCBattle::~clFlowCCBattle() {
     }
     for (int i = 0; i < 10; i++) {
         ReleaseResource(i + 0x15A6);
-        ReleaseResource(i + 0x159B);
+        ReleaseResource(i + RES_WINS_DIGIT_0);
     }
 }
 

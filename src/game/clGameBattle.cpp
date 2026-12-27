@@ -25,7 +25,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/text_word.h"
 #include "game/types/LakituStart.h"
 #include "game/types/PlayerData.h"
 #include "game/types/reg_args.h"

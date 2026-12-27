@@ -188,8 +188,8 @@ def fakematch_section(d, rows, repo_url, commit):
                              [['<a href="%s/blob/%s/%s"><code>%s</code></a>' % (E(repo_url), E(ref), E(p), E(p)), n]
                               for p, n in f['top_files']]))
     rows_o = []
-    for key, label in (('text', 'Functions moved inside .text (tools/reorder_text.py)'),
-                       ('data', 'Data moved inside its section (tools/reorder_data.py)'),
+    for key, label in (('text', 'Functions moved inside .text (none since 12-27)'),
+                       ('data', 'Data moved inside its section (none since 12-27)'),
                        ('extab', 'Exception-table order declared (tools/reorder_extab.py; not counted as fakematch)')):
         rows_o.append([E(label), o[key]['units'], o[key]['entries']])
     out.append(details_table('Units that a tool reorders after compiling', ['What', '#Units', '#Entries'], rows_o))

@@ -10,9 +10,6 @@
  *  - DriveBehavior, which queues the {item, duration} steps of an item hit in a
  *    std::deque (the MSL deque/cdeque members at the end of .text).
  *
- * Until 2026-12-01 this was 15 units (DriveBehavior_HandleWpType.c ..
- * fn_801E5A18.cpp, docs/reports/tu_boundary_audit.md M8).
- *
  * -sym on: the out-of-line template and inline functions are generated in
  * the target's extab order, and each lands in the .text section of the file
  * it is defined in (this file, <deque>, <memory>, <cdeque>), which

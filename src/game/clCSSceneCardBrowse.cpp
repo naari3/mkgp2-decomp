@@ -746,7 +746,7 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
             dy = 48.0f + by;
             px -= 32.0f;
             for (j = 0; j < 8; j++) {
-                Draw2D_SpriteAlpha(layer, 10.0f * (float)j + px, dy, alpha, Time_GetClockDigit(7 - j, this->time[i]) + 0x1ecd, 0);
+                Draw2D_SpriteAlpha(layer, 10.0f * (float)j + px, dy, alpha, Time_GetClockDigit(7 - j, this->time[i]) + RES_BLANK, 0);
             }
         } else {
             Draw2D_TextF0Alpha(layer, px - 6.0f, by - 8.0f, alpha, "NO");

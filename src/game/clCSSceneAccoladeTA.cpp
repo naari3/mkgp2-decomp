@@ -551,7 +551,7 @@ void clCSSceneAccoladeTA::Draw() {
     {
         ResCtrl bg;
         unsigned int c = 255.0f * fade;
-        bg.mode = 2;
+        bg.mode = RESCTRL_TEV_COLOR;
         bg.SetSize(640.0f, 480.0f);
         bg.Show(320.0f, 240.0f, 1.0f);
         bg.SetColor(c);
@@ -562,7 +562,7 @@ void clCSSceneAccoladeTA::Draw() {
         {
             ResCtrl band;
             unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course.p->alpha));
-            band.mode = 2;
+            band.mode = RESCTRL_TEV_COLOR;
             band.SetSize(640.0f, 480.0f);
             band.Show(320.0f, 240.0f, 1.0f);
             band.SetColor(c2);

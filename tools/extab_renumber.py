@@ -5,8 +5,8 @@ Since 2026-12-27 tools/postprocess_extab_user.py names the compiler's
 anonymous symbols (exception tables, strings, tables, literals) itself, from
 the split target object, so the json needs no `"@N": "name"` keys; before
 that they had to be renumbered after every edit, which is where this tool's
-name comes from. Keys with a prefix (`active:`, `extern:`, `global:`) and
-the keys of units in tools/data_order.json still do something and are kept.
+name comes from. Keys with a prefix (`active:`, `extern:`, `global:`) still do
+something and are kept.
 
 Usage (repo root):
   python3 -I tools/extab_renumber.py src/game/Foo.cpp [...]     # report
@@ -128,8 +128,6 @@ def extabindex_entries(path: Path) -> list[tuple[str, str, str]]:
 
 def droppable(src: str, renames: dict) -> list[str]:
     """The @N keys of the unit that the build derives by itself."""
-    if src in json.loads((ROOT / "tools" / "data_order.json").read_text(encoding="utf-8")):
-        return []
     return [k for k, v in renames.get(src, {}).items()
             if is_anon(k) and not v.startswith(("active:", "extern:", "global:"))]
 

@@ -1,6 +1,5 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/types/text_word.h"
 #include <stdarg.h>
 #include "game/types/Buf256.h"
 #include "game/types/TextManager.h"
@@ -10,8 +9,9 @@
 /* Immediate-mode 2D helpers: clock digits, a screen fill, sprites and printf-style text. */
 
 extern "C" {
-/* MSL's <stdio.h> and <wchar.h> are not on the game units' include path */
-int vsprintf(char *, const char *, va_list);
+#include <stdio.h>
+/* by hand, not <wchar.h>: the wide texts here are unsigned short, which
+ * MSL's vswprintf (wchar_t) does not take */
 int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
 #include "game/SpriteHandle.h"
 

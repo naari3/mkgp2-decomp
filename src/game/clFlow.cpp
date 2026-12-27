@@ -1003,7 +1003,8 @@ int FlowTimer_Set(float value) {
 }
 
 /* ==== FlowTimer_UpdateDigits (0x801B7EF8) ==== */
-/* MSL's <math.h> is not on the game units' include path */
+/* not <math.h>: MWCC takes it, but the host build's <math.h> then rejects
+ * the modf call below (tried) */
 extern double modf(double, double *);
 
 int FlowTimer_UpdateDigits(void) {

@@ -24,11 +24,24 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-27 20:20Z: nothing is reordered after compiling any more.
+  tools/reorder_data.py, tools/reorder_text.py and their json files are
+  deleted: the last entry (clEzMenu) went when its three "null slots" turned
+  out to be the dropped clCounterInterface table behind a shorter table.
+  A class table with zero words at its end: check first whether they are
+  padding or another class's table that the linker dropped.
+  clCSOrgKartModel's five "pure slots" were clCSModelInterface's table.
+- 2026-12-27 20:10Z: no `force_active` for data nothing reads. The list in
+  config/GNLJ82/config.yml and five `#pragma force_active` blocks were not
+  needed; one (Sci2CardRW.cpp, 16 bytes of .bss) is left. Try without first.
+  Class names in .rodata with no class in the binary are the end of the unit
+  before them when that unit has a string pool: write the classes there and
+  mark them ASSUMED (docs/thread_tips.md, "12-27: class names in .rodata").
 - 2026-12-27 19:35Z: no `"@N": "name"` keys at all in
   tools/extab_user_renames.json: tools/postprocess_extab_user.py also names
   strings, tables and literals itself, by the relocations that refer to them.
   2102 more keys are gone. A few `extern:` and `global:` keys and one
-  `active:` key (MnCardSys.cpp; they change the link) and one of clEzMenu.cpp's (tools/data_order.json names it)
+  `active:` key (MnCardSys.cpp), which change the link,
   stay. After an edit there is nothing to renumber; the remapping tools
   (fix_at_keys.py, rekey.py, helpers/remap and others) are deleted.
   `python3 -I tools/extab_renumber.py SRC --write` removes keys an older

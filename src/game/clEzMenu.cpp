@@ -13,22 +13,9 @@
  * own one (types/clCounters.h), and clSceneInterface without a key
  * function. This unit therefore writes weak tables for clIntCounter (the
  * first in link order, kept: 0x804E5284), clCounterInterface and
- * clSceneInterface (dropped by the linker: the zero bytes at the end of
- * the unit's .data), and weak destructors that go to their headers'
- * .text sections (-sym on).
- *
- * FAKEMATCH: tools/data_order.json moves clCounterInterface's table, which
- * the linker drops, behind clIntCounter's. The compiler writes the class
- * referred to last first, and ~clIntCounter names its own table, then the
- * base's. The rest of the class data is in the target's order since the unit
- * is built with -inline deferred, which generates the functions from the last
- * to the first; the source therefore starts with the constructor
- * (docs/thread_tips.md, "The order of class tables at the end of a unit").
- * natural: a constructor that builds the counter
- * (`fade = std::auto_ptr<clIntCounter>(new clIntCounter)`) and stands after
- * ~clEzMenu in the source gives every table its place. The static initialiser
- * then follows ~clEzMenu, not the header functions: one more dropped function,
- * at the top of the source, is missing. */
+ * clSceneInterface (dropped by the linker, which leaves zero bytes: 12
+ * behind clEzMenu's table and those at the end of the unit's .data), and
+ * weak destructors that go to their headers' .text sections (-sym on). */
 #define CLSCENEINTERFACE_WEAK_TABLE
 #define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clEzMenu.h"
@@ -197,16 +184,14 @@ static inline void DrawFirstSprites(clEzMenu *self) {
     }
 }
 
-/* fakematch (assumed function): nothing in the image constructs a clEzMenu
- * (the class is abstract and no derived class is left), so the linker
+/* ASSUMED: nothing in the image constructs a clEzMenu, so the linker
  * dropped its constructor. That it stood here is measured: the unit holds
  * an out-of-line std::auto_ptr<clIntCounter> destructor that only other
  * units' exception tables refer to, and ~clEzMenu expands its own copy
  * inline. A constructor is what asks for the out-of-line one (to destroy
  * `fade` if construction fails), and the destructor's place in .text and
  * in extab, behind ~clIntCounter, puts that constructor after ~clEzMenu.
- * The body is not known.
- * natural: the same constructor with its real body. */
+ * The body is not known. */
 clEzMenu::clEzMenu() {}
 
 clEzMenu::~clEzMenu() {

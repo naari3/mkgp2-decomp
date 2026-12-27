@@ -2,7 +2,6 @@
  * BootDispatcher runs as nsWakeup tasks (the steering handle, the buttons,
  * the card reader and the camera), with the CHECKING / OK / NG overlay. */
 #include "game/types/nsWakeup.h"
-#include "game/types/text_word.h"
 extern "C" {
 
 /* owned pool .rodata 0x80312850..0x80312DEC (tools/data2c.py) */

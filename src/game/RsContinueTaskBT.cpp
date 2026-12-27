@@ -32,9 +32,7 @@ typedef clInputInterface InputPlayer;
  * constant of a header both continue screens include). */
 extern "C" {
 #include "game/clMnSetting.h"
-#pragma force_active on
 extern const int g_battleContinueCountdownFrames = g_countdownFrames;
-#pragma force_active reset
 }
 
 struct ItemDisplay;

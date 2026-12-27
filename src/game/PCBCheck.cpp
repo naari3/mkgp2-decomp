@@ -822,7 +822,7 @@ int BootPCBCheck_Exit(void) {
         g_displayContext = 0;
     }
     g_bootPcbCheckDisplay = 0;
-    SetSyncTarget(2);
+    SetSyncTarget(FLOW_TITLE);
     return 1;
 }
 

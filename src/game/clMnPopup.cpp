@@ -297,7 +297,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     scaleY.get()->Set(0.35f, 0.63f, 0xA);
     scale.get()->Set(0.4f, 1.1f, 0xA);
     ctrls = new ResCtrl[4];
-    ctrls[0].mode = 2;
+    ctrls[0].mode = RESCTRL_TEV_COLOR;
     ctrls[0].SetSize(640.0f, 480.0f);
     ctrls[0].Show(320.0f, 240.0f, 1.0f);
     ctrls[1].resId = 0x72F;

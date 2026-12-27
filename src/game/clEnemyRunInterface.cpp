@@ -1,6 +1,6 @@
 /* clEnemyRunInterface and its two steering variants, clEnemyRunType1 and
- * clEnemyRunType2: the enemy-run TU 0x801EC404..0x801F0CBC, merged from 27
- * units (docs/notes/rtti_classes.md, "clEnemyRun").
+ * clEnemyRunType2: the enemy-run TU 0x801EC404..0x801F0CBC
+ * (docs/notes/rtti_classes.md, "clEnemyRun").
  *
  * The class data (base lists, virtual tables, RTTI records and type names)
  * is the compiler's. Built with -inline deferred, so the definitions are
@@ -1328,7 +1328,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     float penetration = 0.0f;
     if (collision && collision->hit) {
         hit = 1;
-        collidedKart = Read_U32[collision->other->kartIndex]->GetDriver();
+        collidedKart = g_enemyThinks[collision->other->kartIndex]->GetDriver();
         PhysicsCollisionBody *other = collision->other;
         direction.Set(collision->direction.x, collision->direction.y, collision->direction.z);
         centerX = other->center.x;
@@ -1369,7 +1369,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
                     PSVECNormalize(&delta, &delta);
                     direction.Set(delta.x, delta.y, delta.z);
                     penetration = g_enemyKartHitRadius[0] * scale + g_enemyKartHitRadius[0] - PSVECDistance(&otherPosition, &previous);
-                    car->OnKartHit(Read_U32[kartId]->GetDriver());
+                    car->OnKartHit(g_enemyThinks[kartId]->GetDriver());
                     break;
                 }
             }

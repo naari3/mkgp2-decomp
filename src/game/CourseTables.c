@@ -10,7 +10,6 @@
 #define COURSETABLES_OWNER
 #include "game/CourseTables.h"
 #include "game/GameIds.h"
-#include "game/types/text_word.h"
 #include "game/autodata.h"
 
 

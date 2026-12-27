@@ -21,7 +21,6 @@ C_REGION_BEGIN
 #include "game/Sci2CardRW.h"
 #include "game/clMenuInput.h"
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
-#include "game/types/text_word.h"
 
 /* 8-aligned in the original: probably the first object of a TU. Its
  * address is also the base FlashFadeOverlay_Draw reads a FlashVectors from
@@ -63,7 +62,7 @@ static const char * s_cardCreateCharacterNames[13] = {
 };
 const char *g_cardCreateItemModeNames[2] = { "Take Standard", "Take All" };
 /* element type read off the values (all floats), not from code; no symbol
- * reference reaches it (force_active in config.yml), but FlashFadeOverlay_Draw
+ * reference reaches it, but FlashFadeOverlay_Draw
  * reads its first nine floats as the camera's eye, up and target, through
  * lbl_8030E598_p27 (this unit's .rodata base + 0x80) */
 const float lbl_8030E618[264] = {

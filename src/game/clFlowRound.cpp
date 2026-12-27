@@ -275,12 +275,12 @@ clFlowRound::clFlowRound() {
     if (RoundIsUnlocked(&g_playerData, this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         this->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
-    this->sprF0 = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    this->sprF0->SetAnimParam(0x1AD4, 0x1AE4);
+    this->guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    this->guide->SetAnimParam(0x1AD4, 0x1AE4);
     if (this->mode == clFlowRound::ROUNDS_URA) {
         PreloadResource(0x15F4);
         PreloadResource(0x15FE);
-        spr = this->sprF0;
+        spr = this->guide;
         spr->x = -640.0f;
         spr->y = 45.0f;
         this->modePanel.resId = 0x15F4;
@@ -289,7 +289,7 @@ clFlowRound::clFlowRound() {
         this->modePanel.y = 45.0f;
         this->modePanel.z = 1.0f;
     } else {
-        this->modePanel.resId = 0x1ECD;
+        this->modePanel.resId = RES_BLANK;
     }
     this->arrowLeft = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
     this->arrowRight = new Sprite(0x9C, 1, 0.0f, 0.0f, 0.7f, 0.7f, 0.0f, 1.0f);
@@ -325,7 +325,7 @@ clFlowRound::~clFlowRound() {
     delete sprEC;
     delete title;
     delete spr28;
-    delete sprF0;
+    delete guide;
     {
         owned = modeFlag;
 
@@ -363,8 +363,8 @@ int clFlowRound::Update() {
         if (this->phaseTimer <= 12) {
             t = (640.0f * (float)this->phaseTimer) / 12.0f;
             this->cupPanel.Show(1212.0f - t, 187.0f, 1.0f);
-            if (this->sprF0 != 0) {
-                this->sprF0->x = -640.0f + t;
+            if (this->guide != 0) {
+                this->guide->x = -640.0f + t;
             }
             this->modePanel.Show(-612.0f + t, 45.0f, 1.0f);
         }
@@ -474,8 +474,8 @@ int clFlowRound::Update() {
             }
         }
         if (this->phaseTimer == 45) {
-            this->sprF0->SetupAnim(0xC7, 1, 0);
-            this->sprF0->SetAnimParam(0x1AD4, 0x1AE4);
+            this->guide->SetupAnim(0xC7, 1, 0);
+            this->guide->SetAnimParam(0x1AD4, 0x1AE4);
             this->SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
             if (this->title != 0 && this->titleState == 1) {
@@ -504,7 +504,7 @@ int clFlowRound::Update() {
             this->mirrorLabelAlpha = 1.0f - (float)this->phaseTimer / 7.0f;
         }
         if (this->phaseTimer == 15) {
-            this->sprF0->x = -24.0f;
+            this->guide->x = -24.0f;
         }
         if (this->phaseTimer == 45) {
             return this->nextScene;
@@ -533,8 +533,8 @@ int clFlowRound::Update() {
     if (this->arrowRight != 0) {
         this->arrowRight->AdvanceAnim(0.0165f);
     }
-    if (this->sprF0 != 0) {
-        this->sprF0->AdvanceAnim(0.0165f);
+    if (this->guide != 0) {
+        this->guide->AdvanceAnim(0.0165f);
     }
     if (this->sprEC != 0) {
         this->sprEC->AdvanceAnim(0.0165f);
@@ -563,8 +563,8 @@ void clFlowRound::Draw() {
     short cup;
     int i;
 
-    if (this->sprF0 != 0) {
-        this->sprF0->Draw();
+    if (this->guide != 0) {
+        this->guide->Draw();
     }
     if (this->spr28 != 0) {
         this->spr28->Draw();

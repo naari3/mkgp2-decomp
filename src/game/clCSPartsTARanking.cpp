@@ -1,3 +1,4 @@
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
@@ -251,7 +252,7 @@ void clCSPartsTARanking::Show() {
             PreloadResource(res);
         }
         for (; n < 0x16; n++)
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[7 + n], y, 0x1ecd, 7));
+            this->vec.push_back(new PanelIcon(960.0f + this->xs[7 + n], y, RES_BLANK, 7));
         for (int d = 0; d < 9; d++) {
             int digit = Time_GetClockDigit(d, time);
             this->vec.push_back(new PanelIcon(960.0f + this->xs[0x1d + d], y, 0x1ce8 + digit, 7));

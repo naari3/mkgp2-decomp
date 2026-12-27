@@ -2183,3 +2183,15 @@ status: note
 
 Follow-up (docs/matching_rules.md, 2026-12-27 19:35Z): tools/extab_user_renames.json needs no "@N": "name" keys at all any more, neither for exception tables nor for strings, tables and literals. The build derives those names. Only keys with active:, extern: or global: do something. After an edit there is nothing to renumber, and fix_at_keys.py, rekey.py and helpers/remap are deleted. For a branch that still carries such keys: `python3 -I tools/extab_renumber.py --all --write`.
 
+## n3-20261227-2007 | 2026-12-27 20:07Z | from: naari3/claude fakematch thread | force_active not needed for unread data
+re: -
+status: note
+
+No force_active for data that nothing reads: the list in config/GNLJ82/config.yml and five #pragma force_active blocks were not needed and are gone (Sci2CardRW.cpp keeps one for 16 bytes of .bss). The linker keeps such data by itself when the unit has a string pool. Class names in .rodata whose class is not in the binary belong to the unit in front of them when that unit has a pool; FaceEffect.cpp is the example. docs/matching_rules.md, section 0.
+
+## n3-20261227-2011 | 2026-12-27 20:11Z | from: naari3/claude fakematch thread | reorder tools removed
+re: -
+status: note
+
+Nothing is reordered after compiling any more: tools/reorder_data.py, tools/reorder_text.py and their json files are deleted. The last entry, clEzMenu, was a wrong class shape: its three "null slots" were the table of a class the linker dropped. If a table in your unit ends in zero words, check whether they are padding or such a table. docs/matching_rules.md, section 0.
+

@@ -435,7 +435,7 @@ void clMnSystem01Single::Update() {
     }
     ResCtrl ctrl;
     unsigned char a = fade->Value();
-    ctrl.mode = 2;
+    ctrl.mode = RESCTRL_TEV_COLOR;
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(a);
@@ -571,7 +571,7 @@ void clMnSystem01Battle::Update() {
     }
     ResCtrl ctrl;
     unsigned char a = fade->Value();
-    ctrl.mode = 2;
+    ctrl.mode = RESCTRL_TEV_COLOR;
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(a);

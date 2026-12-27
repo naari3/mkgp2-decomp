@@ -1,7 +1,6 @@
 /* The card printer check's text (0x8008F5D4..0x8008FA2C): the error labels
  * E51..E55 and the reader's status bytes. */
 extern "C" {
-#include "game/types/text_word.h"
 #include "game/TextRenderer_Draw.h"
 /* --- owned .rodata 0x803134C0..0x80313648 (tools/own_data.py) --- */
 /* [error code - 1][isEnglishVersion() == 0 ? Japanese : English][line] */

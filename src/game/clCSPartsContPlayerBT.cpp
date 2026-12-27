@@ -1,6 +1,6 @@
 /*
  * clCSPartsContPlayerBT: a row of four player icons, one per linked
- * cabinet slot (was TeamIconRow). Update reads each slot's state from the
+ * cabinet slot. Update reads each slot's state from the
  * PCB sync table and switches the icon's sprite keys.
  *
  * One unit with its class data: base list and vtable in .data, the RTTI
@@ -14,6 +14,17 @@
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 #include "game/PCBCheck.h"
+
+/* Images of the icon animation, one of each per slot (+ slot 0..3). The
+ * animation keys its two parts by slot 0's images. State 0 is a slot that
+ * is not in this linked game. */
+enum ContPlayerResource {
+    RES_SLOT_LABEL_0 = 0x1567,
+    RES_SLOT_LABEL_ABSENT = 0x156B,   /* one image for every slot */
+    RES_SLOT_FRAME_0 = 0x156D,
+    RES_SLOT_FRAME_SELF_0 = 0x1571,   /* this cabinet's own slot */
+    RES_SLOT_FRAME_ABSENT_0 = 0x1575
+};
 
 /* Value of sprite key 0x157A per icon state. */
 extern "C" const int g_contPlayerIconKeyByState[4] = {
@@ -31,12 +42,12 @@ struct TeamIcon {
             isMe = 1;
         }
         anim = new SpriteAnimHandle(0xC9);
-        anim->SetAnimParamCached(0x1567, s + 0x1567);
+        anim->SetAnimParamCached(RES_SLOT_LABEL_0, s + RES_SLOT_LABEL_0);
         anim->sprite->SetFlag(1);
         if (isMe == 1) {
-            anim->SetAnimParamCached(0x156D, s + 0x1571);
+            anim->SetAnimParamCached(RES_SLOT_FRAME_0, s + RES_SLOT_FRAME_SELF_0);
         } else {
-            anim->SetAnimParamCached(0x156D, s + 0x156D);
+            anim->SetAnimParamCached(RES_SLOT_FRAME_0, s + RES_SLOT_FRAME_0);
         }
     }
     ~TeamIcon() {
@@ -118,16 +129,16 @@ static inline void SetTeam(TeamIcon *ic, int t) {
         ic->state = t;
     }
     if (ic->state == 0) {
-        ic->anim->SetKey(0x1567, 0x156B);
+        ic->anim->SetKey(RES_SLOT_LABEL_0, RES_SLOT_LABEL_ABSENT);
         if (ic->isMe == 0) {
-            ic->anim->SetKey(0x156D, ic->slot + 0x1575);
+            ic->anim->SetKey(RES_SLOT_FRAME_0, ic->slot + RES_SLOT_FRAME_ABSENT_0);
         }
     } else {
-        ic->anim->SetKey(0x1567, ic->slot + 0x1567);
+        ic->anim->SetKey(RES_SLOT_LABEL_0, ic->slot + RES_SLOT_LABEL_0);
         if (ic->isMe == 0) {
-            ic->anim->SetKey(0x156D, ic->slot + 0x156D);
+            ic->anim->SetKey(RES_SLOT_FRAME_0, ic->slot + RES_SLOT_FRAME_0);
         } else {
-            ic->anim->SetKey(0x156D, ic->slot + 0x1571);
+            ic->anim->SetKey(RES_SLOT_FRAME_0, ic->slot + RES_SLOT_FRAME_SELF_0);
         }
     }
     if (ic->state != 1 && ic->state != 3) {
@@ -174,10 +185,10 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
     ReleaseResource(0x1579);
     ReleaseResource(0x157A);
     ReleaseResource(0x156C);
-    ReleaseResource(0x156B);
-    ReleaseResource(0x1567);
-    ReleaseResource(0x156D);
-    ReleaseResource(0x1575);
+    ReleaseResource(RES_SLOT_LABEL_ABSENT);
+    ReleaseResource(RES_SLOT_LABEL_0);
+    ReleaseResource(RES_SLOT_FRAME_0);
+    ReleaseResource(RES_SLOT_FRAME_ABSENT_0);
 }
 
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
@@ -196,10 +207,10 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     PreloadResource(0x1579);
     PreloadResource(0x157A);
     PreloadResource(0x156C);
-    PreloadResource(0x156B);
-    PreloadResource(0x1567);
-    PreloadResource(0x156D);
-    PreloadResource(0x1575);
+    PreloadResource(RES_SLOT_LABEL_ABSENT);
+    PreloadResource(RES_SLOT_LABEL_0);
+    PreloadResource(RES_SLOT_FRAME_0);
+    PreloadResource(RES_SLOT_FRAME_ABSENT_0);
     for (int i = 0; i < 4; i++) {
         icons[i] = new TeamIcon(i);
         Sprite *o = icons[i]->anim->sprite;

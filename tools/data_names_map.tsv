@@ -8260,3 +8260,4 @@ amcoin_tables_rodata_803F2688	CoinTable
 amcoin_tail_rodata_803F2668	DefaultConfig
 THPDec_bss_806A4A40	THPPerfRecords
 Scene_80164614_rodata_80369798	playDemoCurves
+Read_U32	g_enemyThinks

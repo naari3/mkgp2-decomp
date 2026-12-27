@@ -22,7 +22,6 @@ C_REGION_BEGIN
 #include "game/DrawEffectAccess.h"
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectSlotInline.h"
-#include "game/types/text_word.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"

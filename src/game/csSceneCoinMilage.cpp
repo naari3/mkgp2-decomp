@@ -1,23 +1,6 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /*
  * csSceneCoinMilage.cpp (0x8021F088..0x80224ECC): clCSSceneCoinMilage, the
  * coin mileage scene after a race, and the menu nodes it draws.
- *
- * GC/2.6, -inline deferred,noauto -sym on: the definitions are in reverse
- * address order. Class tables, base lists and RTTI come from the compiler;
- * FadeTrack's constructor is the .text of its own header, hence last.
- */
-#include "game/sprite/Sprite.h"
-#include "game/GameIds.h"
-#include "game/Rumble.h"
-#include "game/clsound/ClSound.h"
-#include <vector>
-#include "game/types/PlayerData.h"
-#include <memory>
-/*
- * 0x8021F088..0x80224ECC: csSceneCoinMilage.cpp, clCSSceneCoinMilage
- * (vtable __vt__19clCSSceneCoinMilage, base clSceneInterface __vt__16clSceneInterface).
  *
  * After a race the scene rains coins, adds up the coins earned this game
  * into the coin mileage, then walks through every item the new mileage
@@ -26,7 +9,20 @@
  * The menu nodes it draws (nsMenuUtil::clMenuNode, vtable __vt__Q210nsMenuUtil10clMenuNode):
  * clGetCoinLine / clGetSumLine (one line of the coin breakdown),
  * clCoinPerfect (the "perfect" bonus) and clGetCoinSum (the mileage total).
+ *
+ * GC/2.6, -inline deferred,noauto -sym on: the definitions are in reverse
+ * address order. Class tables, base lists and RTTI come from the compiler;
+ * FadeTrack's constructor is the .text of its own header, hence last.
  */
+/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
+#include "game/Rumble.h"
+#include "game/clsound/ClSound.h"
+#include <vector>
+#include "game/types/PlayerData.h"
+#include <memory>
 
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
@@ -147,6 +143,10 @@ static const ItemPose kItemPoses[13] = {
     {322.0f, 284.0f, {29.0f, -30.0f, -14.0f}, 0.0125f},
     {347.0f, 273.0f, {25.0f, -34.0f, -12.0f}, 0.015f},
 };
+/* The mileage font: digits 0..9 are RES_MILEAGE_DIGIT_0 + n. The two
+ * animations also key their digit slots by these ids. */
+enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
+
 // Zero-valued aggregate defaults from the original resource pool.
 static const int kCounters[5] = {
     0, 0, 0, 0, 0,
@@ -192,7 +192,7 @@ typedef nsMenuUtil::clMenuNode FadeObj;
 inline nsMenuUtil::clFilterNode::~clFilterNode() {}
 inline void nsMenuUtil::clFilterNode::Draw() {
     ResCtrl ctrl;
-    ctrl.mode = 2;
+    ctrl.mode = RESCTRL_TEV_COLOR;
     ctrl.width = 640.0f;
     ctrl.height = 480.0f;
     ctrl.Show(320.0f, 240.0f, 1.0f);
@@ -224,7 +224,7 @@ struct clGetCoinLine : FadeObj {
     void SetGlow(int a) {
         for (int i = 0; i < 3; i++) {
             glow[i] = digits[i];
-            glow[i].mode = 3;
+            glow[i].mode = RESCTRL_TEV_TINT;
             glow[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
         }
     }
@@ -258,7 +258,7 @@ struct clCoinPerfect : FadeObj {
     ResCtrl r[3];
     clCoinPerfect(int n) {
         tracks[0].Set(0.0f, 1.0f, 0.2f);
-        r[0].resId = (short)(n % 10 + 0x14BA);
+        r[0].resId = (short)(n % 10 + RES_COIN_DIGIT_0);
         r[0].Show(584.5f, 138.0f, 1.0f);
         r[0].scaleX = 0.6f;
         r[0].scaleY = 0.6f;
@@ -404,9 +404,9 @@ struct NextWnd {
         }
     }
     void SetDigits() {
-        digits[0].resId = value % 10 + 0x1931;
-        digits[1].resId = value / 10 % 10 + 0x1931;
-        digits[2].resId = value / 100 % 10 + 0x1931;
+        digits[0].resId = value % 10 + RES_MILEAGE_DIGIT_0;
+        digits[1].resId = value / 10 % 10 + RES_MILEAGE_DIGIT_0;
+        digits[2].resId = value / 100 % 10 + RES_MILEAGE_DIGIT_0;
     }
     void Start(int n);
     void Update();
@@ -573,7 +573,7 @@ void clGetCoinSum::Layout() {
         digits[i].Show(x, y, 1.0f);
         digits[i].scaleX = 1.1f;
         digits[i].scaleY = 1.1f;
-        digits[i].resId = i >= n ? RES_BLANK : d.v[i] + 0x14BA;
+        digits[i].resId = i >= n ? RES_BLANK : d.v[i] + RES_COIN_DIGIT_0;
         x -= 42.0f;
     }
     if (flash == 1) {
@@ -590,7 +590,7 @@ void clGetCoinSum::Layout() {
         }
         for (int i = 0; i < 5; i++) {
             glow[i] = digits[i];
-            glow[i].mode = 3;
+            glow[i].mode = RESCTRL_TEV_TINT;
             glow[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
         }
         if (timer >= 110) {
@@ -702,7 +702,7 @@ ItemWnd::ItemWnd()
     spr[0]->layer = 4;
     spr[0]->alpha = 0.0f;
     label.resId = RES_BLANK;
-    fade.mode = 2;
+    fade.mode = RESCTRL_TEV_COLOR;
     fade.width = 640.0f;
     fade.height = 480.0f;
     fade.Show(320.0f, 240.0f, 1.0f);
@@ -734,9 +734,9 @@ NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
     spr[1]->layer = 5;
     spr[0]->SetPos(320.0f, 260.0f);
     spr[1]->SetPos(320.0f, 240.0f);
-    spr[1]->SetAnimParam(0x1931, RES_BLANK);
-    spr[1]->SetAnimParam(0x1932, RES_BLANK);
-    back.mode = 2;
+    spr[1]->SetAnimParam(RES_MILEAGE_DIGIT_0, RES_BLANK);
+    spr[1]->SetAnimParam(RES_MILEAGE_DIGIT_0 + 1, RES_BLANK);
+    back.mode = RESCTRL_TEV_COLOR;
     back.width = 640.0f;
     back.height = 480.0f;
     back.Show(320.0f, 240.0f, 1.0f);
@@ -896,10 +896,10 @@ void ItemWnd::Open() {
             spr[2]->SetPos(320.0f, 240.0f);
             spr[2]->layer = 5;
             spr[2]->alpha = 0.0f;
-            spr[2]->SetAnimParam(0x1931, RES_BLANK);
-            spr[2]->SetAnimParam(0x1932, RES_BLANK);
-            spr[2]->SetAnimParam(0x1933, RES_BLANK);
-            spr[2]->SetAnimParam(0x1934, RES_BLANK);
+            spr[2]->SetAnimParam(RES_MILEAGE_DIGIT_0, RES_BLANK);
+            spr[2]->SetAnimParam(RES_MILEAGE_DIGIT_0 + 1, RES_BLANK);
+            spr[2]->SetAnimParam(RES_MILEAGE_DIGIT_0 + 2, RES_BLANK);
+            spr[2]->SetAnimParam(RES_MILEAGE_DIGIT_0 + 3, RES_BLANK);
             int d[4];
             struct Digits4 { int v[4]; };
             *(struct Digits4 *)d = *(const struct Digits4 *)kDigits;
@@ -927,7 +927,7 @@ void ItemWnd::Open() {
                 if (d[i] < 0) {
                     digits[i].resId = RES_BLANK;
                 } else {
-                    digits[i].resId = (short)(d[i] + 0x1931);
+                    digits[i].resId = (short)(d[i] + RES_MILEAGE_DIGIT_0);
                 }
                 digits[i].Show(xs[i], 146.0f, 1.0f);
                 digits[i].SetColor(0xFFFFFF00);
@@ -1640,16 +1640,16 @@ void clGetCoinLine::Layout(float y) {
         digits[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
     }
     int h = value / 100 % 10;
-    digits[2].resId = h != 0 ? (short)(h + 0x14BA) : RES_BLANK;
+    digits[2].resId = h != 0 ? (short)(h + RES_COIN_DIGIT_0) : RES_BLANK;
     digits[2].Show(520.5f, y - 1.0f, 1.0f);
     int t = value / 10 % 10;
     unsigned char blank = 0;
     if (t == 0 && h == 0) {
         blank = 1;
     }
-    digits[1].resId = !blank ? (short)(t + 0x14BA) : RES_BLANK;
+    digits[1].resId = !blank ? (short)(t + RES_COIN_DIGIT_0) : RES_BLANK;
     digits[1].Show(552.5f, y - 1.0f, 1.0f);
-    digits[0].resId = (short)(value % 10 + 0x14BA);
+    digits[0].resId = (short)(value % 10 + RES_COIN_DIGIT_0);
     digits[0].Show(584.5f, y - 1.0f, 1.0f);
     if (flash == 1) {
         Flash(a);

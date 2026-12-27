@@ -5,7 +5,7 @@
  * helpers and the decimal digit helpers. The definitions run in reverse
  * address order (deferred code generation reverses them).
  *
- * A unit of its own, split from clYokome.cpp on 2026-12-22: its .rodata
+ * Not part of clYokome.cpp: its .rodata
  * starts on an 8-byte boundary right after clYokome's format strings (4
  * bytes of padding), and clYokome's class names sit in front of those
  * strings, which a single unit cannot produce.

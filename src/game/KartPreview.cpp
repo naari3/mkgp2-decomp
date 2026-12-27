@@ -3,13 +3,11 @@
  * order, so PreviewModel (the later addresses) comes first. */
 #include "game/GameIds.h"
 /* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
- * -inline deferred: the definitions are in reverse address order. The key
- * function clCSModelInterface::Draw is defined in
- * game/clCSModelInterface_impl.h, included last, so the class's inline
- * destructor is generated first; PreviewList's constructor is in
- * game/PreviewListCtor.h, included before ~PreviewList so it is generated
- * right after it. Under -sym on the three headers' .text follows the file's
- * (destructor, Draw, constructor). Single-declaration C++ linkage
+ * -inline deferred: the definitions are in reverse address order.
+ * PreviewList's constructor is in game/PreviewListCtor.h, included before
+ * ~PreviewList so it is generated right after it. Under -sym on the two
+ * headers' .text follows the file's (clCSModelInterface's inline destructor
+ * and Draw, then the constructor). Single-declaration C++ linkage
  * specifications keep the member definitions on the same no-cleanup parser
  * path as the C entry points.
  */
@@ -285,8 +283,6 @@ void clCSModel::SetAlpha(float a) {
     this->model->SetColorRGBA(0, this->r, this->g, this->b, a);
     this->a = a;
 }
-
-#include "game/clCSModelInterface_impl.h"
 
 /* ---- KartPreview ---- */
 /*

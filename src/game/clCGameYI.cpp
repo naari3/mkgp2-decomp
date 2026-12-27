@@ -7,10 +7,9 @@
  * It owns its whole .sdata2 pool. The 1.0f before 0.1f order comes from
  * IsIdleInput: a 0.1f compared twice in Update's own body is CSE'd early and
  * created before 1.0f; inside an inline helper it is created after.
- * Merged 2026-11-09 from CoinChallengeRender.cpp, CoinChallengeUpdate.cpp,
- * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
- * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
+ * CoinIcons::CoinIcons is last in .text (0x802151C8..0x80215508).
  */
+#include "game/GameIds.h"
 #include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
@@ -397,11 +396,11 @@ CoinIcons::CoinIcons(int n) {
     rc.Show(g_coinChallengeHudPos[6], g_coinChallengeHudPos[7], 1.0f);
     icons[3] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = 0x14BA;
+    rc.resId = RES_COIN_DIGIT_0;
     rc.Show(g_coinChallengeHudPos[8], g_coinChallengeHudPos[9], 1.0f);
     icons[4] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = 0x14BA;
+    rc.resId = RES_COIN_DIGIT_0;
     rc.Show(g_coinChallengeHudPos[10], g_coinChallengeHudPos[11], 1.0f);
     icons[5] = rc.CreateHandle(0);
     rc.Clear();
@@ -411,12 +410,12 @@ CoinIcons::CoinIcons(int n) {
     rc.SetScale(s);
     icons[6] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = n / 10 + 0x14BA;
+    rc.resId = n / 10 + RES_COIN_DIGIT_0;
     rc.Show(g_coinChallengeHudPos[14], g_coinChallengeHudPos[15], 1.0f);
     rc.SetScale(0.6f);
     icons[7] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = n % 10 + 0x14BA;
+    rc.resId = n % 10 + RES_COIN_DIGIT_0;
     rc.Show(g_coinChallengeHudPos[16], g_coinChallengeHudPos[17], 1.0f);
     rc.SetScale(0.6f);
     icons[8] = rc.CreateHandle(0);
@@ -457,7 +456,7 @@ clCGameYI::clCGameYI() {
     PreloadEffectResources(9); PreloadEffectResources(10);
     targetCoins=(int)*MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
     CoinIcons* display=icons;
-    SpriteLayer_SetResource(display->icons[5],0x14BA);
+    SpriteLayer_SetResource(display->icons[5],RES_COIN_DIGIT_0);
     SpriteLayer_SetResource(display->icons[4],RES_BLANK);
     awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
     int highRound=(g_roundIndex>=4) ? 1 : 0;

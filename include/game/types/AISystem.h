@@ -12,7 +12,7 @@ class clEnemyThinkBoxInterface;
 /* The CPU kart system (clEnemyThinkBox.cpp): the constructor and
  * destructor, then RankingMgr_UpdatePositions
  * the per-frame update. The karts and pair records it drives are globals
- * (Read_U32, g_aiPairRecords). */
+ * (g_enemyThinks, g_aiPairRecords). */
 struct AISystem {
     /* The think box ThinkBox_Create made. */
     std::auto_ptr<clEnemyThinkBoxInterface> box;

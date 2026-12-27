@@ -5,6 +5,15 @@
 #include "game/GameIds.h"
 #include "game/types/PathManager.h"
 
+/* Minimap markers. The map images themselves (0xC00.., one per course and
+ * round length) are picked in the constructor. */
+enum CrsDispResource {
+    RES_MARKER_SELF = 0xBCC,      /* the local player's kart */
+    RES_MARKER_PLAYER_1 = 0xBCD,  /* + slot 0..3; versus uses these, also for the local kart */
+    RES_MARKER_OTHER = 0xBD1,     /* any other kart */
+    RES_MARKER_SELF_GLOW = 0xBD2  /* blinks under the local player's marker */
+};
+
 clCrsDisp::clCrsDisp(int unused, int layer_)
     : state(STATE_WAIT), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f), y(0.0f),
       rotation(0.0f), blink(new clIntCounter), slide(new clFloatCounter(0.0f)), zoom(new clFloatCounter(0.0f)) {
@@ -49,11 +58,11 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
         break;
     }
     PreloadResource(resId);
-    PreloadResource(0xBCC);
-    PreloadResource(0xBD2);
-    PreloadResource(0xBD1);
+    PreloadResource(RES_MARKER_SELF);
+    PreloadResource(RES_MARKER_SELF_GLOW);
+    PreloadResource(RES_MARKER_OTHER);
     for (int i = 0; i < 4; i++) {
-        PreloadResource(i + 0xBCD);
+        PreloadResource(i + RES_MARKER_PLAYER_1);
     }
     if (CupIndex() == CUP_RB) {
         variant = 0;
@@ -73,19 +82,19 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     }
     {
         ResCtrl b;
-        b.resId = 0xBD1;
+        b.resId = RES_MARKER_OTHER;
         for (int i = 3; i < 11; i++) {
             sprites[i] = b.CreateHandle(layer);
         }
     }
     {
         ResCtrl c;
-        c.resId = 0xBD2;
+        c.resId = RES_MARKER_SELF_GLOW;
         sprites[1] = c.CreateHandle(layer);
     }
     {
         ResCtrl d;
-        d.resId = 0xBCC;
+        d.resId = RES_MARKER_SELF;
         sprites[2] = d.CreateHandle(layer);
     }
     for (int i = 0; i < 11; i++) {
@@ -111,11 +120,11 @@ clCrsDisp::~clCrsDisp() {
         ReleaseResource(0xC16);
         break;
     }
-    ReleaseResource(0xBCC);
-    ReleaseResource(0xBD2);
-    ReleaseResource(0xBD1);
+    ReleaseResource(RES_MARKER_SELF);
+    ReleaseResource(RES_MARKER_SELF_GLOW);
+    ReleaseResource(RES_MARKER_OTHER);
     for (int j = 0; j < 4; j++) {
-        ReleaseResource(j + 0xBCD);
+        ReleaseResource(j + RES_MARKER_PLAYER_1);
     }
 }
 
@@ -229,20 +238,20 @@ void clCrsDisp::UpdateMarkers() {
         if (marker.playerId >= 0 && marker.playerId <= 3) {
             if (marker.playerId == me) {
                 slot = 2;
-                int res = 0xBCC;
+                int res = RES_MARKER_SELF;
                 if (g_gameMode == GAMEMODE_VS) {
-                    res = marker.playerId + 0xBCD;
+                    res = marker.playerId + RES_MARKER_PLAYER_1;
                 }
                 SpriteLayer_SetResource(sprites[2], res);
             } else {
-                SpriteLayer_SetResource(sprites[slot], marker.playerId + 0xBCD);
+                SpriteLayer_SetResource(sprites[slot], marker.playerId + RES_MARKER_PLAYER_1);
                 smallMarker[i] = 1;
             }
         } else if (marker.playerId == 4 && e->kart->goalReached == 1) {
             SpriteHandle_SetActiveFlag(sprites[slot], 0);
             continue;
         } else {
-            SpriteLayer_SetResource(sprites[slot], 0xBD1);
+            SpriteLayer_SetResource(sprites[slot], RES_MARKER_OTHER);
             SpriteHandle_SetScale(sprites[slot], 1.0f, 1.0f);
             smallMarker[i] = 0;
         }

@@ -4,6 +4,5 @@
 
 #pragma push
 #pragma explicit_zero_data on
-#pragma force_active on
 #include "game/speed_curves.h"
 #pragma pop
