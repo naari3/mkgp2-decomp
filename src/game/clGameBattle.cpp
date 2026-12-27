@@ -565,7 +565,6 @@ extern unsigned char g_pcbLinkError;
 #include "game/ThinkBoxCreate.h"
 #include "game/clEzTop.h"
 
-void VSMode_Init(void *self);
 #include "game/DrawEffectPool.h"
 #include "game/Rand.h"
 void ReplayRandCursor_Reset(REG_ARGS1(void *self)); /* Rand.c's register-argument entry; game/Rand.h does not declare it */
