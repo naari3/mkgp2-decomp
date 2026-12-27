@@ -39,7 +39,7 @@ struct clPathNode {
         index = 0;
     }
     ~clPathNode() {}
-    void Append(clPathNode *n); /* clPathNode_Append */
+    void Append(clPathNode *n);
 };
 
 extern "C" {
