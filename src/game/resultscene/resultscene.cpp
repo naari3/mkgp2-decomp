@@ -539,10 +539,9 @@ struct ResultParamsSprite {
 extern "C" {
 #include "game/clGame.h"
 
-unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
+unsigned char IsCardValid(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int);
+/* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
+ * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();
 }
 inline ResultParamsSprite::ResultParamsSprite() {

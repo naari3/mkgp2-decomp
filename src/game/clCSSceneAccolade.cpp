@@ -51,7 +51,6 @@ extern const char *g_accoladeWinnerText[4];
 #include "game/types/PcbLinkSlot.h"
 #include "game/resultscene/resultscene_nm1.h"
 
-#define ALLCUPSCLEARED3RD_INT
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/PlayerData.h"
 #include "game/CardReward.h"

@@ -340,7 +340,7 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     currentIndex = start;
     DebugPrintf(s_applicationLabel);
     HeapStats_DumpForTag(g_emptyLabel, 0);
-    menu = (clJobRunner *)new clMenu((MenuEntry *)entries);
+    menu = new clMenu((MenuEntry *)entries);
     if (start == -4) {
         current = menu;
     } else {

@@ -120,8 +120,8 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
 }
 
 clFRnkDisp::clFRnkDisp(int layer_)
-    : layer(layer_), phase(PHASE_WAIT), hudRow(1), faceRank(0), faceEffect(0), fade(new clFloatCounter(0.0f)),
-      scale(new clFloatCounter(0.0f)), render(0), state(STATE_IDLE), selected(0), x(0.0f), y(0.0f), vx(0.0f), vy(0.0f) {
+    : layer(layer_), phase(PHASE_WAIT), hudRow(1), faceRank(0), faceEffect(0), fade(new clFloatCounter),
+      scale(new clFloatCounter), render(0), state(STATE_IDLE), selected(0), x(0.0f), y(0.0f), vx(0.0f), vy(0.0f) {
     PreloadResource(0xc2f);
     PreloadResource(0xc30);
     PreloadResource(0xc31);

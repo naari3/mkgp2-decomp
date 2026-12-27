@@ -88,7 +88,6 @@ extern "C" {
 /* This unit's copies of the rows' functions and tables are dropped at link;
  * clSpriteNode's class name stays in its strings, behind clMenuNode's. */
 #include "game/types/clMenuNode.h"
-#include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;
 

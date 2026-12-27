@@ -12,10 +12,9 @@
  * The card, continue and menu screens drive lamp 0 (on while waiting for
  * the player, flickering while a prompt counts down); clGameOver and
  * the rumble code also set lamp 1.
- *
- * CLBUTTONLAMP_CTOR: the inline constructor, for the unit that declares
- * DebugPrintf (clButtonLamp.cpp).
  */
+
+#include "game/Debug.h"
 
 /* mode[] values */
 enum {
@@ -40,7 +39,6 @@ struct clButtonLamp {
     void SetLamp0(int v) { mode[0] = v; }
     void SetLamp1(int v) { mode[1] = v; }
 
-#ifdef CLBUTTONLAMP_CTOR
     clButtonLamp() {
         enabled = 0;
         frame = 0;
@@ -51,7 +49,6 @@ struct clButtonLamp {
         status = 0;
         DebugPrintf("clButtonLamp _ct\n");
     }
-#endif
 };
 
 extern "C" {

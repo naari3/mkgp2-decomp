@@ -1,6 +1,5 @@
 #ifndef GAME_RACE_DIGITS_PRIVATE_H
 #define GAME_RACE_DIGITS_PRIVATE_H
-#define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/FlowScene.h"
 extern "C++" {
 #include <list>

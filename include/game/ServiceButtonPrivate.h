@@ -4,6 +4,9 @@
 #include "game/StrPcbDevice.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/clTestMode.h"
+#include <dolphin/vi/vifuncs.h>
+#include <dolphin/gx/GXManage.h>
+#include <dolphin/gx/GXTexture.h>
 struct ServiceColor { unsigned char r,g,b,a; };
 extern "C" {
 extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_cardRwOff;
@@ -20,19 +23,18 @@ void AcLib_DisableCoinInput();
 void Timer_Decrement();
 void PCBComm_Process(int,int);
 void OverlayText(int,int,int,char *,...);
-void GXDrawDone(); void ZProbe_SampleAll();
+void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
-void VIWaitForRetrace(); void GXInvalidateTexAll();
 void Sci2Card_Tick(struct Sci2Card *); void AcLib_Update();
 unsigned int OSGetTick();
 void ClSound_Update(); void FrameUpdate();
-void CreditMgr_PollInsertAndPlay(int);
+#include "game/CreditMgr.h"
 void PcbComm_Shutdown(); void FreeMediaBuffers();
 void Sci2Card_Shutdown();
 void ClSound_Shutdown(); void InputMgr_Shutdown(); void StrPcb_Shutdown();
 void MemoryManager_TimedFree(void *); void MemoryManager_Free(void *);
 void PlayStats_ShutdownStub(); void Backup_Shutdown(); void AcLib_Shutdown();
-void *OSGetArenaHi(); void *memset(void *,int,unsigned long);
+void *OSGetArenaHi();
 void AmBoot_Reboot(int,void *);
 }
 extern "C++" {

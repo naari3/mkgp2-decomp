@@ -14,7 +14,7 @@ public:
     int nextSceneId;                 /* 0x10 */
     ItemGridState *itemGrid;         /* 0x14 */
     ItemSelectState *itemSelection;  /* 0x18 */
-    void *bgSpr[2];                  /* 0x1C */
+    struct SpriteAnimHandle *bgSpr[2]; /* 0x1C */
     unsigned int hudSpr[4];          /* 0x24 */
 
     clFlowItem();

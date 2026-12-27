@@ -40,9 +40,7 @@ extern PlayerData g_playerData;
 extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCoinsNeeded(int slot);
-bool CreditMgr_TryConfirmPlay(int slot);
+#include "game/CreditMgr.h"
 
 
 
@@ -57,7 +55,7 @@ void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
-unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
+bool PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int round);
 }
 

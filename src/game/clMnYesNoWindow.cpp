@@ -303,11 +303,11 @@ void YesNo_ShowButtonText(bool show) {
 }
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(0.0f)), x(0.0f), y(-10.0f),
+    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter), x(0.0f), y(-10.0f),
       slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f), scaleY(1.0f), alpha(0xFF), selected(0),
-      appear(new clFloatCounter(0.0f)), offX(new clFloatCounter(0.0f)), offY(new clFloatCounter(0.0f)),
-      alphaF(new clIntCounter), pulse(new clFloatCounter(0.0f)), zoomX(new clFloatCounter(0.0f)),
-      zoomY(new clFloatCounter(0.0f)) {
+      appear(new clFloatCounter), offX(new clFloatCounter), offY(new clFloatCounter),
+      alphaF(new clIntCounter), pulse(new clFloatCounter), zoomX(new clFloatCounter),
+      zoomY(new clFloatCounter) {
     PreloadResource(0x72F);
     PreloadResource(0x72E);
     if (flag) {

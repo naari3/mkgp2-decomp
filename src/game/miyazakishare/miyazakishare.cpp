@@ -567,24 +567,8 @@ void AdjustColorMObj_InitClass(void);
 MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
-/* GX and math prototypes with int enums: the dolphin GX headers clash with
- * this file's own u32 typedef, so the file keeps the view its calls need. */
+#include <dolphin/gx.h>
 extern double tan(double);
-extern void GXClearVtxDesc(void);
-extern void GXSetVtxDesc(int attr, int type);
-extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, int frac);
-extern void GXSetNumChans(int n);
-extern void GXSetChanCtrl(int chan, int enable, int amb, int mat, int lights, int diff, int attn);
-extern void GXSetChanMatColor(int chan, GXColor color);
-extern void GXSetNumTexGens(int n);
-extern void GXSetNumTevStages(int n);
-extern void GXSetTevOrder(int stage, int coord, int map, int color);
-extern void GXSetTevOp(int stage, int mode);
-extern void GXSetZMode(int enable, int func, int update);
-extern void GXSetBlendMode(int type, int src, int dst, int op);
-extern void GXSetCurrentMtx(int id);
-extern void GXLoadPosMtxImm(float m[3][4], int id);
-extern void GXBegin(int prim, int fmt, int n);
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
@@ -1768,28 +1752,28 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     {
         GXColor color = { r, g, b, a };
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 1);
-        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
         GXSetNumChans(1);
-        GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-        GXSetChanMatColor(4, color);
+        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+        GXSetChanMatColor(GX_COLOR0A0, color);
         GXSetNumTexGens(0);
         GXSetNumTevStages(1);
-        GXSetTevOrder(0, 0xff, 0xff, 4);
-        GXSetTevOp(0, 4);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
         if (zalways) {
-            GXSetZMode(1, 7, 1);
+            GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
         } else {
-            GXSetZMode(1, 3, 1);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
         }
-        GXSetBlendMode(1, 4, 5, 0);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
         cobj = HSD_CObjGetCurrent();
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
-        GXBegin(0xb8, 0, 1);
+        GXSetCurrentMtx(GX_PNMTX0);
+        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        GXBegin(GX_POINTS, GX_VTXFMT0, 1);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         HSD_StateInvalidate(0x7e);
     }
@@ -1805,28 +1789,28 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     {
         GXColor color = { r, g, b, a };
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 1);
-        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
         GXSetNumChans(1);
-        GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-        GXSetChanMatColor(4, color);
+        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+        GXSetChanMatColor(GX_COLOR0A0, color);
         GXSetNumTexGens(0);
         GXSetNumTevStages(1);
-        GXSetTevOrder(0, 0xff, 0xff, 4);
-        GXSetTevOp(0, 4);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
         if (zalways) {
-            GXSetZMode(1, 7, 1);
+            GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
         } else {
-            GXSetZMode(1, 3, 1);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
         }
-        GXSetBlendMode(1, 4, 5, 0);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
         cobj = HSD_CObjGetCurrent();
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
-        GXBegin(0xa8, 0, 2);
+        GXSetCurrentMtx(GX_PNMTX0);
+        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        GXBegin(GX_LINES, GX_VTXFMT0, 2);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
         HSD_StateInvalidate(0x7e);
@@ -1843,28 +1827,28 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     {
         GXColor color = { r, g, b, a };
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 1);
-        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
         GXSetNumChans(1);
-        GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-        GXSetChanMatColor(4, color);
+        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+        GXSetChanMatColor(GX_COLOR0A0, color);
         GXSetNumTexGens(0);
         GXSetNumTevStages(1);
-        GXSetTevOrder(0, 0xff, 0xff, 4);
-        GXSetTevOp(0, 4);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
         if (zalways) {
-            GXSetZMode(1, 7, 1);
+            GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
         } else {
-            GXSetZMode(1, 3, 1);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
         }
-        GXSetBlendMode(1, 4, 5, 0);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
         cobj = HSD_CObjGetCurrent();
         if (cobj == 0) {
             return;
         }
-        GXSetCurrentMtx(0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
-        GXBegin(0x80, 0, 4);
+        GXSetCurrentMtx(GX_PNMTX0);
+        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32__DebugDraw(p0->x, p0->y, p0->z);
         GXPosition3f32__DebugDraw(p1->x, p1->y, p1->z);
         GXPosition3f32__DebugDraw(p2->x, p2->y, p2->z);
@@ -1889,25 +1873,25 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
         h = depth * (float)tan(0.017453292f * (0.5f * fov));
         w = h * aspect;
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 1);
-        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
         GXSetNumChans(1);
-        GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-        GXSetChanMatColor(4, color);
+        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+        GXSetChanMatColor(GX_COLOR0A0, color);
         GXSetNumTexGens(0);
         GXSetNumTevStages(1);
-        GXSetTevOrder(0, 0xff, 0xff, 4);
-        GXSetTevOp(0, 4);
-        GXSetZMode(0, 7, 0);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+        GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
         if (additive) {
-            GXSetBlendMode(1, 4, 1, 0);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_CLEAR);
         } else {
-            GXSetBlendMode(1, 4, 5, 0);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
         }
         PSMTXScale(mtx, 1.0f, 1.0f, 1.0f);
-        GXSetCurrentMtx(0);
-        GXLoadPosMtxImm(mtx, 0);
-        GXBegin(0x80, 0, 4);
+        GXSetCurrentMtx(GX_PNMTX0);
+        GXLoadPosMtxImm(mtx, GX_PNMTX0);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         {
             float nd = -depth;
             float nw = -w;

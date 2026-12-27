@@ -594,6 +594,7 @@ It dumps MWCC's AST / per-pass PCode / colouring order (GC/1.3.2 code is debugge
   prunes against the stale object and drops every new rename (rebuild them from `nm` + `merge_tus.unsuffix_mangled`, chaining
   through the unsuffixed entry, e.g. `__ct__15ServiceMenu_p34Fi` -> `ServiceMenu_Init`); (2) `__declspec(weak)` gets suffixed
   (`weak_p27`): strip it; (3) a section that switches to `#pragma cplusplus off` half way needs `struct T_pN` in the pool casts.
+- A unit built with the MSL C++ headers can still include the dolphin SDK headers, but only after the MSL ones: dolphin/types.h brings libc/stdarg.h, which steps aside when MSL's va_list is already there, while MSL's prefix header included later redeclares `__va_list` (clEzNamCam2, clCSSceneTest, SpriteHandle, 12-27). So put `#include <dolphin/...>` after the headers that pull in `<list>`, `<memory>` or `<vector>`.
 - The containers in the game are the real Metrowerks MSL C++ (`std::deque`, `Metrowerks::cdeque`, `std::vector`, `std::length_error`); the genuine CW GC 2.5 headers compiled with GC/2.6 reproduce them exactly (7 stuck deque functions at once). Do not hand-write them: `python3 tools/fetch_msl.py`, name mapping and instantiation-order rules in `docs/notes/msl_cpp.md`.
 - KartMovement_RotateByYaw 100% (11-10), matrix/vector inline shapes worth porting to other kartmove near misses:
   (1) vector transform: copy the input first and store straight into the vector, one expression per component with the
@@ -1476,7 +1477,7 @@ EnemyParamAux.c, KartInfoPanel.cpp (5 units, owns its kinds table now),
 UISeHelpers.c (+ the three UI_PlaySe units), ItemTables.c (8 item table
 accessors), CoinMilage.cpp (CoinBonus, AddCoinsFromExtraStage, CoinReward,
 CoinMilestoneTable: imamura/CoinMilage.cpp by its debug string), clCpop.cpp
-(+ TextRow_SetAlpha, FlowFaderI_ctor), SpriteGroupCreate.cpp (+ CreateOnce,
+(+ TextRow_SetAlpha, FlowFaderI_ctor), SpriteAnimHandle.cpp (+ CreateOnce,
 IsCardValid, CardSlotFlag), RaceDigitList.cpp (+ RaceFloatListInsert,
 RaceDigitPositions), CupRoundTable.c (its getters moved out of
 GlyphLookup.c), CollisionFile.cpp, clButtonLamp.cpp (StatusOutput_Update +
@@ -5857,7 +5858,7 @@ the C++ conversion first.
   `x[i + 1].field` next to `x[i].other`, or a constructor argument stored
   through a cast into the first array element.
 
-- 12-23, more done: SpriteAnimHandle destructor (SpriteAnimParamBlock.cpp;
+- 12-23, more done: SpriteAnimHandle destructor (SpriteAnimHandle.cpp;
   its users still call SpriteAnimHandle_Destroy(x, 1) and can become
   `delete x` with the `__dt__16SpriteAnimHandleFv` key), TextRow constructor
   (clCpop.cpp; the vector member constructs itself, no stores for it),
@@ -14096,3 +14097,30 @@ So when the same small function wants a different place in every unit, ask
 first whether anybody wrote it. And put a class's inline members back in the
 class: definitions spread over private headers to place them are a sign that
 one other function in the family is described wrongly.
+
+## A constructor that lands behind other files' functions was not written (12-27)
+
+Under -sym on each file's functions get their own .text section. A default
+constructor that comes out right behind another file's function (behind
+clCpopFail::Finish in clCpop.cpp, behind ~auto_ptr<clCamera> in
+clMnBackTask.cpp) belongs to no file: the compiler made it, for
+`new T[n]`. Two forms do that:
+
+- the class declares no constructor and a member has one (this is what
+  clFloatCounter and clIntCounter are: clCounterRange<T>);
+- a constructor whose arguments all have default values. The function is then
+  `__defctor__...` instead of `__ct__...`, and its registers differ a little.
+
+A `.inc` file that only holds one function "to give it its own section" is a
+sign that the function belongs in a header (the two Finish of types/clCpop.h).
+Such an inline function goes back in its class once the classes around it are
+right.
+
+Holder destructors that come out where nothing uses them (LObjList and
+clCamera in clMnBackTask.cpp) come from a dropped class's constructor. The
+order inside the initializer list matters: `fades(new clFloatCounter[2])`
+before the holders puts the array's constructor behind the holders'
+destructors.
+
+A function that loads its members before `stwu` may be a const member
+function (clFloatCounter::Value).

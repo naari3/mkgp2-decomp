@@ -37,7 +37,7 @@ static const CountPos countPos[2][6] = {
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter(0.0f)), zoom(new clFloatCounter(0.0f)) {
+    : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter), zoom(new clFloatCounter) {
     PreloadResource(0xB74);
     PreloadResource(0xB73);
     PreloadResource(0xBD4);

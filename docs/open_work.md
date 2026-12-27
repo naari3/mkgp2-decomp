@@ -282,7 +282,7 @@ in Item.c (Item_OrbitAnchorKart) and KartItem.cpp (ItemHandler_Star): any
 ## Units that need another compiler version (12-23)
 
 One game unit matches only with a compiler other than the game's GC/2.6:
-PlayerData_AllCupsCleared3rd.c (GC/1.2.5n). What was tried:
+PlayerData_AllCupsCleared3rd.cpp (GC/1.2.5n). What was tried:
 docs/thread_tips.md "Unit settings the dropped weak copies give away".
 It carries no fakematch mark; a natural form under GC/2.6 is open work.
 
@@ -535,7 +535,7 @@ headers list them).
 | KartInfoPanel, SwitchList | ItemInfoPanel_SetItem, DistanceSwitchList_Update | done 12-24 (lane 2): members (each sits among its class's own methods) |
 | clCSAnim (csAnim_Reset.cpp) | CSAnim_Reset | done 12-27 (fable thread): clCSAnim::Reset, in csAnim.cpp. With `-inline deferred,auto` and the functions in reverse order it is the first definition, so its own copy is generated last while every caller still inlines it; the two flag constants then enter the pool in the image's order by themselves |
 | ItemSelect (ItemSelect.cpp) | ItemSelect_DrawUIHelperIfActive, ItemBox_ProcessPickup | done 12-24 (lane 2): members |
-| SpriteAnimHandle (SpriteAnimParamBlock.cpp) | SpriteAnimParamBlock_SetAnimParamCached, SpriteAnimHandle_Flush | done 12-24 (lane 2): SetAnimParamCached is a member (98 calls in 7 units). Flush done 12-27 (lane 3): SpriteAnimHandle::Flush is an ordinary member defined where the strong copy is; the destructor behind it expands it, the header's inline copy and the C prototype header are gone, and the three callers in other units call `->Flush()` (the symbol keeps the name SpriteAnimHandle_Flush through tools/extab_user_renames.json). Reload, defined in front of it, still expands the unit's own static inline copy, since the unit is not deferred |
+| SpriteAnimHandle (SpriteAnimHandle.cpp) | SpriteAnimParamBlock_SetAnimParamCached, SpriteAnimHandle_Flush | done 12-24 (lane 2): SetAnimParamCached is a member (98 calls in 7 units). Flush done 12-27 (lane 3): SpriteAnimHandle::Flush is an ordinary member defined where the strong copy is; the destructor behind it expands it, the header's inline copy and the C prototype header are gone, and the three callers in other units call `->Flush()` (the symbol keeps the name SpriteAnimHandle_Flush through tools/extab_user_renames.json). Reload, defined in front of it, still expands the unit's own static inline copy, since the unit is not deferred |
 | clCGameKP (clCGameKP.cpp) | clCGameKP_DrawRace, CGameCoin_InitFields | done 12-24 (lane 2): members |
 | LObjList (LObjList.cpp) | LObjList_ApplyForCObj | done 12-24 (lane 2): member; clCSSceneAttract and clFlowKart.cpp still call the C name |
 | clRom (clRom.cpp) | Archive_GetCurrent | done 12-24 (lane 2): member GetCurrent; Scene3D.c and clMiyazaki.cpp keep the C name |
@@ -564,7 +564,7 @@ Tried on 12-23 evening; none landed. No stand-in functions or pragmas were
 used to force an order.
 
 - **PlayerData is one file.** PlayerData_FromLegacyCard.cpp (0x801D4118),
-  PlayerDataCard.cpp, PlayerData_AllCupsCleared3rd.c and card2.cpp
+  PlayerDataCard.cpp, PlayerData_AllCupsCleared3rd.cpp and card2.cpp
   have no data of their own except card2.cpp, whose .rodata,
   .data and the .sdata2 run 0x806DA080..0x806DA120 cover all four; the run
   holds PlayerData's eight names first and PlayerDataCard's field names

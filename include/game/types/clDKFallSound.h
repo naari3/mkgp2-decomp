@@ -13,7 +13,7 @@ struct clDKFallSound : clMapEffectParts {
     unsigned char playing;
     virtual ~clDKFallSound();
     virtual void Update();
-    clDKFallSound(HSD_JObj *);
+    clDKFallSound(HSD_JObj *root);
 };
 
 #endif /* GAME_TYPES_CLDKFALLSOUND_H */

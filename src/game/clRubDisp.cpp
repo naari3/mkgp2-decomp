@@ -37,7 +37,7 @@ struct clRubBack {
     std::auto_ptr<clFloatCounter> scale;
     std::auto_ptr<clIntCounter> fade;
     clRubBack()
-        : active(0), x(320.0f), y(118.0f), frame(0), loop(0), loops(6), scale(new clFloatCounter(0.0f)),
+        : active(0), x(320.0f), y(118.0f), frame(0), loop(0), loops(6), scale(new clFloatCounter),
           fade(new clIntCounter) {
         scale->Set(0.0f, 1.4f, 0xD);
         fade->Set(0, 0xFF, 0xD);
@@ -72,7 +72,7 @@ struct clRubMark {
 #include "game/types/clRubDisp.h"
 
 clRubMark::clRubMark()
-    : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0), scale(new clFloatCounter(0.0f)),
+    : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0), scale(new clFloatCounter),
       fade0(new clIntCounter), fade1(new clIntCounter) {
     int i;
     scale->Set(3.5f, 1.0f, 0xD);

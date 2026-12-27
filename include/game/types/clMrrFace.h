@@ -26,9 +26,6 @@ struct RivalPosition { float x, y, z; };
 extern "C" {
 #include "game/clGame.h"
 #include "game/KartItem.h"
-#include "game/types/tween_set_order.h"
-void Tween_Set(clCounterInterface *, int, float, float);
-float Tween_GetValue(clCounterInterface *);
 int ReleaseResource(int id);
 int Item_GetResourceId(int);
 }

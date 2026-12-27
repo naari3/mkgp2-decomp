@@ -7,7 +7,8 @@
 
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
-/* Private layouts and declarations shared by the scene-update and page TUs. */
+/* FlowCardCheck.cpp's declarations: the card check pages and what they call
+ * (once shared by the scene-update and page units, now one file). */
 
 extern "C++" {
 void *operator new(size_t size);
@@ -17,7 +18,6 @@ void operator delete(void *p) throw();
 #include "game/types/Vec2.h"
 
 #include "game/types/Sprite.h"
-#define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 
 #include "game/types/TextManager.h"
@@ -85,7 +85,7 @@ public:
     virtual ~clFlowCCBattle();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };
@@ -102,7 +102,7 @@ public:
     virtual ~clFlowCCGP();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };
@@ -121,7 +121,7 @@ public:
     virtual ~clFlowCCCharaItem();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };
@@ -144,7 +144,7 @@ public:
     virtual ~clFlowCCItem();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void SlideOut();
     virtual void OnHidden();
@@ -163,7 +163,7 @@ public:
     virtual ~clFlowCCDate();
     virtual int Update();
     virtual void Draw();
-    virtual void Unk14();
+    virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
 };

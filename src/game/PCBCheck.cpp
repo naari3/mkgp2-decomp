@@ -19,9 +19,9 @@
  * "no symbol" are expanded everywhere; their names are guesses.
  */
 #define PCBCHECK_OWNER
-#define ALLCUPSCLEARED3RD_INT
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
+#include "game/types/CourseSelectEntry.h"
 #include "game/GameIds.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
@@ -104,7 +104,6 @@ struct CardPointers { CardRow *row[4]; };
 
 extern "C" {
 int rand(void); /* MSL's; its headers are not on the game's include path */
-long long __div2i(long long numerator, long long denominator); /* compiler runtime helper, no header */
 int CardSnapshot_ResolveCommonItems(CardRow **rows);
 void DisplayContext_Init(REG_ARGS1(void *self)); /* register-argument view (game/types/reg_args.h): the constructor of BootDispatcher's DisplayContext, called with the buffer still in r3 */
 
@@ -429,8 +428,8 @@ void DebugOverlay_DumpPcbState(void)
 
 /* Takes the host's course choice (message 4). */
 int SyncSlot_ApplyCourseChoice(void) {
-    int *entry = (int *)GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
-    SetCourseParams(entry[0], entry[1], entry[2], g_pcbHostSnapshots[0].choice.bytes.option);
+    CourseSelectEntry *entry = GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
+    SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.option);
     g_syncCupId = PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value);
     return 1;
 }
@@ -1005,8 +1004,7 @@ int PCBComm_UpdateSyncPhase5(void)
     unsigned char reset = 0;
     unsigned char idle;
     int i;
-    float elapsed = (float)__div2i(OSGetTime() - g_pcbSyncPhaseStartTime,
-        (long long)((*(volatile unsigned int *)0x800000F8 >> 2) / 1000));
+    float elapsed = (float)OSTicksToMilliseconds(OSGetTime() - g_pcbSyncPhaseStartTime);
     elapsed /= 1000.0f;
     if (elapsed <= 1.0f) {
         g_pcbSyncPhaseTimers[1] = -1.0f;

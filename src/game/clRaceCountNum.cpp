@@ -19,7 +19,7 @@ struct clRaceCountNum : clCTaskInterface {
     std::auto_ptr<clFloatCounter> scale;
     clRaceCountNum(int kind_, int layer_, int id_)
         : clCTaskInterface(id_), layer(layer_), kind(kind_), alpha(new clIntCounter),
-          scale(new clFloatCounter(0.0f)) {
+          scale(new clFloatCounter) {
         if (kind_ < 1 || kind_ > 5) {
             kind = 1;
         }

@@ -28,7 +28,7 @@ public:
     KartDriver *karts[8];
     clMrrFace *markers[8];
     clMrrDisp2(int layer_) : layer(layer_), state(STATE_WAIT), active(1),
-        fade(new clFloatCounter(0.0f)), path(0) {
+        fade(new clFloatCounter), path(0) {
         for (int i=0; i<8; ++i) {
             order[i]=i; karts[i]=0; markers[i]=0;
         }

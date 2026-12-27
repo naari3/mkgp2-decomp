@@ -9,7 +9,6 @@ extern "C" {
 #include "game/Debug.h"
 }
 
-#define CLBUTTONLAMP_CTOR
 #include "game/types/clButtonLamp.h"
 #include "game/StrPcbDevice.h"
 

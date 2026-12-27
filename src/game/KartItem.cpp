@@ -24,9 +24,7 @@
 struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
 #include "game/types/RearTargetPicker.h"
-/* clFAllDisp (game/types/clFAllDisp.h) is abstract there (a pure slot keeps
- * its table in place), so it cannot be new-ed here: HUD28 stands in. */
-struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28(); };
+#include "game/types/clFAllDisp.h"
 #include "game/types/clMslDisp.h"
 #include "game/types/clFAllDisp.h"
 #include "game/types/clRubDisp.h"
@@ -2557,12 +2555,12 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->bazookaKillerJoint=this->accessory->ResolveJointByName(sBazookaKillerJoint);
     }
     if (this->localPlayer==1) {
-        this->fAllDisp=(struct KartHelper *)new HUD28();
+        this->fAllDisp=(struct KartHelper *)new clFAllDisp();
         this->mslDisp=new clMslDisp();
-        HUD28 *h28=(HUD28 *)this->fAllDisp;
-        if (h28) { h28->x=390.0f; h28->y=350.0f; }
-        clMslDisp *h16=this->mslDisp;
-        if (h16) { h16->x=310.0f; h16->y=180.0f; }
+        clFAllDisp *all=(clFAllDisp *)this->fAllDisp;
+        if (all) { all->x=390.0f; all->y=350.0f; }
+        clMslDisp *msl=this->mslDisp;
+        if (msl) { msl->x=310.0f; msl->y=180.0f; }
     } else { this->fAllDisp=0; this->mslDisp=0; }
     this->tireFX=new KartTireFX(characterId,mode,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);
     if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);

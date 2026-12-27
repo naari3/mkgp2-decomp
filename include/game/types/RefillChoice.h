@@ -3,8 +3,7 @@
 
 #include "game/types/TextManager.h"
 
-struct SpriteAnimHandle;
-extern "C" void SpriteAnimHandle_Destroy(void *, int);
+#include "game/SpriteAnimHandle_private.h"
 
 /* The refill item chooser of the item select screen (0x54 bytes): its
  * sprite groups and texts, the cursor and the items picked so far.
@@ -26,7 +25,7 @@ struct RefillChoice {
 
     RefillChoice();
     ~RefillChoice() {
-        for (int i = 0; i < 4; i++) if (groups[i]) {SpriteAnimHandle_Destroy(groups[i], 1); groups[i] = 0;}
+        for (int i = 0; i < 4; i++) if (groups[i]) {delete groups[i]; groups[i] = 0;}
         for (int i = 0; i < 4; i++) if (text[i]) {delete text[i]; text[i] = 0;}
     }
     void Update();

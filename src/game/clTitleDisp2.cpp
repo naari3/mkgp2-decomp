@@ -43,7 +43,7 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
 
 clTitleDisp2::clTitleDisp2(int layer_)
     : layer(layer_), count(0), state(STATE_WAIT), title(-1), titleParam(0), titleName(-1),
-      slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
+      slide(new clFloatCounter), scale(new clFloatCounter) {
     int i;
     scale->Set(1.0f, 1.0f, 1);
     title = g_playerData.title;

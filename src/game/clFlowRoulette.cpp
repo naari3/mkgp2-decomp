@@ -30,7 +30,6 @@
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 
-#define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/TextManager.h"

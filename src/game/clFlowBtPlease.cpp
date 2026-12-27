@@ -48,7 +48,6 @@ class clRankLog;
 #include "game/types/LObjList.h"
 
 #include "game/types/clMenuNode.h"
-#include "game/types/nsMenuUtilStringNode.h"
 #include "game/types/TextManager.h"
 
 namespace nsFlowBtPlease {

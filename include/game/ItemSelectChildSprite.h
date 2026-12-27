@@ -58,9 +58,6 @@ struct ItemSelectChildSprite {
     void Update(int active);
 };
 extern "C" {
-float Tween_GetValue(clCounterInterface *);
-#include "game/types/tween_set_order.h"
-void Tween_Set(clCounterInterface *, int, float, float);
 void ItemAliasSprite_Render(ItemAliasSprite *);
 void SpriteHandle_DrawSingleLayer(int);
 }

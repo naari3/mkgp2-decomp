@@ -20,7 +20,7 @@ struct clMrrItemEffect {
     std::auto_ptr<clFloatCounter> fade, size;
     std::auto_ptr<clIntCounter> alpha;
     clMrrItemEffect(int l) : layer(l), x(0.0f), y(0.0f), scale(1.0f),
-        fade(new clFloatCounter(0.0f)), size(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
+        fade(new clFloatCounter), size(new clFloatCounter), alpha(new clIntCounter) {
         fade->Set(0.0f, 1.0f, 10);
         size->Set(0.0f, 1.5707964f, 20);
         alpha->Set(0,255,10);
@@ -88,9 +88,9 @@ clMrrItem::clMrrItem(KartDriver *o, int id, int l)
  cat79(owner->itemStats->GetCountCat7_9()),
  bananas(owner->itemStats->GetCountBanana()),
  shells(owner->itemStats->GetCountShell()), category(0),
- x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
- alpha(new clIntCounter), size(new clFloatCounter(0.0f)), color(new clIntCounter),
- flash(new clIntCounter), offset(new clFloatCounter(0.0f)), burst(0) {
+ x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter),
+ alpha(new clIntCounter), size(new clFloatCounter), color(new clIntCounter),
+ flash(new clIntCounter), offset(new clFloatCounter), burst(0) {
  fade->Set(0.0f, 1.5f,8);
  alpha->Set(255,255,8);
  size->Set(0.0f,1.5f,8);

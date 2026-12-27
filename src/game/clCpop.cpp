@@ -2,11 +2,9 @@
  * The card prompts of the challenge result (clCpopSuccess, clCpopFail,
  * clCpopFail1), 0x802174F4..0x80218B5C. The text sprite row they draw is
  * TextRow.cpp, the unit in front. Built with -inline deferred and -sym on:
- * the functions are generated in the reverse of this order, and those
- * defined in the .inc files get .text sections of their own after the main
- * file's functions.
+ * the functions are generated in the reverse of this order, and the two
+ * Finish of types/clCpop.h get a .text section of their own after them.
  */
-#define GAME_FLOWFADERI_CTOR_OUT_OF_LINE
 #include "game/CoinMilestone.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
@@ -51,8 +49,6 @@ struct clCpopFail1 : clCTaskInterface {
     void Draw();
 };
 
-#include "src/game/clCpop_counterctor.inc"
-#include "src/game/clCpop_failfinish.inc"
 
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
     yKeys.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
@@ -286,4 +282,3 @@ void clCpopSuccess::Update() {
 
 void clCpopSuccess::Draw() {}
 
-#include "src/game/clCpop_successfinish.inc"

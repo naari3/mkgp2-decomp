@@ -21,8 +21,6 @@ extern "C" {
 #include "game/types/YesNoPos.h"
 extern const YesNoPos g_yesNoArrowStartPos;
 
-#include "game/types/tween_set_order.h"
-void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 #include "game/SpriteHandle.h"
 }
 
@@ -141,7 +139,7 @@ struct clMnSelYes : clMnYesNoInterface {
     TextManager *texts;
     bool creditReady; /* no more coins needed: the button shows its own text */
     clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
-        fader70(new clIntCounter), fader74(new clFloatCounter(0.0f)), fader78(new clFloatCounter(0.0f)) {
+        fader70(new clIntCounter), fader74(new clFloatCounter), fader78(new clFloatCounter) {
         PreloadResource(0x729);
         PreloadResource(0x730);
         fader70->Set(0, 0, 1);
@@ -189,7 +187,7 @@ struct clMnCdAllowDraw : clMnTaskInterface {
     float y;
     unsigned char flag;
     clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char flag_)
-        : clMnTaskInterface(id), offset(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)), alpha(new clFloatCounter(0.0f)),
+        : clMnTaskInterface(id), offset(new clFloatCounter), scale(new clFloatCounter), alpha(new clFloatCounter),
           layer(layer_), x(x_), y(y_), flag(flag_) {
         offset.get()->Set(0.0f, 32.0f, 0x14);
         scale.get()->Set(0.8f, 1.0f, 0xA);

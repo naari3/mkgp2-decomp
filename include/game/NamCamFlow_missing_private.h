@@ -1,29 +1,10 @@
 #ifndef GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 #define GAME_NAMCAMFLOW_MISSING_PRIVATE_H
 #include "game/types/clButtonLamp.h"
-extern "C" {
-void *memcpy(void *, const void *, size_t);
-void DCFlushRange(void *, unsigned long);
-unsigned long GXGetTexBufferSize(unsigned short, unsigned short, unsigned long, unsigned char, unsigned char);
-void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
-void GXInitTexObjLOD(void *, int, int, float, float, float, unsigned char, unsigned char, int);
-void GXLoadTexObj(void *, int);
-void GXTexModeSync();
-void GXSetZCompLoc(unsigned char);
-void GXSetZMode(unsigned char, int, unsigned char);
-void GXSetNumTexGens(unsigned char);
-void GXSetTexCoordGen2(int, int, int, unsigned long, unsigned char, unsigned long);
-void GXSetNumChans(unsigned char);
-void GXSetNumTevStages(unsigned char);
-void GXSetTevOrder(int, int, int, int);
-void GXSetTevOp(int, int);
-void GXClearVtxDesc();
-void GXSetVtxAttrFmt(int, int, int, int, unsigned char);
-void GXSetVtxDesc(int, int);
-void GXSetArray(int, void *, unsigned char);
-void GXBegin(int, int, unsigned short);
-}
-
+#include <dolphin/gx.h>
+#include <dolphin/os/OSCache.h>
+/* GXPosition2s16 and GXTexCoord1x8 written out: the SDK inlines from
+ * dolphin/gx/GXVert.h change the code of clEzNamCam2's Draw. */
 static inline void NamCamPosition(short x, short y) {
     *(volatile short *)0xCC008000 = x;
     *(volatile short *)0xCC008000 = y;

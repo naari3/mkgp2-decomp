@@ -15,7 +15,6 @@
 #include <list>
 
 extern "C" {
-#include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
 #include "game/Debug.h"
 class clMnTaskManager;
@@ -286,8 +285,8 @@ extern "C" void clMnPopupManager_Draw(void) {
 
 clMnPopup::clMnPopup(int msg, int layer_, int id)
     : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new clIntCounter),
-      scaleX(new clFloatCounter(0.0f)), scaleY(new clFloatCounter(0.0f)),
-      scale(new clFloatCounter(0.0f)), state(STATE_INIT), x(0.0f), y(0.0f),
+      scaleX(new clFloatCounter), scaleY(new clFloatCounter),
+      scale(new clFloatCounter), state(STATE_INIT), x(0.0f), y(0.0f),
       badge(MsgPopup_GetBadge(msg)) {
     int i;
     fade->Set(0, 0x7F, 0xA);

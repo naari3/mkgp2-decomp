@@ -27,12 +27,8 @@
 
 #include "game/types/InputState.h"
 
-/* This unit emits ResCtrl's empty destructor inside its own .text (-sym on
- * places an inline function in the file that defines it), so it is defined
- * here rather than in the header. */
-#define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
-inline ResCtrl::~ResCtrl() {}
+
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"
@@ -43,7 +39,7 @@ template <class T> struct Own {
     ~Own() throw() { delete p; }
 };
 
-#include "game/types/TextSprite.h"
+#include "game/types/TextManager.h"
 
 /* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
 #include "game/types/TextManager.h"
@@ -83,20 +79,11 @@ extern "C" {
 #include "libc/string.h"
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
-/* Not from CourseTables.h and TextRenderer_Draw.h: this unit's texts are
- * TextSprites (types/TextSprite.h), which the header's TexMgr_* do not take,
- * and it reads Item_GetDisplayXform's result as a KartPose (the header says
- * ShowXform *). */
+#include "game/TextRenderer_Draw.h"
+/* Not from CourseTables.h: this unit reads Item_GetDisplayXform's result as
+ * a KartPose (the header says ShowXform *). */
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *mgr, void *t, int layer);
-void TexMgr_ApplyAlign(void *t);
-void TexMgr_SetAlign(void *t, int mode);
-void TexMgr_SetScale(void *t, float sx, float sy);
-void TexMgr_SetPos(void *t, float x, float y);
-void TexMgr_SetTexture(void *t, const char *s, ...);
-void TexMgr_Apply(void *mgr);
 #include "game/GetLangText.h"
 
 
@@ -192,7 +179,7 @@ struct clGetCoinLine : FadeObj {
     std::auto_ptr<Sprite> spr;
     ResCtrl digits[3];
     ResCtrl glow[3];
-    TextSprite text;
+    TextManager text;
     int timer;
     int flashTimer;
     unsigned char flash;
@@ -235,7 +222,7 @@ struct clGetSumLine : clGetCoinLine {
 /* clCoinPerfect (0x3C0): the "perfect" bonus label. */
 struct clCoinPerfect : FadeObj {
     ~clCoinPerfect();
-    TextSprite text;
+    TextManager text;
     ResCtrl r[3];
     clCoinPerfect(int n) {
         tracks[0].Set(0.0f, 1.0f, 0.2f);
@@ -266,7 +253,7 @@ struct clGetCoinSum : FadeObj {
     std::auto_ptr<Sprite> spr;
     ResCtrl r[2];
     ResCtrl digits[5];
-    TextSprite text;
+    TextManager text;
     ResCtrl glow[5];
     unsigned char flash;
     unsigned char done;
@@ -803,7 +790,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     itemIndex = CoinMilestone_FindIndex(startMilage);
     wnd = new ItemWnd;
     next = new NextWnd;
-    TextSprite tmp;
+    TextManager tmp;
     tmp.font = 1;
     TexMgr_SetTexture(&tmp, GetLangText(0x6C, -1));
     TexMgr_Apply(&tmp);
@@ -1874,7 +1861,7 @@ inline void ItemWnd::LoadItem() {
     kart->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
     float s = 0.02f * pose->scale;
     kart->SetScale(s, s, s);
-    TextSprite tmp;
+    TextManager tmp;
     tmp.font = 0;
     TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
     TexMgr_Apply(&tmp);

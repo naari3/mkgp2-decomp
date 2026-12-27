@@ -6,13 +6,14 @@
 
 #include "game/types/TEXPalette.h"
 #include "game/types/TEXDescriptor.h"
+#include <dolphin/gx/GXStruct.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void TEXBindPaletteEntry_CI(TEXPalette *pal, void *obj, void *tlutObj, unsigned int tlutName, int id);
-void TEXBindPaletteEntry_RGB(TEXPalette *pal, void *obj, int id);
+void TEXBindPaletteEntry_CI(TEXPalette *pal, GXTexObj *obj, GXTlutObj *tlutObj, unsigned int tlutName, int id);
+void TEXBindPaletteEntry_RGB(TEXPalette *pal, GXTexObj *obj, int id);
 void TEXReleasePalette(TEXPalette **pal);
 TEXDescriptor *TEXGetPaletteEntry(TEXPalette *pal, unsigned int id);
 void TEXLoadPalette(TEXPalette **pal, const char *path);

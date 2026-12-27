@@ -27,7 +27,7 @@ public:
     virtual ~clRBShootingStar();
     virtual void Update();
     virtual void Draw();
-    clRBShootingStar(clNormal3D *);
+    clRBShootingStar(clNormal3D *root);
     clNormal3D *model, *billboard;
     int count;
     ShootingStar *matrices;

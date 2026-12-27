@@ -12,6 +12,9 @@
 #include "game/types/FadeTrack.h"
 #include "game/types/Sprite.h"
 #include "game/types/ResCtrl.h"
+#include "game/types/TextManager.h"
+#include "game/ColorPack.h"
+#include "game/TextRenderer_Draw.h"
 extern "C" {
 #include "game/SpriteHandle.h"
 }
@@ -131,6 +134,69 @@ public:
     char pad8A[2];
     int layer;
     unsigned char flip;
+};
+
+/* One line of text. Callers pass delay 20 (clFlowBtPlease,
+ * clCSSceneAccoladeTA) or 0 (clFlowCard). */
+class clStringNode : public clMenuNode {
+public:
+    /* A line of two-byte (Shift-JIS) characters, and a plain string. */
+    clStringNode(float x, float y, const unsigned short *str, int delay = 0) : clMenuNode(0, delay), text() {
+        tracks[3].SetAll(x, x, 1.0f, 0.0f, x);
+        tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
+        text.font = 1;
+        text.SetAlign(1);
+        text.SetTextureW(str);
+        text.ApplyAlign();
+        red = 255;
+        green = 255;
+        blue = 255;
+        scale = 1.0f;
+        layer = 7;
+    }
+    clStringNode(float x, float y, const char *str, int delay = 0) : clMenuNode(0, delay), text() {
+        tracks[3].SetAll(x, x, 1.0f, 0.0f, x);
+        tracks[4].SetAll(y, y, 1.0f, 0.0f, y);
+        text.font = 1;
+        text.SetAlign(1);
+        text.SetTexture(str);
+        text.ApplyAlign();
+        red = 255;
+        green = 255;
+        blue = 255;
+        scale = 1.0f;
+        layer = 7;
+    }
+    void SetSpacing(int spacing) {
+        text.advance = spacing;
+        text.ApplyAlign();
+    }
+    /* In every other unit the destructor is the compiler's; clFlowCard, whose
+     * copy the linker keeps, defines it (flowcard/string_node.hpp). */
+#ifdef TEXTMANAGER_STRINGNODE_DTOR
+    inline virtual ~clStringNode();
+#endif
+    virtual void Draw() {
+        text.SetPos(tracks[3].value, tracks[4].value);
+        if (tracks[0].active == 1) {
+            text.color = Color_PackRGBA(red, green, blue, (int)(255.0f * tracks[0].value));
+        }
+        float sx = 1.0f;
+        float sy = sx;
+        if (tracks[1].active == 1) {
+            sx = tracks[1].value;
+        }
+        if (tracks[2].active == 1) {
+            sy = tracks[2].value;
+        }
+        text.SetScale(sx * scale, sy * scale);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &text, layer);
+    }
+    TextManager text;
+    int layer;
+    unsigned char red, green, blue;
+    char pad2BF;
+    float scale;
 };
 
 /* A full-screen colour fill. */

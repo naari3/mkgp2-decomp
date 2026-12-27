@@ -1,10 +1,8 @@
-#define CREDITMGR_OWNER
 #include "game/CreditMgr.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * Credit manager: coin/credit banner, queries and acceptor polling,
- * 0x80081184..0x8008299C.
+ * 0x80081184..0x8008299C. -inline deferred: the functions are written in
+ * reverse address order.
  */
 
 #include "game/types/CoinCounters.h"
@@ -12,11 +10,11 @@ C_REGION_BEGIN
 #include "triforce/coin_config.h"
 
 #include "game/types/BackupData.h"
-int g_creditQueriedSlot; /* last queried slot */
-int g_creditActiveSlot; /* active slot */
-unsigned char g_testModeActive; /* polling disabled */
-unsigned char g_creditReadyAtTitle;
+/* Defined at the end of the file: they follow the banner's statics. */
+extern int g_creditActiveSlot;
+extern int g_creditQueriedSlot;
 
+extern "C" {
 /* triforce/amcoin.h declares AmCoin_GetCreditString as char *(unsigned long) and the counters as CoinStats; this unit uses unsigned int (int) and its own counter views */
 unsigned int AmCoin_GetCreditString(int ch);
 int AmCoin_StartGame(int ch, int kind);
@@ -25,48 +23,23 @@ void AmCoin_GetStats(CoinCounters *out);
 void AmCoin_GetSlots(CoinSlot *out);
 void AmCoin_GetConfig(CoinConfig *out);
 #include "game/PlayStats.h"
-#include "game/PlayStats.h"
-int CreditMgr_GetCoinsNeeded(int slot);
 
 #include "game/types/math_fns.h"
 
-void CreditMgr_PollInsertAndPlay(unsigned char silent);
-int CreditMgr_GetCoinCount(unsigned char noClamp);
-int CreditMgr_GetCoinsPerCredit(int slot);
 
-C_REGION_END
-#pragma cplusplus on
+}
+
 #include "game/clsound/ClSound.h"
 
 /* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
-#define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
-#include "game/ResCtrlDtor.h"
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 
-static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
-    ResCtrl ctrl;
-    ctrl.Clear();
-    ctrl.resId = id;
-    ctrl.Show(x, y, 1.0f);
-    ctrl.SetColor(color);
-    ctrl.DrawOnce(6);
-}
-#pragma cplusplus reset
-C_REGION_BEGIN
+static void DrawBannerSprite(int id, float x, float y, unsigned int color);
 
-/* The rest of the unit is code-generated deferred: CW emits deferred
- * functions back to front, so they are written in reverse address order,
- * the banner (first in .text) last. Deferred, the banner inlines
- * CreditMgr_GetPlayState and CreditMgr_GetCoinCount defined above it.
- * DrawBannerSprite stays in front of the pragma: compiled there, it makes
- * the pool's first literal (1.0f).
- * ~ResCtrl comes from game/ResCtrlDtor.h: with -sym on it is generated
- * first and placed after the unit's own functions, as in the target. */
-#pragma defer_codegen on
-
-int CreditMgr_ResetState(void) {
+extern "C" {
+int CreditMgr_ResetState(int initialized) {
     g_creditReadyAtTitle = 0;
     g_testModeActive = 0;
     g_creditActiveSlot = 0;
@@ -113,7 +86,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
         return;
     }
     if (event == INSERT_COIN) {
-        coins = CreditMgr_GetCoinCount(1);
+        coins = CreditMgr_GetCoinCount(1, -1);
         per = CreditMgr_GetCoinsPerCredit(g_creditQueriedSlot);
         if (per == -1) {
             event = INSERT_CREDIT;
@@ -158,7 +131,7 @@ int CreditMgr_GetPlayState(int slot) {
     return state;
 }
 
-int CreditMgr_AcceptorIsAbsent(void) {
+bool CreditMgr_AcceptorIsAbsent(void) {
     return AmCoin_GetCreditString(0) == 0;
 }
 
@@ -166,7 +139,7 @@ int CreditMgr_PollAcceptor(void) {
     return AmCoin_GetCreditString(0);
 }
 
-int CreditMgr_SetActiveSlot(int slot) {
+bool CreditMgr_SetActiveSlot(int slot) {
     if (slot == g_creditActiveSlot) {
         return 0;
     }
@@ -264,7 +237,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     return n;
 }
 
-int CreditMgr_GetCoinCount(unsigned char noClamp) {
+int CreditMgr_GetCoinCount(bool noClamp, int player) {
     CoinConfig cfg;
     CoinSlot st[4];
     unsigned int ok;
@@ -287,7 +260,7 @@ int CreditMgr_GetCoinCount(unsigned char noClamp) {
     return n;
 }
 
-int CreditMgr_TryConfirmPlay(int slot) {
+bool CreditMgr_TryConfirmPlay(int slot) {
     int kind; /* AmCoin_StartGame's kind: the slot, 4 for any other */
 
     if (slot == CREDIT_SLOT_GAME) {
@@ -342,16 +315,15 @@ int CreditMgr_TryConfirmPlay(int slot) {
     }
     return 1;
 }
-C_REGION_END
-#pragma cplusplus on
 
+enum { RES_BANNER_JP_DIGIT_0 = 0x1B54, RES_BANNER_EN_DIGIT_0 = 0x3BA };
 /* The coin banner of the attract screen, Japanese images 0x1B4E.. or English
- * ones 0x3B5..; the digits 0..9 start at 0x1B54 (0x3BA). joined is how many
+ * ones 0x3B5..; the digits 0..9 start at the two RES_BANNER_*_DIGIT_0. joined is how many
  * linked cabinets have karts in (PcbSync_CountJoinedPcbsAdvancedKarts): with
  * two or more nothing is drawn and the blink only keeps time; otherwise the
  * blink alternates the joined count with the coins still needed, or with
  * one fixed image once no more coins are needed or a game can start. */
-extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
+void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     static unsigned char sLatched = 0;
     static unsigned char sBlinkOn = 1;
     unsigned char showIdle = 0;
@@ -383,7 +355,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
     if (isEnglishVersion() == 0) {
         if (showIdle) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                 DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
             } else {
                 DrawBannerSprite(0x1B4E, 320.0f, 345.0f, color);
@@ -391,16 +363,16 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
             return;
         }
         int credits = CreditMgr_GetCoinsNeeded(slot);
-        int tens = credits / 10 + 0x1B54;
-        int ones = credits % 10 + 0x1B54;
+        int tens = credits / 10 + RES_BANNER_JP_DIGIT_0;
+        int ones = credits % 10 + RES_BANNER_JP_DIGIT_0;
         if (g_backupData.coin == 0) {
-            if (CreditMgr_GetCoinCount(0) == 0) {
+            if (CreditMgr_GetCoinCount(0, -1) == 0) {
                 if (sBlinkOn) {
-                    DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
+                    DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
                 } else {
                     DrawBannerSprite(0x1B4F, 215.0f, 345.0f, color);
-                    if (tens != 0x1B54) {
+                    if (tens != RES_BANNER_JP_DIGIT_0) {
                         DrawBannerSprite(tens, 275.0f, 345.0f, color);
                     }
                     DrawBannerSprite(ones, 291.0f, 345.0f, color);
@@ -409,19 +381,19 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
             } else {
                 DrawBannerSprite(0x1B4F, 189.0f, 345.0f, color);
                 DrawBannerSprite(0x1B50, 265.0f, 345.0f, color);
-                if (tens != 0x1B54) {
+                if (tens != RES_BANNER_JP_DIGIT_0) {
                     DrawBannerSprite(tens, 301.0f, 345.0f, color);
                 }
                 DrawBannerSprite(ones, 317.0f, 345.0f, color);
                 DrawBannerSprite(0x1B51, 421.0f, 345.0f, color);
             }
         } else {
-            if (CreditMgr_GetCoinCount(0) == 0) {
+            if (CreditMgr_GetCoinCount(0, -1) == 0) {
                 if (sBlinkOn) {
-                    DrawBannerSprite(joined + 0x1B54, 226.0f, 345.0f, color);
+                    DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);
                     DrawBannerSprite(0x1B53, 333.0f, 345.0f, color);
                 } else {
-                    if (tens != 0x1B54) {
+                    if (tens != RES_BANNER_JP_DIGIT_0) {
                         DrawBannerSprite(tens, 208.0f, 345.0f, color);
                     }
                     DrawBannerSprite(ones, 224.0f, 345.0f, color);
@@ -429,7 +401,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
                 }
             } else {
                 DrawBannerSprite(0x1B50, 199.0f, 345.0f, color);
-                if (tens != 0x1B54) {
+                if (tens != RES_BANNER_JP_DIGIT_0) {
                     DrawBannerSprite(tens, 235.0f, 345.0f, color);
                 }
                 DrawBannerSprite(ones, 251.0f, 345.0f, color);
@@ -439,7 +411,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
     } else {
         if (showIdle) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + 0x3BA, 184.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_BANNER_EN_DIGIT_0, 184.0f, 345.0f, color);
                 DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
             } else {
                 DrawBannerSprite(0x3B5, 322.0f, 346.0f, color);
@@ -447,15 +419,15 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
             return;
         }
         int enCredits = CreditMgr_GetCoinsNeeded(slot);
-        int enTens = enCredits / 10 + 0x3BA;
-        int enOnes = enCredits % 10 + 0x3BA;
-        if (CreditMgr_GetCoinCount(0) == 0) {
+        int enTens = enCredits / 10 + RES_BANNER_EN_DIGIT_0;
+        int enOnes = enCredits % 10 + RES_BANNER_EN_DIGIT_0;
+        if (CreditMgr_GetCoinCount(0, -1) == 0) {
             if (sBlinkOn) {
-                DrawBannerSprite(joined + 0x3BA, 184.0f, 345.0f, color);
+                DrawBannerSprite(joined + RES_BANNER_EN_DIGIT_0, 184.0f, 345.0f, color);
                 DrawBannerSprite(0x3B9, 332.0f, 345.0f, color);
             } else {
                 DrawBannerSprite(0x3B8, 269.0f, 346.0f, color);
-                if (enTens != 0x3BA) {
+                if (enTens != RES_BANNER_EN_DIGIT_0) {
                     DrawBannerSprite(enTens, 355.0f, 346.0f, color);
                 }
                 DrawBannerSprite(enOnes, 371.0f, 346.0f, color);
@@ -464,7 +436,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
         } else {
             DrawBannerSprite(0x3B8, 237.0f, 346.0f, color);
             DrawBannerSprite(0x3B7, 344.0f, 346.0f, color);
-            if (enTens != 0x3BA) {
+            if (enTens != RES_BANNER_EN_DIGIT_0) {
                 DrawBannerSprite(enTens, 388.0f, 346.0f, color);
             }
             DrawBannerSprite(enOnes, 404.0f, 346.0f, color);
@@ -473,4 +445,29 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
     }
 }
 
-#pragma cplusplus reset
+} /* extern "C" */
+
+static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
+    ResCtrl ctrl;
+    ctrl.Clear();
+    ctrl.resId = id;
+    ctrl.Show(x, y, 1.0f);
+    ctrl.SetColor(color);
+    ctrl.DrawOnce(6);
+}
+
+/* ASSUMED: a function nothing calls, written last and dropped by the linker.
+ * The target's exception table has ~ResCtrl ahead of DrawBannerSprite, and the
+ * compiler makes ~ResCtrl right behind its first user, so another user was
+ * generated before DrawBannerSprite. Its name and body are not known. */
+void CreditMgr_DroppedSprite(int id) {
+    ResCtrl ctrl;
+    ctrl.Clear();
+    ctrl.resId = id;
+    ctrl.DrawOnce(6);
+}
+
+bool g_creditReadyAtTitle;
+bool g_testModeActive;   /* polling disabled */
+int g_creditActiveSlot;  /* active slot */
+int g_creditQueriedSlot; /* last queried slot */

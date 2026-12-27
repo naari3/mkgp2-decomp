@@ -34,11 +34,11 @@ inline CoinContinue::CoinContinue()
     ((TextNode *)o)->scale = 0.9f;
     ((TextNode *)o)->SetSpacing(-3.0f);
     objs.push_back(o);
-    TextSprite tmp;
+    TextManager tmp;
     tmp.font = 1;
-    (tmp.tm())->SetTexture((const char *)GetLangText(0x75, -1));
+    tmp.SetTexture((const char *)GetLangText(0x75, -1));
     TexMgr_Apply(&tmp);
-    (tmp.tm())->SetTexture((const char *)TaPassword_GetText());
+    tmp.SetTexture((const char *)TaPassword_GetText());
     TexMgr_Apply(&tmp);
 }
 inline void CoinContinue::Select() {

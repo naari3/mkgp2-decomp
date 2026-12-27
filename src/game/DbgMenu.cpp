@@ -38,10 +38,6 @@ public:
 
 #include "game/types/DbgMenuEntry.h"
 
-typedef struct SceneObj {
-    void *vt;
-    struct clNormal3D *obj;
-} SceneObj;
 
 
 #include "game/types/clJobRunner.h"
@@ -65,48 +61,12 @@ typedef struct ResNode {
     void *data;
 } ResNode;
 
-typedef struct SceneHdr {
-    void *vt;
-} SceneHdr;
 
-typedef struct SceneWords {
-    void *vt;
-    int w4;
-    int w8;
-    int wC;
-    int w10;
-} SceneWords;
 
-typedef struct SceneF2 {
-    void *vt;
-    float x;
-    float y;
-} SceneF2;
 
 #include "game/types/Sprite.h"
 
-typedef struct SceneTpl {
-    void *vt;
-    int w4;
-    int w8;
-    unsigned char padC[0x24];
-    int w30;
-    int w34;
-    int w38;
-    int w3C;
-    int w40;
-    unsigned char pad44[0x60];
-    int wA4;
-    int wA8;
-    int wAC;
-} SceneTpl;
 
-typedef struct SceneItem {
-    void *vt;
-    int item;
-    DbgModel *model;
-    int flags;
-} SceneItem;
 
 #include "game/types/ResCtrl.h"
 
@@ -410,10 +370,10 @@ inline void PaletteSet::NextColor(void)
              ciOffset += 0xC, rgbOffset += 0x20, i++) {                                       \
             if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                    \
                 set.NextColor();                                                              \
-                TEXBindPaletteEntry_CI(set.pal, set.rgb + rgbOffset, set.ci + ciOffset,       \
-                                       set.color, i);                                         \
+                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),            \
+                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);       \
             } else {                                                                          \
-                TEXBindPaletteEntry_RGB(set.pal, set.rgb + rgbOffset, i);                     \
+                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);       \
             }                                                                                 \
         }                                                                                     \
     }
@@ -1801,49 +1761,49 @@ clHidaka_test99::~clHidaka_test99()
 {
 }
 
-extern "C" SceneObj *clHidaka_test13_Create(void)
+extern "C" clHidaka_base *clHidaka_test13_Create(void)
 {
-    return (SceneObj *)new clHidaka_test13;
+    return new clHidaka_test13;
 }
 
-extern "C" SceneItem *clHidaka_test12_Create(void)
+extern "C" clHidaka_base *clHidaka_test12_Create(void)
 {
-    return (SceneItem *)new clHidaka_test12;
+    return new clHidaka_test12;
 }
 
-extern "C" clHidaka_test11 *clHidaka_test11_Create(void)
+extern "C" clHidaka_base *clHidaka_test11_Create(void)
 {
     return new clHidaka_test11;
 }
 
-extern "C" SceneHdr *clHidaka_test10_Create(void)
+extern "C" clHidaka_base *clHidaka_test10_Create(void)
 {
-    return (SceneHdr *)new clHidaka_test10;
+    return new clHidaka_test10;
 }
 
-extern "C" clHidaka_test09 *clHidaka_test09_Create(void)
+extern "C" clHidaka_base *clHidaka_test09_Create(void)
 {
     return new clHidaka_test09;
 }
 
-extern "C" SceneWords *clHidaka_test08_Create(void)
+extern "C" clHidaka_base *clHidaka_test08_Create(void)
 {
-    return (SceneWords *)new clHidaka_test08;
+    return new clHidaka_test08;
 }
 
-extern "C" SceneObj *clHidaka_test07_Create(void)
+extern "C" clHidaka_base *clHidaka_test07_Create(void)
 {
-    return (SceneObj *)new clHidaka_test07;
+    return new clHidaka_test07;
 }
 
-extern "C" SceneHdr *clHidaka_test06_Create(void)
+extern "C" clHidaka_base *clHidaka_test06_Create(void)
 {
-    return (SceneHdr *)new clHidaka_test06;
+    return new clHidaka_test06;
 }
 
-extern "C" SceneHdr *clHidaka_test05_Create(void)
+extern "C" clHidaka_base *clHidaka_test05_Create(void)
 {
-    return (SceneHdr *)new clHidaka_test05;
+    return new clHidaka_test05;
 }
 
 extern "C" clHidaka_base *clHidaka_test04_Create(void)
@@ -1851,29 +1811,29 @@ extern "C" clHidaka_base *clHidaka_test04_Create(void)
     return new clHidaka_test04;
 }
 
-extern "C" SceneHdr *clHidaka_test03_Create(void)
+extern "C" clHidaka_base *clHidaka_test03_Create(void)
 {
-    return (SceneHdr *)new clHidaka_test03;
+    return new clHidaka_test03;
 }
 
-extern "C" SceneTpl *clHidaka_test02_Create(void)
+extern "C" clHidaka_base *clHidaka_test02_Create(void)
 {
-    return (SceneTpl *)new clHidaka_test02;
+    return new clHidaka_test02;
 }
 
-extern "C" SceneF2 *clHidaka_test01_Create(void)
+extern "C" clHidaka_base *clHidaka_test01_Create(void)
 {
-    return (SceneF2 *)new clHidaka_test01;
+    return new clHidaka_test01;
 }
 
-extern "C" SceneHdr *clHidaka_test00_Create(void)
+extern "C" clHidaka_base *clHidaka_test00_Create(void)
 {
-    return (SceneHdr *)new clHidaka_test00;
+    return new clHidaka_test00;
 }
 
-extern "C" SceneWords *clHidaka_Create(void)
+extern "C" clJobRunner *clHidaka_Create(void)
 {
-    return (SceneWords *)new clHidaka;
+    return new clHidaka;
 }
 
 int clHidaka::Update()
@@ -1921,18 +1881,18 @@ clHidaka::~clHidaka()
 /* The debug menu's scene list: constructor and label of each row (row NN
  * creates clHidaka_testNN). */
 DbgMenuEntry g_dbgSceneEntries[14] = {
-    { (DbgSceneCtor)clHidaka_test00_Create, "00:Spr Viewer" },
-    { (DbgSceneCtor)clHidaka_test01_Create, "01:SprMng2 Test" },
-    { (DbgSceneCtor)clHidaka_test02_Create, "02:Map Viewer" },
-    { (DbgSceneCtor)clHidaka_test03_Create, "03:TPL Test" },
-    { (DbgSceneCtor)clHidaka_test04_Create, "04:Anm Test" },
-    { (DbgSceneCtor)clHidaka_test05_Create, "05:TPL Test2" },
-    { (DbgSceneCtor)clHidaka_test06_Create, "06:SprMng2 Test" },
-    { (DbgSceneCtor)clHidaka_test07_Create, "07:ScrEff Test" },
-    { (DbgSceneCtor)clHidaka_test08_Create, "08:Atr Test" },
-    { (DbgSceneCtor)clHidaka_test09_Create, "09:Flash" },
-    { (DbgSceneCtor)clHidaka_test10_Create, "10:---" },
-    { (DbgSceneCtor)clHidaka_test11_Create, "11:Ttl Test" },
-    { (DbgSceneCtor)clHidaka_test12_Create, "12:Prz Test" },
-    { (DbgSceneCtor)clHidaka_test13_Create, "13:Prx Test2" }
+    { clHidaka_test00_Create, "00:Spr Viewer" },
+    { clHidaka_test01_Create, "01:SprMng2 Test" },
+    { clHidaka_test02_Create, "02:Map Viewer" },
+    { clHidaka_test03_Create, "03:TPL Test" },
+    { clHidaka_test04_Create, "04:Anm Test" },
+    { clHidaka_test05_Create, "05:TPL Test2" },
+    { clHidaka_test06_Create, "06:SprMng2 Test" },
+    { clHidaka_test07_Create, "07:ScrEff Test" },
+    { clHidaka_test08_Create, "08:Atr Test" },
+    { clHidaka_test09_Create, "09:Flash" },
+    { clHidaka_test10_Create, "10:---" },
+    { clHidaka_test11_Create, "11:Ttl Test" },
+    { clHidaka_test12_Create, "12:Prz Test" },
+    { clHidaka_test13_Create, "13:Prx Test2" }
 };
