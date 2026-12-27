@@ -290,20 +290,9 @@ const char *Item_GetLocalizedName(int id) {
 }
 
 /*
- * Item descriptor field accessors (paired).
- *
- *   Item_GetOverlayIcon @ 0x8023DB24 (size 0x64)
- *   Item_GetTier @ 0x8023DB88 (size 0x64)
- *
- * Both clamp itemDestId to [0..0x146], else fall back to sentinel index
- * 0x146.  In-range ids are routed through ItemAlias_DestToSource (with an
- * 8-byte alias scratch buffer on the stack) and then indexed into
- * g_itemIdToIndexTable[0x804EB6B0] to obtain a slot index into the global
- * ItemDescriptor array at 0x803DC530 (stride 0x10).
- *
- * The two fns differ only by which struct field they fetch
- * (Item_GetOverlayIcon -> overlayIcon, Item_GetTier ->
- * tier).
+ * Item descriptor fields, looked up by item id. An id outside 0..0x146 reads
+ * the last row (0x146); other ids are first mapped from alias to source item
+ * (ItemAlias_DestToSource), then through g_itemIdToIndexTable to a row.
  */
 
 unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
@@ -349,24 +338,8 @@ unsigned int Item_GetResourceId(unsigned int itemDestId) {
 }
 
 /*
- * Item descriptor field accessor (spriteId, field_0).
- *
- *   Item_GetIconSprite @ 0x8023DC50 (size 0x9C)
- *
- * Clamps itemDestId to [0..0x146] (sentinel index 0x146 on out-of-range).
- * In-range ids are routed through ItemAlias_DestToSource (with a 16-byte
- * alias scratch buffer on the stack -- larger than the sibling
- * Item_GetOverlayIcon/Item_GetTier's 8-byte buf), then indexed into
- * g_itemIdToIndexTable to obtain a slot index into the global
- * ItemDescriptor array at 0x803DC530 (stride 0x10).
- *
- * Unlike the OverlayIcon/Tier pair this fn also takes an `outAliasByte`
- * out-param: when non-NULL it is pre-cleared to 0, then (only if
- * itemDestId != 0) overwritten with aliasScratch[0] -- the per-alias
- * flag byte set by ItemAlias_DestToSource. The id==0 short-circuit
- * leaves *outAliasByte at the pre-cleared 0.
- *
- * Returns ItemDescriptor[descriptorIdx].spriteId (field_0).
+ * The same lookup for the icon sprite. outAliasByte, when given, receives the
+ * alias flag byte that ItemAlias_DestToSource writes (0 for item id 0).
  */
 
 unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte) {
