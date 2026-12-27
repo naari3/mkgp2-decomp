@@ -1,11 +1,11 @@
 /* Deferred generation: definitions are in reverse target order.
  * RTTI names remain in the original replay configuration pool. */
 #include "game/types/clCSPartsPlayDemo.h"
-#include "game/types/RaceLimits163.h"
+#include "game/types/DemoRaceLimits.h"
 
 /* Laps, time and lap bonus of the attract-mode demo races, per cup and
  * round (clCSScenePlayDemo.cpp reads them; .data 0x80490B60). */
-RaceLimits163 DEMO[8][6] = {
+DemoRaceLimits DEMO[8][6] = {
     {
         { 6, { 0, 0, 0 }, 120.0f, 15.0f },
         { 4, { 0, 0, 0 }, 120.0f, 20.0f },

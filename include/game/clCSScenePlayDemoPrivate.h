@@ -52,7 +52,8 @@ void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 #include "game/singleton/ScreenEffect.h"
 
 
-struct Checkpoint163 { int pad0; float x, y, z; };
+/* What Path_LookupCheckpointOffset returns: a path point, position at +4. */
+struct PathCheckpoint { int pad0; float x, y, z; };
 
 extern "C" {
 extern int g_battleRouletteCounter, g_finalRacePosition, g_raceResultCode;
@@ -69,7 +70,7 @@ unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ItemSelect.h"
 #include "game/ThinkBoxCreate.h"
-Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
+PathCheckpoint *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
 void PathManager_UpdateAll(struct PathManager *);
@@ -97,18 +98,9 @@ struct HSD_LObj;
 #include "game/types/clObjCollChecker.h"
 #include "game/types/AISystem.h"
 #include "game/types/ItemSelect.h"
-struct DVDFile163 { char pad0[0x30]; unsigned int start, length; char pad38[4]; };
-struct DemoEntry163 { int character, cup, round, variant, reverse; const char *file; };
-struct DemoRodata163 {
-    char pad0[0x44c];
-    DemoEntry163 entries[4];
-    char pad4ac[0xa4];
-    char sizeFormat[0x18];
-    char fileSizeFormat[0x1c];
-    char readFormat[0x1c];
-    char lakituName[1];
-};
-#include "game/types/RaceLimits163.h"
+#include "game/types/DVDFileInfo.h"
+struct DemoEntry { int character, cup, round, variant, reverse; const char *file; };
+#include "game/types/DemoRaceLimits.h"
 extern "C" {
 extern const float Scene_80164614_rodata_80369798[255];
 extern unsigned int *HSD_RandSeedPtr;
@@ -116,7 +108,7 @@ extern int g_gameMode, g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundInde
 extern enum CcClass g_ccClass;
 extern unsigned char g_roundItemChoices[3], g_isCommHost;
 extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_kartStartSlot, g_sceneTransitionTimer;
-extern RaceLimits163 DEMO[8][6];
+extern DemoRaceLimits DEMO[8][6];
 extern float g_currentLapTime, g_lapBonusTimeDelta;
 void SpriteHandle_ResetAll();
 #include "game/types/reg_args.h"
@@ -131,13 +123,13 @@ void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
 void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
-int DVDOpen(const char *, DVDFile163 *);
+int DVDOpen(const char *, DVDFileInfo *);
 void *OSAllocFromHeap(int, unsigned long);
 int DVDLoad_WaitIfSamePage(unsigned int);
-int DVDReadPrio(DVDFile163 *, void *, int, int, int);
+int DVDReadPrio(DVDFileInfo *, void *, int, int, int);
 void DVDLoad_RecordOpStart(unsigned int);
 void OSFreeToHeap(int, void *);
-void DVDClose(DVDFile163 *);
+void DVDClose(DVDFileInfo *);
 void RaceSlot_ResetAll();
 void HSD_FObjForceLinearInterp(int);
 void SetLocalPcbRole(int);

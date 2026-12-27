@@ -40,7 +40,7 @@ extern "C" const float Scene_80164614_rodata_80369798[255] = {
     83.3333359f, 5000.0f, 83.3333359f,
 };
 
-static const DemoEntry163 demoEntries[4] = {
+static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
     {11, 8, 0, 0, 0, "playlog8_short.bin"},
     {12, 7, 1, 0, 0, "playlog7_long.bin"},
@@ -251,8 +251,8 @@ unsigned char DemoRace::Tick() {
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
     RankingMgr_UpdatePositions(this->ai);
     if ((unsigned char)IsRaceStarted() == 1) {
-        Checkpoint163 *a = Path_LookupCheckpointOffset(this->paths, 0, 0);
-        Checkpoint163 *b = Path_LookupCheckpointOffset(this->paths, 0, 1);
+        PathCheckpoint *a = Path_LookupCheckpointOffset(this->paths, 0, 0);
+        PathCheckpoint *b = Path_LookupCheckpointOffset(this->paths, 0, 1);
         Vec v = demoZero1;
         v.x = a->x;
         v.z = a->z;
@@ -364,7 +364,7 @@ DemoRace::DemoRace(int demo, int record) {
     inputs = (DemoInput *)AllocArray(43200);
     memset(inputs, 0, 43200);
     if (!recording) {
-        DVDFile163 file;
+        DVDFileInfo file;
         if (DVDOpen(demoEntries[index].file, &file)) {
             int size = file.length;
             DebugPrintf("PLAYDEMO    logfilesize:%d\n", size);
@@ -372,8 +372,8 @@ DemoRace::DemoRace(int demo, int record) {
                 size = (size + 31) & ~31;
                 void *buffer = OSAllocFromHeap(__OSCurrHeap, size);
                 if (buffer) {
-                    int end = file.start + file.length - 1;
-                    DVDLoad_WaitIfSamePage(file.start);
+                    int end = file.startAddr + file.length - 1;
+                    DVDLoad_WaitIfSamePage(file.startAddr);
                     int count = DVDReadPrio(&file, buffer, size, 0, 2);
                     DVDLoad_RecordOpStart(end);
                     DebugPrintf("PLAYDEMO    readsize:%d\n", count);
