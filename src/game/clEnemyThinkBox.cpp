@@ -1125,7 +1125,7 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
             int laps = g_totalLaps - ctrl->GetDriver()->lap;
             int use;
             int difference = AI_GetWaypointIndex(ctrl);
-            void *target;
+            KartDriver *target;
             decisionValue = ctrl->GetDriver()->rank;
             use = 0;
             target = ctrl->GetDriver();
@@ -1166,7 +1166,7 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
                 default: break;
                 }
                 ctrl->SetItemTarget(target);
-                AIItemSlot_SetItemTarget(kart, ((KartDriver *)target)->raceSlot);
+                AIItemSlot_SetItemTarget(kart, target->raceSlot);
             }
         }
     }
