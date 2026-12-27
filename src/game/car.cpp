@@ -1048,7 +1048,7 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
  * owned-pointer holders built from tagged new-expressions; the compiler
  * extab destroys the built members/bases when a later ctor throws.
  * Mangled names are bridged in tools/extab_user_renames.json. */
-/* fakematch (cast): g_carObjectList is teSingleton<clCollPlayer>::ms_instance, declared unsigned int and read through this view. natural: clCollPlayer *g_carObjectList. 12-27, lane 1: that emits ShakeWheel and TryStartByCategory ahead of SetReverse. */
+/* fakematch (cast): g_carObjectList is teSingleton<clCollPlayer>::ms_instance, declared unsigned int and read through this view. natural: clCollPlayer *g_carObjectList. 12-27, lane 1: that emits ShakeWheel and TryStartByCategory ahead of SetReverse. 12-27 16:30, lane 1: main.dol DOES match with `class clCollPlayer; clCollPlayer *g_carObjectList;`, every read written `(g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)` (also in MainUpdate, and in ~clCarObject's `if` with `delete g_carObjectList`, no local l), but the compiler's @N numbering then starts 3 lower, so the extab keys are RISKY (@5200/@5201 become .rodata objects) and the mark stays. An inline accessor in place of the written-out ternary costs 2 numbers per call and its definition 3, and puts the numbering off elsewhere. The file with the natural form: /mnt/project-files/lane1/car.cpp.natural-gCarList. */
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
