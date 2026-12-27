@@ -14,21 +14,13 @@
  */
 
 #include "game/types/clMnCardClasses.h"
-
 #include <dolphin/os.h>
-
 #include "game/types/SpritePairOwner.h"
-
 #include "game/types/CoinCounter.h"
-
 #include "game/types/Sprite.h"
-
 #include "game/types/ChoicePanel.h"
-
 #include "game/types/clTimerDisp.h"
-
 #include "game/types/clCSPartsContPlayerBT.h"
-
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
@@ -57,7 +49,6 @@ extern "C" {
 extern "C" {
 #include "game/TimerDisp.h"
 #include "game/clFloatCntScheduler.h"
-
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
 #include "game/ContinueScene.h"

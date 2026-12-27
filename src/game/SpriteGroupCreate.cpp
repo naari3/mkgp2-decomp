@@ -12,7 +12,6 @@ extern "C" void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *reso
 }
 
 #include "game/SpritePairOwner.h"
-
 #include "game/types/SpriteResourceId.h"
 
 static inline void SetPosition(Sprite *self, float x, float y) {

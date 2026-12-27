@@ -8,7 +8,6 @@
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/clEnemyParam.h"
-
 #include "game/types/operator_new.h"
 
 extern "C" {
@@ -42,9 +41,7 @@ extern "C" {
 #include "game/types/RivalPatternEntry.h"
 #include "game/types/PathCond.h"
 #include "game/types/LateralOffsetEntry.h"
-
 #include "game/types/PathVariantEntry.h"
-
 #include "game/clGame.h"
 #include "game/types/HitCooldownEntry.h"
 /* ---- the hit cooldown and path rule lookups (0x801DC888, formerly
@@ -630,7 +627,6 @@ void clEnemyParam_FillItemListIds(clEnemyParam *param, int mode, int cup, int ro
 
 extern "C" {
 #include "game/types/KartTuningEntry.h"
-
 #include "game/types/ItemList.h"
 
 extern ItemList g_aiItemLists[];

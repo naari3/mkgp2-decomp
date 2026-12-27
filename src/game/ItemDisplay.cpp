@@ -7,7 +7,6 @@
 
 #include "game/sprite/Sprite.h"
 #include "game/ItemDisplay.h"
-
 #include "game/types/Sprite.h"
 
 extern "C" {
@@ -103,7 +102,7 @@ extern "C" void ItemDisplay_Destroy(void) {
         ItemDisplay *self = g_pItemDisplay;
         if (self) {
             if (self->sprite) {
-                Sprite_Destroy(self->sprite, 1);
+                delete self->sprite;
             }
             MemoryManager_TimedFree(self);
         }

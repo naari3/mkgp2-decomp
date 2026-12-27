@@ -27,19 +27,11 @@ extern "C" {
 }
 
 #include "game/types/PlayerData.h"
-
 #include "game/types/ResCtrl.h"
-
-
 #include "game/ItemEffectBusPrivate.h"
-
 #include "game/types/KartDriver.h"
-
 #include "game/KartVariantBindings.h"
-
 #include "game/types/Sprite.h"
-
-
 #include "game/types/clNormal3D.h"
 
 extern "C" {

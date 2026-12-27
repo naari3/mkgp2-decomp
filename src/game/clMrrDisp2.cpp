@@ -326,8 +326,6 @@ extern "C" {
 }
 
 #include "game/types/clMrrDisp2.h"
-
-
 #include "game/ItemPanelDrawPrivate.h"
 static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale) {
     unsigned char visible = self->active;

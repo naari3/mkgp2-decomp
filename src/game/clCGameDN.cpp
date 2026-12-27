@@ -23,7 +23,6 @@
 #include "game/types/Rect.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/ResCtrl.h"
-
 #include "game/types/operator_new.h"
 
 extern "C" {
@@ -77,7 +76,6 @@ struct clCamera;
 }
 
 #include "game/types/KartDriver.h"
-
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/clCarObject.h"
@@ -418,9 +416,6 @@ clCGameDN::~clCGameDN() {
 }
 
 #include "game/types/Vec3c.h"
-
-
-
 #include "game/types/mem_fns.h"
 static inline float MultiplySpeed(float factor, float speed) { return factor * speed; }
 
@@ -604,7 +599,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 
 #include "game/CoinMilage.h"
-
 #include "game/CObjLineBuffer.h"
 }
 

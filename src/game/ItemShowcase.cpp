@@ -8,13 +8,9 @@
 #include "game/types/size_t.h"
 #include "game/CreditHud.h"
 #include "game/types/operator_new.h"
-
 #include "game/types/clCSModel.h"
-
 #include "game/types/ItemHolders.h"
-
 #include "game/types/clCSAnim.h"
-
 #include "game/types/ShowXform.h"
 
 extern "C" {

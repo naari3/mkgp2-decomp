@@ -8,7 +8,6 @@
 #include "game/CardRwResult.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/PlayerData.h"
-
 #include "game/types/FlowController.h"
 
 extern "C" {

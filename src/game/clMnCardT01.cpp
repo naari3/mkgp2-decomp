@@ -9,11 +9,9 @@
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"
-
 #include "game/singleton.h"
 extern "C" {
 #include "game/clMnSetting.h"
-
 #include "game/CardSave_Tick.h"
 #include "game/Sci2CardRW.h"
 #include "game/clCardErrCheck.h"
@@ -39,8 +37,6 @@ static inline void UpdateKart(FlowPanel *kart) {
 
 extern "C" {
 #include "game/UISeHelpers.h"
-
-
 #include "game/FlowPanel.h"
 }
 static inline unsigned char IsCreditOnly() {

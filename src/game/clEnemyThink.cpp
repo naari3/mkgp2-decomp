@@ -19,9 +19,7 @@
 #include "game/types/KartTuningEntry.h"
 #include "game/types/Vec3c.h"
 #include "game/types/clEnemyItemDegu.h"
-
 #include "game/types/operator_new.h"
-
 #include "game/clGame.h"
 extern "C" {
 #include "game/Mtx4x4_TransposeTo4x3.h"

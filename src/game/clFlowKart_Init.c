@@ -11,7 +11,6 @@
  */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
-
 #include "game/types/operator_new.h"
 #include "game/types/clCamera.h"
 #include "game/types/KartDriver.h"
@@ -74,13 +73,7 @@ struct InputManager;
 #include "game/SpriteGroupCreate.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
-
-
 #include "game/LObjList.h"
-
-
-
-
 #include "game/MemoryManager_Alloc.h"
 }
 static inline void copy_position(Vec *destination, const Vec *source) { *destination = *source; }
@@ -205,16 +198,16 @@ clFlowKart::~clFlowKart() {
         MenuInput_SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
-    Sprite_Destroy(sprites[0], 1);
-    Sprite_Destroy(sprites[1], 1);
-    Sprite_Destroy(sprites[2], 1);
-    KartDriver_Dtor(drivers[0], 1);
-    KartDriver_Dtor(drivers[1], 1);
+    delete sprites[0];
+    delete sprites[1];
+    delete sprites[2];
+    delete drivers[0];
+    delete drivers[1];
     delete scene;
     delete model;
-    Sprite_Destroy(sprites[3], 1);
-    Sprite_Destroy(sprites[4], 1);
-    Sprite_Destroy(sprites[5], 1);
+    delete sprites[3];
+    delete sprites[4];
+    delete sprites[5];
     if (texture != 0) {
         MemoryManager_TimedFree(texture);
     }
@@ -265,8 +258,8 @@ int clFlowKart::Update() {
             KartMovement_ResetOnGoal(drivers[selection]);
             FlowGuide_Close();
             g_flowHintFade = -1;
-            Sprite_Destroy(sprites[1], 1);
-            Sprite_Destroy(sprites[2], 1);
+            delete sprites[1];
+            delete sprites[2];
             sprites[1] = 0;
             sprites[2] = 0;
         }
@@ -276,14 +269,14 @@ int clFlowKart::Update() {
         if (frame == 50) {
             FlowGuide_Close();
             FlowCaption_Close(0);
-            KartDriver_Dtor(drivers[0], 1);
-            KartDriver_Dtor(drivers[1], 1);
-            Sprite_Destroy(sprites[0], 1);
-            Sprite_Destroy(sprites[1], 1);
-            Sprite_Destroy(sprites[2], 1);
-            Sprite_Destroy(sprites[3], 1);
-            Sprite_Destroy(sprites[4], 1);
-            Sprite_Destroy(sprites[5], 1);
+            delete drivers[0];
+            delete drivers[1];
+            delete sprites[0];
+            delete sprites[1];
+            delete sprites[2];
+            delete sprites[3];
+            delete sprites[4];
+            delete sprites[5];
             drivers[0] = 0;
             drivers[1] = 0;
             sprites[0] = 0;
@@ -473,9 +466,9 @@ void clFlowKart::UpdateDisplay(int kart) {
             level = 1;
         }
     }
-    Sprite_Destroy(sprites[3], 1);
-    Sprite_Destroy(sprites[4], 1);
-    Sprite_Destroy(sprites[5], 1);
+    delete sprites[3];
+    delete sprites[4];
+    delete sprites[5];
     sprites[3] = new Sprite(0x16B, 1, 220.0f, 272.0f);
     sprites[4] = new Sprite(0x16B, 1, 220.0f, 295.0f);
     sprites[5] = new Sprite(0x16B, 1, 220.0f, 318.0f);

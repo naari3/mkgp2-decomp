@@ -36,7 +36,6 @@ extern "C" {
 }
 
 #include "game/types/clTPLLoad.h"
-
 #include "game/types/TPLHolder.h"
 #include "game/types/TEXDescriptor.h"
 #include "game/texPalette.h"
@@ -660,10 +659,9 @@ void TPLHolder::InitSprite(G2DSprite *s) {
     s->rotCos = -(float)cos(s->angle);
     s->scaleX = 1.0f;
     s->scaleY = 1.0f;
-    s->colors[0] = -1;
-    s->colors[1] = -1;
-    s->colors[2] = -1;
-    s->colors[3] = -1;
+    for (int i = 0; i < 4; i++) {
+        s->colors[i] = -1;
+    }
 }
 
 /* 0x801F7198: selects texture `index` of the owner's bank. */

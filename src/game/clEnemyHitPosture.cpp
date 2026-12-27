@@ -20,7 +20,6 @@
  */
 #include <deque>
 #include "game/MathLib.h"
-
 #include "game/types/Vec3f.h"
 #include "game/types/ItemObject.h"
 

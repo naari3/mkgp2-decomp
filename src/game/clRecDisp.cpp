@@ -7,7 +7,6 @@
 #include "game/GameIds.h"
 #include "game/RaceDigitGapPrivate.h"
 #include "game/types/clCDispInterface.h"
-
 #include "game/types/clRecDisp.h"
 
 extern "C" {

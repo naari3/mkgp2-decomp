@@ -12,11 +12,8 @@
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
-
 #include "game/types/Sprite.h"
-
 #include "game/types/ChoicePanel.h"
-
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
@@ -192,8 +189,8 @@ clFlowEntryBT::~clFlowEntryBT() {
         Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], 6936);
     }
     delete dialog;
-    Sprite_Destroy(icon, 1);
-    Sprite_Destroy(fade, 1);
+    delete icon;
+    delete fade;
     FlowTimer_Set(-1.0f);
 }
 

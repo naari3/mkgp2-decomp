@@ -3,7 +3,6 @@
  * emitted by the compiler. Shared base tables resolve to the existing unit. */
 
 #include "game/FlowScene.h"
-
 #include "game/types/Vec2.h"
 
 extern "C" {

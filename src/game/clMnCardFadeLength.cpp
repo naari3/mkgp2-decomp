@@ -12,7 +12,6 @@
  * clMnCardT02's inline Finish and before clMnCardT0Interface's destructor.
  */
 #include "game/types/clMnCardClasses.h"
-
 #include "game/clMnSetting.h"
 
 extern const int g_cardFadeLength = g_mnFadeFrames;

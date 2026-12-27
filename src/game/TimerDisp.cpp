@@ -8,10 +8,7 @@
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-
 #include "game/types/Sprite.h"
-
-
 #include "game/types/clTimerDisp.h"
 
 void clTimerDisp::Reset() { SetTime(-1.0f); }

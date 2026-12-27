@@ -24,7 +24,6 @@ struct LineBuffer {
 #include "game/types/CollisionFile.h"
 #include "game/types/clCGameDemoYI.h"
 #include "game/JObjInline.h"
-
 #include "game/types/str_fns.h"
 /* Not from CObjLineBuffer.h, Cull_SphereInFrustum.h and CoinSystem.h: this
  * unit reads the camera's frustum as a LineBuffer and hands CoinSystem_Init

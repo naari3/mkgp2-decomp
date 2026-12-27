@@ -1,6 +1,5 @@
 /* Frees the global model bank and every model pair it holds. */
 #include "game/types/clNormal3D.h"
-
 #include "game/types/ModelBank.h"
 inline ModelPair::~ModelPair() {
     int i;
