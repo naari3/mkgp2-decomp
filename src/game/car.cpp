@@ -2322,6 +2322,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     }
     mv = movement.get();
     sq = mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y + mv->velocity.z * mv->velocity.z;
+    /* MathInline_sqrtf written out: sq = MathInline_sqrtf(sq) changes the code (12-27). */
     if (sq > 0.0f) {
         volatile float y;
         double guess = __frsqrte(sq);
