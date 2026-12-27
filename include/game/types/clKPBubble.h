@@ -22,7 +22,7 @@ struct clKPBubble : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     clLavaSplash *splash; /* the course's lava splashes, set by the factory */
-    clNormal3D *modelA, *modelB, *archive;
+    clNormal3D *sphere, *fireBubble, *drop;
     HSD_DObj *nodes;
     int selected;
     BoxSlot *slots;

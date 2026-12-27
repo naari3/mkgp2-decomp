@@ -12,7 +12,7 @@ struct CourseSpark {
 struct clKPThunder : clMapEffectParts {
     HSD_JObj *root;
     int count;
-    clNormal3D *modelA, *modelB;
+    clNormal3D *volcano, *thunder;
     HSD_JObj *joints[4];
     CourseSpark sparks[5];
     int cooldown, randomIndex;
