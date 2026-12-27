@@ -725,10 +725,7 @@ ItemWnd::ItemWnd()
         TexMgr_SetPos(&texts[1], 350.0f, 365.0f);
         TexMgr_SetPos(&texts[2], 350.0f, 389.0f);
     }
-    texts[3].advance = (-1.0f);
-    texts[4].advance = (-1.0f);
-    texts[5].advance = (-1.0f);
-    texts[6].advance = (-1.0f);
+    for (int k = 3; k < 7; k++) texts[k].advance = (-1.0f);
 }
 NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;

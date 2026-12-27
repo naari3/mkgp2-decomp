@@ -361,10 +361,7 @@ clGameSingle::clGameSingle()
     ProcessSystemTick("OK clEnemyThinkManager()!");
     g_sceneTransitionTimer = -1;
     heap = HeapStats_DumpForTag("sprite2", heap);
-    g_itemSelects[0] = 0;
-    g_itemSelects[1] = 0;
-    g_itemSelects[2] = 0;
-    g_itemSelects[3] = 0;
+    for (int k = 0; k < 4; k++) g_itemSelects[k] = 0;
     {
         KartDriver *variant = RaceSlot_GetDriverPtr(g_playerKartSlot);
         variant->localPlayer = 1;

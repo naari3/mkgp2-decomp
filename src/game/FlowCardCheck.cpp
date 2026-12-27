@@ -223,12 +223,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     indicator->SetBackHandlePos(576.0f, 376.0f);
     SpritePairOwner_Reset(indicator);
     indicator->FadeIn();
-    grp[0] = 0;
-    grp[1] = 0;
-    grp[2] = 0;
-    grp[3] = 0;
-    grp[4] = 0;
-    grp[5] = 0;
+    for (int k = 0; k < 6; k++) grp[k] = 0;
     PlayerData *pd = &g_playerData;
     datePage = pd->camera;
     dateMode = pd->live;
@@ -251,18 +246,8 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
         grp[4]->SetAnimParamCached(0x15D2, 0x1ECD);
     }
     for (i = 0; i < 12; i++) text[i] = new TextManager();
-    text[0]->font = 1;
-    text[1]->font = 1;
-    text[2]->font = 1;
-    text[3]->font = 1;
-    text[4]->font = 1;
-    text[5]->font = 1;
-    text[6]->font = 0;
-    text[7]->font = 0;
-    text[8]->font = 0;
-    text[9]->font = 0;
-    text[10]->font = 0;
-    text[11]->font = 0;
+    for (int k = 0; k < 6; k++) text[k]->font = 1;
+    for (int k = 6; k < 12; k++) text[k]->font = 0;
     text[0]->SetTexture("1/8");
     text[1]->SetTexture(GetTextureByIdAndLang(0x76, -1));
     text[2]->SetTextureW(pd->name);
@@ -416,13 +401,7 @@ void clFlowCCDate::Unk14() {}
 
 clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), paramId(0x1E1D), first(0), indicator(0) {
     PlayerData *pd = &g_playerData;
-    grp[0] = 0;
-    grp[1] = 0;
-    grp[2] = 0;
-    grp[3] = 0;
-    grp[4] = 0;
-    grp[5] = 0;
-    grp[6] = 0;
+    for (int k = 0; k < 7; k++) grp[k] = 0;
     indicator = new SpritePairOwner(-1, 0x4A, -1, 0x1875, 4);
     indicator->SetBackPos(597.0f + slide, 344.0f);
     indicator->SetBackHandlePos(597.0f + slide, 380.0f);
@@ -465,12 +444,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     for (i = 0; i < 8; i++) text[i] = new TextManager();
     text[0]->font = 1;
     text[1]->font = 1;
-    text[2]->font = 0;
-    text[3]->font = 0;
-    text[4]->font = 0;
-    text[5]->font = 0;
-    text[6]->font = 0;
-    text[7]->font = 0;
+    for (int k = 2; k < 8; k++) text[k]->font = 0;
     text[0]->SetTexture("2/8");
     text[1]->SetTexture(GetTextureByIdAndLang(0x7E, -1));
     text[2]->SetTexture(GetTextureByIdAndLang(0x79, -1));
@@ -681,12 +655,7 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     for (i = 0; i < 8; i++) text[i] = new TextManager();
     text[0]->font = 1;
     text[1]->font = 1;
-    text[2]->font = 0;
-    text[3]->font = 0;
-    text[4]->font = 0;
-    text[5]->font = 0;
-    text[6]->font = 0;
-    text[7]->font = 0;
+    for (int k = 2; k < 8; k++) text[k]->font = 0;
     text[0]->SetTexture("%d/8", this->which == 0 ? 3 : 4);
     text[1]->SetTexture(GetTextureByIdAndLang(0x80, -1));
     text[2]->SetTexture(GetTextureByIdAndLang(0x79, -1));
@@ -870,15 +839,7 @@ void clFlowCCCharaItem::Unk14() {}
 
 clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     PlayerData *pd = &g_playerData;
-    grp[0] = 0;
-    grp[1] = 0;
-    grp[2] = 0;
-    grp[3] = 0;
-    grp[4] = 0;
-    grp[5] = 0;
-    grp[6] = 0;
-    grp[7] = 0;
-    grp[8] = 0;
+    for (int k = 0; k < 9; k++) grp[k] = 0;
     SpriteGroup_CreateOrInit(&grp[0], kGPGrp0, 0, kGPGrpPos[0].x, kGPGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kGPGrp1, 0, kGPGrpPos[1].x, kGPGrpPos[1].y);
     SpriteGroup_CreateOrInit(&grp[2], kGPGrp2, 0, kGPGrpPos[2].x, kGPGrpPos[2].y);
@@ -1088,12 +1049,7 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     for (int i = 0; i < 7; i++) {
         text[i] = new TextManager();
     }
-    text[0]->font = 1;
-    text[1]->font = 1;
-    text[2]->font = 1;
-    text[3]->font = 1;
-    text[4]->font = 1;
-    text[5]->font = 1;
+    for (int k = 0; k < 6; k++) text[k]->font = 1;
     text[6]->font = 0;
     text[0]->SetTexture("8/8");
     text[1]->SetTexture(GetTextureByIdAndLang(0x82, -1));
@@ -1105,10 +1061,7 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[1]->advance = -2.0f;
-    text[2]->advance = -1.0f;
-    text[3]->advance = -1.0f;
-    text[4]->advance = -1.0f;
-    text[5]->advance = -1.0f;
+    for (int k = 2; k < 6; k++) text[k]->advance = -1.0f;
     int i;
     for (i = 0; i < 7; i++) {
         text[i]->SetPos(kBattleTextPos[i].x, kBattleTextPos[i].y);
@@ -1235,14 +1188,7 @@ void clFlowCCBattle::Unk14() {}
 clFlowCardCheck::clFlowCardCheck()
     : stickLatch(0), page(PAGE_DATE), prevPage(-1), timer(0), state(STATE_START), timeLeft(30.0f), result(-1), indicator(0) {
     PlayerData *pd = &g_playerData;
-    pages[0] = 0;
-    pages[1] = 0;
-    pages[2] = 0;
-    pages[3] = 0;
-    pages[4] = 0;
-    pages[5] = 0;
-    pages[6] = 0;
-    pages[7] = 0;
+    for (int k = 0; k < 8; k++) pages[k] = 0;
     SetSyncTarget(FLOW_CARD);
     if (input_state()) {
         InputState *in = input_state();
@@ -1255,14 +1201,7 @@ clFlowCardCheck::clFlowCardCheck()
     FlowGuide_Open(0x1AD7);
     FlowGuide_SetText(0x1AD7);
     FlowTimer_Set(timeLeft);
-    pages[0] = 0;
-    pages[1] = 0;
-    pages[2] = 0;
-    pages[3] = 0;
-    pages[4] = 0;
-    pages[5] = 0;
-    pages[6] = 0;
-    pages[7] = 0;
+    for (int k = 0; k < 8; k++) pages[k] = 0;
     for (int i = 0; i < 60; i++) {
         PreloadResource(CardRes(pd, i));
     }

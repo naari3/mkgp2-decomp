@@ -165,10 +165,7 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
         p[2] = src->p[2];
         p[3] = src->p[3];
     }
-    p[0].y = 0.0f;
-    p[1].y = 0.0f;
-    p[2].y = 0.0f;
-    p[3].y = 0.0f;
+    for (int k = 0; k < 4; k++) p[k].y = 0.0f;
     for (int i = 0; i < 4; i++) {
         Vec3 d;
         int j = i + 1;

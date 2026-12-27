@@ -692,10 +692,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     if (mode == COIN_KIND_NONE) goto fail;
     if (!IsCardValid()) mode = COIN_KIND_ITEM;
     g_coinChallengeBonusPending[0] = 0;
-    g_coinsCollectedBySlot[0] = 0;
-    g_coinsCollectedBySlot[1] = 0;
-    g_coinsCollectedBySlot[2] = 0;
-    g_coinsCollectedBySlot[3] = 0;
+    for (int k = 0; k < 4; k++) g_coinsCollectedBySlot[k] = 0;
     g_itemCoinModel = new clNormal3D("item_coin.dat", 1);
     g_marioCoinModel = new clNormal3D("mario_coin.dat", 1);
     g_coinSparkleModel = new clNormal3D("k_kira13.dat", 1);

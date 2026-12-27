@@ -13376,3 +13376,13 @@ What still stops a unit:
 - Most of the remaining reasoned declarations are a game header that
   declares the same function with other types (illegal function
   overloading, 'Vec' redeclared by game/types/clEnemyFace.h).
+### Hand-unrolled array stores roll back into loops (lane 2, 12-27)
+
+Runs like `grp[0] = 0; ... grp[5] = 0;` or `text[6]->font = 0; ...
+text[11]->font = 0;` are what a decompiler writes for a small loop that MWCC
+unrolled. Written as `for (int k = 0; k < 6; k++) grp[k] = 0;` they compile
+to the same stores at -O4 (21 runs in 12 files, same main.dol). One run, in
+Sci2CardRW.cpp's receipt code, changed the code and stays written out.
+`python3 -I tools/roll_runs.py [--write] FILE...` lists or rolls runs of
+four or more; compile and compare each file, apply at_label_remap, build
+clean.

@@ -781,10 +781,7 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
 
 inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
 
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
-    anims[3] = 0;
+    for (int k = 0; k < 4; k++) anims[k] = 0;
     state = KOOPA_IDLE;
     reqState = KOOPA_IDLE;
     frame = 0.0f;
