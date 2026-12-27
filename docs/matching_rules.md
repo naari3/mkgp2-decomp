@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-27 20:10Z: no `force_active` for data nothing reads. The list in
+  config/GNLJ82/config.yml and five `#pragma force_active` blocks were not
+  needed; one (Sci2CardRW.cpp, 16 bytes of .bss) is left. Try without first.
+  Class names in .rodata with no class in the binary are the end of the unit
+  before them when that unit has a string pool: write the classes there and
+  mark them ASSUMED (docs/thread_tips.md, "12-27: class names in .rodata").
 - 2026-12-27 19:35Z: no `"@N": "name"` keys at all in
   tools/extab_user_renames.json: tools/postprocess_extab_user.py also names
   strings, tables and literals itself, by the relocations that refer to them.

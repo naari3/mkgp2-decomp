@@ -16,13 +16,7 @@ struct RaceKartDescR {
     unsigned char enabled;
     unsigned char f9;
 };
-/* Most of these are reached only through pool offsets in the asm
- * functions, so keep the linker from stripping them. */
-#pragma push
-#pragma force_active on
-extern "C" {
 /* The tables of three shared headers, which nothing reads. */
-}
 #include "game/shared_unused_vecs.h"
 #include "game/speed_curves.h"
 #include "game/shared_param_table.h"
@@ -681,4 +675,3 @@ extern const AttractStep g_attractStatusEntries[12] = {
 /* lbl_803678B4: clCSPartsRogo2 (RTTI name, emitted by the compiler) */
 /* lbl_803678C4: clCSPartsSales2 (RTTI name, emitted by the compiler) */
 }
-#pragma pop

@@ -2,7 +2,6 @@
  * ordered by original address. */
 #pragma push
 #pragma explicit_zero_data on
-#pragma force_active on
 const TitleEntry RankLog_titleEntries[0xBB] = {
     { 0, "", "" },
     { 1, "\225\\\202T\202O\202f\202o\226\263\224s\220\247\224e", "M50GP Flawless" },

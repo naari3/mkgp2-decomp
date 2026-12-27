@@ -549,8 +549,7 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
 }
 
 /* The card pack routine of this unit is not linked into the game; its
- * messages stay in the pool after the dispatcher's (force_active in
- * config.yml keeps the object). */
+ * messages stay in the pool after the dispatcher's. */
 extern "C" const struct CardPackMessages {
     char packHeader[32];
     char packMemory[32];
