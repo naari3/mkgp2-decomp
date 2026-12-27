@@ -188,7 +188,7 @@ inline int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int durati
     ItemEffectDesc *desc;
 
     if (owner->stateBlock->guard.get()->IsActive() == 0 &&
-        run14 <= 0 && itemId == ITEM_DASH_KINOKO) {
+        hitGuardFrames <= 0 && itemId == ITEM_DASH_KINOKO) {
         owner->ApplyBoost(5, 3.0f);
         return 2;
     }
@@ -196,7 +196,7 @@ inline int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int durati
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
             if (owner->stateBlock->guard.get()->IsActive() == 1 ||
-                run14 > 0) {
+                hitGuardFrames > 0) {
                 return 2;
             }
             return OnHit(desc, itemId, itemObj, duration);
@@ -234,8 +234,8 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
     }
     this->intensity10 *= -1.0f;
     ItemEffect_Dispatch(lane, this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, duration, this->intensity10);
-    if (this->run14 < desc->priorityC) {
-        this->run14 = desc->priorityC;
+    if (this->hitGuardFrames < desc->hitGuardFrames) {
+        this->hitGuardFrames = desc->hitGuardFrames;
     }
     this->effectItemId = itemId;
     return 0;
@@ -441,8 +441,8 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
     unsigned int expired;
     unsigned int i;
 
-    if (this->run14 > 0) {
-        this->run14 = this->run14 - 1;
+    if (this->hitGuardFrames > 0) {
+        this->hitGuardFrames = this->hitGuardFrames - 1;
     }
     this->TickStatus();
     /* fakematch (byte offset): the lanes are walked through a view based at the table, 0x28 bytes before lanes[0], stepped by 0x18. natural: &this->lanes[i] / &this->lanes[n], or a cursor started at lanes and incremented. 12-27, lane 1: both change the code. */
@@ -624,9 +624,9 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
     }
     if (ItemBus_TestFlags(bus, 0x8ULL) == 1) {
         hit = 1;
-        this->run1c++;
-        if (this->run1c > 20) {
-            this->run1c = 0;
+        this->wheelWobbleFrames++;
+        if (this->wheelWobbleFrames > 20) {
+            this->wheelWobbleFrames = 0;
             if (HSD_Randf() < 0.5f) {
                 hit = 0;
             }
@@ -640,11 +640,11 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
         }
     }
     if (ItemBus_TestFlags(bus, 0x100000000000ULL) == 1) {
-        this->runBlend20 += 0.008333334f;
-        if (this->runBlend20 > 1.0f) {
-            this->runBlend20 -= 1.0f;
+        this->squashPhase += 0.008333334f;
+        if (this->squashPhase > 1.0f) {
+            this->squashPhase -= 1.0f;
         }
-        s = sin(3.1415927f * this->runBlend20);
+        s = sin(3.1415927f * this->squashPhase);
         c = 1.0f - s;
         ShadowBillboard_SetHeightOffset(this->owner->camera.get(), 4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;
@@ -652,10 +652,10 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
         TornadoEffect_SetScale(fx, 1, s, c, 1.0f);
     }
     if (ItemBus_TestFlags(bus, 0x2000000000000ULL) == 1) {
-        this->runBlend24 += 0.016666668f;
-        if (this->runBlend24 > 0.5f) {
+        this->landingSeTimer += 0.016666668f;
+        if (this->landingSeTimer > 0.5f) {
             if (KartItem_PlayLandingBoostSE(this->owner) == 1) {
-                this->runBlend24 = 0.0f;
+                this->landingSeTimer = 0.0f;
             }
         }
     }

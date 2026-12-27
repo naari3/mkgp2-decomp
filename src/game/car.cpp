@@ -217,11 +217,11 @@ struct ItemEffectTable {
     struct SpeedInitOwner *speed;      /* 0x8 */
     unsigned char laneKindC;           /* 0xc: the kart is a human player's */
     float intensity10;                 /* 0x10 */
-    int run14;                         /* 0x14 */
+    int hitGuardFrames;                /* 0x14: counts down; no item hits the kart while it is above 0 */
     int effectItemId;                  /* 0x18: the item whose effect runs, -1 once both lanes end */
-    int run1c;                         /* 0x1c */
-    float runBlend20;                  /* 0x20 */
-    float runBlend24;                  /* 0x24 */
+    int wheelWobbleFrames;             /* 0x1c: item bus flag 0x8: every 21 frames the wheels grow or shrink at random */
+    float squashPhase;                 /* 0x20: flag 1<<44: 0..1 over 120 frames, squashes the kart model */
+    float landingSeTimer;              /* 0x24: flag 1<<49: seconds since the last landing boost SE */
     ItemEffectLane lanes[2];           /* 0x28 */
     int Apply(int itemId, void *itemObj, int duration);
     int SelectAndDispatch(int itemId, void *itemObj, int duration);
@@ -262,7 +262,7 @@ typedef struct ItemEffectDesc {
     int itemId;                        /* 0x4 */
     unsigned char strPcbKind8;         /* 0x8 */
     char pad_0x9[0x3];
-    int priorityC;                     /* 0xc */
+    int hitGuardFrames;                /* 0xc: frames the kart takes no further hits after this one */
     int duration10;                    /* 0x10 */
     unsigned char kind14;              /* 0x14 */
     char pad_0x15[0x3];
@@ -631,7 +631,7 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     unsigned char act; SpeedInitOwner *sp; EffectSteering *st;
     st = o->steering.p; sp = o->speed.p; act = o->isPlayer;
     owner = o; steering = st; speed = sp; laneKindC = act;
-    intensity10 = 1.0f; run14 = 0; run1c = 0; runBlend20 = 0.0f; runBlend24 = 0.0f;
+    intensity10 = 1.0f; hitGuardFrames = 0; wheelWobbleFrames = 0; squashPhase = 0.0f; landingSeTimer = 0.0f;
     lanes[0].itemId = -1; lanes[0].itemKind = -1; lanes[0].state8 = 0; lanes[0].stateC = 0; lanes[0].state10 = 0;
     lanes[0].blend = 1.0f; lanes[1].itemId = -1; lanes[1].itemKind = -1; lanes[1].state8 = 0; lanes[1].stateC = 0; lanes[1].state10 = 0; lanes[1].blend = 1.0f;
 }
@@ -659,10 +659,10 @@ inline void ItemEffectTable::Clear() {
     for (unsigned int i = 0; i < 2; i++) {
         lanes[i].Clear(owner, steering, speed);
     }
-    run14 = 0;
-    run1c = 0;
-    runBlend20 = 0.0f;
-    runBlend24 = 0.0f;
+    hitGuardFrames = 0;
+    wheelWobbleFrames = 0;
+    squashPhase = 0.0f;
+    landingSeTimer = 0.0f;
 }
 inline void ItemStateBlock::ClearActive() {
     activeId = -1;
@@ -2381,7 +2381,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     if (this->stateBlock->guard->IsActive() == 1) {
         return 0;
     }
-    if ((unsigned char)(this->effectTable->run14 > 0) == 1) {
+    if ((unsigned char)(this->effectTable->hitGuardFrames > 0) == 1) {
         return 0;
     }
     copy = *evt;
@@ -2437,7 +2437,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         blocked = 1;
     } else if (this->stateBlock->guard->IsActive() == 1) {
         blocked = 1;
-    } else if ((unsigned char)(this->effectTable->run14 > 0) == 1) {
+    } else if ((unsigned char)(this->effectTable->hitGuardFrames > 0) == 1) {
         blocked = 1;
     } else if (this->itemHitCooldown > 0) {
         blocked = 1;
