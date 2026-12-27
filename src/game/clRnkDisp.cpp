@@ -1,4 +1,9 @@
-/* clRnkDisp: deferred definitions follow reverse target address order. */
+/*
+ * clRnkDisp (0x802494BC..0x80249E0C), the race HUD's place display at the
+ * top right: the place (0..7, sprite RES_RANK_0 + place) slides in with the
+ * countdown, grows for a moment when it changes, and spins out when Finish
+ * is called. Deferred: definitions follow reverse target address order.
+ */
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 extern "C" {
@@ -12,16 +17,19 @@ extern "C" {
 /* Where the rank sits on screen. */
 static const float sRankPos[2] = { 582.5f, 58.5f };
 
+/* The first of the eight place sprites. */
+enum { RES_RANK_0 = 0xB23 };
+
 clRnkDisp::clRnkDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), fade(new clFloatCounter(0.0f)),
       scale(new clFloatCounter(0.0f)), rotation(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
-    PreloadResource(0xB23);
+    PreloadResource(RES_RANK_0);
     fade->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     rotation->Set(0.0f, 0.0f, 1);
     alpha->Set(0, 0, 1);
     ResCtrl res;
-    res.resId = 0xB23;
+    res.resId = RES_RANK_0;
     sprites[0] = res.CreateHandle(layer);
     res.mode = 3;
     sprites[1] = res.CreateHandle(layer);
@@ -97,7 +105,7 @@ void clRnkDisp::Update() {
     case STATE_FADE_OUT:
         if (scale->Done()) {
             state = STATE_HIDDEN;
-            ReleaseResource(0xB23);
+            ReleaseResource(RES_RANK_0);
             for (int i = 0; i < 2; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
                 SpriteHandle_RecomputeCull(sprites[i]);
@@ -123,7 +131,7 @@ void clRnkDisp::Update() {
     }
     int resource;
     int active = 0;
-    resource = position + 0xB23;
+    resource = position + RES_RANK_0;
     if (resource) {
         SpriteHandle_SetCornerAlpha(sprites[1], (unsigned char)alpha->Value());
         float x = sRankPos[0] - offset;
