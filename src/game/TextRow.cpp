@@ -37,7 +37,6 @@ TextRow::TextRow() {
 }
 
 /* FlowScene.h declares the destructor out of line; here it is inlined. */
-inline TextManager::~TextManager() {}
 
 TextRow::~TextRow() {
     for (std::vector<TextManager *>::iterator it = sprites.begin(); it != sprites.end(); it++) {

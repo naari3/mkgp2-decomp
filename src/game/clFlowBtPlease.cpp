@@ -57,8 +57,6 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 #include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
 #include "game/types/TextManager.h"
-/* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
-inline TextManager::~TextManager() {}
 
 namespace nsFlowBtPlease {
 /* One player's name plate with the driver model. */

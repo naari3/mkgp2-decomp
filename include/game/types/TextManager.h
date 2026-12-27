@@ -15,8 +15,7 @@
  * TextSprite / ...Text, with a constructor mapped to TexMgr_Init.
  *
  * The empty destructor is inline; units that use it emit a weak copy
- * (TextManager_Dtor). A unit that did not emit one defines
- * TEXTMANAGER_EXTERN_DTOR to see an out-of-line declaration instead.
+ * (TextManager_Dtor).
  * With TEXTMANAGER_STRINGNODE_DTOR the inline definition is in
  * game/flowcard/string_node.hpp (clFlowCard: see there).
  * C units (TexMgr_Init.c) see the members only.
@@ -42,7 +41,7 @@ struct TextManager {
     float advance;              /* 0x22C extra advance per glyph */
 #ifdef __cplusplus
     TextManager() { TexMgr_Init(this); }
-#if defined(TEXTMANAGER_EXTERN_DTOR) || defined(TEXTMANAGER_STRINGNODE_DTOR)
+#ifdef TEXTMANAGER_STRINGNODE_DTOR
     ~TextManager();
 #else
     ~TextManager() {}

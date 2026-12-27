@@ -51,7 +51,6 @@ template <class T> struct Own {
 #include "game/types/TextSprite.h"
 
 /* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
-#define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 #include "game/TexMgr.h"
 
