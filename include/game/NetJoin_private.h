@@ -64,7 +64,6 @@ void SpritePairOwner_Reset(SpritePairOwner *p);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(clRankLog *log);
-void RankLog_OnRoundComplete(clRankLog *log);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
 void SpriteHandle_Destroy(int sprite);
 void SpriteLayer_SetResource(int sprite, int id);

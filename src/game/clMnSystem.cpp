@@ -4,6 +4,7 @@
  * clMnSystem is private, so its RTTI is absent from the public base list while
  * MWCC still emits its deleting-destructor adjustment. */
 #include "game/singleton.h"
+#include "game/types/StrPcb.h"
 #include "game/types/ResCtrl.h"
 #include "game/CardRwResult.h"
 #include "game/GameIds.h"
@@ -182,8 +183,8 @@ void clMnSystem::OnTaskDone(int st) {
                     clMnSetting *setting = clMnSetting_GetInstance(); /* the scope matters */
                     setting->role = 0;
                 }
-                StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
-                StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+                StrPcb_GetInstance()->ForceRunNeutral();
+                StrPcb_GetInstance()->ResetCommandsNeutral(1);
                 state = 3;
             } else {
                 state = 1;

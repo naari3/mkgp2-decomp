@@ -6,6 +6,7 @@
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
 #include "game/types/KartModelFiles.h"
+#include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
 #include "game/os_time.h"
 #include "game/GameIds.h"
@@ -343,8 +344,8 @@ clGameTimeAttack::clGameTimeAttack() {
     g_carObjects[0]->GetDriver()->EquipItem(0x17);
     g_taSound = new ItemSelectChildSprite(0);
     if (g_taSound) g_taSound->SetItem(0x117, 0);
-    StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-    StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
+    StrPcb_GetInstance()->SetStatusBits(4, 0);
+    StrPcb_GetInstance()->SetStatusBits(8, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
     SetResourceLoadingFlag(1);
     g_battleRouletteCounter = 0;
@@ -437,8 +438,8 @@ int clGameTimeAttack::Update()
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (g_sceneTransitionTimer > 0 && --g_sceneTransitionTimer == 0) {
         SetSyncTarget(SYNC_RACE_EXIT);
-        void *stats = RankLog_Get();
-        if (stats) TitleStats_FinalizeRace_PlayCountThenTitle(stats);
+        clRankLog *stats = RankLog_Get();
+        if (stats) stats->FinalizeRacePlayCountThenTitle();
         return 13;
     }
     float accel = 0.0f;
@@ -539,18 +540,18 @@ int clGameTimeAttack::Update()
     if (g_taItemUseCooldown != 0) {
         if (--g_taItemUseCooldown == 0) {
             if (g_taBoostItemsLeft != 0) {
-                StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-                StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
+                StrPcb_GetInstance()->SetStatusBits(4, 0);
+                StrPcb_GetInstance()->SetStatusBits(8, 0);
             } else {
-                StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-                StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+                StrPcb_GetInstance()->ClearStatusBits(4);
+                StrPcb_GetInstance()->ClearStatusBits(8);
             }
         } else if (!(g_taItemUseCooldown & 1)) {
-            StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-            StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
+            StrPcb_GetInstance()->SetStatusBits(4, 0);
+            StrPcb_GetInstance()->SetStatusBits(8, 0);
         } else {
-            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+            StrPcb_GetInstance()->ClearStatusBits(4);
+            StrPcb_GetInstance()->ClearStatusBits(8);
         }
     }
     if (!g_taFirstFrameDone) g_taFirstFrameDone = 1;
@@ -636,7 +637,7 @@ int clGameTimeAttack::Update()
             if (stats) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
                 stats->CaptureRoundContext(rank, g_totalRaceTime);
-                TitleStats_FinalizeRace_PlayCountThenTitle(stats);
+                stats->FinalizeRacePlayCountThenTitle();
             }
             hud->ShowFinish();
             scene->SetMode(1);

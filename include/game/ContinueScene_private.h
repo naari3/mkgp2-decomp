@@ -55,7 +55,6 @@ void SpritePairOwner_Reset(SpritePairOwner *p);
 
 void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(clRankLog *log);
-void RankLog_OnRoundComplete(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);

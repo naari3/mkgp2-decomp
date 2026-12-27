@@ -1451,7 +1451,7 @@ clTestMode::clTestMode(int pageId_)
         Backup_PublishShadowCopy_Inline();
         delete g_pInputState;
         g_pInputState = 0;
-        StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
+        StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
     SpriteSystem_EnsureInit();
     SpriteSystem_Begin();
@@ -2072,7 +2072,7 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
     int brake;
     if (phase == TESTPHASE_ENTER) {
         if (self->ready == 0) {
-            StrPcb_BeginTimedNeutral(StrPcb_GetInstance());
+            StrPcb_GetInstance()->BeginTimedNeutral();
         }
         self->steer = g_jvsOperatorBits[4];
         self->accel = g_jvsOperatorBits[5];
@@ -2080,7 +2080,7 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_INPUT) {
         if (self->ready == 0) {
-            self->status = StrPcb_TimerTick(StrPcb_GetInstance());
+            self->status = StrPcb_GetInstance()->TimerTick();
             if (self->status != 0) {
                 self->ready = 1;
             }
@@ -2099,8 +2099,8 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
             clInputJAMMA::SetSteeringCalibration(self->steer);
             clInputJAMMA::SetAccelCalibration(self->accel);
             clInputJAMMA::SetBrakeCalibration(self->brake);
-            self->data->posCalib = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
-            StrPcb_SetPositionTarget(StrPcb_GetInstance(), self->data->posCalib);
+            self->data->posCalib = StrPcb_GetInstance()->GetReceivedPosData();
+            StrPcb_GetInstance()->SetPositionTarget(self->data->posCalib);
             Backup_PublishShadowCopy_Inline();
             self->next = TESTPAGE_SWITCH_TEST;
             SwitchTest_Page(self, 0, -1);
@@ -2237,8 +2237,8 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
         self->cursor = 2;
         self->itemLamp = 0;
         self->cancelLamp = 0;
-        StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-        StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+        StrPcb_GetInstance()->ClearStatusBits(4);
+        StrPcb_GetInstance()->ClearStatusBits(8);
     }
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
@@ -2252,24 +2252,24 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
             if (self->cursor == 0) {
                 if (self->itemLamp == 0) {
                     self->itemLamp = 1;
-                    StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 1);
+                    StrPcb_GetInstance()->SetStatusBits(4, 1);
                 } else {
                     self->itemLamp = 0;
-                    StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
+                    StrPcb_GetInstance()->ClearStatusBits(4);
                 }
             }
             if (self->cursor == 1) {
                 if (self->cancelLamp == 0) {
                     self->cancelLamp = 1;
-                    StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 1);
+                    StrPcb_GetInstance()->SetStatusBits(8, 1);
                 } else {
                     self->cancelLamp = 0;
-                    StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+                    StrPcb_GetInstance()->ClearStatusBits(8);
                 }
             }
             if (self->cursor == 2) {
-                StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-                StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+                StrPcb_GetInstance()->ClearStatusBits(4);
+                StrPcb_GetInstance()->ClearStatusBits(8);
                 self->next = TESTPAGE_IO_TEST;
                 IoTest_Page(self, 0, 2);
             }
@@ -2378,7 +2378,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         DestroyImage();
     }
     if (phase == TESTPHASE_INPUT) {
-        if (!StrPcb_IsInErrorState(StrPcb_GetInstance())) {
+        if (!StrPcb_GetInstance()->IsInErrorState()) {
             return 1;
         }
         img = g_cameraTestImage;
@@ -2460,7 +2460,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW && self->text != 0) {
-        if (!StrPcb_IsInErrorState(StrPcb_GetInstance())) {
+        if (!StrPcb_GetInstance()->IsInErrorState()) {
             if (self->blink <= 0x1E) {
                 DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, "CAMERA IP INITIALIZE WAIT");
             }

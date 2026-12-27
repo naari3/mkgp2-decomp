@@ -3705,3 +3705,91 @@ headers still declare them for the C units; C++ code calls the members.
 
 RivalWaypoint was a second copy of Waypoint (types/PathCursor.h) and is gone.
 - 2026-12-27 lane 3: clEnemyRunInterface::GetCollisionKartIdx -> GetCollidedKart (it returns the driver of the kart hit this frame, not an index; collidedKart is a KartDriver *)
+
+### StrPcb (src/game/StrPcbDevice.cpp)
+
+| C name | Member |
+|---|---|
+| StrPcb_StateTick | StrPcb::StateTick |
+| StrPcb_ParseResponse | StrPcb::ParseResponse |
+| StrPcb_InputTick | StrPcb::InputTick |
+| StrPcb_OutputTick | StrPcb::OutputTick |
+| StrPcb_TimerTick | StrPcb::TimerTick |
+| StrPcb_BeginTimedNeutral | StrPcb::BeginTimedNeutral |
+| StrPcb_HasError | StrPcb::HasError |
+| StrPcb_GetCommErrorFlag | StrPcb::GetCommErrorFlag |
+| StrPcb_GetErrorCodeString | StrPcb::GetErrorCodeString |
+| StrPcb_ResetCommands_Zero | StrPcb::ResetCommandsZero |
+| StrPcb_ResetCommands_Neutral | StrPcb::ResetCommandsNeutral |
+| StrPcb_WaitForState1 | StrPcb::WaitForState1 |
+| StrPcb_RunAndWaitIdle | StrPcb::RunAndWaitIdle |
+| StrPcb_ResetCommands_NeutralDefault | StrPcb::ResetCommandsNeutralDefault |
+| StrPcb_ForceRun_Neutral | StrPcb::ForceRunNeutral |
+| StrPcb_ClearStatusBits | StrPcb::ClearStatusBits |
+| StrPcb_SetStatusBits | StrPcb::SetStatusBits |
+| StrPcb_StartPulse | StrPcb::StartPulse |
+| StrPcb_StartShake | StrPcb::StartShake |
+| StrPcb_SetVibrationLevel | StrPcb::SetVibrationLevel |
+| StrPcb_SetDamperLevel | StrPcb::SetDamperLevel |
+| StrPcb_SetForceLevel | StrPcb::SetForceLevel |
+| StrPcb_SetPositionOffset | StrPcb::SetPositionOffset |
+| StrPcb_GetReceivedPosData | StrPcb::GetReceivedPosData |
+| StrPcb_SetPositionTarget | StrPcb::SetPositionTarget |
+| StrPcb_IsInErrorState | StrPcb::IsInErrorState |
+| StrPcb_GetIntensityScale | StrPcb::GetIntensityScale |
+| StrPcb_SetIntensityMode | StrPcb::SetIntensityMode |
+| StrPcb_BeginEffect | StrPcb::BeginEffect |
+| StrPcb_DrainInputBuffer | StrPcb::DrainInputBuffer |
+
+### AnimState (src/game/AnimState.cpp)
+
+| C name | Member |
+|---|---|
+| AnimState_Reset | AnimState::Reset |
+| AnimState_Step | AnimState::Step |
+| AnimState_SetEnabledTimers | AnimState::SetEnabledTimers |
+| AnimState_SetGlobalScale | AnimState::SetGlobalScale |
+| AnimState_GetTotalScaleX | AnimState::GetTotalScaleX |
+| AnimState_GetTotalScaleY | AnimState::GetTotalScaleY |
+| AnimState_GetTotalScaleZ | AnimState::GetTotalScaleZ |
+| AnimState_GetTotalWeight | AnimState::GetTotalWeight |
+| AnimState_Init | AnimState::Init |
+
+### clEnemyParam (src/game/clEnemyParam.cpp)
+
+| C name | Member |
+|---|---|
+| clEnemyParam_FillItemListIds | clEnemyParam::FillItemListIds |
+| AI_GetItemList | clEnemyParam::GetItemList |
+| GetKartTuningGPSpeedParams | clEnemyParam::GetKartTuningGPSpeedParams |
+| GetKartTuningSpeedFactor | clEnemyParam::GetKartTuningSpeedFactor |
+| GetKartTuningEntry | clEnemyParam::GetKartTuningEntry |
+| GetBaseSpeedMax | clEnemyParam::GetBaseSpeedMax |
+| GetBaseSpeedMin | clEnemyParam::GetBaseSpeedMin |
+| EnemyParam_IsDebugTextOn | clEnemyParam::IsDebugTextOn |
+
+### clRankLog (src/game/RankLog.cpp)
+
+| C name | Member |
+|---|---|
+| get_title_result | clRankLog::GetTitleResult |
+| get_title_name_global | clRankLog::GetTitleNameGlobal |
+| get_title_name | clRankLog::GetTitleName |
+| TitleStats_FinalizeRace_WithRankSnapshot | clRankLog::FinalizeRaceWithRankSnapshot |
+| TitleStats_FinalizeRace_PlayCountThenTitle | clRankLog::FinalizeRacePlayCountThenTitle |
+| race_result_handler | clRankLog::HandleRaceResult |
+| PlayerData_RefreshDerivedStats | clRankLog::RefreshDerivedStats |
+| RankLog_OnRoundComplete | clRankLog::OnRoundComplete |
+| TitleStats_AccumDistanceCounter | clRankLog::AccumDistanceCounter |
+| TitleTracker_OnAttract_Stub | clRankLog::OnAttract |
+| TitleTracker_OnRaceStart_Stub | clRankLog::OnRaceStart |
+| RankLog_UpdatePerFrame | clRankLog::UpdatePerFrame |
+
+### Menu (src/game/miyazakiconsole/DbgMenu.cpp)
+
+| C name | Member |
+|---|---|
+| DbgMenu_SetCallback | Menu::SetCallback |
+| DbgMenu_AddItem | Menu::AddItem |
+
+class StrPcb moved from game/StrPcbLifetimePrivate.h to game/types/StrPcb.h; that header and game/StrPcb.h (inline helpers of the one unit) are gone. CoinStrPcb was a partial copy of StrPcb.

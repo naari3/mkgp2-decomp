@@ -2,6 +2,7 @@
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
 #include "game/ItemSelectChildSprite.h"
+#include "game/types/StrPcb.h"
 #include "game/ItemSelect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
@@ -159,12 +160,12 @@ static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
     return 0;
 }
 static inline void ClearLights(void) {
-    if (g_backupData.itemButtonBlue == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-    if (g_backupData.itemButtonRed == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+    if (g_backupData.itemButtonBlue == 1) StrPcb_GetInstance()->ClearStatusBits(4);
+    if (g_backupData.itemButtonRed == 1) StrPcb_GetInstance()->ClearStatusBits(8);
 }
 static inline void SetLights(void) {
-    if (g_backupData.itemButtonBlue == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-    if (g_backupData.itemButtonRed == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
+    if (g_backupData.itemButtonBlue == 1) StrPcb_GetInstance()->SetStatusBits(4, 0);
+    if (g_backupData.itemButtonRed == 1) StrPcb_GetInstance()->SetStatusBits(8, 0);
 }
 static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     if (IsBusy(self, car) == 1) return;

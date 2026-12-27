@@ -16,8 +16,6 @@ void DbgMenu_CloseAll(void);
 void DbgMenu_Update(void);
 void DbgMenu_DrawAll(void);
 Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag);
-void DbgMenu_SetCallback(Menu *m, MenuCallback callback);
-void DbgMenu_AddItem(Menu *m, const char *name);
 }
 
 #endif /* GAME_MIYAZAKICONSOLE_DBGMENU_H */

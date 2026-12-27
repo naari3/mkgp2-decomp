@@ -1061,7 +1061,7 @@ static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
 
 static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     if (db != 0) {
-        const char *name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
+        const char *name = ((clRankLog *)db)->GetTitleName(e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1Scaled(0, x, y, 0.9f, 1.0f, name);
@@ -2236,7 +2236,7 @@ inline void clCSPartsRanking::Update() {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + 0x778, 0);
     }
     if (db != 0) {
-        name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
+        name = ((clRankLog *)db)->GetTitleName(e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.9f, 1.0f, name);
@@ -3362,8 +3362,8 @@ clCSSceneAttract::clCSSceneAttract() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (StrPcb_GetInstance() != 0) {
-        StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
-        StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
+        StrPcb_GetInstance()->ResetCommandsZero(1);
+        StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
     if (SINGLETON_INSTANCE(g_pInputState) != 0) {
         delete g_pInputState;
@@ -3470,8 +3470,8 @@ void clCSSceneAttract::Update() {
         scene->Release();
         scene = 0;
         if (StrPcb_GetInstance() != 0) {
-            StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
-            StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());
+            StrPcb_GetInstance()->ResetCommandsZero(1);
+            StrPcb_GetInstance()->ResetCommandsNeutralDefault();
         }
         do {
             index++;
@@ -3486,7 +3486,7 @@ void clCSSceneAttract::Update() {
                 firstLoop = 0;
                 clRankLog *db = SINGLETON_INSTANCE(g_rankLog);
                 if (db != 0) {
-                    TitleTracker_OnAttract_Stub(db);
+                    db->OnAttract();
                 }
             }
         } while (g_attractStatusEntries[index].kind == 6);

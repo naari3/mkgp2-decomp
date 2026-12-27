@@ -80,10 +80,10 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
         }
         if (StrPcb_GetInstance()) {
             if (on) {
-                StrPcb_SetStatusBits(StrPcb_GetInstance(), on, self->status);
+                StrPcb_GetInstance()->SetStatusBits(on, self->status);
             }
             if (off) {
-                StrPcb_ClearStatusBits(StrPcb_GetInstance(), off);
+                StrPcb_GetInstance()->ClearStatusBits(off);
             }
         }
         self->frame++;
@@ -99,7 +99,7 @@ extern "C" { clButtonLamp *g_buttonLamp; }
 static inline void DeleteButtonLamp(void *p) {
     if (p != 0) {
         if (StrPcb_GetInstance() != 0) {
-            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 0xC);
+            StrPcb_GetInstance()->ClearStatusBits(0xC);
         }
         DebugPrintf("clButtonLamp _dt\n");
         MemoryManager_TimedFree(p);

@@ -227,7 +227,7 @@ void VSMode_Init(void* self_)
             table[g_vsMyPcb].hdr.bytes.head.role)
             ++peers;
     if (peers == 4 && g_isCommHost == 1)
-        TitleTracker_OnRaceStart_Stub(RankLog_Get());
+        RankLog_Get()->OnRaceStart();
     ProcessSystemTick("OK master or slave");
     DebugPrintf("MY_PCB %d master %d ENEMY MAX %d\n", g_vsMyPcb, g_vsMasterPcb, peers);
     signed char* packet = (signed char*)SyncSlot_GetRecv();
@@ -425,10 +425,10 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Player Item Model load!");
     {
         int round = g_roundIndex, cup = g_cupId, mode = g_gameMode;
-        clEnemyParam_FillItemListIds(GetEnemyParam(), mode, cup, round);
+        GetEnemyParam()->FillItemListIds(mode, cup, round);
     for (int i = 0; i < 4; ++i) {
         round = g_roundIndex, cup = g_cupId, mode = g_gameMode;
-        int* list = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
+        int* list = GetEnemyParam()->GetItemList(mode, cup, round, i);
         while (*list != -1) {
             PreloadItemResources(*list);
             PreloadResource(Item_GetResourceId(*list));
@@ -742,9 +742,9 @@ int clGameBattle::Update()
             if (stats != 0) {
                 int pos = g_finalRacePosition;
                 if (!g_raceEnded) {
-                    race_result_handler(stats, pos, 1);
+                    stats->HandleRaceResult(pos, 1);
                 } else {
-                    race_result_handler(stats, pos, 0);
+                    stats->HandleRaceResult(pos, 0);
                 }
             }
             return 0xD;
@@ -939,13 +939,13 @@ int clGameBattle::Update()
             reverseFlag->SetState(1);
             stats = RankLog_Get();
             if (stats != 0) {
-                TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
+                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 1);
             }
         } else {
             reverseFlag->SetState(0);
             stats = RankLog_Get();
             if (stats != 0) {
-                TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
+                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 0);
             }
         }
         if (g_isCommHost == 1) {

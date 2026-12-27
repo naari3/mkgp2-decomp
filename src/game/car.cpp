@@ -78,6 +78,7 @@ class clRankLog;
 #include "game/KartItem.h"
 struct ItemSecondaryLane;
 #include "game/ItemAlias.h"
+#define RANKLOG_NO_CLASS
 #include "game/RankLog.h"
 
 #include "game/ItemEffectBusInline.h"
@@ -1104,10 +1105,10 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  OnFallOff__11clCarObje
     ItemEffectBus_ClearMask(this->driver.p->itemBus, 0xFFFFFFFFFFFFFFFFULL);
     ItemEffectBus_OrMask(this->driver.p->itemBus, 0x80ULL);
     if (this->isPlayer) {
-        StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
-        StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
-        StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
-        StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
+        StrPcb_GetInstance()->SetForceLevel(0x28);
+        StrPcb_GetInstance()->SetDamperLevel(0x1e);
+        StrPcb_GetInstance()->SetPositionOffset(0);
+        StrPcb_GetInstance()->SetVibrationLevel(0);
     }
 }
 
@@ -1201,36 +1202,36 @@ int clCarObject::CancelEffects() { /* 0x8004F340 size:0x110  CancelEffects__11cl
 
 void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 KartItem_SetStrPcbForceLevel */
     if (isPlayer) {
-        StrPcb_SetForceLevel(StrPcb_GetInstance(), (unsigned char)(127.0f * value));
+        StrPcb_GetInstance()->SetForceLevel((unsigned char)(127.0f * value));
     }
 }
 
 void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 KartItem_SetStrPcbDamperLevel */
     if (isPlayer) {
-        StrPcb_SetDamperLevel(StrPcb_GetInstance(), (unsigned char)(127.0f * value));
+        StrPcb_GetInstance()->SetDamperLevel((unsigned char)(127.0f * value));
     }
 }
 
 void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 KartItem_SetStrPcbVibrationLevel */
     if (isPlayer) {
-        StrPcb_SetVibrationLevel(StrPcb_GetInstance(), (unsigned char)(127.0f * value));
+        StrPcb_GetInstance()->SetVibrationLevel((unsigned char)(127.0f * value));
     }
 }
 
 void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartItem_SetStrPcbIntensityFromSpeed */
     if (isPlayer) {
         float s = Saturate_Double(speed, -1.0f, 1.0f);
-        StrPcb_SetPositionOffset(StrPcb_GetInstance(), (int)(1023.0f * s / 2.0f));
+        StrPcb_GetInstance()->SetPositionOffset((int)(1023.0f * s / 2.0f));
     }
 }
 
 /* The steering wheel feedback (StrPcb) follows only a human kart. */
 void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 KartItem_ResetStrPcbToIdle */
     if (isPlayer) {
-        StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
-        StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
-        StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
-        StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
+        StrPcb_GetInstance()->SetForceLevel(0x28);
+        StrPcb_GetInstance()->SetDamperLevel(0x1e);
+        StrPcb_GetInstance()->SetPositionOffset(0);
+        StrPcb_GetInstance()->SetVibrationLevel(0);
     }
 }
 
@@ -1362,14 +1363,14 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
 {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (g_ezTopUseMenuSystem == 0) {
-            StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
-            StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+            StrPcb_GetInstance()->ForceRunNeutral();
+            StrPcb_GetInstance()->ResetCommandsNeutral(1);
         }
         if (isPlayer != 0) {
-            StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
-            StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
-            StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
-            StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
+            StrPcb_GetInstance()->SetForceLevel(0x28);
+            StrPcb_GetInstance()->SetDamperLevel(0x1e);
+            StrPcb_GetInstance()->SetPositionOffset(0);
+            StrPcb_GetInstance()->SetVibrationLevel(0);
         }
     }
     driver.p->hitReaction = this;
@@ -1405,10 +1406,10 @@ clCarObject::~clCarObject()
 {
     g_playerCarObject = 0;
     if (isPlayer == 1 && keepWheelState == 0 && isPlayer != 0) {
-        StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
-        StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
-        StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
-        StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
+        StrPcb_GetInstance()->SetForceLevel(0x28);
+        StrPcb_GetInstance()->SetDamperLevel(0x1e);
+        StrPcb_GetInstance()->SetPositionOffset(0);
+        StrPcb_GetInstance()->SetVibrationLevel(0);
     }
     {
         clCarObject *const me = this;
@@ -1700,10 +1701,10 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     if (this->fellOff == 1) {
         ItemEffectBus_OrMask(bus, 0x80ULL);
         if (this->isPlayer) {
-            StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
-            StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
-            StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
-            StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
+            StrPcb_GetInstance()->SetForceLevel(0x28);
+            StrPcb_GetInstance()->SetDamperLevel(0x1e);
+            StrPcb_GetInstance()->SetPositionOffset(0);
+            StrPcb_GetInstance()->SetVibrationLevel(0);
         }
     }
     this->movement->wallDamping = 0.7f;
@@ -1802,7 +1803,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 this->rumbleSign *= -1.0f;
                 fwdSpeed = 0.7f * this->rumbleSign;
                 if (this->isPlayer != 0) {
-                    StrPcb_StartShake(StrPcb_GetInstance(), 3, 3, fwdSpeed);
+                    StrPcb_GetInstance()->StartShake(3, 3, fwdSpeed);
                 }
                 this->rumbleCooldown = 3;
             }
@@ -1888,7 +1889,7 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
             if (KartEffectFade_CheckDriftShake(this->fade.p, this->driftTime) == 1) {
                 int t2 = (int)(12.0f * this->driftTime + 8.0f);
                 if (this->isPlayer != 0) {
-                    StrPcb_StartShake(StrPcb_GetInstance(), t2, 3, -1.0f);
+                    StrPcb_GetInstance()->StartShake(t2, 3, -1.0f);
                 }
             }
             this->EndDrift();
@@ -2202,7 +2203,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
             } else {
                 tm = 0.6f;
             }
-            StrPcb_StartPulse(StrPcb_GetInstance(), tm, 0xc);
+            StrPcb_GetInstance()->StartPulse(tm, 0xc);
         }
     }
     {
@@ -2730,6 +2731,6 @@ void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
 /* The wheel shakes when the kart is hit. */
 void clCarObject::ShakeWheel() {
     if (this->isPlayer != 0) {
-        StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
+        StrPcb_GetInstance()->StartShake(0xc, 2, -1.0f);
     }
 }

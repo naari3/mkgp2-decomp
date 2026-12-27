@@ -55,7 +55,6 @@ float Saturate_Double(float v, float lo, float hi);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
 void SpritePairOwner_Tick(void *box);
 class clRankLog;
-unsigned char get_title_result(clRankLog *p, int *a, int *b, int flag);
 void wcscpy(void *dst, const short *src);
 extern clRankLog *g_rankLog;
 void SpritePairOwner_dtor(void *p, int flag);

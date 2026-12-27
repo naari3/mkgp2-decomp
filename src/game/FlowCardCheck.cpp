@@ -2,6 +2,7 @@
  * holds: clFlowCCDate, clFlowCCGP (GP results), clFlowCCBattle,
  * clFlowCCItem and clFlowCCCharaItem (items). */
 #include "game/sprite/Sprite.h"
+#include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowCardCheckPages_private.h"
@@ -258,7 +259,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     text[2]->SetTextureW(pd->name);
     text[3]->SetTexture(GetLangText(0x77, -1), pd->playsLeft);
     text[4]->SetTexture(GetLangText(0x78, -1), GetCoinMilage(pd));
-    text[5]->SetTexture(get_title_name_global(SINGLETON_INSTANCE(g_rankLog)));
+    text[5]->SetTexture(SINGLETON_INSTANCE(g_rankLog)->GetTitleNameGlobal());
     text[6]->SetTexture(GetLangText(0x79, -1));
     text[7]->SetTexture(GetLangText(0x7A, -1));
     text[8]->SetTexture(GetLangText(0x7B, -1));

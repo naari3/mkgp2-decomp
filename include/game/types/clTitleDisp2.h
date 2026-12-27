@@ -22,7 +22,6 @@ inline TextManager::~TextManager() {}
 class clRankLog;
 
 extern "C" {
-const char *get_title_name_global(clRankLog *log);
 char *strncpy(char *dst, const char *src, unsigned long n);
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"

@@ -1611,6 +1611,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
     for tu in ("triforce/jvsio", "game/CObjLineBuffer", "game/JigenBakudanItem", "game/PieItem",
+               "game/Rumble", "game/PlayerData_FromLegacyCard",
                "game/clFlowTitle_PollEntry"):
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":

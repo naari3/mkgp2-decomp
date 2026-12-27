@@ -5,7 +5,7 @@
  * (unused) and a display slot that must be the local player's.
  *
  * -inline deferred: the functions are defined in reverse address order. */
-#define RANKLOG_OWNER
+#define RANKLOG_NO_CLASS
 #include "game/RankLog.h"
 #include "game/mapeffect/clItemboxCheck.h"
 #include "game/GameIds.h"
@@ -705,8 +705,7 @@ clRankLog *TitleTracker_GetOrCreateSingleton(void)
     return tracker();
 }
 
-int get_title_result(clRankLog *self, int *title, int *param, int *name)
-{
+bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
     if (g_titleResultDetermined == 0) {
         DetermineTitle(1);
         g_titleResultDetermined = 1;
@@ -724,15 +723,12 @@ int get_title_result(clRankLog *self, int *title, int *param, int *name)
 
 /* get_title_name_global is the five-argument variant expanded in place (both
  * carry the same "Line.719" / "Line.723" messages). */
-char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name);
 
-char *get_title_name_global(clRankLog *self)
-{
-    return get_title_name(self, g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
+char *clRankLog::GetTitleNameGlobal() {
+    return GetTitleName(g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
-char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name)
-{
+char *clRankLog::GetTitleName(int title, unsigned char count, int unused, int name) {
     const TitleEntry *entry;
     const char *tstr;
 
@@ -842,8 +838,7 @@ void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot)
 {
 }
 
-void TitleStats_FinalizeRace_WithRankSnapshot(clRankLog *self)
-{
+void clRankLog::FinalizeRaceWithRankSnapshot() {
     if (g_totalScore <= 0) {
         g_playCount = 0;
     } else if (g_totalScore <= 3) {
@@ -856,8 +851,7 @@ void TitleStats_FinalizeRace_WithRankSnapshot(clRankLog *self)
     DetermineTitle(0);
 }
 
-void TitleStats_FinalizeRace_PlayCountThenTitle(void)
-{
+void clRankLog::FinalizeRacePlayCountThenTitle() {
     if (g_totalScore <= 0) {
         g_playCount = 0;
     } else if (g_totalScore <= 3) {
@@ -866,8 +860,7 @@ void TitleStats_FinalizeRace_PlayCountThenTitle(void)
     DetermineTitle(0);
 }
 
-void race_result_handler(clRankLog *self, int result, int running)
-{
+void clRankLog::HandleRaceResult(int result, int running) {
     PlayerData *pd = &g_playerData;
 
     g_raceResult = result;
@@ -899,13 +892,11 @@ extern "C++" void clRankLog::CaptureRoundContext(int v, float f)
     g_titleRoundReverse = g_reverseRoundFlag;
 }
 
-void PlayerData_RefreshDerivedStats(clRankLog *self)
-{
+void clRankLog::RefreshDerivedStats() {
     g_playerData.IncPlayCount();
 }
 
-void RankLog_OnRoundComplete(void)
-{
+void clRankLog::OnRoundComplete() {
     g_prevPrevRaceResult = g_prevRaceResult;
     g_prevRaceResult = g_raceResult;
     g_roundCount++;
@@ -1000,8 +991,7 @@ extern "C++" void clRankLog::OnPlayerDefeated(int slot)
     }
 }
 
-void TitleStats_AccumDistanceCounter(clRankLog *self, int slot, unsigned char moving)
-{
+void clRankLog::AccumDistanceCounter(int slot, unsigned char moving) {
     if (IsLocalSlot(slot) == 1) {
         if (moving) {
             if (g_totalDistance < 900) {
@@ -1045,9 +1035,9 @@ extern "C++" void clRankLog::SetRaceResult(int slot, int result, int score)
     }
 }
 
-void TitleTracker_OnAttract_Stub(clRankLog *self) {}
+void clRankLog::OnAttract() {}
 
-void TitleTracker_OnRaceStart_Stub(clRankLog *self) {}
+void clRankLog::OnRaceStart() {}
 }
 
 /* Title-check tables; defined last so that they follow the
@@ -1093,8 +1083,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
 clRankLog::~clRankLog() {}
 
 extern "C" {
-void RankLog_UpdatePerFrame(clRankLog *self)
-{
+void clRankLog::UpdatePerFrame() {
     int section;
     int air;
     clCarObject *car;

@@ -1,6 +1,7 @@
 /* clTitleDisp2, the HUD part that shows the player's title and name. */
 #define TITLENAMEHUDUPDATE_OWNER
 #include "game/TitleNameHudUpdate.h"
+#include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/sjis_word.h"
 #include "game/GameIds.h"
@@ -47,7 +48,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         DebugPrintf("Cancel !!\n");
         return;
     }
-    strncpy(name, get_title_name_global(RankLog_Get()), 0x200);
+    strncpy(name, RankLog_Get()->GetTitleNameGlobal(), 0x200);
     slide->Set(320.0f, 0.0f, 7);
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;

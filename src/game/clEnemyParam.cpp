@@ -618,7 +618,7 @@ static inline int EnemyItemList_Pick(int kart) {
     return 0;
 }
 
-void clEnemyParam_FillItemListIds(clEnemyParam *param, int mode, int cup, int round) {
+void clEnemyParam::FillItemListIds(int mode, int cup, int round) {
     int kart;
 
     for (kart = 0; kart < 6; kart++) {
@@ -3735,12 +3735,12 @@ ItemList g_aiBattleTaItemList21 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 
 ItemList g_aiBattleTaItemList22 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
 ItemList g_aiBattleTaItemList23 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
 
-ItemList *AI_GetItemList(clEnemyParam *param, int mode, int cup, int round, int kart) {
+int *clEnemyParam::GetItemList(int mode, int cup, int round, int kart) {
     int idx = g_clEnemyParam->itemListIds[kart];
     if (idx < 0) {
-        return g_aiItemLists;
+        return g_aiItemLists[0].ids;
     }
-    return &g_aiItemLists[idx];
+    return g_aiItemLists[idx].ids;
 }
 
 static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
@@ -3759,15 +3759,15 @@ static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
     return &g_kartTuningTableNonRace[cup];
 }
 
-GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *param, int cup, int round, int kart) {
+struct GPSpeedParams *clEnemyParam::GetKartTuningGPSpeedParams(int cup, int round, int kart) {
     return &TuningEntry(cup, round, kart)->gpSpeed;
 }
 
-float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart) {
+float clEnemyParam::GetKartTuningSpeedFactor(int cup, int round, int kart) {
     return TuningEntry(cup, round, kart)->speedFactor;
 }
 
-KartTuningEntry *GetKartTuningEntry(clEnemyParam *param, int cup, int round, int kart) {
+struct KartTuningEntry *clEnemyParam::GetKartTuningEntry(int cup, int round, int kart) {
     return TuningEntry(cup, round, kart);
 }
 
@@ -3789,17 +3789,17 @@ static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
     return p;
 }
 
-float GetBaseSpeedMax(clEnemyParam *param, int cup, int round) {
+float clEnemyParam::GetBaseSpeedMax(int cup, int round) {
     return BaseSpeedEntry(cup, round)->max;
 }
 
-float GetBaseSpeedMin(clEnemyParam *param, int cup, int round) {
+float clEnemyParam::GetBaseSpeedMin(int cup, int round) {
     return BaseSpeedEntry(cup, round)->min;
 }
 
 /* Gates clEnemyThink's "GRID %d: speed ..." overlay; off in this build. */
-int EnemyParam_IsDebugTextOn(clEnemyParam *param) {
-    return 0;
+bool clEnemyParam::IsDebugTextOn() {
+    return false;
 }
 }
 

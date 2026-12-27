@@ -1,6 +1,7 @@
 /* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
 #define CLMENUINPUT_CONSTRUCTED
 #include "game/types/KartModelFiles.h"
+#include "game/types/StrPcb.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/EffectHandle.h"
 #include "game/Scene3D.h"
@@ -78,7 +79,6 @@ extern void VfxSlotMgr_Update(Vec *, Vec *); /* on this unit's Vec; DrawEffectPo
 extern float g_raceTimeRemaining;
 struct RaceSound; extern RaceSound *g_raceSound;
 
-extern float Saturate_Double(float, float, float); /* with StrPcbDevice.h in place of this copy the unit does not build the same */
 extern float g_koopaFlameScaleMin;
 extern float g_koopaFlameScaleRange;
 extern float g_koopaFlameVelScale;
@@ -93,20 +93,11 @@ int g_koopaFireballCooldown;
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
-void StrPcb_ForceRun_Neutral(void *pcb); /* with StrPcbDevice.h in place of this copy the unit does not build the same */
-/* The steering wheel force board, StrPcb (game/StrPcbLifetimePrivate.h);
- * this unit reads only its gain. */
-struct CoinStrPcb {
-    unsigned char pad0[0x48];
-    float gain;  /* StrPcb::gain: wheel force factor, ramps to 1 after a reset */
-};
-extern struct CoinStrPcb *StrPcb_GetInstance(void);
-extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
+#include "game/StrPcbDevice.h"
 #include "game/clMenuInput.h"
 extern unsigned long OSGetTick(void); /* SDK; dolphin headers need MSL C */
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
-extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
 #include "game/CoinInputConst.h"
 struct clCGameKP;
@@ -921,8 +912,8 @@ clCGameKP::clCGameKP() {
     if (input_state() == 0) {
         new clMenuInput;
     }
-    StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
-    StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+    StrPcb_GetInstance()->ForceRunNeutral();
+    StrPcb_GetInstance()->ResetCommandsNeutral(1);
     {
         InputState *in = input_state();
         in->enabled = 1;

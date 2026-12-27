@@ -645,7 +645,7 @@ static inline void Particle_Reset(Particle *e, void *anim)
     e->id = -1;
     e->type = 0;
     e->done = 0;
-    AnimState_Reset(&e->anim, anim);
+    e->anim.Reset(anim);
 }
 
 static inline int Particle_Spawn(void *anim)
@@ -690,7 +690,7 @@ static inline void Particle_UpdatePool(void)
         char *state = &g_dbgParticleUsed[i];
         Particle *e = &g_dbgParticles[i];
         if (*state) {
-            e->done = AnimState_Step(&e->anim);
+            e->done = e->anim.Step();
             if (e->handle == 0 && e->id != -1) {
                 ResCtrl r;
                 r.Clear();

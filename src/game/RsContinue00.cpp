@@ -248,7 +248,7 @@ confirmed:
     {
         clRankLog *log = RankLog_Get();
         if (log) {
-            RankLog_OnRoundComplete(log);
+            log->OnRoundComplete();
             TitleStats_ResetRaceStagingState(log);
         }
     }

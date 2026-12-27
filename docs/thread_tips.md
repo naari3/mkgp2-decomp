@@ -13705,3 +13705,20 @@ clEnemyThink (23), about 2250 calls, all compiled to the same instructions
   configure.py (`_inject_jvs_metrics_ctor_bridge`).
 - After the sweep MWCC's `@N` numbers have moved in about 90 units: see
   "Remapping a unit's @N keys".
+
+## StrPcb: one body where the unit had four (2026-12-27)
+
+After its functions became members, `~StrPcb` turned out to be
+`WaitForState1(); AmUart_Close0();`: the wait loop written out in the
+destructor was WaitForState1 inlined into StrPcb_Shutdown. The two inline
+copies of `HasError` (one with `(int)` casts, one with `(char)`) went too: the
+callers inline the member itself once its body has no casts, because the casts
+were what made each copy match only its own callers. When a unit holds several
+near copies of one function that differ in casts, drop the casts first and call
+the real one.
+
+Two traps of the sweep: a parameter or local with a member's name (`entries`,
+`status`, `callback`) silently changes meaning once `self->` is gone, so rename
+it first; and a header with `extern "C++"` must not be reached for the first
+time inside a namespace (clMiyazaki.cpp's views): MWCC takes it, the host does
+not.

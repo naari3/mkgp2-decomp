@@ -106,7 +106,7 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
         g_cc150RaceCount++;
     }
     if (RankLog_Get()) {
-        RankLog_OnRoundComplete(RankLog_Get());
+        RankLog_Get()->OnRoundComplete();
         (RankLog_Get())->ResetRaceStagingState();
     }
     PlayStats_IncPlayCount();

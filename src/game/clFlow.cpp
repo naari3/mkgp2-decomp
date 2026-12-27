@@ -264,8 +264,8 @@ inline void CourseEnsureInput() {
             p->prevButtons = 0;
         }
     }
-    StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
-    StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+    StrPcb_GetInstance()->ForceRunNeutral();
+    StrPcb_GetInstance()->ResetCommandsNeutral(1);
 }
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);

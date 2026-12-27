@@ -252,7 +252,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     driver.p->SetParticipantIndex(pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
-    KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
+    KartTuningEntry *tuning = GetEnemyParam()->GetKartTuningEntry(cup, round, id);
     if (tuning->runType % 2 == 1) {
         run.reset(new clEnemyRunType2(driver.p, tornado.p, kartId, pathId, characterId));
     } else {
@@ -426,7 +426,7 @@ void clEnemyThink::Update() {
     }
     UpdateItemEffects();
     ItemEffectBus_TickTornadoCooldown(bus);
-    if (EnemyParam_IsDebugTextOn(GetEnemyParam())) {
+    if (GetEnemyParam()->IsDebugTextOn()) {
         int row = this->kartId + 0x14;
         float s = this->run.p->GetSpeed() / 1000.0f / 10.0f;
         int a = this->run.p->GetPath();

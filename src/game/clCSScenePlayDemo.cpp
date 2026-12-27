@@ -1,5 +1,6 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/KartModelFiles.h"
+#include "game/types/clEnemyParam.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
@@ -56,14 +57,14 @@ static inline void FillDemoItemList() {
     round = g_roundIndex;
     cup = g_cupId;
     mode = g_gameMode;
-    clEnemyParam_FillItemListIds(GetEnemyParam(), mode, cup, round);
+    GetEnemyParam()->FillItemListIds(mode, cup, round);
 }
 static inline int *GetDemoItemList() {
     int mode, cup, round;
     round = g_roundIndex;
     cup = g_cupId;
     mode = g_gameMode;
-    return AI_GetItemList(GetEnemyParam(), mode, cup, round, 0);
+    return GetEnemyParam()->GetItemList(mode, cup, round, 0);
 }
 
 #include "game/types/reg_args.h"

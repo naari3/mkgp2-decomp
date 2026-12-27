@@ -15,6 +15,7 @@
  * (docs/notes/rtti_classes.md, "the test-mode scene").
  */
 #include "game/misc3d/Draw2D.h"
+#include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
 #include "game/KartPreview.h"
 #include "game/GameIds.h"
@@ -39,7 +40,6 @@ void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);
 #include "game/clGame.h"
 /* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int state);
-char *get_title_name(clRankLog *, int, unsigned char, int, int);
 /* SDK and C library prototypes; see the note above */
 void GXDrawDone();
 void PreviewModel_ClearLists();
@@ -194,7 +194,7 @@ public:
         clRankLog *db;
         if ((db = g_rankLog) == 0) db = 0;
         if (db) {
-            char *name = get_title_name(db, title, variant, character, 0);
+            char *name = db->GetTitleName(title, variant, character, 0);
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
         }
         if (changed) {
@@ -408,7 +408,7 @@ public:
             db = 0;
         }
         if (db) {
-            Draw2D_TextF1(layer, 20.0f, 20.0f, get_title_name(db, titleId, variant, 0, 0));
+            Draw2D_TextF1(layer, 20.0f, 20.0f, db->GetTitleName(titleId, variant, 0, 0));
         }
     }
     virtual void Draw() {}

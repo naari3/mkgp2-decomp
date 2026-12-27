@@ -13,6 +13,20 @@ extern "C" {
 int Clamp_Int(int, int, int);
 float Saturate_Double(float v, float lo, float hi);
 
+struct StrPcb *StrPcb_GetInstance(void);
+void StrPcb_Shutdown(void);
+void StrPcb_EnsureInstance(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+#include "game/types/StrPcb.h"
+extern "C" {
+#endif
+/* Methods of StrPcb (C++ calls the members), by the C names their symbols
+ * keep: the C units call these. */
 void StrPcb_StateTick(struct StrPcb *pcb);
 unsigned char StrPcb_ParseResponse(struct StrPcb *pcb, const unsigned char *resp);
 void StrPcb_InputTick(struct StrPcb *pcb);
@@ -43,10 +57,6 @@ float StrPcb_GetIntensityScale(struct StrPcb *pcb);
 void StrPcb_SetIntensityMode(struct StrPcb *pcb, int mode);
 void StrPcb_BeginEffect(struct StrPcb *pcb, int effect);
 void StrPcb_DrainInputBuffer(struct StrPcb *pcb); /* the board is passed but not read */
-struct StrPcb *StrPcb_GetInstance(void);
-void StrPcb_Shutdown(void);
-void StrPcb_EnsureInstance(void);
-
 #ifdef __cplusplus
 }
 #endif

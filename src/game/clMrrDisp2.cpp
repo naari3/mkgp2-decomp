@@ -3,6 +3,7 @@
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
 #include "game/types/PathManager.h"
+#include "game/types/clEnemyParam.h"
 #include "game/types/PathCursor.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clMrrItem.h"
@@ -500,7 +501,7 @@ extern "C" void clMrrDisp2_Load(void) {
             round = g_roundIndex;
             cup = g_cupId;
             mode = g_gameMode;
-            items = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
+            items = GetEnemyParam()->GetItemList(mode, cup, round, i);
             while (*items != -1) {
                 PreloadResource(Item_GetResourceId(*items));
                 ++items;
@@ -708,7 +709,7 @@ static inline void LoadRivalResources() {
             round = g_roundIndex;
             cup = g_cupId;
             mode = g_gameMode;
-            p = AI_GetItemList(GetEnemyParam(), mode, cup, round, i);
+            p = GetEnemyParam()->GetItemList(mode, cup, round, i);
             while (*p != -1) {
                 ReleaseResource(Item_GetResourceId(*p));
                 ++p;

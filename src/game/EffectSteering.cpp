@@ -195,17 +195,17 @@ extern "C" float EffectSpeed_TickAndGet(EffectSteering *s)
 
 static inline void ESSetForce(EffectSteering *s, float v)
 {
-    s->owner->SetWheelForce(v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    s->owner->SetWheelForce(v * StrPcb_GetInstance()->GetIntensityScale());
 }
 
 static inline void ESSetDamper(EffectSteering *s, float v)
 {
-    s->owner->SetWheelDamper(v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    s->owner->SetWheelDamper(v * StrPcb_GetInstance()->GetIntensityScale());
 }
 
 static inline void ESSetVibration(EffectSteering *s, float v)
 {
-    s->owner->SetWheelVibration(v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    s->owner->SetWheelVibration(v * StrPcb_GetInstance()->GetIntensityScale());
 }
 
 

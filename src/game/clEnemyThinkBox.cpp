@@ -157,7 +157,7 @@ static inline KartTuningEntry *GetSlotTuning(int i) {
     int cup;
     int round = g_roundIndex;
     cup = g_cupId;
-    return GetKartTuningEntry(GetEnemyParam(), cup, round, i);
+    return GetEnemyParam()->GetKartTuningEntry(cup, round, i);
 }
 static inline void InitializeSlot(int i, int flag) {
     ProcessSystemTick(0);
@@ -479,7 +479,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
             int cup, round;
             round = g_roundIndex;
             cup = g_cupId;
-            GPSpeedParams *t = GetKartTuningGPSpeedParams(GetEnemyParam(), cup, round, nearest);
+            GPSpeedParams *t = GetEnemyParam()->GetKartTuningGPSpeedParams(cup, round, nearest);
             if (p->catchupTimer == 0) p->catchupTimer = (int)(60.0f * t->cooldown);
             p->catchupDistanceSq = distance;
         } else {
@@ -569,7 +569,7 @@ static inline float TuningFactor(int kart) {
     int round;
     round = g_roundIndex;
     cup = g_cupId;
-    return GetKartTuningSpeedFactor(GetEnemyParam(), cup, round, kart);
+    return GetEnemyParam()->GetKartTuningSpeedFactor(cup, round, kart);
 }
 static inline float StartSpeed(int kart) {
     return 10.0f * (1000.0f * TuningFactor(kart));
@@ -587,7 +587,7 @@ static inline int *ItemList(int kart) {
     cup = g_cupId;
     round = g_roundIndex;
     mode = g_gameMode;
-    items = AI_GetItemList(GetEnemyParam(), mode, cup, round, kart);
+    items = GetEnemyParam()->GetItemList(mode, cup, round, kart);
     return items;
 }
 void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
@@ -622,8 +622,8 @@ static inline void SetInitialSpeed(int kart) {
     struct clEnemyThink *ctrl = Read_U32[kart];
     int cup = g_cupId;
     int round = g_roundIndex;
-    float min = GetBaseSpeedMin(GetEnemyParam(), cup, round);
-    float max = GetBaseSpeedMax(GetEnemyParam(), cup, round);
+    float min = GetEnemyParam()->GetBaseSpeedMin(cup, round);
+    float max = GetEnemyParam()->GetBaseSpeedMax(cup, round);
     float scale = EnemyParam_GetKartSpeedScales()[kart];
     min *= scale;
     max *= scale;
@@ -649,7 +649,7 @@ static inline int HasFlags(ItemEffectBus *status, unsigned long long mask) {
 }
 static inline float GPCatchup(AIPairRecord *record, int kart) {
     if (record->catchupTimer > 0) {
-        GPSpeedParams *params = GetKartTuningGPSpeedParams(GetEnemyParam(), g_cupId, g_roundIndex, kart);
+        GPSpeedParams *params = GetEnemyParam()->GetKartTuningGPSpeedParams(g_cupId, g_roundIndex, kart);
         if (record->rankDifference < 0) {
             float distance;
             --record->catchupTimer;
@@ -682,8 +682,8 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         clEnemyParam *param = GetEnemyParam();
         int cup;
         int round;
-        float min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
-        float max = GetBaseSpeedMax(param, cup, round);
+        float min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
+        float max = param->GetBaseSpeedMax(cup, round);
         float bonus = GPCatchup(record, kart);
         int rank;
         KartDriver *driver;
@@ -1108,8 +1108,8 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
         ctrl = Read_U32[kart];
         record = &g_aiPairRecords[kart];
         param = GetEnemyParam();
-        min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
-        max = GetBaseSpeedMax(param, cup, round);
+        min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
+        max = param->GetBaseSpeedMax(cup, round);
         drank = ctrl->GetDriver()->rank;
         usePrimary = 1;
         for (i = 0; i < 8; ++i) {
@@ -1308,8 +1308,8 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
         ctrl = Read_U32[kart];
         record = &g_aiPairRecords[kart];
         param = GetEnemyParam();
-        min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
-        max = GetBaseSpeedMax(param, cup, round);
+        min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
+        max = param->GetBaseSpeedMax(cup, round);
         bonus = DistanceBonus(this, ctrl, kart);
         min += bonus;
         max += bonus;

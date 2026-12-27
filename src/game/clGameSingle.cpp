@@ -437,9 +437,9 @@ clGameSingle::clGameSingle()
         }
     }
     ProcessSystemTick("OK Player Item Model load!");
-    clEnemyParam_FillItemListIds(GetEnemyParam(), GameMode_Get(), CupId_Get(), RoundIndex_Get());
+    GetEnemyParam()->FillItemListIds(GameMode_Get(), CupId_Get(), RoundIndex_Get());
     for (i = 0; i < 6; i++) {
-        int *list = AI_GetItemList(GetEnemyParam(), GameMode_Get(), CupId_Get(), RoundIndex_Get(), i);
+        int *list = GetEnemyParam()->GetItemList(GameMode_Get(), CupId_Get(), RoundIndex_Get(), i);
         while (*list != -1) {
             PreloadItemResources(*list);
             PreloadResource(Item_GetResourceId(*list));
@@ -593,7 +593,7 @@ int clGameSingle::Update()
                 g_pathManager->RefreshFinishPositions();
                 clRankLog *stats = RankLog_Get();
                 if (stats != 0) {
-                    TitleStats_FinalizeRace_WithRankSnapshot(stats);
+                    stats->FinalizeRaceWithRankSnapshot();
                 }
                 return 0xD;
             }
@@ -667,14 +667,14 @@ int clGameSingle::Update()
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = RankLog_Get();
             if (stats != 0) {
-                TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 1);
+                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 1);
             }
         } else {
             this->jyugemuReverse->SetState(0);
             RaceVoice_ResetOvertakeCountdown(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = RankLog_Get();
             if (stats != 0) {
-                TitleStats_AccumDistanceCounter(stats, GetDisplayBufferIndex(), 0);
+                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 0);
             }
         }
     }

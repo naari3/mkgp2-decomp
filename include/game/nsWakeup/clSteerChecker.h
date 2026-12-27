@@ -17,9 +17,9 @@ CardTextLine g_steerCheckerLines[5][2] = {
 extern "C" void StrPcb_DrawErrorScreen(WelcomeObject *) {
     CardDrawWelcome(0x80);
     StrPcb *pcb = StrPcb_GetInstance();
-    if (!StrPcb_GetCommErrorFlag(pcb)) {
+    if (!pcb->GetCommErrorFlag()) {
         CardDrawWelcome(0xC0);
-        const char *error = StrPcb_GetErrorCodeString(pcb);
+        const char *error = pcb->GetErrorCodeString();
         TexMgr_DrawText_Format_Variant2(0, 308.0f, 296.0f, "%c%c%c",
             error[0], error[1], error[2]);
     } else CardDrawWelcome(0x100);
@@ -31,7 +31,7 @@ struct clSteerChecker : clInterface {
     clSteerChecker() : step(__ptmf_null), result(0) {}
     int StepStatus() {
         WelcomeObject *self=this;
-        switch (int status = StrPcb_TimerTick(StrPcb_GetInstance())) {
+        switch (int status = StrPcb_GetInstance()->TimerTick()) {
         case 0: return CHECK_BUSY;
         case 1: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); self->result = 0; return CHECK_OK;
         case 2: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return CHECK_ERROR;
@@ -43,8 +43,8 @@ struct clSteerChecker : clInterface {
     int StepCommCheck() {
         WelcomeObject *self=this;
         StrPcb *pcb = StrPcb_GetInstance();
-        StrPcb_GetErrorCodeString(pcb);
-        if (StrPcb_HasError(pcb) == 1 || StrPcb_GetCommErrorFlag(pcb) == 1) {
+        pcb->GetErrorCodeString();
+        if (pcb->HasError() == 1 || pcb->GetCommErrorFlag() == 1) {
             self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return CHECK_ERROR;
         }
         return CHECK_OK;
@@ -73,7 +73,7 @@ inline void nsWakeup::clSteerChecker::Init() {
 
     self->state = 1; self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepStatus);
     self->result = 1; self->counter = 0;
-    StrPcb_BeginTimedNeutral(StrPcb_GetInstance());
+    StrPcb_GetInstance()->BeginTimedNeutral();
 }
 inline int nsWakeup::clSteerChecker::Tick() {
     WelcomeObject *self=this;
@@ -94,9 +94,9 @@ inline void nsWakeup::clSteerChecker::Draw() {
         CardDrawWelcome(0x80);
         {
             StrPcb *pcb = StrPcb_GetInstance();
-            if (!StrPcb_GetCommErrorFlag(pcb)) {
+            if (!pcb->GetCommErrorFlag()) {
                 CardDrawWelcome(0xC0);
-                const char *error = StrPcb_GetErrorCodeString(pcb);
+                const char *error = pcb->GetErrorCodeString();
                 TexMgr_DrawText_Format_Variant2(0,308.0f,296.0f,"%c%c%c",
                     error[0],error[1],error[2]);
             } else CardDrawWelcome(0x100);

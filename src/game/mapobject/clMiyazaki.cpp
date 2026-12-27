@@ -6,6 +6,7 @@
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
 #include "game/clsound/ClSound.h"
+#include "game/StrPcbDevice.h"
 #include "game/types/InputManager.h"
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
@@ -117,13 +118,13 @@ clMiyazaki::clMiyazaki() {
         g_dbgMenuX=0;
         g_dbgMenuY=5;
         Menu *menu=DbgMenu_Push("Main Menu");
-        DbgMenu_SetCallback(menu,(MenuCallback)create_view::clMiyazaki_MenuCallback);
-        DbgMenu_AddItem(menu,"SoundTest:FX");
-        DbgMenu_AddItem(menu,"SoundTest:Voice");
-        DbgMenu_AddItem(menu,"SoundTest:Stream");
-        DbgMenu_AddItem(menu,"ModelViewer");
-        DbgMenu_AddItem(menu,"ConsoleTest");
-        DbgMenu_AddItem(menu,"Exit");
+        menu->SetCallback((MenuCallback)create_view::clMiyazaki_MenuCallback);
+        menu->AddItem("SoundTest:FX");
+        menu->AddItem("SoundTest:Voice");
+        menu->AddItem("SoundTest:Stream");
+        menu->AddItem("ModelViewer");
+        menu->AddItem("ConsoleTest");
+        menu->AddItem("Exit");
         if (MenuInput_Get()==0) new clMenuInput;
         if (MenuInput_Get()!=0) {
             MenuInput_SetEnabled(1);
@@ -237,21 +238,21 @@ static void OpenFxPlayer(unsigned int sub);
 static inline void CreateBankMenu(const char *name) {
     Menu *m=DbgMenu_OpenPopup(name,1);
     if (m!=0) {
-        for (int i=0;i<9;i++) DbgMenu_AddItem(m,g_miyazakiSoundBankNames[i]);
+        for (int i=0;i<9;i++) m->AddItem(g_miyazakiSoundBankNames[i]);
     }
 }
 static inline void AddSoundKinds(Menu *m) {
-    DbgMenu_AddItem(m,"MARIO");
-    DbgMenu_AddItem(m,"LUIGI");
-    DbgMenu_AddItem(m,"WARIO");
-    DbgMenu_AddItem(m,"PEACH");
-    DbgMenu_AddItem(m,"KOOPA");
-    DbgMenu_AddItem(m,"KINOPIO");
-    DbgMenu_AddItem(m,"DONKEY");
-    DbgMenu_AddItem(m,"YOSHI");
-    DbgMenu_AddItem(m,"PACMAN");
-    DbgMenu_AddItem(m,"MSPACMAN");
-    DbgMenu_AddItem(m,"MONSTER");
+    m->AddItem("MARIO");
+    m->AddItem("LUIGI");
+    m->AddItem("WARIO");
+    m->AddItem("PEACH");
+    m->AddItem("KOOPA");
+    m->AddItem("KINOPIO");
+    m->AddItem("DONKEY");
+    m->AddItem("YOSHI");
+    m->AddItem("PACMAN");
+    m->AddItem("MSPACMAN");
+    m->AddItem("MONSTER");
 }
 static inline void CreateSoundKindMenu() {
     Menu *m=DbgMenu_OpenPopup("Chara Select",1);
@@ -260,7 +261,7 @@ static inline void CreateSoundKindMenu() {
 static inline bool ListStreamFiles(Menu *&m) {
     m=DbgMenu_Push("ModelViewer");
     if (m==0) return false;
-    DbgMenu_SetCallback(m,(MenuCallback)MapDebug_OnFileMenu);
+    m->SetCallback((MenuCallback)MapDebug_OnFileMenu);
     m->Clear();
     DVDDir dir;
     DVDDirEntry entry;
@@ -278,7 +279,7 @@ static inline bool ListStreamFiles(Menu *&m) {
                     if (entry.name[0]!=(signed char)(filter+21)) continue;
                 }
             }
-            if (strstr(entry.name,".dat")!=0) DbgMenu_AddItem(m,entry.name);
+            if (strstr(entry.name,".dat")!=0) m->AddItem(entry.name);
         }
     }
     DVDCloseDir(&dir);
@@ -333,8 +334,8 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
             case 3: {
                 Menu *m=DbgMenu_OpenPopup("Camera Type",1);
                 if (m!=0) {
-                    DbgMenu_AddItem(m,"Front");
-                    DbgMenu_AddItem(m,"Top");
+                    m->AddItem("Front");
+                    m->AddItem("Top");
                 }
                 break;
             }
@@ -496,7 +497,7 @@ namespace view8 {
  * between the voice player's strings and the menu callback's. */
 static void AddFxIdItem(Menu *menu,char *title,unsigned int id) {
     sprintf(title,"ID:%03d",id);
-    DbgMenu_AddItem(menu,title);
+    menu->AddItem(title);
 }
 /* Opens the effect list of one bank. Its title format sits in the pool
  * between the voice player's strings and the menu callback's, so the code
@@ -509,7 +510,7 @@ static void OpenFxPlayer(unsigned int sub) {
     g_miyazakiFxCount=0;
     sprintf(title,"FX player : %s",g_miyazakiSoundBankNames[sub]);
     menu=DbgMenu_Push(title);
-    DbgMenu_SetCallback(menu,(MenuCallback)MiyazakiConsole_FxPlayerMenu);
+    menu->SetCallback((MenuCallback)MiyazakiConsole_FxPlayerMenu);
     if (menu!=0) {
         for (id=view7::fxBankIdRanges[g_miyazakiFxBank].first;id<=view7::fxBankIdRanges[g_miyazakiFxBank].last;id++) {
             AddFxIdItem(menu,title,id);
@@ -598,9 +599,9 @@ extern "C++" void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     case CHARA_MAMETCH: sprintf(title, "Voice player : MAMETCH"); break;
     }
     Menu *menu = DbgMenu_Push(title);
-    DbgMenu_SetCallback(menu, (MenuCallback)MiyazakiConsole_VoicePlayerMenu);
-    for (unsigned int i=0; i<21; i++) DbgMenu_AddItem(menu, g_miyazakiVoiceMenuItems[i]);
-    if (g_miyazakiVoiceCharacter==CHARA_BOWSER) DbgMenu_AddItem(menu, "LAUGHING");
+    menu->SetCallback((MenuCallback)MiyazakiConsole_VoicePlayerMenu);
+    for (unsigned int i=0; i<21; i++) menu->AddItem(g_miyazakiVoiceMenuItems[i]);
+    if (g_miyazakiVoiceCharacter==CHARA_BOWSER) menu->AddItem("LAUGHING");
     g_miyazakiSoundVolume = (ClSound_GetDefaultVolume(consoleData_57C[g_miyazakiVoiceCharacter]) >> 1) & 0x7f;
     g_miyazakiSoundPitch = 0x2000;
     g_miyazakiSoundParamLine = 0;
@@ -670,11 +671,11 @@ namespace view8 {
  * between the handler's and the voice player's. */
 static void CreateNumberMenu() {
     Menu *m=DbgMenu_Push("Stream player");
-    DbgMenu_SetCallback(m,(MenuCallback)MiyazakiConsole_OnNumberMenu);
+    m->SetCallback((MenuCallback)MiyazakiConsole_OnNumberMenu);
     char text[16];
     for (int i=0;i<21;i++) {
         sprintf(text,"ID:%02d",i);
-        DbgMenu_AddItem(m,text);
+        m->AddItem(text);
     }
 }
 }
@@ -1018,7 +1019,7 @@ static inline void MapDebugListFiles() {
                 if (menu == 0) {
                     menu = DbgMenu_Push("ModelViewer");
                     if (menu == 0) return;
-                    DbgMenu_SetCallback(menu, (MenuCallback)MapDebug_OnFileMenu);
+                    menu->SetCallback((MenuCallback)MapDebug_OnFileMenu);
                 }
                 menu->Clear();
                 DVDDir dir;
@@ -1037,7 +1038,7 @@ static inline void MapDebugListFiles() {
                     if (entry.name[0] != digit) continue;
                 }
             }
-                        if (strstr(entry.name, ".dat")) DbgMenu_AddItem(menu, entry.name);
+                        if (strstr(entry.name, ".dat")) menu->AddItem(entry.name);
                     }
                 }
                 DVDCloseDir(&dir);
@@ -1109,11 +1110,11 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
                 if (menu) {
                     g_miyazakiViewerPopupKind = 1;
                     for (int i = 0; ; i++) {
-                        if (i == 0) DbgMenu_AddItem(menu, "AllSymbol");
+                        if (i == 0) menu->AddItem("AllSymbol");
                         else {
                             const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
                             if (name == 0) break;
-                            if (strcmp(name, "scene_data") != 0) DbgMenu_AddItem(menu, name);
+                            if (strcmp(name, "scene_data") != 0) menu->AddItem(name);
                         }
                     }
                 }
@@ -1123,7 +1124,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
             Menu *menu = DbgMenu_OpenPopup("Filter Select", 0);
             if (menu) {
                 g_miyazakiViewerPopupKind = 2;
-                for (int i = 0; i < 37; i++) DbgMenu_AddItem(menu, g_miyazakiFileFilters[i]);
+                for (int i = 0; i < 37; i++) menu->AddItem(g_miyazakiFileFilters[i]);
             }
             break;
         }
@@ -1240,12 +1241,12 @@ static inline void SetScene(clSceneInterface *scene) {
 static inline void SelectCharacterMenu() {
     Menu *menu = DbgMenu_OpenPopup("Select State", 1);
     if (menu) {
-        DbgMenu_AddItem(menu, "Stage1");
-        DbgMenu_AddItem(menu, "Stage2");
-        DbgMenu_AddItem(menu, "Stage3");
-        DbgMenu_AddItem(menu, "Stage4");
-        DbgMenu_AddItem(menu, "Stage5");
-        DbgMenu_AddItem(menu, "Stage6");
+        menu->AddItem("Stage1");
+        menu->AddItem("Stage2");
+        menu->AddItem("Stage3");
+        menu->AddItem("Stage4");
+        menu->AddItem("Stage5");
+        menu->AddItem("Stage6");
         g_miyazakiDemoMenuLevel = 1;
     }
 }
@@ -1260,8 +1261,8 @@ static inline int SelectSubmenu(int item, int selection) {
             g_miyazakiDemoSelection = selection;
             Menu *menu = DbgMenu_OpenPopup("ModeSelect", 1);
             if (menu) {
-                DbgMenu_AddItem(menu, "Play");
-                DbgMenu_AddItem(menu, "Logging");
+                menu->AddItem("Play");
+                menu->AddItem("Logging");
                 g_miyazakiDemoMenuLevel = 1;
             }
             break;
@@ -1282,8 +1283,8 @@ static inline int SelectSubmenu(int item, int selection) {
             g_cupId = selection + 1;
             Menu *menu = DbgMenu_OpenPopup("Type Select", 1);
             if (menu) {
-                DbgMenu_AddItem(menu, "Short");
-                DbgMenu_AddItem(menu, "Long");
+                menu->AddItem("Short");
+                menu->AddItem("Long");
                 g_miyazakiDemoMenuLevel = 1;
             }
             break;
@@ -1292,10 +1293,10 @@ static inline int SelectSubmenu(int item, int selection) {
             g_longRoundFlag = selection;
             Menu *menu = DbgMenu_OpenPopup("TimeZone Select", 1);
             if (menu) {
-                DbgMenu_AddItem(menu, "DAYTIME");
-                DbgMenu_AddItem(menu, "EVENING");
-                DbgMenu_AddItem(menu, "NIGHT");
-                DbgMenu_AddItem(menu, "MIDNIGHT");
+                menu->AddItem("DAYTIME");
+                menu->AddItem("EVENING");
+                menu->AddItem("NIGHT");
+                menu->AddItem("MIDNIGHT");
                 g_miyazakiDemoMenuLevel = 2;
             }
             break;
@@ -1304,8 +1305,8 @@ static inline int SelectSubmenu(int item, int selection) {
             g_courseVariantIdx = selection;
             Menu *menu = DbgMenu_OpenPopup("Dir Select", 1);
             if (menu) {
-                DbgMenu_AddItem(menu, "Straight");
-                DbgMenu_AddItem(menu, "Reverse");
+                menu->AddItem("Straight");
+                menu->AddItem("Reverse");
                 g_miyazakiDemoMenuLevel = 3;
             }
             break;
@@ -1321,13 +1322,13 @@ static inline int SelectSubmenu(int item, int selection) {
             case 2: {
                 Menu *menu = DbgMenu_OpenPopup("Select State", 1);
                 if (menu) {
-                    DbgMenu_AddItem(menu, "Fail");
-                    DbgMenu_AddItem(menu, "Success Cups:1");
-                    DbgMenu_AddItem(menu, "Success Cups:2");
-                    DbgMenu_AddItem(menu, "Success Cups:3");
-                    DbgMenu_AddItem(menu, "Success Cups:4");
-                    DbgMenu_AddItem(menu, "Success Cups:5");
-                    DbgMenu_AddItem(menu, "Success Cups:6");
+                    menu->AddItem("Fail");
+                    menu->AddItem("Success Cups:1");
+                    menu->AddItem("Success Cups:2");
+                    menu->AddItem("Success Cups:3");
+                    menu->AddItem("Success Cups:4");
+                    menu->AddItem("Success Cups:5");
+                    menu->AddItem("Success Cups:6");
                     g_miyazakiDemoMenuLevel = 1;
                 }
                 break;
@@ -1358,19 +1359,19 @@ namespace view8 {
 static void OpenCharacterConsole(unsigned int sub,Menu *&m) {
     g_characterId = (CharacterId)sub;
     m=DbgMenu_Push("Console");
-    DbgMenu_SetCallback(m,(MenuCallback)MiyazakiConsole_OnCharacterMenu);
-    DbgMenu_AddItem(m,"Accolade");
-    DbgMenu_AddItem(m,"CardBrowse");
-    DbgMenu_AddItem(m,"Attract");
-    DbgMenu_AddItem(m,"Ending");
-    DbgMenu_AddItem(m,"PlayDemo");
-    DbgMenu_AddItem(m,"GetTitle");
-    DbgMenu_AddItem(m,"NextRace");
-    DbgMenu_AddItem(m,"CourceAdj");
-    DbgMenu_AddItem(m,"ItemSel");
-    DbgMenu_AddItem(m,"TAWait");
-    DbgMenu_AddItem(m,"BattleWait");
-    DbgMenu_AddItem(m,"PartsTest");
+    m->SetCallback((MenuCallback)MiyazakiConsole_OnCharacterMenu);
+    m->AddItem("Accolade");
+    m->AddItem("CardBrowse");
+    m->AddItem("Attract");
+    m->AddItem("Ending");
+    m->AddItem("PlayDemo");
+    m->AddItem("GetTitle");
+    m->AddItem("NextRace");
+    m->AddItem("CourceAdj");
+    m->AddItem("ItemSel");
+    m->AddItem("TAWait");
+    m->AddItem("BattleWait");
+    m->AddItem("PartsTest");
     g_playerData.Reset(1);
 }
 }
@@ -1398,12 +1399,12 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
             case 3: {
                 Menu *menu = DbgMenu_OpenPopup("Ending Select", 1);
                 if (menu) {
-                    DbgMenu_AddItem(menu, "type1");
-                    DbgMenu_AddItem(menu, "type2");
-                    DbgMenu_AddItem(menu, "type3");
-                    DbgMenu_AddItem(menu, "type4");
-                    DbgMenu_AddItem(menu, "type5");
-                    DbgMenu_AddItem(menu, "type6");
+                    menu->AddItem("type1");
+                    menu->AddItem("type2");
+                    menu->AddItem("type3");
+                    menu->AddItem("type4");
+                    menu->AddItem("type5");
+                    menu->AddItem("type6");
                     g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;
@@ -1411,12 +1412,12 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
             case 4: {
                 Menu *menu = DbgMenu_OpenPopup("Type Select", 1);
                 if (menu) {
-                    DbgMenu_AddItem(menu, "type1");
-                    DbgMenu_AddItem(menu, "type2");
-                    DbgMenu_AddItem(menu, "type3");
-                    DbgMenu_AddItem(menu, "type4");
-                    DbgMenu_AddItem(menu, "type5");
-                    DbgMenu_AddItem(menu, "type6");
+                    menu->AddItem("type1");
+                    menu->AddItem("type2");
+                    menu->AddItem("type3");
+                    menu->AddItem("type4");
+                    menu->AddItem("type5");
+                    menu->AddItem("type6");
                     g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;
@@ -1432,12 +1433,12 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
             case 10: {
                 Menu *menu = DbgMenu_OpenPopup("Stage Select", 1);
                 if (menu) {
-                    DbgMenu_AddItem(menu, "MR");
-                    DbgMenu_AddItem(menu, "DK");
-                    DbgMenu_AddItem(menu, "WC");
-                    DbgMenu_AddItem(menu, "PC");
-                    DbgMenu_AddItem(menu, "KP");
-                    DbgMenu_AddItem(menu, "RB");
+                    menu->AddItem("MR");
+                    menu->AddItem("DK");
+                    menu->AddItem("WC");
+                    menu->AddItem("PC");
+                    menu->AddItem("KP");
+                    menu->AddItem("RB");
                     g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;
@@ -1445,18 +1446,18 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
             case 11: {
                 Menu *menu = DbgMenu_OpenPopup("Parts Select", 1);
                 if (menu) {
-                    DbgMenu_AddItem(menu, "Result GP");
-                    DbgMenu_AddItem(menu, "Result TA");
-                    DbgMenu_AddItem(menu, "Result Challenge");
-                    DbgMenu_AddItem(menu, "SpriteTest");
-                    DbgMenu_AddItem(menu, "TitleTest");
-                    DbgMenu_AddItem(menu, "GetItemTest");
-                    DbgMenu_AddItem(menu, "Rank");
-                    DbgMenu_AddItem(menu, "NextChallenge");
-                    DbgMenu_AddItem(menu, "YNWindow");
-                    DbgMenu_AddItem(menu, "MsgWindow");
-                    DbgMenu_AddItem(menu, "TARanking");
-                    DbgMenu_AddItem(menu, "Loop");
+                    menu->AddItem("Result GP");
+                    menu->AddItem("Result TA");
+                    menu->AddItem("Result Challenge");
+                    menu->AddItem("SpriteTest");
+                    menu->AddItem("TitleTest");
+                    menu->AddItem("GetItemTest");
+                    menu->AddItem("Rank");
+                    menu->AddItem("NextChallenge");
+                    menu->AddItem("YNWindow");
+                    menu->AddItem("MsgWindow");
+                    menu->AddItem("TARanking");
+                    menu->AddItem("Loop");
                     g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;

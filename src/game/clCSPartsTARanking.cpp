@@ -227,7 +227,7 @@ void clCSPartsTARanking::Show() {
             PreloadResource(res);
         }
         if (mgr)
-            title = get_title_name(mgr, entry->title, entry->titleCount, entry->chara, entry->titleName);
+            title = mgr->GetTitleName(entry->title, entry->titleCount, entry->chara, entry->titleName);
         if (!IsCardValid())
             title = "";
         /* title: one label per character (2-byte SJIS or 1-byte ASCII), padded with blanks */

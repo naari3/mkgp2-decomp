@@ -87,6 +87,5 @@ int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
 
 void PlayStats_IncTaBestRecord(void);
 void TitleStats_CaptureRoundContext(clRankLog *, int, float);
-void TitleStats_FinalizeRace_PlayCountThenTitle(void *);
 }
 #endif

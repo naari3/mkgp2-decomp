@@ -357,7 +357,7 @@ void clRsContinueTaskBT::Update() {
                     {
                         clRankLog *log = RankLog_Get();
                         if (log) {
-                            RankLog_OnRoundComplete(log);
+                            log->OnRoundComplete();
                             log->ResetRaceStagingState();
                         }
                     }

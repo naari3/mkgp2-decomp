@@ -271,7 +271,7 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
     targetMin=self->targetMinimumSpeed;
     int round=g_roundIndex;
     int cup=g_cupId;
-    KartTuningEntry *tuning=GetKartTuningEntry(GetEnemyParam(),cup,round,self->kartId);
+    KartTuningEntry *tuning=GetEnemyParam()->GetKartTuningEntry(cup, round, self->kartId);
     float step=10.0f*(1000.0f*tuning->accelRate);
     float minDelta=targetMin-self->minimumSpeed;
     if(step<minDelta) self->minimumSpeed+=step;
@@ -1544,7 +1544,7 @@ static inline float AccelRate(KartTuningEntry *entry) {
 void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float step = 10.0f * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, this->kartId));
+    float step = 10.0f * AccelRate(GetEnemyParam()->GetKartTuningEntry(cup, round, this->kartId));
     float d = minSpeed - this->minimumSpeed;
     if (step < d) this->minimumSpeed += step;
     else if (d < -step) this->minimumSpeed -= step;
@@ -1674,7 +1674,7 @@ float clEnemyRunType1::CalcSteering(float scale) {
     float steering;
     float result;
 
-    steering = GetKartTuningEntry(GetEnemyParam(), cup, round, kartId)->steerGain;
+    steering = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
     if (100.0f < steering) {
         steering = 100.0f;
     }
@@ -1701,7 +1701,7 @@ float clEnemyRunType2::CalcSteering(float input) {
     float gain;
     float result;
 
-    gain = GetKartTuningEntry(GetEnemyParam(), cup, round, kartId)->steerGain;
+    gain = GetEnemyParam()->GetKartTuningEntry(cup, round, kartId)->steerGain;
     if (100.0f < gain) {
         gain = 100.0f;
     }

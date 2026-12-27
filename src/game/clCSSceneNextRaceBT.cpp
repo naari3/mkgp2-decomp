@@ -145,7 +145,7 @@ void clCSSceneNextRaceBT::Update() {
             waiter->BeginClose();
             clRankLog *log = RankLog_Get();
             if (log) {
-                RankLog_OnRoundComplete(log);
+                log->OnRoundComplete();
                 log->ResetRaceStagingState();
             }
             time = 0.0f;

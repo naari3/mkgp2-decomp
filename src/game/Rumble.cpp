@@ -63,8 +63,8 @@ static inline void RumbleApply(RumbleState *r) {
         if (r->out[1]) on |= 8;
         if (!r->out[1]) off |= 8;
         if (StrPcb_GetInstance()) {
-            if (on) StrPcb_SetStatusBits(StrPcb_GetInstance(), on, 0);
-            if (off) StrPcb_ClearStatusBits(StrPcb_GetInstance(), off);
+            if (on) StrPcb_GetInstance()->SetStatusBits(on, 0);
+            if (off) StrPcb_GetInstance()->ClearStatusBits(off);
         }
     }
 }

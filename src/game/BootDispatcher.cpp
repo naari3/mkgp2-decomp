@@ -299,7 +299,7 @@ static inline void UpdatePerFrameState()
     InputManager *input=GetInputManager();
     if (input) input->TickAndDispatch();
     struct StrPcb *pcb=StrPcb_GetInstance();
-    if (pcb) StrPcb_OutputTick(pcb);
+    if (pcb) pcb->OutputTick();
     ClSound_Update();
     FrameUpdate();
     CreditMgr_PollInsertAndPlay(0);
@@ -523,8 +523,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     clInputJAMMA::SetSteeringCalibration(calibration->steerCalib);
     clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
     clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);
-    StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->posCalib);
-    StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->steeringPower);
+    StrPcb_GetInstance()->SetPositionTarget((short)calibration->posCalib);
+    StrPcb_GetInstance()->SetIntensityMode(config->steeringPower);
     ClSound_InitSoundSystem();
     clSound_setSystemVolume((unsigned char)((g_backupData.volume<<7)/15));
     ClSound_SetGameVolume((unsigned char)((g_backupData.volume<<7)/15));
@@ -543,8 +543,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     TextRenderer_GetInstance();
     int effect=g_backupData.cabinet-1;
-    StrPcb_BeginEffect(StrPcb_GetInstance(),effect);
-    StrPcb_DrainInputBuffer(StrPcb_GetInstance());
+    StrPcb_GetInstance()->BeginEffect(effect);
+    StrPcb_GetInstance()->DrainInputBuffer();
     if (service==1) {
         *serviceMode=1;
         DebugPrintf("enter test mode\n");

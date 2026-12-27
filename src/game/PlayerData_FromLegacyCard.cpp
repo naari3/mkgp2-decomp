@@ -59,7 +59,7 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     int a = 0;
     int b = 0;
     int c = 0;
-    get_title_result(GetSnapshotRankLog(), &a, &b, &c);
+    GetSnapshotRankLog()->GetTitleResult(&a, &b, &c);
     this->title = 0x71;
     this->titleName = c;
     this->playsLeft = card->remain;
