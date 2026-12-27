@@ -167,7 +167,7 @@ void clCSSceneCourceAdj::Update() {
         Draw2D_SpriteScaledRotAlpha(0, 320.0f, 240.0f,
                                     2.0f * g_adjCourseModels[g_adjCourse].iconScale,
                                     2.0f * g_adjCourseModels[g_adjCourse].iconScale,
-                                    0.017453292f * -g_adjCourseModels[g_adjCourse].iconY, 0.4f,
+                                    0.017453292f * -g_adjCourseModels[g_adjCourse].iconAngle, 0.4f,
                                     g_adjCourseModels[g_adjCourse].icon, 0);
         struct HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) HSD_CObjSetEyePosition(camera, &g_adjEyePos);
