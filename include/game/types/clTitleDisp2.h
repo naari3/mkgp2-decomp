@@ -18,7 +18,6 @@
 class clRankLog;
 
 extern "C" {
-char *strncpy(char *dst, const char *src, unsigned long n);
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"

@@ -10,6 +10,9 @@
  * TextManager in Update emits it. */
 inline TextManager::~TextManager() {}
 #include "game/GlyphTable.h"
+extern "C" {
+#include "libc/string.h"
+}
 
 /* Title position, and the per-character scale and spacing of the name
  * (index isEnglishVersion()). */
