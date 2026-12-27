@@ -156,7 +156,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if ((int)(unsigned char)self->mode != 5) {
+        if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -195,7 +195,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     if (sub->target == 0) {
-        if ((int)(unsigned char)self->mode != 5) {
+        if (self->mode != 5) {
             PowItem_Fall(&self->velocity.y, -0.1f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {

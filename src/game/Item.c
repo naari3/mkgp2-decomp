@@ -466,7 +466,7 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, flo
         }
         Vec3_ScaleXZ(off, off, target);
         Vec2_RotateY(off, off, 0.31415918f);
-        if ((int)(unsigned char)anchor->state == 2) {
+        if (anchor->state == 2) {
             lost = 1;
         } else {
             lost = 0;
@@ -1341,7 +1341,7 @@ static inline ItemObject *find_homing(ItemObject *self, void *target) {
             unsigned char kind = item->kind;
             if ((unsigned char)(kind - ITEM_JIGEN_BAKUDAN_SMALL) <= ITEM_HANDLE_KIN - ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_MEMAI_KIN) {
                 ItemWorkCommon *homing = &item->common;
-                if ((int)(unsigned char)item->state == ITEM_STATE_ACTIVE && homing->target == target &&
+                if (item->state == ITEM_STATE_ACTIVE && homing->target == target &&
                     homing->u00.flag != 0) {
                     return item;
                 }

@@ -180,7 +180,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         case 3:
             if (collision == 3)
                 RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
-            if ((int)(unsigned char)item->subStep == 1 && collision == 3) {
+            if (item->subStep == 1 && collision == 3) {
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
                     ItemTracker_GetTargetKart(item), item->position, item->velocity);
@@ -213,7 +213,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, 0xAA, 3);
         if (Item_AdvanceFallingDrop(item, 0.0f, &landed, &groundHeight)) {
             if (landed) {
-                if ((int)(unsigned char)item->subStep == 1) {
+                if (item->subStep == 1) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
                     SoundMgr_PlaySE_Positional(0xAA, item->position, 0);
                     item->subStep = 2;

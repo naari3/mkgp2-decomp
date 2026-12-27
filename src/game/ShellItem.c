@@ -5,8 +5,8 @@
  * ShellItem_TickReboundOrCarry / ShellItem_TickHitResolve /
  * ShellItem_TickActive / ShellItem_Update, on game/types/ItemObject.h.
  *
- * Master state (unsigned char)self->state: 0 init, 1 active, 2 hit, 3 free.
- * Hit type (unsigned char)self->mode: 0 rebound/carry, 3 tether, 4/5/7/9 settle,
+ * Master state self->state: 0 init, 1 active, 2 hit, 3 free.
+ * Hit type self->mode: 0 rebound/carry, 3 tether, 4/5/7/9 settle,
  * 6 orbit-anchor recovery.
  * Sub-state buffer sub = self->work.
  */
@@ -145,12 +145,12 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         pos = self->position;
         ItemObject_GetGroundTypeAt(&pos, &sub->u14.groundY, 0);
-        if ((int)(unsigned char)self->mode != 5) {
+        if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
         }
-        if ((int)(unsigned char)self->mode == 5) {
+        if (self->mode == 5) {
             self->velocity.y = 0.0f;
         }
         self->step = (unsigned char)self->step + 1;
@@ -165,7 +165,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
     }
-    if ((int)(unsigned char)self->mode != 5) {
+    if (self->mode != 5) {
         ShellItem_Fall(&self->velocity.y, -0.1f);
     }
     pos2 = self->position;
