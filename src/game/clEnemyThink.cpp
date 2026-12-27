@@ -345,7 +345,7 @@ void clEnemyThink::Update() {
     physics = this->run.p;
     physics->SetTurnStep(this->aux.p->GetAcceleration());
     unsigned char grounded = 0;
-    if (this->steering.p->GetState() == 0 && !this->aux.p->GetWpType9Flag()) {
+    if (this->steering.p->GetState() == 0 && !this->aux.p->IsNoSpin()) {
         grounded = 1;
     }
     this->run.p->SetGrounded(grounded);

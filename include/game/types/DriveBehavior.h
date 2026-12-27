@@ -38,7 +38,7 @@ public:
     void Update();
     DriveMtx *GetMatrix();
     unsigned char IsItemLocked();
-    unsigned char GetWpType9Flag();
+    unsigned char IsNoSpin();
     float GetSpeedScale();
     float GetAcceleration();
     float GetSpeedFactor();
@@ -52,7 +52,7 @@ public:
     int remaining;
     int direction;
     unsigned char itemLocked;
-    unsigned char flag15;
+    unsigned char noSpin;    /* waypoint drive type 9: the run code may not start a spin */
     float speedScale;
     float acceleration;
     float speedFactor;

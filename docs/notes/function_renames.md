@@ -3846,3 +3846,4 @@ class StrPcb moved from game/StrPcbLifetimePrivate.h to game/types/StrPcb.h; tha
 | FlowPanel_SetLayout | FlowPanel::SetLayout |
 
 game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
+- 2026-12-27 lane 3: DriveBehavior::GetWpType9Flag -> IsNoSpin, member flag15 -> noSpin (set on drive type 9 waypoints; while set clEnemyThink keeps the run interface's grounded flag off, so StartSpin does nothing)

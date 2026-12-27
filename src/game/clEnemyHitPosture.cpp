@@ -681,7 +681,7 @@ DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(
     EnemyItemTable_Get();
     direction = 0;
     itemLocked = 0;
-    flag15 = 0;
+    noSpin = 0;
     speedScale = 0.0f;
     speedFactor = 1.0f;
     acceleration = g_enemyDriveType34Accel;
@@ -733,7 +733,7 @@ DriveMtx *DriveBehavior::GetMatrix() { return &mtx; }
 
 unsigned char DriveBehavior::IsItemLocked() { return itemLocked; }
 
-unsigned char DriveBehavior::GetWpType9Flag() { return flag15; }
+unsigned char DriveBehavior::IsNoSpin() { return noSpin; }
 
 float DriveBehavior::GetSpeedScale() { return speedScale; }
 
@@ -838,7 +838,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
         itemLocked = 1;
         break;
     case 9:
-        flag15 = 1;
+        noSpin = 1;
         break;
     case 10:
         mtx.m[0][0] = 0.75f;
@@ -868,7 +868,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
     default:
         direction = 0;
         itemLocked = 0;
-        flag15 = 0;
+        noSpin = 0;
         speedScale = 0.0f;
         this->acceleration = g_enemyDriveType34Accel;
         if (spin) {
