@@ -9,7 +9,7 @@
 extern "C" {
 extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
 #include "game/CardSession.h"
-void SetKartVariantOnPlayer(PlayerData *,int);
+#include "game/PlayerData.h"
 }
 struct clResult : clJobRunner {
     virtual int Update();
