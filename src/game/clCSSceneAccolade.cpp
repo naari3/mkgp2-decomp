@@ -35,15 +35,12 @@
 #include "game/types/SpritePairOwner.h"
 extern "C" {
 #include "game/GetLangText.h"
-struct RankSlot *RankSlot_GetByIndex(int i);
-void ProcessSystemTick(const char *msg);
-extern unsigned int TextManager_Dtor[];
 struct InputManager;
 #include "game/InputMgr.h"
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/ResourceTable.h"
-extern void HSD_StateInvalidate(int n);
+#include "sysdolphin/baselib/state.h"
 #include "game/FaceEffect.h"
 #include "game/ItemTables.h"
 #include "game/CourseTables.h"
@@ -310,10 +307,10 @@ inline ObjPair::ObjPair() {
     }
 }
 
-/* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders (was
- * game/CSPartsHolders.c, merged so the pair constructor (linked as
- * PumpPair_Init; the trio's as ItemTrio_Init) reaches sPumpPair* /
- * "it_w_09_pump.dat" through the section anchor, docs/regalloc_patterns.md §13). */
+/* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders. The pair
+ * constructor (linked as PumpPair_Init; the trio's as ItemTrio_Init) reaches
+ * sPumpPair* and "it_w_09_pump.dat" through this file's section anchor
+ * (docs/regalloc_patterns.md §13). */
 
 
 #include "game/types/ItemHolders.h"

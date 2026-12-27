@@ -110,7 +110,7 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | hand-written extern data declarations in a source file | 304 | 249 | 55 | 74 | 110 | 106 | 71 | 0 | 17 | clFlowCard.cpp 67, car.cpp 40, clDNStartDino.cpp 30, KartMovement.cpp 15, clMnYesNoWindow.cpp 10 |
 | type defined again in another file | 35 | 35 | 0 | 17 | 0 | 2 | 0 | 0 | 33 | OSModule.h 7, OSThread.h 5, dvd.h 5, musyx.h 3, OSMutex.h 2 |
 | code-generation and inlining pragmas | 33 | 32 | 1 | 26 | 9 | 2 | 5 | 2 | 15 | THPDec.c 3, BootDispatcher.cpp 2, EnmyFaceEffect.cpp 2, Sci2Card.cpp 2, DebuggerDriver.c 2 |
-| order tables (data entries; no text or extab order is declared any more, 12-25) | 6 | 6 | 0 | 2 | 0 | 0 | 6 | 0 | 0 | clEzMenu.cpp 3, clMnPopup.cpp 3 |
+| order tables (data entries; no text or extab order is declared any more, 12-25) | 3 | 3 | 0 | 1 | 0 | 0 | 3 | 0 | 0 | clEzMenu.cpp 3 |
 | fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, clEzNamCam2.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
 
 Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 16:20Z: 263, 410
@@ -330,8 +330,6 @@ KartPreview. Left there, with the reason:
   DrawEffect*Fx files; which one defines it is open.
 - Above 0x801D0000 (lane 1, 12-24 21:20Z): clEzNamCam2's 0x806D1960..0x806D1968 is a function-local static with its guard (done). CupRoundTable 0x806D1980..0x806D19A8 and clYokome's 0x806D1A00..0x806D1A28 (the singleton pointer, then its storage 0x20 further on): done 12-25 06:55Z, the storage is declared `__attribute__((aligned(32)))`; nothing fills the gap.
 - DbgMenu's .bss 0x80638068..0x80638300 (lane 1, 12-24 21:40Z): it follows g_dbgParticles, which DbgScene_InitAnimSlotArray.cpp (DbgMenu's own static initializer) defines, so that file is the place. Not done: the two palette sets are 0x50 and 0x54 apart while the PaletteSet the code reads is 0x14 bytes, so 0x3C bytes behind each are unaccounted for (a bigger type whose rest nothing reads, or objects nothing reads); defining only the three objects packs them.
-- DemoFlow_ResetTwoFlags .sbss 0x806D14A4 shares its 8-byte slot with
-  clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
   several users, owner not decided.
 - DbgMenu .bss 0x80638068..0x80638300 (g_dbgParticleUsed, the akabei and
@@ -451,7 +449,7 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 
 | # | Units (text order, adjacent) | Evidence | State |
 |---|---|---|---|
-| 1 | clRsCard.cpp + CardPrintFlow.cpp | `__sinit_CardPrintFlow_cpp`; contiguous text/extab; clRsCardT1 split across both; shared .sdata2 | lane 3 got it to three open points; lane 2 12-24 13:45Z solved the float order, (2) weak list extab and (3) RTTI names left (section "Card units" below) |
+| 1 | clRsCard.cpp + CardPrintFlow.cpp | `clRsCardT1` split across both; `.rodata`/`.data` cut at 4-byte boundaries | done 12-27 (fable thread): one file, clRsCard.cpp, `-inline deferred,noauto -sym on`, functions last address first; docs/thread_tips.md, "clRsCard.cpp and CardPrintFlow.cpp joined" |
 | 2 | clMnCardT0 + clMnCardT00 + clMnCardT01 (0x801F9F04..0x801FC614) | autodata rodata_803BFF40 read by all three | lane 2 12-24: not one file. Each class has its own file name and its own -inline / exceptions flags, and the table is not theirs: it starts 8-aligned after MnCardSys's .rodata, so it opens the .rodata of the next unit in text order, UISeHelpers.c, which now defines g_cardMenuTimeouts and g_cardMenuRetryTimeouts (autodata file removed) |
 | 4 | Sci2Card_PollAndAdvanceState .. Sci2Card_PrintReceipt (20 units, 0x80091FD4..0x80094D80) + Sci2CardRW | they carry whole copies of each other's functions (Sci2Card_PrintReceipt_StartFlow / PollState, card_eject_init, card_rw_kick_state_machine ...), which only automatic inlining inside one file makes | done 12-27 (fable thread): one C++ file, `Sci2CardRW.cpp`, `-inline deferred,auto`, functions last address first. How it was found and what to look for elsewhere: docs/thread_tips.md, "Copies of real functions mean one file" |
 | 5 | CardPrinterChecker_States .. CardPrinterChecker_Draw (6 units, 0x8008F074..0x8008FA2C) | StartCleaning reads States' state constants; three of the six have no data; the state constants are C++ pointers to members, so the file was probably C++ | lane 2, tried 12-24 with tools/join_units.py (States' `-str reuse,readonly` is `-rostr`): every function keeps its size, but .text grows by 0x40 (the static CardPrinterChecker_DrawTitle, 0x70, is still emitted) and extab by 0x20 (the extab keys of the joined units were not moved yet); not landed. 12-24 13:57Z: CardPrinterChecker_Draw.cpp is a file of its own: its .sdata2 repeats the int-to-float constant 0x43300000_80000000 that States' .sdata2 already holds, and one file pools it once. The other five (States, IsRunning_Thunk, IsSuccess, StartCleaning, InitStateVector) join as C with a `#pragma cplusplus on` block and main.dol stays the same (with `--cpp` the CardPrinterStatePtr copies change), but they are C stand-ins for C++ (PMF_CALL, `__dt__10PrintStateFv` and `__ct__10PrintStateFv` written as C functions, `__ptmf_null`), so the join would not be the original file either; not landed. The real merge is a C++ rewrite with a PrintState class and pointers to members. Landed 12-24 (lane 2): the five are one C++ file, src/game/PrintState.cpp (class in include/game/types/PrintState.h), built `-Cpp_exceptions on -rostr -inline deferred` and written ctor first (deferred emits in reverse, which gives the target's text and the .data order of the five state constants). The constants are the compiler's own pointer-to-member constants, one per assignment: the error path is an inline Fail() shared by the three waiting states, so it makes one constant where the C had three stores of g_printerCheckerStates. The title drawing is a plain global function the linker drops (DrawTitle). clCardPrinterChecker calls the methods. No marks were left on these units. CardPrinterChecker_Draw.cpp stays its own file: none of its functions takes a PrintState (they draw text and status labels) |
@@ -604,64 +602,9 @@ used to force an order.
   38 lines off), so this is not one of the known source shapes (inline of
   a same-unit function, hand unrolled loop, value class); it reads as the
   older compiler's unroller.
-- **clRsCard.cpp + CardPrintFlow.cpp are one file, named
-  CardPrintFlow.cpp** (lane 3, 12-24 12:00Z; not landed). Their extab,
-  extabindex and .text are contiguous (0x8024B77C), CardPrintFlow has no
-  data of its own, its float literals are sdata2_806DBFA0.c right after
-  clRsCard's .sdata2, the static initializer is called
-  `__sinit_CardPrintFlow_cpp`, and clRsCardT1's methods are split across
-  the two. Tried: clRsCard.cpp's text followed by CardPrintFlow.cpp's,
-  with clRsCard's flags (-RTTI on -rostr -use_lmw_stmw on) and
-  literals in place of the lbl_806DBFxx externs. Every non-weak function
-  keeps its size and the unit's own extab matches, but three things are
-  left: (1) the float pool comes out 640, 480, 320, 240, 1.0 (order of use
-  in DrawError) where the target has 1.0 first, so some earlier code in the
-  original file used 1.0f; (2) the TU's weak `erase` / `insert` of
-  std::__list_deleter<const void *> keep their extab in the output (0x10
-  bytes after 0x8001E26C) because other units rename those functions in
-  tools/extab_user_renames.json; (3) the `extern:` keys for the RTTI names
-  (`@1619`, `@1621` in the merged numbering) make mwldeppc fail with an
-  internal error at ELF_linker.c line 1993.
-  For (1), 12-24 13:15Z (fable thread): an ordinary (not `inline`)
-  function in front of DrawError that holds the 1.0f gives the target
-  order; CardPrintFlow.cpp as its own unit now has such a helper
-  (`ShowFullSize`, ASSUMED) and owns .sdata2 0x806DBFA0..0x806DBFC8. In
-  the merged file the 1.0f more likely belongs to one of
-  clRsCard.cpp's helpers written without `inline`
-  (docs/thread_tips.md, "Literals out of order inside one function").
-  Lane 2, 12-24 13:45Z, on main after the ShowFullSize change (not landed):
-  the two files joined in that order with clRsCard's flags compile
-  after one duplicate `extern PrintErrorCaption g_printErrorCaptions[]` is
-  dropped, and every `@N` key of both json blocks maps to the merged
-  numbering by the extab owner or the bytes recorded in the
-  tools/at_label_remap.py snapshots (the old keys of CardPrintFlow.cpp's
-  DrawError, CheckErrors and ~clRsCardT1 become `@1491/1492`, `@1587/1588`,
-  `@1623/1624`). Point (1) is gone and .text matches. Still open:
-  (2) the separate clRsCard.o emits the same `erase` / `insert`
-  extab entries (same bytes, `20080000`, `28180000`) and mwldeppc drops them,
-  but from the merged object it keeps them (`@1723`, `@1956`, 0x10 bytes
-  after 0x8001E26C), with the mangled names and also after renaming them to
-  SpriteHandle.cpp's DoublyLinkedList_EraseRange / PushBefore; the weak
-  KillAll, Add and vector_deleter entries next to them are dropped. (3) With
-  the `extern:` keys left out it links, but the compiler's own "clRsCard",
-  "clSceneInterface" names and their .sdata/.data records stay (+0x20 in
-  .rodata/.data). The hand-written names cannot simply give way to the
-  compiler's: the target has "clSceneInterface" before the two
-  `clRsCardT1::run` strings, while the compiler emits it after "clRsCard"
-  at the end of the unit, so the original emitted clSceneInterface's RTTI
-  earlier (a dynamic_cast or vtable of it before clRsCardT1::Update).
-  Measured 12-24 15:45Z (lane 2, the merged file compiled alone, .rodata
-  strings read): without the two hand-written names the compiler gives
-  ..., clMnCardRenew, run x2, "clRsCard", "clSceneInterface",
-  "clYTaskManager<clMnTaskInterface>"; with CLSCENEINTERFACE_WEAK_TABLE
-  ..., run x2, "clSceneInterface", "clRsCard", "clYTaskManager<...>"
-  (the two class names in the target's order, but behind the run strings).
-  The run strings as literals in clRsCardT1::Update (not named objects)
-  give the same order; `inline` on Update drops them. Two things stay:
-  the scene interface's name has to be emitted before Update's literals,
-  and the target has no "clYTaskManager<clMnTaskInterface>" name in this
-  unit, which the inline clMnTaskManager constructor brings (the base
-  vtable it stores).
+- **clRsCard.cpp + CardPrintFlow.cpp**: joined 12-27 (docs/thread_tips.md,
+  "clRsCard.cpp and CardPrintFlow.cpp joined"). Open: clRsCardT1::Finish
+  still sits in clRsContinue.cpp.
 - **The caption strings at the head of sdata2_806DBFE0.c (RsContinue00)**
   (" ", "%d00円", "作る", "する", "しない", "Please") are the short literals of
   the caption tables, as in clFlowCard.cpp, which owns its pool since 12-25
@@ -778,7 +721,6 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 
 | Unit | What is declared | Entries |
 |---|---|---|
-| clMnPopup.cpp | data_order .rodata | 3 |
 | clEzMenu.cpp | data_order .data | 3 |
 | clResultType00, clResultType01, clResultType02, resultscene, clGame.cpp | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
 
@@ -1167,6 +1109,14 @@ disagree, and the caller's type is what produces its code:
   `const Vec &sh = ...`: none matches (StepSimple 242..323 diff lines against 400 before, Tick
   271..2121 against 211, label names included). The target copies the offset into one temporary per call site and reads
   it back through a pointer; the C++ build adds a second one.
+  Its C regions still go through the C view `ShadowBillboard` (types/ShadowBillboard.h) of the
+  object that the C++ part declares as clPlayCamera; car.cpp, KartEffectFadeTransit.cpp and
+  ISESlot.cpp keep hand-written declarations or a cast because of it. Tried 12-27 18:10Z (lane 1):
+  `struct clPlayCamera *` in the C regions (mode = owner, level = multiView, smoothedMtx = mtx,
+  camMtx = view.m, spinFlash/tiltStep/tilt = PCSpin, effectLevel = courseCamWeight, SBShake =
+  PCShake) builds as far as `sb->src`: clPlayCamera::src is a KartMovement *, which the C regions
+  cannot see (C++ only), where the view has its own ShadowBillboardSrc. Merging the two needs the
+  file built as C++ (above) or a C-visible KartMovement.
 - Scene3D.c (clCamera): as C++, `Vec v = s_cameraOrigin` (file-scope const) becomes float loads
   instead of the target's word copy (CObj_ProjectPoint, ~clCamera) and the data stops matching.
 - clGame.c is clGame.cpp since 12-27: compiled whole as C++ it matches once the card-name check's

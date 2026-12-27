@@ -121,7 +121,9 @@ static inline void updateMatrices(clRBShootingStar *o, int &i) {
 /* fakematch (byte offset): the sparkles are walked by a byte offset kept
  * beside the index.
  * natural: updateParticle(&o->particles[k]). 12-27, lane 2: that, and the
- * pointer taken in the loop, change Update by 14 lines. */
+ * pointer taken in the loop, change Update by 14 lines. 12-27, lane 1:
+ * updateParticle's body written in the loop with o->particles[k] at every
+ * use is 87 lines off. */
 static inline void updateBillboards(clRBShootingStar *o) {
     int k;
     StarSparkle *q;

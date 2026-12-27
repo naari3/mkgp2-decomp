@@ -24,7 +24,7 @@ extern "C" { clMnSetting *g_mnSetting; }
  * clMnBackTask.cpp's. ASSUMED: this file defines them; by link order
  * UISeHelpers.c, clFloatCntSchedule.cpp or the head of clMnBackTask.cpp
  * could as well. */
-/* Fade length of the card menus (clMnCardT01, the two *FadeLength units, CardPrintFlow). */
+/* Fade length of the card menus (clMnCardT01, the two *FadeLength units, clRsCard). */
 extern const int g_mnFadeFrames = 120;
 /* The name camera's timers (clEzNamCam2.cpp), in frames: the menu's time
  * (the short one without a camera or with the camera off),

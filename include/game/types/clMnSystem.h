@@ -35,7 +35,7 @@ void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);
 #include "game/clGame.h"
 #include "game/BootDispatcher.h"
-void DemoFlow_ResetTwoFlags(void);
+#include "game/main.h"
 #include "game/Backup.h"
 clSceneInterface *clCSSceneAttract_Create(void);
 clMnSystem01 *clMnSystem01_Create(void);

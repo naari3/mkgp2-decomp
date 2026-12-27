@@ -7,7 +7,7 @@
  *    clEnemyHitNormal, the names come from the RTTI records), each with a
  *    4x4 rotation/translation pair and a frame timer, and the manager that
  *    owns one of each and plays the posture an item hit asks for;
- *  - the waypoint behaviour that queues {waypoint, duration} steps in a
+ *  - DriveBehavior, which queues the {item, duration} steps of an item hit in a
  *    std::deque (the MSL deque/cdeque members at the end of .text).
  *
  * Until 2026-12-01 this was 15 units (DriveBehavior_HandleWpType.c ..
@@ -681,11 +681,11 @@ DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(
     EnemyItemTable_Get();
     direction = 0;
     itemLocked = 0;
-    flag15 = 0;
+    noSpin = 0;
     speedScale = 0.0f;
     speedFactor = 1.0f;
     acceleration = g_enemyDriveType34Accel;
-    waypoint = 0;
+    item = 0;
     remaining = 0;
     mtx.Identity();
 }
@@ -694,33 +694,33 @@ DriveBehavior::~DriveBehavior() { EnemyItemTable_Release(); }
 
 void DriveBehavior::Update() {
     mtx.Identity();
-    HandleWpType(waypoint);
+    ApplyDriveType(item);
     if (remaining > 0) {
         --remaining;
         if (remaining <= 0) {
             queue.pop_front();
             if (queue.size() == 0) {
                 remaining = 0;
-                waypoint = 0;
+                item = 0;
             } else {
                 remaining = queue.front().duration;
-                waypoint = queue.front().waypoint;
-                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), waypoint)) {
-                case 3:
-                case 4:
+                item = queue.front().item;
+                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
+                case DRIVE_WEAVE:
+                case DRIVE_WEAVE_B:
                     direction = 1;
                     speedScale = 0.0f;
                     acceleration = g_enemyDriveType34Accel;
                     break;
-                case 5:
+                case DRIVE_VEER_20:
                     speedScale = g_enemyDriveType5Speed;
                     break;
-                case 6:
+                case DRIVE_VEER_40:
                     speedScale = g_enemyDriveType6Speed;
                     break;
-                case 10:
+                case DRIVE_SHRINK:
                     break;
-                case 11:
+                case DRIVE_SQUASH:
                     phase = 0.0f;
                     break;
                 }
@@ -733,7 +733,7 @@ DriveMtx *DriveBehavior::GetMatrix() { return &mtx; }
 
 unsigned char DriveBehavior::IsItemLocked() { return itemLocked; }
 
-unsigned char DriveBehavior::GetWpType9Flag() { return flag15; }
+unsigned char DriveBehavior::IsNoSpin() { return noSpin; }
 
 float DriveBehavior::GetSpeedScale() { return speedScale; }
 
@@ -743,49 +743,49 @@ float DriveBehavior::GetSpeedFactor() { return speedFactor; }
 
 unsigned char DriveBehavior::ShouldSpin() { return spin; }
 
-void DriveBehavior::QueueItemReaction(int wp) {
+void DriveBehavior::QueueItemReaction(int id) {
     DriveStep q;
     DriveStep p;
 
-    if (waypoint != 0) {
+    if (item != 0) {
         remaining = 0;
-        waypoint = 0;
+        item = 0;
         queue.clear();
     }
-    if (remaining <= 0 && waypoint == 0) {
-        switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), wp)) {
-        case 3:
-        case 4:
+    if (remaining <= 0 && item == 0) {
+        switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), id)) {
+        case DRIVE_WEAVE:
+        case DRIVE_WEAVE_B:
             direction = 1;
             speedScale = 0.0f;
             acceleration = g_enemyDriveType34Accel;
             break;
-        case 5:
+        case DRIVE_VEER_20:
             speedScale = g_enemyDriveType5Speed;
             break;
-        case 6:
+        case DRIVE_VEER_40:
             speedScale = g_enemyDriveType6Speed;
             break;
-        case 11:
+        case DRIVE_SQUASH:
             phase = 0.0f;
             break;
-        case 10:
+        case DRIVE_SHRINK:
             break;
         }
-        p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), wp);
-        p.waypoint = wp;
+        p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), id);
+        p.item = id;
         queue.push_front(p);
-        q.duration = kEnemyPostureDurations[EnemyItemTable_GetPosture(EnemyItemTable_Get(), wp)];
-        q.waypoint = 0;
+        q.duration = kEnemyPostureDurations[EnemyItemTable_GetPosture(EnemyItemTable_Get(), id)];
+        q.item = 0;
         queue.push_front(q);
         remaining = q.duration;
-        waypoint = q.waypoint;
+        item = q.item;
     }
 }
 
 static inline float DriveWave(float phase) { return sin(3.1415927f * phase); }
 
-void DriveBehavior::HandleWpType(int waypoint) {
+void DriveBehavior::ApplyDriveType(int item) {
     float speed;
     float acceleration;
     float limit;
@@ -794,8 +794,8 @@ void DriveBehavior::HandleWpType(int waypoint) {
     speed = 0.0f;
     limit = g_enemyWeaveLimit;
     step = g_enemyWeaveStep;
-    switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), waypoint)) {
-    case 3: {
+    switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
+    case DRIVE_WEAVE: {
         float current = speedScale;
         if (current > limit) {
             direction = -1;
@@ -806,7 +806,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
         speed = step * direction + speedScale;
         break;
     }
-    case 4: {
+    case DRIVE_WEAVE_B: {
         float current = speedScale;
         if (current > limit) {
             direction = -1;
@@ -817,13 +817,13 @@ void DriveBehavior::HandleWpType(int waypoint) {
         speed = step * direction + speedScale;
         break;
     }
-    case 5:
+    case DRIVE_VEER_20:
         speed = g_enemyDriveType5Speed;
         break;
-    case 6:
+    case DRIVE_VEER_40:
         speed = g_enemyDriveType6Speed;
         break;
-    case 7: {
+    case DRIVE_WEAVE_KEEP: {
         float current = speedScale;
         if (current > limit) {
             direction = -1;
@@ -834,18 +834,18 @@ void DriveBehavior::HandleWpType(int waypoint) {
         speed = step * direction + speedScale;
         break;
     }
-    case 8:
+    case DRIVE_ITEM_LOCK:
         itemLocked = 1;
         break;
-    case 9:
-        flag15 = 1;
+    case DRIVE_NO_SPIN:
+        noSpin = 1;
         break;
-    case 10:
+    case DRIVE_SHRINK:
         mtx.m[0][0] = 0.75f;
         mtx.m[1][1] = 0.75f;
         mtx.m[2][2] = 0.75f;
         break;
-    case 11: {
+    case DRIVE_SQUASH: {
         float wave;
         float first;
         phase += 0.008333334f;
@@ -860,7 +860,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
         mtx.m[1][1] = wave;
         break;
     }
-    case 12:
+    case DRIVE_SPIN:
         if (!spin) {
             spin = 1;
         }
@@ -868,7 +868,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
     default:
         direction = 0;
         itemLocked = 0;
-        flag15 = 0;
+        noSpin = 0;
         speedScale = 0.0f;
         this->acceleration = g_enemyDriveType34Accel;
         if (spin) {
@@ -878,7 +878,7 @@ void DriveBehavior::HandleWpType(int waypoint) {
     }
     speedScale = speed;
     this->acceleration = acceleration;
-    speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), waypoint);
+    speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), item);
 }
 
 /* ------------------------------------------------------------------------ */

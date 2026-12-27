@@ -162,6 +162,8 @@ extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/MathLib.h"
 #include "game/shadow.h"
 #ifdef __MWERKS__
+/* by value: MWCC passes a struct argument by address, so this matches the
+ * definition in DrawEffectPool.cpp (const MgrVec *) and keeps the calls as written */
 void VfxSlotMgr_Update(struct Vec eye, struct Vec target);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md.
@@ -737,8 +739,6 @@ public:
 
 extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type);
 
-
-void *operator new(size_t);
 
 
 /* clACamera: the 3D scene that plays its camera animation. */

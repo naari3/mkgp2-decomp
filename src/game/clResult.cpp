@@ -3,11 +3,12 @@
 #include "game/ItemDisplay.h"
 #include "game/types/clResult.h"
 #include "game/types/InputState.h"
+#include "game/clMnLabel.h"
 extern "C" {
 void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_ReleaseAll(); void SpriteSystem_End(int); void CardSession_Step();
 #include "game/clFlowItem.h"
 void CupRoundTable_Destroy(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
-void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
+void clMnSetting_Destroy(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
 void FlashFx_Destroy(); void PreviewLight_Release(); void CardName_ReleaseTexture(); void TaPassword_ClearSavedText();
 #include "game/PlayStats.h"
 }

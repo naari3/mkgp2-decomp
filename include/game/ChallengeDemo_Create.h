@@ -5,13 +5,13 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-struct FlowObject;
+struct clJobRunner;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct FlowObject *ChallengeDemo_Create(void);
+struct clJobRunner *ChallengeDemo_Create(void);
 
 #ifdef __cplusplus
 }

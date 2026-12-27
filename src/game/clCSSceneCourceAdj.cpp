@@ -18,7 +18,7 @@ void GXDrawDone();
 /* sysdolphin state functions: no header in include/ declares them */
 void HSD_StateInvalidate(int);
 }
-#include "game/Scene_8015B790_private.h"
+#include "game/clCSSceneCourceAdjPrivate.h"
 
 extern "C" {
 struct InputManager;

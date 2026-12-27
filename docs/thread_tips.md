@@ -13727,3 +13727,62 @@ not.
 Units with their own teSingleton template (car.cpp, RankLog.cpp) define
 TESINGLETON_OWN before RankLog.h / TransitionEffect.h, which then only
 forward-declare the class.
+
+## A type name out of order can mean two files (12-27, fable thread)
+
+clMnPopup.cpp needed a data_order entry: "clMnTaskManager" stood before its
+base's name, with 4 zero bytes in front, and the next unit's .rodata had to
+be forced to 4-byte alignment. No arrangement of one file gave that. All
+three are the marks of a file boundary at 0x803C2548:
+
+- An 8-aligned string after a gap that 4-byte alignment does not explain is
+  the start of a file's .rodata.
+- The next unit's section then does not start 8-aligned: its functions belong
+  to the same file (here clMnTaskManager and clMnTaskInterface, 6 functions
+  in one deferred file, whose tables, records and names then come out in the
+  target's order).
+- The first half must not keep the type names it also makes. The linker
+  drops an unused string only from a unit without a pooled constant section
+  (`...rodata.0` in the relocations). In the merged unit three text getters
+  used the pool and every other function addressed its strings one by one, so
+  those getters and their tables are a file too (clMnPopupText.cpp).
+
+So where a unit mixes pooled and single-string functions, or a `#align4` key
+stands in tools/extab_user_renames.json, look for a wrong file boundary
+before the source. Left with that key: csSceneCoinMilage, clCGameDemoDK,
+clRsContinue, DbgMenu, GameMode_TitleSelect.
+
+## clRsCard.cpp and CardPrintFlow.cpp joined (12-27, fable thread)
+
+clRsContinue.cpp's .rodata and .data started at 4-byte boundaries
+(0x803EFE3C, 0x804EEE84): the first name, base list and table there were
+clRsCardT1's, whose functions sat in clRsCard.cpp and CardPrintFlow.cpp. The
+three open points of the earlier tries go away with two changes:
+
+- `-inline deferred,noauto -sym on` and the functions last address first. The
+  type records, base lists and names, written by hand until now, come from
+  the compiler, with real `dynamic_cast`s; the page pointers are ordinary
+  dynamic initialisers. The hand-written copies were also what made the
+  linker keep the weak list functions' extab.
+- A deferred file writes one class before it generates any function: the last
+  class whose key function it defines. Its names come in front of the
+  function strings, everybody else's behind them. The target has only
+  "clSceneInterface" there, so the original file ended with one more scene
+  class, which the linker dropped with its name. A stand-in for it
+  (clDroppedScene, FAKEMATCH) gives the order, and its use of 1.0f gives the
+  literal pool's (that replaced the ASSUMED helper ShowFullSize).
+
+The same sign elsewhere: a base class's name alone in front of the function
+strings, its derived class's name behind them.
+
+Not solved: clRsCardT1::Finish follows the static initialiser. As an inline of
+its header it gets a .text section of its own (-sym on), which comes out in
+front of the initialiser; that one joins the section of the function generated
+last (a std::vector<KeyGroup> helper here). It stays in clRsContinue.cpp.
+
+How to list such units: every section start in config/GNLJ82/splits.txt that
+is not 8-aligned and does not follow an autodata file. That gave
+PreloadItemResources.c + PreloadEffectResources.c too (one file since 12-27;
+its DATA_ALIGN4_TUS entry in configure.py is gone) and main.cpp (the scene
+table, main() and GameMode_TitleSelect.cpp: four files before 12-27). An 8-byte
+.sbss slot no file defined, next to such a file, was main.cpp's as well.

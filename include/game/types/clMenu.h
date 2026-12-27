@@ -6,7 +6,7 @@
 /* One row of the debug sequence menu: the same table the flow dispatcher
  * runs (FlowEntry), seen with the flag that hides a row. */
 typedef struct MenuEntry {
-    /* 0x0 */ struct FlowObject *(*create)(void);
+    /* 0x0 */ struct clJobRunner *(*create)(void);
     /* 0x4 */ const char *name;
     /* 0x8 */ unsigned char pad8;
     /* 0x9 */ unsigned char hidden;

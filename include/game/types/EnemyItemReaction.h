@@ -8,7 +8,7 @@ typedef struct EnemyItemReaction {
     int cooldown;
     float driveParam;
     int reaction;    /* 1 = confirm only, 2 = cancel held item */
-    int driveType;   /* DriveBehavior waypoint type */
+    int driveType;   /* enum EnemyDriveType (EnemyItemTable.h) */
     int pushBack;
     int effectKind;
 } EnemyItemReaction;

@@ -20,7 +20,7 @@
 #include "game/CSParts.h"
 #include "game/DemoKartScene.h"
 #include "game/singleton.h"
-#include "game/Scene_8016234CPrivate.h"
+#include "game/clCSSceneNextRacePrivate.h"
 
 #include "game/speed_curves.h"
 

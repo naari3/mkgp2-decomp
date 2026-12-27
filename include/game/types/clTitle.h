@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLTITLE_H
 #define GAME_TYPES_CLTITLE_H
 
-/* One of the three game modes of GameMode_TitleSelect.cpp, which includes
+/* One of the three game modes of main.cpp, which includes
  * this file after its helpers (input_state, DEMOPuts, ...). Every function
  * here goes to this file's own .text under -sym on. */
 
@@ -20,7 +20,7 @@ struct clTitle : clJobRunner {
     clTitle() : counter(0) {}
 };
 
-extern "C" clTitle *GameMode_Title_Ctor(void)
+extern "C" clJobRunner *GameMode_Title_Ctor(void)
 {
     return new clTitle;
 }

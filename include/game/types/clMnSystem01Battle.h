@@ -21,16 +21,13 @@
 
 #include "game/types/InputState.h"
 
+#include "game/clMnLabel.h"
 extern "C" {
 extern void *teSingleton_clMenuInput_vtable_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 #include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *fmt, ...);
 #include "game/PCBCheck.h"
-void clMnLabelManager_Update(void);
-void clMnLabelManager_Free(void);
-void clMnLabelManager_Load(int layer);
-int clMnLabel_Add(int cur);
 clMnTaskInterface *clMnBackTask_Create(int id);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"

@@ -82,7 +82,7 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 }
 /* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
  * (CourseIcon *), so this file keeps a void * view and cannot include
- * SpriteHandle.h (PreloadResource and ResCtrl_Clear below come from it too). */
+ * SpriteHandle.h (PreloadResource below comes from it too). */
 extern "C" {
 }
 #include "game/clFlowCourse_Update_private.h"
@@ -258,10 +258,9 @@ extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcCla
  * file's CourseRecvSlot * view of PcbSlot_GetByIndex. */
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 #include "game/Debug.h"
-/* SpriteHandle.h's functions; see the SpriteHandle_DrawOnce note at the top */
+/* from SpriteHandle.h, which this file cannot include (see the note at the top) */
 unsigned char PreloadResource(int id);
 #include "game/clGame.h"
-/* (SpriteHandle.h, as above) */
 #include "game/CourseUiTables.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"

@@ -184,7 +184,7 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 
 #include "game/clCSOrgKartModel.h"
-void __assert(const char*, int, const char*);
+#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 }
 static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)

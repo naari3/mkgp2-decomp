@@ -20,6 +20,7 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
+/* for the inline clMenuNode destructor in FlowGpPleaseNodes.h, which passes its void * sprite */
 void Sprite_Destroy(void *, int);
 #include "game/CardReward.h"
 

@@ -1,5 +1,5 @@
-#ifndef SCENE_8015B790_PRIVATE_H
-#define SCENE_8015B790_PRIVATE_H
+#ifndef GAME_CLCSSCENECOURCEADJPRIVATE_H
+#define GAME_CLCSSCENECOURCEADJPRIVATE_H
 /* Debug model viewer: select a resource and adjust rotation/camera. */
 #include "game/types/clInputInterface.h"
 struct CourseAdjModelEntry { const char *res; float scale; int icon; float iconScale; float field10, field14, field18, pad_1C; float iconY; };

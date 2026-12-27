@@ -289,4 +289,7 @@ void clRsContinueBT::Finish(int route) {
     }
 }
 
+/* The code of this function follows clRsCard.cpp's static initialiser, so it
+ * belongs to this file or to a header's inline copy; as an inline of
+ * types/clRsCardT1.h it came out in front of the initialiser. */
 void clRsCardT1::Finish() { delete this; }

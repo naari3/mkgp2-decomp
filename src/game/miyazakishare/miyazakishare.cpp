@@ -582,11 +582,11 @@ extern void GXSetTevOrder(int stage, int coord, int map, int color);
 extern void GXSetTevOp(int stage, int mode);
 extern void GXSetZMode(int enable, int func, int update);
 extern void GXSetBlendMode(int type, int src, int dst, int op);
-#include "game/types/mtx_fns.h"
 extern void GXSetCurrentMtx(int id);
 extern void GXLoadPosMtxImm(float m[3][4], int id);
 extern void GXBegin(int prim, int fmt, int n);
-extern void HSD_StateInvalidate(int mask);
+#include "game/types/mtx_fns.h"
+#include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
 static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = x;

@@ -28,6 +28,23 @@ enum EnemyPosture {
     POSTURE_COUNT = 11
 };
 
+/* EnemyItemTable_GetDriveType: what DriveBehavior does while a hit by the
+ * item plays (clEnemyHitPosture.cpp). The weaves swing the yaw bias between
+ * +-g_enemyWeaveLimit; the veers hold it at 20 or 40 degrees. */
+enum EnemyDriveType {
+    DRIVE_NONE = 0,
+    DRIVE_WEAVE = 3,
+    DRIVE_WEAVE_B = 4,      /* the same as DRIVE_WEAVE */
+    DRIVE_VEER_20 = 5,
+    DRIVE_VEER_40 = 6,
+    DRIVE_WEAVE_KEEP = 7,   /* a weave that keeps the current direction */
+    DRIVE_ITEM_LOCK = 8,    /* DriveBehavior::IsItemLocked */
+    DRIVE_NO_SPIN = 9,      /* DriveBehavior::IsNoSpin */
+    DRIVE_SHRINK = 10,      /* the posture matrix scaled to 0.75 */
+    DRIVE_SQUASH = 11,      /* the posture matrix squashed and stretched in turn */
+    DRIVE_SPIN = 12         /* DriveBehavior::ShouldSpin */
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -194,14 +194,12 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     }
 }
 
-/* ---- FlowDispatcher_Dtor.cpp ---- */
 #include "game/MemoryManager_Alloc.h"
 
-#include "game/types/FlowObject.h"
+#include "game/types/clJobRunner.h"
 
 #include "game/types/FlowDispatcher.h"
 
-/* 0x8002C554, linked as FlowDispatcher_Dtor (main.c calls it by that name). */
 FlowDispatcher::~FlowDispatcher()
 {
     if (current != 0) {
@@ -221,7 +219,7 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/BootDispatcher.h"
 #include "game/Scene_Draw.h"
-int Scene_Update(FlowObject *);
+int Scene_Update(clJobRunner *);
 #include "dolphin/gx/GXManage.h"
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
@@ -343,7 +341,7 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     currentIndex = start;
     DebugPrintf(s_applicationLabel);
     HeapStats_DumpForTag(g_emptyLabel, 0);
-    menu = (FlowObject *)new clMenu((MenuEntry *)entries);
+    menu = (clJobRunner *)new clMenu((MenuEntry *)entries);
     if (start == -4) {
         current = menu;
     } else {
