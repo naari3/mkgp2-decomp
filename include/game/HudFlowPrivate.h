@@ -5,11 +5,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/GameIds.h"
 #include "game/types/clSceneInterface.h"
-struct HudRoot {
-    HudRoot(); ~HudRoot();
-    void *vptr; int pad_4; void *hostVptr; int pad_C;
-    int state; clSceneInterface *child;
-};
 #include "game/types/RoundResult.h"
 #include "game/types/clGameOver.h"
 extern "C" {
@@ -17,8 +12,11 @@ extern "C" {
 extern unsigned char g_continueChosen;
 #include "game/types/FlashFx.h"
 
-clSceneInterface *clCSSceneAccolade_Create(); clSceneInterface *clCSSceneGetTitle_Create(); clSceneInterface *clCSSceneCoinMilage_Create(); clSceneInterface *clCSSceneGetRace_Create(); clSceneInterface *clRsContinueGP_Create(); clSceneInterface *clCSSceneEnding_Create(int);
-void SetTableVariant(int); unsigned char has_title_changed();
+#include "game/clCSSceneCreators.h"
+#include "game/AIItemSlot.h"
+/* resultscene_nm1.cpp returns an int; its callers here take the result as a
+ * byte, as the target compares it. */
+unsigned char has_title_changed();
 #include "game/MemoryManager_Alloc.h"
 }
 /* The result screens' music: the system-select stream, started at its
