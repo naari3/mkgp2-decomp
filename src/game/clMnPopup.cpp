@@ -1,5 +1,3 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /*
  * Message popups (0x80202F54..0x802041C4): clMnPopup, clMnPopupCoin and the
  * popup service (clMnPopupManager::free/load and the open/close/update/draw

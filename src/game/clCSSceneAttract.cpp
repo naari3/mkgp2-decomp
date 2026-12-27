@@ -1,5 +1,3 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /*
  * 0x8014D540..0x80157F1C (from 0x80157940 the <list> code the compiler
  * generates for the scene cache): clCSSceneAttract, the attract (demo loop) scene,
@@ -498,7 +496,6 @@ extern "C" {
 
 }
 
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clCSSceneAttract.h"
@@ -3826,7 +3823,10 @@ extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(voi
     Frame_UpdatePerFrameState();
     return new clCSPartsExplain;
 }
-clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
+/* mode picks the first page; variant is an int passed as a pointer: the
+ * Sales2 start page, -1 = wait (mode 1), the Rogo2 logo (mode 2) or the demo
+ * (mode 5). */
+clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
 {
     g_attractScene = this;
     loopCount = 0;
@@ -3861,10 +3861,10 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     case 1:
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
-        scene = new clCSPartsSales2(1, (int)arg);
+        scene = new clCSPartsSales2(1, (int)variant);
         break;
     case 2:
-        scene = new clCSPartsRogo2((int)arg, 2);
+        scene = new clCSPartsRogo2((int)variant, 2);
         break;
     case 3:
         Frame_PostDrawOverlay();
@@ -3877,7 +3877,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
         scene = new clCSPartsNamcam2;
         break;
     case 5:
-        scene = (clTaskInterface *)clCSPartsPlayDemo_Create((int)arg);
+        scene = (clTaskInterface *)clCSPartsPlayDemo_Create((int)variant);
         break;
     case 6:
         scene = clCSPartsExplain_Create();

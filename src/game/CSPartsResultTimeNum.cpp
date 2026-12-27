@@ -2,12 +2,13 @@
 #include "game/types/CSAnimKey.h"
 C_REGION_BEGIN
 /*
- * 0x80144258..0x80144430: clCSPartsResultTimeNum, a two-model digit part on
- * the result screen built from one resource id.
+ * 0x80144258..0x80144430: clCSPartsResultTimeNum, one character of the
+ * time on the time-attack result board (clCSResultTA::digits): the sprite
+ * res held on screen, and a copy over it whose alpha pulses in a 40-frame
+ * loop.
  */
 C_REGION_END
 
-#define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"
 
 static const CSAnimKey kTimeNumShowKeys[1] = {

@@ -207,7 +207,7 @@ static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
 
 void TaPassword_Build(const unsigned short *name, int chara, int kart,
                  int ccClass, int cup, int longRound, int reverse, unsigned int coins,
-                 unsigned char a, unsigned char b, unsigned char c,
+                 unsigned char title, unsigned char titleParam, unsigned char titleName,
                  unsigned char saveBackup, float time) {
     unsigned int seed;
     int i;
@@ -234,9 +234,9 @@ void TaPassword_Build(const unsigned short *name, int chara, int kart,
     WriteField(17, (unsigned char)((coins & 0x10000u) >> 16));
     WriteField(18, (unsigned char)(coins >> 8));
     WriteField(19, (unsigned char)coins);
-    WriteField(20, a);
-    WriteField(21, b);
-    WriteField(22, c);
+    WriteField(20, title);
+    WriteField(21, titleParam);
+    WriteField(22, titleName);
     WriteField(25, (unsigned char)(seed & 8));
     WriteField(26, (unsigned char)(seed & 0x30));
     WriteField(27, (unsigned char)(seed & 0xC0));

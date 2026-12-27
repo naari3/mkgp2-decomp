@@ -135,7 +135,6 @@ extern void DebugPrintf(const char *fmt, ...);
 extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
-#define CLCSSCENEENDING_INLINE_CTOR
 #include "game/types/clCSSceneEnding.h"
 
 extern "C" {
@@ -773,10 +772,8 @@ static inline void Fade_Update(ResultFade *f) {
 
 /* Keep the primary destructor in the first group. The later group also needs
  * this body available for the original member-destructor inline expansion. */
-#ifdef RESULTSCENE_INLINE_SPRITE_HOLDER
 inline SpriteHolder::~SpriteHolder() throw() {
     delete (Sprite *)s;
 }
-#endif
 
 #endif

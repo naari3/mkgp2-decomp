@@ -41,7 +41,8 @@ void CoinRows_DrawTimed();
 #include "game/TransitionEffect.h"
 #include "game/ItemSelect.h"
 #include "sysdolphin/baselib/lobj.h"
-void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
+void DebugDraw_ScreenFill(clCamera *scene, int r, int g, int b, int a, int additive,
+                          float depth);
 }
 
 #include "game/singleton/ItemBoxManager.h"
@@ -63,7 +64,8 @@ float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, in
 unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ThinkBoxCreate.h"
-PathCheckpoint *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
+PathCheckpoint *Path_LookupCheckpointOffset(struct PathManager *path, int kartIndex,
+                                            int offsetDelta);
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
 void PathManager_UpdateAll(struct PathManager *);
@@ -72,8 +74,8 @@ void Jyugemu_ReverseFlag_Tick(void *);
 #include "game/ISESlot.h"
 
 int GetKartSlotCharId(int);
-void RaceResult_StoreLatest(int, int, float, float);
-int RaceResult_InsertSortedRank(int, int, float, float);
+void RaceResult_StoreLatest(int charId, int pos, float score, float time);
+int RaceResult_InsertSortedRank(int charId, int pos, float score, float time);
 #include "game/CObjLineBuffer.h"
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void CoinSystem_TimedUpdate();
@@ -124,13 +126,13 @@ void HSD_FObjForceLinearInterp(int);
 void SetLocalPcbRole(int);
 void RankSlot_ResetAll();
 void RaceScene_ClearPlayerSlotPointers();
-void CourseData_GetOrCreate(int, int, int);
-void CoinSystem_Init(int, int);
+void CourseData_GetOrCreate(int cup, int longRound, int reverse);
+void CoinSystem_Init(int table, int mode);
 float GetCourseStartYaw();
 struct KartDriver;
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
-struct KartModelFiles *GetKartModelNameEntry(int, int);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int kart);
 float GetCourseFarPlane();
 
 void AutoDrivePath_Load();

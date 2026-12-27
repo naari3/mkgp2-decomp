@@ -222,7 +222,7 @@ void clEnemyFace::Draw() {
     }
 }
 
-void clEnemyFace::Enable(int on) {
+void clEnemyFace::Start(int delay) {
     if (state < 2) {
         state = 2;
     }

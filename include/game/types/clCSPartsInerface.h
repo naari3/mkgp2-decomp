@@ -17,9 +17,6 @@
  *                           emits the vtable and the slots weak
  *                           (clCSPartsPedal.cpp, clCSSceneTest.cpp,
  *                           clCSSceneCardBrowse.cpp).
- *   CLCSPARTS_EXTERN_DTOR   the destructor is out of line, so the unit
- *                           emits neither the vtable nor the dtor
- *                           (clCSSceneAccoladeTA_types.h users).
  *   CLCSPARTS_NO_CTOR       no inline constructor; the unit defines its own
  *                           (clCSPartsChallenge.cpp builds it from its .sdata2 labels).
  */
@@ -40,11 +37,7 @@ struct clCSPartsInerface {
 #else
     clCSPartsInerface();
 #endif
-#ifdef CLCSPARTS_EXTERN_DTOR
-    virtual ~clCSPartsInerface();
-#else
     virtual ~clCSPartsInerface() {}
-#endif
 #ifdef CLCSPARTS_INLINE_SLOTS
     virtual void Start() {}
     virtual void Close() {}

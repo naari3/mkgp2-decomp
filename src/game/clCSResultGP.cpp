@@ -9,7 +9,7 @@
 #include "game/CSParts.h"
 #include "game/types/clCSKartModel.h"
 
-/* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
+/* clCSPartsGoal, included without CLYTASK_CLASS_DELETE: this unit's
  * `new` must see no class operator delete, or the constructor's EH cleanup
  * calls a weak clCTaskInterface::operator delete the target does not have. */
 #include "game/types/clCSPartsGoal.h"
@@ -33,18 +33,18 @@ void clCSResultGP::DrawModels() {
 }
 
 void clCSResultGP::Draw() {
-    if (countText != 0) {
-        if (countText->CanDraw()) {
-            countText->Draw();
+    if (goal != 0) {
+        if (goal->CanDraw()) {
+            goal->Draw();
         }
     }
 }
 
 void clCSResultGP::Update() {
     int i;
-    if (this->countText != 0 && this->countText->finishState >= 2) {
-        this->countText->Finish();
-        this->countText = 0;
+    if (this->goal != 0 && this->goal->finishState >= 2) {
+        this->goal->Finish();
+        this->goal = 0;
     }
     if (this->on) {
         for (i = 0; i < 6; i++) {
@@ -165,18 +165,18 @@ void clCSResultGP::Update() {
             }
         }
     }
-    this->gauge->Update();
-    this->gauge->Draw();
-    if (this->countText != 0 && this->countText->CanUpdate()) {
-        this->countText->Update();
+    this->rank->Update();
+    this->rank->Draw();
+    if (this->goal != 0 && this->goal->CanUpdate()) {
+        this->goal->Update();
     }
     this->t += 1.0f;
 }
 
 clCSResultGP::~clCSResultGP() {
     int i;
-    if (countText != 0) countText->Finish();
-    delete gauge;
+    if (goal != 0) goal->Finish();
+    delete rank;
     for (i = 0; i < 6; i++) {
         if (e[i].obj != 0) delete e[i].obj;
     }
@@ -186,10 +186,10 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
     t = 0.0f;
-    countText = new clCSPartsGoal(ly, 0);
-    gauge = new clCSPartsResultRank;
-    gauge->SetLayer(ly);
-    gauge->Start();
+    goal = new clCSPartsGoal(ly, 0);
+    rank = new clCSPartsResultRank;
+    rank->SetLayer(ly);
+    rank->Start();
     unused28 = 0;
     for (i = 0; i < 6; i++) {
         e[i].phase = clCSResultGPEntry::PHASE_NONE;

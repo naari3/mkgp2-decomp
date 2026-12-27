@@ -22,7 +22,6 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
 
 typedef float Mtx[3][4];
 #include "game/types/Vec.h"
-#define TEXTMANAGER_EXTERN_CTOR
 #define RESCTRL_EXTERN_DTOR
 #include "game/types/TextManager.h"
 

@@ -8,7 +8,6 @@
 /* The scene classes under their real names; the inline clACamera dtor makes
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
-#define DEMO_SCENE_INLINE_DTOR
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"

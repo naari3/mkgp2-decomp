@@ -11,9 +11,7 @@
  * does not return this) fills the fields. Where a unit needs it out of line
  * (new[], arrays) the weak copy is __ct__11TextManagerFv (kept from
  * clCSResultChallenge), which tools/extab_user_renames.json maps
- * __ct__11TextManagerFv to. Units whose copy the linker must not see
- * (they were built against an out-of-line declaration) define
- * TEXTMANAGER_EXTERN_CTOR. Some units still spell the class TexMgr /
+ * __ct__11TextManagerFv to. Some units still spell the class TexMgr /
  * TextSprite / ...Text, with a constructor mapped to TexMgr_Init.
  *
  * The empty destructor is inline; units that use it emit a weak copy
@@ -43,11 +41,7 @@ struct TextManager {
     int mode;                   /* 0x228 0 or 1 */
     float advance;              /* 0x22C extra advance per glyph */
 #ifdef __cplusplus
-#ifdef TEXTMANAGER_EXTERN_CTOR
-    TextManager();
-#else
     TextManager() { TexMgr_Init(this); }
-#endif
 #if defined(TEXTMANAGER_EXTERN_DTOR) || defined(TEXTMANAGER_STRINGNODE_DTOR)
     ~TextManager();
 #else

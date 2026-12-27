@@ -8,7 +8,6 @@
 #include "game/types/CSAnimKey.h"
 #include "game/types/SelSlot.h"
 
-#define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"
 
 #include "game/speed_curves.h"

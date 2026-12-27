@@ -6,10 +6,6 @@
  * cabinet slot, on the battle continue / next race screens; they wait on it
  * until no slot is still flagged. game/clCSPartsContPlayerBT.cpp.
  */
-/* No weak copy of the base destructor in the units that only use it. */
-#ifndef GAME_TYPES_CLCSPARTSINERFACE_H
-#define CLCSPARTS_EXTERN_DTOR
-#endif
 #include "game/types/clCSPartsInerface.h"
 
 struct SlotIcon;

@@ -176,7 +176,7 @@ void clRnkDisp::Draw() {
         return;
     }
 }
-void clRnkDisp::Finish() {
+void clRnkDisp::Start(int delay) {
     if (state < STATE_SPIN_OUT) {
         hideTimer = 1;
     }

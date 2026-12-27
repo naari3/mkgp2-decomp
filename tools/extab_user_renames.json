@@ -1042,7 +1042,7 @@
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@724": "active:lbl_803BFF08"
+    "@730": "active:lbl_803BFF08"
   },
   "src/game/clMnSetting.cpp": {
     "__nw__FUl": "Alloc",
@@ -2273,7 +2273,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
-    "__ct__12SetupReceiptFi": "CardEntry_ctor",
+    "__ct__9CardEntryFUc": "CardEntry_ctor",
     "__ct__9NameEntryFi": "NameEntry_ctor",
     "Draw__9NameEntryFv": "NameEntry_Draw",
     "Update__9NameEntryFv": "NameEntry_Update",
@@ -4094,10 +4094,7 @@
     "Set__14clFloatCounterFffs": "Tween_Set",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "japaneseLabels": "lbl_804EE7FC",
-    "__vt__36clCounterInterface$609clNameDisp_cpp": "clCounterInterface_vtable_804EE898",
-    "__vt__27clCounter$610clNameDisp_cpp": "__vt__8clNoDisp"
+    "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/clRecDisp.cpp": {
     "CreateHandle__7ResCtrlFi": "SpriteHandle_CreateDefault",

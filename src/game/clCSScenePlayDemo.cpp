@@ -1,4 +1,3 @@
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/KartModelFiles.h"
 #include "game/types/clEnemyParam.h"
 #include "game/types/clDrawManager.h"

@@ -379,11 +379,8 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     return 1;
 }
 
-/* Assembly-grounded v1 unpack view; unknown player fields stay opaque. */
-
-
-/* Sizes are the actual symbols.txt string extents, not guessed SDA hints. */
-
+/* card_unpack_v1 decodes a version-0 card (CARDVER_LEGACY_0, the
+ * g_cardFieldsV0 schema; see the dispatcher below), whatever its name says. */
 u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
 {
     u32 locale = 0;

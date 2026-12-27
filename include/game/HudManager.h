@@ -11,7 +11,7 @@ extern "C++" {
 #include "game/types/clCTaskManager.h"
 }
 
-#include "game/types/HudPart.h"
+#include "game/types/clCDispInterface.h"
 
 /* The part slots (HudManager::parts, RegisterOverlay's kind), named after
  * the display CreatePart makes for them. The UNUSED slots get no part in
@@ -49,18 +49,19 @@ struct HudManager {
     int warnSecond;
     struct PathManager *path; /* HUD_Init's argument; the course and mirror
                                * displays are pointed at it */
-    HudPart *parts[HUD_PART_COUNT];
+    clCDispInterface *parts[HUD_PART_COUNT];
     int lap;
     float timeLeft;
     float bestLapTime; /* SetBestLapTime; no reader in this build */
     float lapTime;
     int style;
-    HudPart *CreatePart(int idx, unsigned char force);
+    clCDispInterface *CreatePart(int idx, unsigned char force);
     void DrawMasked(unsigned int mask);
     void DrawAll();
-    void Delay(int i, int n) {
+    /* Slides one part out after `delay` frames. */
+    void HidePart(int i, int delay) {
         if (parts[i]) {
-            parts[i]->SetDelay(n);
+            parts[i]->Start(delay);
         }
     }
     void HideAll();

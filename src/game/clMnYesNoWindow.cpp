@@ -1,12 +1,9 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /* Its tables leave Finish/Update/Draw pure (null slots). */
 #define CLYTASK_EMIT_VTABLES
 /* The counters with the header's inline destructors: the unit constructs
  * them and so carries weak copies of their tables. The linker keeps another
  * unit's; the type names ("clFloatCounter", "clCounterInterface",
  * "clIntCounter") stay behind in this unit's .rodata. */
-#define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clMnYesNo.h"
 #include "game/types/ResCtrl.h"
 #include "game/TextRenderer_Draw.h"

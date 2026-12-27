@@ -22,8 +22,8 @@ struct clLapDisp : clCDispInterface {
     };
     virtual ~clLapDisp();
     virtual void Update();
-    virtual void IsDone();
-    virtual void SetTimeout(int);
+    virtual void Draw();
+    virtual void Start(int delay);
     int layer;
     int sprites[3];
     int state, position;

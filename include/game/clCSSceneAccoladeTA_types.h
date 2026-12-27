@@ -90,7 +90,6 @@ struct SpriteBox;
 
 #include "game/CreditHud.h"
 
-#define CLCSPARTS_EXTERN_DTOR
 #include "game/types/clCSPartsInerface.h"
 
 #include "game/types/clCSPartsResultTimeNum.h"
@@ -110,11 +109,7 @@ struct SpriteBox;
 struct DetailHolder {
     ChoicePanel *p;
     DetailHolder(ChoicePanel *q) : p(q) {}
-#ifdef CHOICEPANEL_INLINE
     ~DetailHolder() { delete p; }
-#else
-    ~DetailHolder();
-#endif
 };
 
 
@@ -263,7 +258,6 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 #define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #include "game/types/nsMenuUtilNodes.h"
-#define NSMENUUTIL_STRINGNODE_INLINE
 #include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clStringNode TextNode;
 #include "game/flowcard/name_entry.hpp"

@@ -4,15 +4,13 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct HudPart;
+struct clTitleDisp2;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#ifndef TITLENAMEHUDUPDATE_OWNER /* the callers' view; clTitleDisp2.cpp defines it as `clTitleDisp2 *clTitleDisp2_Create(int layer)` */
-struct HudPart *clTitleDisp2_Create(int layer);
-#endif
+clTitleDisp2 *clTitleDisp2_Create(int layer);
 void clTitleDisp2_Load(void);
 
 #ifdef __cplusplus

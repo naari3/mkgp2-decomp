@@ -16,8 +16,7 @@
 
 extern "C" {
 #include "game/types/mtx_fns.h"
-#include "game/types/mtx_fns.h"
-extern void *clCSSceneAttract_Create(void);
+#include "game/clCSSceneCreators.h"
 }
 
 #include "game/types/operator_new.h"

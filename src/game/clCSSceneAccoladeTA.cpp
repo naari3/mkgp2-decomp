@@ -33,10 +33,8 @@ static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
 #include <vector>
 /* The panel as the class it is: std::vector lists, owning sprite slots and
  * the inline functions of game/ChoicePanelInline.h. */
-#define CHOICEPANEL_INLINE
 struct Sprite;
 struct TextManager;
-#define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/types/SpriteHolder.h"
 #define CHOICEPANEL_PART SpriteHolder
 #include "game/clCSSceneAccoladeTA_types.h"

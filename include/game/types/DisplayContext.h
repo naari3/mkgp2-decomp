@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_DISPLAYCONTEXT_H
 #define GAME_TYPES_DISPLAYCONTEXT_H
 
-struct DebugFontHeader;
+struct OSFontHeader;
 
 /* One queued line of debug text (DrawText). */
 typedef struct TextEntry {
@@ -21,7 +21,7 @@ enum DisplayTextLimit { DISPLAY_TEXT_ENTRIES = 128 };
  * saves and restores around drawing it. */
 typedef struct DisplayContext DisplayContext;
 struct DisplayContext {
-    /* 0x000 */ struct DebugFontHeader *font;
+    /* 0x000 */ struct OSFontHeader *font;
     /* 0x004 */ TextEntry current;
     /* 0x088 */ TextEntry *entries;
     /* 0x08C */ int count;

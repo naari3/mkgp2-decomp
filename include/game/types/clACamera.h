@@ -27,10 +27,7 @@ static inline struct HSD_CameraAnim *Scene3DDesc_CameraAnim(Scene3DDesc *desc) {
 #include "sysdolphin/baselib/cobj.h"
 
 /* A clCamera that plays the camera animation of its scene (0x3090 bytes,
- * vtable __vt__9clACamera). Everything but the destructor is inline.
- *
- * CLACAMERA_EXTERN_DTOR: only declare the destructor, so the unit emits no
- * weak copy of it and of the vtable. */
+ * vtable __vt__9clACamera). */
 struct clACamera : clCamera {
     unsigned char restart; /* 0x3084: the next Tick shows frame as is */
     float speed;           /* 0x3088 */
@@ -43,11 +40,7 @@ struct clACamera : clCamera {
         speed = s;
         frame = f;
     }
-#ifdef CLACAMERA_EXTERN_DTOR
-    virtual ~clACamera();
-#else
     virtual ~clACamera() {}
-#endif
     void Start(float f, float s) {
         if (cobj) {
             restart = 1;

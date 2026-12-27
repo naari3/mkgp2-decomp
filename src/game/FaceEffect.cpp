@@ -6,7 +6,6 @@
  */
 #define FACEEFFECT_OWNER
 #define CLYTASK_EMIT_VTABLES
-#define CLCOUNTERS_INLINE_DTORS
 #include "game/FaceEffect.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"

@@ -20,10 +20,10 @@ C_REGION_BEGIN
 #include "game/types/Vec.h"
 
 struct DrawEffect;
+/* game/DrawEffectKartFx.h declares these on another view of the effect */
 void DrawEffect_SetTerrainTypes(struct DrawEffect *fx, signed char, signed char);
 void DrawEffect_SetWarpTransit(struct DrawEffect *fx, int);
-unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);
-int Terrain_FlagsToTypeId(unsigned int);
+#include "game/ItemGroundProbe.h"
 #ifdef __MWERKS__
 struct DrawEffect *DrawEffect_SpawnWithDescriptor(int, Vec);
 #else
@@ -55,7 +55,11 @@ typedef struct TornadoEffect TornadoEffect;
 C_REGION_BEGIN
 typedef union { float m[4][4]; float f[16]; } TEMtx;
 
-/* Callers stand in front of their callees in this file. */
+/* Callers stand in front of their callees in this file. The unit keeps its
+ * own list rather than game/TornadoEffect.h: that header declares
+ * TornadoEffect_ClearItemVisual with the two arguments its other callers
+ * pass, while three calls here pass a third (unread) one, and leaving it
+ * out changes their code (12-27, lane 1). */
 #ifdef __MWERKS__
 void TornadoEffect_ClearItemVisual(); /* TE_ReapplyCompact passes two arguments */
 #else
@@ -88,15 +92,17 @@ void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
 
+/* clDrawManager::AddSorted and clNormal3D::GetJObjRotationY under their C
+ * names: this part of the file is C and cannot call the members. */
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern unsigned int TornadoEffect_bss_806D10A8;
 extern struct clDrawManager *g_drawManager;
+/* game/DrawEffectKartFx.h declares these on another view of the effect */
 extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *fx, int on);
 extern void DrawEffect_SetAverageTireStrength(struct DrawEffect *fx, float l, float r);
 extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
-extern void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
-extern void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
+#include "game/KartItem.h"
 extern float Object_GetJObjRotationY(struct clNormal3D *obj);
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
@@ -117,6 +123,7 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
     return 1;
 }
 
+/* libm's double cos and sin; the unit takes no math header */
 extern double cos(double x);
 extern double sin(double x);
 

@@ -14,7 +14,6 @@
 /* The counters' destructors are inline here: the unit writes weak tables
  * for clCounterInterface and clFloatCounter, which the linker drops; their
  * names stay at the end of .rodata (0x803F1048). */
-#define CLCOUNTERS_INLINE_DTORS
 #define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #define SPRITEHANDLE_ACTIVE_UCHAR
 #include "game/types/bitfields.h"

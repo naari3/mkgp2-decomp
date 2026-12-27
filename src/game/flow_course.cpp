@@ -164,9 +164,9 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-short GetCourseShortIdByCupAndMirror(int, int);
+short GetCourseShortIdByCupAndMirror(int cup, int round);
 /* (still course_update's block; see the note above) */
-int SetCourseParams(int, int, int, int);
+int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetSyncTarget(int);
 bool IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
@@ -249,8 +249,9 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 #include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
-/* PCBCheck.h (which returns int) cannot be included: it clashes with this
- * file's CourseRecvSlot * view of PcbSlot_GetByIndex. */
+/* PCBCheck.h cannot be included: its PcbLinkSlot * PcbSlot_GetByIndex clashes
+ * with this file's CourseRecvSlot * view. Reading PcbLinkSlot's bitfields
+ * instead changes clFlowCourse::Update (tried). */
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 #include "game/Debug.h"
 /* from SpriteHandle.h, which this file cannot include (see the note at the top) */

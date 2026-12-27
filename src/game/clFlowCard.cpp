@@ -4,7 +4,6 @@
 #include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions
  * (game/ChoicePanelInline.h). */
-#define CHOICEPANEL_INLINE
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -98,7 +97,6 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
  * unit's strings, behind clMenuNode's. */
 #define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #include "game/types/nsMenuUtilNodes.h"
-#define NSMENUUTIL_STRINGNODE_INLINE
 #include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;
@@ -134,41 +132,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         }                                                               \
     }
 
-/* 0x30: "insert your card" step (main flow +0x24). */
-struct CardEntry {
-    /* Steps: wait for the panel, let the player keep the card or not
-     * (CHOICE), show the accepted message or eject the card, close. NOTICE
-     * shows a message (service mode, receipt test); ERROR an E5x code. */
-    enum State {
-        STATE_OPEN = 0,
-        STATE_CHOICE = 1,
-        STATE_ACCEPTED = 2,
-        STATE_EJECT = 3,
-        STATE_CLOSE = 4,
-        STATE_DONE = 5,
-        STATE_NOTICE = 6,
-        STATE_ERROR = 7
-    };
-    int state;
-    float timeLeft;
-    Own<FlowPanel> msg;
-    OwnX<ChoicePanel> panel;
-    Own<CoinCounter> credit;
-    std::vector<FadeObj *> nodes;
-    unsigned char ok;
-    unsigned char withItems;
-    int errCode;
-    const char *errTex;
-    unsigned char unused2C; /* cleared by the constructor, never read */
-    CardEntry(unsigned char withItems);
-    ~CardEntry();
-    bool IsDone() { return state == STATE_DONE ? true : false; }
-    void SetError(int code, int tex) {
-        errCode = code;
-        errTex = GetLangText(tex, -1);
-        state = STATE_ERROR;
-    }
-};
+#include "game/types/CardEntry.h"
 
 extern "C" void CardEntry_Finish(CardEntry *self);
 

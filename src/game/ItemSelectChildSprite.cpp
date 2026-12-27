@@ -1,5 +1,4 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
-#define CLCOUNTERS_INLINE_DTORS
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"

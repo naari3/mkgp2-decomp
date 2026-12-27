@@ -1,0 +1,54 @@
+#ifndef GAME_TYPES_CARDENTRY_H
+#define GAME_TYPES_CARDENTRY_H
+
+/* CardEntry (0x30): the "insert your card" step of the card flow (clFlowCard
+ * +0x24), also run on its own by the result scene's card menu (clRsCard).
+ * Its members are defined in game/flowcard/card_entry.hpp, which only
+ * clFlowCard.cpp includes; other units call them out of line. */
+
+#include "game/types/clFlowCard.h"   /* Own */
+#include "game/flowcard/own.hpp"     /* OwnX */
+#include "game/GetLangText.h"
+#include <vector>
+
+struct FlowPanel;
+struct ChoicePanel;
+struct CoinCounter;
+namespace nsMenuUtil { struct clMenuNode; }
+
+struct CardEntry {
+    /* Steps: wait for the panel, let the player keep the card or not
+     * (CHOICE), show the accepted message or eject the card, close. NOTICE
+     * shows a message (service mode, receipt test); ERROR an E5x code. */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_CHOICE = 1,
+        STATE_ACCEPTED = 2,
+        STATE_EJECT = 3,
+        STATE_CLOSE = 4,
+        STATE_DONE = 5,
+        STATE_NOTICE = 6,
+        STATE_ERROR = 7
+    };
+    int state;
+    float timeLeft;
+    Own<FlowPanel> msg;
+    OwnX<ChoicePanel> panel;
+    Own<CoinCounter> credit;
+    std::vector<nsMenuUtil::clMenuNode *> nodes;
+    unsigned char ok;
+    unsigned char withItems;
+    int errCode;
+    const char *errTex;
+    unsigned char unused2C; /* cleared by the constructor, never read */
+    CardEntry(unsigned char withItems);
+    ~CardEntry();
+    bool IsDone() { return state == STATE_DONE ? true : false; }
+    void SetError(int code, int tex) {
+        errCode = code;
+        errTex = GetLangText(tex, -1);
+        state = STATE_ERROR;
+    }
+};
+
+#endif /* GAME_TYPES_CARDENTRY_H */

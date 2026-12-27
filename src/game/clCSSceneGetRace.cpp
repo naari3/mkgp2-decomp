@@ -5,18 +5,61 @@
  * frames or until the button, then it fades out and the black screen is
  * taken away; in every other case the scene is done at once.
  * One TU with RTTI, so it owns the vtable __vt__16clCSSceneGetRace, the base list
- * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings. */
+ * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings.
+ * Built with -inline deferred: the functions stand in the reverse of their
+ * .text order. */
 #include "game/clCSSceneGetRace_private.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 
-void clCSSceneGetRace::Draw() {
-    if (spr[0]) {
-        spr[0]->Draw();
+extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
+
+void clCSSceneGetRace::Destroy() { delete this; }
+
+clCSSceneGetRace::clCSSceneGetRace() {
+    obj = 0;
+    xc = 0;
+    timer = 0;
+    state = STATE_FADE_IN;
+    spr[0] = 0;
+    obj = new SpritePairOwner(-1, -1, -1, -1, 5);
+    bool show = false;
+    if (g_gameMode == GAMEMODE_GP && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 &&
+        g_roundIndex != 7) {
+        show = true;
     }
-    obj->Draw();
+    if (RoundResult_GetInstance()->ending >= 0) {
+        done = 1;
+        state = STATE_FADE_OUT;
+    }
+    CreditMgr_SetActiveSlot(1);
+    InitRumbleController(1);
+    if (!show) {
+        state = STATE_FADE_OUT;
+        done = 1;
+    }
+    Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, 320.0f, 220.0f);
+    spr[0]->alpha = 0.0f;
+    ResCtrl rc;
+    rc.mode = RESCTRL_TEV_COLOR;
+    rc.SetSize(640.0f, 480.0f);
+    rc.Show(320.0f, 240.0f, 1.0f);
+    rc.SetColor(0);
+    fade = rc.CreateHandle(3);
+}
+
+clCSSceneGetRace::~clCSSceneGetRace() {
+    DestroyRumbleController();
+    SpriteHandle_Destroy(fade);
+    if (obj) {
+        delete obj;
+        obj = 0;
+    }
+    for (int i = 0; i < 1; i++) {
+        DeleteSprite(spr[i]);
+    }
 }
 
 void clCSSceneGetRace::Update() {
@@ -72,50 +115,9 @@ void clCSSceneGetRace::Update() {
     SpriteHandle_RecomputeCull(fade);
 }
 
-clCSSceneGetRace::~clCSSceneGetRace() {
-    DestroyRumbleController();
-    SpriteHandle_Destroy(fade);
-    if (obj) {
-        delete obj;
-        obj = 0;
+void clCSSceneGetRace::Draw() {
+    if (spr[0]) {
+        spr[0]->Draw();
     }
-    for (int i = 0; i < 1; i++) {
-        DeleteSprite(spr[i]);
-    }
+    obj->Draw();
 }
-
-clCSSceneGetRace::clCSSceneGetRace() {
-    obj = 0;
-    xc = 0;
-    timer = 0;
-    state = STATE_FADE_IN;
-    spr[0] = 0;
-    obj = new SpritePairOwner(-1, -1, -1, -1, 5);
-    bool show = false;
-    if (g_gameMode == GAMEMODE_GP && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 &&
-        g_roundIndex != 7) {
-        show = true;
-    }
-    if (RoundResult_GetInstance()->ending >= 0) {
-        done = 1;
-        state = STATE_FADE_OUT;
-    }
-    CreditMgr_SetActiveSlot(1);
-    InitRumbleController(1);
-    if (!show) {
-        state = STATE_FADE_OUT;
-        done = 1;
-    }
-    Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, 320.0f, 220.0f);
-    spr[0]->alpha = 0.0f;
-    ResCtrl rc;
-    rc.mode = RESCTRL_TEV_COLOR;
-    rc.SetSize(640.0f, 480.0f);
-    rc.Show(320.0f, 240.0f, 1.0f);
-    rc.SetColor(0);
-    fade = rc.CreateHandle(3);
-}
-
-void clCSSceneGetRace::Destroy() { delete this; }
-
-extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }

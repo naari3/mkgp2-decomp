@@ -726,7 +726,7 @@ static const ModelDef sDefs_PCA_anim_a[2] = {
     { 0, MODEL_PLAIN, 0.0f, 359.0f, 0x7, 0, -1 },
     { 0, MODEL_END },
 };
-static const ModelDef sUnusedDefs_803733D8[2] = {
+static const ModelDef sUnusedDefs[2] = {
     { 0, MODEL_PLAIN, 0.0f, 359.0f, 0x7, 0, 0x2 },
     { 0, MODEL_END },
 };

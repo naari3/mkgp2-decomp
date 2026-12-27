@@ -250,7 +250,7 @@ void clFRnkDisp::Draw() {
     }
 }
 
-void clFRnkDisp::Request() {
+void clFRnkDisp::Start(int delay) {
     if (phase < PHASE_SLIDE_OUT) {
         phase = PHASE_SLIDE_OUT;
     }

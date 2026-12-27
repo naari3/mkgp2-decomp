@@ -1,5 +1,3 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /*
  * clMnCardErr, the card-error result task, @ 0x801FD500..0x801FD800 (its base
  * clMnCardT0Interface is clMnCardT0Interface.cpp, 0x801FD32C..0x801FD500).

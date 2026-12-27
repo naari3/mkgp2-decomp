@@ -2274,6 +2274,10 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
 
 ### clNameDisp + clNoDisp: 7 units merged into clNameDisp.cpp (lane 2, landed 2026-12-02)
 
+(2026-12-27: the "ten-slot clCounterInterface" below was wrong. 0x804EE898 is
+clFloatCounter's base list followed by two dropped weak tables; see
+docs/thread_tips.md, "clNameDisp: dropped weak tables between kept locals".)
+
 - One TU 0x80245834..0x80246460 (was HudSelectionStep.c,
   HudSelectionUpdate.cpp, FlowAdvance10.c, HudFlow20Update.cpp,
   HudFlow20Factory.cpp, HudFlow20Dtor.cpp, AdvanceCardCtor.cpp and the

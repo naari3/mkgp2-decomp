@@ -19,7 +19,6 @@ C_REGION_END
 typedef float Mtx[3][4];
 #include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimSample.h"
-#define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 
 extern "C" {

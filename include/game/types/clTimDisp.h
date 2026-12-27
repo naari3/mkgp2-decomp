@@ -37,7 +37,7 @@ struct clTimDisp : clCDispInterface {
     void SetValue(float v);
     virtual void Update();
     virtual void Draw();
-    virtual void SetDelay(int n);
+    virtual void Start(int delay);
 };
 
 #endif /* GAME_TYPES_CLTIMDISP_H */

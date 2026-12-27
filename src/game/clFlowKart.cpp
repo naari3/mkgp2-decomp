@@ -20,7 +20,6 @@
 #include "game/types/operator_new.h"
 #include "game/types/clCamera.h"
 #include "game/types/KartDriver.h"
-#define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 #include "game/types/LObjList.h"
 #include "game/types/clFlowKart.h"

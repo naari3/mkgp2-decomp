@@ -84,13 +84,13 @@ extern "C" {
  * and the vector helpers no shared header declares */
 extern unsigned char SoundMgr_IsActive(unsigned int id);
 extern unsigned char SoundMgr_PlaySE(int);
-extern void SoundMgr_SetPosNearest(int, const Vec *, int);
+extern void SoundMgr_SetPosNearest(int id, const Vec *points, int count);
 #include "game/KartItem.h"
 /* as above */
 #include "game/types/mtx_fns.h"
 extern unsigned char SoundMgr_IsReady(int);
 extern unsigned char SoundMgr_Calc3DParams(int, const Vec *, unsigned char *, unsigned char *, unsigned char *);
-extern void SoundMgr_SetVolume(int, unsigned char);
+extern void SoundMgr_SetVolume(int id, unsigned char volume);
 extern int SoundMgr_SetPan(unsigned int id, unsigned char pan);
 extern int SoundMgr_SetSurround(unsigned int id, unsigned char surround);
 }

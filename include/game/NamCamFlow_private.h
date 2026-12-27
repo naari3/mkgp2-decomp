@@ -4,7 +4,6 @@
 #include "game/types/size_t.h"
 #define FLOWSCENE_NO_COUNTERS /* game/NamCamCounters.h below */
 #include "game/FlowScene.h"
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"

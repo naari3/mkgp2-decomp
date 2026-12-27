@@ -15,8 +15,9 @@ C_REGION_END
 #define CSPARTS_MEMBERS
 #include "game/CSParts.h"
 
+#include "game/clGame.h"
+#include "game/types/RankSlot.h"
 extern "C" {
-extern unsigned char *RankSlot_GetByIndex(int i);
 #include "game/CourseTables.h"
 }
 
@@ -127,6 +128,7 @@ static const CSAnimKey sEffectKeys3[11] = {
     { CSANIM_GOTO, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
 };
 
+/* The badges for 2nd to 6th place. */
 static const int sRankSpriteIds[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
 
 #include "game/types/clCSPartsResultRank.h"
@@ -137,7 +139,7 @@ extern "C" void clCSPartsResultRank_Preload(void) {
     int mode;
     int i;
 
-    mode = (unsigned)(-g_gameMode | g_gameMode) >> 31;
+    mode = (unsigned)(-g_gameMode | g_gameMode) >> 31; /* g_gameMode != GAMEMODE_GP */
     cup = g_cupId;
 
     PreloadResource(0x1E91);
@@ -152,6 +154,9 @@ extern "C" void clCSPartsResultRank_Preload(void) {
     PreloadResource(Cup_GetModelResource(cup, mode));
 }
 
+/* slot is the place of the first kart driven on this cabinet (the rank slots
+ * are in finishing order; 5 if none). A win gets the title, cup model and
+ * panel, with sparkles outside versus; any other place gets its badge. */
 clCSPartsResultRank::clCSPartsResultRank() {
     int i;
 
@@ -163,7 +168,7 @@ clCSPartsResultRank::clCSPartsResultRank() {
     }
     slot = 5;
     for (i = 0; i < 6; i++) {
-        if (*RankSlot_GetByIndex(i)) {
+        if (RankSlot_GetByIndex(i)->localPlayer) {
             slot = i;
             break;
         }

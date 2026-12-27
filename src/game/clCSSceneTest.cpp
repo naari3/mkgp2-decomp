@@ -31,7 +31,8 @@ class clRankLog;
 #include "game/singleton/RankLog.h"
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
-void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);
+void TaRecord_InsertResult(unsigned short *name, int title, int titleParam, int titleName,
+                           int chara, float time);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
@@ -44,14 +45,13 @@ void PreviewModel_ClearLists();
  * Item_GetDisplayXform on ShowXform, and this file copies those records as
  * ParamEntry words (below). */
 struct ItemClassColor *ItemClass_GetColor(int);
-char *Chara_GetName(int, int);
-int Cup_GetModelResource(int, int);
+char *Chara_GetName(int id, int lang);
+int Cup_GetModelResource(int course, int mode);
 }
 struct clCSModel;
 
 #include "game/speed_curves.h"
 
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clYTaskInterface.h"
@@ -83,7 +83,7 @@ struct ParamEntry {
 };
 extern "C" ParamEntry *Item_GetDisplayXform(int);
 
-#include "game/types/HudPart.h"
+#include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
 
 /* Sprite/sound id viewer (scene 3). */
@@ -141,7 +141,7 @@ public:
     int character;
     int title;
     int variant;
-    HudPart *preview;
+    clTitleDisp2 *preview;
     clCSPartsTitleTest() : clCTaskInterface(0) {
         layer = 0; cursor = 0; repeat = 0; character = CHARA_MARIO; title = 0; variant = 0; preview = 0;
         SpriteHandle_ResetAll();

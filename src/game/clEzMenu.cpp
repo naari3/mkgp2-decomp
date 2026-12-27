@@ -16,8 +16,6 @@
  * clSceneInterface (dropped by the linker, which leaves zero bytes: 12
  * behind clEzMenu's table and those at the end of the unit's .data), and
  * weak destructors that go to their headers' .text sections (-sym on). */
-#define CLSCENEINTERFACE_WEAK_TABLE
-#define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clEzMenu.h"
 
 /* Menu layout coordinates (separate objects: the menu methods reach them through the

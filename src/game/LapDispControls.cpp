@@ -134,13 +134,13 @@ void clLapDisp::Update() {
         SpriteHandle_RecomputeCull(sprites[i]);
     }
 }
-void clLapDisp::IsDone() {
+void clLapDisp::Draw() {
     if (state == STATE_HIDDEN) {
         return;
     }
 }
-void clLapDisp::SetTimeout(int time) {
+void clLapDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
-        hideTimer = time + 1;
+        hideTimer = delay + 1;
     }
 }

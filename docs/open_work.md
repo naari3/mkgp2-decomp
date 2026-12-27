@@ -1004,11 +1004,6 @@ is.
   longer (the inline constructor), and `.tm()` at the 32 calls costs
   StateLines a saved register (12 bytes) through the inlined clGetCoinLine
   constructors.
-- HudManager's part slots are HudPart * (types/HudPart.h), a stand-in for
-  clCDispInterface; the As* helpers still go through void *. Replacing
-  HudPart needs clCDispInterface's weak-table switch
-  (CLCDISPINTERFACE_WEAK_TABLE) worked out for HudManager and the
-  TitleNameHud headers.
 - Destructors still called by their mangled names (checked 12-27): clEzTop,
   clFlow, clCGameDK, clCGameMR and clCGameWC have none left. Left:
   clCSSceneAttract (`__dt__12HomingMarkerFv`, lane 2's range), car.cpp

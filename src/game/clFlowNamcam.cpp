@@ -28,9 +28,6 @@
 #include "game/types/InputState.h"
 #include "game/types/clFlowProcess.h"
 
-typedef float f32;
-typedef unsigned char u8;
-typedef unsigned short u16;
 
 extern "C" {
 
@@ -41,7 +38,7 @@ struct InputManager;
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 void GXTexModeSync(void);
-void DrawNamCamImage(void *ctx, void *tex, int w, int height, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
+void DrawNamCamImage(void *ctx, void *tex, int w, int height, int fmt, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, int outWidth, int outHeight, int outFormat);
 #include "game/CardCreate_Page.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
@@ -54,7 +51,7 @@ int rand(void);
 
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
-extern u8 g_confirmFlag;
+extern unsigned char g_confirmFlag;
 
 }
 
@@ -264,7 +261,7 @@ int clFlowNamcam::Update() {
             spr->scaleX = 1.0f;
             spr->scaleY = 1.0f;
             spr = title;
-            spr->x = 51.0f * (f32)selection + 65.0f;
+            spr->x = 51.0f * (float)selection + 65.0f;
             spr->y = 308.0f;
             PlayCursorMoveSE();
         }
@@ -294,8 +291,8 @@ int clFlowNamcam::Update() {
 /* ------------------------------------------------------------------ */
 void clFlowNamcam::Draw() {
     int i;
-    f32 dw;
-    f32 dh;
+    float dw;
+    float dh;
 
     background->Draw();
     SpriteHandle_DrawAllLayersThunk2();
@@ -354,7 +351,7 @@ void DrawNamCamFrame(void *ctx, void *tex, int x, int y);
 
 int clFlowNamcam::Confirm() {
     clInputInterface *player;
-    u8 confirmed;
+    unsigned char confirmed;
 
     if (next != -1) {
         return next;
@@ -431,10 +428,10 @@ int clFlowNamcam::Confirm() {
  * holds it expanded and the linker drops this copy. The edges go through
  * locals: that keeps their conversion to int in the code. The name is a guess. */
 void DrawNamCamFrame(void *ctx, void *tex, int x, int y) {
-    f32 left = 96.75f;
-    f32 top = 32.375f;
-    f32 right = 239.25f;
-    f32 bottom = 207.625f;
+    float left = 96.75f;
+    float top = 32.375f;
+    float right = 239.25f;
+    float bottom = 207.625f;
 
     DrawNamCamImage(ctx, tex, 0x140, 0xf0, 6,
                     (int)left - x - 7,

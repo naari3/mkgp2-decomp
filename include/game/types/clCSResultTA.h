@@ -31,8 +31,8 @@ public:
     unsigned char ghostAppeared;
     float time;
     float unused30;  /* written, never read */
-    clCTaskInterface *text; /* the goal logo, clCSPartsGoal */
-    clCSParts *gauge;      /* clCSPartsResultStage */
+    clCTaskInterface *goal;  /* the goal logo, clCSPartsGoal */
+    clCSParts *banner;     /* the cup banner, clCSPartsResultStage */
     clCSParts *digits[9];  /* clCSPartsResultTimeNum */
     clCSPartsAppearGhost *ghostMsg;
     int unused64;    /* written, never read */

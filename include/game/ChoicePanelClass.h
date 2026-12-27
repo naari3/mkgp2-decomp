@@ -11,10 +11,8 @@
  * caller, where the target calls it (513 with the inline destructor;
  * docs/thread_tips.md, "Where a function lands in a -sym on unit"). */
 #include <vector>
-#define CHOICEPANEL_INLINE
 struct Sprite;
 #include "game/types/TextManager.h"
-#define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/types/SpriteHolder.h"
 #define CHOICEPANEL_PART SpriteHolder
 

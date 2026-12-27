@@ -12,7 +12,6 @@
  *   lies in front of it (.sdata 0x806CEF98, the variable at 0x806CEFA0).
  *   So the class belongs to this unit as well.
  */
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 
 /*
