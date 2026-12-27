@@ -62,8 +62,5 @@ void Item_Tick_Bero(ItemObject *self)
         }
         break;
     }
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers(w->timers);
 }
