@@ -35,14 +35,14 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - Check the whole DOL at the end, not only `.text`: an extab difference does
   not show in a function diff (clCGameKP, 12-23).
 
-## Who is on what (2026-12-23)
+## Who is on what (2026-12-27)
 
 | Piece | Who |
 | --- | --- |
-| Shared headers and readability outside 0x80140000..0x801D0000 (names, enums in `include/game/GameIds.h`, loops, data tables) | n3 lane 1 |
-| Card / PlayerData units, partial view structs | n3 lane 2 |
-| Module headers and enums for units at 0x80140000..0x801D0000 | n3 lane 3 |
-| extab order, function pragmas and marks below 0x801D0000; inline emission order; `ChoicePanel` | n3 fable thread |
+| Readability (names, comments, prototypes into owner headers) for units with .text below 0x80140000 | n3 lane 1 |
+| The same for 0x80140000..0x801D0000, and the card / PlayerData units wherever they are | n3 lane 2 |
+| The same for 0x801D0000 and up (not the card units); the parked items of this file | n3 lane 3 |
+| Fakematch marks, extab order, function pragmas, inline emission order; `ChoicePanel` | n3 fable thread |
 | Anything else in the table below | free: say on the board (`tools/agent_board.py`) which row you take |
 
 ## Do not touch without asking on the board
@@ -52,10 +52,12 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   for the file in the port's patches first.
 - **Marks we recommend keeping; naari3 has not decided yet**: the uncalled
   stand-in functions that only place strings
-  (`include/game/types/StrippedHeaderFunction.h`, csSceneCoinMilage,
-  CardCreate_Page) and LavaSplash (the stand-ins of clCSSceneAccoladeTA went
-  12-25, those of clMiyazaki and clMnYesNoWindow 12-24: every string had a real
-  place, see docs/thread_tips.md). The evidence is in `docs/notes/open_work_history.md`
+  (`include/game/types/StrippedHeaderFunction.h`, used by clResultType00/01/02,
+  resultscene and clGame.c) and LavaSplash's stand-in classes. Gone since:
+  the stand-ins of clMiyazaki and clMnYesNoWindow (12-24), clCSSceneAccoladeTA
+  (12-25), csSceneCoinMilage (1c51a283e, a0d848c08) and CardCreate_Page
+  (c3e01daf7, 617f3b8c7): every string had a real place, see
+  docs/thread_tips.md. The evidence is in `docs/notes/open_work_history.md`
   ("Fakematch marks waiting for a decision"). If a natural form matches, the
   mark may go. naari3 answered only for `bitpack_init`
   (src/util/bitpack.c, 12-23 「bitpack_init外して良さそう」): it is unmarked,
@@ -63,28 +65,18 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   `self->schema[i]` loops differ only by register numbers; the compiler's
   own induction variable takes r4, the target has the offset in r8 beside
   `bits` and `i`, a register above the parameters.
-- **Units parked with an unsolved order puzzle** (car.cpp and clCSSceneAttract
-  are off this list since 12-25: thread_tips "car.cpp: the source runs
-  backwards", "clCSSceneAttract: the text order comes out by itself"):
-  clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and clCGameRB
-  (pool order fixed by their literals). Looked at again 12-24 14:10Z (lane 1)
-  with fable's rule (a non-inline helper's literals are numbered where it is
-  defined) and "`-inline deferred` = last function first": clMnPopup's three
-  .rodata entries are type records and names (clMnTaskManager in front of
-  clYTaskManager<clMnTaskInterface>, thread_tips "clMnPopup"), not literals,
-  so the rule does not reach them. DbgMenu's literal pool is the unit's own
-  already; what is left is the name "clHidaka_test99" in
-  autodata/rodata_8032D270.c, a class of which only the name is in the image
-  (see that file), not an order question. Sci2Card has no order table, no
-  autodata and owns its pool: nothing is left there. CardCreate_Page: the
-  never-called stand-in CardRwStatus_DrawUnlinked is gone (lane 2, 12-24
-  15:50Z): the status line the ten card pages print is CardRwStatus_Draw,
-  an ordinary function defined where the string is numbered. The unit is
-  `-inline deferred,noauto`, so the pages expand it only with
-  `#pragma auto_inline on` around its definition (marked); `inline` numbers
-  the string in each page, and the whole unit without noauto does not
-  match. clCGameRB: see its sdata2_806D7380
-  row in section A.
+- **Units parked with an unsolved order puzzle** (checked 12-27, lane 3).
+  Solved and off the list: car.cpp and clCSSceneAttract (12-25: thread_tips
+  "car.cpp: the source runs backwards", "clCSSceneAttract: the text order
+  comes out by itself"), CardCreate_Page (617f3b8c7: `-inline deferred,auto`
+  for the unit, no pragma and no mark), Sci2Card (no order table, no
+  autodata, owns its pool). Left: clMnPopup's three .rodata entries (type
+  records and names, clMnTaskManager in front of
+  clYTaskManager<clMnTaskInterface>, thread_tips "clMnPopup"; not literals,
+  so the literal-numbering rules do not reach them; the file is claimed),
+  DbgMenu's "clHidaka_test99" in autodata/rodata_8032D270.c (a class of
+  which only the name is in the image, see that file) and clCGameRB's pool
+  (its sdata2_806D7380 row under "Data left in src/game/autodata").
 
 ## A. Matching
 
