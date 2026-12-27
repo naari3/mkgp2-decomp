@@ -156,16 +156,8 @@ static inline void SetAlphaRange(clEzMenu *self, int from, int to, unsigned char
 }
 
 static inline void SetAlpha2(clEzMenu *self, int from, int to, int nextFrom, int nextTo, unsigned char alpha) {
-    unsigned int c;
-    int offset;
-    int i;
-    c = 0xFFFFFF00 | alpha;
-    i = from;
-    offset = from * sizeof(G2DSprite);
-    for (; i < to; ++i, offset += sizeof(G2DSprite)) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
-    i = nextFrom;
-    offset = nextFrom * sizeof(G2DSprite);
-    for (; i < nextTo; ++i, offset += sizeof(G2DSprite)) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
+    SetAlphaRange(self, from, to, alpha);
+    SetAlphaRange(self, nextFrom, nextTo, alpha);
 }
 
 static inline void DrawRange(clEzMenu *self, int from, int to, float z) {
@@ -230,14 +222,10 @@ void clEzMenu::Draw() {
 }
 
 void clEzMenu::TickTitleFadeIn() {
-    unsigned int c;
-    int offset;
-    int i;
     unsigned int v = this->fade->Value();
-    c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
-    i = 0;
-    offset = 0x0;
-    for (; i < 6; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
+    unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
+    int i;
+    for (i = 0; i < 6; ++i) this->sprites[i].SetColor(c);
     this->fade->Step();
     if (this->fade->Done()) {
         SetColorRange(this, 0, 6, 0xFFFFFFFF);
@@ -293,19 +281,13 @@ void clEzMenu::DrawTitleAndSelect() {
 }
 
 void clEzMenu::TickSelectFadeIn() {
-    unsigned int c;
-    int offset;
-    int i;
     unsigned int v = this->fade->Value();
-    c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
-    i = 6;
-    offset = 0x378;
-    for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
+    unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
+    int i;
+    for (i = 6; i < 19; ++i) this->sprites[i].SetColor(c);
     this->fade->Step();
     if (this->fade->Done()) {
-        i = 6;
-        offset = 0x378;
-        for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
+        SetColorRange(this, 6, 19, 0xFFFFFFFF);
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         this->state = STATE_SELECT;
@@ -392,38 +374,20 @@ void clEzMenu::DrawOption() {
 void clEzMenu::TickOptionToLevel() {
     unsigned int c;
     unsigned int c2;
-    int offset;
-    int i;
     unsigned char v;
     v = this->fade->Value();
     c = 0xFFFFFF00 | (unsigned char)(255 - v);
-    i = 6;
-    offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
-    i = 19;
-    offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
+    SetColorRange(this, 6, 12, c);
+    SetColorRange(this, 19, 26, c);
     c2 = 0xFFFFFF00 | v;
-    i = 26;
-    offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
-    i = 32;
-    offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
+    SetColorRange(this, 26, 32, c2);
+    SetColorRange(this, 32, 35, c2);
     this->fade->Step();
     if (this->fade->Done()) {
-        i = 6;
-        offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
-        i = 19;
-        offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
-        i = 26;
-        offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
-        i = 32;
-        offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
+        SetColorRange(this, 6, 12, 0xFFFFFF00);
+        SetColorRange(this, 19, 26, 0xFFFFFF00);
+        SetColorRange(this, 26, 32, 0xFFFFFFFF);
+        SetColorRange(this, 32, 35, 0xFFFFFFFF);
         this->state = STATE_LEVEL;
     }
 }
@@ -431,38 +395,20 @@ void clEzMenu::TickOptionToLevel() {
 void clEzMenu::TickLevelToOption() {
     unsigned int c;
     unsigned int c2;
-    int offset;
-    int i;
     unsigned char v;
     v = this->fade->Value();
     c = 0xFFFFFF00 | v;
-    i = 6;
-    offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
-    i = 19;
-    offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c);
+    SetColorRange(this, 6, 12, c);
+    SetColorRange(this, 19, 26, c);
     c2 = 0xFFFFFF00 | (unsigned char)(255 - v);
-    i = 26;
-    offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
-    i = 32;
-    offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(c2);
+    SetColorRange(this, 26, 32, c2);
+    SetColorRange(this, 32, 35, c2);
     this->fade->Step();
     if (this->fade->Done()) {
-        i = 6;
-        offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
-        i = 19;
-        offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFFFF);
-        i = 26;
-        offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
-        i = 32;
-        offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)this->sprites + offset))->SetColor(0xFFFFFF00);
+        SetColorRange(this, 6, 12, 0xFFFFFFFF);
+        SetColorRange(this, 19, 26, 0xFFFFFFFF);
+        SetColorRange(this, 26, 32, 0xFFFFFF00);
+        SetColorRange(this, 32, 35, 0xFFFFFF00);
         this->state = STATE_OPTION;
     }
 }
