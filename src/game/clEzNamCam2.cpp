@@ -3,8 +3,7 @@
  * clMnTaskManager); one TU 0x801F2B70..0x801F4EB0.
  * `-inline deferred,auto -sym on`: definitions in reverse address order; the
  * template and inline members land in their headers' .text sections.
- * docs/notes/rtti_classes.md, "clEzNamCam2 family".
- * The root cleanup uses __dt__16clSceneInterfaceFv via the per-TU EH name bridge. */
+ * docs/notes/rtti_classes.md, "clEzNamCam2 family". */
 #include "game/NamCamFlow_private.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
@@ -136,7 +135,7 @@ clEzNamCamCount::~clEzNamCamCount() {}
 
 void clEzNamCamCount::Update() {
     ResCtrl rc;
-    rc.resId = resource + 0x68C;
+    rc.resId = digit + RES_NAMCAM_DIGIT_0;
     rc.Show(x, y, lbl_806DA590);
     rc.SetColor(0xFFFFFF00 | (unsigned char)fade->Value());
     rc.SetScale(scale.p->Value());
@@ -167,7 +166,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     TextRenderer_GetInstance();
     PreloadResource(0x50B);
     PreloadResource(0x50C);
-    PreloadResource(0x68C);
+    PreloadResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         PreloadResource(0x50D);
         PreloadResource(kNamCamModes[whichPlayer][0]);
@@ -227,7 +226,7 @@ clEzNamCam2::~clEzNamCam2() {
     ::delete[] text;
     ReleaseResource(0x50B);
     ReleaseResource(0x50C);
-    ReleaseResource(0x68C);
+    ReleaseResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         ReleaseResource(0x50D);
         ReleaseResource(kNamCamModes[player][0]);
