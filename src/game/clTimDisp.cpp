@@ -5,8 +5,8 @@
  *
  * clCDispInterface (vtable __vt__16clCDispInterface, dtor __dt__16clCDispInterfaceFv) is the base. The
  * display slides in once the countdown reaches phase 2 and shows the seconds
- * with two or three digits (resources 0xB2A + digit); in the last six
- * seconds a large LastSecondsDigit (resource 0xB35 + digit) pops each time
+ * with two or three digits (RES_TIME_DIGIT_0 + digit); in the last six
+ * seconds a large LastSecondsDigit (RES_LAST_DIGIT_0 + digit) pops each time
  * the second changes.
  */
 
@@ -20,6 +20,15 @@ extern "C" {
 #include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
 }
+
+/* The display's resources: the icon in front of the digits (another one in
+ * the last six seconds) and the first of the ten digits of each size. */
+enum {
+    RES_TIME_ICON = 0xB29,
+    RES_TIME_DIGIT_0 = 0xB2A,
+    RES_TIME_ICON_LAST = 0xB34,
+    RES_LAST_DIGIT_0 = 0xB35
+};
 
 /* The display's origin per side (left; right in time attack) and the digit
  * positions behind it. */
@@ -63,7 +72,7 @@ struct LastSecondsDigit {
     LastSecondsDigit(int layer)
         : scale(new clFloatCounter(0.0f)), fade(new clIntCounter), active(0), x(0.0f) {
         ResCtrl rc;
-        rc.resId = 0xB35;
+        rc.resId = RES_LAST_DIGIT_0;
         rc.mode = 4;
         sprite = rc.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(sprite, 0);
@@ -75,7 +84,7 @@ struct LastSecondsDigit {
         scale->Set(2.5f, 1.0f, 0x1E);
         fade->Set(-0x100, 0x100, 0x1E);
         if (d >= 0 && d <= 5) {
-            SpriteLayer_SetResource(sprite, d + 0xB35);
+            SpriteLayer_SetResource(sprite, d + RES_LAST_DIGIT_0);
         }
     }
     void Hide() {
@@ -117,16 +126,16 @@ clTimDisp::clTimDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter(0.0f)), digitScale(new clFloatCounter(0.0f)),
       iconScale(new clFloatCounter(0.0f)), value(0.0f), mark(0) {
     int i;
-    PreloadResource(0xB29);
-    PreloadResource(0xB34);
-    PreloadResource(0xB2A);
-    PreloadResource(0xB35);
+    PreloadResource(RES_TIME_ICON);
+    PreloadResource(RES_TIME_ICON_LAST);
+    PreloadResource(RES_TIME_DIGIT_0);
+    PreloadResource(RES_LAST_DIGIT_0);
     slide->Set(220.0f, 0.0f, 7);
     digitScale->Set(0.9f, 1.08f, 4);
     iconScale->Set(1.0f, 1.2f, 4);
     {
         ResCtrl rc;
-        rc.resId = 0xB29;
+        rc.resId = RES_TIME_ICON;
         for (i = 0; i < 4; i++) {
             sprites[i] = rc.CreateHandle(layer);
             SpriteHandle_SetActiveFlag(sprites[i], 0);
@@ -247,9 +256,9 @@ void clTimDisp::Update() {
         ds = digitScale->Value();
         is = iconScale->Value();
         {
-            int res = 0xB29;
+            int res = RES_TIME_ICON;
             if (lastSeconds) {
-                res = 0xB34;
+                res = RES_TIME_ICON_LAST;
             }
             x = sTimerOrigin[side].x - off;
             SpriteLayer_SetResource(sprites[0], res);
@@ -262,7 +271,7 @@ void clTimDisp::Update() {
             for (int i = 0; i < 3; i++) {
                 int d = Fraction_GetDigit((int)v, i);
                 x = sTimerDigitPos[side][i].x - off;
-                SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
+                SpriteLayer_SetResource(sprites[3 - i], d + RES_TIME_DIGIT_0);
                 SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i].y);
                 SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
@@ -282,7 +291,7 @@ void clTimDisp::Update() {
             for (i = 0; i < 2; i++) {
                 int d = Fraction_GetDigit((int)v, i);
                 x = sTimerDigitPos[side][i + 3].x - off;
-                SpriteLayer_SetResource(sprites[3 - i], d + 0xB2A);
+                SpriteLayer_SetResource(sprites[3 - i], d + RES_TIME_DIGIT_0);
                 SpriteHandle_SetPos(sprites[3 - i], x, sTimerDigitPos[side][i + 3].y);
                 SpriteHandle_SetScale(sprites[3 - i], ds, ds);
             }
