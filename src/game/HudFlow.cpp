@@ -18,7 +18,7 @@ clResultType00::~clResultType00() {}
 void clResultType00::Enter(unsigned int state) {
     clResultType00 *self=this;
     if (!self->child) {
-        (RoundResult_GetInstance())->UpdateShowResult();
+        RoundResult_GetInstance()->UpdateShowResult();
         switch (state) {
         case RESULT_ACCOLADE:
             ResultBgm_Ensure();

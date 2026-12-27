@@ -26,8 +26,6 @@
 #include "game/FlowScene.h"
 #include "game/types/clFloatCntScheduler.h"
 
-extern "C" {
-}
 
 class clTimeupInterface : public clCTaskInterface {
 public:
@@ -67,7 +65,7 @@ clTimeupInterface::~clTimeupInterface() {
 }
 
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
-    key1.reset(new clFloatCntSchedule(11, (-5.0f), 310.0f));
+    key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
     key1->Append(8, 280.0f);
     key1->Append(7, 310.0f);
     key1->Append(0x5A, 310.0f);

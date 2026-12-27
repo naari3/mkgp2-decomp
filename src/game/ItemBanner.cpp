@@ -166,8 +166,8 @@ void clRubMark::Update() {
     {
         float py, px, t;
         t = Tween_GetValue(scale.get());
-        px = (-18.0f) * t + x;
-        py = (-2.0f) * t + y;
+        px = -18.0f * t + x;
+        py = -2.0f * t + y;
         unsigned char alpha[2] = {0, 0};
         alpha[0] = fade0->Value();
         alpha[1] = fade1->Value();

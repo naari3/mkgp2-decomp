@@ -10,6 +10,7 @@
  */
 
 #include "game/types/text_word.h"
+#include "game/GameIds.h"
 #include "game/clGame.h"
 #include "game/CoinMilestone.h"
 #include "game/FlowScene.h"
@@ -29,13 +30,17 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 static const int kWinBonus[3] = {
     5, 5, 5,
 };
+/* By class (150cc after the first 150cc race in the last row), then rank. */
 static const int kPositionGP[4][4] = {
-    10, 8, 6, 5, 10, 8, 6, 5,
-    10, 8, 6, 5, 10, 8, 6, 5,
+    { 10, 8, 6, 5 },
+    { 10, 8, 6, 5 },
+    { 10, 8, 6, 5 },
+    { 10, 8, 6, 5 },
 };
 static const int kPositionVS[3][4] = {
-    20, 15, 12, 10, 20, 15, 12, 10,
-    20, 15, 12, 10,
+    { 20, 15, 12, 10 },
+    { 20, 15, 12, 10 },
+    { 20, 15, 12, 10 },
 };
 static const int kTimeBonusA[4] = {
     20, 15, 12, 10,
@@ -46,9 +51,10 @@ static const int kTimeBonusB[4] = {
 static const int kPerfectBonus[3] = {
     10, 10, 10,
 };
+/* By cup, short and long. */
 static const float kParTime[8][2] = {
-    114.0f, 116.0f, 126.0f, 117.0f, 117.0f, 142.0f, 125.0f, 150.0f,
-    130.0f, 157.0f, 137.0f, 144.0f, 135.0f, 132.0f, 144.0f, 142.0f,
+    { 114.0f, 116.0f }, { 126.0f, 117.0f }, { 117.0f, 142.0f }, { 125.0f, 150.0f },
+    { 130.0f, 157.0f }, { 137.0f, 144.0f }, { 135.0f, 132.0f }, { 144.0f, 142.0f },
 };
 extern const int g_coinMilestoneCharas[13] = { 0, 3, 6, 9, 11, 7, 4, 12, 8, 10, 2, 5, 1 };
 extern const int g_coinMilestoneTickets[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
@@ -102,7 +108,18 @@ static const CoinTimeTable kTimesRev = {{
     { { 11, "ta_dn_shortR.bin", 7708, 126.4f }, { 0, "ta_dn_longR.bin", 7687, 126.1f } },
 }};
 /* Ticket label per kind, [i][isJapanese()]. */
-extern "C" const char * g_coinTicketTexts[10][2] = { kTicketChonmage, "Special", kTicketWanted, "Special", "アフロ", "Special", kTicketGeisha, "Special", kTicketKaizoku, "Special", "かぶと", "Special", kTicketKumachan, "Special", kTicketNekomimi, "Special", kTicketMagician, "Special", kTicketKyouryuu, "Special" };
+extern "C" const char *g_coinTicketTexts[10][2] = {
+    { kTicketChonmage, "Special" },
+    { kTicketWanted, "Special" },
+    { "アフロ", "Special" },
+    { kTicketGeisha, "Special" },
+    { kTicketKaizoku, "Special" },
+    { "かぶと", "Special" },
+    { kTicketKumachan, "Special" },
+    { kTicketNekomimi, "Special" },
+    { kTicketMagician, "Special" },
+    { kTicketKyouryuu, "Special" },
+};
 } /* extern "C" */
 
 #include "game/types/PlayerData.h"
@@ -238,23 +255,23 @@ int CalcEarnedCoins(void) {
         }
     }
     mode = g_gameMode;
-    if (mode == 0) {
+    if (mode == GAMEMODE_GP) {
         int c = cc;
-        if (cc == 2 && g_cc150RaceCount > 0) {
+        if (cc == CCCLASS_150 && g_cc150RaceCount > 0) {
             c = 3;
         }
         positionBonus = kPositionGP[c][rank];
-    } else if (mode == 2) {
+    } else if (mode == GAMEMODE_VS) {
         positionBonus = kPositionVS[cc][rank];
     }
-    if (mode == 1 && cc == 1) {
+    if (mode == GAMEMODE_TA && cc == CCCLASS_100) {
         int k = TimeRank(g_totalRaceTime - kParTime[g_cupId - 1][g_longRoundFlag]);
         if (!g_raceEnded) {
             k = 3;
         }
         battleBonus = kTimeBonusA[k];
     }
-    if (mode == 1 && cc == 2) {
+    if (mode == GAMEMODE_TA && cc == CCCLASS_150) {
         CoinTimeTable fwd = kTimesFwd;
         CoinTimeTable rev = kTimesRev;
         const CoinTimeEntry *t;

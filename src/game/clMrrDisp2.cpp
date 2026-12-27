@@ -157,7 +157,7 @@ void clMrrItem::Update() {
                 case 1:
                     this->fade->Set(1.5f, 1.0f, 10);
                     this->size->Set(2.0f, 1.0f, 10);
-                    this->offset->Set(0.0f, (-59.0f), 10);
+                    this->offset->Set(0.0f, -59.0f, 10);
                     break;
                 case 3:
                     this->fade->Set(1.5f, 1.0f, 10);
@@ -176,7 +176,7 @@ void clMrrItem::Update() {
                     this->fade->Set(1.0f, 1.2f, 10);
                     this->size->Set(1.0f, 1.2f, 10);
                     this->flash->Set(0, 255, 10);
-                    this->offset->Set((-59.0f), (-59.0f), 1);
+                    this->offset->Set(-59.0f, -59.0f, 1);
                     this->state = STATE_PULSE;
                     break;
                 case 3:
@@ -310,10 +310,6 @@ extern "C" {
 
 #include "game/types/clMrrDisp2.h"
 
-extern "C" {
-
-
-}
 
 #include "game/ItemPanelDrawPrivate.h"
 static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale) {

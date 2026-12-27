@@ -60,4 +60,16 @@ void clButtonLamp_Destroy(void);
 void StatusOutput_Update(clButtonLamp *self);
 }
 
+/* Set lamp 0 (LAMP_*), as the card and continue screens do each frame. */
+inline void ButtonLamp_SetMode(int mode) {
+    clButtonLamp *lamp = clButtonLamp_GetInstance();
+    lamp->mode[0] = mode;
+}
+
+/* The same for lamp 1. */
+inline void ButtonLamp_SetMode1(int mode) {
+    clButtonLamp *lamp = clButtonLamp_GetInstance();
+    lamp->mode[1] = mode;
+}
+
 #endif /* GAME_TYPES_CLBUTTONLAMP_H */

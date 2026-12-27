@@ -13,7 +13,7 @@ clResultType02::clResultType02() {
 clResultType02::~clResultType02() {}
 void clResultType02::Enter(unsigned int state) {
     if (!this->child) {
-        (RoundResult_GetInstance())->UpdateShowResult();
+        RoundResult_GetInstance()->UpdateShowResult();
         switch (state) {
         case RESULT_ACCOLADE:
             ResultBgm_Ensure();

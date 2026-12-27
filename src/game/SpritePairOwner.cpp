@@ -53,7 +53,7 @@ void SpritePairOwner::Reset() {
 
 extern "C" {
 void SpritePairOwner::FadeOut() {
-    this->speed = (-0.1f);
+    this->speed = -0.1f;
 }
 void SpritePairOwner::FadeIn() {
     this->speed = 0.1f;

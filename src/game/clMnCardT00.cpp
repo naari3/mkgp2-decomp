@@ -14,14 +14,11 @@ extern "C" {
    (this file and DemoFlow_ResetTwoFlags.c) declare it */
 extern unsigned char g_yesNoHideButtonText;
 #include "game/clMnYesNoWindow.h"
-int CardErr_CheckCleaning(int, int);
-int CardErr_CheckPing();
+#include "game/clCardErrCheck.h"
 #include "game/UISeHelpers.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
-int CardErr_CheckRead(int code);
-int CardErr_CheckEject(int code);
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
 }
@@ -37,7 +34,7 @@ void clMnCardT00::CleanCard() {
     unsigned char busy = YesNo_GetPromptActive();
     int prev = this->cursor;
     unsigned char done;
-    int retry;
+    unsigned char retry;
 
     if (MsgPopup_GetCurrent() == -1) {
         this->cursor += MenuInput_GetDir(input);
@@ -104,11 +101,9 @@ void clMnCardT00::ReadCard() {
     int sel;
 
     if (step != READ_WAIT && step != READ_CHECK) {
-        clButtonLamp *m = clButtonLamp_GetInstance();
-        m->mode[0] = 0;
+        ButtonLamp_SetMode(LAMP_OFF);
     } else {
-        clButtonLamp *m = clButtonLamp_GetInstance();
-        m->mode[0] = 4;
+        ButtonLamp_SetMode(LAMP_FLICKER);
     }
 
     switch (step) {
@@ -126,8 +121,8 @@ void clMnCardT00::ReadCard() {
         sel = -1;
         switch (CardErr_CheckRead(Sci2Card_GetPrintErrorCode())) {
         case CARDACT_NONE:
-            (clMnSetting_GetInstance())->IncCardCheckCount();
-            (clMnSetting_GetInstance())->Reset();
+            clMnSetting_GetInstance()->IncCardCheckCount();
+            clMnSetting_GetInstance()->Reset();
             this->subState = READ_OK;
             DebugPrintf("card read ok *************\n");
             break;
@@ -157,13 +152,13 @@ void clMnCardT00::ReadCard() {
         if (sel == -1) {
             break;
         }
-        (clMnSetting_GetInstance())->IncCardCheckCount();
+        clMnSetting_GetInstance()->IncCardCheckCount();
         popup = popups[sel * 2];
         if (clMnSetting_GetInstance()->checkCount >= 3) {
             popup = popups[sel * 2 + 1];
         }
         PlayerData_ResetForFlow();
-        (clMnSetting_GetInstance())->Reset();
+        clMnSetting_GetInstance()->Reset();
         MsgPopup_Open(popup);
         this->fader->Set(0, 0x78, 0x78);
         this->subState = READ_SHOW_ERROR;
@@ -238,9 +233,8 @@ void clMnCardT00::Update() {
         if (input->IsPressed(g_mnProceedButtons[0])) this->flash = 10;
         if (this->flash > 0) {
             this->flash--;
-            clButtonLamp *m = clButtonLamp_GetInstance();
-            m->mode[0] = 4;
-        } else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 1; }
+            ButtonLamp_SetMode(LAMP_FLICKER);
+        } else ButtonLamp_SetMode(LAMP_ON);
     }
     switch (state) {
     case -1: break;
@@ -332,8 +326,8 @@ void clMnCardT00::Update() {
         }
         break;
     case STATE_START_READ:
-        if (MsgPopup_GetCurrent() == -1) { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 4; }
-        else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 0; }
+        if (MsgPopup_GetCurrent() == -1) ButtonLamp_SetMode(LAMP_FLICKER);
+        else ButtonLamp_SetMode(LAMP_OFF);
         this->reading = 1;
         card_send_read_cmd_init();
         this->state = STATE_READ;

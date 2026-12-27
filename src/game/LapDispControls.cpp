@@ -18,7 +18,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
         totalLaps = 6;
     else
         totalLaps = 9;
-    fade->Set((-220.0f), 0.0f, 7);
+    fade->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.2f, 4);
     ResCtrl res;
     ResCtrl_Clear(&res);
@@ -96,7 +96,7 @@ void clLapDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = STATE_SLIDE_OUT;
-            Tween_Set(fade.get(), 7, 0.0f, (-220.0f));
+            Tween_Set(fade.get(), 7, 0.0f, -220.0f);
         }
     }
     if (state != STATE_SHOWN) {

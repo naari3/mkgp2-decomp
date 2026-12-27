@@ -9,6 +9,7 @@
 #include "game/types/FlowController.h"
 
 #include "game/types/clCardErrCheck.h"
+#include "game/clCardErrCheck.h"
 
 extern "C" {
 extern int g_cardErrorCode;

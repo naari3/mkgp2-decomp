@@ -283,11 +283,9 @@ void clRsContinueTask::Confirm() {
 void clRsContinueTask::Update() {
     InputState *in = MenuInput_Get();
     if (in->held == 1) {
-        clButtonLamp *lamp = clButtonLamp_GetInstance();
-        lamp->mode[0] = 4;
+        ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
-        clButtonLamp *lamp = clButtonLamp_GetInstance();
-        lamp->mode[0] = 1;
+        ButtonLamp_SetMode(LAMP_ON);
     }
     switch (this->state) {
     case -1: break;

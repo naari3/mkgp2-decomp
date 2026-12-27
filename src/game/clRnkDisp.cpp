@@ -14,10 +14,10 @@ extern "C" {
 static const float sRankPos[2] = { 582.5f, 58.5f };
 
 clRnkDisp::clRnkDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), position(0), offset((-220.0f)), countdown(0), fade(new clFloatCounter(0.0f)),
+    : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), fade(new clFloatCounter(0.0f)),
       scale(new clFloatCounter(0.0f)), rotation(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
     PreloadResource(0xB23);
-    fade->Set((-220.0f), 0.0f, 7);
+    fade->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     rotation->Set(0.0f, 0.0f, 1);
     alpha->Set(0, 0, 1);
