@@ -48,7 +48,7 @@ extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int 
     SpriteHandle_DrawOnce(&r, layer);
 }
 
-extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float w2, float w3, int id, unsigned int flags) {
+extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, unsigned int flags) {
     if (id < 0) {
         return;
     }
@@ -58,8 +58,8 @@ extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float w2, float
     r.x = x;
     r.y = y;
     r.z = 1.0f;
-    r.scaleX = w2;
-    r.scaleY = w3;
+    r.scaleX = sx;
+    r.scaleY = sy;
     if (flags & 1) {
         r.blendMode = 1;
         r.blendSrc = 4;
@@ -71,7 +71,7 @@ extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float w2, float
     SpriteHandle_DrawOnce(&r, layer);
 }
 
-extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float w, int id, unsigned int flags) {
+extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float rotation, int id, unsigned int flags) {
     if (id < 0) {
         return;
     }
@@ -81,7 +81,7 @@ extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float w, int i
     r.x = x;
     r.y = y;
     r.z = 1.0f;
-    r.rotation = w;
+    r.rotation = rotation;
     if (flags & 1) {
         r.blendMode = 1;
         r.blendSrc = 4;
