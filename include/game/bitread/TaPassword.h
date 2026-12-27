@@ -15,7 +15,8 @@ extern "C" {
 #endif
 
 void TaPassword_Build(const void *name, int chara, int kart, int ccClass, int cup,
-                      int longRound, int reverse, int coins, int a, int b, int c,
+                      int longRound, int reverse, int coins, int title, int titleParam,
+                      int titleName,
                       int saveBackup, float time);
 void TaPassword_Clear(void);
 char *TaPassword_GetText(void);
