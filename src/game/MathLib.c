@@ -454,46 +454,24 @@ void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right)
 void Matrix4_PreMultiplyRotX(float angle, Matrix4 destination, Matrix4 source)
 {
     Matrix4 rotation;
-    float sine, cosine;
 
-    Matrix4_Identity(rotation);
-    sine = LUT_Sine(angle);
-    cosine = LUT_Cosine(angle);
-    rotation[1][1] = sine;
-    rotation[2][1] = -cosine;
-    rotation[1][2] = cosine;
-    rotation[2][2] = sine;
+    C7_FillX(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
 void Matrix4_PreMultiplyRotY(float angle, Matrix4 destination, Matrix4 source)
 {
     Matrix4 rotation;
-    float sine, cosine;
 
-    Matrix4_Identity(rotation);
-    sine = LUT_Sine(angle);
-    cosine = LUT_Cosine(angle);
-    rotation[2][2] = sine;
-    rotation[2][0] = cosine;
-    rotation[0][2] = -cosine;
-    rotation[0][0] = sine;
+    C7_FillY(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
 void Matrix4_PreMultiplyRotZ(float angle, Matrix4 destination, Matrix4 source)
 {
     Matrix4 rotation;
-    float sine;
-    float cosine;
 
-    Matrix4_Identity(rotation);
-    sine = LUT_Sine(angle);
-    cosine = LUT_Cosine(angle);
-    rotation[0][0] = sine;
-    rotation[0][1] = cosine;
-    rotation[1][0] = -cosine;
-    rotation[1][1] = sine;
+    C7_FillZ(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
