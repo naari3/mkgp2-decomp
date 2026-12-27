@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLCGAMEDN_H
 
 #include "game/types/clCGame.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* The jump-distance mini-game (MiniGame "DN"): drive off the ramp, the
  * distance flown past the goal line is scored and paid out in coins.

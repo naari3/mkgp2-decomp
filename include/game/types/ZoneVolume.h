@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_ZONEVOLUME_H
 #define GAME_TYPES_ZONEVOLUME_H
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* One trigger zone as stored in the course tables: four corners, the zone
  * flags (4 = exact quad, else a box) and its vertical extent. */

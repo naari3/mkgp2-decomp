@@ -66,7 +66,7 @@ extern "C" {
  * reach the goal plane before the timer runs out). Same frame as
  * clCGameYI::Update. */
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/RCQuadPtsC.h"
 
 #include "game/types/clInputInterface.h"
@@ -96,12 +96,12 @@ extern float g_raceTimeRemaining;
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
 };
-Vec3 g_reverseChallengeCamEye;
-Vec3 g_reverseChallengeCamInterest;
+Vec g_reverseChallengeCamEye;
+Vec g_reverseChallengeCamInterest;
 
 #define RCF(x) (*(const float *)&(x))
 
-static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
+static inline unsigned char RC_InsideStartQuad(Vec *p, float *n)
 {
     float dx = p->x - g_reverseStartQuad.p[1][0];
     float dz = -(p->z - g_reverseStartQuad.p[1][1]);
@@ -138,7 +138,7 @@ extern "C" {
 #include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"
 struct RCPlayerCar : CarObject {
-    RCPlayerCar(Vec3 *pos, int chara)
+    RCPlayerCar(Vec *pos, int chara)
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 #include "game/types/KartDriver.h"
@@ -146,10 +146,10 @@ struct RCPlayerCar : CarObject {
 #include "game/types/RaceSound.h"
 
 struct RCDirLine {
-    Vec3 a;
-    Vec3 b;
-    Vec3 dir;
-    Vec3 normal;
+    Vec a;
+    Vec b;
+    Vec dir;
+    Vec normal;
     RCDirLine() {
         a.x = 150.0f;
         a.y = 0.0f;
@@ -165,9 +165,9 @@ struct RCDirLine {
     }
 };
 
-static inline int RC_PastGoal(Vec3 *p, RCDirLine *goal)
+static inline int RC_PastGoal(Vec *p, RCDirLine *goal)
 {
-    Vec3 v;
+    Vec v;
     PSVECSubtract(p, &goal->a, &v);
     return PSVECDotProduct(&v, &goal->normal) > 0.0f;
 }
@@ -196,7 +196,7 @@ struct RCQuadEdges {
 #include "game/RaceGameSetup.h"
 
 clCGameWC::clCGameWC() {
-    Vec3 pos;
+    Vec pos;
     float camA, camB;
 
     RaceGame_InitManagers();
@@ -256,15 +256,15 @@ clCGameWC::clCGameWC() {
 int clCGameWC::Update()
 {
     ItemObject info;
-    Vec3 pos;
-    Vec3 eye;
-    Vec3 at;
-    Vec3 dir;
-    Vec3 kartPos;
-    Vec3 off;
-    Vec3 delta;
-    Vec3 cur;
-    Vec3 p;
+    Vec pos;
+    Vec eye;
+    Vec at;
+    Vec dir;
+    Vec kartPos;
+    Vec off;
+    Vec delta;
+    Vec cur;
+    Vec p;
     clInputInterface *input;
     float accel;
     float brake;

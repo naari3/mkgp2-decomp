@@ -106,7 +106,7 @@ static const ZoneSrc sRBZones2[1] = {
     {{{3839.0f, 0.0f, 443.0f}, {4086.0f, 0.0f, 634.0f}, {4086.0f, 0.0f, 1148.0f}, {3839.0f, 0.0f, 1345.0f}}, 4, 0.0f, 0.0f},
 };
 
-int ZoneTable::FindContaining(Vec3 *pos) {
+int ZoneTable::FindContaining(Vec *pos) {
     int i;
     if (count == 0) {
         return -1;

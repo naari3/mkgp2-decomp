@@ -29,7 +29,7 @@ void clEnemyParam_FillItemListIds(clEnemyParam *param, int mode, int cup, int ro
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #ifdef __cplusplus
 class clEnemyThink;
 #else

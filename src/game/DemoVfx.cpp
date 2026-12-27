@@ -9,7 +9,7 @@ typedef float Mtx[3][4];
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
@@ -28,7 +28,7 @@ extern "C" {
 double tan(double);
 #include "sysdolphin/baselib/jobj.h"
 /* SDK and C library prototypes; see the note above */
-void PSMTXMultVec(float *, Vec3f *, Vec3f *);
+void PSMTXMultVec(float *, Vec *, Vec *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
 #include "game/clNormal3D.h"
@@ -74,7 +74,7 @@ void DemoVfx::Draw() {
 
         for (i = 0; i < 60; i++) {
             if (this->parts[i].active && this->parts[i].layer == layer) {
-                Vec3f pos;
+                Vec pos;
                 Mtx m;
                 float z = this->parts[i].depth;
                 float hh;

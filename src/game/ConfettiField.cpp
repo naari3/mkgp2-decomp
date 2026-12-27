@@ -8,7 +8,7 @@ C_REGION_BEGIN
 C_REGION_END
 
 typedef float Mtx[3][4];
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/text_word.h"
 
 extern "C" {
@@ -32,7 +32,7 @@ extern void HSD_StateSetCullMode(int mode);
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 extern void PSMTXIdentity(Mtx m);
-extern float PSVECDotProduct(const Vec3f *a, const Vec3f *b);
+extern float PSVECDotProduct(const Vec *a, const Vec *b);
 #include "game/objview/part_render_private.h"
 #include "game/MemoryManager_Alloc.h"
 }
@@ -103,8 +103,8 @@ void ConfettiField::Draw() {
 
 void ConfettiField::Update() {
     Mtx rot;
-    Vec3f v;
-    Vec3f up;
+    Vec v;
+    Vec up;
     float aspect;
     float t;
     float tx;

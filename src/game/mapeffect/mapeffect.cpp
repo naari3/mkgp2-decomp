@@ -255,7 +255,7 @@ static inline float (*JObjGetMtxPtr(HSD_JObj *jobj))[4] {
     return jobj->mtx;
 }
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 
 #include "game/types/clMapEffectParts.h"
@@ -1014,7 +1014,7 @@ inline void clMapEffectKP::Update() {
         JObjSetRotationY(skycloud, skycloudYaw);
     }
     if (GetCourseScene3D()) {
-        Vec3f pos;
+        Vec pos;
 
         GetCourseScene3D()->GetEyePosition(&pos);
         if (zone->Contains(&pos)) {
@@ -1128,7 +1128,7 @@ inline clReverbCtrl::~clReverbCtrl() {
 
 inline void clReverbCtrl::Update() {
     if (GetCourseScene3D() && vol) {
-        Vec3f pos;
+        Vec pos;
 
         GetCourseScene3D()->GetEyePosition(&pos);
         ClSound_SetReverb(vol->Contains(&pos));

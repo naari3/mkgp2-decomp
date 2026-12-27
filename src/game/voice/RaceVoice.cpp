@@ -716,16 +716,16 @@ RaceVoiceCourseLine g_voiceLinesCup6Long[2] = {
     { 1, { 0, 0, 0 }, 3524.14f, 753.554f, 4051.371f, 764.221f }
 };
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern float PSVECMag(Vec3 *v);
-extern void PSVECNormalize(Vec3 *src, Vec3 *dst);
-extern float PSVECDotProduct(Vec3 *a, Vec3 *b);
+extern float PSVECMag(Vec *v);
+extern void PSVECNormalize(Vec *src, Vec *dst);
+extern float PSVECDotProduct(Vec *a, Vec *b);
 #include "game/ItemEffectBusInline.h"
 /* v lies between 0 and den (either sign): the segment parameter v/den is in [0, 1]. */
 #define WITHIN_SPAN(v, den) (((den) > 0.0f && 0.0f <= (v) && (v) <= (den)) || ((den) < 0.0f && (den) <= (v) && (v) <= 0.0f))
@@ -4426,9 +4426,9 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k) {
     float dist;
     float d;
     float e;
-    Vec3 a;
-    Vec3 b;
-    Vec3 v;
+    Vec a;
+    Vec b;
+    Vec v;
     if (self == k) {
         return -1.0f;
     }
@@ -4473,9 +4473,9 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
     float dist;
     float d;
     float e;
-    Vec3 a;
-    Vec3 b;
-    Vec3 v;
+    Vec a;
+    Vec b;
+    Vec v;
     if (self == k) {
         return -1.0f;
     }

@@ -12,7 +12,7 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
 extern "C" { const char *g_shootingStarModelName = "shooting_star.dat"; const char *g_starDustModelName = "star_dust.dat"; }
-const Vec3f kShootingStarPoints[12] = {
+const Vec kShootingStarPoints[12] = {
     { -112.0f, -112.0f, 0.0f },
     { -188.0f, -194.0f, 0.0f },
     { -258.0f, -268.0f, 0.0f },
@@ -59,7 +59,7 @@ clRBShootingStar::~clRBShootingStar() {
 }
 
 extern "C" {
-extern const Vec3f kShootingStarPoints[12];
+extern const Vec kShootingStarPoints[12];
 #include "sysdolphin/baselib/jobj.h"
 }
 static inline float variation(clRBShootingStar *o) {
@@ -154,7 +154,7 @@ void clRBShootingStar::Draw() {
     ShootingStar *p;
     StarSparkle *q;
     float (*view)[4];
-    Vec3f pos;
+    Vec pos;
     if (count == 0) return;
     view = GetCourseScene3D()->GetProjMatrix_Cached();
     for (i = 0; i < count; i++) {

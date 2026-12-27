@@ -25,7 +25,7 @@ typedef float Mtx[3][4];
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 C_REGION_END
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
@@ -50,7 +50,7 @@ void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
-void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
+void PSMTXMultVec(float (*m)[4], Vec *src, Vec *dst);
 #include "sysdolphin/baselib/cobj.h"
 void PSMTXCopy(const Mtx src, Mtx dst);
 #include "game/Cull_SphereInFrustum.h"
@@ -59,8 +59,8 @@ void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 #include "game/clGame.h"
 /* as above */
-void PSVECSubtract(const Vec3 *, const Vec3 *, Vec3 *);
-float PSVECSquareMag(const Vec3 *);
+void PSVECSubtract(const Vec *, const Vec *, Vec *);
+float PSVECSquareMag(const Vec *);
 void __assert(char *, int, char *);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
@@ -85,7 +85,7 @@ static const float amplitude[BUBBLE_SIZES] = {2.0f, 1.5f, 1.0f};
 static const float fadeStart[BUBBLE_SIZES] = {60.0f, 90.0f, 120.0f};
 static const float fadeEnd[BUBBLE_SIZES] = {90.0f, 120.0f, 150.0f};
 static const char *sJointName = "RB_road_rb_bubble_joint";
-static const Vec3 origin = {0.0f, 0.0f, 0.0f};
+static const Vec origin = {0.0f, 0.0f, 0.0f};
 
 struct BubbleEmitter {
     HSD_JObj *joint;
@@ -96,7 +96,7 @@ struct BubbleEmitter {
 struct BubbleParticle {
     unsigned char type;
     char pad[3];
-    Vec3 pos;
+    Vec pos;
     float age, scale, speed, frequency, amplitude, offset, alpha;
 };
 
@@ -176,12 +176,12 @@ static inline HSD_JObj *GetJoint(BubbleEmitter *e) {
 /* The joint is read through two inline levels: its temp is then created
  * after UpdateParticles' locals (inlines expand level by level), so it is
  * coloured just before the final loop's offset IV and frees r26 for it. */
-static inline void CopyPos(Vec3 *pos, HSD_JObj *joint) {
+static inline void CopyPos(Vec *pos, HSD_JObj *joint) {
     pos->x=joint->translate.x; pos->y=joint->translate.y; pos->z=joint->translate.z;
 }
 void clRBBubble::Update() {
     clCamera *camera;
-    Vec3 eye, pos, delta, nearest;
+    Vec eye, pos, delta, nearest;
     float best, dist, r;
     int i;
     BubbleEmitter *e;

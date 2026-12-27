@@ -547,15 +547,15 @@ static const CoinSpawn kDemoCoinTable[10] = {
     {66.5785f, 0.0f, -1.5167f, 0},
     {0.0f, 0.0f, 0.0f, 2},
 };
-static const Vec3f kTitleCamEye = { 0.0f, 0.0f, 1.0f };
-static const Vec3f kTitleCamUp = { 0.0f, 1.0f, 0.0f };
-static const Vec3f kTitleCamTarget = { 0.0f, 0.0f, 0.0f };
-static const Vec3f kNintendoCamEye = { 0.0f, 0.0f, 1.0f };
-static const Vec3f kNintendoCamUp = { 0.0f, 1.0f, 0.0f };
-static const Vec3f kNintendoCamTarget = { 0.0f, 0.0f, 0.0f };
-static const Vec3f kNamcoCamEye = { 0.0f, 0.0f, 1.0f };
-static const Vec3f kNamcoCamUp = { 0.0f, 1.0f, 0.0f };
-static const Vec3f kNamcoCamTarget = { 0.0f, 0.0f, 0.0f };
+static const Vec kTitleCamEye = { 0.0f, 0.0f, 1.0f };
+static const Vec kTitleCamUp = { 0.0f, 1.0f, 0.0f };
+static const Vec kTitleCamTarget = { 0.0f, 0.0f, 0.0f };
+static const Vec kNintendoCamEye = { 0.0f, 0.0f, 1.0f };
+static const Vec kNintendoCamUp = { 0.0f, 1.0f, 0.0f };
+static const Vec kNintendoCamTarget = { 0.0f, 0.0f, 0.0f };
+static const Vec kNamcoCamEye = { 0.0f, 0.0f, 1.0f };
+static const Vec kNamcoCamUp = { 0.0f, 1.0f, 0.0f };
+static const Vec kNamcoCamTarget = { 0.0f, 0.0f, 0.0f };
 static const float kPairPositions[10] = {
     20.0f, 30.0f, 320.0f, 40.0f, 560.0f, 20.0f, 10.0f, 440.0f, 580.0f, 450.0f,
 };

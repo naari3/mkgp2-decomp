@@ -34,7 +34,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void PSVECNormalize(const Vec3f *, Vec3f *);
+extern void PSVECNormalize(const Vec *, Vec *);
 }
 clWCBlossom::clWCBlossom() {
     int i;
@@ -75,9 +75,9 @@ clWCBlossom::~clWCBlossom() {
 
 extern "C" {
 /* SDK and C library prototypes; see the note above */
-float PSVECSquareMag(const Vec3f *);
-float PSVECDotProduct(const Vec3f *, const Vec3f *);
-void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
+float PSVECSquareMag(const Vec *);
+float PSVECDotProduct(const Vec *, const Vec *);
+void PSMTXMultVec(const Mtx, const Vec *, Vec *);
 float Saturate_Double(float, float, float);
 }
 
@@ -110,8 +110,8 @@ static inline float PhaseRandom(clWCBlossom *self, float scale, float base) {
 void clWCBlossom::Update() {
     clCamera *scene = GetCourseScene3D();
     if (scene == 0) return;
-    Vec3f camera;
-    Vec3f delta;
+    Vec camera;
+    Vec delta;
     Mtx rotation;
     scene->GetEyePosition(&camera);
     for (int i = 0; i < 7; i++) {

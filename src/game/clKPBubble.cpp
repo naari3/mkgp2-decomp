@@ -23,10 +23,10 @@ void __assert(char *,int,char *);
 typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
-/* on Vec3f and the local Mtx typedef; see above */
-void PSVECSubtract(Vec3f *, Vec3f *, Vec3f *);
-void PSVECScale(Vec3f *, Vec3f *, float);
-void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
+/* on Vec and the local Mtx typedef; see above */
+void PSVECSubtract(Vec *, Vec *, Vec *);
+void PSVECScale(Vec *, Vec *, float);
+void PSVECAdd(Vec *, Vec *, Vec *);
 double atan2(double, double);
 
 /* as above */
@@ -107,7 +107,7 @@ void clKPBubble::Update() {
     BoxSlot *it;
     int i;
     int spawned;
-    Vec3f d;
+    Vec d;
 
     if (count == 0) {
         return;

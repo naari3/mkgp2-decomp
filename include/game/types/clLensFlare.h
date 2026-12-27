@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLLENSFLARE_H
 #define GAME_TYPES_CLLENSFLARE_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/ZProbe.h"
 

@@ -3,7 +3,7 @@
 #include "game/types/size_t.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/GrowEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/types/DListQuadInfo.h"

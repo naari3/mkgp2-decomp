@@ -5,7 +5,7 @@
 #include "game/types/ZoneVisibility.h"
 #include "game/types/clModelMgr.h"
 
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *translate) {
+static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec *translate) {
     if (jobj == 0) {
         __assert("jobj.h", 0x3E4, "jobj");
     }
@@ -53,7 +53,7 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
     }
 }
 
-static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec3f *translate) {
+static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, const Vec *translate) {
     if (jobj == 0) {
         __assert("jobj.h", 0x3A9, "jobj");
     }
@@ -76,7 +76,7 @@ public:
     const ModelDef *def;
     HSD_JObj *jobj;
     float frame;
-    Vec3f offset;
+    Vec offset;
     virtual void Update();
     virtual void Draw();
 
@@ -126,18 +126,18 @@ inline void clModel::UpdateFrame() {
 class clModelM : public clModel {
 public:
     const ModelPath *path;
-    Vec3f p0;
-    Vec3f p1;
-    Vec3f p2;
+    Vec p0;
+    Vec p1;
+    Vec p2;
     int index;
     float t;
-    Vec3f pos;
-    Vec3f prevPos;
+    Vec pos;
+    Vec prevPos;
     float heading;
 
     clModelM(clNormal3D *obj, ModelDef *d);
     virtual void Update() {
-        Vec3f d;
+        Vec d;
         t += path->speed;
         if (t >= 1.0f) {
             t -= 1.0f;
@@ -157,8 +157,8 @@ public:
     }
 
     virtual void Draw() {
-        Vec3f p;
-        Vec3f view;
+        Vec p;
+        Vec view;
         if (jobj == 0) {
             return;
         }
@@ -185,7 +185,7 @@ public:
         }
     }
 
-    const Vec3f &Point(int i) {
+    const Vec &Point(int i) {
         int n = path->count;
         if (i >= n) {
             i -= n;
@@ -212,8 +212,8 @@ class clModelPR : public clModel {
 public:
     const ModelParam *param;
     virtual void Draw() {
-        Vec3f pos;
-        Vec3f view;
+        Vec pos;
+        Vec view;
         if (jobj == 0) {
             return;
         }
@@ -275,10 +275,10 @@ public:
 
 class clModelP : public clModel {
 public:
-    const Vec3f *param;
+    const Vec *param;
     virtual void Draw() {
-        Vec3f pos;
-        Vec3f view;
+        Vec pos;
+        Vec view;
         if (jobj == 0) {
             return;
         }
@@ -304,7 +304,7 @@ public:
     }
 
     clModelP(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
-        param = (const Vec3f *)d->param;
+        param = (const Vec *)d->param;
     }
 };
 
@@ -345,8 +345,8 @@ void clModelMgr::Draw() {
 
 void clModel::Draw() {
     HSD_JObj *j = jobj;
-    Vec3f pos;
-    Vec3f view;
+    Vec pos;
+    Vec view;
     if (j == 0) {
         return;
     }
@@ -412,7 +412,7 @@ static const ModelDef sDefs_MRA_fuusen_A[2] = {
     { 0, MODEL_PLAIN, 0.0f, 600.0f, 0x7, 0, -1 },
     { 0, MODEL_END },
 };
-static const Vec3f sPathPoints_MRA_fruitsship_A[16] = {
+static const Vec sPathPoints_MRA_fruitsship_A[16] = {
     { 2000.0f, -330.0f, -1780.0f },
     { 1450.0f, -330.0f, -1550.0f },
     { 1200.0f, -330.0f, -1140.0f },
@@ -435,10 +435,10 @@ static const ModelDef sDefs_MRA_fruitsship_A[2] = {
     { 0, MODEL_PATH, 150.0f, 0.0f, 0x14, &sPath_MRA_fruitsship_A, -1 },
     { 0, MODEL_END },
 };
-static const Vec3f sPos_MRA_monte = { 1082.385f, -272.146f, -3681.87f };
-static const Vec3f sPos_MRA_monte_2 = { 2922.692f, -195.723f, -3789.04f };
-static const Vec3f sPos_MRA_monte_3 = { 1093.147f, -257.342f, -3760.04f };
-static const Vec3f sPos_MRA_monte_4 = { 2574.245f, -229.68f, -3245.33f };
+static const Vec sPos_MRA_monte = { 1082.385f, -272.146f, -3681.87f };
+static const Vec sPos_MRA_monte_2 = { 2922.692f, -195.723f, -3789.04f };
+static const Vec sPos_MRA_monte_3 = { 1093.147f, -257.342f, -3760.04f };
+static const Vec sPos_MRA_monte_4 = { 2574.245f, -229.68f, -3245.33f };
 static const ModelDef sDefs_MRA_monte[5] = {
     { "MRA_chara_monte1_joint", MODEL_POS, 50.0f, 70.0f, 0x9, &sPos_MRA_monte, -1 },
     { "MRA_chara_monte2_joint", MODEL_POS, 50.0f, 70.0f, 0x9, &sPos_MRA_monte_2, -1 },
@@ -446,10 +446,10 @@ static const ModelDef sDefs_MRA_monte[5] = {
     { "MRA_chara_monte4_joint", MODEL_POS, 50.0f, 70.0f, 0x9, &sPos_MRA_monte_4, -1 },
     { 0, MODEL_END },
 };
-static const Vec3f sPos_MRA_kinopio = { 2906.902f, -221.982f, -2922.8f };
-static const Vec3f sPos_MRA_kinopio_4 = { 2817.781f, -245.145f, -2121.43f };
-static const Vec3f sPos_MRA_kinopio_2 = { 2986.263f, -239.393f, -2301.03f };
-static const Vec3f sPos_MRA_kinopio_3 = { 2735.767f, -173.646f, -1967.05f };
+static const Vec sPos_MRA_kinopio = { 2906.902f, -221.982f, -2922.8f };
+static const Vec sPos_MRA_kinopio_4 = { 2817.781f, -245.145f, -2121.43f };
+static const Vec sPos_MRA_kinopio_2 = { 2986.263f, -239.393f, -2301.03f };
+static const Vec sPos_MRA_kinopio_3 = { 2735.767f, -173.646f, -1967.05f };
 static const ModelDef sDefs_MRA_kinopio[5] = {
     { "MRA_chara_kino_a_joint", MODEL_POS, 20.0f, 100.0f, 0x9, &sPos_MRA_kinopio, -1 },
     { "MRA_chara_kino_b_joint", MODEL_POS, 20.0f, 100.0f, 0x9, &sPos_MRA_kinopio_2, -1 },
@@ -457,25 +457,25 @@ static const ModelDef sDefs_MRA_kinopio[5] = {
     { "MRA_chara_kino_d_joint", MODEL_POS, 20.0f, 100.0f, 0x9, &sPos_MRA_kinopio_4, -1 },
     { 0, MODEL_END },
 };
-static const Vec3f sPathPoints_MRA_poihana[4] = {
+static const Vec sPathPoints_MRA_poihana[4] = {
     { 2805.012f, -243.51f, 332.5673f },
     { 2737.56f, -243.51f, 487.2328f },
     { 2579.072f, -243.51f, 444.0978f },
     { 2646.672f, -243.51f, 285.823f },
 };
-static const Vec3f sPathPoints_MRA_poihana_2[4] = {
+static const Vec sPathPoints_MRA_poihana_2[4] = {
     { 2945.352f, -247.736f, -558.89f },
     { 3163.506f, -247.736f, -609.875f },
     { 3143.833f, -247.736f, -819.927f },
     { 2924.097f, -247.736f, -781.062f },
 };
-static const Vec3f sPathPoints_MRA_poihana_3[4] = {
+static const Vec sPathPoints_MRA_poihana_3[4] = {
     { 2693.646f, -247.736f, -36.4591f },
     { 2911.8f, -247.736f, -87.4446f },
     { 2892.127f, -247.736f, -297.496f },
     { 2672.391f, -247.736f, -258.631f },
 };
-static const Vec3f sPathPoints_MRA_poihana_4[4] = {
+static const Vec sPathPoints_MRA_poihana_4[4] = {
     { 625.7832f, -245.579f, 1143.636f },
     { 516.1244f, -245.579f, 1334.409f },
     { 327.1905f, -245.579f, 1255.43f },
@@ -485,11 +485,11 @@ static const ModelPath sPath_MRA_poihana = { sPathPoints_MRA_poihana, 4, 0.00833
 static const ModelPath sPath_MRA_poihana_2 = { sPathPoints_MRA_poihana_2, 4, 0.008333334f };
 static const ModelPath sPath_MRA_poihana_3 = { sPathPoints_MRA_poihana_3, 4, 0.008333334f };
 static const ModelPath sPath_MRA_poihana_4 = { sPathPoints_MRA_poihana_4, 4, 0.008333334f };
-static const Vec3f sPos_MRA_poihana = { 3011.354f, -223.413f, -386.501f };
-static const Vec3f sPos_MRA_poihana_2 = { 2790.392f, -223.413f, 126.5819f };
-static const Vec3f sPos_MRA_poihana_3 = { 3337.182f, -223.413f, -1015.68f };
-static const Vec3f sPos_MRA_poihana_4 = { 2466.243f, -223.413f, 748.0596f };
-static const Vec3f sPos_MRA_poihana_5 = { 2579.112f, -220.892f, 625.8945f };
+static const Vec sPos_MRA_poihana = { 3011.354f, -223.413f, -386.501f };
+static const Vec sPos_MRA_poihana_2 = { 2790.392f, -223.413f, 126.5819f };
+static const Vec sPos_MRA_poihana_3 = { 3337.182f, -223.413f, -1015.68f };
+static const Vec sPos_MRA_poihana_4 = { 2466.243f, -223.413f, 748.0596f };
+static const Vec sPos_MRA_poihana_5 = { 2579.112f, -220.892f, 625.8945f };
 static const ModelDef sDefs_MRA_poihana[10] = {
     { "MRA_poihana_poihana_a_joint", MODEL_PATH, 30.0f, 40.0f, 0x9, &sPath_MRA_poihana, -1 },
     { "MRA_poihana_poihana_b_joint", MODEL_PATH, 30.0f, 40.0f, 0x9, &sPath_MRA_poihana_2, -1 },
@@ -618,7 +618,7 @@ static const ModelDef sDefs_map_chara_tv_C[2] = {
     { "map_chara_tv_C_joint", MODEL_POS_ROT, 150.0f, 120.0f, 0x9, &sPlace_map_chara_tv_A, -1 },
     { 0, MODEL_END },
 };
-static const Vec3f sPos_map_chara_warigate_A = { 810.0f, 236.44f, 84.3475f };
+static const Vec sPos_map_chara_warigate_A = { 810.0f, 236.44f, 84.3475f };
 static const ModelDef sDefs_map_chara_warigate_A[2] = {
     { 0, MODEL_POS, 50.0f, 60.0f, 0xD, &sPos_map_chara_warigate_A, -1 },
     { 0, MODEL_END },
@@ -1146,7 +1146,7 @@ static const ModelDef sDefs_obj_utubo_2[3] = {
     { "obj_utubo_joint", MODEL_POS_ROT, 800.0f, 120.0f, 0x1, &sPlace_obj_utubo_2_3, 0x3FE },
     { 0, MODEL_END },
 };
-static const Vec3f sPathPoints_obj_dolfin[8] = {
+static const Vec sPathPoints_obj_dolfin[8] = {
     { -5073.33f, -70.1741f, 1103.726f },
     { -3772.35f, 198.6519f, 1177.327f },
     { -3643.01f, 187.5432f, 1677.027f },
@@ -1156,7 +1156,7 @@ static const Vec3f sPathPoints_obj_dolfin[8] = {
     { -3751.98f, 159.6336f, 3178.872f },
     { -5081.13f, 184.1657f, 3160.608f },
 };
-static const Vec3f sPathPoints_obj_dolfin_2[8] = {
+static const Vec sPathPoints_obj_dolfin_2[8] = {
     { -2790.17f, 73.0242f, 1456.673f },
     { -3985.28f, 278.3566f, 1530.273f },
     { -4114.62f, 237.9431f, 2029.973f },
@@ -1173,91 +1173,91 @@ static const ModelDef sDefs_obj_dolfin[3] = {
     { "obj_dolfin_joint", MODEL_PATH, 200.0f, 60.0f, 0x1, &sPath_obj_dolfin_2, 0xE },
     { 0, MODEL_END },
 };
-static const Vec3f sPathPoints_obj_shark[4] = {
+static const Vec sPathPoints_obj_shark[4] = {
     { -3375.23f, 179.5134f, -116.808f },
     { -4204.98f, -257.807f, -44.9933f },
     { -4139.99f, -234.021f, 549.4822f },
     { -3289.07f, 174.2655f, 421.7146f },
 };
-static const Vec3f sPathPoints_obj_shark_2[4] = {
+static const Vec sPathPoints_obj_shark_2[4] = {
     { -3351.26f, -2008.12f, 2812.606f },
     { -4177.81f, -2204.35f, 2746.68f },
     { -4293.73f, -2223.96f, 3333.509f },
     { -3433.65f, -2056.23f, 3435.128f },
 };
-static const Vec3f sPathPoints_obj_shark_3[4] = {
+static const Vec sPathPoints_obj_shark_3[4] = {
     { -6441.89f, -2439.71f, 5529.119f },
     { -6724.32f, -2451.77f, 4956.356f },
     { -7210.0f, -2474.95f, 5223.252f },
     { -6934.71f, -2482.34f, 5792.759f },
 };
-static const Vec3f sPathPoints_obj_shark_2_2[4] = {
+static const Vec sPathPoints_obj_shark_2_2[4] = {
     { -4756.97f, -536.825f, 2532.659f },
     { -4220.15f, -605.858f, 2414.024f },
     { -4272.22f, -598.469f, 2743.589f },
     { -4794.14f, -548.884f, 2702.467f },
 };
-static const Vec3f sPathPoints_obj_shark_2_3[4] = {
+static const Vec sPathPoints_obj_shark_2_3[4] = {
     { -3263.08f, -881.918f, 1213.169f },
     { -4524.87f, -900.689f, 1092.43f },
     { -4603.78f, -920.297f, 1567.169f },
     { -3710.69f, -903.545f, 1715.103f },
 };
-static const Vec3f sPathPoints_obj_shark_2_4[4] = {
+static const Vec sPathPoints_obj_shark_2_4[4] = {
     { -2791.19f, -2889.7f, -4186.13f },
     { -2872.09f, -2936.63f, -3807.6f },
     { -3537.13f, -2938.47f, -3806.89f },
     { -6934.71f, -2894.52f, -4189.61f },
 };
-static const Vec3f sPathPoints_obj_shark_unused[4] = {
+static const Vec sPathPoints_obj_shark_unused[4] = {
     { -2151.58f, 295.8005f, -1862.38f },
     { -2361.06f, 283.741f, -2436.7f },
     { -2846.74f, 260.5587f, -2211.5f },
     { -2649.72f, 253.1692f, -1698.06f },
 };
-static const Vec3f sPathPoints_obj_shark_unused_2[4] = {
+static const Vec sPathPoints_obj_shark_unused_2[4] = {
     { -4329.53f, 386.092f, 2637.034f },
     { -5082.75f, 380.3309f, 2571.108f },
     { -5184.02f, 396.67f, 3297.25f },
     { -4397.26f, 373.9259f, 3398.868f },
 };
-static const Vec3f sPathPoints_obj_shark_unused_3[4] = {
+static const Vec sPathPoints_obj_shark_unused_3[4] = {
     { -2689.4f, 443.419f, 4038.055f },
     { -3257.71f, 432.616f, 4069.248f },
     { -3270.57f, 457.6185f, 4694.567f },
     { -2696.29f, 438.1711f, 4691.373f },
 };
-static const Vec3f sPathPoints_obj_shark_unused2[4] = {
+static const Vec sPathPoints_obj_shark_unused2[4] = {
     { -3572.55f, 95.0f, 50.0f },
     { -4204.98f, -90.0f, 23.6817f },
     { -4231.06f, -66.2141f, 550.0f },
     { -3577.47f, 88.5355f, 520.0f },
 };
-static const Vec3f sPathPoints_obj_shark_unused2_2[4] = {
+static const Vec sPathPoints_obj_shark_unused2_2[4] = {
     { -1908.07f, -868.433f, 553.109f },
     { -2661.3f, -1064.66f, 487.1829f },
     { -2762.56f, -1084.27f, 1213.324f },
     { -1975.8f, -916.547f, 1314.943f },
 };
-static const Vec3f sPathPoints_obj_shark_unused2_3[4] = {
+static const Vec sPathPoints_obj_shark_unused2_3[4] = {
     { -5889.93f, -1622.31f, 1465.602f },
     { -6172.36f, -1634.37f, 892.8392f },
     { -6658.04f, -1657.55f, 1159.735f },
     { -6382.75f, -1664.94f, 1729.242f },
 };
-static const Vec3f sPathPoints_obj_shark_3_2[4] = {
+static const Vec sPathPoints_obj_shark_3_2[4] = {
     { -5849.82f, -691.363f, 2681.404f },
     { -6132.26f, -703.423f, 2108.641f },
     { -6617.93f, -726.605f, 2375.537f },
     { -6342.65f, -733.994f, 2945.044f },
 };
-static const Vec3f sPathPoints_obj_shark_3_3[4] = {
+static const Vec sPathPoints_obj_shark_3_3[4] = {
     { -5996.17f, -2313.57f, -42.6456f },
     { -6564.48f, -2324.37f, -11.4528f },
     { -6577.34f, -2299.37f, 613.8666f },
     { -6003.07f, -2318.82f, 610.6722f },
 };
-static const Vec3f sPathPoints_obj_shark_3_4[4] = {
+static const Vec sPathPoints_obj_shark_3_4[4] = {
     { -1967.26f, -1414.66f, 454.4614f },
     { -2720.49f, -1438.4f, 388.5353f },
     { -2821.75f, -1458.0f, 1114.677f },
@@ -1308,55 +1308,55 @@ static const ModelDef sDefs_obj_shark_3[4] = {
     { "obj_shark_joint", MODEL_PATH, 260.0f, 60.0f, 0x1, &sPath_obj_shark_3_4, 0x3FE },
     { 0, MODEL_END },
 };
-static const Vec3f sPathPoints_obj_gyogun[4] = {
+static const Vec sPathPoints_obj_gyogun[4] = {
     { -4913.69f, 234.9393f, -762.985f },
     { -4626.14f, 339.1031f, -752.317f },
     { -4652.5f, 356.4944f, -396.221f },
     { -4934.59f, 250.6968f, -424.987f },
 };
-static const Vec3f sPathPoints_obj_gyogun_2[4] = {
+static const Vec sPathPoints_obj_gyogun_2[4] = {
     { -4755.42f, 165.4251f, 5717.582f },
     { -4768.58f, 170.0044f, 5157.211f },
     { -4395.54f, 158.7741f, 5147.209f },
     { -4388.95f, 173.4487f, 5717.13f },
 };
-static const Vec3f sPathPoints_obj_gyogun_3[4] = {
+static const Vec sPathPoints_obj_gyogun_3[4] = {
     { -5524.11f, 176.2227f, 5095.933f },
     { -5520.28f, 235.4036f, 5488.893f },
     { -5939.58f, 337.3842f, 5494.14f },
     { -5923.17f, 273.8996f, 5094.995f },
 };
-static const Vec3f sPathPoints_obj_gyogun_2_2[4] = {
+static const Vec sPathPoints_obj_gyogun_2_2[4] = {
     { -2874.0f, 365.2595f, -538.047f },
     { -2654.06f, 319.5751f, -186.432f },
     { -3579.49f, 387.9289f, 309.4052f },
     { -3779.2f, 452.8672f, -48.3939f },
 };
-static const Vec3f sPathPoints_obj_gyogun_2_3[4] = {
+static const Vec sPathPoints_obj_gyogun_2_3[4] = {
     { -4887.85f, -206.102f, -279.955f },
     { -4476.43f, -280.122f, 373.3613f },
     { -4751.13f, -346.047f, 530.1506f },
     { -5142.32f, -276.332f, -129.351f },
 };
-static const Vec3f sPathPoints_obj_gyogun_2_4[4] = {
+static const Vec sPathPoints_obj_gyogun_2_4[4] = {
     { -6564.31f, -2461.12f, 4612.832f },
     { -6033.03f, -2421.53f, 5432.897f },
     { -6307.73f, -2341.39f, 5589.687f },
     { -6818.78f, -2385.28f, 4763.437f },
 };
-static const Vec3f sPathPoints_obj_gyogun_3_2[4] = {
+static const Vec sPathPoints_obj_gyogun_3_2[4] = {
     { -5899.54f, -1423.45f, -170.497f },
     { -5533.02f, -1469.14f, 404.4631f },
     { -6263.03f, -1503.45f, 928.2195f },
     { -6714.01f, -1438.51f, -368.0132f },
 };
-static const Vec3f sPathPoints_obj_gyogun_3_3[4] = {
+static const Vec sPathPoints_obj_gyogun_3_3[4] = {
     { -3337.73f, -515.76f, 1400.46f },
     { -3075.06f, -573.927f, 1947.791f },
     { -3907.01f, -659.006f, 2289.403f },
     { -4129.86f, -591.351f, 1702.411f },
 };
-static const Vec3f sPathPoints_obj_gyogun_3_4[4] = {
+static const Vec sPathPoints_obj_gyogun_3_4[4] = {
     { -3580.35f, -2847.55f, -4422.53f },
     { -2808.96f, -2809.97f, -4399.65f },
     { -2713.88f, -2727.83f, -4207.46f },

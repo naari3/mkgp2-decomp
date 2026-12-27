@@ -2,7 +2,7 @@
 #define GAME_TYPES_WARPZONE_H
 
 #include "game/types/Vec3c.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* One warp/dash zone (0x50): its course node, the four edge vectors between
  * the node's corners, the plane normal and the exit direction. */

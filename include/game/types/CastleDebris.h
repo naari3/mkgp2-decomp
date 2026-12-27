@@ -4,7 +4,7 @@
 struct clNormal3D;
 struct clLavaSplash;
 struct DebrisGroup;
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* The castle fragments of the KP mini-game (KP_challenge_ashi.dat, joints
  * KP_castle_hahen_*): four groups that the shells knock loose, plus the lava

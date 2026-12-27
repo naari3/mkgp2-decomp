@@ -7,7 +7,7 @@
  */
 
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -15,7 +15,7 @@ struct Debris {
     HSD_JObj *jobj;
     unsigned char alive;
     char pad05[0x3];
-    Vec3f vel;
+    Vec vel;
     char pad14[0xC];
 };
 
@@ -28,7 +28,7 @@ struct DebrisGroup {
 
 struct DebrisSpawn {
     int count;
-    Vec3f pos;
+    Vec pos;
 };
 
 #include "game/types/clNormal3D.h"
@@ -44,13 +44,13 @@ extern "C" {
 void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
 /* SDK and C library prototypes; see the note above */
-void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
+void PSVECAdd(Vec *, Vec *, Vec *);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MemoryManager_Alloc.h"
 /* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
-void PSVECSubtract(Vec3f *, const Vec3f *, Vec3f *);
-float PSVECSquareMag(Vec3f *);
+void PSVECSubtract(Vec *, const Vec *, Vec *);
+float PSVECSquareMag(Vec *);
 }
 
 static const DebrisSpawn sDebrisSpawn[4] = {
@@ -82,7 +82,7 @@ void CastleDebris::Draw() {
 void CastleDebris::Update() {
     unsigned int g;
     int i;
-    Vec3f pos;
+    Vec pos;
 
     for (g = 0; g < 4; g++) {
         if (this->groups[g].active) {
@@ -106,11 +106,11 @@ void CastleDebris::Update() {
     this->splash->Update();
 }
 
-int CastleDebris::TriggerNear(Vec3 *at, float radius) {
+int CastleDebris::TriggerNear(Vec *at, float radius) {
     unsigned int g;
     int i;
     float range;
-    Vec3f d;
+    Vec d;
 
     range = 10.0f + radius;
     range = range * range;

@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLITEMBOX_H
 
 #include "game/types/DebrisBurst.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 typedef struct clItemBox clItemBox;
 #ifdef __cplusplus

@@ -10,14 +10,14 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
-float PSVECSquareMag(const Vec3f *);
+float PSVECSquareMag(const Vec *);
 #include "sysdolphin/baselib/jobj.h"
 
 void SwitchList::Update() {
     for (SwitchNode *entry = this->head; entry; entry = entry->next) {
         if (0.0f != entry->radius) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
-                Vec3f pos;
+                Vec pos;
                 GetCourseScene3D()->GetEyePosition(&pos);
                 PSVECSubtract(&entry->center, &pos, &pos);
                 if (PSVECSquareMag(&pos) > entry->distanceSquared) {

@@ -192,7 +192,7 @@ extern "C" {
 
 typedef unsigned char u8;
 
-void KartMovement::SetPosition(Vec3 *pos, u8 flag) {
+void KartMovement::SetPosition(Vec *pos, u8 flag) {
     float z, y, x;
 
     x = pos->x;
@@ -226,7 +226,7 @@ extern "C" {
 extern double atan2(double y, double x);
 }
 
-static inline void SetV3(Vec3 *d, float x, float y, float z) {
+static inline void SetV3(Vec *d, float x, float y, float z) {
     d->x = x;
     d->y = y;
     d->z = z;
@@ -309,9 +309,9 @@ void KartMovement::SetTravelProgress(float p) {
 
 /* ---- KartMovement::TryJump ---- */
 extern "C" {
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
-static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
+static inline void RemoveComponent(Vec *v, Vec *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
     v->x -= n->x * d;
     v->y -= n->y * d;
@@ -397,7 +397,7 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     Identity(&rotation);
     SetAxisAngle(&q, this->orientation.m[0], 1.0f);
     QuatMatrix(&rotation, &q);
-    Vec3 position;
+    Vec position;
     position.x = this->orientation.m[3][0];
     position.y = 50.0f + this->orientation.m[3][1];
     position.z = this->orientation.m[3][2];
@@ -413,13 +413,13 @@ void KartMovement::PitchUpAndLift(float, float, float) {
 /* ---- KartMovement::AddHorizontalImpulse ---- */
 extern "C" {
 
-static inline void ForceSet(Vec3 &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
-static inline void ForceAdd(Vec3 &v, const Vec3 &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
-static inline void ForceScale(Vec3 &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
-static inline float ForceLength(const Vec3 &v) {
+static inline void ForceSet(Vec &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
+static inline void ForceAdd(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
+static inline void ForceScale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
+static inline float ForceLength(const Vec &v) {
     return MathInline_sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
 }
-static inline void ForceNormalize(Vec3 &v) {
+static inline void ForceNormalize(Vec &v) {
     float len = ForceLength(v);
     if (len <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
@@ -427,7 +427,7 @@ static inline void ForceNormalize(Vec3 &v) {
         ForceScale(v, 1.0f / len);
     }
 }
-static inline float ForceDot(const Vec3 *const a, const Vec3 *const b) {
+static inline float ForceDot(const Vec *const a, const Vec *const b) {
     float x = a->x * b->x;
     float y = a->y * b->y;
     float z = a->z * b->z;
@@ -435,17 +435,17 @@ static inline float ForceDot(const Vec3 *const a, const Vec3 *const b) {
 }
 /* Adds a thousandth of the component along `n`, horizontally. `n` is itself
  * const: a plain pointer or a reference gives other registers. */
-static inline void ForceAddAlong(Vec3 &v, const Vec3 *const n, float dot) {
+static inline void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
     v.x += 0.001f * (n->x * dot);
     v.z += 0.001f * (n->z * dot);
 }
 
-void KartMovement::AddHorizontalImpulse(const Vec3 *input) {
-    Vec3 v;
+void KartMovement::AddHorizontalImpulse(const Vec *input) {
+    Vec v;
     ForceSet(v, input->x, input->y, input->z);
     v.y = 0.0f;
     if (ForceLength(v) <= 0.0f) return;
-    Vec3 n;
+    Vec n;
     ForceSet(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
     ForceNormalize(n);
     ForceAddAlong(v, &n, ForceDot(&n, &v));
@@ -480,7 +480,7 @@ static inline void ScaleCollisionVector(Vec3c &v, float scale) {
     v.y *= scale;
     v.z *= scale;
 }
-static inline void SetJumpNormal(Vec3 &n, float x, float y, float z) {
+static inline void SetJumpNormal(Vec &n, float x, float y, float z) {
     n.x = x;
     n.y = y;
     n.z = z;
@@ -501,7 +501,7 @@ struct CollisionMatrix {
             m[row*4+2] *= scale;
         }
     }
-    void Transform(const Vec3& v, Vec3c& out) const {
+    void Transform(const Vec& v, Vec3c& out) const {
         float vx=v.x,vy=v.y,vz=v.z;
         out.x = m[12] + (vz*m[8] + (m[0]*vx + vy*m[4]));
         out.y = m[13] + (vz*m[9] + (m[1]*vx + vy*m[5]));
@@ -557,14 +557,14 @@ static inline float PlainDot(const Vec3c& a, const Vec3c& b) {
     float z = a.z*b.z;
     return z + (x + y);
 }
-static inline void RemoveNormal(Vec3& v, const Vec3& n) {
+static inline void RemoveNormal(Vec& v, const Vec& n) {
     float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
 }
 
 void KartMovement::CollisionUpdate() {
     Vec3c previous(this->prevPos.x, this->prevPos.y, this->prevPos.z);
-    Vec3 point, normal;
+    Vec point, normal;
     Vec3c *cp;
     int retries = 0;
     if (Terrain_RaycastWall(&previous, &this->posXYZ, &point, &normal) == 1) {
@@ -586,7 +586,7 @@ void KartMovement::CollisionUpdate() {
             CollisionMatrix transform;
             for (int j = 0; j < 16; ++j) transform.m[j] = this->orientation.v[j];
             transform.Scale(this->scale);
-            const Vec3* local = &this->config->box[corner];
+            const Vec* local = &this->config->box[corner];
             transform.Transform(*local, *cp);
             if (Terrain_RaycastWall(&this->posXYZ, cp, &hitPoint, &hitNormal) != 1) continue;
             this->wallPoint.x = hitPoint.x; this->wallPoint.y = hitPoint.y; this->wallPoint.z = hitPoint.z;
@@ -650,7 +650,7 @@ void KartMovement::CollisionUpdate() {
                     }
                 }
                 this->frontHit = 1;
-                const Vec3 *const hit = &hitNormal;
+                const Vec *const hit = &hitNormal;
                 Vec3c n(hit->x, hit->y, hit->z);
                 if (this->hitTimer == 0) {
                     float damping=this->wallDamping;
@@ -683,7 +683,6 @@ void KartMovement::CollisionUpdate() {
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
 
-#include "game/types/Vec3f.h"
 
 extern "C" {
 /* QuadFrame.cpp takes float *, and Mtx34_Orthonormalize is a header inline
@@ -727,7 +726,7 @@ void KartMovement::OrientFromCorners() {
 /* Ground query with the usual depth. An ordinary function that its callers
  * expand; the linker drops its own copy, which leaves 10.0f in front of
  * KartMovement::UpdateSuspension's 0.1f in the pool. */
-unsigned char KartMovement_ProbeGround(Vec3 *pos, float *height, Vec3 *normal, unsigned int *terrain) {
+unsigned char KartMovement_ProbeGround(Vec *pos, float *height, Vec *normal, unsigned int *terrain) {
     return Terrain_GetGroundHeightWithPenetration(pos, height, normal, terrain, 10.0f);
 }
 /* ---- KartMovement::UpdateSuspension ---- */
@@ -771,7 +770,7 @@ extern "C" {
 #include "game/Debug.h"
 }
 
-static inline void TransformCorner(Vec3 *dst, Matrix44 *m, Vec3 *v) {
+static inline void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
     float z, y, x;
     x = v->x; y = v->y; z = v->z;
     dst->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
@@ -779,10 +778,10 @@ static inline void TransformCorner(Vec3 *dst, Matrix44 *m, Vec3 *v) {
     dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
 }
 
-static inline void Clear0(Vec3 &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+static inline void Clear0(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 void KartMovement::UpdateGroundContact() {
     Vec3c up;
-    Vec3 normal;
+    Vec normal;
     unsigned int terrain;
     float height;
     unsigned char contact = 0;
@@ -817,10 +816,10 @@ void KartMovement::UpdateGroundContact() {
     } else DebugPrintf("fall out 1\n");
     for (int i = 0; i < 4; i++) {
         float h, compression;
-        Vec3 n;
-        Vec3 *corner = &this->elems[i];
+        Vec n;
+        Vec *corner = &this->elems[i];
         this->wheelFlags[i] = 1;
-        TransformCorner(corner, &this->orientation, (Vec3 *)&this->config->box[i]);
+        TransformCorner(corner, &this->orientation, (Vec *)&this->config->box[i]);
         h = 0.0f;
         if (Terrain_GetGroundHeightWithPenetration(corner, &h, &n, 0, 20.0f) == 1) {
             if (!inverted) {
@@ -985,18 +984,18 @@ static inline float YawScale(float gain, float offset, float turnMagnitude) {
 static inline float MinimumResponse(KartMovement *k) {
     return k->config->minResponse * k->mueScale;
 }
-static inline void Scale(Vec3 &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
-static inline void Add(Vec3 &v, const Vec3 &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
-static inline void Sub(Vec3 &v, const Vec3 &b) { v.x -= b.x; v.y -= b.y; v.z -= b.z; }
-static inline void Copy(Vec3 &v, const Vec3 &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
-static inline float Dot(const Vec3 &a, const Vec3 &b) {
+static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
+static inline void Add(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
+static inline void Sub(Vec &v, const Vec &b) { v.x -= b.x; v.y -= b.y; v.z -= b.z; }
+static inline void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
+static inline float Dot(const Vec &a, const Vec &b) {
     float x = a.x*b.x;
     float y = a.y*b.y;
     float z = a.z*b.z;
     return z + (x+y);
 }
 static inline float Abs(float v) { return __fabs(v); }
-static inline void Clear(Vec3 &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+static inline void Clear(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 
 static inline float SteeringMagnitude(float value) {
     double magnitude = __fabs(value);
@@ -1007,14 +1006,14 @@ static inline int QuantizeSteering(float value) {
     return (int)(32.0f * value);
 }
 
-static inline void ProjectScale(Vec3 &v, float scale) {
+static inline void ProjectScale(Vec &v, float scale) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] *= scale;
 }
-static inline void ProjectAdd(Vec3 &v, const Vec3 &b) {
+static inline void ProjectAdd(Vec &v, const Vec &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
 
-static inline float ProjectionDot(const Vec3 *const a, const Vec3 *const b) {
+static inline float ProjectionDot(const Vec *const a, const Vec *const b) {
     float x = a->x * b->x;
     float y = a->y * b->y;
     float z = a->z * b->z;
@@ -1031,7 +1030,7 @@ static inline void ApplyLift(KartMovement *k, float lift) {
     }
 }
 
-static inline void ApplyDisplacement(KartMovement *k, Vec3 &displacement, float scale) {
+static inline void ApplyDisplacement(KartMovement *k, Vec &displacement, float scale) {
     k->prevPos.Set(k->posXYZ.x, k->posXYZ.y, k->posXYZ.z);
     Scale(displacement, scale);
     Add(k->posXYZ, displacement);

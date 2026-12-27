@@ -2,7 +2,7 @@
 #define GAME_KARTMOVE_KARTMATRIX_H
 
 /* Kart physics 4x4 matrix operations (inline functions, see types/Vec3c.h). */
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/Matrix44.h"
 #include "game/types/Mtx44S.h"
 #include "game/MathInline.h"

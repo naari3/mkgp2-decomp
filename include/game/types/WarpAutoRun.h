@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_WARPAUTORUN_H
 #define GAME_TYPES_WARPAUTORUN_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 /* The drive after a warp (WarpDashMgr.cpp); one per kart, owned by
  * clCarObject (car.cpp). The name is from the unit's own error message,

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_COURSEPROPDATA_H
 #define GAME_TYPES_COURSEPROPDATA_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 typedef struct CoursePropData {
     Vec position;

@@ -74,8 +74,6 @@ float Vec3_ToYaw(const Vec *v);
  * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/Matrix.h"
-#include "game/types/Vec.h"
-#include "game/types/Vec3f.h"
 struct EulerAngles;
 struct MgrVec;
 struct Mtx34;
@@ -96,8 +94,6 @@ void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t);
  * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/Matrix.h"
-#include "game/types/Vec.h"
-#include "game/types/Vec3f.h"
 struct EulerAngles;
 struct MgrVec;
 struct Mtx34;

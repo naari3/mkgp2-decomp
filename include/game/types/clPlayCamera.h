@@ -7,7 +7,7 @@
  * owner, viewIndex and scene, and the kart's movement as src.
  * RotateByYaw (linked as Camera_RotateByYaw) and the destructor are
  * defined in ShadowBillboard.c, before the constructor. */
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/PCMtxBuf.h"
 
 struct KartMovement;

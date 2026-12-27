@@ -12,10 +12,10 @@ extern "C" {
 #include "game/types/clMRAirShip.h"
 struct Path186Def {
     const char *joint[4];
-    const Vec3f *points;
+    const Vec *points;
     int count;
 };
-static const Vec3f sRedShipPath[12] = {
+static const Vec sRedShipPath[12] = {
     {2690.0f, 210.0f, -845.0f},
     {2196.0f, 210.0f, -1750.0f},
     {1450.0f, 240.0f, -1915.0f},
@@ -29,7 +29,7 @@ static const Vec3f sRedShipPath[12] = {
     {2100.0f, 210.0f, 760.0f},
     {2657.0f, 210.0f, 12.0f},
 };
-static const Vec3f sGreenShipPath[9] = {
+static const Vec sGreenShipPath[9] = {
     {-500.0f, 485.0f, -3600.0f},
     {-108.0f, 485.0f, -3100.0f},
     {540.0f, 485.0f, -3000.0f},
@@ -44,11 +44,11 @@ static const Path186Def sShipDefs[2] = {
     {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, sRedShipPath, 12},
     {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, sGreenShipPath, 9}
 };
-static inline const Vec3f *CyclicPoint(AirShipPathState *path, int count, int index) {
+static inline const Vec *CyclicPoint(AirShipPathState *path, int count, int index) {
     if (index >= count) index -= count;
     return &path->points[index];
 }
-static inline void CopyPoint(Vec3f *dst, const Vec3f *src) {
+static inline void CopyPoint(Vec *dst, const Vec *src) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
@@ -84,7 +84,7 @@ clMRAirShip::clMRAirShip() {
         paths[i].time = 0.0f;
         AirShipPathState *p = &paths[i];
         for (int control = 0; control < 3; control++) {
-            const Vec3f *v = CyclicPoint(p, p->count, p->index + control);
+            const Vec *v = CyclicPoint(p, p->count, p->index + control);
             CopyPoint(&p->control[control], v);
         }
         p->control[0].x = 0.5f * (p->control[0].x+p->control[1].x);
@@ -114,9 +114,9 @@ void clMRAirShip::Update() {
             p->time -= 1.0f;
             p->index++;
             if (p->index >= p->count) p->index = 0;
-            { const Vec3f *v = CyclicPoint(p, p->count, p->index); p->control[0].x = v->x; p->control[0].y = v->y; p->control[0].z = v->z; }
-            { const Vec3f *v = CyclicPoint(p, p->count, p->index+1); p->control[1].x = v->x; p->control[1].y = v->y; p->control[1].z = v->z; }
-            { const Vec3f *v = CyclicPoint(p, p->count, p->index+2); p->control[2].x = v->x; p->control[2].y = v->y; p->control[2].z = v->z; }
+            { const Vec *v = CyclicPoint(p, p->count, p->index); p->control[0].x = v->x; p->control[0].y = v->y; p->control[0].z = v->z; }
+            { const Vec *v = CyclicPoint(p, p->count, p->index+1); p->control[1].x = v->x; p->control[1].y = v->y; p->control[1].z = v->z; }
+            { const Vec *v = CyclicPoint(p, p->count, p->index+2); p->control[2].x = v->x; p->control[2].y = v->y; p->control[2].z = v->z; }
             p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
             p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
             p->control[0].z = 0.5f * (p->control[0].z + p->control[1].z);
@@ -124,8 +124,8 @@ void clMRAirShip::Update() {
             p->control[2].y = 0.5f * (p->control[1].y + p->control[2].y);
             p->control[2].z = 0.5f * (p->control[1].z + p->control[2].z);
         }
-        Vec3f old = p->position;
-        Vec3f delta;
+        Vec old = p->position;
+        Vec delta;
         Curve_QuadBezier(&p->control[0], &p->control[1], &p->control[2], &p->position, p->time);
         PSVECSubtract(&p->position, &old, &delta);
         p->yaw = (float)atan2(delta.x, delta.z);
@@ -151,7 +151,7 @@ void clMRAirShip::Draw() {
     const AirShipPathState *renderPath;
     int i;
     HSD_JObj *joint;
-    Vec3f probe;
+    Vec probe;
     float swing, turn;
     if (object == 0 || paths == 0) return;
     swing = 1.0471975803375244f * LUT_Sin12Bit(360.0f * phase);

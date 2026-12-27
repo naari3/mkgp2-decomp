@@ -43,7 +43,6 @@ void BananaField::Render() {
  * and starts its hit animation. */
 
 #include "game/types/Vec.h"
-#include "game/types/Vec3.h"
 
 #include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
@@ -52,7 +51,7 @@ extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float r
  * include path), and no shared game header declares these. */
 extern double atan2(double, double);
 
-void BananaField::CheckCollision(float (*kart)[4], Vec3 *delta) {
+void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     Banana *b;
     Vec pos;
 

@@ -1,5 +1,5 @@
 /* clPCFruit: animated fruit joints in Pac-Man Stadium. */
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
@@ -52,7 +52,7 @@ void clPCFruit::Update() {
 }
 void clPCFruit::Draw() {
     HSD_JObj *jobj;
-    Vec3 v;
+    Vec v;
 
     if (model == 0 || joint == 0) {
         return;

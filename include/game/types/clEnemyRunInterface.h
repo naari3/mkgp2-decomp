@@ -10,7 +10,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
 #include "game/types/PathFollower.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 struct KartDriver;
 struct TornadoEffect;

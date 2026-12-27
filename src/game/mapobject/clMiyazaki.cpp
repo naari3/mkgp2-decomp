@@ -12,7 +12,7 @@
 #include "game/mapobject/mapobject17b_debug_private.h"
 #include "dolphin/dvd.h"
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #define strlen MiyazakiStringLength
 #include "game/miyazakiconsole/miyazakiconsole.h"
 #undef strlen
@@ -88,8 +88,8 @@ clPathNode *g_miyazakiPathHead;
 clPathNode *g_miyazakiPathCurrent;
 int g_miyazakiDemoMenuLevel;
 int g_miyazakiDemoSelection;
-Vec3f g_miyazakiViewerEye;
-Vec3f g_miyazakiViewerDir;
+Vec g_miyazakiViewerEye;
+Vec g_miyazakiViewerDir;
 
 struct clMiyazaki : clJobRunner {
     int unused;
@@ -817,7 +817,7 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     }
     struct HSD_CObj *cobj = g_miyazakiViewerCamera->cobj;
     if (cobj != 0) {
-        Vec3f at;
+        Vec at;
         at.x = 200.0f * g_miyazakiViewerDir.x + g_miyazakiViewerEye.x;
         at.y = 200.0f * g_miyazakiViewerDir.y + g_miyazakiViewerEye.y;
         at.z = 200.0f * g_miyazakiViewerDir.z + g_miyazakiViewerEye.z;
@@ -874,7 +874,7 @@ extern "C++" int MiyazakiConsole_AddPathNode(void) {
 namespace view2 {
 
 static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char left) {
-    Vec3f *point;
+    Vec *point;
     clPathNode *sel;
     clPathNode *node;
     int i;
@@ -940,7 +940,7 @@ extern "C++" void MapDebug_UpdateEdit() {
         MapDebugMoveCamera(input);
         float amount = input->GetAccelerator();
         if (amount > 0.2f) {
-            Vec3f delta;
+            Vec delta;
             delta.x = g_miyazakiViewerDir.x * amount;
             delta.y = g_miyazakiViewerDir.y * amount;
             delta.z = g_miyazakiViewerDir.z * amount;
@@ -950,7 +950,7 @@ extern "C++" void MapDebug_UpdateEdit() {
         }
         amount = input->GetBrake();
         if (amount > 0.2f) {
-            Vec3f delta;
+            Vec delta;
             delta.x = g_miyazakiViewerDir.x * amount;
             delta.y = g_miyazakiViewerDir.y * amount;
             delta.z = g_miyazakiViewerDir.z * amount;
@@ -986,7 +986,7 @@ extern "C++" void MapDebug_UpdateEdit() {
     }
     struct HSD_CObj *camera = g_miyazakiViewerCamera->cobj;
     if (camera) {
-        Vec3f interest;
+        Vec interest;
         interest.x = 200.0f * g_miyazakiViewerDir.x + g_miyazakiViewerEye.x;
         interest.y = 200.0f * g_miyazakiViewerDir.y + g_miyazakiViewerEye.y;
         interest.z = 200.0f * g_miyazakiViewerDir.z + g_miyazakiViewerEye.z;

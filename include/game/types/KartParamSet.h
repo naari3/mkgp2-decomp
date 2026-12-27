@@ -2,7 +2,7 @@
 #define GAME_TYPES_KARTPARAMSET_H
 
 #include "game/types/SpeedTable.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 /* The movement parameters of one kart: by character, cc class and kart
  * (normal/gold, original, original enhanced), see GetKartParamBlock. The

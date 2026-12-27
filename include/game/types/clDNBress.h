@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLDNBRESS_H
 
 #include "game/types/pmf.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/BressParticle.h"
 #include "game/types/clMapEffectParts.h"
 

@@ -18,7 +18,7 @@
 #include "game/GameIds.h"
 #include "game/types/clWater.h"
 #include "game/types/clNormal3D.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 struct HSD_JObj;
 
@@ -26,12 +26,12 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 /* DListUtil.c's; it takes its own BoundsVec view of the corners */
-void JObjTree_GetBounds(HSD_JObj *jobj, Vec3 *min, Vec3 *max);
+void JObjTree_GetBounds(HSD_JObj *jobj, Vec *min, Vec *max);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void PSVECSubtract(Vec3 *a, Vec3 *b, Vec3 *out);
-float PSVECMag(Vec3 *v);
+void PSVECSubtract(Vec *a, Vec *b, Vec *out);
+float PSVECMag(Vec *v);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
@@ -56,7 +56,7 @@ struct WaterItem {
     WaterItem *next;
     const WaterJointParams *params;
     HSD_JObj *jobj;
-    Vec3 pos;
+    Vec pos;
     float radius;
 
     WaterItem(const WaterJointParams *p, clNormal3D *model) {
@@ -75,8 +75,8 @@ struct WaterItem {
         if (jobj == 0) {
             DebugPrintf(" ****** ERROR : symbol is not found!\n");
         } else {
-            Vec3 min;
-            Vec3 max;
+            Vec min;
+            Vec max;
             min.x = 0.0f;
             min.y = 0.0f;
             min.z = 0.0f;

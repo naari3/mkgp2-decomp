@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLDNSTARTDINO_H
 #define GAME_TYPES_CLDNSTARTDINO_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/FirePuff.h"
 #include "game/types/clMapEffectParts.h"
 

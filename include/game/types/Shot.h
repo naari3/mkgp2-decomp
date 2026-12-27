@@ -2,7 +2,7 @@
 #define GAME_TYPES_SHOT_H
 
 #include "game/types/Trail.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 typedef struct Shot {
     char pad0[0x14];

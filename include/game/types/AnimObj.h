@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_ANIMOBJ_H
 #define GAME_TYPES_ANIMOBJ_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 struct AnimDef;
 struct HSD_JObj;

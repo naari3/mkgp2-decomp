@@ -23,7 +23,7 @@ clDKFallSound::clDKFallSound(HSD_JObj *root) {
     HSD_JObj *j;
     for (j=(root == 0 ? 0 : root->child); j; j=(j == 0 ? 0 : j->next)) count++;
     if (count) {
-        positions=(Vec3f *)AllocArray(count * sizeof(Vec3f));
+        positions=(Vec *)AllocArray(count * sizeof(Vec));
         int i=0;
         for (j=(root == 0 ? 0 : root->child); j; j=(j == 0 ? 0 : j->next)) {
             if (i >= count) break;

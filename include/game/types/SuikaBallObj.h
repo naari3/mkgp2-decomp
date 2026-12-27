@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_SUIKABALLOBJ_H
 #define GAME_TYPES_SUIKABALLOBJ_H
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 struct clNormal3D;
 

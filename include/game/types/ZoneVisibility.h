@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_ZONEVISIBILITY_H
 #define GAME_TYPES_ZONEVISIBILITY_H
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 struct HSD_JObj;
 struct Zone;

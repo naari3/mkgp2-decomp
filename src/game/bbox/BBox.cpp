@@ -4,13 +4,13 @@
  * address order. */
 
 #include "game/types/BBox.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 
 /* The eight corner directions of a box (.data). */
-Vec3 g_bboxOctantDirs[8] = {
+Vec g_bboxOctantDirs[8] = {
     { -1.0f, -1.0f, -1.0f },
     { 1.0f, -1.0f, -1.0f },
     { -1.0f, -1.0f, 1.0f },
@@ -27,12 +27,12 @@ int g_bboxNodeCount;
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void PSVECSubtract(Vec3 *a, Vec3 *b, Vec3 *out);
-extern float PSVECMag(Vec3 *v);
+extern void PSVECSubtract(Vec *a, Vec *b, Vec *out);
+extern float PSVECMag(Vec *v);
 }
 
 /* The octant of `box` that holds the sphere, or -1 when it touches several. */
-static inline int FindOctant(BBox *box, Vec3 *pos, float radius) {
+static inline int FindOctant(BBox *box, Vec *pos, float radius) {
     float cx, hz, hy, hx;
     hx = 0.25f * (box->max.x - box->min.x);
     hy = 0.25f * (box->max.y - box->min.y);
@@ -66,7 +66,7 @@ BBox::BBox() {
     head = 0;
 }
 
-BBox::BBox(Vec3 *min_, Vec3 *max_, BBox *parent_, int oct_) {
+BBox::BBox(Vec *min_, Vec *max_, BBox *parent_, int oct_) {
     g_bboxNodeCount++;
     min.x = 0.0f;
     min.y = 0.0f;
@@ -89,8 +89,8 @@ BBox::~BBox() {
     g_bboxNodeCount--;
 }
 
-void BBox::SetBounds(Vec3 *min, Vec3 *max) {
-    Vec3 d;
+void BBox::SetBounds(Vec *min, Vec *max) {
+    Vec d;
     Clear();
     this->min.x = min->x;
     this->min.y = min->y;
@@ -125,7 +125,7 @@ void BBox::Clear() {
 }
 
 /* Files a display object under the smallest box that holds its sphere. */
-void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
+void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
     int oct = FindOctant(this, pos, radius);
     if (oct >= 0) {
         BBox *c;
@@ -185,8 +185,8 @@ void BBox::FreeEntries() {
 void BBox::EnsureChild(int oct) {
     BBox *c;
     BBox *nb;
-    Vec3 lo;
-    Vec3 hi;
+    Vec lo;
+    Vec hi;
     float hx, hy, hz;
     float cx, cy, cz;
     for (c = this->child; c != 0; c = c->next) {

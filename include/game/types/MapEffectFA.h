@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_MAPEFFECTFA_H
 #define GAME_TYPES_MAPEFFECTFA_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 
 /* The fairy map effect (magic_stick / magic_pink / magic_white, 0xBC bytes):

@@ -5,7 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct Vec;
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 #ifdef __cplusplus
 extern "C" {
