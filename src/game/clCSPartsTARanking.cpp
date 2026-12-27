@@ -112,7 +112,6 @@ static inline void SetEntry(PanelItem *e, float y)
     e->tracks[0].active = 1;
 }
 
-#define RP_F(x) (*(float *)&(x))
 static inline void PanelItem_Tick(PanelItem *p)
 {
     if (p->delay > 0) {

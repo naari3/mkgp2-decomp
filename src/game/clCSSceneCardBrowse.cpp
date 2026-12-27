@@ -800,7 +800,12 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
         }
         if (this->toggleEnabled) {
             UiSE_CursorMove();
-            /* stored as a bool (the code tests the bool result, not the byte) */
+            /* fakematch (cast): stored through a bool lvalue (the code tests
+             * the bool result, not the byte).
+             * natural: `camera = !camera;` on the unsigned char member, or a
+             * bool member. 12-27, lane 2: the plain toggle, `^= 1`, `?:`,
+             * `== 0` and bool casts on either side all change this function;
+             * a bool member changes the constructor's copy instead. */
             *(bool *)&this->camera = !this->camera;
             this->player->camera = this->camera;
         }
