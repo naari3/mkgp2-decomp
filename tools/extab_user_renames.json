@@ -80,16 +80,9 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clEnemyRunInterface.cpp": {
-    "WallCollisionCheck__19clEnemyRunInterfaceFv": "PhysicsState_WallCollisionCheck",
     "UpdateSmoothing__19clEnemyRunInterfaceFv": "KartPhysics_UpdateSmoothing",
     "RenewLine__19clEnemyRunInterfaceFv": "PhysicsState_RenewLine",
-    "KartCollisionCheck__19clEnemyRunInterfaceFv": "PhysicsState_KartCollisionCheck",
-    "GroundedMovement__19clEnemyRunInterfaceFv": "KartPhysics_GroundedMovement",
-    "GetPositionPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetPositionPtr",
-    "GetOrientMatrixPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetOrientMatrixPtr",
-    "CalcRivalAvoidance__19clEnemyRunInterfaceFv": "AI_CalcRivalAvoidance",
     "ApplyMovementForce__19clEnemyRunInterfaceFv": "KartPhysics_ApplyMovementForce",
-    "ApplyCollisionForce__19clEnemyRunInterfaceFv": "KartPhysics_ApplyCollisionForce",
     "AlignToGround__19clEnemyRunInterfaceFP3VecP19PhysicsGroundMatrixf": "KartPhysics_AlignToGround",
     "GetKartTuningEntry__12clEnemyParamFiii": "GetKartTuningEntry",
     "GetWaypointPtr__10PathCursorFi": "Path_GetWaypointPtr",
@@ -103,19 +96,15 @@
     "ReactFront__10KartDriverFv": "KartReaction_Front",
     "GetKartRootMtx__10KartDriverFv": "KartDriver_GetKartRootMtx",
     "GetEntry__11PathManagerFi": "PathManager_GetEntrySubStruct",
-    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clEnemyThink.cpp": {
     "UpdateSmoothing__19clEnemyRunInterfaceFv": "KartPhysics_UpdateSmoothing",
     "RenewLine__19clEnemyRunInterfaceFv": "PhysicsState_RenewLine",
-    "GetPositionPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetPositionPtr",
-    "GetOrientMatrixPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetOrientMatrixPtr",
     "IsDebugTextOn__12clEnemyParamFv": "EnemyParam_IsDebugTextOn",
     "GetKartTuningEntry__12clEnemyParamFiii": "GetKartTuningEntry",
     "Update__12clEnemyThinkFv": "KartController_Update",
-    "UpdateItemEffects__12clEnemyThinkFv": "AI_UpdateItemEffects",
     "TimedUpdate__12clEnemyThinkFv": "KartController_TimedUpdate",
     "SetYaw__12clEnemyThinkFf": "AI_SetYaw",
     "SetTargetSpeed__12clEnemyThinkFff": "KartController_SetTargetSpeed",
@@ -536,7 +525,6 @@
     "ItemTable_Find<14ItemCatEntry16>__FPC14ItemCatEntry16ii": "ItemTable_FindBossGrabItem",
     "PruneIfDeadAndReport__12C7ItemOwnersFv": "C7ItemOwners_PruneIfDeadAndReport",
     "IsActive__12C7ItemOwnersFv": "C7ItemOwners_IsActive",
-    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
     "RotateByYaw__12clPlayCameraFf": "Camera_RotateByYaw",
     "__dt__7CmuQuatFv": "Quat_Dtor",
     "__dt__13TornadoEffectFv": "TornadoEffect_Dtor",
@@ -1071,9 +1059,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clObjCollChecker.cpp": {
-    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
-    "SphereBox__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "Col_SphereBox",
-    "TestPair__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_TestPair",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__dt__6PtrVecFv",
     "__ct__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__ct__6PtrVecFv",
@@ -1954,8 +1939,6 @@
     "GetKartRootMtx__10KartDriverFv": "KartDriver_GetKartRootMtx",
     "GetFirstChildJObj__10clNormal3DFP8HSD_JObj": "Object_GetFirstChildJObj",
     "DriveAnimMatrix__10clNormal3DFv": "Object_DriveAnimMatrix",
-    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
-    "SeekMapAnims__16clMapAnimManagerFii": "TaskBucket_SeekMapAnims",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -2139,7 +2122,6 @@
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
   },
   "src/game/EnmyFaceEffect.cpp": {
@@ -2678,8 +2660,6 @@
   },
   "src/game/clEzTop.cpp": {
     "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "Draw__9CreditHudFv": "CreditHud_Draw",
-    "Update__9CreditHudFv": "CreditHud_Update",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0054"
@@ -2756,7 +2736,6 @@
     "GetJObjPositionVec__10clNormal3DFP3Vec": "Object_GetJObjPositionVec",
     "CanReceiveItem__10KartDriverFUc": "KartMovement_CanReceiveItem",
     "__dt__15AIFramePositionFv": "__dt__5Vec3cFv",
-    "__dt__Q23std36auto_ptr<24clEnemyThinkBoxInterface>Fv": "AISystemBox_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -2776,15 +2755,7 @@
   },
   "src/game/MapAnim.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D": "MapAnim_LoadCupGroup",
-    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
-    "AddInstances__16clMapAnimManagerFPC12ChildBindingiP10clNormal3D": "MapAnim_AddInstances",
-    "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
-    "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
-    "SeekMapAnims__16clMapAnimManagerFii": "TaskBucket_SeekMapAnims",
     "__nwa__FUl": "AllocArray",
-    "__dt__Q23std60vector<P13clMapAnimBase,Q23std27allocator<P13clMapAnimBase>>Fv": "TaskBucket_Dtor",
-    "__ct__Q23std60vector<P13clMapAnimBase,Q23std27allocator<P13clMapAnimBase>>Fv": "TaskBucket_Init",
     "insert__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUlUlRCUl": "PtrVec_InsertFill",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -3382,8 +3353,6 @@
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CFE98"
   },
   "src/game/clResult.cpp": {
-    "Draw__9CreditHudFv": "CreditHud_Draw",
-    "Update__9CreditHudFv": "CreditHud_Update",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -3995,28 +3964,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clEnemyHitPosture.cpp": {
-    "tear_down__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>Fv": "DriveStepDeque_tear_down",
-    "clear__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>Fv": "DriveStepDeque_clear",
-    "pop_front__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>Fv": "DriveStepDeque_pop_front",
-    "push_front__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>FRC9DriveStep": "DriveStepDeque_push_front",
-    "__ct__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>FUl": "DriveStepDeque_ctor",
-    "grow_buf_front__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>FUlRQ210Metrowerks50cdeque<P9DriveStep,Q23std22allocator<P9DriveStep>>RUlUl": "DriveStepDeque_grow_buf_front",
-    "make_iterator__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>FUl": "DriveStepDeque_make_iterator",
-    "destroy__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>FQ33std47deque<9DriveStep,Q23std21allocator<9DriveStep>>8iteratorQ33std47deque<9DriveStep,Q23std21allocator<9DriveStep>>8iterator": "DriveStepDeque_destroy",
-    "init__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>FUlRC9DriveStep": "DriveStepDeque_init",
-    "init_buf__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>Fv": "DriveStepDeque_init_buf",
-    "__vc__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FUl": "PtrCDeque_at",
-    "pop_front__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>Fv": "PtrCDeque_pop_front",
-    "reserve__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FUl": "PtrCDeque_reserve",
-    "resize__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FUlPCv": "PtrCDeque_resize",
-    "reserve__Q210Metrowerks50cdeque<P9DriveStep,Q23std22allocator<P9DriveStep>>FUl": "DriveStepPtrCDeque_reserve",
-    "resize__Q210Metrowerks50cdeque<P9DriveStep,Q23std22allocator<P9DriveStep>>FUlP9DriveStep": "DriveStepPtrCDeque_resize",
-    "do_assign<Q23std137__convert_iterator<Q23std108__implicit_convert<PP9DriveStep,Q310Metrowerks50cdeque<P9DriveStep,Q23std22allocator<P9DriveStep>>8iterator>>>__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FQ23std137__convert_iterator<Q23std108__implicit_convert<PP9DriveStep,Q310Metrowerks50cdeque<P9DriveStep,Q23std22allocator<P9DriveStep>>8iterator>>Q23std137__convert_iterator<Q23std108__implicit_convert<PP9DriveStep,Q310Metrowerks50cdeque<P9DriveStep,Q23std22allocator<P9DriveStep>>8iterator>>Q23std20forward_iterator_tag": "PtrCDeque_do_assign",
-    "erase__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FQ310Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>8iteratorQ310Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>8iterator": "PtrCDeque_erase",
-    "insert__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FQ310Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>8iteratorUlRCPCv": "PtrCDeque_insert",
-    "push_back__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FRCPCv": "PtrCDeque_push_back",
-    "push_front__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>FRCPCv": "PtrCDeque_push_front",
-    "max_size__Q210Metrowerks34cdeque<PCv,Q23std14allocator<PCv>>CFv": "PtrCDeque_max_size",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -4043,8 +3990,6 @@
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
     "__dt__Q23std28list<f,Q23std12allocator<f>>Fv": "__dt__9DigitListFv",
     "__dt__Q23std38__list_deleter<f,Q23std12allocator<f>>Fv": "__dt__13DigitListBaseFv",
-    "erase__Q23std38__list_deleter<f,Q23std12allocator<f>>FQ33std38__list_deleter<f,Q23std12allocator<f>>19generic_iterator<0>Q33std38__list_deleter<f,Q23std12allocator<f>>19generic_iterator<0>": "DigitListBase_Erase",
-    "insert__Q23std38__list_deleter<f,Q23std12allocator<f>>FQ33std38__list_deleter<f,Q23std12allocator<f>>19generic_iterator<0>RCf": "RaceDigitList_Insert",
     "__ct__Q23std38__list_deleter<f,Q23std12allocator<f>>Fv": "__ct__13DigitListBaseFv",
     "init__Q23std34__list_imp<f,Q23std12allocator<f>>FUlRCf": "Init__12DigitListMidFiPCi",
     "__sinit_clRecDisp_cpp": "RaceDigits_BuildPositions",
@@ -4196,10 +4141,8 @@
     "GetErrorCodeString__6StrPcbFv": "StrPcb_GetErrorCodeString",
     "GetCommErrorFlag__6StrPcbFv": "StrPcb_GetCommErrorFlag",
     "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "Draw__9CreditHudFv": "CreditHud_Draw",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "Update__9CreditHudFv": "CreditHud_Update"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/Metrics.cpp": {
     "__sinit_Metrics_c": "MetricsTable_Init",
@@ -4234,9 +4177,6 @@
     "BindMatrixSource__10clNormal3DFPA4_fP8HSD_JObj": "Object_BindMatrixSource",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
-    "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
-    "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
-    "LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D": "MapAnim_LoadCupGroup",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -4575,8 +4515,6 @@
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
-    "Draw__9CreditHudFv": "CreditHud_Draw",
-    "Update__9CreditHudFv": "CreditHud_Update",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
