@@ -4854,9 +4854,9 @@
     "__dt__6SpriteFv": "Sprite_Destroy",
     "@1036": "lbl_8049A728",
     "@1062": "jumptable_8049A748",
-    "@1544": "jumptable_8049A77C",
+    "@1549": "jumptable_8049A77C",
     "@1037": "lbl_80399830",
-    "@1728": "lbl_8039983C"
+    "@1733": "lbl_8039983C"
   },
   "src/game/clDKFallSound.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
