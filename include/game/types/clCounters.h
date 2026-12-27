@@ -21,12 +21,14 @@
 
 /* ASSUMED: what a counter runs through. Its own constructor clears it (the
  * counters' constructors are the compiler's); its name is not known. */
+extern "C++" { /* includers may wrap this header in extern "C" */
 template <class T> struct clCounterRange {
     T from;
     T to;
     T rate; /* per frame, scaled: 1/8 (float), 16.16 (int) */
     clCounterRange() : from(0), to(0), rate(0) {}
 };
+}
 
 /* Fade helper variant with three floats (vtable __vt__14clFloatCounter). */
 struct clFloatCounter : clCounterInterface {
