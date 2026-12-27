@@ -14331,7 +14331,7 @@
     "@5": "@etb_800056F0",
     "@6": "@eti_8001F3E8"
   },
-  "src/game/Vtable_CallSlot2.cpp": {
+  "src/game/Scene_Update.cpp": {
     "@5": "@etb_800056F8",
     "@6": "@eti_8001F3F4"
   },

@@ -909,3 +909,11 @@ BootDispatcher
 BootStateStruct_RefreshIfDue
 HeapStats_DumpForTag
 DebugLog_LvIdMsg
+Flow_TransitionTo
+DebugOverlay_Dispatch
+FlowDispatcher_Dtor
+MainGameLoop
+FlowDispatcher_Create
+WrapInRange
+Scene_Draw
+DebugPrintf

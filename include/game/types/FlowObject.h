@@ -3,7 +3,7 @@
 
 class FlowObject {
 public:
-    virtual void Init();
+    virtual int Update(); /* Scene_Update: the next flow index, -2 to stay */
     virtual void Draw();  /* Scene_Draw */
     virtual ~FlowObject();
 };

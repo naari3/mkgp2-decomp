@@ -221,7 +221,7 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/BootDispatcher.h"
 #include "game/Scene_Draw.h"
-int Vtable_CallSlot2(FlowObject *); /* defined on a VtableSlot2 view (Vtable_CallSlot2.cpp); this unit passes its FlowObject */
+int Scene_Update(FlowObject *);
 #include "dolphin/gx/GXManage.h"
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
@@ -256,7 +256,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             Frame_PostDraw_BackupBuffer();
             {
                 ScopedTimer update(6);
-                int next = Vtable_CallSlot2(self->current);
+                int next = Scene_Update(self->current);
                 if (!self) DebugPrintf("run after 0\n");
                 if (next != -2) {
                     if (next == -3) {
