@@ -16,6 +16,21 @@
 #include "game/singleton.h"
 #include "game/CreditHud.h"
 
+/* The cup id of course select slot i (each slot has a normal and a mirror row). */
+static inline int FlowCourseCup(int i) {
+    switch (i) {
+    case 0: return CUP_YI;
+    case 1: return CUP_MR;
+    case 2: return CUP_DN;
+    case 3: return CUP_DK;
+    case 4: return CUP_WC;
+    case 5: return CUP_PC;
+    case 6: return CUP_KP;
+    case 7: return CUP_RB;
+    default: return CUP_MR;
+    }
+}
+
 namespace course_rows {
 #include "game/C8CourseRowsPrivate.h"
 }
@@ -180,19 +195,12 @@ static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
     ctrl->SetColor(0xFFFFFF00u|alpha);
 }
 
-static inline int CourseCup(int i) {
-    switch (i) {
-    case 0: return CUP_YI; case 1: return CUP_MR; case 2: return CUP_DN; case 3: return CUP_DK;
-    case 4: return CUP_WC; case 5: return CUP_PC; case 6: return CUP_KP; case 7: return CUP_RB;
-    default: return CUP_MR;
-    }
-}
 static inline void UpdatePreview(clFlowCourse *self, int selection) {
     int cup = selection / 2;
     *self->mapIdA = g_cupMapIds[cup][0];
     *self->mapIdB = g_cupMapIds[cup][1];
     ResCtrl_Clear(&self->preview);
-    self->preview.resId = GetCourseShortIdByCupAndMirror(CourseCup(cup), selection % 2);
+    self->preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), selection % 2);
     self->preview.Show(265.0f, 388.0f, 1.0f);
 }
 static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
@@ -267,19 +275,6 @@ static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
     sprite->y = y;
 }
 
-static inline int FlowCourseCup(int i) {
-    switch (i) {
-    case 0: return CUP_YI;
-    case 1: return CUP_MR;
-    case 2: return CUP_DN;
-    case 3: return CUP_DK;
-    case 4: return CUP_WC;
-    case 5: return CUP_PC;
-    case 6: return CUP_KP;
-    case 7: return CUP_RB;
-    default: return CUP_MR;
-    }
-}
 
 inline CoursePulse::CoursePulse() {
     active = 0; flag = 0; timer = 0;
