@@ -249,8 +249,9 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 #include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcClass g_ccClass;
-/* PCBCheck.h (which returns int) cannot be included: it clashes with this
- * file's CourseRecvSlot * view of PcbSlot_GetByIndex. */
+/* PCBCheck.h cannot be included: its PcbLinkSlot * PcbSlot_GetByIndex clashes
+ * with this file's CourseRecvSlot * view. Reading PcbLinkSlot's bitfields
+ * instead changes clFlowCourse::Update (tried). */
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 #include "game/Debug.h"
 /* from SpriteHandle.h, which this file cannot include (see the note at the top) */
