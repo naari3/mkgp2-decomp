@@ -209,6 +209,9 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     lastItem = player->lastGetItem;
     wins = player->wins;
     losses = player->losses;
+    /* fakematch (copy): the same digit split is written out for both counts.
+     * natural: an inline SplitDigits3(digits, count) called twice (12-27,
+     * lane 2: changes the constructor, 11/12) */
     digitsA[0] = (int)wins / 100;
     digitsA[1] = ((int)wins - digitsA[0]*100)/10;
     digitsA[2] = (int)wins - (unsigned char)digitsA[0]*100 - (unsigned char)digitsA[1]*10;

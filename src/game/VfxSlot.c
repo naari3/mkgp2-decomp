@@ -218,7 +218,6 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
 
 struct clNormal3DNodeManager;
 extern struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(struct clNormal3DNodeManager *mgr, unsigned char resource, unsigned char flag);
-extern void VfxSlot_RegisterDraw(VfxSlot *self);
 
 void VfxSlot_BindResource(VfxSlot *self, int resource)
 {

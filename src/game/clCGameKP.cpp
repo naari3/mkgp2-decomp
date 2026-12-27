@@ -717,9 +717,7 @@ inline CoinShell::~CoinShell() {
     delete ground;
 }
 
-#define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-#define OSTicksToSeconds(ticks) ((ticks) / OS_TIMER_CLOCK)
+#include "game/os_time.h"
 
 /* The unit defers code generation (-inline deferred, -sym on), so the
  * functions below are written highest address first.

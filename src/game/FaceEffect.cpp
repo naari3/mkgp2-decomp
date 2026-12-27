@@ -147,6 +147,7 @@ static inline unsigned char TestBits(ItemEffectBus *st, unsigned long long mask)
 }
 
 #include "game/FaceRotMtx.h"
+#include "game/types/clCamera.h"
 
 static inline unsigned char IsSlotActive(int slot) {
     unsigned char r;
@@ -593,7 +594,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             Vec3 v = {0.0f, 0.0f, -3.0f};
             v.x = penX;
             v.y = penY;
-            PSMTXMultVec(CObj_GetProjMatrix_Cached(GetCourseScene3D()), &v, &v);
+            PSMTXMultVec(GetCourseScene3D()->GetProjMatrix_Cached(), &v, &v);
             s[0][3] = v.x;
             s[1][3] = v.y;
             s[2][3] = v.z;

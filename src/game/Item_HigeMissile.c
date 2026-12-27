@@ -56,14 +56,14 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
     Item_Finish(self);
 }
 
-static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g2)
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *startProbe, Vec *groundProbe)
 {
     float gy;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        *g1 = self->position;
-        ItemObject_GetGroundTypeAt(g1, &sub->u14.groundY, 0);
+        *startProbe = self->position;
+        ItemObject_GetGroundTypeAt(startProbe, &sub->u14.groundY, 0);
         self->velocity.y = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
@@ -74,8 +74,8 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g
         Item_Finish(self);
         return;
     }
-    *g2 = self->position;
-    if (ItemObject_GetGroundTypeAt(g2, &gy, 0)) {
+    *groundProbe = self->position;
+    if (ItemObject_GetGroundTypeAt(groundProbe, &gy, 0)) {
         self->position.y = self->position.y + (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
@@ -241,8 +241,8 @@ void Item_Tick_HigeMissile(ItemObject *self)
     Vec tp;
     Vec c;
     Vec t;
-    Vec f5b;
-    Vec f5a;
+    Vec timeoutGroundProbe;
+    Vec timeoutStartProbe;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -291,7 +291,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
             Item_Explode(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_TickFall(self, sub, &f5a, &f5b);
+            Item_TickFall(self, sub, &timeoutStartProbe, &timeoutGroundProbe);
             break;
         }
         break;

@@ -1078,6 +1078,10 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     this->prevYaw = this->yaw;
     Matrix44 matrix;
+    /* fakematch (cast): this and the three other Matrix44 copies below go
+     * float by float through casts.
+     * natural: matrix = this->orientation; (12-27, lane 2: the struct copy
+     * changes this function, 18/32 against 19/32) */
     for (int i = 0; i < 16; ++i) ((float *)&matrix)[i] = ((float *)&this->orientation)[i];
     Car_Mtx44PreRotateY(&matrix, (float)(0.017453292519943295 * (1.2f * this->steerTurn)));
     matrix.m[3][0] = 0.0f; matrix.m[3][1] = 0.0f; matrix.m[3][2] = 0.0f;

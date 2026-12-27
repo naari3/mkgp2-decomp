@@ -34,10 +34,7 @@ struct KartDriver;
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);
-static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, signed char strength) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, strength); }
-#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
+#include "game/byvalue/DrawEffect_ItemHitBurst_Spawn.h"
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }

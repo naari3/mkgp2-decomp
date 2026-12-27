@@ -131,12 +131,11 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 
 struct KartDriver;
 #include "game/KartItem.h"
-static inline void Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-#define Mtx44_Translate Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform
+#include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/singleton/DrawManager.h"
 
-void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, struct KartDriver *driver, const Vec *offset,
+void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct KartDriver *driver, const Vec *offset,
                                            const Vec *euler, float scale)
 {
     float joint[4][4];
@@ -152,9 +151,9 @@ void KartDriver_BuildJoint12EulerTransform(unsigned char *obj, struct KartDriver
     Vec3_Scale(scale, &t, offset);
     Mtx44_Translate(m, m, t);
     Matrix4_Multiply(joint, m, joint);
-    DbgScene_CopyMatrix3x4Transpose(obj + 0x34, joint);
-    PSMTXScale((float (*)[4])m, scale, scale, scale);
-    PSMTXConcat((float (*)[4])(obj + 0x34), (float (*)[4])m, (float (*)[4])(obj + 0x34));
+    DbgScene_CopyMatrix3x4Transpose(slot->matrix, joint);
+    PSMTXScale(m, scale, scale, scale);
+    PSMTXConcat(slot->matrix, m, slot->matrix);
 }
 
 /* ---- SpriteSlot_SetMatrixSourceEnabled_WithReseed.c ---- */

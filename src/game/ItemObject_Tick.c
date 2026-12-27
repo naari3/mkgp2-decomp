@@ -505,7 +505,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         if (w->u14.angle < 3.141592f) {
             int i;
             for (i = 0; i < 3; i++) {
-                ItemObject *child = (void *)ItemObject_AllocFromPool((void (*)())ItemObject_Tick_Kind28_BananaTrioChild);
+                ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_Kind28_BananaTrioChild);
                 if (child != 0) {
                     child->variant = (unsigned char)i;
                     child->common.driver = w->driver;
@@ -627,7 +627,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
     }
     if (sub->timers[0] == 0) {
-        e = (void *)DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             e->driver = sub->driver;
@@ -1213,7 +1213,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         case ITEM_NURUNURU_KINOKO:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
-            w->child = (void *)ItemObject_AllocFromPool((void (*)())ItemObject_NullTick);
+            w->child = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (w->child != 0) {
                 SpriteSlot_InitNonLoop(&w->child->sprite, 0x1B);
                 SpriteSlot_SetTranslateDxDy(&w->child->sprite, 0.0f, -0.008333334f);

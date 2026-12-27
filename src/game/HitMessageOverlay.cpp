@@ -238,7 +238,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
             line = FaceEffect_GetNameRes(set, src->chara, 1);
             g_hitMessageLineRes = voices.lines[set];
             g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(set);
-            g_hitMessageScaleIndex = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
+            g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(line) == 1 ? 1 : 0) + 1;
         } else {
             line = FaceEffect_GetNameRes(6, src->chara, 1);
             g_hitMessageLineRes = -1;
@@ -253,7 +253,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
                 g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(src->slot);
                 g_hitMessageScaleIndex = 0;
             } else {
-                g_hitMessageScaleIndex = (FaceEffect_IsEmblemId__Fi(line) == 1 ? 1 : 0) + 1;
+                g_hitMessageScaleIndex = (FaceEffect_IsEmblemId(line) == 1 ? 1 : 0) + 1;
             }
         } else {
             line = FaceEffect_GetNameRes(6, src->chara, 1);

@@ -67,8 +67,7 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 extern void Effect_SparkSprayCompound_Update(struct DrawEffect *); /* with DrawEffectHitFx.h in place of this copy the unit does not build the same */
 #include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
-static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
+#include "game/byvalue/Vec3_Lerp.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/ItemFinish.h"

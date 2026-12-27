@@ -35,4 +35,14 @@ unsigned char FaceEffect_IsSlotActive(int);
 }
 #endif
 
+#ifdef __cplusplus
+/* The same two functions by their C++ names (FaceEffect.cpp defines them
+ * with C++ linkage, also where this header is included inside extern "C");
+ * C units call them by the mangled symbols above. */
+extern "C++" {
+unsigned char FaceEffect_IsEmblemId(int id);
+int FaceEffect_EmblemIndex(int id);
+}
+#endif
+
 #endif /* GAME_FACEEFFECT_H */

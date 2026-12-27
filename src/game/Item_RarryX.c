@@ -176,8 +176,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     ItemObject_TickTimers(w->timers);
 }
 
-static inline void Vec3_Lerp_ByValue(void *dst, Vec first, Vec second, float t) { Vec3_Lerp(dst, &first, &second, t); }
-#define Vec3_Lerp Vec3_Lerp_ByValue
+#include "game/byvalue/Vec3_Lerp.h"
 #include "game/Item_WaraiBukuro.h"
 
 
@@ -224,7 +223,7 @@ void Item_Tick_RarryX(ItemObject *self)
                 self->subStep++;
             case ITEM_STEP_RUN:
                 if (w->timers[0] == 0) {
-                    o = ItemObject_AllocFromPool((void (*)())Item_Tick_RarryXSmoke);
+                    o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
                         *(unsigned char *)&o->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */
                         o->common.aliasKind = w->aliasKind;

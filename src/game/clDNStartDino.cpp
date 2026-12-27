@@ -640,6 +640,7 @@ extern const char *const kDNStartDino_waterfallAnimated[];
 
 #include "game/speed_curves.h"
 #include "game/clGame.h"
+#include "game/types/clCamera.h"
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
@@ -1526,7 +1527,7 @@ void clDNStartDino::UpdateVisible() {
     hideFire = 1;
     hideGate = 1;
     if (g_cupId >= CUP_MR_CHALLENGE) {
-        CObj_GetEyePosition(GetCourseScene3D(), &challengeEye);
+        GetCourseScene3D()->GetEyePosition(&challengeEye);
         float z = challengeEye.z;
         hideGate = 0;
         hideFire = 0;
@@ -1540,7 +1541,7 @@ void clDNStartDino::UpdateVisible() {
             fireR = ResolveJointByName(gate, "DNA_FIRE_R_1_joint");
         }
     } else {
-        CObj_GetEyePosition(GetCourseScene3D(), &eye);
+        GetCourseScene3D()->GetEyePosition(&eye);
         if (eye.x >= kFireShowArea[0] && eye.x <= kFireShowArea[2]) {
             if (eye.z >= kFireShowArea[1] && eye.z <= kFireShowArea[3]) {
                 hideFire = 0;

@@ -55,8 +55,7 @@ typedef unsigned int u32;
 #include "game/DrawEffectPool.h"
 
 extern void SoundMgr_PlaySE(u32 se); /* mapeffect/WeatherSystem.cpp has no header; the callers' scalar types differ from the definitions' (docs/open_work.md) */
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3(out, m, &in); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 extern int SoundMgr_SetVolume(unsigned int id, int volume); /* mapeffect/WeatherSystem.cpp has no header; the callers' scalar types differ from the definitions' (docs/open_work.md) */
 extern void SoundMgr_SetPan(u32 se, int pan); /* mapeffect/WeatherSystem.cpp has no header; the callers' scalar types differ from the definitions' (docs/open_work.md) */
 extern void SoundMgr_SetSurround(u32 se, int pan); /* mapeffect/WeatherSystem.cpp has no header; the callers' scalar types differ from the definitions' (docs/open_work.md) */

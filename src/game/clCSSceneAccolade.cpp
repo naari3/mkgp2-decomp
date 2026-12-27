@@ -1138,7 +1138,7 @@ void clCSSceneAccolade::Draw()
 
                 SPR(0, portrait, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha);
                 dy = 0.0f;
-                if (!FaceEffect_IsEmblemId__Fi(voice)) {
+                if (!FaceEffect_IsEmblemId(voice)) {
                     dy = -7.1428576f;
                 }
                 yy = sRankPortraitPos[kart][i].y;

@@ -859,9 +859,9 @@ clEFacePoly::clEFacePoly(KartDriver *o, int a, int b, int c) {
     PreloadResource(0xC32);
     PreloadResource(face);
     PreloadResource(left);
-    hasPal = FaceEffect_IsEmblemId__Fi(face);
+    hasPal = FaceEffect_IsEmblemId(face);
     if (hasPal) {
-        palIdx = FaceEffect_EmblemIndex__Fi(face);
+        palIdx = FaceEffect_EmblemIndex(face);
     }
 }
 
@@ -1230,7 +1230,7 @@ void clEFacePoly::DrawPoly() {
     GXLoadPosMtxImm(view, GX_PNMTX0);
     PSMTXScale(scale, this->scale * g_faceIconScaleX, this->scale * g_faceIconScaleY, this->scale);
     PSMTXTrans(translation, pos.x, pos.y, pos.z);
-    PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()), projection);
+    PSMTXCopy(GetCourseScene3D()->GetProjMatrix_Cached(), projection);
     projection[2][3] = 0.0f;
     projection[1][3] = 0.0f;
     projection[0][3] = 0.0f;

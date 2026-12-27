@@ -997,9 +997,6 @@ static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
 
 #include "game/ItemClassTable.h"
 #include "game/KartJointData.h"
-/* 0x8003E41C (game/SetAnimState.c): every kart view below passes its kart. */
-void SetAnimState(void *self, int state, int param, unsigned char loop,
-    float speed, float blendIn, float blendOut, float weight);
 
 unsigned char RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack) {
     ItemClassRow *itemClass;

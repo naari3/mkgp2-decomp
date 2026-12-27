@@ -711,7 +711,7 @@ void JigenBakudanItem_Dispatch_2Eto31(ItemObject *item)
     }
     case ITEM_HANDLE_KIN:
         if (context->children[0]) {
-            JointByName_GetLocalMatrix4x3((float (*)[4])context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
+            JointByName_GetLocalMatrix4x3(context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
             Vec3_Copy(&context->children[0]->position, &item->position);
             context->children[0]->scale = item->scale;
             context->children[0]->sprite.alpha = item->sprite.alpha;

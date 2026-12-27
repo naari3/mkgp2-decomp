@@ -152,7 +152,7 @@ void clCGameDemoYI::Draw() {
         scene->DebugFlush();
         LineBuffer buf = *CObj_GetLineBufferPtr(scene);
         for (int k = 0; k < 4; k++) buf.rect[k] += 20.0f;
-        Cull_BeginFrame(CObj_GetViewMatrix_Cached(scene), &buf);
+        Cull_BeginFrame(scene->GetViewMatrix_Cached(), &buf);
         SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         KartDriver_RenderTimed(driver, 0, 1);

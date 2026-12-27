@@ -435,7 +435,6 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 
 #include "game/OperationClockState.h"
 #include "game/Backup.h"
-void PlayStats_AccumulateFinishByRank(void);
 
 typedef struct PlayStatsPair {
     unsigned int a;

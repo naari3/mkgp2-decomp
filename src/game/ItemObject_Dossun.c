@@ -319,15 +319,15 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             }
             if (self->position.y + self->velocity.y < w->groundY - 3.0f || w->stopped != 0) {
                 if (w->stopped == 0) {
-                    unsigned char *e;
+                    DrawEffect *e;
 
                     SoundMgr_PlaySE_Positional(0xB5, self->position, 0);
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
-                        e = (void *)DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstSpawner);
+                        e = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstSpawner);
                         if (e != 0) {
-                            Vec3_Copy(&((DrawEffect *)e)->pos, &self->position);
+                            Vec3_Copy(&e->pos, &self->position);
                         }
                     }
                 }

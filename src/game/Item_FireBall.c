@@ -206,7 +206,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             Vec3_Copy(&w->anchor, &self->velocity);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             Item_FireBall_SpawnHitFlash(self, w, 0, 0.0f);
-            w->fx = (void *)DrawEffect_SpawnDirect(Effect_Cluster16_Update);
+            w->fx = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             if (w->fx != 0) {
                 switch (self->kind) {
                 case ITEM_FIRE_BALL_M:

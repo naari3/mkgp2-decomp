@@ -13509,3 +13509,15 @@ of six Sprite::SetAnimParam users kept main.dol; clFlowGpPlease did not
 On 12-27 05:20Z the tool still listed about 400 calls project-wide, most
 of them clFloatCounter::Set / Value (Tween_*), TextManager::SetTexture and
 Sci2Card's status getters.
+
+## File-local by-value wrappers (lane 2, 12-27)
+
+`python3 -I tools/byvalue_wrappers.py [FILE...]` (or `--summary`) lists
+the `static inline X_ByValue(...) { X(&v ...); } #define X X_ByValue`
+triples that units still keep, skipping host-only blocks (`#ifndef
+__MWERKS__`, the #else of `#ifdef __MWERKS__`). "header" means
+include/game/byvalue/X.h exists: include it instead. ItemObjectManager,
+SoundMgr_SE, TaruItem, BiribiriLand, clCGameDK and clCGameMR did so with
+the same main.dol; game/byvalue/VfxSlotMgr_Update.h is new (Vec3 is
+Vec, so the Vec3 copies fold too). Five more units outside 0x800D0000-
+0x801D0000 keep a VfxSlotMgr_Update copy.

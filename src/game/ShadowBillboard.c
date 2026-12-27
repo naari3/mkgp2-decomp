@@ -201,7 +201,6 @@ void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/mtx_fns.h"
-void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);
 #include "game/Terrain.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/math_fns.h"
