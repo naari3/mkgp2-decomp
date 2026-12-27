@@ -13,7 +13,7 @@
 
 #include "game/ShadowTree.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/BBox.h"
 #include "game/types/ShadowCaster.h"
 #include "game/JObjNav.h"
@@ -22,8 +22,8 @@ extern "C" {
 #include "sysdolphin/baselib/dobj.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ShadowTree_private.h"
-unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec3f *, float *);
-unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
+unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec *, float *);
+unsigned char JObjTree_GetBounds(HSD_JObj *, Vec *, Vec *);
 
 /* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
@@ -179,8 +179,8 @@ int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
         this->CollectProxies();
     }
     {
-        Vec3f min = {0.0f, 0.0f, 0.0f};
-        Vec3f max = {0.0f, 0.0f, 0.0f};
+        Vec min = {0.0f, 0.0f, 0.0f};
+        Vec max = {0.0f, 0.0f, 0.0f};
 
         if (JObjTree_GetBounds(this->root, &min, &max)) {
             this->sub.SetBounds(&min, &max);
@@ -273,7 +273,7 @@ void Caster::InsertDObjs() {
                 if (HSD_JObjGetDObj(jobj)) {
                     dobj = HSD_JObjGetDObj(jobj);
                     while (dobj) {
-                        Vec3f pos;
+                        Vec pos;
                         float r;
 
                         if (DObj_GetBoundingSphere(jobj, dobj, &pos, &r)) {

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_SHADOWBILLBOARD_H
 #define GAME_TYPES_SHADOWBILLBOARD_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 struct ShadowBillboardSrc;
 

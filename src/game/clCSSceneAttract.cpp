@@ -60,7 +60,7 @@
  * reels); defined below with clCamera. */
 class clACamera;
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 #include <dolphin/gx/GXVert.h>
 
@@ -2026,9 +2026,9 @@ inline void clCSPartsNintendo::Draw() {
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
-    Vec3f eye = kNintendoCamEye;
-    Vec3f up = kNintendoCamUp;
-    Vec3f target = kNintendoCamTarget;
+    Vec eye = kNintendoCamEye;
+    Vec up = kNintendoCamUp;
+    Vec target = kNintendoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
@@ -2108,9 +2108,9 @@ inline void clCSPartsNamco::Draw() {
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
-    Vec3f eye = kNamcoCamEye;
-    Vec3f up = kNamcoCamUp;
-    Vec3f target = kNamcoCamTarget;
+    Vec eye = kNamcoCamEye;
+    Vec up = kNamcoCamUp;
+    Vec target = kNamcoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);
@@ -2384,9 +2384,9 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
     GXSetProjection(proj, GX_ORTHOGRAPHIC);
-    Vec3f eye = kTitleCamEye;
-    Vec3f up = kTitleCamUp;
-    Vec3f target = kTitleCamTarget;
+    Vec eye = kTitleCamEye;
+    Vec up = kTitleCamUp;
+    Vec target = kTitleCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
     GXSetCurrentMtx(GX_PNMTX0);

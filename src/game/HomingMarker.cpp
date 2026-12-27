@@ -3,7 +3,7 @@
 #include "game/Scene3D.h"
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/SlotDesc.h"
 #include "game/types/RefSub.h"
 #include "game/types/SharedRef.h"
@@ -199,7 +199,7 @@ extern "C" {
 
 void EffectHandle::Update() {
     clCamera *scene;
-    Vec3f screen = {0.0f, 0.0f, 0.0f};
+    Vec screen = {0.0f, 0.0f, 0.0f};
     float depth;
 
     scene = GetCourseScene3D();
@@ -468,7 +468,7 @@ extern const Vec2f kWobbleAmplitude[];
 extern "C" {
 
 /* Move the effect's anchor; the blend toward it starts again. */
-void EffectHandle::SetPosition(Vec3f *pos) {
+void EffectHandle::SetPosition(Vec *pos) {
     if (anchor.x != pos->x || anchor.y != pos->y || anchor.z != pos->z) {
         anchor.x = pos->x;
         anchor.y = pos->y;

@@ -69,7 +69,7 @@ clDKRain::~clDKRain() {
 void clDKRain::Update() {
     clCamera *cam;
     float *view;
-    Vec3f p;
+    Vec p;
 
     cam = GetCourseScene3D();
     if (cam) {

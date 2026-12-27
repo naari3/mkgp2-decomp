@@ -5,7 +5,7 @@
 
 struct CarObject; struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct HudManager; struct LakituStart; struct BananaField; struct RCDirLine; struct RCQuadEdges; struct clCamera; struct clShadow;
 
-/* The WC reverse-run challenge (src/game/ReverseChallenge.cpp). */
+/* The WC reverse-run challenge (src/game/clCGameWC.cpp). */
 struct clCGameWC : clCGame {
     virtual int Update();
     virtual void Draw();

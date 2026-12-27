@@ -2,7 +2,7 @@
  * Deferred generation puts the definitions in reverse address order.
  * RTTI, the base list and the virtual table are compiler generated.
  */
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
@@ -52,7 +52,7 @@ void clKPCandle::Update() {
 
 void clKPCandle::Draw() {
     HSD_JObj *jobj;
-    Vec3f pos;
+    Vec pos;
 
     if (model == 0) {
         return;

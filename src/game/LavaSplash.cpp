@@ -7,7 +7,7 @@
  * mangled names are bridged in tools/extab_user_renames.json.
  */
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
@@ -27,7 +27,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
+void PSVECAdd(Vec *, Vec *, Vec *);
 double sin(double);
 double cos(double);
 #include "game/clNormal3D.h"

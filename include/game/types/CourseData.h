@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_COURSEDATA_H
 #define GAME_TYPES_COURSEDATA_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 /* One row of the per-course table g_courseParamTable[cup][longRound]
  * (clGame.c defines it and its accessors): file names, collision and the

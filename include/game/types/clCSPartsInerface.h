@@ -21,7 +21,7 @@
  *                           emits neither the vtable nor the dtor
  *                           (clCSSceneAccoladeTA_types.h users).
  *   CLCSPARTS_NO_CTOR       no inline constructor; the unit defines its own
- *                           (ResultFx.cpp builds it from its .sdata2 labels).
+ *                           (clCSPartsChallenge.cpp builds it from its .sdata2 labels).
  */
 struct clCSPartsInerface {
     int obj;                 /* sprite layer (SetLayer) */

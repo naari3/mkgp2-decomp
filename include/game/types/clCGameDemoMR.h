@@ -10,7 +10,7 @@ struct TornadoEffect;
 struct HSD_JObj;
 typedef float Mtx[3][4];
 
-/* The MR challenge cup's opening demo (ChallengeDemoObj.cpp). */
+/* The MR challenge cup's opening demo (clCGameDemoMR.cpp). */
 
 struct clCGameDemoMR : clCGameDemo {
     unsigned char first;

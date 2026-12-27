@@ -4,7 +4,7 @@
 
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 extern "C" {
 #include "game/clGame.h"
@@ -50,7 +50,7 @@ clKPSekizou::~clKPSekizou() {
 void clKPSekizou::Update() {}
 
 void clKPSekizou::Draw() {
-    Vec3f pos;
+    Vec pos;
     if (model) {
         Object_GetJObjPositionVec(model, &pos);
         if (Cull_SphereVisible(&pos, 450.0f)) {

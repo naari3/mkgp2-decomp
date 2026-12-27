@@ -1,7 +1,7 @@
 #ifndef GAME_PATHCURSOR_H
 #define GAME_PATHCURSOR_H
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 #include "game/types/PathCursor.h"
 

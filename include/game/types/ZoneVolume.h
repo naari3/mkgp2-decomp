@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_ZONEVOLUME_H
 #define GAME_TYPES_ZONEVOLUME_H
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* One trigger zone as stored in the course tables: four corners, the zone
  * flags (4 = exact quad, else a box) and its vertical extent. */
@@ -15,7 +15,7 @@ struct ZoneSrc {
 struct clAreaData;
 
 /* A trigger volume: a chain of clAreaData zones built from `count`
- * ZoneSrc records (ZoneList.cpp). Some callers name Contains by its mangled
+ * ZoneSrc records (clAreaData.cpp). Some callers name Contains by its mangled
  * name from C. */
 struct ZoneVolume {
     clAreaData *head;

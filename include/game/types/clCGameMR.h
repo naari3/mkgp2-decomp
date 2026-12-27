@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLCGAMEMR_H
 
 #include "game/types/clCGame.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 struct ChallengeGoalCamera; struct CourseEnvironment; class clSea; class clRipple; struct Destroyable; struct GoalSegment; struct GoalLineSet; struct HSD_LObj; struct LakituStart; struct SuikaBallObj; struct SuikaSlot; struct clCGameMRCoin; struct clCamera; struct clShadow;
 
 /* The Suika (watermelon ball) coin challenge (src/game/clCGameMR.cpp). */

@@ -15,7 +15,7 @@
  */
 
 #include "game/miyazakishare/DListUtil.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 #include "game/types/MarkerPath.h"
 
@@ -32,7 +32,7 @@ typedef struct DKBirdMarker {
     int state; /* DKBirdState */
     float t;
     float frame;
-    Vec3f pos;
+    Vec pos;
     float rotY;
 } DKBirdMarker;
 
@@ -48,8 +48,8 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void PSVECSubtract(const Vec3f *, Vec3f *, Vec3f *);
-extern float PSVECSquareMag(Vec3f *);
+extern void PSVECSubtract(const Vec *, Vec *, Vec *);
+extern float PSVECSquareMag(Vec *);
 extern double atan2(double, double);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
@@ -92,8 +92,8 @@ clDKBirdB::~clDKBirdB() {
 void clDKBirdB::Update() {
     int i;
     KartDriver *kart;
-    Vec3f kp;
-    Vec3f d;
+    Vec kp;
+    Vec d;
 
     for (i = 0; i < 8; i++) {
         kart = RaceSlot_GetDriverPtr(i);

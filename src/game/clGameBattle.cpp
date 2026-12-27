@@ -541,7 +541,7 @@ clGameBattle::~clGameBattle() {
 /*
  * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
  * update: the net-play version of clGameSingle::Update (same file layout as
- * src/game/RaceScene_RenderPass.cpp). The host simulates all karts from the
+ * src/game/clGameSingle.cpp). The host simulates all karts from the
  * inputs in the ring buffer and publishes positions / ranks / time; clients
  * apply them. Returns the next scene id (0xD after the result sync, 4 on the
  * debug exit button) or -2 to stay.

@@ -37,6 +37,6 @@ TObj16A *HSD_MObjGetTObj(void *);
 struct KartDriver *RaceSlot_GetDriverPtr(int);
 #include "game/KartItem.h"
 struct clCamera *GetCourseScene3D(void);
-float PSVECDotProduct(const Vec3f *, const Vec3f *);
+float PSVECDotProduct(const Vec *, const Vec *);
 }
 #endif

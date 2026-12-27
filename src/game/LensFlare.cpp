@@ -11,7 +11,7 @@
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/CObjLineBuffer.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -46,12 +46,12 @@ void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/clGame.h"
 /* SDK and C library prototypes; see the note above */
-void PSMTXMultVec(void *, Vec3f *, Vec3f *);
-void PSVECSubtract(Vec3f *, Vec3f *, Vec3f *);
+void PSMTXMultVec(void *, Vec *, Vec *);
+void PSVECSubtract(Vec *, Vec *, Vec *);
 double atan2(double, double);
 }
 
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *translate) {
+static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec *translate) {
     if (jobj == 0) {
         __assert("jobj.h", 0x3E4, "jobj");
     }
@@ -183,7 +183,7 @@ void clLensFlare::Update() {
     void *view;
     void *proj;
     CameraFrustum *pp;
-    Vec3f v;
+    Vec v;
     float halfW;
     float halfH;
     int a;

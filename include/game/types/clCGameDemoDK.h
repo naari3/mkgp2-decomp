@@ -10,7 +10,7 @@ struct TornadoEffect;
 struct HSD_JObj;
 typedef float Mtx[3][4];
 
-/* The DK challenge cup's opening demo (ChallengeDemoShell.cpp). */
+/* The DK challenge cup's opening demo (clCGameDemoDK.cpp). */
 struct clCGameDemoDK : clCGameDemo {
     unsigned char first;
     float time;

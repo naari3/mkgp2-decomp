@@ -6,7 +6,7 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/operator_new.h"
@@ -23,9 +23,9 @@ struct YukinkoEntry {
 };
 struct YukinkoParticle {
     float scale, growth, alpha;
-    Vec3f velocity, pos, xAxis, yAxis, zAxis;
+    Vec velocity, pos, xAxis, yAxis, zAxis;
 };
-struct Obj987Position { Vec3f pos; float yaw; };
+struct Obj987Position { Vec pos; float yaw; };
 #include "game/types/clWCYukinko.h"
 typedef clWCYukinko Owner;
 extern "C" {
@@ -39,8 +39,8 @@ void PSMTXConcat(const Mtx, const Mtx, Mtx);
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 /* SDK and C library prototypes; see the note above */
-extern void PSVECSubtract(const Vec3f *, const Vec3f *, Vec3f *);
-extern float PSVECSquareMag(const Vec3f *);
+extern void PSVECSubtract(const Vec *, const Vec *, Vec *);
+extern float PSVECSquareMag(const Vec *);
 extern void __assert(char *, int, char *);
 }
 // Original shared pool: short/long placements, origin, type names and resources.
@@ -180,12 +180,12 @@ void clWCYukinko::Update() {
     YukinkoParticle *p;
     int i;
     YukinkoEntry *entry;
-    Vec3f eye, pos, diff;
+    Vec eye, pos, diff;
     float nearestDist, distance;
     if (count != 0) {
         GetCourseScene3D()->GetEyePosition(&eye);
         nearestDist = -1.0f;
-        Vec3f nearest = {0.0f, 0.0f, 0.0f};
+        Vec nearest = {0.0f, 0.0f, 0.0f};
         for (i = 0; i < count; i++) {
             entry = &items[i];
             Object_GetJObjPositionVec(entry->model, &pos);
@@ -236,8 +236,8 @@ void clWCYukinko::Draw() {
     int i;
     float (*view)[4];
     YukinkoEntry *items;
-    Vec3f pos;
-    Vec3f projected;
+    Vec pos;
+    Vec projected;
     if (count != 0) {
         view = GetCourseScene3D()->GetProjMatrix_Cached();
         for (i = 0; i < count; i++) {

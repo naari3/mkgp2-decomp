@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_MODELPARAM_H
 #define GAME_TYPES_MODELPARAM_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 typedef struct ModelParam {
     Vec pos;

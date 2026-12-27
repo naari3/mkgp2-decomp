@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_VEC3C_H
 #define GAME_TYPES_VEC3C_H
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* The game's vector class: a Vec with constructors and an empty destructor.
  * The destructor is the shared weak Vec3c_Dtor (0x80036E40): every unit

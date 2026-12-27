@@ -3,7 +3,7 @@
 
 #include "game/types/clMapEffectParts.h"
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 struct clNormal3D;
 struct ZoneVolume;
 

@@ -2,7 +2,7 @@
 #define GAME_TYPES_TERRAINSTEPPER_H
 
 #include "game/types/TerrainSample.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* Walks a position across the collision grid (Terrain_RaycastWall):
  * two samples, the current one at index. A wall hit leaves the wall's

@@ -11,7 +11,7 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 
 void ZoneVisibility::Update() {
-    Vec3f pos;
+    Vec pos;
     unsigned int mask;
     Zone *zone;
     if (!this->zones) return;
@@ -51,10 +51,10 @@ void ZoneVisibility::Update() {
  * tools/extab_user_renames.json.
  */
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 struct ZoneDesc {
-    Vec3f corners[4];
+    Vec corners[4];
     float height[3];
     unsigned int mask;
 };
@@ -334,7 +334,7 @@ inline Zone::~Zone() {
     }
 }
 
-inline unsigned char Zone::Contains(Vec3f *pos) {
+inline unsigned char Zone::Contains(Vec *pos) {
     if (vol) {
         return vol->Contains(pos);
     }

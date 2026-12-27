@@ -3,7 +3,7 @@
 C_REGION_BEGIN
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_MObj.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -594,9 +594,9 @@ static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = y;
     GXFIFO.f32 = z;
 }
-/* on Vec3f, as above */
-extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
-extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
+/* on Vec, as above */
+extern void PSVECScale(const Vec *src, Vec *dst, float scale);
+extern void PSVECAdd(const Vec *a, const Vec *b, Vec *out);
 
 C_REGION_END
 #pragma cplusplus on
@@ -1787,10 +1787,10 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **
 }
 
 
-void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *out, float t) {
-    Vec3f dir;
-    Vec3f side;
-    Vec3f mid;
+void Curve_SinArcPoint(const Vec *a, const Vec *b, const Vec *c, Vec *out, float t) {
+    Vec dir;
+    Vec side;
+    Vec mid;
     PSVECSubtract(c, a, &dir);
     PSVECScale(&dir, &mid, 0.5f);
     PSVECAdd(a, &mid, &mid);
@@ -1801,7 +1801,7 @@ void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *ou
     PSVECAdd(out, &side, out);
 }
 
-void Curve_QuadBezier(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *out, float t) {
+void Curve_QuadBezier(Vec *p0, Vec *p1, Vec *p2, Vec *out, float t) {
     float u = 1.0f - t;
     float uu = u * u;
     float b1 = 2.0f * t * u;
@@ -1811,7 +1811,7 @@ void Curve_QuadBezier(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *out, float t) {
     out->z = p0->z * uu + p1->z * b1 + p2->z * tt;
 }
 
-void DebugDraw_Point(Vec3f *p0, unsigned char r, unsigned char g, unsigned char b,
+void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
                   unsigned char a, unsigned char zalways) {
     struct HSD_CObj *cobj;
 
@@ -1848,7 +1848,7 @@ void DebugDraw_Point(Vec3f *p0, unsigned char r, unsigned char g, unsigned char 
     }
 }
 
-void DebugDraw_Line(Vec3f *p0, Vec3f *p1, unsigned char r, unsigned char g, unsigned char b,
+void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b,
                   unsigned char a, unsigned char zalways) {
     struct HSD_CObj *cobj;
 
@@ -1886,7 +1886,7 @@ void DebugDraw_Line(Vec3f *p0, Vec3f *p1, unsigned char r, unsigned char g, unsi
     }
 }
 
-void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g,
+void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g,
                  unsigned char b, unsigned char a, unsigned char zalways) {
     struct HSD_CObj *cobj;
 

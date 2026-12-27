@@ -1254,7 +1254,7 @@ extern void VfxSlotMgr_Shutdown(); /* DrawEffectPool.h declares it, but includin
 extern class clLineManager *g_courseData;
 extern clObjCollChecker *g_objCollChecker;
 
-/* --- native C++ island (deleting-destructor shape, see BiribiriLand.cpp) --- */
+/* --- native C++ island (deleting-destructor shape, see clCGamePC.cpp) --- */
 
 } /* extern "C" */
 #include "game/types/clLineManager.h"

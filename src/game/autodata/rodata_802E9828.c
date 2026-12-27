@@ -4,7 +4,7 @@
  * type, or move a definition into the TU it belongs to (and shrink this file's
  * range in splits.txt). */
 #include "game/autodata.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/Quat.h"
 #include "game/types/TerrainSegment.h"
 

@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CAROBJECT_H
 #define GAME_TYPES_CAROBJECT_H
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 /* A race kart: CarObject_Init (0x8004E618, car.cpp) is its
  * constructor. The C view of clCarObject (types/clCarObject.h): same member

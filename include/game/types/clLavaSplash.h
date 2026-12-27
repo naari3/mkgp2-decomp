@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLLAVASPLASH_H
 #define GAME_TYPES_CLLAVASPLASH_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/clMapEffectParts.h"
 
 struct clNormal3D;

@@ -12,7 +12,7 @@
 
 typedef float Mtx[3][4];
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"
 

@@ -2,7 +2,7 @@
 #define GAME_TYPES_HSD_JOBJ_H
 
 #include "game/types/Quat.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_ClassInfo.h"
 
 struct HSD_DObj;

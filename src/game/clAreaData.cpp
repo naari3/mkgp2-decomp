@@ -11,13 +11,13 @@
 #include "game/ZoneList.h"
 #include "game/types/size_t.h"
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/ZoneVolume.h"
 
 extern "C" {
-extern float PSVECMag(const Vec3 *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
-extern void PSVECNormalize(const Vec3 *in, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
-extern void PSVECSubtract(const Vec3 *a, const Vec3 *b, Vec3 *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec3; game/types/mtx_fns.h takes Vec * */
+extern float PSVECMag(const Vec *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec; game/types/mtx_fns.h takes Vec * */
+extern void PSVECNormalize(const Vec *in, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec; game/types/mtx_fns.h takes Vec * */
+extern void PSVECSubtract(const Vec *a, const Vec *b, Vec *out); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's Vec; game/types/mtx_fns.h takes Vec * */
 #include "game/types/mtx_fns.h"
 extern void *clCSSceneAttract_Create(void);
 }
@@ -36,7 +36,7 @@ struct clAreaData {
             delete next;
         }
     }
-    virtual unsigned char Contains(Vec3 *pos);
+    virtual unsigned char Contains(Vec *pos);
     void Append(clAreaData *add);
 };
 
@@ -44,9 +44,9 @@ struct clAreaDataSimple : clAreaData {
     unsigned int flags;
     float top;
     float bottom;
-    Vec3 origin;
-    Vec3 u;
-    Vec3 v;
+    Vec origin;
+    Vec u;
+    Vec v;
     float lenU;
     float lenV;
     float maxX, maxZ;
@@ -54,7 +54,7 @@ struct clAreaDataSimple : clAreaData {
     /* No key function: the inline virtuals and their declaration order
      * place the table after Exact and export the dtor before Contains. */
     virtual inline ~clAreaDataSimple();
-    virtual inline unsigned char Contains(Vec3 *pos);
+    virtual inline unsigned char Contains(Vec *pos);
     clAreaDataSimple(const ZoneSrc *src);
 };
 
@@ -62,16 +62,16 @@ struct clAreaDataExact : clAreaData {
     unsigned int flags;
     float top;
     float bottom;
-    Vec3 p[4];
-    Vec3 n[4];
+    Vec p[4];
+    Vec n[4];
     float maxX, maxZ;
     float minX, minZ;
-    virtual unsigned char Contains(Vec3 *pos);
+    virtual unsigned char Contains(Vec *pos);
     clAreaDataExact(const ZoneSrc *src);
     virtual ~clAreaDataExact();
 };
 
-unsigned char ZoneVolume::Contains(Vec3 *pos) {
+unsigned char ZoneVolume::Contains(Vec *pos) {
     clAreaData *z;
     for (z = head; z; z = z->next) {
         if (z->Contains(pos)) {
@@ -81,7 +81,7 @@ unsigned char ZoneVolume::Contains(Vec3 *pos) {
     return 0;
 }
 
-unsigned char clAreaData::Contains(Vec3 *pos) {
+unsigned char clAreaData::Contains(Vec *pos) {
     return 0;
 }
 
@@ -111,7 +111,7 @@ void clAreaData::Append(clAreaData *add) {
     }
 }
 
-static inline void BoxZone_Extend(clAreaDataSimple *z, const Vec3 *p) {
+static inline void BoxZone_Extend(clAreaDataSimple *z, const Vec *p) {
     if (p->x < z->minX) {
         z->minX = p->x;
     }
@@ -164,7 +164,7 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     }
     for (int k = 0; k < 4; k++) p[k].y = 0.0f;
     for (int i = 0; i < 4; i++) {
-        Vec3 d;
+        Vec d;
         int j = i + 1;
         if (j >= 4) {
             j -= 4;
@@ -206,8 +206,8 @@ ZoneVolume::ZoneVolume(const ZoneSrc *src, int count) {
 clAreaDataExact::~clAreaDataExact() {
 }
 
-unsigned char clAreaDataExact::Contains(Vec3 *pos) {
-    Vec3 d;
+unsigned char clAreaDataExact::Contains(Vec *pos) {
+    Vec d;
     int i;
     if (pos->x < minX || pos->x > maxX || pos->z < minZ || pos->z > maxZ) {
         return 0;
@@ -227,8 +227,8 @@ unsigned char clAreaDataExact::Contains(Vec3 *pos) {
     return 1;
 }
 
-unsigned char clAreaDataSimple::Contains(Vec3 *pos) {
-    Vec3 d;
+unsigned char clAreaDataSimple::Contains(Vec *pos) {
+    Vec d;
     float t;
     if (pos->x < minX || pos->x > maxX || pos->z < minZ || pos->z > maxZ) {
         return 0;

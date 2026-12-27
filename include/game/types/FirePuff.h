@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_FIREPUFF_H
 #define GAME_TYPES_FIREPUFF_H
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 
 typedef struct FirePuff {
     unsigned char active;

@@ -73,9 +73,9 @@ struct KartMovement {
     /* +0x248 */ int hitTimer;
     /* +0x24C */ float unk24C;
     /* +0x250 */ float unk250;
-    /* +0x254 */ unsigned char wheelFlags[4]; /* KartMovement::UpdateGroundContact: 0 when a wheel is past its suspension limit */
+    /* +0x254 */ unsigned char wheelGrounded[4]; /* KartMovement::UpdateGroundContact: 0 when a wheel is past its suspension limit (off the ground) */
     /* +0x258 */ Vec3c elems[4]; /* ground contact points of the corners */
-    /* +0x288 */ float wheelValues[4]; /* wheel heights */
+    /* +0x288 */ float wheelCompression[4]; /* suspension compression per wheel, up to g_suspParams[].limit */
     /* +0x298 */ Vec3c supportPoint;
     /* +0x2A4 */ Vec3c liftVelocity;
     /* +0x2B0 */ Vec3c supportNormal;

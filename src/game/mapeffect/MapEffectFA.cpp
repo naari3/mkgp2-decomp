@@ -197,9 +197,9 @@ void MapEffectFA::Update() {
         break;
     }
     clCamera *scene = GetCourseScene3D();
-    Vec3f delta = {0.0f, 0.0f, 0.0f};
+    Vec delta = {0.0f, 0.0f, 0.0f};
     if (scene) {
-        Vec3f camera;
+        Vec camera;
         scene->GetEyePosition(&camera);
         PSVECSubtract(&camera, &this->position, &delta);
         this->yaw = atan2(delta.x, delta.z);
@@ -264,7 +264,7 @@ void MapEffectFA::Draw() {
     clNormal3D_Exec(g_mapEffectFASharedModel);
     Object_RenderJObjTree(g_mapEffectFASharedModel, 7);
     float (*matrix)[4] = HSD_JObjGetMtxPtr(g_mapEffectFASharedJoint);
-    Vec3f position;
+    Vec position;
     Mtx_GetTranslation(&position, matrix);
     for (int i = 0; i < 6; i++) {
         MapEffectPart *p = &this->parts[i];

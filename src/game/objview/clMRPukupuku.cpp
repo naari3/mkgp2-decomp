@@ -51,7 +51,7 @@ clMRPukupuku::~clMRPukupuku() {
     DebugPrintf(" DeleteMapEffect : clMRPukupuku\n");
 }
 
-static inline void Vec3Copy(Vec3 *d, const Vec3 *s) {
+static inline void Vec3Copy(Vec *d, const Vec *s) {
     d->x = s->x;
     d->y = s->y;
     d->z = s->z;

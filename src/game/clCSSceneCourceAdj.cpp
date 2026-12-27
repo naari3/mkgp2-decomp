@@ -5,7 +5,7 @@
 
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clSceneInterface.h"
-#include "game/types/ViewerVec.h"
+#include "game/types/Vec.h"
 #include "game/types/clCamera.h"
 #include "game/types/clNormal3D.h"
 extern "C" {
@@ -32,7 +32,7 @@ int g_adjCourseRepeat;
 int g_adjValueRepeat;
 float g_adjModelX;
 float g_adjModelZ;
-ViewerVec g_adjEyePos;
+Vec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(const char *, float);
 #include "sysdolphin/baselib/cobj.h"
 }
@@ -88,14 +88,14 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
         g_adjViewerModel = new clNormal3D(resId, 0);
 
         if (!g_adjViewerScene || !g_adjViewerModel) return;
-        ViewerVec eye;
+        Vec eye;
         eye.x = 0.0f;
         eye.y = scale;
         eye.z = 0.0f;
         g_adjEyePos = eye;
         struct HSD_CObj *camera = g_adjViewerScene->cobj;
         if (camera) {
-            ViewerVec interest;
+            Vec interest;
             interest.x = 0.0f;
             interest.y = 0.0f;
             interest.z = 0.0f;

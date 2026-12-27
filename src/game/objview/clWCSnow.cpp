@@ -13,8 +13,8 @@
 #include "game/types/clWCSnow.h"
 extern "C" {
 /* SDK and C library prototypes; see the note above */
-void PSVECNormalize(const Vec3f *, Vec3f *);
-float PSVECDotProduct(const Vec3f *, const Vec3f *);
+void PSVECNormalize(const Vec *, Vec *);
+float PSVECDotProduct(const Vec *, const Vec *);
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }
@@ -130,10 +130,10 @@ void clWCSnow::Update() {
         scene->GetEyePosition(&position);
         reset = 0;
     } else {
-        Vec3f oldPosition;
-        Vec3f eye;
-        Vec3f delta;
-        Vec3f direction;
+        Vec oldPosition;
+        Vec eye;
+        Vec delta;
+        Vec direction;
         enabled = table->Contains(&position);
         oldPosition.x = position.x;
         oldPosition.y = position.y;
@@ -203,7 +203,7 @@ void clWCSnow::Draw() {
         view = scene->GetProjMatrix_Cached();
         float angle;
         float aspect;
-        Vec3f pos;
+        Vec pos;
         Scene3D_GetPerspective(scene, &angle, &aspect);
         height = tan(0.5f * (0.01745329238474369f * angle));
         width = height * aspect;

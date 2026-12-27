@@ -19,8 +19,7 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clKPCharaData.h"
 #include "game/types/CoursePropResource.h"
-#include "game/types/Vec3f.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 
 typedef float Mtx[3][4];
@@ -34,8 +33,8 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void PSVECSubtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
-float PSVECSquareMag(const Vec3 *v);
+void PSVECSubtract(const Vec *a, const Vec *b, Vec *out);
+float PSVECSquareMag(const Vec *v);
 }
 
 /* Model, culling radius, height and scale of each kind. */
@@ -96,7 +95,7 @@ inline void clKPCharaData_NokoPata::Update() {
     KartDriver *k;
     unsigned char near = 0;
     int i;
-    Vec3 v;
+    Vec v;
     float nt;
     for (i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
@@ -104,7 +103,7 @@ inline void clKPCharaData_NokoPata::Update() {
             v.x = KartDriver_GetKartRootMtx(k)[3];
             v.y = KartDriver_GetKartRootMtx(k)[7];
             v.z = KartDriver_GetKartRootMtx(k)[11];
-            PSVECSubtract(&v, (const Vec3 *)data, &v);
+            PSVECSubtract(&v, (const Vec *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) near = 1;
             break;
         }
@@ -213,7 +212,7 @@ void clKPChara::Draw() {
 
     for (node = nodes; node != 0; node = node->next) {
         const CoursePropData *d = node->data;
-        Vec3f pos;
+        Vec pos;
 
         pos.x = d->position.x;
         pos.y = d->position.y;

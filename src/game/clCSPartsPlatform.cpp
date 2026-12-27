@@ -21,7 +21,7 @@ C_REGION_END
 typedef float Mtx[3][4];
 typedef float (*MtxPtr)[4];
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -178,7 +178,7 @@ const char *g_podiumCharacterNames[CHARA_COUNT] = {
     "waluigi",
     "mametch",
 };
-extern const Vec3 g_podiumCamEyeAt[6] = {
+extern const Vec g_podiumCamEyeAt[6] = {
     {0.0f, 20.0f, 36.5f},
     {0.0f, 13.0f, -28.0f},
     {-0.0f, 4.197254f, 43.202705f},
@@ -228,15 +228,15 @@ static inline void PodiumProps_Release(void) {
 struct PoseChar {
     int kind;
     int place; /* podium place: 0, 1, 2 = 1st, 2nd, 3rd; -1 = off the podium */
-    Vec3 pos;
-    Vec3 rot;
+    Vec pos;
+    Vec rot;
     clNormal3D *model;
     HSD_JObj *head;
     HSD_JObj *propJointB;
     HSD_JObj *propJointA;
     float frame;
 
-    PoseChar(int kind, int place, const Vec3 *pos, const Vec3 *rot, float *scale);
+    PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale);
     ~PoseChar() {
         if (model) {
             Object_DtorWithGXSync(model, 1);
@@ -253,7 +253,7 @@ void clCSPartsPlatform::Start() {
     started = 1;
 }
 
-PoseChar::PoseChar(int kind, int place, const Vec3 *pos, const Vec3 *rot, float *scale)
+PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale)
 {
     char nameA[32];
     char nameB[32];
@@ -397,7 +397,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     cam = new clCamera("ceremony.dat");
     lights = new LObjList("ceremony.dat", 1);
     if (setCam == 1) {
-        Vec3 v;
+        Vec v;
         v.x = g_podiumCamEyeAt[0].x;
         v.y = g_podiumCamEyeAt[0].y;
         v.z = g_podiumCamEyeAt[0].z;
@@ -424,8 +424,8 @@ clCSPartsPlatform::~clCSPartsPlatform() {
 
 unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     float scale;
-    Vec3 pos;
-    Vec3 rot;
+    Vec pos;
+    Vec rot;
     int place;
     HSD_JObj *joint;
 
@@ -470,11 +470,11 @@ void clCSPartsPlatform::Update() {
     PoseChar *c;
     int i;
     float t;
-    Vec3 p0;
-    Vec3 p1;
-    Vec3 p2;
-    Vec3 eye;
-    Vec3 viewport;
+    Vec p0;
+    Vec p1;
+    Vec p2;
+    Vec eye;
+    Vec viewport;
 
     clNormal3D_Exec(stage);
     for (i = 0; i < 6; i++) {
