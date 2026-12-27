@@ -948,7 +948,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     SetPlayerCarObject(0);
     delete driver;
     delete tornado;
-    KartAudioChannel_Dtor(audio, 1);
+    delete audio;
     delete rival;
     delete cmd;
     g_raceCamera = 0;
@@ -1533,8 +1533,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         eye.z = eye.z - 40.0f * fwd.z;
         eye.y += 23.0f;
         at.y += 17.3f;
-        CObj_SetEyePosition(scene, &eye);
-        CObj_SetInterest(scene, &at);
+        scene->SetEyePosition(&eye);
+        scene->SetInterest(&at);
     } else if (defeated == 0) {
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
         PSMTXRotRad(tmp, 'Y', 3.1415927f);

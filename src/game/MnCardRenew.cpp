@@ -42,7 +42,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     mark->SetFrontHandlePos(400.0f,450.0f);
     mark->SetBackPos(193.0f,450.0f);
     mark->SetBackHandlePos(244.0f,450.0f);
-    SpritePairOwner_Reset(mark);
+    mark->Reset();
 }
 
 clMnCardRenew::~clMnCardRenew() {
@@ -51,7 +51,7 @@ clMnCardRenew::~clMnCardRenew() {
     delete prompt;
     if(text) delete text;
     if(choice) delete choice;
-    if(mark) SpritePairOwner_dtor(mark,1);
+    if(mark) delete mark;
 }
 
 void clMnCardRenew::Select() {
@@ -80,7 +80,7 @@ void clMnCardRenew::Select() {
                 this->timer=-1;
                 this->mark->FadeOut();
             } else {
-                CoinCounter_Show(this->prompt);
+                this->prompt->Show();
                 this->state=STATE_WAIT_PROMPT;
                 if(this->first) { this->first=0; this->timer=1201; }
             }
@@ -282,20 +282,20 @@ void clMnCardRenew::Update() {
     }
     }
     this->list->Update();
-    CoinCounter_Update(this->prompt);
+    this->prompt->Update();
     if(this->text) { this->text->Update((oldState!=STATE_CREATE ? (unsigned char)pressed : 0) != 0); }
     if(this->choice) {
         if(this->state==STATE_MAIN) ChoicePanel_Update(this->choice,in->dir,pressed);
         else ChoicePanel_Update(this->choice,0,0);
     }
-    SpritePairOwner_Tick(this->mark);
+    this->mark->Tick();
 }
 
 void clMnCardRenew::Draw() {
     this->list->Draw();
     if(this->choice) ChoicePanel_Draw(this->choice);
     if(this->text) this->text->Draw();
-    CoinCounter_Draw(this->prompt);
+    this->prompt->Draw();
     this->mark->Draw();
 }
 

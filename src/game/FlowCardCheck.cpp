@@ -224,7 +224,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     indicator->SetBackPos(525.0f, 378.0f);
     indicator->SetFrontHandlePos(576.0f, 286.0f);
     indicator->SetBackHandlePos(576.0f, 376.0f);
-    SpritePairOwner_Reset(indicator);
+    indicator->Reset();
     indicator->FadeIn();
     for (int k = 0; k < 6; k++) grp[k] = 0;
     PlayerData *pd = &g_playerData;
@@ -371,7 +371,7 @@ int clFlowCCDate::Update() {
     for (int i = 0; i < 6; i++) {
         if (grp[i] != 0) grp[i]->sprite->AdvanceAnim(0.0165f);
     }
-    if (indicator != 0) SpritePairOwner_Tick(indicator);
+    if (indicator != 0) indicator->Tick();
 }
 
 void clFlowCCDate::Draw() {
@@ -559,7 +559,7 @@ int clFlowCCItem::Update() {
     }
     SpriteHandle_RecomputeCull(handle);
     for (int i = 0; i < 60; i++) SpriteHandle_RecomputeCull(handles[i]);
-    SpritePairOwner_Tick(indicator);
+    indicator->Tick();
 }
 
 void clFlowCCItem::Draw() {
@@ -1222,7 +1222,7 @@ clFlowCardCheck::clFlowCardCheck()
     indicator->SetBackPos(193.0f, 454.0f);
     indicator->SetFrontHandlePos(451.0f, 450.0f);
     indicator->SetBackHandlePos(265.0f, 450.0f);
-    SpritePairOwner_Tick(indicator);
+    indicator->Tick();
     InitRumbleController(1);
 }
 
@@ -1348,7 +1348,7 @@ int clFlowCardCheck::Update() {
             p->Update();
         }
     }
-    SpritePairOwner_Tick(indicator);
+    indicator->Tick();
     timeLeft -= 0.016666668f;
     if (timeLeft < 0.0f) {
         timeLeft = -1.0f;

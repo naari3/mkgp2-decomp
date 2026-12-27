@@ -2,7 +2,6 @@
 #define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 
 #include "game/clFlow.h"
-#include "game/SpriteAnimParamBlock.h"
 
 #include "game/sprite/Sprite.h"
 

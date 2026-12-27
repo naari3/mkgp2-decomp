@@ -258,8 +258,8 @@ data extern without a reason is left there (461 at 15:40Z). How:
 
 Checked against mkgp2-pc main 231c321c0 (44 files in `port/patches/`). The
 source here was changed so that MWCC output stays byte-identical and the
-port's clang accepts it as is; the sync thread drops the patch at the next
-upstream merge.
+port's clang accepts it as is. Done: mkgp2-pc main c7e7e799e (12-26 sync, 42
+patches) has none of the five patches below any more.
 
 | Patch | Change here |
 |---|---|
@@ -525,7 +525,7 @@ headers list them).
 | KartInfoPanel, SwitchList | ItemInfoPanel_SetItem, DistanceSwitchList_Update | done 12-24 (lane 2): members (each sits among its class's own methods) |
 | clCSAnim (csAnim_Reset.cpp) | CSAnim_Reset | stays its own unit (lane 2, 12-24): as an inline member (or the inline C function) csAnim.cpp emits the out-of-line copy right after ResetTrack, its first user that needs one, where the target has it after the constructor |
 | ItemSelect (ItemSelect.cpp) | ItemSelect_DrawUIHelperIfActive, ItemBox_ProcessPickup | done 12-24 (lane 2): members |
-| SpriteAnimHandle (SpriteAnimParamBlock.cpp) | SpriteAnimParamBlock_SetAnimParamCached, SpriteAnimHandle_Flush | done 12-24 (lane 2): SetAnimParamCached is a member (98 calls in 7 units). Flush open: the header's inline Flush and this strong out-of-line C copy both exist |
+| SpriteAnimHandle (SpriteAnimParamBlock.cpp) | SpriteAnimParamBlock_SetAnimParamCached, SpriteAnimHandle_Flush | done 12-24 (lane 2): SetAnimParamCached is a member (98 calls in 7 units). Flush done 12-27 (lane 3): SpriteAnimHandle::Flush is an ordinary member defined where the strong copy is; the destructor behind it expands it, the header's inline copy and the C prototype header are gone, and the three callers in other units call `->Flush()` (the symbol keeps the name SpriteAnimHandle_Flush through tools/extab_user_renames.json). Reload, defined in front of it, still expands the unit's own static inline copy, since the unit is not deferred |
 | clCGameKP (clCGameKP.cpp) | clCGameKP_DrawRace, CGameCoin_InitFields | done 12-24 (lane 2): members |
 | LObjList (LObjList.cpp) | LObjList_ApplyForCObj | done 12-24 (lane 2): member; clCSSceneAttract and clFlowKart.cpp still call the C name |
 | clRom (clRom.cpp) | Archive_GetCurrent | done 12-24 (lane 2): member GetCurrent; Scene3D.c and clMiyazaki.cpp keep the C name |
@@ -810,7 +810,7 @@ is the tail of that file"). Left as autodata:
   the order in which the two address bases and the 0.5 load are created, not
   one expression.
 
-## unk members left in include/game (lanes 1 and 3, 12-23)
+## unk members left in include/game (lanes 1 and 3, 12-23; checked 12-27, unchanged)
 
 Checked 12-23: every remaining `unk` member in include/game has no reader in
 the source, so its use cannot name it. KartMovement.h unk34, unk1C0, unk1D4,
@@ -883,7 +883,7 @@ objects. Users are taken from the built objects' undefined symbols.
 | sdata2_806DA080 | 21 | 139 | card2 18, PlayerDataCard 13 | lane 2 | two units read one pool |
 | rodata_8032D270 | 15 | 256 | DbgMenu | lane 1 | "clHidaka_test99": a class name with no class in the image (its comment) |
 | sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
-| rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment) |
+| rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment). Tried 12-27 (lane 3, unit compiled alone with the literal): exception::what inline (adds its own string), `throw()` on every member, ~exception out of line, a non-inline bad_cast constructor defined here, the destructor first: always "std::bad_cast" first. The RTTI records in .sdata already come out exception first, as in the target; only the two names are swapped |
 | rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
 
 Named pools still written as `lbl_` objects in their own unit (`restoration.py
@@ -1048,7 +1048,7 @@ is.
     popup text copies (lbl_803F0470/0618, lbl_803C5F40/60E8: weak copies of
     ChoicePanel's tables, fable thread).
 
-## void * left above 0x801D0000 on purpose (lane 3, 12-24)
+## void * left above 0x801D0000 on purpose (lane 3, 12-24; checked 12-27)
 
 - csSceneCoinMilage.cpp declares the TexMgr_* setters and TextRenderer_Draw
   with void *, because it passes both TextManager (texts[7]) and TextSprite
@@ -1066,35 +1066,27 @@ is.
   HudPart needs clCDispInterface's weak-table switch
   (CLCDISPINTERFACE_WEAK_TABLE) worked out for HudManager and the
   TitleNameHud headers.
-- clEzTop/clFlow/CardSetupFlowDraw/clCGameDK/clCGameMR/ReverseChallenge
-  still call some destructors by their mangled names; clEzTop's three
-  became `delete` with main.dol unchanged, so the others are worth the same
-  test. clRsCard's receipt is a SetupReceipt * passed to
-  CardEntry's destructor (card area, lane 2).
+- Destructors still called by their mangled names (checked 12-27): clEzTop,
+  clFlow, clCGameDK, clCGameMR and clCGameWC have none left. Left:
+  clCSSceneAttract (`__dt__12HomingMarkerFv`, lane 2's range), car.cpp
+  (`__dt__15CollisionObjectFv` declared), clGameBattle (`__dt__11LakituStartFv`;
+  the file has a mkgp2-pc patch) and clRsCard's receipt, a SetupReceipt *
+  passed to CardEntry's destructor (card area, lane 2).
 - GetRaceContextPtr (0x8009C15C), CollisionTest_CalcPenetration's checker
   and the SpriteHandle/clNormal3D re-declarations are below 0x801D0000 or
   shared with lane 2's files; lane 2's tools/helpers/redecl_void_params.py
   lists them.
-- SteerMgr::ApplyItemHit(int, char *other) reads the item's velocity at
-  other + 0xB8. As ApplyItemHit(int, ItemObject *) with other->velocity the
-  code is the same, but clEnemyHitPosture.cpp then has to include
-  types/ItemObject.h, which adds objects to the TU and moves its @N extab
-  labels so that the old keys cannot be mapped (remap.sh: MISSING); the
-  mangled name would also change (symbols.txt). Needs ItemObject's
-  velocity reachable without that header, or the keys rebuilt by hand.
-- clEnemyThinkBox's start-phase speed setters read
-  EnemyParam_GetKartSpeedScales() at the byte offset kart * 4, shared with
-  the Read_U32 index; `[kart]` for both changes the code.
+- SteerMgr::ApplyItemHit takes `ItemObject *` since d40562461.
+- clEnemyThinkBox's start-phase speed setters index
+  EnemyParam_GetKartSpeedScales()[kart] since a1e5ef732.
 - The Terrain functions: Terrain.h matches Terrain.c, but about 20 files
   keep their own copies with Vec3 / Vec / Vec3f / float * positions and
   int / void * outputs. Terrain_GetGroundHeight(WithPenetration) take
   float * and carry volatile fakematches, so retyping the definitions to
   Vec * was left alone; including Terrain.h needs `&pos.x` or casts at the
   callers.
-- ObjectChainRenderPrivate.h keeps void * for Object_DriveAnimMatrix /
-  Object_RenderJObjTree: CourseEnvironment.cpp first meets the clNormal3D
-  tag inside its C region, and a struct clNormal3D * there clashes with the
-  C++ class defined later.
+- ObjectChainRenderPrivate.h no longer declares Object_DriveAnimMatrix /
+  Object_RenderJObjTree (6199b913b: clNormal3D.h in their users).
 - DrawEffect callbacks defined on their own views keep a
   (DrawEffectCallback) cast at DrawEffect_SpawnDirect: TripleBladeRing_Update
   (the ring's tail from 0xD4 is not DrawEffect's) and DrawEffect_NoopUpdate
@@ -1170,6 +1162,11 @@ disagree, and the caller's type is what produces its code:
 - ShadowBillboard.c (the original playcamera.cpp): compiled whole as C++, ShadowBillboard_Tick and
   ShadowBillboard_StepSimple copy the Vec that SBShake_GetOffset returns through an extra stack
   temporary (frame +0x10) and extab grows by 0x20, so it stays a .c with C regions.
+  Tried again 12-27 15:55Z (lane 3) on the C++ build, SBShake_GetOffset written as one ternary
+  return, as one local returned at the end, returning `const Vec &`, and its four callers binding
+  `const Vec &sh = ...`: none matches (StepSimple 242..323 diff lines against 400 before, Tick
+  271..2121 against 211, label names included). The target copies the offset into one temporary per call site and reads
+  it back through a pointer; the C++ build adds a second one.
 - Scene3D.c (clCamera): as C++, `Vec v = s_cameraOrigin` (file-scope const) becomes float loads
   instead of the target's word copy (CObj_ProjectPoint, ~clCamera) and the data stops matching.
 - clGame.c is clGame.cpp since 12-27: compiled whole as C++ it matches once the card-name check's

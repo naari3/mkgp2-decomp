@@ -154,7 +154,7 @@ static inline void SetTitle(clFlowRound *self, int idx) {
     if (self->title != 0 && self->titleState == 1) {
         self->titleIndex = idx;
         self->title->SetupAnim(0x1BF, 0, 0);
-        Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        self->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         self->title->Preload();
         self->title->SetFlag(1);
     }
@@ -279,7 +279,7 @@ clFlowRound::clFlowRound() {
         this->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     this->sprF0 = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    Sprite_SetAnimParam(this->sprF0, 0x1AD4, 0x1AE4);
+    this->sprF0->SetAnimParam(0x1AD4, 0x1AE4);
     if (this->mode == clFlowRound::ROUNDS_URA) {
         PreloadResource(0x15F4);
         PreloadResource(0x15FE);
@@ -478,13 +478,13 @@ int clFlowRound::Update() {
         }
         if (this->phaseTimer == 45) {
             this->sprF0->SetupAnim(0xC7, 1, 0);
-            Sprite_SetAnimParam(this->sprF0, 0x1AD4, 0x1AE4);
+            this->sprF0->SetAnimParam(0x1AD4, 0x1AE4);
             this->SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
             if (this->title != 0 && this->titleState == 1) {
                 this->titleState = 2;
                 this->title->SetupAnim(0x83, 0, 0);
-                Sprite_SetAnimParam(this->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+                this->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
                 this->title->Preload();
             }
             this->phaseTimer = 0;
@@ -714,19 +714,19 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
     }
     switch (slot->variant) {
     case 0:
-        Sprite_SetAnimParam(slot->spr, 0x1951, pos->id0);
-        Sprite_SetAnimParam(slot->spr, 0x19B0, res->b);
+        slot->spr->SetAnimParam(0x1951, pos->id0);
+        slot->spr->SetAnimParam(0x19B0, res->b);
         break;
     case 1:
-        Sprite_SetAnimParam(slot->spr, 0x194C, pos->id1);
-        Sprite_SetAnimParam(slot->spr, 0x19B0, res->b);
+        slot->spr->SetAnimParam(0x194C, pos->id1);
+        slot->spr->SetAnimParam(0x19B0, res->b);
         break;
     case 2:
-        Sprite_SetAnimParam(slot->spr, 0x194C, pos->id1);
-        Sprite_SetAnimParam(slot->spr, 0x19B0, res->b);
+        slot->spr->SetAnimParam(0x194C, pos->id1);
+        slot->spr->SetAnimParam(0x19B0, res->b);
         break;
     }
-    Sprite_SetAnimParam(slot->spr, 0x1A1E, res->a);
+    slot->spr->SetAnimParam(0x1A1E, res->a);
     slot->spr->Preload();
     Sprite_SetPos(slot->spr, pos->x, pos->y + dy);
     slot->spr->SetScale(scale, scale);
@@ -766,7 +766,7 @@ static void CreateTitle(clFlowRound *self) {
         self->titleState = 0;
         self->titleIndex = 0;
         self->title = new Sprite(0x84, 0, 0);
-        Sprite_SetAnimParam(self->title, 0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        self->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         self->title->Preload();
         Sprite_SetPos(self->title, 320.0f, 388.0f);
     }

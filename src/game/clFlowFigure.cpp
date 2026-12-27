@@ -45,7 +45,7 @@ clFlowFigure::clFlowFigure() {
     InitRumbleController(1);
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
-    Sprite_SetAnimParam(sprites[1], 6936, g_figurePeerAnimIds[peerCount]);
+    sprites[1]->SetAnimParam(6936, g_figurePeerAnimIds[peerCount]);
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(1);
     }
@@ -60,7 +60,7 @@ clFlowFigure::~clFlowFigure() {
     DestroyRumbleController();
     ReleaseResource(0x1B4C);
     ReleaseResource(0x1E86);
-    Sprite_SetAnimParam(sprites[1], g_figurePeerAnimIds[peerCount], 6936);
+    sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], 6936);
     delete sprites[0];
     delete sprites[1];
     delete sprites[2];
@@ -92,7 +92,7 @@ int clFlowFigure::Update() {
     peers = CountPeersWithRole(1);
     if (peerCount != peers) {
         if (sprites[1] != 0) {
-            Sprite_SetAnimParam(sprites[1], g_figurePeerAnimIds[peerCount], g_figurePeerAnimIds[peers]);
+            sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], g_figurePeerAnimIds[peers]);
         }
         peerCount = peers;
     }

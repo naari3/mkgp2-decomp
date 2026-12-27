@@ -363,8 +363,8 @@ clFlowChara::~clFlowChara() {
         MemoryManager_TimedFree(texMgr);
     }
     for (i = 0; i < CHARA_COUNT; i++) {
-        Object_DtorWithGXSync(normals[i], 1);
-        Object_DtorWithGXSync(alternateNormals[i], 1);
+        delete normals[i];
+        delete alternateNormals[i];
         delete models[i];
     }
     clRom_PurgeAll();

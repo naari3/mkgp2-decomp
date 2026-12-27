@@ -1,7 +1,9 @@
 /*
- * 0x8015B6D0..0x8015B70C: factory for the card browse scene (clCSSceneCardBrowse).
- * Real C++ new-expression for the DELETEPOINTER extab action; mangled
- * names are bridged in tools/extab_user_renames.json.
+ * clCSSceneCardBrowse (0x80157F1C..0x8015B70C): the card browse scene and
+ * its page helpers, written in reverse address order (deferred generation).
+ * The factory clCSSceneCardBrowse_Create (0x8015B6D0) comes first: a real
+ * new-expression for the DELETEPOINTER extab action; mangled names are
+ * bridged in tools/extab_user_renames.json.
  */
 
 #include "game/Rumble.h"
@@ -15,10 +17,6 @@ extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
 }
 
 /* Shared small-data constants used by the scene helpers. */
-/*
- * 0x80157F1C..0x8015B6D0: clCSSceneCardBrowse and its page helpers.
- * Deferred generation emits these definitions in reverse source order.
- */
 
 
 #include "game/types/InputState.h"

@@ -1,3 +1,6 @@
+/* Item_MameBlock (0x80198ABC..0x801998F8): the MameBlock item: its tick
+ * (Item_Tick_MameBlock, with the seek for the nearest kart ahead) and its
+ * hit on a kart (Item_MameBlock_HitKart). */
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/ItemTimer.h"
 #include "game/MathLib.h"

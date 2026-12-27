@@ -770,14 +770,14 @@ void clEFacePolyEffect::UpdSlide() {
         case 0:
             timer = 0;
             if (type == TYPE_RAKUGAKI_PEN) {
-                mode = 0;
+                mode = PEN_RAKUGAKI;
                 pos2.x = sPosA.x;
                 pos2.y = sPosA.y;
                 pos2.z = sPosA.z;
                 scale2 = 1.5f;
                 sub = 1;
             } else {
-                mode = 1;
+                mode = PEN_PENCIL;
                 pos2.x = sPosB.x;
                 pos2.y = sPosB.y;
                 pos2.z = sPosB.z;
@@ -788,7 +788,7 @@ void clEFacePolyEffect::UpdSlide() {
         case 1:
             if (done == 1) {
                 state = 1;
-                mode = -1;
+                mode = PEN_NONE;
                 anim = 2;
             }
             break;
@@ -806,7 +806,7 @@ void clEFacePolyEffect::UpdSlide() {
             if (++timer >= 30) {
                 state = 1;
                 timer = 0;
-                mode = -1;
+                mode = PEN_NONE;
                 anim = 3;
             }
             break;
@@ -1182,16 +1182,35 @@ static inline void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, Fac
 }
 void clEFacePoly::Draw() { DrawPoly(); }
 
+/* The pen or the pencil that scribbles on the face, while it is out. */
+inline void clEFacePoly::DrawPen(const int &pen, FaceMtx &projection, FaceMtx &translation, FaceMtx &temporary) {
+    if (pen != clEFacePolyEffect::PEN_NONE) {
+        float frame = ++timer;
+        if (pen == clEFacePolyEffect::PEN_RAKUGAKI) {
+            frame += 360.0f;
+        }
+        PSMTXConcat(projection, effect->mtxC, temporary);
+        PSMTXConcat(translation, temporary, temporary);
+        models[pen]->SetAnimBinding(temporary, 0);
+        models[pen]->SetAnimFrame(frame);
+        if (pen == clEFacePolyEffect::PEN_RAKUGAKI) {
+            clNormal3D_Exec(models[pen]);
+            if (timer >= 160) {
+                effect->done = 1;
+            }
+        } else if (pen == clEFacePolyEffect::PEN_PENCIL) {
+            clNormal3D_Exec(models[pen]);
+            if (timer >= 360) {
+                effect->done = 1;
+            }
+        }
+        Object_DriveAnimMatrix(models[pen]);
+        Object_RenderJObjTree(models[pen], 7);
+    }
+}
+
 /* The quad writers are loops over the four vertices, unrolled by the compiler,
- * with one float for every value written.
- * fakematch (register allocation): `kind` is set to 0 and the mode is added
- * to it. No instruction comes of it, but the value then sits in a register
- * numbered after the other locals and gets r27; natural:
- * `kind=effect->mode;` (r18, 13 lines). An index of 0 into a local
- * array does the same. Tried 12-27: the mode through an inline accessor
- * (31 lines), the model part as an inline taking it (13 to 31), a second
- * variable for the first use (13). Until 12-26 the function was built with opt_lifetimes
- * off, which kept `kind` one variable for both uses (423 lines without). */
+ * with one float for every value written. */
 void clEFacePoly::DrawPoly() {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
@@ -1203,11 +1222,11 @@ void clEFacePoly::DrawPoly() {
         return;
     }
     if (this->scale <= 0.0f) {
-        if (effect->mode == 0) {
+        if (effect->mode == clEFacePolyEffect::PEN_RAKUGAKI) {
             if (++timer >= 160) {
                 effect->done = 1;
             }
-        } else if (effect->mode == 1) {
+        } else if (effect->mode == clEFacePolyEffect::PEN_PENCIL) {
             if (++timer >= 360) {
                 effect->done = 1;
             }
@@ -1249,7 +1268,7 @@ void clEFacePoly::DrawPoly() {
     offset.x = 0.0f;
     clCamera *scene = GetCourseScene3D();
     if (scene) {
-        CObj_GetEyePosition(scene, &eye);
+        scene->GetEyePosition(&eye);
         offset.x = eye.x - pos.x;
         offset.z = eye.z - pos.z;
         PSVECNormalize(&offset, &offset);
@@ -1319,31 +1338,7 @@ void clEFacePoly::DrawPoly() {
     }
     HSD_StateInvalidate(0x7e);
     GXSetCullMode(GX_CULL_BACK);
-    kind = 0;
-    kind += effect->mode;
-    if (kind != -1) {
-        float frame = ++timer;
-        if (kind == 0) {
-            frame += 360.0f;
-        }
-        PSMTXConcat(projection, effect->mtxC, temporary);
-        PSMTXConcat(translation, temporary, temporary);
-        models[kind]->SetAnimBinding(temporary, 0);
-        models[kind]->SetAnimFrame(frame);
-        if (kind == 0) {
-            clNormal3D_Exec(models[kind]);
-            if (timer >= 160) {
-                effect->done = 1;
-            }
-        } else if (kind == 1) {
-            clNormal3D_Exec(models[kind]);
-            if (timer >= 360) {
-                effect->done = 1;
-            }
-        }
-        Object_DriveAnimMatrix(models[kind]);
-        Object_RenderJObjTree(models[kind], 7);
-    }
+    DrawPen(effect->mode, projection, translation, temporary);
 }
 
 /*

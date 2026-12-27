@@ -1,3 +1,5 @@
+/* ZProbe (0x8018F088..0x8018F1B0): screen points whose depth is read back
+ * after each frame (ZProbe_SampleAll); clLensFlare uses one. */
 #include "game/types/ZProbe.h"
 
 extern "C" {

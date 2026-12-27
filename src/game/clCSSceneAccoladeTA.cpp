@@ -91,6 +91,16 @@ static inline int TA_cc() { return g_ccClass; }
 static inline int TA_kart() { return g_kartVariant; }
 static inline int TA_chara() { return g_characterId; }
 
+/* The run just finished goes on the card. */
+static inline void StoreTaRun(PlayerData &card, const TaEntry &run) {
+    card.raceTime = run.time;
+    card.cup = run.cup;
+    card.longRound = run.longRound;
+    card.reverse = run.reverse;
+    card.ccClass = run.cc;
+    card.character = run.chara;
+    card.kart = run.kart;
+}
 #include "game/CoinContinueInline.h"
 extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) { return new clCSSceneAccoladeTA; }
 void clCSSceneAccoladeTA::Destroy() { delete this; }
@@ -521,7 +531,7 @@ void clCSSceneAccoladeTA::Update() {
     }
     timer += 1.0f;
     course.p->AdvanceAnim(0.0165f);
-    SpritePairOwner_Tick(prompt.p);
+    prompt.p->Tick();
     RumbleUpdate();
     Blink *b = blink.p;
     if (b->active) {
@@ -609,14 +619,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         DebugPrintf("record:%f \n", TaPassword_GetRecord());
     }
     if (noRecord == 0) {
-        /* fakematch (cast): the run is stored over PlayerData raceTime..kart as
-         * one TaEntry copy.
-         * natural: a TA record struct inside PlayerData (g_playerData.ta =
-         * g_taRaceRecord). 12-27, lane 2: with the record nested, RankLog's
-         * whole-PlayerData copy (g_playerDataAtRaceStart = g_playerData) comes
-         * out 8 instructions shorter; storing the seven fields one by one
-         * changes this unit's code. */
-        *(TaEntry *)&g_playerData.raceTime = g_taRaceRecord;
+        StoreTaRun(g_playerData, g_taRaceRecord);
     }
     int res;
     TA_makeDigits(this, res);
@@ -625,7 +628,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     record->Start();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->firstClear;
-    SpritePairOwner_Reset(prompt.p);
+    prompt.p->Reset();
     prompt.p->SetFrontPos(286.0f, 454.0f);
     prompt.p->SetFrontHandlePos(345.0f, 450.0f);
     entry = 0;

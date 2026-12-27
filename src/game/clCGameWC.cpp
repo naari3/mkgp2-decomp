@@ -216,9 +216,9 @@ clCGameWC::clCGameWC() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    Scene3D_GetPerspective(scene, &camA, &camB);
+    scene->GetPerspective(&camA, &camB);
     camA += 10.0f;
-    Scene3D_SetPerspective(scene, camA, camB);
+    scene->SetPerspective(camA, camB);
     hud = new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_UNUSED_17, 0);
@@ -312,8 +312,8 @@ int clCGameWC::Update()
         car->ApplyInput(steer, accel, brake, IsRaceStarted());
         car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
-        CObj_GetEyePosition(scene, &eye);
-        CObj_GetInterest(scene, &at);
+        scene->GetEyePosition(&eye);
+        scene->GetInterest(&at);
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
         Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(car->GetDriver()));
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
@@ -321,8 +321,8 @@ int clCGameWC::Update()
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
         Vec2_RotateY(&dir, &dir, 3.141592f);
         Vec3_Add_DestFirst(&at, &eye, &dir);
-        CObj_SetEyePosition(scene, &eye);
-        CObj_SetInterest(scene, &at);
+        scene->SetEyePosition(&eye);
+        scene->SetInterest(&at);
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.5f);
@@ -360,8 +360,8 @@ int clCGameWC::Update()
             KartMovement_ResetOnGoal(car->GetDriver());
         }
     }
-    CObj_GetEyePosition(scene, &g_reverseChallengeCamEye);
-    CObj_GetInterest(scene, &g_reverseChallengeCamInterest);
+    scene->GetEyePosition(&g_reverseChallengeCamEye);
+    scene->GetInterest(&g_reverseChallengeCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && finished == 0) {

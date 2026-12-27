@@ -575,7 +575,7 @@ void NokoNoko_Shutdown(void) {
         }
         for (i = 0; i < 4; i++) {
             if (g_nokonokoModels[i] != 0) {
-                Object_DtorWithGXSync(g_nokonokoModels[i], 1);
+                delete g_nokonokoModels[i];
             }
         }
     }

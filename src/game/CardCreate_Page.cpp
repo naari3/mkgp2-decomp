@@ -909,7 +909,7 @@ CardFlowStep g_renewSteps[16] = {
 C_REGION_END
 
 
-/* ==== game/CardRW_ErrorDisplay.c (0x80066350) ==== */
+/* ==== CardRW_ErrorDisplay (0x80066350) ==== */
 #pragma cplusplus on
 #include "game/clsound/ClSound.h"
 
@@ -924,7 +924,7 @@ C_REGION_BEGIN
  * behind the pages; see the mark there). */
 void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3);
 
-/* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
+/* ==== UI_PageDispatcher (0x800668FC) ==== */
 int BackupMemoryInitialize_Page(TestPage *, int, int);
 int CardCostSetting_Page(TestPage *, int, int);
 int CameraTest_Page(TestPage *, int, int);
@@ -963,7 +963,7 @@ int UI_PageDispatcher(TestPage *self, int phase);
 
 C_REGION_END
 
-/* ==== game/SystemInfo_UI.cpp (0x80066b74) ==== */
+/* ==== SystemInfo_UI (0x80066B74) ==== */
 #pragma cplusplus on
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -990,17 +990,17 @@ extern "C"{
 }
 
 
-/* ==== game/BackupMemoryInitialize_Page.cpp (0x80066e10) ==== */
+/* ==== BackupMemoryInitialize_Page (0x80066E10) ==== */
 extern "C"{
 
 #include "game/Backup.h"
 }
 
 
-/* ==== game/NetDiag_QualityPage.c (0x80067494) ==== */
+/* ==== NetDiag_QualityPage (0x80067494) ==== */
 
 
-/* ==== game/NetDiag_CounterPage.c (0x80067f74) ==== */
+/* ==== NetDiag_CounterPage (0x80067F74) ==== */
 
 
 extern "C"{
@@ -1021,10 +1021,10 @@ static inline void DrawMenu(TestPage *self, MenuItem *items)
 }
 }
 
-/* ==== game/Stats_PacketStats_UI.cpp (0x8006830c) ==== */
+/* ==== Stats_PacketStats_UI (0x8006830C) ==== */
 
 
-/* ==== game/NetDiag_PacketPage.c (0x80068d00) ==== */
+/* ==== NetDiag_PacketPage (0x80068D00) ==== */
 
 
 extern "C"{
@@ -1036,13 +1036,13 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 }
 }
 
-/* ==== game/Stats_Display_UI.cpp (0x80069720) ==== */
+/* ==== Stats_Display_UI (0x80069720) ==== */
 
 
-/* ==== game/NetDiag_PacketRatioPage.c (0x80069ab0) ==== */
+/* ==== NetDiag_PacketRatioPage (0x80069AB0) ==== */
 
 
-/* ==== game/OperationTime_Page.cpp (0x8006a160) ==== */
+/* ==== OperationTime_Page (0x8006A160) ==== */
 extern "C"{
 
 #include "game/Backup.h"
@@ -1053,14 +1053,14 @@ static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int sec
 }
 
 
-/* ==== game/ClockSetting_Page.cpp (0x8006a500) ==== */
+/* ==== ClockSetting_Page (0x8006A500) ==== */
 typedef long long OSTime;
 
 
-/* ==== game/CabinetSetting_Page.cpp (0x8006aa84) ==== */
+/* ==== CabinetSetting_Page (0x8006AA84) ==== */
 
 
-/* ==== game/CardCreate_Page.cpp (0x8006ad0c) ==== */
+/* ==== CardCreate_Page (0x8006AD0C) ==== */
 struct CardCreateState {
     int phase;
     int cursor;
@@ -1082,7 +1082,7 @@ extern "C"{
 }
 
 
-/* ==== game/CardRW_Renew_Page.c (0x8006b32c) ==== */
+/* ==== CardRW_Renew_Page (0x8006B32C) ==== */
 
 
 struct RenewCount {
@@ -1133,13 +1133,13 @@ static inline unsigned char CardRW_HasFatalError(TestPage *self)
 }
 
 
-/* ==== game/CardRW_HardwareInit_Page.c (0x8006bb04) ==== */
+/* ==== CardRW_HardwareInit_Page (0x8006BB04) ==== */
 
 
-/* ==== game/CardRW_Reprint_Page.c (0x8006c0f4) ==== */
+/* ==== CardRW_Reprint_Page (0x8006C0F4) ==== */
 
 
-/* ==== game/CardRW_DataRepair_Page.c (0x8006c810) ==== */
+/* ==== CardRW_DataRepair_Page (0x8006C810) ==== */
 
 
 static inline BackupData *Repair_GetBackup(TestPage *self)
@@ -1148,7 +1148,7 @@ static inline BackupData *Repair_GetBackup(TestPage *self)
 }
 
 
-/* ==== game/CardDataTransfer_UI.cpp (0x8006d308) ==== */
+/* ==== CardDataTransfer_UI (0x8006D308) ==== */
 extern "C"{
 
 
@@ -1193,7 +1193,7 @@ static inline void CardDataTransfer_DrawItems(TestPage *self, int sel)
 }
 
 
-/* ==== game/CardDataCheck_UI.cpp (0x8006db90) ==== */
+/* ==== CardDataCheck_UI (0x8006DB90) ==== */
 static inline void CardDataCheck_DrawItems(TestPage *self)
 {
     int i;
@@ -1208,19 +1208,19 @@ static inline void CardDataCheck_DrawItems(TestPage *self)
     }
 }
 
-/* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
+/* ==== CardRW_PrintTest_Page (0x8006E308) ==== */
 
 
-/* ==== game/CardRW_DispenseTest_Page.c (0x8006e7d0) ==== */
+/* ==== CardRW_DispenseTest_Page (0x8006E7D0) ==== */
 
 
-/* ==== game/CardRW_ReadWriteTest_Page.c (0x8006ec24) ==== */
+/* ==== CardRW_ReadWriteTest_Page (0x8006EC24) ==== */
 
 
-/* ==== game/CardRW_CleaningTest_Page.c (0x8006f200) ==== */
+/* ==== CardRW_CleaningTest_Page (0x8006F200) ==== */
 
 
-/* ==== game/CardRW_TestTopMenu_Page.c (0x8006f608) ==== */
+/* ==== CardRW_TestTopMenu_Page (0x8006F608) ==== */
 
 extern "C"{
 extern int g_printFontSent;
@@ -1229,10 +1229,10 @@ extern int g_printFontSent;
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor);
 }
 
-/* ==== game/SpeakerTest_Page.cpp (0x8006fa1c) ==== */
+/* ==== SpeakerTest_Page (0x8006FA1C) ==== */
 
 
-/* ==== game/LampTest_Page.cpp (0x80070238) ==== */
+/* ==== LampTest_Page (0x80070238) ==== */
 #include "game/types/clAdjustment.h"
 extern "C"{
 
@@ -1240,7 +1240,7 @@ extern "C"{
 }
 
 
-/* ==== game/CameraTest_Page.cpp (0x8007044c) ==== */
+/* ==== CameraTest_Page (0x8007044C) ==== */
 /* The camera test edits BackupData::namCamOffsetY ("V POSITION", -12..12,
  * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
@@ -1304,7 +1304,7 @@ static inline void DestroyImage(void)
 }
 
 
-/* ==== game/FlashFadeOverlay_Draw.c (0x80070ea8) ==== */
+/* ==== FlashFadeOverlay_Draw (0x80070EA8) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
 #include <dolphin/gx.h>
@@ -1319,19 +1319,19 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
 
 C_REGION_END
 
-/* ==== game/LampTestIndiv_Page.cpp (0x800712d8) ==== */
+/* ==== LampTestIndiv_Page (0x800712D8) ==== */
 #pragma cplusplus on
 #include "game/JvsInput.h"
 
 
-/* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
+/* ==== SwitchTest_Page (0x800715AC) ==== */
 
 
-/* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
+/* ==== HandleInitialize_Page (0x80071AE0) ==== */
 #include "game/types/clInputJAMMA.h"
 
 
-/* ==== game/MonitorTest_Page.cpp (0x80071e1c) ==== */
+/* ==== MonitorTest_Page (0x80071E1C) ==== */
 extern "C"{
 
 extern int g_bootCountdownFrames;
@@ -1345,7 +1345,7 @@ static inline unsigned char MonitorTest_IsSettled(void)
 }
 
 
-/* ==== game/GameSetting.c (0x80072074) ==== */
+/* ==== GameSetting (0x80072074) ==== */
 
 extern "C"{
 
@@ -1365,7 +1365,7 @@ static inline unsigned int GameSetting_Flag(unsigned int value)
 }
 
 
-/* ==== game/GameTestTopMenu_Page.cpp (0x80073878) ==== */
+/* ==== GameTestTopMenu_Page (0x80073878) ==== */
 extern "C"{
 
 
@@ -1389,7 +1389,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 }
 }
 
-/* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
+/* ==== ServiceMenu_Page (0x80073B00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
 #include "game/TCPConn.h"

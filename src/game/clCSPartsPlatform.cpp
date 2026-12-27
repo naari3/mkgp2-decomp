@@ -4,7 +4,8 @@
 #include "game/GameIds.h"
 C_REGION_BEGIN
 /*
- * 0x8014219C..0x8014388C: podium pose effect. A camera fly-in over a stage
+ * 0x8014219C..0x8014388C: clCSPartsPlatform, the podium of the result
+ * screen. A camera fly-in over a stage
  * model with up to six posed character models (PoseChar). Vtable
  * clCSPartsPlatform uses the canonical CSParts base. The compiler emits its
  * vtable (__vt__17clCSPartsPlatform), base list and RTTI. Two shared
@@ -209,10 +210,10 @@ static inline void PodiumProps_Release(void) {
     if (g_podiumPropRefs > 0) {
         if (--g_podiumPropRefs == 0) {
             if (g_podiumPropA) {
-                Object_DtorWithGXSync(g_podiumPropA, 1);
+                delete g_podiumPropA;
             }
             if (g_podiumPropB) {
-                Object_DtorWithGXSync(g_podiumPropB, 1);
+                delete g_podiumPropB;
             }
             g_podiumPropA = 0;
             g_podiumPropB = 0;
@@ -236,7 +237,7 @@ struct PoseChar {
     PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale);
     ~PoseChar() {
         if (model) {
-            Object_DtorWithGXSync(model, 1);
+            delete model;
         }
         PodiumProps_Release();
     }
@@ -398,18 +399,18 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
         v.x = g_podiumCamEyeAt[0].x;
         v.y = g_podiumCamEyeAt[0].y;
         v.z = g_podiumCamEyeAt[0].z;
-        CObj_SetEyePosition(cam, &v);
+        cam->SetEyePosition(&v);
         v.x = g_podiumCamEyeAt[1].x;
         v.y = g_podiumCamEyeAt[1].y;
         v.z = g_podiumCamEyeAt[1].z;
-        CObj_SetInterest(cam, &v);
+        cam->SetInterest(&v);
     }
 }
 
 clCSPartsPlatform::~clCSPartsPlatform() {
     int i;
 
-    Object_DtorWithGXSync(stage, 1);
+    delete stage;
     delete cam;
     delete lights;
     for (i = 0; i < 6; i++) {
@@ -544,8 +545,8 @@ void clCSPartsPlatform::Update() {
             }
             break;
         }
-        CObj_SetEyePosition(cam, &eye);
-        CObj_SetInterest(cam, &viewport);
+        cam->SetEyePosition(&eye);
+        cam->SetInterest(&viewport);
         timer++;
     }
 }

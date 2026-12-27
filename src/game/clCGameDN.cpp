@@ -331,9 +331,9 @@ clCGameDN::clCGameDN() {
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
     ProcessSystemTick(0);
-    Scene3D_GetPerspective(scene, &camA, &camB);
+    scene->GetPerspective(&camA, &camB);
     camA += 10.0f;
-    Scene3D_SetPerspective(scene, camA, camB);
+    scene->SetPerspective(camA, camB);
     hud = new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_UNUSED_17, 0);
@@ -617,22 +617,22 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         float len;
         float r;
 
-        CObj_GetInterest(cam->cobj, &eye);
-        CObj_GetEyePosition(cam->cobj, &at);
+        cam->cobj->GetInterest(&eye);
+        cam->cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
         len = MathInline_sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
         pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
         pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
         pos.y = eye.y;
-        CObj_SetEyePosition(cam->cobj, &pos);
+        cam->cobj->SetEyePosition(&pos);
         break;
     }
     case 2:
         cam->state = 3;
         break;
     case 3:
-        CObj_SetEyePosition(cam->cobj, &cam->pos);
+        cam->cobj->SetEyePosition(&cam->pos);
         break;
     case 4:
         if (cam->t < 90.0f) {
@@ -649,7 +649,7 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
                 cam->t = 90.0f;
             }
         }
-        CObj_SetEyePosition(cam->cobj, &cam->pos);
+        cam->cobj->SetEyePosition(&cam->pos);
         break;
     }
 }
@@ -713,8 +713,8 @@ int clCGameDN::Update() {
     if (g_raceEnded == 0) {
         UpdateGameplay();
     }
-    CObj_GetEyePosition(scene, &eye);
-    CObj_GetInterest(scene, &interest);
+    scene->GetEyePosition(&eye);
+    scene->GetInterest(&interest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {

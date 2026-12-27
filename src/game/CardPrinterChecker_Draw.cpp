@@ -41,6 +41,7 @@ extern unsigned long strlen(const char *s);
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 #include "game/CardRwResult.h"
+#include "game/types/Sci2Card.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
 
@@ -81,19 +82,19 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
 {
     struct Sci2Card *card = Sci2Card_Singleton_Get();
 
-    if (Sci2Card_IsReplyOk(card) == 1) {
+    if (card->IsReplyOk() == 1) {
         return PRINTERSTAT_OK;
     }
-    if (Sci2Card_IsRetryExhausted(card) == 1) {
+    if (card->IsRetryExhausted() == 1) {
         return PRINTERSTAT_LINK;
     }
-    if (Sci2Card_IsWriteError(card) == 1) {
+    if (card->IsWriteError() == 1) {
         return PRINTERSTAT_WRITE;
     }
-    if (Sci2Card_IsCardJam(card) == 1) {
+    if (card->IsCardJam() == 1) {
         return PRINTERSTAT_JAM;
     }
-    return Sci2Card_IsPrinterError(card) == 1 ? (int)PRINTERSTAT_PRINTER : (int)PRINTERSTAT_SYSTEM;
+    return card->IsPrinterError() == 1 ? (int)PRINTERSTAT_PRINTER : (int)PRINTERSTAT_SYSTEM;
 }
 
 extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3)

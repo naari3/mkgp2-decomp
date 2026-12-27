@@ -1,10 +1,10 @@
 /*
  * The player card record, 0x801D43C4..0x801D5C88: card_unpack, the card
  * version check and PlayerData_LoadFromCard, card_pack, and the cup rank
- * and streak accessors. They print from one message pool (PlayerData_GrantItem_rodata_8039C718,
- * defined in PlayerData::GrantItem.c), so this file and the PlayerData
- * units after it are probably one file in the original;
- * PlayerData_AllCupsCleared3rd (GC/1.2.5n) sits between them.
+ * and streak accessors. They print from card2.cpp's constant pool
+ * (PlayerData_GrantItem_rodata_8039C718), so this file and card2.cpp are
+ * probably one file in the original; PlayerData_AllCupsCleared3rd
+ * (GC/1.2.5n) sits between them.
  */
 /* card_unpack: restores the player record from an unpacked card bitpack. */
 typedef unsigned char u8;
@@ -64,8 +64,6 @@ static inline u8 AllCupsCleared(PlayerData *p, int cc) {
     return ok;
 }
 
-/* ---- PlayerData_LoadFromCard.cpp ---- */
-/* ---- PlayerData_ReadCardVersion.cpp ---- */
 #include "game/types/size_t.h"
 typedef unsigned char u8;
 #include "game/types/Bitpack.h"
@@ -76,7 +74,6 @@ extern "C" {
 #include "game/PlayerData.h"
 }
 
-/* ---- PlayerData_LoadFromCard.cpp ---- */
 extern "C" {
 int PlayerData_ReadCardVersion(void *, u8 *);
 u8 card_unpack(PlayerData *, void *, u8);
@@ -86,7 +83,6 @@ u8 card_unpack(PlayerData *, void *, u8);
 }
 #include "game/types/operator_new.h"
 
-/* ---- card_pack.cpp ---- */
 /* card_pack: packs the player record into the 0x45-byte card image.
  * The flag tables are written masked to 2 bits ((x == 1) & 3), which is what
  * emits the target's extrwi 2,25. */

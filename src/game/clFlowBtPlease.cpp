@@ -418,11 +418,11 @@ clFlowBtPlease::clFlowBtPlease() {
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 50.0f;
-    CObj_SetEyePosition(world, pos);
+    world->SetEyePosition(pos);
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
-    CObj_SetInterest(world, pos);
+    world->SetInterest(pos);
     SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);
     state = -1;

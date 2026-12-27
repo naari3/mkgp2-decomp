@@ -136,7 +136,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
             next = JObjChild(jobj);
         }
     }
-    Object_DtorWithGXSync(path, 1);
+    delete path;
 }
 
 clDNFlash::~clDNFlash() {

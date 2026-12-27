@@ -1,3 +1,5 @@
+/* clFlowTaPlease (0x801CDDC4..0x801CE800): the time attack's panel before
+ * the race: the course, its best time and item 0x7D's name and texts. */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"

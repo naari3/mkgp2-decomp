@@ -805,6 +805,7 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out
     }
 }
 #include "game/Debug.h"
+#include "game/types/clCamera.h"
 
 }
 
@@ -1917,7 +1918,7 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
     }
     {
         GXColor color = { r, g, b, a };
-        Scene3D_GetPerspective(scene, &fov, &aspect);
+        scene->GetPerspective(&fov, &aspect);
         h = depth * (float)tan(0.017453292f * (0.5f * fov));
         w = h * aspect;
         GXClearVtxDesc();

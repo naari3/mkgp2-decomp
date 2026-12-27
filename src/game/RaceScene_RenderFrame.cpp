@@ -58,6 +58,9 @@ static inline struct clDrawManager *DrawMan(void)
 #include "game/singleton/ScreenEffect.h"
 
 #include "game/SceneDrawInline.h"
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
+#include "game/types/ItemShowcase.h"
 
 extern "C" void RaceScene_RenderFrame(clGameBattle *self)
 {
@@ -75,8 +78,8 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             if (self->lakitu != 0) {
                 Object_RenderJObjIfWithinRange(self->lakitu);
             }
-            Jyugemu_Flag_Render(self->flag);
-            Jyugemu_ReverseFlag_Render(self->reverseFlag);
+            self->flag->Render();
+            self->reverseFlag->Render();
             LapBannerScene_RenderIfActive(self->lapBanner);
             self->environment->RenderObjects_Timed();
             self->environment->RenderSubsystemPass2_Timed();
@@ -123,7 +126,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
         self->hud->DrawMasked(g_hudPartMask16);
         TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
         if (self->finalObject != 0) {
-            ItemShowcase_Draw(self->finalObject);
+            self->finalObject->Draw();
         }
         HSD_StateInvalidate(0x7F);
     }

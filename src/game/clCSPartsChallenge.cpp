@@ -1,7 +1,6 @@
 extern "C" {
 #define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #include "game/misc3d/Draw2D.h"
-#include "game/SpriteAnimParamBlock.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
 #include "game/GetLangText.h"
@@ -199,8 +198,8 @@ void clCSPartsChallenge::Update() {
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
-            SpriteAnimHandle_Flush(anims[0]);
-            SpriteAnimHandle_Flush(anims[2]);
+            anims[0]->Flush();
+            anims[2]->Flush();
         }
         break;
     case 3:

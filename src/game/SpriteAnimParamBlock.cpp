@@ -34,7 +34,6 @@ typedef struct SpriteAnimRes {
 
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
-#include "game/SpriteAnimParamBlock.h"
 
 extern "C" {
 
@@ -47,7 +46,7 @@ void SpriteAnimHandle::SetKey(int key, int param) {
                 break;
             }
             if (key == keys[i]) {
-                Sprite_SetAnimParam(sprite, params[i], param);
+                sprite->SetAnimParam(params[i], param);
                 params[i] = param;
                 break;
             }
@@ -64,7 +63,7 @@ void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
                 break;
             }
             if (oldParam == params[i]) {
-                Sprite_SetAnimParam(sprite, oldParam, newParam);
+                sprite->SetAnimParam(oldParam, newParam);
                 params[i] = newParam;
                 break;
             }
@@ -81,7 +80,7 @@ static inline void SpriteAnimParamBlock_Flush(SpriteAnimHandle *block) {
                 break;
             }
             if (block->params[i] != block->keys[i]) {
-                Sprite_SetAnimParam(block->sprite, block->params[i], block->keys[i]);
+                block->sprite->SetAnimParam(block->params[i], block->keys[i]);
                 block->params[i] = block->keys[i];
             }
         }
@@ -112,19 +111,16 @@ void SpriteAnimHandle::Reload(int arg) {
 }
 }
 
-extern "C" void SpriteAnimHandle_Flush(SpriteAnimHandle *self) {
-    if (self->sprite) {
-        int i;
-        for (i = 0; i < 50; ++i) {
-            if (self->keys[i] == -1) {
-                break;
-            }
-            if (self->params[i] != self->keys[i]) {
-                Sprite_SetAnimParam(self->sprite, self->params[i], self->keys[i]);
-                self->params[i] = self->keys[i];
+void SpriteAnimHandle::Flush() {
+    if (sprite) {
+        for (int i = 0; i < 50; ++i) {
+            if (keys[i] == -1) break;
+            if (params[i] != keys[i]) {
+                sprite->SetAnimParam(params[i], keys[i]);
+                params[i] = keys[i];
             }
         }
-        self->sprite->Release();
+        sprite->Release();
     }
 }
 

@@ -1,4 +1,4 @@
-/* clCSPartsWindowArrow: .text 0x801461B0..0x8014640C.
+/* clCSPartsWindowArrow: .text 0x80146160..0x8014640C.
  * Canonical clCSParts base, compiler-emitted vtable and RTTI, with the
  * model descriptor pool preserved. Deferred definitions are in reverse
  * address order, so the arrow's track helpers (0x80146160..0x801461B0)

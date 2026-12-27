@@ -1,3 +1,4 @@
+/* clWCSnow (0x80197130..0x80197F24): the falling snow particles. */
 // clWCSnow: compiler-emitted RTTI and virtual table, deferred function order.
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
@@ -204,7 +205,7 @@ void clWCSnow::Draw() {
         float angle;
         float aspect;
         Vec pos;
-        Scene3D_GetPerspective(scene, &angle, &aspect);
+        scene->GetPerspective(&angle, &aspect);
         height = tan(0.5f * (0.01745329238474369f * angle));
         width = height * aspect;
         GXChannel ch(Object_GetRootJObj(model), HSD_JObjGetDObj(Object_GetRootJObj(model)), 0x40000000, 1);

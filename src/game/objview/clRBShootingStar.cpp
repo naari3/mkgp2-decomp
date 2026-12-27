@@ -1,3 +1,4 @@
+/* clRBShootingStar (0x8018E538..0x8018F088): the RB course's shooting stars. */
 #include "game/objview/part_render_private.h"
 #include "game/types/clCamera.h"
 #include "game/JObjTree.h"

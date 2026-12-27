@@ -1,6 +1,8 @@
 extern "C" {
 #include "game/OSAlloc_Game.h"
 
+/* ClStream (0x80194184..0x801954F4): the streamed audio players, five
+ * slots read from DVD into a ring buffer (g_ClStreams). */
 #include "game/types/ClStream.h"
 
 int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {

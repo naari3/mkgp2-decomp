@@ -129,7 +129,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     g_hitMessageFrame++;
     Tween_Tick(g_hitMessageSlideTween);
     if (g_hitMessageFrame == 0xA6) {
-        Tween_Set(g_hitMessageSlideTween, 0x10, 0.0f, 140.0f);
+        g_hitMessageSlideTween->Set(0.0f, 140.0f, 0x10);
     }
     if (g_hitMessageFrame == 0xB6) {
         g_hitMessageNameRes = -1;
@@ -147,9 +147,9 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     Tween_Tick(g_hitMessageBlinkTween);
     g_hitMessageBlinkFrame = (g_hitMessageBlinkFrame + 1) % 20;
     if (g_hitMessageBlinkFrame == 0) {
-        Tween_Set(g_hitMessageBlinkTween, 10, 0.0f, 1.0f);
+        g_hitMessageBlinkTween->Set(0.0f, 1.0f, 10);
     } else if (g_hitMessageBlinkFrame == 10) {
-        Tween_Set(g_hitMessageBlinkTween, 10, 1.0f, 0.0f);
+        g_hitMessageBlinkTween->Set(1.0f, 0.0f, 10);
     }
 
     if (g_hitMessageNameRes == -1) {
@@ -267,8 +267,8 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     g_hitMessageBlinkFrame = 0;
     g_hitMessageSwing = 0.0f;
     g_hitMessageSwingSpeed = 1.0f;
-    Tween_Set(g_hitMessageSlideTween, 0x10, 140.0f, 0.0f);
-    Tween_Set(g_hitMessageBlinkTween, 0xA, 0.0f, 1.0f);
+    g_hitMessageSlideTween->Set(140.0f, 0.0f, 0x10);
+    g_hitMessageBlinkTween->Set(0.0f, 1.0f, 0xA);
     return 1;
 }
 

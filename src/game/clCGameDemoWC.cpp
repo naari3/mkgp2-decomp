@@ -86,8 +86,8 @@ int clCGameDemoWC::Update()
     }
     RenderObj_ItemStateMachine_Timed(this->driver, 0, 0.0f, 0.06981111f * distance);
     TornadoEffect_Tick(this->tornado, GetDisplayBufferIndex());
-    CObj_GetEyePosition(this->scene, &eye);
-    CObj_GetInterest(this->scene, &target);
+    this->scene->GetEyePosition(&eye);
+    this->scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 15 : -2;

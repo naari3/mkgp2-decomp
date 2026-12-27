@@ -80,7 +80,7 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
         g_adjViewerScene = 0;
     }
     if (g_adjViewerModel) {
-        Object_DtorWithGXSync(g_adjViewerModel, 1);
+        delete g_adjViewerModel;
         g_adjViewerModel = 0;
     }
     if (resId) {
@@ -110,7 +110,7 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
 clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     GXDrawDone();
     if (g_adjViewerScene) { delete g_adjViewerScene; g_adjViewerScene = 0; }
-    if (g_adjViewerModel) { Object_DtorWithGXSync(g_adjViewerModel, 1); g_adjViewerModel = 0; }
+    if (g_adjViewerModel) { delete g_adjViewerModel; g_adjViewerModel = 0; }
     SpriteHandle_ResetAll();
 }
 

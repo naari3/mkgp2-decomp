@@ -653,6 +653,7 @@ extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/mtx_fns.h"
+#include "game/types/PathManager.h"
 }
 static inline float rivalSegmentYaw(const RivalWaypoint *a, const RivalWaypoint *b) {
     float angle=(float)atan2(b->x-a->x,b->z-a->z);
@@ -674,10 +675,10 @@ static inline unsigned char findRival(clEnemyRunInterface *self,RivalAvoidanceCa
     AIPairRecord *tracking=&g_aiPairRecords[self->kartId];
     if(tracking->nearestKart<0) return 0;
     {
-        PathEntry *rival=PathManager_GetEntrySubStruct(g_pathSystem,tracking->nearestKart);
+        PathEntry *rival=g_pathSystem->GetEntry(tracking->nearestKart);
         if(rival->node<0) return 0;
         else {
-            PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
+            PathEntry *entry=g_pathSystem->GetEntry(self->pathId);
             float yaw=self->yaw;
             float angle=normalizeRivalAngle((float)atan2(*rival->px-*entry->px,*rival->pz-*entry->pz)-yaw);
             if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
@@ -697,7 +698,7 @@ struct RivalProbeOffset {
         : x(distance * sine), z(distance * cosine) {}
 };
 extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
-    PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
+    PathEntry *entry=g_pathSystem->GetEntry(self->pathId);
     if(!entry || entry->node<0) return 0.0f;
     self->avoiding=0;
     RivalAvoidanceCandidate candidate;

@@ -1338,8 +1338,8 @@ void clHidaka_test02::UpdateCamera()
     if (Pad0()->IsPressed(0x800)) {
         DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
     }
-    CObj_SetEyePosition(this->scene, &this->pos);
-    CObj_SetInterest(this->scene, &this->target);
+    this->scene->SetEyePosition(&this->pos);
+    this->scene->SetInterest(&this->target);
     SetCourseScene3D(this->scene);
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     this->env->UpdateAndCullZones_Timed();
@@ -1766,7 +1766,7 @@ unsigned char clHidaka_test13::Update()
         return 1;
     }
     /* The C name: obj->Update() returns int, and the test then changes the code. */
-    if (obj != 0 && ItemShowcase_Update(obj)) {
+    if (obj != 0 && obj->Update()) {
         delete obj;
         obj = 0;
     }

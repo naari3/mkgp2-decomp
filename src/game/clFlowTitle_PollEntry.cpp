@@ -1,3 +1,5 @@
+/* clFlowTitle::PollEntry (0x801B76C8..0x801B785C): the title's entry check:
+ * a start press with the coins in, or a linked host that has started. */
 #include "game/types/clInputInterface.h"
 #include "game/GameIds.h"
 typedef clInputInterface InputPlayer;

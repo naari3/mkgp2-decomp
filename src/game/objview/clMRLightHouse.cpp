@@ -1,3 +1,4 @@
+/* clMRLightHouse (0x80187754..0x8018791C): the MR course's lighthouse beam. */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 

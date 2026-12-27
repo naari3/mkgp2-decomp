@@ -78,7 +78,6 @@ int sResultSceneMarkerId = 118;
 
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
-#include "game/SpriteAnimParamBlock.h"
 #include "game/SpriteGroupCreate.h"
 extern "C" void SpriteAnimHandle_Destroy(struct SpriteAnimHandle *h, int flag);
 
@@ -162,7 +161,7 @@ void clCSPartsConquer::Update() {
             anims[1]->SetAnimParamCached(s_cupParam[slot][frameOff], s_cupParam[slot][frameOn]);
             t = 0.0f;
             state = STATE_FADE;
-            SpriteAnimHandle_Flush(anims[2]);
+            anims[2]->Flush();
         }
         break;
     case STATE_FADE:

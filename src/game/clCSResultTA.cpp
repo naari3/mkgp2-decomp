@@ -108,7 +108,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     unused64 = 0;
     gauge->SetLayer(ly);
     box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
-    SpritePairOwner_Reset(box);
+    box->Reset();
     box->SetFrontPos(286.0f, 454.0f);
     box->SetFrontHandlePos(345.0f, 450.0f);
     unused6C = 0;
@@ -255,7 +255,7 @@ void clCSResultTA::Update() {
         }
         break;
     }
-    SpritePairOwner_Tick(this->box);
+    this->box->Tick();
     if (this->text != 0) {
         if (this->text->CanUpdate()) {
             this->text->Update();

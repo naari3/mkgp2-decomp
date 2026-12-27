@@ -4,7 +4,6 @@
 #include "game/types/ConfettiField.h"
 #include "game/clGame.h"
 #include "game/LObjList.h"
-#include "game/SpriteAnimParamBlock.h"
 #include "game/Scene3D.h"
 #include "game/misc3d/Backup_Region.h"
 
@@ -577,9 +576,9 @@ struct ResultKartSet {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 50.0f;
-        CObj_SetEyePosition(cam, &v);
+        cam->SetEyePosition(&v);
         v.z = 0.0f;
-        CObj_SetInterest(cam, &v);
+        cam->SetInterest(&v);
         for (i = 0; i < 13; i++) {
             KartSlot_Init2(karts, i);
             ProcessSystemTick(0);
@@ -785,7 +784,7 @@ static inline void Fade_Update(ResultFade *f) {
  * this body available for the original member-destructor inline expansion. */
 #ifdef RESULTSCENE_INLINE_SPRITE_HOLDER
 inline SpriteHolder::~SpriteHolder() throw() {
-    Sprite_Destroy((Sprite *)s, 1);
+    delete (Sprite *)s;
 }
 #endif
 

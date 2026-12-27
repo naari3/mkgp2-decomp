@@ -299,9 +299,9 @@ void VSMode_Init(void* self_)
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
     float projectionX, projectionZ;
-    Scene3D_GetPerspective(self->scene, &projectionX, &projectionZ);
+    self->scene->GetPerspective(&projectionX, &projectionZ);
     projectionX += 10.0f;
-    Scene3D_SetPerspective(self->scene, projectionX, projectionZ);
+    self->scene->SetPerspective(projectionX, projectionZ);
     self->scene->SetFarClip(GetCourseFarPlane());
     ProcessSystemTick("OK jugemu & etc!!");
     self->collision = new clObjCollChecker;
@@ -730,7 +730,7 @@ int clGameBattle::Update()
         }
         g_vsWaitingForReady = 0;
     }
-    if (finalObject != 0 && ItemShowcase_Update(finalObject)) {
+    if (finalObject != 0 && finalObject->Update()) {
         delete finalObject;
         finalObject = 0;
     }
@@ -806,7 +806,7 @@ int clGameBattle::Update()
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     RankingMgr_UpdatePositions(ai);
-    CollisionMgr_Update(collision);
+    collision->Update();
     if (g_isCommHost == 1) {
         /* host: publish the CPU karts */
         int n = 0;
@@ -983,7 +983,7 @@ int clGameBattle::Update()
         __dt__11LakituStartFv(lakitu, 1);
         lakitu = 0;
     }
-    Jyugemu_Flag_Tick(flag);
+    flag->Tick();
     reverseFlag->Tick();
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
     environment->UpdateAndCullZones_Timed();
@@ -1086,7 +1086,7 @@ int clGameBattle::Update()
             hud->ShowFinish();
             scene->SetMode(1);
             if (g_finalRacePosition == 0) {
-                Jyugemu_Flag_SetKartDriver(flag, g_playerRenderObj);
+                flag->SetKartDriver(g_playerRenderObj);
                 RaceSound_OnFinish(1);
             } else {
                 RaceSound_OnFinish(0);

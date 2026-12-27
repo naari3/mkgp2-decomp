@@ -159,11 +159,11 @@ clFlowKart::clFlowKart() {
     vector.x = 0.0f;
     vector.y = 0.0f;
     vector.z = z;
-    CObj_SetEyePosition(scene, &vector);
+    scene->SetEyePosition(&vector);
     vector.x = 0.0f;
     vector.y = 0.0f;
     vector.z = 0.0f;
-    CObj_SetInterest(scene, &vector);
+    scene->SetInterest(&vector);
     character = g_characterId;
     SetupDrivers(character);
     if (MenuInput_Get()) {
@@ -296,13 +296,13 @@ int clFlowKart::Update() {
         return result;
     }
     if (sprites[0]) {
-        Sprite_AdvanceAnim(sprites[0], 0.0165f);
+        sprites[0]->AdvanceAnim(0.0165f);
     }
     if (sprites[1]) {
-        Sprite_AdvanceAnim(sprites[1], 0.0165f);
+        sprites[1]->AdvanceAnim(0.0165f);
     }
     if (sprites[2]) {
-        Sprite_AdvanceAnim(sprites[2], 0.0165f);
+        sprites[2]->AdvanceAnim(0.0165f);
     }
     if (drivers[0]) {
         RenderObj_ItemStateMachine_Timed(drivers[0], 0, 0.0f, 0.0f);
@@ -311,13 +311,13 @@ int clFlowKart::Update() {
         RenderObj_ItemStateMachine_Timed(drivers[1], 0, 0.0f, 0.0f);
     }
     if (sprites[3]) {
-        Sprite_AdvanceAnim(sprites[3], 0.0165f);
+        sprites[3]->AdvanceAnim(0.0165f);
     }
     if (sprites[4]) {
-        Sprite_AdvanceAnim(sprites[4], 0.0165f);
+        sprites[4]->AdvanceAnim(0.0165f);
     }
     if (sprites[5]) {
-        Sprite_AdvanceAnim(sprites[5], 0.0165f);
+        sprites[5]->AdvanceAnim(0.0165f);
     }
     return -1;
 }
@@ -328,7 +328,7 @@ void clFlowKart::Draw() {
     if (scene != 0) {
         SetCourseScene3D(scene);
         if (scene->Ready()) {
-            LObjList_ApplyForCObj(model);
+            model->ApplyForCObj();
             scene->DebugFlush();
             if (drivers[selection] != 0) {
                 KartDriver_RenderTimed(drivers[selection], KART_RENDER_ALL, 1);
@@ -350,25 +350,25 @@ void clFlowKart::Draw() {
         }
     }
     if (sprites[0] != 0) {
-        SpriteAnim_Draw(sprites[0]);
+        sprites[0]->Draw();
     }
     if (selection == 0) {
         if (sprites[2] != 0) {
-            SpriteAnim_Draw(sprites[2]);
+            sprites[2]->Draw();
         }
     } else {
         if (sprites[1] != 0) {
-            SpriteAnim_Draw(sprites[1]);
+            sprites[1]->Draw();
         }
     }
     if (sprites[3] != 0) {
-        SpriteAnim_Draw(sprites[3]);
+        sprites[3]->Draw();
     }
     if (sprites[4] != 0) {
-        SpriteAnim_Draw(sprites[4]);
+        sprites[4]->Draw();
     }
     if (sprites[5] != 0) {
-        SpriteAnim_Draw(sprites[5]);
+        sprites[5]->Draw();
     }
 }
 
@@ -472,13 +472,13 @@ void clFlowKart::UpdateDisplay(int kart) {
     {
         int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
         for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) {
-            Sprite_SetAnimParam(sprites[3], arr[a], -1);
+            sprites[3]->SetAnimParam(arr[a], -1);
         }
         for (int b = 0; b < 5 - g_kartSelectStatTable[level][kart][1]; b++) {
-            Sprite_SetAnimParam(sprites[4], arr[b], -1);
+            sprites[4]->SetAnimParam(arr[b], -1);
         }
         for (int d = 0; d < 5 - g_kartSelectStatTable[level][kart][2]; d++) {
-            Sprite_SetAnimParam(sprites[5], arr[d], -1);
+            sprites[5]->SetAnimParam(arr[d], -1);
         }
     }
 }

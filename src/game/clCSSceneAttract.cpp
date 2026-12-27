@@ -901,7 +901,7 @@ public:
         }
         if (sprite != 0) {
             sprite->layer = 1;
-            SpriteAnim_SeekEnd(sprite);
+            sprite->SeekEnd();
         }
         Update();
     }
@@ -1293,7 +1293,7 @@ inline void clCSPartsExplain::Draw() {
     if (this->active && this->cam != 0) {
     if (this->cam->Ready()) {
         int j;
-        LObjList_ApplyForCObj(this->lobjs);
+        this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
         clDrawMan_Buckets_Reset(DrawManager_Get());
         Object_RenderJObjTree(this->stage, 7);
@@ -1610,7 +1610,7 @@ inline clCSPartsKart::~clCSPartsKart() {
 inline void clCSPartsSales::Draw() {
     if (this->active && this->cam->Ready()) {
         int j;
-        LObjList_ApplyForCObj(this->lobjs);
+        this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
         clDrawMan_Buckets_Reset(DrawManager_Get());
         Object_RenderJObjTree(this->stage, 7);
@@ -1862,11 +1862,11 @@ inline void clCSPartsSales::Update() {
             Draw2D_SpriteRGBA(0, 576.0f, 130.0f, 1.0f, 1.0f, 1.0f, a, 0x582, 0);
             break;
         }
-        TexMgr_SetPos(this->arr, 280.0f, 16.0f);
-        TexMgr_SetScale(this->arr, 1.0f, 1.0f);
+        this->arr->SetPos(280.0f, 16.0f);
+        this->arr->SetScale(1.0f, 1.0f);
         TextRenderer_Draw(TextRenderer_GetInstance(), this->arr, 0);
-        TexMgr_SetPos(&this->arr[1], 280.0f, 32.0f);
-        TexMgr_SetScale(&this->arr[1], 1.0f, 1.0f);
+        this->arr[1].SetPos(280.0f, 32.0f);
+        this->arr[1].SetScale(1.0f, 1.0f);
         TextRenderer_Draw(TextRenderer_GetInstance(), &this->arr[1], 0);
     }
     {
@@ -2596,7 +2596,7 @@ void clCSPartsSales2::Update() {
             int idx = this->script[this->scriptIdx].arg;
             for (j = 0; j < 48; j++) {
                 if (this->sprites[j] != 0 && j != idx) {
-                    Sprite_Destroy((Sprite *)this->sprites[j], 1);
+                    delete (Sprite *)this->sprites[j];
                     this->sprites[j] = 0;
                     this->spriteOn[j] = 3;
                 }
@@ -2735,7 +2735,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !((Sprite *)this->sprites[i])->AdvanceAnim(0.0165f) && this->mode != 20) {
-            Sprite_Destroy((Sprite *)this->sprites[i], 1);
+            delete (Sprite *)this->sprites[i];
             this->sprites[i] = 0;
             this->spriteOn[i] = 3;
         }
@@ -2790,7 +2790,7 @@ void clCSPartsSales2::Draw() {
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
             clDrawMan_Buckets_Reset(DrawManager_Get());
-            LObjList_ApplyForCObj(this->lists[this->mode]);
+            this->lists[this->mode]->ApplyForCObj();
             if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
             }
@@ -2942,7 +2942,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0) {
-            Sprite_Destroy((Sprite *)this->sprites[i], 1);
+            delete (Sprite *)this->sprites[i];
         }
     }
     SetCourseScene3D(0);
@@ -3083,8 +3083,8 @@ clCSPartsRogo2::clCSPartsRogo2(int which, int st) {
     text[0].font = 0;
     text[1].font = 0;
     info = AmSys_GetInfo();
-    TexMgr_SetTexture(&text[0], "MAIN  BD ID %s", info->serial);
-    TexMgr_SetTexture(&text[1], "MEDIA BD ID %s", info->mbSerial);
+    text[0].SetTexture("MAIN  BD ID %s", info->serial);
+    text[1].SetTexture("MEDIA BD ID %s", info->mbSerial);
     state = st;
     timer = 0;
     switch (st) {
@@ -3138,14 +3138,14 @@ void clCSPartsRogo2::Draw() {
     if (0.0f < (a = alpha)) {
         unsigned int col;
         void *r;
-        TexMgr_SetPos(&text[0], 153.0f, 416.0f);
-        TexMgr_SetScale(&text[0], 1.0f, 1.0f);
+        text[0].SetPos(153.0f, 416.0f);
+        text[0].SetScale(1.0f, 1.0f);
         col = 0xFFFFFF00 | ((int)(255.0f * a) & 0xFF);
         text[0].color = col;
         r = TextRenderer_GetInstance();
         TextRenderer_Draw(r, &text[0], 0);
-        TexMgr_SetPos(&text[1], 153.0f, 442.0f);
-        TexMgr_SetScale(&text[1], 1.0f, 1.0f);
+        text[1].SetPos(153.0f, 442.0f);
+        text[1].SetScale(1.0f, 1.0f);
         text[1].color = col;
         r = TextRenderer_GetInstance();
         TextRenderer_Draw(r, &text[1], 0);
@@ -3708,8 +3708,8 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     arr[0].font = 0;
     arr[1].font = 0;
     info = AmSys_GetInfo();
-    TexMgr_SetTexture(&arr[0], "MAIN  BD ID %s", info->serial);
-    TexMgr_SetTexture(&arr[1], "MEDIA BD ID %s", info->mbSerial);
+    arr[0].SetTexture("MAIN  BD ID %s", info->serial);
+    arr[1].SetTexture("MEDIA BD ID %s", info->mbSerial);
     list = new SprScene;
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {

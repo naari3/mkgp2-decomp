@@ -70,7 +70,7 @@ extern "C" inline void CardBuy_TickChoice(CardBuy *self) {
         }
     } else if (self->panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_RENEW) > 0) {
-            CoinCounter_Show(self->credit.p);
+            self->credit.p->Show();
             self->panel->state = 1;
             if (GetInput()) {
                 SetInput(1);
@@ -246,7 +246,7 @@ extern "C" inline void CardBuy_Update(CardBuy *self) {
         if (self->state != CardBuy::STATE_CHOICE) {
             ChoicePanel_Update(self->panel.p, 0, 0);
         }
-        CoinCounter_Update(self->credit.p);
+        self->credit.p->Update();
     }
     FlowTimer_Set(self->timeLeft);
 }
@@ -265,7 +265,7 @@ extern "C" inline void CardBuy_Draw(CardBuy *self) {
             ChoicePanel_Draw(self->panel.p);
         }
         self->msg.p->Draw();
-        CoinCounter_Draw(self->credit.p);
+        self->credit.p->Draw();
     }
 }
 

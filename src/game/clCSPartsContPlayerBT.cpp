@@ -8,7 +8,6 @@
  * clCSPartsInerface is keyed in clCSPartsPedal.cpp.
  */
 #include "game/sprite/Sprite.h"
-#include "game/SpriteAnimParamBlock.h"
 #include "game/CSParts.h"
 #include "game/clGame.h"
 

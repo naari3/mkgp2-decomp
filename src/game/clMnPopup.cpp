@@ -545,9 +545,9 @@ static inline int CloseMsgPopup() {
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
         if (p->state < clMnPopup::STATE_CLOSE) {
-            Tween_Set(p->scaleX.get(), 5, 1.8f, 2.0f);
-            Tween_Set(p->scaleY.get(), 5, 0.57f, 0.63f);
-            Tween_Set(p->scale.get(), 5, 1.0f, 1.1f);
+            p->scaleX.get()->Set(1.8f, 2.0f, 5);
+            p->scaleY.get()->Set(0.57f, 0.63f, 5);
+            p->scale.get()->Set(1.0f, 1.1f, 5);
             p->state = clMnPopup::STATE_CLOSE;
         }
         return 1;
@@ -777,9 +777,9 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
       badge(MsgPopup_GetBadge(msg)) {
     int i;
     fade->Set(0, 0x7F, 0xA);
-    Tween_Set(scaleX.get(), 0xA, 1.1f, 2.0f);
-    Tween_Set(scaleY.get(), 0xA, 0.35f, 0.63f);
-    Tween_Set(scale.get(), 0xA, 0.4f, 1.1f);
+    scaleX.get()->Set(1.1f, 2.0f, 0xA);
+    scaleY.get()->Set(0.35f, 0.63f, 0xA);
+    scale.get()->Set(0.4f, 1.1f, 0xA);
     ctrls = new ResCtrl[4];
     ctrls[0].mode = 2;
     ctrls[0].SetSize(640.0f, 480.0f);
@@ -799,7 +799,7 @@ void clMnPopup::Finish() {
 
 void clMnPopup::UpdateBadge() {
     ResCtrl unused;
-    float s = Tween_GetValue(scale.get());
+    float s = scale.get()->Value();
     int b = badge;
     if (msgId != 0x18) {
         if (b != 0) {
@@ -844,10 +844,10 @@ void clMnPopup::Update() {
         break;
     case STATE_OPEN:
         if (scaleX->Done()) {
-            if (2.0f == Tween_GetValue(scaleX.get())) {
-                Tween_Set(scaleX.get(), 5, 2.0f, 1.8f);
-                Tween_Set(scaleY.get(), 5, 0.63f, 0.57f);
-                Tween_Set(scale.get(), 5, 1.1f, 1.0f);
+            if (2.0f == scaleX.get()->Value()) {
+                scaleX.get()->Set(2.0f, 1.8f, 5);
+                scaleY.get()->Set(0.63f, 0.57f, 5);
+                scale.get()->Set(1.1f, 1.0f, 5);
             } else {
                 state = STATE_SHOWN;
             }
@@ -857,10 +857,10 @@ void clMnPopup::Update() {
         break;
     case STATE_CLOSE:
         if (scaleX->Done()) {
-            if (2.0f == Tween_GetValue(scaleX.get())) {
-                Tween_Set(scaleX.get(), 0xA, 2.0f, 0.11f);
-                Tween_Set(scaleY.get(), 0xA, 0.63f, 0.35f);
-                Tween_Set(scale.get(), 0xA, 1.1f, 0.4f);
+            if (2.0f == scaleX.get()->Value()) {
+                scaleX.get()->Set(2.0f, 0.11f, 0xA);
+                scaleY.get()->Set(0.63f, 0.35f, 0xA);
+                scale.get()->Set(1.1f, 0.4f, 0xA);
             } else {
                 fade->Set(0x7F, 0, 0xA);
                 state = STATE_FADE_OUT;
@@ -878,9 +878,9 @@ void clMnPopup::Update() {
         break;
     }
     float s;
-    float sx = Tween_GetValue(scaleX.get());
-    float sy = Tween_GetValue(scaleY.get());
-    s = Tween_GetValue(scale.get());
+    float sx = scaleX.get()->Value();
+    float sy = scaleY.get()->Value();
+    s = scale.get()->Value();
     ResCtrl unused;
     ctrls[0].SetColor(fade->Value());
     float off = 10.0f * s;

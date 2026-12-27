@@ -13610,6 +13610,10 @@ unedited file before applying.
 - Vary the inline's boundary together with the indexing: TaPassword.cpp's
   ShufflePacked needed the table indexed at every use, the modulo in the
   caller and an `int` parameter for its `unsigned char` argument, all three.
+- A value set in two steps (`k = 0; k += x;`) stands for a copy the compiler
+  could not fold. Two ordinary sources of one: a `const int &` parameter bound
+  to a value of another type (an enum member: clEFacePoly::DrawPen), and a
+  `char` local between a bool and an unsigned char (clWarpAutoRun).
 - A flat array of floats indexed by two scaled numbers is a table of
   structs: g_taDemoCameraBookends[204] is TaBookend[17][2].
 - A 4x4 copy loop that needed an unsigned index was a call: Matrix4_Multiply
@@ -13643,3 +13647,33 @@ SpecialFaceNative(&src->data[i]))` with `src->data` and `src->count` read in
 the loop, no locals; clGameTimeAttack reads the ghost frame as
 `g_taGhostCursor[g_taGhostFrame].steer`, `.accel`, ... six times, where a
 frame pointer gives other registers.
+
+### C-name calls to member calls
+
+A call such as `CObj_SetEyePosition(cam, &v)` usually compiles to the same
+bytes as `cam->SetEyePosition(&v)` once the class header is included and the
+unit's key in `tools/extab_user_renames.json` maps the mangled name to the C
+name. Where the bytes differ, the class declaration is wrong, not the call:
+a `clrlwi. r0,r3,24` after the call means the method returns `bool`
+(`ItemShowcase::Update`), an `extsh` before it means the parameter is `short`
+(`Sprite::SetAnimParam(short, short)`). `delete p` on a class that is only
+forward declared drops the `li r4,1`; include its header.
+
+### Remapping a unit's @N keys
+
+`extab_renumber.py` says RISKY when a source change moved MWCC's `@N` numbers
+and a data key now points at another object. The numbers are not in main.dol;
+only the keys in `tools/extab_user_renames.json` need to follow. From the repo
+root: copy the json, run `sh tools/helpers/remap/rawall.sh src/game/X.cpp`,
+then `python3 -I tools/helpers/remap/dropdata.py game/X.cpp OLD.json`, which
+should print `lost []`. If it lists names, `tools/helpers/remap/datamap.py
+src/game/X.cpp OLD.json OLDSRC` puts them back. Rebuild and check main.dol and
+`tools/data_key_check.py` (fixable 0).
+## A new comment at the top of a file can break a mkgp2-pc patch
+
+Many patches in mkgp2-pc `port/patches/` add `#include "game/types/port_hooks.h"`
+with a hunk `@@ -1,3 +1,4 @@`, which only applies at the start of the file.
+Before putting a new comment on line 1, dry-run that file's patch
+(`patch --dry-run -p1 < build/mkgp2-pc/port/patches/<path>.patch`); if it
+fails, put the comment after the first three lines instead (lane 2, 12-27:
+clCSScenePlayDemo.cpp, ClStream.cpp).

@@ -291,9 +291,9 @@ clGameTimeAttack::clGameTimeAttack() {
     lapBanner = new FinalLapBanner(g_carObjects[0]->GetDriver());
     ProcessSystemTick("OK jugemu & etc!!");
     float cameraX, cameraY;
-    Scene3D_GetPerspective(scene, &cameraX, &cameraY);
+    scene->GetPerspective(&cameraX, &cameraY);
     cameraX += 10.0f;
-    Scene3D_SetPerspective(scene, cameraX, cameraY);
+    scene->SetPerspective(cameraX, cameraY);
     Tachometer_Init();
     hud = new HudManager(g_taPathManager);
     g_raceHud = hud;
@@ -563,8 +563,8 @@ int clGameTimeAttack::Update()
             direction.x = 1000.0f * direction.x + book->target.x;
             direction.y = 100.0f + (1000.0f * direction.y + book->target.y);
             direction.z = 1000.0f * direction.z + book->target.z;
-            CObj_SetEyePosition(scene, &direction);
-            CObj_SetInterest(scene, &book->target);
+            scene->SetEyePosition(&direction);
+            scene->SetInterest(&book->target);
         }
         camera = g_raceCamera;
         camera->SetViewport(
@@ -578,12 +578,12 @@ int clGameTimeAttack::Update()
     ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(g_taPathManager);
     lakitu->UpdateCountdown();
-    Jyugemu_Flag_Tick(jyugemuFlag);
-    Jyugemu_ReverseFlag_Tick(jyugemuReverse);
+    jyugemuFlag->Tick();
+    jyugemuReverse->Tick();
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
     environment->UpdateAndCullZones_Timed();
-    CObj_GetEyePosition(scene, &g_taCamEye);
-    CObj_GetInterest(scene, &g_taCamInterest);
+    scene->GetEyePosition(&g_taCamEye);
+    scene->GetInterest(&g_taCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_taCamEye, g_taCamInterest);
     if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {

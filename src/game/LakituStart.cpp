@@ -64,8 +64,8 @@ unsigned char LakituStart::UpdateCountdown() {
     if (cam) {
         Vec offset, result;
         Vec eye, at, dir;
-        CObj_GetEyePosition(cam, &eye);
-        CObj_GetInterest(cam, &at);
+        cam->GetEyePosition(&eye);
+        cam->GetInterest(&at);
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
