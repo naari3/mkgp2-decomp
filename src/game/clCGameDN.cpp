@@ -418,10 +418,6 @@ static inline float MultiplySpeed(float factor, float speed) {
     return factor * speed;
 }
 
-static inline void AddLift(clCarObject *car, float lift) {
-    car->GetDriver()->swayPhase += lift;
-}
-
 void JumpGauge::Update(clCarObject *car) {
     if ((this->running || this->start) && car != 0) {
         Vec3c pos;
@@ -1023,24 +1019,6 @@ static inline unsigned char IsLeaving(clCGameDN *self) {
     GoalLine *goal = self->lines[0];
 
     return InStartZone(KartDriver_GetKartRootMtx(ro)) == 0 ? 1 : (Vec3_Dot(KartMovement_GetVelocityPtr(ro), &goal->normal) < 0.0f ? 1 : 0);
-}
-
-static inline void CheckTakeoff(clCGameDN *self) {
-    KartDriver *ro;
-    GoalLine *goal;
-
-    if (self->pastGoal == 0) {
-        ro = self->car->GetDriver();
-        goal = self->lines[0];
-        if (IsInFront(goal, KartDriver_GetKartRootMtx(ro)) == 1) {
-            if (InStartZone(KartDriver_GetKartRootMtx(self->car->GetDriver())) == 1) {
-                self->speed = KartMovement_GetVelocityMagnitude(self->car->GetDriver());
-                self->PredictLanding();
-                self->introCam->state = 2;
-                self->state = clCGameDN::STATE_FLIGHT;
-            }
-        }
-    }
 }
 
 static unsigned char AddDistance(clCGameDN *self);

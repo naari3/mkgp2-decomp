@@ -20,13 +20,13 @@ int PathFollower::FindNearestWaypoint(float x, float y, float z, float maxDist) 
     return Waypoint_FindNearest(this->cursor.get(), 0, x, y, z, maxDist);
 }
 
-Waypoint * PathFollower::GetWaypointAhead(int offset) {
+Waypoint *PathFollower::GetWaypointAhead(int offset) {
     FollowerCursor *path = this->cursor.get();
     int total = Path_GetTotalCount(path);
     return Path_GetWaypointPtr(path, (offset + Path_GetTotalCount(path)) % total);
 }
 
-FollowerCursor * PathFollower::GetCursor() {
+FollowerCursor *PathFollower::GetCursor() {
     return this->cursor.get();
 }
 

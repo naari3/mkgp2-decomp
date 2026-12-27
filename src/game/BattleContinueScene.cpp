@@ -82,10 +82,6 @@ static inline bool IsNoCredit() {
     return 0;
 }
 
-static inline float ElapsedMs(OSTime start) {
-    return (float)OSTicksToMilliseconds(OSGetTime() - start);
-}
-
 #include "game/types/CoinPromptHolder.h"
 #include "game/RankLog.h"
 #include "game/SpriteHandle.h"
@@ -102,11 +98,6 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.SetColor(0);
     labels[0].SetColor(0xFFFFFF00);
     labels[1].SetColor(0xFFFFFF00);
-}
-
-static inline void SetXY(Sprite *s, float x, float y) {
-    s->x = x;
-    s->y = y;
 }
 
 #include "game/ChoicePanelInline.h"

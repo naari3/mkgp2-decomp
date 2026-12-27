@@ -3409,3 +3409,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 3: clMrrItem's constructor takes the layer as int (it was passed as void *context): __ct__9clMrrItemFP10KartDriveriPv -> __ct__9clMrrItemFP10KartDriverii.
 - 2026-12-27 lane 3: CoinCounter (ContinueScene.cpp) had Update and Draw swapped: the 0x148-byte method counts the credits and closes the window, the 0x38-byte one draws it. Update__11CoinCounterFv/CoinCounter_Update is now 0x8024E094 and Draw__11CoinCounterFv/CoinCounter_Draw is 0x8024E05C (the names traded places); every caller changed with them.
 - 2026-12-27 lane 3: ChoiceChild_Draw (0x8023BEF0, KartChoice.cpp) -> clFaceRank_Draw: it draws the clFaceRank face icon. clFRnkDisp members child/other -> faceRank/faceEffect.
+- 2026-12-27 lane 3: SteerMgr::ApplyItemHit takes the hitting ItemObject (it read its velocity at byte 0xB8 of a char *): ApplyItemHit__8SteerMgrFiPc -> ApplyItemHit__8SteerMgrFiP10ItemObject.

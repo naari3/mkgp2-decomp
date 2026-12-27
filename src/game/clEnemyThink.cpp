@@ -592,7 +592,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         direction.y *= scale;
         direction.z *= scale;
     }
-    if (item == 0x77) {
+    if (item == ITEM_NAZO_NO_TAMAGO) {
         ItemVariants variants = *(const ItemVariants *)kEnemyItemVariants;
         item = variants.items[ItemObject_GetWorkByte(itemObj, 0)];
     }
@@ -605,7 +605,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         return 1;
     case 2: ((clEnemyItemDegu *)this->item.p)->Cancel(); break;
     }
-    this->steering.p->ApplyItemHit(item, (char *)itemObj);
+    this->steering.p->ApplyItemHit(item, itemObj);
     this->aux.p->QueueItemReaction(item);
     KartItemAudio_PlaySEByItemId(this->audio.p, item);
     return 1;

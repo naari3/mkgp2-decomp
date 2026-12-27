@@ -15,14 +15,10 @@
 #include "game/types/clCTaskManager.h"
 #include "game/types/TextManager.h"
 #include "game/types/TextRow.h"
-#include "game/types/clYTaskInterface.h"
 #include "game/types/clFloatCntScheduler.h"
 #include "game/types/clCpop.h"
 
 /* Deferred generation: out-of-line definitions follow reverse target order. */
-
-/* ---- "insert card" prompt ---- */
-
 
 /* Where the prompt sprites sit: the unit's first .rodata object. */
 static const float sPromptPos[6] = { 320.0f, 250.0f, 275.0f, 134.0f, 387.0f, 240.0f };
@@ -33,7 +29,7 @@ extern "C" {
 #include "game/SpriteHandle.h"
 }
 
-static inline unsigned int PackGray(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
@@ -66,15 +62,15 @@ clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(lay
     key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
     key1->Append(8, 280.0f);
     key1->Append(7, 310.0f);
-    key1->Append(0x5A, 310.0f);
+    key1->Append(90, 310.0f);
     key2.reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
     key2->Append(8, 0.8f);
     key2->Append(7, 1.0f);
-    key2->Append(0x5A, 1.0f);
+    key2->Append(90, 1.0f);
     key3.reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
     key3->Append(8, 1.25f);
     key3->Append(7, 1.0f);
-    key3->Append(0x5A, 1.0f);
+    key3->Append(90, 1.0f);
     seq1.reset(new clFloatCntScheduler(key1.get(), false));
     seq2.reset(new clFloatCntScheduler(key2.get(), false));
     seq3.reset(new clFloatCntScheduler(key3.get(), false));
@@ -189,7 +185,7 @@ void clCpopSuccess::Intro() {
     rc.blendSrc = 1;
     rc.blendDst = 1;
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
-    rc.SetColor(PackGray(g, g, g, 0xFF));
+    rc.SetColor(PackRGBA(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);
     alpha[2].Step();
     scale[2].Step();
@@ -261,7 +257,7 @@ void clCpopSuccess::Hold() {
     rc.blendSrc = 1;
     rc.blendDst = 1;
     rc.Show(sPromptPos[0] + off, sPromptPos[1], 1.0f);
-    rc.SetColor(PackGray(g, g, g, 0xFF));
+    rc.SetColor(PackRGBA(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);
     rc.Show(sPromptPos[0] - off, sPromptPos[1], 1.0f);
     SpriteHandle_DrawOnce(&rc, layer);

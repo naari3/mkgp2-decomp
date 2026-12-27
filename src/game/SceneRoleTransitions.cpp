@@ -29,6 +29,7 @@ inline clRsContinue::clRsContinue()
     PreloadResource(0x72F);
     PreloadResource(0x734);
     PreloadResource(0x730);
+    /* the `== 1` on the comparison is in the code (a cror and a test) */
     if ((0.0f == g_flashFx->alpha) == 1)
         fader->Set(255, 0, 15);
     card_force_backup_now();

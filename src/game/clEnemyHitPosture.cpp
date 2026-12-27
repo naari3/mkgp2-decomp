@@ -22,6 +22,7 @@
 #include "game/MathLib.h"
 
 #include "game/types/Vec3f.h"
+#include "game/types/ItemObject.h"
 
 extern "C" {
 
@@ -603,7 +604,7 @@ void SteerMgr::ForcePosture(int state) {
     ForceAction(this, state);
 }
 
-void SteerMgr::ApplyItemHit(int item, char *other) {
+void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
     ItemEffectBus *bus;
     EnemyItemTable *tbl;
     int st;
@@ -635,7 +636,7 @@ void SteerMgr::ApplyItemHit(int item, char *other) {
     tbl = EnemyItemTable_Get();
     if (EnemyItemTable_HasPushBack(tbl, this->item) && other) {
         Vec3f v;
-        Vec3_Copy(&v, (Vec3f *)(other + 0xb8));
+        Vec3_Copy(&v, (Vec3f *)&other->velocity);
         Vec3f tmp = v;
         Vec3_Normalize_SafeXZY(&v, &tmp);
         Vec3_Scale(6.0f, &v, &v);

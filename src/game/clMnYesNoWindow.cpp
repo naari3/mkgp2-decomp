@@ -46,6 +46,8 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) {
     return dynamic_cast<clMnSelNo *>(task);
 }
 
+/* Not called, but it names clMnCdAllowDraw's constructor: without it the
+ * unit's string pool loses three entries. */
 static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, float y, unsigned char flag) {
     l->Add(new clMnCdAllowDraw(id, layer, x, y, flag), 0);
 }
