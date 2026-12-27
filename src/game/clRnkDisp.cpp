@@ -112,10 +112,10 @@ void clRnkDisp::Update() {
     case STATE_SHOWN:
         break;
     }
-    if (id > 0) {
-        id--;
-        if (id <= 0) {
-            id = 0;
+    if (hideTimer > 0) {
+        hideTimer--;
+        if (hideTimer <= 0) {
+            hideTimer = 0;
             state = STATE_SPIN_OUT;
             scale->Set(1.0f, 1.5f, 15);
             rotation->Set(0.0f, 6.2744584f, 15);
@@ -170,6 +170,6 @@ void clRnkDisp::Draw() {
 }
 void clRnkDisp::Finish() {
     if (state < STATE_SPIN_OUT) {
-        id = 1;
+        hideTimer = 1;
     }
 }

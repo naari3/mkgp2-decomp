@@ -11,9 +11,9 @@ struct clCDispInterface {
     virtual void Draw() = 0;
     virtual void Start(int delay) = 0;
 #endif
-    int id;
+    int hideTimer; /* frames until the panel slides out (Start(delay) sets delay + 1); -1: none */
     clCDispInterface() {
-        id = -1;
+        hideTimer = -1;
     }
 };
 

@@ -22,7 +22,6 @@ of each type (game/types/*.h).
 import argparse
 import os
 import re
-import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = ('.data', '.bss', '.sdata', '.sbss', '.rodata', '.sdata2', '.sbss2')
@@ -85,16 +84,20 @@ def main():
     names = [r[1] for r in rows]
     users = {}
     if names:
-        res = subprocess.run(['git', 'grep', '-c', '-w'] + sum((['-e', n] for n in names), []) + ['--', 'src', 'include'],
-                             cwd=ROOT, capture_output=True, text=True)
-        files = [l.rsplit(':', 1)[0] for l in res.stdout.splitlines()]
+        # One pass over the sources, word by word (a git grep with thousands
+        # of -e patterns stalled on some checkouts).
+        wanted = set(names)
+        word = re.compile(r'[A-Za-z_]\w*')
         for n in names:
             users[n] = 0
-        for f in files:
-            text = open(os.path.join(ROOT, f), errors='replace').read()
-            for n in names:
-                if n in text and re.search(r'\b' + re.escape(n) + r'\b', text):
-                    users[n] += 1
+        for top in ('src', 'include'):
+            for d, _, fs in os.walk(os.path.join(ROOT, top)):
+                for f in fs:
+                    if not f.endswith(('.c', '.cpp', '.h', '.hpp', '.inc')):
+                        continue
+                    text = open(os.path.join(d, f), errors='replace').read()
+                    for n in set(word.findall(text)) & wanted:
+                        users[n] += 1
     for addr, name, sec, unit in rows:
         print('%08X %-44s %-7s src/%s %d' % (addr, name, sec, unit, users.get(name, 0)))
     print('%d name(s)' % len(rows))

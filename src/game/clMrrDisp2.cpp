@@ -739,9 +739,9 @@ void clMrrDisp2::Update() {
     default:
         return;
     }
-    if (id >= 0) {
-        --id;
-        if (id == 0) {
+    if (hideTimer >= 0) {
+        --hideTimer;
+        if (hideTimer == 0) {
             state = STATE_FADE_OUT;
             fade->Set(0.0f, 220.0f, 7);
         }

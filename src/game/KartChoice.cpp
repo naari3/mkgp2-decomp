@@ -198,10 +198,10 @@ void clFRnkDisp::Update() {
     default:
         return;
     }
-    if (id > 0) {
-        --id;
-        if (id <= 0) {
-            id = 0;
+    if (hideTimer > 0) {
+        --hideTimer;
+        if (hideTimer <= 0) {
+            hideTimer = 0;
             phase = PHASE_SLIDE_OUT;
             fade->Set(0.0f, 440.0f, 7);
         }
