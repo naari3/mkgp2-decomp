@@ -569,6 +569,17 @@ used to force an order.
   The four units also differ in flags (-Cpp_exceptions, -rostr,
   -inline deferred,noauto, -use_lmw_stmw), which a merged file has to
   settle with the original's pragmas.
+  Checked again 12-27 00:50Z (lane 2): AllCupsCleared3rd's present source
+  matches with GC/1.0, 1.1, 1.1p1, 1.2.5 and 1.2.5n and with none of 1.3 ..
+  3.0a5.2 (all 32 lines off, the same fully unrolled `lbz 443..449`).
+  Under GC/2.6 with PlayerData.cpp's flags (-use_lmw_stmw on -rostr
+  -inline deferred,auto) nothing moved either: the ppc_unroll_* pragmas
+  (speculative off, factor / instruction limits), optimization_level 1..3,
+  optimize_for_size, opt_unroll_count 0, scheduling off, loop index types,
+  pointer walks, do/while/goto loops, a `(*rank)[i]` row pointer and the
+  GetCupRank test as an inline (best: the plain loop, 32 lines). So the
+  merge stays blocked on this one function; PlayerDataCard keeps reading
+  PlayerData.cpp's pool by offset until it is solved.
 - **CardSetupFlowDraw.cpp + CardPrintFlow.cpp are one file, named
   CardPrintFlow.cpp** (lane 3, 12-24 12:00Z; not landed). Their extab,
   extabindex and .text are contiguous (0x8024B77C), CardPrintFlow has no
