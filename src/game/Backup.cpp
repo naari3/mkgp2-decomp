@@ -693,7 +693,7 @@ static inline void SnapshotBootBackup() {
     g_backupShadowCopy.large = g_backupData.large;
     g_backupShadowCopy.tail = g_backupData.tail;
 }
-/* fakematch (byte offset): byte 0x2A is BootHead::debugDisplay. natural: a BootBackup * argument and backup->head.debugDisplay = 0. 12-27, lane 1: that changes the code. */
+/* fakematch (byte offset): byte 0x2A is BootHead::debugDisplay. natural: a BootBackup * argument and backup->head.debugDisplay = 0. 12-27, lane 1: that changes the code; so does g_backupData.head.debugDisplay = 0 written in GameBoot_Init (both store through r30, the address kept from earlier, where the target loads g_backupData's address afresh into r4 and passes that same register to BackupWriteSlot1). */
 static inline void FinishBootBackup(char *backup) {
     backup[0x2a] = 0;
     if (g_backupAvailable && g_backupBusy == 0) {
