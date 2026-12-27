@@ -79,9 +79,9 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float alpha) {
     if (self->blinkT >= 60.0f) {
         self->blinkT = 0.0f;
     }
-    self->gauge->alpha = alpha;
-    self->gauge->Update();
-    self->gauge->Draw();
+    self->banner->alpha = alpha;
+    self->banner->Update();
+    self->banner->Draw();
 }
 
 clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
@@ -106,10 +106,10 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
         digits[i]->SetLayer(ly);
         digits[i]->Start();
     }
-    text = new clCSPartsGoal(ly, 0);
-    gauge = new clCSPartsResultStage;
+    goal = new clCSPartsGoal(ly, 0);
+    banner = new clCSPartsResultStage;
     unused64 = 0;
-    gauge->SetLayer(ly);
+    banner->SetLayer(ly);
     box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
     box->Reset();
     box->SetFrontPos(286.0f, 454.0f);
@@ -122,8 +122,8 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
 clCSResultTA::~clCSResultTA() {
     int i;
     StrPcb_GetInstance()->ClearStatusBits(4);
-    if (text != 0) text->Finish();
-    delete gauge;
+    if (goal != 0) goal->Finish();
+    delete banner;
     delete box;
     if (ghostMsg != 0) delete ghostMsg;
     for (i = 0; i < 9; i++) delete digits[i];
@@ -259,9 +259,9 @@ void clCSResultTA::Update() {
         break;
     }
     this->box->Tick();
-    if (this->text != 0) {
-        if (this->text->CanUpdate()) {
-            this->text->Update();
+    if (this->goal != 0) {
+        if (this->goal->CanUpdate()) {
+            this->goal->Update();
         }
     }
     if (this->ghostMsg != 0) {
@@ -272,9 +272,9 @@ void clCSResultTA::Update() {
 
 void clCSResultTA::Draw() {
     box->Draw();
-    if (text != 0) {
-        if (text->CanDraw()) {
-            text->Draw();
+    if (goal != 0) {
+        if (goal->CanDraw()) {
+            goal->Draw();
         }
     }
     if (ghostMsg != 0) {
