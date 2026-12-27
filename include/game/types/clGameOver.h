@@ -18,7 +18,7 @@ struct clGameOver : clSceneInterface {
     virtual void Draw();
     int state;
     Sprite *sprite;
-    int handle, timer;
+    int fade, timer; /* fade: SpriteHandle of the black cover */
     clGameOver();
 };
 #endif
