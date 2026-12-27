@@ -33,8 +33,8 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
 struct CupName {
     short id0;
     short id1;
-    float xEn;
     float xJp;
+    float xEn;
 };
 
 extern "C" {
@@ -691,9 +691,9 @@ void clFlowCup::Draw() {
     SprSlot_Commit();
     SprSlot_Create(g_cupNames[this->round].id1, 4, 0, 0, 0);
     if (isEnglishVersion() == 0) {
-        SprSlot_SetPos(g_cupNames[this->round].xEn, 338.0f);
-    } else {
         SprSlot_SetPos(g_cupNames[this->round].xJp, 338.0f);
+    } else {
+        SprSlot_SetPos(g_cupNames[this->round].xEn, 338.0f);
     }
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, this->pairAlpha);
     SprSlot_Commit();
