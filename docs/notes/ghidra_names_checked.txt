@@ -1012,3 +1012,4 @@ clRom_PurgeAll
 clRom_Release
 FileLoader_Open
 Collision_RegisterSpecialFaces
+CollisionFile_FixupPointers
