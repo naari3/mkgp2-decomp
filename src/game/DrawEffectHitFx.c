@@ -36,7 +36,6 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { Vfx
 
 
 
-/* Target-observed field view; live Ghidra types were unavailable. */
 
 
 

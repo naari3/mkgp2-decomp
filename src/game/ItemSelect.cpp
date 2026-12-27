@@ -332,9 +332,6 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
 
-/* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */
-
-/* Heap / child-object helpers */
 #include "game/MemoryManager_Alloc.h"
 
 
