@@ -60,13 +60,13 @@ static inline void *GetMObj(HSD_DObj *h) {
 
 /* Update: puts the overlay on the camera's view axis at the
  * distance of the first rain layer, sizes it to the view and scrolls the drops. */
-void RainScreen::Update(CameraFrustum *frustum, float (*m)[4]) {
+void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     float inv[3][4];
     RainLayer *layer;
-    if (frustum == 0 || m == 0) {
+    if (frustum == 0 || view == 0) {
         return;
     }
-    PSMTXInverse(m, inv);
+    PSMTXInverse(view, inv);
     layer = g_rainScreenParams;
     if (this->dobjs[0] == 0) {
         return;

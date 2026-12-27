@@ -1636,10 +1636,10 @@ inline clCSPartsExplain::~clCSPartsExplain() {
 inline void clCSPartsExplain::Release() {
     delete this;
 }
-inline int clCSPartsKart::Respond(float *a, float *b, float *c) {
-    *a = mtx[0][2];
-    *b = mtx[1][2];
-    *c = mtx[2][2];
+inline int clCSPartsKart::Respond(float *x, float *y, float *z) {
+    *x = mtx[0][2];
+    *y = mtx[1][2];
+    *z = mtx[2][2];
     return 1;
 }
 inline clCSPartsKart::~clCSPartsKart() {
