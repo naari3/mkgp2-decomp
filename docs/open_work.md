@@ -782,27 +782,23 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 | clEzMenu.cpp | data_order .data | 3 |
 | clResultType00, clResultType01, clResultType02, resultscene, clGame.cpp | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
 
-## Pool order above 0x801D0000 (lane 1, 12-23)
+## Pool order above 0x801D0000 (lane 1, 12-23; checked 12-27, lane 3)
 
 Landed: clMnPopup, clFlowBtPlease, KartInfoPanel, clTPLLoad, clMnBackTask,
-MapAnim
-(see docs/notes/function_renames.md). Tried and left as autodata:
+MapAnim, and since 12-23 clMnCardT01, clFlowEntryBT, RsContinue00,
+MnCardRenew, CardPrintFlow, clEnemyRunInterface and MnCardSys (each has its
+own .sdata2 in splits.txt now; see docs/notes/function_renames.md and
+thread_tips "A unit that reads its strings off another unit's first object
+is the tail of that file"). Left as autodata:
 
-- **clMnCardT01** (0x806DA7E0..0x806DA830), **clFlowEntryBT**: the weak
-  ChoicePanel copies they emit add 12.0, 1.0 and 0.8 to the raw pool (the
-  link drops literals only the dropped copies use, so the order still
-  counts where 1.0 is shared), which the target run does not
-  have; ChoicePanel belongs to the fable thread. Its own constants also come
-  out in another order (target: " " 244 450 400 213 270 426 0.5 -1, sconv,
-  193 346 454 60 116 92 140 -2).
-- **clEzNamCam2**: as literals, `(int)lbl` folds at compile time and the
-  stack frame changes; named kNamCamNamePos/kNamCamModePos objects and
-  literals in NamCamCountTask.h did not help.
-- **clDNStartDino**: tools/own_pool.py gets the pool right (all but the named
-  eight-byte lbl_806DB500 in front), but Hinoko::Spawn changes registers
-  around the inlined SetEmberPosition: the half constant loads into f2 instead
-  of f5. Not fixed by dropping `half`, by moving its assignment, or by folding
-  `sample` into one expression.
+- **clEzNamCam2** (sdata2_806DA570): as literals, `(int)lbl` folds at
+  compile time and the stack frame changes; named kNamCamNamePos/
+  kNamCamModePos objects and literals in NamCamCountTask.h did not help.
+- **clDNStartDino** (sdata2_806DB500): tools/own_pool.py gets the pool right
+  (all but the named eight-byte table at 0x806DB500 in front), but
+  Hinoko::Spawn changes registers around the inlined SetEmberPosition: the
+  half constant loads into f2 instead of f5. Not fixed by dropping `half`,
+  by moving its assignment, or by folding `sample` into one expression.
   Tried 12-27 (lane 3, own_pool on the unit, Spawn compared with the target):
   a `Jitter()` member for the shared `0.7f * Rand() + 0.5f` used by Spawn and
   MoveEmber, the velocity expression passed straight as SetEmberPosition's
@@ -813,20 +809,6 @@ MapAnim
   owned it is the other way round in both register files, so what changes is
   the order in which the two address bases and the 0.5 load are created, not
   one expression.
-- **ChoicePanel units (12-24):** ChoicePanelInline.h uses literals now;
-  RsContinueTaskBT, clMnCardT01, clFlowEntryBT, MnCardRenew,
-  clFlowEntry, resultscene_nm1 and RsContinue00 own their pools.
-  clFlowCard followed on 12-25.
-- **RsContinue00, MnCardRenew, clMnCardT01** share one pool shape (244 450
-  400, conversion, 193 346 454, 60): the prompt layout calls. RsContinue00
-  is done (12-24: one file with its scene, task Update and Draw; see
-  docs/thread_tips.md "A unit that reads its strings off another unit's
-  first object is the tail of that file"). MapAnim landed (an ordinary
-  StepTrack after Update).
-- **CardPrintFlow**: its autodata defines named g_nameKeys*Ptr objects.
-- **clEnemyRunInterface**: a dynamic initializer reads lbl_806DA548.
-- **MnCardSys**: needs the RTTI string clYTaskManager<clMnTaskInterface>;
-  its __FILE__ is "MnCardSys.cpp".
 
 ## unk members left in include/game (lanes 1 and 3, 12-23)
 
