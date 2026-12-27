@@ -602,7 +602,6 @@ void NokoNoko_Shutdown(void) {
  * Automatic new-expression cleanup replaces the old manual exception tables. */
 #include "game/types/SpawnRow.h"
 extern "C" {
-extern struct clNormal3D *g_nokonokoModels[];
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;

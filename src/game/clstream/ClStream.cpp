@@ -434,7 +434,6 @@ void ClStream_SetAttractMode(unsigned char v) {
     }
 }
 
-extern unsigned char g_clStreamBus1Volume;
 
 void ClStream_SetBus1Volume(unsigned char v) {
     if (g_clStreamBus1Volume != v) {
@@ -442,7 +441,6 @@ void ClStream_SetBus1Volume(unsigned char v) {
     }
 }
 
-extern unsigned char g_clStreamBus0Volume;
 
 void ClStream_SetBus0Volume(unsigned char v) {
     if (g_clStreamBus0Volume != v) {
@@ -450,7 +448,6 @@ void ClStream_SetBus0Volume(unsigned char v) {
     }
 }
 
-extern unsigned char g_clStreamAttractVolume;
 
 void ClStream_SetAttractVolume(unsigned char v) {
     if (g_clStreamAttractVolume != v) {
@@ -458,7 +455,6 @@ void ClStream_SetAttractVolume(unsigned char v) {
     }
 }
 
-extern unsigned char g_clStreamGameVolume;
 
 void ClStream_SetGameVolume(unsigned char v) {
     if (g_clStreamGameVolume != v) {

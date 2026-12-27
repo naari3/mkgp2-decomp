@@ -817,14 +817,12 @@ extern int g_currentVoiceDispatchId;
 extern signed char g_itemCallAttacker, g_itemCallAttackerPlayer;
 extern signed char g_bgmStateId;
 
-extern signed char g_itemCallAttacker, g_itemCallTarget, g_itemCallAttackerPlayer, g_itemCallTargetPlayer;
+extern signed char g_itemCallTarget, g_itemCallTargetPlayer;
 
-extern signed char g_itemCallAttacker, g_itemCallTarget, g_itemCallAttackerPlayer;
 extern int g_itemCallAttackerDistance;
 extern unsigned int g_voiceTickCounter;
 
 extern OSTime g_bgmStateTime;
-extern signed char g_itemCallTarget;
 
 extern int g_taMinLapPlayerIndex;
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex;
@@ -834,7 +832,7 @@ extern OSTime g_goalFanfareStartTime;
 extern struct PathManager *g_raceRankingPathObject;
 #include "game/PathManager.h"
 
-extern int g_currentVoiceStreamHandle, g_goalFanfarePlayerIndex;
+extern int g_currentVoiceStreamHandle;
 extern signed char g_goalFanfarePhase;
 extern int g_goalFanfarePlayerId;
 extern OSTime g_goalFanfarePhaseTime, g_goalCloseCallTime;
@@ -863,17 +861,14 @@ typedef struct VoiceSpeaker {
 VoiceQueueEntry g_voiceQueue[64];
 VoiceSpeaker g_raceCurrentSpeakerId;
 RaceEntry g_raceEntryArray[8];
-extern int g_currentVoiceSubId, g_goalFanfareVariant;
+extern int g_currentVoiceSubId;
 
-extern unsigned char g_raceAnnouncerDone, g_voiceQueueMuted;
-extern int g_currentVoiceSubId, g_lastPlayerIndexCrossingCheckpoint;
+extern unsigned char g_raceAnnouncerDone;
 extern int g_lastPlayerCurrentCheckpoint, g_goalTriggerCheckpoint;
 extern OSTime g_voiceStreamStartTime, g_voiceStreamLastPollTime;
 
 extern int g_voiceMidRaceIndex;
-extern int g_currentVoiceSubId;
 extern int g_voiceMidRaceCheckpoint;
-extern int g_lastPlayerIndexCrossingCheckpoint;
 /* Queue a line at the mid-race priority, and a racer's name line. */
 #define QUEUE_VOICE(id) VoiceQueue_PushSimple((id), 4)
 #define ENTRY_NAME_VOICE(e) Voice_LookupCharacterLine((e)->character, (e)->id, 1)
@@ -893,26 +888,19 @@ extern OSTime g_lastRaceEventVoiceTime;
 extern OSTime g_raceEventRepeatTime;
 
 extern unsigned char g_voiceGoalTriggered;
-extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
-extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_goalTriggerPlayerIndex, g_goalFanfarePlayerId;
 RaceEntry *g_voiceRankEntries[8];
 
 
 extern VoiceQueueEntry g_voiceQueue[];
 
-extern OSTime g_voiceStreamStartTime;
-extern OSTime g_voiceStreamLastPollTime;
 
-extern int g_currentVoiceStreamHandle;
 
 extern unsigned char g_voiceSystemInitDone;
 
 
 extern unsigned char g_goalFanfareTriggered;
-extern signed char g_itemCallTauntPlayed, g_itemCallAttacker, g_itemCallTarget, g_itemCallTargetPlayer;
+extern signed char g_itemCallTauntPlayed;
 
-extern unsigned char g_voiceSystemInitDone, g_goalFanfareTriggered;
-extern signed char g_itemCallTauntPlayed, g_itemCallAttacker, g_itemCallTarget, g_itemCallAttackerPlayer, g_itemCallTargetPlayer;
 extern short g_itemCallItem;
 
 extern OSTime g_coinStreakLastTime;
@@ -921,7 +909,6 @@ typedef struct LapTable {
     int v[8];
 } LapTable;
 extern int g_voiceLapTimerScalar;
-extern int g_goalTriggerCheckpoint;
 /* the two checkpoint tables defined above, through the LapTable view;
  * tools/extab_user_renames.json joins the names */
 extern LapTable kVoiceMidRaceCheckpointByTotalLaps_p37;
@@ -934,14 +921,9 @@ extern int g_voiceStreamVolume;
 extern float g_itemCallVoiceLength;
 
 
-extern unsigned char g_voiceRaceStartLatched, g_voiceSystemInitDone;
-extern unsigned char g_voiceQueueMuted, g_goalFanfareTriggered, g_goalFanfareSubState;
-extern int g_lastPlayerCurrentCheckpoint, g_lastPlayerIndexCrossingCheckpoint;
-extern int g_voiceLapTimerScalar, g_currentVoiceSubId, g_goalTriggerCheckpoint;
-extern int g_currentTAVoiceId, g_currentVoiceStreamHandle, g_countdownVoiceId;
-extern int g_currentVoiceDispatchId, g_voiceStreamVolume;
-extern OSTime g_voiceTickTime, g_bgmStateTime, g_goalFanfareStartTime;
-extern OSTime g_voiceStreamTime, g_voiceStreamStartTime, g_voiceStreamLastPollTime;
+extern unsigned char g_voiceRaceStartLatched;
+extern int g_currentTAVoiceId, g_countdownVoiceId;
+extern OSTime g_voiceStreamTime;
 
 extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void);
 
@@ -952,12 +934,6 @@ typedef struct VoiceInitBss {
 } VoiceInitBss;
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
-extern int g_goalFanfareVariant;
-extern int g_lastPlayerCurrentCheckpoint;
-extern int g_currentTAVoiceId;
-extern OSTime g_voiceStreamTime;
-extern unsigned char g_voiceRaceStartLatched;
-extern unsigned char g_raceAnnouncerDone;
 extern unsigned char g_voiceSpareFlag;
 extern float g_voiceSoundOptionLevel;
 

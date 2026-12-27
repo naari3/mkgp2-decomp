@@ -2333,7 +2333,6 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 #include "game/VfxSlot.h"
 
 extern "C" {
-extern struct clRankLog *g_rankLog;
 
 #include "game/RaceContext.h"
 }

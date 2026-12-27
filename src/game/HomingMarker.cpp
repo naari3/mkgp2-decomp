@@ -37,7 +37,6 @@ extern "C" const Vec2f kWobbleAmplitude[3] = {
 
 extern "C" {
 extern const SlotDesc kMarkerSlots[4];
-extern const char *g_homingMarkerTextures[2];
 }
 
 struct SharedEffect {

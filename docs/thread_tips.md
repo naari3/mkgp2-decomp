@@ -13405,3 +13405,14 @@ only removes the empty blocks. Bodies are compared as text, so copies that
 differ in braces or hex versus enum spelling (TestPage_DrawItems versus the
 page drawers, CardData_IsError) need a look by eye. Still reported outside
 lane 2's range: CarBodyDamage.cpp, TransitionEffect.cpp and KartMovement.cpp.
+
+### Repeated extern declarations (lane 2, 12-27)
+
+Merged files often declare one global again in each former part (RaceVoice
+had 56 repeats, clFlow 96). A repeat with the same type compiles to nothing,
+so it can go: `python3 -I tools/dup_externs.py [--write] [FILE...]` lists
+and drops them (variables only, no namespaced files). Declarations of one
+name with different types are printed but left alone: they are views of the
+same object to fix by hand (RaceVoice's pending speaker was three structs
+over one global; one struct gave the same main.dol). Run
+tools/merge_leftovers.py --write afterwards for extern "C" blocks it empties.
