@@ -1277,7 +1277,7 @@ inline void clCSPartsNamcam::Update() {
     }
     cam = this->cam;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
-        if (NamCam_GetImageHandle(&handle, 0) == 1) {
+        if (NamCam_PollImage(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
         }
@@ -3270,7 +3270,7 @@ void clCSPartsNamcam2::Update() {
     }
     cam = this->cam;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
-        if (NamCam_GetImageHandle(&handle, 0) == 1) {
+        if (NamCam_PollImage(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
         }

@@ -58,7 +58,7 @@ extern "C" {
 #endif
 
 int GetAnimState(KartDriver *);
-void ItemCategoryBudget_Decrement(struct ItemUseStats *budget, int category);
+void ItemUseStats_DecrementForItem(struct ItemUseStats *budget, int category);
 void ItemHit_CommonKnockdown(void *owner, int slot);
 void KartDriver_GetJointMatrixTransposed(struct KartDriver *driver, int joint, float m[4][4]);
 void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);

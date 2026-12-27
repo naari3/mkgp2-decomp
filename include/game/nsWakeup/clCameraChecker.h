@@ -25,7 +25,7 @@ struct clCameraChecker : clInterface {
         }
         char imageInfo[0x10];
         void *handle;
-        if (NamCam_GetImageHandle(&handle,0)==0) return CHECK_BUSY;
+        if (NamCam_PollImage(&handle,0)==0) return CHECK_BUSY;
         self->timeout=300;
         void *buffer=AllocArray(0x4B000);
         unsigned int loaded=NamCam_LoadImage(handle,buffer,imageInfo)!=0;
@@ -51,7 +51,7 @@ struct clCameraChecker : clInterface {
     }
     int ShutdownTick() {
         CameraObject *self=this;
-        if (NamCam_TickShutdownCountdown()==0) return self->state;
+        if (NamCam_PollEnd()==0) return self->state;
         self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_NG;
     }
     int Finish() {

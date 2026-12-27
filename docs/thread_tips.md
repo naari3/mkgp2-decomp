@@ -1410,7 +1410,7 @@ Clone). SoundMgr_SE.c + PlaySE_Positional + CountActiveSEInstances passed
 the function comparison but the joined object had one extab entry and 4
 bytes of pool less than the units (whole dol shifted by 0x20): taken out;
 the batch check compares section sizes with the split ranges since then. Stopped by declarations that differ between the blocks: Object.c +
-Object_DriveAnimAndSkin.cpp, NamCam_GetImageHandle.c + NamCam.c,
+Object_DriveAnimAndSkin.cpp, NamCam_PollImage.c + NamCam.c,
 InputCmdDetect.c + InputCmdLifetime.cpp, CourseBgm_Free + Load,
 Backup_Clear* (3), PlayStats_Clear + ShutdownStub + LoadOrInitForBoot,
 csAnim.c + csAnim_Reset.c, RainScreen.c + objview/RainScreen_Ctor.cpp.
@@ -2801,9 +2801,9 @@ NamCam.c, tried and not landed (the unit still reads its pool through
 `-inline deferred,noauto` (plain `deferred` inlines
 Asset_LoadAndDecompressByType into NamCam_LoadImage, 0x10C bytes more),
 `char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";` in
-NamCam_GetImageHandle plus a second, unused array with the same text (the
+NamCam_PollImage plus a second, unused array with the same text (the
 target has the 26-byte template twice, at +0 and +0x1C). That gives the
-target code and the target pool except one thing: in NamCam_GetImageHandle
+target code and the target pool except one thing: in NamCam_PollImage
 the four "ERROR Socket/Connect/Send/ReceiveErr" messages are pooled before
 the function's five other messages, although they are used in between.
 Did not move them: an inline helper per message (before or after the
@@ -3412,9 +3412,9 @@ linker removes it from .text and only the constants remain.
   finishes the "NamCam.c, tried and not landed" note above: functions last
   to first, `-rostr -inline deferred,noauto`, every `strings + offset` a
   literal, `char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";` in
-  NamCam_GetImageHandle.
+  NamCam_PollImage.
 - The missing piece was a dropped function: an ASSUMED blocking fetch
-  defined behind NamCam_GetImageHandle (so generated just before it) with a
+  defined behind NamCam_PollImage (so generated just before it) with a
   second request array and the four "ERROR ..." messages in the order
   Socket, Connect, Send, Receive. It explains both the second copy of the
   request text and the four messages standing in front of GetImageHandle's
