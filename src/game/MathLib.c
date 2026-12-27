@@ -588,13 +588,12 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src)
 void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t)
 {
     float s = 1.0f - t;
-    int i;
+    int i, j;
 
     for (i = 0; i < 4; i++) {
-        out[i][0] = t * a[i][0] + s * b[i][0];
-        out[i][1] = t * a[i][1] + s * b[i][1];
-        out[i][2] = t * a[i][2] + s * b[i][2];
-        out[i][3] = t * a[i][3] + s * b[i][3];
+        for (j = 0; j < 4; j++) {
+            out[i][j] = t * a[i][j] + s * b[i][j];
+        }
     }
 }
 
@@ -694,13 +693,12 @@ void Mtx_Copy(Mtx dst, const Mtx src) {
 void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t)
 {
     float s = 1.0f - t;
-    int i;
+    int i, j;
 
     for (i = 0; i < 3; i++) {
-        out[i][0] = t * a[i][0] + s * b[i][0];
-        out[i][1] = t * a[i][1] + s * b[i][1];
-        out[i][2] = t * a[i][2] + s * b[i][2];
-        out[i][3] = t * a[i][3] + s * b[i][3];
+        for (j = 0; j < 4; j++) {
+            out[i][j] = t * a[i][j] + s * b[i][j];
+        }
     }
 }
 
