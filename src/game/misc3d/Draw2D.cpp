@@ -547,7 +547,10 @@ extern "C" {
 /* ASSUMED: the clock helpers the linker dropped. Their digit templates sit in
  * .rodata six before Draw2D_TimeRGBA's and one after it, so eight helpers were
  * defined here; only Draw2D_TimeRGBA is called. The names and the split by font
- * and colour are guesses that follow the text helpers. */
+ * and colour are guesses that follow the text helpers.
+ * The templates are Shift-JIS: \x81\x66 is the minutes mark ('), \x81\x68
+ * the seconds mark ("), \x81\x40 a full-width space in place of a leading
+ * zero, so the clock reads 01'23"456. */
 void Draw2D_TimeF0(int layer, unsigned int flags, float x, float y, float time) {
     struct Digits { int d[7]; };
     Digits init = {0};
