@@ -668,7 +668,9 @@ static inline void CoinFill(CoinSpawn *table, int mode)
          * beside the index and the spawn cursor.
          * natural: `Coin *c = &g_coinRows[i];` and c->pos.x = ... (12-27,
          * lane 2: CoinSystem_Init 74 lines off with g_coinRows[i].field, 179
-         * with a Coin pointer). */
+         * with a Coin pointer). Fable thread, 12-27: the loop written straight in
+ * CoinSystem_Init with g_coinRows[i] and table[i] and a nested table lookup
+ * is 36 lines off, mostly table and i swapping r30 and r29. */
         for (i = 0, offset = i; i < g_coinRowCount;
              ++cursor, offset += sizeof(Coin), ++i) {
             float height;
