@@ -33,7 +33,7 @@ ZProbe::ZProbe() {
     it->next = this;
 }
 
-extern "C" void GXPeekZ(unsigned short x, unsigned short y, unsigned int *z);
+#include <dolphin/gx/GXCpu2Efb.h>
 
 extern "C" void ZProbe_SampleAll(void) {
     ZProbe *p;

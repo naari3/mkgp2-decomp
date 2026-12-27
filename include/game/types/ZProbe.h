@@ -7,6 +7,7 @@
  * ones after the frame is drawn. clLensFlare holds one to tell whether its
  * light is hidden. */
 
+#include <dolphin/types.h>
 #ifdef __cplusplus
 #include "game/MemoryManager_Alloc.h"
 #endif
@@ -15,7 +16,7 @@ typedef struct ZProbe {
     unsigned char active;
     unsigned short x;
     unsigned short y;
-    unsigned int z;
+    u32 z; /* as GXPeekZ writes it */
     struct ZProbe *next;
 #ifdef __cplusplus
     ZProbe();
