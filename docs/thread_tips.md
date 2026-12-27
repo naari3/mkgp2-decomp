@@ -13917,3 +13917,23 @@ unchanged (try each one by itself).
   `jumptable_...`) of files you edited keep main's old numbers. main.dol
   still matches, so only `python3 -I tools/data_key_check.py` shows it;
   `--write` fixes the `FIX` lines it prints.
+
+## 12-27: class names in .rodata with no class in the binary
+
+FAllDisp.cpp began with a hand-written block of nine class names. They were
+the end of FaceEffect.cpp, the unit before it: clFaceNamidaITask and three
+children stand at the top of that source, unused, so the linker dropped their
+code, tables and records.
+- Why the names stay: a unit whose functions reach .rodata through the pool
+  base (`...rodata.0` in the object) keeps all of its .rodata. In a unit
+  without a pool the linker drops a name that only a dropped record refers to
+  (an object nothing refers to at all stays, for example the format strings of
+  a static function the compiler left out). So look for the owner among the
+  neighbours with a pool, in front of the names.
+- The order of the names gives the source: tables are written last referred
+  first, each with its own name and then those of the bases not named yet.
+  Searching generated sources (members in the base or in the children, slots
+  inline or not, factory function in front or behind) found it in about 6000
+  compiles; one form in the first 300 already had 33 of the 36 pairs right.
+- A unit deferred with `-inline deferred` puts classes at the top of the
+  source behind everything else.

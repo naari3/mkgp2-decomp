@@ -671,8 +671,7 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
 }
 
 /* ASSUMED: a memory report nothing calls (the linker drops it); only its
- * three format strings are left in the target, kept by "active:" renames in
- * tools/extab_user_renames.json. */
+ * three format strings are left in the target. */
 static void DebugLog_MemoryReport(int allKb, int maxKb, int blocks)
 {
     DebugPrintf("all alloc memory %d[kb]", allKb);

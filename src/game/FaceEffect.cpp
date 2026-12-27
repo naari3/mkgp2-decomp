@@ -2,9 +2,11 @@
  * 0x80230644..0x80231D4C: clFaceEffect, the reaction icon (tears, sweat,
  * pencil scribble, ...) drawn on a rival's face icon, plus the helper
  * functions that pick a player's emblem / name plate resources.
- * Owns .rodata 0x803DAF98..0x803DB630 and .data 0x804EE248..0x804EE398.
+ * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
  */
 #define FACEEFFECT_OWNER
+#define CLYTASK_EMIT_VTABLES
+#define CLCOUNTERS_INLINE_DTORS
 #include "game/FaceEffect.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"
@@ -33,6 +35,9 @@ extern "C" {
 #include "game/KartVariantBindings.h"
 #include "game/types/Sprite.h"
 #include "game/types/clNormal3D.h"
+#include "game/types/clYTaskInterface.h"
+#include "game/types/clCounters.h"
+#include <memory>
 
 extern "C" {
 #include "game/clNormal3D.h"
@@ -95,6 +100,82 @@ static const Vec2 kIconOffset[13] = {
     {0.0f, 0.0f}, /* CHARA_WALUIGI */
     {0.0f, 8.0f} /* CHARA_MAMETCH */
 };
+
+/* ASSUMED: clFaceNamidaITask and its three children, the tears of a rival's
+ * face icon (namida = tears), down to CreateFaceNamida. Nothing uses them, so
+ * the linker dropped their code and tables and none of the functions is in
+ * the target; only the class names are, at the end of this file's .rodata.
+ * What the names and their order do fix:
+ *   - the classes. clFaceNRightEye is followed by the one base not named yet,
+ *     clFaceNamidaITask; clCTaskInterface and clYTaskInterface are its bases.
+ *   - they stand at the top of the source: the functions are generated last to
+ *     first, and the names follow clFaceEffect's and the literals.
+ *   - the children come in the order Tears, LeftEye, RightEye, and a function
+ *     behind them creates them and expands the base constructor.
+ *   - the two counters are the base class's, the int counter first: only a
+ *     constructor that can throw there puts clCTaskInterface's table behind
+ *     the children's and in front of the counters'.
+ * Which slots the children override, the bodies and the member names are
+ * guesses. */
+class clFaceNamidaITask : public clCTaskInterface {
+public:
+    std::auto_ptr<clIntCounter> fade;
+    std::auto_ptr<clFloatCounter> slide;
+
+    clFaceNamidaITask(int id) : clCTaskInterface(id), fade(new clIntCounter), slide(new clFloatCounter) {}
+    virtual ~clFaceNamidaITask() {}
+    virtual void Finish();
+    virtual void Update();
+    virtual void Draw();
+};
+
+class clFaceNTears : public clFaceNamidaITask {
+public:
+    clFaceNTears(int id) : clFaceNamidaITask(id) {}
+    virtual void Update();
+    virtual void Draw();
+};
+
+class clFaceNLeftEye : public clFaceNamidaITask {
+public:
+    clFaceNLeftEye(int id) : clFaceNamidaITask(id) {}
+    virtual void Update();
+    virtual void Draw();
+};
+
+class clFaceNRightEye : public clFaceNamidaITask {
+public:
+    clFaceNRightEye(int id) : clFaceNamidaITask(id) {}
+    virtual void Update();
+    virtual void Draw();
+};
+
+void clFaceNamidaITask::Finish() {}
+void clFaceNamidaITask::Update() {}
+void clFaceNamidaITask::Draw() {}
+
+void clFaceNTears::Update() {}
+void clFaceNTears::Draw() {}
+
+void clFaceNLeftEye::Update() {}
+void clFaceNLeftEye::Draw() {}
+
+void clFaceNRightEye::Update() {}
+void clFaceNRightEye::Draw() {}
+
+enum { FACE_TEARS, FACE_LEFT_EYE, FACE_RIGHT_EYE };
+
+clFaceNamidaITask *CreateFaceNamida(int part, int id) {
+    switch (part) {
+    case FACE_TEARS:
+        return new clFaceNTears(id);
+    case FACE_LEFT_EYE:
+        return new clFaceNLeftEye(id);
+    case FACE_RIGHT_EYE:
+        return new clFaceNRightEye(id);
+    }
+    return 0;
+}
 
 struct EmblemRes {
     int score;
