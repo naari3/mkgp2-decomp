@@ -240,6 +240,8 @@ AISystem::~AISystem()
 /* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
 #include "game/EnemyParamAux.h"
 extern "C"{
+/* No unit defines it yet (unowned .sbss 0x806D1348); the race headers that
+ * need it each declare it. */
 extern int g_totalLaps;
 static inline void SetSpeed(struct clEnemyThink *ctrl, float min, float max) {
     ctrl->SetTargetSpeed(10.0f * (1000.0f * min), 10.0f * (1000.0f * max));

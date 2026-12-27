@@ -93,7 +93,6 @@ extern "C" {
 extern unsigned char g_roundItemChoices[3];
 clTimerDisp *g_timerDisp;
 #include "game/ItemTables.h"
-unsigned char ItemUnlock_Contains(int);
 #include "game/ItemUnlockGrid.h"
 #include "game/PlayerData.h"
 
@@ -326,10 +325,6 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
 /* ------------------------------------------------------------------ */
 
 #include "game/types/clFlowProcess.h"
-
-extern "C" {
-void SetSyncTarget(int);
-}
 
 #include "game/types/clFlowItem.h"
 #include "game/clFlow.h"
