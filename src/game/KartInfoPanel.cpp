@@ -41,7 +41,7 @@ static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned 
 }
 
 void KartInfoPanel::Draw() {
-    sprite.p->Draw();
+    sprite->Draw();
     if ((unsigned char)(g_kartInfoPanelEntries[kind].name >= 0) == 1) {
         DrawLabel(this, &name, 0xE0, 0x20, 0x20); /* red */
     }
@@ -76,18 +76,18 @@ void KartInfoPanel::SetItem(int item, unsigned char loadText) {
     v = Item_GetTier(item);
     if (v >= 0) {
         a = v + 0x17A3;
-        sprite.p->SetAnimParam(params[0], a);
+        sprite->SetAnimParam(params[0], a);
         params[0] = a;
     }
     v = Item_GetOverlayIcon(item);
     if (v >= 0) {
         a = v + 0x1E1D;
-        sprite.p->SetAnimParam(params[1], a);
+        sprite->SetAnimParam(params[1], a);
         params[1] = a;
     }
     if (Item_GetIconSprite(item, 0) >= 0) {
         a = (short)Item_GetIconSprite(item, 0);
-        sprite.p->SetAnimParam(params[2], a);
+        sprite->SetAnimParam(params[2], a);
         params[2] = a;
     }
     if (loadText) {
@@ -134,12 +134,12 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     y = 0.0f;
     sprite->SetPos(x, y);
     ResetAlpha(this);
-    t = sprite.p->GetTime();
+    t = sprite->GetTime();
     spr = sprite.p;
     spr->SetAnimTime(spr->GetLength());
     wmemset(name.buf, 0, 0x21);
     if (HasText(g_kartInfoPanelEntries[kind].name) == 1) {
-        if (sprite.p->Sample((int)g_kartInfoPanelEntries[kind].name, &pos) == 1) {
+        if (sprite->Sample((int)g_kartInfoPanelEntries[kind].name, &pos) == 1) {
             name.x = pos.x;
             name.y = pos.y;
         }
@@ -147,15 +147,15 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     for (i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
         if (HasText(g_kartInfoPanelEntries[kind].text[i]) == 1) {
-            if (sprite.p->Sample((int)g_kartInfoPanelEntries[kind].text[i], &pos) == 1) {
+            if (sprite->Sample((int)g_kartInfoPanelEntries[kind].text[i], &pos) == 1) {
                 subs[i].x = pos.x;
                 subs[i].y = pos.y;
             }
         }
     }
-    sprite.p->SetAnimParam(g_kartInfoPanelEntries[kind].name, 0x1ECD);
+    sprite->SetAnimParam(g_kartInfoPanelEntries[kind].name, 0x1ECD);
     for (int j = 0; j < 3; j++) {
-        sprite.p->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], 0x1ECD);
+        sprite->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], 0x1ECD);
     }
-    sprite.p->SetAnimTime(t);
+    sprite->SetAnimTime(t);
 }

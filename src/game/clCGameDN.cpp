@@ -950,7 +950,7 @@ void clCGameDN::HandlePhysics() {
             speed = car->GetDriver()->GetVelocityMagnitude();
         }
         steer = 0.0f;
-        heading = car->movement.p->yaw;
+        heading = car->movement->yaw;
         heading = WrapAngle(heading);
         if (g_reverseRoundFlag == 0) {
             if (heading <= 175.0f) {
