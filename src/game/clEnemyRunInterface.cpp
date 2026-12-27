@@ -199,7 +199,7 @@ clEnemyRunInterface::~clEnemyRunInterface() {
     owner = 0;
 }
 
-/* 0x801EFFA4..0x801F05A8 (was KartPhysics_UpdateSmoothing.cpp) */
+/* 0x801EFFA4..0x801F05A8 */
 /* Native reconstruction. */
 
 /* The world matrix reset: zero and one are loaded once and stored. */
@@ -281,7 +281,7 @@ void clEnemyRunInterface::UpdateSmoothing() {
 
 
 
-/* 0x801EED14..0x801EFFA4 (was KartPhysics_GroundedMovement.cpp) */
+/* 0x801EED14..0x801EFFA4 */
 /* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
 
 extern "C" {
@@ -642,7 +642,7 @@ void clEnemyRunInterface::GroundedMovement() {
 #undef Vec3_Lerp
 
 
-/* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
+/* 0x801EE7F0..0x801EECD8 */
 extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
@@ -849,7 +849,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
 
 
 
-/* 0x801EDFEC..0x801EE36C (was KartPhysics_ApplyCollisionForce.cpp) */
+/* 0x801EDFEC..0x801EE36C */
 
 
 extern "C" {
@@ -1129,7 +1129,7 @@ void clEnemyRunInterface::AlignToGround(struct Vec *position, struct PhysicsGrou
 
 
 
-/* 0x801ED0E8..0x801ED798 (was PhysicsState_WallCollisionCheck.cpp) */
+/* 0x801ED0E8..0x801ED798 */
 
 /* `v` is const itself, not only what it points at: the compiler then keeps the
  * loads in the order written here. */
@@ -1270,7 +1270,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
 
 
 
-/* 0x801ECB88..0x801ED0E8 (was PhysicsState_KartCollisionCheck.cpp) */
+/* 0x801ECB88..0x801ED0E8 */
 
 
 static inline void WrapHitDegrees(float &yaw)
@@ -1502,7 +1502,7 @@ void clEnemyRunInterface::PickRunChance() {
 
 }
 
-/* 0x801EC99C..0x801EC9AC (was PhysicsState.c) */
+/* 0x801EC99C..0x801EC9AC */
 extern "C" {
 /*
  * PhysicsState byte-field setters.
@@ -1519,7 +1519,7 @@ void clEnemyRunInterface::SetBrake(unsigned char value) {
 }
 }
 
-/* 0x801EC894..0x801EC99C (was clEnemyRunInterface::AccelInterpolate.c) */
+/* 0x801EC894..0x801EC99C */
 extern "C" {
 /* clEnemyRunInterface::AccelInterpolate: step minimumSpeed and maximumSpeed
  * toward the requested minSpeed/maxSpeed by at most ten times the kart's
@@ -1550,7 +1550,7 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
 
 }
 
-/* 0x801EC734..0x801EC894 (was clEnemyRunInterface::GetSpeed.c) */
+/* 0x801EC734..0x801EC894 */
 extern "C" {
 
 void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
