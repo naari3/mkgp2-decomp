@@ -289,16 +289,8 @@ extern DbgModel *g_drawManager;
 }
 
 
-static inline void SceneBase_Init(void *p)
-{
-    ((SceneHdr *)p)->vt = __vt__13clHidaka_base;
-}
 
 #define Pad0() InputMgr_GetPlayer(GetInputManager(), 0)
-static inline InputPlayer *Pad0_unused(void)
-{
-    return InputMgr_GetPlayer(GetInputManager(), 0);
-}
 
 #include "game/types/operator_new.h"
 

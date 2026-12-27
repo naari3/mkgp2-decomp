@@ -196,12 +196,6 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 void __assert(const char*, int, const char*);
 #include "sysdolphin/baselib/jobj.h"
 }
-static inline int ApplyCharaInput(clFlowChara* self, InputState* input)
-{
-    int previous = self->selection;
-    self->selection += input->dir;
-    return previous;
-}
 static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 {
     if (!joint) __assert("jobj.h", 0x47C, "jobj");

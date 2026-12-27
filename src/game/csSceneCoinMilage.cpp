@@ -164,9 +164,6 @@ static const float kDigitPositions[3][4] = {
     {375.0f, 328.0f, 286.0f, 244.0f},
 };
 
-static inline const ItemPose *ItemPoses() {
-    return kItemPoses;
-}
 
 static inline InputState *GetInput() {
     return g_pInputState == 0 ? (InputState *)0 : g_pInputState;

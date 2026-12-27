@@ -119,9 +119,6 @@ static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x308);
     Object_SetJObjRotationZ(s->modelA, j->rotate.z);
 }
-static inline void SetAlpha(clNormal3D *m, unsigned char alpha) {
-    Object_SetColorAlphaOnly(m, (float)alpha / 255.0f, 0);
-}
 void clKPThunder::Draw() {
     if (this->modelB == 0 || this->modelA == 0) return;
     for (int i=0; i<5; i++) {

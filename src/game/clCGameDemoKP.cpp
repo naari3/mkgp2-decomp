@@ -47,20 +47,7 @@ float g_demoKPEffectTexV;
 }
 
 #include "game/JObjInline.h"
-static inline void DemoJObjSetMtxDirty(HSD_JObj *jobj) {
-    if (jobj && !HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
 
-static inline void DemoJObjSetupMatrix(HSD_JObj *jobj) {
-    if (!jobj) {
-        return;
-    }
-    if (HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-}
 
 clCGameDemoKP::clCGameDemoKP() {
     first = 1;

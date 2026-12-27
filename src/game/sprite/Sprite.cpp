@@ -820,15 +820,6 @@ void SprSlot_SetPos(float x, float y) {
 
 
 
-static inline int IsSpecial(int id) {
-    int i;
-    for (i = 0; i < 24; i++) {
-        if (id == g_sprSlotSpecialIds[i]) {
-            return 1;
-        }
-    }
-    return 0;
-}
 
 void SprSlot_Create(int id, int layer, short a, short b, short c) {
     ResCtrl *rc;

@@ -38,10 +38,6 @@ struct Vec;
 #include "game/ItemObjectPool.h"
 const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
 
-static inline float LerpF(float a, float b, float t)
-{
-    return a * (1.0f - t) + b * t;
-}
 
 
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
