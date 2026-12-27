@@ -232,6 +232,8 @@ extern char g_dbgParticleUsed[500];
 #include "game/types/WGPipe.h"
 #include "game/types/ItemShowcase.h"
 
+/* The vertex writes below go to the FIFO by hand: GXPosition2f32 and the
+ * other GXVert.h inlines in their place change the code (12-27, lane 1). */
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 #include "game/types/TEXHeader.h"
