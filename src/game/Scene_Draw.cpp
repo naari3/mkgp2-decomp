@@ -1,7 +1,7 @@
 /* Draw the current flow object (MainGameLoop, FlowDispatcher). */
-#include "game/types/FlowObject.h"
+#include "game/types/clJobRunner.h"
 
-extern "C" void Scene_Draw(FlowObject *scene)
+extern "C" void Scene_Draw(clJobRunner *scene)
 {
     scene->Draw();
 }

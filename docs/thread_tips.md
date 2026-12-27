@@ -13783,4 +13783,6 @@ last (a std::vector<KeyGroup> helper here). It stays in clRsContinue.cpp.
 How to list such units: every section start in config/GNLJ82/splits.txt that
 is not 8-aligned and does not follow an autodata file. That gave
 PreloadItemResources.c + PreloadEffectResources.c too (one file since 12-27;
-its DATA_ALIGN4_TUS entry in configure.py is gone).
+its DATA_ALIGN4_TUS entry in configure.py is gone) and main.cpp (the scene
+table, main() and GameMode_TitleSelect.cpp: four files before 12-27). An 8-byte
+.sbss slot no file defined, next to such a file, was main.cpp's as well.

@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-struct FlowObject *clSpriteViewer_Create(void);
+struct clJobRunner *clSpriteViewer_Create(void);
 
 #ifdef __cplusplus
 }

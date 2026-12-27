@@ -4,13 +4,13 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/FlowObject.h"
+#include "game/types/clJobRunner.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void Scene_Draw(struct FlowObject *scene);
+void Scene_Draw(struct clJobRunner *scene);
 
 #ifdef __cplusplus
 }

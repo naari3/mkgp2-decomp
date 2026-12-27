@@ -957,26 +957,15 @@ game/HitMessageOverlay.cpp:
 	.sbss       start:0x806D1478 end:0x806D14A0
 	.sdata2     start:0x806D4E90 end:0x806D4EE8
 
-game/SceneTable.c:
-	.rodata     start:0x80328C08 end:0x80328D90
-	.sdata2     start:0x806D4EE8 end:0x806D4F34
-
-game/DemoFlow_ResetTwoFlags.c:
-	.text       start:0x800AC884 end:0x800AC894
-
-game/main.c:
-	extab       start:0x8000A150 end:0x8000A158
-	extabindex  start:0x800227E4 end:0x800227F0
-	.text       start:0x800AC894 end:0x800AC8FC
-
-game/GameMode_TitleSelect.cpp:
-	extab       start:0x8000A158 end:0x8000A1EC
-	extabindex  start:0x800227F0 end:0x80022868
-	.text       start:0x800AC8FC end:0x800ACD60
-	.rodata     start:0x80328D90 end:0x80328DD8
+game/main.cpp:
+	extab       start:0x8000A150 end:0x8000A1EC
+	extabindex  start:0x800227E4 end:0x80022868
+	.text       start:0x800AC884 end:0x800ACD60
+	.rodata     start:0x80328C08 end:0x80328DD8
 	.data       start:0x80419DF0 end:0x80419E50
 	.sdata      start:0x806CF290 end:0x806CF2B0
-	.sdata2     start:0x806D4F34 end:0x806D4F3C
+	.sbss       start:0x806D14A0 end:0x806D14A8
+	.sdata2     start:0x806D4EE8 end:0x806D4F3C
 
 game/clCGameWC.cpp:
 	extab       start:0x8000A1EC end:0x8000A37C

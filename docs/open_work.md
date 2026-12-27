@@ -330,8 +330,6 @@ KartPreview. Left there, with the reason:
   DrawEffect*Fx files; which one defines it is open.
 - Above 0x801D0000 (lane 1, 12-24 21:20Z): clEzNamCam2's 0x806D1960..0x806D1968 is a function-local static with its guard (done). CupRoundTable 0x806D1980..0x806D19A8 and clYokome's 0x806D1A00..0x806D1A28 (the singleton pointer, then its storage 0x20 further on): done 12-25 06:55Z, the storage is declared `__attribute__((aligned(32)))`; nothing fills the gap.
 - DbgMenu's .bss 0x80638068..0x80638300 (lane 1, 12-24 21:40Z): it follows g_dbgParticles, which DbgScene_InitAnimSlotArray.cpp (DbgMenu's own static initializer) defines, so that file is the place. Not done: the two palette sets are 0x50 and 0x54 apart while the PaletteSet the code reads is 0x14 bytes, so 0x3C bytes behind each are unaccounted for (a bigger type whose rest nothing reads, or objects nothing reads); defining only the three objects packs them.
-- DemoFlow_ResetTwoFlags .sbss 0x806D14A4 shares its 8-byte slot with
-  clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
   several users, owner not decided.
 - DbgMenu .bss 0x80638068..0x80638300 (g_dbgParticleUsed, the akabei and

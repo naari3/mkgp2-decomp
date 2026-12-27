@@ -2,7 +2,7 @@
 #ifndef GAME_TYPES_CLSEQENDING_H
 #define GAME_TYPES_CLSEQENDING_H
 
-/* One of the three game modes of GameMode_TitleSelect.cpp, which includes
+/* One of the three game modes of main.cpp, which includes
  * this file after its helpers (input_state, DEMOPuts, ...). Every function
  * here goes to this file's own .text under -sym on. */
 
@@ -47,7 +47,7 @@ struct clSeqEnding : clJobRunner {
     }
 };
 
-extern "C" clSeqEnding *GameMode_Ending_Ctor(void)
+extern "C" clJobRunner *GameMode_Ending_Ctor(void)
 {
     return new clSeqEnding;
 }

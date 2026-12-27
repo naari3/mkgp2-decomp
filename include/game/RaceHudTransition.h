@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-struct FlowObject *clResult_Create(void);
+struct clJobRunner *clResult_Create(void);
 
 #ifdef __cplusplus
 }

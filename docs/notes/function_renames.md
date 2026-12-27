@@ -3867,3 +3867,14 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 ### PreloadEffectResources.c joined to PreloadItemResources.c (2026-12-27)
 
 - PreloadEffectResources is in src/game/PreloadItemResources.c now.
+
+### main.cpp put back together (2026-12-27)
+
+- src/game/SceneTable.c, DemoFlow_ResetTwoFlags.c, main.c and
+  GameMode_TitleSelect.cpp are src/game/main.cpp now (C++; g_sceneDefs,
+  DemoFlow_ResetTwoFlags, main and the clTitle, clStageSelect and clSeqEnding
+  scenes). Its header is include/game/main.h.
+- class FlowObject is clJobRunner (the name in its RTTI);
+  include/game/types/FlowObject.h is gone, use game/types/clJobRunner.h.
+- FlowDispatcher_Dtor is `__dt__14FlowDispatcherFv`; main() calls it with
+  `delete`.
