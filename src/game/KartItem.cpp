@@ -350,7 +350,7 @@ int KartDriver::HandleStar(int buttons) {
     KARTITEM_ASSERT(this->itemResult >= 0);
     KARTITEM_ASSERT(this->starLocked <= 1);
     if (this->starLocked == 1) {
-        return;
+        return; /* no value, as in the target: `return 0;` does not match (12-27) */
     }
     if (Input_IsItemButtonPressed(buttons)) {
         UseItem(0, 0);
