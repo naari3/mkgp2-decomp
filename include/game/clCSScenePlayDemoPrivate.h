@@ -17,8 +17,11 @@
 
 #include "game/clsound/ClSound.h"
 
-// This caller passes the full integer alpha, before the callee narrows it.
-#define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
+/* DListUtil.h (through these headers) declares DebugDraw_ScreenFill with
+ * byte arguments; this caller passes the full integer alpha before the
+ * callee narrows it, so that declaration is renamed away here and the unit
+ * declares its own below. */
+#define DebugDraw_ScreenFill DebugDraw_ScreenFill_ByteArgs
 #include "game/DemoKartScene.h"
 #include "game/types/clItemBoxManager.h"
 #undef DebugDraw_ScreenFill
