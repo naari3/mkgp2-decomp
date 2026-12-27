@@ -191,10 +191,7 @@ struct InputManager;
 #include "game/Debug.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
-static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSlotMgr_Update(&position, &target); }
-#define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
+#include "game/byvalue/VfxSlotMgr_Update.h"
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"
 }
