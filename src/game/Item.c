@@ -744,6 +744,10 @@ static inline void *ItemHoming_FindTarget(Vec *scanOrigin, void *owner, float cu
     }
     return bestDriver;
 }
+/* fakematch (goto): both steering cases jump past the fallback to the
+ * shared tail. A small inline returning the angle (straight at the target,
+ * along the wall, else 0) changes the stack layout.
+ * natural: `adjustment = Item_HomingSteerAngle(item, currentYaw, scanEnabled);` */
 void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
 {
     Vec origin;
