@@ -48,7 +48,7 @@ extern "C" {
  * plain (its other users need that). */
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
 extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
-extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;
+extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamFlag;
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
@@ -121,7 +121,7 @@ public:
     virtual ~clEzTop();
     clEzTopInterface *scene;
     int cup, longRound, variant, reverse, startAnim, timer, enemyMax, randomItem;
-    int role, modeFlag, character, kart, menuId, mode, roundIndex, gate, enemyLevel;
+    int role, modeFlag, character, kart, menuId, mode, roundIndex, timerOn, enemyLevel;
     CreditHud *display;
 };
 
@@ -160,7 +160,7 @@ clEzTop::~clEzTop() {
     g_roundItemChoices[2] = g_ezTopDefaultItems[2];
     g_gameMode = mode;
     g_roundIndex = roundIndex;
-    g_rendererGateFlag = gate != 0;
+    g_raceTimerOn = timerOn != 0;
     SetKartVariant(kart);
     g_namCamFlag = 1;
     if (enemyLevel == 0) {
@@ -204,7 +204,7 @@ int clEzTop::Update() {
             g_ezTopDefaultItems[2] = scene->items[2];
             mode = scene->mode;
             roundIndex = scene->roundIndex;
-            gate = scene->gate;
+            timerOn = scene->timerOn;
             kart = scene->kart;
             enemyLevel = scene->enemyLevel;
             g_humanPlayerCount = g_ezTopDefaultItems[0];
@@ -242,7 +242,7 @@ clEzTop::clEzTop() {
     menuId = 43;
     mode = g_gameMode;
     roundIndex = g_roundIndex;
-    gate = g_rendererGateFlag;
+    timerOn = g_raceTimerOn;
     kart = g_kartVariant;
     if (kart < 0) {
         kart = 0;
@@ -302,7 +302,7 @@ clEzTopInterface::clEzTopInterface() {
     mode = g_gameMode;
     roundIndex = g_roundIndex;
     cc = g_ccClass;
-    gate = g_rendererGateFlag;
+    timerOn = g_raceTimerOn;
     kart = g_kartVariant;
     enemyLevel = 1;
     if (kart < 0) {
@@ -410,10 +410,10 @@ void clEzTopForText::Update() {
         break;
     case ROW_TIME_COUNT:
         if (pressed == 1) {
-            if (gate == 0) {
-                gate = 1;
+            if (timerOn == 0) {
+                timerOn = 1;
             } else {
-                gate = 0;
+                timerOn = 0;
             }
         }
         break;
@@ -584,7 +584,7 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 5, "kart type   : %02d : %s", this->kart, kEzKartTypeNames[this->kart]);
     OverlayText(2, 3, 6, "game mode   : %02d : %s", this->mode, kEzGameModeNames[this->mode]);
     OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", enemyMax, 7);
-    OverlayText(2, 3, 8, "time count  : %02d : %s", gate, kEzTimeCountNames[gate]);
+    OverlayText(2, 3, 8, "time count  : %02d : %s", timerOn, kEzTimeCountNames[timerOn]);
     OverlayText(2, 3, 9, "round       : %02d : Round %02d", roundIndex, roundIndex + 1);
     OverlayText(2, 3, 10, "class       : %02d : %s", cc, kEzClassNames[cc]);
     OverlayText(2, 3, 11, "jump type   : %02d : %s\n", jumpMode, kEzJumpTypeNames[jumpMode]);

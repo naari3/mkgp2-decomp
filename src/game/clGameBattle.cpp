@@ -42,8 +42,8 @@ typedef struct Vec VsVec;
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[4];
-static VsVec s_vsProj;
-static VsVec s_vsScissor;
+static VsVec s_vsCamEye;
+static VsVec s_vsCamInterest;
 
 /* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
@@ -1017,12 +1017,12 @@ int clGameBattle::Update()
         }
     }
 
-    scene->GetEyePosition(&s_vsProj);
-    scene->GetInterest(&s_vsScissor);
+    scene->GetEyePosition(&s_vsCamEye);
+    scene->GetInterest(&s_vsCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(s_vsProj, s_vsScissor);
+    VfxSlotMgr_Update(s_vsCamEye, s_vsCamInterest);
 
-    if (g_rendererGateFlag == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && g_raceTimeRemaining > 0.0f) {
         if (g_isCommHost == 1) {
             g_raceTimeRemaining -= 0.016666668f;
         } else {

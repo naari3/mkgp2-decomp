@@ -37,7 +37,7 @@ struct clScreenEffect *g_screenEffect;
  * order holds it, behind its own globals (see thread_tips, singleton pointers) */
 class clRankLog *g_rankLog;
 /* The two coin pickup sounds, played in turn. */
-int g_coinAlternatingSe[2] = { 7, 8 };
+int g_coinVoiceOffsets[2] = { 7, 8 };
 
 #include "game/KartAudioChannel.h"
 #include "game/WrapInRange.h"
@@ -2727,7 +2727,7 @@ void clCarObject::PlayCoinSE() { /* PlayCoinSE__11clCarObjectFv */
         g_coinSeAlternateInit = 1;
     }
     g_coinSeAlternate = WrapInRange(g_coinSeAlternate + 1, 0, 1);
-    KartAudioChannel_PlayVoice(this->audio.get(), g_coinAlternatingSe[g_coinSeAlternate]);
+    KartAudioChannel_PlayVoice(this->audio.get(), g_coinVoiceOffsets[g_coinSeAlternate]);
 }
 
 void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObjectFi */

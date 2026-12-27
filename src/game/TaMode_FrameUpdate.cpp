@@ -588,7 +588,7 @@ int clGameTimeAttack::Update()
     CObj_GetInterest(scene, &g_taCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_taCamEye, g_taCamInterest);
-    if (g_rendererGateFlag == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
+    if (g_raceTimerOn == 1 && IsRaceStarted() == 1 && !g_raceEnded && g_raceTimeRemaining > 0.0f) {
         g_raceTimeRemaining -= 0.016666668f;
         if (g_raceTimeRemaining <= 0.0f) {
             g_raceTimeRemaining = 0.0f;

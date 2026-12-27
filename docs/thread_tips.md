@@ -2587,7 +2587,7 @@ optimization_level 2/3, peephole.
 
 ## Small .sdata objects moved to their owners (12-18)
 
-`g_coinAlternatingSe` (CarObject_Head.c), `g_itemBoxBoundChannel`
+`g_coinVoiceOffsets` (CarObject_Head.c), `g_itemBoxBoundChannel`
 (clItemBox.cpp), `g_multiItemByCount` (ItemSelect.c, .data),
 `g_pcCourseCamCount` (ShadowBillboard.c), `g_soundDirLookahead` /
 `g_soundDirLastSegment` (CalcSoundDirection.c),

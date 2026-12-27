@@ -6,8 +6,8 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-float Jyugemu_Flag_Ctor_data_806CEFB8 = 1.0f;
-float Jyugemu_Flag_Ctor_data_806CEFBC = 120.0f;
+float g_jyugemuFlagAnimSpeed = 1.0f;
+float g_jyugemuFlagAnimEndFrame = 120.0f;
 #include "sysdolphin/baselib/debug.h"
 #include "game/KartItem.h"
 }
@@ -31,8 +31,8 @@ JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     if (n == 0) {
         return;
     }
-    clNormal3D_SetAnimLoop(n, 0.0f, 0, Jyugemu_Flag_Ctor_data_806CEFB8,
-                        0.0f, Jyugemu_Flag_Ctor_data_806CEFBC);
+    clNormal3D_SetAnimLoop(n, 0.0f, 0, g_jyugemuFlagAnimSpeed,
+                        0.0f, g_jyugemuFlagAnimEndFrame);
     this->scene = scene_;
     this->driver = 0;
 }

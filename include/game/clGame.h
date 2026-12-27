@@ -108,7 +108,7 @@ extern struct KartDriver *g_playerRenderObj;
 extern struct clShadow *g_raceCamera;
 extern int g_raceCounter;
 extern unsigned char g_raceEnded;
-extern unsigned char g_rendererGateFlag;
+extern unsigned char g_raceTimerOn;
 extern int g_reverseRoundFlag;
 extern int g_roundIndex;
 extern unsigned char g_roundItemChoices[3];

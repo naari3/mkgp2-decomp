@@ -15,7 +15,7 @@ struct Checkpoint163 { int pad0; float x, y, z; };
 
 extern "C" {
 extern int g_raceFrameCounterLo2digits, g_finalRacePosition, g_raceResultCode;
-extern unsigned char g_raceEnded, g_rendererGateFlag, g_finalLapBannerShown, g_lapChangePending;
+extern unsigned char g_raceEnded, g_raceTimerOn, g_finalLapBannerShown, g_lapChangePending;
 extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
 extern const float g_attractFadeFrames;
 extern const Vec demoZero1, demoZero2;

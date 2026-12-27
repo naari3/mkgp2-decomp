@@ -23,7 +23,7 @@ extern char g_debugTextBuffer[0x2010];
 extern unsigned char g_profilerBuf[0x2004];
 extern unsigned short sDeadCounterB[4];
 /* Eight bytes; only the first word is ever written. */
-unsigned int sDeadCounterA[2] = { 7, 0 };
+unsigned int g_overlayTextColor[2] = { 7, 0 };
 
 void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
@@ -55,7 +55,7 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
 /* The colour of the next OverlayText line (the sound queue view sets 4, 7
  * or 0); nothing reads it back in this build. */
 void OverlayText_SetColor(unsigned int color) {
-    sDeadCounterA[0] = color;
+    g_overlayTextColor[0] = color;
 }
 
 void Profiler_ResetWriteIndex(void) {
