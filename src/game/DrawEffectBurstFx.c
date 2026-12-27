@@ -41,12 +41,12 @@ void DrawEffect_Splatter_Update(DrawEffect *self)
     for (i = 0; i < 8; i++) {
         e = DrawEffect_SpawnDirect(DrawEffect_SparkDescend_Update);
         if (e != 0) {
-            yaw = 0.017453289f * Rand_RangeFloat((-20.0f), 20.0f) + base;
+            yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;
             GetSpawnPosition(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
             Vec2_RotateY(&e->pos, &e->pos, yaw);
             Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
             GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.5f, 1.5f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-60.0f), (-30.0f)));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, -30.0f));
             Vec2_RotateY(&e->vel, &e->vel, yaw);
         }
         base += 0.785398f;
@@ -174,9 +174,9 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self)
         if (self->timers[0] == 0) {
             e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartFlatBurst_Tick);
             if (e != 0) {
-                e->pos.x = Rand_RangeFloat((-20.0f), 20.0f);
+                e->pos.x = Rand_RangeFloat(-20.0f, 20.0f);
                 e->pos.y = Rand_RangeFloat(2.0f, 5.0f);
-                e->pos.z = Rand_RangeFloat((-2.0f), 2.0f);
+                e->pos.z = Rand_RangeFloat(-2.0f, 2.0f);
                 Vec3_Scale(8.0f, &e->pos, &e->pos);
                 Vec2_RotateY(&e->pos, &e->pos, self->rot.y);
                 Vec3_Add_DestFirst(&e->pos, &self->pos, &e->pos);
@@ -201,7 +201,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
         self->scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->scaled.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         self->state++;
     case 1:
         self->slot.alpha += 0.06666667f;
@@ -277,10 +277,10 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
         }
         self->scale = 0.2f;
         self->timers[0] = 0x78;
-        self->rot.x = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->rot.y = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        self->spin.x = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
-        self->spin.y = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        self->rot.x = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->rot.y = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        self->spin.x = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
+        self->spin.y = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->timers[0] == 0) {
@@ -295,7 +295,7 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
 
     self->rot.x = BuildOrientationFromYaw(self->rot.x + self->spin.x);
     self->rot.y = BuildOrientationFromYaw(self->rot.y + self->spin.y);
-    self->vel.y = (-0.2f) * FAbs_FloatAsDouble((float)cos(self->rot.x)) + (-0.05f);
+    self->vel.y = -0.2f * FAbs_FloatAsDouble((float)cos(self->rot.x)) + (-0.05f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     {
         Vec pos = self->pos;
@@ -355,7 +355,7 @@ void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
         self->sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
-        self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+        self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         if (self->variant == 0) {
             GetSpawnPosition(&self->slot.color, 0.6f, 0.6f, 0.7f);
             self->sparkle.base = Rand_RangeFloat(1.5f, 2.5f);

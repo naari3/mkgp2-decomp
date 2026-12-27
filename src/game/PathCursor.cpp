@@ -119,7 +119,7 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     int prev;
 
     if (path->points == 0) {
-        return (-1.0f);
+        return -1.0f;
     }
     point = PathCursor_Wrap(path, step);
     prev = PathCursor_Wrap(path, step - 1);
@@ -134,7 +134,7 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     Vec3_Normalize(&to, &to);
     dot = Vec3_Dot(&to, &dir);
     if (dot < 0.0f) {
-        return (-1.0f);
+        return -1.0f;
     }
     return dist * dot;
 }
@@ -160,7 +160,7 @@ int Waypoint_FindBestAhead(PathCursor *path, int start, int from, int to, float 
     }
     saved = path->cursor;
     step = from;
-    dist = (-1.0f);
+    dist = -1.0f;
     best = -1;
     path->cursor = start;
     for (; step <= to; step++) {
@@ -193,7 +193,7 @@ static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, f
     float dz;
 
     if (path->points == 0) {
-        return (-1.0f);
+        return -1.0f;
     }
     p = &path->points[path->cursor];
     dx = p->x - x;
@@ -211,7 +211,7 @@ static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, 
     float dz;
 
     if (path->points == 0) {
-        return (-1.0f);
+        return -1.0f;
     }
     p = &path->points[PathCursor_Wrap(path, step)];
     dx = p->x - x;

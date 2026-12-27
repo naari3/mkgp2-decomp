@@ -139,7 +139,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
             count = 8;
             break;
         }
-        yaw = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+        yaw = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         spread = 0.5f * speed;
         for (i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
@@ -149,7 +149,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
                 GetSpawnPosition(&self->vel, 0.0f, 0.0f,
                                  spread * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateY(&self->vel, &self->vel,
-                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat((-15.0f), 15.0f) + yaw));
+                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw));
                 TransformVelocity(&self->vel, m);
                 switch (strength) {
                 case 1:
@@ -202,7 +202,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
             count = 8;
             break;
         }
-        yaw2 = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+        yaw2 = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         spread2 = 0.5f * speed;
         for (i = 0; i < count; i++) {
             self = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
@@ -210,9 +210,9 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
                 Vec3_Copy(&self->pos, &p);
                 GetSpawnPosition(&self->vel, 0.0f, 0.0f,
                                  spread2 * Rand_RangeFloat(0.8f, 1.2f));
-                Vec2_RotateX(&self->vel, &self->vel, (-0.785398f));
+                Vec2_RotateX(&self->vel, &self->vel, -0.785398f);
                 Vec2_RotateY(&self->vel, &self->vel,
-                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat((-15.0f), 15.0f) + yaw2));
+                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw2));
                 TransformVelocity(&self->vel, m);
                 self->flags[0] = strength;
                 self->flags[1] = ground;
@@ -585,9 +585,9 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         self->slot.alpha = 1.0f;
         self->scaled.base = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
         self->scaled.grow = 1.0f;
-        self->offset.x = Rand_RangeFloat((-10.0f), 10.0f);
-        self->offset.y = (-5.0f);
-        self->offset.z = Rand_RangeFloat((-10.0f), 10.0f);
+        self->offset.x = Rand_RangeFloat(-10.0f, 10.0f);
+        self->offset.y = -5.0f;
+        self->offset.z = Rand_RangeFloat(-10.0f, 10.0f);
         self->timers[0] = Rand_RangeInt(5, 10);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -648,9 +648,9 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
             self->scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         }
         self->scaled.grow = 1.0f;
-        self->offset.x = Rand_RangeFloat((-10.0f), 10.0f);
-        self->offset.y = (-5.0f);
-        self->offset.z = Rand_RangeFloat((-10.0f), 10.0f);
+        self->offset.x = Rand_RangeFloat(-10.0f, 10.0f);
+        self->offset.y = -5.0f;
+        self->offset.z = Rand_RangeFloat(-10.0f, 10.0f);
         self->timers[0] = Rand_RangeInt(10, 40);
         self->state++;
     case DRAWEFFECT_STATE_RUN:

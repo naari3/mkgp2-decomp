@@ -194,9 +194,9 @@ unsigned char SpecialFaceNative::RaycastSegment(
     out->y = origin.y + offset.y;
     out->z = origin.z + offset.z;
     NormalizeFaceVector(offset);
-    offset.x *= (-2.0f);
-    offset.y *= (-2.0f);
-    offset.z *= (-2.0f);
+    offset.x *= -2.0f;
+    offset.y *= -2.0f;
+    offset.z *= -2.0f;
     out->x += offset.x;
     out->y += offset.y;
     out->z += offset.z;

@@ -259,11 +259,11 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= (-1.0f);
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= (-1.0f);
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= (-1.0f);
+        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= -1.0f;
         effect->pulse.yOffset = 0.0f;
-        effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
+        effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         ++effect->state;
         effect->step = 0;
     case 1:
@@ -294,9 +294,9 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f),
             Rand_RangeFloat(0.8f, 1.2f));
-        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= (-1.0f);
-        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= (-1.0f);
-        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= (-1.0f);
+        if (Rand_RangeIntMax(15) % 2) effect->offset.x *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->offset.y *= -1.0f;
+        if (Rand_RangeIntMax(15) % 2) effect->offset.z *= -1.0f;
         effect->twinkle.yOffset = 0.0f;
         ++effect->state;
     case 1:
@@ -322,9 +322,9 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         VfxSlot_BindResourceEx(&effect->slot, 0x7f, 0);
         effect->twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->twinkle.phase = 0.0f;
-        effect->pos.x += Rand_RangeFloat((-1.5f), 1.5f);
-        effect->pos.y += Rand_RangeFloat((-0.5f), 1.5f);
-        effect->pos.z += Rand_RangeFloat((-1.5f), 1.5f);
+        effect->pos.x += Rand_RangeFloat(-1.5f, 1.5f);
+        effect->pos.y += Rand_RangeFloat(-0.5f, 1.5f);
+        effect->pos.z += Rand_RangeFloat(-1.5f, 1.5f);
         if (effect->driver) {
             Vec translation;
             Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->driver));
@@ -384,8 +384,8 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
         }
         if (effect->flags[0] == 0) effect->piece.alpha = 0.0f;
         else effect->piece.alpha = 1.0f;
-        effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        effect->piece.spin = 0.017453289f * Rand_RangeFloat((-2.0f), 2.0f);
+        effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        effect->piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
         if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
         GetSpawnPosition(&effect->origin, 0.0f, 0.0f, 0.0f);
         effect->timers[0] = 15;
@@ -467,16 +467,16 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         }
         if (effect->flags[0]) effect->hitBurst.size *= 3.0f;
         effect->hitBurst.life = 1.0f;
-        effect->hitBurst.stretch = Rand_RangeFloat((-0.5f), 0.5f);
-        effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
-        effect->hitBurst.spin = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
+        effect->hitBurst.stretch = Rand_RangeFloat(-0.5f, 0.5f);
+        effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+        effect->hitBurst.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
         effect->timers[0] = 30;
         if (effect->driver) Mtx44_GetTranslation_RowMajor(&effect->offset, KartDriver_GetKartRootMtx(effect->driver));
         if (effect->item) {
             Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &effect->item->position);
-            Rand_RangeFloat((-5.0f), 5.0f);
-            Rand_RangeFloat((-5.0f), 5.0f);
-            Rand_RangeFloat((-5.0f), 5.0f);
+            Rand_RangeFloat(-5.0f, 5.0f);
+            Rand_RangeFloat(-5.0f, 5.0f);
+            Rand_RangeFloat(-5.0f, 5.0f);
             effect->hitBurst.homing = Rand_RangeFloat(0.5f, 1.5f);
         }
         ++effect->state;
@@ -490,7 +490,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
             return;
         }
     }
-    effect->vel.y += (-0.05f);
+    effect->vel.y += -0.05f;
     effect->vel.x *= 0.99f;
     effect->vel.z *= 0.99f;
     effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->hitBurst.spin);

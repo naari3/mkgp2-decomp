@@ -269,7 +269,7 @@ static inline unsigned char BootState_IsDue(void)
     BootTimer *timer = g_bootTimer;
     if ((float)((OSGetTick() - timer->lastTick) * 8 /
                 (*(unsigned int *)0x800000F8 / 4 / 125000)) /
-            1e+06f >= SAFE) {
+            1000000.0f >= SAFE) {
         return 1;
     }
     return 0;
@@ -395,7 +395,7 @@ extern "C" clCallback *SetActiveCamera(int idx, clCallback *hook) {
 }
 
 /* ASSUMED: a function the linker dropped. The file's pool has the profile
- * timer's constants (1e6f and the tick conversion double) in front of the
+ * timer's constants (1000000.0f and the tick conversion double) in front of the
  * 0.0f of BackupBuffer_InitAsTexture, and the first surviving function with
  * a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
  * function generated here explains that order; a dropped function leaves no

@@ -138,7 +138,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     g_hitMessageSwing += g_hitMessageSwingSpeed;
     if (g_hitMessageSwingSpeed > 0.0f) {
         if (g_hitMessageSwing > 8.0f) {
-            g_hitMessageSwingSpeed = (-1.0f);
+            g_hitMessageSwingSpeed = -1.0f;
         }
     } else if (g_hitMessageSwing < (-8.0f)) {
         g_hitMessageSwingSpeed = 1.0f;
@@ -189,7 +189,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
         off = 0.0f;
         c.resId = g_hitMessageRes;
         if (g_hitMessageScaleIndex == 1) {
-            off = (-10.0f);
+            off = -10.0f;
         }
         c.Show(450.0f, off + (36.0f + (34.0f - Tween_GetValue(g_hitMessageSlideTween))), 1.0f);
         c.SetScale(g_hitMessageScales[g_hitMessageScaleIndex]);
