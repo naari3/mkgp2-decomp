@@ -718,10 +718,7 @@ void clFlowCup::Draw() {
 }
 
 /* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
-#include "game/sprite/Sprite.h"
-#include "game/types/Sprite.h"
 extern "C" {
-#include "game/clGame.h"
 }
 
 /* Plain static helpers: each is generated on its own (in reverse source
@@ -840,7 +837,6 @@ unsigned char clFlowCup::TickSlot(int index) {
     return 1;
 }
 
-#include "game/types/PlayerData.h"
 /* Figure flow round availability, 801C64DC: which rounds of the cup page are
  * open. Under -inline deferred it is generated last, so it comes first in
  * .text. */

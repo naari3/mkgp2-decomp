@@ -309,10 +309,8 @@ static const ZoneDesc sRoadLongReverseZones[11] = {
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
 
-#include "game/types/ZoneVolume.h"
 
 
-#include "game/types/ZoneVisibility.h"
 
 inline Zone::Zone(const ZoneDesc *desc, int id) {
     next = 0;

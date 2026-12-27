@@ -152,7 +152,6 @@ extern "C" {
 #include "game/SpriteGroupCreate.h"
 }
 
-#include "game/types/InputState.h"
 
 
 #include "game/types/clFlowProcess.h"
@@ -176,7 +175,6 @@ extern "C" {
 #include "game/types/clFlowChara.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clCSOrgKartModel.h"
-#include "game/types/Sprite.h"
 #include "game/types/HSD_JObj.h"
 
 #include "game/clRom.h"

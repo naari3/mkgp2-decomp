@@ -34,7 +34,6 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
 #include "game/clsound/ClSound.h"
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
-#include "game/types/ClStream.h"
 ClStream g_ClStreams[5];
 unsigned char g_ClStream_Initialized;
 unsigned char g_clStreamAttractMode;

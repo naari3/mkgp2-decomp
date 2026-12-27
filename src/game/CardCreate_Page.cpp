@@ -993,7 +993,6 @@ extern "C"{
 /* ==== BackupMemoryInitialize_Page (0x80066E10) ==== */
 extern "C"{
 
-#include "game/Backup.h"
 }
 
 
@@ -1045,7 +1044,6 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 /* ==== OperationTime_Page (0x8006A160) ==== */
 extern "C"{
 
-#include "game/Backup.h"
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
@@ -1244,7 +1242,6 @@ extern "C"{
 extern "C"{
 
 extern Sprite *g_testModeSprite;
-#include "game/BootDispatcher.h"
 #include "game/NamCam.h"
 }
 class CameraImage {
@@ -1347,7 +1344,6 @@ static inline unsigned char MonitorTest_IsSettled(void)
 
 extern "C"{
 
-#include "game/Backup.h"
 #include "game/PCBCheck.h"
 }
 static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)

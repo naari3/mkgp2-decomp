@@ -180,7 +180,6 @@ static inline int IsAsciiKeyboard() {
 #include "game/GetLangText.h"
 extern "C" unsigned char card_is_ejected();
 inline TextManager::~TextManager() {}
-#include "game/clMnBackTask.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/clMnCardT01.h"

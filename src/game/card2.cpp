@@ -333,13 +333,10 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/RoundResult.h"
 
-#include "game/PlayerDataProgressPrivate.h"
 
-#include "game/PlayerDataProgressPrivate.h"
 
 #include "game/types/text_word.h"
 
-#include "game/PlayerDataProgressPrivate.h"
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
 
@@ -378,7 +375,6 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     return all;
 }
 
-#include "game/PlayerDataProgressPrivate.h"
 /* Same test as RankReached above without the unsigned index of the class
  * row; the two readers were compiled from different spellings. */
 static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
@@ -462,7 +458,6 @@ static inline int RollRareItem(void) {
 
 
 
-#include "game/types/PlayerData.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */

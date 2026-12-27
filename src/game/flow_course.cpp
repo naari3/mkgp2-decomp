@@ -92,7 +92,6 @@ namespace course_update {
 
 typedef course_rows::RowLayout CourseLayout;
 struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
-#include "game/types/CourseSelectEntry.h"
 #include "game/types/clInputInterface.h"
 /* Shared constant pool, 8039B990..8039BF3C. The leading three scales and
  * eighteen seven-key XY curves are also read by the course slot helpers.
@@ -168,7 +167,6 @@ extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int, int);
-#include "game/InputMgr.h"
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);

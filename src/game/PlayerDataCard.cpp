@@ -67,7 +67,6 @@ static inline u8 AllCupsCleared(PlayerData *p, int cc) {
 #include "game/types/size_t.h"
 typedef unsigned char u8;
 #include "game/types/Bitpack.h"
-#include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
 #include "util/bitpack.h"
@@ -89,9 +88,7 @@ u8 card_unpack(PlayerData *, void *, u8);
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-#include "game/types/PlayerData.h"
 
-#include "game/types/Bitpack.h"
 
 
 /* The functions, written last first: with -inline deferred the compiler

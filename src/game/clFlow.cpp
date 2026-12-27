@@ -85,9 +85,7 @@ extern "C" clFlow *clFlow_Create(void) {
 }
 
 extern "C" {
-#include "game/types/CourseSelectEntry.h"
 
-#include "game/types/CupCourseEntry.h"
 
 extern CourseSelectEntry g_courseSelectEntries[];
 extern CupCourseEntry g_cupCourseEntries[][8];
@@ -417,7 +415,6 @@ C_REGION_BEGIN
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
 C_REGION_END
-#include "game/FlowScene.h"
 #include "game/SpritePairOwner.h"
 extern "C"{
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
@@ -651,8 +648,6 @@ C_REGION_BEGIN
 
 /* ==== clFlow::Draw (0x801B8BD8) ==== */
 C_REGION_END
-#include "game/FlowScene.h"
-#include "game/SpritePairOwner.h"
 void clFlow::Draw() {
     if (g_flowBgSprite) g_flowBgSprite->Draw();
     if (g_flowBannerSprite) g_flowBannerSprite->Draw();
@@ -1062,7 +1057,6 @@ int FlowTimer_UpdateDigits(void) {
 
 C_REGION_END
 
-#include "game/SpritePairOwner.h"
 
 
 extern "C" void FlowCoinDisplay_Show(int player) {

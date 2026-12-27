@@ -491,7 +491,6 @@ extern const char *g_attractKindNames[15] = {
 
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
-#include "game/types/List.h"
 
 extern "C" {
 #include "game/clCSPartsPlayDemo.h"
@@ -999,7 +998,6 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
 #include "game/types/CourseEnvironment.h"
 
 #include "game/types/clShadow.h"
-#include "game/BootDispatcher.h"
 
 class clCSPartsSales2 : public clCSSceneAttract::clTaskInterface {
 public:

@@ -10,7 +10,6 @@
 extern "C" {
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
-#include "game/types/NokoNoko.h"
 #include "game/types/Quad.h"
 #include "game/types/SpawnRow.h"
 
@@ -594,7 +593,6 @@ void NokoNoko_Shutdown(void) {
 } /* extern "C" */
 /* Observed allocation sizes; external constructors own unobserved fields.
  * Automatic new-expression cleanup replaces the old manual exception tables. */
-#include "game/types/SpawnRow.h"
 extern "C" {
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];
