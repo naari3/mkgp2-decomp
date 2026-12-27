@@ -1,3 +1,4 @@
+/* clWCSnow (0x80197130..0x80197F24): the falling snow particles. */
 // clWCSnow: compiler-emitted RTTI and virtual table, deferred function order.
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"

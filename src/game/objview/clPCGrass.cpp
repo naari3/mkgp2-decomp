@@ -1,3 +1,4 @@
+/* clPCGrass (0x8018D068..0x8018D64C): the PC course's grass. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/JObjTree.h"
 #include "game/types/clMapEffectParts.h"
