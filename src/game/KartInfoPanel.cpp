@@ -24,7 +24,7 @@ struct SpritePtr {
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
 const KartInfoEntry g_kartInfoPanelEntries[] = {
-    { 415, { 6052, 7709, 5049 }, 7885, { 7887, 7889, 7891 } },
+    { 0x19F, { 0x17A4, 0x1E1D, 0x13B9 }, RES_BLANK, { 0x1ECF, 0x1ED1, 0x1ED3 } },
 };
 
 static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned char r, unsigned char g,
