@@ -45,8 +45,6 @@ int isEnglishVersion(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern float g_flashUpAngle;
-extern signed char g_flashUpAngleInit;
 extern unsigned char g_memoryManagerReady;
 #ifdef __cplusplus
 }

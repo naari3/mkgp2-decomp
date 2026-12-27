@@ -313,7 +313,7 @@ void clFlowNamcam::Draw() {
     dw = g_backupData.namCamOffsetX;
     dh = g_backupData.namCamOffsetY;
     if (skip == 0) {
-        FlashFadeOverlay_Draw(namcam, 98.0f, 2.0f,
+        namcam->Draw(98.0f, 2.0f,
                               542.0f, 286.0f, dw, dh);
     }
     for (i = 0; i < 0xb; i++) {

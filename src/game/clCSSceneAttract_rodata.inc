@@ -17,7 +17,7 @@ struct RaceKartDescR {
     unsigned char f9;
 };
 /* The tables of three shared headers, which nothing reads. */
-#include "game/shared_unused_vecs.h"
+#include "game/types/NamCamCapture.h"
 #include "game/speed_curves.h"
 #include "game/shared_param_table.h"
 extern "C" {

@@ -13961,3 +13961,32 @@ code, tables and records.
   VObj) gives the place of clMenuInput's weak tables. The callees of a
   function are asked for from the last to the first, so the first statement
   of the constructor comes after the scenes it creates below.
+
+## Constants nobody seems to use can name the inline function they came from (12-27 20:40Z, fable thread)
+
+clCSSceneAttract.cpp had a FAKEMATCH that only placed seven constants (320,
+100, 1000, 640, 480, 90, 16) between clCSPartsNamcam2::Draw and Update. What
+the seven are was one search away: list, for every function of the game, the
+.sdata2 floats it reads, and look for the function that has them all. Exactly
+one did, FlashFadeOverlay_Draw, which clCSPartsNamcam2::Draw calls. So it was
+an inline member of a shared header (NamCamCapture::Draw), too big to be
+expanded: every unit that calls it writes a weak copy and the linker keeps
+the first (CardCreate_Page.cpp's). The same member explains:
+
+- the 36 bytes (0, 0, -300 and two zero vectors) in the .rodata of four units,
+  which we had as `sSharedUnusedVecs`: a function's `Vec v = {...}` templates
+  are written when the function is read, in every unit that includes the
+  header, used or not;
+- the angle and its guard at the head of BootDispatcher.cpp's .sbss: a static
+  local of an inline function is written in every including unit too, and the
+  linker keeps the first unit's. In an inline function CodeWarrior gives a
+  float static a guard byte even when its value is a constant.
+
+A callee that stays a call although it is inline has an estimate over 512
+(tools/inltrace.py). Here it was 507 without two things that leave no code:
+`GXEnd()` after the vertices, and MSL's inline cosf / sinf, whose expansion is
+the `(float)cos((float)x)` we had written out.
+
+Where to look next with this: other small vectors or statics that "nothing
+reads" at the place of a header (`sUnusedZero` behind the speed curves in
+FaceEffect.cpp and clCSSceneAttract.cpp), and pool-order stand-ins.

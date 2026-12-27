@@ -1166,7 +1166,7 @@ inline SprInst::~SprInst() {}
 inline void clCSPartsNamcam::Draw() {
     SpriteHandle_DrawSingleLayer(0);
     if (cam != 0) {
-        FlashFadeOverlay_Draw(cam, 145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData.namCamOffsetX, (float)g_backupData.namCamOffsetY);
+        cam->Draw(145.0f, 20.0f, 465.0f, 260.0f, (float)g_backupData.namCamOffsetX, (float)g_backupData.namCamOffsetY);
     }
     SpriteHandle_DrawSingleLayer(1);
     if (alpha > 0.0f) {
@@ -3247,23 +3247,10 @@ void clCSPartsNamcam2::Update() {
         c.DrawOnce(7);
     }
 }
-/* Fakematch: the target pool holds 320, 100, 1000, 640, 480, 90, 16 between
- * the constants of clCSPartsNamcam2::Draw and Update (codegen runs last
- * function first), so a function the linker dropped stood here. Its body is
- * unknown; this one only places the constants in that order. */
-extern "C" void clCSPartsNamcam2_DroppedFunc(float *o) {
-    o[0] = 320.0f;
-    o[1] = 100.0f;
-    o[2] = 1000.0f;
-    o[3] = 640.0f;
-    o[4] = 480.0f;
-    o[5] = 90.0f;
-    o[6] = 16.0f;
-}
 void clCSPartsNamcam2::Draw() {
     SpriteHandle_DrawSingleLayer(0);
     if (cam != 0) {
-        FlashFadeOverlay_Draw(cam, 99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData.namCamOffsetX, (float)g_backupData.namCamOffsetY);
+        cam->Draw(99.0f, 3.0f, 539.0f, 285.0f, (float)g_backupData.namCamOffsetX, (float)g_backupData.namCamOffsetY);
     }
     SpriteHandle_DrawSingleLayer(4);
     SpriteHandle_DrawSingleLayer(5);
