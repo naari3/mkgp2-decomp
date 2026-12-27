@@ -57,7 +57,7 @@ unsigned char CardPrintJob_KickFontTransfer(void);
 unsigned char Sci2Card_PrintReceipt_PollState(void);
 void Sci2Card_FlagReceiptTestEnable(void);
 #ifdef __cplusplus
-unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char retry);
+unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char testPrint);
 #endif
 
 #ifdef __cplusplus

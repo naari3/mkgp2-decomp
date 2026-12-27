@@ -185,7 +185,7 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
  * PathManager_RefreshFinishPositions @ 0x8003B668 (size 0x5C).
  *
  * For each of the 8 path entries that is on a node (node >= 0), stores
- * KartItem_GetOrAssignId of its kart as the entry's rank.
+ * KartDriver_RecordRank of its kart as the entry's rank.
  *
  * Singleton dtk reversed-extab group `auto_PathManager_RefreshF_text` — the
  * function has an extab/extabindex entry (Large Frame: Yes / Saved GPR
@@ -203,7 +203,7 @@ extern "C++" void PathManager::RefreshFinishPositions()
     playerIdx = 0;
     do {
         if (entries[playerIdx].node >= 0) {
-            entries[playerIdx].rank = KartItem_GetOrAssignId(entries[playerIdx].kart);
+            entries[playerIdx].rank = KartDriver_RecordRank(entries[playerIdx].kart);
         }
         playerIdx++;
     } while (playerIdx < 8);
@@ -414,12 +414,12 @@ int PathManager_UpdateAll(UpdateManager *self)
                 e->lap++;
                 if (g_gameMode == GAMEMODE_VS && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,(signed char)e->lap);
                 if (e->lap >= g_totalLaps) {
-                    if (!g_playDemoActive) e->rank = KartMovement_CalcFinishPosition(e->kart,1);
+                    if (!g_playDemoActive) e->rank = KartDriver_RecordFinishRank(e->kart,1);
                     if (e->kart->rank == 0) KartMovement_ResetOnGoal(e->kart);
                     else KartMovement_ResetOnTimeout(e->kart);
                     if (e->item && !e->kart->localPlayer) {
                         e->item->OnFallOff();
-                        CoinJumpFlasher_SetArmed(e->item,0);
+                        CarObject_SetIsPlayer(e->item,0);
                         e->item->PlayCoinResultSE(e->rank);
                     }
                     KartItem_SetGoalReached(e->kart,1);
@@ -492,7 +492,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                     if (rank < e->rank) e->rankImproved = 1; else e->rankImproved = 0;
                     e->rank = rank;
                     e->kart->rank = rank;
-                } else if (g_playDemoActive) e->rank = KartMovement_CalcFinishPosition(e->kart,1);
+                } else if (g_playDemoActive) e->rank = KartDriver_RecordFinishRank(e->kart,1);
             }
         }
     }

@@ -78,7 +78,7 @@ double asin(double x);
 void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);
 clDrawManager *DrawManager_GetOrCreate(void);
-void DMAChannelManager_Init(void);
+void SceneDrawList_Init(void);
 void ClRomTable_ClearPaths(void);
 #include "game/ItemObjectManager.h"
 void VfxSlotMgr_Init(void);
@@ -97,7 +97,7 @@ void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
 void KartDriver_RenderTimed(KartDriver *driver, int mode, int context);
 int RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
-void VisualEffectHolder_Dtor(TornadoEffect *t, int del);
+void TornadoEffect_Dtor(TornadoEffect *t, int del);
 void DrawEffect_TickAndCull(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec eye, Vec target);
@@ -129,7 +129,7 @@ static inline void DemoScene_InitManagers(void)
 {
     SetResourceLoadingFlag(0);
     DrawManager_GetOrCreate();
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

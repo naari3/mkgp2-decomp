@@ -18,7 +18,7 @@ struct KartAudioChannel {
     /* 0x014 */ float loopLevel;   /* ramps to loopTarget by 0.1; above 0 plays the loop, also its pitch */
     /* 0x018 */ unsigned char loopPlaying;
     /* 0x019 */ unsigned char pad_019[0x3];
-    /* 0x01C */ float engineTarget;  /* engine SE (0x50) level: SoundCtrl_SetVolume */
+    /* 0x01C */ float engineTarget;  /* engine SE (0x50) level: KartAudioChannel_SetEngineVolume */
     /* 0x020 */ float engineLevel;   /* ramps to engineTarget by 0.1; the engine pitch */
     /* 0x024 */ int mode;  /* also: state */
     /* 0x028 */ int pendingStopSE;  /* the voice dispatchers reset it to -1 */
@@ -26,7 +26,7 @@ struct KartAudioChannel {
     /* 0x030 */ int skidState;  /* also: jumpKind */
     /* 0x034 */ int surfaceSE;
 #ifdef __cplusplus
-    /* KartAudioChannel_Init / AudioChannel_DtorWithSeStop. */
+    /* KartAudioChannel_Init / KartAudioChannel_Dtor. */
     KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx);
     ~KartAudioChannel();
 #endif

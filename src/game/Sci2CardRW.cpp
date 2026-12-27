@@ -155,7 +155,7 @@ unsigned char g_cardEjected;
 unsigned char g_abortReceiptPending;
 unsigned char g_registerReceiptPending;
 unsigned char g_cardCmdBusy;
-unsigned char g_cardReceiptRetry;
+unsigned char g_cardReceiptTestPrint;
 Stopwatch g_cardSaveStartTick;
 unsigned char g_cardTrackBuf[0x48];
 char g_receiptNumberText[7];
@@ -188,7 +188,7 @@ static inline void Command_Finish(int result)
 {
     g_cardCmdBusy = 0;
     g_cardPrintErrorCode = result;
-    g_cardReceiptRetry = 0;
+    g_cardReceiptTestPrint = 0;
 }
 
 /* Remembers across a power cycle that the printer needs a test. */
@@ -259,7 +259,7 @@ static inline unsigned char Receipt_IsDone(int line)
 static inline void Receipt_BuildLine(int line)
 {
     int next;
-    if (g_cardReceiptRetry == 0) {
+    if (g_cardReceiptTestPrint == 0) {
         next = Sci2Card_BuildScoreReceiptLine(line);
     } else {
         next = Sci2Card_BuildTestReceiptLine(line);
@@ -620,7 +620,7 @@ unsigned char card_eject_state_machine(void)
         } else if (card->IsIdleOrExhausted() == 1) {
             if (!card->IsReplyOk()) {
                 if (--g_cardEjectRetriesLeft[0] > 0) {
-                    g_cardReceiptRetry = 0;
+                    g_cardReceiptTestPrint = 0;
                     card_eject_init();
                     return 0;
                 }
@@ -637,7 +637,7 @@ unsigned char card_eject_state_machine(void)
     } else if (card->IsIdleOrExhausted() == 1) {
         if (!card->IsReplyOk()) {
             if (--g_cardEjectRetriesLeft[0] > 0) {
-                g_cardReceiptRetry = 0;
+                g_cardReceiptTestPrint = 0;
                 card_eject_init();
                 return 0;
             }
@@ -646,7 +646,7 @@ unsigned char card_eject_state_machine(void)
         }
         if (card->IsCardInside() == 1) {
             g_cardEjected = 0;
-            g_cardReceiptRetry = 0;
+            g_cardReceiptTestPrint = 0;
             card_eject_init();
             return 0;
         }
@@ -1414,9 +1414,9 @@ int Sci2Card_BuildTestReceiptLine(int line)
 }
 
 /* start a receipt print job of the given mode. */
-unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char retry)
+unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char testPrint)
 {
-    g_cardReceiptRetry = retry;
+    g_cardReceiptTestPrint = testPrint;
     if (!CardRw_IsOn()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;

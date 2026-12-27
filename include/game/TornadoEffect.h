@@ -10,8 +10,8 @@ struct TornadoEffect;
 extern "C" {
 #endif
 
-void KartBody_SetWarpTransitFlag(struct TornadoEffect *e, unsigned char on);
-void TireEffect_ResetSpin(struct TornadoEffect *t, float a, float b);
+void TornadoEffect_SetWarpTransit(struct TornadoEffect *e, unsigned char on);
+void TornadoEffect_ResetTireStrength(struct TornadoEffect *t, float a, float b);
 void TornadoEffect_ApplyItemVisual_Compact(struct TornadoEffect *fx, int, int);
 void TornadoEffect_ApplyItemVisual_Primary(struct TornadoEffect *fx, int);
 void TornadoEffect_ApplyItemVisual_Secondary(struct TornadoEffect *fx, int itemId, int flag);
@@ -23,8 +23,8 @@ void TornadoEffect_SuppressTireEffect(struct TornadoEffect *t);
 void TornadoEffect_SetTireStrengthAndRate(struct TornadoEffect *obj, float a, float b);
 void TornadoEffect_SubmitRender(struct TornadoEffect *fx);
 void TornadoEffect_Tick(struct TornadoEffect *obj, int score);
-void TornadoEffect_SetMatrixRow0_5c(struct TornadoEffect *e, float x, float y, float z);
-void TornadoEffect_SetColorY(struct TornadoEffect *e, float y);
+void TornadoEffect_SetMatrixRow(struct TornadoEffect *e, float x, float y, float z);
+void TornadoEffect_SetSquashY(struct TornadoEffect *e, float y);
 void TornadoEffect_SetSecondaryVisualState(struct TornadoEffect *e, int v, unsigned char reset);
 void TornadoEffect_SetSpinAngle(struct TornadoEffect *e, float v);
 void TornadoEffect_SetSteer(struct TornadoEffect *e, float v);

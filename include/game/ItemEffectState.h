@@ -11,9 +11,9 @@
 extern "C" {
 #endif
 
-struct RearTarget *ItemEffectMgr_GetPickedSlot(struct RearTargetPicker *self);
-int ItemEffectMgr_TickPickLowestTimer(struct RearTargetPicker *self);
-void ItemEffectState_Init(struct RearTargetPicker *self, int type);
+struct RearTarget *RearTargetPicker_GetTarget(struct RearTargetPicker *self);
+int RearTargetPicker_PickNearest(struct RearTargetPicker *self);
+void RearTargetPicker_Init(struct RearTargetPicker *self, int type);
 
 #ifdef __cplusplus
 }

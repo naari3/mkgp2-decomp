@@ -10,8 +10,8 @@ enum {
 #ifdef __cplusplus
 extern "C" {
 #endif
-int InputCmd_GetGlobalConfig(void);
-void InputCmd_SetGlobalConfig(int jumpMode);
+int InputCmd_GetJumpMode(void);
+void InputCmd_SetJumpMode(int jumpMode);
 #ifdef __cplusplus
 }
 #endif

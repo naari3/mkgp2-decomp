@@ -198,7 +198,7 @@ void VSMode_Init(void* self_)
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     TransitionEffect_GetOrCreate();
     ProcessSystemTick("clScreenEffect::create()");
     self->environment = new CourseEnvironment;
@@ -651,7 +651,7 @@ int clGameBattle::Update()
 
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
-        CoinJumpFlasher_Toggle(GetPlayerCarObject());
+        CarObject_ToggleCoinJump(GetPlayerCarObject());
     }
 
     for (int i = 0; i < 4; i++) {
@@ -1062,11 +1062,11 @@ int clGameBattle::Update()
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             if (g_finalLapCoinJumpEnabled == 1) {
-                CoinJumpFlasher_Toggle(GetPlayerCarObject());
+                CarObject_ToggleCoinJump(GetPlayerCarObject());
             }
             g_hitMessageEnabled = 0;
             g_carObjects[g_vsMyPcb]->OnFallOff();
-            CoinJumpFlasher_SetArmed(g_carObjects[g_vsMyPcb], 0);
+            CarObject_SetIsPlayer(g_carObjects[g_vsMyPcb], 0);
             g_itemSelects[g_vsMyPcb]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition, g_bestLapTime,

@@ -278,7 +278,7 @@ clGameSingle::clGameSingle()
     VoiceSystem_Init();
     ProcessSystemTick("OK clLiveInit()");
     SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     heap = HeapStats_DumpForTag("clLightManager::init()", 0);
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
@@ -649,7 +649,7 @@ int clGameSingle::Update()
     g_carObjects[0]->FrameUpdate(held);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, steer);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
-        CoinJumpFlasher_Toggle(g_carObjects[0]);
+        CarObject_ToggleCoinJump(g_carObjects[0]);
     }
     RankingMgr_UpdatePositions(this->ai);
 
@@ -735,11 +735,11 @@ int clGameSingle::Update()
             clRankLog *stats;
 
             if (g_finalLapCoinJumpEnabled == 1) {
-                CoinJumpFlasher_Toggle(g_carObjects[0]);
+                CarObject_ToggleCoinJump(g_carObjects[0]);
             }
             g_hitMessageEnabled = 0;
             g_carObjects[0]->OnFallOff();
-            CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
+            CarObject_SetIsPlayer(g_carObjects[0], 0);
             g_itemSelects[0]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(g_playerKartSlot), g_finalRacePosition, g_bestLapTime,
@@ -836,8 +836,8 @@ void clGameSingle::Draw()
         for (i = 0; i < 8; i++) {
             KartDriver *kart = RaceSlot_GetDriverPtr(i);
             if (kart != 0) {
-                KartItem_TriggerStateAction(kart);
-                KartItem_IsAtStartSlot(kart);
+                KartItem_UpdateHomingMarker(kart);
+                KartItem_DrawHomingMarker(kart);
             }
         }
         g_carObjects[0]->Render(0);

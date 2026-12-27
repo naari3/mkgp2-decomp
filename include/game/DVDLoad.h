@@ -38,7 +38,7 @@ int DVDLoad_WaitIfSamePage(unsigned int offset);
 extern "C" {
 #endif
 
-void DVDLoad_AsyncStop(void);
+void TevStageHook_End(void);
 float DVDLoad_GetLastReadSec(void);
 float DVDLoad_GetMaxReadSec(void);
 

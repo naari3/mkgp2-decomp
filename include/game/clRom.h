@@ -38,7 +38,7 @@ extern "C" {
 #endif
 
 struct HSD_JObj *JObj_GetChild(struct HSD_JObj *self);
-void Object_ReleaseAnimResource_Impl(struct clRom *p);
+void clRom_TakeArchiveData(struct clRom *p);
 
 #ifdef __cplusplus
 }
@@ -55,7 +55,7 @@ extern "C" {
 #endif
 
 int Collision_RegisterSpecialFaces(void);
-unsigned int clRom_GetActiveCount(void);
+unsigned int clRom_GetPeakCount(void);
 
 #ifdef __cplusplus
 }

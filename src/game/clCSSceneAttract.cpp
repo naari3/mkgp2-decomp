@@ -1418,7 +1418,7 @@ inline void clCSPartsExplain::Update() {
             VObjD_SetMtx(this->objs[i], jobj->mtx);
             if (this->hidden[i]) {
                 TornadoEffect_ResumeTireEffect(this->objs[i]->effect, 0.0f);
-                TireEffect_ResetSpin(this->objs[i]->effect, 0.0f, 1.0f);
+                TornadoEffect_ResetTireStrength(this->objs[i]->effect, 0.0f, 1.0f);
                 this->hidden[i] = 0;
             }
         } else if (!this->hidden[i]) {
@@ -1822,8 +1822,8 @@ inline void clCSPartsSales::Update() {
     }
     if (1560.0f == this->t) {
         this->color = 16;
-        TireEffect_ResetSpin(this->effects[3], 1.0f, 1.0f);
-        TireEffect_ResetSpin(this->effects[0], 1.0f, 1.0f);
+        TornadoEffect_ResetTireStrength(this->effects[3], 1.0f, 1.0f);
+        TornadoEffect_ResetTireStrength(this->effects[0], 1.0f, 1.0f);
     }
     for (i = 0; i < 6; i++) {
         RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, 0.0f, 0.0f);
@@ -2417,7 +2417,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
 
     DrawManager_GetOrCreate();
     SpriteHandle_ResetAll();
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
@@ -2503,7 +2503,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
                 KartDriver_Init(drivers[i], 0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
             effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
-            TireEffect_ResetSpin(effects[i], 0.0f, 1.0f);
+            TornadoEffect_ResetTireStrength(effects[i], 0.0f, 1.0f);
             if (i == 0) {
                 g_playerRenderObj = drivers[i];
             }
@@ -3026,7 +3026,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
                     KartDriver_Init(self->drivers[i], 0, k[i].character, self->mtx[i], i, 0, 2);
                 }
                 self->effects[i] = new TornadoEffect(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
-                TireEffect_ResetSpin(self->effects[i], 0.0f, 1.0f);
+                TornadoEffect_ResetTireStrength(self->effects[i], 0.0f, 1.0f);
                 if (i == 0) {
                     g_playerRenderObj = self->drivers[i];
                 }
@@ -3859,7 +3859,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     for (i = 0; i < 2; i++) {
         objs[i] = new clCSPartsKart(kDemoKartCharas[i], i);
         TornadoEffect_SetTerrainTypes(objs[i]->effect, 0x20, 0x20);
-        TireEffect_ResetSpin(objs[i]->effect, 0.0f, 1.0f);
+        TornadoEffect_ResetTireStrength(objs[i]->effect, 0.0f, 1.0f);
         hidden[i] = 0;
         jobjs[i] = 0;
     }

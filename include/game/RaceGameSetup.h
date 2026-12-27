@@ -14,7 +14,7 @@ static inline void RaceGame_InitManagers(void)
 {
     DrawManager_GetOrCreate();
     SetResourceLoadingFlag(0);
-    DMAChannelManager_Init();
+    SceneDrawList_Init();
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();

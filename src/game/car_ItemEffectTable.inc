@@ -223,7 +223,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
         KartItemAudio_StopSEByItemId(owner->audio.get(), id);
         ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, id);
         EffectState_ReleaseAndClear(effectState);
-        MediaBoard_SendAndCheck(mediaReq);
+        EffectSpeed_Stop(mediaReq);
         ShadowBillboard_SetHeightOffset(owner->camera.get(), 0.0f);
         lane->itemId = -1;
         lane->itemKind = -1;
@@ -361,7 +361,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 EffectSpeed_ApplySpeedScale(mediaReq, d2->speedParam38, d2->speedParam3c);
                 break;
             case 2:
-                InterpolationStep(mediaReq, d2->speedParam38, d2->speedParam3c);
+                EffectSpeed_ApplyGripScale(mediaReq, d2->speedParam38, d2->speedParam3c);
                 break;
             }
         }
@@ -373,7 +373,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 switch (camk) {
                 case 3:
                     ShadowBillboard_TriggerSpinFlash(owner->camera.p);
-                    TornadoEffect_SetColorY(owner->tornado.p, 0.5f);
+                    TornadoEffect_SetSquashY(owner->tornado.p, 0.5f);
                     break;
                 case 1: {
                     clScreenEffect *cam;
@@ -471,7 +471,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                 KartItemAudio_StopSEByItemId(own->audio.get(), id);
                 ItemEffectBus_ApplyItemEventClear(own->driver->itemBus, id);
                 EffectState_ReleaseAndClear(est);
-                MediaBoard_SendAndCheck(mreq);
+                EffectSpeed_Stop(mreq);
                 ShadowBillboard_SetHeightOffset(own->camera.get(), 0.0f);
                 cursor->itemId = -1;
                 cursor->timer = -1;
@@ -537,7 +537,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     EffectSpeed_ApplySpeedScale(mreq2, d2->speedParam38, d2->speedParam3c);
                                     break;
                                 case 2:
-                                    InterpolationStep(mreq2, d2->speedParam38, d2->speedParam3c);
+                                    EffectSpeed_ApplyGripScale(mreq2, d2->speedParam38, d2->speedParam3c);
                                     break;
                                 }
                             }
@@ -549,7 +549,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     switch (camk) {
                                     case 3:
                                         ShadowBillboard_TriggerSpinFlash(own2->camera.get());
-                                        TornadoEffect_SetColorY(own2->tornado.get(), 0.5f);
+                                        TornadoEffect_SetSquashY(own2->tornado.get(), 0.5f);
                                         break;
                                     case 1: {
                                         clScreenEffect *cam;
@@ -601,7 +601,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     if (stats) {
         TitleStats_IncTotalRaces(stats, owner->kartSlot);
     }
-    SoundObj_PlaySE_Direct(owner->audio.get(), 0x56);
+    KartAudioChannel_PlaySE(owner->audio.get(), 0x56);
     return 1;
 }
 
@@ -649,7 +649,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
         ShadowBillboard_SetHeightOffset(this->owner->camera.get(), 4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;
         s = 1.1f * s + 0.1f;
-        TornadoEffect_SetColorRGBLerp(fx, 1, s, c, 1.0f);
+        TornadoEffect_SetScale(fx, 1, s, c, 1.0f);
     }
     if (ItemBus_TestFlags(bus, 0x2000000000000ULL) == 1) {
         this->runBlend24 += 0.016666668f;
@@ -677,8 +677,8 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
         return desc->itemId;
     }
     if (owner->stateBlock->guard.get()->IsActive() != 1) {
-        SoundObj_PlaySE(owner->audio.get(), 5);
-        SoundObj_PlaySE_Direct(owner->audio.get(), 0x55);
+        KartAudioChannel_PlayVoice(owner->audio.get(), 5);
+        KartAudioChannel_PlaySE(owner->audio.get(), 0x55);
         owner->fade.get()->Apply(5, 3.0f);
         owner->boosting = 1;
         owner->engineVolume = 0.858f;
@@ -691,7 +691,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
         return desc->itemId;
     }
     if ((unsigned char)ItemObject_GetWorkByte((struct ItemObject *)itemObj, 0) == 0) {
-        TornadoEffect_SetColorY(owner->tornado.get(), 0.01f);
+        TornadoEffect_SetSquashY(owner->tornado.get(), 0.01f);
         EffectSpeed_ApplySpeedScale((struct SpeedInitOwner *)mediaReq, 0.1f, 0.6f);
     } else {
         KartMovement *mov;
@@ -711,7 +711,8 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
     return desc->itemId;
 }
 
-int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
+/* The klaxon (ITEM_KLAXON) makes the kart jump. */
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
         if (owner->movement.get()->TryJump(1.0f) != 0) {
             clRankLog *stats;
@@ -722,7 +723,7 @@ int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObjec
             if (stats != 0) {
                 TitleStats_IncTotalRaces(stats, owner->kartSlot);
             }
-            SoundObj_PlaySE_Direct(owner->audio.get(), 0x56);
+            KartAudioChannel_PlaySE(owner->audio.get(), 0x56);
         }
     }
     return desc->itemId;

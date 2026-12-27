@@ -12,8 +12,8 @@ extern "C" {
 
 bool EffectSpeed_ApplySpeedScale(struct SpeedInitOwner *o, float sec, float value);
 bool EffectSpeed_TickTimer(struct SpeedInitOwner *o);
-bool InterpolationStep(struct SpeedInitOwner *o, float sec, float value);
-void MediaBoard_SendAndCheck(struct SpeedInitOwner *o);
+bool EffectSpeed_ApplyGripScale(struct SpeedInitOwner *o, float sec, float value);
+void EffectSpeed_Stop(struct SpeedInitOwner *o);
 
 #ifdef __cplusplus
 }

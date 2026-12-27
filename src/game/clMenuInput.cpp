@@ -36,12 +36,12 @@ extern "C" void *OpenFullServiceMenu(void)
     return new clTestMode(-1);
 }
 
-extern "C" void PostRace_StartScoreEntryFlow(void)
+extern "C" void Sci2Card_StartFullReceipt(void)
 {
     Sci2Card_PrintReceipt_StartFlow(3, 1, 0);
 }
 
-extern "C" void PostRace_StartScoreEntryFlow_WithCardSave(void)
+extern "C" void Sci2Card_StartTestReceipt(void)
 {
     Sci2Card_PrintReceipt_StartFlow(3, 1, 1);
 }

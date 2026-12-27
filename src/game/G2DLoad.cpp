@@ -134,6 +134,10 @@ unsigned char g_g2dDrawMode;
 G2DCachedDraw g_g2dCachedDraw;
 }
 
+/* Positions go through these two rather than GXPosition2f32 / GXPosition3f32:
+ * with the dolphin/gx inlines clSprite::Draw takes its float registers in
+ * another order (tried 2026-12-27). Colours and texture coordinates use the
+ * GX inlines. */
 static inline void FifoPosition2(float x, float y) {
     *(volatile float *)0xCC008000 = x;
     *(volatile float *)0xCC008000 = y;
@@ -143,12 +147,6 @@ static inline void FifoPosition3(float x, float y, float z) {
     *(volatile float *)0xCC008000 = y;
     *(volatile float *)0xCC008000 = z;
 }
-static inline void FifoTexCoord(float u, float v) {
-    *(volatile float *)0xCC008000 = u;
-    *(volatile float *)0xCC008000 = v;
-}
-static inline void FifoColor(unsigned int color) { *(volatile unsigned int *)0xCC008000 = color; }
-
 /* corners of a rotated, scaled quad */
 struct RotatedQuad {
     float x0, y0, x1, y1, x2, y2, x3, y3;
@@ -251,22 +249,22 @@ void clTile::Draw() {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
         FifoPosition2(quad.x0, quad.y0);
-        FifoColor(desc->colors[0]);
+        GXColor1u32(desc->colors[0]);
         FifoPosition2(quad.x1, quad.y1);
-        FifoColor(desc->colors[1]);
+        GXColor1u32(desc->colors[1]);
         FifoPosition2(quad.x2, quad.y2);
-        FifoColor(desc->colors[2]);
+        GXColor1u32(desc->colors[2]);
         FifoPosition2(quad.x3, quad.y3);
-        FifoColor(desc->colors[3]);
+        GXColor1u32(desc->colors[3]);
     } else {
         FifoPositionAtDepth(quad.x0, quad.y0, desc);
-        FifoColor(desc->colors[0]);
+        GXColor1u32(desc->colors[0]);
         FifoPositionAtDepth(quad.x1, quad.y1, desc);
-        FifoColor(desc->colors[1]);
+        GXColor1u32(desc->colors[1]);
         FifoPositionAtDepth(quad.x2, quad.y2, desc);
-        FifoColor(desc->colors[2]);
+        GXColor1u32(desc->colors[2]);
         FifoPositionAtDepth(quad.x3, quad.y3, desc);
-        FifoColor(desc->colors[3]);
+        GXColor1u32(desc->colors[3]);
     }
 }
 
@@ -293,22 +291,22 @@ void clLightSpr::Draw() {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
         FifoPosition2(quad.x0, quad.y0);
-        FifoTexCoord(desc->u0, desc->v0);
+        GXTexCoord2f32(desc->u0, desc->v0);
         FifoPosition2(quad.x1, quad.y1);
-        FifoTexCoord(desc->u0, desc->v1);
+        GXTexCoord2f32(desc->u0, desc->v1);
         FifoPosition2(quad.x2, quad.y2);
-        FifoTexCoord(desc->u1, desc->v1);
+        GXTexCoord2f32(desc->u1, desc->v1);
         FifoPosition2(quad.x3, quad.y3);
-        FifoTexCoord(desc->u1, desc->v0);
+        GXTexCoord2f32(desc->u1, desc->v0);
     } else {
         FifoPositionAtDepth(quad.x0, quad.y0, desc);
-        FifoTexCoord(desc->u0, desc->v0);
+        GXTexCoord2f32(desc->u0, desc->v0);
         FifoPositionAtDepth(quad.x1, quad.y1, desc);
-        FifoTexCoord(desc->u0, desc->v1);
+        GXTexCoord2f32(desc->u0, desc->v1);
         FifoPositionAtDepth(quad.x2, quad.y2, desc);
-        FifoTexCoord(desc->u1, desc->v1);
+        GXTexCoord2f32(desc->u1, desc->v1);
         FifoPositionAtDepth(quad.x3, quad.y3, desc);
-        FifoTexCoord(desc->u1, desc->v0);
+        GXTexCoord2f32(desc->u1, desc->v0);
     }
 }
 
@@ -354,30 +352,30 @@ void clSprite::Draw() {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
         FifoPosition2(quad.x0, quad.y0);
-        FifoColor(desc->colors[0]);
-        FifoTexCoord(desc->u0, desc->v0);
+        GXColor1u32(desc->colors[0]);
+        GXTexCoord2f32(desc->u0, desc->v0);
         FifoPosition2(quad.x1, quad.y1);
-        FifoColor(desc->colors[1]);
-        FifoTexCoord(desc->u0, desc->v1);
+        GXColor1u32(desc->colors[1]);
+        GXTexCoord2f32(desc->u0, desc->v1);
         FifoPosition2(quad.x2, quad.y2);
-        FifoColor(desc->colors[2]);
-        FifoTexCoord(desc->u1, desc->v1);
+        GXColor1u32(desc->colors[2]);
+        GXTexCoord2f32(desc->u1, desc->v1);
         FifoPosition2(quad.x3, quad.y3);
-        FifoColor(desc->colors[3]);
-        FifoTexCoord(desc->u1, desc->v0);
+        GXColor1u32(desc->colors[3]);
+        GXTexCoord2f32(desc->u1, desc->v0);
     } else {
         FifoPositionAtDepth(quad.x0, quad.y0, desc);
-        FifoColor(desc->colors[0]);
-        FifoTexCoord(desc->u0, desc->v0);
+        GXColor1u32(desc->colors[0]);
+        GXTexCoord2f32(desc->u0, desc->v0);
         FifoPositionAtDepth(quad.x1, quad.y1, desc);
-        FifoColor(desc->colors[1]);
-        FifoTexCoord(desc->u0, desc->v1);
+        GXColor1u32(desc->colors[1]);
+        GXTexCoord2f32(desc->u0, desc->v1);
         FifoPositionAtDepth(quad.x2, quad.y2, desc);
-        FifoColor(desc->colors[2]);
-        FifoTexCoord(desc->u1, desc->v1);
+        GXColor1u32(desc->colors[2]);
+        GXTexCoord2f32(desc->u1, desc->v1);
         FifoPositionAtDepth(quad.x3, quad.y3, desc);
-        FifoColor(desc->colors[3]);
-        FifoTexCoord(desc->u1, desc->v0);
+        GXColor1u32(desc->colors[3]);
+        GXTexCoord2f32(desc->u1, desc->v0);
     }
 }
 

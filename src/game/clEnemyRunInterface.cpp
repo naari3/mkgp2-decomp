@@ -811,7 +811,7 @@ extern "C" void KartPhysics_ApplyMovementForce(clEnemyRunInterface *self)
             self->position.y = delta.y + self->position.y;
             self->position.z = delta.z + self->position.z;
             --self->runChanceFrames;
-            KartBody_SetWarpTransitFlag(self->tornado, 1);
+            TornadoEffect_SetWarpTransit(self->tornado, 1);
             return;
         }
     } else if (0.0f < self->runChanceRate) {
@@ -850,8 +850,8 @@ extern "C" void KartPhysics_ApplyMovementForce(clEnemyRunInterface *self)
     } else if (self->itemHitMode != 0) {
         self->transitTimer = 120;
     }
-    if (self->itemHitMode == 2) KartBody_SetWarpTransitFlag(self->tornado, 1);
-    else KartBody_SetWarpTransitFlag(self->tornado, 0);
+    if (self->itemHitMode == 2) TornadoEffect_SetWarpTransit(self->tornado, 1);
+    else TornadoEffect_SetWarpTransit(self->tornado, 0);
 }
 
 

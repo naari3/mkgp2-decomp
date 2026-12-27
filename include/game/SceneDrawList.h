@@ -11,7 +11,7 @@ struct clRom;
 extern "C" {
 #endif
 
-void DMAChannelManager_Init(void);
+void SceneDrawList_Init(void);
 int SceneDrawList_RegisterArchive(struct clRom *archive, int mode);
 void SceneDrawList_Reset(void);
 

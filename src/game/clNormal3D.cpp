@@ -1464,12 +1464,12 @@ int clNormal3D_FlattenJObjTree(HSD_JObj* jobj, HSD_JObj** table, int index)
 
 extern "C" {
 
-extern void Object_ReleaseAnimResource_Impl(struct clRom *archive);
+extern void clRom_TakeArchiveData(struct clRom *archive);
 
 void clNormal3D::ReleaseAnimResource()
 {
     if (this->archive != 0) {
-        Object_ReleaseAnimResource_Impl(this->archive);
+        clRom_TakeArchiveData(this->archive);
     }
 }
 }
