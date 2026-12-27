@@ -2632,6 +2632,7 @@
     "@1710": "__RTTI__13clFlowProcess"
   },
   "src/game/clFlowTaPlease.cpp": {
+    "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
     "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",
