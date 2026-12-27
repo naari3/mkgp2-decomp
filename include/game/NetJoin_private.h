@@ -38,7 +38,6 @@ struct SpriteBox;
 #include "game/types/clTimerDisp.h"
 
 
-class clRankLog;
 
 extern "C" {
 #include "game/clFlowItem.h"
@@ -48,21 +47,10 @@ extern unsigned char g_continueAsBattleGuest;
  * original const object here; the host declaration follows the C initializer. */
 extern const int g_nextRaceCountdownFrames;
 #include "game/clGame.h"
-void SetSyncTarget(int target);
-float PcbSyncTable_LookupValueByState(int state);
 #include "game/PCBCheck.h"
-void PlayStats_IncPlayCount(void);
-
-
-
-
-
-
+#include "game/PlayStats.h"
 #include "game/GetLangText.h"
-void SpritePairOwner_Reset(SpritePairOwner *p);
-void UiSE_CountdownTick(int t);
-void UiSE_Decide2(void);
-void TitleStats_ResetRaceStagingState(clRankLog *log);
+#include "game/UISeHelpers.h"
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
 void SpriteHandle_Destroy(int sprite);
 void SpriteLayer_SetResource(int sprite, int id);
