@@ -203,7 +203,7 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot *slot, int i)
 int PCBComm_Init(void)
 {
     if (g_pcbCommEnabled == 1) return 0;
-    int myId = (signed char)g_backupData.cabinet;
+    int myId = g_backupData.cabinet;
     g_pcbCommEnabled = 1;
     g_pcbLinkError = 0;
     g_pcbSyncReady = 0;
