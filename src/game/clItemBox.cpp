@@ -76,14 +76,14 @@ static inline void clItemBoxManager_UnbindInline(void)
 void clItemBoxManager_LoadAssets(void)
 {
     if (g_itemBoxModel == 0) {
-        g_itemBoxModel = new clNormal3D((const char *)"item_box.dat", 1);
+        g_itemBoxModel = new clNormal3D("item_box.dat", 1);
         JObj_Hide(g_itemBoxModel, ResolveJointByName(g_itemBoxModel, "item_box_hahen_null1_joint"), JOBJ_HIDDEN);
         g_itemBoxJointB = ResolveJointByName(g_itemBoxModel, "item_box_b_box_joint");
         g_itemBoxJointA = ResolveJointByName(g_itemBoxModel, "item_box_a_box_joint");
         HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
     }
     if (g_itemBoxDebrisModel == 0) {
-        g_itemBoxDebrisModel = new clNormal3D((const char *)"item_box.dat", 0);
+        g_itemBoxDebrisModel = new clNormal3D("item_box.dat", 0);
         JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, "item_box_item_box_null_joint"), JOBJ_HIDDEN);
         g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, "item_box_hahen_null1_joint");
     }
