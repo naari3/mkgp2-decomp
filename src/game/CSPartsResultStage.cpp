@@ -4,8 +4,9 @@
 C_REGION_BEGIN
 /*
  * 0x80143F8C..0x80144258: clCSPartsResultStage, the cup/stage banner on the
- * result screen. Model resources are picked per cup from two [cup][2]
- * tables (by mode and by the long-round flag).
+ * result screen: the cup's name sprite (by mode), the course's (by the
+ * long-round flag), both from [cup][2] tables, and in a GP from the fifth
+ * round on the final-round sprite 0x15F4.
  */
 C_REGION_END
 
