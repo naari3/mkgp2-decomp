@@ -55,7 +55,11 @@ typedef struct TornadoEffect TornadoEffect;
 C_REGION_BEGIN
 typedef union { float m[4][4]; float f[16]; } TEMtx;
 
-/* Callers stand in front of their callees in this file. */
+/* Callers stand in front of their callees in this file. The unit keeps its
+ * own list rather than game/TornadoEffect.h: that header declares
+ * TornadoEffect_ClearItemVisual with the two arguments its other callers
+ * pass, while three calls here pass a third (unread) one, and leaving it
+ * out changes their code (12-27, lane 1). */
 #ifdef __MWERKS__
 void TornadoEffect_ClearItemVisual(); /* TE_ReapplyCompact passes two arguments */
 #else
