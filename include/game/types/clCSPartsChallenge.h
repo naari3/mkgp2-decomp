@@ -24,8 +24,8 @@ public:
     virtual void Update();
     virtual void Draw();
     virtual void Render();
-    void DrawCaption(float a);
-    void DrawTitle(float a);
+    void DrawCaption(float fade);
+    void DrawTitle(float fade); /* fade: 0 transparent .. 1 opaque */
 };
 
 #endif /* GAME_TYPES_CLCSPARTSCHALLENGE_H */

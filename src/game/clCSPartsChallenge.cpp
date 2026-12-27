@@ -259,7 +259,7 @@ void clCSPartsChallenge::Update() {
     SpriteHandle_RecomputeCull(sprite);
 }
 
-void clCSPartsChallenge::DrawTitle(float a) {
+void clCSPartsChallenge::DrawTitle(float fade) {
     unsigned char alpha;
     unsigned int color;
     float k;
@@ -268,8 +268,8 @@ void clCSPartsChallenge::DrawTitle(float a) {
     char buf[0x80];
     int len;
 
-    Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, a, 0x14E5, 0);
-    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, a, 0x1CDA, 0);
+    Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, fade, 0x14E5, 0);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, 0x1CDA, 0);
     k = 0.0f;
     if (t3 >= 90.0f) {
         t3 = 0.0f;
@@ -286,7 +286,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
     tm.SetTexture(GetLangText(0x55, -1), Cup_GetName(cup, -1));
     tm.advance = -2.0f;
     tm.SetPos(320.0f, 340.0f);
-    alpha = (int)(255.0f * a);
+    alpha = (int)(255.0f * fade);
     color = alpha | 0xFFFFFF00;
     tm.SetColor(color);
     tm.ApplyAlign();
@@ -341,14 +341,14 @@ void clCSPartsChallenge::DrawTitle(float a) {
     }
 }
 
-void clCSPartsChallenge::DrawCaption(float a) {
+void clCSPartsChallenge::DrawCaption(float fade) {
     int alpha;
     float s;
     void *ctx;
     int n;
     float f;
 
-    alpha = (int)(255.0f * a);
+    alpha = (int)(255.0f * fade);
     ResCtrl rc;
     rc.resId = g_resultCupSpriteRes[cup - 1];
     rc.flag = 1;
@@ -360,7 +360,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     TextManager t0;
     TextManager t1;
     TextManager t2;
-    s = 0.1f * (1.0f - a) + 1.0f;
+    s = 0.1f * (1.0f - fade) + 1.0f;
     if (g_backupData.region == 0) {
         t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
         t1.SetTexture(Course_GetChallengeText(cup, 1, -1));

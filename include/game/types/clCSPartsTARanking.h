@@ -39,7 +39,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
     virtual void Update();
     virtual void Draw();
     clCSPartsTARanking();
-    clCSPartsTARanking(int a, int b, int c);
+    clCSPartsTARanking(int, int, int); /* the ints are not read; clCSSceneTest passes 1, 0, 0 */
     void AdjustColumns();
     void Show();
     void LoadColumns(Sprite *s) {
