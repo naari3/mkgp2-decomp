@@ -83,7 +83,7 @@ void CoinCounter::Update() {
     window->Update(MenuInput_Get()->held == 1);
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], credits);
             window->SetText(buf, 1);
             window->SetText("入れてください。", 2);

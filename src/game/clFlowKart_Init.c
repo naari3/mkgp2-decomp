@@ -185,7 +185,7 @@ clFlowKart::clFlowKart() {
     texture = new TextManager;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(g_characterKartTextureIndex[g_characterId] + 0x95, -1));
     TexMgr_SetPos(texture, 80.0f, 347.0f);
-    texture->advance = !isJapanese() ? -2.0f : -2.5f;
+    texture->advance = !isEnglishVersion() ? -2.0f : -2.5f;
     resource.resId = 0x1d5c;
     resource.scaleX = 0.7f;
     resource.scaleY = 0.7f;

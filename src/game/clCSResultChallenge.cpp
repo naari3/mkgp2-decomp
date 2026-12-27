@@ -247,7 +247,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         res[4].Show(450.0f, 355.0f, 1.0f);
         res[0].Show(535.0f, 360.0f, 1.0f);
     } else {
-        float w = isJapanese() == 0 ? 12.0f : 20.0f;
+        float w = isEnglishVersion() == 0 ? 12.0f : 20.0f;
         int len1, len2, n, m, total;
         float x0, x;
         skipCheck = 1;
@@ -257,7 +257,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         if (score / 10 > 0) n = 2;
         if (score / 100 > 0) n = 3;
         m = n;
-        if (!isJapanese()) m = n * 2;
+        if (!isEnglishVersion()) m = n * 2;
         x0 = 320.0f - 0.5f * (w * (float)(len1 + m + len2 + 1));
         texts[1].SetPos(x0, 330.0f);
         x = (float)(len1 + 1) * w + x0;
@@ -279,7 +279,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         texts[1].SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
         texts[2].SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
     }
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         texts[0].advance = -4.0f;
     }
     for (i = 0; i < 3; i++) {

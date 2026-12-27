@@ -67,7 +67,7 @@ void PrintState::DrawErrorOverlay()
     switch (this->stage) {
     case 2:
         TexMgr_DrawText_Format_Variant3(0, 180.0f, 184.0f, "STARTING CARD R/W CLEANING");
-        TexMgr_DrawText_Format_Variant3(0, (isJapanese() == 1 ? 16 : 0) + 164, 216.0f, "PLASE INSERT CLEANING CARD");
+        TexMgr_DrawText_Format_Variant3(0, (isEnglishVersion() == 1 ? 16 : 0) + 164, 216.0f, "PLASE INSERT CLEANING CARD");
         break;
     case 3:
         TexMgr_DrawText_Format_Variant3(0, 260.0f, 184.0f, "NOW CLEANING");
@@ -164,5 +164,5 @@ inline bool PrintState::Fail()
  * state handlers, then inlined into DrawErrorOverlay. */
 void DrawTitle(void)
 {
-    TexMgr_DrawText_Format_Variant3(1, 236 - (isJapanese() == 1 ? 40 : 0), 28.0f, "CLEANING START");
+    TexMgr_DrawText_Format_Variant3(1, 236 - (isEnglishVersion() == 1 ? 40 : 0), 28.0f, "CLEANING START");
 }

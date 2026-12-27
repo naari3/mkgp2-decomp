@@ -233,7 +233,7 @@ const char *Item_GetLocalizedVariantText(int id, int variant) {
     if (variant < 0 || variant > 2) {
         variant = 0;
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         return g_itemDescTextJp[index][variant];
     } else {
         return g_itemDescTextEn[index][variant];
@@ -256,7 +256,7 @@ const char *Item_GetLocalizedAsset(int id, int variant) {
     if (variant < 0 || variant > 2) {
         variant = 0;
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         return g_itemAssetTable_EN[index][variant];
     } else {
         return g_itemAssetTable_JP[index][variant];
@@ -268,7 +268,7 @@ const char *Item_GetLocalizedName(int id) {
     int index;
     if (id < 0 || id >= 0x147) index = 0x146;
     else index = g_itemIdToIndexTable[id];
-    if (isJapanese() == 0) return g_itemNameTextJp[index];
+    if (isEnglishVersion() == 0) return g_itemNameTextJp[index];
     else return g_itemNameTextEn[index];
 }
 

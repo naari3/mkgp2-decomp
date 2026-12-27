@@ -262,9 +262,9 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     text[11]->SetTexture(GetTextureByIdAndLang(0x4B, -1));
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
-    text[11]->advance = !isJapanese() ? -1.0f : -3.0f;
+    text[11]->advance = !isEnglishVersion() ? -1.0f : -3.0f;
     for (int i = 0; i < 12; i++) text[i]->SetPos(kDateTextPos[i].x, kDateTextPos[i].y);
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
         text[11]->SetPos(15.0f + kDateTextPos[11].x, kDateTextPos[11].y);
         text[5]->SetScale(0.8f, 0.8f);
@@ -340,7 +340,7 @@ int clFlowCCDate::Update() {
             const Vec2 &p = kDateTextPos[i];
             text[i]->SetPos(p.x + slide, p.y);
         }
-        if (isJapanese()) {
+        if (isEnglishVersion()) {
             text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
             PositionOffsetText(text[11], kDateTextPos[11], 15.0f, slide);
         }
@@ -470,7 +470,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     text[5]->SetPos(kItemTextPos[5].x, kItemTextPos[5].y);
     text[6]->SetPos(kItemTextPos[6].x, kItemTextPos[6].y);
     text[7]->SetPos(kItemTextPos[7].x, kItemTextPos[7].y);
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
         text[3]->SetPos(365.0f, kItemTextPos[3].y);
         text[1]->advance = -5.0f;
@@ -535,7 +535,7 @@ int clFlowCCItem::Update() {
             const Vec2 &p = kItemTextPos[i];
             text[i]->SetPos(p.x + slide, p.y);
         }
-        if (isJapanese()) {
+        if (isEnglishVersion()) {
             text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
             text[3]->SetPos(365.0f + slide, kItemTextPos[3].y);
         }
@@ -691,7 +691,7 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
         grp[1]->SetAnimParamCached(resId, 0x1ECD);
         grp[1]->SetAnimParamCached(paramId, 0x1ECD);
     }
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         text[3]->SetPos(365.0f, kItemTextPos[3].y);
         text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
         text[1]->advance = -5.0f;
@@ -746,7 +746,7 @@ int clFlowCCCharaItem::Update() {
             const Vec2 &p = kCharaTextPos[i];
             text[i]->SetPos(p.x + slide, p.y);
         }
-        if (isJapanese()) {
+        if (isEnglishVersion()) {
             text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
             text[3]->SetPos(365.0f + slide, kItemTextPos[3].y);
         }
@@ -914,7 +914,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
         text[1]->SetPos(79.0f, 99.0f);
         text[2]->SetPos(274.0f, 99.0f);
     }
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
         text[2]->SetPos(45.0f + text[2]->x, text[2]->y);
         text[1]->advance = -4.0f;
@@ -985,7 +985,7 @@ int clFlowCCGP::Update() {
             text[1]->SetPos(79.0f + slide, 99.0f);
             text[2]->SetPos(274.0f + slide, 99.0f);
         }
-        if (isJapanese()) {
+        if (isEnglishVersion()) {
             text[2]->SetPos(45.0f + text[2]->x, text[2]->y);
             text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
         }
@@ -1066,7 +1066,7 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     for (i = 0; i < 7; i++) {
         text[i]->SetPos(kBattleTextPos[i].x, kBattleTextPos[i].y);
     }
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         text[2]->font = 0;
         text[4]->font = 0;
         text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
@@ -1116,7 +1116,7 @@ int clFlowCCBattle::Update() {
             const Vec2 &p = kBattleTextPos[i];
             text[i]->SetPos(p.x + slide, p.y);
         }
-        if (isJapanese()) {
+        if (isEnglishVersion()) {
             text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
             text[2]->SetPos(text[2]->x, 4.0f + text[2]->y);
             text[4]->SetPos(text[4]->x, 4.0f + text[4]->y);

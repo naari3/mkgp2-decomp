@@ -695,7 +695,7 @@ void clFlowCup::Draw() {
     SprSlot_SetColor(1.0f, 1.0f, 1.0f, self->pairAlpha);
     SprSlot_Commit();
     SprSlot_Create(g_cupNames[self->round].id1, 4, 0, 0, 0);
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         SprSlot_SetPos(g_cupNames[self->round].xEn, 338.0f);
     } else {
         SprSlot_SetPos(g_cupNames[self->round].xJp, 338.0f);

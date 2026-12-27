@@ -97,7 +97,7 @@ static inline void CardDrawLine(CardTextLine *line) {
         line->r, line->g, line->b, line->a, line->format);
 }
 static inline void CardDrawWelcome(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)g_steerCheckerLines + offset) + isJapanese());
+    CardDrawLine((CardTextLine *)((unsigned char *)g_steerCheckerLines + offset) + isEnglishVersion());
 }
 static inline void CardDrawFrame() {
     ResCtrl rc;
@@ -109,10 +109,10 @@ static inline void CardDrawFrame() {
 }
 #define CardMicroseconds(ticks) (((ticks) * 8) / ((*(unsigned int *)0x800000F8 / 4) / 125000))
 static inline void CardDrawWait(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)g_buttonCheckerLines + offset) + isJapanese());
+    CardDrawLine((CardTextLine *)((unsigned char *)g_buttonCheckerLines + offset) + isEnglishVersion());
 }
 static inline void CardDrawCamera(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)g_cameraCheckerTexts + offset) + isJapanese());
+    CardDrawLine((CardTextLine *)((unsigned char *)g_cameraCheckerTexts + offset) + isEnglishVersion());
 }
 #endif
 

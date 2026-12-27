@@ -297,7 +297,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
     tm.ApplyAlign();
     tm.font = 1;
     tm.advance = -3.0f;
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         sprintf(buf, "%s%s%s", GetTextureByIdAndLang(0x56, -1), GetTextureByIdAndLang(0x57, -1),
                 GetTextureByIdAndLang(0x58, -1));
         len = strlen(buf);

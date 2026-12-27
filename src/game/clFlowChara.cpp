@@ -800,6 +800,6 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     while (k < 5 - *stat3) { Sprite_SetAnimParam(this->stats[2], (short)*anims, -1); ++anims; ++k; }
     this->texMgr->SetTexture(GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
     this->texMgr->SetPos(100.0f, 389.0f);
-    float spacing = isJapanese() == 0 ? -2.0f : -2.5f;
+    float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;
     this->texMgr->advance = spacing;
 }

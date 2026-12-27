@@ -6,7 +6,7 @@
 #include "game/GlyphTable.h"
 
 /* Title position, and the per-character scale and spacing of the name
- * (index isJapanese()). */
+ * (index isEnglishVersion()). */
 static const Vec2 sTitlePos = {132.0f, 448.0f};
 static const float sCharScale[2] = {0.8f, 0.6f};
 static const float sCharWidth[2] = {16.0f, 9.96f};
@@ -22,7 +22,7 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
         SpriteHandle_SetPos(hud->sprites[0], x, y);
         SpriteHandle_SetActiveFlag(hud->sprites[0], 1);
         {
-            s *= sCharScale[isJapanese()];
+            s *= sCharScale[isEnglishVersion()];
             for (int i = 1; i < hud->count; i++) {
                 x = hud->xs[i - 1] - off;
                 SpriteHandle_SetScale(hud->sprites[i], s, s);
@@ -76,8 +76,8 @@ clTitleDisp2::clTitleDisp2(int layer_)
     }
     {
         ResCtrl rc;
-        const float *ps = &sCharScale[isJapanese()];
-        const float *pw = &sCharWidth[isJapanese()];
+        const float *ps = &sCharScale[isEnglishVersion()];
+        const float *pw = &sCharWidth[isEnglishVersion()];
         float w = *pw;
         float span = 0.5f * (float)(count - 1);
         float x = (sTitlePos.x - span * w) + 0.5f * w;

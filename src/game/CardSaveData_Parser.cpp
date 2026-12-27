@@ -251,7 +251,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     int i;
     const CardUnlockRule *rule;
     bitpack_read_field_by_name(pack, "COUNTRY", &locale, 0);
-    if (locale != isJapanese()) return 0;
+    if (locale != isEnglishVersion()) return 0;
     memset(dest, 0, 12);
     for (nameIndex = 0, cardName = dest->name; nameIndex < 5; nameIndex++, cardName++) {
         bitpack_read_field_by_name(pack, "NAME", &name, nameIndex);
@@ -423,7 +423,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
     int unlock_index;
 
     bitpack_read_field_by_name(pack, "COUNTRY", &locale, 0);
-    if (locale != isJapanese()) {
+    if (locale != isEnglishVersion()) {
         return 0;
     }
     memset(dest, 0, 12);
@@ -688,7 +688,7 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
             data->getItemList[j] = 0;
         }
     }
-    data->language = isJapanese();
+    data->language = isEnglishVersion();
     data->chara = -1;
     data->remain = PLAYERDATA_CARD_PLAYS;
     data->update = 0;

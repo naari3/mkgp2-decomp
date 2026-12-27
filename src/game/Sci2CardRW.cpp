@@ -279,7 +279,7 @@ static inline unsigned char Receipt_Advance(void)
     return 0;
 }
 
-static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return sReceiptVsRace; return "VERSUS"; }
+static inline const char *Retry_WinLabel(void) { if (isEnglishVersion() == 0) return sReceiptVsRace; return "VERSUS"; }
 static inline const char *Retry_Text(int i) { return Sci2Card_GetReceiptStringEntry(i); }
 
 static inline struct clRankLog *Receipt_TitleTracker(void)
@@ -456,7 +456,7 @@ char *Sci2Card_BuildItemGetReceiptLine(void)
     player = &g_playerData;
     count = player->CountItems();
     if (count >= g_playerData.GetItemTotal()) {
-        if (isJapanese() == 0)
+        if (isEnglishVersion() == 0)
             return (char *)sItemGetLinesJa[6];
         else
             return (char *)sItemGetLinesEn[6];
@@ -484,37 +484,37 @@ char *Sci2Card_BuildItemGetReceiptLine(void)
     else
         ones = g_receiptDigitGlyphs[count % 10];
     if (g_playerData.playsLeft >= 49 && extra == 1) {
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(g_itemGetReceiptText, sItemGetLinesJa[2], hundreds, tens, ones);
         } else {
             sprintf(g_itemGetReceiptText, sItemGetLinesEn[2], hundreds, tens, ones);
         }
     } else if (g_playerData.playsLeft >= 49 && count == 14) {
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(g_itemGetReceiptText, sItemGetLinesJa[1], hundreds, tens, ones);
         } else {
             sprintf(g_itemGetReceiptText, sItemGetLinesEn[1], hundreds, tens, ones);
         }
     } else if (ordinary == 1) {
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(g_itemGetReceiptText, sItemGetLinesJa[4], hundreds, tens, ones);
         } else {
             sprintf(g_itemGetReceiptText, sItemGetLinesEn[4], hundreds, tens, ones);
         }
     } else if (special == 1) {
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(g_itemGetReceiptText, sItemGetLinesJa[7], hundreds, tens, ones);
         } else {
             sprintf(g_itemGetReceiptText, sItemGetLinesEn[7], hundreds, tens, ones);
         }
     } else if (remaining <= 5) {
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(g_itemGetReceiptText, sItemGetLinesJa[5], hundreds, tens, ones, g_receiptDigitGlyphs[remaining]);
         } else {
             sprintf(g_itemGetReceiptText, sItemGetLinesEn[5], hundreds, tens, ones, g_receiptDigitGlyphs[remaining]);
         }
     } else {
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(g_itemGetReceiptText, sItemGetLinesJa[0], hundreds, tens, ones);
         } else {
             sprintf(g_itemGetReceiptText, sItemGetLinesEn[0], hundreds, tens, ones);
@@ -1127,7 +1127,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
         sprintf(scratch, "   ");
         {
             const char *text;
-            if (isJapanese() == 0)
+            if (isEnglishVersion() == 0)
                 text = Sci2Card_GetReceiptStringEntry(22);
             else
                 text = Sci2Card_GetReceiptStringEntry(23);
@@ -1146,7 +1146,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             if (g_playerData.update == 0)
                 title = "";
             else
-                title = g_receiptRetryTitle[isJapanese()];
+                title = g_receiptRetryTitle[isEnglishVersion()];
             sprintf(row, sScoreReceiptFormats[line].format, title);
         }
         strcat(output, row);
@@ -1167,7 +1167,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             memset(row, 0, sizeof(row));
             label = Retry_WinLabel();
             digits = Receipt_Digits(g_playerData.wins);
-            suffix = isJapanese() == 0 ? "勝" : "Wins";
+            suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
             sprintf(row, sScoreReceiptFormats[line].format, label, digits, suffix);
             if (g_receiptHighlightLine == line) highlight = 1;
             strcat(output, row);
@@ -1304,7 +1304,7 @@ int Sci2Card_BuildRetryReceiptLine(int line)
     case 1: {
         const char *text;
         memset(scratch, 0, sizeof(scratch));
-        if (isJapanese() == 0)
+        if (isEnglishVersion() == 0)
             text = Sci2Card_GetReceiptStringEntry(22);
         else
             text = Sci2Card_GetReceiptStringEntry(23);
@@ -1319,7 +1319,7 @@ int Sci2Card_BuildRetryReceiptLine(int line)
         memset(scratch, 0, sizeof(scratch));
         if (g_receiptHighlightLine == line) update = 1;
         {
-            const char *text = g_receiptRetryTitle[isJapanese()];
+            const char *text = g_receiptRetryTitle[isEnglishVersion()];
             sprintf(scratch, sScoreReceiptFormats[line].format, text);
         }
         strcat(output, scratch);
@@ -1339,7 +1339,7 @@ int Sci2Card_BuildRetryReceiptLine(int line)
         memset(scratch, 0, sizeof(scratch));
         label = Retry_WinLabel();
         digits = Receipt_Digits(999);
-        suffix = isJapanese() == 0 ? "勝" : "Wins";
+        suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
         sprintf(scratch, sScoreReceiptFormats[line].format, label, digits, suffix);
         if (g_receiptHighlightLine == line) update = 1;
         strcat(output, scratch);

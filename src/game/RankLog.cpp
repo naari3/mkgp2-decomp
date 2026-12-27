@@ -393,7 +393,7 @@ static inline char *NameStr(int name)
     if (name < 0 || name >= 0x26) {
         return g_rankLogEmptyText;
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         return g_titleNames[name].en;
     }
     return g_titleNames[name].jp;
@@ -405,7 +405,7 @@ static inline char *TitleStr(int title)
     if (title < 0 || title >= 0xBB) {
         return g_rankLogEmptyText;
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         return RankLog_titleEntries[title].en;
     }
     return RankLog_titleEntries[title].jp;

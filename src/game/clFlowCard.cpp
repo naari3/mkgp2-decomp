@@ -413,7 +413,7 @@ struct SpritePairOwner;
 #include "game/ChoicePanelInline.h"
 
 
-/* CardEntry's caption layout per language, indexed by isJapanese(), which
+/* CardEntry's caption layout per language, indexed by isEnglishVersion(), which
  * is 0 in this Japanese build: [0] Japanese, [1] English. */
 const float g_cardEntryCaptionScale[2] = { 0.8f, 0.65f };
 const float g_cardEntryCaptionX[2] = { 340.0f, 392.0f };

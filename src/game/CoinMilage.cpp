@@ -107,7 +107,7 @@ static const CoinTimeTable kTimesRev = {{
     { { 2, "ta_yi_shortR.bin", 7558, 123.9f }, { 4, "ta_yi_longR.bin", 8199, 134.6f } },
     { { 11, "ta_dn_shortR.bin", 7708, 126.4f }, { 0, "ta_dn_longR.bin", 7687, 126.1f } },
 }};
-/* Ticket label per kind, [i][isJapanese()]. */
+/* Ticket label per kind, [i][isEnglishVersion()]. */
 extern "C" const char *g_coinTicketTexts[10][2] = {
     { kTicketChonmage, "Special" },
     { kTicketWanted, "Special" },
@@ -218,7 +218,7 @@ int CoinMilestone_GetChara(int i) {
 }
 
 const char *CoinTicket_GetText(int i) {
-    return g_coinTicketTexts[i][isJapanese()];
+    return g_coinTicketTexts[i][isEnglishVersion()];
 }
 
 int CoinTicket_GetAnimId(int i) {

@@ -372,7 +372,7 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
         sLatched = 0;
     }
 
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         if (showIdle) {
             if (sBlinkOn) {
                 DrawBannerSprite(frame + 0x1B54, 226.0f, 345.0f, color);

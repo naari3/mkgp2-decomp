@@ -38,7 +38,7 @@ struct clRubBack {
         fade->Set(0, 0xFF, 0xD);
         {
             ResCtrl rc;
-            rc.resId = isJapanese() == 0 ? 0x155C : 0xD7C;
+            rc.resId = isEnglishVersion() == 0 ? 0x155C : 0xD7C;
             rc.SetColor(0xFFFFFF00);
             sprite = SpriteHandle_CreateDefault(&rc, 3);
         }
@@ -77,7 +77,7 @@ clRubMark::clRubMark()
         ResCtrl rc;
         ResCtrl_Clear(&rc);
         rc.SetColor(0xFFFFFF00);
-        rc.resId = isJapanese() == 0 ? 0x1557 : 0xD77;
+        rc.resId = isEnglishVersion() == 0 ? 0x1557 : 0xD77;
         sprites[0] = SpriteHandle_CreateDefault(&rc, 3);
         sprites[2] = SpriteHandle_CreateDefault(&rc, 3);
         rc.mode = 3;
@@ -143,11 +143,11 @@ void clRubMark::Show(int id) {
         }
         vis = 0;
         if (kind >= 0) {
-            int jp;
+            int english;
             vis = 1;
-            jp = isJapanese() != 0;
-            SpriteLayer_SetResource(sprites[2], kItemBannerResIds[kind][jp]);
-            SpriteLayer_SetResource(sprites[3], kItemBannerResIds[kind][jp]);
+            english = isEnglishVersion() != 0;
+            SpriteLayer_SetResource(sprites[2], kItemBannerResIds[kind][english]);
+            SpriteLayer_SetResource(sprites[3], kItemBannerResIds[kind][english]);
         }
         SpriteHandle_SetActiveFlag(sprites[2], vis);
         SpriteHandle_SetActiveFlag(sprites[3], vis);
@@ -275,7 +275,7 @@ void clRubBack::Update() {
 }
 
 clRubDisp::clRubDisp() : icon(new clRubMark), flash(new clRubBack) {
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         PreloadResource(0x1557);
     } else {
         PreloadResource(0xD77);
@@ -283,7 +283,7 @@ clRubDisp::clRubDisp() : icon(new clRubMark), flash(new clRubBack) {
 }
 
 clRubDisp::~clRubDisp() {
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         ReleaseResource(0x1557);
     } else {
         ReleaseResource(0xD77);

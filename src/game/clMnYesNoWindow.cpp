@@ -479,7 +479,7 @@ void clMnSelYes::DrawLabel() {
         c.Show(px, py, 1.0f);
         SpriteHandle_DrawOnce(&c, lay);
     }
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         int res = 0x729;
         float px;
         float py;
@@ -556,7 +556,7 @@ void clMnSelYes::DrawCredits() {
     }
     if (show) {
         if (!noCredits) {
-            if (!isJapanese()) {
+            if (!isEnglishVersion()) {
                 if (g_backupData.coin == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
                         TexMgr_SetTexture(&texts[0], "　コインを%d枚", credits);
@@ -651,7 +651,7 @@ void clMnSelNo::DrawLabel() {
     if (kind == 1) {
         oy = 8.0f;
     }
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         int res = 0x72A;
         float py;
         float px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);

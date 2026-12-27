@@ -251,7 +251,7 @@ extern const PopupAnim g_titlePopupAnims[];
 extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
 static inline PopupInfo *PopupInfo_Get(int k) {
-    return &g_popupInfoByLang[isJapanese()][k];
+    return &g_popupInfoByLang[isEnglishVersion()][k];
 }
 
 void ChoicePanel_TickHide(ChoicePanel *o) ;

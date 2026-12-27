@@ -385,7 +385,7 @@ void clRsCard::Initial() {
 
 
 static inline int IsAsciiKeyboard() {
-    return isJapanese() == 0 ? 1 : 0;
+    return isEnglishVersion() == 0 ? 1 : 0;
 }
 
 void clRsCard::Destroy() { delete this; }

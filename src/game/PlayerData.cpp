@@ -480,7 +480,7 @@ void PlayerData::Reset(unsigned char updateVolume) {
     this->selected[0] = -1;
     this->selected[1] = -1;
     this->selected[2] = -1;
-    this->country = isJapanese();
+    this->country = isEnglishVersion();
     this->playsLeft = PLAYERDATA_CARD_PLAYS;
     this->update = 0;
     this->volume = 2;
@@ -536,7 +536,7 @@ void PlayerData::Reset(unsigned char updateVolume) {
 void PlayerData::Construct(int character, int count, int clears100, int clears150,
     unsigned char used, unsigned char gold, unsigned char locTest,
     int wins, int mileage, unsigned char allItems) {
-    strcpy((char *)this->name, g_defaultPlayerNames[character][isJapanese()]);
+    strcpy((char *)this->name, g_defaultPlayerNames[character][isEnglishVersion()]);
     this->wins = wins;
     this->coinMilage = mileage;
     this->special = locTest;

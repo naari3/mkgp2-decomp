@@ -215,7 +215,7 @@ void clRubStar::Refresh() {
         }
         {
             int chr = kart->chara;
-            tex = isJapanese() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
+            tex = isEnglishVersion() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         }
         unsigned short name[6] = { 0xFFFF, 0, 0, 0, 0, 0 };
         if (local) {

@@ -126,7 +126,7 @@ finish:
     virtual void DrawExtra() {
     DrawSprite(0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     if (credits > 0) {
-        if (isJapanese() == 1) {
+        if (isEnglishVersion() == 1) {
             if (changed) {
                 LABEL(this, 0, "Please insert", 46.0f);
                 COUNT_LABEL(this, "　　more %d coin(s)", 76.0f);
@@ -152,7 +152,7 @@ finish:
             }
         }
     } else {
-        if (isJapanese() == 1) {
+        if (isEnglishVersion() == 1) {
             if (credits < 0) {
                 LABEL(this, 0, "Step on gas pedal", 46.0f);
                 LABEL(this, 0, "　　　　　　to start", 76.0f);

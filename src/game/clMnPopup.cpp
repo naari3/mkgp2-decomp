@@ -947,7 +947,7 @@ extern "C" const char *MsgPopup_GetText(int msg, int line) {
     if (msg <= -1 || msg >= 30) {
         return g_popupFallbackText[checkedLine];
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         return ((const char *const (*)[4])g_popupTextJp)[msg][checkedLine];
     }
     return ((const char *const (*)[4])g_popupTextEn)[msg][checkedLine];
@@ -975,7 +975,7 @@ extern "C" const char *YesNo_GetText(int msg, int line) {
     if (msg <= -1 || msg >= 14) {
         return g_popupFallbackText[checkedLine];
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         return g_yesNoTextJp[msg][checkedLine];
     }
     return g_yesNoTextEn[msg][checkedLine];
@@ -989,7 +989,7 @@ extern "C" const char *YesNo_GetTextAlt(int msg, int line) {
     if (msg <= -1 || msg >= 14) {
         return g_popupFallbackText[checkedLine];
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         return g_yesNoAltTextJp[msg][checkedLine];
     }
     return g_yesNoAltTextEn[msg][checkedLine];

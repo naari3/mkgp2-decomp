@@ -536,7 +536,7 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
 extern "C" clCSSceneCoinMilage *clCSSceneCoinMilage_Create(void);
 void clGetCoinSum::Draw() {
         (spr.get())->Draw();
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             SpriteHandle_DrawOnce(&r[0], 1);
         } else {
             TextRenderer_Draw(TextRenderer_GetInstance(), &text, 1);
@@ -603,7 +603,7 @@ void clGetCoinSum::Layout() {
 void clGetCoinSum::Update() {
         float x = tracks[3].value;
         float y = tracks[4].value;
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             r[0].Show(x - 201.0f, y - 28.5f, 1.0f);
         } else {
             TexMgr_SetPos(&text, x - 250.0f, y - 28.5f);
@@ -642,7 +642,7 @@ void clGetSumLine::Draw() {
             bar->SetPos(x - 20.0f, y - 30.0f);
         }
         (bar.get())->Draw();
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             label.Show(43.0f + x, y - 1.0f, 1.0f);
         } else {
             label.Show(27.0f + x, y - 1.0f, 1.0f);
@@ -712,7 +712,7 @@ ItemWnd::ItemWnd()
         texts[i].font = 1;
         TexMgr_SetAlign(&texts[i], 1);
     }
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         TexMgr_SetPos(&texts[0], 320.0f, 341.0f);
         TexMgr_SetPos(&texts[1], 320.0f, 365.0f);
         TexMgr_SetPos(&texts[2], 320.0f, 389.0f);
@@ -914,7 +914,7 @@ void ItemWnd::Open() {
                 d[2] = -1;
             }
             int row = 0;
-            if (isJapanese() == 1) {
+            if (isEnglishVersion() == 1) {
                 if (d[3] < 0) {
                     row = 1;
                 } else {
@@ -1677,7 +1677,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
     bar->layer = 1;
     ResCtrl_Clear(&label);
     label.resId = 0x16D7;
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         label.Show(393.0f, 298.0f, 1.0f);
     } else {
         label.Show(377.0f, 284.0f, 1.0f);
@@ -1814,7 +1814,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     tracks[4].Set(379.5f, 379.5f, 1.0e39f);
     tracks[3].Set(960.0f, 320.0f, 0.05f);
     r[0].resId = 0x16D6;
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         r[1].resId = 0x16D8;
     } else {
         r[1].resId = 0x1924;
@@ -1980,7 +1980,7 @@ void NextWnd::Start(int n) {
         }
         SetDigits();
         if (value < 100) {
-            if (isJapanese() == 0) {
+            if (isEnglishVersion() == 0) {
                 digits[0].Show(323.5f, 295.0f, 1.0f);
                 digits[1].Show(258.0f, 295.0f, 1.0f);
             } else {
@@ -1989,7 +1989,7 @@ void NextWnd::Start(int n) {
             }
             ResCtrl_Clear(&digits[2]);
             digits[2].resId = 0x1ECD;
-        } else if (isJapanese() == 0) {
+        } else if (isEnglishVersion() == 0) {
             digits[0].Show(344.5f, 295.0f, 1.0f);
             digits[1].Show(289.5f, 295.0f, 1.0f);
             digits[2].Show(234.5f, 295.0f, 1.0f);

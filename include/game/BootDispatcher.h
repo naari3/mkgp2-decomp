@@ -33,7 +33,7 @@ void ServiceValue_Set(int);
 struct clCallback *SetActiveCamera(int idx, struct clCallback *hook);
 unsigned char VBlankValue_Get(void);
 void VBlankValue_Set(int);
-int isJapanese(void);
+int isEnglishVersion(void);
 
 #ifdef __cplusplus
 }

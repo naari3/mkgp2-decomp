@@ -80,7 +80,7 @@ struct clCardPrinterChecker : clInterface {
         PrintObject *self=this;
         DebugPrintf(messages+0x65C);
         unsigned char needsCleaning=0;
-        if (isJapanese()==0) {
+        if (isEnglishVersion()==0) {
             if (g_backupData.card.printCount>=100) needsCleaning=1;
         } else if (Backup_GetMinutesSinceBoot(0xA8)==1) needsCleaning=1;
         if (!needsCleaning) { self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::Finish); return CHECK_OK; }
@@ -160,50 +160,50 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
 
     switch (self->result) {
     case 1:
-        if (isJapanese()==0) {
-            const char *text=(const char *)g_printerCheckerTexts[isJapanese()];
+        if (isEnglishVersion()==0) {
+            const char *text=(const char *)g_printerCheckerTexts[isEnglishVersion()];
             TexMgr_DrawText_Format_Variant2(1,212.0f,256.0f,"%s",text);
         } else {
-            const char *text=(const char *)g_printerCheckerTexts[isJapanese()];
+            const char *text=(const char *)g_printerCheckerTexts[isEnglishVersion()];
             TexMgr_DrawText_Format_Variant2(1,119.0f,240.0f,"%s",text);
         }
         CardPrinterChecker_DrawStatusErrorLabel(self->error);
         break;
     case 2: {
-        const char *text=(const char *)g_printerCheckerTexts[2+isJapanese()];
-        TexMgr_DrawText_Format_Variant2(1,float(164-(isJapanese()==1 ? 40:0)),256.0f,"%s",text);
-        TexMgr_DrawText_Format_Variant2(0,136.0f,296.0f,"%s",(const char *)g_printerCheckerTexts[4+isJapanese()]);
+        const char *text=(const char *)g_printerCheckerTexts[2+isEnglishVersion()];
+        TexMgr_DrawText_Format_Variant2(1,float(164-(isEnglishVersion()==1 ? 40:0)),256.0f,"%s",text);
+        TexMgr_DrawText_Format_Variant2(0,136.0f,296.0f,"%s",(const char *)g_printerCheckerTexts[4+isEnglishVersion()]);
         break;
     }
     case 3: {
-        const char *text=(const char *)g_printerCheckerTexts[6+isJapanese()];
-        TexMgr_DrawText_Format_Variant2(1,float(200-(isJapanese()==1 ? 50:0)),256.0f,"%s",text);
+        const char *text=(const char *)g_printerCheckerTexts[6+isEnglishVersion()];
+        TexMgr_DrawText_Format_Variant2(1,float(200-(isEnglishVersion()==1 ? 50:0)),256.0f,"%s",text);
         break;
     }
     case 4: {
-        TexMgr_DrawText_Format_Variant2(1,212.0f,256.0f,"%s",(const char *)g_printerCheckerTexts[8+isJapanese()]);
+        TexMgr_DrawText_Format_Variant2(1,212.0f,256.0f,"%s",(const char *)g_printerCheckerTexts[8+isEnglishVersion()]);
         ResCtrl rc;
         rc.resId=0x735; rc.Show(320.0f,348.0f,1.0f);
         SpriteHandle_DrawOnce(&rc,0);
         break;
     }
     case 5: {
-        TexMgr_DrawText_Format_Variant2(0,152.0f,184.0f,"%s",(const char *)g_printerCheckerTexts[12+isJapanese()]);
-        if (isJapanese()==0) {
-            TexMgr_DrawText_Format_Variant2(1,128.0f,142.0f,"%s",(const char *)g_printerCheckerTexts[10+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,104.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[14+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,104.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[16+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,104.0f,320.0f,"%s",(const char *)g_printerCheckerTexts[18+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,392.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[20+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,392.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[22+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,152.0f,256.0f,"%s",(const char *)g_printerCheckerTexts[24+isJapanese()]);
+        TexMgr_DrawText_Format_Variant2(0,152.0f,184.0f,"%s",(const char *)g_printerCheckerTexts[12+isEnglishVersion()]);
+        if (isEnglishVersion()==0) {
+            TexMgr_DrawText_Format_Variant2(1,128.0f,142.0f,"%s",(const char *)g_printerCheckerTexts[10+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,104.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[14+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,104.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[16+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,104.0f,320.0f,"%s",(const char *)g_printerCheckerTexts[18+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,392.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[20+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,392.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[22+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,152.0f,256.0f,"%s",(const char *)g_printerCheckerTexts[24+isEnglishVersion()]);
         } else {
-            TexMgr_DrawText_Format_Variant2(1,110.0f,158.0f,"%s",(const char *)g_printerCheckerTexts[10+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,57.0f,256.0f,"%s",(const char *)g_printerCheckerTexts[14+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,72.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[16+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,72.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[18+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,350.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[20+isJapanese()]);
-            TexMgr_DrawText_Format_Variant2(0,360.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[22+isJapanese()]);
+            TexMgr_DrawText_Format_Variant2(1,110.0f,158.0f,"%s",(const char *)g_printerCheckerTexts[10+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,57.0f,256.0f,"%s",(const char *)g_printerCheckerTexts[14+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,72.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[16+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,72.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[18+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,350.0f,288.0f,"%s",(const char *)g_printerCheckerTexts[20+isEnglishVersion()]);
+            TexMgr_DrawText_Format_Variant2(0,360.0f,304.0f,"%s",(const char *)g_printerCheckerTexts[22+isEnglishVersion()]);
         }
         self->DrawLeftChoice();
         { ResCtrl right;

@@ -350,7 +350,7 @@ int DrawLinkErrorOverlay(void)
     TextManager tex;
     tex.SetColor(-1);
     tex.SetPos(202.0f, 210.0f);
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         tex.SetTexture("係員を呼んでください");
     } else {
         tex.SetTexture("Please call an attendant.");
@@ -358,7 +358,7 @@ int DrawLinkErrorOverlay(void)
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
     tex.SetPos(178.0f, 242.0f);
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         tex.SetTexture("通信エラーが発生しました");
     } else {
         tex.SetTexture("   Link error occurred.");

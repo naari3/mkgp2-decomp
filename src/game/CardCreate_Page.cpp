@@ -1421,7 +1421,7 @@ clTestMode::clTestMode(int pageId_)
     ClSound_StopAll();
     clStream_StopAll();
     Frame_SetClearColor(0, 0, 0, 0);
-    this->isJapaneseFlag = isJapanese();
+    this->isEnglishFlag = isEnglishVersion();
     if (g_displayContext == 0) {
         g_displayContext = new DisplayContext;
     }

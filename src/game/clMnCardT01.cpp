@@ -71,7 +71,7 @@ clMnCardT01::clMnCardT01(int id)
     texts[0].SetPos(116.0f, 92.0f);
     texts[1].SetPos(116.0f, 116.0f);
     texts[2].SetPos(116.0f, 140.0f);
-    jp = isJapanese() != 0;
+    jp = isEnglishVersion() != 0;
     texts[0].SetTexture(g_noCardWarningText[jp][0]);
     texts[1].SetTexture(g_noCardWarningText[jp][1]);
     texts[2].SetTexture(g_noCardWarningText[jp][2]);

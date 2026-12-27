@@ -137,7 +137,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
 {
     obj = 0;
     active = 0;
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         obj = new clNormal3D("jugem_finalrap.dat", 0);
     } else {
         obj = new clNormal3D("jugem_finalrap_usa.dat", 0);
