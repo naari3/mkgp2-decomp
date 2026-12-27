@@ -34,7 +34,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
+void PSVECSubtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
 float PSVECSquareMag(const Vec3 *v);
 }
 
@@ -104,7 +104,7 @@ inline void clKPCharaData_NokoPata::Update() {
             v.x = KartDriver_GetKartRootMtx(k)[3];
             v.y = KartDriver_GetKartRootMtx(k)[7];
             v.z = KartDriver_GetKartRootMtx(k)[11];
-            Vec3_Subtract(&v, (const Vec3 *)data, &v);
+            PSVECSubtract(&v, (const Vec3 *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) near = 1;
             break;
         }

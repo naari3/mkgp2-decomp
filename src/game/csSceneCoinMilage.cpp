@@ -791,11 +791,11 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     counter = c;
     startMilage = c;
     milage = GetCoinMilage(&g_playerData);
-    perfectCoins = GetWinBonus();
+    perfectCoins = GetCoinGoalBonus();
     earned = GetBaseCoins();
     if (g_gameMode == GAMEMODE_TA) {
-        bonus1 = GetBattleBonus();
-        bonus2 = GetExtraBattleBonus();
+        bonus1 = GetTaTimeBonus();
+        bonus2 = GetTaExtraBonus();
     } else if (g_gameMode == GAMEMODE_GP) {
         bonus1 = GetPositionBonus();
         bonus2 = GetCoinCount();

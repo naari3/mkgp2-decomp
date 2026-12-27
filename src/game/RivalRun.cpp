@@ -776,24 +776,24 @@ extern "C++" void RIRival::Update() {
     mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
     speed = this->car->GetCurrentSpeed();
     this->Tactics();
-    Vec3_Subtract(&this->aim, &this->pos, &toAim);
+    PSVECSubtract(&this->aim, &this->pos, &toAim);
     toAim.y = 0.0f;
-    Vec3_Normalize(&toAim, &toAim);
+    PSVECNormalize(&toAim, &toAim);
     right.x = mtx[0];
     right.y = 0.0f;
     right.z = mtx[8];
     fwd.x = mtx[2];
     fwd.y = 0.0f;
     fwd.z = mtx[10];
-    Vec3_Normalize(&right, &right);
-    Vec3_Normalize(&fwd, &fwd);
+    PSVECNormalize(&right, &right);
+    PSVECNormalize(&fwd, &fwd);
 
     if (IsRaceStarted() == 1) {
         if (this->holdFrames > 0) {
             this->holdFrames--;
         }
-        side = Vec3_Dot(&toAim, &right);
-        if (Vec3_Dot(&toAim, &fwd) <= 0.0f) {
+        side = PSVECDotProduct(&toAim, &right);
+        if (PSVECDotProduct(&toAim, &fwd) <= 0.0f) {
             if (side > 0.0f) {
                 side = 1.0f;
             } else {
@@ -951,11 +951,11 @@ static inline void RR_Follow(RRPathFollower *pf, const Vec *pts, int last, const
             pf->dir.y = 0.0f;
             pf->dir.z = c[1].z - c[0].z;
         }
-        Vec3_Normalize(&pf->dir, &pf->dir);
+        PSVECNormalize(&pf->dir, &pf->dir);
         relp->x = pf->target.x - pos->x;
         relp->y = 0.0f;
         relp->z = pf->target.z - pos->z;
-        dot = Vec3_Dot(relp, &pf->dir);
+        dot = PSVECDotProduct(relp, &pf->dir);
         if (pf->seg == last) {
             if (dot < pf->endDist) {
                 float t = 150.0f - dot;
@@ -1063,9 +1063,9 @@ extern "C++" void RIRival::Tactics() {
         other.z = o[11];
     }
     dist = this->follower->CalcDistance(&other, &me);
-    Vec3_Subtract(&other, &me, &dir);
-    Vec3_Normalize(&dir, &n);
-    dot = Vec3_Dot(&dir, &side);
+    PSVECSubtract(&other, &me, &dir);
+    PSVECNormalize(&dir, &n);
+    dot = PSVECDotProduct(&dir, &side);
 
     if (dist > 800.0f) {
         this->accelScale = this->info->accelNear;
@@ -1163,8 +1163,8 @@ extern "C++" void RIRival::Tactics() {
         fwd.x = mtx[2];
         fwd.y = 0.0f;
         fwd.z = mtx[10];
-        Vec3_Normalize(&fwd, &fwd);
-        if (Vec3_Dot(&n, &fwd) > 0.98f) {
+        PSVECNormalize(&fwd, &fwd);
+        if (PSVECDotProduct(&n, &fwd) > 0.98f) {
             this->aimFrames = 0;
         } else if (this->item != ITEM_BANANA && dist > 50.0f) {
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
@@ -1198,21 +1198,21 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
-                dist += Vec3_Magnitude(&rel);
+                dist += PSVECMag(&rel);
             }
         } else {
             for (i = a; i < b; i++) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
-                dist -= Vec3_Magnitude(&rel);
+                dist -= PSVECMag(&rel);
             }
         }
     }
     rel.x = pts[a].x;
     rel.y = pts[a].y;
     rel.z = pts[a].z;
-    Vec3_Subtract(from, &rel, &rel);
+    PSVECSubtract(from, &rel, &rel);
     if (a == count - 1) {
         dir.x = pts[a].x - pts[a - 1].x;
         dir.y = 0.0f;
@@ -1222,12 +1222,12 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
         dir.y = 0.0f;
         dir.z = pts[a + 1].z - pts[a].z;
     }
-    Vec3_Normalize(&dir, &dir);
-    dist += Vec3_Dot(&rel, &dir);
+    PSVECNormalize(&dir, &dir);
+    dist += PSVECDotProduct(&rel, &dir);
     rel.x = pts[b].x;
     rel.y = pts[b].y;
     rel.z = pts[b].z;
-    Vec3_Subtract(to, &rel, &rel);
+    PSVECSubtract(to, &rel, &rel);
     if (b == count - 1) {
         dir.x = pts[b].x - pts[b - 1].x;
         dir.y = 0.0f;
@@ -1237,8 +1237,8 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
         dir.y = 0.0f;
         dir.z = pts[b + 1].z - pts[b].z;
     }
-    Vec3_Normalize(&dir, &dir);
-    dist -= Vec3_Dot(&rel, &dir);
+    PSVECNormalize(&dir, &dir);
+    dist -= PSVECDotProduct(&rel, &dir);
     return dist;
 }
 

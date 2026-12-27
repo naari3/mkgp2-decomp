@@ -48,7 +48,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
+extern void PSVECSubtract(const Vec3f *, Vec3f *, Vec3f *);
 extern float PSVECSquareMag(Vec3f *);
 extern double atan2(double, double);
 #include "game/MemoryManager_Alloc.h"
@@ -102,7 +102,7 @@ void clDKBirdB::Update() {
             kp.y = KartDriver_GetKartRootMtx(kart)[7];
             kp.z = KartDriver_GetKartRootMtx(kart)[11];
             for (i = 0; i < 3; i++) {
-                Vec3_Subtract(&sPaths[i].trigger, &kp, &d);
+                PSVECSubtract(&sPaths[i].trigger, &kp, &d);
                 if (PSVECSquareMag(&d) < 1000000.0f) {
                     if (this->markers[i].state == DKBIRD_WAIT) {
                         this->markers[i].state = DKBIRD_FLY;

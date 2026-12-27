@@ -58,7 +58,7 @@ clFlowTitle::clFlowTitle() {
     g_continueChosen = 0;
     g_continueAsBattleGuest = 0;
     g_continueAfterGpClear = 0;
-    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
+    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
     if (MenuInput_Get()) {
         StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);
         StrPcb_ResetCommands_NeutralDefault(StrPcb_GetInstance());

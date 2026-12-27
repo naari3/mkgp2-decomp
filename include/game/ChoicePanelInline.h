@@ -35,7 +35,7 @@ extern BackupData g_backupData;
 extern void UiSE_Decide2(void);
 extern void UiSE_SelectChange(void);
 extern int Clamp_Int(int v, int lo, int hi);
-extern int CreditMgr_GetCreditCount(int slot);
+extern int CreditMgr_GetCoinsNeeded(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
 extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
@@ -301,19 +301,19 @@ extern "C" inline void ChoicePanel_RefreshLayout(ChoicePanel *o) {
 extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
     if (o->state < 2 && o->creditOn == 1) {
         bool unavailable;
-        int credits = CreditMgr_GetCreditCount(o->creditMgr);
+        int credits = CreditMgr_GetCoinsNeeded(o->creditMgr);
         unavailable = credits <= 0 || CreditMgr_GetCoinsPerCredit(o->creditMgr) == -1;
         if (!unavailable && o->credits != credits) {
             o->credits = credits;
             if (!isEnglishVersion()) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
                 void **text = (void **)&o->labels.at(0);
-                TexMgr_SetTexture((TextManager *)*text, info->textA, CreditMgr_GetCreditCount(o->creditMgr));
+                TexMgr_SetTexture((TextManager *)*text, info->textA, CreditMgr_GetCoinsNeeded(o->creditMgr));
                 TexMgr_ApplyAlign(o->labels.at(0));
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
                 void **text = (void **)&o->labels.at(1);
-                TexMgr_SetTexture((TextManager *)*text, info->textB, CreditMgr_GetCreditCount(o->creditMgr));
+                TexMgr_SetTexture((TextManager *)*text, info->textB, CreditMgr_GetCoinsNeeded(o->creditMgr));
                 TexMgr_ApplyAlign(o->labels.at(1));
             }
         } else if (unavailable == 1) {

@@ -1343,11 +1343,11 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
         SetupMatrix__Bounds(j); PSMTXMultVec(j->mtx,&lo,&lo);
         SetupMatrix__Bounds(j); PSMTXMultVec(j->mtx,&hi,&hi);
     }
-    Vec3_Subtract(&lo,&center,&lo);
-    Vec3_Subtract(&hi,&center,&hi);
+    PSVECSubtract(&lo,&center,&lo);
+    PSVECSubtract(&hi,&center,&hi);
     sq=PSVECSquareMag(&lo);
-    if (PSVECSquareMag(&hi)>sq) r=Vec3_Magnitude(&hi);
-    else r=Vec3_Magnitude(&lo);
+    if (PSVECSquareMag(&hi)>sq) r=PSVECMag(&hi);
+    else r=PSVECMag(&lo);
     if (out) { out->x=center.x;out->y=center.y;out->z=center.z; }
     if (radius) *radius=r;
     return 1;
@@ -1791,10 +1791,10 @@ void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *ou
     Vec3f dir;
     Vec3f side;
     Vec3f mid;
-    Vec3_Subtract(c, a, &dir);
+    PSVECSubtract(c, a, &dir);
     PSVECScale(&dir, &mid, 0.5f);
     PSVECAdd(a, &mid, &mid);
-    Vec3_Subtract(b, &mid, &side);
+    PSVECSubtract(b, &mid, &side);
     PSVECScale(&dir, &dir, t);
     PSVECScale(&side, &side, g_sinLut[(int)(11.377778f * (57.29578f * (3.1415927f * t))) & 0xFFF]);
     PSVECAdd(a, &dir, out);

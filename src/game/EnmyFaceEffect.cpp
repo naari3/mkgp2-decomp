@@ -1250,7 +1250,7 @@ void clEFacePoly::DrawPoly() {
         CObj_GetEyePosition(scene, &eye);
         offset.x = eye.x - pos.x;
         offset.z = eye.z - pos.z;
-        Vec3_Normalize(&offset, &offset);
+        PSVECNormalize(&offset, &offset);
         offset.x *= 0.1f;
         offset.z *= 0.1f;
     }

@@ -65,9 +65,9 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
     dir.x = to->x - from->x;
     dir.y = 0.0f;
     dir.z = to->z - from->z;
-    Vec3_Normalize(&fwd, &fwd);
-    Vec3_Normalize(&dir, &dir);
-    if (Vec3_Dot(&fwd, &dir) < (-0.4f)) {
+    PSVECNormalize(&fwd, &fwd);
+    PSVECNormalize(&dir, &dir);
+    if (PSVECDotProduct(&fwd, &dir) < (-0.4f)) {
         return 1;
     }
     return 0;
@@ -275,7 +275,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             dir.x = m[0][2];
             dir.y = 0.0f;
             dir.z = m[2][2];
-            Vec3_Normalize(&dir, &dir);
+            PSVECNormalize(&dir, &dir);
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_SetDirection(obj, dir);
             ItemObject_SetOwner(obj, kart->contextSlot, kart);
@@ -739,7 +739,7 @@ void KartMovement_SetRemainingLaps(KartDriver *km, int laps) {
 
 
 float KartMovement_GetVelocityMagnitude(KartDriver *km) {
-    return Vec3_Magnitude((Vec3 *)km->velocity);
+    return PSVECMag((Vec3 *)km->velocity);
 }
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
@@ -2232,7 +2232,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
     if (obj->ponytailJoint && obj->ponytail) {
         if ((int)obj->ponytail->GetAnimFrame() % 30 == 0) {
             int frame = 0;
-            float speed = Vec3_Magnitude((Vec3 *)&obj->velocity);
+            float speed = PSVECMag((Vec3 *)&obj->velocity);
             if (speed > 0.6f)
                 frame = 90;
             else if (speed > 0.4f)
@@ -2260,13 +2260,13 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
             forward.y = 0.0f;
             forward.z = matrix[2][0];
             float(*view)[4] = GetCourseScene3D()->GetViewMatrix_Cached();
-            Vec3_Normalize(&forward, &forward);
+            PSVECNormalize(&forward, &forward);
             Vec3f camera;
             camera.x = view[0][2];
             camera.y = 0.0f;
             camera.z = -view[2][2];
-            Vec3_Normalize(&camera, &camera);
-            float dot = Vec3_Dot(&camera, &forward);
+            PSVECNormalize(&camera, &camera);
+            float dot = PSVECDotProduct(&camera, &forward);
             if (dot > 0.25f) dot = 0.25f;
             if (dot < (-0.25f)) dot = -0.25f;
             clMslDisp *overlay = obj->mslDisp;

@@ -90,28 +90,28 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity
   center.x=kart[0][3];
   center.y=kart[1][3];
   center.z=kart[2][3];
-  Vec3_Subtract(&ball->pos,&center,&delta);
-  if (Vec3_Magnitude(&delta)<distance) {
+  PSVECSubtract(&ball->pos,&center,&delta);
+  if (PSVECMag(&delta)<distance) {
    float side_abs, side, speed;
    ball->hit=1;
-   Vec3_Normalize(&delta,&delta);
+   PSVECNormalize(&delta,&delta);
    ball->pos.x=delta.x*distance+center.x;
    ball->pos.y=delta.y*distance+center.y;
    ball->pos.z=delta.z*distance+center.z;
-   Vec3_Normalize(&ball->velocity,&work);
-   if (Vec3_Dot(&delta,&work)<0.0f) {
-    PSVECScale(&delta,&work,-2.0f*Vec3_Dot(&delta,&ball->velocity));
+   PSVECNormalize(&ball->velocity,&work);
+   if (PSVECDotProduct(&delta,&work)<0.0f) {
+    PSVECScale(&delta,&work,-2.0f*PSVECDotProduct(&delta,&ball->velocity));
     PSVECAdd(&work,&ball->velocity,&ball->velocity);
    }
    work.x=delta.x*radius;
    work.y=delta.y*radius;
    work.z=delta.z*radius;
    {
-    float forward_dot = Vec3_Dot(&work,&forward);
+    float forward_dot = PSVECDotProduct(&work,&forward);
     if (forward_dot) {
-     side=Vec3_Dot(&work,&right);
+     side=PSVECDotProduct(&work,&right);
      if (side<0.0f) side_abs=-side; else side_abs=side;
-     speed=Vec3_Magnitude(kart_velocity);
+     speed=PSVECMag(kart_velocity);
      if (side_abs<=ball->radius*ball->inner) {
       ball->velocity.x+=2.0f*(kart[0][2]*speed);
       ball->velocity.y+=2.0f*(kart[1][2]*speed)+1.0f;
@@ -139,7 +139,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity
   }
  }
  {
-  float speed=Vec3_Magnitude(&ball->velocity);
+  float speed=PSVECMag(&ball->velocity);
   if(speed>10.0f) {
    float scale=10.0f/speed;
    ball->velocity.x*=scale;
@@ -178,7 +178,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity
  wall_hit=0;
  for(i=0;i<4;i++) {
   if(Terrain_RaycastWall(&old_points.v[i],&new_points.v[i],&contact,&normal)==1) {
-   Vec3_Subtract(&contact,&new_points.v[i],&delta);
+   PSVECSubtract(&contact,&new_points.v[i],&delta);
    delta.y=0.0f;
    PSVECAdd(&ball->pos,&delta,&ball->pos);
    for(j=i;j<4;j++) PSVECAdd(&new_points.v[j],&delta,&new_points.v[j]);
@@ -186,9 +186,9 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity
   }
  }
  if(wall_hit) {
-  Vec3_Normalize(&ball->velocity,&work);
-  if(Vec3_Dot(&normal,&work)>0.0f) {
-   PSVECScale(&normal,&work,-2.0f*Vec3_Dot(&normal,&ball->velocity));
+  PSVECNormalize(&ball->velocity,&work);
+  if(PSVECDotProduct(&normal,&work)>0.0f) {
+   PSVECScale(&normal,&work,-2.0f*PSVECDotProduct(&normal,&ball->velocity));
    PSVECAdd(&work,&ball->velocity,&ball->velocity);
    ball->velocity.x*=ball->restitution;
    ball->velocity.z*=ball->restitution;
@@ -211,7 +211,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity
    work.x=ball->velocity.z;
    work.y=0.0f;
    work.z=-ball->velocity.x;
-   speed=Vec3_Magnitude(&work);
+   speed=PSVECMag(&work);
    if(speed>0.0f) {
     PSMTXRotAxisRad(rolling_rotation,&work,0.01f*(3.1415927f*speed));
     PSMTXConcat(rolling_rotation,ball->mtx,ball->mtx);

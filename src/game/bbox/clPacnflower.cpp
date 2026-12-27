@@ -87,7 +87,7 @@ extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, const Vec *, int);
 #include "game/KartItem.h"
 /* as above */
-extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
+extern void PSVECSubtract(const Vec *, const Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
 extern unsigned char SoundMgr_IsReady(int);
 extern unsigned char SoundMgr_Calc3DParams(int, const Vec *, unsigned char *, unsigned char *, unsigned char *);
@@ -125,7 +125,7 @@ void clPacnflower::Update() {
                 p.x = KartDriver_GetKartRootMtx(kart)[3];
                 p.y = KartDriver_GetKartRootMtx(kart)[7];
                 p.z = KartDriver_GetKartRootMtx(kart)[11];
-                Vec3_Subtract(&p, &pos[i], &p);
+                PSVECSubtract(&p, &pos[i], &p);
                 if (PSVECSquareMag(&p) < 90000.0f) {
                     if (f->active == 0) {
                         f->active = 1;

@@ -20,11 +20,11 @@ int g_cardT02WaitStep;
 #include "game/UISeHelpers.h"
 }
 
-static inline unsigned char CardCreditUnavailable(clMnCardT02 *self) {
+static inline unsigned char CardCreditReady(clMnCardT02 *self) {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCreditCount(self->slot) == 0) {
+    if (CreditMgr_GetCoinsNeeded(self->slot) == 0) {
         return 1;
     }
     return 0;
@@ -37,8 +37,8 @@ clMnCardT02::clMnCardT02(int mode_, int id) : clMnCardT0Interface(id) {
     coins = CreditMgr_GetCoinCount(0, -1);
     firstTry = 1;
     slot = CREDIT_SLOT_CARD_RENEW;
-    unavailableShown = 0;
-    creditUnavailable = 0;
+    readyShown = 0;
+    creditReady = 0;
     lightTimer = 0;
     state = STATE_INTRO;
     subState = STEP_EJECT_START;
@@ -66,10 +66,10 @@ void clMnCardT02::Select() {
         timer = 1201;
     }
     this->coins = coins;
-    unsigned char unavailable = CardCreditUnavailable(this);
-    if (unavailable && creditUnavailable != unavailable && !unavailableShown && cursor > 0) {
+    unsigned char ready = CardCreditReady(this);
+    if (ready && creditReady != ready && !readyShown && cursor > 0) {
         fader->Set(0, 15, 15);
-        unavailableShown = 1;
+        readyShown = 1;
         state = STATE_CHOOSE_YES;
         resumeState = STATE_MAIN;
     }
@@ -121,7 +121,7 @@ void clMnCardT02::Select() {
         }
         g_cardT02PopupAlt = 0;
     }
-    creditUnavailable = unavailable;
+    creditReady = ready;
 }
 
 void clMnCardT02::Eject() {
@@ -333,7 +333,7 @@ void clMnCardT02::Update() {
                 timer = 1201;
             }
             this->coins = coins;
-            creditUnavailable = CardCreditUnavailable(this);
+            creditReady = CardCreditReady(this);
             this->state = STATE_MAIN;
         }
         break;

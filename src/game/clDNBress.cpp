@@ -7,17 +7,19 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/pmf.h"
 /*
- * 0x80226954..0x802280F8: clDNBress (dnBress.cpp), the ice dinosaur's breath
- * on Dino Dino Jungle. When a kart comes close, the dinosaur animation plays,
- * a breath sound starts and fire/frost particles (two variants, picked by the
- * reverse-course flag) are spawned through pointer-to-member tables. Four
- * smoke puffs rise over the lake.
+ * 0x80226954..0x802280F8: clDNBress (dnBress.cpp), the dinosaur's fire
+ * breath on Dino Dino Jungle (its joint is named DNA_ef_ice_joint). When the
+ * race leader (or the player) comes close, the dinosaur animation plays and
+ * breath particles are spawned through pointer-to-member tables: white puffs
+ * that turn red, with one of two motions picked by the reverse-course flag.
+ * The breath is drawn and heard only while the player is inside
+ * g_dnBressPlayerAreaRect. Four smoke puffs rise from a box beside it.
  *
  * One TU (docs/notes/rtti_classes.md, "clDNBress"): deferred code generation,
  * so the definitions are in reverse address order. Its .rodata starts with the
  * dinosaur and start gate animation data (clDNBress_anim.inc); the constructor
  * reaches its file names and strings off that section's base. The squared
- * radii, turn rates and the breath box sizes are dynamically initialized
+ * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
 
@@ -93,7 +95,7 @@ static const TrackGroup kStartGateMotions[2] = {
 };
 
 extern "C" {
-/* fakematch (hand): the breath box sizes are read two points past each list
+/* fakematch (hand): the smoke box sizes are read two points past each list
  * (probably meant `end[t] - start[t]`: the second row runs into the rectangle
  * and the next table). MWCC cannot move a read outside an object's known
  * bounds across the initializer's stores, and the original does move them:
@@ -105,13 +107,13 @@ extern "C" {
  * again); the end points as Vec3f[2] with the rectangle as its own table
  * 252; start, end and rectangle as one struct 316; as one float array read
  * through a cast 348. */
-inline const Vec3f *BreathStart() {
-    extern const Vec3f g_dnBressSpawnOrigin[];
-    return g_dnBressSpawnOrigin;
+inline const Vec3f *SmokeStart() {
+    extern const Vec3f g_dnBressSmokeOrigin[];
+    return g_dnBressSmokeOrigin;
 }
-inline const Vec3f *BreathEnd() {
-    extern const float g_dnBressSpawnEnd[];
-    return (const Vec3f *)g_dnBressSpawnEnd;
+inline const Vec3f *SmokeEnd() {
+    extern const float g_dnBressSmokeEnd[];
+    return (const Vec3f *)g_dnBressSmokeEnd;
 }
 
 extern const int g_dnBressPhaseFrames[4][2] = {
@@ -120,21 +122,21 @@ extern const int g_dnBressPhaseFrames[4][2] = {
     { 60, 50 },
     { 120, 120 }
 };
-extern const float g_dnBressTickColor[3] = {
+extern const float g_dnBressSmokeColor[3] = {
     1.0f, 0.3f, 0.3f
 };
-extern const float g_dnBressStartColor[3] = {
+extern const float g_dnBressBreathColor[3] = {
     1.0f, 1.0f, 1.0f
 };
-extern const float g_dnBressTriggerRect[10] = {
+extern const float g_dnBressPlayerAreaRect[10] = {
     2000.0f, -4200.0f, 5000.0f, -2000.0f, 0.6f, 0.75f, 0.6f, 70.0f,
     70.0f, 70.0f
 };
-extern const Vec3f g_dnBressSpawnOrigin[2] = {
+extern const Vec3f g_dnBressSmokeOrigin[2] = {
     { 3670.0f, 150.0f, -3250.0f },
     { 3880.0f, 150.0f, -2846.0f }
 };
-extern const float g_dnBressSpawnEnd[10] = {
+extern const float g_dnBressSmokeEnd[10] = {
     3750.0f, 230.0f, -2971.0f, 4049.0f, 230.0f, -2800.0f, 3122.0f, 4412.0f,
     -3700.0f, -2390.0f
 };
@@ -167,9 +169,9 @@ float g_dnBressBreathDirX = 0.0f;
 float g_dnBressBreathDirY = 0.0f;
 float g_dnBressBreathDirZ = -1.0f;
 
-float g_dnBressSpawnSpread[2][3] = {
-    { BreathEnd()[2].x - BreathStart()[2].x, BreathEnd()[2].y - BreathStart()[2].y, BreathEnd()[2].z - BreathStart()[2].z },
-    { BreathEnd()[3].x - BreathStart()[3].x, BreathEnd()[3].y - BreathStart()[3].y, BreathEnd()[3].z - BreathStart()[3].z }
+float g_dnBressSmokeSpread[2][3] = {
+    { SmokeEnd()[2].x - SmokeStart()[2].x, SmokeEnd()[2].y - SmokeStart()[2].y, SmokeEnd()[2].z - SmokeStart()[2].z },
+    { SmokeEnd()[3].x - SmokeStart()[3].x, SmokeEnd()[3].y - SmokeStart()[3].y, SmokeEnd()[3].z - SmokeStart()[3].z }
 };
 }
 
@@ -228,8 +230,8 @@ clDNBress::clDNBress(HSD_JObj *) {
         HSD_JObjSetFlags(Object_GetRootJObj(fx), 0x200);
     }
     for (int i = 0; i < 20; i++) {
-        parts[i].active = 0;
-        parts[i].c[0] = parts[i].c[1] = parts[i].c[2] = 1.0f;
+        breath[i].active = 0;
+        breath[i].c[0] = breath[i].c[1] = breath[i].c[2] = 1.0f;
     }
     for (int i = 0; i < 4; i++) {
         smoke[i].active = 0;
@@ -277,7 +279,7 @@ void clDNBress::Breathe() {
     if ((k = g_playerRenderObj) != 0) {
         float x = KartDriver_GetKartRootMtx(k)[3];
         float z = KartDriver_GetKartRootMtx(k)[11];
-        if (InRect(x, z, g_dnBressTriggerRect) == 1) {
+        if (InRect(x, z, g_dnBressPlayerAreaRect) == 1) {
             hidden = 0;
             if (!sePlaying) {
                 if (g_gameMode != GAMEMODE_VS) {
@@ -343,7 +345,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.2f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressStartColor;
+    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressBreathColor;
     float a = 3.141592f * g_randTable48[randIdx] - 1.570796f;
     freeSlot->dvx = dir.x * LUTTrig_SinRad(a);
     freeSlot->dvz = dir.z * LUTTrig_CosRad(a);
@@ -402,7 +404,7 @@ void clDNBress::SpawnFire1() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.3f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressStartColor;
+    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressBreathColor;
     freeSlot->dvx = dir.x * g_randTable48[randIdx];
     if (++randIdx >= 48) {
         randIdx = 0;
@@ -448,12 +450,12 @@ void clDNBress::UpdFire1(BressParticle *p) {
 
 void clDNBress::Tick() {
     for (int i = 0; i < 20; i++) {
-        if (!parts[i].active) {
-            freeSlot = &parts[i];
+        if (!breath[i].active) {
+            freeSlot = &breath[i];
         } else {
-            PMF_CALL(this, upd)(&parts[i]);
-            if (parts[i].alpha <= 0.0f) {
-                parts[i].active = 0;
+            PMF_CALL(this, upd)(&breath[i]);
+            if (breath[i].alpha <= 0.0f) {
+                breath[i].active = 0;
             }
         }
     }
@@ -475,20 +477,20 @@ void clDNBress::Tick() {
             p->delay--;
         } else {
             p->v.y = 0.4f * g_randTable48[randIdx] + 0.7f;
-            p->pos.x = g_dnBressSpawnSpread[type][0] * g_randTable48[randIdx] + g_dnBressSpawnOrigin[type].x;
+            p->pos.x = g_dnBressSmokeSpread[type][0] * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].x;
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
-            p->pos.y = g_dnBressSpawnOrigin[type].y;
-            p->pos.z = g_dnBressSpawnSpread[type][2] * g_randTable48[randIdx] + g_dnBressSpawnOrigin[type].z;
+            p->pos.y = g_dnBressSmokeOrigin[type].y;
+            p->pos.z = g_dnBressSmokeSpread[type][2] * g_randTable48[randIdx] + g_dnBressSmokeOrigin[type].z;
             p->scale = 3.0f;
             p->alpha = 0.5f;
             p->speed = 0.5f * g_randTable48[randIdx] + 1.0f;
             p->grow = 0.1f * g_randTable48[randIdx] + 0.3f;
             p->active = 1;
-            p->c[0] = g_dnBressTickColor[0];
-            p->c[1] = g_dnBressTickColor[1];
-            p->c[2] = g_dnBressTickColor[2];
+            p->c[0] = g_dnBressSmokeColor[0];
+            p->c[1] = g_dnBressSmokeColor[1];
+            p->c[2] = g_dnBressSmokeColor[2];
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
@@ -496,7 +498,7 @@ void clDNBress::Tick() {
     }
 }
 
-static inline KartDriver *FindActiveKart() {
+static inline KartDriver *FindLeaderKart() {
     KartDriver *kart = 0;
     for (int i = 0; i < 8; i++) {
         KartDriver *k = RaceSlot_GetDriverPtr(i);
@@ -514,7 +516,7 @@ void clDNBress::Update() {
     }
     switch (state) {
     case STATE_WAIT_KART: {
-        KartDriver *kart = FindActiveKart();
+        KartDriver *kart = FindLeaderKart();
         if (kart == 0 && GetPlayerCarObject()) {
             kart = (GetPlayerCarObject())->GetDriver();
         }
@@ -607,12 +609,12 @@ void clDNBress::Draw() {
     }
     GXChannel ch(Object_GetRootJObj(fx), HSD_JObjGetDObj(Object_GetRootJObj(fx)), 0x40000000, 1);
     for (int i = 0; i < 20; i++) {
-        if (parts[i].active) {
-            PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);
-            m[0][3] = parts[i].pos.x;
-            m[1][3] = parts[i].pos.y;
-            m[2][3] = parts[i].pos.z;
-            Object_SetColorRGBA(fx, 0, parts[i].c[0], parts[i].c[1], parts[i].c[2], parts[i].alpha);
+        if (breath[i].active) {
+            PSMTXScale(m, breath[i].scale, breath[i].scale, breath[i].scale);
+            m[0][3] = breath[i].pos.x;
+            m[1][3] = breath[i].pos.y;
+            m[2][3] = breath[i].pos.z;
+            Object_SetColorRGBA(fx, 0, breath[i].c[0], breath[i].c[1], breath[i].c[2], breath[i].alpha);
             ch.PushTransform(m);
         }
     }

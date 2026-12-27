@@ -27,8 +27,8 @@ int g_bboxNodeCount;
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
-extern float Vec3_Magnitude(Vec3 *v);
+extern void PSVECSubtract(Vec3 *a, Vec3 *b, Vec3 *out);
+extern float PSVECMag(Vec3 *v);
 }
 
 /* The octant of `box` that holds the sphere, or -1 when it touches several. */
@@ -101,8 +101,8 @@ void BBox::SetBounds(Vec3 *min, Vec3 *max) {
     this->center.x = 0.5f * (this->max.x + this->min.x);
     this->center.y = 0.5f * (this->max.y + this->min.y);
     this->center.z = 0.5f * (this->max.z + this->min.z);
-    Vec3_Subtract(&this->max, &this->center, &d);
-    this->radius = Vec3_Magnitude(&d);
+    PSVECSubtract(&this->max, &this->center, &d);
+    this->radius = PSVECMag(&d);
 }
 
 void BBox::Clear() {

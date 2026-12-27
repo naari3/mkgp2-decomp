@@ -22,7 +22,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     first=1;
     slot=CREDIT_SLOT_CARD_RENEW;
     changing=0;
-    unavailable=0;
+    creditReady=0;
     inputDelay=0;
     choice=0;
     text=0;
@@ -61,8 +61,8 @@ void clMnCardRenew::Select() {
     int coins=CreditMgr_GetCoinCount(0,-1);
     if(this->coins!=coins) this->timer=1201;
     this->coins=coins;
-    bool noCredit=CreditUnavailable(this);
-    if(noCredit && this->unavailable!=noCredit && this->changing==0 && this->cursor>0) {
+    bool ready=CreditReady(this);
+    if(ready && this->creditReady!=ready && this->changing==0 && this->cursor>0) {
         this->fader->Set(0,15,15);
         this->changing=1;
         this->state=STATE_CHOOSE_YES;
@@ -71,7 +71,7 @@ void clMnCardRenew::Select() {
     if(in->held==1) {
         if(this->cursor==0) {
             UiSE_Decide2();
-            if(CreditMgr_GetCreditCount(this->slot)<=0) {
+            if(CreditMgr_GetCoinsNeeded(this->slot)<=0) {
                 this->state=STATE_CREATE;
                 this->subState=SUB_SAVE_START;
                 this->timer=-1;
@@ -111,7 +111,7 @@ void clMnCardRenew::Select() {
         message->SetTime(-1.0f);
         this->mark->FadeOut();
     }
-    this->unavailable=noCredit;
+    this->creditReady=ready;
 }
 
 void clMnCardRenew::ChooseYes() {
@@ -250,10 +250,10 @@ void clMnCardRenew::Update() {
             int coins=CreditMgr_GetCoinCount(0,-1);
             if(this->coins!=coins) this->timer=1201;
             this->coins=coins;
-            unsigned char noCredit;
-            if(CreditMgr_GetPlayState(CREDIT_SLOT_GAME)==PLAYSTATE_FREE_PLAY) noCredit=1;
-            else if(CreditMgr_GetCreditCount(this->slot)==0) noCredit=1; else noCredit=0;
-            this->unavailable=noCredit;
+            unsigned char ready;
+            if(CreditMgr_GetPlayState(CREDIT_SLOT_GAME)==PLAYSTATE_FREE_PLAY) ready=1;
+            else if(CreditMgr_GetCoinsNeeded(this->slot)==0) ready=1; else ready=0;
+            this->creditReady=ready;
             this->state=STATE_MAIN;
             if(!this->choice) this->choice=new ChoicePanel(0,0,5);
             this->mark->FadeIn();

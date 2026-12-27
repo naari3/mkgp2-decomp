@@ -33,10 +33,10 @@ float PSVECSquareDistance(const Vec *a, const Vec *b);
 
 /* Four of them go by other names in this program's symbols
  * (PSVECSubtract, PSVECNormalize, PSVECMag, PSVECDotProduct). */
-void Vec3_Subtract(const Vec *a, const Vec *b, Vec *a_b);
-void Vec3_Normalize(const Vec *src, Vec *unit);
-float Vec3_Magnitude(const Vec *v);
-float Vec3_Dot(const Vec *a, const Vec *b);
+void PSVECSubtract(const Vec *a, const Vec *b, Vec *a_b);
+void PSVECNormalize(const Vec *src, Vec *unit);
+float PSVECMag(const Vec *v);
+float PSVECDotProduct(const Vec *a, const Vec *b);
 
 #ifdef __cplusplus
 }

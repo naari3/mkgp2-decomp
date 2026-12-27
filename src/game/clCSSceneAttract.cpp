@@ -932,7 +932,7 @@ public:
         timer = 0;
         duration = arg;
         on = 0;
-        credits = CreditMgr_GetCreditCount(0);
+        credits = CreditMgr_GetCoinsNeeded(0);
         if (lang == 0) {
             sprite = new Sprite(0x138, 1, 0);
         } else {
@@ -3379,7 +3379,7 @@ clCSSceneAttract::clCSSceneAttract() {
     firstLoop = 1;
     bannerT = 0.0f;
     bannerPhase = 0;
-    credits = CreditMgr_GetCreditCount(0);
+    credits = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
     f38 = 0;
     if (g_backupData.region == 2) {
@@ -3414,7 +3414,7 @@ clCSSceneAttract::clCSSceneAttract() {
     SetLocalPcbRole(0);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
+    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     g_attractScene = this;
     ClSound_SetAttractMode(1);
@@ -3456,7 +3456,7 @@ void clCSPartsTitle::Update() {
         sprite->AdvanceAnim(0.0165f);
     }
     prev = credits;
-    credits = CreditMgr_GetCreditCount(0);
+    credits = CreditMgr_GetCoinsNeeded(0);
     if (credits != prev) {
         timer = 0;
     }
@@ -3477,7 +3477,7 @@ void clCSPartsTitle::Update() {
 }
 void clCSSceneAttract::Update() {
     int prev = credits;
-    credits = CreditMgr_GetCreditCount(0);
+    credits = CreditMgr_GetCoinsNeeded(0);
     if (credits != prev) {
         const AttractStep *e;
         creditChanged = 1;
@@ -3912,7 +3912,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     firstLoop = 1;
     bannerT = 0.0f;
     bannerPhase = 0;
-    credits = CreditMgr_GetCreditCount(0);
+    credits = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
     f38 = 0;
     course = 0;
@@ -3927,7 +3927,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     SetLocalPcbRole(0);
     g_playConfirmed = 0;
     SetResourceLoadingFlag(0);
-    g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
+    g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
     CreditMgr_SetActiveSlot(0);
     ClSound_SetAttractMode(1);
     switch (mode) {

@@ -30,8 +30,8 @@ void JObjTree_GetBounds(HSD_JObj *jobj, Vec3 *min, Vec3 *max);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
-float Vec3_Magnitude(Vec3 *v);
+void PSVECSubtract(Vec3 *a, Vec3 *b, Vec3 *out);
+float PSVECMag(Vec3 *v);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
@@ -87,8 +87,8 @@ struct WaterItem {
             pos.x = 0.5f * (min.x + max.x);
             pos.y = 0.5f * (min.y + max.y);
             pos.z = 0.5f * (min.z + max.z);
-            Vec3_Subtract(&max, &pos, &min);
-            radius = Vec3_Magnitude(&min);
+            PSVECSubtract(&max, &pos, &min);
+            radius = PSVECMag(&min);
             HSD_JObjClearFlags(jobj, JOBJ_HIDDEN);
         }
     }

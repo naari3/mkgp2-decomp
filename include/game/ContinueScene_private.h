@@ -41,7 +41,7 @@ extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
+int CreditMgr_GetCoinsNeeded(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
 
 
@@ -66,11 +66,13 @@ unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int 
 
 #include "game/singleton/RankLog.h"
 
-static inline bool IsNoCredit() {
-    if (CreditMgr_GetPlayState(0) == 3) {
+#include "game/CreditIds.h"
+/* Free play, or no more coins needed for one more race. */
+static inline bool HasEnoughCredit() {
+    if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCreditCount(1) == 0) {
+    if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE) == 0) {
         return 1;
     }
     return 0;
@@ -83,7 +85,7 @@ static inline bool IsNoCredit() {
 struct ContinueScene : clMnCardT0Interface {
     int retries;
     int coins;
-    unsigned char noCredit;
+    unsigned char creditReady;
     unsigned char started;
     CoinCounter *counter;
     ChoicePanel *detail;

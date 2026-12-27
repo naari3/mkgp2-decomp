@@ -167,8 +167,8 @@ static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec
     for (i = 0; i < 9; i++) {
         if (obs->obstacles[i].hit == 0) {
             float dot;
-            Vec3_Subtract(pos, &obs->obstacles[i].a, &d);
-            dot = Vec3_Dot(&d, &obs->obstacles[i].direction);
+            PSVECSubtract(pos, &obs->obstacles[i].a, &d);
+            dot = PSVECDotProduct(&d, &obs->obstacles[i].direction);
             if (dot < 10.0f && dot > (-10.0f) && pos->y < obs->obstacles[i].center.y) {
                 obs->obstacles[i].hit = 1;
                 SoundMgr_PlaySE(0x90);
@@ -192,8 +192,8 @@ struct BLGoalLine {
         b.x = 6249.4f;
         b.y = 0.0f;
         b.z = -8983.7f;
-        Vec3_Subtract(&b, &a, &dir);
-        Vec3_Normalize(&dir, &dir);
+        PSVECSubtract(&b, &a, &dir);
+        PSVECNormalize(&dir, &dir);
         normal.x = -dir.z;
         normal.y = dir.y;
         normal.z = dir.x;
@@ -204,8 +204,8 @@ static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos)
 {
     Vec d;
 
-    Vec3_Subtract(pos, &goal->a, &d);
-    return Vec3_Dot(&d, &goal->normal) > 0.0f;
+    PSVECSubtract(pos, &goal->a, &d);
+    return PSVECDotProduct(&d, &goal->normal) > 0.0f;
 }
 
 extern "C" {
@@ -254,10 +254,10 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
                 nearest.x = obs->obstacles[i].center.x;
                 nearest.y = obs->obstacles[i].center.y;
                 nearest.z = obs->obstacles[i].center.z;
-                Vec3_Subtract(&nearest, &camera, &d);
+                PSVECSubtract(&nearest, &camera, &d);
                 best = PSVECSquareMag(&d);
             } else {
-                Vec3_Subtract(&obs->obstacles[i].center, &camera, &d);
+                PSVECSubtract(&obs->obstacles[i].center, &camera, &d);
                 dist = PSVECSquareMag(&d);
                 if (dist < best) {
                     best = dist;
@@ -559,7 +559,7 @@ struct BLObstacles {
             d.x = obstacles[j].b.x - obstacles[j].a.x;
             d.y = obstacles[j].b.y - obstacles[j].a.y;
             d.z = obstacles[j].b.z - obstacles[j].a.z;
-            Vec3_Normalize(&d, &d);
+            PSVECNormalize(&d, &d);
             obstacles[j].direction.x = -d.z;
             obstacles[j].direction.y = d.y;
             obstacles[j].direction.z = d.x;

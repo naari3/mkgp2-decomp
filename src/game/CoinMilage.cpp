@@ -22,12 +22,11 @@
  * comes after them in .rodata. */
 extern "C" {
 
-/* Display colour and coin milestone scale pairs preceding the reward tables. */
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/speed_curves.h"
-static const int kWinBonus[3] = {
+static const int kCoinGoalBonus[3] = {
     5, 5, 5,
 };
 /* By class (150cc after the first 150cc race in the last row), then rank. */
@@ -42,10 +41,10 @@ static const int kPositionVS[3][4] = {
     { 20, 15, 12, 10 },
     { 20, 15, 12, 10 },
 };
-static const int kTimeBonusA[4] = {
+static const int kTaTimeBonus100cc[4] = {
     20, 15, 12, 10,
 };
-static const int kTimeBonusB[4] = {
+static const int kTaTimeBonus150cc[4] = {
     25, 20, 15, 10,
 };
 static const int kPerfectBonus[3] = {
@@ -126,14 +125,14 @@ extern "C" const char *g_coinTicketTexts[10][2] = {
 extern "C" {
 
 /* The bonuses of the last race; -1 = not awarded. */
-int winBonus = -1;
-int positionBonus = -1;
+int g_coinGoalBonus = -1;
+int g_positionBonus = -1;
 int g_extraCoinsToAdd = -1;
-int battleBonus = -1;
-int extraBattleBonus = -1;
+int g_taTimeBonus = -1;
+int g_taExtraBonus = -1;
 int g_coinMilestoneRewardPos;
 int g_earnedCoins;
-int baseCoins;
+int g_baseCoins;
 int g_coinMilageBeforeRace;
 
 extern int g_coinMilestoneRewards[57];
@@ -220,20 +219,20 @@ int CalcEarnedCoins(void) {
     int mode;
 
     g_earnedCoins = 0;
-    baseCoins = 0;
-    winBonus = 0;
-    positionBonus = -1;
+    g_baseCoins = 0;
+    g_coinGoalBonus = 0;
+    g_positionBonus = -1;
     g_extraCoinsToAdd = -1;
-    battleBonus = -1;
-    extraBattleBonus = -1;
+    g_taTimeBonus = -1;
+    g_taExtraBonus = -1;
     g_coinMilageBeforeRace = GetCoinMilage(&g_playerData);
     cc = g_ccClass;
-    baseCoins = RoundResult_GetInstance()->coins;
-    winBonus = 0;
+    g_baseCoins = RoundResult_GetInstance()->coins;
+    g_coinGoalBonus = 0;
     {
         RoundResult *r = RoundResult_GetInstance();
         if (r->coins >= r->coinGoal) {
-            winBonus = kWinBonus[cc];
+            g_coinGoalBonus = kCoinGoalBonus[cc];
         }
     }
     rank = 3;
@@ -248,16 +247,16 @@ int CalcEarnedCoins(void) {
         if (cc == CCCLASS_150 && g_cc150RaceCount > 0) {
             c = 3;
         }
-        positionBonus = kPositionGP[c][rank];
+        g_positionBonus = kPositionGP[c][rank];
     } else if (mode == GAMEMODE_VS) {
-        positionBonus = kPositionVS[cc][rank];
+        g_positionBonus = kPositionVS[cc][rank];
     }
     if (mode == GAMEMODE_TA && cc == CCCLASS_100) {
         int k = TimeRank(g_totalRaceTime - kParTime[g_cupId - 1][g_longRoundFlag]);
         if (!g_raceEnded) {
             k = 3;
         }
-        battleBonus = kTimeBonusA[k];
+        g_taTimeBonus = kTaTimeBonus100cc[k];
     }
     if (mode == GAMEMODE_TA && cc == CCCLASS_150) {
         CoinTimeTable fwd = kTimesFwd;
@@ -273,22 +272,22 @@ int CalcEarnedCoins(void) {
         if (!g_raceEnded) {
             k = 3;
         }
-        battleBonus = kTimeBonusB[k];
+        g_taTimeBonus = kTaTimeBonus150cc[k];
         if (!RoundResult_GetInstance()->firstClear) {
             if (IsCourseCleared(CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)) == 1) {
-                extraBattleBonus = RankSlot_GetByIndex(0)->active ? kPerfectBonus[cc] : 0;
+                g_taExtraBonus = RankSlot_GetByIndex(0)->active ? kPerfectBonus[cc] : 0;
             }
         }
     }
-    g_earnedCoins = baseCoins + winBonus;
-    if (positionBonus >= 0) {
-        g_earnedCoins += positionBonus;
+    g_earnedCoins = g_baseCoins + g_coinGoalBonus;
+    if (g_positionBonus >= 0) {
+        g_earnedCoins += g_positionBonus;
     }
-    if (battleBonus >= 0) {
-        g_earnedCoins += battleBonus;
+    if (g_taTimeBonus >= 0) {
+        g_earnedCoins += g_taTimeBonus;
     }
-    if (extraBattleBonus >= 0) {
-        g_earnedCoins += extraBattleBonus;
+    if (g_taExtraBonus >= 0) {
+        g_earnedCoins += g_taExtraBonus;
     }
 }
 
@@ -355,17 +354,17 @@ int CoinMilestone_PopUnlocked(void) {
 
 int GetEarnedCoins(void) { return g_earnedCoins; }
 
-int GetBaseCoins(void) { return baseCoins; }
+int GetBaseCoins(void) { return g_baseCoins; }
 
-int GetWinBonus(void) { return winBonus; }
+int GetCoinGoalBonus(void) { return g_coinGoalBonus; }
 
-int GetPositionBonus(void) { return positionBonus; }
+int GetPositionBonus(void) { return g_positionBonus; }
 
 int GetCoinCount(void) { return g_extraCoinsToAdd; }
 
-int GetBattleBonus(void) { return battleBonus; }
+int GetTaTimeBonus(void) { return g_taTimeBonus; }
 
-int GetExtraBattleBonus(void) { return extraBattleBonus; }
+int GetTaExtraBonus(void) { return g_taExtraBonus; }
 
 int GetCoinMilageBeforeRace(void) { return g_coinMilageBeforeRace; }
 void SetCoinCount(int n) { g_extraCoinsToAdd = n; }

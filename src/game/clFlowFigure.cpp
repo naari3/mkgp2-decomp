@@ -151,7 +151,7 @@ int AttractJoin_Poll(clFlowFigure *self) {
     } else if (MenuInput_Get()->held == 1) {
         pressed = 1;
     }
-    if (g_noCreditAtTitle == 0) {
+    if (g_creditReadyAtTitle == 0) {
         if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) {
             pressed = 1;
         }

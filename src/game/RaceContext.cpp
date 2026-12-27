@@ -311,7 +311,7 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
     dir.x = matrix[0][2];
     dir.y = matrix[1][2];
     dir.z = matrix[2][2];
-    Vec3_Normalize(&dir, &dir);
+    PSVECNormalize(&dir, &dir);
     out->x = dir.x * scale;
     out->y = dir.y * scale;
     out->z = dir.z * scale;

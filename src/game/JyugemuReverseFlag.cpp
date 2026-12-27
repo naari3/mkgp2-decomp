@@ -80,9 +80,9 @@ int JyugemuReverseFlag::Tick() {
     if (camera) {
         CObj_GetEyePosition(camera, &eye);
         CObj_GetInterest(camera, &target);
-        Vec3_Subtract(&target, &eye, &direction);
+        PSVECSubtract(&target, &eye, &direction);
         direction.y = 0.0f;
-        Vec3_Normalize(&direction, &direction);
+        PSVECNormalize(&direction, &direction);
         HSD_JObjSetRotationY(Object_GetRootJObj(this->model), 3.1415927f + (float)atan2(direction.x, direction.z));
     }
     clNormal3D_Exec(this->model);

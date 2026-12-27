@@ -42,7 +42,7 @@ struct clMnCardT02 : clMnCardT0Interface {
     unsigned char firstTry;
     char pad39[3];
     int slot;
-    unsigned char unavailableShown, creditUnavailable;
+    unsigned char readyShown, creditReady;
     char pad42[2];
     int lightTimer;
     clMnCardT02(int mode, int id);

@@ -1376,10 +1376,10 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                     self->collidedKart = ((clCarObject *)car)->GetDriver();
                     centerX = matrix[12];
                     centerZ = matrix[14];
-                    Vec3_Subtract(&previous, &otherPosition, &delta);
-                    Vec3_Normalize(&delta, &delta);
+                    PSVECSubtract(&previous, &otherPosition, &delta);
+                    PSVECNormalize(&delta, &delta);
                     direction.Set(delta.x, delta.y, delta.z);
-                    penetration = g_enemyKartHitRadius[0] * self->scale + g_enemyKartHitRadius[0] - Vec3_Distance(&otherPosition, &previous);
+                    penetration = g_enemyKartHitRadius[0] * self->scale + g_enemyKartHitRadius[0] - PSVECDistance(&otherPosition, &previous);
                     car->OnKartHit(AI_GetDriver(Read_U32[self->kartId]));
                     break;
                 }

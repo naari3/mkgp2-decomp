@@ -324,7 +324,7 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
         dir.x = hit.x - pos->x;
         dir.y = 0.0f;
         dir.z = hit.z - pos->z;
-        Vec3_Normalize(&dir, &dir);
+        PSVECNormalize(&dir, &dir);
         dir.x = 0.42f * (0.4f * vel.x + dir.x);
         dir.z = 0.42f * (0.4f * vel.z + dir.z);
         dir.y = 2.0f;
@@ -540,21 +540,21 @@ int clCGameDK::Update()
             pos.y = mtx[7];
             pos.z = mtx[11];
             if (NokoNoko_FindNearest(&pos, &target)) {
-                Vec3_Subtract(&target, &pos, &target);
-                Vec3_Normalize(&target, &target);
+                PSVECSubtract(&target, &pos, &target);
+                PSVECNormalize(&target, &target);
                 pos.x = mtx[2];
                 pos.y = mtx[6];
                 pos.z = mtx[10];
-                Vec3_Normalize(&pos, &pos);
-                float dot = Vec3_Dot(&target, &pos);
+                PSVECNormalize(&pos, &pos);
+                float dot = PSVECDotProduct(&target, &pos);
                 if (dot > 0.5f) {
                     NkGetRender(this)->stageLength = 0.0f;
                 } else if (dot > -0.4f) {
                     pos.x = mtx[0];
                     pos.y = mtx[4];
                     pos.z = mtx[8];
-                    Vec3_Normalize(&pos, &pos);
-                    if (Vec3_Dot(&target, &pos) > 0.0f) {
+                    PSVECNormalize(&pos, &pos);
+                    if (PSVECDotProduct(&target, &pos) > 0.0f) {
                         NkGetRender(this)->stageLength = 1.0f;
                     } else {
                         NkGetRender(this)->stageLength = 2.0f;

@@ -66,9 +66,9 @@ unsigned char LakituStart::UpdateCountdown() {
         Vec3f eye, at, dir;
         CObj_GetEyePosition(cam, &eye);
         CObj_GetInterest(cam, &at);
-        Vec3_Subtract(&at, &eye, &dir);
+        PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
-        Vec3_Normalize(&dir, &dir);
+        PSVECNormalize(&dir, &dir);
         offset.x = g_lakituStartOffsetX + this->x;
         offset.z = g_lakituStartOffsetZ + this->z;
         const float dy = dir.y;

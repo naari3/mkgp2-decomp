@@ -70,28 +70,28 @@ void CoinCounter::Show() {
     param.text[0] = "";
     param.text[1] = "コインを入れてください";
     param.text[2] = "";
-    param.mode = 0;
-    param.state = 0;
+    param.align = 0;
+    param.iconMode = 0;
     window->Open(&param);
 }
 
 void CoinCounter::Update() {
     char buf[0x80];
     int idx;
-    int credits = CreditMgr_GetCreditCount(slot);
+    int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
     window->Update(MenuInput_Get()->held == 1);
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;
         if (isEnglishVersion() == 0) {
-            sprintf(buf, g_continueCreditFormats[idx], credits);
+            sprintf(buf, g_continueCreditFormats[idx], coinsNeeded);
             window->SetText(buf, 1);
             window->SetText("入れてください。", 2);
         } else {
-            sprintf(buf, "more %dcoin(s)", credits);
+            sprintf(buf, "more %dcoin(s)", coinsNeeded);
             window->SetText("Please insert", 1);
             window->SetText(buf, 2);
         }
-        if (credits <= 0 || window->state == 0) {
+        if (coinsNeeded <= 0 || window->state == FlowPanel::STATE_CLOSED) {
             window->Close();
             done = 1;
         }
@@ -106,15 +106,15 @@ void CoinCounter::Draw() {
 }
 
 clRsContinueTask::clRsContinueTask(int id)
-    : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0), counter(0),
+    : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), creditReady(0), started(0), counter(0),
       detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
     state = STATE_INIT;
     timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);
     fader->Set(0, 0x1E, 0x1E);
     state = STATE_FADE_IN;
-    CreditMgr_SetActiveSlot(1);
-    counter = new CoinCounter(1);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
+    counter = new CoinCounter(CREDIT_SLOT_NEXT_RACE);
     TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
     prompt.p->SetFrontPos(346.0f, 454.0f);
     prompt.p->SetFrontHandlePos(400.0f, 450.0f);
@@ -124,7 +124,7 @@ clRsContinueTask::clRsContinueTask(int id)
 }
 
 clRsContinueTask::~clRsContinueTask() {
-    CreditMgr_SetActiveSlot(0);
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
     delete counter;
     if (detail) {
         delete detail;
@@ -136,7 +136,7 @@ extern "C" clRsContinueTask *clRsContinueTask_Create(int id) { return new clRsCo
 void clRsContinueTask::Finish() { delete this; }
 
 void clRsContinueTask::Select() {
-    bool noCred;
+    bool ready;
     InputState *in;
     bool active;
     int mode;
@@ -156,24 +156,24 @@ void clRsContinueTask::Select() {
         timer = g_continueTimerStart + 1;
     }
     coins = c;
-    noCred = IsNoCredit();
+    ready = HasEnoughCredit();
     if (timer > 0) {
         timer--;
     }
     TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
     UiSE_CountdownTick(timer);
-    if (noCred && noCredit != noCred && !started && cursor > 0) {
+    if (ready && creditReady != ready && !started && cursor > 0) {
         fader->Set(0, 0xF, 0xF);
         started = 1;
         state = STATE_CANCEL;
     }
     if (in->held == 1) {
         if (cursor == 0) {
-            if (noCred) {
+            if (ready) {
                 if (CreditMgr_TryConfirmPlay(1)) {
                     goto confirmed;
                 }
-            } else if (!noCred) {
+            } else if (!ready) {
                 g_continueChosen = 0;
                 state = STATE_COIN_COUNT;
                 counter->Show();
@@ -212,7 +212,7 @@ void clRsContinueTask::Select() {
             }
         }
     }
-    noCredit = noCred;
+    creditReady = ready;
     return;
 
 confirmed:
@@ -295,7 +295,7 @@ void clRsContinueTask::Update() {
                 timer = g_continueTimerStart + 1;
             }
             this->coins = coins;
-            noCredit = IsNoCredit();
+            creditReady = HasEnoughCredit();
             state = STATE_SELECT;
             prompt.p->FadeIn();
         }

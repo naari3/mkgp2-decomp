@@ -508,28 +508,28 @@ void clMnSelYes::DrawCredits() {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCreditCount(2);
+            credits = CreditMgr_GetCoinsNeeded(2);
         }
     } else if (kind == 2 || kind == 10) {
         if (CreditMgr_GetPlayState(3) == 3) {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCreditCount(3);
+            credits = CreditMgr_GetCoinsNeeded(3);
         }
     } else if (kind == 11 || kind == 12) {
         if (CreditMgr_GetPlayState(4) == 3) {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCreditCount(4);
+            credits = CreditMgr_GetCoinsNeeded(4);
         }
     } else if (kind == 3 || kind == 4) {
         if (CreditMgr_GetPlayState(1) == 3) {
             show = 0;
         } else {
             show = 1;
-            credits = CreditMgr_GetCreditCount(1);
+            credits = CreditMgr_GetCoinsNeeded(1);
         }
     }
     if (credits <= 0) {

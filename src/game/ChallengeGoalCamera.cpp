@@ -28,9 +28,9 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam,
         return;
     }
     PSMTXCopy((const float (*)[4])mtx, m);
-    Vec3_Normalize((Vec *)m[0], (Vec *)m[0]);
-    Vec3_Normalize((Vec *)m[1], (Vec *)m[1]);
-    Vec3_Normalize((Vec *)m[2], (Vec *)m[2]);
+    PSVECNormalize((Vec *)m[0], (Vec *)m[0]);
+    PSVECNormalize((Vec *)m[1], (Vec *)m[1]);
+    PSVECNormalize((Vec *)m[2], (Vec *)m[2]);
     a = self->scene;
     {
         float f = a->frame;

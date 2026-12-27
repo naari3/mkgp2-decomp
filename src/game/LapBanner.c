@@ -193,9 +193,9 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
     if (cobj != 0) {
         CObj_GetEyePosition(cobj, &eye);
         CObj_GetInterest(cobj, &at);
-        Vec3_Subtract(&at, &eye, &dir);
+        PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
-        Vec3_Normalize(&dir, &dir);
+        PSVECNormalize(&dir, &dir);
         set_rotation_y(self->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
     }
 

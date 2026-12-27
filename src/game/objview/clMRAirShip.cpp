@@ -127,7 +127,7 @@ void clMRAirShip::Update() {
         Vec3f old = p->position;
         Vec3f delta;
         Curve_QuadBezier(&p->control[0], &p->control[1], &p->control[2], &p->position, p->time);
-        Vec3_Subtract(&p->position, &old, &delta);
+        PSVECSubtract(&p->position, &old, &delta);
         p->yaw = (float)atan2(delta.x, delta.z);
     }
     rotation += 0.2617993950843811f;

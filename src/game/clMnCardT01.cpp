@@ -43,7 +43,7 @@ static inline unsigned char IsCreditOnly() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }
-    if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_BUY) == 0) {
+    if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) == 0) {
         return 1;
     }
     return 0;
@@ -138,7 +138,7 @@ void clMnCardT01::Select() {
     if (input->held == 1) {
         if (cursor == 0) {
             if (creditOnly) {
-                if (CreditMgr_GetCreditCount(2) <= 0) {
+                if (CreditMgr_GetCoinsNeeded(2) <= 0) {
                     goto purchase;
                 }
             } else {
@@ -247,7 +247,7 @@ void clMnCardT01::Update() {
             unsigned char credit;
             if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
                 credit = 1;
-            } else if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_BUY) == 0) {
+            } else if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) == 0) {
                 credit = 1;
             } else {
                 credit = 0;

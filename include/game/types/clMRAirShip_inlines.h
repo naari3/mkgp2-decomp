@@ -11,7 +11,7 @@
 extern "C" {
 #include "game/clNormal3D.h"
 void DebugPrintf(const char *, ...);
-void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
+void PSVECSubtract(const Vec3f *, const Vec3f *, Vec3f *);
 double atan2(double, double);
 void __assert(char *, int, char *);
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);

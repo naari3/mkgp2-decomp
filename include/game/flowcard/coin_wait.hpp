@@ -70,7 +70,7 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
     if (self->panel->Choice() == 1) {
         CoinWait_Finish(self);
     } else if (self->panel->Choice() == 0) {
-        if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_BUY) > 0) {
+        if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) > 0) {
             CoinCounter_Show(self->credit.p);
             self->state = CoinWait::STATE_CREDIT;
             self->panel->state = 1;

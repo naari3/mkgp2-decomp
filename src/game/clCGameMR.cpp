@@ -241,8 +241,8 @@ struct GoalSegment {
         p1.x = b.x;
         p1.y = b.y;
         p1.z = b.z;
-        Vec3_Subtract(&p1, &p0, &dir);
-        Vec3_Normalize(&dir, &dir);
+        PSVECSubtract(&p1, &p0, &dir);
+        PSVECNormalize(&dir, &dir);
         normal.x = -dir.z;
         normal.y = dir.y;
         normal.z = dir.x;
@@ -261,8 +261,8 @@ struct GoalLineSet {
 static inline float Gate_Side(GoalSegment *gate, Vec3 *pos)
 {
     Vec3 rel;
-    Vec3_Subtract(pos, &gate->p0, &rel);
-    return Vec3_Dot(&rel, &gate->normal);
+    PSVECSubtract(pos, &gate->p0, &rel);
+    return PSVECDotProduct(&rel, &gate->normal);
 }
 
 static inline bool Gate_IsPassed(GoalSegment *gate, Vec3 *pos)
@@ -583,7 +583,7 @@ int clCGameMR::Update()
 
     mtx = (float (*)[4])KartDriver_GetKartRootMtx(this->car->GetDriver());
     Mtx_GetTranslation(&pos, mtx);
-    Vec3_Subtract(&pos, &this->prevPos, &delta);
+    PSVECSubtract(&pos, &this->prevPos, &delta);
     this->prevPos.x = pos.x;
     this->prevPos.y = pos.y;
     this->prevPos.z = pos.z;

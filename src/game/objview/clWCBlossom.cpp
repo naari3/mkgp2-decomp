@@ -34,7 +34,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void Vec3_Normalize(const Vec3f *, Vec3f *);
+extern void PSVECNormalize(const Vec3f *, Vec3f *);
 }
 clWCBlossom::clWCBlossom() {
     int i;
@@ -57,8 +57,8 @@ clWCBlossom::clWCBlossom() {
     directions = (BlossomWind *)AllocArray(0x70);
     particles = (BlossomPetal *)AllocArray(0x13B0);
     for (i = 0; i < 7; i++) {
-        Vec3_Subtract(&kEmitters[i].end, &kEmitters[i].start, &directions[i].direction);
-        Vec3_Normalize(&directions[i].direction, &directions[i].direction);
+        PSVECSubtract(&kEmitters[i].end, &kEmitters[i].start, &directions[i].direction);
+        PSVECNormalize(&directions[i].direction, &directions[i].direction);
         directions[i].cooldown = 0;
     }
     for (i = 0; i < 70; i++) {
@@ -76,7 +76,7 @@ clWCBlossom::~clWCBlossom() {
 extern "C" {
 /* SDK and C library prototypes; see the note above */
 float PSVECSquareMag(const Vec3f *);
-float Vec3_Dot(const Vec3f *, const Vec3f *);
+float PSVECDotProduct(const Vec3f *, const Vec3f *);
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
 float Saturate_Double(float, float, float);
 }
@@ -119,9 +119,9 @@ void clWCBlossom::Update() {
             this->directions[i].cooldown--;
             continue;
         }
-        Vec3_Subtract(&camera, &kBlossomEmitters[i].start, &delta);
+        PSVECSubtract(&camera, &kBlossomEmitters[i].start, &delta);
         float distance = PSVECSquareMag(&delta);
-        float facing = Vec3_Dot(&delta, &this->directions[i].direction);
+        float facing = PSVECDotProduct(&delta, &this->directions[i].direction);
         if (distance < 9000000.0f && facing >= 0.0f) {
             BlossomPetal *p = FindFreeParticle(this);
             if (p != 0) {

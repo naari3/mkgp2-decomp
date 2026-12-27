@@ -723,9 +723,9 @@ RaceVoiceCourseLine g_voiceLinesCup6Long[2] = {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern float Vec3_Magnitude(Vec3 *v);
-extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
-extern float Vec3_Dot(Vec3 *a, Vec3 *b);
+extern float PSVECMag(Vec3 *v);
+extern void PSVECNormalize(Vec3 *src, Vec3 *dst);
+extern float PSVECDotProduct(Vec3 *a, Vec3 *b);
 #include "game/ItemEffectBusInline.h"
 /* v lies between 0 and den (either sign): the segment parameter v/den is in [0, 1]. */
 #define WITHIN_SPAN(v, den) (((den) > 0.0f && 0.0f <= (v) && (v) <= (den)) || ((den) < 0.0f && (den) <= (v) && (v) <= 0.0f))
@@ -4443,8 +4443,8 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k) {
     v.x -= m[3];
     v.y = 0.0f;
     v.z -= m[11];
-    dist = Vec3_Magnitude(&v);
-    if (Vec3_Magnitude(&v) > 500.0f) {
+    dist = PSVECMag(&v);
+    if (PSVECMag(&v) > 500.0f) {
         return -1.0f;
     }
     a.x = m[0];
@@ -4453,11 +4453,11 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k) {
     b.x = m[2];
     b.y = 0.0f;
     b.z = m[10];
-    Vec3_Normalize(&v, &v);
-    Vec3_Normalize(&a, &a);
-    Vec3_Normalize(&b, &b);
-    d = Vec3_Dot(&a, &v);
-    e = Vec3_Dot(&b, &v);
+    PSVECNormalize(&v, &v);
+    PSVECNormalize(&a, &a);
+    PSVECNormalize(&b, &b);
+    d = PSVECDotProduct(&a, &v);
+    e = PSVECDotProduct(&b, &v);
     if (e > 0.0f) {
         return -1.0f;
     }
@@ -4490,8 +4490,8 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
     v.x -= m[3];
     v.y = 0.0f;
     v.z -= m[11];
-    dist = Vec3_Magnitude(&v);
-    if (Vec3_Magnitude(&v) > 900.0f) {
+    dist = PSVECMag(&v);
+    if (PSVECMag(&v) > 900.0f) {
         return -1.0f;
     }
     a.x = m[0];
@@ -4500,11 +4500,11 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
     b.x = m[2];
     b.y = 0.0f;
     b.z = m[10];
-    Vec3_Normalize(&v, &v);
-    Vec3_Normalize(&a, &a);
-    Vec3_Normalize(&b, &b);
-    d = Vec3_Dot(&a, &v);
-    e = Vec3_Dot(&b, &v);
+    PSVECNormalize(&v, &v);
+    PSVECNormalize(&a, &a);
+    PSVECNormalize(&b, &b);
+    d = PSVECDotProduct(&a, &v);
+    e = PSVECDotProduct(&b, &v);
     if (e < 0.0f) {
         return -1.0f;
     }

@@ -59,7 +59,7 @@ void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 #include "game/clGame.h"
 /* as above */
-void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
+void PSVECSubtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 void __assert(char *, int, char *);
 #include "game/MemoryManager_Alloc.h"
@@ -195,7 +195,7 @@ void clRBBubble::Update() {
     for(i=0;i<count;i++) {
         e=&emitters[i];
         CopyPos(&pos, GetJoint(e));
-        Vec3_Subtract(&pos,&eye,&delta);
+        PSVECSubtract(&pos,&eye,&delta);
         dist=PSVECSquareMag(&delta);
         if(best<0.0f || dist<best) { best=dist; nearest.x=pos.x; nearest.y=pos.y; nearest.z=pos.z; }
         if(e->delay) { e->delay--; continue; }
