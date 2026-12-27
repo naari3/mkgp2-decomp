@@ -17,7 +17,7 @@ void *g_pathFollowerGlobalAlloc;
 extern struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int variant, int reverse);
 #include "game/MemoryManager_Alloc.h"
 
-/* AISystem_RenderAll calls this after AI_Render for each kart, with the
+/* AISystem_RenderAll calls this after clEnemyThink::Render for each kart, with the
  * path follower global and 0. Empty in this build (a path debug draw). */
 void PathFollower_Render(void) {}
 

@@ -17,16 +17,5 @@ void SpriteHandle_Destroy(int);
 
 struct SpritePairOwner;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-void SpritePairOwner_Tick(struct SpritePairOwner *);
-void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
-void SpritePairOwner_Reset(struct SpritePairOwner *p); /* SpritePairOwner::Reset, under the name symbols.txt gives it */
-
-#ifdef __cplusplus
-}
-#endif
 
 #endif

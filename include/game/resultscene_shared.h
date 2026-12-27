@@ -143,8 +143,6 @@ extern void SpriteHandle_ResetAll(void);
 
 #include "game/types/SpriteHolder.h"
 
-extern "C" {
-}
 
 #include "game/types/ResCtrl.h"
 
@@ -389,8 +387,6 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
 }
 
-extern "C" {
-}
 
 extern "C" {
 extern unsigned char PreloadResource(int id);
@@ -404,7 +400,6 @@ extern void SpriteHandle_RecomputeCull(void *);
 extern "C" {
 
 extern void SpriteHandle_SetCornerAlpha(void *, int);
-extern void SpritePairOwner_Tick(SpritePairOwner *);
 #include "game/types/FlashFx.h"
 
 static inline bool RSInput_Pressed(InputState *in) {

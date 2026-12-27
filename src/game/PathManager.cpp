@@ -144,7 +144,7 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
  * function has an extab/extabindex entry (Large Frame: Yes / Saved GPR
  * r30-r31, body 0x10080000 / 0x00000000). #pragma exceptions on/reset wraps
  * the function so CW auto-emits the matching extab/extabindex layout
- * (same pattern as AI_GetYaw).
+ * (same pattern as clEnemyThink::GetYaw).
  */
 
 #include "game/KartItem.h"

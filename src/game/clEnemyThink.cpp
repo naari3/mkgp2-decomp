@@ -3,7 +3,7 @@
  * One TU (GC/2.6, -inline deferred, -sym on). It used to be 37 units cut out of it
  * function by function. The compiler now emits the class's vtable (with the
  * clHitReaction part, the `this -= 12` thunks at the end of the TU, and the
- * overriders appended to the primary table, which KartController_Update calls
+ * overriders appended to the primary table, which clEnemyThink::Update calls
  * through), the RTTI records and class names, and the weak AIOwn<T>
  * destructors after the constructor. docs/notes/rtti_classes.md,
  * "clEnemyThink".
@@ -125,7 +125,7 @@ struct KCMatrix {
         return *this;
     }
     /* The product by plain indexing. The cursor form above is for the first
-     * and the last product of KartController_Update, which take the first
+     * and the last product of clEnemyThink::Update, which take the first
      * row from the caller's pointer. */
     KCMatrix &operator*=(const KCMatrix &b) {
         float out[16];
@@ -161,8 +161,6 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/clEnemyParam.h"
-}
-extern "C" {
 }
 
 #include "game/types/ScopedTimer.h"
@@ -885,7 +883,7 @@ void clEnemyThink::UpdateItemEffects() {
 }
 
 /* 0x801E5A84: the key function; the class data come out here */
-/* KartController_Update's helpers. They are plain statics that the
+/* clEnemyThink::Update's helpers. They are plain statics that the
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */

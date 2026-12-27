@@ -47,8 +47,6 @@ extern BackupData g_backupData;
 
 
 
-void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
-void SpritePairOwner_Reset(SpritePairOwner *p);
 
 
 void UiSE_CountdownTick(int t);

@@ -995,8 +995,8 @@ void *TextRenderer_GetInstance(void) {
  * index 654, narrow ones from 654), angle, scale and position, TexMgr_Init
  * (the inline constructor's body) and TexMgr_Apply (preloads the glyphs'
  * resources). One C++ file built with -Cpp_exceptions on; joined 12-04 from
- * TexMgr_SetAlign.c, TexMgr_SetTextureW.cpp, TexMgr_SetTexture.cpp,
- * TexMgr_SetAngle.c, TexMgr_Init.c, TexMgr_Apply.c and TexMgr_ApplyAlign.c.
+ * TexMgr_SetAlign.c, TextManager::SetTextureW.cpp, TexMgr_SetTexture.cpp,
+ * TextManager::SetAngle.c, TexMgr_Init.c, TexMgr_Apply.c and TexMgr_ApplyAlign.c.
  */
 #include "game/types/TextManager.h"
 #include "game/TextDraw801F.h"
@@ -1067,7 +1067,7 @@ void TextManager::SetAlign(int align) {
     this->align = align;
 }
 
-/* 1 draws at text->z (TexMgr_SetPosZ); anything else is 0. */
+/* 1 draws at text->z (TextManager::SetPosZ); anything else is 0. */
 void TextManager::SetMode(int mode) {
     if (mode != 0 && mode != 1) {
         this->mode = 0;

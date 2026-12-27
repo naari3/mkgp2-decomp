@@ -51,13 +51,10 @@ void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 float Saturate_Double(float v, float lo, float hi);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
-void SpritePairOwner_Tick(void *box);
 class clRankLog;
 void wcscpy(void *dst, const short *src);
 extern clRankLog *g_rankLog;
-void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
-void SpritePairOwner_Reset(struct SpritePairOwner *p);
 #include "game/RaceClock.h"
 void clCSResultGP_Load(void);
 

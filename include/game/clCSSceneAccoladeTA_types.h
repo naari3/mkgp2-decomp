@@ -158,8 +158,6 @@ void TextRow_SetAlpha(TextRow *row, int alpha);
 void TextRow_Layout(TextRow *row);
 void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
 void TextRow_Draw(TextRow *row);
-void SpritePairOwner_Tick(SpritePairOwner *p);
-void SpritePairOwner_Reset(SpritePairOwner *p);
 const char *GetLangText(unsigned int id, int lang);
 int GetEarnedCoins(void);
 int GetCoinMilage(PlayerData *pd);

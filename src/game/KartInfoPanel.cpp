@@ -1,6 +1,6 @@
 /*
  * KartInfoPanel (types/KartInfoPanel.h): the item info panel of the GP
- * "please" flow. Draw, the setters, ItemInfoPanel_SetItem and the
+ * "please" flow. Draw, the setters, KartInfoPanel::SetItem and the
  * constructor are one class in one unit; the C-named methods keep C linkage.
  *
  * The sprite member is the owning SpritePtr in the whole unit; the C-style

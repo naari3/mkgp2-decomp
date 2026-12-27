@@ -64,7 +64,6 @@ unsigned char IsRaceStarted();
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 void Jyugemu_ReverseFlag_SetState(void *, int);
-void CollisionMgr_Update(void *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
 #include "game/ISESlot.h"

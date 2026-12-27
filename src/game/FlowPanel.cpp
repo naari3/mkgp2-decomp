@@ -1,6 +1,6 @@
 /* FlowPanel: the three-line text panel of the flow screens (kart select and
  * friends), 0x801D8DF8..0x801DA1C4 in address order: SetText, SetPos, SetLayer, Close,
- * Open, FlowPanel_SetLayout, Draw, Update, Destroy, ctor.
+ * Open, FlowPanel::SetLayout, Draw, Update, Destroy, ctor.
  * One unit: all of them share one float pool. SetLayer and Destroy are
  * extern "C" functions.
  *
@@ -245,7 +245,7 @@ void FlowPanel::Draw() {
 }
 
 /* The panel texts of each layout, Japanese and English
- * (FlowPanel_SetLayout picks one by isEnglishVersion()). */
+ * (FlowPanel::SetLayout picks one by isEnglishVersion()). */
 static const FlowPanelEntry sPanelTextsJP[32] = {
     {{0x1AEB, 0x1D04}, {" ", "基本アイテム　ゲット！", " "}, 0, 0},
     {{0x1AEB, 0x1D04}, {" ", "ゴールドアイテム　ゲット！", " "}, 0, 0},
@@ -428,7 +428,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         busyIcon->layer = 6;
         FKSetSpritePos(busyIcon, g_flowPanelOffsets[0] + g_flowPanelOffsets[7]);
     }
-    /* Never true: layout was set to -1 above and FlowPanel_SetLayout sets
+    /* Never true: layout was set to -1 above and FlowPanel::SetLayout sets
      * it only after Open returns. */
     if (layout == FLOWMSG_PICTURE_18D1) {
         icons[1]->SetScale(0.9f);

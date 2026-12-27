@@ -11,7 +11,6 @@ extern "C" {
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-void TexMgr_SetAngle(TextManager *tm, float angle);
 void TexMgr_SetAlign(TextManager *tm, int mode);
 void TexMgr_ApplyAlign(TextManager *tm);
 }

@@ -9,7 +9,7 @@
  * views of their old units; each old unit sits in its own namespace so that
  * the views and helpers keep their names. The rodata block 0x803BD920
  * (tables addressed off the pooled section base) is still defined by hand in
- * the PhysicsState_RenewLine part.
+ * the clEnemyRunInterface::RenewLine part.
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
@@ -740,7 +740,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 }
 
 /* 0x801EE36C..0x801EE7F0 */
-/* KartPhysics_ApplyMovementForce matches. The transit block computes the scale before delta and
+/* clEnemyRunInterface::ApplyMovementForce matches. The transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
  * every backend temp), so the backend load is numbered after the 0.0125f
@@ -836,8 +836,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
 /* 0x801EDFEC..0x801EE36C */
 
 
-extern "C" {
-}
 
 static inline float vector_length(const Vec3c &v) {
     float value = (v.x * v.x + v.y * v.y) + v.z * v.z;
@@ -1413,7 +1411,7 @@ float clEnemyRunInterface::CalcSteering(float) {
 }
 /* 0x801ECA14..0x801ECAFC */
 extern "C" {
-/* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
+/* clEnemyRunInterface::RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
  * top of the file and the local vector initialisers. */
 
@@ -1445,9 +1443,9 @@ static inline float TravelSqrt(float v) {
 }
 
 /* The step along the heading, shared by the grounded movement and the
- * airborne branch of KartPhysics_UpdateSmoothing. A plain static: the
+ * airborne branch of clEnemyRunInterface::UpdateSmoothing. A plain static: the
  * deferred inliner expands it into both, but it is compiled here, between
- * PhysicsState_RenewLine and PickRunChance, which is where the target's
+ * clEnemyRunInterface::RenewLine and PickRunChance, which is where the target's
  * float pool has its 1.0f, 0.5 and 3.0. */
 static void TravelForward(clEnemyRunInterface *self) {
     float speed=self->speed/60.0f/60.0f/60.0f;
