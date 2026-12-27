@@ -13442,7 +13442,7 @@ markers are skipped on purpose. Lane 2's range is clean as of 12-27.
 
 `python3 -I tools/same_type_casts.py [FILE...]` lists `(T)x->member` where
 every declaration of `member` in include/ and src/ is already `T`. Dropping
-them kept main.dol in 29 files on 12-27 (the item `hitState` casts and
+them kept main.dol in about 30 files on 12-27 (the item `hitState` casts and
 three more); clGame.c's `(signed char)g_backupData.cabinet` changes its
 code and is marked. The script only knows scalar types and plain member
 names, so a hit is a candidate: build and check the SHA-1.
