@@ -27,17 +27,6 @@
 #include "game/types/ShotSet.h"
 
 
-/* The kart object's vtable as the destructor uses it (slot 0x0C deletes). */
-struct VObjSub {
-    virtual void Update();
-    virtual ~VObjSub();
-};
-
-struct VObj {
-    virtual ~VObj();
-    virtual unsigned char IsReady();
-    virtual void Draw();
-};
 
 
 #include "game/types/HsdObj.h"
@@ -376,7 +365,7 @@ clCGameDK::~clCGameDK()
         delete goalCam;
         delete water;
         SetPlayerCarObject(0);
-        delete (VObjSub *)car;
+        delete car;
         g_raceCamera = 0;
         if (shadow != 0) {
             delete shadow;
