@@ -125,8 +125,8 @@ public:
     unsigned char ApplyBoost(int id, float amount);
     void OnFallOff();
     void UpdateCamera(void *scene, int arg3);
-    void ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4);
-    void ApplyInput(float in1, float in2, float in3, unsigned char active);
+    void ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake);
+    void ApplyInput(float steer, float accel, float brake, unsigned char active);
     void Render(int);
     void UpdateCoinBonus();
     void ProcessWarp();
