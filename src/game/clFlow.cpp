@@ -86,7 +86,6 @@ extern "C" clFlow *clFlow_Create(void) {
 
 extern "C" {
 
-
 extern CourseSelectEntry g_courseSelectEntries[];
 extern CupCourseEntry g_cupCourseEntries[][8];
 
@@ -1057,8 +1056,6 @@ int FlowTimer_UpdateDigits(void) {
 
 C_REGION_END
 
-
-
 extern "C" void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;
     if (player == -1 && g_flowCoinSprite == 0) return;
@@ -1112,21 +1109,17 @@ void PlaySelectChangeSE(void) {
     SoundMgr_Play(5);
 }
 
-
 void PlayCursorMoveSE(void) {
     SoundMgr_Play(6);
 }
-
 
 void PlayDecideSE(void) {
     SoundMgr_Play(8);
 }
 
-
 void PlayKeyPressSE(void) {
     SoundMgr_Play(9);
 }
-
 
 void PlayNameDecideSE(void) {
     SoundMgr_Play(8);
@@ -1185,7 +1178,6 @@ void PlayCourseNameVoice(unsigned int course) {
     }
     SoundMgr_Play(id);
 }
-
 
 void StartScreenFade(float duration) {
     if (g_screenFadeIn == 0) {

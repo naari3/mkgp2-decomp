@@ -36,8 +36,6 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
     }
 }
 
-
-
 #include "game/types/clRBSatellite.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */

@@ -249,7 +249,6 @@ struct CourseItemEvent {
     unsigned char set;
 };
 
-
 #include "game/types/HsdObj.h"
 
 /* clCSPartsSales2's camera reels are clACamera (Begin/End are Ready/Render).
@@ -576,7 +575,6 @@ struct SprInst {
 
 static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
 
-
 extern "C" void G2D_Begin(int mode);
 extern "C" void G2D_End(void);
 
@@ -699,7 +697,6 @@ public:
 
 #include "game/types/HomingMarker.h"
 
-
 class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
 public:
     virtual void Release();
@@ -732,14 +729,10 @@ public:
 
 extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type);
 
-
-
 /* clACamera: the 3D scene that plays its camera animation. */
 #include "game/types/clACamera.h"
 
 #include "game/types/LObjList.h"
-
-
 
 #include "game/types/clLensFlare.h"
 
@@ -945,7 +938,6 @@ public:
     float alpha;
 };
 
-
 static inline void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
@@ -971,7 +963,6 @@ struct CourseCamAnim {
     float speed;
     float frame;
 };
-
 
 #include "game/JObjInline.h"
 
@@ -1064,8 +1055,6 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     }
 }
 
-
-
 inline VObjPair::VObjPair() {
     int k;
     a = new clCSModel((void *)"cream_l.dat", 0);
@@ -1133,7 +1122,6 @@ static inline float (*JObjGetMtxPtr(HSD_JObj *j))[4] {
     return j->mtx;
 }
 
-
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
@@ -1151,7 +1139,6 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
         }
     }
 }
-
 
 static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
     PSMTXCopy(m, o->mtx);

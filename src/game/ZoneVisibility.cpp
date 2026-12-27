@@ -78,7 +78,6 @@ static const char *sCityNames[16] = {
     0,
 };
 
-
 static const ZoneDesc sCityZones[11] = {
     {{{-140.0f, 0.0f, -1190.0f}, {140.0f, 0.0f, -1190.0f}, {140.0f, 0.0f, 10.0f}, {-140.0f, 0.0f, 10.0f}}, {0.0f, 0.0f, 0.0f}, 0x2A7},
     {{{-300.0f, 0.0f, -3300.0f}, {160.0f, 0.0f, -3300.0f}, {160.0f, 0.0f, -1180.0f}, {-300.0f, 0.0f, -1180.0f}}, {0.0f, 0.0f, 0.0f}, 0xA7},
@@ -157,7 +156,6 @@ static const char *sPacReverseNames[10] = {
     0,
 };
 
-
 static const ZoneDesc sPacZones[3] = {
     {{{5860.0f, 0.0f, -14175.0f}, {12040.0f, 0.0f, -14175.0f}, {12040.0f, 0.0f, 4254.0f}, {5860.0f, 0.0f, 4254.0f}}, {0.0f, 0.0f, 0.0f}, 0x60},
     {{{-5177.0f, 0.0f, -7943.0f}, {1004.0f, 0.0f, -7943.0f}, {1004.0f, 0.0f, 888.0f}, {-5177.0f, 0.0f, 888.0f}}, {0.0f, 0.0f, 0.0f}, 0x9F},
@@ -182,7 +180,6 @@ static const char *sCastleNames[12] = {
     "KP_castle_kp_obj11_joint",
     0,
 };
-
 
 static const ZoneDesc sCastleZones[11] = {
     {{{-1440.0f, 0.0f, 65.0f}, {-801.0f, 0.0f, 65.0f}, {-801.0f, 0.0f, 2300.0f}, {-1440.0f, 0.0f, 2300.0f}}, {0.0f, 0.0f, 0.0f}, 0x607},
@@ -267,7 +264,6 @@ static const char *sRoadLongReverseNames[11] = {
     0,
 };
 
-
 static const ZoneDesc sRoadZones[5] = {
     {{{3008.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, 2694.0f}, {3008.0f, 0.0f, 2694.0f}}, {0.0f, 0.0f, 0.0f}, 0x50F},
     {{{-7603.0f, 0.0f, -2549.0f}, {-2567.0f, 0.0f, -2549.0f}, {-2567.0f, 0.0f, -226.0f}, {-7603.0f, 0.0f, -226.0f}}, {0.0f, 0.0f, 0.0f}, 0x2F0},
@@ -309,9 +305,6 @@ static const ZoneDesc sRoadLongReverseZones[11] = {
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
 
-
-
-
 inline Zone::Zone(const ZoneDesc *desc, int id) {
     next = 0;
     vol = 0;
@@ -346,7 +339,6 @@ inline void Zone::Append(Zone *zone) {
         next = zone;
     }
 }
-
 
 ZoneVisibility::~ZoneVisibility() {
     if (zones) {

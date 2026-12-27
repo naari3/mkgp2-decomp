@@ -240,7 +240,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 };
 #define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
-
 /* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor TextManager_Dtor). */
 #include "game/types/TextManager.h"
 
@@ -310,7 +309,6 @@ inline ObjPair::ObjPair() {
  * sPumpPair* and "it_w_09_pump.dat" through this file's section anchor
  * (docs/regalloc_patterns.md §13). */
 
-
 #include "game/types/ItemHolders.h"
 
 /* A task in the clYTaskInterface layout (destructor, Finish, Update, Draw)
@@ -328,8 +326,6 @@ struct RunnerOwner {
     int m4;
     Runner *runner;
 };
-
-
 
 /* Three-model holder ctor body: one preview model per slot, placed from
  * this area's pooled layout tables (positions, rotations in degrees, scales).

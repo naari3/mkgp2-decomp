@@ -109,7 +109,6 @@ const RoundArrow kRoundArrows[4] = {
 };
 }
 
-
 static inline void input_reset(void) {
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(0);
@@ -132,7 +131,6 @@ struct InputManager;
 }
 
 #include "game/SpritePosInline.h"
-
 
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
@@ -174,7 +172,6 @@ static inline void HideFlag(SprFlag *flag) {
         flag->fadeFrame = 0;
     }
 }
-
 
 inline SprFlag::SprFlag() {
     visible = 0;
@@ -619,8 +616,6 @@ void clFlowRound::Draw() {
         this->arrowRight->Draw();
     }
 }
-
-
 
 static int CheckDecide(clFlowRound *self) {
     int round;

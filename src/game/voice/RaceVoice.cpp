@@ -898,11 +898,7 @@ extern OSTime g_raceEventRepeatTime;
 extern unsigned char g_voiceGoalTriggered;
 RaceEntry *g_voiceRankEntries[8];
 
-
-
-
 extern unsigned char g_voiceSystemInitDone;
-
 
 extern unsigned char g_goalFanfareTriggered;
 extern signed char g_itemCallTauntPlayed;
@@ -925,7 +921,6 @@ extern int g_voiceStreamVolume;
 #include "game/ItemClassTable.h"
 #include "game/ItemAlias.h"
 extern float g_itemCallVoiceLength;
-
 
 extern unsigned char g_voiceRaceStartLatched;
 extern int g_vsHostVoiceId, g_countdownVoiceId;

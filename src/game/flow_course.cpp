@@ -83,8 +83,6 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 /* SpriteHandle.h takes a ResCtrl *; the course icons are passed as they are
  * (CourseIcon *), so this file keeps a void * view and cannot include
  * SpriteHandle.h (PreloadResource below comes from it too). */
-extern "C" {
-}
 #include "game/clFlowCourse_Update_private.h"
 namespace course_update {
 
@@ -185,7 +183,6 @@ static inline void SetSpritePosition(Sprite *sprite, float x, float y) {
     sprite->y = y;
 }
 
-
 static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
     unsigned char alpha = (unsigned char)(int)(255.0f*a);
     ctrl->SetColor(0xFFFFFF00u|alpha);
@@ -268,7 +265,6 @@ static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
 }
-
 
 inline CoursePulse::CoursePulse() {
     active = 0; flag = 0; timer = 0;

@@ -14,7 +14,6 @@
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
-
 #include "game/SceneFog.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -257,7 +256,6 @@ static inline float (*JObjGetMtxPtr(HSD_JObj *jobj))[4] {
 
 #include "game/types/Vec.h"
 
-
 #include "game/types/clMapEffectParts.h"
 
 namespace {
@@ -389,7 +387,6 @@ inline ZoneVolume *NewKPZone() {
     return new ZoneVolume(sKPZones, 3);
 }
 
-
 inline clMapEffectWCC::clMapEffectWCC(clNormal3D *root, int zones) {
     parts = 0;
     done = 0;
@@ -431,7 +428,6 @@ inline int PartsList::Add(int kind, int prio, clMapEffectParts *parts) {
     }
     return 1;
 }
-
 
 inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
     parts = 0;
@@ -1299,9 +1295,6 @@ inline void clMapEffectDKC::Update() {
         SoundMgr_FadeOut(0x2C, 1);
     }
 }
-
-
-
 
 /* zones: the course's ZoneVisibility (CourseEnvironment), passed as an int; the RB and PC effects keep it as their PartsCtx. */
 extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {

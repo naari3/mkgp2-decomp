@@ -14,7 +14,6 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/BackupData.h"
 
-
 #include "game/types/ResCtrl.h"
 
 /* The sprite being built by the SprSlot_ calls. */
@@ -759,7 +758,6 @@ void SprSlot_Commit(void) {
     }
 }
 
-
 static inline void OffsetChannel(short &value, float base, short offset) {
     value = (int)(255.0f * base) + offset;
     if (value > 255) value -= 255;
@@ -793,13 +791,11 @@ void SprSlot_SetColor(float r, float g, float b, float a) {
     }
 }
 
-
 void SprSlot_SetUV(void *uv) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
         SpriteHandle_SetUV(g_sprSlotHandles[g_sprSlotCount], (float *)uv);
     }
 }
-
 
 void SprSlot_SetScale(float x, float y) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
@@ -809,7 +805,6 @@ void SprSlot_SetScale(float x, float y) {
     }
 }
 
-
 void SprSlot_SetPos(float x, float y) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
         g_sprSlotState.x = x;
@@ -817,9 +812,6 @@ void SprSlot_SetPos(float x, float y) {
         SpriteHandle_SetPos(g_sprSlotHandles[g_sprSlotCount], x, y);
     }
 }
-
-
-
 
 /* Listed sprites are drawn additively, the others with a plain blend. */
 static inline void SetSlotBlend(int id) {
@@ -851,7 +843,6 @@ void SprSlot_Create(int id, int layer, short a, short b, short c) {
         g_sprSlotHandles[g_sprSlotCount] = rc->CreateHandle(layer);
     }
 }
-
 
 void SprSlot_ClearAll(void) {
     int i;

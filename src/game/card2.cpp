@@ -15,7 +15,6 @@
 
 extern "C" {
 
-
 #define PAIR(a, b) (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1)
 
 static inline int ExcludePairs(PlayerData *p, int n) {
@@ -36,7 +35,6 @@ static inline int ExcludePairs(PlayerData *p, int n) {
     }
     return n;
 }
-
 
 #include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
@@ -327,13 +325,8 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
     return -1;
 }
 
-
-
-
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/RoundResult.h"
-
-
 
 #include "game/types/text_word.h"
 
@@ -456,14 +449,10 @@ static inline int RollRareItem(void) {
     return (rand() % 20 == 0) ? 1 : 0;
 }
 
-
-
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 #include "game/types/mem_fns.h"
-
-
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
 void PlayerData::Reset(unsigned char updateCardUse) {

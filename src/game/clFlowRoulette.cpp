@@ -46,12 +46,8 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/MenuInputEnable.h"
 
-
-
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"
-
-
 
 #include "game/ItemTables.h"
 #include "game/PlayerData.h"

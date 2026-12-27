@@ -21,9 +21,6 @@ const unsigned int kConfettiColors[6] = {
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"
 
-
-
-
 /* sysdolphin state function: only another unit's private header declares it */
 extern void HSD_StateSetCullMode(int mode);
 #include "sysdolphin/baselib/displayfunc.h"

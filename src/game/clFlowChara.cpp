@@ -29,7 +29,6 @@ extern signed char g_charaStatTable[3][13][3];
 #include "game/clNormal3D.h"
 struct HSD_JObj;
 
-
 #include "game/GetLangText.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/BootDispatcher.h"
@@ -132,7 +131,6 @@ float g_charaArrowPos[13][2] = {
 /* SetFrameSprite (0x801C37E8): (re)create one frame sprite of clFlowChara. */
 #include "game/types/Sprite.h"
 
-
 /* ------------------------------------------------------------------ */
 /* HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
 
@@ -151,8 +149,6 @@ extern "C" {
 #include "game/PlayerData.h"
 #include "game/SpriteGroupCreate.h"
 }
-
-
 
 #include "game/types/clFlowProcess.h"
 
@@ -204,7 +200,6 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 #include "game/MenuInput.h"
 /* clFlowChara as its destructor sees it: arrowsAndStats are leftArrow,
  * rightArrow and stats[3]. */
-
 
 /* ------------------------------------------------------------------ */
 /* -inline deferred: the definitions below come in reverse address order. */

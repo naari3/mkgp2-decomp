@@ -88,9 +88,6 @@ u8 card_unpack(PlayerData *, void *, u8);
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-
-
-
 /* The functions, written last first: with -inline deferred the compiler
  * emits them in reverse order, and inlines the ones defined further down
  * (PlayerData_HasReachedRound into card_unpack and card_pack).
@@ -380,7 +377,6 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     memcpy(out, buf, CARD_TRACK_BYTES);
 }
 
-
 extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
     const char *messages = PlayerData_GrantItem_rodata_8039C718;
     u8 result;
@@ -424,7 +420,6 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     return result;
 }
 
-
 extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     const char *const messages = PlayerData_GrantItem_rodata_8039C718;
     Bitpack pack;
@@ -462,7 +457,6 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     DebugPrintf(messages + 0x19A0, version);
     return version;
 }
-
 
 extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     const char *messages = PlayerData_GrantItem_rodata_8039C718;
@@ -607,5 +601,4 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     }
     return 1;
 }
-
 
