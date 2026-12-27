@@ -1,8 +1,6 @@
-/* miyazakiconsole.cpp (the name its OSPanic reports): Miyazaki's debug
- * console, a character grid that DbgMenu prints into and that is flushed to
- * the overlay text each frame. */
-/* 0x8017FF10: printf into the debug console's character grid at (x, y).
- * Characters outside the grid are clipped. */
+/* miyazakiconsole.cpp (the name its OSPanic reports), 0x8017FF10..0x801801CC:
+ * Miyazaki's debug console, a character grid that DbgMenu prints into and
+ * that is flushed to the overlay text each frame. */
 
 #include "game/types/va_list.h"
 
@@ -75,6 +73,7 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
     }
 }
 
+/* printf into the grid at (x, y); characters outside the grid are clipped. */
 void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
     int n;
