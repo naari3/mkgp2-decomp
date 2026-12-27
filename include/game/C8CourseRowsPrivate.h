@@ -3,6 +3,9 @@
 
 #include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
+/* One course row of the course select: a, b and c are the resources that
+ * stand in for 0x19AC, 0x19B0 and 0x19AE in the row sprite's animation
+ * (SetAnimParam; a and a + 6 are preloaded), then its position. */
 struct RowLayout { short a,b,c,pad; float x,y,alternateY; };
 struct RowAnimation { int resource; float scale; };
 extern "C" {
