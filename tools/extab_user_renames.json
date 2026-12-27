@@ -3458,7 +3458,11 @@
     "ResetCommandsNeutral__6StrPcbFUc": "StrPcb_ResetCommands_Neutral",
     "ResetCommandsNeutralDefault__6StrPcbFv": "StrPcb_ResetCommands_NeutralDefault",
     "ForceRunNeutral__6StrPcbFv": "StrPcb_ForceRun_Neutral",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
+    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
+    "__dt__26teSingleton<11clMenuInput>Fv": "clMenuInputSingleton_Dtor",
+    "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState"
   },
   "src/game/clRnkDisp.cpp": {
     "CreateHandle__7ResCtrlFi": "SpriteHandle_CreateDefault",
