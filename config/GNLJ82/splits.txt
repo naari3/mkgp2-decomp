@@ -2414,7 +2414,7 @@ game/miyazakiconsole/DbgMenu.cpp:
 	.sbss       start:0x806D1658 end:0x806D1678
 	.sdata2     start:0x806D9248 end:0x806D9260
 
-game/miyazakishare/DListUtil.c:
+game/miyazakishare/miyazakishare.cpp:
 	extab       start:0x80011B08 end:0x80011C38
 	extabindex  start:0x80026B1C end:0x80026CE4
 	.text       start:0x80181790 end:0x801869F8

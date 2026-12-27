@@ -3,7 +3,7 @@
 
 #include "game/types/Vec.h"
 
-/* One world-space quad that DList_GetWorldQuads (DListUtil.c) extracts from
+/* One world-space quad that DList_GetWorldQuads (miyazakishare.cpp) extracts from
  * a joint's display list; clKPTrap.cpp reads them. */
 typedef struct DListQuadInfo {
     Vec vertex[4];
