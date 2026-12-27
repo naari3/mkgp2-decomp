@@ -201,6 +201,10 @@ struct CardFlag {
     operator bool() const { return value != 0; }
 };
 
+/* fakematch (cast): the RECORD-xx row is reached through a byte pointer
+ * that walks recordTa four bytes at a time, with the other columns at
+ * fixed offsets from it.
+ * natural: `dest->recordTa[i] = *rank; dest->recordStg[i] = *wins; ...` */
 static inline void StoreCardRaceResult(u8 *row, u8 *flags,
     const u32 *rank, const u32 *wins, const u32 *cleared,
     const u32 *visited, const u32 *award)
@@ -217,20 +221,20 @@ static inline void StoreCardRaceResult(u8 *row, u8 *flags,
     *(u32 *)(row + 0x1C) = progress;
 }
 
-static inline void StoreCardTotalResult(u8 *row,
+static inline void StoreCardTotalResult(LegacyCardData *dest,
     const u32 *rank, const u32 *wins, const u32 *cleared,
     const u32 *visited, const u32 *award)
 {
     u32 flag;
     u32 progress = 2;
-    *(u32 *)row = *rank;
-    row[4] = *wins;
+    dest->taRecordTa = *rank;
+    dest->taRecordStg = *wins;
     flag = *cleared;
-    row[5] = CardFlag(flag);
+    dest->taRecordCrs = CardFlag(flag);
     flag = *visited;
-    row[6] = CardFlag(flag);
+    dest->taRecordDir = CardFlag(flag);
     if (*award == 0) progress = 0;
-    *(u32 *)(row + 8) = progress;
+    dest->taRecordClass = progress;
 }
 
 u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
@@ -241,8 +245,6 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     u32 grid, extra, unlock, counter, enabled, selection, selectedFlag;
     u32 mileage, total;
     u16 *cardName;
-    u8 *cupCursor;
-    u8 *cupRow;
     const char *const *cupFields;
     unsigned int cupGroup;
     int nameIndex;
@@ -285,12 +287,11 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     dest->update = CardFlag(value);
     bitpack_read_field_by_name(pack, "CAMERA-TAG", &value, 0);
     dest->camera = CardFlag(value);
-    cupRow = (u8 *)dest;
     cupFields = kCupResultFields;
-    for (cupGroup = 0; cupGroup < 6; cupRow += 4, cupGroup++, cupFields++) {
-        for (cupIndex = 0, cupCursor = cupRow; cupIndex < 4; cupIndex++, cupCursor++) {
+    for (cupGroup = 0; cupGroup < 6; cupGroup++, cupFields++) {
+        for (cupIndex = 0; cupIndex < 4; cupIndex++) {
             bitpack_read_field_by_name(pack, *cupFields, &cupRank, cupIndex);
-            cupCursor[0xF] = cupRank; /* gpResult */
+            dest->gpResult[cupGroup][cupIndex] = cupRank;
         }
     }
     {
@@ -314,13 +315,15 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     bitpack_read_field_by_name(pack, "TA-RECORD-CRS", &cleared, 0);
     bitpack_read_field_by_name(pack, "TA-RECORD-DIR", &visited, 0);
     bitpack_read_field_by_name(pack, "TA-RECORD-CLASS", &award, 0);
-    StoreCardTotalResult((u8 *)&dest->taRecordTa, &rank, &wins, &cleared, &visited, &award);
+    StoreCardTotalResult(dest, &rank, &wins, &cleared, &visited, &award);
     {
         unsigned int group;
         int i, j;
         u8 *cursor, *row;
         const char *const *fields;
     row = (u8 *)dest;
+    /* fakematch (cast): byte pointers walk the rows; the next two loops do the same.
+     * natural: `dest->winGhost[group][i] = CardFlag(grid);` */
     fields = kWinGhostFields;
     for (group = 0; group < 6; row += 4, group++, fields++) {
         for (i = 0, cursor = row; i < 4; i++, cursor++) {
@@ -335,6 +338,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         u8 *cursor, *row;
         const char *const *fields;
     row = (u8 *)dest;
+    /* fakematch (cast): natural: `dest->ghost[group][i] = CardFlag(extra);` */
     fields = kGhostFields;
     for (group = 0; group < 6; row += 4, group++, fields++) {
         extra = 0;
@@ -367,6 +371,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         u8 *cursor, *row;
         int j;
     row = (u8 *)dest;
+    /* fakematch (cast): natural: `dest->itemPack[group][j] = counter;` */
     for (group = 0, fields = kItemPackFields; group < 2; row += 12, group++, fields++) {
         counter = 0;
         cursor = row;
