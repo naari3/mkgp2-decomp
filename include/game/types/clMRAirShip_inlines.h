@@ -20,7 +20,7 @@ void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
 
 struct AirShipPathState {
     HSD_JObj *joint[4];
-    Vec3f *points;
+    const Vec3f *points;
     int count, index;
     Vec3f control[3];
     float time;
