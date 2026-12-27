@@ -13418,3 +13418,15 @@ name with different types are printed but left alone: they are views of the
 same object to fix by hand (RaceVoice's pending speaker was three structs
 over one global; one struct gave the same main.dol). Run
 tools/merge_leftovers.py --write afterwards for extern "C" blocks it empties.
+
+### Byte-offset array walks (lane 2, 12-27)
+
+`(T *)((unsigned char *)base + offset)` with `offset += sizeof(T)` beside the
+real index is a decompiler's array walk. Indexing (`&base[i]`) gave the same
+main.dol in clMnPopup's text cursor and clFlowCourse's slot, row and icon
+loops; it changed the code in CoinSystem, PlayerData's course flags,
+DListUtil's quads, clNormal3D's joint table, clRBShootingStar and clWCSnow,
+which are now marked fakematches. Try the fable thread's two forms first
+(a small static inline that reads the count or the compared value, and the
+element pointer taken inside the loop). `python3 -I tools/byte_walks.py
+[FILE...]` lists the walks not already under a fakematch comment.
