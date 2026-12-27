@@ -23,7 +23,7 @@ extern "C" {
 
 /* The display's resources: the icon in front of the digits (another one in
  * the last six seconds) and the first of the ten digits of each size. */
-enum {
+enum TimDispResource {
     RES_TIME_ICON = 0xB29,
     RES_TIME_DIGIT_0 = 0xB2A,
     RES_TIME_ICON_LAST = 0xB34,

@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLSTARTNUM_H
 
 /* The countdown sprites: number n (1..3) is RES_START_NUMBER_0 + n. */
-enum {
+enum StartNumResource {
     RES_START_NUMBER_0 = 0x13A2,
     RES_START_GO = 0x13A6
 };

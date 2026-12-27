@@ -16,10 +16,10 @@ short g_spriteViewerResList[2] = {0, -1};
 
 /* The animation that shows the resource of that list, the last of the
  * 0x1EC that clFlashViewer steps through. */
-enum { SPRITE_VIEWER_ANIMATION = 0x1EB };
+enum SpriteViewerAnimation { SPRITE_VIEWER_ANIMATION = 0x1EB };
 
 /* The number of resource ids the viewer steps through. */
-enum { SPRITE_VIEWER_RESOURCE_COUNT = 0x2B00 };
+enum SpriteViewerLimit { SPRITE_VIEWER_RESOURCE_COUNT = 0x2B00 };
 
 struct clSpriteViewer : clJobRunner {
     virtual int Update();

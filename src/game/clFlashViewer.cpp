@@ -7,7 +7,7 @@
 
 
 /* The number of sprite animations the viewer steps through. */
-enum { FLASH_ANIMATION_COUNT = 0x1EC };
+enum FlashViewerLimit { FLASH_ANIMATION_COUNT = 0x1EC };
 
 struct clFlashViewer : clJobRunner {
     virtual int Update();

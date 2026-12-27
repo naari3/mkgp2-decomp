@@ -17,9 +17,9 @@ static const Vec2 sStartCenter = {320.0f, 198.0f};
 #include "game/types/clStartNum.h"
 
 /* clStartGo's zoom counter counts in 1/25600ths of the sprite's size. */
-enum { GO_SCALE_ONE = 25600 };
+enum StartGoScale { GO_SCALE_ONE = 25600 };
 /* clStartNum's in 1/256ths. */
-enum { NUM_SCALE_ONE = 256 };
+enum StartNumScale { NUM_SCALE_ONE = 256 };
 clStartGo::clStartGo(int layer_, int id_)
     : clCTaskInterface(id_), layer(layer_), state(STATE_ZOOM_IN), scale(new clIntCounter), fade1(new clIntCounter),
       fade2(new clIntCounter) {

@@ -18,7 +18,7 @@ extern "C" {
 static const float sRankPos[2] = { 582.5f, 58.5f };
 
 /* The first of the eight place sprites. */
-enum { RES_RANK_0 = 0xB23 };
+enum RnkDispResource { RES_RANK_0 = 0xB23 };
 
 clRnkDisp::clRnkDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), fade(new clFloatCounter(0.0f)),

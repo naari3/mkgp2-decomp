@@ -27,7 +27,7 @@
 #include "game/types/clFloatCntScheduler.h"
 
 /* The "time up" logo. */
-enum { RES_TIMEUP_LOGO = 0x2AFA };
+enum TimeupResource { RES_TIMEUP_LOGO = 0x2AFA };
 
 
 class clTimeupInterface : public clCTaskInterface {
