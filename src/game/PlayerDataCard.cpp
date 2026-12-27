@@ -7,8 +7,6 @@
  * (GC/1.2.5n) sits between them.
  */
 /* card_unpack: restores the player record from an unpacked card bitpack. */
-typedef unsigned char u8;
-typedef unsigned short u16;
 
 #include "game/types/PlayerData.h"
 #include "game/CardTrack.h"
@@ -46,12 +44,12 @@ extern "C" int PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int ro
 
 /* card_unpack and card_pack test the rank through a byte: with the int
  * result used directly, card_unpack's code changes. */
-static inline u8 RankReached(PlayerData *p, int cc, int cup, int round) {
+static inline unsigned char RankReached(PlayerData *p, int cc, int cup, int round) {
     return PlayerData_HasReachedRound(p, cc, cup, round);
 }
 
-static inline u8 AllCupsCleared(PlayerData *p, int cc) {
-    u8 ok = 1;
+static inline unsigned char AllCupsCleared(PlayerData *p, int cc) {
+    unsigned char ok = 1;
     for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
         if (cup == CUP_RB) {
             continue;
@@ -65,7 +63,6 @@ static inline u8 AllCupsCleared(PlayerData *p, int cc) {
 }
 
 #include "game/types/size_t.h"
-typedef unsigned char u8;
 #include "game/types/Bitpack.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
@@ -74,19 +71,13 @@ extern "C" {
 }
 
 extern "C" {
-int PlayerData_ReadCardVersion(void *, u8 *);
-u8 card_unpack(PlayerData *, void *, u8);
+int PlayerData_ReadCardVersion(void *, unsigned char *);
+unsigned char card_unpack(PlayerData *, void *, unsigned char);
 #include "game/CardSaveData_Parser.h"
 
 #include "game/MemoryManager_Alloc.h"
 }
 #include "game/types/operator_new.h"
-
-/* card_pack: packs the player record into the 0x45-byte card image.
- * The flag tables are written masked to 2 bits ((x == 1) & 3), which is what
- * emits the target's extrwi 2,25. */
-typedef unsigned char u8;
-typedef unsigned short u16;
 
 /* The functions, written last first: with -inline deferred the compiler
  * emits them in reverse order, and inlines the ones defined further down
@@ -268,14 +259,17 @@ int PlayerData_GetStreak(PlayerData *p) {
 
 }
 
-extern "C" int card_pack(PlayerData *self, u8 *out) {
+/* card_pack: packs the player record into the 0x45-byte card image.
+ * The flag tables are written masked to 2 bits ((x == 1) & 3), which is what
+ * emits the target's extrwi 2,25. */
+extern "C" int card_pack(PlayerData *self, unsigned char *out) {
     const char *messages = cardPool;
     Bitpack pack;
-    u8 buf[CARD_TRACK_BYTES];
-    u16 title;
-    u8 title2;
+    unsigned char buf[CARD_TRACK_BYTES];
+    unsigned short title;
+    unsigned char title2;
     int sum;
-    u8 *p;
+    unsigned char *p;
     int chara;
 
     DebugPrintf(messages + 0x1A60);
@@ -290,14 +284,14 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
         return 0;
     }
     for (int i = 0; i < 5; i++) {
-        bitpack_write_field(&pack, (u8)wchar_to_card_char(&self->name[i]), g_cardTagName, i);
+        bitpack_write_field(&pack, (unsigned char)wchar_to_card_char(&self->name[i]), g_cardTagName, i);
     }
     bitpack_write_field(&pack, self->country, g_cardTagCountry, 0);
     bitpack_write_field(&pack, self->camera == 1 ? 1 : 0, messages + 0x12A4, 0);
     bitpack_write_field(&pack, self->live == 1 ? 1 : 0, messages + 0x167C, 0);
     bitpack_write_field(&pack, self->playsLeft, g_cardTagRemain, 0);
     bitpack_write_field(&pack, self->update == 1 ? 1 : 0, g_cardTagUpdate, 0);
-    chara = (u8)self->lastCharacter;
+    chara = (unsigned char)self->lastCharacter;
     chara = (signed char)chara;
     if (chara >= CHARA_COUNT) {
         chara = 0;
@@ -377,12 +371,12 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     memcpy(out, buf, CARD_TRACK_BYTES);
 }
 
-extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
+extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *raw, unsigned char publish) {
     const char *messages = cardPool;
-    u8 result;
+    unsigned char result;
     int version;
     Bitpack *pack;
-    u8 copy[CARD_TRACK_BYTES];
+    unsigned char copy[CARD_TRACK_BYTES];
     LegacyCardData legacy;
     DebugPrintf(messages + 0x19AC);
     if (!raw) { DebugPrintf(messages + 0x19D0); return 0; }
@@ -420,7 +414,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     return result;
 }
 
-extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
+extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
     const char *const messages = cardPool;
     Bitpack pack;
     unsigned int checksum;
@@ -429,7 +423,7 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     unsigned int sum;
     int j;
     int i;
-    u8 *p;
+    unsigned char *p;
     bitpack_init(&pack, g_cardVersionBitFields, 3, raw, 0);
     p = raw;
     checksum = 0;
@@ -458,7 +452,7 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     return version;
 }
 
-extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
+extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish) {
     const char *messages = cardPool;
     unsigned int country;
     unsigned int ch;
@@ -490,7 +484,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     memset(self, 0, 12);
     for (int i = 0; i < 5; i++) {
         bitpack_read_field_by_name(pack, g_cardTagName, &ch, i);
-        self->name[i] = CardChar_ToGlyphCode((u8)ch);
+        self->name[i] = CardChar_ToGlyphCode((unsigned char)ch);
     }
     if (NameCheck_CardName(self->name) == 1) {
         DebugPrintf(messages + 0x1950);
@@ -503,13 +497,13 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     bitpack_read_field_by_name(pack, g_cardTagTitle, &title, 0);
     bitpack_read_field_by_name(pack, messages + 0x12D0, &titleParam, 0);
     bitpack_read_field_by_name(pack, messages + 0x1608, &titleParam2, 0);
-    u8 param = titleParam | ((titleParam2 & 1) << 3);
-    TitleDecode(g_rankLog == 0 ? 0 : g_rankLog, &self->title, &self->titleParam, &self->titleName, (u16)title,
+    unsigned char param = titleParam | ((titleParam2 & 1) << 3);
+    TitleDecode(g_rankLog == 0 ? 0 : g_rankLog, &self->title, &self->titleParam, &self->titleName, (unsigned short)title,
                 param);
     bitpack_read_field_by_name(pack, messages + 0x12EC, &value, 0);
     self->lastGetItem = value;
     bitpack_read_field_by_name(pack, messages + 0x12FC, &value, 0);
-    self->coinMilage = (u16)value;
+    self->coinMilage = (unsigned short)value;
     bitpack_read_field_by_name(pack, messages + 0x1688, &value, 0);
     self->streak = value;
     bitpack_read_field_by_name(pack, g_cardTagVolume, &value, 0);
