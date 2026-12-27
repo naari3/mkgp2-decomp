@@ -765,7 +765,7 @@
     "@127": "@etb_80008F2C",
     "@128": "@eti_80021A58"
   },
-  "src/game/SeqMenuScene.c": {
+  "src/game/clMenu.cpp": {
     "@71": "@etb_80005880",
     "@72": "@eti_8001F4CC",
     "@89": "@etb_80005888",

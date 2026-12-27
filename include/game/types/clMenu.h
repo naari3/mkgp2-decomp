@@ -12,7 +12,7 @@ typedef struct MenuEntry {
     /* 0x9 */ unsigned char hidden;
 } MenuEntry;
 
-/* The sequence menu (SeqMenuScene.c): FlowDispatcher builds one over its
+/* The sequence menu (clMenu.cpp): FlowDispatcher builds one over its
  * flow table and shows it for start index -4. */
 struct clMenu : clJobRunner {
     virtual int Update();

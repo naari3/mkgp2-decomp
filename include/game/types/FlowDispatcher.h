@@ -18,7 +18,7 @@ struct FlowDispatcher {
     int currentIndex;       /* 0x04 -4: the sequence menu */
     FlowObject *current;    /* 0x08 */
     int count;              /* 0x0C rows in entries */
-    FlowObject *menu;       /* 0x10 the sequence menu (clMenu, game/SeqMenuScene.c) */
+    FlowObject *menu;       /* 0x10 the sequence menu (clMenu, game/clMenu.cpp) */
     int overlay;            /* 0x14 */
     float average[3];       /* 0x18 */
     float total[3];         /* 0x24 */

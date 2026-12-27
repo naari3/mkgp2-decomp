@@ -3523,3 +3523,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
   game/ResultFx.cpp -> game/clCSPartsChallenge.cpp
   game/VolumeCalibration.cpp -> game/clCab.cpp
 - 2026-12-27 lane 3: src/game/miyazakishare/DListUtil.c -> src/game/miyazakishare/miyazakishare.cpp (the name in its own strings; compiled as C++ since the commit before).
+- 2026-12-27 lane 3: src/game/SeqMenuScene.c -> src/game/clMenu.cpp (rtti clMenu; it was already compiled with -lang=c++).
