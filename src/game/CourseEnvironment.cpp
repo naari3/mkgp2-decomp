@@ -49,264 +49,393 @@ C_REGION_END
 
 #pragma cplusplus on
 #include "game/SceneFog.h"
-#pragma push
-#include "game/types/text_word.h"
 #include "game/types/size_t.h"
 #include "game/CourseEnvironmentPrivate.h"
-/* --- owned .rodata 0x802EAF10..0x802EB03A (tools/own_data.py) --- */
-#pragma force_active on
-#pragma force_active reset
-/* --- owned .data 0x803F5CE8..0x803F60B4 (tools/own_data.py) --- */
-#pragma force_active on
-/* ZoneObject lists; the first word of a row is its kind and variant bytes
- * and the 16-bit slot (always 0 here). */
-extern "C" void *g_courseZoneObjectLists[243] = {
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)"test_course_ph_pos_a_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)"test_course_ph_pos_a_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)"test_course_ph_pos_a_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)"test_course_ph_pos_a_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)"test_course_ph_pos_b_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)"test_course_ph_pos_b_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)"test_course_ph_pos_b_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)"test_course_ph_pos_b_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)"test_course_ph_pos_c_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)"test_course_ph_pos_c_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)"test_course_ph_pos_c_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)"test_course_ph_pos_c_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(2, 0, 0, 0),
-    (void *)"test_course_p_flower_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(0, 1, 0, 0),
-    (void *)"test_course_kinopio_byebye_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)"test_course_kinopio_jump_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(0, 2, 0, 0),
-    (void *)"test_course_kinopio_sit_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(4, 0, 0, 0),
-    (void *)"test_course_f_ship_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(3, 0, 0, 0),
-    (void *)"test_course_start_gate_joint",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)TEXT_WORD(5, 0, 0, 0),
-    (void *)"test_course_coconut_joint",
-    (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+/* Map objects of a test course. Nothing reads the table (it is in the image
+ * because a static table of a used .data pool is kept), so the member names
+ * are guesses. */
+struct MapObjectRow {
+    signed char kind, variant, pad[2];
+    const char *jointName;
+    signed char flag, pad9[3];
+    int unused[6];
 };
-#include "src/game/CourseEnvironment_tables.inc"
-#pragma force_active reset
+static MapObjectRow g_testCourseObjects[27] = {
+    { 1, 0, { 0, 0 }, 0, 0 },
+    { 1, 1, { 0, 0 }, 0, 0 },
+    { 1, 0, { 0, 0 }, 0, 0 },
+    { 1, 1, { 0, 0 }, 0, 0 },
+    { 1, 0, { 0, 0 }, 0, 0 },
+    { 1, 1, { 0, 0 }, 0, 0 },
+    { 1, 0, { 0, 0 }, 0, 0 },
+    { 1, 1, { 0, 0 }, 0, 0 },
+    { 1, 0, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
+    { 1, 0, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
+    { 1, 1, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
+    { 1, 1, { 0, 0 }, "test_course_ph_pos_a_joint", 0 },
+    { 1, 0, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
+    { 1, 0, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
+    { 1, 1, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
+    { 1, 1, { 0, 0 }, "test_course_ph_pos_b_joint", 0 },
+    { 1, 0, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
+    { 1, 0, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
+    { 1, 1, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
+    { 1, 1, { 0, 0 }, "test_course_ph_pos_c_joint", 0 },
+    { 2, 0, { 0, 0 }, "test_course_p_flower_joint", 0 },
+    { 0, 1, { 0, 0 }, "test_course_kinopio_byebye_joint", 0 },
+    { 0, 0, { 0, 0 }, "test_course_kinopio_jump_joint", 0 },
+    { 0, 2, { 0, 0 }, "test_course_kinopio_sit_joint", 0 },
+    { 4, 0, { 0, 0 }, "test_course_f_ship_joint", 0 },
+    { 3, 0, { 0, 0 }, "test_course_start_gate_joint", 0 },
+    { 5, 0, { 0, 0 }, "test_course_coconut_joint", 1 },
+};
+static ZoneObject g_zoneObjects_YIA_doorway_s[] = {
+    { 0, -1, -1, "YIA_doorway_s.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_doorway_l[] = {
+    { 0, -1, -1, "YIA_doorway_l.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_start[] = {
+    { 0, -1, -1, "YIA_start.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_egg_a[] = {
+    { 1, -1, -1, 0, "YI_land_egg_in_joint" },
+    { 0, 1, -1, "YIA_egg_a.dat", "YI_land_YIA_anime_joint" },
+    { 0, 2, -1, "YIA_egg_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, 3, -1, "YIA_egg_c.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_cake[] = {
+    { 1, -1, -1, 0, "YI_land_cake_in_joint" },
+    { 0, -1, -1, "YIA_cake.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_gear[] = {
+    { 0, -1, -1, "YIA_gear.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_ghost[] = {
+    { 1, -1, -1, 0, "YI_land_ghost_in_joint" },
+    { 0, -1, -1, "YIA_ghost.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_boo[] = {
+    { 1, -1, -1, 0, "YI_land_boo_in_joint" },
+    { 0, -1, -1, "YIA_boo.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 },
+    { 0, -1, -1, "YIA_world_s.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_train_s.dat", "YI_land_YIA_anime_joint" },
+    { 1, -1, -1, 0, "YI_land_cake_out_joint" },
+    { 0, -1, -1, "YIA_startB.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_gearB.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_eggB.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_cakeB_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_ghostB.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_warp_n[] = {
+    { 0, -1, -1, "YIA_warp_n.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_warp_r[] = {
+    { 0, -1, -1, "YIA_warp_r.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_YIA_balloon_to_gearB_a[] = {
+    { 0, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_kanransya.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_viking.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_circus_a.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_circus_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_train_a.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_booB_a.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_cakeB_a.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_startB.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_eggB.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_gearB_a.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F62E8[] = {
+    { 0, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_kanransya.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_eggB.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_cakeB_b.dat", "YI_land_YIA_anime_joint" },
+    { 1, -1, -1, 0, "YI_land_cake_out_joint" },
+    { 0, -1, -1, "YIA_train_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_waterfall.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_gondola.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_booB_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_gearB_b.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F636C[] = {
+    { 0, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_kanransya.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_eggB.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_cakeB_b.dat", "YI_land_YIA_anime_joint" },
+    { 1, -1, -1, 0, "YI_land_cake_out_joint" },
+    { 0, -1, -1, "YIA_train_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_waterfall.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_gondola.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_booB_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_gearB_b.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and CourseZone tables */
+static ZoneObject g_zoneObjects_YIA_balloon_to_booB_c[] = {
+    { 0, -1, -1, "YIA_balloon.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_circus_b.dat", "YI_land_YIA_anime_joint" },
+    { 0, -1, -1, "YIA_booB_c.dat", "YI_land_YIA_anime_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static CourseZone g_courseZones_YI_short[] = {
+    { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_balloon_to_gearB_a },
+    { 1, -5349.6f, -9107.2f, -883.0f, -12222.4f, -1526.1f, -16966.2f, -5819.1f, -17871.3f, CourseEnvironment_data_803F62E8 },
+    { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_warp_n },
+    { 1, -2114.2f, -597.3f, 1030.9f, 1299.4f, 984.9f, -5906.1f, -1765.7f, -5127.2f, g_zoneObjects_YIA_start },
+    { 1, -3192.7f, -4877.9f, 1499.1f, -7294.8f, -1086.4f, -14322.7f, -5699.2f, -11342.9f, g_zoneObjects_YIA_egg_a },
+    { 1, -5856.4f, -16390.1f, -1313.3f, -15502.6f, 2155.9f, -22911.6f, -3802.4f, -22917.9f, g_zoneObjects_YIA_cake },
+    { 1, -5856.4f, -16390.1f, -1313.3f, -15502.6f, 2155.9f, -22911.6f, -3802.4f, -22917.9f, g_zoneObjects_YIA_warp_n },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_YIA_doorway_s },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_YI_short_reverse[] = {
+    { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_balloon_to_gearB_a },
+    { 1, -5349.6f, -9107.2f, -883.0f, -12222.4f, -1386.7f, -17791.9f, -5679.8f, -18697.0f, CourseEnvironment_data_803F62E8 },
+    { 1, -3403.3f, 858.5f, 508.4f, 2758.9f, 538.4f, -8565.4f, -2925.5f, -7771.5f, g_zoneObjects_YIA_warp_r },
+    { 1, -2114.2f, -597.3f, 1030.9f, 1299.4f, 984.9f, -5906.1f, -1765.7f, -5127.2f, g_zoneObjects_YIA_start },
+    { 1, -3192.7f, -4877.9f, 1499.1f, -7294.8f, -1086.4f, -14322.7f, -5699.2f, -11342.9f, g_zoneObjects_YIA_egg_a },
+    { 1, -5856.4f, -16390.1f, -1313.3f, -15502.6f, 2155.9f, -22911.6f, -3802.4f, -22917.9f, g_zoneObjects_YIA_cake },
+    { 1, -5856.4f, -16390.1f, -1313.3f, -15502.6f, 2155.9f, -22911.6f, -3802.4f, -22917.9f, g_zoneObjects_YIA_warp_r },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_YIA_doorway_s },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_YI_long[] = {
+    { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_balloon_to_gearB_a },
+    { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_warp_n },
+    { 1, -803.7f, -10879.3f, 633.0f, -11358.7f, -1486.1f, -17071.3f, -2247.0f, -14411.6f, CourseEnvironment_data_803F636C },
+    { 1, -2247.0f, -14411.6f, -1486.1f, -17071.3f, -6650.8f, -13451.3f, -5654.6f, -12401.0f, CourseEnvironment_data_803F636C },
+    { 1, -3139.3f, -10185.9f, -4026.8f, -8884.8f, -2115.6f, -7577.9f, -100.2f, -8161.5f, g_zoneObjects_YIA_balloon_to_booB_c },
+    { 1, -100.2f, -8161.5f, -2115.6f, -7577.9f, -3819.0f, -5264.4f, -2511.0f, -4350.8f, g_zoneObjects_YIA_balloon_to_booB_c },
+    { 1, -1125.8f, 1059.2f, 1437.6f, -407.6f, 828.5f, -5097.8f, -1609.3f, -6300.6f, g_zoneObjects_YIA_start },
+    { 1, -598.0f, -6588.7f, 919.8f, -5959.7f, 562.5f, -13816.3f, -1513.1f, -13018.7f, g_zoneObjects_YIA_gear },
+    { 1, -4516.8f, -13174.5f, -5319.6f, -14307.9f, -8525.4f, -11750.5f, -5761.6f, -11946.4f, g_zoneObjects_YIA_ghost },
+    { 1, -5761.6f, -11946.4f, -8525.4f, -11750.5f, -1879.0f, -7443.2f, -835.6f, -8674.9f, g_zoneObjects_YIA_ghost },
+    { 1, -1147.2f, -6112.4f, -2561.5f, -7052.4f, -6001.2f, -2236.0f, -4558.4f, -1272.3f, g_zoneObjects_YIA_boo },
+    { 1, -1147.2f, -6112.4f, -2561.5f, -7052.4f, -6001.2f, -2236.0f, -4558.4f, -1272.3f, g_zoneObjects_YIA_warp_n },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_YIA_doorway_l },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_YI_long_reverse[] = {
+    { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_balloon_to_gearB_a },
+    { 1, -1792.8f, 1569.6f, 1877.5f, 1218.9f, 1214.9f, -8702.2f, -650.7f, -8699.0f, g_zoneObjects_YIA_warp_r },
+    { 1, -803.7f, -10879.3f, 633.0f, -11358.7f, -1486.1f, -17071.3f, -2247.0f, -14411.6f, CourseEnvironment_data_803F636C },
+    { 1, -2247.0f, -14411.6f, -1486.1f, -17071.3f, -6650.8f, -13451.3f, -5654.6f, -12401.0f, CourseEnvironment_data_803F636C },
+    { 1, -3139.3f, -10185.9f, -4026.8f, -8884.8f, -2115.6f, -7577.9f, -100.2f, -8161.5f, g_zoneObjects_YIA_balloon_to_booB_c },
+    { 1, -100.2f, -8161.5f, -2115.6f, -7577.9f, -3819.0f, -5264.4f, -2511.0f, -4350.8f, g_zoneObjects_YIA_balloon_to_booB_c },
+    { 1, -1125.8f, 1059.2f, 1437.6f, -407.6f, 828.5f, -5097.8f, -1609.3f, -6300.6f, g_zoneObjects_YIA_start },
+    { 1, -598.0f, -6588.7f, 919.8f, -5959.7f, 562.5f, -13816.3f, -1513.1f, -13018.7f, g_zoneObjects_YIA_gear },
+    { 1, -4516.8f, -13174.5f, -5319.6f, -14307.9f, -8525.4f, -11750.5f, -5761.6f, -11946.4f, g_zoneObjects_YIA_ghost },
+    { 1, -5761.6f, -11946.4f, -8525.4f, -11750.5f, -1879.0f, -7443.2f, -835.6f, -8674.9f, g_zoneObjects_YIA_ghost },
+    { 1, -1147.2f, -6112.4f, -2561.5f, -7052.4f, -6001.2f, -2236.0f, -4558.4f, -1272.3f, g_zoneObjects_YIA_boo },
+    { 1, -1147.2f, -6112.4f, -2561.5f, -7052.4f, -6001.2f, -2236.0f, -4558.4f, -1272.3f, g_zoneObjects_YIA_warp_r },
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_YIA_doorway_l },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_airship_as[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_as.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_asr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_b.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_br.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_dino_d_ef[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_al.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_alr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_b.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_br.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_BtunnelA_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_d.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_d_ef.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_Rlamp_a.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_dino_f[] = {
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_dino_fr[] = {
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_dino_f_to_dino_b[] = {
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_b.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_dino_fr_to_dino_br[] = {
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_br.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6D00[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_as.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6D48[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_asr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6D90[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6DB4[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6DD8[] = {
+    { 0, -1, -1, "DNA_BtunnelA_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_d.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_d_ef.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_Rlamp_a.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_b[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_b.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject g_zoneObjects_DNA_dino_c_to_dino_br[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_br.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6E74[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_al.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6EB0[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_alr.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6EEC[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6F10[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6F34[] = {
+    { 0, -1, -1, "DNA_BtunnelA_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_d.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_d_ef.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_Rlamp_a.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6F70[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6F94[] = {
+    { 0, -1, -1, "DNA_dino_c.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_dino_fr.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static ZoneObject CourseEnvironment_data_803F6FB8[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+/* ZoneObject lists (first word: kind, variant and the 16-bit slot) and CourseZone tables */
+static ZoneObject g_zoneObjects_DNA_waluigi_tv_to_spotlight_a[] = {
+    { 0, -1, -1, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, -1, -1, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { -1, -1, -1, 0, 0 }
+};
+static CourseZone g_courseZones_DN_short[] = {
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6D00 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_f },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -4000.0f, g_zoneObjects_DNA_dino_f_to_dino_b },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_DN_short_reverse[] = {
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6D48 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, g_zoneObjects_DNA_dino_fr },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -4000.0f, g_zoneObjects_DNA_dino_fr_to_dino_br },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_DN_long[] = {
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6E74 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6D90 },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6DD8 },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, g_zoneObjects_DNA_dino_c_to_dino_b },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_DN_long_reverse[] = {
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6EB0 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6DB4 },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6DD8 },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, g_zoneObjects_DNA_dino_c_to_dino_br },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_DN_long_vs[] = {
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, CourseEnvironment_data_803F6FB8 },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6EEC },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6F34 },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, CourseEnvironment_data_803F6F70 },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseZone g_courseZones_DN_long_vs_reverse[] = {
+    { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_zoneObjects_DNA_waluigi_tv_to_spotlight_a },
+    { 1, 0.0f, -8000.0f, 0.0f, 0.0f, 1500.0f, 0.0f, 1500.0f, -8000.0f, CourseEnvironment_data_803F6F10 },
+    { 1, 2000.0f, -8000.0f, 2000.0f, -1500.0f, 5000.0f, -1500.0f, 5000.0f, -8000.0f, CourseEnvironment_data_803F6F34 },
+    { 1, 0.0f, -1500.0f, 0.0f, 0.0f, 5000.0f, 0.0f, 5000.0f, -3000.0f, CourseEnvironment_data_803F6F94 },
+    { -1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }
+};
+static CourseObject g_courseObjects_vs[] = {
+    { 0, { 0, 0, 0 }, 0.0f, 0.0f, 0, 0, 0, 0 }
+};
+
 
 extern "C" {
 #include "game/clNormal3D.h"
@@ -506,12 +635,7 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
 }
 
 int CourseEnvironment::Load(int course) {
-    const char *strings = "test_course_ph_pos_a_joint";
     ZoneObject *o;
-    /* The zone and object tables (CourseEnvironment_tables.inc) are read
-     * through this one pool base: naming each table makes the compiler
-     * load every address separately (tried 12-23, Load then differs). */
-    char *tables = (char *)g_courseZoneObjectLists;
     CourseEnvironment *slotOwner;
     const char **names;
     int j;
@@ -527,7 +651,7 @@ int CourseEnvironment::Load(int course) {
     if (g_cupId == CUP_PC) this->objects = GetCourseObjectTable();
     else if (g_cupId == CUP_RB) this->objects = GetCourseObjectTable();
     else if (g_gameMode != GAMEMODE_VS) this->objects = GetCourseObjectTable();
-    else this->objects = (CourseObject *)(tables + 0x1790); /* g_courseObjects_vs */
+    else this->objects = g_courseObjects_vs;
     if (this->objects) {
         for (int i = 0; this->objects[i].filename; ++i) {
             ProcessSystemTick(0);
@@ -543,26 +667,26 @@ int CourseEnvironment::Load(int course) {
     if (g_cupId == CUP_YI || g_cupId == CUP_DN || g_cupId == CUP_YI_CHALLENGE) {
         if (g_cupId == CUP_DN) {
             if (!g_longRoundFlag) {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1330); /* g_courseZones_DN_short */
-                else this->zones = (CourseZone *)(tables + 0x13D0); /* g_courseZones_DN_short_reverse */
+                if (!g_reverseRoundFlag) this->zones = g_courseZones_DN_short;
+                else this->zones = g_courseZones_DN_short_reverse;
             } else if (g_gameMode != GAMEMODE_VS) {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1470); /* g_courseZones_DN_long */
-                else this->zones = (CourseZone *)(tables + 0x1538); /* g_courseZones_DN_long_reverse */
+                if (!g_reverseRoundFlag) this->zones = g_courseZones_DN_long;
+                else this->zones = g_courseZones_DN_long_reverse;
             } else {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1600); /* g_courseZones_DN_long_vs */
-                else this->zones = (CourseZone *)(tables + 0x16C8); /* g_courseZones_DN_long_vs_reverse */
+                if (!g_reverseRoundFlag) this->zones = g_courseZones_DN_long_vs;
+                else this->zones = g_courseZones_DN_long_vs_reverse;
             }
         }
         if (g_cupId == CUP_YI) {
             if (!g_longRoundFlag) {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x738); /* g_courseZones_YI_short */
-                else this->zones = (CourseZone *)(tables + 0x8A0); /* g_courseZones_YI_short_reverse */
+                if (!g_reverseRoundFlag) this->zones = g_courseZones_YI_short;
+                else this->zones = g_courseZones_YI_short_reverse;
             } else {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0xA08); /* g_courseZones_YI_long */
-                else this->zones = (CourseZone *)(tables + 0xC38); /* g_courseZones_YI_long_reverse */
+                if (!g_reverseRoundFlag) this->zones = g_courseZones_YI_long;
+                else this->zones = g_courseZones_YI_long_reverse;
             }
         }
-        if (g_cupId == CUP_YI_CHALLENGE) this->zones = (CourseZone *)(tables + 0x738); /* g_courseZones_YI_short */
+        if (g_cupId == CUP_YI_CHALLENGE) this->zones = g_courseZones_YI_short;
         used = 0;
         nextSlot = this;
         CourseZone *zone;
@@ -704,11 +828,11 @@ int CourseEnvironment::Load(int course) {
     if (this->secondaryModel) this->secondaryRenderer = new Caster(Archive_GetRootJObj(this->secondaryModel), 1);
     OSGetTime();
     DebugPrintf("Octree\n");
-    DebugPrintf(strings + 0x540, g_bboxNodeCount, g_bboxNodeCount * 64);
-    DebugPrintf(strings + 0x55C, g_bboxEntryCount, g_bboxEntryCount * 28);
-    DebugPrintf(strings + 0x578);
-    PrintRendererStatistics(strings + 0x588, this, ShadowTree_GetJObjCount, 0x88);
-    PrintRendererStatistics(strings + 0x5A4, this, ShadowTree_GetDObjCount, 0x18);
+    DebugPrintf("  clOctree    :%d(%dbyte)\n", g_bboxNodeCount, g_bboxNodeCount * 64);
+    DebugPrintf("  clOctreeObj :%d(%dbyte)\n", g_bboxEntryCount, g_bboxEntryCount * 28);
+    DebugPrintf("ExtendInstance\n");
+    PrintRendererStatistics("  HSD_JObj    :%d(%dbyte)\n", this, ShadowTree_GetJObjCount, 0x88);
+    PrintRendererStatistics("  HSD_DObj    :%d(%dbyte)\n", this, ShadowTree_GetDObjCount, 0x18);
     WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD, 0);
     if (g_gameMode == GAMEMODE_TA) WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, GetRoundDirection() != ROUND_FORWARD, 1);
     ProcessSystemTick(0);
@@ -792,5 +916,4 @@ CourseEnvironment::CourseEnvironment() {
     if (g_cupId >= 0) Load(g_cupId);
 }
 }
-#pragma pop
 

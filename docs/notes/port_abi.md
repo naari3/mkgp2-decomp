@@ -704,7 +704,6 @@ Changed, object files unchanged unless noted:
 | `NameEntry_ctor_rodata_80399E9C` (autodata/rodata_80399830.c) | `unk32[35]` | rows with the layout of `KeyGroup` |
 | receipt text and 24x24 printer bitmaps in Sci2Card_BuildRetryReceiptLine.c (72 arrays) | `unsigned int[]` | `unsigned char[]` |
 | 3 arrays and 14 single words of Shift-JIS text in autodata/sdata2_806D3060.c, sdata2_806D5658.c, sdata2_806DB6E0.c | `unk32` / `unsigned int` | `unsigned char[]` |
-| `g_courseZoneObjectLists` (CourseEnvironment.cpp) | kind/variant bytes as `(void *)0x1010000` | `(void *)TEXT_WORD(1, 1, 0, 0)` |
 | "name    : " in PlayerData.c (ex autodata/rodata_8039D9A4.c) | raw words | `TEXT_WORD` |
 | `lbl_8041BC00` (autodata/data_8041A4F8.c), the effect model table | `char *[760]`, `mode` and `loop` as `(char *)0x1000000` | `EffectModelRow[152]`, both are bytes (2026-11-12: missed before because `byte_words.py` did not look at `char *` tables; on the PC every play-once effect, the swing of a thrown item for one, read mode 0 and never ended) |
 
@@ -827,7 +826,7 @@ Changed, all byte-identical under MWCC:
   `ZoneObjectRow` lists, the `CourseZoneRow g_courseZones_<cup>_<length>[]`
   tables (kind, four float corners, list pointer) and
   `CourseObjectRow g_courseObjects_vs[]`, all in
-  src/game/CourseEnvironment_tables.inc. All of them are still writable data.
+  src/game/CourseEnvironment.cpp. All of them are still writable data.
 - Shell pile configuration blocks (ex `src/game/autodata/data_8041EEC0.c`):
   now typed `ShellPilePieceDef` / `ShellPileConfig` statics in
   `src/game/ShellPile.c`, read by name, so nothing is word-packed any more.

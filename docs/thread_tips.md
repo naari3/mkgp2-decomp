@@ -13327,3 +13327,11 @@ compiler builds the same table and the same base register. The table's first
 six messages belong to a function nothing calls (OSDumpHeap): write it, the
 linker drops the code and keeps the strings. Sign to look for: one const char
 array with several `\0`-padded messages and numeric offsets into it.
+
+CourseEnvironment.cpp (12-27): the same for .data. `(CourseZone *)(tables +
+0x738)` with `char *tables = (char *)firstTable` stood for tables that are
+`static` in the original. Declared `static` with their real types and used by
+name, the compiler makes the pool base itself; as `extern "C"` objects every
+address is loaded on its own, which is why "naming the tables does not match"
+had been noted. A `static` table nobody reads stays in the image when the
+unit uses its .data pool, so an unread table at the start is no obstacle.
