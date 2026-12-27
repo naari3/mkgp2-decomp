@@ -11911,7 +11911,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   would make every caller (about 18 units, none built with cflags_msl_cpp)
   need the MSL C++ headers. Draw_Inner and Update_Inner, called only inside
   the unit, are members.
-- clEnemyRunInterface (12-23): the five partial views of the class
+- clEnemyRunInterface (12-23; the functions below became members 12-27 except
+  EnemyRun_GetWaypointIndex): the five partial views of the class
   (SmoothingState, GroundedMovementState, PhysicsGroundState,
   CollisionForceState, RivalAvoidanceState) are gone; the KartPhysics_* and
   AI_CalcRivalAvoidance functions take the class. Still free:
@@ -13722,3 +13723,7 @@ Two traps of the sweep: a parameter or local with a member's name (`entries`,
 it first; and a header with `extern "C++"` must not be reached for the first
 time inside a namespace (clMiyazaki.cpp's views): MWCC takes it, the host does
 not.
+
+Units with their own teSingleton template (car.cpp, RankLog.cpp) define
+TESINGLETON_OWN before RankLog.h / TransitionEffect.h, which then only
+forward-declare the class.

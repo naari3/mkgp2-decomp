@@ -1578,7 +1578,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     hud->FrameUpdate();
     {
         clScreenEffect *transition = g_screenEffect;
-        TransitionEffect_Tick(SINGLETON_INSTANCE(transition));
+        SINGLETON_INSTANCE(transition)->Tick();
     }
 
     if (demoMode != 0) {
@@ -1667,8 +1667,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             demoVfx->Draw();
             particles->Draw();
             DrawManager_FlushFrame();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
             defeatDemo->scene->Render();
         }
     } else {
@@ -1681,14 +1681,14 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             env->RenderSubsystemPass2_Timed();
             demoVfx->Draw();
             DrawManager_FlushFrame();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
             scene->Render();
         }
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7F);
 }
 
@@ -1711,8 +1711,8 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         this->demoVfx->Draw();
         DrawManager_FlushFrame();
         this->env->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
         this->scene->Render();
     }
 }

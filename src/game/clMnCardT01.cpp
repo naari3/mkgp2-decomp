@@ -39,7 +39,7 @@ static inline void UpdateKart(FlowPanel *kart) {
 
 extern "C" {
 #include "game/UISeHelpers.h"
-#include "game/FlowPanel.h"
+#include "game/types/FlowPanel.h"
 }
 /* 1 when the card can be bought now: free play, or enough coins are in. */
 static inline unsigned char CardCreditReady() {
@@ -195,9 +195,9 @@ purchase:
         window->Close();
     }
     if (g_playerData.HasExtraItem() == 1) {
-        FlowPanel_SetLayout(window.get(), FLOWMSG_GOLD_ITEM);
+        window.get()->SetLayout(FLOWMSG_GOLD_ITEM);
     } else {
-        FlowPanel_SetLayout(window.get(), FLOWMSG_BASIC_ITEM);
+        window.get()->SetLayout(FLOWMSG_BASIC_ITEM);
     }
 }
 

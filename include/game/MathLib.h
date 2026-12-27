@@ -98,13 +98,4 @@ struct EulerAngles;
 struct MgrVec;
 struct Mtx34;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-
-#ifdef __cplusplus
-}
-#endif
-
 #endif /* GAME_MATHLIB_H */

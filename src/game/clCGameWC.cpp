@@ -378,7 +378,7 @@ int clCGameWC::Update()
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
-    TransitionEffect_Tick(ScreenEffect_Get());
+    ScreenEffect_Get()->Tick();
     if (finished) {
         if (resultFrame == 0) {
             int t;
@@ -435,14 +435,14 @@ void clCGameWC::Draw()
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7f);
     }
 }

@@ -97,7 +97,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
             self->environment->RenderSubsystemPass4_Timed();
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
+            ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
             self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {
                 g_taSound->Draw();
@@ -111,9 +111,9 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
                     kart->DrawHomingMarker();
                 }
             }
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
-            TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_ROULETTE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+            ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
             self->scene->Render();
         }
         ((HudManager *)self->hud)->DrawAll();

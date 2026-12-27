@@ -58,7 +58,6 @@ void PlayStats_IncPlayCount(void);
 
 
 
-void FlowPanel_SetLayout(FlowPanel *p, int layout);
 #include "game/GetLangText.h"
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void UiSE_CountdownTick(int t);

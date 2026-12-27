@@ -92,6 +92,17 @@ public:
     int GetPath();
     int GetWaypointIndex() const;
     void PickRunChance();
+    void UpdateSmoothing();
+    void GroundedMovement();
+    float CalcRivalAvoidance();
+    void ApplyMovementForce();
+    void ApplyCollisionForce();
+    void AlignToGround(struct Vec *position, struct PhysicsGroundMatrix *orientation, float yaw);
+    void WallCollisionCheck();
+    bool KartCollisionCheck();
+    void RenewLine();
+    Vec3c *GetPositionPtr();
+    EnemyRunMatrix *GetOrientMatrixPtr();
 };
 
 class clEnemyRunType1 : public clEnemyRunInterface {

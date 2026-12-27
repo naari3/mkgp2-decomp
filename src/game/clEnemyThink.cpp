@@ -355,11 +355,11 @@ void clEnemyThink::Update() {
                                   this->position.z);
         this->run.p->SetPosition(&exit.x);
         this->run.p->AddYaw(angle);
-        PhysicsState_RenewLine(this->run.p);
+        this->run.p->RenewLine();
         this->driver.p->ToggleLapSegment(-1);
         this->run.p->SetWarped(1);
     }
-    KartPhysics_UpdateSmoothing(this->run.p);
+    this->run.p->UpdateSmoothing();
     physics = this->run.p;
     physics->AddPush(this->steering.p->GetPush());
     SteerMgr *steering = this->steering.p;
@@ -381,8 +381,8 @@ void clEnemyThink::Update() {
         world->multiply<const float *&>(*rhs, row);
     }
     *world *= *(KCMatrix *)this->aux->GetMatrix();
-    *world *= *PhysicsState_GetOrientMatrixPtr(this->run.get());
-    AIPosition *pos = PhysicsState_GetPositionPtr(this->run.p);
+    *world *= *(KCMatrix *)this->run.get()->GetOrientMatrixPtr();
+    Vec3c *pos = this->run.p->GetPositionPtr();
     this->position.x = pos->x;
     this->position.y = pos->y;
     this->position.z = pos->z;

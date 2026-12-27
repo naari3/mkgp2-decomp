@@ -423,6 +423,17 @@
     "@1569": "lbl_802EDC14"
   },
   "src/game/clEnemyRunInterface.cpp": {
+    "WallCollisionCheck__19clEnemyRunInterfaceFv": "PhysicsState_WallCollisionCheck",
+    "UpdateSmoothing__19clEnemyRunInterfaceFv": "KartPhysics_UpdateSmoothing",
+    "RenewLine__19clEnemyRunInterfaceFv": "PhysicsState_RenewLine",
+    "KartCollisionCheck__19clEnemyRunInterfaceFv": "PhysicsState_KartCollisionCheck",
+    "GroundedMovement__19clEnemyRunInterfaceFv": "KartPhysics_GroundedMovement",
+    "GetPositionPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetPositionPtr",
+    "GetOrientMatrixPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetOrientMatrixPtr",
+    "CalcRivalAvoidance__19clEnemyRunInterfaceFv": "AI_CalcRivalAvoidance",
+    "ApplyMovementForce__19clEnemyRunInterfaceFv": "KartPhysics_ApplyMovementForce",
+    "ApplyCollisionForce__19clEnemyRunInterfaceFv": "KartPhysics_ApplyCollisionForce",
+    "AlignToGround__19clEnemyRunInterfaceFP3VecP19PhysicsGroundMatrixf": "KartPhysics_AlignToGround",
     "GetKartTuningEntry__12clEnemyParamFiii": "GetKartTuningEntry",
     "GetWaypointPtr__10PathCursorFi": "Path_GetWaypointPtr",
     "GetTotalCount__10PathCursorFv": "Path_GetTotalCount",
@@ -497,6 +508,10 @@
     "@1732": "lbl_803BDEB4"
   },
   "src/game/clEnemyThink.cpp": {
+    "UpdateSmoothing__19clEnemyRunInterfaceFv": "KartPhysics_UpdateSmoothing",
+    "RenewLine__19clEnemyRunInterfaceFv": "PhysicsState_RenewLine",
+    "GetPositionPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetPositionPtr",
+    "GetOrientMatrixPtr__19clEnemyRunInterfaceFv": "PhysicsState_GetOrientMatrixPtr",
     "IsDebugTextOn__12clEnemyParamFv": "EnemyParam_IsDebugTextOn",
     "GetKartTuningEntry__12clEnemyParamFiii": "GetKartTuningEntry",
     "Update__12clEnemyThinkFv": "KartController_Update",
@@ -1130,6 +1145,8 @@
     "@155": "lbl_802EE23C"
   },
   "src/game/clCGamePC.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
     "@595": "lbl_806D7318",
@@ -1976,6 +1993,8 @@
     "@1635": "ItemSelectState_SelectMessageEn"
   },
   "src/game/clCGameRB.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "@466": "lbl_806D7378",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
@@ -2337,6 +2356,7 @@
     "@263": "sdata_806CF1C0_data_80411DF8"
   },
   "src/game/BtMode_RenderFrame.cpp": {
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
     "UpdateHomingMarker__10KartDriverFv": "KartItem_UpdateHomingMarker",
@@ -2346,8 +2366,8 @@
     "Render__11JyugemuFlagFv": "Jyugemu_Flag_Render",
     "extab_BtMode_RenderFrame": "@etb_80009A60",
     "extabindex_BtMode_RenderFrame": "@eti_80022310",
-    "@581": "@etb_80009A60",
-    "@582": "@eti_80022310"
+    "@598": "@etb_80009A60",
+    "@599": "@eti_80022310"
   },
   "src/game/Backup_ClearAll.c": {
     "@8": "@etb_80008320",
@@ -2394,6 +2414,7 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
     "OnRaceStart__9clRankLogFv": "TitleTracker_OnRaceStart_Stub",
     "HandleRaceResult__9clRankLogFii": "race_result_handler",
     "GetItemList__12clEnemyParamFiiii": "AI_GetItemList",
@@ -2668,6 +2689,7 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/clFlowCard.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
@@ -3969,6 +3991,21 @@
     "@585": "@eti_800213BC"
   },
   "src/game/cLNormal3DWrap.cpp": {
+    "SetScale__19cLNormal3DWrap_SlotFfff": "cLNormal3DWrap_Slot_SetScaleVec3",
+    "SetRotation__19cLNormal3DWrap_SlotFfff": "cLNormal3DWrap_Slot_SetRotationXYZ",
+    "SetRotationZ__19cLNormal3DWrap_SlotFf": "cLNormal3DWrap_Slot_SetRotationZ",
+    "SetRenderFlags__19cLNormal3DWrap_SlotFi": "cLNormal3DWrap_Slot_SetRenderFlags",
+    "SetPosition__19cLNormal3DWrap_SlotFfff": "cLNormal3DWrap_Slot_SetPositionXYZ",
+    "SetMatrixSource__19cLNormal3DWrap_SlotFPv": "cLNormal3DWrap_Slot_SetMatrixSource",
+    "SetColor__19cLNormal3DWrap_SlotFffff": "cLNormal3DWrap_Slot_SetColorRGBA",
+    "SetAnimSpeed__19cLNormal3DWrap_SlotFf": "cLNormal3DWrap_Slot_SetAnimSpeed",
+    "SetAnimFrame__19cLNormal3DWrap_SlotFf": "cLNormal3DWrap_Slot_SetAnimFrame",
+    "ResolveJoint__19cLNormal3DWrap_SlotFPCc": "cLNormal3DWrap_Slot_ResolveJoint",
+    "Render__19cLNormal3DWrap_SlotFv": "cLNormal3DWrap_Slot_Render",
+    "GetPosition__19cLNormal3DWrap_SlotFPf": "cLNormal3DWrap_Slot_GetPosition",
+    "ClearMatrixSource__19cLNormal3DWrap_SlotFv": "cLNormal3DWrap_Slot_ClearMatrixSource",
+    "AdvanceUVScrollWrapped__19cLNormal3DWrap_SlotFff": "cLNormal3DWrap_Slot_AdvanceUVScrollWrapped",
+    "AdvanceAnimFrame__19cLNormal3DWrap_SlotFv": "cLNormal3DWrap_Slot_AdvanceAnimFrame",
     "SetRotationQuat__10clNormal3DFfff": "JObj_SetRotationQuat",
     "SetJObjPositionVec__10clNormal3DFPC3Vec": "Object_SetJObjPositionVec",
     "SetColorRGBA__10clNormal3DFPvffff": "Object_SetColorRGBA",
@@ -4683,6 +4720,8 @@
     "@500": "lbl_803C384C"
   },
   "src/game/clCGameDN.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "SetMaxClipZ__13clDrawManagerFf": "clDrawMan_SetMaxClipZ",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
@@ -4995,6 +5034,7 @@
     "@1566": "__RTTI__16clSceneInterface"
   },
   "src/game/clCSSceneChangeSingle.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@58": "@etb_8001B130",
@@ -5124,6 +5164,7 @@
     "kWork": "global:kWork"
   },
   "src/game/clCSSceneNextRaceBT.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "OnRoundComplete__9clRankLogFv": "RankLog_OnRoundComplete",
     "CreateHandle__7ResCtrlFi": "SpriteHandle_CreateDefault",
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
@@ -5187,6 +5228,7 @@
     "@2060": "lbl_804EDF30"
   },
   "src/game/clCSSceneNextRaceGP.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "OnRoundComplete__9clRankLogFv": "RankLog_OnRoundComplete",
     "ResetRaceStagingState__9clRankLogFv": "TitleStats_ResetRaceStagingState",
     "__nw__FUl": "Alloc",
@@ -5846,6 +5888,8 @@
     "@704": "sdata_806CF750_data_8048EEE8"
   },
   "src/game/clCGameDK.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "SetMaxClipZ__13clDrawManagerFf": "clDrawMan_SetMaxClipZ",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
@@ -5900,6 +5944,8 @@
     "@1475": "lbl_803566F4"
   },
   "src/game/clCGameKP.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "ResetCommandsZero__6StrPcbFUc": "StrPcb_ResetCommands_Zero",
     "ResetCommandsNeutral__6StrPcbFUc": "StrPcb_ResetCommands_Neutral",
     "ForceRunNeutral__6StrPcbFv": "StrPcb_ForceRun_Neutral",
@@ -5973,6 +6019,8 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
     "SetJObjScaleXYZ__10clNormal3DFfff": "Object_SetJObjScaleXYZ",
@@ -6380,6 +6428,7 @@
     "@1100": "global:sdata_806D0728_data_804EEF24"
   },
   "src/game/CardPrintFlow.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "ApplyAlign__11TextManagerFv": "TexMgr_ApplyAlign",
     "SetAlign__11TextManagerFi": "TexMgr_SetAlign",
@@ -6396,6 +6445,7 @@
     "__dt__11TextManagerFv": "TextManager_Dtor"
   },
   "src/game/clRsCard.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
@@ -7620,6 +7670,10 @@
     "@42": "@eti_800211E8"
   },
   "src/game/clScreenEffect.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "Start__14clScreenEffectFfi": "TransitionEffect_Start",
+    "SetQuadColor__14clScreenEffectFiffff": "TransitionEffect_SetQuadColor",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "@997": "lbl_806D3058",
     "TranslateAndMul__10clNormal3DFffP8HSD_JObj": "JObjTree_TranslateAndMul",
     "SetJObjScaleXYZ__10clNormal3DFfff": "Object_SetJObjScaleXYZ",
@@ -7814,6 +7868,7 @@
     "@734": "lbl_803BED74"
   },
   "src/game/MnCardRenew.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -9560,6 +9615,7 @@
     "@2663": "@eti_8002ABFC"
   },
   "src/game/clGameTimeAttack.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
     "SetStatusBits__6StrPcbFUcUc": "StrPcb_SetStatusBits",
     "FinalizeRacePlayCountThenTitle__9clRankLogFv": "TitleStats_FinalizeRace_PlayCountThenTitle",
     "ClearStatusBits__6StrPcbFUc": "StrPcb_ClearStatusBits",
@@ -10443,6 +10499,7 @@
     "@680": "global:jumptable_804EECF4"
   },
   "src/game/clMnCardT01.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
@@ -10598,6 +10655,8 @@
     "@25": "@eti_800226A0"
   },
   "src/game/clGameSingle.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "GetItemList__12clEnemyParamFiiii": "AI_GetItemList",
     "FinalizeRaceWithRankSnapshot__9clRankLogFv": "TitleStats_FinalizeRace_WithRankSnapshot",
     "FillItemListIds__12clEnemyParamFiii": "clEnemyParam_FillItemListIds",
@@ -10660,6 +10719,8 @@
     "@1282": "RaceScene_string_8032196C"
   },
   "src/game/clCGameWC.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
     "ResetOnTimeout__10KartDriverFv": "KartMovement_ResetOnTimeout",
@@ -11020,6 +11081,8 @@
     "@82": "@eti_80025CAC"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "GetItemList__12clEnemyParamFiiii": "AI_GetItemList",
     "FillItemListIds__12clEnemyParamFiii": "clEnemyParam_FillItemListIds",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
@@ -13386,6 +13449,8 @@
     "@525": "lbl_8039FCC0"
   },
   "src/game/clCGameYI.cpp": {
+    "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "SetMaxClipZ__13clDrawManagerFf": "clDrawMan_SetMaxClipZ",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
@@ -13433,6 +13498,7 @@
     "@818": "@eti_80026EC4"
   },
   "src/game/FlowPanel.cpp": {
+    "SetLayout__9FlowPanelFi": "FlowPanel_SetLayout",
     "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
     "__dt__6SpriteFv": "Sprite_Destroy",
@@ -13980,6 +14046,7 @@
     "@753": "@eti_80026B10"
   },
   "src/game/KartEffectFadeTransit.cpp": {
+    "Start__14clScreenEffectFfi": "TransitionEffect_Start",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@62": "@etb_8000754C",
     "@63": "@eti_800206E4",
@@ -14639,6 +14706,7 @@
     "@668": "@eti_80022994"
   },
   "src/game/RaceScene_RenderFrame.cpp": {
+    "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "ResetBuckets__13clDrawManagerFv": "clDrawMan_Buckets_Reset",
     "Dispatch__13clDrawManagerFv": "clDrawMan_Buckets_Dispatch",
     "UpdateHomingMarker__10KartDriverFv": "KartItem_UpdateHomingMarker",

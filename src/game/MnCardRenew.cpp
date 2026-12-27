@@ -2,6 +2,7 @@
  * has no plays left, paid with coins or free play, then the write or the
  * eject. The binary names this file "MnCardRenew.cpp". */
 #include "game/ItemDisplay.h"
+#include "game/types/FlowPanel.h"
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
 #include "game/MnCardRenewPrivate.h"
@@ -137,7 +138,7 @@ void clMnCardRenew::Eject() {
             this->text->autoClose=0;
             this->subState=SUB_EJECTING;
             this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
-            if(g_cardRenewSaving==1) FlowPanel_SetLayout(this->text,FLOWMSG_TAKE_OLD_CARD); else FlowPanel_SetLayout(this->text,FLOWMSG_TAKE_CARD);
+            if(g_cardRenewSaving==1) this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD); else this->text->SetLayout(FLOWMSG_TAKE_CARD);
             card_eject_init();
             g_playerData.Reset(1);
         } break;
@@ -161,7 +162,7 @@ void clMnCardRenew::Create() {
         if(this->text->state==FlowPanel::STATE_CLOSED) {
             card_save_trigger(1);
             this->text->Close();
-            FlowPanel_SetLayout(this->text,FLOWMSG_RENEWED);
+            this->text->SetLayout(FLOWMSG_RENEWED);
             this->text->autoClose=0;
             this->subState=SUB_SAVING;
             g_cardRenewSaving=1;
@@ -174,11 +175,11 @@ void clMnCardRenew::Create() {
             case CARDACT_ERROR_LINK: case CARDACT_ERROR_DEVICE: this->text->Close(); if(this->choice) ChoicePanel_Close(this->choice); this->state=STATE_DONE; break;
             }
         } else if(card_rw_get_substate()==CARDCMD_EJECT_START && this->mode==1) {
-            if((unsigned char)(this->text->state==FlowPanel::STATE_CLOSED)==1) FlowPanel_SetLayout(this->text,FLOWMSG_TAKE_OLD_CARD);
+            if((unsigned char)(this->text->state==FlowPanel::STATE_CLOSED)==1) this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
         } else if(card_rw_get_substate()==CARDCMD_EJECT) {
-            if(this->text->layout!=2) { this->text->Close(); FlowPanel_SetLayout(this->text,FLOWMSG_TAKE_CARD); }
+            if(this->text->layout!=2) { this->text->Close(); this->text->SetLayout(FLOWMSG_TAKE_CARD); }
         } else if(g_cardRenewWriteStep==0) {
-            if(CardRW_GetSubState()==CARDRWSUB_EJECTING) { this->text->Close(); FlowPanel_SetLayout(this->text,FLOWMSG_TAKE_CARD); g_cardRenewWriteStep=1; }
+            if(CardRW_GetSubState()==CARDRWSUB_EJECTING) { this->text->Close(); this->text->SetLayout(FLOWMSG_TAKE_CARD); g_cardRenewWriteStep=1; }
         } else if(g_cardRenewWriteStep==1) {
             if(CardRW_GetSubState()==CARDRWSUB_EJECTED) { this->text->Close(); g_cardRenewWriteStep=2; }
         } break;
@@ -202,11 +203,11 @@ void clMnCardRenew::Update() {
     switch(oldState) {
     case STATE_INTRO:
         if(this->mode==1) {
-            if(g_playerData.locTestCard==0) { this->slot=CREDIT_SLOT_CARD_RENEW; this->text->Close(); FlowPanel_SetLayout(this->text,FLOWMSG_RENEW_NOT_SAVED); }
-            else { this->slot=CREDIT_SLOT_CARD_REWRITE; this->text->Close(); FlowPanel_SetLayout(this->text,FLOWMSG_TEST_NOT_SAVED); }
+            if(g_playerData.locTestCard==0) { this->slot=CREDIT_SLOT_CARD_RENEW; this->text->Close(); this->text->SetLayout(FLOWMSG_RENEW_NOT_SAVED); }
+            else { this->slot=CREDIT_SLOT_CARD_REWRITE; this->text->Close(); this->text->SetLayout(FLOWMSG_TEST_NOT_SAVED); }
         } else {
-            if(g_playerData.locTestCard==0) { this->slot=CREDIT_SLOT_CARD_RENEW; this->text->Close(); FlowPanel_SetLayout(this->text,FLOWMSG_RENEW_DUE); }
-            else { this->slot=CREDIT_SLOT_CARD_REWRITE; this->text->Close(); FlowPanel_SetLayout(this->text,FLOWMSG_TEST_NOT_SAVED); }
+            if(g_playerData.locTestCard==0) { this->slot=CREDIT_SLOT_CARD_RENEW; this->text->Close(); this->text->SetLayout(FLOWMSG_RENEW_DUE); }
+            else { this->slot=CREDIT_SLOT_CARD_REWRITE; this->text->Close(); this->text->SetLayout(FLOWMSG_TEST_NOT_SAVED); }
         }
         ItemDisplay_GetOrCreate()->Start(0x1ad6);
         CreditMgr_SetActiveSlot(this->slot);
@@ -220,7 +221,7 @@ void clMnCardRenew::Update() {
             if(this->fader->Done() || pressed) {
                 if(Sci2Card_GetReceiptTestFlag()) {
                     this->text->Close();
-                    FlowPanel_SetLayout(this->text,FLOWMSG_NO_NEW_CARDS);
+                    this->text->SetLayout(FLOWMSG_NO_NEW_CARDS);
                     this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
                     this->delay=180;
                     this->state=STATE_RECEIPT_NOTICE;

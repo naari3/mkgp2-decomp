@@ -724,7 +724,7 @@ int clGameSingle::Update()
     this->hud->SetBestLapTime(g_bestLapTime);
     this->hud->SetRacePosition(g_finalRacePosition);
     this->hud->SetCoinCount(g_carObjects[0]->GetDriver()->coins);
-    TransitionEffect_Tick(ScreenEffect_Get());
+    ScreenEffect_Get()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         this->hud->ShowFinalLap();
@@ -845,8 +845,8 @@ void clGameSingle::Draw()
         clItemBoxManager_Draw(ItemBoxManager_Get());
         DrawManager_FlushFrame();
         this->environment->RenderSubsystemPass4_Timed();
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FLASH);
+        ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
+        ScreenEffect_Get()->RenderPass(SCREENFX_FLASH);
         if (IsRaceStarted() == 1) {
             this->hud->DrawMasked(g_hudPartMask0);
         }
@@ -857,13 +857,13 @@ void clGameSingle::Draw()
         this->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                    g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
         this->hud->DrawMasked(g_hudPartMask12);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_SHAKE);
-        TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_ROULETTE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
+        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+        ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
-    TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FADE);
+    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
     if (this->overlay != 0) {
         this->overlay->Draw();
     }

@@ -3793,3 +3793,56 @@ RivalWaypoint was a second copy of Waypoint (types/PathCursor.h) and is gone.
 | DbgMenu_AddItem | Menu::AddItem |
 
 class StrPcb moved from game/StrPcbLifetimePrivate.h to game/types/StrPcb.h; that header and game/StrPcb.h (inline helpers of the one unit) are gone. CoinStrPcb was a partial copy of StrPcb.
+
+### clScreenEffect (src/game/clScreenEffect.cpp)
+
+| C name | Member |
+|---|---|
+| TransitionEffect_Start | clScreenEffect::Start |
+| TransitionEffect_SetQuadColor | clScreenEffect::SetQuadColor |
+| TransitionEffect_RenderPass | clScreenEffect::RenderPass |
+| TransitionEffect_Tick | clScreenEffect::Tick |
+
+### cLNormal3DWrap_Slot (src/game/cLNormal3DWrap.cpp)
+
+| C name | Member |
+|---|---|
+| cLNormal3DWrap_Slot_Render | cLNormal3DWrap_Slot::Render |
+| cLNormal3DWrap_Slot_AdvanceAnimFrame | cLNormal3DWrap_Slot::AdvanceAnimFrame |
+| cLNormal3DWrap_Slot_GetPosition | cLNormal3DWrap_Slot::GetPosition |
+| cLNormal3DWrap_Slot_SetPositionXYZ | cLNormal3DWrap_Slot::SetPosition |
+| cLNormal3DWrap_Slot_SetScaleVec3 | cLNormal3DWrap_Slot::SetScale |
+| cLNormal3DWrap_Slot_SetRotationXYZ | cLNormal3DWrap_Slot::SetRotation |
+| cLNormal3DWrap_Slot_SetRotationZ | cLNormal3DWrap_Slot::SetRotationZ |
+| cLNormal3DWrap_Slot_SetRenderFlags | cLNormal3DWrap_Slot::SetRenderFlags |
+| cLNormal3DWrap_Slot_AdvanceUVScrollWrapped | cLNormal3DWrap_Slot::AdvanceUVScrollWrapped |
+| cLNormal3DWrap_Slot_SetColorRGBA | cLNormal3DWrap_Slot::SetColor |
+| cLNormal3DWrap_Slot_SetMatrixSource | cLNormal3DWrap_Slot::SetMatrixSource |
+| cLNormal3DWrap_Slot_ClearMatrixSource | cLNormal3DWrap_Slot::ClearMatrixSource |
+| cLNormal3DWrap_Slot_SetAnimFrame | cLNormal3DWrap_Slot::SetAnimFrame |
+| cLNormal3DWrap_Slot_SetAnimSpeed | cLNormal3DWrap_Slot::SetAnimSpeed |
+| cLNormal3DWrap_Slot_ResolveJoint | cLNormal3DWrap_Slot::ResolveJoint |
+
+### clEnemyRunInterface (src/game/clEnemyRunInterface.cpp)
+
+| C name | Member |
+|---|---|
+| KartPhysics_UpdateSmoothing | clEnemyRunInterface::UpdateSmoothing |
+| KartPhysics_GroundedMovement | clEnemyRunInterface::GroundedMovement |
+| AI_CalcRivalAvoidance | clEnemyRunInterface::CalcRivalAvoidance |
+| KartPhysics_ApplyMovementForce | clEnemyRunInterface::ApplyMovementForce |
+| KartPhysics_ApplyCollisionForce | clEnemyRunInterface::ApplyCollisionForce |
+| KartPhysics_AlignToGround | clEnemyRunInterface::AlignToGround |
+| PhysicsState_WallCollisionCheck | clEnemyRunInterface::WallCollisionCheck |
+| PhysicsState_KartCollisionCheck | clEnemyRunInterface::KartCollisionCheck |
+| PhysicsState_RenewLine | clEnemyRunInterface::RenewLine |
+| PhysicsState_GetPositionPtr | clEnemyRunInterface::GetPositionPtr |
+| PhysicsState_GetOrientMatrixPtr | clEnemyRunInterface::GetOrientMatrixPtr |
+
+### FlowPanel (src/game/FlowPanel.cpp)
+
+| C name | Member |
+|---|---|
+| FlowPanel_SetLayout | FlowPanel::SetLayout |
+
+game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.

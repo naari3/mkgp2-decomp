@@ -78,7 +78,7 @@ class clRankLog;
 #include "game/KartItem.h"
 struct ItemSecondaryLane;
 #include "game/ItemAlias.h"
-#define RANKLOG_NO_CLASS
+#define TESINGLETON_OWN
 #include "game/RankLog.h"
 
 #include "game/ItemEffectBusInline.h"

@@ -65,13 +65,4 @@ void VfxSlotMgr_Shutdown();
 
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-
-#ifdef __cplusplus
-}
-#endif
-
 #endif

@@ -51,6 +51,7 @@ typedef struct FlowPanel {
     void SetLayer(int v);
     void SetPos(float x, float y);
     void SetText(const char *text, int idx);
+    void SetLayout(int kind);
 #endif
 } FlowPanel;
 

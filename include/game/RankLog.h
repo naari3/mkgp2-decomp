@@ -47,7 +47,7 @@ struct clRankLog *TitleTracker_GetOrCreateSingleton(void);
 #endif
 
 #ifdef __cplusplus
-#ifndef RANKLOG_NO_CLASS /* for units with their own teSingleton */
+#ifndef TESINGLETON_OWN /* for units with their own teSingleton */
 #include "game/types/clRankLog.h"
 #endif
 extern "C" {

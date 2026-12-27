@@ -74,7 +74,6 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
-#include "game/FlowPanel.h"
 
 #include "game/ContinueScene.h"
 #include "game/TimerDisp.h"
@@ -332,7 +331,7 @@ struct CardRead {
         if (msg->state == FlowPanel::STATE_CLOSED) {
             msg.p->Close();
         }
-        FlowPanel_SetLayout(msg.p, text);
+        msg.p->SetLayout(text);
         card_eject_init();
     }
 };
