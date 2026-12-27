@@ -161,29 +161,21 @@ static inline void KartFx_Release(DrawEffect **effect, int finished)
     *effect = 0;
 }
 
-typedef struct TrailPair {
-    DrawEffect *a;
-    DrawEffect *pad;
-    DrawEffect *b;
-} TrailPair;
-
-/* Releases the chain indicator slots as three pairs (chain[0][i] and the
- * word two slots on). The code addresses them from a view of the state one
- * word further on (fx + 4, kept in a register), so chain[0][-1..1] of that
- * view are fx->chain[0][0], [0][1] and [1][0]. */
-static inline void ReleaseTrailGroup(KartFxState *view)
+/* Releases the chain indicator slots as three pairs: each slot of the
+ * flat chain array with the one two slots on. */
+static inline void ReleaseTrailGroup(KartFxState *fx)
 {
     int i;
-    for (i = -1; i < 2; i++) {
-        TrailPair *t = (TrailPair *)&view->chain[0][i];
-        if (t->a != 0) {
-            t->a->finished = 2;
+    for (i = 0; i < 3; i++) {
+        DrawEffect **pair = &fx->chain[0][i];
+        if (pair[0] != 0) {
+            pair[0]->finished = 2;
         }
-        if (t->b != 0) {
-            t->b->finished = 2;
+        if (pair[2] != 0) {
+            pair[2]->finished = 2;
         }
-        t->a = 0;
-        t->b = 0;
+        pair[0] = 0;
+        pair[2] = 0;
     }
 }
 
@@ -325,6 +317,10 @@ extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 
 
+/* fakematch (cast): the walker steps one word at a time through a view
+ * whose children[0] is the slot. Indexing, or a DrawEffect ** walker,
+ * changes the code.
+ * natural: `DrawEffect_FreeAndClear(&payload->children[i]);` */
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
     int i;
     DrawEffectLinks *walker = payload;
@@ -2901,6 +2897,9 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     DrawEffect_UpdateSlotRotScale(e);
     if(FinalLapCoinJump_CheckActiveForObject(e->driver)) e->slot.active|=2;
     else e->slot.active&=~2;
+    /* fakematch (cast): a byte cursor walks e->children[1..4]; indexing
+     * changes the code.
+     * natural: `e->children[i]` in place of `cursor->child` */
     cursor=(BurnChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(BurnChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
@@ -5159,7 +5158,7 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     KartFx_Release(&fx->effect88, 1);
     KartFx_Release(&fx->burnoutA, 1);
     KartFx_Release(&fx->burnoutB, 1);
-    ReleaseTrailGroup((KartFxState *)((unsigned char *)fx + 4));
+    ReleaseTrailGroup(fx);
     KartFx_Release(&fx->flamePair, 1);
     KartFx_Release(&fx->starAura, 1);
     KartFx_Release(&fx->chargeTrail, 1);
