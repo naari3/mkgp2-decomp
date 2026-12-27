@@ -23,10 +23,8 @@ typedef float Matrix3x4[3][4];
 
 #include "sysdolphin/baselib/cobj.h"
 extern void Frustum_Build(void *, float, float, float, float);
-extern void GXGetProjectionv(float *);
-extern void GXGetViewportv(float *);
-extern void GXProject(float x, float y, float z, const Matrix3x4 mtx, const float *pm, const float *vp,
-                      float *sx, float *sy, float *sz);
+#include "dolphin/gx/GXGet.h"
+#include "dolphin/gx/GXTransform.h"
 /* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern void PSMTXMultVec(const void *matrix, const void *source, void *destination);
 extern void PSMTXCopy(const void *source, void *destination);
