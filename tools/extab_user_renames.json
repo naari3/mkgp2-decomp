@@ -718,7 +718,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiiff": "SpriteAnim_Create",
-    "__dt__10clFlowKartFv": "dtor",
     "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806CFEC0",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
   },
@@ -3326,8 +3325,7 @@
     "CancelIfNotForced__10KartDriverFv": "KartItem_CancelIfNotForced",
     "CancelAndQueueDefault__10KartDriverFv": "KartItem_CancelAndQueueDefault",
     "CanReceiveItem__10KartDriverFUc": "KartMovement_CanReceiveItem",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "SetTarget__15clEnemyItemDeguFUi": "x10"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/mapobject/clMiyazaki.cpp": {
     "SetCallback__4MenuFPFiPviii_v": "DbgMenu_SetCallback",
