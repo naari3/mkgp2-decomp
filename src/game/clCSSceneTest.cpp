@@ -51,7 +51,6 @@ struct clCSModel;
 
 #include "game/speed_curves.h"
 
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clYTaskInterface.h"

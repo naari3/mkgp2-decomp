@@ -5,7 +5,8 @@
  * shows one FlowPanel message and is done.
  * The TU owns the vtable and RTTI (0x804EDF58..0x804EDF80, .sdata 0x806D0530;
  * clCSSceneNextRaceGP : clSceneInterface).
- */
+ * Built with -inline deferred: the functions stand in the reverse of their
+ * .text order. */
 #include "game/FlowPanelMsg.h"
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
@@ -45,9 +46,34 @@ struct clCSSceneNextRaceGP : clSceneInterface {
     void Draw();
 };
 
-void clCSSceneNextRaceGP::Draw() { panel->Draw(); }
+static void NextRaceGP_CountFrame(float *time);
 
-static void NextRaceGP_CountFrame(float *time) { *time += 1.0f; }
+extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) { return new clCSSceneNextRaceGP; }
+
+inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
+    state = STATE_INTRO;
+    time = 0.0f;
+    panel = 0;
+    panel = new FlowPanel;
+    g_raceCounter++;
+    if (g_ccClass == CCCLASS_150) {
+        g_cc150RaceCount++;
+    }
+    if (RankLog_Get()) {
+        RankLog_Get()->OnRoundComplete();
+        RankLog_Get()->ResetRaceStagingState();
+    }
+    PlayStats_IncPlayCount();
+}
+
+void clCSSceneNextRaceGP::Destroy() { delete this; }
+
+clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
+    if (panel) {
+        delete panel;
+        panel = 0;
+    }
+}
 
 void clCSSceneNextRaceGP::Update() {
     bool pressed = MenuInput_Get()->held == 1;
@@ -83,29 +109,6 @@ void clCSSceneNextRaceGP::Update() {
     panel->Update(pressed);
 }
 
-clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
-    if (panel) {
-        delete panel;
-        panel = 0;
-    }
-}
+static void NextRaceGP_CountFrame(float *time) { *time += 1.0f; }
 
-void clCSSceneNextRaceGP::Destroy() { delete this; }
-
-inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
-    state = STATE_INTRO;
-    time = 0.0f;
-    panel = 0;
-    panel = new FlowPanel;
-    g_raceCounter++;
-    if (g_ccClass == CCCLASS_150) {
-        g_cc150RaceCount++;
-    }
-    if (RankLog_Get()) {
-        RankLog_Get()->OnRoundComplete();
-        RankLog_Get()->ResetRaceStagingState();
-    }
-    PlayStats_IncPlayCount();
-}
-
-extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) { return new clCSSceneNextRaceGP; }
+void clCSSceneNextRaceGP::Draw() { panel->Draw(); }

@@ -7,7 +7,6 @@
  *
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"

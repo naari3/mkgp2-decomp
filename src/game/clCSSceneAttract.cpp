@@ -498,7 +498,6 @@ extern "C" {
 
 }
 
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clCSSceneAttract.h"

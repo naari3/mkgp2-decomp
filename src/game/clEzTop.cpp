@@ -19,7 +19,6 @@
  * section after the file's.
  * docs/notes/rtti_classes.md, "clEzTop".
  */
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/GameIds.h"
 #include "game/types/InputManager.h"
 #include "game/clEzTop.h"

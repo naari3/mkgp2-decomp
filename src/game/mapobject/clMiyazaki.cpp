@@ -27,7 +27,6 @@
 #include "game/types/clJobRunner.h"
 /* No key function, as in the original: the weak table's type name
  * ("clSceneInterface") is the last string of this unit. */
-#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 /* The menu input singleton is constructed and deleted here with the
  * header's inline destructors, so the unit carries weak copies of them and

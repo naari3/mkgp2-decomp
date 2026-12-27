@@ -5,7 +5,6 @@
  * (game/resultscene_gettitle_panel.h). */
 struct Sprite;
 struct TextManager;
-#define CLSCENEINTERFACE_WEAK_TABLE
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
