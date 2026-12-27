@@ -195,9 +195,9 @@ purchase:
         window->Close();
     }
     if (g_playerData.HasExtraItem() == 1) {
-        window.get()->SetLayout(FLOWMSG_GOLD_ITEM);
+        window->SetLayout(FLOWMSG_GOLD_ITEM);
     } else {
-        window.get()->SetLayout(FLOWMSG_BASIC_ITEM);
+        window->SetLayout(FLOWMSG_BASIC_ITEM);
     }
 }
 

@@ -152,16 +152,16 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
     scene.Reset(new clCamera(name));
     lobj.Reset(new LObjList(name, 1));
     model0.reset(new clNormal3D(name, 0));
-    model0.get()->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
+    model0->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
     name = kSelectBgFiles[1];
     model1.reset(new clNormal3D(name, 1));
-    model1.get()->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
+    model1->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
     if (ccClass != 0) {
         fade->Set(1.0f, 1.0f, 1);
-        model1.get()->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
+        model1->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
     } else {
         fade->Set(0.0f, 0.0f, 1);
-        model1.get()->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 0.0f);
+        model1->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 }
 
@@ -185,10 +185,10 @@ void clMnBackTask::Update() {
         clNormal3D *m = model1.get();
         SetModelAlpha(m, fade->Value());
     }
-    model0.get()->Exec();
-    model1.get()->Exec();
-    model0.get()->DriveAnimMatrix();
-    model1.get()->DriveAnimMatrix();
+    model0->Exec();
+    model1->Exec();
+    model0->DriveAnimMatrix();
+    model1->DriveAnimMatrix();
     fade->Step();
 }
 
@@ -197,8 +197,8 @@ void clMnBackTask::Draw() {
     if (scene.p->Ready()) {
         lobj.p->ApplyForCObj();
         scene.p->DebugFlush();
-        model0.get()->RenderJObjTree(7);
-        model1.get()->RenderJObjTree(7);
+        model0->RenderJObjTree(7);
+        model1->RenderJObjTree(7);
         scene.p->Render();
     }
 }

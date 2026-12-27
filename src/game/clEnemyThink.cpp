@@ -385,7 +385,7 @@ void clEnemyThink::Update() {
         world->multiply<const float *&>(*rhs, row);
     }
     *world *= *(KCMatrix *)this->aux->GetMatrix();
-    *world *= *(KCMatrix *)this->run.get()->GetOrientMatrixPtr();
+    *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
     Vec3c *pos = this->run.p->GetPositionPtr();
     this->position.x = pos->x;
     this->position.y = pos->y;

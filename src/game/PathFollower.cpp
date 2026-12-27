@@ -16,7 +16,7 @@ extern "C" {
 void PathFollower::RequestPath(int value) { requested = value; }
 
 int PathFollower::FindNearestWaypoint(float x, float y, float z, float maxDist) {
-    return cursor.get()->FindNearest(0, x, y, z, maxDist);
+    return cursor->FindNearest(0, x, y, z, maxDist);
 }
 
 Waypoint *PathFollower::GetWaypointAhead(int offset) {
@@ -27,13 +27,13 @@ Waypoint *PathFollower::GetWaypointAhead(int offset) {
 
 FollowerCursor *PathFollower::GetCursor() { return cursor.get(); }
 
-int PathFollower::GetWaypointIndex() const { return cursor.get()->GetCurrentIndex(); }
+int PathFollower::GetWaypointIndex() const { return cursor->GetCurrentIndex(); }
 
 int PathFollower::GetPath() { return path; }
 
-void PathFollower::SetWaypointIndex(int index) { cursor.get()->SetIndex(index); }
+void PathFollower::SetWaypointIndex(int index) { cursor->SetIndex(index); }
 
-void PathFollower::AdvanceWaypoint() { cursor.get()->Advance(); }
+void PathFollower::AdvanceWaypoint() { cursor->Advance(); }
 #include "game/clEnemyParam.h"
 extern "C" {
 #include "game/clGame.h"
@@ -51,7 +51,7 @@ static inline void ResetFollower(PathFollower *self) {
     Vec position;
     Mtx44_GetTranslation_RowMajor(&position, self->driver->GetKartRootMtx());
     FollowerLocate(self->cursor.get(), &position);
-    self->cursor.get()->Advance();
+    self->cursor->Advance();
 }
 
 void PathFollower::Update() {
@@ -175,7 +175,7 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
     Vec position;
     Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
     FollowerLocate(cursor.get(), &position);
-    cursor.get()->Advance();
+    cursor->Advance();
     mode = RULE_NONE;
     cooldown = 0;
     requested = -1;
