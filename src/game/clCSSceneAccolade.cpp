@@ -73,8 +73,11 @@ void PlayerData_ApplyItemUnlockById(int id);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
-/* s32 (long) in the original: the conversion into the int local loads it
- * straight into its callee-saved register. */
+/* fakematch (type): declared long here, int everywhere else (clGame.h).
+ * The conversion into the int local loads it straight into its callee-saved
+ * register.
+ * natural: clGame.h's `extern int g_ccClass;` (12-27, lane 2: one function
+ * changes with int). */
 extern long g_ccClass;
 extern int g_roundIndex;
 #include "game/clFlow.h"

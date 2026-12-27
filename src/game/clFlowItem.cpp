@@ -89,8 +89,11 @@ static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f}
 static const int choiceResources[3] = {0x1424, 0x1423, 0x1425};
 
 extern "C" {
-/* s32 (long) in the original: the conversion into the int local gives
- * GridItem a fresh read that keeps the selection stores in order. */
+/* fakematch (type): declared long here, int everywhere else. The
+ * conversion into the int local gives GridItem a fresh read that keeps the
+ * selection stores in order.
+ * natural: `extern int g_characterId;` (12-27, lane 2: one function changes
+ * with int). */
 extern long g_characterId;
 extern unsigned char g_roundItemChoices[3];
 clTimerDisp *g_flowCardFader;
