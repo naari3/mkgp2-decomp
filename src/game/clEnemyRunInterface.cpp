@@ -1598,7 +1598,7 @@ int clEnemyRunInterface::IsColliding() {
     }
     return result;
 }
-int clEnemyRunInterface::GetCollidedObject() { return (int)this->collidedObject; }
+void *clEnemyRunInterface::GetCollidedObject() { return this->collidedObject; }
 KartDriver *clEnemyRunInterface::GetCollidedKart() { return this->collidedKart; }
 Vec3c *clEnemyRunInterface::GetPositionPtr() { return &position; }
 float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }

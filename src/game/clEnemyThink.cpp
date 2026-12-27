@@ -465,7 +465,7 @@ int clEnemyThink::GetPathId() { return pathId; }
 
 KartDriver *clEnemyThink::GetDriver() { return driver.p; }
 
-int clEnemyThink::GetCollidedObject() {
+void *clEnemyThink::GetCollidedObject() {
     clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         return phys->GetCollidedObject();

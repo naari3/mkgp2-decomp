@@ -81,7 +81,7 @@ public:
     void AddPush(const float *v);
     void SetWarped(unsigned char v);
     int IsColliding();
-    int GetCollidedObject();
+    void *GetCollidedObject();
     KartDriver *GetCollidedKart();
     float GetHeading();
     float GetYaw();

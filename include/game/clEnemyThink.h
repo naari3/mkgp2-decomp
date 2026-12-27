@@ -24,7 +24,7 @@ extern "C" {
 #endif
 /* Methods of clEnemyThink (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-int AI_GetCollidedObject(struct clEnemyThink *self);
+void *AI_GetCollidedObject(struct clEnemyThink *self);
 float AI_GetMatrixYaw(struct clEnemyThink *self);
 int AI_GetPathId(clEnemyThink *);
 void *AI_GetPosition(struct clEnemyThink *self);
