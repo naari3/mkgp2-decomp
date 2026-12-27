@@ -4,7 +4,7 @@
 #include "game/types/Vec3f.h"
 
 typedef struct FlashPoint {
-    Vec3f pos;
+    Vec pos;
     unsigned char used;
 } FlashPoint;
 

@@ -18,7 +18,7 @@ struct MapDebugCamera : VObject {
 /* One node of the map debug path editor (0x38 bytes): four control points,
  * the selected one, and the next node. */
 struct clPathNode {
-    Vec3f points[4];
+    Vec points[4];
     int index;
     clPathNode *next;
 
@@ -49,7 +49,7 @@ extern unsigned int g_miyazakiViewerMode;
 extern int g_miyazakiViewerTool, g_miyazakiViewerPopupKind, g_miyazakiViewerFilter;
 extern int g_miyazakiAccelHeldFrames, g_miyazakiBrakeHeldFrames;
 extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
-extern Vec3f g_miyazakiViewerEye, g_miyazakiViewerDir;
+extern Vec g_miyazakiViewerEye, g_miyazakiViewerDir;
 extern bool g_miyazakiViewerDrawNormals;
 extern unsigned char g_miyazakiViewerMenuShown, g_dbgMenuActive;
 struct InputManager;

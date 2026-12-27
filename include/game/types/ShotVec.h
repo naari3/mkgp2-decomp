@@ -6,7 +6,7 @@
 /* A coin shot's position or velocity (clCGameCoinBase.h). Zero() loads the
  * owning unit's own 0.0f constant, so each unit defines it (inline) right
  * after including this header. */
-struct ShotVec : Vec3 {
+struct ShotVec : Vec {
     inline void Zero();
 };
 

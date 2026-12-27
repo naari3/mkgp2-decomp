@@ -14,7 +14,7 @@
 #pragma cplusplus reset
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/Scene3D.h"
 
 typedef float Matrix3x4[3][4];
@@ -25,9 +25,7 @@ typedef float Matrix3x4[3][4];
 #include "game/Cull_SphereInFrustum.h"
 #include "dolphin/gx/GXGet.h"
 #include "dolphin/gx/GXTransform.h"
-/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-extern void PSMTXMultVec(const void *matrix, const void *source, void *destination);
-extern void PSMTXCopy(const void *source, void *destination);
+#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/debug.h"
 
 static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
@@ -36,10 +34,6 @@ static inline Matrix3x4 *Scene3D_GetView(struct clCamera *self)
 }
 
 /* ---- clCamera.c ---- */
-typedef struct LinePoint { float x, y, z; } LinePoint;
-
-/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-extern void C_MTXMultVec(const float *, const LinePoint *, LinePoint *);
 #include "game/types/math_fns.h"
 #include "game/Profiler.h"
 /* Inlined camera setters mirror CObjViewport.c's defensive wrappers. */
@@ -95,7 +89,7 @@ static inline void HSD_CObjUnref(HSDObj *cobj)
     }
 }
 
-static const Vec3 s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
+static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
 C_REGION_END
 #pragma cplusplus on
@@ -180,7 +174,7 @@ int clCamera::GetInterest(void *output) {
 }
 
 int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
-    LinePoint vector;
+    Vec vector;
     float x = 0.0f;
     if (this->archive == 0) return 0;
     vector.x = matrix[3];
@@ -218,7 +212,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
         vector.x += matrix[3];
         vector.y += matrix[7];
         vector.z += matrix[11];
-    } else C_MTXMultVec(matrix, &vector, &vector);
+    } else C_MTXMultVec((MtxPtr)matrix, &vector, &vector);
     SetEyePosition(&vector);
 
     if (this->recording == 1 && this->pointCount > 10) {
@@ -260,7 +254,7 @@ int clCamera::SetViewMatrix(const void *matrix) {
     camera = (HSD_CObj *)this->cobj;
     if (camera == 0) __assert("cobj.h", 0x1A2, "cobj");
     camera->flags |= 0x80000002;
-    PSMTXCopy(matrix, camera->view_mtx);
+    PSMTXCopy((MtxPtr)matrix, camera->view_mtx);
     return 1;
 }
 
@@ -304,20 +298,20 @@ void clCamera::GetPerspective(float *fov, float *aspect) {
 }
 
 void clCamera::UnprojectPoint(float x, float y, float z, float *outX, float *outY, float *outZ) {
-    float matrix[3][4];
-    float vector[3];
-    const void *source;
+    Mtx matrix;
+    Vec vector;
+    MtxPtr source;
 
     if (this->archive == 0) source = 0;
-    else source = HSD_CObjGetViewingMtxPtr(this->cobj);
+    else source = (MtxPtr)HSD_CObjGetViewingMtxPtr(this->cobj);
     PSMTXCopy(source, matrix);
-    vector[0] = x;
-    vector[1] = y;
-    vector[2] = z;
-    PSMTXMultVec(matrix, vector, vector);
-    if (outX != 0) *outX = vector[0];
-    if (outY != 0) *outY = vector[1];
-    if (outZ != 0) *outZ = vector[2];
+    vector.x = x;
+    vector.y = y;
+    vector.z = z;
+    PSMTXMultVec(matrix, &vector, &vector);
+    if (outX != 0) *outX = vector.x;
+    if (outY != 0) *outY = vector.y;
+    if (outZ != 0) *outZ = vector.z;
 }
 
 void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDepth, float x, float y,
@@ -325,8 +319,8 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
 {
     float projection[7];
     float viewport[6];
-    Vec3 point;
-    Vec3 transformed;
+    Vec point;
+    Vec transformed;
     Matrix3x4 *matrix;
 
     GXGetProjectionv(projection);

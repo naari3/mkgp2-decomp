@@ -39,7 +39,7 @@ typedef struct KartParamSet {
     float boostExtraSpeed;              /* 0x84: speed added on top of a boost */
     float wheelRadius;                  /* 0x88: wheel spin from the speed */
     float driveWheelRadius;             /* 0x8C: drive wheel spin from the drive speed */
-    Vec3f box[8];                       /* 0x90: (+-6, 0, +-8) twice */
+    Vec box[8];                       /* 0x90: (+-6, 0, +-8) twice */
     const SpeedTable *speedCurves;  /* 0xF0 */
     int numSpeedCurves;                 /* 0xF4: always 7 */
 } KartParamSet;

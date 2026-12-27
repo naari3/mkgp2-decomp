@@ -16,7 +16,7 @@
 
 typedef float Mtx[3][4];
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -77,7 +77,7 @@ static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x)
     }
 }
 
-static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec3 *scale)
+static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec *scale)
 {
     if (!jobj) {
         __assert("jobj.h", 0x316, "jobj");
@@ -233,7 +233,7 @@ void KartTireFX::SetVisibleAll4Wheels(int stage) {
             HSD_JObjSetScale(this->rotRR, &this->scale);
         }
     } else {
-        Vec3 one = {1.0f, 1.0f, 1.0f};
+        Vec one = {1.0f, 1.0f, 1.0f};
         if (this->rotFL) {
             HSD_JObjSetScale(this->rotFL, &one);
         }
@@ -258,7 +258,7 @@ void KartTireFX::SetLeftStage(int stage) {
             HSD_JObjSetScale(this->rotRL, &this->scale);
         }
     } else {
-        Vec3 one = {1.0f, 1.0f, 1.0f};
+        Vec one = {1.0f, 1.0f, 1.0f};
         if (this->rotFL) {
             HSD_JObjSetScale(this->rotFL, &one);
         }
@@ -277,7 +277,7 @@ void KartTireFX::SetRightStage(int stage) {
             HSD_JObjSetScale(this->rotRR, &this->scale);
         }
     } else {
-        Vec3 one = {1.0f, 1.0f, 1.0f};
+        Vec one = {1.0f, 1.0f, 1.0f};
         if (this->rotFR) {
             HSD_JObjSetScale(this->rotFR, &one);
         }

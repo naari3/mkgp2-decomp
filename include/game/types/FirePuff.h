@@ -5,8 +5,8 @@
 
 typedef struct FirePuff {
     unsigned char active;
-    Vec3f vel;
-    Vec3f pos;
+    Vec vel;
+    Vec pos;
     float scale;
     float alpha;
     float speed;

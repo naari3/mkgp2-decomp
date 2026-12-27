@@ -22,7 +22,7 @@ struct Zone {
 
     Zone(const ZoneDesc *desc, int id);
     ~Zone();
-    unsigned char Contains(Vec3 *pos);
+    unsigned char Contains(Vec *pos);
     void Append(Zone *zone);
     unsigned int GetMask() const { return mask; }
 };

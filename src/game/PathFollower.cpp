@@ -47,7 +47,7 @@ static inline void ResetFollower(PathFollower *self) {
     } else {
         self->cursor.reset(new FollowerCursor(pathData));
     }
-    Vec3 position;
+    Vec position;
     Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(self->driver));
     FollowerLocate(self->cursor.get(), &position);
     Waypoint_Advance(self->cursor.get());
@@ -171,7 +171,7 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
     } else {
         cursor.reset(new FollowerCursor(pathData));
     }
-    Vec3 position;
+    Vec position;
     Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(driver));
     FollowerLocate(cursor.get(), &position);
     Waypoint_Advance(cursor.get());

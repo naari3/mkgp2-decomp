@@ -21,7 +21,7 @@ struct clCGameWC : clCGame {
     RCDirLine *dirLine;
     RCQuadEdges *edges;
     BananaField *banana;
-    Vec3 prevPos;          /* the kart's position last frame: the banana check sweeps from it */
+    Vec prevPos;          /* the kart's position last frame: the banana check sweeps from it */
     unsigned char started; /* set by the first Update; Draw waits for it */
     unsigned char finished;/* past the goal or out of time */
     unsigned char cleared; /* reached the goal in time */

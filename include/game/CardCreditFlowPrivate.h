@@ -2,7 +2,7 @@
 #define GAME_CARDCREDITFLOW_PRIVATE_H
 #include "game/ItemDisplay.h"
 #include "game/CreditIds.h"
-/* game/CardCreditFlow.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
+/* game/MnCardRenew.cpp: clMnCardRenew (types/clMnCardRenew.h) and the
  * card-renew flow it drives. */
 #include "game/ChoicePanelClass.h"
 #include "game/types/clButtonLamp.h"

@@ -172,12 +172,12 @@ static inline float ItemVecNormalize(float *v) {
     v[0] *= inv; v[1] *= inv; v[2] *= inv;
     return len;
 }
-static inline void ItemVec3Set(Vec3 *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static inline void ItemVec3Set(Vec *const v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void ItemVecFrom(Vec3c *const v, const float *const src) { v->x = src[0]; v->y = src[1]; v->z = src[2]; }
 
 /* The kart's velocity, through a plain copy. */
 static inline void ItemGetVelocity(Vec3c *const out, const KartMovement *mv) {
-    Vec3 velocity;
+    Vec velocity;
     ItemVec3Set(&velocity, mv->velocity.x, mv->velocity.y, mv->velocity.z);
     ItemVecFrom(out, &velocity.x);
 }

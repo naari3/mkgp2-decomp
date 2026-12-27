@@ -16,7 +16,7 @@ struct MovementQuat {
 
 extern "C" {
 
-inline void Car_Mtx44TransformPoint(const Matrix44 *a, Vec3 *out, const Vec3 *v) {
+inline void Car_Mtx44TransformPoint(const Matrix44 *a, Vec *out, const Vec *v) {
     float vx = v->x;
     float vy = v->y;
     float vz = v->z;

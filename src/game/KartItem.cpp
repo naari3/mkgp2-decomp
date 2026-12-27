@@ -48,11 +48,11 @@ extern "C" {
 
 /* 0x8003DCD4: true if the XZ angle between the object's forward axis and
  * from->to is wider than the (-0.4f) cosine threshold. */
-int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
+int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec *from, Vec *to)
 {
     float *m;
-    Vec3 fwd;
-    Vec3 dir;
+    Vec fwd;
+    Vec dir;
 
     if (o->model == 0 || o->driver == 0) {
         m = 0;
@@ -120,7 +120,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/HSD_JObj.h"
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -192,7 +192,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
 #include "game/types/mtx_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/ItemObjectAccess.h"
-static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
+static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec v) { ItemObject_WritePositionTo(obj, &v); }
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
@@ -252,8 +252,8 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             int alias = 0xFF;
             ItemObject *obj;
             float (*muzzleMtx)[4];
-            Vec3 pos;
-            Vec3 dir;
+            Vec pos;
+            Vec dir;
 
             if (kart->currentItemId == ITEM_BANANA_HOU_2) {
                 id = 0x35;
@@ -476,7 +476,6 @@ int ItemHandler_Shell(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-#include "game/types/Vec3f.h"
 
 
 int KartItem_TickEffectStage_b(KartDriver *kart)
@@ -499,7 +498,7 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
         kart->stageArmed = 0;
         if (kart->currentItemId == ITEM_PIKOPIKO_HAMMER || kart->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
             float *mtx;
-            Vec3f pos;
+            Vec pos;
 
             SoundMgr_PlaySE(0xC0);
             if (kart->model == 0 || kart->driver == 0) {
@@ -561,7 +560,6 @@ int KartItem_TickStunStateMachine(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-#include "game/types/Vec3f.h"
 
 
 int KartItem_TickTrailingFx(KartDriver *kart)
@@ -579,7 +577,7 @@ int KartItem_TickTrailingFx(KartDriver *kart)
     se = ((kart->raceSlot & 0xF) << 27) | 0xB3;
     if (kart->effectPhase == 1) {
         float *mtx;
-        Vec3f pos;
+        Vec pos;
 
         if (!SoundMgr_IsActive(se)) {
             SoundMgr_PlaySE(se);
@@ -739,7 +737,7 @@ void KartMovement_SetRemainingLaps(KartDriver *km, int laps) {
 
 
 float KartMovement_GetVelocityMagnitude(KartDriver *km) {
-    return PSVECMag((Vec3 *)km->velocity);
+    return PSVECMag((Vec *)km->velocity);
 }
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
@@ -1422,7 +1420,6 @@ int SetAnimSpin(KartDriver *kart) {
 typedef unsigned char u8;
 typedef int s32;
 #include "game/types/Quat.h"
-#include "game/types/Vec3.h"
 #include "game/types/HSD_JObj.h"
 struct ItemEffectBus;
 struct KartHelper;
@@ -1485,8 +1482,8 @@ void KartDriver_GetJointPosition(KartDriver *self, int idx, float *out) {
     out[2] = mtx[2][3];
 }
 
-/* dolphin/mtx.h clashes with this unit's own Vec */
-extern void PSMTX44Identity(float m[4][4]); /* dolphin/mtx.h clashes with this unit's own Vec */
+/* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
+extern void PSMTX44Identity(float m[4][4]); /* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
 void KartDriver_GetJointMatrixTransposed(KartDriver *self, int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx(self, idx);
     PSMTX44Identity(out);
@@ -1816,7 +1813,6 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
     return root;
 }
 
-#include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/Cull_SphereInFrustum.h"
 inline unsigned char KartDriver::IsHidden() {
@@ -1904,11 +1900,10 @@ extern "C" void KartDriver_RenderTimed(KartDriver *driver, int mode, int context
     KartDriver_Render_p26(driver, mode, context);
 }
 
-#include "game/types/Vec3f.h"
 extern "C"{
-/* dolphin/mtx.h clashes with this unit's own Vec */
-void C_MTXTrans(Mtx, float, float, float); /* dolphin/mtx.h clashes with this unit's own Vec */
-void C_MTXConcat(const Mtx, const Mtx, Mtx); /* dolphin/mtx.h clashes with this unit's own Vec */
+/* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
+void C_MTXTrans(Mtx, float, float, float); /* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
+void C_MTXConcat(const Mtx, const Mtx, Mtx); /* <dolphin/mtx.h> cannot be included: its dolphin/types.h s32 clashes with this unit's own s32 */
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
@@ -2232,7 +2227,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
     if (obj->ponytailJoint && obj->ponytail) {
         if ((int)obj->ponytail->GetAnimFrame() % 30 == 0) {
             int frame = 0;
-            float speed = PSVECMag((Vec3 *)&obj->velocity);
+            float speed = PSVECMag((Vec *)&obj->velocity);
             if (speed > 0.6f)
                 frame = 90;
             else if (speed > 0.4f)
@@ -2255,13 +2250,13 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                 matrix = 0;
             else
                 matrix = obj->model->GetJObjLocalMatrix();
-            Vec3f forward;
+            Vec forward;
             forward.x = matrix[0][0];
             forward.y = 0.0f;
             forward.z = matrix[2][0];
             float(*view)[4] = GetCourseScene3D()->GetViewMatrix_Cached();
             PSVECNormalize(&forward, &forward);
-            Vec3f camera;
+            Vec camera;
             camera.x = view[0][2];
             camera.y = 0.0f;
             camera.z = -view[2][2];

@@ -50,7 +50,7 @@ void KartPreview::Draw() {
 extern "C" {
 struct HSD_JObj;
 struct HSD_JObj;
-float PSVECMag(float *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
+float PSVECMag(float *v); /* SDK; with <dolphin/mtx.h> instead the compiler-numbered objects move (extab_renumber RISKY, tried 2026-12-27) */
 #include "game/KartJointData.h"
 }
 

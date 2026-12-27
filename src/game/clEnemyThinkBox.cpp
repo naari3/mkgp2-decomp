@@ -848,12 +848,11 @@ C_REGION_END
 #pragma cplusplus reset
 
 /* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
-#include "game/types/Vec3.h"
 #include "game/clNormal3D.h"
 #include "game/car.h"
 extern "C"{
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec3 from, Vec3 to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
+static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec from, Vec to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
 #define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
 int Item_GetCategory(int);
 }
@@ -883,8 +882,8 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
     if (timer <= 0) {
         use = 1;
     } else {
-        Vec3 from;
-        Vec3 to;
+        Vec from;
+        Vec to;
         Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(AI_GetDriver(ctrl)), &from);
         float yaw = AI_GetYaw(ctrl);
         Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(self->car->GetDriver()), &to);
@@ -922,13 +921,13 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
-static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *player, float pz) {
+static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
     if (record && record->driver) {
         float *m = KartDriver_GetKartRootMtx(record->driver);
         float z, y, x;
         AIPairRecord *other;
         int i;
-        Vec3 from;
+        Vec from;
         x = m[3];
         y = m[7];
         z = m[11];
@@ -944,7 +943,7 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *
         for (i = 0, other = base; i < 8; ++i, ++other) {
             if (record != other && other->driver) {
                 float *n = KartDriver_GetKartRootMtx(other->driver);
-                Vec3 to;
+                Vec to;
                 float distance;
                 float ny = n[7];
                 float nz = n[11];
@@ -991,7 +990,7 @@ static inline void ResetSpeedBonus(AIPairRecord *record) {
         record->inSpeedRange = 0;
     }
 }
-static inline void UpdateRecords(int &i, AIPairRecord *base, Vec3 *position, float bonus, float pz) {
+static inline void UpdateRecords(int &i, AIPairRecord *base, Vec *position, float bonus, float pz) {
     for (i = 0; i < 8; ++i) {
         AIPairRecord *record = &base[i];
         record->speedBonus = bonus;
@@ -1012,7 +1011,7 @@ void clEnemyThinkBoxVSsvr::Update() {
         player = (GetPlayerCarObject())->GetDriver();
     else
         player = 0;
-    Vec3 position = {0.0f, 0.0f, 0.0f};
+    Vec position = {0.0f, 0.0f, 0.0f};
     if (player) {
         position.x = KartDriver_GetKartRootMtx(player)[3];
         position.z = KartDriver_GetKartRootMtx(player)[11];
@@ -1140,7 +1139,7 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
 extern "C"{
 #ifdef __MWERKS__
-extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
+extern unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
 #endif
 extern int Item_GetCategory(int);
 void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) {
@@ -1165,7 +1164,7 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
                 if (timer <= 0)
                     use = 1;
                 else if (record->nearestDriver) {
-                    Vec3 from, to;
+                    Vec from, to;
                     float yaw;
                     Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(AI_GetDriver(ctrl)), &from);
                     yaw = AI_GetYaw(ctrl);
@@ -1207,7 +1206,7 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
 
 /* ==== game/fn_801E96BC.c (0x801e96bc) ==== */
 extern "C" {
-typedef Vec3 AIVec;
+typedef Vec AIVec;
 static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
     AIPairRecord *other;
     int j;

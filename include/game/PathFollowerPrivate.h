@@ -16,7 +16,7 @@ void PathCursor_SetIndex(PathCursor *, int);
 void Waypoint_Advance(PathCursor *);
 }
 
-static inline void FollowerLocate(PathCursor *cursor, Vec3 *position)
+static inline void FollowerLocate(PathCursor *cursor, Vec *position)
 {
     PathCursor_SetIndex(cursor, Waypoint_FindNearest(cursor, 0, position->x,
                         position->y, position->z, 400.0f));

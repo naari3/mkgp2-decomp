@@ -65,7 +65,7 @@ void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int 
 void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
 void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
 int KartDriver_RecordRank(struct KartDriver *kart);
-void KartItem_SetVelocity(KartDriver *kart, Vec3 *vec);
+void KartItem_SetVelocity(KartDriver *kart, Vec *vec);
 void KartReaction_Front(KartDriver *);
 void KartReaction_Side(KartDriver *);
 void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);

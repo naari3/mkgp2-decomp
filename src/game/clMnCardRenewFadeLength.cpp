@@ -1,5 +1,5 @@
 /*
- * The message fade length of clMnCardRenew (CardCreditFlow.cpp), read there
+ * The message fade length of clMnCardRenew (MnCardRenew.cpp), read there
  * across stores.
  *
  * All that the target has here is a static initializer that copies another

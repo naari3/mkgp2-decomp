@@ -20,13 +20,13 @@
  */
 #include <deque>
 #include "game/MathLib.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
 
 extern "C" {
 
 /* MathLib.c defines it on float *; MathLib.h does not declare it */
-void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);
+void Vec3_Normalize_SafeXZY(Vec *dst, const Vec *src);
 
 #include "game/EnemyItemTable.h"
 
@@ -630,9 +630,9 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
     }
     tbl = EnemyItemTable_Get();
     if (EnemyItemTable_HasPushBack(tbl, this->item) && other) {
-        Vec3f v;
-        Vec3_Copy(&v, (Vec3f *)&other->velocity);
-        Vec3f tmp = v;
+        Vec v;
+        Vec3_Copy(&v, (Vec *)&other->velocity);
+        Vec tmp = v;
         Vec3_Normalize_SafeXZY(&v, &tmp);
         Vec3_Scale(6.0f, &v, &v);
         push[0] = -v.x;

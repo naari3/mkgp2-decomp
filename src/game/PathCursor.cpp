@@ -17,7 +17,7 @@ int Path_CountWaypointsAndSnapGround(Waypoint *list)
 
     while (points->flag >= 0) {
         float height = points->y;
-        Vec3 pos = { 0.0f, 0.0f, 0.0f };
+        Vec pos = { 0.0f, 0.0f, 0.0f };
 
         pos.x = points->x;
         pos.y = points->y;
@@ -111,8 +111,8 @@ Waypoint *Waypoint_Advance(PathCursor *path)
 
 static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, float x, float z)
 {
-    Vec3 dir;
-    Vec3 to;
+    Vec dir;
+    Vec to;
     float dist;
     float dot;
     int point;

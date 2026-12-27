@@ -60,6 +60,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
+/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes: the axis goes to PSMTXRotRad as an int here (tried 2026-12-27). */
 void PSMTXScale(float*, float, float, float);
 void PSMTXTrans(float*, float, float, float);
 void PSMTXIdentity(float*);

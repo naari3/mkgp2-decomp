@@ -1027,7 +1027,7 @@
     "@589": "lbl_806D7318",
     "@590": "sdata_806CF1C0_data_8048E44C"
   },
-  "src/game/CourseMarker.cpp": {
+  "src/game/clDKBirdB.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@68": "@etb_800101E0",
     "@69": "@eti_80026018",
@@ -2944,7 +2944,7 @@
     "@511": "@etb_80017B88",
     "@512": "@eti_800292DC"
   },
-  "src/game/clCardErrCheck.cpp": {
+  "src/game/MnCardSys.cpp": {
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
@@ -3322,7 +3322,7 @@
     "@68": "lbl_8048ECC0",
     "@65": "sdata_806CF1C0_data_8048ECCC"
   },
-  "src/game/PushPrompt.cpp": {
+  "src/game/clCSPartsMsgWindow.cpp": {
     "extab_fn_80141B08": "@etb_8000D7EC",
     "extabindex_fn_80141B08": "@eti_800250AC",
     "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF6E8",
@@ -3378,7 +3378,7 @@
     "@177": "sdata_806CF1C0_data_8048EBC0",
     "@178": "lbl_8036050C"
   },
-  "src/game/PodiumPose.cpp": {
+  "src/game/clCSPartsPlatform.cpp": {
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
@@ -5688,7 +5688,7 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor"
   },
-  "src/game/CardSetupFlowDraw.cpp": {
+  "src/game/clRsCard.cpp": {
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
@@ -5846,7 +5846,7 @@
     "@175": "lbl_8036CE68",
     "@237": "lbl_8036CED0"
   },
-  "src/game/mapeffect/Cave16ACtor.cpp": {
+  "src/game/mapeffect/clDKRain.cpp": {
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5862,7 +5862,7 @@
     "@60": "global:lbl_8036D4D8",
     "@59": "global:sdata_806CF750_data_80491070"
   },
-  "src/game/clFlowCourse.cpp": {
+  "src/game/flow_course.cpp": {
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",
     "Preload__6SpriteFv": "SpriteAnim_Preload",
@@ -7003,7 +7003,7 @@
     "@725": "lbl_803BED50",
     "@728": "lbl_803BED74"
   },
-  "src/game/CardCreditFlow.cpp": {
+  "src/game/MnCardRenew.cpp": {
     "__dt__11ChoicePanelFv": "ChoicePanel_dtor",
     "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
     "init__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUlRCUl": "PtrVector_ConstructFill",
@@ -7957,7 +7957,7 @@
     "@475": "global:lbl_803EF8F4",
     "@476": "global:sdata_806D0728_data_804EEC10"
   },
-  "src/game/ResultFxScene.cpp": {
+  "src/game/clCSPartsConquer.cpp": {
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "Release__6SpriteFv": "SpriteAnim_Release",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
@@ -9204,7 +9204,7 @@
     "@271": "@etb_8000E298",
     "@272": "@eti_80025418"
   },
-  "src/game/RaceHudResultTA.cpp": {
+  "src/game/clCSResultTA.cpp": {
     "#preserve_comment": "1",
     "__RTTI__16clYTaskInterface": "clYTaskInterface_RTTI_806CF7E0",
     "__RTTI__16clCTaskInterface": "clCTaskInterface_RTTI_806CF7E8",
@@ -9948,20 +9948,20 @@
   "src/game/clEnemyItemDegu.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "SetTarget__15clEnemyItemDeguFUi": "x10",
-    "@140": "@etb_80016A80",
-    "@141": "@eti_80028958",
-    "@164": "@etb_80016A88",
-    "@165": "@eti_80028964",
-    "@170": "@etb_80016A90",
-    "@171": "@eti_80028970",
-    "@182": "@etb_80016A98",
-    "@183": "@eti_8002897C",
-    "@196": "@etb_80016AA0",
-    "@197": "@eti_80028988",
-    "@206": "@etb_80016AA8",
-    "@207": "@eti_80028994",
-    "@218": "@etb_80016AB0",
-    "@219": "@eti_800289A0",
+    "@145": "@etb_80016A80",
+    "@146": "@eti_80028958",
+    "@169": "@etb_80016A88",
+    "@170": "@eti_80028964",
+    "@175": "@etb_80016A90",
+    "@176": "@eti_80028970",
+    "@187": "@etb_80016A98",
+    "@188": "@eti_8002897C",
+    "@201": "@etb_80016AA0",
+    "@202": "@eti_80028988",
+    "@211": "@etb_80016AA8",
+    "@212": "@eti_80028994",
+    "@223": "@etb_80016AB0",
+    "@224": "@eti_800289A0",
     "@125": "lbl_803BD800",
     "@127": "lbl_803BD810",
     "@126": "lbl_804E4B38"
@@ -13342,7 +13342,7 @@
     "@479": "@etb_8000B55C",
     "@480": "@eti_80023D20"
   },
-  "src/game/PlayerData.cpp": {
+  "src/game/card2.cpp": {
     "@706": "@etb_800152F4",
     "@707": "@eti_800280D0",
     "@726": "@etb_800152FC",

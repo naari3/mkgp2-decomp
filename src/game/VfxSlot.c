@@ -1,7 +1,6 @@
 #define VFXSLOT_OWNER
 #include "game/VfxSlot.h"
 #include "game/types/VfxSlot.h"
-#include "game/types/Vec3.h"
 #include "game/types/Vec.h"
 #include "game/ItemModelTables.h"
 #include "game/SpriteSlot.h"
@@ -71,7 +70,7 @@ void VfxSlot_SetRotationZ(float rotation, VfxSlot* vfx)
 /* Rotate a bound VfxSlot's model from a vector. */
 
 
-void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, const Vec3 *rot)
+void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, const Vec *rot)
 {
     void *model = self->slot;
 
@@ -91,7 +90,7 @@ void VfxSlot_SetRotationXYZ(VfxSlot* vfx, float x, float y, float z)
 /* Position a bound VfxSlot's model from a vector. */
 
 
-void VfxSlot_SetPositionFromVec(VfxSlot *self, const Vec3 *pos)
+void VfxSlot_SetPositionFromVec(VfxSlot *self, const Vec *pos)
 {
     void *model = self->slot;
 

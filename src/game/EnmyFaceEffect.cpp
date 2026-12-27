@@ -31,7 +31,7 @@ extern "C" {
 #include "game/EnemyItemTable.h"
 }
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/types/Vec3c.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -55,7 +55,7 @@ static const float sUnusedCorners[4][3] = {
 /* Sprite ids: [0..8] item faces, [9] 0xC28, [10] 0xC49, [11] 0xC32. */
 static const int sFaceSprites[24] = {0xC68, 0xC69, 0xC66, 0xC67, 0xC63, 0xC65, 0xC64, 0xC6A, 0xC6B, 0xC28, 0xC49, 0xC32, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 /* Quads: two rows of four corners each (upper half, lower half). */
-static const Vec3 sQuadNormal[16] = {
+static const Vec sQuadNormal[16] = {
     {-31.0f, 0.0f, 0.0f},
     {31.0f, 0.0f, 0.0f},
     {31.0f, 38.0f, 0.0f},
@@ -73,7 +73,7 @@ static const Vec3 sQuadNormal[16] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
-static const Vec3 sQuadStandard[8] = {
+static const Vec sQuadStandard[8] = {
     {-35.649998f, 0.0f, 0.0f},
     {35.649998f, 0.0f, 0.0f},
     {35.649998f, 42.877224f, 0.0f},
@@ -83,7 +83,7 @@ static const Vec3 sQuadStandard[8] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
-static const Vec3 sQuadRight[8] = {
+static const Vec sQuadRight[8] = {
     {-35.649998f, 0.0f, 0.0f},
     {35.649998f, 0.0f, 0.0f},
     {35.649998f, 43.17611f, 0.0f},
@@ -93,7 +93,7 @@ static const Vec3 sQuadRight[8] = {
     {35.649998f, 0.0f, 0.0f},
     {-35.649998f, 0.0f, 0.0f}
 };
-static const Vec3 sQuadWide[8] = {
+static const Vec sQuadWide[8] = {
     {-50.70222f, 0.0f, 0.0f},
     {50.70222f, 0.0f, 0.0f},
     {50.70222f, 50.70222f, 0.0f},
@@ -103,7 +103,7 @@ static const Vec3 sQuadWide[8] = {
     {50.70222f, 0.0f, 0.0f},
     {-50.70222f, 0.0f, 0.0f}
 };
-static const Vec3 sQuadTop[4] = {
+static const Vec sQuadTop[4] = {
     {-31.0f, 20.0f, 0.0f},
     {31.0f, 20.0f, 0.0f},
     {31.0f, 61.0f, 0.0f},
@@ -126,7 +126,7 @@ static unsigned char sLoaded;
 /* The rotation part of a face matrix from three angles. */
 #include "game/FaceRotMtx.h"
 
-static inline void MakeMtx(Mtx out, float s, const Vec3 &p, const Vec3 &r) {
+static inline void MakeMtx(Mtx out, float s, const Vec &p, const Vec &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
@@ -147,7 +147,7 @@ static inline void MakeMtxVec(Mtx out, float s, const Vec3c &p, Vec3c &r) {
     PSMTXConcat(tr, out, out);
 }
 
-static inline void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec3 &p, const Vec3 &r) {
+static inline void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
@@ -907,7 +907,7 @@ void clEFacePoly::Update() {
 }
 
 /* Drawing. -inline deferred emits the functions below first. */
-typedef Vec3 FaceDrawVec;
+typedef Vec FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/types/at_address.h"

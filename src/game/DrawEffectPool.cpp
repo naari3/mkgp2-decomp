@@ -101,7 +101,7 @@ DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback)
  * draw hook. */
 static inline void TickDrawEffectPool(void)
 {
-    Vec3f view;
+    Vec view;
     int i;
 
     for (i = 0; i < 0x200; i++) {
@@ -109,7 +109,7 @@ static inline void TickDrawEffectPool(void)
             if (g_drawEffectSlots[i].slot.active & 1) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
-                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx((Vec3f *)&g_drawEffectSlots[i].cullCenter, &view, g_drawEffectSlots[i].cullRadius);
+                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx((Vec *)&g_drawEffectSlots[i].cullCenter, &view, g_drawEffectSlots[i].cullRadius);
                 if (g_drawEffectSlots[i].inView && view.z < (-1000.0f)) {
                     g_drawEffectSlots[i].inView = 0;
                 }

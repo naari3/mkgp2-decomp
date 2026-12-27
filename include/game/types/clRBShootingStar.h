@@ -17,7 +17,7 @@ struct ShootingStar {
 /* One sparkle of a star's tail, drawn with the billboard model. */
 struct StarSparkle {
     float age, scale, alpha;
-    Vec3f pos;
+    Vec pos;
     float speed, maxAlpha;
 };
 

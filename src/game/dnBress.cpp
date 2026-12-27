@@ -28,7 +28,7 @@
 
 typedef float Mtx[3][4];
 
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapAnimManager.h"
@@ -102,18 +102,18 @@ extern "C" {
  * it did not know the lists' sizes here. These block-scope declarations hide
  * the bounds; how the original was written is unknown.
  * Tried 12-23 (target initializer 340 bytes): file-scope `extern const
- * Vec3f x[];` with the two tables defined after the spread array 252 (the
+ * Vec x[];` with the two tables defined after the spread array 252 (the
  * initializer is compiled at the end of the file, where the sizes are known
- * again); the end points as Vec3f[2] with the rectangle as its own table
+ * again); the end points as Vec[2] with the rectangle as its own table
  * 252; start, end and rectangle as one struct 316; as one float array read
  * through a cast 348. */
-inline const Vec3f *SmokeStart() {
-    extern const Vec3f g_dnBressSmokeOrigin[];
+inline const Vec *SmokeStart() {
+    extern const Vec g_dnBressSmokeOrigin[];
     return g_dnBressSmokeOrigin;
 }
-inline const Vec3f *SmokeEnd() {
+inline const Vec *SmokeEnd() {
     extern const float g_dnBressSmokeEnd[];
-    return (const Vec3f *)g_dnBressSmokeEnd;
+    return (const Vec *)g_dnBressSmokeEnd;
 }
 
 extern const int g_dnBressPhaseFrames[4][2] = {
@@ -132,7 +132,7 @@ extern const float g_dnBressPlayerAreaRect[10] = {
     2000.0f, -4200.0f, 5000.0f, -2000.0f, 0.6f, 0.75f, 0.6f, 70.0f,
     70.0f, 70.0f
 };
-extern const Vec3f g_dnBressSmokeOrigin[2] = {
+extern const Vec g_dnBressSmokeOrigin[2] = {
     { 3670.0f, 150.0f, -3250.0f },
     { 3880.0f, 150.0f, -2846.0f }
 };
@@ -345,7 +345,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.2f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressBreathColor;
+    *(Vec *)freeSlot->c = *(const Vec *)g_dnBressBreathColor;
     float a = 3.141592f * g_randTable48[randIdx] - 1.570796f;
     freeSlot->dvx = dir.x * LUTTrig_SinRad(a);
     freeSlot->dvz = dir.z * LUTTrig_CosRad(a);
@@ -404,7 +404,7 @@ void clDNBress::SpawnFire1() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.3f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressBreathColor;
+    *(Vec *)freeSlot->c = *(const Vec *)g_dnBressBreathColor;
     freeSlot->dvx = dir.x * g_randTable48[randIdx];
     if (++randIdx >= 48) {
         randIdx = 0;
@@ -522,7 +522,7 @@ void clDNBress::Update() {
         }
         if (kart) {
             HSD_JObj *jobj = GetJObj(model);
-            Vec3f d;
+            Vec d;
             d.x = jobj->translate.x;
             d.y = jobj->translate.y;
             d.z = jobj->translate.z;

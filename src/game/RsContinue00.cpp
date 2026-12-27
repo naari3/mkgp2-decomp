@@ -27,7 +27,7 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/clGame.h"
 #include "game/ChoicePanelInline.h"
-/* The tables of the shared headers, in the order CardCreditFlow.cpp has
+/* The tables of the shared headers, in the order MnCardRenew.cpp has
  * them too. Nothing here reads them; they open the file's .rodata
  * (0x803EFEA0), and the short texts of the popup tables open its .sdata2. */
 #include "game/speed_curves.h"

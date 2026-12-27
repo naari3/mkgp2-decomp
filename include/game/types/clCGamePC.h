@@ -23,7 +23,7 @@ public:
     int resultTimer;
     BiribiriObstacles *obstacles;
     BLGoalLine *goal;
-    Vec3f unused;
+    Vec unused;
     clCGamePC();
 };
 #endif /* GAME_TYPES_CLCGAMEPC_H */

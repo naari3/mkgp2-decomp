@@ -1,7 +1,6 @@
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/C7Mtx44Inline.h"
-#include "game/types/Vec3.h"
 
 /* The unit is built `-inline deferred`, which generates the functions last
  * definition first: the file starts with the leaf operations (Rand_*,
@@ -18,13 +17,11 @@ typedef float Matrix4[4][4];
 void Matrix4_Identity(Matrix4 matrix);
 void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right);
 void Matrix4_Copy(float *destination, float *source);
-void Mtx44_TransformVec3(Vec3f *out, float m[4][4], const Vec3f *v);
+void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *v);
 
-extern float PSVECMag(const Vec3f *v); /* SDK PSVEC* (dolphin/mtx/vec.c), on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
-extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
-extern void PSVECSubtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
+#include <dolphin/mtx.h>
 
-static inline void Vec3_NormalizeInline(Vec3f *out, Vec3f v)
+static inline void Vec3_NormalizeInline(Vec *out, Vec v)
 {
     float mag = PSVECMag(&v);
     if (0.0001f < mag) {
@@ -38,13 +35,13 @@ static inline void Vec3_NormalizeInline(Vec3f *out, Vec3f v)
     }
 }
 
-static inline void Vec3_ScaleByDot(Vec3f *out, const Vec3f *n, Vec3f a, Vec3f b)
+static inline void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b)
 {
     PSVECScale(n, out, 2.0f);
     PSVECScale(out, out, a.z * b.z + (a.x * b.x + a.y * b.y));
 }
 
-static inline float Vec3_Length(const Vec3f *v)
+static inline float Vec3_Length(const Vec *v)
 {
     return PSVECMag(v);
 }
@@ -56,7 +53,6 @@ static inline float Angle_Abs(float a)
 
 #include "game/types/math_fns.h"
 
-extern float PSVECSquareDistance(const Vec3f *a, const Vec3f *b); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 /* Native reconstruction of the target X/Y/Z composition and translation.
  * Keep the LUT assignments in target order; these follow Matrix4RotXY/Z. */
@@ -127,7 +123,6 @@ static inline void C7_FillZ(float rotation[4][4], float angle)
     rotation[1][1] = cosine;
 }
 
-extern void PSMTX44Identity(float dst[4][4]); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4])
 {
@@ -146,16 +141,14 @@ static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4])
     dst[3][2] = src[2][3];
 }
 
-static inline void Mtx44_Xform(Vec3f *out, float m[4][4], Vec3f v)
+static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v)
 {
     out->x = m[3][0] + (v.z * m[2][0] + (v.x * m[0][0] + v.y * m[1][0]));
     out->y = m[3][1] + (v.z * m[2][1] + (v.x * m[0][1] + v.y * m[1][1]));
     out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
 }
 
-typedef float Mtx[3][4];
 
-extern void PSMTXCopy(const Mtx src, Mtx dst); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 /* Measure the transformed +Z vector after removing the matrix translation. */
 
@@ -180,7 +173,7 @@ static inline void Mtx44_CopyInline(float out[4][4], float in[4][4])
     out[3][3] = in[3][3];
 }
 
-static inline void GetAngles(const Vec3f *d, float *pitch, float *yaw)
+static inline void GetAngles(const Vec *d, float *pitch, float *yaw)
 {
     float h = MathInline_sqrtf(d->x * d->x + d->z * d->z);
     float ny = -d->y;
@@ -193,10 +186,7 @@ static inline void GetAngles(const Vec3f *d, float *pitch, float *yaw)
  * SDK's C_MTX44Inverse, but dst-first and without a return value). Leaves
  * dst partially reduced if src is singular. */
 
-typedef float Mtx44[4][4];
 
-extern void PSMTX44Copy(Mtx44 src, Mtx44 dst); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
-extern void PSMTX44Identity(Mtx44 m); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 #define SWAPF(a, b) \
     {               \
@@ -225,9 +215,7 @@ static inline float Vec3_sqrtf(float x) {
     return x;
 }
 
-extern void PSVECScale(const Vec3 *src, Vec3 *dst, float scale); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
-extern void PSVECAdd(float *a, float *b, float *dst); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
 
 #include "game/Rand.h"
 
@@ -276,14 +264,14 @@ void Vec3_Set(float *dst, float x, float y, float z) {
 }
 
 void Vec3_Add_DestFirst(float *dst, float *a, float *b) {
-    PSVECAdd(a, b, dst);
+    PSVECAdd((Vec *)a, (Vec *)b, (Vec *)dst);
 }
 
 void Vec3_Subtract_DestFirst(float *dst, float *a, float *b) {
     PSVECSubtract((void *)a, (void *)b, (void *)dst);
 }
 
-void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle) {
+void Vec2_RotateX(Vec *out, const Vec *in, float angle) {
     float c = LUTTrig_CosRad(angle);
     float s = LUTTrig_SinRad(angle);
     float ry = in->y * c - in->z * s;
@@ -293,7 +281,7 @@ void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle) {
     out->x = in->x;
 }
 
-void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle) {
+void Vec2_RotateY(Vec *out, const Vec *in, float angle) {
     float c = LUTTrig_CosRad(angle);
     float s = LUTTrig_SinRad(angle);
     float rz = in->z * c - in->x * s;
@@ -305,7 +293,7 @@ void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle) {
 
 /* Vec2_RotateZ / Vec2_RotateY / Vec2_RotateX (0x800D6188..0x800D6338, 0x90 each).
  *
- * Rotate a Vec3 about one axis using the 16-bit binary-angle LUT helpers
+ * Rotate a Vec about one axis using the 16-bit binary-angle LUT helpers
  * (LUTTrig_SinRad / LUTTrig_CosRad, game/LUT_Trig.c). Each fn rotates the two
  * off-axis components and passes the on-axis component through. Each has
  * an extab/extabindex entry (compiled with -Cpp_exceptions on, CW
@@ -325,7 +313,7 @@ void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle) {
  *     t=f3/b=f2 swap instead).
  */
 
-void Vec2_RotateZ(Vec3 *out, const Vec3 *in, float angle) {
+void Vec2_RotateZ(Vec *out, const Vec *in, float angle) {
     float c = LUTTrig_CosRad(angle);
     float s = LUTTrig_SinRad(angle);
     float rx = in->x * c - in->y * s;
@@ -335,11 +323,11 @@ void Vec2_RotateZ(Vec3 *out, const Vec3 *in, float angle) {
     out->z = in->z;
 }
 
-void Vec3_Scale(float scale, Vec3 *dst, const Vec3 *src) {
+void Vec3_Scale(float scale, Vec *dst, const Vec *src) {
     PSVECScale(src, dst, scale);
 }
 
-void Vec3_ScaleXZ(Vec3 *dst, const Vec3 *src, float scale) {
+void Vec3_ScaleXZ(Vec *dst, const Vec *src, float scale) {
     dst->x = src->x * scale;
     dst->y = src->y;
     dst->z = src->z * scale;
@@ -407,7 +395,7 @@ void Matrix4_Copy(float *destination, float *source)
     for (i = 0; i < 16; ++i) destination[i] = source[i];
 }
 
-/* Contiguous observed Matrix4/Vec3 leaf operations. Shared constants stay external. */
+/* Contiguous observed Matrix4/Vec leaf operations. Shared constants stay external. */
 
 void Matrix4_Identity(Matrix4 matrix)
 {
@@ -489,7 +477,7 @@ void Matrix4_PreMultiplyTranslation(float x, float y, float z, Matrix4 destinati
     Matrix4_Multiply(destination, source, translation);
 }
 
-void Mtx44_Translate(float dst[4][4], float src[4][4], const Vec3f *t)
+void Mtx44_Translate(float dst[4][4], float src[4][4], const Vec *t)
 {
     float tr[4][4];
 
@@ -600,7 +588,7 @@ void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t)
     }
 }
 
-void Mtx44_GetTranslation_ColMajor(Vec3f *out, float m[4][4])
+void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4])
 {
     out->x = m[3][0];
     out->y = m[3][1];
@@ -609,8 +597,8 @@ void Mtx44_GetTranslation_ColMajor(Vec3f *out, float m[4][4])
 
 float Mtx44_GetPitchOfPosZ(float m[4][4])
 {
-    Vec3f pos;
-    Vec3f dir;
+    Vec pos;
+    Vec dir;
 
     pos.x = m[3][0];
     pos.y = m[3][1];
@@ -625,8 +613,8 @@ float Mtx44_GetPitchOfPosZ(float m[4][4])
 
 float Mtx44_GetYawOfPosZ(float m[4][4])
 {
-    Vec3f pos;
-    Vec3f dir;
+    Vec pos;
+    Vec dir;
 
     pos.x = m[3][0];
     pos.y = m[3][1];
@@ -641,8 +629,8 @@ float Mtx44_GetYawOfPosZ(float m[4][4])
 
 float Mtx44_GetPitchOfNegX_Lean(float m[4][4])
 {
-    Vec3f pos;
-    Vec3f dir;
+    Vec pos;
+    Vec dir;
 
     pos.x = m[3][0];
     pos.y = m[3][1];
@@ -657,8 +645,8 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4])
 
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw)
 {
-    Vec3f pos;
-    Vec3f dir;
+    Vec pos;
+    Vec dir;
 
     pos.x = m[3][0];
     pos.y = m[3][1];
@@ -674,7 +662,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw)
 float Mtx44_GetZAxisScale(float src[4][4])
 {
     float m[4][4];
-    Vec3f v;
+    Vec v;
 
     Mtx44_CopyInline(m, src);
     v.x = m[3][0];
@@ -705,7 +693,7 @@ void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t)
     }
 }
 
-void Mtx44_GetTranslation_RowMajor(Vec3f *out, float m[3][4])
+void Mtx44_GetTranslation_RowMajor(Vec *out, float m[3][4])
 {
     out->x = m[0][3];
     out->y = m[1][3];
@@ -755,13 +743,13 @@ float BuildOrientationFromYaw(float angle)
     return angle;
 }
 
-void Mtx44_FromEulerXYZTrans(float dst[4][4], const Vec3f *translation, const Vec3f *angles)
+void Mtx44_FromEulerXYZTrans(float dst[4][4], const Vec *translation, const Vec *angles)
 {
     float rotationX[4][4];
     float rotationY[4][4];
     float rotationZ[4][4];
     float tr[4][4];
-    Vec3f t;
+    Vec t;
 
     Matrix4_Identity(dst);
     C7_FillX(rotationX, angles->x);
@@ -778,7 +766,7 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], const Vec3f *translation, const Ve
     Mtx44MulLocal(dst, dst, tr);
 }
 
-void Mtx44_TransformVec3(Vec3f *out, float m[4][4], const Vec3f *v)
+void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *v)
 {
     float y = v->y;
     float x = v->x;
@@ -788,28 +776,28 @@ void Mtx44_TransformVec3(Vec3f *out, float m[4][4], const Vec3f *v)
     out->z = m[3][2] + (z * m[2][2] + (x * m[0][2] + y * m[1][2]));
 }
 
-float Vec3_DistanceSqrt(const Vec3f *a, const Vec3f *b)
+float Vec3_DistanceSqrt(const Vec *a, const Vec *b)
 {
     return MathInline_sqrtf(PSVECSquareDistance(a, b));
 }
 
-float Vec3_HorizontalDistance(const Vec3f *a, const Vec3f *b)
+float Vec3_HorizontalDistance(const Vec *a, const Vec *b)
 {
-    Vec3f d;
+    Vec d;
     PSVECSubtract(a, b, &d);
     return MathInline_sqrtf(d.x * d.x + d.z * d.z);
 }
 
-float Vec3_PitchTo(const Vec3f *from, const Vec3f *to)
+float Vec3_PitchTo(const Vec *from, const Vec *to)
 {
-    Vec3f d;
+    Vec d;
     PSVECSubtract(to, from, &d);
     return atan2(-d.y, MathInline_sqrtf(d.x * d.x + d.z * d.z));
 }
 
-float Vec3_HorizontalYawTo(const Vec3f *from, const Vec3f *to)
+float Vec3_HorizontalYawTo(const Vec *from, const Vec *to)
 {
-    Vec3f d;
+    Vec d;
     PSVECSubtract(to, from, &d);
     return atan2(d.x, d.z);
 }
@@ -844,11 +832,11 @@ float AngleStepForward_OrSnap(float cur, float target, float step)
     return BuildOrientationFromYaw(cur);
 }
 
-void Vec3_OrthoProjectThenScaleByLen(Vec3f *out, const Vec3f *dir, const Vec3f *normal)
+void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *dir, const Vec *normal)
 {
     float len = Vec3_Length(dir);
-    Vec3f r;
-    Vec3f neg;
+    Vec r;
+    Vec neg;
 
     PSVECScale(dir, &neg, -1.0f);
     Vec3_ScaleByDot(&r, normal, *normal, neg);

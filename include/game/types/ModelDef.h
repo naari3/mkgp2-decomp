@@ -6,7 +6,7 @@
 enum ModelDefType {
     MODEL_END = -1,
     MODEL_PLAIN = 0,   /* clModel */
-    MODEL_POS = 1,     /* clModelP: param is its position (Vec3f) */
+    MODEL_POS = 1,     /* clModelP: param is its position (Vec) */
     MODEL_POS_ROT = 2, /* clModelPR: param is a ModelParam (position, rotation) */
     MODEL_PATH = 3     /* clModelM: moves along the ModelPath in param */
 };

@@ -14,9 +14,9 @@ struct clNormal3D;
 struct clLensFlare : clMapEffectParts {
     float screenW;
     float screenH;
-    Vec3f pos;
-    Vec3f edge;
-    Vec3f edgeNeg;
+    Vec pos;
+    Vec edge;
+    Vec edgeNeg;
     clNormal3D *model;
     HSD_DObj *dobjs[10];
     int dobjCount;

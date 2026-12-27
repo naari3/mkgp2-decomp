@@ -5,8 +5,8 @@
 
 typedef struct BressParticle {
     unsigned char active;
-    Vec3f v;
-    Vec3f pos;
+    Vec v;
+    Vec pos;
     float scale;
     float alpha;
     float c[3];

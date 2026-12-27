@@ -102,7 +102,7 @@ public:
     float GetSpeedRatio();
     void SetGripScale(float v);
     void SetSpeedScale(float v);
-    void SetVelocity(Vec3 *v);
+    void SetVelocity(Vec *v);
     void SetTireColorY(float y);
     unsigned char TryHop(unsigned char spin);
     void SetMaxFallSpeed(float v);
@@ -134,7 +134,7 @@ public:
     void StartDrift();
     void EndDrift();
     int HandleObstacleHit(ObstacleHitEvent *evt);
-    void GetVelocity(Vec3 *out);
+    void GetVelocity(Vec *out);
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are

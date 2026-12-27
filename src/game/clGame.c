@@ -20,7 +20,7 @@ C_REGION_BEGIN
 #include "game/speed_curves.h"
 #include "game/types/ItemBoxSpawnEntry.h"
 #include "game/types/CoinSpawn.h"
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/types/CourseObject.h"
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
@@ -146,64 +146,64 @@ extern CoinSpawn g_dnStadiumShortRevCoinsClass2[];
 extern CoinSpawn g_dnStadiumLongRevCoinsClass2[];
 extern float g_mrHighwayFinishLine[];
 extern float g_mrHighwayRevFinishLine[];
-extern Vec3f g_mrHighwayStartPos[];
-extern Vec3f g_mrHighwayRevStartPos[];
+extern Vec g_mrHighwayStartPos[];
+extern Vec g_mrHighwayRevStartPos[];
 extern float g_dkJungleFinishLine[];
 extern float g_dkJungleRevFinishLine[];
-extern Vec3f g_dkJungleStartPos[];
-extern Vec3f g_dkJungleRevStartPos[];
+extern Vec g_dkJungleStartPos[];
+extern Vec g_dkJungleRevStartPos[];
 extern float g_wcDcityFinishLine[];
 extern float g_wcDcityRevFinishLine[];
-extern Vec3f g_wcDcityStartPos[];
-extern Vec3f g_wcDcityRevStartPos[];
+extern Vec g_wcDcityStartPos[];
+extern Vec g_wcDcityRevStartPos[];
 extern float g_pcLandShortFinishLine[];
 extern float g_pcLandLongFinishLine[];
 extern float g_pcLandShortRevFinishLine[];
 extern float g_pcLandLongRevFinishLine[];
-extern Vec3f g_pcLandShortStartPos[];
-extern Vec3f g_pcLandLongStartPos[];
-extern Vec3f g_pcLandShortRevStartPos[];
-extern Vec3f g_pcLandLongRevStartPos[];
+extern Vec g_pcLandShortStartPos[];
+extern Vec g_pcLandLongStartPos[];
+extern Vec g_pcLandShortRevStartPos[];
+extern Vec g_pcLandLongRevStartPos[];
 extern float g_kpCastleFinishLine[];
 extern float g_kpCastleRevFinishLine[];
-extern Vec3f g_kpCastleStartPos[];
-extern Vec3f g_kpCastleRevStartPos[];
+extern Vec g_kpCastleStartPos[];
+extern Vec g_kpCastleRevStartPos[];
 extern float g_rbRoadFinishLine[];
 extern float g_rbRoadRevFinishLine[];
-extern Vec3f g_rbRoadStartPos[];
-extern Vec3f g_rbRoadRevStartPos[];
+extern Vec g_rbRoadStartPos[];
+extern Vec g_rbRoadRevStartPos[];
 extern float g_yiLandFinishLine[];
 extern float g_yiLandRevFinishLine[];
-extern Vec3f g_yiLandStartPos[];
-extern Vec3f g_yiLandRevStartPos[];
+extern Vec g_yiLandStartPos[];
+extern Vec g_yiLandRevStartPos[];
 extern CourseObject g_yiLandShortObjects[];
 extern CourseObject g_yiLandLongObjects[];
 extern float g_dnStadiumFinishLine[];
 extern float g_dnStadiumRevFinishLine[];
-extern Vec3f g_dnStadiumStartPos[];
-extern Vec3f g_dnStadiumRevStartPos[];
+extern Vec g_dnStadiumStartPos[];
+extern Vec g_dnStadiumRevStartPos[];
 extern CourseObject g_dnStadiumShortObjects[];
 extern CourseObject g_dnStadiumLongObjects[];
 extern CourseObject g_dnStadiumShortRevObjects[];
 extern CourseObject g_dnStadiumLongRevObjects[];
 extern float g_mrHighwayChallengeFinishLine[];
-extern Vec3f g_mrHighwayChallengeStartPos[];
+extern Vec g_mrHighwayChallengeStartPos[];
 extern float g_dkJungleChallengeFinishLine[];
-extern Vec3f g_dkJungleChallengeStartPos[];
+extern Vec g_dkJungleChallengeStartPos[];
 extern float g_pcLandChallengeFinishLine[];
-extern Vec3f g_pcLandChallengeStartPos[];
+extern Vec g_pcLandChallengeStartPos[];
 extern CourseObject g_pcLandChallengeObjects[];
 extern float g_kpCastleChallengeFinishLine[];
-extern Vec3f g_kpCastleChallengeStartPos[];
+extern Vec g_kpCastleChallengeStartPos[];
 extern float g_dnStadiumChallengeFinishLine[];
 extern float g_dnStadiumChallengeRevFinishLine[];
-extern Vec3f g_dnStadiumChallengeStartPos[];
-extern Vec3f g_dnStadiumChallengeRevStartPos[];
+extern Vec g_dnStadiumChallengeStartPos[];
+extern Vec g_dnStadiumChallengeRevStartPos[];
 extern CourseObject g_dnStadiumChallengeObjects[];
 extern float g_testCourseFinishLine[];
-extern Vec3f g_testCourseStartPos[];
+extern Vec g_testCourseStartPos[];
 extern float g_testCourseRevFinishLine[];
-extern Vec3f g_testCourseRevStartPos[];
+extern Vec g_testCourseRevStartPos[];
 extern char *g_testCourseJointNames[];
 extern char *g_mrHighwayJointNames[];
 extern char *g_dkJungleJointNames[];
@@ -2830,7 +2830,7 @@ float g_mrHighwayRevFinishLine[6] = {
     -168.3632f, -19.2255f, 611.1592f,
     90.99015f, -19.12683f, 611.15063f,
 };
-Vec3f g_mrHighwayStartPos[8] = {
+Vec g_mrHighwayStartPos[8] = {
     { 30.0f, 0.0f, 1240.0f },
     { -30.0f, 0.0f, 1290.0f },
     { 30.0f, 0.0f, 1340.0f },
@@ -2840,7 +2840,7 @@ Vec3f g_mrHighwayStartPos[8] = {
     { 30.0f, 0.0f, 1540.0f },
     { -30.0f, 0.0f, 1590.0f },
 };
-Vec3f g_mrHighwayRevStartPos[8] = {
+Vec g_mrHighwayRevStartPos[8] = {
     { 30.0f, 0.0f, -40.0f },
     { -30.0f, 0.0f, -90.0f },
     { 30.0f, 0.0f, -140.0f },
@@ -2858,7 +2858,7 @@ float g_dkJungleRevFinishLine[6] = {
     -250.0f, 0.0f, 230.0f,
     250.0f, 0.0f, 230.0f,
 };
-Vec3f g_dkJungleStartPos[8] = {
+Vec g_dkJungleStartPos[8] = {
     { 27.0f, 0.0f, 610.0f },
     { -33.0f, 0.0f, 660.0f },
     { 27.0f, 0.0f, 710.0f },
@@ -2868,7 +2868,7 @@ Vec3f g_dkJungleStartPos[8] = {
     { 27.0f, 0.0f, 910.0f },
     { -33.0f, 0.0f, 960.0f },
 };
-Vec3f g_dkJungleRevStartPos[8] = {
+Vec g_dkJungleRevStartPos[8] = {
     { -33.0f, 0.0f, -30.0f },
     { 27.0f, 0.0f, -80.0f },
     { -33.0f, 0.0f, -130.0f },
@@ -2886,7 +2886,7 @@ float g_wcDcityRevFinishLine[6] = {
     -150.0f, 0.0f, -500.0f,
     150.0f, 0.0f, -500.0f,
 };
-Vec3f g_wcDcityStartPos[8] = {
+Vec g_wcDcityStartPos[8] = {
     { 30.0f, 0.0f, -280.0f },
     { -30.0f, 0.0f, -230.0f },
     { 30.0f, 0.0f, -180.0f },
@@ -2896,7 +2896,7 @@ Vec3f g_wcDcityStartPos[8] = {
     { 30.0f, 0.0f, 80.0f },
     { -30.0f, 0.0f, 130.0f },
 };
-Vec3f g_wcDcityRevStartPos[8] = {
+Vec g_wcDcityRevStartPos[8] = {
     { 30.0f, 0.0f, -670.0f },
     { -30.0f, 0.0f, -720.0f },
     { 30.0f, 0.0f, -770.0f },
@@ -2922,7 +2922,7 @@ float g_pcLandLongRevFinishLine[6] = {
     -4110.2f, 0.0f, -3706.1f,
     -3554.5f, 0.0f, -3823.5f,
 };
-Vec3f g_pcLandShortStartPos[8] = {
+Vec g_pcLandShortStartPos[8] = {
     { 30.0f, 0.0f, -1020.0f },
     { -30.0f, 0.0f, -970.0f },
     { 30.0f, 0.0f, -920.0f },
@@ -2932,7 +2932,7 @@ Vec3f g_pcLandShortStartPos[8] = {
     { -30.0f, 0.0f, -770.0f },
     { -30.0f, 0.0f, -770.0f },
 };
-Vec3f g_pcLandLongStartPos[8] = {
+Vec g_pcLandLongStartPos[8] = {
     { -3888.0f, 0.0f, -4182.0f },
     { -3828.0f, 0.0f, -4232.0f },
     { -3888.0f, 0.0f, -4282.0f },
@@ -2942,7 +2942,7 @@ Vec3f g_pcLandLongStartPos[8] = {
     { -3828.0f, 0.0f, -4432.0f },
     { 10000.0f, 0.0f, 850.0f },
 };
-Vec3f g_pcLandShortRevStartPos[8] = {
+Vec g_pcLandShortRevStartPos[8] = {
     { -30.0f, 0.0f, -1857.0f },
     { 30.0f, 0.0f, -1907.0f },
     { -30.0f, 0.0f, -1957.0f },
@@ -2952,7 +2952,7 @@ Vec3f g_pcLandShortRevStartPos[8] = {
     { 30.0f, 0.0f, -2107.0f },
     { 30.0f, 0.0f, -2107.0f },
 };
-Vec3f g_pcLandLongRevStartPos[8] = {
+Vec g_pcLandLongRevStartPos[8] = {
     { -3638.5f, 0.0f, -3394.0f },
     { -3672.9f, 0.0f, -3323.9f },
     { -3597.8f, 0.0f, -3302.6f },
@@ -2970,7 +2970,7 @@ float g_kpCastleRevFinishLine[6] = {
     -1315.0f, 0.0f, 858.0f,
     -963.0f, 0.0f, 858.0f,
 };
-Vec3f g_kpCastleStartPos[8] = {
+Vec g_kpCastleStartPos[8] = {
     { -1102.0f, 0.0f, 1062.0f },
     { -1178.0f, 0.0f, 1112.0f },
     { -1102.0f, 0.0f, 1162.0f },
@@ -2980,7 +2980,7 @@ Vec3f g_kpCastleStartPos[8] = {
     { -1102.0f, 0.0f, 962.0f },
     { -1178.0f, 0.0f, 1012.0f },
 };
-Vec3f g_kpCastleRevStartPos[8] = {
+Vec g_kpCastleRevStartPos[8] = {
     { -1178.0f, 0.0f, 720.0f },
     { -1102.0f, 0.0f, 670.0f },
     { -1178.0f, 0.0f, 620.0f },
@@ -2998,7 +2998,7 @@ float g_rbRoadRevFinishLine[6] = {
     4830.0f, 0.0f, 935.5f,
     5247.5f, 0.0f, 935.5f,
 };
-Vec3f g_rbRoadStartPos[8] = {
+Vec g_rbRoadStartPos[8] = {
     { 5028.5f, 0.0f, 1332.0f },
     { 4951.5f, 0.0f, 1382.0f },
     { 5028.5f, 0.0f, 1432.0f },
@@ -3008,7 +3008,7 @@ Vec3f g_rbRoadStartPos[8] = {
     { 5028.5f, 0.0f, 1632.0f },
     { 4951.5f, 0.0f, 1682.0f },
 };
-Vec3f g_rbRoadRevStartPos[8] = {
+Vec g_rbRoadRevStartPos[8] = {
     { 4950.0f, 0.0f, 652.0f },
     { 5027.0f, 0.0f, 607.0f },
     { 4950.0f, 0.0f, 557.0f },
@@ -3026,7 +3026,7 @@ float g_yiLandRevFinishLine[6] = {
     -708.5f, 0.0f, -2933.0f,
     -278.5f, 0.0f, -2933.0f,
 };
-Vec3f g_yiLandStartPos[8] = {
+Vec g_yiLandStartPos[8] = {
     { -463.5f, 0.0f, -2391.0f },
     { -523.5f, 0.0f, -2341.0f },
     { -463.5f, 0.0f, -2291.0f },
@@ -3036,7 +3036,7 @@ Vec3f g_yiLandStartPos[8] = {
     { -463.5f, 0.0f, -2091.0f },
     { -523.5f, 0.0f, -2041.0f },
 };
-Vec3f g_yiLandRevStartPos[8] = {
+Vec g_yiLandRevStartPos[8] = {
     { -523.5f, 0.0f, -3177.0f },
     { -463.5f, 0.0f, -3227.0f },
     { -523.5f, 0.0f, -3277.0f },
@@ -3060,7 +3060,7 @@ float g_dnStadiumRevFinishLine[6] = {
     460.0f, 0.0f, -4600.0f,
     840.0f, 0.0f, -4600.0f,
 };
-Vec3f g_dnStadiumStartPos[8] = {
+Vec g_dnStadiumStartPos[8] = {
     { 630.0f, 0.0f, -4030.0f },
     { 570.0f, 0.0f, -3980.0f },
     { 630.0f, 0.0f, -3930.0f },
@@ -3070,7 +3070,7 @@ Vec3f g_dnStadiumStartPos[8] = {
     { 630.0f, 0.0f, -3730.0f },
     { 570.0f, 0.0f, -3780.0f },
 };
-Vec3f g_dnStadiumRevStartPos[8] = {
+Vec g_dnStadiumRevStartPos[8] = {
     { 570.0f, 0.0f, -5070.0f },
     { 630.0f, 0.0f, -5120.0f },
     { 570.0f, 0.0f, -5170.0f },
@@ -3096,21 +3096,21 @@ float g_mrHighwayChallengeFinishLine[6] = {
     -193.71014f, 0.0f, 479.0942f,
     139.86423f, 0.0f, 484.46054f,
 };
-Vec3f g_mrHighwayChallengeStartPos[1] = {
+Vec g_mrHighwayChallengeStartPos[1] = {
     { 1998.2329f, -195.0f, 451.14886f },
 };
 float g_dkJungleChallengeFinishLine[6] = {
     -250.0f, 0.0f, 170.0f,
     250.0f, 0.0f, 170.0f,
 };
-Vec3f g_dkJungleChallengeStartPos[1] = {
+Vec g_dkJungleChallengeStartPos[1] = {
     { 30.0f, 0.0f, 310.0f },
 };
 float g_pcLandChallengeFinishLine[6] = {
     -250.0f, 0.0f, -170.0f,
     250.0f, 0.0f, -170.0f,
 };
-Vec3f g_pcLandChallengeStartPos[1] = {
+Vec g_pcLandChallengeStartPos[1] = {
     { 0.0f, 0.0f, 0.0f },
 };
 CourseObject g_pcLandChallengeObjects[2] = {
@@ -3121,7 +3121,7 @@ float g_kpCastleChallengeFinishLine[6] = {
     -193.71014f, 0.0f, 479.0942f,
     139.86423f, 0.0f, 484.46054f,
 };
-Vec3f g_kpCastleChallengeStartPos[1] = {
+Vec g_kpCastleChallengeStartPos[1] = {
     { 0.0f, 0.0f, 370.0f },
 };
 float g_dnStadiumChallengeFinishLine[6] = {
@@ -3132,10 +3132,10 @@ float g_dnStadiumChallengeRevFinishLine[6] = {
     -400.0f, 0.0f, -1500.0f,
     -800.0f, 0.0f, -6500.0f,
 };
-Vec3f g_dnStadiumChallengeStartPos[1] = {
+Vec g_dnStadiumChallengeStartPos[1] = {
     { 600.0f, 0.0f, -1200.0f },
 };
-Vec3f g_dnStadiumChallengeRevStartPos[1] = {
+Vec g_dnStadiumChallengeRevStartPos[1] = {
     { 600.0f, 0.0f, -6800.0f },
 };
 CourseObject g_dnStadiumChallengeObjects[9] = {
@@ -3178,7 +3178,7 @@ float g_testCourseFinishLine[6] = {
     -142.0f, 0.0f, 906.0f,
     80.0f, 0.0f, 906.0f,
 };
-Vec3f g_testCourseStartPos[8] = {
+Vec g_testCourseStartPos[8] = {
     { 30.0f, 0.0f, 1060.0f },
     { -30.0f, 0.0f, 1110.0f },
     { 30.0f, 0.0f, 1160.0f },
@@ -3192,7 +3192,7 @@ float g_testCourseRevFinishLine[6] = {
     -142.0f, 0.0f, 906.0f,
     80.0f, 0.0f, 906.0f,
 };
-Vec3f g_testCourseRevStartPos[8] = {
+Vec g_testCourseRevStartPos[8] = {
     { 30.0f, 0.0f, 1060.0f },
     { -30.0f, 0.0f, 1110.0f },
     { 30.0f, 0.0f, 1160.0f },
@@ -5995,7 +5995,6 @@ int clGame_data_8040E204[49][3] = {
  * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
  * slots and debug overlay labels. */
 
-#include "game/types/Vec3f.h"
 
 #include "game/types/RankEntry.h"
 
@@ -6012,7 +6011,7 @@ extern char *g_debugLongRoundLabels[2];
 extern char *g_debugCupLabels[17];
 
 
-static inline Vec3f *GetStartPositionPtr(int i)
+static inline Vec *GetStartPositionPtr(int i)
 {
     if (i < 0) {
         return 0;
@@ -6219,7 +6218,7 @@ int GetKartStartSlot(int driver)
 
 int GetStartPosition(int i, float *x, float *y, float *z)
 {
-    Vec3f *p = GetStartPositionPtr(i);
+    Vec *p = GetStartPositionPtr(i);
 
     if (p == 0) {
         return 0;

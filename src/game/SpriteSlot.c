@@ -9,7 +9,6 @@
 #include "game/SpriteSlotAnim.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
-#include "game/types/Vec3.h"
 #include "game/types/c_region.h"
 #include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
@@ -225,7 +224,7 @@ static inline void position_xyz__SpriteSlot_SetTransform(struct clNormal3D *join
     }
 }
 
-static inline void set_position__SpriteSlot_SetTransform(SpriteSlot *slot, Vec3 v)
+static inline void set_position__SpriteSlot_SetTransform(SpriteSlot *slot, Vec v)
 {
     position_xyz__SpriteSlot_SetTransform(slot->object, v.x, v.y, v.z);
 }
@@ -237,13 +236,13 @@ static inline void rotation_xyz__SpriteSlot_SetTransform(struct clNormal3D *join
     }
 }
 
-static inline void set_rotation__SpriteSlot_SetTransform(SpriteSlot *slot, Vec3 v)
+static inline void set_rotation__SpriteSlot_SetTransform(SpriteSlot *slot, Vec v)
 {
     rotation_xyz__SpriteSlot_SetTransform(slot->object, v.x, v.y, v.z);
 }
 
-void SpriteSlot_SetTransform(SpriteSlot *slot, const Vec3 *position,
-                             const Vec3 *rotation, float scale)
+void SpriteSlot_SetTransform(SpriteSlot *slot, const Vec *position,
+                             const Vec *rotation, float scale)
 {
     set_position__SpriteSlot_SetTransform(slot, *position);
     set_rotation__SpriteSlot_SetTransform(slot, *rotation);
@@ -279,7 +278,7 @@ static inline void SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotati
     }
 }
 
-void SpriteSlot_SetRotationQuatFromVec(SpriteSlot *self, const Vec3 *v)
+void SpriteSlot_SetRotationQuatFromVec(SpriteSlot *self, const Vec *v)
 {
     SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotationQuatFromVec(self->object, v->x, v->y, v->z);
 }
@@ -301,7 +300,7 @@ static inline void SpriteSlot_SetPositionFromVec_Apply__SpriteSlot_SetPositionFr
     }
 }
 
-void SpriteSlot_SetPositionFromVec(SpriteSlot *self, const Vec3 *v)
+void SpriteSlot_SetPositionFromVec(SpriteSlot *self, const Vec *v)
 {
     SpriteSlot_SetPositionFromVec_Apply__SpriteSlot_SetPositionFromVec(self->object, v->x, v->y, v->z);
 }

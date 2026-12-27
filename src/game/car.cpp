@@ -10,7 +10,7 @@
 #include "game/GameIds.h"
 #include "game/TornadoEffect.h"
 /* ---- was CarObject_Head.c (0x80049F3C) ---- */
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 #include "game/KartMovement.h"
 #include "game/types/ItemSelect.h"
@@ -158,7 +158,6 @@ short g_itemsUsableUnderTibikkoGunya[14] = {
     ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK, 0
 };
 
-#include "game/types/Vec3.h"
 
 /* item category tables inside the sSpeedCurves rodata blob
  * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
@@ -413,10 +412,10 @@ static const float sBoostVisualBlend[8] = {
 /* Initial values of the half-extent / centre vectors in
  * RunCollisionSweep__12clCollPlayerFv (kart A, then kart B). They are four
  * separate objects: the function addresses them from the pooled .rodata base. */
-static const Vec3 sSweepHalfExtentA = { 0.0f, 0.0f, 0.0f };
-static const Vec3 sSweepCentreA = { 0.0f, 0.0f, 0.0f };
-static const Vec3 sSweepHalfExtentB = { 0.0f, 0.0f, 0.0f };
-static const Vec3 sSweepCentreB = { 0.0f, 0.0f, 0.0f };
+static const Vec sSweepHalfExtentA = { 0.0f, 0.0f, 0.0f };
+static const Vec sSweepCentreA = { 0.0f, 0.0f, 0.0f };
+static const Vec sSweepHalfExtentB = { 0.0f, 0.0f, 0.0f };
+static const Vec sSweepCentreB = { 0.0f, 0.0f, 0.0f };
 static const ItemRemapEntry sItemRemapTable[7] = {
     {1, 119, 3, {23, 43, 62}},
     {0, 71, 2, {279, 23, -1}},
@@ -1129,7 +1128,7 @@ void clCarObject::SetMatrix(float *mtx) const { /* 0x8004F668 size:0x24 SetMatri
 }
 
 void clCarObject::SetPosition(void *pos) { /* 0x8004F640 size:0x28 SetPosition__11clCarObjectFPv */
-    movement.get()->SetPosition((Vec3 *)pos, 0);
+    movement.get()->SetPosition((Vec *)pos, 0);
 }
 
 void clCarObject::SetYaw(float v) { /* 0x8004F634 size:0xC SetYaw__11clCarObjectFf */
@@ -1164,14 +1163,14 @@ void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 SetTireColorY
     TornadoEffect_SetSquashY(tornado.get(), y);
 }
 
-void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 SetVelocity__11clCarObjectFP3Vec */
+void clCarObject::SetVelocity(Vec *v) { /* 0x8004F540 size:0x20 SetVelocity__11clCarObjectFP3Vec */
     KartMovement *mv = movement.get();
     mv->velocity.x = v->x;
     mv->velocity.y = v->y;
     mv->velocity.z = v->z;
 }
 
-void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  GetVelocity__11clCarObjectFP3Vec */
+void clCarObject::GetVelocity(Vec *out) { /* 0x8004F50C size:0x34  GetVelocity__11clCarObjectFP3Vec */
     KartMovement *mv = this->movement.get();
     Vec3c v(mv->velocity.x, mv->velocity.y, mv->velocity.z);
     out->x = v.x;
@@ -1689,7 +1688,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         Vec3c pos;
         float yaw;
         WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation.m[3][0], mv->orientation.m[3][1], mv->orientation.m[3][2]);
-        this->movement.get()->SetPosition((Vec3 *)&pos, 1);
+        this->movement.get()->SetPosition((Vec *)&pos, 1);
         this->movement->RotateByYaw(yaw);
         this->camera->RotateByYaw(yaw);
         RenderObj_ToggleLapSegment(this->driver.get(), -1);
@@ -1764,7 +1763,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
 void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
     float mtxPrev[16];          /* sp+0xa0 */
     float mtxC[16];             /* sp+0x60 */
-    Vec3 v_scaled = {0.0f, 0.0f, 0.0f};
+    Vec v_scaled = {0.0f, 0.0f, 0.0f};
     KartDriver *drv;
     clRankLog *t;
     float fwdSpeed;

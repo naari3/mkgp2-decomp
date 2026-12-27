@@ -52,7 +52,7 @@ static inline void C7_Mtx44Copy(float out[4][4], const float in[4][4])
     out[3][3] = in[3][3];
 }
 
-static inline void C7_Mtx44Translate(float dst[4][4], float src[4][4], Vec3f t)
+static inline void C7_Mtx44Translate(float dst[4][4], float src[4][4], Vec t)
 {
     float tr[4][4];
     C7_Mtx44Identity(tr);
@@ -62,7 +62,7 @@ static inline void C7_Mtx44Translate(float dst[4][4], float src[4][4], Vec3f t)
     C7_Mtx44Mul(dst, src, tr);
 }
 
-static inline void C7_Mtx44Xform(Vec3f *out, float m[4][4], Vec3f v)
+static inline void C7_Mtx44Xform(Vec *out, float m[4][4], Vec v)
 {
     out->x = m[3][0] + (v.z * m[2][0] + (v.x * m[0][0] + v.y * m[1][0]));
     out->y = m[3][1] + (v.z * m[2][1] + (v.x * m[0][1] + v.y * m[1][1]));

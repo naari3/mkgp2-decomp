@@ -27,7 +27,7 @@ struct clCGameMR : clCGame {
     clSea *sea;       /* 0x44 */
     clRipple *ripple; /* 0x48 */
     float speedScale;
-    Vec3 prevPos;
+    Vec prevPos;
     SuikaSlot *slots;
     clCGameMRCoin *coinBurst; /* the coins that fly out when the ball crosses the goal */
     GoalLineSet *checkpoints;

@@ -5,8 +5,8 @@
 
 /* The two ends of a goal line, for each driving direction (clCGameDN). */
 struct GoalLinePair {
-    Vec3 fwd[2];
-    Vec3 rev[2];
+    Vec fwd[2];
+    Vec rev[2];
 };
 
 #endif

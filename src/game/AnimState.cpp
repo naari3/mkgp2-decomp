@@ -6,10 +6,9 @@
  * the constructor is expanded in AnimStatePool_Alloc. */
 #include "game/types/operator_new.h"
 #include "game/AnimState.h"
-#include "game/types/AnimVec3.h"
+#include "game/types/Vec.h"
 #include "game/types/AnimState.h"
 #include "game/AnimState_Step_private.h"
-#include "game/types/Vec.h"
 #include "game/types/AnimEntry.h"
 #include "game/MathLib.h"
 #include "game/MemoryManager_Alloc.h"

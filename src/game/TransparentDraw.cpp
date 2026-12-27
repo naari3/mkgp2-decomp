@@ -17,7 +17,7 @@
 extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/types/clCamera.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 #include "game/Scene3D.h"
 
 #include "game/types/TDrawEntry.h"
@@ -166,8 +166,8 @@ int TransparentDraw_SortAndDispatch(void) {
     TDrawObj *chain;
     int i;
     float mtx[3][4];
-    Vec3 cam;
-    Vec3 v;
+    Vec cam;
+    Vec v;
 
     if (g_transparentDrawActive == 0) {
         return 0;

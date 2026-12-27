@@ -33,7 +33,7 @@ extern const float lbl_806D239C;
 }
 
 #include "game/types/ScopedTimer.h"
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z)
 {
@@ -85,7 +85,7 @@ static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z)
     return grid;
 }
 
-extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *outHeight, Vec3 *outNormal,
+extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float *outHeight, Vec *outNormal,
                                                                 unsigned int *outAttr, float penetration)
 {
     ScopedTimer timer(0x10);
@@ -218,7 +218,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 
-extern "C" unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *outHeight, Vec3 *outNormal, unsigned int *outAttr)
+extern "C" unsigned char Terrain_GetGroundHeight(Vec *pos, float *outHeight, Vec *outNormal, unsigned int *outAttr)
 {
     ScopedTimer timer(0x10);
     TerrainGrid *grid = g_collisionData.grid;
@@ -282,14 +282,13 @@ C_REGION_END
 #pragma cplusplus on
 
 #include "game/types/TerrainStepper.h"
-#include "game/types/Vec3.h"
 #include "libc/stddef.h"
 
 struct clPlaneHitManager;
 
 extern "C" {
 extern struct clPlaneHitManager *g_specialFaceMesh;
-unsigned char clPlaneHitManager_RaycastThunk(struct clPlaneHitManager *mesh, Vec3 *from, Vec3 *to, Vec3 *outPos, Vec3 *outNormal);
+unsigned char clPlaneHitManager_RaycastThunk(struct clPlaneHitManager *mesh, Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 unsigned char Terrain_WallEdgeTest(TerrainStepper *st);
 unsigned char Terrain_StepAndResolve(TerrainStepper *st);
 }
@@ -303,14 +302,14 @@ static inline struct clPlaneHitManager *clPlaneHitManager_Get(void)
     return m;
 }
 
-extern "C" unsigned char Terrain_RaycastWall(const Vec3 *from, const Vec3 *to, Vec3 *outPos, Vec3 *outNormal)
+extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec *outPos, Vec *outNormal)
 {
     ScopedTimer timer(0x10);
     struct clPlaneHitManager *mesh = clPlaneHitManager_Get();
 
     if (mesh != 0) {
-        Vec3 a = *from;
-        Vec3 b = *to;
+        Vec a = *from;
+        Vec b = *to;
 
         a.y += 1.0f;
         b.y += 1.0f;

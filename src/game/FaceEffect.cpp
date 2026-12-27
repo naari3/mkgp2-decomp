@@ -19,7 +19,7 @@
 
 typedef float Mtx[3][4];
 
-#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
 
 extern "C" {
 #include "game/types/mtx_fns.h"
@@ -591,7 +591,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             PSMTXIdentity(m);
             PSMTXIdentity(s);
             FaceEffect_RotMtx(m, 0.0f, 0.0f, penRot);
-            Vec3 v = {0.0f, 0.0f, -3.0f};
+            Vec v = {0.0f, 0.0f, -3.0f};
             v.x = penX;
             v.y = penY;
             PSMTXMultVec(GetCourseScene3D()->GetProjMatrix_Cached(), &v, &v);

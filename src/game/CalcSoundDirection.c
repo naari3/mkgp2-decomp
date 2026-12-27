@@ -16,7 +16,7 @@ RivalWaypoint *g_autoDriveTarget;    /* .sbss 0x806D10E4 */
 int g_autoDrivePathEmptyEntries;  /* .sbss: leading empty entries */
 #include "game/PathManager.h"
 #include "game/KartItem.h"
-/* dolphin/mtx.h needs MSL's <stdarg.h>, which is not on the game units' include path */
+/* Hand-written SDK declarations kept: with <dolphin/mtx.h> instead the code changes (tried 2026-12-27). */
 extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
 #include "game/types/math_fns.h"

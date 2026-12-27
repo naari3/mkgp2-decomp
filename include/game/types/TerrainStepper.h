@@ -13,8 +13,8 @@ extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *, float,
 #endif
 struct TerrainStepper {
     TerrainSample samples[2];
-    Vec3 normal;
-    Vec3 pos;
+    Vec normal;
+    Vec pos;
     int index;
     unsigned char pad_4C[4];
     float delta[3];

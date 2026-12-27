@@ -13,7 +13,7 @@ struct CameraFrustum;
  * scrolls its texture, Draw draws it, the destructor frees it. */
 typedef struct RainScreen {
     struct clNormal3D *model;   /* 0x00 */
-    Vec3 pos;                   /* 0x04 */
+    Vec pos;                   /* 0x04 */
     float scale;                /* 0x10 */
     struct HSD_DObj *dobjs[1];  /* 0x14: the drop layer */
     unsigned char visible;      /* 0x18 */

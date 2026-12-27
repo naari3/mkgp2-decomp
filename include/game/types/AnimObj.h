@@ -14,7 +14,7 @@ struct AnimObj {
     /* 0x004 */ struct AnimDef *def;
     /* 0x008 */ struct HSD_JObj *jobj;
     /* 0x00C */ float frame;
-    /* 0x010 */ Vec3f offset;
+    /* 0x010 */ Vec offset;
     /* 0x01C */ unsigned char pad_01C[0x4];
     /* 0x020 */ float y;
 };

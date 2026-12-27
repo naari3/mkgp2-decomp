@@ -9,8 +9,8 @@ typedef struct Shot {
     int active;
     char pad18[4];
     int timer;
-    Vec3 pos;
-    Vec3 vel;
+    Vec pos;
+    Vec vel;
     float rot;
     float alpha;
     Trail trail[18];

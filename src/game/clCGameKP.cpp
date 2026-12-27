@@ -72,7 +72,7 @@ struct InputManager;
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
-extern void VfxSlotMgr_Update(Vec3 *, Vec3 *); /* on this unit's Vec3; DrawEffectPool.c takes Vec * */
+extern void VfxSlotMgr_Update(Vec *, Vec *); /* on this unit's Vec; DrawEffectPool.c takes Vec * */
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"
 extern float g_raceTimeRemaining;
@@ -153,8 +153,8 @@ struct DefeatDemo {
 
 struct KoopaFlame {
     float life;
-    Vec3 vel;
-    Vec3 pos;
+    Vec vel;
+    Vec pos;
     float scale;
     float alpha;
     float grow;
@@ -169,7 +169,7 @@ struct KoopaFireball {
     int rnd64;
     int rnd48;
     unsigned char first;
-    Vec3 dir;
+    Vec dir;
     KoopaFlame flames[64];
 
     KoopaFireball(const char *modelPath) {
@@ -193,7 +193,7 @@ struct KoopaFireball {
     }
     ~KoopaFireball() { delete model; }
     void Draw();
-    unsigned char HitsPlayer(const Vec3 &pos);
+    unsigned char HitsPlayer(const Vec &pos);
     void SetActive(unsigned char on);
     float Rand64();
     float Rand48();
@@ -249,8 +249,8 @@ struct CoinShell {
     ZoneVolume *ground;
     unsigned char landed;
     unsigned char pad4D[3];
-    Vec3 aim;
-    Vec3 vel;
+    Vec aim;
+    Vec vel;
     float speed;
     CoinShell(HSD_JObj *target, float spd);
     ~CoinShell();
@@ -426,7 +426,7 @@ static inline void Shell_AttachToJoint(CoinShell *self) {
 /* Coin game update and its inline helpers. */
 #include "game/types/clInputInterface.h"
 
-static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec3 &pos, float angle) {
+static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec &pos, float angle) {
     int idx;
 
     if (!IsCardValid()) {
@@ -493,7 +493,7 @@ static inline int CoinHitIsNear(int hit) {
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-static inline void CoinVec_Copy(Vec3 *dst, const Vec3 *src) {
+static inline void CoinVec_Copy(Vec *dst, const Vec *src) {
     *dst = *src;
 }
 C_REGION_END
@@ -522,12 +522,12 @@ inline void CoinShell::Arm(const float *target) {
     }
 }
 
-inline unsigned char KoopaFireball::HitsPlayer(const Vec3 &pos) {
-    Vec3 d;
+inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
+    Vec d;
     float dy;
     for (int i = 0; i < 64; i++) {
         if (this->flames[i].life < 0.0f) continue;
-        PSVECSubtract((Vec3 *)&pos, &this->flames[i].pos, &d);
+        PSVECSubtract((Vec *)&pos, &this->flames[i].pos, &d);
         d.y = 0.0f;
         if (!(PSVECSquareMag(&d) < 400.0f)) continue;
         dy = pos.y - d.y;
@@ -615,7 +615,7 @@ inline float KoopaFireball::Rand48() {
 }
 
 static inline void Shell_UpdateRolling(CoinShell *self) {
-    Vec3 pos;
+    Vec pos;
     float m[3][4];
 
     self->t += 1.0f;
@@ -1019,7 +1019,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     float (*mtx)[4];
     int i;
     float m[3][4];
-    Vec3 d;
+    Vec d;
     float dot;
 
     if (this->jobj == 0) {
@@ -1259,15 +1259,15 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     ItemEffectBus *bus;
     clInputInterface *pad;
     CoinShell *ss;
-    Vec3 pos;
-    Vec3 side;
-    Vec3 fwd;
-    Vec3 eye;
-    Vec3 at;
-    Vec3 shellPos;
-    Vec3 coinPos;
-    Vec3 eye2;
-    Vec3 at2;
+    Vec pos;
+    Vec side;
+    Vec fwd;
+    Vec eye;
+    Vec at;
+    Vec shellPos;
+    Vec coinPos;
+    Vec eye2;
+    Vec at2;
     float tmp[3][4];
     float spawnMtx[3][4];
     float steer;

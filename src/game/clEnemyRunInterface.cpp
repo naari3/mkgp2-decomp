@@ -67,7 +67,7 @@ const float clEnemyRunInterface_rodata_803BD92C[18][7][2] = {
 /* Kart contact radius: two karts touch when their distance is below
  * radius * scale + radius (only [0] is read). */
 const float g_enemyKartHitRadius[3] = {9.6f, 9.6f, 12.0f};
-const Vec3 g_enemyRunGroundCorners[4] = {
+const Vec g_enemyRunGroundCorners[4] = {
     {7.2000003f, 0.0f, 9.6f}, {-7.2000003f, 0.0f, 9.6f}, {7.2000003f, 0.0f, -9.6f}, {-7.2000003f, 0.0f, -9.6f},
 };
 }
@@ -83,7 +83,7 @@ float AI_CalcRivalAvoidance(class clEnemyRunInterface *);
 void KartPhysics_ApplyCollisionForce(class clEnemyRunInterface *);
 void PhysicsState_WallCollisionCheck(class clEnemyRunInterface *);
 int PhysicsState_KartCollisionCheck(class clEnemyRunInterface *);
-void KartPhysics_AlignToGround(class clEnemyRunInterface *, Vec3 *, PhysicsGroundMatrix *, float);
+void KartPhysics_AlignToGround(class clEnemyRunInterface *, Vec *, PhysicsGroundMatrix *, float);
 #include "game/PathCursor.h"
 }
 
@@ -147,7 +147,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     if(character<0 || character>=10) characterId=0;
     else characterId=character;
     GetStartPosition(kartId,&position.x,&position.y,&position.z);
-    Vec3 ground = {0.0f, 0.0f, 0.0f};
+    Vec ground = {0.0f, 0.0f, 0.0f};
     ground.x=position.x;
     ground.y=position.y;
     ground.z=position.z;
@@ -257,7 +257,7 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
     smoothingReset(self->world);
     PhysicsState_WallCollisionCheck(self);
     if((unsigned char)PhysicsState_KartCollisionCheck(self)==1) PhysicsState_WallCollisionCheck(self);
-    KartPhysics_AlignToGround(self,(Vec3 *)&self->position,(PhysicsGroundMatrix *)&self->world,self->matrixYaw);
+    KartPhysics_AlignToGround(self,(Vec *)&self->position,(PhysicsGroundMatrix *)&self->world,self->matrixYaw);
     EnemyRunMatrix scale;
     smoothingIdentity(scale);
     scale.m[0]=self->scale;
@@ -297,7 +297,7 @@ extern "C" {
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Vec3_Lerp_ByValue(Vec3 *out, Vec3 a, Vec3 b, float t) { Vec3_Lerp(out, &a, &b, t); }
+static inline void Vec3_Lerp_ByValue(Vec *out, Vec a, Vec b, float t) { Vec3_Lerp(out, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 #include "game/EnemyParamAux.h"
@@ -372,9 +372,9 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
             }
             switch (self->avoidanceMode) {
             case 0: case 1: {
-                Vec3 position;
+                Vec position;
                 Vec3_Set(&position,self->position.x,self->position.y,self->position.z);
-                Vec3 other;
+                Vec other;
                 Mtx44_GetTranslation_RowMajor(&other,KartDriver_GetKartRootMtx(pair->nearestDriver));
                 Vec3_Subtract_DestFirst(&other,&other,&position);
                 Vec2_RotateY(&other,&other,-self->matrixYaw);
@@ -388,7 +388,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 break;
             }
             case 2: case 3: {
-                Vec3 other;
+                Vec other;
                 Mtx44_GetTranslation_RowMajor(&other,KartDriver_GetKartRootMtx(pair->nearestDriver));
                 float leftDistance=0.0f;
                 int left=-1, right=-1;
@@ -398,12 +398,12 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 Waypoint *path=CourseData_GetPath(course,follower->GetPath());
                 int count=CourseData_ResolveByKey(courseData(),path);
                 int index=self->path->GetWaypointIndex()%count;
-                Vec3 start = {0.0f, 0.0f, 0.0f};
+                Vec start = {0.0f, 0.0f, 0.0f};
                 set_vector(start, path[index].x, path[index].y, path[index].z);
                 index=(index+1)%count;
-                Vec3 end = {0.0f, 0.0f, 0.0f};
+                Vec end = {0.0f, 0.0f, 0.0f};
                 set_vector(end, path[index].x, path[index].y, path[index].z);
-                Vec3 direction = {0.0f, 0.0f, 0.0f};
+                Vec direction = {0.0f, 0.0f, 0.0f};
                 set_vector(direction, end.x-start.x, end.y-start.y, end.z-start.z);
                 float startZ = start.z;
                 float directionZ = direction.z;
@@ -412,14 +412,14 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                     if (candidate && i!=self->path->GetPath()) {
                         int n=CourseData_ResolveByKey(courseData(),candidate);
                         int j=self->path->GetWaypointIndex()%n;
-                        Vec3 point = {0.0f, 0.0f, 0.0f};
+                        Vec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
                         Waypoint *record=candidate+j;
                         point.x=record->x;
                         point.y=record->y;
                         point.z=*(const float *)&record[1].flag;
                         float distance=Vec3_DistanceSqrt(&other,&point);
-                        Vec3 delta = {0.0f, 0.0f, 0.0f};
+                        Vec delta = {0.0f, 0.0f, 0.0f};
                         set_vector(delta, point.x-start.x, point.y-start.y, point.z-startZ);
                         if (direction.x*delta.z-directionZ*delta.x>0.0f) {
                             if (left<0) { left=i; leftDistance=distance; }
@@ -481,7 +481,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     self->pathBlend+=0.008333334f;
     if (fullBlend<self->pathBlend) self->pathBlend=fullBlend;
 
-    Vec3 current = {0.0f, 0.0f, 0.0f};
+    Vec current = {0.0f, 0.0f, 0.0f};
     int currentPath=self->currentPath;
     if (currentPath==-1) {
         PathFollower *follower=self->path.get();
@@ -497,14 +497,14 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
             index=self->path->GetWaypointIndex()%count;
-            Vec3 previous = {0.0f, 0.0f, 0.0f};
+            Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
             previous.y=p[index].y;
             previous.z=p[index].z;
             Vec3_Lerp(&current,current,previous,self->pathBlend);
         }
     }
-    Vec3 next = {0.0f, 0.0f, 0.0f};
+    Vec next = {0.0f, 0.0f, 0.0f};
     currentPath=self->currentPath;
     if (currentPath==-1) {
         PathFollower *follower=self->path.get();
@@ -520,7 +520,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
             index=self->path->GetWaypointIndex()%count;
-            Vec3 previous = {0.0f, 0.0f, 0.0f};
+            Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
             previous.y=p[index].y;
             previous.z=p[index].z;
@@ -528,11 +528,11 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
         }
     }
     float pathYaw=Vec3_HorizontalYawTo(&current,&next);
-    Vec3 localPosition;
+    Vec localPosition;
     Vec3_Set(&localPosition,self->position.x,self->position.y,self->position.z);
     Vec3_Subtract_DestFirst(&localPosition,&localPosition,&current);
     Vec2_RotateY(&localPosition,&localPosition,-pathYaw);
-    Vec3 offset;
+    Vec offset;
     if (0.0f==self->avoidanceOffset) {
         if (0.0f<localPosition.x) Vec3_Set(&offset,self->lateralWander,0.0f,0.0f);
         else Vec3_Set(&offset,-self->lateralWander,0.0f,0.0f);
@@ -549,7 +549,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     if (pathId==5 && offset.x<0.0f) offset.x=0.0f;
     Vec2_RotateY(&offset,&offset,pathYaw);
     Vec3_Add_DestFirst(&current,&current,&offset);
-    Vec3 toward = {0.0f, 0.0f, 0.0f};
+    Vec toward = {0.0f, 0.0f, 0.0f};
     set_vector(toward, current.x-self->position.x, current.y-self->position.y, current.z-self->position.z);
     float forward=toward.z;
     float heading=groundedAngleOf((float)atan2(toward.x,forward)-self->yaw);
@@ -565,18 +565,18 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     } else {
         PathFollower *follower=self->path.get();
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex()-1);
-        Vec3 previous = {0.0f, 0.0f, 0.0f};
+        Vec previous = {0.0f, 0.0f, 0.0f};
         previous.x=p->x;
         previous.y=p->y;
         previous.z=p->z;
         follower=self->path.get();
         p=follower->GetWaypointAhead(follower->GetWaypointIndex());
-        Vec3 point = {0.0f, 0.0f, 0.0f};
+        Vec point = {0.0f, 0.0f, 0.0f};
         point.x=p->x;
         point.y=p->y;
         point.z=p->z;
         float angle=-Vec3_HorizontalYawTo(&previous,&point);
-        Vec3 passed;
+        Vec passed;
         passed.x=self->position.x-current.x;
         passed.y=self->position.y-current.y;
         passed.z=self->position.z-current.z;
@@ -718,7 +718,7 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     /* Through the const pointer the address is formed here; taken from
      * `candidate` directly it is formed once at the top of the function. */
     RivalAvoidanceCandidate *const rival = &candidate;
-    Vec3 *rayStart = &rival->position;
+    Vec *rayStart = &rival->position;
     int nearest = Waypoint_FindNearest(path, 0, candidate.position.x, candidate.position.y,
                                       candidate.position.z, 600.0f);
     float yaw;
@@ -738,16 +738,16 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     Vec3c hit;
     Vec3c normal;
     if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
-        Vec3 from = {0.0f, 0.0f, 0.0f};
-        Vec3 to = {0.0f, 0.0f, 0.0f};
+        Vec from = {0.0f, 0.0f, 0.0f};
+        Vec to = {0.0f, 0.0f, 0.0f};
         set_vector(from, candidate.position.x, candidate.position.y, candidate.position.z);
         set_vector(to, hit.x, hit.y, hit.z);
         distance=PSVECSquareDistance(&from,&to);
     }
     endpoint.Set(candidate.position.x-offset.x,candidate.position.y,candidate.position.z-offset.z);
     if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
-        Vec3 from = {0.0f, 0.0f, 0.0f};
-        Vec3 to = {0.0f, 0.0f, 0.0f};
+        Vec from = {0.0f, 0.0f, 0.0f};
+        Vec to = {0.0f, 0.0f, 0.0f};
         set_vector(from, candidate.position.x, candidate.position.y, candidate.position.z);
         set_vector(to, hit.x, hit.y, hit.z);
         distance=PSVECSquareDistance(&from,&to);
@@ -1052,7 +1052,7 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
 }
 
 
-extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *position,
+extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec *position,
                            PhysicsGroundMatrix *orientation, float yaw)
 {
     self->airborne = 0;
@@ -1073,14 +1073,14 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
     float fallbackPenetration = 100.0f * self->scale;
     for (int corner = 0; corner < 4; ++corner) {
         float height = 0.0f;
-        const Vec3 *src = &g_enemyRunGroundCorners[corner];
+        const Vec *src = &g_enemyRunGroundCorners[corner];
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
         ScaleTransit(scaled, self->scale);
         self->corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         self->corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         self->corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
-        Vec3 query = {0.0f, 0.0f, 0.0f};
+        Vec query = {0.0f, 0.0f, 0.0f};
         query.x = self->corners[corner].x;
         query.y = self->corners[corner].y;
         query.z = self->corners[corner].z;
@@ -1142,7 +1142,7 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
 
 /* `v` is const itself, not only what it points at: the compiler then keeps the
  * loads in the order written here. */
-static inline void SetScaledWallVector(Vec3c &out, const Vec3 *const v, float scale) {
+static inline void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
     out.Set(v->x, v->y, v->z);
     out.x *= scale; out.y *= scale; out.z *= scale;
 }
@@ -1224,8 +1224,8 @@ static inline void CollisionLength(float &squared)
 
 extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
 {
-    Vec3 hitPosition;
-    Vec3 hitNormal;
+    Vec hitPosition;
+    Vec hitNormal;
     self->wallHit = 0;
     if (Terrain_RaycastWall(&self->previous, &self->position, &hitPosition, &hitNormal)) {
         self->position.x = hitPosition.x;
@@ -1240,7 +1240,7 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
     unsigned char applied = 0;
     for (int corner = 0; corner < 4; ++corner) {
         Vec3c scaled;
-        const Vec3 &offset = g_enemyRunGroundCorners[corner];
+        const Vec &offset = g_enemyRunGroundCorners[corner];
         SetScaledWallVector(scaled, &offset, self->scale);
         Vec3c correction;
         Vec3c normal;
@@ -1368,10 +1368,10 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                 shape.SetBox(&position, &angles, 8.0f, 15.0f, 10.0f);
                 if (0.0f < g_objCollChecker->CalcPenetration(&shape, (CollisionObject *)self->collidedObject)) {
                     hit = 1;
-                    Vec3 previous;
+                    Vec previous;
                     set_vector(previous, self->previous.x, self->previous.y, self->previous.z);
-                    Vec3 otherPosition;
-                    Vec3 delta;
+                    Vec otherPosition;
+                    Vec delta;
                     set_vector(otherPosition, matrix[12], matrix[13], matrix[14]);
                     self->collidedKart = ((clCarObject *)car)->GetDriver();
                     centerX = matrix[12];

@@ -33,7 +33,7 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
  * objects try to acquire each other as targets, and a type-7 slot either
  * counts down its lock on its own target or locks onto a kart/type-6 slot
  * that comes within its hit radius. */
-#include "game/types/Vec3f.h"
+#include "game/types/Vec.h"
 #include "game/MathInline.h"
 #include "game/types/ItemObject.h"
 #include "game/types/RaceContextSlot.h"
@@ -331,8 +331,8 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
 int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle,
                                 int selfIndex, int targetIndex, RaceContextSlot *target)
 {
-    Vec3f d;
-    Vec3f local;
+    Vec d;
+    Vec local;
     float dist;
     float angle;
 

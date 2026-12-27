@@ -6,7 +6,7 @@
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
 #include "game/clNormal3D.h"
-unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3 *, Vec3 *);
+unsigned char JObjTree_GetBounds(HSD_JObj *, Vec *, Vec *);
 #include "game/types/mtx_fns.h"
 }
 extern "C++" {
@@ -18,8 +18,8 @@ inline SwitchNode::SwitchNode(HSD_JObj *a,HSD_JObj *b) {
         center.x=0.0f;center.y=0.0f;center.z=0.0f;radius=0.0f;distanceSquared=0.0f;
         if (!a || !b) return;
         lowDetail=a;highDetail=b;
-        Vec3 lo={0.0f,0.0f,0.0f};
-        Vec3 hi={0.0f,0.0f,0.0f};
+        Vec lo={0.0f,0.0f,0.0f};
+        Vec hi={0.0f,0.0f,0.0f};
         HSD_JObjClearFlags(lowDetail,JOBJ_HIDDEN);
         HSD_JObjClearFlags(highDetail,JOBJ_HIDDEN);
         if (!JObjTree_GetBounds(b,&lo,&hi)) return;

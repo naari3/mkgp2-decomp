@@ -31,7 +31,7 @@ extern "C" {
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 #include "game/BootDispatcher.h"
 #include "game/ItemRes_LookupDatPathByKey.h"
-/* The base of PlayerData.cpp's constant pool (defined there as float[255]):
+/* The base of card2.cpp's constant pool (defined there as float[255]):
    the card code reads the message strings that follow it by byte offset. */
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 class clRankLog;

@@ -12,7 +12,7 @@ struct SwitchNode {
     SwitchNode *next;
     HSD_JObj *lowDetail;
     HSD_JObj *highDetail;
-    Vec3 center;
+    Vec center;
     float radius;
     float distanceSquared;
     inline SwitchNode(HSD_JObj *low, HSD_JObj *high);

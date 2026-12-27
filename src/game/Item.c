@@ -227,7 +227,6 @@ void ItemHitRegistry_Reset(void) {
  * first so the C parts find ItemObject, clHitReaction and the race slots
  * already defined. */
 /* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
-#include "game/types/Vec.h"
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
@@ -617,7 +616,7 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
 extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
 signed char effect, const Vec *normal);
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
-const Vec *normal); /* MathLib.c defines it on Vec3f */
+const Vec *normal); /* MathLib.c defines it on Vec */
 #include "game/ItemObjectManager.h"
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
 {
@@ -2085,8 +2084,6 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 
-#include "game/types/Vec3.h"
-#include "game/types/Vec.h"
 
 #include "game/ItemEffectBusPrivate.h"
 

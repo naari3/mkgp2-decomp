@@ -31,7 +31,7 @@ void Mtx34_Orthonormalize(float (*m)[4]);
 void ShadowBillboard_BeginBoostScale(struct ShadowBillboard *sb);
 void ShadowBillboard_BeginFadeCleanup(struct ShadowBillboard *sb);
 int ShadowBillboard_IsRenderReady(struct ShadowBillboard *sb);
-void ShadowBillboard_SetFixedPosition(struct ShadowBillboard *sb, const Vec3 *v);
+void ShadowBillboard_SetFixedPosition(struct ShadowBillboard *sb, const Vec *v);
 void ShadowBillboard_SetHoldMode(struct ShadowBillboard *sb, int value);
 void ShadowBillboard_SetTargetSaturation(struct ShadowBillboard *sb, float value);
 void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);

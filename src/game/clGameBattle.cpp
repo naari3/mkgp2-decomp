@@ -36,14 +36,13 @@
 #include "game/speed_curves.h"
 /* the race code's vectors are the game's 3-float vector */
 #include "game/types/Vec.h"
-typedef struct Vec VsVec;
 
 #include "game/types/clGameBattle.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[4];
-static VsVec s_vsCamEye;
-static VsVec s_vsCamInterest;
+static Vec s_vsCamEye;
+static Vec s_vsCamInterest;
 
 /* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
@@ -919,10 +918,10 @@ int clGameBattle::Update()
     if (IsRaceStarted() == 1) {
         float *cp0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 0);
         float *cp1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 1);
-        VsVec a = {0.0f, 0.0f, 0.0f};
+        Vec a = {0.0f, 0.0f, 0.0f};
         a.x = cp0[1];
         a.z = cp0[3];
-        VsVec b = {0.0f, 0.0f, 0.0f};
+        Vec b = {0.0f, 0.0f, 0.0f};
         b.x = cp1[1];
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(g_playerRenderObj, &a, &b) == 1) {
@@ -944,10 +943,10 @@ int clGameBattle::Update()
                     KartDriver *render = g_carObjects[i]->GetDriver();
                     float *c0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 0);
                     float *c1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 1);
-                    VsVec p = {0.0f, 0.0f, 0.0f};
+                    Vec p = {0.0f, 0.0f, 0.0f};
                     p.x = c0[1];
                     p.z = c0[3];
-                    VsVec q = {0.0f, 0.0f, 0.0f};
+                    Vec q = {0.0f, 0.0f, 0.0f};
                     q.x = c1[1];
                     q.z = c1[3];
                     if (JObj_IsForwardDotBelowThreshold(render, &p, &q) == 1) {

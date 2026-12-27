@@ -30,7 +30,7 @@ static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned lon
 }
 
 int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) {
-    Vec3 right, forward, delta;
+    Vec right, forward, delta;
     float *matrix;
     float dot;
     if (!target) return 0;
@@ -64,7 +64,7 @@ int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) 
 }
 
 int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) {
-    Vec3 right, forward, delta;
+    Vec right, forward, delta;
     float *matrix;
     float dot;
     if (!target) return 0;
@@ -99,7 +99,7 @@ int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) 
 }
 
 int RearTargetPicker::FindRearTarget_v3(KartDriver *target, RearTarget *result) {
-    Vec3 right, forward, delta;
+    Vec right, forward, delta;
     float *matrix;
     float dot;
     if (!target) return 0;

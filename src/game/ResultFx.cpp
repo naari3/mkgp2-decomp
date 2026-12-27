@@ -47,7 +47,7 @@ struct InputManager;
 }
 #include "game/clMnSetting.h"
 
-/* Sprite group ids of the trophy and its two halves (ResultFxScene.cpp reads
+/* Sprite group ids of the trophy and its two halves (clCSPartsConquer.cpp reads
  * them too). */
 extern "C" {
 int sResultFxGroup0Id = 126;

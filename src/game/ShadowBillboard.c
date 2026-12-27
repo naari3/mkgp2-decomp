@@ -47,7 +47,7 @@ extern const float sShadowLerpRates[3] = {0.075f, 0.075f, 0.075f};
 #include "game/clGame.h"
 
 #pragma cplusplus on
-#define VEC3C_PLAIN /* Vec3 is a C struct here; it cannot be the base class of types/Vec3c.h */
+#define VEC3C_PLAIN /* Vec is a C struct here; it cannot be the base class of types/Vec3c.h */
 #include "game/types/clPlayCamera.h"
 
 #pragma exceptions on
@@ -124,7 +124,7 @@ float SB_Radians(float degrees) {
 
 #include "game/StrPcbDevice.h"
 
-static inline void CopyPosition(Vec3f *dst, const Vec3f *src)
+static inline void CopyPosition(Vec *dst, const Vec *src)
 {
     dst->x = src->x;
     dst->y = src->y;
@@ -152,7 +152,7 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
         LerpRow(sb, target, t, sShadowLerpRates[i], row);
     }
     Mtx34_Orthonormalize((float (*)[4])sb->camMtx);
-    CopyPosition((Vec3f *)(sb->camMtx + 12), (const Vec3f *)(target + 12));
+    CopyPosition((Vec *)(sb->camMtx + 12), (const Vec *)(target + 12));
 }
 
 #pragma exceptions reset
@@ -161,8 +161,8 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 #include "game/types/ShadowBillboardSrc.h"
 
-/* game/Scene3D.h takes struct clCamera *; this unit passes its LineCam view of the camera (and Vec3f positions) */
-void CObj_GetEyePosition(struct clCamera *scene, Vec3f *out);
+/* game/Scene3D.h takes struct clCamera *; this unit passes its LineCam view of the camera (and Vec positions) */
+void CObj_GetEyePosition(struct clCamera *scene, Vec *out);
 
 void ShadowBillboard_SetHeightOffset(ShadowBillboard *sb, float value)
 {
@@ -174,7 +174,7 @@ int ShadowBillboard_IsRenderReady(ShadowBillboard *sb)
     return sb->introFade > 0.0f;
 }
 
-void ShadowBillboard_SetFixedPosition(ShadowBillboard *sb, const Vec3f *v)
+void ShadowBillboard_SetFixedPosition(ShadowBillboard *sb, const Vec *v)
 {
     sb->fixedPosition.x = v->x;
     sb->fixedPosition.y = v->y;
@@ -194,10 +194,10 @@ extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 
 /* clCamera::SetInterest and ::LinePath_Step (Scene3D.c), called from
  * this C unit by their linker names */
-void CObj_SetInterest(void *cobj, Vec3f *pos);
+void CObj_SetInterest(void *cobj, Vec *pos);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 /* see CObj_GetEyePosition */
-void CObj_SetEyePosition(void *cobj, Vec3f *pos);
+void CObj_SetEyePosition(void *cobj, Vec *pos);
 void CObj_SetViewMatrix(void *cobj, float (*m)[4]);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/mtx_fns.h"
@@ -284,7 +284,7 @@ void ShadowBillboard_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, v
 void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
 #include "game/types/Mtx34Orthonormalize.h"
 
-static inline void Vec3f_Set(Vec3f *v, float x, float y, float z) {
+static inline void Vec3f_Set(Vec *v, float x, float y, float z) {
     v->x = x;
     v->y = y;
     v->z = z;
@@ -293,7 +293,7 @@ static inline void Vec3f_Set(Vec3f *v, float x, float y, float z) {
 #pragma exceptions on
 
 void ShadowBillboard_SetHoldMode(ShadowBillboard *sb, int value) {
-    Vec3f cam;
+    Vec cam;
     float len;
     float inv;
 
@@ -332,15 +332,15 @@ static inline void Mtx44_SetTrans(float *m, float x, float y, float z) {
 }
 
 
-static inline void Vec3f_Zero(Vec3f *v) {
-    Vec3f zero = {0.0f, 0.0f, 0.0f};
+static inline void Vec3f_Zero(Vec *v) {
+    Vec zero = {0.0f, 0.0f, 0.0f};
     *v = zero;
 }
 
-static const Vec3f sShadowZeroOffset = {0.0f, 0.0f, 0.0f}; /* ShadowBillboard_Tick */
-static const Vec3f sShakeZeroOffset = {0.0f, 0.0f, 0.0f};
+static const Vec sShadowZeroOffset = {0.0f, 0.0f, 0.0f}; /* ShadowBillboard_Tick */
+static const Vec sShakeZeroOffset = {0.0f, 0.0f, 0.0f};
 
-static inline Vec3f SBShake_GetOffset(SBShake *sh) {
+static inline Vec SBShake_GetOffset(SBShake *sh) {
     if (SBShake_IsActive(sh) == 1) {
         return sh->offset;
     }
@@ -387,7 +387,7 @@ static inline void LineCamCObj_ClearFlag2(LineCamCObj *cobj) {
     cobj->flags &= ~2;
 }
 
-static inline void PCPath_Lerp(Vec3f *out, Vec3f to, Vec3f from, float t) {
+static inline void PCPath_Lerp(Vec *out, Vec to, Vec from, float t) {
     Vec3_Lerp(out, &to, &from, t);
 }
 
@@ -520,8 +520,8 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             }
             rem = (int)((float)t - 120.0f * (float)idx);
             {
-                Vec3f out;
-                Vec3f at;
+                Vec out;
+                Vec at;
                 PCPath_Lerp(&out, g_pcCourseCams[sb->courseCam].seg[idx].b,
                             g_pcCourseCams[sb->courseCam].seg[idx].a, (float)rem / 120.0f);
                 CObj_SetEyePosition(lineCam, &out);
@@ -593,13 +593,13 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 ShadowBillboard_LerpMtx4x4(sb, m.v, sb->src->lerpT);
                 Mtx4x4_TransposeTo4x3(sb->camMtx, out);
                 {
-                    Vec3f sh = SBShake_GetOffset(&sb->shake);
+                    Vec sh = SBShake_GetOffset(&sb->shake);
                     out[0][3] += sh.x;
                     out[1][3] += sh.y;
                     out[2][3] += sh.z;
                 }
                 {
-                Vec3f p;
+                Vec p;
                 float ground;
                 ground = 0.0f;
                 p = sShadowZeroOffset;
@@ -662,7 +662,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 }
                 Mtx4x4_TransposeTo4x3(m2.v, out);
                 {
-                    Vec3f sh = SBShake_GetOffset(&sb->shake);
+                    Vec sh = SBShake_GetOffset(&sb->shake);
                     out[0][0] += sh.x;
                     out[1][0] += sh.y;
                     out[2][0] += sh.z;
@@ -733,7 +733,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
         hi = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][3] + lo;
         src = sb->src;
         if (sb->holdMode == 0) {
-            Vec3f sh = SBShake_GetOffset(&sb->shake);
+            Vec sh = SBShake_GetOffset(&sb->shake);
             Mtx44_SetTrans(sb->camMtx, sh.x + src->mtx[12], sh.y + src->mtx[13], sh.z + src->mtx[14]);
             if (sb->fadeMode == 0) {
                 hi = lo;
@@ -758,8 +758,8 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
                 CObj_LinePath_Step(lineCam, out, y, x, hi);
             }
         } else {
-            Vec3f sh = SBShake_GetOffset(&sb->shake);
-            Vec3f pos;
+            Vec sh = SBShake_GetOffset(&sb->shake);
+            Vec pos;
             int mode = sb->holdMode;
             if (mode == 1) {
                 pos.x = src->mtx[12];
@@ -771,7 +771,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
                 pos.z = src->mtx[14];
                 sb->camPos.y = 20.0f + pos.y;
                 {
-                    Vec3f at;
+                    Vec at;
                     Vec3f_Zero(&at);
                     at.x = sb->camPos.x;
                     at.y = sb->camPos.y;
