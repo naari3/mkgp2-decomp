@@ -1,8 +1,8 @@
 /* FlowPanel: the three-line text panel of the flow screens (kart select and
  * friends), 0x801D8DF8..0x801DA1C4 in address order: SetText, SetPos, SetLayer, Close,
  * Open, FlowPanel_SetLayout, Draw, Update, Destroy, ctor.
- * Joined 2026-12-04 from nine units that share one float pool. The C pieces
- * (SetLayer, Destroy) are extern "C" functions in C++ regions.
+ * One unit: all of them share one float pool. SetLayer and Destroy are
+ * extern "C" functions.
  *
  * Built with -inline deferred and -rostr, so the definitions below run from
  * the constructor up to SetText (code comes out in reverse). The panel text
