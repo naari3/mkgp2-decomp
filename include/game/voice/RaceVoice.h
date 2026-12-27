@@ -54,7 +54,7 @@ int RaceVoice_OnItemDeflected(struct KartDriver *kart, struct KartDriver *target
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
 
 /* Per-kart announcer state. */
-int RaceVoice_SetSpeaker(struct KartDriver *kart, int priority, unsigned char flag);
+int RaceVoice_SetSpeaker(struct KartDriver *kart, int priority, unsigned char shielded);
 int RaceVoice_MarkAnnounced(struct KartDriver *kart);
 int RaceVoice_SetRivalPair(struct KartDriver *a, struct KartDriver *b);
 int RaceVoice_SetHomingTarget(int idx, int target);

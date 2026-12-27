@@ -4,7 +4,7 @@
 typedef struct VoiceQueueEntry {
     short id;
     short priority;
-    unsigned char flag;
+    unsigned char samePriorityOnly; /* only lines of this priority may follow it */
 } VoiceQueueEntry;
 
 #endif /* GAME_TYPES_VOICEQUEUEENTRY_H */
