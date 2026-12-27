@@ -299,6 +299,12 @@ extern clItemBoxManager *g_itemBoxManager;
 
 #include "game/types/operator_new.h"
 
+/* clCSSceneAttract(int mode, void *arg) seen from here: test08 plays one
+ * attract part (movie cut, logo, demo) and drives it through
+ * clCSSceneAccolade.cpp's ModelView_UpdateDone / ModelView_Draw. The
+ * constructor is bridged in tools/extab_user_renames.json. With
+ * types/clCSSceneAttract.h included instead, the unit's data keys move and
+ * 31 names are lost (12-27, lane 1). */
 class MenuJointView {
     char opaque[0x44];
 public:
