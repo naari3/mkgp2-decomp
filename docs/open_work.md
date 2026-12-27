@@ -1048,7 +1048,7 @@ is.
     popup text copies (lbl_803F0470/0618, lbl_803C5F40/60E8: weak copies of
     ChoicePanel's tables, fable thread).
 
-## void * left above 0x801D0000 on purpose (lane 3, 12-24)
+## void * left above 0x801D0000 on purpose (lane 3, 12-24; checked 12-27)
 
 - csSceneCoinMilage.cpp declares the TexMgr_* setters and TextRenderer_Draw
   with void *, because it passes both TextManager (texts[7]) and TextSprite
@@ -1076,26 +1076,17 @@ is.
   and the SpriteHandle/clNormal3D re-declarations are below 0x801D0000 or
   shared with lane 2's files; lane 2's tools/helpers/redecl_void_params.py
   lists them.
-- SteerMgr::ApplyItemHit(int, char *other) reads the item's velocity at
-  other + 0xB8. As ApplyItemHit(int, ItemObject *) with other->velocity the
-  code is the same, but clEnemyHitPosture.cpp then has to include
-  types/ItemObject.h, which adds objects to the TU and moves its @N extab
-  labels so that the old keys cannot be mapped (remap.sh: MISSING); the
-  mangled name would also change (symbols.txt). Needs ItemObject's
-  velocity reachable without that header, or the keys rebuilt by hand.
-- clEnemyThinkBox's start-phase speed setters read
-  EnemyParam_GetKartSpeedScales() at the byte offset kart * 4, shared with
-  the Read_U32 index; `[kart]` for both changes the code.
+- SteerMgr::ApplyItemHit takes `ItemObject *` since d40562461.
+- clEnemyThinkBox's start-phase speed setters index
+  EnemyParam_GetKartSpeedScales()[kart] since a1e5ef732.
 - The Terrain functions: Terrain.h matches Terrain.c, but about 20 files
   keep their own copies with Vec3 / Vec / Vec3f / float * positions and
   int / void * outputs. Terrain_GetGroundHeight(WithPenetration) take
   float * and carry volatile fakematches, so retyping the definitions to
   Vec * was left alone; including Terrain.h needs `&pos.x` or casts at the
   callers.
-- ObjectChainRenderPrivate.h keeps void * for Object_DriveAnimMatrix /
-  Object_RenderJObjTree: CourseEnvironment.cpp first meets the clNormal3D
-  tag inside its C region, and a struct clNormal3D * there clashes with the
-  C++ class defined later.
+- ObjectChainRenderPrivate.h no longer declares Object_DriveAnimMatrix /
+  Object_RenderJObjTree (6199b913b: clNormal3D.h in their users).
 - DrawEffect callbacks defined on their own views keep a
   (DrawEffectCallback) cast at DrawEffect_SpawnDirect: TripleBladeRing_Update
   (the ring's tail from 0xD4 is not DrawEffect's) and DrawEffect_NoopUpdate
