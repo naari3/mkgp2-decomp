@@ -50,10 +50,8 @@ class clRankLog;
 #include "game/types/LObjList.h"
 
 #define MENUNODE_SPRITE Sprite
-#define MENUNODE_WEAK_TABLE
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
-#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #define MENUNODE_ZERO 0.0f
 #define MENUNODE_ONE 1.0f
 #include "game/types/nsMenuUtilNodes.h"

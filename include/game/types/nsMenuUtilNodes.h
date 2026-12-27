@@ -5,14 +5,11 @@
  * includer sets up first (MENUNODE_SPRITE, FADETRACK_*, and its inline
  * ~clMenuNode).
  *
- * clSpriteNode: one resource label. Its destructor is keyed in
- * game/clCSPartsTARanking.cpp, so only that unit emits the vtable and needs
- * the inline Draw, which types/nsMenuUtil.h defines after ~clMenuNode for
- * its -sym on .text. The callers pass layer 7 and delay 20 (flow menus) or
- * 30 (clFlowCard).
- * A unit that emitted a weak copy of the table (dropped at link; its class
- * name stays in the unit's strings: clFlowCard) defines
- * NSMENUUTIL_SPRITENODE_INLINE_DTOR and the inline destructor.
+ * clSpriteNode: one resource label. It has no written destructor: the
+ * compiler's own is weak and sits in the unit's main .text
+ * (game/clCSPartsTARanking.cpp, the copy the linker keeps), while the inline
+ * Draw, defined in types/nsMenuUtil.h, goes to that header's -sym on .text.
+ * The callers pass layer 7 and delay 20 (flow menus) or 30 (clFlowCard).
  *
  * MENUNODE_ZERO / MENUNODE_ONE: the constants the inline constructors start
  * their tracks with (default FADETRACK_ZERO / FADETRACK_ONE); clFlowBtPlease
@@ -36,11 +33,6 @@ public:
         tracks[3].SetAll(x, x, MENUNODE_ONE, MENUNODE_ZERO, x);
         tracks[4].SetAll(y, y, MENUNODE_ONE, MENUNODE_ZERO, y);
     }
-#ifdef NSMENUUTIL_SPRITENODE_INLINE_DTOR
-    inline virtual ~clSpriteNode();
-#else
-    virtual ~clSpriteNode();
-#endif
     inline virtual void Draw();
     short resId;
     char pad8A[2];

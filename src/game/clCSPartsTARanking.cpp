@@ -140,12 +140,6 @@ using namespace std;
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
-extern "C++" void nsMenuUtil::clMenuNode::Update() {}
-
-extern "C++" void nsMenuUtil::clMenuNode::Draw() {}
-
-extern "C++" nsMenuUtil::clSpriteNode::~clSpriteNode() {}
-
 extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), cursor(new Cursor)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);

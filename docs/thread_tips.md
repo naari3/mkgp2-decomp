@@ -9213,7 +9213,7 @@ table and g_namCamTexCoords (0x804E5290..0x804E52C0) are three things:
   not in clFlowBtPlease's pool, so that file never saw the body.
 - Five zero words with no base list in front are a class with no base:
   here nsMenuUtil::clMenuNode with Update and Draw inline
-  (MENUNODE_WEAK_TABLE). A zero word after it is the section's padding.
+  (every unit has them inline now). A zero word after it is the section's padding.
 - Trying it costs one scratch compile: the object's .data and .rodata
   grow by exactly the leftover's size and nothing else moves
   (compare section sizes of the two objects, then run the full build).
@@ -14044,3 +14044,17 @@ When only one unit objects to the common form, its class names usually come out
 in the other order: that unit is -inline deferred with its functions written
 last to first (HudManager, clCSSceneNextRaceGP / BT, clCSSceneGetRace).
 A unit whose json has an "@N" key needs the new number (MnCardSys).
+
+### A destructor nobody wrote sits in the unit's own .text (12-27)
+
+With -sym on, an inline member written in a header goes to that header's
+.text section. The destructor the compiler makes for a class that declares
+none (the base's is virtual) is weak too, but goes to the unit's main .text,
+after the functions, whatever header the class is in. So a small weak
+destructor at the end of a unit's main .text, while the class's other inline
+members are in the header's section, means the class has no written
+destructor: remove the declaration and any empty definition.
+nsMenuUtil::clSpriteNode was one: clCSPartsTARanking.cpp had it, and
+clMenuNode's empty Update and Draw, as strong definitions, and two header
+switches gave the other units their weak forms. With no destructor in the
+class and `Update() {}` / `Draw() {}` in clMenuNode, one form fits all units.

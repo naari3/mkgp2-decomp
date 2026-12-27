@@ -4,8 +4,8 @@
 /*
  * nsMenuUtil::clMenuNode (RTTI): one row of a menu or ranking list, a sprite
  * with five FadeTrack channels (alpha, scale x, scale y, x, y) that start
- * after `delay` frames. 0x88 bytes. Update and Draw are keyed in
- * game/clCSPartsTARanking.cpp.
+ * after `delay` frames. 0x88 bytes. Update and Draw do nothing here; the
+ * copies the linker keeps are game/clCSPartsTARanking.cpp's.
  *
  * The users see the sprite through their own views, so a unit may define
  * MENUNODE_SPRITE (default: Sprite from types/Sprite.h) before including.
@@ -43,15 +43,8 @@ struct clMenuNode {
         tracks[4].active = 0;
     }
     inline virtual ~clMenuNode();
-#ifdef MENUNODE_WEAK_TABLE
-    /* For a unit whose own copy of the table was dropped at link
-     * (clFlowBtPlease): all three virtuals inline, so the table is weak. */
-    inline virtual void Update();
-    inline virtual void Draw();
-#else
-    virtual void Update();
-    virtual void Draw();
-#endif
+    virtual void Update() {}
+    virtual void Draw() {}
     MENUNODE_SPRITE *sprite;
     int delay;              /* frames before the row appears */
     FadeTrack tracks[5];    /* alpha, scale x, scale y, x, y */

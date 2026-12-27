@@ -256,7 +256,6 @@ struct Blink {
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
-#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clStringNode TextNode;

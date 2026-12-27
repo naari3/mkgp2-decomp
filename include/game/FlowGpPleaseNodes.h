@@ -16,10 +16,9 @@ static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned c
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
-/* clSpriteNode's destructor is inline here, so the unit emits a weak copy of
+/* Every virtual of clSpriteNode is inline, so the unit emits a weak copy of
  * its table. The linker drops it, but it fixes the order of the class names
  * and of the constants (docs/notes/rtti_classes.md, "clFlowGpPlease"). */
-#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #include "game/types/nsMenuUtil.h"
 /* Fade a node in over its alpha track. */
 static inline void FadeNodeIn(nsMenuUtil::clMenuNode *n) {

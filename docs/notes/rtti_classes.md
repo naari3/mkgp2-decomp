@@ -1434,8 +1434,7 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   .cpp so it stays in the main file's section, right after Init.
   The extab came out right with no declaration.
 - **Name order solved, no probes (2026-12-27).** The unit builds
-  nsMenuUtil::clSpriteNode rows, and that class's destructor is inline here
-  (`NSMENUUTIL_SPRITENODE_INLINE_DTOR`), so the unit writes a weak copy of
+  nsMenuUtil::clSpriteNode rows, and that class's virtuals are all inline, so the unit writes a weak copy of
   its table. The linker drops the table, its base list, its record and its
   name without leaving a gap (nothing in this unit reads .data or .rodata
   through a section base), but the base's name "nsMenuUtil::clMenuNode",
@@ -2360,11 +2359,11 @@ RankingCtorTables_801D286C.h are gone.
   **12-24 (fable thread): done that way.** Our mwld does zero-fill them,
   and it drops the three records because they are the last objects of the
   unit's .sdata. The unit declares the three row classes with inline
-  virtuals it never defines (NSMENUUTIL_SPRITENODE_INLINE_DTOR,
+  virtuals it never defines (clSpriteNode's destructor,
   NSMENUUTIL_STRINGNODE_INLINE, no NSMENUUTIL_FILTERNODE_EXTERN): their
   Draw functions' literals (640, 480, 255) are not in this unit's pool,
   so the bodies were not seen here. clMenuNode's Update and Draw are
-  inline too (MENUNODE_WEAK_TABLE): its weak table is the five zero words
+  inline too (in every unit since 12-27): its weak table is the five zero words
   at 0x8049B5B0, and the unit's .data ends at 0x8049B5C8. Both autodata
   files and their force_active entries are gone.
 - Kept as before: the clPlayerPlate argument computation in the

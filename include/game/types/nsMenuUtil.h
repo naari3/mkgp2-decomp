@@ -12,9 +12,6 @@
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 #include "game/types/nsMenuUtilNodes.h"
-#ifdef NSMENUUTIL_SPRITENODE_INLINE_DTOR
-inline nsMenuUtil::clSpriteNode::~clSpriteNode() {}
-#endif
 inline void nsMenuUtil::clSpriteNode::Draw() {
     ResCtrl rc;
     rc.resId = resId;

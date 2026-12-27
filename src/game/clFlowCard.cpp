@@ -95,7 +95,6 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
  * clSpriteNode's table and of its functions (all dropped at link; the copies
  * of clCSPartsTARanking.cpp are kept). What stays is the class name in this
  * unit's strings, behind clMenuNode's. */
-#define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
@@ -409,7 +408,6 @@ template <class T> void ShowLabels(const T *list, int n, int layer) {
 
 #include "game/flowcard/card_entry.hpp"
 #include "game/flowcard/string_node.hpp"
-inline nsMenuUtil::clSpriteNode::~clSpriteNode() {}
 
 clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
     coin = 0;
