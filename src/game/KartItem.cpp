@@ -1917,26 +1917,6 @@ void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 float (*CObj_GetViewMatrix_Cached(struct clCamera *))[4];
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
-static inline unsigned char MatrixDirty(HSD_JObj *joint) {
-    unsigned int flags;
-    unsigned char dirty;
-    if (!joint) __assert("jobj.h", 0x25D, "jobj");
-    flags = joint->flags;
-    dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) dirty = 1;
-    return dirty;
-}
-static inline float (*JointMatrix_p27(HSD_JObj *joint))[4] {
-    if (!joint) __assert("jobj.h", 0x47C, "jobj");
-    if (joint && MatrixDirty(joint)) HSD_JObjSetupMatrixSub(joint);
-    return joint->mtx;
-}
-static inline void SetJointY(HSD_JObj *joint, float value) {
-    if (!joint) __assert("jobj.h", 0x3C6, "jobj");
-    joint->translate.y = value;
-    if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !MatrixDirty(joint))
-        HSD_JObjSetMtxDirtySub(joint);
-}
 extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float steering, float spin) {
     float neutralFrame;
     if (!obj->model || !obj->driver) return 0;
@@ -2134,7 +2114,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
         if (!obj->positionJoint)
             matrix = 0;
         else
-            matrix = JointMatrix_p27(obj->positionJoint);
+            matrix = HSD_JObjGetMtxPtr(obj->positionJoint);
         obj->driver->SetAnimBinding((float(*)[4])matrix, 0);
     }
     Object_DriveAnimMatrix(obj->driver);
@@ -2159,11 +2139,11 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
     float swayY = obj->sway * LUT_Sin12Bit(obj->swayPhase);
     swayY = 0.2f * swayY;
     steering = swayY + obj->engineRestY;
-    SetJointY(obj->engine, steering);
+    HSD_JObjSetTranslateY(obj->engine, steering);
     swayY = obj->sway * LUT_Sin12Bit(obj->swayPhase);
     swayY = 0.08f * swayY;
     steering = swayY + obj->bodyRestY;
-    SetJointY(obj->body, steering);
+    HSD_JObjSetTranslateY(obj->body, steering);
     if (obj->model && obj->driver && obj->tireFX) obj->tireFX->AddSpinBoth(spin);
     KartDriver_SetEulerY_4Joints_LastMirrored_p27(obj, 0.6f * obj->steering);
     signed char itemType = ItemClass_LookupBounded(obj->currentItemId)->targetPick;
@@ -2248,7 +2228,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
         if (!joint) __assert("jobj.h", 0x2A4, "jobj");
         if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, sJObjNoQuatAssert);
         joint->rotate.x = (float)(0.017453292519943295 * steering);
-        if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
+        if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !HSD_JObjMtxIsDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
     }
     if (obj->propellerJoint) obj->baseRotZ += 0.1f;
     if (obj->ponytailJoint && obj->ponytail) {
@@ -2263,7 +2243,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int input, float stee
                 frame = 30;
             Object_StartAnim(obj->ponytail, (float)frame, 1.0f, (float)(frame + 30));
         }
-        obj->ponytail->SetAnimBinding(JointMatrix_p27(obj->ponytailJoint), 0);
+        obj->ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(obj->ponytailJoint), 0);
         clNormal3D_Exec(obj->ponytail);
         Object_DriveAnimMatrix(obj->ponytail);
     }
