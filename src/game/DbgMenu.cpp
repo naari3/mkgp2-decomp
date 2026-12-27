@@ -135,7 +135,7 @@ struct InputManager;
 /* The head of the unit's .sdata (0x806CF320..0x806CF330). */
 extern "C" {
 int g_sprMng2TestResStopCount = 13;
-float data_8041A4F8_data_806CF324[2] = { 0.0f, 1.0f };
+float g_dbgParticleResScale[2] = { 0.0f, 1.0f };
 int g_scrollListCount = 6;
 }
 int g_dbgPaletteColors[16] = {
@@ -164,14 +164,14 @@ int g_sprMng2TestResStops[13] = {
     5305, 144, 239, 333, 423, 7885, 9189, 1014,
     5047, 5049, 1267, 7052, 5041
 };
-/* element type read off the values (all small integers), not from code */
-int data_8041A4F8_data_8041C894[3] = {
+/* key frames 0 and 29, then loop (-2) */
+int g_dbgParticleResKeys[3] = {
     0, 29, -2
 };
 AnimEntry g_dbgParticleResTree[4] = {
-    { ANIMTRACK_KEYS, { 0, 0, 0 }, &data_8041A4F8_data_8041C894 },
-    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
-    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_dbgParticleResKeys },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_dbgParticleResScale },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_dbgParticleResScale },
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 ScrollEntry g_scrollListEntries[6] = {
