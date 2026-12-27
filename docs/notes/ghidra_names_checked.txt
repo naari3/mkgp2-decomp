@@ -1439,3 +1439,7 @@ KartItemAudio_PlayThrowConfirmSE
 CameraCheckFailed_Set
 CardRwCheckFailed_Set
 Object_GetRootJObj
+TornadoEffect_ClearItemVisual
+TornadoEffect_SetPrimaryItemVisual
+TornadoEffect_SetSecondaryItemVisual
+KartEffectFade_CheckDriftShake

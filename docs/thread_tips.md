@@ -11517,7 +11517,7 @@ What breaks when a C part is compiled as C++, and the fix that kept the form:
 
 Left as C, with the reason:
 
-- TornadoEffect: calls `TornadoEffect_ApplyItemVisual_Primary` through an
+- TornadoEffect: calls `TornadoEffect_ClearItemVisual` through an
   unprototyped declaration with two arguments where the definition takes
   three; C++ cannot call it that way without adding `li r5,0`. This is
   evidence that the original was C.

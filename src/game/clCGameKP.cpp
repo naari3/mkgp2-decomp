@@ -1496,7 +1496,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 ss->EndFlight();
             }
             ItemEffectBus_ApplyItemEventSet(driver->itemBus, 0x5F, 1);
-            TornadoEffect_ApplyItemVisual_Secondary(tornado, 0x5F, 1);
+            TornadoEffect_SetSecondaryItemVisual(tornado, 0x5F, 1);
             KartAudioChannel_PlayVoice(audio, 0xC);
             rival->AnimFireballHit();
             this->hitT = 0.0f;
@@ -1507,7 +1507,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             this->hitT = hitT;
             if (hitT > 60.0f) {
                 ItemEffectBus_ApplyItemEventClear(driver->itemBus, 0x5F);
-                TornadoEffect_ApplyItemVisual_Primary(tornado, 0x5F);
+                TornadoEffect_ClearItemVisual(tornado, 0x5F);
                 this->hitT = -1.0f;
             }
         }

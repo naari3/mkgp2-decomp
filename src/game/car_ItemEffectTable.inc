@@ -117,7 +117,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         return 1;
     }
     this->itemId = itemId;
-    TornadoEffect_ApplyItemVisual_Compact(this->owner->tornado.p, this->itemId, 1);
+    TornadoEffect_SetPrimaryItemVisual(this->owner->tornado.p, this->itemId, 1);
     KartItemAudio_PlayThrowConfirmSE(this->owner->audio.p, this->itemId);
     ItemEffectBus_ApplyItemConfirm(this->owner->driver.p->itemBus, this->itemId);
     return 2;
@@ -219,7 +219,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
     owner = this->owner;
     id = lane->itemId;
     if (id >= 0) {
-        TornadoEffect_ApplyItemVisual_Primary(owner->tornado.get(), id);
+        TornadoEffect_ClearItemVisual(owner->tornado.get(), id);
         KartItemAudio_StopSEByItemId(owner->audio.get(), id);
         ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, id);
         EffectState_ReleaseAndClear(effectState);
@@ -467,7 +467,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
             est = this->steering;
             own = this->owner;
             if (id >= 0) {
-                TornadoEffect_ApplyItemVisual_Primary(own->tornado.get(), id);
+                TornadoEffect_ClearItemVisual(own->tornado.get(), id);
                 KartItemAudio_StopSEByItemId(own->audio.get(), id);
                 ItemEffectBus_ApplyItemEventClear(own->driver->itemBus, id);
                 EffectState_ReleaseAndClear(est);
@@ -579,7 +579,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                 }
                             }
                         }
-                        TornadoEffect_ApplyItemVisual_Secondary(own2->tornado.get(), other->itemId, 1);
+                        TornadoEffect_SetSecondaryItemVisual(own2->tornado.get(), other->itemId, 1);
                     }
                 }
             }
@@ -618,7 +618,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, 0x200000ULL) == 1 && Flags_Test(fl, 0x4000000000000000ULL) == 1) {
             if (this->Apply(0x118, 0, -1) == 0) {
-                TornadoEffect_ApplyItemVisual_Secondary(fx, 0x118, 1);
+                TornadoEffect_SetSecondaryItemVisual(fx, 0x118, 1);
             }
         }
     }

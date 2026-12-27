@@ -1793,13 +1793,13 @@ inline void clCSPartsSales::Update() {
             if (this->t == kDemoItemEvents[i].time) {
                 if (kDemoItemEvents[i].set) {
                     ItemEffectBus_ApplyItemEventSet(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item, 1);
-                    TornadoEffect_ApplyItemVisual_Secondary(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item, 1);
+                    TornadoEffect_SetSecondaryItemVisual(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item, 1);
                     if (kDemoItemEvents[i].item == 50) {
                         this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.20943947f;
                     }
                 } else {
                     ItemEffectBus_ApplyItemEventClear(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item);
-                    TornadoEffect_ApplyItemVisual_Primary(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item);
+                    TornadoEffect_ClearItemVisual(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item);
                     if (kDemoItemEvents[i].item == 50) {
                         this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
                     }

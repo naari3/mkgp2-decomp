@@ -615,7 +615,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     switch (EnemyItemTable_GetReaction(EnemyItemTable_Get(), item)) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
-        TornadoEffect_ApplyItemVisual_Compact(tornado.p, item, 1);
+        TornadoEffect_SetPrimaryItemVisual(tornado.p, item, 1);
         run.p->SetItemHitMode(1);
         return 1;
     case 2:
@@ -685,7 +685,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
 static inline void EffectTimer_Start(clEnemyThink *self, ItemEffectBus *bus, int &timer, int duration, int id) {
     timer = duration;
     ItemEffectBus_ApplyItemConfirm(bus, id);
-    TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, id, 1);
+    TornadoEffect_SetPrimaryItemVisual(self->tornado.p, id, 1);
 }
 
 /* Count an item effect's timer down; when it runs out, clear the effect
@@ -696,7 +696,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
         --timer;
         if (timer <= 0) {
             ItemEffectBus_ApplyItemEventClear(bus, id);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, id);
+            TornadoEffect_ClearItemVisual(self->tornado.p, id);
             self->category = -1;
         }
     }
@@ -719,7 +719,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     KartAudioChannel_PlayVoice(audio.p, 9);
     if (kyuusyuuTimer > 0) {
         ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, ITEM_KYUUSYUU_KINOKO);
-        TornadoEffect_ApplyItemVisual_Primary(tornado.p, ITEM_KYUUSYUU_KINOKO);
+        TornadoEffect_ClearItemVisual(tornado.p, ITEM_KYUUSYUU_KINOKO);
         category = -1;
         kyuusyuuTimer = 0;
     }
@@ -814,44 +814,44 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
         case 1:
             ResetEffects(self, -1);
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_DASH_KINOKO);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_DASH_KINOKO, 1);
+            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_DASH_KINOKO, 1);
             self->run.p->SetItemHitMode(1);
             break;
         case 24:
             self->steering.p->ClearItem();
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_SPECIAL_COIN_M);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_SPECIAL_COIN_M, 1);
+            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_SPECIAL_COIN_M, 1);
             self->specialCoinTimer = 30;
             break;
         case 25:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_SUPER_STAR);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_SUPER_STAR, 1);
+            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_SUPER_STAR, 1);
             self->starTimer = 600;
             break;
         case 26:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_MAGNET);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_MAGNET, 1);
+            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_MAGNET, 1);
             self->magnetTimer = 600;
             break;
         case 27:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_UNIBO);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_UNIBO, 1);
+            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_UNIBO, 1);
             self->uniboTimer = 300;
             break;
         case 28:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_BANANA_TRAIN);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_BANANA_TRAIN, 1);
+            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_BANANA_TRAIN, 1);
             self->bananaTrainTimer = 600;
             break;
         case 29:
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_PUMP);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_PUMP, 1);
+            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_PUMP, 1);
             self->pumpTimer = 600;
             break;
         }

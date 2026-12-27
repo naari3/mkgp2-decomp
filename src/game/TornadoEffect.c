@@ -56,13 +56,13 @@ typedef union { float m[4][4]; float f[16]; } TEMtx;
 
 /* Callers stand in front of their callees in this file. */
 #ifdef __MWERKS__
-void TornadoEffect_ApplyItemVisual_Primary(); /* TE_ReapplyCompact passes two arguments */
+void TornadoEffect_ClearItemVisual(); /* TE_ReapplyCompact passes two arguments */
 #else
-void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq);
+void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item, int eq);
 #endif
 void TornadoEffect_TriggerShadowArea(TornadoEffect *e);
-void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag);
-void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag);
+void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag);
+void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag);
 void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned char reset);
 void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out);
 void TornadoEffect_SetSquashY(TornadoEffect *e, float y);
@@ -222,9 +222,9 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
 
     if (prev != -1) {
 #ifdef __MWERKS__
-        TornadoEffect_ApplyItemVisual_Primary(e, prev);
+        TornadoEffect_ClearItemVisual(e, prev);
 #else
-        TornadoEffect_ApplyItemVisual_Primary(e, prev, 0); /* eq is never read */
+        TornadoEffect_ClearItemVisual(e, prev, 0); /* eq is never read */
 #endif
     }
     e->primaryItem = item;
@@ -290,7 +290,7 @@ void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
     e->shadowAreaFrames = 2;
 }
 
-void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
+void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
 {
     int prev = e->primaryItem;
     int eq = item == prev;
@@ -299,7 +299,7 @@ void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
     int r2;
 
     if (prev != -1) {
-        TornadoEffect_ApplyItemVisual_Primary(e, prev, eq);
+        TornadoEffect_ClearItemVisual(e, prev, eq);
     }
     e->primaryItem = item;
     r = 0;
@@ -357,14 +357,14 @@ void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
     }
 }
 
-void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag)
+void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
 {
     int prev = e->secondaryItem;
     int eq = item == prev;
     unsigned char same = eq != 0;
     int r;
     if (prev != -1) {
-        TornadoEffect_ApplyItemVisual_Primary(e, prev, eq);
+        TornadoEffect_ClearItemVisual(e, prev, eq);
     }
     e->secondaryItem = item;
     r = 0;
@@ -459,7 +459,7 @@ void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int fla
 
 /* Undoes the visual state of an item; then re-applies whichever item is
  * still active. */
-void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
+void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item, int eq)
 {
     int r = 0;
     int r2 = 0;
@@ -587,7 +587,7 @@ void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
     if (prev != -1) {
         TE_ReapplyCompact(e, prev, 1);
     } else if (e->secondaryItem != -1) {
-        TornadoEffect_ApplyItemVisual_Secondary(e, e->secondaryItem, 1);
+        TornadoEffect_SetSecondaryItemVisual(e, e->secondaryItem, 1);
     }
 }
 
