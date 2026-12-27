@@ -83,7 +83,7 @@ void CoinCounter::Update() {
     window->Update(MenuInput_Get()->held == 1);
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], credits);
             window->SetText(buf, 1);
             window->SetText("入れてください。", 2);
@@ -283,11 +283,9 @@ void clRsContinueTask::Confirm() {
 void clRsContinueTask::Update() {
     InputState *in = MenuInput_Get();
     if (in->held == 1) {
-        clButtonLamp *lamp = clButtonLamp_GetInstance();
-        lamp->mode[0] = 4;
+        ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
-        clButtonLamp *lamp = clButtonLamp_GetInstance();
-        lamp->mode[0] = 1;
+        ButtonLamp_SetMode(LAMP_ON);
     }
     switch (this->state) {
     case -1: break;

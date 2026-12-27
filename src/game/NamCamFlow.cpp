@@ -166,7 +166,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     PreloadResource(0x50B);
     PreloadResource(0x50C);
     PreloadResource(0x68C);
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         PreloadResource(0x50D);
         PreloadResource(kNamCamModes[whichPlayer][0]);
         PreloadResource(kNamCamIcons[whichPlayer][0]);
@@ -199,7 +199,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
      * them reads better, so the volatile stays. A reference to an {x, y} pair
      * gives the order, with X read at 0(r4) instead of from the pool base
      * (4 lines). Loops over the two labels are not unrolled. */
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         float y = (const volatile float &)kNamCamEnglish[1];
         (text + 1)->SetPos(kNamCamEnglish[0], y);
         (text + 1)->SetTexture(g_namCamHintJp[0]);
@@ -226,7 +226,7 @@ clEzNamCam2::~clEzNamCam2() {
     ReleaseResource(0x50B);
     ReleaseResource(0x50C);
     ReleaseResource(0x68C);
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         ReleaseResource(0x50D);
         ReleaseResource(kNamCamModes[player][0]);
         ReleaseResource(kNamCamIcons[player][0]);
@@ -256,20 +256,20 @@ extern "C" void NamCam_DrawLabels(NamCamFlow *self) {
     rc.SetScale(0.75f);
     SpriteHandle_DrawOnce(&rc, 1);
     ResCtrl_Clear(&rc);
-    int japanese = isJapanese();
+    int japanese = isEnglishVersion();
     int resource = 0x1A9;
     if (!japanese) resource = 0x50F;
     rc.resId = resource;
     rc.Show(kNamCamLabels[0], kNamCamLabels[1], lbl_806DA590);
     SpriteHandle_DrawOnce(&rc, 1);
     ResCtrl_Clear(&rc);
-    if (isJapanese() == 0) resource = kNamCamPlayerLabels[player][0];
+    if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player][0];
     else resource = kNamCamPlayerLabels[player][1];
     rc.resId = resource;
     rc.Show(kNamCamLabels[2], kNamCamLabels[3], lbl_806DA590);
     SpriteHandle_DrawOnce(&rc, 1);
     ResCtrl_Clear(&rc);
-    if (isJapanese() == 0) rc.resId = kNamCamModes[self->player][0];
+    if (isEnglishVersion() == 0) rc.resId = kNamCamModes[self->player][0];
     else rc.resId = kNamCamModes[self->player][1];
     rc.Show(lbl_806DA578[0], lbl_806DA578[1], lbl_806DA590);
     SpriteHandle_DrawOnce(&rc, 1);
@@ -396,7 +396,7 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
     ResCtrl rc;
     if (self->camera == 1) {
         ResCtrl_Clear(&rc);
-        int japanese = isJapanese();
+        int japanese = isEnglishVersion();
         int resource = 0x1A8;
         if (!japanese) resource = 0x50E;
         rc.resId = resource;
@@ -408,7 +408,7 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
     }
     if (self->camera == 0) {
         ResCtrl_Clear(&rc);
-        int japanese = isJapanese();
+        int japanese = isEnglishVersion();
         int resource = 0x1A7;
         if (!japanese) resource = 0x50D;
         rc.resId = resource;

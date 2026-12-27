@@ -744,6 +744,10 @@ static inline void *ItemHoming_FindTarget(Vec *scanOrigin, void *owner, float cu
     }
     return bestDriver;
 }
+/* fakematch (goto): both steering cases jump past the fallback to the
+ * shared tail. A small inline returning the angle (straight at the target,
+ * along the wall, else 0) changes the stack layout.
+ * natural: `adjustment = Item_HomingSteerAngle(item, currentYaw, scanEnabled);` */
 void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
 {
     Vec origin;
@@ -931,6 +935,46 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
 }
 
 /* ==== game/ItemFlyingRender.c (0x800da63c) ==== */
+/* How much a held item is scaled for each character, and how high above
+ * the hand it sits. */
+static inline float Item_HeldScaleForChara(int chara)
+{
+    switch (chara) {
+    case CHARA_MARIO: return 1.0f;
+    case CHARA_LUIGI: return 1.0f;
+    case CHARA_WARIO: return 1.0f;
+    case CHARA_PEACH: return 1.0f;
+    case CHARA_BOWSER: return 1.0f;
+    case CHARA_TOAD: return 0.8f;
+    case CHARA_DK: return 1.0f;
+    case CHARA_YOSHI: return 1.0f;
+    case CHARA_PACMAN: return 1.0f;
+    case CHARA_MSPACMAN: return 1.0f;
+    case CHARA_BLINKY: return 1.0f;
+    case CHARA_WALUIGI: return 1.0f;
+    case CHARA_MAMETCH: return 1.0f;
+    default: return 0.0f;
+    }
+}
+static inline float Item_HeldHeightForChara(int chara)
+{
+    switch (chara) {
+    case CHARA_MARIO: return 0.5f;
+    case CHARA_LUIGI: return 0.5f;
+    case CHARA_WARIO: return 0.5f;
+    case CHARA_PEACH: return 0.3f;
+    case CHARA_BOWSER: return 0.3f;
+    case CHARA_TOAD: return 0.3f;
+    case CHARA_DK: return 0.5f;
+    case CHARA_YOSHI: return 0.2f;
+    case CHARA_PACMAN: return 0.5f;
+    case CHARA_MSPACMAN: return 0.5f;
+    case CHARA_BLINKY: return 0.5f;
+    case CHARA_WALUIGI: return 0.5f;
+    case CHARA_MAMETCH: return 0.5f;
+    default: return 0.0f;
+    }
+}
 typedef float Matrix4[4][4];
 typedef float Matrix3x4[3][4];
 extern void GabyouItem_BuildOrUpdateAttachTransform_p8(Matrix4 out,
@@ -989,22 +1033,7 @@ Vec offset, Vec euler, int mode, float scale)
         }
         break;
     }
-    switch (item->common.driver->chara) {
-    case CHARA_MARIO: characterScale = 1.0f; break;
-    case CHARA_LUIGI: characterScale = 1.0f; break;
-    case CHARA_WARIO: characterScale = 1.0f; break;
-    case CHARA_PEACH: characterScale = 1.0f; break;
-    case CHARA_BOWSER: characterScale = 1.0f; break;
-    case CHARA_TOAD: characterScale = 0.8f; break;
-    case CHARA_DK: characterScale = 1.0f; break;
-    case CHARA_YOSHI: characterScale = 1.0f; break;
-    case CHARA_PACMAN: characterScale = 1.0f; break;
-    case CHARA_MSPACMAN: characterScale = 1.0f; break;
-    case CHARA_BLINKY: characterScale = 1.0f; break;
-    case CHARA_WALUIGI: characterScale = 1.0f; break;
-    case CHARA_MAMETCH: characterScale = 1.0f; break;
-    default: characterScale = 0.0f; break;
-    }
+    characterScale = Item_HeldScaleForChara(item->common.driver->chara);
     item->scale = scale * characterScale;
     eulerCopy = euler;
     offsetCopy = offset;
@@ -1039,22 +1068,7 @@ int mode, float baseScale)
 
     float scale;
     if (item == 0) return;
-    switch (item->common.driver->chara) {
-    case CHARA_MARIO: characterScale = 1.0f; break;
-    case CHARA_LUIGI: characterScale = 1.0f; break;
-    case CHARA_WARIO: characterScale = 1.0f; break;
-    case CHARA_PEACH: characterScale = 1.0f; break;
-    case CHARA_BOWSER: characterScale = 1.0f; break;
-    case CHARA_TOAD: characterScale = 0.8f; break;
-    case CHARA_DK: characterScale = 1.0f; break;
-    case CHARA_YOSHI: characterScale = 1.0f; break;
-    case CHARA_PACMAN: characterScale = 1.0f; break;
-    case CHARA_MSPACMAN: characterScale = 1.0f; break;
-    case CHARA_BLINKY: characterScale = 1.0f; break;
-    case CHARA_WALUIGI: characterScale = 1.0f; break;
-    case CHARA_MAMETCH: characterScale = 1.0f; break;
-    default: characterScale = 0.0f; break;
-    }
+    characterScale = Item_HeldScaleForChara(item->common.driver->chara);
     scale = baseScale * characterScale;
     switch (mode) {
     case 0: item->scale = scale; break;
@@ -1080,22 +1094,7 @@ int mode, float baseScale)
     Matrix4_PreMultiplyRotX(rotation->x, local, local);
     Matrix4_PreMultiplyRotZ(rotation->z, local, local);
     Matrix4_PreMultiplyRotY(rotation->y, local, local);
-    switch (item->common.driver->chara) {
-    case CHARA_MARIO: height = 0.5f; break;
-    case CHARA_LUIGI: height = 0.5f; break;
-    case CHARA_WARIO: height = 0.5f; break;
-    case CHARA_PEACH: height = 0.3f; break;
-    case CHARA_BOWSER: height = 0.3f; break;
-    case CHARA_TOAD: height = 0.3f; break;
-    case CHARA_DK: height = 0.5f; break;
-    case CHARA_YOSHI: height = 0.2f; break;
-    case CHARA_PACMAN: height = 0.5f; break;
-    case CHARA_MSPACMAN: height = 0.5f; break;
-    case CHARA_BLINKY: height = 0.5f; break;
-    case CHARA_WALUIGI: height = 0.5f; break;
-    case CHARA_MAMETCH: height = 0.5f; break;
-    default: height = 0.0f; break;
-    }
+    height = Item_HeldHeightForChara(item->common.driver->chara);
     renderScale = item->scale;
     Matrix4_PreMultiplyTranslation(offset->x * renderScale, offset->y * renderScale + height, offset->z * renderScale, local, local);
     Matrix4_Multiply(work, local, work);
@@ -1134,22 +1133,7 @@ void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float 
             GabyouItem_Grow(item, 0.1f);
             break;
         }
-        switch (item->common.driver->chara) {
-        case CHARA_MARIO: factor = 1.0f; break;
-        case CHARA_LUIGI: factor = 1.0f; break;
-        case CHARA_WARIO: factor = 1.0f; break;
-        case CHARA_PEACH: factor = 1.0f; break;
-        case CHARA_BOWSER: factor = 1.0f; break;
-        case CHARA_TOAD: factor = 0.8f; break;
-        case CHARA_DK: factor = 1.0f; break;
-        case CHARA_YOSHI: factor = 1.0f; break;
-        case CHARA_PACMAN: factor = 1.0f; break;
-        case CHARA_MSPACMAN: factor = 1.0f; break;
-        case CHARA_BLINKY: factor = 1.0f; break;
-        case CHARA_WALUIGI: factor = 1.0f; break;
-        case CHARA_MAMETCH: factor = 1.0f; break;
-        default: factor = 0.0f; break;
-        }
+        factor = Item_HeldScaleForChara(item->common.driver->chara);
         item->scale = scale * factor;
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(item->common.driver));
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
@@ -1159,22 +1143,7 @@ void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float 
         handPosCopy = handPos;
         Mtx44_Translate(local, local, &handPosCopy);
         Matrix4_Identity(adjust);
-        switch (item->common.driver->chara) {
-        case CHARA_MARIO: offset = 0.5f; break;
-        case CHARA_LUIGI: offset = 0.5f; break;
-        case CHARA_WARIO: offset = 0.5f; break;
-        case CHARA_PEACH: offset = 0.3f; break;
-        case CHARA_BOWSER: offset = 0.3f; break;
-        case CHARA_TOAD: offset = 0.3f; break;
-        case CHARA_DK: offset = 0.5f; break;
-        case CHARA_YOSHI: offset = 0.2f; break;
-        case CHARA_PACMAN: offset = 0.5f; break;
-        case CHARA_MSPACMAN: offset = 0.5f; break;
-        case CHARA_BLINKY: offset = 0.5f; break;
-        case CHARA_WALUIGI: offset = 0.5f; break;
-        case CHARA_MAMETCH: offset = 0.5f; break;
-        default: offset = 0.0f; break;
-        }
+        offset = Item_HeldHeightForChara(item->common.driver->chara);
         Matrix4_PreMultiplyTranslation(0.0f, height * item->scale + offset, 0.0f, adjust, adjust);
         Matrix4_PreMultiplyRotY(yaw, adjust, adjust);
         Matrix4_Multiply(local, adjust, local);
@@ -1579,7 +1548,6 @@ void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float s
 /* ==== game/GabyouItem_BuildOrUpdateAttachTransform.c (0x800dbef8) ==== */
 #include "game/types/ItemObject.h"
 struct Accessory;
-struct ItemUseStats;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
@@ -1588,70 +1556,6 @@ struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
-static inline float Gabyou_HandHeight(KartDriver *kart)
-{
-    switch ((unsigned int)kart->chara) {
-    case CHARA_MARIO:
-        return 0.5f;
-    case CHARA_LUIGI:
-        return 0.5f;
-    case CHARA_WARIO:
-        return 0.5f;
-    case CHARA_PEACH:
-        return 0.3f;
-    case CHARA_BOWSER:
-        return 0.3f;
-    case CHARA_TOAD:
-        return 0.3f;
-    case CHARA_DK:
-        return 0.5f;
-    case CHARA_YOSHI:
-        return 0.2f;
-    case CHARA_PACMAN:
-        return 0.5f;
-    case CHARA_MSPACMAN:
-        return 0.5f;
-    case CHARA_BLINKY:
-        return 0.5f;
-    case CHARA_WALUIGI:
-        return 0.5f;
-    case CHARA_MAMETCH:
-        return 0.5f;
-    }
-    return 0.0f;
-}
-static inline float Gabyou_ClassScale(KartDriver *kart)
-{
-    switch ((unsigned int)kart->chara) {
-    case CHARA_MARIO:
-        return 1.0f;
-    case CHARA_LUIGI:
-        return 1.0f;
-    case CHARA_WARIO:
-        return 1.0f;
-    case CHARA_PEACH:
-        return 1.0f;
-    case CHARA_BOWSER:
-        return 1.0f;
-    case CHARA_TOAD:
-        return 0.8f;
-    case CHARA_DK:
-        return 1.0f;
-    case CHARA_YOSHI:
-        return 1.0f;
-    case CHARA_PACMAN:
-        return 1.0f;
-    case CHARA_MSPACMAN:
-        return 1.0f;
-    case CHARA_BLINKY:
-        return 1.0f;
-    case CHARA_WALUIGI:
-        return 1.0f;
-    case CHARA_MAMETCH:
-        return 1.0f;
-    }
-    return 0.0f;
-}
 void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     float m[4][4];
@@ -1672,7 +1576,7 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, 
     pos = s_gabyouAttachPos;
     if (kart != 0) {
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, 0xC));
-        pos.y += Gabyou_HandHeight(kart);
+        pos.y += Item_HeldHeightForChara(kart->chara);
     }
     rot = s_gabyouAttachRot;
     if (kart != 0) {
@@ -1680,7 +1584,7 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, 
     }
     scale = 1.0f;
     if (kart != 0) {
-        scale = Gabyou_ClassScale(kart);
+        scale = Item_HeldScaleForChara(kart->chara);
     }
     if (item == 0) {
         Matrix4_Identity(m);
@@ -1704,7 +1608,7 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, 
     Mtx44_Translate(mtx, mtx, &handPosCopy);
     Matrix4_Identity(sm);
     Mtx44_Scale_Uniform(item->scale, sm, sm);
-    Matrix4_PreMultiplyTranslation(0.0f, Gabyou_HandHeight(kart), 0.0f, sm, sm);
+    Matrix4_PreMultiplyTranslation(0.0f, Item_HeldHeightForChara(kart->chara), 0.0f, sm, sm);
     Matrix4_Multiply(mtx, sm, mtx);
     DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, mtx);
     if (kart != 0) {
@@ -1796,14 +1700,6 @@ float yaw, float cone, float radius)
 }
 
 /* ==== game/FinalLapCoinJump_CheckActiveForObject.c (0x800dc638) ==== */
-struct Accessory;
-struct ItemUseStats;
-struct HSD_JObj;
-struct clHitReaction;
-struct ItemEffectBus;
-struct KartHelper;
-struct clNormal3D;
-struct TireFX;
 unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
 {
     int active;

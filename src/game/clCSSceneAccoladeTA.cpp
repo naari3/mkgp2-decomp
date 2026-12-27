@@ -56,7 +56,7 @@ static const int sCourseTitleRes[2][8][2] = {
 static const float s_partX[9] = { 165.0f, 206.0f, 243.0f, 274.0f, 315.0f, 361.0f, 399.0f, 440.0f, 483.0f };
 static const short s_courseRes[8][2] = { { 0x1AB6, 0x1AB7 }, { 0x1ABA, 0x1ABB }, { 0x1AC4, 0x1AC5 }, { 0x1AC6, 0x1AC7 }, { 0x1AC8, 0x1AC9 }, { 0x1ACA, 0x1ACB }, { 0x1AB4, 0x1AB5 }, { 0x1AB8, 0x1AB9 } };
 static const float s_rowY[3] = { 244.0f, 278.0f, 312.0f };
-/* The lap and value columns, by isJapanese(). */
+/* The lap and value columns, by isEnglishVersion(). */
 static const float kLapX[2] = { 76.0f, 52.0f };
 static const float kValueX[2] = { 384.0f, 432.0f };
 
@@ -115,8 +115,8 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     }
     Draw2D_SpriteScaledAlpha(1, 320.0f, 102.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
     Draw2D_SpriteScaledAlpha(1, 320.0f, 207.0f, 1.25f, 1.0f, alpha, 0x1540, 1);
-    const float *lx = &kLapX[isJapanese()];
-    const float *vx = &kValueX[isJapanese()];
+    const float *lx = &kLapX[isEnglishVersion()];
+    const float *vx = &kValueX[isEnglishVersion()];
     if (rank >= 0) {
         if (rank < 10) {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse,
@@ -148,7 +148,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     if (g_ccClass != CCCLASS_50) {
         Saturate_Double((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
         if (rank == 0) {
-            if (isJapanese() == 1) {
+            if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse,
                             pulse, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             } else {
@@ -158,7 +158,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
                         TaRecord_GetTime_Current(0));
         } else {
-            if (isJapanese() == 1) {
+            if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f,
                             1.0f, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             } else {
@@ -179,7 +179,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
 
     rows[0].SetPos(290.0f, 178.0f);
     rows[1].SetPos(290.0f, 209.0f);
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         TextRow_AddText(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, -2.0f);
         TextRow_AddText(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, -2.0f);
     } else {

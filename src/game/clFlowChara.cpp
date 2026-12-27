@@ -38,7 +38,7 @@ struct HSD_JObj;
 
 /* ------------------------------------------------------------------ */
 /* .data 0x8049AA58..0x8049ACB0 (the last 0x20 bytes are the switch table
- * the compiler generates for clFlowChara_Update). */
+ * the compiler generates for clFlowChara::Update). */
 struct FrameParam {
     short animA;   /* 0x00 */
     short animB;   /* 0x02 */
@@ -169,7 +169,7 @@ extern "C" {
 /* ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ */
-/* clFlowChara_Update (0x801C3D48) */
+/* clFlowChara::Update (0x801C3D48) */
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
@@ -209,7 +209,7 @@ static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 }
 
 /* ------------------------------------------------------------------ */
-/* clFlowChara_Destructor (0x801C4CA4): character select flow teardown. */
+/* The clFlowChara destructor (0x801C4CA4): character select flow teardown. */
 
 #include "game/types/VObj.h"
 #include "game/MenuInput.h"
@@ -800,6 +800,6 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     while (k < 5 - *stat3) { Sprite_SetAnimParam(this->stats[2], (short)*anims, -1); ++anims; ++k; }
     this->texMgr->SetTexture(GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
     this->texMgr->SetPos(100.0f, 389.0f);
-    float spacing = isJapanese() == 0 ? -2.0f : -2.5f;
+    float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;
     this->texMgr->advance = spacing;
 }

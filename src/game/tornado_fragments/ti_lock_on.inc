@@ -89,7 +89,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         if (work->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == 2) {
+        if (self->hitState == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = ITEM_STATE_REACT;

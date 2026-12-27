@@ -13430,3 +13430,27 @@ which are now marked fakematches. Try the fable thread's two forms first
 (a small static inline that reads the count or the compared value, and the
 element pointer taken inside the loop). `python3 -I tools/byte_walks.py
 [FILE...]` lists the walks not already under a fakematch comment.
+
+### Old function names in comments (lane 2, 12-27)
+
+`python3 -I tools/stale_names.py [FILE...]` lists comments that still use a
+name docs/notes/function_renames.md has replaced, with the current one
+(mangled names shown as Class::Method). "was X.c" / "formerly" section
+markers are skipped on purpose. Lane 2's range is clean as of 12-27.
+
+### Casts of a member to its own type (lane 2, 12-27)
+
+`python3 -I tools/same_type_casts.py [FILE...]` lists `(T)x->member` where
+every declaration of `member` in include/ and src/ is already `T`. Dropping
+them kept main.dol in about 30 files on 12-27 (the item `hitState` casts and
+three more); clGame.c's `(signed char)g_backupData.cabinet` changes its
+code and is marked. The script only knows scalar types and plain member
+names, so a hit is a candidate: build and check the SHA-1.
+
+### Repeated code (lane 2, 12-27)
+
+Spelled-out copies often fold into an inline without changing the code:
+the four timer countdowns (`ItemObject_TickTimers`, `DrawEffect_TickTimers`),
+Item.c's per-character scale and height tables, SpriteHandle's GX restore,
+Teresa_Burst. RaceVoice's race-call block (two copies in
+Race_PerFrameTickAndAudio) and the DrawEffectLinks views do not fold.

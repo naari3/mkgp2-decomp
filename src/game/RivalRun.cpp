@@ -25,7 +25,7 @@ extern "C" {
 
 #include "game/MiniGame.h"
 
-/* rival driver block (built by RivalRun_RivalInit) */
+/* rival driver block (built by the RIRival constructor) */
 struct PathManager;
 class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
@@ -1408,7 +1408,7 @@ extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but inc
 #include "sysdolphin/baselib/lobj.h"
 #include "sound/SoundChannels.h"
 
-extern unsigned int g_totalLaps;
+extern int g_totalLaps;
 
 /* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
 } /* extern "C" */

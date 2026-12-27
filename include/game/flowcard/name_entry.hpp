@@ -87,7 +87,7 @@ static inline int PickCol(const KeyGroup &kg, const int &col) {
 }
 
 static inline int IsAsciiKeyboard() {
-    return isJapanese() == 0 ? 1 : 0;
+    return isEnglishVersion() == 0 ? 1 : 0;
 }
 
 struct KanaOut {
@@ -431,7 +431,7 @@ inline void NameEntry::Commit() {
     if (n >= 5) {
         DebugPrintf("NameCheck %s\n", "name_entry.hpp");
         int chr = g_characterId;
-        CopyCardWide(buf, isJapanese() == 0 ? g_defaultCharaNamesJa[chr] : g_defaultCharaNamesEn[chr], 5);
+        CopyCardWide(buf, isEnglishVersion() == 0 ? g_defaultCharaNamesJa[chr] : g_defaultCharaNamesEn[chr], 5);
         for (int i = 0; i < 5; i++) {
             name.Back();
         }

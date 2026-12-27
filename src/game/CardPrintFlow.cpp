@@ -29,7 +29,7 @@ void clRsCardT1::DrawError() {
     TextManager text;
     text.SetAlign(1);
     text.font = 1;
-    text.advance = (-2.0f);
+    text.advance = -2.0f;
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
     text.SetTexture(GetTextureByIdAndLang(153, -1));

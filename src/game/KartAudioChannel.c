@@ -285,7 +285,7 @@ void SoundObj_PlaySE(KartAudioChannel *self, int ofs)
 
     if (self->voicesOn != 0) {
         se = ofs + kCharVoiceSeBase[self->charId];
-        if (isJapanese() == 1 && self->charId == CHARA_BLINKY && ofs == 0) {
+        if (isEnglishVersion() == 1 && self->charId == CHARA_BLINKY && ofs == 0) {
             se = 0x1BF;
         }
         SoundObj_PlaySE_Direct(self, se);

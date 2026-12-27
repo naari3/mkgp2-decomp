@@ -102,7 +102,7 @@ inline ModelPair::ModelPair(int n) : id(n) {
     }
 }
 inline ModelBank::ModelBank() {
-    DebugPrintf("clCharSelTank _ct\012");
+    DebugPrintf("clCharSelTank _ct\n");
     for (int i = 0; i < 13; i++) pairs[i] = new ModelPair(i);
 }
 extern "C" ModelBank *g_modelBank;

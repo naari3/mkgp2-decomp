@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -390,8 +391,5 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
         pos = item->position;
         SpriteSlot_SetTransform(&item->sprite, &pos, &rotation, item->scale);
     }
-    if (state->timers[0]) state->timers[0]--;
-    if (state->timers[1]) state->timers[1]--;
-    if (state->timers[2]) state->timers[2]--;
-    if (state->timers[3]) state->timers[3]--;
+    ItemObject_TickTimers(state->timers);
 }

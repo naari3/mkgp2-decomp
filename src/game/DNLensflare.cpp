@@ -18,8 +18,6 @@
 
 struct KartDriver;
 
-extern "C" {
-}
 
 /* The area where the four flares are not drawn: x and z maxima, then the
  * minima ({xMax, zMax, xMin, zMin}). */

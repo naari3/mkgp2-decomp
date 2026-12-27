@@ -2,7 +2,7 @@ extern "C" {
 #include "game/types/text_word.h"
 #include "game/TextRenderer_Draw.h"
 /* --- owned .rodata 0x803134C0..0x80313648 (tools/own_data.py) --- */
-/* [error code - 1][isJapanese() == 0 ? Japanese : English][line] */
+/* [error code - 1][isEnglishVersion() == 0 ? Japanese : English][line] */
 const char *const g_printerErrorLabels[6][2][2] = {
     { { "リーダライタの接続を確認してください", "E５１" }, { "Please confirm card R/W connections.", "E５１" } },
     { { "データを正しく保存できませんでした", "E５２" }, { "Data save failure", "E５２" } },
@@ -30,7 +30,7 @@ const char *const g_printerErrorLabels[6][2][2] = {
 #include "game/BootDispatcher.h"
 
 extern "C" {
-extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isJapanese][line] */
+extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isEnglishVersion][line] */
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
@@ -68,10 +68,10 @@ extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
 
     if (code != PRINTERSTAT_OK) {
         code--;
-        x = (24 - strlen(g_printerErrorLabels[code][isJapanese()][0])) * 4 + 232;
-        label = g_printerErrorLabels[code][isJapanese()][0];
+        x = (24 - strlen(g_printerErrorLabels[code][isEnglishVersion()][0])) * 4 + 232;
+        label = g_printerErrorLabels[code][isEnglishVersion()][0];
         TexMgr_DrawText_Format_Variant4(0, x, 200.0f, "%s", label);
-        TexMgr_DrawText_Format_Variant4(0, 308.0f, 296.0f, "%s", g_printerErrorLabels[code][isJapanese()][1]);
+        TexMgr_DrawText_Format_Variant4(0, 308.0f, 296.0f, "%s", g_printerErrorLabels[code][isEnglishVersion()][1]);
     }
 }
 

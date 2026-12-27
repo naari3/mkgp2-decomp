@@ -230,7 +230,7 @@ void FlowPanel::Draw() {
 }
 
 /* The panel texts of each layout, Japanese and English
- * (clFlowKart_SetupTextLayout picks one by isJapanese()). */
+ * (clFlowKart_SetupTextLayout picks one by isEnglishVersion()). */
 static const FlowPanelEntry sPanelTextsJP[32] = {
     {{0x1AEB, 0x1D04}, {" ", "基本アイテム　ゲット！", " "}, 0, 0},
     {{0x1AEB, 0x1D04}, {" ", "ゴールドアイテム　ゲット！", " "}, 0, 0},
@@ -317,12 +317,12 @@ extern "C" FlowPanelEntry *g_flowPanelTexts[2] = {
 };
 extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 {
-    if (self->Open(&g_flowPanelTexts[isJapanese()][kind]) == 1) {
+    if (self->Open(&g_flowPanelTexts[isEnglishVersion()][kind]) == 1) {
         self->layout = kind;
     } else {
         self->nextLayout = kind;
     }
-    if (isJapanese() == 1 && self->layout == FLOWMSG_RENEW_DUE) {
+    if (isEnglishVersion() == 1 && self->layout == FLOWMSG_RENEW_DUE) {
         FKPosition p;
         p = g_flowKartPositions[0] + g_flowKartPositions[4];
         self->texts[0]->SetPos(p.x - 10.0f, p.y);
@@ -375,7 +375,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         FKPlaceText(this->texts[2], p);
     }
     float scale;
-    if (isJapanese() == 0) scale = 0.9f; else scale = 0.75f;
+    if (isEnglishVersion() == 0) scale = 0.9f; else scale = 0.75f;
     for (i = 0; i < 3; ++i) {
         this->texts[i]->SetScale(scale, scale);
         this->texts[i]->ApplyAlign();
@@ -490,7 +490,7 @@ void FlowPanel::SetText(const char *text, int idx) {
 void FlowPanel_GetTextStyle(float &advance, float &scale) {
     scale = 0.9f;
     advance = -4.0f;
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         advance = -2.3f;
         scale = 0.75f;
     }

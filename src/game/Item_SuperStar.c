@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/DrawEffect.h"
@@ -169,9 +170,6 @@ void Item_Tick_SuperStar(ItemObject *self)
             Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
-    if (sub->timers[0]) (sub->timers[0])--;
-    if (sub->timers[1]) (sub->timers[1])--;
-    if (sub->timers[2]) (sub->timers[2])--;
-    if (sub->timers[3]) (sub->timers[3])--;
+    ItemObject_TickTimers(sub->timers);
 }
 

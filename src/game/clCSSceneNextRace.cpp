@@ -62,6 +62,9 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     }
     virtual ~clCSPartsYNWindowNR();
+    /* fakematch (goto): both presses jump to the closing code after the
+     * timer branch. Moving it into an inline member changes the code.
+     * natural: `return Finish();` with the closing code in bool Finish() */
     virtual bool IsReady() {
     int oldCredits = credits;
     credits = CreditMgr_GetCreditCount(1);
@@ -126,7 +129,7 @@ finish:
     virtual void DrawExtra() {
     DrawSprite(0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     if (credits > 0) {
-        if (isJapanese() == 1) {
+        if (isEnglishVersion() == 1) {
             if (changed) {
                 LABEL(this, 0, "Please insert", 46.0f);
                 COUNT_LABEL(this, "　　more %d coin(s)", 76.0f);
@@ -152,7 +155,7 @@ finish:
             }
         }
     } else {
-        if (isJapanese() == 1) {
+        if (isEnglishVersion() == 1) {
             if (credits < 0) {
                 LABEL(this, 0, "Step on gas pedal", 46.0f);
                 LABEL(this, 0, "　　　　　　to start", 76.0f);

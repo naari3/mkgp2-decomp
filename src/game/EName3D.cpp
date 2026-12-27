@@ -131,7 +131,7 @@ clEName3D::clEName3D(KartDriver *k, int p) {
     list = TextRenderer_GetInstance();
     int chara = k->chara;
     const char *name;
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         name = kNamesJ[chara];
     } else {
         name = kNamesE[chara];

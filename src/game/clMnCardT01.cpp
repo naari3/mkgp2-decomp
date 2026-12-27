@@ -16,7 +16,7 @@ extern "C" {
 
 #include "game/CardSave_Tick.h"
 #include "game/Sci2CardRW.h"
-int CardErr_CheckSaveAlt(int);
+#include "game/clCardErrCheck.h"
 #include "game/CreditMgr.h"
 #include "game/clMnPopup.h"
 #include "game/ContinueScene.h"
@@ -71,7 +71,7 @@ clMnCardT01::clMnCardT01(int id)
     texts[0].SetPos(116.0f, 92.0f);
     texts[1].SetPos(116.0f, 116.0f);
     texts[2].SetPos(116.0f, 140.0f);
-    jp = isJapanese() != 0;
+    jp = isEnglishVersion() != 0;
     texts[0].SetTexture(g_noCardWarningText[jp][0]);
     texts[1].SetTexture(g_noCardWarningText[jp][1]);
     texts[2].SetTexture(g_noCardWarningText[jp][2]);
@@ -102,10 +102,7 @@ clMnCardT01::~clMnCardT01() {
     delete[] texts;
     CreditMgr_SetActiveSlot(0);
     CreditHud_SetActiveSlot(0);
-    {
-        clButtonLamp *mgr = clButtonLamp_GetInstance();
-        mgr->mode[0] = 0;
-    }
+    ButtonLamp_SetMode(LAMP_OFF);
 }
 
 extern "C" clMnCardT01 *clMnCardT01_Create(int id) {
@@ -198,9 +195,8 @@ void clMnCardT01::Update() {
     if (input->held == 1) this->lightTimer = 10;
     if (this->lightTimer > 0) {
         this->lightTimer--;
-        clButtonLamp *m = clButtonLamp_GetInstance();
-        m->mode[0] = 4;
-    } else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 1; }
+        ButtonLamp_SetMode(LAMP_FLICKER);
+    } else ButtonLamp_SetMode(LAMP_ON);
     switch (this->state) {
     case STATE_CLOSED: break;
     case STATE_OPEN:

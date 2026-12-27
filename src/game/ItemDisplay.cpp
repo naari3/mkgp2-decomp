@@ -53,7 +53,7 @@ void ItemDisplay::Start(int item) {
     }
     currentItemId = item;
     pendingItemId = -1;
-    Sprite_SetPos(sprite, (-26.0f), 45.0f);
+    Sprite_SetPos(sprite, -26.0f, 45.0f);
     sprite->layer = styleId;
 }
 

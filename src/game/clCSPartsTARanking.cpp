@@ -152,7 +152,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0),
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         float x = xs[7];
         for (int i = 0; i < 0x16; i++) {
             xs[7 + i] = x;
@@ -168,7 +168,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f),
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         float x = xs[7];
         for (int i = 0; i < 0x16; i++) {
             xs[7 + i] = x;
@@ -187,7 +187,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f),
  * are guesses. */
 extern "C++" void clCSPartsTARanking::AdjustColumns()
 {
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         float x = xs[7];
         for (int i = 0; i < 0x16; i++) {
             xs[7 + i] = x;

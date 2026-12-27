@@ -125,6 +125,10 @@ void DrawEffect_SmokePuff_Update(DrawEffect *self)
  * (spawned on the first tick) and keeps each one pushed a fixed distance
  * from the parent along the camera->parent direction. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
 {
     DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);

@@ -85,7 +85,10 @@ clMnCardT0::~clMnCardT0() {
     ReleaseResource(0x734);
     ReleaseResource(0x730);
 }
-void clMnCardT0::Start() { clMnCardT0 *self = this;
+/* Start reads the members through `self`: with `this->` the function
+ * comes out longer. */
+void clMnCardT0::Start() {
+    clMnCardT0 *self = this;
 
     int mode;
     clMnTaskInterface *p;
@@ -142,95 +145,95 @@ inline void clMnCardT0::Close() {
     state = STATE_CLOSING;
 }
 
-void clMnCardT0::Advance() { clMnCardT0 *self = this;
+void clMnCardT0::Advance() {
 
     int mode;
-    clMnTaskInterface *p = self->seq->Find(TASK_READ);
-    if (p) self->result = dynamic_cast<clMnCardT00 *>(p)->cursor;
+    clMnTaskInterface *p = this->seq->Find(TASK_READ);
+    if (p) this->result = dynamic_cast<clMnCardT00 *>(p)->cursor;
     int n = 0;
     if (p) n = dynamic_cast<clMnCardT00 *>(p)->timer;
-    clMnTaskInterface *o = self->seq->Find(TASK_TIMER);
+    clMnTaskInterface *o = this->seq->Find(TASK_TIMER);
     if (o) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(o), n);
     if (!p) {
         mode = clMnSetting_GetInstance()->mode;
-        if (self->result == 0) {
+        if (this->result == 0) {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-                if (mode == GAMEMODE_VS) self->state = STATE_CLOSE;
+                if (mode == GAMEMODE_VS) this->state = STATE_CLOSE;
                 else {
-                    FlowSceneList *list = self->seq.get();
+                    FlowSceneList *list = this->seq.get();
                     list->Add(new clMnCardT02(0, TASK_RENEW), 0);
                     clMnLabel_Select(0x10);
-                    self->state = STATE_RENEW;
+                    this->state = STATE_RENEW;
                 }
-            } else self->state = STATE_CLOSE;
-        } else if (mode == GAMEMODE_VS) self->state = STATE_CLOSE;
+            } else this->state = STATE_CLOSE;
+        } else if (mode == GAMEMODE_VS) this->state = STATE_CLOSE;
         else if (Sci2Card_GetReceiptTestFlag()) {
-            self->fade->Set(0, 0x78, 0x78);
+            this->fade->Set(0, 0x78, 0x78);
             MsgPopup_Open(POPUP_NO_NEW_CARDS);
-            self->state = STATE_NOTICE;
+            this->state = STATE_NOTICE;
         } else {
-            FlowSceneList *list = self->seq.get();
+            FlowSceneList *list = this->seq.get();
             list->Add((clMnTaskInterface *)clMnCardT01_Create(TASK_SAVE), 0);
-            self->state = STATE_SAVE;
+            this->state = STATE_SAVE;
             clMnLabel_Select(0x11);
         }
     }
 }
 
-void clMnCardT0::Update() { clMnCardT0 *self = this;
+void clMnCardT0::Update() {
 
     int saveTimer;
     clMnTaskInterface *saveTask;
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    switch (self->state) {
+    switch (this->state) {
     case STATE_OPEN: Start(); break;
     case STATE_NOTICE:
-        if (input->IsPressed(g_mnProceedButtons[0])) { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 0; }
-        else { clButtonLamp *m = clButtonLamp_GetInstance(); m->mode[0] = 1; }
-        self->fade->Step();
-        if (input->IsPressed(g_mnProceedButtons[0]) || self->fade->frame >= self->fade->duration) {
+        if (input->IsPressed(g_mnProceedButtons[0])) ButtonLamp_SetMode(LAMP_OFF);
+        else ButtonLamp_SetMode(LAMP_ON);
+        this->fade->Step();
+        if (input->IsPressed(g_mnProceedButtons[0]) || this->fade->frame >= this->fade->duration) {
             MsgPopup_Close();
-            self->state = STATE_CLOSE;
+            this->state = STATE_CLOSE;
         }
         break;
     case STATE_FADE_IN:
-        self->fade->Step();
-        if (self->fade->frame >= self->fade->duration) {
-            self->fade->Set(0, 0, 1);
-            if (self->seq->Find(TASK_RENEW)) {
-                self->state = STATE_RENEW;
+        this->fade->Step();
+        if (this->fade->frame >= this->fade->duration) {
+            this->fade->Set(0, 0, 1);
+            if (this->seq->Find(TASK_RENEW)) {
+                this->state = STATE_RENEW;
                 clMnLabel_Select(0x10);
-            } else { self->state = STATE_READ; clMnLabel_Select(0x12); }
+            } else { this->state = STATE_READ; clMnLabel_Select(0x12); }
         }
         break;
     case STATE_READ: Advance(); break;
     case STATE_SAVE: {
-        saveTask = self->seq->Find(TASK_SAVE);
-        if (saveTask) self->result = dynamic_cast<clMnCardT01 *>(saveTask)->cursor;
+        saveTask = this->seq->Find(TASK_SAVE);
+        if (saveTask) this->result = dynamic_cast<clMnCardT01 *>(saveTask)->cursor;
         saveTimer = 0;
         if (saveTask) saveTimer = dynamic_cast<clMnCardT01 *>(saveTask)->timer;
-        clMnTaskInterface *q = self->seq->Find(TASK_TIMER);
+        clMnTaskInterface *q = this->seq->Find(TASK_TIMER);
         if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), saveTimer);
-        if (!saveTask) self->state = STATE_CLOSE;
+        if (!saveTask) this->state = STATE_CLOSE;
         break;
     }
     case STATE_RENEW: {
         int n;
-        clMnTaskInterface *p = self->seq->Find(TASK_RENEW);
-        if (p) self->result = dynamic_cast<clMnCardT02 *>(p)->cursor;
+        clMnTaskInterface *p = this->seq->Find(TASK_RENEW);
+        if (p) this->result = dynamic_cast<clMnCardT02 *>(p)->cursor;
         n = 0;
         if (p) n = dynamic_cast<clMnCardT02 *>(p)->timer;
-        clMnTaskInterface *q = self->seq->Find(TASK_TIMER);
+        clMnTaskInterface *q = this->seq->Find(TASK_TIMER);
         if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), n);
-        if (!p) self->state = STATE_CLOSE;
+        if (!p) this->state = STATE_CLOSE;
         break;
     }
     case STATE_CLOSE: Close(); break;
     case STATE_CLOSING:
-        if (self->seq->Count() <= 0 && MsgPopup_GetCurrent() == -1) { self->finishState = 1; self->state = STATE_DONE; }
+        if (this->seq->Count() <= 0 && MsgPopup_GetCurrent() == -1) { this->finishState = 1; this->state = STATE_DONE; }
         break;
     }
-    self->seq->Update();
+    this->seq->Update();
 }
 
 void clMnCardT0::Draw() { seq->Draw(); }

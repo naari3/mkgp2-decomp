@@ -161,29 +161,21 @@ static inline void KartFx_Release(DrawEffect **effect, int finished)
     *effect = 0;
 }
 
-typedef struct TrailPair {
-    DrawEffect *a;
-    DrawEffect *pad;
-    DrawEffect *b;
-} TrailPair;
-
-/* Releases the chain indicator slots as three pairs (chain[0][i] and the
- * word two slots on). The code addresses them from a view of the state one
- * word further on (fx + 4, kept in a register), so chain[0][-1..1] of that
- * view are fx->chain[0][0], [0][1] and [1][0]. */
-static inline void ReleaseTrailGroup(KartFxState *view)
+/* Releases the chain indicator slots as three pairs: each slot of the
+ * flat chain array with the one two slots on. */
+static inline void ReleaseTrailGroup(KartFxState *fx)
 {
     int i;
-    for (i = -1; i < 2; i++) {
-        TrailPair *t = (TrailPair *)&view->chain[0][i];
-        if (t->a != 0) {
-            t->a->finished = 2;
+    for (i = 0; i < 3; i++) {
+        DrawEffect **pair = &fx->chain[0][i];
+        if (pair[0] != 0) {
+            pair[0]->finished = 2;
         }
-        if (t->b != 0) {
-            t->b->finished = 2;
+        if (pair[2] != 0) {
+            pair[2]->finished = 2;
         }
-        t->a = 0;
-        t->b = 0;
+        pair[0] = 0;
+        pair[2] = 0;
     }
 }
 
@@ -325,6 +317,10 @@ extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
 
 
+/* fakematch (cast): the walker steps one word at a time through a view
+ * whose children[0] is the slot. Indexing, or a DrawEffect ** walker,
+ * changes the code.
+ * natural: `DrawEffect_FreeAndClear(&payload->children[i]);` */
 static inline void FreeBoostChildren(DrawEffectLinks *payload) {
     int i;
     DrawEffectLinks *walker = payload;
@@ -1112,6 +1108,10 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
  * child effects (resources 0x5C-0x5E) pinned to a kart hand joint; each
  * child's scale/alpha follow a 3-key curve over the timer. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 {
     DrawEffectLinks *ext;
@@ -1741,6 +1741,10 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
  * fades the chain out.
  */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectItemChainIndicator_Tick(DrawEffect *self)
 {
     DrawEffectLinks *c = (DrawEffectLinks *)&self->target;
@@ -1926,6 +1930,10 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
 }
 
 /* children[0] is the effect both flames follow; [1] and [2] are the flames. */
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self)
 {
     DrawEffectLinks *links = (DrawEffectLinks *)(&self->target);
@@ -2536,7 +2544,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     Vec slide;
     KartFxState *payload;
 
-    payload = (KartFxState *)&self->children[0]->target;
+    payload = KartFx_StateOf(self->children[0]);
 
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
 
@@ -2901,6 +2909,9 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     DrawEffect_UpdateSlotRotScale(e);
     if(FinalLapCoinJump_CheckActiveForObject(e->driver)) e->slot.active|=2;
     else e->slot.active&=~2;
+    /* fakematch (cast): a byte cursor walks e->children[1..4]; indexing
+     * changes the code.
+     * natural: `e->children[i]` in place of `cursor->child` */
     cursor=(BurnChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(BurnChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
@@ -2936,10 +2947,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
             }
         } else SoundMgr_PlaySE_WithChannel(0xA3,e->pos,e->flags[1]);
     }
-    if(e->timers[0]) --e->timers[0];
-    if(e->timers[1]) --e->timers[1];
-    if(e->timers[2]) --e->timers[2];
-    if(e->timers[3]) --e->timers[3];
+    DrawEffect_TickTimers(e->timers);
 }
 
 const Vec g_driftSparkColors[7] = {
@@ -3528,6 +3536,10 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     int childIndex;
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
@@ -4107,6 +4119,9 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
 
 const PhaseTable g_wheelSpawnPhases = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
 
+/* fakematch (cast): the same register-kept view of &self->target as the
+ * DrawEffectLinks users, as a WheelPairState (not tried without it).
+ * natural: `self->children[i]` without the view */
 void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
 {
     WheelPairState *d = (WheelPairState *)(&self->target);
@@ -5148,7 +5163,7 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     if (self == 0) {
         return;
     }
-    fx = (KartFxState *)&self->target;
+    fx = KartFx_StateOf(self);
     KartFx_Release(&fx->horn, 1);
     KartFx_Release(&fx->drift, 1);
     KartFx_Release(&fx->streak, 1);
@@ -5162,7 +5177,7 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     KartFx_Release(&fx->effect88, 1);
     KartFx_Release(&fx->burnoutA, 1);
     KartFx_Release(&fx->burnoutB, 1);
-    ReleaseTrailGroup((KartFxState *)((unsigned char *)fx + 4));
+    ReleaseTrailGroup(fx);
     KartFx_Release(&fx->flamePair, 1);
     KartFx_Release(&fx->starAura, 1);
     KartFx_Release(&fx->chargeTrail, 1);
@@ -5181,36 +5196,36 @@ void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right
 {
     if (self != 0) {
         left += right;
-        ((KartFxState *)&self->target)->charge = left / 2.0f;
+        KartFx_StateOf(self)->charge = left / 2.0f;
     }
 }
 
 void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->state[0] = left;
-        ((KartFxState *)&self->target)->state[1] = right;
+        KartFx_StateOf(self)->state[0] = left;
+        KartFx_StateOf(self)->state[1] = right;
     }
 }
 
 void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->auxAccel = value;
+        KartFx_StateOf(self)->auxAccel = value;
     }
 }
 
 void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->active = value;
+        KartFx_StateOf(self)->active = value;
     }
 }
 
 void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value)
 {
     if (self != 0) {
-        ((KartFxState *)&self->target)->strength = value;
+        KartFx_StateOf(self)->strength = value;
     }
 }
 
@@ -5230,7 +5245,7 @@ void KartFx_MasterTick(DrawEffect *self)
     DrawEffect *eff;
     int enabled;
 
-    fx = (KartFxState *)&self->target;
+    fx = KartFx_StateOf(self);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         Mtx44_GetTranslation_RowMajor(&fx->prevRoot, KartDriver_GetKartRootMtx(fx->kart));

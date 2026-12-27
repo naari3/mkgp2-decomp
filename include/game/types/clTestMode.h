@@ -12,7 +12,7 @@ struct DisplayContext;
  * full menu (OpenFullServiceMenu). C++ only. */
 class clTestMode : public clJobRunner {
 public:
-    int isJapaneseFlag;
+    int isEnglishFlag;
     int blinkTimer;
     int clockTimer;
     int pageId;

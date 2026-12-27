@@ -257,7 +257,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         Item_HomingScanAndSteer(self, 0, 1);
         self->rotation.y = BuildOrientationFromYaw(0.17453289f + self->rotation.y);
         Item_DecayVelocityScalar(self, 5.0f);
-        if ((signed char)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             Item_ApplyHitImpulse(self);
@@ -415,7 +415,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
-        if ((signed char)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             ItemTracker_ReleaseLock(self);
             Dossun_Kick(self, w);
         }
@@ -483,9 +483,6 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         }
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }
-    if (w->timers[0] != 0) w->timers[0]--;
-    if (w->timers[1] != 0) w->timers[1]--;
-    if (w->timers[2] != 0) w->timers[2]--;
-    if (w->timers[3] != 0) w->timers[3]--;
+    DrawEffect_TickTimers(w->timers);
 }
 

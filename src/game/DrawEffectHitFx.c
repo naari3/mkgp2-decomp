@@ -69,6 +69,10 @@ void Effect_Cluster16_Update(DrawEffect *effect);
 /* ---- Effect_Cluster16_Update (0x800C6074) ---- */
 /* A trail of sixteen sprites that follow one another. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_Cluster16_Update(DrawEffect *effect) {
     int i;
     int shift;
@@ -174,6 +178,10 @@ void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec position, float s
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     int freeIndex;
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -215,6 +223,10 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha) {
     if (effect) {
         DrawEffectLinks *group;

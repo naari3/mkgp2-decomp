@@ -114,7 +114,7 @@ extern "C" {
 void *SceneCache_AcquireModel(class SprScene *set, int id);
 void *SceneCache_AcquireACamera(class SprScene *set, int id);
 #include "triforce/amsys.h"
-int isJapanese(void);
+int isEnglishVersion(void);
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "sysdolphin/baselib/state.h"
@@ -537,7 +537,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
         t = 0.0f;
         scroll = 0.0f;
         alpha = 0.0f;
-        japanese = isJapanese();
+        japanese = isEnglishVersion();
         noCam = 0;
         cam = 0;
         if (VBlankValue_Get()) {
@@ -845,7 +845,7 @@ public:
         state = 0;
         t = 0.0f;
         palette = 0;
-        if (isJapanese() == 1) {
+        if (isEnglishVersion() == 1) {
             TEXLoadPalette_Retry(&palette, (char *)"e_at_sp_nintendo.tpl");
         } else {
             TEXLoadPalette_Retry(&palette, (char *)"at_sp_nintendo_j.tpl");
@@ -876,7 +876,7 @@ public:
         state = 0;
         t = 0.0f;
         palette = 0;
-        if (isJapanese() == 1) {
+        if (isEnglishVersion() == 1) {
             TEXLoadPalette_Retry(&palette, (char *)"e_at_sp_namco.tpl");
         } else {
             TEXLoadPalette_Retry(&palette, (char *)"at_sp_namco.tpl");
@@ -1100,7 +1100,7 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     if (db != 0) {
         const char *name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
-            if (isJapanese() == 1) {
+            if (isEnglishVersion() == 1) {
                 Draw2D_TextF1Scaled(0, x, y, 0.9f, 1.0f, name);
             } else {
                 Draw2D_TextF1Scaled(0, x, y, 0.8f, 1.0f, name);
@@ -2249,7 +2249,7 @@ inline void clCSPartsRanking::Update() {
     Draw2D_Sprite(0, 576.0f, 240.0f, idR, 0);
     Draw2D_Sprite(0, 320.0f, 45.0f, 0x865, 0);
     Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + 0x76C, 0);
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK　RANKING");
     } else {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "タイムアタック　ランキング");
@@ -2275,7 +2275,7 @@ inline void clCSPartsRanking::Update() {
     if (db != 0) {
         name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
-            if (isJapanese() == 1) {
+            if (isEnglishVersion() == 1) {
                 Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.9f, 1.0f, name);
             } else {
                 Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.8f, 1.0f, name);
@@ -2885,7 +2885,7 @@ void clCSPartsSales2::Draw() {
             SpriteAnim_Draw((Sprite *)this->sprites[i]);
         }
     }
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         if (this->mode == 4) {
             if (this->timer >= 0xD2) {
                 float a;
@@ -3206,7 +3206,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     t = 0.0f;
     scroll = 0.0f;
     alpha = 1.0f;
-    mode = isJapanese();
+    mode = isEnglishVersion();
     if (!VBlankValue_Get()) {
         NamCamCapture *c;
         logo = 0;
@@ -3699,7 +3699,7 @@ inline clCSPartsSales::clCSPartsSales(int a)
     if ((unsigned char)a == 0) {
         bgmOn = 1;
     }
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         if (Backup_IsCardRwAvailable() == 1) {
             tracks = (CourseSprTrack *)kSprTracksJpCard;
         } else {
@@ -3839,7 +3839,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     state = 0;
     t = 0.0f;
     alpha = 0.0f;
-    mode = isJapanese();
+    mode = isEnglishVersion();
     phase = 0;
     phaseT = 0.0f;
     blink = 0.0f;

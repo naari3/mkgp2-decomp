@@ -78,15 +78,6 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 
 #include "game/JObjInline.h"
 
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (!jobj) {
-        return;
-    }
-    if (HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-}
-
 static inline void JObjSetMtxDirty(HSD_JObj *jobj) {
     if (jobj && !HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetMtxDirtySub(jobj);
@@ -430,9 +421,6 @@ clCSPartsPlatform::~clCSPartsPlatform() {
         }
     }
 }
-
-static inline int SlotMode(int slot) { return slot < 3 ? slot : -1; }
-static inline int SlotMode2(int slot) { int m = -1; if (slot < 3) m = slot; return m; }
 
 unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     float scale;

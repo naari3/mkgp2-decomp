@@ -14,8 +14,7 @@ int g_cardT02WaitStep;
 #include "game/clMnPopup.h"
 #include "game/Sci2CardRW.h"
 #include "game/CardSave_Tick.h"
-int CardErr_CheckSave(int);
-int CardErr_CheckEject(int);
+#include "game/clCardErrCheck.h"
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
@@ -39,7 +38,7 @@ clMnCardT02::clMnCardT02(int mode_, int id) : clMnCardT0Interface(id) {
     lightTimer = 0;
     state = STATE_INTRO;
     subState = STEP_EJECT_START;
-    timer = 0x4B1;
+    timer = 1201;
     CreditMgr_SetActiveSlot(slot);
 }
 
@@ -214,13 +213,13 @@ void clMnCardT02::Save() {
 void clMnCardT02::Update() {
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->state;
-    if (state != 1 && state != 8) {
+    if (state != STATE_INTRO_WAIT && state != STATE_EJECT) {
         if (input->IsPressed(g_mnProceedButtons[0])) this->lightTimer = 10;
         if (this->lightTimer > 0) {
             --this->lightTimer;
-            { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 4; }
+            ButtonLamp_SetMode(LAMP_FLICKER);
         } else {
-            { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
+            ButtonLamp_SetMode(LAMP_ON);
         }
     }
     switch (state) {
@@ -247,8 +246,8 @@ void clMnCardT02::Update() {
         this->state = STATE_INTRO_WAIT;
         break;
     case STATE_INTRO_WAIT:
-        if (input->IsPressed(g_mnProceedButtons[0])) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
-        else { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
+        if (input->IsPressed(g_mnProceedButtons[0])) ButtonLamp_SetMode(LAMP_OFF);
+        else ButtonLamp_SetMode(LAMP_ON);
         this->fader->Step();
         if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
             if (Sci2Card_GetReceiptTestFlag()) {
@@ -263,8 +262,8 @@ void clMnCardT02::Update() {
         }
         break;
     case STATE_RECEIPT_NOTICE:
-        if (input->IsPressed(g_mnProceedButtons[0])) { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
-        else { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 1; }
+        if (input->IsPressed(g_mnProceedButtons[0])) ButtonLamp_SetMode(LAMP_OFF);
+        else ButtonLamp_SetMode(LAMP_ON);
         this->fader->Step();
         if (this->waitTimer != 0) --this->waitTimer;
         else if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons[0])) {
@@ -280,10 +279,10 @@ void clMnCardT02::Update() {
     case STATE_OPEN_CHOICE:
         if (MsgPopup_GetCurrent() == -1) {
             if (g_currentSceneState < 44) {
-                if (this->slot == 3) YesNo_Open(10, 1);
+                if (this->slot == CREDIT_SLOT_CARD_RENEW) YesNo_Open(10, 1);
                 else YesNo_Open(12, 1);
             } else {
-                if (this->slot == 3) YesNo_Open(2, 1);
+                if (this->slot == CREDIT_SLOT_CARD_RENEW) YesNo_Open(2, 1);
                 else YesNo_Open(11, 1);
             }
             this->fader->Set(0, 30, 30);
@@ -322,7 +321,7 @@ void clMnCardT02::Update() {
         }
         break;
     case STATE_EJECT:
-        { clButtonLamp *lamp = clButtonLamp_GetInstance(); lamp->mode[0] = 0; }
+        ButtonLamp_SetMode(LAMP_OFF);
         Eject();
         break;
     case STATE_SAVE:

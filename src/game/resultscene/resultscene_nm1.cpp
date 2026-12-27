@@ -89,7 +89,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     texts[0]->color = 0xFFFFFF00;
     texts[0]->font = 1;
     texts[0]->SetAlign(1);
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         texts[0]->SetScale(0.9f, 0.9f);
         texts[0]->advance = -2.0f;
     }
@@ -99,7 +99,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     texts[1]->color = 0xFFFFFF00;
     texts[1]->SetAlign(1);
     texts[1]->advance = -1.0f;
-    if (!isJapanese()) texts[1]->SetPos(355.0f, 191.0f);
+    if (!isEnglishVersion()) texts[1]->SetPos(355.0f, 191.0f);
     else texts[1]->SetPos(370.0f, 191.0f);
     texts[1]->ApplyAlign();
     PreloadResource(0x152c);

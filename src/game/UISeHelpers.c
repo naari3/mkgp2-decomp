@@ -48,7 +48,7 @@ void UiSE_NamCamDone(void) {
 
 void UiSE_TimeVoice(int time) {
     if (time == 300) {
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             SoundMgr_Play(0x12);
         } else {
             SoundMgr_Play(0x11);

@@ -51,7 +51,7 @@ int clFlashViewer::Update() {
                 if ((animation += 10) >= 0x1EC) animation -= 0x1EC;
                 changed = 1;
                 repeat = 10;
-            } else if (in->GetSteering() <= (-0.5f)) {
+            } else if (in->GetSteering() <= -0.5f) {
                 if ((animation -= 10) < 0) animation += 0x1EC;
                 changed = 1;
                 repeat = 10;
@@ -71,7 +71,7 @@ int clFlashViewer::Update() {
                 if ((++animation) >= 0x1EC) animation -= 0x1EC;
                 changed = 1;
                 repeat = 10;
-            } else if (in->GetSteering() <= (-0.5f)) {
+            } else if (in->GetSteering() <= -0.5f) {
                 if ((--animation) < 0) animation += 0x1EC;
                 changed = 1;
                 repeat = 10;

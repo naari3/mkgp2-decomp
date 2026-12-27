@@ -183,7 +183,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((signed char)self->hitState == ITEMHIT_HIT) {
+    if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
         if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);

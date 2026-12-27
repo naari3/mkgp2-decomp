@@ -7,7 +7,7 @@
 #include "game/types/KeyGroup.h"
 
 /* The default card names, per character: katakana for this build, then the
- * full-width Latin ones isJapanese() picks elsewhere. */
+ * full-width Latin ones isEnglishVersion() picks elsewhere. */
 static const unsigned short *g_defaultCharaNamesJa[13] = {
     (const unsigned short *)"マリオ",
     (const unsigned short *)"ルイージ",

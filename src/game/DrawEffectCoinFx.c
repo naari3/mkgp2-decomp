@@ -90,6 +90,10 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect);
 void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float scale,float alpha);
 void CoinJumpFx_SpawnSlots(DrawEffect *effect);
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
     int i,j;
     DrawEffectLinks *group=(DrawEffectLinks *)&effect->target;
@@ -143,6 +147,10 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
 
 /* Spawns the sprites CoinJumpFx_UpdateParticleGrid places. */
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float scale,float alpha) {
     if(effect) {
         float particleScale=1.8f*scale;
@@ -252,12 +260,13 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx,matrix);
  if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
  else effect->slot.visible=1;
- if(effect->timers[0]) --effect->timers[0];
- if(effect->timers[1]) --effect->timers[1];
- if(effect->timers[2]) --effect->timers[2];
- if(effect->timers[3]) --effect->timers[3];
+ DrawEffect_TickTimers(effect->timers);
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
     int i;
     DrawEffectLinks *group=(DrawEffectLinks *)&effect->target;
@@ -357,6 +366,10 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     int i;
@@ -392,6 +405,10 @@ void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, const Vec *position, float scale, float alpha) {
     if (effect) {
         DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -509,6 +526,10 @@ void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, float matrix[4][4], floa
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
     int i;
@@ -540,6 +561,10 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     }
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChildRotate_FromPhase150(DrawEffect *effect, Vec *position, float scale, float alpha) {
     if (effect) {
         DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -610,6 +635,10 @@ void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, const Vec *position, float
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
 }
 
+/* fakematch (cast): reaches the effects it spawned and its parameters
+ * through a DrawEffectLinks view of &effect->target, kept in a register;
+ * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
     int i;
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -757,10 +786,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
     effect->scale=effect->scaled.base*effect->scaled.grow;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot,effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if(effect->timers[0]) --effect->timers[0];
-    if(effect->timers[1]) --effect->timers[1];
-    if(effect->timers[2]) --effect->timers[2];
-    if(effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
     if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
     else effect->slot.visible=1;
 }

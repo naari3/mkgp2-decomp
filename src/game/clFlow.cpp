@@ -1176,7 +1176,7 @@ void PlayCourseNameVoice(unsigned int course) {
         id = 0x195;
         break;
     case 10:
-        if (isJapanese() == 0) {
+        if (isEnglishVersion() == 0) {
             id = 0x1AA;
         } else {
             id = 0x1BF;

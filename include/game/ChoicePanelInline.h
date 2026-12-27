@@ -56,7 +56,7 @@ inline SpriteHolder::~SpriteHolder() throw() {
 }
 extern "C" {
 static inline PopupInfo *PopupInfo_Get(int k) {
-    return &g_popupInfoByLang[isJapanese()][k];
+    return &g_popupInfoByLang[isEnglishVersion()][k];
 }
 static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {
     s->x = x;
@@ -305,7 +305,7 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
         unavailable = credits <= 0 || CreditMgr_GetCoinsPerCredit(o->creditMgr) == -1;
         if (!unavailable && o->credits != credits) {
             o->credits = credits;
-            if (!isJapanese()) {
+            if (!isEnglishVersion()) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
                 void **text = (void **)&o->labels.at(0);
                 TexMgr_SetTexture((TextManager *)*text, info->textA, CreditMgr_GetCreditCount(o->creditMgr));
@@ -355,7 +355,7 @@ extern "C" inline void ChoicePanel_PlaceTexts(ChoicePanel *o) {
     float offset = 0.0f;
     float scale = 1.0f;
     float pos[12];
-    if (isJapanese()) {
+    if (isEnglishVersion()) {
         offset = 12.0f;
         scale = 0.8f;
     }

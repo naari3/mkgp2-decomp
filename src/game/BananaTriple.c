@@ -1,4 +1,5 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
+#include "game/ItemTimer.h"
 #include "game/types/c_region.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -603,8 +604,5 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         if (*(signed char *)&item->sprite.animated) Effect_SparkSpray_PlaceChildren(state->chained, position, 1.5f * item->scale, item->sprite.alpha);
         else Effect_SparkSpray_PlaceChildren(state->chained, position, 1.5f * item->scale, 0.0f);
     }
-    if (state->timers[0]) state->timers[0]--;
-    if (state->timers[1]) state->timers[1]--;
-    if (state->timers[2]) state->timers[2]--;
-    if (state->timers[3]) state->timers[3]--;
+    ItemObject_TickTimers(state->timers);
 }

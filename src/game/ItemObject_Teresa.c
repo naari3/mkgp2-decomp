@@ -113,10 +113,6 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     Vec se1;
     Vec se2;
     Vec local;
-    Vec se3;
-    Vec jpos;
-    DrawEffect *e;
-    int i;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -159,25 +155,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     if (sub->target != 0 && sub->timers[2] == 0) {
         ItemEffectBus *st = sub->target->itemBus;
         if (ItemEffectBus_HasFlag(st, 0x10000ULL)) {
-            JointByName_GetWorldPosition(&jpos, &self->sprite, "teresa_4_center_joint");
-            for (i = 0; i < 6; i++) {
-                e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
-                if (e != 0) {
-                    Vec3_Copy(&e->pos, &jpos);
-                    GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    e->flags[0] = 1;
-                    e->flags[1] = 2;
-                    e->flags[2] = 1;
-                    e->driver = sub->target;
-                    GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
-                    e->flags[3] = 1;
-                }
-            }
-            se3 = self->position;
-            SoundMgr_PlaySE_Positional(0x87, &se3, 0);
-            Item_Finish(self);
+            Teresa_Burst(self, sub);
             return;
         } else if (!(st->mask & 2ULL)) {
             sub->timers[0] = 0;

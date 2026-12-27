@@ -496,7 +496,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
 
     country = 0;
     bitpack_read_field_by_name(pack, g_cardTagCountry, &country, 0);
-    if (country != isJapanese()) {
+    if (country != isEnglishVersion()) {
         return 0;
     }
     self->Reset(0);

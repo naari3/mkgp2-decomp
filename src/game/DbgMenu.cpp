@@ -726,6 +726,10 @@ static inline void Vtx(float *p, float *t)
     GXFIFO.f32 = t[1];
 }
 
+/* fakematch (cast): the managers are reached through a DbgModel view and a
+ * null-checked cast, as if converting from a base class.
+ * natural: clDrawManager.h's g_drawManager used directly (12-27, lane 2:
+ * that changes clHidaka_test02::Draw); the same for g_itemBoxManager. */
 static inline struct clDrawManager *DrawMan(void)
 {
     DbgModel *m = g_drawManager;

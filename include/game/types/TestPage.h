@@ -75,7 +75,7 @@ enum TestPageId {
 
 typedef struct TestPage {
     void *vtbl; /* 0x00 */
-    int isJapanese; /* 0x04 */
+    int isEnglishVersion; /* 0x04 */
     int blink; /* 0x08 frames left of the selection blink */
     int ticks; /* 0x0C */
     int next; /* 0x10 page to switch to */

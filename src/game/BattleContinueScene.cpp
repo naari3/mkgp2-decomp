@@ -72,11 +72,6 @@ static inline clTimerDisp *ItemMsg_Get() {
 }
 
 
-static inline void SetPcbMode(int mode) {
-    clButtonLamp *m = clButtonLamp_GetInstance();
-    m->mode[0] = mode;
-}
-
 static inline bool IsNoCredit() {
     if (CreditMgr_GetPlayState(0) == 3) {
         return 1;
@@ -183,7 +178,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
 }
 
 clRsContinueTaskBT::~clRsContinueTaskBT() {
-    SetPcbMode(1);
+    ButtonLamp_SetMode(LAMP_ON);
     CreditMgr_SetActiveSlot(0);
     if (detail) {
         delete detail;
@@ -338,9 +333,9 @@ void clRsContinueTaskBT::Confirm() {
 void clRsContinueTaskBT::Update() {
     InputState *in = MenuInput_Get();
     if (in->held == 1) {
-        SetPcbMode(4);
+        ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
-        SetPcbMode(1);
+        ButtonLamp_SetMode(LAMP_ON);
     }
     switch (state) {
     case STATE_FADE_IN:

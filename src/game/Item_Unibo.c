@@ -112,10 +112,7 @@ void Item_Tick_UniboAttached(ItemObject *self)
     self->rotation.y = BuildOrientationFromYaw(-0.17453289f + self->rotation.y);
     self->scale = 0.8f * w->u14.t;
     ApplyTransform(self);
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers(w->timers);
 }
 
 

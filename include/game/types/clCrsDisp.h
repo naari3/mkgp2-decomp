@@ -68,8 +68,8 @@ struct clCrsDisp : clCDispInterface {
     KartDriver *self;
     float x;
     float y;
-    float scale;
-    unsigned char others[8];
+    float rotation;              /* of the map, in radians */
+    unsigned char smallMarker[8]; /* another player's marker, drawn at 0.7 */
     std::auto_ptr<clIntCounter> blink;
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clFloatCounter> zoom;
@@ -90,7 +90,7 @@ struct clCrsDisp : clCDispInterface {
         }
         x = g_crsDispPosByMode[m][0];
         y = g_crsDispPosByMode[m][1];
-        scale = 0.0f;
+        rotation = 0.0f;
         float w, h;
         SpriteHandle_GetResourceSize(resId, &w, &h);
     }

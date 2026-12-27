@@ -141,7 +141,7 @@ static const float rankingMirrorX[16] = {
     450.0f, 450.0f, 470.0f, 470.0f, 450.0f, 450.0f, 450.0f, 470.0f
 };
 /* Indexed by character; RankingCharacterName shows the katakana row when
- * isJapanese() returns 0. */
+ * isEnglishVersion() returns 0. */
 static const char *characterNamesKana[13] = {
     "マリオ", nameLuigiKana, "ワリオ", "ピーチ",
     "クッパ", nameKinopioKana, nameDonkeyKana, nameYoshiKana,
@@ -160,11 +160,11 @@ static const char *characterNamesRoman[13] = {
 #include "game/singleton/RankLog.h"
 C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
-    if (isJapanese() == 0) return characterNamesKana[character];
+    if (isEnglishVersion() == 0) return characterNamesKana[character];
     return characterNamesRoman[character];
 }
 static inline int RankingNameOffset(void) {
-    if (isJapanese() == 0) return 12;
+    if (isEnglishVersion() == 0) return 12;
     return -6;
 }
 C_REGION_END

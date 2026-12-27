@@ -100,9 +100,11 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
     return 1;
 }
 
-/* The singleton pointer lives in .sdata2. Declaring it const (and writing
- * through a cast) gives the load scheduling and no-reload-after-store
- * behaviour of the original code. */
+/* fakematch (cast): the singleton pointer lives in .sdata2. Declaring it
+ * const (and writing through a cast) gives the load scheduling and
+ * no-reload-after-store behaviour of the original code.
+ * natural: a plain `static Sci2Card *s_card;`, which goes to .sbss and
+ * reloads after each store. */
 extern "C" Sci2Card *const g_sci2CardInstance;
 #define s_card (*(Sci2Card **)&g_sci2CardInstance)
 

@@ -8,8 +8,6 @@
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
 
-extern "C" {
-}
 
 /* Parameter list handed to the sprite (one value, -1 terminated); Update and
  * the factory write the value. */
@@ -68,7 +66,7 @@ int clSpriteViewer::Update() {
                 if ((resource += 50) >= 0x2B00) resource -= 0x2B00;
                 Reload(resource);
                 repeat += 10;
-            } else if (in->GetSteering() <= (-0.5f)) {
+            } else if (in->GetSteering() <= -0.5f) {
                 if ((resource -= 50) < 0) resource += 0x2B00;
                 Reload(resource);
                 repeat += 10;
@@ -88,7 +86,7 @@ int clSpriteViewer::Update() {
                 if ((++resource) >= 0x2B00) resource -= 0x2B00;
                 Reload(resource);
                 repeat += 10;
-            } else if (in->GetSteering() <= (-0.5f)) {
+            } else if (in->GetSteering() <= -0.5f) {
                 if ((--resource) < 0) resource += 0x2B00;
                 Reload(resource);
                 repeat += 10;

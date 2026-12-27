@@ -321,7 +321,7 @@ void YesNo_ShowButtonText(bool show) {
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(0.0f)), x(0.0f),
-      y((-10.0f)), slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f),
+      y(-10.0f), slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f),
       scaleY(1.0f), alpha(0xFF), selected(0), appear(new clFloatCounter(0.0f)),
       offX(new clFloatCounter(0.0f)), offY(new clFloatCounter(0.0f)), alphaF(new clIntCounter),
       pulse(new clFloatCounter(0.0f)), zoomX(new clFloatCounter(0.0f)), zoomY(new clFloatCounter(0.0f)) {
@@ -377,15 +377,15 @@ void clMnYesNoInterface::Animate() {
                 Tween_Set(fade.get(), 5, 30.0f, 20.0f);
                 Tween_Set(pulse.get(), 5, 1.06f, 1.0f);
             } else {
-                Tween_Set(fade.get(), 5, 30.0f, (-1.0f));
+                Tween_Set(fade.get(), 5, 30.0f, -1.0f);
                 Tween_Set(pulse.get(), 5, 1.06f, 0.73f);
             }
         } else if (0.73f == v) {
             if (sel) {
-                Tween_Set(fade.get(), 5, (-1.0f), 30.0f);
+                Tween_Set(fade.get(), 5, -1.0f, 30.0f);
                 Tween_Set(pulse.get(), 5, 0.73f, 1.06f);
             } else {
-                Tween_Set(fade.get(), 5, (-1.0f), 0.0f);
+                Tween_Set(fade.get(), 5, -1.0f, 0.0f);
                 Tween_Set(pulse.get(), 5, 0.73f, 0.8f);
             }
         }
@@ -479,7 +479,7 @@ void clMnSelYes::DrawLabel() {
         c.Show(px, py, 1.0f);
         SpriteHandle_DrawOnce(&c, lay);
     }
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         int res = 0x729;
         float px;
         float py;
@@ -556,7 +556,7 @@ void clMnSelYes::DrawCredits() {
     }
     if (show) {
         if (!noCredits) {
-            if (!isJapanese()) {
+            if (!isEnglishVersion()) {
                 if (g_backupData.coin == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
                         TexMgr_SetTexture(&texts[0], "　コインを%d枚", credits);
@@ -579,7 +579,7 @@ void clMnSelYes::DrawCredits() {
         }
     }
     oy = 82.0f + oy;
-    float tx = (-107.0f) + f;
+    float tx = -107.0f + f;
     for (int i = 0; i < 2; i++) {
         float dy = (float)(i * 0x1C);
         texts[i].color = col;
@@ -651,7 +651,7 @@ void clMnSelNo::DrawLabel() {
     if (kind == 1) {
         oy = 8.0f;
     }
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         int res = 0x72A;
         float py;
         float px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);

@@ -37,7 +37,7 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
 
     draw.text = manager;
     draw.layer = layer;
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         specialAdvance = sCellNarrowEn[0];
         normalAdvance = sCellFullEn[0];
         lineAdvance = sCellFullEn[1];
@@ -1016,7 +1016,7 @@ void TextManager::ApplyAlign() {
     float full;
     int i;
 
-    if (isJapanese() == 0) {
+    if (isEnglishVersion() == 0) {
         narrow = sCellNarrowEn[0];
         full = sCellFullEn[0];
         if (font == 1) {

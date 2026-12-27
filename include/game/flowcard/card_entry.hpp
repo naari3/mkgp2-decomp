@@ -67,9 +67,9 @@ inline CardEntry::CardEntry(unsigned char items)
         GetFader()->SetTime(timeLeft);
     }
     SetInput(1);
-    const float *pScale = &g_cardEntryCaptionScale[isJapanese()];
-    const float *pX = &g_cardEntryCaptionX[isJapanese()];
-    const float *pSp = &g_cardEntryCaptionSpacing[isJapanese()];
+    const float *pScale = &g_cardEntryCaptionScale[isEnglishVersion()];
+    const float *pX = &g_cardEntryCaptionX[isEnglishVersion()];
+    const float *pSp = &g_cardEntryCaptionSpacing[isEnglishVersion()];
     TextNode *n;
 
     n = new TextNode(*pX, 100.0f, (const unsigned short *)GetTextureByIdAndLang(0x87, -1));
@@ -86,7 +86,7 @@ inline CardEntry::CardEntry(unsigned char items)
     n->scale = *pScale;
     nodes.push_back(n);
 
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         static const unsigned short *quote = (const unsigned short *)"'";
         n = new TextNode(*pX - 193.0f, 160.0f, quote);
         std::vector<FadeObj *> *list = &nodes;

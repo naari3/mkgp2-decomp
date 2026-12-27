@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
@@ -200,7 +201,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         if (w->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_React(self, ITEM_REACT_ITEM_HIT);
@@ -310,9 +311,6 @@ void BombItem_Update(ItemObject *item)
     joint = JointByName_GetWorldPosition(&item->sprite, (char *)"item_effect_joint");
     effectPosition = joint;
     VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, &effectPosition, item->scale, item->sprite.alpha);
-    if (work->timers[0]) work->timers[0]--;
-    if (work->timers[1]) work->timers[1]--;
-    if (work->timers[2]) work->timers[2]--;
-    if (work->timers[3]) work->timers[3]--;
+    ItemObject_TickTimers(work->timers);
 }
 

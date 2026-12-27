@@ -24,7 +24,7 @@ void FlashFx::Hide() {
 }
 
 void FlashFx::FadeOut() {
-    speed = (-0.025f);
+    speed = -0.025f;
 }
 
 void FlashFx::Show() {

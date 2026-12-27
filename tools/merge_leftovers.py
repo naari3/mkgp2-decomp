@@ -54,9 +54,17 @@ def main(argv):
         text = pathlib.Path(f).read_text(errors='replace')
         for names in dup_inlines(text):
             print(f'{f}: same inline body: {", ".join(names)}')
+        included = ''
+        for inc in re.findall(r'^#include "([^"]+)"', text, re.M):
+            for base in ('include', 'src', str(pathlib.Path(f).parent)):
+                p = pathlib.Path(base) / inc
+                if p.is_file():
+                    included += p.read_text(errors='replace')
+                    break
         for m in UNUSED.finditer(text):
             name = m.group(1)
-            if len(re.findall(r'\b' + name + r'\b', text)) == 1:
+            if (len(re.findall(r'\b' + name + r'\b', text)) == 1
+                    and not re.search(r'\b' + name + r'\b', included)):
                 print(f'{f}: unused static inline {name}')
         n = len(EMPTY.findall(text))
         if n:

@@ -73,8 +73,11 @@ void PlayerData_ApplyItemUnlockById(int id);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
-/* s32 (long) in the original: the conversion into the int local loads it
- * straight into its callee-saved register. */
+/* fakematch (type): declared long here, int everywhere else (clGame.h).
+ * The conversion into the int local loads it straight into its callee-saved
+ * register.
+ * natural: clGame.h's `extern int g_ccClass;` (12-27, lane 2: one function
+ * changes with int). */
 extern long g_ccClass;
 extern int g_roundIndex;
 #include "game/clFlow.h"
@@ -795,7 +798,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, 0x14E3, 0);
     Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, 0x14E4, 0);
     Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
-    if (!isJapanese()) {
+    if (!isEnglishVersion()) {
         if (col != 0) {
             Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
         } else {
@@ -825,7 +828,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     name = slot->name;
     if (name[0] != 0) {
         TexMgr_Init(&tm);
-        if (!isJapanese()) {
+        if (!isEnglishVersion()) {
             tm.SetTexture("%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
         } else {
             tm.SetTexture("%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);

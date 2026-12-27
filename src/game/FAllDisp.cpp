@@ -10,8 +10,6 @@
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 
-extern "C" {
-}
 
 #pragma force_active on
 /* Class name strings (clFloatCounter, clCounterInterface, ...), packed as words. */

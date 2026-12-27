@@ -617,7 +617,7 @@ const char *Course_GetTexture(int course, int kind, int lang)
         return g_langTextFallback;
     }
     if (lang < 0) {
-        lang = isJapanese();
+        lang = isEnglishVersion();
     }
     if (course >= CUP_MR_CHALLENGE) {
         idx = course - CUP_MR_CHALLENGE;
@@ -645,7 +645,7 @@ const char *Course_GetName(int id, int kind, int lang) {
         return g_langTextFallback;
     }
     if (lang < 0) {
-        lang = isJapanese();
+        lang = isEnglishVersion();
     }
     return g_langTexts[0x28 + id + kind * 8][lang];
 }
@@ -655,7 +655,7 @@ const char *Cup_GetName(int id, int lang) {
         return g_langTextFallback;
     }
     if (lang < 0) {
-        lang = isJapanese();
+        lang = isEnglishVersion();
     }
     return g_langTexts[id + 0x18][lang];
 }
@@ -665,7 +665,7 @@ const char *Round_GetName(int id, int lang) {
         return g_langTextFallback;
     }
     if (lang < 0) {
-        lang = isJapanese();
+        lang = isEnglishVersion();
     }
     return g_langTexts[id + 0x11][lang];
 }
@@ -675,7 +675,7 @@ const char *Chara_GetName(int id, int lang) {
         return g_langTextFallback;
     }
     if (lang < 0) {
-        lang = isJapanese();
+        lang = isEnglishVersion();
     }
     return g_langTexts[id + 4][lang];
 }
@@ -688,7 +688,7 @@ const char *GetTextureByIdAndLang(unsigned int id, int lang) {
         return g_langTextFallback;
     }
     if (lang < 0) {
-        lang = isJapanese();
+        lang = isEnglishVersion();
     }
     return g_langTexts[id][lang];
 }

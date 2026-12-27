@@ -661,7 +661,7 @@ extern "C" int HeapStats_DumpForTag(const char *tag)
     return 0;
 }
 
-extern "C" int isJapanese(void)
+extern "C" int isEnglishVersion(void)
 {
     return 0;
 }

@@ -155,7 +155,7 @@ struct OptionDrawPoint { float x, y; };
 /* ---- formerly game/Scene_8015AE3C.cpp ---- */
 /*
  * 0x8015AE3C..0x8015AFCC: deleting destructor of the scene object built by
- * clCSSceneCardBrowse_ctor (vtable __vt__19clCSSceneCardBrowse, base vtable __vt__16clSceneInterface).
+ * the clCSSceneCardBrowse constructor (vtable __vt__19clCSSceneCardBrowse, base vtable __vt__16clSceneInterface).
  */
 
 extern "C" {
@@ -319,7 +319,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     const float *positions;
     int count, i;
     const char *title;
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         Draw2D_TextF1Alpha(layer, 388.0f+x, 112.0f+y, alpha, "1/5");
         Draw2D_TextF0Alpha(layer, 436.0f+x, 114.0f+y, alpha, "page");
     } else {
@@ -347,7 +347,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     clRankLog *global=RankLog_Get();
     title="";
     if (global) title=get_title_name_global(global);
-    if (isJapanese()==1)
+    if (isEnglishVersion()==1)
         Draw2D_TextF1ScaledAlpha(layer,nameX,nameY,1.0f,1.0f,alpha,title);
     else
         Draw2D_TextF1ScaledAlpha(layer,nameX,nameY,0.9f,1.0f,alpha,title);
@@ -381,7 +381,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     if(this->fade50<60.0f) {
         texture=GetTextureByIdAndLang(0x4B,-1);
         Draw2D_TextF0RGBA(layer,428.0f+x,rowY,1.0f,0.0f,0.0f,alpha,texture);
-    } else if(isJapanese()==0)
+    } else if(isEnglishVersion()==0)
         Draw2D_TextF0Alpha(layer,428.0f+x,rowY,alpha,"音量を変更できます。");
     this->item->SetLayer(layer);
     this->item->SetPos(526.0f+x, 388.0f+y);
@@ -417,7 +417,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
     float rowY;
     float rowY2;
 
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Number of item(s) received %02d/%d", this->count, 0x3c);
         Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, "2/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "page");
@@ -566,7 +566,7 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
 {
     float rowY;
 
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Grand Prix mode");
         Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, "3/5");
         Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, "page");
@@ -639,7 +639,7 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
     int i;
     int id;
 
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         float rowY;
         Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Versus race result");
         Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, "4/5");
@@ -653,7 +653,7 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
     rowY = 184.0f + y;
     DrawDigits(layer, this->digitsA, 100.0f + x, rowY, alpha);
     DrawDigits(layer, this->digitsB, 388.0f + x, rowY, alpha);
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         float rowY;
         Draw2D_TextF1Alpha(layer, 272.0f + x, rowY = 204.0f + y, alpha, "Wins");
         Draw2D_TextF1Alpha(layer, 560.0f + x, rowY, alpha, "Lose");
@@ -696,7 +696,7 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
         }
         Draw2D_SpriteAlpha(layer, px, py, alpha, id, 0);
     }
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         float rowY;
         Draw2D_TextF1ScaledAlpha(layer, 56.0f + x, rowY = 392.0f + y, 0.7f, 1.0f, alpha, "Versus Race count %03d",
                     this->wins + this->losses);
@@ -725,7 +725,7 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     int i;
     int j;
 
-    if (isJapanese() == 1) {
+    if (isEnglishVersion() == 1) {
         float rowY;
         Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Time attack record");
         Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, "5/5");
@@ -749,7 +749,7 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha, 0x7e4 + this->course[i] * 2 + this->mode[i], 0);
             if (this->isNew[i] != 0) {
-                if (isJapanese() == 1) {
+                if (isEnglishVersion() == 1) {
                     Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by,
                                 alpha,
                                 GetTextureByIdAndLang(0x39, -1));

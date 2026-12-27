@@ -204,7 +204,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         if (w->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((signed char)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
             KuppaShell_StopRollSE(w);
             Item_React(self, ITEM_REACT_ITEM_HIT);

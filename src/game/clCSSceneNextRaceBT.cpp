@@ -43,9 +43,9 @@ void clCSSceneNextRaceBT::Update() {
     pressed = in->held == 1;
     if (state >= STATE_WAIT) {
         if (pressed == 1) {
-            SetPcbMode(4);
+            ButtonLamp_SetMode(LAMP_FLICKER);
         } else {
-            SetPcbMode(1);
+            ButtonLamp_SetMode(LAMP_ON);
         }
     }
     switch (state) {
@@ -53,16 +53,16 @@ void clCSSceneNextRaceBT::Update() {
         if (time >= 30.0f) {
             time = 0.0f;
             state = STATE_WAIT;
-            SetPcbSub(1);
+            ButtonLamp_SetMode1(LAMP_ON);
         }
         break;
     case STATE_WAIT:
         if (pressed) {
-            SetPcbMode(4);
+            ButtonLamp_SetMode(LAMP_FLICKER);
             PCBComm_SetEntryPressed();
         }
         if (in->held == 3 && t >= 1.5f && timing == 0) {
-            SetPcbSub(4);
+            ButtonLamp_SetMode1(LAMP_FLICKER);
             state = STATE_JOIN_POPUP;
             joined = 1;
             if (popup == 0) {
@@ -112,7 +112,7 @@ void clCSSceneNextRaceBT::Update() {
                 SetInput(1);
                 state = STATE_WAIT;
                 time = 0.0f;
-                SetPcbSub(1);
+                ButtonLamp_SetMode1(LAMP_ON);
             }
             if (popup) {
                 delete popup;
@@ -147,8 +147,8 @@ void clCSSceneNextRaceBT::Update() {
             }
             time = 0.0f;
             state = STATE_DONE;
-            SetPcbMode(0);
-            SetPcbSub(0);
+            ButtonLamp_SetMode(LAMP_OFF);
+            ButtonLamp_SetMode1(LAMP_OFF);
         }
         break;
     }
@@ -157,7 +157,7 @@ void clCSSceneNextRaceBT::Update() {
         if (scroll <= -scrollMin) {
             scroll = scrollMin;
         }
-        (text->tm())->SetPos(scroll, 320.0f);
+        text->tm()->SetPos(scroll, 320.0f);
         waiter->Update();
         panel->Update(0);
         box->Cull();
@@ -243,7 +243,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     text = new TextSprite;
     text->font = 1;
     ((TextManager *)text)->SetTexture(GetTextureByIdAndLang(0x74, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
-    (text->tm())->SetPos(scroll, 320.0f);
+    text->tm()->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
     prompt->SetFrontPos(170.0f, 450.0f);
     prompt->SetFrontHandlePos(254.0f, 452.0f);
@@ -251,11 +251,11 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     prompt->SetBackHandlePos(433.0f, 452.0f);
     SpritePairOwner_Reset(prompt);
     prompt->FadeIn();
-    (text->tm())->SetAlign(2);
-    (text->tm())->ApplyAlign();
+    text->tm()->SetAlign(2);
+    text->tm()->ApplyAlign();
     scrollMin = -text->cursorX;
-    (text->tm())->SetAlign(0);
-    (text->tm())->ApplyAlign();
+    text->tm()->SetAlign(0);
+    text->tm()->ApplyAlign();
     SetSyncTarget(0x31);
     SetLocalPcbRole(5);
     PlayStats_IncPlayCount();
@@ -395,5 +395,5 @@ NetJoinPopup::NetJoinPopup() {
     if (RankLog_Get()) {
         (RankLog_Get())->ResetRaceStagingState();
     }
-    SetPcbSub(0);
+    ButtonLamp_SetMode1(LAMP_OFF);
 }
