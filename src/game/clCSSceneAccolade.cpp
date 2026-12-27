@@ -1108,9 +1108,9 @@ void clCSSceneAccolade::Draw()
         for (i = 0; i < 6; i++) {
             RankSlot *slot;
             int kart;
-            int portrait;
-            int voice;
-            int extra;
+            int photo;
+            int nameplate;
+            int emblem;
             unsigned char ok;
 
             slot = RankSlot_GetByIndex(i);
@@ -1124,26 +1124,26 @@ void clCSSceneAccolade::Draw()
             if (slot->slot < 0 || slot->slot > 3) {
                 continue;
             }
-            portrait = 0x2B00;
-            voice = 0x1ECD;
+            photo = 0x2B00;
+            nameplate = 0x1ECD;
             if (g_gameMode == GAMEMODE_GP) {
-                ok = FaceEffect_GetRes(&portrait, &voice, &extra, slot->slot, slot->character, 0);
+                ok = FaceEffect_GetRes(&photo, &nameplate, &emblem, slot->slot, slot->character, 0);
             } else {
-                ok = FaceEffect_GetSlotRes(&portrait, &voice, &extra, slot->slot, slot->character);
+                ok = FaceEffect_GetSlotRes(&photo, &nameplate, &emblem, slot->slot, slot->character);
             }
             if (ok == 1) {
                 const RankVec2 *q;
                 float dy;
                 float yy;
 
-                SPR(0, portrait, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha);
+                SPR(0, photo, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha);
                 dy = 0.0f;
-                if (!FaceEffect_IsEmblemId(voice)) {
+                if (!FaceEffect_IsEmblemId(nameplate)) {
                     dy = -7.1428576f;
                 }
                 yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;
-                SPR(0, voice, 0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, this->portraitAlpha);
+                SPR(0, nameplate, 0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, this->portraitAlpha);
                 if (i < 3) {
                     SPR(0, i + 0x14DB, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha);
                 } else {
