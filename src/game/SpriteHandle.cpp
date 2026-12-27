@@ -755,12 +755,8 @@ static inline SpriteHandle *GetHandle(int h) {
     return &g_SpriteHandlePool[(h - 1) % 500];
 }
 
-extern "C" void SpriteHandle_DrawAllLayers(void) {
-    int i;
-    SpriteHandle_Begin2D(g_spriteCachedPosMode);
-    for (i = 0; i < 8; i++) {
-        SpriteHandle_DrawLayer(i);
-    }
+/* Puts back the GX state the 2D pass changed and the one saved before it. */
+static inline void SpriteHandle_End2D(void) {
     GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(1);
@@ -770,6 +766,15 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
     GXSetProjectionv(g_spriteSavedGXState.proj);
     GXSetCullMode(g_spriteSavedGXState.cullMode);
     HSD_StateInvalidate(-1);
+}
+
+extern "C" void SpriteHandle_DrawAllLayers(void) {
+    int i;
+    SpriteHandle_Begin2D(g_spriteCachedPosMode);
+    for (i = 0; i < 8; i++) {
+        SpriteHandle_DrawLayer(i);
+    }
+    SpriteHandle_End2D();
 }
 
 extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
@@ -1078,15 +1083,7 @@ extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
             SpriteHandle_DrawLayer(i);
         }
     }
-    GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
-    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
-    GXSetZCompLoc(1);
-    GXSetZMode(1, GX_LEQUAL, 1);
-    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
-    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
-    GXSetProjectionv(g_spriteSavedGXState.proj);
-    GXSetCullMode(g_spriteSavedGXState.cullMode);
-    HSD_StateInvalidate(-1);
+    SpriteHandle_End2D();
 }
 
 extern "C" void SpriteHandle_DrawSingleLayer(int type) {
@@ -1096,15 +1093,7 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
     }
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
     SpriteHandle_DrawLayer(t);
-    GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
-    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
-    GXSetZCompLoc(1);
-    GXSetZMode(1, GX_LEQUAL, 1);
-    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
-    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
-    GXSetProjectionv(g_spriteSavedGXState.proj);
-    GXSetCullMode(g_spriteSavedGXState.cullMode);
-    HSD_StateInvalidate(-1);
+    SpriteHandle_End2D();
 }
 
 extern "C" void SpriteHandle_DrawAllLayersThunk1(void) {
