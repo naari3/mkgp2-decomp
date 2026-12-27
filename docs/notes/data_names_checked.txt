@@ -2190,10 +2190,10 @@ kRoundArrows
 kSales2CamEye
 kSales2CamTarget
 kSales2ZeroPos
-kSprTracksEnCard
-kSprTracksEnNoCard
 kSprTracksJpCard
 kSprTracksJpNoCard
+kSprTracksEnCard
+kSprTracksEnNoCard
 kTitleCamEye
 kTitleCamTarget
 kTitleCamUp

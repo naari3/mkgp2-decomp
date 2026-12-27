@@ -3683,15 +3683,15 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     }
     if (isEnglishVersion() == 1) {
         if (Backup_IsCardRwAvailable() == 1) {
-            tracks = (CourseSprTrack *)kSprTracksJpCard;
-        } else {
-            tracks = (CourseSprTrack *)kSprTracksJpNoCard;
-        }
-    } else {
-        if (Backup_IsCardRwAvailable() == 1) {
             tracks = (CourseSprTrack *)kSprTracksEnCard;
         } else {
             tracks = (CourseSprTrack *)kSprTracksEnNoCard;
+        }
+    } else {
+        if (Backup_IsCardRwAvailable() == 1) {
+            tracks = (CourseSprTrack *)kSprTracksJpCard;
+        } else {
+            tracks = (CourseSprTrack *)kSprTracksJpNoCard;
         }
     }
     ClRomTable_ClearPaths();

@@ -420,7 +420,10 @@ static const float clCSSceneAttract_rodata_803667A8[40] = {
     1415.0f, 398.0f, 396.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
     -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
-static const DemoScriptEntry kSprTracksEnCard[27] = {
+/* The sales sprite tracks. The Jp tables use sprites 0..0x25, which are cut
+ * from the at_sp_* textures; the En tables use 0x26 and up, from the
+ * e_at_sp_* ones. isEnglishVersion() picks the En pair. */
+static const DemoScriptEntry kSprTracksJpCard[27] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000000, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x00000002, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000001, 0x00000000},
@@ -449,7 +452,7 @@ static const DemoScriptEntry kSprTracksEnCard[27] = {
     {clCSSceneAttract_rodata_803667A8, 0x0000000F, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const DemoScriptEntry kSprTracksEnNoCard[18] = {
+static const DemoScriptEntry kSprTracksJpNoCard[18] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000000, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x00000002, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000001, 0x00000000},
@@ -469,7 +472,7 @@ static const DemoScriptEntry kSprTracksEnNoCard[18] = {
     {clCSSceneAttract_rodata_80365830, 0x0000000B, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const DemoScriptEntry kSprTracksJpCard[31] = {
+static const DemoScriptEntry kSprTracksEnCard[31] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000026, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x0000002B, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000027, 0x00000000},
@@ -502,7 +505,7 @@ static const DemoScriptEntry kSprTracksJpCard[31] = {
     {clCSSceneAttract_rodata_803667A8, 0x0000003D, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const DemoScriptEntry kSprTracksJpNoCard[30] = {
+static const DemoScriptEntry kSprTracksEnNoCard[30] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000026, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x0000002B, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000027, 0x00000000},
