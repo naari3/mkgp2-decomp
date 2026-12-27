@@ -1,7 +1,7 @@
 #ifndef GAME_MISC3D_BACKUP_REGION_H
 #define GAME_MISC3D_BACKUP_REGION_H
 
-/* game/misc3d/Backup_Region.c: small card and backup queries. */
+/* game/misc3d/Backup_Region.cpp: small card and backup queries. */
 
 #ifdef __cplusplus
 extern "C" {

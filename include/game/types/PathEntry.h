@@ -3,7 +3,7 @@
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared.
- * PathManager.c's UpdateAll uses it directly (was its UpdateEntry view). */
+ * PathManager.cpp's UpdateAll uses it directly (was its UpdateEntry view). */
 struct KartDriver;
 typedef struct PathEntry PathEntry;
 struct PathEntry {

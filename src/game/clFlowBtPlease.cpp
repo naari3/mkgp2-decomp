@@ -42,7 +42,7 @@ class clRankLog;
 #include "game/SpriteGroupCreate.h"
 #include "game/RankLog.h"
 #include "game/FaceEffect.h"
-/* KartItem.c functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
+/* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
 #include "game/KartItem.h"
 #include "game/LObjList.h"
 }

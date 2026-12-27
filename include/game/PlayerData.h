@@ -14,8 +14,8 @@ extern "C" {
 
 int GetCoinMilage(struct PlayerData *playerData);
 void AddCoinMilage(struct PlayerData *p, int n);
-unsigned char PlayerData_HasItem(struct PlayerData *pd, int item, int flag);
-int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *playerData, int index);
+unsigned char PlayerData_HasItem(struct PlayerData *pd, int id, int aliases);
+int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *pd, int idx);
 
 /* The card record schemas: the version header and the 0x49 fields of the
  * whole record (PlayerDataCard.cpp packs and unpacks the card with them). */

@@ -1,4 +1,4 @@
-/* ---- PathCursor.c ---- */
+/* ---- PathCursor.cpp ---- */
 extern "C" {
 #include "game/PathCursor.h"
 

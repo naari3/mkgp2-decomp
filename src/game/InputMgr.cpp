@@ -18,7 +18,7 @@ void InputManager::TickAndDispatch() {
     input->Read();
 }
 
-/* ---- InputMgr.c ---- */
+/* ---- InputMgr.cpp ---- */
 /* Native C++ ownership for the input manager and its virtual input object. */
 extern "C" {
 InputManager *g_inputManager;

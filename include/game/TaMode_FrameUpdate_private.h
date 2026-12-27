@@ -45,7 +45,7 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void RaceSound_OnFinish(int flag);
+void RaceSound_OnFinish(int on);
 #include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);

@@ -1,12 +1,12 @@
 #ifndef GAME_VOICE_RACEVOICE_H
 #define GAME_VOICE_RACEVOICE_H
 
-/* The race announcer and live voice system (src/game/voice/RaceVoice.c):
+/* The race announcer and live voice system (src/game/voice/RaceVoice.cpp):
  * the voice queue, the per-kart call triggers the item code reports to,
  * and the live (network sync) voice stream. Only the functions other
  * files call are declared here.
  *
- * RaceVoice.c itself does not include this header: two declarations are
+ * RaceVoice.cpp itself does not include this header: two declarations are
  * the callers' view, which the target shows differs from the definition.
  *   - RaceVoice_OnItemHitKart is defined with (short item, unsigned char
  *     mode), but every caller passes item as an int (the callers sign-extend

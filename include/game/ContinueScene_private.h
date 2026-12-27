@@ -59,7 +59,7 @@ void RankLog_OnRoundComplete(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
-unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int mode);
+unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int cup, int round);
 }
 
 #include "game/singleton/TimerDisp.h"

@@ -1,11 +1,11 @@
 #ifndef GAME_CLSTREAM_CLSTREAM_H
 #define GAME_CLSTREAM_CLSTREAM_H
 
-/* game/clstream/ClStream.c: the streamed music and voice channels. A stream
+/* game/clstream/ClStream.cpp: the streamed music and voice channels. A stream
  * is named by its slot index; the Play functions return it. These are the
  * callers' views: they test the IsActive, SetVolume, Stop and FadeOut
  * results as a byte and pass the Play and FadeOut arguments as unsigned int,
- * so ClStream.c (which returns int) keeps its own definitions. */
+ * so ClStream.cpp (which returns int) keeps its own definitions. */
 
 #ifdef __cplusplus
 extern "C" {

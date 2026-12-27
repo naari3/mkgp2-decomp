@@ -23,7 +23,7 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
     return 0;
 }
 
-/* ---- RaceContext.c ---- */
+/* ---- RaceContext.cpp ---- */
 /* ---- ItemObjectManager_PerFrameUpdate.c ---- */
 /* ItemObjectManager_PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's

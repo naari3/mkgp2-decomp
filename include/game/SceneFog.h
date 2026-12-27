@@ -1,7 +1,7 @@
 #ifndef GAME_SCENEFOG_H
 #define GAME_SCENEFOG_H
 
-/* game/SceneFog.c: the course fog. SceneFog_Create reads the fog block of
+/* game/SceneFog.cpp: the course fog. SceneFog_Create reads the fog block of
  * a course description; SceneFog_Apply sets the GX fog for the frame. */
 
 #ifdef __cplusplus

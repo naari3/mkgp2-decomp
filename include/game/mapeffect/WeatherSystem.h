@@ -8,7 +8,7 @@
  * game/types/RaceSound.h.
  *
  * SoundMgr_IsActive is declared as its callers read it (the low byte);
- * WeatherSystem.c defines it returning int and so does not include this
+ * WeatherSystem.cpp defines it returning int and so does not include this
  * header. Five callers keep their own prototypes because the target
  * shows a different view there (an int flag or pan, an unsigned char
  * result): mapeffect.cpp, MapEffectFA.cpp, KartAudioChannel.c,

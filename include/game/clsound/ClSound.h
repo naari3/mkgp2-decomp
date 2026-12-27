@@ -6,7 +6,7 @@
  * camera listener, the BGM stream slots and the volume settings. Only
  * the functions other files call are declared here.
  *
- * mapeffect/WeatherSystem.c keeps its own prototypes: its SoundMgr_*
+ * mapeffect/WeatherSystem.cpp keeps its own prototypes: its SoundMgr_*
  * wrappers pass the volume as an int and read SoundMgr_Play and
  * ClSound_IsActive as int, and the target shows that view there. */
 
