@@ -813,7 +813,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             tm.color = ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
         } else {
             float ka = 255.0f * col->a;
-            tm.color = 0xFFFFFF00 | (unsigned char)(int)(ka * alpha);
+            tm.color = 0xFFFFFF00 | (unsigned char)(ka * alpha);
         }
         tm.font = 1;
         tm.SetPos(287.0f, 395.0f);
@@ -833,7 +833,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         }
         tm.font = 1;
         tm.SetPos(44.0f, 325.0f);
-        tm.color = 0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha);
+        tm.color = 0xFFFFFF00 | (unsigned char)(255.0f * alpha);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
         Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetTextureByIdAndLang(0x4E, -1), Chara_GetName(slot->character, -1));
