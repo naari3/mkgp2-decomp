@@ -14223,3 +14223,7 @@ of the body had stayed written out as "does not match" (Terrain, car,
 Vec3c.h, clEnemyThink, clEnemyRunInterface, KartMovement). When a statement
 stood between the sum and the root, it goes before both. clObjCollChecker's
 Col_Normalize is the one copy left (spill slots of TestPair).
+Not the same thing: a file's `static` helpers that take `clFlowCup *self`
+and are inlined into the members (no symbol of their own). Made inline
+members of clFlowCup (12-27), every function and the report stayed the same
+but main.dol changed in 17476 bytes, so they were left as they are.
