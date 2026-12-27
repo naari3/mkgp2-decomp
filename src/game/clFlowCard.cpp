@@ -85,12 +85,10 @@ extern "C" {
 
 #include "game/flowcard/menu_input.hpp"
 
-#define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
 
 #define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 /* The destructor is inline here, so this unit emits a weak copy of
  * clSpriteNode's table and of its functions (all dropped at link; the copies
  * of clCSPartsTARanking.cpp are kept). What stays is the class name in this

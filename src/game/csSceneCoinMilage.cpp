@@ -182,22 +182,9 @@ static inline unsigned int PackColor(int r, int g, int b, unsigned char a) {
 
 #define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 
 #include "game/types/nsMenuUtilNodes.h"
-/* nsMenuUtil::clFilterNode's inline members, with this unit's constants. */
-inline nsMenuUtil::clFilterNode::~clFilterNode() {}
-inline void nsMenuUtil::clFilterNode::Draw() {
-    ResCtrl ctrl;
-    ctrl.mode = RESCTRL_TEV_COLOR;
-    ctrl.width = 640.0f;
-    ctrl.height = 480.0f;
-    ctrl.Show(320.0f, 240.0f, 1.0f);
-    unsigned char a = (unsigned char)(255.0f * tracks[0].value);
-    ctrl.SetColor((r << 24) | (g << 16) | (b << 8) | a);
-    ctrl.DrawOnce(layer);
-}
 typedef nsMenuUtil::clFilterNode FilterNode;
 
 /* clGetCoinLine (0x4E8): one line of the coin breakdown. */

@@ -28,21 +28,19 @@ struct FadeTrack {
     unsigned char active;
     float from;
     float to;
-    float speed;
-    float t;
+    struct Pace {
+        float speed;
+        float t;
+        Pace() : speed(0.0f), t(0.0f) {}
+    } pace;
     float value;
-#ifdef FADETRACK_EXTERN_CTOR
-    FadeTrack();
-#else
-    FadeTrack() : speed(FADETRACK_ZERO), t(FADETRACK_ZERO) {}
-#endif
     float Get() { return value; }
     /* Start from f towards e; t restarts at 0. */
     void Set(float f, float e, float s) {
         from = f;
         to = e;
-        speed = s;
-        t = FADETRACK_ZERO;
+        pace.speed = s;
+        pace.t = FADETRACK_ZERO;
         value = f;
         active = 1;
     }
@@ -50,17 +48,17 @@ struct FadeTrack {
     void SetAll(float f, float e, float s, float t0, float v) {
         from = f;
         to = e;
-        speed = s;
-        t = t0;
+        pace.speed = s;
+        pace.t = t0;
         value = v;
         active = 1;
     }
     void Step() {
         if (active == 1) {
-            value = from * (FADETRACK_ONE - t) + to * t;
-            t += speed;
-            if (t > FADETRACK_ONE) {
-                t = FADETRACK_ONE;
+            value = from * (FADETRACK_ONE - pace.t) + to * pace.t;
+            pace.t += pace.speed;
+            if (pace.t > FADETRACK_ONE) {
+                pace.t = FADETRACK_ONE;
             }
         }
     }

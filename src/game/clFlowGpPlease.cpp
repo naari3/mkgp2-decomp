@@ -123,9 +123,9 @@ static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
             if (entry->delay <= 0) entry->active = 1;
             for (int i = 0; i < 5; ++i) {
                 if (entry->tracks[i].active == 1) {
-                    entry->tracks[i].value = entry->tracks[i].from * (1.0f - entry->tracks[i].t) + entry->tracks[i].to * entry->tracks[i].t;
-                    entry->tracks[i].t += entry->tracks[i].speed;
-                    if (entry->tracks[i].t > 1.0f) entry->tracks[i].t = 1.0f;
+                    entry->tracks[i].value = entry->tracks[i].from * (1.0f - entry->tracks[i].pace.t) + entry->tracks[i].to * entry->tracks[i].pace.t;
+                    entry->tracks[i].pace.t += entry->tracks[i].pace.speed;
+                    if (entry->tracks[i].pace.t > 1.0f) entry->tracks[i].pace.t = 1.0f;
                 }
             }
             entry->Update();

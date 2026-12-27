@@ -253,7 +253,6 @@ struct Blink {
 /* The menu rows are nsMenuUtil::clMenuNode (keyed in game/clCSPartsTARanking.cpp). */
 #define MENUNODE_FRAME_DT 0.0165f
 #include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 #include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"

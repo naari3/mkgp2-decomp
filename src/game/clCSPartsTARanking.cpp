@@ -39,7 +39,6 @@ struct Cursor {
 };
 typedef std::auto_ptr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
-#define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
 
 extern "C" {
@@ -189,9 +188,6 @@ extern "C++" void clCSPartsTARanking::AdjustColumns()
         xs[0x12] = 16.0f + xs[0x11];
     }
 }
-
-/* This unit's copy of the menu node track constructor (linked as Tween_ctor). */
-FadeTrack::FadeTrack() : speed(0.0f), t(0.0f) {}
 
 void clCSPartsTARanking::Show() {
     float time;

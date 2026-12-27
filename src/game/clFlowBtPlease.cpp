@@ -51,9 +51,6 @@ class clRankLog;
 
 #define MENUNODE_SPRITE Sprite
 #include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
-#define MENUNODE_ZERO 0.0f
-#define MENUNODE_ONE 1.0f
 #include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
 #include "game/types/TextManager.h"
@@ -187,10 +184,10 @@ static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
             for (int j = 0; j < 5; ++j) {
                 FadeTrack *track = &entry->tracks[j];
                 if (track->active == 1) {
-                    track->value = track->from * (1.0f - track->t) + track->to * track->t;
-                    track->t += track->speed;
-                    if (track->t > 1.0f) {
-                        track->t = 1.0f;
+                    track->value = track->from * (1.0f - track->pace.t) + track->to * track->pace.t;
+                    track->pace.t += track->pace.speed;
+                    if (track->pace.t > 1.0f) {
+                        track->pace.t = 1.0f;
                     }
                 }
             }
