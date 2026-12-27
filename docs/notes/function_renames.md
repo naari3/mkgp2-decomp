@@ -3848,6 +3848,7 @@ class StrPcb moved from game/StrPcbLifetimePrivate.h to game/types/StrPcb.h; tha
 game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 - 2026-12-27 lane 3: DriveBehavior::GetWpType9Flag -> IsNoSpin, member flag15 -> noSpin (set by drive type 9; while set clEnemyThink keeps the run interface's grounded flag off, so StartSpin does nothing)
 - 2026-12-27 lane 3: DriveBehavior::HandleWpType -> ApplyDriveType; DriveBehavior::waypoint and DriveStep::waypoint -> item (the value is an item id, the index of g_enemyItemTable, not a waypoint)
+- 2026-12-27 lane 3: SetItem__15clEnemyItemDeguFii -> SetItem__15clEnemyItemDeguFiUc in symbols.txt (the source took `unsigned char` on 12-27 and the old name left the function unpaired in the report)
 
 ### clMnPopup.cpp split (2026-12-27)
 
