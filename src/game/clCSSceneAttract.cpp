@@ -2488,7 +2488,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     env = new CourseEnvironment;
     lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
-    SetActiveCamera(0, camera);
+    Frame_SetHook(0, camera);
     g_raceCamera = camera;
     for (i = 0; i < 11; i++) {
         drivers[i] = 0;
@@ -2953,7 +2953,7 @@ clCSPartsSales2::~clCSPartsSales2() {
         delete this->env;
     }
     g_raceCamera = 0;
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     if (this->camera != 0) {
         delete this->camera;
     }
@@ -3040,7 +3040,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
         }
         self->env = 0;
         g_raceCamera = 0;
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         if (self->camera != 0) {
             delete self->camera;
         }

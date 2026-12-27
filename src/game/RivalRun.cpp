@@ -1308,7 +1308,7 @@ clCGameRB::~clCGameRB()
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         g_objCollChecker = 0;
         delete collision;
         delete scene;

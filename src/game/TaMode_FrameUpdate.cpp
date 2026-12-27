@@ -239,7 +239,7 @@ clGameTimeAttack::clGameTimeAttack() {
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     g_taShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_taShadowLight);
-    SetActiveCamera(0, camera);
+    Frame_SetHook(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
     RaceContext_ClearSlots(GetRaceContextPtr());
@@ -375,7 +375,7 @@ clGameTimeAttack::~clGameTimeAttack()
         delete g_weatherSystem;
         g_weatherSystem = 0;
     }
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     delete g_taGhostCar;
     MemoryManager_Free(g_taGhostFileData);
     g_taGhostCar = 0;

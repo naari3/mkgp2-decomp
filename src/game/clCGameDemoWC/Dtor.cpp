@@ -124,7 +124,7 @@ void clCGameDemoWC::Draw()
 
 clCGameDemoWC::~clCGameDemoWC()
 {
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     if (drawHandle >= 0) TransparentDraw_RemoveByOwner(drawHandle);
     SetPlayerCarObject(0);
     SetCourseScene3D(0);

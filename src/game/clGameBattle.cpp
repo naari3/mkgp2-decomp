@@ -206,7 +206,7 @@ void VSMode_Init(void* self_)
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     g_vsShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
     self->camera = new clShadow(1000.0f, 0.1f, 0x100, 0x100, g_vsShadowLight);
-    SetActiveCamera(0, self->camera);
+    Frame_SetHook(0, self->camera);
     g_raceCamera = self->camera;
     ProcessSystemTick("OK shadow!");
     ClRomTable_ClearPaths();
@@ -473,7 +473,7 @@ clGameBattle::~clGameBattle() {
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         if (this->finalObject) {
             delete this->finalObject;
             this->finalObject = 0;

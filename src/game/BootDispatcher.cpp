@@ -385,7 +385,7 @@ extern "C" unsigned char ServiceButton_Handler() {
 }
 
 /* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
-extern "C" clCallback *SetActiveCamera(int idx, clCallback *hook) {
+extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
     clCallback *old = (&g_frameHooks.begin)[idx];
     (&g_frameHooks.begin)[idx] = hook;
     return old;

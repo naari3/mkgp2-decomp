@@ -57,7 +57,7 @@ clCGameDemoDN::clCGameDemoDN() {
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 clCGameDemoDN::~clCGameDemoDN() {
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     g_playerRenderObj = 0;
     if (drawHandle >= 0) {
         TransparentDraw_RemoveByOwner(drawHandle);

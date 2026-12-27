@@ -375,7 +375,7 @@ clCGameDN::~clCGameDN() {
         delete g_weatherSystem;
         g_weatherSystem = 0;
     }
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     delete grid;
     delete sim;
     if (introCam != 0) {

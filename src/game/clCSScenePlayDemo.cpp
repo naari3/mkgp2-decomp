@@ -104,7 +104,7 @@ DemoRace::~DemoRace() {
     }
     MemoryManager_Free(inputs);
     ProcessSystemTick(0);
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     delete ai;
     delete collision;
     delete g_itemSelects[0];
@@ -410,7 +410,7 @@ DemoRace::DemoRace(int demo, int record) {
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 512, 512, lights);
-    SetActiveCamera(0, shadow);
+    Frame_SetHook(0, shadow);
     g_raceCamera = shadow;
     RaceContext_ClearSlots(GetRaceContextPtr());
     ProcessSystemTick(0);

@@ -31,7 +31,7 @@ unsigned char CardRw_IsOn(void);
 #endif
 unsigned char CardRwOff_Get(void);
 void CardRwOff_Set(int);
-struct clCallback *SetActiveCamera(int idx, struct clCallback *hook);
+struct clCallback *Frame_SetHook(int idx, struct clCallback *hook);
 unsigned char CameraOff_Get(void);
 void CameraOff_Set(int);
 int isEnglishVersion(void);

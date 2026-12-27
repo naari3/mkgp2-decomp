@@ -422,7 +422,7 @@ clCGameDK::~clCGameDK()
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         delete shots;
         delete scene;
         delete lakitu;

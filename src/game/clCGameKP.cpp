@@ -940,7 +940,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         delete g_weatherSystem;
         g_weatherSystem = 0;
     }
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     SetCourseScene3D(0);
     delete scene;
     delete lakitu;

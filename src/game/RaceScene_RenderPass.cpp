@@ -295,7 +295,7 @@ clGameSingle::clGameSingle()
     g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
     heap = HeapStats_DumpForTag("light", heap);
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceRenderTarget);
-    SetActiveCamera(0, camera);
+    Frame_SetHook(0, camera);
     g_raceCamera = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
     ProcessSystemTick("OK shadow!");
@@ -502,7 +502,7 @@ clGameSingle::~clGameSingle()
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         if (this->overlay != 0) {
             delete this->overlay;
             this->overlay = 0;

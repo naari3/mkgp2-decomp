@@ -898,3 +898,14 @@ HSD_JObjReqAnimAll
 HSD_RObjReqAnimAllByFlags
 HSD_ArchiveGetPublicAddress
 BootStateStruct_Get
+ServiceButton_Handler
+BackupBuffer_InitAsTexture
+Frame_UpdatePerFrameState
+Frame_PostDrawOverlay
+Frame_PostDraw_BackupBuffer
+Frame_Begin
+Game_Shutdown
+BootDispatcher
+BootStateStruct_RefreshIfDue
+HeapStats_DumpForTag
+DebugLog_LvIdMsg
