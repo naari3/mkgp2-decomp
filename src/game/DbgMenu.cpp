@@ -221,17 +221,14 @@ extern "C" {
 extern void ModelView_Draw(DbgModel *p); /* clCSSceneAccolade.cpp's; no header declares it */
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
 /* the GX headers take enums; this unit passes ints */
-extern void GXSetZCompLoc(int a);
-extern void GXSetZMode(int a, int b, int c);
-extern void GXSetCullMode(int a); /* dolphin/gx/GXCull.h declares it with other types than this unit uses */
+#include "dolphin/gx/GXPixel.h"
+#include "dolphin/gx/GXCull.h"
 #include "dolphin/gx/GXTransform.h"
 /* dolphin/mtx.h clashes with this unit's own Vec */
-extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
-extern void GXSetScissor(int x, int y, int w, int h);
+#include "game/types/mtx_fns.h"
 /* dolphin/mtx.h clashes with this unit's own Vec */
-extern void C_MTXLookAt(float m[3][4], Vec3 *eye, Vec3 *up, Vec3 *at);
-extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
-extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
+#include "dolphin/gx/GXTev.h"
+#include "dolphin/gx/GXLighting.h"
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern Particle g_dbgParticles[500];
@@ -246,24 +243,10 @@ extern char g_dbgParticleUsed[500];
 #include "game/types/TEXHeader.h"
 
 extern "C" {
-extern void GXSetBlendMode(int a, int b, int c, int d); /* GX enums in dolphin/gx; this unit passes ints */
-extern void GXSetNumTexGens(int n); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
-extern void GXSetTexCoordGen2(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
-extern void GXSetNumChans(int n); /* dolphin/gx/GXLighting.h declares it with other types than this unit uses */
-extern void GXSetNumTevStages(int n); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
-extern void GXSetTevOrder(int a, int b, int c, int d); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
-extern void GXSetTevOp(int a, int b); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
-extern void GXSetTevColorIn(int a, int b, int c, int d, int e); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
-extern void GXSetTevColorOp(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
-extern void GXSetTevAlphaIn(int a, int b, int c, int d, int e); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
-extern void GXSetTevAlphaOp(int a, int b, int c, int d, int e, int f); /* dolphin/gx/GXTev.h declares it with other types than this unit uses */
-extern void GXClearVtxDesc(void); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
-extern void GXSetVtxDesc(int a, int b); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
-extern void GXSetVtxAttrFmt(int a, int b, int c, int d, int e); /* dolphin/gx/GXGeometry.h declares it with other types than this unit uses */
+#include "dolphin/gx/GXGeometry.h"
 /* kept local: with dolphin/gx/GXTexture.h in place of the local copies this unit does not build */
 extern void GXLoadTexObj(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
 extern void GXLoadTlut(void *obj, int id); /* dolphin/gx/GXTexture.h declares it with other types than this unit uses */
-extern void GXBegin(int prim, int fmt, int n);
 }
 
 #include "game/types/clCamera.h"
