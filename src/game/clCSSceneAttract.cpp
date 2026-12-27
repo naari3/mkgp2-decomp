@@ -113,15 +113,12 @@ extern "C" {
 void *SceneCache_AcquireModel(class SprScene *set, int id);
 void *SceneCache_AcquireACamera(class SprScene *set, int id);
 #include "triforce/amsys.h"
-int isEnglishVersion(void);
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/PCBCheck.h"
-extern unsigned char Sci2Card_GetReceiptTestFlag(void);
-extern unsigned char CardRwAvailable_Get(void);
+#include "game/Sci2CardRW.h"
 #include "game/Backup.h"
-extern unsigned char CardRwOff_Get(void);
 #include <dolphin/gx/GXEnum.h>
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXCull.h>
@@ -132,7 +129,6 @@ extern unsigned char CardRwOff_Get(void);
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/gx/GXTransform.h>
-unsigned char CameraAvailable_Get(void);
 #include "game/NamCam.h"
 #include "game/Rumble.h"
 #include "game/texPalette.h"
