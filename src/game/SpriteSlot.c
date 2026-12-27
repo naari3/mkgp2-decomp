@@ -56,7 +56,7 @@ void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float fram
  * 3x4 world matrix at +0x44.
  */
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "sysdolphin/baselib/debug.h"
 #include "game/clNormal3D.h"

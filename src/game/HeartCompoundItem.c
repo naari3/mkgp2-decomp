@@ -20,7 +20,7 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 typedef float Mtx34[3][4];
 
 #include "game/DrawEffectSpawn.h"

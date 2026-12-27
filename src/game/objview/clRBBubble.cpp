@@ -17,7 +17,7 @@
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 /* A C aggregate, as in the old C units: `nearest = origin` is then a word
  * copy (lwz/stw), not a float member copy. */

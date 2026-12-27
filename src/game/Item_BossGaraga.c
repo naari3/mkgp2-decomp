@@ -20,7 +20,7 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/DrawEffectSpawn.h"
 #include "game/byvalue/ItemObject_GetGroundTypeAt.h"

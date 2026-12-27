@@ -13,7 +13,7 @@
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
 struct YukinkoEntry {

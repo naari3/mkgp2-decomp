@@ -112,7 +112,7 @@ int KartDriver::SetExpressionByIndex(int index) {
 /* AnimState_UpdateEquipped @ 0x8003DF8C: pose the equipped item on the
  * kart (with its draw-in spin) and fire it when the equip timer hits 30. */
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -1444,7 +1444,6 @@ int KartDriver::ReactRear() {
 
 struct HSD_JObj;
 float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4];
-typedef float Mtx[3][4];
 static inline float (*KartDriver_GetRootMtx(KartDriver *self))[4] {
     if (self->model == 0 || self->driver == 0) {
         return 0;

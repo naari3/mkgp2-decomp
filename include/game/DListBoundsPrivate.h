@@ -4,7 +4,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
 #include "game/types/Vec.h"
-typedef float (*MtxPtr)[4];
+#include "game/types/MtxTypes.h"
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
 #include "game/types/HSD_PObj.h"

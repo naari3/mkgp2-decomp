@@ -8,7 +8,7 @@ struct clNormal3D;
 struct KartDriver;
 struct TornadoEffect;
 struct HSD_JObj;
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 /* The RB challenge cup's opening demo (clCGameDemoRB.cpp). */
 struct clCGameDemoRB : clCGameDemo {

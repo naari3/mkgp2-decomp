@@ -364,7 +364,7 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
  * scaling anim state, follow the hand joint while held, and either launch
  * it (phase 1) or drop it (phase 2). */
 
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/AnimState.h"
 #include "game/Mtx_TransposeToMtx44.h"

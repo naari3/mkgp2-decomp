@@ -20,7 +20,7 @@ void __assert(char *,int,char *);
 }
 #include "game/types/operator_new.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 #include "game/types/GXChannel.h"
 extern "C" {
 /* on Vec and the local Mtx typedef; see above */

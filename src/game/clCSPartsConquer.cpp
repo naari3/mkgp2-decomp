@@ -17,7 +17,7 @@ C_REGION_BEGIN
 C_REGION_END
 #include "game/clsound/ClSound.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/TextManager.h"

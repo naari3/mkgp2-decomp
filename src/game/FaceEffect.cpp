@@ -17,7 +17,7 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
 

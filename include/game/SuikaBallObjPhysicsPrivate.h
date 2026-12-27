@@ -6,7 +6,7 @@
  * Vec/Mtx mirror dolphin/mtx.h; that header currently requires unavailable
  * standard headers through dolphin/types.h in this TU flag recipe. */
 #include "game/types/Vec.h"
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/BallProbes.h"
 #include "game/Terrain.h"

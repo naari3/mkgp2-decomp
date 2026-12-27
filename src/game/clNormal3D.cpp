@@ -35,7 +35,7 @@ HSD_JObj *clNormal3D::GetFirstChildJObj(HSD_JObj *target)
 extern "C" {
 /* JObj tree walkers for clNormal3D, 0x80030D48..0x80031408: texture matrix
  * offset and recursive render-mode flag set. */
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 
 DObjView *HSD_JObjGetDObj(HSD_JObj *jobj);

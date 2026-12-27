@@ -10,7 +10,7 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 #include "game/ItemEffectBus.h"
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/MathLib.h"
 struct ItemObject;

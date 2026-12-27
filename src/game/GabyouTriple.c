@@ -26,7 +26,7 @@
  * so the layout is declared locally.
  */
 
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 
 
 

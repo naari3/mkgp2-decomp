@@ -11,7 +11,7 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/types/Mtx44.h"
+#include "game/types/MtxTypes.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
@@ -304,13 +304,13 @@ void Item_Tick_HigeMissile(ItemObject *self)
     Item_Move(self);
     Item_PlaceSpriteVia(self, &pos, &rot);
     if (sub->fx != 0) {
-        Matrix4_Identity(m.m);
-        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m.m, m.m);
-        Mtx44_Scale_PerAxis(m.m, m.m, self->scale, self->scale, self->scale);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m.m, m.m);
+        Matrix4_Identity(m);
+        Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m, m);
+        Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         tp = self->position;
-        Mtx44_Translate(m.m, m.m, &tp);
-        Mtx_TransposeFromMtx44(&m34, m.m);
+        Mtx44_Translate(m, m, &tp);
+        Mtx_TransposeFromMtx44(&m34, m);
         VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, &m34);
     }
     ItemObject_TickTimers(sub->timers);

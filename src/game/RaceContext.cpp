@@ -38,7 +38,7 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
 #include "game/types/ItemObject.h"
 #include "game/types/RaceContextSlot.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/clGame.h"
 #include "game/ItemAlias.h"

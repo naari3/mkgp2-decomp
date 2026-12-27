@@ -374,7 +374,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
  * out. While thrown it rides in front of the
  * kart, lerped from the hand matrix. State 3 frees the item. */
 
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 typedef float Mtx34[3][4];
 
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx34 */

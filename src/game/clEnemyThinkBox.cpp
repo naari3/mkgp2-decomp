@@ -334,7 +334,7 @@ C_REGION_END
 #pragma cplusplus reset
 
 #include "game/types/Vec.h"
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 #include "game/types/mtx_fns.h"
 struct AIFramePosition : Vec {
     AIFramePosition(float a, float b, float c) {

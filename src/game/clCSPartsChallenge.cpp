@@ -20,7 +20,7 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 
-typedef float Mtx[3][4];
+#include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/types/TextManager.h"
 

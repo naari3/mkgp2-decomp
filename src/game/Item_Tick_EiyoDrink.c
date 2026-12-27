@@ -8,7 +8,7 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 
-typedef float Mtx44[4][4];
+#include "game/types/MtxTypes.h"
 
 #include "game/Mtx_TransposeToMtx44.h"
 extern void Effect_BindRes25_Init(struct DrawEffect *); /* with DrawEffectCoinFx.h in place of this copy the unit does not build the same */

@@ -12,7 +12,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
-#include "game/types/Mtx44.h"
+#include "game/types/MtxTypes.h"
 #include "game/types/CameraView.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
@@ -347,13 +347,13 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
-    Matrix4_Identity(m.m);
-    Mtx44_Scale_Uniform(self->scale, m.m, m.m);
-    Matrix4_PreMultiplyRotZ(self->rotation.z, m.m, m.m);
-    Matrix4_PreMultiplyRotX(pitch, m.m, m.m);
-    Matrix4_PreMultiplyRotY(yaw, m.m, m.m);
-    Mtx44_Translate(m.m, m.m, self->position);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m.m);
+    Matrix4_Identity(m);
+    Mtx44_Scale_Uniform(self->scale, m, m);
+    Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+    Matrix4_PreMultiplyRotX(pitch, m, m);
+    Matrix4_PreMultiplyRotY(yaw, m, m);
+    Mtx44_Translate(m, m, self->position);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     if (sub->fx != 0) {
         Vec3_Copy(&sub->fx->pos, &self->position);
         Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);
