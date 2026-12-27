@@ -26,7 +26,7 @@ public:
     char pad24[4];
     float bannerT;
     int bannerPhase;
-    int credits;
+    int coinsNeeded;
     unsigned char creditChanged;
     int f38;
     bool rumble;

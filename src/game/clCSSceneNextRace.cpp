@@ -35,7 +35,7 @@ class clRankLog;
 
 
 #define LABEL(p, slot, text, y) p->DrawText(slot, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
-#define COUNT_LABEL(p, text, y) p->DrawText(0, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
+#define COUNT_LABEL(p, text, y) p->DrawText(0, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->coinsNeeded)
 #define TEXTURE(p, slot, text, x) p->DrawText(slot, text, x, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
@@ -47,14 +47,14 @@ struct clCSPartsYNWindowNR;
 static inline unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
 
 struct clCSPartsYNWindowNR : clCSPartsYNWindow {
-    int credits;
+    int coinsNeeded;
     unsigned char creditReady, expired, multiple, changed, confirmed;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
         this->SetTimer(1200);
-        credits = CreditMgr_GetCoinsNeeded(1);
+        coinsNeeded = CreditMgr_GetCoinsNeeded(1);
         changed = 0;
         int coins = CreditMgr_GetCoinsPerCredit(1);
-        if (coins > 1 && coins != credits) changed = 1;
+        if (coins > 1 && coins != coinsNeeded) changed = 1;
         creditReady = 0;
         expired = 0;
         multiple = g_backupData.coin;
@@ -66,9 +66,9 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
      * timer branch. Moving it into an inline member changes the code.
      * natural: `return Finish();` with the closing code in bool Finish() */
     virtual bool IsReady() {
-    int oldCredits = credits;
-    credits = CreditMgr_GetCoinsNeeded(1);
-    if (oldCredits != credits) {
+    int oldNeeded = coinsNeeded;
+    coinsNeeded = CreditMgr_GetCoinsNeeded(1);
+    if (oldNeeded != coinsNeeded) {
         changed = 1;
         SetTimer(1200);
     }
@@ -82,7 +82,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
         SetCursor(1);
     } else {
         if (GetCursor() == 0) {
-            if (credits > 0) {
+            if (coinsNeeded > 0) {
                 if (pressed) {
                     SetRumbleMode(0, 1, 1);
                     StartSlotAnim(0);
@@ -113,7 +113,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     }
 finish:
     if (GetCursor() == 0) {
-        if (credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
+        if (coinsNeeded <= 0 && CreditMgr_TryConfirmPlay(1)) {
             g_continueChosen = 1;
             clRankLog *t = RankLog_Get();
             if (t) {
@@ -128,7 +128,7 @@ finish:
 }
     virtual void DrawExtra() {
     DrawSprite(0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    if (credits > 0) {
+    if (coinsNeeded > 0) {
         if (isEnglishVersion() == 1) {
             if (changed) {
                 LABEL(this, 0, "Please insert", 46.0f);
@@ -156,7 +156,7 @@ finish:
         }
     } else {
         if (isEnglishVersion() == 1) {
-            if (credits < 0) {
+            if (coinsNeeded < 0) {
                 LABEL(this, 0, "Step on gas pedal", 46.0f);
                 LABEL(this, 0, "　　　　　　to start", 76.0f);
             }
@@ -169,10 +169,10 @@ finish:
 }
 };
 
-/* credits is the coins still missing (CreditMgr_GetCoinsNeeded): 0 or less
+/* coinsNeeded is the coins still missing (CreditMgr_GetCoinsNeeded): 0 or less
  * means the next race can be paid for. */
 static inline unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel) {
-    return panel->credits <= 0;
+    return panel->coinsNeeded <= 0;
 }
 
 struct clCSSceneNextRace : clSceneInterface {

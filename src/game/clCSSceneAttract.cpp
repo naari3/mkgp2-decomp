@@ -932,7 +932,7 @@ public:
         timer = 0;
         duration = arg;
         on = 0;
-        credits = CreditMgr_GetCoinsNeeded(0);
+        coinsNeeded = CreditMgr_GetCoinsNeeded(0);
         if (lang == 0) {
             sprite = new Sprite(0x138, 1, 0);
         } else {
@@ -951,7 +951,7 @@ public:
     int timer;
     int duration;
     unsigned char on;
-    int credits;
+    int coinsNeeded;
     Sprite *sprite;
 };
 
@@ -3379,7 +3379,7 @@ clCSSceneAttract::clCSSceneAttract() {
     firstLoop = 1;
     bannerT = 0.0f;
     bannerPhase = 0;
-    credits = CreditMgr_GetCoinsNeeded(0);
+    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
     f38 = 0;
     if (g_backupData.region == 2) {
@@ -3455,9 +3455,9 @@ void clCSPartsTitle::Update() {
     if (sprite != 0) {
         sprite->AdvanceAnim(0.0165f);
     }
-    prev = credits;
-    credits = CreditMgr_GetCoinsNeeded(0);
-    if (credits != prev) {
+    prev = coinsNeeded;
+    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
+    if (coinsNeeded != prev) {
         timer = 0;
     }
     timer++;
@@ -3476,9 +3476,9 @@ void clCSPartsTitle::Update() {
     }
 }
 void clCSSceneAttract::Update() {
-    int prev = credits;
-    credits = CreditMgr_GetCoinsNeeded(0);
-    if (credits != prev) {
+    int prev = coinsNeeded;
+    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
+    if (coinsNeeded != prev) {
         const AttractStep *e;
         creditChanged = 1;
         e = g_attractStatusEntries;
@@ -3912,7 +3912,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
     firstLoop = 1;
     bannerT = 0.0f;
     bannerPhase = 0;
-    credits = CreditMgr_GetCoinsNeeded(0);
+    coinsNeeded = CreditMgr_GetCoinsNeeded(0);
     creditChanged = 0;
     f38 = 0;
     course = 0;
