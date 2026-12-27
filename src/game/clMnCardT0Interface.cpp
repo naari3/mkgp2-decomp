@@ -4,7 +4,6 @@
  */
 
 /* Its table leaves Finish/Update/Draw pure (null slots). */
-#define CLYTASK_EMIT_VTABLES
 #include "game/types/clMnCardClasses.h"
 #include "game/types/PlayerData.h"
 #include "game/types/FlowController.h"

@@ -1,7 +1,8 @@
 /* clCSResultGP: .text 0x801493B0..0x80149D90.
  * Split from RaceHud_80147470.cpp to keep this original file's distinct
  * clYTaskInterface/clCTaskInterface RTTI copies and compiler-emitted vtable.
- * GC/2.6, non-deferred: static positions precede the RTTI names.
+ * Built with -inline deferred: the functions stand in the reverse of their
+ * .text order.
  */
 #include "game/types/RaceHud_support.h"
 #include "game/GameIds.h"
@@ -17,26 +18,51 @@
 #include "game/types/clCSPartsResultRank.h"
 
 #include "game/types/clCSResultGP.h"
-#include "game/clCSResultGP_Finish.h"
 #include "game/clCSResultGP.h"
 
 extern const float g_resultGPSlotX[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
-void clCSResultGP::DrawModels() {
-    if (this->on) {
+extern "C" void clCSResultGP_Load(void) {
+    if (g_gameMode == GAMEMODE_VS) {
         int i;
-        for (i = 0; i < 6; i++) {
-            if (this->e[i].phase > clCSResultGPEntry::PHASE_WAIT) {
-                this->e[i].obj->Draw();
+        for (i = 0; i < 8; i++) {
+            KartDriver *k = RaceSlot_GetDriverPtr(i);
+            if (k != 0) {
+                int kind = k->slot;
+                int sub = k->chara;
+                if (kind >= 0 && kind <= 3) {
+                    PreloadResource(FaceEffect_GetNameRes(kind, sub, 0));
+                }
             }
         }
     }
+    clCSPartsGoal_Load();
+    clCSPartsResultRank_Preload();
 }
 
-void clCSResultGP::Draw() {
-    if (goal != 0) {
-        if (goal->CanDraw()) {
-            goal->Draw();
-        }
+clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
+    int i;
+    layer = ly;
+    t = 0.0f;
+    goal = new clCSPartsGoal(ly, 0);
+    rank = new clCSPartsResultRank;
+    rank->SetLayer(ly);
+    rank->Start();
+    unused28 = 0;
+    for (i = 0; i < 6; i++) {
+        e[i].phase = clCSResultGPEntry::PHASE_NONE;
+        e[i].t = 0.0f;
+        e[i].obj = 0;
+    }
+    highlight = 6;
+    on = 0;
+}
+
+clCSResultGP::~clCSResultGP() {
+    int i;
+    if (goal != 0) goal->Finish();
+    delete rank;
+    for (i = 0; i < 6; i++) {
+        if (e[i].obj != 0) delete e[i].obj;
     }
 }
 
@@ -173,48 +199,21 @@ void clCSResultGP::Update() {
     this->t += 1.0f;
 }
 
-clCSResultGP::~clCSResultGP() {
-    int i;
-    if (goal != 0) goal->Finish();
-    delete rank;
-    for (i = 0; i < 6; i++) {
-        if (e[i].obj != 0) delete e[i].obj;
+void clCSResultGP::Draw() {
+    if (goal != 0) {
+        if (goal->CanDraw()) {
+            goal->Draw();
+        }
     }
 }
 
-clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
-    int i;
-    layer = ly;
-    t = 0.0f;
-    goal = new clCSPartsGoal(ly, 0);
-    rank = new clCSPartsResultRank;
-    rank->SetLayer(ly);
-    rank->Start();
-    unused28 = 0;
-    for (i = 0; i < 6; i++) {
-        e[i].phase = clCSResultGPEntry::PHASE_NONE;
-        e[i].t = 0.0f;
-        e[i].obj = 0;
-    }
-    highlight = 6;
-    on = 0;
-}
-
-extern "C" void clCSResultGP_Load(void) {
-    if (g_gameMode == GAMEMODE_VS) {
+void clCSResultGP::DrawModels() {
+    if (this->on) {
         int i;
-        for (i = 0; i < 8; i++) {
-            KartDriver *k = RaceSlot_GetDriverPtr(i);
-            if (k != 0) {
-                int kind = k->slot;
-                int sub = k->chara;
-                if (kind >= 0 && kind <= 3) {
-                    PreloadResource(FaceEffect_GetNameRes(kind, sub, 0));
-                }
+        for (i = 0; i < 6; i++) {
+            if (this->e[i].phase > clCSResultGPEntry::PHASE_WAIT) {
+                this->e[i].obj->Draw();
             }
         }
     }
-    clCSPartsGoal_Load();
-    clCSPartsResultRank_Preload();
 }
-
