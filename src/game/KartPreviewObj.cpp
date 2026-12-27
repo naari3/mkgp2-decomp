@@ -50,7 +50,7 @@ void KartPreview::Draw() {
 extern "C" {
 struct HSD_JObj;
 struct HSD_JObj;
-#include <dolphin/mtx.h>
+float PSVECMag(float *v); /* SDK; with <dolphin/mtx.h> instead the compiler-numbered objects move (extab_renumber RISKY, tried 2026-12-27) */
 #include "game/KartJointData.h"
 }
 
@@ -244,7 +244,7 @@ int KartPreview::Update(float target) {
             float mag;
 
             t = 0;
-            mag = PSVECMag((Vec *)this->vel);
+            mag = PSVECMag(this->vel);
             if (mag > 0.6f) {
                 t = 90;
             } else if (mag > 0.4f) {
