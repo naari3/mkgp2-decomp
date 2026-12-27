@@ -1533,8 +1533,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         eye.z = eye.z - 40.0f * fwd.z;
         eye.y += 23.0f;
         at.y += 17.3f;
-        CObj_LoadIntoGX(scene, &eye);
-        CObj_ApplyViewport(scene, &at);
+        CObj_SetEyePosition(scene, &eye);
+        CObj_SetInterest(scene, &at);
     } else if (defeated == 0) {
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
         PSMTXRotRad(tmp, 'Y', 3.1415927f);

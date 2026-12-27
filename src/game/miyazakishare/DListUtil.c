@@ -1938,7 +1938,7 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
     }
     {
         GXColor color = { r, g, b, a };
-        Scene3D_GetCameraPos(scene, &fov, &aspect);
+        Scene3D_GetPerspective(scene, &fov, &aspect);
         h = depth * (float)tan(0.017453292f * (0.5f * fov));
         w = h * aspect;
         GXClearVtxDesc();

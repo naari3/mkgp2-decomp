@@ -162,11 +162,11 @@ clFlowKart::clFlowKart() {
     vector.x = 0.0f;
     vector.y = 0.0f;
     vector.z = z;
-    CObj_LoadIntoGX(scene, &vector);
+    CObj_SetEyePosition(scene, &vector);
     vector.x = 0.0f;
     vector.y = 0.0f;
     vector.z = 0.0f;
-    CObj_ApplyViewport(scene, &vector);
+    CObj_SetInterest(scene, &vector);
     character = g_characterId;
     SetupDrivers(character);
     if (MenuInput_Get()) {

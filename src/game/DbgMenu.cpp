@@ -1347,8 +1347,8 @@ void clHidaka_test02::UpdateCamera()
     if (Pad0()->IsPressed(0x800)) {
         DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
     }
-    CObj_LoadIntoGX(this->scene, &this->pos);
-    CObj_ApplyViewport(this->scene, &this->target);
+    CObj_SetEyePosition(this->scene, &this->pos);
+    CObj_SetInterest(this->scene, &this->target);
     SetCourseScene3D(this->scene);
     clItemBoxManager_Update(ItemBoxMan());
     this->env->UpdateAndCullZones_Timed();

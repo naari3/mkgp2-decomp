@@ -89,7 +89,7 @@ void clDKRain::Update() {
                 SoundMgr_PlaySE(0x3A);
             }
             SoundMgr_SetVolume(0x3A, 0x64);
-            model->Update(CObj_GetLineBufferPtr(cam), (float (*)[4])view);
+            model->Update(CObj_GetFrustum(cam), (float (*)[4])view);
         }
     }
     if (archive) {

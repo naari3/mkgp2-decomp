@@ -1409,9 +1409,9 @@ clCGameRB::clCGameRB() {
     scene = new clCamera(GetKartModelNameEntry((int)g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    Scene3D_GetCameraPos(scene, &camA, &camB);
+    Scene3D_GetPerspective(scene, &camA, &camB);
     camA += 10.0f;
-    Scene3D_SetupProjection(scene, camA, camB);
+    Scene3D_SetPerspective(scene, camA, camB);
     hud = new HudManager(participants);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_COURSE, 0);

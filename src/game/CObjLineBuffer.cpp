@@ -33,7 +33,7 @@ int clCamera::SetMode(unsigned char value)
     return 1;
 }
 
-extern "C" void *CObj_GetLineBufferPtr(struct clCamera *self)
+extern "C" void *CObj_GetFrustum(struct clCamera *self)
 {
     return self->projection;
 }

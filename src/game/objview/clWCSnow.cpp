@@ -204,7 +204,7 @@ void clWCSnow::Draw() {
         float angle;
         float aspect;
         Vec3f pos;
-        Scene3D_GetCameraPos(scene, &angle, &aspect);
+        Scene3D_GetPerspective(scene, &angle, &aspect);
         height = tan(0.5f * (0.01745329238474369f * angle));
         width = height * aspect;
         GXChannel ch(Archive_GetRootJObj(model), HSD_JObjGetDObj(Archive_GetRootJObj(model)), 0x40000000, 1);

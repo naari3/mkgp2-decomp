@@ -300,10 +300,10 @@ void VSMode_Init(void* self_)
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
     float projectionX, projectionZ;
-    Scene3D_GetCameraPos(self->scene, &projectionX, &projectionZ);
+    Scene3D_GetPerspective(self->scene, &projectionX, &projectionZ);
     projectionX += 10.0f;
-    Scene3D_SetupProjection(self->scene, projectionX, projectionZ);
-    self->scene->UpdatePerspParam(GetCourseFarPlane());
+    Scene3D_SetPerspective(self->scene, projectionX, projectionZ);
+    self->scene->SetFarClip(GetCourseFarPlane());
     ProcessSystemTick("OK jugemu & etc!!");
     self->collision = new clObjCollChecker;
     g_objCollChecker = self->collision;

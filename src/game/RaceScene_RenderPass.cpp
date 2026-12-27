@@ -339,11 +339,11 @@ clGameSingle::clGameSingle()
     {
         float x;
         float y;
-        Scene3D_GetCameraPos(scene, &x, &y);
+        Scene3D_GetPerspective(scene, &x, &y);
         x += 10.0f;
-        Scene3D_SetupProjection(scene, x, y);
+        Scene3D_SetPerspective(scene, x, y);
     }
-    scene->UpdatePerspParam(GetCourseFarPlane());
+    scene->SetFarClip(GetCourseFarPlane());
     g_lakituStartAnimDone = 0;
     coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);

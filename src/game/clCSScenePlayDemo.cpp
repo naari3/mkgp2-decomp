@@ -438,9 +438,9 @@ DemoRace::DemoRace(int demo, int record) {
     paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot), -1)->full);
     float nearPlane, farPlane;
-    Scene3D_GetCameraPos(scene, &nearPlane, &farPlane);
-    Scene3D_SetupProjection(scene, 10.0f + nearPlane, farPlane);
-    scene->UpdatePerspParam(GetCourseFarPlane());
+    Scene3D_GetPerspective(scene, &nearPlane, &farPlane);
+    Scene3D_SetPerspective(scene, 10.0f + nearPlane, farPlane);
+    scene->SetFarClip(GetCourseFarPlane());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
     lakitu = new LakituStart("jyugemu_start.dat", slot, 0.0f, 0.0f, 0.0f);

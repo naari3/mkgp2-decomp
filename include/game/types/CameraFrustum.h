@@ -3,7 +3,7 @@
 
 /* The view frustum Frustum_Build (Cull_SphereInFrustum.cpp) writes into a
  * clCamera at 0x3034 (clCamera::projection), returned by
- * CObj_GetLineBufferPtr. The planes pass through the eye; their normals
+ * CObj_GetFrustum. The planes pass through the eye; their normals
  * point out of the frustum, so the culling tests compare dot products of
  * a view-space point with the radius. nearZ and farZ are the negated clip
  * distances (view space looks down -z). */

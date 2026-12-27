@@ -8,7 +8,7 @@
  * string literals follow in the order the functions are generated. The
  * class itself is C++ (vtable at 0). The members after Render were C
  * functions on struct clCamera until 12-24; they keep those names as
- * symbols (CObj_*, Scene3D_SetupProjection, Scene3D_GetCameraPos; json). */
+ * symbols (CObj_*, Scene3D_SetPerspective, Scene3D_GetPerspective; json). */
 #pragma cplusplus on
 #include "game/types/clCamera.h"
 #pragma cplusplus reset
@@ -186,7 +186,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     vector.x = matrix[3];
     vector.y = matrix[7] + height;
     vector.z = matrix[11];
-    ApplyViewport(&vector);
+    SetInterest(&vector);
 
     if (this->mode == 1) {
         float a;
@@ -219,7 +219,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
         vector.y += matrix[7];
         vector.z += matrix[11];
     } else C_MTXMultVec(matrix, &vector, &vector);
-    LoadIntoGX(&vector);
+    SetEyePosition(&vector);
 
     if (this->recording == 1 && this->pointCount > 10) {
         float dz = matrix[11] - this->points[1][2];
@@ -254,7 +254,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     return 1;
 }
 
-int clCamera::SetWorldMatrix(const void *matrix) {
+int clCamera::SetViewMatrix(const void *matrix) {
     HSD_CObj *camera;
     if (this->archive == 0) return 0;
     camera = (HSD_CObj *)this->cobj;
@@ -264,19 +264,19 @@ int clCamera::SetWorldMatrix(const void *matrix) {
     return 1;
 }
 
-int clCamera::LoadIntoGX(const void *value) {
+int clCamera::SetEyePosition(const void *value) {
     if (this->archive == 0) return 0;
     HSD_CObjSetEyePosition(this->cobj, (struct Vec *)value);
     return 1;
 }
 
-int clCamera::ApplyViewport(const void *value) {
+int clCamera::SetInterest(const void *value) {
     if (this->archive == 0) return 0;
     HSD_CObjSetInterest(this->cobj, (struct Vec *)value);
     return 1;
 }
 
-int clCamera::SetupProjection(float fov, float aspectIn) {
+int clCamera::SetPerspective(float fov, float aspectIn) {
     float aspect;
 
     if (this->archive == 0) {
@@ -297,7 +297,7 @@ int clCamera::SetupProjection(float fov, float aspectIn) {
     return 1;
 }
 
-void clCamera::GetCameraPos(float *fov, float *aspect) {
+void clCamera::GetPerspective(float *fov, float *aspect) {
     if (this->archive != 0) {
         HSD_CObjGetPerspective(this->cobj, fov, aspect);
     }
@@ -343,7 +343,7 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
     *outZ = transformed.z;
 }
 
-int clCamera::UpdatePerspParam(float farPlane)
+int clCamera::SetFarClip(float farPlane)
 {
     float aspect;
     if (!this->archive) {

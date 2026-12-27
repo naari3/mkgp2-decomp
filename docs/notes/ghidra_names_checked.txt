@@ -917,3 +917,12 @@ FlowDispatcher_Create
 WrapInRange
 Scene_Draw
 DebugPrintf
+CObj_ProjectPoint
+CObj_UnprojectPoint
+CObj_LinePath_Step
+CObj_GetProjMatrix_Cached
+CObj_GetViewMatrix_Cached
+IsDisplayModeEnabled
+DebugTextOutput
+OverlayText
+DeadCounters_PostBootReset

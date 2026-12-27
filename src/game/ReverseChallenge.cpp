@@ -216,9 +216,9 @@ clCGameWC::clCGameWC() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    Scene3D_GetCameraPos(scene, &camA, &camB);
+    Scene3D_GetPerspective(scene, &camA, &camB);
     camA += 10.0f;
-    Scene3D_SetupProjection(scene, camA, camB);
+    Scene3D_SetPerspective(scene, camA, camB);
     hud = new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_UNUSED_17, 0);
@@ -321,8 +321,8 @@ int clCGameWC::Update()
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
         Vec2_RotateY(&dir, &dir, 3.141592f);
         Vec3_Add_DestFirst(&at, &eye, &dir);
-        CObj_LoadIntoGX(scene, &eye);
-        CObj_ApplyViewport(scene, &at);
+        CObj_SetEyePosition(scene, &eye);
+        CObj_SetInterest(scene, &at);
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.5f);

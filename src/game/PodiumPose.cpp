@@ -401,11 +401,11 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
         v.x = g_podiumCamEyeAt[0].x;
         v.y = g_podiumCamEyeAt[0].y;
         v.z = g_podiumCamEyeAt[0].z;
-        CObj_LoadIntoGX(cam, &v);
+        CObj_SetEyePosition(cam, &v);
         v.x = g_podiumCamEyeAt[1].x;
         v.y = g_podiumCamEyeAt[1].y;
         v.z = g_podiumCamEyeAt[1].z;
-        CObj_ApplyViewport(cam, &v);
+        CObj_SetInterest(cam, &v);
     }
 }
 
@@ -547,8 +547,8 @@ void clCSPartsPlatform::Update() {
             }
             break;
         }
-        CObj_LoadIntoGX(cam, &eye);
-        CObj_ApplyViewport(cam, &viewport);
+        CObj_SetEyePosition(cam, &eye);
+        CObj_SetInterest(cam, &viewport);
         timer++;
     }
 }

@@ -291,9 +291,9 @@ clGameTimeAttack::clGameTimeAttack() {
     lapBanner = new FinalLapBanner(g_carObjects[0]->GetDriver());
     ProcessSystemTick("OK jugemu & etc!!");
     float cameraX, cameraY;
-    Scene3D_GetCameraPos(scene, &cameraX, &cameraY);
+    Scene3D_GetPerspective(scene, &cameraX, &cameraY);
     cameraX += 10.0f;
-    Scene3D_SetupProjection(scene, cameraX, cameraY);
+    Scene3D_SetPerspective(scene, cameraX, cameraY);
     Tachometer_Init();
     hud = new HudManager(g_taPathManager);
     g_raceHud = hud;
@@ -565,8 +565,8 @@ int clGameTimeAttack::Update()
             direction.x = 1000.0f * direction.x + book->target.x;
             direction.y = 100.0f + (1000.0f * direction.y + book->target.y);
             direction.z = 1000.0f * direction.z + book->target.z;
-            CObj_LoadIntoGX(scene, &direction);
-            CObj_ApplyViewport(scene, &book->target);
+            CObj_SetEyePosition(scene, &direction);
+            CObj_SetInterest(scene, &book->target);
         }
         camera = g_raceCamera;
         camera->SetViewport(
