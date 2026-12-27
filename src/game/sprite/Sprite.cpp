@@ -819,9 +819,24 @@ void SprSlot_SetPos(float x, float y) {
 
 
 
+/* Listed sprites are drawn additively, the others with a plain blend. */
+static inline void SetSlotBlend(int id) {
+    int i;
+    for (i = 0; i < 24; i++) {
+        if (id == g_sprSlotSpecialIds[i]) {
+            g_sprSlotState.rc.blendMode = 1;
+            g_sprSlotState.rc.blendSrc = 4;
+            g_sprSlotState.rc.blendDst = 1;
+            return;
+        }
+    }
+    g_sprSlotState.rc.blendMode = 1;
+    g_sprSlotState.rc.blendSrc = 4;
+    g_sprSlotState.rc.blendDst = 5;
+}
+
 void SprSlot_Create(int id, int layer, short a, short b, short c) {
     ResCtrl *rc;
-    int i;
     if (g_sprSlotCount < 199) {
         g_sprSlotState.id = id;
         rc = &g_sprSlotState.rc;
@@ -830,23 +845,7 @@ void SprSlot_Create(int id, int layer, short a, short b, short c) {
         if (a > 0 || b > 0 || c > 0) {
             g_sprSlotState.rc.mode = RESCTRL_TEV_ADD;
         }
-        /* fakematch (goto): the special-id blend is set inside the search
-         * loop and jumps past the default one.
-         * natural: break out of the loop, then if (i < 24) {...} else {...},
-         * or an inline IsSpecial(id) predicate (12-27, lane 2: both change
-         * SprSlot_Create). */
-        for (i = 0; i < 24; i++) {
-            if (id == g_sprSlotSpecialIds[i]) {
-                g_sprSlotState.rc.blendMode = 1;
-                g_sprSlotState.rc.blendSrc = 4;
-                g_sprSlotState.rc.blendDst = 1;
-                goto done;
-            }
-        }
-        g_sprSlotState.rc.blendMode = 1;
-        g_sprSlotState.rc.blendSrc = 4;
-        g_sprSlotState.rc.blendDst = 5;
-    done:
+        SetSlotBlend(id);
         g_sprSlotHandles[g_sprSlotCount] = SpriteHandle_CreateDefault(rc, layer);
     }
 }

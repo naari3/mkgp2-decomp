@@ -743,36 +743,24 @@ static inline void *ItemHoming_FindTarget(Vec *scanOrigin, void *owner, float cu
     }
     return bestDriver;
 }
-/* fakematch (goto): both steering cases jump past the fallback to the
- * shared tail. A small inline returning the angle (straight at the target,
- * along the wall, else 0) changes the stack layout.
- * natural: `adjustment = Item_HomingSteerAngle(item, currentYaw, scanEnabled);` */
-void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
+/* The angle to turn the velocity by: straight at the target when nothing is
+ * in the way, else along the first wall the three probes meet, else 0. */
+static inline float Item_HomingSteerAngle(ItemObject *item, float currentYaw, int scanEnabled)
 {
-    Vec origin;
-    Vec avoidTo;
-    Vec avoidFrom;
-    Vec scanOrigin;
-    Vec directTo;
-    Vec directFrom;
-    Float3 turnFactors;
-    Float3 probeDistances;
-    Vec avoidNormal;
-    Vec avoidHit;
-    Vec avoidProbe;
-    Vec directNormal;
-    Vec directHit;
     Vec directProbe;
-    float currentYaw;
-    float adjustment;
-    if (item == 0) {
-        return;
-    }
-    if (yaw != 0) {
-        currentYaw = *yaw;
-    } else {
-        currentYaw = Vec3_ToYaw(&item->velocity);
-    }
+    Vec directHit;
+    Vec directNormal;
+    Vec avoidProbe;
+    Vec avoidHit;
+    Vec avoidNormal;
+    Float3 probeDistances;
+    Float3 turnFactors;
+    Vec directFrom;
+    Vec directTo;
+    Vec scanOrigin;
+    Vec avoidFrom;
+    Vec avoidTo;
+    Vec origin;
     origin = item->position;
     if (item->common.homing != 0) {
         float targetYaw = ItemHoming_GetTargetYaw(&origin, item->common.homing);
@@ -783,8 +771,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
         directFrom = origin;
         if (ItemObject_RaycastWallStub(&directFrom, &directTo,
             &directHit, &directNormal) == 0) {
-            adjustment = BuildOrientationFromYaw(targetYaw - currentYaw);
-            goto steer;
+            return BuildOrientationFromYaw(targetYaw - currentYaw);
         }
     } else if (scanEnabled != 0) {
         scanOrigin = origin;
@@ -792,16 +779,12 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
     }
     if (item->common.homing != 0) {
         int index;
-        float *probeDistance;
-        float *turnFactor;
-        probeDistance = probeDistances.value;
-        turnFactor = turnFactors.value;
-        for (index = 0; index < 3; index++, probeDistance++, turnFactor++) {
+        for (index = 0; index < 3; index++) {
             ItemHoming_GetProbeTables(&probeDistances, &turnFactors);
             Vec3_Set(&avoidProbe, 0.0f, 0.0f,
-                *probeDistance);
+                probeDistances.value[index]);
             Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
-                0.017453289f * (45.0f * *turnFactor) + currentYaw));
+                0.017453289f * (45.0f * turnFactors.value[index]) + currentYaw));
             Vec3_Add_DestFirst(&avoidProbe, &origin, &avoidProbe);
             avoidTo = avoidProbe;
             avoidFrom = origin;
@@ -811,16 +794,28 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
                 currentYaw -= Vec3_ToYaw(&avoidNormal);
                 relativeYaw = BuildOrientationFromYaw(currentYaw);
                 if (0.0f < BuildOrientationFromYaw(currentYaw)) {
-                    adjustment = BuildOrientationFromYaw(1.570796f - relativeYaw);
-                } else {
-                    adjustment = BuildOrientationFromYaw(-1.570796f - relativeYaw);
+                    return BuildOrientationFromYaw(1.570796f - relativeYaw);
                 }
-                goto steer;
+                return BuildOrientationFromYaw(-1.570796f - relativeYaw);
             }
         }
     }
-    adjustment = 0.0f;
-steer:
+    return 0.0f;
+}
+
+void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
+{
+    float currentYaw;
+    float adjustment;
+    if (item == 0) {
+        return;
+    }
+    if (yaw != 0) {
+        currentYaw = *yaw;
+    } else {
+        currentYaw = Vec3_ToYaw(&item->velocity);
+    }
+    adjustment = Item_HomingSteerAngle(item, currentYaw, scanEnabled);
     if (adjustment) {
         Vec2_RotateY(&item->velocity, &item->velocity, adjustment);
         if (yaw != 0) {
