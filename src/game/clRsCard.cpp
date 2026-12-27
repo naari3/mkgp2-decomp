@@ -1,3 +1,6 @@
+/* clRsCard (0x80249E0C..0x8024B77C): the card setup scene. It reads the
+ * card, then runs the card menus (save, name entry, renew, print through
+ * clRsCardT1) and shows the result or a notice. */
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/Rumble.h"
