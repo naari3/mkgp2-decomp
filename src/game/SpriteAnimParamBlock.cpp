@@ -34,7 +34,6 @@ typedef struct SpriteAnimRes {
 
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
-#include "game/SpriteAnimParamBlock.h"
 
 extern "C" {
 
@@ -112,19 +111,16 @@ void SpriteAnimHandle::Reload(int arg) {
 }
 }
 
-extern "C" void SpriteAnimHandle_Flush(SpriteAnimHandle *self) {
-    if (self->sprite) {
-        int i;
-        for (i = 0; i < 50; ++i) {
-            if (self->keys[i] == -1) {
-                break;
-            }
-            if (self->params[i] != self->keys[i]) {
-                Sprite_SetAnimParam(self->sprite, self->params[i], self->keys[i]);
-                self->params[i] = self->keys[i];
+void SpriteAnimHandle::Flush() {
+    if (sprite) {
+        for (int i = 0; i < 50; ++i) {
+            if (keys[i] == -1) break;
+            if (params[i] != keys[i]) {
+                Sprite_SetAnimParam(sprite, params[i], keys[i]);
+                params[i] = keys[i];
             }
         }
-        self->sprite->Release();
+        sprite->Release();
     }
 }
 

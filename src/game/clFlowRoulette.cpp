@@ -13,7 +13,6 @@
    its exception cleanup. */
 #define SPRITEHANDLE_ALPHA_INT /* see game/SpriteHandle.h */
 #include "game/ItemDisplay.h"
-#include "game/SpriteAnimParamBlock.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
 #include "game/MenuInput.h"

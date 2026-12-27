@@ -18,7 +18,6 @@
 #include "game/clGame.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/clTimerDisp.h"
-#include "game/SpriteAnimParamBlock.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/ItemDisplay.h"
@@ -638,7 +637,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
     case ItemGridState::PHASE_IDLE: break;
     case ItemGridState::PHASE_OPEN:
         if (self->timer == 6) {
-            SpriteAnimHandle_Flush(self->groups[0]);
+            self->groups[0]->Flush();
             SpriteHandle_SetActiveFlag(self->handle, 1);
         }
         if (self->timer < 6) {

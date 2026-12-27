@@ -4,7 +4,6 @@
 #include "game/types/ConfettiField.h"
 #include "game/clGame.h"
 #include "game/LObjList.h"
-#include "game/SpriteAnimParamBlock.h"
 #include "game/Scene3D.h"
 #include "game/misc3d/Backup_Region.h"
 

@@ -40,18 +40,7 @@ struct SpriteAnimHandle {
 #else
     SpriteAnimHandle(int resource);
 #endif
-    void Flush() {
-        if (sprite) {
-            for (int i = 0; i < 50; ++i) {
-                if (keys[i] == -1) break;
-                if (params[i] != keys[i]) {
-                    Sprite_SetAnimParam(sprite, params[i], keys[i]);
-                    params[i] = keys[i];
-                }
-            }
-            sprite->Release();
-        }
-    }
+    void Flush();
 #ifdef __cplusplus
     void SetKey(int key, int param);
     void SetAnimParamCached(int oldParam, int newParam);
