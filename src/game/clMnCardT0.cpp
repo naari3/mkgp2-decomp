@@ -19,7 +19,6 @@ int g_cardMenuStep;
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
 #include "game/clMnPopup.h"
-/* sysdolphin state functions: no header in include/ declares them */
 #include "sysdolphin/baselib/state.h"
 }
 struct clMnCardT0 : clMnTaskInterface {

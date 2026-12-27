@@ -132,7 +132,6 @@ extern "C" {
 #include "game/PlayStats.h"
 #include "game/types/FlowPanel.h"
 
-/* sysdolphin state functions: no header in include/ declares them */
 #include "sysdolphin/baselib/state.h"
 #include "game/CardSession.h"
 #include "game/SpriteHandle.h"
