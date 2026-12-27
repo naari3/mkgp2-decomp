@@ -578,7 +578,6 @@ config.libs = [
             MslObject(Matching, "game/CardPrintFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-i src/game", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/SceneRoleTransitions.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", *cflags_msl_cpp]),
             Object(Matching, "game/CreditHud.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/HomingTarget_Draw.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/LampTester.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/misc3d/Backup_Region.cpp", extra_cflags=["-Cpp_exceptions on"]),
             MslObject(Matching, "game/CardCreditFlow.cpp", extab_padding=b"\xC7\x02" * 2, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on", *cflags_msl_cpp]),
