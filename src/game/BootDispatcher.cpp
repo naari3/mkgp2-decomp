@@ -606,7 +606,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     BootPCBCheck_Exit();
     if (!g_backupData.debugDisplay) {
-        SetSyncTarget(55);
+        SetSyncTarget(SYNC_BOOT_NOTICE);
         BootNotice notice;
         while (!notice.Done()) {
             Frame_Begin();

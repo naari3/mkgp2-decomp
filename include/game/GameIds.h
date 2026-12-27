@@ -132,11 +132,12 @@ enum CommonResource {
 };
 
 /* Sync targets outside the flow and the race: the service (test) menu is
- * open (ServiceButton_Handler does nothing then), and the boot PCB check
- * is shown. */
+ * open (ServiceButton_Handler does nothing then), the boot PCB check is
+ * shown, and the boot notice after it (skipped with *DEBUG DISPLAY). */
 enum SystemSyncTarget {
     SYNC_SERVICE_MENU = 0x35,
-    SYNC_BOOT_PCB_CHECK = 0x36
+    SYNC_BOOT_PCB_CHECK = 0x36,
+    SYNC_BOOT_NOTICE = 0x37
 };
 
 /* ItemClassRow::category (g_itemClassTable), named from the rows that

@@ -159,7 +159,7 @@ struct IconSet {
         icons[0].resId = 0x14B9;
         icons[1].resId = 0x14C7;
         icons[2].resId = 0x14C5;
-        icons[3].resId = 0x1ECD;
+        icons[3].resId = RES_BLANK;
         icons[4].resId = 0x14BA;
         icons[5].resId = 0x14C4;
         icons[6].resId = count / 10 + 0x14BA;
@@ -209,7 +209,7 @@ static inline void NkSetCounter(IconSet *icons, int shown) {
     int tens = (shown - ones) / 10;
     icons->icons[3].Clear();
     icons->icons[4].Clear();
-    icons->icons[3].resId = tens != 0 ? tens + 0x14BA : 0x1ECD;
+    icons->icons[3].resId = tens != 0 ? tens + 0x14BA : RES_BLANK;
     icons->icons[4].resId = ones + 0x14BA;
     icons->icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
     icons->icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
