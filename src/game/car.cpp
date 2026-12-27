@@ -150,8 +150,9 @@ extern unsigned char g_lakituDropStarted;
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"
 
-/* the unit's first .data object (0x803F75D0) */
-short CarObject_HandleItemEffect_data_803F75D0[14] = {
+/* The items that still take effect while a tibikko gusuri or gunya gummi
+ * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
+short g_itemsUsableUnderTibikkoGunya[14] = {
     ITEM_STAR, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU,
     ITEM_NINNIKU, ITEM_MELON, ITEM_GENKI_KINOKO, ITEM_OISII_BANANA, ITEM_FAIRY,
     ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK, 0
@@ -217,7 +218,7 @@ struct ItemEffectTable {
     unsigned char laneKindC;           /* 0xc: the kart is a human player's */
     float intensity10;                 /* 0x10 */
     int run14;                         /* 0x14 */
-    int run18;                         /* 0x18 */
+    int effectItemId;                  /* 0x18: the item whose effect runs, -1 once both lanes end */
     int run1c;                         /* 0x1c */
     float runBlend20;                  /* 0x20 */
     float runBlend24;                  /* 0x24 */
@@ -683,9 +684,9 @@ static inline ItemEffectBus *Car_GetItemBus(clCarObject *self)
     return self->driver->itemBus;
 }
 
-static inline int ItemEffectTable_GetRun18(ItemEffectTable *table)
+static inline int ItemEffectTable_GetEffectItemId(ItemEffectTable *table)
 {
-    return table->run18;
+    return table->effectItemId;
 }
 
 /* The first lane's running effect, 0 when it runs none. */
@@ -1009,7 +1010,7 @@ inline int ItemStateBlock::UpdateCurItem() {
 static inline void Car_StartItemHit(clCarObject *self, ItemEffectBus *bus) {
     self->hopping = 0;
     ItemEffectTable *table = self->effectTable.p;
-    int itemId = table->run18;
+    int itemId = table->effectItemId;
     unsigned char hasItem = table->lanes[0].itemId >= 0;
     ItemEffectBus_ApplyItemEventSet(bus, itemId, (hasItem == 1) ? table->lanes[0].state10 : 0);
     TornadoEffect_SetSecondaryItemVisual(self->tornado.p, itemId, 1);
@@ -2494,7 +2495,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     case 0:
         this->hopping = 0;
-        id2 = ItemEffectTable_GetRun18(this->effectTable.get());
+        id2 = ItemEffectTable_GetEffectItemId(this->effectTable.get());
         this->secondary->Clear();
         eventMode = ItemEffectTable_GetEventMode(this->effectTable.get());
         ItemEffectBus_ApplyItemEventSet(bus, id2, eventMode);

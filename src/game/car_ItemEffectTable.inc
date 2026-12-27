@@ -1,10 +1,10 @@
 /* ItemSecondaryLane::Handle and ItemEffectTable: what an item does to the kart
  * that uses it or is hit by it. Included by car.cpp. */
-static inline unsigned char HIE_IsRunKind(ItemEffectTable *tbl) {
-    if (tbl->run18 == 0x98) {
+static inline unsigned char HIE_IsTibikkoOrGunyaRunning(ItemEffectTable *tbl) {
+    if (tbl->effectItemId == ITEM_GUNYA_GUMMI) {
         return 1;
     }
-    if (tbl->run18 == 0x92) {
+    if (tbl->effectItemId == ITEM_TIBIKKO_GUSURI) {
         return 1;
     }
     return 0;
@@ -32,7 +32,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         return 1;
     }
     found2 = 0;
-    p = CarObject_HandleItemEffect_data_803F75D0;
+    p = g_itemsUsableUnderTibikkoGunya;
     for (j = 0; j < 13; j++) {
         if (itemId == *p) {
             found2 = 1;
@@ -40,7 +40,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         }
         p++;
     }
-    if (HIE_IsRunKind(this->owner->effectTable.p) == 1 && !found2) {
+    if (HIE_IsTibikkoOrGunyaRunning(this->owner->effectTable.p) == 1 && !found2) {
         return 1;
     }
     ok = 1;
@@ -49,18 +49,18 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     }
     this->blend = 0.0f;
     switch (itemId) {
-    case 0x17:
+    case ITEM_DASH_KINOKO:
         ok = this->owner->ApplyBoost(5, 3.0f);
         break;
-    case 0x24: case 0x15: case 0x1F: case 0x1E: case 0x20: case 0x16: case 0x10: case 0x0E: case 0x28:
+    case ITEM_STAR: case ITEM_PRINCESS_DRINK: case ITEM_SHELL_BODY: case ITEM_WARIO_CAR: case ITEM_TAMAGO_BODY: case ITEM_MIRACLE_KINOKO: case ITEM_STAR_BANANA: case ITEM_POWER_ESA: case ITEM_MONSTER_SHIELD:
         this->blend = 6.0f;
         ok = this->owner->CancelEffects();
         break;
-    case 0x26: case 0x25: case 0x0C: case 0x14: case 0x0D: case 0x11: case 0x18: case 0x13: case 0x27: case 0x0F: case 0x8B: case 0x91:
+    case ITEM_SPECIAL_COIN_M: case ITEM_SPECIAL_COIN_L: case ITEM_CAKE: case ITEM_NIKU: case ITEM_NINNIKU: case ITEM_MELON: case ITEM_GENKI_KINOKO: case ITEM_OISII_BANANA: case ITEM_FAIRY: case ITEM_MONSTER_ESA: case ITEM_EIYO_DRINK: case ITEM_MAME_DRINK:
         this->blend = 0.5f;
         ok = this->owner->CancelEffects();
         break;
-    case 0x19:
+    case ITEM_KYODAIKA_KINOKO:
         this->blend = 8.0f;
         this->owner->movement.p->scale = 1.5f;
         break;
@@ -68,46 +68,46 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         this->owner->CancelEffects();
         ok = this->owner->ApplyBoost(6, 3.0f);
         break;
-    case 0x1B:
+    case ITEM_NURUNURU_KINOKO:
         this->blend = 8.0f;
         break;
-    case 0x1A:
+    case ITEM_KYUUSYUU_KINOKO:
         this->blend = 8.0f;
         break;
     case 0x142:
         ok = this->owner->ApplyBoost(6, 3.0f);
         break;
-    case 0x21:
+    case ITEM_REIKONKA:
         this->blend = 5.0f;
         break;
-    case 0x1C:
+    case ITEM_TOUMEI_KINOKO:
         this->blend = 8.0f;
         break;
-    case 0x1D:
+    case ITEM_HEAVY_KINOKO:
         this->blend = 5.0f;
         break;
-    case 0x23:
+    case ITEM_HANSYA_SHIELD:
         this->blend = 5.0f;
         break;
-    case 0x22:
+    case ITEM_SHIELD:
         this->blend = 7.0f;
         break;
-    case 0x52:
+    case ITEM_HIGH_BEAM:
         this->blend = 10.0f;
         break;
-    case 0x99:
+    case ITEM_SUPER_STAR:
         this->blend = 10.0f;
         break;
-    case 0x9A:
+    case ITEM_MAGNET:
         this->blend = 10.0f;
         break;
-    case 0x8C:
+    case ITEM_UNIBO:
         this->blend = 5.0f;
         break;
-    case 0x9D:
+    case ITEM_PUMP:
         this->blend = 10.0f;
         break;
-    case 0x9B:
+    case ITEM_BANANA_TRAIN:
         this->blend = 10.0f;
         break;
     default:
@@ -237,7 +237,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
     if (this->run14 < desc->priorityC) {
         this->run14 = desc->priorityC;
     }
-    this->run18 = itemId;
+    this->effectItemId = itemId;
     return 0;
 }
 
@@ -587,7 +587,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
         cursor = (ItemLaneRunCursor *)((char *)cursor + 0x18);
     }
     if (expired == 2) {
-        this->run18 = -1;
+        this->effectItemId = -1;
     }
 }
 

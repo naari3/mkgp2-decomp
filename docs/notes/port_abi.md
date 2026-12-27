@@ -700,7 +700,7 @@ Changed, object files unchanged unless noted:
 | `lbl_80498158` (same file), `ParticleBurst_Draw_rodata_803292B4` | `unsigned int[5]` | `unsigned char[20]` |
 | `s_defaultCourse` (clCGameKP.cpp) | `unsigned int[5]` | a struct, `loseShellOnHit` is a byte |
 | `g_cardRwTopSteps` (CardCreate_Page.cpp) | `void *[16]` | `CardRWTopStep[8]` |
-| `CarObject_HandleItemEffect_data_803F75D0` | `unsigned int[7]` | `short[14]` |
+| `g_itemsUsableUnderTibikkoGunya` | `unsigned int[7]` | `short[14]` |
 | `NameEntry_ctor_rodata_80399E9C` (autodata/rodata_80399830.c) | `unk32[35]` | rows with the layout of `KeyGroup` |
 | receipt text and 24x24 printer bitmaps in Sci2Card_BuildRetryReceiptLine.c (72 arrays) | `unsigned int[]` | `unsigned char[]` |
 | 3 arrays and 14 single words of Shift-JIS text in autodata/sdata2_806D3060.c, sdata2_806D5658.c, sdata2_806DB6E0.c | `unk32` / `unsigned int` | `unsigned char[]` |
