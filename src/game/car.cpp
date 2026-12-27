@@ -258,6 +258,26 @@ typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject
                                   void *effectState, void *mediaReq, void *itemObj,
                                   unsigned char kind, int isPrimary);
 
+/* ItemEffectDesc::steerKind: the EffectSteering_InitFor* call a lane makes. */
+enum ItemSteerKind {
+    ITEMSTEER_NONE = 0,
+    ITEMSTEER_LOCK = 1,
+    ITEMSTEER_VIBRATE = 2,
+    ITEMSTEER_VIBRATE_UNTIMED = 3,
+    ITEMSTEER_VISCOSITY_UNIFORM = 4,
+    ITEMSTEER_VISCOSITY = 5,
+    ITEMSTEER_SPLIT = 6,
+    ITEMSTEER_SHAKE = 7,
+    ITEMSTEER_SCALE = 8,
+    ITEMSTEER_DELAY = 9
+};
+/* ItemEffectDesc::speedKind: the EffectSpeed call. */
+enum ItemSpeedKind { ITEMSPEED_NONE = 0, ITEMSPEED_SPEED = 1, ITEMSPEED_GRIP = 2 };
+/* ItemEffectDesc::camKind: the screen effect started on the player's kart. */
+enum ItemCamKind { ITEMCAM_NONE = 0, ITEMCAM_FADE = 1, ITEMCAM_FLASH = 2, ITEMCAM_SPIN = 3 };
+/* ItemEffectDesc::impactKind. */
+enum ItemImpactKind { ITEMIMPACT_NONE = 0, ITEMIMPACT_STOP = 1 /* the kart stops dead and takes the impact */ };
+
 typedef struct ItemEffectDesc {
     int laneIdx;                       /* 0x0 */
     int itemId;                        /* 0x4 */
@@ -267,21 +287,22 @@ typedef struct ItemEffectDesc {
     int defaultDuration;                    /* 0x10 */
     unsigned char bySide;              /* 0x14: 1: the lane mode (1/2) and sign follow the side the item is on */
     char pad_0x15[0x3];
-    int steerKind18;                   /* 0x18 */
-    float steerParam1c;                /* 0x1c */
-    float steerScale20;                /* 0x20 */
-    float steerParam24;                /* 0x24 */
-    float steerParam28;                /* 0x28 */
-    float steerParam2c;                /* 0x2c */
-    float steerParam30;                /* 0x30 */
-    int speedKind34;                   /* 0x34 */
-    float speedParam38;                /* 0x38 */
-    float speedParam3c;                /* 0x3c */
-    int camKind40;                     /* 0x40 */
-    float camParam44;                  /* 0x44 */
-    int impactKind48;                  /* 0x48 */
+    int steerKind;                     /* 0x18: ItemSteerKind, the wheel effect */
+    float steerDuration;               /* 0x1c: seconds */
+    float steerScale;                  /* 0x20: the effect's value, times the lane's blend
+                                        * (SCALE takes it as is, SPLIT and DELAY as their count) */
+    float steerArg1;                   /* 0x24: the Init function's further arguments, in order */
+    float steerArg2;                   /* 0x28 */
+    float steerArg3;                   /* 0x2c */
+    float steerArg4;                   /* 0x30 */
+    int speedKind;                     /* 0x34: ItemSpeedKind */
+    float speedSeconds;                /* 0x38 */
+    float speedValue;                  /* 0x3c */
+    int camKind;                       /* 0x40: ItemCamKind */
+    float camDuration;                 /* 0x44: the screen effect's length */
+    int impactKind;                    /* 0x48: ItemImpactKind */
     char pad_0x4c[0x4];
-    ItemEffectApplyFn onApply50;       /* 0x50 */
+    ItemEffectApplyFn onApply;         /* 0x50 */
     char pad_0x54[0x10];
 } ItemEffectDesc;
 

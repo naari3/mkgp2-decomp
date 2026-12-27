@@ -320,75 +320,75 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
 
         d2 = lane->desc;
         blendv = lane->blend;
-        steer = d2->steerKind18;
+        steer = d2->steerKind;
         if (steer != 0 && kind != 0) {
-            float sc20 = d2->steerScale20;
-            float prod = sc20 * blendv;
+            float scale = d2->steerScale;
+            float prod = scale * blendv;
             switch (steer) {
-            case 1:
-                EffectSteering_InitForLock(effectState, d2->steerParam1c, prod);
+            case ITEMSTEER_LOCK:
+                EffectSteering_InitForLock(effectState, d2->steerDuration, prod);
                 break;
-            case 2:
-                EffectSteering_InitForVibrate(effectState, d2->steerParam1c, prod, d2->steerParam24);
+            case ITEMSTEER_VIBRATE:
+                EffectSteering_InitForVibrate(effectState, d2->steerDuration, prod, d2->steerArg1);
                 break;
-            case 3:
-                EffectSteering_InitForVibrate_Untimed(effectState, d2->steerParam1c, prod);
+            case ITEMSTEER_VIBRATE_UNTIMED:
+                EffectSteering_InitForVibrate_Untimed(effectState, d2->steerDuration, prod);
                 break;
-            case 4:
-                EffectSteering_InitForViscosity_Uniform(effectState, d2->steerParam1c, prod, d2->steerParam24);
+            case ITEMSTEER_VISCOSITY_UNIFORM:
+                EffectSteering_InitForViscosity_Uniform(effectState, d2->steerDuration, prod, d2->steerArg1);
                 break;
-            case 5:
-                EffectSteering_InitForViscosity(effectState, d2->steerParam1c, prod, d2->steerParam24, d2->steerParam28, d2->steerParam2c, d2->steerParam30);
+            case ITEMSTEER_VISCOSITY:
+                EffectSteering_InitForViscosity(effectState, d2->steerDuration, prod, d2->steerArg1, d2->steerArg2, d2->steerArg3, d2->steerArg4);
                 break;
-            case 6:
-                EffectSteering_InitForSplit(effectState, (int)sc20, d2->steerParam1c);
+            case ITEMSTEER_SPLIT:
+                EffectSteering_InitForSplit(effectState, (int)scale, d2->steerDuration);
                 break;
-            case 7:
-                EffectSteering_InitForShake(effectState, d2->steerParam1c, prod, d2->steerParam24, d2->steerParam28);
+            case ITEMSTEER_SHAKE:
+                EffectSteering_InitForShake(effectState, d2->steerDuration, prod, d2->steerArg1, d2->steerArg2);
                 break;
-            case 8:
-                EffectSteering_InitForScale(effectState, d2->steerParam1c, sc20);
+            case ITEMSTEER_SCALE:
+                EffectSteering_InitForScale(effectState, d2->steerDuration, scale);
                 break;
-            case 9:
-                EffectSteering_InitForDelay(effectState, (int)sc20, d2->steerParam1c);
+            case ITEMSTEER_DELAY:
+                EffectSteering_InitForDelay(effectState, (int)scale, d2->steerDuration);
                 break;
             }
         }
         d2 = lane->desc;
-        if (d2->speedKind34 != 0) {
-            switch (d2->speedKind34) {
-            case 1:
-                EffectSpeed_ApplySpeedScale(mediaReq, d2->speedParam38, d2->speedParam3c);
+        if (d2->speedKind != 0) {
+            switch (d2->speedKind) {
+            case ITEMSPEED_SPEED:
+                EffectSpeed_ApplySpeedScale(mediaReq, d2->speedSeconds, d2->speedValue);
                 break;
-            case 2:
-                EffectSpeed_ApplyGripScale(mediaReq, d2->speedParam38, d2->speedParam3c);
+            case ITEMSPEED_GRIP:
+                EffectSpeed_ApplyGripScale(mediaReq, d2->speedSeconds, d2->speedValue);
                 break;
             }
         }
         {
             const ItemEffectDesc *d4 = lane->desc;
-            int camk = d4->camKind40;
+            int camk = d4->camKind;
             if (camk != 0 && kind != 0) {
-                float f44 = d4->camParam44;
+                float fxTime = d4->camDuration;
                 switch (camk) {
-                case 3:
+                case ITEMCAM_SPIN:
                     PlayCamera_TriggerSpinFlash(owner->camera.p);
                     TornadoEffect_SetSquashY(owner->tornado.p, 0.5f);
                     break;
-                case 1: {
+                case ITEMCAM_FADE: {
                     clScreenEffect *cam;
                     if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
-                    TransitionEffect_Start(cam, f44, 1);
+                    TransitionEffect_Start(cam, fxTime, SCREENFX_FADE);
                     break;
                 }
-                case 2: {
+                case ITEMCAM_FLASH: {
                     clScreenEffect *cam;
                     if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
-                    TransitionEffect_Start(cam, f44, 3);
+                    TransitionEffect_Start(cam, fxTime, SCREENFX_FLASH);
                     break;
                 }
                 }
@@ -397,7 +397,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
         {
             const ItemEffectDesc *d5 = lane->desc;
             void *io = lane->itemObj;
-            ItemEffectApplyFn fnp = d5->onApply50;
+            ItemEffectApplyFn fnp = d5->onApply;
             if (fnp != 0) {
                 fnp(d5, owner, effectState, mediaReq, io, kind, 1);
             }
@@ -406,9 +406,9 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
     {
         const ItemEffectDesc *d6 = lane->desc;
         void *io2 = lane->itemObj;
-        if (d6->impactKind48 != 0 && io2 != 0) {
-            switch (d6->impactKind48) {
-            case 1: {
+        if (d6->impactKind != 0 && io2 != 0) {
+            switch (d6->impactKind) {
+            case ITEMIMPACT_STOP: {
                 KartMovement *mv2 = owner->movement.p;
                 mv2->velocity.x = 0.0f;
                 mv2->velocity.y = 0.0f;
@@ -496,75 +496,75 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
 
                             d2 = other->desc;
                             blendv = other->blend;
-                            steer = d2->steerKind18;
+                            steer = d2->steerKind;
                             if (steer != 0 && kc != 0) {
-                                float sc20 = d2->steerScale20;
-                                float prod = sc20 * blendv;
+                                float scale = d2->steerScale;
+                                float prod = scale * blendv;
                                 switch (steer) {
-                                case 1:
-                                    EffectSteering_InitForLock(est2, d2->steerParam1c, prod);
+                                case ITEMSTEER_LOCK:
+                                    EffectSteering_InitForLock(est2, d2->steerDuration, prod);
                                     break;
-                                case 2:
-                                    EffectSteering_InitForVibrate(est2, d2->steerParam1c, prod, d2->steerParam24);
+                                case ITEMSTEER_VIBRATE:
+                                    EffectSteering_InitForVibrate(est2, d2->steerDuration, prod, d2->steerArg1);
                                     break;
-                                case 3:
-                                    EffectSteering_InitForVibrate_Untimed(est2, d2->steerParam1c, prod);
+                                case ITEMSTEER_VIBRATE_UNTIMED:
+                                    EffectSteering_InitForVibrate_Untimed(est2, d2->steerDuration, prod);
                                     break;
-                                case 4:
-                                    EffectSteering_InitForViscosity_Uniform(est2, d2->steerParam1c, prod, d2->steerParam24);
+                                case ITEMSTEER_VISCOSITY_UNIFORM:
+                                    EffectSteering_InitForViscosity_Uniform(est2, d2->steerDuration, prod, d2->steerArg1);
                                     break;
-                                case 5:
-                                    EffectSteering_InitForViscosity(est2, d2->steerParam1c, prod, d2->steerParam24, d2->steerParam28, d2->steerParam2c, d2->steerParam30);
+                                case ITEMSTEER_VISCOSITY:
+                                    EffectSteering_InitForViscosity(est2, d2->steerDuration, prod, d2->steerArg1, d2->steerArg2, d2->steerArg3, d2->steerArg4);
                                     break;
-                                case 6:
-                                    EffectSteering_InitForSplit(est2, (int)sc20, d2->steerParam1c);
+                                case ITEMSTEER_SPLIT:
+                                    EffectSteering_InitForSplit(est2, (int)scale, d2->steerDuration);
                                     break;
-                                case 7:
-                                    EffectSteering_InitForShake(est2, d2->steerParam1c, prod, d2->steerParam24, d2->steerParam28);
+                                case ITEMSTEER_SHAKE:
+                                    EffectSteering_InitForShake(est2, d2->steerDuration, prod, d2->steerArg1, d2->steerArg2);
                                     break;
-                                case 8:
-                                    EffectSteering_InitForScale(est2, d2->steerParam1c, sc20);
+                                case ITEMSTEER_SCALE:
+                                    EffectSteering_InitForScale(est2, d2->steerDuration, scale);
                                     break;
-                                case 9:
-                                    EffectSteering_InitForDelay(est2, (int)sc20, d2->steerParam1c);
+                                case ITEMSTEER_DELAY:
+                                    EffectSteering_InitForDelay(est2, (int)scale, d2->steerDuration);
                                     break;
                                 }
                             }
                             d2 = other->desc;
-                            if (d2->speedKind34 != 0) {
-                                switch (d2->speedKind34) {
-                                case 1:
-                                    EffectSpeed_ApplySpeedScale(mreq2, d2->speedParam38, d2->speedParam3c);
+                            if (d2->speedKind != 0) {
+                                switch (d2->speedKind) {
+                                case ITEMSPEED_SPEED:
+                                    EffectSpeed_ApplySpeedScale(mreq2, d2->speedSeconds, d2->speedValue);
                                     break;
-                                case 2:
-                                    EffectSpeed_ApplyGripScale(mreq2, d2->speedParam38, d2->speedParam3c);
+                                case ITEMSPEED_GRIP:
+                                    EffectSpeed_ApplyGripScale(mreq2, d2->speedSeconds, d2->speedValue);
                                     break;
                                 }
                             }
                             {
                                 const ItemEffectDesc *d4 = other->desc;
-                                int camk = d4->camKind40;
+                                int camk = d4->camKind;
                                 if (camk != 0 && kc != 0) {
-                                    float f44 = d4->camParam44;
+                                    float fxTime = d4->camDuration;
                                     switch (camk) {
-                                    case 3:
+                                    case ITEMCAM_SPIN:
                                         PlayCamera_TriggerSpinFlash(own2->camera.get());
                                         TornadoEffect_SetSquashY(own2->tornado.get(), 0.5f);
                                         break;
-                                    case 1: {
+                                    case ITEMCAM_FADE: {
                                         clScreenEffect *cam;
                                         if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
-                                        TransitionEffect_Start(cam, f44, 1);
+                                        TransitionEffect_Start(cam, fxTime, SCREENFX_FADE);
                                         break;
                                     }
-                                    case 2: {
+                                    case ITEMCAM_FLASH: {
                                         clScreenEffect *cam;
                                         if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
-                                        TransitionEffect_Start(cam, f44, 3);
+                                        TransitionEffect_Start(cam, fxTime, SCREENFX_FLASH);
                                         break;
                                     }
                                     }
@@ -573,7 +573,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                             {
                                 const ItemEffectDesc *d5 = other->desc;
                                 void *io = other->itemObj;
-                                ItemEffectApplyFn fnp = d5->onApply50;
+                                ItemEffectApplyFn fnp = d5->onApply;
                                 if (fnp != 0) {
                                     fnp(d5, own2, est2, mreq2, io, kc, 0);
                                 }
