@@ -38,8 +38,7 @@ class clRankLog;
 void TaRecord_InsertResult(unsigned short *name, int, int, int, int, float);
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/clGame.h"
-/* sysdolphin state functions: no header in include/ declares them */
-void HSD_StateInvalidate(int state);
+#include "sysdolphin/baselib/state.h"
 /* SDK and C library prototypes; see the note above */
 void GXDrawDone();
 void PreviewModel_ClearLists();
