@@ -46,9 +46,9 @@ def main():
             sys.exit('missing src/' + old)
         if os.path.exists('src/' + new):
             sys.exit('exists src/' + new)
-    srcfiles = tracked(['src', 'include'])
     changed = {}
     for old, new in pairs:
+        srcfiles = tracked(['src', 'include'])
         path_re = re.compile(r'(?<![\w./-])((?:src/)?)' + re.escape(old) + r'(?![\w.])')
         for f in targets():
             if not os.path.exists(f):
@@ -65,9 +65,9 @@ def main():
                     open(f, 'w', encoding='utf-8', errors='surrogateescape').write(t)
         ob, nb = os.path.basename(old), os.path.basename(new)
         if ob not in GENERIC:
-            bare_re = re.compile(r'(?<![\w./-])(?:src/)?(?:game/)?' + re.escape(ob) + r'(?![\w.])')
-            for f in srcfiles:
-                if f == 'src/' + old or not f.endswith(('.c', '.cpp', '.h', '.inc', '.hpp')):
+            bare_re = re.compile(r'(?<![\w./-])(?:src/)?(?:game/)?' + re.escape(ob) + r'(?!\w)')
+            for f in srcfiles + ['configure.py', 'docs/open_work.md']:
+                if f == 'src/' + old or not f.endswith(('.c', '.cpp', '.h', '.inc', '.hpp', '.py', '.md')) or not os.path.exists(f):
                     continue
                 s = open(f, encoding='utf-8', errors='surrogateescape').read()
                 if ob not in s:
