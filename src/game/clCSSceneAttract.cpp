@@ -284,7 +284,7 @@ struct CourseModeInfo {
 };
 
 /* One attract-screen sprite: texture file index, then its rectangle on
- * that texture in pixels. SpriteTex_SetRect takes the four floats from &x. */
+ * that texture in pixels. G2DSprite::SetRect takes the four floats from &x. */
 struct SprEntry {
     unsigned int key;
     float x;

@@ -13533,3 +13533,14 @@ category lookup named GetCourseSectionType, AI_UseItem that only sets a
 target, and item text tables whose _EN / _JP suffixes were the wrong way
 round. Names read and kept go in docs/notes/ghidra_names_checked.txt (one
 per line; `--checked docs/notes/ghidra_names_checked.txt` skips them).
+
+## Names in comments that no longer exist (lane 2, 12-27)
+
+`python3 -I tools/stale_comment_names.py [FILE...]` lists words in
+comments shaped like a function or type name (`Foo_Bar`, `clFoo`) that no
+code under src/ or include/ and no symbols.txt entry uses any more:
+renamed functions, moved files. Most hits are deliberate history (the
+`/* ---- OldUnit.c ---- */` markers of merged units, "split from ..."),
+which you leave alone; lines saying was / formerly / renamed are skipped.
+In 0x800D0000-0x801D0000 seven were real (a moved file, three renamed
+functions, two constructors still called *_Init).

@@ -8,7 +8,7 @@
 /* Course select flow (0x801CE800..0x801D1800): one TU.
  * The TU owns .data 0x8049B1E0..0x8049B4A8 (row layouts, row animations,
  * cup map ids, then the compiler's RTTI/vtable and jump tables), .rodata
- * 0x8039B990..0x8039BF88 and the RTTI .sdata. clFlowCourse_Init addresses
+ * 0x8039B990..0x8039BF88 and the RTTI .sdata. The constructor addresses
  * the row table and the vtable off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
 #include "game/types/pcb_link.h"

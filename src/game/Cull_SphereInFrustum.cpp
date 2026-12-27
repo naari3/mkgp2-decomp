@@ -1,6 +1,6 @@
 /*
  * 0x801375D8..0x80138CE4: course object culling and occluder setup.
- * Activation and the per-frame update live in CourseObjects_80138CE4.cpp.
+ * Activation and the per-frame update live in CoinSystem.c.
  */
 #include "game/types/size_t.h"
 #include "game/Cull_SphereInFrustum.h"

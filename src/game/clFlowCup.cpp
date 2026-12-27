@@ -9,7 +9,7 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
  * clFlowCup::Draw    @ 0x801C7360 (0x3CC)
  * clFlowCup::Update  @ 0x801C772C (0x11C8)
  * clFlowCup::~clFlowCup @ 0x801C88F4 (0x1C0)
- * clFlowCup_Init   @ 0x801C8AB4 (0x7D4)
+ * clFlowCup::clFlowCup @ 0x801C8AB4 (0x7D4)
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
@@ -187,7 +187,7 @@ static inline int GetRound(clFlowCup *self) {
     return round;
 }
 
-/* === clFlowCup_Init (C++ ctor) === */
+/* === clFlowCup::clFlowCup === */
 /* === .data 0x8049AD58..0x8049AE70 (owned by this TU) === */
 
 }
