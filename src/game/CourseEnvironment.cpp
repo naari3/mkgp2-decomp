@@ -454,7 +454,7 @@ public:
     virtual ~clPlaneHitManager();
 };
 #include "game/clPlaneHitManager.h"
-void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h with the definition's declaration did not replace this here (tried 12-25) */
+void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
 const char **GetJointNameTable(void);
 void *SceneDrawList_RegisterArchive(clRom *, int); /* defined returning int; this unit keeps the result as a pointer (archiveRegistration) */
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */

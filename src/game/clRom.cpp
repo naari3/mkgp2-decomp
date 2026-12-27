@@ -34,7 +34,7 @@ int strcmp(const char *a, const char *b);
 /* kept local: with sysdolphin/baselib/archive.h in place of the local copies this unit does not build */
 void HSD_ArchiveFree(void *archive);
 #include "sysdolphin/baselib/memory.h"
-void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h with the definition's declaration did not replace this here (tried 12-25) */
+void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */
 
 HSD_JObj *JObj_GetNext(HSD_JObj *self)
 {

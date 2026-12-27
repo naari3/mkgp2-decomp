@@ -565,9 +565,9 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
 typedef void (*KartItemRenderCb)();
 
 
-extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int arg); /* game/DVDLoad.h with the definition's declaration did not replace this here (tried 12-25) */
+extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int arg); /* game/DVDLoad.h does not declare it; DVDLoad.c defines it returning int with its own DVDLoadCallback type, and this unit casts its callbacks to KartItemRenderCb */
 #include "game/DVDLoad.h"
-extern void HSD_MObjSetOverride(void *sound); /* sysdolphin/baselib/tev.h with the definition's declaration did not replace this here (tried 12-25) */
+extern void HSD_MObjSetOverride(void *sound); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
 
 /* dolphin/gx/GXTev.h clashes with this unit's own GXColor */
@@ -580,7 +580,7 @@ extern void GXSetTevSwapMode(int stage, int sel, int swap);
 #include "sysdolphin/baselib/mobj.h"
 struct DrawEffect;
 #include "game/DrawEffectKartFx.h"
-extern void HSD_MObjClearOverride(void); /* sysdolphin/baselib/tev.h with the definition's declaration did not replace this here (tried 12-25) */
+extern void HSD_MObjClearOverride(void); /* no game header declares tev.c's functions (see HSD_MObjSetOverride) */
 }
 
 
