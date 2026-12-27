@@ -316,7 +316,7 @@ int PCBComm_Process(unsigned char receive, unsigned char send)
     unsigned char update = 0;
     unsigned int tick = OSGetTick();
     if (g_gameMode == GAMEMODE_VS ||
-        (tick - g_pcbLastUpdateTick) / ((*(unsigned int *)0x800000F8 / 4) / 1000) >= 15) {
+        OSTicksToMilliseconds(tick - g_pcbLastUpdateTick) >= 15) {
         update = 1;
         g_pcbLastUpdateTick = tick;
     }

@@ -2632,6 +2632,7 @@
     "@1710": "__RTTI__13clFlowProcess"
   },
   "src/game/clFlowTaPlease.cpp": {
+    "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
     "SetAnimParam__6SpriteFis": "Sprite_SetAnimParam",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "FindParam__6SpriteFs": "SpriteAnim_FindParam",
@@ -4974,6 +4975,10 @@
     "@2421": "@eti_80024734"
   },
   "src/game/clCSSceneAttract.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "Draw__6SpriteFv": "SpriteAnim_Draw",
+    "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__6SpriteFv": "Sprite_Destroy",
@@ -14366,5 +14371,19 @@
     "@84": "@eti_80022C04",
     "@109": "@etb_8000A718",
     "@110": "@eti_80022C10"
+  },
+  "src/game/Item_HanakusoBakudan.c": {
+    "@117": "@etb_8000B914",
+    "@118": "@eti_800242B4",
+    "@263": "@etb_8000B91C",
+    "@264": "@eti_800242C0",
+    "@313": "@etb_8000B924",
+    "@314": "@eti_800242CC"
+  },
+  "src/game/ShellPile.c": {
+    "@91": "@etb_8000B4BC",
+    "@92": "@eti_80023C30",
+    "@143": "@etb_8000B4C4",
+    "@144": "@eti_80023C3C"
   }
 }

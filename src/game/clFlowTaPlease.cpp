@@ -371,7 +371,7 @@ int clFlowTaPlease::Update() {
     this->sprite->Sample((int)(*this->params[3]), &pos);
     this->texts[2]->SetPos(pos.x, pos.y);
     this->sprite->AdvanceAnim(0.0165f);
-    SpritePairOwner_Tick(this->prompt.get());
+    this->prompt.get()->Tick();
     C8SpriteBox *badge = this->box.get();
     if (badge->enabled) {
         if (badge->timer <= 8) {

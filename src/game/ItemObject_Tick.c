@@ -736,10 +736,6 @@ extern void Effect_SparkSprayCompound_Init(struct DrawEffect *);
 extern void Effect_BindRes25_Init(struct DrawEffect *);
 #endif
 #include "game/types/math_fns.h"
-extern void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *sub);
-extern void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub);
-extern void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *sub);
-extern void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub);
 #ifndef __MWERKS__ /* before the macros below rename its declarations */
 #include "game/DrawEffectCoinFx.h"
 #endif

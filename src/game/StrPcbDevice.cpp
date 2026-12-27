@@ -21,9 +21,7 @@ extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 /* triforce/amuart.h declares it as long (long, unsigned char); this unit's int (int, u8) view */
 extern int AmUart_PutByte(int chan, u8 data);
 #include "game/types/mem_fns.h"
-#define OS_BUS_CLOCK (*(unsigned int *)0x800000F8)
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-#define OSTicksToMicroseconds(ticks) (((ticks) * 8) / (OS_TIMER_CLOCK / 125000))
+#include "game/os_time.h"
 static inline void StrPcb_SetCommError(StrPcb *pcb)
 {
     pcb->stickyError = 1;

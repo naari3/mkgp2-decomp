@@ -426,11 +426,6 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
     Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 12));
 }
 
-extern void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w);
-extern void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *w);
-extern void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
-extern void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *w);
-extern void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *w);
 
 void Item_Tick_GunyaGummi(ItemObject *self)
 {

@@ -732,10 +732,6 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
     }
 }
 
-extern void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
-extern void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
-extern void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
-extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }

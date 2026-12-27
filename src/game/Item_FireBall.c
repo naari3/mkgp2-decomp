@@ -336,7 +336,6 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-extern void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 #include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/types/math_fns.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */

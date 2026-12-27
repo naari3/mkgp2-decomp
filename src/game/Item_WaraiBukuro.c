@@ -476,9 +476,6 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
-extern void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
-extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }

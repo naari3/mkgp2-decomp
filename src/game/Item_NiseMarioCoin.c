@@ -227,7 +227,6 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
     }
 }
 
-extern void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
 extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
 
 void Item_Tick_NiseMarioCoin(ItemObject *self)

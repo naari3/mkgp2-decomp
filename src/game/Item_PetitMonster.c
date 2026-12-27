@@ -228,8 +228,6 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 
 #include "game/Item_WaraiBukuro.h"
 

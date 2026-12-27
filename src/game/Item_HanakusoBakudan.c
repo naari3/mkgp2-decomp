@@ -210,8 +210,6 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_HanakusoBakudan(ItemObject *self)
 {

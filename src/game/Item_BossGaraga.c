@@ -399,9 +399,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_BossGaraga(ItemObject *self)
 {

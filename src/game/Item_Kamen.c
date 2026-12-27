@@ -277,8 +277,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
 
 #include "game/DrawEffectPool.h"
 

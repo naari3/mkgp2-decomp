@@ -146,7 +146,6 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/SpriteSlot.h"
-extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
 #include "game/Item_WaraiBukuro.h"

@@ -233,7 +233,6 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub);
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemSpriteInline.h"

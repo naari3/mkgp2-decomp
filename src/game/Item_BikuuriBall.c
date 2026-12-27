@@ -160,7 +160,6 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 /* The ball bursts: its cloud takes over the alias, place and owner, and
  * the ball is done. */

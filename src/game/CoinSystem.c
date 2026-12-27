@@ -534,7 +534,6 @@ C_REGION_END
 /* TOP-END */
 
 extern "C" {
-void CoinSystem_UpdateAll(void);
 
 }
 

@@ -144,7 +144,6 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_Bagubaguti(ItemObject *self)
 {
