@@ -1,11 +1,11 @@
 #ifndef GAME_TYPES_SCOPEDTIMER_H
 #define GAME_TYPES_SCOPEDTIMER_H
 
-/* Profiles the enclosing block: records the elapsed time in milliseconds
- * into profiler slot `slot` when it goes out of scope. */
+/* Profiles the enclosing block: adds the elapsed time in seconds to
+ * profiler slot `slot` when it goes out of scope. */
 extern "C" {
 unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int slot, float ms);
+void Profiler_RecordFrame(int slot, float seconds);
 }
 
 class ScopedTimer {

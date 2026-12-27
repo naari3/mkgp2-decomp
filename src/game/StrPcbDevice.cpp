@@ -729,7 +729,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     {
         Stopwatch sw;
         sw.Start();
-        while ((sw.ElapsedMs() >= 1.0f) == 0) {
+        while ((sw.ElapsedSeconds() >= 1.0f) == 0) {
         }
     }
     for (int i = 0; i < 20; i++) {
