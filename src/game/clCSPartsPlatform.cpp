@@ -4,7 +4,8 @@
 #include "game/GameIds.h"
 C_REGION_BEGIN
 /*
- * 0x8014219C..0x8014388C: podium pose effect. A camera fly-in over a stage
+ * 0x8014219C..0x8014388C: clCSPartsPlatform, the podium of the result
+ * screen. A camera fly-in over a stage
  * model with up to six posed character models (PoseChar). Vtable
  * clCSPartsPlatform uses the canonical CSParts base. The compiler emits its
  * vtable (__vt__17clCSPartsPlatform), base list and RTTI. Two shared
