@@ -15,25 +15,6 @@ static inline void SetButtonPos(ChoicePanel *p, int i, float x, float y) {
     s->y = y;
 }
 
-/* ASSUMED place: the target has this function at the end of this header's
- * .text, behind CardEntry's constructor (see flowcard/string_node.hpp). */
-inline void nsMenuUtil::clStringNode::Draw() {
-    text.SetPos(tracks[3].value, tracks[4].value);
-    if (tracks[0].active == 1) {
-        text.color = PackColor(red, green, blue, (int)(255.0f * tracks[0].value));
-    }
-    float sx = 1.0f;
-    float sy = sx;
-    if (tracks[1].active == 1) {
-        sx = tracks[1].value;
-    }
-    if (tracks[2].active == 1) {
-        sy = tracks[2].value;
-    }
-    text.SetScale(sx * scale, sy * scale);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &text, layer);
-}
-
 inline CardEntry::CardEntry(unsigned char items)
     : state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()), panel(new ChoicePanel(0, 0, 10)),
       credit(new CoinCounter(3)) {

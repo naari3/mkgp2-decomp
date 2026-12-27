@@ -3917,3 +3917,4 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 2026-12-27 (fakematch thread): ~TextManager is inline in types/TextManager.h for every unit but clFlowCard (TEXTMANAGER_EXTERN_DTOR and the units' own definitions are gone); CLCSPARTS_NO_CTOR is gone.
 2026-12-27 (fakematch thread): types/nsMenuUtil.h, types/nsMenuUtilNodes.h and game/CoinMilageFadeTrack.h are gone; clMenuNode, clSpriteNode and clFilterNode are whole in types/clMenuNode.h (no MENUNODE_* or FADETRACK_* macros, no per-unit ~clMenuNode, ~clFilterNode, FadeTrack constructor). FadeTrack::speed / t are pace.speed / pace.t. clFlowGpPlease and clFlowBtPlease walk their rows with clMenuNode::Tick / Render.
 2026-12-27 (fakematch thread): types/TextSprite.h is gone; the scenes hold a TextManager.
+2026-12-27 (fakematch thread): types/nsMenuUtilStringNode.h is gone; clStringNode is in types/clMenuNode.h with its Draw (it was in flowcard/card_entry.hpp).
