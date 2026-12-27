@@ -2618,7 +2618,7 @@ void VoiceIntro_PushForRaceMode(void) {
         }
     }
     voice = Voice_LookupCharacterLine(GetKartSlotCharId(g_kartStartSlot), -1, 0);
-    if (g_humanPlayerCount <= 0) {
+    if (g_raceRewardItem <= 0) {
         unsigned int pick = g_voiceTickCounter % 3;
         if (pick == 0) {
             VoiceQueue_Push(0x18F, 0, 0, 0);
@@ -2695,7 +2695,7 @@ void RaceVoice_PushCourseIntro(void) {
         else
             VoiceQueue_Push(0x170, 0, 0, 0);
     }
-    if (g_humanPlayerCount <= 0) {
+    if (g_raceRewardItem <= 0) {
         if (g_voiceTickCounter % 2 == 0)
             VoiceQueue_Push(0x18F, 0, 0, 0);
         else

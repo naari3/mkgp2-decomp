@@ -4363,7 +4363,7 @@ int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
 unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
 signed char g_isPcbHost; /* 806D12C5 */
-int g_humanPlayerCount; /* 806D12C8 */
+int g_raceRewardItem; /* 806D12C8: the item of this race's card reward (ItemShowcase), -1 or 0 for none */
 int g_ccClass; /* 806D12CC */
 int g_consecutiveWinsTier; /* 806D12D0 */
 unsigned char g_finalLapCoinJumpEnabled; /* 806D12D4 */
@@ -4481,7 +4481,7 @@ clGame::clGame() {
     g_localPcbRole = 0;
     g_playConfirmed = 0;
     g_kartVariant = -1;
-    g_humanPlayerCount = -1;
+    g_raceRewardItem = -1;
     g_consecutiveWinsTier = 0;
     g_syncCupId = -1;
     memset(&g_playerData, 0, 0x1DC);

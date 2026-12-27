@@ -10,7 +10,7 @@ void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
 extern "C" {
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
-extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
+extern int g_ccClass, g_kartVariant, g_raceRewardItem;
 extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamFlag;
 extern unsigned char g_ezTopFirstCreate, g_ezTopUseMenuSystem, g_autoAccelerate;
 extern char __RTTI__16clEzTopInterface[8], clSceneInterface_RTTI_806D0054[8];

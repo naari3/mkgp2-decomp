@@ -91,7 +91,7 @@ extern int g_currentSceneState;
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
-extern int g_humanPlayerCount;
+extern int g_raceRewardItem;
 extern unsigned char g_isCommHost;
 extern int g_itemChoiceMode;
 extern int g_kartStartSlot;

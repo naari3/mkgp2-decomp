@@ -487,7 +487,7 @@ clGameSingle::clGameSingle()
         DebugPrintf("spr size is %d\n", texSize);
     }
     ProcessSystemTick("OK live setting");
-    g_humanPlayerCount = CardReward_GetItem();
+    g_raceRewardItem = CardReward_GetItem();
     overlay = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_pathManager;

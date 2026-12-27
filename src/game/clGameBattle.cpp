@@ -446,7 +446,7 @@ void VSMode_Init(void* self_)
         s_vsIdleSince[i] = time;
     }
     ProcessSystemTick("OK live setting");
-    g_humanPlayerCount = SyncSlot_GetRecv()->commonItem;
+    g_raceRewardItem = SyncSlot_GetRecv()->commonItem;
     self->finalObject = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_vsPathManager;

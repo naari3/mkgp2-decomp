@@ -189,7 +189,7 @@ ItemShowcase::ItemShowcase(int t) {
     shellA = 0;
     shellB = 0;
     anim = 0;
-    itemId = g_humanPlayerCount;
+    itemId = g_raceRewardItem;
     if (itemId <= 0) {
         return;
     }

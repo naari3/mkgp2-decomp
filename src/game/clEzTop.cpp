@@ -47,7 +47,7 @@ extern "C" {
  * the compiler keeps only with the volatile below, and clGame.h declares it
  * plain (its other users need that). */
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
-extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
+extern int g_ccClass, g_kartVariant, g_raceRewardItem;
 extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamFlag;
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
@@ -207,7 +207,7 @@ int clEzTop::Update() {
             timerOn = scene->timerOn;
             kart = scene->kart;
             enemyLevel = scene->enemyLevel;
-            g_humanPlayerCount = g_ezTopDefaultItems[0];
+            g_raceRewardItem = g_ezTopDefaultItems[0];
         }
         scene->Destroy();
         scene = 0;
