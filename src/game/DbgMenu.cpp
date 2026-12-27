@@ -1665,7 +1665,7 @@ clHidaka_test09::~clHidaka_test09()
     int i;
     for (i = 0; i < 4; i++) {
         if (s[i] != 0) {
-            Sprite_Destroy(s[i], 1);
+            delete s[i];
         }
     }
 }

@@ -6399,6 +6399,7 @@
     "@274": "global:GameMode_Title_data_80419E30"
   },
   "src/game/DbgMenu.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "SeekEnd__6SpriteFv": "SpriteAnim_SeekEnd",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
