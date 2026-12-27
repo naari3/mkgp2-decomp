@@ -1,3 +1,6 @@
+/* clDKRain (0x8016ACD4..0x8016B0A0): the rain on the DK course. Inside its
+ * zones the camera gets the RainScreen streaks and the rain sound; on the
+ * long round DK_jungle_rain.dat scrolls down and fades with them. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -40,15 +43,15 @@ extern void Object_DtorWithGXSync(void *, int);
 static inline DObj16A *NextDObj(DObj16A *d) { return d ? d->next : 0; }
 clDKRain::clDKRain() {
     DebugPrintf(" CreateMapEffect : clDKRain\n");
-    model = new RainScreen;
-    model->visible = 1;
+    screen = new RainScreen;
+    screen->visible = 1;
     zone = new ZoneVolume(kDKRainZones, 6);
-    hit = 1;
-    archive = 0;
+    inZone = 1;
+    jungleRain = 0;
     alpha = 0.0f;
     if (g_longRoundFlag == 1) {
-        archive = new clNormal3D("DK_jungle_rain.dat", 1);
-        for (DObj16A *d = HSD_JObjGetDObj(Object_GetRootJObj(archive)); d; d = NextDObj(d)) {
+        jungleRain = new clNormal3D("DK_jungle_rain.dat", 1);
+        for (DObj16A *d = HSD_JObjGetDObj(Object_GetRootJObj(jungleRain)); d; d = NextDObj(d)) {
             void *m = d ? d->material : 0;
             if (m) {
                 TObj16A *t = HSD_MObjGetTObj(m);
@@ -60,9 +63,9 @@ clDKRain::clDKRain() {
 
 clDKRain::~clDKRain() {
     SoundMgr_Stop(0x3A);
-    delete model;
+    delete screen;
     delete zone;
-    if (archive) delete archive;
+    if (jungleRain) delete jungleRain;
     DebugPrintf(" DeleteMapEffect : clDKRain\n");
 }
 
@@ -78,8 +81,8 @@ void clDKRain::Update() {
         p.x = 30.0f * view[2] + p.x;
         p.y = 30.0f * view[6] + p.y;
         p.z = 30.0f * view[10] + p.z;
-        hit = zone->Contains(&p);
-        if (hit) {
+        inZone = zone->Contains(&p);
+        if (inZone) {
             if (!SoundMgr_IsActive(0x3A)) {
                 SoundMgr_PlaySE(0x3A);
             }
@@ -89,29 +92,29 @@ void clDKRain::Update() {
                 SoundMgr_PlaySE(0x3A);
             }
             SoundMgr_SetVolume(0x3A, 0x64);
-            model->Update(CObj_GetFrustum(cam), (float (*)[4])view);
+            screen->Update(CObj_GetFrustum(cam), (float (*)[4])view);
         }
     }
-    if (archive) {
-        if (hit) {
+    if (jungleRain) {
+        if (inZone) {
             alpha = 1.0f;
         } else {
             alpha = 0.0f;
         }
-        JObjTree_TranslateTObjs(Object_GetRootJObj((clNormal3D *)archive), 0.0f, -0.1f);
+        JObjTree_TranslateTObjs(Object_GetRootJObj((clNormal3D *)jungleRain), 0.0f, -0.1f);
     }
 }
 
 void clDKRain::Draw() {
-    if (archive && alpha > 0.0f) {
+    if (jungleRain && alpha > 0.0f) {
 #ifdef __MWERKS__
-        Object_SetColorAlphaOnly(archive, 0); /* f1 still holds the alpha just compared */
+        Object_SetColorAlphaOnly(jungleRain, 0); /* f1 still holds the alpha just compared */
 #else
-        Object_SetColorAlphaOnly(archive, alpha, 0);
+        Object_SetColorAlphaOnly(jungleRain, alpha, 0);
 #endif
-        Object_RenderJObjTree(archive, 7);
+        Object_RenderJObjTree(jungleRain, 7);
     }
-    if (!hit) {
-        model->Draw();
+    if (!inZone) {
+        screen->Draw();
     }
 }

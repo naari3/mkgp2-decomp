@@ -21,7 +21,7 @@ extern "C" {
 #include "game/UISeHelpers.h"
 extern const char *g_noCardWarningText[][3];
 #include "game/BootDispatcher.h"
-void CreditHud_SetActiveSlot(int mode);
+void CreditHud_SetActiveSlot(int slot);
 
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 

@@ -1,3 +1,6 @@
+/* clCSResultTA, the time attack result board (0x80149D90..0x8014ADB4):
+ * the race time in clock digits and the rank it took in the time attack
+ * records (TaRecord_GetLastInsertedRank), with that record's entry. */
 #include "game/types/RaceHud_support.h"
 #include "game/speed_curves.h"
 /* Eight row heights nothing reads (38 apart). */

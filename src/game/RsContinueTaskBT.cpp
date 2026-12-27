@@ -5,7 +5,7 @@
 #include "game/singleton.h"
 #include "game/types/clButtonLamp.h"
 /*
- * Network battle continue scene @ 0x8024E344..0x8024F400.
+ * Network battle continue scene @ 0x8024E344..0x8024F40C.
  *
  * clRsContinueTaskBT derives from clMnCardT0Interface. The compiler emits
  * its vtable (bridged to __vt__18clRsContinueTaskBT) and RTTI. It

@@ -1,5 +1,5 @@
 /*
- * The AI enemy parameters @ 0x801DCB18..0x801DE7B0: the rule tables and
+ * The AI enemy parameters @ 0x801DC888..0x801DE7B0: the rule tables and
  * their lookups, the two singletons (the per-player parameters and the
  * item-list table clEnemyParam) with their release and getter, and the
  * per-race item-list and speed tuning tables.

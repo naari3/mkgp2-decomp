@@ -30,6 +30,10 @@ int g_autoDrivePathEmptyEntries;  /* .sbss: leading empty entries */
 void AutoDrive_DebugDraw(void) {
 }
 
+/* The auto drive's input for the kart: steers towards a path point a few
+ * nodes ahead. Returns the steering (-1..1, full lock beyond 13 degrees)
+ * and writes the accelerator (0.9 less 0.6 per unit of steering) to
+ * *outAccel. */
 float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, float *outAccel, int index) {
     Vec out;
     Vec vec;
@@ -79,7 +83,7 @@ void AutoDrivePath_Free(void) {
 }
 
 /* Load the course auto drive path and count its leading empty 16-byte entries;
- * without a file the pointers are cleared. Resets the direction state. */
+ * without a file the pointers are cleared. Resets the lookahead state. */
 void AutoDrivePath_Load(void) {
     char *path;
     int *p;

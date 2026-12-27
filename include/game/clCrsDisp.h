@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-HudPart *clCrsDisp_Create(int mode, int layer);
+HudPart *clCrsDisp_Create(int unused, int layer);
 
 #ifdef __cplusplus
 }

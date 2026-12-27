@@ -1,3 +1,6 @@
+/* clRsCard (0x80249E0C..0x8024B77C): the card setup scene. It reads the
+ * card, then runs the card menus (save, name entry, renew, print through
+ * clRsCardT1) and shows the result or a notice. */
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/Rumble.h"
@@ -37,7 +40,7 @@ extern "C" const char g_rttiName_clYTaskInterface[] = "clYTaskInterface";
 extern "C" const char g_rttiName_clMnTaskInterface[] = "clMnTaskInterface";
 extern "C" const char g_rttiName_clMnPedalSprTask[] = "clMnPedalSprTask";
 extern "C" const char g_rttiName_clMnHandleTask[] = "clMnHandleTask";
-#include "game/CardSetupFlowDraw.h"
+#include "game/clRsCard.h"
 extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
     { CARDERRNO_LINK, CARDERRTEX_LINK },

@@ -428,9 +428,8 @@ int NokoNoko_FindNearest(const Vec *pos, Vec *out) {
     return 0;
 }
 
-/* NokoNoko_CheckHitAndKill (0x801888B8): knocks out every NokoNoko inside the given
- * sphere; returns 1 if any was hit. */
-
+/* Knocks this NokoNoko out if it is within r of pos: pushes it to the edge,
+ * spawns the hit effect 10 above it and copies that point to out. */
 inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
     Vec d;
 
@@ -470,6 +469,9 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
     return 0;
 }
 
+/* NokoNoko_CheckHitAndKill (0x801888B8): knocks out every NokoNoko inside the
+ * sphere; returns 1 if any was hit, and out (if given) gets the last hit point.
+ * With NokoNoko disabled or no sphere the return value is undefined. */
 int NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     int hit;
     NokoNoko *n;

@@ -338,13 +338,13 @@ extern "C" const char g_emptyLabel[];
 
 #include "game/types/FlowDispatcher.h"
 
-inline FlowDispatcher::FlowDispatcher(const FlowEntry *t, int s) {
-    entries = t;
-    currentIndex = s;
+inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
+    entries = table;
+    currentIndex = start;
     DebugPrintf(s_applicationLabel);
     HeapStats_DumpForTag(g_emptyLabel, 0);
     menu = (FlowObject *)new clMenu((MenuEntry *)entries);
-    if (s == -4) {
+    if (start == -4) {
         current = menu;
     } else {
         current = entries[currentIndex].create();

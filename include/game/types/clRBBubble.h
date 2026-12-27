@@ -16,7 +16,7 @@ public:
     BubbleParticle *parts;
     int rand64, rand48;
 
-    clRBBubble(clNormal3D *course);
+    clRBBubble(clNormal3D *root);
     virtual ~clRBBubble();
     virtual void Update();
     virtual void Draw();

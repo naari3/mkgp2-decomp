@@ -6332,7 +6332,7 @@ void *CourseVariantTableLookup(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].variantTable[g_courseVariantIdx];
 }
 
-/* Despite the name: the course's item box placement table, passed to
+/* The course's item box placement table, passed to
  * clItemBoxManager_GetOrCreate. */
 void *GetCourseItemBoxes(void)
 {

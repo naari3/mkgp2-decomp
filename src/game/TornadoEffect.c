@@ -1050,32 +1050,32 @@ void TornadoEffect_RenderCallback(void *e) {
 C_REGION_END
 #pragma cplusplus on
 
-extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z);
+extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, float x, float y, float z);
 
 /* TornadoEffect::TornadoEffect @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c_Dtor), which gives the exception
  * table its destroy-member actions. */
-TornadoEffect::TornadoEffect(unsigned char a, KartDriver *b, float x, float y, int c, unsigned char d, float z)
+TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float y, int character, unsigned char tireEffects, float z)
 {
-    mode = a;
-    characterId = c;
-    tireEffectsEnabled = d;
-    driver = b;
+    mode = kind;
+    characterId = character;
+    tireEffectsEnabled = tireEffects;
+    driver = drv;
     effect = 0;
     x14 = 0;
     wheelHeight = 1.0296825f;
     model = 0;
-    TornadoEffect_InitDetails(this, b, x, y, z);
+    TornadoEffect_InitDetails(this, drv, x, y, z);
 }
 
 /* TornadoEffect_InitDetails @ 0x80056CB0 (size 0x210). The spawn position
  * comes in f1..f3, passed straight through from the constructor. */
-extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z)
+extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, float x, float y, float z)
 {
     int i;
     Vec pos = { x, y, z };
     self->effect = DrawEffect_SpawnWithDescriptor(1, pos);
-    DrawEffect_SetTarget(self->effect, (int)arg);
+    DrawEffect_SetTarget(self->effect, (int)drv);
     self->matrixRow.x = 0.0f;
     self->matrixRow.y = 0.0f;
     self->matrixRow.z = 0.0f;

@@ -72,7 +72,7 @@ struct InputManager;
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
-extern void VfxSlotMgr_Update(Vec *, Vec *); /* on this unit's Vec; DrawEffectPool.c takes Vec * */
+extern void VfxSlotMgr_Update(Vec *, Vec *); /* on this unit's Vec; DrawEffectPool.cpp takes Vec * */
 #include "sysdolphin/baselib/debug.h"
 #include "game/MenuInput.h"
 extern float g_raceTimeRemaining;

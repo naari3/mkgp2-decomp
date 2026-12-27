@@ -1,8 +1,9 @@
 
 /* sdata symbols referenced from asm */
 /*
- * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
- * countdowns and their text holders).
+ * 0x801477BC..0x801493B0: clCSResultChallenge, the challenge-mode result
+ * panel (score, record digits and the cup labels), with the record panel's
+ * sprite set (HudResSet) and the ResTrio holder it draws with.
  */
 
 #include "game/GameIds.h"
@@ -20,8 +21,6 @@
 #include "game/types/Spark.h"
 
 struct HudResSet;
-
-/* TOP-END */
 
 extern "C" {
 #include "game/GetLangText.h"

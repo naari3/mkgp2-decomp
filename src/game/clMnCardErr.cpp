@@ -1,7 +1,8 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /*
- * clMnCardT0Interface base and the card-eject result task @ 0x801FD320..0x801FD924.
+ * clMnCardErr, the card-error result task, @ 0x801FD500..0x801FD800 (its base
+ * clMnCardT0Interface is clMnCardT0Interface.cpp, 0x801FD32C..0x801FD500).
  */
 
 #include "game/types/clMnCardClasses.h"

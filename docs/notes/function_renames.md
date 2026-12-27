@@ -3526,3 +3526,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 3: src/game/SeqMenuScene.c -> src/game/clMenu.cpp (rtti clMenu; it was already compiled with -lang=c++).
 - 2026-12-27 lane 3: src/game/MiniGame.c -> src/game/clCGame.cpp (rtti clCGame; already -lang=c++), __sinit_MiniGame_c -> __sinit_clCGame_cpp.
 - 2026-12-27 lane 3: .c files already compiled with -lang=c++ renamed to .cpp: src/game/clFlowKart_Init.c -> src/game/clFlowKart.cpp (rtti clFlowKart), src/game/EffectSteering.c -> .cpp, src/game/DisplayBuffer.c -> .cpp.
+- 2026-12-27 lane 2: include/game/CardSetupFlowDraw.h -> include/game/clRsCard.h (the owner header of src/game/clRsCard.cpp, renamed after the unit).

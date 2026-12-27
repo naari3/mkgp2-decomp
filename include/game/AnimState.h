@@ -1,7 +1,7 @@
 #ifndef GAME_ANIMSTATE_H
 #define GAME_ANIMSTATE_H
 
-/* The animation-state functions (AnimState.c), as defined there. */
+/* The animation-state functions (AnimState.cpp), as defined there. */
 
 struct AnimState;
 

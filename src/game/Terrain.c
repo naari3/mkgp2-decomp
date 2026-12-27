@@ -508,9 +508,9 @@ unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, Te
  * is why it lies in .sdata (0x806CED58) and not in .sbss. */
 CollisionGlobals g_collisionData = { 0, 0 };
 
-void Collision_SetGlobalData(void *a, void *b) {
-    g_collisionData.grid = (TerrainGrid *)a;
-    g_collisionData.arg = b;
+void Collision_SetGlobalData(void *grid, void *arg) { /* arg: every caller passes 0, nothing reads it */
+    g_collisionData.grid = (TerrainGrid *)grid;
+    g_collisionData.arg = arg;
 }
 
 /* Two-sample position stepping against the course terrain, 0x800364D8..0x80036710. */

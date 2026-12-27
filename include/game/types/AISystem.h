@@ -9,8 +9,8 @@ extern "C++" {
 
 class clEnemyThinkBoxInterface;
 
-/* The CPU kart system (clEnemyThinkBox.cpp): AI_SystemInit is the
- * constructor, ~AISystem (AI_SystemDtor) the destructor, RankingMgr_UpdatePositions
+/* The CPU kart system (clEnemyThinkBox.cpp): the constructor and
+ * destructor, then RankingMgr_UpdatePositions
  * the per-frame update. The karts and pair records it drives are globals
  * (Read_U32, g_aiPairRecords). */
 struct AISystem {

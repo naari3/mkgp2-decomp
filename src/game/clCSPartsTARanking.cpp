@@ -42,8 +42,6 @@ struct clCSPartsTARanking;
 #define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
 
-/* TOP-END */
-
 extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"

@@ -9,17 +9,15 @@
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
 /*
- * 0x8014ADB4..0x8014CE74: clCSSceneGetTitle (rank board / prize panel) result-screen
- * controller. Split out of RaceHud_80147470.cpp because this TU owns the pooled
- * .rodata 0x80362D90..0x80363D30.
+ * 0x8014ADB4..0x8014D540: clCSSceneAccolade, the cup / race result screen
+ * after a grand prix or versus race (result stage and platform, the prize
+ * or reward item, a new title through clCSSceneGetTitle, the cup-clear
+ * coins), with the pump models it stands on (ObjTrio / ObjPair and their
+ * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
 
 /* sdata symbols referenced from asm */
 #include "game/types/size_t.h"
-/*
- * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
- * countdowns and their text holders).
- */
 
 #include "game/types/VObj.h"
 #include "game/types/clCSModel.h"
@@ -31,8 +29,6 @@
 #include "game/types/clYTaskInterface.h"
 
 #include "game/types/Spark.h"
-
-/* TOP-END */
 
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
@@ -228,7 +224,7 @@ extern "C" const RankVec2 sRankNameOnlyPos[13][6] = {
     {{296.0f, 94.0f}, {184.0f, 126.0f}, {399.0f, 142.0f}, {40.0f, 191.0f}, {484.0f, 198.0f}, {566.0f, 222.0f}},
     {{296.0f, 124.0f}, {184.0f, 148.0f}, {399.0f, 164.0f}, {40.0f, 213.0f}, {484.0f, 212.0f}, {566.0f, 236.0f}},
 };
-/* item trophy model placement (clCSSceneGetTitle ctor) */
+/* the three pump models' placement (ObjTrio) */
 static const GtVec sPumpTrioPos[3] = {
     {2.28f, -2.6f, -8.0f},
     {0.71f, -3.3f, 0.0f},

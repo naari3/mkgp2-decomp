@@ -5,7 +5,7 @@ struct Banana;
 struct clNormal3D;
 
 /* The bananas laid on the course of the reverse / WC challenges. The
- * constructor (BananaPositionData_Init.cpp) loads the banana model and drops
+ * constructor (BananaField.cpp) loads the banana model and drops
  * one banana on the ground at each spawn point of the course's table;
  * BananaField::CheckCollision and BananaField::Render run them. */
 typedef struct BananaField BananaField;

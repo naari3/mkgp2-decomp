@@ -124,7 +124,7 @@ public:
     int CancelEffects();
     unsigned char ApplyBoost(int id, float amount);
     void OnFallOff();
-    void UpdateCamera(void *scene, int arg3);
+    void UpdateCamera(void *lineCam, int worldObj); /* worldObj: a second camera that gets the kart root matrix view; every caller passes 0 */
     void ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake);
     void ApplyInput(float steer, float accel, float brake, unsigned char active);
     void Render(int);

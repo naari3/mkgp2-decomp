@@ -5,11 +5,11 @@ struct RainScreen;
 struct ZoneVolume;
 class clNormal3D;
 struct clDKRain : clMapEffectParts {
-    RainScreen *model;
+    RainScreen *screen;     /* the rain streaks over the camera */
     ZoneVolume *zone;
-    unsigned char hit;
+    unsigned char inZone;   /* the camera is inside one of the rain zones */
     unsigned char align[3];
-    clNormal3D *archive;
+    clNormal3D *jungleRain; /* DK_jungle_rain.dat, the long round only */
     float alpha;
     clDKRain();
     virtual ~clDKRain();

@@ -1,10 +1,10 @@
 #ifndef GAME_NOKONOKO_NOKONOKO_H
 #define GAME_NOKONOKO_NOKONOKO_H
 
-/* game/nokonoko/NokoNoko.c: the Koopa Troopas of the Noko Noko challenge.
+/* game/nokonoko/NokoNoko.cpp: the Koopa Troopas of the Noko Noko challenge.
  * The challenge (clCGameDK.cpp) passes its own vector type as void * and
  * tests the FindNearest and CheckHitAndKill results as a byte, so
- * NokoNoko.c (which returns int and takes Vec *) keeps its own
+ * NokoNoko.cpp (which returns int and takes Vec *) keeps its own
  * definitions. The class is game/types/NokoNoko.h. */
 
 struct Vec;

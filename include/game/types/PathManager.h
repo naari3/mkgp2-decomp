@@ -3,10 +3,7 @@
 
 /* The race path manager: a cursor over the course path and one entry per
  * kart (RegisterCarObject fills them, PathManager_UpdateAll
- * advances them). PathManager_Init (PathManager_Init.cpp) is its
- * constructor. The destructor keeps the symbol name
- * PathParticipantArray_Dtor: RivalRun calls it as a plain function with
- * the delete flag. */
+ * advances them); PathManager.cpp. */
 #include "game/types/PathCursor.h"
 #include "game/types/PathEntry.h"
 
