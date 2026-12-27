@@ -71,28 +71,28 @@ extern int ClSound_FadeOut(unsigned int id, unsigned char step);
 extern int ClSound_Calc3DParams(unsigned int id, const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
 /* RaceSound::Command's commands, one per wrapper below. */
-enum WeatherCommand {
-    WCMD_START_RACE = 0,
-    WCMD_STOP = 1,
-    WCMD_LAP = 2,
-    WCMD_FINAL_LAP = 3,
-    WCMD_FINISH = 4,
-    WCMD_REVERSE_WARNING = 5,
-    WCMD_DUCK_LOOP_A8 = 6,
-    WCMD_DUCK_LOOP_CA = 7,
-    WCMD_DUCK_LOOP_BF = 8
+enum RaceSoundCommand {
+    RSCMD_START_RACE = 0,
+    RSCMD_STOP = 1,
+    RSCMD_LAP = 2,
+    RSCMD_FINAL_LAP = 3,
+    RSCMD_FINISH = 4,
+    RSCMD_REVERSE_WARNING = 5,
+    RSCMD_DUCK_LOOP_A8 = 6,
+    RSCMD_DUCK_LOOP_CA = 7,
+    RSCMD_DUCK_LOOP_BF = 8
 };
 
 /* The BGM request Command leaves in `mode` for Update to carry out over a
- * few frames (`phase`); Update sets it back to WBGM_NONE when done. */
-enum WeatherBgmRequest {
-    WBGM_NONE = 0,
-    WBGM_STOP = 1,        /* stop both streams */
-    WBGM_START = 2,       /* start the course stream */
-    WBGM_LAP = 3,         /* lap jingle (SE 0x49) */
-    WBGM_FINAL_LAP = 4,   /* start the final-lap stream, fade the course one */
-    WBGM_FINISH = 5,      /* SE 0x1E, fade everything */
-    WBGM_FINISH_ON = 6    /* the same with SE 0x1C (RaceSound_OnFinish(1)) */
+ * few frames (`phase`); Update sets it back to RSBGM_NONE when done. */
+enum RaceSoundBgmRequest {
+    RSBGM_NONE = 0,
+    RSBGM_STOP = 1,        /* stop both streams */
+    RSBGM_START = 2,       /* start the course stream */
+    RSBGM_LAP = 3,         /* lap jingle (SE 0x49) */
+    RSBGM_FINAL_LAP = 4,   /* start the final-lap stream, fade the course one */
+    RSBGM_FINISH = 5,      /* SE 0x1E, fade everything */
+    RSBGM_FINISH_ON = 6    /* the same with SE 0x1C (RaceSound_OnFinish(1)) */
 };
 
 RaceSound::RaceSound(unsigned char kind) {
@@ -111,7 +111,7 @@ RaceSound::RaceSound(unsigned char kind) {
         bgm = kBgmIdList_CupsExtra; break;
     }
     if (bgm == 0) bgm = kBgmIdList_DefaultFallback;
-    mode = WBGM_NONE;
+    mode = RSBGM_NONE;
     phase = 0;
     loopA8On = 0;
     loopA8Fade = 0.0f;
@@ -147,31 +147,31 @@ RaceSound::~RaceSound() {
 
 void RaceSound_StartRace(void) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_START_RACE, 0);
+        g_raceSound->Command(RSCMD_START_RACE, 0);
     }
 }
 
 void RaceSound_OnLap(void) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_LAP, 0);
+        g_raceSound->Command(RSCMD_LAP, 0);
     }
 }
 
 void RaceSound_OnFinalLap(void) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_FINAL_LAP, 0);
+        g_raceSound->Command(RSCMD_FINAL_LAP, 0);
     }
 }
 
 void RaceSound_OnFinish(unsigned char on) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_FINISH, on != 0);
+        g_raceSound->Command(RSCMD_FINISH, on != 0);
     }
 }
 
 void RaceSound_SetReverseWarning(unsigned char on) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_REVERSE_WARNING, on != 0);
+        g_raceSound->Command(RSCMD_REVERSE_WARNING, on != 0);
     }
 }
 
@@ -180,19 +180,19 @@ void RaceSound_SetReverseWarning(unsigned char on) {
  * and out and ducks the BGM under them. */
 void RaceSound_SetDuckLoopA8(unsigned char on) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_DUCK_LOOP_A8, on != 0);
+        g_raceSound->Command(RSCMD_DUCK_LOOP_A8, on != 0);
     }
 }
 
 void RaceSound_SetDuckLoopCA(unsigned char on) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_DUCK_LOOP_CA, on != 0);
+        g_raceSound->Command(RSCMD_DUCK_LOOP_CA, on != 0);
     }
 }
 
 void RaceSound_CountDuckLoopBF(unsigned char on) {
     if (g_raceSound) {
-        g_raceSound->Command(WCMD_DUCK_LOOP_BF, on != 0);
+        g_raceSound->Command(RSCMD_DUCK_LOOP_BF, on != 0);
     }
 }
 
@@ -327,47 +327,47 @@ int SoundMgr_Calc3DParams(unsigned int id, const void *position, unsigned char *
 void RaceSound::Command(unsigned int cmd, int on) {
     if (this->bgm == 0) return;
     switch (cmd) {
-    case WCMD_START_RACE:
-        this->mode = WBGM_START;
+    case RSCMD_START_RACE:
+        this->mode = RSBGM_START;
         this->phase = 0;
         break;
-    case WCMD_STOP:
-        this->mode = WBGM_STOP;
+    case RSCMD_STOP:
+        this->mode = RSBGM_STOP;
         this->phase = 0;
         break;
-    case WCMD_LAP:
-        this->mode = WBGM_LAP;
+    case RSCMD_LAP:
+        this->mode = RSBGM_LAP;
         this->phase = 0;
         break;
-    case WCMD_FINAL_LAP:
-        this->mode = WBGM_FINAL_LAP;
+    case RSCMD_FINAL_LAP:
+        this->mode = RSBGM_FINAL_LAP;
         this->phase = 0;
         break;
-    case WCMD_FINISH:
+    case RSCMD_FINISH:
         if (on != 0) {
-            this->mode = WBGM_FINISH_ON;
+            this->mode = RSBGM_FINISH_ON;
             this->phase = 0;
         } else {
-            this->mode = WBGM_FINISH;
+            this->mode = RSBGM_FINISH;
             this->phase = 0;
         }
         break;
-    case WCMD_REVERSE_WARNING:
+    case RSCMD_REVERSE_WARNING:
         if (on != 0) {
             SoundMgr_PlaySE(0x47);
         } else {
             if (g_raceSound != 0) ClSound_Stop(0x47);
         }
         break;
-    case WCMD_DUCK_LOOP_A8:
+    case RSCMD_DUCK_LOOP_A8:
         if (on != 0) this->loopA8On = 1;
         else this->loopA8On = 0;
         break;
-    case WCMD_DUCK_LOOP_CA:
+    case RSCMD_DUCK_LOOP_CA:
         if (on != 0) this->loopCAOn = 1;
         else this->loopCAOn = 0;
         break;
-    case WCMD_DUCK_LOOP_BF:
+    case RSCMD_DUCK_LOOP_BF:
         if (on != 0) {
             this->level++;
         } else {
@@ -493,24 +493,24 @@ void RaceSound::Update() {
     }
     if (this->bgm && this->mode) {
         switch (this->mode) {
-        case WBGM_STOP:
+        case RSBGM_STOP:
             if (clStream_IsPlaying(this->bgm[0])) clStream_stop(this->bgm[0]);
             if (clStream_IsPlaying(this->bgm[1])) clStream_stop(this->bgm[1]);
-            this->mode=WBGM_NONE; this->phase=0;
+            this->mode=RSBGM_NONE; this->phase=0;
             break;
-        case WBGM_START:
+        case RSBGM_START:
             if (clStream_IsPlaying(this->bgm[0])) clStream_stop(this->bgm[0]);
             if (this->kind) {
                 if (ClSound_PlayBgmStream(this->bgm[0],0)) {
                     clStream_setVolume(this->bgm[0],(float)this->volume*this->duck);
-                    this->mode=WBGM_NONE; this->phase=0;
+                    this->mode=RSBGM_NONE; this->phase=0;
                 }
-            } else { this->mode=WBGM_NONE; this->phase=0; }
+            } else { this->mode=RSBGM_NONE; this->phase=0; }
             break;
-        case WBGM_LAP:
-            if ((unsigned char)SoundMgr_Play(0x49)) { this->mode=WBGM_NONE; this->phase=0; }
+        case RSBGM_LAP:
+            if ((unsigned char)SoundMgr_Play(0x49)) { this->mode=RSBGM_NONE; this->phase=0; }
             break;
-        case WBGM_FINAL_LAP:
+        case RSBGM_FINAL_LAP:
             switch (this->phase) {
             case 0:
                 if (this->kind) {
@@ -522,14 +522,14 @@ void RaceSound::Update() {
                 break;
             case 1:
                 if (clStream_IsPlaying(this->bgm[0])) clStream_fade(this->bgm[0],1);
-                this->mode=WBGM_NONE; this->phase=0;
+                this->mode=RSBGM_NONE; this->phase=0;
                 break;
             }
             break;
-        case WBGM_FINISH: case WBGM_FINISH_ON:
+        case RSBGM_FINISH: case RSBGM_FINISH_ON:
             switch (this->phase) {
             case 0:
-                if (this->mode==WBGM_FINISH_ON) { if ((unsigned char)SoundMgr_Play(0x1c)) this->phase++; }
+                if (this->mode==RSBGM_FINISH_ON) { if ((unsigned char)SoundMgr_Play(0x1c)) this->phase++; }
                 else { if ((unsigned char)SoundMgr_Play(0x1e)) this->phase++; }
                 this->muted=1;
                 ClSound_FadeOutGroup(4,2); ClSound_FadeOutGroup(5,2); ClSound_FadeOutGroup(6,2); ClSound_FadeOutGroup(7,2);
@@ -537,7 +537,7 @@ void RaceSound::Update() {
             case 1:
                 if (clStream_IsPlaying(this->bgm[0])) clStream_fade(this->bgm[0],1);
                 if (clStream_IsPlaying(this->bgm[1])) clStream_fade(this->bgm[1],1);
-                this->mode=WBGM_NONE; this->phase=0;
+                this->mode=RSBGM_NONE; this->phase=0;
                 break;
             }
             break;
