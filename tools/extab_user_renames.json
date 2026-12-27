@@ -8448,6 +8448,7 @@
     "@129": "lbl_803DC518"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
+    "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
     "IsRunning__6SpriteFv": "SpriteAnim_IsPlaying2",
     "Release__6SpriteFv": "SpriteAnim_Release",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
@@ -9923,6 +9924,8 @@
     "@82": "@eti_80025CAC"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
+    "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "SetMode__8clCameraFUc": "CObj_SetMode",
