@@ -65,7 +65,7 @@ struct PlayerData {
     /* 0x1A4 */ unsigned int country; /* COUNTRY, isEnglishVersion() at reset */
     /* 0x1A8 */ unsigned char allItems; /* set when every item is unlocked */
     /* 0x1AC */ int playCount; /* PLAYCOUNT-TAG */
-    /* 0x1B0 */ unsigned char special; /* PlayerData::Construct's locTest (the card-create pages' LOC TEST row): no plays left, no rewards granted */
+    /* 0x1B0 */ unsigned char writeLocTest; /* PlayerData::Construct's locTest (the card-create pages' LOC TEST row): no plays left, no rewards; the next write saves the card as version 0, a location test card, and clears it */
     /* 0x1B1 */ unsigned char titleName; /* third TitleDecode output */
     /* 0x1B4 */ int coinMilage; /* COIN_MILAGE_TAG */
     /* 0x1B8 */ signed char variant; /* LAST_CHARA_TAG */

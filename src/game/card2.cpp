@@ -524,7 +524,7 @@ void PlayerData::Reset(unsigned char updateCardUse) {
     for (i = 0; i < 3; i++) g_allCupsComplete[i] = 0;
     this->playCount = 0;
     this->allItems = 0;
-    this->special = 0;
+    this->writeLocTest = 0;
     this->locTestCard = 0;
 }
 
@@ -541,10 +541,10 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
     strcpy((char *)this->name, g_defaultPlayerNames[character][isEnglishVersion()]);
     this->wins = wins;
     this->coinMilage = mileage;
-    this->special = locTest;
+    this->writeLocTest = locTest;
     if (used == 1) this->playsLeft = 0;
     if (locTest == 1) this->playsLeft = 0;
-    if (this->special != 1) {
+    if (this->writeLocTest != 1) {
         int modes[3] = { count, clears100, clears150 };
         int cc;
         int pass;

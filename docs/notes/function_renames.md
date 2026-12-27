@@ -3531,3 +3531,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 fable thread: g_taDemoCameraBookends is TaBookend[17][2] instead of float[204]; TaBookend and TaMode_GetDemoCameraBookend moved to include/game/TaDemoCamera.h.
 - 2026-12-27 lane 2: g_challengeCupTexIds -> g_challengeScoreTextIds (clCSResultChallenge: the GetLangText ids shown before and after the score; struct TexIdPair -> ScoreTextIds {before, after}).
 - 2026-12-27 lane 2: PlayerData.volumeFlag (and LegacyCardData.volumeFlag) -> cardUse: the copy of g_cardUse that SetCardUse publishes ("getCardUse" in ItemSelectAllowed.c); PlayerData::Reset(updateVolume) -> Reset(updateCardUse).
+- 2026-12-27 lane 2: PlayerData.special -> writeLocTest (the next card write saves a version 0, location test, card).

@@ -371,12 +371,12 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     for (int i = 0; i < 3; i++) {
         bitpack_write_field(&pack, g_cardAppCode[i], messages + 0x128C, i);
     }
-    if (self->special == 0) {
+    if (self->writeLocTest == 0) {
         bitpack_write_field(&pack, 2, g_cardTagVersion, 0);
     } else {
         bitpack_write_field(&pack, 0, g_cardTagVersion, 0);
     }
-    self->special = 0;
+    self->writeLocTest = 0;
     bitpack_write_field(&pack, 0, messages + 0x1298, 0);
     sum = 0;
     p = buf;
