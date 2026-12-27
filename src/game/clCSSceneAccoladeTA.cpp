@@ -392,12 +392,7 @@ void clCSSceneAccoladeTA::Update() {
             entry = 0;
             ItemDisplay_GetOrCreate()->Hide();
             RecName *rec = TaRecord_GetEntry_Current(rank);
-            rec->c[0] = name.c[0];
-            rec->c[1] = name.c[1];
-            rec->c[2] = name.c[2];
-            rec->c[3] = name.c[3];
-            rec->c[4] = name.c[4];
-            rec->c[5] = name.c[5];
+            for (int k = 0; k < 6; k++) rec->c[k] = name.c[k];
             SetInput(1);
             state = STATE_NAME_ENTERED;
             timer = 0.0f;
