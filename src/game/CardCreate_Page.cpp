@@ -1304,8 +1304,7 @@ static inline void DestroyImage(void)
 C_REGION_BEGIN
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
-/* sysdolphin state functions: no header in include/ declares them */
-extern void HSD_StateInvalidate(unsigned int);
+#include "sysdolphin/baselib/state.h"
 extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
