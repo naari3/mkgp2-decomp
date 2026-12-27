@@ -6400,6 +6400,7 @@
     "@274": "global:GameMode_Title_data_80419E30"
   },
   "src/game/DbgMenu.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "Draw__12ItemShowcaseFv": "ItemShowcase_Draw",
     "__dt__6SpriteFv": "Sprite_Destroy",
@@ -9564,6 +9565,7 @@
     "@948": "@eti_8002288C"
   },
   "src/game/clCGameDemoWC/Dtor.cpp": {
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dl__FPv": "MemoryManager_TimedFree",

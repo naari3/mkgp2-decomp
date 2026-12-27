@@ -1357,7 +1357,7 @@ void clHidaka_test02::UpdateCamera()
         this->env = 0;
         delete this->scene;
         this->scene = 0;
-        Object_DtorWithGXSync(this->obj, 1);
+        delete this->obj;
         this->obj = 0;
         this->state = 0;
         this->inited = 0;
@@ -1394,7 +1394,7 @@ clHidaka_test02::~clHidaka_test02()
         delete scene;
     }
     if (obj != 0) {
-        Object_DtorWithGXSync(obj, 1);
+        delete obj;
     }
     delete g_itemBoxManager;
     g_itemBoxManager = 0;
