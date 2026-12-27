@@ -803,6 +803,16 @@ MapAnim
   around the inlined SetEmberPosition: the half constant loads into f2 instead
   of f5. Not fixed by dropping `half`, by moving its assignment, or by folding
   `sample` into one expression.
+  Tried 12-27 (lane 3, own_pool on the unit, Spawn compared with the target):
+  a `Jitter()` member for the shared `0.7f * Rand() + 0.5f` used by Spawn and
+  MoveEmber, the velocity expression passed straight as SetEmberPosition's
+  argument, the scale read through a `const Vec *`, the velocity store before
+  the `half`/scale loads, the locals declared scale first: Spawn stays 17
+  lines off (16-19), always the same swap. The target colours the random
+  table base r10 and `g_emberScale` r9 and keeps 0.5 in f5; with the pool
+  owned it is the other way round in both register files, so what changes is
+  the order in which the two address bases and the 0.5 load are created, not
+  one expression.
 - **ChoicePanel units (12-24):** ChoicePanelInline.h uses literals now;
   RsContinueTaskBT, clMnCardT01, clFlowEntryBT, MnCardRenew,
   clFlowEntry, resultscene_nm1 and RsContinue00 own their pools.
@@ -1180,5 +1190,8 @@ disagree, and the caller's type is what produces its code:
   temporary (frame +0x10) and extab grows by 0x20, so it stays a .c with C regions.
 - Scene3D.c (clCamera): as C++, `Vec v = s_cameraOrigin` (file-scope const) becomes float loads
   instead of the target's word copy (CObj_ProjectPoint, ~clCamera) and the data stops matching.
-- clGame.cpp: C regions and a mkgp2-pc patch; not tried yet.
+- clGame.c is clGame.cpp since 12-27: compiled whole as C++ it matches once the card-name check's
+  NAMECODE_* calls cast to the byte-string types (game/types/namecode_str.h) and GetCoinSpawnTable's
+  `cc = g_ccClass == CCCLASS_150` is written `? 1 : 0` (a C++ bool converted to int is masked to a
+  byte: `extrwi` instead of `srwi`). The extab and data keys were renumbered.
 - RankLog.cpp -> ranklog.cpp (the name in its strings) is case-only and left alone for Windows checkouts.
