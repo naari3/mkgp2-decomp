@@ -220,9 +220,15 @@ include moved the unit's @N: when extab_renumber says stale with 0 RISKY,
 `--write` and keep the change. What stops the rest:
 - Item.h / MathLib.h users with by-value `Vec` prototypes (C and C++ both
   refuse the pointer form beside them; see lane 2's note above).
-- SDK headers (mtx, GX, OS): units keep their own copies of SDK types
-  (game/types/GXTexObj.h and others) that clash with GXStruct.h; 74 pairs
-  tried, none builds.
+- SDK headers (mtx, GX, OS): since 12-27 the game's GXColor, GXTexObj,
+  GXTlutObj, TEXHeader / CLUTHeader enums and Mtx / Mtx44 are the SDK's
+  (game/types/GX*.h include dolphin/gx/GXStruct.h; game/types/MtxTypes.h
+  repeats dolphin/mtx.h's typedefs). In a unit with MSL C++ headers the
+  dolphin headers must come after the MSL ones (docs/thread_tips.md).
+  Still written by hand where the SDK form changes the code or the host
+  build: NamCamFlow's FIFO writes (GXVert.h inlines), DisplayContext.h's int
+  fields, resultscene's GXDrawDone (libc strlen on the host), and DbgMenu's
+  byte-array texture objects.
 - Scalar-type callers (u8 vs int returns and parameters) whose code changes
   with the header's type; DbgMenu / clCGame* write vtables by hand
   (`extern void *__vt__...[]`), which only a class restoration removes.
