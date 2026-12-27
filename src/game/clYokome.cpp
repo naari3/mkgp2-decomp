@@ -17,7 +17,6 @@ extern "C" {
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
 /* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
-unsigned int OSGetTick(void);
 #include "game/Profiler.h"
 #include "game/clRom.h"
 struct InputManager;
@@ -70,9 +69,7 @@ static const JobEntry g_yokomeJobs[14] = {
     { 13, "Old sprite sample." }
 };
 
-#define OS_BUS_CLOCK (*(unsigned int *)0x800000F8)
-#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
-#define OSTicksToMicroseconds(ticks) (((ticks) * 8) / (OS_TIMER_CLOCK / 125000))
+#include <dolphin/os.h>
 
 #include "game/types/clJobRunner.h"
 

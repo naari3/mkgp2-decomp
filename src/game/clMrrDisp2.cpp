@@ -26,37 +26,50 @@ struct clMrrItemEffect {
 extern "C" {
 #include "game/SpriteHandle.h"
 }
-inline void MrrTweenTick(clCounterInterface *t) { t->frame++; short limit=t->duration; if(t->frame>=limit) t->frame=limit; }
-static inline unsigned int MaskColor(int value) { int mask=-256; return value | mask; }
+inline void MrrTweenTick(clCounterInterface *t) {
+    t->frame++;
+    short limit = t->duration;
+    if (t->frame >= limit) t->frame = limit;
+}
+static inline unsigned int MaskColor(int value) {
+    int mask = -256;
+    return value | mask;
+}
 clMrrItemEffect::~clMrrItemEffect() {}
 
 bool clMrrItemEffect::Draw(unsigned char draw) {
-    bool result=1;
+    bool result = 1;
     ResCtrl c;
-    int layer=this->layer;
-    float scale=this->scale * this->fade->Value();
+    int layer = this->layer;
+    float scale = this->scale * this->fade->Value();
     ResCtrl_Clear(&c);
-    c.resId=0x1CD3;
-    float x=this->x;
-    float y=this->y;
+    c.resId = 0x1CD3;
+    float x = this->x;
+    float y = this->y;
     /* Written out, not c.Show(x,y,1.0f): the function then has 33 statements
      * and automatic inlining (limit 30) leaves it out of line, as in the
      * target. */
-    c.flag=1; c.x=x; c.y=y; c.z=1.0f;
+    c.flag = 1;
+    c.x = x;
+    c.y = y;
+    c.z = 1.0f;
     c.SetScale(scale);
-    c.rotation=this->size->Value();
-    c.blendMode=1; c.blendSrc=1; c.blendDst=1;
-    unsigned int color=(unsigned char)this->alpha->Value();
-    c.SetColor((color<<24)|(color<<16)|(color<<8)|255);
-    if (draw) SpriteHandle_DrawOnce(&c,layer);
+    c.rotation = this->size->Value();
+    c.blendMode = 1;
+    c.blendSrc = 1;
+    c.blendDst = 1;
+    unsigned int color = (unsigned char)this->alpha->Value();
+    c.SetColor((color << 24) | (color << 16) | (color << 8) | 255);
+    if (draw) SpriteHandle_DrawOnce(&c, layer);
     MrrTweenTick(this->fade.get());
     MrrTweenTick(this->size.get());
     MrrTweenTick(this->alpha.get());
     if (this->fade->frame >= this->fade->duration) {
         if (1.0f == this->fade->Value()) {
-            this->fade->Set(1.0f,0.0f,10);
-            this->alpha->Set(255,0,10);
-        } else result=1;
+            this->fade->Set(1.0f, 0.0f, 10);
+            this->alpha->Set(255, 0, 10);
+        } else
+            result = 1;
     }
     return result;
 }
@@ -78,174 +91,202 @@ clMrrItem::clMrrItem(KartDriver *o, int id, int l)
  offset->Set(0.0f,0.0f,1);
 }
 
-clMrrItem::~clMrrItem() { delete burst; burst = 0; }
+clMrrItem::~clMrrItem() {
+    delete burst;
+    burst = 0;
+}
 
 void clMrrItem::Trigger() {
- if (this->state < STATE_GONE) {
-  ItemUseStats *s = this->owner->itemStats;
-  if (ItemUseStats_GetUsedItemId(s) > 0) {
-   int a = ItemUseStats_GetCountCat5_6_8(s);
-   int b = ItemUseStats_GetCountCat7_9(s);
-   int c = ItemUseStats_GetCountBanana(s);
-   int d = ItemUseStats_GetCountShell(s);
-   if (a > this->cat568) { this->category=1; this->cat568=a; }
-   if (b > this->cat79) { this->category=2; this->cat79=b; }
-   if (c > this->bananas) { this->category=3; this->bananas=c; }
-   if (d > this->shells) { this->category=3; this->shells=d; }
-   this->fade->Set(1.0f,1.5f,10);
-   this->alpha->Set(255,255,1);
-   this->size->Set(1.0f,2.0f,10);
-   this->color->Set(255,255,1);
-   if (!this->burst) this->burst = new clMrrItemEffect(this->layer);
-   this->state=STATE_POP;
-  }
- }
+    if (this->state < STATE_GONE) {
+        ItemUseStats *s = this->owner->itemStats;
+        if (ItemUseStats_GetUsedItemId(s) > 0) {
+            int a = ItemUseStats_GetCountCat5_6_8(s);
+            int b = ItemUseStats_GetCountCat7_9(s);
+            int c = ItemUseStats_GetCountBanana(s);
+            int d = ItemUseStats_GetCountShell(s);
+            if (a > this->cat568) {
+                this->category = 1;
+                this->cat568 = a;
+            }
+            if (b > this->cat79) {
+                this->category = 2;
+                this->cat79 = b;
+            }
+            if (c > this->bananas) {
+                this->category = 3;
+                this->bananas = c;
+            }
+            if (d > this->shells) {
+                this->category = 3;
+                this->shells = d;
+            }
+            this->fade->Set(1.0f, 1.5f, 10);
+            this->alpha->Set(255, 255, 1);
+            this->size->Set(1.0f, 2.0f, 10);
+            this->color->Set(255, 255, 1);
+            if (!this->burst) this->burst = new clMrrItemEffect(this->layer);
+            this->state = STATE_POP;
+        }
+    }
 }
 
 void clMrrItem::Update() {
- this->fade->Step(); this->alpha->Step(); this->size->Step();
- this->color->Step(); this->flash->Step(); this->offset->Step();
- if (this->fade->Done()) {
-  float v = this->fade->Value();
-  switch (this->state) {
-  case STATE_APPEAR: {
-   if (1.5f == v) {
-    this->fade->Set(1.5f,1.0f,8);
-    this->size->Set(1.5f,1.0f,8);
-   } else {
-    this->fade->Set(1.0f,1.0f,1);
-    this->size->Set(1.0f,1.0f,1);
-    this->state=STATE_IDLE;
-   }
-   break;
-  }
-  case STATE_POP: {
-   if (1.5f == v) {
-    switch (this->category) {
-    case 1:
-     this->fade->Set(1.5f,1.0f,10);
-     this->size->Set(2.0f,1.0f,10);
-     this->offset->Set(0.0f,(-59.0f),10);
-     break;
-    case 3:
-     this->fade->Set(1.5f,1.0f,10);
-     this->size->Set(2.0f,1.0f,10);
-     break;
-    default:
-     this->fade->Set(1.5f,1.0f,10);
-     this->size->Set(2.0f,1.0f,10);
-     this->alpha->Set(255,255,17);
-     this->offset->Set(0.0f,32.0f,10);
-     break;
+    this->fade->Step();
+    this->alpha->Step();
+    this->size->Step();
+    this->color->Step();
+    this->flash->Step();
+    this->offset->Step();
+    if (this->fade->Done()) {
+        float v = this->fade->Value();
+        switch (this->state) {
+        case STATE_APPEAR: {
+            if (1.5f == v) {
+                this->fade->Set(1.5f, 1.0f, 8);
+                this->size->Set(1.5f, 1.0f, 8);
+            } else {
+                this->fade->Set(1.0f, 1.0f, 1);
+                this->size->Set(1.0f, 1.0f, 1);
+                this->state = STATE_IDLE;
+            }
+            break;
+        }
+        case STATE_POP: {
+            if (1.5f == v) {
+                switch (this->category) {
+                case 1:
+                    this->fade->Set(1.5f, 1.0f, 10);
+                    this->size->Set(2.0f, 1.0f, 10);
+                    this->offset->Set(0.0f, (-59.0f), 10);
+                    break;
+                case 3:
+                    this->fade->Set(1.5f, 1.0f, 10);
+                    this->size->Set(2.0f, 1.0f, 10);
+                    break;
+                default:
+                    this->fade->Set(1.5f, 1.0f, 10);
+                    this->size->Set(2.0f, 1.0f, 10);
+                    this->alpha->Set(255, 255, 17);
+                    this->offset->Set(0.0f, 32.0f, 10);
+                    break;
+                }
+            } else {
+                switch (this->category) {
+                case 1:
+                    this->fade->Set(1.0f, 1.2f, 10);
+                    this->size->Set(1.0f, 1.2f, 10);
+                    this->flash->Set(0, 255, 10);
+                    this->offset->Set((-59.0f), (-59.0f), 1);
+                    this->state = STATE_PULSE;
+                    break;
+                case 3:
+                    this->fade->Set(1.0f, 1.2f, 10);
+                    this->size->Set(1.0f, 1.2f, 10);
+                    this->flash->Set(0, 255, 10);
+                    this->state = STATE_PULSE;
+                    break;
+                default:
+                    this->fade->Set(1.0f, 1.0f, 1);
+                    this->size->Set(1.0f, 1.0f, 1);
+                    this->alpha->Set(0, 0, 1);
+                    this->offset->Set(32.0f, 32.0f, 1);
+                    this->state = STATE_GONE;
+                    break;
+                }
+            }
+            break;
+        }
+        case STATE_UNUSED4:
+        case STATE_GONE: break;
+        case STATE_PULSE:
+            if (1.2f == v) {
+                this->fade->Set(1.2f, 1.0f, 10);
+                this->size->Set(1.2f, 1.0f, 10);
+                this->flash->Set(255, 0, 10);
+            } else {
+                this->fade->Set(1.0f, 1.2f, 10);
+                this->size->Set(1.0f, 1.2f, 10);
+                this->flash->Set(0, 255, 10);
+            }
+            break;
+        }
     }
-   } else {
-    switch (this->category) {
-    case 1:
-     this->fade->Set(1.0f,1.2f,10);
-     this->size->Set(1.0f,1.2f,10);
-     this->flash->Set(0,255,10);
-     this->offset->Set((-59.0f),(-59.0f),1);
-     this->state=STATE_PULSE;
-     break;
-    case 3:
-     this->fade->Set(1.0f,1.2f,10);
-     this->size->Set(1.0f,1.2f,10);
-     this->flash->Set(0,255,10);
-     this->state=STATE_PULSE;
-     break;
-    default:
-     this->fade->Set(1.0f,1.0f,1);
-     this->size->Set(1.0f,1.0f,1);
-     this->alpha->Set(0,0,1);
-     this->offset->Set(32.0f,32.0f,1);
-     this->state=STATE_GONE;
-     break;
+    if (this->alpha->Done()) {
+        int v = this->alpha->Value();
+        if (this->state == STATE_POP && this->category == 2 && v == 255) this->alpha->Set(255, 0, 3);
     }
-   }
-   break;
-  }
-  case STATE_UNUSED4:
-  case STATE_GONE:
-   break;
-  case STATE_PULSE:
-   if (1.2f == v) {
-    this->fade->Set(1.2f,1.0f,10);
-    this->size->Set(1.2f,1.0f,10);
-    this->flash->Set(255,0,10);
-   } else {
-    this->fade->Set(1.0f,1.2f,10);
-    this->size->Set(1.0f,1.2f,10);
-    this->flash->Set(0,255,10);
-   }
-   break;
-  }
- }
- if (this->alpha->Done()) {
-  int v = this->alpha->Value();
-  if (this->state==STATE_POP && this->category==2 && v==255)
-   this->alpha->Set(255,0,3);
- }
 }
 
 void clMrrItem::Draw(unsigned char visible) {
     Trigger();
     if (this->state == STATE_POP || this->state == STATE_PULSE) {
-        unsigned char changed=0;
-        ItemUseStats *stats=this->owner->itemStats;
-        int count=ItemUseStats_GetCountCat5_6_8(stats);
-        int banana=ItemUseStats_GetCountBanana(stats);
-        int shell=ItemUseStats_GetCountShell(stats);
-        switch(this->category) {
+        unsigned char changed = 0;
+        ItemUseStats *stats = this->owner->itemStats;
+        int count = ItemUseStats_GetCountCat5_6_8(stats);
+        int banana = ItemUseStats_GetCountBanana(stats);
+        int shell = ItemUseStats_GetCountShell(stats);
+        switch (this->category) {
         case 1:
-            if (count < this->cat568) { this->cat568=count; changed=1; }
+            if (count < this->cat568) {
+                this->cat568 = count;
+                changed = 1;
+            }
             break;
         case 2:
-        default:
-            goto draw;
+        default: goto draw;
         case 3:
-            if (banana < this->bananas) { changed=1; this->bananas=banana; }
-            if (shell < this->shells) { changed=1; this->shells=shell; }
+            if (banana < this->bananas) {
+                changed = 1;
+                this->bananas = banana;
+            }
+            if (shell < this->shells) {
+                changed = 1;
+                this->shells = shell;
+            }
             break;
         }
         if (changed) {
-            this->category=4;
-            this->fade->Set(0.0f,0.0f,1);
-            this->size->Set(0.0f,0.0f,1);
-            this->flash->Set(0,0,1);
-            this->state=STATE_GONE;
+            this->category = 4;
+            this->fade->Set(0.0f, 0.0f, 1);
+            this->size->Set(0.0f, 0.0f, 1);
+            this->flash->Set(0, 0, 1);
+            this->state = STATE_GONE;
         }
     }
 draw:
     ResCtrl r;
-    int layer=this->layer;
-    float scale=this->scale;
-    float offset=this->offset->Value();
+    int layer = this->layer;
+    float scale = this->scale;
+    float offset = this->offset->Value();
     if (this->burst) {
-        this->burst->SetPosition(this->x,offset*scale+this->y);
-        this->burst->scale=scale;
-        if (!this->burst->Draw(visible)) { delete this->burst; this->burst=0; }
+        this->burst->SetPosition(this->x, offset * scale + this->y);
+        this->burst->scale = scale;
+        if (!this->burst->Draw(visible)) {
+            delete this->burst;
+            this->burst = 0;
+        }
     }
     {
-        float size=scale*this->fade->Value();
+        float size = scale * this->fade->Value();
         ResCtrl_Clear(&r);
-        r.resId=0xc2d;
-        offset=offset*scale;
-        r.Show(this->x,this->y+offset,1.0f);
+        r.resId = 0xc2d;
+        offset = offset * scale;
+        r.Show(this->x, this->y + offset, 1.0f);
         r.SetScale(size);
         r.SetColor(MaskColor(this->alpha->Value()));
-        if (visible) SpriteHandle_DrawOnce(&r,layer);
+        if (visible) SpriteHandle_DrawOnce(&r, layer);
     }
     {
-        float size=scale*this->size->Value();
+        float size = scale * this->size->Value();
         ResCtrl_Clear(&r);
-        r.resId=this->item;
-        r.Show(this->x,this->y+offset,1.0f);
+        r.resId = this->item;
+        r.Show(this->x, this->y + offset, 1.0f);
         r.SetScale(size);
         r.SetColor(MaskColor(this->color->Value()));
-        if (visible) SpriteHandle_DrawOnce(&r,layer);
-        r.mode=3;
+        if (visible) SpriteHandle_DrawOnce(&r, layer);
+        r.mode = 3;
         r.SetColor(MaskColor(this->flash->Value()));
-        if (visible) SpriteHandle_DrawOnce(&r,layer);
+        if (visible) SpriteHandle_DrawOnce(&r, layer);
     }
     Update();
 }
@@ -275,20 +316,23 @@ extern "C" {
 }
 
 #include "game/ItemPanelDrawPrivate.h"
-static inline void DrawPanelItem(clMrrFace *self,float x,float y,float scale) {
-    unsigned char visible=self->active;
-    int item=ItemUseStats_GetEquippedItemId(self->render->itemStats);
-    if (item>-1) {
+static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale) {
+    unsigned char visible = self->active;
+    int item = ItemUseStats_GetEquippedItemId(self->render->itemStats);
+    if (item > -1) {
         if (self->item) delete self->item;
-        self->item=new clMrrItem(self->render,item,self->layer);
-    } else if (KartMovement_GetCurrentItemId(self->render)==-1) {
-        delete self->item; self->item=0;
+        self->item = new clMrrItem(self->render, item, self->layer);
+    } else if (KartMovement_GetCurrentItemId(self->render) == -1) {
+        delete self->item;
+        self->item = 0;
     }
     if (self->item) {
-        if (self->item->state==clMrrItem::STATE_GONE) { delete self->item; self->item=0; }
-        else {
-            self->item->SetPos(x,y);
-            self->item->scale=scale;
+        if (self->item->state == clMrrItem::STATE_GONE) {
+            delete self->item;
+            self->item = 0;
+        } else {
+            self->item->SetPos(x, y);
+            self->item->scale = scale;
             self->item->Draw(visible);
         }
     }
@@ -306,84 +350,109 @@ extern "C" const float g_itemPanelFacePartOffsets[12] = {
 clMrrCaution::~clMrrCaution() {}
 
 clMrrFace::~clMrrFace() {
-    if (item) { delete item; item = 0; }
-    if (mark) { delete mark; mark = 0; }
-    if (unusedObject) { delete unusedObject; unusedObject = 0; }
-    if (caution) { delete caution; caution = 0; }
+    if (item) {
+        delete item;
+        item = 0;
+    }
+    if (mark) {
+        delete mark;
+        mark = 0;
+    }
+    if (unusedObject) {
+        delete unusedObject;
+        unusedObject = 0;
+    }
+    if (caution) {
+        delete caution;
+        caution = 0;
+    }
 }
 
 extern "C" void ItemPanel_DrawCaution(clMrrFace *owner, float x, float y, float scale) {
     clMrrFace *self = owner;
     unsigned char visible = self->active;
     if (scale <= 1.0f && scale >= 0.95f) {
-        if (!self->caution) self->caution = new clMrrCaution((int)self->render,self->layer);
+        if (!self->caution) self->caution = new clMrrCaution((int)self->render, self->layer);
     } else {
-        if (self->caution) { delete self->caution; self->caution = 0; }
+        if (self->caution) {
+            delete self->caution;
+            self->caution = 0;
+        }
     }
     if (self->caution) {
-        self->caution->SetPosition(x,y);
-        self->caution->scale=scale;
+        self->caution->SetPosition(x, y);
+        self->caution->scale = scale;
         self->caution->Draw(visible);
     }
 }
 
 extern "C" void ItemPanel_Draw(clMrrFace *self) {
-    unsigned char saved=self->active;
-    unsigned char visible=saved;
-    float x=self->x, y=self->y, scale=self->scale;
+    unsigned char saved = self->active;
+    unsigned char visible = saved;
+    float x = self->x, y = self->y, scale = self->scale;
     float itemX, px, itemY, py, size;
-    if (PanelSuppressed(self->render)==1) { self->active=0; visible=0; }
+    if (PanelSuppressed(self->render) == 1) {
+        self->active = 0;
+        visible = 0;
+    }
     ResCtrl rc;
-    int layer=self->layer;
+    int layer = self->layer;
     ResCtrl_Clear(&rc);
-    rc.resId=0xC2E;
-    rc.Show(g_itemPanelFacePartOffsets[0]*scale+x,g_itemPanelFacePartOffsets[1]*scale+y,1.0f);
+    rc.resId = 0xC2E;
+    rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y, 1.0f);
     rc.SetScale(scale);
-    if (visible) SpriteHandle_DrawOnce(&rc,layer);
-    if (self->alias!=-1) {
+    if (visible) SpriteHandle_DrawOnce(&rc, layer);
+    if (self->alias != -1) {
         ResCtrl overlay;
         ResCtrl_Clear(&overlay);
-        overlay.resId=self->alias;
-        overlay.Show(g_itemPanelFacePartOffsets[2]*scale+x,g_itemPanelFacePartOffsets[3]*scale+y,1.0f);
-        overlay.SetScaleXY(scale*g_faceIconScaleX,scale*g_faceIconScaleY);
-        if (visible) SpriteHandle_DrawOnce(&overlay,layer);
+        overlay.resId = self->alias;
+        overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y, 1.0f);
+        overlay.SetScaleXY(scale * g_faceIconScaleX, scale * g_faceIconScaleY);
+        if (visible) SpriteHandle_DrawOnce(&overlay, layer);
     }
-    if (self->texture!=-1) {
+    if (self->texture != -1) {
         ResCtrl extra;
-        extra.resId=self->texture;
-        extra.Show(g_itemPanelFacePartOffsets[10]*scale+x,g_itemPanelFacePartOffsets[11]*scale+y,1.0f);
-        extra.SetScaleXY(0.7111111f*scale,0.7155963f*scale);
-        if (visible) SpriteHandle_DrawOnce(&extra,self->layer);
+        extra.resId = self->texture;
+        extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y, 1.0f);
+        extra.SetScaleXY(0.7111111f * scale, 0.7155963f * scale);
+        if (visible) SpriteHandle_DrawOnce(&extra, self->layer);
     }
-    px=g_itemPanelFacePartOffsets[4]*self->scale+x;
-    py=g_itemPanelFacePartOffsets[5]*self->scale+y;
-    if (self->alias<0) size=self->scale;
-    else if (self->flip==0) {
-        size=0.7111111f*self->scale;
-        py-=10.0f*self->scale;
-    } else size=0.7111111f*self->scale;
+    px = g_itemPanelFacePartOffsets[4] * self->scale + x;
+    py = g_itemPanelFacePartOffsets[5] * self->scale + y;
+    if (self->alias < 0)
+        size = self->scale;
+    else if (self->flip == 0) {
+        size = 0.7111111f * self->scale;
+        py -= 10.0f * self->scale;
+    } else
+        size = 0.7111111f * self->scale;
     ResCtrl_Clear(&rc);
-    rc.resId=self->resource;
-    rc.Show(px,py,1.0f);
+    rc.resId = self->resource;
+    rc.Show(px, py, 1.0f);
     rc.SetScale(size);
-    if (visible) SpriteHandle_DrawOnce(&rc,self->layer);
-    ItemPanel_DrawCaution(self,g_itemPanelFacePartOffsets[4]*scale+x,g_itemPanelFacePartOffsets[5]*scale+y,scale);
-    ItemPanel_DrawCaution(self,g_itemPanelFacePartOffsets[4]*scale+x,g_itemPanelFacePartOffsets[5]*scale+y,scale);
-    float mx=g_itemPanelFacePartOffsets[6]*scale+x;
-    float my=g_itemPanelFacePartOffsets[7]*scale+y;
+    if (visible) SpriteHandle_DrawOnce(&rc, self->layer);
+    ItemPanel_DrawCaution(self, g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
+                          scale);
+    ItemPanel_DrawCaution(self, g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
+                          scale);
+    float mx = g_itemPanelFacePartOffsets[6] * scale + x;
+    float my = g_itemPanelFacePartOffsets[7] * scale + y;
     if (self->mark) {
-        DrawPanelMark(self,self->active,mx,my,scale);
+        DrawPanelMark(self, self->active, mx, my, scale);
     }
-    itemX=g_itemPanelFacePartOffsets[8]*scale+x;
-    itemY=g_itemPanelFacePartOffsets[9]*scale+y;
-    DrawPanelItem(self,itemX,itemY,scale);
-    if (PanelSuppressed(self->render)==1) self->active=saved;
+    itemX = g_itemPanelFacePartOffsets[8] * scale + x;
+    itemY = g_itemPanelFacePartOffsets[9] * scale + y;
+    DrawPanelItem(self, itemX, itemY, scale);
+    if (PanelSuppressed(self->render) == 1) self->active = saved;
 }
 
 clMrrDisp2::~clMrrDisp2() {
-    for (int i=7; i>=0; --i) {
-        if (markers[i]) { delete markers[i]; markers[i]=0; }
-        karts[i]=0;
+    for (int i = 7; i >= 0; --i) {
+        if (markers[i]) {
+            delete markers[i];
+            markers[i] = 0;
+        }
+        karts[i] = 0;
     }
 }
 
@@ -432,7 +501,10 @@ void clMrrDisp2::SetPath(PathManager *path) {
     }
 }
 
-static inline void SetPosition(clMrrFace *p, float x, float y) { p->x = x; p->y = y; }
+static inline void SetPosition(clMrrFace *p, float x, float y) {
+    p->x = x;
+    p->y = y;
+}
 
 static inline float Complement(float value) {
     value = 1.0f - value;
@@ -482,7 +554,8 @@ void clMrrDisp2::UpdateFaces() {
                 float x = 261.0f * ratio;
                 x += 46.0f;
                 this->markers[i]->scale = scale;
-                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && this->karts[i]->visible != 0) active = 1;
+                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && this->karts[i]->visible != 0)
+                    active = 1;
                 SetPosition(this->markers[i], x, y);
                 if (!this->active) active = 0;
                 this->markers[i]->active = active;
@@ -546,7 +619,7 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
     float z = az - bz;
     float s = AngleSin(angle);
     float c = AngleCos(angle);
-    return (float)atan2(x*c-z*s, x*s+z*c);
+    return (float)atan2(x * c - z * s, x * s + z * c);
 }
 static inline PathManager *PathOf(clMrrDisp2 *self) { return self->path; }
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
@@ -611,16 +684,10 @@ void clMrrDisp2::Update() {
     case STATE_FADE_IN:
         if (fade->Done()) state = STATE_SHOWN;
         break;
-    case STATE_SHOWN:
-        break;
-    case STATE_FADE_OUT:
-        state = STATE_RELEASE;
-        break;
-    case STATE_RELEASE:
-        LoadRivalResources();
-        return;
-    default:
-        return;
+    case STATE_SHOWN: break;
+    case STATE_FADE_OUT: state = STATE_RELEASE; break;
+    case STATE_RELEASE: LoadRivalResources(); return;
+    default: return;
     }
     if (id >= 0) {
         --id;

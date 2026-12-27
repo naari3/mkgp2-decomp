@@ -357,7 +357,6 @@ void clDNBress::SpawnFire2() {
     freeSlot = 0;
 }
 
-#define self this
 void clDNBress::UpdFire2(BressParticle *p) {
     if (p == 0) {
         return;
@@ -369,12 +368,12 @@ void clDNBress::UpdFire2(BressParticle *p) {
     p->v.y += p->dvy;
     if (p->v.y > 0.05f) {
         p->dvy = 0.0f;
-    } else if (p->v.y > (-0.15f)) {
+    } else if (p->v.y > -0.15f) {
         p->speed -= 0.06f;
         p->v.x *= 0.93f;
         p->v.z *= 0.93f;
         p->c[1] = p->c[2] -= 0.03f;
-    } else if (p->v.y > (-0.3f)) {
+    } else if (p->v.y > -0.3f) {
         p->v.x *= 0.93f;
         p->v.z *= 0.93f;
         p->c[1] = p->c[2] -= 0.02f;
@@ -388,41 +387,37 @@ void clDNBress::UpdFire2(BressParticle *p) {
     }
     p->alpha -= 0.02f;
 }
-#undef self
 
-#define self this
 void clDNBress::SpawnFire1() {
-    BressParticle *p = self->freeSlot;
+    BressParticle *p = freeSlot;
     if (p == 0) {
         return;
     }
-    p->v.x = self->dir.x;
-    self->freeSlot->v.y = 3.6f * self->dir.y;
-    self->freeSlot->v.z = self->dir.z;
-    self->freeSlot->pos.x = self->pos.x;
-    self->freeSlot->pos.y = self->pos.y;
-    self->freeSlot->pos.z = self->pos.z;
-    self->freeSlot->scale = 5.0f;
-    self->freeSlot->alpha = 1.0f;
-    self->freeSlot->speed = 0.4f * g_randTable48[self->randIdx] + 1.3f;
-    self->freeSlot->grow = 0.1f * g_randTable48[self->randIdx] + 0.1f;
-    self->freeSlot->active = 1;
-    *(Vec3f*)self->freeSlot->c = *(const Vec3f*)g_dnBressStartColor;
-    self->freeSlot->dvx = self->dir.x * g_randTable48[self->randIdx];
-    if (++self->randIdx >= 48) {
-        self->randIdx = 0;
+    p->v.x = dir.x;
+    freeSlot->v.y = 3.6f * dir.y;
+    freeSlot->v.z = dir.z;
+    freeSlot->pos.x = pos.x;
+    freeSlot->pos.y = pos.y;
+    freeSlot->pos.z = pos.z;
+    freeSlot->scale = 5.0f;
+    freeSlot->alpha = 1.0f;
+    freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.3f;
+    freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
+    freeSlot->active = 1;
+    *(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;
+    freeSlot->dvx = dir.x * g_randTable48[randIdx];
+    if (++randIdx >= 48) {
+        randIdx = 0;
     }
-    self->freeSlot->dvz = self->dir.z * g_randTable48[self->randIdx];
-    self->freeSlot->dvy = 0.15f;
-    if (++self->randIdx >= 48) {
-        self->randIdx = 0;
+    freeSlot->dvz = dir.z * g_randTable48[randIdx];
+    freeSlot->dvy = 0.15f;
+    if (++randIdx >= 48) {
+        randIdx = 0;
     }
-    self->cooldown = 4;
-    self->freeSlot = 0;
+    cooldown = 4;
+    freeSlot = 0;
 }
-#undef self
 
-#define self this
 void clDNBress::UpdFire1(BressParticle *p) {
     if (p == 0) {
         return;
@@ -437,7 +432,7 @@ void clDNBress::UpdFire1(BressParticle *p) {
         p->v.z *= 0.96f;
         p->v.y += 0.08f;
         p->c[1] = p->c[2] -= 0.03f;
-    } else if (p->v.y > (-0.1f)) {
+    } else if (p->v.y > -0.1f) {
         p->v.x *= 0.95f;
         p->v.z *= 0.95f;
         p->c[1] = p->c[2] -= 0.02f;
@@ -452,7 +447,6 @@ void clDNBress::UpdFire1(BressParticle *p) {
     }
     p->alpha -= 0.02f;
 }
-#undef self
 
 void clDNBress::Tick() {
     for (int i = 0; i < 20; i++) {

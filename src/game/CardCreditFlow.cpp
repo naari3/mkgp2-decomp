@@ -279,7 +279,7 @@ void clMnCardRenew::Update() {
     }
     }
     this->list->Update();
-    CoinCounter_Draw(this->prompt);
+    CoinCounter_Update(this->prompt);
     if(this->text) { this->text->Update((oldState!=STATE_CREATE ? (unsigned char)pressed : 0) != 0); }
     if(this->choice) {
         if(this->state==STATE_MAIN) ChoicePanel_Update(this->choice,in->dir,pressed);
@@ -292,7 +292,7 @@ void clMnCardRenew::Draw() {
     this->list->Draw();
     if(this->choice) ChoicePanel_Draw(this->choice);
     if(this->text) this->text->Draw();
-    CoinCounter_Update(this->prompt);
+    CoinCounter_Draw(this->prompt);
     this->mark->Draw();
 }
 

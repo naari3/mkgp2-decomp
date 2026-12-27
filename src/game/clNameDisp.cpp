@@ -33,14 +33,16 @@ extern "C" {
 #include "game/TextRenderer_Draw.h"
 }
 
-static const char *internationalLabels[13] = {
+/* Draw shows kanaLabels when isJapanese() is 0, which it always is on
+ * this board (BootDispatcher.cpp): the name reads the other way round. */
+static const char *kanaLabels[13] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ",
     "クッパ", "キノピオ", "ドンキー",
     "ヨッシー", "パックマン",
     "ミズパック", "アカベイ",
     "ワルイージ", "まめっち"
 };
-static const char *japaneseLabels[13] = {
+static const char *latinLabels[13] = {
     "ＭＡＲＩＯ", "ＬＵＩＧＩ",
     "ＷＡＲＩＯ", "ＰＥＡＣＨ",
     "ＫＩＮＧ", "ＴＯＡＤ", "ＤＫ",
@@ -217,7 +219,7 @@ clNameDisp::clNameDisp(int layer_)
         text->SetTextureW(g_playerData.name);
     } else {
         int character = g_characterId;
-        const char *s = isJapanese() == 0 ? internationalLabels[character] : japaneseLabels[character];
+        const char *s = isJapanese() == 0 ? kanaLabels[character] : latinLabels[character];
         text->SetTexture(s);
     }
     if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader())

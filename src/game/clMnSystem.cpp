@@ -30,7 +30,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         g_playConfirmed = 0;
         state = 0;
     } else {
-        (clMnSetting_GetInstance())->Reset();
+        clMnSetting_GetInstance()->Reset();
         if (clMnSetting_GetInstance()->mode == 0) {
             g_ccClass = CCCLASS_150;
         }
@@ -132,7 +132,7 @@ void clMnSystem::StartTask(int st) {
             }
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            (clMnSetting_GetInstance())->Reset();
+            clMnSetting_GetInstance()->Reset();
             task = clCSSceneAttract_Create();
             break;
         case 1:
@@ -181,8 +181,8 @@ void clMnSystem::OnTaskDone(int st) {
                 role = 0;
                 SetLocalPcbRole(0);
                 {
-                    clMnSetting *st = clMnSetting_GetInstance();
-                    st->role = 0;
+                    clMnSetting *setting = clMnSetting_GetInstance(); /* the scope matters */
+                    setting->role = 0;
                 }
                 StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
                 StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
@@ -354,7 +354,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
         PlayerData *pd = &g_playerData;
         switch (st) {
         case 0:
-            state = 0xB;
+            state = 11;
             break;
         case 1:
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN) {
@@ -375,7 +375,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             }
             break;
         case 3:
-            (clMnSetting_GetInstance())->CopyName(pd);
+            clMnSetting_GetInstance()->CopyName(pd);
             state = 5;
             card_force_backup_now();
             break;
@@ -404,10 +404,10 @@ void clMnSystem01Single::OnTaskDone(int st) {
             state = 0;
             break;
         case 6:
-            state = 0xB;
+            state = 11;
             break;
         case 11:
-            state = 0xC;
+            state = 12;
             break;
         case 12:
             state = -1;
@@ -533,7 +533,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 3:
-            (clMnSetting_GetInstance())->CopyName(pd);
+            clMnSetting_GetInstance()->CopyName(pd);
             state = 4;
             break;
         case 4:
@@ -543,10 +543,10 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 7:
             fade->Set(0xFF, 0, 0xF);
-            state = 0xB;
+            state = 11;
             break;
         case 11:
-            state = 0xC;
+            state = 12;
             break;
         case 12:
             state = -1;

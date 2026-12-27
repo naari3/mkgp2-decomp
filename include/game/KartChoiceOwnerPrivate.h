@@ -37,6 +37,6 @@ unsigned char Sci2Card_IsCardInReader();
 #include "game/FaceEffect.h"
 int KartSlot_GetHitFaceVariant(KartDriver *);
 void KartChoiceOwner_UpdateChoice(clFRnkDisp *);
-void ChoiceChild_Draw(clFaceRank *);
+void clFaceRank_Draw(clFaceRank *);
 }
 #endif

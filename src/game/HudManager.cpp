@@ -58,7 +58,6 @@ static inline clMrrDisp2 *AsMrrDisp2(void *p) { return dynamic_cast<clMrrDisp2 *
 static inline clCrsDisp *AsCrsDisp(void *p) { return dynamic_cast<clCrsDisp *>((clCDispInterface *)p); }
 
 
-/* ---- was src/game/HudManager.cpp ---- */
 
 #include "game/clEnemyFace.h"
 #include "game/LapDispControls.h"
