@@ -17,10 +17,8 @@ struct clRsCardT1 : clMnTaskInterface {
         PHASE_NO_PLAYS = 11,
         PHASE_CLOSE = 14
     };
-    // Finish is the vtable key in clRsContinue.cpp. The setup and
-    // transition units retain their nondeferred/deferred generation modes.
-    virtual void Finish();
-    virtual ~clRsCardT1();
+    virtual ~clRsCardT1(); /* key function: the table is in clRsCard.cpp */
+    virtual void Finish(); /* in clRsContinue.cpp, see there */
     virtual void Update();
     virtual void Draw();
     std::auto_ptr<FlowSceneList> list;

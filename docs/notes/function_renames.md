@@ -3856,3 +3856,10 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   YesNo_GetButtonRes, YesNo_GetButtonResAlt and all message tables: moved to
   the new src/game/clMnPopupText.cpp (header game/clMnPopupText.h).
 - clMnTaskManager::Sort/Draw/Update/Kill: moved to src/game/clMnTaskInterface.cpp.
+
+### CardPrintFlow.cpp joined to clRsCard.cpp (2026-12-27)
+
+- src/game/CardPrintFlow.cpp and CardPrintFlowView.h are gone; clRsCardT1's
+  members and the name-key page tables are in src/game/clRsCard.cpp.
+- __sinit_CardPrintFlow_cpp -> __sinit_clRsCard_cpp. ShowFullSize is gone.
+- g_nameKeyPages is `const char *[4][3]`.

@@ -3902,29 +3902,23 @@ game/clRnkDisp.cpp:
 	.sdata2     start:0x806DBF58 end:0x806DBF80
 
 game/clRsCard.cpp:
-	extab       start:0x8001DD64 end:0x8001E1D4
-	extabindex  start:0x8002B46C end:0x8002B508
-	.text       start:0x80249E0C end:0x8024B77C
-	.rodata     start:0x803EF950 end:0x803EFE3C
-	.data       start:0x804EED20 end:0x804EEE84
-	.sdata      start:0x806D08F0 end:0x806D0940
-	.sdata2     start:0x806DBF80 end:0x806DBFA0
-
-game/CardPrintFlow.cpp:
-	extab       start:0x8001E1D4 end:0x8001E26C
-	extabindex  start:0x8002B508 end:0x8002B52C
-	.text       start:0x8024B77C end:0x8024BE64
+	extab       start:0x8001DD64 end:0x8001E26C
+	extabindex  start:0x8002B46C end:0x8002B52C
+	.text       start:0x80249E0C end:0x8024BE64
 	.ctors      start:0x802E8964 end:0x802E8968
+	.rodata     start:0x803EF950 end:0x803EFE48
+	.data       start:0x804EED20 end:0x804EEEB0
+	.sdata      start:0x806D08F0 end:0x806D0948
 	.sbss       start:0x806D1AA0 end:0x806D1AB8
-	.sdata2     start:0x806DBFA0 end:0x806DBFC8
+	.sdata2     start:0x806DBF80 end:0x806DBFC8
 
 game/clRsContinue.cpp:
 	extab       start:0x8001E26C end:0x8001E570
 	extabindex  start:0x8002B52C end:0x8002B610
 	.text       start:0x8024BE64 end:0x8024CFE8
-	.rodata     start:0x803EFE3C end:0x803EFEA0
-	.data       start:0x804EEE84 end:0x804EEF78
-	.sdata      start:0x806D0940 end:0x806D0970
+	.rodata     start:0x803EFE48 end:0x803EFEA0
+	.data       start:0x804EEEB0 end:0x804EEF78
+	.sdata      start:0x806D0948 end:0x806D0970
 	.sdata2     start:0x806DBFC8 end:0x806DBFE0
 
 game/RsContinue00.cpp:
