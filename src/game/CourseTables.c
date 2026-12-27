@@ -17,11 +17,11 @@
 #include "game/types/Entry1C.h"
 #include "game/types/ItemClassColor.h"
 
-/* One row of the course texture tables: an id and five texture names. */
-typedef struct CourseTexRow {
+/* One challenge course's mission text: an id and up to five lines. */
+typedef struct ChallengeTextRow {
     int id;
-    char *lines[5];
-} CourseTexRow;
+    const char *lines[5];
+} ChallengeTextRow;
 
 
 /* decl: CourseTexTables */
@@ -198,9 +198,7 @@ const char *g_langTexts[0xA0][2] = {
     { "カードがありません。", "Card Empty" }
 };
 /* text only: a string pool (strings back to back, the code points into it) */
-/* text only: a string pool (strings back to back, the code points into it) */
-/* text only: a string pool (strings back to back, the code points into it) */
-const CourseTexRow g_courseTexRowsRegion0[8] = {
+const ChallengeTextRow g_challengeTextRowsRegion0[8] = {
     { 0x1, { "巨大スイカをゴールまで運ぼう！", "距離に応じてマリオコインをゲット！", 0, 0, 0 } },
     { 0x1, { "ノコノコをハンマーで退治しよう！", "退治した数だけマリオコインをゲット！", 0, 0, 0 } },
     { 0x1, { "バック走行でゴールをめざそう！", "タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
@@ -210,7 +208,7 @@ const CourseTexRow g_courseTexRowsRegion0[8] = {
     { 0x1, { "コインをたくさんあつめよう！", "コイン5枚でマリオコイン1枚ゲット！", 0, 0, 0 } },
     { 0x1, { "ジャンプ台で勢いよくジャンプ！", "距離に応じてマリオコインをゲット！", 0, 0, 0 } }
 };
-const CourseTexRow g_courseTexRowsCard[8] = {
+const ChallengeTextRow g_challengeTextRowsCard[8] = {
     { 0x3, { "Roll giant watermelon", "to the goal! Get Mario", "coin by the distance!", 0, 0 } },
     { 0x3, { "Beat down KOOPAS using", "a hammer! Get Mario", "coin by Number of KO!", 0, 0 } },
     { 0x2, { "Reach the Goal driving", "backward! Get Mario", "coin by time record.", 0, 0 } },
@@ -220,15 +218,15 @@ const CourseTexRow g_courseTexRowsCard[8] = {
     { 0x5, { "Collect coins!", "Get 1 Mario coin", "for 5 coins!", 0, 0 } },
     { 0x6, { "Run up and jump!", "Get Mario coin", "by the distance!", 0, 0 } }
 };
-const CourseTexRow g_courseTexRowsNoCard[8] = {
+const ChallengeTextRow g_challengeTextRowsNoCard[8] = {
     { 0x3, { "Roll the giant", "watermelon to goal", "within %d seconds!", 0, 0 } },
     { 0x3, { "Beat down %d KOOPAS", "using a hammer within", "%d seconds.", 0, 0 } },
     { 0x2, { "Reach the Goal", "driving backward ", "within %d seconds.", 0, 0 } },
-    { 0x3, { "Jump over MONSTERS", "within %d seconds.", (char *)g_emptyString, 0, 0 } },
+    { 0x3, { "Jump over MONSTERS", "within %d seconds.", g_emptyString, 0, 0 } },
     { 0x3, { "Leap the flames", "and destroy the poles", "4 times with missiles.", 0, 0 } },
     { 0x4, { "Reach the goal faster", "than Robo Mario! Watch", "for missile attacks.", 0, 0 } },
-    { 0x5, { "Collect %d coins", "within %d seconds.", (char *)g_emptyString, 0, 0 } },
-    { 0x6, { "Run up and jump", "%d meters!", (char *)g_emptyString, 0, 0 } }
+    { 0x5, { "Collect %d coins", "within %d seconds.", g_emptyString, 0, 0 } },
+    { 0x6, { "Run up and jump", "%d meters!", g_emptyString, 0, 0 } }
 };
 const int g_cupModelResources[8][2] = {
     { -1, -1 },
@@ -605,10 +603,10 @@ int Chara_GetIconId(int id) {
 #include "game/BootDispatcher.h"
 #include "game/SpriteGroupCreate.h"
 
-const char *Course_GetTexture(int course, int kind, int lang)
+const char *Course_GetChallengeText(int course, int kind, int lang)
 {
     int idx;
-    const CourseTexRow *row;
+    const ChallengeTextRow *row;
 
     if (course <= 0 || course >= CUP_COUNT) {
         return g_langTextFallback;
@@ -625,14 +623,14 @@ const char *Course_GetTexture(int course, int kind, int lang)
         idx = course - CUP_MR;
     }
     if (!g_backupData.region) {
-        row = g_courseTexRowsRegion0;
+        row = g_challengeTextRowsRegion0;
         return row[idx].lines[kind];
     }
     if (IsCardValid() == 1) {
-        row = g_courseTexRowsCard;
+        row = g_challengeTextRowsCard;
         return row[idx].lines[kind];
     }
-    row = g_courseTexRowsNoCard;
+    row = g_challengeTextRowsNoCard;
     return row[idx].lines[kind];
 }
 
