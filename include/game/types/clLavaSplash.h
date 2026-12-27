@@ -27,9 +27,9 @@ struct LavaSparkBurst {
 
 /* 30 lava splash bursts of 10 sparks each (LavaSplash.cpp). */
 struct clLavaSplash : clMapEffectParts {
-    clNormal3D *modelA;
-    clNormal3D *modelB;
-    clNormal3D *modelC;
+    clNormal3D *fluidIn;
+    clNormal3D *fluidOut;
+    clNormal3D *drop;
     void *joints[8];
     LavaSparkBurst bursts[30];
     int randIdx;

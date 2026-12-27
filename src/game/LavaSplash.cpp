@@ -76,28 +76,28 @@ clLavaSplash::clLavaSplash() {
     char name[0x20];
 
     DebugPrintf(" CreateMapEffect : clLavaSplash\n");
-    modelA = new clNormal3D("magma_fluid_in.dat", 0);
-    modelB = new clNormal3D("magma_fluid_out.dat", 0);
-    modelC = new clNormal3D("magma_drop.dat", 0);
+    fluidIn = new clNormal3D("magma_fluid_in.dat", 0);
+    fluidOut = new clNormal3D("magma_fluid_out.dat", 0);
+    drop = new clNormal3D("magma_drop.dat", 0);
     for (i = 0; i < 30; i++) {
         bursts[i].active = 0;
     }
-    if (modelB) {
+    if (fluidOut) {
         for (i = 0; i < 8; i++) {
             sprintf(name, "magma_fluid3_mf%d_joint", i + 1);
-            joints[i] = ResolveJointByName(modelB, name);
+            joints[i] = ResolveJointByName(fluidOut, name);
         }
     }
-    if (modelC) {
-        HSD_JObjSetFlags(Object_GetRootJObj(modelC), JOBJ_BILLBOARD);
+    if (drop) {
+        HSD_JObjSetFlags(Object_GetRootJObj(drop), JOBJ_BILLBOARD);
     }
     randIdx = 0;
 }
 
 clLavaSplash::~clLavaSplash() {
-    if (modelA) delete modelA;
-    if (modelB) delete modelB;
-    if (modelC) delete modelC;
+    if (fluidIn) delete fluidIn;
+    if (fluidOut) delete fluidOut;
+    if (drop) delete drop;
     DebugPrintf(" DeleteMapEffect : clLavaSplash\n");
 }
 
@@ -105,7 +105,7 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
     int i;
     int j;
 
-    if (modelA == 0 || modelB == 0 || modelC == 0) {
+    if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
         return 0;
     }
     for (i = 0; i < 30; i++) {
@@ -141,7 +141,7 @@ void clLavaSplash::Update() {
     int i;
     int j;
 
-    if (modelA == 0 || modelB == 0 || modelC == 0) {
+    if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
         return;
     }
     for (i = 0; i < 30; i++) {
@@ -172,7 +172,7 @@ void clLavaSplash::Draw() {
     int i;
     Mtx m;
 
-    if (modelA == 0 || modelB == 0 || modelC == 0) {
+    if (fluidIn == 0 || fluidOut == 0 || drop == 0) {
         return;
     }
     for (b = bursts; b <= &bursts[29]; b++) {
@@ -182,7 +182,7 @@ void clLavaSplash::Draw() {
         }
     }
     {
-        GXChannel ch(Object_GetRootJObj(modelA), HSD_JObjGetDObj(Object_GetRootJObj(modelA)), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(fluidIn), HSD_JObjGetDObj(Object_GetRootJObj(fluidIn)), 0x40000000, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible && b->scale > 0.0f) {
@@ -200,13 +200,13 @@ void clLavaSplash::Draw() {
                 HSD_JObjSetFlags(joints[i], JOBJ_HIDDEN);
             }
             HSD_JObjClearFlags(joints[(int)(b->t / 2.0f)], JOBJ_HIDDEN);
-            Object_SetJObjPositionVec(modelB, &b->pos);
-            Object_SetJObjScaleXYZ(modelB, b->size, b->size, b->size);
-            Object_RenderJObjTree(modelB, 7);
+            Object_SetJObjPositionVec(fluidOut, &b->pos);
+            Object_SetJObjScaleXYZ(fluidOut, b->size, b->size, b->size);
+            Object_RenderJObjTree(fluidOut, 7);
         }
     }
     {
-        GXChannel ch(Object_GetRootJObj(modelC), HSD_JObjGetDObj(Object_GetRootJObj(modelC)), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(drop), HSD_JObjGetDObj(Object_GetRootJObj(drop)), 0x40000000, 1);
 
         for (b = bursts; b <= &bursts[29]; b++) {
             if (b->visible) {
