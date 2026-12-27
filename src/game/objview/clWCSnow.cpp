@@ -78,7 +78,8 @@ static inline float RandomParam(clWCSnow *o, float lo, float hi) {
 /* fakematch (byte offset): the flakes are walked by a byte offset kept
  * beside the index.
  * natural: q = &o->particles[j]. 12-27, lane 2: that changes Update by 92
- * lines. */
+ * lines. 12-27, lane 1: o->particles[j] written out at every use, with no
+ * pointer, is further off (202 lines; the frame grows by 0x10). */
 static inline void UpdateParticles(clWCSnow *o, float motion) {
     {
         int j;
