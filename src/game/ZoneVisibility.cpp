@@ -1,3 +1,14 @@
+/*
+ * ZoneVisibility (0x80173FA4..0x80174698: Update, the destructors of
+ * ZoneVisibility and Zone, the constructor at 0x801742FC, Zone::Append):
+ * shows or hides course joints depending on which floor zone the camera is
+ * in. The constructor picks a joint-name list and a zone list for the
+ * current cup and round (the Mario and DK cups have none), resolves the
+ * joints, and builds a linked list of zones; each frame the first zone
+ * containing the camera decides which joints are visible (Update). Real C++
+ * for the inlined zone deletes; mangled names are bridged in
+ * tools/extab_user_renames.json.
+ */
 #include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
@@ -38,18 +49,6 @@ void ZoneVisibility::Update() {
     }
 }
 }
-
-/*
- * ZoneVisibility (0x80173FA4..0x80174698; the constructor from 0x80174090):
- * the zone visibility table that shows or hides
- * course joints depending on which floor zone the camera is in. The
- * constructor picks a joint-name list and a
- * zone list for the current cup and round, resolves the joints, and builds a
- * linked list of zones; each frame the first zone containing the camera
- * decides which joints are visible (Update, at the top of the file).
- * Real C++ for the inlined zone deletes; mangled names are bridged in
- * tools/extab_user_renames.json.
- */
 
 #include "game/types/Vec.h"
 
