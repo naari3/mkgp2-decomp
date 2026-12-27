@@ -1204,9 +1204,9 @@ extern "C" HSD_JObj *ResolveJointByName(clNormal3D *owner, const char *name) {
 }
 
 
-/* Archive_GetRootJObj: the model's root joint. */
-extern "C" HSD_JObj *Archive_GetRootJObj(clNormal3D *archive) {
-    HSD_JObj *root = archive->root;
+/* The model's root joint (the argument is the model, not an archive). */
+extern "C" HSD_JObj *Object_GetRootJObj(clNormal3D *model) {
+    HSD_JObj *root = model->root;
     if (root != 0) return root;
     return 0;
 }

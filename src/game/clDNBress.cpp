@@ -223,9 +223,9 @@ clDNBress::clDNBress(HSD_JObj *) {
     }
     fx = new clNormal3D("ef_dino_bress.dat", 1);
     if (fx) {
-        JObj_Hide(fx, Archive_GetRootJObj(fx), 4);
-        JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(fx), 1);
-        HSD_JObjSetFlags(Archive_GetRootJObj(fx), 0x200);
+        JObj_Hide(fx, Object_GetRootJObj(fx), 4);
+        JObjTree_SetMObjBufferPreset(Object_GetRootJObj(fx), 1);
+        HSD_JObjSetFlags(Object_GetRootJObj(fx), 0x200);
     }
     for (int i = 0; i < 20; i++) {
         parts[i].active = 0;
@@ -605,7 +605,7 @@ void clDNBress::Draw() {
     if (fx == 0) {
         return;
     }
-    GXChannel ch(Archive_GetRootJObj(fx), HSD_JObjGetDObj(Archive_GetRootJObj(fx)), 0x40000000, 1);
+    GXChannel ch(Object_GetRootJObj(fx), HSD_JObjGetDObj(Object_GetRootJObj(fx)), 0x40000000, 1);
     for (int i = 0; i < 20; i++) {
         if (parts[i].active) {
             PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);

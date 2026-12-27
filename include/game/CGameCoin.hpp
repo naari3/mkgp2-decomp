@@ -24,7 +24,7 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     model = new clNormal3D(modelFile, 1);
     model->SetFlags(0x40000000, 0);
     trailModel = new clNormal3D(trailFile, 1);
-    HSD_JObjSetFlags(Archive_GetRootJObj(trailModel), 0x200);
+    HSD_JObjSetFlags(Object_GetRootJObj(trailModel), 0x200);
     for (int i = 0; i < 6; i++) {
         shots[i].active = 0;
         shots[i].timer = 0;
@@ -243,7 +243,7 @@ inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trail
     model = new clNormal3D(modelFile, 1);
     model->SetFlags(0x40000000, 0);
     trailModel = new clNormal3D(trailFile, 1);
-    HSD_JObjSetFlags(Archive_GetRootJObj(trailModel), 0x200);
+    HSD_JObjSetFlags(Object_GetRootJObj(trailModel), 0x200);
     for (int i = 0; i < 6; i++) {
         shots[i].active = 0;
         shots[i].timer = 0;

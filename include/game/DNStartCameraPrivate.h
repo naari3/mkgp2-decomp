@@ -29,7 +29,7 @@ struct KartDriver;
 extern "C" {
 extern KartDriver *g_playerRenderObj;
 void __assert(const char *file, int line, const char *cond);
-HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
+HSD_JObj *Object_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);

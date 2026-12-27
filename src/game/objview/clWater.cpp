@@ -68,7 +68,7 @@ struct WaterItem {
         radius = 0.0f;
         params = p;
         if (params->name == 0) {
-            jobj = Archive_GetRootJObj(model);
+            jobj = Object_GetRootJObj(model);
         } else {
             jobj = ResolveJointByName(model, params->name);
         }

@@ -1438,3 +1438,4 @@ KartItemAudio_PlayHitConfirmSE
 KartItemAudio_PlayThrowConfirmSE
 CameraCheckFailed_Set
 CardRwCheckFailed_Set
+Object_GetRootJObj

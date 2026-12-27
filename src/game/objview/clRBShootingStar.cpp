@@ -172,7 +172,7 @@ void clRBShootingStar::Draw() {
             }
         }
     }
-    GXChannel ch(Archive_GetRootJObj(billboard), HSD_JObjGetDObj(Archive_GetRootJObj(billboard)), 0x40000000, 1);
+    GXChannel ch(Object_GetRootJObj(billboard), HSD_JObjGetDObj(Object_GetRootJObj(billboard)), 0x40000000, 1);
     Mtx m;
     for (i = 0; i < 60; i++) {
         q = &particles[i];

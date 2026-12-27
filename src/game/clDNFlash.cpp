@@ -102,8 +102,8 @@ clDNFlash::clDNFlash(HSD_JObj *) {
     burst = 0;
     DebugPrintf(" CreateMapEffect : clDNFlash\n");
     fx = new clNormal3D("ef_camflash.dat", 1);
-    JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(fx), 1);
-    HSD_JObjSetFlags(Archive_GetRootJObj(fx), 0x200);
+    JObjTree_SetMObjBufferPreset(Object_GetRootJObj(fx), 1);
+    HSD_JObjSetFlags(Object_GetRootJObj(fx), 0x200);
     for (int i = 0; i < 20; i++) {
         parts[i].active = 0;
         parts[i].owner = 0;
@@ -114,7 +114,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
     free[0] = free[1] = 0;
     clNormal3D *path = new clNormal3D("DNA_cameraF_trans.dat", 0);
     float(*lm)[4] = path->GetJObjLocalMatrix();
-    HSD_JObj *jobj = Archive_GetRootJObj(path);
+    HSD_JObj *jobj = Object_GetRootJObj(path);
     HSD_JObj *next = 0;
     for (; jobj; jobj = next) {
         Vec3f p;
@@ -289,7 +289,7 @@ void clDNFlash::Draw() {
     if (fx == 0) {
         return;
     }
-    GXChannel ch(Archive_GetRootJObj(fx), HSD_JObjGetDObj(Archive_GetRootJObj(fx)), 0x40000000, 1);
+    GXChannel ch(Object_GetRootJObj(fx), HSD_JObjGetDObj(Object_GetRootJObj(fx)), 0x40000000, 1);
     for (int i = 0; i < 20; i++) {
         if (parts[i].active && parts[i].owner) {
             PSMTXScale(m, parts[i].scale, parts[i].scale, parts[i].scale);

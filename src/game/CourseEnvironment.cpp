@@ -826,8 +826,8 @@ int CourseEnvironment::Load(int course) {
     }
     ProcessSystemTick(0);
     OSGetTime();
-    if (this->models[0]) this->renderers[0] = new Caster(Archive_GetRootJObj(this->models[0]), 1);
-    if (this->secondaryModel) this->secondaryRenderer = new Caster(Archive_GetRootJObj(this->secondaryModel), 1);
+    if (this->models[0]) this->renderers[0] = new Caster(Object_GetRootJObj(this->models[0]), 1);
+    if (this->secondaryModel) this->secondaryRenderer = new Caster(Object_GetRootJObj(this->secondaryModel), 1);
     OSGetTime();
     DebugPrintf("Octree\n");
     DebugPrintf("  clOctree    :%d(%dbyte)\n", g_bboxNodeCount, g_bboxNodeCount * 64);

@@ -291,7 +291,7 @@ inline void KoopaFireball::Draw() {
         return;
     }
     proj = GetCourseScene3D()->GetProjMatrix_Cached();
-    GXChannel channel(Archive_GetRootJObj(this->model), HSD_JObjGetDObj(Archive_GetRootJObj(this->model)), 0x40000000, 1);
+    GXChannel channel(Object_GetRootJObj(this->model), HSD_JObjGetDObj(Object_GetRootJObj(this->model)), 0x40000000, 1);
     for (i = 0; i < 64; i++) {
         if (this->flames[i].life < 0.0f) {
             continue;

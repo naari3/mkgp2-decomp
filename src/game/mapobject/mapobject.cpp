@@ -90,7 +90,7 @@ public:
         offset.z = 0.0f;
         if (obj != 0 && def != 0) {
             if (def->flags & 4) {
-                jobj = Archive_GetRootJObj(obj);
+                jobj = Object_GetRootJObj(obj);
             } else {
                 jobj = ResolveJointByName(obj, def->name);
                 if (jobj == 0) {

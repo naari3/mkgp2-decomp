@@ -51,10 +51,10 @@ inline int JyugemuFlag::Update() {
     if (!this->driver) return 0;
     scene = this->scene;
     matrix = KartDriver_GetKartRootMtx(this->driver);
-    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), scene->offsetX + matrix[3]);
-    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), scene->offsetY + matrix[7]);
-    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), scene->offsetZ + matrix[11]);
-    HSD_JObjSetRotationY(Archive_GetRootJObj(this->model), 0.017453292f * this->scene->yaw);
+    HSD_JObjSetTranslateX(Object_GetRootJObj(this->model), scene->offsetX + matrix[3]);
+    HSD_JObjSetTranslateY(Object_GetRootJObj(this->model), scene->offsetY + matrix[7]);
+    HSD_JObjSetTranslateZ(Object_GetRootJObj(this->model), scene->offsetZ + matrix[11]);
+    HSD_JObjSetRotationY(Object_GetRootJObj(this->model), 0.017453292f * this->scene->yaw);
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);
     return 1;

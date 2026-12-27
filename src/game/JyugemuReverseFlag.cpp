@@ -40,7 +40,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     if (this->model == 0) return;
     clNormal3D_SetAnimLoop(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec3 scale = { 0.75f, 0.75f, 0.75f };
-    HSD_JObjSetScale(Archive_GetRootJObj(this->model), &scale);
+    HSD_JObjSetScale(Object_GetRootJObj(this->model), &scale);
     this->driver = (KartDriver *)driver_; /* the constructor takes a void * (FPv) */
 }
 
@@ -73,9 +73,9 @@ int JyugemuReverseFlag::Tick() {
     }
     bob = 40.0f * (float)sin(this->phase);
     matrix = KartDriver_GetKartRootMtx(this->driver);
-    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), matrix[3]);
-    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), 28.0f + matrix[7] + bob);
-    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), matrix[11]);
+    HSD_JObjSetTranslateX(Object_GetRootJObj(this->model), matrix[3]);
+    HSD_JObjSetTranslateY(Object_GetRootJObj(this->model), 28.0f + matrix[7] + bob);
+    HSD_JObjSetTranslateZ(Object_GetRootJObj(this->model), matrix[11]);
     camera = GetCourseScene3D();
     if (camera) {
         CObj_GetEyePosition(camera, &eye);
@@ -83,7 +83,7 @@ int JyugemuReverseFlag::Tick() {
         Vec3_Subtract(&target, &eye, &direction);
         direction.y = 0.0f;
         Vec3_Normalize(&direction, &direction);
-        HSD_JObjSetRotationY(Archive_GetRootJObj(this->model), 3.1415927f + (float)atan2(direction.x, direction.z));
+        HSD_JObjSetRotationY(Object_GetRootJObj(this->model), 3.1415927f + (float)atan2(direction.x, direction.z));
     }
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);

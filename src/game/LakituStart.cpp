@@ -76,14 +76,14 @@ unsigned char LakituStart::UpdateCountdown() {
         float height;
         height = g_lakituStartOffsetY + this->y;
         result.x = dx * offset.z + (-dir.z * offset.x + eye.x);
-        HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), result.x);
+        HSD_JObjSetTranslateX(Object_GetRootJObj(this->model), result.x);
         result.y = height + (dir.y * offset.z + (dy * offset.x + eye.y));
-        HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), result.y);
+        HSD_JObjSetTranslateY(Object_GetRootJObj(this->model), result.y);
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
-        HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), result.z);
+        HSD_JObjSetTranslateZ(Object_GetRootJObj(this->model), result.z);
         Vec3f rotation;
         rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
-        HSD_JObjSetRotationY(Archive_GetRootJObj(this->model), rotation.y);
+        HSD_JObjSetRotationY(Object_GetRootJObj(this->model), rotation.y);
     }
     this->frame = this->model->GetAnimFrame();
     if (0.0f == this->released && this->frame >= g_lakituStartReleaseFrame) {

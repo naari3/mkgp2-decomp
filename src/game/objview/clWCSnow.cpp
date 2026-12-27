@@ -207,7 +207,7 @@ void clWCSnow::Draw() {
         Scene3D_GetPerspective(scene, &angle, &aspect);
         height = tan(0.5f * (0.01745329238474369f * angle));
         width = height * aspect;
-        GXChannel ch(Archive_GetRootJObj(model), HSD_JObjGetDObj(Archive_GetRootJObj(model)), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(model), HSD_JObjGetDObj(Object_GetRootJObj(model)), 0x40000000, 1);
         Mtx m;
         for (i = 0; i < 50; i++) {
             p = &particles[i];

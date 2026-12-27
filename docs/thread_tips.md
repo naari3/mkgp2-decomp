@@ -11701,7 +11701,7 @@ What the fixes look like (all keep the objects identical):
   wrong when resets nest (CoinSystem.c, Scene3D.c, BananaTriple.c,
   SpriteHandle.cpp, Tachometer.c were placed by hand).
 - Code in a C part still compiles as C++ on the host, so `void *` to a typed
-  pointer needs a cast: `(HSD_JObj *)Archive_GetRootJObj(obj)`. A function
+  pointer needs a cast: `(HSD_JObj *)Object_GetRootJObj(obj)`. A function
   passed as `void *`: `DrawEffect_SpawnDirect((void *)Fn)`. A string in a
   `void *` table: make the table `char *` when it holds only strings and
   nulls (clGame.c), or cast the strings when it is a record table in

@@ -48,7 +48,7 @@ clDKRain::clDKRain() {
     alpha = 0.0f;
     if (g_longRoundFlag == 1) {
         archive = new clNormal3D("DK_jungle_rain.dat", 1);
-        for (DObj16A *d = HSD_JObjGetDObj(Archive_GetRootJObj(archive)); d; d = NextDObj(d)) {
+        for (DObj16A *d = HSD_JObjGetDObj(Object_GetRootJObj(archive)); d; d = NextDObj(d)) {
             void *m = d ? d->material : 0;
             if (m) {
                 TObj16A *t = HSD_MObjGetTObj(m);
@@ -98,7 +98,7 @@ void clDKRain::Update() {
         } else {
             alpha = 0.0f;
         }
-        JObjTree_TranslateTObjs(Archive_GetRootJObj((clNormal3D *)archive), 0.0f, -0.1f);
+        JObjTree_TranslateTObjs(Object_GetRootJObj((clNormal3D *)archive), 0.0f, -0.1f);
     }
 }
 

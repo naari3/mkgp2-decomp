@@ -181,7 +181,7 @@ struct clNormal3D;
 }
 
 void clWCBlossom::Draw() {
-    GXChannel ch(Archive_GetRootJObj(model), HSD_JObjGetDObj(Archive_GetRootJObj(model)), 0x40000000, 1);
+    GXChannel ch(Object_GetRootJObj(model), HSD_JObjGetDObj(Object_GetRootJObj(model)), 0x40000000, 1);
     BlossomPetal *e;
     Mtx tmp;
     Mtx m;

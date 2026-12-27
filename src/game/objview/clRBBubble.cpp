@@ -240,7 +240,7 @@ void clRBBubble::Draw() {
     inv[1][3] = 0.0f;
     inv[2][3] = 0.0f;
     for (i = 0; i < BUBBLE_SIZES; i++) {
-        GXChannel ch(Archive_GetRootJObj(models[i]), HSD_JObjGetDObj(Archive_GetRootJObj(models[i])), 0x40000000, 1);
+        GXChannel ch(Object_GetRootJObj(models[i]), HSD_JObjGetDObj(Object_GetRootJObj(models[i])), 0x40000000, 1);
         for (j = 0; j < BUBBLE_PARTICLES; j++) {
             p = &parts[j];
             if (p->type == i && Cull_SphereVisible(&p->pos, 10.0f)) {
