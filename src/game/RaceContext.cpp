@@ -279,7 +279,7 @@ void RaceContext_ClearSlots(RaceContextSlot* slots)
 } /* extern "C" */
 
 /* ---- the slot array ---- */
-/* The 128 slots are one object, g_raceContexts (clGame.c). Its destructor
+/* The 128 slots are one object, g_raceContexts (clGame.cpp). Its destructor
  * and constructor are the RaceContextArray members; the slot's are linked
  * under their old names RaceContextSlot_Init and RaceContextSlot_Dtor (both at the end of this file);
  * tools/extab_user_renames.json. */

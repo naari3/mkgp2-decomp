@@ -8657,7 +8657,7 @@
     "@1215": "global:lbl_803220DC",
     "@1216": "global:lbl_803220EC"
   },
-  "src/game/clGame.c": {
+  "src/game/clGame.cpp": {
     "ms_instance__20teSingleton<6clGame>": "g_clGameInstance",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",

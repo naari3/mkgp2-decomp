@@ -61,7 +61,7 @@ extern volatile int g_raceCounter;
 void SpriteHandle_ResetAll();
 #include "game/clRom.h"
 #include "game/types/clMnSetting.h"
-/* clGame.c's, not from clGame.h (see the note on g_raceCounter above). */
+/* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int RaceSlot_FillRandomCpus(int, int, int);
 int GetDisplayBufferIndex(void);
@@ -72,7 +72,7 @@ void SetKartVariant(int);
 #include "game/CupRoundTable.h"
 #include "game/ItemAlias.h"
 #include "game/Profiler.h"
-/* clGame.c's, not from clGame.h (see the note on g_raceCounter above). */
+/* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);

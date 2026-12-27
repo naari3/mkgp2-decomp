@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_RANKSLOT_H
 #define GAME_TYPES_RANKSLOT_H
 
-/* One of the eight per-race result slots (clGame.c, g_rankSlots):
+/* One of the eight per-race result slots (clGame.cpp, g_rankSlots):
  * RankSlot_AppendOrUpdate fills one, SetCourseParams and the cold reset clear
  * all eight. flag18, flag19, value20 and value24 are written (always 0 by
  * the callers) but nothing reads them. */

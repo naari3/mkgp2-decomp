@@ -59,7 +59,7 @@ extern const char *g_accoladeWinnerText[4];
 /* SpriteHandle.cpp's; SpriteHandle.h (included further down) does not declare it */
 extern void ResEntry_ReleaseAll();
 #include "game/CoinMilage.h"
-/* clGame.c's: clGame.h declares g_ccClass as int (this unit
+/* clGame.cpp's: clGame.h declares g_ccClass as int (this unit
  * uses long) */
 void PlayerData_ApplyItemUnlockById(int id);
 #include "game/types/PcbLinkSlot.h"

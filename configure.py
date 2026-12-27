@@ -676,7 +676,7 @@ config.libs = [
             Object(Matching, "game/Item_KartPart.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/Item_WaraiBukuro.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_RarryX.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clGame.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-lang=c++", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
+            Object(Matching, "game/clGame.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
             Object(Matching, "game/clGameMain.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             MslObject(Matching, "game/clGameSingle.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-use_lmw_stmw on", *cflags_msl_cpp]),  #g2
             MslObject(Matching, "game/RaceScene_RenderFrame.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", *cflags_msl_cpp]),  #g2

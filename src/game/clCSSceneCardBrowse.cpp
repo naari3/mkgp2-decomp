@@ -39,7 +39,7 @@ void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
 struct InputManager;
 #include "game/InputMgr.h"
-/* clGame.c's; clGame.h fails the host build of this unit (linkage) */
+/* clGame.cpp's; clGame.h fails the host build of this unit (linkage) */
 void SetSyncTarget(int id);
 #include "game/clsound/ClSound.h"
 #include "game/UISeHelpers.h"

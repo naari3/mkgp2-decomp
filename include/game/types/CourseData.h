@@ -4,7 +4,7 @@
 #include "game/types/Vec.h"
 
 /* One row of the per-course table g_courseParamTable[cup][longRound]
- * (clGame.c defines it and its accessors): file names, collision and the
+ * (clGame.cpp defines it and its accessors): file names, collision and the
  * two directions' placement tables. */
 typedef struct CourseDir {
     float *finishLine;          /* 0x00: two points, x y z each */

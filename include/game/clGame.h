@@ -59,7 +59,7 @@ void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *car);
-#ifndef CLGAME_OWNER /* clGame.c defines it with the parameter it reads */
+#ifndef CLGAME_OWNER /* clGame.cpp defines it with the parameter it reads */
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 #endif
 void SetReverseRoundFlag(int on);
