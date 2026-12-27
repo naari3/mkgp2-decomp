@@ -7,9 +7,7 @@
  * It owns its whole .sdata2 pool. The 1.0f before 0.1f order comes from
  * IsIdleInput: a 0.1f compared twice in Update's own body is CSE'd early and
  * created before 1.0f; inside an inline helper it is created after.
- * Merged 2026-11-09 from CoinChallengeRender.cpp, CoinChallengeUpdate.cpp,
- * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
- * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
+ * CoinIcons::CoinIcons is last in .text (0x802151C8..0x80215508).
  */
 #include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
