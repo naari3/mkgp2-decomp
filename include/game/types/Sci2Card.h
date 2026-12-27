@@ -4,10 +4,27 @@
 /* Sci2Card: the card reader link on SCI2 (game/Sci2Card.cpp). C units see
  * the fields only and call the methods by their C names (Sci2Card_SendCmdPing
  * and so on, with the record as the first argument). The method names are
- * guesses; the inline methods are C++ and, like types/Sci2Port.h,
- * use the AmUart/DebugPrintf declarations and strings that Sci2Card.cpp
- * provides before including this header. */
+ * guesses; the inline methods are C++ and
+ * use the UART declarations below. */
 #ifdef __cplusplus
+/* The UART functions (triforce/amuart.c) as Sci2Port and Sci2Card's inlines
+ * call them: triforce/amuart.h takes long and long * (these pass an int *) and
+ * does not declare AmUart_Open1. AllocArray takes unsigned int here:
+ * MemoryManager_Alloc.h's unsigned long changes Sci2Port's inline
+ * constructor. */
+extern "C" {
+void *AllocArray(unsigned int size);
+void MemoryManager_Free(void *ptr);
+void *memset(void *dst, int val, unsigned int n);
+int AmUart_SetMaxRead(int ch, int arg);
+int AmUart_Close1(void);
+int AmUart_PutByte(int ch, unsigned char c);
+int AmUart_GetRxCount(int ch, int *count);
+unsigned char AmUart_GetByte(int ch);
+int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
+                unsigned short txSize, void *port);
+}
+#include "game/Debug.h"
 #include "game/types/Sci2Port.h"
 #else
 struct Sci2Port;

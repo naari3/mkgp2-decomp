@@ -13097,6 +13097,13 @@ file as it was before 0b57b94fa. Results of the first pass over
   `return Helper(id);` the real function differs in its return registers
   (tried for FaceEffect and amsock). The tool prints `[real fn above: copy
   needed]` or `[real fn below: call may work]` for written-out copies.
+- The same rule over the units kept `noauto` at 0x801D0000 and up (lane 3,
+  12-27): clMnPopup's MsgPopup_GetText / GetBadge (0x80202E78 / 0x80202F28)
+  lie below the clMnPopup constructor and clMnPopupCoin::Update, so under
+  automatic inlining they would be expanded whether the file is deferred
+  or not; the target calls them, so the unit's noauto (or an equivalent
+  setting) is real. cLNormal3DWrap's reason is the class-name order, which
+  the rule does not touch.
 - Libraries: amnet.c's LockedSend / SendChan (amnet_priv.h) are
   Net_SendChannel / NetChan_Reply, both below their users, but under
   `-inline auto` Net_SendChannel has an estimate of 521 (over 512) and stays
@@ -13260,3 +13267,40 @@ opt_propagation off`. What did it:
 - "including it renumbers the unit's @N" is no reason to keep a local copy:
   regenerate the unit's names in `tools/extab_user_renames.json` afterwards
   (docs above), and those of every unit that `data_key_check.py` then lists.
+
+### Copies of real functions mean one file (12-27, fable thread)
+
+- A `static inline` helper whose body is also a real function of a nearby unit
+  (`tools/inline_copies.py` lists them) is not a helper: the caller called the
+  real function and the compiler inlined it. The two were in one file. The
+  card units 0x80091FD4..0x80099958 were split into 21 files with nine such
+  copies; as one file with `-inline deferred,auto`, functions written last
+  address first, plain calls match everywhere, and so do the calls to the
+  methods of `Sci2Card` in place of C names.
+- What had blocked the merge before, and what it was: a swapped r30/r31 was an
+  `int` flag that is `bool` (argument and parameter); a byte widened after a
+  call was a function that returns `int` from an `unsigned char` local.
+- A function that must not be inlined although it is small is over the limit
+  of 30 statements (`tools/inltrace.py`, AUTOINL): there it had eight written
+  assignments instead of a loop, which gives the same code on its own.
+- Quick test before moving anything: concatenate the units off-tree in reverse
+  order, helpers first, and compare the objects function by function. If most
+  match at once, it is one file.
+
+### Reverse a plain C file before keeping its inline copies (12-27, fable thread)
+
+KartAudioChannel.c matched in address order with four `static inline` copies of
+its own functions. In reverse order with `-inline deferred,auto` the object is
+the same, and every copy becomes a call of the real function:
+
+- `KAC_PlaySkid` was `KartAudioChannel_PlayJumpSE(self, 2)`,
+- `KartAudio_PlayVoice` was `SoundObj_PlaySE(self, ofs)`; its `isJapanese()`
+  call with an unused result is what is left of the callee's `ofs == 0` test,
+- the two `if (skidState != -1) stop` blocks were `KartAudioChannel_StopSE8a`,
+- `KartAudio_Play` was `SoundObj_PlaySE_Direct`.
+
+Signs in the source: a comment on "a second level of inlining", a call whose
+result is thrown away, a static inline equal to a function of the same file.
+When only the offsets of `{0, 0, 0}` initialisers differ afterwards, a remaining
+static inline stands too early: put it next to its user, because each
+initialiser gets its .rodata where its function is written.

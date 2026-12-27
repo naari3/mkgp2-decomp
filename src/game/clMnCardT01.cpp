@@ -41,7 +41,6 @@ extern "C" {
 #include "game/UISeHelpers.h"
 
 
-#include "game/card_save_trigger.h"
 #include "game/FlowPanel.h"
 }
 static inline unsigned char IsCreditOnly() {

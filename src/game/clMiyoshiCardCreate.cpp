@@ -7,9 +7,7 @@ extern "C" {
  * addresses its menu strings from the section start (lbl_802EE028 + 0x220..).
  * The tables below are in the order their strings take in .rodata and
  * .sdata2 (parse order). */
-extern void card_eject_init(), card_eject_state_machine(), card_send_cleaning_cmd_init(),
-    card_cleaning_state_machine(), card_send_read_cmd_init_dup_unused(), card_read_state_machine(),
-    Sci2Card_WriteTrackData_StartFlow(), Sci2Card_WriteTrackData_PollState();
+#include "game/Sci2CardRW.h"
 extern const char *sMiyCC0[3] = { "Non", "50cc", "50cc URA" };
 static const char *sMiyCC1[3] = { "Non", "100cc", "100cc URA" };
 static const char *sMiyCC2[3] = { "Non", "150cc", "150cc URA" };
@@ -29,7 +27,7 @@ extern const char *const g_miyCardTestWords[20] = {
 /* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
  * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
 int sMiyWins[16] = { 0, 4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 59, 69, 79, 89, 99 };
-struct MiyoshiCardCmd { void (*init)(); void (*poll)(); const char *name; };
+struct MiyoshiCardCmd { unsigned char (*init)(); unsigned char (*poll)(); const char *name; };
 struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { card_eject_init, card_eject_state_machine, "eject" },
     { card_send_cleaning_cmd_init, card_cleaning_state_machine, "insert" },
@@ -98,8 +96,6 @@ struct InputManager;
 #include "game/InputMgr.h"
 
 #include "game/WrapInRange.h"
-#include "game/Sci2Card_BuildRetryReceiptLine.h"
-#include "game/card_save_trigger.h"
 }
 extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {

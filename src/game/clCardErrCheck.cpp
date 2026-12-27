@@ -14,7 +14,6 @@ extern "C" {
 extern int g_cardErrorCode;
 extern int g_cardErrorAction;
 #include "game/Debug.h"
-#include "game/card_save_trigger.h"
 #include "game/Sci2CardRW.h"
 }
 

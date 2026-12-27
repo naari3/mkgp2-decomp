@@ -16,12 +16,10 @@ extern unsigned char g_yesNoHideButtonText;
 #include "game/clMnYesNoWindow.h"
 int CardErr_CheckCleaning(int, int);
 int CardErr_CheckPing();
-unsigned char YesNo_IsOpen();
 #include "game/UISeHelpers.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
-#include "game/CardRegister_KickoffArm.h"
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
 #include "game/clGame.h"

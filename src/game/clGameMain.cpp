@@ -32,7 +32,7 @@ struct Scene {
 class clRankLog;
 
 extern "C" {
-#include "game/CardRegister_Session_Tick.h"
+#include "game/Sci2CardRW.h"
 struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
 #include "sysdolphin/baselib/fobj.h"
@@ -41,7 +41,6 @@ extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
 #include "game/ChallengeDemo_Create.h"
 #include "game/RankLog.h"
-#include "game/Sci2CardRW.h"
 #include "game/clDrawManager.h"
 #include "game/PlayStats.h"
 #include "game/PathCursor.h"

@@ -35,6 +35,7 @@ void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int 
 void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind);
 void KartAudioChannel_StopSE8a(KartAudioChannel *self, unsigned char clear);
 void KartAudioChannel_SetMode(KartAudioChannel *self, int state);
+unsigned char KartItemAudio_IsVoicedItem(KartAudioChannel *self, int id);
 void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId);
 void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId);
 void KartItemAudio_StopSEByItemId(KartAudioChannel *self, int itemId);

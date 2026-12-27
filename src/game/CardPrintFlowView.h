@@ -5,7 +5,7 @@ extern "C" {
 #include "game/CardSession.h"
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"
-/* Sci2Card_BuildRetryReceiptLine.c defines this as unsigned int; the print
+/* Sci2CardRW.cpp defines this as unsigned int; the print
  * flow tests it as a byte. */
 unsigned char card_is_ejected();
 /* read-only for the card flow views (only CardPrintConfig writes it, with its own

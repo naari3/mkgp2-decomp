@@ -14,30 +14,12 @@
  */
 
 extern "C" {
-/* MemoryManager_Alloc.h takes an unsigned long size; with it Sci2Port's inline
- * constructor no longer matches, so this unit keeps the unsigned int view. */
-void *AllocArray(unsigned int size);
-void MemoryManager_Free(void *ptr);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void *memset(void *dst, int val, unsigned int n);
 void *memcpy(void *dst, const void *src, unsigned int n);
 unsigned int strlen(const char *s);
-#include "game/Debug.h"
 #include "game/CardTrack.h"
-/* The UART functions (triforce/amuart.c) as Sci2Port and Sci2Card's inlines
- * call them: triforce/amuart.h takes long and long * (types/Sci2Card.h passes
- * an int *) and does not declare AmUart_Open1. */
-int AmUart_SetMaxRead(int ch, int arg);
-int AmUart_Close1(void);
-int AmUart_PutByte(int ch, unsigned char c);
-int AmUart_GetRxCount(int ch, int *count);
-unsigned char AmUart_GetByte(int ch);
-int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txBuf,
-                unsigned short txSize, void *port);
-
-
 }
 
 #include "game/types/Sci2Card.h"

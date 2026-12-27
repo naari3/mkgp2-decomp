@@ -5,8 +5,8 @@ typedef u32 HSD_IDKey;
 #define NULL ((void*)0)
 
 /* id.c includes no header at all: its types and the functions it calls (debug.c, MSL, objalloc.c) are declared here as it uses them */
-extern void __assert(const char* file, int line, const char* cond);
-extern void* memset(void* dest, int ch, unsigned long count);
+#include "sysdolphin/baselib/debug.h"
+#include "game/types/mem_fns.h"
 
 typedef struct _HSD_ObjAllocData {
     u32 num_limit_flag : 1;

@@ -43,7 +43,7 @@ void HSD_InitComponent(void *); /* sysdolphin/baselib/initialize.h with the defi
 void VIWaitForRetrace(); /* dolphin/vi/vifuncs.h clashes with this unit's own GXTexObj */
 #include "game/Backup.h"
 #include "game/PlayStats.h"
-#include "game/Sci2Card_BuildRetryReceiptLine.h"
+#include "game/Sci2CardRW.h"
 #include "game/InputMgr.h"
 #include "game/clInputJAMMA.h"
 #include "game/types/InputManager.h"

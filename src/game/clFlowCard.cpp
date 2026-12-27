@@ -214,9 +214,7 @@ struct CardBuy {
 
 extern "C" {
 #include "game/CreditMgr.h"
-#include "game/card_save_trigger.h"
 #include "game/CardSave_Tick.h"
-#include "game/CardRW_GetSubState.h"
 }
 
 extern "C" void CardBuy_Finish(CardBuy *self);
@@ -340,8 +338,6 @@ struct CardRead {
 };
 
 extern "C" {
-#include "game/Sci2Card_WaitPingStatus.h"
-#include "game/Sci2Card_BeginSpace.h"
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
 }
@@ -353,7 +349,6 @@ extern "C" unsigned char CardRead_ConsumeRetry(CardRead *self);
 
 extern "C" {
 #include "game/clRom.h"
-#include "game/CardRegister_KickoffArm.h"
 #include "game/SpriteGroupCreate.h"
 }
 

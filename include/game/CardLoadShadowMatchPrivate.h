@@ -1,8 +1,0 @@
-#ifndef CARD_LOAD_SHADOW_MATCH_PRIVATE_H
-#define CARD_LOAD_SHADOW_MATCH_PRIVATE_H
-#include "game/types/PlayerData.h"
-
-#include "game/types/BackupData.h"
-
-
-#endif

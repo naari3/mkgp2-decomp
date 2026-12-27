@@ -29,7 +29,8 @@ struct clCardPrinterChecker : clInterface {
     int StepWaitFontTransfer() {
         PrintObject *self=this;
         const char *messages=kMsgChecking;
-        if (!CardPrintJob_TickFontTransfer(Sci2Card_Singleton_Get())) return CHECK_BUSY;
+        Sci2Card_Singleton_Get();
+        if (!CardPrintJob_TickFontTransfer()) return CHECK_BUSY;
         if (Sci2Card_GetPrintErrorCode()!=1) {
             DebugPrintf(messages+0x608);
             return self->CleaningError();

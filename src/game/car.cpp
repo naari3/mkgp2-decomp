@@ -108,7 +108,6 @@ struct InputManager;
 #include "game/KartParamSets.h"
 #include "game/cmd.h"
 #include "game/InputMgr.h"
-extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel); /* KartAudioChannel.c defines it returning int; this unit reads a byte */
 #include "game/ItemEffectBus.h"
 #include "game/ItemTracker.h"
 #include "game/ItemSelect.h"
@@ -2525,7 +2524,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
 }
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
-    if (IsAudioMutedItem(this->audio.get(), channel) && victim != this->driver.get()) {
+    if (KartItemAudio_IsVoicedItem(this->audio.get(), channel) && victim != this->driver.get()) {
         SoundObj_PlaySE(this->audio.get(), 0xb);
     }
 }

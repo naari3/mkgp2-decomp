@@ -226,22 +226,12 @@ static inline void CloseButton(clMnYesNoInterface *b) {
  * open/close entry points, option queries and service init/shutdown.
  */
 
+#include "game/clMnYesNoWindow.h"
+
 extern "C" {
 FlowSceneList *g_yesNoTasks;
 int g_yesNoLayer;
 
-void YesNo_ShowButtonText(bool show);
-void clMnYesNoManager_Draw(void);
-void clMnYesNoManager_Update(void);
-unsigned char YesNo_IsOpen(void);
-int YesNo_Finish(void);
-int YesNo_Close(void);
-int YesNo_Open(int kind, unsigned char defYes);
-int YesNo_SetPromptActive(unsigned char v);
-unsigned char YesNo_GetPromptActive(void);
-int YesNo_SetChoice(int choice);
-void clMnYesNoManager_Free(void);
-void clMnYesNoManager_Load(int layer);
 }
 
 void clMnYesNoManager_Load(int layer) {

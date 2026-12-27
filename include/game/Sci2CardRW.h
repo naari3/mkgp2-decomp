@@ -36,6 +36,29 @@ unsigned char card_rw_state_machine_short(void);
 unsigned char card_send_cleaning_cmd_init(void);
 unsigned char card_send_ping_cmd_init(void);
 unsigned char card_send_read_cmd_init(void);
+void Sci2Card_PollAndAdvanceState(void);
+unsigned char CardSession_OnServiceTriggerAbort(void);
+void CardRegister_Session_Tick(void);
+void CardRegister_KickoffArm(void);
+unsigned char Sci2Card_WaitPingStatus(void);
+unsigned char Sci2Card_BeginSpace(void);
+unsigned char Sci2Card_WaitCleaningComplete(void);
+unsigned char Sci2Card_BeginReset(void);
+unsigned char Sci2Card_WaitResetComplete(void);
+unsigned char Sci2Card_BeginCleaning(void);
+unsigned char CardSession_PollFsmStatus(void);
+unsigned char CardSavedata_LoadShadow_TriggerUnused(void);
+int CardRW_GetSubState(void);
+#ifndef SCI2CARDRW_OWNER /* its callers ignore the result and pass an int */
+void card_save_trigger(int);
+#endif
+unsigned char CardPrintJob_TickFontTransfer(void);
+unsigned char CardPrintJob_KickFontTransfer(void);
+unsigned char Sci2Card_PrintReceipt_PollState(void);
+void Sci2Card_FlagReceiptTestEnable(void);
+#ifdef __cplusplus
+unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char retry);
+#endif
 
 #ifdef __cplusplus
 }
@@ -46,36 +69,13 @@ unsigned char card_send_read_cmd_init(void);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern unsigned char g_cardCmdBusy;
-extern unsigned char g_cardReceiptRetry;
-#ifndef SCI2CARDRW_OWNER /* the users' view; Sci2Card_BuildRetryReceiptLine.c defines it as a Stopwatch (its m_start word) */
-extern unsigned int g_cardSaveStartTick;
-#endif
-extern int g_printFontPage;
-#ifdef __cplusplus
-}
-#endif
-
-/* Data of this unit that other units use (tools/data_header.py, from the
- * users' own declarations). */
-#ifdef __cplusplus
-extern "C" {
-#endif
-extern unsigned char g_cardCmdResult;
 extern int g_cardCmdRetriesLeft;
-extern int g_cardCmdStep;
-extern unsigned char g_cardInReader;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardReceiptTestFlag;
 extern int g_cardUnpackStatus;
 extern int g_cardRwSubState;
-extern unsigned char g_cardEjected;
-extern unsigned char g_abortReceiptPending;
 extern int g_cardSaveStep;
 extern int g_cardCmdSubStep;
-extern unsigned char g_cardSaveRewrite;
-extern unsigned char g_cardSaveCleaning;
-extern unsigned char g_receiptSkipHeader;
 #ifdef __cplusplus
 }
 #endif

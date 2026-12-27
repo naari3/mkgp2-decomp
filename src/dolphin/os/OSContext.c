@@ -6,7 +6,7 @@
 // external functions
 extern void __RAS_OSDisableInterrupts_begin();
 extern void __RAS_OSDisableInterrupts_end();
-extern void DBPrintf(char*, ...);
+extern void DBPrintf(char*, ...); /* dolphin/db.h gives the same code, but with it the port's clang stops at __os.h's asm declarations (tools/host_check.py) */
 
 #define HID2 920
 

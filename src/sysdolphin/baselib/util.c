@@ -6,7 +6,7 @@ typedef float Mtx[3][4];
 #include "game/types/GXColor.h"
 
 /* debug.c's; no sysdolphin header declares it */
-extern void __assert(const char* file, int line, const char* cond);
+#include "sysdolphin/baselib/debug.h"
 
 Mtx HSD_identityMtx = { { 1.0f, 0, 0, 0 },
                         { 0, 1.0f, 0, 0 },
