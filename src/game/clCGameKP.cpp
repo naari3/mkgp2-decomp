@@ -1608,7 +1608,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 rival->StartPose();
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
-                scene->SetMode(1);
+                scene->SetMode(CAMERA_ORBIT);
                 RaceSound_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }

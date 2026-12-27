@@ -541,7 +541,7 @@ int clCGameDK::Update()
                     car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(coins, x36);
-                scene->SetMode(1);
+                scene->SetMode(CAMERA_ORBIT);
                 g_lakituStartAnimDone = 0;
             } else if (hud->ResultOverlayDone()) {
                 return TransitionToResult();

@@ -1078,7 +1078,7 @@ int clGameBattle::Update()
                                                            g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr((void *)g_raceResultCode);
             hud->ShowFinish();
-            scene->SetMode(1);
+            scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
                 flag->SetKartDriver(g_playerRenderObj);
                 RaceSound_OnFinish(1);

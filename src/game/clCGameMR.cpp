@@ -662,11 +662,11 @@ int clCGameMR::Update()
             if (this->goalReached != 0) {
                 this->car->GetDriver()->ResetOnGoal();
                 this->hud->ShowChallengeResult(1, CalcResultText(1, 0), 0);
-                this->scene->SetMode(1);
+                this->scene->SetMode(CAMERA_ORBIT);
                 SoundMgr_Play(0xd6);
             } else {
                 this->hud->ShowChallengeResult(0, CalcResultText(0, 0), 0);
-                this->scene->SetMode(1);
+                this->scene->SetMode(CAMERA_ORBIT);
             }
             SaveResult(this->coins, this->goalReached);
             g_raceEnded = 1;

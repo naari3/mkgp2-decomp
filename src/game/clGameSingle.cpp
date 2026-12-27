@@ -733,7 +733,7 @@ int clGameSingle::Update()
                 g_playerData.SetMissGp();
             }
             this->hud->ShowFinish();
-            this->scene->SetMode(1);
+            this->scene->SetMode(CAMERA_ORBIT);
             if (g_finalRacePosition == 0) {
                 this->jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
                 RaceSound_OnFinish(1);
