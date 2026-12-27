@@ -119,7 +119,9 @@ enum RaceSyncStep {
  * (digits hidden in front of a number, unused name plates, ...). Animation
  * slots that start out empty are also looked up by this id. */
 enum CommonResource {
-    RES_BLANK = 0x1ECD
+    RES_BLANK = 0x1ECD,
+    /* The coin count font: digits 0..9 are RES_COIN_DIGIT_0 + n. */
+    RES_COIN_DIGIT_0 = 0x14BA
 };
 
 enum ResultSyncTarget {

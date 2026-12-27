@@ -254,7 +254,7 @@ struct clCoinPerfect : FadeObj {
     ResCtrl r[3];
     clCoinPerfect(int n) {
         tracks[0].Set(0.0f, 1.0f, 0.2f);
-        r[0].resId = (short)(n % 10 + 0x14BA);
+        r[0].resId = (short)(n % 10 + RES_COIN_DIGIT_0);
         r[0].Show(584.5f, 138.0f, 1.0f);
         r[0].scaleX = 0.6f;
         r[0].scaleY = 0.6f;
@@ -569,7 +569,7 @@ void clGetCoinSum::Layout() {
         digits[i].Show(x, y, 1.0f);
         digits[i].scaleX = 1.1f;
         digits[i].scaleY = 1.1f;
-        digits[i].resId = i >= n ? RES_BLANK : d.v[i] + 0x14BA;
+        digits[i].resId = i >= n ? RES_BLANK : d.v[i] + RES_COIN_DIGIT_0;
         x -= 42.0f;
     }
     if (flash == 1) {
@@ -1636,16 +1636,16 @@ void clGetCoinLine::Layout(float y) {
         digits[i].SetColor(PackColor(0xFF, 0xFF, 0xFF, a));
     }
     int h = value / 100 % 10;
-    digits[2].resId = h != 0 ? (short)(h + 0x14BA) : RES_BLANK;
+    digits[2].resId = h != 0 ? (short)(h + RES_COIN_DIGIT_0) : RES_BLANK;
     digits[2].Show(520.5f, y - 1.0f, 1.0f);
     int t = value / 10 % 10;
     unsigned char blank = 0;
     if (t == 0 && h == 0) {
         blank = 1;
     }
-    digits[1].resId = !blank ? (short)(t + 0x14BA) : RES_BLANK;
+    digits[1].resId = !blank ? (short)(t + RES_COIN_DIGIT_0) : RES_BLANK;
     digits[1].Show(552.5f, y - 1.0f, 1.0f);
-    digits[0].resId = (short)(value % 10 + 0x14BA);
+    digits[0].resId = (short)(value % 10 + RES_COIN_DIGIT_0);
     digits[0].Show(584.5f, y - 1.0f, 1.0f);
     if (flash == 1) {
         Flash(a);
