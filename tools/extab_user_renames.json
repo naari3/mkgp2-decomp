@@ -8739,7 +8739,6 @@
     "@11597": "@eti_8002780C",
     "@11649": "@etb_80012BA0",
     "@11650": "@eti_80027818",
-    "g_raceCurrentSpeakerId_p30": "g_raceCurrentSpeakerId",
     "kVoiceMidRaceCheckpointByTotalLaps_p37": "kVoiceMidRaceCheckpointByTotalLaps",
     "kVoiceFinalLapCheckpointByTotalLaps_p37": "kVoiceFinalLapCheckpointByTotalLaps"
   },
