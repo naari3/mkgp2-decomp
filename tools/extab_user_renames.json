@@ -2582,7 +2582,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__13MenuSceneBaseFv": "__dt__13clHidaka_baseFv",
     "__vt__13MenuSceneBase": "__vt__13clHidaka_base",
-    "__ct__13MenuJointViewFii": "__ct__16clCSSceneAttractFiPv",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__vt__17SpriteViewerScene": "__vt__8clHidaka",
     "__vt__14MapViewerScene": "__vt__15clHidaka_test01",
