@@ -131,8 +131,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 
 struct KartDriver;
 #include "game/KartItem.h"
-static inline void Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-#define Mtx44_Translate Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform
+#include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/singleton/DrawManager.h"
 
