@@ -2,7 +2,7 @@
  * The player card record, 0x801D43C4..0x801D5C88: card_unpack, the card
  * version check and PlayerData_LoadFromCard, card_pack, and the cup rank
  * and streak accessors. They print from card2.cpp's constant pool
- * (PlayerData_GrantItem_rodata_8039C718), so this file and card2.cpp are
+ * (cardPool), so this file and card2.cpp are
  * probably one file in the original; PlayerData_AllCupsCleared3rd
  * (GC/1.2.5n) sits between them.
  */
@@ -33,7 +33,7 @@ extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int
 #include "game/ItemRes_LookupDatPathByKey.h"
 /* The base of card2.cpp's constant pool (defined there as float[255]):
    the card code reads the message strings that follow it by byte offset. */
-extern const char PlayerData_GrantItem_rodata_8039C718[];
+extern const char cardPool[];
 class clRankLog;
 #include "game/singleton/RankLog.h"
 #include "game/clGame.h"
@@ -269,7 +269,7 @@ int PlayerData_GetStreak(PlayerData *p) {
 }
 
 extern "C" int card_pack(PlayerData *self, u8 *out) {
-    const char *messages = PlayerData_GrantItem_rodata_8039C718;
+    const char *messages = cardPool;
     Bitpack pack;
     u8 buf[CARD_TRACK_BYTES];
     u16 title;
@@ -378,7 +378,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
 }
 
 extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
-    const char *messages = PlayerData_GrantItem_rodata_8039C718;
+    const char *messages = cardPool;
     u8 result;
     int version;
     Bitpack *pack;
@@ -421,7 +421,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
 }
 
 extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
-    const char *const messages = PlayerData_GrantItem_rodata_8039C718;
+    const char *const messages = cardPool;
     Bitpack pack;
     unsigned int checksum;
     unsigned int value;
@@ -459,7 +459,7 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
 }
 
 extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
-    const char *messages = PlayerData_GrantItem_rodata_8039C718;
+    const char *messages = cardPool;
     unsigned int country;
     unsigned int ch;
     unsigned int value;
