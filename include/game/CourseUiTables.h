@@ -12,6 +12,7 @@ extern "C" {
 short Course_GetPreviewAnimId(int cup, int round, int second);
 float Course_GetRecordCursorX(int cup, int longRound);
 short Cup_GetPanelSpriteId(int);
+short Round_GetLabelAnimId(int round);
 short GetCourseShortIdByCupAndMirror(int, int);
 
 #ifdef __cplusplus

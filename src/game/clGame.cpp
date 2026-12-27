@@ -4447,11 +4447,8 @@ clGame::clGame() {
     ItemTable_PopulateAliasedSlots();
     if (g_displayContextBanksInit != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
-            /* fakematch (cast): cabinet is already signed char, but the
-             * function does not match without the cast.
-             * natural: `signed char cabinet = g_backupData.cabinet;` */
-            signed char cabinet = (signed char)g_backupData.cabinet;
-            signed char fill = (signed char)(cabinet - 1);
+            char cabinet = g_backupData.cabinet;
+            char fill = cabinet - 1;
             memset(g_displayContextBanks + bank * 0x8000, fill, 0x8000);
         }
         g_displayContextBanksInit = 1;

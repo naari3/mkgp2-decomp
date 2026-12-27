@@ -9,7 +9,7 @@ extern "C" {
 extern int g_gameMode, g_countdownPhase;
 extern float g_recDigitOffsets[3][10][2];
 #include "game/types/DigitPosition.h"
-extern RecPanelPositions g_recDigitPanelPositions[2];
+extern const RecPanelPositions g_recDigitPanelPositions[2];
 #include "game/types/DigitMap.h"
 extern const DigitMap g_raceDigitMap;
 unsigned char PreloadResource(int id);

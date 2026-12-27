@@ -792,13 +792,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
         }
         if (this->brakePressed) {
             UiSE_CursorMove();
-            /* fakematch (cast): stored through a bool lvalue (the code tests
-             * the bool result, not the byte).
-             * natural: `camera = !camera;` on the unsigned char member, or a
-             * bool member. 12-27, lane 2: the plain toggle, `^= 1`, `?:`,
-             * `== 0` and bool casts on either side all change this function;
-             * a bool member changes the constructor's copy instead. */
-            *(bool *)&this->camera = !this->camera;
+            this->camera = !this->camera;
             this->player->camera = this->camera;
         }
         if (this->fade50 < 60.0f) this->fade50 += 1.0f;

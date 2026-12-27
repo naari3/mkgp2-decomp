@@ -58,7 +58,11 @@ struct PlayerData {
     /* 0x19A */ unsigned char missGp; /* MISS-GP */
     /* 0x19B */ unsigned char title; /* TITLE (decoded by TitleDecode) */
     /* 0x19C */ unsigned char titleParam; /* TITLE-PARAM, default 0xFF */
-    /* 0x19D */ unsigned char camera; /* CAMERA-TAG: NamCam photo on, default 1 */
+#ifdef __cplusplus
+    /* 0x19D */ bool camera; /* CAMERA-TAG: NamCam photo on, default 1 */
+#else
+    unsigned char camera; /* the same; C has no bool */
+#endif
     /* 0x19E */ unsigned char live; /* LIVE-TAG: voice stream on, default 1 */
     /* 0x19F */ unsigned char cardUse; /* the game runs with a card (g_cardUse, SetCardUse) */
     /* 0x1A0 */ unsigned char locTestCard; /* set when a version 0 card was read: a location test card (the card texts say so; the test menu shows "THIS CARD IS A SPECIAL CARD"); its data is not saved and the card flows offer a renewal (slot 4) */

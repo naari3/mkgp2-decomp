@@ -33,6 +33,7 @@
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/clGame.h"
+#include "game/types/SpritePairOwner.h"
 extern "C" {
 #include "game/GetLangText.h"
 struct RankSlot *RankSlot_GetByIndex(int i);
@@ -43,9 +44,6 @@ struct InputManager;
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/ResourceTable.h"
-/* SpritePairOwner.h pulls in <memory> through FlowScene.h, and this unit
- * builds without the MSL C++ headers. */
-void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
 #include "game/FaceEffect.h"
 #include "game/ItemTables.h"
@@ -389,7 +387,7 @@ public:
     /* 0x00C */ clCSPartsResultStage *resultStage;
     /* 0x010 */ clCSPartsWindowArrow *windowArrow;
     /* 0x014 */ ConfettiField *confetti;
-    /* 0x018 */ struct SpritePairOwner *prompt;  /* never created here; only destroyed */
+    /* 0x018 */ SpritePairOwner *prompt;  /* never created here; only destroyed */
     /* 0x01C */ unsigned char pad_01C[0x4];
     /* 0x020 */ unsigned char updated;
     /* 0x021 */ unsigned char fanfareOn;
@@ -701,11 +699,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         delete this->resultStage;
         delete this->windowArrow;
         delete this->confetti;
-        /* fakematch (call): the prompt goes through its destructor's C name.
-         * natural: delete this->prompt; (needs SpritePairOwner.h, which this
-         * unit cannot include, see above; 12-27, lane 2: with only the
-         * forward declaration the delete changes the destructor). */
-        SpritePairOwner_dtor(this->prompt, 1);
+        delete this->prompt;
         if (this->itemTrio != 0) {
             delete this->itemTrio;
         }
