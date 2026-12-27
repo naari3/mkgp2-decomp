@@ -46,14 +46,14 @@ struct clEnemyFace : clCDispInterface {
     int state;
     int param;
     FaceHolder holder;
-    clEName3D *icons[8];
-    clENo3D *rings[8];
+    clEName3D *names[8];   /* the driver name plates */
+    clENo3D *badges[8];    /* the player-number badges (network battle) */
     clEFace3D *faces[8];
     KartDriver *karts[8];
     Vec3c screen[8];
     float dist[8];
     int order[8];
-    float iconScale[8];
+    float labelScale[8];   /* scale of the name plate and badge */
     Vec3c world[8];
     float faceScale[8];
     char pad1D4[0x1DC - 0x1D4];
