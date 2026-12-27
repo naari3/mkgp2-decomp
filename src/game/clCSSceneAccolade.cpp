@@ -35,7 +35,6 @@
 #include "game/types/SpritePairOwner.h"
 extern "C" {
 #include "game/GetLangText.h"
-extern unsigned int TextManager_Dtor[];
 struct InputManager;
 #include "game/InputMgr.h"
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
