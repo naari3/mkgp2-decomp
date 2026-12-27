@@ -13462,8 +13462,9 @@ it (candidates; TaruItem_Shatter and Dossun_Kick did not fold).
 `python3 -I tools/unrolled_loops.py [FILE...]` lists hand-unrolled loops
 (four or more lines differing only in an index that counts up). A loop
 keeps main.dol for some and not for others; mark the ones that do not
-fold. In SpriteHandle.cpp any edit near its draw code trips the `active:`
-string labels in extab_user_renames.json, so those runs are untested.
+fold. A code edit in SpriteHandle.cpp moves its `active:` string labels;
+`tools/at_label_remap.py apply --write` (after a snapshot) carries them,
+and with it the SpriteHandle runs and the End2D copy folded (12-27).
 
 ## Item handlers named after the wrong item (lane 2, 12-27)
 
