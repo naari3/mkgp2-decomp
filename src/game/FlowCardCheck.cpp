@@ -689,6 +689,8 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     text[6]->SetPos(kCharaTextPos[6].x, kCharaTextPos[6].y);
     text[7]->SetPos(kCharaTextPos[7].x, kCharaTextPos[7].y);
     if (unlockedCount == 0) {
+        /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+         * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture("");` */
         text[4]->SetTexture("");
         text[5]->SetTexture("");
         text[6]->SetTexture("");
@@ -797,6 +799,8 @@ void clFlowCCCharaItem::Select(int delta) {
         if (oldGroup == cursorGroup && oldSlot == cursorSlot) return;
         if (n >= max) {
             if (oldSlot < 0) {
+                /* fakematch (unrolled): a loop over texts 4..7 changes the code.
+                 * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture("");` */
                 text[4]->SetTexture("");
                 text[5]->SetTexture("");
                 text[6]->SetTexture("");
