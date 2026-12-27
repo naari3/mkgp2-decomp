@@ -119,11 +119,6 @@ typedef struct SceneItem {
 
 #include "game/types/ScrollEntry.h"
 
-typedef struct ScaleVec {
-    float a[3];
-    float b[3];
-    float c;
-} ScaleVec;
 
 extern "C" {
 struct InputManager;
@@ -136,7 +131,8 @@ struct InputManager;
 #include "game/DrawEffectPoolFns.h"
 #include "game/texPalette.h"
 #include "game/CardReward.h"
-extern ScaleVec *Item_GetDisplayXform(int item); /* game/CourseTables.h declares it with other types than this unit uses */
+#include "game/types/ShowXform.h"
+#include "game/CourseTables.h"
 #include "game/ItemShowcase.h"
 
 #include "game/types/AnimEntry.h"
@@ -549,16 +545,16 @@ public:
         SetupRaceDefaults();
         item = CardReward_GetItem();
         if (flags & 1) {
-            ScaleVec *v;
+            ShowXform *v;
             PreviewModel_InitLists();
             v = Item_GetDisplayXform(item);
             model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
             model->SetScreenPos(114.0f, 358.0f);
-            model->SetPos(0.02f * v->a[0], 0.02f * v->a[1], 0.02f * v->a[2]);
-            model->SetRotation(0.017453292f * v->b[0], 0.017453292f * v->b[1], 0.017453292f * v->b[2]);
+            model->SetPos(0.02f * v->pos[0], 0.02f * v->pos[1], 0.02f * v->pos[2]);
+            model->SetRotation(0.017453292f * v->rot[0], 0.017453292f * v->rot[1], 0.017453292f * v->rot[2]);
             {
-                float s = 0.02f * v->c;
+                float s = 0.02f * v->scale;
                 model->SetScale(s, s, s);
             }
             PreloadResource(0x14E2);
