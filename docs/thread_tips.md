@@ -13286,3 +13286,21 @@ opt_propagation off`. What did it:
 - Quick test before moving anything: concatenate the units off-tree in reverse
   order, helpers first, and compare the objects function by function. If most
   match at once, it is one file.
+
+### Reverse a plain C file before keeping its inline copies (12-27, fable thread)
+
+KartAudioChannel.c matched in address order with four `static inline` copies of
+its own functions. In reverse order with `-inline deferred,auto` the object is
+the same, and every copy becomes a call of the real function:
+
+- `KAC_PlaySkid` was `KartAudioChannel_PlayJumpSE(self, 2)`,
+- `KartAudio_PlayVoice` was `SoundObj_PlaySE(self, ofs)`; its `isJapanese()`
+  call with an unused result is what is left of the callee's `ofs == 0` test,
+- the two `if (skidState != -1) stop` blocks were `KartAudioChannel_StopSE8a`,
+- `KartAudio_Play` was `SoundObj_PlaySE_Direct`.
+
+Signs in the source: a comment on "a second level of inlining", a call whose
+result is thrown away, a static inline equal to a function of the same file.
+When only the offsets of `{0, 0, 0}` initialisers differ afterwards, a remaining
+static inline stands too early: put it next to its user, because each
+initialiser gets its .rodata where its function is written.
