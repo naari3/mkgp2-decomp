@@ -1,5 +1,6 @@
 /*
- * clMnCardT0Interface base and the card-eject result task @ 0x801FD320..0x801FD924.
+ * clMnCardT0Interface, the base of the card menus (constructor and
+ * destructor), @ 0x801FD32C..0x801FD500; clMnCardErr follows in its own file.
  */
 
 /* Its table leaves Finish/Update/Draw pure (null slots). */

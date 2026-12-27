@@ -19,7 +19,7 @@ extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
 
 /* Shared small-data constants used by the scene helpers. */
 /*
- * 0x80157EA8..0x8015B6D0: clCSSceneCardBrowse and its page helpers.
+ * 0x80157F1C..0x8015B6D0: clCSSceneCardBrowse and its page helpers.
  * Deferred generation emits these definitions in reverse source order.
  */
 
