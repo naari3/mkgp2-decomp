@@ -1,3 +1,4 @@
+/* clTitleDisp2, the HUD part that shows the player's title and name. */
 #define TITLENAMEHUDUPDATE_OWNER
 #include "game/TitleNameHudUpdate.h"
 #include "game/types/sjis_word.h"
