@@ -24,7 +24,6 @@
 
 #include "game/speed_curves.h"
 
-
 #include "game/types/InputState.h"
 
 extern "C" {
@@ -33,7 +32,6 @@ class clRankLog;
 #include "game/CreditMgr.h"
 #include "game/RankLog.h"
 }
-
 
 #define LABEL(p, slot, text, y) p->DrawText(slot, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 #define COUNT_LABEL(p, text, y) p->DrawText(0, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->coinsNeeded)
@@ -80,7 +78,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int state = 0;
     unsigned char pressed = 0;
     if (MenuInput_Get()) state = MenuInput_Get()->dir;
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x100) ||
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
         GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) pressed = 1;
     if (!TickTimer()) {
         SetCursor(1);
@@ -99,13 +97,13 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
-            if (state == 1) SetCursor(1);
+            if (state == INPUT_STEP_NEXT) SetCursor(1);
         } else {
             if (pressed) {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
-            if (state == -1) {
+            if (state == INPUT_STEP_PREV) {
                 SetCursor(0);
             } else if (creditReady && creditReady != this->creditReady && !expired) {
                 expired = 1;
