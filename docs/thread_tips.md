@@ -13494,3 +13494,17 @@ Hand-unrolled runs of these calls are one `delete` per member, not a loop:
 clFlowFigure, clFlowFigureBT, clFlowKart_Init.c (C++ despite the name),
 FlowPanel, clFlowEntryBT, clFlowBtPlease, clEzMenu and three viewers kept
 main.dol with `delete` on 12-27. Units compiled as C keep the calls.
+
+## Class methods called by their C link names (lane 2, 12-27)
+
+`python3 -I tools/c_named_methods.py [FILE...]` lists C++ units that call
+a class method by the C name the json maps it to
+(`CObj_GetEyePosition(cam, &p)` for `cam->GetEyePosition(&p)`). Write
+the member call, add the same `"Method__NClassF...": "C_Name"` key to the
+unit's own entry (text edit), include the class header if the unit lacks
+it, clean build. The 27 camera users in 0x800D0000..0x801D0000 and five
+of six Sprite::SetAnimParam users kept main.dol; clFlowGpPlease did not
+(marked), and BootDispatcher cannot include Sci2Card.h (memset clash).
+On 12-27 05:20Z the tool still listed about 400 calls project-wide, most
+of them clFloatCounter::Set / Value (Tween_*), TextManager::SetTexture and
+Sci2Card's status getters.
