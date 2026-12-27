@@ -713,11 +713,7 @@ public:
     }
 };
 
-class DemoCam {
-public:
-    char data[0x30];
-    DemoCam(void *kart);
-};
+#include "game/types/HomingMarker.h"
 
 
 class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
@@ -744,7 +740,7 @@ public:
     HSD_JObj *jobjs[2];
     unsigned char hidden[2];
     char pad46[2];
-    DemoCam *marker;
+    HomingMarker *marker; /* objs[0]'s lock-on marker, aimed at objs[1] */
     SprScene *cache;
 
     clCSPartsExplain();
@@ -1331,7 +1327,7 @@ inline void clCSPartsExplain::Draw() {
             CoinRows_DrawTimed();
         }
         if (this->t >= 300.0f && this->t < 600.0f) {
-            ((HomingMarker *)this->marker)->Draw();
+            this->marker->Draw();
         }
         this->cam->Render();
     }
@@ -1412,13 +1408,13 @@ inline void clCSPartsExplain::Update() {
     t = this->t;
     if (t >= 300.0f && t < 600.0f) {
         if (300.0f == t) {
-            ((HomingMarker *)this->marker)->SetTarget(this->objs[1]->robj);
-            ((HomingMarker *)this->marker)->Start();
+            this->marker->SetTarget(this->objs[1]->robj);
+            this->marker->Start();
         }
         if (550.0f == this->t) {
-            ((HomingMarker *)this->marker)->Stop();
+            this->marker->Stop();
         }
-        ((HomingMarker *)this->marker)->Update();
+        this->marker->Update();
     }
 
     t = this->t;
@@ -3848,7 +3844,7 @@ inline clCSPartsExplain::clCSPartsExplain()
         hidden[i] = 0;
         jobjs[i] = 0;
     }
-    marker = new DemoCam(objs[0]->robj);
+    marker = new HomingMarker(objs[0]->robj);
     cache = new SprScene;
     SetResourceLoadingFlag(1);
     SceneCache_AcquireACamera(cache, 10);
