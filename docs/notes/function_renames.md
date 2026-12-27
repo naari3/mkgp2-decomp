@@ -3901,3 +3901,5 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 - src/game/TextDraw_ReleaseGlyphs.cpp and GlyphLookup.c are in
   TextRenderer_Draw.cpp.
 - src/game/clCSPartsPlayDemo.cpp is in clCSScenePlayDemo.cpp.
+- src/game/autodata/rodata_8032D270.c (the debug scenes' class names) is in
+  DbgMenu.cpp.

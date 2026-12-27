@@ -74,8 +74,7 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   records and names, clMnTaskManager in front of
   clYTaskManager<clMnTaskInterface>, thread_tips "clMnPopup"; not literals,
   so the literal-numbering rules do not reach them; the file is claimed),
-  DbgMenu's "clHidaka_test99" in autodata/rodata_8032D270.c (a class of
-  which only the name is in the image, see that file) and clCGameRB's pool
+  and clCGameRB's pool
   (its sdata2_806D7380 row under "Data left in src/game/autodata").
 
 ## A. Matching
@@ -823,7 +822,6 @@ objects. Users are taken from the built objects' undefined symbols.
 | sdata2_806DA570 | 32 | 144 | clEzNamCam2 | lane 3 | the pool was numbered in two passes, and the first one belongs to code that is not in the image (table below) |
 | sdata2_806D7380 | 22 | 92 | clCGameRB | lane 1 | a `const volatile float` read of 0.0 orders two loads (table below) |
 | sdata2_806DA080 | 21 | 139 | card2 18, PlayerDataCard 13 | lane 2 | two units read one pool |
-| rodata_8032D270 | 15 | 256 | DbgMenu | lane 1 | "clHidaka_test99": a class name with no class in the image (its comment) |
 | sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
 | rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment). Tried 12-27 (lane 3, unit compiled alone with the literal): exception::what inline (adds its own string), `throw()` on every member, ~exception out of line, a non-inline bad_cast constructor defined here, the destructor first: always "std::bad_cast" first. The RTTI records in .sdata already come out exception first, as in the target; only the two names are swapped |
 | rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
@@ -899,17 +897,9 @@ RsContinue00.cpp owns it).
   all four handlers. sdata_806CF3C0 went to its eight item units the same
   day without a merge, docs/thread_tips.md "Initialised small data in
   autodata".)
-- Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
-  records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
-  thread). The names stay because "clHidaka_test99" sits between
-  clHidaka_base's and clHidaka_test13's and no such class is in the image:
-  it was defined behind clHidaka_test13 and dropped by the linker; writing
-  it would be a guessed stand-in. Also open: the scene constructors are
-  named one row off (DbgScene01_SprMng2Test_Ctor builds clHidaka_test00,
-  whose label is "00:Spr Viewer", ..., TestMenuRaceStart_Ctor builds
-  clHidaka_test13 "13:Prx Test2", and DbgScene00_SpriteViewer_Ctor builds
-  the menu itself); so are the helpers named after them
-  (DbgScene03_TplTest_* work on clHidaka_test02, the map viewer).
+- Debug menu: nothing left. Everything is defined in DbgMenu.cpp; its class
+  names came in on 12-27, with a stand-in for clHidaka_test99, the scene the
+  linker dropped (marked there).
 - Continue screen: done 12-24. rodata_803EFEA0, rodata_803F0824,
   rodata_803F08B4, sdata_806D0970 and sdata2_806DBFE0 are RsContinue00.cpp's
   own sections (shared header tables, string literals, pool).
