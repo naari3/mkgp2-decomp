@@ -36,6 +36,10 @@ extern "C" {
 #include "game/EnemyItemTable.h"
 }
 
+/* The item object of a computer kart is always a clEnemyItemDegu; the
+ * interface does not have its non-virtual helpers. */
+static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.p; }
+
 static inline void ResetEffects(clEnemyThink *self, int category) {
     self->highBeamTimer = 0;
     self->nurunuruTimer = 0;
@@ -472,12 +476,12 @@ int clEnemyThink::GetCollidedObject() {
 unsigned char clEnemyThink::HasItemBoxHit() { return itemBoxHit; }
 
 unsigned int AI_GetItemType(const clEnemyThink *self) {
-    clEnemyItemDegu *holder = (clEnemyItemDegu *)self->item.p;
+    clEnemyItemDegu *holder = ItemDegu(self);
     return holder ? (unsigned int)holder->GetItemType() : 0;
 }
 
 bool clEnemyThink::HasItem() {
-    clEnemyItemDegu *holder = (clEnemyItemDegu *)item.p;
+    clEnemyItemDegu *holder = ItemDegu(this);
     if (holder) {
         return holder->HasItem();
     }
@@ -617,7 +621,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         run.p->SetItemHitMode(1);
         return 1;
     case 2:
-        ((clEnemyItemDegu *)this->item.p)->Cancel();
+        ItemDegu(this)->Cancel();
         break;
     }
     steering.p->ApplyItemHit(item, itemObj);
@@ -702,7 +706,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
 
 int clEnemyThink::CancelItem() {
     int result = driver.p->CancelIfNotForced();
-    ((clEnemyItemDegu *)item.p)->Cancel();
+    ItemDegu(this)->Cancel();
     return result;
 }
 
@@ -710,10 +714,10 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;
     }
-    if (force == 0 && ((clEnemyItemDegu *)item.p)->GetItemType() != 0) {
+    if (force == 0 && ItemDegu(this)->GetItemType() != 0) {
         return 0;
     }
-    ((clEnemyItemDegu *)item.p)->SetItem(itemId, 0);
+    ItemDegu(this)->SetItem(itemId, 0);
     KartAudioChannel_PlayVoice(audio.p, 9);
     if (kyuusyuuTimer > 0) {
         ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, ITEM_KYUUSYUU_KINOKO);
@@ -726,7 +730,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
 
 /* 0x801E6594 */
 extern "C" {
-unsigned char clEnemyThink::IsItemIdle() { return ((clEnemyItemDegu *)item.p)->IsIdle(); }
+unsigned char clEnemyThink::IsItemIdle() { return ItemDegu(this)->IsIdle(); }
 }
 
 /* 0x801E5B50: item effect timers */
@@ -742,7 +746,7 @@ void clEnemyThink::UpdateItemEffects() {
         if (this->restoreTimer <= 0) {
             this->restoreTimer = 0;
             if (this->restoreItem != 0) {
-                ((clEnemyItemDegu *)this->item.p)->SetItem(this->restoreItem, 1);
+                ItemDegu(this)->SetItem(this->restoreItem, 1);
             }
             this->restoreItem = 0;
         }
@@ -754,10 +758,10 @@ void clEnemyThink::UpdateItemEffects() {
     } else {
         ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
     }
-    ((clEnemyItemDegu *)this->item.p)->Tick();
+    ItemDegu(this)->Tick();
     bus = this->driver.p->itemBus;
     catalog = EnemyItemTable_Get();
-    category = ((clEnemyItemDegu *)this->item.p)->GetEffectCategory();
+    category = ItemDegu(this)->GetEffectCategory();
     if (this->category != category) {
         switch (EnemyItemTable_GetEffectKind(EnemyItemTable_Get(), category)) {
         case 14:
