@@ -256,8 +256,8 @@ public:
         int next;
         int tier;
         int overlay;
-        int icon8;
-        int iconC;
+        int tierSprite;
+        int overlaySprite;
         ItemClassColor *params;
         if (quit == 1) { finishState = 1; return; }
         TickPedalRepeat(&repeat);
@@ -337,16 +337,16 @@ public:
             Draw2D_TextF1(layer, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
             tier = Item_GetTier(item);
             overlay = Item_GetOverlayIcon(item);
-            if (tier < 0) icon8 = -1;
-            else icon8 = tier + 0x503;
-            iconC = overlay < 0 ? -1 : overlay + 0x4f3;
+            if (tier < 0) tierSprite = -1;
+            else tierSprite = tier + 0x503;
+            overlaySprite = overlay < 0 ? -1 : overlay + 0x4f3;
             params = ItemClass_GetColor(tier);
             Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
             Draw2D_SpriteRGBA(layer, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
             int icon = Cup_GetModelResource(g_cupId, 0);
             Draw2D_SpriteRGBA(layer + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
-            Draw2D_SpriteRGBA(layer, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon8, 0);
-            Draw2D_SpriteRGBA(layer, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
+            Draw2D_SpriteRGBA(layer, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, tierSprite, 0);
+            Draw2D_SpriteRGBA(layer, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, overlaySprite, 0);
             icon = Item_GetIconSprite(item, 0);
             Draw2D_SpriteRGBA(layer, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
             Draw2D_TextF1RGBA(layer, 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f, "新しいアイテムを獲得しました！！");
