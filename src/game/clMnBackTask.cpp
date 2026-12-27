@@ -9,6 +9,7 @@
 #include "game/types/ResCtrl.h"
 #include "game/clNormal3D.h"
 #include "game/types/clMnPedalTasks.h"
+#include "game/GameIds.h"
 
 extern "C" {
 /* The background files, the wheel and pedal animation steps and the time
@@ -17,35 +18,35 @@ const char *const kSelectBgFiles[4] = {
     "select_bg.dat", "select_bg_150.dat", "select_bg_G.dat", "select_bg_R.dat"
 };
 const AnimResStep kHandleAnimSteps[13] = {
-    { 0, 2205 },
-    { 24, 2206 },
-    { 28, 2207 },
-    { 32, 2208 },
-    { 45, 2207 },
-    { 50, 2206 },
-    { 58, 2205 },
-    { 84, 2204 },
-    { 88, 2203 },
-    { 92, 2209 },
-    { 105, 2203 },
-    { 110, 2204 },
-    { 116, 2205 }
+    { 0, RES_SEL_WHEEL_0 + 2 },
+    { 24, RES_SEL_WHEEL_0 + 3 },
+    { 28, RES_SEL_WHEEL_0 + 4 },
+    { 32, RES_SEL_WHEEL_0 + 5 },
+    { 45, RES_SEL_WHEEL_0 + 4 },
+    { 50, RES_SEL_WHEEL_0 + 3 },
+    { 58, RES_SEL_WHEEL_0 + 2 },
+    { 84, RES_SEL_WHEEL_0 + 1 },
+    { 88, RES_SEL_WHEEL_0 },
+    { 92, RES_SEL_WHEEL_0 + 6 },
+    { 105, RES_SEL_WHEEL_0 },
+    { 110, RES_SEL_WHEEL_0 + 1 },
+    { 116, RES_SEL_WHEEL_0 + 2 }
 };
 const AnimResStep kPedalAnimSteps[14] = {
-    { 0, 2179 },
-    { 10, 2183 },
-    { 14, 2184 },
-    { 18, 2185 },
-    { 40, 2184 },
-    { 44, 2183 },
-    { 50, 2179 },
-    { 60, 2179 },
-    { 70, 2180 },
-    { 74, 2181 },
-    { 78, 2182 },
-    { 100, 2181 },
-    { 104, 2180 },
-    { 110, 2179 }
+    { 0, RES_SEL_PEDALS_0 },
+    { 10, RES_SEL_PEDALS_0 + 4 },
+    { 14, RES_SEL_PEDALS_0 + 5 },
+    { 18, RES_SEL_PEDALS_0 + 6 },
+    { 40, RES_SEL_PEDALS_0 + 5 },
+    { 44, RES_SEL_PEDALS_0 + 4 },
+    { 50, RES_SEL_PEDALS_0 },
+    { 60, RES_SEL_PEDALS_0 },
+    { 70, RES_SEL_PEDALS_0 + 1 },
+    { 74, RES_SEL_PEDALS_0 + 2 },
+    { 78, RES_SEL_PEDALS_0 + 3 },
+    { 100, RES_SEL_PEDALS_0 + 2 },
+    { 104, RES_SEL_PEDALS_0 + 1 },
+    { 110, RES_SEL_PEDALS_0 }
 };
 const float kCountdownLightOffsets[15][2] = {
     { -1.0f, -33.0f },
@@ -65,12 +66,15 @@ const float kCountdownLightOffsets[15][2] = {
     { -14.0f, -30.0f }
 };
 const int kCountdownLightResIds[15] = {
-    2164, 2165, 2166, 2167, 2168, 2169, 2170, 2171,
-    2172, 2173, 2174, 2175, 2176, 2177, 2178
+    RES_SEL_TIMER_LIGHT_0, RES_SEL_TIMER_LIGHT_0 + 1, RES_SEL_TIMER_LIGHT_0 + 2, RES_SEL_TIMER_LIGHT_0 + 3,
+    RES_SEL_TIMER_LIGHT_0 + 4, RES_SEL_TIMER_LIGHT_0 + 5, RES_SEL_TIMER_LIGHT_0 + 6, RES_SEL_TIMER_LIGHT_0 + 7,
+    RES_SEL_TIMER_LIGHT_0 + 8, RES_SEL_TIMER_LIGHT_0 + 9, RES_SEL_TIMER_LIGHT_0 + 10, RES_SEL_TIMER_LIGHT_0 + 11,
+    RES_SEL_TIMER_LIGHT_0 + 12, RES_SEL_TIMER_LIGHT_0 + 13, RES_SEL_TIMER_LIGHT_0 + 14
 };
 const int kCountdownDigitResIds[10] = {
-    2154, 2155, 2156, 2157, 2158, 2159, 2160, 2161,
-    2162, 2163
+    RES_SEL_TIMER_DIGIT_0, RES_SEL_TIMER_DIGIT_0 + 1, RES_SEL_TIMER_DIGIT_0 + 2, RES_SEL_TIMER_DIGIT_0 + 3,
+    RES_SEL_TIMER_DIGIT_0 + 4, RES_SEL_TIMER_DIGIT_0 + 5, RES_SEL_TIMER_DIGIT_0 + 6, RES_SEL_TIMER_DIGIT_0 + 7,
+    RES_SEL_TIMER_DIGIT_0 + 8, RES_SEL_TIMER_DIGIT_0 + 9
 };
 const float kCountdownDigitOffsets[2][2] = {
     { -16.0f, 2.0f },
@@ -97,7 +101,7 @@ struct clMnHandleFont {
     clMnHandleFont(int layer_)
         : layer(layer_), unused08(0), x(0.0f), y(0.0f), mul(1.0f), counter(0),
           scale(new clFloatCounter), fade(new clIntCounter) {
-        PreloadResource(0x8A2);
+        PreloadResource(RES_SEL_CAPTION_SELECT);
         scale->Set(0.8f, 0.7f, 0xA);
         fade->Set(0xCC, 0xCC, 0xA);
     }
@@ -208,7 +212,7 @@ void clMnHandleFont::Draw() {
     float s = mul * scale->Value();
     int col = fade->Value() | ~0xFF;
     ctrl.Clear();
-    ctrl.resId = 0x8A2;
+    ctrl.resId = RES_SEL_CAPTION_SELECT;
     {
         float px = 60.0f * s + x;
         float py = -4.0f * s + y;
@@ -250,11 +254,11 @@ void clMnHandleFont::Draw() {
 clMnHandleTask::clMnHandleTask(int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), state(STATE_OPENING), part(new clMnHandleFont(layer_)),
       list(new clMnTaskManager), scale(new clFloatCounter), x(89.0f), y(458.0f), counter(0) {
-    PreloadResource(0x89B);
-    PreloadResource(0x89C);
-    PreloadResource(0x89D);
-    PreloadResource(0x89E);
-    PreloadResource(0x89F);
+    PreloadResource(RES_SEL_WHEEL_0);
+    PreloadResource(RES_SEL_WHEEL_0 + 1);
+    PreloadResource(RES_SEL_WHEEL_0 + 2);
+    PreloadResource(RES_SEL_WHEEL_0 + 3);
+    PreloadResource(RES_SEL_WHEEL_0 + 4);
     scale->Set(0.0f, 1.0f, 0xA);
 }
 
@@ -324,21 +328,21 @@ void clMnPedalFontRight::Draw() {
     int col = fade->Value() | ~0xFF;
     offY = -4.0f * s;
     offX = 0.0f;
-    int res = 0x88D;
+    int res = RES_SEL_CAPTION_OK;
     if (type == 1) {
-        res = 0x88E;
+        res = RES_SEL_CAPTION_SKIP;
     } else if (type == 2) {
-        res = 0x88F;
+        res = RES_SEL_CAPTION_DONE;
     }
-    if (res == 0x88C) {
+    if (res == RES_SEL_CAPTION_CANCEL) {
         offX += -56.0f * s;
-    } else if (res == 0x88E) {
+    } else if (res == RES_SEL_CAPTION_SKIP) {
         offX += 70.0f * s;
-    } else if (res == 0x88F) {
+    } else if (res == RES_SEL_CAPTION_DONE) {
         offX += 84.0f * s;
-    } else if (res == 0x890) {
+    } else if (res == RES_SEL_CAPTION_BACK) {
         offX += -70.0f * s;
-    } else if (res == 0x8A7) {
+    } else if (res == RES_SEL_CAPTION_ERASE) {
         offX += -70.0f * s;
     } else {
         offX += 61.0f * s;
@@ -429,21 +433,21 @@ void clMnPedalFontLeft::Draw() {
     int col = fade->Value() | ~0xFF;
     offY = -4.0f * s;
     offX = 0.0f;
-    int res = 0x88C;
+    int res = RES_SEL_CAPTION_CANCEL;
     if (type == 4) {
-        res = 0x890;
+        res = RES_SEL_CAPTION_BACK;
     } else if (type == 5) {
-        res = 0x8A7;
+        res = RES_SEL_CAPTION_ERASE;
     }
-    if (res == 0x88C) {
+    if (res == RES_SEL_CAPTION_CANCEL) {
         offX += -70.0f * s;
-    } else if (res == 0x88E) {
+    } else if (res == RES_SEL_CAPTION_SKIP) {
         offX += 70.0f * s;
-    } else if (res == 0x88F) {
+    } else if (res == RES_SEL_CAPTION_DONE) {
         offX += 84.0f * s;
-    } else if (res == 0x890) {
+    } else if (res == RES_SEL_CAPTION_BACK) {
         offX += -70.0f * s;
-    } else if (res == 0x8A7) {
+    } else if (res == RES_SEL_CAPTION_ERASE) {
         offX += -70.0f * s;
     } else {
         offX += 61.0f * s;
@@ -489,25 +493,25 @@ void clMnPedalFontLeft::Draw() {
 clMnPedalSprTask::clMnPedalSprTask(int type_, int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), state(STATE_OPENING), x(315.0f), y(457.0f), counter(0),
       partA(new clMnPedalFontRight(type_, layer_)), partB(new clMnPedalFontLeft(type_, layer_)),
-      scale(new clFloatCounter), fade(new clIntCounter), resId(0x88B) {
+      scale(new clFloatCounter), fade(new clIntCounter), resId(RES_SEL_PEDALS_ACCEL_LIT) {
     if (type_ <= -1 || type_ >= 6) {
         type = 0;
     } else {
         type = type_;
     }
-    PreloadResource(0x883);
-    PreloadResource(0x884);
-    PreloadResource(0x885);
-    PreloadResource(0x886);
-    PreloadResource(0x887);
-    PreloadResource(0x888);
-    PreloadResource(0x889);
-    PreloadResource(0x88A);
-    PreloadResource(0x88B);
-    PreloadResource(0x88C);
-    PreloadResource(0x88D);
-    PreloadResource(0x88E);
-    PreloadResource(0x890);
+    PreloadResource(RES_SEL_PEDALS_0);
+    PreloadResource(RES_SEL_PEDALS_0 + 1);
+    PreloadResource(RES_SEL_PEDALS_0 + 2);
+    PreloadResource(RES_SEL_PEDALS_0 + 3);
+    PreloadResource(RES_SEL_PEDALS_0 + 4);
+    PreloadResource(RES_SEL_PEDALS_0 + 5);
+    PreloadResource(RES_SEL_PEDALS_0 + 6);
+    PreloadResource(RES_SEL_PEDALS_BRAKE_LIT);
+    PreloadResource(RES_SEL_PEDALS_ACCEL_LIT);
+    PreloadResource(RES_SEL_CAPTION_CANCEL);
+    PreloadResource(RES_SEL_CAPTION_OK);
+    PreloadResource(RES_SEL_CAPTION_SKIP);
+    PreloadResource(RES_SEL_CAPTION_BACK);
     scale->Set(0.0f, 1.0f, 0xA);
     fade->Set(0, 0, 1);
 }
@@ -557,7 +561,7 @@ void clMnPedalSprTask::Update() {
     int count;
     int type;
     int res;
-    res = 0x883;
+    res = RES_SEL_PEDALS_0;
     type = this->type;
     count = counter;
     int i;
@@ -588,11 +592,11 @@ void clMnPedalSprTask::Update() {
         ctrl.DrawOnce(layer);
         switch (count) {
         case 0x12:
-            resId = 0x88B;
+            resId = RES_SEL_PEDALS_ACCEL_LIT;
             fade->Set(0, 0xFF, 0xC);
             break;
         case 0x4E:
-            resId = 0x88A;
+            resId = RES_SEL_PEDALS_BRAKE_LIT;
             fade->Set(0, 0xFF, 0xC);
             break;
         }
@@ -748,7 +752,7 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     FlowSceneList *l;
     int lay;
     int i;
-    PreloadResource(0x869);
+    PreloadResource(RES_SEL_TIMER_RING);
     for (i = 0; i < 15; i++) {
         l = list.get();
         lay = layer;
@@ -789,7 +793,7 @@ void clMnTimeSprTask::Update() {
     ResCtrl ctrl;
     if (timer > 0) {
         int frac;
-        ctrl.resId = 0x869;
+        ctrl.resId = RES_SEL_TIMER_RING;
         ctrl.Show(x, y, 1.0f);
         ctrl.DrawOnce(this->layer);
         frac = timer % 60;

@@ -131,6 +131,42 @@ enum CommonResource {
     RES_COIN_DIGIT_0 = 0x14BA
 };
 
+/* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the
+ * select screens: the steering wheel and pedal animations, the time-limit
+ * counter, the button captions and the arrows. Names describe what the
+ * picture shows (checked against the atlas). */
+enum SelKihonSprite {
+    RES_SEL_BAR_ORANGE = 0x865,
+    RES_SEL_BAR_GREY = 0x866,
+    RES_SEL_MARIO_KART_GLOW = 0x867,
+    RES_SEL_SPARKLE = 0x868,
+    /* The time-limit counter: a ring of 15 lights around two digits. */
+    RES_SEL_TIMER_RING = 0x869,
+    RES_SEL_TIMER_DIGIT_0 = 0x86A, /* .. 9 = 0x873 */
+    RES_SEL_TIMER_LIGHT_0 = 0x874, /* .. 14 = 0x882 */
+    /* Both pedals, frames of the press animation; it rests on frame 0. */
+    RES_SEL_PEDALS_0 = 0x883, /* .. 6 = 0x889 */
+    RES_SEL_PEDALS_BRAKE_LIT = 0x88A,
+    RES_SEL_PEDALS_ACCEL_LIT = 0x88B,
+    RES_SEL_CAPTION_CANCEL = 0x88C, /* "キャンセル" */
+    RES_SEL_CAPTION_OK = 0x88D, /* "決定" */
+    RES_SEL_CAPTION_SKIP = 0x88E, /* "スキップ" */
+    RES_SEL_CAPTION_DONE = 0x88F, /* "確認終了" */
+    RES_SEL_CAPTION_BACK = 0x890, /* "1つ戻る" */
+    RES_SEL_BLUE_DISC_0 = 0x891, /* .. 4 = 0x895 */
+    RES_SEL_RED_BUTTON_0 = 0x896, /* .. 3 = 0x899, brighter each frame */
+    RES_SEL_ARROW_LEFT_SMALL = 0x89A,
+    /* The steering wheel, frames of the turn animation; it rests on frame 2. */
+    RES_SEL_WHEEL_0 = 0x89B, /* .. 6 = 0x8A1 */
+    RES_SEL_CAPTION_SELECT = 0x8A2, /* "選択" */
+    RES_SEL_ARROW_RIGHT_ORANGE = 0x8A3,
+    RES_SEL_ARROW_RIGHT_PINK = 0x8A4,
+    RES_SEL_DOWN = 0x8A5,
+    RES_SEL_TOP = 0x8A6,
+    RES_SEL_CAPTION_ERASE = 0x8A7, /* "←消す" */
+    RES_SEL_CAPTION_PAGE = 0x8A8 /* "ページ切替え" */
+};
+
 /* Sync targets outside the flow and the race: the service (test) menu is
  * open (ServiceButton_Handler does nothing then), the boot PCB check is
  * shown, and the boot notice after it (skipped with *DEBUG DISPLAY). */

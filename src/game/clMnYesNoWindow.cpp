@@ -682,7 +682,7 @@ void clMnCdAllowDraw::Update() {
     } else {
         px = x - off;
     }
-    c.resId = 0x8A3;
+    c.resId = RES_SEL_ARROW_RIGHT_ORANGE;
     c.Show(px, y, 1.0f);
     c.SetColor(col);
     c.SetScale(s);
@@ -705,7 +705,7 @@ void clMnCdAllowDraw::Draw() {}
 
 clMnCdAllow::~clMnCdAllow() {
     list->KillAll();
-    ReleaseResource(0x8A3);
+    ReleaseResource(RES_SEL_ARROW_RIGHT_ORANGE);
 }
 
 void clMnCdAllow::Finish() { delete this; }

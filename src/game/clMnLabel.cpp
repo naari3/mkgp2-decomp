@@ -201,8 +201,8 @@ extern "C" void clMnLabelManager_Free(void) {
         g_labelTasks = 0;
     }
     g_labelLayer = 0;
-    ReleaseResource(0x867);
-    ReleaseResource(0x868);
+    ReleaseResource(RES_SEL_MARIO_KART_GLOW);
+    ReleaseResource(RES_SEL_SPARKLE);
     ReleaseResource(0x8A9);
 }
 
@@ -211,7 +211,7 @@ extern "C" void clMnLabelManager_Load(int layer) {
         g_labelTasks = new clMnTaskManager;
     }
     g_labelLayer = layer;
-    PreloadResource(0x867);
-    PreloadResource(0x868);
+    PreloadResource(RES_SEL_MARIO_KART_GLOW);
+    PreloadResource(RES_SEL_SPARKLE);
     PreloadResource(0x8A9);
 }
