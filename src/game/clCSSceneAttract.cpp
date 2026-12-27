@@ -134,7 +134,6 @@ void *SceneCache_AcquireACamera(class SprScene *set, int id);
 #include "game/texPalette.h"
 class clRankLog;
 #include "game/RankLog.h"
-unsigned char CameraOff_Get(void);
 #include "game/singleton/RankLog.h"
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;

@@ -1051,7 +1051,6 @@ unsigned int RaceVoice_IsSilent(void);
 int PlaySoundDSP(int soundId);
 int VoiceStream_Play(int id);
 void RaceVoice_LiveTestButton(void);
-VoiceClip *VoiceClip_Get(int id);
 int VoiceClip_WrapId(int id);
 int RaceVoice_RestartIntro(int unused);
 int RaceVoice_ResetOvertakeCountdown(int idx);
