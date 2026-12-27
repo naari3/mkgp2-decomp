@@ -5,11 +5,11 @@
 
 /* Sphere/box overlap tests (0x80207E3C..0x80208E30). */
 
-
 #include "game/MathInline.h"
 
 static inline void Col_Normalize(Vec *v) {
     float len = v->x * v->x + v->y * v->y + v->z * v->z;
+    /* MathInline_sqrtf written out: calling it does not match. */
     if (len > 0.0f) {
         volatile float y;
         double guess = __frsqrte(len);

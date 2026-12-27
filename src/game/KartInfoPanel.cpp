@@ -76,18 +76,18 @@ void KartInfoPanel::SetItem(int item, unsigned char loadText) {
     v = Item_GetTier(item);
     if (v >= 0) {
         a = v + 0x17A3;
-        Sprite_SetAnimParam(sprite.p, params[0], a);
+        sprite.p->SetAnimParam(params[0], a);
         params[0] = a;
     }
     v = Item_GetOverlayIcon(item);
     if (v >= 0) {
         a = v + 0x1E1D;
-        Sprite_SetAnimParam(sprite.p, params[1], a);
+        sprite.p->SetAnimParam(params[1], a);
         params[1] = a;
     }
     if (Item_GetIconSprite(item, 0) >= 0) {
         a = (short)Item_GetIconSprite(item, 0);
-        Sprite_SetAnimParam(sprite.p, params[2], a);
+        sprite.p->SetAnimParam(params[2], a);
         params[2] = a;
     }
     if (loadText) {
@@ -153,9 +153,9 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
             }
         }
     }
-    Sprite_SetAnimParam(sprite.p, g_kartInfoPanelEntries[kind].name, 0x1ECD);
+    sprite.p->SetAnimParam(g_kartInfoPanelEntries[kind].name, 0x1ECD);
     for (int j = 0; j < 3; j++) {
-        Sprite_SetAnimParam(sprite.p, g_kartInfoPanelEntries[kind].text[j], 0x1ECD);
+        sprite.p->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], 0x1ECD);
     }
     sprite.p->SetAnimTime(t);
 }

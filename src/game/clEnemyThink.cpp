@@ -62,21 +62,12 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
     }
     return 1;
 }
-static inline float Length(float value) {
-    volatile float result;
-    if (value > 0.0f) {
-        double estimate = __frsqrte(value);
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
-        result = value * estimate;
-        return result;
-    }
-    return value;
-}
+#include "game/MathInline.h"
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 struct ItemVariants { int items[3]; };
+/* MathInline_sqrtf in place, written out: `value = MathInline_sqrtf(value)`
+ * does not match. */
 static inline void ItemVectorLength(float &value) {
     volatile float result;
     if (value > 0.0f) {
@@ -669,7 +660,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     dx = m[3] - position.x;
     dy = m[7] - position.y;
     dz = m[11] - position.z;
-    distance = Length(dx * dx + dy * dy + dz * dz);
+    distance = MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
     dx /= distance;
     dy /= distance;
     dz /= distance;

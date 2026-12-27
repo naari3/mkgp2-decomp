@@ -188,7 +188,6 @@ void HudManager::DrawAll() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-/* ---- was src/game/HUD_FrameUpdate.c ---- */
 /* FrameUpdate @ 0x80253658: per-frame update of the race HUD manager.
  *
  * Updates every HUD part, adds the next start-countdown popup (digit, or the
@@ -196,7 +195,6 @@ void HudManager::DrawAll() {
  * own phase, runs the final-seconds time warning (digit popup + SE 3) while
  * the timer part exists, then updates the manager's scene list.
  */
-
 
 #include "game/RacePopups.h"
 #include "game/clRaceCountNum.h"
@@ -238,7 +236,6 @@ void HudManager::FrameUpdate() {
     list->Update();
 }
 
-/* ---- was src/game/HudManagerHide.cpp ---- */
 /*
  * HUD manager: start the slide-out of the visible parts @ 0x802537E8..0x80253B14.
  */
@@ -274,7 +271,6 @@ void HudManager::HideAll() {
     }
 }
 
-/* ---- was src/game/HUD_RegisterOverlay.c ---- */
 /* HUD parts are created lazily; the course and mirror displays then get the
  * path. */
 
@@ -302,7 +298,6 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag) {
     }
 }
 
-/* ---- was src/game/HudManagerModes.cpp ---- */
 /*
  * HUD manager: result overlay tasks @ 0x80253BE4..0x80253DF0.
  *
@@ -349,13 +344,11 @@ void HudManager::ShowFinish() {
     }
 }
 
-/* ---- was src/game/HudManager_ShowFinalLap.c ---- */
 /* HudManager: the final-lap banner hook. Only the scene-list lookup is
  * left (the callers set g_finalLapBannerShown themselves). */
 
 void HudManager::ShowFinalLap() { list->Contains(0xF); }
 
-/* ---- was src/game/HudManagerDisp.cpp ---- */
 /*
  * HUD manager: forward a value to the clCDispInterface part (slot 8)
  * @ 0x80253E18..0x80253E68.
@@ -367,7 +360,6 @@ void HudManager::SetCoinCount(int value) {
     }
 }
 
-/* ---- was src/game/HUD_SetRacePosition.c ---- */
 /* SetRacePosition @ 0x80253E68: forward the race position to the
  * clRnkDisp in the rank slot. */
 
@@ -379,7 +371,6 @@ void HudManager::SetRacePosition(int newPosition) {
     }
 }
 
-/* ---- was src/game/HudManager_SetScale.c ---- */
 /* Empty HUD hooks: the race scenes call them every frame (scale after
  * building the HUD, speed readouts while racing). */
 void HudManager::SetScale(float) {}
@@ -388,7 +379,6 @@ void HudManager::SetSpeedPercent(float) {}
 
 void HudManager::SetKartSpeed(float) {}
 
-/* ---- was src/game/HudManagerLap.cpp ---- */
 /*
  * HUD manager: forward the lap scale to the slot 5 part @ 0x80253EC4..0x80253F2C.
  */
@@ -400,11 +390,8 @@ void HudManager::SetLapScale(float v) {
     }
 }
 
-/* ---- was src/game/HudManager_SetBestLapTime.c ---- */
-
 void HudManager::SetBestLapTime(float time) { bestLapTime = time; }
 
-/* ---- was src/game/HUD_SetTotalLaps.c ---- */
 /* SetTotalLaps @ 0x80253F34: forward the lap count to the clLapDisp
  * in the lap slot. */
 
@@ -416,7 +403,6 @@ void HudManager::SetTotalLaps(int totalLaps) {
     }
 }
 
-/* ---- was src/game/HUD_SetCurrentLap.c ---- */
 /* SetCurrentLap @ 0x80253F84: cache the current lap and forward it to
  * the clLapDisp in the lap slot. */
 
@@ -427,7 +413,6 @@ void HudManager::SetCurrentLap(int currentLap) {
     }
 }
 
-/* ---- was src/game/HudManagerLife.cpp ---- */
 /*
  * HUD manager: speed gauge feed and destructor @ 0x80253FD8..0x8025421C.
  */
@@ -467,7 +452,6 @@ HudManager::~HudManager() {
     SpriteHandle_ResetAll();
 }
 
-/* ---- was src/game/HUD_Init.c ---- */
 #include "game/clCpop.h"
 extern "C" {
 #include "game/clItemBoxManager.h"
