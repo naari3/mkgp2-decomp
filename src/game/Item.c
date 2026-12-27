@@ -688,7 +688,7 @@ Vec *outHitPosition)
             Vec3_Copy(outHitPosition, &hitPosition);
         }
         if (item->kind != ITEM_BLACK_KOURA && item->kind != ITEM_TRIPLE_KURO_KOURA && item->kind != ITEM_JIGEN_BAKUDAN_BIG) {
-            Voice_TryEnqueueAnnouncerByPhase(item->common.driver);
+            RaceVoice_OnItemHitWall(item->common.driver);
         }
         return 1;
     }

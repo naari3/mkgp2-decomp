@@ -12,7 +12,7 @@
  *     mode), but every caller passes item as an int (the callers sign-extend
  *     ItemAlias_HitRemapLookup's short result), and C++ callers pass mode as
  *     a bool (normalised at the call).
- *   - Live_IsConnectReady is defined returning unsigned int, but callers
+ *   - RaceVoice_IsSilent is defined returning unsigned int, but callers
  *     test only the low byte. */
 
 #ifdef __cplusplus
@@ -33,11 +33,11 @@ void VoiceSystem_StartGoalFanfare(void);
 int Race_PerFrameTickAndAudio(void);
 
 /* Queue and stream. */
-int VoiceQueue_Clear(int unused);
+int RaceVoice_RestartIntro(int unused);
 int VoiceStream_Play(int id);
 int VoiceStream_Poll(void);
 int PlaySoundDSP(int soundId);
-unsigned char Live_IsConnectReady(void);
+unsigned char RaceVoice_IsSilent(void);
 void RaceVoice_LiveTestButton(void);
 int RaceVoice_PlaySyncRecvVoice(void);
 
@@ -61,7 +61,7 @@ int RaceVoice_SetHomingTarget(int idx, int target);
 int RaceVoice_SilenceEntry(int kart);
 int RaceVoice_ResetOvertakeCountdown(int idx);
 int RaceVoice_TickOvertakeTimer(int kart);
-int Voice_TryEnqueueAnnouncerByPhase(struct KartDriver *kart);
+int RaceVoice_OnItemHitWall(struct KartDriver *kart);
 
 #ifdef __cplusplus
 }

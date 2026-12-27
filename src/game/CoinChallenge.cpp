@@ -554,7 +554,7 @@ int clCGameYI::Update() {
         if (endDelay > 0) car->UpdateCamera(scene, 0);
         else ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
     }
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
     before = car->GetDriver()->coins;

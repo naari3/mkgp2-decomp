@@ -706,7 +706,7 @@ int clCGameDN::Update() {
     gauge->Update(car);
     itemSlot->Update(ready);
     HandlePhysics();
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     UpdateIntroCamera(introCam);
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();

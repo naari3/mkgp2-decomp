@@ -1547,7 +1547,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         ChallengeGoalCamera_Update(goalCam, scene, kartMtx[0]);
     }
 
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
     particles->Update();

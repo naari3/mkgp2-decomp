@@ -330,7 +330,7 @@ int clCGameWC::Update()
         ChallengeGoalCamera_Update(goalCam, scene,
                                    KartDriver_GetKartRootMtx(car->GetDriver()));
     }
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     {

@@ -1036,16 +1036,16 @@ int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target);
 int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target);
 int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target);
 int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char mode);
-int Voice_TryEnqueueAnnouncerByPhase(KartDriver *kart);
+int RaceVoice_OnItemHitWall(KartDriver *kart);
 void VoiceSystem_CountCoinStreak(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps);
-unsigned int Live_IsConnectReady(void);
+unsigned int RaceVoice_IsSilent(void);
 int PlaySoundDSP(int soundId);
 int VoiceStream_Play(int id);
 void RaceVoice_LiveTestButton(void);
 VoiceClip *VoiceClip_Get(int id);
 int VoiceClip_WrapId(int id);
-int VoiceQueue_Clear(int unused);
+int RaceVoice_RestartIntro(int unused);
 int RaceVoice_ResetOvertakeCountdown(int idx);
 int RaceVoice_TickOvertakeTimer(int kart);
 int RaceVoice_SetHomingTarget(int idx, int target);
@@ -1964,7 +1964,7 @@ int RaceVoice_ResetOvertakeCountdown(int idx) {
     return 1;
 }
 
-int VoiceQueue_Clear(int unused) {
+int RaceVoice_RestartIntro(int unused) {
     if (!g_voiceSystemInitDone) {
         return 0;
     }
@@ -2030,7 +2030,7 @@ int PlaySoundDSP(int soundId) {
     return 1;
 }
 
-unsigned int Live_IsConnectReady(void) {
+unsigned int RaceVoice_IsSilent(void) {
     return (g_currentVoiceStreamHandle == -1) ? 1 : 0;
 }
 
@@ -2061,7 +2061,7 @@ void VoiceSystem_CountCoinStreak(void) {
     }
 }
 
-int Voice_TryEnqueueAnnouncerByPhase(KartDriver *kart) {
+int RaceVoice_OnItemHitWall(KartDriver *kart) {
     int entryIndex;
     if (!g_voiceSystemInitDone) return 0;
     if (kart == 0) return 0;

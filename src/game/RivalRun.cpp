@@ -692,7 +692,7 @@ int clCGameRB::Update()
     }
     }
     this->rival->Update();
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(participants);
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();

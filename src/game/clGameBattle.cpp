@@ -635,7 +635,7 @@ int clGameBattle::Update()
             SetSyncTarget(SYNC_RACE_RUN);
             PlayStats_IncVsPlay();
             PlayStats_IncVsPeerCount();
-            VoiceQueue_Clear(0);
+            RaceVoice_RestartIntro(0);
             g_vsNoInputFrames = 7;
             g_vsSeedDelay = g_isCommHost ? 0 : 2;
             DebugPrintf("---RACE ----------------------------------------\n");
@@ -709,7 +709,7 @@ int clGameBattle::Update()
     if (SyncSlot_GetHostSend() != 0) {
         Race_PerFrameTickAndAudio();
     }
-    if (!g_vsReadySent && Live_IsConnectReady()) {
+    if (!g_vsReadySent && RaceVoice_IsSilent()) {
         g_vsReadySent = 1;
         if (SyncSlot_GetHostSend() != 0) {
             SyncSlot_GetHostSend()->start.ready = 1;
@@ -741,7 +741,7 @@ int clGameBattle::Update()
             return 0xD;
         }
     } else if (g_sceneTransitionTimer > 0) {
-        if (Live_IsConnectReady()) {
+        if (RaceVoice_IsSilent()) {
             if (--g_sceneTransitionTimer == 0) {
                 g_vsPathManager->RefreshFinishPositions();
                 SetSyncTarget(SYNC_RACE_EXIT);
@@ -966,7 +966,7 @@ int clGameBattle::Update()
     if (!g_vsFirstFrameDone) {
         g_vsFirstFrameDone = 1;
     }
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(g_vsPathManager);
     if (lakitu != 0 && !lakitu->UpdateCountdown()) {
         /* the destructor is called directly with the delete flag: a

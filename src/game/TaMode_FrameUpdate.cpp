@@ -577,7 +577,7 @@ int clGameTimeAttack::Update()
             (g_carObjects[0])->GetTransformMatrix()[9],
             (g_carObjects[0])->GetTransformMatrix()[10]);
     } else g_carObjects[0]->UpdateCamera(scene, 0);
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(g_taPathManager);
     lakitu->UpdateCountdown();
     Jyugemu_Flag_Tick(jyugemuFlag);

@@ -266,7 +266,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
         blink = 0.0f;
         fade50 = 60.0f;
         fade54 = 25.0f;
-        { i = volume; if(clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT,WeatherSystem_PickVariant(i)); }
+        { i = volume; if(clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT,ClSound_CardVolumeLevel(i)); }
         break;
     case PAGE_ITEM:
         i=0;
@@ -787,7 +787,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
                     this->fade50 = 0.0f;
                     this->fade54 = 0.0f;
                     unsigned char v = this->volume;
-                    if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
                 }
             } else if (dir == -1) {
                 if (this->volume != 0) {
@@ -797,7 +797,7 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
                     this->fade50 = 0.0f;
                     this->fade54 = 0.0f;
                     unsigned char v = this->volume;
-                    if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
                 }
             }
         }
@@ -893,7 +893,7 @@ void clCSSceneCardBrowse::Update()
                 fade54 = 25.0f;
                 unsigned char v = volume;
                 if (clStream_IsPlaying(BGM_SYS_SLT)) {
-                    clStream_setVolume(BGM_SYS_SLT, WeatherSystem_PickVariant(v));
+                    clStream_setVolume(BGM_SYS_SLT, ClSound_CardVolumeLevel(v));
                 }
                 break;
             }
