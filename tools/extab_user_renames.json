@@ -2068,6 +2068,7 @@
     "@62": "@eti_800223B8"
   },
   "src/game/HitMessageOverlay.cpp": {
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@138": "@etb_8000A110",
     "@139": "@eti_8002279C",
