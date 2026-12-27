@@ -2852,3 +2852,21 @@ g_miyazakiViewerRoll
 g_miyazakiViewerTool
 g_miyazakiVoiceCharacter
 g_miyazakiVoiceMenuItems
+# 2026-12-27 lane 2: clRBBubble per-size tables, flow class-name strings, play-demo DEMO.
+scale
+speed
+frequency
+amplitude
+origin
+clFlowTitle
+clFlowEntry
+clFlowClass
+clFlowChara
+clFlowNamcam
+clFlowCup
+clFlowRound
+clFlowRoulette
+clFlowGpPlease
+clFlowCourse
+DEMO
+sUnusedDefs_803733D8
