@@ -5,7 +5,7 @@
  * first unit that builds one, keeps the weak copies and the table (the two
  * functions are in its flowcard/ headers). The includer provides
  * TextManager and the TexMgr_* functions; the track and scale constants
- * are 1.0f / 0.0f (types/nsMenuUtilNodes.h). Callers pass
+ * are 1.0f / 0.0f. Callers pass
  * delay 20 (clFlowBtPlease, clCSSceneAccoladeTA) or 0 (clFlowCard). */
 #include "game/types/clMenuNode.h"
 
