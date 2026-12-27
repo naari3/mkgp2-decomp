@@ -47,7 +47,10 @@ static inline void DrawPrimarySprite(ItemAliasSprite *self) {
  * temporary of an inline that copy propagation cannot fold into `this`
  * (here the loop's `last`). A getter or a helper returning its argument,
  * with or without a local, is folded (92 lines); `p = 0; if (s) p = s;`
- * gives the target's registers but keeps the test (14 lines). */
+ * gives the target's registers but keeps the test (14 lines).
+ * 12-27: `this ? this : 0`, a skipped or taken draw flag, `&s[i]` with i 0,
+ * an auto_ptr, a cast through int (all this in r29); an index loop that runs
+ * once (`self = this + i;`) puts this in r30. */
 static inline ItemAliasSprite *DrawPrimarySprites(ItemAliasSprite *sprites, int count) {
     ItemAliasSprite *last = 0;
     while (count-- > 0) {
