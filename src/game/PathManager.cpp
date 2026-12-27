@@ -455,17 +455,15 @@ int PathManager_UpdateAll(UpdateManager *self)
         rank++;
         if (g_gameMode != GAMEMODE_VS || g_isCommHost) {
             for (i = 0; i < limit; i++) {
-                UpdateManager *scan;
                 PathEntry *candidate;
                 candidate = &self->entries[i];
                 if (candidate->node < 0 || candidate->rank != -1) continue;
                 for (j = 0; j < limit; j++) {
-                    scan = (UpdateManager *)((char *)self + j*0x98);
-                    if (scan->entries[0].node < 0 || scan->entries[0].rank != -1) continue;
-                    if (candidate->lap < scan->entries[0].lap) candidate = &scan->entries[0];
-                    else if (candidate->lap == scan->entries[0].lap) {
-                        if (candidate->progress < scan->entries[0].progress) candidate = &scan->entries[0];
-                        else if (candidate->progress == scan->entries[0].progress && scan->entries[0].distance < candidate->distance) candidate = &scan->entries[0];
+                    if (self->entries[j].node < 0 || self->entries[j].rank != -1) continue;
+                    if (candidate->lap < self->entries[j].lap) candidate = &self->entries[j];
+                    else if (candidate->lap == self->entries[j].lap) {
+                        if (candidate->progress < self->entries[j].progress) candidate = &self->entries[j];
+                        else if (candidate->progress == self->entries[j].progress && self->entries[j].distance < candidate->distance) candidate = &self->entries[j];
                     }
                 }
                 if (!g_playDemoActive) {
