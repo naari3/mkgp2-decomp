@@ -4,7 +4,7 @@
 
 /* mkgp2: only __assert/HSD_Panic remain, plus a private context saver. */
 
-void OSFillFPUContext(OSContext* context);
+#include "dolphin/os/OSContext.h"
 
 OSContext HSD_DebugContext;
 static PanicCallback panicCallback;
