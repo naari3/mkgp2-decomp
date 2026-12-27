@@ -7923,6 +7923,7 @@
     "@476": "global:sdata_806D0728_data_804EEC10"
   },
   "src/game/ResultFxScene.cpp": {
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "Release__6SpriteFv": "SpriteAnim_Release",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "IsPlaying__6SpriteFv": "SpriteAnim_IsPlaying",

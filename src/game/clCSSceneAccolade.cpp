@@ -717,6 +717,10 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         delete this->resultStage;
         delete this->windowArrow;
         delete this->confetti;
+        /* fakematch (call): the prompt goes through its destructor's C name.
+         * natural: delete this->prompt; (needs SpritePairOwner.h, which this
+         * unit cannot include, see above; 12-27, lane 2: with only the
+         * forward declaration the delete changes the destructor). */
         SpritePairOwner_dtor(this->prompt, 1);
         if (this->itemTrio != 0) {
             delete this->itemTrio;

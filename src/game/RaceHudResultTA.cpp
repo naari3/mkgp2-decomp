@@ -118,6 +118,9 @@ clCSResultTA::~clCSResultTA() {
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     if (text != 0) text->Finish();
     delete gauge;
+    /* fakematch (call): the box goes through its destructor's C name.
+     * natural: delete box; (12-27, lane 2: with the __dt__ rename key the
+     * destructor's code changes). */
     SpritePairOwner_dtor(box, 1);
     if (ghostMsg != 0) delete ghostMsg;
     for (i = 0; i < 9; i++) delete digits[i];
