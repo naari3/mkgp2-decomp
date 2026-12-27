@@ -15,7 +15,7 @@ void UiSE_Decide(void);
 void UiSE_Decide2(void);
 void UiSE_KeyPress(void);
 void UiSE_SelectChange(void);
-void UI_PlaySeClSound4D(void);
+void UI_StopSeDecide(void);
 
 #ifdef __cplusplus
 }

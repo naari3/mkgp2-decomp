@@ -52,7 +52,7 @@ struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/byvalue/Mtx44_Translate.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/Mtx_TransposeToMtx44.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/byvalue/Mtx44_TransformVec3.h"
@@ -142,11 +142,11 @@ void GabyouTripleParent_Update(ItemObject *self)
                 }
             }
             for (i = 0; i < 3; i++) {
-                SpriteSlot_Container_Free(sub->items[i]);
+                ItemObject_FreeToPool(sub->items[i]);
                 sub->items[i] = 0;
             }
             Item_FreeAndClear(&sub->held);
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
         }
         break;
     }
@@ -201,7 +201,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_Move(self);
@@ -212,7 +212,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, m44, m44);
         Matrix4_PreMultiplyRotY(self->rotation.y, m44, m44);
         Mtx44_Translate(m44, m44, self->position);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m44);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m44);
     }
     if (sub->fx != 0) {
         Vec trail = { 0.0f, 4.0f, 0.0f };
@@ -287,7 +287,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.5f);
+    Item_EaseScale(self, 1.5f);
     hit = ItemCollision_Check(self);
     switch (hit) {
     case ITEMCOLL_HIT:
@@ -408,7 +408,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
     }
     }
 }
@@ -448,7 +448,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
     }
-    Item_DecayVelocityScalar(self, 1.5f);
+    Item_EaseScale(self, 1.5f);
     switch (self->mode) {
     case 0:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
@@ -512,7 +512,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.5f);
+    Item_EaseScale(self, 1.5f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f) != 0) {
         Item_Finish(self);
     }

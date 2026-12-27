@@ -491,7 +491,7 @@ clGameSingle::clGameSingle()
     overlay = new ItemShowcase(0x168);
     VoiceSystem_SetCheckpointsForTotalLaps(g_totalLaps);
     g_raceRankingPathObject = g_pathManager;
-    VoiceQueue_Clear(0);
+    RaceVoice_RestartIntro(0);
 }
 
 clGameSingle::~clGameSingle()
@@ -575,7 +575,7 @@ int clGameSingle::Update()
     unsigned char started;
 
     Race_PerFrameTickAndAudio();
-    if (!g_lakituDropOrderIssued && Live_IsConnectReady()) {
+    if (!g_lakituDropOrderIssued && RaceVoice_IsSilent()) {
         g_lakituDropOrderIssued = 1;
         if (this->lakitu != 0) {
             LakituStart_SetCountdownHoldFrames(this->lakitu, -1);
@@ -588,7 +588,7 @@ int clGameSingle::Update()
 
     g_raceFrameCounterLo2digits = rand() % 100;
     if (g_currentSceneState == SYNC_RACE_EXIT) {
-        if (Live_IsConnectReady()) {
+        if (RaceVoice_IsSilent()) {
             if (--g_sceneTransitionTimer <= 0) {
                 g_pathManager->RefreshFinishPositions();
                 clRankLog *stats = RankLog_Get();
@@ -684,7 +684,7 @@ int clGameSingle::Update()
         g_rendererActivated = 1;
     }
     g_carObjects[0]->UpdateCamera(this->scene, 0);
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(g_pathManager);
     if (this->lakitu != 0 && !this->lakitu->UpdateCountdown()) {
         delete this->lakitu;

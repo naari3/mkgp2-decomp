@@ -621,7 +621,7 @@ static inline void Chain_BuildMatrix(DrawEffect *e, float m[4][4])
         Matrix4_PreMultiplyRotX(e->rot.x, m, m);
         Matrix4_PreMultiplyRotY(e->rot.y, m, m);
         Mtx44_Translate(m, m, e->pos);
-        DbgScene_CopyMatrix3x4Transpose(e->slot.mtx, m);
+        Mtx_TransposeFromMtx44(e->slot.mtx, m);
     }
 }
 
@@ -935,7 +935,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x72, 0);
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 1.0f);
+        Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
         pitch = ItemStarAura_GetPitch(self->driver);
         if (0.0f != pitch) {
@@ -947,7 +947,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
         local = self->vel;
         Mtx44_TransformVec3(&self->vel, root, &local);
         Vec3_Subtract_DestFirst(&self->vel, &self->vel, &trans);
-        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&self->offset, 0.0f, 0.0f, 0.0f);
         self->aura.size = Rand_RangeFloat(0.8f, 1.2f);
         character = KartFx_GetCharacter(self->driver);
         self->aura.charScale = character < 0 ? 1.0f : g_starAuraCharScales[character];
@@ -1016,13 +1016,13 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
     case 0:
         VfxSlot_BindResourceEx(&self->slot, 0x83, 0);
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
-        GetSpawnPosition(&self->slot.color, 1.0f, 0.5f, 0.0f);
+        Vec3_Set(&self->slot.color, 1.0f, 0.5f, 0.0f);
         self->slot.alpha = 1.0f;
         Vec3_Copy(&self->pos, &trans);
-        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&self->offset, 0.0f, 0.0f, 0.0f);
         self->scale = 0.7f * Rand_RangeFloat(0.5f, 1.5f);
         if (!self->flags[0]) {
-            GetSpawnPosition(&self->vel, 0.0f, Rand_RangeFloat(0.6f, 1.0f), 1.3f);
+            Vec3_Set(&self->vel, 0.0f, Rand_RangeFloat(0.6f, 1.0f), 1.3f);
             Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-25.0f, 15.0f));
             Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * (180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
             Vec3_Scale(Rand_RangeFloat(1.8f, 3.0f), &self->vel, &self->vel);
@@ -1035,7 +1035,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
             float pitch = Vec3_PitchTo(&self->pos, eye);
             yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
             pitch = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + pitch);
-            GetSpawnPosition(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 3.0f));
+            Vec3_Set(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 3.0f));
             Vec2_RotateX(&self->vel, &self->vel, pitch);
             Vec2_RotateY(&self->vel, &self->vel, yaw);
         }
@@ -1138,7 +1138,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
                     VfxSlot_BindResourceEx(&ext->children[i]->slot, 0x5E, 0);
                     break;
                 }
-                GetSpawnPosition(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
+                Vec3_Set(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
             }
         }
         ext->clock.time = 0.0f;
@@ -1302,17 +1302,17 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x1C, 0);
         switch (self->variant) {
         case 1:
-            GetSpawnPosition(&self->slot.color, 1.0f, 1.0f, 1.0f);
+            Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
             break;
         case 2:
-            GetSpawnPosition(&self->slot.color, 1.0f, 1.0f, 0.9f);
+            Vec3_Set(&self->slot.color, 1.0f, 1.0f, 0.9f);
             break;
         case 3:
-            GetSpawnPosition(&self->slot.color, 0.7f, 0.6f, 0.3f);
+            Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
         yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->driftRing.yaw);
-        GetSpawnPosition(&dir, 0.0f, 0.0f, 1.0f);
+        Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&dir, &dir, yaw);
         c1 = dir;
         Mtx44_TransformVec3(&dir, root, &c1);
@@ -1341,7 +1341,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
             self->slot.alpha = 1.0f;
         }
         self->driftRing.fadeStep = Rand_RangeFloat(0.05f, 0.07f);
-        GetSpawnPosition(&side, 0.0f, 0.0f, 1.0f);
+        Vec3_Set(&side, 0.0f, 0.0f, 1.0f);
         c4 = side;
         Mtx44_TransformVec3(&side, root, &c4);
         Vec3_Subtract_DestFirst(&side, &side, &trans);
@@ -1408,11 +1408,11 @@ void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *self)
             VfxSlot_BindResourceEx(&self->slot, 0x85, 0);
         }
         yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->turn.yaw);
-        GetSpawnPosition(&self->offset, 0.0f, 2.0f, Rand_RangeFloat(7.0f, 9.0f));
+        Vec3_Set(&self->offset, 0.0f, 2.0f, Rand_RangeFloat(7.0f, 9.0f));
         Vec2_RotateY(&self->offset, &self->offset, yaw);
         Mtx44_TransformVec3_ByValue(&self->offset, kart, self->offset);
         Vec3_Subtract_DestFirst(&self->offset, &self->offset, &origin);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+        Vec3_Set(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
         Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-45.0f, -20.0f));
         Vec2_RotateY(&self->vel, &self->vel, yaw);
         Mtx44_TransformVec3_ByValue(&self->vel, kart, self->vel);
@@ -1475,7 +1475,7 @@ void EffectVfx86_BoostRingCenter_Tick(DrawEffect *self)
     Mtx44_Scale_Uniform(self->scale, local, local);
     Matrix4_PreMultiplyTranslation(0.0f, 2.0f, 0.0f, local, local);
     Matrix4_Multiply(root, local, root);
-    DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+    Mtx_TransposeFromMtx44(self->slot.mtx, root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
@@ -1663,13 +1663,13 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
         switch (self->flags[0]) {
         case 1:
-            GetSpawnPosition(&self->slot.color, 1.0f, 1.0f, 1.0f);
+            Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
             break;
         case 2:
-            GetSpawnPosition(&self->slot.color, 1.0f, 1.0f, 0.9f);
+            Vec3_Set(&self->slot.color, 1.0f, 1.0f, 0.9f);
             break;
         case 3:
-            GetSpawnPosition(&self->slot.color, 0.7f, 0.6f, 0.3f);
+            Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
         self->smokeSpark.grow = 1.0f;
@@ -2038,7 +2038,7 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
         Matrix4_Identity(scale);
         Mtx44_Scale_PerAxis(scale, scale, 1.0f, height * self->flame.height, 1.0f);
         Matrix4_Multiply(root, scale, root);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+        Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
 }
@@ -2061,7 +2061,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x86);
         VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 1.0f);
+        Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
         local = self->vel;
         Mtx44_TransformVec3(&self->vel, kart, &local);
@@ -2071,7 +2071,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
         self->swell.grow = 1.0f;
         self->scale = self->swell.base * self->swell.grow;
         self->swell.rate = Rand_RangeFloat(0.1f, 0.12f);
-        GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&self->offset, 0.0f, 0.0f, 0.0f);
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         self->slot.alpha -= 0.1f;
@@ -2089,7 +2089,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
         Matrix4_Identity(t);
         Mtx44_Translate(t, t, self->offset);
         Matrix4_Multiply(m, m, t);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
+        Mtx_TransposeFromMtx44(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
         break;
     }
@@ -2172,17 +2172,17 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
         yaw = Mtx44_GetYawOfPosZ(root);
         if ((int)(unsigned char)self->flags[0] == 4) {
             if (!self->flags[1]) {
-                GetSpawnPosition(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+                Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-60.0f, -45.0f));
                 Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
             } else {
-                GetSpawnPosition(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
+                Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
                 Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-45.0f, -20.0f));
                 Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
             }
         } else {
             float rel = BuildOrientationFromYaw(Vec3_ToYaw(&self->vel) - yaw);
-            GetSpawnPosition(&dir, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
+            Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-50.0f, -45.0f));
             Vec2_RotateY(&dir, &dir, rel);
             Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-15.0f, 15.0f)));
@@ -2284,7 +2284,7 @@ void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
     }
 
     self->orbit.angle = BuildOrientationFromYaw(0.13962631f + self->orbit.angle);
-    GetSpawnPosition(&self->pos, 0.0f, -2.5f, 0.0f);
+    Vec3_Set(&self->pos, 0.0f, -2.5f, 0.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->offset);
     Vec3_Scale(KartCharacterParam_GetBoostFxSizeFactor(self->driver), &self->pos, &self->pos);
     Vec2_RotateX(&self->pos, &self->pos, self->orbit.angle);
@@ -2376,7 +2376,7 @@ void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
         Matrix4_Identity(rot);
         Matrix4_PreMultiplyRotY(3.141592f, rot, rot);
         Matrix4_Multiply(root, rot, root);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+        Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
 }
@@ -2417,7 +2417,7 @@ void EffectVfx16_StarItemBurst_Tick(DrawEffect *self)
         Matrix4_Identity(local);
         Matrix4_PreMultiplyTranslation(x, y, z, local, local);
         Matrix4_Multiply(root, local, root);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+        Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
@@ -2503,13 +2503,13 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
     } else {
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 7));
     }
-    GetSpawnPosition(&pos, 0.0f, 0.0f, 1.5f * size);
+    Vec3_Set(&pos, 0.0f, 0.0f, 1.5f * size);
     Vec2_RotateY(&pos, &pos, yaw);
     c1 = pos;
     Mtx44_TransformVec3(&pos, root, &c1);
     Vec3_Subtract_DestFirst(&pos, &pos, &trans);
     Vec3_Add_DestFirst(&pos, &pos, &joint);
-    GetSpawnPosition(&dir, 0.0f, 0.0f, 1.0f);
+    Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
     Vec2_RotateX(&dir, &dir, 0.5235987f);
     Vec2_RotateY(&dir, &dir, yaw);
     c2 = dir;
@@ -2620,7 +2620,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         Matrix4_Identity(t);
         Mtx44_Scale_PerAxis(t, t, self->scale * g_kartTrailScale.x, self->scale * g_kartTrailScale.y, self->scale * g_kartTrailScale.z);
         Matrix4_Multiply(m, t, m);
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
+        Mtx_TransposeFromMtx44(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
 }
@@ -2719,7 +2719,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
     Matrix4_PreMultiplyRotY(effect->rot.y, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
-    DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
+    Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
     DrawEffect_TickTimers(effect->timers);
 }
 
@@ -2879,7 +2879,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
         DrawEffect_Free(e); return;
     }
     Mtx_TransposeToMtx44(root,KartDriver_GetKartRootMtx(e->driver));
-    GetSpawnPosition(&offset,0.0f,7.0f,0.0f);
+    Vec3_Set(&offset,0.0f,7.0f,0.0f);
     Vec3_Scale(KartCharacterParam_GetFxSizeFactor(e->driver), &offset, &offset);
     Mtx44_TransformVec3_ByValue(&world,root,offset);
     camera=&g_drawEffectCamera.eye;
@@ -2932,7 +2932,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
                 Matrix4_PreMultiplyRotZ(roll, matrix, matrix);
                 Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
                 Mtx44_Translate(matrix,matrix,e->children[4]->pos);
-                DbgScene_CopyMatrix3x4Transpose(e->children[4]->slot.mtx,matrix);
+                Mtx_TransposeFromMtx44(e->children[4]->slot.mtx,matrix);
             }
         }
     }
@@ -3016,7 +3016,7 @@ void KartFx_BoostChargeIconTick(DrawEffect *effect) {
     Matrix4_Identity(local);
     Mtx44_Scale_PerAxis(local, local, effect->origin.x, effect->origin.y, effect->origin.z);
     Matrix4_Multiply(base, local, base);
-    DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, base);
+    Mtx_TransposeFromMtx44(effect->slot.mtx, base);
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
 }
 
@@ -3027,10 +3027,10 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
     case 0:
         VfxSlot_BindResourceEx(&effect->slot, 0x8c, 0);
         effect->slot.active = 1;
-        GetSpawnPosition(&cameraOffset, 0.0f, 0.0f, 50.0f);
+        Vec3_Set(&cameraOffset, 0.0f, 0.0f, 50.0f);
         Mtx44_TransformVec3_ByValue(&cameraOffset, g_drawEffectCamera.world, cameraOffset);
         Vec3_Subtract_DestFirst(&cameraOffset, &cameraOffset, &g_drawEffectCamera.eye);
-        GetSpawnPosition(&kartOffset, 0.0f, 20.0f, 0.0f);
+        Vec3_Set(&kartOffset, 0.0f, 20.0f, 0.0f);
         Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(effect->driver));
         Mtx44_TransformVec3_ByValue(&kartOffset, matrix, kartOffset);
         Vec3_Add_DestFirst(&effect->pos, &kartOffset, &cameraOffset);
@@ -3040,7 +3040,7 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
         effect->pos.y = 1.7f * screen.y;
         effect->pos.z = 0.0f;
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-        GetSpawnPosition(&effect->vel, 0.0f, -0.1f, 0.0f);
+        Vec3_Set(&effect->vel, 0.0f, -0.1f, 0.0f);
         Vec2_RotateZ(&effect->vel, &effect->vel, effect->rot.z);
         effect->vel.y *= -1.0f;
         effect->slot.alpha = 0.0f;
@@ -3279,7 +3279,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
     Matrix4_Identity(rotation);
     Matrix4_PreMultiplyRotY(effect->rot.y, rotation, rotation);
     Matrix4_Multiply(base, rotation, base);
-    DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, base);
+    Mtx_TransposeFromMtx44(effect->slot.mtx, base);
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
     if (effect->flags[0] >= 0) SoundMgr_PlaySE_WithChannel(0x61, effect->pos, effect->flags[0]);
     DrawEffect_HideDuringCoinJump(effect, effect->driver);
@@ -3331,7 +3331,7 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
     Matrix4_PreMultiplyRotY(BuildOrientationFromYaw((float)atan2(camera.x, camera.z)), transform, transform);
     Matrix4_Multiply(base, transform, base);
     }
-    DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, base);
+    Mtx_TransposeFromMtx44(effect->slot.mtx, base);
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
     DrawEffect_TickTimers(effect->timers);
 }
@@ -3341,7 +3341,7 @@ void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
     case 0: {
         VfxSlot_BindResourceEx(&effect->slot, 0x71, 0);
         effect->slot.alpha = 1.0f;
-        GetSpawnPosition(&effect->offset, 0.0f,
+        Vec3_Set(&effect->offset, 0.0f,
             Rand_RangeFloat(5.0f, 15.0f),
             Rand_RangeFloat(10.0f, 15.0f));
         Vec2_RotateY(&effect->offset, &effect->offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
@@ -3427,7 +3427,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
 void KartFx_JumpLandPuffTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        GetSpawnPosition(&effect->offset, 0.0f, 5.0f, 6.0f);
+        Vec3_Set(&effect->offset, 0.0f, 5.0f, 6.0f);
         Vec2_RotateX(&effect->offset, &effect->offset,
             0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
         if (Rand_RangeIntMax(16) % 2) {
@@ -3465,13 +3465,13 @@ void KartFx_JumpLandPuffPieceTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
         VfxSlot_BindResourceEx(&effect->slot, 0x6D, 0);
-        GetSpawnPosition(&effect->slot.color, 0.5f, 0.5f, 0.5f);
+        Vec3_Set(&effect->slot.color, 0.5f, 0.5f, 0.5f);
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(effect->driver));
         Mtx44_TransformVec3_ByValue(&effect->pos, matrix, effect->offset);
         Mtx44_GetTranslation_ColMajor(&translation, matrix);
         Vec3_Subtract_DestFirst(&effect->offset, &effect->pos, &translation);
-        GetSpawnPosition(&effect->vel, 0.0f, 0.5f, 0.0f);
+        Vec3_Set(&effect->vel, 0.0f, 0.5f, 0.0f);
         effect->piece.grow = 0.2f;
         effect->piece.size = Rand_RangeFloat(0.8f, 1.2f);
         effect->slot.alpha = 0.3f;
@@ -3596,7 +3596,7 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
         Vec position;
         float matrix[4][4];
         Vec3_Copy(&offset, &offsets[KartCharacterParam_GetIdentityIndex(payload->driver)]);
-        GetSpawnPosition(&position, 0.0f, 0.0f, offset.z);
+        Vec3_Set(&position, 0.0f, 0.0f, offset.z);
         Vec3_Scale(effect->scale, &position, &position);
         Vec2_RotateY(&position, &position,
             BuildOrientationFromYaw(payload->turn.yaw + effect->rot.y + (&yaw.x)[childIndex]));
@@ -3667,8 +3667,8 @@ void KartFx_RingExplodeSparkTick(DrawEffect *effect) {
         case 1: VfxSlot_BindResourceEx(&effect->slot, 0x38, 0); break;
         case 2: VfxSlot_BindResourceEx(&effect->slot, 0x39, 0); break;
         }
-        GetSpawnPosition(&effect->offset, 0.0f, 0.0f, 0.0f);
-        GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 3.0f);
+        Vec3_Set(&effect->offset, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&effect->vel, 0.0f, 0.0f, 3.0f);
         Vec2_RotateX(&effect->vel, &effect->vel, -0.785398f);
         Vec2_RotateY(&effect->vel, &effect->vel, effect->rot.y);
         effect->timers[0] = 5;
@@ -3918,7 +3918,7 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
     case 2:
         switch (effect->step) {
         case DRAWEFFECT_STATE_SETUP:
-            GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.0f);
             ++effect->step;
         case DRAWEFFECT_STATE_RUN:
             effect->streamer.grow += 0.2f;
@@ -4024,7 +4024,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
         if (1.0f < e->tint.blue) e->tint.blue = 1.0f;
         {
             Vec a = { 1.0f, 0.3f, 0.5f }, b = { 1.0f, 0.8f, 0.0f }, c = { 1.0f, 1.0f, 1.0f };
-            GetSpawnPosition(&e->slot.color, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&e->slot.color, 0.0f, 0.0f, 0.0f);
             Vec3_Lerp(&e->slot.color, a, e->slot.color, e->tint.red);
             Vec3_Lerp(&e->slot.color, b, e->slot.color, e->tint.green);
             Vec3_Lerp(&e->slot.color, c, e->slot.color, e->tint.blue);
@@ -4047,7 +4047,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
         VfxSlot_BindResourceEx(&effect->slot, 2, 0);
         effect->slot.alpha = 0.3f;
         effect->flags[0] = Rand_RangeIntMax(15) % 2;
-        GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 1.0f);
+        Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateX(&effect->vel, &effect->vel, -0.785398f);
         if ((((KartDriver *)effect->driver)->itemBus->mask & 2) != 0) {
             Vec2_RotateY(&effect->vel, &effect->vel,
@@ -4254,7 +4254,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
         self->piece.alpha = 0.0f;
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         self->piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 0.2f * Rand_RangeFloat(0.5f, 1.5f));
+        Vec3_Set(&self->vel, 0.0f, 0.0f, 0.2f * Rand_RangeFloat(0.5f, 1.5f));
         Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-90.0f, 0.0f));
         Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(90.0f, 180.0f));
         if (self->variant != 0) {
@@ -4332,7 +4332,7 @@ void DrawEffect_Cb_WheelSpark_Bind4D(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x4D, 0);
         self->fadeOut.level = 1.0f;
         self->fadeOut.size = 0.25f * Rand_RangeFloat(0.5f, 1.5f);
-        GetSpawnPosition(&self->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.8f, 1.2f));
+        Vec3_Set(&self->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.8f, 1.2f));
         Vec2_RotateX(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-50.0f, -45.0f));
         Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * (180.0f + Rand_RangeFloat(-10.0f, 10.0f)));
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->driver));
@@ -4498,7 +4498,7 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
         {
             float s = sin(0.017453289f * (180.0f * self->ramp.t));
             float k = 0.6f * s + 1.0f;
-            GetSpawnPosition(&self->slot.color, k, k, k);
+            Vec3_Set(&self->slot.color, k, k, k);
         }
     }
     if (self->driver->itemBus->mask & 0x400000ULL) {
@@ -4517,7 +4517,7 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
     Mtx44_Scale_PerAxis(scale, scale, g_itemStatusScales[self->variant].x, g_itemStatusScales[self->variant].y,
                         g_itemStatusScales[self->variant].z);
     Matrix4_Multiply(root, scale, root);
-    DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+    Mtx_TransposeFromMtx44(self->slot.mtx, root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     self->scale = 1.0f;
     DrawEffect_TickTimers(self->timers);
@@ -4566,7 +4566,7 @@ void DrawEffect_Cb_MatrixSourced_Bind63(DrawEffect *self)
     }
     if (self->slot.visible) {
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
-        DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
+        Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
@@ -4667,7 +4667,7 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
             e->pos.x += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.y += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.z += Rand_RangeFloat(-1.0f, 1.0f);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.5f);
+            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.5f);
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->flags[0] = 0;
@@ -4784,7 +4784,7 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
 
     self->scale = 4.0f * KartFxParam_GetConst1p5(self->driver);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->driver));
-    GetSpawnPosition(&off, 0.0f, 5.0f, 0.0f);
+    Vec3_Set(&off, 0.0f, 5.0f, 0.0f);
     tmp = off;
     Mtx44_TransformVec3(&world, m, &tmp);
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
@@ -4811,7 +4811,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 3, 0);
         VfxSlot_ResolveJoint(&self->slot, g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->flash.t = 0.0f;
-        GetSpawnPosition(&self->offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
+        Vec3_Set(&self->offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->offset, &self->offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         self->flash.size = Rand_RangeFloat(0.5f, 1.2f);
@@ -4876,11 +4876,11 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 3, 0);
         VfxSlot_ResolveJoint(&self->slot, g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->starTrail.t = 0.0f;
-        GetSpawnPosition(&self->offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
+        Vec3_Set(&self->offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
         Vec2_RotateY(&self->offset, &self->offset, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         self->starTrail.size = Rand_RangeFloat(0.5f, 1.2f);
-        GetSpawnPosition(&self->origin, 0.0f, 0.0f, 0.0f);
+        Vec3_Set(&self->origin, 0.0f, 0.0f, 0.0f);
         self->starTrail.reach = 0.0f;
         self->state++;
     case DRAWEFFECT_STATE_RUN:

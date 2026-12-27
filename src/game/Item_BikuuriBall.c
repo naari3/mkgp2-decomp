@@ -35,7 +35,7 @@ static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -94,7 +94,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         self->velocity.y += -0.1f;
         Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-        Item_DecayVelocityScalar(self, 1.0f);
+        Item_EaseScale(self, 1.0f);
         collision = ItemCollision_Check(self);
         switch (collision) {
         case ITEMCOLL_HIT:

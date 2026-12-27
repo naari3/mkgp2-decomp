@@ -632,7 +632,7 @@ static inline float LapBonus(struct clEnemyThink *ctrl, int kart) {
     int rank = KartController_GetRenderObj(ctrl)->rank;
     lap = KartController_GetRenderObj(ctrl)->lap;
     {
-        int difference = AI_GetLapDifference(ctrl);
+        int difference = AI_GetWaypointIndex(ctrl);
         return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
     }
 }
@@ -855,7 +855,7 @@ extern "C"{
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline unsigned char AI_CheckTargetInRange_ByValue(int item, Vec3 from, Vec3 to, float heading) { return AI_CheckTargetInRange(item, &from, &to, heading); }
 #define AI_CheckTargetInRange AI_CheckTargetInRange_ByValue
-int GetCourseSectionType(int);
+int Item_GetCategory(int);
 }
 static inline void Decrement(int timer, int &result) {
     result = timer;
@@ -867,7 +867,7 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
     int laps;
     int difference;
     laps = g_totalLaps - KartController_GetRenderObj(ctrl)->lap;
-    difference = AI_GetLapDifference(ctrl);
+    difference = AI_GetWaypointIndex(ctrl);
     rank = KartController_GetRenderObj(ctrl)->rank;
     if (!AI_CheckItemSuppression(kart, laps, difference)) return;
     int hitTimer;
@@ -899,12 +899,12 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
         }
     }
     if (use) {
-        switch (GetCourseSectionType(AI_GetItemType(ctrl))) {
+        switch (Item_GetCategory(AI_GetItemType(ctrl))) {
         case 1:
         case 2:
         case 3:
         case 4:
-            AI_UseItem(ctrl, KartController_GetRenderObj(ctrl));
+            AI_SetItemTarget(ctrl, KartController_GetRenderObj(ctrl));
             return;
         case 5:
         case 6:
@@ -915,7 +915,7 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
         default:
             break;
         }
-        AI_UseItem(ctrl, target);
+        AI_SetItemTarget(ctrl, target);
     }
 }
 
@@ -1142,7 +1142,7 @@ extern "C"{
 #ifdef __MWERKS__
 extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 #endif
-extern int GetCourseSectionType(int);
+extern int Item_GetCategory(int);
 void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) {
     clEnemyThink *ctrl = Read_U32[kart];
     AIPairRecord *record = &g_aiPairRecords[kart];
@@ -1156,7 +1156,7 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
         if (decisionValue <= 0) {
             int laps = g_totalLaps - KartController_GetRenderObj(ctrl)->lap;
             int use;
-            int difference = AI_GetLapDifference(ctrl);
+            int difference = AI_GetWaypointIndex(ctrl);
             void *target;
             decisionValue = KartController_GetRenderObj(ctrl)->rank;
             use = 0;
@@ -1183,12 +1183,12 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
             }
             if (use) {
                 AIItemSlot_SetItemUse(kart, 1);
-                switch (GetCourseSectionType(AI_GetItemType(ctrl))) {
+                switch (Item_GetCategory(AI_GetItemType(ctrl))) {
                 case 1:
                 case 2:
                 case 3:
                 case 4:
-                    AI_UseItem(ctrl, KartController_GetRenderObj(ctrl));
+                    AI_SetItemTarget(ctrl, KartController_GetRenderObj(ctrl));
                     AIItemSlot_SetItemTarget(kart, KartController_GetRenderObj(ctrl)->raceSlot);
                     return;
                 case 5:
@@ -1197,7 +1197,7 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
                 case 9: break;
                 default: break;
                 }
-                AI_UseItem(ctrl, target);
+                AI_SetItemTarget(ctrl, target);
                 AIItemSlot_SetItemTarget(kart, ((KartDriver *)target)->raceSlot);
             }
         }
@@ -1316,7 +1316,7 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
         min += bonus;
         max += bonus;
         if (AIItemSlot_GetItemUse(kart) != -1) {
-            AI_UseItem(Read_U32[kart], RaceSlot_GetDriverPtr(AIItemSlot_GetItemTarget(kart)));
+            AI_SetItemTarget(Read_U32[kart], RaceSlot_GetDriverPtr(AIItemSlot_GetItemTarget(kart)));
         }
         bonus = record->speedBonus;
         min += bonus;

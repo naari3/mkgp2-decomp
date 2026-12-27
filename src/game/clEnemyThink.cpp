@@ -513,7 +513,7 @@ float AI_GetMatrixYaw(clEnemyThink *self) {
     return 0.0f;
 }
 
-unsigned int AI_GetLapDifference(const clEnemyThink *self) {
+unsigned int AI_GetWaypointIndex(const clEnemyThink *self) {
     clEnemyRunInterface *ctx = self->run.p;
     return ctx ? EnemyRun_GetWaypointIndex(ctx) : (unsigned int)-1;
 }
@@ -540,10 +540,10 @@ void AI_SetItemRestore(clEnemyThink *self, int enable) {
     }
 }
 
-void AI_UseItem(clEnemyThink *self, void *item) {
+void AI_SetItemTarget(clEnemyThink *self, void *target) {
     if (self->item.p != 0) {
         if (!self->aux.p->IsItemLocked()) {
-            self->item.p->SetTarget((unsigned int)item);
+            self->item.p->SetTarget((unsigned int)target);
         }
     }
 }

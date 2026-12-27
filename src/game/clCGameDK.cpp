@@ -496,7 +496,7 @@ int clCGameDK::Update()
         RenderObj_UseItem(car->GetDriver(), 0, 0);
         NkGetRender(this)->itemResult = -1;
     }
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     this->input->UpdateAndCullZones_Timed();
     water->Update();

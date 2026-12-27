@@ -48,7 +48,6 @@ extern "C" {
 #include "game/SpritePairOwner.h"
 extern "C" {
 #include "game/TimerDisp.h"
-#include "game/clFloatCntScheduler.h"
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
 #include "game/ContinueScene.h"

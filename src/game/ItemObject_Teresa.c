@@ -53,14 +53,14 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &jpos);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->flags[0] = 1;
             e->flags[1] = 2;
             e->flags[2] = 1;
             e->driver = sub->target;
-            GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
+            Vec3_Set(&e->offset, 1.0f, 1.0f, 1.0f);
             e->flags[3] = 1;
         }
     }
@@ -81,7 +81,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
@@ -164,7 +164,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     if (sub->target != 0) {
         Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(sub->target, 13));
         Mtx44_GetTranslation_ColMajor(&trans, root);
-        GetSpawnPosition(&target, 0.0f, 0.0f, -0.1f);
+        Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         local = target;
         Mtx44_TransformVec3(&target, root, &local);
         sub->u14.groundY += 0.05f;
@@ -180,7 +180,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
         }
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_HorizontalYawTo(&self->position, &trans), 0.785398f);
     }
-    Item_DecayVelocityScalar(self, 0.6f * KartFxParam_GetConst1p5(sub->target));
+    Item_EaseScale(self, 0.6f * KartFxParam_GetConst1p5(sub->target));
 }
 
 /* ItemObject_Teresa_GrabAndArc_Sub (0x800E40C8): Teresa (Boo) item held in
@@ -207,7 +207,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     Vec3_Scale(0.9f, &self->velocity, &self->velocity);
     if (sub->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);
@@ -283,7 +283,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
         }
 
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_DecayVelocityScalar(self, 1.0f);
+        Item_EaseScale(self, 1.0f);
         switch (ItemCollision_Check(self)) {
         case ITEMCOLL_HIT:
             alias = ItemAlias_HitRemapLookup(self->kind);

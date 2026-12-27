@@ -187,7 +187,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w)
     if (self->mode != ITEM_REACT_TIMEOUT) {
         self->velocity.y += -0.1f;
     }
-    Item_DecayVelocityScalar(self, 4.5f);
+    Item_EaseScale(self, 4.5f);
 }
 
 static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
@@ -268,7 +268,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         case ITEM_STEP_RUN:
             self->velocity.y += -0.1f;
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-            Item_DecayVelocityScalar(self, 4.5f);
+            Item_EaseScale(self, 4.5f);
             kicked = 0;
             if (self->hitState == ITEMHIT_HIT) {
                 kicked = 1;
@@ -352,7 +352,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, 0.052359864f);
         p2 = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
         self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, 0.052359864f);
-        Item_DecayVelocityScalar(self, 4.5f);
+        Item_EaseScale(self, 4.5f);
         switch (hit = ItemCollision_Check(self)) {
         case 0:
             break;
@@ -437,7 +437,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
                 w->hand->hitState = ITEMHIT_OFF;
             }
             Item_FreeAndClear(&w->hand);
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
         }
         break;
     }
@@ -451,7 +451,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
 
 #include "game/ItemAlias.h"
 #include "game/byvalue/Mtx44_Translate.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/ItemDispose.h"
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -538,7 +538,7 @@ void PakkunFlowerItem_Tick(ItemObject *self)
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
     SpriteSlot_TickAnim(&self->sprite);
     if (w->hand != 0) {

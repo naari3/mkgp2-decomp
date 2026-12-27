@@ -41,7 +41,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             self->velocity.y += (-0.6f);
             break;
         case 2:
-            Item_DecayVelocityScalar(self, 1.0f);
+            Item_EaseScale(self, 1.0f);
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
@@ -100,7 +100,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
@@ -125,7 +125,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         } else {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;

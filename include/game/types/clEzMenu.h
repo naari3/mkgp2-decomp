@@ -83,6 +83,6 @@ void DebugHook_Flush();
 void DebugHook_SetPhase(int);
 void TPLHolder_dtor(void *, int);
 #include "game/G2DLoad.h"
-void GX_BeginDraw();
+void G2D_End();
 }
 #endif

@@ -4,7 +4,7 @@
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -40,7 +40,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f,
+            Vec3_Set(&e->vel, 0.0f, 0.0f,
                              0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
@@ -48,7 +48,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
             e->flags[1] = 3;
             e->flags[2] = 0;
             e->driver = sub->target;
-            GetSpawnPosition(&e->offset, 0.7f, 0.7f, 0.7f);
+            Vec3_Set(&e->offset, 0.7f, 0.7f, 0.7f);
             e->flags[3] = 1;
         }
     }
@@ -79,7 +79,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *startProbe
         self->position.y = self->position.y + (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -91,7 +91,7 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -118,7 +118,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_AccelForClass(self, 17.0f, 22.0f);
     RaceVoice_OnItemMove(&self->position.x);
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:
@@ -200,12 +200,12 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
-                GetSpawnPosition(&e->vel, 0.0f, 0.0f, 1.0f);
+                Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
                 Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 e->flags[1] = 1;
                 e->driver = sub->driver;
-                GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
+                Vec3_Set(&e->offset, 1.0f, 1.0f, 1.0f);
             }
         }
         Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
@@ -310,7 +310,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
         Matrix4_PreMultiplyRotY(self->rotation.y, m.m, m.m);
         tp = self->position;
         Mtx44_Translate(m.m, m.m, &tp);
-        DbgScene_CopyMatrix3x4Transpose(&m34, m.m);
+        Mtx_TransposeFromMtx44(&m34, m.m);
         VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, &m34);
     }
     ItemObject_TickTimers(sub->timers);

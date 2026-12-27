@@ -43,7 +43,7 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
         Item_Finish(self);
     }
@@ -121,7 +121,7 @@ void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
         self->sprite.animated = 0;
     } else {
@@ -250,7 +250,7 @@ void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub)
             break;
         }
 
-        Item_DecayVelocityScalar(self, 1.0f);
+        Item_EaseScale(self, 1.0f);
         res = ItemCollision_Check(self);
         switch (res) {
         case ITEMCOLL_HIT:
@@ -406,7 +406,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
             return;
         }
     }
-    Item_DecayVelocityScalar(self, 1.0f);
+    Item_EaseScale(self, 1.0f);
     if (self->mode == 5) {
         return;
     }
@@ -480,7 +480,7 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         for (i = 0; i < 2; i++) {
-            SpriteSlot_Container_Free(sub->children[i]);
+            ItemObject_FreeToPool(sub->children[i]);
             sub->children[i] = 0;
         }
         Item_Dispose(self);
@@ -523,7 +523,7 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
                 Matrix4_Identity(s44);
                 Mtx44_Scale_Uniform(s, s44, s44);
                 Matrix4_Multiply(s44, s44, m);
-                DbgScene_CopyMatrix3x4Transpose(sub->children[i]->sprite.matrix, s44);
+                Mtx_TransposeFromMtx44(sub->children[i]->sprite.matrix, s44);
                 Vec3_Copy(&sub->children[i]->position, &self->position);
                 sub->children[i]->scale = self->scale;
                 sub->children[i]->sprite.alpha = self->sprite.alpha;

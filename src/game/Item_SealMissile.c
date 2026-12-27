@@ -66,9 +66,9 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
     } else {
-        Item_DecayVelocityScalar(self, 1.5f);
+        Item_EaseScale(self, 1.5f);
     }
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
@@ -144,7 +144,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             JointByName_GetWorldPosition(&pts[i], &self->sprite, names[i]);
             pts[i].y = pts[i].y - 3.0f * self->scale;
         }
-        GetSpawnPosition(&fwd, 0.0f, 0.0f, -1.0f);
+        Vec3_Set(&fwd, 0.0f, 0.0f, -1.0f);
         Vec2_RotateX(&fwd, &fwd, self->rotation.x);
         Vec2_RotateY(&fwd, &fwd, self->rotation.y);
         Vec3_Add_DestFirst(&fwd, &self->position, &fwd);
@@ -264,7 +264,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         Matrix4_PreMultiplyRotX(self->rotation.x, m2, m2);
         Matrix4_PreMultiplyRotY(self->rotation.y, m2, m2);
         Mtx44_Translate(m2, m2, self->position);
-        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m2);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m2);
         SpriteSlot_TickAnim(&self->sprite);
         if (w->timers[2] == 0) {
             if (w->target->itemBus->mask & 0x10000) {
@@ -297,7 +297,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             self->sprite.animated = 1;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             self->sprite.flags = 0;
-            GetSpawnPosition(&self->velocity, 0.0f, 3.5f, 0.2f);
+            Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             Item_StartSpriteAnim(self, 4);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null2_joint", JOBJ_HIDDEN, 0);
@@ -322,7 +322,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, 0.8f * KartFxParam_GetConst1p5(w->target));
+    Item_EaseScale(self, 0.8f * KartFxParam_GetConst1p5(w->target));
 }
 
 
@@ -373,11 +373,11 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         } else {
             self->sprite.animated = 1;
         }
-        GetSpawnPosition(&probe, 0.0f, -3.0f, -10.0f);
+        Vec3_Set(&probe, 0.0f, -3.0f, -10.0f);
         Vec2_RotateX(&probe, &probe, self->rotation.x);
         Vec2_RotateY(&probe, &probe, self->rotation.y);
         Vec3_Add_DestFirst(&probe, &self->position, &probe);
-        GetSpawnPosition(&fwd, 0.0f, 0.0f, -1.0f);
+        Vec3_Set(&fwd, 0.0f, 0.0f, -1.0f);
         Vec2_RotateX(&fwd, &fwd, self->rotation.x);
         Vec2_RotateY(&fwd, &fwd, self->rotation.y);
         Vec3_Add_DestFirst(&fwd, &self->position, &fwd);
@@ -481,7 +481,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            GetSpawnPosition(&self->velocity, 0.0f, 3.5f, 0.2f);
+            Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             Item_StartSpriteAnim(self, 4);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_kase_joint", JOBJ_HIDDEN, 0);
@@ -506,7 +506,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f * KartFxParam_GetConst1p5(w->target));
+    Item_EaseScale(self, 2.0f * KartFxParam_GetConst1p5(w->target));
 }
 
 /* Item_SealMissile_BounceSettle (0x801022E0): bounce-off/settle motion of a dropped item.
@@ -580,9 +580,9 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
     } else {
-        Item_DecayVelocityScalar(self, 1.5f);
+        Item_EaseScale(self, 1.5f);
     }
 }
 
@@ -659,9 +659,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         self->rotation.x = Vec3_ToPitch(&self->velocity);
         if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-            Item_DecayVelocityScalar(self, 2.0f);
+            Item_EaseScale(self, 2.0f);
         } else {
-            Item_DecayVelocityScalar(self, 1.5f);
+            Item_EaseScale(self, 1.5f);
         }
         switch (ItemCollision_Check(self)) {
         case ITEMCOLL_HIT:

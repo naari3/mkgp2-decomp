@@ -269,7 +269,7 @@ void Vec3_Copy(float *dst, const float *src) {
     dst[2] = src[2];
 }
 
-void GetSpawnPosition(float *dst, float x, float y, float z) {
+void Vec3_Set(float *dst, float x, float y, float z) {
     dst[0] = x;
     dst[1] = y;
     dst[2] = z;
@@ -868,7 +868,7 @@ void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4])
     Mtx_TransposeToMtx44_Inline(dst, src);
 }
 
-void DbgScene_CopyMatrix3x4Transpose(float dst[3][4], float src[4][4])
+void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4])
 {
     dst[0][0] = src[0][0];
     dst[1][0] = src[0][1];

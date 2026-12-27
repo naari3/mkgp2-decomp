@@ -47,7 +47,7 @@ static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
     default:
         break;
     }
-    Item_DecayVelocityScalar(item, 3.0f);
+    Item_EaseScale(item, 3.0f);
     if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(item);
     }
@@ -147,7 +147,7 @@ void TaraiItem_Tick_HeldAndHoming_393A(ItemObject *item, ItemWorkCommon *state)
                 return;
             }
         }
-        Item_DecayVelocityScalar(item, 3.0f * KartFxParam_GetConst1p5(state->target));
+        Item_EaseScale(item, 3.0f * KartFxParam_GetConst1p5(state->target));
         break;
     case 2:
         switch (item->subStep) {
@@ -171,7 +171,7 @@ void TaraiItem_Tick_HeldAndHoming_393A(ItemObject *item, ItemWorkCommon *state)
         state->anchor.y += state->u14.groundY;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
         item->rotation.x = BuildOrientationFromYaw(0.05235986411571503f + item->rotation.x);
-        Item_DecayVelocityScalar(item, 3.0f * KartFxParam_GetConst1p5(state->target));
+        Item_EaseScale(item, 3.0f * KartFxParam_GetConst1p5(state->target));
         break;
     case 3:
         switch (item->subStep) {
@@ -268,7 +268,7 @@ void TaraiItem_TickActive_393A(ItemObject *item, ItemWorkCommon *state)
         item->rotation.y = BuildOrientationFromYaw(0.34906578f + item->rotation.y);
         state->u18.lift = BuildOrientationFromYaw(0.5235987f + state->u18.lift);
         item->rotation.x = 0.26179934f * (float)sin(state->u18.lift);
-        Item_DecayVelocityScalar(item, 3.0f);
+        Item_EaseScale(item, 3.0f);
         {
             Vec pos = item->position;
             state->target = FindNearestDriverWithinConeAndRadius(&pos, state->driver, 0,
@@ -344,7 +344,7 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
         }
     }
     if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
-    Item_DecayVelocityScalar(item, 3.0f);
+    Item_EaseScale(item, 3.0f);
 }
 
 void TaraiItem_Dispatch_393A(ItemObject *item)

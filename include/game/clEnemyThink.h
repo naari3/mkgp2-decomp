@@ -13,7 +13,7 @@ extern "C" {
 
 int AI_GetCollidedObject(struct clEnemyThink *);
 int AI_GetItemType(struct clEnemyThink *);
-int AI_GetLapDifference(struct clEnemyThink *);
+int AI_GetWaypointIndex(struct clEnemyThink *);
 float AI_GetMatrixYaw(struct clEnemyThink *);
 int AI_GetPathId(clEnemyThink *);
 void *AI_GetPosition(struct clEnemyThink *self);
@@ -30,7 +30,7 @@ void AI_SetItemRestore(struct clEnemyThink *kart, int v);
 void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
 void AI_SetPosition(struct clEnemyThink *self, float *pos);
 void AI_SetYaw(struct clEnemyThink *kart, float v);
-void AI_UseItem(struct clEnemyThink *, void *);
+void AI_SetItemTarget(struct clEnemyThink *, void *);
 KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
 void KartController_TimedUpdate(struct clEnemyThink *kart);

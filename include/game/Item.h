@@ -52,10 +52,10 @@ int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, Vec *outHit
 #ifndef ITEM_VECS_BY_VALUE /* set by a unit that declares these two with the vectors by value */
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, const Vec *position, const Vec *direction);
 #endif
-void Item_DecayVelocityScalar(struct ItemObject *self, float k);
+void Item_EaseScale(struct ItemObject *self, float k);
 void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, struct KartDriver *driver);
 void ItemObject_TargetFirstHomingMatch(struct ItemObject *self, void *target);
-float KartCharacterParam_GetKinopioBoostBonus(const struct KartDriver *self);
+float KartCharacterParam_GetHeldItemScale(const struct KartDriver *self);
 void ItemHitRegistry_PruneStale(void);
 void ItemHitRegistry_Reset(void);
 void KartDriver_GrantItemIfBounded(struct KartDriver *kart, int id, unsigned char force);

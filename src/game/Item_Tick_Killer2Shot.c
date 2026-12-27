@@ -226,7 +226,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         DrawEffect_FreeAndClear(&sub->fx);
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_Move(self);

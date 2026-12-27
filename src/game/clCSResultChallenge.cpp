@@ -24,7 +24,7 @@ struct HudResSet;
 /* TOP-END */
 
 extern "C" {
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
@@ -231,7 +231,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     for (i = 0; i < 11; i++) {
         HudRes_FillColors(&res[i], 0xFFFFFF00);
     }
-    texts[0].SetTexture(GetTextureByIdAndLang(0x8A, -1));
+    texts[0].SetTexture(GetLangText(0x8A, -1));
     texts[0].SetPos(80.0f, 380.0f);
     if (idx == 1 || idx == 6) {
         skipCheck = 0;
@@ -251,8 +251,8 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         int len1, len2, n, m, total;
         float x0, x;
         skipCheck = 1;
-        len1 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
-        len2 = strlen(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
+        len1 = strlen(GetLangText(g_challengeCupTexIds[idx - 1].a, -1));
+        len2 = strlen(GetLangText(g_challengeCupTexIds[idx - 1].b, -1));
         n = 1;
         if (score / 10 > 0) n = 2;
         if (score / 100 > 0) n = 3;
@@ -276,8 +276,8 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
             x += (float)m * w / (float)n;
         }
         texts[2].SetPos(x, 330.0f);
-        texts[1].SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
-        texts[2].SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
+        texts[1].SetTexture(GetLangText(g_challengeCupTexIds[idx - 1].a, -1));
+        texts[2].SetTexture(GetLangText(g_challengeCupTexIds[idx - 1].b, -1));
     }
     if (isEnglishVersion() == 1) {
         texts[0].advance = -4.0f;
@@ -558,13 +558,13 @@ extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D2);
     TextManager tm;
     tm.font = 1;
-    tm.SetTexture(GetTextureByIdAndLang(0x8A, -1));
+    tm.SetTexture(GetLangText(0x8A, -1));
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
     if (idx != 9 && idx != 6) {
-        tm.SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
+        tm.SetTexture(GetLangText(g_challengeCupTexIds[idx - 1].a, -1));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
+        tm.SetTexture(GetLangText(g_challengeCupTexIds[idx - 1].b, -1));
         TexMgr_Apply(&tm);
     }
 }

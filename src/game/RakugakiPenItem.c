@@ -42,7 +42,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
         if (effect != 0) {
             effect->variant = 2;
             Vec3_Copy(&effect->pos, &item->position);
-            GetSpawnPosition(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec3_Set(&velocity, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             switch (signedKind) {
             case 0:
             case 3:
@@ -54,7 +54,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
                 Vec2_RotateY(&velocity, &velocity, BuildOrientationFromYaw(yaw + 0.017453289f * Rand_RangeFloat(90.0f, 270.0f)));
                 break;
             case 2:
-                GetSpawnPosition(&velocity, 0.0f, 0.0f, 0.0f);
+                Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
                 break;
             }
             Vec3_Copy(&effect->vel, &velocity);
@@ -116,7 +116,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
     if (item->rotation.x < -1.570796f) {
         item->rotation.x = -1.570796f;
     }
-    Item_DecayVelocityScalar(item, 1.0f);
+    Item_EaseScale(item, 1.0f);
 }
 
 static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
@@ -128,7 +128,7 @@ static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(item, 1.0f);
+    Item_EaseScale(item, 1.0f);
     if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.5235987f, 0.26179934f)) {
         Item_Finish(item);
     }
@@ -226,7 +226,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, 15));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y = BuildOrientationFromYaw(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
-        Item_DecayVelocityScalar(item, 0.8f * KartFxParam_GetConst1p5(work->target));
+        Item_EaseScale(item, 0.8f * KartFxParam_GetConst1p5(work->target));
         if (item->subStep == 3 && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timers[1] = 10;
@@ -242,7 +242,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(work->target));
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &root);
-            GetSpawnPosition(&work->vel, 0.0f, 2.0f, 0.0f);
+            Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
             item->step = 2;
             item->subStep = 0;
             return;
@@ -315,7 +315,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     case 9: item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x); break;
     case 5: item->rotation.x = Vec3_ToPitch(&item->velocity); break;
     }
-    Item_DecayVelocityScalar(item, 1.0f);
+    Item_EaseScale(item, 1.0f);
     if (FinalLapCoinJump_CheckActiveForObject(work->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
 }
@@ -396,7 +396,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         JointByName_GetWorldPosition(&joint, &item->sprite, "item_center_joint");
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
         item->rotation.x = Vec3_ToPitch(&item->velocity);
-        Item_DecayVelocityScalar(item, 1.0f);
+        Item_EaseScale(item, 1.0f);
         switch (ItemCollision_Check(item)) {
         case ITEMCOLL_HIT: {
             short alias = ItemAlias_HitRemapLookup(item->kind);
@@ -462,7 +462,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             effect = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
-                GetSpawnPosition(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
+                Vec3_Set(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
             }
             Item_React(item, ITEM_REACT_WALL);
             return;

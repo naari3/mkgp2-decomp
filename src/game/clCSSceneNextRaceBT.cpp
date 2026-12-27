@@ -232,7 +232,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     waiter = new clCSPartsContPlayerBT;
     waiter->SetLayer(1);
     panel = new FlowPanel;
-    clFlowKart_SetupTextLayout(panel, FLOWMSG_PICTURE_18CF);
+    FlowPanel_SetLayout(panel, FLOWMSG_PICTURE_18CF);
     panel->SetPos(320.0f, 180.0f);
     panel->autoClose = 0;
     panel->SetLayer(1);
@@ -245,7 +245,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     text = new TextSprite;
     text->font = 1;
     ((TextManager *)text)
-        ->SetTexture(GetTextureByIdAndLang(
+        ->SetTexture(GetLangText(
             0x74, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->tm()->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);

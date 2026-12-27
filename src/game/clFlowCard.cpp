@@ -73,7 +73,7 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 #include "game/FlowPanel.h"
 
 #include "game/ContinueScene.h"
@@ -121,7 +121,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         t.advance = -2.0f;                                       \
         t.color = 0xFFFFFFFF;                                           \
         t.SetPos(320.0f, 240.0f);                    \
-        t.SetTexture(GetTextureByIdAndLang(0x99, -1));         \
+        t.SetTexture(GetLangText(0x99, -1));         \
         t.ApplyAlign();                                                \
         TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
         t.SetPos(320.0f, 270.0f);                    \
@@ -167,7 +167,7 @@ struct CardEntry {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetTextureByIdAndLang(tex, -1);
+        errTex = GetLangText(tex, -1);
         state = STATE_ERROR;
     }
 };
@@ -207,7 +207,7 @@ struct CardBuy {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetTextureByIdAndLang(tex, -1);
+        errTex = GetLangText(tex, -1);
         state = STATE_ERROR;
     }
 };
@@ -273,7 +273,7 @@ struct CoinWait {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetTextureByIdAndLang(tex, -1);
+        errTex = GetLangText(tex, -1);
         state = STATE_ERROR;
     }
 };
@@ -324,7 +324,7 @@ struct CardRead {
     bool IsDone() { return state == STATE_DONE ? true : false; }
     void SetError(int code, int tex) {
         errCode = code;
-        errTex = GetTextureByIdAndLang(tex, -1);
+        errTex = GetLangText(tex, -1);
         state = STATE_ERROR;
     }
     void Eject(int text) {
@@ -332,7 +332,7 @@ struct CardRead {
         if (msg->state == FlowPanel::STATE_CLOSED) {
             msg.p->Close();
         }
-        clFlowKart_SetupTextLayout(msg.p, text);
+        FlowPanel_SetLayout(msg.p, text);
         card_eject_init();
     }
 };

@@ -81,7 +81,7 @@ extern unsigned int __vt__7clCGame[];
 extern "C" {
 #endif
 
-void *MiniGame_CreateByCourseid(void);
+void *MiniGame_CreateByCupId(void);
 
 #ifdef __cplusplus
 }

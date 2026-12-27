@@ -67,7 +67,7 @@ void clCSSceneNextRaceGP::Update() {
         if (time >= 30.0f) {
             time = 0.0f;
             state = STATE_MESSAGE;
-            clFlowKart_SetupTextLayout(panel, FLOWMSG_PICTURE_18D1);
+            FlowPanel_SetLayout(panel, FLOWMSG_PICTURE_18D1);
         }
         break;
     case STATE_MESSAGE:

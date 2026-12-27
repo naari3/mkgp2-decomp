@@ -25,7 +25,7 @@ typedef float Mtx[3][4];
 extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 #include "game/CourseTables.h"
 }
 
@@ -296,7 +296,7 @@ clCSPartsConquer::clCSPartsConquer() {
     tm.advance = -3.0f;
     tm.color = 0xE0E02000;
     tm.SetPos(320.0f, 326.0f);
-    tm.SetTexture(GetTextureByIdAndLang(0x5C, -1), Cup_GetName(g_cupId, -1));
+    tm.SetTexture(GetLangText(0x5C, -1), Cup_GetName(g_cupId, -1));
     tm.ApplyAlign();
     bgmStarted = 0;
 }

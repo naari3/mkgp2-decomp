@@ -208,9 +208,9 @@ clEzMenu::~clEzMenu() {
 void clEzMenu::Update() { PMF_CALL(this, clEzMenu_data_804E5050[state % STATE_COUNT])(); }
 
 void clEzMenu::Draw() {
-    GX_EndDraw(0);
+    G2D_Begin(0);
     PMF_CALL(this, clEzMenu_data_804E51A0[state % STATE_COUNT])();
-    GX_BeginDraw();
+    G2D_End();
 }
 
 void clEzMenu::TickTitleFadeIn() {

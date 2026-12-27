@@ -9,8 +9,8 @@
 extern "C" {
 #endif
 
-void GX_BeginDraw(void);
-void GX_EndDraw(unsigned int mode);
+void G2D_End(void);
+void G2D_Begin(unsigned int mode);
 
 #ifdef __cplusplus
 }

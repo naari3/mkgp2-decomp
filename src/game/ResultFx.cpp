@@ -4,7 +4,7 @@ extern "C" {
 #include "game/SpriteAnimParamBlock.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/MiniGame.h"
 #include "game/GameIds.h"
@@ -114,13 +114,13 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x1CDA);
     {
         TextManager tm;
-        tm.SetTexture(GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
+        tm.SetTexture(GetLangText(0x55, -1), Cup_GetName(cup, -1));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetTextureByIdAndLang(0x56, -1));
+        tm.SetTexture(GetLangText(0x56, -1));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetTextureByIdAndLang(0x57, -1));
+        tm.SetTexture(GetLangText(0x57, -1));
         TexMgr_Apply(&tm);
-        tm.SetTexture(GetTextureByIdAndLang(0x58, -1));
+        tm.SetTexture(GetLangText(0x58, -1));
         TexMgr_Apply(&tm);
     }
 }
@@ -285,7 +285,7 @@ void clCSPartsChallenge::DrawTitle(float a) {
     ctx = TextRenderer_GetInstance();
     TextManager tm;
     tm.SetAlign(1);
-    tm.SetTexture(GetTextureByIdAndLang(0x55, -1), Cup_GetName(cup, -1));
+    tm.SetTexture(GetLangText(0x55, -1), Cup_GetName(cup, -1));
     tm.advance = -2.0f;
     tm.SetPos(320.0f, 340.0f);
     alpha = (int)(255.0f * a);
@@ -298,46 +298,46 @@ void clCSPartsChallenge::DrawTitle(float a) {
     tm.font = 1;
     tm.advance = -3.0f;
     if (isEnglishVersion() == 0) {
-        sprintf(buf, "%s%s%s", GetTextureByIdAndLang(0x56, -1), GetTextureByIdAndLang(0x57, -1),
-                GetTextureByIdAndLang(0x58, -1));
+        sprintf(buf, "%s%s%s", GetLangText(0x56, -1), GetLangText(0x57, -1),
+                GetLangText(0x58, -1));
         len = strlen(buf);
         x = 320.0f - 10.5f * (0.5f * (len - 1));
         tm.SetPos(x, 377.0f);
-        tm.SetTexture(GetTextureByIdAndLang(0x56, -1));
+        tm.SetTexture(GetLangText(0x56, -1));
         tm.color = color;
         TextRenderer_Draw(ctx, &tm, obj);
-        len = strlen(GetTextureByIdAndLang(0x56, -1));
+        len = strlen(GetLangText(0x56, -1));
         x += 10.5f * len;
         tm.SetPos(x, 377.0f);
-        tm.SetTexture(GetTextureByIdAndLang(0x57, -1));
+        tm.SetTexture(GetLangText(0x57, -1));
         tm.color = alpha | 0xE0E02000;
         TextRenderer_Draw(ctx, &tm, obj);
-        len = strlen(GetTextureByIdAndLang(0x57, -1));
+        len = strlen(GetLangText(0x57, -1));
         x += 10.5f * len;
         tm.SetPos(x, 377.0f);
-        tm.SetTexture(GetTextureByIdAndLang(0x58, -1));
+        tm.SetTexture(GetLangText(0x58, -1));
         tm.color = color;
         TextRenderer_Draw(ctx, &tm, obj);
     } else {
         tm.SetPos(320.0f, 370.0f);
-        tm.SetTexture(GetTextureByIdAndLang(0x59, -1));
+        tm.SetTexture(GetLangText(0x59, -1));
         tm.color = color;
         tm.SetAlign(1);
         tm.ApplyAlign();
         TextRenderer_Draw(ctx, &tm, obj);
         tm.SetAlign(0);
-        sprintf(buf, "%s%s", GetTextureByIdAndLang(0x5A, -1), GetTextureByIdAndLang(0x5B, -1));
+        sprintf(buf, "%s%s", GetLangText(0x5A, -1), GetLangText(0x5B, -1));
         len = strlen(buf);
         x = 320.0f - 15.5f * (0.5f * (len - 1));
         tm.SetPos(x, 400.0f);
-        tm.SetTexture(GetTextureByIdAndLang(0x5A, -1));
+        tm.SetTexture(GetLangText(0x5A, -1));
         tm.color = color;
         tm.ApplyAlign();
         TextRenderer_Draw(ctx, &tm, obj);
-        len = strlen(GetTextureByIdAndLang(0x5A, -1));
+        len = strlen(GetLangText(0x5A, -1));
         x += 15.5f * len;
         tm.SetPos(x, 400.0f);
-        tm.SetTexture(GetTextureByIdAndLang(0x5B, -1));
+        tm.SetTexture(GetLangText(0x5B, -1));
         tm.color = alpha | 0xE0E02000;
         TextRenderer_Draw(ctx, &tm, obj);
     }

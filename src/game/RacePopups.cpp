@@ -7,7 +7,6 @@
 
 extern "C" {
 #include "game/SpriteHandle.h"
-#include "game/clFloatCntScheduler.h"
 }
 
 #include "game/types/clYTaskInterface.h"

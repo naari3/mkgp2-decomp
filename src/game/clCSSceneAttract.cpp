@@ -284,7 +284,7 @@ struct CourseModeInfo {
 };
 
 /* One attract-screen sprite: texture file index, then its rectangle on
- * that texture in pixels. SpriteTex_SetRect takes the four floats from &x. */
+ * that texture in pixels. G2DSprite::SetRect takes the four floats from &x. */
 struct SprEntry {
     unsigned int key;
     float x;
@@ -598,8 +598,8 @@ static inline void *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key
 
 
 extern "C" void TPLHolder_dtor(void *obj, int flag);
-extern "C" void GX_EndDraw(int mode);
-extern "C" void GX_BeginDraw(void);
+extern "C" void G2D_Begin(int mode);
+extern "C" void G2D_End(void);
 
 /* The attract parts' resources: scene objects and sprite textures cached
  * by key, and two layers of sprite draws queued for the frame. */
@@ -620,12 +620,12 @@ public:
         if (layer < 2 && layers[layer].size() != 0) {
             std::list<SprInst>::iterator e;
             std::list<SprInst>::iterator n;
-            GX_EndDraw(0);
+            G2D_Begin(0);
             e = layers[layer].end();
             for (n = layers[layer].begin(); n != e; ++n) {
                 ((TPLHolder *)n->res)->DrawAtZ((G2DSprite *)&n->d, -1.0f);
             }
-            GX_BeginDraw();
+            G2D_End();
             layers[layer].clear();
         }
     }

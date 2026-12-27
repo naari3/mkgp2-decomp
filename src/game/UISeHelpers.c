@@ -25,7 +25,7 @@ void UI_PlaySeToggle(int flag) {
     }
 }
 
-void UI_PlaySeClSound4D(void) { ClSound_Stop(0x4D); }
+void UI_StopSeDecide(void) { ClSound_Stop(0x4D); }
 
 void UI_PlaySeDecide(void) { SoundMgr_Play(0x4D); }
 

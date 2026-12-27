@@ -9,7 +9,7 @@ inline TextManager::~TextManager() {}
 extern "C" {
 #include "game/CardSetupFlowDraw.h"
 #include "game/SpriteHandle.h"
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 }
 /* Shows a control at full size. An ordinary function in front of DrawError:
  * its 1.0 is numbered ahead of DrawError's literals, as in the target;
@@ -36,11 +36,11 @@ void clRsCardT1::DrawError() {
     text.advance = -2.0f;
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
-    text.SetTexture(GetTextureByIdAndLang(153, -1));
+    text.SetTexture(GetLangText(153, -1));
     text.ApplyAlign();
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
     text.SetPos(320.0f, 270.0f);
-    text.SetTexture(GetTextureByIdAndLang(g_printErrorCaptions[error].texture, -1));
+    text.SetTexture(GetLangText(g_printErrorCaptions[error].texture, -1));
     text.ApplyAlign();
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
     text.SetPos(320.0f, 300.0f);
@@ -97,14 +97,14 @@ void clRsCardT1::CheckErrors() {
     case CARDCMD_PRINT:
         if (kart->layout != FLOWMSG_SAVING) {
             kart->Close();
-            clFlowKart_SetupTextLayout(kart.get(), FLOWMSG_SAVING);
+            FlowPanel_SetLayout(kart.get(), FLOWMSG_SAVING);
         }
         break;
     case CARDCMD_EJECT_START:
     case CARDCMD_EJECT:
         if (kart->layout != FLOWMSG_TAKE_CARD) {
             kart->Close();
-            clFlowKart_SetupTextLayout(kart.get(), FLOWMSG_TAKE_CARD);
+            FlowPanel_SetLayout(kart.get(), FLOWMSG_TAKE_CARD);
         }
         break;
     }

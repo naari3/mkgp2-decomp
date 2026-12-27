@@ -76,12 +76,12 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     Vec velocity;
     effect->variant=1;
     Vec3_Copy(&effect->pos,&item->position);
-    GetSpawnPosition(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
+    Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
     if(kind==0) {
         Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
         Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
     } else if(kind==1) {
-        GetSpawnPosition(&velocity,0.0f,0.0f,0.0f);
+        Vec3_Set(&velocity,0.0f,0.0f,0.0f);
     } else if(kind==2) {
         Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
         Vec2_RotateY(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(90.0f,270.0f)+angle));
@@ -131,7 +131,7 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     context->u18.spin *= 0.8f;
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 1.570796f, 0.17453289f);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, context->u14.angle, context->u18.spin);
-    Item_DecayVelocityScalar(item, 2.0f);
+    Item_EaseScale(item, 2.0f);
 }
 
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
@@ -143,7 +143,7 @@ static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
         break;
     case ITEM_STEP_RUN: break;
     }
-    Item_DecayVelocityScalar(item, 2.0f);
+    Item_EaseScale(item, 2.0f);
     if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f))
         Item_Finish(item);
 }
@@ -204,7 +204,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
             return;
         }
     }
-    Item_DecayVelocityScalar(item, KartFxParam_GetConst1p5(context->target));
+    Item_EaseScale(item, KartFxParam_GetConst1p5(context->target));
     Mtx44_TransformVec3(&item->position, world.m, context->anchor);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
@@ -277,7 +277,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     default:
         break;
     }
-    Item_DecayVelocityScalar(item, 2.0f);
+    Item_EaseScale(item, 2.0f);
     if (FinalLapCoinJump_CheckActiveForObject(context->target))
         item->sprite.animated = 0;
     else
@@ -323,7 +323,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 item->sprite.animated=1;
                 context->launch=0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite,0);
-                SpriteSlot_Container_Free(context->child);
+                ItemObject_FreeToPool(context->child);
                 context->child=0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, item, 0);
                 ++item->step;
@@ -331,7 +331,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 break;
             case 2:
                 context->launch=0;
-                SpriteSlot_Container_Free(context->child);
+                ItemObject_FreeToPool(context->child);
                 context->child=0;
                 Item_Finish(item);
                 break;
@@ -365,7 +365,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             Item_HomingScanAndSteer(item,&item->rotation.y,1);
             break;
         }
-        Item_DecayVelocityScalar(item,2.0f);
+        Item_EaseScale(item,2.0f);
         switch(ItemCollision_Check(item)) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->kind),0);
@@ -428,7 +428,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             return;
         }
         if(Item_CheckWallCollision(item,&wall,0)) {
-            GetSpawnPosition(&item->velocity,0.0f,0.0f,0.0f);
+            Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
             if(item->subStep==1 || item->subStep==2) {
                 Item_HitOff(item);
                 context->u14.groundY=Vec3_ToYaw(&wall);
@@ -452,7 +452,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 if(hitGround) {
                     SoundMgr_PlaySE_Positional(0x84,item->position,0);
                     context->u14.groundY=Vec3_Magnitude_Wrapper(&item->velocity);
-                    GetSpawnPosition(&item->velocity,0.0f,0.0f,0.5f*context->u14.groundY);
+                    Vec3_Set(&item->velocity,0.0f,0.0f,0.5f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
                     ++item->subStep;
                     return;
@@ -469,7 +469,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,0.17453289f);
                 if(item->rotation.x==groundPitch) {
                     PARTICLES(3,0.0f)
-                    GetSpawnPosition(&item->velocity,0.0f,0.0f,0.6f*context->u14.groundY);
+                    Vec3_Set(&item->velocity,0.0f,0.0f,0.6f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
                     ++item->subStep;
                     return;
@@ -487,7 +487,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 item->velocity.y=0.0f;
                 if(Vec3_Magnitude_Wrapper(&item->velocity)<0.3f) {
                     Item_HitOff(item);
-                    GetSpawnPosition(&item->velocity,0.0f,0.0f,0.0f);
+                    Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
                     PieItem_React(item, ITEM_REACT_LANDED);
                     return;
                 }

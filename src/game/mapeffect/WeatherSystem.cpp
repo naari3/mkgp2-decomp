@@ -49,7 +49,7 @@ static const int kBgmIdList_Cup8[2] = { BGM_STG8, BGM_STG8_S };
 static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 /* ClSound.c's view as these wrappers saw it (int volume, int results; see clsound/ClSound.h). */
-extern unsigned char WeatherSystem_PickVariant(int forcedId);
+extern unsigned char ClSound_CardVolumeLevel(int forcedId);
 extern unsigned char clStream_IsPlaying(unsigned int id);
 extern void clStream_stop(int);
 extern void ClSound_FadeOutGroup(int, int);
@@ -97,7 +97,7 @@ enum WeatherBgmRequest {
 
 WeatherSystem::WeatherSystem(unsigned char kind) {
     this->kind = kind;
-    volume = WeatherSystem_PickVariant(-1);
+    volume = ClSound_CardVolumeLevel(-1);
     switch (g_cupId) {
     case CUP_MR: bgm = kBgmIdList_Cup1; break;
     case CUP_DK: bgm = kBgmIdList_Cup2; break;

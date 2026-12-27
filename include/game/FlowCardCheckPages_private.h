@@ -41,7 +41,7 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int ItemUnlock_Get(int group, int slot);
 const char *Item_GetLocalizedName(int item);
-const char *Item_GetLocalizedVariantText(int item, int kind);
+const char *Item_GetDescription(int item, int kind);
 void UiSE_SelectChange(void);
 void UiSE_Decide2(void);
 void UiSE_CursorMove(void);
@@ -59,7 +59,7 @@ void TextDraw_ReleaseLargeGlyphs(TextManager *tm);
 void TextDraw_ReleaseNormalGlyphs(TextManager *tm);
 void TexMgr_ApplyAlign(TextManager *tm);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-const char *GetTextureByIdAndLang(unsigned int id, int lang);
+const char *GetLangText(unsigned int id, int lang);
 #include "game/BootDispatcher.h"
 extern unsigned char g_allCupsComplete[4];
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);

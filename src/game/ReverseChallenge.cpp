@@ -204,7 +204,7 @@ clCGameWC::clCGameWC() {
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
-    GetSpawnPosition(&pos, 0.0f, 0.0f, 0.0f);
+    Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = (clCarObject *)new RCPlayerCar(&pos, g_characterId);
     car->SetPosition(&pos);
     {
@@ -330,7 +330,7 @@ int clCGameWC::Update()
         ChallengeGoalCamera_Update(goalCam, scene,
                                    KartDriver_GetKartRootMtx(car->GetDriver()));
     }
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     {

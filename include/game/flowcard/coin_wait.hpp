@@ -16,12 +16,12 @@ inline CoinWait::CoinWait()
     FlowCoinDisplay_Show(2);
     if (ServiceValue_Get()) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
+        FlowPanel_SetLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
     } else if (Sci2Card_GetReceiptTestFlag() == 1) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_NO_NEW_CARDS);
+        FlowPanel_SetLayout(msg.p, FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
     } else {
@@ -34,7 +34,7 @@ inline CoinWait::CoinWait()
 extern "C" inline void CoinWait_ShowReceiptTest(CoinWait *self) {
     self->state = CoinWait::STATE_NOTICE;
     self->timeLeft = -1.0f;
-    clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_NO_NEW_CARDS);
+    FlowPanel_SetLayout(self->msg.p, FLOWMSG_NO_NEW_CARDS);
     self->msg->autoClose = 1;
     ChoicePanel_Choose(self->panel.p, 1, 0);
     ChoicePanel_Close(self->panel.p);
@@ -84,9 +84,9 @@ extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
             FlowTimer_Set(-1.0f);
             if (PlayerData_HasItem(&g_playerData, ITEM_GOLD_BANANA, 0) == 1 || PlayerData_HasItem(&g_playerData, ITEM_GOLD_TARAI, 0) == 1 ||
                 PlayerData_HasItem(&g_playerData, ITEM_GOLD_KOURA, 0) == 1) {
-                clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_GOLD_ITEM);
+                FlowPanel_SetLayout(self->msg.p, FLOWMSG_GOLD_ITEM);
             } else {
-                clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_BASIC_ITEM);
+                FlowPanel_SetLayout(self->msg.p, FLOWMSG_BASIC_ITEM);
             }
             return;
         }

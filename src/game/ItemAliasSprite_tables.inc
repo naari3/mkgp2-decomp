@@ -979,7 +979,7 @@ const char *const g_itemDescTextJp[316][3] = {
     { "アイテム説明が入る予定", "　", "　" }
 };
 
-const char *const g_itemAssetTable_EN[316][3] = {
+const char *const g_itemShortDescJp[316][3] = {
     { "アイテム説明が入る予定", "　", "　" },
     { "", "相手をたたきます。", "" },
     { "", "相手をたたきます。", "" },
@@ -1937,7 +1937,7 @@ const char *const g_itemDescTextEn[316][3] = {
     { "アイテム説明が入る予定", "　", "　" }
 };
 
-const char *const g_itemAssetTable_JP[316][3] = {
+const char *const g_itemShortDescEn[316][3] = {
     { "アイテム説明が入る予定", "　", "　" },
     { "", "Can hit rival.", "" },
     { "", "Can hit rival.", "" },

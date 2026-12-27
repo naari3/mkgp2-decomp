@@ -413,13 +413,13 @@ int clFlowNamcam::Confirm() {
             int cfgY;
             int cfgX;
 
-            GX_BeginDraw();
+            G2D_End();
             GXTexModeSync();
             cfgX = g_backupData.namCamOffsetX;
             cfgY = g_backupData.namCamOffsetY;
             ctx = GetDisplayContext(GetDisplayBufferIndex());
             DrawNamCamFrame(ctx, namcam->tex, cfgX, cfgY);
-            GX_EndDraw(0);
+            G2D_Begin(0);
             captured = 1;
             SoundMgr_Play(0x16);
             g_namCamFlag = 1;

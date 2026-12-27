@@ -1,7 +1,7 @@
 #include "game/MathLib.h"
 #include "game/Item.h"
 /* The three funnel sprites orbit the hand joint until the item is launched. */
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+extern void Mtx_TransposeFromMtx44(void *dst, float src[4][4]);
 
 
 extern void Mtx_TransposeToMtx44();
@@ -74,11 +74,11 @@ void TornadoItem_HoldTick(ItemObject *self)
             }
         }
         for (i = 0; i < 3; i++) {
-            SpriteSlot_Container_Free(sub->children[i]);
+            ItemObject_FreeToPool(sub->children[i]);
             sub->children[i] = 0;
         }
         ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
 
@@ -104,7 +104,7 @@ void TornadoItem_HoldTick(ItemObject *self)
         Matrix4_Identity(m);
         Matrix4_PreMultiplyRotY(TORNADO_WORK(sub->children[i])->common.u14.angle, m, m);
         Matrix4_Multiply(m, m, handMtx);
-        DbgScene_CopyMatrix3x4Transpose(sub->children[i]->sprite.matrix, m);
+        Mtx_TransposeFromMtx44(sub->children[i]->sprite.matrix, m);
         Mtx44_GetTranslation_ColMajor(&sub->children[i]->position, m);
         sub->children[i]->scale = self->scale;
         sub->children[i]->sprite.alpha = self->sprite.alpha;

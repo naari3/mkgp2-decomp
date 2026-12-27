@@ -161,7 +161,7 @@ void SharedRef::Draw() {
     if (fx == 0) {
         return;
     }
-    GX_EndDraw(0);
+    G2D_Begin(0);
     y = pos.y;
     x = pos.x;
     DrawLayerAt(fx, &subs[0], 0, &fx->slots[0], x, y, 2, 5);
@@ -169,7 +169,7 @@ void SharedRef::Draw() {
     DrawLayer(fx, &subs[2], 1, 1, x, y, 0, 1);
     DrawLayer(fx, &subs[3], 2, 2, x, y, 2, 1);
     DrawLayer(fx, &subs[4], 3, 3, x, y, 0, 1);
-    GX_BeginDraw();
+    G2D_End();
 }
 
 }

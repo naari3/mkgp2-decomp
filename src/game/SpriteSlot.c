@@ -132,7 +132,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 struct KartDriver;
 #include "game/KartItem.h"
 #include "game/byvalue/Mtx44_Translate.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/singleton/DrawManager.h"
 
 void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct KartDriver *driver, const Vec *offset,
@@ -151,7 +151,7 @@ void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct KartDriver *
     Vec3_Scale(scale, &t, offset);
     Mtx44_Translate(m, m, t);
     Matrix4_Multiply(joint, m, joint);
-    DbgScene_CopyMatrix3x4Transpose(slot->matrix, joint);
+    Mtx_TransposeFromMtx44(slot->matrix, joint);
     PSMTXScale(m, scale, scale, scale);
     PSMTXConcat(slot->matrix, m, slot->matrix);
 }
@@ -452,7 +452,7 @@ void SpriteSlot_InitLoop(SpriteSlot *self, unsigned char modelIndex)
     self->speed = 1.0f;
     self->animated = 1;
     self->alpha = 1.0f;
-    GetSpawnPosition((Vec *)&self->r, 1.0f, 1.0f, 1.0f);
+    Vec3_Set((Vec *)&self->r, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
         float scaleFrame = SpriteSlot_GetRowFrame(self);
@@ -481,7 +481,7 @@ void SpriteSlot_InitNonLoop(SpriteSlot *self, unsigned char modelIndex)
     self->speed = 1.0f;
     self->animated = 1;
     self->alpha = 1.0f;
-    GetSpawnPosition((Vec *)&self->r, 1.0f, 1.0f, 1.0f);
+    Vec3_Set((Vec *)&self->r, 1.0f, 1.0f, 1.0f);
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
         float scaleFrame = SpriteSlot_GetRowFrame(self);

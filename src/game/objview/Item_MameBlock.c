@@ -54,7 +54,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
         state->u14.groundY = self->position.y - state->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
         {
             self->sprite.alpha -= 0.1f;
@@ -79,7 +79,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
@@ -95,7 +95,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
         self->step++;
     case ITEM_STEP_RUN:
         self->velocity.y += -0.1f;
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         if (state->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
@@ -214,7 +214,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         Vec3_Add_DestFirst(&self->position, &root, &state->anchor);
         break;
     }
-    Item_DecayVelocityScalar(self, 5.0f);
+    Item_EaseScale(self, 5.0f);
     if (FinalLapCoinJump_CheckActiveForObject(state->target)) {
         self->sprite.animated = 0;
     } else {
@@ -258,7 +258,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     maxv = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
     accel = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, accel, maxv);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0, Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
     if (state->target != 0) {
         self->hitState = ITEMHIT_OFF;

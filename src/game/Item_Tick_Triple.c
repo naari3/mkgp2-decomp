@@ -79,7 +79,7 @@ void Item_Tick_Triple(ItemObject *self)
                 ItemObject_SetLaunch(w->child, 2);
                 w->child = 0;
             }
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
         }
         break;
     }

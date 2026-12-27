@@ -4,7 +4,7 @@
  * and .sdata2 (0x806D74C0..0x806D7670): the Japanese and English label texts
  * are string literals of g_langTexts (short ones land in .sdata2), followed
  * by the challenge text rows and the parameter tables. Sits right before
- * GetTextureByIdAndLang, which uses the same tables.
+ * GetLangText, which uses the same tables.
  */
 
 #define COURSETABLES_OWNER
@@ -681,7 +681,7 @@ const char *Chara_GetName(int id, int lang) {
 /* g_langTexts by (id, lang); an id past the table gives the fallback, a
  * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4; was
  * GetTextureByIdAndLang.c.) */
-const char *GetTextureByIdAndLang(unsigned int id, int lang) {
+const char *GetLangText(unsigned int id, int lang) {
     if (id >= 0xA0) {
         return g_langTextFallback;
     }

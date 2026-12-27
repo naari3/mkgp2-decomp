@@ -8,7 +8,6 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 
 extern "C" {
-#include "game/clFloatCntScheduler.h"
 #include "game/ItemTables.h"
 }
 #define SPRITEHANDLE_ALPHA_INT

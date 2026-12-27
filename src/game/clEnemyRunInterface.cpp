@@ -373,7 +373,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
             switch (self->avoidanceMode) {
             case 0: case 1: {
                 Vec3 position;
-                GetSpawnPosition(&position,self->position.x,self->position.y,self->position.z);
+                Vec3_Set(&position,self->position.x,self->position.y,self->position.z);
                 Vec3 other;
                 Mtx44_GetTranslation_RowMajor(&other,KartDriver_GetKartRootMtx(pair->nearestDriver));
                 Vec3_Subtract_DestFirst(&other,&other,&position);
@@ -486,12 +486,12 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     if (currentPath==-1) {
         PathFollower *follower=self->path.get();
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex());
-        GetSpawnPosition(&current,p->x,p->y,p->z);
+        Vec3_Set(&current,p->x,p->y,p->z);
     } else {
         Waypoint *p=CourseData_GetPath(courseData(),currentPath);
         int count=CourseData_ResolveByKey(courseData(),p);
         int index=self->path->GetWaypointIndex()%count;
-        GetSpawnPosition(&current,p[index].x,p[index].y,p[index].z);
+        Vec3_Set(&current,p[index].x,p[index].y,p[index].z);
         int previousPath=self->previousPath;
         if (previousPath!=-1 && 1.0f!=self->pathBlend) {
             p=CourseData_GetPath(courseData(),previousPath);
@@ -509,12 +509,12 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     if (currentPath==-1) {
         PathFollower *follower=self->path.get();
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex()+1);
-        GetSpawnPosition(&next,p->x,p->y,p->z);
+        Vec3_Set(&next,p->x,p->y,p->z);
     } else {
         Waypoint *p=CourseData_GetPath(courseData(),currentPath);
         int count=CourseData_ResolveByKey(courseData(),p);
         int index=(self->path->GetWaypointIndex()+1)%count;
-        GetSpawnPosition(&next,p[index].x,p[index].y,p[index].z);
+        Vec3_Set(&next,p[index].x,p[index].y,p[index].z);
         int previousPath=self->previousPath;
         if (previousPath!=-1 && 1.0f!=self->pathBlend) {
             p=CourseData_GetPath(courseData(),previousPath);
@@ -529,14 +529,14 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     }
     float pathYaw=Vec3_HorizontalYawTo(&current,&next);
     Vec3 localPosition;
-    GetSpawnPosition(&localPosition,self->position.x,self->position.y,self->position.z);
+    Vec3_Set(&localPosition,self->position.x,self->position.y,self->position.z);
     Vec3_Subtract_DestFirst(&localPosition,&localPosition,&current);
     Vec2_RotateY(&localPosition,&localPosition,-pathYaw);
     Vec3 offset;
     if (0.0f==self->avoidanceOffset) {
-        if (0.0f<localPosition.x) GetSpawnPosition(&offset,self->lateralWander,0.0f,0.0f);
-        else GetSpawnPosition(&offset,-self->lateralWander,0.0f,0.0f);
-    } else GetSpawnPosition(&offset,self->avoidanceOffset,0.0f,0.0f);
+        if (0.0f<localPosition.x) Vec3_Set(&offset,self->lateralWander,0.0f,0.0f);
+        else Vec3_Set(&offset,-self->lateralWander,0.0f,0.0f);
+    } else Vec3_Set(&offset,self->avoidanceOffset,0.0f,0.0f);
     float wander = self->lateralWander;
     float difference=offset.x-self->lateralPosition;
     if (wander<(float)__fabs(difference)) {

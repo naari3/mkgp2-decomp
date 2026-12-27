@@ -192,9 +192,9 @@ purchase:
         window->Close();
     }
     if (g_playerData.HasExtraItem() == 1) {
-        clFlowKart_SetupTextLayout(window.get(), FLOWMSG_GOLD_ITEM);
+        FlowPanel_SetLayout(window.get(), FLOWMSG_GOLD_ITEM);
     } else {
-        clFlowKart_SetupTextLayout(window.get(), FLOWMSG_BASIC_ITEM);
+        FlowPanel_SetLayout(window.get(), FLOWMSG_BASIC_ITEM);
     }
 }
 

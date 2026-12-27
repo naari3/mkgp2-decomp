@@ -1349,11 +1349,11 @@ void ClSound_SetReverb(unsigned char v) {
     }
 }
 
-/* WeatherSystem_PickVariant: forced id -1 consults the card flag and the
+/* ClSound_CardVolumeLevel: forced id -1 consults the card flag and the
  * player data, 0..4 pick clear/cloudy/overcast/rain/thunder. */
 #include "game/Sci2CardRW.h"
 
-unsigned char WeatherSystem_PickVariant(int forcedId) {
+unsigned char ClSound_CardVolumeLevel(int forcedId) {
     if (forcedId < 0) {
         if ((Sci2Card_IsCardInReader() & 0xFF) == 0) {
             return 0x5F;
@@ -1380,7 +1380,7 @@ unsigned char ClSound_GetBgmVolume(void) {
 }
 
 #include "game/clGame.h"
-void Fog_UpdateFromCourseScene3D(void) {
+void ClSound_UpdateListenerFromCourseCamera(void) {
     if (GetCourseScene3D()) {
         float *m = CObj_GetViewMatrix_Cached(GetCourseScene3D())[0];
         s_listenerRight.x = m[0];

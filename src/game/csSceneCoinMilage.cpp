@@ -103,7 +103,7 @@ void TexMgr_SetScale(void *t, float sx, float sy);
 void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
 void TexMgr_Apply(void *mgr);
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 
 
 
@@ -266,7 +266,7 @@ struct clCoinPerfect : FadeObj {
         r[2].Show(560.5f, 138.0f, 1.0f);
         r[2].scaleX = 0.4f;
         r[2].scaleY = 0.4f;
-        TexMgr_SetTexture(&text, "%s ", GetTextureByIdAndLang(0x72, -1));
+        TexMgr_SetTexture(&text, "%s ", GetLangText(0x72, -1));
         text.font = 1;
         TexMgr_SetScale(&text, 0.833f, 0.833f);
         TexMgr_SetPos(&text, 544.5f, 138.0f);
@@ -516,7 +516,7 @@ struct clCSSceneCoinMilage : clSceneInterface {
 #include "game/KartPreview.h"
 
 static inline void SetTicketText(ItemWnd *w, const char *name) {
-    TexMgr_SetTexture(&w->texts[0], GetTextureByIdAndLang(0x5F, -1), name);
+    TexMgr_SetTexture(&w->texts[0], GetLangText(0x5F, -1), name);
 }
 
 static inline void FormatItemNames(char *buf, int first, int second) {
@@ -824,19 +824,19 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     next = new NextWnd;
     TextSprite tmp;
     tmp.font = 1;
-    TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x6C, -1));
+    TexMgr_SetTexture(&tmp, GetLangText(0x6C, -1));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x72, -1));
+    TexMgr_SetTexture(&tmp, GetLangText(0x72, -1));
     TexMgr_Apply(&tmp);
     if (g_gameMode == GAMEMODE_TA) {
-        TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x71, -1));
+        TexMgr_SetTexture(&tmp, GetLangText(0x71, -1));
         TexMgr_Apply(&tmp);
-        TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x70, -1));
+        TexMgr_SetTexture(&tmp, GetLangText(0x70, -1));
         TexMgr_Apply(&tmp);
     } else {
-        TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x6E, -1));
+        TexMgr_SetTexture(&tmp, GetLangText(0x6E, -1));
         TexMgr_Apply(&tmp);
-        TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x6F, -1));
+        TexMgr_SetTexture(&tmp, GetLangText(0x6F, -1));
         TexMgr_Apply(&tmp);
     }
     InitRumbleController(1);
@@ -973,9 +973,9 @@ void ItemWnd::ShowItem() {
         spr[1]->Sample(0x1ED3, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[6], pos[0], pos[1]);
         TexMgr_SetTexture(&texts[3], Item_GetLocalizedName(itemId));
-        TexMgr_SetTexture(&texts[4], Item_GetLocalizedVariantText(itemId, 0));
-        TexMgr_SetTexture(&texts[5], Item_GetLocalizedVariantText(itemId, 1));
-        TexMgr_SetTexture(&texts[6], Item_GetLocalizedVariantText(itemId, 2));
+        TexMgr_SetTexture(&texts[4], Item_GetDescription(itemId, 0));
+        TexMgr_SetTexture(&texts[5], Item_GetDescription(itemId, 1));
+        TexMgr_SetTexture(&texts[6], Item_GetDescription(itemId, 2));
         struct Buf40 { char c[0x40]; };
         *(struct Buf40 *)buf = *(const struct Buf40 *)kWork;
         int kind = ItemUnlockGrid_FindRow(itemId);
@@ -998,9 +998,9 @@ void ItemWnd::ShowItem() {
             break;
         }
         if (kind == -1) {
-            TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x5E, -1));
+            TexMgr_SetTexture(&texts[1], GetLangText(0x5E, -1));
         } else {
-            TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x5D, -1), buf);
+            TexMgr_SetTexture(&texts[1], GetLangText(0x5D, -1), buf);
         }
         TexMgr_ApplyAlign(&texts[1]);
         spr[1]->SetAnimParam(0x1ECF, 0x1ECD);
@@ -1102,7 +1102,7 @@ void ItemWnd::ShowTicket() {
         spr[1]->alpha = 0.0f;
         SetTicketText(this, CoinTicket_GetText(entry->param));
         TexMgr_ApplyAlign(&texts[0]);
-        TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x60, -1));
+        TexMgr_SetTexture(&texts[1], GetLangText(0x60, -1));
         TexMgr_ApplyAlign(&texts[1]);
         sub++;
         timer = 0;
@@ -1161,12 +1161,12 @@ void ItemWnd::ShowOther() {
         ResCtrl_Clear(&label);
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param), -1);
         if (entry->type == 3) {
-            TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x61, -1), name);
-            TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x62, -1));
+            TexMgr_SetTexture(&texts[0], GetLangText(0x61, -1), name);
+            TexMgr_SetTexture(&texts[1], GetLangText(0x62, -1));
             label.resId = 0x1ECD;
         } else {
-            TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x63, -1), name);
-            TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x64, -1));
+            TexMgr_SetTexture(&texts[0], GetLangText(0x63, -1), name);
+            TexMgr_SetTexture(&texts[1], GetLangText(0x64, -1));
             label.resId = 0x1D5C;
             if (spr[1] != 0) {
                 delete spr[1];
@@ -1271,9 +1271,9 @@ void ItemWnd::ShowKart() {
         label.SetColor(0xFFFFFF00);
         label.Show(320.0f, 260.0f, 1.0f);
         labelLayer = 5;
-        TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x65, -1));
+        TexMgr_SetTexture(&texts[0], GetLangText(0x65, -1));
         TexMgr_ApplyAlign(&texts[0]);
-        TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(0x66, -1));
+        TexMgr_SetTexture(&texts[1], GetLangText(0x66, -1));
         TexMgr_ApplyAlign(&texts[1]);
         sub++;
         timer = 0;
@@ -1688,7 +1688,7 @@ void clCSSceneCoinMilage::StateLines() {
     switch (sub) {
     case 0:
         if (timer == 10) {
-            lines[0] = new clGetCoinLine(GetTextureByIdAndLang(0x6C, -1), earned, kLineY[0], model);
+            lines[0] = new clGetCoinLine(GetLangText(0x6C, -1), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
         }
         if (timer >= 140) {
@@ -1717,7 +1717,7 @@ void clCSSceneCoinMilage::StateLines() {
                 sub = hasBonus2 == 1 ? 3 : 4;
                 break;
             }
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x70, -1) : GetTextureByIdAndLang(0x6E, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(0x70, -1) : GetLangText(0x6E, -1);
             lines[1] = new clGetCoinLine(tex, bonus1, kLineY[1], model);
             lines[1]->rot = ((clGetCoinLine *)nodes.at(1))->rot;
             nodes.push_back((FadeObj *&)lines[1]);
@@ -1729,7 +1729,7 @@ void clCSSceneCoinMilage::StateLines() {
         break;
     case 3:
         if (timer == 1) {
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x71, -1) : GetTextureByIdAndLang(0x6F, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(0x71, -1) : GetLangText(0x6F, -1);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
             lines[2]->rot = ((clGetCoinLine *)nodes.at(1))->rot;
             nodes.push_back((FadeObj *&)lines[2]);
@@ -1761,7 +1761,7 @@ void clCSSceneCoinMilage::StateLines() {
     }
     if (SINGLETON_INSTANCE(g_pInputState)->held == 1) {
         if (lines[0] == 0) {
-            lines[0] = new clGetCoinLine(GetTextureByIdAndLang(0x6C, -1), earned, kLineY[0], model);
+            lines[0] = new clGetCoinLine(GetLangText(0x6C, -1), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
         }
         if (hasPerfect == 1) {
@@ -1772,13 +1772,13 @@ void clCSSceneCoinMilage::StateLines() {
             }
         }
         if (hasBonus1 == 1 && lines[1] == 0) {
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x70, -1) : GetTextureByIdAndLang(0x6E, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(0x70, -1) : GetLangText(0x6E, -1);
             lines[1] = new clGetCoinLine(tex, bonus1, kLineY[1], model);
             lines[1]->rot = lines[0]->rot;
             nodes.push_back((FadeObj *&)lines[1]);
         }
         if (hasBonus2 == 1 && lines[2] == 0) {
-            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x71, -1) : GetTextureByIdAndLang(0x6F, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(0x71, -1) : GetLangText(0x6F, -1);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
             lines[2]->rot = lines[0]->rot;
             nodes.push_back((FadeObj *&)lines[2]);
@@ -1897,11 +1897,11 @@ inline void ItemWnd::LoadItem() {
     tmp.font = 0;
     TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 0));
+    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 0));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 1));
+    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 1));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 2));
+    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 2));
     TexMgr_Apply(&tmp);
 }
 inline void ItemWnd::LoadKart() {

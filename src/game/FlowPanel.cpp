@@ -1,6 +1,6 @@
 /* FlowPanel: the three-line text panel of the flow screens (kart select and
  * friends), 0x801D8DF8..0x801DA1C4 in address order: SetText, SetPos, SetLayer, Close,
- * Open, clFlowKart_SetupTextLayout, Draw, Update, Destroy, ctor.
+ * Open, FlowPanel_SetLayout, Draw, Update, Destroy, ctor.
  * Joined 2026-12-04 from nine units that share one float pool. The C pieces
  * (SetLayer, Destroy) are extern "C" functions in C++ regions.
  *
@@ -246,7 +246,7 @@ void FlowPanel::Draw() {
 }
 
 /* The panel texts of each layout, Japanese and English
- * (clFlowKart_SetupTextLayout picks one by isEnglishVersion()). */
+ * (FlowPanel_SetLayout picks one by isEnglishVersion()). */
 static const FlowPanelEntry sPanelTextsJP[32] = {
     {{0x1AEB, 0x1D04}, {" ", "基本アイテム　ゲット！", " "}, 0, 0},
     {{0x1AEB, 0x1D04}, {" ", "ゴールドアイテム　ゲット！", " "}, 0, 0},
@@ -331,7 +331,7 @@ extern "C" const FKPosition g_flowKartPositions[10] = {
 extern "C" FlowPanelEntry *g_flowPanelTexts[2] = {
     (FlowPanelEntry *)sPanelTextsJP, (FlowPanelEntry *)sPanelTextsEN
 };
-extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind) {
+extern "C" void FlowPanel_SetLayout(FlowPanel *self, int kind) {
     if (self->Open(&g_flowPanelTexts[isEnglishVersion()][kind]) == 1) {
         self->layout = kind;
     } else {

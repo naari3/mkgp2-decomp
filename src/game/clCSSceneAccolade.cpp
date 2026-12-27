@@ -37,7 +37,7 @@
 #include "game/AIItemSlot.h"
 #include "game/SpriteGroupCreate.h"
 extern "C" {
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 /* declared in clGame.h too, which this unit cannot include: it reads
  * g_ccClass as long (below), clGame.h as int */
 extern int g_cupId;
@@ -768,15 +768,15 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idB, 0);
     Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item, 0), 0);
     Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
-    Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetTextureByIdAndLang(0x4D, -1));
+    Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetLangText(0x4D, -1));
     if (col != 0) {
         Draw2D_TextF0RGBA(0, 224.0f, 362.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(item));
     } else {
         Draw2D_TextF0Alpha(0, 224.0f, 362.0f, alpha, Item_GetLocalizedName(item));
     }
-    Draw2D_TextF0Alpha(0, 424.0f, 378.0f, alpha, Item_GetLocalizedVariantText(item, 0));
-    Draw2D_TextF0Alpha(0, 424.0f, 398.0f, alpha, Item_GetLocalizedVariantText(item, 1));
-    Draw2D_TextF0Alpha(0, 424.0f, 418.0f, alpha, Item_GetLocalizedVariantText(item, 2));
+    Draw2D_TextF0Alpha(0, 424.0f, 378.0f, alpha, Item_GetDescription(item, 0));
+    Draw2D_TextF0Alpha(0, 424.0f, 398.0f, alpha, Item_GetDescription(item, 1));
+    Draw2D_TextF0Alpha(0, 424.0f, 418.0f, alpha, Item_GetDescription(item, 2));
     if (this->itemTrio != 0) {
         this->itemTrio->SetColor(alpha);
         this->itemTrio->Apply();
@@ -842,7 +842,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = 0xFFFFFF00 | (unsigned char)(255.0f * alpha);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
-        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetTextureByIdAndLang(0x4E, -1), Chara_GetName(slot->character, -1));
+        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetLangText(0x4E, -1), Chara_GetName(slot->character, -1));
     }
     this->itemFader->alpha = alpha;
 }

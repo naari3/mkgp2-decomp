@@ -30,7 +30,7 @@ const FlowEntry g_sceneDefs[21] = {
     { OpenFullServiceMenu, "TestMode", 0 },
     { clResult_Create, "result", 0x10000 },
     { ChallengeDemo_Create, "miyazaki>cdemo", 0x10000 },
-    { MiniGame_CreateByCourseid, "miyazaki>cmain", 0x10000 },
+    { MiniGame_CreateByCupId, "miyazaki>cmain", 0x10000 },
     { clSpriteViewer_Create, "Sprite Viewer", 0 },
     { clFlashViewer_Create, "Flash  Viewer", 0 },
     { clLiveTest_Create, "Live Test", 0 },

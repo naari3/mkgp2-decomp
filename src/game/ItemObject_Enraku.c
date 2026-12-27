@@ -59,7 +59,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -118,7 +118,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
     }
     self->velocity.y += -0.1f;
     self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (w->timers[0] == 0) {
         Item_FadeOut(self, 0.05f);
     }
@@ -172,7 +172,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         self->velocity.y += -0.1f;
         Item_HomingScanAndSteer(self, &self->rotation.y, 1);
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:

@@ -49,7 +49,6 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
  */
 
 extern "C" {
-#include "game/clFloatCntScheduler.h"
 }
 
 static inline float ButtonX(const clMnYesNoInterface *button, float offset) {

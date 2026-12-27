@@ -60,7 +60,7 @@ static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     code = Item_OrbitAnchorKart(self, &sub->anchor, (int)sub->timers[0], 0.26179934f, 0.26179934f);
     if (code != 0) {
         Item_Finish(self);
@@ -132,7 +132,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     Item_HideDuringCoinJump(self, sub->target);
 }
 
@@ -188,7 +188,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
 }
 
 void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
@@ -293,7 +293,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Vec3_ScaleXZ(&self->velocity, &self->velocity, scaleF);
             break;
         }
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         collision = ItemCollision_Check(self);
         switch (collision) {
         case ITEMCOLL_HIT:
@@ -415,7 +415,7 @@ void DokuKinokoItem_Update(ItemObject *self)
         if (self->kind != 0x49) {
             ItemObject_DecrementCategoryBudget(self);
         }
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_Move(self);

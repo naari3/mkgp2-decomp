@@ -33,7 +33,7 @@ static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         self->step++;
     case ITEM_STEP_RUN:
-        Item_DecayVelocityScalar(self, 2.0f);
+        Item_EaseScale(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
@@ -52,7 +52,7 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -86,14 +86,14 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
-                GetSpawnPosition(&e->vel, 0.0f, 0.0f, r);
+                Vec3_Set(&e->vel, 0.0f, 0.0f, r);
                 Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
                 Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 e->flags[0] = 1;
                 e->flags[1] = 3;
                 e->driver = sub->target;
                 e->flags[2] = 0;
-                GetSpawnPosition(&e->offset, 0.5f, 1.0f, 1.0f);
+                Vec3_Set(&e->offset, 0.5f, 1.0f, 1.0f);
                 e->flags[3] = 1;
             }
             SoundMgr_PlaySE_Positional(0x87, self->position, 0);
@@ -127,7 +127,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
     Item_AccelForClass(self, 17.0f, 22.0f);
-    Item_DecayVelocityScalar(self, 2.0f);
+    Item_EaseScale(self, 2.0f);
     collision = ItemCollision_Check(self);
     switch (collision) {
     case ITEMCOLL_HIT:
@@ -194,14 +194,14 @@ static inline void Item_Explode(ItemObject *self)
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f,
+            Vec3_Set(&e->vel, 0.0f, 0.0f,
                              0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->flags[0] = 1;
             e->flags[1] = 3;
             e->flags[2] = 0;
-            GetSpawnPosition(&e->offset, 0.5f, 1.0f, 1.0f);
+            Vec3_Set(&e->offset, 0.5f, 1.0f, 1.0f);
             e->flags[3] = 1;
         }
     }

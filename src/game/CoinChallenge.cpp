@@ -310,10 +310,7 @@ struct InputManager;
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
 #include "game/SpriteGroupCreate.h"
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
-static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSlotMgr_Update(&position, &target); }
-#define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
+#include "game/byvalue/VfxSlotMgr_Update.h"
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"
 
@@ -450,7 +447,7 @@ clCGameYI::clCGameYI() {
     scene=new clCamera(GetKartModelNameEntry(g_characterId,-1)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
     float projectionX,projectionZ;
     Scene3D_GetCameraPos(scene,&projectionX,&projectionZ);
-    projectionX+=10.0f; Scene3D_SetupProjection(scene,projectionX,projectionZ);
+    projectionX+=10.0f; scene->SetupProjection(projectionX, projectionZ);
     hud=new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0); hud->RegisterOverlay(HUD_UNUSED_17, 0);
     hud->RegisterOverlay(HUD_UNUSED_18, 0); hud->RegisterOverlay(HUD_UNUSED_14, 0);
@@ -465,7 +462,7 @@ clCGameYI::clCGameYI() {
     awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
     int highRound=(g_roundIndex>=4) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound],1);
-    CourseObjects_Activate();
+    CoinSystem_RespawnWaitingCoins();
     if(!g_weatherSystem) g_weatherSystem=new WeatherSystem(1);
     SetResourceLoadingFlag(1);
 }
@@ -557,7 +554,7 @@ int clCGameYI::Update() {
         if (endDelay > 0) car->UpdateCamera(scene, 0);
         else ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
     }
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
     before = car->GetDriver()->coins;

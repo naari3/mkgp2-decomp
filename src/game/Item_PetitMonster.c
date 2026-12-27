@@ -30,7 +30,7 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 5.0f);
+    Item_EaseScale(self, 5.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
         Item_Finish(self);
     }
@@ -98,7 +98,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
-    Item_DecayVelocityScalar(self, 5.0f);
+    Item_EaseScale(self, 5.0f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {
@@ -163,7 +163,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
         self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
-        Item_DecayVelocityScalar(self, 5.0f);
+        Item_EaseScale(self, 5.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
@@ -269,7 +269,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
         sub->u14.groundY = gy;
     }
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
-    Item_DecayVelocityScalar(self, 5.0f);
+    Item_EaseScale(self, 5.0f);
 }
 
 void Item_Tick_PetitMonster(ItemObject *self)

@@ -8,7 +8,7 @@
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
-#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeFromMtx44.h"
 #include "game/MathLib.h"
 #include "game/speed_curves.h"
 #include "game/types/ItemObject.h"
@@ -95,7 +95,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
             return;
         }
     }
-    Item_DecayVelocityScalar(item, 3.0f);
+    Item_EaseScale(item, 3.0f);
     if ((int)item->mode == ITEM_REACT_FELL) {
         ApplyGravityAndTurn(item, 0.087266445f);
     }
@@ -165,7 +165,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         else
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item_m_center_joint");
         item->velocity.y += -0.1f;
-        Item_DecayVelocityScalar(item, 3.0f);
+        Item_EaseScale(item, 3.0f);
         collision = ItemCollision_Check(item);
         switch (collision) {
         case ITEMCOLL_HIT: {
@@ -301,7 +301,7 @@ void BlockItem_Update(ItemObject *item)
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         Vec matrixPosition = item->position;
         Mtx44_Translate(matrix, matrix, &matrixPosition);
-        DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
+        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
     ItemObject_TickTimers(context->timers);
 }

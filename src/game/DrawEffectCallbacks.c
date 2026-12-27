@@ -146,7 +146,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.5f;
-                GetSpawnPosition(&self->vel, 0.0f, 0.0f,
+                Vec3_Set(&self->vel, 0.0f, 0.0f,
                                  spread * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateY(&self->vel, &self->vel,
                              BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw));
@@ -208,7 +208,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
             self = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
-                GetSpawnPosition(&self->vel, 0.0f, 0.0f,
+                Vec3_Set(&self->vel, 0.0f, 0.0f,
                                  spread2 * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateX(&self->vel, &self->vel, -0.785398f);
                 Vec2_RotateY(&self->vel, &self->vel,
@@ -280,7 +280,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             e->pos.y += 1.5f;
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.0f);
+            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.0f);
             switch (kind) {
             case 1:
                 e->flags[1] = 1;

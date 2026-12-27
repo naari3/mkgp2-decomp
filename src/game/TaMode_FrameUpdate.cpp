@@ -6,6 +6,7 @@
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
 #include "game/types/KartModelFiles.h"
+#include "game/os_time.h"
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/TaModeInitPrivate.h"
@@ -456,7 +457,7 @@ int clGameTimeAttack::Update()
             } else if (accel < 0.1f && brake < 0.1f) {
                 if (!g_taAutoAccel) {
                     long long prev = g_taIdleSince;
-                    long long ms = (long long)(now - prev) / ((*(unsigned int *)0x800000f8 / 4) / 1000);
+                    long long ms = OSTicksToMilliseconds((long long)(now - prev));
                     if ((float)ms / 1000.0f >= 4.0f) g_taAutoAccel = 1;
                 }
                 if (g_taAutoAccel) accel = 1.0f;
@@ -576,7 +577,7 @@ int clGameTimeAttack::Update()
             (g_carObjects[0])->GetTransformMatrix()[9],
             (g_carObjects[0])->GetTransformMatrix()[10]);
     } else g_carObjects[0]->UpdateCamera(scene, 0);
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(g_taPathManager);
     lakitu->UpdateCountdown();
     Jyugemu_Flag_Tick(jyugemuFlag);

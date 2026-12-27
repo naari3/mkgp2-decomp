@@ -345,7 +345,7 @@ int clCGamePC::Update()
         this->car->FrameUpdate(0);
         ChallengeGoalCamera_Update(this->goalCamera, this->scene, KartDriver_GetKartRootMtx(this->car->GetDriver()));
     }
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     this->lakitu->UpdateCountdown();
     this->environment->UpdateAndCullZones_Timed();
     BiribiriLand_UpdateObstacles(this->obstacles);

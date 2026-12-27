@@ -261,7 +261,7 @@ unsigned char DemoRace::Tick() {
     CollisionMgr_Update(this->collision);
     if (!this->ready) this->ready = 1;
     g_carObjects[0]->UpdateCamera(this->scene, 0);
-    Fog_UpdateFromCourseScene3D();
+    ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(this->paths);
     this->lakitu->UpdateCountdown();
     Jyugemu_Flag_Tick(this->flag);

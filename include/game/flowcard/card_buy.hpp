@@ -18,13 +18,13 @@ inline CardBuy::CardBuy(unsigned char rw)
     FlowCoinDisplay_Show(3);
     if (ServiceValue_Get()) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
+        FlowPanel_SetLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
         skip = 1;
     } else if (Sci2Card_GetReceiptTestFlag() == 1) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_NO_NEW_CARDS);
+        FlowPanel_SetLayout(msg.p, FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
         skip = 1;
@@ -61,12 +61,12 @@ extern "C" inline void CardBuy_TickChoice(CardBuy *self) {
         self->msg->autoClose = 0;
         if (self->rewrite == 1) {
             self->state = CardBuy::STATE_REWRITE;
-            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_SAVING);
+            FlowPanel_SetLayout(self->msg.p, FLOWMSG_SAVING);
         } else {
             PlayerData_ResetForFlow();
             self->state = CardBuy::STATE_EJECT;
             card_eject_init();
-            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
+            FlowPanel_SetLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         }
     } else if (self->panel->Choice() == 0) {
         if (CreditMgr_GetCreditCount(CREDIT_SLOT_CARD_RENEW) > 0) {
@@ -79,7 +79,7 @@ extern "C" inline void CardBuy_TickChoice(CardBuy *self) {
             self->state = CardBuy::STATE_CREATE;
             self->timeLeft = -1.0f;
             card_save_trigger(1);
-            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_RENEWED);
+            FlowPanel_SetLayout(self->msg.p, FLOWMSG_RENEWED);
             self->msg->autoClose = 0;
             SetRumbleOutput(0, 0);
         }
@@ -118,7 +118,7 @@ extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
     } else if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
         if (self->msg->layout != FLOWMSG_TAKE_OLD_CARD) {
             self->msg.p->Close();
-            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_OLD_CARD);
+            FlowPanel_SetLayout(self->msg.p, FLOWMSG_TAKE_OLD_CARD);
             self->msg->autoClose = 0;
         }
     } else if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
@@ -134,14 +134,14 @@ extern "C" inline void CardBuy_TickRewrite(CardBuy *self) {
     case CARDCMD_PRINT:
         if (self->msg->layout != FLOWMSG_SAVING) {
             self->msg.p->Close();
-            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_SAVING);
+            FlowPanel_SetLayout(self->msg.p, FLOWMSG_SAVING);
         }
         break;
     case CARDCMD_EJECT_START:
     case CARDCMD_EJECT:
         if (self->msg->layout != FLOWMSG_TAKE_CARD) {
             self->msg.p->Close();
-            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
+            FlowPanel_SetLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         }
         break;
     }
@@ -233,7 +233,7 @@ extern "C" inline void CardBuy_Update(CardBuy *self) {
             } else {
                 self->state = CardBuy::STATE_EJECT;
                 card_eject_init();
-                clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
+                FlowPanel_SetLayout(self->msg.p, FLOWMSG_TAKE_CARD);
             }
         }
         break;

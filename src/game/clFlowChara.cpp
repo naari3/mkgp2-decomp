@@ -30,7 +30,7 @@ extern signed char g_charaStatTable[3][13][3];
 struct HSD_JObj;
 
 
-#include "game/GetTextureByIdAndLang.h"
+#include "game/GetLangText.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/BootDispatcher.h"
 }
@@ -320,7 +320,7 @@ clFlowChara::clFlowChara() {
     lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
-    tm.SetTexture(GetTextureByIdAndLang(
+    tm.SetTexture(GetLangText(
                                textureIds[GetFrameIdxFromVisualIdx(selection)] + 0x95, -1));
     TexMgr_Apply(&tm);
     resCtrl.resId = 0x1d5c;
@@ -799,7 +799,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     k = 0;
     stat3 = stat + 2;
     while (k < 5 - *stat3) { this->stats[2]->SetAnimParam((short)*anims, -1); ++anims; ++k; }
-    this->texMgr->SetTexture(GetTextureByIdAndLang(textureIds[character] + 0x95, -1));
+    this->texMgr->SetTexture(GetLangText(textureIds[character] + 0x95, -1));
     this->texMgr->SetPos(100.0f, 389.0f);
     float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;
     this->texMgr->advance = spacing;

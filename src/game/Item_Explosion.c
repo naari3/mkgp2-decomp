@@ -61,7 +61,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
         }
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
             return;
         }
         break;
@@ -178,7 +178,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             Item_HitOff(self);
             EFFECT->finished = 1;
             EFFECT = 0;
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
             return;
         }
         break;
@@ -219,7 +219,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         }
         break;
     case ITEM_STATE_DONE:
-        SpriteSlot_Container_Free(self);
+        ItemObject_FreeToPool(self);
         return;
     }
     Item_Move(self);
@@ -274,7 +274,7 @@ void Item_Tick_Explosion(ItemObject *self)
                 w->fx->finished = 1;
             }
             w->fx = 0;
-            SpriteSlot_Container_Free(self);
+            ItemObject_FreeToPool(self);
             return;
         }
         break;

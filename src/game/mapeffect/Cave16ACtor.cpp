@@ -25,7 +25,7 @@ extern "C" {
 #ifdef __MWERKS__
 /* the call as this unit was compiled: two words, not the definition's float */
 extern void Object_SetColorAlphaOnly(void *, int);
-#else /* the definition's order (src/game/Object_Color.c) */
+#else /* the definition's order (src/game/clNormal3D.cpp) */
 struct clNormal3D;
 extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 #endif

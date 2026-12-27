@@ -12,7 +12,7 @@
 /* Stop the item where it is and hide its shadow. */
 static inline void Item_StopNoShadow(ItemObject *item)
 {
-    GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+    Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
     item->sprite.castShadow = 0;
 }
 

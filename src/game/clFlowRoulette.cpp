@@ -226,9 +226,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
     }
     for (i = 0; i < 3; ++i) {
         textures[i][0]->SetTexture(Item_GetLocalizedName(selected[i]));
-        textures[i][1]->SetTexture(Item_GetLocalizedAsset(selected[i], 0));
-        textures[i][2]->SetTexture(Item_GetLocalizedAsset(selected[i], 1));
-        textures[i][3]->SetTexture(Item_GetLocalizedAsset(selected[i], 2));
+        textures[i][1]->SetTexture(Item_GetShortDescription(selected[i], 0));
+        textures[i][2]->SetTexture(Item_GetShortDescription(selected[i], 1));
+        textures[i][3]->SetTexture(Item_GetShortDescription(selected[i], 2));
         for (int j = 0; j < 4; ++j) TexMgr_Apply(textures[i][j]);
     }
     for (i = 0; i < 3; ++i) {
@@ -395,7 +395,7 @@ int clFlowRoulette::Decide() {
             this->stage=STAGE_STOP1;
         }
         if(this->stage==STAGE_STOP1) {
-            UI_PlaySeClSound4D();
+            UI_StopSeDecide();
             StopRoll(this->random[0]);
             this->CommitSlotAnim(0,this->selected[0]);
             this->countdown=180;

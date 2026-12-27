@@ -78,20 +78,20 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
     }
     switch (self->kind) {
     case ITEM_RAI_UN:
-        GetSpawnPosition(&vel, 0.6f, 0.6f, 0.7f);
+        Vec3_Set(&vel, 0.6f, 0.6f, 0.7f);
         break;
     case ITEM_YUKI_GUMO:
-        GetSpawnPosition(&vel, 1.0f, 1.2f, 1.5f);
+        Vec3_Set(&vel, 1.0f, 1.2f, 1.5f);
         break;
     case ITEM_AMA_GUMO:
-        GetSpawnPosition(&vel, 0.7f, 0.8f, 1.0f);
+        Vec3_Set(&vel, 0.7f, 0.8f, 1.0f);
         break;
     }
     for (i = 0; i < 4; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e) {
             Vec3_Copy(&e->pos, &pos);
-            GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->flags[0] = 1;
@@ -164,7 +164,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
     }
@@ -336,7 +336,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     yaw = Vec3_HorizontalYawTo(camera, &target);
     self->rotation.x = BuildOrientationFromYaw(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
     self->rotation.y = BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
-    Item_DecayVelocityScalar(self, 1.2f * KartFxParam_GetConst1p5(sub->target));
+    Item_EaseScale(self, 1.2f * KartFxParam_GetConst1p5(sub->target));
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);
     }
@@ -462,7 +462,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
         self->position.y = self->position.y + (gy - sub->u14.grow);
         sub->u14.grow = gy;
     }
-    Item_DecayVelocityScalar(self, 3.0f);
+    Item_EaseScale(self, 3.0f);
 }
 
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
@@ -518,7 +518,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             break;
         }
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_DecayVelocityScalar(self, 3.0f);
+        Item_EaseScale(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
