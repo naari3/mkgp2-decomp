@@ -13476,6 +13476,11 @@ BoomerangItem_Tick the pakkun flower, ShellItem the poison and magic
 mushrooms, PowItem the nebaneba oil, GabyouItem_Tick the pie,
 GabyouItem_Update the blocks, TornadoLaunch_Tick the wanwan; hex suffixes
 like `_3B3C` named other ids. Renames go in docs/notes/function_renames.md.
+All of these are renamed now (12-27 04:50Z), as are the harisenbon (was
+ChainShellPair), the conga (was HornBlastShockwave), the onara and high
+beam (BombItem.c) and Item.c's shared GabyouItem_* helpers. A behaviour
+word in a name (Boomerang, Shell, Bomb) was the usual cause: check the
+model the handler loads before naming an item unit.
 
 ## Destructor calls by their C names (lane 3, 12-27)
 
