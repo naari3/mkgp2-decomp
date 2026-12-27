@@ -467,14 +467,14 @@ SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
     this->effect = effect;
     state = POSTURE_NORMAL;
     hold = 0;
-    pad18 = 0;
+    unused18 = 0;
     scale = 1.0f;
     cur = 0;
-    pad08 = 0;
+    unused08 = 0;
     item = 0;
     timer = 0;
     savedItem = 0;
-    pad2C = 0;
+    unused2C = 0;
     rot.Init();
     trans.Init();
     a0.reset(new clEnemyHitNormal);
