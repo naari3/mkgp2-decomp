@@ -753,7 +753,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 
 
 
-/* 0x801EE36C..0x801EE7F0 (was fn_801EE36C.cpp) */
+/* 0x801EE36C..0x801EE7F0 */
 /* KartPhysics_ApplyMovementForce matches. The transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
@@ -983,7 +983,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
 
 
 
-/* 0x801ED798..0x801EDFEC (was fn_801ED798.cpp) */
+/* 0x801ED798..0x801EDFEC */
 /* Native candidate: 99.90619% text. Matrix multiplication and clearance
  * handling match; corner scaling retains eight FP register differences.
  * This TU stays NonMatching. */
@@ -1406,7 +1406,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 
 
 
-/* 0x801ECB04..0x801ECB88 (was fn_801ECB04.c) */
+/* 0x801ECB04..0x801ECB88 */
 extern "C" {
 
 
@@ -1436,7 +1436,7 @@ void clEnemyRunInterface::StartSpin() {
 float clEnemyRunInterface::CalcSteering(float) {
     return 0.0f;
 }
-/* 0x801ECA14..0x801ECAFC (was fn_801ECA14.c) */
+/* 0x801ECA14..0x801ECAFC */
 extern "C" {
 /* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
@@ -1487,7 +1487,7 @@ static void TravelForward(clEnemyRunInterface *self) {
     self->position.z+=speed*LUTTrig_CosRad(self->yaw);
 }
 
-/* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
+/* 0x801EC9AC..0x801ECA14 */
 extern "C" {
 void clEnemyRunInterface::PickRunChance() {
     float value;
@@ -1610,7 +1610,7 @@ float clEnemyRunInterface::GetAngularVelocity() { return this->angularVelocity; 
 float clEnemyRunInterface::GetSpeed() { return this->speed; }
 }
 
-/* 0x801EC700..0x801EC734 (was fn_801EC700.c) */
+/* 0x801EC700..0x801EC734 */
 extern "C" {
 
 int clEnemyRunInterface::GetPath() {
@@ -1624,7 +1624,7 @@ int clEnemyRunInterface::GetPath() {
 
 }
 
-/* 0x801EC6CC..0x801EC700 (was fn_801EC6CC.c) */
+/* 0x801EC6CC..0x801EC700 */
 extern "C" {
 
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
@@ -1637,7 +1637,7 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
 
 }
 
-/* 0x801EC698..0x801EC6CC (was fn_801EC698.c) */
+/* 0x801EC698..0x801EC6CC */
 extern "C" {
 
 int clEnemyRunInterface::GetWaypointIndex() const {
