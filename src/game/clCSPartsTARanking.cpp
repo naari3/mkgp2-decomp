@@ -39,7 +39,6 @@ struct Cursor {
 };
 typedef std::auto_ptr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
-typedef clCSPartsTARanking RankPanel;
 #define FADETRACK_EXTERN_CTOR
 #include "game/types/FadeTrack.h"
 

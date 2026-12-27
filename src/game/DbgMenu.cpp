@@ -29,7 +29,6 @@ typedef clInputInterface InputPlayer;
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
  * with -sym on its members go to that file's .text after this one's). */
-typedef clHidaka_base DbgScene;
 
 class DbgModel {
 public:
@@ -51,7 +50,7 @@ public:
     virtual void Draw();
     virtual ~clHidaka();
     int sel;
-    DbgScene *scene; /* the debug scene picked from g_dbgSceneEntries, while it runs */
+    clHidaka_base *scene; /* the debug scene picked from g_dbgSceneEntries, while it runs */
     clHidaka() { sel = 8; scene = 0; }
 };
 typedef clHidaka DbgMenu;
@@ -1848,7 +1847,7 @@ extern "C" SceneHdr *DbgScene06_SprMng2Test_Ctor(void)
     return (SceneHdr *)new clHidaka_test05;
 }
 
-extern "C" DbgScene *DbgScene05_TplTest2_Ctor(void)
+extern "C" clHidaka_base *DbgScene05_TplTest2_Ctor(void)
 {
     return new clHidaka_test04;
 }

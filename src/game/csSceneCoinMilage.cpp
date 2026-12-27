@@ -448,9 +448,8 @@ struct MilageCoin {
 };
 
 #include "game/types/clSceneInterface.h"
-typedef clSceneInterface SceneBase;
 
-struct clCSSceneCoinMilage : SceneBase {
+struct clCSSceneCoinMilage : clSceneInterface {
     /* state: the step Update runs */
     enum State {
         STATE_INTRO = 0,     /* waits for the item display */
