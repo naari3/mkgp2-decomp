@@ -1,4 +1,4 @@
-/* The cup round table, 0x801F9820..0x801F98E8: its round/variant/course
+/* The cup round table, 0x801F9820..0x801F98E8: its course/variant/reverse
  * getters over CupRoundParamTable, then the singleton release/get pair that
  * ends the unit. It has no state of its own: it lives in a static byte,
  * which the destructor clears. */
@@ -26,17 +26,17 @@ const CupRoundParams CupRoundParamTable[8][8] = {
     { { 0, 0, 0, 0 }, { 1, 0, 0, 0 }, { 0, 2, 0, 0 }, { 1, 2, 0, 1 }, { 0, 1, 1, 1 }, { 1, 1, 1, 1 }, { 0, 3, 0, 1 }, { 1, 3, 0, 1 } },
 };
 
-int CupRoundTable_GetRound(void *self, int cup, int roundIndex) {
+int CupRoundTable_GetReverse(CupRoundTable *self, int cup, int roundIndex) {
     cup -= 1;
-    return CupRoundParamTable[cup][roundIndex].round;
+    return CupRoundParamTable[cup][roundIndex].reverse;
 }
 
-int CupRoundTable_GetVariant(void *self, int cup, int roundIndex) {
+int CupRoundTable_GetVariant(CupRoundTable *self, int cup, int roundIndex) {
     cup -= 1;
     return CupRoundParamTable[cup][roundIndex].variant;
 }
 
-int CupRoundTable_GetCourse(void *self, int cup, int roundIndex) {
+int CupRoundTable_GetCourse(CupRoundTable *self, int cup, int roundIndex) {
     cup -= 1;
     return CupRoundParamTable[cup][roundIndex].course;
 }

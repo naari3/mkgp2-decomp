@@ -429,7 +429,7 @@ void clEzTopForText::Update() {
             if (mode == 0) {
                 longRound = CupRoundTable_GetCourse(CupRoundTable_GetInstance(), cup, roundIndex);
                 variant = CupRoundTable_GetVariant(CupRoundTable_GetInstance(), cup, roundIndex);
-                reverse = CupRoundTable_GetRound(CupRoundTable_GetInstance(), cup, roundIndex);
+                reverse = CupRoundTable_GetReverse(CupRoundTable_GetInstance(), cup, roundIndex);
             }
         }
         break;

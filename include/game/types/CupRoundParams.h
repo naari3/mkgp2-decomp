@@ -1,12 +1,14 @@
 #ifndef GAME_TYPES_CUPROUNDPARAMS_H
 #define GAME_TYPES_CUPROUNDPARAMS_H
 
-/* One entry of the cup x round table (CupRoundTable_Get*): read by clEzTop
- * and clCSSceneNextRace as course, variant and round. */
+/* One entry of the cup x round table (CupRoundTable_Get*): which of the
+ * cup's two courses, its variant and whether it runs reversed, the values
+ * clEzTop passes to SetCourseParams (longRound, variant, reverse). h is
+ * never read. */
 typedef struct CupRoundParams {
     short course;
     short variant;
-    short round;
+    short reverse;
     short h;
 } CupRoundParams;
 
