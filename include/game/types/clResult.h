@@ -8,7 +8,7 @@
 #include "game/types/clResultType02.h"
 extern "C" {
 extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
-void CupRoundTable_GetInstance(); void CardSession_Reset();
+#include "game/CardSession.h"
 void SetKartVariantOnPlayer(PlayerData *,int);
 }
 struct clResult : clJobRunner {

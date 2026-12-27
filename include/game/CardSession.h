@@ -9,6 +9,7 @@
 extern "C" {
 #endif
 
+void CardSession_Reset(void);
 void CardSession_Step(void);
 int CardSession_AbortForService(void);
 int CardSession_GetEjectError(void);

@@ -8,9 +8,9 @@
  */
 typedef unsigned char u8;
 #include "game/CupRoundTable.h"
+#include "game/clYokome.h"
 extern "C" {
 void DebugPrintf(const char *, ...);
-void JobRunner_GetInstance(void);
 }
 
 struct clMnCardInfo {
