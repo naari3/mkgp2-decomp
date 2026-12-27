@@ -25,7 +25,7 @@ C_REGION_BEGIN
  * used before its definition would go to .data. */
 #include "game/types/Vec.h"
 #include "game/types/Float3.h"
-#include "game/types/HitItem.h"
+#include "game/types/ItemObject.h"
 
 /* The three wall probes of the homing steer: how far ahead, and to which
  * side (in units of 45 degrees). ASSUMED helper: the two tables are local
@@ -74,7 +74,7 @@ const ItemKindDef g_itemHitKinds[24] = {
     { 43, 1, -1, -1, -1, -1 },
 };
 typedef struct ItemHitEntry {
-    HitItem *item;       /* 0x0 */
+    ItemObject *item;       /* 0x0 */
     unsigned char flag;  /* 0x4 */
     int kind;            /* 0x8 */
 } ItemHitEntry;
@@ -87,7 +87,7 @@ int g_itemHitKind62Count;
 int g_itemHitKind46Count;
 int g_itemHitTotal;
 
-int ItemHitRegistry_RemoveEntry(HitItem *item, int unused, int *outTotal) {
+int ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
     int i;
     int j;
 
@@ -114,7 +114,7 @@ int ItemHitRegistry_RemoveEntry(HitItem *item, int unused, int *outTotal) {
     return 1;
 }
 
-int ItemHitRegistry_AddEntry(HitItem *item) {
+int ItemHitRegistry_AddEntry(ItemObject *item) {
     int i;
     int found;
 
@@ -165,7 +165,7 @@ void ItemHitRegistry_PruneStale(void) {
     int i;
 
     for (i = 0; i < 64; i++) {
-        HitItem *it = g_itemHitRegistry[i].item;
+        ItemObject *it = g_itemHitRegistry[i].item;
         unsigned char stale;
 
         if (it == 0) {
@@ -1163,7 +1163,7 @@ void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 /* ==== game/ItemHitPropagation.c (0x800daebc) ==== */
 typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/HitItem.h"
+#include "game/types/ItemObject.h"
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ItemEffectBus.h"
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
@@ -1196,7 +1196,7 @@ static inline int HitDriver_Classify(const KartDriver *kart)
     }
     return 1;
 }
-void Item_PropagateHitToAllDrivers(HitItem *item, KartDriver *excluded)
+void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
 {
     int i;
     for (i = 0; i < 128; i++) {
@@ -1214,7 +1214,7 @@ void Item_PropagateHitToAllDrivers(HitItem *item, KartDriver *excluded)
             classification = HitDriver_Classify((const KartDriver *)driver);
             switch (classification) {
             case 1:
-                ItemHit_Dispatch((ItemObject *)item, 0, &item->position, driver);
+                ItemHit_Dispatch(item, 0, &item->position, driver);
                 break;
             case 2:
                 if (driver->itemBus != 0) {
@@ -1229,7 +1229,7 @@ void Item_PropagateHitToAllDrivers(HitItem *item, KartDriver *excluded)
         }
     }
 }
-void Item_PropagateHitToDriversInRadius(HitItem *item, KartDriver *excluded)
+void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 {
     int i;
     KartDriver *driver;
@@ -1240,7 +1240,7 @@ void Item_PropagateHitToDriversInRadius(HitItem *item, KartDriver *excluded)
     if (item == 0) {
         return;
     }
-    radius = item->radiusScale * g_itemDescriptorTable[item->kind_01C].radius;
+    radius = item->scale * g_itemDescriptorTable[item->sprite.cls].radius;
     radius = 5.0f + radius;
     for (i = 0; i < 128; i++) {
         RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
@@ -1261,7 +1261,7 @@ void Item_PropagateHitToDriversInRadius(HitItem *item, KartDriver *excluded)
                 classification = HitDriver_Classify((const KartDriver *)driver);
                 switch (classification) {
                 case 1:
-                    ItemHit_Dispatch((ItemObject *)item, 0, &position, driver);
+                    ItemHit_Dispatch(item, 0, &position, driver);
                     break;
                 case 2:
                     if (driver->itemBus != 0) {

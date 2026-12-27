@@ -17,7 +17,7 @@ struct clRsCardT1 : clMnTaskInterface {
         PHASE_NO_PLAYS = 11,
         PHASE_CLOSE = 14
     };
-    // Finish is the vtable key in SceneRoleTransitions.cpp. The setup and
+    // Finish is the vtable key in clRsContinue.cpp. The setup and
     // transition units retain their nondeferred/deferred generation modes.
     virtual void Finish();
     virtual ~clRsCardT1();

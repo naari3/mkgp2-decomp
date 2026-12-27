@@ -23,7 +23,7 @@ struct clCGameKP : clCGame {
     CourseEnvironment *env;          /* 0x54 */
     clCamera *scene;            /* 0x58 */
     ChallengeGoalCamera *goalCam; /* 0x5C */
-    CoinVObj *m60;              /* 0x60 */
+    CoinVObj *coinVObj;         /* 0x60 */
     HSD_LObj *lights;         /* 0x64 */
     HudManager *hud;                   /* 0x68 */
     BossKoopa *koopa;           /* 0x6C */
@@ -31,7 +31,7 @@ struct clCGameKP : clCGame {
     DemoVfx *demoVfx;           /* 0x74 */
     DefeatDemo *defeatDemo;     /* 0x78 */
     unsigned char active;       /* 0x7C */
-    unsigned char m7D;          /* 0x7D */
+    unsigned char startSePlaying; /* 0x7D: SE 0x33 runs until the race starts */
     unsigned char demoMode;     /* 0x7E */
     unsigned char defeated;     /* 0x7F */
     int demoFrame;              /* 0x80 */

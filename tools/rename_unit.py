@@ -1,62 +1,89 @@
 #!/usr/bin/env python3
-"""rename_unit: give a unit another file name, everywhere it is keyed.
+"""Rename a source unit (a file under src/) and every reference to its path.
 
-    python3 -I tools/rename_unit.py game/Old.cpp game/New.cpp
+    python3 -I tools/rename_unit.py [--write] game/Old.cpp game/New.cpp [...pairs]
 
-Moves src/<old> to src/<new> (git mv) and follows up in configure.py (the
-Object line, and stem lists such as DATA_ALIGN4_TUS), config/GNLJ82/splits.txt,
-tools/extab_user_renames.json (the unit's key, as text), tools/data_order.json
-and the `__sinit_<file>` symbol in config/GNLJ82/symbols.txt. A change of
-extension is refused when it would change the language (a .c unit built as C
-to .cpp or back); a `.c` unit built with -lang=c++ may become .cpp, and its
-flag is dropped. Afterwards: run configure.py, build, compare main.dol.
+For each pair: `git mv src/<old> src/<new>`, then replaces the unit path in
+configure.py, config/, tools/ (text files, edited as text: JSON files are not
+re-serialised), docs/open_work.md and docs/notes/rtti_classes.tsv (also the
+quoted unit name without the extension, "game/Old"), and the bare
+file name (`Old.cpp`) in comments under src/ and include/ when the base name is
+distinctive (not a generic name like Dtor.cpp). Without --write it only lists
+what would change. Record the pair in docs/notes/function_renames.md yourself:
+mkgp2-pc patches apply by path.
 """
-import os, re, subprocess, sys, json
+import os
+import re
+import subprocess
+import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEXT_EXT = ('.py', '.json', '.jsonl', '.tsv', '.txt', '.md', '.yml', '.yaml', '.sh', '.toml', '.csv')
+GENERIC = {'Dtor.cpp', 'Ctor.cpp', 'Init.cpp', 'main.cpp'}
 
-def die(msg):
-    sys.exit('rename_unit: ' + msg)
 
-def rw(path, fn):
-    p = os.path.join(ROOT, path)
-    if not os.path.exists(p): return
-    t = open(p).read(); n = fn(t)
-    if n != t: open(p, 'w').write(n); print('  ' + path)
+def tracked(paths):
+    out = subprocess.run(['git', 'ls-files', '-z', '--'] + paths, capture_output=True, check=True).stdout
+    return [p for p in out.decode().split('\0') if p]
+
+
+def targets():
+    files = ['configure.py', 'docs/open_work.md', 'docs/notes/rtti_classes.tsv']
+    files += tracked(['config'])
+    files += [p for p in tracked(['tools']) if p.endswith(TEXT_EXT)]
+    return files
+
 
 def main():
-    if len(sys.argv) != 3: die('usage: rename_unit.py game/Old.c game/New.c')
-    old, new = sys.argv[1], sys.argv[2]
-    if not os.path.exists(os.path.join(ROOT, 'src', old)): die('no src/%s' % old)
-    if os.path.exists(os.path.join(ROOT, 'src', new)): die('src/%s exists' % new)
-    conf = open(os.path.join(ROOT, 'configure.py')).read()
-    m = re.search(r'Object\(\w+, "%s"[^\n]*' % re.escape(old), conf)
-    if not m: die('no Object line for %s' % old)
-    line = m.group(0)
-    oe, ne = os.path.splitext(old)[1], os.path.splitext(new)[1]
-    cxx = lambda e: e in ('.cpp', '.cc', '.cp')
-    newline = line.replace('"%s"' % old, '"%s"' % new, 1)
-    if cxx(oe) != cxx(ne):
-        if cxx(ne) and '"-lang=c++"' in line:
-            newline = re.sub(r'"-lang=c\+\+",\s*|,\s*"-lang=c\+\+"', '', newline)
-        else:
-            die('%s -> %s changes the language of the unit' % (oe, ne))
-    print('renaming %s -> %s' % (old, new))
-    subprocess.check_call(['git', 'mv', os.path.join('src', old), os.path.join('src', new)], cwd=ROOT)
-    so, sn = os.path.splitext(old)[0], os.path.splitext(new)[0]
-    def fconf(t):
-        t = t.replace(line, newline, 1)
-        return t.replace('    "%s",\n' % so, '    "%s",\n' % sn)
-    rw('configure.py', fconf)
-    rw('config/GNLJ82/splits.txt', lambda t: t.replace('\n%s:\n' % old, '\n%s:\n' % new))
-    rw('tools/extab_user_renames.json', lambda t: t.replace('"src/%s": {' % old, '"src/%s": {' % new))
-    rw('tools/data_order.json', lambda t: t.replace('"%s"' % old, '"%s"' % new).replace('"src/%s"' % old, '"src/%s"' % new))
-    mang = lambda u: re.sub(r'[^A-Za-z0-9]', '_', os.path.basename(u))
-    rw('config/GNLJ82/symbols.txt', lambda t: t.replace('__sinit_%s ' % mang(old), '__sinit_%s ' % mang(new)))
-    json.loads(open(os.path.join(ROOT, 'tools/extab_user_renames.json')).read())
-    out = subprocess.run(['git', 'grep', '-n', '-F', os.path.basename(old), '--', 'src', 'include', 'tools/*.json', 'tools/*.txt'],
-                         cwd=ROOT, capture_output=True, text=True).stdout
-    if out: print('still named in:\n' + out[:2000])
+    args = sys.argv[1:]
+    write = '--write' in args
+    args = [a for a in args if a != '--write']
+    if not args or len(args) % 2:
+        print(__doc__)
+        return 2
+    pairs = list(zip(args[0::2], args[1::2]))
+    for old, new in pairs:
+        if not os.path.exists('src/' + old):
+            sys.exit('missing src/' + old)
+        if os.path.exists('src/' + new):
+            sys.exit('exists src/' + new)
+    changed = {}
+    for old, new in pairs:
+        srcfiles = tracked(['src', 'include'])
+        path_re = re.compile(r'(?<![\w./-])((?:src/)?)' + re.escape(old) + r'(?![\w.])')
+        for f in targets():
+            if not os.path.exists(f):
+                continue
+            s = open(f, encoding='utf-8', errors='surrogateescape').read()
+            t = path_re.sub(lambda m: m.group(1) + new, s)
+            # Unit names without the extension ("game/Old" in configure.py's
+            # TU lists, "unit" fields of tools/patterns/*.jsonl).
+            t = re.sub(r'(["\'])((?:main/)?)' + re.escape(os.path.splitext(old)[0]) + r'\1',
+                       lambda m: m.group(1) + m.group(2) + os.path.splitext(new)[0] + m.group(1), t)
+            if t != s:
+                changed.setdefault(f, []).append(old)
+                if write:
+                    open(f, 'w', encoding='utf-8', errors='surrogateescape').write(t)
+        ob, nb = os.path.basename(old), os.path.basename(new)
+        if ob not in GENERIC:
+            bare_re = re.compile(r'(?<![\w./-])(?:src/)?(?:game/)?' + re.escape(ob) + r'(?!\w)')
+            for f in srcfiles + ['configure.py', 'docs/open_work.md']:
+                if f == 'src/' + old or not f.endswith(('.c', '.cpp', '.h', '.inc', '.hpp', '.py', '.md')) or not os.path.exists(f):
+                    continue
+                s = open(f, encoding='utf-8', errors='surrogateescape').read()
+                if ob not in s:
+                    continue
+                t = bare_re.sub(lambda m: m.group(0)[:-len(ob)] + nb if '/' in m.group(0) else nb, s)
+                if t != s:
+                    changed.setdefault(f, []).append(old)
+                    if write:
+                        open(f, 'w', encoding='utf-8', errors='surrogateescape').write(t)
+        if write:
+            subprocess.run(['git', 'mv', 'src/' + old, 'src/' + new], check=True)
+    for f, olds in sorted(changed.items()):
+        print(f'{f}: {", ".join(olds)}')
+    print(('renamed' if write else 'would rename') + f' {len(pairs)} unit(s), {len(changed)} file(s) edited')
+    return 0
+
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -11,7 +11,7 @@ struct TextManager;
 struct KartDriver;
 
 /* The star shown when the roulette hands the kart an item,
- * KartDriver::rubStar (KartAlertPanel.cpp). */
+ * KartDriver::rubStar (clRubStar.cpp). */
 struct clRubStar {
     virtual ~clRubStar();
     unsigned char active;

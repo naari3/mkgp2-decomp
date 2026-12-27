@@ -226,10 +226,10 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
         EffectSpeed_Stop(mediaReq);
         ShadowBillboard_SetHeightOffset(owner->camera.get(), 0.0f);
         lane->itemId = -1;
-        lane->itemKind = -1;
-        lane->state8 = 0;
-        lane->stateC = 0;
-        lane->state10 = 0;
+        lane->timer = -1;
+        lane->desc = 0;
+        lane->itemObj = 0;
+        lane->mode = 0;
         lane->blend = 1.0f;
     }
     this->intensity10 *= -1.0f;
@@ -242,17 +242,17 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *
 }
 
 inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
-    ItemEffectLaneRun *lane = (ItemEffectLaneRun *)lane_;
+    ItemEffectLane *lane = lane_;
 
     lane->itemId = itemId;
     lane->itemObj = itemObj;
     lane->desc = desc;
     if (duration < 0) {
-        lane->timer = lane->desc->duration10;
+        lane->timer = lane->desc->defaultDuration;
     } else {
         lane->timer = duration;
     }
-    if (lane->desc->kind14 == 1) {
+    if (lane->desc->bySide == 1) {
         if (lane->itemObj != 0) {
             ItemObject *o = (ItemObject *)lane->itemObj;
             float mtx[16];
@@ -297,7 +297,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
         lane->blend = 1.0f;
     }
 
-    if (lane->desc->strPcbKind8 == 1) {
+    if (lane->desc->slowsKart == 1) {
         KartMovement *mov;
 
         owner->ShakeWheel();

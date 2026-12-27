@@ -1,7 +1,7 @@
 #ifndef GAME_SCENEROLETRANSITIONS_H
 #define GAME_SCENEROLETRANSITIONS_H
 
-/* The continue scenes' factories (SceneRoleTransitions.cpp) that other
+/* The continue scenes' factories (clRsContinue.cpp) that other
  * units call; each returns its new scene as the scene interface. */
 
 struct clSceneInterface;

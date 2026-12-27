@@ -1,6 +1,6 @@
 /* Animation data of the Dino Dino Jungle dinosaur and start gate, the first
  * part of clDNBress's .rodata (0x803C6ED0..0x803D01BC). Included once, by
- * clDNBress.cpp: the constructor reaches its strings off this section's base.
+ * dnBress.cpp: the constructor reaches its strings off this section's base.
  * The motion tables are the same as clDNStartDino's (that unit has a few more
  * entries), so they carry the same names, here with internal linkage: joint
  * lists k<file>_Joints / _Extra / _Names, per-joint channel tables

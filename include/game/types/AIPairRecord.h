@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_AIPAIRRECORD_H
 #define GAME_TYPES_AIPAIRRECORD_H
 
-/* One of the eight 0x38-byte AI tracking records ThinkBoxCreate.cpp keeps
+/* One of the eight 0x38-byte AI tracking records clEnemyThinkBox.cpp keeps
  * per kart (nearest rival, catch-up timer, avoidance state). */
 struct KartDriver;
 

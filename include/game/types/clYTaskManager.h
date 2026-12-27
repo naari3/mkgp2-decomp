@@ -14,7 +14,7 @@
  * Every unit that uses a manager generates the destructor, the table and
  * the members it calls; the linker keeps the first copy of each and drops
  * the others. The kept ones: for clMnTaskInterface the destructor and
- * KillAll/Find/Add (0x801F4C7C..0x801F4E78) from game/NamCamFlow.cpp; for
+ * KillAll/Find/Add (0x801F4C7C..0x801F4E78) from game/clEzNamCam2.cpp; for
  * clCTaskInterface the destructor, KillAll and Add from
  * game/clTimeupDisp.cpp, Find and Contains from game/HudManager.cpp (the
  * first unit that calls those two).

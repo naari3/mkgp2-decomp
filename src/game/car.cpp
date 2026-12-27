@@ -199,10 +199,10 @@ typedef struct IdFlagPair {
 
 typedef struct ItemEffectLane {
     int itemId;                        /* +0x00 (table+0x28) */
-    int itemKind;                      /* +0x04 */
-    int state8;                        /* +0x08 */
-    int stateC;                        /* +0x0c */
-    int state10;                       /* +0x10 */
+    int timer;                         /* +0x04: frames left */
+    const struct ItemEffectDesc *desc; /* +0x08 */
+    void *itemObj;                     /* +0x0c: the item object that caused it, or 0 */
+    int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
     inline void Clear(clCarObject *owner, struct EffectSteering *steering, struct SpeedInitOwner *speed);
 } ItemEffectLane;
@@ -260,11 +260,11 @@ typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject
 typedef struct ItemEffectDesc {
     int laneIdx;                       /* 0x0 */
     int itemId;                        /* 0x4 */
-    unsigned char strPcbKind8;         /* 0x8 */
+    unsigned char slowsKart;           /* 0x8: 1: shake the wheel, speed x0.35 and a hop */
     char pad_0x9[0x3];
     int hitGuardFrames;                /* 0xc: frames the kart takes no further hits after this one */
-    int duration10;                    /* 0x10 */
-    unsigned char kind14;              /* 0x14 */
+    int defaultDuration;                    /* 0x10 */
+    unsigned char bySide;              /* 0x14: 1: the lane mode (1/2) and sign follow the side the item is on */
     char pad_0x15[0x3];
     int steerKind18;                   /* 0x18 */
     float steerParam1c;                /* 0x1c */
@@ -283,17 +283,6 @@ typedef struct ItemEffectDesc {
     ItemEffectApplyFn onApply50;       /* 0x50 */
     char pad_0x54[0x10];
 } ItemEffectDesc;
-
-/* run-view of one effect lane (ItemEffectTable lanes at +0x28, stride 0x18)
- * as consumed by ItemEffect_Dispatch (base-relative) */
-typedef struct ItemEffectLaneRun {
-    int itemId;                        /* +0x00 */
-    int timer;                         /* +0x04 */
-    const ItemEffectDesc *desc;        /* +0x08 */
-    void *itemObj;                     /* +0x0c */
-    int mode;                          /* +0x10 */
-    float blend;                       /* +0x14 */
-} ItemEffectLaneRun;
 
 /* cursor view of the same lane fields at displacement +0x28 (table-base walk
  * form used by TickLanes__15ItemEffectTableFv) */
@@ -632,8 +621,8 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     st = o->steering.p; sp = o->speed.p; act = o->isPlayer;
     owner = o; steering = st; speed = sp; laneKindC = act;
     intensity10 = 1.0f; hitGuardFrames = 0; wheelWobbleFrames = 0; squashPhase = 0.0f; landingSeTimer = 0.0f;
-    lanes[0].itemId = -1; lanes[0].itemKind = -1; lanes[0].state8 = 0; lanes[0].stateC = 0; lanes[0].state10 = 0;
-    lanes[0].blend = 1.0f; lanes[1].itemId = -1; lanes[1].itemKind = -1; lanes[1].state8 = 0; lanes[1].stateC = 0; lanes[1].state10 = 0; lanes[1].blend = 1.0f;
+    lanes[0].itemId = -1; lanes[0].timer = -1; lanes[0].desc = 0; lanes[0].itemObj = 0; lanes[0].mode = 0;
+    lanes[0].blend = 1.0f; lanes[1].itemId = -1; lanes[1].timer = -1; lanes[1].desc = 0; lanes[1].itemObj = 0; lanes[1].mode = 0; lanes[1].blend = 1.0f;
 }
 /* Taking a running item effect off the kart. The callers go through the
  * smart pointers' operator->: reading `.p` numbers the table pointer ahead of
@@ -648,10 +637,10 @@ inline void ItemEffectLane::Clear(clCarObject *owner, struct EffectSteering *ste
         EffectSpeed_Stop(speed);
         ShadowBillboard_SetHeightOffset(owner->camera.p, 0.0f);
         itemId = -1;
-        itemKind = -1;
-        state8 = 0;
-        stateC = 0;
-        state10 = 0;
+        timer = -1;
+        desc = 0;
+        itemObj = 0;
+        mode = 0;
         blend = 1.0f;
     }
 }
@@ -693,7 +682,7 @@ static inline int ItemEffectTable_GetEffectItemId(ItemEffectTable *table)
 static inline int ItemEffectTable_GetEventMode(ItemEffectTable *table)
 {
     if ((unsigned char)(table->lanes[0].itemId >= 0) == 1) {
-        return table->lanes[0].state10;
+        return table->lanes[0].mode;
     }
     return 0;
 }
@@ -1012,7 +1001,7 @@ static inline void Car_StartItemHit(clCarObject *self, ItemEffectBus *bus) {
     ItemEffectTable *table = self->effectTable.p;
     int itemId = table->effectItemId;
     unsigned char hasItem = table->lanes[0].itemId >= 0;
-    ItemEffectBus_ApplyItemEventSet(bus, itemId, (hasItem == 1) ? table->lanes[0].state10 : 0);
+    ItemEffectBus_ApplyItemEventSet(bus, itemId, (hasItem == 1) ? table->lanes[0].mode : 0);
     TornadoEffect_SetSecondaryItemVisual(self->tornado.p, itemId, 1);
     KartItemAudio_PlayHitConfirmSE(self->audio.p, itemId);
 }

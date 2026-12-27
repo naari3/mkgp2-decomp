@@ -3,7 +3,7 @@
 #include "game/ContinueScene_private.h"
 #include "game/types/clMnCardClasses.h"
 
-// The task of the continue screen (ContinueScene.cpp). The destructor is
+// The task of the continue screen (RsContinue00.cpp). The destructor is
 // its key function.
 struct clRsContinueTask : clMnCardT0Interface {
     /* state: Update's steps of the grand prix continue prompt (6 is not

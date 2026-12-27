@@ -5,7 +5,7 @@
 
 struct clCarObject; struct ChallengeGoalCamera; struct CoinIcons; struct CourseEnvironment; struct HSD_LObj; struct HudManager; struct LakituStart; struct clCamera; struct clShadow;
 
-/* The YI coin challenge (src/game/CoinChallenge.cpp). */
+/* The YI coin challenge (src/game/clCGameYI.cpp). */
 struct clCGameYI : clCGame {
     /* 0x08 */ struct clCarObject *car;
     /* 0x0C */ LakituStart *lakitu;

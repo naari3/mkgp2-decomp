@@ -756,7 +756,7 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     this->env = 0;
     this->scene = 0;
     this->goalCam = 0;
-    this->m60 = 0;
+    this->coinVObj = 0;
     this->lights = 0;
     this->hud = 0;
     this->koopa = 0;
@@ -764,7 +764,7 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     this->demoVfx = 0;
     this->defeatDemo = 0;
     this->active = 0;
-    this->m7D = 0;
+    this->startSePlaying = 0;
     this->demoMode = 0;
     this->defeated = 0;
     this->demoFrame = 0;
@@ -865,7 +865,7 @@ clCGameKP::clCGameKP() {
     InitFields();
     RaceGame_InitManagers();
     env = new CourseEnvironment;
-    m60 = 0;
+    coinVObj = 0;
     lights = 0;
     g_raceCamera = 0;
     ProcessSystemTick(0);
@@ -952,8 +952,8 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete rival;
     delete cmd;
     g_raceCamera = 0;
-    if (m60 != 0) {
-        delete m60;
+    if (coinVObj != 0) {
+        delete coinVObj;
     }
     if (lights != 0) {
         ObjUnref(lights);
@@ -1290,13 +1290,13 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         active = 1;
     }
     if (!IsRaceStarted()) {
-        if (m7D == 0) {
+        if (startSePlaying == 0) {
             SoundMgr_Play(0x33);
-            m7D = 1;
+            startSePlaying = 1;
         }
-    } else if (m7D == 1) {
+    } else if (startSePlaying == 1) {
         ClSound_FadeOut(0x33, 1);
-        m7D = 0;
+        startSePlaying = 0;
     }
     {
         InputState *input = g_pInputState;

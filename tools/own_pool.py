@@ -6,7 +6,7 @@
     python3 -I tools/own_pool.py --all [--skip REGEX] [--max N]
     python3 -I tools/own_pool.py game/clFlow.cpp --lo 0x806D9880   # pool opens below the first named literal
     OWN_POOL_EXTEND=1 python3 -I tools/own_pool.py game/clCGameDK.cpp  # the unit owns the pool's start already
-    OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/NamCamFlow.cpp  # one of several runs
+    OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/clEzNamCam2.cpp  # one of several runs
                                                     # (or the run ends where its owned part starts)
 
 A unit qualifies when the pool objects its target code reads (SDA21
