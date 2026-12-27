@@ -4,7 +4,7 @@
 #include "game/types/clCarObject.h"
 /* clGameMain: the race game mode job (clJobRunner) and the race scene globals
  * around it. One original translation unit (0x800A07B4..0x800A0BE8): the
- * five former units GameModeBase_FrameUpdate2.cpp, GameModeBase.cpp,
+ * former units GameModeBase_FrameUpdate2.cpp, GameModeBase.cpp,
  * GameMode_DispatchSceneInit.c, CarObjects_FindByEventType.c,
  * RaceScene_PlayerSlots.c, CourseData_GetDefaultPathKey_Safe.c and
  * CourseData.c, in address order (normal mode). It owns the built-in light
