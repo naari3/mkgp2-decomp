@@ -1,5 +1,5 @@
-#ifndef EFFECT_FA_PRIVATE_H
-#define EFFECT_FA_PRIVATE_H
+#ifndef GAME_MAPEFFECTFAPRIVATE_H
+#define GAME_MAPEFFECTFAPRIVATE_H
 
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapobject/mapobject.h"
