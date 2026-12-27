@@ -1404,7 +1404,7 @@ game/RakugakiPenItem.c:
 	.data       start:0x80421840 end:0x80421868
 	.sdata2     start:0x806D63F8 end:0x806D6478
 
-game/BoomerangItem.c:
+game/PakkunFlowerItem.c:
 	extab       start:0x8000B7B4 end:0x8000B7CC
 	extabindex  start:0x800240A4 end:0x800240C8
 	.text       start:0x800FEE8C end:0x80100284

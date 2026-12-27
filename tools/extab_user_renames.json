@@ -13736,7 +13736,7 @@
     "@598": "@etb_8000B2A4",
     "@599": "@eti_8002396C"
   },
-  "src/game/BoomerangItem.c": {
+  "src/game/PakkunFlowerItem.c": {
     "@95": "@etb_8000B7B4",
     "@96": "@eti_800240A4",
     "@406": "@etb_8000B7BC",

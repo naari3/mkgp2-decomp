@@ -1,12 +1,12 @@
 #ifndef GAME_TYPES_ITEMOBJECT_H
 #define GAME_TYPES_ITEMOBJECT_H
 
-#include "game/types/BoomerangWork.h"
+#include "game/types/PakkunFlowerWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/SpriteSlot.h"
 #include "game/types/Vec.h"
 
-struct BoomerangReturnState {
+struct PakkunFlowerReturnState {
     unsigned char state;
     unsigned char step;
 };
@@ -67,8 +67,8 @@ struct ItemObject {
     /* 0x0EC */ union {
         unsigned char work[0x100];
         ItemWorkCommon common;
-        BoomerangWork boomerang;
-        struct BoomerangReturnState boomerangReturn;  /* hand part of the boomerang, kind 0x57 */
+        PakkunFlowerWork pakkunFlower;
+        struct PakkunFlowerReturnState flowerReturn;  /* hand part of the pakkun flower, kind 0x57 */
         struct {
             unsigned char pad_00[0x20];
             float radiusScale;  /* scales both ends of the kart collision cone */

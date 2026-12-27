@@ -656,7 +656,7 @@ config.libs = [
             Object(Matching, "game/ItemObject_Harisenbon.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),  #g2
             Object(Matching, "game/SceneTable.c", extra_cflags=["-rostr"]),
-            Object(Matching, "game/BoomerangItem.c", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
+            Object(Matching, "game/PakkunFlowerItem.c", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/GameMode_TitleSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),  #g2
             Object(Matching, "game/SpecialFaceTables.c"),
             Object(Matching, "game/RankLog.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-use_lmw_stmw on", "-sym on"]),

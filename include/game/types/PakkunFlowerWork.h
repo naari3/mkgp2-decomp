@@ -1,9 +1,9 @@
-#ifndef GAME_TYPES_BOOMERANGWORK_H
-#define GAME_TYPES_BOOMERANGWORK_H
+#ifndef GAME_TYPES_PAKKUNFLOWERWORK_H
+#define GAME_TYPES_PAKKUNFLOWERWORK_H
 
-/* The boomerang stores its hand and flight state in the common item work area. */
-typedef struct BoomerangWork BoomerangWork;
-struct BoomerangWork {
+/* The pakkun flower stores its hand and flight state in the common item work area. */
+typedef struct PakkunFlowerWork PakkunFlowerWork;
+struct PakkunFlowerWork {
     /* 0x000 */ unsigned char thrown;
     /* 0x001 */ unsigned char hits;
     /* 0x002 */ unsigned char pad_002[0x2];
@@ -20,7 +20,7 @@ struct BoomerangWork {
     /* 0x080 */ unsigned char pad_080[0x10];
     /* 0x090 */ unsigned char spawned;
     /* 0x091 */ unsigned char pad_091[0x3];
-    /* 0x094 */ union BoomerangOwner {  /* common owner word; boomerang uses the slot index */
+    /* 0x094 */ union PakkunFlowerOwner {  /* common owner word; pakkun flower uses the slot index */
         int slot;
         void *pointer;
     } owner;
@@ -32,4 +32,4 @@ struct BoomerangWork {
     /* 0x0F1 */ unsigned char pad_0F1[0x3];
 };
 
-#endif /* GAME_TYPES_BOOMERANGWORK_H */
+#endif /* GAME_TYPES_PAKKUNFLOWERWORK_H */

@@ -15,7 +15,7 @@ void BananaTriple_Dispatch_32to36(struct ItemObject *self);
 void OnaraItem_Tick(struct ItemObject *self);
 void HighBeamItem_Tick(struct ItemObject *self);
 void BombItem_Update(struct ItemObject *self);
-void BoomerangItem_Tick(struct ItemObject *self);
+void PakkunFlowerItem_Tick(struct ItemObject *self);
 void EggItem_Dispatch_38(struct ItemObject *self);
 void JigenBakudanItem_Dispatch_2Eto31(struct ItemObject *self);
 void PieItem_Tick(struct ItemObject *self);

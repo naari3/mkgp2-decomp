@@ -93,7 +93,7 @@ ItemClassRow g_itemClassTable[278] = {
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, "***", 0, { 0, 0, 0 } },
     { HandOverItem_Tick, 1, 2, 0, 0, -1, { 0, 0, 0 }, "magic hand", 2, { 0, 0, 0 } },
     { RakugakiPenItem_Tick, 1, 5, 0, 1, 6, { 0, 0, 0 }, "rakugaki pen", 2, { 0, 0, 0 } },
-    { BoomerangItem_Tick, 1, 7, 0, 0, -1, { 0, 0, 0 }, "pakkun flower", 0, { 0, 0, 0 } },
+    { PakkunFlowerItem_Tick, 1, 7, 0, 0, -1, { 0, 0, 0 }, "pakkun flower", 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, "***", 2, { 0, 0, 0 } },
     { Item_Tick_KinokoNoKona, 1, 7, 0, 0, -1, { 0, 0, 0 }, "kinoko no kona", 2, { 0, 0, 0 } },
     { Item_Tick_SealMissile, 1, 5, 0, 1, 6, { 0, 0, 0 }, "jump fuuin misile", 2, { 0, 0, 0 } },
