@@ -258,8 +258,8 @@ data extern without a reason is left there (461 at 15:40Z). How:
 
 Checked against mkgp2-pc main 231c321c0 (44 files in `port/patches/`). The
 source here was changed so that MWCC output stays byte-identical and the
-port's clang accepts it as is; the sync thread drops the patch at the next
-upstream merge.
+port's clang accepts it as is. Done: mkgp2-pc main c7e7e799e (12-26 sync, 42
+patches) has none of the five patches below any more.
 
 | Patch | Change here |
 |---|---|
