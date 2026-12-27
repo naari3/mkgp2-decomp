@@ -83,7 +83,7 @@ void ItemObject_Tick_Kind41_KuppaShell(struct ItemObject *self);
 void ItemObject_TickHornBlastShockwave(struct ItemObject *self);
 void KartImpactRingItem_Update(struct ItemObject *self);
 void TaraiItem_Dispatch_393A(struct ItemObject *self);
-void PowItem_Update(struct ItemObject *self);
+void NebanebaOilItem_Update(struct ItemObject *self);
 void ShellItem_Update(struct ItemObject *self);
 void RakugakiPenItem_Tick(struct ItemObject *self);
 void TaruItem_Dispatch_37(struct ItemObject *self);

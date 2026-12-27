@@ -609,7 +609,7 @@ config.libs = [
             Object(Matching, "game/clMiyoshiCardCreate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             MslObject(Matching, "game/BiribiriLand.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/Sci2Card_ReceiptTables.c"),
-            Object(Matching, "game/PowItem.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
+            Object(Matching, "game/NebanebaOilItem.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
             Object(Matching, "game/ShellItem.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TornadoItem.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TornadoFlight.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b"\x00\x00"),

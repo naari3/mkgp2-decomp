@@ -1,9 +1,10 @@
 /*
- * PowItem @ 0x800F5B7C..0x800F6F54 (unit-claim #63).
+ * NebanebaOilItem @ 0x800F5B7C..0x800F6F54 (unit-claim #63; was PowItem.c).
  *
- * POW-family item unit: PowItem_TickHitResolve / PowItem_TickActive /
- * PowItem_Update. The item header is shared with the other item handlers.
- * The POW-specific work area starts at +0xEC.
+ * The nebaneba oil (ITEM_NEBANEBA_OIL 0x4A, it_c_07_neba_oil.dat):
+ * NebanebaOilItem_TickHitResolve / NebanebaOilItem_TickActive /
+ * NebanebaOilItem_Update. The item header is shared with the other item
+ * handlers. The oil's own work area starts at +0xEC.
  */
 
 #define ITEM_VECS_BY_VALUE
@@ -45,7 +46,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 #include "game/byvalue/Item_BounceOffWall.h"
 #include "game/byvalue/Mtx44_Translate.h"
 #ifdef __MWERKS__
-/* By value without the inline copy helper: with it PowItem_TickActive gets
+/* By value without the inline copy helper: with it NebanebaOilItem_TickActive gets
  * other registers. */
 extern void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, Vec position, Vec direction);
 extern float Item_ProbeForwardGroundPitch(Vec origin, float yaw, float distance, float heightAdjustment);
@@ -58,12 +59,12 @@ extern float Item_ProbeForwardGroundPitch(Vec origin, float yaw, float distance,
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
 
-static inline void PowItem_Fall(float *v, float g)
+static inline void NebanebaOilItem_Fall(float *v, float g)
 {
     *v = *v + g;
 }
 
-static void PowItem_SpawnHitFlash(Vec pos, void *driver)
+static void NebanebaOilItem_SpawnHitFlash(Vec pos, void *driver)
 {
     int i;
     DrawEffect *fx;
@@ -84,7 +85,7 @@ static void PowItem_SpawnHitFlash(Vec pos, void *driver)
 
 /* The same burst, bound to a kart when there is one; only a burst without a
  * kart flies apart. */
-static void PowItem_SpawnTargetFlash(Vec pos, void *target)
+static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target)
 {
     int i;
     DrawEffect *fx;
@@ -105,7 +106,7 @@ static void PowItem_SpawnTargetFlash(Vec pos, void *target)
     }
 }
 
-static void PowItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     int code;
 
@@ -127,7 +128,7 @@ static void PowItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void PowItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     int code;
 
@@ -147,7 +148,7 @@ static void PowItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
+void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
 {
     float groundY;
     Vec kartTrans;
@@ -196,14 +197,14 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     }
     if (sub->target == 0) {
         if (self->mode != 5) {
-            PowItem_Fall(&self->velocity.y, -0.1f);
+            NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
             self->position.y = self->position.y + (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }
     } else {
-        PowItem_Fall(&sub->vel.y, -0.1f);
+        NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         Mtx44_GetTranslation_RowMajor(&anchorTrans,
                                       KartDriver_GetKartRootMtx(sub->target));
@@ -212,7 +213,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     Item_HideDuringCoinJump(self, sub->target);
 }
 
-static inline void PowItem_DropChildren(ItemWorkCommon *sub)
+static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub)
 {
     DrawEffect *fx = sub->effect;
     if (fx != 0) {
@@ -223,7 +224,7 @@ static inline void PowItem_DropChildren(ItemWorkCommon *sub)
     Item_FreeAndClear(&sub->child);
 }
 
-void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
+void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
 {
     int hit;
     int hit2;
@@ -274,7 +275,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemHitRegistry_AddEntry(self, (unsigned char)self->subStep++);
             /* fall through */
         case ITEM_STEP_RUN:
-            PowItem_Fall(&self->velocity.y, -0.1f);
+            NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
             self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
@@ -308,13 +309,13 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.5f);
             SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
-            PowItem_SpawnHitFlash(self->position, sub->target);
-            PowItem_DropChildren(sub);
+            NebanebaOilItem_SpawnHitFlash(self->position, sub->target);
+            NebanebaOilItem_DropChildren(sub);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            PowItem_DropChildren(sub);
+            NebanebaOilItem_DropChildren(sub);
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -370,11 +371,11 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.2f);
                 SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
-                PowItem_SpawnTargetFlash(self->position, 0);
+                NebanebaOilItem_SpawnTargetFlash(self->position, 0);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            PowItem_SpawnTargetFlash(self->position, self->hitBy);
+            NebanebaOilItem_SpawnTargetFlash(self->position, self->hitBy);
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
@@ -445,7 +446,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         } else {
             Item_HitOff(self);
-            PowItem_DropChildren(sub);
+            NebanebaOilItem_DropChildren(sub);
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
@@ -472,7 +473,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void PowItem_Update(ItemObject *self)
+void NebanebaOilItem_Update(ItemObject *self)
 {
     float mtx[4][4];
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
@@ -486,27 +487,27 @@ void PowItem_Update(ItemObject *self)
         Item_StartActiveWithPriority(self, 3);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
-        PowItem_TickActive(self, sub);
+        NebanebaOilItem_TickActive(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            PowItem_TickHitResolve(self, sub);
+            NebanebaOilItem_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TETHER:
-            PowItem_TetherToKart(self, sub);
+            NebanebaOilItem_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            PowItem_TickHitResolve(self, sub);
+            NebanebaOilItem_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_PUSHED:
-            PowItem_OrbitBack(self, sub);
+            NebanebaOilItem_OrbitBack(self, sub);
             break;
         case ITEM_REACT_FELL:
-            PowItem_TickHitResolve(self, sub);
+            NebanebaOilItem_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            PowItem_TickHitResolve(self, sub);
+            NebanebaOilItem_TickHitResolve(self, sub);
             break;
         }
         break;

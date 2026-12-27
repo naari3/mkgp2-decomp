@@ -81,7 +81,7 @@ ItemClassRow g_itemClassTable[278] = {
     { ShellItem_Update, 1, 5, 1, 0, -1, { 0, 0, 0 }, "doku kinoko", 2, { 0, 0, 0 } },
     { ShellItem_Update, 1, 6, 0, 0, -1, { 0, 0, 0 }, "genkaku kinoko", 2, { 0, 0, 0 } },
     { ShellItem_Update, 0, 0, 0, 0, 6, { 0, 0, 0 }, "***", 2, { 0, 0, 0 } },
-    { PowItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "nebaneba oil", 2, { 0, 0, 0 } },
+    { NebanebaOilItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "nebaneba oil", 2, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, "***", 0, { 0, 0, 0 } },
     { BombItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "bom hei", 3, { 0, 0, 0 } },
     { TornadoLaunch_Tick, 1, 5, 0, 0, 6, { 0, 0, 0 }, "wanwan", 4, { 0, 0, 0 } },
