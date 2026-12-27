@@ -264,11 +264,12 @@ static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
     }
 }
 
+/* An accessor: compared directly, `slot` takes the register of `own`'s walker. */
+static inline int PathEntry_Slot(PathEntry *e) { return e->kart->slot; }
 int PathManager_UpdateAll(UpdateManager *self)
 {
     int node;
     PathEntry *e;
-    UpdateManager *displaySlot;
     int count;
     int i;
     float *finish;
@@ -278,11 +279,10 @@ int PathManager_UpdateAll(UpdateManager *self)
     finish = GetFinishLineSegment();
     if (!PathManager_HasPathLoaded(&self->cursor)) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        for (count = 0, displaySlot = self; count < 8; count++, displaySlot = (UpdateManager *)((char *)displaySlot + 0x98)) {
-            own = &displaySlot->entries[0];
+        for (count = 0; count < 8; count++) {
+            own = &self->entries[count];
             if (own->kart) {
-                node = own->kart->slot;
-                if (node == GetDisplayBufferIndex()) break;
+                if (PathEntry_Slot(own) == GetDisplayBufferIndex()) break;
             }
         }
     } else own = &self->entries[0];
