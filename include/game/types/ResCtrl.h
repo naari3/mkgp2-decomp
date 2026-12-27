@@ -3,12 +3,7 @@
 
 /* A 2D sprite draw request: resource id, position, size, scale, corner
  * colours. The constructor (ResCtrl_Clear) is out of line; the empty
- * destructor is inline.
- *
- * RESCTRL_EXTERN_DTOR: only declare the destructor. A -sym on unit then
- * defines it where its copy must be placed: inline in the unit's own file
- * (csSceneCoinMilage.cpp, clCSPartsChallenge.cpp), or out of line in
- * game/ResCtrlDtor.h (CreditMgr.c). */
+ * destructor is inline. */
 typedef struct ResCtrl ResCtrl;
 /* ResCtrl::mode, the sprite's TEV setup (SpriteHandle's tevMode). Macros,
  * not an enum: an enum here adds debug records to every -sym on unit. */
@@ -43,11 +38,7 @@ struct ResCtrl {
     int blendOp;
 #ifdef __cplusplus
     ResCtrl();
-#ifdef RESCTRL_EXTERN_DTOR
-    ~ResCtrl();
-#else
     ~ResCtrl() {}
-#endif
     void Show(float px, float py, float pz) {
         flag = 1;
         x = px;

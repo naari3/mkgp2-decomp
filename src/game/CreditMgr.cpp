@@ -1,10 +1,9 @@
 #define CREDITMGR_OWNER
 #include "game/CreditMgr.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * Credit manager: coin/credit banner, queries and acceptor polling,
- * 0x80081184..0x8008299C.
+ * 0x80081184..0x8008299C. -inline deferred: the functions are written in
+ * reverse address order.
  */
 
 #include "game/types/CoinCounters.h"
@@ -12,11 +11,11 @@ C_REGION_BEGIN
 #include "triforce/coin_config.h"
 
 #include "game/types/BackupData.h"
-int g_creditQueriedSlot; /* last queried slot */
-int g_creditActiveSlot; /* active slot */
-unsigned char g_testModeActive; /* polling disabled */
-unsigned char g_creditReadyAtTitle;
+/* Defined at the end of the file: they follow the banner's statics. */
+extern int g_creditActiveSlot;
+extern int g_creditQueriedSlot;
 
+extern "C" {
 /* triforce/amcoin.h declares AmCoin_GetCreditString as char *(unsigned long) and the counters as CoinStats; this unit uses unsigned int (int) and its own counter views */
 unsigned int AmCoin_GetCreditString(int ch);
 int AmCoin_StartGame(int ch, int kind);
@@ -25,47 +24,23 @@ void AmCoin_GetStats(CoinCounters *out);
 void AmCoin_GetSlots(CoinSlot *out);
 void AmCoin_GetConfig(CoinConfig *out);
 #include "game/PlayStats.h"
-#include "game/PlayStats.h"
-int CreditMgr_GetCoinsNeeded(int slot);
 
 #include "game/types/math_fns.h"
 
-void CreditMgr_PollInsertAndPlay(unsigned char silent);
 int CreditMgr_GetCoinCount(unsigned char noClamp);
-int CreditMgr_GetCoinsPerCredit(int slot);
 
-C_REGION_END
-#pragma cplusplus on
+}
+
 #include "game/clsound/ClSound.h"
 
 /* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
-#define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
-#include "game/ResCtrlDtor.h"
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 
-static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
-    ResCtrl ctrl;
-    ctrl.Clear();
-    ctrl.resId = id;
-    ctrl.Show(x, y, 1.0f);
-    ctrl.SetColor(color);
-    ctrl.DrawOnce(6);
-}
-#pragma cplusplus reset
-C_REGION_BEGIN
+static void DrawBannerSprite(int id, float x, float y, unsigned int color);
 
-/* The rest of the unit is code-generated deferred: CW emits deferred
- * functions back to front, so they are written in reverse address order,
- * the banner (first in .text) last. Deferred, the banner inlines
- * CreditMgr_GetPlayState and CreditMgr_GetCoinCount defined above it.
- * DrawBannerSprite stays in front of the pragma: compiled there, it makes
- * the pool's first literal (1.0f).
- * ~ResCtrl comes from game/ResCtrlDtor.h: with -sym on it is generated
- * first and placed after the unit's own functions, as in the target. */
-#pragma defer_codegen on
-
+extern "C" {
 int CreditMgr_ResetState(void) {
     g_creditReadyAtTitle = 0;
     g_testModeActive = 0;
@@ -158,7 +133,7 @@ int CreditMgr_GetPlayState(int slot) {
     return state;
 }
 
-int CreditMgr_AcceptorIsAbsent(void) {
+bool CreditMgr_AcceptorIsAbsent(void) {
     return AmCoin_GetCreditString(0) == 0;
 }
 
@@ -166,7 +141,7 @@ int CreditMgr_PollAcceptor(void) {
     return AmCoin_GetCreditString(0);
 }
 
-int CreditMgr_SetActiveSlot(int slot) {
+bool CreditMgr_SetActiveSlot(int slot) {
     if (slot == g_creditActiveSlot) {
         return 0;
     }
@@ -287,7 +262,7 @@ int CreditMgr_GetCoinCount(unsigned char noClamp) {
     return n;
 }
 
-int CreditMgr_TryConfirmPlay(int slot) {
+bool CreditMgr_TryConfirmPlay(int slot) {
     int kind; /* AmCoin_StartGame's kind: the slot, 4 for any other */
 
     if (slot == CREDIT_SLOT_GAME) {
@@ -342,8 +317,6 @@ int CreditMgr_TryConfirmPlay(int slot) {
     }
     return 1;
 }
-C_REGION_END
-#pragma cplusplus on
 
 /* The coin banner of the attract screen, Japanese images 0x1B4E.. or English
  * ones 0x3B5..; the digits 0..9 start at 0x1B54 (0x3BA). joined is how many
@@ -351,7 +324,7 @@ C_REGION_END
  * two or more nothing is drawn and the blink only keeps time; otherwise the
  * blink alternates the joined count with the coins still needed, or with
  * one fixed image once no more coins are needed or a game can start. */
-extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
+void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     static unsigned char sLatched = 0;
     static unsigned char sBlinkOn = 1;
     unsigned char showIdle = 0;
@@ -473,4 +446,29 @@ extern "C" void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int
     }
 }
 
-#pragma cplusplus reset
+} /* extern "C" */
+
+static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
+    ResCtrl ctrl;
+    ctrl.Clear();
+    ctrl.resId = id;
+    ctrl.Show(x, y, 1.0f);
+    ctrl.SetColor(color);
+    ctrl.DrawOnce(6);
+}
+
+/* ASSUMED: a function nothing calls, written last and dropped by the linker.
+ * The target's exception table has ~ResCtrl ahead of DrawBannerSprite, and the
+ * compiler makes ~ResCtrl right behind its first user, so another user was
+ * generated before DrawBannerSprite. Its name and body are not known. */
+void CreditMgr_DroppedSprite(int id) {
+    ResCtrl ctrl;
+    ctrl.Clear();
+    ctrl.resId = id;
+    ctrl.DrawOnce(6);
+}
+
+bool g_creditReadyAtTitle;
+bool g_testModeActive;   /* polling disabled */
+int g_creditActiveSlot;  /* active slot */
+int g_creditQueriedSlot; /* last queried slot */

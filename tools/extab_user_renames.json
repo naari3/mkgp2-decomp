@@ -291,7 +291,7 @@
     "extabindex_Mtx34_Orthonormalize": "@eti_80020E64",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/CreditMgr.c": {
+  "src/game/CreditMgr.cpp": {
     "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
     "__ct__7ResCtrlFv": "ResCtrl_Init"

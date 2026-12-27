@@ -2,7 +2,7 @@
 #define TRIFORCE_COIN_CONFIG_H
 
 /* The coin settings AmCoin keeps and AmCoin_GetConfig copies out, and the
- * per-player counts AmCoin_GetSlots copies out (amcoin.c; CreditMgr.c reads
+ * per-player counts AmCoin_GetSlots copies out (amcoin.c; CreditMgr.cpp reads
  * both for the credit banner). */
 typedef struct CoinConfig {
     /* 0x00 */ unsigned char creditMax;

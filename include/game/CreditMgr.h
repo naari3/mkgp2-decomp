@@ -11,22 +11,16 @@
 extern "C" {
 #endif
 
-#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_AcceptorIsAbsent(void)` */
-unsigned char CreditMgr_AcceptorIsAbsent(void);
-#endif
-#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_GetCoinCount(unsigned char noClamp)` */
+bool CreditMgr_AcceptorIsAbsent(void);
+#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.cpp defines it as `int CreditMgr_GetCoinCount(unsigned char noClamp)` */
 int CreditMgr_GetCoinCount(int a, int b);
 #endif
 int CreditMgr_GetCoinsPerCredit(int);
 int CreditMgr_GetCoinsNeeded(int slot);
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_PollAcceptor(void);
-#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_SetActiveSlot(int slot)` */
-void CreditMgr_SetActiveSlot(int slot);
-#endif
-#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_TryConfirmPlay(int slot)` */
-unsigned char CreditMgr_TryConfirmPlay(int slot);
-#endif
+bool CreditMgr_SetActiveSlot(int slot);
+bool CreditMgr_TryConfirmPlay(int slot);
 
 #ifdef __cplusplus
 }
@@ -37,9 +31,8 @@ unsigned char CreditMgr_TryConfirmPlay(int slot);
 #ifdef __cplusplus
 extern "C" {
 #endif
-#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c is C, which has no bool, and defines an unsigned char */
 extern bool g_creditReadyAtTitle;
-#endif
+extern bool g_testModeActive;
 #ifdef __cplusplus
 }
 #endif

@@ -1269,7 +1269,7 @@ extern "C"{
 #include "game/TCPConn.h"
 extern unsigned int AmJvs_GetBaseStatus(void);
 
-extern unsigned char g_testModeActive;
+extern bool g_testModeActive;
 }
 #include "game/types/DisplayContext.h"
 #include "game/types/Sprite.h"

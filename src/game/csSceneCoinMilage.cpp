@@ -27,12 +27,8 @@
 
 #include "game/types/InputState.h"
 
-/* This unit emits ResCtrl's empty destructor inside its own .text (-sym on
- * places an inline function in the file that defines it), so it is defined
- * here rather than in the header. */
-#define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
-inline ResCtrl::~ResCtrl() {}
+
 
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"

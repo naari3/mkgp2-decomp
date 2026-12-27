@@ -680,7 +680,7 @@ config.libs = [
             Object(Matching, "game/ShadowBillboard.c", extab_padding=b"", extra_cflags=["-sym on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/JyugemuFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
-            Object(Matching, "game/CreditMgr.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
+            Object(Matching, "game/CreditMgr.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/CardPrinterChecker_Draw.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/KartJointData.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/CardSaveData_Parser.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),

@@ -20,7 +20,6 @@
 
 #include "game/types/Vec.h"
 
-#define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
 #include "game/HudManager.h"
 #include "game/types/Trail.h"
@@ -85,9 +84,6 @@ struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/types/clDrawManager.h"
 extern void __dt__5Vec3cFv(); /* the out-of-line Vec3c destructor (see the note further down) */
 #include "game/ClRomTable_PurgeAll.h"
-#include "game/MemoryManager_Alloc.h"
-void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count); /* runtime helper (Runtime.PPCEABI.H/NMWException.cpp), no game header */
-void __dt__7ResCtrlFv(void); /* ~ResCtrl by its linker name: ResCtrlDtor.h defines the body, which CreditMgr.c owns */
 #include "game/Terrain.h"
 
 #pragma section R ".extab_user"
@@ -176,6 +172,7 @@ struct IconSet {
         exiting = 0;
         slide = 0.0f;
     }
+    ~IconSet() { SpriteHandle_ResetAll(); }
 };
 
 extern "C" {
@@ -437,12 +434,7 @@ clCGameDK::~clCGameDK()
             ObjUnref(lights);
         }
         delete input;
-        void *icons = this->icons;
-        if (icons != 0) {
-            SpriteHandle_ResetAll();
-            __destroy_arr(icons, (void *)__dt__7ResCtrlFv, 0x58, 8);
-            MemoryManager_TimedFree(icons);
-        }
+        delete icons;
         delete hud;
         NokoNoko_Shutdown();
         RaceGame_ReleaseManagers();
