@@ -88,7 +88,7 @@ void GabyouTripleParent_Update(ItemObject *self)
         self->scale = 0.6f;
         self->sprite.alpha = 0.0f;
         for (i = 0; i < 3; i++) {
-            sub->items[i] = ItemObject_AllocFromPool((void (*)())ItemObject_NullTick);
+            sub->items[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->items[i] != 0) {
                 SpriteSlot_InitNonLoop(&sub->items[i]->sprite, 0x49);
                 sub->items[i]->sprite.flags = 4;
@@ -121,7 +121,7 @@ void GabyouTripleParent_Update(ItemObject *self)
         if (sub->launch) {
             if (sub->launch == 1) {
                 for (i = 0; i < 3; i++) {
-                    c = ItemObject_AllocFromPool((void (*)())GabyouTripleChild_Update);
+                    c = ItemObject_AllocFromPool(GabyouTripleChild_Update);
                     if (c != 0) {
                         c->variant = i;
                         WORK(c)->aliased = sub->aliased;

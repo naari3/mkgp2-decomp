@@ -137,7 +137,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
-        w->fx = (void *)DrawEffect_SpawnDirect(VfxLaughInner_Tick);
+        w->fx = DrawEffect_SpawnDirect(VfxLaughInner_Tick);
         w->timers[1] = 10;
         Item_NextStep(self);
     case ITEM_STEP_RUN:
