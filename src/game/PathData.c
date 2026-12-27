@@ -51,12 +51,16 @@ void *PathData_GetByContext(void *self, int variant) {
     return CourseData_GetPath(GetCourseData(), variant, reverse);
 }
 
+static inline void FreeIfSet(void *p) {
+    if (p != 0) {
+        MemoryManager_TimedFree(p);
+    }
+}
+
 void PathFollower_ReleaseGlobalAlloc(void) {
     void *p = g_pathFollowerGlobalAlloc;
     if (p != 0) {
-        if (p != 0) {
-            MemoryManager_TimedFree(p);
-        }
+        FreeIfSet(p);
     }
     g_pathFollowerGlobalAlloc = 0;
 }
