@@ -83,7 +83,7 @@ struct ParamEntry {
 };
 extern "C" ParamEntry *Item_GetDisplayXform(int);
 
-#include "game/types/HudPart.h"
+#include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
 
 /* Sprite/sound id viewer (scene 3). */
@@ -141,7 +141,7 @@ public:
     int character;
     int title;
     int variant;
-    HudPart *preview;
+    clTitleDisp2 *preview;
     clCSPartsTitleTest() : clCTaskInterface(0) {
         layer = 0; cursor = 0; repeat = 0; character = CHARA_MARIO; title = 0; variant = 0; preview = 0;
         SpriteHandle_ResetAll();

@@ -15,10 +15,6 @@
 #include "game/types/Vec2.h"
 
 
-/* FlowScene.h sees the TextManager destructor out of line; the stack
- * TextManager in TitleNameHud_Update emits it. */
-inline TextManager::~TextManager() {}
-
 class clRankLog;
 
 extern "C" {
@@ -61,7 +57,7 @@ struct clTitleDisp2 : clCDispInterface {
     ~clTitleDisp2();
     virtual void Update();
     virtual void Draw();
-    virtual void SetDelay(int n);
+    virtual void Start(int delay);
 };
 
 

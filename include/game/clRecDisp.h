@@ -4,13 +4,13 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/HudPart.h"
+class clRecDisp;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HudPart *clRecDisp_Create(int mode, int layer);
+clRecDisp *clRecDisp_Create(int mode, int layer);
 
 #ifdef __cplusplus
 }

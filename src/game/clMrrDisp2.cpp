@@ -319,7 +319,6 @@ extern "C" {
 }
 
 #include "game/types/VObject.h"
-#define CLCDISPINTERFACE_WEAK_TABLE
 #include "game/types/clCDispInterface.h"
 
 extern "C" {

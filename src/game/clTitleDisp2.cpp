@@ -1,11 +1,14 @@
 /* clTitleDisp2, the HUD part that shows the player's title and name. */
-#define TITLENAMEHUDUPDATE_OWNER
 #include "game/TitleNameHudUpdate.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/sjis_word.h"
 #include "game/GameIds.h"
 #include "game/types/clTitleDisp2.h"
+
+/* FlowScene.h sees the TextManager destructor out of line; the stack
+ * TextManager in Update emits it. */
+inline TextManager::~TextManager() {}
 #include "game/GlyphTable.h"
 
 /* Title position, and the per-character scale and spacing of the name
@@ -190,8 +193,8 @@ void clTitleDisp2::Update() {
 
 void clTitleDisp2::Draw() {}
 
-void clTitleDisp2::SetDelay(int n) {
+void clTitleDisp2::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
-        hideTimer = n + 1;
+        hideTimer = delay + 1;
     }
 }

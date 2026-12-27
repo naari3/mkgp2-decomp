@@ -9,7 +9,6 @@ extern "C" {
 #include "game/Tachometer.h"
 }
 
-#define CLCDISPINTERFACE_WEAK_TABLE
 #include "game/types/clCDispInterface.h"
 #include "game/types/CountPos.h"
 

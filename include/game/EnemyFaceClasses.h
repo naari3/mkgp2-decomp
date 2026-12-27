@@ -1,8 +1,9 @@
 #ifndef GAME_ENEMYFACECLASSES_H
 #define GAME_ENEMYFACECLASSES_H
 /* The EnemyFace classes, shared by the EnemyFace units through
- * types/clEnemyFace.h; the includer defines Vec3c (types/Vec3c.h) and
- * KartDriver first. */
+ * types/clEnemyFace.h. */
+#include "game/types/Vec3c.h"
+#include "game/types/KartDriver.h"
 #include "game/types/clEName3D.h"
 
 #include "game/GameIds.h"
@@ -61,7 +62,7 @@ struct clEnemyFace : clCDispInterface {
     clEnemyFace(struct PathManager *path, int prio);
     virtual ~clEnemyFace();
     virtual void Draw();
-    virtual void Enable(int on);
+    virtual void Start(int delay);
     void Sort();
 };
 

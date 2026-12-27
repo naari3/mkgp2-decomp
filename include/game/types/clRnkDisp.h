@@ -25,7 +25,7 @@ struct clRnkDisp : clCDispInterface {
     virtual ~clRnkDisp();
     virtual void Update();
     virtual void Draw();
-    virtual void Finish();
+    virtual void Start(int delay);
     int layer;
     int sprites[2];
     int state, position;

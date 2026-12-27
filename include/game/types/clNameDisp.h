@@ -1,0 +1,63 @@
+#ifndef GAME_TYPES_CLNAMEDISP_H
+#define GAME_TYPES_CLNAMEDISP_H
+
+/* The player name and card number panels of the race HUD (clNameDisp.cpp). */
+
+#include "game/FlowScene.h"
+#include "game/types/TextManager.h"
+#include "game/types/clCDispInterface.h"
+
+/* The player's name over the kart. */
+class clNameDisp : public clCDispInterface {
+public:
+    /* state: the race HUD panel's steps, as in clCrsDisp */
+    enum State {
+        STATE_WAIT = -1,       /* until the countdown reaches 3 */
+        STATE_SLIDE_IN = 0,
+        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_POP = 2,
+        STATE_SHOWN = 3,
+        STATE_SLIDE_OUT = 4,
+        STATE_HIDDEN = 5
+    };
+    int layer;
+    int state;
+    int index;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> fade;
+    TextManager *text;
+    void *context;
+    clNameDisp(int layer_);
+    virtual ~clNameDisp();
+    virtual void Update();
+    virtual void Draw();
+    virtual void Start(int delay);
+};
+
+/* The card number panel. */
+class clNoDisp : public clCDispInterface {
+public:
+    /* state: the race HUD panel's steps, as in clCrsDisp */
+    enum State {
+        STATE_WAIT = -1,       /* until the countdown reaches 3 */
+        STATE_SLIDE_IN = 0,
+        STATE_READY = 1,       /* until the countdown reaches 1 */
+        STATE_POP = 2,
+        STATE_SHOWN = 3,
+        STATE_SLIDE_OUT = 4,
+        STATE_HIDDEN = 5
+    };
+    int layer;
+    int sprite;
+    int state;
+    int index;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> scale;
+    clNoDisp(int layer_);
+    virtual ~clNoDisp();
+    virtual void Update();
+    virtual void Draw();
+    virtual void Start(int delay);
+};
+
+#endif /* GAME_TYPES_CLNAMEDISP_H */

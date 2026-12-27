@@ -310,8 +310,8 @@ void clTimDisp::Update() {
 
 void clTimDisp::Draw() {}
 
-void clTimDisp::SetDelay(int n) {
+void clTimDisp::Start(int delay) {
     if (state < STATE_SLIDE_OUT) {
-        hideTimer = n + 1;
+        hideTimer = delay + 1;
     }
 }

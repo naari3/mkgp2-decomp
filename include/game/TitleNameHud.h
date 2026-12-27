@@ -27,8 +27,7 @@ void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 
 #include "game/singleton/RankLog.h"
 
-#include "game/types/HudPart.h"
+#include "game/types/clCDispInterface.h"
 
-#include "game/types/TitleNameHud.h"
 
 #endif

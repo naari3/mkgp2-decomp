@@ -14008,3 +14008,25 @@ place as a member and the two button blocks as a step of the constructor it has
 28, and the `auto_inline off` pragma around clMnYesNoWindow_Create went.
 `MWCC_TRACE_STMT=<name> python3 -I tools/inltrace.py UNIT AUTO` lists the
 statements by source line.
+
+### clNameDisp: dropped weak tables between kept locals (12-27)
+
+In a unit that reads .data through a section base, a dropped weak table leaves
+zero bytes while the local data around it stays. A derived class whose table
+is dropped still has its base list ({base record, 0, 0}, a local) there. So
+"{record, 0, ten zero words}" was never a table with ten pure slots: it is
+clFloatCounter's base list, its dropped table (0xC) and clCDispInterface's
+dropped table (0x18, four slots), with clCounterInterface's (0xC) in front.
+Read every "table" with a record and only zero slots this way first; add up the
+sizes of the weak tables the unit's inline constructors ask for.
+
+The size also showed that clCDispInterface has four slots in every unit. With
+the real base, HudManager.cpp needs no view class for its parts. Its casts
+then gave the class names in the wrong order; the target's order is the
+functions' reverse, so the file is -inline deferred with the functions written
+last to first (`names in reverse function order` is the sign to look for).
+
+`delete p` on a class whose destructor is inline writes the weak destructor in
+that unit. clCSSceneTest's title preview did that ahead of clCoinDisp.cpp,
+whose copy the target keeps, so its pointer has the derived class's type
+(clTitleDisp2 *), whose destructor is not inline.

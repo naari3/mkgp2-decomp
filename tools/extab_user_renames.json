@@ -4094,10 +4094,7 @@
     "Set__14clFloatCounterFffs": "Tween_Set",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "japaneseLabels": "lbl_804EE7FC",
-    "__vt__36clCounterInterface$609clNameDisp_cpp": "clCounterInterface_vtable_804EE898",
-    "__vt__27clCounter$610clNameDisp_cpp": "__vt__8clNoDisp"
+    "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/clRecDisp.cpp": {
     "CreateHandle__7ResCtrlFi": "SpriteHandle_CreateDefault",
