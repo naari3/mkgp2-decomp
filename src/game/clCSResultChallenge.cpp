@@ -86,7 +86,8 @@ struct ScoreTextIds {
 };
 
 /* .rodata 0x80362778..0x80362858 (record HUD). */
-extern const float clCSResultChallenge_rodata_80362778[3] = {0.0f, 0.0f, 0.0f};
+/* nothing reads it; extern so it keeps its place in .rodata */
+extern const float challengeUnusedVec[3] = {0.0f, 0.0f, 0.0f};
 static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
     {0, 0}, {0x8D, 0x92}, {0x8E, 0x93}, {0x8E, 0x93},
