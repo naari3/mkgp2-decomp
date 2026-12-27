@@ -560,7 +560,7 @@ struct SprCacheVal {
  * out; the copy is G2DSprite's assignment. */
 struct SprDraw {
     char pad0[0x2C];
-    int f2C;            /* G2DDrawDesc::drawMode */
+    int drawMode;       /* G2DSprite::drawMode */
     char pad30[0x94 - 0x30];
     SprDraw() {}
     SprDraw(const SprDraw &o) { *(G2DSprite *)this = *(const G2DSprite *)&o; }
@@ -1676,7 +1676,7 @@ inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int fla
         ((G2DSprite *)&inst.d)->SetBlend(4, 1);
     }
     if (flags & 2) {
-        inst.d.f2C = 1;
+        inst.d.drawMode = 1;
     }
     SprList_PushBack(&layers[layer], &inst);
 }
