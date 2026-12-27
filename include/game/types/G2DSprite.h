@@ -22,12 +22,14 @@ struct G2DRectEntry {
 };
 
 /* G2DDrawDesc::drawMode, by what G2DLoad.cpp sets up for it: the texture
- * times the vertex colour; the texture plus the vertex colour; the vertex
- * colour with the texture's alpha; a clLightSpr; an untextured clTile. */
+ * times the vertex colour; the vertex colour plus the texture colour faded
+ * towards the texture alpha by the vertex alpha (RESCTRL_TEV_TINT's
+ * formula); the vertex colour with the texture's alpha; a clLightSpr; an
+ * untextured clTile. */
 enum G2DDrawMode {
     G2D_DRAW_MODULATE = 0,
-    G2D_DRAW_ADD = 1,
-    G2D_DRAW_TINT = 2,
+    G2D_DRAW_TINT = 1,
+    G2D_DRAW_SILHOUETTE = 2,
     G2D_DRAW_LIGHT = 3,
     G2D_DRAW_TILE = 4
 };

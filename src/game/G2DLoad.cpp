@@ -318,11 +318,11 @@ void clSprite::Setup() {
     GXSetNumChans(1);
     GXSetNumTevStages(1);
     switch (mode) {
-    case G2D_DRAW_ADD:
+    case G2D_DRAW_TINT:
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_TEXA, GX_CC_RASA, GX_CC_RASC);
         GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         break;
-    case G2D_DRAW_TINT:
+    case G2D_DRAW_SILHOUETTE:
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASA, GX_CC_RASC);
         GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
@@ -335,7 +335,7 @@ void clSprite::Setup() {
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
     GXClearVtxDesc();
     offset = 0;
-    if (mode == G2D_DRAW_ADD || mode == G2D_DRAW_TINT) {
+    if (mode == G2D_DRAW_TINT || mode == G2D_DRAW_SILHOUETTE) {
         offset = 4;
     }
     GXSetVtxDescv(mixDescS56);
@@ -484,7 +484,7 @@ void TPLHolder::DrawAtZ(G2DSprite *self, float z) {
 
 static inline void SetMixFormatS56(clSprite *node) {
     int offset = 0;
-    if (node->mode == G2D_DRAW_ADD || node->mode == G2D_DRAW_TINT) {
+    if (node->mode == G2D_DRAW_TINT || node->mode == G2D_DRAW_SILHOUETTE) {
         offset = 4;
     }
     GXSetVtxDescv(mixDescS56);
@@ -567,11 +567,11 @@ void TPLHolder::Draw(G2DSprite *s) {
                 GXSetNumChans(1);
                 GXSetNumTevStages(1);
                 switch (node.mode) {
-                case G2D_DRAW_ADD:
+                case G2D_DRAW_TINT:
                     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_TEXA, GX_CC_RASA, GX_CC_RASC);
                     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
                     break;
-                case G2D_DRAW_TINT:
+                case G2D_DRAW_SILHOUETTE:
                     GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASA, GX_CC_RASC);
                     GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
                     GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
