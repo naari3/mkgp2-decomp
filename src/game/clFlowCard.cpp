@@ -494,7 +494,7 @@ int clFlowCard::Update() {
             read = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
-            if (ServiceValue_Get() == 1 || !ServiceEnable_Get()) {
+            if (CardRwOff_Get() == 1 || !CardRwAvailable_Get()) {
                 state = STATE_DONE;
             } else if (g_gameMode == GAMEMODE_VS) {
                 state = STATE_DONE;

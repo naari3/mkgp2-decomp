@@ -197,7 +197,7 @@ extern "C" void cLNormal3DWrap_Slot_AdvanceAnimFrame(cLNormal3DWrap_Slot *slot)
     slot->animFrame += slot->animSpeed;
 }
 
-extern "C" void cLNormal3DWrap_Slot_GetOrLoadJointTransform(cLNormal3DWrap_Slot *slot, float *out)
+extern "C" void cLNormal3DWrap_Slot_GetPosition(cLNormal3DWrap_Slot *slot, float *out)
 {
     if (slot->matrixSource == 0) {
         out[0] = slot->pos.x;
@@ -272,7 +272,7 @@ extern "C" void cLNormal3DWrap_Slot_AdvanceUVScrollWrapped(cLNormal3DWrap_Slot *
     slot->uvMtx[1][3] = v;
 }
 
-extern "C" void cLNormal3DWrap_Slot_SetRotationQuat(cLNormal3DWrap_Slot *slot, float r, float g, float b, float a)
+extern "C" void cLNormal3DWrap_Slot_SetColorRGBA(cLNormal3DWrap_Slot *slot, float r, float g, float b, float a)
 {
     slot->color[0] = r;
     slot->color[1] = g;

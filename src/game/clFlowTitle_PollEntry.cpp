@@ -5,7 +5,7 @@ typedef clInputInterface InputPlayer;
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PCBCheck.h"
-extern "C" unsigned char PcbSync_AnyJoinedPcbHasReadyFlagBit1(void);
+extern "C" unsigned char PcbSync_AnyJoinedIsHost(void);
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 
@@ -20,7 +20,7 @@ int clFlowTitle::PollEntry() {
         return this->next;
     }
     ready = 0;
-    if (PcbSync_AnyJoinedPcbHasReadyFlagBit1() && PcbSyncTable_GetMyValue() > 1.5f) {
+    if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
         ready = 1;
     }
     player = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -46,7 +46,7 @@ int clFlowTitle::PollEntry() {
     } else if (this->timer == 0) {
         if (ready) {
             this->next = FLOW_FIGURE;
-        } else if (PcbSync_AnyPeerAtState5()) {
+        } else if (PcbSync_AnyPeerConfirmed()) {
             this->next = FLOW_FIGURE_BT;
         }
     } else {

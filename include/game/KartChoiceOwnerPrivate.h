@@ -30,8 +30,8 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_SetPos(int, float, float);
 void SpriteHandle_SetScale(int, float, float);
-unsigned char ServiceEnable_Get();
-unsigned char ServiceValue_Get();
+unsigned char CardRwAvailable_Get();
+unsigned char CardRwOff_Get();
 unsigned char Sci2Card_IsCardInReader();
 #include "game/clGame.h"
 #include "game/FaceEffect.h"

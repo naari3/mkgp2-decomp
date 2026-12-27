@@ -276,18 +276,18 @@ short FaceEffect_GetEmblemId(int idx) {
 unsigned char FaceEffect_GetRes(int *flag, int *name, int *emblem, int slot, int chara, unsigned char useSlot) {
     unsigned char ok;
     if (useSlot == 1) {
-        if (!GetVBlankFlag()) {
+        if (!CameraAvailable_Get()) {
             ok = 0;
-        } else if (VBlankValue_Get() == 1) {
+        } else if (CameraOff_Get() == 1) {
             ok = 0;
         } else if (!g_namCamFlag) {
             ok = 0;
         } else {
             ok = 1;
         }
-    } else if (!GetVBlankFlag()) {
+    } else if (!CameraAvailable_Get()) {
         ok = 0;
-    } else if (VBlankValue_Get() == 1) {
+    } else if (CameraOff_Get() == 1) {
         ok = 0;
     } else if (!g_playerData.camera) {
         ok = 0;

@@ -347,7 +347,7 @@ extern int g_cardMenuStep;
 }
 void clRsCard::Initial() {
     if (!Sci2Card_IsCardInReader()) {
-        if (ServiceValue_Get()) {
+        if (CardRwOff_Get()) {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);

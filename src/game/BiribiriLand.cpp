@@ -488,7 +488,7 @@ clCGamePC::~clCGamePC()
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         delete this->scene;
         delete this->lakitu;
         delete this->goalCamera;
@@ -610,9 +610,9 @@ clCGamePC::clCGamePC() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    Scene3D_GetCameraPos(scene, &camA, &camB);
+    Scene3D_GetPerspective(scene, &camA, &camB);
     camA += 10.0f;
-    Scene3D_SetupProjection(scene, camA, camB);
+    Scene3D_SetPerspective(scene, camA, camB);
     hud = new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_UNUSED_17, 0);

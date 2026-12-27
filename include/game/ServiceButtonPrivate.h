@@ -6,7 +6,7 @@
 #include "game/types/clTestMode.h"
 struct ServiceColor { unsigned char r,g,b,a; };
 extern "C" {
-extern unsigned char g_serviceButtonExtra,g_bootStatsOverlay,g_serviceEnable,g_serviceValue;
+extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_cardRwOff;
 extern struct CardTaskManager *g_cardTaskManager;
 extern unsigned int *g_bootTimer;
 extern ServiceColor g_frameClearColor;

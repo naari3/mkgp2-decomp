@@ -380,7 +380,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
-                    CameraEffect_Apply(cam, f44, 1);
+                    TransitionEffect_Start(cam, f44, 1);
                     break;
                 }
                 case 2: {
@@ -388,7 +388,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
-                    CameraEffect_Apply(cam, f44, 3);
+                    TransitionEffect_Start(cam, f44, 3);
                     break;
                 }
                 }
@@ -556,7 +556,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                         if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
-                                        CameraEffect_Apply(cam, f44, 1);
+                                        TransitionEffect_Start(cam, f44, 1);
                                         break;
                                     }
                                     case 2: {
@@ -564,7 +564,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                         if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
-                                        CameraEffect_Apply(cam, f44, 3);
+                                        TransitionEffect_Start(cam, f44, 3);
                                         break;
                                     }
                                     }
@@ -667,7 +667,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
     }
     if (ItemBus_TestFlags(bus, 0x1000000000000000ULL) == 1) {
         if (this->laneKindC == 1) {
-            CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.0f, 1);
+            TransitionEffect_Start(SINGLETON_INSTANCE(g_screenEffect), 1.0f, 1);
         }
     }
 }

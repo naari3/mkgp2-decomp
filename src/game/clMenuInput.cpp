@@ -17,7 +17,7 @@ extern "C" {
 /* BootDispatcher.cpp's function. BootDispatcher.h does not carry it:
  * types/nsWakeup.h declares it with int, and CardTaskManager::RenderOverlay
  * includes both headers. */
-void ServiceButtonExtra_Set(unsigned char value);
+void ServiceMenuOpen_Set(unsigned char value);
 #include "game/clGame.h"
 #include "game/Sci2CardRW.h"
 }
@@ -31,7 +31,7 @@ clMenuInput::~clMenuInput() {}
 
 extern "C" void *OpenFullServiceMenu(void)
 {
-    ServiceButtonExtra_Set(1);
+    ServiceMenuOpen_Set(1);
     SetSyncTarget(SYNC_SERVICE_MENU);
     return new clTestMode(-1);
 }

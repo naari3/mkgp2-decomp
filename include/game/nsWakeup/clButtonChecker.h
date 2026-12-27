@@ -53,5 +53,5 @@ inline void nsWakeup::clButtonChecker::Draw() {
         CardDrawWait(0x80);
     }
 }
-extern "C" inline clInterface *CardTaskWaitInput_New() { return new WaitInputObject; }
+extern "C" inline clInterface *clButtonChecker_New() { return new WaitInputObject; }
 #endif

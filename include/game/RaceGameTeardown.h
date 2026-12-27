@@ -19,7 +19,7 @@ static inline void RaceGame_ReleaseManagers(void)
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     delete g_itemBoxManager;
     g_itemBoxManager = 0;
     SceneDrawList_Reset();

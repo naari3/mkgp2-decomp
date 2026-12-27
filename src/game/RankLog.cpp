@@ -339,7 +339,7 @@ extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td); /* dolphin/o
 #include "game/Backup.h"
 extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 
-int DateTitle_GetMonthSeasonIndex(void);
+int DateTitle_GetHourSlot(void);
 
 static inline void SetTitle(int id, int param)
 {
@@ -574,7 +574,7 @@ static inline clRankLog *tracker(void)
 }
 
 extern "C" {
-int DateTitle_GetMonthSeasonIndex(void)
+int DateTitle_GetHourSlot(void)
 {
     OSCalendarTime td;
     long long now;
@@ -1059,31 +1059,31 @@ void TitleTracker_OnRaceStart_Stub(clRankLog *self) {}
 extern "C" {
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
-    TitleCheck_FirstPlayEver, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15,
+    TitleCheck_FirstPlayEver, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone, TitleCheck_UndefeatedStreak15,
     TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects, TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared,
     TitleCheck_SecondPlay, TitleCheck_FiftyRaces, TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats,
     TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900, TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats,
     TitleCheck_HeavyLossWithWin, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ScoreUpLowRank,
     TitleCheck_SevenHits, TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
-    TitleCheck_TechGradeMax_NoLoss, TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
-    TitleCheck_FirstPlayToday_TA, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
+    TitleCheck_TechGradeMax_NoLoss, TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
+    TitleCheck_SundayThirdRound, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_TaTitleChecks[16] = {
-    TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone,
+    TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone,
     TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
     TitleCheck_Distance900, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
-    TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_FirstPlayToday_TA, TitleCheck_AlwaysFalse
+    TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_SundayThirdRound, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
-    TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, CheckTitle_OriginalKartCoinMilage,
-    TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15, TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects,
+    TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, TitleCheck_CoinMilage,
+    TitleCheck_RoundCountMilestone, TitleCheck_UndefeatedStreak15, TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects,
     TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
     TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats, TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900,
     TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats, TitleCheck_HeavyLossWithWin, TitleCheck_Coins180,
-    TitleCheck_WinAfterNonWin, CheckTitle_EnhancedKartTA, TitleCheck_ScoreUpLowRank, TitleCheck_SevenHits,
+    TitleCheck_WinAfterNonWin, TitleCheck_UpgradedKartVsWin, TitleCheck_ScoreUpLowRank, TitleCheck_SevenHits,
     TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
-    TitleCheck_AllRecordsCleared, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition, TitleCheck_FirstPlayToday_TA,
+    TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition, TitleCheck_SundayThirdRound,
     TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 }

@@ -67,7 +67,7 @@ clGameBattle::clGameBattle()
     SetSyncTarget(SYNC_RACE_ENTER);
     RaceSlot_ResetAll();
     g_spawnedKartCount = 4;
-    ItemUse_ResetAllKartUseSlots();
+    RankSlot_ResetAll();
     g_finalLapCoinJumpEnabled = 0;
     RaceScene_ClearPlayerSlotPointers();
     g_vsPeerLap = 0;
@@ -206,14 +206,14 @@ void VSMode_Init(void* self_)
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     g_vsShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
     self->camera = new clShadow(1000.0f, 0.1f, 0x100, 0x100, g_vsShadowLight);
-    SetActiveCamera(0, self->camera);
+    Frame_SetHook(0, self->camera);
     g_raceCamera = self->camera;
     ProcessSystemTick("OK shadow!");
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     CoinSystem_Init(0, 2);
 
@@ -300,10 +300,10 @@ void VSMode_Init(void* self_)
     self->reverseFlag = new JyugemuReverseFlag(g_playerRenderObj);
     self->lapBanner = new FinalLapBanner(g_playerRenderObj);
     float projectionX, projectionZ;
-    Scene3D_GetCameraPos(self->scene, &projectionX, &projectionZ);
+    Scene3D_GetPerspective(self->scene, &projectionX, &projectionZ);
     projectionX += 10.0f;
-    Scene3D_SetupProjection(self->scene, projectionX, projectionZ);
-    self->scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
+    Scene3D_SetPerspective(self->scene, projectionX, projectionZ);
+    self->scene->SetFarClip(GetCourseFarPlane());
     ProcessSystemTick("OK jugemu & etc!!");
     self->collision = new clObjCollChecker;
     g_objCollChecker = self->collision;
@@ -473,7 +473,7 @@ clGameBattle::~clGameBattle() {
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         if (this->finalObject) {
             delete this->finalObject;
             this->finalObject = 0;
@@ -510,7 +510,7 @@ clGameBattle::~clGameBattle() {
         }
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
-        RankingTable_Init(GetRaceContextPtr());
+        RaceContext_ClearSlots(GetRaceContextPtr());
         ClRomTable_PurgeAll();
         this->lakitu = 0;
         this->flag = 0;
@@ -685,7 +685,7 @@ int clGameBattle::Update()
                 return -2;
             }
         }
-    } else if (!CommBroadcast_ScanForMySyncMatch()) {
+    } else if (!CommBroadcast_PendingCount()) {
         /* client: wait for the host's frame */
         unsigned char got;
         do {
@@ -693,7 +693,7 @@ int clGameBattle::Update()
             Frame_UpdatePerFrameState();
             Timer_Decrement();
             PCBComm_Process(0, 1);
-            got = CommBroadcast_ScanForMySyncMatch();
+            got = CommBroadcast_PendingCount();
             if (g_pcbLinkError == 1) {
                 return -2;
             }

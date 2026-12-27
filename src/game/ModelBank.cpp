@@ -194,7 +194,7 @@ inline ItemModelSet::~ItemModelSet() {
     for (i = 0; i < 3; i++) {
         Object_DtorWithGXSync(extra[i], 1);
         extra[i] = 0;
-        if (ServiceEnable_Get() && !ServiceValue_Get()) {
+        if (CardRwAvailable_Get() && !CardRwOff_Get()) {
             e = g_itemModelSetsService[i];
         } else {
             e = g_itemModelSetsDefault[i];
@@ -232,7 +232,7 @@ inline ItemModelSet::ItemModelSet() {
     for (int i = 0; i < 3; i++) {
         clNormal3D **o;
         ObjEntry *e;
-        if (ServiceEnable_Get() && !ServiceValue_Get()) {
+        if (CardRwAvailable_Get() && !CardRwOff_Get()) {
             e = g_itemModelSetsService[i];
         } else {
             e = g_itemModelSetsDefault[i];

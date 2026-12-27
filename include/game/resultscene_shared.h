@@ -581,9 +581,9 @@ struct ResultKartSet {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 50.0f;
-        CObj_LoadIntoGX(cam, &v);
+        CObj_SetEyePosition(cam, &v);
         v.z = 0.0f;
-        CObj_ApplyViewport(cam, &v);
+        CObj_SetInterest(cam, &v);
         for (i = 0; i < 13; i++) {
             KartSlot_Init2(karts, i);
             ProcessSystemTick(0);

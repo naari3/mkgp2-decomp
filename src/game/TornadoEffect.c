@@ -283,7 +283,7 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     }
 }
 
-extern void *DrawEffect_SetU32CC(struct DrawEffect *eff, int v); /* +0xCC: the owning driver */
+extern void *DrawEffect_SetTarget(struct DrawEffect *eff, int v); /* +0xCC: the owning driver */
 
 /* 0x80058DDC size:0xC */
 void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
@@ -1074,7 +1074,7 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, 
     int i;
     Vec pos = { x, y, z };
     self->effect = DrawEffect_SpawnWithDescriptor(1, pos);
-    DrawEffect_SetU32CC(self->effect, (int)arg);
+    DrawEffect_SetTarget(self->effect, (int)arg);
     self->matrixRow.x = 0.0f;
     self->matrixRow.y = 0.0f;
     self->matrixRow.z = 0.0f;

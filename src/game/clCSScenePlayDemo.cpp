@@ -104,7 +104,7 @@ DemoRace::~DemoRace() {
     }
     MemoryManager_Free(inputs);
     ProcessSystemTick(0);
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     delete ai;
     delete collision;
     delete g_itemSelects[0];
@@ -127,7 +127,7 @@ DemoRace::~DemoRace() {
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     ClRomTable_PurgeAll();
     ProcessSystemTick(0);
     lakitu = 0;
@@ -384,7 +384,7 @@ DemoRace::DemoRace(int demo, int record) {
     inputIndex = 0;
     ProcessSystemTick(0);
     RaceSlot_ResetAll();
-    int sequence = VSMode_SeedRandomItemSequence(0, demoEntries[index].character, 5);
+    int sequence = RaceSlot_FillRandomCpus(0, demoEntries[index].character, 5);
     RaceSlot_InitSlot(sequence, 0, demoEntries[index].character, 1, 0);
     g_characterId = demoEntries[index].character;
     HSD_FObjForceLinearInterp(1);
@@ -392,27 +392,27 @@ DemoRace::DemoRace(int demo, int record) {
     SetLocalPcbRole(0);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
-    ItemUse_ResetAllKartUseSlots();
+    RankSlot_ResetAll();
     g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
     ProcessSystemTick(0);
     TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ProcessSystemTick(0);
     ItemObjectManager_Init();
     ProcessSystemTick(0);
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     ProcessSystemTick(0);
     environment = new CourseEnvironment;
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 512, 512, lights);
-    SetActiveCamera(0, shadow);
+    Frame_SetHook(0, shadow);
     g_raceCamera = shadow;
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     ProcessSystemTick(0);
     if (g_cupId == CUP_RB && g_roundIndex == 0) clItemBoxManager_GetOrCreate(0);
     else clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
@@ -438,9 +438,9 @@ DemoRace::DemoRace(int demo, int record) {
     paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot), -1)->full);
     float nearPlane, farPlane;
-    Scene3D_GetCameraPos(scene, &nearPlane, &farPlane);
-    Scene3D_SetupProjection(scene, 10.0f + nearPlane, farPlane);
-    scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
+    Scene3D_GetPerspective(scene, &nearPlane, &farPlane);
+    Scene3D_SetPerspective(scene, 10.0f + nearPlane, farPlane);
+    scene->SetFarClip(GetCourseFarPlane());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
     lakitu = new LakituStart("jyugemu_start.dat", slot, 0.0f, 0.0f, 0.0f);

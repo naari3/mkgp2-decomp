@@ -331,9 +331,9 @@ clCGameDN::clCGameDN() {
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
     ProcessSystemTick(0);
-    Scene3D_GetCameraPos(scene, &camA, &camB);
+    Scene3D_GetPerspective(scene, &camA, &camB);
     camA += 10.0f;
-    Scene3D_SetupProjection(scene, camA, camB);
+    Scene3D_SetPerspective(scene, camA, camB);
     hud = new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_UNUSED_17, 0);
@@ -375,7 +375,7 @@ clCGameDN::~clCGameDN() {
         delete g_weatherSystem;
         g_weatherSystem = 0;
     }
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     delete grid;
     delete sim;
     if (introCam != 0) {
@@ -625,14 +625,14 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
         pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
         pos.y = eye.y;
-        CObj_LoadIntoGX(cam->cobj, &pos);
+        CObj_SetEyePosition(cam->cobj, &pos);
         break;
     }
     case 2:
         cam->state = 3;
         break;
     case 3:
-        CObj_LoadIntoGX(cam->cobj, &cam->pos);
+        CObj_SetEyePosition(cam->cobj, &cam->pos);
         break;
     case 4:
         if (cam->t < 90.0f) {
@@ -649,7 +649,7 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
                 cam->t = 90.0f;
             }
         }
-        CObj_LoadIntoGX(cam->cobj, &cam->pos);
+        CObj_SetEyePosition(cam->cobj, &cam->pos);
         break;
     }
 }

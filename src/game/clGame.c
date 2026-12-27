@@ -24,8 +24,8 @@ C_REGION_BEGIN
 #include "game/types/CourseObject.h"
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
-/* RaceScene_GetPerspFovyForCup (0x8009B9D0): per-cup far-plane table
- * lookup; the callers pass the value to CObj_UpdatePerspParam, which stores it
+/* GetCourseFarPlane (0x8009B9D0): per-cup far-plane table
+ * lookup; the callers pass the value to CObj_SetFarClip, which stores it
  * as the culling frustum's far plane (not a fovy). The original TU owned the race/course data .data block
  * (0x80401118..0x8040DE94); the function touches five of its per-cup tables,
  * so the compiler addresses them off the pooled section base. The data below
@@ -4402,7 +4402,7 @@ C_REGION_BEGIN
 /* Lazily created race context singleton. */
 C_REGION_END
 
-/* Generated here, after RaceContext_EnsureSingleton, in the original (the
+/* Generated here, after clGame_GetOrCreate, in the original (the
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
 template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC */
@@ -4413,7 +4413,7 @@ unsigned char g_gameOverReturned; /* 806D12E2 */
 unsigned char g_allCupsComplete[3]; /* 806D12E4 */
 }
 
-extern "C" clGame *RaceContext_EnsureSingleton(void)
+extern "C" clGame *clGame_GetOrCreate(void)
 {
     clGame *instance = SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
     if (instance == 0) {
@@ -6516,7 +6516,7 @@ void *GetDisplayContext(int i)
 #undef g_raceSlotCounters
 
 /* ==== VSMode_SeedRandomItemSequence.c ==== */
-/* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart
+/* RaceSlot_FillRandomCpus (0x8009BDC0): fill `count` consecutive kart
  * slots starting at `slot` with CPU drivers (driverId 6) whose characters are
  * drawn at random without repetition from the 13 selectable characters;
  * `exclude` (the player's character) is never drawn. Returns the next slot. */
@@ -6535,7 +6535,7 @@ static inline void KartSlot_Set(int i, int driver, int chr)
     g_raceKartSlots[i].driver = 0;
 }
 
-int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
+int RaceSlot_FillRandomCpus(int slot, int exclude, int count)
 {
     unsigned char used[CHARA_COUNT];
     int i;
@@ -6613,7 +6613,7 @@ RankSlot *RankSlot_GetByIndex(int i)
     return &g_rankSlots[i];
 }
 
-void ItemUse_ResetAllKartUseSlots(void)
+void RankSlot_ResetAll(void)
 {
     int i;
 
@@ -6683,8 +6683,8 @@ unsigned char Input_IsItemButtonPressed(int buttons)
 }
 
 
-/* ==== RaceScene_GetPerspFovyForCup ==== */
-float RaceScene_GetPerspFovyForCup(void)
+/* ==== GetCourseFarPlane ==== */
+float GetCourseFarPlane(void)
 {
     if (g_cupId < 0) {
         return 0.0f;

@@ -199,7 +199,7 @@ void clLensFlare::Update() {
     }
     view = scene->GetViewMatrix_Cached();
     proj = scene->GetProjMatrix_Cached();
-    pp = CObj_GetLineBufferPtr(scene);
+    pp = CObj_GetFrustum(scene);
     PSMTXMultVec(view, &pos, &v);
     if (v.z > 0.0f) {
         probe.active = 0;

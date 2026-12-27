@@ -1385,7 +1385,7 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
             int character = g_characterId;
             switch (item) {
             case 0:
-                ItemUse_ResetAllKartUseSlots();
+                RankSlot_ResetAll();
                 for (int i = 0; i < 6; i++) {
                     if (i == 0) RankSlot_AppendOrUpdate(1,0,character,0,0,0,-1,1,0.0f,0.0f,-1);
                     else RankSlot_AppendOrUpdate(0,6,character,0,0,0,-1,1,0.0f,0.0f,-1);

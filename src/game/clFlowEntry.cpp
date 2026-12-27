@@ -48,7 +48,7 @@ clFlowEntry::clFlowEntry() {
     next = -1;
     clean = 1;
     ((Sprite *)sprite)->SetAnimParam(0x1B18, (short)g_entryPeerAnimIds[peers]);
-    if (!ServiceEnable_Get() || ServiceValue_Get()) {
+    if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         clean = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         clean = 0;

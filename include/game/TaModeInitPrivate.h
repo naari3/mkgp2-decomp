@@ -102,9 +102,9 @@ void RaceScene_ClearPlayerSlotPointers(void);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
 #include "game/TransitionEffect.h"
-void SoundChannels_ClearAll(void);
+void ClRomTable_ClearPaths(void);
 void ItemObjectManager_Init(void);
-void CourseObjectManager_Init(void);
+void VfxSlotMgr_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 #include "sysdolphin/baselib/lobj.h"
 void CoinSystem_Init(int table, int mode);
@@ -145,7 +145,7 @@ extern ItemSelectChildSprite *g_taSound;
 extern float g_taFinishTime;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 void RaceSlot_ResetAll();
-unsigned char GetVBlankFlag();
+unsigned char CameraAvailable_Get();
 void *DVDFile_LoadSync(const char *);
 int KartMovement_EquipItem(struct KartDriver *kart, int item);
 int IsTimerModeEnabled();

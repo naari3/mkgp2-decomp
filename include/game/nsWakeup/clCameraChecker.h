@@ -19,8 +19,8 @@ struct clCameraChecker : clInterface {
         CameraObject *self=this;
         if (self->timeout-- < 0) {
             self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); self->result=1;
-            ServiceLatchAux97_Set(1); VBlankValue_Set(1);
-            DebugPrintf(g_cameraCheckTimeoutMsg); ServiceButtonExtra_Set(1);
+            ServiceLatchAux97_Set(1); CameraOff_Set(1);
+            DebugPrintf(g_cameraCheckTimeoutMsg); ServiceMenuOpen_Set(1);
             return CHECK_ERROR;
         }
         char imageInfo[0x10];
@@ -39,7 +39,7 @@ struct clCameraChecker : clInterface {
     int WaitButton1000() {
         CameraObject *self=this;
         if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)==1) {
-            self->result=2; self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton2400); VBlankEnable_Set(0);
+            self->result=2; self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton2400); CameraAvailable_Set(0);
         }
         return CHECK_ERROR;
     }
@@ -71,7 +71,7 @@ inline unsigned char nsWakeup::clCameraChecker::Ready() {
 inline void nsWakeup::clCameraChecker::Init() {
     CameraObject *self=this;
 
-    if (!GetVBlankFlag()) self->step=PMF_OF_AS(CardStep, &clCameraChecker::Skip);
+    if (!CameraAvailable_Get()) self->step=PMF_OF_AS(CardStep, &clCameraChecker::Skip);
     else { DebugPrintf("namcam check\n"); self->step=PMF_OF_AS(CardStep, &clCameraChecker::Entry); }
 }
 inline int nsWakeup::clCameraChecker::Tick() {

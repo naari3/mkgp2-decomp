@@ -62,7 +62,7 @@ int clFlowFigureBT::Step() {
             go = 1;
         }
     }
-    if (sync <= 0.0f || PcbSync_CountPeersAtSyncTargetPair_1_or_2() == 0) {
+    if (sync <= 0.0f || PcbSync_CountConfirmedAtEntryOrBattle() == 0) {
         state = FLOW_TITLE;
         SetSyncTarget(state);
         SetLocalPcbRole(0);
@@ -186,7 +186,7 @@ clFlowFigureBT::~clFlowFigureBT() {
 
 clFlowFigureBT::clFlowFigureBT() {
     SetSyncTarget(FLOW_FIGURE_BT);
-    role = PcbSync_AnyPeerAtState5();
+    role = PcbSync_AnyPeerConfirmed();
     SetLocalPcbRole(role);
     PreloadResource(0x1B4C);
     PreloadResource(0x1E86);

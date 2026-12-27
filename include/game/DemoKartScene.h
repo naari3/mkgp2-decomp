@@ -79,9 +79,9 @@ void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);
 clDrawManager *DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
-void SoundChannels_ClearAll(void);
+void ClRomTable_ClearPaths(void);
 #include "game/ItemObjectManager.h"
-void CourseObjectManager_Init(void);
+void VfxSlotMgr_Init(void);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 int clNormal3D_Exec(struct clNormal3D *self);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
@@ -130,9 +130,9 @@ static inline void DemoScene_InitManagers(void)
     SetResourceLoadingFlag(0);
     DrawManager_GetOrCreate();
     DMAChannelManager_Init();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
 }
 
 /* What a demo scene's destructor gives back at the end: the item

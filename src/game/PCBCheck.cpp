@@ -280,7 +280,7 @@ static inline void PCBComm_Accept(void)
             if (g_pcbLinkSlots[j].primary != 0) PcbConn_RecycleIfOver(g_pcbLinkSlots[j].primary);
         }
     }
-    PCBCheck_StateSet(g_pcbListener);
+    PcbListener_Rearm(g_pcbListener);
 }
 
 /* Rebuilds the sync table from the four slots. No symbol. */
@@ -489,7 +489,7 @@ int PcbSync_CountJoinedPcbsAdvancedKarts(void)
     return n;
 }
 
-int PcbSync_AnyJoinedPcbHasReadyFlagBit1(void)
+int PcbSync_AnyJoinedIsHost(void)
 {
     int i;
 
@@ -535,7 +535,7 @@ int CountPeersInBattleWithRole(int role)
     return n;
 }
 
-int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void)
+int PcbSync_CountConfirmedAtEntryOrBattle(void)
 {
     int n = 0;
     int i;
@@ -553,7 +553,7 @@ int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void)
     return n;
 }
 
-int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void)
+int PcbSync_CountConfirmedAtEntryOrFigure(void)
 {
     int n = 0;
     int i;
@@ -576,7 +576,7 @@ int PCBComm_PromoteToClientConfirmed(void) {
     return 1;
 }
 
-int PcbSync_AnyPeerAtState5(void)
+int PcbSync_AnyPeerConfirmed(void)
 {
     int i;
     int st;
@@ -755,7 +755,7 @@ unsigned char *PcbSyncTable_Ptr(void)
     return (unsigned char *)&g_pcbSyncTable;
 }
 
-int ResetIOPorts(void) {
+int PCBComm_ResendDisplayContext(void) {
     int role;
     PcbLinkSlot *port;
     int i;
@@ -808,13 +808,13 @@ int BootPCBCheck_Init(void) {
         return 0;
     }
     SetSyncTarget(SYNC_BOOT_PCB_CHECK);
-    PCBCheck_StateSet(g_pcbListener);
+    PcbListener_Rearm(g_pcbListener);
     g_bootPcbCheckFrames = 0xE10;
     return 1;
 }
 
 /* Ends the boot check. The context is deleted only when it is null. */
-int BootNotice_CheckEnterCondition(void) {
+int BootPCBCheck_Exit(void) {
     if (g_bootPcbCheckDisplay == 0) {
         return 0;
     }
@@ -878,7 +878,7 @@ int BootPCBCheck_Display(void)
     return 1;
 }
 
-unsigned char CommBroadcast_ScanForMySyncMatch(void)
+unsigned char CommBroadcast_PendingCount(void)
 {
     unsigned char i = 0;
 
@@ -1381,7 +1381,7 @@ static inline void PCBCheck_ResetLinks(int requested)
         ++index;
         --count;
     }
-    PCBCheck_StateSet(g_pcbListener);
+    PcbListener_Rearm(g_pcbListener);
 }
 
 int PCBCheck_ProcessLinks(void)
@@ -1434,7 +1434,7 @@ void PCBComm_BuildBroadcastSlot(void)
     int card = 1;
     int confirmed = 1;
     if (g_playerData.camera == 0) card = 0;
-    if (!GetVBlankFlag() || VBlankValue_Get() == 1) confirmed = 0;
+    if (!CameraAvailable_Get() || CameraOff_Get() == 1) confirmed = 0;
     if (g_confirmFlag == 0) confirmed = 0;
     slot->hdr.bytes.head.active = 1;
     slot->hdr.bytes.head.role = g_localPcbRole;

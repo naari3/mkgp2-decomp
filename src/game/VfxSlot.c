@@ -150,7 +150,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
         return;
     }
     if (!(flags & 8)) {
-        cLNormal3DWrap_Slot_GetOrLoadJointTransform(self->slot, &pos);
+        cLNormal3DWrap_Slot_GetPosition(self->slot, &pos);
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }
@@ -167,7 +167,7 @@ void VfxSlot_Render(VfxSlot *self)
 {
     void *model = self->slot;
 
-    cLNormal3DWrap_Slot_SetRotationQuat(model, self->color.x, self->color.y, self->color.z,
+    cLNormal3DWrap_Slot_SetColorRGBA(model, self->color.x, self->color.y, self->color.z,
                                         self->alpha);
     cLNormal3DWrap_Slot_AdvanceUVScrollWrapped(model, self->uvScroll[0], self->uvScroll[1]);
     cLNormal3DWrap_Slot_Render(model);

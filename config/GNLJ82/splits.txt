@@ -30,7 +30,7 @@ game/Scene_Draw.cpp:
 	extabindex  start:0x8001F3E8 end:0x8001F3F4
 	.text       start:0x8002CD9C end:0x8002CDC8
 
-game/Vtable_CallSlot2.cpp:
+game/Scene_Update.cpp:
 	extab       start:0x800056F8 end:0x80005700
 	extabindex  start:0x8001F3F4 end:0x8001F400
 	.text       start:0x8002CDC8 end:0x8002CDF4

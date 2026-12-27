@@ -378,9 +378,9 @@ public:
         DrawManager_GetOrCreate();
         SpriteHandle_ResetAll();
         DMAChannelManager_Init();
-        SoundChannels_ClearAll();
+        ClRomTable_ClearPaths();
         ItemObjectManager_Init();
-        CourseObjectManager_Init();
+        VfxSlotMgr_Init();
         state = 0;
         inited = 0;
         sel = 0;
@@ -1347,8 +1347,8 @@ void clHidaka_test02::UpdateCamera()
     if (Pad0()->IsPressed(0x800)) {
         DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
     }
-    CObj_LoadIntoGX(this->scene, &this->pos);
-    CObj_ApplyViewport(this->scene, &this->target);
+    CObj_SetEyePosition(this->scene, &this->pos);
+    CObj_SetInterest(this->scene, &this->target);
     SetCourseScene3D(this->scene);
     clItemBoxManager_Update(ItemBoxMan());
     this->env->UpdateAndCullZones_Timed();
@@ -1797,77 +1797,77 @@ clHidaka_test13::~clHidaka_test13()
     }
 }
 
-extern "C" SceneObj *TestMenuRaceStart_Ctor(void)
+extern "C" SceneObj *clHidaka_test13_Create(void)
 {
     return (SceneObj *)new clHidaka_test13;
 }
 
-extern "C" SceneItem *DbgScene13_PrxTest2_Ctor(void)
+extern "C" SceneItem *clHidaka_test12_Create(void)
 {
     return (SceneItem *)new clHidaka_test12;
 }
 
-extern "C" clHidaka_test11 *DbgScene12_PrzTest_Ctor(void)
+extern "C" clHidaka_test11 *clHidaka_test11_Create(void)
 {
     return new clHidaka_test11;
 }
 
-extern "C" SceneHdr *DbgScene11_Empty_Ctor(void)
+extern "C" SceneHdr *clHidaka_test10_Create(void)
 {
     return (SceneHdr *)new clHidaka_test10;
 }
 
-extern "C" clHidaka_test09 *DbgScene10_TtlTest_Ctor(void)
+extern "C" clHidaka_test09 *clHidaka_test09_Create(void)
 {
     return new clHidaka_test09;
 }
 
-extern "C" SceneWords *DbgScene09_Flash_Ctor(void)
+extern "C" SceneWords *clHidaka_test08_Create(void)
 {
     return (SceneWords *)new clHidaka_test08;
 }
 
-extern "C" SceneObj *DbgScene08_AtrTest_Ctor(void)
+extern "C" SceneObj *clHidaka_test07_Create(void)
 {
     return (SceneObj *)new clHidaka_test07;
 }
 
-extern "C" SceneHdr *DbgScene07_ScrEffTest_Ctor(void)
+extern "C" SceneHdr *clHidaka_test06_Create(void)
 {
     return (SceneHdr *)new clHidaka_test06;
 }
 
-extern "C" SceneHdr *DbgScene06_SprMng2Test_Ctor(void)
+extern "C" SceneHdr *clHidaka_test05_Create(void)
 {
     return (SceneHdr *)new clHidaka_test05;
 }
 
-extern "C" clHidaka_base *DbgScene05_TplTest2_Ctor(void)
+extern "C" clHidaka_base *clHidaka_test04_Create(void)
 {
     return new clHidaka_test04;
 }
 
-extern "C" SceneHdr *DbgScene04_AnmTest_Ctor(void)
+extern "C" SceneHdr *clHidaka_test03_Create(void)
 {
     return (SceneHdr *)new clHidaka_test03;
 }
 
-extern "C" SceneTpl *DbgScene03_TplTest_Ctor(void)
+extern "C" SceneTpl *clHidaka_test02_Create(void)
 {
     return (SceneTpl *)new clHidaka_test02;
 }
 
-extern "C" SceneF2 *DbgScene02_MapViewer_Ctor(void)
+extern "C" SceneF2 *clHidaka_test01_Create(void)
 {
     return (SceneF2 *)new clHidaka_test01;
 }
 
-extern "C" SceneHdr *DbgScene01_SprMng2Test_Ctor(void)
+extern "C" SceneHdr *clHidaka_test00_Create(void)
 {
     return (SceneHdr *)new clHidaka_test00;
 }
 
-extern "C" SceneWords *DbgScene00_SpriteViewer_Ctor(void)
+extern "C" SceneWords *clHidaka_Create(void)
 {
     return (SceneWords *)new clHidaka;
 }
@@ -1914,23 +1914,21 @@ clHidaka::~clHidaka()
     if (scene != 0) delete scene;
 }
 
-/* The debug menu's scene list: constructor and label of each row. The
- * labels are numbered from 00 and the constructors' names from 01, so each
- * constructor is named after the next row's scene (names from before the
- * list was read; not renamed here). */
+/* The debug menu's scene list: constructor and label of each row (row NN
+ * creates clHidaka_testNN). */
 DbgMenuEntry g_dbgSceneEntries[14] = {
-    { (DbgSceneCtor)DbgScene01_SprMng2Test_Ctor, "00:Spr Viewer" },
-    { (DbgSceneCtor)DbgScene02_MapViewer_Ctor, "01:SprMng2 Test" },
-    { (DbgSceneCtor)DbgScene03_TplTest_Ctor, "02:Map Viewer" },
-    { (DbgSceneCtor)DbgScene04_AnmTest_Ctor, "03:TPL Test" },
-    { (DbgSceneCtor)DbgScene05_TplTest2_Ctor, "04:Anm Test" },
-    { (DbgSceneCtor)DbgScene06_SprMng2Test_Ctor, "05:TPL Test2" },
-    { (DbgSceneCtor)DbgScene07_ScrEffTest_Ctor, "06:SprMng2 Test" },
-    { (DbgSceneCtor)DbgScene08_AtrTest_Ctor, "07:ScrEff Test" },
-    { (DbgSceneCtor)DbgScene09_Flash_Ctor, "08:Atr Test" },
-    { (DbgSceneCtor)DbgScene10_TtlTest_Ctor, "09:Flash" },
-    { (DbgSceneCtor)DbgScene11_Empty_Ctor, "10:---" },
-    { (DbgSceneCtor)DbgScene12_PrzTest_Ctor, "11:Ttl Test" },
-    { (DbgSceneCtor)DbgScene13_PrxTest2_Ctor, "12:Prz Test" },
-    { (DbgSceneCtor)TestMenuRaceStart_Ctor, "13:Prx Test2" }
+    { (DbgSceneCtor)clHidaka_test00_Create, "00:Spr Viewer" },
+    { (DbgSceneCtor)clHidaka_test01_Create, "01:SprMng2 Test" },
+    { (DbgSceneCtor)clHidaka_test02_Create, "02:Map Viewer" },
+    { (DbgSceneCtor)clHidaka_test03_Create, "03:TPL Test" },
+    { (DbgSceneCtor)clHidaka_test04_Create, "04:Anm Test" },
+    { (DbgSceneCtor)clHidaka_test05_Create, "05:TPL Test2" },
+    { (DbgSceneCtor)clHidaka_test06_Create, "06:SprMng2 Test" },
+    { (DbgSceneCtor)clHidaka_test07_Create, "07:ScrEff Test" },
+    { (DbgSceneCtor)clHidaka_test08_Create, "08:Atr Test" },
+    { (DbgSceneCtor)clHidaka_test09_Create, "09:Flash" },
+    { (DbgSceneCtor)clHidaka_test10_Create, "10:---" },
+    { (DbgSceneCtor)clHidaka_test11_Create, "11:Ttl Test" },
+    { (DbgSceneCtor)clHidaka_test12_Create, "12:Prz Test" },
+    { (DbgSceneCtor)clHidaka_test13_Create, "13:Prx Test2" }
 };

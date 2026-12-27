@@ -191,7 +191,7 @@ int clFlowGpPlease::Poll() {
         list.push_back(p);
     }
     if (active == 1 && timer > 31) {
-        slot = VSMode_SeedRandomItemSequence(0, g_characterId, 5);
+        slot = RaceSlot_FillRandomCpus(0, g_characterId, 5);
         FlowCoinDisplay_Show(-1); SetTimerModeEnabled(1);
         g_lakituStartAnimDone = 0; g_autoAccelerate = 0;
         character = g_characterId;

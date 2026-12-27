@@ -1261,21 +1261,21 @@ class CameraImage {
     ~CameraImage()
     {
         MemoryManager_Free(buf);
-        if (GetVBlankFlag()) {
+        if (CameraAvailable_Get()) {
             Stop();
             buf = 0;
         }
     }
     void Stop()
     {
-        if (GetVBlankFlag() && active) {
+        if (CameraAvailable_Get() && active) {
             active = 0;
             NamCam_End();
         }
     }
     void Start()
     {
-        if (GetVBlankFlag()) {
+        if (CameraAvailable_Get()) {
             if (active == 1) {
                 Stop();
             }
@@ -1416,7 +1416,7 @@ clTestMode::clTestMode(int pageId_)
 {
     Sprite *spr;
     g_testModeActive = 1;
-    InitGlobalTimer();
+    TCPConn_InitBuffers();
     PCBComm_Init();
     ClSound_StopAll();
     clStream_StopAll();
@@ -1619,9 +1619,9 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
                     cs->itemButtonBlue = 1;
             }
             if (self->cursor == 7) {
-                ServiceEnable_Set(self->data->cardRwAvailable);
-                ServiceValue_Set(self->data->cardRw == 0);
-                VBlankValue_Set(self->data->camera == 0);
+                CardRwAvailable_Set(self->data->cardRwAvailable);
+                CardRwOff_Set(self->data->cardRw == 0);
+                CameraOff_Set(self->data->camera == 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1783,9 +1783,9 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
                     cs->itemButtonBlue = 1;
             }
             if (self->cursor == 8) {
-                ServiceEnable_Set(self->data->cardRwAvailable);
-                ServiceValue_Set(self->data->cardRw == 0);
-                VBlankValue_Set(self->data->camera == 0);
+                CardRwAvailable_Set(self->data->cardRwAvailable);
+                CardRwOff_Set(self->data->cardRw == 0);
+                CameraOff_Set(self->data->camera == 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1946,7 +1946,7 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
                     cs->itemButtonBlue = 1;
             }
             if (self->cursor == 6) {
-                VBlankValue_Set(self->data->camera == 0);
+                CameraOff_Set(self->data->camera == 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -2302,7 +2302,7 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
     GXTexObj texture;
     Vec eye, up, target;
     float u0, v0, u1, v1, pu, pv;
-    if (GetVBlankFlag() && self->enabled) {
+    if (CameraAvailable_Get() && self->enabled) {
         GXSetZMode(0, GX_NEVER, 0);
         GXSetZCompLoc(0);
         GXSetCullMode(GX_CULL_BACK);
@@ -2387,7 +2387,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             g_cameraTestImage = img;
             img->Start();
         } else if (self->sub == 0) {
-            if (GetVBlankFlag() && img->active) {
+            if (CameraAvailable_Get() && img->active) {
                 void *handle;
                 char info[0x10];
                 if (NamCam_GetImageHandle(&handle, 0) == 1) {
@@ -2396,7 +2396,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
                 }
             }
         } else {
-            if (GetVBlankFlag() && img->active) {
+            if (CameraAvailable_Get() && img->active) {
                 void *handle;
                 NamCam_GetImageHandle(&handle, 0);
             }

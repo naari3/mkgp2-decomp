@@ -231,7 +231,7 @@ static inline void ScreenFlashSetup()
 
 
 
-extern "C" int CameraEffect_Apply(clScreenEffect *self, float duration, int mode)
+extern "C" int TransitionEffect_Start(clScreenEffect *self, float duration, int mode)
 {
     switch (mode) {
     case SCREENFX_NONE: break;
@@ -272,18 +272,18 @@ extern "C" int CameraEffect_Apply(clScreenEffect *self, float duration, int mode
     return 1;
 }
 
-extern "C" int ShadowBillboard_SetEffectParams(clScreenEffect *self, int mode,
-                                               float x, float y, float w, float h)
+extern "C" int TransitionEffect_SetQuadColor(clScreenEffect *self, int mode,
+                                             float r, float g, float b, float alpha)
 {
     switch (mode) {
     case SCREENFX_NONE: break;
     case SCREENFX_FADE: case SCREENFX_IRIS: case SCREENFX_FLASH: case SCREENFX_SHAKE: case SCREENFX_ROULETTE: return 0;
     case SCREENFX_QUAD: {
         TransitionQuad *p = self->quad.p;
-        p->r = x;
-        p->g = y;
-        p->b = w;
-        p->alpha = h;
+        p->r = r;
+        p->g = g;
+        p->b = b;
+        p->alpha = alpha;
         p->active = 1;
         break;
     }

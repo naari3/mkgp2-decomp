@@ -197,7 +197,7 @@ extern "C" void VfxSlotMgr_Update(const MgrVec *position,const MgrVec *target) {
 }
 
 /* Pool start-up: every slot free, a new model manager. */
-extern "C" void CourseObjectManager_Init(void) {
+extern "C" void VfxSlotMgr_Init(void) {
     int i;
 
     for (i = 0; i < 0x200; i++) {

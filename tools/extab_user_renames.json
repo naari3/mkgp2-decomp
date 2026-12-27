@@ -2168,7 +2168,7 @@
   "src/game/clGameBattle.cpp": {
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
-    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
+    "SetFarClip__8clCameraFf": "CObj_SetFarClip",
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "RefreshFinishPositions__11PathManagerFv": "PathManager_RefreshFinishPositions",
@@ -6477,9 +6477,9 @@
     "Draw__6SpriteFv": "SpriteAnim_Draw",
     "SeekEnd__6SpriteFv": "SpriteAnim_SeekEnd",
     "AdvanceAnim__6SpriteFf": "Sprite_AdvanceAnim",
-    "PollInput__15clHidaka_test02Fv": "DbgScene03_TplTest_PollInput",
-    "SelectStage__15clHidaka_test02Fv": "DbgScene03_TplTest_SelectStage",
-    "UpdateCamera__15clHidaka_test02Fv": "DbgScene03_TplTest_UpdateCamera",
+    "PollInput__15clHidaka_test02Fv": "clHidaka_test02_PollInput",
+    "SelectStage__15clHidaka_test02Fv": "clHidaka_test02_SelectStage",
+    "UpdateCamera__15clHidaka_test02Fv": "clHidaka_test02_UpdateCamera",
     "#align4": ".rodata",
     "__RTTI__13clHidaka_base": "global:__RTTI__13clHidaka_base",
     "Draw__8clHidakaFv": "active:DbgMenu_TickSubScene",
@@ -9609,7 +9609,7 @@
     "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
-    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
+    "SetFarClip__8clCameraFf": "CObj_SetFarClip",
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "Draw__12ItemShowcaseFv": "ItemShowcase_Draw",
     "SetMode__8clCameraFUc": "CObj_SetMode",
@@ -9972,7 +9972,7 @@
     "@82": "@eti_80025CAC"
   },
   "src/game/clCSScenePlayDemo.cpp": {
-    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
+    "SetFarClip__8clCameraFf": "CObj_SetFarClip",
     "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
@@ -10125,7 +10125,7 @@
     "lbl_806D913C__5view0": "lbl_806D913C",
     "lbl_806D9144__5view0": "lbl_806D9144",
     "lbl_806D914C__5view0": "lbl_806D914C",
-    "ItemUse_ResetAllKartUseSlots__5view0Fv": "ItemUse_ResetAllKartUseSlots",
+    "ItemUse_ResetAllKartUseSlots__5view0Fv": "RankSlot_ResetAll",
     "RankSlot_AppendOrUpdate__5view0FUciiPvUcUciUcffi": "RankSlot_AppendOrUpdate",
     "clCSSceneAccolade_Create__5view0Fv": "clCSSceneAccolade_Create",
     "clCSSceneCardBrowse_Create__5view0Fv": "clCSSceneCardBrowse_Create",
@@ -12125,7 +12125,7 @@
     "@518": "lbl_8049BBFC"
   },
   "src/game/CoinChallenge.cpp": {
-    "SetupProjection__8clCameraFff": "Scene3D_SetupProjection",
+    "SetPerspective__8clCameraFff": "Scene3D_SetPerspective",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -12775,14 +12775,14 @@
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "LinePath_Step__8clCameraFPffff": "CObj_LinePath_Step",
-    "SetWorldMatrix__8clCameraFPCv": "CObj_SetWorldMatrix",
-    "LoadIntoGX__8clCameraFPCv": "CObj_LoadIntoGX",
-    "ApplyViewport__8clCameraFPCv": "CObj_ApplyViewport",
-    "SetupProjection__8clCameraFff": "Scene3D_SetupProjection",
-    "GetCameraPos__8clCameraFPfPf": "Scene3D_GetCameraPos",
+    "SetViewMatrix__8clCameraFPCv": "CObj_SetViewMatrix",
+    "SetEyePosition__8clCameraFPCv": "CObj_SetEyePosition",
+    "SetInterest__8clCameraFPCv": "CObj_SetInterest",
+    "SetPerspective__8clCameraFff": "Scene3D_SetPerspective",
+    "GetPerspective__8clCameraFPfPf": "Scene3D_GetPerspective",
     "UnprojectPoint__8clCameraFfffPfPfPf": "CObj_UnprojectPoint",
     "ProjectPoint__8clCameraFPfPfPfPffff": "CObj_ProjectPoint",
-    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
+    "SetFarClip__8clCameraFf": "CObj_SetFarClip",
     "#preserve_comment": "1",
     "@173": "@etb_800058C0",
     "@174": "@eti_8001F52C",
@@ -14331,7 +14331,7 @@
     "@5": "@etb_800056F0",
     "@6": "@eti_8001F3E8"
   },
-  "src/game/Vtable_CallSlot2.cpp": {
+  "src/game/Scene_Update.cpp": {
     "@5": "@etb_800056F8",
     "@6": "@eti_8001F3F4"
   },

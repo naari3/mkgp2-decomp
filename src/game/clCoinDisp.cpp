@@ -44,7 +44,7 @@ clCoinDisp::clCoinDisp(int layer_)
     PreloadResource(0xBD4);
     slide->Set(-220.0f, 0.0f, 7);
     zoom->Set(1.0f, 1.0f, 1);
-    Tachometer_SetDisplaySpeedRef(slide->Value());
+    Tachometer_SetSlideX(slide->Value());
     if (g_gameMode == GAMEMODE_VS) {
         {
             ResCtrl a;
@@ -175,7 +175,7 @@ void clCoinDisp::Update() {
         SpriteHandle_SetActiveFlag(sprites[i], 1);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
-    Tachometer_SetDisplaySpeedRef(off);
+    Tachometer_SetSlideX(off);
     Tachometer_SetMaxSpeedRef(zoom->Value());
     zoom->Step();
     if (zoom->Done()) {

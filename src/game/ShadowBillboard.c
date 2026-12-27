@@ -192,13 +192,13 @@ extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 #include "game/TransitionEffect.h"
 #include "game/MemoryManager_Alloc.h"
 
-/* clCamera::ApplyViewport and ::LinePath_Step (Scene3D.c), called from
+/* clCamera::SetInterest and ::LinePath_Step (Scene3D.c), called from
  * this C unit by their linker names */
-void CObj_ApplyViewport(void *cobj, Vec3f *pos);
+void CObj_SetInterest(void *cobj, Vec3f *pos);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 /* see CObj_GetEyePosition */
-void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
-void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
+void CObj_SetEyePosition(void *cobj, Vec3f *pos);
+void CObj_SetViewMatrix(void *cobj, float (*m)[4]);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/mtx_fns.h"
 #include "game/Terrain.h"
@@ -524,22 +524,22 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 Vec3f at;
                 PCPath_Lerp(&out, g_pcCourseCams[sb->courseCam].seg[idx].b,
                             g_pcCourseCams[sb->courseCam].seg[idx].a, (float)rem / 120.0f);
-                CObj_LoadIntoGX(lineCam, &out);
+                CObj_SetEyePosition(lineCam, &out);
                 Vec3_Copy(&at, &g_pcCourseCams[sb->courseCam].seg[idx].c);
-                CObj_ApplyViewport(lineCam, &at);
+                CObj_SetInterest(lineCam, &at);
             }
             if (rem < 20) {
                 sb->effectLevel -= 0.05f;
                 if (sb->effectLevel < 0.0f) {
                     sb->effectLevel = 0.0f;
                 }
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
             } else if (100.0f < (float)rem) {
                 sb->effectLevel += 0.05f;
                 if (1.0f < sb->effectLevel) {
                     sb->effectLevel = 1.0f;
                 }
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, sb->effectLevel);
             }
         } else if (sb->coinJumpEnabled == 0) {
             float x;
@@ -548,7 +548,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             float hi;
             float v;
             if (sb->effectLevel) {
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 sb->effectLevel = 0.0f;
             }
             {
@@ -624,7 +624,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             float hi;
             float v;
             if (sb->effectLevel) {
-                ShadowBillboard_SetEffectParams(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 sb->effectLevel = 0.0f;
             }
             {
@@ -690,7 +690,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 }
                 CObj_LinePath_Step(lineCam, out, x, y, hi);
                 PSMTXInverse(out, out);
-                CObj_SetWorldMatrix(lineCam, out);
+                CObj_SetViewMatrix(lineCam, out);
             }
         }
     }
@@ -706,7 +706,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
         m[13] += 4.0f;
         Mtx4x4_TransposeTo4x3(m, out);
         PSMTXInverse(out, out);
-        CObj_SetWorldMatrix(worldObj, out);
+        CObj_SetViewMatrix(worldObj, out);
     }
 }
 
@@ -776,7 +776,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
                     at.x = sb->camPos.x;
                     at.y = sb->camPos.y;
                     at.z = sb->camPos.z;
-                    CObj_LoadIntoGX(lineCam, &at);
+                    CObj_SetEyePosition(lineCam, &at);
                 }
             } else if (mode == 4) {
                 pos.x = sb->fixedPosition.x;
@@ -790,7 +790,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
             pos.x += sh.x;
             pos.y += sh.y;
             pos.z += sh.z;
-            CObj_ApplyViewport(lineCam, &pos);
+            CObj_SetInterest(lineCam, &pos);
         }
     }
 
@@ -805,7 +805,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
         m[13] += 8.0f;
         Mtx4x4_TransposeTo4x3(m, out);
         PSMTXInverse(out, out);
-        CObj_SetWorldMatrix(worldObj, out);
+        CObj_SetViewMatrix(worldObj, out);
     }
 }
 
@@ -825,7 +825,7 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
     }
     SBSpin_Start(sb);
     if (sb->active == 1) {
-        CameraEffect_Apply(g_screenEffect == 0 ? 0 : g_screenEffect, 0.15f, SCREENFX_IRIS);
+        TransitionEffect_Start(g_screenEffect == 0 ? 0 : g_screenEffect, 0.15f, SCREENFX_IRIS);
     }
     return 1;
 }

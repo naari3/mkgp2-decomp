@@ -568,7 +568,7 @@ config.libs = [
             Object(Matching, "game/OSAlloc_Game.c", extra_cflags=["-Cpp_exceptions on", "-inline deferred,auto", "-rostr"]),
             Object(Matching, "game/PrintState.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/WrapInRange.c"),
-            Object(Matching, "game/Vtable_CallSlot2.cpp", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/Scene_Update.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ObjectBase.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
                         Object(Matching, "game/clNormal3D.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/texPalette.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),

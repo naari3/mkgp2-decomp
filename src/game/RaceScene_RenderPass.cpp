@@ -270,7 +270,7 @@ clGameSingle::clGameSingle()
     SetSyncTarget(SYNC_RACE_ENTER);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
-    ItemUse_ResetAllKartUseSlots();
+    RankSlot_ResetAll();
     g_finalLapCoinJumpEnabled = 0;
     g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
@@ -281,12 +281,12 @@ clGameSingle::clGameSingle()
     DMAChannelManager_Init();
     heap = HeapStats_DumpForTag("clLightManager::init()", 0);
     TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     heap = HeapStats_DumpForTag("clScreenEffect() & clEffectManager()", heap);
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     ItemObjectManager_Init();
     heap = HeapStats_DumpForTag("ObjectWorkInit()", heap);
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     heap = HeapStats_DumpForTag("EffectWorkInit()", heap);
     environment = new CourseEnvironment;
     heap = HeapStats_DumpForTag("map", heap);
@@ -295,11 +295,11 @@ clGameSingle::clGameSingle()
     g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
     heap = HeapStats_DumpForTag("light", heap);
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceRenderTarget);
-    SetActiveCamera(0, camera);
+    Frame_SetHook(0, camera);
     g_raceCamera = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
     ProcessSystemTick("OK shadow!");
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     clItemBoxManager_GetOrCreate(GetCourseBgmEntry());
     heap = HeapStats_DumpForTag("itembox", heap);
     CoinSystem_Init(0, COIN_KIND_MARIO);
@@ -339,11 +339,11 @@ clGameSingle::clGameSingle()
     {
         float x;
         float y;
-        Scene3D_GetCameraPos(scene, &x, &y);
+        Scene3D_GetPerspective(scene, &x, &y);
         x += 10.0f;
-        Scene3D_SetupProjection(scene, x, y);
+        Scene3D_SetPerspective(scene, x, y);
     }
-    scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
+    scene->SetFarClip(GetCourseFarPlane());
     g_lakituStartAnimDone = 0;
     coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);
@@ -502,7 +502,7 @@ clGameSingle::~clGameSingle()
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         if (this->overlay != 0) {
             delete this->overlay;
             this->overlay = 0;
@@ -537,7 +537,7 @@ clGameSingle::~clGameSingle()
         }
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
-        RankingTable_Init(GetRaceContextPtr());
+        RaceContext_ClearSlots(GetRaceContextPtr());
         ClRomTable_PurgeAll();
         this->lakitu = 0;
         this->jyugemuFlag = 0;

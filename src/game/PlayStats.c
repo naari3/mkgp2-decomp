@@ -639,7 +639,7 @@ void PlayStats_ShutdownStub(void) {
 
 void PlayStats_LoadOrInitForBoot(void) {
     PlayStats_CopyStatsBlock((PlayStatsBlock *)&g_playStats, (const PlayStatsBlock *)&g_backupData.stats);
-    if (ServiceButtonExtra_Get() == 1) {
+    if (ServiceMenuOpen_Get() == 1) {
         g_playStatsEnabled = 0;
     } else {
         g_playStatsEnabled = 1;

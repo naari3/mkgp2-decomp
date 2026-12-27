@@ -213,7 +213,7 @@ unsigned char TitleCheck_NewClearedCountStep(void)
     }
 }
 
-unsigned char CheckTitle_OriginalKartCoinMilage(void)
+unsigned char TitleCheck_CoinMilage(void)
 {
     int milage = GetCoinMilage(&g_playerData);
     int id = -1;
@@ -244,7 +244,7 @@ unsigned char CheckTitle_OriginalKartCoinMilage(void)
     return 0;
 }
 
-unsigned char TitleCheck_BattleWinsMilestone(void)
+unsigned char TitleCheck_RoundCountMilestone(void)
 {
     int tbl[4] = {20, 15, 10, 5};
     int i;
@@ -424,7 +424,7 @@ unsigned char TitleCheck_WinAfterNonWin(void)
     return 0;
 }
 
-unsigned char CheckTitle_EnhancedKartTA(void)
+unsigned char TitleCheck_UpgradedKartVsWin(void)
 {
     if (g_kartVariant == 3 && g_gameMode == GAMEMODE_VS && g_raceResult == 0 &&
         g_totalScore >= g_scoreThreshold + 5) {
@@ -493,7 +493,7 @@ unsigned char TitleCheck_TechGradeMax_NoLoss(void)
     return 0;
 }
 
-unsigned char TitleCheck_AllRecordsCleared(void)
+unsigned char TitleCheck_CoinsOneShort(void)
 {
     int sum = 0;
     int i;
@@ -537,7 +537,7 @@ unsigned char TitleCheck_FirstPlayEver(void)
     return 0;
 }
 
-unsigned char TitleCheck_FirstPlayToday_TA(void)
+unsigned char TitleCheck_SundayThirdRound(void)
 {
     OSCalendarTime td;
 
@@ -572,7 +572,7 @@ unsigned char TitleCheck_MidpointMilestone(void)
         }
     }
     if (hit == 1) {
-        g_stagingTitleId = DateTitle_GetMonthSeasonIndex() + 0x70;
+        g_stagingTitleId = DateTitle_GetHourSlot() + 0x70;
         g_titleParam = 0;
         return 1;
     }

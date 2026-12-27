@@ -29,7 +29,7 @@ struct LineBuffer {
  * unit reads the camera's frustum as a LineBuffer and hands CoinSystem_Init
  * its DemoCoinSet, where the headers say CameraFrustum, float * and CoinSpawn *. */
 extern "C" {
-LineBuffer *CObj_GetLineBufferPtr(clCamera *scene);
+LineBuffer *CObj_GetFrustum(clCamera *scene);
 void Cull_BeginFrame(void *view, LineBuffer *buf);
 void CoinRows_DrawTimed(void);
 void CoinSystem_TimedUpdate(void);
@@ -83,7 +83,7 @@ clCGameDemoYI::clCGameDemoYI() {
 }
 
 clCGameDemoYI::~clCGameDemoYI() {
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     if (drawHandle >= 0) {
         TransparentDraw_RemoveByOwner(drawHandle);
     }
@@ -150,7 +150,7 @@ void clCGameDemoYI::Draw() {
         clDrawMan_Buckets_Reset(DrawManager_Get());
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
-        LineBuffer buf = *CObj_GetLineBufferPtr(scene);
+        LineBuffer buf = *CObj_GetFrustum(scene);
         for (int k = 0; k < 4; k++) buf.rect[k] += 20.0f;
         Cull_BeginFrame(scene->GetViewMatrix_Cached(), &buf);
         SceneFog_Apply();

@@ -27,7 +27,7 @@ extern "C" { clMnSetting *g_mnSetting; }
 /* Fade length of the card menus (clMnCardT01, the two *FadeLength units, CardPrintFlow). */
 extern const int g_mnFadeFrames = 120;
 /* The name camera's timers (NamCamFlow.cpp), in frames: the menu's time
- * (the short one without the vblank flag or with VBlankValue_Get() == 1),
+ * (the short one without a camera or with the camera off),
  * the time from which the button ends the capture and its hint lines show,
  * and the review time after the flash. */
 extern const int g_namCamMenuTime = 600;
@@ -84,7 +84,7 @@ void clMnCardInfo::Init() {
         a2[i] = 1;
         a3[i] = 1;
         a4[i] = 1;
-        if (ServiceEnable_Get() && !ServiceValue_Get()) {
+        if (CardRwAvailable_Get() && !CardRwOff_Get()) {
             c1[i][0] = 1;
             c2[i][0] = 1;
             c3[i][0] = 1;
@@ -106,7 +106,7 @@ void clMnCardInfo::Init() {
             f1[i][j] = 1;
         }
     }
-    if (ServiceEnable_Get() && !ServiceValue_Get()) {
+    if (CardRwAvailable_Get() && !CardRwOff_Get()) {
         a1[5] = 0;
         a2[5] = 0;
         a3[5] = 0;

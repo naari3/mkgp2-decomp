@@ -16,7 +16,7 @@ inline CardBuy::CardBuy(unsigned char rw)
     CreditMgr_SetActiveSlot(CREDIT_SLOT_CARD_RENEW);
     FlowCoinDisplay_Show(-1);
     FlowCoinDisplay_Show(3);
-    if (ServiceValue_Get()) {
+    if (CardRwOff_Get()) {
         msg->autoClose = 1;
         FlowPanel_SetLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;

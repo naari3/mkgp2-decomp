@@ -221,7 +221,7 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/BootDispatcher.h"
 #include "game/Scene_Draw.h"
-int Vtable_CallSlot2(FlowObject *); /* defined on a VtableSlot2 view (Vtable_CallSlot2.cpp); this unit passes its FlowObject */
+int Scene_Update(FlowObject *);
 #include "dolphin/gx/GXManage.h"
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
@@ -230,8 +230,8 @@ unsigned char ServiceButton_Handler(void);
 struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
-unsigned char BootConfigFlag_Get(void);
-void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused)); /* the register-argument view of its definition; no header declares it */
+unsigned char BootDeviceCheck_Get(void);
+void StrPcb_DrawErrorScreen(REG_ARGS1(void *unused)); /* the register-argument view of its definition; no header declares it */
 #include "game/SpriteHandle.h"
 }
 #include "game/types/clInputInterface.h"
@@ -256,7 +256,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             Frame_PostDraw_BackupBuffer();
             {
                 ScopedTimer update(6);
-                int next = Vtable_CallSlot2(self->current);
+                int next = Scene_Update(self->current);
                 if (!self) DebugPrintf("run after 0\n");
                 if (next != -2) {
                     if (next == -3) {
@@ -292,7 +292,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             }
         }
         StrPcb *pcb = StrPcb_GetInstance();
-        if (pcb && BootConfigFlag_Get() == 1) {
+        if (pcb && BootDeviceCheck_Get() == 1) {
             StrPcb_GetErrorCodeString(pcb);
             if (StrPcb_HasError(pcb) == 1) error = 1;
             if (StrPcb_GetCommErrorFlag(pcb) == 1) error = 1;
@@ -304,7 +304,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         do {
             Frame_Begin();
             if (g_pcbLinkError) DrawLinkErrorOverlay();
-            else CardTaskWelcome_DrawStatus(REG_ARGS1(0)); /* the callee ignores its parameter */
+            else StrPcb_DrawErrorScreen(REG_ARGS1(0)); /* the callee ignores its parameter */
             hud->Update();
             hud->Draw();
             for (int i = 0; i < 8; ++i) SpriteHandle_DrawSingleLayer(i);

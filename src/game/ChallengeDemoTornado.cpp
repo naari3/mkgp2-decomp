@@ -48,7 +48,7 @@ clCGameDemoPC::clCGameDemoPC() {
 }
 
 clCGameDemoPC::~clCGameDemoPC() {
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     if (drawHandle >= 0) {
         TransparentDraw_RemoveByOwner(drawHandle);
     }

@@ -120,9 +120,9 @@ int isEnglishVersion(void);
 #include "sysdolphin/baselib/state.h"
 #include "game/PCBCheck.h"
 extern unsigned char Sci2Card_GetReceiptTestFlag(void);
-extern unsigned char ServiceEnable_Get(void);
+extern unsigned char CardRwAvailable_Get(void);
 #include "game/Backup.h"
-extern unsigned char ServiceValue_Get(void);
+extern unsigned char CardRwOff_Get(void);
 #include <dolphin/gx/GXEnum.h>
 #include <dolphin/gx/GXStruct.h>
 #include <dolphin/gx/GXCull.h>
@@ -133,13 +133,13 @@ extern unsigned char ServiceValue_Get(void);
 #include <dolphin/gx/GXTev.h>
 #include <dolphin/gx/GXTexture.h>
 #include <dolphin/gx/GXTransform.h>
-unsigned char GetVBlankFlag(void);
+unsigned char CameraAvailable_Get(void);
 #include "game/NamCam.h"
 #include "game/Rumble.h"
 #include "game/texPalette.h"
 class clRankLog;
 #include "game/RankLog.h"
-unsigned char VBlankValue_Get(void);
+unsigned char CameraOff_Get(void);
 #include "game/singleton/RankLog.h"
 extern unsigned char g_attractKind13Seen;
 extern const float g_attractFadeFrames;
@@ -540,7 +540,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
         japanese = isEnglishVersion();
         noCam = 0;
         cam = 0;
-        if (VBlankValue_Get()) {
+        if (CameraOff_Get()) {
             noCam = 1;
         }
         if (noCam == 0) {
@@ -1276,7 +1276,7 @@ inline void clCSPartsNamcam::Update() {
         Draw2D_Sprite(1, 320.0f, 160.0f, 0x50D, 0);
     }
     cam = this->cam;
-    if (cam != 0 && GetVBlankFlag() && cam->active) {
+    if (cam != 0 && CameraAvailable_Get() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
@@ -2418,9 +2418,9 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     DrawManager_GetOrCreate();
     SpriteHandle_ResetAll();
     DMAChannelManager_Init();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     switch (Backup_GetRegion()) {
     case 1:
         if (IsCardValid() == 1) {
@@ -2488,7 +2488,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     env = new CourseEnvironment;
     lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
-    SetActiveCamera(0, camera);
+    Frame_SetHook(0, camera);
     g_raceCamera = camera;
     for (i = 0; i < 11; i++) {
         drivers[i] = 0;
@@ -2953,7 +2953,7 @@ clCSPartsSales2::~clCSPartsSales2() {
         delete this->env;
     }
     g_raceCamera = 0;
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     if (this->camera != 0) {
         delete this->camera;
     }
@@ -3040,7 +3040,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
         }
         self->env = 0;
         g_raceCamera = 0;
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         if (self->camera != 0) {
             delete self->camera;
         }
@@ -3210,7 +3210,7 @@ clCSPartsNamcam2::clCSPartsNamcam2() {
     scroll = 0.0f;
     alpha = 1.0f;
     mode = isEnglishVersion();
-    if (!VBlankValue_Get()) {
+    if (!CameraOff_Get()) {
         NamCamCapture *c;
         logo = 0;
         cam = new NamCamCapture;
@@ -3269,7 +3269,7 @@ void clCSPartsNamcam2::Update() {
         sprB->Draw();
     }
     cam = this->cam;
-    if (cam != 0 && GetVBlankFlag() && cam->active) {
+    if (cam != 0 && CameraAvailable_Get() && cam->active) {
         if (NamCam_GetImageHandle(&handle, 0) == 1) {
             NamCam_LoadImage(handle, cam->tex, info);
             cam->ready = 1;
@@ -3650,7 +3650,7 @@ void clCSSceneAttract::Draw() {
         }
         ServiceMode_UpdateScheduleGate();
         if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
-            if (!ServiceEnable_Get() || ServiceValue_Get()) {
+            if (!CardRwAvailable_Get() || CardRwOff_Get()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1553, 0);
             } else if (Sci2Card_GetReceiptTestFlag()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, 0x1554, 0);
@@ -3715,9 +3715,9 @@ inline clCSPartsSales::clCSPartsSales(int a)
             tracks = (CourseSprTrack *)kSprTracksEnNoCard;
         }
     }
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     g_kartStartSlot = -1;
     for (i = 0; i < 6; i++) {
         PSMTXIdentity(mtx[i]);
@@ -3852,9 +3852,9 @@ inline clCSPartsExplain::clCSPartsExplain()
     scene = 0;
     clItemBoxManager_GetOrCreate((void *)kDemoCoinTable);
     CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     g_kartStartSlot = -1;
     for (i = 0; i < 2; i++) {
         objs[i] = new clCSPartsKart(kDemoKartCharas[i], i);

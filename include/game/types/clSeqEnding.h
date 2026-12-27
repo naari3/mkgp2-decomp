@@ -47,7 +47,7 @@ struct clSeqEnding : clJobRunner {
     }
 };
 
-extern "C" clSeqEnding *GameMode_CharacterSelect_Ctor(void)
+extern "C" clSeqEnding *GameMode_Ending_Ctor(void)
 {
     return new clSeqEnding;
 }

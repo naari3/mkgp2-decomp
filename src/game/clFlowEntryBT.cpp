@@ -41,7 +41,7 @@ struct InputManager;
 int clFlowEntryBT::Step() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);
     if (waiting) {
-        if (PcbSync_CountPeersAtSyncTargetPair_0_or_1() == 0) {
+        if (PcbSync_CountConfirmedAtEntryOrFigure() == 0) {
             delete dialog;
             waiting = 0;
             startTime = OSGetTime();
@@ -209,7 +209,7 @@ clFlowEntryBT::clFlowEntryBT() {
     state = -1;
     cleaning = 1;
     Sprite_SetAnimParam(icon, 6936, g_entryBTPeerAnimIds[peerCount]);
-    if (!ServiceEnable_Get() || ServiceValue_Get()) {
+    if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         cleaning = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         cleaning = 0;

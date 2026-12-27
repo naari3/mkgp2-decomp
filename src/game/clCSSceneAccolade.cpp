@@ -413,7 +413,7 @@ public:
     /* 0x024 */ int state;  /* enum State */
     /* 0x028 */ float t;
     unsigned char pad2C;
-    unsigned char service;  /* service mode on (ServiceEnable_Get, value != 1) */
+    unsigned char service;  /* service mode on (CardRwAvailable_Get, value != 1) */
     unsigned char pad2E[2];
     int kart;
     /* 0x034 */ unsigned char playerActive;
@@ -546,7 +546,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     InitRumbleController(1);
     platform = new clCSPartsPlatform(1);
     service = 1;
-    if (!ServiceEnable_Get() || ServiceValue_Get() == 1) {
+    if (!CardRwAvailable_Get() || CardRwOff_Get() == 1) {
         service = 0;
     }
     for (i = 0; i < 6; i++) {

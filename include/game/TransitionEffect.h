@@ -7,8 +7,8 @@
 /* The screen transitions (clScreenEffect, game/types/clScreenEffect.h). */
 struct clScreenEffect;
 
-/* clScreenEffect::mode, the effect CameraEffect_Apply (or, for QUAD,
- * ShadowBillboard_SetEffectParams) started last; TransitionEffect_RenderPass
+/* clScreenEffect::mode, the effect TransitionEffect_Start (or, for QUAD,
+ * TransitionEffect_SetQuadColor) started last; TransitionEffect_RenderPass
  * draws the effect its pass names, at that point of the frame. */
 enum ScreenEffectKind {
     SCREENFX_NONE = 0,
@@ -24,8 +24,8 @@ enum ScreenEffectKind {
 extern "C" {
 #endif
 
-int CameraEffect_Apply(struct clScreenEffect *self, float duration, int mode);
-int ShadowBillboard_SetEffectParams(struct clScreenEffect *self, int mode, float, float, float, float);
+int TransitionEffect_Start(struct clScreenEffect *self, float duration, int mode);
+int TransitionEffect_SetQuadColor(struct clScreenEffect *self, int mode, float r, float g, float b, float alpha);
 struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 void TransitionEffect_RenderPass(struct clScreenEffect *self, int pass);
 void TransitionEffect_Tick(struct clScreenEffect *self);

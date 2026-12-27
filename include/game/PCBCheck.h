@@ -40,13 +40,13 @@ int PCBComm_Process(int receive, int send);
 void PCBComm_SetEntryPressed(void);
 int PcbComm_Shutdown(void);
 void SyncSlot_Reset(void);
-int ResetIOPorts(void);
+int PCBComm_ResendDisplayContext(void);
 struct PcbLinkSlot *PcbSlot_GetByIndex(int pcbIdx);
 int PcbSlot_GetSceneByIndex(int pcbIdx);
 void PcbSlot_ResetScratchAreas(void);
 float PcbSyncTable_GetMyValue(void);
 unsigned char *PcbSyncTable_Ptr(void);
-int PcbSync_AnyPeerAtState5(void);
+int PcbSync_AnyPeerConfirmed(void);
 int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 int SyncSlot_ApplyCourseChoice(void);
 struct PcbSyncSnapshot *SyncSlot_GetHostSend(void);
@@ -78,13 +78,13 @@ struct CommRingEntry;
 extern "C" {
 #endif
 
-unsigned char CommBroadcast_ScanForMySyncMatch(void);
+unsigned char CommBroadcast_PendingCount(void);
 void CommBroadcast_SetKartRankNibble(int kart, int rank);
 float PcbSyncTable_LookupValueByState(int state);
 int PcbSync_AlwaysZero_Stub(void);
 int PcbSync_CountJoinedPcbs(void);
-int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
-int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
+int PcbSync_CountConfirmedAtEntryOrFigure(void);
+int PcbSync_CountConfirmedAtEntryOrBattle(void);
 struct CommRingEntry *RingBuffer_GetEntryHead(void);
 struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
 struct CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx);
@@ -115,7 +115,7 @@ extern unsigned char g_pcbSyncReady;
 extern "C" {
 #endif
 
-int BootNotice_CheckEnterCondition(void);
+int BootPCBCheck_Exit(void);
 void DebugOverlay_DumpPcbState(void);
 
 #ifdef __cplusplus

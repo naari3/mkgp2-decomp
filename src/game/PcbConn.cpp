@@ -397,14 +397,14 @@ int PcbConn_RecycleIfOver(TCPConn *conn)
 
 int TCPConn_Reset(TCPConn *conn) {
     int ret;
-    unsigned char timerExpired;
+    unsigned char timerRunning;
 
     if (conn->state == PCBCONN_OVER) {
         ret = 0;
     } else {
         conn->state = PCBCONN_CLOSE;
-        timerExpired = (unsigned char)IsGlobalTimerExpired();
-        if (timerExpired) {
+        timerRunning = (unsigned char)GlobalTimer_IsRunning();
+        if (timerRunning) {
             conn->closeCount = 0;
         } else {
             conn->closeCount = 0xF;

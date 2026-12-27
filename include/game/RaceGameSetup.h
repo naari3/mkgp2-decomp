@@ -16,9 +16,9 @@ static inline void RaceGame_InitManagers(void)
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
 }
 
 /* After the race camera is set: run one system tick, then reset the
@@ -26,19 +26,19 @@ static inline void RaceGame_InitManagers(void)
 static inline void RaceGame_StartRace(void)
 {
     ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     g_pcbSlotMode = 0;
     clItemBoxManager_GetOrCreate(0);
 }
 
 /* Make `*shadow` the active and the race camera, then start the race
  * (RaceGame_StartRace). The camera member goes by address: the scenes
- * read it again after SetActiveCamera. A template, so that units where
+ * read it again after Frame_SetHook. A template, so that units where
  * clShadow is only declared can include this header. */
 template <class Camera>
 inline void RaceGame_StartWithCamera(Camera **shadow)
 {
-    SetActiveCamera(0, *shadow);
+    Frame_SetHook(0, *shadow);
     g_raceCamera = *shadow;
     RaceGame_StartRace();
 }

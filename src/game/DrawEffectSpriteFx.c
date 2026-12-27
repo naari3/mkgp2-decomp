@@ -774,7 +774,7 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
     fx = &self->fx;
     if (actor != 0) {
         slot = actor->slot.slot;
-        cLNormal3DWrap_Slot_SetRotationQuat(slot, 1.0f, 1.0f, 1.0f, self->angle);
+        cLNormal3DWrap_Slot_SetColorRGBA(slot, 1.0f, 1.0f, 1.0f, self->angle);
         for (i = 0; i < 3; i++) {
             scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
@@ -810,7 +810,7 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver)
         int lines[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
         int slot = driver->slot;
         if (g_gameMode == GAMEMODE_GP) {
-            if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera && g_namCamFlag &&
+            if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamFlag &&
                 slot != 6) {
                 ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 ids[1] = lines[slot];
@@ -1569,7 +1569,7 @@ void TwinSpriteOverlay_Render(void *arg) {
             scaleY = sy * k;
         }
         w *= self->fade.level;
-        cLNormal3DWrap_Slot_SetRotationQuat(wrap, 1.0f, 1.0f, 1.0f, w);
+        cLNormal3DWrap_Slot_SetColorRGBA(wrap, 1.0f, 1.0f, 1.0f, w);
         for (i = 0; i < 2; i++) {
             o = offsets.v[i];
             p.x = 0.0021f * (o.x - 320.0f);

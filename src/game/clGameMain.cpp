@@ -181,7 +181,7 @@ struct ItemSelect *g_itemSelects[4];
 int g_carPathIds[4];
 }
 
-extern "C" KartDriver *CarObjects_FindByEventType(int type, int *outIndex) {
+extern "C" KartDriver *CarObjects_FindBySlot(int type, int *outIndex) {
     int i;
 
     for (i = 0; i < 4; i++) {

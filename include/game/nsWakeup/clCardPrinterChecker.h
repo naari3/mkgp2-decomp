@@ -130,7 +130,7 @@ struct clCardPrinterChecker : clInterface {
         PrintObject *self=this;
         self->error=Sci2Card_ClassifyStatusToCode();
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::WaitHandle); self->result=1;
-        ServiceLatchAux96_Set(1); ServiceValue_Set(1); ServiceButtonExtra_Set(1);
+        ServiceLatchAux96_Set(1); CardRwOff_Set(1); ServiceMenuOpen_Set(1);
         return CHECK_ERROR;
     }
     virtual ~clCardPrinterChecker();
@@ -144,7 +144,7 @@ inline nsWakeup::clCardPrinterChecker::~clCardPrinterChecker() {}
 inline void nsWakeup::clCardPrinterChecker::Init() {
     PrintObject *self=this;
 
-    if (!ServiceEnable_Get()) { self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepNoCardPrinter); }
+    if (!CardRwAvailable_Get()) { self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepNoCardPrinter); }
     else {
         Sci2Card *card=Sci2Card_Singleton_Get();
         DebugPrintf("init card printer\n"); DebugPrintf("get status\n");
@@ -219,5 +219,5 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
 inline unsigned char nsWakeup::clCardPrinterChecker::Ready() {
     PrintObject *self=this;
  return self->result!=0; }
-extern "C" inline clInterface *CardTaskPrintJob_New() { return new PrintObject; }
+extern "C" inline clInterface *clCardPrinterChecker_New() { return new PrintObject; }
 #endif

@@ -12,7 +12,7 @@ extern unsigned int g_tachometer_coinTier;
 extern unsigned char g_tachometer_isInitialized;
 
 int Tachometer_SetMaxSpeedRef(float value);
-int Tachometer_SetDisplaySpeedRef(float value);
+int Tachometer_SetSlideX(float value);
 int Tachometer_SetCoinCount(int count);
 
 int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
@@ -21,7 +21,7 @@ int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
     return 1;
 }
 
-int Tachometer_SetDisplaySpeedRef(float value) { /* 0x800AB19C size:0x20 */
+int Tachometer_SetSlideX(float value) { /* 0x800AB19C size:0x20 */
     if (!g_tachometer_isInitialized) return 0;
     g_tachometer_slideX = value;
     return 1;

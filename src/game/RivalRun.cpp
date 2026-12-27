@@ -1308,7 +1308,7 @@ clCGameRB::~clCGameRB()
             delete g_weatherSystem;
             g_weatherSystem = 0;
         }
-        SetActiveCamera(0, 0);
+        Frame_SetHook(0, 0);
         g_objCollChecker = 0;
         delete collision;
         delete scene;
@@ -1337,7 +1337,7 @@ extern "C" {
 
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
-extern void CourseObjectManager_Init(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
+extern void VfxSlotMgr_Init(); /* DrawEffectPool.h declares it, but including it moves this unit's extab keys (extab_renumber) */
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "sysdolphin/baselib/lobj.h"
@@ -1409,9 +1409,9 @@ clCGameRB::clCGameRB() {
     scene = new clCamera(GetKartModelNameEntry((int)g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    Scene3D_GetCameraPos(scene, &camA, &camB);
+    Scene3D_GetPerspective(scene, &camA, &camB);
     camA += 10.0f;
-    Scene3D_SetupProjection(scene, camA, camB);
+    Scene3D_SetPerspective(scene, camA, camB);
     hud = new HudManager(participants);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_COURSE, 0);

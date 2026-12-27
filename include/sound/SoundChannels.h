@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void SoundChannels_ClearAll(void);
+void ClRomTable_ClearPaths(void);
 
 #ifdef __cplusplus
 }

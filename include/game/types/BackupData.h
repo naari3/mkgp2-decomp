@@ -44,7 +44,7 @@ typedef struct BackupData {
     /* 0x022 */ signed char steeringPower; /* STEERING POWER 0..2 (StrPcb_SetIntensityMode) */
     /* 0x023 */ unsigned char cardRwAvailable; /* PCB flag bit 4: the CARD R/W option can be set */
     /* 0x024 */ unsigned char cardRw; /* CARD R/W on */
-    /* 0x025 */ unsigned char camera; /* CAMERA on (VBlankValue) */
+    /* 0x025 */ unsigned char camera; /* CAMERA on (CameraOff is its inverse) */
     /* 0x026 */ unsigned char speedKmh; /* GAME OPTIONS speed unit: KM/H when set, MPH when 0 (Tachometer's unit index) */
     /* 0x027 */ unsigned char coin; /* COIN */
     /* 0x028 */ unsigned char b28;

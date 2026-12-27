@@ -870,7 +870,7 @@ clCGameKP::clCGameKP() {
     g_raceCamera = 0;
     ProcessSystemTick(0);
     cmd = new InputCmd(0x3C);
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     g_pcbSlotMode = 0;
     clItemBoxManager_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
@@ -940,7 +940,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         delete g_weatherSystem;
         g_weatherSystem = 0;
     }
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     SetCourseScene3D(0);
     delete scene;
     delete lakitu;
@@ -1533,8 +1533,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         eye.z = eye.z - 40.0f * fwd.z;
         eye.y += 23.0f;
         at.y += 17.3f;
-        CObj_LoadIntoGX(scene, &eye);
-        CObj_ApplyViewport(scene, &at);
+        CObj_SetEyePosition(scene, &eye);
+        CObj_SetInterest(scene, &at);
     } else if (defeated == 0) {
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
         PSMTXRotRad(tmp, 'Y', 3.1415927f);

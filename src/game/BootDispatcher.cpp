@@ -1,5 +1,6 @@
-/* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the frame flag
- * accessors (once VBlank.c: their bytes stand between the boot variables in
+/* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the setting flag
+ * accessors for the card reader, the camera and the service menu (once
+ * VBlank.c: their bytes stand between the boot variables in
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
  * and BackupBuffer_InitAsTexture.c. */
 #define BOOTDISPATCHER_OWNER
@@ -95,15 +96,15 @@ BootState g_bootState;
  * the linker kept this file's copy of its static. */
 float g_flashUpAngle;
 signed char g_flashUpAngleInit;
-unsigned char g_serviceButtonExtra;
+unsigned char g_serviceMenuOpen;
 unsigned char g_bootStatsOverlay;
 CardTaskManager *g_cardTaskManager;
-unsigned char g_serviceEnable;
-unsigned char vblank_flag;
+unsigned char g_cardRwAvailable;
+unsigned char g_cameraAvailable;
 unsigned char g_serviceLatchAux96;
 unsigned char g_serviceLatchAux97;
-unsigned char g_serviceValue;
-unsigned char g_vblankValue;
+unsigned char g_cardRwOff;
+unsigned char g_cameraOff;
 BootTimer *g_bootTimer;
 /* 0 when the boot skips the device check ("no device check"). */
 unsigned char g_bootDeviceCheck;
@@ -126,20 +127,20 @@ void Frame_SetClearColor(unsigned char r, unsigned char g, unsigned char b, unsi
     g_frameClearColor.a = a;
 }
 
-unsigned char BootConfigFlag_Get(void) {
+unsigned char BootDeviceCheck_Get(void) {
     return g_bootDeviceCheck;
 }
 
-int ServiceLatch_CheckTriggered(void) {
-    if (g_serviceEnable == 0) {
+int CardRw_IsOn(void) {
+    if (g_cardRwAvailable == 0) {
         return 0;
     }
-    return g_serviceValue != 1;
+    return g_cardRwOff != 1;
 }
 
-void VBlankValue_Set(int value) {
-    if (vblank_flag != 0) {
-        g_vblankValue = value;
+void CameraOff_Set(int value) {
+    if (g_cameraAvailable != 0) {
+        g_cameraOff = value;
     }
 }
 
@@ -147,54 +148,54 @@ void ServiceLatchAux97_Set(unsigned char value) {
     g_serviceLatchAux97 = value;
 }
 
-void VBlankEnable_Set(unsigned char enable) {
-    vblank_flag = enable;
+void CameraAvailable_Set(unsigned char enable) {
+    g_cameraAvailable = enable;
     if (enable == 0) {
-        g_vblankValue = 1;
+        g_cameraOff = 1;
     }
 }
 
-unsigned char VBlankValue_Get(void) {
-    return g_vblankValue;
+unsigned char CameraOff_Get(void) {
+    return g_cameraOff;
 }
 
-unsigned char GetVBlankFlag(void) {
-    return vblank_flag;
+unsigned char CameraAvailable_Get(void) {
+    return g_cameraAvailable;
 }
 
-void ServiceValue_Set(int value) {
-    g_serviceValue = g_serviceEnable != 0 ? value : 1;
+void CardRwOff_Set(int value) {
+    g_cardRwOff = g_cardRwAvailable != 0 ? value : 1;
 }
 
 void ServiceLatchAux96_Set(unsigned char value) {
     g_serviceLatchAux96 = value;
 }
 
-void ServiceEnable_Set(unsigned char enable) {
-    g_serviceEnable = enable;
+void CardRwAvailable_Set(unsigned char enable) {
+    g_cardRwAvailable = enable;
     if (enable == 0) {
-        g_serviceValue = 1;
+        g_cardRwOff = 1;
     }
 }
 
-unsigned char ServiceValue_Get(void) {
-    return g_serviceValue;
+unsigned char CardRwOff_Get(void) {
+    return g_cardRwOff;
 }
 
-unsigned char ServiceEnable_Get(void) {
-    return g_serviceEnable;
+unsigned char CardRwAvailable_Get(void) {
+    return g_cardRwAvailable;
 }
 
 void *BootStateStruct_Get(void) {
     return &g_bootState;
 }
 
-unsigned char ServiceButtonExtra_Get(void) {
-    return g_serviceButtonExtra;
+unsigned char ServiceMenuOpen_Get(void) {
+    return g_serviceMenuOpen;
 }
 
-void ServiceButtonExtra_Set(unsigned char value) {
-    g_serviceButtonExtra = value;
+void ServiceMenuOpen_Set(unsigned char value) {
+    g_serviceMenuOpen = value;
 }
 
 }
@@ -287,8 +288,8 @@ static inline void UpdatePerFrameState()
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
         unsigned char active;
-        if (!g_serviceEnable) active=0;
-        else if (g_serviceValue==1) active=0;
+        if (!g_cardRwAvailable) active=0;
+        else if (g_cardRwOff==1) active=0;
         else active=1;
         if (active==1) Sci2Card_Tick(card);
     }
@@ -350,7 +351,7 @@ static inline void Shutdown()
  * above. */
 extern "C" unsigned char ServiceButton_Handler() {
     if (g_currentSceneState==SYNC_SERVICE_MENU) return 0;
-    if (g_serviceButtonExtra==1) return 0;
+    if (g_serviceMenuOpen==1) return 0;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
     if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
@@ -384,7 +385,7 @@ extern "C" unsigned char ServiceButton_Handler() {
 }
 
 /* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
-extern "C" clCallback *SetActiveCamera(int idx, clCallback *hook) {
+extern "C" clCallback *Frame_SetHook(int idx, clCallback *hook) {
     clCallback *old = (&g_frameHooks.begin)[idx];
     (&g_frameHooks.begin)[idx] = hook;
     return old;
@@ -487,10 +488,10 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     g_memoryManagerReady=1;
     HSD_SetInitParameter(0,0x40000);
     HSD_SetInitParameter(1,2);
-    g_serviceEnable=0;
-    vblank_flag=0;
-    g_vblankValue=1;
-    g_serviceValue=1;
+    g_cardRwAvailable=0;
+    g_cameraAvailable=0;
+    g_cameraOff=1;
+    g_cardRwOff=1;
     g_serviceLatchAux96=0;
     g_serviceLatchAux97=0;
     HSD_InitComponent(component);
@@ -504,14 +505,14 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     GameBoot_Init();
     PlayStats_LoadOrInitForBoot();
-    RaceContext_EnsureSingleton();
+    clGame_GetOrCreate();
     if (g_backupData.card.receiptTest==1) Sci2Card_FlagReceiptTestEnable();
     BackupData *config=&g_backupData;
-    ServiceEnable_Set(config->cardRwAvailable);
-    VBlankEnable_Set(1);
-    ServiceValue_Set(config->cardRw ? 0 : 1);
-    if (config->camera) g_vblankValue = 0;
-    else g_vblankValue = 1;
+    CardRwAvailable_Set(config->cardRwAvailable);
+    CameraAvailable_Set(1);
+    CardRwOff_Set(config->cardRw ? 0 : 1);
+    if (config->camera) g_cameraOff = 0;
+    else g_cameraOff = 1;
     InputMgr_Init();
     StrPcb_EnsureInstance();
     /* The cast keeps the address in a register instead of folding it into
@@ -549,18 +550,18 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         return;
     }
     if ((~AmJvs_GetBaseStatus())&1) {
-        g_serviceEnable=0;
-        g_serviceValue=1;
-        vblank_flag=0;
-        g_vblankValue=1;
+        g_cardRwAvailable=0;
+        g_cardRwOff=1;
+        g_cameraAvailable=0;
+        g_cameraOff=1;
         g_bootDeviceCheck=0;
         DebugPrintf("no device check\n");
     } else g_bootDeviceCheck=1;
     SpriteHandle_InitSystem();
     if (g_bootDeviceCheck==1) {
         unsigned char card=1, other=1;
-        if (!g_serviceEnable || g_serviceValue==1) card=0;
-        if (!vblank_flag || g_vblankValue==1) other=0;
+        if (!g_cardRwAvailable || g_cardRwOff==1) card=0;
+        if (!g_cameraAvailable || g_cameraOff==1) other=0;
         g_cardTaskManager=new CardTaskManager(g_backupData.steeringPower!=0,card,other);
         int state=g_cardTaskManager->Tick();
         while (state==2) {
@@ -589,7 +590,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         while (wait.Done() == 0) {}
         RefreshBootState();
     }
-    AcSock_CloseAll(); AmSrv_LinkARequest106(); InitGlobalTimer(); PCBComm_Init();
+    AcSock_CloseAll(); AmSrv_LinkARequest106(); TCPConn_InitBuffers(); PCBComm_Init();
     SetBootColor(g_frameClearColor);
     BootPCBCheck_Init();
     while (BootPCBCheck_Poll()) {
@@ -601,7 +602,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
             Frame_UpdatePerFrameState();
         if (ServiceButton_Handler()==1) Game_Shutdown();
     }
-    BootNotice_CheckEnterCondition();
+    BootPCBCheck_Exit();
     if (!g_backupData.debugDisplay) {
         SetSyncTarget(55);
         BootNotice notice;

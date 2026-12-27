@@ -446,8 +446,8 @@ clCGameYI::clCGameYI() {
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
     scene=new clCamera(GetKartModelNameEntry(g_characterId,-1)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
     float projectionX,projectionZ;
-    Scene3D_GetCameraPos(scene,&projectionX,&projectionZ);
-    projectionX+=10.0f; scene->SetupProjection(projectionX, projectionZ);
+    Scene3D_GetPerspective(scene,&projectionX,&projectionZ);
+    projectionX+=10.0f; scene->SetPerspective(projectionX, projectionZ);
     hud=new HudManager(0);
     hud->RegisterOverlay(HUD_TIMER, 0); hud->RegisterOverlay(HUD_UNUSED_17, 0);
     hud->RegisterOverlay(HUD_UNUSED_18, 0); hud->RegisterOverlay(HUD_UNUSED_14, 0);
@@ -474,7 +474,7 @@ clCGameYI::~clCGameYI() {
         delete g_weatherSystem;
         g_weatherSystem = 0;
     }
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     delete scene;
     delete lakitu;
     delete goalCam;

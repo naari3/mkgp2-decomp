@@ -219,7 +219,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_gameMode = GAMEMODE_TA;
     SetSyncTarget(SYNC_RACE_ENTER);
     g_isCommHost = 0;
-    ItemUse_ResetAllKartUseSlots();
+    RankSlot_ResetAll();
     RaceScene_ClearPlayerSlotPointers();
     RaceSlot_ResetAll();
     g_spawnedKartCount = 1;
@@ -231,18 +231,18 @@ clGameTimeAttack::clGameTimeAttack() {
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
-    SoundChannels_ClearAll();
+    ClRomTable_ClearPaths();
     ItemObjectManager_Init();
-    CourseObjectManager_Init();
+    VfxSlotMgr_Init();
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     g_taShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_taShadowLight);
-    SetActiveCamera(0, camera);
+    Frame_SetHook(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     clItemBoxManager_GetOrCreate(0);
     CoinSystem_Init(0, 2);
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
@@ -251,7 +251,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 0, 0);
     Render_SetReady(g_carObjects[0]->GetDriver());
     KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), &g_playerData);
-    if (GetVBlankFlag() && !g_playerData.camera) KartItem_SetRankIcon(g_carObjects[0]->GetDriver(), 0);
+    if (CameraAvailable_Get() && !g_playerData.camera) KartItem_SetRankIcon(g_carObjects[0]->GetDriver(), 0);
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     ProcessSystemTick("OK Player car");
     SetPlayerCarObject(g_carObjects[0]);
@@ -291,9 +291,9 @@ clGameTimeAttack::clGameTimeAttack() {
     lapBanner = new FinalLapBanner(g_carObjects[0]->GetDriver());
     ProcessSystemTick("OK jugemu & etc!!");
     float cameraX, cameraY;
-    Scene3D_GetCameraPos(scene, &cameraX, &cameraY);
+    Scene3D_GetPerspective(scene, &cameraX, &cameraY);
     cameraX += 10.0f;
-    Scene3D_SetupProjection(scene, cameraX, cameraY);
+    Scene3D_SetPerspective(scene, cameraX, cameraY);
     Tachometer_Init();
     hud = new HudManager(g_taPathManager);
     g_raceHud = hud;
@@ -375,7 +375,7 @@ clGameTimeAttack::~clGameTimeAttack()
         delete g_weatherSystem;
         g_weatherSystem = 0;
     }
-    SetActiveCamera(0, 0);
+    Frame_SetHook(0, 0);
     delete g_taGhostCar;
     MemoryManager_Free(g_taGhostFileData);
     g_taGhostCar = 0;
@@ -403,7 +403,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
-    RankingTable_Init(GetRaceContextPtr());
+    RaceContext_ClearSlots(GetRaceContextPtr());
     ClRomTable_PurgeAll();
     lakitu = 0;
     jyugemuFlag = 0;
@@ -565,8 +565,8 @@ int clGameTimeAttack::Update()
             direction.x = 1000.0f * direction.x + book->target.x;
             direction.y = 100.0f + (1000.0f * direction.y + book->target.y);
             direction.z = 1000.0f * direction.z + book->target.z;
-            CObj_LoadIntoGX(scene, &direction);
-            CObj_ApplyViewport(scene, &book->target);
+            CObj_SetEyePosition(scene, &direction);
+            CObj_SetInterest(scene, &book->target);
         }
         camera = g_raceCamera;
         camera->SetViewport(
