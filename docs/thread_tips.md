@@ -13658,3 +13658,14 @@ a `clrlwi. r0,r3,24` after the call means the method returns `bool`
 (`ItemShowcase::Update`), an `extsh` before it means the parameter is `short`
 (`Sprite::SetAnimParam(short, short)`). `delete p` on a class that is only
 forward declared drops the `li r4,1`; include its header.
+
+### Remapping a unit's @N keys
+
+`extab_renumber.py` says RISKY when a source change moved MWCC's `@N` numbers
+and a data key now points at another object. The numbers are not in main.dol;
+only the keys in `tools/extab_user_renames.json` need to follow. From the repo
+root: copy the json, run `sh tools/helpers/remap/rawall.sh src/game/X.cpp`,
+then `python3 -I tools/helpers/remap/dropdata.py game/X.cpp OLD.json`, which
+should print `lost []`. If it lists names, `tools/helpers/remap/datamap.py
+src/game/X.cpp OLD.json OLDSRC` puts them back. Rebuild and check main.dol and
+`tools/data_key_check.py` (fixable 0).
