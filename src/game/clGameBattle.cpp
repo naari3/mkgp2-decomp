@@ -455,7 +455,7 @@ void VSMode_Init(void* self_)
 #undef new
 
 /* ==== clGameBattle::~clGameBattle ==== */
-#include "game/Scene_801638B4Private.h"
+#include "game/clGameBattlePrivate.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
 

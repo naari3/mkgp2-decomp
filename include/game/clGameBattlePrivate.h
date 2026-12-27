@@ -1,5 +1,5 @@
-#ifndef GAME_SCENE_801638B4_PRIVATE_H
-#define GAME_SCENE_801638B4_PRIVATE_H
+#ifndef GAME_CLGAMEBATTLE_PRIVATE_H
+#define GAME_CLGAMEBATTLE_PRIVATE_H
 
 #include "game/types/SceneRefObject.h"
 #include "game/types/clLineManager.h"
