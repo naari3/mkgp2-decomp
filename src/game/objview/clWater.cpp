@@ -30,8 +30,7 @@ void JObjTree_GetBounds(HSD_JObj *jobj, Vec *min, Vec *max);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void PSVECSubtract(Vec *a, Vec *b, Vec *out);
-float PSVECMag(Vec *v);
+#include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"

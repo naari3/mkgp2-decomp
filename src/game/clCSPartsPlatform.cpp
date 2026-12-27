@@ -70,10 +70,7 @@ extern void __assert(const char *file, int line, const char *expr);
 #include "game/LUT_Trig.h"
 /* SDK and C library prototypes; see the note above */
 extern int sprintf(char *buf, const char *fmt, ...);
-extern void PSMTXCopy(const Mtx src, Mtx dst);
-extern void PSMTXIdentity(Mtx m);
-extern void PSMTXScale(Mtx m, float x, float y, float z);
-extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
+#include "game/types/mtx_fns.h"
 }
 
 #include "game/JObjInline.h"

@@ -216,9 +216,7 @@ extern "C" {
 /* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
  * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
 
-extern float PSVECDotProduct(const Vec *a, const Vec *b);
-extern float PSVECMag(const Vec *v);
-extern void PSVECScale(const Vec *src, Vec *dst, float s);
+#include "game/types/mtx_fns.h"
 
 bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     const Vec *ext = &g_bananaKartHalfExtents[chara];

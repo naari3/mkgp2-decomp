@@ -13,8 +13,7 @@
 #include "game/types/clWCSnow.h"
 extern "C" {
 /* SDK and C library prototypes; see the note above */
-void PSVECNormalize(const Vec *, Vec *);
-float PSVECDotProduct(const Vec *, const Vec *);
+#include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 }

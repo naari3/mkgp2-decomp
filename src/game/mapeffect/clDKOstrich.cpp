@@ -28,7 +28,7 @@ extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
-float PSVECDotProduct(const Vec *, const Vec *);
+#include "game/types/mtx_fns.h"
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"

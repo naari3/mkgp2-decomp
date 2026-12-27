@@ -48,8 +48,7 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void PSVECSubtract(const Vec *, Vec *, Vec *);
-extern float PSVECSquareMag(Vec *);
+#include "game/types/mtx_fns.h"
 extern double atan2(double, double);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"

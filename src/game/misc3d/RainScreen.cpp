@@ -48,8 +48,7 @@ RainLayer g_rainScreenParams[2] = {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
-extern void PSMTXMultVec(float (*m)[4], Vec *src, Vec *dst);
+#include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/mobj.h"
 
 static inline void *GetMObj(HSD_DObj *h) {

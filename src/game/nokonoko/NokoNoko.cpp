@@ -101,13 +101,9 @@ Vec g_nokonokoHitPos;
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
+#include "game/types/mtx_fns.h"
 #include "game/Terrain.h"
 /* SDK and C library prototypes; see the note above */
-extern float PSVECDotProduct(Vec *a, Vec *b);
-extern float PSVECMag(Vec *v);
-extern void PSVECNormalize(Vec *src, Vec *dst);
-extern void PSVECSubtract(const Vec *a, const Vec *b, Vec *out);
 
 inline void NokoNoko::SetModel(int model) {
     if (this->model != model) {
@@ -307,7 +303,6 @@ void NokoNoko::Update() {
  * kind from the shared random table and faces it along the nearest path
  * segment. */
 
-extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 
 /* SDK and C library prototypes; see the note above */
