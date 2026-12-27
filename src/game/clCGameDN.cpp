@@ -158,11 +158,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
         cells[i].alpha = cells2[i].alpha = 0.0f;
         cells[i].frame = cells2[i].frame = 0;
         cells[i].visible = cells2[i].visible = 0;
-        cells[i].slots[0].age = cells2[i].slots[0].age = -1;
-        cells[i].slots[1].age = cells2[i].slots[1].age = -1;
-        cells[i].slots[2].age = cells2[i].slots[2].age = -1;
-        cells[i].slots[3].age = cells2[i].slots[3].age = -1;
-        cells[i].slots[4].age = cells2[i].slots[4].age = -1;
+        for (int k = 0; k < 5; k++) cells[i].slots[k].age = cells2[i].slots[k].age = -1;
     }
 }
 

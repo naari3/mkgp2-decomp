@@ -160,10 +160,7 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
         p[2] = src->p[1];
         p[3] = src->p[0];
     } else {
-        p[0] = src->p[0];
-        p[1] = src->p[1];
-        p[2] = src->p[2];
-        p[3] = src->p[3];
+        for (int k = 0; k < 4; k++) p[k] = src->p[k];
     }
     for (int k = 0; k < 4; k++) p[k].y = 0.0f;
     for (int i = 0; i < 4; i++) {

@@ -152,10 +152,7 @@ void clCGameDemoYI::Draw() {
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         LineBuffer buf = *CObj_GetLineBufferPtr(scene);
-        buf.rect[0] += 20.0f;
-        buf.rect[1] += 20.0f;
-        buf.rect[2] += 20.0f;
-        buf.rect[3] += 20.0f;
+        for (int k = 0; k < 4; k++) buf.rect[k] += 20.0f;
         Cull_BeginFrame(CObj_GetViewMatrix_Cached(scene), &buf);
         SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
