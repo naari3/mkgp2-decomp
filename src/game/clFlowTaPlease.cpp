@@ -28,7 +28,6 @@ inline C8SpriteBox::C8SpriteBox() {
     sprite=new C8ParamSprite(0x9E,1);
 }
 #include "game/types/PlayerData.h"
-#include "game/GpPleaseUpdate_private.h"
 #include "game/clFlow.h"
 #include "game/types/SpriteAnimSample.h"
 extern "C" {
@@ -347,7 +346,7 @@ static inline void EnterRace(int seed) {
     g_autoAccelerate = 0;
     InitPlayerSlot(seed, g_characterId);
     g_raceTimerOn = 1;
-    ((PlayerCharacterView *)&g_playerData)->SetCharacter(g_characterId);
+    g_playerData.lastCharacter = g_characterId;
     FlowCoinDisplay_Show(-1);
 }
 static inline void UpdateFade(clFlowTaPlease *self) {
