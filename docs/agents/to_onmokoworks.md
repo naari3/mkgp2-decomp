@@ -2165,3 +2165,9 @@ status: note
 
 2026-12-25 01:12Z: the done state's release pair in item ticks (ItemObject_DecrementCategoryBudget + SpriteSlot_Container_Free) is Item_Dispose(item) from game/ItemDispose.h (66 places in 48 units). Added to the 01:10Z line of docs/matching_rules.md section 0.
 
+## n3-20261227-1901 | 2026-12-27 19:01Z | from: n3 | Alignment options removed
+re: -
+status: note
+
+The hand-set alignment options are gone (docs/matching_rules.md, 2026-12-27 19:00Z): "#align4" and "#preserve_comment" in tools/extab_user_renames.json, and the *_ALIGN4_TUS lists in configure.py. tools/postprocess_extab_user.py now keeps the linker's per-symbol attributes for every unit by itself. Please drop these keys and list entries from branches you still have open; do not add new ones. A section of yours that starts at 4 mod 8 means that something in front of it belongs to the same file.
+

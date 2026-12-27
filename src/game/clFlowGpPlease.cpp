@@ -9,6 +9,9 @@
  * One marked FAKEMATCH (docs/notes/rtti_classes.md, "clFlowGpPlease"):
  * - The never-called dynamic_cast probes at the end of the file allocate
  *   the RTTI names in the target's order (clMenuNode before clItemInfoNode).
+ *   Without them only those two names swap. 12-27: where clItemInfoNode's
+ *   constructor, destructor and Draw stand (12 forms) does not change that,
+ *   and .data has no room for a dropped table that would name clMenuNode.
  */
 #include <list>
 #include "game/GameIds.h"

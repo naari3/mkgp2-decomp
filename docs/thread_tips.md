@@ -1296,10 +1296,9 @@ What decided the shape:
   the file by itself (no `-sym on`): the definition just goes in the file.
   `__sinit_ContinueSceneTimer_cpp` in symbols.txt became
   `__sinit_ContinueScene_cpp`.
-- A unit that gets renames with `extern:` / `global:` (llvm-objcopy reorders
-  the symbol table) and whose object has an 8-aligned symbol needs
-  `"#preserve_comment": "1"` in its tools/extab_user_renames.json entry.
-  Without it the 8-byte alignment record of the pool double landed on an
+- `extern:` / `global:` renames make llvm-objcopy reorder the symbol table.
+  tools/postprocess_extab_user.py puts the linker attributes back by name
+  since 12-27 (it was the `"#preserve_comment"` option before). Without that the 8-byte alignment record of the pool double landed on an
   extab entry and mwld put 4 bytes in front of it (dol 0x20 longer, first
   difference inside the unit's extab).
 - `tools/fcmp`-style check used before touching the tree: compile the
@@ -13862,3 +13861,23 @@ were compiled; what they show about GC/2.6:
 - Nothing gave both. The best form is one instruction off in both functions;
   accessors, references, templates, nested inlines and other index types all
   fall into the groups above.
+
+## Alignment options removed (2026-12-27, fable thread)
+
+- `.comment` holds the linker's per-symbol attributes (alignment, weak,
+  force_active) by symbol index. llvm-objcopy reorders the symbol table when
+  a rename changes a binding, so the 8 of a pool double landed on an extab
+  entry (csSceneCoinMilage: `@etb_8001B49C`) and the linker padded in front
+  of it. `"#align4": "extab:syms"` hid that by hand and
+  `"#preserve_comment"` (44 units) avoided it by hand.
+  tools/postprocess_extab_user.py now reads the attributes by name before
+  objcopy and writes them back after it, for every unit.
+- With that, every other pin could go too (18 units in configure.py's
+  `*_ALIGN4_TUS` lists, clCGameDemoDK's `.rodata`): since the unit merges
+  their sections start 8-aligned, and the DOL is the same without them.
+- So older notes here and in docs/notes that ask for one of these options are
+  out of date. An own section that starts at 4 mod 8 now means that something
+  in front of it belongs to the same file. The only list left is
+  src/game/autodata/align4.txt (two data-only units).
+- tools/own_pool.py no longer refuses padding inside a pool
+  (`OWN_POOL_PADOK` is gone).

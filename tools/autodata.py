@@ -506,7 +506,7 @@ def align4_set():
 def align4_write(names):
     with open(ALIGN4, 'w') as f:
         f.write('# autodata units whose section starts at a 4-byte (not 8-byte) boundary;\n'
-                '# configure.py pins their section alignment (tools/postprocess_data_alignment.py).\n')
+                '# tools/postprocess_autodata.py pins their section alignment.\n')
         for n in sorted(set(names)): f.write(n + '\n')
 
 

@@ -226,14 +226,14 @@ def main() -> int:
     renames = load_tu_renames(obj)
     externs: list[str] = []
     actives: list[str] = []
-    # "#align4": ".rodata,.data" pins those sections to 4-byte alignment
-    # (tools/postprocess_data_align4_keep_comment.py) for a TU whose section
-    # starts on a 4-byte boundary in the target; MWCC always emits 8.
-    align4 = renames.pop("#align4", "")
+    # objcopy can reorder the symbol table, and .comment holds the linker's
+    # per-symbol attributes (alignment, weak, force_active) by symbol index:
+    # read them by name here, write them back below.
+    from reorder_extab import Elf
+    elf = Elf(obj.read_bytes())
     records = None
-    if renames.pop("#preserve_comment", ""):
-        from reorder_extab import Elf
-        records = mw_symbol_attributes(Elf(obj.read_bytes()), renames)
+    if any(section["name"] == ".comment" for section in elf.secs):
+        records = mw_symbol_attributes(elf, renames)
     for src, dst in renames.items():
         # "active:<name>" renames a TU-local object and sets its force_active
         # flag: the target keeps it although nothing references it.
@@ -277,15 +277,6 @@ def main() -> int:
         restore_mw_symbol_attributes(obj, records)
     if actives:
         force_active(obj, actives)
-    # "extab:syms" also pins the object symbols in the section (MWCC sometimes
-    # gives one extab entry 8-byte alignment; mwld then pads before it).
-    for section in filter(None, align4.split(",")):
-        section, _, syms = section.partition(":")
-        subprocess.check_call([
-            sys.executable,
-            str(Path(__file__).resolve().parent / "postprocess_data_align4_keep_comment.py"),
-            str(obj), section,
-        ] + ([syms] if syms else []))
     # Fakematch: functions moved into a declared .text order (tools/text_order.json,
     # tools/reorder_text.py). Runs before reorder_extab so the extab entries are
     # keyed by the final function names.

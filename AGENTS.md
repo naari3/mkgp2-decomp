@@ -109,8 +109,7 @@ not the way to set up anyone else's machine.
 - **The original TU structure wins over the Matching flag** (section 2,
   rule 5): merge over-split TUs when the evidence says so, and announce it.
 - **Shared lists** (`configure.py`, `config/GNLJ82/splits.txt`,
-  `symbols.txt`, `tools/extab_user_renames.json`, `tools/extab_order.json`,
-  `DATA_ALIGN4_TUS`, `SDATA2_ALIGN4_TUS`): insert next to neighbours of the
+  `symbols.txt`, `tools/extab_user_renames.json`, `tools/extab_order.json`): insert next to neighbours of the
   same address range, never append at the end, never reorder or reformat
   lines you do not own. Every agent edits these, so keep commits small and
   rebase often.

@@ -290,13 +290,6 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     # tools/postprocess_sdata2.py names the literals the text reads; one that
     # nothing reads (the code that used it was optimised away) stays an
     # anonymous local and mwld strips it, closing the pool by its size
-    # and it places each named literal by itself: padding inside the pool (a
-    # double after an odd number of floats) is closed (clGameTimeAttack.cpp
-    # and clSpriteViewer.cpp lost 4 bytes that way)
-    cutv = set(cv + wskip for cv, cz in cuts)
-    ext = sorted((shift(v), z) for n, v, shndx, info, z in o.symsz if shndx == sd and z and v >= wskip and v not in cutv)
-    for (v, z), (v2, z2) in zip(ext, ext[1:]):
-        if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld closes it unless the rename entry has "#preserve_comment": "1"; rerun with OWN_POOL_PADOK=1 and add that key)' % (v + z)
     # read by code, or by data: the RTTI type name (`"clFlow"`) can open the
     # pool and only the class's typeinfo in .sdata points at it (clFlow.cpp)
     used = set(info >> 8 for sec in ('.text', '.sdata', '.data', '.rodata', '.sdata2') if o.index(sec) >= 0
