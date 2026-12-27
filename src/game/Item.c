@@ -1548,7 +1548,6 @@ void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float s
 /* ==== game/GabyouItem_BuildOrUpdateAttachTransform.c (0x800dbef8) ==== */
 #include "game/types/ItemObject.h"
 struct Accessory;
-struct ItemUseStats;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
@@ -1557,70 +1556,6 @@ struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
-static inline float Gabyou_HandHeight(KartDriver *kart)
-{
-    switch ((unsigned int)kart->chara) {
-    case CHARA_MARIO:
-        return 0.5f;
-    case CHARA_LUIGI:
-        return 0.5f;
-    case CHARA_WARIO:
-        return 0.5f;
-    case CHARA_PEACH:
-        return 0.3f;
-    case CHARA_BOWSER:
-        return 0.3f;
-    case CHARA_TOAD:
-        return 0.3f;
-    case CHARA_DK:
-        return 0.5f;
-    case CHARA_YOSHI:
-        return 0.2f;
-    case CHARA_PACMAN:
-        return 0.5f;
-    case CHARA_MSPACMAN:
-        return 0.5f;
-    case CHARA_BLINKY:
-        return 0.5f;
-    case CHARA_WALUIGI:
-        return 0.5f;
-    case CHARA_MAMETCH:
-        return 0.5f;
-    }
-    return 0.0f;
-}
-static inline float Gabyou_ClassScale(KartDriver *kart)
-{
-    switch ((unsigned int)kart->chara) {
-    case CHARA_MARIO:
-        return 1.0f;
-    case CHARA_LUIGI:
-        return 1.0f;
-    case CHARA_WARIO:
-        return 1.0f;
-    case CHARA_PEACH:
-        return 1.0f;
-    case CHARA_BOWSER:
-        return 1.0f;
-    case CHARA_TOAD:
-        return 0.8f;
-    case CHARA_DK:
-        return 1.0f;
-    case CHARA_YOSHI:
-        return 1.0f;
-    case CHARA_PACMAN:
-        return 1.0f;
-    case CHARA_MSPACMAN:
-        return 1.0f;
-    case CHARA_BLINKY:
-        return 1.0f;
-    case CHARA_WALUIGI:
-        return 1.0f;
-    case CHARA_MAMETCH:
-        return 1.0f;
-    }
-    return 0.0f;
-}
 void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     float m[4][4];
@@ -1641,7 +1576,7 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, 
     pos = s_gabyouAttachPos;
     if (kart != 0) {
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, 0xC));
-        pos.y += Gabyou_HandHeight(kart);
+        pos.y += Item_HeldHeightForChara(kart->chara);
     }
     rot = s_gabyouAttachRot;
     if (kart != 0) {
@@ -1649,7 +1584,7 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, 
     }
     scale = 1.0f;
     if (kart != 0) {
-        scale = Gabyou_ClassScale(kart);
+        scale = Item_HeldScaleForChara(kart->chara);
     }
     if (item == 0) {
         Matrix4_Identity(m);
@@ -1673,7 +1608,7 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, 
     Mtx44_Translate(mtx, mtx, &handPosCopy);
     Matrix4_Identity(sm);
     Mtx44_Scale_Uniform(item->scale, sm, sm);
-    Matrix4_PreMultiplyTranslation(0.0f, Gabyou_HandHeight(kart), 0.0f, sm, sm);
+    Matrix4_PreMultiplyTranslation(0.0f, Item_HeldHeightForChara(kart->chara), 0.0f, sm, sm);
     Matrix4_Multiply(mtx, sm, mtx);
     DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, mtx);
     if (kart != 0) {
@@ -1765,14 +1700,6 @@ float yaw, float cone, float radius)
 }
 
 /* ==== game/FinalLapCoinJump_CheckActiveForObject.c (0x800dc638) ==== */
-struct Accessory;
-struct ItemUseStats;
-struct HSD_JObj;
-struct clHitReaction;
-struct ItemEffectBus;
-struct KartHelper;
-struct clNormal3D;
-struct TireFX;
 unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
 {
     int active;
