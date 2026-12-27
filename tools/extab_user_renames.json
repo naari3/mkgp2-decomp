@@ -11643,7 +11643,7 @@
     "@363": "@etb_80008EF4",
     "@364": "@eti_80021A34"
   },
-  "src/game/GabyouItem.cpp": {
+  "src/game/PieItem.cpp": {
     "@280": "@etb_8000B73C",
     "@281": "@eti_80023FF0",
     "@329": "@etb_8000B744",
@@ -12727,13 +12727,13 @@
     "@133": "@etb_80005F10",
     "@134": "@eti_8001FBBC"
   },
-  "src/game/GabyouItemUpdate.cpp": {
+  "src/game/BlockItem.cpp": {
     "@298": "@etb_8000B68C",
     "@299": "@eti_80023EE8",
     "@386": "@etb_8000B694",
     "@387": "@eti_80023EF4"
   },
-  "src/game/GabyouItemHeld.cpp": {
+  "src/game/JigenBakudanItem.cpp": {
     "@169": "@etb_8000B584",
     "@170": "@eti_80023D5C",
     "@228": "@etb_8000B58C",

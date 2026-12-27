@@ -50,7 +50,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec origin, float yaw, 
 #endif
 
 }
-/* Observed Gabyou item fields; no unobserved layout is asserted. */
+/* Observed block item fields; no unobserved layout is asserted. */
 extern "C" {
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {
@@ -64,8 +64,8 @@ static inline void ApplyGravityAndTurn(ItemObject *item, float turn)
     item->velocity.y += -0.1f;
     item->rotation.x = BuildOrientationFromYaw(turn + item->rotation.x);
 }
-/* Plain static helpers of GabyouItem_Update, inlined there: defined here,
- * in front of GabyouItem_TickActive, their constants open the unit's pool. */
+/* Plain static helpers of BlockItem_Update, inlined there: defined here,
+ * in front of BlockItem_TickActive, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
@@ -105,7 +105,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
 }
 
 
-void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
+void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 {
     Vec jointPosition;
     Vec wallNormal;
@@ -243,7 +243,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 extern "C" {
 #include "game/ShellPile.h"
 
-void GabyouItem_Update(ItemObject *item)
+void BlockItem_Update(ItemObject *item)
 {
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
     float matrix[4][4];
@@ -266,7 +266,7 @@ void GabyouItem_Update(ItemObject *item)
         Item_StartActiveWithPriority(item, 4);
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        GabyouItem_TickActive(item, context);
+        BlockItem_TickActive(item, context);
         break;
     case ITEM_STATE_REACT:
         switch ((signed char)item->mode) {
