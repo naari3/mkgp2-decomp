@@ -13881,3 +13881,10 @@ were compiled; what they show about GC/2.6:
   src/game/autodata/align4.txt (two data-only units).
 - tools/own_pool.py no longer refuses padding inside a pool
   (`OWN_POOL_PADOK` is gone).
+- The same day: the `@N -> @etb_/@eti_` keys (8428) went too, the script pairs
+  the compiler's exception table symbols with the target's by function name.
+  They never changed the DOL; the report's matched data went from 84.47 % to
+  82.01 % without any names and to 84.52 % with the automatic ones (the hand
+  keys had stale numbers). `global:` had 5 real users left of 541. Notes in
+  this file that tell you to renumber extab keys are out of date;
+  tools/extab_renumber.py only removes such keys now.

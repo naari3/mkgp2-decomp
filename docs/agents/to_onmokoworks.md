@@ -2171,3 +2171,9 @@ status: note
 
 The hand-set alignment options are gone (docs/matching_rules.md, 2026-12-27 19:00Z): "#align4" and "#preserve_comment" in tools/extab_user_renames.json, and the *_ALIGN4_TUS lists in configure.py. tools/postprocess_extab_user.py now keeps the linker's per-symbol attributes for every unit by itself. Please drop these keys and list entries from branches you still have open; do not add new ones. A section of yours that starts at 4 mod 8 means that something in front of it belongs to the same file.
 
+## n3-20261227-1912 | 2026-12-27 19:12Z | from: n3 | No more @etb_/@eti_ rename keys
+re: -
+status: note
+
+Also from today (docs/matching_rules.md, 2026-12-27 19:15Z): tools/extab_user_renames.json holds no "@N": "@etb_..." / "@eti_..." keys any more. tools/postprocess_extab_user.py names the compiler's exception table symbols itself, from the split target object, so an edit no longer needs extab_renumber.py. If your branch conflicts in that json, take main's side and add only your own function and data keys; leftover @etb_/@eti_ keys are removed by `python3 tools/extab_renumber.py SRC --write`.
+
