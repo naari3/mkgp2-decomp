@@ -1925,7 +1925,6 @@ void C_MTXConcat(const Mtx, const Mtx, Mtx); /* dolphin/mtx.h clashes with this 
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 float (*CObj_GetViewMatrix_Cached(struct clCamera *))[4];
-extern unsigned char g_finalLapCoinJumpEnabled;
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
 static inline unsigned char MatrixDirty(HSD_JObj *joint) {
