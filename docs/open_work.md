@@ -210,6 +210,12 @@ which are the natural MSL `sqrtf` idiom or hardware registers.
 
 ## Low-range prototypes and data externs left (lane 1, 12-25 15:10Z)
 
+12-27 01:00Z: 495 prototypes and 41 data externs left in game_lo, every one
+with a reason. `python3 -I tools/recheck_reasons.py --range 80000000-800D0000`
+tries each against the headers again and prints its reason beside what the
+header try said; the 12-25 "did not replace this here (tried 12-25)" reasons
+are gone (24 replaced, 16 rewritten).
+
 `python3 -I tools/restoration.py left --area game_lo`: hand-written
 prototypes 1680 -> 1371, data externs 392 -> 173 since 11:25Z. Done by:
 owner headers given the definitions' declarations (owner_header.py write
@@ -1160,6 +1166,6 @@ disagree, and the caller's type is what produces its code:
 
 | Name | clGame.h / clGame.c | Files that differ |
 | --- | --- | --- |
-| `Input_IsItemButtonPressed` | `(int buttons)`; both it and IsRaceStarted are defined `unsigned char` since 12-24 14:40Z (same DOL) | KartItem (ItemHandler_Star passes its `void *input` handler argument, which holds the buttons) |
+| `Input_IsItemButtonPressed` | `(int buttons)`; both it and IsRaceStarted are defined `unsigned char` since 12-24 14:40Z (same DOL) | none since 12-27: KartItem takes clGame.h (lane 1) |
 | `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h (clEnemyFace.cpp passes `e->kart`, which loads it), KartChoiceFinish |
 | signedness / volatile of data | `g_raceCounter` (volatile in clEzTop), `g_ccClass` (`long` in clCSSceneAccolade), `g_characterId` (`long` in clFlowItem, changes the DOL) | clEzTop, clCSSceneAccolade, clFlowItem. clCSSceneAttract takes clGame.h since 12-24 15:05Z (its `unsigned` g_courseVariantIdx / g_longRoundFlag views gave the same DOL as `int`) |
