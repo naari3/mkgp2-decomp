@@ -86,7 +86,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     blinkT = 0.0f;
     state = STATE_RANK;
     time = g_totalRaceTime;
-    f30 = (-1.0f);
+    f30 = -1.0f;
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     ghostAppeared = RoundResult_GetInstance()->firstClear;

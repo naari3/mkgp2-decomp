@@ -329,7 +329,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
     if (w->target == 0) {
         float groundY;
         if (self->mode != 5) {
-            self->velocity.y += (-0.1f);
+            self->velocity.y += -0.1f;
         }
         if (ItemObject_GetGroundTypeAt(*&self->position, &groundY, 0)) {
             self->position.y += groundY - w->u14.groundY;
@@ -337,7 +337,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
         }
     } else {
         Vec kartPos;
-        w->vel.y += (-0.1f);
+        w->vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
         Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);

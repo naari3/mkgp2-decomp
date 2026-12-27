@@ -233,8 +233,6 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 #include "game/os_time.h"
 #include "game/types/clNormal3D.h"
 
-extern "C" {
-}
 #define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
 static inline void DestroySlots(ItemObject *first)
@@ -344,7 +342,7 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     slot->center.y += 1.0f;
     Object_BindMatrixSource(mgr->shadowObj, mtx, 0);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX((-1.570796f), m, m);
+    Matrix4_PreMultiplyRotX(-1.570796f, m, m);
     Mtx44_Scale_Uniform(scale, m, m);
     Matrix4_PreMultiplyRotZ(lat, m, m);
     Matrix4_PreMultiplyRotX(fwd, m, m);

@@ -9,9 +9,6 @@
 
 #include "game/types/FlowController.h"
 
-extern "C" {
-}
-
 
 clMnCardT0Interface::~clMnCardT0Interface() {
     list->KillAll();

@@ -6515,7 +6515,7 @@ void *GetDisplayContext(int i)
  * drawn at random without repetition from the 13 selectable characters;
  * `exclude` (the player's character) is never drawn. Returns the next slot. */
 
-extern int rand(void);
+#include "libc/stdlib.h"
 
 static inline void KartSlot_Set(int i, int driver, int chr)
 {

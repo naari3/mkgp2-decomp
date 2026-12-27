@@ -78,7 +78,7 @@ clFlowEntry::~clFlowEntry() {
     delete card;
     Sprite_Destroy((Sprite *)sprite, 1);
     Sprite_Destroy((Sprite *)fade, 1);
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
 }
 
 int clFlowEntry::Update() {

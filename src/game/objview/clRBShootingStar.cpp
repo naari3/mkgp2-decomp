@@ -41,12 +41,12 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     matrices = (ShootingStar *)AllocArray(count * sizeof(ShootingStar));
     int i;
     for (i = 0, j = JObjChild(joint); i < count && j; i++, j = JObjNext(j)) {
-        matrices[i].age = (-1.0f);
+        matrices[i].age = -1.0f;
         matrices[i].joint = j;
     }
-    for (i = 0; i < count; i++) matrices[i].age = (-1.0f);
+    for (i = 0; i < count; i++) matrices[i].age = -1.0f;
     particles = (StarSparkle *)AllocArray(60 * sizeof(StarSparkle));
-    for (i = 0; i < 60; i++) particles[i].age = (-1.0f);
+    for (i = 0; i < 60; i++) particles[i].age = -1.0f;
 }
 
 clRBShootingStar::~clRBShootingStar() {

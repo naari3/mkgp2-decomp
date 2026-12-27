@@ -279,17 +279,17 @@ clFlowRound::clFlowRound() {
     if (RoundIsUnlocked(&g_playerData, self->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         self->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
-    self->sprF0 = new Sprite(0x1DD, 0, (-666.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    self->sprF0 = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
     if (self->mode == clFlowRound::ROUNDS_URA) {
         PreloadResource(0x15F4);
         PreloadResource(0x15FE);
         spr = self->sprF0;
-        spr->x = (-640.0f);
+        spr->x = -640.0f;
         spr->y = 45.0f;
         self->modePanel.resId = 0x15F4;
         self->modePanel.flag = 1;
-        self->modePanel.x = (-612.0f);
+        self->modePanel.x = -612.0f;
         self->modePanel.y = 45.0f;
         self->modePanel.z = 1.0f;
     } else {
@@ -305,7 +305,7 @@ clFlowRound::clFlowRound() {
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(1);
     }
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     FlowCaption_Open(0x1B, self->mode, 0);
     FlowCaption_Decide(0);
     InitBGM();
@@ -322,7 +322,7 @@ clFlowRound::~clFlowRound() {
 
     DestroyRumbleController();
     input_reset();
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupBannerRes[g_cupRoundResRow[g_cupId]]);
     ReleaseResource(g_roundMirrorLabels[0]);
     Sprite_Destroy(arrowRight, 1);
@@ -369,9 +369,9 @@ int clFlowRound::Update() {
             t = (640.0f * (float)this->phaseTimer) / 12.0f;
             this->cupPanel.Show(1212.0f - t, 187.0f, 1.0f);
             if (this->sprF0 != 0) {
-                this->sprF0->x = (-640.0f) + t;
+                this->sprF0->x = -640.0f + t;
             }
-            this->modePanel.Show((-612.0f) + t, 45.0f, 1.0f);
+            this->modePanel.Show(-612.0f + t, 45.0f, 1.0f);
         }
         if (this->phaseTimer >= 3 && this->phaseTimer <= 8) {
             this->cupBannerAlpha = (float)(this->phaseTimer - 3) / 5.0f;
@@ -509,7 +509,7 @@ int clFlowRound::Update() {
             this->mirrorLabelAlpha = 1.0f - (float)this->phaseTimer / 7.0f;
         }
         if (this->phaseTimer == 15) {
-            this->sprF0->x = (-24.0f);
+            this->sprF0->x = -24.0f;
         }
         if (this->phaseTimer == 45) {
             return this->nextScene;
@@ -653,7 +653,7 @@ static int CheckDecide(clFlowRound *self) {
             } else {
                 self->nextScene = FLOW_GP_PLEASE;
             }
-            self->timeLeft = (-1.0f);
+            self->timeLeft = -1.0f;
             PlayDecideSE();
             self->showArrowLeft = 0;
             self->showArrowRight = 0;

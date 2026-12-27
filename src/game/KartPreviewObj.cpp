@@ -310,9 +310,6 @@ extern "C++" KartPreview::~KartPreview()
 #include "game/types/KartModelFiles.h"
 
 
-extern "C" {
-}
-
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
         return;

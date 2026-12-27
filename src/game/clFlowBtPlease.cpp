@@ -289,12 +289,12 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
     this->back.p->SetPos(x, this->y);
     this->front.p->SetPos(x, this->y);
     this->mark.p->SetPos(72.0f + x, this->y - 38.0f);
-    (&this->text0)->SetPos(x + this->labelPos[0][0], this->y + this->labelPos[0][1]);
-    (&this->text2)->SetPos(x + this->labelPos[1][0], this->y + this->labelPos[1][1]);
-    (&this->text1)->SetPos(x + this->labelPos[2][0], this->y + this->labelPos[2][1]);
-    (&this->text0)->ApplyAlign();
-    (&this->text2)->ApplyAlign();
-    (&this->text1)->ApplyAlign();
+    this->text0.SetPos(x + this->labelPos[0][0], this->y + this->labelPos[0][1]);
+    this->text2.SetPos(x + this->labelPos[1][0], this->y + this->labelPos[1][1]);
+    this->text1.SetPos(x + this->labelPos[2][0], this->y + this->labelPos[2][1]);
+    this->text0.ApplyAlign();
+    this->text2.ApplyAlign();
+    this->text1.ApplyAlign();
     this->back.p->AdvanceAnim(0.0165f);
     this->front.p->AdvanceAnim(0.0165f);
     this->mark.p->AdvanceAnim(0.0165f);
@@ -328,7 +328,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     Sprite_SetAnimParam(front.p, 0x1ED3, 0x1ECD);
     Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
     text2.SetTextureW(detail);
-    text2.advance = (-2.0f);
+    text2.advance = -2.0f;
     front.p->Sample(0x1ED7, (SpriteAnimSample *)(&pos));
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
@@ -374,8 +374,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
         Sprite_SetAnimParam(sprite, 0xC24, anim);
         labelB = -1;
     }
-    back.p->SetPos((-640.0f), 0.0f);
-    front.p->SetPos((-640.0f), 0.0f);
+    back.p->SetPos(-640.0f, 0.0f);
+    front.p->SetPos(-640.0f, 0.0f);
     front.p->layer = 7;
     float initial;
     float destination;
@@ -386,20 +386,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     speed = 1.0f / frames;
     time = 0.0f;
     value = initial;
-    value = from * (1.0f - time) + to * time;
-    time += speed;
-    if (time > 1.0f) time = 1.0f;
-    Mtx translate, rotate, scale;
-    PSMTXScale(scale, 0.45f, 0.45f, 0.45f);
-    PSMTXTrans(translate, value, RankingPlacementY(placement), RankingPlacementZ(placement));
-    PSMTXIdentity(matrix);
-    PSMTXConcat(scale, matrix, matrix);
-    PSMTXRotRad(rotate, 'x', 0.017453292f * placement->rx);
-    PSMTXConcat(rotate, matrix, matrix);
-    PSMTXRotRad(rotate, 'y', 0.017453292f * placement->ry);
-    PSMTXConcat(rotate, matrix, matrix);
-    PSMTXConcat(translate, matrix, matrix);
-    RenderObj_ItemStateMachine_Timed(driver.p, 0, 0.0f, 0.0f);
+    UpdateRankingTransform(this);
 }
 
 static int WaitSync(clFlowBtPlease *self);

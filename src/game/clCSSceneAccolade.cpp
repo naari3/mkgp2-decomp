@@ -813,12 +813,12 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             tm.color = ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
         } else {
             float ka = 255.0f * col->a;
-            tm.color = 0xFFFFFF00 | (unsigned char)(int)(ka * alpha);
+            tm.color = 0xFFFFFF00 | (unsigned char)(ka * alpha);
         }
         tm.font = 1;
         tm.SetPos(287.0f, 395.0f);
         tm.SetScale(0.8f, 0.8f);
-        tm.advance = (-2.0f);
+        tm.advance = -2.0f;
         TextRenderer_Draw(ctx, &tm, 0);
     }
     Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, 0x14E9, 0);
@@ -833,7 +833,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         }
         tm.font = 1;
         tm.SetPos(44.0f, 325.0f);
-        tm.color = 0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha);
+        tm.color = 0xFFFFFF00 | (unsigned char)(255.0f * alpha);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
         Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetTextureByIdAndLang(0x4E, -1), Chara_GetName(slot->character, -1));
@@ -1133,7 +1133,7 @@ void clCSSceneAccolade::Draw()
                 SPR(0, portrait, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha);
                 dy = 0.0f;
                 if (!FaceEffect_IsEmblemId__Fi(voice)) {
-                    dy = (-7.1428576f);
+                    dy = -7.1428576f;
                 }
                 yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;

@@ -83,7 +83,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         case ITEM_STEP_RUN:
             break;
         }
-        sub->anchor.y += (-0.1f);
+        sub->anchor.y += -0.1f;
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.05f;

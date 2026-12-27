@@ -367,9 +367,8 @@ struct CoinIcons {
 #include "game/types/clCGame.h"
 #include "game/types/clCGameYI.h"
 
-/* Also read by ScoreDisplay_Init (ScoreDisplay.cpp). */
-extern "C" extern const float g_coinChallengeHudPos[18];
-extern const float g_coinChallengeHudPos[18] = {
+/* Read by CoinIcons::CoinIcons and UpdateCoinIcons below. */
+extern "C" const float g_coinChallengeHudPos[18] = {
     320.0f, 71.25f, 250.0f, 69.25f, 320.0f, 33.25f, 285.0f, 71.25f, 315.0f, 69.25f,
     345.0f, 69.25f, 365.0f, 76.25f, 380.0f, 83.25f, 398.0f, 83.25f
 };
@@ -378,8 +377,6 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
 #include "game/singleton/ScreenEffect.h"
-extern "C" {
-}
 
 /* Last in .text (0x802151C8), so first under -inline deferred. */
 CoinIcons::CoinIcons(int n) {
@@ -431,14 +428,6 @@ CoinIcons::CoinIcons(int n) {
 }
 
 template <class T> static inline T *PresentOrNull(T *p) {
-    if (!p) p = 0;
-    return p;
-}
-static inline clDrawManager *PresentOrNull(clDrawManager *p) {
-    if (!p) p = 0;
-    return p;
-}
-static inline clItemBoxManager *PresentOrNull(clItemBoxManager *p) {
     if (!p) p = 0;
     return p;
 }
@@ -527,12 +516,12 @@ static inline void UpdateCoinIcons(CoinIcons *sprites) {
     int i;
     if (sprites->exiting != 0) {
         if (sprites->slide >= 1.0f) return;
-        float accelerator = 640.0f;
+        float offscreen = 640.0f;
         const float *positions = g_coinChallengeHudPos;
         cursor = sprites->icons;
         sprites->slide += 0.1f;
         for (int j = 0; j < 9; ++j, positions += 2, ++cursor)
-            SpriteHandle_SetPos(*cursor, accelerator * sprites->slide + positions[0], positions[1]);
+            SpriteHandle_SetPos(*cursor, offscreen * sprites->slide + positions[0], positions[1]);
     }
     {
         for (i = 0; i < 9; ++i)
@@ -547,7 +536,7 @@ int clCGameYI::Update() {
     int after;
     InputPlayer *input;
     float accelerator, brake;
-    Vec3 projection, scissor;
+    Vec3 eye, interest;
     if (active == 0) active = 1;
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (g_raceEnded != 1) {
@@ -586,10 +575,10 @@ int clCGameYI::Update() {
             g_raceEnded = 1;
         }
     }
-    CObj_GetEyePosition(scene, &projection);
-    CObj_GetInterest(scene, &scissor);
+    CObj_GetEyePosition(scene, &eye);
+    CObj_GetInterest(scene, &interest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(projection, scissor);
+    VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1) {
         float remaining;
         remaining = g_raceTimeRemaining;

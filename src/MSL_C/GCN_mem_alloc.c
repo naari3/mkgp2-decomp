@@ -13,8 +13,7 @@ void* OSGetArenaLo(void);
 void* OSGetArenaHi(void);
 void OSSetArenaLo(void* newLo);
 #include "game/OSAlloc_Game.h"
-OSHeapHandle OSCreateHeap(void* start, void* end);
-OSHeapHandle OSSetCurrentHeap(OSHeapHandle heap);
+#include "dolphin/os/OSAlloc.h"
 
 #define OSRoundUp32B(x) (((unsigned long)(x) + 32 - 1) & ~(32 - 1))
 #define OSRoundDown32B(x) (((unsigned long)(x)) & ~(32 - 1))

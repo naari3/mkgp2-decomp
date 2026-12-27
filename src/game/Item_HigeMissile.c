@@ -201,8 +201,8 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 GetSpawnPosition(&e->vel, 0.0f, 0.0f, 1.0f);
-                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 e->flags[1] = 1;
                 e->driver = sub->driver;
                 GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);

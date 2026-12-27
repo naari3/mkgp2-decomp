@@ -138,7 +138,7 @@ static inline void StopRoll(RandomState *roll) {
 }
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
-clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
+clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
 {
     int i, j, character;
     SetSyncTarget(FLOW_ROULETTE);
@@ -149,9 +149,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
             textures[i][j] = new TextManager;
             textures[i][j]->SetTexture("test");
         }
-        textures[i][1]->advance = (-1.0f);
-        textures[i][2]->advance = (-1.0f);
-        textures[i][3]->advance = (-1.0f);
+        textures[i][1]->advance = -1.0f;
+        textures[i][2]->advance = -1.0f;
+        textures[i][3]->advance = -1.0f;
     }
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(1);
@@ -247,7 +247,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
 clFlowRoulette::~clFlowRoulette()
 {
     DestroyRumbleController();
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     ItemDisplay_GetOrCreate()->Stop();
     ItemDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
@@ -348,8 +348,8 @@ int clFlowRoulette::Update() {
     SpritePairOwner_Tick(this->child.payload);
     if (this->stage <= STAGE_PRESSED) {
         this->timeLeft -= 0.016666668f;
-        if (this->timeLeft < 0.0f) this->timeLeft = (-1.0f);
-    } else this->timeLeft = (-1.0f);
+        if (this->timeLeft < 0.0f) this->timeLeft = -1.0f;
+    } else this->timeLeft = -1.0f;
     FlowTimer_Set(this->timeLeft);
     FlowTimer_UpdateDigits();
     ItemDisplay_GetOrCreate()->Update();

@@ -25,7 +25,7 @@ struct Vec;
 struct KartDriver;
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectSpriteFx.h"
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag); /* with SoundMgr_SE.h in place of this copy the unit does not build the same */
@@ -306,7 +306,7 @@ float g_pumpHandYaw = -2.6179934f;
 float g_pumpHandScale = 0.8f;
 float g_pumpSwingStep = 0.069813155f;
 float g_pumpSwingMax = 1.0471973f;
-float g_pumpAimRadius = 1e+02f;
+float g_pumpAimRadius = 100.0f;
 float g_pumpAimCone = 0.26179934f;
 int g_pumpChildSpriteClass = 152;
 extern Vec g_pumpMountOffsets[CHARA_COUNT];

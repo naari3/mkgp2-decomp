@@ -130,9 +130,9 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
                     Vec3_Copy(&effect->pos, &item->position);
                     GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&effect->vel, &effect->vel,
-                        0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
+                        0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
                     Vec2_RotateY(&effect->vel, &effect->vel,
-                        0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                        0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                     effect->flags[0] = 1;
                     effect->flags[1] = 1;
                     effect->flags[2] = 1;
@@ -218,18 +218,18 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         }
     }
     if (!context->target) {
-        if ((int)item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += (-0.1f);
+        if ((int)item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(item->position, &groundY, 0)) {
             item->position.y += groundY - context->u14.groundY;
             context->u14.groundY = groundY;
         }
     } else {
-        context->vel.y += (-0.1f);
+        context->vel.y += -0.1f;
         Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
         Mtx44_GetTranslation_RowMajor(&currentTranslation, KartDriver_GetKartRootMtx(context->target));
         Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
     }
-    item->rotation.x = BuildOrientationFromYaw((-0.052359864f) + item->rotation.x);
+    item->rotation.x = BuildOrientationFromYaw(-0.052359864f + item->rotation.x);
     switch ((signed char)item->mode) {
     case ITEM_REACT_FELL: item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x); break;
     case ITEM_REACT_HIT_KART: item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.052359864f); break;

@@ -224,7 +224,7 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
     Vec nearest = {0.0f, 0.0f, 0.0f};
     Vec camera = {0.0f, 0.0f, 0.0f};
     Vec d;
-    float best = (-1.0f);
+    float best = -1.0f;
     float dist;
     unsigned int i;
 

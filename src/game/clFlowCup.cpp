@@ -291,20 +291,20 @@ clFlowCup::clFlowCup() {
     }
     switchBack = new Sprite(0x18F, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     switchTitle = new Sprite(0x18E, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    switchCaption = new Sprite(0x1C7, 0, (-666.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchCaption = new Sprite(0x1C7, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     if (mode == clFlowCup::PAGE_SECOND) {
         pageTitle = new Sprite(0x3A, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(0x1C7, 0, (-26.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(0x1C7, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     } else {
         pageTitle = new Sprite(0x38, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption = new Sprite(0xC8, 0, (-26.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(0xC8, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         Sprite_SetAnimParam(pageCaption, 0x1AD4, 0x1AE3);
     }
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(1);
     }
     InitBGM();
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     SetupBgSprites(1);
     CreateMusic(this);
     InitRumbleController(1);
@@ -321,7 +321,7 @@ clFlowCup::~clFlowCup() {
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(0);
     }
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupNames[0].id1);
     ReleaseResource(g_cupNames[0].id0);
     Sprite_Destroy(self->arrowLeft, 1);
@@ -545,7 +545,7 @@ int clFlowCup::Update() {
     case clFlowCup::STATE_CLOSE:
         if (self->timer <= 10) {
             SetPairAlpha(self, 1.0f - (float)self->timer / 10.0f);
-            self->frameSlideX = (-640.0f) * ((float)self->timer / 10.0f);
+            self->frameSlideX = -640.0f * ((float)self->timer / 10.0f);
         }
         if (self->timer >= 22 && self->music == 0) {
             return self->nextScene;
@@ -556,12 +556,12 @@ int clFlowCup::Update() {
         const CupIcon *mark;
 
         if (self->mode == clFlowCup::PAGE_SECOND) {
-            self->cupSlideX = (-640.0f) * ((float)self->timer / 20.0f);
+            self->cupSlideX = -640.0f * ((float)self->timer / 20.0f);
         } else {
             self->cupSlideX = 640.0f * ((float)self->timer / 20.0f);
         }
         if (self->timer <= 10) {
-            self->frameSlideX = (-640.0f) * ((float)self->timer / 10.0f);
+            self->frameSlideX = -640.0f * ((float)self->timer / 10.0f);
         }
         if (self->timer >= 20) {
             self->cupSlideX = 0.0f;
@@ -584,7 +584,7 @@ int clFlowCup::Update() {
         }
         base = 640.0f + self->cupSlideX;
         if (self->mode == clFlowCup::PAGE_FIRST) {
-            base = (-640.0f) + self->cupSlideX;
+            base = -640.0f + self->cupSlideX;
         }
         for (i = 0; i < 8; i++) {
             SetX(self->slots[i].sprite, self->cupSlideX + g_cupIconIds[i].x);
@@ -599,13 +599,13 @@ int clFlowCup::Update() {
         if (self->timer >= 10) {
             self->switchCaption->x = 640.0f * ((float)(self->timer - 10) / 10.0f) + (-666.0f);
         } else {
-            self->switchCaption->x = (-666.0f);
+            self->switchCaption->x = -666.0f;
         }
         break;
     }
     }
     if (self->pageCaption != 0) {
-        self->pageCaption->x = (-26.0f) + self->frameSlideX;
+        self->pageCaption->x = -26.0f + self->frameSlideX;
         self->pageCaption->AdvanceAnim(0.0165f);
     }
     if (self->pageTitle != 0) {
@@ -737,7 +737,7 @@ extern "C" {
  * target .sdata2 order, then inlined into its caller and stripped. */
 static void StopTimer(clFlowCup *self) {
     self->nextScene = FLOW_ROUND;
-    self->timeLeft = (-1.0f);
+    self->timeLeft = -1.0f;
     PlayDecideSE();
 }
 

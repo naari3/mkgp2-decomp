@@ -698,7 +698,7 @@ static inline void UpdateTimer(TimerDisplay *timer) {
 
 int clCGameDN::Update() {
     int i;
-    Vec3 projection, scissor;
+    Vec3 eye, interest;
 
     if (ready == 0) {
         ready = 1;
@@ -714,10 +714,10 @@ int clCGameDN::Update() {
     if (g_raceEnded == 0) {
         UpdateGameplay();
     }
-    CObj_GetEyePosition(scene, &projection);
-    CObj_GetInterest(scene, &scissor);
+    CObj_GetEyePosition(scene, &eye);
+    CObj_GetInterest(scene, &interest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(projection, scissor);
+    VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
         if (gauge->running == 0) {
             g_raceTimeRemaining = g_raceTimeRemaining - 0.016666668f;

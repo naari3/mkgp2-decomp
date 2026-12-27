@@ -46,11 +46,11 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             switch (signedKind) {
             case 0:
             case 3:
-                Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                Vec2_RotateY(&velocity, &velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+                Vec2_RotateY(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 break;
             case 1:
-                Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&velocity, &velocity, BuildOrientationFromYaw(yaw + 0.017453289f * Rand_RangeFloat(90.0f, 270.0f)));
                 break;
             case 2:
@@ -254,7 +254,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             Item_Finish(item);
             return;
         }
-        work->vel.y += (-0.1f);
+        work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
         Mtx44_GetTranslation_RowMajor(&fallingRoot, KartDriver_GetKartRootMtx(work->target));
         Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
@@ -322,7 +322,7 @@ void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
 
 int ItemAlias_HitRemapLookup(int srcId);
 #ifdef __MWERKS__
-#else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
+#else /* this unit passes the two vectors as addresses of its own copies (Item.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
 #include "game/SoundMgr_SE.h"

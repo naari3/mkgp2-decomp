@@ -96,25 +96,25 @@ void clMnLabel::Update() {
     if (this->slideOut->Done()) {
         float v = Tween_GetValue(this->slideOut.get());
         if (50.0f == v) {
-            Tween_Set(this->slideOut.get(), 6, 50.0f, (-117.0f));
+            Tween_Set(this->slideOut.get(), 6, 50.0f, -117.0f);
             Tween_Set(this->scale.get(), 6, 0.94f, 1.0f);
-        } else if ((-117.0f) == v) {
-            Tween_Set(this->slideOut.get(), 4, (-117.0f), (-309.0f));
+        } else if (-117.0f == v) {
+            Tween_Set(this->slideOut.get(), 4, -117.0f, -309.0f);
             HoldOne(this->scale.get());
-        } else if ((-309.0f) == v) {
-            Tween_Set(this->slideOut.get(), 3, (-309.0f), (-640.0f));
-        } else if ((-640.0f) == v) {
-            Tween_Set(this->slideOut.get(), 0xA, (-640.0f), (-641.0f));
-        } else if ((-641.0f) == v) {
+        } else if (-309.0f == v) {
+            Tween_Set(this->slideOut.get(), 3, -309.0f, -640.0f);
+        } else if (-640.0f == v) {
+            Tween_Set(this->slideOut.get(), 0xA, -640.0f, -641.0f);
+        } else if (-641.0f == v) {
             HoldZero(this->slideOut.get());
         }
     }
     if (this->slideIn->Done()) {
         float v = Tween_GetValue(this->slideIn.get());
         if (640.0f == v) {
-            Tween_Set(this->slideIn.get(), 0xF, 640.0f, (-20.0f));
-        } else if ((-20.0f) == v) {
-            Tween_Set(this->slideIn.get(), 5, (-2.0f), 0.1f);
+            Tween_Set(this->slideIn.get(), 0xF, 640.0f, -20.0f);
+        } else if (-20.0f == v) {
+            Tween_Set(this->slideIn.get(), 5, -2.0f, 0.1f);
         } else if (0.1f == v) {
             HoldZero(this->slideIn.get());
             this->prev = this->cur;
@@ -149,7 +149,7 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
         PreloadResource(0x8C5);
     }
     bg = new clFloatCounter[2];
-    Tween_Set(bg, 0x1E0, 320.0f, (-320.0f));
+    Tween_Set(bg, 0x1E0, 320.0f, -320.0f);
     Tween_Set(bg + 1, 0x1E0, 960.0f, 320.0f);
     DimBackground(fade.get());
     HoldZero(slideOut.get());

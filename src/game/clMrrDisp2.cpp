@@ -10,13 +10,13 @@
 /* The burst marker a clMrrItem spawns; only this file builds one. */
 struct clMrrItemEffect {
     virtual ~clMrrItemEffect();
-    void *context;
+    int layer;
     float x,y,scale;
     bool Draw(unsigned char);
     void SetPosition(float px, float py) { x=px; y=py; }
     std::auto_ptr<clFloatCounter> fade, size;
     std::auto_ptr<clIntCounter> alpha;
-    clMrrItemEffect(void *c) : context(c), x(0.0f), y(0.0f), scale(1.0f),
+    clMrrItemEffect(int l) : layer(l), x(0.0f), y(0.0f), scale(1.0f),
         fade(new clFloatCounter(0.0f)), size(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
         fade->Set(0.0f, 1.0f, 10);
         size->Set(0.0f, 1.5707964f, 20);
@@ -33,7 +33,7 @@ clMrrItemEffect::~clMrrItemEffect() {}
 bool clMrrItemEffect::Draw(unsigned char draw) {
     bool result=1;
     ResCtrl c;
-    int layer=(int)this->context;
+    int layer=this->layer;
     float scale=this->scale * this->fade->Value();
     ResCtrl_Clear(&c);
     c.resId=0x1CD3;
@@ -61,8 +61,8 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     return result;
 }
 
-clMrrItem::clMrrItem(KartDriver *o, int id, void *c)
- : owner(o), context(c), state(STATE_APPEAR), item(Item_GetResourceId(id)),
+clMrrItem::clMrrItem(KartDriver *o, int id, int l)
+ : owner(o), layer(l), state(STATE_APPEAR), item(Item_GetResourceId(id)),
  cat568(ItemUseStats_GetCountCat5_6_8(owner->itemStats)),
  cat79(ItemUseStats_GetCountCat7_9(owner->itemStats)),
  bananas(ItemUseStats_GetCountBanana(owner->itemStats)),
@@ -96,7 +96,7 @@ void clMrrItem::Trigger() {
    this->alpha->Set(255,255,1);
    this->size->Set(1.0f,2.0f,10);
    this->color->Set(255,255,1);
-   if (!this->burst) this->burst = new clMrrItemEffect(this->context);
+   if (!this->burst) this->burst = new clMrrItemEffect(this->layer);
    this->state=STATE_POP;
   }
  }
@@ -217,7 +217,7 @@ void clMrrItem::Draw(unsigned char visible) {
     }
 draw:
     ResCtrl r;
-    int layer=(int)this->context;
+    int layer=this->layer;
     float scale=this->scale;
     float offset=this->offset->Value();
     if (this->burst) {
@@ -280,8 +280,7 @@ static inline void DrawPanelItem(clMrrFace *self,float x,float y,float scale) {
     int item=ItemUseStats_GetEquippedItemId(self->render->itemStats);
     if (item>-1) {
         if (self->item) delete self->item;
-        /* The layer goes in as the context. */
-        self->item=new clMrrItem(self->render,item,(void *)self->layer);
+        self->item=new clMrrItem(self->render,item,self->layer);
     } else if (KartMovement_GetCurrentItemId(self->render)==-1) {
         delete self->item; self->item=0;
     }

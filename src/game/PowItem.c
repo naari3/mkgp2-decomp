@@ -73,8 +73,8 @@ static void PowItem_SpawnHitFlash(Vec pos, void *driver)
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-            Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-            Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+            Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             fx->variant = 0;
             fx->driver = driver;
             fx->target = 0;
@@ -95,8 +95,8 @@ static void PowItem_SpawnTargetFlash(Vec pos, void *target)
             Vec3_Copy(&fx->pos, &pos);
             if (target == 0) {
                 GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-                Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+                Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             }
             fx->variant = 0;
             fx->driver = 0;
@@ -156,7 +156,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if ((int)(unsigned char)self->mode != 5) {
+        if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -195,7 +195,7 @@ void PowItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     if (sub->target == 0) {
-        if ((int)(unsigned char)self->mode != 5) {
+        if (self->mode != 5) {
             PowItem_Fall(&self->velocity.y, -0.1f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
@@ -247,7 +247,7 @@ void PowItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(1.2f, (-0.26179934f), 2.0f, self, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(1.2f, -0.26179934f, 2.0f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:

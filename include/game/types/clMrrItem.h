@@ -27,7 +27,7 @@ struct clMrrItem {
     };
     virtual ~clMrrItem();
     KartDriver *owner;
-    void *context;
+    int layer;
     int state, item, cat568, cat79, bananas, shells, category;
     float x,y,scale;
     std::auto_ptr<clFloatCounter> fade;
@@ -36,7 +36,7 @@ struct clMrrItem {
     std::auto_ptr<clIntCounter> color, flash;
     std::auto_ptr<clFloatCounter> offset;
     clMrrItemEffect *burst;
-    clMrrItem(KartDriver *, int, void *);
+    clMrrItem(KartDriver *owner, int id, int layer);
     void SetPos(float px, float py) { x=px; y=py; }
     void Draw(unsigned char);
     void Update();

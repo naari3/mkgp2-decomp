@@ -1,4 +1,3 @@
-/* ---- SpritePairOwner.cpp ---- */
 #include "game/SpritePairOwner.h"
 extern "C" {
 void SpritePairOwner::SetBackHandleActive(int on) {
@@ -26,7 +25,6 @@ void SpritePairOwner::Draw() {
 }
 }
 
-/* ---- SpritePairOwnerState.cpp ---- */
 #include "game/SpritePairOwner.h"
 void SpritePairOwner::Tick() {
     alpha += speed;

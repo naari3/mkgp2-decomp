@@ -39,7 +39,7 @@ ScaleKey g_hornScaleKeys[2][3] = {
 };
 #include "game/SpriteSlot.h"
 struct SpriteSlot;
-#ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
+#ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (Item.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
 #include "game/DrawEffectSpawn.h"

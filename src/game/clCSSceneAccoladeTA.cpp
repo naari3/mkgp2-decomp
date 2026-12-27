@@ -41,7 +41,6 @@ struct TextManager;
 #include "game/clCSSceneAccoladeTA_types.h"
 #include "game/ChoicePanelInline.h"
 
-// Integer and floating-point arguments occupy independent ABI register banks.
 void DrawResultSprite(int layer, float x, float y, float alpha, int resource, int flags);
 /* Shared tables nothing here reads. */
 #include "game/popup_tables.h"

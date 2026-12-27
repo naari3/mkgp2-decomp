@@ -437,7 +437,7 @@ clCGameMR::clCGameMR() {
     prevPos.y = 0.0f;
     prevPos.z = 0.0f;
     if ((suikaBall = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
-        suikaBall->SetPos(1950.6f, (-195.0f), 539.1f);
+        suikaBall->SetPos(1950.6f, -195.0f, 539.1f);
         AddBallToCamera(g_raceCamera);
         if (courseData != 0) {
             suikaBall->SetParams(courseData->inner, courseData->outer, courseData->restitution, courseData->gravity, courseData->airDrag, courseData->groundDrag);
@@ -445,7 +445,7 @@ clCGameMR::clCGameMR() {
     }
     sea = new clSea;
     ripple = new clRipple;
-    goalLine = new GoalSegment((-150.37912f), (-195.0f), 752.06f, (-184.21106f), (-195.0f), 842.5418f);
+    goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
     slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];

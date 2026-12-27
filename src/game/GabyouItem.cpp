@@ -77,15 +77,15 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     Vec3_Copy(&effect->pos,&item->position);
     GetSpawnPosition(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
     if(kind==0) {
-        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat((-90.0f),(-30.0f)));
-        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat((-180.0f),180.0f));
+        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
+        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
     } else if(kind==1) {
         GetSpawnPosition(&velocity,0.0f,0.0f,0.0f);
     } else if(kind==2) {
-        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat((-90.0f),(-30.0f)));
+        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
         Vec2_RotateY(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(90.0f,270.0f)+angle));
     } else {
-        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat((-180.0f),180.0f));
+        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
         Vec2_RotateX(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(30.0f,90.0f)+item->rotation.x));
         Vec2_RotateY(&velocity,&velocity,item->rotation.y);
     }
@@ -251,13 +251,13 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     }
     if (!context->target) {
         if ((int)item->mode != 8)
-            item->velocity.y += (-0.1f);
+            item->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0) != 0) {
             item->position.y += height - context->u14.groundY;
             context->u14.groundY = height;
         }
     } else {
-        context->vel.y += (-0.1f);
+        context->vel.y += -0.1f;
         Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
         Mtx44_GetTranslation_RowMajor(&currentKartPosition, KartDriver_GetKartRootMtx(context->target));
         Vec3_Add_DestFirst(&item->position, &currentKartPosition, &context->anchor);
@@ -360,7 +360,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             if(context->timers[0]==0) ++item->subStep;
             break;
         case 2:
-            item->velocity.y+=(-0.05f);
+            item->velocity.y+=-0.05f;
             Item_HomingScanAndSteer(item,&item->rotation.y,1);
             break;
         }

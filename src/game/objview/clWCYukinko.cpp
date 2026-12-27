@@ -55,8 +55,6 @@ static const Obj987Position sLongPositions[4] = {
 };
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 
-extern "C" {
-}
 
 clWCYukinko::clWCYukinko() {
     int i;
@@ -133,7 +131,7 @@ static inline float NextDelay(Owner *o) {
 static inline YukinkoParticle *FindFree(Owner *o) {
     int i;
     for (i = 0; i < 60; i++) {
-        if ((-1.0f) == o->particles[i].alpha) return &o->particles[i];
+        if (-1.0f == o->particles[i].alpha) return &o->particles[i];
     }
     return 0;
 }
@@ -165,7 +163,7 @@ static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->velocity.z = 10.0f;
 }
 static inline void UpdateParticle(YukinkoParticle *p) {
-            if ((-1.0f) != p->alpha) {
+            if (-1.0f != p->alpha) {
                 p->pos.x += p->xAxis.x * p->velocity.x + p->yAxis.x * p->velocity.y + p->zAxis.x * p->velocity.z;
                 p->pos.y += p->xAxis.y * p->velocity.x + p->yAxis.y * p->velocity.y + p->zAxis.y * p->velocity.z;
                 p->pos.z += p->xAxis.z * p->velocity.x + p->yAxis.z * p->velocity.y + p->zAxis.z * p->velocity.z;
@@ -173,7 +171,7 @@ static inline void UpdateParticle(YukinkoParticle *p) {
                 p->velocity.z -= 0.2f;
                 if (p->velocity.z < 5.0f) {
                     p->alpha = 0.2f * p->velocity.z;
-                    if (p->velocity.z < 0.0f) p->alpha = (-1.0f);
+                    if (p->velocity.z < 0.0f) p->alpha = -1.0f;
                 }
             }
 }
@@ -185,7 +183,7 @@ void clWCYukinko::Update() {
     float nearestDist, distance;
     if (count != 0) {
         CObj_GetEyePosition(GetCourseScene3D(), &eye);
-        nearestDist = (-1.0f);
+        nearestDist = -1.0f;
         Vec3f nearest = {0.0f, 0.0f, 0.0f};
         for (i = 0; i < count; i++) {
             entry = &items[i];
@@ -221,7 +219,7 @@ static inline void DrawParticles(Owner *o, float (*view)[4], int& i) {
         Mtx m;
         for (i = 0; i < 60; i++) {
             p = &o->particles[i];
-            if ((-1.0f) != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
+            if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
                 PSMTXScale(m, p->scale, p->scale, p->scale);
                 PSMTXConcat(m, view, m);
                 m[0][3] = p->pos.x;

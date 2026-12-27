@@ -280,7 +280,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         texts[2].SetTexture(GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
     }
     if (isJapanese() == 1) {
-        texts[0].advance = (-4.0f);
+        texts[0].advance = -4.0f;
     }
     for (i = 0; i < 3; i++) {
         texts[i].color = 0xFFFFFF00;

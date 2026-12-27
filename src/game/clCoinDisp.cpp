@@ -44,7 +44,7 @@ clCoinDisp::clCoinDisp(int layer_)
     PreloadResource(0xB74);
     PreloadResource(0xB73);
     PreloadResource(0xBD4);
-    slide->Set((-220.0f), 0.0f, 7);
+    slide->Set(-220.0f, 0.0f, 7);
     zoom->Set(1.0f, 1.0f, 1);
     Tachometer_SetDisplaySpeedRef(slide->Value());
     if (g_gameMode == GAMEMODE_VS) {
@@ -157,7 +157,7 @@ void clCoinDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = STATE_SLIDE_OUT;
-            slide->Set(0.0f, (-220.0f), 7);
+            slide->Set(0.0f, -220.0f, 7);
         }
     }
     if (state >= STATE_HIDDEN) {

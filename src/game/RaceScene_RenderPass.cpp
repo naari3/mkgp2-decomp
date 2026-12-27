@@ -170,7 +170,7 @@ extern HudManager *g_raceHud;
 #include "game/PlayStats.h"
 #include "game/Debug.h"
 #include "game/Tachometer.h"
-long long OSGetTime(void);
+#include "game/os_time.h"
 #include "game/OSAlloc_Game.h"
 #include "game/CardReward.h"
 
@@ -181,7 +181,7 @@ Vec g_raceCamInterest;
 #include "game/clEzTop.h"
 
 #include "game/ItemShowcase.h"
-int rand(void); /* libc/stdlib.h gives the same code, but it pulls in libc/wchar.h, whose wchar_t typedef the port's clang rejects in C++ (tools/host_check.py) */
+#include "libc/stdlib.h"
 #include "game/PathManager.h"
 struct InputManager;
 #include "game/InputMgr.h"

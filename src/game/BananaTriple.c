@@ -147,7 +147,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaWork *state)
                 return;
             }
         }
-        state->delta.y += (-0.1f);
+        state->delta.y += -0.1f;
         Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.087266445f);
         break;
@@ -171,9 +171,9 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
-        if ((int)(unsigned char)item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
+        if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
         else state->timers[0] = 0;
-        if ((int)(unsigned char)item->mode == ITEM_REACT_ITEM_HIT) {
+        if (item->mode == ITEM_REACT_ITEM_HIT) {
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 6, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
         }
@@ -191,13 +191,13 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
     }
     if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
-    if ((int)(unsigned char)item->mode != ITEM_REACT_TIMEOUT) {
+    if (item->mode != ITEM_REACT_TIMEOUT) {
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
             item->position.y += height - state->u14.groundY;
             state->u14.groundY = height;
         }
-        item->velocity.y += (-0.1f);
-        if ((int)(unsigned char)item->mode == ITEM_REACT_ITEM_HIT)
+        item->velocity.y += -0.1f;
+        if (item->mode == ITEM_REACT_ITEM_HIT)
             item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.087266445f);
         else
             item->rotation.x = BuildOrientationFromYaw(0.087266445f + item->rotation.x);
@@ -477,9 +477,9 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             }
         } else {
             if (self->kind != ITEM_JUMBO_BANANA) {
-                result = Item_AdvanceFallingDrop(self, (-2.0f), &landed, &groundY);
+                result = Item_AdvanceFallingDrop(self, -2.0f, &landed, &groundY);
             } else {
-                result = Item_AdvanceFallingDrop(self, (-2.0f), &landed, &groundY);
+                result = Item_AdvanceFallingDrop(self, -2.0f, &landed, &groundY);
             }
             if (landed != 0) {
                 if (self->subStep == 2) {

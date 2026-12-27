@@ -5,8 +5,8 @@
  * EggItem_Tick_HeldAndHoming_3B3C / EggItem_Dispatch_3B3C (-Cpp_exceptions
  * on). Structural twin of the Taru/Shell item units.
  *
- * Master state (unsigned char)self->state: 0 init, 1 active, 2 hit, 3 free.
- * Hit type (unsigned char)self->mode: 0 rebound, 3 tether, 4/7 shatter, 5/9 ground drift.
+ * Master state self->state: 0 init, 1 active, 2 hit, 3 free.
+ * Hit type self->mode: 0 rebound, 3 tether, 4/7 shatter, 5/9 ground drift.
  * Work area sub = self->work (ItemWorkCommon; rollSeCh = SE 200 channel).
  */
 
@@ -99,7 +99,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if ((int)(unsigned char)self->mode != ITEM_REACT_TIMEOUT) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -186,7 +186,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                Item_DetachAndLaunch(self, 5.0f, (-0.17453289f), &sub->anchor);
+                Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;

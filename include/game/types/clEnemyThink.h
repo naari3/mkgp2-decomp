@@ -51,9 +51,9 @@ public:
     int cooldown;                         /* 0xA0 */
     float fa4;                            /* 0xA4: bounds scale */
     int category;                         /* 0xA8: item effect now shown */
-    int timer52, timer1B, timer23, timer1D, timer1C;   /* 0xAC */
-    int timer1A, timer22, timer55, timer75, speedTimer; /* 0xC0 */
-    int timer26, timer99, timer9A, timer8C, timer9B, timer9D; /* 0xD4 */
+    int highBeamTimer, nurunuruTimer, hansyaShieldTimer, heavyTimer, toumeiTimer;   /* 0xAC */
+    int kyuusyuuTimer, shieldTimer, rakugakiTimer, hanakusoTimer, speedTimer; /* 0xC0 */
+    int specialCoinTimer, starTimer, magnetTimer, uniboTimer, bananaTrainTimer, pumpTimer; /* 0xD4 */
     int itemTimer;                        /* 0xEC: EnemyParam_RollRandRange result; the item-use logic counts it down */
     int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (ThinkBoxCreate) */
 };

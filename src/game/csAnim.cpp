@@ -50,8 +50,8 @@ void clCSAnim::DrawTrack(int layer, int id) {
 } /* extern "C" */
 /* clCSAnim::update. C++ with exceptions on: the function has an extab entry. */
 static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
-    return ((unsigned char)(int)(255.0f * r) << 24) | ((unsigned char)(int)(255.0f * g) << 16) |
-           ((unsigned char)(int)(255.0f * b) << 8) | (unsigned char)(int)a;
+    return ((unsigned char)(255.0f * r) << 24) | ((unsigned char)(255.0f * g) << 16) |
+           ((unsigned char)(255.0f * b) << 8) | (unsigned char)(int)a;
 }
 
 void clCSAnim::update(float x, float y, float alpha) {

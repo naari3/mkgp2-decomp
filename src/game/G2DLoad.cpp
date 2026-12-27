@@ -708,17 +708,11 @@ void G2DSprite::SetScale(float sx, float sy) {
 
 void G2DSprite::SetRGBA(int r, int g, int b, int a) {
     unsigned int color = ((unsigned char)r << 24) | ((unsigned char)g << 16) | ((unsigned char)b << 8) | (unsigned char)a;
-    this->colors[0] = color;
-    this->colors[1] = color;
-    this->colors[2] = color;
-    this->colors[3] = color;
+    for (int k = 0; k < 4; k++) this->colors[k] = color;
 }
 
 void G2DSprite::SetColor(unsigned int color) {
-    this->colors[0] = color;
-    this->colors[1] = color;
-    this->colors[2] = color;
-    this->colors[3] = color;
+    for (int k = 0; k < 4; k++) this->colors[k] = color;
 }
 
 /* Blend mode 1 with the given GX source and destination factors (4, 1 is

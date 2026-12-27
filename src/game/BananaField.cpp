@@ -21,7 +21,7 @@ void BananaField::Render() {
     Object_SetJObjRotationZ(this->model, 0.0f);
     Object_SetColorAlphaOnly(this->model, 1.0f, 0);
     b = this->items;
-    yofs = (-5.0f);
+    yofs = -5.0f;
     for (; b < this->items + this->count; b++) {
         if (b->state == BANANA_IDLE) {
             Object_SetJObjPositionXYZ(this->model, b->pos.x, yofs + b->pos.y, b->pos.z);

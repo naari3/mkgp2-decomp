@@ -430,12 +430,7 @@ int Backup_ClearHiScores(void)
                         times[rank] = 599.999f;
                         if (rank < 10) {
                             HiScoreName *rec = &names[rank];
-                            rec->name[0] = 0;
-                            rec->name[1] = 0;
-                            rec->name[2] = 0;
-                            rec->name[3] = 0;
-                            rec->name[4] = 0;
-                            rec->name[5] = 0;
+                            for (int k = 0; k < 6; k++) rec->name[k] = 0;
                             for (c = 0; c < wcslen(g_defaultHiScoreNames[course]) && c < 5; c++) {
                                 rec->name[c] = g_defaultHiScoreNames[course][c];
                             }

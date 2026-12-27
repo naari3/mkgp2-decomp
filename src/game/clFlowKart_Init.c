@@ -180,12 +180,12 @@ clFlowKart::clFlowKart() {
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(1);
     }
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
     texture = new TextManager;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(g_characterKartTextureIndex[g_characterId] + 0x95, -1));
     TexMgr_SetPos(texture, 80.0f, 347.0f);
-    texture->advance = !isJapanese() ? (-2.0f) : (-2.5f);
+    texture->advance = !isJapanese() ? -2.0f : -2.5f;
     resource.resId = 0x1d5c;
     resource.scaleX = 0.7f;
     resource.scaleY = 0.7f;
@@ -205,7 +205,7 @@ clFlowKart::~clFlowKart() {
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(0);
     }
-    FlowTimer_Set((-1.0f));
+    FlowTimer_Set(-1.0f);
     Sprite_Destroy(sprites[0], 1);
     Sprite_Destroy(sprites[1], 1);
     Sprite_Destroy(sprites[2], 1);
@@ -406,7 +406,7 @@ int clFlowKart::HandleConfirm() {
         } else {
             result = FLOW_NAMCAM;
         }
-        timeLeft = (-1.0f);
+        timeLeft = -1.0f;
         PlayDecideSE();
     }
     FlowTimer_Set(timeLeft);

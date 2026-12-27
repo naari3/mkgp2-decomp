@@ -40,16 +40,16 @@ void AI_UpdateItemEffects(class clEnemyThink *self);
 }
 
 static inline void ResetEffects(clEnemyThink *self, int category) {
-    self->timer52 = 0;
-    self->timer1B = 0;
-    self->timer1D = 0;
-    self->timer1A = 0;
-    self->timer22 = 0;
+    self->highBeamTimer = 0;
+    self->nurunuruTimer = 0;
+    self->heavyTimer = 0;
+    self->kyuusyuuTimer = 0;
+    self->shieldTimer = 0;
     self->speedTimer = 0;
-    self->timer1C = 0;
-    self->timer55 = 0;
-    self->timer75 = 0;
-    self->timer23 = 0;
+    self->toumeiTimer = 0;
+    self->rakugakiTimer = 0;
+    self->hanakusoTimer = 0;
+    self->hansyaShieldTimer = 0;
     self->category = category;
 }
 
@@ -212,10 +212,10 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     maxSpeed = 0.0f;
     minSpeed = 0.0f;
     itemBoxHit = 0;
-    restoreTimer = 0; restoreItem = 0; cooldown = 0; timer22 = 0; timer52 = 0; speedTimer = 0;
+    restoreTimer = 0; restoreItem = 0; cooldown = 0; shieldTimer = 0; highBeamTimer = 0; speedTimer = 0;
     fa4 = 1.0f;
-    timer1B = 0; timer1D = 0; timer1A = 0; timer1C = 0;
-    timer26 = 0; timer99 = 0; timer9A = 0; timer8C = 0; timer9B = 0; timer9D = 0;
+    nurunuruTimer = 0; heavyTimer = 0; kyuusyuuTimer = 0; toumeiTimer = 0;
+    specialCoinTimer = 0; starTimer = 0; magnetTimer = 0; uniboTimer = 0; bananaTrainTimer = 0; pumpTimer = 0;
     category = -1; itemTimer = 0; hitTimer = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
     float m[16];
@@ -636,7 +636,7 @@ static inline void EffectTimer_Start(clEnemyThink *self, ItemEffectBus *bus, int
 
 /* Count an item effect's timer down; when it runs out, clear the effect
  * from the item bus and the tornado visuals. Each timer is named after its
- * item event id (timer52 for 0x52). */
+ * item event id (highBeamTimer for 0x52). */
 static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, int &timer, int id)
 {
     if (timer > 0) {
@@ -664,11 +664,11 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     }
     ((clEnemyItemDegu *)item.p)->SetItem(itemId, 0);
     SoundObj_PlaySE(audio.p, 9);
-    if (timer1A > 0) {
-        ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, 0x1A);
-        TornadoEffect_ApplyItemVisual_Primary(tornado.p, 0x1A);
+    if (kyuusyuuTimer > 0) {
+        ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, ITEM_KYUUSYUU_KINOKO);
+        TornadoEffect_ApplyItemVisual_Primary(tornado.p, ITEM_KYUUSYUU_KINOKO);
         category = -1;
-        timer1A = 0;
+        kyuusyuuTimer = 0;
     }
     return 1;
 }
@@ -707,39 +707,40 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
         switch (EnemyItemTable_GetEffectKind(EnemyItemTable_Get(), category)) {
         case 14:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer52, EnemyItemTable_GetDuration(catalog, category), 82);
+            EffectTimer_Start(self, bus, self->highBeamTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_HIGH_BEAM);
             break;
         case 15:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer1B, EnemyItemTable_GetDuration(catalog, category), 27);
+            EffectTimer_Start(self, bus, self->nurunuruTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_NURUNURU_KINOKO);
             break;
         case 16:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer23, EnemyItemTable_GetDuration(catalog, category), 35);
+            EffectTimer_Start(self, bus, self->hansyaShieldTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_HANSYA_SHIELD);
             break;
         case 17:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer1D, EnemyItemTable_GetDuration(catalog, category), 29);
+            EffectTimer_Start(self, bus, self->heavyTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_HEAVY_KINOKO);
             break;
         case 18:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer1C, EnemyItemTable_GetDuration(catalog, category), 28);
+            EffectTimer_Start(self, bus, self->toumeiTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_TOUMEI_KINOKO);
             break;
         case 19:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer1A, EnemyItemTable_GetDuration(catalog, category), 26);
+            EffectTimer_Start(self, bus, self->kyuusyuuTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_KYUUSYUU_KINOKO);
             break;
         case 20:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer22, EnemyItemTable_GetDuration(catalog, category), 34);
+            EffectTimer_Start(self, bus, self->shieldTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_SHIELD);
             break;
         case 21:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer55, EnemyItemTable_GetDuration(catalog, category), 85);
+            EffectTimer_Start(self, bus, self->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_RAKUGAKI_PEN);
             break;
         case 22:
             ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->timer55, EnemyItemTable_GetDuration(catalog, category), 117);
+            /* The pen's timer, as in the target: hanakusoTimer is never started. */
+            EffectTimer_Start(self, bus, self->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_HANAKUSO_BAKUDAN);
             break;
         case 23:
             ResetEffects(self, category);
@@ -747,58 +748,58 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
             break;
         case 1:
             ResetEffects(self, -1);
-            ItemEffectBus_ApplyItemConfirm(bus, 0x17);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 0x17, 1);
+            ItemEffectBus_ApplyItemConfirm(bus, ITEM_DASH_KINOKO);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_DASH_KINOKO, 1);
             self->run.p->SetItemHitMode(1);
             break;
         case 24:
             self->steering.p->ClearItem();
             self->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, 0x26);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 0x26, 1);
-            self->timer26 = 30;
+            ItemEffectBus_ApplyItemConfirm(bus, ITEM_SPECIAL_COIN_M);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_SPECIAL_COIN_M, 1);
+            self->specialCoinTimer = 30;
             break;
         case 25:
             self->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, 153);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 153, 1);
-            self->timer99 = 600;
+            ItemEffectBus_ApplyItemConfirm(bus, ITEM_SUPER_STAR);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_SUPER_STAR, 1);
+            self->starTimer = 600;
             break;
         case 26:
             self->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, 154);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 154, 1);
-            self->timer9A = 600;
+            ItemEffectBus_ApplyItemConfirm(bus, ITEM_MAGNET);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_MAGNET, 1);
+            self->magnetTimer = 600;
             break;
         case 27:
             self->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, 140);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 140, 1);
-            self->timer8C = 300;
+            ItemEffectBus_ApplyItemConfirm(bus, ITEM_UNIBO);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_UNIBO, 1);
+            self->uniboTimer = 300;
             break;
         case 28:
             self->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, 155);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 155, 1);
-            self->timer9B = 600;
+            ItemEffectBus_ApplyItemConfirm(bus, ITEM_BANANA_TRAIN);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_BANANA_TRAIN, 1);
+            self->bananaTrainTimer = 600;
             break;
         case 29:
             self->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, 157);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 157, 1);
-            self->timer9D = 600;
+            ItemEffectBus_ApplyItemConfirm(bus, ITEM_PUMP);
+            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, ITEM_PUMP, 1);
+            self->pumpTimer = 600;
             break;
         }
     }
-    EffectTimer_Expire(self, bus, self->timer52, 82);
-    EffectTimer_Expire(self, bus, self->timer1B, 27);
-    EffectTimer_Expire(self, bus, self->timer23, 35);
-    EffectTimer_Expire(self, bus, self->timer1D, 29);
-    EffectTimer_Expire(self, bus, self->timer1C, 28);
-    EffectTimer_Expire(self, bus, self->timer1A, 26);
-    EffectTimer_Expire(self, bus, self->timer22, 34);
-    EffectTimer_Expire(self, bus, self->timer55, 85);
-    EffectTimer_Expire(self, bus, self->timer75, 117);
+    EffectTimer_Expire(self, bus, self->highBeamTimer, ITEM_HIGH_BEAM);
+    EffectTimer_Expire(self, bus, self->nurunuruTimer, ITEM_NURUNURU_KINOKO);
+    EffectTimer_Expire(self, bus, self->hansyaShieldTimer, ITEM_HANSYA_SHIELD);
+    EffectTimer_Expire(self, bus, self->heavyTimer, ITEM_HEAVY_KINOKO);
+    EffectTimer_Expire(self, bus, self->toumeiTimer, ITEM_TOUMEI_KINOKO);
+    EffectTimer_Expire(self, bus, self->kyuusyuuTimer, ITEM_KYUUSYUU_KINOKO);
+    EffectTimer_Expire(self, bus, self->shieldTimer, ITEM_SHIELD);
+    EffectTimer_Expire(self, bus, self->rakugakiTimer, ITEM_RAKUGAKI_PEN);
+    EffectTimer_Expire(self, bus, self->hanakusoTimer, ITEM_HANAKUSO_BAKUDAN);
     if (self->speedTimer > 0) {
         --self->speedTimer;
         if (self->speedTimer > 0) self->fa4 = 2.0f;
@@ -808,12 +809,12 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
         }
         self->run.p->SetScale(self->fa4);
     }
-    EffectTimer_Expire(self, bus, self->timer26, 38);
-    EffectTimer_Expire(self, bus, self->timer99, 153);
-    EffectTimer_Expire(self, bus, self->timer9A, 154);
-    EffectTimer_Expire(self, bus, self->timer8C, 140);
-    EffectTimer_Expire(self, bus, self->timer9B, 155);
-    EffectTimer_Expire(self, bus, self->timer9D, 157);
+    EffectTimer_Expire(self, bus, self->specialCoinTimer, ITEM_SPECIAL_COIN_M);
+    EffectTimer_Expire(self, bus, self->starTimer, ITEM_SUPER_STAR);
+    EffectTimer_Expire(self, bus, self->magnetTimer, ITEM_MAGNET);
+    EffectTimer_Expire(self, bus, self->uniboTimer, ITEM_UNIBO);
+    EffectTimer_Expire(self, bus, self->bananaTrainTimer, ITEM_BANANA_TRAIN);
+    EffectTimer_Expire(self, bus, self->pumpTimer, ITEM_PUMP);
 }
 
 /* 0x801E5A84: the key function; the class data come out here */

@@ -33,7 +33,7 @@ static inline void FKDrawText(KartInfoPanel *self,KartInfoLabel *part,unsigned c
     t.SetTexture(s);
     t.SetPos(x,y);
     unsigned char a=(int)(255.0f*self->alpha);
-    t.advance=(-1.0f);
+    t.advance=-1.0f;
     t.color=(r<<24)|(g<<16)|(b<<8)|a;
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
@@ -45,7 +45,7 @@ static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
     t.SetTexture(s);
     t.SetPos(x,y);
     int a=(int)(255.0f*self->alpha);
-    t.advance=(-1.0f);
+    t.advance=-1.0f;
     t.color = 0xFFFFFF00 | (a & 0xFF);
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }

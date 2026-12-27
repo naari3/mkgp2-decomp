@@ -203,9 +203,6 @@ void HudManager::DrawAll() {
 
 #include "game/RacePopups.h"
 #include "game/clRaceCountNum.h"
-extern "C" {
-
-}
 
 void HudManager::FrameUpdate()
 {

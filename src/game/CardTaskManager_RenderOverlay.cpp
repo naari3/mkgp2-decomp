@@ -112,8 +112,6 @@ extern const char g_printerExecModeErrorMsg[] = "error exec mode %d\n";
 #include "game/types/CardTaskEntry.h"
 #include "game/types/CardTaskManager.h"
 #include "game/types/CardTaskFactory.h"
-extern "C" {
-}
 /* One header per nsWakeup task class: states inline in the class body (the
  * compiler's pointer-to-member constants for them are this unit's .data from
  * 803FE5C0), virtuals inline after it. Built with -inline deferred and

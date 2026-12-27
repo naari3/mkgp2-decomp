@@ -74,7 +74,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = ITEMHIT_OFF;
         self->sprite.castShadow = 1;
         Item_SpawnGroundExplosionAndFX(self);
-        speed = (g_ccClass == CCCLASS_50) ? 3e+01f : 4e+01f;
+        speed = (g_ccClass == CCCLASS_50) ? 30.0f : 40.0f;
         mag = 1.0f / Vec3_Magnitude_Wrapper(&self->velocity);
         Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
         self->sprite.animated = 1;

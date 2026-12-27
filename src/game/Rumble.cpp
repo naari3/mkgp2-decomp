@@ -51,8 +51,6 @@ void SetRumbleOutput(unsigned int ch, bool on) {
 
 }
 
-extern "C" {
-}
 static inline void RumbleApply(RumbleState *r) {
     if (r->useJvs) {
         clButtonLamp_GetInstance()->SetLamp0(r->out[0]);

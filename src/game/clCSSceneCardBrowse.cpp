@@ -600,8 +600,8 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
                 Draw2D_SpriteAlpha(layer, colX - 92.0f, 4.0f + lineY, alpha, 0x670, 0);
             }
         }
-        float iconY = (-4.0f) + lineY;
-        float markY = (-9.0f) + lineY;
+        float iconY = -4.0f + lineY;
+        float markY = -9.0f + lineY;
         for (int j = 0; j < 4; j++) {
             if (i == 5 && !allSet) {
                 Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + 0x65A, 0);
@@ -800,7 +800,12 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
         }
         if (this->toggleEnabled) {
             UiSE_CursorMove();
-            /* stored as a bool (the code tests the bool result, not the byte) */
+            /* fakematch (cast): stored through a bool lvalue (the code tests
+             * the bool result, not the byte).
+             * natural: `camera = !camera;` on the unsigned char member, or a
+             * bool member. 12-27, lane 2: the plain toggle, `^= 1`, `?:`,
+             * `== 0` and bool casts on either side all change this function;
+             * a bool member changes the constructor's copy instead. */
             *(bool *)&this->camera = !this->camera;
             this->player->camera = this->camera;
         }
@@ -945,7 +950,7 @@ void clCSSceneCardBrowse::Update()
         t = timer / 15.0f;
         DrawPage(this, nextPage, 1, 0.0f, 0.0f, t);
         Draw2D_Sprite(1, 318.0f - 640.0f * t, 262.0f, 0x63f, 0);
-        DrawPage(this, page, 2, (-640.0f) * t, 0.0f, 1.0f);
+        DrawPage(this, page, 2, -640.0f * t, 0.0f, 1.0f);
         if (timer >= 15.0f) {
             page = nextPage;
             state = STATE_BROWSE;

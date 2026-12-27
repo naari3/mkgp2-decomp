@@ -1,6 +1,5 @@
 #include "game/FlashFx_rescue.h"
 
-/* ---- FlashFx.cpp ---- */
 
 void FlashFx::Restart() {
     speed = 0.0f;
@@ -46,7 +45,6 @@ void FlashFx::Draw() {
     }
 }
 
-/* ---- FlashFx_nm1.cpp ---- */
 
 void FlashFx::Update() {
     if (state == 0 && !ring.p->IsPlaying()) {
@@ -82,7 +80,6 @@ extern "C" void FlashFx_Destroy(void) {
     }
 }
 
-/* ---- FlashFx_m1.cpp ---- */
 
 extern "C" FlashFx *FlashFx_GetInstance(void) {
     if (g_flashFx == 0) {

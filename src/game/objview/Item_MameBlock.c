@@ -93,7 +93,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
         state->timers[0] = 10;
         self->step++;
     case ITEM_STEP_RUN:
-        self->velocity.y += (-0.1f);
+        self->velocity.y += -0.1f;
         Item_DecayVelocityScalar(self, 2.0f);
         if (state->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;

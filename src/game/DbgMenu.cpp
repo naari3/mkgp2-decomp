@@ -290,9 +290,6 @@ extern DbgModel *g_drawManager;
 }
 
 
-extern "C" {
-}
-
 static inline void SceneBase_Init(void *p)
 {
     ((SceneHdr *)p)->vt = __vt__13clHidaka_base;
@@ -1276,7 +1273,7 @@ void clHidaka_test02::UpdateCamera()
             Vec3 v;
             OrbitOffset(&v, this, 3.0f * this->zoomP);
             Vec3_Add_DestFirst(&this->pos, &this->pos, &v);
-            OrbitOffset(&v, this, (-3.0f) * this->zoomN);
+            OrbitOffset(&v, this, -3.0f * this->zoomN);
             Vec3_Add_DestFirst(&this->pos, &this->pos, &v);
             changed = 1;
         }
