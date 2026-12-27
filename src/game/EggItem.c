@@ -27,7 +27,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
 
-extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
+#include "game/DrawEffectCallbacks.h"
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #include "game/SoundMgr_SE.h"
@@ -286,7 +286,7 @@ void EggItem_Tick_HeldAndHoming_38(ItemObject *self, ItemWorkCommon *sub)
                 if (sub->timers[1] == 0) {
                     burstVel = self->velocity;
                     burstPos = self->position;
-                    DrawEffect_ItemHitOriented_Spawn((float *)&burstPos, (float *)&burstVel, 3);
+                    DrawEffect_ItemHitOriented_Spawn(&burstPos, &burstVel, 3);
                     sub->timers[1] = 3;
                 }
                 self->velocity.y *= -0.1f;

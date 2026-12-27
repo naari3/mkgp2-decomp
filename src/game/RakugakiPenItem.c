@@ -320,7 +320,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     else item->sprite.animated = 1;
 }
 
-int ItemAlias_HitRemapLookup(int srcId);
+int ItemAlias_HitRemapLookup(int srcId); /* defined short; read as short (ItemAlias.h) the code changes */
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (Item.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
