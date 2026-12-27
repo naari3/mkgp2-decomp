@@ -13551,3 +13551,11 @@ the steering and the accelerator the wrong way round. Swapping the two
 names, declarations left in place, changed the code; renaming them to
 steering / pedal kept it identical. When a name-only fix of locals moves
 registers, try other names before giving up.
+
+An anonymous enum (`enum { STATE_DONE = 9 };`) gets an @N name from MWCC,
+so adding one shifts every later @ label of the unit and the extab /
+data keys no longer match (main.dol fails until at_label_remap moves
+them). Give the enum a name (`enum PageState { ... }`): a named enum
+takes no @ number. If a failed build already ran chk.sh's apply, restore
+tools/extab_user_renames.json and take the snapshot again on the
+unedited file before applying.
