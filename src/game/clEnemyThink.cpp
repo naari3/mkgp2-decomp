@@ -717,7 +717,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
         return 0;
     }
     ((clEnemyItemDegu *)item.p)->SetItem(itemId, 0);
-    SoundObj_PlaySE(audio.p, 9);
+    KartAudioChannel_PlayVoice(audio.p, 9);
     if (kyuusyuuTimer > 0) {
         ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, ITEM_KYUUSYUU_KINOKO);
         TornadoEffect_ApplyItemVisual_Primary(tornado.p, ITEM_KYUUSYUU_KINOKO);

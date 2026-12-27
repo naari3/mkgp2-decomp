@@ -880,7 +880,7 @@ clCGameKP::clCGameKP() {
     TornadoEffect_ResetTireStrength(tornado, 0.0f, 1.0f);
     TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
-    KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
+    KartAudioChannel_StopEngineSE(audio, 1);
     rival = new KartPreview(g_characterId, kartMtx);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
@@ -948,7 +948,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     SetPlayerCarObject(0);
     delete driver;
     delete tornado;
-    AudioChannel_DtorWithSeStop(audio, 1);
+    KartAudioChannel_Dtor(audio, 1);
     delete rival;
     delete cmd;
     g_raceCamera = 0;
@@ -1395,7 +1395,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (hit == 1 || hit == 2) {
                         koopa->reqState = BossKoopa::KOOPA_DAMAGE_R;
                     }
-                    SoundObj_PlaySE(audio, 0xB);
+                    KartAudioChannel_PlayVoice(audio, 0xB);
                     rival->AnimShellHit();
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
@@ -1411,7 +1411,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             if (!busy && cmd->GetDetectedFlag()) {
                 jumpT = 0.0f;
                 TornadoEffect_SuppressTireEffect(tornado);
-                SoundObj_PlaySE_Direct(audio, 0x56);
+                KartAudioChannel_PlaySE(audio, 0x56);
                 rival->AnimJump();
                 busy = 1;
             }
@@ -1433,7 +1433,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (lane != laneTarget) {
                         shellSet->UpdateAim(s_laneTargets + laneTarget * 3);
                         TornadoEffect_SuppressTireEffect(tornado);
-                        SoundObj_PlaySE_Direct(audio, 0x56);
+                        KartAudioChannel_PlaySE(audio, 0x56);
                         rival->AnimJump();
                     }
                 }
@@ -1447,7 +1447,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             if (30.0f == jumpT) {
                 TornadoEffect_ResumeTireEffect(tornado, 0.5f);
-                SoundObj_PlaySE_Direct(audio, 0x57);
+                KartAudioChannel_PlaySE(audio, 0x57);
             } else if (jumpT > 35.0f) {
                 jumpT = -1.0f;
             }
@@ -1463,7 +1463,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             if (15.0f == laneT) {
                 TornadoEffect_ResumeTireEffect(tornado, 0.2f);
-                SoundObj_PlaySE_Direct(audio, 0x57);
+                KartAudioChannel_PlaySE(audio, 0x57);
             } else if (laneT > 20.0f) {
                 lane = laneTarget;
             }
@@ -1497,7 +1497,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
             ItemEffectBus_ApplyItemEventSet(driver->itemBus, 0x5F, 1);
             TornadoEffect_ApplyItemVisual_Secondary(tornado, 0x5F, 1);
-            SoundObj_PlaySE(audio, 0xC);
+            KartAudioChannel_PlayVoice(audio, 0xC);
             rival->AnimFireballHit();
             this->hitT = 0.0f;
         }
@@ -1513,7 +1513,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         }
         RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
-        SoundVolumePan_Update(audio);
+        KartAudioChannel_Update(audio);
         rival->Update(-steer);
         ItemEffectBus_TickTornadoCooldown(driver->itemBus);
 

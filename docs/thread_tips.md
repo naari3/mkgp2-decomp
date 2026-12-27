@@ -5778,7 +5778,7 @@ Object_DtorWithGXSync (clNormal3D.cpp), TerrainStepper_Dtor (StrPcb_988.c),
 Vec3c_Dtor (StrPcb.c), PathParticipantArray_Dtor (PathManager.cpp),
 PathCursor_Free / _InitFromPath (PathCursor.c), CourseEnvironment_Ctor /
 _Dtor, Quat_Dtor (car.cpp), KartEffectFadeTransit_Init /
-_Dtor, AudioChannel_DtorWithSeStop / KartAudioChannel_Init, ItemSelect_Init
+_Dtor, KartAudioChannel_Dtor / KartAudioChannel_Init, ItemSelect_Init
 (takes the vtable as a parameter now), PlayCamera_Dtor (ShadowBillboard.c),
 GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h
 inside a C region: with the class of types/GXChannel.h in its place
@@ -8437,7 +8437,7 @@ unit alone, keep it when every section hash is the same":
   shared by eight sites is one inline function expanded eight times:
   `KartAudio_Play(self, se)` (play, then the positional copy with
   `Vec3 pos = { 0.0f, 0.0f, 0.0f };`). The out-of-line
-  SoundObj_PlaySE_Direct is that inline's body. The three macros, the
+  KartAudioChannel_PlaySE is that inline's body. The three macros, the
   named constant and the `SoundSource` view of the matrix at those sites
   are gone.
 - Arguments are evaluated before the inline's tests: the id has to be
@@ -8445,7 +8445,7 @@ unit alone, keep it when every section hash is the same":
   ready-made (the `or` then comes before the muted test).
 - Stack slots tell the nesting depth. Locals of first-level inlines come
   first, in call order; a local of an inline inside an inline comes after
-  all of them, wherever its call stands in the text. SoundVolumePan_Update:
+  all of them, wherever its call stands in the text. KartAudioChannel_Update:
   three plays (0x38, 0x2C, 0x20), the skid follow block (0x14) and last
   the play inside KAC_PlaySkid, although it is called before the follow
   block. So the follow block is an inline too (`KartAudio_FollowSource`,
@@ -11970,7 +11970,7 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
 - ClSound stays C: as C++ eight functions with an early `return 1;` before an inline slot search (ClSound_Stop, _FadeOut, ...) set up the stack frame before the test instead of after it.
 - `#pragma cplusplus off` regions in .cpp units: KartMovement.cpp (8) and clFlow.cpp (6) compile to the same bytes as C++ inside `extern "C" { }`. clRBBubble.cpp's one region does not (clRBBubble::Update changes), so it stays.
 - A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
-- Stay C: Item_MameBlock and DListUtil. KartAudioChannel (lane 2, 12-24): as C++ the copies of the kKartAudioZeroPos Vec3 come out as float loads where the target has lwz/stw (SoundObj_PlaySE_Direct and others), besides the const data turning local, so its constructor and destructor stay C functions.
+- Stay C: Item_MameBlock and DListUtil. KartAudioChannel (lane 2, 12-24): as C++ the copies of the kKartAudioZeroPos Vec3 come out as float loads where the target has lwz/stw (KartAudioChannel_PlaySE and others), besides the const data turning local, so its constructor and destructor stay C functions.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
 
 ## Own declarations left beside an owner header, and why (lane 1, 12-23)
@@ -13294,10 +13294,10 @@ its own functions. In reverse order with `-inline deferred,auto` the object is
 the same, and every copy becomes a call of the real function:
 
 - `KAC_PlaySkid` was `KartAudioChannel_PlayJumpSE(self, 2)`,
-- `KartAudio_PlayVoice` was `SoundObj_PlaySE(self, ofs)`; its `isJapanese()`
+- `KartAudio_PlayVoice` was `KartAudioChannel_PlayVoice(self, ofs)`; its `isJapanese()`
   call with an unused result is what is left of the callee's `ofs == 0` test,
-- the two `if (skidState != -1) stop` blocks were `KartAudioChannel_StopSE8a`,
-- `KartAudio_Play` was `SoundObj_PlaySE_Direct`.
+- the two `if (skidState != -1) stop` blocks were `KartAudioChannel_StopSkidSE`,
+- `KartAudio_Play` was `KartAudioChannel_PlaySE`.
 
 Signs in the source: a comment on "a second level of inlining", a call whose
 result is thrown away, a static inline equal to a function of the same file.

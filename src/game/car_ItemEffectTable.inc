@@ -601,7 +601,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     if (stats) {
         TitleStats_IncTotalRaces(stats, owner->kartSlot);
     }
-    SoundObj_PlaySE_Direct(owner->audio.get(), 0x56);
+    KartAudioChannel_PlaySE(owner->audio.get(), 0x56);
     return 1;
 }
 
@@ -677,8 +677,8 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
         return desc->itemId;
     }
     if (owner->stateBlock->guard.get()->IsActive() != 1) {
-        SoundObj_PlaySE(owner->audio.get(), 5);
-        SoundObj_PlaySE_Direct(owner->audio.get(), 0x55);
+        KartAudioChannel_PlayVoice(owner->audio.get(), 5);
+        KartAudioChannel_PlaySE(owner->audio.get(), 0x55);
         owner->fade.get()->Apply(5, 3.0f);
         owner->boosting = 1;
         owner->engineVolume = 0.858f;
@@ -723,7 +723,7 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
             if (stats != 0) {
                 TitleStats_IncTotalRaces(stats, owner->kartSlot);
             }
-            SoundObj_PlaySE_Direct(owner->audio.get(), 0x56);
+            KartAudioChannel_PlaySE(owner->audio.get(), 0x56);
         }
     }
     return desc->itemId;
