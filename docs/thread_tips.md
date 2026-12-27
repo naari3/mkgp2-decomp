@@ -8972,6 +8972,12 @@ A look at every `#pragma` in src/game that has no fakematch mark above it.
 
 ## The order of class tables at the end of a unit (clEzMenu, 12-24 15:50Z, fable thread)
 
+SOLVED 12-27 20:10Z: clEzMenu's table is 0x18 long. The three words behind it
+that were declared as pure slots are the dropped clCounterInterface table,
+which mwld fills with zeros in place, so the order MWCC gives was right all
+along and tools/data_order.json is gone. What follows is kept for its
+measurements.
+
 UPDATE 12-25 17:30Z: the unit is built with `-inline deferred` and its source
 runs the other way round (constructor first, the PMF table's functions
 last). With that, extab, .rodata, .sdata, .sdata2 and .data come out in the

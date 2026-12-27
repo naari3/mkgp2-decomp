@@ -55,6 +55,7 @@ FAKEMATCH_KINDS = [
 # Tables that move code or data after the compiler ran (tools/reorder_*.py).
 # text and data order are fakematches; the extab table repairs the order of
 # hand-written exception tables and is counted apart.
+# text and data: empty since 12-27, the tools are gone; the history keeps their counts
 ORDER_TABLES = {'text': 'tools/text_order.json', 'data': 'tools/data_order.json', 'extab': 'tools/extab_order.json'}
 SCHEMA = 3      # raise when a number is added: `backfill` then measures each past day again
 TYPEDEF = re.compile(r'^(?:typedef\s+)?(struct|union|class)\s+([A-Za-z_]\w*)\s*(?::[^{;]*)?\{', re.M)

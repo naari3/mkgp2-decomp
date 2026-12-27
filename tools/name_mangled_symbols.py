@@ -25,7 +25,7 @@ for k,v in pairs:
         line=',\n    "%s": "%s"\n'%(k,v); assert s.count(line)==1,k; s=s.replace(line,'\n')
     else: s=s.replace(line,'')
 json.loads(s); open(p,'w').write(s)
-files=['config/GNLJ82/symbols.txt','tools/data_names_manual.tsv','tools/data_names_map.tsv','tools/extab_order.json','tools/data_order.json','docs/notes/rtti_classes.tsv']
+files=['config/GNLJ82/symbols.txt','tools/data_names_manual.tsv','tools/data_names_map.tsv','tools/extab_order.json','docs/notes/rtti_classes.tsv']
 for f in files:
     t=open(f).read()
     for k,v in pairs:

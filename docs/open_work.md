@@ -714,8 +714,7 @@ comment (restoration.py FAKEMATCH_KINDS, first hit wins):
 By area: src/game 119, include 12, triforce 9, sysdolphin 2, thp 2, dolphin 1.
 Most marks: car.cpp 12, clEnemyRunInterface 6, clEnemyThink 5,
 KartMovement 5, clEzNamCam2 4, miyazakishare 4, acsocket 4.
-Not in the 145: tools/data_order.json (clMnPopup, clEzMenu; 6 entries). Pages lists it apart.
-tools/text_order.json and tools/extab_order.json are empty since 12-25.
+tools/data_order.json and tools/text_order.json are gone since 12-27, tools/extab_order.json is empty since 12-25.
 
 The count was 122 at 04:52Z and has gone up, not down, during 12-23:
 pragmas that used to carry no comment got one (amsrv, amnet, THPDec,
@@ -733,7 +732,6 @@ order its first function was generated (thread_tips "car.cpp under -sym on").
 
 | Unit | What is declared | Entries |
 |---|---|---|
-| clEzMenu.cpp | data_order .data | 3 |
 | clResultType00, clResultType01, clResultType02, resultscene, clGame.cpp | StrippedHeaderFunction stand-in (thunk / static initializer placement) | 5 units |
 
 ## Pool order above 0x801D0000 (lane 1, 12-23; checked 12-27, lane 3)

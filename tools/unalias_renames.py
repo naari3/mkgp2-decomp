@@ -126,7 +126,7 @@ def main():
                  if f.endswith(".json")]
         used = subprocess.run(["grep", "-rowhFf", pat_file, "--exclude=data_names_map.tsv",
                                "--exclude=extab_user_renames.json", "--exclude=extab_order.json",
-                               "--exclude=data_order.json", *dirs],
+                               *dirs],
                               cwd=ROOT, capture_output=True, text=True).stdout.split()
         os.remove(pat_file)
         for u in set(used):
@@ -157,7 +157,7 @@ def main():
         out.append(l)
     open(SYMS, "w").write("\n".join(out))
     # The order lists name the symbols too.
-    for f in ("tools/extab_order.json", "tools/data_order.json"):
+    for f in ("tools/extab_order.json",):
         fp = os.path.join(ROOT, f)
         s = open(fp).read()
         s2 = re.sub(r'"([^"]+)"', lambda m: '"%s"' % plan[m.group(1)][1] if m.group(1) in plan else m.group(0), s)

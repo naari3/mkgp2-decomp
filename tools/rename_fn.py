@@ -59,7 +59,7 @@ def main():
     files = subprocess.check_output(
         ['git', 'grep', '-lwE', '|'.join(map(re.escape, m)), '--', 'src', 'include',
          'config/GNLJ82/symbols.txt', 'tools/extab_user_renames.json',
-         'tools/extab_order.json', 'tools/text_order.json'], cwd=ROOT, text=True).split('\n')
+         'tools/extab_order.json'], cwd=ROOT, text=True).split('\n')
     total = 0
     for f in filter(None, files):
         p = os.path.join(ROOT, f)
