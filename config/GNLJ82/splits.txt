@@ -244,6 +244,7 @@ game/LakituStart.cpp:
 	.rodata     start:0x802E9EB8 end:0x802E9F7C
 	.data       start:0x803F5910 end:0x803F5928
 	.sdata      start:0x806CEDB8 end:0x806CEDD8
+	.sbss       start:0x806D1050 end:0x806D1058
 	.sdata2     start:0x806D2510 end:0x806D2540
 
 game/KartItem.cpp:
@@ -270,12 +271,14 @@ game/CourseEnvironment.cpp:
 	.rodata     start:0x802EAF10 end:0x802EB4DC
 	.data       start:0x803F5CE8 end:0x803F74A8
 	.sdata      start:0x806CEDF0 end:0x806CEDF8
+	.sbss       start:0x806D1060 end:0x806D1068
 	.sdata2     start:0x806D2680 end:0x806D26B8
 
-game/YamanaScene_Create.c:
+game/YamanaScene_Create.cpp:
 	extab       start:0x80006848 end:0x80006850
 	extabindex  start:0x800200D8 end:0x800200E4
 	.text       start:0x8004893C end:0x8004895C
+	.sbss       start:0x806D1068 end:0x806D1070
 
 game/NamCam.c:
 	extab       start:0x80006850 end:0x80006888

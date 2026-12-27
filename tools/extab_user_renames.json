@@ -12859,6 +12859,7 @@
     "@365": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
+    "ms_instance__30teSingleton<15clShadowManager>": "g_shadowAreaMgr",
     "ShowJObj__10clNormal3DFP8HSD_JObjUi": "JObj_Show",
     "SetAnimLoop__10clNormal3DFfP10clNormal3Dfff": "clNormal3D_SetAnimLoop",
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
@@ -15751,7 +15752,8 @@
     "@9": "@etb_80005CA8",
     "@10": "@eti_8001F8F8"
   },
-  "src/game/YamanaScene_Create.c": {
+  "src/game/YamanaScene_Create.cpp": {
+    "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "@5": "@etb_80006848",
     "@6": "@eti_800200D8"
   },
