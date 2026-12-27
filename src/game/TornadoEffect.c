@@ -96,7 +96,8 @@ void TornadoEffect_RenderCallback(void *e);
  * names: this part of the file is C and cannot call the members. */
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
-extern unsigned int TornadoEffect_bss_806D10A8;
+/* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
+extern unsigned int g_tornadoSecondaryVisualCount;
 extern struct clDrawManager *g_drawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
 extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *fx, int on);
@@ -275,12 +276,12 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
         break;
     case ITEM_HEAVY_KINOKO:
         r2 = 9;
-        TornadoEffect_bss_806D10A8++;
+        g_tornadoSecondaryVisualCount++;
         break;
     case ITEM_TOUMEI_KINOKO:
     case ITEM_REIKONKA:
         r2 = 10;
-        TornadoEffect_bss_806D10A8++;
+        g_tornadoSecondaryVisualCount++;
         break;
     }
     if (r != 0) {
@@ -349,12 +350,12 @@ void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
         break;
     case ITEM_HEAVY_KINOKO:
         r2 = 9;
-        TornadoEffect_bss_806D10A8++;
+        g_tornadoSecondaryVisualCount++;
         break;
     case ITEM_TOUMEI_KINOKO:
     case ITEM_REIKONKA:
         r2 = 10;
-        TornadoEffect_bss_806D10A8++;
+        g_tornadoSecondaryVisualCount++;
         break;
     }
     if (r != 0) {
@@ -1147,4 +1148,4 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, 
 /* .sbss 0x806D10A8..0x806D10B0, last definition first (C unit). The draw
  * manager pointer stands in this file's data, 4 bytes behind the counter. */
 struct clDrawManager *g_drawManager;
-unsigned int TornadoEffect_bss_806D10A8;
+unsigned int g_tornadoSecondaryVisualCount;
