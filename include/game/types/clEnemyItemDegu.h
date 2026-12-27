@@ -12,7 +12,7 @@ public:
     virtual int IsEnabled();
     clEnemyItemDegu(KartDriver *, TornadoEffect *, int, int);
     int GetItemType();
-    unsigned int HasItem();
+    bool HasItem();
     unsigned int GetEffectCategory();
     void Cancel();
     void SetItem(int, unsigned char);

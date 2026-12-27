@@ -3649,3 +3649,58 @@ headers still declare them for the C units; C++ code calls the members.
 | RenderObj_ItemStateMachine | KartDriver::ItemStateMachine |
 | RenderObj_ItemStateMachine_Timed | KartDriver::ItemStateMachine_Timed |
 | KartDriver_Init | KartDriver::InitModels |
+
+### PathCursor (src/game/PathCursor.cpp)
+
+| C name | Member |
+|---|---|
+| PathManager_HasPathLoaded | PathCursor::HasPathLoaded |
+| PathIndex_AdvanceCircular | PathCursor::AdvanceIndex |
+| Path_GetCurrentIndex | PathCursor::GetCurrentIndex |
+| Path_GetTotalCount | PathCursor::GetTotalCount |
+| Path_GetWaypointPtr | PathCursor::GetWaypointPtr |
+| PathCursor_SetIndex | PathCursor::SetIndex |
+| Waypoint_Advance | PathCursor::Advance |
+| Waypoint_FindBestAhead | PathCursor::FindBestAhead |
+| Waypoint_FindNearest | PathCursor::FindNearest |
+
+### clDrawManager (src/game/clDrawManager.cpp)
+
+| C name | Member |
+|---|---|
+| clDrawMan_AddSorted_DepthRange | clDrawManager::AddSorted_DepthRange |
+| clDrawMan_AddSorted_NoDepthBias | clDrawManager::AddSorted_NoDepthBias |
+| clDrawMan_AddSorted | clDrawManager::AddSorted |
+| clDrawMan_SetMaxClipZ | clDrawManager::SetMaxClipZ |
+| clDrawMan_Buckets_Dispatch | clDrawManager::Dispatch |
+| clDrawMan_Buckets_Reset | clDrawManager::ResetBuckets |
+
+### clEnemyThink (src/game/clEnemyThink.cpp)
+
+| C name | Member |
+|---|---|
+| KartController_TimedUpdate | clEnemyThink::TimedUpdate |
+| KartController_Update | clEnemyThink::Update |
+| AI_Render | clEnemyThink::Render |
+| AI_PickRunChance | clEnemyThink::PickRunChance |
+| AI_GetPathId | clEnemyThink::GetPathId |
+| AI_GetDriver | clEnemyThink::GetDriver |
+| AI_GetCollidedObject | clEnemyThink::GetCollidedObject |
+| AI_HasItemBoxHit | clEnemyThink::HasItemBoxHit |
+| AI_HasItem | clEnemyThink::HasItem |
+| AI_GetPosition | clEnemyThink::GetPosition |
+| AI_GetYaw | clEnemyThink::GetYaw |
+| AI_GetYawF | clEnemyThink::GetYawF |
+| AI_GetMatrixYaw | clEnemyThink::GetMatrixYaw |
+| AI_SetAvoidance | clEnemyThink::SetAvoidance |
+| KartController_SetTargetSpeed | clEnemyThink::SetTargetSpeed |
+| AI_SetItemBoxHit | clEnemyThink::SetItemBoxHit |
+| AI_SetItemRestore | clEnemyThink::SetItemRestore |
+| AI_SetItemTarget | clEnemyThink::SetItemTarget |
+| AI_SetPosition | clEnemyThink::SetPosition |
+| AI_SetYaw | clEnemyThink::SetYaw |
+| AI_SetMatrixYaw | clEnemyThink::SetMatrixYaw |
+| AI_IsItemIdle | clEnemyThink::IsItemIdle |
+| AI_UpdateItemEffects | clEnemyThink::UpdateItemEffects |
+
+RivalWaypoint was a second copy of Waypoint (types/PathCursor.h) and is gone.

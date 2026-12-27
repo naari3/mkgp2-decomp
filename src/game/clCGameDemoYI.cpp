@@ -6,6 +6,7 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/types/clDrawManager.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -150,7 +151,7 @@ int clCGameDemoYI::Update() {
 
 void clCGameDemoYI::Draw() {
     if (scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         LineBuffer buf = *CObj_GetFrustum(scene);

@@ -124,7 +124,7 @@ void clEnemyItemDegu::Cancel() {
 
 unsigned int clEnemyItemDegu::GetEffectCategory() { return grantedItem; }
 
-unsigned int clEnemyItemDegu::HasItem() { return state == STATE_HELD ? 1 : 0; }
+bool clEnemyItemDegu::HasItem() { return state == STATE_HELD; }
 
 int clEnemyItemDegu::GetItemType() { return pendingItem; }
 

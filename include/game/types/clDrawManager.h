@@ -82,6 +82,12 @@ public:
     clDrawManager();
     virtual ~clDrawManager();
     void SetDefaultRange();
+    int AddSorted_DepthRange(DrawCallback callback, void *object, float x, float y, float z, float bias);
+    int AddSorted_NoDepthBias(DrawCallback callback, void *object, float x, float y, float z, float bias);
+    int AddSorted(DrawCallback callback, void *object, float x, float y, float z, float bias);
+    void SetMaxClipZ(float z);
+    void Dispatch();
+    void ResetBuckets();
     void Reset() {
         int i = bucketCount;
         while (i-- > 0) buckets[i].Reset();

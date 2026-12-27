@@ -1360,7 +1360,7 @@ void clHidaka_test02::UpdateCamera()
 void clHidaka_test02::Draw()
 {
     if (scene != 0 && env != 0 && scene->Ready()) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         scene->DebugFlush();
         env->RenderObjects_Timed();
         env->RenderSubsystemPass2_Timed();
@@ -1373,7 +1373,7 @@ void clHidaka_test02::Draw()
         obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
         obj->RenderJObjTree(7);
         clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_Get()->Dispatch();
         scene->Render();
     }
 }

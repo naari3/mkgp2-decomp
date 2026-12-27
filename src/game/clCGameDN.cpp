@@ -812,8 +812,8 @@ static inline void DrawDigit(LandingGrid *d, GridCell *g) {
 void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawManager_Get());
-            clDrawMan_SetMaxClipZ(DrawManager_Get(), 2000.0f);
+            DrawManager_Get()->ResetBuckets();
+            DrawManager_Get()->SetMaxClipZ(2000.0f);
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);

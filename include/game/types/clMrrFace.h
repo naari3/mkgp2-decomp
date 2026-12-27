@@ -22,11 +22,8 @@ struct clMrrFace {
     clMrrFace(KartDriver *, int);
 };
 struct RivalPosition { float x, y, z; };
-#include "game/types/RivalWaypoint.h"
+#include "game/types/PathCursor.h"
 extern "C" {
-int Path_GetTotalCount(PathManager *);
-RivalWaypoint *Path_GetWaypointPtr(PathManager *, int);
-int Waypoint_FindNearest(PathManager *, int, float, float, float, float);
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include "game/types/tween_set_order.h"

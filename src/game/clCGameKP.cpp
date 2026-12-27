@@ -1665,7 +1665,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         DrawRace();
     } else if (defeated != 0) {
         if (defeatDemo->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawManager_Get());
+            DrawManager_Get()->ResetBuckets();
             TransparentDraw_SortAndDispatch();
             defeatDemo->scene->DebugFlush();
             SceneFog_Apply();
@@ -1682,7 +1682,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         }
     } else {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawManager_Get());
+            DrawManager_Get()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             rival->Draw();
             Object_RenderJObjIfWithinRange(lakitu);
@@ -1703,7 +1703,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
 
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         KartItem_DispatchEffectRenderByState(this->tornado);
         this->rival->Draw();
@@ -1735,7 +1735,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
  * as Draw() has it. */
 extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
     if (self->defeatDemo->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         TransparentDraw_SortAndDispatch();
         self->defeatDemo->scene->DebugFlush();
         SceneFog_Apply();

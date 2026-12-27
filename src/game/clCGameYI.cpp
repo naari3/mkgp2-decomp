@@ -624,8 +624,8 @@ int clCGameYI::Update() {
 void clCGameYI::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(PresentOrNull(g_drawManager));
-            clDrawMan_SetMaxClipZ(PresentOrNull(g_drawManager), 2000.0f);
+            PresentOrNull(g_drawManager)->ResetBuckets();
+            PresentOrNull(g_drawManager)->SetMaxClipZ(2000.0f);
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
@@ -636,7 +636,7 @@ void clCGameYI::Draw() {
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
-            clDrawMan_Buckets_Dispatch(PresentOrNull(g_drawManager));
+            PresentOrNull(g_drawManager)->Dispatch();
             env->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_IRIS);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_SHAKE);

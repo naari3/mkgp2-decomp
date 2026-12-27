@@ -85,9 +85,7 @@ void VfxSlotMgr_Init(void);
 #include "game/SceneDrawList.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
-void clDrawMan_Buckets_Reset(clDrawManager *dm);
 void clDrawMan_EndFrame_NoOp(clDrawManager *dm);
-void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
 void TornadoEffect_Dtor(TornadoEffect *t, int del);
 void DrawEffect_TickAndCull(void);
@@ -148,7 +146,7 @@ static inline void DemoScene_ReleaseManagers(void)
  * member after the two calls. */
 static inline void DemoScene_BeginDraw(clACamera **scene)
 {
-    clDrawMan_Buckets_Reset(DrawManager_Get());
+    DrawManager_Get()->ResetBuckets();
     TransparentDraw_SortAndDispatch();
     (*scene)->DebugFlush();
     SceneFog_Apply();

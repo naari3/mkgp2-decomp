@@ -814,7 +814,7 @@ void clGameSingle::Draw()
         return;
     }
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         if (g_cupId == 0) {
             IsTimerModeEnabled();

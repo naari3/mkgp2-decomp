@@ -39,9 +39,8 @@ struct PhysicsCollisionHit {
 
 extern "C" {
 extern const Vec g_enemyRunGroundCorners[4];
-extern void *Read_U32[];
+extern struct clEnemyThink *Read_U32[];
 extern struct clObjCollChecker *g_objCollChecker;
-void *AI_GetDriver(void *);
 PhysicsCollisionCar *GetPlayerCarBySlot(int);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);

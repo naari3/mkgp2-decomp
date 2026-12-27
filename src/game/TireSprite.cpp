@@ -6,6 +6,7 @@
  * 12-22. Built with -inline deferred: the definitions are in the reverse of
  * their .text order. */
 #include "game/types/clEnemyFace.h"
+#include "game/types/clDrawManager.h"
 #include "game/types/clCamera.h"
 #include "libc/stddef.h"
 #include "game/speed_curves.h"
@@ -89,16 +90,9 @@ void TireSprite_Release() {
 
 void TireSprite_Draw__FP10TireSprite(TireSprite *s);
 
-static inline void *TireDrawManager() {
-    void *p = g_drawManager;
-    if (p == 0) p = 0;
-    return p;
-}
-
 void TireSprite_Queue(TireSprite *s) {
     if (s && s->visible && !(s->alpha <= 0.0f)) {
-        void *man = TireDrawManager();
-        clDrawMan_AddSorted_DepthRange(man, TireSprite_Draw__FP10TireSprite, s, s->px, s->py - 1.0f, s->pz, 0.0f);
+        DrawManager_Get()->AddSorted_DepthRange((DrawCallback)TireSprite_Draw__FP10TireSprite, s, s->px, s->py - 1.0f, s->pz, 0.0f);
     }
 }
 

@@ -15,6 +15,7 @@
  * initialisation is the TU's __sinit (0x801F0C80). */
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/MathLib.h"
+#include "game/types/clEnemyThink.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
@@ -453,7 +454,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     }
 
     PathCursor *path=self->path->GetCursor();
-    Waypoint *ahead=Path_GetWaypointPtr(path,PathIndex_AdvanceCircular(path,2));
+    Waypoint *ahead=path->GetWaypointPtr(path->AdvanceIndex(2));
     float yaw=self->yaw;
     float bend=(float)atan2(ahead->x-self->position.x,ahead->z-self->position.z)-yaw;
     groundedAngle(bend);
@@ -655,7 +656,7 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/types/PathManager.h"
 }
-static inline float rivalSegmentYaw(const RivalWaypoint *a, const RivalWaypoint *b) {
+static inline float rivalSegmentYaw(const Waypoint *a, const Waypoint *b) {
     float angle=(float)atan2(b->x-a->x,b->z-a->z);
     return angle;
 }
@@ -720,13 +721,12 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
      * `candidate` directly it is formed once at the top of the function. */
     RivalAvoidanceCandidate *const rival = &candidate;
     Vec *rayStart = &rival->position;
-    int nearest = Waypoint_FindNearest(path, 0, candidate.position.x, candidate.position.y,
-                                      candidate.position.z, 600.0f);
+    int nearest = path->FindNearest(0, candidate.position.x, candidate.position.y, candidate.position.z, 600.0f);
     float yaw;
     if(nearest>=0) {
-        RivalWaypoint *a=(RivalWaypoint *)Path_GetWaypointPtr(path,nearest);
-        RivalWaypoint *b=(RivalWaypoint *)Path_GetWaypointPtr(path,(nearest+1)%Path_GetTotalCount(path));
-        if(b->valid<0) b=(RivalWaypoint *)Path_GetWaypointPtr(path,0);
+        Waypoint *a=path->GetWaypointPtr(nearest);
+        Waypoint *b=path->GetWaypointPtr((nearest+1)%path->GetTotalCount());
+        if(b->flag<0) b=path->GetWaypointPtr(0);
         yaw=rivalSegmentYaw(a,b);
     } else yaw=GetCourseStartYaw();
     yaw=1.5707964f+yaw;
@@ -1340,7 +1340,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     float penetration = 0.0f;
     if (collision && collision->hit) {
         hit = 1;
-        self->collidedKart = AI_GetDriver(Read_U32[collision->other->kartIndex]);
+        self->collidedKart = Read_U32[collision->other->kartIndex]->GetDriver();
         PhysicsCollisionBody *other = collision->other;
         direction.Set(collision->direction.x, collision->direction.y, collision->direction.z);
         centerX = other->center.x;
@@ -1381,7 +1381,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                     PSVECNormalize(&delta, &delta);
                     direction.Set(delta.x, delta.y, delta.z);
                     penetration = g_enemyKartHitRadius[0] * self->scale + g_enemyKartHitRadius[0] - PSVECDistance(&otherPosition, &previous);
-                    car->OnKartHit(AI_GetDriver(Read_U32[self->kartId]));
+                    car->OnKartHit(Read_U32[self->kartId]->GetDriver());
                     break;
                 }
             }

@@ -1294,7 +1294,7 @@ inline void clCSPartsExplain::Draw() {
         int j;
         this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         this->stage->RenderJObjTree(7);
         for (j = 0; j < 2; j++) {
             if (this->jobjs[j] != 0) {
@@ -1611,7 +1611,7 @@ inline void clCSPartsSales::Draw() {
         int j;
         this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         this->stage->RenderJObjTree(7);
         for (j = 0; j < 6; j++) {
             if (this->jobjs[j] != 0) {
@@ -2788,7 +2788,7 @@ void clCSPartsSales2::Draw() {
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
-            clDrawMan_Buckets_Reset(DrawManager_Get());
+            DrawManager_Get()->ResetBuckets();
             this->lists[this->mode]->ApplyForCObj();
             if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();

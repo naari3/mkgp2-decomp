@@ -13682,8 +13682,9 @@ clCSScenePlayDemo.cpp, ClStream.cpp).
 
 `X_Foo(X *self, ...)` definitions become `X::Foo(...)`, and all C++ callers
 `p->Foo(...)`. clNormal3D (27), ResCtrl (4), InputManager (1) and KartItem.cpp's
-KartDriver functions (53), about 2100 calls, all compiled to the same
-instructions (12-27). What needed attention:
+KartDriver functions (53), then PathCursor (9), clDrawManager (6) and
+clEnemyThink (23), about 2250 calls, all compiled to the same instructions
+(12-27). What needed attention:
 
 - Compare the order of the functions as well as their code. Only the link
   shows it: ObjectTree_BlendOrCopy has to stay `extern "C"`, because as a
@@ -13691,7 +13692,9 @@ instructions (12-27). What needed attention:
 - A caller that differs shows a wrong declaration, as with the C prototypes:
   `clEnemyItemDegu::SetItem`'s second parameter is `unsigned char`,
   `IsForwardDotBelowThreshold` returns `unsigned char`, `GetAnimState` returns
-  `int`. clDKRain needed a two-word prototype for SetColorAlphaOnly only
+  `int`. A method that returns another method's flag without masking it returns
+  `bool`, and so does the other one (`HasItem` of clEnemyThink and
+  clEnemyItemDegu). clDKRain needed a two-word prototype for SetColorAlphaOnly only
   because its real one was not used.
 - `struct Vec` seen first in C++ code is copied as floats, seen first in a C
   region as words (clRBBubble): the class header must not come before the C

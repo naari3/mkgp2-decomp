@@ -17,9 +17,6 @@ extern float g_raceTimeRemaining, g_lapBonusTimeDelta, g_currentLapTime;
 extern float g_bestLapTime, g_totalRaceTime;
 float *GetFinishLineSegment(void);
 #include "game/clGame.h"
-int PathManager_HasPathLoaded(PathCursor *path);
-int Path_GetTotalCount(PathCursor *path);
-int Waypoint_FindBestAhead(void *, int, int, int, float, float, float, float *);
 signed char CommBroadcast_GetKartLap(int);
 void CommBroadcast_SetKartLap(int, signed char);
 int CommBroadcast_GetKartRankNibble(int);

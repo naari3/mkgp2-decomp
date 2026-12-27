@@ -594,7 +594,7 @@ extern void DrawEffect_TickAndCull();
 void clCGameRB::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+            SINGLETON_INSTANCE(g_drawManager)->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
@@ -606,7 +606,7 @@ void clCGameRB::Draw() {
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+            SINGLETON_INSTANCE(g_drawManager)->Dispatch();
             environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_IRIS);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), SCREENFX_SHAKE);

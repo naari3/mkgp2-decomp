@@ -11,9 +11,20 @@
 extern "C" {
 #endif
 
-int AI_GetCollidedObject(struct clEnemyThink *self);
 int AI_GetItemType(struct clEnemyThink *self);
 int AI_GetWaypointIndex(struct clEnemyThink *self);
+
+#ifdef __cplusplus
+}
+#endif
+
+#ifdef __cplusplus
+#include "game/types/clEnemyThink.h"
+extern "C" {
+#endif
+/* Methods of clEnemyThink (C++ calls the members), by the C names their symbols
+ * keep: the C units call these. */
+int AI_GetCollidedObject(struct clEnemyThink *self);
 float AI_GetMatrixYaw(struct clEnemyThink *self);
 int AI_GetPathId(clEnemyThink *);
 void *AI_GetPosition(struct clEnemyThink *self);
@@ -34,7 +45,6 @@ void AI_SetItemTarget(struct clEnemyThink *, void *);
 KartDriver *AI_GetDriver(struct clEnemyThink *);
 void KartController_SetTargetSpeed(struct clEnemyThink *self, float min, float max);
 void KartController_TimedUpdate(struct clEnemyThink *self);
-
 #ifdef __cplusplus
 }
 #endif

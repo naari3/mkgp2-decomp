@@ -1,5 +1,6 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/KartModelFiles.h"
+#include "game/types/clDrawManager.h"
 #include "game/types/InputManager.h"
 #include "game/DrawManagerFrame.h"
 /* clCSScenePlayDemo (0x801636B4..0x8016504C): the attract play demo, a
@@ -171,7 +172,7 @@ DemoRace::~DemoRace() {
 void DemoRace::Draw() {
     if (this->done != 1 && this->ready) {
         if (this->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawManager_Get());
+            DrawManager_Get()->ResetBuckets();
             Scene_DrawTransparentAndFog(&this->scene);
             clCamera_DebugDraw(this->scene);
             Object_RenderJObjIfWithinRange(this->lakitu);

@@ -53,13 +53,13 @@ extern unsigned char g_playDemoActive;
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/RivalWaypoint.h"
+#include "game/types/PathCursor.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-RivalWaypoint *Path_LookupMaxProgressOffset(struct PathManager *path, int index, int depth);
+Waypoint *Path_LookupMaxProgressOffset(struct PathManager *path, int index, int depth);
 
 #ifdef __cplusplus
 }
