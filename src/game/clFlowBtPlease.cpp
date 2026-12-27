@@ -43,8 +43,7 @@ class clRankLog;
 #include "game/RankLog.h"
 #include "game/FaceEffect.h"
 /* KartItem.c functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
-void RenderObj_ItemStateMachine_Timed(KartDriver *, int, float, float);
-void KartDriver_RenderTimed(KartDriver *, int, int);
+#include "game/KartItem.h"
 #include "game/LObjList.h"
 }
 #include "game/types/clCamera.h"
