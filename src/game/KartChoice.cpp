@@ -27,7 +27,7 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
         if (!special) {
             texture = 0xc24;
         }
-        value = FaceEffect_IsEmblemId__Fi(resource);
+        value = FaceEffect_IsEmblemId(resource);
     } else {
         resource = FaceEffect_GetNameRes(6, render_->chara, 0);
         texture = FaceEffect_GetEmblemRes(render_->slot);

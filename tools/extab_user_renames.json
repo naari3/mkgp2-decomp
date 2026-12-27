@@ -4205,6 +4205,7 @@
     "@777": "global:lbl_803C37B0"
   },
   "src/game/clCGameDemoYI.cpp": {
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5441,6 +5442,7 @@
     "@94": "global:lbl_803D08DC"
   },
   "src/game/clDNStartDino.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
@@ -5474,6 +5476,7 @@
     "@1103": "lbl_803DA264"
   },
   "src/game/EnmyFaceEffect.cpp": {
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -5566,6 +5569,7 @@
     "@102": "lbl_803DAF7C"
   },
   "src/game/FaceEffect.cpp": {
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "IsPlaying__6SpriteFv": "SpriteAnim_IsPlaying",
     "SetAnimTime__6SpriteFf": "Sprite_SetAnimTime",
     "Draw__6SpriteFv": "SpriteAnim_Draw",
@@ -7846,6 +7850,12 @@
     "@1121": "@eti_80029060"
   },
   "src/game/clMrrDisp2.cpp": {
+    "GetCountBanana__12ItemUseStatsFv": "ItemUseStats_GetCountBanana",
+    "GetCountCat5_6_8__12ItemUseStatsFv": "ItemUseStats_GetCountCat5_6_8",
+    "GetCountCat7_9__12ItemUseStatsFv": "ItemUseStats_GetCountCat7_9",
+    "GetCountShell__12ItemUseStatsFv": "ItemUseStats_GetCountShell",
+    "GetEquippedItemId__12ItemUseStatsFv": "ItemUseStats_GetEquippedItemId",
+    "GetUsedItemId__12ItemUseStatsFv": "ItemUseStats_GetUsedItemId",
     "GetEntry__11PathManagerFi": "PathManager_GetEntrySubStruct",
     "IsPlaying__6SpriteFv": "SpriteAnim_IsPlaying",
     "SetAnimTime__6SpriteFf": "Sprite_SetAnimTime",

@@ -54,6 +54,6 @@ inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :
             resource = FaceEffect_GetNameRes(6, render_->chara, 0);
         }
     }
-    flip = FaceEffect_IsEmblemId__Fi(resource);
+    flip = FaceEffect_IsEmblemId(resource);
 }
 #endif

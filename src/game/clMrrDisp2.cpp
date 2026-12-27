@@ -81,10 +81,10 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
 
 clMrrItem::clMrrItem(KartDriver *o, int id, int l)
  : owner(o), layer(l), state(STATE_APPEAR), item(Item_GetResourceId(id)),
- cat568(ItemUseStats_GetCountCat5_6_8(owner->itemStats)),
- cat79(ItemUseStats_GetCountCat7_9(owner->itemStats)),
- bananas(ItemUseStats_GetCountBanana(owner->itemStats)),
- shells(ItemUseStats_GetCountShell(owner->itemStats)), category(0),
+ cat568(owner->itemStats->GetCountCat5_6_8()),
+ cat79(owner->itemStats->GetCountCat7_9()),
+ bananas(owner->itemStats->GetCountBanana()),
+ shells(owner->itemStats->GetCountShell()), category(0),
  x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
  alpha(new clIntCounter), size(new clFloatCounter(0.0f)), color(new clIntCounter),
  flash(new clIntCounter), offset(new clFloatCounter(0.0f)), burst(0) {
@@ -104,11 +104,11 @@ clMrrItem::~clMrrItem() {
 void clMrrItem::Trigger() {
     if (state < STATE_GONE) {
         ItemUseStats *s = owner->itemStats;
-        if (ItemUseStats_GetUsedItemId(s) > 0) {
-            int a = ItemUseStats_GetCountCat5_6_8(s);
-            int b = ItemUseStats_GetCountCat7_9(s);
-            int c = ItemUseStats_GetCountBanana(s);
-            int d = ItemUseStats_GetCountShell(s);
+        if (s->GetUsedItemId() > 0) {
+            int a = s->GetCountCat5_6_8();
+            int b = s->GetCountCat7_9();
+            int c = s->GetCountBanana();
+            int d = s->GetCountShell();
             if (a > cat568) {
                 category = 1;
                 cat568 = a;
@@ -232,9 +232,9 @@ void clMrrItem::Draw(unsigned char visible) {
     if (state == STATE_POP || state == STATE_PULSE) {
         unsigned char changed = 0;
         ItemUseStats *stats = owner->itemStats;
-        int count = ItemUseStats_GetCountCat5_6_8(stats);
-        int banana = ItemUseStats_GetCountBanana(stats);
-        int shell = ItemUseStats_GetCountShell(stats);
+        int count = stats->GetCountCat5_6_8();
+        int banana = stats->GetCountBanana();
+        int shell = stats->GetCountShell();
         switch (category) {
         case 1:
             if (count < cat568) {
@@ -328,7 +328,7 @@ extern "C" {
 #include "game/ItemPanelDrawPrivate.h"
 static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale) {
     unsigned char visible = self->active;
-    int item = ItemUseStats_GetEquippedItemId(self->render->itemStats);
+    int item = self->render->itemStats->GetEquippedItemId();
     if (item > -1) {
         if (self->item) {
             delete self->item;
