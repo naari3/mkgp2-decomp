@@ -410,10 +410,10 @@ inline void PaletteSet::NextColor(void)
              ciOffset += 0xC, rgbOffset += 0x20, i++) {                                       \
             if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                    \
                 set.NextColor();                                                              \
-                TEXBindPaletteEntry_CI(set.pal, set.rgb + rgbOffset, set.ci + ciOffset,       \
-                                       set.color, i);                                         \
+                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),            \
+                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);       \
             } else {                                                                          \
-                TEXBindPaletteEntry_RGB(set.pal, set.rgb + rgbOffset, i);                     \
+                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);       \
             }                                                                                 \
         }                                                                                     \
     }

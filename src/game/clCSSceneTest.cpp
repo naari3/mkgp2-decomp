@@ -36,8 +36,6 @@ void TaRecord_InsertResult(unsigned short *name, int title, int titleParam, int 
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
-/* SDK and C library prototypes; see the note above */
-void GXDrawDone(); /* dolphin/gx brings the SDK libc, which clashes with the MSL headers this unit builds with */
 void PreviewModel_ClearLists();
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
@@ -84,6 +82,7 @@ extern "C" ParamEntry *Item_GetDisplayXform(int);
 
 #include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
+#include <dolphin/gx/GXManage.h>
 
 /* Sprite/sound id viewer (scene 3). */
 /* Auto-repeat count of the test pages: counts up while the accelerator is

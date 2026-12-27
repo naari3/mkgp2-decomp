@@ -100,22 +100,22 @@ void NamCamImage::Draw() {
     g_namCamTexCoords[6] = u0; g_namCamTexCoords[7] = v1;
     NamCamTexture_ctor(this->display.p);
     OverlayView_Setup(0);
-    GXSetZCompLoc(0);
-    GXSetZMode(0, 7, 1);
-    GXLoadTexObj(this->texture, 0);
+    GXSetZCompLoc(GX_FALSE);
+    GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
+    GXLoadTexObj(&this->texture, GX_TEXMAP0);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetNumChans(0);
     GXSetNumTevStages(1);
-    GXSetTevOrder(0, 0, 0, 255);
-    GXSetTevOp(0, 3);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+    GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
     GXClearVtxDesc();
-    GXSetVtxAttrFmt(0, 9, 0, 3, 0);
-    GXSetVtxAttrFmt(0, 13, 1, 2, 8);
-    GXSetVtxDesc(9, 1);
-    GXSetVtxDesc(13, 2);
-    GXSetArray(13, g_namCamTexCoords, 4);
-    GXBegin(128, 0, 4);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_S16, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_U16, 8);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX8);
+    GXSetArray(GX_VA_TEX0, g_namCamTexCoords, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     short halfWidth;
     halfWidth = (short)(lbl_806DA594 * g_namCamFrameScale);
     halfHeight = (short)(lbl_806DA5F8 * g_namCamFrameScale);
@@ -126,8 +126,8 @@ void NamCamImage::Draw() {
     NamCamPosition(halfWidth + x, y - halfHeight); NamCamTexCoord(1);
     NamCamPosition(halfWidth + x, halfHeight + y); NamCamTexCoord(2);
     NamCamPosition(xLeft, halfHeight + y); NamCamTexCoord(3);
-    GXSetZCompLoc(1);
-    GXSetZMode(1, 3, 1);
+    GXSetZCompLoc(GX_TRUE);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
     NamCamTexture_Restore(this->display.p);
 }
 
@@ -506,11 +506,11 @@ void clEzNamCam2::Update() {
                     image = capture->image.p;
                     pixels = buffer->pixels;
                     unsigned short *size = (unsigned short *)buffer->descriptor;
-                    DCFlushRange(pixels, GXGetTexBufferSize(size[2], size[3], 6, 0, 0));
-                    GXInitTexObj(image->texture, pixels, size[2], size[3],
-                        6, 0, 0, 0);
-                    GXInitTexObjLOD(image->texture, 0, 0,
-                        lbl_806DA59C, lbl_806DA59C, lbl_806DA59C, 0, 0, 0);
+                    DCFlushRange(pixels, GXGetTexBufferSize(size[2], size[3], GX_TF_RGBA8, GX_FALSE, 0));
+                    GXInitTexObj(&image->texture, pixels, size[2], size[3],
+                        GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, GX_FALSE);
+                    GXInitTexObjLOD(&image->texture, GX_NEAR, GX_NEAR,
+                        lbl_806DA59C, lbl_806DA59C, lbl_806DA59C, GX_FALSE, GX_FALSE, GX_ANISO_1);
                     image->ready = 1;
                 }
                 capture->ready = 1;
