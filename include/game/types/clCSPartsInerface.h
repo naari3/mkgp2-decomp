@@ -11,8 +11,6 @@
  * queues the 2D sprites) and Render (called from the scene's Draw).
  *
  * The base slots do nothing; the linker keeps clCSPartsPedal.cpp's copies.
- *   CLCSPARTS_NO_CTOR       no inline constructor; the unit defines its own
- *                           (clCSPartsChallenge.cpp builds it from its .sdata2 labels).
  */
 struct clCSPartsInerface {
     int obj;                 /* sprite layer (SetLayer) */
@@ -20,7 +18,6 @@ struct clCSPartsInerface {
     float x, y;
     float alpha;
 
-#ifndef CLCSPARTS_NO_CTOR
     clCSPartsInerface() {
         obj = 0;
         finished = 0;
@@ -28,9 +25,6 @@ struct clCSPartsInerface {
         y = 0.0f;
         alpha = 1.0f;
     }
-#else
-    clCSPartsInerface();
-#endif
     virtual ~clCSPartsInerface() {}
     virtual void Start() {}
     virtual void Close() {}

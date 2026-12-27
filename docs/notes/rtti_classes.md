@@ -1895,6 +1895,10 @@ both are marked FAKEMATCHes:
   (`tools/reorder_text.py`); `tools/extab_order.json` already puts the base
   destructor's extab entry first.
 
+**12-27: simpler.** The base is all inline in types/clMapEffectParts.h and the
+file ends with a second, dropped map effect class (docs/thread_tips.md, "A base
+table ahead of the unit's own"). What follows is the earlier form.
+
 Solved 2026-12-02 without either FAKEMATCH or order tool: `-inline deferred`
 with the definitions in reverse address order, `-sym on`, the class in
 `game/clMapEffectParts.h` with only the destructor inline, Unk14 defined in
