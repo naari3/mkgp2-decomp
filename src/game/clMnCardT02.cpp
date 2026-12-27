@@ -52,7 +52,7 @@ clMnCardT02::clMnCardT02(int mode_, int id) : clMnCardT0Interface(id) {
 clMnCardT02::~clMnCardT02() { CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME); }
 
 void clMnCardT02::Select() {
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     unsigned char promptActive = YesNo_GetPromptActive();
     int previous = cursor;
     cursor += MenuInput_GetDir(input);
@@ -128,7 +128,7 @@ void clMnCardT02::Select() {
 }
 
 void clMnCardT02::Eject() {
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     switch (subState) {
     case STEP_EJECT_START:
         if (MsgPopup_GetCurrent() == -1) {
@@ -179,7 +179,7 @@ void clMnCardT02::Eject() {
 }
 
 void clMnCardT02::Save() {
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     switch (subState) {
     case STEP_SAVE_START:
         if (MsgPopup_GetCurrent() == -1) {
@@ -235,7 +235,7 @@ void clMnCardT02::Save() {
 }
 
 void clMnCardT02::Update() {
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     int state = this->state;
     if (state != STATE_INTRO_WAIT && state != STATE_EJECT) {
         if (input->IsPressed(g_mnProceedButtons[0])) {

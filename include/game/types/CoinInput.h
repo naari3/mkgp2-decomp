@@ -37,7 +37,7 @@ extern "C" inline void CGameCoin_ProcessInput(InputState *s)
     if (!s->enabled) {
         return;
     }
-    pl = InputMgr_GetPlayer(GetInputManager(), 0);
+    pl = GetInputManager()->GetPlayer(0);
     s->dir = INPUT_STEP_NONE;
     target = Clamp_Int((int)(3.0f * pl->GetSteering()), -3, 3);
     notch = s->notch;

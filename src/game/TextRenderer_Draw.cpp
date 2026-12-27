@@ -98,7 +98,7 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
             } else {
                 ctrl.Show(px, py, 1.0f);
             }
-            SpriteHandle_DrawOnce(&ctrl, draw.layer);
+            ctrl.DrawOnce(draw.layer);
             if (glyph < 0x28E) {
                 cursorX += normalAdvance;
             } else if (draw.text->font == 1) {

@@ -952,7 +952,6 @@ public:
     float alpha;
 };
 
-typedef void (*JObjHideFn)(void *, void *, int);
 
 static inline void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
@@ -967,7 +966,7 @@ static inline void RaceDrawLogo(float alpha) {
         c.SetSize(w, h);
         c.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
         c.Show(0.5f * w + 99.0f, 0.5f * h + 309.0f, 1.0f);
-        SpriteHandle_DrawOnce(&c, 6);
+        c.DrawOnce(6);
     }
 }
 
@@ -1146,7 +1145,7 @@ static inline float (*JObjGetMtxPtr(HSD_JObj *j))[4] {
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
-        self->jobjs[i] = ResolveJointByName(self->scene, ((char **)g_opDemoJointNames)[i]);
+        self->jobjs[i] = self->scene->ResolveJointByName(((char **)g_opDemoJointNames)[i]);
         if (self->jobjs[i] != 0) {
             PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
@@ -1295,8 +1294,8 @@ inline void clCSPartsExplain::Draw() {
         int j;
         this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        Object_RenderJObjTree(this->stage, 7);
+        DrawManager_Get()->ResetBuckets();
+        this->stage->RenderJObjTree(7);
         for (j = 0; j < 2; j++) {
             if (this->jobjs[j] != 0) {
                 HSD_JObjClearFlagsAll(this->jobjs[j], 0x10);
@@ -1307,7 +1306,7 @@ inline void clCSPartsExplain::Draw() {
                 HSD_JObjSetFlagsAll(this->jobjs[j], 0x10);
             }
         }
-        Object_RenderJObjTree(this->scene, 7);
+        this->scene->RenderJObjTree(7);
         Scene_DrawItemsAndFlush();
         if (this->t < 300.0f) {
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
@@ -1366,13 +1365,13 @@ inline void clCSPartsExplain::Update() {
     }
     if (this->scene != 0) {
         this->scene->SetAnimFrame(this->phaseT);
-        clNormal3D_Exec(this->scene);
+        this->scene->Exec();
     }
     SetCourseScene3D(this->cam);
 
     for (i = 0; i < 2; i++) {
         ItemEffectBus_SnapshotAndFullReset(this->objs[i]->robj->itemBus);
-        this->jobjs[i] = ResolveJointByName(this->scene, (char *)g_dkDemoJointNames[i]);
+        this->jobjs[i] = this->scene->ResolveJointByName((char *)g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
             HSD_JObjSetupMatrix(jobj);
@@ -1389,7 +1388,7 @@ inline void clCSPartsExplain::Update() {
             TornadoEffect_SuppressTireEffect(this->objs[i]->effect);
             this->hidden[i] = 1;
         }
-        RenderObj_ItemStateMachine_Timed(this->objs[i]->robj, 0, 0.0f, 0.0f);
+        this->objs[i]->robj->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         TornadoEffect_Tick(this->objs[i]->effect, 0);
         ItemEffectBus_TickTornadoCooldown(this->objs[i]->robj->itemBus);
     }
@@ -1582,7 +1581,7 @@ inline clCSPartsExplain::~clCSPartsExplain() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     if (this->stage != 0) {
-        Object_DtorWithGXSync(this->stage, 1);
+        delete this->stage;
     }
     delete this->cache;
     delete g_itemBoxManager;
@@ -1612,8 +1611,8 @@ inline void clCSPartsSales::Draw() {
         int j;
         this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
-        clDrawMan_Buckets_Reset(DrawManager_Get());
-        Object_RenderJObjTree(this->stage, 7);
+        DrawManager_Get()->ResetBuckets();
+        this->stage->RenderJObjTree(7);
         for (j = 0; j < 6; j++) {
             if (this->jobjs[j] != 0) {
                 HSD_JObjClearFlagsAll(this->jobjs[j], 0x10);
@@ -1624,7 +1623,7 @@ inline void clCSPartsSales::Draw() {
                 HSD_JObjSetFlagsAll(this->jobjs[j], 0x10);
             }
         }
-        Object_RenderJObjTree(this->scene, 7);
+        this->scene->RenderJObjTree(7);
         Scene_DrawItemsAndFlush();
         if (this->flare != 0) {
             this->flare->Draw();
@@ -1740,7 +1739,7 @@ inline void clCSPartsSales::Update() {
     }
     if (this->scene != 0) {
         this->scene->SetAnimFrame(this->keyT);
-        clNormal3D_Exec(this->scene);
+        this->scene->Exec();
     }
     SetCourseScene3D(this->cam);
     CourseScene_UpdateJoints(this);
@@ -1787,7 +1786,7 @@ inline void clCSPartsSales::Update() {
         TornadoEffect_ResetTireStrength(this->effects[0], 1.0f, 1.0f);
     }
     for (i = 0; i < 6; i++) {
-        RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, 0.0f, 0.0f);
+        this->drivers[i]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         TornadoEffect_Tick(this->effects[i], 0);
         if (this->jobjs[i] != 0) {
             TornadoEffect_SetTerrainTypes(this->effects[i], this->color, this->color);
@@ -1899,7 +1898,7 @@ inline void SprScene::FreeScenes() {
         if (obj != 0) {
             switch (n.key >> 29) {
             case 0:
-                Object_DtorWithGXSync(obj, 1);
+                delete (clNormal3D *)obj;
                 break;
             case 1:
                 delete (VObj *)obj;
@@ -1937,7 +1936,7 @@ inline clCSPartsSales::~clCSPartsSales() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     if (this->stage != 0) {
-        Object_DtorWithGXSync(this->stage, 1);
+        delete this->stage;
     }
     if (this->flare != 0) {
         delete this->flare;
@@ -2311,7 +2310,7 @@ inline void clCSPartsTitle::Draw() {
             c.SetSize(w, h);
             c.SetColor(0xFFFFFFFF);
             c.Show(0.5f * w + 98.0f, 0.5f * h + 309.0f, 1.0f);
-            SpriteHandle_DrawOnce(&c, 6);
+            c.DrawOnce(6);
         }
         Draw2D_SpriteAlpha(6, 49.0f, 445.5f, 1.0f, 0x2AFD, 0);
         SpriteHandle_DrawAllLayersThunk2();
@@ -2461,7 +2460,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         if (g_salesKarts[i].enabled) {
             drivers[i] = new KartDriver;
             if (drivers[i] != 0) {
-                KartDriver_Init(drivers[i], 0, g_salesKarts[i].character, mtx[i], i, 0, 0);
+                drivers[i]->InitModels(0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
             effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
             TornadoEffect_ResetTireStrength(effects[i], 0.0f, 1.0f);
@@ -2525,7 +2524,7 @@ void clCSPartsSales2::Update() {
                         delete this->lists[k];
                     }
                     if (this->models[k] != 0) {
-                        Object_DtorWithGXSync(this->models[k], 1);
+                        delete this->models[k];
                     }
                     this->objs[k] = 0;
                     this->lists[k] = 0;
@@ -2567,7 +2566,7 @@ void clCSPartsSales2::Update() {
         }
         if (this->models[this->mode] != 0) {
             this->models[this->mode]->SetAnimFrame((float)this->timer);
-            clNormal3D_Exec(this->models[this->mode]);
+            this->models[this->mode]->Exec();
         }
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode] != 0 && this->camera != 0) {
@@ -2617,7 +2616,7 @@ void clCSPartsSales2::Update() {
             if (eff != 0) {
                 Vec pos = *(const Vec *)&kSales2ZeroPos;
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
-                    HSD_JObj *jobj = ResolveJointByName(this->models[this->mode], (char *)this->script[this->scriptIdx].joint);
+                    HSD_JObj *jobj = this->models[this->mode]->ResolveJointByName((char *)this->script[this->scriptIdx].joint);
                     if (jobj != 0) {
                         HSD_JObjSetupMatrix(jobj);
                         Mtx44_GetTranslation_RowMajor(&pos, jobj->mtx);
@@ -2680,7 +2679,7 @@ void clCSPartsSales2::Update() {
             if (this->drivers[i] != 0) {
                 HSD_JObj *jobj = 0;
                 if (this->models[this->mode] != 0) {
-                    jobj = ResolveJointByName(this->models[this->mode], (char *)g_salesKarts[i].joint);
+                    jobj = this->models[this->mode]->ResolveJointByName((char *)g_salesKarts[i].joint);
                 }
                 if (jobj != 0) {
                     float yaw0;
@@ -2694,7 +2693,7 @@ void clCSPartsSales2::Update() {
                     Mtx44_GetTranslation_RowMajor(&to, this->mtx[i]);
                     yaw1 = Mtx44_GetYawOfPosZ_Padded(this->mtx[i]);
                     dist = Vec3_DistanceSqrt(&from, &to);
-                    RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
+                    this->drivers[i]->ItemStateMachine_Timed(0, BuildOrientationFromYaw(yaw1 - yaw0) / 0.017453289f / 90.0f, dist);
                     col = 0;
                     if (this->timer < g_salesPages[this->mode].tintUntil) {
                         col = 0x20;
@@ -2789,7 +2788,7 @@ void clCSPartsSales2::Draw() {
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
-            clDrawMan_Buckets_Reset(DrawManager_Get());
+            DrawManager_Get()->ResetBuckets();
             this->lists[this->mode]->ApplyForCObj();
             if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
@@ -2819,16 +2818,16 @@ void clCSPartsSales2::Draw() {
                 }
                 if (this->drivers[i] != 0 && this->active[i]) {
                     KartItem_FlushRenderIfReady(this->effects[i]);
-                    KartDriver_RenderTimed(this->drivers[i], 2, 1);
+                    this->drivers[i]->RenderTimed(2, 1);
                     KartItem_FlushPendingRender(this->effects[i]);
                     KartItem_DispatchEffectRenderByState(this->effects[i]);
-                    KartDriver_RenderTimed(this->drivers[i], 3, 1);
+                    this->drivers[i]->RenderTimed(3, 1);
                     KartItem_EndRenderOverride(this->effects[i]);
                     if (wave == 1) {
                         HSD_TObjSetReflectionOffset(this->uv[i].u, this->uv[i].v);
                     }
                     KartItem_DispatchEffectRenderByState(this->effects[i]);
-                    KartDriver_RenderTimed(this->drivers[i], 4, 1);
+                    this->drivers[i]->RenderTimed(4, 1);
                     KartItem_EndRenderOverride(this->effects[i]);
                     if (wave == 1) {
                         HSD_TObjClearReflectionOffset();
@@ -2837,7 +2836,7 @@ void clCSPartsSales2::Draw() {
                 }
             }
             if (this->mode < 0x14 || this->timer < 0xB4) {
-                Object_RenderJObjTree(this->models[this->mode], 7);
+                this->models[this->mode]->RenderJObjTree(7);
             }
             Scene_DrawItemsAndFlush();
             this->objs[this->mode]->End();
@@ -2929,7 +2928,7 @@ clCSPartsSales2::~clCSPartsSales2() {
             delete this->lists[i];
         }
         if (this->models[i] != 0) {
-            Object_DtorWithGXSync(this->models[i], 1);
+            delete this->models[i];
         }
     }
     for (i = 0; i < 11; i++) {
@@ -2987,7 +2986,7 @@ extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part,
             if (arg == (int)k[i].character) {
                 self->drivers[i] = new KartDriver;
                 if (self->drivers[i] != 0) {
-                    KartDriver_Init(self->drivers[i], 0, k[i].character, self->mtx[i], i, 0, 2);
+                    self->drivers[i]->InitModels(0, k[i].character, self->mtx[i], i, 0, 2);
                 }
                 self->effects[i] = new TornadoEffect(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
                 TornadoEffect_ResetTireStrength(self->effects[i], 0.0f, 1.0f);
@@ -3043,24 +3042,24 @@ extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode) {
     if (self->models[mode] == 0) {
         self->models[mode] = new clNormal3D(path, 0);
         if (self->models[mode] != 0) {
-            clNormal3D_SetAnimLoop(self->models[mode], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            self->models[mode]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
         if (self->models[mode] != 0) {
-            clNormal3D_Exec(self->models[mode]);
+            self->models[mode]->Exec();
         }
         if (g_salesPages[mode].id == 0x15) {
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_01_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_02_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_03_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_04_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_05_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_06_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_07_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_08_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_09_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_10_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_11_joint"), 0x10);
-            ((JObjHideFn)JObj_Hide)(self->models[mode], ResolveJointByName(self->models[mode], (char *)"chara_pop_12_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_01_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_02_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_03_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_04_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_05_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_06_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_07_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_08_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_09_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_10_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_11_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_12_joint"), 0x10);
         }
     }
 }
@@ -3271,12 +3270,12 @@ void clCSPartsNamcam2::Update() {
     }
     if (0.0f < alpha) {
         ResCtrl c;
-        ResCtrl_Clear(&c);
+        c.Clear();
         c.mode = 2;
         c.Show(320.0f, 240.0f, 1.0f);
         c.SetSize(640.0f, 480.0f);
         c.SetColor((unsigned char)(255.0f * alpha));
-        SpriteHandle_DrawOnce(&c, 7);
+        c.DrawOnce(7);
     }
 }
 /* Fakematch: the target pool holds 320, 100, 1000, 640, 480, 90, 16 between
@@ -3686,7 +3685,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     for (i = 0; i < 6; i++) {
         PSMTXIdentity(mtx[i]);
         drivers[i] = new KartDriver;
-        KartDriver_Init(drivers[i], 0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
+        drivers[i]->InitModels(0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
         effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
         jobjs[i] = 0;
         TornadoEffect_SuppressTireEffect(effects[i]);
@@ -3694,7 +3693,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     }
     color = 1;
     stage = new clNormal3D("MR_highway_DEMO_A.dat", 0);
-    flare = (CourseFx *)new clLensFlare("halation.dat", ResolveJointByName(stage, (char *)"MR_highway_sun_joint"), 1.0f, 1.0f);
+    flare = (CourseFx *)new clLensFlare("halation.dat", stage->ResolveJointByName((char *)"MR_highway_sun_joint"), 1.0f, 1.0f);
     stage->ReleaseAnimResource();
     confettiOn = 0;
     confetti = new ConfettiField;
@@ -3717,7 +3716,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
         SceneCache_AcquireACamera(list, g_salesCameraKeys[j].id);
         SceneCache_AcquireModel(list, g_salesCameraKeys[j].id);
         if ((o = SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
-            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     PreloadEffectResources(1);
@@ -3845,13 +3844,13 @@ inline clCSPartsExplain::clCSPartsExplain()
     {
         clNormal3D *o;
         if ((o = SceneCache_AcquireNormal(cache, 10)) != 0) {
-            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
         if ((o = SceneCache_AcquireNormal(cache, 11)) != 0) {
-            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
         if ((o = SceneCache_AcquireNormal(cache, 12)) != 0) {
-            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            o->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     PreloadEffectResources(2);

@@ -69,7 +69,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
 
     if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (self->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawMan());
+            DrawMan()->ResetBuckets();
             Scene_DrawTransparentAndFog(&self->scene);
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
@@ -96,15 +96,15 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             for (j = 0; j < 8; j++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(j);
                 if (kart != 0) {
-                    KartItem_UpdateHomingMarker(kart);
-                    KartItem_DrawHomingMarker(kart);
+                    kart->UpdateHomingMarker();
+                    kart->DrawHomingMarker();
                 }
             }
             g_carObjects[g_vsMyPcb]->Render(0);
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxManager_Get());
             clDrawMan_EndFrame_NoOp(DrawMan());
-            clDrawMan_Buckets_Dispatch(DrawMan());
+            DrawMan()->Dispatch();
             self->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
             TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_FLASH);

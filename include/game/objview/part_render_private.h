@@ -8,10 +8,6 @@ extern "C" {
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
-void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
-int clNormal3D_Exec(struct clNormal3D *self);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "game/Cull_SphereInFrustum.h"
 double tan(double);
 }

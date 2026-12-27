@@ -47,11 +47,11 @@ C_REGION_END
 
 static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;
-    ResCtrl_Clear(&ctrl);
+    ctrl.Clear();
     ctrl.resId = id;
     ctrl.Show(x, y, 1.0f);
     ctrl.SetColor(color);
-    SpriteHandle_DrawOnce(&ctrl, 6);
+    ctrl.DrawOnce(6);
 }
 #pragma cplusplus reset
 C_REGION_BEGIN

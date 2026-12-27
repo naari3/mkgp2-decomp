@@ -25,7 +25,7 @@ int clFlowTitle::PollEntry() {
     if (PcbSync_AnyJoinedIsHost() && PcbSyncTable_GetMyValue() > 1.5f) {
         ready = 1;
     }
-    player = InputMgr_GetPlayer(GetInputManager(), 0);
+    player = GetInputManager()->GetPlayer(0);
     confirmed = 0;
     if (g_creditReadyAtTitle == 1) {
         if (player->IsPressed(0x2100) && CreditMgr_TryConfirmPlay(0)) {

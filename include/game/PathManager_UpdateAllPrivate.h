@@ -17,17 +17,11 @@ extern float g_raceTimeRemaining, g_lapBonusTimeDelta, g_currentLapTime;
 extern float g_bestLapTime, g_totalRaceTime;
 float *GetFinishLineSegment(void);
 #include "game/clGame.h"
-int PathManager_HasPathLoaded(PathCursor *path);
-int Path_GetTotalCount(PathCursor *path);
-int Waypoint_FindBestAhead(void *, int, int, int, float, float, float, float *);
 signed char CommBroadcast_GetKartLap(int);
 void CommBroadcast_SetKartLap(int, signed char);
 int CommBroadcast_GetKartRankNibble(int);
 void CommBroadcast_SetKartRankNibble(int, int);
 unsigned char Math_Segment2DIntersect(float, float, float, float, float, float, float, float, float *, float *);
-int KartDriver_RecordFinishRank(KartDriver *, int);
 #include "game/KartItem.h"
 #include "game/ISESlot.h"
-void KartItem_SetGoalReached(KartDriver *, int);
-void KartMovement_SetRemainingLaps(KartDriver *, int);
 #endif

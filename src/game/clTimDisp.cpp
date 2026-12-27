@@ -65,7 +65,7 @@ struct LastSecondsDigit {
         ResCtrl rc;
         rc.resId = 0xB35;
         rc.mode = 4;
-        sprite = SpriteHandle_CreateDefault(&rc, layer);
+        sprite = rc.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(sprite, 0);
         SpriteHandle_RecomputeCull(sprite);
     }
@@ -128,7 +128,7 @@ clTimDisp::clTimDisp(int layer_)
         ResCtrl rc;
         rc.resId = 0xB29;
         for (i = 0; i < 4; i++) {
-            sprites[i] = SpriteHandle_CreateDefault(&rc, layer);
+            sprites[i] = rc.CreateHandle(layer);
             SpriteHandle_SetActiveFlag(sprites[i], 0);
             SpriteHandle_RecomputeCull(sprites[i]);
         }

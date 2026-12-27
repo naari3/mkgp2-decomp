@@ -39,9 +39,8 @@ struct PhysicsCollisionHit {
 
 extern "C" {
 extern const Vec g_enemyRunGroundCorners[4];
-extern void *Read_U32[];
+extern struct clEnemyThink *Read_U32[];
 extern struct clObjCollChecker *g_objCollChecker;
-void *AI_GetDriver(void *);
 PhysicsCollisionCar *GetPlayerCarBySlot(int);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);
@@ -50,8 +49,6 @@ void HSD_MtxGetRotation(const void *, void *);
 void TornadoEffect_SpawnHitEffect(void *, float, float, float, float, float, float, float);
 double atan2(double, double);
 struct KartDriver;
-void KartReaction_Front(struct KartDriver *);
-void KartReaction_Side(struct KartDriver *);
 #include "game/KartItem.h"
 double cos(double);
 double sin(double);

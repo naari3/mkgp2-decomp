@@ -74,7 +74,7 @@ clRubStar::clRubStar()
     rc.Show(sBase.x + sOffsets[0].x, sBase.y + sOffsets[0].y, 1.0f);
     sprites[0] = new SpriteBox(&rc, 4);
     sprites[0]->SetActive(0);
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0x1ECD;
     rc.Show(sBase.x + sOffsets[1].x, sBase.y + sOffsets[1].y, 1.0f);
     sprites[1] = new SpriteBox(&rc, 4);

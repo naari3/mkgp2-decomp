@@ -828,7 +828,7 @@ int BootPCBCheck_Exit(void) {
 
 int BootPCBCheck_Poll(void)
 {
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     int n = 0;
     int i;
 
@@ -1429,7 +1429,7 @@ int PCBCheck_ProcessLinks(void)
 void PCBComm_BuildBroadcastSlot(void)
 {
     PcbBroadcast *slot = &g_pcbBroadcastSlot;
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     int card = 1;
     int confirmed = 1;
     if (g_playerData.camera == 0) card = 0;

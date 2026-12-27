@@ -105,7 +105,7 @@ static inline void CardDrawFrame() {
     rc.width = 540.0f; rc.height = 380.0f;
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0xFFFFFF7F);
-    SpriteHandle_DrawOnce(&rc, 7);
+    rc.DrawOnce(7);
 }
 #define CardMicroseconds(ticks) (((ticks) * 8) / ((*(unsigned int *)0x800000F8 / 4) / 125000))
 static inline void CardDrawWait(unsigned int offset) {

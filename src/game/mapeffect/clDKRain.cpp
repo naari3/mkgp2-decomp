@@ -2,6 +2,7 @@
  * zones the camera gets the RainScreen streaks and the rain sound; on the
  * long round DK_jungle_rain.dat scrolls down and fades with them. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/RainScreen.h"
@@ -25,16 +26,6 @@ extern const ZoneSrc kDKRainZones[6] = {
 }
 
 extern "C" {
-#ifdef __MWERKS__
-/* the call as this unit was compiled: two words, not the definition's float */
-extern void Object_SetColorAlphaOnly(void *, int);
-#else /* the definition's order (src/game/clNormal3D.cpp) */
-struct clNormal3D;
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-#endif
-/* clNormal3D.cpp's object helpers as this unit calls them (no header declares them) */
-extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-extern void Object_DtorWithGXSync(void *, int);
 #include "game/CObjLineBuffer.h"
 #include "game/MemoryManager_Alloc.h"
 
@@ -51,7 +42,7 @@ clDKRain::clDKRain() {
     alpha = 0.0f;
     if (g_longRoundFlag == 1) {
         jungleRain = new clNormal3D("DK_jungle_rain.dat", 1);
-        for (DObj16A *d = HSD_JObjGetDObj(Object_GetRootJObj(jungleRain)); d; d = NextDObj(d)) {
+        for (DObj16A *d = HSD_JObjGetDObj(jungleRain->GetRootJObj()); d; d = NextDObj(d)) {
             void *m = d ? d->material : 0;
             if (m) {
                 TObj16A *t = HSD_MObjGetTObj(m);
@@ -101,18 +92,14 @@ void clDKRain::Update() {
         } else {
             alpha = 0.0f;
         }
-        JObjTree_TranslateTObjs(Object_GetRootJObj((clNormal3D *)jungleRain), 0.0f, -0.1f);
+        JObjTree_TranslateTObjs(((clNormal3D *)jungleRain)->GetRootJObj(), 0.0f, -0.1f);
     }
 }
 
 void clDKRain::Draw() {
     if (jungleRain && alpha > 0.0f) {
-#ifdef __MWERKS__
-        Object_SetColorAlphaOnly(jungleRain, 0); /* f1 still holds the alpha just compared */
-#else
-        Object_SetColorAlphaOnly(jungleRain, alpha, 0);
-#endif
-        Object_RenderJObjTree(jungleRain, 7);
+        jungleRain->SetColorAlphaOnly(alpha, 0);
+        jungleRain->RenderJObjTree(7);
     }
     if (!inZone) {
         screen->Draw();

@@ -233,7 +233,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         if ((int)item->mode == 8)
             item->velocity.y = 0.0f;
         if (context->target) {
-            Mtx44_GetTranslation_RowMajor(&initialKartPosition, KartDriver_GetKartRootMtx(context->target));
+            Mtx44_GetTranslation_RowMajor(&initialKartPosition, context->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialKartPosition);
             Vec3_Copy(&context->vel, &item->velocity);
             Item_Stop(item);
@@ -260,7 +260,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     } else {
         context->vel.y += -0.1f;
         Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
-        Mtx44_GetTranslation_RowMajor(&currentKartPosition, KartDriver_GetKartRootMtx(context->target));
+        Mtx44_GetTranslation_RowMajor(&currentKartPosition, context->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &currentKartPosition, &context->anchor);
     }
     switch ((signed char)item->mode) {

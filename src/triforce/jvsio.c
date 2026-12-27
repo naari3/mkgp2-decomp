@@ -1,3 +1,5 @@
+/* Triforce JVS I/O over SI channel 0: packet building, the send and receive
+ * rings, baseboard requests and the decoding of JVS replies. */
 #include "game/types/shared_data.h"
 #include "triforce/jvsio.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */

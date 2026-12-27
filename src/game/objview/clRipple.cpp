@@ -232,8 +232,8 @@ clRipple::clRipple() {
     MObjDefaultClass_Restore();
     cursor=(const char *)pairs;
     for (int i=0;i<count;cursor+=8,i++) {
-        a=ResolveJointByName(model,((const RippleJointPair *)cursor)->a);
-        b=ResolveJointByName(model,((const RippleJointPair *)cursor)->b);
+        a=model->ResolveJointByName(((const RippleJointPair *)cursor)->a);
+        b=model->ResolveJointByName(((const RippleJointPair *)cursor)->b);
         if (a && b) {
             MorphNode *n=new MorphNode(a,b);
             if (head) head->Append(n);
@@ -280,6 +280,6 @@ void clRipple::Update() {
 
 void clRipple::Draw() {
     if (model != 0) {
-        Object_RenderJObjTree(model, 7);
+        model->RenderJObjTree(7);
     }
 }

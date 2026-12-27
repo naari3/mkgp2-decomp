@@ -62,7 +62,7 @@ void clMnLabel::Update() {
         int res = kMnLabelResIds[prev];
         float px = 284.0f + slideOut->Value();
         float s = scale->Value();
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = res;
         ctrl.Show(px, 60.0f, 1.0f);
         SetScaleXY(ctrl, s, 1.0f);
@@ -71,20 +71,20 @@ void clMnLabel::Update() {
         } else {
             ctrl.SetColor(-1);
         }
-        SpriteHandle_DrawOnce(&ctrl, layer);
+        ctrl.DrawOnce(layer);
         res = kMnLabelResIds[cur];
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = res;
         ctrl.Show(284.0f + slideIn->Value(), 60.0f, 1.0f);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, layer);
+        ctrl.DrawOnce(layer);
     } else {
         int res = kMnLabelResIds[cur];
-        ResCtrl_Clear(&ctrl);
+        ctrl.Clear();
         ctrl.resId = res;
         ctrl.Show(284.0f, 60.0f, 1.0f);
         ctrl.SetColor(col);
-        SpriteHandle_DrawOnce(&ctrl, layer);
+        ctrl.DrawOnce(layer);
     }
     slideOut->Step();
     slideIn->Step();

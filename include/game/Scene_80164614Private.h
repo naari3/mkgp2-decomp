@@ -71,7 +71,6 @@ void CourseData_GetOrCreate(int, int, int);
 void CoinSystem_Init(int, int);
 float GetCourseStartYaw();
 struct KartDriver;
-void KartItem_SetPlayerName(struct KartDriver *, PlayerData *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 struct KartModelFiles *GetKartModelNameEntry(int, int);

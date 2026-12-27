@@ -60,7 +60,7 @@ clPacnflower::clPacnflower() {
     }
     if (!resource || !pos || !rot || count == 0) return;
     model = new clNormal3D(resource,0);
-    clNormal3D_SetAnimLoop(model,0.0f,0,1.0f,0.0f,0.0f);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     frames = (ObjViewFrame *)AllocArray(count * sizeof(ObjViewFrame));
     for (int i=0; i<count; i++) {
         frames[i].active = 0;
@@ -121,9 +121,9 @@ void clPacnflower::Update() {
             kart = RaceSlot_GetDriverPtr(j);
             if (kart) {
                 Vec p;
-                p.x = KartDriver_GetKartRootMtx(kart)[3];
-                p.y = KartDriver_GetKartRootMtx(kart)[7];
-                p.z = KartDriver_GetKartRootMtx(kart)[11];
+                p.x = kart->GetKartRootMtx()[3];
+                p.y = kart->GetKartRootMtx()[7];
+                p.z = kart->GetKartRootMtx()[11];
                 PSVECSubtract(&p, &pos[i], &p);
                 if (PSVECSquareMag(&p) < 90000.0f) {
                     if (f->active == 0) {
@@ -172,10 +172,10 @@ void clPacnflower::Draw() {
         p.y = p.y + yoff;
         if (Cull_SphereVisible(&p, radius)) {
             model->SetAnimFrame(frames[i].time);
-            clNormal3D_Exec(model);
-            Object_SetJObjPositionVec(model, &pos[i]);
-            Object_SetJObjRotationY(model, rot[i]);
-            Object_RenderJObjTree(model, 7);
+            model->Exec();
+            model->SetJObjPositionVec(&pos[i]);
+            model->SetJObjRotationY(rot[i]);
+            model->RenderJObjTree(7);
         }
     }
 }

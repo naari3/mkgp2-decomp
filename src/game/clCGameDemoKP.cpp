@@ -10,6 +10,9 @@
  * the end of the pool as in the target. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/KartDriver.h"
+#include "game/types/InputManager.h"
+#include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/DemoKartScene.h"
 #include "game/MtxTranslationInline.h"
@@ -75,34 +78,34 @@ clCGameDemoKP::clCGameDemoKP() {
     scene = new clACamera(g_demoKPDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_demoKPDatName, 0);
-    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    anchor = ResolveJointByName(normal, g_demoKPPlayerJointName);
+    anchor = normal->ResolveJointByName(g_demoKPPlayerJointName);
     if (g_characterId == CHARA_BOWSER) {
         extra = new clNormal3D("boss_meka_koopa.dat", 0);
-        joint = ResolveJointByName(extra, "challenge_meka_koopa_effect_set_joint");
+        joint = extra->ResolveJointByName("challenge_meka_koopa_effect_set_joint");
     } else {
         extra = new clNormal3D("boss_koopa.dat", 0);
-        joint = ResolveJointByName(extra, "challenge_koopa_effect_set_joint");
+        joint = extra->ResolveJointByName("challenge_koopa_effect_set_joint");
     }
-    clNormal3D_SetAnimLoop(extra, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    extra->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     MObjDefaultClass_Override();
     effect = new clNormal3D("ef_cm5_02_opening.dat", 0);
     MObjDefaultClass_Restore();
-    clNormal3D_SetAnimLoop(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    effectJoints[0] = ResolveJointByName(effect, "_circle_wind2_joint");
-    effectJoints[1] = ResolveJointByName(effect, "_circle_wind4_joint");
-    effectJoints[2] = ResolveJointByName(effect, "_wind_sphere_joint");
-    effectJoints[3] = ResolveJointByName(effect, "_b_wind_joint");
-    effectJoints[4] = ResolveJointByName(effect, "_g_wind_joint");
-    bones[0] = ResolveJointByName(normal, "KP_callenge_zyougan01_joint");
-    bones[1] = ResolveJointByName(normal, "KP_callenge_zyougan02_joint");
-    bones[2] = ResolveJointByName(normal, "KP_callenge_zyougan03_joint");
-    bones[3] = ResolveJointByName(normal, "KP_callenge_kp01_skydome_joint");
-    bones[4] = ResolveJointByName(normal, "KP_callenge_kp03_skycloud_joint");
+    effect->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    effectJoints[0] = effect->ResolveJointByName("_circle_wind2_joint");
+    effectJoints[1] = effect->ResolveJointByName("_circle_wind4_joint");
+    effectJoints[2] = effect->ResolveJointByName("_wind_sphere_joint");
+    effectJoints[3] = effect->ResolveJointByName("_b_wind_joint");
+    effectJoints[4] = effect->ResolveJointByName("_g_wind_joint");
+    bones[0] = normal->ResolveJointByName("KP_callenge_zyougan01_joint");
+    bones[1] = normal->ResolveJointByName("KP_callenge_zyougan02_joint");
+    bones[2] = normal->ResolveJointByName("KP_callenge_zyougan03_joint");
+    bones[3] = normal->ResolveJointByName("KP_callenge_kp01_skydome_joint");
+    bones[4] = normal->ResolveJointByName("KP_callenge_kp03_skycloud_joint");
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
@@ -139,13 +142,13 @@ int clCGameDemoKP::Update() {
         SoundMgr_Play(0xB5);
     }
     normal->SetAnimFrame(time);
-    clNormal3D_Exec(normal);
+    normal->Exec();
     DemoScene_SeekCamera(scene, time);
     scene->Tick(-1.0f);
     extra->SetAnimFrame(time);
-    clNormal3D_Exec(extra);
+    extra->Exec();
     effect->SetAnimFrame(time);
-    clNormal3D_Exec(effect);
+    effect->Exec();
     if (effectJoints[0]) {
         if (time < 85.0f || time > 100.0f) {
             HSD_JObjSetFlagsAll(effectJoints[0], JOBJ_HIDDEN);
@@ -230,7 +233,7 @@ int clCGameDemoKP::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
-    RenderObj_ItemStateMachine_Timed(driver, 0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     Vec eye;
     Vec target;
@@ -239,7 +242,7 @@ int clCGameDemoKP::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     vfx->Update();
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
         return 0xF;
     }
     return -2;
@@ -249,12 +252,12 @@ void clCGameDemoKP::Draw()
 {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        Object_RenderJObjTree(normal, 7);
-        Object_RenderJObjTree(extra, 7);
-        KartDriver_RenderTimed(driver, KART_RENDER_ALL, 1);
+        normal->RenderJObjTree(7);
+        extra->RenderJObjTree(7);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
-        Object_RenderJObjTree(effect, 7);
+        effect->RenderJObjTree(7);
         vfx->Draw();
         DrawManager_FlushFrame();
         unsigned char alpha = 0;

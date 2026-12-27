@@ -683,7 +683,6 @@ SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
 void SpriteHandle_DrawAllLayers(void);
 void SpriteHandle_DrawLayerMask(unsigned int mask);
-int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep);
 void ResEntry_ReleaseAll(void);
 void SpriteHandle_InitSystem(void);
 int SpriteResId_Resolve(int x);
@@ -1092,12 +1091,12 @@ extern "C" void SpriteHandle_DrawAllLayersThunk2(void) {
     SpriteHandle_DrawAllLayers();
 }
 
-extern "C" int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer) {
-    return SpriteHandle_CreateEx(ctrl, layer, 1);
+int ResCtrl::CreateHandle(int layer) {
+    return CreateHandleEx(layer, 1);
 }
 
-extern "C" unsigned char SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer) {
-    return SpriteHandle_CreateEx(ctrl, layer, 0) != 0;
+unsigned char ResCtrl::DrawOnce(int layer) {
+    return CreateHandleEx(layer, 0) != 0;
 }
 
 inline SpriteNode *SpriteList::Alloc() {
@@ -1135,22 +1134,22 @@ static inline int MakeHandleId(int type, int idx) {
     return type * 500 + idx + 1;
 }
 
-extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep) {
+int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     AccumTimer total(0);
     ScopedTimer timer(0xD);
     if (g_spriteList->count >= g_spriteList->capacity) {
         return 0;
     }
-    if (res == 0) {
+    if (this == 0) {
         return 0;
     }
-    if (!keep && !res->IsOnScreen()) {
+    if (!keep && !this->IsOnScreen()) {
         return 0;
     }
-    int id = res->resId;
+    int id = this->resId;
     int resId = id;
     int baseId = id;
-    if (res->mode == 2) {
+    if (this->mode == 2) {
         resId = 0x1B8C;
         baseId = 0x1B8C;
     }
@@ -1185,29 +1184,29 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep)
         h->tlut = 0;
     }
     h->texFmt = e->tlutNames[slot];
-    h->tevMode = res->mode;
-    h->posMode = res->textMode != 0;
-    h->posMode_026 = res->flag;
-    h->x = res->x;
-    h->y = res->y;
-    h->z = res->z;
-    h->rot = res->rotation;
+    h->tevMode = this->mode;
+    h->posMode = this->textMode != 0;
+    h->posMode_026 = this->flag;
+    h->x = this->x;
+    h->y = this->y;
+    h->z = this->z;
+    h->rot = this->rotation;
     if (h->tevMode == 2) {
-        h->texW = res->width;
-        h->texH = res->height;
+        h->texW = this->width;
+        h->texH = this->height;
     } else {
         ResourceTable_GetSizeXY(baseId, &h->texW, &h->texH);
     }
-    h->scaleX = res->scaleX;
-    h->scaleY = res->scaleY;
+    h->scaleX = this->scaleX;
+    h->scaleY = this->scaleY;
     for (int i = 0; i < 4; i++) {
-        h->color[i] = res->colors[i];
+        h->color[i] = this->colors[i];
     }
     h->flip = 0;
-    if (res->flipX) {
+    if (this->flipX) {
         h->flip |= 1;
     }
-    if (res->flipY) {
+    if (this->flipY) {
         h->flip |= 2;
     }
     h->hasUV = 0;
@@ -1217,13 +1216,13 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep)
     h->uv[3] = 0.0f;
     h->uv[4] = 1.0f;
     h->uv[5] = 0.0f;
-    if (res->blendMode == 1) {
+    if (this->blendMode == 1) {
         h->blendType = 1;
-        h->blendSrc = res->blendSrc;
-        h->blendDst = res->blendDst;
+        h->blendSrc = this->blendSrc;
+        h->blendDst = this->blendDst;
     } else {
         h->blendType = 2;
-        h->blendOp = res->blendOp;
+        h->blendOp = this->blendOp;
     }
     h->UpdateClipFlags();
     if (h->tevMode != 2) {
@@ -1253,12 +1252,12 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep)
             h->texUV[1][1] = t;
         }
     }
-    if (res->chainId == -1) {
-        res->chainId = ResourceTable_GetChainNextId(baseId);
+    if (this->chainId == -1) {
+        this->chainId = ResourceTable_GetChainNextId(baseId);
     }
     h->hasTex2 = 0;
     if (h->tevMode != 2) {
-        resId = res->chainId;
+        resId = this->chainId;
         if (resId != -1) {
             ResourceSlot *e2 = FindSlot(ResourceTable_GetGroupKey(resId));
             if (e2 == 0) {
@@ -1293,12 +1292,12 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *res, int type, unsigned char keep)
                 uv[0][1] = ih2 * uv[0][1];
                 uv[1][0] = iw2 * (w2 - 1.0f) + uv[0][0];
                 uv[1][1] = ih2 * (h2 - 1.0f) + uv[0][1];
-                if (res->flipX) {
+                if (this->flipX) {
                     float t = uv[0][0];
                     uv[0][0] = uv[1][0];
                     uv[1][0] = t;
                 }
-                if (res->flipY) {
+                if (this->flipY) {
                     float t = uv[0][1];
                     uv[0][1] = uv[1][1];
                     uv[1][1] = t;
@@ -1626,8 +1625,8 @@ unsigned char ResCtrl::IsOnScreen() {
     return 1;
 }
 
-extern "C" void ResCtrl_Clear(ResCtrl *r) {
-    r->Reset();
+void ResCtrl::Clear() {
+    Reset();
 }
 
 extern "C" ResCtrl *ResCtrl_Init(ResCtrl *r) {

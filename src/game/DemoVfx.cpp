@@ -88,7 +88,7 @@ void DemoVfx::Draw() {
                 m[0][3] = pos.x;
                 m[1][3] = pos.y;
                 m[2][3] = pos.z;
-                Object_SetColorAlphaOnly(this->model, this->parts[i].alpha, 0);
+                this->model->SetColorAlphaOnly(this->parts[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }
@@ -159,10 +159,10 @@ DemoVfx::DemoVfx() {
     int i;
 
     model = new clNormal3D(sHinokoModel, 1);
-    JObjTree_SetMObjBufferPreset(Object_GetRootJObj(model), 1);
-    roots[0] = ResolveJointByName(model, "_hinoko_o_joint");
-    roots[1] = ResolveJointByName(model, "_hinoko_r_joint");
-    roots[2] = ResolveJointByName(model, "_hinoko_y_joint");
+    JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
+    roots[0] = model->ResolveJointByName("_hinoko_o_joint");
+    roots[1] = model->ResolveJointByName("_hinoko_r_joint");
+    roots[2] = model->ResolveJointByName("_hinoko_y_joint");
     for (i = 0; i < 60; i++) {
         parts[i].active = 0;
         parts[i].scale = 0.01f;

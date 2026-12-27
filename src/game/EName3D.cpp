@@ -102,7 +102,7 @@ void clENo3D::Draw() {
                 r.resId = resId;
                 r.Show(px, py, pos.z);
                 r.SetScale(s);
-                SpriteHandle_DrawOnce(&r, prio);
+                r.DrawOnce(prio);
             }
         }
     }

@@ -1,5 +1,7 @@
 /* clCrsDisp, the course minimap HUD (layout in game/types/clCrsDisp.h). */
 #include "game/types/clCrsDisp.h"
+#include "game/types/KartDriver.h"
+#include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/types/PathManager.h"
 
@@ -67,24 +69,24 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     {
         ResCtrl a;
         a.resId = resId;
-        sprites[0] = SpriteHandle_CreateDefault(&a, layer);
+        sprites[0] = a.CreateHandle(layer);
     }
     {
         ResCtrl b;
         b.resId = 0xBD1;
         for (int i = 3; i < 11; i++) {
-            sprites[i] = SpriteHandle_CreateDefault(&b, layer);
+            sprites[i] = b.CreateHandle(layer);
         }
     }
     {
         ResCtrl c;
         c.resId = 0xBD2;
-        sprites[1] = SpriteHandle_CreateDefault(&c, layer);
+        sprites[1] = c.CreateHandle(layer);
     }
     {
         ResCtrl d;
         d.resId = 0xBCC;
-        sprites[2] = SpriteHandle_CreateDefault(&d, layer);
+        sprites[2] = d.CreateHandle(layer);
     }
     for (int i = 0; i < 11; i++) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
@@ -244,7 +246,7 @@ void clCrsDisp::UpdateMarkers() {
             SpriteHandle_SetScale(sprites[slot], 1.0f, 1.0f);
             smallMarker[i] = 0;
         }
-        float *m = KartDriver_GetKartRootMtx(e->kart);
+        float *m = e->kart->GetKartRootMtx();
         px = m[3];
         pz = m[11];
         WorldToMap(this, &px, &pz);

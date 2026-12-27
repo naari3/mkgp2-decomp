@@ -351,7 +351,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     PreloadResource(0xC6C);
     model = new clNormal3D("it_v_02_pencil.dat", 0);
     model->SetJObjFlagsAll(0x200);
-    Object_SetJObjScaleXYZ(model, 0.05f, 0.05f, 0.05f);
+    model->SetJObjScaleXYZ(0.05f, 0.05f, 0.05f);
     sprL = new Sprite(100, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprR = new Sprite(100, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);
     sprL->layer = prio;
@@ -420,11 +420,11 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     }
     if (timer != 0 && draw && animOn != 1) {
         ResCtrl r;
-        ResCtrl_Clear(&r);
+        r.Clear();
         r.resId = resId;
         r.Show(px, py, 1.0f);
         r.SetScale(scale);
-        SpriteHandle_DrawOnce(&r, prio);
+        r.DrawOnce(prio);
     }
 }
 
@@ -579,12 +579,12 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     if (draw) {
         ResCtrl r;
         if (state == STATE_GLOW_IN) {
-            ResCtrl_Clear(&r);
+            r.Clear();
             r.resId = 0xC6C;
             r.Show(x + kGlowOffset[0], y + kGlowOffset[1], 1.0f);
             r.SetScale(0.4f * glow + 0.8f);
             r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);
-            SpriteHandle_DrawOnce(&r, 4);
+            r.DrawOnce(4);
         }
         if (state == STATE_PEN) {
             Mtx m, s;
@@ -603,19 +603,19 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             s[0][0] = 0.05f;
             PSMTXConcat(s, m, m);
             model->SetAnimBinding(m, 0);
-            Object_SetColorAlphaOnly(model, penAlpha, 0);
-            Object_DriveAnimMatrix(model);
-            Object_RenderJObjTree(model, 7);
+            model->SetColorAlphaOnly(penAlpha, 0);
+            model->DriveAnimMatrix();
+            model->RenderJObjTree(7);
         }
         /* x and y are loaded before ResCtrl_Clear; the locals keep that. */
         float px2 = x;
         float py2 = y;
-        ResCtrl_Clear(&r);
+        r.Clear();
         r.resId = kModeRes[mode];
         r.Show(px2, py2, 1.0f);
         r.SetScale(scale);
         r.SetColor((unsigned int)(255.0f * alpha) | 0xFFFFFF00);
-        SpriteHandle_DrawOnce(&r, prio);
+        r.DrawOnce(prio);
     }
 }
 

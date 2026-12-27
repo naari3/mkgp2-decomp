@@ -114,7 +114,7 @@ extern "C" void DbgMenu_Update(void) {
 #define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 
 unsigned int Menu::ReadInput() {
-    clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *in = GetInputManager()->GetPlayer(0);
 
     if (in->IsPressed(INPUT_STEER_MINUS)) {
         g_dbgMenuBlinkTimer = 0;

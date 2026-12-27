@@ -1,4 +1,5 @@
 #include "game/FlowPanelMsg.h"
+#include "game/types/ResCtrl.h"
 #include "game/ChoicePanelClass.h"
 #include "game/NetJoin_private.h"
 #include "game/ChoicePanelInline.h"
@@ -291,7 +292,7 @@ static SpriteBox *MakeDim(ResCtrl *rc) {
 }
 
 static SpriteBox *MakeTitle(ResCtrl *rc) {
-    ResCtrl_Clear(rc);
+    rc->Clear();
     rc->resId = 0x1AEA;
     rc->Show(320.0f, 130.0f, 1.0f);
     return new SpriteBox(rc, 2);
@@ -382,7 +383,7 @@ NetJoinPopup::NetJoinPopup() {
     spr->layer = 2;
     ResCtrl rc;
     boxes[2] = MakeDim(&rc);
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0x1E88;
     rc.Show(320.0f, 250.0f, 1.0f);
     boxes[0] = new SpriteBox(&rc, 2);

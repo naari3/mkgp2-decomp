@@ -114,7 +114,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         rc.SetSize(640.0f, 480.0f);                         \
         rc.Show(320.0f, 240.0f, 1.0f);              \
         rc.SetColor(0xFF);                                              \
-        SpriteHandle_DrawOnce(&rc, 6);                                            \
+        rc.DrawOnce(6);                                            \
         TextManager t;                                                  \
         t.SetAlign(1);                                             \
         t.font = 1;                                                     \
@@ -440,7 +440,7 @@ template <class T> void ShowLabels(const T *list, int n, int layer) {
     const T *p = list;
     for (int i = 0; i < n; i++) {
         ResCtrl r = p->MakeResCtrl();
-        SpriteHandle_DrawOnce(&r, layer);
+        r.DrawOnce(layer);
         p++;
     }
 }

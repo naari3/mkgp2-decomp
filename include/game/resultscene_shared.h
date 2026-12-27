@@ -225,7 +225,6 @@ extern struct InputManager *GetInputManager(void);
 extern "C" {
 
 #include "game/MemoryManager_Alloc.h"
-extern unsigned char SpriteHandle_DrawOnce(void *p, int n);
 extern void ChoicePanel_Update(ChoicePanel *o, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 
@@ -239,7 +238,6 @@ clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 extern void ChoicePanel_Draw(ChoicePanel *p);
 
-extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 
 void ChoicePanel_Draw(ChoicePanel *o) ;
@@ -323,7 +321,6 @@ struct ResultFlakes {
 extern "C" {
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(clCamera *s);
-extern void KartDriver_RenderTimed(struct KartDriver *driver, int mode, int context);
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
         if (e->on >= 0) {
@@ -404,7 +401,6 @@ extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGrou
 extern const char *get_title_name(clRankLog *, int, unsigned char, int, int);
 extern const char *get_title_name_global(clRankLog *);
 extern void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
-extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
@@ -507,7 +503,6 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 
 #include "game/types/Vec.h"
 extern "C" {
-extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
 #include "game/types/mtx_fns.h"
 extern const short g_resultFrameAnimBase[4];
 }
@@ -522,7 +517,7 @@ struct ResultKartSlot {
         driver = new KartDriver(6, n, &out[0][0], 0, 0, 0);
         id = n;
         x = -1000.0f;
-        KartMovement_ResetOnGoal(driver);
+        driver->ResetOnGoal();
         PSMTXScale(s, 1.0f, 1.0f, 1.0f);
         PSMTXIdentity(m);
         PSMTXConcat(s, m, m);
@@ -606,7 +601,7 @@ static inline void KartSet_Draw(ResultKartSet *k) {
             for (i = 0; i < 13; i++) {
                 ResultKartSlot *kt = k->karts[i];
                 if (!(kt->x < -70.0f || kt->x > 70.0f)) {
-                    KartDriver_RenderTimed(kt->driver, 0, 1);
+                    kt->driver->RenderTimed(0, 1);
                 }
             }
             k->cam->Render();
@@ -647,8 +642,8 @@ struct ResultFade {
 };
 
 static inline void Fade_Draw(ResultFade *f) {
-    SpriteHandle_DrawOnce(&f->b, 0);
-    SpriteHandle_DrawOnce(&f->a, 0);
+    f->b.DrawOnce(0);
+    f->a.DrawOnce(0);
 }
 
 static inline void Flake_SetPos(clCSModel *f, const Vec &v) {
@@ -673,7 +668,6 @@ inline ResultFlakes::ResultFlakes() {
 
 extern "C" {
 
-extern int RenderObj_ItemStateMachine_Timed(KartDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {
@@ -712,7 +706,7 @@ static inline void Slot_Place(ResultKartSlot *k) {
 static inline void Slot_Tick(ResultKartSlot *k) {
     k->driver->TriggerSlotC3Action(0.15f);
     k->driver->AddTirePitch(0.15f);
-    RenderObj_ItemStateMachine_Timed(k->driver, 0, 0.0f, 0.0f);
+    k->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
 }
 
 static inline void KartSet_Update(ResultKartSet *ks) {

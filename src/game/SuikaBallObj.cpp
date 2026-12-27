@@ -50,11 +50,11 @@ SuikaBallObj::SuikaBallObj(const char *file)
     if (p != 0) {
         Vec min = { 0.0f, 0.0f, 0.0f };
         Vec max = { 0.0f, 0.0f, 0.0f };
-        if (JObjTree_GetBounds(Object_GetRootJObj(obj), &min, &max)) {
+        if (JObjTree_GetBounds(obj->GetRootJObj(), &min, &max)) {
             radius = 0.5f * (max.x - min.x);
         }
         PSMTXIdentity(mtx);
-        Object_BindMatrixSource(obj, mtx, 0);
+        obj->BindMatrixSource(mtx, 0);
     }
 }
 /* The destructor (0x8012491C) frees the model. */
@@ -220,7 +220,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity
   ball->mtx[0][3]=ball->pos.x;
   ball->mtx[1][3]=ball->pos.y;
   ball->mtx[2][3]=ball->pos.z;
-  Object_DriveAnimMatrix(ball->obj);
+  ball->obj->DriveAnimMatrix();
  }
  if(ball->goal) {
   ball->velocity.x*=0.9f;
@@ -239,7 +239,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, Mtx kart, Vec *kart_velocity
 int SuikaBallObj::Render() {
     clNormal3D *jobj = obj;
     if (jobj != 0) {
-        return Object_RenderJObjTree(jobj, 7);
+        return jobj->RenderJObjTree(7);
     }
     return (int)jobj;
 }

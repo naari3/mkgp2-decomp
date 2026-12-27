@@ -13,7 +13,6 @@ extern const RecPanelPositions g_recDigitPanelPositions[2];
 #include "game/types/DigitMap.h"
 extern const DigitMap g_raceDigitMap;
 unsigned char PreloadResource(int id);
-int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
 void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_RecomputeCull(int);

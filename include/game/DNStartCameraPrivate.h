@@ -29,18 +29,10 @@ struct KartDriver;
 extern "C" {
 extern KartDriver *g_playerRenderObj;
 void __assert(const char *file, int line, const char *cond);
-HSD_JObj *Object_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-void Object_DtorWithGXSync(clNormal3D *m, int flag);
-void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
-int Object_RenderJObjTree(struct clNormal3D *self, int mode);
-int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-int clNormal3D_Exec(struct clNormal3D *self);
-void Object_DriveAnimMatrix(clNormal3D *m);
-HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 #include "game/types/mtx_fns.h"
 #include "game/KartItem.h"
 double atan2(double y, double x);

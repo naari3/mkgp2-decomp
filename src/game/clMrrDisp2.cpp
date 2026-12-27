@@ -3,6 +3,8 @@
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
 #include "game/types/PathManager.h"
+#include "game/types/PathCursor.h"
+#include "game/types/KartDriver.h"
 #include "game/types/clMrrItem.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -44,7 +46,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     ResCtrl c;
     int layer = this->layer;
     float scale = this->scale * fade->Value();
-    ResCtrl_Clear(&c);
+    c.Clear();
     c.resId = 0x1CD3;
     float x = this->x;
     float y = this->y;
@@ -63,7 +65,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     unsigned int color = (unsigned char)alpha->Value();
     c.SetColor((color << 24) | (color << 16) | (color << 8) | 255);
     if (draw) {
-        SpriteHandle_DrawOnce(&c, layer);
+        c.DrawOnce(layer);
     }
     MrrTweenTick(fade.get());
     MrrTweenTick(size.get());
@@ -279,30 +281,30 @@ draw:
     }
     {
         float size = scale * fade->Value();
-        ResCtrl_Clear(&r);
+        r.Clear();
         r.resId = 0xc2d;
         offset = offset * scale;
         r.Show(x, y + offset, 1.0f);
         r.SetScale(size);
         r.SetColor(MaskColor(alpha->Value()));
         if (visible) {
-            SpriteHandle_DrawOnce(&r, layer);
+            r.DrawOnce(layer);
         }
     }
     {
         float size = scale * this->size->Value();
-        ResCtrl_Clear(&r);
+        r.Clear();
         r.resId = item;
         r.Show(x, y + offset, 1.0f);
         r.SetScale(size);
         r.SetColor(MaskColor(color->Value()));
         if (visible) {
-            SpriteHandle_DrawOnce(&r, layer);
+            r.DrawOnce(layer);
         }
         r.mode = 3;
         r.SetColor(MaskColor(flash->Value()));
         if (visible) {
-            SpriteHandle_DrawOnce(&r, layer);
+            r.DrawOnce(layer);
         }
     }
     Update();
@@ -334,7 +336,7 @@ static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale)
             delete self->item;
         }
         self->item = new clMrrItem(self->render, item, self->layer);
-    } else if (KartMovement_GetCurrentItemId(self->render) == -1) {
+    } else if (self->render->GetCurrentItemId() == -1) {
         delete self->item;
         self->item = 0;
     }
@@ -411,21 +413,21 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     }
     ResCtrl rc;
     int layer = self->layer;
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0xC2E;
     rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y, 1.0f);
     rc.SetScale(scale);
     if (visible) {
-        SpriteHandle_DrawOnce(&rc, layer);
+        rc.DrawOnce(layer);
     }
     if (self->photo != -1) {
         ResCtrl overlay;
-        ResCtrl_Clear(&overlay);
+        overlay.Clear();
         overlay.resId = self->photo;
         overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y, 1.0f);
         overlay.SetScaleXY(scale * g_faceIconScaleX, scale * g_faceIconScaleY);
         if (visible) {
-            SpriteHandle_DrawOnce(&overlay, layer);
+            overlay.DrawOnce(layer);
         }
     }
     if (self->texture != -1) {
@@ -434,7 +436,7 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
         extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y, 1.0f);
         extra.SetScaleXY(0.7111111f * scale, 0.7155963f * scale);
         if (visible) {
-            SpriteHandle_DrawOnce(&extra, self->layer);
+            extra.DrawOnce(self->layer);
         }
     }
     px = g_itemPanelFacePartOffsets[4] * self->scale + x;
@@ -447,12 +449,12 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     } else {
         size = 0.7111111f * self->scale;
     }
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = self->resource;
     rc.Show(px, py, 1.0f);
     rc.SetScale(size);
     if (visible) {
-        SpriteHandle_DrawOnce(&rc, self->layer);
+        rc.DrawOnce(self->layer);
     }
     ItemPanel_DrawCaution(self, g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
                           scale);
@@ -560,8 +562,8 @@ void clMrrDisp2::UpdateFaces() {
         position.y = matrix[13];
         position.z = matrix[14];
         PathManager *path = this->path;
-        int total = Path_GetTotalCount(path);
-        int nearest = Waypoint_FindNearest(path, 0, position.x, position.y, position.z, 800.0f);
+        int total = path->cursor.GetTotalCount();
+        int nearest = path->cursor.FindNearest(0, position.x, position.y, position.z, 800.0f);
         float playerDistance = CalcCenter(nearest, &position);
         int delta[8];
         float y = 465.0f + fade;
@@ -569,11 +571,11 @@ void clMrrDisp2::UpdateFaces() {
             unsigned char active = 0;
             if (karts[i]) {
                 RivalPosition other;
-                float *m = KartDriver_GetKartRootMtx(karts[i]);
+                float *m = karts[i]->GetKartRootMtx();
                 other.x = m[3];
                 other.y = m[7];
                 other.z = m[11];
-                int otherNearest = Waypoint_FindNearest(path, 0, other.x, other.y, other.z, 800.0f);
+                int otherNearest = path->cursor.FindNearest(0, other.x, other.y, other.z, 800.0f);
                 float otherDistance = CalcCenter(otherNearest, &other);
                 delta[i] = nearest - otherNearest;
                 while (delta[i] >= total) {
@@ -664,14 +666,14 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
 static inline PathManager *PathOf(clMrrDisp2 *self) { return self->path; }
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     PathManager *path = PathOf(this);
-    int total = Path_GetTotalCount(path);
+    int total = path->cursor.GetTotalCount();
     /* `long`: the advanced index becomes its own temp numbered above `position`
        (regalloc_patterns 95); with `int` it stays the parameter and r28/r29 swap. */
     long i = index;
     long old = i;
     i = (i + 1) % total;
-    RivalWaypoint *a = Path_GetWaypointPtr(path, old);
-    RivalWaypoint *b = Path_GetWaypointPtr(path, i);
+    Waypoint *a = path->cursor.GetWaypointPtr(old);
+    Waypoint *b = path->cursor.GetWaypointPtr(i);
     if (!a || !b) {
         DebugPrintf("clMrrDisp2::calcCenter error.\n");
         return 0.0f;

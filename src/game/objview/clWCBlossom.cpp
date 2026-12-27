@@ -177,7 +177,7 @@ struct clNormal3D;
 }
 
 void clWCBlossom::Draw() {
-    GXChannel ch(Object_GetRootJObj(model), HSD_JObjGetDObj(Object_GetRootJObj(model)), 0x40000000, 1);
+    GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
     BlossomPetal *e;
     Mtx tmp;
     Mtx m;
@@ -194,7 +194,7 @@ void clWCBlossom::Draw() {
             m[0][3] = e->position.x;
             m[1][3] = e->position.y;
             m[2][3] = e->position.z;
-            Object_SetColorAlphaOnly(model, e->alpha, 0);
+            model->SetColorAlphaOnly(e->alpha, 0);
             ch.PushTransform(m);
         }
     }

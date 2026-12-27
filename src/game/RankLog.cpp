@@ -1115,7 +1115,7 @@ void RankLog_UpdatePerFrame(clRankLog *self)
     }
     air = car->GetDriver()->rank;
     section = car->GetDriver()->coins;
-    float *m = KartDriver_GetKartRootMtx(car->GetDriver());
+    float *m = car->GetDriver()->GetKartRootMtx();
     Vec pos = {0.0f, 0.0f, 0.0f};
     pos.x = m[3];
     pos.y = m[7];
@@ -1132,7 +1132,7 @@ void RankLog_UpdatePerFrame(clRankLog *self)
             g_airStateFrames = 0;
         }
     }
-    if (0.0f == KartMovement_GetVelocityMagnitude(car->GetDriver()) && air == 0) {
+    if (0.0f == car->GetDriver()->GetVelocityMagnitude() && air == 0) {
         g_rankLogStandstillFrames++;
         if (g_rankLogStandstillFrames > g_maxCoins) {
             g_maxCoins = g_rankLogStandstillFrames;

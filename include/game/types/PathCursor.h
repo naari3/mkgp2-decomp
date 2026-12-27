@@ -19,6 +19,15 @@ struct PathCursor {
     PathCursor(Waypoint *points);  /* PathCursor_InitFromPath */
     ~PathCursor();                 /* PathCursor_Free */
     void ResetToPath(Waypoint *points);
+    int HasPathLoaded();
+    int AdvanceIndex(int delta);
+    int GetCurrentIndex();
+    int GetTotalCount();
+    Waypoint *GetWaypointPtr(int index);
+    Waypoint *SetIndex(int index);
+    Waypoint *Advance();
+    int FindBestAhead(int start, int from, int to, float x, float y, float z, float *outDist);
+    int FindNearest(float *outDist, float x, float y, float z, float maxDist);
 #endif
 };
 

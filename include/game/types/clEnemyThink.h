@@ -29,6 +29,29 @@ public:
     virtual unsigned char Collide(KartDriver *other);
     virtual int CancelItem();
     virtual unsigned char GrantItem(int item, unsigned char force);
+    void TimedUpdate();
+    void Update();
+    void Render(int arg);
+    void PickRunChance();
+    int GetPathId();
+    KartDriver *GetDriver();
+    int GetCollidedObject();
+    unsigned char HasItemBoxHit();
+    bool HasItem();
+    void *GetPosition();
+    float GetYaw();
+    float GetYawF();
+    float GetMatrixYaw();
+    void SetAvoidance(unsigned char v);
+    void SetTargetSpeed(float min, float max);
+    void SetItemBoxHit(unsigned char v);
+    void SetItemRestore(int enable);
+    void SetItemTarget(void *target);
+    void SetPosition(float *pos);
+    void SetYaw(float v);
+    void SetMatrixYaw(float v);
+    unsigned char IsItemIdle();
+    void UpdateItemEffects();
 
     AIOwn<KartDriver> driver;               /* 0x10 */
     AIOwn<TornadoEffect> tornado;             /* 0x14 */

@@ -4,6 +4,7 @@
  * clMnSystem is private, so its RTTI is absent from the public base list while
  * MWCC still emits its deleting-destructor adjustment. */
 #include "game/singleton.h"
+#include "game/types/ResCtrl.h"
 #include "game/CardRwResult.h"
 #include "game/GameIds.h"
 #include "game/types/clMnSystem.h"
@@ -437,7 +438,7 @@ void clMnSystem01Single::Update() {
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(a);
-    SpriteHandle_DrawOnce(&ctrl, 7);
+    ctrl.DrawOnce(7);
     fade->Step();
 }
 
@@ -573,7 +574,7 @@ void clMnSystem01Battle::Update() {
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(a);
-    SpriteHandle_DrawOnce(&ctrl, 7);
+    ctrl.DrawOnce(7);
     fade->Step();
 }
 

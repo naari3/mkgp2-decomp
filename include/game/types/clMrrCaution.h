@@ -21,7 +21,7 @@ struct clMrrCaution {
         r.resId = 0x1cd4;
         ShowYX(r,y,x,1.0f);
         r.SetScale(s);
-        if (visible) SpriteHandle_DrawOnce(&r,l);
+        if (visible) r.DrawOnce(l);
         fade->Step();
         if (fade->Done()) {
             if (fade->Value() == 255) fade->Set(255,0,5);

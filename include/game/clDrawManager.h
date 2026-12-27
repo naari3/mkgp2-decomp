@@ -11,18 +11,24 @@ struct clDrawManager;
 extern "C" {
 #endif
 
-#ifndef CLDRAWMANAGER_OWNER /* the callers' view; clDrawManager.cpp defines it as `DrawManager *DrawManager_GetOrCreate()` */
-void DrawManager_GetOrCreate(void);
+struct clDrawManager *DrawManager_GetOrCreate(void);
+void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);
+
+#ifdef __cplusplus
+}
 #endif
-#ifndef CLDRAWMANAGER_OWNER /* the callers' view; the definitions take `DrawManager *self, DrawCallback callback` */
+
+#ifdef __cplusplus
+#include "game/types/clDrawManager.h"
+extern "C" {
+#endif
+/* Methods of clDrawManager (C++ calls the members), by the C names their symbols
+ * keep: the C units call these. */
 int clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
 int clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
-#endif
 void clDrawMan_Buckets_Dispatch(struct clDrawManager *self);
 void clDrawMan_Buckets_Reset(struct clDrawManager *self);
-void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);
 void clDrawMan_SetMaxClipZ(struct clDrawManager *self, float z);
-
 #ifdef __cplusplus
 }
 #endif

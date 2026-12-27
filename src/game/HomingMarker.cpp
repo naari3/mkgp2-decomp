@@ -526,7 +526,7 @@ void HomingMarker::Update() {
 
     scene = GetCourseScene3D();
     if (scene && this->kart) {
-        float *m = KartDriver_GetKartRootMtx(this->kart);
+        float *m = this->kart->GetKartRootMtx();
 
         this->target.x = m[3];
         this->target.y = m[7];

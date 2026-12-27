@@ -1,6 +1,8 @@
 /* This unit emits the weak copy of clACamera's destructor. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/DemoKartScene.h"
+#include "game/types/InputManager.h"
+#include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
@@ -30,11 +32,11 @@ clCGameDemoWC::clCGameDemoWC()
     scene = new clACamera(g_challengeMapWCFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapWCFile, 0);
-    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, g_challengeDemoWCPlayerJoint);
+    joint = normal->ResolveJointByName(g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
@@ -59,7 +61,7 @@ int clCGameDemoWC::Update()
         if (270.0f <= (this->frame += 1.0f)) return 15;
     }
     this->normal->SetAnimFrame(this->frame);
-    clNormal3D_Exec(this->normal);
+    this->normal->Exec();
     SceneSetFrame(this->scene, this->frame);
     this->scene->Tick(-1.0f);
     this->blossom->Update();
@@ -78,19 +80,19 @@ int clCGameDemoWC::Update()
     if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {
-        case 0: KartItem_CancelAndQueueDefault(driver); break;
-        case 1: SetAnimWallHitB(driver); break;
-        case 2: SetAnimWallHitA(driver); break;
+        case 0: driver->CancelAndQueueDefault(); break;
+        case 1: driver->SetAnimWallHitB(); break;
+        case 2: driver->SetAnimWallHitA(); break;
         }
         this->event++;
     }
-    RenderObj_ItemStateMachine_Timed(this->driver, 0, 0.0f, 0.06981111f * distance);
+    this->driver->ItemStateMachine_Timed(0, 0.0f, 0.06981111f * distance);
     TornadoEffect_Tick(this->tornado, GetDisplayBufferIndex());
     this->scene->GetEyePosition(&eye);
     this->scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 15 : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 15 : -2;
 }
 
 static inline float Clamp(float v, float lo, float hi)
@@ -106,8 +108,8 @@ void clCGameDemoWC::Draw()
     float frame;
     if (this->scene->Ready() == 1) {
         DemoScene_BeginDraw(&this->scene);
-        Object_RenderJObjTree(this->normal, 7);
-        KartDriver_RenderTimed(this->driver, 0, 1);
+        this->normal->RenderJObjTree(7);
+        this->driver->RenderTimed(0, 1);
         this->blossom->Draw();
         Scene_DrawItemsAndFlush();
         alpha = 0;

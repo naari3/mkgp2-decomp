@@ -34,11 +34,11 @@ clKPThunder::clKPThunder(HSD_JObj *at) {
     MObjDefaultClass_Restore();
     volcano = new clNormal3D("KP_sky_kasan.dat", 1);
     if (thunder) {
-        Object_SetJObjScaleXYZ(thunder, 0.08f, 0.08f, 0.08f);
-        joints[0] = ResolveJointByName(thunder, "ef_sky_thunder_thunder1_joint");
-        joints[1] = ResolveJointByName(thunder, "ef_sky_thunder_thunder2_joint");
-        joints[2] = ResolveJointByName(thunder, "ef_sky_thunder_thunder3_joint");
-        joints[3] = ResolveJointByName(thunder, "ef_sky_thunder_thunder4_joint");
+        thunder->SetJObjScaleXYZ(0.08f, 0.08f, 0.08f);
+        joints[0] = thunder->ResolveJointByName("ef_sky_thunder_thunder1_joint");
+        joints[1] = thunder->ResolveJointByName("ef_sky_thunder_thunder2_joint");
+        joints[2] = thunder->ResolveJointByName("ef_sky_thunder_thunder3_joint");
+        joints[3] = thunder->ResolveJointByName("ef_sky_thunder_thunder4_joint");
     }
 }
 
@@ -101,11 +101,11 @@ static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x409);
     s->thunder->SetJObjPositionZ(j->translate.z);
     Check(j, 0x2EC);
-    Object_SetJObjRotationX(s->thunder, j->rotate.x);
+    s->thunder->SetJObjRotationX(j->rotate.x);
     Check(j, 0x2FA);
-    Object_SetJObjRotationY(s->thunder, j->rotate.y);
+    s->thunder->SetJObjRotationY(j->rotate.y);
     Check(j, 0x308);
-    Object_SetJObjRotationZ(s->thunder, j->rotate.z);
+    s->thunder->SetJObjRotationZ(j->rotate.z);
     Check(j, 0x3F1);
     s->volcano->SetJObjPositionX(j->translate.x);
     Check(j, 0x3FD);
@@ -113,11 +113,11 @@ static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x409);
     s->volcano->SetJObjPositionZ(j->translate.z);
     Check(j, 0x2EC);
-    Object_SetJObjRotationX(s->volcano, j->rotate.x);
+    s->volcano->SetJObjRotationX(j->rotate.x);
     Check(j, 0x2FA);
-    Object_SetJObjRotationY(s->volcano, j->rotate.y);
+    s->volcano->SetJObjRotationY(j->rotate.y);
     Check(j, 0x308);
-    Object_SetJObjRotationZ(s->volcano, j->rotate.z);
+    s->volcano->SetJObjRotationZ(j->rotate.z);
 }
 void clKPThunder::Draw() {
     if (this->thunder == 0 || this->volcano == 0) return;
@@ -151,11 +151,11 @@ void clKPThunder::Draw() {
                     HSD_JObjClearFlags(b, JOBJ_HIDDEN);
                 }
                 if (j) ApplyTransform(this,j);
-                Object_RenderJObjTree(this->thunder,7);
+                this->thunder->RenderJObjTree(7);
                 int alpha = (unsigned char)alphaA > (unsigned char)alphaB ? alphaA : alphaB;
                 float opacity = (float)(unsigned char)alpha / 255.0f;
-                Object_SetColorAlphaOnly(this->volcano, opacity, 0);
-                Object_RenderJObjTree(this->volcano,7);
+                this->volcano->SetColorAlphaOnly(opacity, 0);
+                this->volcano->RenderJObjTree(7);
             }
         }
     }

@@ -80,16 +80,16 @@ const MapEffectDef g_magicEffectDefs[6] = {
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);
-        HSD_JObjSetFlagsAll(Object_GetRootJObj(g_mapEffectFAModels[i]), JOBJ_BILLBOARD);
-        JObjTree_SetMObjBuffers(Object_GetRootJObj(g_mapEffectFAModels[i]), g_mobjBufferMode1);
+        HSD_JObjSetFlagsAll(g_mapEffectFAModels[i]->GetRootJObj(), JOBJ_BILLBOARD);
+        JObjTree_SetMObjBuffers(g_mapEffectFAModels[i]->GetRootJObj(), g_mobjBufferMode1);
     }
 }
 
 MapEffectFA::MapEffectFA() {
     if (g_mapEffectFARefCount == 0) {
         g_mapEffectFASharedModel = new clNormal3D("KPC_kameck.dat", 1);
-        clNormal3D_SetAnimLoop(g_mapEffectFASharedModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-        g_mapEffectFASharedJoint = ResolveJointByName(g_mapEffectFASharedModel, "KPC_chara_stick_null_joint");
+        g_mapEffectFASharedModel->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        g_mapEffectFASharedJoint = g_mapEffectFASharedModel->ResolveJointByName("KPC_chara_stick_null_joint");
         MObjDefaultClass_Override();
         InitModels();
         MObjDefaultClass_Restore();
@@ -107,7 +107,7 @@ MapEffectFA::MapEffectFA() {
     int i;
     const MapEffectDef *defs = g_magicEffectDefs;
     for (i = 0; i < 6; i++) {
-        parts[i].joint = ResolveJointByName(g_mapEffectFAModels[defs[i].model], defs[i].joint);
+        parts[i].joint = g_mapEffectFAModels[defs[i].model]->ResolveJointByName(defs[i].joint);
         parts[i].frame = -1;
         parts[i].time = 0.0f;
         parts[i].x = 0.0f;
@@ -256,13 +256,13 @@ extern "C" {
 
 void MapEffectFA::Draw() {
     if (this->state == STATE_IDLE) return;
-    Object_SetJObjPositionVec(g_mapEffectFASharedModel, &this->position);
-    Object_SetJObjRotationY(g_mapEffectFASharedModel, this->yaw);
-    Object_SetJObjScaleXYZ(g_mapEffectFASharedModel, this->radius, this->radius, this->radius);
-    Object_SetColorAlphaOnly(g_mapEffectFASharedModel, this->alpha, 0);
+    g_mapEffectFASharedModel->SetJObjPositionVec(&this->position);
+    g_mapEffectFASharedModel->SetJObjRotationY(this->yaw);
+    g_mapEffectFASharedModel->SetJObjScaleXYZ(this->radius, this->radius, this->radius);
+    g_mapEffectFASharedModel->SetColorAlphaOnly(this->alpha, 0);
     g_mapEffectFASharedModel->SetAnimFrame(this->phase);
-    clNormal3D_Exec(g_mapEffectFASharedModel);
-    Object_RenderJObjTree(g_mapEffectFASharedModel, 7);
+    g_mapEffectFASharedModel->Exec();
+    g_mapEffectFASharedModel->RenderJObjTree(7);
     float (*matrix)[4] = HSD_JObjGetMtxPtr(g_mapEffectFASharedJoint);
     Vec position;
     Mtx_GetTranslation(&position, matrix);

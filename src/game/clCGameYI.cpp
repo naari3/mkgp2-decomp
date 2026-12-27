@@ -383,43 +383,43 @@ CoinIcons::CoinIcons(int n) {
     ResCtrl rc;
     rc.resId = 0x14B9;
     rc.Show(g_coinChallengeHudPos[0], g_coinChallengeHudPos[1], 1.0f);
-    icons[0] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[0] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = 0x14C6;
     rc.Show(g_coinChallengeHudPos[2], g_coinChallengeHudPos[3], 1.0f);
-    icons[1] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[1] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = 0x14C8;
     rc.Show(g_coinChallengeHudPos[4], g_coinChallengeHudPos[5], 1.0f);
-    icons[2] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[2] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = 0x14C5;
     rc.Show(g_coinChallengeHudPos[6], g_coinChallengeHudPos[7], 1.0f);
-    icons[3] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[3] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = 0x14BA;
     rc.Show(g_coinChallengeHudPos[8], g_coinChallengeHudPos[9], 1.0f);
-    icons[4] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[4] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = 0x14BA;
     rc.Show(g_coinChallengeHudPos[10], g_coinChallengeHudPos[11], 1.0f);
-    icons[5] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[5] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = 0x14C4;
     float s = 0.8f;
     rc.Show(g_coinChallengeHudPos[12], g_coinChallengeHudPos[13], 1.0f);
     rc.SetScale(s);
-    icons[6] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[6] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = n / 10 + 0x14BA;
     rc.Show(g_coinChallengeHudPos[14], g_coinChallengeHudPos[15], 1.0f);
     rc.SetScale(0.6f);
-    icons[7] = SpriteHandle_CreateDefault(&rc, 0);
-    ResCtrl_Clear(&rc);
+    icons[7] = rc.CreateHandle(0);
+    rc.Clear();
     rc.resId = n % 10 + 0x14BA;
     rc.Show(g_coinChallengeHudPos[16], g_coinChallengeHudPos[17], 1.0f);
     rc.SetScale(0.6f);
-    icons[8] = SpriteHandle_CreateDefault(&rc, 0);
+    icons[8] = rc.CreateHandle(0);
     exiting = 0;
     slide = 0.0f;
 }
@@ -537,7 +537,7 @@ int clCGameYI::Update() {
     if (active == 0) active = 1;
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (g_raceEnded != 1) {
-        input = InputMgr_GetPlayer(GetInputManager(), 0);
+        input = GetInputManager()->GetPlayer(0);
         if (g_autoAccelerate == 0) accelerator = input->GetAccelerator();
         else accelerator = 0.8f;
         brake = input->GetBrake();
@@ -552,7 +552,7 @@ int clCGameYI::Update() {
         car->SetSpeedScale(0.2f);
         car->FrameUpdate(0);
         if (endDelay > 0) car->UpdateCamera(scene, 0);
-        else ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
+        else ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
@@ -601,11 +601,11 @@ int clCGameYI::Update() {
                 if (won != 0) {
                     KartDriver *render = car->GetDriver();
                     hud->ShowChallengeResult(1, CalcResultText(1, 0), render->coins);
-                    KartMovement_ResetOnGoal(car->GetDriver());
+                    car->GetDriver()->ResetOnGoal();
                 } else {
                     KartDriver *render = car->GetDriver();
                     hud->ShowChallengeResult(0, CalcResultText(0, 0), render->coins);
-                    KartMovement_ResetOnTimeout(car->GetDriver());
+                    car->GetDriver()->ResetOnTimeout();
                 }
                 SaveResult(awards, won);
                 icons->exiting = 1;
@@ -624,8 +624,8 @@ int clCGameYI::Update() {
 void clCGameYI::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(PresentOrNull(g_drawManager));
-            clDrawMan_SetMaxClipZ(PresentOrNull(g_drawManager), 2000.0f);
+            PresentOrNull(g_drawManager)->ResetBuckets();
+            PresentOrNull(g_drawManager)->SetMaxClipZ(2000.0f);
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
@@ -636,7 +636,7 @@ void clCGameYI::Draw() {
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
-            clDrawMan_Buckets_Dispatch(PresentOrNull(g_drawManager));
+            PresentOrNull(g_drawManager)->Dispatch();
             env->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_IRIS);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), SCREENFX_SHAKE);

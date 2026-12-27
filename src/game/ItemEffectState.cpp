@@ -39,8 +39,8 @@ int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) 
     if (hidden) return 0;
     if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
     result->kart = target;
-    matrix = KartDriver_GetKartRootMtx(kart);
-    KartDriver_GetJointPosition(target, -1, &delta);
+    matrix = kart->GetKartRootMtx();
+    target->GetJointPosition(-1, &delta);
     delta.x -= matrix[3];
     delta.y = 0.0f;
     delta.z -= matrix[11];
@@ -58,8 +58,8 @@ int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) 
     dot = PSVECDotProduct(&right, &delta);
     if (PSVECDotProduct(&forward, &delta) < 0.0f) return 0;
     if ((float)__fabs(dot) < 0.6f) result->side = 0;
-    else if (dot < 0.0f) SetAnimWallHitA(target);
-    else SetAnimWallHitB(target);
+    else if (dot < 0.0f) target->SetAnimWallHitA();
+    else target->SetAnimWallHitB();
     return 1;
 }
 
@@ -73,8 +73,8 @@ int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) 
     if (hidden) return 0;
     if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
     result->kart = target;
-    matrix = KartDriver_GetKartRootMtx(kart);
-    KartDriver_GetJointPosition(target, -1, &delta);
+    matrix = kart->GetKartRootMtx();
+    target->GetJointPosition(-1, &delta);
     if ((float)__fabs(delta.y - matrix[7]) > 40.0f) return 0;
     delta.x -= matrix[3];
     delta.y = 0.0f;
@@ -108,8 +108,8 @@ int RearTargetPicker::FindRearTarget_v3(KartDriver *target, RearTarget *result) 
     if (hidden) return 0;
     if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
     result->kart = target;
-    matrix = KartDriver_GetKartRootMtx(kart);
-    KartDriver_GetJointPosition(target, -1, &delta);
+    matrix = kart->GetKartRootMtx();
+    target->GetJointPosition(-1, &delta);
     if ((float)__fabs(delta.y - matrix[7]) > 40.0f) return 0;
     delta.x -= matrix[3];
     delta.y = 0.0f;

@@ -30,10 +30,10 @@ clKPCandle::clKPCandle(HSD_JObj *src) {
     if (model == 0) {
         return;
     }
-    HSD_JObjClearFlagsAll(Object_GetRootJObj(model), JOBJ_BILLBOARD_MASK);
-    HSD_JObjSetFlagsAll(Object_GetRootJObj(model), JOBJ_VBILLBOARD);
-    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjScaleXYZ(model, 1.5f, 1.5f, 1.5f);
+    HSD_JObjClearFlagsAll(model->GetRootJObj(), JOBJ_BILLBOARD_MASK);
+    HSD_JObjSetFlagsAll(model->GetRootJObj(), JOBJ_VBILLBOARD);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetJObjScaleXYZ(1.5f, 1.5f, 1.5f);
     chain = src == 0 ? 0 : src->child;
 }
 
@@ -46,7 +46,7 @@ clKPCandle::~clKPCandle() {
 
 void clKPCandle::Update() {
     if (model) {
-        clNormal3D_Exec(model);
+        model->Exec();
     }
 }
 
@@ -61,8 +61,8 @@ void clKPCandle::Draw() {
         HSD_JObjGetTranslation(jobj, &pos);
         pos.y += 8.0f;
         if (Cull_SphereVisible(&pos, 10.0f)) {
-            Object_SetJObjPositionVec(model, &pos);
-            Object_RenderJObjTree(model, 7);
+            model->SetJObjPositionVec(&pos);
+            model->RenderJObjTree(7);
         }
     }
 }

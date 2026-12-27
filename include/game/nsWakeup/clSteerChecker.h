@@ -50,7 +50,7 @@ struct clSteerChecker : clInterface {
         return CHECK_OK;
     }
     int StepInputCheck() {
-        InputMgr_GetPlayer(GetInputManager(), 0);
+        GetInputManager()->GetPlayer(0);
         return CHECK_ERROR;
     }
     virtual ~clSteerChecker();
@@ -111,7 +111,7 @@ inline void nsWakeup::clSteerChecker::Draw() {
         rc.width=540.0f; rc.height=380.0f;
         rc.Show(320.0f,240.0f,1.0f);
         rc.SetColor(0xFFFFFF7F);
-        SpriteHandle_DrawOnce(&rc,7);
+        rc.DrawOnce(7);
     }
 }
 extern "C" inline clInterface *clSteerChecker_New() { return new WelcomeObject; }

@@ -45,7 +45,7 @@ extern "C" clGameRuleSelector *VSModeIntro_Ctor(void)
 
 int clGameRuleSelector::Update()
 {
-    InputPlayer *pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
     unsigned char pressed = pad->IsPressed(1);
 
     switch (cursor) {

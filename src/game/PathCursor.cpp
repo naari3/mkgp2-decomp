@@ -54,59 +54,52 @@ static float PathCursor_Sqrt(float x)
     return x;
 }
 
-int PathManager_HasPathLoaded(PathCursor *path)
-{
-    return path->points != 0;
+int PathCursor::HasPathLoaded() {
+    return points != 0;
 }
 
-int PathIndex_AdvanceCircular(PathCursor *path, int delta)
-{
-    return PathCursor_Wrap(path, delta);
+int PathCursor::AdvanceIndex(int delta) {
+    return PathCursor_Wrap(this, delta);
 }
 
-int Path_GetCurrentIndex(PathCursor *path)
-{
-    return path->cursor;
+int PathCursor::GetCurrentIndex() {
+    return cursor;
 }
 
-int Path_GetTotalCount(PathCursor *path)
-{
-    return path->count;
+int PathCursor::GetTotalCount() {
+    return count;
 }
 
-Waypoint *Path_GetWaypointPtr(PathCursor *path, int index)
-{
-    if (path->points == 0) {
+Waypoint *PathCursor::GetWaypointPtr(int index) {
+    if (points == 0) {
         return 0;
     }
     if (index < 0) {
         return 0;
     }
-    if (index >= path->count) {
+    if (index >= count) {
         return 0;
     }
-    return &path->points[index];
+    return &points[index];
 }
 
-Waypoint *PathCursor_SetIndex(PathCursor *path, int index)
-{
-    if (path->points == 0) {
+Waypoint *PathCursor::SetIndex(int index) {
+    if (points == 0) {
         return 0;
     }
     if (index < 0) {
         return 0;
     }
-    if (index >= path->count) {
+    if (index >= count) {
         return 0;
     }
-    path->cursor = index;
-    return &path->points[index];
+    cursor = index;
+    return &points[index];
 }
 
-Waypoint *Waypoint_Advance(PathCursor *path)
-{
-    path->cursor = (path->cursor + 1) % path->count;
-    return &path->points[path->cursor];
+Waypoint *PathCursor::Advance() {
+    cursor = (cursor + 1) % count;
+    return &points[cursor];
 }
 
 static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, float x, float z)
@@ -139,39 +132,38 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     return dist * dot;
 }
 
-int Waypoint_FindBestAhead(PathCursor *path, int start, int from, int to, float x, float y, float z, float *outDist)
-{
+int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, float z, float *outDist) {
     int best;
     int saved;
     int step;
     float dist;
 
-    if (path->points == 0) {
+    if (this->points == 0) {
         return -1;
     }
     if (start < 0) {
         return -1;
     }
-    if (start >= path->count) {
+    if (start >= this->count) {
         return -1;
     }
     if (from >= to) {
         return -1;
     }
-    saved = path->cursor;
+    saved = this->cursor;
     step = from;
     dist = -1.0f;
     best = -1;
-    path->cursor = start;
+    this->cursor = start;
     for (; step <= to; step++) {
-        dist = PathCursor_ProjectAlongSegment(path, step, x, z);
+        dist = PathCursor_ProjectAlongSegment(this, step, x, z);
         if (dist >= 0.0f) {
-            best = PathCursor_Wrap(path, step);
+            best = PathCursor_Wrap(this, step);
             break;
         }
     }
     if (saved != -1) {
-        path->cursor = saved;
+        this->cursor = saved;
     }
     if (outDist != 0) {
         *outDist = dist;
@@ -221,33 +213,31 @@ static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, 
     return PathCursor_Sqrt(dx);
 }
 
-int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z,
-                         float maxDist)
-{
+int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {
     int i;
     int saved;
     int best;
     float bestDist;
     float dist;
 
-    if (path->points == 0) {
+    if (this->points == 0) {
         return -1;
     }
-    saved = path->cursor;
+    saved = this->cursor;
     bestDist = maxDist;
     best = -1;
-    path->cursor = 0;
-    for (i = 0; path->points[i].flag >= 0; i++) {
-        dist = Nearest_CursorDistance(path, x, y, z);
+    this->cursor = 0;
+    for (i = 0; this->points[i].flag >= 0; i++) {
+        dist = Nearest_CursorDistance(this, x, y, z);
         if (dist < maxDist && dist < bestDist) {
             best = i;
             bestDist = dist;
         }
-        path->cursor++;
+        this->cursor++;
     }
-    path->cursor = saved;
+    this->cursor = saved;
     if (outDist != 0) {
-        *outDist = Nearest_OffsetDistance(path, 4, x, y, z);
+        *outDist = Nearest_OffsetDistance(this, 4, x, y, z);
     }
     return best;
 }

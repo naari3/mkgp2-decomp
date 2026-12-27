@@ -22,9 +22,9 @@ clRnkDisp::clRnkDisp(int layer_)
     alpha->Set(0, 0, 1);
     ResCtrl res;
     res.resId = 0xB23;
-    sprites[0] = SpriteHandle_CreateDefault(&res, layer);
+    sprites[0] = res.CreateHandle(layer);
     res.mode = 3;
-    sprites[1] = SpriteHandle_CreateDefault(&res, layer);
+    sprites[1] = res.CreateHandle(layer);
     for (int i = 0; i < 2; ++i) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);

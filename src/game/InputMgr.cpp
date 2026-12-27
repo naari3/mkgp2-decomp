@@ -5,11 +5,11 @@
 
 /* ---- InputMgr_GetPlayer.c ---- */
 /* The manager holds one player input; any other index has none. */
-extern "C" clInputInterface *InputMgr_GetPlayer(InputManager *mgr, unsigned int playerIdx) {
+clInputInterface *InputManager::GetPlayer(unsigned int playerIdx) {
     if (playerIdx >= 1) {
         return 0;
     }
-    return (&mgr->input)[playerIdx];
+    return (&input)[playerIdx];
 }
 
 /* ---- InputObj_TickAndDispatch.cpp ---- */

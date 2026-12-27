@@ -98,11 +98,11 @@ clKPTrap::clKPTrap() {
             GrowEntry *e=&entries[used];
             char name[32];
             sprintf(name,"KP_castle_jkabe_%02d_atari_joint",bit);
-            HSD_JObj *a=ResolveJointByName(model,name);
+            HSD_JObj *a=model->ResolveJointByName(name);
             sprintf(name,"KP_castle_jkabe_%02d_hani_joint",bit);
-            HSD_JObj *b=ResolveJointByName(model,name);
+            HSD_JObj *b=model->ResolveJointByName(name);
             sprintf(name,"KP_castle_jkabe_%02d_joint",bit);
-            e->jobj=ResolveJointByName(model,name);
+            e->jobj=model->ResolveJointByName(name);
             if (!e->jobj || !a || !b) continue;
             DListQuadInfo face;
             if (DList_GetWorldQuads(b,GetJointPObj(b),&face,1)) {
@@ -169,9 +169,9 @@ void clKPTrap::Update() {
                 KartDriver *kart = RaceSlot_GetDriverPtr(k);
                 if (kart && kart->lap < g_totalLaps) {
                     Vec p;
-                    p.x = KartDriver_GetKartRootMtx(kart)[3];
-                    p.y = KartDriver_GetKartRootMtx(kart)[7];
-                    p.z = KartDriver_GetKartRootMtx(kart)[11];
+                    p.x = kart->GetKartRootMtx()[3];
+                    p.y = kart->GetKartRootMtx()[7];
+                    p.z = kart->GetKartRootMtx()[11];
                     if (e->trigger->Contains(&p)) {
                         e->state = GROW_TRIGGERED;
                         e->sub->active = 1;

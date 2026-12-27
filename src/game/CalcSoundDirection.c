@@ -6,13 +6,13 @@
 #include "game/CalcSoundDirection.h"
 #include "game/types/PathEntry.h"
 
-#include "game/types/RivalWaypoint.h"
+#include "game/types/PathCursor.h"
 
 int g_autoDriveLookahead = 6;
 int g_autoDriveLastSegment = -1;
 int *g_autoDrivePathCopy;          /* .sbss 0x806D10EC: the same pointer again */
 int *g_autoDrivePath;              /* .sbss 0x806D10E8 */
-RivalWaypoint *g_autoDriveTarget;    /* .sbss 0x806D10E4 */
+Waypoint *g_autoDriveTarget;    /* .sbss 0x806D10E4 */
 int g_autoDrivePathEmptyEntries;  /* .sbss: leading empty entries */
 #include "game/PathManager.h"
 #include "game/KartItem.h"
@@ -39,7 +39,7 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     Vec vec;
     float mtx[3][4];
     PathEntry *entry;
-    RivalWaypoint *point;
+    Waypoint *point;
     int segment;
     float steer;
 

@@ -24,13 +24,11 @@ int BattleRoulette_TickAndGetCounter();
 #include "game/clGame.h"
 struct KartDriver;
 float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, int);
-int KartMovement_GetCurrentItemId(struct KartDriver *);
 unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ItemSelect.h"
 #include "game/ThinkBoxCreate.h"
 Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
-unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *, Vec *, Vec *);
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
 void PathManager_UpdateAll(struct PathManager *);
@@ -44,8 +42,6 @@ void RaceResult_StoreLatest(int, int, float, float);
 int RaceResult_InsertSortedRank(int, int, float, float);
 #include "game/CObjLineBuffer.h"
 void Jyugemu_Flag_SetKartDriver(void *, void *);
-void KartMovement_ResetOnGoal(struct KartDriver *);
-void KartMovement_ResetOnTimeout(struct KartDriver *);
 void CoinSystem_TimedUpdate();
 float Saturate_Double(float, float, float);
 }

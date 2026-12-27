@@ -1,4 +1,5 @@
 #include "game/mapobject/mapobject.h"
+#include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
@@ -464,7 +465,7 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
     }
     joints = new HSD_JObj *[count];
     for (j = 0; j < count; j++) {
-        joints[j] = ResolveJointByName(root, names[j]);
+        joints[j] = root->ResolveJointByName(names[j]);
     }
     for (i = 0, desc = descs;; desc++, i++) {
         Zone *zone;

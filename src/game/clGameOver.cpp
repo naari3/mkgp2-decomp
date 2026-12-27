@@ -64,7 +64,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     res.y = 240.0f;
     res.z = 1.0f;
     res.SetColor(0);
-    fade = SpriteHandle_CreateDefault(&res, 5);
+    fade = res.CreateHandle(5);
     SpriteHandle_SetActiveFlag(fade, 0);
     SpriteHandle_RecomputeCull(fade);
     int buffer;
@@ -102,7 +102,7 @@ void clGameOver::Update() {
         return;
     }
     unsigned char pressed;
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     pressed = 1;
     if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= 0.5f)) {
         pressed = 0;

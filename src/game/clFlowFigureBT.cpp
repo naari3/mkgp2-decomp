@@ -47,7 +47,7 @@ int clFlowFigureBT::Step() {
     if (state != -1) {
         return state;
     }
-    in = InputMgr_GetPlayer(GetInputManager(), 0);
+    in = GetInputManager()->GetPlayer(0);
     if (in->IsHeld(0x400)) {
         SetRumbleMode(1, 1, 1);
     }

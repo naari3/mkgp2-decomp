@@ -295,7 +295,7 @@ extern clItemBoxManager *g_itemBoxManager;
 
 
 
-#define Pad0() InputMgr_GetPlayer(GetInputManager(), 0)
+#define Pad0() GetInputManager()->GetPlayer(0)
 
 #include "game/types/operator_new.h"
 
@@ -470,13 +470,13 @@ public:
 public:
     clHidaka_test06() {
         ResCtrl r;
-        ResCtrl_Clear(&r);
+        r.Clear();
         r.resId = 0x868;
         r.flag = 1;
         r.x = 320.0f;
         r.y = 240.0f;
         r.z = 1.0f;
-        SpriteHandle_CreateDefault(&r, 0);
+        r.CreateHandle(0);
     }
 };
 
@@ -693,9 +693,9 @@ static inline void Particle_UpdatePool(void)
             e->done = AnimState_Step(&e->anim);
             if (e->handle == 0 && e->id != -1) {
                 ResCtrl r;
-                ResCtrl_Clear(&r);
+                r.Clear();
                 r.resId = e->id;
-                e->handle = (int)SpriteHandle_CreateDefault(&r, e->type);
+                e->handle = (int)r.CreateHandle(e->type);
             }
             if (*state == 2 && e->done) {
                 SpriteHandle_Destroy(e->handle);
@@ -933,13 +933,13 @@ unsigned char clHidaka_test00::Update()
         ReleaseResource(prev);
     }
     ResCtrl r;
-    ResCtrl_Clear(&r);
+    r.Clear();
     r.resId = g_dbgSprMng2TestResId;
     r.flag = 1;
     r.x = 320.0f;
     r.y = 240.0f;
     r.z = 1.0f;
-    SpriteHandle_DrawOnce(&r, 1);
+    r.DrawOnce(1);
     return 0;
 }
 
@@ -959,20 +959,20 @@ unsigned char clHidaka_test01::Update()
         return 1;
     }
     ResCtrl r;
-    ResCtrl_Clear(&r);
+    r.Clear();
     r.resId = 0xBFF;
     r.flag = 1;
     r.x = 150.0f;
     r.y = 240.0f;
     r.z = 1.0f;
-    SpriteHandle_DrawOnce(&r, 0);
-    ResCtrl_Clear(&r);
+    r.DrawOnce(0);
+    r.Clear();
     r.resId = 0x1E91;
     r.flag = 1;
     r.x = 300.0f;
     r.y = 240.0f;
     r.z = 1.0f;
-    SpriteHandle_DrawOnce(&r, 0);
+    r.DrawOnce(0);
     return 0;
 }
 
@@ -1360,20 +1360,20 @@ void clHidaka_test02::UpdateCamera()
 void clHidaka_test02::Draw()
 {
     if (scene != 0 && env != 0 && scene->Ready()) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         scene->DebugFlush();
         env->RenderObjects_Timed();
         env->RenderSubsystemPass2_Timed();
         clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
         obj->SetJObjFlagsAll(0x800);
-        Object_SetJObjPositionVec(obj, &target);
-        Object_SetJObjScaleXYZ(obj, 1.0f, 1.0f, 1.0f);
-        Object_DriveAnimMatrix(obj);
-        clNormal3D_Exec(obj);
-        Object_SetColorRGBA(obj, 0, 1.0f, 1.0f, 1.0f, 1.0f);
-        Object_RenderJObjTree(obj, 7);
+        obj->SetJObjPositionVec(&target);
+        obj->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);
+        obj->DriveAnimMatrix();
+        obj->Exec();
+        obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
+        obj->RenderJObjTree(7);
         clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        clDrawMan_Buckets_Dispatch(DrawManager_Get());
+        DrawManager_Get()->Dispatch();
         scene->Render();
     }
 }
@@ -1418,7 +1418,7 @@ void clHidaka_test03::Draw()
 
     {
         ResCtrl r;
-        ResCtrl_Clear(&r);
+        r.Clear();
         r.mode = 2;
         r.flag = 0;
         r.x = 0.0f;
@@ -1427,7 +1427,7 @@ void clHidaka_test03::Draw()
         r.width = 640.0f;
         r.height = 480.0f;
         for (int k = 0; k < 4; k++) r.colors[k] = -1;
-        SpriteHandle_DrawOnce(&r, 0);
+        r.DrawOnce(0);
         SpriteHandle_DrawAllLayersThunk2();
     }
     DbgScene_Setup2D();
@@ -1532,7 +1532,7 @@ void clHidaka_test05::Draw()
 {
     DbgScene_Setup2D();
     ResCtrl r;
-    ResCtrl_Clear(&r);
+    r.Clear();
     r.flag = 1;
     r.x = 0.0f;
     r.y = 0.0f;
@@ -1572,12 +1572,12 @@ unsigned char clHidaka_test07::Update()
 void clHidaka_test07::Draw()
 {
     DbgScene_Setup2D();
-    Object_SetColorRGBA(obj, 0, 1.0f, 1.0f, 1.0f, 1.0f);
-    Object_SetJObjPositionXYZ(obj, 100.0f, 100.0f, 0.0f);
-    Object_SetJObjScaleXYZ(obj, 1.0f, 1.0f, 1.0f);
-    clNormal3D_Exec(obj);
-    Object_DriveAnimMatrix(obj);
-    Object_RenderJObjTree(obj, 7);
+    obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
+    obj->SetJObjPositionXYZ(100.0f, 100.0f, 0.0f);
+    obj->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);
+    obj->Exec();
+    obj->DriveAnimMatrix();
+    obj->RenderJObjTree(7);
 }
 
 clHidaka_test07::~clHidaka_test07()
@@ -1693,14 +1693,14 @@ unsigned char clHidaka_test11::Update()
     if (pad->IsHeld(1) == 1) {
         for (i = 0; i < g_scrollListCount; i++) {
             ResCtrl r;
-            ResCtrl_Clear(&r);
+            r.Clear();
             r.resId = g_scrollListEntries[i].id;
             r.flag = 1;
             r.x = g_scrollListEntries[i].x;
             r.y = g_scrollListY + g_scrollListEntries[i].y;
             r.z = 1.0f;
             r.rotation = g_scrollListEntries[i].w;
-            SpriteHandle_DrawOnce(&r, 7);
+            r.DrawOnce(7);
         }
     }
     SprSlot_ClearAll();

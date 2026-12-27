@@ -2,6 +2,7 @@
  * One TU with RTTI, so it owns the vtable __vt__16clCSSceneGetRace, the base list
  * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings. */
 #include "game/clCSSceneGetRace_private.h"
+#include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 
 static SpriteResourceId sBannerSprite = { 0x68 };
@@ -107,7 +108,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0);
-    fade = SpriteHandle_CreateDefault(&rc, 3);
+    fade = rc.CreateHandle(3);
 }
 
 void clCSSceneGetRace::Destroy() { delete this; }

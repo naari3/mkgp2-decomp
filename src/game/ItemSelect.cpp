@@ -34,7 +34,7 @@ int g_multiItemByCount[13][3] = {
 #include "game/clGame.h"
 
 inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
-    if (KartMovement_GetCurrentItemId(kart) != -1) {
+    if (kart->GetCurrentItemId() != -1) {
         return 1;
     }
     if (this->timer != 0) {
@@ -61,7 +61,7 @@ unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
     if (this->hud != 0) {
         this->hud->SetItem(-1, 0);
     }
-    KartItem_CancelAndQueueDefault(kart);
+    kart->CancelAndQueueDefault();
     this->cooldown = 0x1e;
     this->visible = 1;
     return 1;
@@ -70,7 +70,7 @@ unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
 unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
     if (IsBusy(kart) == 1) {
         if (queue == 1 && this->queuedItem == -1) {
-            if (KartMovement_GetCurrentItemId(kart) == ITEM_BERO || KartMovement_GetCurrentItemId(kart) == 0xef) {
+            if (kart->GetCurrentItemId() == ITEM_BERO || kart->GetCurrentItemId() == 0xef) {
                 this->queuedItem = item;
             }
         }
@@ -154,7 +154,7 @@ void ItemSelect::DrawUIHelperIfActive()
  * The two switches intentionally retain the per-item presentation mapping. */
 
 static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
-    if (KartMovement_GetCurrentItemId(car->GetDriver()) != -1) return 1;
+    if (car->GetDriver()->GetCurrentItemId() != -1) return 1;
     if (self->timer != 0) return 1;
     return 0;
 }
@@ -256,7 +256,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                 }
                 this->usesLeft = count;
             }
-            if (KartMovement_EquipItem(kart, this->slots[this->slot].itemId) == 1) {
+            if (kart->EquipItem(this->slots[this->slot].itemId) == 1) {
                 this->cooldown = 0;
                 if (this->playSE == 1) ClearLights();
                 this->visible = 1;

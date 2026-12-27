@@ -329,7 +329,7 @@ void clRsContinueTaskBT::Update() {
         Select();
         break;
     case STATE_WAIT_OTHERS:
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetPressed(0x2000)) {
+        if (GetInputManager()->GetPlayer(0)->GetPressed(0x2000)) {
             PCBComm_SetEntryPressed();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
@@ -428,9 +428,9 @@ void clRsContinueTaskBT::Draw() {
     {
         CourseBanner *p = panel.get();
         if (p->state != CourseBanner::STATE_HIDDEN) {
-            SpriteHandle_DrawOnce(&p->main, 6);
-            SpriteHandle_DrawOnce(&p->labels[0], 6);
-            SpriteHandle_DrawOnce(&p->labels[1], 6);
+            p->main.DrawOnce(6);
+            p->labels[0].DrawOnce(6);
+            p->labels[1].DrawOnce(6);
         }
     }
 }

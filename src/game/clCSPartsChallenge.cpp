@@ -23,6 +23,7 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
 typedef float Mtx[3][4];
 #include "game/types/Vec.h"
 #define TEXTMANAGER_EXTERN_CTOR
+#define RESCTRL_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
 extern "C" {
@@ -32,8 +33,6 @@ extern "C" {
 
 #include "game/types/InputPlayer.h"
 
-#define RESCTRL_EXTERN_DTOR
-#include "game/types/ResCtrl.h"
 inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
@@ -157,8 +156,8 @@ void clCSPartsChallenge::Update() {
     }
     pressed = 0;
     if (state == 1 || state == 6) {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(INPUT_ACCEL) ||
-            InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
+            GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
             SetRumbleMode(0, 1, 1);
             pressed = 1;
         }
@@ -357,7 +356,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
     rc.y = 238.0f;
     rc.z = 1.0f;
     rc.SetColor((unsigned char)alpha | 0xFFFFFF00);
-    SpriteHandle_DrawOnce(&rc, 5);
+    rc.DrawOnce(5);
     TextManager t0;
     TextManager t1;
     TextManager t2;

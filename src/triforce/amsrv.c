@@ -1,3 +1,5 @@
+/* Triforce media board service: board-side requests that read and write
+ * game memory, plus the two link status blocks. */
 #include <triforce/amsrv_private.h>
 
 static NetLinkA LinkA __attribute__((aligned(32)));

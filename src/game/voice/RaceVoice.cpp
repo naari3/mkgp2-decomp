@@ -1538,7 +1538,7 @@ int Race_PerFrameTickAndAudio(void) {
         for (k = 0; k < 8; entries++, k++) {
             entry = entries;
             if (entry->id != -1) {
-                float *matrix = KartDriver_GetKartRootMtx(entry->kart);
+                float *matrix = entry->kart->GetKartRootMtx();
                 entry->lastX = matrix[3];
                 entry->lastZ = matrix[11];
                 entry->present = 0;
@@ -4389,7 +4389,7 @@ RaceEntry *RaceVoice_FindEntryByPlayer(int player) {
 /* line: x1, z1, x2, z2 of a checkpoint segment in the course tables. */
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     Seg *s = (Seg *)line;
-    float *m = KartDriver_GetKartRootMtx(entry->kart);
+    float *m = entry->kart->GetKartRootMtx();
     float px = m[3];
     float pz = m[11];
     float qx = entry->lastX;
@@ -4442,8 +4442,8 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
         return -1.0f;
     }
-    m = KartDriver_GetKartRootMtx(self);
-    KartDriver_GetJointPosition(other, -1, &v);
+    m = self->GetKartRootMtx();
+    other->GetJointPosition(-1, &v);
     v.x -= m[3];
     v.y = 0.0f;
     v.z -= m[11];
@@ -4489,8 +4489,8 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
         return -1.0f;
     }
-    m = KartDriver_GetKartRootMtx(self);
-    KartDriver_GetJointPosition(other, -1, &v);
+    m = self->GetKartRootMtx();
+    other->GetJointPosition(-1, &v);
     v.x -= m[3];
     v.y = 0.0f;
     v.z -= m[11];

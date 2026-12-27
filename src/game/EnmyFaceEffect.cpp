@@ -1194,18 +1194,18 @@ inline void clEFacePoly::DrawPen(const int &pen, FaceMtx &projection, FaceMtx &t
         models[pen]->SetAnimBinding(temporary, 0);
         models[pen]->SetAnimFrame(frame);
         if (pen == clEFacePolyEffect::PEN_RAKUGAKI) {
-            clNormal3D_Exec(models[pen]);
+            models[pen]->Exec();
             if (timer >= 160) {
                 effect->done = 1;
             }
         } else if (pen == clEFacePolyEffect::PEN_PENCIL) {
-            clNormal3D_Exec(models[pen]);
+            models[pen]->Exec();
             if (timer >= 360) {
                 effect->done = 1;
             }
         }
-        Object_DriveAnimMatrix(models[pen]);
-        Object_RenderJObjTree(models[pen], 7);
+        models[pen]->DriveAnimMatrix();
+        models[pen]->RenderJObjTree(7);
     }
 }
 
@@ -1355,7 +1355,7 @@ static void ReportLoadErrors(int line) { OSReport("Can't Load File!! - EnmyFaceE
 void clEFacePoly::Trigger(int item) {
     effect->Start(item);
     for (int i = 0; i < 2; i++) {
-        clNormal3D_SetAnimLoop(models[i], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        models[i]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     }
     timer = 0;
 }

@@ -8,6 +8,7 @@ C_REGION_END
 #include "game/types/FinalLapBanner.h"
 #pragma cplusplus reset
 #include "game/LapBanner.h"
+#include "game/KartItem.h"
 C_REGION_BEGIN
 /*
  * LapBannerScene @ 0x800882B8..0x80088700 (.text)

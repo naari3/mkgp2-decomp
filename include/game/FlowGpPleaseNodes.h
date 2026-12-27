@@ -33,7 +33,7 @@ inline void nsMenuUtil::clFilterNode::Draw() {
     ctrl.Show(320.0f, 240.0f, 1.0f);
     unsigned int color = PackRGBA(r, g, b, FilterAlpha(tracks[0].value));
     ctrl.SetColor(color);
-    SpriteHandle_DrawOnce(&ctrl, layer);
+    ctrl.DrawOnce(layer);
 }
 
 /* An ordinary function behind clFilterNode::Draw: it is generated ahead of

@@ -88,11 +88,11 @@ clWCYukinko::clWCYukinko() {
     items = (YukinkoEntry *)AllocArray(count * sizeof(YukinkoEntry));
     for (i = 0; i < count; i++) {
         items[i].model = new clNormal3D(resource, 0);
-        clNormal3D_SetAnimLoop(items[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-        Object_SetJObjPositionVec(items[i].model, &positions[i].pos);
-        Object_SetJObjRotationY(items[i].model, positions[i].yaw);
-        items[i].scrollJoint = ResolveJointByName(items[i].model, "map_chara_uv_effect_joint");
-        items[i].sourceJoint = ResolveJointByName(items[i].model, "map_chara_mouth_joint");
+        items[i].model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+        items[i].model->SetJObjPositionVec(&positions[i].pos);
+        items[i].model->SetJObjRotationY(positions[i].yaw);
+        items[i].scrollJoint = items[i].model->ResolveJointByName("map_chara_uv_effect_joint");
+        items[i].sourceJoint = items[i].model->ResolveJointByName("map_chara_mouth_joint");
         items[i].delay = 0;
     }
     model = new clNormal3D("ef_snowmark.dat", 1);
@@ -185,7 +185,7 @@ void clWCYukinko::Update() {
         Vec nearest = {0.0f, 0.0f, 0.0f};
         for (i = 0; i < count; i++) {
             entry = &items[i];
-            Object_GetJObjPositionVec(entry->model, &pos);
+            entry->model->GetJObjPositionVec(&pos);
             PSVECSubtract(&eye, &pos, &diff);
             distance = PSVECSquareMag(&diff);
             if (nearestDist < 0.0f || distance < nearestDist) {
@@ -213,7 +213,7 @@ void clWCYukinko::Update() {
 
 static inline void DrawParticles(Owner *o, float (*view)[4], int& i) {
     YukinkoParticle *p;
-        GXChannel ch(Object_GetRootJObj(o->model), HSD_JObjGetDObj(Object_GetRootJObj(o->model)), 0x40000000, 1);
+        GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);
         Mtx m;
         for (i = 0; i < 60; i++) {
             p = &o->particles[i];
@@ -223,7 +223,7 @@ static inline void DrawParticles(Owner *o, float (*view)[4], int& i) {
                 m[0][3] = p->pos.x;
                 m[1][3] = p->pos.y;
                 m[2][3] = p->pos.z;
-                Object_SetColorAlphaOnly(o->model, p->alpha, 0);
+                o->model->SetColorAlphaOnly(p->alpha, 0);
                 ch.PushTransform(m);
             }
         }
@@ -239,13 +239,13 @@ void clWCYukinko::Draw() {
         view = GetCourseScene3D()->GetProjMatrix_Cached();
         for (i = 0; i < count; i++) {
             items = this->items;
-            Object_GetJObjPositionVec(items[i].model, &pos);
+            items[i].model->GetJObjPositionVec(&pos);
             pos.y += 40.0f;
             if (Cull_SphereVisibleEx(&pos, &projected, 100.0f)) {
                 if (projected.z > (-1500.0f)) {
-                    clNormal3D_Exec(items[i].model);
+                    items[i].model->Exec();
                 }
-                Object_RenderJObjTree(items[i].model, 7);
+                items[i].model->RenderJObjTree(7);
             }
         }
         DrawParticles(this, view, i);

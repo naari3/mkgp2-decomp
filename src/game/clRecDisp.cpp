@@ -4,6 +4,7 @@
  * std::list<float> functions between. Deferred inlining: functions are
  * defined in reverse address order. */
 #include "game/RaceDigitsPrivate.h"
+#include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/RaceDigitGapPrivate.h"
 #include "game/types/clCDispInterface.h"
@@ -113,14 +114,14 @@ DigitPanel::DigitPanel(int layer_)
         reveal->Set(0, 10, 20);
     }
     ResCtrl ctrl;
-    ResCtrl_Clear(&ctrl);
+    ctrl.Clear();
     ctrl.flag = 0;
     ctrl.x = 0.0f;
     ctrl.y = 0.0f;
     ctrl.z = 1.0f;
     ctrl.resId = 0xB53;
     for (int i = 0; i < 10; i++) {
-        sprites[i] = SpriteHandle_CreateDefault(&ctrl, layer);
+        sprites[i] = ctrl.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
@@ -249,27 +250,27 @@ clRecDisp::clRecDisp(int mode_, int layer_)
     {
         ResCtrl a;
         a.resId = 0xBD3;
-        sprites[2] = SpriteHandle_CreateDefault(&a, layer);
+        sprites[2] = a.CreateHandle(layer);
     }
     {
         ResCtrl b;
         if (g_gameMode == GAMEMODE_TA) {
             b.resId = 0xBF1;
-            sprites[3] = SpriteHandle_CreateDefault(&b, layer);
+            sprites[3] = b.CreateHandle(layer);
         } else {
             b.resId = 0xBD3;
-            sprites[3] = SpriteHandle_CreateDefault(&b, layer);
+            sprites[3] = b.CreateHandle(layer);
         }
     }
     {
         ResCtrl c;
         c.resId = 0xB52;
-        sprites[0] = SpriteHandle_CreateDefault(&c, layer);
+        sprites[0] = c.CreateHandle(layer);
     }
     {
         ResCtrl d;
         d.resId = g_gameMode == GAMEMODE_TA ? 0xBF0 : 0xB51;
-        sprites[1] = SpriteHandle_CreateDefault(&d, layer);
+        sprites[1] = d.CreateHandle(layer);
     }
     for (int i = 0; i < 4; i++) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);

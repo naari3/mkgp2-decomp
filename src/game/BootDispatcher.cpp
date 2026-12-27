@@ -356,8 +356,8 @@ extern "C" unsigned char ServiceButton_Handler() {
     if (g_serviceMenuOpen==1) return 0;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
-    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
-        if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
+    if (GetInputManager()->GetPlayer(0)->IsHeld(0x800)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
             AcLib_DisableCoinInput();
             clTestMode *menu=new clTestMode(11);
             SetSyncTarget(SYNC_SERVICE_MENU);
@@ -373,7 +373,7 @@ extern "C" unsigned char ServiceButton_Handler() {
             Shutdown();
             return 0;
         }
-    } else if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
+    } else if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
         SetSyncTarget(SYNC_SERVICE_MENU);
         for (int i=0;i<6;i++) {
             Timer_Decrement();

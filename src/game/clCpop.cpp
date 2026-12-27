@@ -87,7 +87,7 @@ void clCpopFail1::Update() {
     }
     rc.Show(320.0f, yAnim->tween->Value(), 1.0f);
     rc.SetScaleXY(scaleXAnim->tween->Value(), scaleYAnim->tween->Value());
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     yAnim->Update();
     scaleXAnim->Update();
     scaleYAnim->Update();
@@ -162,13 +162,13 @@ void clCpopSuccess::Intro() {
     rc.SetScaleXY(sx, sy);
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     rc.mode = 3;
     rc.SetColor(a1 | 0xFFFFFF00);
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     float gs = scale[2].Value();
     unsigned char g = alpha[2].Value();
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = PromptRes();
     rc.SetScaleXY(gs, gs);
     rc.blendMode = 1;
@@ -176,7 +176,7 @@ void clCpopSuccess::Intro() {
     rc.blendDst = 1;
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(PackRGBA(g, g, g, 0xFF));
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     alpha[2].Step();
     scale[2].Step();
     if (scale[2].Done()) {
@@ -232,15 +232,15 @@ void clCpopSuccess::Hold() {
     rc.SetScaleXY(sx, sy);
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     rc.mode = 3;
     rc.SetColor(a1 | 0xFFFFFF00);
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     float gx = scale[2].Value();
     float gy = scale[3].Value();
     float off = scale[4].Value();
     unsigned char g = alpha[2].Value();
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = PromptRes();
     rc.SetScaleXY(gx, gy);
     rc.blendMode = 1;
@@ -248,9 +248,9 @@ void clCpopSuccess::Hold() {
     rc.blendDst = 1;
     rc.Show(sPromptPos[0] + off, sPromptPos[1], 1.0f);
     rc.SetColor(PackRGBA(g, g, g, 0xFF));
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     rc.Show(sPromptPos[0] - off, sPromptPos[1], 1.0f);
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     alpha[0].Step();
     alpha[1].Step();
     scale[0].Step();

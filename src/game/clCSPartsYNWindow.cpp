@@ -82,11 +82,11 @@ bool clCSPartsYNWindow::IsReady()
         return 1;
     }
     if (this->cur == 0) {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x20)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(0x20)) {
             Select(this, 1);
         }
     } else {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x10)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(0x10)) {
             Select(this, 0);
         }
     }

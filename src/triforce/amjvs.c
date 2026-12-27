@@ -1,3 +1,5 @@
+/* Triforce JVS I/O manager: brings up the JVS nodes, queues their output
+ * requests and keeps the switch, coin and analog inputs of each frame. */
 #include <triforce/amjvs_internal.h>
 /* A file setting: the unit is built with an unroll budget of 16 instructions. */
 #pragma opt_unroll_instr_count 16

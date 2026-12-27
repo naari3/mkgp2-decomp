@@ -3,6 +3,7 @@
  * floats below make its .sdata2 (-rostr). */
 extern "C" {
 #include "game/types/ItemDescriptor.h"
+#include "game/types/ResCtrl.h"
 #include "src/game/ItemAliasSprite_tables.inc"
 
 /* Item-alias sprite render hook, called by ItemSelectChildSprite::Draw before
@@ -144,10 +145,10 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     item = 0;
     resource = ResolveItem(0, &alias);
     ResCtrl rc;
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0x1422;
     for (int i = 0; i < 2; ++i) {
-        handles[i] = SpriteHandle_CreateDefault(&rc, layer);
+        handles[i] = rc.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(handles[i], 0);
     }
 }

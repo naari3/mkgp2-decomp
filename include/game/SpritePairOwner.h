@@ -11,8 +11,6 @@ void SpriteHandle_SetPos(int, float, float);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(int);
-void ResCtrl_Clear(ResCtrl *);
-int SpriteHandle_CreateDefault(ResCtrl *, int);
 }
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

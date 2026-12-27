@@ -130,9 +130,9 @@ static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
 }
 
 inline void ResTrio::Draw(int layer) {
-    SpriteHandle_DrawOnce(&this->res[0], layer);
-    SpriteHandle_DrawOnce(&this->res[1], layer);
-    SpriteHandle_DrawOnce(&this->res[2], layer);
+    this->res[0].DrawOnce(layer);
+    this->res[1].DrawOnce(layer);
+    this->res[2].DrawOnce(layer);
 }
 
 inline void HudResSet_Draw(HudResSet *res) {
@@ -143,7 +143,7 @@ inline void HudResSet_Draw(HudResSet *res) {
         TextRenderer_Draw(ctx, &res->texts[i], res->layer);
     }
     for (i = 0; i < 11; i++) {
-        SpriteHandle_DrawOnce(&res->res[i], res->layer);
+        res->res[i].DrawOnce(res->layer);
     }
 }
 
@@ -382,7 +382,7 @@ void clCSResultChallenge::Draw() {
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
-    SpriteHandle_DrawOnce(&rc, this->layer);
+    rc.DrawOnce(this->layer);
     SpriteHandle_DrawSingleLayer(this->layer);
     if (this->state == STATE_COUNT && this->counter->CanDraw() == 1) {
         this->counter->Draw();
@@ -526,7 +526,7 @@ inline void HudResSet::Update() {
         AnimResult();
         break;
     case HUD_FINISH: {
-        clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
+        clInputInterface *in = GetInputManager()->GetPlayer(0);
         if (!(in->GetAccelerator() >= 0.7f)) {
             in->IsPressed(0x2000);
         }

@@ -3,7 +3,7 @@
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/PathEntry.h"
-#include "game/types/RivalWaypoint.h"
+#include "game/types/PathCursor.h"
 struct RivalAvoidanceCandidate {
     int id;
     float distance, angle;

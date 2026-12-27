@@ -34,7 +34,6 @@ extern "C" {
 
 extern "C" {
 #include "game/EnemyItemTable.h"
-void AI_UpdateItemEffects(class clEnemyThink *self);
 }
 
 static inline void ResetEffects(clEnemyThink *self, int category) {
@@ -160,7 +159,6 @@ extern "C" {
 #include "game/clEnemyParam.h"
 }
 extern "C" {
-void KartController_Update(clEnemyThink *self);
 }
 
 #define SCOPEDTIMER_DIVISOR 1000000.0f
@@ -251,7 +249,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
             DebugPrintf("clEnemyThink : entry error.\n");
         }
     }
-    KartItem_SetParticipantIndex(driver.p, pathId);
+    driver.p->SetParticipantIndex(pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
     KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
@@ -272,9 +270,9 @@ clEnemyThink::~clEnemyThink() {
 }
 
 /* 0x801E8140: per-frame update with a profiler slot */
-extern "C" void KartController_TimedUpdate(clEnemyThink *self) {
+void clEnemyThink::TimedUpdate() {
     ScopedTimer timer(0x27);
-    KartController_Update(self);
+    Update();
 }
 
 /* 0x801E6ED4: per-frame update */
@@ -312,84 +310,84 @@ static inline void TransformPoint(const KCMatrix &mat, float x, float y, float z
 
 static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
-extern "C" void KartController_Update(clEnemyThink *self) {
-    if (!self->path) {
+void clEnemyThink::Update() {
+    if (!this->path) {
         return;
     }
-    self->previous.x = self->position.x;
-    self->previous.y = self->position.y;
-    self->previous.z = self->position.z;
-    if (self->steering.p->IsBlocking()) {
-        self->run.p->SetAccel(0);
+    this->previous.x = this->position.x;
+    this->previous.y = this->position.y;
+    this->previous.z = this->position.z;
+    if (this->steering.p->IsBlocking()) {
+        this->run.p->SetAccel(0);
     } else {
-        self->run.p->SetAccel(1);
+        this->run.p->SetAccel(1);
     }
-    if (self->steering.p->IsDone()) {
-        self->run.p->SetBrake(0);
+    if (this->steering.p->IsDone()) {
+        this->run.p->SetBrake(0);
     } else {
-        self->run.p->SetBrake(1);
+        this->run.p->SetBrake(1);
     }
-    DriveBehavior *aux = self->aux.p;
-    float steeringScale = self->steering.p->GetScale();
+    DriveBehavior *aux = this->aux.p;
+    float steeringScale = this->steering.p->GetScale();
     float auxScale = aux->GetSpeedFactor();
     float scale = auxScale * steeringScale;
     if (scale < 1.0f) {
-        self->run.p->SetSpeedImmediate(self->minSpeed * scale, self->maxSpeed * scale);
+        this->run.p->SetSpeedImmediate(this->minSpeed * scale, this->maxSpeed * scale);
     } else {
-        self->run.p->AccelInterpolate(self->minSpeed * scale, self->maxSpeed * scale);
+        this->run.p->AccelInterpolate(this->minSpeed * scale, this->maxSpeed * scale);
     }
-    clEnemyRunInterface *physics = self->run.p;
-    physics->SetYawBias(self->aux.p->GetSpeedScale());
-    physics = self->run.p;
-    physics->SetTurnStep(self->aux.p->GetAcceleration());
+    clEnemyRunInterface *physics = this->run.p;
+    physics->SetYawBias(this->aux.p->GetSpeedScale());
+    physics = this->run.p;
+    physics->SetTurnStep(this->aux.p->GetAcceleration());
     unsigned char grounded = 0;
-    if (self->steering.p->GetState() == 0 && !self->aux.p->GetWpType9Flag()) {
+    if (this->steering.p->GetState() == 0 && !this->aux.p->GetWpType9Flag()) {
         grounded = 1;
     }
-    self->run.p->SetGrounded(grounded);
-    self->run.p->SetWarped(0);
+    this->run.p->SetGrounded(grounded);
+    this->run.p->SetWarped(0);
     WarpDashMgr *warp = WarpDashMgr_GetInstance(0);
-    int zone = WarpZone_FindContaining(warp, self->position.x, self->position.y, self->position.z);
-    if ((zone != -1 && g_cupId == CUP_YI) || zone == self->driver.p->lapSegment) {
+    int zone = WarpZone_FindContaining(warp, this->position.x, this->position.y, this->position.z);
+    if ((zone != -1 && g_cupId == CUP_YI) || zone == this->driver.p->lapSegment) {
         AIPosition exit;
         float angle;
-        WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, self->position.x, self->position.y,
-                                  self->position.z);
-        self->run.p->SetPosition(&exit.x);
-        self->run.p->AddYaw(angle);
-        PhysicsState_RenewLine(self->run.p);
-        RenderObj_ToggleLapSegment(self->driver.p, -1);
-        self->run.p->SetWarped(1);
+        WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, this->position.x, this->position.y,
+                                  this->position.z);
+        this->run.p->SetPosition(&exit.x);
+        this->run.p->AddYaw(angle);
+        PhysicsState_RenewLine(this->run.p);
+        this->driver.p->ToggleLapSegment(-1);
+        this->run.p->SetWarped(1);
     }
-    KartPhysics_UpdateSmoothing(self->run.p);
-    physics = self->run.p;
-    physics->AddPush(self->steering.p->GetPush());
-    SteerMgr *steering = self->steering.p;
-    steering->SetHold(self->run.p->IsColliding());
-    self->steering.p->Update();
-    self->aux.p->Update();
-    if (self->aux.p->ShouldSpin()) {
-        self->run.p->StartSpin();
+    KartPhysics_UpdateSmoothing(this->run.p);
+    physics = this->run.p;
+    physics->AddPush(this->steering.p->GetPush());
+    SteerMgr *steering = this->steering.p;
+    steering->SetHold(this->run.p->IsColliding());
+    this->steering.p->Update();
+    this->aux.p->Update();
+    if (this->aux.p->ShouldSpin()) {
+        this->run.p->StartSpin();
     }
-    ItemEffectBus *bus = self->driver.p->itemBus;
+    ItemEffectBus *bus = this->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
-    self->Collide((KartDriver *)self->run.p->GetCollisionKartIdx());
+    this->Collide((KartDriver *)this->run.p->GetCollisionKartIdx());
     KCMatrix mat;
     KCMatrix *world = &mat;
     const float *baseRow = world->m[0];
     {
-        KCMatrix *rhs = (KCMatrix *)self->steering->GetRotMatrix();
+        KCMatrix *rhs = (KCMatrix *)this->steering->GetRotMatrix();
         const float *row = world->m[0];
         world->multiply<const float *&>(*rhs, row);
     }
-    *world *= *(KCMatrix *)self->aux->GetMatrix();
-    *world *= *PhysicsState_GetOrientMatrixPtr(self->run.get());
-    AIPosition *pos = PhysicsState_GetPositionPtr(self->run.p);
-    self->position.x = pos->x;
-    self->position.y = pos->y;
-    self->position.z = pos->z;
-    mat.setTranslation(self->position);
-    world->multiply<const float *&>(*(KCMatrix *)self->steering->GetTransMatrix(), baseRow);
+    *world *= *(KCMatrix *)this->aux->GetMatrix();
+    *world *= *PhysicsState_GetOrientMatrixPtr(this->run.get());
+    AIPosition *pos = PhysicsState_GetPositionPtr(this->run.p);
+    this->position.x = pos->x;
+    this->position.y = pos->y;
+    this->position.z = pos->z;
+    mat.setTranslation(this->position);
+    world->multiply<const float *&>(*(KCMatrix *)this->steering->GetTransMatrix(), baseRow);
     KCMatrix scaled;
     for (int i = 0; i < 3; ++i) {
         scaled.m[i][i] = 1.2f;
@@ -397,24 +395,24 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     scaled.multiply<const float *>(mat, scaled.m[0]);
     mat = scaled;
     Vec rotation, bounds, center, velocity;
-    HalfStep(self, velocity);
-    PSMTXMultVec((const float(*)[4])KartDriver_GetKartRootMtx(self->driver.p), &sKartCentreOffset, &center);
+    HalfStep(this, velocity);
+    PSMTXMultVec((const float(*)[4])this->driver.p->GetKartRootMtx(), &sKartCentreOffset, &center);
     PSVECAdd(&center, &velocity, &center);
     bounds = sKartBounds;
-    PSVECScale(&bounds, &bounds, self->fa4);
-    float z = KartDriver_GetJObjRootIfReady(self->driver.p)->GetJObjRotationZ();
-    float heading = self->run.p->GetHeading();
-    rotation.x = KartDriver_GetJObjRootIfReady(self->driver.p)->GetJObjRotationX();
+    PSVECScale(&bounds, &bounds, this->fa4);
+    float z = this->driver.p->GetJObjRootIfReady()->GetJObjRotationZ();
+    float heading = this->run.p->GetHeading();
+    rotation.x = this->driver.p->GetJObjRootIfReady()->GetJObjRotationX();
     rotation.y = heading;
     rotation.z = z;
-    self->extra.p->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
-    self->run.p->SetCollidedObject(self->extra.p);
-    Mtx4x4_TransposeTo4x3(&mat, self->matrix);
-    float speed = self->run.p->GetSpeed();
-    float angular = self->run.p->GetAngularVelocity();
-    RenderObj_ItemStateMachine_Timed(self->driver.p, 0, angular, speed);
+    this->extra.p->SetPosAndBounds(&center, &rotation, bounds.x, bounds.y, bounds.z);
+    this->run.p->SetCollidedObject(this->extra.p);
+    Mtx4x4_TransposeTo4x3(&mat, this->matrix);
+    float speed = this->run.p->GetSpeed();
+    float angular = this->run.p->GetAngularVelocity();
+    this->driver.p->ItemStateMachine_Timed(0, angular, speed);
     Vec offset;
-    TornadoEffect *tornado = UpdateTerrainColors(self, mat);
+    TornadoEffect *tornado = UpdateTerrainColors(this, mat);
     const Vec *offsetData = &sKartAttachOffset;
     offset.x = offsetData->x;
     offset.y = offsetData->y;
@@ -422,90 +420,90 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     TransformOffset(&mat, &offset);
     TornadoEffect_SetMatrixRow(tornado, offset.x, offset.y, offset.z);
     TornadoEffect_SetModelMatrix(tornado, &mat.m[0][0]);
-    TornadoEffect_Tick(self->tornado.p, 6);
+    TornadoEffect_Tick(this->tornado.p, 6);
     if (ShadowAreaMgr_QueryPoint(g_shadowAreaMgr, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
-        TornadoEffect_TriggerShadowArea(self->tornado.p);
+        TornadoEffect_TriggerShadowArea(this->tornado.p);
     }
-    AI_UpdateItemEffects(self);
+    UpdateItemEffects();
     ItemEffectBus_TickTornadoCooldown(bus);
     if (EnemyParam_IsDebugTextOn(GetEnemyParam())) {
-        int row = self->kartId + 0x14;
-        float s = self->run.p->GetSpeed() / 1000.0f / 10.0f;
-        int a = self->run.p->GetPath();
-        int b = self->run.p->GetWaypointIndex();
-        OverlayText(1, 1, row, "GRID %d: speed %6.2f(km/h) line %d-%d", self->kartId, a, b, s);
+        int row = this->kartId + 0x14;
+        float s = this->run.p->GetSpeed() / 1000.0f / 10.0f;
+        int a = this->run.p->GetPath();
+        int b = this->run.p->GetWaypointIndex();
+        OverlayText(1, 1, row, "GRID %d: speed %6.2f(km/h) line %d-%d", this->kartId, a, b, s);
     }
 }
 
 /* 0x801E6E4C .. 0x801E6B0C: accessors */
 extern "C" {
-void AI_Render(clEnemyThink *self, int arg) {
-    if (self->path != 0) {
-        KartItem_DispatchEffectRenderByState(self->tornado.p);
-        KartDriver_RenderTimed(self->driver.p, 1, arg);
-        KartItem_EndRenderOverride(self->tornado.p);
-        KartItem_FlushRenderIfReady(self->tornado.p);
-        KartDriver_RenderTimed(self->driver.p, 2, arg);
-        KartItem_FlushPendingRender(self->tornado.p);
-        TornadoEffect_SubmitRender(self->tornado.p);
+void clEnemyThink::Render(int arg) {
+    if (path != 0) {
+        KartItem_DispatchEffectRenderByState(tornado.p);
+        driver.p->RenderTimed(1, arg);
+        KartItem_EndRenderOverride(tornado.p);
+        KartItem_FlushRenderIfReady(tornado.p);
+        driver.p->RenderTimed(2, arg);
+        KartItem_FlushPendingRender(tornado.p);
+        TornadoEffect_SubmitRender(tornado.p);
     }
 }
 
 /* Rolls a run-chance entry for the kart (EnemyRunChance_Pick) on its run part. */
-void AI_PickRunChance(clEnemyThink *self) {
-    clEnemyRunInterface *phys = self->run.p;
+void clEnemyThink::PickRunChance() {
+    clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         phys->PickRunChance();
     }
 }
 
-int AI_GetPathId(clEnemyThink *self) { return self->pathId; }
+int clEnemyThink::GetPathId() { return pathId; }
 
-int AI_GetDriver(clEnemyThink *self) { return (int)self->driver.p; }
+KartDriver *clEnemyThink::GetDriver() { return (KartDriver *)driver.p; }
 
-int AI_GetCollidedObject(clEnemyThink *self) {
-    clEnemyRunInterface *phys = self->run.p;
+int clEnemyThink::GetCollidedObject() {
+    clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         return phys->GetCollidedObject();
     }
     return 0;
 }
 
-unsigned char AI_HasItemBoxHit(clEnemyThink *self) { return self->itemBoxHit; }
+unsigned char clEnemyThink::HasItemBoxHit() { return itemBoxHit; }
 
 unsigned int AI_GetItemType(const clEnemyThink *self) {
     clEnemyItemDegu *holder = (clEnemyItemDegu *)self->item.p;
     return holder ? (unsigned int)holder->GetItemType() : 0;
 }
 
-unsigned int AI_HasItem(clEnemyThink *self) {
-    clEnemyItemDegu *holder = (clEnemyItemDegu *)self->item.p;
+bool clEnemyThink::HasItem() {
+    clEnemyItemDegu *holder = (clEnemyItemDegu *)item.p;
     if (holder) {
         return holder->HasItem();
     }
     return 0;
 }
 
-void *AI_GetPosition(clEnemyThink *self) { return &self->position; }
+void *clEnemyThink::GetPosition() { return &position; }
 
-float AI_GetYaw(clEnemyThink *self) {
-    clEnemyRunInterface *ctx = self->run.p;
+float clEnemyThink::GetYaw() {
+    clEnemyRunInterface *ctx = run.p;
     if (ctx) {
         return ctx->GetYaw();
     }
     return 0.0f;
 }
 
-float AI_GetYawF(clEnemyThink *self) {
-    clEnemyRunInterface *phys = self->run.p;
+float clEnemyThink::GetYawF() {
+    clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         return phys->GetYawF();
     }
     return 0.0f;
 }
 
-float AI_GetMatrixYaw(clEnemyThink *self) {
-    clEnemyRunInterface *phys = self->run.p;
+float clEnemyThink::GetMatrixYaw() {
+    clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         return phys->GetMatrixYaw();
     }
@@ -517,56 +515,56 @@ unsigned int AI_GetWaypointIndex(const clEnemyThink *self) {
     return ctx ? EnemyRun_GetWaypointIndex(ctx) : (unsigned int)-1;
 }
 
-void AI_SetAvoidance(clEnemyThink *self, unsigned char v) {
-    clEnemyRunInterface *phys = self->run.p;
+void clEnemyThink::SetAvoidance(unsigned char v) {
+    clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         phys->SetAvoidance(v);
     }
 }
 
-void KartController_SetTargetSpeed(clEnemyThink *self, float min, float max) {
-    self->maxSpeed = max;
-    self->minSpeed = min;
+void clEnemyThink::SetTargetSpeed(float min, float max) {
+    maxSpeed = max;
+    minSpeed = min;
 }
 
-void AI_SetItemBoxHit(clEnemyThink *self, unsigned char v) { self->itemBoxHit = v; }
+void clEnemyThink::SetItemBoxHit(unsigned char v) { itemBoxHit = v; }
 
-void AI_SetItemRestore(clEnemyThink *self, int enable) {
-    self->restoreItem = enable;
+void clEnemyThink::SetItemRestore(int enable) {
+    this->restoreItem = enable;
     if (enable != 0) {
-        self->restoreTimer = 120;
-        self->itemTimer = EnemyParam_RollRandRange(self);
+        this->restoreTimer = 120;
+        this->itemTimer = EnemyParam_RollRandRange(this);
     }
 }
 
-void AI_SetItemTarget(clEnemyThink *self, void *target) {
-    if (self->item.p != 0) {
-        if (!self->aux.p->IsItemLocked()) {
-            self->item.p->SetTarget((unsigned int)target);
+void clEnemyThink::SetItemTarget(void *target) {
+    if (item.p != 0) {
+        if (!aux.p->IsItemLocked()) {
+            item.p->SetTarget((unsigned int)target);
         }
     }
 }
 
-void AI_SetPosition(clEnemyThink *self, float *pos) {
+void clEnemyThink::SetPosition(float *pos) {
     clEnemyRunInterface *phys;
-    self->position.x = pos[0];
-    self->position.y = pos[1];
-    self->position.z = pos[2];
-    phys = self->run.p;
+    position.x = pos[0];
+    position.y = pos[1];
+    position.z = pos[2];
+    phys = run.p;
     if (phys != 0) {
         phys->SetPosition(pos);
     }
 }
 
-void AI_SetYaw(clEnemyThink *self, float v) {
-    clEnemyRunInterface *phys = self->run.p;
+void clEnemyThink::SetYaw(float v) {
+    clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         phys->SetYaw(v);
     }
 }
 
-void AI_SetMatrixYaw(clEnemyThink *self, float v) {
-    clEnemyRunInterface *phys = self->run.p;
+void clEnemyThink::SetMatrixYaw(float v) {
+    clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         phys->SetMatrixYaw(v);
     }
@@ -655,7 +653,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
         return 0;
     }
     DriverItemBus(ThinkDriver(this))->nextTarget = other;
-    m = KartDriver_GetKartRootMtx(other);
+    m = other->GetKartRootMtx();
     dx = m[3] - position.x;
     dy = m[7] - position.y;
     dz = m[11] - position.z;
@@ -703,7 +701,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
 }
 
 int clEnemyThink::CancelItem() {
-    int result = KartItem_CancelIfNotForced(driver.p);
+    int result = driver.p->CancelIfNotForced();
     ((clEnemyItemDegu *)item.p)->Cancel();
     return result;
 }
@@ -728,159 +726,159 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
 
 /* 0x801E6594 */
 extern "C" {
-unsigned char AI_IsItemIdle(clEnemyThink *self) { return ((clEnemyItemDegu *)self->item.p)->IsIdle(); }
+unsigned char clEnemyThink::IsItemIdle() { return ((clEnemyItemDegu *)item.p)->IsIdle(); }
 }
 
 /* 0x801E5B50: item effect timers */
-extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
+void clEnemyThink::UpdateItemEffects() {
     EnemyItemTable *catalog;
     int category;
     ItemEffectBus *bus;
-    if (!self->item.p) {
+    if (!this->item.p) {
         return;
     }
-    if (self->restoreTimer > 0) {
-        --self->restoreTimer;
-        if (self->restoreTimer <= 0) {
-            self->restoreTimer = 0;
-            if (self->restoreItem != 0) {
-                ((clEnemyItemDegu *)self->item.p)->SetItem(self->restoreItem, 1);
+    if (this->restoreTimer > 0) {
+        --this->restoreTimer;
+        if (this->restoreTimer <= 0) {
+            this->restoreTimer = 0;
+            if (this->restoreItem != 0) {
+                ((clEnemyItemDegu *)this->item.p)->SetItem(this->restoreItem, 1);
             }
-            self->restoreItem = 0;
+            this->restoreItem = 0;
         }
     }
-    bus = self->driver.p->itemBus;
-    if (self->cooldown > 0) {
-        --self->cooldown;
+    bus = this->driver.p->itemBus;
+    if (this->cooldown > 0) {
+        --this->cooldown;
         ItemEffectBus_OrMask(bus, 0x80000000000000ULL);
     } else {
         ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
     }
-    ((clEnemyItemDegu *)self->item.p)->Tick();
-    bus = self->driver.p->itemBus;
+    ((clEnemyItemDegu *)this->item.p)->Tick();
+    bus = this->driver.p->itemBus;
     catalog = EnemyItemTable_Get();
-    category = ((clEnemyItemDegu *)self->item.p)->GetEffectCategory();
-    if (self->category != category) {
+    category = ((clEnemyItemDegu *)this->item.p)->GetEffectCategory();
+    if (this->category != category) {
         switch (EnemyItemTable_GetEffectKind(EnemyItemTable_Get(), category)) {
         case 14:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->highBeamTimer, EnemyItemTable_GetDuration(catalog, category),
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->highBeamTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_HIGH_BEAM);
             break;
         case 15:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->nurunuruTimer, EnemyItemTable_GetDuration(catalog, category),
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->nurunuruTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_NURUNURU_KINOKO);
             break;
         case 16:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->hansyaShieldTimer, EnemyItemTable_GetDuration(catalog, category),
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->hansyaShieldTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_HANSYA_SHIELD);
             break;
         case 17:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->heavyTimer, EnemyItemTable_GetDuration(catalog, category),
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->heavyTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_HEAVY_KINOKO);
             break;
         case 18:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->toumeiTimer, EnemyItemTable_GetDuration(catalog, category),
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->toumeiTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_TOUMEI_KINOKO);
             break;
         case 19:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->kyuusyuuTimer, EnemyItemTable_GetDuration(catalog, category),
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->kyuusyuuTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_KYUUSYUU_KINOKO);
             break;
         case 20:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->shieldTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_SHIELD);
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->shieldTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_SHIELD);
             break;
         case 21:
-            ResetEffects(self, category);
-            EffectTimer_Start(self, bus, self->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category),
+            ResetEffects(this, category);
+            EffectTimer_Start(this, bus, this->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_RAKUGAKI_PEN);
             break;
         case 22:
-            ResetEffects(self, category);
+            ResetEffects(this, category);
             /* The pen's timer, as in the target: hanakusoTimer is never started. */
-            EffectTimer_Start(self, bus, self->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category),
                               ITEM_HANAKUSO_BAKUDAN);
             break;
         case 23:
-            ResetEffects(self, category);
-            self->speedTimer = EnemyItemTable_GetDuration(catalog, category);
+            ResetEffects(this, category);
+            this->speedTimer = EnemyItemTable_GetDuration(catalog, category);
             break;
         case 1:
-            ResetEffects(self, -1);
+            ResetEffects(this, -1);
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_DASH_KINOKO);
-            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_DASH_KINOKO, 1);
-            self->run.p->SetItemHitMode(1);
+            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_DASH_KINOKO, 1);
+            this->run.p->SetItemHitMode(1);
             break;
         case 24:
-            self->steering.p->ClearItem();
-            self->category = category;
+            this->steering.p->ClearItem();
+            this->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_SPECIAL_COIN_M);
-            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_SPECIAL_COIN_M, 1);
-            self->specialCoinTimer = 30;
+            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_SPECIAL_COIN_M, 1);
+            this->specialCoinTimer = 30;
             break;
         case 25:
-            self->category = category;
+            this->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_SUPER_STAR);
-            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_SUPER_STAR, 1);
-            self->starTimer = 600;
+            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_SUPER_STAR, 1);
+            this->starTimer = 600;
             break;
         case 26:
-            self->category = category;
+            this->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_MAGNET);
-            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_MAGNET, 1);
-            self->magnetTimer = 600;
+            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_MAGNET, 1);
+            this->magnetTimer = 600;
             break;
         case 27:
-            self->category = category;
+            this->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_UNIBO);
-            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_UNIBO, 1);
-            self->uniboTimer = 300;
+            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_UNIBO, 1);
+            this->uniboTimer = 300;
             break;
         case 28:
-            self->category = category;
+            this->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_BANANA_TRAIN);
-            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_BANANA_TRAIN, 1);
-            self->bananaTrainTimer = 600;
+            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_BANANA_TRAIN, 1);
+            this->bananaTrainTimer = 600;
             break;
         case 29:
-            self->category = category;
+            this->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, ITEM_PUMP);
-            TornadoEffect_SetPrimaryItemVisual(self->tornado.p, ITEM_PUMP, 1);
-            self->pumpTimer = 600;
+            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_PUMP, 1);
+            this->pumpTimer = 600;
             break;
         }
     }
-    EffectTimer_Expire(self, bus, self->highBeamTimer, ITEM_HIGH_BEAM);
-    EffectTimer_Expire(self, bus, self->nurunuruTimer, ITEM_NURUNURU_KINOKO);
-    EffectTimer_Expire(self, bus, self->hansyaShieldTimer, ITEM_HANSYA_SHIELD);
-    EffectTimer_Expire(self, bus, self->heavyTimer, ITEM_HEAVY_KINOKO);
-    EffectTimer_Expire(self, bus, self->toumeiTimer, ITEM_TOUMEI_KINOKO);
-    EffectTimer_Expire(self, bus, self->kyuusyuuTimer, ITEM_KYUUSYUU_KINOKO);
-    EffectTimer_Expire(self, bus, self->shieldTimer, ITEM_SHIELD);
-    EffectTimer_Expire(self, bus, self->rakugakiTimer, ITEM_RAKUGAKI_PEN);
-    EffectTimer_Expire(self, bus, self->hanakusoTimer, ITEM_HANAKUSO_BAKUDAN);
-    if (self->speedTimer > 0) {
-        --self->speedTimer;
-        if (self->speedTimer > 0) {
-            self->fa4 = 2.0f;
+    EffectTimer_Expire(this, bus, this->highBeamTimer, ITEM_HIGH_BEAM);
+    EffectTimer_Expire(this, bus, this->nurunuruTimer, ITEM_NURUNURU_KINOKO);
+    EffectTimer_Expire(this, bus, this->hansyaShieldTimer, ITEM_HANSYA_SHIELD);
+    EffectTimer_Expire(this, bus, this->heavyTimer, ITEM_HEAVY_KINOKO);
+    EffectTimer_Expire(this, bus, this->toumeiTimer, ITEM_TOUMEI_KINOKO);
+    EffectTimer_Expire(this, bus, this->kyuusyuuTimer, ITEM_KYUUSYUU_KINOKO);
+    EffectTimer_Expire(this, bus, this->shieldTimer, ITEM_SHIELD);
+    EffectTimer_Expire(this, bus, this->rakugakiTimer, ITEM_RAKUGAKI_PEN);
+    EffectTimer_Expire(this, bus, this->hanakusoTimer, ITEM_HANAKUSO_BAKUDAN);
+    if (this->speedTimer > 0) {
+        --this->speedTimer;
+        if (this->speedTimer > 0) {
+            this->fa4 = 2.0f;
         } else {
-            self->fa4 = 1.0f;
-            self->category = -1;
+            this->fa4 = 1.0f;
+            this->category = -1;
         }
-        self->run.p->SetScale(self->fa4);
+        this->run.p->SetScale(this->fa4);
     }
-    EffectTimer_Expire(self, bus, self->specialCoinTimer, ITEM_SPECIAL_COIN_M);
-    EffectTimer_Expire(self, bus, self->starTimer, ITEM_SUPER_STAR);
-    EffectTimer_Expire(self, bus, self->magnetTimer, ITEM_MAGNET);
-    EffectTimer_Expire(self, bus, self->uniboTimer, ITEM_UNIBO);
-    EffectTimer_Expire(self, bus, self->bananaTrainTimer, ITEM_BANANA_TRAIN);
-    EffectTimer_Expire(self, bus, self->pumpTimer, ITEM_PUMP);
+    EffectTimer_Expire(this, bus, this->specialCoinTimer, ITEM_SPECIAL_COIN_M);
+    EffectTimer_Expire(this, bus, this->starTimer, ITEM_SUPER_STAR);
+    EffectTimer_Expire(this, bus, this->magnetTimer, ITEM_MAGNET);
+    EffectTimer_Expire(this, bus, this->uniboTimer, ITEM_UNIBO);
+    EffectTimer_Expire(this, bus, this->bananaTrainTimer, ITEM_BANANA_TRAIN);
+    EffectTimer_Expire(this, bus, this->pumpTimer, ITEM_PUMP);
 }
 
 /* 0x801E5A84: the key function; the class data come out here */

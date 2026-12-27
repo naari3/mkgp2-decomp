@@ -30,7 +30,7 @@ extern "C" clMnCardT00 *clMnCardT00_Create(int id) { return new clMnCardT00(id);
 void clMnCardT00::Finish() { delete this; }
 
 void clMnCardT00::CleanCard() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char busy = YesNo_GetPromptActive();
     int prev = cursor;
     unsigned char done;
@@ -92,7 +92,7 @@ void clMnCardT00::CleanCard() {
 }
 
 void clMnCardT00::ReadCard() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     int step = subState;
     /* Per error: the popup for the first tries, then the one after three. */
     int popups[8] = {POPUP_TRY_OTHER_CARD_C, POPUP_NO_CARD_C, POPUP_TRY_OTHER_CARD_D, POPUP_NO_CARD_D,
@@ -227,7 +227,7 @@ void clMnCardT00::ReadCard() {
 }
 
 void clMnCardT00::Update() {
-    InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    InputPlayer *input = GetInputManager()->GetPlayer(0);
     int state = this->state;
     if (state != STATE_START_READ && state != STATE_READ) {
         if (input->IsPressed(g_mnProceedButtons[0])) {

@@ -1,3 +1,5 @@
+/* The THP movie decoder of the Dolphin SDK (THPDec): Huffman decoding,
+ * dequantisation and the IDCT of THP frames. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -136,7 +138,7 @@ typedef struct THPPerfRec {
     /* 0x34 */ u32 count;
 } THPPerfRec; // size = 0x38
 
-extern THPPerfRec THPDec_bss_806A4A40[10];
+extern THPPerfRec THPPerfRecords[10];
 
 #define THP_PERF_START(r)                                                      \
     PPCMtmmcr1(0);                                                             \
@@ -1722,7 +1724,7 @@ void THPDecDecodeYUYV(THPDecHandle* handle, u8* dst, u32 width, u32 height)
     }
     info->decodedY = 0;
 
-    THP_PERF_START(THPDec_bss_806A4A40[5]);
+    THP_PERF_START(THPPerfRecords[5]);
     __THPGQRSetup(info);
 
     while (info->decodedY < h) {
@@ -1762,10 +1764,10 @@ void THPDecDecodeYUYV(THPDecHandle* handle, u8* dst, u32 width, u32 height)
         }
     }
 
-    THP_PERF_END(THPDec_bss_806A4A40[5]);
-    THP_PERF_START(THPDec_bss_806A4A40[9]);
+    THP_PERF_END(THPPerfRecords[5]);
+    THP_PERF_START(THPPerfRecords[9]);
     DCStoreRange(dst, width * height * 2);
-    THP_PERF_END(THPDec_bss_806A4A40[9]);
+    THP_PERF_END(THPPerfRecords[9]);
     __THPGQRRestore(info);
 }
 
@@ -1807,13 +1809,13 @@ void THPDecDecodePlanar(THPDecHandle* handle, u8* tileY, u8* tileU, u8* tileV)
         }
     }
 
-    THP_PERF_START(THPDec_bss_806A4A40[2]);
+    THP_PERF_START(THPPerfRecords[2]);
     ysize = info->components[0].width * info->components[0].height;
     uvsize = info->components[1].width * info->components[1].height;
     DCStoreRange(tileY, ysize);
     DCStoreRange(tileU, uvsize);
     DCStoreRange(tileV, uvsize);
-    THP_PERF_END(THPDec_bss_806A4A40[2]);
+    THP_PERF_END(THPPerfRecords[2]);
     __THPGQRRestore(info);
 }
 
@@ -1856,7 +1858,7 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
     }
     info->decodedY = 0;
 
-    THP_PERF_START(THPDec_bss_806A4A40[5]);
+    THP_PERF_START(THPPerfRecords[5]);
     __THPGQRSetup(info);
 
     while (info->decodedY < info->yPixelSize) {
@@ -1938,10 +1940,10 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
         }
     }
 
-    THP_PERF_END(THPDec_bss_806A4A40[5]);
-    THP_PERF_START(THPDec_bss_806A4A40[2]);
+    THP_PERF_END(THPPerfRecords[5]);
+    THP_PERF_START(THPPerfRecords[2]);
     DCStoreRange(dst, GXGetTexBufferSize(info->xPixelSize, info->yPixelSize, 6, 0, 0));
-    THP_PERF_END(THPDec_bss_806A4A40[2]);
+    THP_PERF_END(THPPerfRecords[2]);
     __THPGQRRestore(info);
 }
 
@@ -2004,4 +2006,4 @@ done:
 #pragma pop /* end of the __THPGetBit settings */
 
 /* The handlers above use the external declaration when forming addresses. */
-THPPerfRec THPDec_bss_806A4A40[10];
+THPPerfRec THPPerfRecords[10];

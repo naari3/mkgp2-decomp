@@ -62,7 +62,7 @@ void clRaceCountNum::Update() {
     rc.Show(320.0f, 160.0f, 1.0f);
     rc.SetColor(c);
     rc.SetScale(s);
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     alpha->Step();
     scale->Step();
     if (scale->Done()) {

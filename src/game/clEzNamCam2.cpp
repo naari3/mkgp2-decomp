@@ -6,6 +6,8 @@
  * docs/notes/rtti_classes.md, "clEzNamCam2 family".
  * The root cleanup uses __dt__16clSceneInterfaceFv via the per-TU EH name bridge. */
 #include "game/NamCamFlow_private.h"
+#include "game/types/InputManager.h"
+#include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/NamCamFlow_layout_private.h"
 #include "game/NamCamFlow_missing_private.h"
@@ -32,23 +34,23 @@ static inline void NamCamDrawBorders() {
     rc.SetSize(lbl_806DA580, lbl_806DA584);
     rc.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
     rc.SetColor(0x1BFFFF);
-    SpriteHandle_DrawOnce(&rc, 0);
+    rc.DrawOnce(0);
     const float (*a)[2] = kNamCamBorderA;
     const float (*b)[2] = kNamCamBorderB;
     for (int i = 0; i < 4; ++i, ++a, ++b) {
-        ResCtrl_Clear(&rc);
+        rc.Clear();
         rc.resId = 0x50B;
         float firstX = a[0][0];
         float firstY = a[0][1];
         rc.Show(firstX, firstY, lbl_806DA590);
-        SpriteHandle_DrawOnce(&rc, 0);
-        ResCtrl_Clear(&rc);
+        rc.DrawOnce(0);
+        rc.Clear();
         rc.resId = 0x50C;
         float y, x;
         x = b[0][0];
         y = b[0][1];
         rc.Show(x, y, lbl_806DA590);
-        SpriteHandle_DrawOnce(&rc, 0);
+        rc.DrawOnce(0);
     }
 }
 
@@ -138,7 +140,7 @@ void clEzNamCamCount::Update() {
     rc.Show(x, y, lbl_806DA590);
     rc.SetColor(0xFFFFFF00 | (unsigned char)fade->Value());
     rc.SetScale(scale.p->Value());
-    SpriteHandle_DrawOnce(&rc, layer);
+    rc.DrawOnce(layer);
     if (timer == 15)
         scale.p->Set(lbl_806DA5C8, lbl_806DA590, 5);
     else if (timer == 40)
@@ -250,36 +252,36 @@ extern "C" void NamCam_DrawLabels(NamCamFlow *self) {
     int role = player;
     if (g_localPcbRole >= 2)
         role = ((signed char *)SyncSlot_GetRecv())[player + 0x11];
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = kNamCamIcons[self->player][role];
     rc.Show(lbl_806DA588, lbl_806DA598, lbl_806DA590);
     rc.SetScale(0.75f);
-    SpriteHandle_DrawOnce(&rc, 1);
-    ResCtrl_Clear(&rc);
+    rc.DrawOnce(1);
+    rc.Clear();
     int japanese = isEnglishVersion();
     int resource = 0x1A9;
     if (!japanese) resource = 0x50F;
     rc.resId = resource;
     rc.Show(kNamCamLabels[0], kNamCamLabels[1], lbl_806DA590);
-    SpriteHandle_DrawOnce(&rc, 1);
-    ResCtrl_Clear(&rc);
+    rc.DrawOnce(1);
+    rc.Clear();
     if (isEnglishVersion() == 0) resource = kNamCamPlayerLabels[player][0];
     else resource = kNamCamPlayerLabels[player][1];
     rc.resId = resource;
     rc.Show(kNamCamLabels[2], kNamCamLabels[3], lbl_806DA590);
-    SpriteHandle_DrawOnce(&rc, 1);
-    ResCtrl_Clear(&rc);
+    rc.DrawOnce(1);
+    rc.Clear();
     if (isEnglishVersion() == 0) rc.resId = kNamCamModes[self->player][0];
     else rc.resId = kNamCamModes[self->player][1];
     rc.Show(lbl_806DA578[0], lbl_806DA578[1], lbl_806DA590);
-    SpriteHandle_DrawOnce(&rc, 1);
+    rc.DrawOnce(1);
     TextRenderer_Draw(TextRenderer_GetInstance(), self->text, 1);
 }
 
 extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     int time;
     int id;
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (!self->camera) {
         if (--self->timer <= 0) {
             self->state = clEzNamCam2::STATE_FLASH;
@@ -395,7 +397,7 @@ void clEzNamCamDebug::Update() {}
 extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
     ResCtrl rc;
     if (self->camera == 1) {
-        ResCtrl_Clear(&rc);
+        rc.Clear();
         int japanese = isEnglishVersion();
         int resource = 0x1A8;
         if (!japanese) resource = 0x50E;
@@ -404,10 +406,10 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
         rc.x = kNamCamConfirm[0];
         rc.y = kNamCamConfirm[1];
         rc.z = lbl_806DA590;
-        SpriteHandle_DrawOnce(&rc, 1);
+        rc.DrawOnce(1);
     }
     if (self->camera == 0) {
-        ResCtrl_Clear(&rc);
+        rc.Clear();
         int japanese = isEnglishVersion();
         int resource = 0x1A7;
         if (!japanese) resource = 0x50D;
@@ -416,7 +418,7 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
         rc.x = lbl_806DA588;
         rc.y = lbl_806DA594;
         rc.z = lbl_806DA590;
-        SpriteHandle_DrawOnce(&rc, 1);
+        rc.DrawOnce(1);
     } else if (self->timer <= g_namCamSkipTime) {
         TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 1, 1);
         TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 2, 1);
@@ -434,7 +436,7 @@ void clEzNamCam2::Update() {
     void *sourcePixels;
     NamCamBuffers *buffer;
     if (self->finished) return;
-    clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     clButtonLamp *sync;
     switch (self->state) {
     case clEzNamCam2::STATE_FADE_IN:
@@ -517,12 +519,12 @@ void clEzNamCam2::Update() {
     self->list->Update();
     ResCtrl overlay;
     unsigned int color = self->color | (unsigned char)self->fade->Value();
-    ResCtrl_Clear(&overlay);
+    overlay.Clear();
     overlay.mode = 2;
     overlay.SetSize(lbl_806DA580, lbl_806DA584);
     overlay.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
     overlay.SetColor(color);
-    SpriteHandle_DrawOnce(&overlay, 7);
+    overlay.DrawOnce(7);
 }
 #undef self
 

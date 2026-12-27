@@ -90,11 +90,11 @@ void clMRPukupuku::Draw() {
     for (i = 0; i < 3; i++) {
         p = &slots[i];
         if (p->timer == 0 && Cull_SphereVisible(&p->pos, 20.0f)) {
-            Object_SetJObjPositionVec(model, &p->pos);
-            Object_SetJObjRotationX(model, p->bob);
-            Object_SetJObjRotationY(model, p->yaw);
-            Object_SetJObjRotationZ(model, p->roll);
-            Object_RenderJObjTree(model, 7);
+            model->SetJObjPositionVec(&p->pos);
+            model->SetJObjRotationX(p->bob);
+            model->SetJObjRotationY(p->yaw);
+            model->SetJObjRotationZ(p->roll);
+            model->RenderJObjTree(7);
         }
     }
 }

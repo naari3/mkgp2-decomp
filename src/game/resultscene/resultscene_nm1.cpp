@@ -1,4 +1,5 @@
 #include <vector>
+#include "game/types/ResCtrl.h"
 /* This unit holds the choice panel's functions
  * (game/resultscene_gettitle_panel.h). */
 struct Sprite;
@@ -105,7 +106,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     PreloadResource(0x152c);
     ResCtrl r;
     r.resId = 0x152c;
-    sprite = SpriteHandle_CreateDefault(&r, 1);
+    sprite = (void *)r.CreateHandle(1);
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_SetPos(sprite, 320.0f, 191.0f);
     SpriteHandle_RecomputeCull(sprite);

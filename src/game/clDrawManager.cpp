@@ -38,35 +38,29 @@ inline void DrawBucket::Dispatch()
 
 /* The two no-bias variants test clipping before applying the depth bias. */
 
-extern "C" int clDrawMan_AddSorted_DepthRange(DrawManager *self, DrawCallback callback, void *object,
-                                             float x, float y, float z, float bias)
-{
+int clDrawManager::AddSorted_DepthRange(DrawCallback callback, void *object, float x, float y, float z, float bias) {
     ScopedTimer total(20);
     ScopedTimer sort(41);
     if (!GetCourseScene3D()) return 0;
     float xx, yy, zz;
     GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
     zz = -zz;
-    if (zz < self->minClipZ || zz > self->maxClipZ) return 0;
-    return self->Insert(callback, object, zz + bias);
+    if (zz < minClipZ || zz > maxClipZ) return 0;
+    return Insert(callback, object, zz + bias);
 }
 
-extern "C" int clDrawMan_AddSorted_NoDepthBias(DrawManager *self, DrawCallback callback, void *object,
-                                              float x, float y, float z, float bias)
-{
+int clDrawManager::AddSorted_NoDepthBias(DrawCallback callback, void *object, float x, float y, float z, float bias) {
     ScopedTimer total(20);
     ScopedTimer sort(41);
     if (!GetCourseScene3D()) return 0;
     float xx, yy, zz;
     GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
     zz = -zz;
-    if (zz < self->minClipZ) return 0;
-    return self->Insert(callback, object, zz + bias);
+    if (zz < minClipZ) return 0;
+    return Insert(callback, object, zz + bias);
 }
 
-extern "C" int clDrawMan_AddSorted(DrawManager *self, DrawCallback callback, void *object,
-                                  float x, float y, float z, float bias)
-{
+int clDrawManager::AddSorted(DrawCallback callback, void *object, float x, float y, float z, float bias) {
     ScopedTimer total(20);
     ScopedTimer sort(41);
     if (!GetCourseScene3D()) return 0;
@@ -74,13 +68,12 @@ extern "C" int clDrawMan_AddSorted(DrawManager *self, DrawCallback callback, voi
     GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
     zz = -zz;
     zz += bias;
-    if (zz < self->minClipZ) return 0;
-    return self->Insert(callback, object, zz);
+    if (zz < minClipZ) return 0;
+    return Insert(callback, object, zz);
 }
 
-extern "C" void clDrawMan_SetMaxClipZ(DrawManager *self, float z)
-{
-    self->maxClipZ = z;
+void clDrawManager::SetMaxClipZ(float z) {
+    maxClipZ = z;
 }
 
 static inline DrawManager *CurrentDrawManager()
@@ -90,18 +83,16 @@ static inline DrawManager *CurrentDrawManager()
     return manager;
 }
 
-extern "C" void clDrawMan_Buckets_Dispatch(DrawManager *self)
-{
-    int i = self->bucketCount;
+void clDrawManager::Dispatch() {
+    int i = bucketCount;
     while (i-- > 0) {
-        DrawBucket *bucket = &self->buckets[i];
+        DrawBucket *bucket = &buckets[i];
         bucket->Dispatch();
     }
 }
 
-extern "C" void clDrawMan_Buckets_Reset(DrawManager *self)
-{
-    self->Reset();
+void clDrawManager::ResetBuckets() {
+    Reset();
 }
 
 extern "C" void clDrawMan_EndFrame_NoOp(DrawManager *) {}

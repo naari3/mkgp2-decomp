@@ -63,8 +63,6 @@ const char *GetLangText(unsigned int id, int lang);
 extern unsigned char g_allCupsComplete[4];
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int h);
 void SpriteHandle_SetActiveFlag(int h, int flag);
 void SpriteHandle_DrawAllLayersThunk2(void);
@@ -85,7 +83,6 @@ struct SpritePairOwner;
 
 extern "C" const Vec2 g_cardCheckTitlePos;
 extern "C" {
-void ResCtrl_Clear(ResCtrl *ctrl);
 
 void SpritePairOwner_Reset(SpritePairOwner *ind);
 void TexMgr_SetTextureW(TextManager *text, const void *data, ...);

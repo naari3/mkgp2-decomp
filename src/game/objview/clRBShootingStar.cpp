@@ -32,13 +32,13 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBShootingStar\n");
     model = 0; billboard = 0; count = 0; matrices = 0; particles = 0;
     delay = 0; randomIndex = 0; variationIndex = 0;
-    HSD_JObj *joint = ResolveJointByName(root, "RB_road_rb_star_joint");
+    HSD_JObj *joint = root->ResolveJointByName("RB_road_rb_star_joint");
     count = 0;
     HSD_JObj *j;
     for (j = JObjChild(joint); j; j = JObjNext(j)) count++;
     if (count == 0) return;
     model = new clNormal3D(g_shootingStarModelName, 0);
-    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = (ShootingStar *)AllocArray(count * sizeof(ShootingStar));
     int i;
@@ -167,13 +167,13 @@ void clRBShootingStar::Draw() {
             if (Cull_SphereVisible(&pos, 50.0f)) {
                 model->SetAnimFrame(p->age);
                 model->SetAnimBinding(p->matrix, 0);
-                clNormal3D_Exec(model);
-                Object_DriveAnimMatrix(model);
-                Object_RenderJObjTree(model, 7);
+                model->Exec();
+                model->DriveAnimMatrix();
+                model->RenderJObjTree(7);
             }
         }
     }
-    GXChannel ch(Object_GetRootJObj(billboard), HSD_JObjGetDObj(Object_GetRootJObj(billboard)), 0x40000000, 1);
+    GXChannel ch(billboard->GetRootJObj(), HSD_JObjGetDObj(billboard->GetRootJObj()), 0x40000000, 1);
     Mtx m;
     for (i = 0; i < 60; i++) {
         q = &particles[i];
@@ -186,7 +186,7 @@ void clRBShootingStar::Draw() {
             m[0][3] = q->pos.x;
             m[1][3] = q->pos.y;
             m[2][3] = q->pos.z;
-            Object_SetColorAlphaOnly(billboard, q->alpha, 0);
+            billboard->SetColorAlphaOnly(q->alpha, 0);
             ch.PushTransform(m);
         }
     }

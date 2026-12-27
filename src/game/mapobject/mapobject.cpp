@@ -1,5 +1,6 @@
 #define CLMODELGROUP_DTOR
 #include "game/mapobject/mapobject.h"
+#include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/types/ModelParam.h"
 #include "game/types/ZoneVisibility.h"
@@ -90,9 +91,9 @@ public:
         offset.z = 0.0f;
         if (obj != 0 && def != 0) {
             if (def->flags & 4) {
-                jobj = Object_GetRootJObj(obj);
+                jobj = obj->GetRootJObj();
             } else {
-                jobj = ResolveJointByName(obj, def->name);
+                jobj = obj->ResolveJointByName(def->name);
                 if (jobj == 0) {
                     DebugPrintf("    Symbol:%s is not found...\n", def->name);
                 }
@@ -1717,7 +1718,7 @@ clModelGroup::clModelGroup(ModelEntry *entry) {
     models = 0;
     obj = 0;
     obj = new clNormal3D(entry->desc, 0);
-    clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     for (int i = 0; ; i++) {
         ModelDef *d = (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */
         if (d->type == MODEL_END) break;

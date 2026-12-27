@@ -39,9 +39,9 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     this->state = 0;
     this->model = new clNormal3D("jyugemu_reverse.dat", 0);
     if (this->model == 0) return;
-    clNormal3D_SetAnimLoop(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
+    this->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec scale = { 0.75f, 0.75f, 0.75f };
-    HSD_JObjSetScale(Object_GetRootJObj(this->model), &scale);
+    HSD_JObjSetScale(this->model->GetRootJObj(), &scale);
     this->driver = (KartDriver *)driver_; /* the constructor takes a void * (FPv) */
 }
 
@@ -73,10 +73,10 @@ int JyugemuReverseFlag::Tick() {
         }
     }
     bob = 40.0f * (float)sin(this->phase);
-    matrix = KartDriver_GetKartRootMtx(this->driver);
-    HSD_JObjSetTranslateX(Object_GetRootJObj(this->model), matrix[3]);
-    HSD_JObjSetTranslateY(Object_GetRootJObj(this->model), 28.0f + matrix[7] + bob);
-    HSD_JObjSetTranslateZ(Object_GetRootJObj(this->model), matrix[11]);
+    matrix = this->driver->GetKartRootMtx();
+    HSD_JObjSetTranslateX(this->model->GetRootJObj(), matrix[3]);
+    HSD_JObjSetTranslateY(this->model->GetRootJObj(), 28.0f + matrix[7] + bob);
+    HSD_JObjSetTranslateZ(this->model->GetRootJObj(), matrix[11]);
     camera = GetCourseScene3D();
     if (camera) {
         camera->GetEyePosition(&eye);
@@ -84,10 +84,10 @@ int JyugemuReverseFlag::Tick() {
         PSVECSubtract(&target, &eye, &direction);
         direction.y = 0.0f;
         PSVECNormalize(&direction, &direction);
-        HSD_JObjSetRotationY(Object_GetRootJObj(this->model), 3.1415927f + (float)atan2(direction.x, direction.z));
+        HSD_JObjSetRotationY(this->model->GetRootJObj(), 3.1415927f + (float)atan2(direction.x, direction.z));
     }
-    clNormal3D_Exec(this->model);
-    Object_DriveAnimMatrix(this->model);
+    this->model->Exec();
+    this->model->DriveAnimMatrix();
     return 1;
 }
 
@@ -102,7 +102,7 @@ int JyugemuReverseFlag::Render() {
     if (g_jyugemuReverseFlagEnabled == 0) {
         return 0;
     }
-    Object_RenderJObjTree(model, 7);
+    model->RenderJObjTree(7);
     return 1;
 }
 

@@ -4,6 +4,7 @@
  * constants that closes the unit.
  */
 #include "game/PathFollowerPrivate.h"
+#include "game/types/KartDriver.h"
 #include "game/GameIds.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/types/AIPairRecord.h"
@@ -15,24 +16,24 @@ extern "C" {
 void PathFollower::RequestPath(int value) { requested = value; }
 
 int PathFollower::FindNearestWaypoint(float x, float y, float z, float maxDist) {
-    return Waypoint_FindNearest(cursor.get(), 0, x, y, z, maxDist);
+    return cursor.get()->FindNearest(0, x, y, z, maxDist);
 }
 
 Waypoint *PathFollower::GetWaypointAhead(int offset) {
     FollowerCursor *path = cursor.get();
-    int total = Path_GetTotalCount(path);
-    return Path_GetWaypointPtr(path, (offset + Path_GetTotalCount(path)) % total);
+    int total = path->GetTotalCount();
+    return path->GetWaypointPtr((offset + path->GetTotalCount()) % total);
 }
 
 FollowerCursor *PathFollower::GetCursor() { return cursor.get(); }
 
-int PathFollower::GetWaypointIndex() const { return Path_GetCurrentIndex(cursor.get()); }
+int PathFollower::GetWaypointIndex() const { return cursor.get()->GetCurrentIndex(); }
 
 int PathFollower::GetPath() { return path; }
 
-void PathFollower::SetWaypointIndex(int index) { PathCursor_SetIndex(cursor.get(), index); }
+void PathFollower::SetWaypointIndex(int index) { cursor.get()->SetIndex(index); }
 
-void PathFollower::AdvanceWaypoint() { Waypoint_Advance(cursor.get()); }
+void PathFollower::AdvanceWaypoint() { cursor.get()->Advance(); }
 #include "game/clEnemyParam.h"
 extern "C" {
 #include "game/clGame.h"
@@ -48,9 +49,9 @@ static inline void ResetFollower(PathFollower *self) {
         self->cursor.reset(new FollowerCursor(pathData));
     }
     Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(self->driver));
+    Mtx44_GetTranslation_RowMajor(&position, self->driver->GetKartRootMtx());
     FollowerLocate(self->cursor.get(), &position);
-    Waypoint_Advance(self->cursor.get());
+    self->cursor.get()->Advance();
 }
 
 void PathFollower::Update() {
@@ -172,9 +173,9 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
         cursor.reset(new FollowerCursor(pathData));
     }
     Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(driver));
+    Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
     FollowerLocate(cursor.get(), &position);
-    Waypoint_Advance(cursor.get());
+    cursor.get()->Advance();
     mode = RULE_NONE;
     cooldown = 0;
     requested = -1;

@@ -100,7 +100,7 @@ int clCab::Update()
     for (i = 0; i < 2; i++) {
         pedalRange[i].Track(pedals[i]);
     }
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     if (pad->IsPressed(0x401) == 1) {
         return -4;
     }

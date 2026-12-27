@@ -117,37 +117,37 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        GXChannel ch(Object_GetFirstChildJObj(g_itemCoinModel, 0),
-            HSD_JObjGetDObj(Object_GetFirstChildJObj(g_itemCoinModel, 0)), 0x40000000, 1);
+        GXChannel ch(g_itemCoinModel->GetFirstChildJObj(0),
+            HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_ITEM) {
-                Object_SetColorAlphaOnly(g_itemCoinModel, o->scale, 0);
+                g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
             }
         }
     }
     {
-        GXChannel ch(Object_GetFirstChildJObj(g_marioCoinModel, 0),
-            HSD_JObjGetDObj(Object_GetFirstChildJObj(g_marioCoinModel, 0)), 0x40000000, 1);
+        GXChannel ch(g_marioCoinModel->GetFirstChildJObj(0),
+            HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
-                Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
+                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
             }
         }
     }
     {
-        HSD_JObj *jobj = HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0))), 0x40000000, 1);
+        HSD_JObj *jobj = HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0));
+        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
-                Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
+                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
             }
         }
     }
     {
-        GXChannel ch(Object_GetRootJObj(g_coinSparkleModel), HSD_JObjGetDObj(Object_GetRootJObj(g_coinSparkleModel)), 0x40000000, 1);
+        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
                 for (i = 0; i < 5; i++) {
@@ -170,7 +170,7 @@ extern "C" void CoinRows_Draw(void)
                         Mtx44Concat(&m, &m, &sc);
                         Mtx44SetTranslation(&m, pos.x, pos.y, pos.z);
                         Mtx4x4_TransposeTo4x3(&m, mtx);
-                        Object_SetColorAlphaOnly(g_coinSparkleModel, alpha, 0);
+                        g_coinSparkleModel->SetColorAlphaOnly(alpha, 0);
                         ch.PushTransform(mtx);
                     }
                 }
@@ -259,9 +259,9 @@ void CoinSystem_UpdateAll(void)
             if (p->state != COIN_IDLE) {
                 continue;
             }
-            d0.x = KartDriver_GetKartRootMtx(kart)[3] - p->cur.x;
-            d0.y = KartDriver_GetKartRootMtx(kart)[7] - p->cur.y;
-            d0.z = KartDriver_GetKartRootMtx(kart)[11] - p->cur.z;
+            d0.x = kart->GetKartRootMtx()[3] - p->cur.x;
+            d0.y = kart->GetKartRootMtx()[7] - p->cur.y;
+            d0.z = kart->GetKartRootMtx()[11] - p->cur.z;
             a = 576.0f;
             flags = CoinKart_GetFlags(kart);
             if (flags->mask & COIN_HOMING_BIT) {
@@ -356,9 +356,9 @@ void CoinSystem_UpdateAll(void)
                 }
             }
             b = c->timer / 20.0f;
-            c->cur.x = KartDriver_GetKartRootMtx(c->owner)[3];
-            c->cur.y = 20.0f * b + (10.0f + KartDriver_GetKartRootMtx(c->owner)[7]);
-            c->cur.z = KartDriver_GetKartRootMtx(c->owner)[11];
+            c->cur.x = c->owner->GetKartRootMtx()[3];
+            c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[7]);
+            c->cur.z = c->owner->GetKartRootMtx()[11];
             c->scale = 1.0f - b;
             for (i = 0; i < 5; i++) {
                 if (c->sparks[i].life >= 0.0f) {
@@ -406,16 +406,16 @@ void CoinSystem_UpdateAll(void)
             if (c->spin >= 6.283184f) {
                 c->spin -= 6.283184f;
             }
-            a = KartDriver_GetKartRootMtx(c->owner)[3] + 60.0f * KartMovement_GetVelocityPtr(c->owner)->x;
-            b = KartDriver_GetKartRootMtx(c->owner)[7] + 60.0f * KartMovement_GetVelocityPtr(c->owner)->y;
-            tz = KartDriver_GetKartRootMtx(c->owner)[11] + 60.0f * KartMovement_GetVelocityPtr(c->owner)->z;
+            a = c->owner->GetKartRootMtx()[3] + 60.0f * c->owner->GetVelocityPtr()->x;
+            b = c->owner->GetKartRootMtx()[7] + 60.0f * c->owner->GetVelocityPtr()->y;
+            tz = c->owner->GetKartRootMtx()[11] + 60.0f * c->owner->GetVelocityPtr()->z;
             k = 1.0f - c->timer / 60.0f;
             c->cur.x = a - k * (a - c->cur.x);
             c->cur.y = b - k * (b - c->cur.y);
             c->cur.z = tz - k * (tz - c->cur.z);
-            d7.x = KartDriver_GetKartRootMtx(c->owner)[3] - c->cur.x;
-            d7.y = KartDriver_GetKartRootMtx(c->owner)[7] - c->cur.y;
-            d7.z = KartDriver_GetKartRootMtx(c->owner)[11] - c->cur.z;
+            d7.x = c->owner->GetKartRootMtx()[3] - c->cur.x;
+            d7.y = c->owner->GetKartRootMtx()[7] - c->cur.y;
+            d7.z = c->owner->GetKartRootMtx()[11] - c->cur.z;
             range = PSVECSquareMag(&d7);
             c->timer += 1.2f - k;
             if (c->timer < 30.0f) {
@@ -449,27 +449,27 @@ void CoinSystem_UpdateAll(void)
             {
             float t;
             t = c->timer / 20.0f;
-            c->cur.x = KartDriver_GetKartRootMtx(c->owner)[3];
-            c->cur.y = KartDriver_GetKartRootMtx(c->owner)[7];
-            c->cur.z = KartDriver_GetKartRootMtx(c->owner)[11];
+            c->cur.x = c->owner->GetKartRootMtx()[3];
+            c->cur.y = c->owner->GetKartRootMtx()[7];
+            c->cur.z = c->owner->GetKartRootMtx()[11];
             if (GetCourseScene3D() != 0) {
                 CObj_GetEyePosition(GetCourseScene3D(), &eye);
                 CObj_GetInterest(GetCourseScene3D(), &at);
                 PSVECSubtract(&eye, &at, &dir);
                 PSVECNormalize(&dir, &dir);
             } else {
-                dir.x = KartDriver_GetKartRootMtx(c->owner)[2];
-                dir.y = KartDriver_GetKartRootMtx(c->owner)[6];
-                dir.z = KartDriver_GetKartRootMtx(c->owner)[10];
+                dir.x = c->owner->GetKartRootMtx()[2];
+                dir.y = c->owner->GetKartRootMtx()[6];
+                dir.z = c->owner->GetKartRootMtx()[10];
             }
             PSMTXRotRad(m, 'Y', 3.141592f + c->rot);
             PSMTXMultVec(m, &dir, &dir);
-            PSVECScale(&dir, &dir, t * (50.0f * KartMovement_GetVelocityMagnitude(c->owner)));
+            PSVECScale(&dir, &dir, t * (50.0f * c->owner->GetVelocityMagnitude()));
             PSVECAdd(&c->cur, &dir, &c->cur);
             s = LUT_Sin12Bit(180.0f * t);
-            dir.x = KartDriver_GetKartRootMtx(c->owner)[1];
-            dir.y = KartDriver_GetKartRootMtx(c->owner)[5];
-            dir.z = KartDriver_GetKartRootMtx(c->owner)[9];
+            dir.x = c->owner->GetKartRootMtx()[1];
+            dir.y = c->owner->GetKartRootMtx()[5];
+            dir.z = c->owner->GetKartRootMtx()[9];
             PSVECScale(&dir, &dir, 15.0f * s + 10.0f);
             PSVECAdd(&c->cur, &dir, &c->cur);
             c->spin += 0.5235987f;
@@ -504,16 +504,16 @@ void CoinSystem_UpdateAll(void)
             if (c->spin >= 6.283184f) {
                 c->spin -= 6.283184f;
             }
-            b = KartDriver_GetKartRootMtx(c->owner)[3] + 30.0f * KartMovement_GetVelocityPtr(c->owner)->x;
-            a = KartDriver_GetKartRootMtx(c->owner)[7] + 30.0f * KartMovement_GetVelocityPtr(c->owner)->y;
-            tz = KartDriver_GetKartRootMtx(c->owner)[11] + 30.0f * KartMovement_GetVelocityPtr(c->owner)->z;
+            b = c->owner->GetKartRootMtx()[3] + 30.0f * c->owner->GetVelocityPtr()->x;
+            a = c->owner->GetKartRootMtx()[7] + 30.0f * c->owner->GetVelocityPtr()->y;
+            tz = c->owner->GetKartRootMtx()[11] + 30.0f * c->owner->GetVelocityPtr()->z;
             k = 1.0f - c->timer / 30.0f;
             c->cur.x = b - k * (b - c->cur.x);
             c->cur.y = a - k * (a - c->cur.y);
             c->cur.z = tz - k * (tz - c->cur.z);
-            d10.x = KartDriver_GetKartRootMtx(c->owner)[3] - c->cur.x;
-            d10.y = KartDriver_GetKartRootMtx(c->owner)[7] - c->cur.y;
-            d10.z = KartDriver_GetKartRootMtx(c->owner)[11] - c->cur.z;
+            d10.x = c->owner->GetKartRootMtx()[3] - c->cur.x;
+            d10.y = c->owner->GetKartRootMtx()[7] - c->cur.y;
+            d10.z = c->owner->GetKartRootMtx()[11] - c->cur.z;
             range = PSVECSquareMag(&d10);
             c->timer += 1.2f - k;
             c->scale -= 0.012f;
@@ -710,7 +710,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
     g_itemCoinModel->SetFlags(0x40000000, 0);
     g_marioCoinModel->SetFlags(0x40000000, 0);
-    HSD_JObjSetFlags(Object_GetRootJObj(g_coinSparkleModel), 0x200);
+    HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), 0x200);
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;
     {

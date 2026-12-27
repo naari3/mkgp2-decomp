@@ -215,7 +215,7 @@ int clCSModel::SetScreenScale(float sx, float sy) {
     if (this->model == 0) {
         return 0;
     } else {
-        return clNormal3D_SetAnimLoop(this->model, sx, 0, sy, 0.0f, 0.0f);
+        return this->model->SetAnimLoop(sx, 0, sy, 0.0f, 0.0f);
     }
 }
 
@@ -224,7 +224,7 @@ int clCSModel::Exec() {
     if (this->model == 0) {
         ret = 0;
     } else {
-        ret = clNormal3D_Exec(this->model);
+        ret = this->model->Exec();
     }
     return ret;
 }
@@ -235,7 +235,7 @@ void clCSModel::Draw() {
         if (OrthoCam_GetView()->Begin()) {
             PreviewLight_Apply(PreviewLight_Get());
             OrthoCam_GetView()->SetupLights();
-            Object_RenderJObjTree(model, 7);
+            model->RenderJObjTree(7);
             OrthoCam_GetView()->End();
             PreviewLight_Deactivate(PreviewLight_Get());
         }
@@ -249,32 +249,32 @@ void clCSModel::SetScreenPos(float x, float y) {
 
 void clCSModel::SetPos(float x, float y, float z) {
     if (this->model) {
-        Object_SetJObjPositionXYZ(this->model, x, y, z);
+        this->model->SetJObjPositionXYZ(x, y, z);
     }
 }
 
 void clCSModel::SetScale(float x, float y, float z) {
     if (this->model) {
-        Object_SetJObjScaleXYZ(this->model, x, y, z);
+        this->model->SetJObjScaleXYZ(x, y, z);
     }
 }
 
 void clCSModel::SetRotation(float rx, float ry, float rz) {
     if (this->model) {
-        Object_SetJObjRotationZ(this->model, rz);
-        Object_SetJObjRotationX(this->model, rx);
-        Object_SetJObjRotationY(this->model, ry);
+        this->model->SetJObjRotationZ(rz);
+        this->model->SetJObjRotationX(rx);
+        this->model->SetJObjRotationY(ry);
     }
 }
 
 void clCSModel::SetRotationY(float ry) {
     if (this->model) {
-        Object_SetJObjRotationY(this->model, ry);
+        this->model->SetJObjRotationY(ry);
     }
 }
 
 void clCSModel::SetColor(float r, float g, float b, float a) {
-    Object_SetColorRGBA(this->model, 0, r, g, b, a);
+    this->model->SetColorRGBA(0, r, g, b, a);
     this->r = r;
     this->g = g;
     this->b = b;
@@ -282,7 +282,7 @@ void clCSModel::SetColor(float r, float g, float b, float a) {
 }
 
 void clCSModel::SetAlpha(float a) {
-    Object_SetColorRGBA(this->model, 0, this->r, this->g, this->b, a);
+    this->model->SetColorRGBA(0, this->r, this->g, this->b, a);
     this->a = a;
 }
 
@@ -439,83 +439,83 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         kart = new clNormal3D(km->full, flag);
         driver = new clNormal3D((const char *)cd->driver_model, flag);
         bonePose = new clNormal3D((const char *)cd->bone_model, 0);
-        clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        driver->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
         case CHARA_PEACH:
-            ponytailJoint = ResolveJointByName(driver, sKPPonyJoint);
+            ponytailJoint = driver->ResolveJointByName(sKPPonyJoint);
             ponytail = new clNormal3D(sKPPonyModel, flag);
-            clNormal3D_SetAnimLoop(ponytail, 0.0f, 0, 1.0f, 0.0f, 30.0f);
+            ponytail->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
             break;
         }
         sprintf(buf, sKPFmtHandGoo, g_kartPreviewCharaNames[chara]);
-        handGooJoint = ResolveJointByName(driver, buf);
+        handGooJoint = driver->ResolveJointByName(buf);
         sprintf(buf, sKPFmtHandPa, g_kartPreviewCharaNames[chara]);
-        handPaJoint = ResolveJointByName(driver, buf);
+        handPaJoint = driver->ResolveJointByName(buf);
         sprintf(buf, sKPFmtHandFin, g_kartPreviewCharaNames[chara]);
-        handFinJoint = ResolveJointByName(driver, buf);
+        handFinJoint = driver->ResolveJointByName(buf);
         HSD_JObjSetFlags(handPaJoint, JOBJ_HIDDEN);
         HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
         tires = new clNormal3D(sKPTireModel, flag);
-        tireSetFL = ResolveJointByName(tires, sKPKartJoint0);
-        tireSetFR = ResolveJointByName(tires, sKPKartJoint1);
-        tireSetRL = ResolveJointByName(tires, sKPKartJoint2);
-        tireSetRR = ResolveJointByName(tires, sKPKartJoint3);
+        tireSetFL = tires->ResolveJointByName(sKPKartJoint0);
+        tireSetFR = tires->ResolveJointByName(sKPKartJoint1);
+        tireSetRL = tires->ResolveJointByName(sKPKartJoint2);
+        tireSetRR = tires->ResolveJointByName(sKPKartJoint3);
 
         {
             Vec v;
             sprintf(buf, sKPFmtDriver0, g_kartPreviewCharaNames[chara]);
-            src = ResolveJointByName(kart, buf);
+            src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetFL, &v);
         }
         {
             Vec v;
             sprintf(buf, sKPFmtDriver1, g_kartPreviewCharaNames[chara]);
-            src = ResolveJointByName(kart, buf);
+            src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetFR, &v);
         }
         {
             Vec v;
             sprintf(buf, sKPFmtDriver2, g_kartPreviewCharaNames[chara]);
-            src = ResolveJointByName(kart, buf);
+            src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetRL, &v);
         }
         {
             Vec v;
             sprintf(buf, sKPFmtDriver3, g_kartPreviewCharaNames[chara]);
-            src = ResolveJointByName(kart, buf);
+            src = kart->ResolveJointByName(buf);
             HSD_JObjGetTranslation(src, &v);
             HSD_JObjSetTranslate(tireSetRR, &v);
         }
 
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden0), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden1), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden2), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden3), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden4), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden5), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden6), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden7), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden8), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden9), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden10), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden11), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden12), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden13), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden14), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden15), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden16), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden17), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden18), JOBJ_HIDDEN);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden19), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden0), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden1), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden2), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden3), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden4), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden5), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden6), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden7), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden8), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden9), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden10), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden11), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden12), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden13), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden14), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden15), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden16), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden17), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden18), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(tires->ResolveJointByName(sKPHidden19), JOBJ_HIDDEN);
 
         for (i = 0; i < 4; i++) {
             anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);
         }
-        clNormal3D_SetAnimLoop(bonePose, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(driver, Object_GetRootJObj(bonePose), Object_GetRootJObj(driver), 0.0f, 0);
+        bonePose->SetAnimLoop(30.0f, anims[0], 0.0f, 0.0f, 0.0f);
+        driver->BlendOrCopyTimed(bonePose->GetRootJObj(), driver->GetRootJObj(), 0.0f, 0);
         if (flag) {
             kart->SetFlags(0x40000000, 0);
             driver->SetFlags(0x40000000, 0);
@@ -589,11 +589,11 @@ void clCSKartModel::Animate() {
         } else {
             anim = this->anims[1];
         }
-        clNormal3D_SetAnimLoop(this->bonePose, this->frame, anim, 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(this->driver, Object_GetRootJObj(this->bonePose), Object_GetRootJObj(this->driver), 0.0f, 0);
-        Object_DriveAnimMatrix(this->driver);
+        this->bonePose->SetAnimLoop(this->frame, anim, 0.0f, 0.0f, 0.0f);
+        this->driver->BlendOrCopyTimed(this->bonePose->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+        this->driver->DriveAnimMatrix();
         if (this->ponytail) {
-            clNormal3D_Exec(this->ponytail);
+            this->ponytail->Exec();
         }
         frame = this->frame;
         frame += 1.0f;
@@ -620,13 +620,13 @@ void clCSKartModel::Draw() {
     }
     PreviewLight_Apply(PreviewLight_Get());
     OrthoCam_GetView()->SetupLights();
-    Object_RenderJObjTree(kart, 7);
-    Object_RenderJObjTree(tires, 7);
-    Object_RenderJObjTree(driver, 7);
+    kart->RenderJObjTree(7);
+    tires->RenderJObjTree(7);
+    driver->RenderJObjTree(7);
     if (ponytail != 0 && ponytailJoint != 0) {
         ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(ponytailJoint), 0);
-        Object_DriveAnimMatrix(ponytail);
-        Object_RenderJObjTree(ponytail, 7);
+        ponytail->DriveAnimMatrix();
+        ponytail->RenderJObjTree(7);
     }
     OrthoCam_GetView()->End();
     PreviewLight_Deactivate(PreviewLight_Get());
@@ -641,12 +641,12 @@ void clCSKartModel::SetScale(float x, float y, float z) {
     if (this->kart == 0 || this->driver == 0) {
         return;
     }
-    Object_SetJObjScaleXYZ(this->kart, x, y, z);
-    Object_SetJObjScaleXYZ(this->tires, x, y, z);
-    Object_SetJObjScaleXYZ(this->driver, x, y, z);
-    Object_SetJObjScaleXYZ(this->bonePose, x, y, z);
+    this->kart->SetJObjScaleXYZ(x, y, z);
+    this->tires->SetJObjScaleXYZ(x, y, z);
+    this->driver->SetJObjScaleXYZ(x, y, z);
+    this->bonePose->SetJObjScaleXYZ(x, y, z);
     if (this->ponytail) {
-        Object_SetJObjScaleXYZ(this->ponytail, x, y, z);
+        this->ponytail->SetJObjScaleXYZ(x, y, z);
     }
 }
 
@@ -654,31 +654,31 @@ void clCSKartModel::SetRotationX(float r) {
     if (this->kart == 0 || this->driver == 0) {
         return;
     }
-    Object_SetJObjRotationX(this->kart, r);
-    Object_SetJObjRotationX(this->tires, r);
-    Object_SetJObjRotationX(this->driver, r);
-    Object_SetJObjRotationX(this->bonePose, r);
+    this->kart->SetJObjRotationX(r);
+    this->tires->SetJObjRotationX(r);
+    this->driver->SetJObjRotationX(r);
+    this->bonePose->SetJObjRotationX(r);
 }
 
 void clCSKartModel::SetRotationY(float r) {
     if (this->kart == 0 || this->driver == 0) {
         return;
     }
-    Object_SetJObjRotationY(this->kart, r);
-    Object_SetJObjRotationY(this->tires, r);
-    Object_SetJObjRotationY(this->driver, r);
-    Object_SetJObjRotationY(this->bonePose, r);
+    this->kart->SetJObjRotationY(r);
+    this->tires->SetJObjRotationY(r);
+    this->driver->SetJObjRotationY(r);
+    this->bonePose->SetJObjRotationY(r);
 }
 
 void clCSKartModel::SetColor(float r, float g, float b, float a) {
     if (this->kart == 0 || this->driver == 0) {
         return;
     }
-    Object_SetColorRGBA(this->kart, 0, r, g, b, a);
-    Object_SetColorRGBA(this->tires, 0, r, g, b, a);
-    Object_SetColorRGBA(this->driver, 0, r, g, b, a);
+    this->kart->SetColorRGBA(0, r, g, b, a);
+    this->tires->SetColorRGBA(0, r, g, b, a);
+    this->driver->SetColorRGBA(0, r, g, b, a);
     if (this->ponytail) {
-        Object_SetColorRGBA(this->ponytail, 0, r, g, b, a);
+        this->ponytail->SetColorRGBA(0, r, g, b, a);
     }
 }
 
@@ -686,10 +686,10 @@ void clCSKartModel::SetAlpha(float a) {
     if (this->kart == 0 || this->driver == 0) {
         return;
     }
-    Object_SetColorAlphaOnly(this->kart, a, 0);
-    Object_SetColorAlphaOnly(this->tires, a, 0);
-    Object_SetColorAlphaOnly(this->driver, a, 0);
+    this->kart->SetColorAlphaOnly(a, 0);
+    this->tires->SetColorAlphaOnly(a, 0);
+    this->driver->SetColorAlphaOnly(a, 0);
     if (this->ponytail) {
-        Object_SetColorAlphaOnly(this->ponytail, a, 0);
+        this->ponytail->SetColorAlphaOnly(a, 0);
     }
 }

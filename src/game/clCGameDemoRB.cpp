@@ -3,6 +3,8 @@
  * object model; the kart keeps its tornado cooldown ticking.
  */
 #include "game/DemoKartScene.h"
+#include "game/types/InputManager.h"
+#include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
@@ -43,20 +45,20 @@ clCGameDemoRB::clCGameDemoRB() {
     scene = new clACamera(g_challengeMapFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapFile, 0);
-    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TornadoEffect_ResetTireStrength(tornado, 0.0f, 1.0f);
     TornadoEffect_SetTerrainTypes(tornado, 1, 1);
-    joint = ResolveJointByName(normal, g_challengeDemoRLPlayerJoint);
+    joint = normal->ResolveJointByName(g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {
         obj = new clNormal3D(g_roboMarioBFile, 0);
     } else {
         obj = new clNormal3D(g_roboMarioWFile, 0);
     }
-    clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
@@ -84,11 +86,11 @@ int clCGameDemoRB::Update() {
         }
     }
     normal->SetAnimFrame(time);
-    clNormal3D_Exec(normal);
+    normal->Exec();
     DemoScene_SeekCamera(scene, time);
     scene->Tick(-1.0f);
     obj->SetAnimFrame(time);
-    clNormal3D_Exec(obj);
+    obj->Exec();
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
@@ -113,7 +115,7 @@ int clCGameDemoRB::Update() {
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
     ItemEffectBus_SnapshotAndFullReset(driver->itemBus);
-    RenderObj_ItemStateMachine_Timed(driver, 0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     ItemEffectBus_TickTornadoCooldown(driver->itemBus);
     Vec eye;
@@ -122,16 +124,16 @@ int clCGameDemoRB::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 0xF : -2;
 }
 
 void clCGameDemoRB::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        Object_RenderJObjTree(normal, 7);
-        KartDriver_RenderTimed(driver, KART_RENDER_ALL, 1);
+        normal->RenderJObjTree(7);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
-        Object_RenderJObjTree(obj, 7);
+        obj->RenderJObjTree(7);
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

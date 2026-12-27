@@ -22,10 +22,10 @@ clLapDisp::clLapDisp(int mode_, int layer_)
     fade->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.2f, 4);
     ResCtrl res;
-    ResCtrl_Clear(&res);
+    res.Clear();
     res.resId = 0xB3B;
     for (int i = 0; i < 3; ++i) {
-        sprites[i] = SpriteHandle_CreateDefault(&res, layer);
+        sprites[i] = res.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
     }

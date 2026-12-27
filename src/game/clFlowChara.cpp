@@ -509,7 +509,7 @@ int clFlowChara::Update()
         if (this->HandleConfirm() != -1) {
             this->SetFrameSprite(this->selection, 0x1F, -1, 1.0f);
             const float* range = displayScale;
-            clNormal3D_SetAnimLoop(this->normals[this->selection], range[2], 0, 1.0f, range[2], range[3]);
+            this->normals[this->selection]->SetAnimLoop(range[2], 0, 1.0f, range[2], range[3]);
             g_flowHintFade = -1;
             delete this->leftArrow; delete this->rightArrow;
             this->leftArrow = 0; this->rightArrow = 0; this->pending = 1;
@@ -582,19 +582,19 @@ int clFlowChara::Update()
         if (this->stats[1]) this->stats[1]->AdvanceAnim(0.0165f);
         if (this->stats[2]) this->stats[2]->AdvanceAnim(0.0165f);
         if (this->normals[this->selection]) {
-            clNormal3D_Exec(this->normals[this->selection]);
+            this->normals[this->selection]->Exec();
             if (this->state >= 3 && this->normals[this->selection]->GetAnimFrame() >= (displayScale)[3]) {
                 this->complete = 1;
                 float end = (displayScale)[3] - 1.0f;
-                clNormal3D_SetAnimLoop(this->normals[this->selection], end, 0, 1.0f, end, end);
+                this->normals[this->selection]->SetAnimLoop(end, 0, 1.0f, end, end);
             }
-            Object_DriveAnimMatrix(this->normals[this->selection]);
+            this->normals[this->selection]->DriveAnimMatrix();
         }
         if (this->alternateNormals[this->selection] && this->joint) {
             CharaMatrix* matrix = CharaJointMatrix(this->joint);
             this->alternateNormals[this->selection]->SetAnimBinding(*matrix, 0);
-            clNormal3D_Exec(this->alternateNormals[this->selection]);
-            Object_DriveAnimMatrix(this->alternateNormals[this->selection]);
+            this->alternateNormals[this->selection]->Exec();
+            this->alternateNormals[this->selection]->DriveAnimMatrix();
         } else if (this->models[this->selection] && this->joint) {
             CharaMatrix* matrix = CharaJointMatrix(this->joint);
             this->models[this->selection]->kartMtx = *matrix;
@@ -624,9 +624,9 @@ void clFlowChara::Draw() {
         if(stats[2]) stats[2]->Draw();
         if(owner && owner->Ready()) {
             lightList->ApplyForCObj(); owner->DebugFlush();
-            if(alternateNormals[selection]) Object_RenderJObjTree(alternateNormals[selection],7);
+            if(alternateNormals[selection]) alternateNormals[selection]->RenderJObjTree(7);
             if(models[selection]) models[selection]->Draw();
-            if(normals[selection]) Object_RenderJObjTree(normals[selection],7);
+            if(normals[selection]) normals[selection]->RenderJObjTree(7);
             owner->Render();
         }
     }
@@ -634,7 +634,7 @@ void clFlowChara::Draw() {
         SprSlot_Create(0x16ad,5,0,0,0);
         SprSlot_SetPos(260.0f,388.0f); SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(),texMgr,6);
-        if(variants[cursor] == 2) SpriteHandle_DrawOnce(&resCtrl,5);
+        if(variants[cursor] == 2) resCtrl.DrawOnce(5);
     }
 }
 
@@ -647,7 +647,7 @@ int clFlowChara::HandleConfirm() {
         return this->result;
     }
     this->timeLeft -= 0.016666668f;
-    InputMgr_GetPlayer(GetInputManager(), 0);
+    GetInputManager()->GetPlayer(0);
     if ((input = g_pInputState) == 0) {
         input = 0;
     }
@@ -766,12 +766,12 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     if (character <= -1 || character >= CHARA_COUNT) this->cursor = 0;
     else this->cursor = character;
     const float *scale = displayScale;
-    clNormal3D_SetAnimLoop(this->normals[this->selection], scale[0], 0, 1.0f, scale[0], scale[1]);
+    this->normals[this->selection]->SetAnimLoop(scale[0], 0, 1.0f, scale[0], scale[1]);
     if (this->alternateNormals[this->selection]) {
         float initialTime = 0.0f;
-        clNormal3D_SetAnimLoop(this->alternateNormals[this->selection], 1.0f, 0, 1.0f, initialTime, initialTime);
+        this->alternateNormals[this->selection]->SetAnimLoop(1.0f, 0, 1.0f, initialTime, initialTime);
     }
-    this->joint = (HSD_JObj *)ResolveJointByName(this->normals[this->selection], "demo_chara_kart_null_joint");
+    this->joint = (HSD_JObj *)this->normals[this->selection]->ResolveJointByName("demo_chara_kart_null_joint");
     delete this->stats[0];
     delete this->stats[1];
     delete this->stats[2];

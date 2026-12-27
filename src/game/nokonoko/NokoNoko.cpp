@@ -140,18 +140,18 @@ void NokoNoko::Draw() {
         return;
     }
     g_nokonokoModels[this->model]->SetAnimFrame(this->frame);
-    clNormal3D_Exec(g_nokonokoModels[this->model]);
+    g_nokonokoModels[this->model]->Exec();
     if (this->model2 != NOKO_MODEL_NONE) {
         g_nokonokoModels[this->model2]->SetAnimFrame(this->frame2);
-        clNormal3D_Exec(g_nokonokoModels[this->model2]);
-        ObjectTree_BlendOrCopy_Timed(g_nokonokoModels[this->model], Object_GetRootJObj(g_nokonokoModels[this->model2]), Object_GetRootJObj(g_nokonokoModels[this->model]), this->blend, Object_GetRootJObj(g_nokonokoModels[this->model]));
+        g_nokonokoModels[this->model2]->Exec();
+        g_nokonokoModels[this->model]->BlendOrCopyTimed(g_nokonokoModels[this->model2]->GetRootJObj(), g_nokonokoModels[this->model]->GetRootJObj(), this->blend, g_nokonokoModels[this->model]->GetRootJObj());
     }
     if (this->model == NOKO_MODEL_KNOCKED) {
-        Object_SetColorAlphaOnly(g_nokonokoModels[this->model], 1.0f - this->frame / 60.0f, 0);
+        g_nokonokoModels[this->model]->SetColorAlphaOnly(1.0f - this->frame / 60.0f, 0);
     }
-    Object_SetJObjPositionVec(g_nokonokoModels[this->model], &this->pos);
-    Object_SetJObjRotationY(g_nokonokoModels[this->model], this->yaw);
-    Object_RenderJObjTree(g_nokonokoModels[this->model], 7);
+    g_nokonokoModels[this->model]->SetJObjPositionVec(&this->pos);
+    g_nokonokoModels[this->model]->SetJObjRotationY(this->yaw);
+    g_nokonokoModels[this->model]->RenderJObjTree(7);
 }
 
 void NokoNoko::Update() {
@@ -634,17 +634,17 @@ extern "C" void NokoNoko_Init(float value) {
     g_nokonokoHitRadius = 0.0f;
     g_nokonokoRandIndex = seconds % 64;
     g_nokonokoModels[0] = new clNormal3D(g_nokoNokoAnimFiles[0], 0);
-    clNormal3D_SetAnimLoop(g_nokonokoModels[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjScaleXYZ(g_nokonokoModels[0], 1.7f, 1.7f, 1.7f);
+    g_nokonokoModels[0]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[0]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
     g_nokonokoModels[1] = new clNormal3D(g_nokoNokoAnimFiles[1], 0);
-    clNormal3D_SetAnimLoop(g_nokonokoModels[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjScaleXYZ(g_nokonokoModels[1], 1.7f, 1.7f, 1.7f);
+    g_nokonokoModels[1]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[1]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
     g_nokonokoModels[2] = new clNormal3D(g_nokoNokoAnimFiles[2], 0);
-    clNormal3D_SetAnimLoop(g_nokonokoModels[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjScaleXYZ(g_nokonokoModels[2], 1.7f, 1.7f, 1.7f);
+    g_nokonokoModels[2]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[2]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
     g_nokonokoModels[3] = new clNormal3D(g_nokoNokoAnimFiles[3], 1);
-    clNormal3D_SetAnimLoop(g_nokonokoModels[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjScaleXYZ(g_nokonokoModels[3], 1.7f, 1.7f, 1.7f);
+    g_nokonokoModels[3]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    g_nokonokoModels[3]->SetJObjScaleXYZ(1.7f, 1.7f, 1.7f);
     NokoNoko *tail = 0;
     for (SpawnRow *row = g_nokoNokoSpawnTable; !IsSpawnTableTerminator(row); ++row) {
         Vec pos;

@@ -10,6 +10,7 @@ struct InputManager {
     InputManager() { clInputJAMMA::Initialize(); input = new clInputJAMMA(0); }
     ~InputManager() { delete input; clInputJAMMA::Finalize(); }
     void TickAndDispatch();
+    clInputInterface *GetPlayer(unsigned int playerIdx);
 };
 
 #endif /* GAME_TYPES_INPUTMANAGER_H */

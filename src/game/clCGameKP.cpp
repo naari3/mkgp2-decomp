@@ -273,9 +273,9 @@ inline void CoinShell::Draw() {
         return;
     }
     this->model->SetAnimBinding(this->mtx, 0);
-    Object_DriveAnimMatrix(this->model);
-    Object_SetColorAlphaOnly(this->model, this->alpha, 0);
-    Object_RenderJObjTree(this->model, 7);
+    this->model->DriveAnimMatrix();
+    this->model->SetColorAlphaOnly(this->alpha, 0);
+    this->model->RenderJObjTree(7);
     this->effect->Draw();
 }
 
@@ -291,7 +291,7 @@ inline void KoopaFireball::Draw() {
         return;
     }
     proj = GetCourseScene3D()->GetProjMatrix_Cached();
-    GXChannel channel(Object_GetRootJObj(this->model), HSD_JObjGetDObj(Object_GetRootJObj(this->model)), 0x40000000, 1);
+    GXChannel channel(this->model->GetRootJObj(), HSD_JObjGetDObj(this->model->GetRootJObj()), 0x40000000, 1);
     for (i = 0; i < 64; i++) {
         if (this->flames[i].life < 0.0f) {
             continue;
@@ -305,7 +305,7 @@ inline void KoopaFireball::Draw() {
         m[0][3] = this->flames[i].pos.x;
         m[1][3] = this->flames[i].pos.y;
         m[2][3] = this->flames[i].pos.z;
-        Object_SetColorAlphaOnly(this->model, alpha, 0);
+        this->model->SetColorAlphaOnly(alpha, 0);
         channel.PushTransform(m);
         scale = this->flames[i].scale * g_koopaFlameInnerScale;
         alpha = this->flames[i].alpha * g_koopaFlameInnerAlpha;
@@ -317,7 +317,7 @@ inline void KoopaFireball::Draw() {
         m[0][3] = this->flames[i].pos.x;
         m[1][3] = this->flames[i].pos.y;
         m[2][3] = this->flames[i].pos.z;
-        Object_SetColorAlphaOnly(this->model, alpha, 0);
+        this->model->SetColorAlphaOnly(alpha, 0);
         channel.PushTransform(m);
     }
 }
@@ -326,7 +326,7 @@ inline void BossKoopa::Draw() {
     if (this->state >= 4) {
         return;
     }
-    Object_RenderJObjTree(this->anims[this->state], 7);
+    this->anims[this->state]->RenderJObjTree(7);
     this->fireball->Draw();
 }
 
@@ -798,24 +798,24 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
         anims[1] = new clNormal3D("boss_meka_koopa_frame.dat", 0);
         anims[2] = new clNormal3D("boss_meka_koopa_damage_l.dat", 0);
         anims[3] = new clNormal3D("boss_meka_koopa_damage_r.dat", 0);
-        fireball->jobj = ResolveJointByName(anims[1], "_2challenge_meka_koopa_flame_null_joint");
+        fireball->jobj = anims[1]->ResolveJointByName("_2challenge_meka_koopa_flame_null_joint");
         fireball->angle = g_koopaFireballAngleKoopa;
     } else {
         anims[0] = new clNormal3D("boss_koopa_tamb.dat", 0);
         anims[1] = new clNormal3D("boss_koopa_frame.dat", 0);
         anims[2] = new clNormal3D("boss_koopa_damage_l.dat", 0);
         anims[3] = new clNormal3D("boss_koopa_damage_r.dat", 0);
-        fireball->jobj = ResolveJointByName(anims[1], "_2challenge_koopa_flame_null_1_joint");
+        fireball->jobj = anims[1]->ResolveJointByName("_2challenge_koopa_flame_null_1_joint");
         fireball->angle = g_koopaFireballAngleOther;
     }
-    clNormal3D_SetAnimLoop(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjPositionXYZ(anims[0], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetAnimLoop(anims[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjPositionXYZ(anims[1], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetAnimLoop(anims[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjPositionXYZ(anims[2], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetAnimLoop(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetJObjPositionXYZ(anims[3], 0.0f, 15.0f, 40.0f);
+    anims[0]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    anims[0]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
+    anims[1]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    anims[1]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
+    anims[2]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    anims[2]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
+    anims[3]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    anims[3]->SetJObjPositionXYZ(0.0f, 15.0f, 40.0f);
 }
 
 inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
@@ -842,17 +842,17 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
         hand = new clNormal3D("boss_koopa_end.dat", 0);
     }
     effect = new clNormal3D("koopadead.dat", 0);
-    clNormal3D_SetAnimLoop(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetAnimLoop(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetAnimLoop(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    body->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    hand->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    effect->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     scene = new clACamera("challenge_demo_KP_end.dat");
     scene->Start(0.0f, 1.0f);
-    spinA = ResolveJointByName(body, "KP_callenge_zyougan01_joint");
-    spinB = ResolveJointByName(body, "KP_callenge_zyougan02_joint");
-    spinC = ResolveJointByName(body, "KP_callenge_zyougan03_joint");
-    wheelA = ResolveJointByName(body, "KP_callenge_kp01_skydome_joint");
-    wheelB = ResolveJointByName(body, "KP_callenge_kp03_skycloud_joint");
-    flash = ResolveJointByName(effect, "kpch_maguma_fluid_parts_chmf_in_joint");
+    spinA = body->ResolveJointByName("KP_callenge_zyougan01_joint");
+    spinB = body->ResolveJointByName("KP_callenge_zyougan02_joint");
+    spinC = body->ResolveJointByName("KP_callenge_zyougan03_joint");
+    wheelA = body->ResolveJointByName("KP_callenge_kp01_skydome_joint");
+    wheelB = body->ResolveJointByName("KP_callenge_kp03_skycloud_joint");
+    flash = effect->ResolveJointByName("kpch_maguma_fluid_parts_chmf_in_joint");
 }
 
 #include "game/RaceGameSetup.h"
@@ -1190,7 +1190,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
         break;
     }
     this->anims[this->state]->SetAnimFrame(this->frame);
-    clNormal3D_Exec(this->anims[this->state]);
+    this->anims[this->state]->Exec();
     if (this->state == BossKoopa::KOOPA_FLAME && this->frame >= 60.0f && this->frame <= 150.0f) {
         this->fireball->SetActive(1);
         if (!SoundMgr_IsActive(0x37)) {
@@ -1222,11 +1222,11 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     CoinScene3D_SetAnimFrame(this->scene, this->frame);
     CoinScene3D_UpdateAnim(this->scene);
     this->body->SetAnimFrame(this->frame);
-    clNormal3D_Exec(this->body);
+    this->body->Exec();
     this->hand->SetAnimFrame(this->frame);
-    clNormal3D_Exec(this->hand);
+    this->hand->Exec();
     this->effect->SetAnimFrame(this->frame);
-    clNormal3D_Exec(this->effect);
+    this->effect->Exec();
     JObjTree_TranslateTObjs(this->spinA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs(this->spinB, 0.0f, -0.002f);
     JObjTree_TranslateTObjs(this->spinC, 0.0f, -0.002f);
@@ -1303,7 +1303,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(input));
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 370.0f;
@@ -1511,7 +1511,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 this->hitT = -1.0f;
             }
         }
-        RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, 0.0f);
+        driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
         KartAudioChannel_Update(audio);
         rival->Update(-steer);
@@ -1541,7 +1541,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
         PSMTXTrans(tmp, pos.x, pos.y, pos.z);
         PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
-        RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, 0.0f);
+        driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
         rival->Update(0.0f);
         ChallengeGoalCamera_Update(goalCam, scene, kartMtx[0]);
@@ -1665,14 +1665,14 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         DrawRace();
     } else if (defeated != 0) {
         if (defeatDemo->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawManager_Get());
+            DrawManager_Get()->ResetBuckets();
             TransparentDraw_SortAndDispatch();
             defeatDemo->scene->DebugFlush();
             SceneFog_Apply();
             demo = defeatDemo;
-            Object_RenderJObjTree(demo->body, 7);
-            Object_RenderJObjTree(demo->hand, 7);
-            Object_RenderJObjTree(demo->effect, 7);
+            demo->body->RenderJObjTree(7);
+            demo->hand->RenderJObjTree(7);
+            demo->effect->RenderJObjTree(7);
             demoVfx->Draw();
             particles->Draw();
             DrawManager_FlushFrame();
@@ -1682,7 +1682,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         }
     } else {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawManager_Get());
+            DrawManager_Get()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             rival->Draw();
             Object_RenderJObjIfWithinRange(lakitu);
@@ -1703,7 +1703,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
 
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         KartItem_DispatchEffectRenderByState(this->tornado);
         this->rival->Draw();
@@ -1735,7 +1735,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
  * as Draw() has it. */
 extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
     if (self->defeatDemo->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         TransparentDraw_SortAndDispatch();
         self->defeatDemo->scene->DebugFlush();
         SceneFog_Apply();

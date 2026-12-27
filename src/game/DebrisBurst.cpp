@@ -73,7 +73,7 @@ static inline float DebrisBurst_Rand(CastleDebris *self) {
 extern "C" {
 
 void CastleDebris::Draw() {
-    Object_RenderJObjTree(this->model, 7);
+    this->model->RenderJObjTree(7);
     this->splash->Draw();
 }
 
@@ -180,12 +180,12 @@ CastleDebris::CastleDebris() {
     groups = (DebrisGroup *)AllocArray(sizeof(DebrisGroup) * 4);
     for (g = 0; g < 4; g++) {
         sprintf(name, sDebrisGroupJoint, g + 1);
-        groups[g].root = ResolveJointByName(model, name);
+        groups[g].root = model->ResolveJointByName(name);
         groups[g].active = 0;
         groups[g].items = (Debris *)AllocArray(sDebrisSpawn[g].count * sizeof(Debris));
         for (i = 0; i < sDebrisSpawn[g].count; i++) {
             sprintf(name, sDebrisItemJoint, g + 1, i);
-            groups[g].items[i].jobj = ResolveJointByName(model, name);
+            groups[g].items[i].jobj = model->ResolveJointByName(name);
             HSD_JObjSetFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
         }
     }

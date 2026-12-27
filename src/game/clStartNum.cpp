@@ -24,9 +24,9 @@ clStartGo::clStartGo(int layer_, int id_)
         ResCtrl rc;
         rc.resId = 0x13A6;
         rc.Show(sStartCenter.x, sStartCenter.y, 1.0f);
-        sprites[0] = SpriteHandle_CreateDefault(&rc, layer);
+        sprites[0] = rc.CreateHandle(layer);
         rc.mode = 3;
-        sprites[1] = SpriteHandle_CreateDefault(&rc, layer);
+        sprites[1] = rc.CreateHandle(layer);
         SetVisible(0, 0);
         SetVisible(1, 0);
     }

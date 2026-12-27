@@ -34,7 +34,7 @@ clPCFruit::clPCFruit() {
     model = 0;
     joint = 0;
     model = new clNormal3D("PCA_anim_fruits.dat", 0);
-    joint = ResolveJointByName(model, "PC_land_anim_fruits_joint");
+    joint = model->ResolveJointByName("PC_land_anim_fruits_joint");
 }
 clPCFruit::~clPCFruit() {
     if (model != 0) delete model;

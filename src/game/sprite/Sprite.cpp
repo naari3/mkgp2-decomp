@@ -842,13 +842,13 @@ void SprSlot_Create(int id, int layer, short a, short b, short c) {
     if (g_sprSlotCount < 199) {
         g_sprSlotState.id = id;
         rc = &g_sprSlotState.rc;
-        ResCtrl_Clear(rc);
+        rc->Clear();
         rc->resId = id;
         if (a > 0 || b > 0 || c > 0) {
             g_sprSlotState.rc.mode = RESCTRL_TEV_ADD;
         }
         SetSlotBlend(id);
-        g_sprSlotHandles[g_sprSlotCount] = SpriteHandle_CreateDefault(rc, layer);
+        g_sprSlotHandles[g_sprSlotCount] = rc->CreateHandle(layer);
     }
 }
 

@@ -3,6 +3,8 @@
  * tornado at frame 150 and releases it at frame 190.
  */
 #include "game/DemoKartScene.h"
+#include "game/types/InputManager.h"
+#include "game/clNormal3D.h"
 #include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/KartDriver.h"
@@ -33,16 +35,16 @@ clCGameDemoPC::clCGameDemoPC() {
     scene = new clACamera(g_challengeMapPLFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapPLFile, 0);
-    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TornadoEffect_ResetTireStrength(tornado, 0.0f, 1.0f);
     TornadoEffect_SetTerrainTypes(tornado, 1, 1);
-    joint = ResolveJointByName(normal, g_challengeDemoPLPlayerJoint);
+    joint = normal->ResolveJointByName(g_challengeDemoPLPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
-    clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     obj->SetFlags(0x40000000, 0);
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
@@ -71,11 +73,11 @@ int clCGameDemoPC::Update() {
         }
     }
     normal->SetAnimFrame(time);
-    clNormal3D_Exec(normal);
+    normal->Exec();
     DemoScene_SeekCamera(scene, time);
     scene->Tick(-1.0f);
     obj->SetAnimFrame(time);
-    clNormal3D_Exec(obj);
+    obj->Exec();
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
@@ -100,10 +102,10 @@ int clCGameDemoPC::Update() {
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
     ItemEffectBus_SnapshotAndFullReset(driver->itemBus);
-    RenderObj_ItemStateMachine_Timed(driver, 0, angle, 0.06981111f * dist);
+    driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     if (150.0f == time) {
-        SetAnimSpin(driver);
+        driver->SetAnimSpin();
         TornadoEffect_SuppressTireEffect(tornado);
     }
     if (190.0f == time) {
@@ -116,7 +118,7 @@ int clCGameDemoPC::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
         return 0xF;
     }
     return -2;
@@ -125,10 +127,10 @@ int clCGameDemoPC::Update() {
 void clCGameDemoPC::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
-        Object_RenderJObjTree(normal, 7);
-        KartDriver_RenderTimed(driver, KART_RENDER_ALL, 1);
+        normal->RenderJObjTree(7);
+        driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
-        Object_RenderJObjTree(obj, 7);
+        obj->RenderJObjTree(7);
         float t = time;
         unsigned char alpha = 0;
         if (t < 30.0f) {

@@ -50,7 +50,7 @@ void clEnemyItemDegu::Tick() {
         grantedItem = 0;
         Update();
         if (state == STATE_USED) {
-            if (KartMovement_CanReceiveItem(kart, 0)) {
+            if (kart->CanReceiveItem(0)) {
                 state = STATE_EMPTY;
                 grantedItem = pendingItem;
                 slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
@@ -76,14 +76,14 @@ void clEnemyItemDegu::Tick() {
 
 unsigned char clEnemyItemDegu::IsIdle() { return state == STATE_EMPTY; }
 
-void clEnemyItemDegu::SetItem(int item, int arg) {
+void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
         /* Equip's body written out: the slot is fetched before pendingItem is
          * stored, and calling Equip after the store does not match. */
         RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
         pendingItem = item;
         slot->target = 0;
-        if (KartMovement_EquipItem(kart, item)) {
+        if (kart->EquipItem(item)) {
             state = STATE_HELD;
             g_deguItemIndex++;
             g_deguItemIndex %= 10;
@@ -95,7 +95,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
     }
     if (state == STATE_EMPTY) {
         pendingItem = item;
-        if (KartMovement_CanReceiveItem(kart, arg) && item > 0 && item < 0x115) {
+        if (kart->CanReceiveItem(arg) && item > 0 && item < 0x115) {
             Equip(item);
         }
     }
@@ -104,7 +104,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
 inline void clEnemyItemDegu::Equip(int item) {
     RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
     slot->target = 0;
-    if (KartMovement_EquipItem(kart, item)) {
+    if (kart->EquipItem(item)) {
         state = STATE_HELD;
         g_deguItemIndex++;
         g_deguItemIndex %= 10;
@@ -116,15 +116,15 @@ inline void clEnemyItemDegu::Equip(int item) {
 
 void clEnemyItemDegu::Cancel() {
     if (state == STATE_HELD) {
-        KartItem_CancelIfNotForced(kart);
-        KartItem_CancelAndQueueDefault(kart);
+        kart->CancelIfNotForced();
+        kart->CancelAndQueueDefault();
         state = STATE_EMPTY;
     }
 }
 
 unsigned int clEnemyItemDegu::GetEffectCategory() { return grantedItem; }
 
-unsigned int clEnemyItemDegu::HasItem() { return state == STATE_HELD ? 1 : 0; }
+bool clEnemyItemDegu::HasItem() { return state == STATE_HELD; }
 
 int clEnemyItemDegu::GetItemType() { return pendingItem; }
 
@@ -145,32 +145,32 @@ void clEnemyItemDegu::Update() {
     if (g_gameMode == GAMEMODE_VS) {
         if (g_isCommHost == 1) {
             AIItemSlot_SetItemTarget(link, -1);
-            if (CanUse() && GetAnimState(k) == 0 && targetId >= 0 && RenderObj_UseItem(k, 0, 0)) {
+            if (CanUse() && k->GetAnimState() == 0 && targetId >= 0 && k->UseItem(0, 0)) {
                 state = STATE_USED;
                 AIItemSlot_SetItemTarget(link, targetId);
             }
         } else {
             targetId = AIItemSlot_GetItemTarget(link);
-            if (targetId != -1 && RenderObj_UseItem(k, 1, 0)) {
+            if (targetId != -1 && k->UseItem(1, 0)) {
                 state = STATE_USED;
             }
         }
-    } else if (CanUse() && GetAnimState(k) == 0) {
+    } else if (CanUse() && k->GetAnimState() == 0) {
         target = targetId;
         if (target >= 0) {
             src = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
             dst = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), target);
             dstDriver = dst->ownerKart;
             Vec b, a;
-            Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(kart), &a);
-            Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(dstDriver), &b);
+            kart->GetJObjRootIfReady()->GetJObjPositionVec(&a);
+            dstDriver->GetJObjRootIfReady()->GetJObjPositionVec(&b);
             src->target = target;
             src->targetSlot = dst;
             src->targetKart = dst->ownerKart;
             src->targetDist = PSVECDistance(&b, &a);
             dst->lockedBy = selfId;
             dst->lockCount++;
-            if (RenderObj_UseItem(k, 0, 0)) {
+            if (k->UseItem(0, 0)) {
                 state = STATE_USED;
             }
         }

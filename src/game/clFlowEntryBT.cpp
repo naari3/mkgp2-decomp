@@ -109,7 +109,7 @@ int clFlowEntryBT::Update() {
             return state;
         }
     }
-    in = InputMgr_GetPlayer(GetInputManager(), 0);
+    in = GetInputManager()->GetPlayer(0);
     if (waiting) {
         int st = state;
         if (st == -1) {

@@ -1,4 +1,6 @@
 #include "game/clFlow.h"
+#include "game/InputMgr.h"
+#include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/types/CourseSelectEntry.h"
 #include "game/sprite/Sprite.h"
@@ -82,7 +84,6 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
  * (CourseIcon *), so this file keeps a void * view and cannot include
  * SpriteHandle.h (PreloadResource and ResCtrl_Clear below come from it too). */
 extern "C" {
-unsigned char SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
 #include "game/clFlowCourse_Update_private.h"
 namespace course_update {
@@ -166,10 +167,7 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-void ResCtrl_Clear(ResCtrl *);
 short GetCourseShortIdByCupAndMirror(int, int);
-struct InputManager;
-struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int, int, int, int);
@@ -199,7 +197,7 @@ static inline void UpdatePreview(clFlowCourse *self, int selection) {
     int cup = selection / 2;
     *self->mapIdA = g_cupMapIds[cup][0];
     *self->mapIdB = g_cupMapIds[cup][1];
-    ResCtrl_Clear(&self->preview);
+    self->preview.Clear();
     self->preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), selection % 2);
     self->preview.Show(265.0f, 388.0f, 1.0f);
 }
@@ -264,7 +262,6 @@ unsigned char PCBComm_PackAndTriggerCardSnapshot();
 unsigned char PreloadResource(int id);
 #include "game/clGame.h"
 /* (SpriteHandle.h, as above) */
-void ResCtrl_Clear(ResCtrl *);
 #include "game/CourseUiTables.h"
 #include "game/MenuInput.h"
 #include "game/MenuInputEnable.h"
@@ -353,7 +350,7 @@ clFlowCourse::clFlowCourse() {
     mapIds = course_data::g_cupMapIds;
     *mapIdA = mapIds[cup][0];
     *mapIdB = mapIds[cup][1];
-    ResCtrl_Clear(&preview);
+    preview.Clear();
     preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), sel % 2);
     preview.Show(265.0f, 388.0f, 1.0f);
     preview.SetColor(0xFFFFFF00);
@@ -446,8 +443,6 @@ int clFlowCourse::Update() {
     using course_update::animIds;
     using course_update::courseArrows;
     using course_update::g_courseRowLayouts;
-    using course_update::GetInputManager;
-    using course_update::InputMgr_GetPlayer;
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
     using course_update::SyncSlot_GetRecv;
@@ -537,7 +532,7 @@ int clFlowCourse::Update() {
             }
             PlaySelectChangeSE(); g_syncCupId = this->selection;
         }
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->GetHeld(0x400)) {
+        if (GetInputManager()->GetPlayer(0)->GetHeld(0x400)) {
             this->reverse = 1; ShowPulse(this->pulse);
         } else { this->reverse = 0; HidePulse(this->pulse); }
         int next = this->nextFlow;
@@ -735,8 +730,6 @@ void TickDecision(clFlowCourse *self) {
     using course_update::animIds;
     using course_update::courseArrows;
     using course_update::g_courseRowLayouts;
-    using course_update::GetInputManager;
-    using course_update::InputMgr_GetPlayer;
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
     using course_update::SyncSlot_GetRecv;
@@ -753,7 +746,7 @@ void TickDecision(clFlowCourse *self) {
     using course_update::SetupExitSprites;
     using course_update::UpdateRemoteIcons;
     self->timeLeft -= 0.016666668f;
-    InputMgr_GetPlayer(GetInputManager(), 0);
+    GetInputManager()->GetPlayer(0);
     if (CourseInput()->held == 1 || self->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         if (CourseInput()) {
@@ -801,7 +794,7 @@ void clFlowCourse::Draw() {
     if (rightFrame != 0) {
         rightFrame->Draw();
     }
-    SpriteHandle_DrawOnce(&preview, 5);
+    preview.DrawOnce(5);
     if (pulse != 0 && pulse->active) {
         pulse->sprite->Draw();
     }
@@ -821,13 +814,13 @@ void clFlowCourse::Draw() {
     }
     if (g_gameMode == GAMEMODE_VS) {
         for (j = 0; j < 4; j++) {
-            SpriteHandle_DrawOnce(icons[j], icons[j]->layer);
+            icons[j]->ctrl.DrawOnce(icons[j]->layer);
         }
         b = banner;
         if (b != 0 && b->state != CourseBanner::STATE_HIDDEN) {
-            SpriteHandle_DrawOnce(&b->main, 6);
-            SpriteHandle_DrawOnce(&b->labels[0], 6);
-            SpriteHandle_DrawOnce(&b->labels[1], 6);
+            b->main.DrawOnce(6);
+            b->labels[0].DrawOnce(6);
+            b->labels[1].DrawOnce(6);
         }
     }
 }
@@ -997,7 +990,7 @@ void clFlowCourse::SetCourse(int index) {
 
     *this->mapIdA = course_data::g_cupMapIds[cup][0];
     *this->mapIdB = course_data::g_cupMapIds[cup][1];
-    ResCtrl_Clear(&this->preview);
+    this->preview.Clear();
     switch (cup) {
     case 0:
         cupId = CUP_YI;

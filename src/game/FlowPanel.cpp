@@ -118,9 +118,9 @@ static inline void ClosePanel(FlowPanel *self) {
             self->texts[i]->SetTexture("");
             self->texts[i]->color = 0xFFFFFF00;
         }
-        ResCtrl_Clear(self->icons[1]);
-        ResCtrl_Clear(self->icons[0]);
-        ResCtrl_Clear(self->icons[2]);
+        self->icons[1]->Clear();
+        self->icons[0]->Clear();
+        self->icons[2]->Clear();
         if (self->busyIcon) {
             self->busyIcon->Release();
         }
@@ -223,7 +223,7 @@ void FlowPanel::Draw() {
         for (int k = 0; k < 4; k++) {
             rc.colors[k] = color;
         }
-        SpriteHandle_DrawOnce(&rc, layer);
+        rc.DrawOnce(layer);
     }
     if (frame != 0) {
         frame->Draw();
@@ -234,7 +234,7 @@ void FlowPanel::Draw() {
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = icons[i];
         if (icon != 0 && state == STATE_OPEN && (int)icon->resId != -1) {
-            SpriteHandle_DrawOnce(icon, layer);
+            icon->DrawOnce(layer);
         }
     }
     {
@@ -404,14 +404,14 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         texts[i]->ApplyAlign();
         texts[i]->color = 0xFFFFFF00;
     }
-    ResCtrl_Clear(icons[1]);
+    icons[1]->Clear();
     icons[1]->resId = entry->resource[1];
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[7];
     FKShowIcon(icons[1], p);
     icons[0]->resId = 0x1E86;
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[9];
     FKShowIcon(icons[0], p);
-    ResCtrl_Clear(icons[2]);
+    icons[2]->Clear();
     icons[2]->resId = entry->resource[0];
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[8];
     FKShowIcon(icons[2], p);
@@ -461,9 +461,9 @@ void FlowPanel::Close() {
         texts[i]->SetTexture("");
         texts[i]->color = -0x100;
     }
-    ResCtrl_Clear(icons[1]);
-    ResCtrl_Clear(icons[0]);
-    ResCtrl_Clear(icons[2]);
+    icons[1]->Clear();
+    icons[0]->Clear();
+    icons[2]->Clear();
     if (busyIcon != 0) {
         busyIcon->Release();
     }

@@ -66,7 +66,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
 
     if (g_taFirstFrameDone == 1) {
         if (self->scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(DrawMan());
+            DrawMan()->ResetBuckets();
             Scene_DrawTransparentAndFog(&self->scene);
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
@@ -75,7 +75,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             if (g_taGhostCar != 0) {
                 if (!IsRaceStarted()) {
                     /* the ghost's held item stays hidden until the start */
-                    ItemObject *item = KartItem_GetCurrentISESlot(g_taGhostCar->GetDriver())->item;
+                    ItemObject *item = g_taGhostCar->GetDriver()->GetCurrentISESlot()->item;
                     if (item != 0) {
                         item->sprite.animated = 0;
                     }
@@ -95,7 +95,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxManager_Get());
             clDrawMan_EndFrame_NoOp(DrawMan());
-            clDrawMan_Buckets_Dispatch(DrawMan());
+            DrawMan()->Dispatch();
             self->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_QUAD);
             self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
@@ -107,8 +107,8 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             for (i = 0; i < 8; i++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart != 0) {
-                    KartItem_UpdateHomingMarker(kart);
-                    KartItem_DrawHomingMarker(kart);
+                    kart->UpdateHomingMarker();
+                    kart->DrawHomingMarker();
                 }
             }
             TransitionEffect_RenderPass(ScreenEffect_Get(), SCREENFX_IRIS);

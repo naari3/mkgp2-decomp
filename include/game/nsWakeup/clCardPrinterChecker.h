@@ -8,7 +8,7 @@ struct clCardPrinterChecker : clInterface {
         ResCtrl rc;
         rc.resId = 0x891 + (frames >> 4) % 5;
         rc.Show(leftX, y, 1.0f);
-        SpriteHandle_DrawOnce(&rc, 0);
+        rc.DrawOnce(0);
     }
     int StepStart() {
         PrintObject *self=this;
@@ -92,7 +92,7 @@ struct clCardPrinterChecker : clInterface {
         PrintObject *self=this;
         ++self->frames;
         if (!self->selected) {
-            clInputInterface *input=InputMgr_GetPlayer(GetInputManager(),0);
+            clInputInterface *input=GetInputManager()->GetPlayer(0);
             if (input->IsPressed(0x2000)==1) self->choice=0;
             else if (input->IsPressed(0x400)==1) self->choice=1;
             if (self->choice!=-1) self->selected=1;
@@ -119,12 +119,12 @@ struct clCardPrinterChecker : clInterface {
         CardTaskObject *self=this; return self->state; }
     int WaitHandle() {
         PrintObject *self=this;
-        if (!InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) return CHECK_ERROR;
+        if (!GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) return CHECK_ERROR;
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::ReadCleaningChoice); self->result=2;
         return CHECK_ERROR;
     }
     int ReadCleaningChoice() {
-        return InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x2400) == 0 ? 3 : 4;
+        return GetInputManager()->GetPlayer(0)->IsPressed(0x2400) == 0 ? 3 : 4;
     }
     int CleaningError() {
         PrintObject *self=this;
@@ -184,7 +184,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         TexMgr_DrawText_Format_Variant2(1,212.0f,256.0f,"%s",(const char *)g_printerCheckerTexts[8+isEnglishVersion()]);
         ResCtrl rc;
         rc.resId=0x735; rc.Show(320.0f,348.0f,1.0f);
-        SpriteHandle_DrawOnce(&rc,0);
+        rc.DrawOnce(0);
         break;
     }
     case 5: {
@@ -209,7 +209,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         { ResCtrl right;
         right.resId=0x896+(self->frames>>4)%4;
         right.Show(self->rightX,self->y,1.0f);
-        SpriteHandle_DrawOnce(&right,0); }
+        right.DrawOnce(0); }
         break;
     }
     case 6: self->job->DrawErrorOverlay(); break;

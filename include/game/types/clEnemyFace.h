@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLENEMYFACE_H
 #define GAME_TYPES_CLENEMYFACE_H
 
+#include "game/singleton/DrawManager.h"
+
 // Shared class definitions for the converted EnemyFace methods and face destructor.
 // The remaining renderer units retain their existing private views.
 
@@ -35,7 +37,6 @@ extern void *g_tireSpriteTextures[2];
 extern TEXPalette *g_tireSpritePalettes[2];
 extern void *g_tireSpriteTluts[2];
 
-extern void *g_drawManager;
 extern FaceRequest g_enemyFaceRequests[4];
 extern int g_gameMode;
 extern KartDriver *g_playerRenderObj;
@@ -68,7 +69,6 @@ void HSD_StateInvalidate(int state);
 struct clCamera;
 clCamera *GetCourseScene3D(void);
 #include "game/clNormal3D.h"
-void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSprite *obj, float x, float y, float z, float bias);
 unsigned char IsRaceStarted(void);
 #include "game/KartItem.h"
 #include "game/SpriteHandle.h"

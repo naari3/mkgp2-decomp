@@ -578,8 +578,8 @@ void clFlowRound::Draw() {
     if (this->sprEC != 0) {
         this->sprEC->Draw();
     }
-    SpriteHandle_DrawOnce(&this->cupPanel, 5);
-    SpriteHandle_DrawOnce(&this->modePanel, 5);
+    this->cupPanel.DrawOnce(5);
+    this->modePanel.DrawOnce(5);
 
     cup = g_cupRoundResRow[g_cupId];
     SprSlot_Create((int)g_roundMirrorLabels[this->round], 5, 0, 0, 0);
@@ -629,7 +629,7 @@ static int CheckDecide(clFlowRound *self) {
     switch (next) {
     case -1:
         self->timeLeft -= 0.016666668f;
-        InputMgr_GetPlayer(GetInputManager(), 0);
+        GetInputManager()->GetPlayer(0);
         if (MenuInput_Get()->held == 1 || self->timeLeft < 0.0f) {
             input_reset();
             SetRumbleMode(0, 1, 1);

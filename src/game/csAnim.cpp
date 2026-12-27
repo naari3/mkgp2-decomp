@@ -40,7 +40,7 @@ inline void CSAnim_Reset(clCSAnim *n) {
 
 void clCSAnim::DrawTrack(int layer, int id) {
     if ((id < 0 || this->id == id) && this->keys && (this->flags & 4)) {
-        SpriteHandle_DrawOnce(&this->res, layer);
+        this->res.DrawOnce(layer);
     }
     if (this->next) {
         this->next->DrawTrack(layer, id);

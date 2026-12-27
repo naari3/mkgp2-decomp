@@ -15,6 +15,7 @@
  * (docs/notes/rtti_classes.md, "the test-mode scene").
  */
 #include "game/misc3d/Draw2D.h"
+#include "game/types/InputManager.h"
 #include "game/KartPreview.h"
 #include "game/GameIds.h"
 #include "game/TestMenuPage.h"
@@ -95,10 +96,10 @@ extern "C" ParamEntry *Item_GetDisplayXform(int);
  * held and down while the brake is, wrapping between 18 and 20. */
 static inline void TickPedalRepeat(int *repeat)
 {
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetAccelerator() > 0.7f) {
+    if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
         if (*repeat < 0) *repeat = 0;
         else if (++*repeat > 20) *repeat = 18;
-    } else if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() > 0.7f) {
+    } else if (GetInputManager()->GetPlayer(0)->GetBrake() > 0.7f) {
         if (*repeat > 0) *repeat = 0;
         else if (--*repeat < -20) *repeat = -18;
     } else *repeat = 0;
@@ -118,11 +119,11 @@ public:
         TickPedalRepeat(&repeat);
         int step = 0;
         if (repeat == 1 || repeat == 20) {
-            if (InputMgr_GetPlayer(GetInputManager(), 0)->IsHeld(0x2000)) step = 10;
+            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step = 10;
             else step = 1;
         }
         if (repeat == -1 || repeat == -20) {
-            if (InputMgr_GetPlayer(GetInputManager(), 0)->IsHeld(0x2000)) step = -10;
+            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step = -10;
             else step = -1;
         }
         int old = soundId;
@@ -157,10 +158,10 @@ public:
         TickPedalRepeat(&repeat);
         unsigned char changed = 0;
         int step = 0;
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(1)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(1)) {
             ++cursor;
             if (cursor > 2) cursor = 0;
-        } else if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(2)) {
+        } else if (GetInputManager()->GetPlayer(0)->IsPressed(2)) {
             --cursor;
             if (cursor < 0) cursor = 2;
         } else if (repeat == 1) step = 1;
@@ -261,11 +262,11 @@ public:
         ItemClassColor *params;
         if (quit == 1) { finishState = 1; return; }
         TickPedalRepeat(&repeat);
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
             if (++cursor >= 7) cursor = 0;
             editRepeat = 0;
         } else {
-            float axis = InputMgr_GetPlayer(GetInputManager(), 0)->GetSteering();
+            float axis = GetInputManager()->GetPlayer(0)->GetSteering();
             if (axis > 0.2f) {
                 if (editRepeat < 0) editRepeat = 0;
                 else if (++editRepeat > 20) editRepeat = 18;
@@ -287,7 +288,7 @@ public:
         }
         p = (ParamValues *)&table[item];
         float step = 0.05f;
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsHeld(0x2000)) step = 1.0f;
+        if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step = 1.0f;
         if (editRepeat == 1 || editRepeat == 20) {
             switch (cursor) {
             case 0: p->v[0] += step; break;
@@ -384,14 +385,14 @@ public:
         }
         TickPedalRepeat(&repeat);
         if (repeat == 1 || repeat == 20) {
-            if (InputMgr_GetPlayer(GetInputManager(), 0)->IsHeld(0x2000)) {
+            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) {
                 titleId += 10;
             } else {
                 titleId += 1;
             }
         }
         if (repeat == -1 || repeat == -20) {
-            if (InputMgr_GetPlayer(GetInputManager(), 0)->IsHeld(0x2000)) {
+            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) {
                 titleId -= 10;
             } else {
                 titleId -= 1;

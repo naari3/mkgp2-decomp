@@ -243,7 +243,7 @@ static inline unsigned int MakeCell(unsigned int resource,const float *y) {
  cell.resId=resource;cell.flag=1;cell.x=-640.0f;cell.y=*y;cell.z=1.0f;
  cell.colors[0]=0xc3cdf0ff;cell.colors[1]=0xc3cdf0ff;cell.colors[2]=0xc3cdf0ff;cell.colors[3]=0xc3cdf0ff;
  cell.scaleX=0.6f;cell.scaleY=0.6f;
- return SpriteHandle_CreateDefault(&cell,6);
+ return cell.CreateHandle(6);
 }
 static inline void PresentationParams(ItemGridState *self) {
     if (self->groups[2]) {
@@ -610,7 +610,7 @@ ItemGridState::ItemGridState() {
     resource.resId=0x192a;
     resource.flag=1;
     resource.x=320.0f; resource.y=150.0f; resource.z=1.0f;
-    this->handle=SpriteHandle_CreateDefault(&resource,6);
+    this->handle=resource.CreateHandle(6);
     SpriteHandle_SetActiveFlag(this->handle,0);
     SpriteHandle_RecomputeCull(this->handle);
 
@@ -782,10 +782,10 @@ ItemSelectState::ItemSelectState() {
  PreloadResource(0x17bb);PreloadResource(0x1d23);PreloadResource(0x17ed);PreloadResource(0x1e3d);
  ResCtrl res;
  res.resId=0x17bb;res.flag=1;res.x=322.0f;res.y=290.0f;res.z=1.0f;
- sprites[0]=SpriteHandle_CreateDefault(&res,5);
- ResCtrl_Clear(&res);
+ sprites[0]=res.CreateHandle(5);
+ res.Clear();
  res.resId=CharacterOrder(g_characterId)+0x1d23;res.flag=1;res.x=532.0f;res.y=186.0f;res.z=1.0f;
- sprites[1]=SpriteHandle_CreateDefault(&res,6);
+ sprites[1]=res.CreateHandle(6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
  prompt=new TextManager;
  if(!isEnglishVersion())prompt->SetTexture("アイテムを３つ選んで下さい");
@@ -809,19 +809,19 @@ ItemSelectState::ItemSelectState() {
    itemSprites[idx]=MakeCell(resource,ys);
  }
  }
- ResCtrl_Clear(&res);
+ res.Clear();
  res.blendMode=1;res.blendSrc=1;res.blendDst=1;
  res.resId=0x1e3d;res.flag=1;res.x=320.0f;res.y=230.0f;res.z=1.0f;
  res.scaleX=1.1f;res.scaleY=1.0f;
- sprites[3]=SpriteHandle_CreateDefault(&res,6);
- ResCtrl_Clear(&res);
+ sprites[3]=res.CreateHandle(6);
+ res.Clear();
  res.resId=0x17ed;res.flag=1;res.x=532.0f;res.y=207.0f;res.z=1.0f;
- sprites[2]=SpriteHandle_CreateDefault(&res,6);
+ sprites[2]=res.CreateHandle(6);
  {ResCtrl last;
  last.mode=2;last.width=640.0f;last.height=480.0f;last.flag=1;
  last.x=320.0f;last.y=240.0f;last.z=1.0f;
  last.colors[0]=0;last.colors[1]=0;last.colors[2]=0;last.colors[3]=0;
- sprites[4]=SpriteHandle_CreateDefault(&last,6);
+ sprites[4]=last.CreateHandle(6);
  SpriteHandle_SetActiveFlag(sprites[4],0);SpriteHandle_RecomputeCull(sprites[4]);
  refill=new RefillChoice;}
 }
@@ -1074,15 +1074,15 @@ clFlowItem::clFlowItem() {
         desc.x = 244.0f;
         desc.y = 450.0f;
         desc.z = 1.0f;
-        this->hudSpr[1] = SpriteHandle_CreateDefault(&desc, 6);
-        ResCtrl_Clear(&desc);
+        this->hudSpr[1] = desc.CreateHandle(6);
+        desc.Clear();
         desc.resId = 0x1874;
         desc.flag = 1;
         desc.x = 400.0f;
         desc.y = 450.0f;
         desc.z = 1.0f;
-        this->hudSpr[0] = SpriteHandle_CreateDefault(&desc, 6);
-        ResCtrl_Clear(&desc);
+        this->hudSpr[0] = desc.CreateHandle(6);
+        desc.Clear();
         desc.mode = 2;
         desc.width = 640.0f;
         desc.height = 480.0f;
@@ -1091,10 +1091,10 @@ clFlowItem::clFlowItem() {
         desc.y = 240.0f;
         desc.z = 1.0f;
         for (int k = 0; k < 4; k++) desc.colors[k] = 0;
-        this->hudSpr[2] = SpriteHandle_CreateDefault(&desc, 5);
+        this->hudSpr[2] = desc.CreateHandle(5);
         SpriteHandle_SetActiveFlag(this->hudSpr[2], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[2]);
-        ResCtrl_Clear(&desc);
+        desc.Clear();
         desc.mode = 2;
         desc.width = 640.0f;
         desc.height = 480.0f;
@@ -1103,7 +1103,7 @@ clFlowItem::clFlowItem() {
         desc.y = 240.0f;
         desc.z = 1.0f;
         for (int k = 0; k < 4; k++) desc.colors[k] = 0;
-        this->hudSpr[3] = SpriteHandle_CreateDefault(&desc, 7);
+        this->hudSpr[3] = desc.CreateHandle(7);
         SpriteHandle_SetActiveFlag(this->hudSpr[3], 0);
         SpriteHandle_RecomputeCull(this->hudSpr[3]);
         TimerDisp_GetOrCreate();

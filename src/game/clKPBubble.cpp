@@ -49,10 +49,10 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     fireBubble = new clNormal3D("bubble_fire.dat", 0);
     drop = new clNormal3D("bubble_fire_drop.dat", 0);
     if (!sphere || !fireBubble || !drop) return;
-    Object_SetJObjScaleXYZ(sphere,3.0f,3.0f,3.0f);
-    Object_SetJObjScaleXYZ(fireBubble,3.0f,3.0f,3.0f);
-    HSD_JObjSetFlags(Object_GetRootJObj(drop), JOBJ_BILLBOARD);
-    nodes = HSD_JObjGetDObj(Object_GetRootJObj(fireBubble));
+    sphere->SetJObjScaleXYZ(3.0f, 3.0f, 3.0f);
+    fireBubble->SetJObjScaleXYZ(3.0f, 3.0f, 3.0f);
+    HSD_JObjSetFlags(drop->GetRootJObj(), JOBJ_BILLBOARD);
+    nodes = HSD_JObjGetDObj(fireBubble->GetRootJObj());
     for (d = nodes; d; d = d->next) HSD_DObjSetFlags(d,1);
     for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) ++count;
     if (count == 0) return;
@@ -202,25 +202,25 @@ void clKPBubble::Draw() {
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         if (it->visible) {
-            Object_SetJObjPositionVec(sphere, &it->pos);
-            Object_SetJObjRotationX(sphere, it->rx);
-            Object_SetJObjRotationY(sphere, it->ry);
-            Object_SetJObjRotationZ(sphere, it->rz);
-            Object_RenderJObjTree(sphere, 7);
+            sphere->SetJObjPositionVec(&it->pos);
+            sphere->SetJObjRotationX(it->rx);
+            sphere->SetJObjRotationY(it->ry);
+            sphere->SetJObjRotationZ(it->rz);
+            sphere->RenderJObjTree(7);
         }
     }
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         if (it->visible) {
-            Object_SetJObjPositionVec(fireBubble, &it->pos);
-            Object_SetJObjRotationX(fireBubble, it->rx);
-            Object_SetJObjRotationY(fireBubble, it->ry);
-            Object_SetJObjRotationZ(fireBubble, it->rz);
-            Object_RenderJObjTree(fireBubble, 7);
+            fireBubble->SetJObjPositionVec(&it->pos);
+            fireBubble->SetJObjRotationX(it->rx);
+            fireBubble->SetJObjRotationY(it->ry);
+            fireBubble->SetJObjRotationZ(it->rz);
+            fireBubble->RenderJObjTree(7);
         }
     }
 
-    GXChannel ch(Object_GetRootJObj(drop), HSD_JObjGetDObj(Object_GetRootJObj(drop)), 0x40000000, 1);
+    GXChannel ch(drop->GetRootJObj(), HSD_JObjGetDObj(drop->GetRootJObj()), 0x40000000, 1);
 
     for (it = slots; it <= &slots[count - 1]; it++) {
         for (i = 0; i < 10; i++) {

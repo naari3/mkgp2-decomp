@@ -129,11 +129,11 @@ struct Hinoko {
 
 inline void clDNStartDino::Animate() {
     if (challenge == 1) {
-        clNormal3D_Exec(gate);
+        gate->Exec();
     } else {
         anim->Update();
     }
-    Object_DriveAnimMatrix(gate);
+    gate->DriveAnimMatrix();
 }
 
 extern const TrackSet kNoTracks;
@@ -1291,7 +1291,7 @@ static inline void DrawHinoko(Hinoko *h) {
                     em[0][3] = h->embers[i].pos.x;
                     em[1][3] = h->embers[i].pos.y;
                     em[2][3] = h->embers[i].pos.z;
-                    Object_SetColorAlphaOnly(h->model, h->embers[i].alpha, 0);
+                    h->model->SetColorAlphaOnly(h->embers[i].alpha, 0);
                     ch.PushTransform(em);
                 }
             }
@@ -1328,15 +1328,15 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         gate->SetJObjPositionY(JObjGetTranslationY(at));
         gate->SetJObjPositionZ(JObjGetTranslationZ(at));
     }
-    clNormal3D_SetAnimLoop(gate, lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
+    gate->SetAnimLoop(lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {
-        fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
-        fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");
+        fireL = gate->ResolveJointByName("DNA_FIRE_L_joint");
+        fireR = gate->ResolveJointByName("DNA_FIRE_R_joint");
     }
     fire = new clNormal3D("koopa_fire.dat", 1);
     if (fire) {
-        JObjTree_SetMObjBufferPreset(Object_GetRootJObj(fire), 1);
-        HSD_JObjSetFlags(Object_GetRootJObj(fire), 0x200);
+        JObjTree_SetMObjBufferPreset(fire->GetRootJObj(), 1);
+        HSD_JObjSetFlags(fire->GetRootJObj(), 0x200);
     }
     for (int i = 0; i < 20; i++) {
         puffs[i].active = 0;
@@ -1533,12 +1533,12 @@ void clDNStartDino::UpdateVisible() {
         hideFire = 0;
         if (z >= lbl_806DB544) {
             if (jointSet != 0) {
-                fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
-                fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");
+                fireL = gate->ResolveJointByName("DNA_FIRE_L_joint");
+                fireR = gate->ResolveJointByName("DNA_FIRE_R_joint");
             }
         } else if (jointSet != 1) {
-            fireL = ResolveJointByName(gate, "DNA_FIRE_L_1_joint");
-            fireR = ResolveJointByName(gate, "DNA_FIRE_R_1_joint");
+            fireL = gate->ResolveJointByName("DNA_FIRE_L_1_joint");
+            fireR = gate->ResolveJointByName("DNA_FIRE_R_1_joint");
         }
     } else {
         GetCourseScene3D()->GetEyePosition(&eye);
@@ -1561,20 +1561,20 @@ void clDNStartDino::Draw() {
         return;
     }
     if (gate) {
-        Object_RenderJObjTree(gate, 7);
+        gate->RenderJObjTree(7);
     }
     if (hideFire == 1) {
         return;
     }
     if (fire) {
-        GXChannel ch(Object_GetRootJObj(fire), HSD_JObjGetDObj(Object_GetRootJObj(fire)), 0x40000000, 1);
+        GXChannel ch(fire->GetRootJObj(), HSD_JObjGetDObj(fire->GetRootJObj()), 0x40000000, 1);
         for (i = 0; i < 20; i++) {
             if (puffs[i].active) {
                 PSMTXScale(m, puffs[i].scale, puffs[i].scale, puffs[i].scale);
                 m[0][3] = puffs[i].pos.x;
                 m[1][3] = puffs[i].pos.y;
                 m[2][3] = puffs[i].pos.z;
-                Object_SetColorAlphaOnly(fire, puffs[i].alpha, 0);
+                fire->SetColorAlphaOnly(puffs[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }
@@ -1635,10 +1635,10 @@ Hinoko::Hinoko() {
     rnd = 0;
     if (g_gameMode != GAMEMODE_VS) {
         model = new clNormal3D("ef_hinokos.dat", 1);
-        joints[0] = ResolveJointByName(model, "_hinoko_o_joint");
-        joints[1] = ResolveJointByName(model, "_hinoko_r_joint");
-        joints[2] = ResolveJointByName(model, "_hinoko_y_joint");
-        JObjTree_SetMObjBufferPreset(Object_GetRootJObj(model), 1);
+        joints[0] = model->ResolveJointByName("_hinoko_o_joint");
+        joints[1] = model->ResolveJointByName("_hinoko_r_joint");
+        joints[2] = model->ResolveJointByName("_hinoko_y_joint");
+        JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
         HSD_JObjSetFlags(joints[0], 0x200);
         HSD_JObjSetFlags(joints[1], 0x200);
         HSD_JObjSetFlags(joints[2], 0x200);

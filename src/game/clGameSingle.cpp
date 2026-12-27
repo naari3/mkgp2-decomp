@@ -312,10 +312,10 @@ clGameSingle::clGameSingle()
         KartDriver *render = g_carObjects[0]->GetDriver();
         render->effectsEnabled = 1;
     }
-    KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), (unsigned short *)&g_playerData);
+    g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamFlag) {
-        KartItem_SetRankIcon(g_carObjects[0]->GetDriver(), GetDisplayBufferIndex());
+        g_carObjects[0]->GetDriver()->SetRankIcon(GetDisplayBufferIndex());
     }
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     heap = HeapStats_DumpForTag("player car", heap);
@@ -608,7 +608,7 @@ int clGameSingle::Update()
         }
     }
 
-    pad = InputMgr_GetPlayer(GetInputManager(), 0);
+    pad = GetInputManager()->GetPlayer(0);
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (g_raceEnded != 1) {
         unsigned long long now = OSGetTime();
@@ -662,7 +662,7 @@ int clGameSingle::Update()
         Vec b = {0.0f, 0.0f, 0.0f};
         b.x = cp1[1];
         b.z = cp1[3];
-        if (JObj_IsForwardDotBelowThreshold(g_carObjects[0]->GetDriver(), &a, &b) == 1) {
+        if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&a, &b) == 1) {
             this->jyugemuReverse->SetState(1);
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = RankLog_Get();
@@ -814,7 +814,7 @@ void clGameSingle::Draw()
         return;
     }
     if (this->scene->Ready() == 1) {
-        clDrawMan_Buckets_Reset(DrawManager_Get());
+        DrawManager_Get()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         if (g_cupId == 0) {
             IsTimerModeEnabled();
@@ -836,8 +836,8 @@ void clGameSingle::Draw()
         for (i = 0; i < 8; i++) {
             KartDriver *kart = RaceSlot_GetDriverPtr(i);
             if (kart != 0) {
-                KartItem_UpdateHomingMarker(kart);
-                KartItem_DrawHomingMarker(kart);
+                kart->UpdateHomingMarker();
+                kart->DrawHomingMarker();
             }
         }
         g_carObjects[0]->Render(0);

@@ -5,13 +5,11 @@
  * header so that only its users carry the inline. */
 
 #include "game/singleton/DrawManager.h"
+#include "game/clDrawManager.h"
 
-struct clDrawManager;
 #ifdef __cplusplus
 extern "C" {
 #endif
-void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);
-void clDrawMan_Buckets_Dispatch(struct clDrawManager *self);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 #ifdef __cplusplus
@@ -22,7 +20,7 @@ void DrawEffect_TickAndCull(void);
 static inline void DrawManager_FlushFrame(void)
 {
     clDrawMan_EndFrame_NoOp(DrawManager_Get());
-    clDrawMan_Buckets_Dispatch(DrawManager_Get());
+    DrawManager_Get()->Dispatch();
 }
 
 /* The end of a race or demo frame: the item objects drawn, the effects

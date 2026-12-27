@@ -341,12 +341,12 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)) {
     fade->Set(1.0f, 1.0f, 1);
     ResCtrl rc;
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0xb4f;
-    handles[0] = SpriteHandle_CreateDefault(&rc, 3);
+    handles[0] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
     rc.resId = 0xb50;
-    handles[1] = SpriteHandle_CreateDefault(&rc, 3);
+    handles[1] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 inline ItemSelectChildOverlay::ItemSelectChildOverlay()
@@ -357,12 +357,12 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     alpha->Set(0, 0, 1);
     pulse->Set(0, 255, 5);
     ResCtrl rc;
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0x13b7;
-    handles[0] = SpriteHandle_CreateDefault(&rc, 3);
+    handles[0] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
     rc.mode = 3;
-    handles[1] = SpriteHandle_CreateDefault(&rc, 3);
+    handles[1] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
@@ -388,9 +388,9 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     item = new ItemAliasSprite(1, 3);
     effect = new ItemSelectChildEffect;
     ResCtrl rc;
-    ResCtrl_Clear(&rc);
+    rc.Clear();
     rc.resId = 0xb4e;
-    handle = SpriteHandle_CreateDefault(&rc, 3);
+    handle = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handle, 0);
     SpriteHandle_RecomputeCull(handle);
     overlay = new ItemSelectChildOverlay;

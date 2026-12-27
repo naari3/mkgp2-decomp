@@ -5,6 +5,7 @@
  * functions come out in reverse source order: clFRnkDisp_UpdateReaction,
  * the first in .text, is the last function of the file. */
 #include "game/types/clFRnkDisp.h"
+#include "game/types/ResCtrl.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartChoiceOwnerPrivate.h"
@@ -41,27 +42,27 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     PreloadResource(0xc28);
     PreloadResource(texture);
     ResCtrl res;
-    ResCtrl_Clear(&res);
+    res.Clear();
     res.resId = photo;
-    sprites[0] = SpriteHandle_CreateDefault(&res, layer);
+    sprites[0] = res.CreateHandle(layer);
     if (photo < 0) {
-        ResCtrl_Clear(&res);
+        res.Clear();
         res.resId = resource;
-        sprites[1] = SpriteHandle_CreateDefault(&res, layer);
-        ResCtrl_Clear(&res);
+        sprites[1] = res.CreateHandle(layer);
+        res.Clear();
         res.resId = texture;
-        sprites[2] = SpriteHandle_CreateDefault(&res, layer);
+        sprites[2] = res.CreateHandle(layer);
     } else {
-        ResCtrl_Clear(&res);
+        res.Clear();
         res.resId = texture;
-        sprites[2] = SpriteHandle_CreateDefault(&res, layer);
-        ResCtrl_Clear(&res);
+        sprites[2] = res.CreateHandle(layer);
+        res.Clear();
         res.resId = resource;
-        sprites[1] = SpriteHandle_CreateDefault(&res, layer);
+        sprites[1] = res.CreateHandle(layer);
     }
-    ResCtrl_Clear(&res);
+    res.Clear();
     res.resId = 0xc28;
-    sprites[3] = SpriteHandle_CreateDefault(&res, layer);
+    sprites[3] = res.CreateHandle(layer);
     for (int i = 0; i < 4; ++i) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);

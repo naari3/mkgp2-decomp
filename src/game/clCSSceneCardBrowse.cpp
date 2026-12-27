@@ -88,7 +88,7 @@ static const int optionThresholds[17] = {
 
 static inline InputPlayer *player0(void)
 {
-    return InputMgr_GetPlayer(GetInputManager(), 0);
+    return GetInputManager()->GetPlayer(0);
 }
 
 static inline void DrawPage(clCSSceneCardBrowse *self, int page, int layer, float x, float y, float alpha)

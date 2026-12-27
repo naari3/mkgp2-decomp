@@ -1,5 +1,6 @@
 /* clFlashViewer: sprite animation browser, original deferred translation unit. */
 #include "game/sprite/Sprite.h"
+#include "game/types/InputManager.h"
 #include "game/SpriteBrowser_private.h"
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
@@ -31,7 +32,7 @@ clFlashViewer::~clFlashViewer() { delete sprite; }
 int clFlashViewer::Update() {
     float dt = 0.016666f;
     unsigned char changed = 0;
-    clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
+    clInputInterface *in = GetInputManager()->GetPlayer(0);
     if (in->GetAccelerator() > 0.6f) {
         if (in->IsPressed(0x2000)) {
             if ((animation += 10) >= 0x1EC) {
@@ -111,7 +112,7 @@ int clFlashViewer::Update() {
 
 void clFlashViewer::Draw() {
     const char *states[2] = {"OFF", "ON"};
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= 0.6f) {
+    if (GetInputManager()->GetPlayer(0)->GetBrake() <= 0.6f) {
         OverlayText(2, 0, 0, "[FLASH TEST MODE]");
         OverlayText(2, 0, 1, " NAME-%03d : %s", animation, sprite->GetName());
         OverlayText(2, 0, 2, " FRAME    : %f (MAX %f)", sprite->GetTime(), sprite->GetLength());

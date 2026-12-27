@@ -37,7 +37,6 @@ extern void UiSE_SelectChange(void);
 extern int Clamp_Int(int v, int lo, int hi);
 extern int CreditMgr_GetCoinsNeeded(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
-extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm);
 void ChoicePanel_StartConfirm(ChoicePanel *o);
@@ -485,17 +484,17 @@ extern "C" inline void ChoicePanel_Draw(ChoicePanel *o) {
         r.Draw(4);
         o->frame.get()->Draw();
         if (o->showPrompts) {
-            ResCtrl_Clear(&r);
+            r.Clear();
             r.resId = 0x1aea;
             r.Show(320.0f, 130.0f, 1.0f);
             r.Draw(4);
             o->prompt0.get()->Draw();
-            ResCtrl_Clear(&r);
+            r.Clear();
             r.resId = 0x1875;
             r.Show(244.0f, 450.0f, 1.0f);
             r.Draw(4);
             o->prompt1.get()->Draw();
-            ResCtrl_Clear(&r);
+            r.Clear();
             r.resId = 0x1874;
             r.Show(400.0f, 450.0f, 1.0f);
             r.Draw(4);
