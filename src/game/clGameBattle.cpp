@@ -608,6 +608,17 @@ static inline void VsSeedRandom(void)
 }
 
 static inline int VsRank(KartDriver *r) { return r->humanRank; }
+
+/* One frame of a linked (VS) race. Before the race it steps the sync
+ * targets: on SYNC_RACE_ENTER it applies the course choice and builds the
+ * race (VSMode_Init), on SYNC_RACE_WAIT it seeds the shared random numbers
+ * (a client two frames later). Each frame the host waits for clients that
+ * fall behind and a client waits for the host's frame; then the host
+ * publishes the CPU karts and the clients take them. Once every peer's kart
+ * has reached the goal (the first goal cuts the race timer to 15 s) it
+ * moves on to SYNC_RACE_EXIT after 180 frames without a voice playing.
+ * Returns -2 while the race goes on, 0xD once the peers reach the ranking,
+ * and 4 when the debug key (0x400) is pressed without the menu system. */
 int clGameBattle::Update()
 {
     clInputInterface *pad;
