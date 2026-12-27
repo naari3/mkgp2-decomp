@@ -1,9 +1,9 @@
-/* ---- BombItem_DropAndSpawnExplosionTick.c ---- */
-/* BombItem_DropAndSpawnExplosionTick (0x800FBBD4): the dropped bomb's fuse.
- * State 0 waits for the arm flag, then lights the kart wave glow, plays the
- * fuse sound at the kart and starts a 10-frame countdown.  State 1 spawns the
- * explosion item (0x67) in front of the kart once the countdown runs out and
- * frees the bomb.  All four item timers tick down every frame. */
+/* ---- OnaraItem_Tick ---- */
+/* OnaraItem_Tick (0x800FBBD4): the onara (item 0x51; this unit was
+ * BombItem.c). State 0 waits for the use flag, then lights the kart wave
+ * glow, plays its sound at the kart and starts a 10-frame countdown. State 1
+ * spawns the cloud item (0x67, Item_Tick_SwarmCloud) by the kart once it runs
+ * out and frees the item.  All four item timers tick down every frame. */
 #include "game/types/Vec.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -15,7 +15,7 @@
 #include "game/DrawEffectAccess.h"
 
 #include "game/DrawEffectSmokeFx.h"
-const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
+const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 #include "game/SoundMgr_SE.h"
 #include "game/ItemObjectManager.h"
@@ -26,10 +26,10 @@ const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 #endif
 #include "game/Item.h"
 
-void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
+void OnaraItem_Tick(ItemObject *self)
 {
     DrawEffect *glow;
-    ItemObject *blast;
+    ItemObject *cloud;
     Vec pos;
     float m[4][4];
 
@@ -48,14 +48,14 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
         break;
     case ITEM_STATE_ACTIVE:
         if (self->common.timers[0] == 0) {
-            blast = ItemObject_SpawnWithAlias(0x67, 0xFF);
-            if (blast != 0) {
-                blast->common.aliased = self->common.aliased;
-                blast->common.aliasKind = self->common.aliasKind;
+            cloud = ItemObject_SpawnWithAlias(0x67, 0xFF);
+            if (cloud != 0) {
+                cloud->common.aliased = self->common.aliased;
+                cloud->common.aliasKind = self->common.aliasKind;
                 Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->common.driver));
-                Mtx44_TransformVec3(&blast->position, m, g_bombBlastOffset);
-                blast->common.owner = self->common.owner;
-                blast->common.driver = self->common.driver;
+                Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
+                cloud->common.owner = self->common.owner;
+                cloud->common.driver = self->common.driver;
             }
             Item_Dispose(self);
             return;
@@ -76,7 +76,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
     }
 }
 
-/* ---- BombItem.c ---- */
+/* ---- HighBeamItem ---- */
 #include "game/types/BombWork.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -87,9 +87,9 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 #include "game/VfxSlot.h"
 #include "game/SpriteSlot.h"
 
-/* BombExplosion_UpdateShockwaveVfx (0x800FBD88): places the bomb blast.
- * The blast hits drivers in two growing radii around the explosion matrix,
- * then four effects are laid out along the blast's reach: the flash at the
+/* HighBeamItem_UpdateBeam (0x800FBD88): places the high beam's light
+ * (item 0x53). It hits drivers in two growing radii around the beam matrix,
+ * then four effects are laid out along the beam's reach: the flash at the
  * centre, a wall splash where a wall cuts the reach short, and two ground
  * shockwave rings, each tilted to the ground and faded with the distance. */
 
@@ -113,12 +113,12 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 
-static inline float Bomb_Scale(ItemObject *self)
+static inline float HighBeam_Scale(ItemObject *self)
 {
     return 1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver);
 }
 
-void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
+void HighBeamItem_UpdateBeam(ItemObject *self, void *mtx)
 {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];
@@ -158,14 +158,14 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     Item_PropagateHitToDriversInRadius(self, w->driver);
     GetSpawnPosition(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->scale = 15.0f * Bomb_Scale(self);
+    self->scale = 15.0f * HighBeam_Scale(self);
     Item_PropagateHitToDriversInRadius(self, w->driver);
 
     e = w->fx[0];
     if (e != 0) {
         Mtx_Copy(e->slot.mtx, mtx);
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
-        e->scale = Bomb_Scale(self);
+        e->scale = HighBeam_Scale(self);
         e->slot.visible = 1;
         if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
             e->slot.visible = 0;
@@ -325,7 +325,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
 
 #include "game/DrawEffectPool.h"
 
-void BombExplosion_InitOrDestroy(ItemObject *self)
+void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
 {
     BombWork *work = (BombWork *)self->work;
     int i;
@@ -365,21 +365,22 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
     }
 }
 
-/* BombItem_Tick (0x800FC854): the bomb held in the kart's hand.
- * State 1 keeps it on the hand joint until it is thrown (arm flag 1) or
- * discarded (arm flag 2). Once thrown, phase 0 starts the fuse (900 or 600
- * frames by team) and phase 1 grows it in and spawns the explosion item,
- * phase 2 detonates it when the fuse runs out or the kart loses the bomb
- * flag, and phase 3 fades it out. While thrown it rides in front of the
+/* HighBeamItem_Tick (0x800FC854): the high beam (item 0x52,
+ * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
+ * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
+ * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
+ * spawns the beam (HighBeamItem_InitOrDestroyBeam), phase 2 ends it when
+ * the timer runs out or the kart loses the item flag, and phase 3 fades it
+ * out. While thrown it rides in front of the
  * kart, lerped from the hand matrix. State 3 frees the item. */
 
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
-extern void BombExplosion_InitOrDestroy(ItemObject *self);
+extern void HighBeamItem_InitOrDestroyBeam(ItemObject *self);
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t); /* MathLib.c defines it on float[3][4]; this unit passes its Mtx34 */
 
-void BombItem_Tick(ItemObject *self)
+void HighBeamItem_Tick(ItemObject *self)
 {
     Mtx44 m;
     Mtx44 root;
@@ -427,7 +428,7 @@ void BombItem_Tick(ItemObject *self)
                 self->common.u14.tether += 0.1f;
                 if (1.0f < self->common.u14.tether) {
                     self->common.u14.tether = 1.0f;
-                    self->common.child = ItemObject_AllocFromPool(BombExplosion_InitOrDestroy);
+                    self->common.child = ItemObject_AllocFromPool(HighBeamItem_InitOrDestroyBeam);
                     if (self->common.child != 0) {
                         self->common.child->common.aliased = self->common.aliased;
                         self->common.child->common.driver = self->common.driver;
@@ -443,7 +444,7 @@ void BombItem_Tick(ItemObject *self)
                 if (self->common.timers[0] == 0) {
                     if (self->common.child != 0) {
                         self->common.child->common.launch = 1;
-                        BombExplosion_InitOrDestroy(self->common.child);
+                        HighBeamItem_InitOrDestroyBeam(self->common.child);
                         self->common.child = 0;
                     }
                     self->subStep++;
@@ -466,7 +467,7 @@ void BombItem_Tick(ItemObject *self)
             Mtx_Lerp((Mtx34 *)self->sprite.matrix, &m34, (Mtx34 *)self->sprite.matrix, self->common.u14.tether);
             Mtx44_GetTranslation_RowMajor(&self->position, (Mtx34 *)self->sprite.matrix);
             self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);
-            BombExplosion_UpdateShockwaveVfx(self->common.child, (Mtx34 *)self->sprite.matrix);
+            HighBeamItem_UpdateBeam(self->common.child, (Mtx34 *)self->sprite.matrix);
             break;
         }
         break;

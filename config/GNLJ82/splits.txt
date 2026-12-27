@@ -1382,7 +1382,7 @@ game/PieItem.cpp:
 	.data       start:0x80421818 end:0x80421840
 	.sdata2     start:0x806D62C0 end:0x806D6348
 
-game/BombItem.c:
+game/HighBeamItem.c:
 	extab       start:0x8000B75C end:0x8000B77C
 	extabindex  start:0x80024020 end:0x80024050
 	.text       start:0x800FBBD4 end:0x800FCCAC
