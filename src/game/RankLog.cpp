@@ -106,8 +106,8 @@ char g_titleTextBuf[0x200];
 
 typedef struct TitleEntry {
     int type;
-    char *jp;
-    char *en;
+    const char *jp;
+    const char *en;
 } TitleEntry;
 
 #include "src/game/RankLog_rodata.inc"
@@ -400,7 +400,7 @@ static inline char *NameStr(int name)
 }
 
 
-static inline char *TitleStr(int title)
+static inline const char *TitleStr(int title)
 {
     if (title < 0 || title >= 0xBB) {
         return g_rankLogEmptyText;
@@ -737,7 +737,7 @@ char *get_title_name(clRankLog *self, int title, unsigned char count, int unused
 {
     int off;
     const TitleEntry *tbl;
-    char *tstr;
+    const char *tstr;
 
     if (title < 0 || title >= 0xBB) {
         DebugPrintf("TitleID error %d - game/ranklog.cpp Line.719\n", title);
