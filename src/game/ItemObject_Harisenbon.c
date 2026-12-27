@@ -147,9 +147,7 @@ void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength); /* with DrawEffectCallbacks.h in place of this copy the unit does not build the same */
-static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
-#define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
+#include "game/byvalue/DrawEffect_ItemHitBurst_Spawn.h"
 
 void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub)
 {
