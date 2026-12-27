@@ -655,7 +655,7 @@ struct BootHead {
     BootPair pair;
     int a20, a24;
     unsigned short a28;
-    unsigned char a2a;
+    unsigned char debugDisplay; /* BackupData::debugDisplay */
     BootPackedSeven packed2b;
     int a34, a38, a3c, a40, a44, a48, a4c;
     unsigned short a50;
@@ -693,6 +693,7 @@ static inline void SnapshotBootBackup() {
     g_backupShadowCopy.large = g_backupData.large;
     g_backupShadowCopy.tail = g_backupData.tail;
 }
+/* fakematch (byte offset): byte 0x2A is BootHead::debugDisplay. natural: a BootBackup * argument and backup->head.debugDisplay = 0. 12-27, lane 1: that changes the code. */
 static inline void FinishBootBackup(char *backup) {
     backup[0x2a] = 0;
     if (g_backupAvailable && g_backupBusy == 0) {
