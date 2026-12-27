@@ -27,19 +27,11 @@ extern "C" {
 }
 
 #include "game/types/PlayerData.h"
-
 #include "game/types/ResCtrl.h"
-
-
 #include "game/ItemEffectBusPrivate.h"
-
 #include "game/types/KartDriver.h"
-
 #include "game/KartVariantBindings.h"
-
 #include "game/types/Sprite.h"
-
-
 #include "game/types/clNormal3D.h"
 
 extern "C" {
@@ -533,7 +525,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             }
             break;
         case PEN_SCRIBBLE:
-            penX = ((1.4f * (30.0f * Cosf_LUT_Wrap(7.0f * counter)) + 320.0f) - 320.0f) / 160.0f;
+            penX = ((1.4f * (30.0f * LUTTrig_SinDeg(7.0f * counter)) + 320.0f) - 320.0f) / 160.0f;
             penY -= 0.0046666465f;
             if (++counter >= 120) {
                 penStep = PEN_FILL;

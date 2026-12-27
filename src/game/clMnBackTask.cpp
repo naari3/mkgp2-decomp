@@ -109,7 +109,6 @@ struct clMnHandleFont {
 
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
-
 #include "game/types/clNormal3D.h"
 
 /* Character-class 3D badge (vtable __vt__12clMnBackTask). */

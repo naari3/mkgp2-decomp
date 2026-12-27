@@ -12,10 +12,10 @@ extern "C" {
 #endif
 
 void BananaTriple_Dispatch_32to36(struct ItemObject *self);
-void BombItem_DropAndSpawnExplosionTick(struct ItemObject *self);
-void BombItem_Tick(struct ItemObject *self);
+void OnaraItem_Tick(struct ItemObject *self);
+void HighBeamItem_Tick(struct ItemObject *self);
 void BombItem_Update(struct ItemObject *self);
-void BoomerangItem_Tick(struct ItemObject *self);
+void PakkunFlowerItem_Tick(struct ItemObject *self);
 void EggItem_Dispatch_38(struct ItemObject *self);
 void JigenBakudanItem_Dispatch_2Eto31(struct ItemObject *self);
 void PieItem_Tick(struct ItemObject *self);
@@ -74,13 +74,13 @@ void ItemObject_Tick_DispatchcTo15(struct ItemObject *self);
 void ItemObject_Tick_DispatchShellGroup(struct ItemObject *self);
 void ItemObject_Tick_Kind2b_Teresa(struct ItemObject *self);
 void ItemObject_Tick_Kind2c_Horn(struct ItemObject *self);
-void ItemObject_Tick_Kind2d_ChainShellPair(struct ItemObject *self);
+void ItemObject_Tick_Kind2d_Harisenbon(struct ItemObject *self);
 void ItemObject_Tick_Kind3b_Dossun(struct ItemObject *self);
 void ItemObject_Tick_Kind3c_OnchiSpeaker(struct ItemObject *self);
 void ItemObject_Tick_Kind3dTo3f_GreenShell(struct ItemObject *self);
 void ItemObject_Tick_Kind40_Enraku(struct ItemObject *self);
 void ItemObject_Tick_Kind41_KuppaShell(struct ItemObject *self);
-void ItemObject_TickHornBlastShockwave(struct ItemObject *self);
+void ItemObject_Tick_Kind2a_Conga(struct ItemObject *self);
 void KartImpactRingItem_Update(struct ItemObject *self);
 void TaraiItem_Dispatch_393A(struct ItemObject *self);
 void NebanebaOilItem_Update(struct ItemObject *self);
@@ -88,7 +88,7 @@ void DokuKinokoItem_Update(struct ItemObject *self);
 void RakugakiPenItem_Tick(struct ItemObject *self);
 void TaruItem_Dispatch_37(struct ItemObject *self);
 void TornadoItem_HoldTick(struct ItemObject *self);
-void TornadoLaunch_Tick(struct ItemObject *self);
+void WanwanItem_Tick(struct ItemObject *self);
 
 #ifdef __cplusplus
 }

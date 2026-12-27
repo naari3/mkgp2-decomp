@@ -9,9 +9,7 @@
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
-
 #include "game/types/Sprite.h"
-
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
@@ -143,7 +141,7 @@ int clFlowFigureBT::Update() {
     }
     if (sprites[3] != 0) {
         if (!sprites[3]->AdvanceAnim(0.0165f)) {
-            Sprite_Destroy(sprites[3], 1);
+            delete sprites[3];
             sprites[3] = 0;
         }
     }
@@ -178,11 +176,11 @@ clFlowFigureBT::~clFlowFigureBT() {
     ReleaseResource(0x1B4C);
     ReleaseResource(0x1E86);
     Sprite_SetAnimParam(sprites[1], g_figureBTPeerCountFrames[peerCount], 0x1B18);
-    Sprite_Destroy(sprites[0], 1);
-    Sprite_Destroy(sprites[1], 1);
-    Sprite_Destroy(sprites[2], 1);
-    Sprite_Destroy(sprites[3], 1);
-    Sprite_Destroy(sprites[4], 1);
+    delete sprites[0];
+    delete sprites[1];
+    delete sprites[2];
+    delete sprites[3];
+    delete sprites[4];
     FlowTimer_Set(-1.0f);
 }
 

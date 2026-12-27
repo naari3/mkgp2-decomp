@@ -9,10 +9,10 @@
 extern "C" {
 #endif
 
-float Cosf_LUT_Wrap(float deg);
-float LUT_Cosine(float);
-float LUT_Sine(float);
-float Sinf_LUT_Wrap(float deg);
+float LUTTrig_SinDeg(float deg);
+float LUTTrig_SinRad(float);
+float LUTTrig_CosRad(float);
+float LUTTrig_CosDeg(float deg);
 
 #ifdef __cplusplus
 }

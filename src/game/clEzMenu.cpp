@@ -202,7 +202,7 @@ clEzMenu::clEzMenu() {}
 
 clEzMenu::~clEzMenu() {
     delete[] sprites;
-    TPLHolder_dtor(context, 1);
+    delete context;
 }
 
 void clEzMenu::Update() { PMF_CALL(this, clEzMenu_data_804E5050[state % STATE_COUNT])(); }

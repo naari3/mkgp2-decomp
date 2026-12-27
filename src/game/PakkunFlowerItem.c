@@ -1,4 +1,4 @@
-#include "game/types/BoomerangWork.h"
+#include "game/types/PakkunFlowerWork.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/JointByName.h"
@@ -10,7 +10,7 @@
 #include "game/types/Vec.h"
 #include "game/types/PaceKey.h"
 
-/* Boomerang_ReturnAndAcquireTargetTick (0x800FEE8C): boomerang homing
+/* PakkunFlower_ReturnAndAcquireTargetTick (0x800FEE8C): pakkun flower homing
  * state machine. State 1 picks the nearest racer within 300 units, state 2
  * turns toward it (5 deg/frame) until within 100 units or 30 frames, then
  * swings back (10 deg/frame) until the tracker reports the return. */
@@ -27,7 +27,7 @@ struct SpriteSlot;
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
 
-void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
+void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work)
 {
     ItemObject *hand = work->hand;
     float bestDist;
@@ -35,18 +35,18 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
     if (hand == 0) {
         return;
     }
-    switch (hand->boomerangReturn.state) {
+    switch (hand->flowerReturn.state) {
     case 0:
         SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 1, 0.0f);
-        hand->boomerangReturn.state++;
-        hand->boomerangReturn.step = 0;
+        hand->flowerReturn.state++;
+        hand->flowerReturn.step = 0;
     case 1: {
         int i;
 
-        switch (hand->boomerangReturn.step) {
+        switch (hand->flowerReturn.step) {
         case 0:
             hand->common.target = 0;
-            hand->boomerangReturn.step++;
+            hand->flowerReturn.step++;
         case 1:
             for (i = 0; i < 0x80; i++) {
                 RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
@@ -69,8 +69,8 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
                 }
             }
             if (hand->common.target != 0) {
-                hand->boomerangReturn.state++;
-                hand->boomerangReturn.step = 0;
+                hand->flowerReturn.state++;
+                hand->flowerReturn.step = 0;
             }
             break;
         }
@@ -84,27 +84,27 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
         Mtx44_GetTranslation_RowMajor(&target, KartDriver_GetKartRootMtx(hand->common.target));
         dist = Vec3_HorizontalDistance(&hand->position, &target);
         yaw = Vec3_HorizontalYawTo(&hand->position, &target);
-        switch (hand->boomerangReturn.step) {
+        switch (hand->flowerReturn.step) {
         case 0:
             hand->common.timers[0] = 30;
-            hand->boomerangReturn.step++;
+            hand->flowerReturn.step++;
         case 1:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
             if (dist < 100.0f) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 2, 0.0f);
                 ItemTracker_SetTrackPhase(hand, 1);
                 SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
-                hand->boomerangReturn.step++;
+                hand->flowerReturn.step++;
             } else if (300.0f < dist || hand->common.timers[0] == 0) {
-                hand->boomerangReturn.state = 1;
-                hand->boomerangReturn.step = 0;
+                hand->flowerReturn.state = 1;
+                hand->flowerReturn.step = 0;
             }
             break;
         case 2:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
             if (hand->sprite.state == SPRITE_ANIM_DONE) {
                 ItemTracker_SetTrackPhase(hand, 0);
-                hand->boomerangReturn.state = 0;
+                hand->flowerReturn.state = 0;
             }
             break;
         }
@@ -113,19 +113,19 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
     }
 }
 
-/* Boomerang_LaunchAndTickStateMachine (0x800FF18C): held, flying and
- * landed states of the boomerang item and its partner object. Sub-state 1
+/* PakkunFlower_LaunchAndTickStateMachine (0x800FF18C): held, flying and
+ * landed states of the pakkun flower item and its partner object. Sub-state 1
  * holds it in the kart's hand until it is thrown, sub-state 2 flies it
  * until it lands, and sub-state 3 lets the partner spin on the ground,
  * pacing its animation along a keyframe curve, until its timer runs out
  * and the return flight starts. A kart hit or a kick on either object ends
  * the flight. */
 
-/* The boomerang tick addresses its joints relative to this table. */
+/* The pakkun flower tick addresses its joints relative to this table. */
 #include "game/speed_curves.h"
 #include "game/ItemObjectManager.h"
 
-const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
+const PaceKey PakkunFlower_LaunchAndTickStateMachine_rodata_80330794 = {
     { 0.0f, 25.0f, 40.0f, 60.0f },
     { 1.0f, 0.8f, 1.2f, 1.0f }
 };
@@ -149,7 +149,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
-extern void Boomerang_ReturnAndAcquireTargetTick(ItemObject *self, BoomerangWork *w);
+extern void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *self, PakkunFlowerWork *w);
 #ifndef __MWERKS__
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&pos, yaw, distance, heightAdjustment); }
@@ -161,7 +161,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 
-static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
+static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -208,7 +208,7 @@ static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
     }
 }
 
-void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
+void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w)
 {
     PaceKey k;
     Vec n;
@@ -232,7 +232,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
             self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
@@ -329,7 +329,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
         case ITEM_STEP_RUN:
             if (w->hand != 0) {
                 x = w->hand->sprite.frame;
-                k = Boomerang_LaunchAndTickStateMachine_rodata_80330794;
+                k = PakkunFlower_LaunchAndTickStateMachine_rodata_80330794;
                 PaceKey_Eval(&k, x, &w->pace);
                 if (w->hand->sprite.state == SPRITE_ANIM_DONE) {
                     w->timers[0] = 0;
@@ -346,7 +346,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             }
             break;
         case 2:
-            Boomerang_ReturnAndAcquireTargetTick(self, w);
+            PakkunFlower_ReturnAndAcquireTargetTick(self, w);
             break;
         }
         p = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
@@ -444,14 +444,14 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
     }
 }
 
-/* BoomerangItem_Tick (0x800FFBB8): per-frame tick of the boomerang item.
+/* PakkunFlowerItem_Tick (0x800FFBB8): per-frame tick of the pakkun flower item.
  * On spawn it allocates its partner object (kind 0x57) and splits the two
  * blade joints between them. State 1 is held/flying, state 2 fades it out
  * or tethers it back to the kart. Each frame the partner follows the
  * item's top joint, scaled by the spin pace. */
 
 #include "game/ItemAlias.h"
-extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
+extern void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);
 #include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/ItemDispose.h"
@@ -461,9 +461,9 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-void BoomerangItem_Tick(ItemObject *self)
+void PakkunFlowerItem_Tick(ItemObject *self)
 {
-    BoomerangWork *w = &self->boomerang;
+    PakkunFlowerWork *w = &self->pakkunFlower;
     float m[4][4];
 
     switch (self->state) {
@@ -479,7 +479,7 @@ void BoomerangItem_Tick(ItemObject *self)
         self->hitState = ITEMHIT_OFF;
         w->hand = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (w->hand != 0) {
-            w->hand->boomerang.shellColor = w->shellColor;
+            w->hand->pakkunFlower.shellColor = w->shellColor;
             w->hand->common.active = 1;
             w->hand->kind = 0x57;
             w->hand->parent = self;
@@ -494,15 +494,15 @@ void BoomerangItem_Tick(ItemObject *self)
         w->pace = 1.0f;
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        Boomerang_LaunchAndTickStateMachine(self, w);
+        PakkunFlower_LaunchAndTickStateMachine(self, w);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_ITEM_HIT:
-            Boomerang_FadeOut(self, w);
+            PakkunFlower_FadeOut(self, w);
             break;
         case ITEM_REACT_FELL:
-            Boomerang_FadeOut(self, w);
+            PakkunFlower_FadeOut(self, w);
             break;
         case ITEM_REACT_TETHER:
             switch (self->step) {
@@ -523,7 +523,7 @@ void BoomerangItem_Tick(ItemObject *self)
             }
             break;
         case ITEM_REACT_TIMEOUT:
-            Boomerang_FadeOut(self, w);
+            PakkunFlower_FadeOut(self, w);
             break;
         }
         break;

@@ -46,7 +46,7 @@ void Item_Tick_EiyoDrink(ItemObject *self)
     case ITEM_STATE_ACTIVE:
         break;
     }
-    GabyouItem_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale, self, 1);
+    Item_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale, self, 1);
     Item_HideDuringCoinJump(self, w->driver);
     if (w->fx) {
         GetSpawnPosition(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);

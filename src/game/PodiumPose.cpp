@@ -511,7 +511,7 @@ void clCSPartsPlatform::Update() {
             }
             break;
         case CAM_SWEEP: {
-            t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
+            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
             p0 = g_podiumCamEyeAt[0];
             p1 = g_podiumCamEyeAt[2];
             p2 = g_podiumCamEyeAt[4];

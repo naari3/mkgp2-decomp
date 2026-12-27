@@ -13,7 +13,6 @@
  */
 
 #include "game/FlowScene.h"
-
 #include "game/types/clFloatCntScheduler.h"
 #include "game/types/clCounters.h"
 

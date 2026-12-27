@@ -1346,7 +1346,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
         Mtx44_TransformVec3(&side, root, &c4);
         Vec3_Subtract_DestFirst(&side, &side, &trans);
         self->driftRing.spin = side.x * self->vel.z - side.z * self->vel.x > 0.0f ? 0.02f : -0.02f;
-        self->driftRing.squash = __fabs(LUT_Cosine(self->driftRing.spin));
+        self->driftRing.squash = __fabs(LUTTrig_SinRad(self->driftRing.spin));
         self->timers[1] = Rand_RangeInt(0, 5);
         self->timers[0] = self->timers[1] + 4;
         self->state++;

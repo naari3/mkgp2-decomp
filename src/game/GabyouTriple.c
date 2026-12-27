@@ -97,7 +97,7 @@ void GabyouTripleParent_Update(ItemObject *self)
                 sub->items[i]->scale = self->scale;
             }
         }
-        sub->held = ItemObject_AllocGabyou();
+        sub->held = ItemObject_AllocItemSetEffect();
         if (sub->held != 0) {
             sub->held->variant = 1;
         }

@@ -1,3 +1,110 @@
+/* The wanwan (item 0x4D, it_l_05_wanwan.dat; this unit was TornadoItem.c,
+ * built from tornado_fragments/ti_launch_fade, ti_active and ti_launch). */
+#include "src/game/tornado_fragments/ti_shared.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/ItemObject.h"
+
+#include "game/MathLib.h"
+#include "game/Item.h"
+/* The launch tick's tether and fade-out blocks. Plain static functions
+ * defined ahead of WanwanItem_TickActive: they are generated (and their
+ * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
+extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
+
+static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work)
+{
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        work->u14.tether = 0.0f;
+        work->u18.tetherScale = self->scale;
+        self->step++;
+        /* fall through */
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self, &work->u14.tether) != 0) {
+        self->sprite.animated = 0;
+        self->state = ITEM_STATE_DONE;
+        self->step = 0;
+    }
+}
+
+static void FadeAlpha(ItemObject *self)
+{
+    self->sprite.alpha = self->sprite.alpha - 0.05f;
+}
+
+static void Fall(ItemObject *self)
+{
+    float gravity = -0.2f;
+
+    self->velocity.y = self->velocity.y + gravity;
+}
+
+static float TipForward(float x)
+{
+    return BuildOrientationFromYaw(x - 0.10471973f);
+}
+
+static void Slow(ItemObject *self)
+{
+    Item_DecayVelocityScalar(self, 1.5f);
+}
+
+static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
+{
+    Vec initialPos;
+    Vec pos;
+    float groundY;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        initialPos = self->position;
+        ItemObject_GetGroundTypeAt(&initialPos, &work->u14.groundY, 0);
+        if (self->mode != 5) {
+            work->timers[0] = 10;
+        } else {
+            work->timers[0] = 0;
+        }
+        self->step++;
+        /* fall through */
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (work->timers[0] == 0) {
+        FadeAlpha(self);
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = ITEM_STATE_DONE;
+            self->step = 0;
+            return;
+        }
+    }
+    Fall(self);
+    pos = self->position;
+    if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0) != 0) {
+        self->position.y = self->position.y + (groundY - work->u14.groundY);
+        work->u14.groundY = groundY;
+    }
+    switch (self->mode) {
+    case 4:
+        self->rotation.x = TipForward(self->rotation.x);
+        break;
+    case 7:
+        self->rotation.x = TipForward(self->rotation.x);
+        break;
+    case 9:
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+        break;
+    case 5:
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+        break;
+    }
+    Slow(self);
+}
+
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/Item.h"
@@ -13,7 +120,7 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 #include "game/clGame.h"
 
-void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
+void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 {
     Vec probes[2];
     Vec hitPos;
@@ -65,7 +172,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             self->subStep++;
             /* fall through */
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(work->driver) != 0) {
                 self->sprite.animated = 0;
             } else {
@@ -316,3 +423,69 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         break;
     }
 }
+
+#include "game/Item.h"
+extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
+extern void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, const struct Vec *pos, const struct Vec *rot, float scale);
+
+void WanwanItem_Tick(ItemObject *self)
+{
+    Vec pos;
+    Vec rot;
+    ItemWorkCommon *work = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x4e);
+        self->hitPriority = 4;
+        self->hitState = 0;
+        self->state = ITEM_STATE_ACTIVE;
+        self->step = 0;
+        /* fall through */
+    case ITEM_STATE_ACTIVE:
+        WanwanItem_TickActive(self, work);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case 3:
+            WanwanItem_Tether(self, work);
+            break;
+        case 4:
+            WanwanItem_FadeOut(self, work);
+            break;
+        case 7:
+            WanwanItem_FadeOut(self, work);
+            break;
+        case 9:
+            WanwanItem_FadeOut(self, work);
+            break;
+        case 5:
+            WanwanItem_FadeOut(self, work);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        ItemObject_DecrementCategoryBudget(self);
+        SpriteSlot_Container_Free(self);
+        return;
+    }
+
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    rot = self->rotation;
+    pos = self->position;
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
+    if (work->timers[0] != 0) {
+        work->timers[0]--;
+    }
+    if (work->timers[1] != 0) {
+        work->timers[1]--;
+    }
+    if (work->timers[2] != 0) {
+        work->timers[2]--;
+    }
+    if (work->timers[3] != 0) {
+        work->timers[3]--;
+    }
+}
+

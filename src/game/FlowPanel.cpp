@@ -79,11 +79,11 @@ FlowPanel::~FlowPanel() {
     int i;
 
     if (labelB != 0) {
-        Sprite_Destroy(labelB, 1);
+        delete labelB;
         labelB = 0;
     }
     if (labelA != 0) {
-        Sprite_Destroy(labelA, 1);
+        delete labelA;
         labelA = 0;
     }
     for (i = 0; i < 3; i++) {

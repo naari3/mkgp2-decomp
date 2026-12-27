@@ -555,8 +555,8 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     float heading=groundedAngleOf((float)atan2(toward.x,forward)-self->yaw);
     float squared = toward.x * toward.x;
     float distance = groundedSqrtOf(forward * forward + squared);
-    float side=toward.x*LUT_Sine(heading);
-    side=forward*LUT_Cosine(heading)-side;
+    float side=toward.x*LUTTrig_CosRad(heading);
+    side=forward*LUTTrig_SinRad(heading)-side;
     Vec3_Copy(&self->targetPosition,&current);
     int advanced=0;
     if (distance<120.0f || (side<=0.0f && distance<40.0f)) {
@@ -693,8 +693,8 @@ static inline unsigned char findRival(clEnemyRunInterface *self,RivalAvoidanceCa
 }
 struct RivalProbeOffset {
     float x, z;
-    RivalProbeOffset(float distance, float cosine, float sine)
-        : x(distance * cosine), z(distance * sine) {}
+    RivalProbeOffset(float distance, float sine, float cosine)
+        : x(distance * sine), z(distance * cosine) {}
 };
 extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
@@ -729,10 +729,10 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
         yaw=rivalSegmentYaw(a,b);
     } else yaw=GetCourseStartYaw();
     yaw=1.5707964f+yaw;
-    float c=LUT_Cosine(yaw);
-    float s=LUT_Sine(yaw);
+    float s=LUTTrig_SinRad(yaw);
+    float c=LUTTrig_CosRad(yaw);
     float distance=1e+03f;
-    RivalProbeOffset offset(distance,c,s);
+    RivalProbeOffset offset(distance,s,c);
     Vec3c endpoint;
     endpoint.Set(candidate.position.x+offset.x,candidate.position.y,candidate.position.z+offset.z);
     Vec3c hit;
@@ -1494,8 +1494,8 @@ static void TravelForward(clEnemyRunInterface *self) {
         speed-=delta;
         if (speed<0.0f) speed=0.0f;
     }
-    self->position.x+=speed*LUT_Cosine(self->yaw);
-    self->position.z+=speed*LUT_Sine(self->yaw);
+    self->position.x+=speed*LUTTrig_SinRad(self->yaw);
+    self->position.z+=speed*LUTTrig_CosRad(self->yaw);
 }
 
 /* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */

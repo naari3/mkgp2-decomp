@@ -268,7 +268,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
                 Item_ShowFadingIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
-                GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.7925262f, 1.5f, self, 1);
+                Item_BuildLocalTransformFromHandJoint(3.0f, 2.7925262f, 1.5f, self, 1);
                 Item_HideDuringCoinJump(self, sub->driver);
                 switch (sub->launch) {
                 case 1:

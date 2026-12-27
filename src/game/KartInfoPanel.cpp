@@ -40,19 +40,6 @@ static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned 
     TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
 }
 
-static inline void DrawWhiteLabel(KartInfoPanel *self, KartInfoLabel *part) {
-    float y = self->y + part->y;
-    float x = self->x + part->x;
-    const char *s = part->text;
-    TextManager t;
-    t.SetTexture(s);
-    t.SetPos(x, y);
-    int a = (int)(255.0f * self->alpha);
-    t.advance = -1.0f;
-    t.color = 0xFFFFFF00 | (a & 0xFF);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
-}
-
 void KartInfoPanel::Draw() {
     sprite.p->Draw();
     if ((unsigned char)(g_kartInfoPanelEntries[kind].name >= 0) == 1) {
@@ -60,7 +47,7 @@ void KartInfoPanel::Draw() {
     }
     for (int i = 0; i < 3; ++i) {
         if ((unsigned char)(g_kartInfoPanelEntries[kind].text[i] >= 0) == 1) {
-            DrawWhiteLabel(this, &subs[i]);
+            DrawLabel(this, &subs[i], 0xFF, 0xFF, 0xFF); /* white */
         }
     }
 }

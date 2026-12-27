@@ -5,9 +5,7 @@
 
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
-
 #include "game/types/FlowController.h"
-
 #include "game/types/clCardErrCheck.h"
 #include "game/clCardErrCheck.h"
 

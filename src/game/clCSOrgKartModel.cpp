@@ -12,13 +12,9 @@
 #include "game/types/KartModelFiles.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
-
 #include "game/types/Vec3.h"
-
 #include "game/types/clNormal3D.h"
-
 #include "game/types/CharacterData.h"
-
 #include "game/types/operator_new.h"
 
 extern "C" {

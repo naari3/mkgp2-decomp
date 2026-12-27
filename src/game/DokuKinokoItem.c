@@ -221,7 +221,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            sub->child = ItemObject_AllocGabyou();
+            sub->child = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */

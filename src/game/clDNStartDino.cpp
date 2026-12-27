@@ -27,17 +27,11 @@
 typedef float Mtx[3][4];
 
 #include "game/types/Vec3f.h"
-
 #include "game/types/HSD_JObj.h"
-
 #include "game/types/clNormal3D.h"
-
 #include "game/types/GXChannel.h"
-
 #include "game/types/clMapAnimManager.h"
-
 #include "game/types/FirePuff.h"
-
 #include "game/types/Ember.h"
 
 struct KartDriver;
@@ -131,7 +125,6 @@ struct Hinoko {
 };
 
 #include "game/types/clMapEffectParts.h"
-
 #include "game/types/clDNStartDino.h"
 
 inline void clDNStartDino::Animate() {

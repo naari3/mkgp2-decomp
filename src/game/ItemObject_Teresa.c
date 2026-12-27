@@ -238,7 +238,7 @@ void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(-0.5f, -0.26179934f, 0.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(-0.5f, -0.26179934f, 0.7f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.flags |= 2;
             } else {

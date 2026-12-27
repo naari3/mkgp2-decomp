@@ -9,7 +9,6 @@
 
 #include "game/FlowScene.h"
 #include "game/GameIds.h"
-
 #include "game/types/Vec2.h"
 
 extern "C" {

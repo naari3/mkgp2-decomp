@@ -291,16 +291,16 @@ void JigenBakudanItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon
         case ITEM_STEP_RUN:
             switch (item->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL:
-                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
                 break;
             case ITEM_JIGEN_BAKUDAN_BIG:
-                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
                 break;
             case ITEM_HANDLE_KIN:
-                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
                 break;
             case ITEM_MEMAI_KIN:
-                GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
+                Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
                 break;
             }
             if (FinalLapCoinJump_CheckActiveForObject(context->driver)) item->sprite.animated = 0;

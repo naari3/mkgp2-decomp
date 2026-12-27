@@ -14,7 +14,6 @@
 
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
-
 #include "game/PCBCheck.h"
 
 /* Value of sprite key 0x157A per icon state. */

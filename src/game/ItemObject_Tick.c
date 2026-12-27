@@ -49,8 +49,8 @@ static const PulseTable s_pulseTable = { {
       { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.8881f, 1.0f } },
 } };
 static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
-static const Vec s_hornHeldOffset = { 0.0f, 0.4f, 0.0f };
-static const Vec s_hornHeldRotations = { 0.0f, 2.6179934f, 0.0f };
+static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
+static const Vec s_congaHeldRotations = { 0.0f, 2.6179934f, 0.0f };
 
 /* Held-item and shell poses (.data 0x80420808..0x80420F28). */
 ShellPose g_shellPoses[13] = {
@@ -115,9 +115,10 @@ HandheldPose g_handheldPosesKind24[6] = {
 };
 ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 
-/* ItemObject_TickHornBlastShockwave (0x800DFF34): horn shockwave item.
- * Phase 0 shows the horn in the character's hand and fades it in, starting
- * the horn SE once it is triggered. Phase 1 grows the ring over the kart
+/* ItemObject_Tick_Kind2a_Conga (0x800DFF34): the conga (item 0x2A,
+ * it_r_05_conga.dat), a drum whose beat hits karts around the holder.
+ * Phase 0 shows the conga in the character's hand and fades it in, starting
+ * its SE once it is triggered. Phase 1 grows the ring over the kart
  * (scaled by the Kinopio boost bonus) and hits drivers in range every 30
  * frames, then fades out. */
 
@@ -142,7 +143,7 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #include "game/types/mem_fns.h"
 struct KartDriver;
 
-void ItemObject_TickHornBlastShockwave(ItemObject *self)
+void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
 {
     int i;
     HornWork *w = (HornWork *)self->work;
@@ -196,7 +197,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                 }
                 break;
             }
-            Item_RenderHandheldByCharacter(self, s_hornHeldOffset, s_hornHeldRotations, 0, 1.4f);
+            Item_RenderHandheldByCharacter(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
             break;
         case ITEM_STEP_RUN:
             switch (self->subStep) {
@@ -1238,9 +1239,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         return;
     }
     if (self->kind == ITEM_MIRACLE_KINOKO) {
-        GabyouItem_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
     } else {
-        GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
+        Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
     }
     if (self->kind == ITEM_KYODAIKA_KINOKO) {
         tbl = s_pulseTable;

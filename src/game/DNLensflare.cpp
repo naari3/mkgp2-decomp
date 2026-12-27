@@ -8,11 +8,8 @@
 #include "game/types/size_t.h"
 #include "game/KartItem.h"
 #include "game/types/operator_new.h"
-
 #include "game/types/clMapEffectParts.h"
-
 #include "game/types/clLensFlare.h"
-
 #include "game/types/clDNLensflare.h"
 #include "game/clGame.h"
 

@@ -13476,3 +13476,21 @@ BoomerangItem_Tick the pakkun flower, ShellItem the poison and magic
 mushrooms, PowItem the nebaneba oil, GabyouItem_Tick the pie,
 GabyouItem_Update the blocks, TornadoLaunch_Tick the wanwan; hex suffixes
 like `_3B3C` named other ids. Renames go in docs/notes/function_renames.md.
+All of these are renamed now (12-27 04:50Z), as are the harisenbon (was
+ChainShellPair), the conga (was HornBlastShockwave), the onara and high
+beam (BombItem.c) and Item.c's shared GabyouItem_* helpers. A behaviour
+word in a name (Boomerang, Shell, Bomb) was the usual cause: check the
+model the handler loads before naming an item unit.
+
+## Destructor calls by their C names (lane 3, 12-27)
+
+`Sprite_Destroy(p, 1)` is `Sprite::~Sprite` with the delete flag, so in a
+C++ unit it is `delete p;`. The destructor keeps its C symbol, so the unit
+also needs `"__dt__6SpriteFv": "Sprite_Destroy"` in its entry of
+tools/extab_user_renames.json (edit the file as text), or the link fails
+on `Sprite::~Sprite()`. The same goes for `KartDriver_Dtor(p, 1)`
+(`__dt__10KartDriverFv`) and `TPLHolder_dtor(p, 1)` (`__dt__9TPLHolderFv`).
+Hand-unrolled runs of these calls are one `delete` per member, not a loop:
+clFlowFigure, clFlowFigureBT, clFlowKart_Init.c (C++ despite the name),
+FlowPanel, clFlowEntryBT, clFlowBtPlease, clEzMenu and three viewers kept
+main.dol with `delete` on 12-27. Units compiled as C keep the calls.

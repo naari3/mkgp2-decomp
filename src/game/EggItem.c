@@ -180,7 +180,7 @@ void EggItem_Tick_HeldAndHoming_38(ItemObject *self, ItemWorkCommon *sub)
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:

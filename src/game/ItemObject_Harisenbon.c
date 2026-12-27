@@ -11,15 +11,15 @@
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
-#include "game/types/ChainShellWork.h"
+#include "game/types/HarisenbonWork.h"
 #include "game/types/Vec.h"
-#include "game/types/ChainScaleKey.h"
+#include "game/types/HarisenbonScaleKey.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
 
-/* ItemObject_ChainShell_BoundOrbit_Sub (0x800E5380): per-frame motion of a
- * chain shell bound to a kart. State 0 picks a hit rebound or captures the
+/* ItemObject_Harisenbon_BoundOrbit_Sub (0x800E5380): per-frame motion of a
+ * harisenbon bound to a kart. State 0 picks a hit rebound or captures the
  * launch offset, state 1 slides along the bound direction, state 2 bounces
  * up once and then fades out. The world position is always the kart
  * position plus the stored offset. */
@@ -31,7 +31,7 @@ struct SpriteSlot;
 #endif
 #include "game/SpriteSlot.h"
 
-static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
+static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -49,7 +49,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
     }
 }
 
-static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
+static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub)
 {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -66,7 +66,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
     }
 }
 
-void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
+void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *w)
 {
     Vec kartPos;
 
@@ -129,11 +129,11 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
     }
 }
 
-/* ItemObject_ChainShell_GrabAndArc_Sub (0x800E55E4): chain shell (Wanwan)
+/* ItemObject_Harisenbon_GrabAndArc_Sub (0x800E55E4): harisenbon
  * held in the character's hand, then thrown. Thrown it homes in and lunges;
  * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
- * walls bounce it, and a planted shell ends when its hit entry expires. */
+ * walls bounce it, and a planted one ends when its hit entry expires. */
 
 #include "game/ItemHitRegistry.h"
 #include "game/DrawEffectSmokeFx.h"
@@ -151,7 +151,7 @@ extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char streng
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 
-void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
+void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub)
 {
     Vec normal;
     Vec vel;
@@ -169,7 +169,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.5235987f, 0.7f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(0.0f, -0.5235987f, 0.7f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
@@ -366,16 +366,16 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
     }
 }
 
-/* ItemObject_Tick_Kind2d_ChainShellPair (0x800E5FC0): chain shell (Wanwan)
- * with its two chain children. State 1 runs the hold/throw logic
- * (ItemObject_ChainShell_GrabAndArc_Sub); state 2 plays the ending picked
+/* ItemObject_Tick_Kind2d_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
+ * with its two child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
+ * (ItemObject_Harisenbon_GrabAndArc_Sub); state 2 plays the ending picked
  * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
  * out). Every frame the children follow the parent's null joint, scaled by
  * a keyframe curve of the parent's animation. */
 
-static const char sChainJointName[] = "item_null_joint_joint"; /* .rodata */
-/* Scale curves of the two chain children (.data). */
-ChainScaleKey g_chainShellScaleKeys[2] = {
+static const char sNullJointName[] = "item_null_joint_joint"; /* .rodata */
+/* Scale curves of the two child parts (.data). */
+HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
@@ -384,10 +384,10 @@ ChainScaleKey g_chainShellScaleKeys[2] = {
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub);
-extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *sub);
+extern void ItemObject_Harisenbon_GrabAndArc_Sub(ItemObject *self, HarisenbonWork *sub);
+extern void ItemObject_Harisenbon_BoundOrbit_Sub(ItemObject *self, HarisenbonWork *sub);
 
-static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
+static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
 {
     float groundY;
 
@@ -429,12 +429,12 @@ static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
     }
 }
 
-void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
+void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
 {
     float m[4][4];
     float s44[4][4];
-    ChainShellWork *sub = (ChainShellWork *)(self->work);
-    ChainScaleKey *k;
+    HarisenbonWork *sub = (HarisenbonWork *)(self->work);
+    HarisenbonScaleKey *k;
     float s;
     int i;
     int j;
@@ -458,27 +458,27 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         }
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
-        ItemObject_ChainShell_GrabAndArc_Sub(self, sub);
+        ItemObject_Harisenbon_GrabAndArc_Sub(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            ItemObject_ChainShell_BoundOrbit_Sub(self, sub);
+            ItemObject_Harisenbon_BoundOrbit_Sub(self, sub);
             break;
         case ITEM_REACT_TETHER:
-            ChainShell_TetherToKart(self, sub);
+            Harisenbon_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            ChainShell_FallAndFade(self, sub);
+            Harisenbon_FallAndFade(self, sub);
             break;
         case ITEM_REACT_PUSHED:
-            ChainShell_OrbitBack(self, sub);
+            Harisenbon_OrbitBack(self, sub);
             break;
         case ITEM_REACT_FELL:
-            ChainShell_FallAndFade(self, sub);
+            Harisenbon_FallAndFade(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            ChainShell_FallAndFade(self, sub);
+            Harisenbon_FallAndFade(self, sub);
             break;
         }
         break;
@@ -494,12 +494,12 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
     Item_Move(self);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
-    JointByName_GetMatrix4x4Transposed(m, &self->sprite, sChainJointName);
+    JointByName_GetMatrix4x4Transposed(m, &self->sprite, sNullJointName);
     for (i = 0; i < 2; i++) {
         if (sub->children[i] != 0) {
             sub->children[i]->sprite.animated = self->sprite.animated;
             if (sub->children[i]->sprite.animated) {
-                k = &g_chainShellScaleKeys[i];
+                k = &g_harisenbonScaleKeys[i];
                 s = 1.0f;
                 switch (self->sprite.anim) {
                 case 0:

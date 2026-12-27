@@ -192,7 +192,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
         sub->phase = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        GabyouItem_BuildLocalTransformFromHandJoint(7.0f, 2.6179934f, 0.3f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(7.0f, 2.6179934f, 0.3f, self, 1);
         sub->phase += 0.004166667f;
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;

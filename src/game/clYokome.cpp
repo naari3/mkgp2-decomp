@@ -34,15 +34,12 @@ JobRunner g_jobRunnerStorage __attribute__((aligned(32)));
 /* ---- clJobRunner debug mode ---- */
 
 #include "game/types/InputPlayer.h"
-
 #include "game/InputMgr.h"
-
 #include "game/types/clResultType00.h"
 
 /* The scenes the mode select menu starts. */
 #include "game/ItemViewer.h"
 #include "game/clMnSystem.h"
-
 #include "game/types/JobEntry.h"
 
 /* .rodata 0x803C2840, the first object of this unit: the speed table every
@@ -69,7 +66,6 @@ static const JobEntry g_yokomeJobs[14] = {
 };
 
 #include <dolphin/os.h>
-
 #include "game/types/clJobRunner.h"
 
 class clYokome : public clJobRunner {

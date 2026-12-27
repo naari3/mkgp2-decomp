@@ -12,15 +12,10 @@
 #include "game/FlowScene.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/clSceneInterface.h"
-
 #include "game/types/clCSModel.h"
-
 #include "game/types/ShowXform.h"
-
 #include "game/types/ViewerEntry.h"
-
 #include "game/types/InputPlayer.h"
-
 #include "game/types/TextManager.h"
 #include "game/SpriteHandle.h"
 #include "game/KartPreview.h"
@@ -214,7 +209,7 @@ void clItemViewer::Draw() {
         TextManager text;
         text.color = 0xFFFFFFFF;
         text.SetPos(20.0f, 20.0f * field + 50.0f);
-        text.SetTexture("ここ"); /* "ここ" */
+        text.SetTexture("ここ"); /* "here": marks the selected field */
         TextRenderer_Draw(ctx, &text, 7);
         text.SetPos(50.0f, 50.0f);
         text.SetTexture("Pos   x=%3.1f", pos[0]);

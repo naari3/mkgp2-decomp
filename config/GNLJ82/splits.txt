@@ -1223,7 +1223,7 @@ game/ItemObject_Tick_Kind2c_Horn.c:
 	.data       start:0x80421030 end:0x80421120
 	.sdata2     start:0x806D5CB8 end:0x806D5CD0
 
-game/ItemObject_ChainShellPair.c:
+game/ItemObject_Harisenbon.c:
 	extab       start:0x8000B56C end:0x8000B584
 	extabindex  start:0x80023D38 end:0x80023D5C
 	.text       start:0x800E5380 end:0x800E69E8
@@ -1359,7 +1359,7 @@ game/BombItem_Active.c:
 	.data       start:0x804217B0 end:0x804217D8
 	.sdata2     start:0x806D61D0 end:0x806D61F0
 
-game/TornadoItem.c:
+game/WanwanItem.c:
 	extab       start:0x8000B70C end:0x8000B71C
 	extabindex  start:0x80023FA8 end:0x80023FC0
 	.text       start:0x800F7AFC end:0x800F8FD8
@@ -1382,7 +1382,7 @@ game/PieItem.cpp:
 	.data       start:0x80421818 end:0x80421840
 	.sdata2     start:0x806D62C0 end:0x806D6348
 
-game/BombItem.c:
+game/HighBeamItem.c:
 	extab       start:0x8000B75C end:0x8000B77C
 	extabindex  start:0x80024020 end:0x80024050
 	.text       start:0x800FBBD4 end:0x800FCCAC
@@ -1404,7 +1404,7 @@ game/RakugakiPenItem.c:
 	.data       start:0x80421840 end:0x80421868
 	.sdata2     start:0x806D63F8 end:0x806D6478
 
-game/BoomerangItem.c:
+game/PakkunFlowerItem.c:
 	extab       start:0x8000B7B4 end:0x8000B7CC
 	extabindex  start:0x800240A4 end:0x800240C8
 	.text       start:0x800FEE8C end:0x80100284

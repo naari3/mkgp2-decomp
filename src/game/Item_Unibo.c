@@ -145,7 +145,7 @@ void Item_Tick_Unibo(ItemObject *self)
         }
         SpriteSlot_Container_Free(self);
     } else {
-        GabyouItem_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
     }
 }
 

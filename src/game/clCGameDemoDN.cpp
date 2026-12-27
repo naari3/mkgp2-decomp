@@ -7,7 +7,6 @@
 #include "game/DrawManagerFrame.h"
 #include "game/MtxTranslationInline.h"
 #include "game/types/clCGameDemoDN.h"
-
 #include "game/types/clDNFlash.h"
 #include "game/types/clDNLensflare.h"
 #include "game/types/clDNStartCamera.h"

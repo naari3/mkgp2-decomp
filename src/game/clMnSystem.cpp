@@ -224,11 +224,8 @@ void clMnSystem::OnTaskDone(int st) {
 }
 
 #include "game/FlowScene.h"
-
 #include "game/types/clMnSystem01.h"
-
 #include "game/types/clMnSetting.h"
-
 #include "game/clMnLabel.h"
 #include "game/ModelBank.h"
 #include "game/PCBCheck.h"

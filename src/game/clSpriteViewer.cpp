@@ -44,7 +44,7 @@ struct clSpriteViewer : clJobRunner {
 
 extern "C" clSpriteViewer *clSpriteViewer_Create() { return new clSpriteViewer; }
 
-clSpriteViewer::~clSpriteViewer() { Sprite_Destroy(sprite, 1); }
+clSpriteViewer::~clSpriteViewer() { delete sprite; }
 
 int clSpriteViewer::Update() {
     clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);

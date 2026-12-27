@@ -10,9 +10,7 @@
  */
 
 #include "game/types/operator_new.h"
-
 #include "game/types/InputState.h"
-
 #include "game/types/FlowPanel.h"
 
 class clRankLog;

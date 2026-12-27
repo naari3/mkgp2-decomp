@@ -61,11 +61,11 @@ clFlowFigure::~clFlowFigure() {
     ReleaseResource(0x1B4C);
     ReleaseResource(0x1E86);
     Sprite_SetAnimParam(sprites[1], g_figurePeerAnimIds[peerCount], 6936);
-    Sprite_Destroy(sprites[0], 1);
-    Sprite_Destroy(sprites[1], 1);
-    Sprite_Destroy(sprites[2], 1);
-    Sprite_Destroy(sprites[3], 1);
-    Sprite_Destroy(sprites[4], 1);
+    delete sprites[0];
+    delete sprites[1];
+    delete sprites[2];
+    delete sprites[3];
+    delete sprites[4];
     FlowTimer_Set(-1.0f);
 }
 
@@ -83,7 +83,7 @@ int clFlowFigure::Update() {
         sprites[0]->AdvanceAnim(0.0165f);
     }
     if (sprites[3] != 0 && sprites[3]->AdvanceAnim(0.0165f) == 0) {
-        Sprite_Destroy(sprites[3], 1);
+        delete sprites[3];
         sprites[3] = 0;
     }
     if (sprites[4] != 0) {

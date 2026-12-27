@@ -20,11 +20,8 @@
  */
 
 #include "game/FlowScene.h"
-
 #include "game/types/Vec2.h"
-
 #include "game/types/PcbLinkSlot.h"
-
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 
@@ -61,7 +58,6 @@ static const Vec2 sOffsets[4] = { { 0.0f, 0.0f }, { -74.0f, -14.0f }, { -54.0f, 
 static const Vec2 sBase = { 320.0f, 118.0f };
 
 #include "game/types/SpriteBox.h"
-
 #include "game/types/TextManager.h"
 #include "game/clGame.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
@@ -70,7 +66,6 @@ inline TextManager::~TextManager() {}
 static inline bool HasFlag(KartDriver *k, unsigned long long mask) { return (k->itemBus->mask & mask) != 0; }
 
 #include "game/ItemEffectBusInline.h"
-
 #include "game/types/clRubStar.h"
 
 clRubStar::clRubStar()

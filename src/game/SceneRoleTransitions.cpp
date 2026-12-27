@@ -9,8 +9,6 @@ extern "C" {
 #include "game/clFlow.h"
 #include "game/Sci2CardRW.h"
 #include "game/CardSession.h"
-
-
 #include "game/BootDispatcher.h"
 #include "game/clCSSceneNextRaceBT.h"
 #include "game/ContinueScene.h"
@@ -18,7 +16,6 @@ extern "C" {
 #include "game/clCSSceneNextRaceGP.h"
 clSceneInterface *clRsCard_Create(); /* CardSetupFlowDraw.cpp (card units) has no header yet */
 #include "game/clGame.h"
-
 #include "sysdolphin/baselib/state.h"
 #include "game/clMnPopup.h"
 }

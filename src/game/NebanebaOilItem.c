@@ -248,7 +248,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->subStep++;
             /* fall through */
         case ITEM_STEP_RUN:
-            GabyouItem_BuildLocalTransformFromHandJoint(1.2f, -0.26179934f, 2.0f, self, 1);
+            Item_BuildLocalTransformFromHandJoint(1.2f, -0.26179934f, 2.0f, self, 1);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:

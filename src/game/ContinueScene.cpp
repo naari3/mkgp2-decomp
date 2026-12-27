@@ -371,10 +371,7 @@ class clRankLog;
 #include "game/BattleContinueScene.h"
 extern "C" {
 #include "game/clFlow.h"
-
-
 #include "sysdolphin/baselib/state.h"
-
 #include "game/CardSession.h"
 #include "game/singleton/RankLog.h"
 #include "game/MenuInputEnable.h"

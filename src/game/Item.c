@@ -40,7 +40,7 @@ static inline void ItemHoming_GetProbeTables(Float3 *distances, Float3 *factors)
     *distances = d;
     *factors = f;
 }
-/* Start values of GabyouItem_BuildOrUpdateAttachTransform (0x8032DDDC,
+/* Start values of Item_BuildOrUpdateAttachTransform (0x8032DDDC,
  * 0x8032DDE8: ahead of the hit table in .rodata, so defined up here). */
 static const Vec s_gabyouAttachPos = { 0.0f, 0.0f, 0.0f };
 static const Vec s_gabyouAttachRot = { 0.0f, 0.0f, 0.0f };
@@ -977,7 +977,7 @@ static inline float Item_HeldHeightForChara(int chara)
 }
 typedef float Matrix4[4][4];
 typedef float Matrix3x4[3][4];
-extern void GabyouItem_BuildOrUpdateAttachTransform_p8(Matrix4 out,
+extern void Item_BuildOrUpdateAttachTransform_p8(Matrix4 out,
 void *attachment,
 void *driver);
 void Item_RenderFlyingFromKart(ItemObject *item, void *attachment,
@@ -999,7 +999,7 @@ int mode, float height, float yaw, float scale)
         break;
     }
     item->scale = scale;
-    GabyouItem_BuildOrUpdateAttachTransform_p8(attachmentTransform, attachment,
+    Item_BuildOrUpdateAttachTransform_p8(attachmentTransform, attachment,
         item->common.driver);
     Matrix4_Identity(localTransform);
     Mtx44_Scale_Uniform(item->scale, localTransform, localTransform);
@@ -1108,7 +1108,7 @@ int mode, float baseScale)
 /* ==== game/GabyouItem.c (0x800dabbc) ==== */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-static inline void GabyouItem_Grow(ItemObject *item, float rate)
+static inline void Item_FadeIn(ItemObject *item, float rate)
 {
     float maximum = 1.0f;
     item->sprite.alpha += rate;
@@ -1116,7 +1116,7 @@ static inline void GabyouItem_Grow(ItemObject *item, float rate)
 }
 
 
-void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
+void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
     float root[4][4];
     float local[4][4];
@@ -1130,7 +1130,7 @@ void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float 
         switch (mode) {
         case 0: break;
         case 1:
-            GabyouItem_Grow(item, 0.1f);
+            Item_FadeIn(item, 0.1f);
             break;
         }
         factor = Item_HeldScaleForChara(item->common.driver->chara);
@@ -1545,7 +1545,7 @@ void Item_BendVelocityByGroundProbe(Vec *vel, const Vec *pos, float yaw, float s
     BendInYawFrame(vel, pitch, &groundY);
 }
 
-/* ==== game/GabyouItem_BuildOrUpdateAttachTransform.c (0x800dbef8) ==== */
+/* ==== game/Item_BuildOrUpdateAttachTransform.c (0x800dbef8) ==== */
 #include "game/types/ItemObject.h"
 struct Accessory;
 struct HSD_JObj;
@@ -1556,7 +1556,7 @@ struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
-void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
+void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     float m[4][4];
     float root[4][4];
@@ -1642,9 +1642,9 @@ void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, 
     JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
 }
 
-/* ==== game/ItemObject_AllocGabyou.c (0x800dc418) ==== */
+/* ==== game/ItemObject_AllocItemSetEffect.c (0x800dc418) ==== */
 extern void ItemObject_NullTick(struct ItemObject *self);
-ItemObject *ItemObject_AllocGabyou(void)
+ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
     if (e != 0) {

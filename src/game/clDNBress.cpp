@@ -27,21 +27,13 @@
 typedef float Mtx[3][4];
 
 #include "game/types/Vec3f.h"
-
 #include "game/types/HSD_JObj.h"
-
 #include "game/types/clNormal3D.h"
-
 #include "game/types/clMapAnimManager.h"
-
 #include "game/types/KartDriver.h"
-
 #include "game/types/GXChannel.h"
-
 #include "game/types/BressParticle.h"
-
 #include "game/types/clMapEffectParts.h"
-
 #include "game/types/clDNBress.h"
 
 struct FireFuncs {
@@ -353,8 +345,8 @@ void clDNBress::SpawnFire2() {
     freeSlot->active = 1;
     *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressStartColor;
     float a = 3.141592f * g_randTable48[randIdx] - 1.570796f;
-    freeSlot->dvx = dir.x * LUT_Cosine(a);
-    freeSlot->dvz = dir.z * LUT_Sine(a);
+    freeSlot->dvx = dir.x * LUTTrig_SinRad(a);
+    freeSlot->dvz = dir.z * LUTTrig_CosRad(a);
     freeSlot->dvy = -0.015f;
     if (++randIdx >= 48) {
         randIdx = 0;

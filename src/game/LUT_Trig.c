@@ -1,8 +1,10 @@
 #include "game/LUT_Trig.h"
-/* Sine and cosine by table: 0x8000 steps of half a period, angles in degrees
- * (the *_Wrap pair) or radians. */
-unsigned short g_sineLutIndexMask = 0xFFFF;
-const float g_sineTable[32769] = {
+/* Sine and cosine by table: g_cosineTable holds cos over half a period in
+ * 0x8000 steps, angles in degrees (the *Deg pair) or radians. Until 12-27
+ * these were named the other way round (Sinf_LUT_Wrap / LUT_Sine returned
+ * the cosine); the callers already used them as cos and sin. */
+unsigned short g_trigLutIndexMask = 0xFFFF;
+const float g_cosineTable[32769] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
     1.0f, 1.0f, 1.0f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f,
     0.999998987f, 0.999998987f, 0.999998987f, 0.999997973f, 0.999997973f, 0.999997973f, 0.999997973f, 0.999997973f,
@@ -4115,54 +4117,54 @@ static inline int AngleToIndex(float angle, float scale)
     return (int)(scale * angle + ((angle > 0.0f) ? 0.5f / 65536.0f : -0.5f / 65536.0f));
 }
 
-/* Cosine of an angle in degrees: the sine table read a quarter turn on. */
-float Cosf_LUT_Wrap(float angle)
+/* Sine of an angle in degrees: the cosine table read a quarter turn back. */
+float LUTTrig_SinDeg(float angle)
 {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
-    unsigned int mask = g_sineLutIndexMask;
+    unsigned int mask = g_trigLutIndexMask;
     idx &= mask;
     idx = (unsigned short)(idx - 0x4000);
     idx &= mask;
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return g_sineTable[(unsigned short)idx];
+    return g_cosineTable[(unsigned short)idx];
 }
 
-/* Sine of an angle in degrees. The table holds half a period; the upper
+/* Cosine of an angle in degrees. The table holds half a period; the upper
  * half of the index range is mirrored. */
-float Sinf_LUT_Wrap(float angle)
+float LUTTrig_CosDeg(float angle)
 {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
-    idx &= g_sineLutIndexMask;
+    idx &= g_trigLutIndexMask;
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return g_sineTable[(unsigned short)idx];
+    return g_cosineTable[(unsigned short)idx];
 }
 
-/* Cosine of an angle in radians. */
-float LUT_Cosine(float angle)
+/* Sine of an angle in radians. */
+float LUTTrig_SinRad(float angle)
 {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
-    unsigned int mask = g_sineLutIndexMask;
+    unsigned int mask = g_trigLutIndexMask;
     idx &= mask;
     idx = (unsigned short)(idx - 0x4000);
     idx &= mask;
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return g_sineTable[(unsigned short)idx];
+    return g_cosineTable[(unsigned short)idx];
 }
 
-/* Sine of an angle in radians. `idx &= g_sineLutIndexMask` as a compound
+/* Cosine of an angle in radians. `idx &= g_trigLutIndexMask` as a compound
  * assignment keeps the AND in the register the mask was loaded to. */
-float LUT_Sine(float angle)
+float LUTTrig_CosRad(float angle)
 {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
-    idx &= g_sineLutIndexMask;
+    idx &= g_trigLutIndexMask;
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return g_sineTable[(unsigned short)idx];
+    return g_cosineTable[(unsigned short)idx];
 }

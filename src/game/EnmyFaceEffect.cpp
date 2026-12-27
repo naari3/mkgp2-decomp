@@ -32,15 +32,11 @@ extern "C" {
 }
 
 #include "game/types/Vec3.h"
-
 #include "game/types/Vec3c.h"
-
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
-
 #include "game/KartVariantBindings.h"
 #include "game/FaceEffect.h"
-
 #include "game/types/clNormal3D.h"
 
 /* Shared float table of a common header: every TU that includes it carries a
@@ -140,6 +136,7 @@ static inline void MakeMtx(Mtx out, float s, const Vec3 &p, const Vec3 &r) {
     PSMTXConcat(tr, out, out);
 }
 
+/* MakeMtx again for Vec3c arguments; calling MakeMtx does not match. */
 static inline void MakeMtxVec(Mtx out, float s, const Vec3c &p, Vec3c &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
@@ -796,7 +793,7 @@ void clEFacePolyEffect::UpdSlide() {
             }
             break;
         case 2:
-            pos2.x = 20.0f * Cosf_LUT_Wrap(7.0f * timer) + sPosB.x;
+            pos2.x = 20.0f * LUTTrig_SinDeg(7.0f * timer) + sPosB.x;
             pos2.y -= 0.3f;
             if (++timer >= 120) {
                 timer = 0;
@@ -1035,6 +1032,8 @@ static inline void FillFaceUVExpanded(float *uv, const float *rect) {
     uv[15] = mid;
 }
 
+/* FillFaceUVExpanded's body written out (calling it does not match), then
+ * the offset doubled. */
 static inline void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offset) {
     float bottom, left, mid, top, factor, right, difference;
     top = rect[1];

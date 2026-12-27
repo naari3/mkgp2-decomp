@@ -26,7 +26,7 @@ struct clFlashViewer : clJobRunner {
 
 extern "C" clFlashViewer *clFlashViewer_Create() { return new clFlashViewer; }
 
-clFlashViewer::~clFlashViewer() { Sprite_Destroy(sprite, 1); }
+clFlashViewer::~clFlashViewer() { delete sprite; }
 
 int clFlashViewer::Update() {
     float dt = 0.016666f;

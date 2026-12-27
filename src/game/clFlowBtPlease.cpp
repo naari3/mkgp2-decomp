@@ -53,14 +53,13 @@ void KartDriver_RenderTimed(KartDriver *, int, int);
 #define MENUNODE_SPRITE Sprite
 #define MENUNODE_WEAK_TABLE
 #include "game/types/clMenuNode.h"
-inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
+inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 #define NSMENUUTIL_SPRITENODE_INLINE_DTOR
 #define NSMENUUTIL_STRINGNODE_INLINE
 #define MENUNODE_ZERO 0.0f
 #define MENUNODE_ONE 1.0f
 #include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
-
 #include "game/types/TextManager.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
 inline TextManager::~TextManager() {}

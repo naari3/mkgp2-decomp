@@ -381,8 +381,8 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, fl
         fw->shots[i].pos.x = pos->x;
         fw->shots[i].pos.y = pos->y;
         fw->shots[i].pos.z = pos->z;
-        fw->shots[i].vel.x = 0.7f * LUT_Cosine(angle);
-        fw->shots[i].vel.z = 0.7f * LUT_Sine(angle);
+        fw->shots[i].vel.x = 0.7f * LUTTrig_SinRad(angle);
+        fw->shots[i].vel.z = 0.7f * LUTTrig_CosRad(angle);
         fw->shots[i].vel.y = 1.8199999f;
     }
 }

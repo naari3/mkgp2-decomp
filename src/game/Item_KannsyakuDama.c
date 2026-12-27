@@ -328,7 +328,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         Item_BeginFadeIn(self);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 0.0f);
-        w->child = ItemObject_AllocGabyou();
+        w->child = ItemObject_AllocItemSetEffect();
         if (w->child) {
             w->child->variant = 1;
         }

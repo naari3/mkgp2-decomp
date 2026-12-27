@@ -29,7 +29,7 @@ void Item_Tick_Magnet(ItemObject *self)
         w->fx = DrawEffect_SpawnDirect((DrawEffectCallback)TripleBladeRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        GabyouItem_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);
+        Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);
         cam = &g_drawEffectCamera.eye;
         self->rotation.x = Vec3_PitchTo(cam, &self->position);
         self->rotation.y = Vec3_HorizontalYawTo(cam, &self->position);

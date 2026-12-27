@@ -9,7 +9,6 @@
 #include "game/types/clMnCardT00.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
-
 #include "game/clMnYesNoWindow.h"
 extern "C" {
 int g_cardMenuStep;
@@ -70,7 +69,6 @@ extern "C" {
 #include "game/clMnSetting.h"
 struct InputManager;
 #include "game/InputMgr.h"
-
 #include "game/Sci2CardRW.h"
 #include "game/clMnCardT01.h"
 #include "game/BootDispatcher.h"
