@@ -2,6 +2,10 @@
 #include "game/PreloadItemResources_private.h"
 #include "game/GameIds.h"
 
+/* fakematch (unrolled): several cases open runs of consecutive table
+ * entries one call at a time.
+ * natural: a loop over each run (12-27, lane 2: the loops change the
+ * function). */
 void PreloadItemResources(unsigned int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
     case ITEM_HAMMER_L:
