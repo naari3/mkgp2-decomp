@@ -144,17 +144,17 @@ public:
     Mtx44f trans;
     clEnemyHitPostureInterface *cur;
     clEnemyHitPostureInterface *actions[11];
-    std::auto_ptr<clEnemyHitNormal> a0;
-    std::auto_ptr<clEnemyHitSmall> a1;
-    std::auto_ptr<clEnemyHitMedium> a2;
-    std::auto_ptr<clEnemyHitLarge> a3;
-    std::auto_ptr<clEnemyHitFuttobi> a4;
-    std::auto_ptr<clEnemyHitGaraga> a5;
-    std::auto_ptr<clEnemyHitPress> a6;
-    std::auto_ptr<clEnemyHitAir> a7;
-    std::auto_ptr<clEnemyHitSlip> a8;
-    std::auto_ptr<clEnemyHitTornado> a9;
-    std::auto_ptr<clEnemyHitJump> a10;
+    std::auto_ptr<clEnemyHitNormal> normal;
+    std::auto_ptr<clEnemyHitSmall> small;
+    std::auto_ptr<clEnemyHitMedium> medium;
+    std::auto_ptr<clEnemyHitLarge> large;
+    std::auto_ptr<clEnemyHitFuttobi> futtobi;
+    std::auto_ptr<clEnemyHitGaraga> garaga;
+    std::auto_ptr<clEnemyHitPress> press;
+    std::auto_ptr<clEnemyHitAir> air;
+    std::auto_ptr<clEnemyHitSlip> slip;
+    std::auto_ptr<clEnemyHitTornado> tornado;
+    std::auto_ptr<clEnemyHitJump> jump;
 };
 
 #endif /* GAME_TYPES_STEERMGR_H */
