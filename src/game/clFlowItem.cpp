@@ -773,10 +773,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         self->groups[group]->SetAnimParamCached(0x1ecf, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed1, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed3, 0x1ecd);
-        self->texts[i][0]->color = 0xffffff00;
-        self->texts[i][1]->color = 0xffffff00;
-        self->texts[i][2]->color = 0xffffff00;
-        self->texts[i][3]->color = 0xffffff00;
+        for (int k = 0; k < 4; k++) self->texts[i][k]->color = 0xffffff00;
     }
     PresentationParams(self);
     self->timer = 0;
