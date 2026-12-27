@@ -30,9 +30,7 @@ extern "C" { RoundResult *g_roundResult; int g_cc150RaceCount; }
  * data puts the definition in this file. */
 extern "C" { int g_pendingEnding = -1; }
 
-void RoundResult::operator delete(void *) {
-    memset(g_roundResultBuffer, 0, 0x24);
-}
+void RoundResult::operator delete(void *) { memset(g_roundResultBuffer, 0, 0x24); }
 
 static inline bool ShouldShowResult() {
     PlayerData *pd = &g_playerData;
@@ -58,9 +56,7 @@ static inline bool ShouldShowResult() {
     return 0;
 }
 
-void RoundResult::UpdateShowResult() {
-    this->showResult = ShouldShowResult();
-}
+void RoundResult::UpdateShowResult() { showResult = ShouldShowResult(); }
 
 extern "C" void RoundResult_Destroy(void) {
     if (g_roundResult) {

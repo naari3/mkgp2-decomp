@@ -53,7 +53,6 @@ extern "C" int acLibUpdateMedia(void) {
 }
 
 /* acLib JVS coin and service input polling. */
-#include "game/acLib_private.h"
 
 static inline void ReadCoinPulse(unsigned int service, unsigned int *counts, int channel, unsigned int &pressed) {
     unsigned int mask = 1u << channel;
@@ -146,7 +145,6 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
 }
 
 /* acLib media update, initialization and shared state. */
-#include "game/acLib_private.h"
 
 extern "C" {
 MediaConfig g_mediaConfig;
@@ -217,9 +215,7 @@ extern "C" int AcLib_Update(void) {
     return 0;
 }
 
-extern "C" void AcLib_Shutdown(void) {
-    AmSys_Shutdown();
-}
+extern "C" void AcLib_Shutdown(void) { AmSys_Shutdown(); }
 
 extern "C" int AcLib_Init(int a, int b, int c) {
     int i;
@@ -234,7 +230,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     if (g_acLibVersion == 0) {
         return 1;
     }
-    memset(&g_mediaConfig, 0, 0xC);
+    memset(&g_mediaConfig, 0, sizeof(g_mediaConfig));
     g_mediaConfig.busy = a;
     ret = AmSys_Init(a, b, c);
     if (ret != 0) {
@@ -263,6 +259,4 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     return 0;
 }
 
-extern "C" void AcLib_DisableCoinInput(void) {
-    g_acLibCoinInputDisabled = 1;
-}
+extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }

@@ -4,70 +4,127 @@
 #include "game/GameIds.h"
 #include "game/types/clResultType00.h"
 clResultType00::clResultType00() {
-    int cup=g_cupId;
+    int cup = g_cupId;
     SetTableVariant(0);
     if (cup >= CUP_MR_CHALLENGE) {
-        if (has_title_changed() == 1) state=RESULT_GET_TITLE; else state=RESULT_COIN_MILAGE;
+        if (has_title_changed() == 1) {
+            state = RESULT_GET_TITLE;
+        } else {
+            state = RESULT_COIN_MILAGE;
+        }
     } else if (!g_raceEnded) {
-        if (has_title_changed() == 1) state=RESULT_GET_TITLE; else state=RESULT_COIN_MILAGE;
+        if (has_title_changed() == 1) {
+            state = RESULT_GET_TITLE;
+        } else {
+            state = RESULT_COIN_MILAGE;
+        }
         SetTableVariant(1);
-    } else state=RESULT_ACCOLADE;
+    } else {
+        state = RESULT_ACCOLADE;
+    }
     Enter(state);
 }
 clResultType00::~clResultType00() {}
 void clResultType00::Enter(unsigned int state) {
-    clResultType00 *self=this;
-    if (!self->child) {
+    if (!child) {
         RoundResult_GetInstance()->UpdateShowResult();
         switch (state) {
         case RESULT_ACCOLADE:
             ResultBgm_Ensure();
-            self->child=clCSSceneAccolade_Create(); break;
+            child = clCSSceneAccolade_Create();
+            break;
         case RESULT_GET_TITLE:
             ResultBgm_Ensure();
-            g_flashFx->Show(); self->child=clCSSceneGetTitle_Create(); break;
+            g_flashFx->Show();
+            child = clCSSceneGetTitle_Create();
+            break;
         case RESULT_COIN_MILAGE:
             ResultBgm_Ensure();
-            g_flashFx->Show(); self->child=clCSSceneCoinMilage_Create(); break;
+            g_flashFx->Show();
+            child = clCSSceneCoinMilage_Create();
+            break;
         case RESULT_GET_RACE:
             ResultBgm_Ensure();
-            self->child=clCSSceneGetRace_Create(); break;
+            child = clCSSceneGetRace_Create();
+            break;
         case RESULT_CONTINUE:
             ResultBgm_Ensure();
-            g_flashFx->Restart(); self->child=clRsContinueGP_Create(); break;
-        case RESULT_ENDING: self->child=clCSSceneEnding_Create(RoundResult_GetInstance()->ending); break;
+            g_flashFx->Restart();
+            child = clRsContinueGP_Create();
+            break;
+        case RESULT_ENDING:
+            child = clCSSceneEnding_Create(RoundResult_GetInstance()->ending);
+            break;
         case RESULT_GAME_OVER:
-            if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);
-            RoundResult_Destroy(); self->child=new clGameOver; break;
-        default: self->child=0; break;
+            if (clStream_IsPlaying(BGM_SYS_SLT)) {
+                clStream_stop(BGM_SYS_SLT);
+            }
+            RoundResult_Destroy();
+            child = new clGameOver;
+            break;
+        default:
+            child = 0;
+            break;
         }
     }
 }
 void clResultType00::Leave(unsigned int state) {
-    clResultType00 *self=this;
+    /* The alias carries the match: without it the function grows by 0x20. */
+    clResultType00 *self = this;
     if (self->child) {
         switch (state) {
-        case RESULT_ACCOLADE: if (RoundResult_GetInstance()->challengeShown) self->state=RESULT_NONE; else self->state=RESULT_COIN_MILAGE; break;
-        case RESULT_GET_TITLE: self->state=RESULT_COIN_MILAGE; break;
+        case RESULT_ACCOLADE:
+            if (RoundResult_GetInstance()->challengeShown) {
+                self->state = RESULT_NONE;
+            } else {
+                self->state = RESULT_COIN_MILAGE;
+            }
+            break;
+        case RESULT_GET_TITLE:
+            self->state = RESULT_COIN_MILAGE;
+            break;
         case RESULT_COIN_MILAGE:
-            self->state=RESULT_CONTINUE;
-            if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < CUP_MR_CHALLENGE) {
-                g_flashFx->FadeOut(); self->state=RESULT_GET_RACE;
+            self->state = RESULT_CONTINUE;
+            if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7 &&
+                g_cupId < CUP_MR_CHALLENGE) {
+                g_flashFx->FadeOut();
+                self->state = RESULT_GET_RACE;
             }
             if ((unsigned char)(RoundResult_GetInstance()->ending >= 0) == 1) {
-                if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);
-                self->state=RESULT_ENDING;
+                if (clStream_IsPlaying(BGM_SYS_SLT)) {
+                    clStream_stop(BGM_SYS_SLT);
+                }
+                self->state = RESULT_ENDING;
             }
-            g_flashFx->Hide(); break;
-        case RESULT_GET_RACE: self->state=RESULT_CONTINUE; g_flashFx->Show(); break;
+            g_flashFx->Hide();
+            break;
+        case RESULT_GET_RACE:
+            self->state = RESULT_CONTINUE;
+            g_flashFx->Show();
+            break;
         case RESULT_CONTINUE:
-            g_flashFx->FadeOut(); ItemDisplay_GetOrCreate()->Stop();
-            if (!g_continueChosen) self->state=RESULT_GAME_OVER; else self->state=RESULT_NONE; break;
+            g_flashFx->FadeOut();
+            ItemDisplay_GetOrCreate()->Stop();
+            if (!g_continueChosen) {
+                self->state = RESULT_GAME_OVER;
+            } else {
+                self->state = RESULT_NONE;
+            }
+            break;
         case RESULT_ENDING:
-            ResultBgm_Play(); self->state=RESULT_CONTINUE; break;
-        case RESULT_GAME_OVER: self->state=RESULT_NONE; break;
+            ResultBgm_Play();
+            self->state = RESULT_CONTINUE;
+            break;
+        case RESULT_GAME_OVER:
+            self->state = RESULT_NONE;
+            break;
         }
-        if (self->state == RESULT_NONE && clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);
-        if (self->child) { self->child->Destroy(); self->child=0; }
+        if (self->state == RESULT_NONE && clStream_IsPlaying(BGM_SYS_SLT)) {
+            clStream_stop(BGM_SYS_SLT);
+        }
+        if (self->child) {
+            self->child->Destroy();
+            self->child = 0;
+        }
     }
 }

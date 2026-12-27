@@ -23,36 +23,75 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
     if (self->enabled) {
         frame = self->frame;
         switch (self->mode[0]) {
-        case 1: self->out[0] = 1; break;
-        case 2: if (frame % 10 == 0) self->out[0] = !self->out[0]; break;
-        case 3: if (frame % 4 == 0) self->out[0] = !self->out[0]; break;
-        case 4: self->out[0] = !self->out[0]; break;
+        case 1:
+            self->out[0] = 1;
+            break;
+        case 2:
+            if (frame % 10 == 0) {
+                self->out[0] = !self->out[0];
+            }
+            break;
+        case 3:
+            if (frame % 4 == 0) {
+                self->out[0] = !self->out[0];
+            }
+            break;
+        case 4:
+            self->out[0] = !self->out[0];
+            break;
         case 0:
-        default: self->out[0] = 0; break;
+        default:
+            self->out[0] = 0;
+            break;
         }
         switch (self->mode[1]) {
-        case 1: self->out[1] = 1; break;
-        case 2: if (frame % 10 == 0) self->out[1] = !self->out[1]; break;
-        case 3: if (frame % 4 == 0) self->out[1] = !self->out[1]; break;
-        case 4: self->out[1] = !self->out[1]; break;
+        case 1:
+            self->out[1] = 1;
+            break;
+        case 2:
+            if (frame % 10 == 0) {
+                self->out[1] = !self->out[1];
+            }
+            break;
+        case 3:
+            if (frame % 4 == 0) {
+                self->out[1] = !self->out[1];
+            }
+            break;
+        case 4:
+            self->out[1] = !self->out[1];
+            break;
         case 0:
-        default: self->out[1] = 0; break;
+        default:
+            self->out[1] = 0;
+            break;
         }
-        on = 0; off = 0;
-        if (self->out[0]) on |= s_lamp0StatusBit;
-        else off |= s_lamp0StatusBit;
-        if (self->out[1]) on |= s_lamp1StatusBit;
-        else off |= s_lamp1StatusBit;
+        on = 0;
+        off = 0;
+        if (self->out[0]) {
+            on |= s_lamp0StatusBit;
+        } else {
+            off |= s_lamp0StatusBit;
+        }
+        if (self->out[1]) {
+            on |= s_lamp1StatusBit;
+        } else {
+            off |= s_lamp1StatusBit;
+        }
         if (StrPcb_GetInstance()) {
-            if (on) StrPcb_SetStatusBits(StrPcb_GetInstance(), on, self->status);
-            if (off) StrPcb_ClearStatusBits(StrPcb_GetInstance(), off);
+            if (on) {
+                StrPcb_SetStatusBits(StrPcb_GetInstance(), on, self->status);
+            }
+            if (off) {
+                StrPcb_ClearStatusBits(StrPcb_GetInstance(), off);
+            }
         }
         self->frame++;
-        if (self->frame >= 60) self->frame = 0;
+        if (self->frame >= 60) {
+            self->frame = 0;
+        }
     }
 }
-
-
 
 extern "C" { clButtonLamp *g_buttonLamp; }
 

@@ -82,13 +82,17 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
         } else if (glyph < 0x2E3) {
             ResCtrl ctrl;
             int resource = g_glyphTable[glyph].normalResource;
-            if (draw.text->font == 1) resource = g_glyphTable[glyph].largeResource;
+            if (draw.text->font == 1) {
+                resource = g_glyphTable[glyph].largeResource;
+            }
             ctrl.resId = resource;
             ctrl.SetColor(draw.text->color);
             ctrl.SetScaleXY(draw.text->scaleX, draw.text->scaleY);
             ctrl.rotation = draw.text->angle;
             ctrl.textMode = draw.text->mode;
-            if (!(draw.text->mode > -1 && draw.text->mode < 2)) ctrl.textMode = 0;
+            if (!(draw.text->mode > -1 && draw.text->mode < 2)) {
+                ctrl.textMode = 0;
+            }
             if (draw.text->mode == 1) {
                 ctrl.Show(px, py, draw.text->z);
             } else {
@@ -1140,9 +1144,7 @@ void TextManager::SetTexture(const char *format, ...) {
     DecodeText(this, buffer);
 }
 
-void TextManager::SetAngle(float angle) {
-    this->angle = angle;
-}
+void TextManager::SetAngle(float angle) { this->angle = angle; }
 
 void TextManager::SetScale(float sx, float sy) {
     scaleX = sx;
@@ -1180,8 +1182,7 @@ void TexMgr_Init(void *self) {
     t->advance = 0.0f;
 }
 
-void TexMgr_Apply(void *arg)
-{
+void TexMgr_Apply(void *arg) {
     TextManager *self = (TextManager *)arg;
     int i;
 
@@ -1196,5 +1197,4 @@ void TexMgr_Apply(void *arg)
         }
     }
 }
-
 }

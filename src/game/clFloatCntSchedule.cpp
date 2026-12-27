@@ -23,11 +23,9 @@
 
 #include "game/types/clFloatCntScheduler.h"
 
-clFloatCntSchedule::~clFloatCntSchedule() {
-}
+clFloatCntSchedule::~clFloatCntSchedule() {}
 
-clFloatCntScheduler::~clFloatCntScheduler() {
-}
+clFloatCntScheduler::~clFloatCntScheduler() {}
 
 struct ScheduleOwner {
     std::auto_ptr<clFloatCntSchedule> key;

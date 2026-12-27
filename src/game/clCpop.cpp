@@ -33,10 +33,7 @@ static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned c
     return (r << 24) | (g << 16) | (b << 8) | a;
 }
 
-static inline int PromptRes() {
-    return IsCardValid() == 1 ? 0xB1A : 0xCD7;
-}
-
+static inline int PromptRes() { return IsCardValid() == 1 ? 0xB1A : 0xCD7; }
 
 /* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
@@ -57,7 +54,6 @@ struct clCpopFail1 : clCTaskInterface {
 #include "src/game/clCpop_counterctor.inc"
 #include "src/game/clCpop_failfinish.inc"
 
-
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
     key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
     key1->Append(8, 280.0f);
@@ -76,12 +72,9 @@ clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(lay
     seq3.reset(new clFloatCntScheduler(key3.get(), false));
 }
 
-clCpopFail1::~clCpopFail1() {
-}
+clCpopFail1::~clCpopFail1() {}
 
-void clCpopFail1::Finish() {
-    delete this;
-}
+void clCpopFail1::Finish() { delete this; }
 
 void clCpopFail1::Update() {
     ResCtrl rc;
@@ -103,16 +96,14 @@ void clCpopFail1::Update() {
     }
 }
 
-void clCpopFail1::Draw() {
-}
+void clCpopFail1::Draw() {}
 
 clCpopFail::clCpopFail(int layer_, int id_) : clCTaskInterface(id_), list(new clCTaskManager) {
     clCTaskManager *l = list.get();
     l->Add(new clCpopFail1(layer_, 0), 0);
 }
 
-clCpopFail::~clCpopFail() {
-}
+clCpopFail::~clCpopFail() {}
 
 extern "C" void clCpopFail_Preload(void) {
     if (g_cupId == CUP_RB_CHALLENGE) {
@@ -132,8 +123,7 @@ void clCpopFail::Update() {
     list->Draw();
 }
 
-void clCpopFail::Draw() {
-}
+void clCpopFail::Draw() {}
 
 clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), state(0) {
     alpha = new clIntCounter[4];
@@ -294,8 +284,6 @@ void clCpopSuccess::Update() {
     }
 }
 
-void clCpopSuccess::Draw() {
-}
-
+void clCpopSuccess::Draw() {}
 
 #include "src/game/clCpop_successfinish.inc"

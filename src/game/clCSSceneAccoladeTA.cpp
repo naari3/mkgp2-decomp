@@ -92,12 +92,8 @@ static inline int TA_kart() { return g_kartVariant; }
 static inline int TA_chara() { return g_characterId; }
 
 #include "game/CoinContinueInline.h"
-extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) {
-    return new clCSSceneAccoladeTA;
-}
-void clCSSceneAccoladeTA::Destroy() {
-    delete this;
-}
+extern "C" clSceneInterface *clCSSceneAccoladeTA_Create(void) { return new clCSSceneAccoladeTA; }
+void clCSSceneAccoladeTA::Destroy() { delete this; }
 void clCSSceneAccoladeTA::DrawResult(float alpha) {
     float k;
     float pulse = 1.0f - LUT_Sin12Bit(3.0f * x14);
@@ -119,54 +115,45 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     const float *vx = &kValueX[isEnglishVersion()];
     if (rank >= 0) {
         if (rank < 10) {
-            Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse,
-                        alpha,
-                        (const char *)GetTextureByIdAndLang(0x3A, -1));
-            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, pulse, pulse,
-                        alpha,
-                        (const char *)GetTextureByIdAndLang(0x3B, -1), rank + 1);
+            Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse, alpha,
+                              (const char *)GetTextureByIdAndLang(0x3A, -1));
+            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, pulse, pulse, alpha,
+                              (const char *)GetTextureByIdAndLang(0x3B, -1), rank + 1);
         } else {
-            Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
-                        alpha,
-                        (const char *)GetTextureByIdAndLang(0x3A, -1));
-            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
-                        alpha,
-                        (const char *)GetTextureByIdAndLang(0x3B, -1), rank + 1);
+            Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha,
+                              (const char *)GetTextureByIdAndLang(0x3A, -1));
+            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha, (const char *)GetTextureByIdAndLang(0x3B, -1),
+                              rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
-        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, pulse, pulse,
-                    alpha,
-                    (const char *)(GetTextureByIdAndLang(0x40, -1)));
+        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, pulse, pulse, alpha,
+                          (const char *)(GetTextureByIdAndLang(0x40, -1)));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
-        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
-                    alpha,
-                    (const char *)(GetTextureByIdAndLang(0x40, -1)));
+        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, (const char *)(GetTextureByIdAndLang(0x40, -1)));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != CCCLASS_50) {
         Saturate_Double((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
         if (rank == 0) {
             if (isEnglishVersion() == 1) {
-                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse,
-                            pulse, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
+                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
+                                  (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             } else {
-                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse,
-                            pulse, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
+                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
+                                  (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             }
-            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
-                        TaRecord_GetTime_Current(0));
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha, TaRecord_GetTime_Current(0));
         } else {
             if (isEnglishVersion() == 1) {
-                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f,
-                            1.0f, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
+                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
+                                  (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             } else {
-                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f,
-                            1.0f, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
+                Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
+                                  (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             }
-            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
-                        TaRecord_GetTime_Current(0));
+            Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha, TaRecord_GetTime_Current(0));
         }
     }
     if (rank == 0) {
@@ -494,8 +481,9 @@ void clCSSceneAccoladeTA::Update() {
             int cc = TA_cc();
             int kart = TA_kart();
             int chara = TA_chara();
-            TaPassword_Build(&g_playerData, chara, kart, cc, cup, lng, rev, GetCoinMilage(&g_playerData) + GetEarnedCoins(),
-                        g_playerData.title, g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);
+            TaPassword_Build(&g_playerData, chara, kart, cc, cup, lng, rev,
+                             GetCoinMilage(&g_playerData) + GetEarnedCoins(), g_playerData.title,
+                             g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);
             DebugPrintf("password : %s\n", TaPassword_GetText());
             coin = new CoinContinue;
         }
@@ -538,8 +526,7 @@ void clCSSceneAccoladeTA::Update() {
     Blink *b = blink.p;
     if (b->active) {
         if (b->t <= 8) {
-            float a = b->closing == 0 ? b->t / 8.0f
-                                      : 1.0f - b->t / 8.0f;
+            float a = b->closing == 0 ? b->t / 8.0f : 1.0f - b->t / 8.0f;
             b->spr->alpha = a;
             if (b->t++ == 8 && b->closing) {
                 b->active = 0;
@@ -594,16 +581,19 @@ void clCSSceneAccoladeTA::Draw() {
     }
 }
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
-    : state(STATE_FADE_IN), timer(0.0f), x18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f), fade(1.0f),
-      credit(0), record(0), banner(0), title(0), coin(0), entry(0), prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)),
-      course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
+    : state(STATE_FADE_IN), timer(0.0f), x18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f),
+      fade(1.0f), credit(0), record(0), banner(0), title(0), coin(0), entry(0),
+      prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)), course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;
     time = g_totalRaceTime;
-    for (int k = 0; k < 6; k++) name.c[k] = 0;
+    for (int k = 0; k < 6; k++) {
+        name.c[k] = 0;
+    }
     best = time;
-    g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId, 1000.0f * g_totalRaceTime);
+    g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId,
+                       1000.0f * g_totalRaceTime);
     if (TaPassword_GetText() != 0) {
         DebugPrintf("%s\n", TaPassword_GetText());
         unsigned short buf[5];

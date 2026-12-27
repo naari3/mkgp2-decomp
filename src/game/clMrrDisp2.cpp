@@ -29,7 +29,9 @@ extern "C" {
 inline void MrrTweenTick(clCounterInterface *t) {
     t->frame++;
     short limit = t->duration;
-    if (t->frame >= limit) t->frame = limit;
+    if (t->frame >= limit) {
+        t->frame = limit;
+    }
 }
 static inline unsigned int MaskColor(int value) {
     int mask = -256;
@@ -41,7 +43,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     bool result = 1;
     ResCtrl c;
     int layer = this->layer;
-    float scale = this->scale * this->fade->Value();
+    float scale = this->scale * fade->Value();
     ResCtrl_Clear(&c);
     c.resId = 0x1CD3;
     float x = this->x;
@@ -54,22 +56,25 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     c.y = y;
     c.z = 1.0f;
     c.SetScale(scale);
-    c.rotation = this->size->Value();
+    c.rotation = size->Value();
     c.blendMode = 1;
     c.blendSrc = 1;
     c.blendDst = 1;
-    unsigned int color = (unsigned char)this->alpha->Value();
+    unsigned int color = (unsigned char)alpha->Value();
     c.SetColor((color << 24) | (color << 16) | (color << 8) | 255);
-    if (draw) SpriteHandle_DrawOnce(&c, layer);
-    MrrTweenTick(this->fade.get());
-    MrrTweenTick(this->size.get());
-    MrrTweenTick(this->alpha.get());
-    if (this->fade->frame >= this->fade->duration) {
-        if (1.0f == this->fade->Value()) {
-            this->fade->Set(1.0f, 0.0f, 10);
-            this->alpha->Set(255, 0, 10);
-        } else
+    if (draw) {
+        SpriteHandle_DrawOnce(&c, layer);
+    }
+    MrrTweenTick(fade.get());
+    MrrTweenTick(size.get());
+    MrrTweenTick(alpha.get());
+    if (fade->frame >= fade->duration) {
+        if (1.0f == fade->Value()) {
+            fade->Set(1.0f, 0.0f, 10);
+            alpha->Set(255, 0, 10);
+        } else {
             result = 1;
+        }
     }
     return result;
 }
@@ -97,160 +102,166 @@ clMrrItem::~clMrrItem() {
 }
 
 void clMrrItem::Trigger() {
-    if (this->state < STATE_GONE) {
-        ItemUseStats *s = this->owner->itemStats;
+    if (state < STATE_GONE) {
+        ItemUseStats *s = owner->itemStats;
         if (ItemUseStats_GetUsedItemId(s) > 0) {
             int a = ItemUseStats_GetCountCat5_6_8(s);
             int b = ItemUseStats_GetCountCat7_9(s);
             int c = ItemUseStats_GetCountBanana(s);
             int d = ItemUseStats_GetCountShell(s);
-            if (a > this->cat568) {
-                this->category = 1;
-                this->cat568 = a;
+            if (a > cat568) {
+                category = 1;
+                cat568 = a;
             }
-            if (b > this->cat79) {
-                this->category = 2;
-                this->cat79 = b;
+            if (b > cat79) {
+                category = 2;
+                cat79 = b;
             }
-            if (c > this->bananas) {
-                this->category = 3;
-                this->bananas = c;
+            if (c > bananas) {
+                category = 3;
+                bananas = c;
             }
-            if (d > this->shells) {
-                this->category = 3;
-                this->shells = d;
+            if (d > shells) {
+                category = 3;
+                shells = d;
             }
-            this->fade->Set(1.0f, 1.5f, 10);
-            this->alpha->Set(255, 255, 1);
-            this->size->Set(1.0f, 2.0f, 10);
-            this->color->Set(255, 255, 1);
-            if (!this->burst) this->burst = new clMrrItemEffect(this->layer);
-            this->state = STATE_POP;
+            fade->Set(1.0f, 1.5f, 10);
+            alpha->Set(255, 255, 1);
+            size->Set(1.0f, 2.0f, 10);
+            color->Set(255, 255, 1);
+            if (!burst) {
+                burst = new clMrrItemEffect(layer);
+            }
+            state = STATE_POP;
         }
     }
 }
 
 void clMrrItem::Update() {
-    this->fade->Step();
-    this->alpha->Step();
-    this->size->Step();
-    this->color->Step();
-    this->flash->Step();
-    this->offset->Step();
-    if (this->fade->Done()) {
-        float v = this->fade->Value();
-        switch (this->state) {
+    fade->Step();
+    alpha->Step();
+    size->Step();
+    color->Step();
+    flash->Step();
+    offset->Step();
+    if (fade->Done()) {
+        float v = fade->Value();
+        switch (state) {
         case STATE_APPEAR: {
             if (1.5f == v) {
-                this->fade->Set(1.5f, 1.0f, 8);
-                this->size->Set(1.5f, 1.0f, 8);
+                fade->Set(1.5f, 1.0f, 8);
+                size->Set(1.5f, 1.0f, 8);
             } else {
-                this->fade->Set(1.0f, 1.0f, 1);
-                this->size->Set(1.0f, 1.0f, 1);
-                this->state = STATE_IDLE;
+                fade->Set(1.0f, 1.0f, 1);
+                size->Set(1.0f, 1.0f, 1);
+                state = STATE_IDLE;
             }
             break;
         }
         case STATE_POP: {
             if (1.5f == v) {
-                switch (this->category) {
+                switch (category) {
                 case 1:
-                    this->fade->Set(1.5f, 1.0f, 10);
-                    this->size->Set(2.0f, 1.0f, 10);
-                    this->offset->Set(0.0f, -59.0f, 10);
+                    fade->Set(1.5f, 1.0f, 10);
+                    size->Set(2.0f, 1.0f, 10);
+                    offset->Set(0.0f, -59.0f, 10);
                     break;
                 case 3:
-                    this->fade->Set(1.5f, 1.0f, 10);
-                    this->size->Set(2.0f, 1.0f, 10);
+                    fade->Set(1.5f, 1.0f, 10);
+                    size->Set(2.0f, 1.0f, 10);
                     break;
                 default:
-                    this->fade->Set(1.5f, 1.0f, 10);
-                    this->size->Set(2.0f, 1.0f, 10);
-                    this->alpha->Set(255, 255, 17);
-                    this->offset->Set(0.0f, 32.0f, 10);
+                    fade->Set(1.5f, 1.0f, 10);
+                    size->Set(2.0f, 1.0f, 10);
+                    alpha->Set(255, 255, 17);
+                    offset->Set(0.0f, 32.0f, 10);
                     break;
                 }
             } else {
-                switch (this->category) {
+                switch (category) {
                 case 1:
-                    this->fade->Set(1.0f, 1.2f, 10);
-                    this->size->Set(1.0f, 1.2f, 10);
-                    this->flash->Set(0, 255, 10);
-                    this->offset->Set(-59.0f, -59.0f, 1);
-                    this->state = STATE_PULSE;
+                    fade->Set(1.0f, 1.2f, 10);
+                    size->Set(1.0f, 1.2f, 10);
+                    flash->Set(0, 255, 10);
+                    offset->Set(-59.0f, -59.0f, 1);
+                    state = STATE_PULSE;
                     break;
                 case 3:
-                    this->fade->Set(1.0f, 1.2f, 10);
-                    this->size->Set(1.0f, 1.2f, 10);
-                    this->flash->Set(0, 255, 10);
-                    this->state = STATE_PULSE;
+                    fade->Set(1.0f, 1.2f, 10);
+                    size->Set(1.0f, 1.2f, 10);
+                    flash->Set(0, 255, 10);
+                    state = STATE_PULSE;
                     break;
                 default:
-                    this->fade->Set(1.0f, 1.0f, 1);
-                    this->size->Set(1.0f, 1.0f, 1);
-                    this->alpha->Set(0, 0, 1);
-                    this->offset->Set(32.0f, 32.0f, 1);
-                    this->state = STATE_GONE;
+                    fade->Set(1.0f, 1.0f, 1);
+                    size->Set(1.0f, 1.0f, 1);
+                    alpha->Set(0, 0, 1);
+                    offset->Set(32.0f, 32.0f, 1);
+                    state = STATE_GONE;
                     break;
                 }
             }
             break;
         }
         case STATE_UNUSED4:
-        case STATE_GONE: break;
+        case STATE_GONE:
+            break;
         case STATE_PULSE:
             if (1.2f == v) {
-                this->fade->Set(1.2f, 1.0f, 10);
-                this->size->Set(1.2f, 1.0f, 10);
-                this->flash->Set(255, 0, 10);
+                fade->Set(1.2f, 1.0f, 10);
+                size->Set(1.2f, 1.0f, 10);
+                flash->Set(255, 0, 10);
             } else {
-                this->fade->Set(1.0f, 1.2f, 10);
-                this->size->Set(1.0f, 1.2f, 10);
-                this->flash->Set(0, 255, 10);
+                fade->Set(1.0f, 1.2f, 10);
+                size->Set(1.0f, 1.2f, 10);
+                flash->Set(0, 255, 10);
             }
             break;
         }
     }
-    if (this->alpha->Done()) {
-        int v = this->alpha->Value();
-        if (this->state == STATE_POP && this->category == 2 && v == 255) this->alpha->Set(255, 0, 3);
+    if (alpha->Done()) {
+        int v = alpha->Value();
+        if (state == STATE_POP && category == 2 && v == 255) {
+            alpha->Set(255, 0, 3);
+        }
     }
 }
 
 void clMrrItem::Draw(unsigned char visible) {
     Trigger();
-    if (this->state == STATE_POP || this->state == STATE_PULSE) {
+    if (state == STATE_POP || state == STATE_PULSE) {
         unsigned char changed = 0;
-        ItemUseStats *stats = this->owner->itemStats;
+        ItemUseStats *stats = owner->itemStats;
         int count = ItemUseStats_GetCountCat5_6_8(stats);
         int banana = ItemUseStats_GetCountBanana(stats);
         int shell = ItemUseStats_GetCountShell(stats);
-        switch (this->category) {
+        switch (category) {
         case 1:
-            if (count < this->cat568) {
-                this->cat568 = count;
+            if (count < cat568) {
+                cat568 = count;
                 changed = 1;
             }
             break;
         case 2:
-        default: goto draw;
+        default:
+            goto draw;
         case 3:
-            if (banana < this->bananas) {
+            if (banana < bananas) {
                 changed = 1;
-                this->bananas = banana;
+                bananas = banana;
             }
-            if (shell < this->shells) {
+            if (shell < shells) {
                 changed = 1;
-                this->shells = shell;
+                shells = shell;
             }
             break;
         }
         if (changed) {
-            this->category = 4;
-            this->fade->Set(0.0f, 0.0f, 1);
+            category = 4;
+            fade->Set(0.0f, 0.0f, 1);
             this->size->Set(0.0f, 0.0f, 1);
-            this->flash->Set(0, 0, 1);
-            this->state = STATE_GONE;
+            flash->Set(0, 0, 1);
+            state = STATE_GONE;
         }
     }
 draw:
@@ -258,35 +269,41 @@ draw:
     int layer = this->layer;
     float scale = this->scale;
     float offset = this->offset->Value();
-    if (this->burst) {
-        this->burst->SetPosition(this->x, offset * scale + this->y);
-        this->burst->scale = scale;
-        if (!this->burst->Draw(visible)) {
-            delete this->burst;
-            this->burst = 0;
+    if (burst) {
+        burst->SetPosition(x, offset * scale + y);
+        burst->scale = scale;
+        if (!burst->Draw(visible)) {
+            delete burst;
+            burst = 0;
         }
     }
     {
-        float size = scale * this->fade->Value();
+        float size = scale * fade->Value();
         ResCtrl_Clear(&r);
         r.resId = 0xc2d;
         offset = offset * scale;
-        r.Show(this->x, this->y + offset, 1.0f);
+        r.Show(x, y + offset, 1.0f);
         r.SetScale(size);
-        r.SetColor(MaskColor(this->alpha->Value()));
-        if (visible) SpriteHandle_DrawOnce(&r, layer);
+        r.SetColor(MaskColor(alpha->Value()));
+        if (visible) {
+            SpriteHandle_DrawOnce(&r, layer);
+        }
     }
     {
         float size = scale * this->size->Value();
         ResCtrl_Clear(&r);
-        r.resId = this->item;
-        r.Show(this->x, this->y + offset, 1.0f);
+        r.resId = item;
+        r.Show(x, y + offset, 1.0f);
         r.SetScale(size);
-        r.SetColor(MaskColor(this->color->Value()));
-        if (visible) SpriteHandle_DrawOnce(&r, layer);
+        r.SetColor(MaskColor(color->Value()));
+        if (visible) {
+            SpriteHandle_DrawOnce(&r, layer);
+        }
         r.mode = 3;
-        r.SetColor(MaskColor(this->flash->Value()));
-        if (visible) SpriteHandle_DrawOnce(&r, layer);
+        r.SetColor(MaskColor(flash->Value()));
+        if (visible) {
+            SpriteHandle_DrawOnce(&r, layer);
+        }
     }
     Update();
 }
@@ -316,7 +333,9 @@ static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale)
     unsigned char visible = self->active;
     int item = ItemUseStats_GetEquippedItemId(self->render->itemStats);
     if (item > -1) {
-        if (self->item) delete self->item;
+        if (self->item) {
+            delete self->item;
+        }
         self->item = new clMrrItem(self->render, item, self->layer);
     } else if (KartMovement_GetCurrentItemId(self->render) == -1) {
         delete self->item;
@@ -368,7 +387,9 @@ extern "C" void ItemPanel_DrawCaution(clMrrFace *owner, float x, float y, float 
     clMrrFace *self = owner;
     unsigned char visible = self->active;
     if (scale <= 1.0f && scale >= 0.95f) {
-        if (!self->caution) self->caution = new clMrrCaution((int)self->render, self->layer);
+        if (!self->caution) {
+            self->caution = new clMrrCaution((int)self->render, self->layer);
+        }
     } else {
         if (self->caution) {
             delete self->caution;
@@ -397,36 +418,45 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     rc.resId = 0xC2E;
     rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y, 1.0f);
     rc.SetScale(scale);
-    if (visible) SpriteHandle_DrawOnce(&rc, layer);
+    if (visible) {
+        SpriteHandle_DrawOnce(&rc, layer);
+    }
     if (self->alias != -1) {
         ResCtrl overlay;
         ResCtrl_Clear(&overlay);
         overlay.resId = self->alias;
         overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y, 1.0f);
         overlay.SetScaleXY(scale * g_faceIconScaleX, scale * g_faceIconScaleY);
-        if (visible) SpriteHandle_DrawOnce(&overlay, layer);
+        if (visible) {
+            SpriteHandle_DrawOnce(&overlay, layer);
+        }
     }
     if (self->texture != -1) {
         ResCtrl extra;
         extra.resId = self->texture;
         extra.Show(g_itemPanelFacePartOffsets[10] * scale + x, g_itemPanelFacePartOffsets[11] * scale + y, 1.0f);
         extra.SetScaleXY(0.7111111f * scale, 0.7155963f * scale);
-        if (visible) SpriteHandle_DrawOnce(&extra, self->layer);
+        if (visible) {
+            SpriteHandle_DrawOnce(&extra, self->layer);
+        }
     }
     px = g_itemPanelFacePartOffsets[4] * self->scale + x;
     py = g_itemPanelFacePartOffsets[5] * self->scale + y;
-    if (self->alias < 0)
+    if (self->alias < 0) {
         size = self->scale;
-    else if (self->flip == 0) {
+    } else if (self->flip == 0) {
         size = 0.7111111f * self->scale;
         py -= 10.0f * self->scale;
-    } else
+    } else {
         size = 0.7111111f * self->scale;
+    }
     ResCtrl_Clear(&rc);
     rc.resId = self->resource;
     rc.Show(px, py, 1.0f);
     rc.SetScale(size);
-    if (visible) SpriteHandle_DrawOnce(&rc, self->layer);
+    if (visible) {
+        SpriteHandle_DrawOnce(&rc, self->layer);
+    }
     ItemPanel_DrawCaution(self, g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
                           scale);
     ItemPanel_DrawCaution(self, g_itemPanelFacePartOffsets[4] * scale + x, g_itemPanelFacePartOffsets[5] * scale + y,
@@ -439,7 +469,9 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     itemX = g_itemPanelFacePartOffsets[8] * scale + x;
     itemY = g_itemPanelFacePartOffsets[9] * scale + y;
     DrawPanelItem(self, itemX, itemY, scale);
-    if (PanelSuppressed(self->render) == 1) self->active = saved;
+    if (PanelSuppressed(self->render) == 1) {
+        self->active = saved;
+    }
 }
 
 clMrrDisp2::~clMrrDisp2() {
@@ -484,14 +516,20 @@ void clMrrDisp2::SetPath(PathManager *path) {
         KartDriver *kart;
         for (int i = 0; i < 8; ++i) {
             PathEntry *entry = path->GetEntry(i);
-            if (!entry || entry->node == -1) continue;
+            if (!entry || entry->node == -1) {
+                continue;
+            }
             kart = entry->kart;
-            if (!kart) continue;
+            if (!kart) {
+                continue;
+            }
             int slot = kart->slot;
-            if (slot == GetDisplayBufferIndex()) continue;
-            this->karts[i] = kart;
+            if (slot == GetDisplayBufferIndex()) {
+                continue;
+            }
+            karts[i] = kart;
             if (kart->chara > -1 && kart->chara < CHARA_COUNT) {
-                this->markers[i] = new clMrrFace(kart, this->layer);
+                markers[i] = new clMrrFace(kart, layer);
             }
         }
     }
@@ -532,49 +570,58 @@ void clMrrDisp2::UpdateFaces() {
         float y = 465.0f + fade;
         for (int i = 0; i < 8; ++i) {
             unsigned char active = 0;
-            if (this->karts[i]) {
+            if (karts[i]) {
                 RivalPosition other;
-                float *m = KartDriver_GetKartRootMtx(this->karts[i]);
+                float *m = KartDriver_GetKartRootMtx(karts[i]);
                 other.x = m[3];
                 other.y = m[7];
                 other.z = m[11];
                 int otherNearest = Waypoint_FindNearest(path, 0, other.x, other.y, other.z, 800.0f);
                 float otherDistance = CalcCenter(otherNearest, &other);
                 delta[i] = nearest - otherNearest;
-                while (delta[i] >= total) delta[i] -= total;
-                while (delta[i] <= -total) delta[i] += total;
+                while (delta[i] >= total) {
+                    delta[i] -= total;
+                }
+                while (delta[i] <= -total) {
+                    delta[i] += total;
+                }
                 /* 0x23C (KartDriver::rank) compared as a lap count */
-                if (player->GetDriver()->rank < this->karts[i]->rank && delta[i] < 0) delta[i] += total;
+                if (player->GetDriver()->rank < karts[i]->rank && delta[i] < 0) {
+                    delta[i] += total;
+                }
                 float ratio = (120.0f - (otherDistance - playerDistance)) / 120.0f;
                 float scale = ScaleFromOffset((float)(delta[i] - 1), 29.0f, 0.6f, 0.4f);
                 float x = 261.0f * ratio;
                 x += 46.0f;
-                this->markers[i]->scale = scale;
-                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && this->karts[i]->visible != 0)
+                markers[i]->scale = scale;
+                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && karts[i]->visible != 0) {
                     active = 1;
-                SetPosition(this->markers[i], x, y);
-                if (!this->active) active = 0;
-                this->markers[i]->active = active;
+                }
+                SetPosition(markers[i], x, y);
+                if (!this->active) {
+                    active = 0;
+                }
+                markers[i]->active = active;
             } else {
                 delta[i] = 5000;
             }
         }
-        this->order[0] = 0;
-        this->order[1] = 1;
-        this->order[2] = 2;
-        this->order[3] = 3;
-        this->order[4] = 4;
-        this->order[5] = 5;
-        this->order[6] = 6;
-        this->order[7] = 7;
+        order[0] = 0;
+        order[1] = 1;
+        order[2] = 2;
+        order[3] = 3;
+        order[4] = 4;
+        order[5] = 5;
+        order[6] = 6;
+        order[7] = 7;
         int a, b;
         for (int i = 0; i < 7; ++i) {
             for (int j = i; j < 8; ++j) {
-                a = this->order[i];
-                b = this->order[j];
+                a = order[i];
+                b = order[j];
                 if (delta[a] < delta[b]) {
-                    this->order[i] = b;
-                    this->order[j] = a;
+                    order[i] = b;
+                    order[j] = a;
                 }
             }
         }
@@ -643,7 +690,9 @@ float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     float amount = point.Dot(end) / (end.Length() * end.Length());
     SubtractScaled(&offset, &end, amount);
     float distance = offset.Length();
-    if (side < 0.0f) distance = -distance;
+    if (side < 0.0f) {
+        distance = -distance;
+    }
     return distance;
 }
 
@@ -678,12 +727,20 @@ void clMrrDisp2::Update() {
         }
         break;
     case STATE_FADE_IN:
-        if (fade->Done()) state = STATE_SHOWN;
+        if (fade->Done()) {
+            state = STATE_SHOWN;
+        }
         break;
-    case STATE_SHOWN: break;
-    case STATE_FADE_OUT: state = STATE_RELEASE; break;
-    case STATE_RELEASE: LoadRivalResources(); return;
-    default: return;
+    case STATE_SHOWN:
+        break;
+    case STATE_FADE_OUT:
+        state = STATE_RELEASE;
+        break;
+    case STATE_RELEASE:
+        LoadRivalResources();
+        return;
+    default:
+        return;
     }
     if (id >= 0) {
         --id;
@@ -695,7 +752,9 @@ void clMrrDisp2::Update() {
     UpdateFaces();
     for (int i = 0; i < 8; ++i) {
         clMrrFace *p = markers[order[i]];
-        if (p) ItemPanel_Draw(p);
+        if (p) {
+            ItemPanel_Draw(p);
+        }
     }
     fade->Step();
 }
@@ -707,11 +766,15 @@ void clMrrDisp2::Draw() {
         if (face) {
             clFaceEffect *display = face->mark;
             unsigned char enabled = face->active;
-            if (display) display->Dummy(enabled);
+            if (display) {
+                display->Dummy(enabled);
+            }
         }
     }
 }
 
 void clMrrDisp2::Start(int) {
-    if (state < STATE_FADE_OUT) state = STATE_FADE_OUT;
+    if (state < STATE_FADE_OUT) {
+        state = STATE_FADE_OUT;
+    }
 }

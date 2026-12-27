@@ -49,11 +49,10 @@ void clCSSceneGetRace::Update() {
             timer = 0;
         }
         break;
-    case STATE_FADE_OUT:
-        {
-            float alpha = 0.0f;
-            SpriteHandle_SetCornerAlpha(fade, (int)alpha);
-        }
+    case STATE_FADE_OUT: {
+        float alpha = 0.0f;
+        SpriteHandle_SetCornerAlpha(fade, (int)alpha);
+    }
         if (timer >= 30) {
             done = 1;
         }
@@ -87,7 +86,8 @@ clCSSceneGetRace::clCSSceneGetRace() {
     spr[0] = 0;
     obj = new SpritePairOwner(-1, -1, -1, -1, 5);
     bool show = false;
-    if (g_gameMode == GAMEMODE_GP && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
+    if (g_gameMode == GAMEMODE_GP && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 &&
+        g_roundIndex != 7) {
         show = true;
     }
     if (RoundResult_GetInstance()->ending >= 0) {
@@ -110,10 +110,6 @@ clCSSceneGetRace::clCSSceneGetRace() {
     fade = SpriteHandle_CreateDefault(&rc, 3);
 }
 
-void clCSSceneGetRace::Destroy() {
-    delete this;
-}
+void clCSSceneGetRace::Destroy() { delete this; }
 
-extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) {
-    return new clCSSceneGetRace;
-}
+extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }

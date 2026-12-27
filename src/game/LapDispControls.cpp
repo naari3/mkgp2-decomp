@@ -14,10 +14,11 @@ clLapDisp::clLapDisp(int mode_, int layer_)
       scale(new clFloatCounter(0.0f)), currentLap(0), currentLapFloor(1) {
     PreloadResource(0xB3B);
     PreloadResource(0xB3C);
-    if (g_longRoundFlag == 1)
+    if (g_longRoundFlag == 1) {
         totalLaps = 6;
-    else
+    } else {
         totalLaps = 9;
+    }
     fade->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.2f, 4);
     ResCtrl res;
@@ -32,13 +33,19 @@ clLapDisp::clLapDisp(int mode_, int layer_)
 }
 
 clLapDisp::~clLapDisp() {
-    for (int i = 0; i < 3; ++i) SpriteHandle_Destroy(sprites[i]);
+    for (int i = 0; i < 3; ++i) {
+        SpriteHandle_Destroy(sprites[i]);
+    }
 }
 extern "C" clLapDisp *clLapDisp_Create(int mode, int layer) { return new clLapDisp(mode, layer); }
 void clLapDisp::SetCurrentLap(int currentLap) {
     int clamped = currentLap;
-    if (currentLap > this->totalLaps) clamped = this->totalLaps;
-    if (currentLap < this->currentLapFloor) clamped = this->currentLapFloor;
+    if (currentLap > totalLaps) {
+        clamped = totalLaps;
+    }
+    if (currentLap < currentLapFloor) {
+        clamped = currentLapFloor;
+    }
     if (clamped != this->currentLap) {
         this->currentLap = clamped;
         SpriteLayer_SetResource(sprites[1], this->currentLap + 0xB3B);
@@ -46,19 +53,27 @@ void clLapDisp::SetCurrentLap(int currentLap) {
 }
 void clLapDisp::SetTotalLaps(int totalLaps) {
     int clamped = totalLaps;
-    if (totalLaps > 9) clamped = 9;
-    if (totalLaps < 1) clamped = 1;
+    if (totalLaps > 9) {
+        clamped = 9;
+    }
+    if (totalLaps < 1) {
+        clamped = 1;
+    }
     this->totalLaps = clamped;
     SpriteLayer_SetResource(sprites[2], this->totalLaps + 0xB44);
 }
 void clLapDisp::Update() {
     switch (state) {
     case STATE_WAIT:
-        if (g_countdownPhase < 4) state = STATE_SLIDE_IN;
+        if (g_countdownPhase < 4) {
+            state = STATE_SLIDE_IN;
+        }
         return;
     case STATE_SLIDE_IN:
         fade->Step();
-        if (fade->Done()) state = STATE_READY;
+        if (fade->Done()) {
+            state = STATE_READY;
+        }
         break;
     case STATE_READY:
         if (g_countdownPhase <= 2) {
@@ -75,7 +90,9 @@ void clLapDisp::Update() {
         break;
     case STATE_POP_SHRINK:
         scale->Step();
-        if (scale->Done()) state = STATE_SHOWN;
+        if (scale->Done()) {
+            state = STATE_SHOWN;
+        }
         break;
     case STATE_SLIDE_OUT:
         fade->Step();
@@ -87,9 +104,12 @@ void clLapDisp::Update() {
             }
         }
         break;
-    case STATE_HIDDEN: return;
-    default: return;
-    case STATE_SHOWN: break;
+    case STATE_HIDDEN:
+        return;
+    default:
+        return;
+    case STATE_SHOWN:
+        break;
     }
     if (id > 0) {
         id--;
@@ -115,8 +135,12 @@ void clLapDisp::Update() {
     }
 }
 void clLapDisp::IsDone() {
-    if (state == STATE_HIDDEN) return;
+    if (state == STATE_HIDDEN) {
+        return;
+    }
 }
 void clLapDisp::SetTimeout(int time) {
-    if (state < STATE_SLIDE_OUT) id = time + 1;
+    if (state < STATE_SLIDE_OUT) {
+        id = time + 1;
+    }
 }

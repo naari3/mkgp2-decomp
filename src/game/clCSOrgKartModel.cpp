@@ -54,7 +54,9 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     driver = 0;
     driverAnim = 0;
     kartMtx = 0;
-    for (int k = 0; k < 4; k++) anims[k] = 0;
+    for (int k = 0; k < 4; k++) {
+        anims[k] = 0;
+    }
     pony = 0;
     ponyJoint = 0;
     if (character < 0 || character >= CHARA_COUNT) {
@@ -227,10 +229,9 @@ void clCSOrgKartModel::Draw() {
     }
 }
 
-
 void clCSOrgKartModel::SetViewOffset(float x, float y) {
-    this->viewX = x;
-    this->viewY = y;
+    viewX = x;
+    viewY = y;
 }
 
 /* 0x8021A430..0x8021A7BC (once ObjGroup.c): the setters that apply a

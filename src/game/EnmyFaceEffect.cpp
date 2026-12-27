@@ -762,13 +762,9 @@ void clEFacePolyEffect::UpdWobble() {
 /* Plain static helpers: generated where they are defined (in reverse,
  * under -inline deferred), so their constants are pooled here, then
  * inlined into Update. */
-static void FadeOutSlow(clEFacePolyEffect *e) {
-    e->alpha -= 0.033333335f;
-}
+static void FadeOutSlow(clEFacePolyEffect *e) { e->alpha -= 0.033333335f; }
 
-static void FadeOutFast(clEFacePolyEffect *e) {
-    e->alpha -= 0.04f;
-}
+static void FadeOutFast(clEFacePolyEffect *e) { e->alpha -= 0.04f; }
 
 void clEFacePolyEffect::UpdSlide() {
     switch (state) {
@@ -836,9 +832,7 @@ void clEFacePolyEffect::UpdSlide() {
     }
 }
 
-static void FadeIn(clEFacePolyEffect *e) {
-    e->alpha += 0.025f;
-}
+static void FadeIn(clEFacePolyEffect *e) { e->alpha += 0.025f; }
 
 static void RiseStep(Vec3c &v) {
     v.z += -0.25f;
@@ -915,8 +909,7 @@ void clEFacePoly::Update() {
     }
 }
 
-/* ---- drawing (was EnemyFaceDraw.cpp / fn_8022CDE4.c); -inline deferred
- * emits the functions below first. ---- */
+/* Drawing. -inline deferred emits the functions below first. */
 typedef Vec3 FaceDrawVec;
 typedef Mtx FaceMtx;
 union FaceDrawPipe { float f32; unsigned int u32; };
@@ -932,7 +925,8 @@ extern "C" {
 #include "game/clNormal3D.h"
 }
 
-static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {
+static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase,
+                                  FaceMtx *world) {
     FaceMtx *matrix;
     const FaceDrawVec *standard;
     const FaceDrawVec *alternate;
@@ -940,109 +934,206 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
     FaceDrawVec *out;
     const FaceDrawVec *s, *a, *n;
     int i;
-    out=vertexBase; normal=sQuadNormal; alternate=alternateBase; standard=sQuadStandard; matrix=world;
-    for (i=0;i<2;++i) {
+    out = vertexBase;
+    normal = sQuadNormal;
+    alternate = alternateBase;
+    standard = sQuadStandard;
+    matrix = world;
+    for (i = 0; i < 2; ++i) {
         int j;
         FaceDrawVec *q;
-        q=out; n=normal; a=alternate; s=standard;
-        for (j=0;j<4;++j) {
-            if (self->left<0) PSMTXMultVec(*matrix,n,q);
-            else if (self->hasPal==1) PSMTXMultVec(*matrix,a,q);
-            else PSMTXMultVec(*matrix,s,q);
-            ++q; ++n; ++a; ++s;
+        q = out;
+        n = normal;
+        a = alternate;
+        s = standard;
+        for (j = 0; j < 4; ++j) {
+            if (self->left < 0) {
+                PSMTXMultVec(*matrix, n, q);
+            } else if (self->hasPal == 1) {
+                PSMTXMultVec(*matrix, a, q);
+            } else {
+                PSMTXMultVec(*matrix, s, q);
+            }
+            ++q;
+            ++n;
+            ++a;
+            ++s;
         }
-        out+=4; normal+=4; alternate+=4; standard+=4; ++matrix;
+        out += 4;
+        normal += 4;
+        alternate += 4;
+        standard += 4;
+        ++matrix;
     }
 }
 static inline void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
     FaceMtx *matrix;
     const FaceDrawVec *src;
     FaceDrawVec *out;
-    src=quads; matrix=world; out=vertices;
-    for (i=0;i<2;++i) {
+    src = quads;
+    matrix = world;
+    out = vertices;
+    for (i = 0; i < 2; ++i) {
         const FaceDrawVec *p;
         FaceDrawVec *q;
-        q=out; p=src;
-        for (j=0;j<4;++j) { PSMTXMultVec(*matrix,p,q); ++q; ++p; }
-        out+=4; src+=4; ++matrix;
+        q = out;
+        p = src;
+        for (j = 0; j < 4; ++j) {
+            PSMTXMultVec(*matrix, p, q);
+            ++q;
+            ++p;
+        }
+        out += 4;
+        src += 4;
+        ++matrix;
     }
 }
 static inline void FillFaceUV(float *uv, const float *rect) {
     float mid = 0.5f * (rect[3] - rect[1]) + rect[1];
-    uv[0]=rect[0]; uv[1]=mid; uv[2]=rect[2]; uv[3]=mid;
-    uv[4]=rect[2]; uv[5]=rect[1]; uv[6]=rect[0]; uv[7]=rect[1];
-    uv[8]=rect[0]; uv[9]=rect[3]; uv[10]=rect[2]; uv[11]=rect[3];
-    uv[12]=rect[2]; uv[13]=mid; uv[14]=rect[0]; uv[15]=mid;
+    uv[0] = rect[0];
+    uv[1] = mid;
+    uv[2] = rect[2];
+    uv[3] = mid;
+    uv[4] = rect[2];
+    uv[5] = rect[1];
+    uv[6] = rect[0];
+    uv[7] = rect[1];
+    uv[8] = rect[0];
+    uv[9] = rect[3];
+    uv[10] = rect[2];
+    uv[11] = rect[3];
+    uv[12] = rect[2];
+    uv[13] = mid;
+    uv[14] = rect[0];
+    uv[15] = mid;
 }
 
 static inline void FillFaceUVExpanded(float *uv, const float *rect) {
     float bottom, left, right, top, factor, mid, difference;
-    top=rect[1]; bottom=rect[3]; left=rect[0];
-    difference=bottom-top;
-    factor=0.5f;
-    mid=factor*difference+top;
-    right=rect[2];
-    uv[0]=left; uv[1]=mid; uv[2]=right; uv[3]=mid;
-    uv[4]=right; uv[5]=top; uv[6]=left; uv[7]=top;
-    uv[8]=left; uv[9]=bottom; uv[10]=right; uv[11]=bottom;
-    uv[12]=right; uv[13]=mid; uv[14]=left; uv[15]=mid;
+    top = rect[1];
+    bottom = rect[3];
+    left = rect[0];
+    difference = bottom - top;
+    factor = 0.5f;
+    mid = factor * difference + top;
+    right = rect[2];
+    uv[0] = left;
+    uv[1] = mid;
+    uv[2] = right;
+    uv[3] = mid;
+    uv[4] = right;
+    uv[5] = top;
+    uv[6] = left;
+    uv[7] = top;
+    uv[8] = left;
+    uv[9] = bottom;
+    uv[10] = right;
+    uv[11] = bottom;
+    uv[12] = right;
+    uv[13] = mid;
+    uv[14] = left;
+    uv[15] = mid;
 }
 
 static inline void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offset) {
     float bottom, left, mid, top, factor, right, difference;
-    top=rect[1]; bottom=rect[3]; left=rect[0];
-    difference=bottom-top;
-    factor=0.5f;
-    mid=factor*difference+top;
-    right=rect[2];
-    uv[0]=left; uv[1]=mid; uv[2]=right; uv[3]=mid;
-    uv[4]=right; uv[5]=top; uv[6]=left; uv[7]=top;
-    uv[8]=left; uv[9]=bottom; uv[10]=right; uv[11]=bottom;
-    uv[12]=right; uv[13]=mid; uv[14]=left; uv[15]=mid;
-    offset->x+=offset->x; offset->z+=offset->z;
+    top = rect[1];
+    bottom = rect[3];
+    left = rect[0];
+    difference = bottom - top;
+    factor = 0.5f;
+    mid = factor * difference + top;
+    right = rect[2];
+    uv[0] = left;
+    uv[1] = mid;
+    uv[2] = right;
+    uv[3] = mid;
+    uv[4] = right;
+    uv[5] = top;
+    uv[6] = left;
+    uv[7] = top;
+    uv[8] = left;
+    uv[9] = bottom;
+    uv[10] = right;
+    uv[11] = bottom;
+    uv[12] = right;
+    uv[13] = mid;
+    uv[14] = left;
+    uv[15] = mid;
+    offset->x += offset->x;
+    offset->z += offset->z;
 }
 
 static inline void FillTopFaceUV(float *uv, const float *rect) {
     float top, left, right, bottom;
-    left=rect[0]; bottom=rect[3]; right=rect[2]; top=rect[1];
-    uv[0]=left; uv[1]=bottom; uv[2]=right; uv[3]=bottom;
-    uv[4]=right; uv[5]=top; uv[6]=left; uv[7]=top;
+    left = rect[0];
+    bottom = rect[3];
+    right = rect[2];
+    top = rect[1];
+    uv[0] = left;
+    uv[1] = bottom;
+    uv[2] = right;
+    uv[3] = bottom;
+    uv[4] = right;
+    uv[5] = top;
+    uv[6] = left;
+    uv[7] = top;
 }
 
 static inline void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
-    GXBegin(GX_QUADS,GX_VTXFMT0,4);
-    float z, x; x=offset->x; z=offset->z;
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    float z, x;
+    x = offset->x;
+    z = offset->z;
     float f;
-    for (int k=0;k<4;++k) {
-        f = x + p[k].x; FIFO.f32=f;
-        f = p[k].y; FIFO.f32=f;
-        f = z + p[k].z; FIFO.f32=f;
-        FIFO.u32=color;
-        f = uv[k*2]; FIFO.f32=f;
-        f = uv[k*2+1]; FIFO.f32=f;
+    for (int k = 0; k < 4; ++k) {
+        f = x + p[k].x;
+        FIFO.f32 = f;
+        f = p[k].y;
+        FIFO.f32 = f;
+        f = z + p[k].z;
+        FIFO.f32 = f;
+        FIFO.u32 = color;
+        f = uv[k * 2];
+        FIFO.f32 = f;
+        f = uv[k * 2 + 1];
+        FIFO.f32 = f;
     }
 }
 static inline void DrawFaceQuadCached(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
-    DrawFaceQuad(p,uv,offset,color);
+    DrawFaceQuad(p, uv, offset, color);
 }
 static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
-    GXBegin(GX_QUADS,GX_VTXFMT0,4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float f;
-    for (int k=0;k<4;++k) {
-        f = p[k].x; FIFO.f32=f;
-        f = p[k].y; FIFO.f32=f;
-        f = p[k].z; FIFO.f32=f;
-        FIFO.u32=color;
-        f = uv[k*2]; FIFO.f32=f;
-        f = uv[k*2+1]; FIFO.f32=f;
+    for (int k = 0; k < 4; ++k) {
+        f = p[k].x;
+        FIFO.f32 = f;
+        f = p[k].y;
+        FIFO.f32 = f;
+        f = p[k].z;
+        FIFO.f32 = f;
+        FIFO.u32 = color;
+        f = uv[k * 2];
+        FIFO.f32 = f;
+        f = uv[k * 2 + 1];
+        FIFO.f32 = f;
     }
 }
 
 static inline void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
-    for (i=0;i<2;++i) { DrawFaceQuadPlain(draw,tex,offset,0xffffffff); tex+=8; draw+=4; }
+    for (i = 0; i < 2; ++i) {
+        DrawFaceQuadPlain(draw, tex, offset, 0xffffffff);
+        tex += 8;
+        draw += 4;
+    }
 }
 static inline void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
-    for (i=0;i<2;++i) { DrawFaceQuad(draw,tex,offset,0xffffffff); tex+=8; draw+=4; }
+    for (i = 0; i < 2; ++i) {
+        DrawFaceQuad(draw, tex, offset, 0xffffffff);
+        tex += 8;
+        draw += 4;
+    }
 }
 /* A matrix by its rows. The class is assumed: built by value from the local
  * `source`, it keeps that a variable of its own, the one neighbour more that
@@ -1051,38 +1142,50 @@ struct FaceMtxRef {
     float (*rows)[4];
     FaceMtxRef(float (*matrix)[4]) : rows(matrix) {}
 };
-static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase, FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
+static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase,
+                                     FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
     int j;
     int i;
-    FaceDrawVec *dstRow=vertexBase;
+    FaceDrawVec *dstRow = vertexBase;
     int matrixOffset;
-    for (i=0, matrixOffset=0;i<2;++i) {
-        float (*source)[4]=((clEFacePolyEffect *)((char *)self->effect+matrixOffset))->mtx[0];
-        PSMTXCopy(FaceMtxRef(source).rows,copy);
+    for (i = 0, matrixOffset = 0; i < 2; ++i) {
+        float(*source)[4] = ((clEFacePolyEffect *)((char *)self->effect + matrixOffset))->mtx[0];
+        PSMTXCopy(FaceMtxRef(source).rows, copy);
         Vec3c localOffset(self->effect->riseOffset);
-        copy[0][3]+=localOffset.x; copy[1][3]+=localOffset.y; copy[2][3]+=localOffset.z;
-        PSMTXConcat(scale,copy,temporary);
-        PSMTXConcat(translation,temporary,temporary);
+        copy[0][3] += localOffset.x;
+        copy[1][3] += localOffset.y;
+        copy[2][3] += localOffset.z;
+        PSMTXConcat(scale, copy, temporary);
+        PSMTXConcat(translation, temporary, temporary);
         const FaceDrawVec *p;
         FaceDrawVec *q;
-        q=dstRow; p=alternateBase;
-        for (j=0;j<4;++j) { PSMTXMultVec(temporary,p,q); ++q; ++p; }
-        matrixOffset+=sizeof(FaceMtx); dstRow+=4; alternateBase+=4;
+        q = dstRow;
+        p = alternateBase;
+        for (j = 0; j < 4; ++j) {
+            PSMTXMultVec(temporary, p, q);
+            ++q;
+            ++p;
+        }
+        matrixOffset += sizeof(FaceMtx);
+        dstRow += 4;
+        alternateBase += 4;
     }
 }
 static inline void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
-    for (int i=0;i<2;++i) { DrawFaceQuadCached(vertexBase,uvBase,offset,color); uvBase+=8; vertexBase+=4; }
+    for (int i = 0; i < 2; ++i) {
+        DrawFaceQuadCached(vertexBase, uvBase, offset, color);
+        uvBase += 8;
+        vertexBase += 4;
+    }
 }
-void clEFacePoly::Draw() {
-    DrawPoly();
-}
+void clEFacePoly::Draw() { DrawPoly(); }
 
 /* The quad writers are loops over the four vertices, unrolled by the compiler,
  * with one float for every value written.
  * fakematch (register allocation): `kind` is set to 0 and the mode is added
  * to it. No instruction comes of it, but the value then sits in a register
  * numbered after the other locals and gets r27; natural:
- * `kind=this->effect->mode;` (r18, 13 lines). An index of 0 into a local
+ * `kind=effect->mode;` (r18, 13 lines). An index of 0 into a local
  * array does the same. Until 12-26 the function was built with opt_lifetimes
  * off, which kept `kind` one variable for both uses (423 lines without). */
 void clEFacePoly::DrawPoly() {
@@ -1092,112 +1195,150 @@ void clEFacePoly::DrawPoly() {
     FaceMtx copy;
     float rect[4];
     FaceDrawVec offset, eye;
-    if (!this->kart) return;
+    if (!kart) {
+        return;
+    }
     if (this->scale <= 0.0f) {
-        if (this->effect->mode == 0) {
-            if (++this->timer >= 160) this->effect->done=1;
-        } else if (this->effect->mode == 1) {
-            if (++this->timer >= 360) this->effect->done=1;
+        if (effect->mode == 0) {
+            if (++timer >= 160) {
+                effect->done = 1;
+            }
+        } else if (effect->mode == 1) {
+            if (++timer >= 360) {
+                effect->done = 1;
+            }
         }
         return;
     }
-    GXSetCullMode(GX_CULL_NONE); GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS,GX_DIRECT); GXSetVtxAttrFmt(GX_VTXFMT0,GX_VA_POS,GX_POS_XYZ,GX_F32,0);
-    GXSetVtxDesc(GX_VA_CLR0,GX_DIRECT); GXSetVtxAttrFmt(GX_VTXFMT0,GX_VA_CLR0,GX_CLR_RGB,GX_RGBA8,0);
-    GXSetVtxDesc(GX_VA_TEX0,GX_DIRECT); GXSetVtxAttrFmt(GX_VTXFMT0,GX_VA_TEX0,GX_TEX_ST,GX_F32,0);
-    GXSetNumChans(1); GXSetChanCtrl(GX_COLOR0A0,0,GX_SRC_VTX,GX_SRC_VTX,0,GX_DF_NONE,GX_AF_NONE);
-    GXSetNumTevStages(1); GXSetBlendMode(GX_BM_BLEND,GX_BL_SRCALPHA,GX_BL_INVSRCALPHA,GX_LO_CLEAR);
-    GXSetTevOrder(GX_TEVSTAGE0,GX_TEXCOORD0,GX_TEXMAP0,GX_COLOR0A0); GXSetTevOp(GX_TEVSTAGE0,GX_MODULATE);
-    GXSetNumTexGens(1); GXSetTexCoordGen2(GX_TEXCOORD0,GX_TG_MTX2x4,GX_TG_TEX0,GX_IDENTITY,0,GX_PTIDENTITY);
+    GXSetCullMode(GX_CULL_NONE);
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGB, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetNumTevStages(1);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetCurrentMtx(GX_PNMTX0);
-    HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj,view);
-    GXLoadPosMtxImm(view,GX_PNMTX0);
-    PSMTXScale(scale,this->scale*g_faceIconScaleX,this->scale*g_faceIconScaleY,this->scale);
-    PSMTXTrans(translation,this->pos.x,this->pos.y,this->pos.z);
-    PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()),projection);
-    projection[2][3]=0.0f; projection[1][3]=0.0f; projection[0][3]=0.0f;
-    PSMTXConcat(projection,scale,scale);
-    PSMTXConcat(scale,this->effect->mtx[0],world[0]);
-    PSMTXConcat(translation,world[0],world[0]);
-    PSMTXConcat(scale,this->effect->mtx[1],world[1]);
-    PSMTXConcat(translation,world[1],world[1]);
-    offset.z=0.0f; offset.y=0.0f; offset.x=0.0f;
-    clCamera *scene=GetCourseScene3D();
+    HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj, view);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
+    PSMTXScale(scale, this->scale * g_faceIconScaleX, this->scale * g_faceIconScaleY, this->scale);
+    PSMTXTrans(translation, pos.x, pos.y, pos.z);
+    PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()), projection);
+    projection[2][3] = 0.0f;
+    projection[1][3] = 0.0f;
+    projection[0][3] = 0.0f;
+    PSMTXConcat(projection, scale, scale);
+    PSMTXConcat(scale, effect->mtx[0], world[0]);
+    PSMTXConcat(translation, world[0], world[0]);
+    PSMTXConcat(scale, effect->mtx[1], world[1]);
+    PSMTXConcat(translation, world[1], world[1]);
+    offset.z = 0.0f;
+    offset.y = 0.0f;
+    offset.x = 0.0f;
+    clCamera *scene = GetCourseScene3D();
     if (scene) {
-        CObj_GetEyePosition(scene,&eye);
-        offset.x=eye.x-this->pos.x; offset.z=eye.z-this->pos.z;
-        Vec3_Normalize(&offset,&offset);
-        offset.x*=0.1f; offset.z*=0.1f;
+        CObj_GetEyePosition(scene, &eye);
+        offset.x = eye.x - pos.x;
+        offset.z = eye.z - pos.z;
+        Vec3_Normalize(&offset, &offset);
+        offset.x *= 0.1f;
+        offset.z *= 0.1f;
     }
-    if (this->left>0) {
-        FaceDrawVec *draw=vertices;
+    if (left > 0) {
+        FaceDrawVec *draw = vertices;
         int i, j, quad;
-        TransformQuads(draw,sQuadNormal,world,i,j);
-        if (!Resource_LoadTexUV(this->left,rect,0)) {
-            DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d",0x5e2);
-            HSD_StateInvalidate(0x7e); return;
+        TransformQuads(draw, sQuadNormal, world, i, j);
+        if (!Resource_LoadTexUV(left, rect, 0)) {
+            DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d", 0x5e2);
+            HSD_StateInvalidate(0x7e);
+            return;
         }
-        FillFaceUV(uv,rect);
-        DrawPlainQuads(draw,uv,&offset,quad);
+        FillFaceUV(uv, rect);
+        DrawPlainQuads(draw, uv, &offset, quad);
     }
-    if (this->right>0) {
-        FaceDrawVec *draw=vertices;
+    if (right > 0) {
+        FaceDrawVec *draw = vertices;
         int i, j, quad;
-        TransformQuads(draw,sQuadRight,world,i,j);
-        Resource_LoadTexUV(this->right,rect,0);
-        FillFaceUV(uv,rect);
-        DrawQuads(draw,uv,&offset,quad);
+        TransformQuads(draw, sQuadRight, world, i, j);
+        Resource_LoadTexUV(right, rect, 0);
+        FillFaceUV(uv, rect);
+        DrawQuads(draw, uv, &offset, quad);
     }
-    FaceDrawVec *vertexBase=vertices;
+    FaceDrawVec *vertexBase = vertices;
     float *uvBase;
-    const FaceDrawVec *alternateBase=sQuadWide;
-    BuildFaceQuads(this,vertexBase,alternateBase,world);
-    Resource_LoadTexUV(this->face,rect,0);
-    uvBase=uv;
-    FillDisplacedFaceUV(uvBase,rect,&offset);
+    const FaceDrawVec *alternateBase = sQuadWide;
+    BuildFaceQuads(this, vertexBase, alternateBase, world);
+    Resource_LoadTexUV(face, rect, 0);
+    uvBase = uv;
+    FillDisplacedFaceUV(uvBase, rect, &offset);
     {
-        FaceDrawVec *draw=vertexBase;
-        float *tex=uvBase;
-        for (int i=0;i<2;++i) { DrawFaceQuad(draw,tex,&offset,0xffffffff); tex+=8; draw+=4; }
-    }
-    if (this->kart->rank==0) {
-        FaceDrawVec *q=vertexBase;
-        const FaceDrawVec *p=sQuadTop;
-        for (int i=0;i<4;++i) { PSMTXMultVec(world[0],p,q); ++q; ++p; }
-        Resource_LoadTexUV(sFaceSprites[9],rect,0);
-        FillTopFaceUV(uvBase,rect);
-        offset.x+=offset.x; offset.z+=offset.z;
-        DrawFaceQuad(vertexBase,uvBase,&offset,0xffffffff);
-    }
-    int kind=this->effect->anim;
-    if (kind!=-1) {
-        BuildOverlayQuads(this,vertexBase,alternateBase,scale,translation,temporary,copy);
-        Resource_LoadTexUV(sFaceSprites[kind],rect,0);
-        offset.x+=offset.x; offset.z+=offset.z;
-        FillFaceUVExpanded(uvBase,rect);
-        unsigned int color=0xffffff00;
-        color=(color&~0xff)|((int)(255.0f*this->effect->alpha)&0xff);
-        DrawCachedQuads(vertexBase,uvBase,&offset,color);
-    }
-    HSD_StateInvalidate(0x7e); GXSetCullMode(GX_CULL_BACK);
-    kind=0;
-    kind+=this->effect->mode;
-    if (kind!=-1) {
-        float frame=++this->timer;
-        if (kind==0) frame+=360.0f;
-        PSMTXConcat(projection,this->effect->mtxC,temporary);
-        PSMTXConcat(translation,temporary,temporary);
-        this->models[kind]->SetAnimBinding(temporary, 0);
-        this->models[kind]->SetAnimFrame(frame);
-        if (kind==0) {
-            clNormal3D_Exec(this->models[kind]);
-            if (this->timer>=160) this->effect->done=1;
-        } else if (kind==1) {
-            clNormal3D_Exec(this->models[kind]);
-            if (this->timer>=360) this->effect->done=1;
+        FaceDrawVec *draw = vertexBase;
+        float *tex = uvBase;
+        for (int i = 0; i < 2; ++i) {
+            DrawFaceQuad(draw, tex, &offset, 0xffffffff);
+            tex += 8;
+            draw += 4;
         }
-        Object_DriveAnimMatrix(this->models[kind]);
-        Object_RenderJObjTree(this->models[kind],7);
+    }
+    if (kart->rank == 0) {
+        FaceDrawVec *q = vertexBase;
+        const FaceDrawVec *p = sQuadTop;
+        for (int i = 0; i < 4; ++i) {
+            PSMTXMultVec(world[0], p, q);
+            ++q;
+            ++p;
+        }
+        Resource_LoadTexUV(sFaceSprites[9], rect, 0);
+        FillTopFaceUV(uvBase, rect);
+        offset.x += offset.x;
+        offset.z += offset.z;
+        DrawFaceQuad(vertexBase, uvBase, &offset, 0xffffffff);
+    }
+    int kind = effect->anim;
+    if (kind != -1) {
+        BuildOverlayQuads(this, vertexBase, alternateBase, scale, translation, temporary, copy);
+        Resource_LoadTexUV(sFaceSprites[kind], rect, 0);
+        offset.x += offset.x;
+        offset.z += offset.z;
+        FillFaceUVExpanded(uvBase, rect);
+        unsigned int color = 0xffffff00;
+        color = (color & ~0xff) | ((int)(255.0f * effect->alpha) & 0xff);
+        DrawCachedQuads(vertexBase, uvBase, &offset, color);
+    }
+    HSD_StateInvalidate(0x7e);
+    GXSetCullMode(GX_CULL_BACK);
+    kind = 0;
+    kind += effect->mode;
+    if (kind != -1) {
+        float frame = ++timer;
+        if (kind == 0) {
+            frame += 360.0f;
+        }
+        PSMTXConcat(projection, effect->mtxC, temporary);
+        PSMTXConcat(translation, temporary, temporary);
+        models[kind]->SetAnimBinding(temporary, 0);
+        models[kind]->SetAnimFrame(frame);
+        if (kind == 0) {
+            clNormal3D_Exec(models[kind]);
+            if (timer >= 160) {
+                effect->done = 1;
+            }
+        } else if (kind == 1) {
+            clNormal3D_Exec(models[kind]);
+            if (timer >= 360) {
+                effect->done = 1;
+            }
+        }
+        Object_DriveAnimMatrix(models[kind]);
+        Object_RenderJObjTree(models[kind], 7);
     }
 }
 
@@ -1207,9 +1348,7 @@ void clEFacePoly::DrawPoly() {
  * The real body is unknown; it follows the draw function in the source
  * (its string precedes the draw function's).
  */
-static void ReportLoadErrors(int line) {
-    OSReport("Can't Load File!! - EnmyFaceEffect.cpp,&d\n", line);
-}
+static void ReportLoadErrors(int line) { OSReport("Can't Load File!! - EnmyFaceEffect.cpp,&d\n", line); }
 
 /* clEFacePoly::Trigger (0x8022BF2C): start the item reaction on the face
  * polygon and reset both models. Last in the source, first in the text. */

@@ -255,9 +255,7 @@ void clObjCollChecker::Update() {
     }
 }
 
-void clObjCollChecker::Add(CollisionObject *obj, int list) {
-    lists[list].push_back(obj);
-}
+void clObjCollChecker::Add(CollisionObject *obj, int list) { lists[list].push_back(obj); }
 
 clObjCollChecker::~clObjCollChecker() {}
 
@@ -270,10 +268,10 @@ static inline void SetVector(Vec *dst, float x, float y, float z) {
 }
 
 void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
-    this->type = 1;
-    this->half.x = hx;
-    this->half.y = hy;
-    this->half.z = hz;
+    type = 1;
+    half.x = hx;
+    half.y = hy;
+    half.z = hz;
     float x = pos->x, y = pos->y, z = pos->z;
     this->pos.x = x;
     this->pos.y = y;
@@ -282,10 +280,10 @@ void CollisionObject::SetBox(const Vec *pos, const Vec *rot, float hx, float hy,
 }
 
 void CollisionObject::SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, float hy, float hz) {
-    this->type = 1;
-    this->half.x = hx;
-    this->half.y = hy;
-    this->half.z = hz;
+    type = 1;
+    half.x = hx;
+    half.y = hy;
+    half.z = hz;
     this->pos = *pos;
     SetVector(&this->rot, rot->x, rot->y, rot->z);
 }

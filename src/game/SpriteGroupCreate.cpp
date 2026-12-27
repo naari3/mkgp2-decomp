@@ -20,8 +20,7 @@ static inline void SetPosition(Sprite *self, float x, float y) {
     self->y = y;
 }
 
-extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource,
-                            int enabled, float x, float y) {
+extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resource, int enabled, float x, float y) {
     if (!*self) {
         *self = new Sprite(resource->id, 1, 0);
         SetPosition(*self, x, y);
@@ -30,37 +29,15 @@ extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resourc
 }
 
 extern "C" {
-/*
- * IsCardValid @ 0x8023F65C (size 0xB8).
- *
- * Validates the local PCB's card slot state. Returns 1 if the card is OK to
- * proceed, 0 if validation fails. Reads a small status block at
- * g_backupData (offsets 0x20/0x21/0x23/0x24) and consults
- * PcbSlot_GetSceneByIndex(0) / PcbSlot_GetByIndex(0) for further checks.
- *
- * Behaviour (per Ghidra / disasm):
- *   - state = (signed char)p[0x20];
- *   - if (state == 2) return 0;          // disabled
- *   - if (state == 1) {                   // normal card path
- *         if (p->cardRw == 0) return 0;
- *         if (p->cardRwAvailable == 0) return 0;
- *         if (p[0x21] != 1 &&
- *             PcbSlot_GetSceneByIndex(0) > 0 &&
- *             PcbSlot_GetSceneByIndex(0) < 0x35 &&
- *             ((PcbSlot_GetByIndex(0)[3] >> 4) & 1) == 0) {
- *             return 0;
- *         }
- *     }
- *   - return 1;
- *
- * Note: PcbSlot_GetSceneByIndex(0) is called twice in the && chain -- target asm
- * has two separate `bl` instructions in sequence, no value caching.
- */
-
 #include "game/types/BackupData.h"
-
 #include "game/PCBCheck.h"
+#include "game/types/PcbLinkSlot.h"
 
+/*
+ * IsCardValid @ 0x8023F65C: whether the card can be used now (1) or not (0),
+ * from the saved settings and the local cabinet's link status.
+ * PcbSlot_GetSceneByIndex(0) is called twice in the && chain, as in the binary.
+ */
 unsigned int IsCardValid(void) {
     BackupData *p = &g_backupData;
     int state = p->region;
@@ -75,10 +52,8 @@ unsigned int IsCardValid(void) {
         if (p->cardRwAvailable == 0) {
             return 0;
         }
-        if (p->cabinet != 1 &&
-            (int)PcbSlot_GetSceneByIndex(0) > 0 &&
-            (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
-            ((((unsigned char *)PcbSlot_GetByIndex(0))[3] >> 4) & 1) == 0) {
+        if (p->cabinet != 1 && (int)PcbSlot_GetSceneByIndex(0) > 0 && (int)PcbSlot_GetSceneByIndex(0) < 0x35 &&
+            PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw == 0) {
             return 0;
         }
     }
@@ -87,8 +62,11 @@ unsigned int IsCardValid(void) {
 }
 
 /* Local PCB status bit, with the saved status as the offline fallback. */
-#include "game/types/BackupData.h"
 extern "C" unsigned int VsBonus_IsEnabled(void) {
-    if (PcbSlot_IsReadyByIndex(0)) { unsigned int bit = ((unsigned char *)PcbSlot_GetByIndex(0))[3] & 1; return (0U - bit | bit) >> 31; }
-    else return g_backupData.vsBonus;
+    if (PcbSlot_IsReadyByIndex(0)) {
+        unsigned int bit = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus;
+        return (0U - bit | bit) >> 31; /* bit != 0 */
+    } else {
+        return g_backupData.vsBonus;
+    }
 }

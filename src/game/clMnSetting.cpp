@@ -7,7 +7,7 @@ typedef unsigned char u8;
 #include "game/clYokome.h"
 extern "C" {
 #include "game/CupRoundTable.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
+/* MSL <wchar.h>, which game units do not see; declared with the types this unit passes. */
 void wcsncpy(void *, const void *, int);
 #include "game/MenuInput.h"
 }
@@ -55,41 +55,69 @@ void clMnCardInfo::Init() {
     x8 = 0;
     xc = 0;
     for (i = 0; i < 6; i++) {
-        a1[i] = 0; b1[i] = 0;
-        a2[i] = 0; b2[i] = 0;
-        a3[i] = 0; b3[i] = 0;
-        a4[i] = 0; b4[i] = 0;
+        a1[i] = 0;
+        b1[i] = 0;
+        a2[i] = 0;
+        b2[i] = 0;
+        a3[i] = 0;
+        b3[i] = 0;
+        a4[i] = 0;
+        b4[i] = 0;
         for (j = 0; j < 4; j++) {
-            c1[i][j] = 0; d1[i][j] = 0;
-            c2[i][j] = 0; d2[i][j] = 0;
-            c3[i][j] = 0; d3[i][j] = 0;
-            c4[i][j] = 0; d4[i][j] = 0;
+            c1[i][j] = 0;
+            d1[i][j] = 0;
+            c2[i][j] = 0;
+            d2[i][j] = 0;
+            c3[i][j] = 0;
+            d3[i][j] = 0;
+            c4[i][j] = 0;
+            d4[i][j] = 0;
         }
         for (j = 0; j < 4; j++) {
-            f1[i][j] = 0; f4[i][j] = 0;
+            f1[i][j] = 0;
+            f4[i][j] = 0;
         }
     }
     for (int k = 0; k < 6; k++) {
         i = k;
-        a1[i] = 1; a2[i] = 1; a3[i] = 1; a4[i] = 1;
+        a1[i] = 1;
+        a2[i] = 1;
+        a3[i] = 1;
+        a4[i] = 1;
         if (ServiceEnable_Get() && !ServiceValue_Get()) {
-            c1[i][0] = 1; c2[i][0] = 1; c3[i][0] = 1; c4[i][0] = 1;
+            c1[i][0] = 1;
+            c2[i][0] = 1;
+            c3[i][0] = 1;
+            c4[i][0] = 1;
         } else {
-            c1[i][0] = 1; c1[i][1] = 1;
-            c2[i][0] = 1; c2[i][1] = 1;
-            c3[i][0] = 1; c3[i][1] = 1;
-            c4[i][0] = 1; c4[i][1] = 1;
+            c1[i][0] = 1;
+            c1[i][1] = 1;
+            c2[i][0] = 1;
+            c2[i][1] = 1;
+            c3[i][0] = 1;
+            c3[i][1] = 1;
+            c4[i][0] = 1;
+            c4[i][1] = 1;
         }
     }
     for (i = 0; i < 6; i++) {
         e1[i] = 1;
-        for (j = 0; j < 4; j++) f1[i][j] = 1;
+        for (j = 0; j < 4; j++) {
+            f1[i][j] = 1;
+        }
     }
     if (ServiceEnable_Get() && !ServiceValue_Get()) {
-        a1[5] = 0; a2[5] = 0; a3[5] = 0; a4[5] = 0;
+        a1[5] = 0;
+        a2[5] = 0;
+        a3[5] = 0;
+        a4[5] = 0;
     }
-    for (i = 0; i < 6; i++) x134[i] = 0;
-    for (i = 0; i < 6; i++) name[i] = 0;
+    for (i = 0; i < 6; i++) {
+        x134[i] = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        name[i] = 0;
+    }
     chara = 0;
 }
 void clMnCardInfo::IncCardCheckCount() {
@@ -99,7 +127,11 @@ void clMnCardInfo::IncCardCheckCount() {
 }
 void clMnCardInfo::Reset() {}
 void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, name, 5); }
-clMnSetting::~clMnSetting() { JobRunner_Destroy(); CupRoundTable_Destroy(); DebugPrintf("clMnSetting _dt\n"); }
+clMnSetting::~clMnSetting() {
+    JobRunner_Destroy();
+    CupRoundTable_Destroy();
+    DebugPrintf("clMnSetting _dt\n");
+}
 extern "C" clMnSetting *clMnSetting_GetInstance(void) {
     if (g_mnSetting == 0) {
         g_mnSetting = new clMnSetting;

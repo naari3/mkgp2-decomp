@@ -111,9 +111,8 @@ struct GaugeMark {
 #include "game/types/clTimDisp.h"
 
 clTimDisp::clTimDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter(0.0f)),
-      digitScale(new clFloatCounter(0.0f)), iconScale(new clFloatCounter(0.0f)),
-      value(0.0f), mark(0) {
+    : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter(0.0f)), digitScale(new clFloatCounter(0.0f)),
+      iconScale(new clFloatCounter(0.0f)), value(0.0f), mark(0) {
     int i;
     PreloadResource(0xB29);
     PreloadResource(0xB34);
@@ -141,9 +140,7 @@ clTimDisp::~clTimDisp() {
     delete mark;
 }
 
-extern "C" clTimDisp *clTimDisp_Create(int layer) {
-    return new clTimDisp(layer);
-}
+extern "C" clTimDisp *clTimDisp_Create(int layer) { return new clTimDisp(layer); }
 
 void clTimDisp::SetValue(float v) {
     if (v > 999.0f) {
@@ -299,8 +296,7 @@ void clTimDisp::Update() {
     }
 }
 
-void clTimDisp::Draw() {
-}
+void clTimDisp::Draw() {}
 
 void clTimDisp::SetDelay(int n) {
     if (state < STATE_SLIDE_OUT) {

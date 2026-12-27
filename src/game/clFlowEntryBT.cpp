@@ -1,6 +1,8 @@
 /*
- * 0x8020DAA0..0x8020E2D8: card cleaning flow. Waits for the peers, then lets
- * the operator open the cleaning dialog and runs the card cleaning command.
+ * 0x8020DAA0..0x8020E2D8: battle entry flow. Shows how many cabinets have
+ * joined and waits for the linked cabinets to sync; button 0x400 opens a
+ * dialog that leaves for a solo Grand Prix instead. While it waits it also
+ * runs the card reader's cleaning command when the service settings ask for it.
  */
 
 #include "game/ChoicePanelClass.h"
@@ -33,7 +35,6 @@ struct InputManager;
 }
 
 #include "game/types/clFlowEntryBT.h"
-#include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
 #include "game/clFlow.h"
 #include "game/clGame.h"
@@ -188,7 +189,7 @@ clFlowEntryBT::~clFlowEntryBT() {
         MenuInput_SetEnabled(0);
     }
     if (icon != 0) {
-        Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], 0x1B18);
+        Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], 6936);
     }
     delete dialog;
     Sprite_Destroy(icon, 1);
@@ -210,7 +211,7 @@ clFlowEntryBT::clFlowEntryBT() {
     fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     cleaning = 1;
-    Sprite_SetAnimParam(icon, 0x1B18, g_entryBTPeerAnimIds[peerCount]);
+    Sprite_SetAnimParam(icon, 6936, g_entryBTPeerAnimIds[peerCount]);
     if (!ServiceEnable_Get() || ServiceValue_Get()) {
         cleaning = 0;
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
@@ -226,6 +227,6 @@ clFlowEntryBT::clFlowEntryBT() {
     if (cleaning) {
         card_send_cleaning_cmd_init();
     } else {
-        Sprite_SetAnimParam(icon, 0x1B21, 0x1B20);
+        Sprite_SetAnimParam(icon, 6945, 6944);
     }
 }

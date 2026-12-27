@@ -11,10 +11,11 @@
 
 int g_cardMode;
 
-
 static inline int SelectCardMode(RoundResult *cfg) {
     int mode = 1;
-    if (cfg->hasNext) mode = 2;
+    if (cfg->hasNext) {
+        mode = 2;
+    }
     return mode;
 }
 
@@ -73,13 +74,9 @@ clMnSystem::~clMnSystem() {
     g_pInputState = 0;
 }
 
-extern "C" clSceneInterface *clMnSystem_Create(void) {
-    return new clMnSystem;
-}
+extern "C" clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
 
-void clMnSystem::Destroy() {
-    delete this;
-}
+void clMnSystem::Destroy() { delete this; }
 
 void clMnSystem::Update() {
     if (MenuInput_Get()) {
@@ -262,13 +259,9 @@ clMnSystem01::~clMnSystem01() {
     ModelBank_Destroy();
 }
 
-extern "C" clMnSystem01 *clMnSystem01_Create(void) {
-    return new clMnSystem01;
-}
+extern "C" clMnSystem01 *clMnSystem01_Create(void) { return new clMnSystem01; }
 
-void clMnSystem01::Destroy() {
-    delete this;
-}
+void clMnSystem01::Destroy() { delete this; }
 
 void clMnSystem01::Update() {
     if (task != 0) {
@@ -303,9 +296,7 @@ void clMnSystem01::Draw() {
 
 #include "game/types/clMnSystem01Single.h"
 
-static inline void AddInitialTask(FlowSceneList *l) {
-    l->Add(clMnBackTask_Create(0), 2);
-}
+static inline void AddInitialTask(FlowSceneList *l) { l->Add(clMnBackTask_Create(0), 2); }
 
 clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);
@@ -341,13 +332,9 @@ clMnSystem01Single::~clMnSystem01Single() {
     clMnLabelManager_Free();
 }
 
-extern "C" clSceneInterface *clMnSystem01Single_Create(void) {
-    return new clMnSystem01Single;
-}
+extern "C" clSceneInterface *clMnSystem01Single_Create(void) { return new clMnSystem01Single; }
 
-void clMnSystem01Single::Destroy() {
-    delete this;
-}
+void clMnSystem01Single::Destroy() { delete this; }
 
 void clMnSystem01Single::OnTaskDone(int st) {
     if (task != 0) {
@@ -357,7 +344,8 @@ void clMnSystem01Single::OnTaskDone(int st) {
             state = 11;
             break;
         case 1:
-            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN) {
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID ||
+                Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN) {
                 state = 5;
             } else {
                 state = 2;
@@ -493,13 +481,9 @@ clMnSystem01Battle::~clMnSystem01Battle() {
     clMnLabelManager_Free();
 }
 
-extern "C" clSceneInterface *clMnSystem01Battle_Create(void) {
-    return new clMnSystem01Battle;
-}
+extern "C" clSceneInterface *clMnSystem01Battle_Create(void) { return new clMnSystem01Battle; }
 
-void clMnSystem01Battle::Destroy() {
-    delete this;
-}
+void clMnSystem01Battle::Destroy() { delete this; }
 
 void clMnSystem01Battle::OnTaskDone(int st) {
     if (task != 0) {
@@ -517,7 +501,8 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 1:
-            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID || Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN ||
+            if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID ||
+                Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN ||
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 state = 4;
             } else {

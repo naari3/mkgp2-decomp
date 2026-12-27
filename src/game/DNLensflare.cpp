@@ -39,13 +39,11 @@ clDNLensflare::~clDNLensflare() {
     }
 }
 
-
 void clDNLensflare::Update() {
     for (int i = 0; i < 4; i++) {
         flares[i]->Update();
     }
 }
-
 
 void clDNLensflare::Draw() {
     const float *m = KartDriver_GetKartRootMtx(g_playerRenderObj);

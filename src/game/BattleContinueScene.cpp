@@ -71,7 +71,6 @@ static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
 
-
 static inline bool IsNoCredit() {
     if (CreditMgr_GetPlayState(0) == 3) {
         return 1;
@@ -146,8 +145,8 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 /* Deferred generation: definitions in reverse target order. */
 
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
-    : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
-      unused38(0), waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
+    : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0), unused38(0),
+      waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
       prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new CourseBanner) {
     SetLocalPcbRole(5);
     cursor = 0;
@@ -185,13 +184,9 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
     }
 }
 
-extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) {
-    return new clRsContinueTaskBT(id);
-}
+extern "C" clRsContinueTaskBT *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
 
-void clRsContinueTaskBT::Finish() {
-    delete this;
-}
+void clRsContinueTaskBT::Finish() { delete this; }
 
 void clRsContinueTaskBT::Select() {
     InputState *in;

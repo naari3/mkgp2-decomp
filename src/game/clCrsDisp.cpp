@@ -3,9 +3,8 @@
 #include "game/types/PathManager.h"
 
 clCrsDisp::clCrsDisp(int unused, int layer_)
-    : state(STATE_WAIT), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f),
-      y(0.0f), rotation(0.0f), blink(new clIntCounter), slide(new clFloatCounter(0.0f)),
-      zoom(new clFloatCounter(0.0f)) {
+    : state(STATE_WAIT), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f), y(0.0f),
+      rotation(0.0f), blink(new clIntCounter), slide(new clFloatCounter(0.0f)), zoom(new clFloatCounter(0.0f)) {
     zoom->Set(1.0f, 1.0f, 1);
     order = new int[8];
     resId = 0xC0C;
@@ -117,13 +116,9 @@ clCrsDisp::~clCrsDisp() {
     }
 }
 
-extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) {
-    return new clCrsDisp(unused, layer);
-}
+extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrsDisp(unused, layer); }
 
-static inline bool IsDisplayPlayer(int playerId) {
-    return playerId == GetDisplayBufferIndex();
-}
+static inline bool IsDisplayPlayer(int playerId) { return playerId == GetDisplayBufferIndex(); }
 
 void clCrsDisp::SetPath(PathManager *pm) {
     if (pm == 0) {
@@ -402,8 +397,7 @@ void clCrsDisp::Update() {
     }
 }
 
-void clCrsDisp::Draw() {
-}
+void clCrsDisp::Draw() {}
 
 void clCrsDisp::Start(int n) {
     if (state < STATE_SLIDE_OUT) {

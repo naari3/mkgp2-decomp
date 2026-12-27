@@ -7,48 +7,73 @@
 #include "game/clFlow.h"
 #include "game/SceneRoleTransitions.h"
 clResultType02::clResultType02() {
-    state=RESULT_ACCOLADE;
+    state = RESULT_ACCOLADE;
     Enter(state);
 }
 clResultType02::~clResultType02() {}
 void clResultType02::Enter(unsigned int state) {
-    if (!this->child) {
+    if (!child) {
         RoundResult_GetInstance()->UpdateShowResult();
         switch (state) {
         case RESULT_ACCOLADE:
             ResultBgm_Ensure();
-            this->child=clCSSceneAccolade_Create(); break;
+            child = clCSSceneAccolade_Create();
+            break;
         case RESULT_COIN_MILAGE:
             g_flashFx->Show();
             ResultBgm_Ensure();
-            this->child=clCSSceneCoinMilage_Create(); break;
+            child = clCSSceneCoinMilage_Create();
+            break;
         case RESULT_CONTINUE:
             g_flashFx->Show();
             ResultBgm_Ensure();
-            this->child=clRsContinueBT_Create(); break;
+            child = clRsContinueBT_Create();
+            break;
         case RESULT_GAME_OVER:
-            if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);
-            RoundResult_Destroy(); this->child=new clGameOver; break;
-        default: this->child=0; break;
+            if (clStream_IsPlaying(BGM_SYS_SLT)) {
+                clStream_stop(BGM_SYS_SLT);
+            }
+            RoundResult_Destroy();
+            child = new clGameOver;
+            break;
+        default:
+            child = 0;
+            break;
         }
     }
 }
 void clResultType02::Leave(unsigned int state) {
-    if (this->child) {
+    if (child) {
         switch (state) {
-        case RESULT_ACCOLADE: this->state=RESULT_COIN_MILAGE; break;
-        case RESULT_COIN_MILAGE: this->state=RESULT_CONTINUE; g_flashFx->Hide(); break;
+        case RESULT_ACCOLADE:
+            this->state = RESULT_COIN_MILAGE;
+            break;
+        case RESULT_COIN_MILAGE:
+            this->state = RESULT_CONTINUE;
+            g_flashFx->Hide();
+            break;
         case RESULT_CONTINUE:
             g_flashFx->FadeOut();
             if (g_continueChosen) {
-                if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);
-                this->state=RESULT_NONE;
-            } else this->state=RESULT_GAME_OVER;
-            g_flashFx->FadeOut(); break;
+                if (clStream_IsPlaying(BGM_SYS_SLT)) {
+                    clStream_stop(BGM_SYS_SLT);
+                }
+                this->state = RESULT_NONE;
+            } else {
+                this->state = RESULT_GAME_OVER;
+            }
+            g_flashFx->FadeOut();
+            break;
         case RESULT_GAME_OVER:
-            g_continueChosen=0; g_continueAsBattleGuest=0; g_continueAfterGpClear=0;
-            this->state=RESULT_NONE; break;
+            g_continueChosen = 0;
+            g_continueAsBattleGuest = 0;
+            g_continueAfterGpClear = 0;
+            this->state = RESULT_NONE;
+            break;
         }
-        if (this->child) { this->child->Destroy(); this->child=0; }
+        if (child) {
+            child->Destroy();
+            child = 0;
+        }
     }
 }

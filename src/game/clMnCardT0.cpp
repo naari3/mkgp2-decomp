@@ -77,7 +77,6 @@ struct InputManager;
 #include "game/clMnCardT00.h"
 }
 
-
 void clMnCardT0::Finish() { delete this; }
 clMnCardT0::~clMnCardT0() {
     seq->KillAll();
@@ -138,9 +137,13 @@ void clMnCardT0::Start() {
 inline void clMnCardT0::Close() {
     clMnTaskManager_Kill(seq.get(), TASK_TIMER);
     clMnTaskInterface *p = seq->Find(TASK_PEDAL);
-    if (p) clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>(p));
+    if (p) {
+        clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>(p));
+    }
     p = seq->Find(TASK_HANDLE);
-    if (p) clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>(p));
+    if (p) {
+        clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>(p));
+    }
     MsgPopup_Close();
     state = STATE_CLOSING;
 }
@@ -148,33 +151,43 @@ inline void clMnCardT0::Close() {
 void clMnCardT0::Advance() {
 
     int mode;
-    clMnTaskInterface *p = this->seq->Find(TASK_READ);
-    if (p) this->result = dynamic_cast<clMnCardT00 *>(p)->cursor;
+    clMnTaskInterface *p = seq->Find(TASK_READ);
+    if (p) {
+        result = dynamic_cast<clMnCardT00 *>(p)->cursor;
+    }
     int n = 0;
-    if (p) n = dynamic_cast<clMnCardT00 *>(p)->timer;
-    clMnTaskInterface *o = this->seq->Find(TASK_TIMER);
-    if (o) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(o), n);
+    if (p) {
+        n = dynamic_cast<clMnCardT00 *>(p)->timer;
+    }
+    clMnTaskInterface *o = seq->Find(TASK_TIMER);
+    if (o) {
+        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(o), n);
+    }
     if (!p) {
         mode = clMnSetting_GetInstance()->mode;
-        if (this->result == 0) {
+        if (result == 0) {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-                if (mode == GAMEMODE_VS) this->state = STATE_CLOSE;
-                else {
-                    FlowSceneList *list = this->seq.get();
+                if (mode == GAMEMODE_VS) {
+                    state = STATE_CLOSE;
+                } else {
+                    FlowSceneList *list = seq.get();
                     list->Add(new clMnCardT02(0, TASK_RENEW), 0);
                     clMnLabel_Select(0x10);
-                    this->state = STATE_RENEW;
+                    state = STATE_RENEW;
                 }
-            } else this->state = STATE_CLOSE;
-        } else if (mode == GAMEMODE_VS) this->state = STATE_CLOSE;
-        else if (Sci2Card_GetReceiptTestFlag()) {
-            this->fade->Set(0, 0x78, 0x78);
+            } else {
+                state = STATE_CLOSE;
+            }
+        } else if (mode == GAMEMODE_VS) {
+            state = STATE_CLOSE;
+        } else if (Sci2Card_GetReceiptTestFlag()) {
+            fade->Set(0, 0x78, 0x78);
             MsgPopup_Open(POPUP_NO_NEW_CARDS);
-            this->state = STATE_NOTICE;
+            state = STATE_NOTICE;
         } else {
-            FlowSceneList *list = this->seq.get();
+            FlowSceneList *list = seq.get();
             list->Add((clMnTaskInterface *)clMnCardT01_Create(TASK_SAVE), 0);
-            this->state = STATE_SAVE;
+            state = STATE_SAVE;
             clMnLabel_Select(0x11);
         }
     }
@@ -185,55 +198,86 @@ void clMnCardT0::Update() {
     int saveTimer;
     clMnTaskInterface *saveTask;
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    switch (this->state) {
-    case STATE_OPEN: Start(); break;
+    switch (state) {
+    case STATE_OPEN:
+        Start();
+        break;
     case STATE_NOTICE:
-        if (input->IsPressed(g_mnProceedButtons[0])) ButtonLamp_SetMode(LAMP_OFF);
-        else ButtonLamp_SetMode(LAMP_ON);
-        this->fade->Step();
-        if (input->IsPressed(g_mnProceedButtons[0]) || this->fade->frame >= this->fade->duration) {
+        if (input->IsPressed(g_mnProceedButtons[0])) {
+            ButtonLamp_SetMode(LAMP_OFF);
+        } else {
+            ButtonLamp_SetMode(LAMP_ON);
+        }
+        fade->Step();
+        if (input->IsPressed(g_mnProceedButtons[0]) || fade->frame >= fade->duration) {
             MsgPopup_Close();
-            this->state = STATE_CLOSE;
+            state = STATE_CLOSE;
         }
         break;
     case STATE_FADE_IN:
-        this->fade->Step();
-        if (this->fade->frame >= this->fade->duration) {
-            this->fade->Set(0, 0, 1);
-            if (this->seq->Find(TASK_RENEW)) {
-                this->state = STATE_RENEW;
+        fade->Step();
+        if (fade->frame >= fade->duration) {
+            fade->Set(0, 0, 1);
+            if (seq->Find(TASK_RENEW)) {
+                state = STATE_RENEW;
                 clMnLabel_Select(0x10);
-            } else { this->state = STATE_READ; clMnLabel_Select(0x12); }
+            } else {
+                state = STATE_READ;
+                clMnLabel_Select(0x12);
+            }
         }
         break;
-    case STATE_READ: Advance(); break;
+    case STATE_READ:
+        Advance();
+        break;
     case STATE_SAVE: {
-        saveTask = this->seq->Find(TASK_SAVE);
-        if (saveTask) this->result = dynamic_cast<clMnCardT01 *>(saveTask)->cursor;
+        saveTask = seq->Find(TASK_SAVE);
+        if (saveTask) {
+            result = dynamic_cast<clMnCardT01 *>(saveTask)->cursor;
+        }
         saveTimer = 0;
-        if (saveTask) saveTimer = dynamic_cast<clMnCardT01 *>(saveTask)->timer;
-        clMnTaskInterface *q = this->seq->Find(TASK_TIMER);
-        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), saveTimer);
-        if (!saveTask) this->state = STATE_CLOSE;
+        if (saveTask) {
+            saveTimer = dynamic_cast<clMnCardT01 *>(saveTask)->timer;
+        }
+        clMnTaskInterface *q = seq->Find(TASK_TIMER);
+        if (q) {
+            clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), saveTimer);
+        }
+        if (!saveTask) {
+            state = STATE_CLOSE;
+        }
         break;
     }
     case STATE_RENEW: {
         int n;
-        clMnTaskInterface *p = this->seq->Find(TASK_RENEW);
-        if (p) this->result = dynamic_cast<clMnCardT02 *>(p)->cursor;
+        clMnTaskInterface *p = seq->Find(TASK_RENEW);
+        if (p) {
+            result = dynamic_cast<clMnCardT02 *>(p)->cursor;
+        }
         n = 0;
-        if (p) n = dynamic_cast<clMnCardT02 *>(p)->timer;
-        clMnTaskInterface *q = this->seq->Find(TASK_TIMER);
-        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), n);
-        if (!p) this->state = STATE_CLOSE;
+        if (p) {
+            n = dynamic_cast<clMnCardT02 *>(p)->timer;
+        }
+        clMnTaskInterface *q = seq->Find(TASK_TIMER);
+        if (q) {
+            clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), n);
+        }
+        if (!p) {
+            state = STATE_CLOSE;
+        }
         break;
     }
-    case STATE_CLOSE: Close(); break;
+    case STATE_CLOSE:
+        Close();
+        break;
     case STATE_CLOSING:
-        if (this->seq->Count() <= 0 && MsgPopup_GetCurrent() == -1) { this->finishState = 1; this->state = STATE_DONE; }
+        if (seq->Count() <= 0 && MsgPopup_GetCurrent() == -1) {
+            finishState = 1;
+            state = STATE_DONE;
+        }
         break;
     }
-    this->seq->Update();
+    seq->Update();
 }
 
 void clMnCardT0::Draw() { seq->Draw(); }
@@ -275,7 +319,9 @@ void clMnCard::Update() {
         if (p != 0) {
             step = dynamic_cast<clMnCardT0 *>(p)->result;
         }
-        if (seq->Count() <= 0) done = 1;
+        if (seq->Count() <= 0) {
+            done = 1;
+        }
         seq->Update();
         clMnYesNoManager_Update();
         clMnPopupManager_Update();

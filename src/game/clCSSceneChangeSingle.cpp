@@ -45,9 +45,7 @@ struct clCSSceneChangeSingle : clSceneInterface {
     void Draw();
 };
 
-extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) {
-    return new clCSSceneChangeSingle;
-}
+extern "C" clSceneInterface *clCSSceneChangeSingle_Create(void) { return new clCSSceneChangeSingle; }
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     state = STATE_INTRO;
     xc = 0.0f;
@@ -60,9 +58,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     }
 }
 
-void clCSSceneChangeSingle::Destroy() {
-    delete this;
-}
+void clCSSceneChangeSingle::Destroy() { delete this; }
 
 clCSSceneChangeSingle::~clCSSceneChangeSingle() {
     if (panel) {

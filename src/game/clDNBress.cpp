@@ -113,8 +113,14 @@ extern "C" {
  * again); the end points as Vec3f[2] with the rectangle as its own table
  * 252; start, end and rectangle as one struct 316; as one float array read
  * through a cast 348. */
-inline const Vec3f *BreathStart() { extern const Vec3f g_dnBressSpawnOrigin[]; return g_dnBressSpawnOrigin; }
-inline const Vec3f *BreathEnd() { extern const float g_dnBressSpawnEnd[]; return (const Vec3f *)g_dnBressSpawnEnd; }
+inline const Vec3f *BreathStart() {
+    extern const Vec3f g_dnBressSpawnOrigin[];
+    return g_dnBressSpawnOrigin;
+}
+inline const Vec3f *BreathEnd() {
+    extern const float g_dnBressSpawnEnd[];
+    return (const Vec3f *)g_dnBressSpawnEnd;
+}
 
 extern const int g_dnBressPhaseFrames[4][2] = {
     { 130, 60 },
@@ -345,7 +351,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.2f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;
+    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressStartColor;
     float a = 3.141592f * g_randTable48[randIdx] - 1.570796f;
     freeSlot->dvx = dir.x * LUT_Cosine(a);
     freeSlot->dvz = dir.z * LUT_Sine(a);
@@ -404,7 +410,7 @@ void clDNBress::SpawnFire1() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.3f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;
+    *(Vec3f *)freeSlot->c = *(const Vec3f *)g_dnBressStartColor;
     freeSlot->dvx = dir.x * g_randTable48[randIdx];
     if (++randIdx >= 48) {
         randIdx = 0;

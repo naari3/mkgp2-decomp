@@ -32,7 +32,9 @@ clRnkDisp::clRnkDisp(int layer_)
     }
 }
 clRnkDisp::~clRnkDisp() {
-    for (int i = 0; i < 2; ++i) SpriteHandle_Destroy(sprites[i]);
+    for (int i = 0; i < 2; ++i) {
+        SpriteHandle_Destroy(sprites[i]);
+    }
 }
 extern "C" clRnkDisp *clRnkDisp_Create(int layer) { return new clRnkDisp(layer); }
 void clRnkDisp::SetPosition(int newPosition) {
@@ -51,7 +53,9 @@ void clRnkDisp::SetPosition(int newPosition) {
 void clRnkDisp::Update() {
     switch (state) {
     case STATE_WAIT:
-        if (g_countdownPhase < 4) state = STATE_SLIDE_IN;
+        if (g_countdownPhase < 4) {
+            state = STATE_SLIDE_IN;
+        }
         return;
     case STATE_SLIDE_IN:
         offset = Tween_GetValue(fade.get());
@@ -68,7 +72,9 @@ void clRnkDisp::Update() {
         }
         break;
     case STATE_POP:
-        if (scale->Done() && 1.0f == Tween_GetValue(scale.get())) state = STATE_SHOWN;
+        if (scale->Done() && 1.0f == Tween_GetValue(scale.get())) {
+            state = STATE_SHOWN;
+        }
         break;
     case STATE_DELAY:
         if (--countdown == 0) {
@@ -100,9 +106,12 @@ void clRnkDisp::Update() {
             return;
         }
         break;
-    case STATE_HIDDEN: return;
-    default: return;
-    case STATE_SHOWN: break;
+    case STATE_HIDDEN:
+        return;
+    default:
+        return;
+    case STATE_SHOWN:
+        break;
     }
     if (id > 0) {
         id--;
@@ -138,24 +147,30 @@ void clRnkDisp::Update() {
     rotation->Step();
     if (scale->Done()) {
         float value = Tween_GetValue(scale.get());
-        if (1.2f == value)
+        if (1.2f == value) {
             Tween_Set(scale.get(), 4, 1.2f, 1.0f);
-        else if (1.0f == value)
+        } else if (1.0f == value) {
             Tween_Set(scale.get(), 1, 1.0f, 1.0f);
+        }
     }
     alpha->Step();
     if (alpha->Done()) {
         unsigned char value = (unsigned char)alpha->Value();
-        if (value == 255)
+        if (value == 255) {
             alpha->Set(255, 0, 2);
-        else if (value == 0)
+        } else if (value == 0) {
             alpha->Set(0, 0, 1);
+        }
     }
 }
 
 void clRnkDisp::Draw() {
-    if (state == STATE_HIDDEN) return;
+    if (state == STATE_HIDDEN) {
+        return;
+    }
 }
 void clRnkDisp::Finish() {
-    if (state < STATE_SPIN_OUT) id = 1;
+    if (state < STATE_SPIN_OUT) {
+        id = 1;
+    }
 }

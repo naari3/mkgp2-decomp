@@ -53,7 +53,8 @@ public:
 
 #include "game/types/clTimeupDisp.h"
 
-inline clTimeupDisp::clTimeupDisp(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), list(new clCTaskManager) {
+inline clTimeupDisp::clTimeupDisp(int layer_, int id_)
+    : clCTaskInterface(id_), layer(layer_), list(new clCTaskManager) {
     clCTaskManager *l = list.get();
     l->Add(new clTimeupTime(layer_, 0), 0);
 }
@@ -61,8 +62,7 @@ inline clTimeupDisp::clTimeupDisp(int layer_, int id_) : clCTaskInterface(id_), 
 /* Not inline: clTimeupInterface's key function, so its table, base list and
  * record are queued here, in front of clTimeupTime's. The default inliner
  * still expands it in ~clTimeupTime. */
-clTimeupInterface::~clTimeupInterface() {
-}
+clTimeupInterface::~clTimeupInterface() {}
 
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
     key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
@@ -87,9 +87,7 @@ clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_)
 #include "src/game/clTimeupDisp_dtor.inc"
 #include "game/SpriteHandle.h"
 
-void clTimeupTime::Finish() {
-    delete this;
-}
+void clTimeupTime::Finish() { delete this; }
 
 void clTimeupTime::Update() {
     ResCtrl rc;
@@ -105,27 +103,17 @@ void clTimeupTime::Update() {
     }
 }
 
-void clTimeupTime::Draw() {
-}
+void clTimeupTime::Draw() {}
 
-clTimeupDisp::~clTimeupDisp() {
-}
+clTimeupDisp::~clTimeupDisp() {}
 
-clTimeupDisp *clTimeupDisp::Create(int layer, int id) {
-    return new clTimeupDisp(layer, id);
-}
+clTimeupDisp *clTimeupDisp::Create(int layer, int id) { return new clTimeupDisp(layer, id); }
 
-void clTimeupDisp::Preload() {
-    PreloadResource(0x2AFA);
-}
+void clTimeupDisp::Preload() { PreloadResource(0x2AFA); }
 
-void clTimeupDisp::Unload() {
-    ReleaseResource(0x2AFA);
-}
+void clTimeupDisp::Unload() { ReleaseResource(0x2AFA); }
 
-void clTimeupDisp::Finish() {
-    delete this;
-}
+void clTimeupDisp::Finish() { delete this; }
 
 void clTimeupDisp::Update() {
     if (list->Count() <= 0) {
@@ -134,6 +122,4 @@ void clTimeupDisp::Update() {
     list->Update();
 }
 
-void clTimeupDisp::Draw() {
-    list->Draw();
-}
+void clTimeupDisp::Draw() { list->Draw(); }

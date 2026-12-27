@@ -7,14 +7,10 @@
 #include "libc/stddef.h"
 #include "game/types/PathManager.h"
 
-clEFace3D::~clEFace3D() {
-    delete model;
-}
+clEFace3D::~clEFace3D() { delete model; }
 
 FaceRequest g_enemyFaceRequests[4];
-static inline unsigned char FaceHidden(KartDriver *k) {
-    return (k->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
-}
+static inline unsigned char FaceHidden(KartDriver *k) { return (k->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1; }
 
 static inline void FaceScale(clEFacePoly *model, float scale) {
     model->scale = scale;
@@ -77,9 +73,7 @@ clEnemyFace::~clEnemyFace() {
     }
 }
 
-clEnemyFace *EnemyFace_Create(PathManager *path, int param) {
-    return new clEnemyFace(path, param);
-}
+clEnemyFace *EnemyFace_Create(PathManager *path, int param) { return new clEnemyFace(path, param); }
 
 void EnemyFace_Preload() {
     PreloadResource(0xC2F);
@@ -248,4 +242,3 @@ void EnemyFace_Request(KartDriver *kart, int arg) {
         }
     }
 }
-

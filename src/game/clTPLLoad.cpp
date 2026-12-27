@@ -42,10 +42,11 @@ clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     out = textures;
     for (i = 0; i < num; i++, out++) {
         TEXDescriptor *entry = TEXGetPaletteEntry(pal, i);
-        if (entry->clut)
+        if (entry->clut) {
             TEXBindPaletteEntry_CI(pal, &out->texObj, &out->tlutObj, 0, i);
-        else
+        } else {
             TEXBindPaletteEntry_RGB(pal, &out->texObj, i);
+        }
         out->x = 0;
         out->y = 0;
         out->width = entry->tex->width;

@@ -12,7 +12,7 @@ extern "C" {
 #include "game/RaceContext.h"
 int g_deguItemIndex;
 #include "game/KartItem.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
+/* PhysicsCollisionPrivate.h declares it with const void * parameters. */
 float Vec3_Distance(Vec3 *, Vec3 *);
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
@@ -20,16 +20,25 @@ static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/clNormal3D.h"
 #include "game/AIItemSlot.h"
 #include "game/clGame.h"
-#include "game/KartItem.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
-    kart = (KartDriver *)o; tornado=a; kartId=b; characterId=c;
-    targetId=-1; pendingItem=0; state=STATE_EMPTY; grantedItem=0; cooldown=0;
-    for (int i=0; i<0x80; i++) {
-        RaceContextSlot *p=RaceContextSlot_GetIfAlive(GetRaceContextPtr(),i);
-        if (p != 0 && (unsigned int)p->ownerKart==o) { selfId=i; break; }
+    kart = (KartDriver *)o;
+    tornado = a;
+    kartId = b;
+    characterId = c;
+    targetId = -1;
+    pendingItem = 0;
+    state = STATE_EMPTY;
+    grantedItem = 0;
+    cooldown = 0;
+    for (int i = 0; i < 0x80; i++) {
+        RaceContextSlot *p = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+        if (p != 0 && (unsigned int)p->ownerKart == o) {
+            selfId = i;
+            break;
+        }
     }
 }
-extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex=0; }
+extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex = 0; }
 
 void clEnemyItemDegu::Tick() {
     RaceContextSlot *slot;
@@ -65,10 +74,12 @@ void clEnemyItemDegu::Tick() {
     }
 }
 
-unsigned char clEnemyItemDegu::IsIdle() { return state==STATE_EMPTY; }
+unsigned char clEnemyItemDegu::IsIdle() { return state == STATE_EMPTY; }
 
 void clEnemyItemDegu::SetItem(int item, int arg) {
     if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
+        /* Equip's body written out: the slot is fetched before pendingItem is
+         * stored, and calling Equip after the store does not match. */
         RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
         pendingItem = item;
         slot->target = 0;
@@ -98,25 +109,31 @@ inline void clEnemyItemDegu::Equip(int item) {
         g_deguItemIndex++;
         g_deguItemIndex %= 10;
         cooldown = g_deguItemCooldownSecs[g_deguItemIndex] * 60 + 120;
-        cooldown = 60;
+        cooldown = 60; /* overrides the table value; the binary stores both */
     }
     slot->target = -1;
 }
 
-void clEnemyItemDegu::Cancel() { if (state==STATE_HELD) { KartItem_CancelIfNotForced(kart); KartItem_CancelAndQueueDefault(kart); state=STATE_EMPTY; } }
+void clEnemyItemDegu::Cancel() {
+    if (state == STATE_HELD) {
+        KartItem_CancelIfNotForced(kart);
+        KartItem_CancelAndQueueDefault(kart);
+        state = STATE_EMPTY;
+    }
+}
 
 unsigned int clEnemyItemDegu::GetEffectCategory() { return grantedItem; }
 
-unsigned int clEnemyItemDegu::HasItem() { return state==STATE_HELD ? 1 : 0; }
+unsigned int clEnemyItemDegu::HasItem() { return state == STATE_HELD ? 1 : 0; }
 
 int clEnemyItemDegu::GetItemType() { return pendingItem; }
 
-clEnemyItemDegu::clEnemyItemDegu(KartDriver *o,TornadoEffect *a,int b,int c) : clEnemyItemInterface((unsigned int)o,(int)a,b,c) {}
+clEnemyItemDegu::clEnemyItemDegu(KartDriver *o, TornadoEffect *a, int b, int c)
+    : clEnemyItemInterface((unsigned int)o, (int)a, b, c) {}
 
 clEnemyItemDegu::~clEnemyItemDegu() {}
 
-void clEnemyItemDegu::Update()
-{
+void clEnemyItemDegu::Update() {
     RaceContextSlot *src;
     RaceContextSlot *dst;
     KartDriver *dstDriver;
@@ -176,8 +193,16 @@ void clEnemyItemDegu::SetTarget(unsigned int id) {
     }
 }
 
-void clEnemyItemDegu::ResetTarget() { targetId=-1; }
+void clEnemyItemDegu::ResetTarget() { targetId = -1; }
 
-bool clEnemyItemDegu::CanUse() { if (cooldown>0) return 0; if (pendingItem<=0 || pendingItem>=0x115) return 0; return state==STATE_HELD; }
+bool clEnemyItemDegu::CanUse() {
+    if (cooldown > 0) {
+        return 0;
+    }
+    if (pendingItem <= 0 || pendingItem >= 0x115) {
+        return 0;
+    }
+    return state == STATE_HELD;
+}
 
 int clEnemyItemDegu::IsEnabled() { return 1; }

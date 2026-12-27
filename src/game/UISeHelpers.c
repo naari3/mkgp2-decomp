@@ -17,7 +17,6 @@ const int g_cardMenuRetryTimeouts[5] = {
     1200, 1200, 1200, 600, 1200
 };
 
-
 void UI_PlaySeToggle(int flag) {
     if (flag == 0) {
         SoundMgr_Play(0x4E);
@@ -26,25 +25,16 @@ void UI_PlaySeToggle(int flag) {
     }
 }
 
-void UI_PlaySeClSound4D(void) {
-    ClSound_Stop(0x4D);
-}
+void UI_PlaySeClSound4D(void) { ClSound_Stop(0x4D); }
 
-void UI_PlaySeDecide(void) {
-    SoundMgr_Play(0x4D);
-}
-
+void UI_PlaySeDecide(void) { SoundMgr_Play(0x4D); }
 
 /* Hooks with no sound left in them. */
-void UiSE_PanelClose(void) {
-}
+void UiSE_PanelClose(void) {}
 
-void UiSE_PanelOpen(void) {
-}
+void UiSE_PanelOpen(void) {}
 
-void UiSE_NamCamDone(void) {
-    SoundMgr_Play(0x16);
-}
+void UiSE_NamCamDone(void) { SoundMgr_Play(0x16); }
 
 void UiSE_TimeVoice(int time) {
     if (time == 300) {
@@ -69,36 +59,20 @@ void UiSE_CountdownTick(int time) {
 }
 
 /* The entered card name is not allowed. */
-void UiSE_NameRejected(void) {
-    SoundMgr_Play(0xC);
-}
+void UiSE_NameRejected(void) { SoundMgr_Play(0xC); }
 
 /* One character erased in the name entry. */
-void UiSE_Backspace(void) {
-    SoundMgr_Play(0xB);
-}
+void UiSE_Backspace(void) { SoundMgr_Play(0xB); }
 
-void UiSE_Decide(void) {
-    SoundMgr_Play(8);
-}
+void UiSE_Decide(void) { SoundMgr_Play(8); }
 
-void UiSE_KeyPress(void) {
-    SoundMgr_Play(9);
-}
+void UiSE_KeyPress(void) { SoundMgr_Play(9); }
 
-void UiSE_Decide2(void) {
-    SoundMgr_Play(8);
-}
+void UiSE_Decide2(void) { SoundMgr_Play(8); }
 
-void UiSE_CursorMove(void) {
-    SoundMgr_Play(6);
-}
+void UiSE_CursorMove(void) { SoundMgr_Play(6); }
 
-void UiSE_SelectChange(void) {
-    SoundMgr_Play(5);
-}
+void UiSE_SelectChange(void) { SoundMgr_Play(5); }
 
 /* clMnSetting::cup, written from C. */
-void clMnSetting_SetCup(char *self, int value) {
-    *(int *)(self + 0x174) = value;
-}
+void clMnSetting_SetCup(char *self, int value) { *(int *)(self + 0x174) = value; }

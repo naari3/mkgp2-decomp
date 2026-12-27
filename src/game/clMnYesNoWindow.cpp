@@ -16,9 +16,7 @@ const YesNoPos g_yesNoArrowStartPos = { 314.0f, 242.0f };
 const float g_yesNoButtonSpriteX[2] = { 10.0f, 0.0f };
 const float g_yesNoButtonSpriteY[2] = { 10.0f, 0.0f };
 #include "game/shared_param_table.h"
-static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) {
-    return dynamic_cast<clMnYesNoWindow *>(task);
-}
+static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) { return dynamic_cast<clMnYesNoWindow *>(task); }
 extern "C" {
 extern const float kYesLabelOffsetX[3] = {
     -4.0f, -14.0f, 0.0f
@@ -36,15 +34,9 @@ extern const float kNoLabelOffsetY[3] = {
 static inline clMnYesNoInterface *CastYesNoButton(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoInterface *>(task);
 }
-static inline clMnCdAllow *CastYesNoCursor(clMnTaskInterface *task) {
-    return dynamic_cast<clMnCdAllow *>(task);
-}
-static inline clMnSelYes *CastYesNoButtonL(clMnTaskInterface *task) {
-    return dynamic_cast<clMnSelYes *>(task);
-}
-static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) {
-    return dynamic_cast<clMnSelNo *>(task);
-}
+static inline clMnCdAllow *CastYesNoCursor(clMnTaskInterface *task) { return dynamic_cast<clMnCdAllow *>(task); }
+static inline clMnSelYes *CastYesNoButtonL(clMnTaskInterface *task) { return dynamic_cast<clMnSelYes *>(task); }
+static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) { return dynamic_cast<clMnSelNo *>(task); }
 
 /* Not called, but it names clMnCdAllowDraw's constructor: without it the
  * unit's string pool loses three entries. */
@@ -59,7 +51,6 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
 extern "C" {
 #include "game/clFloatCntScheduler.h"
 }
-
 
 static inline float ButtonX(const clMnYesNoInterface *button, float offset) {
     return button->scaleX * offset + (button->x + button->slideX);
@@ -120,9 +111,7 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     SpriteHandle_DrawOnce(&c, lay);
 }
 
-static inline float TextRow(float row, float origin) {
-    return row + origin;
-}
+static inline float TextRow(float row, float origin) { return row + origin; }
 
 /*
  * Left-hand selector button background and update (0x80205DCC..0x8020615C).
@@ -130,8 +119,6 @@ static inline float TextRow(float row, float origin) {
 
 #include "game/types/BackupData.h"
 #include "game/CreditMgr.h"
-
-
 
 static inline float SlidingX(const clMnYesNoInterface *button, float offset, float slide) {
     return button->scaleX * (offset + slide) + (button->x + button->slideX);
@@ -294,9 +281,7 @@ int YesNo_Finish(void) {
     return 0;
 }
 
-unsigned char YesNo_IsOpen(void) {
-    return g_yesNoTasks->Find(0) != 0;
-}
+unsigned char YesNo_IsOpen(void) { return g_yesNoTasks->Find(0) != 0; }
 
 void clMnYesNoManager_Update(void) {
     if (g_yesNoTasks) {
@@ -322,11 +307,11 @@ void YesNo_ShowButtonText(bool show) {
 }
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(0.0f)), x(0.0f),
-      y(-10.0f), slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f),
-      scaleY(1.0f), alpha(0xFF), selected(0), appear(new clFloatCounter(0.0f)),
-      offX(new clFloatCounter(0.0f)), offY(new clFloatCounter(0.0f)), alphaF(new clIntCounter),
-      pulse(new clFloatCounter(0.0f)), zoomX(new clFloatCounter(0.0f)), zoomY(new clFloatCounter(0.0f)) {
+    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(0.0f)), x(0.0f), y(-10.0f),
+      slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f), scaleY(1.0f), alpha(0xFF), selected(0),
+      appear(new clFloatCounter(0.0f)), offX(new clFloatCounter(0.0f)), offY(new clFloatCounter(0.0f)),
+      alphaF(new clIntCounter), pulse(new clFloatCounter(0.0f)), zoomX(new clFloatCounter(0.0f)),
+      zoomY(new clFloatCounter(0.0f)) {
     PreloadResource(0x72F);
     PreloadResource(0x72E);
     if (flag) {
@@ -452,13 +437,9 @@ void clMnYesNoInterface::Animate() {
     }
 }
 
-clMnSelYes::~clMnSelYes() {
-    delete[] texts;
-}
+clMnSelYes::~clMnSelYes() { delete[] texts; }
 
-void clMnSelYes::Finish() {
-    delete this;
-}
+void clMnSelYes::Finish() { delete this; }
 
 void clMnSelYes::DrawLabel() {
     ResCtrl c;
@@ -511,7 +492,6 @@ void clMnSelYes::DrawLabel() {
     c.Show(px, py, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
 }
-
 
 void clMnSelYes::DrawCredits() {
     int lay = layer;
@@ -635,13 +615,9 @@ void clMnSelYes::Update() {
 
 void clMnSelYes::Draw() {}
 
-clMnSelNo::~clMnSelNo() {
-    delete[] texts;
-}
+clMnSelNo::~clMnSelNo() { delete[] texts; }
 
-void clMnSelNo::Finish() {
-    delete this;
-}
+void clMnSelNo::Finish() { delete this; }
 
 void clMnSelNo::DrawLabel() {
     ResCtrl c;
@@ -679,7 +655,8 @@ void clMnSelNo::DrawLabel() {
         oy = kNoLabelOffsetY[2] + oy;
         for (int i = 0; i < 2; i++) {
             texts[i].color = col;
-            TexMgr_SetPos(&texts[i], scaleX * tx + (x + slideX), scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
+            TexMgr_SetPos(&texts[i], scaleX * tx + (x + slideX),
+                          scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
             TexMgr_SetScale(&texts[i], scaleX, scaleY);
             TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], lay);
         }
@@ -696,9 +673,7 @@ void clMnSelNo::Draw() {}
 
 clMnCdAllowDraw::~clMnCdAllowDraw() {}
 
-void clMnCdAllowDraw::Finish() {
-    delete this;
-}
+void clMnCdAllowDraw::Finish() { delete this; }
 
 void clMnCdAllowDraw::Update() {
     ResCtrl c;
@@ -737,9 +712,7 @@ clMnCdAllow::~clMnCdAllow() {
     ReleaseResource(0x8A3);
 }
 
-void clMnCdAllow::Finish() {
-    delete this;
-}
+void clMnCdAllow::Finish() { delete this; }
 
 void clMnCdAllow::Update() {
     int t = timer->Value();
@@ -764,12 +737,11 @@ void clMnCdAllow::Update() {
     }
 }
 
-void clMnCdAllow::Draw() {
-    list->Draw();
-}
+void clMnCdAllow::Draw() { list->Draw(); }
 
 clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id)
-    : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), promptActive(0) {
+    : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1),
+      promptActive(0) {
     {
         FlowSceneList *l = list.get();
         l->Add(new clMnSelYes(kind_, layer_), 0);
@@ -849,9 +821,7 @@ extern "C" clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYe
 }
 #pragma pop
 
-void clMnYesNoWindow::Finish() {
-    delete this;
-}
+void clMnYesNoWindow::Finish() { delete this; }
 
 void clMnYesNoWindow::Update() {
     clMnTaskInterface *t0 = list->Find(0);
@@ -874,7 +844,4 @@ void clMnYesNoWindow::Update() {
     list->Update();
 }
 
-void clMnYesNoWindow::Draw() {
-    list->Draw();
-}
-
+void clMnYesNoWindow::Draw() { list->Draw(); }

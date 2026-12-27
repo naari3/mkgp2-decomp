@@ -9,14 +9,10 @@
 
 #include "game/types/FlowController.h"
 
-
-clMnCardT0Interface::~clMnCardT0Interface() {
-    list->KillAll();
-}
+clMnCardT0Interface::~clMnCardT0Interface() { list->KillAll(); }
 
 clMnCardT0Interface::clMnCardT0Interface(int id)
-    : clMnTaskInterface(id), list(new clMnTaskManager), fader(new clIntCounter), state(0), subState(0),
-      timer(0), cursor(0) {
+    : clMnTaskInterface(id), list(new clMnTaskManager), fader(new clIntCounter), state(0), subState(0), timer(0),
+      cursor(0) {
     fader->Set(0, 0, 1);
 }
-

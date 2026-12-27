@@ -16,7 +16,6 @@
 extern "C" {
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
-/* SDK, C library and sysdolphin functions as this unit calls them: the SDK headers need MSL's <stdarg.h>, which game units do not see, and the sysdolphin ones are declared with other types (docs/open_work.md). */
 #include "game/Profiler.h"
 #include "game/clRom.h"
 struct InputManager;
@@ -113,12 +112,9 @@ static inline clSceneInterface *CreateJob(int type) {
     }
 }
 
-extern "C" clJobRunner *clYokome_Create(void) {
-    return new clYokome;
-}
+extern "C" clJobRunner *clYokome_Create(void) { return new clYokome; }
 
-clYokome::~clYokome() {
-}
+clYokome::~clYokome() {}
 
 int clYokome::Update() {
     InputPlayer *in;

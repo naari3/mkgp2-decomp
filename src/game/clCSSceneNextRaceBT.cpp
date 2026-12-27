@@ -75,7 +75,8 @@ void clCSSceneNextRaceBT::Update() {
             t0 = OSGetTime();
             waiter->BeginClose();
         }
-        if (timing == 1 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle() == 1) {
+        if (timing == 1 && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.5f &&
+            PCBComm_ConfirmHostBattle() == 1) {
             t0 = OSGetTime();
             time = 0.0f;
             state = STATE_DECIDED;
@@ -131,7 +132,8 @@ void clCSSceneNextRaceBT::Update() {
         }
         break;
     case STATE_DECIDED:
-        if (panel->state == FlowPanel::STATE_CLOSED && (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.6f) {
+        if (panel->state == FlowPanel::STATE_CLOSED &&
+            (float)OSTicksToMilliseconds(OSGetTime() - t0) / 1000.0f >= 0.6f) {
             g_continueChosen = 1;
             UiSE_Decide2();
             if (joined == 1) {
@@ -242,7 +244,9 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     box->Cull();
     text = new TextSprite;
     text->font = 1;
-    ((TextManager *)text)->SetTexture(GetTextureByIdAndLang(0x74, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
+    ((TextManager *)text)
+        ->SetTexture(GetTextureByIdAndLang(
+            0x74, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->tm()->SetPos(scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
     prompt->SetFrontPos(170.0f, 450.0f);
@@ -261,13 +265,9 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     PlayStats_IncPlayCount();
 }
 
-void clCSSceneNextRaceBT::Destroy() {
-    delete this;
-}
+void clCSSceneNextRaceBT::Destroy() { delete this; }
 
-extern "C" clSceneInterface *clCSSceneNextRaceBT_Create(void) {
-    return new clCSSceneNextRaceBT;
-}
+extern "C" clSceneInterface *clCSSceneNextRaceBT_Create(void) { return new clCSSceneNextRaceBT; }
 
 void NetJoinPopup::Draw() {
     if (spr) {

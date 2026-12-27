@@ -129,33 +129,31 @@ struct G2DGXState {
 };
 G2DGXState g_g2dSavedGXState;
 
-struct CachedDraw801F { int mode; TPLTexture *texture; };
+struct G2DCachedDraw { int mode; TPLTexture *texture; };
 extern "C" {
 unsigned char g_g2dDrawMode;
-CachedDraw801F g_g2dCachedDraw;
+G2DCachedDraw g_g2dCachedDraw;
 }
 
-static inline void DrawPosition801F(float x, float y) {
+static inline void FifoPosition2(float x, float y) {
     *(volatile float *)0xCC008000 = x;
     *(volatile float *)0xCC008000 = y;
 }
-static inline void DrawPositionDepth801F(float x, float y, float z) {
+static inline void FifoPosition3(float x, float y, float z) {
     *(volatile float *)0xCC008000 = x;
     *(volatile float *)0xCC008000 = y;
     *(volatile float *)0xCC008000 = z;
 }
-static inline void DrawUV801F(float u, float v) {
+static inline void FifoTexCoord(float u, float v) {
     *(volatile float *)0xCC008000 = u;
     *(volatile float *)0xCC008000 = v;
 }
-static inline void DrawColor801F(unsigned int color) {
-    *(volatile unsigned int *)0xCC008000 = color;
-}
+static inline void FifoColor(unsigned int color) { *(volatile unsigned int *)0xCC008000 = color; }
 
 /* corners of a rotated, scaled quad */
-struct DrawQuad7F50 {
+struct RotatedQuad {
     float x0, y0, x1, y1, x2, y2, x3, y3;
-    DrawQuad7F50(G2DDrawDesc *d) {
+    RotatedQuad(G2DDrawDesc *d) {
         float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
         double width = __fabs(d->width * d->scaleX);
         double height = __fabs(d->height * d->scaleY);
@@ -189,7 +187,7 @@ struct DrawQuad7F50 {
         y3 = sinPart + top;
     }
     /* clLightSpr::Draw form (the tag only selects the overload). */
-    DrawQuad7F50(G2DDrawDesc *d, int) {
+    RotatedQuad(G2DDrawDesc *d, int) {
         float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
         double width = __fabs(d->width * d->scaleX);
         double height = __fabs(d->height * d->scaleY);
@@ -222,12 +220,12 @@ struct DrawQuad7F50 {
         x3 = left - wx;
         y3 = sinPart + top;
     }
-    ~DrawQuad7F50() {}
+    ~RotatedQuad() {}
 };
 
-static inline void DrawPositionDepth7F50(float x, float y, const G2DDrawDesc *description) {
+static inline void FifoPositionAtDepth(float x, float y, const G2DDrawDesc *description) {
     float z = description->z;
-    DrawPositionDepth801F(x, y, z);
+    FifoPosition3(x, y, z);
 }
 
 /* ==== definitions, highest address first ==== */
@@ -250,26 +248,26 @@ void clTile::Setup() {
 
 /* clTile::Draw @ 0x801F8728 */
 void clTile::Draw() {
-    DrawQuad7F50 quad(desc);
+    RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
-        DrawPosition801F(quad.x0, quad.y0);
-        DrawColor801F(desc->colors[0]);
-        DrawPosition801F(quad.x1, quad.y1);
-        DrawColor801F(desc->colors[1]);
-        DrawPosition801F(quad.x2, quad.y2);
-        DrawColor801F(desc->colors[2]);
-        DrawPosition801F(quad.x3, quad.y3);
-        DrawColor801F(desc->colors[3]);
+        FifoPosition2(quad.x0, quad.y0);
+        FifoColor(desc->colors[0]);
+        FifoPosition2(quad.x1, quad.y1);
+        FifoColor(desc->colors[1]);
+        FifoPosition2(quad.x2, quad.y2);
+        FifoColor(desc->colors[2]);
+        FifoPosition2(quad.x3, quad.y3);
+        FifoColor(desc->colors[3]);
     } else {
-        DrawPositionDepth7F50(quad.x0, quad.y0, desc);
-        DrawColor801F(desc->colors[0]);
-        DrawPositionDepth7F50(quad.x1, quad.y1, desc);
-        DrawColor801F(desc->colors[1]);
-        DrawPositionDepth7F50(quad.x2, quad.y2, desc);
-        DrawColor801F(desc->colors[2]);
-        DrawPositionDepth7F50(quad.x3, quad.y3, desc);
-        DrawColor801F(desc->colors[3]);
+        FifoPositionAtDepth(quad.x0, quad.y0, desc);
+        FifoColor(desc->colors[0]);
+        FifoPositionAtDepth(quad.x1, quad.y1, desc);
+        FifoColor(desc->colors[1]);
+        FifoPositionAtDepth(quad.x2, quad.y2, desc);
+        FifoColor(desc->colors[2]);
+        FifoPositionAtDepth(quad.x3, quad.y3, desc);
+        FifoColor(desc->colors[3]);
     }
 }
 
@@ -292,26 +290,26 @@ void clLightSpr::Setup() {
 
 /* clLightSpr::Draw @ 0x801F8404 */
 void clLightSpr::Draw() {
-    DrawQuad7F50 quad(desc, 0);
+    RotatedQuad quad(desc, 0);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
-        DrawPosition801F(quad.x0, quad.y0);
-        DrawUV801F(desc->u0, desc->v0);
-        DrawPosition801F(quad.x1, quad.y1);
-        DrawUV801F(desc->u0, desc->v1);
-        DrawPosition801F(quad.x2, quad.y2);
-        DrawUV801F(desc->u1, desc->v1);
-        DrawPosition801F(quad.x3, quad.y3);
-        DrawUV801F(desc->u1, desc->v0);
+        FifoPosition2(quad.x0, quad.y0);
+        FifoTexCoord(desc->u0, desc->v0);
+        FifoPosition2(quad.x1, quad.y1);
+        FifoTexCoord(desc->u0, desc->v1);
+        FifoPosition2(quad.x2, quad.y2);
+        FifoTexCoord(desc->u1, desc->v1);
+        FifoPosition2(quad.x3, quad.y3);
+        FifoTexCoord(desc->u1, desc->v0);
     } else {
-        DrawPositionDepth7F50(quad.x0, quad.y0, desc);
-        DrawUV801F(desc->u0, desc->v0);
-        DrawPositionDepth7F50(quad.x1, quad.y1, desc);
-        DrawUV801F(desc->u0, desc->v1);
-        DrawPositionDepth7F50(quad.x2, quad.y2, desc);
-        DrawUV801F(desc->u1, desc->v1);
-        DrawPositionDepth7F50(quad.x3, quad.y3, desc);
-        DrawUV801F(desc->u1, desc->v0);
+        FifoPositionAtDepth(quad.x0, quad.y0, desc);
+        FifoTexCoord(desc->u0, desc->v0);
+        FifoPositionAtDepth(quad.x1, quad.y1, desc);
+        FifoTexCoord(desc->u0, desc->v1);
+        FifoPositionAtDepth(quad.x2, quad.y2, desc);
+        FifoTexCoord(desc->u1, desc->v1);
+        FifoPositionAtDepth(quad.x3, quad.y3, desc);
+        FifoTexCoord(desc->u1, desc->v0);
     }
 }
 
@@ -340,7 +338,9 @@ void clSprite::Setup() {
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
     GXClearVtxDesc();
     offset = 0;
-    if (mode == 1 || mode == 2) offset = 4;
+    if (mode == 1 || mode == 2) {
+        offset = 4;
+    }
     GXSetVtxDescv(mixDescS56);
     if (depth) {
         GXSetVtxAttrFmtv(GX_VTXFMT0, &mixDepthS56[offset]);
@@ -349,36 +349,36 @@ void clSprite::Setup() {
     }
 }
 
-/* clSprite::Draw @ 0x801F7F50 (~DrawQuad7F50 follows at 0x801F8214) */
+/* clSprite::Draw @ 0x801F7F50 (~RotatedQuad follows at 0x801F8214) */
 void clSprite::Draw() {
-    DrawQuad7F50 quad(desc);
+    RotatedQuad quad(desc);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     if (!depth) {
-        DrawPosition801F(quad.x0, quad.y0);
-        DrawColor801F(desc->colors[0]);
-        DrawUV801F(desc->u0, desc->v0);
-        DrawPosition801F(quad.x1, quad.y1);
-        DrawColor801F(desc->colors[1]);
-        DrawUV801F(desc->u0, desc->v1);
-        DrawPosition801F(quad.x2, quad.y2);
-        DrawColor801F(desc->colors[2]);
-        DrawUV801F(desc->u1, desc->v1);
-        DrawPosition801F(quad.x3, quad.y3);
-        DrawColor801F(desc->colors[3]);
-        DrawUV801F(desc->u1, desc->v0);
+        FifoPosition2(quad.x0, quad.y0);
+        FifoColor(desc->colors[0]);
+        FifoTexCoord(desc->u0, desc->v0);
+        FifoPosition2(quad.x1, quad.y1);
+        FifoColor(desc->colors[1]);
+        FifoTexCoord(desc->u0, desc->v1);
+        FifoPosition2(quad.x2, quad.y2);
+        FifoColor(desc->colors[2]);
+        FifoTexCoord(desc->u1, desc->v1);
+        FifoPosition2(quad.x3, quad.y3);
+        FifoColor(desc->colors[3]);
+        FifoTexCoord(desc->u1, desc->v0);
     } else {
-        DrawPositionDepth7F50(quad.x0, quad.y0, desc);
-        DrawColor801F(desc->colors[0]);
-        DrawUV801F(desc->u0, desc->v0);
-        DrawPositionDepth7F50(quad.x1, quad.y1, desc);
-        DrawColor801F(desc->colors[1]);
-        DrawUV801F(desc->u0, desc->v1);
-        DrawPositionDepth7F50(quad.x2, quad.y2, desc);
-        DrawColor801F(desc->colors[2]);
-        DrawUV801F(desc->u1, desc->v1);
-        DrawPositionDepth7F50(quad.x3, quad.y3, desc);
-        DrawColor801F(desc->colors[3]);
-        DrawUV801F(desc->u1, desc->v0);
+        FifoPositionAtDepth(quad.x0, quad.y0, desc);
+        FifoColor(desc->colors[0]);
+        FifoTexCoord(desc->u0, desc->v0);
+        FifoPositionAtDepth(quad.x1, quad.y1, desc);
+        FifoColor(desc->colors[1]);
+        FifoTexCoord(desc->u0, desc->v1);
+        FifoPositionAtDepth(quad.x2, quad.y2, desc);
+        FifoColor(desc->colors[2]);
+        FifoTexCoord(desc->u1, desc->v1);
+        FifoPositionAtDepth(quad.x3, quad.y3, desc);
+        FifoColor(desc->colors[3]);
+        FifoTexCoord(desc->u1, desc->v0);
     }
 }
 
@@ -439,9 +439,7 @@ G2DSprite &G2DSprite::operator=(const G2DSprite &o) {
 
 #include "game/types/operator_new.h"
 
-TPLHolder::TPLHolder(const char *name) {
-    p = new clTPLLoad(name);
-}
+TPLHolder::TPLHolder(const char *name) { p = new clTPLLoad(name); }
 
 TPLHolder::~TPLHolder() {
     if (p != 0) {
@@ -479,21 +477,26 @@ void GX_BeginDraw(void) {
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 
-
 /* 0x801F7B74 */
 void TPLHolder::DrawAtZ(G2DSprite *self, float z) {
     self->z = z;
     Draw(self);
 }
-
 }
 
 static inline void SetMixFormatS56(clSprite *node) {
     int offset = 0;
-    if (node->mode == 1 || node->mode == 2) offset = 4;
+    if (node->mode == 1 || node->mode == 2) {
+        offset = 4;
+    }
     GXSetVtxDescv(mixDescS56);
-    if (node->depth) { const GXVtxAttrFmtList *table = mixDepthS56; GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]); }
-    else { const GXVtxAttrFmtList *table = mixFlatS56; GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]); }
+    if (node->depth) {
+        const GXVtxAttrFmtList *table = mixDepthS56;
+        GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
+    } else {
+        const GXVtxAttrFmtList *table = mixFlatS56;
+        GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
+    }
 }
 static inline TPLTexture *GetTextureEntriesS56(const clTPLLoad *bank) { return bank->textures; }
 static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
@@ -502,8 +505,12 @@ static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
     if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
         g_g2dCachedDraw.texture = &entries[s->texIndex];
         TEXDescriptor *entry = TEXGetPaletteEntry(bank->palette, s->texIndex);
-        if (!entry->clut) GXLoadTexObj(&entries[s->texIndex].texObj, GX_TEXMAP7);
-        else { GXLoadTlut(&entries[s->texIndex].tlutObj, 0); GXLoadTexObj(&entries[s->texIndex].texObj, GX_TEXMAP7); }
+        if (!entry->clut) {
+            GXLoadTexObj(&entries[s->texIndex].texObj, GX_TEXMAP7);
+        } else {
+            GXLoadTlut(&entries[s->texIndex].tlutObj, 0);
+            GXLoadTexObj(&entries[s->texIndex].texObj, GX_TEXMAP7);
+        }
     }
 }
 
@@ -512,15 +519,26 @@ static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
  * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
 void TPLHolder::Draw(G2DSprite *s) {
     unsigned char changed = 0;
-    if (g_g2dCachedDraw.mode != s->drawMode) { g_g2dCachedDraw.mode = s->drawMode; changed = 1; }
+    if (g_g2dCachedDraw.mode != s->drawMode) {
+        g_g2dCachedDraw.mode = s->drawMode;
+        changed = 1;
+    }
     GXSetBlendMode((GXBlendMode)s->blend, (GXBlendFactor)s->src, (GXBlendFactor)s->dst, (GXLogicOp)s->logic);
     if (g_g2dCachedDraw.mode == 4) {
         clTile node(s, g_g2dDrawMode);
         if (changed) {
-            GXSetNumTexGens(0); GXSetNumChans(1); GXSetNumTevStages(1);
-            GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0); GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-            GXClearVtxDesc(); GXSetVtxDescv(kG2DPosColorVtxDesc);
-            if (node.depth) GXSetVtxAttrFmtv(GX_VTXFMT0, colorDepthS56); else GXSetVtxAttrFmtv(GX_VTXFMT0, colorFlatS56);
+            GXSetNumTexGens(0);
+            GXSetNumChans(1);
+            GXSetNumTevStages(1);
+            GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+            GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+            GXClearVtxDesc();
+            GXSetVtxDescv(kG2DPosColorVtxDesc);
+            if (node.depth) {
+                GXSetVtxAttrFmtv(GX_VTXFMT0, colorDepthS56);
+            } else {
+                GXSetVtxAttrFmtv(GX_VTXFMT0, colorFlatS56);
+            }
         }
         node.Draw();
     } else {
@@ -528,24 +546,45 @@ void TPLHolder::Draw(G2DSprite *s) {
         if (g_g2dCachedDraw.mode == 3) {
             clLightSpr node(s, g_g2dDrawMode);
             if (changed) {
-                GXSetNumTexGens(1); GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-                GXSetNumChans(0); GXSetNumTevStages(1); GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR_NULL); GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
-                GXClearVtxDesc(); GXSetVtxDescv(texDescS56);
-                if (node.depth) GXSetVtxAttrFmtv(GX_VTXFMT0, texDepthS56); else GXSetVtxAttrFmtv(GX_VTXFMT0, texFlatS56);
+                GXSetNumTexGens(1);
+                GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+                GXSetNumChans(0);
+                GXSetNumTevStages(1);
+                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR_NULL);
+                GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
+                GXClearVtxDesc();
+                GXSetVtxDescv(texDescS56);
+                if (node.depth) {
+                    GXSetVtxAttrFmtv(GX_VTXFMT0, texDepthS56);
+                } else {
+                    GXSetVtxAttrFmtv(GX_VTXFMT0, texFlatS56);
+                }
             }
             node.Draw();
         } else {
             clSprite node(s, g_g2dDrawMode);
             if (changed) {
-                GXSetNumTexGens(1); GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
-                GXSetNumChans(1); GXSetNumTevStages(1);
+                GXSetNumTexGens(1);
+                GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+                GXSetNumChans(1);
+                GXSetNumTevStages(1);
                 switch (node.mode) {
-                case 1: GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_TEXA, GX_CC_RASA, GX_CC_RASC); GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV); break;
-                case 2: GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASA, GX_CC_RASC); GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
-                    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO); GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV); break;
-                default: GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE); break;
+                case 1:
+                    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_TEXA, GX_CC_RASA, GX_CC_RASC);
+                    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+                    break;
+                case 2:
+                    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASA, GX_CC_RASC);
+                    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+                    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_RASA, GX_CA_ZERO);
+                    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+                    break;
+                default:
+                    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+                    break;
                 }
-                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0); GXClearVtxDesc();
+                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
+                GXClearVtxDesc();
                 SetMixFormatS56(&node);
             }
             node.Draw();
@@ -553,7 +592,7 @@ void TPLHolder::Draw(G2DSprite *s) {
     }
 }
 
-static inline void LoadSpriteMatrix801F(G2DSprite *s) {
+static inline void LoadSpriteMatrix(G2DSprite *s) {
     PSMTXScale(s->matrix, s->u1 - s->u0, s->v0 - s->v1, 1.0f);
     PSMTXTransApply(s->matrix, s->matrix, s->u0, s->v1, 0.0f);
     GXLoadTexMtxImm(s->matrix, 30, GX_MTX2x4);
@@ -565,9 +604,13 @@ static inline void SelectSpriteTextureU43(TPLHolder *owner, G2DSprite *s) {
     unsigned int index = 0;
     /* The bounds check is a byte-sized bool tested with a record-form
      * extrwi., the same as TPLHolder::SelectTexture's (index >= count) test. */
-    if ((count == 0) & 0xFF) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
+    if ((count == 0) & 0xFF) {
+        __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
+    }
     unsigned int last = count - 1;
-    while (index >= count) index = last;
+    while (index >= count) {
+        index = last;
+    }
     s->texIndex = index;
     TPLTexture *entries = owner->p->textures;
     s->texWidth = entries[s->texIndex].width;
@@ -585,7 +628,7 @@ static inline void SelectSpriteTextureU43(TPLHolder *owner, G2DSprite *s) {
     s->u1 = invW * ((origin.x + w) - 0.5f);
     s->v1 = 0.5f * invH;
     s->v0 = invH * ((origin.y + h) - 0.5f);
-    LoadSpriteMatrix801F(s);
+    LoadSpriteMatrix(s);
 }
 
 void TPLHolder::InitSprite(G2DSprite *s) {
@@ -596,24 +639,43 @@ void TPLHolder::InitSprite(G2DSprite *s) {
     s->z = 1.0f;
     float h, w;
     G2DSprite_GetWrapSize(&w, &h);
-    if (s->x >= w) s->x -= w; else if (s->x < -w) s->x += w;
-    if (s->y >= h) s->y -= h; else if (s->y < -h) s->y += h;
+    if (s->x >= w) {
+        s->x -= w;
+    } else if (s->x < -w) {
+        s->x += w;
+    }
+    if (s->y >= h) {
+        s->y -= h;
+    } else if (s->y < -h) {
+        s->y += h;
+    }
     s->angle = 0.0f;
-    while (s->angle > 6.283184f) s->angle -= 6.283184f;
-    while (s->angle < 0.0f) s->angle += 6.283184f;
+    while (s->angle > 6.283184f) {
+        s->angle -= 6.283184f;
+    }
+    while (s->angle < 0.0f) {
+        s->angle += 6.283184f;
+    }
     s->rotSin = (float)sin(s->angle);
     s->rotCos = -(float)cos(s->angle);
     s->scaleX = 1.0f;
     s->scaleY = 1.0f;
-    s->colors[0] = -1; s->colors[1] = -1; s->colors[2] = -1; s->colors[3] = -1;
+    s->colors[0] = -1;
+    s->colors[1] = -1;
+    s->colors[2] = -1;
+    s->colors[3] = -1;
 }
 
 /* 0x801F7198: selects texture `index` of the owner's bank. */
 static inline void SelectSpriteTexture(TPLHolder *owner, G2DSprite *s, unsigned int index) {
     unsigned int count = owner->p->count;
-    if ((unsigned char)(index >= count) > 0) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
+    if ((unsigned char)(index >= count) > 0) {
+        __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
+    }
     unsigned int last = count - 1;
-    while (index >= count) index = last;
+    while (index >= count) {
+        index = last;
+    }
     s->texIndex = index;
     TPLTexture *entries = owner->p->textures;
     s->texWidth = entries[s->texIndex].width;
@@ -631,11 +693,9 @@ static inline void SelectSpriteTexture(TPLHolder *owner, G2DSprite *s, unsigned 
     s->u1 = invW * ((origin.x + w) - 0.5f);
     s->v1 = 0.5f * invH;
     s->v0 = invH * ((origin.y + h) - 0.5f);
-    LoadSpriteMatrix801F(s);
+    LoadSpriteMatrix(s);
 }
-void TPLHolder::SelectTexture(G2DSprite *s, unsigned int index) {
-    SelectSpriteTexture(this, s, index);
-}
+void TPLHolder::SelectTexture(G2DSprite *s, unsigned int index) { SelectSpriteTexture(this, s, index); }
 
 /* Scroll offsets, wrapped into the screen extent (0x801F6F7C..0x801F7198). */
 static inline void Wrap(G2DSprite *s) {
@@ -678,15 +738,13 @@ void G2DSprite::SetCenter(Vec2f *base, float z) {
     float x = base->x;
     float y = base->y;
 
-    this->x = x + 0.5f * this->width;
-    this->y = y + 0.5f * this->height;
+    this->x = x + 0.5f * width;
+    this->y = y + 0.5f * height;
     this->z = z;
     Wrap(this);
 }
 
-
-void G2DSprite::SetAngle(float angle)
-{
+void G2DSprite::SetAngle(float angle) {
     this->angle = angle;
     while (this->angle > 6.283184f) {
         this->angle -= 6.283184f;
@@ -694,63 +752,74 @@ void G2DSprite::SetAngle(float angle)
     while (this->angle < 0.0f) {
         this->angle += 6.283184f;
     }
-    this->rotSin = sin(this->angle);
-    this->rotCos = -(float)cos(this->angle);
+    rotSin = sin(this->angle);
+    rotCos = -(float)cos(this->angle);
 }
-
 
 void G2DSprite::SetScale(float sx, float sy) {
     double ax = __fabs(sx);
     double ay = __fabs(sy);
-    this->scaleX = ax;
-    this->scaleY = ay;
+    scaleX = ax;
+    scaleY = ay;
 }
 
 void G2DSprite::SetRGBA(int r, int g, int b, int a) {
-    unsigned int color = ((unsigned char)r << 24) | ((unsigned char)g << 16) | ((unsigned char)b << 8) | (unsigned char)a;
-    for (int k = 0; k < 4; k++) this->colors[k] = color;
+    unsigned int color =
+        ((unsigned char)r << 24) | ((unsigned char)g << 16) | ((unsigned char)b << 8) | (unsigned char)a;
+    for (int k = 0; k < 4; k++) {
+        colors[k] = color;
+    }
 }
 
 void G2DSprite::SetColor(unsigned int color) {
-    for (int k = 0; k < 4; k++) this->colors[k] = color;
+    for (int k = 0; k < 4; k++) {
+        colors[k] = color;
+    }
 }
 
 /* Blend mode 1 with the given GX source and destination factors (4, 1 is
  * additive). */
 void G2DSprite::SetBlend(int src, int dst) {
-    this->blend = 1;
+    blend = 1;
     this->src = src;
     this->dst = dst;
 }
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
 void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY) {
-    float invW = 1.0f / this->texWidth;
-    float invH = 1.0f / this->texHeight;
+    float invW = 1.0f / texWidth;
+    float invH = 1.0f / texHeight;
     float x, y, h;
     h = rect->height;
     y = rect->y;
     x = rect->x;
     float w = rect->width;
-    this->width = w;
-    this->height = h;
+    width = w;
+    height = h;
     float left = (0.5f + x) * invW;
     float right = invW * ((x + w) - 0.5f);
     float top = (0.5f + y) * invH;
     float bottom = invH * ((y + h) - 0.5f);
-    if (flipX) { this->u0 = right; this->u1 = left; }
-    else { this->u0 = left; this->u1 = right; }
-    if (flipY) { this->v1 = bottom; this->v0 = top; }
-    else { this->v1 = top; this->v0 = bottom; }
-    LoadSpriteMatrix801F(this);
+    if (flipX) {
+        u0 = right;
+        u1 = left;
+    } else {
+        u0 = left;
+        u1 = right;
+    }
+    if (flipY) {
+        v1 = bottom;
+        v0 = top;
+    } else {
+        v1 = top;
+        v0 = bottom;
+    }
+    LoadSpriteMatrix(this);
 }
-
 }
 
 /* 0x801F6C2C: the same for a rectangle with two leading words. */
-static inline float TextureScaleCoordinate(float coordinate, float inverseSize) {
-    return coordinate * inverseSize;
-}
+static inline float TextureScaleCoordinate(float coordinate, float inverseSize) { return coordinate * inverseSize; }
 void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY) {
     float invHeight;
     float invWidth;
@@ -758,8 +827,8 @@ void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char f
     float x;
     float height;
     float width;
-    invWidth = 1.0f / this->texWidth;
-    invHeight = 1.0f / this->texHeight;
+    invWidth = 1.0f / texWidth;
+    invHeight = 1.0f / texHeight;
     height = rect->height;
     y = rect->y;
     x = rect->x;
@@ -770,13 +839,21 @@ void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char f
     float right = invWidth * ((x + width) - 0.5f);
     float top = TextureScaleCoordinate(0.5f + y, invHeight);
     float bottom = invHeight * ((y + height) - 0.5f);
-    if (flipX) { this->u0 = right; this->u1 = left; }
-    else { this->u0 = left; this->u1 = right; }
-    if (flipY) { this->v1 = bottom; this->v0 = top; }
-    else { this->v1 = top; this->v0 = bottom; }
-    PSMTXScale(this->matrix, this->u1 - this->u0,
-               this->v0 - this->v1, 1.0f);
-    PSMTXTransApply(this->matrix, this->matrix,
-                    this->u0, this->v1, 0.0f);
-    GXLoadTexMtxImm(this->matrix, 30, GX_MTX2x4);
+    if (flipX) {
+        u0 = right;
+        u1 = left;
+    } else {
+        u0 = left;
+        u1 = right;
+    }
+    if (flipY) {
+        v1 = bottom;
+        v0 = top;
+    } else {
+        v1 = top;
+        v0 = bottom;
+    }
+    PSMTXScale(matrix, u1 - u0, v0 - v1, 1.0f);
+    PSMTXTransApply(matrix, matrix, u0, v1, 0.0f);
+    GXLoadTexMtxImm(matrix, 30, GX_MTX2x4);
 }

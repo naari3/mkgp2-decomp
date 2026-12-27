@@ -14,6 +14,7 @@
  * rows' destructors and Draw are not defined in this file: their
  * literals are not in its pool.
  */
+#include "game/types/SpriteAnimSample.h"
 #include <list>
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
@@ -160,31 +161,26 @@ static const char *characterNamesRoman[13] = {
 #include "game/singleton/RankLog.h"
 C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
-    if (isEnglishVersion() == 0) return characterNamesKana[character];
+    if (isEnglishVersion() == 0) {
+        return characterNamesKana[character];
+    }
     return characterNamesRoman[character];
 }
 static inline int RankingNameOffset(void) {
-    if (isEnglishVersion() == 0) return 12;
+    if (isEnglishVersion() == 0) {
+        return 12;
+    }
     return -6;
 }
 C_REGION_END
 
 enum RankingDriverMode { RankingDriverNormal, RankingDriverAlternate = 2 };
 
-struct RankingNodeInfo {
-    float x, y;
-    char rest[0x28];
-};
-
-static inline void SetTrack(FadeTrack *t, float from, float to, float speed) {
-    t->SetAll(from, to, speed, 0.0f, from);
-}
+static inline void SetTrack(FadeTrack *t, float from, float to, float speed) { t->SetAll(from, to, speed, 0.0f, from); }
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
     p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
 }
-static inline bool RankingIsLongRound() {
-    return g_longRoundFlag != 0;
-}
+static inline bool RankingIsLongRound() { return g_longRoundFlag != 0; }
 static inline float RankingPlacementY(const RankingPlacement *p) { return p->y; }
 static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; }
 
@@ -194,22 +190,36 @@ static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
         if (entry->delay > 0) {
             --entry->delay;
         } else {
-            if (entry->delay <= 0) entry->active = 1;
+            if (entry->delay <= 0) {
+                entry->active = 1;
+            }
             for (int j = 0; j < 5; ++j) {
                 FadeTrack *track = &entry->tracks[j];
                 if (track->active == 1) {
                     track->value = track->from * (1.0f - track->t) + track->to * track->t;
                     track->t += track->speed;
-                    if (track->t > 1.0f) track->t = 1.0f;
+                    if (track->t > 1.0f) {
+                        track->t = 1.0f;
+                    }
                 }
             }
             entry->Update();
             if (entry->sprite) {
-                if (entry->tracks[0].active == 1) entry->sprite->alpha = entry->tracks[0].value;
-                if (entry->tracks[1].active == 1) entry->sprite->scaleX = entry->tracks[1].value;
-                if (entry->tracks[2].active == 1) entry->sprite->scaleY = entry->tracks[2].value;
-                if (entry->tracks[3].active == 1) entry->sprite->x = entry->tracks[3].value;
-                if (entry->tracks[4].active == 1) entry->sprite->y = entry->tracks[4].value;
+                if (entry->tracks[0].active == 1) {
+                    entry->sprite->alpha = entry->tracks[0].value;
+                }
+                if (entry->tracks[1].active == 1) {
+                    entry->sprite->scaleX = entry->tracks[1].value;
+                }
+                if (entry->tracks[2].active == 1) {
+                    entry->sprite->scaleY = entry->tracks[2].value;
+                }
+                if (entry->tracks[3].active == 1) {
+                    entry->sprite->x = entry->tracks[3].value;
+                }
+                if (entry->tracks[4].active == 1) {
+                    entry->sprite->y = entry->tracks[4].value;
+                }
                 entry->sprite->AdvanceAnim(0.0165f);
             }
         }
@@ -220,7 +230,9 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     Mtx scale, rotate, translate;
     self->value = self->from * (1.0f - self->time) + self->to * self->time;
     self->time += self->speed;
-    if (self->time > 1.0f) self->time = 1.0f;
+    if (self->time > 1.0f) {
+        self->time = 1.0f;
+    }
     PSMTXScale(scale, 0.45f, 0.45f, 0.45f);
     PSMTXTrans(translate, self->value, RankingPlacementY(self->placement), RankingPlacementZ(self->placement));
     PSMTXIdentity(self->matrix);
@@ -241,63 +253,66 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
  * (-sym on), after FadeTrack's constructor (0x801D3354, 0x801D3364). */
 
 inline void nsFlowBtPlease::clPlayerPlate::Draw() {
-    this->back.p->Draw();
+    back.p->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     void *draw = TextRenderer_GetInstance();
-    TextRenderer_Draw(draw, &this->text0, 7);
-    TextRenderer_Draw(draw, &this->text2, 7);
-    TextRenderer_Draw(draw, &this->text1, 7);
-    SetCourseScene3D(this->scene);
-    if (this->scene->Ready()) {
-        this->lights->ApplyForCObj();
-        this->scene->DebugFlush();
-        KartDriver_RenderTimed(this->driver.p, KART_RENDER_ALL, 1);
-        this->scene->Render();
+    TextRenderer_Draw(draw, &text0, 7);
+    TextRenderer_Draw(draw, &text2, 7);
+    TextRenderer_Draw(draw, &text1, 7);
+    SetCourseScene3D(scene);
+    if (scene->Ready()) {
+        lights->ApplyForCObj();
+        scene->DebugFlush();
+        KartDriver_RenderTimed(driver.p, KART_RENDER_ALL, 1);
+        scene->Render();
         SetCourseScene3D(0);
     }
     ResCtrl ctrl;
-    ctrl.resId = this->resource;
-    ctrl.Show(this->labelPos[3][0] + this->tracks[3].value,
-              this->y + this->labelPos[3][1], 1.0f);
-    if (this->alternate == 0) ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
+    ctrl.resId = resource;
+    ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
+    if (alternate == 0) {
+        ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
+    }
     SpriteHandle_DrawOnce(&ctrl, 6);
-    if (this->labelB >= 0) {
+    if (labelB >= 0) {
         ResCtrl_Clear(&ctrl);
-        ctrl.resId = this->labelB;
-        ctrl.Show(this->labelPos[3][0] + this->tracks[3].value,
-                  this->y + this->labelPos[3][1], 1.0f);
+        ctrl.resId = labelB;
+        ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
         ctrl.SetScaleXY(0.6888889f, 0.6972477f);
         SpriteHandle_DrawOnce(&ctrl, 6);
     }
-    if (this->labelA >= 0) {
+    if (labelA >= 0) {
         ResCtrl_Clear(&ctrl);
-        ctrl.resId = this->labelA;
+        ctrl.resId = labelA;
         float offset = 0.0f;
-        if (this->labelVariant == 0) offset = 6.8888893f;
-        ctrl.Show(this->labelPos[3][0] + this->tracks[3].value,
-                  (this->y + this->labelPos[3][1]) - offset, 1.0f);
+        if (labelVariant == 0) {
+            offset = 6.8888893f;
+        }
+        ctrl.Show(labelPos[3][0] + tracks[3].value, (y + labelPos[3][1]) - offset, 1.0f);
         ctrl.SetScale(0.6888889f);
         SpriteHandle_DrawOnce(&ctrl, 6);
     }
-    this->front.p->Draw();
-    if (this->hideMark != 1) this->mark.p->Draw();
+    front.p->Draw();
+    if (hideMark != 1) {
+        mark.p->Draw();
+    }
 }
 
 inline void nsFlowBtPlease::clPlayerPlate::Update() {
-    float x = this->tracks[3].value;
-    this->back.p->SetPos(x, this->y);
-    this->front.p->SetPos(x, this->y);
-    this->mark.p->SetPos(72.0f + x, this->y - 38.0f);
-    this->text0.SetPos(x + this->labelPos[0][0], this->y + this->labelPos[0][1]);
-    this->text2.SetPos(x + this->labelPos[1][0], this->y + this->labelPos[1][1]);
-    this->text1.SetPos(x + this->labelPos[2][0], this->y + this->labelPos[2][1]);
-    this->text0.ApplyAlign();
-    this->text2.ApplyAlign();
-    this->text1.ApplyAlign();
-    this->back.p->AdvanceAnim(0.0165f);
-    this->front.p->AdvanceAnim(0.0165f);
-    this->mark.p->AdvanceAnim(0.0165f);
+    float x = tracks[3].value;
+    back.p->SetPos(x, y);
+    front.p->SetPos(x, y);
+    mark.p->SetPos(72.0f + x, y - 38.0f);
+    text0.SetPos(x + labelPos[0][0], y + labelPos[0][1]);
+    text2.SetPos(x + labelPos[1][0], y + labelPos[1][1]);
+    text1.SetPos(x + labelPos[2][0], y + labelPos[2][1]);
+    text0.ApplyAlign();
+    text2.ApplyAlign();
+    text1.ApplyAlign();
+    back.p->AdvanceAnim(0.0165f);
+    front.p->AdvanceAnim(0.0165f);
+    mark.p->AdvanceAnim(0.0165f);
     UpdateRankingTransform(this);
 }
 
@@ -317,8 +332,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     mark.p->layer = 7;
     front.p->SetPos(0.0f, 0.0f);
     text0.SetTextureW(name);
-    RankingNodeInfo pos;
-    front.p->Sample(0x1ECD, (SpriteAnimSample *)(&pos));
+    SpriteAnimSample pos;
+    front.p->Sample(0x1ECD, &pos);
     labelPos[0][0] = pos.x;
     labelPos[0][1] = pos.y;
     text0.SetPos(pos.x, pos.y);
@@ -329,28 +344,31 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
     text2.SetTextureW(detail);
     text2.advance = -2.0f;
-    front.p->Sample(0x1ED7, (SpriteAnimSample *)(&pos));
+    front.p->Sample(0x1ED7, &pos);
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
     text2.SetPos(pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED7, 0x1ECD);
     text1.SetAlign(0);
     text1.SetTexture("%03d", number);
-    front.p->Sample(0x1ED9, (SpriteAnimSample *)(&pos));
+    front.p->Sample(0x1ED9, &pos);
     int dx = RankingNameOffset();
     labelPos[2][0] = pos.x + dx;
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED9, 0x1ECD);
     text1.SetAlign(2);
-    front.p->Sample(0xC24, (SpriteAnimSample *)(&pos));
+    front.p->Sample(0xC24, &pos);
     labelPos[3][0] = pos.x;
     labelPos[3][1] = pos.y;
     const short (*params)[3] = rankingScreenParams;
     Sprite_SetAnimParam(back.p, 0x1AF0, params[screen][0]);
     Sprite_SetAnimParam(front.p, 0x1AF4, params[screen][1]);
-    if (screen == GetDisplayBufferIndex()) Sprite_SetAnimParam(front.p, 0x1AFD, (short)(screen + 0x1AFD));
-    else Sprite_SetAnimParam(front.p, 0x1AFD, 0x1ECD);
+    if (screen == GetDisplayBufferIndex()) {
+        Sprite_SetAnimParam(front.p, 0x1AFD, (short)(screen + 0x1AFD));
+    } else {
+        Sprite_SetAnimParam(front.p, 0x1AFD, 0x1ECD);
+    }
     labelA = -1;
     if (label == -1) {
         Sprite_SetAnimParam(front.p, 0xC32, 0x1ECD);
@@ -399,9 +417,13 @@ clFlowBtPlease::clFlowBtPlease() {
     timer = 0;
     phase = 0;
     float pos[3];
-    pos[0] = 0.0f; pos[1] = 0.0f; pos[2] = 50.0f;
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    pos[2] = 50.0f;
     CObj_LoadIntoGX(world, pos);
-    pos[0] = 0.0f; pos[1] = 0.0f; pos[2] = 0.0f;
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    pos[2] = 0.0f;
     CObj_ApplyViewport(world, pos);
     SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);
@@ -416,8 +438,8 @@ clFlowBtPlease::clFlowBtPlease() {
     list.push_back(new nsMenuUtil::clMenuNode(sprite, 0));
     nsMenuUtil::clMenuNode *entry;
     if (g_reverseRoundFlag == 1) {
-        Sprite *mirror = new Sprite(0x9E, 1, rankingMirrorX[(g_cupId-1)*2+g_longRoundFlag],
-            110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        Sprite *mirror =
+            new Sprite(0x9E, 1, rankingMirrorX[(g_cupId - 1) * 2 + g_longRoundFlag], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         mirror->layer = 6;
         entry = new nsMenuUtil::clMenuNode(mirror, 20);
         SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
@@ -433,7 +455,8 @@ clFlowBtPlease::clFlowBtPlease() {
     trackOwner = entry;
     SetTrack(&trackOwner->tracks[0], 0.0f, 1.0f, 0.1f);
     list.push_back(entry);
-    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(320.0f, 110.0f, (const unsigned short *)Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
+    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(
+        320.0f, 110.0f, (const unsigned short *)Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
     text->layer = 5;
     list.push_back(text);
     entry = new nsMenuUtil::clFilterNode(10, 60, 40, 10, 1);
@@ -445,20 +468,22 @@ clFlowBtPlease::clFlowBtPlease() {
         if ((int)slot->hdr.bytes.head.role == g_localPcbRole) {
             int character = slot->info.display.character;
             const char *name = RankingCharacterName(character);
-            if (slot->hdr.bytes.status.cardUse) name = (const char *)slot->info.name;
+            if (slot->hdr.bytes.status.cardUse) {
+                name = (const char *)slot->info.name;
+            }
             int number = slot->info.wins;
             clRankLog *titleSource = RankLog_Get();
-            const char *title = get_title_name(titleSource, slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
-            if (!IsCardValid()) title = "\201@";
+            const char *title = get_title_name(titleSource, slot->info.title[0], slot->info.title[1],
+                                               slot->info.display.character, slot->info.title[2]);
+            if (!IsCardValid()) {
+                title = "\201@";
+            }
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(
                 15, (float)((count & 1) == 0 ? -146 : 768), (float)((count & 1) == 0 ? 174 : 466),
-                (float)(count / 2 == 0 ? 206 : 346), count,
-                slot->info.display.screen,
-                slot->info.display.character, ((unsigned int)slot->info.classes.bytes.kart >= 2 ? 1 : 0) != 0,
-                slot->info.classes.bytes.mode,
-                name, number, title,
-                !FaceEffect_IsSlotActive(i) ? -1 : PCB_SLOT_WINS(slot, info.classes.half.wins),
-                world, lights);
+                (float)(count / 2 == 0 ? 206 : 346), count, slot->info.display.screen, slot->info.display.character,
+                ((unsigned int)slot->info.classes.bytes.kart >= 2 ? 1 : 0) != 0, slot->info.classes.bytes.mode, name,
+                number, title, !FaceEffect_IsSlotActive(i) ? -1 : PCB_SLOT_WINS(slot, info.classes.half.wins), world,
+                lights);
             players[i] = plate;
             list.push_back(plate);
             ++count;
@@ -480,13 +505,17 @@ int clFlowBtPlease::Update() {
         PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
         if ((int)slot->hdr.bytes.head.role == g_localPcbRole &&
             (PCB_HDR_SCENE(slot->hdr.word) == 0x27 || PCB_HDR_SCENE(slot->hdr.word) == 0x28)) {
-            if (this->players[i]) this->players[i]->hideMark = 1;
+            if (players[i]) {
+                players[i]->hideMark = 1;
+            }
         }
     }
-    RankingFlowIter it = this->list.begin();
-    TickNodes(it, this->list.end());
-    if (this->phase == 0) {
-        if (this->delay-- > 0) return -1;
+    RankingFlowIter it = list.begin();
+    TickNodes(it, list.end());
+    if (phase == 0) {
+        if (delay-- > 0) {
+            return -1;
+        }
         return WaitSync(this);
     } else {
         return WaitSync(this);
@@ -528,13 +557,14 @@ static inline void DrawNodes(RankingFlowIter it, RankingFlowIter end) {
     for (; it != end; ++it) {
         nsMenuUtil::clMenuNode *e = *it;
         if (e->active) {
-            if (e->sprite != 0) e->sprite->Draw();
+            if (e->sprite != 0) {
+                e->sprite->Draw();
+            }
             e->Draw();
-            if (e->flush == 1) SpriteHandle_DrawAllLayersThunk2();
+            if (e->flush == 1) {
+                SpriteHandle_DrawAllLayersThunk2();
+            }
         }
     }
 }
-void clFlowBtPlease::Draw() {
-    DrawNodes(list.begin(), list.end());
-}
-
+void clFlowBtPlease::Draw() { DrawNodes(list.begin(), list.end()); }

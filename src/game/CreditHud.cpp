@@ -8,9 +8,7 @@
 #include "game/SpriteHandle.h"
 #include "game/CreditMgr.h"
 
-void CreditHud::Draw() {
-    sprite.p->Draw();
-}
+void CreditHud::Draw() { sprite.p->Draw(); }
 
 extern "C" {
 int g_creditHudMode;
@@ -58,14 +56,9 @@ void CreditHud::Update() {
     sprite.p->AdvanceAnim(0.0165f);
 }
 
-extern "C" void CreditHud_SetActiveSlot(int value) {
-    g_creditHudSlot = value;
-}
+extern "C" void CreditHud_SetActiveSlot(int value) { g_creditHudSlot = value; }
 
-
-CreditHud::~CreditHud() {
-    ReleaseResource(0x46);
-}
+CreditHud::~CreditHud() { ReleaseResource(0x46); }
 
 CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
     sprite.p->layer = 7;
@@ -83,7 +76,4 @@ CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
     Update();
 }
 
-
-extern "C" void CreditHud_Load(void) {
-    PreloadResource(70);
-}
+extern "C" void CreditHud_Load(void) { PreloadResource(70); }

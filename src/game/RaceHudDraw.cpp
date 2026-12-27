@@ -6,7 +6,9 @@
 #include "game/RaceHudMethodsPrivate.h"
 #include "game/MenuInputEnable.h"
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
-    if (!MenuInput_Get()) CreateHudInput();
+    if (!MenuInput_Get()) {
+        CreateHudInput();
+    }
     if (MenuInput_Get()) {
         MenuInput_SetEnabled(1);
     }
@@ -33,33 +35,39 @@ void clResultInterface::Update() {
         InputState *in = g_pInputState;
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(in));
     }
-    if (!this->done) {
+    if (!done) {
         g_flashFx->Update();
         ItemDisplay_GetOrCreate()->Update();
-        if (!this->child) {
-            if (this->state == RESULT_NONE)
-                this->done = 1;
-            else
-                this->Enter(this->state);
+        if (!child) {
+            if (state == RESULT_NONE) {
+                done = 1;
+            } else {
+                Enter(state);
+            }
         }
-        if (this->child) {
-            if (!this->child->done)
-                this->child->Update();
-            else
-                this->Leave(this->state);
+        if (child) {
+            if (!child->done) {
+                child->Update();
+            } else {
+                Leave(state);
+            }
         }
         if (HasEjectTask()) {
-            if (this->child) this->Leave(this->state);
-            this->state = RESULT_CARD_EJECT;
+            if (child) {
+                Leave(state);
+            }
+            state = RESULT_CARD_EJECT;
         }
         UpdateScenes();
         StatusOutput_Update(clButtonLamp_GetInstance());
     }
 }
 void clResultInterface::Draw() {
-    if (!this->done) {
+    if (!done) {
         g_flashFx->Draw();
-        if (this->child && !this->child->done) this->child->Draw();
+        if (child && !child->done) {
+            child->Draw();
+        }
         ItemDisplay_GetOrCreate()->Draw();
         clTimerDisp *msg = g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
         msg->Draw();

@@ -25,46 +25,49 @@ struct SpritePtr {
 const KartInfoEntry g_kartInfoPanelEntries[] = {
     { 415, { 6052, 7709, 5049 }, 7885, { 7887, 7889, 7891 } },
 };
-static inline void FKDrawText(KartInfoPanel *self,KartInfoLabel *part,unsigned char r,unsigned char g,unsigned char b) {
-    float y=self->y+part->y;
-    float x=self->x+part->x;
-    const char *s=part->text;
+
+static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned char r, unsigned char g,
+                             unsigned char b) {
+    float y = self->y + part->y;
+    float x = self->x + part->x;
+    const char *s = part->text;
     TextManager t;
     t.SetTexture(s);
-    t.SetPos(x,y);
-    unsigned char a=(int)(255.0f*self->alpha);
-    t.advance=-1.0f;
-    t.color=(r<<24)|(g<<16)|(b<<8)|a;
-    TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
+    t.SetPos(x, y);
+    unsigned char a = (int)(255.0f * self->alpha);
+    t.advance = -1.0f;
+    t.color = (r << 24) | (g << 16) | (b << 8) | a;
+    TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
 }
-static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
-    float y=self->y+part->y;
-    float x=self->x+part->x;
-    const char *s=part->text;
+
+static inline void DrawWhiteLabel(KartInfoPanel *self, KartInfoLabel *part) {
+    float y = self->y + part->y;
+    float x = self->x + part->x;
+    const char *s = part->text;
     TextManager t;
     t.SetTexture(s);
-    t.SetPos(x,y);
-    int a=(int)(255.0f*self->alpha);
-    t.advance=-1.0f;
+    t.SetPos(x, y);
+    int a = (int)(255.0f * self->alpha);
+    t.advance = -1.0f;
     t.color = 0xFFFFFF00 | (a & 0xFF);
-    TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
 }
+
 void KartInfoPanel::Draw() {
-    this->sprite.p->Draw();
-    if ((unsigned char)(g_kartInfoPanelEntries[this->kind].name >= 0) == 1)
-        FKDrawText(this,&this->name,0xE0,0x20,0x20);
-    for (int i=0;i<3;++i) {
-        if ((unsigned char)(g_kartInfoPanelEntries[this->kind].text[i] >= 0) == 1) {
-            FKDrawWhiteText(this,&this->subs[i]);
+    sprite.p->Draw();
+    if ((unsigned char)(g_kartInfoPanelEntries[kind].name >= 0) == 1) {
+        DrawLabel(this, &name, 0xE0, 0x20, 0x20); /* red */
+    }
+    for (int i = 0; i < 3; ++i) {
+        if ((unsigned char)(g_kartInfoPanelEntries[kind].text[i] >= 0) == 1) {
+            DrawWhiteLabel(this, &subs[i]);
         }
     }
 }
 
-extern "C" {
-
 void KartInfoPanel::SetAlpha(float v) {
-    this->sprite->alpha = v;
-    this->alpha = v;
+    sprite->alpha = v;
+    alpha = v;
 }
 
 static inline void SetChildPos(Sprite *child, float x, float y) {
@@ -75,14 +78,10 @@ static inline void SetChildPos(Sprite *child, float x, float y) {
 void KartInfoPanel::SetPos(float x, float y) {
     this->x = x;
     this->y = y;
-    SetChildPos(this->sprite.p, this->x, this->y);
-}
+    SetChildPos(sprite.p, this->x, this->y);
 }
 
-extern "C" {
-
-void KartInfoPanel::SetItem(int item, unsigned char loadText)
-{
+void KartInfoPanel::SetItem(int item, unsigned char loadText) {
     short v;
     int a;
     int i;
@@ -90,42 +89,36 @@ void KartInfoPanel::SetItem(int item, unsigned char loadText)
     v = Item_GetTier(item);
     if (v >= 0) {
         a = v + 0x17A3;
-        Sprite_SetAnimParam(this->sprite.p, this->params[0], a);
-        this->params[0] = a;
+        Sprite_SetAnimParam(sprite.p, params[0], a);
+        params[0] = a;
     }
     v = Item_GetOverlayIcon(item);
     if (v >= 0) {
         a = v + 0x1E1D;
-        Sprite_SetAnimParam(this->sprite.p, this->params[1], a);
-        this->params[1] = a;
+        Sprite_SetAnimParam(sprite.p, params[1], a);
+        params[1] = a;
     }
     if (Item_GetIconSprite(item, 0) >= 0) {
         a = (short)Item_GetIconSprite(item, 0);
-        Sprite_SetAnimParam(this->sprite.p, this->params[2], a);
-        this->params[2] = a;
+        Sprite_SetAnimParam(sprite.p, params[2], a);
+        params[2] = a;
     }
     if (loadText) {
-        this->name.text = Item_GetLocalizedName(item);
+        name.text = Item_GetLocalizedName(item);
         for (i = 0; i < 3; i++) {
-            this->subs[i].text = Item_GetLocalizedAsset(item, i);
+            subs[i].text = Item_GetLocalizedAsset(item, i);
         }
     }
 }
-}
 
-extern "C" {
-
-void KartInfoPanel::SetLayer(int v) {
-    this->layer = v;
-}
+void KartInfoPanel::SetLayer(int v) { layer = v; }
 
 void KartInfoPanel::SetLayerAndSprite(int v) {
-    this->layer = v;
-    this->sprite->layer = this->layer;
-}
+    layer = v;
+    sprite->layer = layer;
 }
 
-/* Output of SpriteAnim_Sample; only the leading position is read here. */
+/* MSL <wchar.h>, which game units do not see. */
 extern "C" {
 wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 }
@@ -139,8 +132,7 @@ static void ResetAlpha(KartInfoPanel *self) {
     self->alpha = 1.0f;
 }
 
-KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanelEntries[k].res, 1, 0))
-{
+KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanelEntries[k].res, 1, 0)) {
     int t;
     int i;
     SpriteAnimSample pos;

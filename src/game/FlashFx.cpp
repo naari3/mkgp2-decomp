@@ -1,6 +1,5 @@
 #include "game/FlashFx_rescue.h"
 
-
 void FlashFx::Restart() {
     speed = 0.0f;
     alpha = 0.0f;
@@ -23,9 +22,7 @@ void FlashFx::Hide() {
     ring.p->alpha = 0.0f;
 }
 
-void FlashFx::FadeOut() {
-    speed = -0.025f;
-}
+void FlashFx::FadeOut() { speed = -0.025f; }
 
 void FlashFx::Show() {
     if (speed > 0.0f || 1.0f == alpha) {
@@ -44,7 +41,6 @@ void FlashFx::Draw() {
         ring.p->Draw();
     }
 }
-
 
 void FlashFx::Update() {
     if (state == 0 && !ring.p->IsPlaying()) {
@@ -80,11 +76,9 @@ extern "C" void FlashFx_Destroy(void) {
     }
 }
 
-
 extern "C" FlashFx *FlashFx_GetInstance(void) {
     if (g_flashFx == 0) {
         g_flashFx = new FlashFx;
     }
     return g_flashFx;
 }
-

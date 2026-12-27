@@ -31,16 +31,13 @@ struct clRaceCountNum : clCTaskInterface {
     void Draw();
 };
 
-clRaceCountNum::~clRaceCountNum() {
-}
+clRaceCountNum::~clRaceCountNum() {}
 
 extern "C" clRaceCountNum *clRaceCountNum_Create(int kind, int layer, int id) {
     return new clRaceCountNum(kind, layer, id);
 }
 
-void clRaceCountNum::Finish() {
-    delete this;
-}
+void clRaceCountNum::Finish() { delete this; }
 
 extern "C" void clRaceCountNum_Load(void) {
     PreloadResource(0xB1E);

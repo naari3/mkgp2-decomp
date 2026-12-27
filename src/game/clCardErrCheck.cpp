@@ -20,13 +20,9 @@ extern int g_cardErrorAction;
 
 #include "game/types/clMnCardClasses.h"
 
-extern "C" void clMnCardT0Interface_DrawOwner(FlowController *self) {
-    self->owner->Draw();
-}
+extern "C" void clMnCardT0Interface_DrawOwner(FlowController *self) { self->owner->Draw(); }
 
-static inline bool IsSceneActive(FlowController *self) {
-    return self->owner->Find(100) != 0;
-}
+static inline bool IsSceneActive(FlowController *self) { return self->owner->Find(100) != 0; }
 
 extern "C" void FlowSceneHost_UpdateScenes(FlowController *self) {
     bool active = IsSceneActive(self);
@@ -44,16 +40,11 @@ extern "C" void FlowSceneHost_UpdateScenes(FlowController *self) {
     self->owner->Update();
 }
 
-extern "C" bool FlowSceneHost_HasEjectTask(FlowController *self) {
-    return self->owner->Find(100) != 0;
-}
+extern "C" bool FlowSceneHost_HasEjectTask(FlowController *self) { return self->owner->Find(100) != 0; }
 
-clCardErrCheck::~clCardErrCheck() {
-    list->KillAll();
-}
+clCardErrCheck::~clCardErrCheck() { list->KillAll(); }
 
-clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {
-}
+clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {}
 
 static inline int MapCommonCardError(int code) {
     int handled;
@@ -164,7 +155,9 @@ extern "C" int CardErr_CheckRead(int code) {
         g_cardErrorAction = CARDACT_UNREADABLE;
         break;
     case CARDRW_CARD_USED_UP:
-        if (Sci2Card_GetUnpackStatusCode() == CARDREAD_UPDATE_PENDING) g_cardErrorAction = CARDACT_UPDATE_PENDING;
+        if (Sci2Card_GetUnpackStatusCode() == CARDREAD_UPDATE_PENDING) {
+            g_cardErrorAction = CARDACT_UPDATE_PENDING;
+        }
         break;
     case CARDRW_ERR_UNUSABLE_CARD:
         g_cardErrorAction = CARDACT_UNUSABLE_STATUS;

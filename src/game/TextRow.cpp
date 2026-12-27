@@ -13,17 +13,11 @@
 #include "game/types/TextRow.h"
 
 /* FlowScene.h declares these on TextManager; same object. */
-static inline void SetText(TextManager *t, const char *s) {
-    t->SetTexture(s);
-}
+static inline void SetText(TextManager *t, const char *s) { t->SetTexture(s); }
 
-static inline void SetPos(TextManager *t, float x, float y) {
-    t->SetPos(x, y);
-}
+static inline void SetPos(TextManager *t, float x, float y) { t->SetPos(x, y); }
 
-static inline void SetAlign(TextManager *t, int mode) {
-    t->SetAlign(mode);
-}
+static inline void SetAlign(TextManager *t, int mode) { t->SetAlign(mode); }
 
 #include "game/ColorPack.h"
 
@@ -51,8 +45,6 @@ TextRow::~TextRow() {
     }
 }
 
-
-
 extern "C" void TextRow_Draw(TextRow *row) {
     void *list = TextRenderer_GetInstance();
     for (std::vector<TextManager *>::iterator it = row->sprites.begin(); it != row->sprites.end(); it++) {
@@ -60,7 +52,8 @@ extern "C" void TextRow_Draw(TextRow *row) {
     }
 }
 
-extern "C" void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
+extern "C" void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b,
+                                float spacing) {
     row->dirty = 1;
     TextManager *t = new TextManager;
     SetText(t, text);
