@@ -1,5 +1,5 @@
-#ifndef GAME_CARDCREDITFLOW_PRIVATE_H
-#define GAME_CARDCREDITFLOW_PRIVATE_H
+#ifndef GAME_MNCARDRENEW_PRIVATE_H
+#define GAME_MNCARDRENEW_PRIVATE_H
 #include "game/ItemDisplay.h"
 #include "game/CreditIds.h"
 /* game/MnCardRenew.cpp: clMnCardRenew (types/clMnCardRenew.h) and the

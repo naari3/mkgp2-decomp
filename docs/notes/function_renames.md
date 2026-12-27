@@ -3532,3 +3532,4 @@ PcbLink_Destroy	clButtonLamp_Destroy
 - 2026-12-27 lane 2: g_challengeCupTexIds -> g_challengeScoreTextIds (clCSResultChallenge: the GetLangText ids shown before and after the score; struct TexIdPair -> ScoreTextIds {before, after}).
 - 2026-12-27 lane 2: PlayerData.volumeFlag (and LegacyCardData.volumeFlag) -> cardUse: the copy of g_cardUse that SetCardUse publishes ("getCardUse" in ItemSelectAllowed.c); PlayerData::Reset(updateVolume) -> Reset(updateCardUse).
 - 2026-12-27 lane 2: PlayerData.special -> writeLocTest (the next card write saves a version 0, location test, card).
+- 2026-12-27 lane 2: include/game/CardCreditFlowPrivate.h -> include/game/MnCardRenewPrivate.h (private header of src/game/MnCardRenew.cpp).
