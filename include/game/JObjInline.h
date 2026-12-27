@@ -8,8 +8,8 @@
  * 0x3aa / 0x3e5) and copy the vector whole; clCGameMR's calls match only
  * without those, so such TUs keep their own copies for now.
  * Include this only where they are used: every inline in a widely included
- * header shifts the @N extab names of the TUs that include it
- * (tools/extab_renumber.py).
+ * header shifts the @N numbers of the TUs that include it, and their data
+ * keys with them (tools/data_key_check.py --write).
  */
 #include "game/types/HSD_JObj.h"
 #include "game/JObjNav.h"
