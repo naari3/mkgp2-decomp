@@ -21,7 +21,7 @@ inline CardRead::CardRead(unsigned char m)
     msg.p->SetLayer(5);
     if (ServiceValue_Get() || !ServiceEnable_Get()) {
         msg->autoClose = 1;
-        clFlowKart_SetupTextLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
+        FlowPanel_SetLayout(msg.p, FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
         next = STATE_DONE;
@@ -103,7 +103,7 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
             SetInput(1);
         }
         if (self->timeLeft > 0.0f && self->msg->state == 0) {
-            clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_INSERT_CARD);
+            FlowPanel_SetLayout(self->msg.p, FLOWMSG_INSERT_CARD);
             SetInput(1);
             if (self->prompted == 0) {
                 self->prompted = 1;
@@ -251,7 +251,7 @@ extern "C" inline unsigned char CardRead_ConsumeRetry(CardRead *self) {
         if (self->msg->state != 0) {
             self->msg.p->Close();
         }
-        clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_START_WITHOUT_CARD);
+        FlowPanel_SetLayout(self->msg.p, FLOWMSG_START_WITHOUT_CARD);
         ChoicePanel_Choose(self->panel.p, 1, 0);
         return 1;
     }
@@ -260,7 +260,7 @@ extern "C" inline unsigned char CardRead_ConsumeRetry(CardRead *self) {
 
 extern "C" inline void CardRead_TickEject(CardRead *self) {
     if (self->msg->layout != FLOWMSG_TAKE_CARD && self->msg->state == 0) {
-        clFlowKart_SetupTextLayout(self->msg.p, FLOWMSG_TAKE_CARD);
+        FlowPanel_SetLayout(self->msg.p, FLOWMSG_TAKE_CARD);
         self->msg->autoClose = 0;
     }
     if (card_eject_state_machine()) {

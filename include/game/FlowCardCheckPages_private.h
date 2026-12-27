@@ -41,7 +41,7 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 int ItemUnlock_Get(int group, int slot);
 const char *Item_GetLocalizedName(int item);
-const char *Item_GetLocalizedVariantText(int item, int kind);
+const char *Item_GetDescription(int item, int kind);
 void UiSE_SelectChange(void);
 void UiSE_Decide2(void);
 void UiSE_CursorMove(void);

@@ -12125,6 +12125,7 @@
     "@518": "lbl_8049BBFC"
   },
   "src/game/CoinChallenge.cpp": {
+    "SetupProjection__8clCameraFff": "Scene3D_SetupProjection",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",

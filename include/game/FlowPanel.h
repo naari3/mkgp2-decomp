@@ -14,7 +14,7 @@ extern "C" {
 
 
 
-void clFlowKart_SetupTextLayout(struct FlowPanel *self, int layout);
+void FlowPanel_SetLayout(struct FlowPanel *self, int layout);
 
 #ifdef __cplusplus
 }

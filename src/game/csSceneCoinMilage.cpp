@@ -973,9 +973,9 @@ void ItemWnd::ShowItem() {
         spr[1]->Sample(0x1ED3, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[6], pos[0], pos[1]);
         TexMgr_SetTexture(&texts[3], Item_GetLocalizedName(itemId));
-        TexMgr_SetTexture(&texts[4], Item_GetLocalizedVariantText(itemId, 0));
-        TexMgr_SetTexture(&texts[5], Item_GetLocalizedVariantText(itemId, 1));
-        TexMgr_SetTexture(&texts[6], Item_GetLocalizedVariantText(itemId, 2));
+        TexMgr_SetTexture(&texts[4], Item_GetDescription(itemId, 0));
+        TexMgr_SetTexture(&texts[5], Item_GetDescription(itemId, 1));
+        TexMgr_SetTexture(&texts[6], Item_GetDescription(itemId, 2));
         struct Buf40 { char c[0x40]; };
         *(struct Buf40 *)buf = *(const struct Buf40 *)kWork;
         int kind = ItemUnlockGrid_FindRow(itemId);
@@ -1897,11 +1897,11 @@ inline void ItemWnd::LoadItem() {
     tmp.font = 0;
     TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 0));
+    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 0));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 1));
+    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 1));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, Item_GetLocalizedVariantText(itemId, 2));
+    TexMgr_SetTexture(&tmp, Item_GetDescription(itemId, 2));
     TexMgr_Apply(&tmp);
 }
 inline void ItemWnd::LoadKart() {

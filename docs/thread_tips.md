@@ -13521,3 +13521,15 @@ SoundMgr_SE, TaruItem, BiribiriLand, clCGameDK and clCGameMR did so with
 the same main.dol; game/byvalue/VfxSlotMgr_Update.h is new (Vec3 is
 Vec, so the Vec3 copies fold too). Five more units outside 0x800D0000-
 0x801D0000 keep a VfxSlotMgr_Update copy.
+
+## Names from the Ghidra pass (lane 3, 12-27)
+
+`python3 -I tools/ghidra_names.py --game [--range LO-HI]` lists functions
+whose name in symbols.txt is still the one tools/ghidra_symbol_dump.json
+gave them, so nobody has checked it against the body. Read the body, its
+strings and callers: on 12-27 lane 3 found G2D_Begin / G2D_End swapped
+(GX_EndDraw / GX_BeginDraw), a "PlaySe" that stops a sound, an item
+category lookup named GetCourseSectionType, AI_UseItem that only sets a
+target, and item text tables whose _EN / _JP suffixes were the wrong way
+round. Names read and kept go in docs/notes/ghidra_names_checked.txt (one
+per line; `--checked docs/notes/ghidra_names_checked.txt` skips them).

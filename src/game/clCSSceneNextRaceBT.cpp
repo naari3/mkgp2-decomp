@@ -232,7 +232,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     waiter = new clCSPartsContPlayerBT;
     waiter->SetLayer(1);
     panel = new FlowPanel;
-    clFlowKart_SetupTextLayout(panel, FLOWMSG_PICTURE_18CF);
+    FlowPanel_SetLayout(panel, FLOWMSG_PICTURE_18CF);
     panel->SetPos(320.0f, 180.0f);
     panel->autoClose = 0;
     panel->SetLayer(1);

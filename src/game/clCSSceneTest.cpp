@@ -354,9 +354,9 @@ public:
                 const char *name = Item_GetLocalizedName(item);
                 Draw2D_TextF1ScaledRGBA(layer, 224.0f, 362.0f, 0.66f, 0.66f, params->r, params->g, params->b, params->a, name);
             }
-            Draw2D_TextF0RGBA(layer, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 0));
-            Draw2D_TextF0RGBA(layer, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 1));
-            Draw2D_TextF0RGBA(layer, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 2));
+            Draw2D_TextF0RGBA(layer, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetDescription(item, 0));
+            Draw2D_TextF0RGBA(layer, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetDescription(item, 1));
+            Draw2D_TextF0RGBA(layer, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetDescription(item, 2));
             model->SetAlpha(1.0f);
             PreviewModel_Queue(model, 0);
         }

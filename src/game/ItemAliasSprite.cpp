@@ -164,7 +164,7 @@ extern "C" {
 
 #include "game/ItemAlias.h"
 
-int GetCourseSectionType(int idx) {
+int Item_GetCategory(int idx) {
     if (idx < 0 || 0x115 < idx) {
         return 0;
     }
@@ -231,11 +231,10 @@ const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey
 
 const char *ItemRes_LookupByKey_Thunk(int key) { return ItemRes_LookupDatPathByKey(key); }
 
-/* Localized asset rows contain three variant pointers (12-byte stride).
- * Alias lookup writes a byte flag; its returned word selects the index table.
- */
+/* An item's description (three lines), in Japanese while
+ * isEnglishVersion() is 0. Unknown ids show row 0x146. */
 
-const char *Item_GetLocalizedVariantText(int id, int variant) {
+const char *Item_GetDescription(int id, int variant) {
     int index;
     unsigned char aliasScratch[8];
 
@@ -254,11 +253,10 @@ const char *Item_GetLocalizedVariantText(int id, int variant) {
     }
 }
 
-/* Localized asset rows contain three variant pointers (12-byte stride).
- * Alias lookup writes a byte flag; its returned word selects the index table.
- */
+/* An item's short description (three lines; the item screens and
+ * KartInfoPanel show it), in Japanese while isEnglishVersion() is 0. */
 
-const char *Item_GetLocalizedAsset(int id, int variant) {
+const char *Item_GetShortDescription(int id, int variant) {
     int index;
     unsigned char aliasScratch[8];
 
@@ -271,9 +269,9 @@ const char *Item_GetLocalizedAsset(int id, int variant) {
         variant = 0;
     }
     if (isEnglishVersion() == 0) {
-        return g_itemAssetTable_EN[index][variant];
+        return g_itemShortDescJp[index][variant];
     } else {
-        return g_itemAssetTable_JP[index][variant];
+        return g_itemShortDescEn[index][variant];
     }
 }
 

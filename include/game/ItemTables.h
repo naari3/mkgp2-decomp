@@ -12,9 +12,9 @@ extern "C" {
 void *ItemRes_LookupByKey_Thunk(int key);
 int ItemUnlock_Get(int, int);
 int Item_GetIconSprite(int item, int outAliasByte);
-const char *Item_GetLocalizedAsset(int, int);
+const char *Item_GetShortDescription(int, int);
 const char *Item_GetLocalizedName(int);
-const char *Item_GetLocalizedVariantText(int item, int line);
+const char *Item_GetDescription(int item, int line);
 int Item_GetOverlayIcon(int);
 int Item_GetResourceId(int item);
 int Item_GetTier(int);

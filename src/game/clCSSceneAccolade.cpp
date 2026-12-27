@@ -774,9 +774,9 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     } else {
         Draw2D_TextF0Alpha(0, 224.0f, 362.0f, alpha, Item_GetLocalizedName(item));
     }
-    Draw2D_TextF0Alpha(0, 424.0f, 378.0f, alpha, Item_GetLocalizedVariantText(item, 0));
-    Draw2D_TextF0Alpha(0, 424.0f, 398.0f, alpha, Item_GetLocalizedVariantText(item, 1));
-    Draw2D_TextF0Alpha(0, 424.0f, 418.0f, alpha, Item_GetLocalizedVariantText(item, 2));
+    Draw2D_TextF0Alpha(0, 424.0f, 378.0f, alpha, Item_GetDescription(item, 0));
+    Draw2D_TextF0Alpha(0, 424.0f, 398.0f, alpha, Item_GetDescription(item, 1));
+    Draw2D_TextF0Alpha(0, 424.0f, 418.0f, alpha, Item_GetDescription(item, 2));
     if (this->itemTrio != 0) {
         this->itemTrio->SetColor(alpha);
         this->itemTrio->Apply();

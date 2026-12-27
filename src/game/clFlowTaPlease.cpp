@@ -275,7 +275,7 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     text->color=0xE02020FF;
     for(int i=0;i<3;i++) {
         texts[i]=new C8Text;
-        texts[i]->SetTexture(Item_GetLocalizedAsset(0x7D,i));
+        texts[i]->SetTexture(Item_GetShortDescription(0x7D,i));
     }
     params[0]=sprite->FindParam(0x1ECD);
     params[1]=sprite->FindParam(0x1ECF);

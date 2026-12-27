@@ -19,7 +19,7 @@ extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int g_cardRenewFadeLength;
 #include "game/clFlowItem.h"
 void CoinCounter_Draw(CoinCounter*);
-void clFlowKart_SetupTextLayout(FlowPanel*,int);
+void FlowPanel_SetLayout(FlowPanel*,int);
 void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
 void PlayerData_ResetForFlow();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);

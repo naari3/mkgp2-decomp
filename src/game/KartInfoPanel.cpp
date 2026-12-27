@@ -93,7 +93,7 @@ void KartInfoPanel::SetItem(int item, unsigned char loadText) {
     if (loadText) {
         name.text = Item_GetLocalizedName(item);
         for (i = 0; i < 3; i++) {
-            subs[i].text = Item_GetLocalizedAsset(item, i);
+            subs[i].text = Item_GetShortDescription(item, i);
         }
     }
 }

@@ -584,9 +584,9 @@ void clFlowCCItem::Select(int delta) {
         PositionSelection();
         grp[1]->SetAnimParamCached(resId, res);
         text[4]->SetTexture(Item_GetLocalizedName(item));
-        text[5]->SetTexture(Item_GetLocalizedVariantText(item, 0));
-        text[6]->SetTexture(Item_GetLocalizedVariantText(item, 1));
-        text[7]->SetTexture(Item_GetLocalizedVariantText(item, 2));
+        text[5]->SetTexture(Item_GetDescription(item, 0));
+        text[6]->SetTexture(Item_GetDescription(item, 1));
+        text[7]->SetTexture(Item_GetDescription(item, 2));
         int param = Item_GetOverlayIcon(item);
         int anim = -1;
         if (param >= 0) anim = param + 0x1E1D;
@@ -817,9 +817,9 @@ void clFlowCCCharaItem::Select(int delta) {
         grp[8]->SetAnimParamCached(resId, res);
         grp[1]->SetAnimParamCached(resId, res);
         text[4]->SetTexture(Item_GetLocalizedName(item));
-        text[5]->SetTexture(Item_GetLocalizedVariantText(item, 0));
-        text[6]->SetTexture(Item_GetLocalizedVariantText(item, 1));
-        text[7]->SetTexture(Item_GetLocalizedVariantText(item, 2));
+        text[5]->SetTexture(Item_GetDescription(item, 0));
+        text[6]->SetTexture(Item_GetDescription(item, 1));
+        text[7]->SetTexture(Item_GetDescription(item, 2));
         int anim = Item_GetOverlayIcon(item);
         int newParam = -1;
         if (anim >= 0) newParam = anim + 0x1E1D;

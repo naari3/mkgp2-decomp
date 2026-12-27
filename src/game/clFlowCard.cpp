@@ -332,7 +332,7 @@ struct CardRead {
         if (msg->state == FlowPanel::STATE_CLOSED) {
             msg.p->Close();
         }
-        clFlowKart_SetupTextLayout(msg.p, text);
+        FlowPanel_SetLayout(msg.p, text);
         card_eject_init();
     }
 };

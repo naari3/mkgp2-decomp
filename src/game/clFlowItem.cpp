@@ -474,9 +474,9 @@ RefillChoice::RefillChoice() {
             else id = g_itemGridIds[row][column];
             if (player->unlockFlags[id] == 1) {
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, id);
-                text.SetTexture(Item_GetLocalizedAsset(descriptor, 0));
+                text.SetTexture(Item_GetShortDescription(descriptor, 0));
                 TexMgr_Apply(&text);
-                text.SetTexture(Item_GetLocalizedAsset(descriptor, 1));
+                text.SetTexture(Item_GetShortDescription(descriptor, 1));
             }
         }
     }
@@ -530,9 +530,9 @@ void RefillChoice::Update() {
                 int column = this->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, column, row));
                 text[0]->SetTexture(Item_GetLocalizedName(descriptor));
-                text[1]->SetTexture(Item_GetLocalizedAsset(descriptor, 0));
-                text[2]->SetTexture(Item_GetLocalizedAsset(descriptor, 1));
-                text[3]->SetTexture(Item_GetLocalizedAsset(descriptor, 2));
+                text[1]->SetTexture(Item_GetShortDescription(descriptor, 0));
+                text[2]->SetTexture(Item_GetShortDescription(descriptor, 1));
+                text[3]->SetTexture(Item_GetShortDescription(descriptor, 2));
                 groups[0]->SetAnimParamCached(0x1ecf, 0x1ecd);
                 groups[0]->SetAnimParamCached(0x1ed1, 0x1ecd);
                 groups[0]->SetAnimParamCached(0x1ed3, 0x1ecd);
@@ -767,9 +767,9 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         self->groups[group]->sprite->Sample(0x1ed3, &pos);
         self->texts[i][3]->SetPos(pos.x, pos.y);
         self->texts[i][0]->SetTexture(Item_GetLocalizedName(item));
-        self->texts[i][1]->SetTexture(Item_GetLocalizedAsset(item, 0));
-        self->texts[i][2]->SetTexture(Item_GetLocalizedAsset(item, 1));
-        self->texts[i][3]->SetTexture(Item_GetLocalizedAsset(item, 2));
+        self->texts[i][1]->SetTexture(Item_GetShortDescription(item, 0));
+        self->texts[i][2]->SetTexture(Item_GetShortDescription(item, 1));
+        self->texts[i][3]->SetTexture(Item_GetShortDescription(item, 2));
         self->groups[group]->SetAnimParamCached(0x1ecf, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed1, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed3, 0x1ecd);

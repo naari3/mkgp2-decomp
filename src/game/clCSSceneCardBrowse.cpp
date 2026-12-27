@@ -556,9 +556,9 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
             } else {
                 Draw2D_TextF0Alpha(layer, px - 192.0f, py - 29.0f, alpha, Item_GetLocalizedName(id));
             }
-            Draw2D_TextF0Alpha(layer, tx = 12.0f + px, py - 25.0f, alpha, Item_GetLocalizedVariantText(id, 0));
-            Draw2D_TextF0Alpha(layer, tx, py - 3.0f, alpha, Item_GetLocalizedVariantText(id, 1));
-            Draw2D_TextF0Alpha(layer, tx, 19.0f + py, alpha, Item_GetLocalizedVariantText(id, 2));
+            Draw2D_TextF0Alpha(layer, tx = 12.0f + px, py - 25.0f, alpha, Item_GetDescription(id, 0));
+            Draw2D_TextF0Alpha(layer, tx, py - 3.0f, alpha, Item_GetDescription(id, 1));
+            Draw2D_TextF0Alpha(layer, tx, 19.0f + py, alpha, Item_GetDescription(id, 2));
         } else {
             Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(0, 0), 0);
         }

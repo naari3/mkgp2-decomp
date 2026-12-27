@@ -79,7 +79,7 @@ void clCSSceneChangeSingle::Update() {
     bool pressed = MenuInput_Get()->held == 1;
     switch (state) {
     case STATE_INTRO:
-        clFlowKart_SetupTextLayout(panel, FLOWMSG_NO_CHALLENGER);
+        FlowPanel_SetLayout(panel, FLOWMSG_NO_CHALLENGER);
         panel->showBg = 0;
         state = STATE_MESSAGE;
         break;

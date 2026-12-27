@@ -449,8 +449,9 @@ TPLHolder::~TPLHolder() {
 
 extern "C" {
 
-/* GX_EndDraw @ 0x801F7C18: leaves the 2D pass. */
-void GX_EndDraw(unsigned int mode) {
+/* G2D_Begin @ 0x801F7C18: enters the 2D pass (saves the GX state, sets the
+ * depth test and the overlay view). Callers draw between it and G2D_End. */
+void G2D_Begin(unsigned int mode) {
     g_g2dDrawMode = (unsigned char)mode;
     GXSetZCompLoc(0);
     if (mode & 0xFF) {
@@ -466,8 +467,8 @@ void GX_EndDraw(unsigned int mode) {
     g_g2dCachedDraw.texture = 0;
 }
 
-/* GX_BeginDraw @ 0x801F7B98: enters the 2D pass. */
-void GX_BeginDraw(void) {
+/* G2D_End @ 0x801F7B98: leaves the 2D pass and restores the saved GX state. */
+void G2D_End(void) {
     GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(1);
