@@ -73,7 +73,7 @@ struct LastSecondsDigit {
         : scale(new clFloatCounter(0.0f)), fade(new clIntCounter), active(0), x(0.0f) {
         ResCtrl rc;
         rc.resId = RES_LAST_DIGIT_0;
-        rc.mode = 4;
+        rc.mode = RESCTRL_TEV_ADD;
         sprite = rc.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(sprite, 0);
         SpriteHandle_RecomputeCull(sprite);

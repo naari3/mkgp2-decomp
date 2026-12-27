@@ -41,7 +41,7 @@ void clFAllDisp::Draw() {
         r.Show(px, (y + dy) + slide->Value(), 1.0f);
         r.SetScale(s);
         r.DrawOnce(3);
-        r.mode = 3;
+        r.mode = RESCTRL_TEV_TINT;
         r.SetColor(fade->Value() | 0xFFFFFF00);
         r.DrawOnce(3);
     }

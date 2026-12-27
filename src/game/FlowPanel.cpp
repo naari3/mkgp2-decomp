@@ -211,7 +211,7 @@ void FlowPanel::Draw() {
     if (showBg == 1) {
         ResCtrl rc;
         unsigned int color;
-        rc.mode = 2;
+        rc.mode = RESCTRL_TEV_COLOR;
         rc.width = 640.0f;
         rc.height = 480.0f;
         rc.flag = 1;

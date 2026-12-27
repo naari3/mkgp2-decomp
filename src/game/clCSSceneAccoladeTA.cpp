@@ -204,7 +204,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     glow = new SpriteBox(&rc, 6);
     glow->SetActive(0);
     rc.Clear();
-    rc.mode = 2;
+    rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0);

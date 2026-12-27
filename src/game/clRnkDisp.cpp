@@ -31,7 +31,7 @@ clRnkDisp::clRnkDisp(int layer_)
     ResCtrl res;
     res.resId = RES_RANK_0;
     sprites[0] = res.CreateHandle(layer);
-    res.mode = 3;
+    res.mode = RESCTRL_TEV_TINT;
     sprites[1] = res.CreateHandle(layer);
     for (int i = 0; i < 2; ++i) {
         SpriteHandle_SetActiveFlag(sprites[i], 0);

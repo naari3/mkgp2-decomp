@@ -30,7 +30,7 @@ static inline void NamCamAddCountdown(clYTaskManager<clMnTaskInterface> *list, i
 
 static inline void NamCamDrawBorders() {
     ResCtrl rc;
-    rc.mode = 2;
+    rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(lbl_806DA580, lbl_806DA584);
     rc.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
     rc.SetColor(0x1BFFFF);
@@ -523,7 +523,7 @@ void clEzNamCam2::Update() {
     ResCtrl overlay;
     unsigned int color = self->color | (unsigned char)self->fade->Value();
     overlay.Clear();
-    overlay.mode = 2;
+    overlay.mode = RESCTRL_TEV_COLOR;
     overlay.SetSize(lbl_806DA580, lbl_806DA584);
     overlay.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
     overlay.SetColor(color);

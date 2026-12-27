@@ -30,7 +30,7 @@ clStartGo::clStartGo(int layer_, int id_)
         rc.resId = RES_START_GO;
         rc.Show(sStartCenter.x, sStartCenter.y, 1.0f);
         sprites[0] = rc.CreateHandle(layer);
-        rc.mode = 3;
+        rc.mode = RESCTRL_TEV_TINT;
         sprites[1] = rc.CreateHandle(layer);
         SetVisible(0, 0);
         SetVisible(1, 0);
