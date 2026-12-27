@@ -13,12 +13,7 @@ extern "C" {
 #endif
 
 void TexMgr_Apply(void *mgr);
-void TexMgr_ApplyAlign(struct TextManager *label);
-void TexMgr_SetAlign(struct TextManager *text, int align);
 void TexMgr_Init(void *self);
-void TexMgr_SetPos(struct TextManager *text, float x, float y);
-void TexMgr_SetScale(struct TextManager *text, float sx, float sy);
-void TexMgr_SetTexture(struct TextManager *self, const char *format, ...);
 void TextRenderer_Draw(void *a, struct TextManager *tm, int layer);
 void *TextRenderer_GetInstance(void);
 

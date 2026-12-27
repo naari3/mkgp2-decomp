@@ -178,7 +178,6 @@ unsigned char CameraAvailable_Get();
 unsigned char CameraOff_Get();
 void SetSyncTarget(int);
 unsigned char Sci2Card_IsCardInReader();
-void TexMgr_SetScale(TextManager *, float, float);
 extern const char lbl_806DA5AC[1];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
 extern const int g_namCamMenuTimeShort, g_namCamMenuTime;

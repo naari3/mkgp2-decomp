@@ -10,7 +10,7 @@ struct TextManager;
 typedef struct FlowPanelEntry {
     int resource[2];
     const char *text[3];
-    int align;    /* text alignment (TexMgr_SetAlign); 1 centres the rows */
+    int align;    /* text alignment (TextManager::SetAlign); 1 centres the rows */
     int iconMode; /* 2: the left icon sits in the middle; 3: the busy icon (saving) is shown */
 } FlowPanelEntry;
 
