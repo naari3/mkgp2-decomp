@@ -806,7 +806,6 @@ int KartDriver::CancelAndQueueDefault() {
 /* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
  * (tools/data2c.py). The functions reach them through the unit's .rodata
  * anchor. */
-/* element type read off the values (all floats), not from code */
 #include "game/speed_curves.h"
 /* The model file tables. Their strings are literals: the compiler places an
  * initializer's literals in .rodata while it parses it, which is where the

@@ -72,7 +72,7 @@ Vec g_carrotEffectOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 1.7f, -1.0f }
 };
-/* element type read off the values (all small integers), not from code */
+/* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimA_track0[5] = {
     0, 2, 150, 210, -1
 };
@@ -92,7 +92,7 @@ AnimEntry g_twinOverlayAnimA[5] = {
     { ANIMTRACK_VALUE, { 0, 0, 0 }, &g_twinOverlayAnimA_track11 },
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
-/* element type read off the values (all small integers), not from code */
+/* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0[4] = {
     0, 7, 210, -1
 };
@@ -102,7 +102,7 @@ float g_twinOverlayAnimB_track8[3] = {
 float g_twinOverlayAnimB_track9[3] = {
     0.1f, 1.0f, 2.0f
 };
-/* element type read off the values (all small integers), not from code */
+/* key frame times, ended by -1 (ANIMTRACK_KEYS) */
 int g_twinOverlayAnimB_track0b[4] = {
     0, 150, 210, -1
 };
