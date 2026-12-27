@@ -59,7 +59,7 @@ unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, fl
 unsigned char g_playDemoActive;
 
 /*
- * PathManager_Lookups @ 0x8003B454 - 0x8003B668 (3 fns, 1 TU bundle).
+ * 0x8003B454 - 0x8003B668 (3 functions, once PathManager_Lookups.c).
  *
  *   0x8003B454 Path_LookupCheckpointOffset  (size 0xD0)
  *   0x8003B524 Path_LookupMaxProgressOffset (size 0xD0)

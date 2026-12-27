@@ -91,7 +91,7 @@ static inline float ChildLineScale(float inverseLength, float offset,
 
 
 
-/* per child: three times, three scales, three alphas (as Effect_KartJoint12) */
+/* per child: three times, three scales, three alphas (as Effect_KartJoint12_3Stage_Update's) */
 DustCurve g_dustBurstCurves[4] = {
     { { 0.0f, 2.0f, 5.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 1.0f, 0.0f } },

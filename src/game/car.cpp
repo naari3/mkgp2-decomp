@@ -135,7 +135,6 @@ extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, float r, float g, f
  * constructor and destructor by their link names */
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
-/* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
 extern void __ct__15CollisionObjectFii(void *, int, int);
 #include "libc/string.h"
 #include "game/types/math_fns.h"
@@ -1131,6 +1130,7 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  OnFallOff__11clCarObje
     }
 }
 
+/* Forwards its own argument to KartMovement::SetRotation (r4 is left alone). */
 void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 SetRotation__11clCarObjectCFPf */
     movement.get()->SetRotation(m);
 }
