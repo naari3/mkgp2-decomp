@@ -1,23 +1,6 @@
-/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
-#define TEXTMANAGER_EXTERN_CTOR
 /*
  * csSceneCoinMilage.cpp (0x8021F088..0x80224ECC): clCSSceneCoinMilage, the
  * coin mileage scene after a race, and the menu nodes it draws.
- *
- * GC/2.6, -inline deferred,noauto -sym on: the definitions are in reverse
- * address order. Class tables, base lists and RTTI come from the compiler;
- * FadeTrack's constructor is the .text of its own header, hence last.
- */
-#include "game/sprite/Sprite.h"
-#include "game/GameIds.h"
-#include "game/Rumble.h"
-#include "game/clsound/ClSound.h"
-#include <vector>
-#include "game/types/PlayerData.h"
-#include <memory>
-/*
- * 0x8021F088..0x80224ECC: csSceneCoinMilage.cpp, clCSSceneCoinMilage
- * (vtable __vt__19clCSSceneCoinMilage, base clSceneInterface __vt__16clSceneInterface).
  *
  * After a race the scene rains coins, adds up the coins earned this game
  * into the coin mileage, then walks through every item the new mileage
@@ -26,7 +9,20 @@
  * The menu nodes it draws (nsMenuUtil::clMenuNode, vtable __vt__Q210nsMenuUtil10clMenuNode):
  * clGetCoinLine / clGetSumLine (one line of the coin breakdown),
  * clCoinPerfect (the "perfect" bonus) and clGetCoinSum (the mileage total).
+ *
+ * GC/2.6, -inline deferred,noauto -sym on: the definitions are in reverse
+ * address order. Class tables, base lists and RTTI come from the compiler;
+ * FadeTrack's constructor is the .text of its own header, hence last.
  */
+/* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
+#define TEXTMANAGER_EXTERN_CTOR
+#include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
+#include "game/Rumble.h"
+#include "game/clsound/ClSound.h"
+#include <vector>
+#include "game/types/PlayerData.h"
+#include <memory>
 
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
