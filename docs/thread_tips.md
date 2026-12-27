@@ -14227,3 +14227,10 @@ Not the same thing: a file's `static` helpers that take `clFlowCup *self`
 and are inlined into the members (no symbol of their own). Made inline
 members of clFlowCup (12-27), every function and the report stayed the same
 but main.dol changed in 17476 bytes, so they were left as they are.
+A file's `static inline` helpers that take `clFlowCup *self` can become
+inline members the same way (12-27: DrawSide, UpdateSides, ShowTile and
+three more: body `self` becomes `this`, calls
+`F(this, ...)` to `F(...)`, declarations into the class). Leave the plain
+`static` ones that the target keeps out of line (clFlowCup's CountDown,
+CreateMusic, StopTimer are local functions in the object): as inline members
+they were inlined and main.dol changed, although the report did not show it.

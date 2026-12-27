@@ -47,12 +47,12 @@ static inline void DrawSprite(void *spr) {
     }
 }
 
-static inline void DrawSide(clFlowCup *self) {
-    if (self->arrowLeft != 0 && self->showArrowLeft != 0) {
-        self->arrowLeft->Draw();
+inline void clFlowCup::DrawSide() {
+    if (this->arrowLeft != 0 && this->showArrowLeft != 0) {
+        this->arrowLeft->Draw();
     }
-    if (self->arrowRight != 0 && self->showArrowRight != 0) {
-        self->arrowRight->Draw();
+    if (this->arrowRight != 0 && this->showArrowRight != 0) {
+        this->arrowRight->Draw();
     }
 }
 
@@ -108,26 +108,26 @@ const CupSide g_cupArrowPositions[8] = {
 };
 extern short g_cupMusicIds[];
 
-static inline void SetPairAlpha(clFlowCup *self, float a) {
-    self->pairs[0].a->alpha = a;
-    self->pairs[0].b->alpha = a;
-    self->pairs[1].a->alpha = a;
-    self->pairs[1].b->alpha = a;
-    self->pairs[2].a->alpha = a;
-    self->pairs[2].b->alpha = a;
-    self->pairs[3].a->alpha = a;
-    self->pairs[3].b->alpha = a;
-    self->message->alpha = a;
-    self->pairAlpha = a;
+inline void clFlowCup::SetPairAlpha(float a) {
+    this->pairs[0].a->alpha = a;
+    this->pairs[0].b->alpha = a;
+    this->pairs[1].a->alpha = a;
+    this->pairs[1].b->alpha = a;
+    this->pairs[2].a->alpha = a;
+    this->pairs[2].b->alpha = a;
+    this->pairs[3].a->alpha = a;
+    this->pairs[3].b->alpha = a;
+    this->message->alpha = a;
+    this->pairAlpha = a;
 }
 
-static inline void PlayCupMusic(clFlowCup *self, int sel) {
-    if (self->music != 0 && self->musicState == 1) {
-        self->musicSel = sel;
-        self->music->SetupAnim(0x183, 0, 0);
-        self->music->SetAnimParam(0x1744, g_cupMusicIds[self->musicSel]);
-        self->music->Preload();
-        self->music->SetFlag(1);
+inline void clFlowCup::PlayCupMusic(int sel) {
+    if (this->music != 0 && this->musicState == 1) {
+        this->musicSel = sel;
+        this->music->SetupAnim(0x183, 0, 0);
+        this->music->SetAnimParam(0x1744, g_cupMusicIds[this->musicSel]);
+        this->music->Preload();
+        this->music->SetFlag(1);
     }
 }
 
@@ -142,42 +142,42 @@ static void CreateMusic(clFlowCup *self);
 static void CountDown(clFlowCup *self);
 static void StopTimer(clFlowCup *self);
 
-static inline void UpdateSides(clFlowCup *self) {
+inline void clFlowCup::UpdateSides() {
     Sprite *spr;
 
-    self->RefreshUnlocks(self->round);
-    self->showArrowLeft = 0;
-    spr = self->arrowLeft;
+    this->RefreshUnlocks(this->round);
+    this->showArrowLeft = 0;
+    spr = this->arrowLeft;
     if (spr != 0) {
-        Sprite_SetPos(spr, g_cupArrowPositions[self->round].x0, g_cupArrowPositions[self->round].y0);
-        TurnArrow(&self->arrowLeft, g_cupArrowPositions[self->round].rot0);
-        if (self->round != 0 || self->mode == clFlowCup::PAGE_SECOND) {
-            self->showArrowLeft = 1;
+        Sprite_SetPos(spr, g_cupArrowPositions[this->round].x0, g_cupArrowPositions[this->round].y0);
+        TurnArrow(&this->arrowLeft, g_cupArrowPositions[this->round].rot0);
+        if (this->round != 0 || this->mode == clFlowCup::PAGE_SECOND) {
+            this->showArrowLeft = 1;
         }
     }
-    self->showArrowRight = 0;
-    spr = self->arrowRight;
+    this->showArrowRight = 0;
+    spr = this->arrowRight;
     if (spr != 0) {
-        { float x = g_cupArrowPositions[self->round].x1; Sprite_SetPos(spr, x, g_cupArrowPositions[self->round].y1); }
-        TurnArrow(&self->arrowRight, g_cupArrowPositions[self->round].rot1);
-        if (self->round != 7) {
-            self->showArrowRight = 1;
+        { float x = g_cupArrowPositions[this->round].x1; Sprite_SetPos(spr, x, g_cupArrowPositions[this->round].y1); }
+        TurnArrow(&this->arrowRight, g_cupArrowPositions[this->round].rot1);
+        if (this->round != 7) {
+            this->showArrowRight = 1;
         }
-        if (self->mode == clFlowCup::PAGE_FIRST && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
-            self->showArrowRight = 1;
+        if (this->mode == clFlowCup::PAGE_FIRST && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
+            this->showArrowRight = 1;
         }
-        if (self->mode == clFlowCup::PAGE_FIRST && self->round == 6 && self->lastCupOpen == 0) {
-            self->showArrowRight = 0;
+        if (this->mode == clFlowCup::PAGE_FIRST && this->round == 6 && this->lastCupOpen == 0) {
+            this->showArrowRight = 0;
         }
-        if (self->mode == clFlowCup::PAGE_SECOND && self->round == 6 && self->lastCupOpenSecond == 0) {
-            self->showArrowRight = 0;
+        if (this->mode == clFlowCup::PAGE_SECOND && this->round == 6 && this->lastCupOpenSecond == 0) {
+            this->showArrowRight = 0;
         }
     }
 }
 
-static inline int GetRound(clFlowCup *self) {
+inline int clFlowCup::GetRound() {
     int round = 0;
-    if (self->mode == clFlowCup::PAGE_SECOND) {
+    if (this->mode == clFlowCup::PAGE_SECOND) {
         round = 4;
     }
     return round;
@@ -310,7 +310,7 @@ clFlowCup::~clFlowCup() {
     int j;
 
     DestroyRumbleController();
-    g_roundIndex = GetRound(this);
+    g_roundIndex = GetRound();
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(0);
     }
@@ -398,7 +398,7 @@ int clFlowCup::Update() {
             this->arrowLeft->SetFlag(1);
             this->arrowRight->SetFlag(1);
             this->SetTileState(this->round, TILE_SELECTED);
-            UpdateSides(this);
+            UpdateSides();
             FlowTimer_Set(this->timeLeft);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
@@ -406,7 +406,7 @@ int clFlowCup::Update() {
             SetRumbleOutput(0, 1);
         }
         if (this->timer >= 18 && this->timer <= 30) {
-            SetPairAlpha(this, ((float)this->timer - 18.0f) / 12.0f);
+            SetPairAlpha(((float)this->timer - 18.0f) / 12.0f);
         }
         break;
     case clFlowCup::STATE_SELECT: {
@@ -452,8 +452,8 @@ int clFlowCup::Update() {
         if (prev != this->round) {
             this->SetTileState(prev, TILE_UNSELECTED);
             this->SetTileState(this->round, TILE_SELECTED);
-            PlayCupMusic(this, this->round);
-            UpdateSides(this);
+            PlayCupMusic(this->round);
+            UpdateSides();
             PlaySelectChangeSE();
         }
         st = this->nextScene;
@@ -535,7 +535,7 @@ int clFlowCup::Update() {
         break;
     case clFlowCup::STATE_CLOSE:
         if (this->timer <= 10) {
-            SetPairAlpha(this, 1.0f - (float)this->timer / 10.0f);
+            SetPairAlpha(1.0f - (float)this->timer / 10.0f);
             this->frameSlideX = -640.0f * ((float)this->timer / 10.0f);
         }
         if (this->timer >= 22 && this->music == 0) {
@@ -613,7 +613,7 @@ int clFlowCup::Update() {
     if (this->music != 0 && this->music->AdvanceAnim(0.0165f) == 0) {
         if (this->musicState == 0) {
             this->musicState++;
-            PlayCupMusic(this, this->musicSel);
+            PlayCupMusic(this->musicSel);
         }
         if (this->musicState == 2) {
             delete this->music;
@@ -661,7 +661,7 @@ void clFlowCup::Draw() {
         }
     }
     if (this->state != clFlowCup::STATE_PAGE_TURN && this->round % 2 == 1) {
-        DrawSide(this);
+        DrawSide();
     }
     if (this->slots[this->round].sprite != 0) {
         this->slots[this->round].sprite->Draw();
@@ -677,7 +677,7 @@ void clFlowCup::Draw() {
         }
     }
     if (this->state != clFlowCup::STATE_PAGE_TURN && this->round % 2 == 0) {
-        DrawSide(this);
+        DrawSide();
     }
     SprSlot_Create(g_cupNames[this->round].id0, 4, 0, 0, 0);
     SprSlot_SetPos(425.0f, 338.0f);
@@ -730,13 +730,12 @@ static void CountDown(clFlowCup *self) {
 
 /* Puts a cup tile's sprite on its animation, labels it and places it. The
  * last cup shows the next entry's label while it is still locked. */
-static inline void ShowTile(clFlowCup *self, CupSlot *slot, int index, int anim, float dy)
-{
+inline void clFlowCup::ShowTile(CupSlot *slot, int index, int anim, float dy) {
     if (!slot->sprite) slot->sprite = new Sprite(anim, 0, 0);
     else slot->sprite->SetupAnim(anim, 0, 0);
-    if (self->mode == clFlowCup::PAGE_FIRST && index == 7 && self->lastCupOpen == 0)
+    if (this->mode == clFlowCup::PAGE_FIRST && index == 7 && this->lastCupOpen == 0)
         slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
-    else if (self->mode == clFlowCup::PAGE_SECOND && index == 7 && self->lastCupOpenSecond == 0)
+    else if (this->mode == clFlowCup::PAGE_SECOND && index == 7 && this->lastCupOpenSecond == 0)
         slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
     else slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index].label);
     slot->sprite->SetAnimParam(0x1780, g_cupIconIds[index].sub);
@@ -753,25 +752,25 @@ int clFlowCup::SetTileState(int index, int state) {
     slot->ticks = 0;
     switch (state) {
     case TILE_APPEAR:
-        ShowTile(this, slot, index, 52, 0.0f);
+        ShowTile(slot, index, 52, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
     case TILE_UNSELECTED:
-        ShowTile(this, slot, index, 384, 0.0f);
+        ShowTile(slot, index, 384, 0.0f);
         slot->sprite->SetScale(0.7f);
         slot->sprite->SetFlag(1);
         break;
     case TILE_DISMISS:
-        ShowTile(this, slot, index, 49, 0.0f);
+        ShowTile(slot, index, 49, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
     case TILE_SELECTED:
-        ShowTile(this, slot, index, 50, 15.0f);
+        ShowTile(slot, index, 50, 15.0f);
         slot->sprite->SetScale(1.0f);
         slot->sprite->SetFlag(1);
         break;
     case TILE_CHOSEN:
-        ShowTile(this, slot, index, 51, 15.0f);
+        ShowTile(slot, index, 51, 15.0f);
         slot->sprite->SetScale(1.0f);
         break;
     case TILE_LEAVE: slot->sprite->SetFlag(0); break;
@@ -791,7 +790,7 @@ unsigned char clFlowCup::TickSlot(int index) {
     if(slot->sprite->AdvanceAnim(0.0165f) == 1) return 1;
     switch(slot->state) {
     case TILE_APPEAR:
-        ShowTile(this, slot, index, 0x182, 0.0f);
+        ShowTile(slot, index, 0x182, 0.0f);
         slot->sprite->SetScale(0.7f);
         slot->sprite->SetFlag(1);
         break;

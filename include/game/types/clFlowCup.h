@@ -84,6 +84,12 @@ public:
     int SetTileState(int index, int state);
     unsigned char TickSlot(int index);
     void RefreshUnlocks(int round);
+    void DrawSide();
+    void SetPairAlpha(float a);
+    void PlayCupMusic(int sel);
+    void UpdateSides();
+    int GetRound();
+    void ShowTile(CupSlot *slot, int index, int anim, float dy);
 };
 
 #endif /* GAME_TYPES_CLFLOWCUP_H */
