@@ -1299,9 +1299,12 @@ C_REGION_BEGIN
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 #include "sysdolphin/baselib/state.h"
+/* not <math.h>: inside this C region it breaks the host build (linkage)
+ * and changes the unit's report (tried) */
 extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
 struct FlashVectors { unsigned char prefix[0x80]; Vec eye, up, target; };
+/* this unit's .rodata base + 0x80, see lbl_8030E618 */
 extern struct FlashVectors lbl_8030E598_p27;
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v);
 
