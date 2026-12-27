@@ -642,8 +642,8 @@ static inline void VfxSlotMgr_Update_ByValue(Vec position, Vec target) { VfxSlot
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 
-unsigned int g_rivalRunCamEye[3];
-unsigned int g_rivalRunCamInterest[3];
+Vec g_rivalRunCamEye;
+Vec g_rivalRunCamInterest;
 
 } /* extern "C" */
 #include "game/types/clInputInterface.h"
@@ -696,10 +696,10 @@ int clCGameRB::Update()
     PathManager_UpdateAll(participants);
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
-    CObj_GetEyePosition(scene, g_rivalRunCamEye);
-    CObj_GetInterest(scene, g_rivalRunCamInterest);
+    CObj_GetEyePosition(scene, &g_rivalRunCamEye);
+    CObj_GetInterest(scene, &g_rivalRunCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(*(Vec *)g_rivalRunCamEye, *(Vec *)g_rivalRunCamInterest);
+    VfxSlotMgr_Update(g_rivalRunCamEye, g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         mine = car->GetDriver()->lap;
         rival = this->rival->car->GetDriver()->lap;
