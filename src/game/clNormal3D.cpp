@@ -856,7 +856,14 @@ static inline void SetRotation(HSD_JObj *j, Quat *q) {
 }
 }
 
-/* The loops over the joint table. Both callers give every value of a loop a
+/* fakematch (inline nesting, byte offset): the three joint-table loops read
+ * the table through a byte offset kept beside the index, inside wrappers
+ * whose only job is the nesting depth.
+ * natural: `joint = self->table[index];` in one loop per job. 12-27, lane 2:
+ * indexing any one of the three loops changes clNormal3D_Exec or
+ * DriveAnimAndSkin.
+ *
+ * The loops over the joint table. Both callers give every value of a loop a
  * register that depends on how deep the inline that owns it is nested: the index
  * outermost, the joint one level in, the table cursor or offset three levels in
  * (docs/thread_tips.md, "The step an inline value is created in"). The levels
