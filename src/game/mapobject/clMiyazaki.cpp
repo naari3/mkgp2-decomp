@@ -1393,7 +1393,7 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
                 SetScene(clCSSceneAccolade_Create());
                 return 0;
             case 1:
-                g_playerData.variant = character;
+                g_playerData.lastCharacter = character;
                 SetScene(clCSSceneCardBrowse_Create()); return 0;
             case 2: SetScene(clCSSceneAttract_Create()); return 0;
             case 3: {

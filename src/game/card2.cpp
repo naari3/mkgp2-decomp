@@ -487,7 +487,7 @@ void PlayerData::Reset(unsigned char updateCardUse) {
     memset(this, 0, 12);
     this->camera = 1;
     this->live = 1;
-    this->variant = 0;
+    this->lastCharacter = 0;
     this->kartVariant = 0;
     this->coinMilage = 0;
     this->lastClearCupClass = 0;
@@ -826,11 +826,11 @@ void PlayerData::IncPlayCount() {
     }
 }
 
-void PlayerData::SetVariant(int v) {
-    if (v < 0 || v >= 13) {
-        v = 0;
+void PlayerData::SetLastCharacter(int character) {
+    if (character < 0 || character >= 13) {
+        character = 0;
     }
-    this->variant = v;
+    this->lastCharacter = character;
 }
 
 void SetKartVariantOnPlayer(PlayerData *p, int v) {

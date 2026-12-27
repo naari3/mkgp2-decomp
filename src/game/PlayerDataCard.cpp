@@ -303,7 +303,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     bitpack_write_field(&pack, self->live == 1 ? 1 : 0, messages + 0x167C, 0);
     bitpack_write_field(&pack, self->playsLeft, g_cardTagRemain, 0);
     bitpack_write_field(&pack, self->update == 1 ? 1 : 0, g_cardTagUpdate, 0);
-    chara = (u8)self->variant;
+    chara = (u8)self->lastCharacter;
     chara = (signed char)chara;
     if (chara >= CHARA_COUNT) {
         chara = 0;
@@ -506,7 +506,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
         return 0;
     }
     bitpack_read_field_by_name(pack, messages + 0x12B0, &value, 0);
-    self->variant = value;
+    self->lastCharacter = value;
     bitpack_read_field_by_name(pack, messages + 0x12C0, &value, 0);
     self->kartVariant = value;
     bitpack_read_field_by_name(pack, g_cardTagTitle, &title, 0);
@@ -592,7 +592,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     bitpack_read_field_by_name(pack, messages + 0x1664, &clear, 0);
     self->lastClearCupUra = clear != 0;
     if (publish == 1) {
-        g_characterId = (CharacterId)self->variant;
+        g_characterId = (CharacterId)self->lastCharacter;
         int variant = 2;
         if (self->kartVariant == 0) {
             variant = 0;

@@ -583,7 +583,7 @@ static inline int Resolve(LegacyCardData* self, int slot) {
     int i;
     if (item >= 0x115 && item <= 0x11A) {
         item -= 0x115;
-        item = g_variantItemTables[item][g_playerData.variant];
+        item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
     row = (const AliasRow *)g_ownedItemAliasRows;
     for (i = 0; i < 104; ++i) {
@@ -599,7 +599,7 @@ extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot) {
     int i;
     if (item >= 0x115 && item <= 0x11A) {
         item -= 0x115;
-        item = g_variantItemTables[item][g_playerData.variant];
+        item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
     for (i = 0; i < 104; ++i) {
         int alias = OwnedAlias(self, &((const AliasRow *)g_ownedItemAliasRows)[i], item);

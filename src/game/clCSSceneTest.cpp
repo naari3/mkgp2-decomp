@@ -204,7 +204,7 @@ public:
             }
         }
         if (!preview) {
-            g_playerData.variant = character;
+            g_playerData.lastCharacter = character;
             g_playerData.title = title;
             g_playerData.titleParam = variant;
             preview = clTitleDisp2_Create(layer);

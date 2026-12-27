@@ -267,7 +267,7 @@ clFlowChara::clFlowChara() {
     texMgr = new TextManager;
     for (i = 0; i < 0xd; i++) {
         int f = GetFrameIdxFromVisualIdx(i);
-        if (f == (signed char)g_playerData.variant) {
+        if (f == (signed char)g_playerData.lastCharacter) {
             selection = i;
             break;
         }

@@ -190,7 +190,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     badge->SetPos(77.0f,453.0f);
     prompt = new clCSPartsPedal;
     item = new clCSPartsHandle(0);
-    character = (signed char)player->variant;
+    character = (signed char)player->lastCharacter;
     camera = player->camera;
     volume = player->volume;
     if (character >= CHARA_COUNT) character = 0;

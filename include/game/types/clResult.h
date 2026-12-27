@@ -22,7 +22,7 @@ struct clResult : clJobRunner {
         mode=0; scene=0;
         display=new CreditHud(0);
         CupRoundTable_GetInstance(); CardSession_Reset();
-        g_playerData.SetVariant(g_characterId);
+        g_playerData.SetLastCharacter(g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
         (RoundResult_GetInstance())->UpdateShowResult();
         g_continueChosen=0; g_continueAfterGpClear=0; g_continueAsBattleGuest=0;
