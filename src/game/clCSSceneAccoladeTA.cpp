@@ -384,10 +384,7 @@ void clCSSceneAccoladeTA::Update() {
             unsigned short *p = buf;
             StripNameSpaces(p);
             name.c[0] = *p;
-            name.c[1] = buf[1];
-            name.c[2] = buf[2];
-            name.c[3] = buf[3];
-            name.c[4] = buf[4];
+            for (int k = 1; k < 5; k++) name.c[k] = buf[k];
             delete entry;
             entry = 0;
             ItemDisplay_GetOrCreate()->Hide();
