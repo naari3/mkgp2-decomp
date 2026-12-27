@@ -1226,9 +1226,6 @@ extern "C"{
 extern int g_printFontSent;
 
 
-/* A second name for UI_PageDispatcher (tools/extab_user_renames.json maps it
- * back): this page passes it a third argument. */
-void UI_PageDispatcher_p23(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor);
 }
 
@@ -2820,7 +2817,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
                 self->step = 0;
                 int selected = self->cursor;
                 self->next = selected + 15;
-                UI_PageDispatcher_p23(self, 0, selected);
+                UI_PageDispatcher(self, 0);
             }
         }
     }

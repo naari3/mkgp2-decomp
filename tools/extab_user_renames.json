@@ -8752,7 +8752,6 @@
     "__dt__14DisplayContextFv": "DisplayContext_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "UI_PageDispatcher_p23": "UI_PageDispatcher",
     "FlashFadeOverlay_Draw_p26": "FlashFadeOverlay_Draw",
     "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__ct__6SpriteFiiff": "SpriteAnim_Create",
