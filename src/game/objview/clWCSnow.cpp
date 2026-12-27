@@ -75,6 +75,10 @@ static inline float RandomParam(clWCSnow *o, float lo, float hi) {
     return (hi - lo) * g_randTable48[o->randomParam++] + lo;
 }
 
+/* fakematch (byte offset): the flakes are walked by a byte offset kept
+ * beside the index.
+ * natural: q = &o->particles[j]. 12-27, lane 2: that changes Update by 92
+ * lines. */
 static inline void UpdateParticles(clWCSnow *o, float motion) {
     {
         int j;
