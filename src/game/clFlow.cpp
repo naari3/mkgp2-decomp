@@ -735,12 +735,12 @@ C_REGION_BEGIN
 /* ==== FlowModeBanner_SetAnim (0x801B89C8) ==== */
 extern "C" {
 int FlowModeBanner_SetAnim(unsigned char flag) {
-    void *sprite = g_flowBannerSprite;
+    Sprite *sprite = g_flowBannerSprite;
     if (sprite == 0) {
         return 0;
     }
     if (flag) {
-        ((struct Sprite *)sprite)->SetupAnim(0x1E2, 1, 0);
+        sprite->SetupAnim(0x1E2, 1, 0);
     } else {
         switch (g_gameMode) {
         case GAMEMODE_TA:
@@ -876,7 +876,7 @@ C_REGION_BEGIN
 /* ==== FlowCaption_Decide (0x801B8540) ==== */
 extern "C" {
 int FlowCaption_Decide(short value) {
-    void *sprite = g_flowCaptionSprite;
+    Sprite *sprite = g_flowCaptionSprite;
     if (sprite == 0) {
         return 0;
     }
@@ -886,7 +886,7 @@ int FlowCaption_Decide(short value) {
     g_flowCaptionTimer = 0;
     g_flowCaptionState = 2;
     if (g_flowCaptionKind == 0xD) {
-        ((struct Sprite *)sprite)->SetupAnim(0x1A, 0, 0);
+        sprite->SetupAnim(0x1A, 0, 0);
         g_flowCaptionSprite->SetAnimParam(0x1D3E, value);
         g_flowCaptionSprite->Preload();
     }
@@ -895,14 +895,14 @@ int FlowCaption_Decide(short value) {
 
 /* ==== FlowCaption_SetValue (0x801B84B4) ==== */
 int FlowCaption_SetValue(short value) {
-    void *sprite = g_flowCaptionSprite;
+    Sprite *sprite = g_flowCaptionSprite;
     if (sprite == 0) {
         return 0;
     }
     if (g_flowCaptionState != 1) {
         return 0;
     }
-    ((struct Sprite *)sprite)->SetupAnim(0x167, 0, 0);
+    sprite->SetupAnim(0x167, 0, 0);
     g_flowCaptionSprite->SetAnimParam(0x1D3E, value);
     g_flowCaptionSprite->Preload();
     g_flowCaptionSprite->SetFlag(1);
@@ -911,7 +911,7 @@ int FlowCaption_SetValue(short value) {
 
 /* ==== FlowCaption_Exit (0x801B8434) ==== */
 int FlowCaption_Exit(void) {
-    void *sprite = g_flowCaptionSprite;
+    Sprite *sprite = g_flowCaptionSprite;
     if (sprite == 0) {
         return 0;
     }
@@ -919,9 +919,9 @@ int FlowCaption_Exit(void) {
         return 0;
     }
     if (g_flowCaptionAlt) {
-        ((struct Sprite *)sprite)->SetupAnim(0x39, 1, 0);
+        sprite->SetupAnim(0x39, 1, 0);
     } else {
-        ((struct Sprite *)sprite)->SetupAnim(0x37, 1, 0);
+        sprite->SetupAnim(0x37, 1, 0);
     }
     g_flowCaptionState = 4;
     return 1;
@@ -929,16 +929,16 @@ int FlowCaption_Exit(void) {
 
 /* ==== FlowCaption_Close (0x801B8398) ==== */
 int FlowCaption_Close(short value) {
-    void *sprite = g_flowCaptionSprite;
+    Sprite *sprite = g_flowCaptionSprite;
     if (sprite == 0) {
         return 0;
     }
     if (g_flowCaptionState <= 1) {
-        ((struct Sprite *)sprite)->SetupAnim(0x1B, 0, 0);
+        sprite->SetupAnim(0x1B, 0, 0);
         g_flowCaptionSprite->SetAnimParam(0x1D3E, value);
         g_flowCaptionSprite->Preload();
     } else {
-        ((struct Sprite *)sprite)->SetupAnim(0x13, 1, 0);
+        sprite->SetupAnim(0x13, 1, 0);
     }
     g_flowCaptionState = 4;
     return 1;
