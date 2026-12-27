@@ -272,7 +272,7 @@ extern "C" void cLNormal3DWrap_Slot_AdvanceUVScrollWrapped(cLNormal3DWrap_Slot *
     slot->uvMtx[1][3] = v;
 }
 
-extern "C" void cLNormal3DWrap_Slot_SetRotationQuat(cLNormal3DWrap_Slot *slot, float r, float g, float b, float a)
+extern "C" void cLNormal3DWrap_Slot_SetColorRGBA(cLNormal3DWrap_Slot *slot, float r, float g, float b, float a)
 {
     slot->color[0] = r;
     slot->color[1] = g;

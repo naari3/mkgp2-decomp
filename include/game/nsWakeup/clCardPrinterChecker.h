@@ -219,5 +219,5 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
 inline unsigned char nsWakeup::clCardPrinterChecker::Ready() {
     PrintObject *self=this;
  return self->result!=0; }
-extern "C" inline clInterface *CardTaskPrintJob_New() { return new PrintObject; }
+extern "C" inline clInterface *clCardPrinterChecker_New() { return new PrintObject; }
 #endif

@@ -114,5 +114,5 @@ inline void nsWakeup::clSteerChecker::Draw() {
         SpriteHandle_DrawOnce(&rc,7);
     }
 }
-extern "C" inline clInterface *CardTaskWelcome_New() { return new WelcomeObject; }
+extern "C" inline clInterface *clSteerChecker_New() { return new WelcomeObject; }
 #endif

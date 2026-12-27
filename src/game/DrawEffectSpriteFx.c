@@ -774,7 +774,7 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
     fx = &self->fx;
     if (actor != 0) {
         slot = actor->slot.slot;
-        cLNormal3DWrap_Slot_SetRotationQuat(slot, 1.0f, 1.0f, 1.0f, self->angle);
+        cLNormal3DWrap_Slot_SetColorRGBA(slot, 1.0f, 1.0f, 1.0f, self->angle);
         for (i = 0; i < 3; i++) {
             scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
@@ -1569,7 +1569,7 @@ void TwinSpriteOverlay_Render(void *arg) {
             scaleY = sy * k;
         }
         w *= self->fade.level;
-        cLNormal3DWrap_Slot_SetRotationQuat(wrap, 1.0f, 1.0f, 1.0f, w);
+        cLNormal3DWrap_Slot_SetColorRGBA(wrap, 1.0f, 1.0f, 1.0f, w);
         for (i = 0; i < 2; i++) {
             o = offsets.v[i];
             p.x = 0.0021f * (o.x - 320.0f);

@@ -854,7 +854,7 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self)
 {
     void *slot = self->slot;
-    cLNormal3DWrap_Slot_SetRotationQuat(slot, self->color.x, self->color.y, self->color.z, self->alpha);
+    cLNormal3DWrap_Slot_SetColorRGBA(slot, self->color.x, self->color.y, self->color.z, self->alpha);
     cLNormal3DWrap_Slot_Render(slot);
 }
 

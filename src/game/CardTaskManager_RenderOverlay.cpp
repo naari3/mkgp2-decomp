@@ -124,9 +124,9 @@ extern const char g_printerExecModeErrorMsg[] = "error exec mode %d\n";
 #include "game/nsWakeup/clCameraChecker.h"
 extern "C" {
 CardTaskFactory g_cardTaskFactories[BOOTCHECK_COUNT] = {
-    { CardTaskWelcome_New, "HANDLE" },
-    { CardTaskWaitInput_New, "BUTTON" },
-    { CardTaskPrintJob_New, "CARD" },
+    { clSteerChecker_New, "HANDLE" },
+    { clButtonChecker_New, "BUTTON" },
+    { clCardPrinterChecker_New, "CARD" },
     { CameraChecker_Alloc, "CAMERA" },
 };
 }

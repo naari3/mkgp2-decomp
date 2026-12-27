@@ -49,7 +49,7 @@ extern "C" {
 #include "game/ItemAlias.h"
 unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 int Sci2Card_BuildScoreReceiptLine(int line);
-int Sci2Card_BuildRetryReceiptLine(int line);
+int Sci2Card_BuildTestReceiptLine(int line);
 char *Sci2Card_BuildItemGetReceiptLine(void);
 void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
 int CardSave_Tick_CaptureAndStart(void);
@@ -262,7 +262,7 @@ static inline void Receipt_BuildLine(int line)
     if (g_cardReceiptRetry == 0) {
         next = Sci2Card_BuildScoreReceiptLine(line);
     } else {
-        next = Sci2Card_BuildRetryReceiptLine(line);
+        next = Sci2Card_BuildTestReceiptLine(line);
     }
     g_cardReceiptLine = next;
 }
@@ -1283,7 +1283,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
 }
 
 /* Sends one line of the test print; returns the next line. */
-int Sci2Card_BuildRetryReceiptLine(int line)
+int Sci2Card_BuildTestReceiptLine(int line)
 {
     char output[0x1400];
     char scratch[0x200];

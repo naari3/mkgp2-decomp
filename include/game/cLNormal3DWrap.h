@@ -19,7 +19,7 @@ void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *model);
 #ifndef CLNORMAL3DWRAP_OWNER /* the callers' view; cLNormal3DWrap.cpp defines it as `void cLNormal3DWrap_Slot_SetMatrixSource(cLNormal3DWrap_Slot *slot, void *src)` */
 void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, void *src);
 #endif
-void cLNormal3DWrap_Slot_SetRotationQuat(struct cLNormal3DWrap_Slot *model, float x, float y, float z, float w);
+void cLNormal3DWrap_Slot_SetColorRGBA(struct cLNormal3DWrap_Slot *model, float x, float y, float z, float w);
 
 #ifdef __cplusplus
 }
