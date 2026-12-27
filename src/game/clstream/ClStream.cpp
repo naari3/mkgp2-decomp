@@ -418,33 +418,33 @@ int ClStream_PlayMono(const char *path, unsigned char rate, unsigned char bus) {
     return i;
 }
 
-void ClStream_SetAttractMode(unsigned char v) {
-    if (g_clStreamAttractMode != v) {
-        g_clStreamAttractMode = v;
+void ClStream_SetAttractMode(unsigned char on) {
+    if (g_clStreamAttractMode != on) {
+        g_clStreamAttractMode = on;
     }
 }
 
-void ClStream_SetBus1Volume(unsigned char v) {
-    if (g_clStreamBus1Volume != v) {
-        g_clStreamBus1Volume = v;
+void ClStream_SetBus1Volume(unsigned char volume) {
+    if (g_clStreamBus1Volume != volume) {
+        g_clStreamBus1Volume = volume;
     }
 }
 
-void ClStream_SetBus0Volume(unsigned char v) {
-    if (g_clStreamBus0Volume != v) {
-        g_clStreamBus0Volume = v;
+void ClStream_SetBus0Volume(unsigned char volume) {
+    if (g_clStreamBus0Volume != volume) {
+        g_clStreamBus0Volume = volume;
     }
 }
 
-void ClStream_SetAttractVolume(unsigned char v) {
-    if (g_clStreamAttractVolume != v) {
-        g_clStreamAttractVolume = v;
+void ClStream_SetAttractVolume(unsigned char volume) {
+    if (g_clStreamAttractVolume != volume) {
+        g_clStreamAttractVolume = volume;
     }
 }
 
-void ClStream_SetGameVolume(unsigned char v) {
-    if (g_clStreamGameVolume != v) {
-        g_clStreamGameVolume = v;
+void ClStream_SetGameVolume(unsigned char volume) {
+    if (g_clStreamGameVolume != volume) {
+        g_clStreamGameVolume = volume;
     }
 }
 
