@@ -955,35 +955,15 @@ static inline void RaceDrawLogo(float alpha) {
     }
 }
 
-struct CourseCamAnim {
-    void *vt;
-    struct HSD_CObj *cobj;
-    char pad8[0x3084 - 0x8];
-    unsigned char reset;
-    float speed;
-    float frame;
-};
-
 #include "game/JObjInline.h"
 
-static inline void CamAnim_SetFrame(CourseCamAnim *c, float f) {
+/* clACamera has no setter for its frame; Tick(-1.0f) then shows it as is. */
+static inline void CamAnim_SetFrame(clACamera *c, float f) {
     if (c->frame < 0.0f || f < 0.0f) {
         return;
     }
-    c->reset = 1;
+    c->restart = 1;
     c->frame = f;
-}
-
-static inline void CamAnim_Tick(CourseCamAnim *c) {
-    if (-1.0f != c->speed) {
-        if (c->reset) {
-            c->reset = 0;
-        } else {
-            c->frame += c->speed;
-        }
-        HSD_CObjReqAnim(c->cobj, c->frame);
-        HSD_CObjAnim(c->cobj);
-    }
 }
 
 #include "game/types/CourseEnvironment.h"
@@ -1334,8 +1314,8 @@ inline void clCSPartsExplain::Update() {
     this->scene = SceneCache_AcquireNormal(this->cache, this->phase);
 
     if (this->cam != 0) {
-        CamAnim_SetFrame((CourseCamAnim *)this->cam, this->phaseT);
-        CamAnim_Tick((CourseCamAnim *)this->cam);
+        CamAnim_SetFrame(this->cam, this->phaseT);
+        this->cam->Tick(-1.0f);
     }
     if (this->scene != 0) {
         this->scene->SetAnimFrame(this->phaseT);
@@ -1708,8 +1688,8 @@ inline void clCSPartsSales::Update() {
     this->lobjs = (LObjList *)SceneCache_AcquireModel(this->list, g_salesCameraKeys[this->keyIdx].id);
     this->scene = SceneCache_AcquireNormal(this->list, g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
-        CamAnim_SetFrame((CourseCamAnim *)this->cam, this->keyT);
-        CamAnim_Tick((CourseCamAnim *)this->cam);
+        CamAnim_SetFrame(this->cam, this->keyT);
+        this->cam->Tick(-1.0f);
     }
     if (this->scene != 0) {
         this->scene->SetAnimFrame(this->keyT);
@@ -2535,8 +2515,8 @@ void clCSPartsSales2::Update() {
     }
     if (g_salesPages[this->mode].id != -1) {
         if (this->objs[this->mode] != 0) {
-            CamAnim_SetFrame((CourseCamAnim *)this->objs[this->mode], (float)this->timer);
-            CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
+            CamAnim_SetFrame((clACamera *)this->objs[this->mode], (float)this->timer);
+            ((clACamera *)this->objs[this->mode])->Tick(-1.0f);
         }
         if (this->models[this->mode] != 0) {
             this->models[this->mode]->SetAnimFrame((float)this->timer);
