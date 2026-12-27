@@ -24,7 +24,7 @@ C_REGION_BEGIN
  * then DList_SetupVtxLayout's literals (made when it is compiled, last since
  * -inline deferred compiles the file from the bottom up). Functions that
  * reach three or more of them do so from one base register. */
-extern const char lbl_80376F9C[], lbl_80376FB0[], lbl_80376FC4[], lbl_80376FD8[];
+extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[], g_myClassLibraryName[], g_adjustColorMObjClassName[];
 
 /* .data 0x80491988..0x80495BB0: miyazakishare's shared tables (the 12-bit
  * sine table, the random tables the effects read) and the class of the
@@ -720,7 +720,7 @@ static inline unsigned int CmdSize__DList_Indices(unsigned char *p) {
     case 0xb8:
         return 0;
     }
-    OSPanic(lbl_80376F9C, 0x103, lbl_80376FB0);
+    OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
     return 0;
 }
 static inline unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsigned short *out) {
@@ -1749,7 +1749,7 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, int v) {
 }
 
 extern "C" void AdjustColorMObj_InitClass(void) {
-    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, lbl_80376FC4, lbl_80376FD8, 0x54, 0x24);
+    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, g_myClassLibraryName, g_adjustColorMObjClassName, 0x54, 0x24);
     g_adjustColorMObjClass.load = AdjustColorMObj_Load;
     g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
 }
@@ -1967,7 +1967,7 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
 }
 
 /* After every function, so that they follow the zero vectors in .rodata. */
-const char lbl_80376F9C[] = "miyazakishare.cpp";
-const char lbl_80376FB0[] = "Unknown DLCommand \n";
-const char lbl_80376FC4[] = "my class library";
-const char lbl_80376FD8[] = "adjustment color mobj";
+const char g_miyazakishareFileName[] = "miyazakishare.cpp";
+const char g_dlistUnknownCommandMsg[] = "Unknown DLCommand \n";
+const char g_myClassLibraryName[] = "my class library";
+const char g_adjustColorMObjClassName[] = "adjustment color mobj";

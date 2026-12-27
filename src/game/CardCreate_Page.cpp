@@ -85,8 +85,10 @@ static const char * s_cardCreateCharacterNames[13] = {
     "MAMETCH",
 };
 const char *g_cardCreateItemModeNames[2] = { "Take Standard", "Take All" };
-/* element type read off the values (all floats), not from code; nothing
- * references it (force_active in config.yml) */
+/* element type read off the values (all floats), not from code; no symbol
+ * reference reaches it (force_active in config.yml), but FlashFadeOverlay_Draw
+ * reads its first nine floats as the camera's eye, up and target, through
+ * lbl_8030E598_p27 (this unit's .rodata base + 0x80) */
 const float lbl_8030E618[264] = {
     0.0f, 0.0f, -300.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.7f, 0.9f, 0.0f,

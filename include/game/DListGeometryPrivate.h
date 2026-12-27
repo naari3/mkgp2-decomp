@@ -15,7 +15,7 @@ typedef VtxAttrEntry DListAttrEntry;
 extern DListAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern void DList_SetupVtxLayout(VtxDesc *verts);
-extern const char lbl_80376F9C[], lbl_80376FB0[];
+extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 extern void PSMTXMultVec(float (*)[4], const DListVec *, DListVec *);
@@ -88,7 +88,7 @@ static inline unsigned int CmdSize__Faces(unsigned char *p) {
     case 0xb8:
         return 0;
     }
-    OSPanic(lbl_80376F9C, 0x103, lbl_80376FB0);
+    OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
     return 0;
 }
 

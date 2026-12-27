@@ -26,7 +26,7 @@ typedef struct DListQuad {
 extern DListVtxEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern void DList_SetupVtxLayout(VtxDesc *verts);
-extern const char lbl_80376F9C[], lbl_80376FB0[];
+extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
 #include "sysdolphin/baselib/jobj.h"
@@ -46,7 +46,7 @@ static inline unsigned int DListCmdSize(unsigned char *p) {
     case 0x80: case 0x90: case 0x98: case 0xa0:
     case 0xa8: case 0xb0: case 0xb8: return 0;
     }
-    OSPanic(lbl_80376F9C, 0x103, lbl_80376FB0);
+    OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
     return 0;
 }
 
