@@ -38,37 +38,17 @@ extern "C" {
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-int ItemUnlock_Get(int group, int slot);
-const char *Item_GetLocalizedName(int item);
-const char *Item_GetDescription(int item, int kind);
-void UiSE_SelectChange(void);
-void UiSE_Decide2(void);
-void UiSE_CursorMove(void);
-void SpritePairOwner_Tick(SpritePairOwner *ind);
-int PlayerData_ResolveUnlockedIdByIndex(PlayerData *pd, int idx);
 #include "game/ItemTables.h"
-int Item_GetOverlayIcon(int item);
-int ReleaseResource(int id);
-unsigned char PreloadResource(int id);
-void SetSyncTarget(int target);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *list, TextManager *tm, int prio);
-void TexMgr_SetPos(TextManager *tm, float x, float y);
-void TextDraw_ReleaseLargeGlyphs(TextManager *tm);
-void TextDraw_ReleaseNormalGlyphs(TextManager *tm);
-void TexMgr_ApplyAlign(TextManager *tm);
-void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-const char *GetLangText(unsigned int id, int lang);
+#include "game/UISeHelpers.h"
+#include "game/PlayerData.h"
+#include "game/SpriteHandle.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/GetLangText.h"
+#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/SpriteGroupCreate.h"
+void SetSyncTarget(int target); /* clGame.cpp's */
 #include "game/BootDispatcher.h"
 extern unsigned char g_allCupsComplete[4];
-unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
-
-void SpriteHandle_Destroy(int h);
-void SpriteHandle_SetActiveFlag(int h, int flag);
-void SpriteHandle_DrawAllLayersThunk2(void);
-void SpriteHandle_RecomputeCull(int h);
-void SpriteHandle_SetPos(int h, float x, float y);
-void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
 }
 
 #include "game/FlowCardCheckInterface.h"
@@ -84,10 +64,6 @@ struct SpritePairOwner;
 extern "C" const Vec2 g_cardCheckTitlePos;
 extern "C" {
 
-void SpritePairOwner_Reset(SpritePairOwner *ind);
-void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
-void TexMgr_SetScale(TextManager *text, float sx, float sy);
-int GetCoinMilage(PlayerData *pd);
 class clRankLog;
 extern clRankLog *g_rankLog;
 }

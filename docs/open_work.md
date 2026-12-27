@@ -74,8 +74,7 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   records and names, clMnTaskManager in front of
   clYTaskManager<clMnTaskInterface>, thread_tips "clMnPopup"; not literals,
   so the literal-numbering rules do not reach them; the file is claimed),
-  DbgMenu's "clHidaka_test99" in autodata/rodata_8032D270.c (a class of
-  which only the name is in the image, see that file) and clCGameRB's pool
+  and clCGameRB's pool
   (its sdata2_806D7380 row under "Data left in src/game/autodata").
 
 ## A. Matching
@@ -458,13 +457,13 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 | 8 | ItemHitRegistry.c + Item.c | g_itemHitKinds (.rodata) read by both | done 12-24: ItemHitRegistry.c is the head of Item.c |
 | 9 | Item units 0x800E8818..0x8010BEE0 (34) | tu_audit M1: 25 .rodata objects (sHeldOffset ...) | not one file (fable thread, 12-24): each of the 34 repeats .sdata2 values of its neighbour, which one file would pool once; the tables come from a header |
 | 10 | BananaTriple, HeartCompoundItem, Item_KannsyakuDama, Item_SuperStar, Item_PumpShot, Item_Tick_EiyoDrink, Item_Tick_MameDrink, ResourceTable_GetFlagsByte | autodata sdata_806CF3C0 | done 12-24 without a merge: every object has one reader, each unit defines its own |
-| 11 | FlowCardCheck.cpp + FlowCardCheck_hooks.cpp (0x80232884..0x802379F8) | the four empty clFlowCCInterface hooks follow FlowCardCheck's text and have no data | lane 2 12-24 14:00Z: not one file. In the target the weak `__dt__17clFlowCCInterfaceFv` (0x802379A0) comes before the hooks; inside FlowCardCheck.cpp (built -inline deferred) the hooks land in its main .text and the weak dtor after them, wherever they are defined. clFlowItem.cpp, next in text order, is deferred too, so the hooks stay a unit of their own |
+| 11 | FlowCardCheck.cpp + FlowCardCheck_hooks.cpp (0x80232884..0x802379F8) | the four empty clFlowCCInterface hooks follow FlowCardCheck's text and have no data | done 12-27 (fable thread): they are inline bodies in the class (`virtual void SlideIn() {}`), so they come after the weak destructor like it, in a section of their own |
 | 12 | Sci2Card.cpp + Sci2Card_SendCmds, card_send_track_data, Sci2Card_GetResponsePayload, Sci2Card_ForceFail, card_eject, Sci2Card_Status (.c, 0x8007660C..0x80077B..) | six data-less C units after the Sci2Card class file, all on the Sci2Card record | lane 2 12-24 14:02Z: the C units also match with Sci2Card.cpp's `-inline noauto`, and joined into Sci2Card.cpp (one prototype each for Sci2Card_BuildPacket, AllocArray, memcpy, memset) they compile, but six functions change: the status tests compare the m_status bytes with character literals and get `cmpwi` in C++ where C gives `cmplwi` (Sci2Card_IsStatusOk02, IsStatusOkNonTerm, IsStatus1OneTwoThree), and card_eject, SendCmdSpace and SendCmdRetry test `BuildPacket(...) & 0xFF` through an `unsigned int` prototype that C++ cannot keep next to the definition's `unsigned char`. Not landed; the C units are C stand-ins for Sci2Card methods, so the real merge is a C++ rewrite. Landed 12-24 (lane 2): the six are Sci2Card methods in Sci2Card.cpp (evidence: each takes the record as its first argument, and every sender ends with the same three stores and memset that the header's ClearRx already is, written out by hand: one inline StartCommand). BuildPacket and Tick are methods too (BuildPacket's first argument was the unused record). The status tests compare with integer values: C++ character literals are `char` and give `cmpwi`. BuildPacket returns unsigned char, which gives the C units' `& 0xFF` test without the unsigned int prototype. The file needs `-use_lmw_stmw on` (no change for the old Sci2Card.cpp functions: none saves more than four registers). No marks were added; Tick's register fakematch (hand) stays as it was. Shutdown and the two singleton getters stay `extern "C"` free functions: they take no record and nothing shows whether they were static members |
 | 13 | AI_GetHitCooldown.c + PathRule.c + clEnemyParam.cpp (0x801DC888..0x801DE7B0) | their two table counts lie between clEnemyParam's ten in .sdata; no data of their own | done 12-24: one file, clEnemyParam.cpp |
 | 14 | LampTester.cpp + clAdjustment.cpp (+ clButtonLamp.cpp) (0x801DAA84..0x801DAF38) | tu_audit M5: resourceIds (.rodata) read by LampTester and clAdjustment, the two lamp status bytes (.sdata2) by clButtonLamp | lane 3 12-24 14:40Z: not one file. Joined, the .sdata2 packs the two status bytes right after LampTester's three floats (0xC), where the target has them at +0x10 after the 8-aligned end of LampTester's block; all three joined also put clAdjustment's RTTI name after clButtonLamp's two log strings in .rodata, where the target has it before. resourceIds and the status bytes are globals another file declares `extern` |
 | 15 | clFlowItem.cpp + ItemSelectChoiceInit.cpp (tu_audit M10 above 0x801D0000) | g_itemGridIds read by both; the second unit is RefillChoice's constructor with no data | done 12-24: one file, clFlowItem.cpp (the constructor is its first definition) |
 | 16 | clEnemyParam.cpp + EnemyParamAux.c (tu_audit M9 above 0x801D0000) | the getter returns clEnemyParam's kAIKartSpeedScales | not one file (fable thread, 12-24): .sbss has a four-byte hole between g_tableVariant (0x806D18B8) and g_enemyParamAux (0x806D18C0), the first unit's end padding |
-| 17 | clCSPartsPlayDemo.cpp + clCSScenePlayDemo.cpp (0x801634C4..0x8016504C) | text, extab, .data and .sdata run on from one into the other; the first has no .rodata, and its two RTTI names ("clCSPartsPlayDemo", "clCSSceneAttract::clTaskInterface") sit in the second's .rodata (lbl_80369C5C, lbl_80369C70), behind its named objects and before its code strings, while the second's own two RTTI names close its .rodata | lane 2, 12-27 01:00Z: not landed. The first is built `-inline deferred`, the second not. The second alone with its functions reversed and `-inline deferred` matches every function, but its own RTTI names then come right behind the named objects instead of at the end (main.dol differs); without `-inline deferred` they come at the end but the first unit's two names would too. One file needs a setting that puts one class's names early and the other's late; not found |
+| 17 | clCSPartsPlayDemo.cpp + clCSScenePlayDemo.cpp (0x801634C4..0x8016504C) | two RTTI names of the first sit in the second's .rodata, ahead of its code strings, while the second's own close it | done 12-27 (fable thread): one file, clCSScenePlayDemo.cpp, all of it reversed under `-inline deferred`; docs/thread_tips.md, "Which class writes its names first" |
 
 Done on 12-24 without a merge (the data's owner was clear): rodata_803BFF40 to UISeHelpers.c, sdata_806CF0D0
 to Sci2CardRW.cpp, data_803FE8D8 to
@@ -521,7 +520,7 @@ headers list them).
 | clFlowCourse (flow_course.cpp) | CourseSel_SetCourse | done 12-24 (lane 2): member SetCourse (uncalled) |
 | CreditHud (CreditHud.cpp) | CreditHud_Draw | done 12-24 (lane 2): member Draw beside Update; callers call the members |
 | KartInfoPanel, SwitchList | ItemInfoPanel_SetItem, DistanceSwitchList_Update | done 12-24 (lane 2): members (each sits among its class's own methods) |
-| clCSAnim (csAnim_Reset.cpp) | CSAnim_Reset | stays its own unit (lane 2, 12-24): as an inline member (or the inline C function) csAnim.cpp emits the out-of-line copy right after ResetTrack, its first user that needs one, where the target has it after the constructor |
+| clCSAnim (csAnim_Reset.cpp) | CSAnim_Reset | done 12-27 (fable thread): clCSAnim::Reset, in csAnim.cpp. With `-inline deferred,auto` and the functions in reverse order it is the first definition, so its own copy is generated last while every caller still inlines it; the two flag constants then enter the pool in the image's order by themselves |
 | ItemSelect (ItemSelect.cpp) | ItemSelect_DrawUIHelperIfActive, ItemBox_ProcessPickup | done 12-24 (lane 2): members |
 | SpriteAnimHandle (SpriteAnimParamBlock.cpp) | SpriteAnimParamBlock_SetAnimParamCached, SpriteAnimHandle_Flush | done 12-24 (lane 2): SetAnimParamCached is a member (98 calls in 7 units). Flush done 12-27 (lane 3): SpriteAnimHandle::Flush is an ordinary member defined where the strong copy is; the destructor behind it expands it, the header's inline copy and the C prototype header are gone, and the three callers in other units call `->Flush()` (the symbol keeps the name SpriteAnimHandle_Flush through tools/extab_user_renames.json). Reload, defined in front of it, still expands the unit's own static inline copy, since the unit is not deferred |
 | clCGameKP (clCGameKP.cpp) | clCGameKP_DrawRace, CGameCoin_InitFields | done 12-24 (lane 2): members |
@@ -823,7 +822,6 @@ objects. Users are taken from the built objects' undefined symbols.
 | sdata2_806DA570 | 32 | 144 | clEzNamCam2 | lane 3 | the pool was numbered in two passes, and the first one belongs to code that is not in the image (table below) |
 | sdata2_806D7380 | 22 | 92 | clCGameRB | lane 1 | a `const volatile float` read of 0.0 orders two loads (table below) |
 | sdata2_806DA080 | 21 | 139 | card2 18, PlayerDataCard 13 | lane 2 | two units read one pool |
-| rodata_8032D270 | 15 | 256 | DbgMenu | lane 1 | "clHidaka_test99": a class name with no class in the image (its comment) |
 | sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
 | rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment). Tried 12-27 (lane 3, unit compiled alone with the literal): exception::what inline (adds its own string), `throw()` on every member, ~exception out of line, a non-inline bad_cast constructor defined here, the destructor first: always "std::bad_cast" first. The RTTI records in .sdata already come out exception first, as in the target; only the two names are swapped |
 | rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
@@ -899,17 +897,9 @@ RsContinue00.cpp owns it).
   all four handlers. sdata_806CF3C0 went to its eight item units the same
   day without a merge, docs/thread_tips.md "Initialised small data in
   autodata".)
-- Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
-  records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
-  thread). The names stay because "clHidaka_test99" sits between
-  clHidaka_base's and clHidaka_test13's and no such class is in the image:
-  it was defined behind clHidaka_test13 and dropped by the linker; writing
-  it would be a guessed stand-in. Also open: the scene constructors are
-  named one row off (DbgScene01_SprMng2Test_Ctor builds clHidaka_test00,
-  whose label is "00:Spr Viewer", ..., TestMenuRaceStart_Ctor builds
-  clHidaka_test13 "13:Prx Test2", and DbgScene00_SpriteViewer_Ctor builds
-  the menu itself); so are the helpers named after them
-  (DbgScene03_TplTest_* work on clHidaka_test02, the map viewer).
+- Debug menu: nothing left. Everything is defined in DbgMenu.cpp; its class
+  names came in on 12-27, with a stand-in for clHidaka_test99, the scene the
+  linker dropped (marked there).
 - Continue screen: done 12-24. rodata_803EFEA0, rodata_803F0824,
   rodata_803F08B4, sdata_806D0970 and sdata2_806DBFE0 are RsContinue00.cpp's
   own sections (shared header tables, string literals, pool).

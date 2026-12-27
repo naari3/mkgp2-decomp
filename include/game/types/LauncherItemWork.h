@@ -17,7 +17,7 @@ struct LauncherItemWork {
     /* 0x004 */ unsigned int timers[4];    /* [0] life, [1] aim delay, [2] status check delay */
     /* 0x014 */ float swing;  /* yaw offset of the barrel */
     /* 0x018 */ float mount;  /* blend from the hand to the kart mount, 0..1 */
-    /* 0x01C */ float unk_01C;
+    /* 0x01C */ float unk_01C; /* cleared by the pump shot; nothing reads it */
     /* 0x020 */ unsigned char pad_020[0x3C];
     /* 0x05C */ struct ItemObject *child;  /* second sprite following the mount */
     /* 0x060 */ unsigned char pad_060[0xC];

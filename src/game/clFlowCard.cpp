@@ -160,7 +160,7 @@ struct CardEntry {
     unsigned char withItems;
     int errCode;
     const char *errTex;
-    unsigned char x2C;
+    unsigned char unused2C; /* cleared by the constructor, never read */
     CardEntry(unsigned char withItems);
     ~CardEntry();
     bool IsDone() { return state == STATE_DONE ? true : false; }

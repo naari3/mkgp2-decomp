@@ -1,3 +1,10 @@
+/*
+ * 0x801F0CBC..0x801F26C8: clEzMenu, a small menu scene in steps: a title
+ * that fades in, a page with two choices, an option page and a level page,
+ * each reached and left through a fade (clEzMenu::State). The constructor
+ * is dropped by the linker, so nothing in the game builds one. It calls
+ * the empty debug hooks of clCGameDemoWC.cpp (DebugHook_*).
+ */
 #include "game/types/pmf.h"
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"

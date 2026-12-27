@@ -61,7 +61,7 @@ extern void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec pos, float
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */
-static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
+static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w)
 {
     unsigned char idx[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
     BurstPos pos = { { { 1.5f, 1.5f, 1.5f }, { 0.3f, 0.2f, 0.3f }, { 0.5f, 0.0f, 1.0f },
@@ -104,15 +104,15 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
     Item_SetState(self, ITEM_STATE_DONE);
 }
 
-static inline void Item8010376C_Burst(ItemObject *self, ThrownItemWork *w)
+static inline void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w)
 {
     self->sprite.animated = 0;
-    Item8010376C_SpawnPieces(self, w);
+    Item_KartPart_SpawnPieces(self, w);
 }
 
-static void Item8010376C_Explode(ItemObject *self, ThrownItemWork *w)
+static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *w)
 {
-    Item8010376C_Burst(self, w);
+    Item_KartPart_Burst(self, w);
 }
 
 static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
@@ -146,7 +146,7 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
+static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w)
 {
     Vec p;
 
@@ -163,7 +163,7 @@ static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
             if (w->bounces) {
                 self->step++;
             } else {
-                Item8010376C_Burst(self, w);
+                Item_KartPart_Burst(self, w);
                 return;
             }
         }
@@ -182,7 +182,7 @@ static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
     Item_EaseScale(self, 2.0f);
 }
 
-static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
+static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w)
 {
     float gy;
 
@@ -395,25 +395,25 @@ void Item_Tick_KartPart(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item8010376C_Rebound(self, w);
+            Item_KartPart_Rebound(self, w);
             break;
         case ITEM_REACT_TETHER:
             Item_KartPart_TetherToKart(self, w);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item8010376C_Explode(self, w);
+            Item_KartPart_Explode(self, w);
             break;
         case ITEM_REACT_PUSHED:
             Item_KartPart_OrbitBack(self, w);
             break;
         case ITEM_REACT_WALL:
-            Item8010376C_Explode(self, w);
+            Item_KartPart_Explode(self, w);
             break;
         case ITEM_REACT_FELL:
-            Item8010376C_GroundFade(self, w);
+            Item_KartPart_GroundFade(self, w);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item8010376C_GroundFade(self, w);
+            Item_KartPart_GroundFade(self, w);
             break;
         }
         break;

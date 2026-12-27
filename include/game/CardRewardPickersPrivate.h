@@ -18,11 +18,11 @@ struct RewardItemList {
 extern "C" {
 extern int g_roundIndex;
 extern RewardItemList g_rewardItemLists[2];
-unsigned char PlayerData_HasItem(PlayerData *pd, int id, int aliases);
 unsigned char PlayerData_LoadFromCard(PlayerData *pd, void *src, int publish);
 #include "game/SpriteGroupCreate.h"
-int Rand15(void);
-int WrapInRange(int v, int lo, int hi);
+#include "game/PlayerData.h"
+#include "game/Rand.h"
+#include "game/WrapInRange.h"
 
 extern int g_cardRewardItem;
 
@@ -33,6 +33,9 @@ extern int g_cardRewardCharaItems[65];
 extern enum CcClass g_ccClass;
 extern int g_cardRewardCommonItems;
 extern int g_cardRewardRandomItem;
+/* PlayerDataCard.h declares card_pack(void *, void *, int) returning a
+ * pointer; CardReward.cpp calls it with the PlayerData first, so this unit
+ * keeps its own declarations of that unit's functions. */
 unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int cup, int round);
 void card_pack(PlayerData *pd, void *buf, int mode);
 }

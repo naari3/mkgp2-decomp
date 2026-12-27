@@ -3848,6 +3848,7 @@ class StrPcb moved from game/StrPcbLifetimePrivate.h to game/types/StrPcb.h; tha
 game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 - 2026-12-27 lane 3: DriveBehavior::GetWpType9Flag -> IsNoSpin, member flag15 -> noSpin (set by drive type 9; while set clEnemyThink keeps the run interface's grounded flag off, so StartSpin does nothing)
 - 2026-12-27 lane 3: DriveBehavior::HandleWpType -> ApplyDriveType; DriveBehavior::waypoint and DriveStep::waypoint -> item (the value is an item id, the index of g_enemyItemTable, not a waypoint)
+- 2026-12-27 lane 3: SetItem__15clEnemyItemDeguFii -> SetItem__15clEnemyItemDeguFiUc in symbols.txt (the source took `unsigned char` on 12-27 and the old name left the function unpaired in the report)
 
 ### clMnPopup.cpp split (2026-12-27)
 
@@ -3890,3 +3891,16 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
   game/Terrain.h.
 - 2026-12-27 lane 2: PlayerData::SetVariant → PlayerData::SetLastCharacter (SetVariant__10PlayerDataFi → SetLastCharacter__10PlayerDataFi); member PlayerData.variant (0x1B8) → lastCharacter. Private headers: Scene_80163C68Private.h, Scene_80163EF4Private.h and Scene_80164614Private.h → clCSScenePlayDemoPrivate.h (one file), Scene_8016234CPrivate.h → clCSSceneNextRacePrivate.h, Scene_8015B790_private.h → clCSSceneCourceAdjPrivate.h, types/RaceLimits163.h → types/DemoRaceLimits.h (RaceLimits163 → DemoRaceLimits); GpPleaseUpdate_private.h removed.
 - 2026-12-27 lane 2: SetKartVariantOnPlayer → PlayerData_SetLastKart; member PlayerData.kartVariant (0x1B9) → lastKart.
+- src/game/WrapInRange.c, Scene_Draw.cpp, Scene_Update.cpp and ObjectBase.cpp
+  are one file, src/game/clJobRunner.cpp (`-inline deferred`); game/Scene_Draw.h
+  and game/ObjectBase.h are game/clJobRunner.h.
+- src/game/FlowCardCheck_hooks.cpp is gone: the four hooks are inline bodies in
+  game/FlowCardCheckInterface.h.
+- src/game/csAnim_Reset.cpp is in csAnim.cpp: CSAnim_Reset is the member
+  clCSAnim::Reset (`Reset__8clCSAnimFv`).
+- src/game/TextDraw_ReleaseGlyphs.cpp and GlyphLookup.c are in
+  TextRenderer_Draw.cpp.
+- src/game/clCSPartsPlayDemo.cpp is in clCSScenePlayDemo.cpp.
+- src/game/autodata/rodata_8032D270.c (the debug scenes' class names) is in
+  DbgMenu.cpp.
+- 2026-12-27 lane 2: data Scene_80164614_rodata_80369798 → playDemoCurves (clCSScenePlayDemo.cpp).

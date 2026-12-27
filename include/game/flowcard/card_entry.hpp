@@ -38,7 +38,7 @@ inline CardEntry::CardEntry(unsigned char items)
     : state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()), panel(new ChoicePanel(0, 0, 10)),
       credit(new CoinCounter(3)) {
     withItems = items;
-    x2C = 0;
+    unused2C = 0;
     ChoicePanel *p = panel.p;
     p->ax = 213.0f;
     p->ay = 290.0f;

@@ -54,7 +54,7 @@ static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w)
     }
 }
 
-static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
+static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
 {
     ItemObject *p;
 
@@ -235,28 +235,28 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item80100828_SpawnAndFade(self, w);
+            Item_KinokoNoKona_SpawnAndFade(self, w);
             break;
         case ITEM_REACT_TETHER:
             Item_KinokoNoKona_TetherToKart(self, w);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item80100828_SpawnAndFade(self, w);
+            Item_KinokoNoKona_SpawnAndFade(self, w);
             break;
         case ITEM_REACT_PUSHED:
             Item_KinokoNoKona_OrbitBack(self, w);
             break;
         case ITEM_REACT_WALL:
-            Item80100828_SpawnAndFade(self, w);
+            Item_KinokoNoKona_SpawnAndFade(self, w);
             break;
         case ITEM_REACT_LANDED:
-            Item80100828_SpawnAndFade(self, w);
+            Item_KinokoNoKona_SpawnAndFade(self, w);
             break;
         case ITEM_REACT_FELL:
             Item_KinokoNoKona_Fall(self, w);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item80100828_SpawnAndFade(self, w);
+            Item_KinokoNoKona_SpawnAndFade(self, w);
             break;
         }
         break;

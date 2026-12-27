@@ -420,5 +420,11 @@ extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount(void)
  * expanded, where the image calls them (12-25; nothing else in the file
  * decides between auto and noauto). A ModelHandle.cpp of its own does not fit
  * either: its code lies between this file's functions and the map members.
+ * Also possible (12-27): the default settings, not deferred, with the functions
+ * in address order. ModelHandle's members then follow their callers and are
+ * called, the map's members are expanded, and every function has the target's
+ * code without a pragma. What is missing there: clNormal3DNodeManager's table
+ * and names come behind its base's, unless something that stores the table (a
+ * second constructor, dropped by the linker) stands before the destructor.
  * natural: no pragma. */
 #pragma auto_inline on

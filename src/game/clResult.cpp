@@ -14,7 +14,6 @@ extern "C" {
 #include "game/PreviewLight.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/bitread/TaPassword.h"
-void FlashFx_Destroy(); /* FlashFx.cpp's; its header, types/FlashFx.h, is the class's (CreditHud.h) */
 #include "game/PlayStats.h"
 }
 extern "C" clResult *clResult_Create() { return new clResult; }

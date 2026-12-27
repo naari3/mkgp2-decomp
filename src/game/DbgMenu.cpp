@@ -299,6 +299,12 @@ extern clItemBoxManager *g_itemBoxManager;
 
 #include "game/types/operator_new.h"
 
+/* clCSSceneAttract(int mode, void *arg) seen from here: test08 plays one
+ * attract part (movie cut, logo, demo) and drives it through
+ * clCSSceneAccolade.cpp's ModelView_UpdateDone / ModelView_Draw. The
+ * constructor is bridged in tools/extab_user_renames.json. With
+ * types/clCSSceneAttract.h included instead, the unit's data keys move and
+ * 31 names are lost (12-27, lane 1). */
 class MenuJointView {
     char opaque[0x44];
 public:
@@ -603,6 +609,18 @@ public:
         SetupRaceDefaults();
         obj = new ItemShowcase(0x12C);
     }
+};
+
+/* fakematch (assumed function): a scene the linker dropped whole. Only its
+ * name is left in .rodata, between clHidaka_base's and clHidaka_test13's, which
+ * is where a class defined behind clHidaka_test13 writes it. The members are
+ * the ones every scene has; nothing is known of their bodies.
+ * natural: the same class with its real functions. */
+class clHidaka_test99 : public clHidaka_base {
+public:
+    virtual unsigned char Update();
+    virtual void Draw();
+    virtual ~clHidaka_test99();
 };
 
 static inline void DbgScene_Setup2D(void)
@@ -1786,6 +1804,19 @@ clHidaka_test13::~clHidaka_test13()
         delete obj;
         obj = 0;
     }
+}
+
+unsigned char clHidaka_test99::Update()
+{
+    return 0;
+}
+
+void clHidaka_test99::Draw()
+{
+}
+
+clHidaka_test99::~clHidaka_test99()
+{
 }
 
 extern "C" SceneObj *clHidaka_test13_Create(void)

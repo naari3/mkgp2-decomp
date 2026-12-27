@@ -29,6 +29,10 @@ struct MediaRequestSlot {
     char pad10[0x1C];
 };
 
+/* The SDK and AM library functions as acLib.cpp calls them. Several read
+ * the results through other types than triforce/am*.h gives (AmCoin_PopEvent
+ * as a MediaRequest, AmJvs_GetCoins' counters as ints), so the unit keeps
+ * its own declarations. */
 extern "C" {
 NetResetState *Net_GetResetState(void);
 int sprintf(char *buf, const char *fmt, ...);

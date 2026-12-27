@@ -15,8 +15,7 @@ extern "C" {
  * include path), and no shared game header declares these. */
 void GXDrawDone();
 #include "game/clNormal3D.h"
-/* sysdolphin state functions: no header in include/ declares them */
-void HSD_StateInvalidate(int);
+#include "sysdolphin/baselib/state.h"
 }
 #include "game/clCSSceneCourceAdjPrivate.h"
 

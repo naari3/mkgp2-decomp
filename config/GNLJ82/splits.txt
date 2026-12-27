@@ -22,23 +22,10 @@ game/FlowDispatcher.cpp:
 	.sbss       start:0x806D0F80 end:0x806D0F88
 	.sdata2     start:0x806D2260 end:0x806D2290
 
-game/WrapInRange.c:
-	.text       start:0x8002CD7C end:0x8002CD9C
-
-game/Scene_Draw.cpp:
-	extab       start:0x800056F0 end:0x800056F8
-	extabindex  start:0x8001F3E8 end:0x8001F3F4
-	.text       start:0x8002CD9C end:0x8002CDC8
-
-game/Scene_Update.cpp:
-	extab       start:0x800056F8 end:0x80005700
-	extabindex  start:0x8001F3F4 end:0x8001F400
-	.text       start:0x8002CDC8 end:0x8002CDF4
-
-game/ObjectBase.cpp:
-	extab       start:0x80005700 end:0x80005708
-	extabindex  start:0x8001F400 end:0x8001F40C
-	.text       start:0x8002CDF4 end:0x8002CE4C
+game/clJobRunner.cpp:
+	extab       start:0x800056F0 end:0x80005708
+	extabindex  start:0x8001F3E8 end:0x8001F40C
+	.text       start:0x8002CD7C end:0x8002CE4C
 	.rodata     start:0x802E8F38 end:0x802E8F44
 	.data       start:0x803F5658 end:0x803F566C
 	.sdata      start:0x806CED20 end:0x806CED28
@@ -1088,14 +1075,11 @@ game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC
 	extabindex  start:0x80023384 end:0x800236A8
 	.text       start:0x800CE4C4 end:0x800D2BEC
-	.rodata     start:0x8032CB38 end:0x8032D270
+	.rodata     start:0x8032CB38 end:0x8032D370
 	.data       start:0x8041C7E0 end:0x8041CBA8
 	.sdata      start:0x806CF320 end:0x806CF3BC
 	.sbss       start:0x806D14C0 end:0x806D14D0
 	.sdata2     start:0x806D5868 end:0x806D5920
-
-game/autodata/rodata_8032D270.c:
-	.rodata     start:0x8032D270 end:0x8032D370
 
 game/DbgScene_InitAnimSlotArray.cpp:
 	extab       start:0x8000B0BC end:0x8000B0C4
@@ -1844,12 +1828,9 @@ game/CoinSystem.c:
 game/csAnim.cpp:
 	extab       start:0x8000D328 end:0x8000D360
 	extabindex  start:0x80024CB0 end:0x80024D04
-	.text       start:0x8013AB74 end:0x8013BA78
+	.text       start:0x8013AB74 end:0x8013BA90
 	.rodata     start:0x8035C678 end:0x8035C6B8
 	.sdata2     start:0x806D7480 end:0x806D74A0
-
-game/csAnim_Reset.cpp:
-	.text       start:0x8013BA78 end:0x8013BA90
 
 game/OrthoCam.cpp:
 	extab       start:0x8000D360 end:0x8000D3A8
@@ -2098,21 +2079,14 @@ game/clCSSceneNextRace.cpp:
 	.sdata      start:0x806CF948 end:0x806CF970
 	.sdata2     start:0x806D8880 end:0x806D88F0
 
-game/clCSPartsPlayDemo.cpp:
-	extab       start:0x8000FA88 end:0x8000FADC
-	extabindex  start:0x80025C7C end:0x80025CB8
-	.text       start:0x801634C4 end:0x801636B4
-	.data       start:0x80490B60 end:0x80490DC8
-	.sdata      start:0x806CF970 end:0x806CF980
-
 game/clCSScenePlayDemo.cpp:
-	extab       start:0x8000FADC end:0x8000FC20
-	extabindex  start:0x80025CB8 end:0x80025D24
-	.text       start:0x801636B4 end:0x8016504C
+	extab       start:0x8000FA88 end:0x8000FC20
+	extabindex  start:0x80025C7C end:0x80025D24
+	.text       start:0x801634C4 end:0x8016504C
 	.rodata     start:0x80369798 end:0x80369D78
-	.data       start:0x80490DC8 end:0x80490E10
+	.data       start:0x80490B60 end:0x80490E10
 	.bss        start:0x80677CE8 end:0x80677D00
-	.sdata      start:0x806CF980 end:0x806CF990
+	.sdata      start:0x806CF970 end:0x806CF990
 	.sdata2     start:0x806D88F0 end:0x806D8918
 
 game/clCSSceneTest.cpp:
@@ -3089,20 +3063,12 @@ game/G2DLoad.cpp:
 	.sdata2     start:0x806DA710 end:0x806DA738
 
 game/TextRenderer_Draw.cpp:
-	extab       start:0x80017688 end:0x800176D0
-	extabindex  start:0x8002906C end:0x800290C0
-	.text       start:0x801F8A34 end:0x801F9518
+	extab       start:0x80017688 end:0x800176E0
+	extabindex  start:0x8002906C end:0x800290D8
+	.text       start:0x801F8A34 end:0x801F9820
 	.data       start:0x804E5590 end:0x804EB6B0
 	.sbss       start:0x806D1978 end:0x806D1980
 	.sdata2     start:0x806DA738 end:0x806DA778
-
-game/TextDraw_ReleaseGlyphs.cpp:
-	extab       start:0x800176D0 end:0x800176E0
-	extabindex  start:0x800290C0 end:0x800290D8
-	.text       start:0x801F9518 end:0x801F9628
-
-game/GlyphLookup.c:
-	.text       start:0x801F9628 end:0x801F9820
 
 game/CupRoundTable.c:
 	extab       start:0x800176E0 end:0x800176E8
@@ -3671,14 +3637,11 @@ game/TimerDisp.cpp:
 game/FlowCardCheck.cpp:
 	extab       start:0x8001C3CC end:0x8001C704
 	extabindex  start:0x8002AAAC end:0x8002AC14
-	.text       start:0x80232884 end:0x802379E8
+	.text       start:0x80232884 end:0x802379F8
 	.rodata     start:0x803DB6E0 end:0x803DC0C0
 	.data       start:0x804EE3A8 end:0x804EE520
 	.sdata      start:0x806D0650 end:0x806D0728
 	.sdata2     start:0x806DB780 end:0x806DB888
-
-game/FlowCardCheck_hooks.cpp:
-	.text       start:0x802379E8 end:0x802379F8
 
 game/clFlowItem.cpp:
 	extab       start:0x8001C704 end:0x8001C938

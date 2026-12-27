@@ -311,20 +311,23 @@ inline ObjPair::ObjPair() {
 
 #include "game/types/ItemHolders.h"
 
-/* A task in the clYTaskInterface layout (destructor, Finish, Update, Draw)
- * with one more slot that reports when it is done. */
-struct Runner {
-    virtual ~Runner();
-    virtual void Finish();
+/* ModelView_UpdateDone and ModelView_Draw below take a clCSSceneAttract
+ * (the debug menu shows the attract scene through them) and step its
+ * current part. These are views of the two classes: with
+ * types/clCSSceneAttract.h included, this unit's .rodata and .sdata2 no
+ * longer match (tried 2026-12-27). */
+struct AttractPartView { /* clCSSceneAttract::clTaskInterface */
+    virtual ~AttractPartView();
+    virtual void Release();
     virtual void Update();
     virtual void Draw();
     virtual unsigned char IsDone();
 };
 
-struct RunnerOwner {
-    int m0;
-    int m4;
-    Runner *runner;
+struct AttractSceneView { /* clCSSceneAttract */
+    void *vtable;
+    unsigned char done;     /* clSceneInterface */
+    AttractPartView *scene;
 };
 
 /* Three-model holder ctor body: one preview model per slot, placed from
@@ -411,12 +414,12 @@ public:
     /* 0x071 */ unsigned char pad_071[0x3];
 };
 
-extern "C" unsigned char ModelView_UpdateDone(RunnerOwner *o) {
-    o->runner->Update();
-    return o->runner->IsDone();
+extern "C" unsigned char ModelView_UpdateDone(AttractSceneView *o) {
+    o->scene->Update();
+    return o->scene->IsDone();
 }
-extern "C" void ModelView_Draw(RunnerOwner *o) {
-    o->runner->Draw();
+extern "C" void ModelView_Draw(AttractSceneView *o) {
+    o->scene->Draw();
     HSD_StateInvalidate(-1);
 }
 TripleHolder::TripleHolder(int layer, float x, float y, float s) {

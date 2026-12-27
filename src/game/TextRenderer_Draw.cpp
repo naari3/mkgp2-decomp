@@ -1198,3 +1198,108 @@ void TexMgr_Apply(void *arg) {
     }
 }
 }
+
+/* Release the large or the normal resource of every glyph the text
+ * manager holds (the list ends at 0xFFFF), then empty the list. */
+
+static inline void ReleaseLargeGlyph(unsigned short id) {
+    CharEntry *glyph = &g_glyphTable[id];
+    ReleaseResource(glyph->largeResource);
+}
+
+static inline void ReleaseNormalGlyph(unsigned short id) {
+    CharEntry *glyph = &g_glyphTable[id];
+    ReleaseResource(glyph->normalResource);
+}
+
+extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
+    TextManager *self = (TextManager *)text;
+    for (int i = 0; i < 256; ++i) {
+        unsigned short id = self->glyphs[i];
+        if (id == 0xFFFF) {
+            break;
+        }
+        ReleaseLargeGlyph(id);
+    }
+    self->glyphs[0] = 0xFFFF;
+}
+
+extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
+    TextManager *self = (TextManager *)text;
+    for (int i = 0; i < 256; ++i) {
+        unsigned short id = self->glyphs[i];
+        if (id == 0xFFFF) {
+            break;
+        }
+        ReleaseNormalGlyph(id);
+    }
+    self->glyphs[0] = 0xFFFF;
+}
+
+extern "C" {
+/* Glyph lookup: the sprite resource of a character code in g_glyphTable, for
+ * the normal, large and alt fonts. Two-byte codes (bit 0x8000 set) are in the
+ * first GLYPH_WIDE_COUNT entries, one-byte codes in the GLYPH_NARROW_COUNT
+ * entries after them. A code not found gets the space glyph's sprite in the
+ * normal and large fonts (0x1ECD, 0x23E5) and 0x3F6 in the alt font. */
+
+enum {
+    GLYPH_WIDE_BIT = 0x8000,
+    GLYPH_WIDE_COUNT = 0x28E,
+    GLYPH_NARROW_COUNT = 0x55
+};
+
+int Glyph_GetNormalResource(unsigned short c) {
+    int i;
+    if ((c & GLYPH_WIDE_BIT) == 0) {
+        for (i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
+            if (c == g_glyphTable[i].code) {
+                return g_glyphTable[i].normalResource;
+            }
+        }
+        return 0x1ECD;
+    }
+    for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
+        if (c == g_glyphTable[i].code) {
+            return g_glyphTable[i].normalResource;
+        }
+    }
+    return 0x1ECD;
+}
+
+int Glyph_GetLargeResource(unsigned short c) {
+    int i;
+    if ((c & GLYPH_WIDE_BIT) == 0) {
+        for (i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
+            if (c == g_glyphTable[i].code) {
+                return g_glyphTable[i].largeResource;
+            }
+        }
+        return 0x23E5;
+    }
+    for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
+        if (c == g_glyphTable[i].code) {
+            return g_glyphTable[i].largeResource;
+        }
+    }
+    return 0x23E5;
+}
+
+int Glyph_GetAltResource(unsigned short c) {
+    int i;
+    if ((c & GLYPH_WIDE_BIT) == 0) {
+        for (i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
+            if (c == g_glyphTable[i].code) {
+                return g_glyphTable[i].altResource;
+            }
+        }
+        return 0x3F6;
+    }
+    for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
+        if (c == g_glyphTable[i].code) {
+            return g_glyphTable[i].altResource;
+        }
+    }
+    return 0x3F6;
+}
+} /* extern "C" */

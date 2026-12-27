@@ -2394,6 +2394,47 @@ A lone static initialiser behind header functions belongs to the unit before
 it as well: under `-sym on` it joins the section of the last generated
 function (MnCardRenew.cpp). clMnCardT02.cpp and DbgMenu.cpp have the same
 shape, but there the last generated function is one of the .cpp's own.
+Tried 12-27 for clMnCardT02: without `deferred` (functions in address order)
+the initialiser does follow the inline Finish, but the class table then comes
+behind Update's jump table; the target has it in front. So the file is
+deferred, and an inline function from a header, first needed by the
+constructor and dropped by the linker, is what is missing. Where the variable
+is defined in the source makes no difference.
+
+### Which class writes its names first (clCSScenePlayDemo.cpp, 12-27)
+
+In a file built `-inline deferred` with RTTI on, the class whose virtual
+functions are generated first writes its RTTI names (own name, then base) ahead
+of the string literals of the code; the classes after it write theirs (base,
+then own name) behind all of them. Two classes with one early and one late
+in the same .rodata are therefore one deferred file, not two files and not
+two settings. Judge it only on the whole file: either half alone puts its own
+names early.
+
+The rule behind it, measured on cLNormal3DWrap.cpp: a class whose table is
+already needed when its destructor is parsed has table and names written there
+(own first, then base). If the destructor comes first, they wait for the end of
+the file (base first). So in a file that is not deferred, a constructor
+defined above the destructor does the same. A `dynamic_cast` or `typeid`
+before the destructor moves the names only, not the table.
+
+A file that seems to need `-inline noauto` for some calls and automatic
+inlining for others: try the default settings with the functions in address
+order first. A function defined below its caller is never expanded there.
+
+### Three more shapes of "the last function is a file of its own" (12-27)
+
+- A small helper that every function of the file before inlines, standing
+  alone behind them (csAnim_Reset.cpp): the file is `-inline deferred,auto` and
+  the helper is its first definition. It is inlined everywhere and its own
+  copy is generated last.
+- Empty virtual functions behind the weak destructor of their class
+  (FlowCardCheck_hooks.cpp): bodies in the class, `virtual void SlideIn() {}`.
+  They are generated behind the destructor, in an order the source does not
+  choose.
+- One-line forwarders and an empty class (Scene_Draw, Scene_Update,
+  ObjectBase, WrapInRange): one file, clJobRunner.cpp, because the caller next
+  door would have inlined them had they been in its file.
 
 ### join_units.py follow-ups (12-18)
 

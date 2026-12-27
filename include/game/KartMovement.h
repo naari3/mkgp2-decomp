@@ -86,7 +86,7 @@ struct KartMovement {
     /* +0x2C4 */ int terrainL;       /* terrain kind under the kart (KartMovement::UpdateGroundContact) */
     /* +0x2C8 */ int terrainR;
     /* +0x2CC */ float unk2CC;
-    /* +0x2D0 */ unsigned char unk2D0;
+    /* +0x2D0 */ unsigned char unk2D0; /* cleared by clCarObject; nothing reads it */
     /* +0x2D4 */ float maxFallSpeed; /* caps fallVelocity; 35 at rest, 80 for a jump (clCGameDN, car.cpp) */
     /* +0x2D8 */ float speedScale;   /* SetSpeedScale__11clCarObjectFf */
     /* +0x2DC */ unsigned char yawThresholdExceeded;

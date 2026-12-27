@@ -2,20 +2,11 @@
 #define GAME_RACEHUDMETHODSPRIVATE_H
 #include "game/ItemDisplay.h"
 #include "game/RaceHudSceneCtorPrivate.h"
-/* Dispatch view of the scene prefix; secondary host starts at +8. */
-struct HudMethodScene : clSceneInterface {
-    virtual void Slot18(); virtual void Slot1C(); virtual void Slot20();
-    virtual void Enter(int); virtual void Leave(int);
-    void *host; int hostData; int position; clSceneInterface *child;
-};
 extern "C" {
 #include "game/types/FlashFx.h"
-extern void *__vt__17clResultInterface[], *__vt__16clSceneInterface[];
-
-void SpriteHandle_DrawSingleLayer(int); void PreviewModel_RenderLayer(int);
-void CGameCoin_ProcessInput(InputState *);
-void SpriteHandle_TeardownHook(); void FlashFx_Destroy();
-void __dt__14clCardErrCheckFv(void *,int);
+#include "game/SpriteHandle.h"
+#include "game/KartPreview.h"
+void CGameCoin_ProcessInput(InputState *); /* the out-of-line copy of types/CoinInput.h's inline */
 #include "game/MemoryManager_Alloc.h"
 }
 #endif

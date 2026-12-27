@@ -12,15 +12,9 @@ extern float g_recDigitOffsets[3][10][2];
 extern const RecPanelPositions g_recDigitPanelPositions[2];
 #include "game/types/DigitMap.h"
 extern const DigitMap g_raceDigitMap;
-unsigned char PreloadResource(int id);
-void SpriteHandle_Destroy(int);
-void SpriteHandle_SetActiveFlag(int, int);
-void SpriteHandle_RecomputeCull(int);
-void SpriteLayer_SetResource(int, int);
-void SpriteHandle_SetPos(int, float, float);
-void SpriteHandle_SetScale(int, float, float);
 #include "game/SpriteHandle.h"
-unsigned char IsRaceStarted();
+#include "game/clGame.h"
+/* Defined in clFloatCntScheduler.cpp, which has no header. */
 int RecTime_GetDigit(int, float);
 }
 struct DigitPanel {
