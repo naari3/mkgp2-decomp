@@ -211,8 +211,6 @@ static inline void ESSetVibration(EffectSteering *s, float v)
 
 #include "game/Debug.h"
 
-extern "C" unsigned int jumptable_803F99E0[];
-extern "C" unsigned int jumptable_803F9A08[];
 
 
 /* clEffectSteering::initStandard, inlined into every Init* below: restart

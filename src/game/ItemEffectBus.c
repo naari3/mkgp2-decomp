@@ -345,7 +345,6 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     ItemEffectBus_ClearByTable8(bus, bits);
 }
 
-extern unsigned int jumptable_803FF968[];
 
 void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int mode);
 

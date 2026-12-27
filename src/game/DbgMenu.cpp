@@ -225,7 +225,7 @@ extern unsigned char ModelView_UpdateDone(DbgModel *view);
 #include "dolphin/gx/GXLighting.h"
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
-extern Particle g_dbgParticles[500];
+extern Particle g_dbgParticles[500]; /* defined in DbgScene_InitAnimSlotArray.cpp, this unit's split-off initializer */
 extern char g_dbgParticleUsed[500];
 }
 
