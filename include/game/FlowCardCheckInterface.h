@@ -11,10 +11,10 @@ public:
     virtual int Update() = 0;
     virtual void Draw() = 0;
     virtual void Unk14() = 0;
-    virtual void SlideIn();
-    virtual void SlideOut();
-    virtual void OnShown();
-    virtual void OnHidden();
+    virtual void SlideIn() {}
+    virtual void SlideOut() {}
+    virtual void OnShown() {}
+    virtual void OnHidden() {}
 
     float slide;
     float f8;

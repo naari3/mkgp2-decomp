@@ -3894,3 +3894,5 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 - src/game/WrapInRange.c, Scene_Draw.cpp, Scene_Update.cpp and ObjectBase.cpp
   are one file, src/game/clJobRunner.cpp (`-inline deferred`); game/Scene_Draw.h
   and game/ObjectBase.h are game/clJobRunner.h.
+- src/game/FlowCardCheck_hooks.cpp is gone: the four hooks are inline bodies in
+  game/FlowCardCheckInterface.h.
