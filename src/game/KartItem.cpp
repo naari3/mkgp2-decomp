@@ -2710,14 +2710,8 @@ void KartDriver::Init()
     animation = 0;
     other = 0;
     homingMarker = 0;
-    wheel[0] = 0;
-    wheel[1] = 0;
-    wheel[2] = 0;
-    wheel[3] = 0;
-    ground[0] = 0;
-    ground[1] = 0;
-    ground[2] = 0;
-    ground[3] = 0;
+    for (int i = 0; i < 4; i++) wheel[i] = 0;
+    for (int i = 0; i < 4; i++) ground[i] = 0;
     engine = 0;
     mufflerL = 0;
     mufflerR = 0;
