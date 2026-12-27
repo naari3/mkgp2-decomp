@@ -2296,7 +2296,7 @@ extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int input, floa
 extern "C" {
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
-int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h declares it with other types than this unit uses */
+int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h takes float (*)[3][4]; KartDriver::matrixSource and Object_BindMatrixSource here are float (*)[4] */
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
 }
