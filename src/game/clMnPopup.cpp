@@ -506,14 +506,14 @@ extern "C" const char *const g_popupFallbackText[5] = {
 
 struct PopupTextCursor {
     int dy;
-    int byteOffset;
-    PopupTextCursor() : dy(0), byteOffset(0) {}
+    int index;
+    PopupTextCursor() : dy(0), index(0) {}
     TextManager *Get(TextManager *texts) const {
-        return (TextManager *)((char *)texts + byteOffset);
+        return &texts[index];
     }
     void Next() {
         dy += 30;
-        byteOffset += sizeof(TextManager);
+        index++;
     }
 };
 
