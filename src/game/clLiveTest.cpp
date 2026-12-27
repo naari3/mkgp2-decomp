@@ -9,7 +9,7 @@
  */
 #include "game/voice/RaceVoice.h"
 #include "game/types/InputManager.h"
-#include "game/VoiceBrowser_private.h"
+#include "game/clLiveTestPrivate.h"
 #include "game/types/clJobRunner.h"
 
 #include "game/types/DisplayContext.h"
