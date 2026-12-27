@@ -1003,7 +1003,6 @@ extern "C"{
 /* ==== game/NetDiag_CounterPage.c (0x80067f74) ==== */
 
 
-
 extern "C"{
 
 
@@ -1115,17 +1114,7 @@ static inline int CardRW_CheckError()
         error = CARDRW_CARD_EMPTY;
     return error;
 }
-static inline void Renew_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 30) {
-            if (self->text != 0)
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-        }
-    }
-}
-static inline unsigned char Renew_HasFatalError(TestPage *self)
+static inline unsigned char CardRW_HasFatalError(TestPage *self)
 {
     int error = self->error;
     if (error == CARDRW_OK) return 0;
@@ -1147,60 +1136,12 @@ static inline unsigned char Renew_HasFatalError(TestPage *self)
 /* ==== game/CardRW_HardwareInit_Page.c (0x8006bb04) ==== */
 
 
-extern "C"{
-
-}
-static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 30) {
-            if (self->text != 0)
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-        }
-    }
-}
-
-
 /* ==== game/CardRW_Reprint_Page.c (0x8006c0f4) ==== */
-
-
-static inline void Reprint_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 30) {
-            if (self->text != 0)
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-        }
-    }
-}
-static inline unsigned char Reprint_HasFatalError(TestPage *self)
-{
-    int error = self->error;
-    if (error == CARDRW_OK) return 0;
-    if (self->text == 0) return 0;
-    if (error == CARDRW_ERR_LINK) return 1;
-    if (error == CARDRW_ERR_WRITE) return 1;
-    if (error == CARDRW_ERR_JAM) return 1;
-    if (error == CARDRW_ERR_EJECT_JAM) return 1;
-    if (error == CARDRW_ERR_PRINTER) return 1;
-    if (error == CARDRW_ERR_SYSTEM) return 1;
-    if (error == CARDRW_CARD_EMPTY) return 1;
-    if (error == CARDRW_NO_CARD) return 1;
-    if (error == CARDRW_CARD_INSIDE) return 1;
-    if (error == 255) return 1;
-    return 0;
-}
 
 
 /* ==== game/CardRW_DataRepair_Page.c (0x8006c810) ==== */
 
 
-extern "C"{
-
-
-}
 static inline BackupData *Repair_GetBackup(TestPage *self)
 {
     return self->data;
@@ -1212,47 +1153,6 @@ extern "C"{
 
 
 #include "game/clGame.h"
-}
-static inline unsigned char CardDataTransfer_IsError(TestPage *self)
-{
-    int s = self->error;
-    if (s == 1) {
-        return 0;
-    }
-    if (self->text == 0) {
-        return 0;
-    }
-    if (s == 0x65) {
-        return 1;
-    }
-    if (s == 0x66) {
-        return 1;
-    }
-    if (s == 0x68) {
-        return 1;
-    }
-    if (s == 0x64) {
-        return 1;
-    }
-    if (s == 0x69) {
-        return 1;
-    }
-    if (s == 0x6A) {
-        return 1;
-    }
-    if (s == 2) {
-        return 1;
-    }
-    if (s == 6) {
-        return 1;
-    }
-    if (s == 7) {
-        return 1;
-    }
-    if (s == 0xFF) {
-        return 1;
-    }
-    return 0;
 }
 static inline int CardDataTransfer_Begin(TestPage *self, int st)
 {
@@ -1294,51 +1194,6 @@ static inline void CardDataTransfer_DrawItems(TestPage *self, int sel)
 
 
 /* ==== game/CardDataCheck_UI.cpp (0x8006db90) ==== */
-extern "C"{
-
-
-}
-static inline unsigned char CardDataCheck_IsError(TestPage *self)
-{
-    int s = self->error;
-    if (s == 1) {
-        return 0;
-    }
-    if (self->text == 0) {
-        return 0;
-    }
-    if (s == 0x65) {
-        return 1;
-    }
-    if (s == 0x66) {
-        return 1;
-    }
-    if (s == 0x68) {
-        return 1;
-    }
-    if (s == 0x64) {
-        return 1;
-    }
-    if (s == 0x69) {
-        return 1;
-    }
-    if (s == 0x6A) {
-        return 1;
-    }
-    if (s == 2) {
-        return 1;
-    }
-    if (s == 6) {
-        return 1;
-    }
-    if (s == 7) {
-        return 1;
-    }
-    if (s == 0xFF) {
-        return 1;
-    }
-    return 0;
-}
 static inline void CardDataCheck_DrawItems(TestPage *self)
 {
     int i;
@@ -1356,65 +1211,13 @@ static inline void CardDataCheck_DrawItems(TestPage *self)
 /* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
 
 
-static inline void Print_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 30) {
-            if (self->text != 0)
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-        }
-    }
-}
-
-
 /* ==== game/CardRW_DispenseTest_Page.c (0x8006e7d0) ==== */
-
-
-static inline void Dispense_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 30) {
-            if (self->text != 0)
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-        }
-    }
-}
 
 
 /* ==== game/CardRW_ReadWriteTest_Page.c (0x8006ec24) ==== */
 
 
-static inline void ReadWrite_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 30) {
-            if (self->text != 0)
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-        }
-    }
-}
-
-
 /* ==== game/CardRW_CleaningTest_Page.c (0x8006f200) ==== */
-
-
-extern "C"{
-
-
-}
-static inline void Cleaning_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
-        if (i != sel || self->blink <= 30) {
-            if (self->text != 0)
-                DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
-        }
-    }
-}
 
 
 /* ==== game/CardRW_TestTopMenu_Page.c (0x8006f608) ==== */
@@ -1528,25 +1331,9 @@ C_REGION_END
 extern "C" {
 
 }
-static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
-{
-    int i;
-    for (i = 0; it->text != 0; it++, i++) {
-        if (i != sel || self->blink <= 0x1E) {
-            if (self->text != 0) {
-                DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
-            }
-        }
-    }
-}
-
-
 
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
-extern "C"{
-
-}
 #include "game/types/clInputJAMMA.h"
 
 
@@ -1582,7 +1369,6 @@ static inline unsigned int GameSetting_Flag(unsigned int value)
 {
     return ((0U - value) | value) >> 31;
 }
-
 
 
 /* ==== game/GameTestTopMenu_Page.cpp (0x80073878) ==== */
@@ -2445,7 +2231,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
                 DrawText(self->text, 0x15E, 0x120, 7, 1.0f, "OFF");
             }
         }
-        SwitchTest_DrawItems(self, g_switchTestMenuItems, -1);
+        TestPage_DrawItems(self, g_switchTestMenuItems, -1);
     }
     return 1;
 }
@@ -3111,7 +2897,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        Cleaning_DrawItems(self, g_cleaningTestItems, self->sub + 3);
+        TestPage_DrawItems(self, g_cleaningTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
@@ -3199,7 +2985,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        ReadWrite_DrawItems(self, g_readWriteTestItems, self->sub + 3);
+        TestPage_DrawItems(self, g_readWriteTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
@@ -3284,7 +3070,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        Dispense_DrawItems(self, g_dispenseTestItems, self->sub + 3);
+        TestPage_DrawItems(self, g_dispenseTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
@@ -3361,7 +3147,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        Print_DrawItems(self, g_printTestItems, self->sub + 3);
+        TestPage_DrawItems(self, g_printTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
@@ -3466,7 +3252,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
             if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->IsPressed(0x1000)) {
                 done = 0;
             }
-            if (!CardDataCheck_IsError(self) || done) {
+            if (!CardRW_HasFatalError(self) || done) {
                 BackupData *backup = self->data;
                 backup->card = self->keptCard;
                 Backup_PublishShadowCopy_Inline();
@@ -3583,7 +3369,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
                 self->step++;
                 self->tick = g_cardTransferSteps[self->step].tick;
             }
-            if (self->failed && CardDataTransfer_IsError(self)) {
+            if (self->failed && CardRW_HasFatalError(self)) {
                 self->blink = 0x1F;
             }
         } else {
@@ -3591,7 +3377,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
             if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->IsPressed(0x1000)) {
                 done = 0;
             }
-            if (!CardDataTransfer_IsError(self) || done) {
+            if (!CardRW_HasFatalError(self) || done) {
                 self->next = TESTPAGE_CARD_TEST;
                 CardRW_TestTopMenu_Page(self, 0, 5);
             }
@@ -3725,11 +3511,11 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
                     ++self->step;
                     self->tick = g_dataRepairSteps[self->step].tick;
                 }
-                if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
+                if (self->failed && CardRW_HasFatalError(self)) self->blink = 31;
             } else {
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
-                if (!Reprint_HasFatalError(self) || leave) {
+                if (!CardRW_HasFatalError(self) || leave) {
                     self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 6);
                 }
@@ -3737,7 +3523,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        Reprint_DrawItems(self, g_dataRepairItems, self->sub + 4);
+        TestPage_DrawItems(self, g_dataRepairItems, self->sub + 4);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
@@ -3840,11 +3626,11 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
                     ++self->step;
                     self->tick = g_reprintSteps[self->step].tick;
                 }
-                if (self->failed && Reprint_HasFatalError(self)) self->blink = 31;
+                if (self->failed && CardRW_HasFatalError(self)) self->blink = 31;
             } else {
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
-                if (!Reprint_HasFatalError(self) || leave) {
+                if (!CardRW_HasFatalError(self) || leave) {
                     self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 7);
                 }
@@ -3852,7 +3638,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        Reprint_DrawItems(self, g_reprintItems, self->sub + 3);
+        TestPage_DrawItems(self, g_reprintItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
@@ -3955,7 +3741,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        HardwareInit_DrawItems(self, g_cardRwInitItems, self->sub + 3);
+        TestPage_DrawItems(self, g_cardRwInitItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
@@ -4049,11 +3835,11 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
                     ++self->step;
                     self->tick = g_renewSteps[self->step].tick;
                 }
-                if (self->failed && Renew_HasFatalError(self)) self->blink = 31;
+                if (self->failed && CardRW_HasFatalError(self)) self->blink = 31;
             } else {
                 unsigned char leave = 1;
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
-                if (!Renew_HasFatalError(self) || leave) {
+                if (!CardRW_HasFatalError(self) || leave) {
                     self->next = TESTPAGE_CARD_TEST;
                     CardRW_TestTopMenu_Page(self, 0, 9);
                 }
@@ -4061,7 +3847,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        Renew_DrawItems(self, g_renewItems, self->sub + 3);
+        TestPage_DrawItems(self, g_renewItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
