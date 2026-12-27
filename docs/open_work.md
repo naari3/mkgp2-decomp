@@ -580,6 +580,20 @@ used to force an order.
   GetCupRank test as an inline (best: the plain loop, 32 lines). So the
   merge stays blocked on this one function; PlayerDataCard keeps reading
   PlayerData.cpp's pool by offset until it is solved.
+  The other way round (12-27 00:47Z): the other three units built with
+  GC/1.2.5n match only 6 of PlayerData.cpp's 20 functions, 3 of
+  PlayerDataCard's 12 and none of FromLegacyCard; with GC/1.3.2,
+  PlayerDataCard and FromLegacyCard match fully and PlayerData.cpp has two
+  functions 2 lines off (RecordCupClear, RecordRoundClear). So no single
+  compiler explains all four units. The kind of difference: the target
+  unrolls the loop fully but keeps the pointer step (`lbz 442(r3)`, then
+  six times `lbz 443(r3); addi r3,r3,1`, then `lbz 443(r3)`); GC/2.6 folds
+  every step into the offset (`lbz 0..7(r4)` after `addi r4,r4,442`). Hand
+  unrolling under GC/2.6 (`if (r[1] < 4) return 0; r++;` seven times,
+  `*++r`, a `r[1]`/`r++` loop, `*r++`) folds the steps the same way (27 to
+  38 lines off), so this is not one of the known source shapes (inline of
+  a same-unit function, hand unrolled loop, value class); it reads as the
+  older compiler's unroller.
 - **CardSetupFlowDraw.cpp + CardPrintFlow.cpp are one file, named
   CardPrintFlow.cpp** (lane 3, 12-24 12:00Z; not landed). Their extab,
   extabindex and .text are contiguous (0x8024B77C), CardPrintFlow has no
