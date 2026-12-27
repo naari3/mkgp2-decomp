@@ -13358,3 +13358,21 @@ or its body was an inlined function:
 
 An offset local that only advances with the counter also hides a parameter
 nobody needs (clRBShootingStar's updateMatrices).
+
+## SDK headers in game units (12-27)
+
+include/libc's headers now include each other with quoted "libc/..." paths,
+so a game unit can include <dolphin/gx.h>, <dolphin/os.h> and the rest with
+or without MSL's headers (G2DLoad.cpp dropped its 21 hand-written GX
+prototypes this way; tools/gx_enum_apply.py then wrote the enum names).
+What still stops a unit:
+
+- The SDK prototypes take enums. A struct member or parameter typed int
+  needs a cast at the call (G2DLoad casts G2DSprite's blend fields).
+- Do not add an SDK include to a widely shared game header to type such a
+  member: <dolphin/types.h> pulls cmath.h, whose inline functions put 0.5
+  and 3.0 at the front of .sdata2 in every includer that does not already
+  have them (G2DSprite.h with <dolphin/gx/GXEnum.h> broke clEzMenu.cpp).
+- Most of the remaining reasoned declarations are a game header that
+  declares the same function with other types (illegal function
+  overloading, 'Vec' redeclared by game/types/clEnemyFace.h).
