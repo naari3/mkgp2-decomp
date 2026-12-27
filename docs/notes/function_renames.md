@@ -3888,3 +3888,4 @@ game/FlowPanel.h (empty after this) is gone; include game/types/FlowPanel.h.
 - src/game/clMnCardRenewFadeLength.cpp is in MnCardRenew.cpp.
 - CollisionGlobals::arg is an int; g_collisionData is declared in
   game/Terrain.h.
+- 2026-12-27 lane 2: PlayerData::SetVariant → PlayerData::SetLastCharacter (SetVariant__10PlayerDataFi → SetLastCharacter__10PlayerDataFi); member PlayerData.variant (0x1B8) → lastCharacter. Private headers: Scene_80163C68Private.h, Scene_80163EF4Private.h and Scene_80164614Private.h → clCSScenePlayDemoPrivate.h (one file), Scene_8016234CPrivate.h → clCSSceneNextRacePrivate.h, Scene_8015B790_private.h → clCSSceneCourceAdjPrivate.h, types/RaceLimits163.h → types/DemoRaceLimits.h (RaceLimits163 → DemoRaceLimits); GpPleaseUpdate_private.h removed.
