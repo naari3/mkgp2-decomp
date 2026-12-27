@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLENEMYTHINK_H
 
 /* clEnemyThink: the controller of one computer kart (clEnemyThink.cpp).
- * The AI system (clEnemyThinkBox.cpp) owns eight of them in Read_U32 and
+ * The AI system (clEnemyThinkBox.cpp) owns eight of them in g_enemyThinks and
  * calls their C-named accessors. */
 #include "game/types/EnemyKartParts.h"
 #include "game/types/DriveBehavior.h"
