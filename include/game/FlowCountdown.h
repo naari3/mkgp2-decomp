@@ -18,10 +18,10 @@ extern const float kCountdownDigitOffsets[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
 }
 
-#include "game/types/CountdownResStep.h"
+#include "game/types/AnimResStep.h"
 
 extern "C" {
-extern const CountdownResStep kPedalAnimSteps[14];
+extern const AnimResStep kPedalAnimSteps[14];
 }
 
 #endif
