@@ -17,7 +17,6 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-#include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
 }
 
@@ -70,7 +69,7 @@ struct LastSecondsDigit {
     unsigned char active;
     float x;
     LastSecondsDigit(int layer)
-        : scale(new clFloatCounter(0.0f)), fade(new clIntCounter), active(0), x(0.0f) {
+        : scale(new clFloatCounter), fade(new clIntCounter), active(0), x(0.0f) {
         ResCtrl rc;
         rc.resId = RES_LAST_DIGIT_0;
         rc.mode = RESCTRL_TEV_ADD;
@@ -123,8 +122,8 @@ struct LastSecondsDigit {
 #include "game/types/clTimDisp.h"
 
 clTimDisp::clTimDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter(0.0f)), digitScale(new clFloatCounter(0.0f)),
-      iconScale(new clFloatCounter(0.0f)), value(0.0f), mark(0) {
+    : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter), digitScale(new clFloatCounter),
+      iconScale(new clFloatCounter), value(0.0f), mark(0) {
     int i;
     PreloadResource(RES_TIME_ICON);
     PreloadResource(RES_TIME_ICON_LAST);

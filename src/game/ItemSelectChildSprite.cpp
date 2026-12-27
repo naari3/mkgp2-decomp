@@ -335,7 +335,7 @@ ItemSelectChildSprite::~ItemSelectChildSprite() {
 }
 
 inline ItemSelectChildEffect::ItemSelectChildEffect()
-    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)) {
+    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter) {
     fade->Set(1.0f, 1.0f, 1);
     ResCtrl rc;
     rc.Clear();
@@ -347,7 +347,7 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 inline ItemSelectChildOverlay::ItemSelectChildOverlay()
-    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)), alpha(new clIntCounter),
+    : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter), alpha(new clIntCounter),
       pulse(new clIntCounter) {
     PreloadResource(0x13b7);
     fade->Set(0.0f, 0.0f, 1);
@@ -363,7 +363,7 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
 ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
-    : item(0), effect(0), overlay(0), slide(new clFloatCounter(0.0f)), timer(new clIntCounter) {
+    : item(0), effect(0), overlay(0), slide(new clFloatCounter), timer(new clIntCounter) {
     state = STATE_WAIT;
     phase = 0;
     y = 220.0f;
@@ -381,7 +381,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     slide->Set(220.0f, 0.0f, 7);
     mode = mode_;
     countdown = 0;
-    fade = new clFloatCounter(0.0f);
+    fade = new clFloatCounter;
     item = new ItemAliasSprite(1, 3);
     effect = new ItemSelectChildEffect;
     ResCtrl rc;

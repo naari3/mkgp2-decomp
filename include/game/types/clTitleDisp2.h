@@ -20,9 +20,6 @@ class clRankLog;
 extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
-#include "game/types/tween_set_order.h"
-void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-float Tween_GetValue(clCounterInterface *fader);
 void DebugPrintf(const char *fmt, ...);
 }
 

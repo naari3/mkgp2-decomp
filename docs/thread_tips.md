@@ -14097,3 +14097,30 @@ So when the same small function wants a different place in every unit, ask
 first whether anybody wrote it. And put a class's inline members back in the
 class: definitions spread over private headers to place them are a sign that
 one other function in the family is described wrongly.
+
+## A constructor that lands behind other files' functions was not written (12-27)
+
+Under -sym on each file's functions get their own .text section. A default
+constructor that comes out right behind another file's function (behind
+clCpopFail::Finish in clCpop.cpp, behind ~auto_ptr<clCamera> in
+clMnBackTask.cpp) belongs to no file: the compiler made it, for
+`new T[n]`. Two forms do that:
+
+- the class declares no constructor and a member has one (this is what
+  clFloatCounter and clIntCounter are: clCounterRange<T>);
+- a constructor whose arguments all have default values. The function is then
+  `__defctor__...` instead of `__ct__...`, and its registers differ a little.
+
+A `.inc` file that only holds one function "to give it its own section" is a
+sign that the function belongs in a header (the two Finish of types/clCpop.h).
+Such an inline function goes back in its class once the classes around it are
+right.
+
+Holder destructors that come out where nothing uses them (LObjList and
+clCamera in clMnBackTask.cpp) come from a dropped class's constructor. The
+order inside the initializer list matters: `fades(new clFloatCounter[2])`
+before the holders puts the array's constructor behind the holders'
+destructors.
+
+A function that loads its members before `stwu` may be a const member
+function (clFloatCounter::Value).

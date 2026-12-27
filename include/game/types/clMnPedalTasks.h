@@ -5,27 +5,10 @@
 
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
-#include "game/types/VHolder.h"
 
 struct LObjList;
 
-template <> struct VHolder<LObjList> {
-    LObjList *p;
-    VHolder() : p(0) {}
-    VHolder(LObjList *q) : p(q) {}
-    ~VHolder() throw();
-    void Reset(LObjList *q) throw();
-};
 struct clCamera;
-
-template <> struct VHolder<clCamera> {
-    clCamera *p;
-    VHolder() : p(0) {}
-    VHolder(clCamera *q) : p(q) {}
-    ~VHolder() throw();
-    void Reset(clCamera *q) throw();
-};
-
 
 struct clMnPedalFontLeft;
 struct clMnPedalFontRight;
@@ -39,7 +22,6 @@ extern "C" {
 extern const int kCountdownDigitResIds[10];
 extern const int kCountdownLightResIds[15];
 #include "game/SpriteHandle.h"
-#include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
 extern const float kCountdownLightOffsets[15][2];
 extern const float kCountdownDigitOffsets[2][2];
@@ -60,7 +42,7 @@ struct clMnPedalFontRight {
     std::auto_ptr<clIntCounter> fade;
     clMnPedalFontRight(int type_, int layer_)
         : layer(layer_), unused0C(0), x(0.0f), y(0.0f), counter(0),
-          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
+          scale(new clFloatCounter), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;
         } else {
@@ -93,7 +75,7 @@ struct clMnPedalFontLeft {
     std::auto_ptr<clIntCounter> fade;
     clMnPedalFontLeft(int type_, int layer_)
         : layer(layer_), unused0C(0), x(0.0f), y(0.0f), counter(0),
-          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
+          scale(new clFloatCounter), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;
         } else {

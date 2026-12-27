@@ -17,7 +17,7 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
     }
     clMnTimeLightsSpr(int idx, int layer_)
         : clMnTaskInterface(idx), active(0), layer(layer_), x(0.0f), y(0.0f),
-          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
+          scale(new clFloatCounter), fade(new clIntCounter) {
         if (idx < 0 || idx > 14) {
             index = 0;
         } else {
@@ -47,7 +47,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
     }
     clMnTimeNumSpr(int id, int layer_, int secs)
         : clMnTaskInterface(id), layer(layer_), x(0.0f), y(0.0f), seconds(secs),
-          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
+          scale(new clFloatCounter), fade(new clIntCounter) {
         int i;
         const int *res;
         if (secs < 0 || secs > 99) {

@@ -15,7 +15,7 @@ public:
     int digit;
     int layer;
     clEzNamCamCount(int id, int number) : clMnTaskInterface(id), fade(new clIntCounter),
-        scale(new clFloatCounter(lbl_806DA59C)), timer(0),
+        scale(new clFloatCounter), timer(0),
         x(lbl_806DA59C), y(lbl_806DA59C), digit(number), layer(7) {
         if (number < 0 || number > 5) digit = 0;
         PreloadResource(digit + RES_NAMCAM_DIGIT_0);

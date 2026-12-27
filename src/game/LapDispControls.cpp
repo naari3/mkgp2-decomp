@@ -3,15 +3,14 @@
 #include "game/types/clCDispInterface.h"
 extern "C" {
 #include "game/clGame.h"
-#include "game/types/tween_set_order.h"
 }
 static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
 #include "game/types/clLapDisp.h"
 #include "game/SpriteHandle.h"
 clLapDisp::clLapDisp(int mode_, int layer_)
-    : layer(layer_), state(STATE_WAIT), position(mode_), fade(new clFloatCounter(0.0f)),
-      scale(new clFloatCounter(0.0f)), currentLap(0), currentLapFloor(1) {
+    : layer(layer_), state(STATE_WAIT), position(mode_), fade(new clFloatCounter),
+      scale(new clFloatCounter), currentLap(0), currentLapFloor(1) {
     PreloadResource(0xB3B);
     PreloadResource(0xB3C);
     if (g_longRoundFlag == 1) {

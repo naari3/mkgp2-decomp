@@ -57,7 +57,6 @@ int g_hitMessageEmblemRes;
 int g_hitMessageScaleIndex;
 
 #include "game/FaceEffect.h"
-#include "game/types/tween_set_order.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/clFloatCntScheduler.h"

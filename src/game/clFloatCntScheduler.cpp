@@ -81,11 +81,11 @@ void clFloatCntSchedule::Append(int dur, float to) {
 }
 
 void clIntCounter::Set(int f, int t, short d) {
-    x = f;
-    y = t;
+    range.from = f;
+    range.to = t;
     duration = d;
     frame = 0;
-    z = ((t - f) << 16) / d;
+    range.rate = ((t - f) << 16) / d;
 }
 
 int clIntCounter::Value() {
@@ -94,50 +94,50 @@ int clIntCounter::Value() {
     int result;
 
     if (t <= 0) {
-        result = x;
+        result = range.from;
     } else if (t >= n) {
-        result = y;
+        result = range.to;
     } else {
-        int value = z * t;
+        int value = range.rate * t;
         int step = value >> 16;
-        value = step + x;
+        value = step + range.from;
         result = value;
     }
     return result;
 }
 
-void Tween::Set(float f, float t, short d) {
-    from = f;
-    to = t;
+void clFloatCounter::Set(float f, float t, short d) {
+    range.from = f;
+    range.to = t;
     duration = d;
     frame = 0;
-    rate = (8.0f * (t - f)) / d;
+    range.rate = (8.0f * (t - f)) / d;
 }
 
-extern "C" float Tween_GetValue(const clFloatCounter *self) {
-    int t = self->frame;
-    int n = self->duration;
+float clFloatCounter::Value() const {
+    int t = frame;
+    int n = duration;
     float value;
     if ((short)t <= 0) {
-        value = self->x;
+        value = range.from;
     } else if (t >= n) {
-        value = self->y;
+        value = range.to;
     } else {
-        float step = self->z * t;
-        step = self->x + 0.125f * step;
+        float step = range.rate * t;
+        step = range.from + 0.125f * step;
         value = step;
     }
     return value;
 }
 
 clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *h, bool l)
-    : clCntSchedulerInterface(l), head(h), cur(head), tween(new Tween(0.0f)) {
+    : clCntSchedulerInterface(l), head(h), cur(head), tween(new clFloatCounter) {
     Load();
 }
 
 bool clFloatCntScheduler::Done() {
     if (!loop) {
-        Tween *t = tween.get();
+        clFloatCounter *t = tween.get();
         return t->Done() && cur == 0;
     }
     return false;

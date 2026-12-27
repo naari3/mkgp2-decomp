@@ -4,7 +4,6 @@
  * title out and the new one in; the card menu (clMnCardT0) picks 0x10..0x12.
  */
 
-#define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/FlowCountdown.h"
 #include "game/GameIds.h"
 #include "game/clMnLabel.h"
@@ -137,8 +136,8 @@ clMnLabel::~clMnLabel() {
 
 clMnLabel::clMnLabel(int cur_, int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), cur(cur_), prev(cur_), layer(layer_),
-      fade(new clFloatCounter(0.0f)), slideOut(new clFloatCounter(0.0f)), slideIn(new clFloatCounter(0.0f)),
-      scale(new clFloatCounter(0.0f)) {
+      fade(new clFloatCounter), slideOut(new clFloatCounter), slideIn(new clFloatCounter),
+      scale(new clFloatCounter) {
     if (g_ccClass != CCCLASS_50) {
         PreloadResource(0x8C5);
     }

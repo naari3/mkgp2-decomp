@@ -5,10 +5,9 @@
  * destructor) when destroyed or reset.
  *
  * The game's holders are std::auto_ptr (<memory>); this stand-in is left
- * for four members only, each with its reason in docs/thread_tips.md
- * ("VHolder is std::auto_ptr"): the clCamera and LObjList holders of
- * clMnPedalTasks.h, whose destructors are written out of line to place
- * them, clCSResultChallenge::step and clMnSystem01Battle::list. */
+ * for two members only, each with its reason in docs/thread_tips.md
+ * ("VHolder is std::auto_ptr"): clCSResultChallenge::step and
+ * clMnSystem01Battle::list. */
 extern "C++" { /* includers may wrap this header in extern "C" */
 template <class T> struct VHolder {
     T *p;

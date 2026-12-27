@@ -61,8 +61,8 @@ extern const HudSelectionPosition g_nameDispTextPos[4] = {
 }
 
 clNoDisp::clNoDisp(int layer_)
-    : layer(layer_), sprite(0), state(STATE_WAIT), index(1), slide(new clFloatCounter(0.0f)),
-      scale(new clFloatCounter(0.0f)) {
+    : layer(layer_), sprite(0), state(STATE_WAIT), index(1), slide(new clFloatCounter),
+      scale(new clFloatCounter) {
     PreloadResource(0xC29);
     slide->Set(220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
@@ -165,7 +165,7 @@ void clNoDisp::Start(int delay) {
 }
 
 clNameDisp::clNameDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), index(1), slide(new clFloatCounter(0.0f)), fade(new clFloatCounter(0.0f)) {
+    : layer(layer_), state(STATE_WAIT), index(1), slide(new clFloatCounter), fade(new clFloatCounter) {
     text = new TextManager;
     context = TextRenderer_GetInstance();
     slide->Set(220.0f, 0.0f, 7);

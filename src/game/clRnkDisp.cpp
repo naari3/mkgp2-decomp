@@ -7,7 +7,6 @@
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 extern "C" {
-#include "game/types/tween_set_order.h"
 #include "game/SpriteHandle.h"
 
 }
@@ -21,8 +20,8 @@ static const float sRankPos[2] = { 582.5f, 58.5f };
 enum RnkDispResource { RES_RANK_0 = 0xB23 };
 
 clRnkDisp::clRnkDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), fade(new clFloatCounter(0.0f)),
-      scale(new clFloatCounter(0.0f)), rotation(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
+    : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), fade(new clFloatCounter),
+      scale(new clFloatCounter), rotation(new clFloatCounter), alpha(new clIntCounter) {
     PreloadResource(RES_RANK_0);
     fade->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);

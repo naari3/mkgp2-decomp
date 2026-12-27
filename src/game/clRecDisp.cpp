@@ -90,7 +90,7 @@ const DigitPosition g_raceDigitPositions[2][4] = {
 }
 
 DigitPanel::DigitPanel(int layer_)
-    : layer(layer_), state(STATE_WAIT), variant(0), slide(new clFloatCounter(0.0f)), reveal(new clIntCounter) {
+    : layer(layer_), state(STATE_WAIT), variant(0), slide(new clFloatCounter), reveal(new clIntCounter) {
     offset = 220.0f;
     scale = 1.0f;
     number = 0.0f;
@@ -239,7 +239,7 @@ static inline void CopyPosition(DigitPanel *dst, const DigitPosition &src) {
 }
 
 clRecDisp::clRecDisp(int mode_, int layer_)
-    : layer(layer_), state(STATE_WAIT), mode(mode_), offset(220.0f), scale(1.0f), slide(new clFloatCounter(0.0f)),
+    : layer(layer_), state(STATE_WAIT), mode(mode_), offset(220.0f), scale(1.0f), slide(new clFloatCounter),
       lastLap(0), list(5), main(0) {
     PreloadResource(0xB53);
     PreloadResource(0xBD3);

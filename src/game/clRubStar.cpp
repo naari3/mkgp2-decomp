@@ -30,7 +30,6 @@ extern "C" {
 /* MSL <wchar.h>, which game units do not see. */
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 #include "game/SpriteHandle.h"
-#include "game/types/tween_set_order.h"
 #include "game/Debug.h"
 }
 
@@ -66,7 +65,7 @@ static inline bool HasFlag(KartDriver *k, unsigned long long mask) { return (k->
 #include "game/types/clRubStar.h"
 
 clRubStar::clRubStar()
-    : active(0), hold(0), hidden(1), fader(new clFloatCounter(0.0f)), text(0), kart(0), timer(0), item(-1) {
+    : active(0), hold(0), hidden(1), fader(new clFloatCounter), text(0), kart(0), timer(0), item(-1) {
     ResCtrl rc;
     rc.resId = RES_BLANK;
     rc.Show(sBase.x + sOffsets[0].x, sBase.y + sOffsets[0].y, 1.0f);

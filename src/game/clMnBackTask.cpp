@@ -5,7 +5,6 @@
  * (clMnTimeSprTask with its digits and lights).
  */
 
-#define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/ResCtrl.h"
 #include "game/clNormal3D.h"
@@ -97,7 +96,7 @@ struct clMnHandleFont {
     std::auto_ptr<clIntCounter> fade;
     clMnHandleFont(int layer_)
         : layer(layer_), unused08(0), x(0.0f), y(0.0f), mul(1.0f), counter(0),
-          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
+          scale(new clFloatCounter), fade(new clIntCounter) {
         PreloadResource(0x8A2);
         scale->Set(0.8f, 0.7f, 0xA);
         fade->Set(0xCC, 0xCC, 0xA);
@@ -117,8 +116,8 @@ struct clMnHandleFont {
 
 /* Character-class 3D badge (vtable __vt__12clMnBackTask). */
 struct clMnBackTask : clMnTaskInterface {
-    VHolder<clCamera> scene;
-    VHolder<LObjList> lobj;
+    std::auto_ptr<clCamera> scene;
+    std::auto_ptr<LObjList> lobj;
     std::auto_ptr<clNormal3D> model0;
     std::auto_ptr<clNormal3D> model1;
     std::auto_ptr<clFloatCounter> fade;
@@ -132,25 +131,11 @@ struct clMnBackTask : clMnTaskInterface {
 
 static inline void SetModelAlpha(clNormal3D *m, float a) { m->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, a); }
 
-inline void VHolder<LObjList>::Reset(LObjList *q) throw() {
-    if (p != q) {
-        delete p;
-        p = q;
-    }
-}
-
-inline void VHolder<clCamera>::Reset(clCamera *q) throw() {
-    if (p != q) {
-        delete p;
-        p = q;
-    }
-}
-
-clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCounter(0.0f)) {
+clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCounter) {
     const char *name = kSelectBgFiles[0];
     ccClass = g_ccClass;
-    scene.Reset(new clCamera(name));
-    lobj.Reset(new LObjList(name, 1));
+    scene.reset(new clCamera(name));
+    lobj.reset(new LObjList(name, 1));
     model0.reset(new clNormal3D(name, 0));
     model0->SetAnimLoop(0.0f, 0, 0.5f, 0.0f, 0.0f);
     name = kSelectBgFiles[1];
@@ -194,16 +179,27 @@ void clMnBackTask::Update() {
 
 void clMnBackTask::Draw() {
     HSD_StateInvalidate(-1);
-    if (scene.p->Ready()) {
-        lobj.p->ApplyForCObj();
-        scene.p->DebugFlush();
+    if (scene->Ready()) {
+        lobj->ApplyForCObj();
+        scene->DebugFlush();
         model0->RenderJObjTree(7);
         model1->RenderJObjTree(7);
-        scene.p->Render();
+        scene->Render();
     }
 }
 
-#include "src/game/clMnBackTask_holders.inc"
+/* ASSUMED: a class nothing uses, dropped by the linker. Its constructor's
+ * leftovers survive: the holder destructors for LObjList and clCamera, made
+ * right after ~clMnHandleFont, and behind them the default constructor of
+ * clFloatCounter for an array. Its name and the rest are not known. */
+struct clDroppedBackTask {
+    clFloatCounter *fades;
+    std::auto_ptr<clCamera> scene;
+    std::auto_ptr<LObjList> lobj;
+    clDroppedBackTask();
+};
+
+clDroppedBackTask::clDroppedBackTask() : fades(new clFloatCounter[2]) {}
 
 clMnHandleFont::~clMnHandleFont() {}
 
@@ -253,7 +249,7 @@ void clMnHandleFont::Draw() {
 
 clMnHandleTask::clMnHandleTask(int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), state(STATE_OPENING), part(new clMnHandleFont(layer_)),
-      list(new clMnTaskManager), scale(new clFloatCounter(0.0f)), x(89.0f), y(458.0f), counter(0) {
+      list(new clMnTaskManager), scale(new clFloatCounter), x(89.0f), y(458.0f), counter(0) {
     PreloadResource(0x89B);
     PreloadResource(0x89C);
     PreloadResource(0x89D);
@@ -493,7 +489,7 @@ void clMnPedalFontLeft::Draw() {
 clMnPedalSprTask::clMnPedalSprTask(int type_, int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), state(STATE_OPENING), x(315.0f), y(457.0f), counter(0),
       partA(new clMnPedalFontRight(type_, layer_)), partB(new clMnPedalFontLeft(type_, layer_)),
-      scale(new clFloatCounter(0.0f)), fade(new clIntCounter), resId(0x88B) {
+      scale(new clFloatCounter), fade(new clIntCounter), resId(0x88B) {
     if (type_ <= -1 || type_ >= 6) {
         type = 0;
     } else {

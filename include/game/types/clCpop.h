@@ -20,7 +20,7 @@ struct clCpopSuccess : clCTaskInterface {
     clFloatCounter *scale;
     clCpopSuccess(int layer_, int id_);
     ~clCpopSuccess();
-    void Finish();
+    void Finish() { delete this; }
     void Update();
     void Draw();
     void Intro();
@@ -32,7 +32,7 @@ struct clCpopFail : clCTaskInterface {
     std::auto_ptr<clCTaskManager> list;
     clCpopFail(int layer_, int id_);
     ~clCpopFail();
-    void Finish();
+    void Finish() { delete this; }
     void Update();
     void Draw();
 };
