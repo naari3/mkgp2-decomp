@@ -418,10 +418,10 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     if (visible) {
         SpriteHandle_DrawOnce(&rc, layer);
     }
-    if (self->alias != -1) {
+    if (self->photo != -1) {
         ResCtrl overlay;
         ResCtrl_Clear(&overlay);
-        overlay.resId = self->alias;
+        overlay.resId = self->photo;
         overlay.Show(g_itemPanelFacePartOffsets[2] * scale + x, g_itemPanelFacePartOffsets[3] * scale + y, 1.0f);
         overlay.SetScaleXY(scale * g_faceIconScaleX, scale * g_faceIconScaleY);
         if (visible) {
@@ -439,7 +439,7 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     }
     px = g_itemPanelFacePartOffsets[4] * self->scale + x;
     py = g_itemPanelFacePartOffsets[5] * self->scale + y;
-    if (self->alias < 0) {
+    if (self->photo < 0) {
         size = self->scale;
     } else if (self->flip == 0) {
         size = 0.7111111f * self->scale;

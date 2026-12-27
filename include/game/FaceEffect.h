@@ -9,10 +9,13 @@
 extern "C" {
 #endif
 
-int FaceEffect_GetEmblemRes(int set);
-int FaceEffect_GetNameRes(int character, int set, int alt);
-unsigned char FaceEffect_GetRes(int *outFlag, int *outName, int *outEmblem, int slot, int chara, unsigned char useSlot);
-unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
+int FaceEffect_GetEmblemRes(int slot);
+int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins);
+/* The NamCam photo, the name plate (an emblem with consecutive wins) and the
+ * slot emblem of a player; useSlotWins takes the wins from the PCB slot
+ * (and skips the card camera check) instead of g_consecutiveWinsTier. */
+unsigned char FaceEffect_GetRes(int *outPhoto, int *outName, int *outEmblem, int slot, int chara, unsigned char useSlotWins);
+unsigned char FaceEffect_GetSlotRes(int *outPhoto, int *outName, int *outEmblem, int slot, int chara);
 unsigned char FaceEffect_IsEmblemId__Fi(int id);
 
 #ifdef __cplusplus

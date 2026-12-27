@@ -14,7 +14,7 @@ public:
     int layer;
     int sprites[4];
     float x, y;
-    int variant, resource, value, texture, alias;
+    int variant, resource, value, texture, photo;
     float scale;
     clFaceRank(KartDriver *, int);
 };

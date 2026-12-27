@@ -22,18 +22,18 @@ struct clEFace3D {
     float scale;
     int param;
     int slot;
-    int a, b, c;
+    int nameRes, photoRes, emblemRes; /* FaceEffect_GetSlotRes */
     clEFacePoly *model;
 
-    clEFace3D(KartDriver *k, int p) : kart(k), position(0.0f, 0.0f, 0.0f), scale(1.0f), param(p), c(-1) {
+    clEFace3D(KartDriver *k, int p) : kart(k), position(0.0f, 0.0f, 0.0f), scale(1.0f), param(p), emblemRes(-1) {
         slot = kart->GetSlot();
-        c = -1;
-        a = -1;
-        b = -1;
-        if (g_gameMode == GAMEMODE_VS && !FaceEffect_GetSlotRes(&b, &a, &c, slot, k->chara)) {
-            a = FaceEffect_GetNameRes(6, k->chara, 0);
+        emblemRes = -1;
+        nameRes = -1;
+        photoRes = -1;
+        if (g_gameMode == GAMEMODE_VS && !FaceEffect_GetSlotRes(&photoRes, &nameRes, &emblemRes, slot, k->chara)) {
+            nameRes = FaceEffect_GetNameRes(6, k->chara, 0);
         }
-        model = new clEFacePoly(k, a, b, c);
+        model = new clEFacePoly(k, nameRes, photoRes, emblemRes);
     }
 };
 

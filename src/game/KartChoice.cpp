@@ -19,13 +19,13 @@ extern "C" const float g_faceRankHudPos[2][2] = {
 extern "C" const float g_faceRankCenterPos[2] = { 320.0f, 100.0f };
 
 clFaceRank::clFaceRank(KartDriver *render_, int layer_)
-    : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(0xc24), alias(-1),
+    : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(0xc24), photo(-1),
       scale(1.0f) {
     unsigned char special = 0;
     if (g_gameMode == GAMEMODE_VS) {
         special = 1;
     }
-    if (FaceEffect_GetRes(&alias, &resource, &texture, render_->slot, render_->chara, special) == 1) {
+    if (FaceEffect_GetRes(&photo, &resource, &texture, render_->slot, render_->chara, special) == 1) {
         if (!special) {
             texture = 0xc24;
         }
@@ -42,9 +42,9 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     PreloadResource(texture);
     ResCtrl res;
     ResCtrl_Clear(&res);
-    res.resId = alias;
+    res.resId = photo;
     sprites[0] = SpriteHandle_CreateDefault(&res, layer);
-    if (alias < 0) {
+    if (photo < 0) {
         ResCtrl_Clear(&res);
         res.resId = resource;
         sprites[1] = SpriteHandle_CreateDefault(&res, layer);
@@ -83,7 +83,7 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
     sx = self->scale * (1.4f * g_faceIconScaleX);
     sy = self->scale * (1.4f * g_faceIconScaleY);
     int active = 0;
-    if (self->alias != -1) {
+    if (self->photo != -1) {
         SpriteHandle_SetPos(self->sprites[0], self->x, self->y);
         SpriteHandle_SetScale(self->sprites[0], sx, sy);
         SpriteHandle_SetCornerAlpha(self->sprites[0], 255);
@@ -99,7 +99,7 @@ extern "C" void clFaceRank_Draw(clFaceRank *self) {
     SpriteHandle_RecomputeCull(self->sprites[2]);
     int offset = 0;
     float size = self->scale;
-    if (self->alias < 0) {
+    if (self->photo < 0) {
         size *= 1.4f;
     } else if (self->value == 0) {
         offset = -10;
