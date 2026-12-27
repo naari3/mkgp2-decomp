@@ -451,9 +451,9 @@ static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec3 &pos
     pm->shots[idx].pos.x = pos.x;
     pm->shots[idx].pos.y = pos.y;
     pm->shots[idx].pos.z = pos.z;
-    pm->shots[idx].vel.x = 3.0f * Cosf_LUT_Wrap(angle);
+    pm->shots[idx].vel.x = 3.0f * LUTTrig_SinDeg(angle);
     pm->shots[idx].vel.y = 3.0f;
-    pm->shots[idx].vel.z = 3.0f * Sinf_LUT_Wrap(angle);
+    pm->shots[idx].vel.z = 3.0f * LUTTrig_CosDeg(angle);
     switch (kind) {
     case 0:
         pm->shots[idx].vel.x *= 0.9f;

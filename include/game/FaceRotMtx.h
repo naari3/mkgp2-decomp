@@ -10,24 +10,24 @@
 
 static inline void FaceEffect_RotMtx(float rot[3][4], float rx, float ry, float rz)
 {
-    float sx = Sinf_LUT_Wrap(rx);
-    float cx = Cosf_LUT_Wrap(rx);
-    float sy = Sinf_LUT_Wrap(ry);
-    float cy = Cosf_LUT_Wrap(ry);
-    float sz = Sinf_LUT_Wrap(rz);
-    float cz = Cosf_LUT_Wrap(rz);
-    rot[1][1] = sx;
-    rot[2][2] = sx;
-    rot[2][1] = -cx;
-    rot[1][2] = cx;
-    rot[0][0] = sy;
-    rot[2][2] *= sy;
-    rot[2][0] = cy;
-    rot[0][2] = -cy;
-    rot[0][0] *= sz;
-    rot[1][1] *= sz;
-    rot[1][0] = -cz;
-    rot[0][1] = cz;
+    float cx = LUTTrig_CosDeg(rx);
+    float sx = LUTTrig_SinDeg(rx);
+    float cy = LUTTrig_CosDeg(ry);
+    float sy = LUTTrig_SinDeg(ry);
+    float cz = LUTTrig_CosDeg(rz);
+    float sz = LUTTrig_SinDeg(rz);
+    rot[1][1] = cx;
+    rot[2][2] = cx;
+    rot[2][1] = -sx;
+    rot[1][2] = sx;
+    rot[0][0] = cy;
+    rot[2][2] *= cy;
+    rot[2][0] = sy;
+    rot[0][2] = -sy;
+    rot[0][0] *= cz;
+    rot[1][1] *= cz;
+    rot[1][0] = -sz;
+    rot[0][1] = sz;
 }
 
 #endif /* GAME_FACEROTMTX_H */

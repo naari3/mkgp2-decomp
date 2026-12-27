@@ -793,7 +793,7 @@ void clEFacePolyEffect::UpdSlide() {
             }
             break;
         case 2:
-            pos2.x = 20.0f * Cosf_LUT_Wrap(7.0f * timer) + sPosB.x;
+            pos2.x = 20.0f * LUTTrig_SinDeg(7.0f * timer) + sPosB.x;
             pos2.y -= 0.3f;
             if (++timer >= 120) {
                 timer = 0;

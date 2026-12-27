@@ -402,7 +402,7 @@ static void Record_Rise(clCSResultChallenge *self) {
     float t = self->t;
     int frame = (int)t;
     if (t < 60.0f) {
-        self->cy = 550.0f * Sinf_LUT_Wrap(90.0f * (t / 60.0f)) + 200.0f;
+        self->cy = 550.0f * LUTTrig_CosDeg(90.0f * (t / 60.0f)) + 200.0f;
         self->rotSpeed = 30.0f;
         if ((frame & 3) == 0) {
             Record_SpawnSpark(self);
@@ -588,8 +588,8 @@ static void Record_SpawnSpark(clCSResultChallenge *self) {
     for (i = 0; i < 5; i++) {
         if (self->sparks[i].life < 0) {
             float ang = rand() % 360;
-            self->sparks[i].x = 90.0f * Cosf_LUT_Wrap(ang) + self->cx;
-            self->sparks[i].y = 90.0f * Sinf_LUT_Wrap(ang) + self->cy;
+            self->sparks[i].x = 90.0f * LUTTrig_SinDeg(ang) + self->cx;
+            self->sparks[i].y = 90.0f * LUTTrig_CosDeg(ang) + self->cy;
             self->sparks[i].life = 0;
             return;
         }

@@ -93,38 +93,38 @@ static inline void Mtx44MulLocal(float out[4][4], float a[4][4], float b[4][4])
 
 static inline void C7_FillX(float rotation[4][4], float angle)
 {
-    float sine, cosine;
+    float cosine, sine;
     Matrix4_Identity(rotation);
-    sine = LUT_Sine(angle);
-    cosine = LUT_Cosine(angle);
-    rotation[1][1] = sine;
-    rotation[2][1] = -cosine;
-    rotation[1][2] = cosine;
-    rotation[2][2] = sine;
+    cosine = LUTTrig_CosRad(angle);
+    sine = LUTTrig_SinRad(angle);
+    rotation[1][1] = cosine;
+    rotation[2][1] = -sine;
+    rotation[1][2] = sine;
+    rotation[2][2] = cosine;
 }
 
 static inline void C7_FillY(float rotation[4][4], float angle)
 {
-    float sine, cosine;
+    float cosine, sine;
     Matrix4_Identity(rotation);
-    sine = LUT_Sine(angle);
-    cosine = LUT_Cosine(angle);
-    rotation[2][2] = sine;
-    rotation[2][0] = cosine;
-    rotation[0][2] = -cosine;
-    rotation[0][0] = sine;
+    cosine = LUTTrig_CosRad(angle);
+    sine = LUTTrig_SinRad(angle);
+    rotation[2][2] = cosine;
+    rotation[2][0] = sine;
+    rotation[0][2] = -sine;
+    rotation[0][0] = cosine;
 }
 
 static inline void C7_FillZ(float rotation[4][4], float angle)
 {
-    float sine, cosine;
+    float cosine, sine;
     Matrix4_Identity(rotation);
-    sine = LUT_Sine(angle);
-    cosine = LUT_Cosine(angle);
-    rotation[0][0] = sine;
-    rotation[0][1] = cosine;
-    rotation[1][0] = -cosine;
-    rotation[1][1] = sine;
+    cosine = LUTTrig_CosRad(angle);
+    sine = LUTTrig_SinRad(angle);
+    rotation[0][0] = cosine;
+    rotation[0][1] = sine;
+    rotation[1][0] = -sine;
+    rotation[1][1] = cosine;
 }
 
 extern void PSMTX44Identity(float dst[4][4]); /* SDK, on this unit's own vector types; game/types/mtx_fns.h takes Vec * */
@@ -284,20 +284,20 @@ void Vec3_Subtract_DestFirst(float *dst, float *a, float *b) {
 }
 
 void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle) {
-    float s = LUT_Sine(angle);
-    float c = LUT_Cosine(angle);
-    float ry = in->y * s - in->z * c;
-    float rz = in->y * c + in->z * s;
+    float c = LUTTrig_CosRad(angle);
+    float s = LUTTrig_SinRad(angle);
+    float ry = in->y * c - in->z * s;
+    float rz = in->y * s + in->z * c;
     out->y = ry;
     out->z = rz;
     out->x = in->x;
 }
 
 void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle) {
-    float s = LUT_Sine(angle);
-    float c = LUT_Cosine(angle);
-    float rz = in->z * s - in->x * c;
-    float rx = in->z * c + in->x * s;
+    float c = LUTTrig_CosRad(angle);
+    float s = LUTTrig_SinRad(angle);
+    float rz = in->z * c - in->x * s;
+    float rx = in->z * s + in->x * c;
     out->z = rz;
     out->x = rx;
     out->y = in->y;
@@ -306,7 +306,7 @@ void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle) {
 /* Vec2_RotateZ / Vec2_RotateY / Vec2_RotateX (0x800D6188..0x800D6338, 0x90 each).
  *
  * Rotate a Vec3 about one axis using the 16-bit binary-angle LUT helpers
- * (LUT_Sine / LUT_Cosine, game/LUT_Sine.c). Each fn rotates the two
+ * (LUTTrig_SinRad / LUTTrig_CosRad, game/LUT_Trig.c). Each fn rotates the two
  * off-axis components and passes the on-axis component through. Each has
  * an extab/extabindex entry (compiled with -Cpp_exceptions on, CW
  * auto-emit, same as sibling Vec3_Scale.c).
@@ -326,10 +326,10 @@ void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle) {
  */
 
 void Vec2_RotateZ(Vec3 *out, const Vec3 *in, float angle) {
-    float s = LUT_Sine(angle);
-    float c = LUT_Cosine(angle);
-    float rx = in->x * s - in->y * c;
-    float ry = in->x * c + in->y * s;
+    float c = LUTTrig_CosRad(angle);
+    float s = LUTTrig_SinRad(angle);
+    float rx = in->x * c - in->y * s;
+    float ry = in->x * s + in->y * c;
     out->x = rx;
     out->y = ry;
     out->z = in->z;

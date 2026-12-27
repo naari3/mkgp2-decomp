@@ -533,7 +533,7 @@ void LandingGrid::Update() {
                 TickSlot(&cells[i].slots[j], rise);
             }
             if (cells[i].visible > 0) {
-                cells[i].y -= 0.5f * Cosf_LUT_Wrap(2.25f * cells[i].frame);
+                cells[i].y -= 0.5f * LUTTrig_SinDeg(2.25f * cells[i].frame);
                 cells[i].rot += 10.0f;
                 cells[i].alpha = 1.0f - cells[i].frame / 40.0f;
                 if ((cells[i].frame & 3) == 0) {
@@ -605,7 +605,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 position, Vec3 target) { VfxSl
 #include "game/MathInline.h"
 #include "game/singleton/ScreenEffect.h"
 
-static inline float Wave(const JDCamera *c) { return LUT_Sine(0.017453292f * c->t); }
+static inline float Wave(const JDCamera *c) { return LUTTrig_CosRad(0.017453292f * c->t); }
 
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
 static inline float Square(const float &a) { return a * a; }
@@ -625,8 +625,8 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         Vec3_Subtract(&eye, &at, &d);
         len = MathInline_sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
-        pos.x = r * LUT_Cosine(1.570796f) + eye.x;
-        pos.z = r * LUT_Sine(1.570796f) + eye.z;
+        pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
+        pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
         pos.y = eye.y;
         CObj_LoadIntoGX(cam->cobj, &pos);
         break;

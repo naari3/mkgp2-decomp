@@ -841,7 +841,7 @@ void KartMovement::UpdateGroundContact() {
                 } else { compression = 0.0f; contact = 1; }
             } else {
                 compression = g_suspParams[i >> 1].limit;
-                float clearance = -10.0f * LUT_Cosine(1.5707964f * up.y);
+                float clearance = -10.0f * LUTTrig_SinRad(1.5707964f * up.y);
                 float d = corner->y - h;
                 if (d < clearance) {
                     float delta = clearance - d;
@@ -899,8 +899,8 @@ void KartMovement::ApplyYaw() {
     float dx = this->orientation.m[2][0];
     Vec3c direction(dx, 0.0f, dz);
     Car_Vec3Normalize(&direction);
-    float s = LUT_Sine((float)(0.017453292519943295 * this->yaw));
-    Vec3c target(LUT_Cosine((float)(0.017453292519943295 * this->yaw)), 0.0f, s);
+    float c = LUTTrig_CosRad((float)(0.017453292519943295 * this->yaw));
+    Vec3c target(LUTTrig_SinRad((float)(0.017453292519943295 * this->yaw)), 0.0f, c);
     MovementQuat q;
     float qx, qy, qz;
     float wz, wy, wx, yz, xz, xy, zz, yy, xx;
@@ -910,8 +910,8 @@ void KartMovement::ApplyYaw() {
     angle = target.x + target.y + target.z;
     if (0.0f != angle) {
         half = 0.5f * angle;
-        scale = LUT_Cosine(half) / angle;
-        sw = LUT_Sine(half);
+        scale = LUTTrig_SinRad(half) / angle;
+        sw = LUTTrig_CosRad(half);
         z = qz = target.z*scale;
         y = qy = target.y*scale;
         x = qx = target.x*scale;
@@ -1181,7 +1181,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             Add(this->velocity, velocity);
         }
     }
-    brake = Saturate_Double(this->spdScale * LUT_Cosine(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
+    brake = Saturate_Double(this->spdScale * LUTTrig_SinRad(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
     if (this->jumpBoost == 1 || this->unk2FD == 1) brake *= 0.9f*this->config->drag;
     else {
         Saturate_Double(0.3f+this->response, 0.0f, 1.0f);
@@ -1195,7 +1195,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float angle = SteeringMagnitude(1.2f*this->steerTurn);
         float speed = Car_Vec3Length(&velocity);
         if (angle > 0.0f && speed > 0.0f) {
-            float delta = (float)(57.29577951308232*(float)asin(speed/(brake/LUT_Cosine((float)(0.017453292519943295*angle)))));
+            float delta = (float)(57.29577951308232*(float)asin(speed/(brake/LUTTrig_SinRad((float)(0.017453292519943295*angle)))));
             if (this->airborne == 1 || this->liftVelocity.y > 0.0f) delta = 0.0f;
             if (this->liftVelocity.y > 0.0f) delta += Abs(3.5f*yawTurn);
             this->prevYaw = this->yaw;

@@ -1520,13 +1520,13 @@ void SpriteHandle::UpdateClipFlags() {
     }
     float w = sx * (this->texW * (float)__fabs(this->scaleX));
     float h = sy * (this->texH * (float)__fabs(this->scaleY));
-    float cs = LUT_Cosine(this->rot);
-    float sn = LUT_Sine(this->rot);
+    float sn = LUTTrig_SinRad(this->rot);
+    float cs = LUTTrig_CosRad(this->rot);
     if (kind == 9) {
         float c9[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
         for (i = 0; i < 4; i++) {
-            this->corner[i][0] = sn * (w * c9[i][0]) - cs * (h * c9[i][1]);
-            this->corner[i][1] = cs * (w * c9[i][0]) + sn * (h * c9[i][1]);
+            this->corner[i][0] = cs * (w * c9[i][0]) - sn * (h * c9[i][1]);
+            this->corner[i][1] = sn * (w * c9[i][0]) + cs * (h * c9[i][1]);
             if (this->posMode_026 == 1) {
                 this->corner[i][0] += this->x;
                 this->corner[i][1] += this->y;
@@ -1556,8 +1556,8 @@ void SpriteHandle::UpdateClipFlags() {
             float yy = h * cb[i][1];
             xx += w * o[0];
             yy += h * o[1];
-            this->corner[i][0] = xx * sn - yy * cs;
-            this->corner[i][1] = xx * cs + yy * sn;
+            this->corner[i][0] = xx * cs - yy * sn;
+            this->corner[i][1] = xx * sn + yy * cs;
             this->corner[i][0] += this->x;
             this->corner[i][1] += this->y;
         }
@@ -1586,8 +1586,8 @@ unsigned char ResCtrl::IsOnScreen() {
     float maxX;
     float minY;
     float maxY;
-    float c;
     float sn;
+    float c;
     float hh;
     float hw;
     float ex;
@@ -1612,12 +1612,12 @@ unsigned char ResCtrl::IsOnScreen() {
     maxX = x;
     minY = y;
     maxY = y;
-    c = LUT_Cosine(this->rotation);
-    sn = LUT_Sine(this->rotation);
+    sn = LUTTrig_SinRad(this->rotation);
+    c = LUTTrig_CosRad(this->rotation);
     hw = w * sx;
     hh = h * sy;
-    ex = 0.5f * (sn * hw - c * hh);
-    ey = 0.5f * (c * hw + sn * hh);
+    ex = 0.5f * (c * hw - sn * hh);
+    ey = 0.5f * (sn * hw + c * hh);
     if (!this->flag) {
         minX += 0.5f * hw;
         minY += 0.5f * hh;
