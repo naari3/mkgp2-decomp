@@ -36,7 +36,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-static inline void Item80107040_Smoke(ItemObject *self)
+static inline void Item_RarryX_Smoke(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     DrawEffect *e;
@@ -132,7 +132,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item80107040_Smoke(self);
+            Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_TETHER:
             switch (self->step) {
@@ -147,7 +147,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item80107040_Smoke(self);
+            Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_PUSHED:
             switch (self->step) {
@@ -163,7 +163,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
             break;
         case ITEM_REACT_TIMEOUT:
-            Item80107040_Smoke(self);
+            Item_RarryX_Smoke(self);
             break;
         }
         break;

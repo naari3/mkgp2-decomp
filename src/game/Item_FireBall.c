@@ -114,7 +114,7 @@ static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-static void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
+static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w)
 {
     int landed;
     float gy;
@@ -345,7 +345,7 @@ static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { 
 #include "game/Mtx_TransposeFromMtx44.h"
 #include "game/ItemDispose.h"
 
-static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
+static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->mode) {
     case 1:
@@ -361,7 +361,7 @@ static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
     Item_Finish(self);
 }
 
-static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
+static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w)
 {
     Vec tp;
 
@@ -413,28 +413,28 @@ void Item_Tick_FireBall(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item8010670C_Rebound(self, w);
+            Item_FireBall_Rebound(self, w);
             break;
         case ITEM_REACT_BLOCKED:
-            Item8010670C_Finish(self, w);
+            Item_FireBall_Finish(self, w);
             break;
         case ITEM_REACT_TETHER:
             Item_FireBall_TetherToKart(self, w);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item8010670C_Finish(self, w);
+            Item_FireBall_Finish(self, w);
             break;
         case ITEM_REACT_PUSHED:
             Item_FireBall_OrbitBack(self, w);
             break;
         case ITEM_REACT_WALL:
-            Item8010670C_Finish(self, w);
+            Item_FireBall_Finish(self, w);
             break;
         case ITEM_REACT_FELL:
-            Item8010670C_GroundFade(self, w);
+            Item_FireBall_GroundFade(self, w);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item8010670C_GroundFade(self, w);
+            Item_FireBall_GroundFade(self, w);
             break;
         }
         break;
