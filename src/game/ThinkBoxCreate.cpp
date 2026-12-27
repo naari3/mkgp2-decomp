@@ -169,7 +169,7 @@ static inline void InitializeSlot(int i, int flag) {
             clEnemyThink *ctrl = new clEnemyThink(character, i, flag, i);
             Read_U32[i] = ctrl;
             g_aiPairRecords[i].kartId = AI_GetPathId(ctrl);
-            g_aiPairRecords[i].driver = KartController_GetRenderObj(ctrl);
+            g_aiPairRecords[i].driver = AI_GetDriver(ctrl);
             if (g_gameMode == GAMEMODE_GP) {
                 KartTuningEntry *tuning = GetSlotTuning(i);
                 if (tuning->avoidMode == 1)
@@ -629,15 +629,15 @@ static inline void SetInitialSpeed(int kart) {
 }
 static inline float LapBonus(struct clEnemyThink *ctrl, int kart) {
     int lap;
-    int rank = KartController_GetRenderObj(ctrl)->rank;
-    lap = KartController_GetRenderObj(ctrl)->lap;
+    int rank = AI_GetDriver(ctrl)->rank;
+    lap = AI_GetDriver(ctrl)->lap;
     {
         int difference = AI_GetWaypointIndex(ctrl);
         return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
     }
 }
 static inline float DistanceBonus(clEnemyThinkBoxInterface *self, struct clEnemyThink *ctrl, int kart) {
-    int rank = KartController_GetRenderObj(ctrl)->rank;
+    int rank = AI_GetDriver(ctrl)->rank;
     return AI_CalcDistanceSpeedBonus(kart, self->car->GetDriver()->rank, rank);
 }
 static inline int HasFlags(ItemEffectBus *status, unsigned long long mask) {
@@ -866,9 +866,9 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
     int rank;
     int laps;
     int difference;
-    laps = g_totalLaps - KartController_GetRenderObj(ctrl)->lap;
+    laps = g_totalLaps - AI_GetDriver(ctrl)->lap;
     difference = AI_GetWaypointIndex(ctrl);
-    rank = KartController_GetRenderObj(ctrl)->rank;
+    rank = AI_GetDriver(ctrl)->rank;
     if (!AI_CheckItemSuppression(kart, laps, difference)) return;
     int hitTimer;
     Decrement(ctrl->hitTimer, hitTimer);
@@ -879,13 +879,13 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
     ctrl->itemTimer = timer;
     if (hitTimer > 0) return;
     int use = 0;
-    KartDriver *target = KartController_GetRenderObj(ctrl);
+    KartDriver *target = AI_GetDriver(ctrl);
     if (timer <= 0) {
         use = 1;
     } else {
         Vec3 from;
         Vec3 to;
-        Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj(ctrl)), &from);
+        Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(AI_GetDriver(ctrl)), &from);
         float yaw = AI_GetYaw(ctrl);
         Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(self->car->GetDriver()), &to);
         if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
@@ -904,7 +904,7 @@ extern "C" void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) 
         case 2:
         case 3:
         case 4:
-            AI_SetItemTarget(ctrl, KartController_GetRenderObj(ctrl));
+            AI_SetItemTarget(ctrl, AI_GetDriver(ctrl));
             return;
         case 5:
         case 6:
@@ -1068,7 +1068,7 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
     if (AI_HasItemBoxHit(ctrl)) {
         AI_SetItemBoxHit(ctrl, 0);
         if (AI_IsItemIdle(ctrl)) {
-            if (KartMovement_CanReceiveItem(KartController_GetRenderObj(ctrl), 1)) {
+            if (KartMovement_CanReceiveItem(AI_GetDriver(ctrl), 1)) {
                 int *items = ItemList(0);
                 int *p = items;
                 int count = 0;
@@ -1109,13 +1109,13 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
         param = GetEnemyParam();
         min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
         max = GetBaseSpeedMax(param, cup, round);
-        drank = KartController_GetRenderObj(ctrl)->rank;
+        drank = AI_GetDriver(ctrl)->rank;
         usePrimary = 1;
         for (i = 0; i < 8; ++i) {
             struct clEnemyThink *other = Read_U32[i];
             if (other && ctrl != other) {
-                if (KartController_GetRenderObj(other)->chara == CHARA_DK) {
-                    if (drank < KartController_GetRenderObj(ctrl)->rank) usePrimary = 0;
+                if (AI_GetDriver(other)->chara == CHARA_DK) {
+                    if (drank < AI_GetDriver(ctrl)->rank) usePrimary = 0;
                 }
             }
         }
@@ -1154,20 +1154,20 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
         Decrement(ctrl->itemTimer, timer);
         ctrl->itemTimer = timer;
         if (decisionValue <= 0) {
-            int laps = g_totalLaps - KartController_GetRenderObj(ctrl)->lap;
+            int laps = g_totalLaps - AI_GetDriver(ctrl)->lap;
             int use;
             int difference = AI_GetWaypointIndex(ctrl);
             void *target;
-            decisionValue = KartController_GetRenderObj(ctrl)->rank;
+            decisionValue = AI_GetDriver(ctrl)->rank;
             use = 0;
-            target = KartController_GetRenderObj(ctrl);
+            target = AI_GetDriver(ctrl);
             if (AI_CheckItemSuppression(kart, laps, difference)) {
                 if (timer <= 0)
                     use = 1;
                 else if (record->nearestDriver) {
                     Vec3 from, to;
                     float yaw;
-                    Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj(ctrl)), &from);
+                    Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(AI_GetDriver(ctrl)), &from);
                     yaw = AI_GetYaw(ctrl);
                     Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(record->nearestDriver), &to);
                     if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
@@ -1188,8 +1188,8 @@ void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) 
                 case 2:
                 case 3:
                 case 4:
-                    AI_SetItemTarget(ctrl, KartController_GetRenderObj(ctrl));
-                    AIItemSlot_SetItemTarget(kart, KartController_GetRenderObj(ctrl)->raceSlot);
+                    AI_SetItemTarget(ctrl, AI_GetDriver(ctrl));
+                    AIItemSlot_SetItemTarget(kart, AI_GetDriver(ctrl)->raceSlot);
                     return;
                 case 5:
                 case 6:

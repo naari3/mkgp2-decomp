@@ -31,7 +31,7 @@ void AI_SetMatrixYaw(struct clEnemyThink *kart, float v);
 void AI_SetPosition(struct clEnemyThink *self, float *pos);
 void AI_SetYaw(struct clEnemyThink *kart, float v);
 void AI_SetItemTarget(struct clEnemyThink *, void *);
-KartDriver *KartController_GetRenderObj(struct clEnemyThink *);
+KartDriver *AI_GetDriver(struct clEnemyThink *);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float min, float max);
 void KartController_TimedUpdate(struct clEnemyThink *kart);
 

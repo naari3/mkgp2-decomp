@@ -1367,3 +1367,16 @@ g_voiceQueueMuted
 g_goalFanfareTriggered
 g_raceRankingPathObject
 g_goalFanfarePlayerIndex
+AI_GetHitCooldown
+PathVariant_Select
+AI_CalcDistanceSpeedBonus
+AI_RollItemUseProbability
+AI_CheckTargetInRange
+AI_CheckItemSuppression
+AI_CalcLapSpeedBonus
+AI_HasItem
+AI_GetItemType
+KartController_Update
+CollisionTest_CalcPenetration
+SpriteAnimParamBlock_SetAnimParamCached
+SpriteAnimHandle_Destroy

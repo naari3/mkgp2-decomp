@@ -53,16 +53,21 @@ extern unsigned char g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
-void JobRunner_Destroy(); void CupRoundTable_Destroy();
-void DisplayBuffers_Reset(); int GetTableVariant();
+#include "game/clYokome.h"
+#include "game/DisplayBuffer.h"
+#include "game/AIItemSlot.h"
+/* Not from SpriteHandle.h: headers included above declare some of its
+ * functions with other parameter types, which C++ rejects. */
+void SpriteHandle_ResetAll();
+#include "game/clRom.h"
 #include "game/types/clMnSetting.h"
+/* clGame.c's, not from clGame.h (see the note on g_raceCounter above). */
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int RaceSlot_FillRandomCpus(int, int, int);
 int GetDisplayBufferIndex(void);
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
-void SetKartVariant(int); void SetTableVariant(int);
-void SpriteHandle_ResetAll(); void clRom_PurgeAll();
+void SetKartVariant(int);
 #include "game/WrapInRange.h"
 #include "game/CupRoundTable.h"
 #include "game/ItemAlias.h"

@@ -144,7 +144,6 @@ struct KCMatrix {
     }
 };
 extern "C" {
-extern class clShadowManager *g_shadowAreaMgr;
 #include "game/WarpDashMgr.h"
 #include "game/clEnemyRunInterface.h"
 #include "game/types/mtx_fns.h"
@@ -462,7 +461,7 @@ void AI_PickRunChance(clEnemyThink *self) {
 
 int AI_GetPathId(clEnemyThink *self) { return self->pathId; }
 
-int KartController_GetRenderObj(clEnemyThink *self) { return (int)self->driver.p; }
+int AI_GetDriver(clEnemyThink *self) { return (int)self->driver.p; }
 
 int AI_GetCollidedObject(clEnemyThink *self) {
     clEnemyRunInterface *phys = self->run.p;

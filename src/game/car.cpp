@@ -149,7 +149,6 @@ extern unsigned char g_lakituDropStarted;
 #include "game/types/clObjCollChecker.h"
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"
-extern class clShadowManager *g_shadowAreaMgr; /* no source unit defines it yet */
 
 /* the unit's first .data object (0x803F75D0) */
 short CarObject_HandleItemEffect_data_803F75D0[14] = {

@@ -1339,7 +1339,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     float penetration = 0.0f;
     if (collision && collision->hit) {
         hit = 1;
-        self->collidedKart = KartController_GetRenderObj(Read_U32[collision->other->kartIndex]);
+        self->collidedKart = AI_GetDriver(Read_U32[collision->other->kartIndex]);
         PhysicsCollisionBody *other = collision->other;
         direction.Set(collision->direction.x, collision->direction.y, collision->direction.z);
         centerX = other->center.x;
@@ -1380,7 +1380,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                     Vec3_Normalize(&delta, &delta);
                     direction.Set(delta.x, delta.y, delta.z);
                     penetration = g_enemyKartHitRadius[0] * self->scale + g_enemyKartHitRadius[0] - Vec3_Distance(&otherPosition, &previous);
-                    car->OnKartHit(KartController_GetRenderObj(Read_U32[self->kartId]));
+                    car->OnKartHit(AI_GetDriver(Read_U32[self->kartId]));
                     break;
                 }
             }

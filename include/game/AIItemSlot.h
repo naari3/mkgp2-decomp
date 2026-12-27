@@ -33,6 +33,7 @@ void AIItemSlot_UpdateAll(void);
 extern "C" {
 #endif
 
+int GetTableVariant(void);
 void SetTableVariant(int mode);
 
 #ifdef __cplusplus

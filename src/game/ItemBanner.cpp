@@ -17,8 +17,8 @@ const int kItemBannerResIds[4][2] = {
 const float kItemBannerOffsets[4][2] = {
     { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },
 };
-int ItemAlias_DestToSource(int item,
-                           int *out); /* ItemAlias.h takes unsigned char *; this caller's out value is an int */
+/* Not from ItemAlias.h, which takes unsigned char *: this caller's out value is an int. */
+int ItemAlias_DestToSource(int item, int *out);
 }
 
 struct clRubBack {
