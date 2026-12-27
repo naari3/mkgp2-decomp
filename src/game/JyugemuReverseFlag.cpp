@@ -105,8 +105,8 @@ int JyugemuReverseFlag::Render() {
     return 1;
 }
 
-void JyugemuReverseFlag::SetState(unsigned char state_) {
-    if (state_ == 1) {
+void JyugemuReverseFlag::SetReversing(unsigned char reversing) {
+    if (reversing == 1) {
         if (--this->timer <= 0) {
             /* transition now */
         } else {
@@ -116,10 +116,10 @@ void JyugemuReverseFlag::SetState(unsigned char state_) {
         this->timer = 180;
     }
 
-    if (state_ == 1) {
+    if (reversing == 1) {
         RaceSound_SetReverseWarning(1);
     } else {
         RaceSound_SetReverseWarning(0);
     }
-    this->state = state_;
+    this->state = reversing;
 }

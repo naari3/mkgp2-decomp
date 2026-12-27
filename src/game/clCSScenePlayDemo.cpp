@@ -385,8 +385,8 @@ unsigned char DemoRace::Tick() {
         w.x = b->x;
         w.z = b->z;
         if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&v, &w) == 1)
-            this->reverseFlag->SetState(1);
-        else this->reverseFlag->SetState(0);
+            this->reverseFlag->SetReversing(1);
+        else this->reverseFlag->SetReversing(0);
     }
     this->collision->Update();
     if (!this->ready) this->ready = 1;

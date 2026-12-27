@@ -55,9 +55,6 @@ unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
-void Jyugemu_ReverseFlag_SetState(void *, int);
-void Jyugemu_Flag_Tick(void *);
-void Jyugemu_ReverseFlag_Tick(void *);
 #include "game/ISESlot.h"
 
 int GetKartSlotCharId(int);
