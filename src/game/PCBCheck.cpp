@@ -103,7 +103,6 @@ struct CardPointers { CardRow *row[4]; };
 
 extern "C" {
 int rand(void); /* MSL's; its headers are not on the game's include path */
-long long __div2i(long long numerator, long long denominator); /* compiler runtime helper, no header */
 int CardSnapshot_ResolveCommonItems(CardRow **rows);
 void DisplayContext_Init(REG_ARGS1(void *self)); /* register-argument view (game/types/reg_args.h): the constructor of BootDispatcher's DisplayContext, called with the buffer still in r3 */
 
@@ -1004,8 +1003,7 @@ int PCBComm_UpdateSyncPhase5(void)
     unsigned char reset = 0;
     unsigned char idle;
     int i;
-    float elapsed = (float)__div2i(OSGetTime() - g_pcbSyncPhaseStartTime,
-        (long long)((*(volatile unsigned int *)0x800000F8 >> 2) / 1000));
+    float elapsed = (float)OSTicksToMilliseconds(OSGetTime() - g_pcbSyncPhaseStartTime);
     elapsed /= 1000.0f;
     if (elapsed <= 1.0f) {
         g_pcbSyncPhaseTimers[1] = -1.0f;
