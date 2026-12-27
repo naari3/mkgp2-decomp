@@ -7,7 +7,8 @@
 
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
-/* Private layouts and declarations shared by the scene-update and page TUs. */
+/* FlowCardCheck.cpp's declarations: the card check pages and what they call
+ * (once shared by the scene-update and page units, now one file). */
 
 extern "C++" {
 void *operator new(size_t size);
