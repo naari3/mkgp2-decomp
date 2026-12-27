@@ -7948,14 +7948,14 @@
     "@2002": "@eti_8002B0E8",
     "@2094": "@etb_8001D020",
     "@2095": "@eti_8002B0F4",
+    "@977": "lbl_804EE6D8",
+    "@979": "sdata_806D0728_data_804EE6E4",
+    "@974": "sdata_806D0728_data_804EE6F8",
     "@1211": "jumptable_804EE72C",
     "@973": "lbl_803EF408",
     "@975": "lbl_803EF418",
     "@976": "lbl_803EF42C",
-    "@978": "sdata_806D0728_rodata_803EF440",
-    "@977": "lbl_804EE6D8",
-    "@979": "sdata_806D0728_data_804EE6E4",
-    "@974": "sdata_806D0728_data_804EE6F8"
+    "@978": "sdata_806D0728_rodata_803EF440"
   },
   "src/game/clEnemyThinkBox.cpp": {
     "GetKartTuningSpeedFactor__12clEnemyParamFiii": "GetKartTuningSpeedFactor",
