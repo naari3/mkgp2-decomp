@@ -776,18 +776,16 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
     }
     origin = item->position;
     if (item->common.homing != 0) {
-        {
-            float targetYaw = ItemHoming_GetTargetYaw(&origin, item->common.homing);
-            GetSpawnPosition(&directProbe, 0.0f, 0.0f, 15.0f);
-            Vec2_RotateY(&directProbe, &directProbe, targetYaw);
-            Vec3_Add_DestFirst(&directProbe, &origin, &directProbe);
-            directTo = directProbe;
-            directFrom = origin;
-            if (ItemObject_RaycastWallStub(&directFrom, &directTo,
-                &directHit, &directNormal) == 0) {
-                adjustment = BuildOrientationFromYaw(targetYaw - currentYaw);
-                goto steer;
-            }
+        float targetYaw = ItemHoming_GetTargetYaw(&origin, item->common.homing);
+        GetSpawnPosition(&directProbe, 0.0f, 0.0f, 15.0f);
+        Vec2_RotateY(&directProbe, &directProbe, targetYaw);
+        Vec3_Add_DestFirst(&directProbe, &origin, &directProbe);
+        directTo = directProbe;
+        directFrom = origin;
+        if (ItemObject_RaycastWallStub(&directFrom, &directTo,
+            &directHit, &directNormal) == 0) {
+            adjustment = BuildOrientationFromYaw(targetYaw - currentYaw);
+            goto steer;
         }
     } else if (scanEnabled != 0) {
         scanOrigin = origin;
