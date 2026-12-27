@@ -2,7 +2,6 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/JObjTree.h"
 #include "game/types/clMapEffectParts.h"
-#include "game/ObjViewS22_private.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clPCGrass.h"
 #include "game/clNormal3D.h"
