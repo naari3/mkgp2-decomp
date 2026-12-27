@@ -371,7 +371,7 @@ void clEnemyThink::Update() {
     }
     ItemEffectBus *bus = this->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
-    this->Collide((KartDriver *)this->run.p->GetCollisionKartIdx());
+    this->Collide(this->run.p->GetCollidedKart());
     KCMatrix mat;
     KCMatrix *world = &mat;
     const float *baseRow = world->m[0];
@@ -459,7 +459,7 @@ void clEnemyThink::PickRunChance() {
 
 int clEnemyThink::GetPathId() { return pathId; }
 
-KartDriver *clEnemyThink::GetDriver() { return (KartDriver *)driver.p; }
+KartDriver *clEnemyThink::GetDriver() { return driver.p; }
 
 int clEnemyThink::GetCollidedObject() {
     clEnemyRunInterface *phys = run.p;
@@ -633,7 +633,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
  * the target does. With the two reads written out (`driver.p->itemBus`, with
  * or without a local) the bus pointer is shared as well, one instruction
  * short; that form was held by `#pragma opt_common_subs off` until 12-24. */
-static inline KartDriver *ThinkDriver(clEnemyThink *think) { return (KartDriver *)think->driver.p; }
+static inline KartDriver *ThinkDriver(clEnemyThink *think) { return think->driver.p; }
 static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->itemBus; }
 
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {

@@ -3704,3 +3704,4 @@ headers still declare them for the C units; C++ code calls the members.
 | AI_UpdateItemEffects | clEnemyThink::UpdateItemEffects |
 
 RivalWaypoint was a second copy of Waypoint (types/PathCursor.h) and is gone.
+- 2026-12-27 lane 3: clEnemyRunInterface::GetCollisionKartIdx -> GetCollidedKart (it returns the driver of the kart hit this frame, not an index; collidedKart is a KartDriver *)

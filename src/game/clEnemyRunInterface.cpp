@@ -1392,7 +1392,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     ItemEffectBus *effects = render->itemBus;
     TornadoEffect *reaction = self->tornado;
     if (ItemEffectFlags(effects).Has(0x10000000ULL)) return 1;
-    if (ItemEffectFlags(((KartDriver *)self->collidedKart)->itemBus).Has(0x80ULL)
+    if (ItemEffectFlags(self->collidedKart->itemBus).Has(0x80ULL)
         || ItemEffectFlags(effects).Has(0x80ULL)) return 0;
     Vec3c movement;
     TornadoEffect_SpawnHitEffect(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
@@ -1611,7 +1611,7 @@ int clEnemyRunInterface::IsColliding() {
     return result;
 }
 int clEnemyRunInterface::GetCollidedObject() { return (int)this->collidedObject; }
-int clEnemyRunInterface::GetCollisionKartIdx() { return (int)this->collidedKart; }
+KartDriver *clEnemyRunInterface::GetCollidedKart() { return this->collidedKart; }
 void *PhysicsState_GetPositionPtr(clEnemyRunInterface *self) { return &self->position; }
 float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }
 float clEnemyRunInterface::GetYaw() { return this->yaw; }

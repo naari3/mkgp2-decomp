@@ -107,7 +107,7 @@ void clMnCardT0::Start() {
      * replaced by the value it copies"). */
     {
         FlowSceneList *const seq = self->seq.get();
-        seq->Add((clMnTaskInterface *)clMnTimeSprTask_Create(0, TASK_TIMER), 0);
+        seq->Add(clMnTimeSprTask_Create(0, TASK_TIMER), 0);
     }
     p = self->seq->Find(TASK_TIMER);
     if (p != 0) {
@@ -115,21 +115,21 @@ void clMnCardT0::Start() {
     }
     {
         FlowSceneList *const seq = self->seq.get();
-        seq->Add((clMnTaskInterface *)clMnPedalSprTask_Create(0, 0, TASK_PEDAL), 0x32);
+        seq->Add(clMnPedalSprTask_Create(0, 0, TASK_PEDAL), 0x32);
     }
     {
         FlowSceneList *const seq = self->seq.get();
-        seq->Add((clMnTaskInterface *)clMnHandleTask_Create(0, TASK_HANDLE), 0x32);
+        seq->Add(clMnHandleTask_Create(0, TASK_HANDLE), 0x32);
     }
     if (mode == GAMEMODE_VS) {
         FlowSceneList *const seq = self->seq.get();
-        seq->Add((clMnTaskInterface *)clMnCardT00_Create(TASK_READ), 0x28);
+        seq->Add(clMnCardT00_Create(TASK_READ), 0x28);
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         FlowSceneList *list = self->seq.get();
         list->Add(new clMnCardT02(0, TASK_RENEW), 0x28);
     } else {
         FlowSceneList *const seq = self->seq.get();
-        seq->Add((clMnTaskInterface *)clMnCardT00_Create(TASK_READ), 0x28);
+        seq->Add(clMnCardT00_Create(TASK_READ), 0x28);
     }
     self->fade->Set(0, 0x3C, 0x3C);
     self->state = STATE_FADE_IN;
@@ -297,7 +297,7 @@ struct clMnCard : clSceneInterface {
         clMnYesNoManager_Load(6);
         clMnPopupManager_Load(7);
         FlowSceneList *list = seq.get();
-        list->Add((clMnTaskInterface *)new clMnCardT0, 0);
+        list->Add(new clMnCardT0, 0);
         clMnTaskInterface *task = seq->Find(0);
         if (task) {
             int n = step;

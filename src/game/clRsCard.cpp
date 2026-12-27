@@ -184,8 +184,8 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     message->showBg = 1;
     message->autoClose = 0;
-    if (CardSession_IsRwDone() == 1) FlowPanel_SetLayout((FlowPanel *)message.get(), FLOWMSG_TAKE_CARD);
-    else FlowPanel_SetLayout((FlowPanel *)message.get(), FLOWMSG_SAVING);
+    if (CardSession_IsRwDone() == 1) FlowPanel_SetLayout(message.get(), FLOWMSG_TAKE_CARD);
+    else FlowPanel_SetLayout(message.get(), FLOWMSG_SAVING);
     CardSession_AbortForService();
     CardSession_Start(1);
     CardSession_RequestEject();
@@ -269,7 +269,7 @@ void clRsCard::Receipt() {
                 } else this->state = STATE_RENEW;
             } else {
                 FlowSceneList *list = this->list.get();
-                list->Add((clMnTaskInterface *)new clRsCardT1, 0);
+                list->Add(new clRsCardT1, 0);
                 this->state = STATE_PRINT;
             }
         } else this->state = STATE_CLOSE;
@@ -295,7 +295,7 @@ void clRsCard::Result() {
         if (task) clMnPedalSprTask_Close((clMnPedalSprTask *)__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
         if (this->selection == 0) {
             FlowSceneList *list = this->list.get();
-            list->Add((clMnTaskInterface *)new clRsCardT1, 0);
+            list->Add(new clRsCardT1, 0);
             this->state = STATE_PRINT;
         } else if ((int)g_playerData.cardState == CARDVER_CURRENT) {
             this->state = STATE_CLOSE;
@@ -303,7 +303,7 @@ void clRsCard::Result() {
             PlayerData *player = &g_playerData;
             *player = g_playerDataBackup;
             FlowSceneList *list = this->list.get();
-            list->Add((clMnTaskInterface *)new clRsCardT1, 0);
+            list->Add(new clRsCardT1, 0);
             this->state = STATE_PRINT;
         }
     }
@@ -313,7 +313,7 @@ void clRsCard::Name() {
     this->name->Update();
     if (this->name->IsDone() == 1) {
         FlowSceneList *list = this->list.get();
-        list->Add((clMnTaskInterface *)new clRsCardT1, 0);
+        list->Add(new clRsCardT1, 0);
         this->state = STATE_PRINT;
         card_force_backup_now();
         ItemDisplay_GetOrCreate()->Hide();
@@ -381,7 +381,7 @@ void clRsCard::Initial() {
         }
     } else {
         FlowSceneList *list = this->list.get();
-        list->Add((clMnTaskInterface *)new clRsCardT1, 0);
+        list->Add(new clRsCardT1, 0);
         this->state = STATE_PRINT;
     }
 }

@@ -43,7 +43,7 @@ public:
     Vec3c push,collision;
     EnemyRunMatrix world;
     void *collidedObject;        /* 0x124: set by clEnemyRunInterface::SetCollidedObject */
-    void *collidedKart;          /* 0x128: render object of the kart hit this frame */
+    KartDriver *collidedKart;    /* 0x128: driver of the kart hit this frame */
     Vec3c vector12C;
     unsigned char wallHit;       /* 0x138 */
     char reserved139[3];
@@ -82,7 +82,7 @@ public:
     void SetWarped(unsigned char v);
     int IsColliding();
     int GetCollidedObject();
-    int GetCollisionKartIdx();
+    KartDriver *GetCollidedKart();
     float GetHeading();
     float GetYaw();
     float GetYawF();
