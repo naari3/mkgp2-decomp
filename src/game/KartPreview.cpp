@@ -436,7 +436,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     {
         km = GetKartModelNameEntry(chara, -1);
         cd = GetCharacterDataEntry(chara);
-        kart = new clNormal3D((char *)km->full, flag);
+        kart = new clNormal3D(km->full, flag);
         driver = new clNormal3D((const char *)cd->driver_model, flag);
         bonePose = new clNormal3D((const char *)cd->bone_model, 0);
         clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
