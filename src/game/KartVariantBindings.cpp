@@ -6,9 +6,9 @@ struct KartDriver;
 extern "C" {
 #include "game/KartVariantBindings.h"
 #include "game/clGame.h"
-int KartSlot_GetHitFaceVariant(KartDriver *variant) {
+int KartSlot_GetHitFaceVariant(KartDriver *kart) {
     for (int i = 0; i < 8; ++i) {
-        if (RaceSlot_GetDriverPtr(i) == variant) {
+        if (RaceSlot_GetDriverPtr(i) == kart) {
             return g_kartSlotHitFace[i];
         }
     }

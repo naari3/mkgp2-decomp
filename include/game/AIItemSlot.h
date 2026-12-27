@@ -34,7 +34,7 @@ extern "C" {
 #endif
 
 int GetTableVariant(void);
-void SetTableVariant(int mode);
+void SetTableVariant(int variant);
 
 #ifdef __cplusplus
 }

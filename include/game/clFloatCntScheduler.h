@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-int Fraction_GetDigit(int value, int digit);
+int Fraction_GetDigit(int value, int pos);
 float Tween_GetValue(clCounterInterface *fader);
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 

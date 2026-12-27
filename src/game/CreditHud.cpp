@@ -56,7 +56,7 @@ void CreditHud::Update() {
     sprite.p->AdvanceAnim(0.0165f);
 }
 
-extern "C" void CreditHud_SetActiveSlot(int value) { g_creditHudSlot = value; }
+extern "C" void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
 
 CreditHud::~CreditHud() { ReleaseResource(0x46); }
 
