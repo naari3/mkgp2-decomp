@@ -229,7 +229,7 @@ s32 BackupReadRecord(u32 chan, void* data, BackupEntry* e) {
         }
         if (e->cfg.flags & 1) {
             u16 sum;
-            sum = ChecksumFrom((u8*)hdr + 0xC, 0, e->cfg.size);
+            sum = ChecksumFrom(hdr->data, 0, e->cfg.size);
             if (sum != hdr->sum) {
                 *valid = FALSE;
             }
