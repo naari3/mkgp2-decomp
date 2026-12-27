@@ -629,14 +629,14 @@ int clStream_stop(unsigned int id) {
 }
 
 
-int clStream_fade(unsigned int id, unsigned int arg) {
+int clStream_fade(unsigned int id, unsigned int speed) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
     }
     for (i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
-            if (!ClStream_FadeOut(ClSound_ActiveStreams[i].handle, arg)) {
+            if (!ClStream_FadeOut(ClSound_ActiveStreams[i].handle, speed)) {
                 DebugPrintf("clStream::fade( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
@@ -660,7 +660,7 @@ static inline unsigned char StopBgm(unsigned int id) {
     }
     return 1;
 }
-unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
+unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int rate) {
     int i;
     const ClBgmFiles* files;
     if (!ClSound_Initialized) return 0;
@@ -673,9 +673,9 @@ unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
         }
         files=(const ClBgmFiles*)kBgmDspFilenameTable;
         if (files[id].right) {
-            ClSound_ActiveStreams[i].handle=ClStream_PlayStereo(files[id].left,files[id].right,arg);
+            ClSound_ActiveStreams[i].handle=ClStream_PlayStereo(files[id].left,files[id].right,rate);
         } else {
-            ClSound_ActiveStreams[i].handle=ClStream_PlayMono(files[id].left,arg,0);
+            ClSound_ActiveStreams[i].handle=ClStream_PlayMono(files[id].left,rate,0);
         }
         ClSound_ActiveStreams[i].id=id;
         if (ClSound_ActiveStreams[i].handle != -1) return 1;

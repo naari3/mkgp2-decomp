@@ -50,10 +50,10 @@ int ClSound_SetPosNearest(unsigned int id, const struct ClSoundVec *pts, int n);
 int ClSound_Calc3DParams(unsigned int id, const struct ClSoundVec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
 /* BGM stream slots. */
-unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int arg);
+unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int rate);
 int clStream_stop(unsigned int id);
 int clStream_StopAll(void);
-int clStream_fade(unsigned int id, unsigned int arg);
+int clStream_fade(unsigned int id, unsigned int speed);
 int clStream_setVolume(unsigned int id, unsigned char vol);
 unsigned char clStream_IsPlaying(unsigned int id);
 
