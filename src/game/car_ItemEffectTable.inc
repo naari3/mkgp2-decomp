@@ -711,7 +711,8 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
     return desc->itemId;
 }
 
-int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
+/* The klaxon (ITEM_KLAXON) makes the kart jump. */
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
         if (owner->movement.get()->TryJump(1.0f) != 0) {
             clRankLog *stats;

@@ -312,7 +312,7 @@ clEzTopForText::~clEzTopForText() {
     JobRunner_Destroy();
     CupRoundTable_Destroy();
     g_ccClass = cc;
-    InputCmd_SetGlobalConfig(jumpMode);
+    InputCmd_SetJumpMode(jumpMode);
 }
 
 clEzTopForText::clEzTopForText() {
@@ -326,7 +326,7 @@ clEzTopForText::clEzTopForText() {
     SetWidgetPosition(widgets[0], 140.0f, 210.0f);
     SetWidgetPosition(widgets[1], 240.0f, 210.0f);
     SetWidgetPosition(widgets[2], 340.0f, 210.0f);
-    jumpMode = InputCmd_GetGlobalConfig();
+    jumpMode = InputCmd_GetJumpMode();
 }
 
 void clEzTopForText::Destroy() { delete this; }

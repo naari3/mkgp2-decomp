@@ -200,12 +200,12 @@ unsigned char InputCmd::GetDetectedFlag() {
     return this->detected;
 }
 
-int InputCmd_GetGlobalConfig(void)
+int InputCmd_GetJumpMode(void)
 {
     return s_jumpMode;
 }
 
-void InputCmd_SetGlobalConfig(int jumpMode)
+void InputCmd_SetJumpMode(int jumpMode)
 {
     s_jumpMode = jumpMode;
 }

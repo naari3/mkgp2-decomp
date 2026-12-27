@@ -4,7 +4,7 @@
 /*
  * The kart's visual controller (0x154 bytes): wheel and tire effects, the
  * tornado model and its draw effect. Constructed by TornadoEffect_Ctor
- * (0x80056EC0), destroyed by VisualEffectHolder_Dtor (0x80056C4C).
+ * (0x80056EC0), destroyed by TornadoEffect_Dtor (0x80056C4C).
  * C++ only (Vec3c has a destructor).
  */
 
@@ -64,7 +64,7 @@ struct TornadoEffect {
     int secondaryItem;
     TornadoEffect(unsigned char mode, KartDriver *driver, float x, float y, int chara,
                   unsigned char tires, float z);
-    ~TornadoEffect(); /* VisualEffectHolder_Dtor */
+    ~TornadoEffect(); /* TornadoEffect_Dtor */
 };
 
 #endif

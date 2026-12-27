@@ -97,7 +97,7 @@ void clDrawMan_Buckets_Dispatch(clDrawManager *dm);
 void KartDriver_RenderTimed(KartDriver *driver, int mode, int context);
 int RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
-void VisualEffectHolder_Dtor(TornadoEffect *t, int del);
+void TornadoEffect_Dtor(TornadoEffect *t, int del);
 void DrawEffect_TickAndCull(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec eye, Vec target);

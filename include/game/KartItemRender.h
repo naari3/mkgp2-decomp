@@ -14,7 +14,7 @@ void KartItem_DispatchEffectRenderByState(struct TornadoEffect *item);
 void KartItem_FlushPendingRender(struct TornadoEffect *item);
 void KartItem_EndRenderOverride(struct TornadoEffect *item);
 void KartItem_FlushRenderIfReady(struct TornadoEffect *item);
-void VisualEffectHolder_Dtor(void *, int);
+void TornadoEffect_Dtor(void *, int);
 
 #ifdef __cplusplus
 }
