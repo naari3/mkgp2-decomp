@@ -2936,10 +2936,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
             }
         } else SoundMgr_PlaySE_WithChannel(0xA3,e->pos,e->flags[1]);
     }
-    if(e->timers[0]) --e->timers[0];
-    if(e->timers[1]) --e->timers[1];
-    if(e->timers[2]) --e->timers[2];
-    if(e->timers[3]) --e->timers[3];
+    DrawEffect_TickTimers(e->timers);
 }
 
 const Vec g_driftSparkColors[7] = {

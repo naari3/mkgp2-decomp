@@ -58,8 +58,5 @@ void KartImpactRingItem_Update(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    if (w->timers[0] != 0) w->timers[0]--;
-    if (w->timers[1] != 0) w->timers[1]--;
-    if (w->timers[2] != 0) w->timers[2]--;
-    if (w->timers[3] != 0) w->timers[3]--;
+    DrawEffect_TickTimers(w->timers);
 }

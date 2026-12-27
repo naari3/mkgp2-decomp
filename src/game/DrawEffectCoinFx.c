@@ -252,10 +252,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx,matrix);
  if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
  else effect->slot.visible=1;
- if(effect->timers[0]) --effect->timers[0];
- if(effect->timers[1]) --effect->timers[1];
- if(effect->timers[2]) --effect->timers[2];
- if(effect->timers[3]) --effect->timers[3];
+ DrawEffect_TickTimers(effect->timers);
 }
 
 void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
@@ -757,10 +754,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
     effect->scale=effect->scaled.base*effect->scaled.grow;
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot,effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    if(effect->timers[0]) --effect->timers[0];
-    if(effect->timers[1]) --effect->timers[1];
-    if(effect->timers[2]) --effect->timers[2];
-    if(effect->timers[3]) --effect->timers[3];
+    DrawEffect_TickTimers(effect->timers);
     if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
     else effect->slot.visible=1;
 }

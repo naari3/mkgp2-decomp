@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -305,10 +306,7 @@ void GabyouItem_Update(ItemObject *item)
         Mtx44_Translate(matrix, matrix, &matrixPosition);
         DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
-    if (context->timers[0] != 0) --context->timers[0];
-    if (context->timers[1] != 0) --context->timers[1];
-    if (context->timers[2] != 0) --context->timers[2];
-    if (context->timers[3] != 0) --context->timers[3];
+    ItemObject_TickTimers(context->timers);
 }
 }
 

@@ -474,10 +474,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
 
     Item_HideDuringCoinJump(self, w->driver);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers(w->timers);
 }
 
 /* ItemObject_Tick_Kind28_BananaTrioSpawner (0x800E0B10): the triple-banana
@@ -1538,10 +1535,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         }
         break;
     }
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers(w->timers);
 }
 
 /* ItemObject_Tick_DispatchShellGroup (0x800E33C4): shell-type items held
@@ -1750,10 +1744,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         }
         Shell_TrailSE(self);
     }
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers(w->timers);
 }
 
 /* ---- ItemObject_Tick_AwaitInitThenFree.c ---- */

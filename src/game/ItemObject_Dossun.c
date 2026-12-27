@@ -483,9 +483,6 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         }
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }
-    if (w->timers[0] != 0) w->timers[0]--;
-    if (w->timers[1] != 0) w->timers[1]--;
-    if (w->timers[2] != 0) w->timers[2]--;
-    if (w->timers[3] != 0) w->timers[3]--;
+    DrawEffect_TickTimers(w->timers);
 }
 

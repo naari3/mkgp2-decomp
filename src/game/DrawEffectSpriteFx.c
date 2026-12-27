@@ -492,10 +492,7 @@ void RisingTextSprite_Update(ItemObject *self)
         sc = 0.02f * self->scale;
         SpriteSlot_SetTransform_ByValue(&self->sprite, pos, self->rotation, sc);
     }
-    if ((w->timers[0]) != 0) (w->timers[0])--;
-    if ((w->timers[1]) != 0) (w->timers[1])--;
-    if ((w->timers[2]) != 0) (w->timers[2])--;
-    if ((w->timers[3]) != 0) (w->timers[3])--;
+    DrawEffect_TickTimers(w->timers);
 }
 
 void ParticleBurst_Update(DrawEffect *self)
@@ -1639,10 +1636,7 @@ void KartAttachedSpin_Update(ItemObject *self)
     }
     Item_Move(self);
     Item_PlaceSprite(self);
-    if ((w->timers[0]) != 0) (w->timers[0])--;
-    if ((w->timers[1]) != 0) (w->timers[1])--;
-    if ((w->timers[2]) != 0) (w->timers[2])--;
-    if ((w->timers[3]) != 0) (w->timers[3])--;
+    DrawEffect_TickTimers(w->timers);
 }
 
 /* ---- CourseInteractMover_Update.c ---- */
@@ -1665,10 +1659,7 @@ void CourseInteractMover_Update(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     Item_PlaceSprite(self);
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimers(w->timers);
 }
 
 const char *g_charaPopJointNames[15] = {
@@ -1749,10 +1740,7 @@ void CharaPop12_Update(ItemObject *self)
         Mtx44_Translate_ByValue(m, m, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }
-    if ((w->timers[0]) != 0) (w->timers[0])--;
-    if ((w->timers[1]) != 0) (w->timers[1])--;
-    if ((w->timers[2]) != 0) (w->timers[2])--;
-    if ((w->timers[3]) != 0) (w->timers[3])--;
+    DrawEffect_TickTimers(w->timers);
 }
 
 void CharaPop12_SpawnAll(DrawEffect *effect)

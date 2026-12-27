@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -402,9 +403,6 @@ void TaruItem_Dispatch_25(ItemObject *item)
         Mtx44_Translate(matrix, matrix, item->position);
         DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
-    if (state->timers[0]) state->timers[0]--;
-    if (state->timers[1]) state->timers[1]--;
-    if (state->timers[2]) state->timers[2]--;
-    if (state->timers[3]) state->timers[3]--;
+    ItemObject_TickTimers(state->timers);
 }
 

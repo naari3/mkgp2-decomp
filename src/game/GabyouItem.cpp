@@ -3,6 +3,7 @@
  * Text and automatic EH/index match exactly. Keep the selected radius in
  * the scale expression so it remains a temporary across the magnitude call.
  */
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -532,9 +533,6 @@ void GabyouItem_Tick(ItemObject *item) {
     }
     Item_Move(item);
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
-    if (context->timers[0] != 0) --context->timers[0];
-    if (context->timers[1] != 0) --context->timers[1];
-    if (context->timers[2] != 0) --context->timers[2];
-    if (context->timers[3] != 0) --context->timers[3];
+    ItemObject_TickTimers(context->timers);
 }
 }
