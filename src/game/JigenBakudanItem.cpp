@@ -252,7 +252,6 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 #include "game/ItemEffectBus.h"
 #include "game/clGame.h"
 extern "C" {
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled); /* with SpriteSlot.h in place of these copies the unit's code changes */
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, signed char anim, float frame); /* with SpriteSlot.h in place of these copies the unit's code changes */
 void SpriteSlot_SetScale(struct SpriteSlot *slot, float s); /* with SpriteSlot.h in place of these copies the unit's code changes */
 #ifdef __MWERKS__

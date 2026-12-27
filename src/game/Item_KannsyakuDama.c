@@ -24,7 +24,6 @@ struct KartDriver;
 struct Vec;
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
 extern void Vec3_OrthoProjectThenScaleByLen(struct Vec *dst, Vec *v, Vec *n); /* MathLib.c defines it on Vec */
-extern void ItemObject_FreeToPool(struct ItemObject *); /* with ItemObjectManager.h in place of this copy the unit does not build the same */
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
