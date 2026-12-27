@@ -1676,7 +1676,7 @@ inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int fla
         ((G2DSprite *)&inst.d)->SetBlend(4, 1);
     }
     if (flags & 2) {
-        inst.d.drawMode = 1;
+        inst.d.drawMode = G2D_DRAW_TINT;
     }
     SprList_PushBack(&layers[layer], &inst);
 }
