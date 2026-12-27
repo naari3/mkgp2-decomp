@@ -21,7 +21,6 @@ C_REGION_BEGIN
 #include "game/Sci2CardRW.h"
 #include "game/clMenuInput.h"
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
-#include "game/types/text_word.h"
 
 /* 8-aligned in the original: probably the first object of a TU. Its
  * address is also the base FlashFadeOverlay_Draw reads a FlashVectors from

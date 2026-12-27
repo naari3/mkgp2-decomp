@@ -8,7 +8,6 @@
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/text_word.h"
 #include "game/types/PlayerData.h"
 #include "game/types/sjis_word.h"
 #include "game/types/size_t.h"

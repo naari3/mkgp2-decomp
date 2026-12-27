@@ -1,6 +1,5 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/TextRenderer_Draw.h"
-#include "game/types/text_word.h"
 #include <stdarg.h>
 #include "game/types/Buf256.h"
 #include "game/types/TextManager.h"

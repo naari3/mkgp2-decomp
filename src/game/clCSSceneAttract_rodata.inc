@@ -1,4 +1,3 @@
-#include "game/types/text_word.h"
 #include "game/types/CoinSpawn.h"
 /* .rodata 0x80363D30..0x803678D8, owned by game/clCSSceneAttract.cpp.
  * Generated from the DOL; objects are in link order. Pointer slots are

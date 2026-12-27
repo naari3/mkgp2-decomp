@@ -328,7 +328,6 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/RoundResult.h"
 
-#include "game/types/text_word.h"
 
 #include "game/clGame.h"
 #include "game/types/BackupData.h"

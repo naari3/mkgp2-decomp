@@ -17,7 +17,6 @@
 #include "game/Rumble.h"
 #include "game/types/CastleDebris.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/text_word.h"
 #include "game/HudPartMask.h"
 #include "game/types/ZoneVolume.h"
 #include "game/speed_curves.h"
