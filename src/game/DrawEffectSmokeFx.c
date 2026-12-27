@@ -162,7 +162,7 @@ void Effect_DustBurst4_Update(DrawEffect *self);
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_DustBurst4_Update(DrawEffect *self) {
     Vec delta;
@@ -206,7 +206,7 @@ void Effect_DustBurst4_Update(DrawEffect *self) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SmokeRing3_Update(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -281,7 +281,7 @@ void Effect_KartWaveGlow_Update(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_KartAuraCompound_Update(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -319,10 +319,6 @@ void Effect_KartAuraCompound_Update(DrawEffect *effect) {
     }
 }
 
-/* fakematch (cast): reaches the effects it spawned and its parameters
- * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
- * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_KartAuraChild_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
@@ -476,7 +472,7 @@ void Effect_KartGlow_Update(DrawEffect *self)
  * the timers. */
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SmokeCloud_Update(DrawEffect *e)
 {
@@ -553,7 +549,7 @@ void Effect_SmokeCloud_Update(DrawEffect *e)
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha)
 {
@@ -826,7 +822,7 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
 {
@@ -869,7 +865,7 @@ void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float scale, float alpha)
 {

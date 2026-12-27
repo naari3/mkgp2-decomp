@@ -92,7 +92,7 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect);
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
     int i,j;
@@ -149,7 +149,7 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float scale,float alpha) {
     if(effect) {
@@ -265,7 +265,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
     int i;
@@ -368,7 +368,7 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -407,7 +407,7 @@ void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, const Vec *position, float scale, float alpha) {
     if (effect) {
@@ -528,7 +528,7 @@ void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, float matrix[4][4], floa
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     DrawEffectLinks *group = (DrawEffectLinks *)&effect->target;
@@ -563,7 +563,7 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChildRotate_FromPhase150(DrawEffect *effect, Vec *position, float scale, float alpha) {
     if (effect) {
@@ -637,7 +637,7 @@ void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, const Vec *position, float
 
 /* fakematch (cast): reaches the effects it spawned and its parameters
  * through a DrawEffectLinks view of &effect->target, kept in a register;
- * without it Effect_Cluster16_Update no longer matches (others not tried).
+ * the same members through the effect itself change this function's code.
  * natural: `effect->children[i]`, `effect->param[n]` without the view */
 void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
     int i;
