@@ -1,5 +1,6 @@
 #define CLDRAWMANAGER_OWNER
 #include "game/clDrawManager.h"
+#include "game/types/clCamera.h"
 #include "game/types/size_t.h"
 #include "game/Scene3D.h"
 
@@ -44,7 +45,7 @@ extern "C" int clDrawMan_AddSorted_DepthRange(DrawManager *self, DrawCallback ca
     ScopedTimer sort(41);
     if (!GetCourseScene3D()) return 0;
     float xx, yy, zz;
-    CObj_UnprojectPoint(GetCourseScene3D(), x, y, z, &xx, &yy, &zz);
+    GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
     zz = -zz;
     if (zz < self->minClipZ || zz > self->maxClipZ) return 0;
     return self->Insert(callback, object, zz + bias);
@@ -57,7 +58,7 @@ extern "C" int clDrawMan_AddSorted_NoDepthBias(DrawManager *self, DrawCallback c
     ScopedTimer sort(41);
     if (!GetCourseScene3D()) return 0;
     float xx, yy, zz;
-    CObj_UnprojectPoint(GetCourseScene3D(), x, y, z, &xx, &yy, &zz);
+    GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
     zz = -zz;
     if (zz < self->minClipZ) return 0;
     return self->Insert(callback, object, zz + bias);
@@ -70,7 +71,7 @@ extern "C" int clDrawMan_AddSorted(DrawManager *self, DrawCallback callback, voi
     ScopedTimer sort(41);
     if (!GetCourseScene3D()) return 0;
     float xx, yy, zz;
-    CObj_UnprojectPoint(GetCourseScene3D(), x, y, z, &xx, &yy, &zz);
+    GetCourseScene3D()->UnprojectPoint(x, y, z, &xx, &yy, &zz);
     zz = -zz;
     zz += bias;
     if (zz < self->minClipZ) return 0;

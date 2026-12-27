@@ -1210,6 +1210,9 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad
                 half = j & 3;
                 ReadQuadPosition__DList_WorldQuads(p, &pos[half], g_dlistVtxAttrs);
                 if (half == 3) {
+                    /* fakematch (unrolled): the four corners one by one.
+                     * natural: a loop over the corners (12-27, lane 2:
+                     * the function changes). */
                     PSMTXMultVec(matrix, &pos[0], &dest->vertex[0]);
                     PSMTXMultVec(matrix, &pos[1], &dest->vertex[1]);
                     PSMTXMultVec(matrix, &pos[2], &dest->vertex[2]);

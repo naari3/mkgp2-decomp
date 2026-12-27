@@ -12,6 +12,7 @@
  * out-of-line constructor at the end generates them where the target has
  * them (docs/notes/rtti_classes.md, "clScreenEffect"). */
 #include "game/TransitionEffect.h"
+#include "game/types/clCamera.h"
 #include "game/types/size_t.h"
 #include "game/TransitionEffectPrivate.h"
 #include "game/singleton.h"
@@ -43,7 +44,6 @@ inline clScreenEffect *clScreenEffect::Create()
 extern "C" {
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
-float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/clNormal3D.h"
 GXTexObj *BackupBuffer_InitAsTexture(void); /* game/BootDispatcher.h does not declare it: BootDispatcher.cpp has its own GXTexObj, and the header's other users see dolphin's */
 }
@@ -308,7 +308,7 @@ extern "C" int ShadowBillboard_SetEffectParams(clScreenEffect *self, int mode,
 
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle)
 {
-    MtxPtr matrix = CObj_GetProjMatrix_Cached(GetCourseScene3D());
+    MtxPtr matrix = GetCourseScene3D()->GetProjMatrix_Cached();
     Vec position;
     position.x = 0.0f;
     position.y = 0.0f;

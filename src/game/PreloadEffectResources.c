@@ -4,6 +4,10 @@
 struct clRom;
 #include "game/clRom.h"
 
+/* fakematch (unrolled): several cases open runs of consecutive table
+ * entries one call at a time.
+ * natural: a loop over each run (12-27, lane 2: the loops change the
+ * function). */
 void PreloadEffectResources(int set) {
     switch (set) {
     case 1:

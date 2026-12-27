@@ -618,7 +618,7 @@ int clGameTimeAttack::Update()
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(&g_playerData, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
-            Jyugemu_Flag_SetKartDriver(jyugemuFlag, (g_carObjects[0])->GetDriver());
+            jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
             if (g_ccClass == CCCLASS_150) {
                 if (g_taGhostEnabled) {
                     if (g_finalRacePosition == 0) g_playerData.MarkCourseVisited();

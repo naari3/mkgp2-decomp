@@ -16,6 +16,7 @@
 
 extern "C" {
 #include "game/TransparentDraw.h"
+#include "game/types/clCamera.h"
 #include "game/types/Vec3.h"
 #include "game/Scene3D.h"
 
@@ -191,11 +192,11 @@ int TransparentDraw_SortAndDispatch(void) {
         return 0;
     }
 
-    PSMTXCopy(CObj_GetViewMatrix_Cached(GetCourseScene3D()), mtx);
+    PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), mtx);
     mtx[2][3] = 0.0f;
     mtx[1][3] = 0.0f;
     mtx[0][3] = 0.0f;
-    CObj_GetEyePosition(GetCourseScene3D(), &cam);
+    GetCourseScene3D()->GetEyePosition(&cam);
 
     for (i = 0; i < 32; i++) {
         TDrawPos *pos;

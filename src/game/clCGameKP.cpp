@@ -949,7 +949,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete goalCam;
     SetPlayerCarObject(0);
     delete driver;
-    VisualEffectHolder_Dtor(tornado, 1);
+    delete tornado;
     AudioChannel_DtorWithSeStop(audio, 1);
     delete rival;
     delete cmd;

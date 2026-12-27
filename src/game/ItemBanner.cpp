@@ -35,7 +35,7 @@ struct clRubBack {
     clRubBack()
         : active(0), x(320.0f), y(118.0f), frame(0), loop(0), loops(6), scale(new clFloatCounter(0.0f)),
           fade(new clIntCounter) {
-        Tween_Set(scale.get(), 0xD, 0.0f, 1.4f);
+        scale->Set(0.0f, 1.4f, 0xD);
         fade->Set(0, 0xFF, 0xD);
         {
             ResCtrl rc;
@@ -71,7 +71,7 @@ clRubMark::clRubMark()
     : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0), scale(new clFloatCounter(0.0f)),
       fade0(new clIntCounter), fade1(new clIntCounter) {
     int i;
-    Tween_Set(scale.get(), 0xD, 3.5f, 1.0f);
+    scale->Set(3.5f, 1.0f, 0xD);
     fade0->Set(0, 0xFF, 0xD);
     fade1->Set(0, 0, 9);
     {
@@ -112,7 +112,7 @@ void clRubMark::Show(int id) {
         item = src;
         frame = 0;
         loop = 0;
-        Tween_Set(scale.get(), 0xD, 3.5f, 1.0f);
+        scale->Set(3.5f, 1.0f, 0xD);
         fade0->Set(0, 0xFF, 0xD);
         fade1->Set(0, 0, 9);
         kind = -1;
@@ -166,7 +166,7 @@ void clRubMark::Update() {
     }
     {
         float py, px, t;
-        t = Tween_GetValue(scale.get());
+        t = scale->Value();
         px = -18.0f * t + x;
         py = -2.0f * t + y;
         unsigned char alpha[2] = {0, 0};
@@ -233,7 +233,7 @@ void clRubBack::Update() {
     if (active) {
         float px = x;
         float py = y;
-        float s = Tween_GetValue(scale.get());
+        float s = scale->Value();
         SpriteHandle_SetPos(sprite, px, py);
         SpriteHandle_SetScale(sprite, s, s);
         SpriteHandle_SetCornerAlpha(sprite, fade->Value());
@@ -241,7 +241,7 @@ void clRubBack::Update() {
         fade->Step();
         if (loop == 0) {
             if (frame == 0xD) {
-                Tween_Set(scale.get(), 7, 1.4f, 1.0f);
+                scale->Set(1.4f, 1.0f, 7);
             } else if (frame == 0x14) {
                 fade->Set(0xFF, 0, 4);
             }
@@ -252,10 +252,10 @@ void clRubBack::Update() {
             }
         } else {
             if (frame == 0) {
-                Tween_Set(scale.get(), 7, 1.0f, 1.4f);
+                scale->Set(1.0f, 1.4f, 7);
                 fade->Set(0, 0xFF, 7);
             } else if (frame == 7) {
-                Tween_Set(scale.get(), 7, 1.4f, 1.0f);
+                scale->Set(1.4f, 1.0f, 7);
                 fade->Set(0xFF, 0, 4);
             }
             frame++;
@@ -301,7 +301,7 @@ void clRubDisp::Show(int id) {
             f->frame = 0;
             f->loop = 0;
             f->loops = 6;
-            Tween_Set(f->scale.get(), 0xD, 0.0f, 1.4f);
+            f->scale->Set(0.0f, 1.4f, 0xD);
             f->fade->Set(0, 0xFF, 0xD);
         }
         SpriteHandle_SetActiveFlag(f->sprite, f->active);

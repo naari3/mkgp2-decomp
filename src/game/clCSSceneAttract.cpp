@@ -657,6 +657,9 @@ public:
         while (cache.size() != 0) {
             SprCacheVal &v = *cache.begin();
             if (v.res != 0) {
+                /* fakematch (call): the holder goes through its destructor's
+                 * C name. natural: delete v.res; (12-27, lane 2: one more
+                 * function of the unit differs). */
                 TPLHolder_dtor(v.res, 1);
             }
             cache.erase(cache.begin());
@@ -1640,8 +1643,8 @@ inline int clCSPartsKart::Respond(float *a, float *b, float *c) {
     return 1;
 }
 inline clCSPartsKart::~clCSPartsKart() {
-    VisualEffectHolder_Dtor(effect, 1);
-    KartDriver_Dtor(robj, 1);
+    delete effect;
+    delete robj;
 }
 inline void clCSPartsSales::Draw() {
     if (this->active && this->cam->Ready()) {
@@ -1966,8 +1969,8 @@ inline clCSPartsSales::~clCSPartsSales() {
         clStream_stop(BGM_DEMO);
     }
     for (i = 0; i < 6; i++) {
-        VisualEffectHolder_Dtor(this->effects[i], 1);
-        KartDriver_Dtor(this->drivers[i], 1);
+        delete this->effects[i];
+        delete this->drivers[i];
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
@@ -2363,7 +2366,7 @@ inline unsigned char clCSPartsTitle::IsDone() {
 }
 inline clCSPartsTitle::~clCSPartsTitle() {
     if (sprite != 0) {
-        Sprite_Destroy(sprite, 1);
+        delete sprite;
     }
     SpriteHandle_ResetAll();
 }
@@ -2970,10 +2973,10 @@ clCSPartsSales2::~clCSPartsSales2() {
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            KartDriver_Dtor(this->drivers[i], 1);
+            delete this->drivers[i];
         }
         if (this->effects[i] != 0) {
-            VisualEffectHolder_Dtor(this->effects[i], 1);
+            delete this->effects[i];
         }
     }
     for (i = 0; i < 48; i++) {
@@ -3002,10 +3005,10 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
     case 4:
         for (i = 0; i < 11; i++) {
             if (self->drivers[i] != 0) {
-                KartDriver_Dtor(self->drivers[i], 1);
+                delete self->drivers[i];
             }
             if (self->effects[i] != 0) {
-                VisualEffectHolder_Dtor(self->effects[i], 1);
+                delete self->effects[i];
             }
             self->drivers[i] = 0;
             self->effects[i] = 0;
@@ -3136,7 +3139,7 @@ void clCSPartsRogo2::Update() {
     SprSlot_ClearAll();
     if (sprite != 0) {
         if (!Sprite_AdvanceAnim(sprite, 0.0165f)) {
-            Sprite_Destroy(sprite, 1);
+            delete sprite;
             sprite = 0;
             done = 1;
         }
@@ -3190,7 +3193,7 @@ void clCSPartsRogo2::Release() {
 }
 clCSPartsRogo2::~clCSPartsRogo2() {
     if (sprite != 0) {
-        Sprite_Destroy(sprite, 1);
+        delete sprite;
     }
     delete[] text;
     text = 0;
@@ -3343,10 +3346,10 @@ clCSPartsNamcam2::~clCSPartsNamcam2() {
         delete cam;
     }
     if (sprA != 0) {
-        Sprite_Destroy(sprA, 1);
+        delete sprA;
     }
     if (sprB != 0) {
-        Sprite_Destroy(sprB, 1);
+        delete sprB;
     }
     SpriteHandle_ResetAll();
     clRom_PurgeAll();

@@ -257,6 +257,9 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         Item_HomingScanAndSteer(self, 0, 1);
         self->rotation.y = BuildOrientationFromYaw(0.17453289f + self->rotation.y);
         Item_DecayVelocityScalar(self, 5.0f);
+        /* fakematch (copy): this block spells out Dossun_Kick.
+         * natural: Dossun_Kick(...) (12-27, lane 2: the call changes the
+         * function). */
         if (self->hitState == ITEMHIT_HIT) {
             self->hitState = ITEMHIT_OFF;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);

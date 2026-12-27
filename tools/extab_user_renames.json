@@ -971,6 +971,8 @@
     "@195": "@eti_80023EDC"
   },
   "src/game/TransparentDraw.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry",
     "extab_TransparentDraw_DestroyEntry": "@etb_800080B8",
     "extab_TransparentDraw_SortAndDispatch": "@etb_800080C0",
@@ -1505,6 +1507,7 @@
     "@1393": "lbl_8037DDD4"
   },
   "src/game/car.cpp": {
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "@2103": "@etb_800068D0",
     "@2104": "@eti_800201A4",
     "@2113": "@etb_800068D8",
@@ -2065,6 +2068,7 @@
     "@62": "@eti_800223B8"
   },
   "src/game/HitMessageOverlay.cpp": {
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@138": "@etb_8000A110",
     "@139": "@eti_8002279C",
@@ -2162,6 +2166,9 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "RefreshFinishPositions__11PathManagerFv": "PathManager_RefreshFinishPositions",
@@ -2192,6 +2199,8 @@
     "@1878": "lbl_80321140"
   },
   "src/game/clFlowKart_Init.c": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -3008,6 +3017,8 @@
     "@123": "lbl_803BFFAC"
   },
   "src/game/clMnBackTask.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__RTTI__17clMnTimeLightsSpr": "global:__RTTI__17clMnTimeLightsSpr",
@@ -3133,6 +3144,8 @@
     "@2296": "data_804EC190_data_804EC30C"
   },
   "src/game/clMnLabel.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -3765,6 +3778,8 @@
     "@78": "@eti_8002B79C"
   },
   "src/game/ItemBanner.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@606": "@etb_8001E988",
     "@607": "@eti_8002B7A8",
@@ -3795,6 +3810,8 @@
     "@1003": "lbl_803F0AC8"
   },
   "src/game/KartAlertPanel.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "@425": "lbl_806DC0A8",
     "@427": "lbl_806DC0B0",
     "@428": "lbl_806DC0B8",
@@ -3878,6 +3895,8 @@
     "@863": "lbl_803F10A4"
   },
   "src/game/SpeedHud.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@749": "@etb_8001EE38",
     "@750": "@eti_8002B910",
@@ -3903,6 +3922,8 @@
     "@754": "lbl_806DC13C"
   },
   "src/game/TitleNameHudUpdate.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
     "#preserve_comment": "1",
     "@638": "@etb_8001EF8C",
@@ -4795,8 +4816,8 @@
     "@434": "@eti_800248C0"
   },
   "src/game/SpriteHandle.cpp": {
-    "@1879": "active:lbl_80332650",
-    "@1880": "active:lbl_80332668",
+    "@1924": "active:lbl_80332650",
+    "@1925": "active:lbl_80332668",
     "__ct__12ResourceSlotFv": "ResourceSlot_Clear",
     "__dt__16SpriteListHolderFv": "LListImpArray16_Destroy",
     "__dt__Q23std30list<Pv,Q23std13allocator<Pv>>Fv": "LListImp_Delete",
@@ -4884,76 +4905,77 @@
     "@526": "@eti_8002459C",
     "@624": "@etb_8000BB0C",
     "@625": "@eti_800245A8",
-    "@740": "@etb_8000BB14",
-    "@741": "@eti_800245B4",
-    "@765": "@etb_8000BB1C",
-    "@766": "@eti_800245C0",
-    "@775": "@etb_8000BB4C",
-    "@776": "@eti_800246EC",
-    "@827": "@etb_8000BB54",
-    "@828": "@eti_800245CC",
-    "@867": "@etb_8000BB5C",
-    "@868": "@eti_800245D8",
-    "@907": "@etb_8000BB64",
-    "@908": "@eti_800245E4",
-    "@992": "@etb_8000BB6C",
-    "@993": "@eti_800245F0",
-    "@1012": "@etb_8000BB74",
-    "@1013": "@eti_800245FC",
-    "@1068": "@etb_8000BB7C",
-    "@1069": "@eti_80024608",
-    "@1078": "@etb_8000BB84",
-    "@1079": "@eti_80024614",
-    "@1084": "@etb_8000BB8C",
-    "@1085": "@eti_80024620",
-    "@1090": "@etb_8000BB94",
-    "@1091": "@eti_8002462C",
-    "@1096": "@etb_8000BB9C",
-    "@1097": "@eti_80024638",
-    "@1102": "@etb_8000BBA4",
-    "@1103": "@eti_80024644",
-    "@1293": "@etb_8000BBAC",
-    "@1294": "@eti_80024650",
-    "@1302": "@etb_8000BC14",
-    "@1303": "@eti_8002465C",
-    "@1318": "@etb_8000BC1C",
-    "@1319": "@eti_80024668",
-    "@1405": "@etb_8000BC24",
-    "@1406": "@eti_80024674",
-    "@1497": "@etb_8000BC2C",
-    "@1498": "@eti_80024680",
-    "@1561": "@etb_8000BC34",
-    "@1562": "@eti_8002468C",
-    "@1626": "@etb_8000BC4C",
-    "@1627": "@eti_80024698",
-    "@1672": "@etb_8000BC74",
-    "@1673": "@eti_800246A4",
-    "@1688": "@etb_8000BC7C",
-    "@1689": "@eti_800246F8",
-    "@1714": "@etb_8000BC84",
-    "@1715": "@eti_800246B0",
-    "@1721": "@etb_8000BC8C",
-    "@1722": "@eti_800246BC",
-    "@1728": "@etb_8000BC94",
-    "@1729": "@eti_800246C8",
-    "@1987": "@etb_8000BC9C",
-    "@1988": "@eti_80024704",
-    "@2196": "@etb_8000BCA4",
-    "@2197": "@eti_80024740",
-    "@2200": "@etb_8000BCAC",
-    "@2201": "@eti_800246D4",
-    "@2243": "@etb_8000BCB4",
-    "@2244": "@eti_800246E0",
-    "@2248": "@etb_8000BCBC",
-    "@2249": "@eti_80024710",
-    "@2327": "@etb_8000BCC4",
-    "@2328": "@eti_8002471C",
-    "@2370": "@etb_8000BCCC",
-    "@2371": "@eti_80024728",
-    "@2375": "@etb_8000BCD4",
-    "@2376": "@eti_80024734"
+    "@744": "@etb_8000BB14",
+    "@745": "@eti_800245B4",
+    "@769": "@etb_8000BB1C",
+    "@770": "@eti_800245C0",
+    "@779": "@etb_8000BB4C",
+    "@780": "@eti_800246EC",
+    "@828": "@etb_8000BB54",
+    "@829": "@eti_800245CC",
+    "@868": "@etb_8000BB5C",
+    "@869": "@eti_800245D8",
+    "@908": "@etb_8000BB64",
+    "@909": "@eti_800245E4",
+    "@993": "@etb_8000BB6C",
+    "@994": "@eti_800245F0",
+    "@1035": "@etb_8000BB74",
+    "@1036": "@eti_800245FC",
+    "@1102": "@etb_8000BB7C",
+    "@1103": "@eti_80024608",
+    "@1112": "@etb_8000BB84",
+    "@1113": "@eti_80024614",
+    "@1118": "@etb_8000BB8C",
+    "@1119": "@eti_80024620",
+    "@1124": "@etb_8000BB94",
+    "@1125": "@eti_8002462C",
+    "@1130": "@etb_8000BB9C",
+    "@1131": "@eti_80024638",
+    "@1136": "@etb_8000BBA4",
+    "@1137": "@eti_80024644",
+    "@1338": "@etb_8000BBAC",
+    "@1339": "@eti_80024650",
+    "@1347": "@etb_8000BC14",
+    "@1348": "@eti_8002465C",
+    "@1363": "@etb_8000BC1C",
+    "@1364": "@eti_80024668",
+    "@1450": "@etb_8000BC24",
+    "@1451": "@eti_80024674",
+    "@1542": "@etb_8000BC2C",
+    "@1543": "@eti_80024680",
+    "@1606": "@etb_8000BC34",
+    "@1607": "@eti_8002468C",
+    "@1671": "@etb_8000BC4C",
+    "@1672": "@eti_80024698",
+    "@1717": "@etb_8000BC74",
+    "@1718": "@eti_800246A4",
+    "@1733": "@etb_8000BC7C",
+    "@1734": "@eti_800246F8",
+    "@1759": "@etb_8000BC84",
+    "@1760": "@eti_800246B0",
+    "@1766": "@etb_8000BC8C",
+    "@1767": "@eti_800246BC",
+    "@1773": "@etb_8000BC94",
+    "@1774": "@eti_800246C8",
+    "@2032": "@etb_8000BC9C",
+    "@2033": "@eti_80024704",
+    "@2241": "@etb_8000BCA4",
+    "@2242": "@eti_80024740",
+    "@2245": "@etb_8000BCAC",
+    "@2246": "@eti_800246D4",
+    "@2288": "@etb_8000BCB4",
+    "@2289": "@eti_800246E0",
+    "@2293": "@etb_8000BCBC",
+    "@2294": "@eti_80024710",
+    "@2415": "@etb_8000BCCC",
+    "@2416": "@eti_80024728",
+    "@2420": "@etb_8000BCD4",
+    "@2421": "@eti_80024734"
   },
   "src/game/clCSSceneAttract.cpp": {
+    "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
+    "__dt__10KartDriverFv": "KartDriver_Dtor",
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv": "__dt__9LayerListFv",
     "__ct__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv": "__ct__9LayerListFv",
     "__dt__Q23std52list<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv": "__dt__8SprListCFv",
@@ -5276,6 +5298,7 @@
     "@1465": "lbl_803566F4"
   },
   "src/game/clCGameKP.cpp": {
+    "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
@@ -5776,6 +5799,8 @@
     "@959": "global:lbl_803DC348"
   },
   "src/game/ItemSelectChildSprite.cpp": {
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "IsPlaying__6SpriteFv": "SpriteAnim_IsPlaying",
     "SetAnimTime__6SpriteFf": "Sprite_SetAnimTime",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
@@ -6735,6 +6760,7 @@
     "@542": "lbl_802E98D0"
   },
   "src/game/clDrawManager.cpp": {
+    "UnprojectPoint__8clCameraFfffPfPfPf": "CObj_UnprojectPoint",
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "AllocArray",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -6839,6 +6865,7 @@
     "@42": "@eti_800211E8"
   },
   "src/game/TransitionEffect.cpp": {
+    "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "ms_instance__29teSingleton<14clScreenEffect>": "g_screenEffect",
@@ -6874,8 +6901,7 @@
     "@926": "@eti_80021668",
     "@967": "@etb_800089F4",
     "@968": "@eti_80021674",
-    "@991": "lbl_806D3058",
-    "@992": "jumptable_803FE3A4"
+    "@991": "lbl_806D3058"
   },
   "src/game/mapeffect/MapEffectFA.cpp": {
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
@@ -8625,6 +8651,7 @@
     "@2668": "@eti_8002ABFC"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
+    "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "OnPlayerVictory__9clRankLogFii": "RankLog_OnPlayerVictory",
     "SetRaceResult__9clRankLogFiii": "RankLog_SetRaceResult",
@@ -9375,6 +9402,7 @@
     "@539": "@eti_8002B340"
   },
   "src/game/LapDispControls.cpp": {
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "@615": "@etb_8001CE24",
     "@616": "@eti_8002AF8C",
     "@620": "@etb_8001CE2C",
@@ -9409,6 +9437,7 @@
     "@39": "lbl_8039981C"
   },
   "src/game/clRnkDisp.cpp": {
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "Set__14clFloatCounterFffs": "Tween_Set",
     "@681": "@etb_8001DC50",
@@ -9562,6 +9591,10 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
+    "GetInterest__8clCameraFPv": "CObj_GetInterest",
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",
     "__dt__12ItemShowcaseFv": "ItemShowcase_dtor",
     "Draw__12ItemShowcaseFv": "ItemShowcase_Draw",
     "SetMode__8clCameraFUc": "CObj_SetMode",
@@ -11118,6 +11151,8 @@
     "@1193": "@eti_80020D20"
   },
   "src/game/KartItem.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "Decrement__12ItemUseStatsFi": "ItemUseStats_Decrement",
     "Increment__12ItemUseStatsFi": "ItemUseStats_Increment",
     "GetEquippedItemId__12ItemUseStatsFv": "ItemUseStats_GetEquippedItemId",
@@ -11538,6 +11573,8 @@
     "@365": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
+    "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
+    "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "Update__10SwitchListFv": "DistanceSwitchList_Update",
     "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
     "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
@@ -11831,6 +11868,11 @@
     "@126": "@eti_80029BC4"
   },
   "src/game/clMnYesNoWindow.cpp": {
+    "SetPos__11TextManagerFff": "TexMgr_SetPos",
+    "SetScale__11TextManagerFff": "TexMgr_SetScale",
+    "SetTexture__11TextManagerFPCce": "TexMgr_SetTexture",
+    "Set__14clFloatCounterFffs": "Tween_Set",
+    "Value__14clFloatCounterFv": "Tween_GetValue",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "#preserve_comment": "1",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
@@ -13878,6 +13920,14 @@
   "src/game/Item_Tick_MameDrink.c": {
     "@47": "@etb_8000BAB4",
     "@48": "@eti_80024524"
+  },
+  "src/game/PreloadItemResources.c": {
+    "@168": "@etb_8000B4AC",
+    "@169": "@eti_80023C18"
+  },
+  "src/game/PreloadEffectResources.c": {
+    "@36": "@etb_8000B4B4",
+    "@37": "@eti_80023C24"
   },
   "src/game/NebanebaOilItem.c": {
     "@250": "@etb_8000B6E4",

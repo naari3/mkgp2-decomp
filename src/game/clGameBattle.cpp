@@ -303,7 +303,7 @@ void VSMode_Init(void* self_)
     Scene3D_GetCameraPos(self->scene, &projectionX, &projectionZ);
     projectionX += 10.0f;
     Scene3D_SetupProjection(self->scene, projectionX, projectionZ);
-    CObj_UpdatePerspParam(self->scene, RaceScene_GetPerspFovyForCup());
+    self->scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
     ProcessSystemTick("OK jugemu & etc!!");
     self->collision = new clObjCollChecker;
     g_objCollChecker = self->collision;
@@ -1023,8 +1023,8 @@ int clGameBattle::Update()
         }
     }
 
-    CObj_GetEyePosition(scene, &s_vsProj);
-    CObj_GetInterest(scene, &s_vsScissor);
+    scene->GetEyePosition(&s_vsProj);
+    scene->GetInterest(&s_vsScissor);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(s_vsProj, s_vsScissor);
 

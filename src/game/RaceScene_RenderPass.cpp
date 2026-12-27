@@ -346,7 +346,7 @@ clGameSingle::clGameSingle()
         x += 10.0f;
         Scene3D_SetupProjection(scene, x, y);
     }
-    CObj_UpdatePerspParam(scene, RaceScene_GetPerspFovyForCup());
+    scene->UpdatePerspParam(RaceScene_GetPerspFovyForCup());
     g_lakituStartAnimDone = 0;
     coll = new clObjCollChecker;
     heap = HeapStats_DumpForTag("clObjCollChecker", heap);
@@ -697,8 +697,8 @@ int clGameSingle::Update()
     this->jyugemuReverse->Tick();
     LapBannerScene_UpdateAndDriveAnim(this->lapBanner);
     this->environment->UpdateAndCullZones_Timed();
-    CObj_GetEyePosition(this->scene, &g_raceCamEye);
-    CObj_GetInterest(this->scene, &g_raceCamInterest);
+    this->scene->GetEyePosition(&g_raceCamEye);
+    this->scene->GetInterest(&g_raceCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_raceCamEye, g_raceCamInterest);
 
@@ -759,7 +759,7 @@ int clGameSingle::Update()
             this->hud->ShowFinish();
             this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
-                Jyugemu_Flag_SetKartDriver(this->jyugemuFlag, g_carObjects[0]->GetDriver());
+                this->jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
                 WeatherSystem_OnFinish(1);
                 PlayStats_OnRace1stPlace_Stub();
                 g_nonFirstFinishFlag = 0;

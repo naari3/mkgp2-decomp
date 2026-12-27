@@ -78,14 +78,14 @@ void clLapDisp::Update() {
     case STATE_READY:
         if (g_countdownPhase <= 2) {
             state = STATE_POP_GROW;
-            Tween_Set(scale.get(), 4, 1.0f, 1.2f);
+            scale->Set(1.0f, 1.2f, 4);
         }
         break;
     case STATE_POP_GROW:
         scale->Step();
         if (scale->Done()) {
             state = STATE_POP_SHRINK;
-            Tween_Set(scale.get(), 4, 1.2f, 1.0f);
+            scale->Set(1.2f, 1.0f, 4);
         }
         break;
     case STATE_POP_SHRINK:
@@ -116,13 +116,13 @@ void clLapDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = STATE_SLIDE_OUT;
-            Tween_Set(fade.get(), 7, 0.0f, -220.0f);
+            fade->Set(0.0f, -220.0f, 7);
         }
     }
     if (state != STATE_SHOWN) {
         int position = this->position;
-        float offset = Tween_GetValue(fade.get());
-        float scale = Tween_GetValue(this->scale.get());
+        float offset = fade->Value();
+        float scale = this->scale->Value();
         for (int i = 0; i < 3; i++) {
             SpriteHandle_SetPos(sprites[i], sLapDispBasePos[position][0] + sLapDispSpriteOffsets[i][0] - offset,
                                 sLapDispBasePos[position][1] + sLapDispSpriteOffsets[i][1]);

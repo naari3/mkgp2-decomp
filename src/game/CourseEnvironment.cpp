@@ -1,5 +1,6 @@
 #define CLMAPEFFECT_OWNER
 #include "game/CourseEnvironment.h"
+#include "game/types/clCamera.h"
 #include "game/types/clMapEffect.h"
 struct clNormal3D;
 #pragma cplusplus off
@@ -560,11 +561,11 @@ static inline int InsideLastEdge(float ax, float az, float bx, float bz, float x
 extern "C" {
 void CourseEnvironment::UpdateAndCullZones() {
     int i;
-    PSMTXCopy(CObj_GetViewMatrix_Cached(GetCourseScene3D()), this->view);
+    PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), this->view);
     this->view[2][3] = 0.0f;
     this->view[1][3] = 0.0f;
     this->view[0][3] = 0.0f;
-    CObj_GetEyePosition(GetCourseScene3D(), this->projection);
+    GetCourseScene3D()->GetEyePosition(this->projection);
     for (i = 0; i < 8; ++i) if (this->models[i]) Object_DriveAnimMatrix(this->models[i]);
     if (this->secondaryModel) Object_DriveAnimMatrix(this->secondaryModel);
     if (g_gameMode != GAMEMODE_VS && this->objects) {
@@ -577,7 +578,7 @@ void CourseEnvironment::UpdateAndCullZones() {
     if (this->subsystem) this->subsystem->Update();
     if (this->zones) {
         float camera[3];
-        CObj_GetEyePosition(GetCourseScene3D(), camera);
+        GetCourseScene3D()->GetEyePosition(camera);
         for (int reset = 0; reset < 32; ++reset) {
             CourseZoneSlot *s = &this->slots[reset];
             if (!s->filename && s->model) {
