@@ -1,12 +1,11 @@
-#include "game/FlowPanelMsg.h"
-#include "game/types/size_t.h"
-#include "game/singleton.h"
 /*
  * 0x8021ED88..0x8021F088: clCSSceneChangeSingle (vtable __vt__21clCSSceneChangeSingle, base
  * clSceneInterface __vt__16clSceneInterface). Shows one FlowPanel message, then drops
  * the local PCB role back to 0.
  */
-
+#include "game/FlowPanelMsg.h"
+#include "game/types/size_t.h"
+#include "game/singleton.h"
 #include "game/types/operator_new.h"
 #include "game/types/InputState.h"
 #include "game/types/FlowPanel.h"
@@ -16,8 +15,6 @@ extern "C" {
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
 }
-
-
 
 #include "game/types/clSceneInterface.h"
 #include "game/MenuInputEnable.h"

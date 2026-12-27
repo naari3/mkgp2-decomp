@@ -1,3 +1,10 @@
+/*
+ * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the scene before the next
+ * versus race on linked cabinets: a scrolling "waiting for host" text, the
+ * player icons of clCSPartsContPlayerBT, a countdown and the coin popup
+ * (NetJoinPopup) the player can open while waiting. The class and its
+ * helpers are in NetJoin_private.h.
+ */
 #include "game/FlowPanelMsg.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/ResCtrl.h"
