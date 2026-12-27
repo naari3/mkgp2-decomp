@@ -1,6 +1,6 @@
 /*
  * clTimeupDisp (0x8020E2D8..0x8020F02C): the "time up" logo task (resource
- * 0x2AFA) and the clTimeupTime task it runs in a clCTaskManager.
+ * RES_TIMEUP_LOGO) and the clTimeupTime task it runs in a clCTaskManager.
  *
  * Real classes: the compiler emits the base lists, vtables and RTTI of
  * clTimeupDisp, clTimeupTime and clTimeupInterface, the weak
@@ -25,6 +25,9 @@
 #include "game/types/clCTaskManager.h"
 #include "game/FlowScene.h"
 #include "game/types/clFloatCntScheduler.h"
+
+/* The "time up" logo. */
+enum { RES_TIMEUP_LOGO = 0x2AFA };
 
 
 class clTimeupInterface : public clCTaskInterface {
@@ -91,7 +94,7 @@ void clTimeupTime::Finish() { delete this; }
 
 void clTimeupTime::Update() {
     ResCtrl rc;
-    rc.resId = 0x2AFA;
+    rc.resId = RES_TIMEUP_LOGO;
     rc.Show(320.0f, seq1->tween->Value(), 1.0f);
     rc.SetScaleXY(seq2->tween->Value(), seq3->tween->Value());
     rc.DrawOnce(layer);
@@ -109,9 +112,9 @@ clTimeupDisp::~clTimeupDisp() {}
 
 clTimeupDisp *clTimeupDisp::Create(int layer, int id) { return new clTimeupDisp(layer, id); }
 
-void clTimeupDisp::Preload() { PreloadResource(0x2AFA); }
+void clTimeupDisp::Preload() { PreloadResource(RES_TIMEUP_LOGO); }
 
-void clTimeupDisp::Unload() { ReleaseResource(0x2AFA); }
+void clTimeupDisp::Unload() { ReleaseResource(RES_TIMEUP_LOGO); }
 
 void clTimeupDisp::Finish() { delete this; }
 
