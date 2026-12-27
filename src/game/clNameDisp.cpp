@@ -1,17 +1,14 @@
 /* clNameDisp and clNoDisp: the race HUD's player-name and card-number
  * panels (0x80245834..0x80246460), both `clCDispInterface`. One TU; in
  * address order clNameDisp Start/Draw/Update/factory/destructor/constructor,
- * then the same six for clNoDisp. Was HudSelectionStep.c,
- * HudSelectionUpdate.cpp (clNameDisp = HudFlow24/HudSelection),
- * FlowAdvance10.c, HudFlow20Update.cpp, HudFlow20Factory.cpp,
- * HudFlow20Dtor.cpp and AdvanceCardCtor.cpp (clNoDisp = HudFlow20/AdvanceCard).
+ * then the same six for clNoDisp.
  *
  * GC/2.6 `-inline deferred`: the definitions below are written highest
  * address first (code comes out in the reverse of definition order), which
  * also puts clNameDisp's table into .data before the constructor is
  * generated, so the constructor reaches the table and the two label tables
  * through one section base (r31 + 0x74), as in the target. The weak
- * clCDispInterface table this unit emits (keyed copy in anon_8021550C) is
+ * clCDispInterface table this unit emits (the copy kept is clCoinDisp.cpp's) is
  * the 12 zero bytes at 0x804EE88C: mwld drops it and zero-fills its space.
  * No data or text reorder is needed. */
 /* The ten-slot clCounterInterface whose table, record and name this unit
