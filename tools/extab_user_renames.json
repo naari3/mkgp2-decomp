@@ -8649,6 +8649,7 @@
     "@2668": "@eti_8002ABFC"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
+    "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "SetMode__8clCameraFUc": "CObj_SetMode",
     "OnPlayerVictory__9clRankLogFii": "RankLog_OnPlayerVictory",
     "SetRaceResult__9clRankLogFiii": "RankLog_SetRaceResult",
@@ -9588,6 +9589,7 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "UpdatePerspParam__8clCameraFf": "CObj_UpdatePerspParam",

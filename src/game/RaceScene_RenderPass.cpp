@@ -759,7 +759,7 @@ int clGameSingle::Update()
             this->hud->ShowFinish();
             this->scene->SetMode(1);
             if (g_finalRacePosition == 0) {
-                Jyugemu_Flag_SetKartDriver(this->jyugemuFlag, g_carObjects[0]->GetDriver());
+                this->jyugemuFlag->SetKartDriver(g_carObjects[0]->GetDriver());
                 WeatherSystem_OnFinish(1);
                 PlayStats_OnRace1stPlace_Stub();
                 g_nonFirstFinishFlag = 0;
