@@ -305,11 +305,7 @@ bool hsdIsDescendantOf(void* info, void* p)
         return false;
     }
 
-    walk =
-#ifdef MUST_MATCH
-        walk =
-#endif
-            info;
+    walk = info;
 
     if (!(HSD_CLASS_INFO(info)->head.flags & 1)) {
         walk->head.info_init();
