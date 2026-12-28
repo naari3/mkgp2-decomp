@@ -72,7 +72,7 @@ clCGameDemoYI::clCGameDemoYI() {
         coins[i].flags = 1;
     }
     coins[50].flags = 2;
-    CoinSystem_Init(coins, 1);
+    CoinSystem_Init(coins, COIN_KIND_ITEM);
     CoinRows_CollectAll();
 }
 

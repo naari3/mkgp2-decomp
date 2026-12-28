@@ -4345,7 +4345,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     lobjs = 0;
     scene = 0;
     clItemBoxManager_GetOrCreate(kDemoCoinTable);
-    CoinSystem_Init(kDemoCoinTable, 2);
+    CoinSystem_Init(kDemoCoinTable, COIN_KIND_MARIO);
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

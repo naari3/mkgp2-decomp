@@ -252,7 +252,7 @@ clEnemyThink::~clEnemyThink() {
 
 /* 0x801E8140: per-frame update with a profiler slot */
 void clEnemyThink::TimedUpdate() {
-    ScopedTimer timer(0x27);
+    ScopedTimer timer(METRIC_ENEMY);
     Update();
 }
 
