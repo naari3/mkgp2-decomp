@@ -3,10 +3,12 @@
 
 #include "game/types/RaceContextSlot.h"
 
-/* The 128 race context slots are one global object, g_raceContexts
+enum { RACE_CONTEXT_SLOTS = 128 };
+
+/* The RACE_CONTEXT_SLOTS race context slots are one global object, g_raceContexts
  * (clGame.cpp); RaceContext.cpp has its constructor and destructor. C++ only. */
 struct RaceContextArray {
-    RaceContextSlot slots[128];
+    RaceContextSlot slots[RACE_CONTEXT_SLOTS];
     RaceContextArray();
     ~RaceContextArray();
 
