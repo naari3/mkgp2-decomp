@@ -450,6 +450,8 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
     Item_EaseScale(self, 2.0f);
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -465,6 +467,7 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

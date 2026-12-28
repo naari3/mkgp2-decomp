@@ -1,6 +1,7 @@
 /* 0x80107040..0x80107B00: the Rally-X item (ITEM_RARRY_X,
  * it_s_03_rarry_x.dat). */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemOrbitInline.h"
@@ -148,7 +149,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_RARRY_X_HIT;
-        self->sprite.InitBillboard(0x61); /* smoke_poly.dat */
+        self->sprite.InitBillboard(ITEMMODEL_SMOKE_POLY);
         w->active = 1;
         Item_StartActiveWithPriority(self, 1);
         ItemHitRegistry_AddEntry(self);

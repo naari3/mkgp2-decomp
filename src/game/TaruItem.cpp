@@ -77,8 +77,8 @@ void TaruItem_Dispatch(ItemObject *item) {
             break;
         case ITEM_REACT_BLOCKED:
         case 2:
-        case 6:
-        case 8:
+        case ITEM_REACT_PUSHED:
+        case ITEM_REACT_LANDED:
             break;
         }
         break;

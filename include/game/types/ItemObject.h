@@ -107,7 +107,7 @@ enum ItemCollisionResult {
 enum ItemReaction {
     ITEM_REACT_HIT_KART = 0, /* ITEMCOLL_HIT, often ITEMCOLL_BLOCKED too */
     ITEM_REACT_BLOCKED = 1,  /* ITEMCOLL_BLOCKED */
-    ITEM_REACT_TETHER = 3,   /* ITEMCOLL_HELD: held at the kart (*_TetherToKart) */
+    ITEM_REACT_TETHER = 3,   /* ITEMCOLL_HELD, so never: the item would shrink into the kart, which gets it (*_TetherToKart) */
     ITEM_REACT_ITEM_HIT = 4, /* hit by another item (ITEMHIT_SRC_ITEM) */
     ITEM_REACT_TIMEOUT = 5,  /* the item's life timer ran out */
     ITEM_REACT_PUSHED = 6,   /* pushed by a kart (ITEMHIT_SRC_KART); orbits back (*_OrbitBack) */

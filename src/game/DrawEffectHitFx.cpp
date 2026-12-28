@@ -164,6 +164,9 @@ extern "C" void Effect_GlowTrail_FollowItem(DrawEffect *effect, Vec position, fl
     }
 }
 
+/* A spray of sparks that the owner places with
+ * Effect_SparkSpray_PlaceChildren: keeps spawning plain sparks or star
+ * bursts (by variant) into free child slots until finished. */
 void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     int freeIndex;
     DrawEffectWork *group = &effect->work;
@@ -217,6 +220,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
     }
 }
 
+/* Moves the spray to position with scale and alpha. */
 void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group;
@@ -246,6 +250,8 @@ void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float sca
     }
 }
 
+/* One star burst: a sparkle (FXMODEL_KIRA2), or with flags[0] the star
+ * item's star (FXMODEL_MUTEKI, its colour joints picked at random). */
 void Effect_StarBurst_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 2:
@@ -296,6 +302,7 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
     }
 }
 
+/* One sparkle (FXMODEL_KIRA2) of a spark spray. */
 void Effect_SparkPlain_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 2:
@@ -337,6 +344,8 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
     }
 }
 
+/* One sparkle (FXMODEL_KIRA2) near a kart, keeping its offset from the
+ * kart and twinkling out. */
 void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -383,6 +392,9 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     effect->slot.SetScaleUniform(effect->scale);
 }
 
+/* One smoke puff: white, siratama or curse-purple smoke (flags[2]), tinted
+ * by work.offset, sized by flags[1] (1..4), growing in unless flags[0]
+ * and drifting with the kart it belongs to. */
 void Effect_SmokePiece_Update(DrawEffect *effect) {
     Vec translation;
     Vec delta;
@@ -509,6 +521,9 @@ void Effect_SmokePiece_Update(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
+/* One splash piece of a hit (variant 0 oil, 1 pie, 2 ink, 3 Mario's and
+ * 4 Luigi's fire ball sparks; three times the size with flags[0]),
+ * spinning, thrown out along vel and moving with the kart it belongs to. */
 void Effect_HitSplash_Update(DrawEffect *effect) {
     Vec translation;
     Vec delta;

@@ -267,6 +267,8 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
     Item_FadeOut(self, 0.1f);
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -283,6 +285,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

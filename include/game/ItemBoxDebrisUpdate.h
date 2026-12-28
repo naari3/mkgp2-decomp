@@ -34,7 +34,7 @@ static inline unsigned char DebrisBurst_Tick(DebrisBurst *self)
         return 0;
     }
     alive = 0;
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < DEBRIS_PIECES; i++) {
         if (DebrisParticle_Tick(&self->particles[i]) == 1) {
             alive++;
         }

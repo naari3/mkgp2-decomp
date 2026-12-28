@@ -406,15 +406,15 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 3.0f);
     switch (self->mode) {
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
         break;
-    case 0:
+    case ITEM_REACT_HIT_KART:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
         break;
     }
@@ -435,6 +435,8 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Item_HideInFirstPerson(self, sub->target);
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 

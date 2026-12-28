@@ -49,6 +49,9 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
 static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work);
 
+/* The scribble pen: held and thrown, then by its reaction it scribbles on
+ * the kart it hit, falls away, is absorbed, or spins down off a kart or a
+ * wall. */
 void RakugakiPenItem_Tick(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
 
@@ -100,6 +103,9 @@ void RakugakiPenItem_Tick(ItemObject *item) {
     ItemObject_TickTimers(work->timers);
 }
 
+/* In the hand until thrown (launch 1) or dropped (launch 2), then flies at
+ * its target for 300 frames, with dust and sound 0x84 when it is blocked or
+ * hit by an item. */
 void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work) {
     Vec joint, wallNormal, wallPoint, correction, hitPos, approachPos, approachVelocity, burstPos;
     switch (item->step) {
@@ -185,21 +191,21 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SoundMgr_PlaySE_Positional(0x84, item->position, 0);
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(item));
             work->counter = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
                                             item->velocity);
             Item_FlyFreeFor(item, &work->timers[1], 5);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(item, &work->driver, &work->target);
             Vec3_Copy(&item->position, &joint);
             item->sprite.SetAnim(0, 0.0f);
             item->sprite.SetSpeed(0.0f);
             Item_React(item, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
@@ -254,6 +260,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
+/* Blocked, hit by an item, off the course or out of time: falls (tumbling
+ * by the reaction) and fades. */
 void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
     Vec initialRoot, followingRoot;
     float ground;
@@ -303,16 +311,16 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         Vec3_Add_DestFirst(&item->position, &followingRoot, &work->anchor);
     }
     switch (item->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
         break;
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         break;
     }
@@ -332,6 +340,9 @@ static inline float RakugakiPenItem_Add(float a, float b) {
     return a + b;
 }
 
+/* On the kart it hit: rides at the kart's joint 15 playing its scribble
+ * animations, with hit flashes, then fades; it is knocked off when the
+ * kart is struck by another item. */
 void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
     float yaw;
@@ -451,6 +462,8 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
     }
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -465,6 +478,7 @@ static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -479,6 +493,8 @@ static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     }
 }
 
+/* Pushed by a kart or against a wall: turns toward its bounce angle, tips
+ * over and fades. */
 static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:

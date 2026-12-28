@@ -212,19 +212,19 @@ void Tornado_FlightTick(ItemObject *self) {
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 3:
+        case ITEM_REACT_TETHER:
             TornadoFlight_TetherToKart(self, sub);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             TornadoFlight_Shrink(self, sub);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             TornadoFlight_Shrink(self, sub);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             TornadoFlight_Shrink(self, sub);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             TornadoFlight_Shrink(self, sub);
             break;
         }
@@ -359,18 +359,18 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
+            self->mode = ITEM_REACT_TETHER;
             return;
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
             /* fall through */
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }
@@ -381,7 +381,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
+            self->mode = ITEM_REACT_ITEM_HIT;
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
@@ -389,7 +389,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 7;
+            self->mode = ITEM_REACT_WALL;
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY) != 0) {
@@ -410,14 +410,14 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 9;
+            self->mode = ITEM_REACT_FELL;
             return;
         }
         if (work->timers[0] == 0) {
             Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 5;
+            self->mode = ITEM_REACT_TIMEOUT;
         }
         break;
     }

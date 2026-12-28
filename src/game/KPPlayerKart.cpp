@@ -14,6 +14,7 @@
 #include "game/types/mtx_fns.h"
 #include "game/KartJointData.h"
 #include "game/types/KartModelFiles.h"
+#include "game/types/KartAnimId.h"
 extern "C" {
 /* The model classes are C++; declare them before the C parts use them. */
 } /* extern "C" */
@@ -96,9 +97,10 @@ void KPPlayerKart::Clear() {
     this->rHandNull = 0;
 }
 
-/* KPPlayerKart::StartPose: starts the player kart's character pose animation. */
+/* The result pose (KARTANIM_LOSES, looped to CharacterData::placedAnimEnd)
+ * with the character's hand pose. */
 void KPPlayerKart::StartPose() {
-    this->animNext = 0x2B;
+    this->animNext = KARTANIM_LOSES;
     this->frame = 0.0f;
     this->speed = 1.0f;
     this->pose = GetCharacterDataEntry(this->characterId)->pose;
@@ -117,7 +119,7 @@ inline void KPPlayerKart::SetAnim(int anim) {
 }
 
 int KPPlayerKart::AnimFireballHit() {
-    SetAnim(0x14);
+    SetAnim(KARTANIM_DAMAGE);
     this->speed = g_kartAnimDamageSpeed;
     this->inBlendStep = g_kartAnimDamageBlendIn;
     this->outBlendStep = g_kartAnimDamageBlendOut;
@@ -128,12 +130,14 @@ int KPPlayerKart::AnimFireballHit() {
     return 1;
 }
 
+/* The jump (clCGameKP, when the lane command detects a jump): the jump of
+ * the current hand pose. Returns 0 while another request still plays. */
 int KPPlayerKart::AnimJump() {
     if (this->animNext != 0) {
         return 0;
     }
     if (this->animBase == 0) {
-        SetAnim(0x18);
+        SetAnim(KARTANIM_JUMP);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -141,8 +145,8 @@ int KPPlayerKart::AnimJump() {
         this->inBlend = 0.0f;
         this->outBlend = 0.0f;
         this->frame = 0.0f;
-    } else if (this->animBase == 3) {
-        SetAnim(0x1A);
+    } else if (this->animBase == HOLDPOSE_FART) {
+        SetAnim(KARTANIM_FART_JUMP);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -150,8 +154,8 @@ int KPPlayerKart::AnimJump() {
         this->inBlend = 0.0f;
         this->outBlend = 0.0f;
         this->frame = 0.0f;
-    } else if (this->animBase == 4) {
-        SetAnim(0x1B);
+    } else if (this->animBase == HOLDPOSE_PICK) {
+        SetAnim(KARTANIM_PICK_JUMP);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -160,7 +164,7 @@ int KPPlayerKart::AnimJump() {
         this->outBlend = 0.0f;
         this->frame = 0.0f;
     } else {
-        SetAnim(0x19);
+        SetAnim(KARTANIM_ITEM_JUMP);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -172,6 +176,8 @@ int KPPlayerKart::AnimJump() {
     return 1;
 }
 
+/* The cheer when the thrown shell hits a block (KARTANIM_JOY), only with
+ * empty hands. */
 int KPPlayerKart::AnimShellHit() {
     if (this->animNext != 0) {
         return 0;
@@ -179,7 +185,7 @@ int KPPlayerKart::AnimShellHit() {
     if (this->animBase != 0) {
         return 0;
     }
-    SetAnim(0x25);
+    SetAnim(KARTANIM_JOY);
     this->speed = g_kartAnimJoySpeed;
     this->inBlendStep = g_kartAnimJoyBlendIn;
     this->outBlendStep = g_kartAnimJoyBlendOut;
@@ -190,11 +196,12 @@ int KPPlayerKart::AnimShellHit() {
     return 1;
 }
 
+/* Takes the landed shell in an open hand (HOLDPOSE_PA). */
 unsigned char KPPlayerKart::AnimHoldShell() {
     if (this->animNext != 0) {
         return 0;
     }
-    SetAnim(1);
+    SetAnim(KARTANIM_ITEM_HANDLE);
     this->speed = g_kartAnimHoldShellSpeed;
     this->inBlendStep = g_kartAnimHoldShellBlendIn;
     this->outBlendStep = g_kartAnimHoldShellBlendOut;
@@ -202,11 +209,13 @@ unsigned char KPPlayerKart::AnimHoldShell() {
     this->inBlend = 0.0f;
     this->outBlend = 0.0f;
     this->frame = 0.0f;
-    this->animBase = 1;
+    this->animBase = HOLDPOSE_PA;
     this->pose = 1;
     return 1;
 }
 
+/* Throws the held shell forward and empties the hands. Returns 0 with
+ * nothing held. */
 unsigned char KPPlayerKart::AnimThrowShell() {
     int base = this->animBase;
     int cur;
@@ -221,7 +230,7 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     } else {
         this->animCur = cur;
     }
-    this->animNext = 0x17;
+    this->animNext = KARTANIM_ITEM_ATTACK;
     this->speed = g_kartAnimUseItemSpeed;
     this->inBlendStep = g_kartAnimUseItemBlendIn;
     this->outBlendStep = g_kartAnimUseItemBlendOut;
@@ -233,6 +242,7 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     return 1;
 }
 
+/* Drops the held shell (time ran out): back to steering, empty hands. */
 int KPPlayerKart::AnimDropShell() {
     int base = this->animBase;
     int cur;
@@ -259,9 +269,9 @@ int KPPlayerKart::AnimDropShell() {
     return 1;
 }
 
-/*
- * 0x8012B48C..0x8012B924: challenge scene init.
- */
+/* 0x8012B48C..0x8012B924: loads the kart, driver and animation models of
+ * character id, binds them to follow and finds the tire, engine and hand
+ * joints. Peach also gets her pony tail (pony.dat). */
 KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     KartModelFiles *files;
     CharacterData *chara;
@@ -346,7 +356,7 @@ KPPlayerKart::~KPPlayerKart()
     }
 }
 
-/* Plays the lean animation of the given set (5, 10 or 15 behind animBase),
+/* Plays the steering pose set (KARTANIM_TAMB_CEN, _L or _R) for animBase,
  * blending into it while leanBlend is below 1. */
 void KPPlayerKart::DriveLean(int set) {
     this->leanSet = set;
@@ -366,6 +376,10 @@ void KPPlayerKart::DriveLean(int set) {
     }
 }
 
+/* Per frame: eases steer to target and lean after it, plays the current
+ * request (the win / result pose loops, the others blend in and out of
+ * the steering poses), shows the hand joint of pose, bobs the engine and
+ * body joints and swings the attachment faster with a higher vel. */
 int KPPlayerKart::Update(float target) {
     float leanFrame;
     float end;
@@ -410,10 +424,10 @@ int KPPlayerKart::Update(float target) {
 
     leanFrame = 30.0f * (2.0f - (1.0f + this->lean));
     action = this->animNext;
-    if (action == 0x2a || action == 0x2b) {
+    if (action == KARTANIM_WIN || action == KARTANIM_LOSES) {
         this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[action]);
         this->body->BlendOrCopyTimed(this->hand->GetRootJObj(), this->body->GetRootJObj(), 0.0f, 0);
-        if (this->animNext == 0x2a) {
+        if (this->animNext == KARTANIM_WIN) {
             end = GetCharacterDataEntry(this->characterId)->winAnimEnd;
         } else {
             end = GetCharacterDataEntry(this->characterId)->placedAnimEnd;
@@ -421,7 +435,7 @@ int KPPlayerKart::Update(float target) {
         if ((this->frame += this->speed) >= end) {
             this->frame = 0.0f;
         }
-    } else if (action == 1) {
+    } else if (action == KARTANIM_ITEM_HANDLE) {
         this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
         this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[0]);
         this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->outBlend,
@@ -454,11 +468,11 @@ int KPPlayerKart::Update(float target) {
             }
         }
     } else if (-0.26f < this->lean && this->lean < 0.26f) {
-        DriveLean(5);
+        DriveLean(KARTANIM_TAMB_CEN);
     } else if (0.9f < this->lean) {
-        DriveLean(10);
+        DriveLean(KARTANIM_TAMB_L);
     } else if (this->lean < -0.9f) {
-        DriveLean(15);
+        DriveLean(KARTANIM_TAMB_R);
     } else {
         this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
         if (this->leanBlend > 0.0f) {
@@ -540,6 +554,7 @@ int KPPlayerKart::Update(float target) {
     return 1;
 }
 
+/* Draws the kart, its tires, the driver and the attachment. */
 void KPPlayerKart::Draw() {
     HSD_JObj *j;
 

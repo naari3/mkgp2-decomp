@@ -132,10 +132,6 @@ AnimEntry g_twinOverlayAnimB[6] = {
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
 void ToonSmoke_Update(DrawEffect *e);
-/* ToonSmoke_Update. Its per-pop tables are file statics, read from the
- * first static object of .rodata (the speed table) with addi+lwzx. The pop
- * number is the effect's variant and its countdown timers[0].
- */
 void CharaPop_Part_Update(ItemObject *self);
 /*
  * PompInkDrip @ 0x800B1670..0x800B1C88.
@@ -191,6 +187,7 @@ static inline void ScreenToWorld(Vec *out, Vec screen) {
     PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &v, &v);
     Vec3_Copy(out, &v);
 }
+/* A carrot's matrix: scaled down and turned to face the camera. */
 static inline void Carrot_Billboard(float m[4][4]) {
     Vec eye, at;
     float yaw;
@@ -375,7 +372,7 @@ void RisingTextSprite_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitBillboard(0x91); /* it_w_04_effect.dat */
+        self->sprite.InitBillboard(ITEMMODEL_IT_W_04_EFFECT);
         self->sprite.flags = 1;
         self->sprite.SetAnim(3, 0.0f);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
@@ -415,6 +412,9 @@ void RisingTextSprite_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
+/* The screen burst of SpawnRisingTextAndBurst: 36 pieces thrown out of the
+ * screen centre, half of them a little later and behind, falling until
+ * they leave the screen. */
 void ParticleBurst_Update(DrawEffect *self) {
     float edge;
     float angle;
@@ -505,6 +505,7 @@ void ParticleBurst_DrawCb(DrawEffect *self) {
                                                                      self, p.x, p.y, p.z, 0.0f);
 }
 
+/* Draws the burst's pieces as coloured, turning quads in screen space. */
 void ParticleBurst_Draw(DrawEffect *self) {
     float m[4][4];
     float m34[3][4];
@@ -564,7 +565,8 @@ void MagnetRing_Draw(DrawEffect *self);
 void MagnetRing_DrawCb(DrawEffect *self);
 
 /* The ring's per-frame callback. On the first frame it spawns the two
- * magnet effects (models 0x90 and 0x91 [ef_magnet_glow/_ring.dat], hidden; Draw shows them itself)
+ * magnet effects (FXMODEL_MAGNET_GLOW and FXMODEL_MAGNET_RING, hidden; Draw
+ * shows them itself)
  * and installs MagnetRing_DrawCb; once the owner sets finished it
  * frees them and itself. */
 void MagnetRing_Update(DrawEffect *self) {
@@ -630,6 +632,8 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
     }
 }
 
+/* 0x800B3E38: queues MagnetRing_Draw with the draw manager, sorted at the
+ * ring's position one unit toward the camera. */
 void MagnetRing_DrawCb(DrawEffect *self) {
     Vec pos;
     Vec tmp;
@@ -644,26 +648,10 @@ void MagnetRing_DrawCb(DrawEffect *self) {
     mgr->AddSorted_DepthRange((void (*)(void *))MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
-/*
- * MagnetRing_Draw (0x800B3C8C size:0x1AC) +
- * MagnetRing_DrawCb (0x800B3E38 size:0x9C)
- *
- * Draw path of the rotating magnet ring. DrawCb computes a
- * camera-biased depth-sort position and registers Draw with the draw
- * manager; Draw renders 3 arms x 2 mirrored pieces via cLNormal3DWrap.
- *
- * Both matched 100% (SHA-1 OK). Notes:
- * - g_drawEffectCamera.eye (camera position): the two-step addi (lis/addi +
- *   addi 0x80) comes out of the plain member address.
- * - 0.0f is declared `extern const float` (repo convention for
- *   sdata2 literal-pool floats), but Draw must RELOAD it at each call
- *   site inside the loop (target has no loop-invariant hoist). The
- *   `*(volatile float *)&0.0f` read into a local defeats the
- *   const hoist while keeping the lfs+fmr arg pattern.
- * - Draw GPR callee-saved webs follow decl order (fx, i, slot ->
- *   r30, r29, r28); m must be declared before xf for the stack layout
- *   (later decl = lower address).
- */
+/* MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
+ * arms, two mirrored pieces each, scaled by their phases, on the ring's
+ * matrix. Its callee-saved GPRs follow the declaration order (fx, i, slot ->
+ * r30, r29, r28), and m must be declared before xf for the stack layout. */
 void MagnetRing_Draw(DrawEffect *self) {
     float m[4][4];
     float xf[3][4];
@@ -1284,6 +1272,8 @@ void InkTip_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* The pump's squash puff (FXMODEL_POMP_SQUASH) on the hit kart: grows and
+ * fades over seven frames, moving with the kart. */
 void PompSquash_Update(DrawEffect *self) {
     Vec root;
 
@@ -1311,6 +1301,9 @@ void PompSquash_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
+/* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
+ * and the twin overlay animations); fades when the kart is struck or after
+ * 60 frames once ITEMFX_PUMP_HIT ends. */
 void PompInkDrip_Update(DrawEffect *self) {
     AnimState *anim;
     int doneA;
@@ -1399,6 +1392,9 @@ static inline void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     *pitch = Vec3_PitchTo(&at, &eye);
     *yaw = Vec3_HorizontalYawTo(&at, &eye);
 }
+/* Draws the drip model twice, at the first two g_twinSpriteOffsets screen
+ * points (the second turned round), facing the camera, sized and faded by
+ * the overlay animation and the effect's level. */
 void PompInkDrip_Render(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
     TwinYaws yaws;
@@ -1614,6 +1610,11 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
+/* One of the 17 toon smoke pops of ToonSmoke_SpawnAll (DRAWFX_TOON_SMOKE):
+ * waits its delay, then grows, drifts from its start to its end point and
+ * fades. Its per-pop tables are file statics, read from the first static
+ * object of .rodata (the speed table) with addi+lwzx. The pop number is the
+ * effect's variant and its countdown timers[0]. */
 void ToonSmoke_Update(DrawEffect *e) {
     switch (e->state) {
     case 0:
@@ -1775,7 +1776,7 @@ extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
     }
 }
 
-/* Effect types 15 and 16 (g_drawEffectTypeCallbacks): two identical fades
+/* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades
  * of the whole screen to black over 22 frames. */
 extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
     switch (p->state) {
@@ -1812,6 +1813,7 @@ extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
     }
 }
 
+/* The same as DrawEffect_FadeToBlackA_Tick. */
 extern "C" void DrawEffect_FadeToBlackB_Tick(DrawEffect *p) {
     switch (p->state) {
     case DRAWEFFECT_STATE_SETUP: {

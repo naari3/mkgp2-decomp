@@ -27,6 +27,8 @@ struct CourseZoneSlot {
     HSD_JObj *joint;
 };
 
+enum { COURSE_MODELS = 8, COURSE_ZONE_SLOTS = 32 };
+
 class CourseEnvironment {
 public:
     CourseEnvironment();
@@ -48,7 +50,7 @@ public:
     HSD_JObj *joint28, *joint2C, *joint30, *joint34;
     HSD_JObj *joint38, *joint3C, *joint40, *joint44, *joint48;
     CourseObject *objects;
-    clNormal3D *models[8];
+    clNormal3D *models[COURSE_MODELS];
     clNormal3D *secondaryModel;
     float view[3][4];
     Vec eye; /* of the camera */
@@ -56,8 +58,8 @@ public:
     int lightsOwner;   /* the scene light pool owner of the archive's lights (SceneLights_RegisterArchive) */
     clRom *archive;
     CourseZone *zones;
-    CourseZoneSlot slots[32];
-    Caster *renderers[8];
+    CourseZoneSlot slots[COURSE_ZONE_SLOTS];
+    Caster *renderers[COURSE_MODELS]; /* casters made from models[] */
     Caster *secondaryRenderer;
     ZoneVisibility *zoneVisibility;
     clModelMgr *effects;

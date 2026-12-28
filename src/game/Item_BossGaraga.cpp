@@ -257,16 +257,16 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
     }
     switch (self->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
         break;
     }
@@ -412,6 +412,8 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -426,6 +428,7 @@ static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) 
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

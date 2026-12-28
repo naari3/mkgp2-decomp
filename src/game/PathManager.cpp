@@ -67,7 +67,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject 
     }
     if (slot == -1) {
         int i;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < PATH_KARTS; i++) {
             if (this->entries[i].node < 0) {
                 slot = i;
                 break;
@@ -117,7 +117,7 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject 
 /* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
 void PathManager::ResetCursorForKart(int kart)
 {
-    if (cursor.HasPathLoaded() && kart >= 0 && kart < 8) {
+    if (cursor.HasPathLoaded() && kart >= 0 && kart < PATH_KARTS) {
         entries[kart].node = -1;
     }
 }
@@ -183,7 +183,7 @@ int PathManager::UpdateAll()
     finish = GetFinishLineSegment();
     if (!this->cursor.HasPathLoaded()) return -1;
     if (g_gameMode == GAMEMODE_VS) {
-        for (count = 0; count < 8; count++) {
+        for (count = 0; count < PATH_KARTS; count++) {
             own = &this->entries[count];
             if (own->kart) {
                 if (own->kart->GetSlot() == GetDisplayBufferIndex()) break;
@@ -191,7 +191,7 @@ int PathManager::UpdateAll()
         }
     } else own = &this->entries[0];
     count = 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < PATH_KARTS; i++) {
         e = &this->entries[i];
         if (e->node < 0) continue;
         if (e->pathVariant != e->kart->lapSegment) {
@@ -274,7 +274,7 @@ int PathManager::UpdateAll()
         e->changed = 0;
         count++;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < PATH_KARTS; i++) {
         unsigned char crossed;
         e = &this->entries[i];
         if (e->node >= 0 && e->node != e->maxNode) {
@@ -338,7 +338,7 @@ int PathManager::UpdateAll()
         int limit;
         PathEntry *e;
         rank = -1;
-        limit = 8;
+        limit = PATH_KARTS;
         if (g_gameMode == GAMEMODE_TA) limit = 2;
         for (i = 0; i < limit; i++) {
             e = &this->entries[i];
@@ -395,11 +395,11 @@ int PathManager::UpdateAll()
     g_bestLapTime = own->bestLap;
     g_totalRaceTime = own->totalTime;
     g_courseObjectLap = node+1;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < PATH_KARTS; i++) {
         int j;
         e = &this->entries[i];
         if (e == own && e->item && e->rankImproved == 1) {
-            for (j = 0; j < 8; j++) {
+            for (j = 0; j < PATH_KARTS; j++) {
                 /* sic: tests entry i's own rank, not entry j's */
                 if (this->entries[i].rank == e->rank - 1) {
                     if (this->Distance(i, j) > 800.0f) {
@@ -431,7 +431,7 @@ float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
 /*
  * PathManager::RefreshFinishPositions @ 0x8003B668 (size 0x5C).
  *
- * For each of the 8 path entries that is on a node (node >= 0), stores
+ * For each of the PATH_KARTS path entries that is on a node (node >= 0), stores
  * KartDriver::RecordRank of its kart as the entry's rank.
  */
 void PathManager::RefreshFinishPositions()
@@ -444,7 +444,7 @@ void PathManager::RefreshFinishPositions()
             entries[playerIdx].rank = entries[playerIdx].kart->RecordRank();
         }
         playerIdx++;
-    } while (playerIdx < 8);
+    } while (playerIdx < PATH_KARTS);
 }
 
 PathEntry *PathManager::GetEntry(int kartIndex)
@@ -455,7 +455,7 @@ PathEntry *PathManager::GetEntry(int kartIndex)
     if (kartIndex < 0) {
         return 0;
     }
-    if (kartIndex >= 8) {
+    if (kartIndex >= PATH_KARTS) {
         return 0;
     }
     return &entries[kartIndex];
@@ -471,7 +471,7 @@ Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
     if (kartIndex < 0) {
         return 0;
     }
-    if (kartIndex >= 8) {
+    if (kartIndex >= PATH_KARTS) {
         return 0;
     }
     {
@@ -502,7 +502,7 @@ Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
     if (kartIndex < 0) {
         return 0;
     }
-    if (kartIndex >= 8) {
+    if (kartIndex >= PATH_KARTS) {
         return 0;
     }
     {

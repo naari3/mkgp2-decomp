@@ -646,6 +646,9 @@ RRPathFollower::RRPathFollower(const Vec *pos) {
     Update(pos);
 }
 
+/* Puts the rival's kart (a CPU kart, Mario) on start slot startSlot,
+ * unhittable, with kart parameter set kKartParams_CcVariant5 in 150cc, and
+ * takes its timings from course (the challenge's RIRivalInfo). */
 RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     int i;
 
@@ -654,9 +657,9 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     path = p;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
     if ((int)g_ccClass == CCCLASS_150) {
-        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, 5, 0, 0);
+        car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, 5, 0, 0);
     } else {
-        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);
+        car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
     (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
@@ -693,6 +696,8 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     }
 }
 
+/* Builds the challenge race: the course, the player's kart, the rival, the
+ * cameras, the HUD and the managers. */
 clCGameRB::clCGameRB() {
     Vec pos;
     const RIRivalInfo *course;
@@ -810,6 +815,7 @@ static inline void RRDestroyRival(RIRival *rival) {
     }
 }
 
+/* Frees everything the constructor made and the race managers. */
 clCGameRB::~clCGameRB() {
     {
         if (g_raceSound) {
@@ -841,10 +847,11 @@ clCGameRB::~clCGameRB() {
     }
 }
 
-/*
- * RRPathFollower::Update 0x80135EFC size:0x24C
+/* The routes of a lane (g_rivalRoutes, two per lane; a warp zone moves the
+ * rival on to the next).
  *
- * The two helpers are inlines in the original too: the search keeps
+ * RRPathFollower::Update's two helpers below (RR_FindNearest, RR_Follow,
+ * 0x80135EFC size:0x24C with them) are inlines in the original too: the search keeps
  * `li r28,0 ... mr r29,r28` for `best = 0` / `i = 0`, and value numbering
  * only merges two `li` when the destinations are compiler temporaries, which
  * is what the locals of an inlined function are (regalloc_patterns).
@@ -886,6 +893,8 @@ static inline int RR_FindNearestTo(const Vec *pts, int count, const Vec *pos) {
     return best;
 }
 
+/* The distance from to to from along the current route: positive when
+ * from is ahead. */
 float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     const Vec *pts = RR_Routes(this->lane)[this->route].pts;
     int count = RR_Routes(this->lane)[this->route].count;
@@ -960,6 +969,11 @@ static inline float RivalRun_RandF() {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 
+/* The rival's plan for this frame: scales its accelerator by how far the
+ * player is ahead or behind (info->accelNear / Mid / Far), changes lane to
+ * get in front of or round the player, and picks, aims and fires an item
+ * (a banana when the player is behind, else a shell or the banana cannon by
+ * info->nearWeight / farWeight). */
 void RIRival::Tactics() {
     Vec other;
     Vec me;
@@ -1120,6 +1134,7 @@ void RIRival::Tactics() {
     }
 }
 
+/* The index of the route point nearest pos. */
 static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     const Vec *p;
     int best;
@@ -1147,6 +1162,8 @@ static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     return best;
 }
 
+/* Moves the target on to the next point once pos is within 150 of it, and
+ * past the route's end point by the speed (endDist). */
 static inline void RR_Follow(RRPathFollower *pf, const Vec *pts, int last, const Vec *pos, Vec *relp) {
     /* The position and the two constants are read inside the loop: the
      * compiler moves all four in front of it, in the target's order (x,
@@ -1201,6 +1218,9 @@ void RRPathFollower::Update(const Vec *pos) {
     RR_Follow(this, pts, count - 1, pos, &rel);
 }
 
+/* Steers the rival toward its aim point, eases off in sharp turns, hops
+ * into a drift above speed 80, drives the kart and moves the follower on
+ * (to the next route after a warp zone). */
 void RIRival::Update() {
     float steer;
     float accel;
@@ -1390,6 +1410,8 @@ int clCGameRB::Update() {
     return -2;
 }
 
+/* Draws the course, both karts, the items and effects, the HUD and the
+ * screen effects. */
 void clCGameRB::Draw() {
     if (active) {
         if (scene->Ready() == 1) {

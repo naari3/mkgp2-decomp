@@ -152,7 +152,10 @@ typedef struct PcbSyncSnapshot {
     /* 0x1B */ unsigned char randomSeed;
 } PcbSyncSnapshot;
 
-/* One cabinet's link slot (g_pcbLinkSlots[4]): the received
+/* Cabinets of a versus link (g_myPcbId 1..4). */
+enum { LINK_PCBS = 4 };
+
+/* One cabinet's link slot (g_pcbLinkSlots[LINK_PCBS]): the received
  * header, a ring of 64 input samples and the two connections to that cabinet. */
 typedef struct PcbLinkSlot {
     PcbLinkHeader hdr;
@@ -168,7 +171,7 @@ typedef struct PcbLinkSlot {
 } PcbLinkSlot;
 
 extern "C" {
-extern PcbLinkSlot g_pcbLinkSlots[4]; /* one per cabinet, PCBCheck.cpp */
+extern PcbLinkSlot g_pcbLinkSlots[LINK_PCBS]; /* one per cabinet, PCBCheck.cpp */
 PcbLinkSlot *PcbSlot_GetByIndex(int index);
 PcbSyncSnapshot *SyncSlot_GetRecv(void);
 }

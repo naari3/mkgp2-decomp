@@ -279,6 +279,8 @@ void SpriteLists_Add(int k, int v) {
     g_spriteLists[k].push_back(v);
 }
 
+/* The defaults: no resource, at (0, 0) with scale 1, alpha blending and
+ * white corners. */
 inline void ResCtrl::Reset() {
     this->resId = -1;
     this->chainId = -1;
@@ -306,6 +308,7 @@ ResCtrl::ResCtrl() {
     Reset();
 }
 
+/* Unlinks node n from the live list and puts it on the free list. */
 inline void SpriteList::Release(SpriteNode *n) {
     if (n->prev != 0) {
         n->prev->next = n->next;
@@ -355,6 +358,8 @@ static inline void SortPair(float &a, float &b) {
     }
 }
 
+/* Whether the sprite's rotated box (in resource 0x1B8C's size for a mode-2
+ * rectangle) touches the 640x480 screen. */
 unsigned char ResCtrl::IsOnScreen() {
     int id;
     float sx;
@@ -423,7 +428,10 @@ unsigned char ResCtrl::IsOnScreen() {
 /* The id a resource id stands for: itself. */
 int SpriteResId_Resolve(int x) { return x; }
 
-void SpriteHandle::UpdateClipFlags() {
+/* Computes the four screen corners (corner[]) from the size, scale,
+ * rotation and the resource's anchor kind (9 = centred), or from uv[] when
+ * hasUV is set. */
+void SpriteHandle::UpdateCorners() {
     float sx;
     float sy;
     int i;
@@ -495,6 +503,8 @@ extern "C" void SpriteHandle_ResetAll(void) {
     g_spriteList->Clear();
 }
 
+/* After a frame: frees the handles that are not kept and marks the kept
+ * ones drawable again. */
 extern "C" void SpriteHandlePool_GC(void) {
     SpriteNode *n = g_spriteList->head;
     while (n != 0) {
@@ -510,6 +520,9 @@ extern "C" void SpriteHandlePool_GC(void) {
     }
 }
 
+/* Loads the texture file of resource id (and of its chain) into a free
+ * slot of g_spriteResSlots, or counts one more user of the slot that has
+ * it. Returns 0 when it cannot. */
 extern "C" unsigned char PreloadResource(int id) {
     int a = SpriteResId_Resolve(id);
     if (!IsValidResourceId(a)) {
@@ -597,6 +610,8 @@ static inline ResourceSlot *FindSlot(int group)
     return 0;
 }
 
+/* Moves a node from the free list to the end of the live list, or 0 when
+ * all are in use. */
 inline SpriteNode *SpriteList::Alloc() {
     if (this->capacity <= this->count) {
         return 0;
@@ -632,6 +647,10 @@ static inline int MakeHandleId(int type, int idx) {
     return type * 500 + idx + 1;
 }
 
+/* Makes a sprite handle on layer type from this description, loading the
+ * resource if needed. A handle that is not kept lives one frame and is not
+ * made when off screen. Returns the handle id (layer * 500 + index + 1)
+ * or 0. */
 int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     AccumTimer total(0);
     ScopedTimer timer(METRIC_SPRITE);
@@ -722,7 +741,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         h->blendType = 2;
         h->blendOp = this->blendOp;
     }
-    h->UpdateClipFlags();
+    h->UpdateCorners();
     if (h->tevMode != 2) {
         int slot0 = ResourceTable_GetSlotIndex(baseId);
         TEXDescriptor *d0 = TEXGetPaletteEntry(e->palette, slot0);
@@ -856,6 +875,7 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
     SpriteHandle_End2D();
 }
 
+/* Draws the layers whose bits are set in mask, in one 2D pass. */
 extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
     int i;
     if (mask == 0) {
@@ -942,6 +962,8 @@ extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
     }
 }
 
+/* Changes handle h's texture to resource id, keeping its place, and
+ * recomputes its corners and UVs. */
 extern "C" void SpriteLayer_SetResource(int h, int id) {
     if (h != 0) {
         SpriteHandle *s = &g_SpriteHandlePool[(h - 1) % 500];
@@ -1058,7 +1080,7 @@ extern "C" void SpriteHandle_RecomputeCull(int h) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->dirty) {
-            s->UpdateClipFlags();
+            s->UpdateCorners();
             s->UpdateCull();
             s->dirty = 0;
         }
@@ -1112,6 +1134,9 @@ extern "C" void SpriteHandle_Destroy(int h) {
     }
 }
 
+/* Saves the GX state and sets up the 2D pass: a 640x480 orthographic
+ * projection, no culling, alpha test; posMode 1 also depth-tests the
+ * sprites' z. */
 extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
     float proj[4][4];
     float view[3][4];
@@ -1178,6 +1203,7 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
     SpriteHandle_End2D();
 }
 
+/* Draws every live handle on layer type. */
 extern "C" void SpriteHandle_DrawLayer(int type) {
     AccumTimer accum(1);
     ScopedTimer timer(METRIC_SPRITE);
@@ -1194,6 +1220,9 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
     }
 }
 
+/* Draws handle h as a textured (or plain colour, tevMode 2) quad with its
+ * corner colours, flip and blend mode, setting only the GX state that
+ * changed since the last one. */
 extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     int is3D = 0;
     int useColor = 0;
@@ -1356,6 +1385,8 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     }
 }
 
+/* Draws the handle once per frame (its callback or SpriteHandle_DrawDefault)
+ * while it is on screen, then the handles chained after it. */
 void SpriteHandle::Draw() {
     if (this && this->active && !this->released) {
         if (this->hasCallback == 1 && this->callbackOn == 1) {
@@ -1388,6 +1419,9 @@ ResourceSlot::ResourceSlot() {
     tlutNames = 0;
 }
 
+/* Loads resource id's texture palette (ids from 0x2B00 are display
+ * buffers) and makes a GXTexObj, and a TLUT for colour-indexed ones, for
+ * each texture in it. */
 unsigned char ResourceSlot::Load(int id) {
     int group;
     int i;
@@ -1445,6 +1479,7 @@ static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj
                     tdp->tex->lodBias, GX_FALSE, tdp->tex->edgeLODEnable, GX_ANISO_1);
 }
 
+/* As TEXGetGXTexObjFromPaletteCI, for a texture without a palette. */
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id) {
     TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
     unsigned char mipMap;
@@ -1460,6 +1495,8 @@ static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned in
                     tdp->tex->lodBias, GX_FALSE, tdp->tex->edgeLODEnable, GX_ANISO_1);
 }
 
+/* Releases the slot's palette (not a display buffer's) and its texture
+ * objects and empties it. */
 void ResEntry_Release(ResourceSlot *slot) {
     if (slot->palette && SpriteResId_Resolve(slot->id) < 0x2B00) {
         TEXReleasePalette(&slot->palette);

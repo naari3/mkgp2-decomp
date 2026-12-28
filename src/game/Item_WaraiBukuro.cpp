@@ -312,16 +312,16 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     }
     switch (self->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
         break;
     }
@@ -515,6 +515,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     }
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -529,6 +531,7 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

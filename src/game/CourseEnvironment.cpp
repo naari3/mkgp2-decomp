@@ -459,7 +459,7 @@ CourseEnvironment::CourseEnvironment() {
 
 CourseEnvironment::~CourseEnvironment() {
     Occluder_FreeAll();
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < COURSE_MODELS; ++i) {
         if (this->renderers[i]) {
             delete this->renderers[i];
         }
@@ -491,7 +491,7 @@ CourseEnvironment::~CourseEnvironment() {
         delete this->zoneManager;
     }
     this->zoneManager = 0;
-    for (int j = 0; j < 8; ++j) {
+    for (int j = 0; j < COURSE_MODELS; ++j) {
         if (this->models[j]) {
             delete this->models[j];
         }
@@ -520,7 +520,7 @@ CourseEnvironment::~CourseEnvironment() {
     WarpDashMgr_Cleanup();
     ShadowAreaMgr_Destroy();
     ProcessSystemTick(0);
-    for (int l = 0; l < 32; ++l) {
+    for (int l = 0; l < COURSE_ZONE_SLOTS; ++l) {
         if (this->slots[l].model) {
             delete this->slots[l].model;
         }
@@ -548,12 +548,12 @@ void CourseEnvironment::ZeroInit() {
     this->joint2C = 0;
     this->joint48 = 0;
     this->unused378 = 0;
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < COURSE_MODELS; ++i) {
         this->models[i] = 0;
         this->renderers[i] = 0;
     }
     this->zones = 0;
-    for (int j = 0; j < 32; ++j) {
+    for (int j = 0; j < COURSE_ZONE_SLOTS; ++j) {
         this->slots[j].references = 0;
         this->slots[j].filename = 0;
         this->slots[j].jointName = 0;
@@ -929,7 +929,7 @@ void CourseEnvironment::UpdateAndCullZones() {
     this->view[1][3] = 0.0f;
     this->view[0][3] = 0.0f;
     GetCourseScene3D()->GetEyePosition(&this->eye);
-    for (i = 0; i < 8; ++i) if (this->models[i]) this->models[i]->DriveAnimMatrix();
+    for (i = 0; i < COURSE_MODELS; ++i) if (this->models[i]) this->models[i]->DriveAnimMatrix();
     if (this->secondaryModel) this->secondaryModel->DriveAnimMatrix();
     if (g_gameMode != GAMEMODE_VS && this->objects) {
         for (int j = 0; this->objects[j].filename; ++j) {
@@ -944,7 +944,7 @@ void CourseEnvironment::UpdateAndCullZones() {
     if (this->zones) {
         Vec camera;
         GetCourseScene3D()->GetEyePosition(&camera);
-        for (int reset = 0; reset < 32; ++reset) {
+        for (int reset = 0; reset < COURSE_ZONE_SLOTS; ++reset) {
             CourseZoneSlot *s = &this->slots[reset];
             if (!s->filename && s->model) {
                 if (s->references == 100) {
@@ -986,7 +986,7 @@ void CourseEnvironment::UpdateAndCullZones() {
                 }
             }
         }
-        for (i = 0; i < 32; ++i) {
+        for (i = 0; i < COURSE_ZONE_SLOTS; ++i) {
             CourseZoneSlot *s = &this->slots[i];
             if (s->references) {
                 if (s->filename) {
@@ -1012,7 +1012,7 @@ void CourseEnvironment::RenderObjects_Timed() {
 
 void CourseEnvironment::RenderObjects() {
     int i;
-    for (i = 0; i < 8; ++i) {
+    for (i = 0; i < COURSE_MODELS; ++i) {
         if (this->renderers[i]) {
             this->renderers[i]->Cull();
         }
@@ -1057,7 +1057,7 @@ void CourseEnvironment::RenderObjects() {
         }
     }
     if (this->zones) {
-        for (i = 0; i < 32; ++i) {
+        for (i = 0; i < COURSE_ZONE_SLOTS; ++i) {
             CourseZoneSlot *s = &this->slots[i];
             if (s->references && s->model) {
                 HSD_JObj *joint = s->model->GetFirstChildJObj(s->joint);

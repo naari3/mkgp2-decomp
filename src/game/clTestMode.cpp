@@ -1,4 +1,5 @@
 #include "game/clstream/ClStream.h"
+#include "game/GameIds.h"
 #include "game/TestMenuPage.h"
 #include "game/StrPcbDevice.h"
 #include "game/sprite/Sprite.h"
@@ -1274,7 +1275,7 @@ clTestMode::clTestMode(int pageId_)
         this->pageState = 10;
         this->pageId = 0;
         this->openedByExtra = 0;
-        PreloadResource(0x55C);
+        PreloadResource(RES_NAMCAM_GUIDE_MARIO);
     } else {
         this->pageState = 1;
         this->pageId = pageId_;
@@ -1298,7 +1299,7 @@ clTestMode::~clTestMode()
     SpriteSystem_EnsureInit();
     OperationClock_Commit();
     if (this->openedByExtra == 0) {
-        ReleaseResource(0x55C);
+        ReleaseResource(RES_NAMCAM_GUIDE_MARIO);
     }
     ctx = g_displayContext;
     if (ctx == 0) {

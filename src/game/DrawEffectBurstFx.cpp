@@ -164,7 +164,7 @@ void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_Fog_Tick (0x800CA2C4): a fog plane
- * (resource 0x12 [kiri.dat]) with a random roll. It fades in over 15 frames, then
+ * (FXMODEL_KIRI) with a random roll. It fades in over 15 frames, then
  * keeps growing and fades out once its timer runs down. */
 
 void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
@@ -230,7 +230,7 @@ void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_Feather_Tick (0x800CA000): tumbling feather
- * (resource 0x87 [eff_feather_yellow.dat] or 0x88) with random spin rates. It bobs by |f(yaw)|,
+ * (FXMODEL_FEATHER_YELLOW or FXMODEL_PEACH_FEATHER) with random spin rates. It bobs by |f(yaw)|,
  * lives 120 frames and then fades out. */
 
 void DrawEffect_Cb_Feather_Tick(DrawEffect *self) {
@@ -303,7 +303,7 @@ void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_Smoke_Tick (0x800C9BE8): sparkle spray puff
- * (resource 0x6D [eff_smoke_normal_w.dat]) with a random roll that drifts backward. Variant 0 is a
+ * (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts backward. Variant 0 is a
  * small long-lived puff; other variants are large, grow slowly and fade
  * in to half opacity. */
 

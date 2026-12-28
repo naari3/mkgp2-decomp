@@ -440,6 +440,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     Mtx_TransposeFromMtx44(self->sprite.matrix, m);
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

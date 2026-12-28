@@ -241,6 +241,7 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

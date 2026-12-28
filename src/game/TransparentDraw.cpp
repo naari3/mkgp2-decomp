@@ -32,7 +32,7 @@ extern "C" {
 
 extern unsigned char g_sceneLightsActive;  /* .sbss: the pool is set up (SceneLights_Init) */
 extern SceneLightObj *g_sceneLightsHead;      /* .sbss: head of the current light chain */
-extern SceneLightSlot g_sceneLightSlots[32];  /* .bss: slot table */
+extern SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];  /* .bss: slot table */
 
 /* sysdolphin/baselib/lobj.h returns struct HSD_LObj *; this unit keeps the light as its SceneLightObj view */
 extern SceneLightObj *HSD_LObjLoadDesc(void *);
@@ -58,7 +58,7 @@ int SceneLights_RemoveByOwner(int owner) {
         return 0;
     }
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SCENE_LIGHT_SLOTS; i++) {
         if (owner == g_sceneLightSlots[i].owner && g_sceneLightSlots[i].owner != -1) {
             g_sceneLightSlots[i].owner = -1;
             g_sceneLightSlots[i].state = 5;
@@ -82,7 +82,7 @@ int SceneLights_SelectNearest() {
 
     {
         int n;
-        for (n = 0; n < 32; n++) {
+        for (n = 0; n < SCENE_LIGHT_SLOTS; n++) {
             if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == 0) {
                 g_sceneLightsHead = g_sceneLightSlots[n].entry->handle;
                 chain = g_sceneLightsHead;
@@ -103,7 +103,7 @@ int SceneLights_SelectNearest() {
     mtx[0][3] = 0.0f;
     GetCourseScene3D()->GetEyePosition(&cam);
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SCENE_LIGHT_SLOTS; i++) {
         SceneLightPos *pos;
         if (g_sceneLightSlots[i].owner != -1 &&
             (pos = g_sceneLightSlots[i].entry->handle->pos) != 0) {
@@ -120,12 +120,12 @@ int SceneLights_SelectNearest() {
 
     {
         int k;
-        for (k = 0; k < 31; k++) {
+        for (k = 0; k < SCENE_LIGHT_SLOTS - 1; k++) {
             SceneLightSlot *a = &g_sceneLightSlots[k];
             if (a->rank != -1) {
                 if (a->state == 2 || a->state == 3 || a->state == 4) {
                     int j;
-                    for (j = k + 1; j < 32; j++) {
+                    for (j = k + 1; j < SCENE_LIGHT_SLOTS; j++) {
                         if (g_sceneLightSlots[j].rank != -1) {
                             if (a->dist > g_sceneLightSlots[j].dist) {
                                 a->rank = a->rank + 1;
@@ -141,7 +141,7 @@ int SceneLights_SelectNearest() {
         }
     }
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SCENE_LIGHT_SLOTS; i++) {
         if (g_sceneLightSlots[i].owner != -1 && g_sceneLightSlots[i].state == 1) {
             chain->next = g_sceneLightSlots[i].entry->handle;
             chain = g_sceneLightSlots[i].entry->handle;
@@ -156,7 +156,7 @@ int SceneLights_SelectNearest() {
             if (order >= count) {
                 break;
             }
-            for (i = 0; i < 32; i++) {
+            for (i = 0; i < SCENE_LIGHT_SLOTS; i++) {
                 if (g_sceneLightSlots[i].owner != -1 && order == g_sceneLightSlots[i].rank) {
                     count++;
                     chain->next = g_sceneLightSlots[i].entry->handle;

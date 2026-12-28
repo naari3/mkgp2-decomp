@@ -114,7 +114,7 @@ extern "C" int CoinSystem_Init(const struct SpawnRow *table, int kind)
         if ((table[i].flags & 1) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height, 0, 0)) {
             g_coinRows[i].pos.y = height;
         }
-        for (int k = 0; k < 5; k++) {
+        for (int k = 0; k < COIN_SPARKS; k++) {
             g_coinRows[i].sparks[k].life = -1.0f;
         }
     }
@@ -367,7 +367,7 @@ void CoinSystem_UpdateAll() {
             c->cur.y = 20.0f * b + (10.0f + c->owner->GetKartRootMtx()[1][3]);
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
             c->scale = 1.0f - b;
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < COIN_SPARKS; i++) {
                 if (c->sparks[i].life >= 0.0f) {
                     c->sparks[i].offset.y -= 2.0f;
                     if ((c->sparks[i].life += 1.0f) > 10.0f) {
@@ -376,7 +376,7 @@ void CoinSystem_UpdateAll() {
                 }
             }
             if (((int)c->timer & 3) == 0) {
-                for (i = 0; i < 5; i++) {
+                for (i = 0; i < COIN_SPARKS; i++) {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
                         c->sparks[i].offset.x =
@@ -586,7 +586,7 @@ extern "C" void CoinRows_Draw()
         GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
-                for (i = 0; i < 5; i++) {
+                for (i = 0; i < COIN_SPARKS; i++) {
                     CoinSpark *t = &o->sparks[i];
                     if (t->life >= 0.0f) {
                         Vec pos;

@@ -32,6 +32,9 @@ unsigned char g_goldShellShardResIds[6] = {
     FXMODEL_IT_A_05_GOLD_SHELL_PIECE4, FXMODEL_IT_A_05_GOLD_SHELL_PIECE5, 0
 };
 
+/* The magnet's rings (KartFx_KyuusyuuTick): two swirls (FXMODEL_9SYU_UZU)
+ * and two rings (FXMODEL_9SYU_RING) that KyuusyuuFx_Update places each
+ * frame; frees them when finished. */
 void KyuusyuuFx_Init(DrawEffect *effect) {
     int i, j;
     DrawEffectWork *group = &effect->work;
@@ -184,6 +187,8 @@ void KyuusyuuFx_Update(DrawEffect *effect, Vec position, float scale, float alph
     }
 }
 
+/* The klaxon's wave (FXMODEL_KLAXON_WAVE) around the item
+ * (ItemObject_Klaxon.cpp). */
 void Effect_KlaxonWave_Update(DrawEffect *effect) {
     float root[4][4];
     float inverse[4][4];
@@ -234,6 +239,8 @@ void Effect_KlaxonWave_Update(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
+/* The Pooka's balloon on a kart (Item_Pooka.cpp): the balloon, the small
+ * and large bursts and the explosion (FXMODEL_IT_S_01_POOKA_*). */
 void Effect_PookaBalloon_Update(DrawEffect *effect) {
     int i;
     DrawEffectWork *group = &effect->work;
@@ -365,6 +372,8 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
     }
 }
 
+/* The star item's rings (FXMODEL_MUTEKI_RING1/2) and spark spray, placed
+ * by Effect_MutekiRings_FollowItem (ItemObject_Tick.cpp). */
 void Effect_MutekiRings_Init(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
@@ -402,6 +411,7 @@ void Effect_MutekiRings_Init(DrawEffect *effect) {
     }
 }
 
+/* Puts the star rings at position with scale and alpha. */
 void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
@@ -425,6 +435,8 @@ void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale
     }
 }
 
+/* The glow (FXMODEL_REFRESH_STANDBY) of an item waiting to be used
+ * (ItemObject_Tick.cpp). */
 void Effect_RefreshStandby_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -442,6 +454,8 @@ void Effect_RefreshStandby_Init(DrawEffect *effect) {
     }
 }
 
+/* Puts the standby glow at position, pulled toward the camera and
+ * spinning. */
 void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         float matrix[4][4];
@@ -470,9 +484,9 @@ void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float sc
 
 /* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps sound effect
  * 0xC2 playing at its position until it is finished. The item calls
- * Effect_BossGaraga_FollowItem each frame: model 0x5A [ef_tractorbeam_updown.dat] held at a frame of
- * the phase while it is below 1, then model 0x5B [ef_tractorbeam_loop.dat] playing, on the item's
- * matrix. */
+ * Effect_BossGaraga_FollowItem each frame: FXMODEL_TRACTORBEAM_UPDOWN held
+ * at a frame of the phase while it is below 1, then FXMODEL_TRACTORBEAM_LOOP
+ * playing, on the item's matrix. */
 void Effect_BossGaraga_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -502,6 +516,7 @@ void Effect_BossGaraga_Update(DrawEffect *effect) {
     }
 }
 
+/* Puts the tractor beam on matrix (see Effect_BossGaraga_Update). */
 void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float phase) {
     if (effect) {
         if (phase < 1.0f) {
@@ -531,6 +546,8 @@ void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float 
     }
 }
 
+/* The memai kin's swirl (FXMODEL_GURU2 and FXMODEL_K_GURU2), placed by
+ * Effect_GuruSwirl_FollowItem. */
 void Effect_GuruSwirl_Init(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
@@ -564,6 +581,7 @@ void Effect_GuruSwirl_Init(DrawEffect *effect) {
     }
 }
 
+/* Puts the two swirls at position, turning. */
 void Effect_GuruSwirl_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
@@ -604,6 +622,8 @@ void Effect_GuruSwirl_FollowItem(DrawEffect *effect, Vec position, float scale, 
     }
 }
 
+/* The shield's sphere (variant 0, FXMODEL_IT_G_00_SHILD_SPHERE) or the
+ * reflect shield's (variant 1). */
 void Effect_ShieldSphere_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -623,6 +643,7 @@ void Effect_ShieldSphere_Init(DrawEffect *effect) {
     }
 }
 
+/* Puts the shield sphere at position with scale and alpha. */
 void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     Vec offset;
     float reciprocal;
@@ -652,6 +673,8 @@ void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scal
     effect->slot.SetScaleUniform(effect->scale);
 }
 
+/* The uso alarm's two lights (FXMODEL_IT_E_04_USO_ALARM_LIGHT1/2), placed
+ * by Effect_UsoAlarmLights_FollowItem while it rings. */
 void Effect_UsoAlarmLights_Init(DrawEffect *effect) {
     int i;
     DrawEffectWork *group = &effect->work;
@@ -684,6 +707,7 @@ void Effect_UsoAlarmLights_Init(DrawEffect *effect) {
     }
 }
 
+/* Puts the alarm lights on matrix. */
 void Effect_UsoAlarmLights_FollowItem(DrawEffect *effect, float matrix[4][4], float alpha) {
     if (effect) {
         Mtx44_GetTranslation_ColMajor(&effect->pos, matrix);
@@ -755,6 +779,8 @@ void Effect_ShellShard_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
+/* One ink blot of the pump shot (Item_PumpShot.cpp, FXMODEL_INK_*): flung
+ * out to the left or right as seen from the camera, then falling. */
 void Effect_InkSplat_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {

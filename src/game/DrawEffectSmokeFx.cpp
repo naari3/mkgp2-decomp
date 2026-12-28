@@ -87,6 +87,9 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
 
 void Effect_HeartChild_Update(DrawEffect *effect);
 
+/* The surprise ball's burst (Item_Explosion.cpp): two flashes, a circle
+ * and a sphere (FXMODEL_SURPRISEBALL_*) growing and fading on their own
+ * timings. */
 void Effect_SurpriseBall_Update(DrawEffect *self) {
     Vec delta;
     int i;
@@ -135,6 +138,8 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
     }
 }
 
+/* A ring of stars (FXMODEL_STAR1) turning round the harisenbon's victim
+ * (ItemObject_Harisenbon.cpp) until finished. */
 void Effect_StarRing_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
@@ -177,6 +182,8 @@ void Effect_StarRing_Update(DrawEffect *effect) {
     }
 }
 
+/* Wario's gas (FXMODEL_WARIO_GAS) behind and above the kart, once through
+ * its animation at half speed. */
 void Effect_WarioGas_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
@@ -207,6 +214,8 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
+/* The heart item's hearts (HeartCompoundItem.cpp): spawns the hearts and
+ * lets them go to the driver when finished. */
 void Effect_HeartCompound_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
@@ -244,6 +253,8 @@ void Effect_HeartCompound_Update(DrawEffect *effect) {
     }
 }
 
+/* One heart (FXMODEL_HEART): waits until finished, then drifts up, grows
+ * and fades, moving with the kart. */
 void Effect_HeartChild_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
@@ -338,7 +349,7 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
     }
 }
 
-/* Effect_Heart_Update (0x800C3CC8): a heart (resource 0x49 [heart.dat]) orbiting the
+/* Effect_Heart_Update (0x800C3CC8): a heart (FXMODEL_HEART) orbiting the
  * kart at radius 8. It fades in while its timer runs and fades out after. */
 
 /* Spawned by HeartCompoundItem.cpp. */
@@ -449,6 +460,8 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
     }
 }
 
+/* Moves the enraku smoke cloud (ItemObject_Enraku.cpp) to pos facing dir
+ * and shows its live puffs at alpha. */
 void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha) {
     Vec anchor;
     Vec d;
@@ -498,7 +511,7 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
     }
 }
 
-/* Effect_Kira2_Tick (0x800C34F8): pulsing sparkle (resource 0x7F
+/* Effect_Kira2_Tick (0x800C34F8): pulsing sparkle (FXMODEL_KIRA2
  * [eff_kira2.dat]). It waits a random 0..119 frames hidden, then plays one 36-frame
  * pulse (scale 1 + sin over a full turn) while spinning in a random
  * direction, and goes back to waiting. */
@@ -562,7 +575,7 @@ void Effect_Kira2_Tick(DrawEffect *self) {
 }
 
 /* Effect_OilPool_Tick (0x800C3124): a ground-aligned oil pool
- * (resource 0x4E [oil_base.dat]). It pops in with a sine overshoot, re-aligns to the
+ * (FXMODEL_OIL_BASE). It pops in with a sine overshoot, re-aligns to the
  * ground slope whenever it moves, and shrinks or fades on finish. */
 
 void Effect_OilPool_Tick(DrawEffect *self) {
@@ -653,7 +666,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_RakugakiInk_Tick (0x800C2F48): resource 0x82 [it_j_00_rakugaki_pen_ink.dat] puff left
+/* Effect_RakugakiInk_Tick (0x800C2F48): FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left
  * where a field item drops. Grows to 2x while drifting down, holds for 120
  * frames, then fades out. */
 
@@ -696,6 +709,8 @@ void Effect_RakugakiInk_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* The kakukaku tyre's smoke and glow (FXMODEL_KAKUKAKU_SMOKE / _GLOW) at
+ * one rear wheel, hidden until the owner places them. */
 void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;

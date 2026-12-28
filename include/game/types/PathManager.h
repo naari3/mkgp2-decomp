@@ -8,12 +8,15 @@
 #include "game/types/PathEntry.h"
 
 struct clCarObject;
+/* Karts a path manager follows. */
+enum { PATH_KARTS = 8 };
+
 typedef struct PathManager PathManager;
 struct PathManager {
     /* 0x000 */ PathCursor cursor;
-    /* 0x010 */ PathEntry entries[8];
+    /* 0x010 */ PathEntry entries[PATH_KARTS];
     /* 0x4D0 */ int bonusLap;  /* laps that already gave the timer bonus (PathManager::UpdateAll) */
-    /* 0x4D4 */ unsigned char active[8];
+    /* 0x4D4 */ unsigned char active[PATH_KARTS];
     /* 0x4DC */ unsigned char pad_4DC[0x4E8 - 0x4DC];
     PathManager(Waypoint *path, clCarObject *car, struct KartDriver *driver, float *x, float *y, float *z);
     ~PathManager();

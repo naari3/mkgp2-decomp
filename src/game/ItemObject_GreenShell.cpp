@@ -438,6 +438,8 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
     GreenShell_Spin(self, w);
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -453,6 +455,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

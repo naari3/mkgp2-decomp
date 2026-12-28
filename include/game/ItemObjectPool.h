@@ -15,8 +15,8 @@ static inline ItemObject *ItemPool_Alloc(void)
     int cursor = g_itemPoolCursor;
     int i;
 
-    for (i = 0; i < 256; i++) {
-        int index = (cursor + 1) % 256;
+    for (i = 0; i < ITEM_OBJECT_SLOTS; i++) {
+        int index = (cursor + 1) % ITEM_OBJECT_SLOTS;
         if (g_itemObjectManager.slots[index].inUse == 0) {
             ItemObject *item = &g_itemObjectManager.slots[index];
 

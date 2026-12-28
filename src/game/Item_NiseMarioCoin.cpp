@@ -236,6 +236,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

@@ -498,6 +498,8 @@ public:
     virtual ~clHidaka_test99();
 };
 
+/* The 2D state of SpriteHandle_Begin2D (640x480 orthographic, no depth
+ * test) for the scenes that draw quads by hand. */
 static inline void DbgScene_Setup2D() {
     float proj[4][4];
     float view[3][4];
@@ -539,6 +541,8 @@ static inline void Particle_Reset(Particle *e, AnimEntry *anim) {
     e->anim.Reset(anim);
 }
 
+/* Takes a free g_dbgParticles entry playing anim; returns its handle
+ * (index + 1) or 0. */
 static inline int Particle_Spawn(AnimEntry *anim) {
     Particle *e;
     int i;
@@ -571,6 +575,8 @@ static inline void Particle_SetState(int h, char state) {
     }
 }
 
+/* Steps every particle's animation, makes its sprite handle once it has a
+ * resource id and frees the ones in state 2 whose animation ended. */
 static inline void Particle_UpdatePool() {
     int i;
     for (i = 0; i < 500; i++) {
@@ -622,6 +628,8 @@ static inline void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
     Vec2_RotateY(v, v, self->yaw);
 }
 
+/* Turns the Map Viewer camera by the held yaw and pitch amounts (degrees
+ * per frame); returns whether it moved. */
 static inline int TurnYawPitch(clHidaka_test02 *self) {
     int changed = 0;
 
@@ -757,6 +765,9 @@ extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
     }
 }
 
+/* "00:Spr Viewer": steps through the sprite resource ids (with button 4 / 2,
+ * to the next or previous g_sprMng2TestResStops entry) and shows the
+ * current one in the middle of the screen. */
 unsigned char clHidaka_test00::Update() {
     InputPlayer *pad = Pad0();
     int prev;
@@ -819,6 +830,7 @@ clHidaka_test00::~clHidaka_test00() {
     SpriteHandle_ResetAll();
 }
 
+/* "01:SprMng2 Test": shows the prize and laurel sprites side by side. */
 unsigned char clHidaka_test01::Update() {
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
@@ -1220,6 +1232,7 @@ void clHidaka_test02::UpdateCamera() {
     }
 }
 
+/* Draws the Map Viewer's course with the item boxes and the target marker. */
 void clHidaka_test02::Draw() {
     if (scene != 0 && env != 0 && scene->Ready()) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
@@ -1240,6 +1253,7 @@ void clHidaka_test02::Draw() {
     }
 }
 
+/* Frees the course and every manager the Map Viewer started. */
 clHidaka_test02::~clHidaka_test02() {
     if (env != 0) {
         delete env;
@@ -1263,6 +1277,8 @@ unsigned char clHidaka_test03::Update() {
     return Pad0()->IsPressed(0x400) == 1;
 }
 
+/* "03:TPL Test": a white screen and textured quads drawn straight
+ * from palettes. */
 void clHidaka_test03::Draw() {
     float pos[4][2];
     float uv[4][2];
@@ -1418,6 +1434,9 @@ void clHidaka_test07::Draw() {
 
 clHidaka_test07::~clHidaka_test07() {}
 
+/* "08:Atr Test": picks one of the attract pages (the movie cuts, the logos,
+ * the NAM-CAM pages, the play demos, how to play) and plays it with
+ * clCSSceneAttract. */
 unsigned char clHidaka_test08::Update() {
     InputPlayer *pad = Pad0();
 
@@ -1472,6 +1491,7 @@ clHidaka_test08::~clHidaka_test08() {
     }
 }
 
+/* "09:Flash": plays the four sprite animations. */
 unsigned char clHidaka_test09::Update() {
     int i;
 
@@ -1509,6 +1529,8 @@ void clHidaka_test10::Draw() {}
 
 clHidaka_test10::~clHidaka_test10() {}
 
+/* "11:Ttl Test": the title animation, with the g_scrollListEntries sprites
+ * while button 1 is held. */
 unsigned char clHidaka_test11::Update() {
     InputPlayer *pad;
     int i;
@@ -1543,6 +1565,8 @@ void clHidaka_test11::Draw() {
 
 clHidaka_test11::~clHidaka_test11() {}
 
+/* "12:Prz Test": the prize wreath with the prize model (flags bit 0) or an
+ * item icon (bit 1). */
 unsigned char clHidaka_test12::Update() {
     if (Pad0()->IsPressed(1) == 1) {
         return 1;
@@ -1689,6 +1713,9 @@ extern "C" clJobRunner *clHidaka_Create()
     return new clHidaka;
 }
 
+/* The debug menu: buttons 0x40 / 0x80 move the cursor back / forward over
+ * g_dbgSceneEntries, button 1 starts that scene, 0x400 leaves; while a scene
+ * runs it is updated until it returns 1. */
 int clHidaka::Update() {
     if (scene == 0) {
         InputPlayer *pad = Pad0();

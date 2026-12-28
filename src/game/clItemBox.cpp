@@ -222,7 +222,7 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     float rz;
 
     this->active = 1;
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < DEBRIS_PIECES; i++) {
         BoxParticle &particle = this->particles[i];
         particle.x = pos->x;
         particle.y = pos->y;
@@ -247,7 +247,7 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
 }
 
 /* clItemBox::TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
- * the debris step (state 2) and burst all 15 debris pieces out of the box:
+ * the debris step (state 2) and burst all DEBRIS_PIECES debris pieces out of the box:
  * each flies in a random direction (flipped to the hit's side), biased by
  * 1.5x the hit direction, with a random scale and spin. */
 void clItemBox::TransitionToDebris(float hx, float hy, float hz) {
@@ -340,7 +340,7 @@ inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
     bz = 1.5f * dz;
     by = 1.5f * dy;
     bx = 1.5f * dx;
-    for (i = 0; i < 15; ++i) {
+    for (i = 0; i < DEBRIS_PIECES; ++i) {
         BoxParticle &p = this->particles[i];
         p.x = pos.x;
         p.y = pos.y;
@@ -395,7 +395,7 @@ extern "C" int ItemBoxDebris_Draw(DebrisBurst *self)
     if (self->active == 0) {
         return 0;
     }
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < DEBRIS_PIECES; i++) {
         ItemBoxDebris_DrawParticle(&self->particles[i]);
     }
     return 1;

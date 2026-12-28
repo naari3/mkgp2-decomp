@@ -46,7 +46,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         self->sprite.SetAnim(3, 0.0f);
         self->sprite.flags = 4;
         self->sprite.animated = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TRIPLE_ITEMS; i++) {
             sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR, 0xFF);
             if (sub->items[i] != 0) {
                 sub->items[i]->common.owner = sub->owner;
@@ -73,7 +73,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
     case ITEM_STATE_REACT:
         break;
     case ITEM_STATE_DONE:
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 ItemObject_FreeToPool(sub->items[i]);
             }
@@ -83,7 +83,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
         return;
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < TRIPLE_ITEMS; i++) {
         if (sub->items[i] != 0) {
             sub->items[i]->sprite.TickAnim();
         }
@@ -98,7 +98,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.alpha = 0.0f;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.SetMatrixSourceEnabled(1);
                 if (i != 0) {
@@ -113,7 +113,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         self->sprite.TickAnim();
         self->sprite.animated = 0;
         Item_HideInFirstPerson(self, sub->driver);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 JointByName_GetMatrix(sub->items[i]->sprite.matrix, &self->sprite,
                                               g_bananaTrainJointNames[i]);
@@ -126,7 +126,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         case 1:
             sub->launch = 0;
             self->rotation.y = Vec3_ToYaw(&sub->launchDir);
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < TRIPLE_ITEMS; i++) {
                 if (sub->items[i] != 0) {
                     sub->items[i]->sprite.SetMatrixSourceEnabled(0);
                     sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 0);
@@ -167,7 +167,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 ItemTracker_AcquireLock(sub->items[i]);
                 ItemTracker_SetTrackPhase(sub->items[i], 1);
@@ -185,7 +185,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
 
     Item_HideInFirstPerson(self, sub->driver);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < TRIPLE_ITEMS; i++) {
         if (sub->items[i] == 0) {
             continue;
         }
@@ -201,7 +201,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             }
             sub->hitKart = ItemTracker_GetTargetKart(sub->items[i]);
             ItemHit_Dispatch(sub->items[i], 0, 0, 0);
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
                     n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
                     if (n != 0) {
@@ -236,7 +236,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         }
 
         if (sub->items[i]->hitState == ITEMHIT_HIT) {
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
                     if ((signed char)sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
                         n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
@@ -305,7 +305,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     }
 
     if (sub->timers[0] == 0) {
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < TRIPLE_ITEMS; j++) {
             if (sub->items[j] != 0) {
                 if (!Kart_IsFirstPersonViewer(sub->driver)) {
                     n = ItemObject_AllocFromPool(BananaTrainScatter_Update);

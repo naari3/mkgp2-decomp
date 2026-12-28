@@ -14,19 +14,20 @@
 #include "game/types/operator_new.h"
 
 extern "C" {
-AnimState *g_animStatePool[32];
+enum { ANIM_STATE_SLOTS = 32 };
+AnimState *g_animStatePool[ANIM_STATE_SLOTS];
 }
 
 void AnimStatePool_ZeroInit() {
     int i;
 
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < ANIM_STATE_SLOTS; i++) {
         g_animStatePool[i] = 0;
     }
 }
 
 void AnimStatePool_FreeAll() {
-    for (int i = 0; i < 32; ++i) {
+    for (int i = 0; i < ANIM_STATE_SLOTS; ++i) {
         if (g_animStatePool[i] != 0) {
             delete g_animStatePool[i];
             g_animStatePool[i] = 0;
@@ -35,7 +36,7 @@ void AnimStatePool_FreeAll() {
 }
 
 AnimState *AnimStatePool_Alloc(AnimEntry *entries) {
-    for (int i = 0; i < 32; ++i) {
+    for (int i = 0; i < ANIM_STATE_SLOTS; ++i) {
         if (g_animStatePool[i] == 0) {
             g_animStatePool[i] = new AnimState(entries);
             return g_animStatePool[i];
@@ -46,7 +47,7 @@ AnimState *AnimStatePool_Alloc(AnimEntry *entries) {
 
 void AnimStatePool_Free(void *state) {
     int i;
-    for (i = 0; i < 32; ++i) {
+    for (i = 0; i < ANIM_STATE_SLOTS; ++i) {
         if (g_animStatePool[i] == state) {
             delete g_animStatePool[i];
             g_animStatePool[i] = 0;
@@ -322,7 +323,7 @@ int AnimState::Step() {
                 }
             }
             k++;
-            /* Keep address arithmetic in the stream'this 32-bit address domain. */
+            /* Keep address arithmetic in the stream's 32-bit address domain. */
             e = (AnimEntry *)((unsigned int)this->entries + k * sizeof(AnimEntry));
         }
     }

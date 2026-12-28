@@ -33,7 +33,7 @@ BuiltinLightDesc g_sceneDefaultLightDesc = {
 
 static inline void LoadSeparateLights(LObjList *self) {
     int i;
-    for (i = 0; i < 8; ++i) {
+    for (i = 0; i < LOBJ_LIST_LIGHTS; ++i) {
         BuiltinSceneLight *entry = self->scene->lights[i];
         if (!entry) {
             break;
@@ -69,7 +69,7 @@ static inline void LoadSceneLights(LObjList *self, unsigned char chainLights) {
 LObjList::LObjList(const char* path, unsigned char chainLights) {
     int i;
     archive = 0;
-    for (i = 0; i < 8; ++i) lights[i] = 0;
+    for (i = 0; i < LOBJ_LIST_LIGHTS; ++i) lights[i] = 0;
     archive = FileLoader_Open(path);
     if (archive) {
         scene = (BuiltinSceneDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
@@ -79,7 +79,7 @@ LObjList::LObjList(const char* path, unsigned char chainLights) {
 
 LObjList::~LObjList() {
     if (archive) {
-        for (int i = 0; i < 8; ++i) {
+        for (int i = 0; i < LOBJ_LIST_LIGHTS; ++i) {
             if (lights[i]) {
                 HSD_LObjRemoveAll(lights[i]);
             }
@@ -97,7 +97,7 @@ int LObjList::ApplyForCObj() {
         return 0;
     }
     HSD_LObjDeleteCurrentAll(0);
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < LOBJ_LIST_LIGHTS; ++i) {
         if (this->lights[i]) {
             HSD_LObjAddCurrent(this->lights[i]);
         }

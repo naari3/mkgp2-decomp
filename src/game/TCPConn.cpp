@@ -13,7 +13,8 @@ const char *g_pcbConnStateNames[12] = {
     "CUTTING", "CLOSE  ", "OPEN   ", "BIND   ", "LISTEN ", "ACCEPT ",
     "ACTIVE ", "CONNECT", "C->WAIT", "WAIT   ", "OVER   ", 0
 };
-MediaBuffer g_mediaBuffers[6];
+enum { MEDIA_BUFFERS = 6 };
+MediaBuffer g_mediaBuffers[MEDIA_BUFFERS];
 int g_channelAddrRanges[4][2]; /* start, end */
 int g_globalTimer;
 
@@ -28,7 +29,7 @@ void TCPConn_InitBuffers() {
     int skip;
     int j;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < MEDIA_BUFFERS; i++) {
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = new char[0xA000];
     }
@@ -50,7 +51,7 @@ void TCPConn_InitBuffers() {
 void FreeMediaBuffers() {
     int i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < MEDIA_BUFFERS; i++) {
         delete[] g_mediaBuffers[i].data;
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = 0;
@@ -75,7 +76,7 @@ extern "C" void *TCPConn_AllocTxBuffer(int *out_size)
     MediaBuffer *buf = g_mediaBuffers;
     int i;
 
-    for (i = 0; i < 6; buf++, i++) {
+    for (i = 0; i < MEDIA_BUFFERS; buf++, i++) {
         if (buf->busy == 0 && buf->data != 0) {
             g_mediaBuffers[i].busy = 1;
             if (out_size) {
@@ -93,7 +94,7 @@ extern "C" void *TCPConn_AllocTxBuffer(int *out_size)
 
 int TCPConn_FreeTxBuffer(void *buffer) {
     int i;
-    for (i = 0; i < 6; ++i) {
+    for (i = 0; i < MEDIA_BUFFERS; ++i) {
         if (g_mediaBuffers[i].data == buffer) {
             g_mediaBuffers[i].busy = 0;
             return 1;
