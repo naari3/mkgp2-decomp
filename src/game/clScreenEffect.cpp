@@ -127,7 +127,6 @@ static inline void ScreenVertexFormat(bool textured) {
 static inline void RestoreScreenChannel() {
     GXSetChanCtrl(GX_COLOR0A0, GX_ENABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
 }
-extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle);
 
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *);
 
@@ -278,21 +277,20 @@ int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alph
 /* The roulette model in front of the course camera, coming from 1000 to
  * 500 units away and fading in with fade, turned by angle; then a cyan
  * quad over the screen. */
-extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle)
-{
+void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
     MtxPtr matrix = GetCourseScene3D()->GetInvViewMatrix();
     Vec position;
     position.x = 0.0f;
     position.y = 0.0f;
     position.z = -500.0f * fade + (-1000.0f) * (1.0f - fade);
     PSMTXMultVec(matrix, &position, &position);
-    self->holder.object->SetJObjPositionXYZ(position.x, position.y, position.z);
-    self->holder.object->SetJObjScaleXYZ(40.0f, 40.0f, 40.0f);
-    self->holder.object->SetColorRGBA(0, fade, fade, fade, fade);
-    self->holder.object->TranslateAndMul(0.0f, angle, 0);
-    self->holder.object->RenderJObjTree(7);
+    holder.object->SetJObjPositionXYZ(position.x, position.y, position.z);
+    holder.object->SetJObjScaleXYZ(40.0f, 40.0f, 40.0f);
+    holder.object->SetColorRGBA(0, fade, fade, fade, fade);
+    holder.object->TranslateAndMul(0.0f, angle, 0);
+    holder.object->RenderJObjTree(7);
     float c;
-    float alpha = 0.8f * self->fade;
+    float alpha = 0.8f * this->fade;
     GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
     GXSetZCompLoc(GX_FALSE);
     GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
@@ -318,7 +316,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *self)
 {
     if (self->remaining <= 0.0f) return;
-    TransitionEffect_DrawCarRouletteAndQuad(self, self->fade, self->speed);
+    self->DrawCarAndQuad(self->fade, self->speed);
     if (self->active != 1) return;
     GXSetZMode(GX_DISABLE, GX_NEVER, GX_DISABLE);
     GXSetZCompLoc(GX_FALSE);
