@@ -95,18 +95,18 @@ inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y,
     }
 }
 
-static inline void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
+static void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
     int i;
     for (i = 0; i < 3; i++) {
         Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + RES_GFONT64_DIGIT_0, 0);
     }
 }
 
-static inline int Item_IsSpecial(int id) {
+static int Item_IsSpecial(int id) {
     return id >= 0x9f;
 }
 
-static inline unsigned int Item_NameSprite(int n) {
+static unsigned int Item_NameSprite(int n) {
     int r;
     if (n < 0) {
         r = -1;
@@ -128,7 +128,7 @@ clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 }
 
 /* A count's hundreds, tens and ones. */
-static inline void SplitDigits3(signed char *digits, const unsigned short &count) {
+static void SplitDigits3(signed char *digits, const unsigned short &count) {
     digits[0] = (int)count / 100;
     digits[1] = ((int)count - digits[0] * 100) / 10;
     digits[2] = (int)count - digits[0] * 100 - digits[1] * 10;
