@@ -35,7 +35,7 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - Check the whole DOL at the end, not only `.text`: an extab difference does
   not show in a function diff (clCGameKP, 12-23).
 
-## Who is on what (2026-12-27)
+## Who is on what (2026-12-27; 12-28 evening below the table)
 
 | Piece | Who |
 | --- | --- |
@@ -44,6 +44,13 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 | The same for 0x801D0000 and up (not the card units); the parked items of this file | n3 lane 3 |
 | Fakematch marks, extab order, function pragmas, inline emission order; `ChoicePanel` | n3 fable thread |
 | Anything else in the table below | free: say on the board (`tools/agent_board.py`) which row you take |
+
+12-28 evening: lane 1 has the libraries outside src/game (sysdolphin first; not
+src/triforce, amsock, acsocket, SoundChannels) and the parked items of this
+file on the naming and declaration side; the fable thread the order, pool,
+mark and compiler-version items; lane 2 the units that rely on the
+post-compile rewrites ("Object rewrites after the compiler"); lane 3
+src/triforce and the AM socket libraries.
 
 ## Do not touch without asking on the board
 
