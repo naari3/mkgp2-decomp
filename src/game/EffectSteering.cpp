@@ -312,29 +312,29 @@ inline unsigned char clEffectSteering::InitStandard(ESInputMode mode,
     counter.Restart((int)(60.0f * duration));
     switch (inputMode) {
     case ESINPUT_LOCK:
-        input = lock.p;
+        input = lock.get();
         break;
     case ESINPUT_VIBRATE:
     case ESINPUT_VIBRATE_UNTIMED:
-        input = vibrate.p;
+        input = vibrate.get();
         break;
     case ESINPUT_VISCOSITY:
-        input = viscosity.p;
+        input = viscosity.get();
         break;
     case ESINPUT_SPLIT:
-        input = split.p;
+        input = split.get();
         break;
     case ESINPUT_SHAKE:
-        input = shake.p;
+        input = shake.get();
         break;
     case ESINPUT_INPUT_VISCOSITY:
-        input = inputViscosity.p;
+        input = inputViscosity.get();
         break;
     case ESINPUT_SCALE:
-        input = scale.p;
+        input = scale.get();
         break;
     case ESINPUT_DELAY:
-        input = delay.p;
+        input = delay.get();
         break;
     default:
         DebugPrintf("clEffectSteering::initStandard type err\n");
@@ -350,7 +350,7 @@ int clEffectSteering::InitForLock(float duration, float value) {
     if (!InitStandard(ESINPUT_LOCK, duration)) {
         return 0;
     }
-    input = this->lock.p;
+    input = this->lock.get();
     input->Reset();
     input->offset = value;
     return 1;
@@ -362,7 +362,7 @@ int clEffectSteering::InitForVibrate(float duration, float value, float input_du
     if (!InitStandard(ESINPUT_VIBRATE, duration)) {
         return 0;
     }
-    input = this->vibrate.p;
+    input = this->vibrate.get();
     input->Reset();
     input->amp = value;
     input->frames = (int)(60.0f * input_duration);
@@ -377,7 +377,7 @@ int clEffectSteering::InitForVibrate_Untimed(float duration, float value) {
     if (!InitStandard(ESINPUT_VIBRATE_UNTIMED, duration)) {
         return 0;
     }
-    input = this->vibrate.p;
+    input = this->vibrate.get();
     input->Reset();
     input->amp = value;
     input->counter.Restart(10000);
@@ -397,7 +397,7 @@ int clEffectSteering::InitForViscosity(float duration, float value, float lo, fl
     if (!InitStandard(ESINPUT_VISCOSITY, duration)) {
         return 0;
     }
-    input = this->viscosity.p;
+    input = this->viscosity.get();
     input->value = value;
     input->hi = hi;
     input->lo = lo;
@@ -407,7 +407,7 @@ int clEffectSteering::InitForViscosity(float duration, float value, float lo, fl
 }
 
 void clEffectSteering::SetInputViscosityTarget(float value) {
-    this->inputViscosity.p->target = value;
+    this->inputViscosity->target = value;
 }
 
 /* The steering in value steps a side, with a jolt at each new step (force
@@ -417,7 +417,7 @@ int clEffectSteering::InitForSplit(int value, float duration) {
     if (!InitStandard(ESINPUT_SPLIT, duration)) {
         return 0;
     }
-    input = this->split.p;
+    input = this->split.get();
     input->Reset();
     input->steps = value;
     input->owner->SetForce(0.7f);
@@ -432,7 +432,7 @@ int clEffectSteering::InitForShake(float duration, float value, float cycle, flo
     if (!InitStandard(ESINPUT_SHAKE, duration)) {
         return 0;
     }
-    shake = this->shake.p;
+    shake = this->shake.get();
     shake->Reset();
     shake->amp = value;
     shake->out = final_value;
@@ -446,7 +446,7 @@ int clEffectSteering::InitForScale(float duration, float value) {
     if (!InitStandard(ESINPUT_SCALE, duration)) {
         return 0;
     }
-    this->scale.p->scale = value;
+    this->scale->scale = value;
     return 1;
 }
 
@@ -456,7 +456,7 @@ int clEffectSteering::InitForDelay(int sample_count, float duration) {
     if (!InitStandard(ESINPUT_DELAY, duration)) {
         return 0;
     }
-    input = this->delay.p;
+    input = this->delay.get();
     input->sampleCount = sample_count;
     if (input->sampleCount >= 13) {
         input->sampleCount = 12;
