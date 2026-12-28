@@ -655,7 +655,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self) {
+void DrawEffect_Cb_RallyXSmokeSpawner_4Wheel(DrawEffect *self) {
     int i;
 
     for (i = 0; i < 4; i++) {
