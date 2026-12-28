@@ -463,9 +463,15 @@ enum FlowSprite {
     RES_CARDINFO_CHALLENGE = 0x15DB,   /* "チャレンジ" */
     RES_CARDINFO_DIGIT_0 = 0x15A6,     /* the large digits 0, 1, 2 .. */
     RES_CARDINFO_LOSSES = 0x15B0,      /* "敗" */
-    RES_SYSFONT_DIGIT_0 = 0x1ECF,      /* the system font's "0"; "1" and "2" follow two apart */
-    RES_SYSFONT_DIGIT_1 = 0x1ED1,
-    RES_SYSFONT_DIGIT_2 = 0x1ED3,
+    RES_SYSFONT_DIGIT_0 = 0x1ECF,      /* the system font's "0"; digit n is RES_SYSFONT_DIGIT_0 + 2 * n.
+                                        * Animations use them as keys for their text slots. */
+    RES_VS_INFO_PANEL = 0x1AF0,        /* tpl2_JP_sp_VSinfo.tpl: the red player plate */
+    RES_VS_INFO_BAR_1 = 0x1AF4,        /* the cabinet-1 bar */
+    RES_VS_INFO_YOU_1 = 0x1AFD,        /* "YOU" for cabinet 1; the others follow */
+    RES_ITEMINFO_RED_LINE = 0x17AE,    /* tpl2_JP_sp_ITEMinfo.tpl: thin red line */
+    RES_BGIMG_MH_5A = 0xA9C, /* tpl2_BGimg_MH_5a.tpl: left part of a course backdrop */
+    RES_BGIMG_MH_5B = 0xA9D,           /* tpl2_BGimg_MH_5b.tpl: its right part */
+    RES_NAMCAM_PHOTO_0 = 0x2B00,       /* the name-camera photo of cabinet 1; the others follow */
     RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
     RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
     RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */

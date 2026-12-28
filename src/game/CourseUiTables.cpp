@@ -28,7 +28,7 @@ const float g_courseRecordCursorX[17] = { 450.0f, 420.0f, 376.0f, 460.0f, 430.0f
 
 /* The two halves (512 and 128 pixels wide) of the course's background picture
  * (tpl2_BGimg_*_Na/b), which the please-wait and time attack result screens
- * put in place of images 0xA9C/0xA9D. */
+ * put in place of images RES_BGIMG_MH_5A/5B. */
 short Course_GetBgImage(int cup, int round, int half) {
     if (half == 0) {
         return g_courseBgImages[cup][round][0];

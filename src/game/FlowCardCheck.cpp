@@ -1207,14 +1207,14 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     /* The win count: the animation's three digit slots (keyed by digit
      * images 0..2) are first moved to keys of their own, the system font's digits 0..2,
      * so that setting one digit cannot hit another slot by its key. */
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, RES_SYSFONT_DIGIT_2);
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, RES_SYSFONT_DIGIT_1);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, RES_SYSFONT_DIGIT_0 + 4);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, RES_SYSFONT_DIGIT_0 + 2);
     grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0, RES_SYSFONT_DIGIT_0);
     short d;
     d = pd->wins < 100 ? RES_BLANK : pd->wins / 100 % 10 + RES_WINS_DIGIT_0;
-    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_2, d);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 4, d);
     d = pd->wins < 10 ? RES_BLANK : pd->wins / 10 % 10 + RES_WINS_DIGIT_0;
-    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_1, d);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0 + 2, d);
     grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, pd->wins % 10 + RES_WINS_DIGIT_0);
     grp[1]->SetAnimParamCached(RES_CARDINFO_LOSSES, RES_BLANK);
     grp[1]->SetAnimParamCached(RES_CARDINFO_DIGIT_0 + 2, RES_BLANK);
