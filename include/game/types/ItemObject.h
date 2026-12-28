@@ -158,4 +158,11 @@ enum ItemReboundStep {
     ITEM_REBOUND_FADE = 2
 };
 
+/* The sub steps of an item left on the course: it slides on for 10 frames
+ * (timers[2]), then does its own thing there. */
+enum ItemDroppedSubStep {
+    ITEM_DROPPED_SLIDE = 1,
+    ITEM_DROPPED_SETTLED = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

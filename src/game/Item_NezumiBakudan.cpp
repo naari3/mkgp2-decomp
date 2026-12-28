@@ -145,12 +145,6 @@ static inline void PullToRadius(Vec *p, Vec *c, float d, float r) {
     p->z = c->z + dz;
 }
 
-/* The dropped mouse bomb's sub steps (0 is ITEM_STEP_SETUP). */
-enum NezumiBakudanSubStep {
-    NEZUMI_SLIDE = 1, /* 10 frames sliding on from the drop */
-    NEZUMI_CIRCLE = 2 /* runs in circles, kept within 100 of where it stopped */
-};
-
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;
@@ -169,7 +163,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         w->timers[2] = 10;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case NEZUMI_SLIDE:
+    case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             w->yaw = 0.0f;
             w->wobble = 0.0f;
@@ -178,7 +172,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
             self->subStep++;
         }
         break;
-    case NEZUMI_CIRCLE:
+    case ITEM_DROPPED_SETTLED:
         w->yaw = Angle_Wrap(0.10471973f + w->yaw);
         w->wobble = Angle_Wrap(0.052359864f + w->wobble);
         self->rotation.y = 0.34906578f * sinf(w->wobble) + w->yaw;
@@ -197,7 +191,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), self->subStep == NEZUMI_CIRCLE ? 1 : 0);
+                                ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));

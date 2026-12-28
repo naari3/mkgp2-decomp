@@ -149,12 +149,6 @@ inline float BobItemWork::Bob() {
     return 5.0f + 5.0f * s;
 }
 
-/* The dropped fake coin's sub steps (0 is ITEM_STEP_SETUP). */
-enum NiseCoinSubStep {
-    NISECOIN_SLIDE = 1, /* 10 frames sliding on from the drop */
-    NISECOIN_FLOAT = 2  /* bobbing on the spot */
-};
-
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;
@@ -171,14 +165,14 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         w->phase = 0.0f;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case NISECOIN_SLIDE:
+    case ITEM_DROPPED_SLIDE:
         if (w->timers[2] == 0) {
             self->velocity.x = 0.0f;
             self->velocity.z = 0.0f;
             self->subStep++;
         }
         break;
-    case NISECOIN_FLOAT:
+    case ITEM_DROPPED_SETTLED:
         break;
     }
     self->velocity.y = -1.0f;
@@ -187,7 +181,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     switch (hit) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                ItemAlias_HitRemapLookup(self->kind), self->subStep == NISECOIN_FLOAT ? 1 : 0);
+                                ItemAlias_HitRemapLookup(self->kind), self->subStep == ITEM_DROPPED_SETTLED ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));

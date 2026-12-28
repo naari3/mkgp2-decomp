@@ -92,12 +92,6 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* The dropped bag's sub steps (0 is ITEM_STEP_SETUP). */
-enum BagubagutiSubStep {
-    BAGUBAGUTI_SETTLE = 1, /* 10 frames */
-    BAGUBAGUTI_WALK = 2    /* walks in a turning circle */
-};
-
 /* On the ground for up to 900 frames (counted in the item-hit registry):
  * after 10 frames it walks in a turning circle, turned back when it strays
  * 100 from where it stopped, and reacts to karts and walls. */
@@ -122,7 +116,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         sub->seCh = -1;
         self->subStep++;
         ItemHitRegistry_AddEntry(self);
-    case BAGUBAGUTI_SETTLE:
+    case ITEM_DROPPED_SLIDE:
         if (sub->timers[2] == 0) {
             sub->u14.angle = 0.0f;
             sub->u18.angle = 0.0f;
@@ -131,7 +125,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         }
         break;
-    case BAGUBAGUTI_WALK:
+    case ITEM_DROPPED_SETTLED:
         sub->u14.angle = Angle_Wrap(0.052359864f + sub->u14.angle);
         sub->u18.angle = Angle_Wrap(0.052359864f + sub->u18.angle);
         self->rotation.y = sub->u14.angle;
