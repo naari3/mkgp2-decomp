@@ -13917,6 +13917,25 @@ How it was found, after about 17,000 forms of the loop alone: search the built
 objects for the same instruction pattern with the same register order, and read
 the source of a function that has it.
 
+### `add p,base,off` for some fields, a walked pointer for others (12-28)
+
+In a loop over a struct of parallel arrays (`c->t[i]`, `c->x[i]`), the target
+reads one array through a walked pointer and the others through `base + offset`.
+The source reads the second group through **a const pointer copy**:
+`const ScaleCurve *key = c; ... key->x[i + 1]`. Adding const is a type
+conversion, so the copy is not merged with `c` and gets an induction variable of
+its own; a copy of the same type is merged and changes nothing. Examples:
+ItemObject_Tick_Kind29_LightAttachment, FlameCurve_Segment.
+
+### A loop that matches except for its registers, with a goto after it (12-28)
+
+`hit = 0; goto tested;` chains are an inlined function's returns. Written as a
+function, its locals also get their own register order: TerrainStepper::
+TriangleEdgeTest solved a byte cursor that no declaration order in the caller
+could. Declare each local where it is first needed (`unsigned int edges = ...`
+after the null test) and pass the argument directly (`sample->triangle`), not
+through a local of the caller.
+
 ## Alignment options removed (2026-12-27, fable thread)
 
 - `.comment` holds the linker's per-symbol attributes (alignment, weak,
