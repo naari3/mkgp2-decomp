@@ -18,6 +18,7 @@
 #include "game/types/JointTransform.h"
 #include "game/JObjInline.h"
 #include "game/types/clCamera.h"
+#include "game/JyugemuReverseFlag.h"
 extern "C" {
 unsigned char g_jyugemuReverseFlagEnabled = 1;
 }

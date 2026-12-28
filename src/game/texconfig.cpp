@@ -13,6 +13,7 @@
  *   So the class belongs to this unit as well.
  */
 #include "game/types/clSceneInterface.h"
+#include "game/texconfig.h"
 
 /*
  * ASSUMED, not in the target: something here used the class, which made the

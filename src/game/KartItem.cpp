@@ -8,6 +8,7 @@
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
+#include "game/KartItem.h"
 #include "game/types/RaceContextArray.h"
 #include "game/HomingMarker.h"
 #include "game/types/clCamera.h"

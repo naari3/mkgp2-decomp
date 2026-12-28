@@ -3,6 +3,7 @@
  * GXChannel_PushChannelColors): game-side copies of sysdolphin helpers
  * (HSD_TExpSetReg) and the GXChannel object, 0x8007D11C..0x8007DC08.
  */
+#include "game/extlib.h"
 #include "game/types/GXChannel.h"
 
 #include "game/GXChannelPrivate.h"
