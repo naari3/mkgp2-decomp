@@ -39,6 +39,9 @@ const char *g_lakituCountdownJointNames[6] = {
 int g_vsPeerLap;
 }
 
+/* Loads Lakitu's model above start position `start` (on the ground there,
+ * with the start offsets) and keeps (px, py, pz), his place in front of the
+ * camera; the race is not started yet and the countdown is at 4. */
 LakituStart::LakituStart(const char *desc, int start, float px, float py, float pz) {
     model = 0;
     PSMTXIdentity(matrix);
@@ -85,6 +88,10 @@ inline void LakituStart::HideCountdown() {
     }
 }
 
+/* Lakitu's countdown, 1 while it runs: after the hold frames he flies in
+ * front of the camera facing it; past the release frame the race starts
+ * (or the host sends phase 3); frames 120 / 180 / 240 / 300 light the 3, 2,
+ * 1 and GO lamps with their sounds. */
 unsigned char LakituStart::UpdateCountdown() {
     if (!this->model) {
         return 0;
