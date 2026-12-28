@@ -68,7 +68,7 @@ static inline void Object_DriveAnimAndSkin_Reordered(clNormal3D *obj, float a, f
 `mkgp2-pc port/tools/arg_order_census.py` (declarations against definitions
 in the port's LLVM IR) found five functions the sweep above had missed. Their
 misordered prototypes got the same `Foo_Reordered` wrapper:
-`fn_802090F0`, `InputCmd_PushSample`, `KartMovement_PhysicsStep` (in
+`fn_802090F0`, `InputCmd_PushSample`, `KartMovement_PhysicsStep` (now `KartMovement::PhysicsStep`) (in
 auto_ONKARTHIT_block.c), `CarObject_ApplyInput` (eight units) and
 `CarObject_ApplyDriftBoost` (three units).
 
@@ -91,8 +91,8 @@ port's argument-count census (mkgp2-pc docs/port/arg_count_census.txt) listed
 52 callees; what they were:
 
 - real, fixed with plain C that compiles to the same object:
-  `EnemyRunType1_Init` / `EnemyRunType2_Init` (five constructor arguments
-  forwarded to `EnemyRun_BaseInit`), `KartItem_ForwardToCarMovement_8019a4e0`
+  `EnemyRunType1_Init` (now `clEnemyRunType1::clEnemyRunType1`) / `EnemyRunType2_Init` (now `clEnemyRunType2::clEnemyRunType2`) (five constructor arguments
+  forwarded to `EnemyRun_BaseInit` (now `clEnemyRunInterface::clEnemyRunInterface`)), `KartItem_ForwardToCarMovement_8019a4e0`
   (matrix pointer), `HUD_RegisterOverlay` (third argument to
   `HudManager::CreatePart`), `clEFaceModel::Trigger` (its `arg` goes to
   `clEFacePolyEffect::Start`, declared there as `FaceModelSub::Reset(int)`),
@@ -154,13 +154,13 @@ the same object under MWCC, so no macro was needed:
 |---|---|
 | `CollisionFile_FixupPointers` | its argument (the file base) |
 | `Allocator_Identity_VoidVoid` | its argument |
-| `CourseData_GetDefaultPathKey_Safe` | result of `CourseData_GetDefaultPathKey` |
+| `CourseData_GetDefaultPathKey_Safe` | result of `CourseData_GetDefaultPathKey` (now `clLineManager::GetDefaultPathKey`) |
 | `DrawEffect_SetU32CC` | `self` |
 | `HSD_MemCallback4` | result of the callback (`s32`) |
 | `NamCam_LoadImage` | result of `Asset_LoadAndDecompressByType` |
 | `TCPConn_LogError` | `acGetLastError(socket)` when result is -1, otherwise `result` |
 | `Vtable_CallSlot2` | result of the virtual call |
-| `ModelView_UpdateDone` | result of `runner->m18()` |
+| `ModelView_UpdateDone` (now `clCSSceneAttract::UpdatePage`) | result of `runner->m18()` |
 | `Card_IsCardInReader` | result of `Sci2Card_IsCardInReader` (`unsigned char`; the two callers that declared `int` now declare `unsigned char`) |
 | `fn_801E6594` | result of `IsIdle__15clEnemyItemDeguFv` (`unsigned char`) |
 | `fn_80241C08` | its argument (it is a constructor passed to `__construct_array`) |
@@ -246,7 +246,7 @@ targets reached under differing orders (0 now).
 |---|---|---|
 | `Camera_Create` (`clShadow::clShadow`) | (float far, float near, int width, int height, lobj) | 13. The callers match with any order that has the light after the floats; only (int, int, lobj, float, float) fails in all twelve |
 | `CarObject_Init` | (display, character, float x, float y, float yaw, 6 integers) | 12; three race scenes need it |
-| `TornadoEffect_Ctor` | (int, driver, float, float, int, int, float) | 14; auto_ONKARTHIT_block.c needs it |
+| `TornadoEffect_Ctor` (now `KartVisual::KartVisual`) | (int, driver, float, float, int, int, float) | 14; auto_ONKARTHIT_block.c needs it |
 | `SpriteAnim_Create` | (int id, float x, float y, flag) | 7; clFlowKart_Init.c needs it |
 
 Floats keep their relative order and integers theirs, which is exactly what
@@ -383,7 +383,7 @@ That is byte order, and stays with the port.
 ## Out parameters that receive more than one element
 
 `Math_Segment2DIntersect(float *outT, float *outPos, ...)` writes three floats
-through `outPos` (x, 0, z). `PathManager_UpdateAll` passed the address of a
+through `outPos` (x, 0, z). `PathManager_UpdateAll` (now `PathManager::UpdateAll`) passed the address of a
 single `float u`, so the callee wrote past it; on the console the frame happens
 to have room, on a host the neighbouring local (`finish`) was overwritten. The
 local is now `float u[3]` and is passed as `u`; MWCC lays the frame out the
@@ -451,7 +451,7 @@ A float result that the caller does not expect (or expects and does not get)
 costs nothing on PowerPC; on 32-bit x86 it unbalances the x87 register stack
 and later float loads give NaN. Fixed, all with unchanged objects:
 
-- `fn_8019EA8C` returns float; KartMovement_PhysicsStep.cpp declared it void.
+- `fn_8019EA8C` returns float; KartMovement_PhysicsStep (now `KartMovement::PhysicsStep`).cpp declared it void.
 - `KartEffectFadeTransit_GetActiveValue` returns the timer in r3 (`lwz r3,
   24(r3)`); auto_ONKARTHIT_block.c declared it float, and
   `KartItem_AdvanceAnim3c`, which only passes that result on, was float too
@@ -524,7 +524,7 @@ the two bytes:
 - RankPanel_80144430.cpp: the title label loop (`memcpy(&ch, c, 2)` before).
 
 Not changed, read natively on purpose: fn_801F9014.cpp (card name, already
-unsigned short codes), the name entry in clFlowCard_Update.cpp and the card pack /
+unsigned short codes), the name entry in clFlowCard_Update (now `clFlowCard::Update`).cpp and the card pack /
 unpack code (16-bit codes), and the display-list readers in
 src/game/dlistutil (`*(unsigned short *)(p + 1)`: big-endian asset data, not
 text).
@@ -612,7 +612,7 @@ copied as 16-bit codes on both ends.
 
 ### VS mode string pool (request 48, 2026-11-11)
 
-`sdata_806CEFE0_rodata_80320D9C[247]` in `VSMode_FrameUpdate.c` was text
+`sdata_806CEFE0_rodata_80320D9C[247]` in `VSMode_FrameUpdate (now `clGameBattle::Update`).c` was text
 written as words and had been missed: `tools/port_abi/text_words.py` did not
 look at definitions that start with `__declspec(section "...")`. The tool now
 does, and the pool is `TEXT_WORD`s. A second scan that ignores how a
@@ -627,7 +627,7 @@ reads of the received slot were checked: the rest are byte reads, byte-sized
 bit-fields (`BITFIELDSn`) or the macros above. Three reads take a whole 16- or
 32-bit value from the slot and were left as they are, because they are whole
 numbers and not fields crossing a byte boundary: `short voiceId` at 0x18
-(`sprite/fn_801A1798.c`), `*(int *)(recv + 4)` (`VSMode_FrameUpdate.c`, human
+(`sprite/fn_801A1798.c`), `*(int *)(recv + 4)` (`VSMode_FrameUpdate (now `clGameBattle::Update`).c`, human
 player count) and `GtSync { int f0; int item; }`
 (`CSSceneGetTitle_8014ADB4.cpp`). Two hosts of the same byte order agree on
 them; a host linked to a real cabinet would have to swap them.
@@ -756,7 +756,7 @@ that fills the object through a flat view wrote the wrong place.
 
 The padding is now a member of the base (`unsigned char pad86[2];` and the
 like; nothing changes for MWCC): `PanelItem` (RankPanel_80144430.cpp),
-`FadeObj` (clFlowCard_Update.cpp, anon_8021F088_private.h, anon_8021BC44Types.h),
+`FadeObj` (clFlowCard_Update (now `clFlowCard::Update`).cpp, anon_8021F088_private.h, anon_8021BC44Types.h),
 `clGetCoinLine`, `clFlowCCInterface` (both headers), `SceneRoot163`, `JobTask`
 (types/JobTask.h) and the `SceneBase` copies that end in `done`.
 
@@ -840,7 +840,7 @@ no type to follow.
 `Terrain_GetGroundHeightWithPenetration` writes a three-float normal through
 its third argument when it is not null. `ItemObject_GetGroundTypeAt`
 (`ItemObject_GetGroundTypeAt.c`, and the inline copy in
-`ItemObjectManager_RenderImpl.c`) passes the address of its own third `int`
+`ItemObjectManager_RenderImpl (now `ItemObjectManager::RenderImpl`).c`) passes the address of its own third `int`
 parameter. Under MWCC the other eight bytes land in stack space nothing else
 uses. Under clang on x86 they overwrote the caller's saved ground height
 (item shadows ten times too large and black, item heights NaN).
@@ -852,9 +852,9 @@ Other callers checked by hand: every non-null out-normal / out-position
 argument of `Terrain_GetGroundHeightWithPenetration`, `Terrain_GetGroundHeight`
 and `Terrain_RaycastWall` (and of `ItemObject_RaycastWallStub`) is a
 three-float vector (`KartController_Update.cpp`, `kartmove/fn_8019C15C.cpp`,
-`NokoNoko_Update.c`, `JumpDistanceMode_*.c`, `PhysicsState_WallCollisionCheck.cpp`,
-`AI_CalcRivalAvoidance.cpp`, `RivalRun.c`, `SuikaBallObj_UpdatePhysics.c`,
-`kartmove/KartMovement_CollisionUpdate.cpp`, `ItemHoming.c`, `ItemMotion.c`,
+`NokoNoko_Update (now `NokoNoko::Update`).c`, `JumpDistanceMode_*.c`, `PhysicsState_WallCollisionCheck.cpp`,
+`AI_CalcRivalAvoidance.cpp`, `RivalRun.c`, `SuikaBallObj_UpdatePhysics (now `SuikaBallObj::UpdatePhysics`).c`,
+`kartmove/KartMovement_CollisionUpdate (now `KartMovement::CollisionUpdate`).cpp`, `ItemHoming.c`, `ItemMotion.c`,
 `BombExplosion_UpdateShockwaveVfx.c`). The callers of
 `ItemObject_GetGroundTypeAt` pass 0 or a pointer as the third argument; the
 function never reads it.
@@ -879,7 +879,7 @@ build behave differently from the original were taken out again and are
 carried by mkgp2-pc as patches applied to its copy of these sources:
 
 - the request 43 fix (`float normal[3]` in `ItemObject_GetGroundTypeAt.c` and
-  `ItemObjectManager_RenderImpl.c`); the sources are the original text again
+  `ItemObjectManager_RenderImpl (now `ItemObjectManager::RenderImpl`).c`); the sources are the original text again
   and still write three floats through the address of an `int`;
 - the value for value-less `return;` in non-void functions
   (`ItemHandler_Star.c`, `Item_OrbitAnchorKart.c`, `NokoNoko_CheckHitAndKill.c`,

@@ -38,7 +38,7 @@ When you rewrite a loader, keep the hook line where it is.
 
 Not hooked, on purpose:
 
-- `src/game/clstream/ClStream_FillChunk.c` reads ADPCM sample bytes; there is
+- `src/game/clstream/ClStream_FillChunk (now `ClStream::FillChunk`).c` reads ADPCM sample bytes; there is
   nothing to swap.
 - `src/triforce/amsys.c` reads a firmware image for the media board.
 - `DVDFile_LoadSync`, `FUN_8007dfe4` (`DVDLoad_ReadFileTimed.c`) and
@@ -61,7 +61,7 @@ Roots the game looks up (`HSD_ArchiveGetPublicAddress`):
 
 | symbol | caller | root type there |
 |---|---|---|
-| `scene_data` | `src/game/Scene3D.c` (now `src/game/Scene3D.cpp`), `SceneDrawList.cpp` (`DrawArchive`), `SceneModel_Init.cpp` (`LObjScene`), `Normal3DLoad.c` (`PublicRows`, rows of `AssetRow`: descriptor, joint / material / shape animation lists) | the sysdolphin scene descriptor: pointers to null-ended lists of model sets, cameras, lights and fog |
+| `scene_data` | `src/game/Scene3D.c` (now `src/game/Scene3D.cpp`), `SceneDrawList.cpp` (`DrawArchive`), `SceneModel_Init (now `LObjList::LObjList`).cpp` (`LObjScene`), `Normal3DLoad.c` (`PublicRows`, rows of `AssetRow`: descriptor, joint / material / shape animation lists) | the sysdolphin scene descriptor: pointers to null-ended lists of model sets, cameras, lights and fog |
 | `<name>_joint` and the other per-object names | `src/game/ResolveJointByName.c` and the name tables in the autodata units | a joint descriptor tree |
 
 The on-disc descriptor structs are in the vendored sysdolphin headers,

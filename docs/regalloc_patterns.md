@@ -29,8 +29,8 @@ the function.
   FrameUpdate b2d2c8c2, ClSound_InitSoundSystem 52fc7340.
 - `opt_lifetimes off`: fn_80243C70 faec04c4, acModifyMyIPaddr 13b9e455,
   __dt__11clEFacePolyFv ab1308c7, fn_8020615C 2d1f58a7,
-  clItemBoxManager_Update_Inner 3443a77c.
-- `opt_propagation off`: fn_8021E0FC 52fc7340, AI_CalcVSTargetSpeed hint
+  clItemBoxManager_Update_Inner (now `clItemBoxManager::Update_Inner`) 3443a77c.
+- `opt_propagation off`: fn_8021E0FC 52fc7340, AI_CalcVSTargetSpeed (now `clEnemyThinkBoxVScli::CalcTargetSpeed`) hint
   dc4a7882.
 - `opt_dead_assignments off`: CourseScene_Load hint (docs/gave_up.md).
 
@@ -42,14 +42,14 @@ lines, keep it and work the rest with patterns 2 to 6.
 
 MWCC colors the callee-saved registers partly by declaration order, so moving
 a declaration moves which variable gets r31/r30/... (or f31/f30).
-- CharaSelect_SetupCharacterDisplay 664ab806, fn_801F95A0 (cursor before
+- CharaSelect_SetupCharacterDisplay (now `clFlowChara::SetupCharacterDisplay`) 664ab806, fn_801F95A0 (cursor before
   self) 0050d41c, BackupWriteRecord (hdr before size) 72618d23, MinimapHud
   dtor (cursor before i) c43e2b7a, CoinSystem_Init (i, offset, cursor)
-  6ddad36c, SpeedCurve_UpdateSpeedCap 4b96aa3c, ItemEffect_OnHit 172d1d76,
-  ItemSelectState_Init (clamp declared first, as `long`) fba4ebd7,
+  6ddad36c, SpeedCurve_UpdateSpeedCap (now `SpeedCurve::UpdateSpeedCap`) 4b96aa3c, ItemEffect_OnHit 172d1d76,
+  ItemSelectState_Init (now `ItemSelectState::ItemSelectState`) (clamp declared first, as `long`) fba4ebd7,
   Draw__Q29nsG2DLoad8clSpriteFv f4d48738 (11 floats reordered), fn_8020615C (row offset local
   declared before oy) 2d1f58a7.
-- LakituStart_UpdateCountdown (FPR, 11-09): `const float dy = dir.y;` declared
+- LakituStart_UpdateCountdown (now `LakituStart::UpdateCountdown`) (FPR, 11-09): `const float dy = dir.y;` declared
   BEFORE `const float dx = dir.x;`, and `float height` declared after both
   (it had been at the top of the block). Swapping only dx/dy, or only moving
   height, each still left 2 FPRs swapped; it needed both at once, so sweep the
@@ -74,10 +74,10 @@ Where a value is first read decides its register and its schedule slot.
 - GameBoot_Init: load the cabinet byte before taking the table address
   7fb6aea5.
 - DbgScene04/06 ctors: PaletteSet::NextColor index temp 0a3931c6.
-- clItemBoxManager_UnregisterResponder: named binder2nd predicate local
+- clItemBoxManager_UnregisterResponder (now `clItemBoxManager::UnregisterResponder`): named binder2nd predicate local
   d56e168e.
 - Terrain_GetSlipFactor: one cup-id local shared with the helper ddea2657.
-- JvsInput_PollAndUpdate: per-player pointer taken once 3aac5e5d.
+- JvsInput_PollAndUpdate (now `clInputJAMMA::Poll`): per-player pointer taken once 3aac5e5d.
 - fn_8020615C: row offset as a local 2d1f58a7.
 - ShadowBillboard_LerpMtx4x4: row offset into a local before the call, all
   elements indexed through one int a0a302cd.
@@ -91,7 +91,7 @@ local, or to read one statement earlier or later.
 Strength reduction creates hidden pointer/offset registers. The source shape
 decides how many there are and in which order they get colored.
 - Compute the position from the index instead of a running counter:
-  NameEntry::BuildKeys `x = 0x3C + g*0xBB` d235bdf7, ItemSelectState_Init
+  NameEntry::BuildKeys `x = 0x3C + g*0xBB` d235bdf7, ItemSelectState_Init (now `ItemSelectState::ItemSelectState`)
   `idx = row*11 + col` plus `table[col]` fba4ebd7, PCBCheck_ProcessLinks
   `slot` indexed by i d36e6953.
 - One shared function-scope `int i` for all loops (Effect_KartAuraCompound
@@ -125,7 +125,7 @@ written out (acReadResponse, PowItem).
 
 ## 6. Compiler version (about 6 commits)
 
-- GC/2.6: CharaSelect_SetupCharacterDisplay and G2DSprite_Draw aa88ab45,
+- GC/2.6: CharaSelect_SetupCharacterDisplay (now `clFlowChara::SetupCharacterDisplay`) and G2DSprite_Draw aa88ab45,
   ItemEffect_TornadoLift ee8b2935, ItemEffect_OnHit 172d1d76,
   ItemEffectDamp_TryArm 7fb6aea5. Game C++ near 0x801F..0x8020 is often GC/2.6
   with `-use_lmw_stmw on` (memory note mkgp2-compiler-gc26).
@@ -148,7 +148,7 @@ written out (acReadResponse, PowItem).
 - The call's arguments evaluated right to left as one call (GabyouTripleChild
   3aa37c0d).
 - Float literals instead of `extern const float` (fn_801BD744 591e742d,
-  ItemSelectState_Init fba4ebd7); postprocess_sdata2 maps them back.
+  ItemSelectState_Init (now `ItemSelectState::ItemSelectState`) fba4ebd7); postprocess_sdata2 maps them back.
 - `const` on the pointer or array (ItemEffect_TornadoLift const pose
   ee8b2935).
 
@@ -174,7 +174,7 @@ target's does.
 ## 9. Not register allocation: data ownership and anchors (5 commits)
 
 When the swap comes with an extra `lis/addi` or a missing `addi rX, rBase, 0`,
-the fix is TU data ownership, not source shape: StrPcb_Init .bss 2238dacb,
+the fix is TU data ownership, not source shape: StrPcb_Init (now `StrPcb::StrPcb`) .bss 2238dacb,
 ResultPartY ctor .rodata b663d902, HSD_SetupChannelMode six objects 71c13d3b,
 jobj merge 69cde578, tobj merge 0195f28c.
 
@@ -212,7 +212,7 @@ function in the TU stays 100 (tustat).
 
 ## 12. FPR colours off around a float constant: use the literal (1 commit)
 
-TornadoEffect_Tick (6d98b73): in `x += step; if (x > 1) { x = 1; ... }`, the
+TornadoEffect_Tick (now `KartVisual::Tick`) (6d98b73): in `x += step; if (x > 1) { x = 1; ... }`, the
 max constant took f2 instead of the target's f0 while loaded through
 `extern const float lbl_806D28CC`. Writing `0.016666668f` and `1.0f` as literals
 fixed it. CW can CSE and hoist literal loads freely, but treats an extern const
@@ -282,7 +282,7 @@ object before the loop and passing it through a pointer variable:
     PhysicsCollisionVec *ep = &endpoint;
     for (...) { ...; Terrain_RaycastWall(self + 0x4C, ep, &hit, &n); }
 
-The same shape explains KartMovement_CollisionUpdate (`&contact` in r31):
+The same shape explains KartMovement_CollisionUpdate (now `KartMovement::CollisionUpdate`) (`&contact` in r31):
 applied 11-09, 951 -> 688 diff lines and the target's stmw r19. It did not help for `&rotation` inside the
 inlined `applyYaw`: a pointer local in an inline function gets propagated.
 
@@ -312,7 +312,7 @@ a `bl`, and only for the value that `mr rN, r3` copies out. Several
 variables died at that call (their saved registers are free), and the
 result took a different one of them than the target.
 
-AI_PerKartUpdate and UpdateKart__20clEnemyThinkBoxVSsvrFi (same `ItemList` inline): the inline loads
+AI_PerKartUpdate (now `clEnemyThinkBoxGrandPrix::UpdateKart`) and UpdateKart__20clEnemyThinkBoxVSsvrFi (same `ItemList` inline): the inline loads
 cup/round/mode into r31/r30/r29, calls `AI_GetItemList`, and the target puts
 the result in r30 (round's register). Ours used r29 with
 
@@ -357,7 +357,7 @@ first full run (11-08, 30 TUs) found no other hit, so the shape is rare.
 only the declared type of a local can move it between r0 and r4 or between
 saved registers with the same instructions emitted. fn_801D1684: `int alpha
 = FadeAlpha(...)` -> `unsigned int` (or `long`) gave 99.16 -> 100 (R6 had
-already matched it another way, db6559f). Also ItemSelectState_Init (clamp
+already matched it another way, db6559f). Also ItemSelectState_Init (now `ItemSelectState::ItemSelectState`) (clamp
 as `long`, fba4ebd7). `tools/typesweep.py --tu SRC` tries every same-width
 type for each integer local, greedily, TU-wide no-regression. Partial run
 over the census (11-08, ~20 TUs before wind-down): RankLog DetermineTitle
@@ -375,7 +375,7 @@ numbers in REVERSE declaration order (first declared = highest = coloured
 first within a simplify level); frontend temps `@N` (inline params/locals/
 returns, CSE) come next, higher `@` = lower number; backend temps last, in
 codegen order. Parameters are not movable.
-- Sci2Card_BuildItemGetReceiptLine 394b90b: the diagnosis said "ordinary must
+- Sci2Card_BuildItemGetReceiptLine (now `Sci2Card_BuildItemGetCardFaceLine`) 394b90b: the diagnosis said "ordinary must
   be numbered above the inline temp of `remaining`", impossible for a local vs
   a temp, so `remaining` is computed without the inline (it survives as a
   local) and the solver picks the order (inits become assignments).
@@ -494,7 +494,7 @@ r23/r22. Passing the row by value emits the same registers but loads the
 row before the column. All 168 instructions match when the inline reads
 the column before assigning the row reference.
 
-## 25. Hand-expanded recursion: write the real recursive functions, set the inline depth (BBox_Cull, 11-09)
+## 25. Hand-expanded recursion: write the real recursive functions, set the inline depth (BBox_Cull (now `BBox::Visible`), 11-09)
 
 BBox_HideAll (Hide), BBox_HideEntries (HideList) and BBox_Cull (Visible) were three
 TUs: Hide written as seven hand-nested loops ending in calls to HideList and to
@@ -1006,9 +1006,9 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 
 | Function | TU | from % | Residual | Fix | commit |
 | --- | --- | --- | --- | --- | --- |
-| `PathManager_UpdateAll` | game/PathManager_UpdateAll.c (now `game/PathManager.cpp`) | 99.95 | None: all 13 baseline feedback GPR rows resolved; all instructions, relocations, text size and owned EH/index exact. | H3 accumulator reuse inside distance helper: declare dx,dy,dz and reuse dy for squared-distance/Newton/result instead of separate distance. Nested boundaries preserve pointer scheduling; 100%, text5908/EH8/index12.... | 761816ab |
+| `PathManager_UpdateAll` (now `PathManager::UpdateAll`) | game/PathManager_UpdateAll.c (now `game/PathManager.cpp`) | 99.95 | None: all 13 baseline feedback GPR rows resolved; all instructions, relocations, text size and owned EH/index exact. | H3 accumulator reuse inside distance helper: declare dx,dy,dz and reuse dy for squared-distance/Newton/result instead of separate distance. Nested boundaries preserve pointer scheduling; 100%, text5908/EH8/index12.... | 761816ab |
 | `fn_8015AFCC` | game/Scene_8015AFCC.cpp | 99.93 | Resolved all five first-preload-loop register differences at 8015B320/324/32C/334/338: target r29 versus initial source r28. | Declare the existing function-scope index i before itemId, retaining every expression, loop and call: 100.0%; retained. Plain local declaration ordering fixes r29 without changing other instructions or EH. | 192e1cee |
-| `PlayerData_Construct` | game/PlayerData_Construct.c | 99.92 | Resolved: mileage counter r21 instead of target r19 at 801D7568/7570/75F0/75F4. | 3. Directed declaration order: declare maximum before mileage in that dedicated block; 100%, counter becomes r19 and maximum r18. All other instructions and owned sections remain exact. | 22a15504 |
+| `PlayerData_Construct` (now `PlayerData::Construct`) | game/PlayerData_Construct.c | 99.92 | Resolved: mileage counter r21 instead of target r19 at 801D7568/7570/75F0/75F4. | 3. Directed declaration order: declare maximum before mileage in that dedicated block; 100%, counter becomes r19 and maximum r18. All other instructions and owned sections remain exact. | 22a15504 |
 | `DrawEffect_KartWheel_TripleChildUpdate` | game/DrawEffect_KartWheel_TripleChildUpdate.c | 99.91 | Resolved two FPR operand rows at 0x800C2C88/8C: offset*inverse result f2 rather than target f1 and downstream operand difference. | H2 (same helper approach, accumulator refinement): Reuse helper offset for both intermediate products: offset*=inverseLength; offset=childScale*offset; return factor*offset. 100.0%, 900 B; both EH sections 100%. | 0d0eff15 |
 | `KartShellRibbonDraw` | game/KartShellRibbonDraw.c | 99.91 | Resolved: hoisted half constant f30 / half-width f31 swap plus prelude dims/inverse64 f1/f0 scratch homes (seven initial operand rows). | {"attempt": 6, "family": "inline helper boundary and parameter reuse", "hypothesis": "Inline Ribbon_ScaledHalfWidth(half,width), accumulate the first product into width, and return the second product.", "percent":... | aedc2922 |
 | `Draw__11clMRAirShipFv` | game/objview/clMRAirShip.cpp | 99.89 | Resolved nine operand differences at +0x4EC/+0x4F0/+0x510/+0x52C/+0x534/+0x53C/+0x598/+0x59C/+0x630: final path pointer source r27 versus target r26. | H4 separate function-scope const Path186 *renderPath for final pass, keeping existing p for first two loops: 100.0%, exact 1676-byte text and 8/12-byte EH/index. Retained. | f089a13c |
@@ -1020,7 +1020,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `KartFx_BurnoutChargeTick` | game/KartFxBurnout.cpp | 99.75 | Resolved: owner/charging r29/r30; camera/character r28/r29; child cursor/count r28/r29/r30; camera-distance f0/f1 and character-scale multiply operand order. | Model-guided declaration lifetime/rank: owner before charging ->99.86224. Explicit function-scope camera/cursor/count declarations first probe ->99.82653, revealing flag sharing and cursor/count rank. Final order... | aabe6516 |
 | `Effect_SparkPlain_Update` | game/EffectSparkPlain.cpp | 99.69 | Resolved: target lifetime f4 and pulse f2 versus source lifetime f2 and pulse f4/f3 at 800C5968..800C5980, five instruction rows. | Single compound lifetime * pulse expression with /2.0f half operations after float-rounded sin result: 100%; target lifetime f4, pulse f2, and arithmetic operand order restored. Retained. | a0bee72b |
 | `dtor_801CDC68` | game/PanelCda40.cpp | 99.67 | Sentinel address addi/store used r7 instead of target r0 at 0x801CDC90/0x801CDC98; resolved. | H2: begin() reads head.next directly instead of incrementing end() temporary, shortening sentinel lifetime/CSE web: 100%; retained. | 744056e3 |
-| `DebugOverlay_Dispatch` | game/DebugOverlay_Dispatch.cpp | 99.61 | Case 9 FP accumulator used f30 instead of target f28 across 19 instructions; all other instructions and owned sections were exact. | Give case 9 its own lexical block, accumulator and draw-time local instead of reusing case 1 other/draw variables. Distinct case-local lifetimes restore f28 accumulator and retain f31 drawTime: 100.0%. | 4a374555 |
+| `DebugOverlay_Dispatch` (now `FlowDispatcher::DrawDebugOverlay`) | game/DebugOverlay_Dispatch.cpp | 99.61 | Case 9 FP accumulator used f30 instead of target f28 across 19 instructions; all other instructions and owned sections were exact. | Give case 9 its own lexical block, accumulator and draw-time local instead of reusing case 1 other/draw variables. Distinct case-local lifetimes restore f28 accumulator and retain f31 drawTime: 100.0%. | 4a374555 |
 | `__ct__11clWCYukinkoFv` | game/objview/fn_801987C4.cpp | 99.55 | Resolved all16 GPR operand differences: source resource r28/positions+counter r27 become target resource r27/positions+counter r28. | 2. Declaration/coalescing: declare the reused int i before resource and positions, so the counter/placement coalesced web gets r28 and resource gets r27: 100% text760/EH88/index12/rodata464; retained... | 7f37c8a0 |
 | `fn_80173FA4` | game/ZoneVisibilityUpdate.cpp | 99.49 | Resolved: mask and compiler-generated array byte offset had r28/r29 swapped across five instructions. | Inline Zone::GetMask() const accessor produces a distinct inline-return web: 100% text with exact owned EH/index. | 39062fac |
 | `ServiceMode_UpdateScheduleGate` | game/ServiceMode_UpdateScheduleGate.c | 99.44 | Resolved pure volatile GPR three-cycle: baseline weekday r9 vs target r11, hour-base r10 vs r9, minute-base r11 vs r10; nine operand differences at... | 3. Variable reuse family: cache time->wday in one int day, use it for current-day lookup, then day -= 1 and wrap -1 to 6 for previous-day lookup; 100% text320/extab8/extabindex12; retained. | ba36dd17 |
@@ -1029,7 +1029,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `card_unpack_legacy_dispatch` | game/CardUnpackLegacy.cpp | 99.06 | Resolved: checksum version and usage values had r26/r27 homes reversed; second used-bits result moved through r0, adding 4 bytes. | Direct DebugPrintf argument expressions restore right-to-left call evaluation and compiler temporary lifetimes; 100.0% text, extab, extabindex. | fb43691e |
 | `DrawEffect_TickAndCull` | game/DrawEffect_TickAndCull.c | 98.78 | Resolved: target cursor=r30, counter=r31; baseline cursor=r31, counter=r30. No control-flow, timer-tail or instruction-count mismatch in baseline. | Whole pool loop plus view/count locals in static inline TickDrawEffectPool(), ScopedTimer retained in caller: 100%; exact 344-byte text and owned EH after new symbol bridges. | 441bcd34 |
 | `fn_80221FC4 / ItemWnd::ShowOther` | game/anon_8021F088_nm_80221C94_nm1.cpp | 98.76 | Resolved: case-2 scale/alpha constant CSE hoisted lbl_806DB194 into f4, inserted fmr f1,f4, swapped timer-conversion r0/r4 and FP scratch homes, and removed... | H2: Spell the invariant alpha argument as native literal 1.0f so it is distinct from the externally loaded scale initializer. 100% text/extab/index; retained. Original declaration order restored and remains 100%. | ff34c519 |
-| `SceneModel_Init` | game/SceneModel_Init.cpp | 98.67 | Resolved: chain prev/index/base r6/r4/r5 vs target r4/r5/r6; separate-loop count/output/stride r28/r29/r30 vs target r30/r28/r29 (19 differing register... | C: natural inline light-loading helpers give independent compiler variable scopes. Separate chain/separate helpers fix both register groups but bool return emits +20B (94.45744%). Enclosing LoadSceneLights owns... | e4d5f6b6 |
+| `SceneModel_Init` (now `LObjList::LObjList`) | game/SceneModel_Init.cpp | 98.67 | Resolved: chain prev/index/base r6/r4/r5 vs target r4/r5/r6; separate-loop count/output/stride r28/r29/r30 vs target r30/r28/r29 (19 differing register... | C: natural inline light-loading helpers give independent compiler variable scopes. Separate chain/separate helpers fix both register groups but bool return emits +20B (94.45744%). Enclosing LoadSceneLights owns... | e4d5f6b6 |
 | `fn_802170F0` | game/anon_80216568_row_nm.cpp | 97.63 | None. Source and linked ELF function bytes equal target bytes. | H3, declaration scope: move only the sprite local from loop scope to function scope, keeping H1/H2; 100%, iterator/sprite become target r8/r7 and every instruction matches. | 8c1a9897 |
 
 ### Declaration order (8)
@@ -1041,7 +1041,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `GameTestTopMenu_Page` | game/GameTestTopMenu_Page.cpp | 99.35 | Resolved: extra mr r28,r0 for cabinet-2 table setup; then standard-loop index/selection r30/r31 swap. | 3. Keep standard selection calculation local to its helper: initially unchanged 99.78395%; targeted index-before-selection declaration order for these plain local webs resolves the observed swap: 100%. | ac5be6a6 |
 | `__ct__12clMnBackTaskFi` | game/anon_8020007C_nm1.cpp | 99.29 | Resolved: g_ccClass and model-name lwz instruction order; readonly pointer-element qualification was missing. | {"hypothesis": "H6: declare the .rodata table as const char *const rather than const char *", "percent": 100.0, "result": "Restores g_ccClass load before the name-pointer load without moving the member store; retained."} | 4a39829f |
 | `card_unpack_v1` | game/CardUnpackV1.c | 98.99 | Resolved. Initially 0x800902F8..0x8009031C used r4/r0 for boolean normalization and merged scratch-zero initialization with index r24, omitting li r0,0 (608... | H3 declaration order: on H2 declare u16* cursor before name-loop int i. 100% text612/extab8/index12. Retained. build/w/attempt_3.c and attempt_3.json. | e5223334 |
-| `DbgMenu_Draw` | game/miyazakiconsole/DbgMenu_Draw.cpp | 98.97 | None. Baseline had two extra li r0,0 instructions before buffer-clear stores; each target store uses the initialized column counter instead. | H2: Extract both row/column loops plus line draw into shared inline DrawBorderFrame. Initial text 99.248825%, now only plain row/column local swaps. Declare col before row per allocator model: text/extab/extabindex... | 10f7f8cf |
+| `DbgMenu_Draw` (now `Menu::Draw`) | game/miyazakiconsole/DbgMenu_Draw.cpp | 98.97 | None. Baseline had two extra li r0,0 instructions before buffer-clear stores; each target store uses the initialized column counter instead. | H2: Extract both row/column loops plus line draw into shared inline DrawBorderFrame. Initial text 99.248825%, now only plain row/column local swaps. Declare col before row per allocator model: text/extab/extabindex... | 10f7f8cf |
 | `Update__9clRecDispFv` | game/RaceDigitUpdate.cpp | 98.89 | None. All text instructions and owned data/EH/relocations exact. | H6 reference render helper: ShowHudSprites(DigitHud&, int) inlines loop, recovering all GPR homes. Initial 99.9377% with four FP x/y swap rows. Within this helper, declare x before y while computing y first, then x:... | a33ca3a2 |
 | `StateLines__19clCSSceneCoinMilageFv` | game/anon_8021F088_nm_8021FC4C.cpp | 98.89 | Resolved: total-line table index bias folded into displacement at +0x594/+0x8D4; final unrolled loop counter/line pointer r6/r7 swap at +0x934..+0x9F0. | Declare clGetCoinLine *l before int i outside final loop: restores line pointer r6 and counter r7, 99.7619 -> 100%. | 854e9a5e |
 
@@ -1050,14 +1050,14 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | Function | TU | from % | Residual | Fix | commit |
 | --- | --- | --- | --- | --- | --- |
 | `GabyouItem_Update` | game/GabyouItemUpdate.cpp | 99.88 | Initial: eight operand rows at +0x314/+0x31C/+0x320/+0x32C and +0x3E0/+0x3E8/+0x3EC/+0x3F8, velocity.y f1 versus target f2 and turn f2 versus target f1.... | 3. Float constant representation: use literal -0.1f for gravity and literal 0.087266445f for turn argument. Exact 100% text/data/EH/index, unchanged 1308B. Retained. | 262a1b67 |
-| `ItemObject_CheckKartCollision` | game/ItemObject_CheckKartCollision.c | 99.83 | Initial: fmuls multiplicand operands reversed at 0x800D798C and 0x800D7990 (f4,f1 / f4,f0 instead of f1,f4 / f0,f4). Final: none. | Use literal scaled radii (10.0f * scale) * k and (40.0f * scale) * k: 100%; standard sdata2 postprocess maps literals to existing target labels. | 0db1f33a |
+| `ItemObject_CheckKartCollision` (now `ItemObject::CheckKartCollision`) | game/ItemObject_CheckKartCollision.c | 99.83 | Initial: fmuls multiplicand operands reversed at 0x800D798C and 0x800D7990 (f4,f1 / f4,f0 instead of f1,f4 / f0,f4). Final: none. | Use literal scaled radii (10.0f * scale) * k and (40.0f * scale) * k: 100%; standard sdata2 postprocess maps literals to existing target labels. | 0db1f33a |
 | `KartFx_Slot5C_TripleStreakTick` | game/KartFxBoost.cpp | 99.82 | Resolved. Start: seven FPR identity rows in fade at 800B9DF4/9DF8/9DFC/9E00/9E08/9E0C/9E14; target current f2, decrement/result f1, minimum f0, reload f1.... | H4 separate genuine float faded = current - decrement temporary on H2, then effect->opacity = faded. 100%, 1004 B, extab/extabindex100. Correct non-accumulator result coalescing with literal minimum; retained. | 68edb7ca |
 | `Draw__8clWCSnowFv` | game/objview/clWCSnow.cpp | 99.77 | Baseline has only four mismatching instructions: height f31 vs target f30, width f30 vs target f31, at function offsets 0x64, 0x70, 0xDC, 0xEC. Final... | Replace external float objects with exact float literals (0.5f, 0.01745329238474369f, 0.0f, 0.1f) so compiler creates native literal expression webs; 99.76852 -> 100.0. | 8b38cd7c |
 | `fn_802124FC` | game/anon_802124FC.cpp | 99.76 | Resolved final spin-update volatile FP register cycle: target current f2 / increment f1 / limit f0, source f1/f0/f2. | Use plain 1.0f and 360.0f literals only in final spin update: 100.0%; no other function changes. | d0ef33f3 |
 | `KartFx_DriftSparkParticleTick` | game/KartFxDriftSparkParticle.cpp | 99.74 | Resolved 10 FP rows: initializer zero first loaded into f3 instead of f1 (800BBD50/58/5C); bounds position f0 and upper bound f2 instead of position f2 and... | External constant loads have different compiler value-numbering provenance from literal constants. Use 0.0f/-0.1f velocity arguments and -1.1f/1.1f bounds; ordinary postprocess_sdata2 restores canonical references:... | d6ad24eb |
 | `Draw2D_TimeRGBA` | game/misc3d/Draw2D_TimeRGBA.cpp | 99.62 | Initially nine instructions with f10/f11/f12 constant/product register cycle; final residual none. | Use ordinary float literals instead of external named constant loads, changing compiler constant representation before register coloring: 99.61539 -> 100.0. | 465f5bae |
 | `Update__10clLiveTestFv` | game/fn_801B739C.cpp | 99.50 | Resolved nine FP register operand mismatches at 0x801B74D0..0x801B74F4 in length decrement / lower-bound clamp. Baseline difference: delta f1 vs f2, scale... | H2: Express numeric lower bound as 0.0f literal; compiler constant web differs from external symbol load, producing target f0 minimum/f1 length/f2 delta/f3 scale; 100%. Existing postprocess_sdata2 maps literal to... | e22223a0 |
-| `fn_801C6744` | game/FigureSlot_Tick.cpp | 99.42 | None. All 1224 text bytes and owned 40-byte EH / 12-byte index exact. | 3: Use target-verified ordinary 12.0f literal for scalar helper divisor: 100.0%; fixes bias/divisor/start FPR homes. Existing postprocess_sdata2 maps literals to target labels. | 8d6ecb4f |
+| `fn_801C6744` | game/FigureSlot_Tick (now `clFlowCup::TickSlot`).cpp | 99.42 | None. All 1224 text bytes and owned 40-byte EH / 12-byte index exact. | 3: Use target-verified ordinary 12.0f literal for scalar helper divisor: 100.0%; fixes bias/divisor/start FPR homes. Existing postprocess_sdata2 maps literals to target labels. | 8d6ecb4f |
 | `ClStream_UpdateAll` | game/clstream/ClStream_UpdateAll.c | 99.41 | Explicit external message-base pointer introduced extra addi before stmw and mr instead of addi at first DebugPrintf. +4 text offset also prevented shared... | Native string literals with readonly_strings and owned .rodata: exact 1708B instructions; split string symbols resolve remaining R_PPC_NONE identity differences; 100.0%. | 5be85896 |
 | `SpawnFire2__9clDNBressFv` | game/DNBress_spawn2_nm.cpp | 99.21 | Resolved f6..f10 cycle: scale f9 vs target f10, alpha/random f6 vs f7, speed coefficient f7 vs f8, grow coefficient f10 vs f6, position scratch f8 vs f9 (14... | Replace external scalar constants with exact float literals; compiler constant webs recover target FPR allocation. 99.207924 -> 100.0; extab/index unchanged at 100%. | ecfa0ed6 |
 | `ItemObject_Tick_Kind28_BananaTrioSpawner` | game/ItemObject_Tick_Kind28_BananaTrioSpawner.c | 99.14 | Resolved: missing switch branch at target 0x800E0B74 and f0/f1 exchange in blend-factor calculation 0x800E0C80..0x800E0CA8. | Use native 1.0f literal for blend upper clamp rather than external constant: correct constant provenance restores short-lived FP register homes, 100% all owned sections. | 63337f83 |
@@ -1094,7 +1094,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | `fn_8021713C` | game/anon_80216568_row_layout.cpp | 99.77 | Resolved: width f0/spacing f1 versus target width f1/spacing f0, and final fadds operand order. | Advance(sprite,gap) inline helper with named delta = gap - width and return delta + spacing: 100%. | f20cfdfc |
 | `Update__9clDNBressFv` | game/DNBress_nm1.cpp | 99.75 | Resolved: target 80226B94 mr r30,r29 vs original li r30,0; every other instruction already exact. | Move unchanged kart search loop into static inline FindActiveKart returning KartRender*: restores shared zero initialization, 100.0%. | c0588a33 |
 | `fn_801FBE14` | game/fn_801FBE14.cpp | 99.74 | Resolved input/creditOnly r30/r31 swap (12 instructions); no remaining residual. | Small unsigned-char-returning IsCreditOnly inline helper: target register identities restored, 100% text/extab/extabindex. | fc86b78f |
-| `Sci2Card_BuildScoreReceiptLine` | game/Sci2Card_BuildScoreReceiptLine.c | 99.73 | Resolved: title inline helper emitted an extra branch; wins-label/cursor r24/r26 swap; final helper-parameter wins r24 versus target r25. | H3: isolate number conversion in static inline helper: 99.97345% with int wins argument; read wins as a helper-local instead to restore target local web: 100%. | b0571482 |
+| `Sci2Card_BuildScoreReceiptLine` (now `Sci2Card_BuildScoreCardFaceLine`) | game/Sci2Card_BuildScoreReceiptLine.c | 99.73 | Resolved: title inline helper emitted an extra branch; wins-label/cursor r24/r26 swap; final helper-parameter wins r24 versus target r25. | H3: isolate number conversion in static inline helper: 99.97345% with int wins argument; read wins as a helper-local instead to restore target local web: 100%. | b0571482 |
 | `TextureSprite_SetRect` | game/fn_801F6C2C.cpp | 99.73 | Initial: fmuls multiplicands reversed at 0x801F6CB4 and 0x801F6CBC; final: none. | Extract multiplication of the near-edge coordinate and reciprocal size to a static inline float helper, called for left/top only: 100.0%, both operand orders fixed with no other instruction changes. | e4054d04 |
 | `CardDataTransfer_UI` | game/CardDataTransfer_UI.cpp | 99.54 | Resolved: duplicate li 1 for default status vs step/status initialization, menu walker/index/selection GPR homes; extra instruction shifted literal... | Natural inline Begin(self, initialStatus) plus TU-local DrawItems(self, selection) with local table: 100% text/extab/extabindex. Helper boundaries share initial value in r30 and give menu walker r30/index... | 403477fe |
 | `fn_801E68B4` | game/fn_801E68B4.cpp | 99.53 | Resolved: squared length/result f3 instead of target f4, Newton half constant f4 instead of target f3. | Use caller-local squared length with a void inline float-reference in-place square-root helper instead of a by-value parameter/return helper: 100.0%. | 2102b089 |
@@ -1119,7 +1119,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 
 | Function | TU | from % | Residual | Fix | commit |
 | --- | --- | --- | --- | --- | --- |
-| `RaceScene_Init` | game/RaceScene_Init.cpp | 99.98 | Resolved: first slot loop target clrlwi. r3,r3,24 then mr r26,r3; original declaration emitted clrlwi. r26,r3,24 then mr r3,r26. | H3 actual callee type: ItemSelect.c defines int ItemSelect_GetSlotItemId, so correct the TU-local unsigned-char declaration to int and retain byte local narrowing. 100.0%; exact all four owned sections. | 988f4d42 |
+| `RaceScene_Init` | game/RaceScene_Init.cpp | 99.98 | Resolved: first slot loop target clrlwi. r3,r3,24 then mr r26,r3; original declaration emitted clrlwi. r26,r3,24 then mr r3,r26. | H3 actual callee type: ItemSelect.c defines int ItemSelect_GetSlotItemId (now `ItemSelect::GetSlotItemId`), so correct the TU-local unsigned-char declaration to int and retain byte local narrowing. 100.0%; exact all four owned sections. | 988f4d42 |
 | `VfxSlotMgr_Update` | game/VfxSlotMgr.cpp | 99.94 | Resolved eight outer-copy stack offsets: target at SP+4C, position at SP+58; no primary instruction residual remains. | H3 copy semantics: retain H2 snapshot and provide Vec copy assignment with the same bit-preserving three-word copies as its existing copy constructor. 100.0%, 496B; all text and owned EH/index exact; retained. | 563dd718 |
 | `fn_8017EFFC` | game/miyazakiconsole/fn_8017EC90.cpp | 99.90 | Resolved: target 0x8017F1D4 lwz r0,0x64(r1) then 0x8017F1D8 lwz r28,0x50(r1); old declaration emitted these in reverse order. Root cause: unsigned-int... | H4: Match the real callee signature unsigned char ClSound_GetDefaultVolume(int), established by src/game/clsound/fn_801915DC.c and target lbz return. 100%; fixes LR/r28 epilogue scheduling and preserves both other functions.... | 055c08da |
 | `fn_80204F68` | game/anon_80204474_nm3.cpp | 99.86 | Resolved four register-argument differences: cached list r30 vs target r31 and visible r31 vs target r30, at offsets 0x58/0x68/0x18C/0x1C0. | Control experiment with original unsigned-char local and separately named allocated YesNoSpark pointer before list insertion: 99.863014%, invariant; reverted. | 359f90e4 |
@@ -1165,7 +1165,7 @@ No codegen pragmas, asm or fakematches were used (onmokoworks's workers are not 
 | --- | --- | --- | --- | --- | --- |
 | `fn_8016D2D0` | game/ItemBoxConstruct.cpp | 99.93 | Resolved four setup rows at +0x24/+0x28/+0x30/+0x34: native pool high scratch r7, base-vtable low/store r3. No remaining instruction/relocation or... | 1 Semantic pool ownership: replace external base+offset access with seven original file-static strings and direct references. Unwired probe99.90228 solely due pool relocation naming, all four scratch rows exact;... | f77e48f6 |
 | `Draw__Q214nsFlowBtPlease13clPlayerPlateFv` | game/anon_801D2F0C.cpp | 99.90 | Resolved: three 1.0f relocation references had been renamed to @etb_800151E4 by a stale existing bridge. | No body probe: anonymous-name change from the coordinate getters clears stale collisions, producing 100.0%. | 88ce6cad |
-| `KartFx_FlashOrbitTick` | game/KartFxFlash.cpp | 99.86 | Resolved: phase f4 vs target f5 and multiplier 2.0 f3 vs target f4 at 800BA828/838/83C/840/848. Root cause was omitted third floating-point call argument,... | H3: Correct VfxSlot_SetScaleVec3 to three float arguments and pass effect->scale as Z: 100.0, all 700B text plus EH8/index12 exact. Supported by other callers and cLNormal3DWrap_Slot_SetScaleVec3 definition. | c80e7e87 |
+| `KartFx_FlashOrbitTick` | game/KartFxFlash.cpp | 99.86 | Resolved: phase f4 vs target f5 and multiplier 2.0 f3 vs target f4 at 800BA828/838/83C/840/848. Root cause was omitted third floating-point call argument,... | H3: Correct VfxSlot_SetScaleVec3 (now `VfxSlot::SetScaleVec3`) to three float arguments and pass effect->scale as Z: 100.0, all 700B text plus EH8/index12 exact. Supported by other callers and cLNormal3DWrap_Slot_SetScaleVec3 definition. | c80e7e87 |
 | `HSD_TExpSchedule` | sysdolphin/baselib/texpdag_unlock.c | 99.84 | None. | Correct alpha selection from child c_dst to a_dst; restore canonical diagnostic filename and genuine data symbol boundaries: 100%. | edb11fbf |
 | `DrawEffect_Cb_KartWheel_DualSpawn` | game/DrawEffect_Cb_KartWheel_DualSpawn.c | 99.83 | Resolved eight child-cursor/phase-cursor r30/r31 operand differences. Originally target child r31/phase r30 versus source child r30/phase r31; now every... | H4 private WheelPairState with children[2], driver, angle/speed and timers[4]; replace raw CP cursor with d->children[i]: 100% text/extab/extabindex; retained and promoted. | 273e3b46 |
 | `AmJvs_InitStep` | triforce/amjvs_nm7.c | 99.55 | Initially pure GPR coloring: NEXT_STATE zero r4/r5 vs target r0 and increment result r0 vs target r3/r4; case9 mulli/base/zero r0/r4/r5 vs target r4/r5/r0.... | H3: move Mgr.state++ before InitTimer=0 in NEXT_STATE and move case9 flags store before InitTimer=0: 100.0% all owned sections. | 4e83eb39 |
@@ -1375,7 +1375,7 @@ void push_back(const T &v) { Node *n = (Node *)&head; insert(iterator(n), v); }
 first changes the stack temps, the second stays a backend temp); the local
 must have the exact type the iterator constructor takes.
 
-## 53. List walker / sentinel saved registers swapped: `begin()` as `iterator(((Node *)&head)->next)` instead of `++end()` (clItemBoxManager_Dtor, 11-09)
+## 53. List walker / sentinel saved registers swapped: `begin()` as `iterator(((Node *)&head)->next)` instead of `++end()` (clItemBoxManager_Dtor (now `clItemBoxManager::~clItemBoxManager`), 11-09)
 
 Diff: `for (it = l.begin(); it != l.end(); ++it)` gives walker r28 / sentinel
 r29, the target has walker r29 / sentinel r28 (`addi r28,r30,0x14;
@@ -1526,7 +1526,7 @@ straight-line float computation, sort the temps by target register number descen
 order in which the source must create them.
 
 
-## 59. `lwz rT,4(rF); mr rL,rT` where rT < rF < rL: frontend CSE temps are numbered in reverse discovery order, and the pointer must be a function-scope local declared before the value local (RivalRun_RivalTactics, 11-09)
+## 59. `lwz rT,4(rF); mr rL,rT` where rT < rF < rL: frontend CSE temps are numbered in reverse discovery order, and the pointer must be a function-scope local declared before the value local (RivalRun_RivalTactics (now `RIRival::Tactics`), 11-09)
 
 Symptom (3 diff lines, 1 instruction short): the target has
 
@@ -1762,7 +1762,7 @@ Where to look: any `rX` vs r3 swap for a short-lived temp in the tail of a
 `void` function, on a path that can reach the exit without a call; also
 `li r3,N`-free tails where a value seems to be kept away from r3.
 
-## 67. `li rA,0; ... mr rB,rA` for two variables that both start at zero: they are locals of an INLINED function (RivalRun_UpdatePathFollower, 11-10)
+## 67. `li rA,0; ... mr rB,rA` for two variables that both start at zero: they are locals of an INLINED function (RivalRun_UpdatePathFollower (now `RRPathFollower::Update`), 11-10)
 
 Target (search loop preheader): `li r28,0; stb r28,0(r30); mr r29,r28` for
 `best = 0; i = 0`. Written as two locals of the function itself we always got
@@ -1860,7 +1860,7 @@ Two companion levers from the same function (54 -> 4 -> 2 -> 0 diff lines):
   register needs its own block-local variable (`{ int j; for (j = 0; ...) }`,
   see §46), not the reused function-level `i` and not an inline.
 
-## 70. Saved register chosen "too low" for a value in one branch: where the vreg sits among ALL inline locals decides it (AI_CalcVSTargetSpeed, 11-09)
+## 70. Saved register chosen "too low" for a value in one branch: where the vreg sits among ALL inline locals decides it (AI_CalcVSTargetSpeed (now `clEnemyThinkBoxVScli::CalcTargetSpeed`), 11-09)
 
 Two facts measured with mwtrace on this function:
 
@@ -1884,7 +1884,7 @@ instead of a nested inline's local (fixes `lwz r28` vs r24 too).
 Recipe: read the COLOR lines in order, write the saved registers as a
 sequence, and place each declaration so that the list reads backwards.
 
-Follow-up (AI_CalcTargetSpeed_PairTracking, same shape): two more rules were
+Follow-up (AI_CalcTargetSpeed_PairTracking (now `clEnemyThinkBoxVSsvr::CalcTargetSpeed`), same shape): two more rules were
 needed there.
 
 - Which nodes survive the FIRST simplify sweep decides who gets r31/r30. A
@@ -2053,7 +2053,7 @@ The other user of the same inline (Update, Update__8clModelMFv) has no interfere
 in any copy and stays matched. Check: the first copy has no `addi`
 (`index + 0`), the others reload the member and add 1, 2.
 
-In `game/kartmove/carobject.cpp`, `KartMovement_Init` (99.76% to 100%) uses
+In `game/kartmove/carobject.cpp`, `KartMovement_Init` (now `KartMovement::KartMovement`) (99.76% to 100%) uses
 the same 4x4 product as its neighbour `fn_8019EC18`. Choosing a scratch
 output pointer when the destination aliases an input gives the matrix base
 r6, but changes the amount of unrolling. In GC/2.6 both source forms enter
@@ -2087,7 +2087,7 @@ Tried and useless here: reusing a multi-def variable, an inline for the three
 calls, assignment in the condition, `#pragma opt_propagation off` (breaks 30+
 lines elsewhere in a big function).
 
-## 77. Two instances of one search inline: walking pointers coloured AFTER both instances' counters: index the array in the inline (RivalRun_CalcPathDistance, near miss 100 -> 4 lines, 11-10)
+## 77. Two instances of one search inline: walking pointers coloured AFTER both instances' counters: index the array in the inline (RivalRun_CalcPathDistance (now `RRPathFollower::CalcDistance`), near miss 100 -> 4 lines, 11-10)
 
 Target (two calls of the same nearest-point inline) colours `i1, best1, i2,
 best2` first and only then the two pointers that walk the point array, so the
@@ -2147,7 +2147,7 @@ float s = 0.2f * (1.0f - (o->timer - 30) / 15.0f) + 1.0f;
 is 99.6 in AF4 and the AF4 form is 99.1 in CE8, so try both. When diag asks for "constant X generated after
 constant Y", move the statement that uses X into the expression that uses Y.
 
-## 79. `lfs fA,K; fmr fB,fA` direction between a named accumulator and an inline local with the same initial constant (RivalRun_CalcPathDistance, 11-10)
+## 79. `lfs fA,K; fmr fB,fA` direction between a named accumulator and an inline local with the same initial constant (RivalRun_CalcPathDistance (now `RRPathFollower::CalcDistance`), 11-10)
 
 Target `lfs f31,K` (dist) + `fmr f27,f31` (the inline's bestDist), ours the
 reverse. Mechanism: IRO forwards `dist = K` into the inline's `bestDist = K`,
@@ -2838,7 +2838,7 @@ colours before it. Rule `named-locals-to-level1-inline-temps`.
    of by-value struct arguments (`VfxSlotMgr_Update(vecA, vecB)`) stayed in
    `LinearizeExpr1` temps (`ADDI r84,r1,..; MR r4,r84` in `PCODE pre`), so
    `addi r3,r1,0x18` was scheduled late and the two `lis` registers swapped.
-   The same statement matched in the sibling RaceScene_FrameUpdate without the
+   The same statement matched in the sibling RaceScene_FrameUpdate (now `clGameSingle::Update`) without the
    pragma. When a block that matches elsewhere differs, check for function-wide
    pragmas first.
 2. **Named local one saved register too high (`started` r28, target r26).**
@@ -2894,7 +2894,7 @@ fix; expect to repair its side effects one by one.
 
 Rule `propagation-off-load-local-before-constant`.
 
-In `AI_SystemDtor` (99.53% to 100%), the null driver pointer must reach a
+In `AI_SystemDtor` (now `AISystem::~AISystem`) (99.53% to 100%), the null driver pointer must reach a
 register before the invalid kart ID, but the loop stores the ID first.
 With `opt_propagation off`, declaring `void *empty = 0` before the ID store
 preserves that register order. The same pragma prevents the two array-index
@@ -3264,7 +3264,7 @@ one out-of-line destructor used by both the normal and exceptional paths.
 ### Top-level const on a signed halfword argument (GC/1.3.2)
 
 In the ranking panel constructor, the two screen animation IDs come from a
-signed short table. Declaring the by-value argument of Sprite_SetAnimParam as
+signed short table. Declaring the by-value argument of Sprite_SetAnimParam (now `Sprite::SetAnimParam`) as
 `const short` gives the same function type as `short`. MWCC loads each ID
 directly into r5. With plain `short` it loads into a virtual register and
 copies to r5. The allocator coalesces both copies, but retains their virtual
@@ -3299,7 +3299,7 @@ The original source spelling is unknown.
 
 ## 105. Cross product through a base pointer: copies as inline locals, results kept out of the stores (GC/1.3.2)
 
-`ExplosionTumble_Init` (98.90% to 100%, 2026-12-01). The block copies `v` into
+`ExplosionTumble_Init` (now `nsCarBodyDamage::clFlyDamage::Start`) (98.90% to 100%, 2026-12-01). The block copies `v` into
 `axis` and overwrites it with `up x v`. Every earlier form left the same
 difference: the copy of `v.y` and `up.z` swapped f6/f8 and the Y result took
 f6. The trace (`tools/mwtrace.py`, COLOR lines) gives the order the target
@@ -3350,12 +3350,12 @@ Checked but not landed: with `struct C7VecData { float x, y, z; }; struct
 C7Vec : C7VecData { ... };` in `include/game/C7ItemCtorPrivate.h` the helper
 takes `C7VecData *` and the call needs no casts (same code here,
 `ItemEffectTicks` and `KartItemSubObject_Ctor` unchanged). It moved the
-`ItemEffectImpact_TryArmInit` draft of that day from 24 to 65 differing lines,
+`ItemEffectImpact_TryArmInit` (now `nsCarBodyDamage::clDamage::Start`) draft of that day from 24 to 65 differing lines,
 so the unit uses casts marked as a fakematch until that function is settled.
-`ItemEffectImpact_TryArmInit` has the same f6/f8 leftover in its cross
+`ItemEffectImpact_TryArmInit` (now `nsCarBodyDamage::clDamage::Start`) has the same f6/f8 leftover in its cross
 product.
 
-## 106. Saved FPRs of an axis-angle quaternion and its matrix: which inline owns the locals (ItemEffectImpact_TryArmInit, 99.82 -> 100, GC/1.3.2, 12-01)
+## 106. Saved FPRs of an axis-angle quaternion and its matrix: which inline owns the locals (ItemEffectImpact_TryArmInit (now `nsCarBodyDamage::clDamage::Start`), 99.82 -> 100, GC/1.3.2, 12-01)
 
 Target, after the cross product: the axis components wait across `sin` in
 f29 (z), f31 (y), f30 (x); after `cos` the quaternion products reuse the same
@@ -3396,8 +3396,8 @@ order x where `sine` is declared x cos inside/outside x pointer type; best
 declaration positions): every form with `yy,xx,w` first gives 0 lines.
 
 The cross product in the same function (f6/f8 swap, shared with
-ExplosionTumble_Init) is the copy-and-cross inline found by the
-ExplosionTumble_Init thread on the same day (section 105): the copied components are locals
+ExplosionTumble_Init (now `nsCarBodyDamage::clFlyDamage::Start`)) is the copy-and-cross inline found by the
+ExplosionTumble_Init (now `nsCarBodyDamage::clFlyDamage::Start`) thread on the same day (section 105): the copied components are locals
 of the cross inline declared z,y,x after the results, and the vectors arrive
 as pointers of another struct type so the results are not forwarded into the
 stores.  What the trace showed here before that:
@@ -3428,7 +3428,7 @@ The sorted cursor then gets r15. Inside the resource-drawing helper, declare
 the count, first resource, and loop counter in that order for r20, r21, and
 r22. The function also matches the original exception record.
 
-## 108. Keeping the steering correction in f4 across all three yaw updates (KartMovement_PhysicsStep, GC/1.3.2)
+## 108. Keeping the steering correction in f4 across all three yaw updates (KartMovement_PhysicsStep (now `KartMovement::PhysicsStep`), GC/1.3.2)
 
 Copy the clamped slip angle before testing the steering threshold. In the drift
 arm, scale a second copy by the base gain. Subtract half the angle from the
@@ -3482,7 +3482,7 @@ stack-base displacement while keeping those pointer registers. The new
 position's X store uses the saved pointer to position 2. All 383 instructions
 and the two exception table sections match.
 
-## 110. A peer icon's X coordinate and opacity (clFlowCourse_Update, GC/2.6)
+## 110. A peer icon's X coordinate and opacity (clFlowCourse_Update (now `clFlowCourse::Update`), GC/2.6)
 
 The seven differing bytes near Update+0x17e4 were all register operands.
 The row pointer needed r6 and the icon-array cursor needed r7. A trace of the
@@ -3555,7 +3555,7 @@ Update__14clEnemyHitJumpFv.
 First step for any "same opcodes, two independent chains in a different
 interleaving" diff: run `mwsched.py resched` before reading pick keys.
 
-## 112. Every coefficient of a matrix product in its own FPR, and the y/z/x issue order: something unused held the FPU before register allocation (KartMovement_CollisionUpdate, 99.71 -> 100, GC/1.3.2, 12-01)
+## 112. Every coefficient of a matrix product in its own FPR, and the y/z/x issue order: something unused held the FPU before register allocation (KartMovement_CollisionUpdate (now `KartMovement::CollisionUpdate`), 99.71 -> 100, GC/1.3.2, 12-01)
 
 Symptom. `velocity = M * velocity` written as three rows. All opcodes align,
 29 words differ, all FPR numbers plus the order of the second `fmadds` of each
@@ -3821,7 +3821,7 @@ Other rules used on the way:
    KartItem_ApplyImpactImpulseAndRumble uses. Written in place, each load is
    numbered next to its own result and is coloured between them.
 
-## 117. A 1258-instruction frame function from 94.6 to 100: the TU's own .bss objects, a zeroing loop, getter inlines and temporaries instead of named locals (VSMode_FrameUpdate, asm -> C, GC/2.6, 12-01)
+## 117. A 1258-instruction frame function from 94.6 to 100: the TU's own .bss objects, a zeroing loop, getter inlines and temporaries instead of named locals (VSMode_FrameUpdate (now `clGameBattle::Update`), asm -> C, GC/2.6, 12-01)
 
 The NON_MATCHING equivalent was complete but 175 lines off, all registers and order. Five independent causes, each visible in the target:
 
@@ -3881,7 +3881,7 @@ it, each checked with `tools/mwtrace.py` (`COLOR` and `PCODE pre` lines).
    opcode rank, then the first in list order. Used to read why ours emits
    `yy+zz` first among the seven sums and the target last (see gave_up.md).
 
-## 119. Reading the evaluation order of a pack expression from the stack slots of its float -> int conversions, and the named locals behind a float schedule (clCSAnim_update, csAnim, asm -> C, 90.48 -> 100, GC/2.6, 12-01)
+## 119. Reading the evaluation order of a pack expression from the stack slots of its float -> int conversions, and the named locals behind a float schedule (clCSAnim_update (now `clCSAnim::update`), csAnim, asm -> C, 90.48 -> 100, GC/2.6, 12-01)
 
 `(u8)(int)(255 * r) << 24 | (u8)(int)(255 * g) << 16 | ...` gives one `fctiwz; stfd tmp; lwz` per component. Which 8-byte stack slot each conversion uses is decided by three compiler rules, and together they tell in which order the source evaluated the four conversions.
 
@@ -3889,7 +3889,7 @@ it, each checked with `tools/mwtrace.py` (`COLOR` and `PCODE pre` lines).
 2. **Operand order** (CExpr.c `optimizecomm`, called for every commutative int/float node at parse time): the operands are swapped when `left->cost > right->cost`. Cost (CExpr2.c `makediadicnode`): max of the two, plus 1 when equal; a monadic node inherits; a call is 4. With four equal-cost components `((R | G) | B) | A` becomes `B | (R | G)` and then, if `A` is no more expensive than that, `A | (B | (R | G))`. The backend (`binary_operator`) then evaluates left before right. The body of an inline is parsed once, so every expansion has the same order.
 3. **Propagation**: `int ir = (int)(255.0f * r);` with `r` a local is substituted into its single use, so separate statements change nothing. It stays a statement of its own when its right side reads memory (`k->r`) and a store that may alias (`n->x = ...`) sits between it and the use.
 
-clCSAnim_update has two packs. The "type 4" block uses slots a, b, r, g = 8, 16, 24, 32: order a, b, r, g, the swapped tree of rule 2 (an inline `Pack2(r, g, b, a)` whose last argument is passed whole). The interpolation tail has `count` and `frame` (the `t` division) in 24 and 32, then r = 16, g = 8, b = 40, a = 48: order r, g, b, a. No single expression over four equal-cost operands gives that order, so the tail converts in four statements of its own before the stores:
+clCSAnim_update (now `clCSAnim::update`) has two packs. The "type 4" block uses slots a, b, r, g = 8, 16, 24, 32: order a, b, r, g, the swapped tree of rule 2 (an inline `Pack2(r, g, b, a)` whose last argument is passed whole). The interpolation tail has `count` and `frame` (the `t` division) in 24 and 32, then r = 16, g = 8, b = 40, a = 48: order r, g, b, a. No single expression over four equal-cost operands gives that order, so the tail converts in four statements of its own before the stores:
 
     ir = (int)(255.0f * (k->r + t * (k2->r - k->r)));   /* likewise ig, ib */
     ia = (int)(alpha * (255.0f * (k->a + t * (k2->a - k->a))));
@@ -3966,7 +3966,7 @@ With 30 scalar members for 0..0x64 the cut falls after 15 + 15 members (6 + 14 x
 
 **Left** (14 lines when registers are ignored): in both snapshots the target reads words 0, 4 and 8 through one freshly made `&g_playerData` (`lis r3; lwzu r29, g@l(r3); lwz r28, 4(r3); lwz r27, 8(r3)`; the first snapshot reuses the base of the inventory copy), and the other members through the base kept in r15 since the first copy. Ours reads words 4 and 8 through r15 too, i.e. the target does not share `&g + 4` / `&g + 8` between the first copy and the snapshots but shares `&g + 0xc` and up. Also `lis` registers r3/r4 are swapped in the first copy and r25/r26 in its inventory part. No effect on this: first three words as `int[3]`, a 3-word struct (with or without its own `operator=`), a base class, three one-word structs (plain or with `operator=`), `char[4]` x 3, `int[2]` / pair struct / `long long` at 4 (the grouped forms cost fewer pcodes, move the cut and give 844 instructions instead of 812), another view type for the snapshot only (loses all sharing), local pointer variables, locals for the condition bytes.
 
-## 123. A function that loads section anchors in its prologue needs the owning unit, file-local objects, and no extra copy of a parameter (KartDriver_InitFull, asm -> 100 %, 6f3235a)
+## 123. A function that loads section anchors in its prologue needs the owning unit, file-local objects, and no extra copy of a parameter (KartDriver_InitFull (now `KartDriver::InitFull`), asm -> 100 %, 6f3235a)
 
 The target starts with `lis r11, <unit .data start>@ha; lis r10, <unit .rodata start>@ha` and later `addi r18, r11, ...; addi r30, r10, ...`, and every table and string is read as `off(r18)` / `off(r30)`. A draft that keeps one explicit `const char *pool = (const char *)first_object;` per section gets close (97 %) but never the registers.
 
@@ -3997,7 +3997,7 @@ Writing `(float)(double)q->w` instead also gives an `frsp`, but into a backend t
 **Sign to look for**: `frsp fA, fB` where fB was already rounded and is stored with `stfs` nearby; operations grouped by operand rather than by the statement that uses them.
 
 
-## 125. `li r4, 0` instead of `li r0, 0` for a stored constant: the NEXT statement's value went through a temporary (ItemEffectBus_ApplyItemEventClear, asm -> C 100 %, 877294e)
+## 125. `li r4, 0` instead of `li r0, 0` for a stored constant: the NEXT statement's value went through a temporary (ItemEffectBus_ApplyItemEventClear (now `ItemEffectBus::ApplyItemEventClear`), asm -> C 100 %, 877294e)
 
 Target, one switch case: `lwz r3, 0(r30); li r4, 0; lwz r31, lbl_806D3500(r2); stb r4, 0x2b1(r3); b tail`. Every draft gave `li r0, 0` / `stb r0`. Four threads tried about 80 forms of the STORE (inline setters, parameter types, locals, pragmas, C++ members). The store was never the problem.
 
@@ -4131,7 +4131,7 @@ The copy is the row pointer: the multiply takes `row` BY VALUE and walks it, so 
 
 **Sign to look for:** a block of independent float operations whose order differs from every statement order you try while all registers match; registers of products that seem to need a neighbour that is not alive; a saved register one lower than the draft for a variable declared earlier than its neighbours.
 
-## 130. Pointer loads that run between stores through another pointer, and no source form gives it: the unit is built with the wrong compiler version (TornadoEffect_ComposeRenderMatrix, asm -> C 100 %; game/TornadoEffect is GC/2.6)
+## 130. Pointer loads that run between stores through another pointer, and no source form gives it: the unit is built with the wrong compiler version (TornadoEffect_ComposeRenderMatrix (now `KartVisual::ComposeRenderMatrix`), asm -> C 100 %; game/TornadoEffect is GC/2.6)
 
 (12-25: superseded. With the matrix product written with indices the body
 needs none of these shapes; see docs/thread_tips.md, "A copy that is scheduled
@@ -4145,7 +4145,7 @@ Four passes on this function stayed at 93.75 %. The target's first block reads `
 - So "a load through a parameter passes a store through another parameter" is a version signature, not a puzzle about the source.
 
 **How to tell that a unit's version is wrong.** Any one of these is enough to try the other compiler:
-- a function of the unit only matches with a `__restrict` fakematch (here `TornadoEffect_SetMatrix1c`: under 1.3.2 it needed `float *__restrict e, const float *__restrict m`; under 2.6 the plain `float *e, const float *m` matches, and the restrict form does NOT: all sixteen loads come first);
+- a function of the unit only matches with a `__restrict` fakematch (here `TornadoEffect_SetMatrix1c` (now `KartVisual::SetModelMatrix`): under 1.3.2 it needed `float *__restrict e, const float *__restrict m`; under 2.6 the plain `float *e, const float *m` matches, and the restrict form does NOT: all sixteen loads come first);
 - small numbering differences that no declaration order moves (here `mr r8` against the target's `mr r9`): with GC/2.5+ the real diff dropped from 378 to 325 lines before any source change;
 - loads through one pointer scheduled between stores through another.
 
@@ -4373,7 +4373,7 @@ same statements inside the TU do not, look for reads past the end of a
 table before blaming flags. The block-scope declaration is a fakematch
 unless the original source is known to have had one.
 
-## 139. A `bl` to an earlier function that `-inline auto` would swallow: look at how the callee is written before reaching for `dont_inline` (TransitionEffect_DrawCarRouletteOverlay)
+## 139. A `bl` to an earlier function that `-inline auto` would swallow: look at how the callee is written before reaching for `dont_inline` (TransitionEffect_DrawCarRouletteOverlay (now `TransitionRouletteInit::Draw`))
 
 TransitionEffect.cpp is built with `-inline deferred,auto`. RenderPass calls
 DrawCarRouletteOverlay, defined just before it, with a real `bl`; written
