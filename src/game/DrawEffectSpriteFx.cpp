@@ -943,7 +943,7 @@ void OjamaScreen_Update(ItemObject *self) {
     }
 
     if (c->se < 0) {
-        c->se = SoundMgr_CountActiveSEInstances(0xCD);
+        c->se = SoundMgr_FindFreeSEChannel(0xCD);
         if (c->se >= 0) {
             SoundMgr_PlaySE_Positional(0xCD, g_drawEffectCamera.eye, c->se);
         }

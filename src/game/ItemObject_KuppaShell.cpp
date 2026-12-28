@@ -227,7 +227,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0xB2);
+            w->seCh = SoundMgr_FindFreeSEChannel(0xB2);
             if (w->seCh >= 0) {
                 SoundMgr_PlaySE_Positional(0xB2, self->position, w->seCh);
             }

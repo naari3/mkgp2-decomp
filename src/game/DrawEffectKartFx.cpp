@@ -2684,7 +2684,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
     if(e->variant==0) {
         if(e->work.flags[1]<0) {
             if(e->work.flags[0]) {
-                e->work.flags[1]=SoundMgr_CountActiveSEInstances(0xA3);
+                e->work.flags[1]=SoundMgr_FindFreeSEChannel(0xA3);
                 if(e->work.flags[1]>=0) SoundMgr_PlaySE_Positional(0xA3,e->pos,e->work.flags[1]);
             }
         } else SoundMgr_PlaySE_WithChannel(0xA3,e->pos,e->work.flags[1]);
@@ -2999,7 +2999,7 @@ void KartFx_SpinTick(DrawEffect *effect) {
         if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
         effect->work.steer.spin = effect->work.steer.yawRate;
         if (effect->work.flags[0] < 0) {
-            effect->work.flags[0] = SoundMgr_CountActiveSEInstances(0x61);
+            effect->work.flags[0] = SoundMgr_FindFreeSEChannel(0x61);
             if (effect->work.flags[0] >= 0) SoundMgr_PlaySE_Positional(0x61, effect->pos, effect->work.flags[0]);
         }
         effect->work.timers[0] = 10;
@@ -4161,7 +4161,7 @@ void DrawEffect_Cb_GuruSwirl_Tick(DrawEffect *self)
     }
     if (on) {
         if (self->work.flags[0] < 0) {
-            self->work.flags[0] = SoundMgr_CountActiveSEInstances(0x99);
+            self->work.flags[0] = SoundMgr_FindFreeSEChannel(0x99);
             if (self->work.flags[0] >= 0) {
                 SoundMgr_PlaySE_Positional(0x99, self->pos, self->work.flags[0]);
             }
@@ -4852,7 +4852,7 @@ void KartFx_KyuusyuuTick(DrawEffect *self)
             self->slot.alpha = 1.0f;
         }
         if (self->work.flags[0] < 0) {
-            self->work.flags[0] = SoundMgr_CountActiveSEInstances(0x9F);
+            self->work.flags[0] = SoundMgr_FindFreeSEChannel(0x9F);
             if (self->work.flags[0] >= 0) {
                 SoundMgr_PlaySE_Positional(0x9F, self->pos, self->work.flags[0]);
             }

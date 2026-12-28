@@ -327,7 +327,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0x80);
+            w->seCh = SoundMgr_FindFreeSEChannel(0x80);
             if (w->seCh >= 0) {
                 SoundMgr_PlaySE_Positional(0x80, self->position, w->seCh);
             }

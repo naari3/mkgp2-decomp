@@ -82,7 +82,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     Item_HideInFirstPerson(self, w->driver);
     if (self->variant == 0) {
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0xCC);
+            w->seCh = SoundMgr_FindFreeSEChannel(0xCC);
             if (w->seCh >= 0) {
                 SoundMgr_PlaySE_Positional(0xCC, self->position, w->seCh);
             }

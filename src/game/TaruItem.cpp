@@ -260,7 +260,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     }
                 }
                 if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_CountActiveSEInstances(0xbd);
+                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(0xbd);
                     if (sub->rollSeCh >= 0) {
                         SoundMgr_PlaySE_Positional(0xbd, self->position, sub->rollSeCh);
                     }

@@ -5314,3 +5314,5 @@ PhysicsGroundMatrix), Mtx44f (HitPostureMgr) and DriveMtx (DriveBehavior) are
 - 2026-12-28 lane 2: `Item_Tick_SwarmCloud` (Item_Explosion.cpp) -> `Item_Tick_SmokeCloud`: the hit form of the smoke screen, mushroom powder and fart items, a smoke cloud.
 
 - 2026-12-28 lane 2: `Item_SealMissile_ClampOn59__FP10ItemObjectP15SealMissileWork` -> `Item_SealMissile_ClampOnJump__...`: the clamp of ITEM_JUMP_FUUIN_MISILE (0x59).
+
+- 2026-12-28 lane 2: `SoundMgr_CountActiveSEInstances` -> `SoundMgr_FindFreeSEChannel`: it returns the first of the 8 channels the SE is not playing on (-1 when none), which the callers keep as their seCh.

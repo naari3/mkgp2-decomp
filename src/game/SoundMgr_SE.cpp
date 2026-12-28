@@ -9,7 +9,7 @@
 
 /* Index of the first of the 8 channels on which the SE id is not playing,
  * or -1 if it plays on all of them (or id is 0). */
-int SoundMgr_CountActiveSEInstances(unsigned int id) {
+int SoundMgr_FindFreeSEChannel(unsigned int id) {
     int i;
 
     if (id == 0) {
@@ -27,8 +27,8 @@ int SoundMgr_CountActiveSEInstances(unsigned int id) {
  * volume and pan from a world position.
  *
  * The position is moved into camera space with the active camera's 4x4
- * matrix; the distance gives the volume (full at 0, silent at 800 units) and
- * the camera-space x/z give the two pan values (64 = centre), each clamped
+ * matrix; the distance gives the volume (full up to 400 units, silent at 800)
+ * and the camera-space x/z give the pan and the surround (64 = centre), each clamped
  * to 0..127.  SE 0xBF is special-cased; ch > 0 tags the id with a channel.
  */
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {

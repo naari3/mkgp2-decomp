@@ -235,7 +235,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     }
                 }
                 if (sub->rollSeCh < 0) {
-                    sub->rollSeCh = SoundMgr_CountActiveSEInstances(200);
+                    sub->rollSeCh = SoundMgr_FindFreeSEChannel(200);
                     if (sub->rollSeCh >= 0) {
                         SoundMgr_PlaySE_Positional(200, self->position, sub->rollSeCh);
                     }

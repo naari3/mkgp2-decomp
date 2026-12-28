@@ -488,7 +488,7 @@ void Effect_BossGaraga_Update(DrawEffect *effect) {
         return;
     }
     if (effect->work.flags[0] < 0) {
-        effect->work.flags[0] = SoundMgr_CountActiveSEInstances(0xC2);
+        effect->work.flags[0] = SoundMgr_FindFreeSEChannel(0xC2);
         if (effect->work.flags[0] >= 0) {
             SoundMgr_PlaySE_Positional(0xC2, effect->pos, effect->work.flags[0]);
         }

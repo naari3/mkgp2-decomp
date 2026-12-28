@@ -456,7 +456,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0x9D);
+            w->seCh = SoundMgr_FindFreeSEChannel(0x9D);
             if (w->seCh >= 0) {
                 SoundMgr_PlaySE_Positional(0x9D, self->position, w->seCh);
             }
@@ -696,7 +696,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0x96);
+            w->seCh = SoundMgr_FindFreeSEChannel(0x96);
             if (w->seCh >= 0) {
                 SoundMgr_PlaySE_Positional(0x96, self->position, w->seCh);
             }

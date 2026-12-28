@@ -325,7 +325,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {
-                w->seCh = SoundMgr_CountActiveSEInstances(0x91);
+                w->seCh = SoundMgr_FindFreeSEChannel(0x91);
                 if (w->seCh >= 0) {
                     SoundMgr_PlaySE_Positional(0x91, self->position, w->seCh);
                 }
