@@ -83,7 +83,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->sprite.cls = 0x9B;
+        self->sprite.modelIndex = 0x9B;
         w->active = 1;
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
@@ -232,7 +232,7 @@ void Item_Tick_Explosion(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->sprite.cls = 0x9B;
+        self->sprite.modelIndex = 0x9B;
         if (self->kind == ITEM_BOMB_EXPLOSION) {
             self->scale = 65.0f;
         } else {

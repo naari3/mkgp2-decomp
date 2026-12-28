@@ -351,7 +351,7 @@ void SpriteSlot::TickAnim() {
 
 
 static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot) {
-    const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->cls].anims[slot->anim];
+    const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->modelIndex].anims[slot->anim];
     return anim->start + slot->frame;
 }
 
@@ -361,18 +361,18 @@ static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot) {
 static inline void SpriteSlot_SelectRow(SpriteSlot *self, int row, float offset) {
     float frame;
     self->anim = row;
-    frame = offset + g_itemDescriptorTable[self->cls].anims[self->anim].start;
-    if (g_itemDescriptorTable[self->cls].anims[self->anim].end < frame) {
-        frame = g_itemDescriptorTable[self->cls].anims[self->anim].end;
+    frame = offset + g_itemDescriptorTable[self->modelIndex].anims[self->anim].start;
+    if (g_itemDescriptorTable[self->modelIndex].anims[self->anim].end < frame) {
+        frame = g_itemDescriptorTable[self->modelIndex].anims[self->anim].end;
     }
     self->state = SPRITE_ANIM_PLAYING;
-    self->frame = frame - g_itemDescriptorTable[self->cls].anims[self->anim].start;
+    self->frame = frame - g_itemDescriptorTable[self->modelIndex].anims[self->anim].start;
 }
 
 void SpriteSlot::InitLoop(unsigned char modelIndex) {
     this->flags = 0;
     this->mode = 0;
-    this->cls = modelIndex;
+    this->modelIndex = modelIndex;
     this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     this->object->SetJObjFlagsAll(0x800);
     this->object->SetAnimSpeed(0.0f);
@@ -394,7 +394,7 @@ void SpriteSlot::InitLoop(unsigned char modelIndex) {
 void SpriteSlot::InitNonLoop(unsigned char modelIndex) {
     this->flags = 0;
     this->mode = 1;
-    this->cls = modelIndex;
+    this->modelIndex = modelIndex;
     this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     this->object->SetAnimSpeed(0.0f);
     this->speed = 1.0f;

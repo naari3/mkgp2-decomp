@@ -380,7 +380,7 @@ void ItemObjectManager::TickActiveItems() {
     for (i = 0; i < 256; i++) {
         a = &this->slots[i];
         if (a->inUse) {
-            const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.cls];
+            const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
             if (desc->hasJoint) {
                 if (JointByName_GetWorldPosition(&a->center, &a->sprite, desc->joint) == 0) {
                     Vec3_Copy(&a->center, &a->position);
@@ -388,7 +388,7 @@ void ItemObjectManager::TickActiveItems() {
             } else {
                 Vec3_Copy(&a->center, &a->position);
             }
-            a->radius = a->scale * g_itemDescriptorTable[a->sprite.cls].radius;
+            a->radius = a->scale * g_itemDescriptorTable[a->sprite.modelIndex].radius;
             if (a->radius < 0.0f) {
                 a->radius = 1.0f;
             }

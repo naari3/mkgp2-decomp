@@ -311,7 +311,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->released = 0;
         self->kind = ITEM_HIGH_BEAM_HIT;
-        self->sprite.cls = 0x9B;
+        self->sprite.modelIndex = 0x9B;
         work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         if (work->fx[0] != 0) {
             work->fx[0]->slot.BindResource(0x4F);

@@ -376,7 +376,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     if (sub->child != 0) {
                         sub->child->common.aliased = sub->aliased;
                         sub->child->kind = ITEM_NEBANEBA_OIL_HIT;
-                        sub->child->sprite.cls = 0x9b;
+                        sub->child->sprite.modelIndex = 0x9b;
                         sub->child->common.active = 1;
                         sub->child->common.owner = sub->owner;
                         sub->child->common.driver = sub->driver;

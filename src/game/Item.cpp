@@ -1142,7 +1142,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     if (item == 0) {
         return;
     }
-    radius = item->scale * g_itemDescriptorTable[item->sprite.cls].radius;
+    radius = item->scale * g_itemDescriptorTable[item->sprite.modelIndex].radius;
     radius = 5.0f + radius;
     for (i = 0; i < 128; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
@@ -1793,18 +1793,18 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);
-        target->RecordItemHit(self->kind, self->sprite.cls);
+        target->RecordItemHit(self->kind, self->sprite.modelIndex);
     }
     if (pos == 0) {
         Mtx44_GetTranslation_RowMajor(&kp, target->GetKartRootMtx());
-        if (g_itemDescriptorTable[self->sprite.cls].hasJoint) {
-            if (!JointByName_GetWorldPosition(&jp, &self->sprite, g_itemDescriptorTable[self->sprite.cls].joint)) {
+        if (g_itemDescriptorTable[self->sprite.modelIndex].hasJoint) {
+            if (!JointByName_GetWorldPosition(&jp, &self->sprite, g_itemDescriptorTable[self->sprite.modelIndex].joint)) {
                 Vec3_Copy(&jp, &self->position);
             }
         } else {
             Vec3_Copy(&jp, &self->position);
         }
-        r = self->scale * g_itemDescriptorTable[self->sprite.cls].radius;
+        r = self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius;
         if (r < 0.0f) {
             r = 1.0f;
         }
@@ -2030,7 +2030,7 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     if (slot == -1) {
         return 0;
     }
-    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.cls].radius);
+    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius);
     if (r < 1.0f) {
         r = 1.0f;
     }
