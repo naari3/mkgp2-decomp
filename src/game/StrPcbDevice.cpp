@@ -542,7 +542,7 @@ void StrPcb::OutputTick() {
     }
 }
 
-static inline u8 StrPcb_ResponseTimedOut() {
+static u8 StrPcb_ResponseTimedOut() {
     if ((float)OSTicksToMicroseconds(OSGetTick() - g_strPcbLastResponseTick.m_start) / 1000000.0f >= 60.0f) {
         return 1;
     }

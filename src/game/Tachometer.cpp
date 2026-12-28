@@ -185,7 +185,7 @@ int Tachometer_Destroy() {
     return 1;
 }
 
-static inline int Tach_GlyphRes(int glyph) {
+static int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {
         return 0;
     }

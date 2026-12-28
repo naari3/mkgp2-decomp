@@ -149,7 +149,7 @@ unsigned char Sci2Card_bss_805AC5F0[0x10];
 #pragma force_active reset
 
 /* A new command: pending, nothing sent yet, all retries left. */
-static inline void Command_Begin(void)
+static void Command_Begin(void)
 {
     g_cardJobResult = CARDRW_PENDING;
     g_cardCmdBusy = 1;
@@ -158,7 +158,7 @@ static inline void Command_Begin(void)
 }
 
 /* The command is over with the given result. */
-static inline void Command_Finish(int result)
+static void Command_Finish(int result)
 {
     g_cardCmdBusy = 0;
     g_cardJobResult = result;
@@ -167,7 +167,7 @@ static inline void Command_Finish(int result)
 
 /* Remembers across a power cycle that the dispenser is out of new cards
  * (the attract screen and the card menus then offer no new card). */
-static inline void Dispenser_MarkEmpty(void)
+static void Dispenser_MarkEmpty(void)
 {
     g_cardDispenserEmpty = 1;
     g_backupData.card.dispenserEmpty = 1;
@@ -175,10 +175,10 @@ static inline void Dispenser_MarkEmpty(void)
 }
 
 /* True once in n calls on average. */
-static inline bool OneIn(int n) { return (rand() % n == 0) ? 1 : 0; }
+static bool OneIn(int n) { return (rand() % n == 0) ? 1 : 0; }
 
 /* Turns the reader's last reply into a result code. */
-static inline void Sci2Card_SetFailCode(void)
+static void Sci2Card_SetFailCode(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;
@@ -217,7 +217,7 @@ static inline void Sci2Card_SetFailCode(void)
 }
 
 /* Is this line past the part of the card face being printed? */
-static inline unsigned char CardFace_IsDone(int line)
+static unsigned char CardFace_IsDone(int line)
 {
     unsigned char done = 0;
     if (line >= 9 && g_cardFaceMode == CARDFACE_BODY) {
@@ -231,7 +231,7 @@ static inline unsigned char CardFace_IsDone(int line)
 }
 
 /* Sends the next card-face line: the player's, or the test print's. */
-static inline void CardFace_BuildLine(int line)
+static void CardFace_BuildLine(int line)
 {
     int next;
     if (g_cardFaceTestPrint == 0) {
@@ -243,7 +243,7 @@ static inline void CardFace_BuildLine(int line)
 }
 
 /* Sends the next line, or ends the job (1) after the last one. */
-static inline unsigned char CardFace_Advance(void)
+static unsigned char CardFace_Advance(void)
 {
     int line = g_cardFaceLine;
     if (CardFace_IsDone(line) == 1) {
@@ -254,11 +254,11 @@ static inline unsigned char CardFace_Advance(void)
     return 0;
 }
 
-static inline const char *CardFace_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
-static inline const char *CardFace_String(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
+static const char *CardFace_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
+static const char *CardFace_String(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
 
 /* The printer glyph of one cup round: blank until it is cleared. */
-static inline const char *CardFace_RankText(unsigned char flag, unsigned char mode, int rank)
+static const char *CardFace_RankText(unsigned char flag, unsigned char mode, int rank)
 {
     int offset = 8;
     if (mode == 0) offset = 0;
@@ -267,7 +267,7 @@ static inline const char *CardFace_RankText(unsigned char flag, unsigned char mo
 }
 
 /* A count of at most 999 in the printer's wide digits. */
-static inline char *CardFace_Digits(int wins)
+static char *CardFace_Digits(int wins)
 {
     char number[4];
     int i;
@@ -282,7 +282,7 @@ static inline char *CardFace_Digits(int wins)
     return g_cardFaceNumberText;
 }
 
-static inline void CardSM_GetPrintStatus(void)
+static void CardSM_GetPrintStatus(void)
 {
     unsigned char status1;
     unsigned char status2;
@@ -301,7 +301,7 @@ inline void BackupData::SaveWrittenPlayer(PlayerData *player) {
 }
 
 /* Counts the prints since the last printer cleaning. */
-static inline void CardSM_CountPrint(void)
+static void CardSM_CountPrint(void)
 {
     BackupData *backup = &g_backupData;
     ++backup->card.printCount;
@@ -312,7 +312,7 @@ static inline void CardSM_CountPrint(void)
 }
 
 /* No reader: the command counts as done, with no card inside. */
-static inline void CardInsert_Skip(void)
+static void CardInsert_Skip(void)
 {
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
@@ -324,7 +324,7 @@ static inline void CardInsert_Skip(void)
 
 /* Sends the take-in command, or, while the reader still waits for a card
  * from the last one, asks for its reply again. */
-static inline void CardInsert_Send(void)
+static void CardInsert_Send(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (g_cardInsertWaiting == 0) {
@@ -338,7 +338,7 @@ static inline void CardInsert_Send(void)
     }
 }
 
-static inline unsigned char CardInsert_Begin(void)
+static unsigned char CardInsert_Begin(void)
 {
     g_cardInsertBusy = 1;
     if (!CardRw_IsOn()) {
@@ -350,7 +350,7 @@ static inline unsigned char CardInsert_Begin(void)
 }
 
 /* Which card-face line an item belongs to (-1: none). */
-static inline int CardFace_ItemClass(int item)
+static int CardFace_ItemClass(int item)
 {
     signed char alias;
     int source = ItemAlias_DestToSource(item, &alias);
@@ -362,7 +362,7 @@ static inline int CardFace_ItemClass(int item)
     return -1;
 }
 
-static inline unsigned char CardFace_IsSpecialItem(int item)
+static unsigned char CardFace_IsSpecialItem(int item)
 {
     int i;
     for (i = 0; i < 12; i++) {
