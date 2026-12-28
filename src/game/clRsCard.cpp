@@ -199,7 +199,7 @@ inline void clRsCardT1::SetError(int error) {
 void clRsCardT1::CheckErrors() {
     if (CardSession_IsFinished() == 1) {
         if (phase != PHASE_ERROR) {
-            SetError(Sci2Card_GetPrintErrorCode());
+            SetError(Sci2Card_GetJobResult());
         }
         if (phase != PHASE_ERROR) {
             SetError(CardSession_GetRwError());

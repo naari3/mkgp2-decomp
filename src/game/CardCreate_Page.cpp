@@ -2521,7 +2521,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
         }
         if (g_printFontSent == 0) {
             if (!CardPrintJob_TickFontTransfer()) return 1;
-            self->error = Sci2Card_GetPrintErrorCode();
+            self->error = Sci2Card_GetJobResult();
             if (self->error != CARDRW_OK)
                 self->state = -2;
             else if (self->state == -2) {
@@ -2542,7 +2542,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
         }
         if (self->state == 0) {
             if (!Sci2Card_WaitStatus()) return 1;
-            if (Sci2Card_GetPrintErrorCode() != CARDRW_OK) {
+            if (Sci2Card_GetJobResult() != CARDRW_OK) {
                 self->state = -2;
                 return 1;
             }
@@ -2626,7 +2626,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
         } else {
             if (self->tick() == 1) {
                 if (g_cleaningTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->step == 2 && self->error == CARDRW_NO_CARD) {
                     self->step = 0;
                     self->error = CARDRW_OK;
@@ -2717,7 +2717,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
         } else {
             if (self->tick() == 1) {
                 if (g_readWriteTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
@@ -2805,7 +2805,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
         } else {
             if (self->tick() == 1) {
                 if (g_dispenseTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
@@ -2882,7 +2882,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
         } else {
             if (self->tick() == 1) {
                 if (g_printTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
@@ -2989,7 +2989,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
         } else if (self->tick != 0) {
             if (self->tick() == 1) {
                 if (g_cardCheckSteps[self->step].checkError) {
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 }
                 if (self->step == 2 && !Sci2Card_IsCardInReader()) {
                     self->step = 0;
@@ -3094,7 +3094,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
         } else if (self->tick != 0) {
             if (self->tick() == 1) {
                 if (self->failed == 0 && g_cardTransferSteps[self->step].checkError) {
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                     if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
                         self->step = 0x10;
                         self->failed = 1;
@@ -3248,7 +3248,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
             if (self->tick != 0) {
                 if (self->tick() == 1) {
                     if (!self->failed && g_dataRepairSteps[self->step].checkError) {
-                        self->error = Sci2Card_GetPrintErrorCode();
+                        self->error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(self, 0, 1, 0)) {
                             self->step = 6;
                             self->failed = 1;
@@ -3363,7 +3363,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
             if (self->tick != 0) {
                 if (self->tick() == 1) {
                     if (!self->failed && g_reprintSteps[self->step].checkError) {
-                        self->error = Sci2Card_GetPrintErrorCode();
+                        self->error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
                             self->step = 6;
                             self->failed = 1;
@@ -3567,7 +3567,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
             if (self->tick != 0) {
                 if (self->tick() == 1) {
                     if (!self->failed && g_renewSteps[self->step].checkError) {
-                        self->error = Sci2Card_GetPrintErrorCode();
+                        self->error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
                             self->step = 12;
                             self->failed = 1;

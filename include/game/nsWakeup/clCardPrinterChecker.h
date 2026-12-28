@@ -58,7 +58,7 @@ struct clCardPrinterChecker : clInterface {
     int StepWaitFontTransfer() {
         Sci2Card_Singleton_Get();
         if (!CardPrintJob_TickFontTransfer()) return CHECK_BUSY;
-        if (Sci2Card_GetPrintErrorCode()!=1) {
+        if (Sci2Card_GetJobResult()!=1) {
             DebugPrintf("card printer no exec\n");
             return CleaningError();
         }
@@ -77,7 +77,7 @@ struct clCardPrinterChecker : clInterface {
     }
     int SetupCleaning() {
         if (!Sci2Card_WaitStatus()) return CHECK_BUSY;
-        if (Sci2Card_GetPrintErrorCode()!=1) return CleaningError();
+        if (Sci2Card_GetJobResult()!=1) return CleaningError();
         if (!Sci2Card_IsCardInReader()) return SelectCleaning();
         DebugPrintf("card eject\n");
         step=PMF_OF_AS(CardStep, &clCardPrinterChecker::RemainCardJobEnd); result=4;
@@ -85,7 +85,7 @@ struct clCardPrinterChecker : clInterface {
     }
     int RemainCardJobEnd() {
         if (!card_eject_state_machine()) return CHECK_BUSY;
-        if (Sci2Card_GetPrintErrorCode()!=1) {
+        if (Sci2Card_GetJobResult()!=1) {
             if (Sci2Card_IsCardInReader()==1) { card_eject_init(); return CHECK_BUSY; }
             return CleaningError();
         }

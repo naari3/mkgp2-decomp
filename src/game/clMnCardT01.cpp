@@ -277,7 +277,7 @@ void clMnCardT01::Update() {
         switch (subState) {
         case SAVE_WRITE:
             if (CardSave_Tick()) {
-                switch (CardErr_CheckNewCardSave(Sci2Card_GetPrintErrorCode())) {
+                switch (CardErr_CheckNewCardSave(Sci2Card_GetJobResult())) {
                 case CARDACT_NONE:
                     subState = SAVE_SHOW_ITEM;
                     fader->Set(0, g_mnFadeFrames, (short)g_mnFadeFrames);

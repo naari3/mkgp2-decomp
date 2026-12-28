@@ -88,7 +88,7 @@ inline void CardRenew::TickChoice() {
 
 inline void CardRenew::TickCreate() {
     if (CardSave_Tick() == 1) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_ERR_WRITE:
             DebugPrintf("flow_card_renew - create - ERR_WRITE\n");
             break;
@@ -168,7 +168,7 @@ inline void CardRenew::Finish() {
 
 inline void CardRenew::TickEject() {
     if (card_eject_state_machine() == 1) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_ERR_PRINTER:
             DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
             break;

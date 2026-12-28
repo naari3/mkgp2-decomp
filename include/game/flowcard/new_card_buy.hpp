@@ -105,7 +105,7 @@ inline void NewCardBuy::TickChoice() {
 
 inline void NewCardBuy::TickCardSave() {
     if (CardSave_Tick()) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_OK:
             Finish();
             CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_BUY);

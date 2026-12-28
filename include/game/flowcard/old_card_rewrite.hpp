@@ -167,7 +167,7 @@ inline void OldCardRewrite::Finish() {
 }
 
 inline bool OldCardRewrite::EjectDone() {
-    switch (Sci2Card_GetPrintErrorCode()) {
+    switch (Sci2Card_GetJobResult()) {
     case CARDRW_ERR_PRINTER:
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
         break;

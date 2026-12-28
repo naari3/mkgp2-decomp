@@ -89,7 +89,7 @@ bool PrintState::StateCardResetWait()
     if (!card_insert_state_machine()) {
         return false;
     }
-    code = Sci2Card_GetPrintErrorCode();
+    code = Sci2Card_GetJobResult();
     if (code != CARDRW_OK) {
         if (code == CARDRW_NO_CARD) {
             card_send_insert_cmd_init();
@@ -132,7 +132,7 @@ bool PrintState::StateCardEjectWait()
     if (!card_eject_state_machine()) {
         return false;
     }
-    if (Sci2Card_GetPrintErrorCode() != CARDRW_OK) {
+    if (Sci2Card_GetJobResult() != CARDRW_OK) {
         if (Sci2Card_IsCardInReader() == 1) {
             card_eject_init();
             return false;

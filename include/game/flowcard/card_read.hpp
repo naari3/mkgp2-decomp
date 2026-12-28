@@ -40,7 +40,7 @@ inline CardRead::CardRead(unsigned char m)
 
 inline void CardRead::TickInsert() {
     if (card_insert_state_machine() == 1) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_NO_CARD:
             card_send_insert_cmd_init();
             break;
@@ -115,7 +115,7 @@ inline void CardRead::TickInsert() {
 
 inline void CardRead::TickRead() {
     if (card_read_tick()) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_OK:
         case CARDRW_CARD_USED_UP:
             switch (Sci2Card_GetUnpackStatusCode()) {
@@ -170,13 +170,13 @@ inline void CardRead::TickCancel() {
     } else if (!Sci2Card_WaitStatus()) {
         return;
     }
-    if (Sci2Card_GetPrintErrorCode() >= CARDRW_ERR_LINK) {
+    if (Sci2Card_GetJobResult() >= CARDRW_ERR_LINK) {
         if (!ConsumeRetry()) {
             card_send_cancel_cmd_init();
         }
         return;
     }
-    switch (Sci2Card_GetPrintErrorCode()) {
+    switch (Sci2Card_GetJobResult()) {
     case CARDRW_NO_CARD:
     case CARDRW_ERR_EJECT_JAM:
         if (++this->cancelFails >= 3) {
@@ -211,7 +211,7 @@ inline void CardRead::TickCancel() {
 
 inline void CardRead::TickInsertThenCancel() {
     if (card_insert_state_machine()) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_NO_CARD:
         case CARDRW_ERR_EJECT_JAM:
             this->statusAsked = 0;
@@ -264,7 +264,7 @@ inline void CardRead::TickEject() {
         this->msg->autoClose = 0;
     }
     if (card_eject_state_machine()) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_OK:
             if (!ConsumeRetry()) {
                 card_send_insert_cmd_init();

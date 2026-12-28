@@ -199,7 +199,7 @@ void clMnCardRenew::Eject() {
         break;
     case SUB_EJECTING:
         if (card_eject_state_machine()) {
-            switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
             case CARDACT_NONE:
                 this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
                 this->subState = SUB_EJECT_FADE;
@@ -254,7 +254,7 @@ void clMnCardRenew::Create() {
         break;
     case SUB_SAVING:
         if (CardSave_Tick()) {
-            switch (CardErr_CheckRewrite(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckRewrite(Sci2Card_GetJobResult())) {
             case CARDACT_NONE: {
                 this->subState = SUB_SAVE_FADE;
                 this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);

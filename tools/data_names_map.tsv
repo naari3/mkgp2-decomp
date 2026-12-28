@@ -8321,3 +8321,4 @@ g_weatherFirstUpdatePending	g_raceSoundFirstUpdate
 g_cardTaskManager	g_bootCheckManager
 g_cardTaskFactories	g_bootCheckFactories
 g_cardTaskStateNames	g_bootCheckStateNames
+g_cardPrintErrorCode	g_cardJobResult
