@@ -262,6 +262,9 @@ clDNBress::~clDNBress() {
     DebugPrintf(" DeleteMapEffect : clDNBress\n");
 }
 
+/* The breathing phase, four breath cycles long: new breath is spawned (and
+ * heard, except in a linked game) only while the player is inside the area;
+ * sePlaying doubles as that flag. */
 void clDNBress::Breathe() {
     anim->Update();
     hidden = 1;
@@ -438,6 +441,9 @@ void clDNBress::UpdFire1(BressParticle *p) {
     p->alpha -= 0.02f;
 }
 
+/* Moves the 20 breath particles (remembering a free one for the next spawn)
+ * and, outside linked games, the four smoke puffs, which rise, grow and fade
+ * and start again after their delay. */
 void clDNBress::Tick() {
     for (int i = 0; i < 20; i++) {
         if (!breath[i].active) {
@@ -500,6 +506,9 @@ static inline KartDriver *FindLeaderKart() {
     return kart;
 }
 
+/* WAIT_KART until the leader (or the player) is within the trigger distance,
+ * then WINDUP (roar at its sound frame), BREATHE, RECOVER, REST, and again
+ * from WINDUP. */
 void clDNBress::Update() {
     if (model == 0 || fx == 0) {
         return;
