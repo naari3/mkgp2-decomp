@@ -173,6 +173,13 @@ typedef struct IdFlagPair {
     int v[2]; /* an array, so that C++ copies the pair as one block */
 } IdFlagPair;
 
+/* What ItemEffectLane::Tick found. */
+enum ItemLaneState {
+    LANE_EMPTY,
+    LANE_RUNNING,
+    LANE_ENDED /* its timer ran out in this frame */
+};
+
 typedef struct ItemEffectLane {
     int itemId;                        /* +0x00 (table+0x28) */
     int timer;                         /* +0x04: frames left */
@@ -181,6 +188,11 @@ typedef struct ItemEffectLane {
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
     inline void Clear(clCarObject *owner, struct clEffectSteering *steering, struct clEffectSpeed *speed);
+    inline int Tick(); /* returns an ItemLaneState */
+    inline void ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
+                             struct clEffectSpeed *speed, unsigned char kind, int isPrimary);
+    inline void Resume(clCarObject *owner, struct clEffectSteering *steering,
+                       struct clEffectSpeed *speed, unsigned char kind);
 } ItemEffectLane;
 
 /* The kart's item effects (clCarObject +0x4c): two effect lanes, the
@@ -278,18 +290,6 @@ typedef struct ItemEffectDesc {
     ItemEffectApplyFn onApply;         /* 0x50 */
     char pad_0x54[0x10];
 } ItemEffectDesc;
-
-/* cursor view of the same lane fields at displacement +0x28 (table-base walk
- * form used by TickLanes__15ItemEffectTableFv) */
-typedef struct ItemLaneRunCursor {
-    char pad_0x0[0x28];
-    int itemId;                        /* 0x28 */
-    int timer;                         /* 0x2c */
-    const ItemEffectDesc *desc;        /* 0x30 */
-    void *itemObj;                     /* 0x34 */
-    int mode;                          /* 0x38 */
-    float blend;                       /* 0x3c */
-} ItemLaneRunCursor;
 
 /* obstacle hit event, copied by value (0x1EC bytes) before dispatch: an
  * ItemObject. Copying an ItemObject itself goes member by member (its

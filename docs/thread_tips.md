@@ -14511,6 +14511,16 @@ the plain `out[count].vertex[i]` matched once the matrix came from the inline
 function's return value, `matrix = DListGetMatrix(jobj)`, and not from
 `jobj->mtx` after the call.
 
+ItemEffectTable::TickLanes (car.cpp) walked its lanes through a view of the
+table, and `lanes[i].field` at every use left the walker in another register.
+Nearly every statement of it exists a second time in the file, as
+ItemEffectLane::Clear and as the end of ItemEffect_Dispatch. With the loop body
+written as member functions of the element (`lanes[i].Tick()`, `.Clear(...)`,
+`lanes[below].Resume(...)`) it was 11 of 219 off at once, and the rest was read
+from the diff: the order in which the arguments are loaded gives the parameter
+order (last parameter first), and `ended = 0` stands after TickStatus(). So
+before permuting a loop, look for its body elsewhere in the unit.
+
 Still open with this, best plain form so far:
 - KartFx_TripleStreakTick: 3 of 284, with the function's own `childIndex` passed
   to FreeBoostChildren by reference. The registers agree; the target copies the
