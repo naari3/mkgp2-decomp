@@ -44,13 +44,13 @@ inline void SpeedCurve::UpdateSpeedCap(float v) {
 
 inline float SpeedCurve::LookupFromProgress(float t) {
     float out;
-    Curve_EvalCatmullRomInverse((CurveKeyKV *)(CurveKey *)speedTable[speedClass].pts, speedTable[speedClass].count, t, &out);
+    CurveEval((CurveKeyKV *)(CurveKey *)speedTable[speedClass].pts, speedTable[speedClass].count, t, &out);
     return out;
 }
 
 inline float SpeedCurve::LookupFromSpeed(float t) {
     float out;
-    Curve_EvalCatmullRom((CurveKey *)speedTable[speedClass].pts, speedTable[speedClass].count, t, &out);
+    CurveEval((CurveKey *)speedTable[speedClass].pts, speedTable[speedClass].count, t, &out);
     if (clamp == 1 && out >= 55.555557f) out = 55.555557f;
     return out;
 }
