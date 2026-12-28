@@ -4945,3 +4945,4 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 - 2026-12-28: `Trap__14ItemStateBlockFiPv` is now `Trap__14ItemStateBlockFiP10ItemObject` (0x80051834).
 - 2026-12-28: `Projectile__14ItemStateBlockFiPv` is now `Projectile__14ItemStateBlockFiP10ItemObject` (0x80051A70).
 - 2026-12-28: `BossGrab__12C7ItemOwnersFPC8Matrix44PCvi` is now `BossGrab__12C7ItemOwnersFPC8Matrix44PC10ItemObjecti` (0x80052FB0).
+`RaceVoice_OnItem99Use` is `RaceVoice_OnSuperStarUse` (item 0x99 is ITEM_SUPER_STAR).

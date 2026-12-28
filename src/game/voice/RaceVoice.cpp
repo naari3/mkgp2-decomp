@@ -1179,7 +1179,7 @@ float VoiceQueue_GetRemainingSeconds(void);
 int VoiceQueue_PushSimple(short id, short priority);
 unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush);
 int VoiceClip_WrapId(int id);
-int RaceVoice_OnItem99Use(int kart);
+int RaceVoice_OnSuperStarUse(int kart);
 
 /* Empties the voice queue. */
 static inline void ResetVoiceQueue(void) {
@@ -1906,7 +1906,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
         g_raceEntryArray[kart].itemClass = 5;
     }
     if (item == ITEM_SUPER_STAR) {
-        RaceVoice_OnItem99Use(kart);
+        RaceVoice_OnSuperStarUse(kart);
     }
     if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) {
         return 1;
@@ -2146,7 +2146,10 @@ int RaceVoice_OnItemUse(int kart, int item) {
     return 1;
 }
 
-int RaceVoice_OnItem99Use(int kart) {
+/* The announcer on a super star (item 0x99): the driver's name and a line
+ * for their rank (first, second, or the rank number); after the goal only
+ * the name and Z215. */
+int RaceVoice_OnSuperStarUse(int kart) {
     OSTime now;
     int player;
     if (!g_voiceSystemInitDone) {
