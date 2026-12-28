@@ -248,7 +248,7 @@ void clEnemyRunInterface::UpdateSmoothing() {
     smoothingReset(world);
     WallCollisionCheck();
     if(KartCollisionCheck()==1) WallCollisionCheck();
-    AlignToGround((Vec *)&position, (PhysicsGroundMatrix *)&world, matrixYaw);
+    AlignToGround(&position, (PhysicsGroundMatrix *)&world, matrixYaw);
     EnemyRunMatrix scale;
     smoothingIdentity(scale);
     scale.m[0]=this->scale;
