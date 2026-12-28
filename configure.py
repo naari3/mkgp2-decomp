@@ -651,7 +651,7 @@ config.libs = [
             Object(Matching, "game/ZlibInflate_BufferToBuffer.cpp", extra_cflags=["-i src/zlib"]),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId.cpp"),  #g2
             Object(Matching, "game/Item_FireBall.cpp"),
-            Object(Matching, "game/KartImpactRingItem_Update.cpp"),  #g2
+            Object(Matching, "game/HonooNoMotoFlame.cpp"),  #g2
             Object(Matching, "game/ItemObject_Harisenbon.cpp"),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", "-sym on"]),  #g2
             Object(Matching, "game/PakkunFlowerItem.cpp"),
@@ -662,7 +662,7 @@ config.libs = [
             MslObject(Matching, "game/clShadowManager.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred,auto", "-sym on", *cflags_msl_cpp]),  #g2
             Object(Matching, "game/ShellPile.cpp"),
             Object(Matching, "game/ItemObject_Tick.cpp"),
-            Object(Matching, "game/ItemObject_Tick_Kind2c_Horn.cpp"),  #g2
+            Object(Matching, "game/ItemObject_Klaxon.cpp"),  #g2
             Object(Matching, "game/ItemObject_Teresa.cpp"),
             Object(Matching, "game/ItemObject_Dossun.cpp"),
             Object(Matching, "game/ItemObject_GreenShell.cpp"),
