@@ -16,6 +16,7 @@
 #include "game/types/operator_new.h"
 #include "game/PathCursor.h"
 #include "game/types/math_fns.h"
+#include "game/types/Vec3c.h"
 extern "C" {
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
@@ -56,7 +57,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     d.x = target->pos.x - self->pos.x;
     d.y = target->pos.y - self->pos.y;
     d.z = target->pos.z - self->pos.z;
-    dist = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+    dist = Car_Vec3Length(&d);
     PSMTXMultVec(self->mtx, &d, &local);
     angle = 180.0f * atan2f(local.z, local.x) / 3.1415f;
     if (angle < (-90.0f)) {

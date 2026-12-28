@@ -877,13 +877,7 @@ void KartMovement::UpdateGroundContact() {
     }
     float len = sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
     if (len > 0.0f) {
-        len = sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
-        if (len <= 0.0f) {
-            this->groundNormal.z = 0.0f; this->groundNormal.y = 0.0f; this->groundNormal.x = 0.0f;
-        } else {
-            float scale = 1.0f / len;
-            this->groundNormal.x *= scale; this->groundNormal.y *= scale; this->groundNormal.z *= scale;
-        }
+        this->groundNormal.Normalize();
     } else {
         float x, y, z;
         z = this->orientation.m[1][2]; y = this->orientation.m[1][1]; x = this->orientation.m[1][0];
