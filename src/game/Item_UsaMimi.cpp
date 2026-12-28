@@ -41,7 +41,7 @@ static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -71,7 +71,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
         }
@@ -82,7 +82,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
         break;
@@ -138,7 +138,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
         break;

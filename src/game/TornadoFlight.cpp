@@ -206,7 +206,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 2:
@@ -223,7 +223,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
@@ -232,7 +232,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             self->hitState = ITEMHIT_OFF;
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 7;
             return;
         }
@@ -254,7 +254,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             self->hitState = ITEMHIT_OFF;
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
             return;
         }
@@ -262,7 +262,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 5;
         }
         break;
@@ -310,7 +310,7 @@ void Tornado_FlightTick(ItemObject *self) {
             }
         }
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
         Tornado_LockOnHomingTick(self, &sub->common);

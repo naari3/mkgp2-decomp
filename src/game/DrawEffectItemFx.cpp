@@ -295,7 +295,7 @@ void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
         self->slot.BindResource(0x4B);
         self->slot.visible = 0;
         self->work.ramp.t = 0.0f;
-        self->state = 1;
+        self->state = DRAWEFFECT_STATE_RUN;
         break;
     case DRAWEFFECT_STATE_RUN:
         break;

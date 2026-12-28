@@ -2383,7 +2383,7 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
         Vec3_Subtract_DestFirst(&offset, &offset, &translation);
         Vec3_Add_DestFirst(&center, &center, &offset);
     }
-    if (effect->state == 0) {
+    if (effect->state == DRAWEFFECT_STATE_SETUP) {
         Mtx_TransposeToMtx44(root, effect->work.driver->GetKartRootMtx());
         effect->rot.x = Mtx44_GetPitchOfPosZ(root);
         effect->rot.y = Mtx44_GetYawOfPosZ(root);
@@ -3357,7 +3357,7 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
         effect->slot.BindResourceEx(0x3A, 0);
         effect->slot.alpha = 1.0f;
         effect->work.fade.level = 1.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN: break;
@@ -3411,7 +3411,7 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
         effect->scale = 0.5f;
         effect->slot.visible = 1;
         effect->slot.alpha = 1.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
     case 1:
         if (effect->work.timers[0] == 0) { effect->state = 2; effect->step = 0; }
@@ -3443,7 +3443,7 @@ void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
         effect->slot.BindResourceEx(0x3B, 0);
         effect->slot.alpha = 1.0f;
         effect->work.ramp.t = 0.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN: break;
@@ -3537,7 +3537,7 @@ void KartFx_KlaxonSparkTick(DrawEffect *effect) {
         effect->slot.active = 1;
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN: break;
@@ -3602,7 +3602,7 @@ void KartFx_CreamTick(DrawEffect *effect)
         effect->work.streamer.grow = 0.0f;
         effect->work.streamer.stretchY = 1.0f;
         effect->slot.alpha = 1.0f;
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         /* Initialization continues immediately into the growth state. */
     case 1:
@@ -3741,7 +3741,7 @@ void KartFx_KartTintTick(DrawEffect *e) {
         case 2:
             if (DecayTo(&e->work.tint.alpha, 0.01f, 0.0f)) {
                 e->work.tint.alpha = 0.0f; ResetShadow(e);
-                e->state = 1; e->step = 0; return;
+                e->state = DRAWEFFECT_STATE_RUN; e->step = 0; return;
             }
             break;
         }

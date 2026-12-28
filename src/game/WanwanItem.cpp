@@ -38,7 +38,7 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
                                     &work->u14.tether) != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -81,7 +81,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -170,7 +170,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 work->launch = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));
@@ -316,7 +316,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 5:
@@ -339,7 +339,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             }
             self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
@@ -356,7 +356,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 7;
             return;
         }
@@ -375,7 +375,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = ITEMHIT_OFF;
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 5;
                 return;
             }
@@ -383,7 +383,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_ReleaseLock(self);
             self->hitState = ITEMHIT_OFF;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
         }
         break;
@@ -399,7 +399,7 @@ void WanwanItem_Tick(ItemObject *self) {
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
         WanwanItem_TickActive(self, work);

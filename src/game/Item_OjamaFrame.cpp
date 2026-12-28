@@ -51,7 +51,7 @@ static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
         }
         break;
     }
@@ -69,7 +69,7 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -87,7 +87,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
             }
         }
         break;
@@ -126,7 +126,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -170,13 +170,13 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (sub->target->effectsEnabled == 0) {
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 0;
             return;
         }
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         return;
     case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -185,7 +185,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 1;
         return;
     case ITEMCOLL_DEFLECTED:
@@ -214,12 +214,12 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
             self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 6;
         return;
     }
@@ -228,7 +228,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0, 0);
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 7;
         return;
     }
@@ -236,7 +236,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOff(self);
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         return;
     }
     if (sub->timers[0] != 0) {
@@ -244,7 +244,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_HitOff(self);
     self->state = ITEM_STATE_REACT;
-    self->step = 0;
+    self->step = ITEM_STEP_SETUP;
     self->mode = 5;
 }
 

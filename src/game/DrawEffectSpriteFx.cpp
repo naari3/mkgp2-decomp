@@ -377,7 +377,7 @@ void RisingTextSprite_Update(ItemObject *self) {
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
         (w->timers[0]) = g_risingTextDuration;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         if ((w->timers[0]) != 0) {
             self->velocity.y += g_risingTextBoostAccel;
@@ -563,7 +563,7 @@ void MagnetRing_DrawCb(DrawEffect *self);
  * and installs MagnetRing_DrawCb; once the owner sets finished it
  * frees them and itself. */
 void MagnetRing_Update(DrawEffect *self) {
-    if (self->state == 0) {
+    if (self->state == DRAWEFFECT_STATE_SETUP) {
         self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotA->slot.BindResource(0x90);

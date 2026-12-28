@@ -712,7 +712,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
             Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &root);
         }
-        effect->state = 1;
+        effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         break;
     case DRAWEFFECT_STATE_RUN:
