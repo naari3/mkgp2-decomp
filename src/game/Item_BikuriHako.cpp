@@ -30,6 +30,13 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 
+/* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
+ * held in the hand, then thrown or dropped. It hovers 8 units above the
+ * ground, bobbing. A kart that runs into it is hit and gets the surprise:
+ * the rising text and screen burst when that kart draws effects, else the
+ * box's shards. A blocking kart or an item shatters it; pushed, it circles
+ * the kart that pushed it and goes; it also goes when the hit registry
+ * drops it. */
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
     Item_EaseScale(self, 1.0f);
     self->sprite.alpha = self->sprite.alpha - 0.1f;
