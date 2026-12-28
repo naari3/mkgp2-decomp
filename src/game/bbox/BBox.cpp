@@ -29,16 +29,15 @@ int g_bboxNodeCount;
 
 /* The octant of `box` that holds the sphere, or -1 when it touches several. */
 inline int BBox::FindOctant(Vec *pos, float radius) {
-    float cx, hz, hy, hx;
-    hx = 0.25f * (max.x - min.x);
+    float cx, hz, hy;
+    float hx = 0.25f * (max.x - min.x);
     hy = 0.25f * (max.y - min.y);
     hz = 0.25f * (max.z - min.z);
     for (cursor = 0; cursor < 8; cursor++) {
         int oct = cursor;
-        float cy, cz;
         cx = hx * g_bboxOctantDirs[oct].x + center.x;
-        cy = hy * g_bboxOctantDirs[oct].y + center.y;
-        cz = hz * g_bboxOctantDirs[oct].z + center.z;
+        float cy = hy * g_bboxOctantDirs[oct].y + center.y;
+        float cz = hz * g_bboxOctantDirs[oct].z + center.z;
         if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz &&
             pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) {
             return oct;
@@ -124,9 +123,8 @@ void BBox::Clear() {
 void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
     int oct = FindOctant(pos, radius);
     if (oct >= 0) {
-        BBox *c;
         EnsureChild(oct);
-        for (c = this->child; c; c = c->next) {
+        for (BBox *c = this->child; c; c = c->next) {
             if ((c->oct & 0xf) == oct) {
                 c->Insert(jobj, dobj, pos, radius);
                 return;
@@ -179,11 +177,10 @@ void BBox::FreeEntries() {
 /* Adds the octant `oct` child box unless it already exists. */
 void BBox::EnsureChild(int oct) {
     BBox *c;
-    BBox *nb;
     Vec lo;
     Vec hi;
     float hx, hy, hz;
-    float cx, cy, cz;
+    float cx, cy;
     for (c = this->child; c != 0; c = c->next) {
         int o = c->oct & 0xf;
         if (o == oct) {
@@ -195,14 +192,14 @@ void BBox::EnsureChild(int oct) {
     hz = 0.25f * (this->max.z - this->min.z);
     cx = hx * g_bboxOctantDirs[oct].x + this->center.x;
     cy = hy * g_bboxOctantDirs[oct].y + this->center.y;
-    cz = hz * g_bboxOctantDirs[oct].z + this->center.z;
+    float cz = hz * g_bboxOctantDirs[oct].z + this->center.z;
     lo.x = cx - hx;
     lo.y = cy - hy;
     lo.z = cz - hz;
     hi.x = cx + hx;
     hi.y = cy + hy;
     hi.z = cz + hz;
-    nb = new BBox(&lo, &hi, this, oct);
+    BBox *nb = new BBox(&lo, &hi, this, oct);
     if (this->child == 0) {
         this->child = nb;
     } else {
@@ -227,8 +224,7 @@ void BBox::EnsureChild(int oct) {
 void BBox::Visible() {
     if (Cull_SphereInFrustum(&center, radius)) {
         {
-            ShadowEntry *l;
-            for (l = head; l; l = l->next) {
+            for (ShadowEntry *l = head; l; l = l->next) {
                 if (!(l->jobj->flags & 0x10)) {
                     if (Cull_SphereVisible(&l->pos, l->radius)) {
                         l->dobj->flags &= ~1;
@@ -239,8 +235,7 @@ void BBox::Visible() {
             }
         }
         {
-            BBox *c;
-            for (c = child; c; c = c->next) {
+            for (BBox *c = child; c; c = c->next) {
                 c->Visible();
             }
         }
@@ -250,9 +245,8 @@ void BBox::Visible() {
 }
 
 void BBox::HideList() {
-    ShadowEntry *l;
     BBOX_ASSERT(this);
-    for (l = head; l; l = l->next) {
+    for (ShadowEntry *l = head; l; l = l->next) {
         l->dobj->flags |= 1;
     }
 }
@@ -261,8 +255,7 @@ void BBox::Hide() {
     BBOX_ASSERT(this);
     HideList();
     {
-        BBox *c;
-        for (c = child; c; c = c->next) {
+        for (BBox *c = child; c; c = c->next) {
             c->Hide();
         }
     }

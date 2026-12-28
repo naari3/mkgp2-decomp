@@ -152,8 +152,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     start.v[12] = amp * cosf(angle) + base.x;
     start.v[13] += axis.y;
     start.v[14] = amp * sinf(angle) + base.z;
-    clPlaneHitManager *mesh;
-    mesh = teSingleton<clPlaneHitManager>::GetInstance();
+    clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
         Vec from = { base.x, start.v[13] + 25.0f, base.z };
         Vec to = { base.x, start.v[13] - axis.y, base.z };
@@ -176,8 +175,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
 /* Cast a ray against the special collision faces from 25 above the start
  * pose to vel.y below it; on a hit, put the start pose 25 below the hit. */
 inline void nsCarBodyDamage::clFlyDamage::Snap() {
-    clPlaneHitManager *mesh;
-    mesh = teSingleton<clPlaneHitManager>::GetInstance();
+    clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
         Vec from = { start.v[12], start.v[13] + 25.0f, start.v[14] };
         Vec to = { start.v[12], start.v[13] - vel.y, start.v[14] };
@@ -200,8 +198,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     start.v[12] = pos.x;
     start.v[13] = pos.y * (1.0f - t) + (17.0f + pos.y) * t;
     start.v[14] = pos.z;
-    clPlaneHitManager *mesh;
-    mesh = teSingleton<clPlaneHitManager>::GetInstance();
+    clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
         Vec from = { pos.x, start.v[13], pos.z };
         Vec to = { pos.x, start.v[13] - 5.0f, pos.z };
@@ -446,13 +443,11 @@ void nsCarBodyDamage::clTornadoDamage::Init() {
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]
  * in registers across both matrix copies as in the target. */
 int CarDamageActions::TornadoLift(const Matrix44 *pose) {
-    nsCarBodyDamage::clTornadoDamage *st;
-
     if (this->active != 0) {
         return 0;
     }
     this->active = this->tornado.get();
-    st = this->tornado.get();
+    nsCarBodyDamage::clTornadoDamage *st = this->tornado.get();
     st->Init();
     st->count = 0;
     st->axis.Set(0.0f, 10.0f, 0.0f);
