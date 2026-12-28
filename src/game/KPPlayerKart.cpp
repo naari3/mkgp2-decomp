@@ -97,7 +97,8 @@ void KPPlayerKart::Clear() {
     this->rHandNull = 0;
 }
 
-/* KPPlayerKart::StartPose: starts the player kart's character pose animation. */
+/* The result pose (KARTANIM_LOSES, looped to CharacterData::placedAnimEnd)
+ * with the character's hand pose. */
 void KPPlayerKart::StartPose() {
     this->animNext = KARTANIM_LOSES;
     this->frame = 0.0f;
@@ -129,6 +130,8 @@ int KPPlayerKart::AnimFireballHit() {
     return 1;
 }
 
+/* The jump (clCGameKP, when the lane command detects a jump): the jump of
+ * the current hand pose. Returns 0 while another request still plays. */
 int KPPlayerKart::AnimJump() {
     if (this->animNext != 0) {
         return 0;
@@ -173,6 +176,8 @@ int KPPlayerKart::AnimJump() {
     return 1;
 }
 
+/* The cheer when the thrown shell hits a block (KARTANIM_JOY), only with
+ * empty hands. */
 int KPPlayerKart::AnimShellHit() {
     if (this->animNext != 0) {
         return 0;
@@ -191,6 +196,7 @@ int KPPlayerKart::AnimShellHit() {
     return 1;
 }
 
+/* Takes the landed shell in an open hand (HOLDPOSE_PA). */
 unsigned char KPPlayerKart::AnimHoldShell() {
     if (this->animNext != 0) {
         return 0;
@@ -208,6 +214,8 @@ unsigned char KPPlayerKart::AnimHoldShell() {
     return 1;
 }
 
+/* Throws the held shell forward and empties the hands. Returns 0 with
+ * nothing held. */
 unsigned char KPPlayerKart::AnimThrowShell() {
     int base = this->animBase;
     int cur;
@@ -234,6 +242,7 @@ unsigned char KPPlayerKart::AnimThrowShell() {
     return 1;
 }
 
+/* Drops the held shell (time ran out): back to steering, empty hands. */
 int KPPlayerKart::AnimDropShell() {
     int base = this->animBase;
     int cur;
@@ -260,9 +269,9 @@ int KPPlayerKart::AnimDropShell() {
     return 1;
 }
 
-/*
- * 0x8012B48C..0x8012B924: challenge scene init.
- */
+/* 0x8012B48C..0x8012B924: loads the kart, driver and animation models of
+ * character id, binds them to follow and finds the tire, engine and hand
+ * joints. Peach also gets her pony tail (pony.dat). */
 KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     KartModelFiles *files;
     CharacterData *chara;
@@ -347,7 +356,7 @@ KPPlayerKart::~KPPlayerKart()
     }
 }
 
-/* Plays the lean animation of the given set (5, 10 or 15 behind animBase),
+/* Plays the steering pose set (KARTANIM_TAMB_CEN, _L or _R) for animBase,
  * blending into it while leanBlend is below 1. */
 void KPPlayerKart::DriveLean(int set) {
     this->leanSet = set;
@@ -367,6 +376,10 @@ void KPPlayerKart::DriveLean(int set) {
     }
 }
 
+/* Per frame: eases steer to target and lean after it, plays the current
+ * request (the win / result pose loops, the others blend in and out of
+ * the steering poses), shows the hand joint of pose, bobs the engine and
+ * body joints and swings the attachment faster with a higher vel. */
 int KPPlayerKart::Update(float target) {
     float leanFrame;
     float end;
@@ -541,6 +554,7 @@ int KPPlayerKart::Update(float target) {
     return 1;
 }
 
+/* Draws the kart, its tires, the driver and the attachment. */
 void KPPlayerKart::Draw() {
     HSD_JObj *j;
 
