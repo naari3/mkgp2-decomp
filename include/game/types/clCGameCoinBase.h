@@ -33,6 +33,7 @@ struct clCGameCoinBase {
     clCGameCoinBase(const char *modelFile, const char *trailFile);
     clCGameCoinBase(const char *modelFile, const char *trailFile, int trails); /* clCGameKPCoin */
     int FindFreeShot();
+    void FireShot(Vec *pos, Vec *dir);
     void Spawn(int kind, const Vec &pos, float angle);
     void Launch(Vec *pos, float kx, float kz, float spread);
 };

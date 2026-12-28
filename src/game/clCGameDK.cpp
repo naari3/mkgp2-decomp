@@ -227,24 +227,24 @@ inline int clCGameCoinBase::FindFreeShot() {
 }
 
 /* Throws a coin from pos with velocity dir, when card play is on. */
-static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
+inline void clCGameCoinBase::FireShot(Vec *pos, Vec *dir) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
         if (SoundMgr_IsActive(0xab) == 1) {
             SoundMgr_Stop(0xab);
         }
         SoundMgr_PlaySE(0xab);
-        int i = s->FindFreeShot();
-        s->shots[i].active = 1;
-        s->shots[i].timer = 0;
-        s->shots[i].alpha = 0.0f;
-        s->shots[i].rot = 0.0f;
-        s->shots[i].pos.x = pos->x;
-        s->shots[i].pos.y = pos->y;
-        s->shots[i].pos.z = pos->z;
-        s->shots[i].vel.x = dir->x;
-        s->shots[i].vel.z = dir->z;
-        s->shots[i].vel.y = dir->y;
+        int i = FindFreeShot();
+        shots[i].active = 1;
+        shots[i].timer = 0;
+        shots[i].alpha = 0.0f;
+        shots[i].rot = 0.0f;
+        shots[i].pos.x = pos->x;
+        shots[i].pos.y = pos->y;
+        shots[i].pos.z = pos->z;
+        shots[i].vel.x = dir->x;
+        shots[i].vel.z = dir->z;
+        shots[i].vel.y = dir->y;
     }
 }
 
@@ -261,7 +261,7 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
         dir.z = 0.42f * (0.4f * vel.z + dir.z);
         dir.y = 2.0f;
         clCGameCoinBase *shots = this->shots;
-        NkFireShot(shots, &hit, &dir);
+        shots->FireShot(&hit, &dir);
     }
 }
 
