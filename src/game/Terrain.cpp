@@ -344,27 +344,9 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec
 /* The height reported when there is no ground. */
 static const float kNoGround = -1e+05f;
 
-/* fakematch: read the sentinel before X, then read Z before the grid.
- * Natural form: plain reads schedule both pairs in the opposite order (98.91%).
- * Capture X before writing through the potentially aliasing height.
- * Retried 2026-12-04 under GC/2.6 with plain reads in the orders
- * (store, x, z), (x, z, store) and (x, store, z): none gives the target's
- * K, x, store, z sequence.
- * 12-25: 192 forms with pointers advanced by hand and self-assigned locals:
- * none is closer. */
-static float Terrain_InitHeight(const float *pos, float *height) {
-    const volatile float &sentinel = kNoGround;
-    float initial = sentinel;
-    float x = pos[0];
-    *height = initial;
-    return x;
-}
-
-static TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z) {
-    TerrainGrid *volatile &grid = g_collisionData.grid;
-    z = pos[2];
-    return grid;
-}
+/* Read through this, x is loaded after the no-ground height and before its
+ * store, as in the image. */
+static float GetX(const Vec &v) { return v.x; }
 
 /* The ground under pos (above or below it): the first collision triangle of
  * pos's grid cell that pos lies over gives the height of its plane at pos's
@@ -421,7 +403,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(Vec *pos, float *outHeight, Vec
     return 0;
 }
 
-extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float *outHeight, Vec *outNormal,
+extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, float *outHeight, Vec *outNormal,
                                                                 unsigned int *outAttr, float penetration)
 {
     ScopedTimer timer(METRIC_GRCHK);
@@ -443,43 +425,11 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float 
     if (g_collisionData.grid == 0) {
         return 0;
     }
-    x = Terrain_InitHeight(&pos->x, outHeight);
-    float z;
-    grid = Terrain_ReadGrid(&pos->x, z);
-    /* fakematch (volatile): reading offsetX through a volatile view gives the
-     * target's FPR numbering. natural: col = (x + grid->offsetX) / ...
-     * Tried 12-23 with every volatile of this function and its two helpers
-     * removed: plain `x = pos->x; *outHeight = -1e+05f; z = pos->z;`
-     * gives the target's load and store order and size (1176), with the
-     * sentinel in f0 and x in f1 where the target has f1 and f0 (41 lines
-     * follow from that). A const `pos`, a named local for the sentinel and
-     * the store written first change nothing.
-     * 12-24 (lane 1, colouring trace): the 41 lines come from z. As a
-     * named local it gets the lowest FPR vreg and is coloured last, so it
-     * takes f5 around offsetX's f2; the target's z f2 / offsetX f3 needs z
-     * coloured before the offsetX load, i.e. a fresh value. With no
-     * volatile anywhere, `float initial = K; float x = pos->x; *height =
-     * initial;` in Terrain_InitHeight, `grid = g_collisionData.grid;` and
-     * `row = (pos->z + grid->offsetZ) / ...` (as Terrain_GetGroundHeight
-     * writes it) every register matches and only two pairs are scheduled
-     * the other way: x before K, and the grid reload before z (4 lines,
-     * size equal). Row before col gives 28. A text permuter seeded with
-     * that form (12 minutes, 3 workers) found nothing better that is still
-     * correct code. The sentinel as the literal -1e+05f instead of the extern
-     * gives the same two pairs (measured 12-24).
-     * 12-25 (fable thread): the same two pairs with every compiler from GC/1.3
-     * to 2.7, with the sentinel as this file's own static const, and in 1280
-     * combinations of small inlines for the store and for the cell indices.
-     * Later that day: with the sentinel's local assigned twice (`k = k;`) its
-     * load comes first, as in the target, and one difference is left, the grid
-     * reload before the z load (2 lines); about 10900 forms of the two reads
-     * (double assignments, references, pointers, helpers) keep it.
-     * 12-28: the sentinel, z and grid held in locals that the loop below
-     * assigns again (h, y, best, z; what fitted clEzNamCam2): same two pairs. */
-    const volatile TerrainGrid *gridForOffset = grid;
-    float offsetX = gridForOffset->offsetX;
-    col = (x + offsetX) / grid->cellWidth;
-    row = (z + grid->offsetZ) / grid->cellDepth;
+    x = GetX(*pos);
+    *outHeight = kNoGround;
+    grid = g_collisionData.grid;
+    col = (x + grid->offsetX) / grid->cellWidth;
+    row = (pos->z + grid->offsetZ) / grid->cellDepth;
     if (col < 0 || row < 0 || col >= grid->width || row >= grid->height) {
         return 0;
     }
