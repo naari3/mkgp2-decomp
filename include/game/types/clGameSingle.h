@@ -20,12 +20,12 @@ public:
     JyugemuReverseFlag *jyugemuReverse;
     FinalLapBanner *lapBanner;
     CourseEnvironment *environment;
-    void *pad18;
+    void *unused18;     /* 0x18: never read or written */
     clCamera *scene;
-    void *pad20[2];
+    void *unused20[2];  /* 0x20: never read or written */
     clShadow *camera;
     HudManager *hud;
-    void *pad30;
+    void *unused30;     /* 0x30: never read or written */
     AISystem *ai;
     clObjCollChecker *coll;
     ItemShowcase *overlay;
