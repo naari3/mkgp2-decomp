@@ -78,6 +78,7 @@ struct clMapAnim : clMapAnimBase {
     const TrackSet *tracks;
     TrackState state[9];
     std::vector<MatrixChild *> children;
+    void AddChild(HSD_JObj *child) { children.push_back(new MatrixChild(joint, child)); }
     clMapAnim(HSD_JObj *j, const TrackSet *t) : clMapAnimBase(j), tracks(t) {
         state[0].frame = 0; state[0].key = 0;
         state[1].frame = 0; state[1].key = 0;
