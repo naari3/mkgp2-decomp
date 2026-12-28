@@ -110,6 +110,12 @@ void Item_Tick_SuperStar(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* The steps of the used super star (0 is ITEM_STEP_SETUP). */
+enum SuperStarStep {
+    SUPERSTAR_SPIN = 1, /* two turns */
+    SUPERSTAR_RISE = 2
+};
+
 /* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a
  * spark spray around it (Item_Tick_SuperStar). Used (launch 1), it stays at
  * the spot by the kart where it was let go, spins two turns, then rises,
@@ -128,7 +134,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->u18.f = 0.0f;
         sub->timers[0] = 0;
         self->step++;
-    case ITEM_STEP_RUN:
+    case SUPERSTAR_SPIN:
         sub->u18.f += 0.69813156f;
         if (12.740901f < sub->u18.f) {
             sub->u18.f = 0.0f;
@@ -136,7 +142,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
             self->step++;
         }
         break;
-    case 2:
+    case SUPERSTAR_RISE:
         sub->u1C.speed += g_superStarRiseAccel;
         sub->u14.height += sub->u1C.speed;
         if (g_superStarFadeHeight < sub->u18.f) {
