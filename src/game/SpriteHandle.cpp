@@ -830,6 +830,8 @@ int ResCtrl::CreateHandle(int layer) {
     return CreateHandleEx(layer, 1);
 }
 
+/* Two identical wrappers of SpriteHandle_DrawAllLayers: the scenes call
+ * this one, the viewers, the test mode and clFlow the next. */
 extern "C" void SpriteHandle_DrawAllLayersThunk2(void) {
     SpriteHandle_DrawAllLayers();
 }
