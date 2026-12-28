@@ -149,6 +149,9 @@ extern "C" void clCpopSuccess_Preload(void) {
     }
 }
 
+/* The challenge "SUCCESS" (with a card "FINISH") word: grows in from 0.3 with
+ * a bounce and a white flash, an additive copy swelling and fading behind
+ * it, then holds about 80 frames before the squash that starts Hold. */
 void clCpopSuccess::Intro() {
     float sx = scale[0].Value();
     float sy = scale[1].Value();
@@ -219,6 +222,8 @@ void clCpopSuccess::Intro() {
     }
 }
 
+/* The word squashes, then vanishes as two additive copies stretch and slide
+ * apart (106 pixels each way); finishState is set at the end. */
 void clCpopSuccess::Hold() {
     float sx = scale[0].Value();
     float sy = scale[1].Value();
