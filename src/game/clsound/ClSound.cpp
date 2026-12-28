@@ -624,7 +624,7 @@ void SoundHeap_Free(void *ptr) {
 /* Reads file name whole into a heap buffer rounded up to 32 bytes (filled
  * with 0xE0 first) and stores it in *output, or 0 when the open, the
  * allocation or the read fails; the file is closed only after a good read. */
-static inline void LoadSoundFile(const char *name, void **output) {
+static void LoadSoundFile(const char *name, void **output) {
     DVDFileInfo file;
     unsigned long size; /* u32 */
     int result;
@@ -658,7 +658,7 @@ static inline void LoadSoundFile(const char *name, void **output) {
 }
 
 /* The reverb (5 s, half wet) and chorus settings of the two aux buses. */
-static inline void PrepareEffects(SND_AUX_REVERBHI *reverb, SND_AUX_CHORUS *chorus) {
+static void PrepareEffects(SND_AUX_REVERBHI *reverb, SND_AUX_CHORUS *chorus) {
     reverb->tempDisableFX = 0;
     reverb->time = 5.0f;
     reverb->preDelay = 0.1f;
@@ -673,14 +673,14 @@ static inline void PrepareEffects(SND_AUX_REVERBHI *reverb, SND_AUX_CHORUS *chor
     sndAuxCallbackPrepareChorus(chorus);
 }
 
-static inline void ResetEvents(SoundEvent *events) {
+static void ResetEvents(SoundEvent *events) {
     int i;
     for (i = 0; i < SOUND_QUEUE_LEN; i++) {
         events[i].id = -1;
     }
 }
 
-static inline void ResetStreams(ClStreamSlot *streams) {
+static void ResetStreams(ClStreamSlot *streams) {
     int i;
     for (i = 0; i < 4; i++) {
         streams[i].id = -1;
@@ -796,7 +796,7 @@ void ClSound_Shutdown(void) {
 /* A pending event waits out its countdown and becomes active; a released
  * one waits out its countdown and is removed, the rest of the queue moving
  * up a place. */
-static inline void UpdateSoundEvents(void) {
+static void UpdateSoundEvents(void) {
     SoundEvent *next;
     int i, j;
 
@@ -829,7 +829,7 @@ static inline void UpdateSoundEvents(void) {
     }
 }
 
-static inline void UpdateActiveStreams(void) {
+static void UpdateActiveStreams(void) {
     int k;
 
     for (k = 0; k < 4; k++) {
@@ -853,7 +853,7 @@ void ClSound_Update(void) {
 
 /* The debug list of queued sound events, one row each (up to 29): id and
  * category, coloured by whether it waits, plays or ended. */
-static inline void DrawSoundEvents(void) {
+static void DrawSoundEvents(void) {
     SoundEvent *event;
     int row;
     int i;
@@ -1073,7 +1073,7 @@ unsigned char ClSound_Calc3DParams(unsigned int id, const Vec *position, unsigne
 
 /* Marks a queued sound as released and moves it up behind the ones released
  * before it. */
-static inline void SoundQueue_Stop(unsigned int id) {
+static void SoundQueue_Stop(unsigned int id) {
     int i;
     for (i = 0; i < SOUND_QUEUE_LEN; i++) {
         if (g_soundQueue[i].id == 0xFFFFFFFF) {
@@ -1096,7 +1096,7 @@ static inline void SoundQueue_Stop(unsigned int id) {
 }
 
 /* The slot of a playing sound id, or -1 (stopped or stopping slots skipped). */
-static inline int FindSlot(unsigned int id) {
+static int FindSlot(unsigned int id) {
     int i;
     for (i = 0; i < 32; i++) {
         if (id == g_soundVoices[i].id && !(g_soundVoices[i].flags & CLVOICE_STATE)) {
@@ -1106,7 +1106,7 @@ static inline int FindSlot(unsigned int id) {
     return -1;
 }
 
-static inline int SoundQueue_Find(unsigned int id) {
+static int SoundQueue_Find(unsigned int id) {
     int i;
     for (i = 0; i < SOUND_QUEUE_LEN; i++) {
         if (g_soundQueue[i].id == 0xFFFFFFFF) {
@@ -1119,7 +1119,7 @@ static inline int SoundQueue_Find(unsigned int id) {
     return -1;
 }
 
-static inline void SoundQueue_RemoveAt(int found) {
+static void SoundQueue_RemoveAt(int found) {
     for (int i = found; i < SOUND_QUEUE_LEN - 1; i++) {
         g_soundQueue[i] = g_soundQueue[i + 1];
     }
@@ -1127,7 +1127,7 @@ static inline void SoundQueue_RemoveAt(int found) {
 }
 
 /* Moves id to the end of the event queue as pending, 10 frames to go. */
-static inline void SoundQueue_Push(unsigned int id) {
+static void SoundQueue_Push(unsigned int id) {
     int i = SoundQueue_Find(id);
     if (i >= 0) {
         SoundQueue_RemoveAt(i);
@@ -1379,7 +1379,7 @@ unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *points, int coun
     return 1;
 }
 
-static inline void SetVol(int i, unsigned char vol) {
+static void SetVol(int i, unsigned char vol) {
     if (vol != g_soundVoices[i].scale) {
         g_soundVoices[i].scale = vol;
         g_soundVoices[i].flags |= CLVOICE_DIRTY_VOLUME;

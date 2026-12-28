@@ -86,7 +86,7 @@ public:
 /* The scene for a g_yokomeJobs type. Only "Item Setting" (6) and "Result
  * Disp" (15) have their own; every other entry opens the menu system, so
  * most of the list's tests no longer exist in this build. */
-static inline clSceneInterface *CreateJob(int type) {
+static clSceneInterface *CreateJob(int type) {
     switch (type) {
     case 6:
         return clItemViewer_Create();

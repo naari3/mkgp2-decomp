@@ -28,7 +28,7 @@
 
 ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
 
-static inline void CrossInto(Vec3c *o, const Vec3c &a, const Vec3c &b) {
+static void CrossInto(Vec3c *o, const Vec3c &a, const Vec3c &b) {
     float cx, cy, cz;
     cy = a.z * b.x - a.x * b.z;
     cz = a.x * b.y - a.y * b.x;

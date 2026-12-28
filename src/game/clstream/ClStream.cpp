@@ -129,13 +129,13 @@ extern "C" void ClStream_SetAttractMode(unsigned char on) {
 }
 
 /* Interrupts off while the stream table is changed; Lock and Unlock nest. */
-static inline void Lock(void) {
+static void Lock(void) {
     if (g_ClStream_LockDepth++ == 0) {
         g_ClStream_SavedInterruptLevel = OSDisableInterrupts();
     }
 }
 
-static inline void Unlock(void) {
+static void Unlock(void) {
     if (g_ClStream_LockDepth != 0) {
         if (--g_ClStream_LockDepth == 0) {
             OSRestoreInterrupts(g_ClStream_SavedInterruptLevel);
@@ -145,7 +145,7 @@ static inline void Unlock(void) {
 
 /* Takes the first idle of the five stream slots and clears it. -1 when all
  * are in use. */
-static inline unsigned int AllocStream(void) {
+static unsigned int AllocStream(void) {
     unsigned int i;
     for (i = 0; i < 5; i++) {
         if (g_ClStreams[i].state == CLSTREAM_IDLE) {
@@ -190,7 +190,7 @@ extern "C" int ClStream_PlayMono(const char *path, unsigned char rate, unsigned 
     return i;
 }
 
-static inline ClStream *GetStream(unsigned int i) {
+static ClStream *GetStream(unsigned int i) {
     return &g_ClStreams[i];
 }
 
