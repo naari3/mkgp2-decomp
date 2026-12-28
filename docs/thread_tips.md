@@ -15686,3 +15686,12 @@ The tables of random numbers have one pair of readers,
 `NextRand64(int &index)` and `NextRand48` in miyazakishare/DListUtil.h. The
 units that write `scale * g_randTable64[index++] + base` inside a member
 (clWCBlossom, clWCSnow) differ through it, and some count before they read.
+## Comments left above the wrong function (12-28 23:05Z, lane 1)
+
+After a file's order was reversed or functions became members, some
+comments stayed where they were. `python3 -I tools/helpers/comment_drift.py
+[FILE ...]` lists the leads: a comment naming another function of the file,
+quoting another function's address, a `==== Name (0x...) ====` heading with
+the function elsewhere, "X above/below" on the wrong side, and comments of
+member functions that still say `self`. Below 0x80140000 the 12-28 sweep
+left only deliberate hits (17 project-wide).

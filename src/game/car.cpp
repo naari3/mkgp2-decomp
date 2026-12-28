@@ -1030,7 +1030,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 */
     return ratio;
 }
 
-/* Built with GC/2.6 (configure.py): with a const-qualified self its scheduler
+/* Built with GC/2.6 (configure.py): with a const member function its scheduler
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
 int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
