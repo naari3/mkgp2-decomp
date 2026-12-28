@@ -10,7 +10,7 @@
 struct DrawEffectParams_hitFlash {
     float time;       /* frames x 2/3 since the spawn */
     float keyOffset;  /* added to the key times (hitFlashDelay) */
-};  /* ItemHitFlash_PartTick */
+};  /* Effect_ItemHitFlashPart_Update */
 struct DrawEffectParams_scaled {
     float base;  /* scale = base * grow */
     float grow;

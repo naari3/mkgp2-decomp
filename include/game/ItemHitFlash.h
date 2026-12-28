@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void ItemHitFlash_Spawn(DrawEffect *self);
+void Effect_ItemHitFlash_Spawn(DrawEffect *self);
 
 }
 

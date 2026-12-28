@@ -1,7 +1,7 @@
 /* 0x800B4C28..0x800B510C: the flash where an item hits a kart. DrawEffect
  * types 2, 3 and 4 (the item's g_itemClassTable effect column; Item.cpp
  * spawns them at the hit point) are the green, red and bio flashes.
- * ItemHitFlash_Spawn starts one part per non-zero
+ * Effect_ItemHitFlash_Spawn starts one part per non-zero
  * g_itemHitFlashResources[bank][role][slot] entry: role 0 is the coloured hit
  * burst (FXMODEL_GREEN_HIT, FXMODEL_RED_HIT, FXMODEL_BIO_HIT) with a
  * FXMODEL_GRAY_HIT puff, role 1 the FXMODEL_BELT_HIT rings, role 2 the
@@ -44,11 +44,11 @@ struct DrawEffect;
 #define SLOT (self->work.flags[2])
 
 /* Defined below. */
-void ItemHitFlash_PartTick(DrawEffect *self);
+void Effect_ItemHitFlashPart_Update(DrawEffect *self);
 
 /* Splits a hit flash (green, red or bio bank by type) into its parts, one
  * effect per resource of the bank's three roles, and frees itself. */
-void ItemHitFlash_Spawn(DrawEffect *self) {
+void Effect_ItemHitFlash_Spawn(DrawEffect *self) {
     int bank, role, slot;
     DrawEffect *child;
     switch (self->type) {
@@ -65,7 +65,7 @@ void ItemHitFlash_Spawn(DrawEffect *self) {
     for (role = 0; role < 3; role++) {
         for (slot = 0; slot < 3; slot++) {
             if (g_itemHitFlashResources[bank][role][slot]) {
-                child = DrawEffect_SpawnDirect(ItemHitFlash_PartTick);
+                child = DrawEffect_SpawnDirect(Effect_ItemHitFlashPart_Update);
                 if (child) {
                     Vec3_Copy(&child->pos, &self->pos);
                     child->work.flags[0] = bank;
@@ -81,7 +81,7 @@ void ItemHitFlash_Spawn(DrawEffect *self) {
 
 /* One part of a hit flash: runs its scale and alpha keys (delayed by its
  * slot) for 30 frames, kept at its offset from the kart it hit. */
-void ItemHitFlash_PartTick(DrawEffect *self) {
+void Effect_ItemHitFlashPart_Update(DrawEffect *self) {
     Vec parent, delta;
     float t0, t1, t2, s0, s1, s2, a0, a1, a2, phase, blend;
     Vec *camera;

@@ -40,7 +40,7 @@ static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 /* The laughing bag (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). Held until
  * used, then thrown and flying for 300 frames (Item_WaraiBukuro_HeldThrown).
  * A kart it hits gets it stuck above it, swinging and laughing
- * (DrawEffect_Cb_WaraiLine), for 480 frames (660 with longLife;
+ * (Effect_WaraiLine_Update), for 480 frames (660 with longLife;
  * Item_WaraiBukuro_ClingToKart); an item striking that kart knocks it off. A
  * blocking kart, an item, a wall, a fall or the end of its time make it
  * settle on the ground and fade; pushed, it circles the pusher. */
@@ -148,7 +148,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
         } else {
             vis = 0;
         }
-        VfxLaugh_Tick(w->fx, jp, vis, self->scale, self->sprite.alpha);
+        Effect_WaraiLine_FollowItem(w->fx, jp, vis, self->scale, self->sprite.alpha);
     }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
@@ -383,7 +383,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_WaraiLine);
+        w->fx = DrawEffect_SpawnDirect(Effect_WaraiLine_Update);
         w->timers[1] = 10;
         Item_NextStep(self);
     case ITEM_STEP_RUN:

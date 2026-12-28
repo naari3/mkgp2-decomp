@@ -14,9 +14,9 @@ extern "C" DrawEffectCallback g_drawEffectTypeCallbacks[18];
 enum DrawEffectType {
     DRAWFX_NONE = 0,
     DRAWFX_KART = 1,             /* KartFx_Master_Update: a kart's effect controller */
-    DRAWFX_HIT_FLASH_GREEN = 2,  /* ItemHitFlash_Spawn, ef_green_hit.dat */
-    DRAWFX_HIT_FLASH_RED = 3,    /* ItemHitFlash_Spawn, ef_red_hit.dat */
-    DRAWFX_HIT_FLASH_BIO = 4,    /* ItemHitFlash_Spawn, ef_bio_hit.dat */
+    DRAWFX_HIT_FLASH_GREEN = 2,  /* Effect_ItemHitFlash_Spawn, ef_green_hit.dat */
+    DRAWFX_HIT_FLASH_RED = 3,    /* Effect_ItemHitFlash_Spawn, ef_red_hit.dat */
+    DRAWFX_HIT_FLASH_BIO = 4,    /* Effect_ItemHitFlash_Spawn, ef_bio_hit.dat */
     DRAWFX_WATER_SPLASH = 5,
     DRAWFX_YELLOW_AURA = 6,
     DRAWFX_FOG = 7,

@@ -17,9 +17,9 @@ CameraView g_drawEffectCamera;
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
     KartFx_Master_Update,
-    ItemHitFlash_Spawn,
-    ItemHitFlash_Spawn,
-    ItemHitFlash_Spawn,
+    Effect_ItemHitFlash_Spawn,
+    Effect_ItemHitFlash_Spawn,
+    Effect_ItemHitFlash_Spawn,
     Effect_WaterSplash_Update,
     Effect_YellowAura_Update,
     Effect_FogSpawner_Update,
