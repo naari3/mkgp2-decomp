@@ -5903,8 +5903,8 @@ unsigned char g_namCamPhotoTaken = 1;
 int g_courseObjectLap = -1;
 int g_syncCupId = -1;
 /* Left behind by code the original link dropped. */
-char clGame_data_8040E1D4[24] = "ERROR! No stage number.";
-char clGame_data_8040E1EC[24] = "ERROR! No stage type.";
+char g_errNoStageNumber[24] = "ERROR! No stage number.";
+char g_errNoStageType[24] = "ERROR! No stage type.";
 /* Item triples (the three items of a kart slot or a round, as in
  * RaceKartSlot::items and g_roundItemChoices). Nothing reads the table. */
 int g_itemTripleTable[49][3] = {
