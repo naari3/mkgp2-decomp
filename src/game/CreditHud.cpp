@@ -46,6 +46,10 @@ CreditHud::~CreditHud() { ReleaseResource(0x46); }
 
 extern "C" void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
 
+/* The "coins / coins per credit" readout. The price shows 0 when the card
+ * action of the active slot (buy, renew, rewrite) is set free in the
+ * operator settings; leading zeros are blanked (a one-digit price moves
+ * left). Without a coin acceptor it shows the "unavailable" picture. */
 void CreditHud::Update() {
     unsigned int ok = CreditMgr_PollAcceptor();
     unsigned char free = 0;
