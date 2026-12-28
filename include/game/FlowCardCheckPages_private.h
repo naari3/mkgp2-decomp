@@ -47,7 +47,7 @@ struct InputManager *GetInputManager(void);
 #include "game/SpriteGroupCreate.h"
 void SetSyncTarget(int target); /* clGame.cpp's */
 #include "game/BootDispatcher.h"
-extern unsigned char g_allCupsComplete[4];
+extern unsigned char g_allCupsComplete[3]; /* by CcClass */
 }
 
 #include "game/FlowCardCheckInterface.h"
