@@ -1563,8 +1563,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 Car_VecCopy(&forwardDir, &forward);
                 forwardDir.y = 0.0f;
                 forwardDir.Normalize();
-                velDir.Cross(forwardDir);
-                if (fabsf(velDir.z + (velDir.x + velDir.y)) < 0.17453292f) {
+                if (fabsf(velDir.Cross(forwardDir)) < 0.17453292f) {
                     flag = 1;
                 }
             }
@@ -1584,15 +1583,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             }
         }
     }
-    {
-        float px;
-        float py;
-        float pz;
-        pz = this->movement->orientation.m[3][2];
-        py = this->movement->orientation.m[3][1];
-        px = this->movement->orientation.m[3][0];
-        this->position.Set(px, py, pz);
-    }
+    this->position.Set(this->movement->orientation.m[3][0], this->movement->orientation.m[3][1], this->movement->orientation.m[3][2]);
     this->visual->SetSpinAngle(this->movement->driveWheelSpin);
     this->visual->ComposeRenderMatrix(&this->movement->previous, &mtxC);
     Mtx4x4_TransposeTo4x3(&mtxC, this->worldMatrix);
