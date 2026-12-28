@@ -848,6 +848,10 @@ float LookupCos(float a) {
     return g_sinLut[(int)(11.377778f * (57.29578f * a + 90.0f)) & 0xFFF];
 }
 
+/* Reads a polygon object's vertex descriptors into g_dlistVtxAttrs (each
+ * attribute's descriptor and its byte offset in a display-list vertex) and
+ * sets g_dlistVtxSize to the vertex size; the walkers below skip the
+ * polygon object when that size is 0. */
 void DList_SetupVtxLayout(VtxDesc *verts) {
     int i;
     g_dlistVtxSize = 0;

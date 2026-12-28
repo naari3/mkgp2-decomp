@@ -53,6 +53,9 @@ unsigned char DObj_GetBoundingSphere(struct HSD_JObj *j, struct HSD_DObj *d, str
 /* Display lists. */
 unsigned int DList_CountFaces(struct HSD_PObj *pobj);
 unsigned char DList_GetPObjWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuad *out);
+/* Up to capacity quads of pobj's display list in world space (through jobj's
+ * matrix): each GX_QUADS quad, and each run of four vertices of a triangle
+ * strip, put in quad order. Returns how many it wrote. */
 int DList_GetWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuadInfo *out, int capacity);
 int DList_GetWorldFaces(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct SpecialFaceSource *faces, int capacity);
 int DList_CountVertices(struct HSD_PObj *pobj);
