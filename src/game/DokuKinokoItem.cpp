@@ -1,0 +1,423 @@
+/*
+ * DokuKinokoItem @ 0x800F4C28..0x800F5B7C (was ShellItem.c).
+ *
+ * The poison and genkaku mushrooms (item ids 0x47/0x48/0x49;
+ * it_q_01_poison_kinoko.dat, it_q_05_magic_kinoko.dat):
+ * DokuKinokoItem_TickReboundOrCarry / DokuKinokoItem_TickHitResolve /
+ * DokuKinokoItem_TickActive / DokuKinokoItem_Update, on game/types/ItemObject.h.
+ *
+ * Master state self->state: 0 init, 1 active, 2 hit, 3 free.
+ * Hit type self->mode: 0 rebound/carry, 3 tether, 4/5/7/9 settle,
+ * 6 orbit-anchor recovery.
+ * Sub-state buffer sub = self->work.
+ */
+
+#include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
+#include "game/ItemMotionInline.h"
+#include "game/MathLib.h"
+#include "game/GameIds.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/types/Vec.h"
+#include "game/SpriteSlot.h"
+#include "game/ItemTracker.h"
+#include "game/clGame.h"
+
+#include "game/ItemObjectManager.h"
+#include "game/KartItem.h"
+#include "game/Item.h"
+struct KartDriver;
+#include "game/SoundMgr_SE.h"
+#include "game/ItemAlias.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
+
+static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
+
+static inline void DokuKinokoItem_Fall(float *v, float g)
+{
+    *v = *v + g;
+}
+
+static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    int code;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
+                                &self->hitBy->position);
+        sub->timers[0] = 0x1e;
+        self->step = (unsigned char)self->step + 1;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 2.0f);
+    code = Item_OrbitAnchorKart(self, &sub->anchor, (int)sub->timers[0], 0.26179934f, 0.26179934f);
+    if (code != 0) {
+        Item_Finish(self);
+    }
+}
+
+static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    int code;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        sub->u14.groundY = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step = (unsigned char)self->step + 1;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY);
+    if (code != 0) {
+        Item_Finish(self);
+    }
+}
+
+void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec kartPos;
+
+    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, (unsigned int *)&sub->timers[0]);
+        self->step = (unsigned char)self->step + 1;
+        /* fallthrough */
+    case ITEM_STEP_RUN:
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+        if (sub->timers[0] == 0) {
+            Item_SetStep(self, 2);
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case 0:
+            if (sub->u00.directHit != 0) {
+                ItemHit_Dispatch(self, 0, &self->position, sub->target);
+            }
+            SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+            sub->anchor.y = 2.0f;
+            sub->anchor.x *= 0.2f;
+            sub->anchor.z *= 0.2f;
+            sub->timers[0] = 10;
+            self->subStep = (unsigned char)self->subStep + 1;
+            break;
+        case 1:
+            break;
+        }
+        DokuKinokoItem_Fall(&sub->anchor.y, -0.1f);
+        Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
+        if (sub->timers[0] == 0) {
+            self->sprite.alpha = self->sprite.alpha - 0.05f;
+            if (self->sprite.alpha < 0.0f) {
+                Item_Finish(self);
+                return;
+            }
+        }
+        break;
+    }
+    Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
+    self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+    Item_EaseScale(self, 2.0f);
+    Item_HideDuringCoinJump(self, sub->target);
+}
+
+void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
+{
+    float groundY;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        if (self->mode != 5) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        if (self->mode == 5) {
+            self->velocity.y = 0.0f;
+        }
+        self->step = (unsigned char)self->step + 1;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode != 5) {
+        DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
+    }
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+        self->position.y = self->position.y + (groundY - sub->u14.groundY);
+        sub->u14.groundY = groundY;
+    }
+    switch (self->mode) {
+    case 4:
+        self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
+        break;
+    case 7:
+        self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
+        break;
+    case 9:
+        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+        break;
+    case 5:
+        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+        break;
+    }
+    Item_EaseScale(self, 2.0f);
+}
+
+void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
+{
+    int collision;
+    float speedCap;
+    float scaleF;
+    float dist;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        if (self->kind == 0x49) {
+            Item_SpawnGroundExplosionAndFX(self);
+            self->scale = 2.0f;
+            self->sprite.alpha = 1.0f;
+            self->sprite.animated = 0;
+            Item_SetStep(self, 2);
+            return;
+        }
+        self->step = (unsigned char)self->step + 1;
+        self->subStep = 0;
+        /* fallthrough */
+    case ITEM_STEP_RUN:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            sub->child = ItemObject_AllocItemSetEffect();
+            Item_BeginFadeIn(self);
+            self->subStep = (unsigned char)self->subStep + 1;
+            /* fallthrough */
+        case ITEM_STEP_RUN:
+            Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f,
+                                      1.0f);
+            Item_HideDuringCoinJump(self, sub->driver);
+            switch (sub->launch) {
+            case 1:
+                self->sprite.animated = 1;
+                sub->launch = 0;
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                Item_FreeAndClear(&sub->child);
+                Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
+                self->step = (unsigned char)self->step + 1;
+                self->subStep = 0;
+                return;
+            case 2:
+                sub->launch = 0;
+                Item_FreeAndClear(&sub->child);
+                Item_Finish(self);
+                return;
+            }
+            Mtx44_GetTranslation_RowMajor(&sub->anchor,
+                                          KartDriver_GetJointByIdx(sub->driver, 0xc));
+            break;
+        }
+        break;
+    case 2: {
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            self->sprite.animated = 1;
+            Item_HitOnWithShadow(self);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            sub->timers[0] = 300;
+            sub->timers[1] = 0;
+            self->subStep = 1;
+            /* fallthrough */
+        case ITEM_STEP_RUN:
+            break;
+        }
+        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+        switch (self->kind) {
+        case ITEM_DOKU_KINOKO:
+            Item_AccelForClass(self, 17.0f, 22.0f);
+            RaceVoice_OnItemMove(&self->position.x);
+            break;
+        case ITEM_GENKAKU_KINOKO:
+            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            Item_AccelForClass(self, 12.0f, 17.0f);
+            break;
+        case 0x49:
+            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            speedCap = 1.0f / Vec3_HorizontalMagnitude(&self->velocity);
+            scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
+            if (sub->homing != 0) {
+                Vec kartPos;
+                Mtx44_GetTranslation_RowMajor(&kartPos,
+                                              KartDriver_GetKartRootMtx(sub->homing));
+                Vec relPos = sZeroVec;
+                relPos.x = kartPos.x - self->position.x;
+                relPos.z = kartPos.z - self->position.z;
+                dist = Vec3_HorizontalMagnitude(&relPos);
+                if (dist < ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f)) {
+                    scaleF = speedCap * dist;
+                }
+            }
+            Vec3_ScaleXZ(&self->velocity, &self->velocity, scaleF);
+            break;
+        }
+        Item_EaseScale(self, 2.0f);
+        collision = ItemCollision_Check(self);
+        switch (collision) {
+        case ITEMCOLL_HIT:
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                        ItemAlias_HitRemapLookup(self->kind), 0);
+            /* fallthrough */
+        case ITEMCOLL_BLOCKED:
+            if (collision == ITEMCOLL_BLOCKED) {
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            }
+            Item_HitOffKeepTarget(self, &sub->target);
+            if (collision == ITEMCOLL_HIT) {
+                sub->u00.directHit = 1;
+            } else {
+                sub->u00.directHit = 0;
+            }
+            Item_React(self, ITEM_REACT_HIT_KART);
+            return;
+        case ITEMCOLL_DEFLECTED:
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            sub->homing = 0;
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            self->position, self->velocity);
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
+            break;
+        case ITEMCOLL_HELD:
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
+            Item_React(self, ITEM_REACT_TETHER);
+            return;
+        case ITEMCOLL_NO_HIT:
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        }
+        if (sub->timers[1] == 0) {
+            ItemTracker_SetTrackPhase(self, 1);
+        }
+        if ((int)self->hitState == ITEMHIT_HIT) {
+            Item_HitOff(self);
+            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_KnockUp(self, 0.2f);
+                SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
+                return;
+            }
+            Item_React(self, ITEM_REACT_PUSHED);
+            return;
+        }
+        Vec wallResult;
+        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
+            Item_HitOff(self);
+            Item_BounceOffWall(0.2f, 2.0f, self, wallResult, 0xcb, 2);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            Item_React(self, ITEM_REACT_WALL);
+            return;
+        }
+        if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+            Item_HitOff(self);
+            self->sprite.castShadow = 0;
+            Item_React(self, ITEM_REACT_FELL);
+            return;
+        }
+        if (sub->timers[0] != 0) {
+            return;
+        }
+        Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+        return;
+    }
+    }
+}
+
+void DokuKinokoItem_Update(ItemObject *self)
+{
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_DOKU_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x4a);
+            break;
+        case ITEM_GENKAKU_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x4b);
+            break;
+        case 0x49:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x17);
+            break;
+        }
+        Item_StartActiveWithPriority(self, 2);
+        /* fallthrough */
+    case ITEM_STATE_ACTIVE:
+        DokuKinokoItem_TickActive(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            DokuKinokoItem_TickReboundOrCarry(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            DokuKinokoItem_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            DokuKinokoItem_TickHitResolve(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            DokuKinokoItem_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            DokuKinokoItem_TickHitResolve(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            DokuKinokoItem_TickHitResolve(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            DokuKinokoItem_TickHitResolve(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        if (self->kind != 0x49) {
+            ItemObject_DecrementCategoryBudget(self);
+        }
+        ItemObject_FreeToPool(self);
+        return;
+    }
+    Item_Move(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    if (sub->timers[0] != 0) {
+        sub->timers[0] = sub->timers[0] - 1;
+    }
+    if (sub->timers[1] != 0) {
+        sub->timers[1] = sub->timers[1] - 1;
+    }
+    if (sub->timers[2] != 0) {
+        sub->timers[2] = sub->timers[2] - 1;
+    }
+    if (sub->timers[3] != 0) {
+        sub->timers[3] = sub->timers[3] - 1;
+    }
+}

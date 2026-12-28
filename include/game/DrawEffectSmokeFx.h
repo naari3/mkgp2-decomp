@@ -45,7 +45,7 @@ extern "C" {
 void EffectVfx4E_TextSplash_Tick(struct DrawEffect *self);
 void EffectVfx7F_PulseFan_Tick(struct DrawEffect *self);
 void EffectVfx88_DustHelix_Tick(struct DrawEffect *self);
-void Effect_CompoundRing_PlaceChildren(struct DrawEffect *effect, void *source, float angle, float scale, float opacity);
+void Effect_CompoundRing_PlaceChildren(struct DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_DustBurst4_Update(struct DrawEffect *self);
 void Effect_KartAuraCompound_Update(struct DrawEffect *effect);
 void Effect_KartGlow_Update(struct DrawEffect *self);

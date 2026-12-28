@@ -92,7 +92,7 @@ game/clRom.cpp:
 	.rodata     start:0x802E9800 end:0x802E9828
 	.sbss       start:0x806D0FE0 end:0x806D0FF8
 
-game/CollisionFile_FixupPointers.c:
+game/CollisionFile_FixupPointers.cpp:
 	.text       start:0x80035220 end:0x80035268
 
 game/Terrain.cpp:
@@ -183,7 +183,7 @@ game/clCab.cpp:
 	.sdata      start:0x806CED90 end:0x806CEDA0
 	.sdata2     start:0x806D2480 end:0x806D2490
 
-game/model.c:
+game/model.cpp:
 	extab       start:0x80005ED0 end:0x80005F18
 	extabindex  start:0x8001FB5C end:0x8001FBC8
 	.text       start:0x8003A154 end:0x8003A71C
@@ -280,7 +280,7 @@ game/YamanaScene_Create.cpp:
 	.text       start:0x8004893C end:0x8004895C
 	.sbss       start:0x806D1068 end:0x806D1070
 
-game/NamCam.c:
+game/NamCam.cpp:
 	extab       start:0x80006850 end:0x80006888
 	extabindex  start:0x800200E4 end:0x80020138
 	.text       start:0x8004895C end:0x80049940
@@ -328,7 +328,7 @@ game/KartItemRender.cpp:
 	.data       start:0x803F776C end:0x803F9880
 	.sdata2     start:0x806D28A8 end:0x806D28C8
 
-game/TornadoEffect.c:
+game/TornadoEffect.cpp:
 	extab       start:0x800075FC end:0x800076B0
 	extabindex  start:0x800207EC end:0x800208A0
 	.text       start:0x80056CB0 end:0x80058DE8
@@ -421,7 +421,7 @@ game/playcamera.cpp:
 	.sdata      start:0x806CEEF0 end:0x806CEEF8
 	.sdata2     start:0x806D2B68 end:0x806D2C18
 
-game/CalcSoundDirection.c:
+game/CalcSoundDirection.cpp:
 	extab       start:0x80007F24 end:0x80007F3C
 	extabindex  start:0x80020E7C end:0x80020EA0
 	.text       start:0x80064D28 end:0x80064F58
@@ -540,7 +540,7 @@ game/clPlaneHitManager.cpp:
 	.sbss       start:0x806D1138 end:0x806D1140
 	.sdata2     start:0x806D2F60 end:0x806D2F80
 
-game/DrawNamCamImage.c:
+game/DrawNamCamImage.cpp:
 	extab       start:0x80008798 end:0x800087A0
 	extabindex  start:0x8002156C end:0x80021578
 	.text       start:0x8007CC9C end:0x8007D0D4
@@ -564,7 +564,7 @@ game/extlib.cpp:
 	.sdata      start:0x806CEFA0 end:0x806CEFA8
 	.sdata2     start:0x806D2FB8 end:0x806D2FC8
 
-game/DVDLoad.c:
+game/DVDLoad.cpp:
 	extab       start:0x800087D8 end:0x80008820
 	extabindex  start:0x800215CC end:0x80021638
 	.text       start:0x8007DC08 end:0x8007E390
@@ -676,7 +676,7 @@ game/OperationClockState.cpp:
 	extabindex  start:0x80021D1C end:0x80021D4C
 	.text       start:0x8008C930 end:0x8008CB3C
 
-game/PlayStats.c:
+game/PlayStats.cpp:
 	extab       start:0x80009280 end:0x800092C0
 	extabindex  start:0x80021D4C end:0x80021DAC
 	.text       start:0x8008CB3C end:0x8008E3E0
@@ -692,7 +692,7 @@ game/texPalette.cpp:
 	.sbss       start:0x806D11F8 end:0x806D1200
 	.sdata2     start:0x806D33A0 end:0x806D33A8
 
-game/OSAlloc_Game.c:
+game/OSAlloc_Game.cpp:
 	extab       start:0x800092E8 end:0x800092F0
 	extabindex  start:0x80021DE8 end:0x80021DF4
 	.text       start:0x8008E9A0 end:0x8008F074
@@ -732,7 +732,7 @@ game/GetKartParamBlock.cpp:
 	.text       start:0x80090FF0 end:0x8009107C
 	.rodata     start:0x80317680 end:0x80317948
 
-game/ItemEffectBus.c:
+game/ItemEffectBus.cpp:
 	extab       start:0x800093C0 end:0x80009428
 	extabindex  start:0x80021ECC end:0x80021F68
 	.text       start:0x8009107C end:0x80091FD4
@@ -908,7 +908,7 @@ game/Tachometer.cpp:
 	.sbss       start:0x806D1458 end:0x806D1478
 	.sdata2     start:0x806D4E48 end:0x806D4E88
 
-game/ZlibInflate_BufferToBuffer.c:
+game/ZlibInflate_BufferToBuffer.cpp:
 	extab       start:0x8000A0C4 end:0x8000A0CC
 	extabindex  start:0x80022760 end:0x8002276C
 	.text       start:0x800AB958 end:0x800ABAE8
@@ -980,7 +980,7 @@ game/DrawEffectPool.cpp:
 	.sbss       start:0x806D14A8 end:0x806D14B0
 	.sdata2     start:0x806D4FD8 end:0x806D4FF8
 
-game/VfxSlot.c:
+game/VfxSlot.cpp:
 	extab       start:0x8000A528 end:0x8000A5A0
 	extabindex  start:0x800229A0 end:0x80022A54
 	.text       start:0x800AFDB4 end:0x800B0454
@@ -993,7 +993,7 @@ game/VfxLaugh.cpp:
 	.rodata     start:0x80328EA0 end:0x80328EB8
 	.sdata2     start:0x806D5010 end:0x806D5018
 
-game/DrawEffectSpriteFx.c:
+game/DrawEffectSpriteFx.cpp:
 	extab       start:0x8000A5B0 end:0x8000A710
 	extabindex  start:0x80022A6C end:0x80022C04
 	.text       start:0x800B0654 end:0x800B4C28
@@ -1003,14 +1003,14 @@ game/DrawEffectSpriteFx.c:
 	.sbss       start:0x806D14B0 end:0x806D14B8
 	.sdata2     start:0x806D5018 end:0x806D5168
 
-game/KartFootEffect.c:
+game/KartFootEffect.cpp:
 	extab       start:0x8000A710 end:0x8000A720
 	extabindex  start:0x80022C04 end:0x80022C1C
 	.text       start:0x800B4C28 end:0x800B510C
 	.rodata     start:0x80329908 end:0x80329E20
 	.sdata2     start:0x806D5168 end:0x806D51A0
 
-game/DrawEffectKartFx.c:
+game/DrawEffectKartFx.cpp:
 	extab       start:0x8000A720 end:0x8000A920
 	extabindex  start:0x80022C1C end:0x80022F1C
 	.text       start:0x800B510C end:0x800C27D4
@@ -1026,7 +1026,7 @@ game/autodata/sdata2_806D51BC.c:
 game/autodata/sdata2_806D52E0.c:
 	.sdata2     start:0x806D52E0 end:0x806D53E0
 
-game/DrawEffectSmokeFx.c:
+game/DrawEffectSmokeFx.cpp:
 	extab       start:0x8000A920 end:0x8000A998
 	extabindex  start:0x80022F1C end:0x80022FD0
 	.text       start:0x800C27D4 end:0x800C4C30
@@ -1041,7 +1041,7 @@ game/DrawEffectHitFx.cpp:
 	.rodata     start:0x8032A778 end:0x8032A7D0
 	.sdata2     start:0x806D54A8 end:0x806D5550
 
-game/DrawEffectItemFx.c:
+game/DrawEffectItemFx.cpp:
 	extab       start:0x8000A9E8 end:0x8000AAE8
 	extabindex  start:0x80023048 end:0x800231C8
 	.text       start:0x800C64A8 end:0x800C9BE8
@@ -1179,7 +1179,7 @@ game/ItemObject_Tick_Kind2c_Horn.cpp:
 	.data       start:0x80421030 end:0x80421120
 	.sdata2     start:0x806D5CB8 end:0x806D5CD0
 
-game/ItemObject_Harisenbon.c:
+game/ItemObject_Harisenbon.cpp:
 	extab       start:0x8000B56C end:0x8000B584
 	extabindex  start:0x80023D38 end:0x80023D5C
 	.text       start:0x800E5380 end:0x800E69E8
@@ -1218,7 +1218,7 @@ game/EggItem.cpp:
 	.data       start:0x804215C0 end:0x804215E8
 	.sdata2     start:0x806D5E28 end:0x806D5E78
 
-game/TaraiItem.c:
+game/TaraiItem.cpp:
 	extab       start:0x8000B5F4 end:0x8000B60C
 	extabindex  start:0x80023E04 end:0x80023E28
 	.text       start:0x800EBC00 end:0x800ED010
@@ -1232,7 +1232,7 @@ game/ItemObject_Dossun.cpp:
 	.data       start:0x80421610 end:0x80421638
 	.sdata2     start:0x806D5ED0 end:0x806D5F18
 
-game/ItemObject_OnchiSpeaker.c:
+game/ItemObject_OnchiSpeaker.cpp:
 	extab       start:0x8000B624 end:0x8000B644
 	extabindex  start:0x80023E4C end:0x80023E7C
 	.text       start:0x800EE120 end:0x800EF2DC
@@ -1292,7 +1292,7 @@ game/GabyouTriple.cpp:
 	.data       start:0x80421738 end:0x80421760
 	.sdata2     start:0x806D60D0 end:0x806D6128
 
-game/DokuKinokoItem.c:
+game/DokuKinokoItem.cpp:
 	extab       start:0x8000B6C4 end:0x8000B6E4
 	extabindex  start:0x80023F3C end:0x80023F6C
 	.text       start:0x800F4C28 end:0x800F5B7C
@@ -1300,7 +1300,7 @@ game/DokuKinokoItem.c:
 	.data       start:0x80421760 end:0x80421788
 	.sdata2     start:0x806D6128 end:0x806D6178
 
-game/NebanebaOilItem.c:
+game/NebanebaOilItem.cpp:
 	extab       start:0x8000B6E4 end:0x8000B6FC
 	extabindex  start:0x80023F6C end:0x80023F90
 	.text       start:0x800F5B7C end:0x800F6F54
@@ -1322,7 +1322,7 @@ game/WanwanItem.cpp:
 	.data       start:0x804217D8 end:0x804217F8
 	.sdata2     start:0x806D61F0 end:0x806D6260
 
-game/TornadoFlight.c:
+game/TornadoFlight.cpp:
 	extab       start:0x8000B71C end:0x8000B73C
 	extabindex  start:0x80023FC0 end:0x80023FF0
 	.text       start:0x800F8FD8 end:0x800FA3D8
@@ -1345,14 +1345,14 @@ game/HighBeamItem.cpp:
 	.rodata     start:0x8032FF40 end:0x8032FF50
 	.sdata2     start:0x806D6348 end:0x806D63C0
 
-game/HandOverItem.c:
+game/HandOverItem.cpp:
 	extab       start:0x8000B77C end:0x8000B78C
 	extabindex  start:0x80024050 end:0x80024068
 	.text       start:0x800FCCAC end:0x800FD784
 	.rodata     start:0x8032FF50 end:0x8032FF60
 	.sdata2     start:0x806D63C0 end:0x806D63F8
 
-game/RakugakiPenItem.c:
+game/RakugakiPenItem.cpp:
 	extab       start:0x8000B78C end:0x8000B7B4
 	extabindex  start:0x80024068 end:0x800240A4
 	.text       start:0x800FD784 end:0x800FEE8C
@@ -1374,7 +1374,7 @@ game/Item_KinokoNoKona.cpp:
 	.data       start:0x80421868 end:0x80421890
 	.sdata2     start:0x806D64B8 end:0x806D64E8
 
-game/Item_SealMissile.c:
+game/Item_SealMissile.cpp:
 	extab       start:0x8000B7DC end:0x8000B804
 	extabindex  start:0x800240E0 end:0x8002411C
 	.text       start:0x80100F64 end:0x80103144
@@ -1382,7 +1382,7 @@ game/Item_SealMissile.c:
 	.data       start:0x80421890 end:0x804218E0
 	.sdata2     start:0x806D64E8 end:0x806D6578
 
-game/Item_KartPart.c:
+game/Item_KartPart.cpp:
 	extab       start:0x8000B804 end:0x8000B814
 	extabindex  start:0x8002411C end:0x80024134
 	.text       start:0x80103144 end:0x801046C4
@@ -1390,7 +1390,7 @@ game/Item_KartPart.c:
 	.data       start:0x804218E0 end:0x80421A28
 	.sdata2     start:0x806D6578 end:0x806D65E0
 
-game/Item_WaraiBukuro.c:
+game/Item_WaraiBukuro.cpp:
 	extab       start:0x8000B814 end:0x8000B834
 	extabindex  start:0x80024134 end:0x80024164
 	.text       start:0x801046C4 end:0x80105CC4
@@ -1411,7 +1411,7 @@ game/Item_RarryX.cpp:
 	.text       start:0x80107040 end:0x80107B00
 	.sdata2     start:0x806D66C0 end:0x806D66E0
 
-game/Item_Explosion.c:
+game/Item_Explosion.cpp:
 	extab       start:0x8000B85C end:0x8000B874
 	extabindex  start:0x800241A0 end:0x800241C4
 	.text       start:0x80107B00 end:0x80108484
@@ -1425,7 +1425,7 @@ game/Item_KannsyakuDama.cpp:
 	.sdata      start:0x806CF3E0 end:0x806CF3E8
 	.sdata2     start:0x806D6718 end:0x806D6748
 
-game/Item_PetitMonster.c:
+game/Item_PetitMonster.cpp:
 	extab       start:0x8000B88C end:0x8000B8A4
 	extabindex  start:0x800241E8 end:0x8002420C
 	.text       start:0x801092B0 end:0x8010A384
@@ -1451,7 +1451,7 @@ game/Item_Tick_Hou2.cpp:
 	extabindex  start:0x80024254 end:0x80024260
 	.text       start:0x8010BEE0 end:0x8010BF20
 
-game/Item_Kumo.c:
+game/Item_Kumo.cpp:
 	extab       start:0x8000B8DC end:0x8000B8FC
 	extabindex  start:0x80024260 end:0x80024290
 	.text       start:0x8010BF20 end:0x8010DA90
@@ -1459,7 +1459,7 @@ game/Item_Kumo.c:
 	.data       start:0x80421C50 end:0x80421C78
 	.sdata2     start:0x806D6800 end:0x806D6878
 
-game/Item_ItemFuuinMisile.c:
+game/Item_ItemFuuinMisile.cpp:
 	extab       start:0x8000B8FC end:0x8000B914
 	extabindex  start:0x80024290 end:0x800242B4
 	.text       start:0x8010DA90 end:0x8010EA84
@@ -1481,7 +1481,7 @@ game/Item_Pooka.cpp:
 	.data       start:0x80421CC8 end:0x80421CF0
 	.sdata2     start:0x806D68E0 end:0x806D6920
 
-game/Item_NazoNoTamago.c:
+game/Item_NazoNoTamago.cpp:
 	extab       start:0x8000B93C end:0x8000B94C
 	extabindex  start:0x800242F0 end:0x80024308
 	.text       start:0x8011040C end:0x80111124
@@ -1530,7 +1530,7 @@ game/Item_HigeMissile.cpp:
 	.text       start:0x80113114 end:0x80113F30
 	.sdata2     start:0x806D69C0 end:0x806D6A10
 
-game/Item_PumpShot.c:
+game/Item_PumpShot.cpp:
 	extab       start:0x8000B9AC end:0x8000B9D4
 	extabindex  start:0x80024398 end:0x800243D4
 	.text       start:0x80113F30 end:0x80115474
@@ -1539,14 +1539,14 @@ game/Item_PumpShot.c:
 	.sdata      start:0x806CF400 end:0x806CF428
 	.sdata2     start:0x806D6A10 end:0x806D6A68
 
-game/Item_UsaMimi.c:
+game/Item_UsaMimi.cpp:
 	extab       start:0x8000B9D4 end:0x8000B9F4
 	extabindex  start:0x800243D4 end:0x80024404
 	.text       start:0x80115474 end:0x80116120
 	.data       start:0x80421FC0 end:0x80421FE0
 	.sdata2     start:0x806D6A68 end:0x806D6AC0
 
-game/Item_GunyaGummi.c:
+game/Item_GunyaGummi.cpp:
 	extab       start:0x8000B9F4 end:0x8000BA24
 	extabindex  start:0x80024404 end:0x8002444C
 	.text       start:0x80116120 end:0x801172D8
@@ -1573,7 +1573,7 @@ game/Item_NiseMarioCoin.cpp:
 	.text       start:0x80117E08 end:0x80118858
 	.sdata2     start:0x806D6B70 end:0x806D6BB8
 
-game/Item_BikuriHako.c:
+game/Item_BikuriHako.cpp:
 	extab       start:0x8000BA54 end:0x8000BA64
 	extabindex  start:0x80024494 end:0x800244AC
 	.text       start:0x80118858 end:0x80119234
@@ -1586,7 +1586,7 @@ game/Item_Tick_Magnet.cpp:
 	.text       start:0x80119234 end:0x801193F4
 	.sdata2     start:0x806D6BF0 end:0x806D6BF8
 
-game/Item_Tick_BananaTrain.c:
+game/Item_Tick_BananaTrain.cpp:
 	extab       start:0x8000BA6C end:0x8000BA84
 	extabindex  start:0x800244B8 end:0x800244DC
 	.text       start:0x801193F4 end:0x80119F80
@@ -1594,7 +1594,7 @@ game/Item_Tick_BananaTrain.c:
 	.data       start:0x804220C8 end:0x80422188
 	.sdata2     start:0x806D6BF8 end:0x806D6C28
 
-game/Item_OjamaFrame.c:
+game/Item_OjamaFrame.cpp:
 	extab       start:0x8000BA84 end:0x8000BA9C
 	extabindex  start:0x800244DC end:0x80024500
 	.text       start:0x80119F80 end:0x8011AD98
@@ -1843,7 +1843,7 @@ game/OrthoCam.cpp:
 	.sbss       start:0x806D1550 end:0x806D1558
 	.sdata2     start:0x806D74A0 end:0x806D74C0
 
-game/CourseTables.c:
+game/CourseTables.cpp:
 	extab       start:0x8000D3A8 end:0x8000D3D8
 	extabindex  start:0x80024D58 end:0x80024DA0
 	.text       start:0x8013BE98 end:0x8013C334
@@ -2591,7 +2591,7 @@ game/objview/clWCYukinko.cpp:
 	.sdata      start:0x806CFCE8 end:0x806CFCF8
 	.sdata2     start:0x806D9648 end:0x806D9690
 
-game/objview/Item_MameBlock.c:
+game/objview/Item_MameBlock.cpp:
 	extab       start:0x800125E0 end:0x800125F8
 	extabindex  start:0x800273A4 end:0x800273C8
 	.text       start:0x80198ABC end:0x801998F8
@@ -2893,7 +2893,7 @@ game/DisplayContext.cpp:
 	.sbss       start:0x806D1880 end:0x806D1888
 	.sdata2     start:0x806DA268 end:0x806DA290
 
-game/EnemyItemTable.c:
+game/EnemyItemTable.cpp:
 	extab       start:0x800156EC end:0x800156FC
 	extabindex  start:0x800282D4 end:0x800282EC
 	.text       start:0x801DB800 end:0x801DB928
@@ -3674,7 +3674,7 @@ game/clGameOver.cpp:
 	.sdata      start:0x806D07B0 end:0x806D07C0
 	.sdata2     start:0x806DB9A8 end:0x806DB9D8
 
-game/ItemSelectAllowed.c:
+game/ItemSelectAllowed.cpp:
 	extab       start:0x8001CAAC end:0x8001CAB4
 	extabindex  start:0x8002AD70 end:0x8002AD7C
 	.text       start:0x8023C8B0 end:0x8023CC74

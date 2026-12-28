@@ -13,7 +13,7 @@ extern "C" {
 
 struct KartDriver;
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
+struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
 void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);

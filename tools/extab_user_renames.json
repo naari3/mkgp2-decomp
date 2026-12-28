@@ -39,7 +39,7 @@
     "GetCurrent__5clRomFv": "Archive_GetCurrent",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync"
   },
-  "src/game/DrawEffectSpriteFx.c": {
+  "src/game/DrawEffectSpriteFx.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
     "__nw__FUl": "Alloc",
@@ -514,7 +514,7 @@
     "extab_TaruItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5CC",
     "extabindex_TaruItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DC8"
   },
-  "src/game/ItemObject_OnchiSpeaker.c": {
+  "src/game/ItemObject_OnchiSpeaker.cpp": {
     "extab_OnchiSpeaker_State2_Active": "@etb_8000B624",
     "extabindex_OnchiSpeaker_State2_Active": "@eti_80023E4C",
     "extab_OnchiSpeaker_State1_Held": "@etb_8000B634",
@@ -532,7 +532,7 @@
     "extab_BananaTriple_Dispatch": "@etb_8000B5BC",
     "extabindex_BananaTriple_Dispatch": "@eti_80023DB0"
   },
-  "src/game/TornadoEffect.c": {
+  "src/game/TornadoEffect.cpp": {
     "extab_TornadoEffect_RenderCallback": "@etb_80007648",
     "extabindex_TornadoEffect_RenderCallback": "@eti_80020804",
     "extab_TornadoEffect_SubmitRender": "@etb_80007650",
@@ -556,7 +556,7 @@
     "extab_TornadoEffect_ApplyItemVisual_Compact": "@etb_800076A8",
     "extabindex_TornadoEffect_ApplyItemVisual_Compact": "@eti_80020894"
   },
-  "src/game/TaraiItem.c": {
+  "src/game/TaraiItem.cpp": {
     "extab_TaraiItem_Tick_HeldAndHoming": "@etb_8000B5F4",
     "extab_TaraiItem_TickActive": "@etb_8000B5FC",
     "extab_TaraiItem_Dispatch": "@etb_8000B604",
@@ -1844,7 +1844,7 @@
     "s_jointSets": "suikaJointSets",
     "...rodata.0": "SuikaBall_Init_rodata_80357008"
   },
-  "src/game/Item_Tick_BananaTrain.c": {
+  "src/game/Item_Tick_BananaTrain.cpp": {
     "extab_fn_801193F4": "@etb_8000BA6C",
     "extabindex_fn_801193F4": "@eti_800244B8",
     "extab_fn_80119AB4": "@etb_8000BA74",
@@ -1899,7 +1899,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__dt__13ItemEffectBusFv": "ItemEffectBus_Dtor",
     "KartSlot_GetHitFaceVariant__FP10KartDriver": "KartSlot_GetHitFaceVariant",
     "FaceEffect_IsEmblemId__Fi__Fi": "FaceEffect_IsEmblemId__Fi",
     "FaceEffect_EmblemIndex__Fi__Fi": "FaceEffect_EmblemIndex__Fi"
@@ -3552,12 +3551,9 @@
     "ShowJObj__10clNormal3DFP8HSD_JObjUi": "JObj_Show",
     "SetVelocity__10KartDriverFP3Vec": "KartItem_SetVelocity",
     "SetUniformScale_4Wheels__10KartDriverFf": "KartDriver_SetUniformScale_4Wheels",
-    "SetTiresVisible__10KartDriverFi": "KartDriver_SetTiresVisible",
-    "SetRightTireStage__10KartDriverFi": "KartDriver_SetRightTireStage",
     "SetRankIcon__10KartDriverFi": "KartItem_SetRankIcon",
     "SetPlayerName__10KartDriverFPUs": "KartItem_SetPlayerName",
     "SetParticipantIndex__10KartDriverFi": "KartItem_SetParticipantIndex",
-    "SetLeftTireStage__10KartDriverFi": "KartDriver_SetLeftTireStage",
     "SetAnimWallHitB__10KartDriverFv": "SetAnimWallHitB",
     "SetAnimWallHitA__10KartDriverFv": "SetAnimWallHitA",
     "SetAnimSpin__10KartDriverFv": "SetAnimSpin",
@@ -3607,7 +3603,6 @@
     "GetCountShell__12ItemUseStatsFv": "ItemUseStats_GetCountShell",
     "GetCountCat5_6_8__12ItemUseStatsFv": "ItemUseStats_GetCountCat5_6_8",
     "DecrementForItem__12ItemUseStatsFi": "ItemUseStats_DecrementForItem",
-    "__dt__13ItemEffectBusFv": "ItemEffectBus_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "KartDriver_Render_p26": "Render__10KartDriverFi",

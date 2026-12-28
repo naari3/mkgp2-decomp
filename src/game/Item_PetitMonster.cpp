@@ -1,0 +1,320 @@
+#include "game/voice/RaceVoice.h"
+#include "game/ItemLaunchInline.h"
+#include "game/ItemOrbitInline.h"
+#include "game/ItemMotionInline.h"
+#include "game/types/HSD_JObj.h"
+#include "game/ItemObjectManager.h"
+#include "game/Item.h"
+#include "game/GameIds.h"
+#include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/types/Vec.h"
+#include "game/MathLib.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/clGame.h"
+
+#include "game/SoundMgr_SE.h"
+#include "game/ItemFinish.h"
+
+
+static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[1], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 5.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
+        Item_Finish(self);
+    }
+}
+
+static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.tether)) {
+        Item_Finish(self);
+    }
+}
+
+void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec t;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[1]);
+        self->step++;
+    case ITEM_STEP_RUN:
+        Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
+        if (sub->timers[1] == 0) {
+            if (sub->directHit) {
+                ItemHit_Dispatch(self, 0, 0, sub->target);
+            }
+            Vec pos = self->position;
+            SoundMgr_PlaySE_Positional(0xCB, pos, 0);
+            self->step++;
+            self->subStep = 0;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            sub->anchor.y = 2.0f;
+            sub->anchor.x *= 0.2f;
+            sub->anchor.z *= 0.2f;
+            sub->timers[1] = 10;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            break;
+        }
+        sub->anchor.y += -0.1f;
+        Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
+        if (sub->timers[1] == 0) {
+            self->sprite.alpha = self->sprite.alpha - 0.05f;
+            if (self->sprite.alpha < 0.0f) {
+                Item_Finish(self);
+                return;
+            }
+        }
+        break;
+    }
+    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+    Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    Item_EaseScale(self, 5.0f);
+    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+}
+
+#include "game/ItemAlias.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+
+
+void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec n;
+    int hit;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_NextStep(self);
+    case ITEM_STEP_RUN:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_ShowFadingIn(self);
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            Item_BuildLocalTransformFromHandJoint(0.5f, 2.8797927f, 1.6666666f, self, 1);
+            Item_HideDuringCoinJump(self, sub->driver);
+            switch (sub->launch) {
+            case 1:
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
+                break;
+            case 2:
+                Item_Discard(self, &sub->launch);
+                break;
+            default:
+                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
+                break;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_HitOnWithShadow(self);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            sub->timers[1] = 300;
+            sub->timers[2] = 0;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            break;
+        }
+        Item_AccelForClass(self, 17.0f, 22.0f);
+        self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+        Item_EaseScale(self, 5.0f);
+        hit = ItemCollision_Check(self);
+        switch (hit) {
+        case ITEMCOLL_HIT:
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                        ItemAlias_HitRemapLookup(self->kind), 0);
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            }
+            Item_HitOffKeepTarget(self, &sub->target);
+            if (hit == ITEMCOLL_HIT) {
+                sub->directHit = 1;
+            } else {
+                sub->directHit = 0;
+            }
+            Item_React(self, ITEM_REACT_HIT_KART);
+            return;
+        case ITEMCOLL_DEFLECTED:
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            ItemTracker_SetTrackPhase(self, 0);
+            sub->timers[2] = 5;
+            break;
+        case ITEMCOLL_HELD:
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
+            Item_React(self, ITEM_REACT_TETHER);
+            return;
+        case ITEMCOLL_NO_HIT:
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        }
+        if (sub->timers[2] == 0) {
+            ItemTracker_SetTrackPhase(self, 1);
+        }
+        if (self->hitState == ITEMHIT_HIT) {
+            Item_HitOff(self);
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_KnockUp(self, 0.1f);
+                Vec se = self->position;
+                SoundMgr_PlaySE_Positional(0xCB, se, 0);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
+                return;
+            }
+            Item_React(self, ITEM_REACT_PUSHED);
+            return;
+        }
+        if (Item_CheckWallCollision(self, &n, 0)) {
+            Item_BounceOffWall(0.1f, 2.0f, self, n, 0xCB, 2);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
+            return;
+        }
+        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            return;
+        }
+        if (sub->timers[1] == 0) {
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+        }
+        break;
+    }
+}
+
+
+#include "game/Item_WaraiBukuro.h"
+#include "game/ItemTicks.h"
+
+static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
+{
+    float gy;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        if (self->mode != 5) {
+            sub->timers[1] = 10;
+        } else {
+            sub->timers[1] = 0;
+        }
+        if (self->mode == 5) {
+            self->velocity.y = 0.0f;
+        }
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (sub->timers[1] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
+    }
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        sub->u14.groundY = gy;
+    }
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    Item_EaseScale(self, 5.0f);
+}
+
+void Item_Tick_PetitMonster(ItemObject *self)
+{
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x69);
+        self->hitPriority = 3;
+        self->hitState = ITEMHIT_OFF;
+        self->rotation.y = 0.0f;
+        sub->timers[0] = 0;
+        sub->u00.directHit = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        Item_PetitMonster_HeldThrown(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_PetitMonster_HitRebound(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            PetitMonster_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_TickFallFade(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            PetitMonster_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_TickFallFade(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_TickFallFade(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_TickFallFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    if (sub->timers[0] == 0) {
+        sub->u00.directHit ^= 1;
+        if (sub->u00.directHit) {
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 1);
+        } else {
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 0);
+        }
+        sub->timers[0] = 30;
+    }
+    Item_Move(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
+}
+

@@ -14266,3 +14266,28 @@ file name. What to look at when converting one:
 - When a function changes, look for Vec assignments (next to this section,
   "zero vectors and const Vec copies") and hand-written reference counting
   (game/HsdRefInline.h matches as C++).
+- Declare variables where they are first used, one by one, in the block that
+  uses them. This settled the stack layout of nearly every unit that differed
+  (Item_KartPart, HandOverItem, TaraiItem, ItemObject_OnchiSpeaker,
+  DrawEffectKartFx).
+- A comparison kept in an int: `if (a >= b) x = 1; else x = 0;`
+  (Item_BikuriHako, Item_NazoNoTamago), or `x = a == b ? ONE : ZERO` with an
+  enum variable (TornadoEffect, ParticleBurst_Update). The plain
+  `x = a == b` goes through bool in C++.
+- `return (mask & BIT) == 0;` from an int function: `if (mask & BIT) return 0;
+  return 1;` (ItemEffectBus_ArmTornadoAndQuery).
+- A call that takes a struct by value inside `&&` makes a bool temporary in
+  C++: nest the ifs (Item_SealMissile).
+- A flag that is tested and set around the filling of a table is a static
+  local with an initialiser that is not constant: write
+  `static T table[2] = { {..}, kBase };`. Its data then lands between the
+  tables of the functions before and after it, which also tells where those
+  tables were defined (DrawEffectKartFx, s_rayColors).
+- A function that copies a struct word by word is the operator= the compiler
+  makes. It copies member by member, without a loop, when no member is an
+  array of arrays or of structs, so the size of its scheduling groups tells
+  how the members are grouped (PlayStats: one member per cup and character).
+- `int` parameters that are passed on as an enum need the enum type in the
+  parameter list; a cast in the call costs a register copy (DrawNamCamImage).
+- The host compiler rejects a jump past an initialised local: put braces
+  around the case body. The code stays the same.

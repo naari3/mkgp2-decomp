@@ -12,8 +12,8 @@ enum RoundIndex {
 };
 #include "game/clGame.h"
 extern unsigned char g_cardUse;
-extern unsigned char PlayerData_HasItem(PlayerData *p, int id, int aliases);
-extern void DebugPrintf(const char *, ...);
+#include "game/PlayerData.h"
+extern "C" void DebugPrintf(const char *, ...);
 
 static inline unsigned char IsSpecialItemRound(void) {
     if (g_roundIndex == 3 || g_roundIndex == 7) return 1;

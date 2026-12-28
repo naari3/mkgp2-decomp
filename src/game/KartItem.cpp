@@ -22,7 +22,6 @@
 #include "game/voice/RaceVoice.h"
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
-typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
 #include "game/types/RearTargetPicker.h"
 #include "game/types/clFAllDisp.h"
 #include "game/types/clMslDisp.h"
@@ -30,7 +29,7 @@ typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
 #include "game/types/clRubDisp.h"
 #include "game/types/clRubStar.h"
 #include "game/types/clNormal3D.h"
-#include "game/types/EffectBus.h"
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/ItemUseStats.h"
 #include "game/types/KartHelper.h"
@@ -2328,7 +2327,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
         this->headNormalJoint = 0;
         this->headSadJoint = 0;
     }
-    this->itemBus = (struct ItemEffectBus *)new EffectBus(this);
+    this->itemBus = new ItemEffectBus(this);
     if (mode == 2 || mode == 3)
         this->positionJoint = this->model->ResolveJointByName(mario_cart_position_joint[characterId]);
     else
@@ -2494,7 +2493,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
             this->headSadJoint=0;
         }
     }
-    this->itemBus=(struct ItemEffectBus *)new EffectBus(this);
+    this->itemBus=new ItemEffectBus(this);
     if (mode==2 || mode==3) this->positionJoint=this->model->ResolveJointByName(mario_cart_position_joint[characterId]);
     else this->positionJoint=0;
     if (this->chara==CHARA_WALUIGI) {

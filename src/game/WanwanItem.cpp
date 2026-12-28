@@ -1,12 +1,12 @@
 #include "game/ItemObjectManager.h"
 /* The wanwan (item 0x4D, it_l_05_wanwan.dat; this unit was TornadoItem.c,
  * built from tornado_fragments/ti_launch_fade, ti_active and ti_launch). */
-#include "src/game/tornado_fragments/ti_shared.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/ItemObject.h"
 
 #include "game/MathLib.h"
 #include "game/Item.h"
+#include "game/KartItem.h"
 /* The launch tick's tether and fade-out blocks. Plain static functions
  * defined ahead of WanwanItem_TickActive: they are generated (and their
  * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
@@ -104,6 +104,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/Item.h"
+#include "game/KartItem.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectCallbacks.h"
@@ -391,6 +392,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 }
 
 #include "game/Item.h"
+#include "game/KartItem.h"
 #include "game/ItemTicks.h"
 
 void WanwanItem_Tick(ItemObject *self)

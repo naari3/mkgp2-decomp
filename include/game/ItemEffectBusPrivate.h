@@ -3,7 +3,7 @@
 
 typedef unsigned long long ItemEffectMask;
 typedef struct ItemEffectBus {
-    void *driver;
+    struct KartDriver *driver;
     unsigned char bonkPending;
     unsigned char pad05[3];
     struct KartDriver *nextTarget; /* 0x08: the kart a held item (2E..31) moves on to; clEnemyThink::Collide stores the kart that pushed it */
@@ -21,7 +21,11 @@ typedef struct ItemEffectBus {
     int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while flag 0x08000000_00000000 is set (TornadoEffect) */
     int tornadoCooldown;
 #ifdef __cplusplus
-    /* Copied by value where the face effects test the hit bits (*kart->itemBus). */
+    ItemEffectBus(struct KartDriver *driver);
+    /* Copied by value where the face effects test the hit bits
+     * (*kart->itemBus). The copy the compiler would make has the same
+     * assignments, but counts less towards the inlining limit: then
+     * clEFacePolyEffect::Update takes in Start (tried 12-28). */
     ItemEffectBus(const ItemEffectBus &o) {
         driver = o.driver;
         bonkPending = o.bonkPending;
@@ -42,7 +46,7 @@ typedef struct ItemEffectBus {
         heldItemType = o.heldItemType;
         tornadoCooldown = o.tornadoCooldown;
     }
-    ~ItemEffectBus(); /* ItemEffectBus_Dtor */
+    ~ItemEffectBus();
 #endif
 } ItemEffectBus;
 

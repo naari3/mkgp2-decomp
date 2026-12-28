@@ -1,0 +1,601 @@
+/* ---- Item_PumpShot.c ---- */
+#include "game/voice/RaceVoice.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemOrbitInline.h"
+#include "game/MathLib.h"
+#include "game/GameIds.h"
+#include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/types/Vec.h"
+#include "game/types/LauncherItemWork.h"
+#include "game/types/DrawEffect.h"
+#include "game/ItemEffectBusPrivate.h"
+
+#include "game/ItemTracker.h"
+struct Vec;
+#include "game/Item.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemAlias.h"
+struct KartDriver;
+#include "game/DrawEffectSpawn.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/SoundMgr_SE.h"
+#include "game/clGame.h"
+
+
+#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/DrawEffectSmokeFx.h"
+
+static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
+{
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        self->step++;
+    case ITEM_STEP_RUN:
+        Item_EaseScale(self, 3.0f);
+        Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+        }
+        break;
+    }
+}
+
+static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
+{
+    int i;
+    DrawEffect *e;
+    for (i = 0; i < 5; i++) {
+        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        if (e) {
+            e->variant = 2;
+            Vec3_Copy(&e->pos, &self->position);
+            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(&e->vel, &e->vel,
+                         BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) +
+                                                 self->rotation.y));
+        }
+    }
+    e = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+    if (e) {
+        Vec3_Copy(&e->pos, &self->position);
+        Vec3_Set(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
+    }
+    self->sprite.animated = 0;
+    self->state = ITEM_STATE_DONE;
+}
+
+static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case ITEM_STEP_SETUP: {
+        int i;
+        DrawEffect *e;
+        for (i = 0; i < 5; i++) {
+            e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            if (e) {
+                e->variant = 2;
+                Vec3_Copy(&e->pos, &self->position);
+                e->work.target = (unsigned char *)self->hitBy;
+            }
+        }
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    }
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
+        Item_Finish(self);
+    }
+}
+
+static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
+{
+    int i;
+    DrawEffect *e;
+    for (i = 0; i < 5; i++) {
+        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        if (e) {
+            e->variant = 2;
+            Vec3_Copy(&e->pos, &self->position);
+            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->work.driver = sub->target;
+        }
+    }
+    self->sprite.animated = 0;
+    self->state = ITEM_STATE_DONE;
+}
+
+void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec wallN;
+    Vec wallPos;
+    float speedCap;
+    int collision;
+    DrawEffect *e;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
+        Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, speedCap, 0.0f);
+        Item_HitOn(self);
+        self->sprite.castShadow = 1;
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        sub->timers[0] = 300;
+        sub->timers[1] = 0;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+    Item_AccelForClass(self, 12.0f, 17.0f);
+    Item_EaseScale(self, 3.0f);
+    collision = ItemCollision_Check(self);
+    switch (collision) {
+    case ITEMCOLL_HIT:
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                    ItemAlias_HitRemapLookup(self->kind), 0);
+    case ITEMCOLL_BLOCKED:
+        if (collision == ITEMCOLL_BLOCKED) {
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+        }
+        sub->target = ItemTracker_GetTargetKart(self);
+        if (collision == ITEMCOLL_HIT) {
+            ItemHit_Dispatch(self, 0, 0, 0);
+            if (sub->target->effectsEnabled != 0) {
+                e = DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
+                e->work.driver = sub->target;
+            }
+        }
+        Item_HitOff(self);
+        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+        Item_React(self, ITEM_REACT_HIT_KART);
+        return;
+    case ITEMCOLL_DEFLECTED:
+        RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+        sub->homing = 0;
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                        self->position, self->velocity);
+        Item_FlyFreeFor(self, &sub->timers[1], 5);
+        break;
+    case ITEMCOLL_NO_HIT:
+        ItemTracker_SetTrackPhase(self, 1);
+        break;
+    }
+    if (sub->timers[1] == 0) {
+        ItemTracker_SetTrackPhase(self, 1);
+    }
+    if ((int)self->hitState == ITEMHIT_HIT) {
+        Item_HitOff(self);
+        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+            Item_Stop(self);
+            SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+            Item_React(self, ITEM_REACT_ITEM_HIT);
+            return;
+        }
+        Item_React(self, ITEM_REACT_PUSHED);
+        return;
+    }
+    if (Item_CheckWallCollision(self, &wallN, &wallPos) != 0) {
+        Item_HitOff(self);
+        self->position.x = wallPos.x;
+        self->position.z = wallPos.z;
+        Item_Stop(self);
+        self->rotation.y = Vec3_ToYaw(&wallN);
+        SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
+        Item_React(self, ITEM_REACT_WALL);
+        return;
+    }
+    if (Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) == 0) {
+        Item_HitOff(self);
+        self->sprite.animated = 0;
+        self->state = ITEM_STATE_DONE;
+        return;
+    }
+    if (sub->timers[0] != 0) {
+        return;
+    }
+    Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+}
+
+#include "game/SpriteSlot.h"
+#include "game/ItemTicks.h"
+
+void Item_Tick_PumpShot(ItemObject *self)
+{
+    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x99);
+        self->hitPriority = 2;
+        self->hitState = ITEMHIT_OFF;
+        self->scale = 3.0f;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        Item_PumpShot_Homing(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_PumpShot_DustBurst(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_PumpShot_DustBurst(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_PumpShot_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_PumpShot_SideBurst(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_PumpShot_GroundFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        ItemObject_FreeToPool(self);
+        return;
+    }
+    Item_Move(self);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
+}
+
+/* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
+
+#include "game/AnimState.h"
+#include "game/KartItem.h"
+
+/* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
+int g_pumpSpriteClass = 151;
+float g_pumpHandHeight = 1.0f;
+float g_pumpHandYaw = -2.6179934f;
+float g_pumpHandScale = 0.8f;
+float g_pumpSwingStep = 0.069813155f;
+float g_pumpSwingMax = 1.0471973f;
+float g_pumpAimRadius = 100.0f;
+float g_pumpAimCone = 0.26179934f;
+int g_pumpChildSpriteClass = 152;
+extern Vec g_pumpMountOffsets[CHARA_COUNT];
+
+#define KART_FLAGS(k) ((k)->itemBus->mask)
+
+/* The pump's nozzle joint (where shots leave) and its body joint. */
+static const char sNozzleJoint[] = "item_jnt26_1_joint";
+static const char sBodyJoint[] = "item_jnt25_1_joint";
+
+/* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
+static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self)
+{
+    float m[4][4];
+    Vec jp;
+    Vec tr;
+
+    JointByName_GetWorldPosition(&jp, &self->sprite, sNozzleJoint);
+    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    Mtx44_GetTranslation_ColMajor(&tr, m);
+    Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
+    Mtx_TransposeFromMtx44(fx->slot.mtx, m);
+}
+
+/* Steps the two joint-scale animations and applies them to the item's joints. */
+static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b)
+{
+    AnimState_SetGlobalScale(a, 0.0f);
+    AnimState_SetGlobalScale(b, 0.0f);
+    AnimState_SetEnabledTimers(a, self->sprite.frame);
+    AnimState_SetEnabledTimers(b, self->sprite.frame);
+    AnimState_Step(a);
+    AnimState_Step(b);
+    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, AnimState_GetTotalScaleX(a),
+                                   AnimState_GetTotalScaleY(a), AnimState_GetTotalScaleZ(a));
+    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, AnimState_GetTotalScaleX(b),
+                                   AnimState_GetTotalScaleY(b), AnimState_GetTotalScaleZ(b));
+}
+
+void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
+{
+    float joint[4][4];
+    float m[4][4];
+    float prev[4][4];
+    float r[4][4];
+    Vec pos;
+    float yaw;
+    ItemObject *it;  /* also holds the burst effect below: a variable of its own allocates differently */
+
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        sub->timers[0] = 600;
+        sub->swing = 0.0f;
+        sub->swingRight = 0;
+        sub->mount = 0.0f;
+        sub->unk_01C = 0.0f;
+        sub->fire = 0;
+        sub->timers[2] = 60;
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        sub->mount += 0.1f;
+        if (1.0f < sub->mount) {
+            sub->mount = 1.0f;
+            self->subStep++;
+        }
+        break;
+    case 2:
+        sub->timers[1] = 10;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        self->subStep++;
+    case 3:
+        if (sub->swingRight) {
+            sub->swing += g_pumpSwingStep;
+            if (g_pumpSwingMax < sub->swing) {
+                sub->swing = g_pumpSwingMax;
+                sub->swingRight = 0;
+            }
+        } else {
+            sub->swing -= g_pumpSwingStep;
+            if (sub->swing < -g_pumpSwingMax) {
+                sub->swing = -g_pumpSwingMax;
+                sub->swingRight = 1;
+            }
+        }
+        if (sub->timers[1] == 0) {
+            yaw = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+            yaw = BuildOrientationFromYaw(yaw + sub->swing);
+            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(sub->driver));
+            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone, g_pumpAimRadius);
+            if (sub->target != 0 && (KART_FLAGS(sub->target) & 0x0080000000000000ULL) != 0) {
+                sub->target = 0;
+            }
+            sub->fire = 1;
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+            self->subStep++;
+        } else if (sub->timers[0] == 0) {
+            self->subStep = 5;
+        }
+        break;
+    case 4:
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
+            self->subStep = 2;
+        }
+        break;
+    case 5:
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+        break;
+    }
+
+    Item_HideDuringCoinJump(self, sub->driver);
+    if (sub->timers[2] == 0 && (KART_FLAGS(sub->driver) & 0x0000040000000000ULL) == 0) {
+        sub->timers[0] = 0;
+    }
+
+    Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, 15));
+    Matrix4_Identity(m);
+    Matrix4_PreMultiplyRotY(1.570796f, m, m);
+    Mtx44_Translate(m, m, g_pumpMountOffsets[KartCharacterParam_GetIdentityIndex(sub->driver)]);
+    Matrix4_Multiply(m, m, joint);
+    if (self->subStep == 1) {
+        if (sub->child != 0) {
+            Mtx_TransposeToMtx44(prev, sub->child->sprite.matrix);
+        } else {
+            Mtx_TransposeToMtx44(prev, self->sprite.matrix);
+        }
+        Mtx44_Lerp(m, m, prev, sub->mount);
+    }
+    if (sub->child != 0) {
+        Mtx_TransposeFromMtx44(sub->child->sprite.matrix, m);
+        it = sub->child;
+        Mtx44_GetTranslation_RowMajor(&it->position, it->sprite.matrix);
+        sub->child->sprite.animated = self->sprite.animated;
+        sub->child->sprite.alpha = self->sprite.alpha;
+    }
+
+    self->scale = Mtx44_GetZAxisScale(m);
+    Vec3_Set(&self->position, 0.0f, 1.0f, 0.0f);
+    Mtx44_TransformVec3(&self->position, m, self->position);
+    self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+    self->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+    Matrix4_Identity(r);
+    Matrix4_PreMultiplyTranslation(0.0f, -1.0f, 0.0f, r, r);
+    Matrix4_PreMultiplyRotY(1.570796f, r, r);
+    Matrix4_PreMultiplyRotY(sub->swing, r, r);
+    Mtx44_Scale_Uniform(self->scale, r, r);
+    Matrix4_PreMultiplyRotX(self->rotation.x, r, r);
+    Matrix4_PreMultiplyRotY(self->rotation.y, r, r);
+    Mtx44_Translate(r, r, self->position);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, r);
+
+    /* The target tests both pointers as integers and loads them again below. */
+    if (self->sprite.anim == 1 && *(unsigned int *)&sub->animA != 0 && *(unsigned int *)&sub->animB != 0) {
+        AnimState *a = sub->animA;
+        AnimState *b = sub->animB;
+
+        ScaleJointsByAnim(self, a, b);
+    }
+
+    {
+        int visible = self->sprite.animated;
+        self->sprite.animated = 1;
+        SpriteSlot_TickAnim(&self->sprite);
+        self->sprite.animated = visible;
+    }
+
+    if (sub->fire) {
+        it = ItemObject_SpawnWithAlias(0x9E, 0xFF);
+        if (it != 0) {
+            JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
+            it->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+            it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
+            it->common.owner = sub->owner;
+            it->common.driver = sub->driver;
+            it->common.homing = sub->target;
+        }
+        if (self->sprite.animated) {
+            it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
+            PlaceAtNozzle((DrawEffect *)it, self);
+            ((DrawEffect *)it)->work.driver = sub->driver;
+            KartBurstShard_SpawnSet((DrawEffect *)it);
+        }
+        SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
+        sub->fire = 0;
+    }
+}
+
+
+void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
+{
+    float m0[4][4];
+    float m1[4][4];
+    ItemObject *o;
+
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+        self->sprite.alpha = 0.0f;
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        Item_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, 1);
+        switch (sub->launch) {
+        case 1:
+            sub->launch = 0;
+            self->sprite.alpha = 1.0f;
+            Item_NextStep(self);
+            break;
+        case 2:
+            sub->launch = 0;
+            Item_Finish(self);
+            break;
+        }
+        break;
+    }
+    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+    Matrix4_Identity(m0);
+    Matrix4_PreMultiplyRotY(1.570796f, m0, m0);
+    Mtx_TransposeToMtx44(m1, self->sprite.matrix);
+    Matrix4_Multiply(m1, m0, m1);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
+    SpriteSlot_TickAnim(&self->sprite);
+    if (sub->child) {
+        Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
+        o = sub->child;
+        Mtx44_GetTranslation_RowMajor(&o->position, o->sprite.matrix);
+        sub->child->sprite.animated = self->sprite.animated;
+        sub->child->sprite.alpha = self->sprite.alpha;
+    }
+}
+
+/* ---- Item_Tick_Pump ---- */
+#include "game/types/ItemObject.h"
+#include "game/types/LauncherItemWork.h"
+#include "game/types/AnimEntry.h"
+/* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
+int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
+float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };
+int g_pumpAnimACh9Keys[5] = { 0, 4, 10, 15, -2 };
+float g_pumpAnimACh9Values[4] = { 1.0f, 2.0f, 1.0f, 1.0f };
+int g_pumpAnimACh10Keys[6] = { 0, 6, 10, 13, 15, -2 };
+float g_pumpAnimACh10Values[5] = { 1.0f, 2.0f, 1.2f, 1.0f, 1.0f };
+AnimEntry g_pumpAnimA[7] = {
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimACh8Keys },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_pumpAnimACh8Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimACh9Keys },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_pumpAnimACh9Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimACh10Keys },
+    { ANIMTRACK_SCALE_Z, { 0, 0, 0 }, &g_pumpAnimACh10Values },
+    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+};
+int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
+float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
+int g_pumpAnimBCh9Keys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpAnimBCh9Values[5] = { 1.0f, 0.25f, 1.625f, 0.84f, 1.0f };
+int g_pumpAnimBCh10Keys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpAnimBCh10Values[5] = { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f };
+AnimEntry g_pumpAnimB[7] = {
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimBCh8Keys },
+    { ANIMTRACK_SCALE_X, { 0, 0, 0 }, &g_pumpAnimBCh8Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimBCh9Keys },
+    { ANIMTRACK_SCALE_Y, { 0, 0, 0 }, &g_pumpAnimBCh9Values },
+    { ANIMTRACK_KEYS, { 0, 0, 0 }, &g_pumpAnimBCh10Keys },
+    { ANIMTRACK_SCALE_Z, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
+    { ANIMTRACK_END, { 0, 0, 0 }, 0 }
+};
+
+void Item_Tick_Pump(ItemObject *self)
+{
+    LauncherItemWork *sub = (LauncherItemWork *)self->work;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_pumpSpriteClass);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.flags = 4;
+        sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
+        if (sub->child) {
+            SpriteSlot_InitNonLoop(&sub->child->sprite, (unsigned char)g_pumpChildSpriteClass);
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->child->sprite, 1);
+        }
+        sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
+        sub->animB = AnimStatePool_Alloc(g_pumpAnimB);
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            Item_Pump_Held(self, sub);
+            break;
+        case ITEM_STEP_RUN:
+            Item_Pump_MountedAimFire(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        break;
+    case ITEM_STATE_DONE:
+        if (sub->animA) {
+            AnimStatePool_Free(sub->animA);
+        }
+        if (sub->animB) {
+            AnimStatePool_Free(sub->animB);
+        }
+        if (sub->child) {
+            ItemObject_FreeToPool(sub->child);
+        }
+        ItemObject_FreeToPool(self);
+        return;
+    }
+    ItemObject_TickTimers(sub->timers);
+}
+
+/* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */
+Vec g_pumpMountOffsets[CHARA_COUNT] = {
+    { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f },
+    { 0.0f, 2.5f, 0.0f }, { 0.0f, 1.0f, -2.5f }, { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 1.5f, -0.5f }, { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f },
+    { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f }, { 0.0f, 2.5f, 0.0f },
+    { 0.0f, 1.5f, -1.0f }
+};

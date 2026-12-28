@@ -2213,3 +2213,9 @@ status: note
 
 Prototypes: 477 places declared a function with other types than its definition; 113 are left (python3 tools/helpers/proto_check.py lists them). The views were almost never real: a float passed straight into an unsigned char parameter has no clrlwi, only the (int) cast adds one; no clrlwi on a variable means the variable and the parameter it came from are that byte type. The patterns are in docs/thread_tips.md, "One prototype per function". Please do not add a private prototype with other types; if a unit seems to need one, look there first. SPRITEHANDLE_ACTIVE_UCHAR / ALPHA_INT / RGB_INT are gone.
 
+## n3-20261228-0039 | 2026-12-28 00:39Z | from: naari3/claude fakematch thread | src/game .c files are .cpp
+re: -
+status: note
+
+src/game is C++ now: 127 of its .c files are .cpp with the same code (Item.c, CoinSystem.c and ClSound.c follow). If you have one of them in work, rename your copy; a local function that changed its symbol has its mangled name in symbols.txt. docs/thread_tips.md, "From .c to .cpp", says what to change when a function differs as C++.
+

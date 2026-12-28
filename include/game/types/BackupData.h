@@ -73,7 +73,7 @@ typedef struct BackupData {
     /* 0x053 */ BackupScheduleSlot schedule[7]; /* per weekday (ServiceMode_UpdateScheduleGate) */
     unsigned char pad061[3];
     /* 0x064 */ CardBackup card;
-    /* 0x274 */ PlayStats stats; /* g_playStats as last saved (PlayStats_CopyStatsBlock) */
+    /* 0x274 */ PlayStats stats; /* g_playStats as last saved */
     /* 0x4E0 */ HiScoreName names[2][9][2][2][10];
     /* 0x31E0 */ float times[2][9][2][2][50];
 } BackupData;

@@ -1,0 +1,1090 @@
+#include "game/GameIds.h"
+/* The kart's visual controller (TornadoEffect): wheel and tire effects, the
+ * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
+ *
+ * The file is built with -inline deferred: the whole file is read first and
+ * the functions are generated from the last one to the first. They therefore
+ * stand here in reverse address order, and the zero templates of the local
+ * initializers (TornadoEffect_SpawnHitEffect, TornadoEffect_Tick,
+ * TornadoEffect_InitDetails) come out in .rodata in source order, in front of
+ * "tornado.dat". */
+/* clNormal3D is a class: declared in C++ mode before the C views name it. */
+#include "game/types/Vec.h"
+#include "game/types/clNormal3D.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
+#include "game/types/Vec.h"
+
+struct DrawEffect;
+/* game/DrawEffectKartFx.h declares these on another view of the effect */
+#include "game/ItemGroundProbe.h"
+#include "game/DrawEffectKartFx.h"
+#include "game/DrawEffectPool.h"
+/* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
+struct clNormal3D;
+#include "game/clNormal3D.h"
+
+#include "game/types/TornadoEffect.h"
+#include "game/TornadoEffect.h"
+#include "game/Item.h"
+#include "game/StrPcbDevice.h"
+typedef struct TornadoEffect TornadoEffect;
+
+typedef union { float m[4][4]; float f[16]; } TEMtx;
+/* Whether the item being set is the one already shown; the tests on it read
+ * it once and keep it, as an enum does. The names are ours. */
+enum ItemVisualChange { ITEM_VISUAL_CHANGED, ITEM_VISUAL_SAME };
+
+/* Callers stand in front of their callees in this file. */
+extern "C" void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out);
+extern "C" void TornadoEffect_SetScale(struct TornadoEffect *e, unsigned char now, float x, float y, float z);
+extern "C" void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
+void TornadoEffect_RenderCallback(void *e);
+
+/* clDrawManager::AddSorted and clNormal3D::GetJObjRotationY under their C
+ * names: this part of the file is C and cannot call the members. */
+extern "C" void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
+                                float x, float y, float z, float bias);
+/* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
+extern unsigned int g_tornadoSecondaryVisualCount;
+extern struct clDrawManager *g_drawManager;
+/* game/DrawEffectKartFx.h declares these on another view of the effect */
+#include "game/KartItem.h"
+/* clNormal3D::GetJObjRotationY by its C name, as AddSorted above */
+extern "C" float Object_GetJObjRotationY(struct clNormal3D *obj);
+
+static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
+{
+    ItemEffectMask f = st->mask;
+    f |= st->snapshot;
+    if ((f & mask) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask mask)
+{
+    if ((st->mask & mask) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+/* libm's double cos and sin; the unit takes no math header */
+extern "C" double cos(double x);
+extern "C" double sin(double x);
+
+static inline void TE_MtxIdentity(TEMtx *a)
+{
+    int i;
+    int j;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            a->m[i][j] = 0.0f;
+        }
+    }
+    a->m[0][0] = a->m[1][1] = a->m[2][2] = a->m[3][3] = 1.0f;
+}
+
+/* a = a * b, worked out in `product` first. */
+static inline void TE_MtxMul(TEMtx *a, const TEMtx *b, float *product)
+{
+    float *output;
+    const float *right = b->f;
+    int n;
+    int i;
+    int j;
+
+    n = 0;
+    output = product;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            float value = a->m[i][0] * right[0 + j];
+            value += a->m[i][1] * right[4 + j];
+            value += a->m[i][2] * right[8 + j];
+            value += a->m[i][3] * right[12 + j];
+            output[n + j] = value;
+        }
+        n += 4;
+    }
+    for (i = 0; i < 16; ++i) {
+        a->f[i] = product[i];
+    }
+}
+
+static inline void TE_MtxRotationZ(TEMtx *a, float angle)
+{
+    float c;
+    float s;
+
+    TE_MtxIdentity(a);
+    c = cos(angle);
+    s = sin(angle);
+    a->m[0][0] = c;
+    a->m[0][1] = s;
+    a->m[1][1] = c;
+    a->m[1][0] = -s;
+}
+
+static inline ItemEffectBus *TE_GetItemBus(const TornadoEffect *e)
+{
+    return e->driver->itemBus;
+}
+
+/* The pointers are const themselves, like C++ references: with plain float *
+ * parameters the three stores are dropped after inlining. */
+static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, float *const y, float *const z)
+{
+    *x = bus->position[0];
+    *y = bus->position[1];
+    *z = bus->position[2];
+}
+
+static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag)
+{
+    if (r == 0) {
+        return;
+    }
+    if ((unsigned char)flag == 1) {
+        e->visualStateFrames = 0;
+    }
+    e->visualState = r;
+    if (e->visualState == 6) {
+        e->drawSpecialEffect = 1;
+    }
+}
+
+static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag)
+{
+    if (r == 0) {
+        return;
+    }
+    if ((unsigned char)flag == 1) {
+        e->secondaryVisualStateFrames = 0;
+    }
+    e->secondaryVisualState = r;
+}
+
+/* TornadoEffect_SetPrimaryItemVisual's steps, as inlined at the end of
+ * TornadoEffect_ClearItemVisual (the self-call there passes no eq). */
+static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
+{
+    int prev = e->primaryItem;
+    unsigned char same = item == prev;
+    int r;
+    int r2;
+
+    if (prev != -1) {
+        TornadoEffect_ClearItemVisual(e, prev);
+    }
+    e->primaryItem = item;
+    r = 0;
+    r2 = 0;
+    switch (item) {
+    case ITEM_KYODAIKA_KINOKO:
+        if (!same) {
+            e->scaleMode = 2;
+            e->targetScale.x = 1.5f;
+            e->targetScale.y = 1.5f;
+            e->targetScale.z = 1.5f;
+        }
+        break;
+    case ITEM_NURUNURU_KINOKO:
+        r = 4;
+        break;
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_STAR:
+    case ITEM_MONSTER_SHIELD:
+        r = 2;
+        break;
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+    case ITEM_GENKI_KINOKO:
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+    case ITEM_FAIRY:
+        r = 5;
+        break;
+    case ITEM_HEAVY_KINOKO:
+        r2 = 9;
+        g_tornadoSecondaryVisualCount++;
+        break;
+    case ITEM_TOUMEI_KINOKO:
+    case ITEM_REIKONKA:
+        r2 = 10;
+        g_tornadoSecondaryVisualCount++;
+        break;
+    }
+    if (r != 0) {
+        TE_SetVisualState(e, r, flag);
+    }
+    if (r2 != 0) {
+        TE_SetVisualState2(e, r2, flag);
+    }
+}
+
+extern "C" struct DrawEffect *DrawEffect_SetTarget(struct DrawEffect *self, int value); /* +0xCC: the owning driver */
+
+/* 0x80058DDC size:0xC */
+void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
+    e->shadowAreaFrames = 2;
+}
+
+void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
+{
+    int prev = e->primaryItem;
+    ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
+    bool same = change != ITEM_VISUAL_CHANGED;
+    int r;
+    int r2;
+
+    if (prev != -1) {
+        TornadoEffect_ClearItemVisual(e, prev);
+    }
+    e->primaryItem = item;
+    r = 0;
+    r2 = 0;
+    switch (item) {
+    case ITEM_KYODAIKA_KINOKO:
+        if (!same) {
+            e->scaleMode = 2;
+            e->targetScale.x = 1.5f;
+            e->targetScale.y = 1.5f;
+            e->targetScale.z = 1.5f;
+        }
+        break;
+    case ITEM_NURUNURU_KINOKO:
+        r = 4;
+        break;
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_STAR:
+    case ITEM_MONSTER_SHIELD:
+        r = 2;
+        break;
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+    case ITEM_GENKI_KINOKO:
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+    case ITEM_FAIRY:
+        r = 5;
+        break;
+    case ITEM_HEAVY_KINOKO:
+        r2 = 9;
+        g_tornadoSecondaryVisualCount++;
+        break;
+    case ITEM_TOUMEI_KINOKO:
+    case ITEM_REIKONKA:
+        r2 = 10;
+        g_tornadoSecondaryVisualCount++;
+        break;
+    }
+    if (r != 0) {
+        TE_SetVisualState(e, r, flag);
+    }
+    if (r2 != 0) {
+        TE_SetVisualState2(e, r2, flag);
+    }
+}
+
+void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
+{
+    int prev = e->secondaryItem;
+    ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
+    bool same = change != ITEM_VISUAL_CHANGED;
+    int r;
+    if (prev != -1) {
+        TornadoEffect_ClearItemVisual(e, prev);
+    }
+    e->secondaryItem = item;
+    r = 0;
+    switch (item) {
+    case 0x36:
+    case 0x11E:
+    case 0x11F:
+    case 0x121:
+        r = 6;
+        break;
+    case 0x120:
+        break;
+    }
+    if (r == 0) {
+        switch (item) {
+        case ITEM_DEKATIBI_TIYA:
+            if (e->mode == 0 && !same) {
+                e->wheelScaleMode = 2;
+                e->wheelScaleStep = 0.1f;
+            }
+            r = 6;
+            break;
+        case ITEM_KAKUKAKU_TIYA:
+            if (!same) {
+                e->wheelScale = 1.2f;
+            }
+            r = 6;
+            break;
+        case ITEM_ONARA:
+        case 0x67:
+        case 0x117:
+        case 0x119:
+        case 0x11D:
+            r = 6;
+            break;
+        case 0x53:
+            r = 5;
+            break;
+        case ITEM_TERESA:
+        case ITEM_HARISENBON:
+        case 0x36:
+        case ITEM_GABYOU:
+        case ITEM_DOKU_KINOKO:
+        case ITEM_NEBANEBA_OIL:
+        case 0x4B:
+        case ITEM_ONBORO_HANDLE:
+            r = 6;
+            break;
+        case ITEM_DENGEKI_STICK:
+        case 0x116:
+        case 0x118:
+        case 0x11C:
+            r = 1;
+            break;
+        case ITEM_TIBIKKO_GUSURI:
+            if (!same) {
+                e->scaleMode = 2;
+                e->targetScale.x = 0.75f;
+                e->targetScale.y = 0.75f;
+                e->targetScale.z = 0.75f;
+            }
+            break;
+        case 0x4F:
+            Object_SetJObjPositionXYZ(e->model, e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
+            if (e->tireEffectsEnabled == 1) {
+                Object_SetColorAlphaOnly(e->model, 0.3f, 0);
+            } else {
+                Object_SetColorAlphaOnly(e->model, 0.7f, 0);
+            }
+            e->renderFrames = 0x3C;
+            break;
+        case ITEM_BOSS_GARAGA:
+            if (!same) {
+                e->scaleMode = 2;
+                e->targetScale.x = 0.2f;
+                e->targetScale.y = 0.2f;
+                e->targetScale.z = 0.2f;
+            }
+            break;
+        case ITEM_PIE:
+            break;
+        case ITEM_USA_MIMI:
+            break;
+        }
+    }
+    if (r != 0) {
+        TE_SetVisualState(e, r, flag);
+    } else if (!same) {
+        e->itemCooldown = 0x1E;
+    }
+}
+
+/* Undoes the visual state of an item; then re-applies whichever item is
+ * still active. */
+void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item)
+{
+    int r = 0;
+    int r2 = 0;
+    int prev;
+
+    switch (item) {
+    case 0x36:
+    case 0x11E:
+    case 0x11F:
+    case 0x121:
+        r = 6;
+        break;
+    case 0x120:
+        break;
+    }
+    if (r == 0) {
+        switch (item) {
+        case ITEM_ONARA:
+        case 0x67:
+        case 0x117:
+        case 0x119:
+        case 0x11D:
+            r = 6;
+            break;
+        case ITEM_KYODAIKA_KINOKO:
+        case ITEM_TIBIKKO_GUSURI:
+            e->scaleMode = 2;
+            e->targetScale.x = 1.0f;
+            e->targetScale.y = 1.0f;
+            e->targetScale.z = 1.0f;
+            break;
+        case ITEM_GUNYA_GUMMI:
+            e->scaleMode = 3;
+            e->targetScale.x = 1.0f;
+            e->targetScale.y = 1.0f;
+            e->targetScale.z = 1.0f;
+            break;
+        case ITEM_POWER_ESA:
+        case ITEM_STAR_BANANA:
+        case ITEM_PRINCESS_DRINK:
+        case ITEM_MIRACLE_KINOKO:
+        case ITEM_WARIO_CAR:
+        case ITEM_SHELL_BODY:
+        case ITEM_TAMAGO_BODY:
+        case ITEM_STAR:
+        case ITEM_MONSTER_SHIELD:
+            r = 2;
+            break;
+        case ITEM_CAKE:
+        case ITEM_NINNIKU:
+        case ITEM_MONSTER_ESA:
+        case ITEM_MELON:
+        case ITEM_OISII_BANANA:
+        case ITEM_NIKU:
+        case ITEM_GENKI_KINOKO:
+        case ITEM_SPECIAL_COIN_L:
+        case ITEM_SPECIAL_COIN_M:
+        case ITEM_FAIRY:
+            r = 5;
+            break;
+        case ITEM_NURUNURU_KINOKO:
+            r = 4;
+            break;
+        case ITEM_TERESA:
+        case ITEM_HARISENBON:
+        case 0x36:
+        case ITEM_GABYOU:
+        case ITEM_DOKU_KINOKO:
+        case ITEM_NEBANEBA_OIL:
+        case 0x4B:
+        case ITEM_ONBORO_HANDLE:
+        case ITEM_DEKATIBI_TIYA:
+        case ITEM_KAKUKAKU_TIYA:
+            r = 6;
+            break;
+        case 0x53:
+            r = 5;
+            break;
+        case ITEM_DENGEKI_STICK:
+        case 0x116:
+        case 0x118:
+        case 0x11C:
+            r = 1;
+            break;
+        case ITEM_HEAVY_KINOKO:
+            r2 = 9;
+            break;
+        case ITEM_TOUMEI_KINOKO:
+        case ITEM_REIKONKA:
+            r2 = 10;
+            break;
+        case ITEM_BOSS_GARAGA:
+            e->scaleMode = 2;
+            e->targetScale.x = 1.0f;
+            e->targetScale.y = 1.0f;
+            e->targetScale.z = 1.0f;
+            break;
+        }
+    }
+    if (r != 0) {
+        if (r == 6) {
+            if (e->mode == 0) {
+                e->wheelScaleMode = 0;
+            }
+            e->wheelScaleMode = 1;
+            e->targetWheelScale = 1.0f;
+            if (e->targetWheelScale > e->wheelScale) {
+                e->wheelScaleStep = 0.1f;
+            } else {
+                e->wheelScaleStep = (-0.1f);
+            }
+            e->drawSpecialEffect = 0;
+        }
+        e->visualState = 0;
+    }
+    if (r2 != 0) {
+        e->secondaryVisualState = 0;
+    }
+    if (item == e->primaryItem) {
+        e->primaryItem = -1;
+    } else {
+        e->secondaryItem = -1;
+    }
+    prev = e->primaryItem;
+    if (prev != -1) {
+        TE_ReapplyCompact(e, prev, 1);
+    } else if (e->secondaryItem != -1) {
+        TornadoEffect_SetSecondaryItemVisual(e, e->secondaryItem, 1);
+    }
+}
+
+/* 0x80058510 size:0x24 */
+void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned char reset) {
+    if (v == 0) {
+        return;
+    }
+    if (reset == 1) {
+        e->secondaryVisualStateFrames = 0;
+    }
+    e->secondaryVisualState = v;
+}
+
+/* 0x80057A8C: the kart's model matrix: scale, lean, then the position. GC/2.6
+ * gives the const effect parameter its own alias set, allowing the three scale
+ * loads to run between the identity stores. */
+extern "C" void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
+{
+    ItemEffectBus *st;
+    float x, y, z;
+    TEMtx a;
+    float t1[16];
+    TEMtx r;
+    int k;
+    float ang;
+    float t3[16];
+    float t2[16];
+
+    TE_MtxIdentity(out);
+    out->m[0][0] *= 1.2f * e->scale.x;
+    out->m[1][1] *= 1.2f * e->scale.y;
+    out->m[2][2] *= 1.2f * e->scale.z;
+    TE_MtxMul(out, src, t1);
+
+    st = TE_GetItemBus(e);
+    TE_MtxIdentity(&a);
+    ang = 0.017453292519943295 * Saturate_Double(e->lean, -10.0f, 10.0f);
+    TE_MtxRotationZ(&r, ang);
+    TE_MtxMul(&r, &a, t2);
+
+    a = r;
+    TE_MtxMul(&a, out, t3);
+    for (k = 0; k < 16; k++) {
+        out->f[k] = a.f[k];
+    }
+
+    if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
+        float k = e->wheelScale;
+        if (TE_StateHasFlagLo(e->driver->itemBus, 0x10) == 1) {
+            k *= 1.0f + (1.0f - (float)__fabs((float)sin(e->spinAngle)));
+        }
+        out->m[3][1] += e->wheelHeight * (k - 1.0f);
+    }
+    TE_GetPosition(st, &x, &y, &z);
+    out->m[3][0] += x;
+    out->m[3][1] += y;
+    out->m[3][2] += z;
+}
+
+/* 0x80057A4C size:0x40 */
+extern "C" void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z) {
+    if (now == 1) {
+        e->scale.x = x;
+        e->scale.y = y;
+        e->scale.z = z;
+        e->targetScale.x = x;
+        e->targetScale.y = y;
+        e->targetScale.z = z;
+    } else {
+        e->scaleMode = 3;
+        e->targetScale.x = x;
+        e->targetScale.y = y;
+        e->targetScale.z = z;
+    }
+}
+
+/* 0x80057A18 size:0x34 */
+void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v) {
+    e->wheelScaleMode = 1;
+    e->targetWheelScale = v;
+    if (e->targetWheelScale > e->wheelScale) {
+        e->wheelScaleStep = 0.1f;
+    } else {
+        e->wheelScaleStep = (-0.1f);
+    }
+}
+
+/* 0x80057A08 size:0x10 */
+void TornadoEffect_SetSpinAngle(TornadoEffect *e, float v) {
+    e->previousSpinAngle = e->spinAngle;
+    e->spinAngle = v;
+}
+
+/* 0x80057A00 size:0x8 */
+float TornadoEffect_GetSpinAngle(TornadoEffect *e) {
+    return e->spinAngle;
+}
+
+/* 0x800579D8 size:0x28 */
+void TornadoEffect_SetSquashY(TornadoEffect *e, float y) {
+    e->scaleMode = 1;
+    e->targetScale.x = 1.0f;
+    e->targetScale.y = y;
+    e->targetScale.z = 1.0f;
+    e->scale.x = 1.0f;
+    e->scale.y = y;
+    e->scale.z = 1.0f;
+}
+
+/* 0x80057960 size:0x78 */
+extern "C" void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale) {
+    if (e->x14) {
+        Vec pos = { x, y, z };
+        DrawEffect_SpawnWithDescriptor(0, pos);
+    }
+}
+
+/* 0x800578DC size:0x84: copies a 4x4 matrix to e+0x1C. The pointer-to-const
+ * source gets its own alias set (GC/2.6), so each load runs one ahead of the
+ * previous store. */
+void TornadoEffect_SetModelMatrix(TornadoEffect *e, const float *m) {
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        e->modelMatrix[i] = m[i];
+    }
+}
+
+/* 0x800578D4 size:0x8 */
+void TornadoEffect_SetSteer(TornadoEffect *e, float v) {
+    e->steer = v;
+}
+
+/* 0x800578C4 size:0x10 */
+void TornadoEffect_SetMatrixRow(TornadoEffect *e, float x, float y, float z) {
+    e->matrixRow.x = x;
+    e->matrixRow.y = y;
+    e->matrixRow.z = z;
+}
+
+/* 0x8005785C size:0x68 */
+void TornadoEffect_ResetTireStrength(TornadoEffect *e, float a, float b) {
+    e->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
+    e->tireRate = Saturate_Double(b, 0.0f, 1.0f);
+    e->tireStrength = e->initialTireStrength;
+}
+
+/* 0x800577FC size:0x60 */
+void TornadoEffect_SetTireStrengthAndRate(TornadoEffect *e, float a, float b) {
+    e->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
+    e->tireRate = Saturate_Double(b, 0.0f, 1.0f);
+}
+
+/* 0x800577C8 size:0x34 */
+void TornadoEffect_SuppressTireEffect(TornadoEffect *e) {
+    e->suppressTireEffect = 1;
+    DrawEffect_SetTerrainTypes(e->effect, 0, 0);
+}
+
+/* 0x800577B0 size:0x18 */
+void TornadoEffect_SetFullTireStrength(TornadoEffect *e, unsigned char on) {
+    e->fullTireStrength = on;
+    if (!on) {
+        e->targetLean = 0.0f;
+    }
+}
+
+/* 0x800577A8 size:0x8 */
+void TornadoEffect_SetTargetLean(TornadoEffect *e, float v) {
+    e->targetLean = v;
+}
+
+/* 0x8005778C size:0x1C */
+void TornadoEffect_ResumeTireEffect(TornadoEffect *e, float v) {
+    if (e->suppressTireEffect == 1) {
+        e->pendingTireStrength = v;
+    }
+    e->suppressTireEffect = 0;
+}
+
+/* 0x80057738 size:0x54 */
+void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned int b) {
+    e->leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(a));
+    e->rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(b));
+}
+
+/* 0x8005771C size:0x1C */
+void TornadoEffect_SetWarpTransit(TornadoEffect *e, unsigned char on) {
+    e->warpTransit = on;
+    if (e->warpTransit == 1) {
+        e->warpFrames = -1;
+    }
+}
+
+/* 0x800576D8 size:0x44 */
+void TornadoEffect_StartWarpTransit(TornadoEffect *e) {
+    DrawEffect_SetWarpTransit(e->effect, 0);
+    e->warpTransit = 1;
+    e->warpFrames = 15;
+}
+
+void TornadoEffect_Tick(struct TornadoEffect *e, int display)
+{
+    float old;
+    ItemEffectBus *st;
+    float l;
+    float r;
+
+    st = e->driver->itemBus;
+    if (e->shadowAreaFrames > 0) {
+        e->shadowAreaFrames--;
+    }
+    if (TE_StateHasFlag(st, 0x0800000000000000ULL) == 1) {
+        KartItem_BroadcastParamToCarAndISE(e->driver, st->heldItemType);
+    } else {
+        KartItem_BroadcastParamToCarAndISE(e->driver, -1);
+    }
+    if (e->itemCooldown > 0) {
+        e->itemCooldown--;
+    }
+    if (e->visualState != 0) {
+        e->visualStateFrames++;
+    }
+    if (e->secondaryVisualState != 0) {
+        e->secondaryVisualStateFrames++;
+    }
+    if (e->renderFrames > 0) {
+        e->renderFrames--;
+        Object_SetJObjRotationY(e->model, Object_GetJObjRotationY(e->model) - 3.0f);
+        Object_SetColorAlphaOnly(e->model, Saturate_Double(2.0f * ((float)e->renderFrames / 60.0f), 0.0f,
+                                                 e->tireEffectsEnabled == 1 ? 0.3f : 0.7f), 0);
+    }
+
+    old = e->wheelScale;
+    switch (e->wheelScaleMode) {
+    case 0:
+        if (old > 1.0f) {
+            e->wheelScale = old - 0.1f;
+            if (e->wheelScale < 1.0f) {
+                e->wheelScale = 1.0f;
+            }
+        } else {
+            { float step = 0.1f; e->wheelScale = old + step; }
+            if (e->wheelScale > 1.0f) {
+                e->wheelScale = 1.0f;
+            }
+        }
+        break;
+    case 1:
+        if (old > e->targetWheelScale) {
+            e->wheelScale = old - 0.1f;
+            if (e->wheelScale < e->targetWheelScale) {
+                e->wheelScale = e->targetWheelScale;
+            }
+        } else {
+            { float step = 0.1f; e->wheelScale = old + step; }
+            if (e->wheelScale > e->targetWheelScale) {
+                e->wheelScale = e->targetWheelScale;
+            }
+        }
+        break;
+    case 2: {
+        float d = e->wheelScaleStep;
+        float v = old + d;
+        if (v > 1.25f || v < 0.75f) {
+            e->wheelScaleStep = -d;
+        }
+        e->wheelScale = Saturate_Double(v, 0.75f, 1.25f);
+        break;
+    }
+    }
+    if (e->wheelScale > old) {
+        if (e->scaleChange <= 0) {
+            e->scaleChange = 1;
+            e->wheelScaleChange = 1;
+        }
+    } else if (e->wheelScale < old) {
+        if (e->scaleChange >= 0) {
+            e->scaleChange = -1;
+            e->wheelScaleChange = -1;
+        }
+    } else {
+        e->scaleChange = 0;
+        e->wheelScaleChange = 0;
+    }
+    KartDriver_SetUniformScale_4Wheels(e->driver, e->wheelScale);
+
+    {
+        float inc;
+        float max;
+        if (e->tireRate < 0.7f) {
+            inc = 0.1f;
+        } else {
+            inc = (-0.1f);
+        }
+        max = 0.49f;
+        if (e->fullTireStrength == 1) {
+            max = 1.0f;
+        }
+        e->tireStrength = Saturate_Double(e->tireStrength + inc, 0.0f, max);
+    }
+    {
+        float steer = e->steer;
+        float a;
+        l = e->tireStrength;
+        r = l;
+        { double d = __fabs(steer); a = d; }
+        if (a > 0.2f) {
+            float k = 0.5f * (1.0f - a) + 0.5f;
+            if (steer < 0.0f) {
+                l = l * k;
+            } else {
+                r = l * k;
+            }
+        }
+    }
+    if (e->tireEffectsEnabled == 0 || e->suppressTireEffect == 1 || e->warpTransit == 1) {
+        l = 0.0f;
+        r = l;
+    }
+    DrawEffect_SetAverageTireStrength(e->effect, l, r);
+
+    if (e->warpTransit == 1) {
+        DrawEffect_SetWarpTransit(e->effect, 1);
+        if (e->warpFrames > 0) {
+            e->warpFrames--;
+            if (e->warpFrames == 0) {
+                DrawEffect_SetWarpTransit(e->effect, 0);
+                e->warpTransit = 0;
+            }
+        }
+    } else {
+        DrawEffect_SetWarpTransit(e->effect, 0);
+        e->warpFrames = 0;
+    }
+
+    if (e->suppressTireEffect == 1) {
+        DrawEffect_SetTerrainTypes(e->effect, 0, 0);
+    } else {
+        if (e->tireEffectsEnabled == 1) {
+            DrawEffect_SetTerrainTypes(e->effect, e->leftTerrainType, e->rightTerrainType);
+        } else {
+            DrawEffect_SetTerrainTypes(e->effect, 0, 0);
+        }
+        if (e->pendingTireStrength > 0.0f && e->tireEffectsEnabled == 1) {
+            DrawEffect_SetPendingTireStrength(e->effect, e->pendingTireStrength);
+        }
+        e->pendingTireStrength = 0.0f;
+    }
+
+    {
+        float add = 0.0f;
+        st = e->driver->itemBus;
+        if (TE_StateHasFlagLo(st, 0x20) == 1) {
+            if (st->actionMode == 1) {
+                add = (-10.0f);
+            } else {
+                add = 10.0f;
+            }
+        }
+        e->lean = e->lean + Saturate_Double(e->targetLean + add - e->lean, (-1.5f), 1.5f);
+        st->timer48 = 0.017453292519943295 * e->lean;
+    }
+    if (e->drawSpecialEffect == 1) {
+        DrawEffect_SetDrawSpecialEffect(e->effect, 1);
+    } else {
+        DrawEffect_SetDrawSpecialEffect(e->effect, 0);
+    }
+
+    if (e->scaleMode == 0) {
+        return;
+    }
+    switch (e->scaleMode) {
+    case 1:
+        e->scale.y += 0.016666668f;
+        if (e->scale.y > 1.0f) {
+            e->scale.y = 1.0f;
+            e->scaleMode = 0;
+        }
+        break;
+    case 2: {
+        float t = e->targetScale.y;
+        float c = e->scale.y;
+        if (c < t) {
+            c += 0.026f;
+            if (c > t) {
+                e->scaleMode = 0;
+                c = t;
+            }
+        } else if (c > t) {
+            c -= 0.028f;
+            if (c < t) {
+                e->scaleMode = 0;
+                c = t;
+            }
+        }
+        e->scale.x = c;
+        e->scale.y = c;
+        e->scale.z = c;
+        break;
+    }
+    case 3: {
+        float *tgt[3] = { &e->targetScale.x, &e->targetScale.y, &e->targetScale.z };
+        float *cur[3] = { &e->scale.x, &e->scale.y, &e->scale.z };
+        int done;
+        int i;
+        float **tp;
+        float **cp;
+        done = 0;
+        tp = tgt;
+        cp = cur;
+        for (i = 0; i < 3; i++) {
+            float t = **tp;
+            float c = **cp;
+            if (c < t) {
+                c += 0.1f;
+                if (c > t) {
+                    c = t;
+                    done++;
+                }
+            } else if (c > t) {
+                c -= 0.1f;
+                if (c < t) {
+                    c = t;
+                    done++;
+                }
+            }
+            **cp = c;
+            tp++;
+            cp++;
+        }
+        if (done >= 3) {
+            e->scaleMode = 0;
+        }
+        break;
+    }
+    }
+}
+
+/* TornadoEffect_SubmitRender @ 0x80056F40: queue TornadoEffect_RenderCallback
+ * at the effect's joint position unless the kart is in the final-lap coin jump. */
+void TornadoEffect_SubmitRender(TornadoEffect *self) {
+    Vec pos;
+
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver) == 0 &&
+        self->renderFrames > 0) {
+        Object_GetJObjPositionVec(self->model, &pos);
+        clDrawMan_AddSorted(g_drawManager == 0 ? 0 : g_drawManager,
+                            (void (*)())TornadoEffect_RenderCallback, self->model,
+                            pos.x, pos.y, pos.z, 30.0f);
+    }
+}
+
+/* 0x80056F1C size:0x24 */
+void TornadoEffect_RenderCallback(void *e) {
+    Object_RenderJObjTree((struct clNormal3D *)e, 7);
+}
+
+extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, float x, float y, float z);
+
+/* TornadoEffect::TornadoEffect @ 0x80056EC0 (size 0x5C). The three Vec3c members have
+ * an empty destructor (the shared Vec3c_Dtor), which gives the exception
+ * table its destroy-member actions. */
+TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float y, int character, unsigned char tireEffects, float z)
+{
+    mode = kind;
+    characterId = character;
+    tireEffectsEnabled = tireEffects;
+    driver = drv;
+    effect = 0;
+    x14 = 0;
+    wheelHeight = 1.0296825f;
+    model = 0;
+    TornadoEffect_InitDetails(this, drv, x, y, z);
+}
+
+/* TornadoEffect_InitDetails @ 0x80056CB0 (size 0x210). The spawn position
+ * comes in f1..f3, passed straight through from the constructor. */
+extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, float x, float y, float z)
+{
+    int i;
+    Vec pos = { x, y, z };
+    self->effect = DrawEffect_SpawnWithDescriptor(1, pos);
+    DrawEffect_SetTarget(self->effect, (int)drv);
+    self->matrixRow.x = 0.0f;
+    self->matrixRow.y = 0.0f;
+    self->matrixRow.z = 0.0f;
+    for (i = 0; i < 16; i++) {
+        self->localMatrix[i] = 0.0f;
+    }
+    self->localMatrix[15] = 1.0f;
+    self->localMatrix[10] = 1.0f;
+    self->localMatrix[5] = 1.0f;
+    self->localMatrix[0] = 1.0f;
+    self->steer = 0.0f;
+    self->initialTireStrength = 0.0f;
+    self->fullTireStrength = 0;
+    self->tireStrength = 0.0f;
+    self->tireRate = 0.0f;
+    self->suppressTireEffect = 0;
+    self->pendingTireStrength = 0.0f;
+    self->leftTerrainType = 0;
+    self->rightTerrainType = 0;
+    self->flagD0 = 0;
+    self->flagD1 = 0;
+    self->warpTransit = 0;
+    self->warpFrames = 0;
+    self->scaleMode = 0;
+    self->scale.x = 1.0f;
+    self->scale.y = 1.0f;
+    self->scale.z = 1.0f;
+    self->targetScale.x = 1.0f;
+    self->targetScale.y = 1.0f;
+    self->targetScale.z = 1.0f;
+    self->flagF8 = 0;
+    self->valueFC = 0.0f;
+    self->wheelScaleMode = 0;
+    self->wheelScale = 1.0f;
+    self->wheelScaleStep = 0.1f;
+    self->previousSpinAngle = 0.0f;
+    self->spinAngle = 0.0f;
+    self->renderFrames = -1;
+    self->targetLean = 0.0f;
+    self->lean = 0.0f;
+    self->visualState = 0;
+    self->secondaryVisualState = 0;
+    self->drawSpecialEffect = 0;
+    self->visualStateFrames = 0;
+    self->secondaryVisualStateFrames = 0;
+    self->itemCooldown = 0;
+    self->shadowAreaFrames = 0;
+    self->scaleChange = 0;
+    self->wheelScaleChange = 0;
+    self->primaryItem = -1;
+    self->secondaryItem = -1;
+    self->model = new clNormal3D("tornado.dat", 1);
+    if (self->tireEffectsEnabled == 1) {
+        Object_SetColorAlphaOnly(self->model, 0.3f, 0);
+    } else {
+        Object_SetColorAlphaOnly(self->model, 0.7f, 0);
+    }
+    Object_SetJObjScaleXYZ(self->model, 1.0f, 3.0f, 1.0f);
+}
+
+/* .sbss 0x806D10A8..0x806D10B0, last definition first (C unit). The draw
+ * manager pointer stands in this file's data, 4 bytes behind the counter. */
+unsigned int g_tornadoSecondaryVisualCount;
+struct clDrawManager *g_drawManager;

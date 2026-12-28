@@ -8,10 +8,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char g_itemCenterJointName[];
+extern const char g_itemCenterJointName[];
 extern const char g_itemEye1JointName[];
 extern const char g_itemEye2JointName[];
-extern char g_kansakuPurpleJointName[];
+extern const char g_kansakuPurpleJointName[];
 extern const Vec g_bossGaragaHeldOffset;
 extern const Vec g_bossGaragaHeldRotation;
 extern const Vec g_rarryXHeldOffset;

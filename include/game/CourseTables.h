@@ -28,7 +28,7 @@ struct stCSItemData *Item_GetDisplayXform(int item);
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_langTextFallback;
+extern const char *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
 #ifdef __cplusplus
 }

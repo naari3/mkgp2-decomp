@@ -24,6 +24,10 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-28 00:45Z: src/game is C++. 127 of its .c files are .cpp now, with
+  the same code; new units there are .cpp, and nobody turns one back into C to
+  get a match. What changes in the source and how to find it:
+  `docs/thread_tips.md`, "From .c to .cpp".
 - 2026-12-27 23:05Z: one prototype per function, the definition's. The
   `*_OWNER` switches ("the callers' view") and `REG_ARGSn` are gone: in every
   case either the definition or the callers' declaration was wrong. When the
