@@ -807,6 +807,9 @@ all; unk2D0 is only cleared next to jumpBoost when a drift ends (car.cpp).
 KartTuningEntry.h unk08/unk0C/unk34/unk54, KartPreview.h unkD8 and
 KartDriver.h unk230 are written only. CarObject.h/clCarObject.h unkEC and
 unk100, LauncherItemWork.h unk_01C: written only (lane 3).
+Checked 12-28 (lane 2): KartMovement.h unk2FD is read too (KartMovement.cpp
+PhysicsStep, next to jumpBoost), but only the constructor writes it (0), so the
+test never passes and its use still cannot name it.
 
 ## Local structs that copy a shared type (lane 2, 12-23)
 
