@@ -113,6 +113,13 @@ extern "C" clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id);
 void clMnCardT01::Finish() {
     delete this;
 }
+/* STATE_MAIN: the buy (cursor 0) / don't buy (cursor 1) choice. Inserted
+ * coins restart the timer, and the first time the credit for a card is
+ * complete while the cursor is on don't buy, the cursor moves to buy.
+ * Proceed on buy with the credit complete starts writing the new card
+ * (STATE_SAVE) and sets up the item window; without it, it shows the coin
+ * counter and waits. Proceed on don't buy finishes. When the timer runs
+ * out the cursor moves to don't buy and the screen finishes. */
 void clMnCardT01::Select() {
     clMenuInput *input;
     unsigned char creditReady;
