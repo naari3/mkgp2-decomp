@@ -2874,3 +2874,4 @@ g_itemsUsableUnderTibikkoGunya
 g_popupPictureRes
 g_adjustPatternRes
 DefaultOutputCfg
+g_amUartTxChunk

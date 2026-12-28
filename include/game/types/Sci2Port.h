@@ -110,7 +110,7 @@ public:
             if (AmUart_Open1(m_rxBuf, m_rxSize, m_txBuf, m_txSize, this) == 1) {
                 DebugPrintf("clTriforceSci2Device::open::acSciPortInit2 error\n");
             } else {
-                if (AmUart_SetMaxRead(1, 0x52) != 0) {
+                if (AmUart_SetMaxSend(1, 0x52) != 0) {
                     DebugPrintf("warning send size\n");
                 }
                 m_open = 1;

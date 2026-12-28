@@ -5424,3 +5424,17 @@ in amsys.c with it.
 |---|---|---|
 | 0x80293C04 | AmSys_ValidateNetCfg | AmSys_ValidateOutputCfg |
 | 0x803F2890 (data) | DefaultNetCfg | DefaultOutputCfg |
+
+## The AM serial channels send what the game queues (lane 3, 12-28)
+
+AmUart's own ring holds the bytes AmUart_PutByte queues, and AmUart_Update
+sends up to the set limit of them a frame; received bytes are in jvsio's
+rings. The Open functions' buffer parameters were named the other way
+round (Sci2Card.h already had them right) and are swapped in amuart.c and
+amuart.h. Field maxRead -> maxSend and the inline ring helpers TxRing*
+with them.
+
+| Address | Old | New |
+|---|---|---|
+| 0x802937C8 | AmUart_SetMaxRead | AmUart_SetMaxSend |
+| 0x806A1CE0 (data) | g_amUartRxBuffer | g_amUartTxChunk |

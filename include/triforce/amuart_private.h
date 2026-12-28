@@ -18,7 +18,7 @@ typedef struct UartChan {
     /* 0x04 */ s32 cfgPending;
     /* 0x08 */ UartCfg cfg;
     /* 0x0E */ u8 pad0E[2];
-    /* 0x10 */ u16 maxRead;
+    /* 0x10 */ u16 maxSend;
     /* 0x14 */ u8* buf;
     /* 0x18 */ u16 size;
     /* 0x1A */ u16 head;
@@ -36,7 +36,7 @@ typedef struct UartState {
     /* 0x48 */ OSSemaphore sem;
 } UartState;
 
-extern u8 g_amUartRxBuffer[0x80];
+extern u8 g_amUartTxChunk[0x80];
 extern UartState g_amUart;
 
 #endif

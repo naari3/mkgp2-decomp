@@ -9,7 +9,7 @@
 extern "C" {
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
-int AmUart_SetMaxRead(int ch, unsigned short max);
+int AmUart_SetMaxSend(int ch, unsigned short max);
 int AmUart_Close1(void);
 int AmUart_PutByte(int ch, unsigned char c);
 int AmUart_GetRxCount(int ch, int *count);
