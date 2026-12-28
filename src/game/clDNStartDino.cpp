@@ -1425,7 +1425,7 @@ void clDNStartDino::SpawnFire() {
             if (n < lbl_806DB524) {
                 n = -n;
             }
-            n = n / lbl_806DB54C;
+            n /= lbl_806DB54C;
             float s = lbl_806DB534 - n;
             if (g_randTable48[rnd] >= lbl_806DB558) {
                 s = lbl_806DB554;

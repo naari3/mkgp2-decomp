@@ -263,7 +263,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static inline void DokuKinokoItem_Fall(float *v, float g) {
-    *v = *v + g;
+    *v += g;
 }
 
 /* Hit by an item, against a wall, off the course or out of time: falls
@@ -297,7 +297,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
-        self->position.y = self->position.y + (groundY - sub->u14.groundY);
+        self->position.y += (groundY - sub->u14.groundY);
         sub->u14.groundY = groundY;
     }
     switch (self->mode) {

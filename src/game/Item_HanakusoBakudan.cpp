@@ -211,7 +211,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

@@ -276,7 +276,7 @@ extern "C" int NokoNoko_CountDefeated(void) {
     count = 0;
     for (p = g_nokonokoHead; p != 0; p = p->next) {
         if (p->state >= NOKO_KNOCKED) {
-            count = count + 1;
+            count += 1;
         }
     }
     return count;

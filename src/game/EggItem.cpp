@@ -199,7 +199,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             if (sub->u00.directHit != 0) {
-                sub->u00.directHit = sub->u00.directHit - 1;
+                sub->u00.directHit -= 1;
             }
             if (sub->u00.directHit != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0xcb, 3);
@@ -276,7 +276,7 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             Item_Finish(self);
             return;

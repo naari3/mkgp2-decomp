@@ -894,7 +894,7 @@ inline void PartsNode::SetHidden(int mask, unsigned char hide) {
         if (hide) {
             if (!(prio & 0x40)) {
                 parts->Enable(0);
-                prio = prio | 0x40;
+                prio |= 0x40;
             }
         } else if (prio & 0x40) {
             parts->Enable(1);

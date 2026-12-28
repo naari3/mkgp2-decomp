@@ -867,7 +867,7 @@ void ItemWnd::Open() {
     case OPEN_GROW: {
         float f = timer / 15.0f;
         float c = 1.0f - cosf(0.017453292f * (90.0f * f));
-        c = c * c;
+        c *= c;
         spr[0]->scaleX = c;
         spr[0]->scaleY = c;
         spr[0]->alpha = f * f;
@@ -1174,7 +1174,7 @@ void ItemWnd::ShowKart() {
         float s = 1.0f;
         float f = timer / 15.0f;
         if (entry->type == MILESTONE_KART_TUNE) {
-            s = s - 0.4f * f;
+            s -= 0.4f * f;
         }
         if (kartModel != 0) {
             kartModel->SetColor(s, s, s, 1.0f);

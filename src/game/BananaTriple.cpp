@@ -186,7 +186,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
 }
 
 static inline void BananaTriple_Fall(ItemObject *self, float g) {
-    self->velocity.y = self->velocity.y + g;
+    self->velocity.y += g;
 }
 
 static inline void BananaTriple_SetIdleAnim(ItemObject *self) {

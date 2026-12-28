@@ -70,7 +70,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
-        self->position.y = self->position.y + (groundY - sub->groundY);
+        self->position.y += (groundY - sub->groundY);
         sub->groundY = groundY;
     }
     self->velocity.y += -0.1f;

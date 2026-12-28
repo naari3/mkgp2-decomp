@@ -3625,7 +3625,7 @@ void clCSPartsRogo2::Update() {
         break;
     case 2:
         if (timer > 180) {
-            alpha = alpha - 0.016666668f;
+            alpha -= 0.016666668f;
             if (alpha < 0.0f) {
                 alpha = 0.0f;
             }
@@ -4004,7 +4004,7 @@ void clCSSceneAttract::Update() {
             index++;
             if (g_attractStatusEntries[index].kind == 13) {
                 if (g_attractKind13Seen == 1) {
-                    index = index + 1;
+                    index += 1;
                 }
                 g_attractKind13Seen = 1;
             }

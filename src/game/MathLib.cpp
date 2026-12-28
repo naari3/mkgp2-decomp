@@ -648,9 +648,9 @@ float AngleStepTowards_Shortest(float cur, float target, float step) {
         return target;
     }
     if (0.0f < diff) {
-        cur = cur + step;
+        cur += step;
     } else {
-        cur = cur - step;
+        cur -= step;
     }
     return Angle_Wrap(cur);
 }
@@ -664,9 +664,9 @@ float AngleStepForward_OrSnap(float cur, float target, float step) {
         return target;
     }
     if (0.0f < diff) {
-        cur = cur + step;
+        cur += step;
     } else {
-        cur = cur + step;
+        cur += step;
     }
     return Angle_Wrap(cur);
 }

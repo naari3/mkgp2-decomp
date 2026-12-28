@@ -1290,9 +1290,9 @@ void clEnemyRunInterface::SetItemBoost(unsigned char flag) {
 void clEnemyRunInterface::SetScale(float v) { this->scale = v; }
 void clEnemyRunInterface::AddPush(const float *v) {
     Vec3c *p = &this->collision;
-    p->x = p->x + v[0];
-    p->y = p->y + v[1];
-    p->z = p->z + v[2];
+    p->x += v[0];
+    p->y += v[1];
+    p->z += v[2];
 }
 void clEnemyRunInterface::SetWarped(unsigned char v) { this->warped = v; }
 int clEnemyRunInterface::IsColliding() {

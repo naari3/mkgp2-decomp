@@ -2325,7 +2325,7 @@ int KartDriver::TickHammerAttack() {
         this->animFrame = 20.0f * scale + this->dt;
         this->seSlots[this->currentISESlot]->StopEffect(0, 1);
     }
-    this->stageTimer = this->stageTimer + this->dt;
+    this->stageTimer += this->dt;
     if (this->stageTimer >= 13.0f && this->stageArmed == 1) {
         this->stageArmed = 0;
         if (this->currentItemId == ITEM_PIKOPIKO_HAMMER || this->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
@@ -2350,7 +2350,7 @@ int KartDriver::TickHammerAttack() {
 /* The rest of a stage: at frame `hit` one use is spent (the last one ends the
  * item), at `rearm` the next stage starts. */
 inline void KartDriver::TickStage(float hit, float rearm) {
-    this->stageTimer = this->stageTimer + this->dt;
+    this->stageTimer += this->dt;
     if (this->stageTimer >= hit && this->stageArmed == 1) {
         this->stageArmed = 0;
         if (this->itemResult > 0 && --this->itemResult == 0) {
@@ -2368,7 +2368,7 @@ inline void KartDriver::TickStage(float hit, float rearm) {
  * waits out the wind-up, then runs the stage timer like TickBeroAttack. */
 int KartDriver::TickBiyoyonPunch() {
     if (this->animFrame < 10.0f) {
-        this->animFrame = this->animFrame + this->dt;
+        this->animFrame += this->dt;
         if (this->animFrame >= 10.0f) {
             this->stageTimer = 0.0f;
         }

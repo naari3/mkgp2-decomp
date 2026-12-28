@@ -267,7 +267,7 @@ void clKPChara::Draw() {
         Vec pos;
 
         pos = d->position;
-        pos.y = pos.y + sKinds[d->kind].height;
+        pos.y += sKinds[d->kind].height;
         if (Cull_SphereVisible(&pos, sKinds[d->kind].radius)) {
             models[d->kind]->SetAnimFrame(node->frame);
             models[d->kind]->Exec();

@@ -737,7 +737,7 @@ void KartVisual::Tick(int display) {
         if (a > 0.2f) {
             float k = 0.5f * (1.0f - a) + 0.5f;
             if (steer < 0.0f) {
-                l = l * k;
+                l *= k;
             } else {
                 r = l * k;
             }
@@ -787,7 +787,7 @@ void KartVisual::Tick(int display) {
                 add = 10.0f;
             }
         }
-        this->lean = this->lean + Saturate<float>(this->targetLean + add - this->lean, (-1.5f), 1.5f);
+        this->lean += Saturate<float>(this->targetLean + add - this->lean, (-1.5f), 1.5f);
         st->timer48 = 0.017453292519943295 * this->lean;
     }
     if (this->drawSpecialEffect == 1) {

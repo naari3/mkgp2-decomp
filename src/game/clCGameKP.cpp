@@ -1484,9 +1484,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         Mtx_GetAxisZ(&fwd, kartMtx);
         PSVECNormalize(&side, &side);
         PSVECNormalize(&fwd, &fwd);
-        eye.x = eye.x - 40.0f * fwd.x;
-        eye.y = eye.y - 40.0f * fwd.y;
-        eye.z = eye.z - 40.0f * fwd.z;
+        eye.x -= 40.0f * fwd.x;
+        eye.y -= 40.0f * fwd.y;
+        eye.z -= 40.0f * fwd.z;
         eye.y += 23.0f;
         at.y += 17.3f;
         scene->SetEyePosition(&eye);

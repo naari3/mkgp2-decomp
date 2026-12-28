@@ -1241,7 +1241,7 @@ int clTestMode::Update()
         this->clockTimer = 0;
     }
     UI_PageDispatcher((TestPage *)this, TESTPHASE_INPUT);
-    this->blinkTimer = this->blinkTimer + 1;
+    this->blinkTimer += 1;
     if (this->blinkTimer > 0x32) {
         this->blinkTimer = 0;
     }
@@ -1922,9 +1922,9 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
         if (brake < 0) {
             brake = 0;
         }
-        steer = steer / 64;
-        accel = accel / 64;
-        brake = brake / 64;
+        steer /= 64;
+        accel /= 64;
+        brake /= 64;
         if (self->text != 0) {
             DrawText(self->text, 0x134, 0x48, 4, 1.0f, "RED");
             if (self->flash != 0) {
@@ -3773,7 +3773,7 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
                     }
                     if (endM >= 60) {
                         endM = 0;
-                        endH = endH + 1;
+                        endH += 1;
                     }
                     DrawText(self->text, 0x142, y, 7, 1.0f, "%2d:%02d - %2d:%02d", startH, startM, endH, endM);
                 }

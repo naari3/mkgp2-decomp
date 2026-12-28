@@ -67,7 +67,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u18.tetherScale);
+        self->position.y += (gy - sub->u18.tetherScale);
         sub->u18.tetherScale = gy;
     }
     Item_EaseScale(self, 0.6f);

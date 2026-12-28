@@ -693,9 +693,9 @@ int clCGameDN::Update() {
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
         if (gauge->running == 0) {
-            g_raceTimeRemaining = g_raceTimeRemaining - 0.016666668f;
+            g_raceTimeRemaining -= 0.016666668f;
         } else {
-            g_raceTimeRemaining = g_raceTimeRemaining - 0.016666668f * gauge->step;
+            g_raceTimeRemaining -= 0.016666668f * gauge->step;
         }
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;

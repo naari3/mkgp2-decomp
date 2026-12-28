@@ -34,7 +34,7 @@ void AutoDrivePath_Load(void) {
         g_autoDrivePathCopy = g_autoDrivePath;
         g_autoDrivePathEmptyEntries = 0;
         for (p = g_autoDrivePath; *p == 0; p += 4) {
-            g_autoDrivePathEmptyEntries = g_autoDrivePathEmptyEntries + 1;
+            g_autoDrivePathEmptyEntries += 1;
         }
     } else {
         g_autoDrivePath = 0;
@@ -81,7 +81,7 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     vec.z = point->z;
     PSMTXCopy((float (*)[4])kart->GetKartRootMtx(), mtx);
     vec.x = -(vec.x - mtx[0][3]);
-    vec.z = vec.z - mtx[2][3];
+    vec.z -= mtx[2][3];
     mtx[0][3] = 0.0f;
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
@@ -92,7 +92,7 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     } else if (steer < -13.0f) {
         steer = -1.0f;
     } else {
-        steer = steer / 13.0f;
+        steer /= 13.0f;
     }
     *outAccel = 0.9f - 0.6f * (float)__fabs(steer);
     return steer;

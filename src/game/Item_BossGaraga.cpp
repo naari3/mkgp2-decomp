@@ -247,7 +247,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
             self->velocity.y += -0.1f;
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
-            self->position.y = self->position.y + (groundY - sub->u14.groundY);
+            self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }
     } else {
@@ -344,7 +344,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f < sub->u14.t) {
                 sub->u14.t = 1.0f;
             }
-            sub->u18.animSpeed = sub->u18.animSpeed - 0.016666668f;
+            sub->u18.animSpeed -= 0.016666668f;
             if (sub->u18.animSpeed < 0.0f) {
                 sub->u18.animSpeed = 0.0f;
                 if (Item_FadeStep(self, 0.05f)) {

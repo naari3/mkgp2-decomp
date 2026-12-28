@@ -547,7 +547,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
             break;
         }
         Vec3_Add_DestFirst(&self->pos, &self->work.offset, &self->work.origin);
-        self->work.orb.grow = self->work.orb.grow + self->work.orb.rate;
+        self->work.orb.grow += self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         if (self->work.orb.grow < 1.0f) {
             self->work.orb.alpha += 0.05f;
@@ -555,7 +555,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
                 self->work.orb.alpha = 1.0f;
             }
         } else {
-            self->work.orb.alpha = self->work.orb.alpha - 2.0f * self->work.orb.rate;
+            self->work.orb.alpha -= 2.0f * self->work.orb.rate;
             if (self->work.orb.alpha < 0.0f) {
                 self->work.orb.alpha = 0.0f;
                 self->step = 0;
@@ -711,7 +711,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
     }
 
     if (self->work.timers[0] == 0) {
-        self->scale = self->scale - self->work.shrink.step;
+        self->scale -= self->work.shrink.step;
         if (self->scale < 0.0f) {
             self->slot.visible = 0;
             self->state = 3;

@@ -1212,7 +1212,7 @@ int clFlowItem::Update() {
         }
         break;
     }
-    this->frameCounter = this->frameCounter + 1;
+    this->frameCounter += 1;
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
             this->bgSpr[i]->sprite->AdvanceAnim(0.0165f);
@@ -1226,7 +1226,7 @@ int clFlowItem::Update() {
         this->itemGrid->Update();
     }
     if (this->timeLeft > 0.0f) {
-        this->timeLeft = this->timeLeft - 0.016666668f;
+        this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = -1.0f;
         }

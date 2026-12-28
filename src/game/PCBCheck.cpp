@@ -1217,7 +1217,7 @@ int PCBComm_SendToAllPeers(void)
             g_pcbBlockMessage.index = index;
             memcpy(g_pcbBlockMessage.data, g_localDisplayContext + index * 0x200, 0x200);
             peer->primary->EnqueueMessage(3, sizeof(g_pcbBlockMessage), &g_pcbBlockMessage);
-            peer->flags.byte.blocks = peer->flags.byte.blocks - 1;
+            peer->flags.byte.blocks -= 1;
         }
         if (peer->flags.byte.cardPending != 0) {
             peer->primary->EnqueueMessage(6, sizeof(g_pcbCardSnapshots[0]), g_pcbCardSnapshots[g_myPcbId - 1]);

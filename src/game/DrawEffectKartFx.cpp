@@ -3942,7 +3942,7 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
         Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
-        self->work.offset.z = self->work.offset.z - 3.0f;
+        self->work.offset.z -= 3.0f;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:

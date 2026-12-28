@@ -116,7 +116,7 @@ void clCSPartsYNWindow::SetTimer(int frames) {
  * has run out. */
 unsigned char clCSPartsYNWindow::TickTimer() {
     if (this->timer > 0) {
-        this->timer = this->timer - 1;
+        this->timer -= 1;
         UiSE_CountdownTick(this->timer);
         return 1;
     }

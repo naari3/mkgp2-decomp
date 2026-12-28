@@ -2354,7 +2354,7 @@ void VoiceSystem_CountCoinStreak(void) {
     if (g_voiceSystemInitDone) {
         now = OSGetTime();
         if ((float)(OSTicksToMilliseconds(now - g_coinStreakLastTime)) / 1000.0f <= 0.8f) {
-            g_coinStreakCount = g_coinStreakCount + 1;
+            g_coinStreakCount += 1;
         } else {
             g_coinStreakCount = 1;
         }

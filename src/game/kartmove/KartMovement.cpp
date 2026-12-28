@@ -548,7 +548,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     this->previous.Set(this->orientation);
     float offset = 0.0f;
     offset *= 0.25f;
-    this->previous.m[3][1] = this->previous.m[3][1] - offset;
+    this->previous.m[3][1] -= offset;
     /* The support point follows the car over the ground plane through it. */
     {
         Vec3c delta(this->posXYZ.x, this->posXYZ.y, this->posXYZ.z);
@@ -682,11 +682,11 @@ void KartMovement::UpdateGroundContact() {
         if (this->airborne == 0) {
             float traction = Terrain_GetTractionFactor(this->terrainR);
             float tractionB = Terrain_GetTractionFactor(this->terrainL);
-            tractionB = tractionB + traction;
+            tractionB += traction;
             traction = 0.5f * tractionB;
             float slip = Terrain_GetSlipFactor(this->terrainR);
             float slipB = Terrain_GetSlipFactor(this->terrainL);
-            slipB = slipB + slip;
+            slipB += slip;
             this->mueScale = 0.5f * slipB;
             if (this->spdScale > traction) {
                 this->velocity.x *= 0.7f;

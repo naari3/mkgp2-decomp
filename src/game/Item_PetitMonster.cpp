@@ -72,7 +72,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
     self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);

@@ -68,7 +68,7 @@ int clLiveTest::Update() {
     }
     value = input->GetBrake();
     if (value > 0.1f) {
-        clip->length = clip->length - 0.08f * (value - 0.1f);
+        clip->length -= 0.08f * (value - 0.1f);
         if (clip->length < 0.0f) {
             clip->length = 0.0f;
         }

@@ -580,7 +580,7 @@ void MagnetRing_Update(DrawEffect *self) {
         self->ring.masterPhase = 0.0f;
         self->slot.draw = (void (*)(VfxSlot *))MagnetRing_DrawCb;
         self->slot.drawArg = self;
-        self->state = self->state + 1;
+        self->state += 1;
     }
     if (self->finished != 0) {
         self->ring.slotA->Free();
@@ -614,7 +614,7 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
         while (30.0f < self->ring.phaseSin) {
             self->ring.phaseSin -= 30.0f;
         }
-        self->ring.phaseSin = self->ring.phaseSin / 30.0f;
+        self->ring.phaseSin /= 30.0f;
         self->ring.phaseSin = sinf(6.283184f * self->ring.phaseSin);
 
         {
@@ -625,7 +625,7 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
                 while (45.0f < self->ring.phases[i]) {
                     self->ring.phases[i] -= 45.0f;
                 }
-                self->ring.phases[i] = self->ring.phases[i] / 45.0f;
+                self->ring.phases[i] /= 45.0f;
                 self->ring.phases[i] = 1.5f * (1.0f - self->ring.phases[i]);
             }
         }

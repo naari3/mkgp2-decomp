@@ -44,8 +44,8 @@ int clMenu::Update() {
 
     dir = 0;
     decide = 0;
-    this->blink = this->blink + 1;
-    this->blink = this->blink & 0x1F;
+    this->blink += 1;
+    this->blink &= 0x1F;
     p = GetInputManager()->GetPlayer(0);
     if (p->IsPressed(0x40) == 1) {
         dir = -1;
@@ -61,7 +61,7 @@ int clMenu::Update() {
     }
     if (dir != 0) {
         do {
-            this->cursor = this->cursor + dir;
+            this->cursor += dir;
             if (this->cursor < 0) {
                 this->cursor = this->count - 1;
             } else if (this->cursor >= this->count) {

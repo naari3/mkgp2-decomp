@@ -225,7 +225,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
-    self->position.y = self->position.y - 1.5f * sinf(sub->u18.angle);
+    self->position.y -= 1.5f * sinf(sub->u18.angle);
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         Item_HitOff(self);
         Item_Finish(self);
@@ -306,8 +306,8 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     case KAMEN_HIT:
-        sub->anchor.z = sub->anchor.z - 2.0f;
-        sub->anchor.y = sub->anchor.y - 1.0f;
+        sub->anchor.z -= 2.0f;
+        sub->anchor.y -= 1.0f;
         if (sub->timers[0] == 0) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
             for (i = 0; i < 6; i++) {

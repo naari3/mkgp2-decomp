@@ -501,7 +501,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float 
                 }
                 h = inv * (tri->plane[3] + (tri->plane[2] * z + (tri->plane[0] * x + b * y)));
 
-                y = y - h;
+                y -= h;
                 if (d >= 0.0f && *outHeight <= y) {
                     *outHeight = y;
                     if (outNormal != 0) {

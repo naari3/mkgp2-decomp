@@ -163,7 +163,7 @@ void clLavaSplash::Update() {
             }
             for (j = 0; j < 10; j++) {
                 PSVECAdd(&bursts[i].sparks[j].vel, &bursts[i].sparks[j].pos, &bursts[i].sparks[j].pos);
-                bursts[i].sparks[j].vel.y = bursts[i].sparks[j].vel.y - bursts[i].sparks[j].gravity;
+                bursts[i].sparks[j].vel.y -= bursts[i].sparks[j].gravity;
             }
         }
     }

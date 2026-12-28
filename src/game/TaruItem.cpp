@@ -228,7 +228,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             if (sub->bounces != 0) {
-                sub->bounces = sub->bounces - 1;
+                sub->bounces -= 1;
             }
             if (sub->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);

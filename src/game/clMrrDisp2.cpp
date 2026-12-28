@@ -298,7 +298,7 @@ void clMrrItem::Draw(unsigned char visible) {
         float size = scale * zoom->Value();
         r.Clear();
         r.resId = 0xc2d;
-        offset = offset * scale;
+        offset *= scale;
         r.Show(x, y + offset, 1.0f);
         r.SetScale(size);
         r.SetColor(MaskColor(alpha->Value()));
@@ -551,7 +551,7 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
     range = offset / range;
     range = Complement(range);
     range = factor * range;
-    range = range + bias;
+    range += bias;
     return range;
 }
 

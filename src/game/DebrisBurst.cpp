@@ -138,7 +138,7 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
     Vec d;
 
     range = 10.0f + radius;
-    range = range * range;
+    range *= range;
     for (g = 0; g < DEBRIS_GROUPS; g++) {
         if (!this->groups[g].active) {
             PSVECSubtract(at, &sDebrisSpawn[g].pos, &d);

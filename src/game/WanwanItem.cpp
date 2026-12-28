@@ -58,7 +58,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     }
     Fall(self);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
-        self->position.y = self->position.y + (groundY - work->u14.groundY);
+        self->position.y += (groundY - work->u14.groundY);
         work->u14.groundY = groundY;
     }
     switch (self->mode) {
@@ -404,7 +404,7 @@ static void Fall(ItemObject *self) {
 }
 
 static void FadeAlpha(ItemObject *self) {
-    self->sprite.alpha = self->sprite.alpha - 0.05f;
+    self->sprite.alpha -= 0.05f;
 }
 
 /* The launch tick's tether and fade-out blocks. Plain static functions

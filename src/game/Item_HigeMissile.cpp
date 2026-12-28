@@ -293,7 +293,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
     Item_EaseScale(self, 2.0f);

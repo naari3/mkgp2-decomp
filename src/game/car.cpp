@@ -614,9 +614,9 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
     float limit;
     float progress;
 
-    mv->velocity.x = mv->velocity.x * s;
-    mv->velocity.y = mv->velocity.y * s;
-    mv->velocity.z = mv->velocity.z * s;
+    mv->velocity.x *= s;
+    mv->velocity.y *= s;
+    mv->velocity.z *= s;
     progress = s * mv->speedCurve.progress;
     limit = mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
     if (progress > limit) {
@@ -740,7 +740,7 @@ inline void ItemSecondaryLane::CmuSlotTick() {
     if (itemId >= 0) {
         unsigned char expired = 0;
         int id;
-        blend = blend - 0.016666668f;
+        blend -= 0.016666668f;
         id = itemId;
         switch (id) {
         case ITEM_BANANA_TRAIN: {
@@ -859,7 +859,7 @@ inline float clCarObject::CalcMaxSpeedWithBonus() {
 
     mv = movement.p;
     max = 3.6f * mv->CalcKeySpeedFromTable();
-    max = max * (1.0f + mv->coinBonus);
+    max *= (1.0f + mv->coinBonus);
     return max;
 }
 
@@ -1651,8 +1651,8 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         float ratio = vel.Normalize() / 220.0f;
         m.Rotate(&vel, vel);
         vel.Scale(ratio);
-        this->postFxU = this->postFxU + vel.x;
-        this->postFxV = this->postFxV - vel.y;
+        this->postFxU += vel.x;
+        this->postFxV -= vel.y;
         while (this->postFxU > 1.0f) {
             this->postFxU -= 1.0f;
         }
@@ -1726,7 +1726,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     }
     if (this->boost.p->IsActive() == 0) {
         if (this->engineVolume > 0.78f) {
-            this->engineVolume = this->engineVolume - 0.002f;
+            this->engineVolume -= 0.002f;
             if (this->engineVolume < 0.78f) {
                 this->engineVolume = 0.78f;
             }
