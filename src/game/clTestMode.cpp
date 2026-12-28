@@ -812,6 +812,7 @@ CardFlowStep g_renewSteps[16] = {
 
 extern "C" {
 #include "game/DisplayContext.h"
+/* Defined below, after the pages that call it. */
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned char retry, unsigned char recover);
 }
 extern "C" {
