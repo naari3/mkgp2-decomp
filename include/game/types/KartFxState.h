@@ -56,8 +56,8 @@ struct KartFxState {
     /* 0x083 */ unsigned char pad_083[0x1];
     /* 0x084 */ DrawEffect *coinJump;
     /* 0x088 */ DrawEffect *effect88;  /* released with the others; no spawner seen yet */
-    /* 0x08C */ DrawEffect *burnoutA;
-    /* 0x090 */ DrawEffect *burnoutB;
+    /* 0x08C */ DrawEffect *shield;        /* KartFx_ShieldTick variant 0, while item-effect bit 0x40 */
+    /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while bit 0x400 */
     /* 0x094 */ unsigned char smokeCooldown;
     /* 0x095 */ unsigned char pad_095[0x3];
     /* 0x098 */ DrawEffect *chain[3][2];
@@ -72,7 +72,7 @@ struct KartFxState {
     /* 0x0BF */ unsigned char pad_0BF[0x1];
     /* 0x0C0 */ float driftGrowth;
     /* 0x0C4 */ DrawEffect *chargeTrail;  /* EffectVfx10_KartTrail_Tick while charged */
-    /* 0x0C8 */ float exhaustGrowth;  /* KartFx_BoostExhaustRayTick strength */
+    /* 0x0C8 */ float exhaustGrowth;  /* KartFx_DriftBlurTick strength */
     /* 0x0CC */ unsigned char pad_0CC[0x34];
 };
 

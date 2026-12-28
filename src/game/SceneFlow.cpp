@@ -5,8 +5,8 @@
  */
 
 struct SceneCleanupNode {
-    struct SceneCleanupNode *next;
-    struct SceneCleanupNode *prev;
+    SceneCleanupNode *next;
+    SceneCleanupNode *prev;
     char _pad8[0xC];
 };
 

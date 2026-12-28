@@ -87,54 +87,50 @@ clMnCardT0::~clMnCardT0() {
     ReleaseResource(RES_SEL_CARD_MARIO);
     ReleaseResource(0x730);
 }
-/* Start reads the members through `self`: with `this->` the function
- * comes out longer. */
+/* `setting` is a named local: without it Start is small enough to be
+ * inlined into Update, which the target calls. */
 void clMnCardT0::Start() {
-    clMnCardT0 *self = this;
-
-    int mode;
-    clMnTaskInterface *p;
-
     if (CardRwOff_Get()) {
-        self->fade->Set(0, 0x78, 0x78);
+        fade->Set(0, 0x78, 0x78);
         MsgPopup_Open(POPUP_CARDS_UNAVAILABLE);
-        self->state = STATE_NOTICE;
+        state = STATE_NOTICE;
         return;
     }
-    mode = clMnSetting_GetInstance()->mode;
+    clMnSetting *setting = clMnSetting_GetInstance();
+    int mode = setting->mode;
     /* The list pointers are const locals: a const local keeps its own
      * register number (below `mode`, so mode is coloured first and takes
      * r30), where a plain local is replaced by get()'s temporary, which is
      * numbered above mode (docs/thread_tips.md, "A const local is not
      * replaced by the value it copies"). */
     {
-        clMnTaskManager *const seq = self->seq.get();
-        seq->Add(clMnTimeSprTask_Create(0, TASK_TIMER), 0);
+        clMnTaskManager *const tasks = seq.get();
+        tasks->Add(clMnTimeSprTask_Create(0, TASK_TIMER), 0);
     }
-    p = self->seq->Find(TASK_TIMER);
+    clMnTaskInterface *p = seq->Find(TASK_TIMER);
     if (p != 0) {
         dynamic_cast<clMnTimeSprTask *>(p)->SetTimer(g_cardMenuTimeouts[0] + 1);
     }
     {
-        clMnTaskManager *const seq = self->seq.get();
-        seq->Add(clMnPedalSprTask_Create(0, 0, TASK_PEDAL), 0x32);
+        clMnTaskManager *const tasks = seq.get();
+        tasks->Add(clMnPedalSprTask_Create(0, 0, TASK_PEDAL), 0x32);
     }
     {
-        clMnTaskManager *const seq = self->seq.get();
-        seq->Add(clMnHandleTask_Create(0, TASK_HANDLE), 0x32);
+        clMnTaskManager *const tasks = seq.get();
+        tasks->Add(clMnHandleTask_Create(0, TASK_HANDLE), 0x32);
     }
     if (mode == GAMEMODE_VS) {
-        clMnTaskManager *const seq = self->seq.get();
-        seq->Add(clMnCardT00_Create(TASK_READ), 0x28);
+        clMnTaskManager *const tasks = seq.get();
+        tasks->Add(clMnCardT00_Create(TASK_READ), 0x28);
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-        clMnTaskManager *list = self->seq.get();
-        list->Add(new clMnCardT02(0, TASK_RENEW), 0x28);
+        clMnTaskManager *tasks = seq.get();
+        tasks->Add(new clMnCardT02(0, TASK_RENEW), 0x28);
     } else {
-        clMnTaskManager *const seq = self->seq.get();
-        seq->Add(clMnCardT00_Create(TASK_READ), 0x28);
+        clMnTaskManager *const tasks = seq.get();
+        tasks->Add(clMnCardT00_Create(TASK_READ), 0x28);
     }
-    self->fade->Set(0, 0x3C, 0x3C);
-    self->state = STATE_FADE_IN;
+    fade->Set(0, 0x3C, 0x3C);
+    state = STATE_FADE_IN;
 }
 
 inline void clMnCardT0::Close() {
@@ -189,7 +185,7 @@ void clMnCardT0::Advance() {
             state = STATE_NOTICE;
         } else {
             clMnTaskManager *list = seq.get();
-            list->Add((clMnTaskInterface *)clMnCardT01_Create(TASK_SAVE), 0);
+            list->Add(clMnCardT01_Create(TASK_SAVE), 0);
             state = STATE_SAVE;
             clMnLabel_Select(0x11);
         }
@@ -305,7 +301,7 @@ struct clMnCard : clSceneInterface {
         clMnTaskInterface *task = seq->Find(0);
         if (task) {
             int n = step;
-            dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)task)->result = n;
+            dynamic_cast<clMnCardT0 *>(task)->result = n;
         }
     }
 };

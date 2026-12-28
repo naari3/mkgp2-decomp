@@ -132,7 +132,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
+            w->fx[0] = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
             w->timers[0] = 900;
             w->timers[1] = 0;
             self->subStep++;
@@ -285,6 +285,6 @@ void BombItem_Update(ItemObject *item) {
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
-    Effect_TwoChild_Res8F_FollowItem(work->fx, joint, item->scale, item->sprite.alpha);
+    Effect_TipSparkPair_FollowItem(work->fx, joint, item->scale, item->sprite.alpha);
     ItemObject_TickTimers(work->timers);
 }

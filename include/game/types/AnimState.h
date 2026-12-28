@@ -13,9 +13,9 @@ enum AnimTimerState {
     ANIMTIMER_RESTART = 3 /* a looping track (ended by -2) starts over */
 };
 
-typedef struct AnimState AnimState;
+typedef AnimState AnimState;
 struct AnimState {
-    /* 0x000 */ struct AnimEntry *entries;
+    /* 0x000 */ AnimEntry *entries;
     /* 0x004 */ int value4;
     /* 0x008 */ float timer[8];  /* also: time */
     /* 0x028 */ float weight;  /* also: speed */

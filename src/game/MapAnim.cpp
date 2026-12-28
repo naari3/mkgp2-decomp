@@ -763,7 +763,6 @@ static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group
 }
 
 void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNormal3D *model) {
-    clMapAnim *owner;
     const char *const *name;
     const ChildBinding *cursor;
     TaskBucket *bucket;
@@ -787,9 +786,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
                 DebugPrintf("  [ Instance ] getJoint Error! - joint[ %s ] - imamura/MapAnim.cpp %d\n", *name, 0x1C7);
                 continue;
             }
-            owner = task; /* a second name for task: without it the registers differ */
-            MatrixChild *entry = new MatrixChild(owner->joint, child);
-            owner->children.push_back(entry);
+            task->AddChild(child);
         }
     }
 }

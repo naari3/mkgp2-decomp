@@ -1291,9 +1291,8 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     if (!root) {
         return 0;
     }
-    jobj = root;
     depth = 0;
-    while (jobj) {
+    for (jobj = root; jobj; jobj = next) {
         if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
             for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DNext__DList_Bounds(dobj)) {
                 DObj_ExtendBounds(jobj, dobj, min, max);
@@ -1302,14 +1301,14 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
                 next = HSD_JObjGetChild(jobj);
                 if (next) {
                     ++depth;
-                    goto advance;
+                    continue;
                 }
             }
         }
         if (depth > 0) {
             next = HSD_JObjGetNext(jobj);
             if (next) {
-                goto advance;
+                continue;
             }
         }
         do {
@@ -1324,8 +1323,6 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
         if (depth <= 0) {
             break;
         }
-    advance:
-        jobj = next;
     }
     return 1;
 }

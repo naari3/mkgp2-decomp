@@ -453,17 +453,6 @@ void clCSSceneAccolade::Destroy() {
     delete this;
 }
 clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
-    /* local declaration order is load-bearing (register coloring) */
-    int cup;
-    unsigned char done;
-    stCSItemData *pose;
-    RankSlot *slot;
-    int cc;
-    int n;
-    int round;
-    unsigned char sync;
-    int i;
-
     PreviewModel_InitLists();
     InitRumbleController(1);
     platform = new clCSPartsPlatform(1);
@@ -471,7 +460,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     if (!CardRwAvailable_Get() || CardRwOff_Get() == 1) {
         service = 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (int i = 0; i < 6; i++) {
         RankSlot *s = RankSlot_GetByIndex(i);
         if (s != 0) {
             platform->Spawn(i, s->character);
@@ -502,14 +491,14 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     itemFader = 0;
     titleChanged = has_title_changed();
     ProcessSystemTick(0);
-    slot = RankSlot_GetByIndex(0);
+    RankSlot *slot = RankSlot_GetByIndex(0);
     kart = slot->slot;
     winnerIsLocal = slot->localPlayer;
-    cc = g_ccClass;
-    cup = g_cupId;
-    round = g_roundIndex;
+    int cup = g_cupId;
+    int cc = g_ccClass;
+    int round = g_roundIndex;
     PlayerData_AllCupsCleared3rd(&g_playerData, cc);
-    sync = 0;
+    unsigned char sync = 0;
     if (slot->finished) {
         switch (g_gameMode) {
         case GAMEMODE_GP:
@@ -526,8 +515,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     }
                     g_continueAfterGpClear = 1;
                 }
-                done = 0;
-                n = g_playerData.GetCupRank(cc, cup);
+                unsigned char done = 0;
+                int n = g_playerData.GetCupRank(cc, cup);
                 if (n >= (round >= 4 ? 9 : 4)) {
                     done = 1;
                 }
@@ -573,7 +562,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         info->challengeShown = 1;
     }
     if (item != 0 && winnerIsLocal == 1) {
-        pose = Item_GetDisplayXform(item);
+        stCSItemData *pose = Item_GetDisplayXform(item);
         if (item == ITEM_BANANA_TRAIN) {
             itemTrio = new ObjTrio;
             itemTrio->SetColor(0.0f);

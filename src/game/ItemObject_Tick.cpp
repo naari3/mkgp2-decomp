@@ -262,8 +262,6 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-/* by-value call sites; the parameter is laid out like the argument copy */
-
 /* Keep both terms when this general interpolation is inlined at a zero target. */
 static inline float LerpScalar(float a, float b, float t) {
     return a * t + b * (1.0f - t);
@@ -297,7 +295,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
             sub->timers[0] = 180;
             Item_StartSpriteAnim(self, 2);
             sub->applyTransform = 1;
-            sub->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res35_36_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_UsoAlarmLights_Init);
             self->step++;
         }
         break;
@@ -738,11 +736,11 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             break;
         case ITEM_SPECIAL_COIN_L:
         case ITEM_SPECIAL_COIN_M:
-            sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_FAIRY:
             self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_MONSTER_SHIELD:
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
@@ -847,18 +845,18 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_BindRes25_FollowItem(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
+                Effect_RefreshStandby_FollowItem(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BindRes25_FollowItem(sub->fx, v, 2.5f * self->scale, 0.0f);
+                Effect_RefreshStandby_FollowItem(sub->fx, v, 2.5f * self->scale, 0.0f);
             }
             break;
         case ITEM_FAIRY:
             Vec3_Set(&v, 0.0f, 1.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_BindRes25_FollowItem(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
+                Effect_RefreshStandby_FollowItem(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BindRes25_FollowItem(sub->fx, v, 1.3f * self->scale, 0.0f);
+                Effect_RefreshStandby_FollowItem(sub->fx, v, 1.3f * self->scale, 0.0f);
             }
             break;
         case ITEM_MONSTER_SHIELD:
@@ -873,9 +871,9 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
         case ITEM_USO_ALARM:
             JointByName_GetMatrix4x4Transposed(jm, &self->sprite, "item_light_joint");
             if (self->sprite.animated) {
-                Effect_TwoChild_Res35_36_FollowItem(sub->fx, jm, self->sprite.alpha);
+                Effect_UsoAlarmLights_FollowItem(sub->fx, jm, self->sprite.alpha);
             } else {
-                Effect_TwoChild_Res35_36_FollowItem(sub->fx, jm, 0.0f);
+                Effect_UsoAlarmLights_FollowItem(sub->fx, jm, 0.0f);
             }
             break;
         }
@@ -950,7 +948,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
             break;
         case ITEM_SHIELD:
         case ITEM_HANSYA_SHIELD:
-            w->fx = DrawEffect_SpawnDirect(Effect_BindRes31or34_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_ShieldSphere_Init);
             if (w->fx != 0 && self->kind == ITEM_HANSYA_SHIELD) {
                 w->fx->variant = 1;
             }
@@ -1017,9 +1015,9 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
         case ITEM_SHIELD:
         case ITEM_HANSYA_SHIELD:
             if (self->sprite.animated) {
-                Effect_BindRes31or34_FollowItem(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
+                Effect_ShieldSphere_FollowItem(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
             } else {
-                Effect_BindRes31or34_FollowItem(w->fx, self->position, 1.3 * self->scale, 0.0f);
+                Effect_ShieldSphere_FollowItem(w->fx, self->position, 1.3 * self->scale, 0.0f);
             }
             break;
         }
@@ -1090,7 +1088,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
             break;
         case ITEM_GENKI_KINOKO:
             self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
-            w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_KYODAIKA_KINOKO:
             break;
@@ -1183,9 +1181,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&itemCenter, &self->sprite, "item_center_joint");
             if (self->sprite.animated) {
-                Effect_BindRes25_FollowItem(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
+                Effect_RefreshStandby_FollowItem(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BindRes25_FollowItem(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
+                Effect_RefreshStandby_FollowItem(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
             }
         }
         break;
@@ -1324,7 +1322,7 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
         case ITEM_MELON:
         case ITEM_OISII_BANANA:
         case ITEM_NIKU:
-            w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         }
         self->state = ITEM_STATE_ACTIVE;
@@ -1406,9 +1404,9 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
     case ITEM_OISII_BANANA:
     case ITEM_NIKU:
         if (self->sprite.animated) {
-            Effect_BindRes25_FollowItem(w->fx, v, k, self->sprite.alpha);
+            Effect_RefreshStandby_FollowItem(w->fx, v, k, self->sprite.alpha);
         } else {
-            Effect_BindRes25_FollowItem(w->fx, v, k, 0.0f);
+            Effect_RefreshStandby_FollowItem(w->fx, v, k, 0.0f);
         }
         break;
     }

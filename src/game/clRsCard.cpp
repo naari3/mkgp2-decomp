@@ -24,7 +24,7 @@ extern "C" {
 extern const int g_cardFadeFrames = g_mnFadeFrames;
 }
 
-#include "game/types/CardEntry.h"
+#include "game/types/OldCardRewrite.h"
 
 #include "game/types/clRsCardT1.h"
 
@@ -62,7 +62,7 @@ struct clRsCard : clSceneInterface {
         STATE_NAME = 4,
         STATE_RENEW = 5,
         STATE_PRINT = 6,
-        STATE_OLD_CARD = 12,   /* a GP 1 card: offer to rewrite it (CardEntry) */
+        STATE_OLD_CARD = 12,   /* a GP 1 card: offer to rewrite it (OldCardRewrite) */
         STATE_CLOSE = 13,
         STATE_CLOSING = 14
     };
@@ -80,7 +80,7 @@ struct clRsCard : clSceneInterface {
     int state, selection;
     NameEntry *name;
     std::auto_ptr<FlowPanel> message;
-    CardEntry *entry;
+    OldCardRewrite *oldCard;
     clRsCard();
     ~clRsCard();
     virtual void Destroy();
@@ -327,7 +327,7 @@ void clRsCardT1::Draw() {
 
 clRsCard::clRsCard() :
     list(new clMnTaskManager), fader(new clIntCounter), state(STATE_INITIAL), selection(0), name(0),
-    message(new FlowPanel), entry(0) {
+    message(new FlowPanel), oldCard(0) {
     if (teSingleton<clMenuInput>::GetInstance()) {
         SetInput(1);
     }
@@ -368,7 +368,7 @@ void clRsCard::Initial() {
         } else {
             g_cardMenuStep = 5;
             clMnTaskManager *list = this->list.get();
-            list->Add((clMnTaskInterface *)clMnCardT01_Create(TASK_SELECT), 40);
+            list->Add(clMnCardT01_Create(TASK_SELECT), 40);
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = STATE_SELECT;
         }
@@ -470,12 +470,12 @@ void clRsCard::Result() {
 }
 
 void clRsCard::RewriteOldCard() {
-    if (!this->entry) {
-        this->entry = new CardEntry(1);
+    if (!this->oldCard) {
+        this->oldCard = new OldCardRewrite(1);
     }
-    this->entry->Update();
-    if (this->entry->IsDone() == 1) {
-        if (this->entry->ok == 1) {
+    this->oldCard->Update();
+    if (this->oldCard->IsDone() == 1) {
+        if (this->oldCard->ok == 1) {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 clMnTaskManager *list = this->list.get();
                 list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
@@ -493,8 +493,8 @@ void clRsCard::RewriteOldCard() {
         } else {
             this->state = STATE_CLOSE;
         }
-        delete this->entry;
-        this->entry = 0;
+        delete this->oldCard;
+        this->oldCard = 0;
     }
 }
 
@@ -551,8 +551,8 @@ void clRsCard::Update() {
             break;
         }
         this->list->Update();
-        if (this->entry) {
-            this->entry->Draw();
+        if (this->oldCard) {
+            this->oldCard->Draw();
         }
         this->message->Update(0);
     }

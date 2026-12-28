@@ -162,7 +162,7 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_KartFlatBurst_Tick (0x800CA2C4): flat burst plane
- * (resource 0x12) with a random roll. It fades in over 15 frames, then
+ * (resource 0x12 [kiri.dat]) with a random roll. It fades in over 15 frames, then
  * keeps growing and fades out once its timer runs down. */
 
 void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self) {
@@ -229,7 +229,7 @@ void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_KartRotatingSparkle_Tick (0x800CA000): tumbling sparkle
- * (resource 0x87 or 0x88) with random spin rates. It bobs by |f(yaw)|,
+ * (resource 0x87 [eff_feather_yellow.dat] or 0x88) with random spin rates. It bobs by |f(yaw)|,
  * lives 120 frames and then fades out. */
 
 void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self) {
@@ -302,7 +302,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_KartSparkleSpray_Tick (0x800C9BE8): sparkle spray puff
- * (resource 0x6D) with a random roll that drifts backward. Variant 0 is a
+ * (resource 0x6D [eff_smoke_normal_w.dat]) with a random roll that drifts backward. Variant 0 is a
  * small long-lived puff; other variants are large, grow slowly and fade
  * in to half opacity. */
 

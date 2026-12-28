@@ -221,7 +221,7 @@ static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
 
     SoundMgr_PlaySE_Positional(0x94, self->position, 0);
-    e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
+    e = DrawEffect_SpawnDirect(Effect_Kansyakudama_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
         e->work.driver = sub->target;

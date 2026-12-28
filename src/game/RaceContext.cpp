@@ -184,9 +184,9 @@ int RaceContextArray::Free(int index) {
     return -1;
 }
 
-static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, struct ItemObject *item,
-                                 int ownerIndex, struct KartDriver *ownerKart) {
-    struct Vec *position = (struct Vec *)ItemObject_GetPositionPtr(item);
+static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject *item,
+                                 int ownerIndex, KartDriver *ownerKart) {
+    Vec *position = (Vec *)ItemObject_GetPositionPtr(item);
     RaceContextSlot *slot = &slots[index];
     /* The external getter can invalidate the free-slot observation. */
     if (Slot_IsAlive(slot) != 1) {
@@ -205,8 +205,8 @@ static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, stru
     }
 }
 
-int RaceContextArray::AllocItem(int id, struct ItemObject *item, int ownerIndex,
-                                struct KartDriver *ownerKart) {
+int RaceContextArray::AllocItem(int id, ItemObject *item, int ownerIndex,
+                                KartDriver *ownerKart) {
     int index;
     for (index = 0; index < 128; index++) {
         if (this->slots[index].type == RACESLOT_FREE) {
@@ -220,7 +220,7 @@ int RaceContextArray::AllocItem(int id, struct ItemObject *item, int ownerIndex,
 /* ---- slot drivers ---- */
 
 static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
-                                   struct KartDriver *ownerKart, int driverIndex) {
+                                   KartDriver *ownerKart, int driverIndex) {
     RaceContextSlot *slot = &slots[index];
     if (Slot_IsAlive(slot) != 1) {
         slot->type = type;
@@ -238,7 +238,7 @@ static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, 
     }
 }
 
-int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], struct KartDriver *ownerKart,
+int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartDriver *ownerKart,
                                   int driverIndex) {
     int index;
     for (index = 0; index < 128; index++) {

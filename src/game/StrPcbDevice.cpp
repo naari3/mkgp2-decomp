@@ -117,7 +117,7 @@ const int g_strPcbEffectIds[4] = { 16, 80, 48, 112 };
 const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 #include "game/acLib.h"
 #include "triforce/jvsboot.h"
-/* The class part: constructor, destructor and accessors, written as C++. */
+/* The class part: constructor, destructor and accessors. */
 
 } /* extern "C" */
 /* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530):

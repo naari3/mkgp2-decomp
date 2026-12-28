@@ -101,7 +101,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
-        sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
+        sub->fx = DrawEffect_SpawnDirect(Effect_KillerFire_Init);
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -303,7 +303,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(m34.m, m);
-        Effect_Res76_MatrixSource_FollowItem(sub->fx, m34.m);
+        Effect_KillerFire_FollowItem(sub->fx, m34.m);
     }
     ItemObject_TickTimers(sub->timers);
 }

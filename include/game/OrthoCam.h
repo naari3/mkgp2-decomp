@@ -7,7 +7,7 @@
 struct HSD_CObj;
 struct CamView {
     unsigned char active;
-    struct HSD_CObj *cobj;
+    HSD_CObj *cobj;
     float left;   /* the frustum handed to HSD_CObjSetFrustum */
     float right;
     float top;

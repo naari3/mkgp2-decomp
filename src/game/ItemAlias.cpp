@@ -107,4 +107,4 @@ int ItemAlias_SourceToDest(int srcId) {
     return 0;
 }
 
-void ItemObject_NullTick(struct ItemObject *self) {}
+void ItemObject_NullTick(ItemObject *self) {}

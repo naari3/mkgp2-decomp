@@ -149,7 +149,7 @@ extern "C" void HSD_StateSetCullMode(GXCullMode mode);
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
  * sent direct. 0 when there is no current camera. */
 static inline unsigned char SpriteFx_SetupGX() {
-    struct HSD_CObj *cobj = HSD_CObjGetCurrent();
+    HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj == 0) {
         return 0;
     }
@@ -1328,8 +1328,8 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         self->work.children[1]->slot.BindResource(0x94);
         self->work.children[0]->slot.visible = 0;
         self->work.children[1]->slot.visible = 0;
-        self->work.animations[0] = (struct AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimA);
-        self->work.animations[1] = (struct AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimB);
+        self->work.animations[0] = (AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimA);
+        self->work.animations[1] = (AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimB);
         self->slot.draw = TwinSpriteOverlay_AddDraw;
         self->slot.drawArg = self;
         self->work.flags[0] = 0;

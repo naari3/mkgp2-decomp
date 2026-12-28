@@ -10,7 +10,6 @@
  * initializers (TornadoEffect::SpawnHitEffect, TornadoEffect::Tick,
  * TornadoEffect::InitDetails) come out in .rodata in source order, in front of
  * "tornado.dat". */
-/* clNormal3D is a class: declared in C++ mode before the C views name it. */
 #include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 #include "game/ItemEffectBusPrivate.h"

@@ -69,34 +69,34 @@ extern "C++" CollisionFile::~CollisionFile() {
 
 }
 
-CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) {
-    CollisionDVDFileInfo file;
-    u32 length;
-    u32 last;
-    int result;
-    g_collisionFileCount = CountCollisionTypes(g_collisionFileNames);
-    if (DVDOpen(path, &file)) {
-        length = (file.length + 31) & ~31;
-        if (this->data) {
-            OSFreeToHeap(__OSCurrHeap, this->data);
-            this->data = 0;
+/* Reads the file at `path`; `file` is closed by the caller. */
+inline void CollisionFile::Load(const char *path, CollisionDVDFileInfo *file) {
+    if (DVDOpen(path, file)) {
+        u32 length = (file->length + 31) & ~31;
+        if (data) {
+            OSFreeToHeap(__OSCurrHeap, data);
+            data = 0;
         }
-        if (!this->data) {
-            this->data = OSAllocFromHeap(__OSCurrHeap, length);
-            this->size = length;
+        if (!data) {
+            data = OSAllocFromHeap(__OSCurrHeap, length);
+            size = length;
         }
-        last = file.startAddr + file.length - 1;
-        DVDLoad_WaitIfSamePage(file.startAddr);
-        result = DVDReadPrio(&file, this->data, length, 0, 2);
+        u32 last = file->startAddr + file->length - 1;
+        DVDLoad_WaitIfSamePage(file->startAddr);
+        int result = DVDReadPrio(file, data, length, 0, 2);
         DVDLoad_RecordOpStart(last);
         if (result >= 0) {
-            this->collision = CollisionFile_FixupPointers(this->data);
-            goto close;
+            collision = CollisionFile_FixupPointers(data);
+            return;
         }
     }
     Free();
-    this->collision = 0;
-close:
+    collision = 0;
+}
+
+CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) {
+    CollisionDVDFileInfo file;
+    g_collisionFileCount = CountCollisionTypes(g_collisionFileNames);
+    Load(path, &file);
     while (!DVDClose(&file)) {}
-    return;
 }

@@ -79,7 +79,7 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
     }
 }
 
-/* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
+/* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
 
 void Effect_KartAuraChild_Update(DrawEffect *effect);
 
@@ -334,7 +334,7 @@ void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], f
     }
 }
 
-/* Effect_KartGlow_Update (0x800C3CC8): glow (resource 0x49) orbiting the
+/* Effect_KartGlow_Update (0x800C3CC8): glow (resource 0x49 [heart.dat]) orbiting the
  * kart at radius 8. It fades in while its timer runs and fades out after. */
 
 /* Spawned by HeartCompoundItem.cpp. */
@@ -580,7 +580,7 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self) {
 }
 
 /* EffectVfx4E_TextSplash_Tick (0x800C3124): ground-aligned text splash
- * (resource 0x4E). It pops in with a sine overshoot, re-aligns to the
+ * (resource 0x4E [oil_base.dat]). It pops in with a sine overshoot, re-aligns to the
  * ground slope whenever it moves, and shrinks or fades on finish. */
 
 void EffectVfx4E_TextSplash_Tick(DrawEffect *self) {
@@ -671,7 +671,7 @@ void EffectVfx4E_TextSplash_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* EffectVfx82_FieldItemDropPuff_Tick (0x800C2F48): resource 0x82 puff left
+/* EffectVfx82_FieldItemDropPuff_Tick (0x800C2F48): resource 0x82 [it_j_00_rakugaki_pen_ink.dat] puff left
  * where a field item drops. Grows to 2x while drifting down, holds for 120
  * frames, then fades out. */
 

@@ -162,7 +162,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), alias, 0);
                 ItemHit_Dispatch(self, 0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                effect = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
+                effect = DrawEffect_SpawnDirect(Effect_BombRing_Update);
                 if (effect != 0) {
                     Vec3_Copy(&effect->pos, &self->position);
                     effect->scale = self->scale;

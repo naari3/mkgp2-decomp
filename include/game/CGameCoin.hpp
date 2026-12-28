@@ -59,8 +59,8 @@ static inline bool Trail_Spawn(CoinShotTrail *t, float a, float b)
     return true;
 }
 
-/* The coins of the Donkey Kong challenge (clCGameDK.cpp); they use that
- * unit's ShotSet view, so only that unit compiles the class for now. */
+/* The coins of the Donkey Kong challenge (clCGameDK.cpp). Only
+ * that unit compiles the class for now. */
 #ifdef CGAMECOIN_DK
 struct clCGameDKCoin : clCGameCoinBase {
     clCGameDKCoin(const char *modelFile, const char *trailFile) : clCGameCoinBase(modelFile, trailFile) {
@@ -121,24 +121,22 @@ struct clCGameDKCoin : clCGameCoinBase {
             }
         }
     }
-/* The shots still go through the ShotSet view: with shots[i] (or a CoinShot
- * pointer) the trail alpha's fsubs and lfs swap f0/f1 (99.91%). */
     virtual void Draw()
     {
         for (int i = 0; i < 6; i++) {
-            if (((ShotSet *)this)->shots[i].active) {
-                model->SetJObjPositionVec(&((ShotSet *)this)->shots[i].pos);
-                model->SetJObjRotationY(0.017453289f * ((ShotSet *)this)->shots[i].rot);
-                model->SetColorAlphaOnly(((ShotSet *)this)->shots[i].alpha, 0);
+            if (shots[i].active) {
+                model->SetJObjPositionVec(&shots[i].pos);
+                model->SetJObjRotationY(0.017453289f * shots[i].rot);
+                model->SetColorAlphaOnly(shots[i].alpha, 0);
                 model->RenderJObjEx(model->GetFirstChildJObj(0), 7);
                 HSD_JObj *n = model->GetFirstChildJObj(0);
                 model->RenderJObjEx(n == 0 ? 0 : n->next, 7);
                 for (int j = 0; j < trailCount; j++) {
-                    float f = ((ShotSet *)this)->shots[i].trail[j].age / 10.0f;
+                    float f = shots[i].trail[j].age / 10.0f;
                     float sc = 2.0f - f;
-                    trailModel->SetJObjPositionVec(&((ShotSet *)this)->shots[i].trail[j].pos);
+                    trailModel->SetJObjPositionVec(&shots[i].trail[j].pos);
                     trailModel->SetJObjScaleXYZ(sc, sc, sc);
-                    trailModel->SetColorAlphaOnly((1.0f - f) * ((ShotSet *)this)->shots[i].alpha, 0);
+                    trailModel->SetColorAlphaOnly((1.0f - f) * shots[i].alpha, 0);
                     trailModel->RenderJObjTree(7);
                 }
             }
@@ -207,24 +205,22 @@ struct clCGameMRCoin : clCGameCoinBase {
             }
         }
     }
-/* The shots still go through the ShotSet view: with shots[i] (or a CoinShot
- * pointer) the trail alpha's fsubs and lfs swap f0/f1 (99.91%). */
     virtual void Draw()
     {
         for (int i = 0; i < 6; i++) {
-            if (((ShotSet *)this)->shots[i].active) {
-                model->SetJObjPositionVec(&((ShotSet *)this)->shots[i].pos);
-                model->SetJObjRotationY(0.017453289f * ((ShotSet *)this)->shots[i].rot);
-                model->SetColorAlphaOnly(((ShotSet *)this)->shots[i].alpha, 0);
+            if (shots[i].active) {
+                model->SetJObjPositionVec(&shots[i].pos);
+                model->SetJObjRotationY(0.017453289f * shots[i].rot);
+                model->SetColorAlphaOnly(shots[i].alpha, 0);
                 model->RenderJObjEx(model->GetFirstChildJObj(0), 7);
                 HSD_JObj *n = model->GetFirstChildJObj(0);
                 model->RenderJObjEx(n == 0 ? 0 : n->next, 7);
                 for (int j = 0; j < trailCount; j++) {
-                    float f = ((ShotSet *)this)->shots[i].trail[j].age / 10.0f;
+                    float f = shots[i].trail[j].age / 10.0f;
                     float sc = 2.0f - f;
-                    trailModel->SetJObjPositionVec(&((ShotSet *)this)->shots[i].trail[j].pos);
+                    trailModel->SetJObjPositionVec(&shots[i].trail[j].pos);
                     trailModel->SetJObjScaleXYZ(sc, sc, sc);
-                    trailModel->SetColorAlphaOnly((1.0f - f) * ((ShotSet *)this)->shots[i].alpha, 0);
+                    trailModel->SetColorAlphaOnly((1.0f - f) * shots[i].alpha, 0);
                     trailModel->RenderJObjTree(7);
                 }
             }

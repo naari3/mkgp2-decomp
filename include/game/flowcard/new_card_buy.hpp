@@ -1,12 +1,13 @@
-#ifndef GAME_FLOWCARD_COIN_WAIT_HPP
-#define GAME_FLOWCARD_COIN_WAIT_HPP
+#ifndef GAME_FLOWCARD_NEW_CARD_BUY_HPP
+#define GAME_FLOWCARD_NEW_CARD_BUY_HPP
 
-/* CoinWait: the "insert coins" step of the card flow. Members are inline: the target has
- * them in a .text group of their own behind clFlowCard's (a header's section
- * under -sym on), each generated behind its first user. Included by
- * game/clFlowCard.cpp after the class definitions. */
+/* NewCardBuy: the card flow step that sells a new card when none was read.
+ * Members are inline: the target has them in a .text group of their own
+ * behind clFlowCard's (a header's section under -sym on), each generated
+ * behind its first user. Included by game/clFlowCard.cpp after the class
+ * definitions. */
 
-inline CoinWait::CoinWait()
+inline NewCardBuy::NewCardBuy()
     : panel(new ChoicePanel(1, 0, 4)), state(STATE_CHOICE), timeLeft(20.0f), coins(CreditMgr_GetCoinCount(0, -1)),
       errTex(""), errCode(0), credit(new CoinCounter(CREDIT_SLOT_CARD_BUY)), msg(new FlowPanel()) {
     msg->showBg = 1;
@@ -31,8 +32,8 @@ inline CoinWait::CoinWait()
     SetRumbleOutput(0, 1);
 }
 
-inline void CoinWait::ShowNoNewCards() {
-    this->state = CoinWait::STATE_NOTICE;
+inline void NewCardBuy::ShowNoNewCards() {
+    this->state = NewCardBuy::STATE_NOTICE;
     this->timeLeft = -1.0f;
     this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
     this->msg->autoClose = 1;
@@ -40,12 +41,12 @@ inline void CoinWait::ShowNoNewCards() {
     ChoicePanel_Close(this->panel.p);
 }
 
-inline void CoinWait::TickPanelOpen() {
+inline void NewCardBuy::TickPanelOpen() {
     if (this->panel->state == 1) {
         if (Sci2Card_IsDispenserEmpty() == 1) {
             ShowNoNewCards();
         } else {
-            this->state = CoinWait::STATE_CHOICE;
+            this->state = NewCardBuy::STATE_CHOICE;
         }
     }
 }
@@ -53,7 +54,7 @@ inline void CoinWait::TickPanelOpen() {
 /* `dir` is an InputStep local: a local of enum type stays a value of its
  * own, so its load is emitted ahead of the panel's (docs/thread_tips.md,
  * "An enum-typed local is not propagated"). */
-inline void CoinWait::TickChoice() {
+inline void NewCardBuy::TickChoice() {
     clMenuInput *in = GetInput();
     GetInputManager()->GetPlayer(0);
     bool press = in->Decided();
@@ -72,14 +73,14 @@ inline void CoinWait::TickChoice() {
     } else if (this->panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) > 0) {
             this->credit.p->Show();
-            this->state = CoinWait::STATE_CREDIT;
+            this->state = NewCardBuy::STATE_CREDIT;
             this->panel->state = 1;
             if (GetInput()) {
                 SetInput(1);
             }
         } else {
             card_save_trigger(0);
-            this->state = CoinWait::STATE_SAVE;
+            this->state = NewCardBuy::STATE_SAVE;
             this->timeLeft = -1.0f;
             FlowTimer_Set(-1.0f);
             if (PlayerData_HasItem(&g_playerData, ITEM_GOLD_BANANA, 0) == 1 || PlayerData_HasItem(&g_playerData, ITEM_GOLD_TARAI, 0) == 1 ||
@@ -102,7 +103,7 @@ inline void CoinWait::TickChoice() {
     }
 }
 
-inline void CoinWait::TickCardSave() {
+inline void NewCardBuy::TickCardSave() {
     if (CardSave_Tick()) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_OK:
@@ -128,8 +129,8 @@ inline void CoinWait::TickCardSave() {
     }
 }
 
-inline void CoinWait::Finish() {
-    this->state = CoinWait::STATE_CLOSE;
+inline void NewCardBuy::Finish() {
+    this->state = NewCardBuy::STATE_CLOSE;
     ChoicePanel_Close(this->panel.p);
     if (this->msg->state != 0) {
         this->msg.p->Close();
@@ -140,59 +141,59 @@ inline void CoinWait::Finish() {
     SetRumbleOutput(0, 0);
 }
 
-inline void CoinWait::TickFinish() {
+inline void NewCardBuy::TickFinish() {
     Finish();
 }
 
-inline void CoinWait::Update() {
+inline void NewCardBuy::Update() {
     switch (this->state) {
-    case CoinWait::STATE_OPEN:
+    case NewCardBuy::STATE_OPEN:
         TickPanelOpen();
         break;
-    case CoinWait::STATE_CHOICE:
+    case NewCardBuy::STATE_CHOICE:
         TickChoice();
         break;
-    case CoinWait::STATE_SAVE:
+    case NewCardBuy::STATE_SAVE:
         TickCardSave();
         break;
-    case CoinWait::STATE_FINISH:
+    case NewCardBuy::STATE_FINISH:
         TickFinish();
         break;
-    case CoinWait::STATE_CLOSE:
+    case NewCardBuy::STATE_CLOSE:
         if (this->panel->state == 6) {
-            this->state = CoinWait::STATE_DONE;
+            this->state = NewCardBuy::STATE_DONE;
         }
         break;
-    case CoinWait::STATE_CREDIT:
+    case NewCardBuy::STATE_CREDIT:
         if (this->credit->done == 1) {
-            this->state = CoinWait::STATE_CHOICE;
+            this->state = NewCardBuy::STATE_CHOICE;
         }
         break;
-    case CoinWait::STATE_NOTICE:
+    case NewCardBuy::STATE_NOTICE:
         if (this->msg->state == 0) {
-            this->state = CoinWait::STATE_DONE;
+            this->state = NewCardBuy::STATE_DONE;
         }
         break;
-    case CoinWait::STATE_DONE:
-    case CoinWait::STATE_ERROR:
+    case NewCardBuy::STATE_DONE:
+    case NewCardBuy::STATE_ERROR:
         break;
     }
-    if (this->state != CoinWait::STATE_CHOICE) {
+    if (this->state != NewCardBuy::STATE_CHOICE) {
         ChoicePanel_Update(this->panel.p, 0, 0);
     }
     this->msg.p->Update(0);
     this->credit.p->Update();
 }
 
-inline CoinWait::~CoinWait() {
+inline NewCardBuy::~NewCardBuy() {
     FlowTimer_Set(-1.0f);
 }
 
-inline void CoinWait::Draw() {
-    if (this->state == CoinWait::STATE_ERROR) {
+inline void NewCardBuy::Draw() {
+    if (this->state == NewCardBuy::STATE_ERROR) {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
-        if (this->state != CoinWait::STATE_NOTICE) {
+        if (this->state != NewCardBuy::STATE_NOTICE) {
             ChoicePanel_Draw(this->panel.p);
         }
         this->msg.p->Draw();
@@ -200,4 +201,4 @@ inline void CoinWait::Draw() {
     }
 }
 
-#endif /* GAME_FLOWCARD_COIN_WAIT_HPP */
+#endif /* GAME_FLOWCARD_NEW_CARD_BUY_HPP */

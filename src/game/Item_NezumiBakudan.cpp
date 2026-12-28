@@ -15,8 +15,8 @@
  * radius around the anchor, and leaves the tracking state on a kart hit, a
  * kart-held drop or when its hit-registry lifetime expires. A two-child
  * effect follows it and is released together with it.
- * Compiled as C++: the hit call's last parameter is a bool, and the int
- * ternary argument is normalised (neg/or/srwi) at the call. */
+ * The hit call's last parameter is a bool, so the int ternary argument
+ * is normalised (neg/or/srwi) at the call. */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
@@ -69,7 +69,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
         self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
-        w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
+        w->fx = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
         w->timers[0] = 900;
         w->timers[1] = 0;
         w->timers[2] = 10;
@@ -246,10 +246,10 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     self->sprite.TickAnim();
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
-        Effect_TwoChild_Res8F_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);
-        fx = DrawEffect_SpawnDirect(Effect_Burst_Res8F_Update);
+        Effect_TipSparkPair_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);
+        fx = DrawEffect_SpawnDirect(Effect_TipSparkBurst_Update);
         Vec3_Copy(&fx->pos, &wp);
-        Effect_Burst_Res8F_Update(fx);
+        Effect_TipSparkBurst_Update(fx);
     }
     ItemObject_TickTimers(sub->timers);
 }

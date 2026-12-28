@@ -1,5 +1,3 @@
-/* clNormal3D is a class (constructed further down); declare it in C++ mode
- * before the item headers name it. */
 #include "game/types/RaceSound.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"

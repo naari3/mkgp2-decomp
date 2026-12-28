@@ -17,29 +17,26 @@
 
 #include "game/ItemObjectManager.h"
 
-/* rear-wheel joint table {2, 3} */
-
-/* The item a flash tracks. */
 #include "game/types/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectItemFx.h"
 
-/* ---- Effect_KartJoint15_Res7B_Update (0x800C64A8): a column (resource
+/* ---- Effect_BombRing_Update (0x800C64A8): a column (resource
  * 0x7B) standing on the kart at the height of joint 15; it stretches
  * upwards and fades. ---- */
 
-/* ---- Effect_KartAttach_Res59_Update (0x800C66BC): a sprite (resource
+/* ---- Effect_Kansyakudama_Update (0x800C66BC): a sprite (resource
  * 0x59) that keeps its offset from the kart until its animation ends;
  * variant 1 appears four frames late. ---- */
 
-extern void Effect_Res77or78_Variant_Update(DrawEffect *effect);
+extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect);
 
-extern void Effect_DriftExplosion_Res79_Update(DrawEffect *effect);
+extern void Effect_ExplosionRing_Update(DrawEffect *effect);
 
-extern void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect);
+extern void Effect_ExplosionDrops_Update(DrawEffect *effect);
 
-extern void Effect_Spark_Res72_Update(DrawEffect *effect);
+extern void Effect_TipFire_Update(DrawEffect *effect);
 
 /* per child: three times, three scales, three alphas */
 float g_kartJointStageParams[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
@@ -287,7 +284,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self) {
 }
 
 /* The impact ring item's effect (KartImpactRingItem_Update.cpp): binds
- * resource 0x4B hidden; the item drives it each frame with
+ * resource 0x4B [_flame_tip.dat] hidden; the item drives it each frame with
  * DrawEffect_ImpactRingSource_FollowItem, which grows it in and spawns a
  * DrawEffect_Cb_KartImpactRing_Tick ring piece. */
 void DrawEffect_Cb_ImpactRingSource_Init(DrawEffect *self) {
@@ -484,7 +481,7 @@ void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self) {
 }
 
 /* DrawEffect_Cb_KartItemTrail_4Phase (0x800C8490): item trail sparkle
- * (resource 0x6D) with a colour per item type (self->variant = 0x65..0x67).
+ * (resource 0x6D [eff_smoke_normal_w.dat]) with a colour per item type (self->variant = 0x65..0x67).
  * Phase 1 pulses outward, 2 scatters and fades, 3 is pulled into the
  * kart's joint 13 and 4 homes onto the tracked item at self->target. self->finished
  * picks the next phase. With self->flags[1] set, it also fades by distance from
@@ -744,10 +741,10 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self) {
     }
 }
 
-/* ---- Effect_Res76_MatrixSource_Init (0x800C8038) ---- */
-/* Binds resource 0x76 with its own matrix and hides it; the owner drives it. */
+/* ---- Effect_KillerFire_Init (0x800C8038) ---- */
+/* Binds resource 0x76 [eff_fire_killer.dat] with its own matrix and hides it; the owner drives it. */
 
-void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
+void Effect_KillerFire_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResource(0x76);
@@ -764,9 +761,9 @@ void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
 }
 
 /* Called by the missile items (Item_HigeMissile, Item_Tick_Killer2Shot)
- * each frame: hands the item's matrix to its Effect_Res76_MatrixSource_Init
+ * each frame: hands the item's matrix to its Effect_KillerFire_Init
  * effect. */
-void Effect_Res76_MatrixSource_FollowItem(DrawEffect *self, float (*matrix)[4]) {
+void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]) {
     float world[4][4];
     float spin[4][4];
     float pulse;
@@ -787,10 +784,10 @@ void Effect_Res76_MatrixSource_FollowItem(DrawEffect *self, float (*matrix)[4]) 
     }
 }
 
-/* ---- Effect_Res7Eor62_Variant_Init (0x800C7E8C) ---- */
-/* Binds resource 0x7E or 0x62 by variant and hides it; the owner drives it. */
+/* ---- Effect_RainOrSnow_Init (0x800C7E8C) ---- */
+/* Binds resource 0x7E [rainy.dat] or 0x62 [it_snow.dat] by variant and hides it; the owner drives it. */
 
-void Effect_Res7Eor62_Variant_Init(DrawEffect *effect) {
+void Effect_RainOrSnow_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (effect->variant == 0) {
@@ -809,9 +806,9 @@ void Effect_Res7Eor62_Variant_Init(DrawEffect *effect) {
     }
 }
 
-/* Called by the cloud item each frame for its Effect_Res7Eor62_Variant_Init
+/* Called by the cloud item each frame for its Effect_RainOrSnow_Init
  * effect: fade, position, scale and visibility. */
-void Effect_Res7Eor62_Variant_FollowItem(DrawEffect *self, Vec position, float scale, float alpha) {
+void Effect_RainOrSnow_FollowItem(DrawEffect *self, Vec position, float scale, float alpha) {
     if (self != 0) {
         if (self->work.flags[0] != 0) {
             self->work.fade.level += 0.05f;
@@ -833,10 +830,10 @@ void Effect_Res7Eor62_Variant_FollowItem(DrawEffect *self, Vec position, float s
     }
 }
 
-/* ---- Effect_Res5F_Init (0x800C7D14) ---- */
-/* Binds resource 0x5F and hides it; the owner drives it. */
+/* ---- Effect_ThunderUp_Init (0x800C7D14) ---- */
+/* Binds resource 0x5F [thunder_up.dat] and hides it; the owner drives it. */
 
-void Effect_Res5F_Init(DrawEffect *effect) {
+void Effect_ThunderUp_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(0x5F, 0);
@@ -849,9 +846,9 @@ void Effect_Res5F_Init(DrawEffect *effect) {
 }
 
 /* Called by the cloud item (Item_Kumo.cpp) each frame: moves its
- * Effect_Res5F_Init effect to the item, restarting the animation, and
+ * Effect_ThunderUp_Init effect to the item, restarting the animation, and
  * scales and fades it. */
-void Effect_Res5F_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha) {
+void Effect_ThunderUp_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha) {
     if (self != 0) {
         if (self->work.flags[1] && !self->work.flags[0]) {
             self->slot.SetAnimFrame(0.0f);
@@ -934,7 +931,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
-            child = DrawEffect_SpawnDirect(Effect_Res77or78_Variant_Update);
+            child = DrawEffect_SpawnDirect(Effect_ExplosionRedOrWhite_Update);
             if (child) {
                 child->variant = (unsigned char)i;
                 Vec3_Copy(&child->pos, &effect->pos);
@@ -945,13 +942,13 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
                 effect->work.children[0] = child;
             }
         }
-        child = DrawEffect_SpawnDirect(Effect_DriftExplosion_Res79_Update);
+        child = DrawEffect_SpawnDirect(Effect_ExplosionRing_Update);
         if (child) {
             Vec3_Copy(&child->pos, &effect->pos);
             child->scale = effect->scale;
             child->work.flags[0] = effect->work.flags[0];
         }
-        child = DrawEffect_SpawnDirect(Effect_DriftExplosion_Res7A_JointChain_Update);
+        child = DrawEffect_SpawnDirect(Effect_ExplosionDrops_Update);
         if (child) {
             Vec3_Copy(&child->pos, &effect->pos);
             child->scale = effect->scale;
@@ -959,7 +956,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
         }
         if (!effect->work.flags[0]) {
             for (i = 0; i < 10; ++i) {
-                child = DrawEffect_SpawnDirect(Effect_Spark_Res72_Update);
+                child = DrawEffect_SpawnDirect(Effect_TipFire_Update);
                 if (child) {
                     Vec3_Copy(&child->pos, &effect->pos);
                     child->scale = effect->scale;
@@ -1002,11 +999,11 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
     }
 }
 
-/* ---- Effect_Res77or78_Variant_Update (0x800C746C) ---- */
+/* ---- Effect_ExplosionRedOrWhite_Update (0x800C746C) ---- */
 /* Fireball of an explosion: resource 0x77 (variant 0, waits for its owner)
  * or 0x78 (variant 1, nudged towards the camera). */
 
-void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
+void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
     Vec direction;
     switch (effect->state) {
     case 0:
@@ -1052,10 +1049,10 @@ void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
     effect->slot.SetScaleUniform(effect->scale);
 }
 
-/* ---- Effect_DriftExplosion_Res79_Update (0x800C7230) ---- */
-/* Ground scorch of an explosion (resource 0x79): grows on the ground and fades. */
+/* ---- Effect_ExplosionRing_Update (0x800C7230) ---- */
+/* Ground scorch of an explosion (resource 0x79 [exp_ring.dat]): grows on the ground and fades. */
 
-void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
+void Effect_ExplosionRing_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1091,11 +1088,11 @@ void Effect_DriftExplosion_Res79_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* ---- Effect_DriftExplosion_Res7A_JointChain_Update (0x800C6F94) ---- */
-/* Ground shock ring of an explosion (resource 0x7A); it steps through a
+/* ---- Effect_ExplosionDrops_Update (0x800C6F94) ---- */
+/* Ground shock ring of an explosion (resource 0x7A [exp_drop.dat]); it steps through a
  * chain of 15 joints while it grows, then fades. */
 
-/* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
+/* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
 const char *g_driftExplosionJointNames[15] = {
     "ef_explosion_dr1_joint",
     "ef_explosion_dr2_joint",
@@ -1114,7 +1111,7 @@ const char *g_driftExplosionJointNames[15] = {
     "ef_explosion_dr15_joint"
 };
 
-void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
+void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     float maximum;
     signed char oldJoint;
     switch (effect->state) {
@@ -1162,10 +1159,10 @@ void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* ---- Effect_Spark_Res72_Update (0x800C6DB4) ---- */
-/* A spark (resource 0x72) thrown up by an explosion; it falls and fades. */
+/* ---- Effect_TipFire_Update (0x800C6DB4) ---- */
+/* A spark (resource 0x72 [eff_tip_fire.dat]) thrown up by an explosion; it falls and fades. */
 
-void Effect_Spark_Res72_Update(DrawEffect *effect) {
+void Effect_TipFire_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(0x72, 0);
@@ -1195,10 +1192,10 @@ void Effect_Spark_Res72_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* ---- Effect_TwoChild_Res8F_Update (0x800C6CB0) ---- */
-/* Parent of two sparks (resource 0x8F) and their looping sound. */
+/* ---- Effect_TipSparkPair_Update (0x800C6CB0) ---- */
+/* Parent of two sparks (resource 0x8F [eff_tip_spark.dat]) and their looping sound. */
 
-void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
+void Effect_TipSparkPair_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -1231,10 +1228,10 @@ void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
 }
 
 /* Called by the bomb items (BombItem_Active, Item_NezumiBakudan,
- * JigenBakudanItem) each frame for their Effect_TwoChild_Res8F_Update
+ * JigenBakudanItem) each frame for their Effect_TipSparkPair_Update
  * effect: moves the two orbiting children and keeps their positional
  * sound. */
-void Effect_TwoChild_Res8F_FollowItem(DrawEffect *self, Vec position, float scale, float alpha) {
+void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale, float alpha) {
     if (self != 0) {
         DrawEffectWork *group = &self->work;
         int i;
@@ -1279,10 +1276,10 @@ void Effect_TwoChild_Res8F_FollowItem(DrawEffect *self, Vec position, float scal
     }
 }
 
-/* ---- Effect_Burst_Res8F_Update (0x800C68A8) ---- */
-/* A short-lived spark (resource 0x8F) flying off in a random direction. */
+/* ---- Effect_TipSparkBurst_Update (0x800C68A8) ---- */
+/* A short-lived spark (resource 0x8F [eff_tip_spark.dat]) flying off in a random direction. */
 
-void Effect_Burst_Res8F_Update(DrawEffect *effect) {
+void Effect_TipSparkBurst_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(0x8F, 0);
@@ -1307,7 +1304,7 @@ void Effect_Burst_Res8F_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
+void Effect_Kansyakudama_Update(DrawEffect *effect) {
     Vec position;
     if (effect->work.driver) {
         Mtx44_GetTranslation_RowMajor(&position, effect->work.driver->GetKartRootMtx());
@@ -1350,7 +1347,7 @@ void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
 }
 
-void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
+void Effect_BombRing_Update(DrawEffect *effect) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
     switch (effect->state) {

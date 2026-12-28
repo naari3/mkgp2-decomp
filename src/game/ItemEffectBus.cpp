@@ -48,7 +48,7 @@ void ItemEffectBus::Commit(ItemEffectMask mask) {
 
 ItemEffectBus::~ItemEffectBus() {}
 
-ItemEffectBus::ItemEffectBus(struct KartDriver *driver) {
+ItemEffectBus::ItemEffectBus(KartDriver *driver) {
     this->driver = driver;
     bonkPending = 0;
     nextTarget = 0;
@@ -148,7 +148,7 @@ void ItemEffectBus::RegisterBonkPosition(float x, float y, float z) {
     Commit(this->mask | 0x100000000ULL);
 }
 
-static inline void KartDriver_SetNoItems(struct KartDriver *driver, unsigned char on) {
+static inline void KartDriver_SetNoItems(KartDriver *driver, unsigned char on) {
     driver->noItems = on;
 }
 

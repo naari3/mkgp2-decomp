@@ -35,7 +35,7 @@ public:
     void PickRunChance();
     int GetPathId();
     KartDriver *GetDriver();
-    void *GetCollidedObject();
+    CollisionObject *GetCollidedObject();
     unsigned char HasItemBoxHit();
     bool HasItem();
     void *GetPosition();

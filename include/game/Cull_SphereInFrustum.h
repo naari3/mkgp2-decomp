@@ -10,8 +10,8 @@ struct CameraFrustum;
 
 extern "C" {
 
-void Cull_BeginFrame(float (*m)[4], struct CameraFrustum *frustum);
-void Frustum_Build(struct CameraFrustum *frustum, float fovy, float aspect, float zfar, float znear);
+void Cull_BeginFrame(float (*m)[4], CameraFrustum *frustum);
+void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, float zfar, float znear);
 unsigned char Cull_SphereInFrustum(Vec *p, float r);
 unsigned char Cull_SphereVisible(Vec *p, float r);
 unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r);
@@ -22,7 +22,7 @@ unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r);
 
 extern "C" {
 
-void Occluder_CollectFromJObj(struct HSD_JObj *root);
+void Occluder_CollectFromJObj(HSD_JObj *root);
 void Occluder_FreeAll();
 
 }

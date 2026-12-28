@@ -9,7 +9,7 @@
 #include "sysdolphin/baselib/archive.h"
 extern "C" {
 /* The head of the scene's light list (.sbss 0x806D1130). */
-struct HSD_LObj *g_sceneLights;
+HSD_LObj *g_sceneLights;
 
 int LObjList::ApplyForCObj() {
     if (!this->archive) {

@@ -443,7 +443,7 @@ int clEnemyThink::GetPathId() { return pathId; }
 
 KartDriver *clEnemyThink::GetDriver() { return driver.p; }
 
-void *clEnemyThink::GetCollidedObject() {
+CollisionObject *clEnemyThink::GetCollidedObject() {
     clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
         return phys->GetCollidedObject();

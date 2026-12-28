@@ -12,14 +12,14 @@ struct KartDriver;
 struct JyugemuFlag {
     clNormal3D *model;
     clCamera *scene;
-    struct KartDriver *driver;
+    KartDriver *driver;
 
     JyugemuFlag(clCamera *scene);
     ~JyugemuFlag();
     int Update();
     int Tick();
     int Render();
-    int SetKartDriver(struct KartDriver *driver);
+    int SetKartDriver(KartDriver *driver);
 };
 
 #endif /* GAME_TYPES_JYUGEMUFLAG_H */

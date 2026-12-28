@@ -26,8 +26,6 @@
 
 #include "game/types/operator_new.h"
 
-/* Sprite draw request (ResCtrl). */
-
 #include "game/FaceEffect.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"

@@ -33,14 +33,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-/* MSL sqrtf: three Newton refinements and a single-precision spill. */
-
-/* Both status callees copy three words into the second argument. */
-
-/* clCamera: 0x80030A48..0x80030D24.
- * Keep the SDK reference-counting helpers in C mode: their comparison result
- * type affects the inlined IR and the deleting destructor register allocation. */
-/* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24. */
+/* The camera scene loaded from an archive. */
 
 static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
@@ -59,7 +52,7 @@ clCamera::clCamera(const char *name) {
     if (archive) {
         desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
         if (desc->camera) {
-            cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)desc->camera->desc);
+            cobj = HSD_CObjLoadDesc((HSD_CObjDesc *)desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);
             farClip = HSD_CObjGetFar(cobj);
             if (HSD_CObjGetProjectionType(cobj) == PROJ_PERSPECTIVE) {
@@ -116,7 +109,7 @@ int clCamera::GetEyePosition(void *output) {
     if (this->archive == 0) {
         return 0;
     }
-    HSD_CObjGetEyePosition(this->cobj, (struct Vec *)output);
+    HSD_CObjGetEyePosition(this->cobj, (Vec *)output);
     return 1;
 }
 
@@ -124,7 +117,7 @@ int clCamera::GetInterest(void *output) {
     if (this->archive == 0) {
         return 0;
     }
-    HSD_CObjGetInterest(this->cobj, (struct Vec *)output);
+    HSD_CObjGetInterest(this->cobj, (Vec *)output);
     return 1;
 }
 
@@ -235,7 +228,7 @@ int clCamera::SetEyePosition(const void *value) {
     if (this->archive == 0) {
         return 0;
     }
-    HSD_CObjSetEyePosition(this->cobj, (struct Vec *)value);
+    HSD_CObjSetEyePosition(this->cobj, (Vec *)value);
     return 1;
 }
 
@@ -243,7 +236,7 @@ int clCamera::SetInterest(const void *value) {
     if (this->archive == 0) {
         return 0;
     }
-    HSD_CObjSetInterest(this->cobj, (struct Vec *)value);
+    HSD_CObjSetInterest(this->cobj, (Vec *)value);
     return 1;
 }
 

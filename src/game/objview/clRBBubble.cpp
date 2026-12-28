@@ -47,6 +47,7 @@ void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 #include "game/clGame.h"
 /* as above */
 void __assert(char *, int, char *);
+#include "game/JObjInline.h"
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 }
@@ -75,6 +76,8 @@ static const Vec origin = {0.0f, 0.0f, 0.0f};
 struct BubbleEmitter {
     HSD_JObj *joint;
     unsigned char delay, burst;
+
+    void GetPosition(Vec *pos) const { HSD_JObjGetTranslation(joint, pos); }
 };
 
 struct BubbleParticle {
@@ -201,28 +204,10 @@ static inline void UpdateParticles(clRBBubble *o) {
         }
     }
 }
-static inline HSD_JObj *GetJoint(BubbleEmitter *e) {
-    HSD_JObj *joint = e->joint;
-    if (!joint) {
-        __assert("jobj.h", 0x3e4, "jobj");
-    }
-    return joint;
-}
-/* The joint is read through two inline levels: its temp is then created
- * after UpdateParticles' locals (inlines expand level by level), so it is
- * coloured just before the final loop's offset IV and frees r26 for it. */
-static inline void CopyPos(Vec *pos, HSD_JObj *joint) {
-    pos->x = joint->translate.x;
-    pos->y = joint->translate.y;
-    pos->z = joint->translate.z;
-}
 void clRBBubble::Update() {
     clCamera *camera;
     Vec eye, pos, delta;
     float best, dist, r;
-    int i;
-    BubbleEmitter *e;
-    BubbleParticle *p;
     if (!count) {
         return;
     }
@@ -233,9 +218,9 @@ void clRBBubble::Update() {
     camera->GetEyePosition(&eye);
     Vec nearest = origin;
     best = -1.0f;
-    for (i = 0; i < count; i++) {
-        e = &emitters[i];
-        CopyPos(&pos, GetJoint(e));
+    for (int i = 0; i < count; i++) {
+        BubbleEmitter *e = &emitters[i];
+        e->GetPosition(&pos);
         PSVECSubtract(&pos, &eye, &delta);
         dist = PSVECSquareMag(&delta);
         if (best < 0.0f || dist < best) {
@@ -251,7 +236,7 @@ void clRBBubble::Update() {
         if (!(dist < 2250000.0f)) {
             continue;
         }
-        p = FreeParticle(this);
+        BubbleParticle *p = FreeParticle(this);
         if (!p) {
             continue;
         }

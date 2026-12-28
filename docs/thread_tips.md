@@ -13945,6 +13945,54 @@ could. Declare each local where it is first needed (`unsigned int edges = ...`
 after the null test) and pass the argument directly (`sample->triangle`), not
 through a local of the caller.
 
+### A loop written out beside a helper with the same body (12-28)
+
+clNormal3D::SetAnimLoop had three loops of its own (two request loops and
+`Animate()` written out with a hand cursor) because replacing one of them by the
+unit's helper changed 14 to 23 lines. Replacing all three at once
+(`RequestJoints`, `RequestJoints`, `AnimateJoints`, as DriveAnimAndSkin next to
+it calls them) matches. A form that is wrong alone can be right together with
+the others: before keeping a written-out body, try the whole set.
+
+### `long` and `int` are different types: a parameter that is not replaced (12-28)
+
+An inline function's parameter is normally replaced by the caller's variable
+(u32 argument, u32 parameter). When the types differ the call makes a
+conversion, and the parameter stays a variable of its own, numbered with the
+caller's locals. MWCC keeps `int` and `long` apart, so a `long` parameter does
+this for a `u32` value without adding an instruction:
+
+    static inline bool CardFlag(long word) { return word != 0; }
+
+This replaced a class with a converting constructor and `operator bool` in
+CardSaveData_Parser (`int` as the parameter type gives 18 lines, `long` 0; the
+wrapping inline has to take its words by `const u32 &`). Same mechanism as the
+`const T *k = c;` pointer copy. Try `int` / `long` / `u32` for a value whose
+register is numbered on the wrong side of its neighbours.
+
+### A function that is called, although it is small (12-28)
+
+clMnCardT0::Start read its members through a `self` copy because `this->` made
+Update longer by 128 lines: Start became small enough to be inlined into
+Update. Any named local does the same, e.g. the natural
+`clMnSetting *setting = clMnSetting_GetInstance();`. So look at which function
+differs: if the edit of one function changes its caller, it is the inline size.
+
+### Which gotos are real (12-28)
+
+- `goto advance` in front of `jobj = next` at the end of a loop body is
+  `continue` in `for (jobj = root; jobj; jobj = next)`: the four joint tree walks.
+- A goto out of an inner loop to the end of the outer body is a `break`
+  (clCSAnim::update), and `default: goto` out of a switch is a return of an
+  inlined function (clMrrItem::CheckUsed, AcLib_RunMediaRequest,
+  CollisionFile::Load).
+- Not solved that way: clRsContinueTask::Select, clRsContinueTaskBT::Select,
+  clMnCardT01::Select (the confirm code sits after the last return; as an inline
+  member that returns bool the body is too large to be expanded).
+
+CardData_InitDefaults' run of twelve `items[k] = 1` is a walked pointer,
+`*item++ = 1`; indexing changes the epilogue's restore order.
+
 ## Alignment options removed (2026-12-27, fable thread)
 
 - `.comment` holds the linker's per-symbol attributes (alignment, weak,

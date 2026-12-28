@@ -12,7 +12,7 @@ struct FaceSourceGroup;
 
 extern "C" {
 
-void clPlaneHitManager_Create(struct FaceSourceGroup *src, int extra);
+void clPlaneHitManager_Create(FaceSourceGroup *src, int extra);
 
 }
 

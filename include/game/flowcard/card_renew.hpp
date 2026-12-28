@@ -1,12 +1,12 @@
-#ifndef GAME_FLOWCARD_CARD_BUY_HPP
-#define GAME_FLOWCARD_CARD_BUY_HPP
+#ifndef GAME_FLOWCARD_CARD_RENEW_HPP
+#define GAME_FLOWCARD_CARD_RENEW_HPP
 
-/* CardBuy: the card purchase / rewrite step of the card flow. Members are inline: the target has
- * them in a .text group of their own behind clFlowCard's (a header's section
- * under -sym on), each generated behind its first user. Included by
- * game/clFlowCard.cpp after the class definitions. */
+/* CardRenew: the card flow step that renews a used-up card. Members are
+ * inline: the target has them in a .text group of their own behind
+ * clFlowCard's (a header's section under -sym on), each generated behind its
+ * first user. Included by game/clFlowCard.cpp after the class definitions. */
 
-inline CardBuy::CardBuy(unsigned char rw)
+inline CardRenew::CardRenew(unsigned char rw)
     : coins(CreditMgr_GetCoinCount(0, -1)), state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()),
       panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(CREDIT_SLOT_CARD_RENEW)), errTex(""), errCode(0) {
     noticeOnly = 0;
@@ -35,7 +35,7 @@ inline CardBuy::CardBuy(unsigned char rw)
     SetInput(1);
 }
 
-inline void CardBuy::TickChoice() {
+inline void CardRenew::TickChoice() {
     int dir = GetInput()->dir;
     bool press = GetInput()->held == 1;
     if (press == 1) {
@@ -60,11 +60,11 @@ inline void CardBuy::TickChoice() {
         SetRumbleOutput(0, 0);
         this->msg->autoClose = 0;
         if (this->rewrite == 1) {
-            this->state = CardBuy::STATE_REWRITE;
+            this->state = CardRenew::STATE_REWRITE;
             this->msg.p->SetLayout(FLOWMSG_SAVING);
         } else {
             PlayerData_ResetForFlow();
-            this->state = CardBuy::STATE_EJECT;
+            this->state = CardRenew::STATE_EJECT;
             card_eject_init();
             this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
         }
@@ -76,7 +76,7 @@ inline void CardBuy::TickChoice() {
                 SetInput(1);
             }
         } else {
-            this->state = CardBuy::STATE_CREATE;
+            this->state = CardRenew::STATE_CREATE;
             this->timeLeft = -1.0f;
             card_save_trigger(1);
             this->msg.p->SetLayout(FLOWMSG_RENEWED);
@@ -86,7 +86,7 @@ inline void CardBuy::TickChoice() {
     }
 }
 
-inline void CardBuy::TickCreate() {
+inline void CardRenew::TickCreate() {
     if (CardSave_Tick() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_ERR_WRITE:
@@ -112,7 +112,7 @@ inline void CardBuy::TickCreate() {
             DebugPrintf("flow_card_renew - create - ERR_NOTHING\n");
             Finish();
             CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_RENEW);
-            this->state = CardBuy::STATE_CLOSE;
+            this->state = CardRenew::STATE_CLOSE;
             break;
         }
     } else if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
@@ -128,7 +128,7 @@ inline void CardBuy::TickCreate() {
     }
 }
 
-inline void CardBuy::TickRewrite() {
+inline void CardRenew::TickRewrite() {
     switch (card_rw_get_substate()) {
     case CARDCMD_WRITE:
     case CARDCMD_PRINT:
@@ -155,18 +155,18 @@ inline void CardBuy::TickRewrite() {
         if (!RWError()) {
             PlayerData_ResetForFlow();
             Finish();
-            this->state = CardBuy::STATE_CLOSE;
+            this->state = CardRenew::STATE_CLOSE;
         }
     }
 }
 
-inline void CardBuy::Finish() {
+inline void CardRenew::Finish() {
     ChoicePanel_Close(this->panel.p);
     this->msg.p->Close();
     FlowGuide_Close();
 }
 
-inline void CardBuy::TickEject() {
+inline void CardRenew::TickEject() {
     if (card_eject_state_machine() == 1) {
         switch (Sci2Card_GetPrintErrorCode()) {
         case CARDRW_ERR_PRINTER:
@@ -188,62 +188,62 @@ inline void CardBuy::TickEject() {
         case CARDRW_OK:
             DebugPrintf("flow_card_renew - eject - ERR_NOTHING\n");
             Finish();
-            this->state = CardBuy::STATE_CLOSE;
+            this->state = CardRenew::STATE_CLOSE;
             break;
         }
     }
 }
 
-inline void CardBuy::Update() {
+inline void CardRenew::Update() {
     switch (this->state) {
-    case CardBuy::STATE_OPEN:
+    case CardRenew::STATE_OPEN:
         if (this->panel->IsOpen() == 1) {
-            this->state = CardBuy::STATE_CHOICE;
+            this->state = CardRenew::STATE_CHOICE;
             SetRumbleOutput(0, 1);
         }
         break;
-    case CardBuy::STATE_CHOICE:
+    case CardRenew::STATE_CHOICE:
         TickChoice();
         break;
-    case CardBuy::STATE_CREATE:
+    case CardRenew::STATE_CREATE:
         TickCreate();
         break;
-    case CardBuy::STATE_REWRITE:
+    case CardRenew::STATE_REWRITE:
         TickRewrite();
         break;
-    case CardBuy::STATE_EJECT:
+    case CardRenew::STATE_EJECT:
         TickEject();
         break;
-    case CardBuy::STATE_CLOSE:
+    case CardRenew::STATE_CLOSE:
         if (this->noticeOnly != 0 || (this->credit->done != 0 && this->panel->state == 6)) {
             if (this->msg->state == 0) {
-                this->state = CardBuy::STATE_DONE;
+                this->state = CardRenew::STATE_DONE;
             }
         }
         break;
-    case CardBuy::STATE_DONE:
+    case CardRenew::STATE_DONE:
         break;
-    case CardBuy::STATE_NOTICE:
+    case CardRenew::STATE_NOTICE:
         if (this->msg->state == 0) {
             PlayerData_ResetForFlow();
             this->msg->autoClose = 0;
             if (this->rewrite == 1) {
-                this->state = CardBuy::STATE_REWRITE;
+                this->state = CardRenew::STATE_REWRITE;
                 card_rw_kick_state_machine();
             } else {
-                this->state = CardBuy::STATE_EJECT;
+                this->state = CardRenew::STATE_EJECT;
                 card_eject_init();
                 this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
             }
         }
         break;
-    case CardBuy::STATE_ERROR:
+    case CardRenew::STATE_ERROR:
         g_flowHintFade = -1;
         return;
     }
     this->msg.p->Update(GetInput()->held == 1);
     if (this->noticeOnly == 0) {
-        if (this->state != CardBuy::STATE_CHOICE) {
+        if (this->state != CardRenew::STATE_CHOICE) {
             ChoicePanel_Update(this->panel.p, 0, 0);
         }
         this->credit.p->Update();
@@ -251,14 +251,14 @@ inline void CardBuy::Update() {
     FlowTimer_Set(this->timeLeft);
 }
 
-inline CardBuy::~CardBuy() {
+inline CardRenew::~CardRenew() {
     FlowGuide_Close();
     FlowTimer_Set(-1.0f);
     SetInput(0);
 }
 
-inline void CardBuy::Draw() {
-    if (this->state == CardBuy::STATE_ERROR) {
+inline void CardRenew::Draw() {
+    if (this->state == CardRenew::STATE_ERROR) {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
         if (this->noticeOnly == 0) {
@@ -269,4 +269,4 @@ inline void CardBuy::Draw() {
     }
 }
 
-#endif /* GAME_FLOWCARD_CARD_BUY_HPP */
+#endif /* GAME_FLOWCARD_CARD_RENEW_HPP */

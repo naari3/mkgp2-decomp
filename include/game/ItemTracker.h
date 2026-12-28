@@ -11,14 +11,14 @@ struct KartDriver;
 
 extern "C" {
 
-unsigned char ItemObject_GetWorkByte(struct ItemObject *itemObj, int idx);
-void ItemObject_SetLaunch(struct ItemObject *item, int value);
-void ItemObject_SetHomingTarget(struct ItemObject *obj, struct KartDriver *target);
-void ItemObject_SetDirection(struct ItemObject *obj, Vec v);
-void ItemTracker_AcquireLock(struct ItemObject *self);
-struct KartDriver *ItemTracker_GetTargetKart(struct ItemObject *self);
-void ItemTracker_ReleaseLock(struct ItemObject *self);
-void ItemTracker_SetTrackPhase(struct ItemObject *self, int phase);
+unsigned char ItemObject_GetWorkByte(ItemObject *itemObj, int idx);
+void ItemObject_SetLaunch(ItemObject *item, int value);
+void ItemObject_SetHomingTarget(ItemObject *obj, KartDriver *target);
+void ItemObject_SetDirection(ItemObject *obj, Vec v);
+void ItemTracker_AcquireLock(ItemObject *self);
+KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
+void ItemTracker_ReleaseLock(ItemObject *self);
+void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 
 }
 

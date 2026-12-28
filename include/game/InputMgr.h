@@ -11,7 +11,7 @@ class clInputInterface;
 
 extern "C" {
 
-struct InputManager *GetInputManager();
+InputManager *GetInputManager();
 
 void InputMgr_Init();
 void InputMgr_Shutdown();

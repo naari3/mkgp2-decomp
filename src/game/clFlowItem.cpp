@@ -850,9 +850,6 @@ ItemSelectState::~ItemSelectState() {
 void ItemSelectState::Update() {
     int row;
     int i;
-    int k;
-    int m;
-    int q;
     if (doneFlag == 1) return;
     clMenuInput *input = GetInput();
     PlayerData *playerData = &g_playerData;
@@ -950,15 +947,13 @@ void ItemSelectState::Update() {
         groups[7]->sprite->y = 30.0f * refill->row + 245.0f;
     }
     SpriteHandle_SetPos(sprites[3], 320.0f, choiceY[refill->row]);
-    /* the sprite-advance loops were written out here: separate counters
-       declared last (k, m, q) give the target's saved-register order */
-    for (k = 0; k < 9; ++k) {
-        if (groups[k]) groups[k]->sprite->AdvanceAnim(0.0165f);
+    for (int i = 0; i < 9; ++i) {
+        if (groups[i]) groups[i]->sprite->AdvanceAnim(0.0165f);
     }
-    for (m = 0; m < 66; ++m)
-        SpriteHandle_RecomputeCull(itemSprites[m]);
-    for (q = 0; q < 5; ++q)
-        SpriteHandle_RecomputeCull(sprites[q]);
+    for (int i = 0; i < 66; ++i)
+        SpriteHandle_RecomputeCull(itemSprites[i]);
+    for (int i = 0; i < 5; ++i)
+        SpriteHandle_RecomputeCull(sprites[i]);
 }
 static inline void RefillChoice_InitTexts(RefillChoice *choice) {
     for (int i = 0; i < 4; ++i) {

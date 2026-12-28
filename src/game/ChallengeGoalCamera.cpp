@@ -15,7 +15,7 @@ extern "C" {
  * camera animation and loads its projection into GX. */
 
 
-void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4]) {
+void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4]) {
     Vec scissor;
     Vec proj;
     float m[3][4];

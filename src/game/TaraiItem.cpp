@@ -108,7 +108,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
                     SoundMgr_PlaySE_Positional(0x85, item->position, 0);
                 }
                 {
-                    DrawEffect *fx = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
+                    DrawEffect *fx = DrawEffect_SpawnDirect(Effect_BombRing_Update);
                     if (fx != 0) {
                         Vec3_Copy(&fx->pos, &item->position);
                         fx->scale = item->scale;

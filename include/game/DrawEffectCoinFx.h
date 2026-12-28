@@ -9,13 +9,13 @@ struct Vec;
 extern "C" {
 
 struct DrawEffect;
-void CoinJumpFx_SpawnSlots(struct DrawEffect *);
-void CoinJumpFx_UpdateParticleGrid(struct DrawEffect *fx, Vec pos, float scale, float alpha);
-void Effect_BindRes25_Init(struct DrawEffect *); /* the definition's own type */
-void Effect_BindRes25_FollowItem(struct DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_DustScatter_Update(struct DrawEffect *);
-void Effect_TwoChild_Res3C_3D_FollowItem(struct DrawEffect *fx, Vec pos, float size, float alpha);
-void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
+void CoinJumpFx_SpawnSlots(DrawEffect *);
+void CoinJumpFx_UpdateParticleGrid(DrawEffect *fx, Vec pos, float scale, float alpha);
+void Effect_RefreshStandby_Init(DrawEffect *); /* the definition's own type */
+void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha);
+void Effect_DustScatter_Update(DrawEffect *);
+void Effect_GuruSwirl_FollowItem(DrawEffect *fx, Vec pos, float size, float alpha);
+void Effect_GuruSwirl_Init(DrawEffect *);
 
 }
 
@@ -23,17 +23,17 @@ void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 
 extern "C" {
 
-void Effect_TwoChild_Res35_36_FollowItem(struct DrawEffect *effect, float matrix[4][4], float alpha);
-void Effect_BindRes31or34_FollowItem(struct DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_BindRes31or34_Init(struct DrawEffect *effect);
-void Effect_BossGaraga_FollowItem(struct DrawEffect *effect, float matrix[4][4], float phase);
-void Effect_FourSpark_Res65_68_Update(struct DrawEffect *effect);
-void Effect_KartTrailRes3A_Update(struct DrawEffect *effect);
-void Effect_BossGaraga_Update(struct DrawEffect *effect);
-void Effect_SparkSprayCompound_Init(struct DrawEffect *effect);
-void Effect_SpinBurst_Update(struct DrawEffect *effect);
-void Effect_SparkSprayCompound_FollowItem(struct DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_TwoChild_Res35_36_Init(struct DrawEffect *effect);
+void Effect_UsoAlarmLights_FollowItem(DrawEffect *effect, float matrix[4][4], float alpha);
+void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha);
+void Effect_ShieldSphere_Init(DrawEffect *effect);
+void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float phase);
+void Effect_PookaBalloon_Update(DrawEffect *effect);
+void Effect_KlaxonWave_Update(DrawEffect *effect);
+void Effect_BossGaraga_Update(DrawEffect *effect);
+void Effect_SparkSprayCompound_Init(DrawEffect *effect);
+void Effect_SpinBurst_Update(DrawEffect *effect);
+void Effect_SparkSprayCompound_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha);
+void Effect_UsoAlarmLights_Init(DrawEffect *effect);
 
 }
 

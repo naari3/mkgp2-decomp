@@ -300,7 +300,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     }
 }
 
-extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, struct ItemObject *owner)
+extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 {
     Vec pos;
     DrawEffect *e;

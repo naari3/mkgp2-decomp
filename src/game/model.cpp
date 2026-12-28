@@ -59,8 +59,8 @@ extern "C" void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b,
     }
 }
 
-extern "C" void clModelM_Construct(AnimRow *row, struct HSD_JObj **outModel, struct HSD_JObj **outJObj) {
-    struct HSD_JObj *jobj;
+extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
+    HSD_JObj *jobj;
     void *heap;
     char *model;
     char *saved;
@@ -78,7 +78,7 @@ extern "C" void clModelM_Construct(AnimRow *row, struct HSD_JObj **outModel, str
     HSD_MObjSetDefaultClass(heap);
     g_mobjLoadOwner = saved;
     *outJObj = jobj;
-    *outModel = (struct HSD_JObj *)model;
+    *outModel = (HSD_JObj *)model;
 }
 
 void MObj1_ClassInit() {

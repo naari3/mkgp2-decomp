@@ -41,7 +41,7 @@ Vec g_cullViewCenter;
 
 struct HSD_JObj;
 struct HSD_PObj;
-unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 
 }
@@ -290,11 +290,11 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
     Vec v[4];
 
     if (root) {
-        HSD_JObj *jobj = root;
+        HSD_JObj *jobj;
         int depth = 0;
         HSD_JObj *next;
 
-        while (jobj) {
+        for (jobj = root; jobj; jobj = next) {
             for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
                 for (HSD_PObj *pobj = DObjPObj(dobj); pobj; pobj = PObjNext(pobj)) {
                     if (DList_GetWorldQuad(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
@@ -313,7 +313,7 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
             }
             if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && (next = HSD_JObjGetChild(jobj))) {
                 depth++;
-                goto advance;
+                continue;
             }
             if (depth <= 0 || !(next = HSD_JObjGetNext(jobj))) {
                 do {
@@ -328,8 +328,6 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
                     break;
                 }
             }
-        advance:
-            jobj = next;
         }
     }
 }

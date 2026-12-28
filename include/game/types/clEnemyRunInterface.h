@@ -11,6 +11,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 }
 #include "game/types/PathFollower.h"
 #include "game/types/Vec.h"
+#include "game/types/CollisionObject.h"
 
 struct KartDriver;
 struct TornadoEffect;
@@ -42,7 +43,7 @@ public:
     int collisionTimer,itemHitMode,transitTimer;
     Vec3c push,collision;
     EnemyRunMatrix world;
-    void *collidedObject;        /* 0x124: set by clEnemyRunInterface::SetCollidedObject */
+    CollisionObject *collidedObject; /* 0x124: the kart collision shape that hit this kart */
     KartDriver *collidedKart;    /* 0x128: driver of the kart hit this frame */
     Vec3c vector12C;
     unsigned char wallHit;       /* 0x138 */
@@ -74,14 +75,14 @@ public:
     void AddYaw(float v);
     void SetYaw(float v);
     void SetMatrixYaw(float v);
-    void SetCollidedObject(void *obj);
+    void SetCollidedObject(CollisionObject *obj);
     void SetAvoidance(unsigned char v);
     void SetItemHitMode(unsigned char flag);
     void SetScale(float v);
     void AddPush(const float *v);
     void SetWarped(unsigned char v);
     int IsColliding();
-    void *GetCollidedObject();
+    CollisionObject *GetCollidedObject();
     KartDriver *GetCollidedKart();
     float GetHeading();
     float GetYaw();
