@@ -266,7 +266,7 @@ void GXChannel_PushChannelColors(TECnst *clist) {
 }
 }
 
-extern "C" void HSD_ClearVtxDesc(void);
+extern "C" void HSD_ClearVtxDesc();
 /* ==== GXChannel::Unbind ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */

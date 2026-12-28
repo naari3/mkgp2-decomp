@@ -22,7 +22,7 @@ struct ItemObject;
 /* The functions, written last first: with -inline deferred the compiler emits
  * them in reverse order, and inlines the ones defined further down. */
 
-void ItemTable_PopulateAliasedSlots(void) {
+void ItemTable_PopulateAliasedSlots() {
     int id;
 
     for (id = 0x9F; id < 0x115; id++) {

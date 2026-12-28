@@ -19,14 +19,14 @@ void InputManager::TickAndDispatch() {
 /* Native C++ ownership for the input manager and its virtual input object. */
 extern "C" {
 InputManager *g_inputManager;
-InputManager *GetInputManager(void) {
+InputManager *GetInputManager() {
     return g_inputManager;
 }
-void InputMgr_Shutdown(void) {
+void InputMgr_Shutdown() {
     delete g_inputManager;
     g_inputManager = 0;
 }
-void InputMgr_Init(void) {
+void InputMgr_Init() {
     if (!g_inputManager) {
         g_inputManager = new InputManager;
     }

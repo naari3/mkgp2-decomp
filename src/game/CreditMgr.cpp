@@ -128,11 +128,11 @@ int CreditMgr_GetPlayState(int slot) {
     return state;
 }
 
-bool CreditMgr_AcceptorIsAbsent(void) {
+bool CreditMgr_AcceptorIsAbsent() {
     return AmCoin_GetCreditString(0) == 0;
 }
 
-int CreditMgr_PollAcceptor(void) {
+int CreditMgr_PollAcceptor() {
     return AmCoin_GetCreditString(0);
 }
 

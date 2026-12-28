@@ -74,18 +74,18 @@ extern "C" void *TCPConn_AllocTxBuffer(int *out_size)
     return 0;
 }
 
-unsigned int GlobalTimer_IsRunning(void) {
+unsigned int GlobalTimer_IsRunning() {
     return g_globalTimer > 0;
 }
 
-void Timer_Decrement(void) {
+void Timer_Decrement() {
     if (g_globalTimer <= 0) {
         return;
     }
     g_globalTimer = g_globalTimer - 1;
 }
 
-void FreeMediaBuffers(void) {
+void FreeMediaBuffers() {
     int i;
 
     for (i = 0; i < 6; i++) {
@@ -97,7 +97,7 @@ void FreeMediaBuffers(void) {
 
 /* Allocate the buffers and give every cabinet but this one an address range
  * of 0xE000, 0x1C000 apart. */
-void TCPConn_InitBuffers(void) {
+void TCPConn_InitBuffers() {
     int i;
     int addr;
     int skip;

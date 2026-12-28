@@ -212,7 +212,7 @@ unsigned char InputCmd::GetDetectedFlag() {
     return this->detected;
 }
 
-int InputCmd_GetJumpMode(void) {
+int InputCmd_GetJumpMode() {
     return s_jumpMode;
 }
 

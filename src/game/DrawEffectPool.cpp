@@ -91,7 +91,7 @@ DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback) {
 
 /* Frustum-cull each live entry, advance its VfxSlot animation and run its
  * draw hook. */
-static inline void TickDrawEffectPool(void) {
+static inline void TickDrawEffectPool() {
     Vec view;
     int i;
 
@@ -119,7 +119,7 @@ static inline void TickDrawEffectPool(void) {
 }
 
 /* Timed into profiler slot 26. */
-void DrawEffect_TickAndCull(void) {
+void DrawEffect_TickAndCull() {
     ScopedTimer timer(26);
     TickDrawEffectPool();
 }
@@ -179,7 +179,7 @@ extern "C" void VfxSlotMgr_Update(Vec position,Vec target) {
 }
 
 /* Pool start-up: every slot free, a new model manager. */
-extern "C" void VfxSlotMgr_Init(void) {
+extern "C" void VfxSlotMgr_Init() {
     int i;
 
     for (i = 0; i < 0x200; i++) {

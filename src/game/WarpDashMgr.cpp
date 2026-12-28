@@ -236,7 +236,7 @@ static inline float WarpAutoRun_cosf(float x) {
 }
 
 /* --- forward decls --- */
-void WarpDashMgr_Cleanup(void);
+void WarpDashMgr_Cleanup();
 
 } /* extern "C" */
 struct WarpVec {
@@ -346,7 +346,7 @@ extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed) {
 
 inline WarpDashMgr::~WarpDashMgr() {}
 
-extern "C" void WarpDashMgr_Cleanup(void) {
+extern "C" void WarpDashMgr_Cleanup() {
     for (int i = 0; i < 2; i++) {
         delete g_warpDashMgrs[i];
         g_warpDashMgrs[i] = 0;

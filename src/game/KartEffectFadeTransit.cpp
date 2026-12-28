@@ -58,7 +58,7 @@ static inline void kart_set_level(KartMovement *kart, int level, float minTimer)
     }
 }
 
-static inline struct clScreenEffect *camera_effect(void) {
+static inline struct clScreenEffect *camera_effect() {
     struct clScreenEffect *mgr = teSingleton<clScreenEffect>::ms_instance;
 
     if (mgr == 0) {

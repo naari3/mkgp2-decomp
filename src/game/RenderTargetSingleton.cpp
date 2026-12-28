@@ -65,7 +65,7 @@ int RenderTargetHolder::Apply() {
     return 1;
 }
 
-RenderTargetHolder *PreviewLight_Get(void) {
+RenderTargetHolder *PreviewLight_Get() {
     return g_previewLight;
 }
 
@@ -78,7 +78,7 @@ inline void RenderTargetHolder::Free() {
     }
 }
 
-void PreviewLight_Release(void) {
+void PreviewLight_Release() {
     if (g_previewLightRefCount != 0) {
         if (--g_previewLightRefCount == 0) {
             g_previewLight->Free();
@@ -93,7 +93,7 @@ inline RenderTargetHolder::RenderTargetHolder() {
     rt = HSD_LObjLoadDesc(&g_renderTargetLightDesc);
 }
 
-extern "C" int PreviewLight_Acquire(void) {
+extern "C" int PreviewLight_Acquire() {
     if (g_previewLightRefCount == 0) {
         RenderTargetHolder *h = new RenderTargetHolder;
         g_previewLight = h;

@@ -448,7 +448,7 @@ const float *g_miniGameCourseData[8][3][2] = {
  * emits the card-valid table before the card-invalid table.
  */
 
-static inline int course_index(void) {
+static inline int course_index() {
     int course = g_cupId;
     if (course >= 9) {
         course -= 9;
@@ -458,7 +458,7 @@ static inline int course_index(void) {
     return course;
 }
 
-static inline int round_half(void) {
+static inline int round_half() {
     return g_roundIndex > 3 ? 1 : 0;
 }
 }
@@ -466,7 +466,7 @@ static inline int round_half(void) {
 /* clCGame: the mini-game base class (coin challenges, rival run, ...). Its
  * destructor is the key function; Update and Draw are empty. */
 
-static inline int CupIndex(void) {
+static inline int CupIndex() {
     int cup = g_cupId;
     if (cup >= CUP_MR_CHALLENGE) {
         cup -= CUP_MR_CHALLENGE;
@@ -483,7 +483,7 @@ void clCGame::Draw() {}
 
 int clCGame::Update() {}
 
-extern "C" int MiniGame_GetTimerValue(void) {
+extern "C" int MiniGame_GetTimerValue() {
     int cup = CupIndex();
     int ura = IsUraCourseFromSubMode();
     int cc = g_ccClass;
@@ -498,7 +498,7 @@ extern "C" int MiniGame_GetTimerValue(void) {
 
 /* The distance the jump-distance game (clCGameDN) must reach; the table
  * lookup is gone in this build, so it is always 0. */
-extern "C" int MiniGame_GetTargetDistance(void) {
+extern "C" int MiniGame_GetTargetDistance() {
     int cup = CupIndex();
     if (cup < 0 || IsUraCourseFromSubMode() < 0) {
         return 0;
@@ -506,11 +506,11 @@ extern "C" int MiniGame_GetTargetDistance(void) {
     return 0;
 }
 
-extern "C" int IsUraCourseFromSubMode(void) {
+extern "C" int IsUraCourseFromSubMode() {
     return g_roundIndex > 3 ? 1 : 0;
 }
 
-struct clJobRunner *MiniGame_CreateByCupId(void) {
+struct clJobRunner *MiniGame_CreateByCupId() {
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
 
@@ -543,7 +543,7 @@ clCGame::~clCGame() {
 }
 
 extern "C" {
-const float *MiniGame_GetCourseData(void) {
+const float *MiniGame_GetCourseData() {
     int course = course_index();
     int half = round_half();
     int cc = g_ccClass;
@@ -558,7 +558,7 @@ const float *MiniGame_GetCourseData(void) {
     }
 }
 
-union CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
+union CoinTable *NokoNokoChallenge_GetCoinDivisor() {
     int course = course_index();
     int half = round_half();
     int cc = g_ccClass;

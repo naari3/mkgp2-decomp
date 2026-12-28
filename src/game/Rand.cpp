@@ -1,4 +1,4 @@
-extern "C" int rand(void);
+extern "C" int rand();
 extern "C" void srand(unsigned int seed);
 #include "game/Rand.h"
 #include "game/Debug.h"
@@ -6,7 +6,7 @@ extern "C" void srand(unsigned int seed);
 /* Rand_SetSeedDebug reseeds only while this is set (.sdata). */
 unsigned char g_randSeedDebugEnable = 1;
 
-int Rand15(void) {
+int Rand15() {
     return rand();
 }
 
@@ -39,6 +39,6 @@ int ReplayRandCursor_Advance(void *items, int count, int unused) {
     return result;
 }
 
-void ReplayRandCursor_Reset(void) {
+void ReplayRandCursor_Reset() {
     g_replayRandCursor = 0;
 }

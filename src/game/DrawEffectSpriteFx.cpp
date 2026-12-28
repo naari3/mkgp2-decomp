@@ -148,7 +148,7 @@ extern "C" void HSD_StateSetCullMode(GXCullMode mode);
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
  * sent direct. 0 when there is no current camera. */
-static inline unsigned char SpriteFx_SetupGX(void) {
+static inline unsigned char SpriteFx_SetupGX() {
     struct HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj == 0) {
         return 0;

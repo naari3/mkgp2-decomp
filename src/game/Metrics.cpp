@@ -20,7 +20,7 @@ static const char *const s_metricNames[METRIC_SLOT_COUNT] = {
 
 extern "C" {
 
-void MetricsTable_ResetAll(void) {
+void MetricsTable_ResetAll() {
     for (int i = 0; i < METRIC_SLOT_COUNT; i++) {
         g_metricsTable[i].value = 0.0f;
     }

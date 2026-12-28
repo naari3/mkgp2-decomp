@@ -161,7 +161,7 @@ static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
     }
     return 0;
 }
-static inline void ClearLights(void) {
+static inline void ClearLights() {
     if (g_backupData.itemButtonBlue == 1) {
         StrPcb_GetInstance()->ClearStatusBits(4);
     }
@@ -169,7 +169,7 @@ static inline void ClearLights(void) {
         StrPcb_GetInstance()->ClearStatusBits(8);
     }
 }
-static inline void SetLights(void) {
+static inline void SetLights() {
     if (g_backupData.itemButtonBlue == 1) {
         StrPcb_GetInstance()->SetStatusBits(4, 0);
     }

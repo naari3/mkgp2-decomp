@@ -255,7 +255,7 @@ extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
     return 1;
 }
 
-extern "C" void Occluder_FreeAll(void)
+extern "C" void Occluder_FreeAll()
 {
     Occluder *p = g_occluders;
     while (p) {

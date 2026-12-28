@@ -40,7 +40,7 @@ clAttract::~clAttract() {
     }
 }
 
-extern "C" struct clJobRunner *clAttract_Create(void) {
+extern "C" struct clJobRunner *clAttract_Create() {
     return new clAttract;
 }
 

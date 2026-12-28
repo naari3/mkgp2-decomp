@@ -86,7 +86,7 @@ unsigned char CamView::Begin() {
     return 1;
 }
 
-CamView *OrthoCam_GetView(void) {
+CamView *OrthoCam_GetView() {
     return g_orthoCamView;
 }
 
@@ -100,7 +100,7 @@ inline void CamView::Free() {
     }
 }
 
-void OrthoCam_Release(void) {
+void OrthoCam_Release() {
     if (g_orthoCamRefCount != 0) {
         if (--g_orthoCamRefCount == 0) {
             g_orthoCamView->Free();
@@ -131,7 +131,7 @@ inline CamView::CamView() {
     }
 }
 
-extern "C" int OrthoCam_Acquire(void) {
+extern "C" int OrthoCam_Acquire() {
     if (g_orthoCamRefCount == 0) {
         CamView *v = new CamView;
         g_orthoCamView = v;

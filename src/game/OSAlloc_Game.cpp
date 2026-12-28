@@ -309,7 +309,7 @@ void MemoryHeap_GetStats(int heap, long *total, long *largest, long *count)
     *count = n;
 }
 
-unsigned int TEXPalette_GetTotalLoadedSize(void)
+unsigned int TEXPalette_GetTotalLoadedSize()
 {
     return g_texPaletteTotalLoadedSize;
 }

@@ -148,7 +148,7 @@ static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
  * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
 #pragma exceptions on
 /* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
-float Tach_GetDigitSpeed(void) {
+float Tach_GetDigitSpeed() {
     float half = 0.5f;
     if (g_tachUnit == 1) {
         return g_tachometer_displaySpeed * half;
@@ -156,7 +156,7 @@ float Tach_GetDigitSpeed(void) {
     return g_tachometer_displaySpeed / 1.6f * half;
 }
 /* The needle and the dial. */
-void Tach_PlaceFrame(void) {
+void Tach_PlaceFrame() {
     SpriteHandle_SetPos(g_tachSprites[0], 612.0f + g_tachometer_offsetX - g_tachometer_slideX,
                         443.0f + g_tachometer_offsetY);
     SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
@@ -223,7 +223,7 @@ static inline int Tach_GlyphRes(int glyph) {
 }
 
 #pragma exceptions on
-int Tachometer_RenderDigits(void) {
+int Tachometer_RenderDigits() {
     int speed;
     int i;
     float y1;
@@ -267,7 +267,7 @@ int Tachometer_RenderDigits(void) {
 }
 
 /* 0x800AB6BC size:0xC0 */
-int Tachometer_Destroy(void) {
+int Tachometer_Destroy() {
     int i;
     if (!g_tachometer_isInitialized) {
         return 0;
@@ -288,7 +288,7 @@ int Tachometer_Destroy(void) {
  * its destroy-local actions. */
 
 #pragma exceptions on
-extern "C" int Tachometer_Init(void)
+extern "C" int Tachometer_Init()
 {
     int i;
     int *needle;

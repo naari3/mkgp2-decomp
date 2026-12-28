@@ -55,7 +55,7 @@ HSD_DObj *DObj_GetNext(HSD_DObj *self) {
     return 0;
 }
 
-unsigned int clRom_GetPeakCount(void) {
+unsigned int clRom_GetPeakCount() {
     return g_romActiveCountPeak;
 }
 }
@@ -121,7 +121,7 @@ extern "C" void *DVDFile_LoadSync(const char *path) {
     return buf;
 }
 
-extern "C" void clRom_DumpListOverlay(void)
+extern "C" void clRom_DumpListOverlay()
 {
     int index = 0;
     clRom *node = g_romListHead;
@@ -137,7 +137,7 @@ extern "C" void SetResourceLoadingFlag(unsigned char flag) {
     g_resourceLoadingFlag = flag;
 }
 
-extern "C" int clRom_PurgeAll(void)
+extern "C" int clRom_PurgeAll()
 {
     int count = 0;
     clRom* cursor = g_romListHead;
@@ -201,7 +201,7 @@ void clRom::TakeArchiveData() {
     this->archive = data;
 }
 
-static inline clPlaneHitManager *clPlaneHitManager_Get(void) {
+static inline clPlaneHitManager *clPlaneHitManager_Get() {
     clPlaneHitManager *m = teSingleton<clPlaneHitManager>::ms_instance;
     if (m == 0) {
         return 0;
@@ -209,7 +209,7 @@ static inline clPlaneHitManager *clPlaneHitManager_Get(void) {
     return m;
 }
 
-extern "C" int Collision_RegisterSpecialFaces(void)
+extern "C" int Collision_RegisterSpecialFaces()
 {
     clPlaneHitManager *mesh;
     TerrainGrid *cd;

@@ -90,7 +90,7 @@ extern "C" int ShadowAreaMgr_GetOrCreate(void *archive)
     return 1;
 }
 
-extern "C" int ShadowAreaMgr_Destroy(void)
+extern "C" int ShadowAreaMgr_Destroy()
 {
     delete teSingleton<clShadowManager>::ms_instance;
     teSingleton<clShadowManager>::ms_instance = 0;

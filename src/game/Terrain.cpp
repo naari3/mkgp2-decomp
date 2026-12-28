@@ -303,7 +303,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
     return 0;
 }
 
-static inline struct clPlaneHitManager *clPlaneHitManager_Get(void) {
+static inline struct clPlaneHitManager *clPlaneHitManager_Get() {
     struct clPlaneHitManager *m = teSingleton<clPlaneHitManager>::ms_instance;
     if (m == 0) {
         return 0;

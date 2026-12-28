@@ -50,12 +50,12 @@ int g_coinSparkDelay;
 int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
-void CoinSystem_RespawnWaitingCoins(void);
-void CoinRows_CollectAll(void);
-void CoinRows_Draw(void);
+void CoinSystem_RespawnWaitingCoins();
+void CoinRows_CollectAll();
+void CoinRows_Draw();
 }
 
-extern "C" void CoinSystem_RespawnWaitingCoins(void)
+extern "C" void CoinSystem_RespawnWaitingCoins()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT) {
@@ -70,7 +70,7 @@ extern "C" void CoinSystem_RespawnWaitingCoins(void)
     }
 }
 
-extern "C" void CoinRows_CollectAll(void)
+extern "C" void CoinRows_CollectAll()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
@@ -85,7 +85,7 @@ extern "C" void CoinRows_CollectAll(void)
     }
 }
 
-extern "C" void CoinRows_Draw(void)
+extern "C" void CoinRows_Draw()
 {
     Coin *o;
     int i;
@@ -177,7 +177,7 @@ extern "C" void CoinRows_Draw(void)
     }
 }
 
-extern "C" void CoinRows_DrawTimed(void)
+extern "C" void CoinRows_DrawTimed()
 {
     ScopedTimer t(0x25);
     CoinRows_Draw();
@@ -206,7 +206,7 @@ static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart) {
  * steps its state: waiting to respawn (at most one coin starts rising every
  * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
  * when collected, and the dropped coins' wait and fall. */
-void CoinSystem_UpdateAll(void) {
+void CoinSystem_UpdateAll() {
     float s;
     Vec d0;
     float range;
@@ -515,7 +515,7 @@ void CoinSystem_UpdateAll(void) {
 
 
 
-extern "C" void CoinSystem_TimedUpdate(void)
+extern "C" void CoinSystem_TimedUpdate()
 {
     ScopedTimer t(0x25);
     CoinSystem_UpdateAll();
@@ -577,7 +577,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
 
-extern "C" void CoinSystem_Shutdown(void)
+extern "C" void CoinSystem_Shutdown()
 {
     if (g_itemCoinModel) delete g_itemCoinModel;
     if (g_marioCoinModel) delete g_marioCoinModel;

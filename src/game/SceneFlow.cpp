@@ -24,7 +24,7 @@ void SceneFlow_SetCleanupTag(int tag) {
     g_sceneFlowCleanupTag = tag;
 }
 
-void SceneFlow_InitCleanupList(void) {
+void SceneFlow_InitCleanupList() {
     SceneCleanupNode *first = &g_sceneCleanupHead;
     SceneCleanupNode *last = &g_sceneCleanupTail;
 

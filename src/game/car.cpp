@@ -120,7 +120,7 @@ struct ItemStateBlock {
 
 class clRankLog;
 
-static inline clRankLog *rank_log(void) {
+static inline clRankLog *rank_log() {
     clRankLog *log = teSingleton<clRankLog>::ms_instance;
 
     if (log == 0) {
@@ -2684,7 +2684,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     return 1;
 }
 
-extern "C" void DebugOverlay_KartPhysicsForLocalPlayer(void) {
+extern "C" void DebugOverlay_KartPhysicsForLocalPlayer() {
     if (g_playerCarObject != 0) {
         g_playerCarObject->movement->DrawDebugOverlay();
     }

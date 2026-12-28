@@ -16,8 +16,8 @@ extern "C" {
 /* triforce/amjvs.h returns unsigned char from AmJvs_GetBaseStatus and
  * AmJvs_GetNodeCount and takes unsigned long channels; with the header the
  * code changes (12-27), so this unit keeps its own view. */
-int AmJvs_GetBaseStatus(void);
-int AmJvs_GetNodeCount(void);
+int AmJvs_GetBaseStatus();
+int AmJvs_GetNodeCount();
 int AmJvs_GetSwitchInfo(int node, unsigned char *players, unsigned char *width);
 int AmJvs_GetAnalogInfo(int node, unsigned char *channels, unsigned char *width);
 int AmJvs_GetCoinSlotCount(int node, unsigned char *counters);

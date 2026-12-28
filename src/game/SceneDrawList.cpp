@@ -86,7 +86,7 @@ extern "C" void SceneDrawList_Reset() {
 
 /* Set up the 32 transparent-draw slots (stride 0x14): each gets a
  * `new TDrawEntry`. */
-extern "C" void SceneDrawList_Init(void) {
+extern "C" void SceneDrawList_Init() {
     int i;
 
     if (g_transparentDrawActive == 1) {

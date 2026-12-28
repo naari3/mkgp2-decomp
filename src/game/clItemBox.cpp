@@ -52,7 +52,7 @@ HSD_JObj *g_itemBoxDebrisJoint;
 
 }
 
-void clItemBoxManager_LoadAssets(void) {
+void clItemBoxManager_LoadAssets() {
     if (g_itemBoxModel == 0) {
         g_itemBoxModel = new clNormal3D("item_box.dat", 1);
         g_itemBoxModel->HideJObj(g_itemBoxModel->ResolveJointByName("item_box_hahen_null1_joint"),
@@ -72,7 +72,7 @@ void clItemBoxManager_LoadAssets(void) {
     g_itemBoxDebrisChannel = new GXChannel(g_itemBoxDebrisJoint, HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
 }
 
-void clItemBoxManager_TeardownAssets(void) {
+void clItemBoxManager_TeardownAssets() {
     delete g_itemBoxChannelB;
     g_itemBoxChannelB = 0;
     delete g_itemBoxChannelA;
@@ -110,7 +110,7 @@ void clItemBoxManager_Bind(int index) {
     g_itemBoxBoundChannel = index;
 }
 
-void clItemBoxManager_UnbindCurrent(void) {
+void clItemBoxManager_UnbindCurrent() {
     switch (g_itemBoxBoundChannel) {
     case 0:
         g_itemBoxChannelA->Unbind();

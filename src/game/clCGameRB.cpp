@@ -1009,7 +1009,7 @@ static inline void RivalRun_SetLane(void *follower, int lane) {
     }
 }
 
-static inline float RivalRun_RandF(void) {
+static inline float RivalRun_RandF() {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 

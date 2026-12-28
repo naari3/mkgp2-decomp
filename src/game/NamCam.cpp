@@ -74,7 +74,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, 
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
-int NamCam_Init(void) {
+int NamCam_Init() {
     g_namCam = new NamCam;
     g_namCam->sock.family = 2;
     g_namCam->sock.port = 0x50;
@@ -91,7 +91,7 @@ int NamCam_Init(void) {
     return 1;
 }
 
-int NamCam_End(void) {
+int NamCam_End() {
     char *handle1;
     char *handle2;
     unsigned char ok;
@@ -130,7 +130,7 @@ int NamCam_End(void) {
     return 1;
 }
 
-extern "C" int NamCam_PollEnd(void)
+extern "C" int NamCam_PollEnd()
 {
     char *handle;
 
