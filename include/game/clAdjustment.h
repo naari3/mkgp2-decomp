@@ -4,7 +4,7 @@
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern "C" {
-extern void *resourceIds[];
+extern void *g_adjustPatternRes[];
 }
 
 #endif /* GAME_CLADJUSTMENT_H */

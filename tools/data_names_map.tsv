@@ -8324,3 +8324,4 @@ g_cardTaskStateNames	g_bootCheckStateNames
 g_cardPrintErrorCode	g_cardJobResult
 g_renderTargetLightDesc	g_previewLightAmbientDesc
 g_raceRenderTarget	g_raceLight
+resourceIds	g_adjustPatternRes
