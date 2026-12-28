@@ -54,7 +54,7 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include "game/clGame.h"
 #include "game/types/clGame.h"
 #include "game/TCPConn.h"
-void *DVDGetFSTLocation(); /* with dolphin/dvd.h the code changes */
+#include "dolphin/dvd.h"
 #include "triforce/acsocket.h"
 #include "triforce/amsrv.h"
 unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h form) the caller changes */
