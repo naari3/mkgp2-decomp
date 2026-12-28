@@ -2655,7 +2655,7 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
     if (g_goalFanfareTriggered) {
         return 1;
     }
-    if (target->itemBus->mask & 0x0080000000000000ULL) {
+    if (target->itemBus->mask & ITEMFX_UNHITTABLE) {
         g_voiceCallState = VOICECALL_NONE;
         return 1;
     }
@@ -5178,10 +5178,10 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(other->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(other->itemBus, ITEMFX_REIKONKA)) {
         return -1.0f;
     }
-    if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
         return -1.0f;
     }
     m = self->GetKartRootMtx();
@@ -5225,10 +5225,10 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(other->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(other->itemBus, ITEMFX_REIKONKA)) {
         return -1.0f;
     }
-    if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
         return -1.0f;
     }
     m = self->GetKartRootMtx();
