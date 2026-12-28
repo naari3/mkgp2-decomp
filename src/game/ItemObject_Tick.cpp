@@ -96,7 +96,7 @@ HandheldPose g_handheldItemPoses[10] = {
     { 0, { 0 }, 0.4f, { 0.0f, 4.0f, 0.0f }, { 0.0f, -50.0f, 0.0f } },
     { 0, { 0 }, 0.8f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
 };
-EffectAnchor g_effectAnchorsKind0C[10] = {
+EffectAnchor g_foodEffectAnchors[10] = {
     { 1.0f, 2.0f },
     { 3.0f, 4.5f },
     { 0.0f, 1.5f },
@@ -108,7 +108,7 @@ EffectAnchor g_effectAnchorsKind0C[10] = {
     { 3.0f, 7.0f },
     { 3.0f, 2.0f }
 };
-HandheldPose g_handheldPosesKind1E[6] = {
+HandheldPose g_kartGearPoses[6] = {
     { 0, { 0 }, 1.0f, { 0.0f, 2.0f, 0.0f }, { 20.0f, 125.0f, 0.0f } },
     { 0, { 0 }, 0.9f, { 0.0f, 3.5f, 0.0f }, { 20.0f, 150.0f, 0.0f } },
     { 0, { 0 }, 0.5f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
@@ -116,7 +116,7 @@ HandheldPose g_handheldPosesKind1E[6] = {
     { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
     { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } }
 };
-HandheldPose g_handheldPosesKind24[6] = {
+HandheldPose g_powerupPoses[6] = {
     { 0, { 0 }, 0.9f, { 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
     { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
     { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
@@ -759,17 +759,17 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
         if (1.0f < self->sprite.alpha) {
             self->sprite.alpha = 1.0f;
         }
-        Vec3_Copy(&ofs, &g_handheldPosesKind24[self->variant].ofs);
-        rot.x = 0.017453289f * g_handheldPosesKind24[self->variant].rot.x;
-        rot.y = 0.017453289f * g_handheldPosesKind24[self->variant].rot.y;
-        rot.z = 0.017453289f * g_handheldPosesKind24[self->variant].rot.z;
+        Vec3_Copy(&ofs, &g_powerupPoses[self->variant].ofs);
+        rot.x = 0.017453289f * g_powerupPoses[self->variant].rot.x;
+        rot.y = 0.017453289f * g_powerupPoses[self->variant].rot.y;
+        rot.z = 0.017453289f * g_powerupPoses[self->variant].rot.z;
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
             sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
             rot.y = BuildOrientationFromYaw(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
-        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_handheldPosesKind24[self->variant].scale);
+        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case 1:
@@ -971,15 +971,15 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    rot.x = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.x;
-    rot.y = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.y;
-    rot.z = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.z;
+    rot.x = 0.017453289f * g_kartGearPoses[self->variant].rot.x;
+    rot.y = 0.017453289f * g_kartGearPoses[self->variant].rot.y;
+    rot.z = 0.017453289f * g_kartGearPoses[self->variant].rot.z;
     if (self->kind == ITEM_REIKONKA) {
         w->u14.spin = BuildOrientationFromYaw(0.087266445f + w->u14.spin);
         rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
     }
-    Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0,
-                                   g_handheldPosesKind1E[self->variant].scale);
+    Item_RenderHandheldByCharacter(self, g_kartGearPoses[self->variant].ofs, rot, 0,
+                                   g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
@@ -1381,12 +1381,12 @@ void ItemObject_Tick_Food(ItemObject *self) {
         JointByName_GetWorldPosition(&v, &self->sprite, "item_center_joint");
         break;
     default:
-        Vec3_Set(&v, 0.0f, g_effectAnchorsKind0C[self->variant].y, 0.0f);
+        Vec3_Set(&v, 0.0f, g_foodEffectAnchors[self->variant].y, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&v, m, v);
         break;
     }
-    k = self->scale * g_effectAnchorsKind0C[self->variant].scale;
+    k = self->scale * g_foodEffectAnchors[self->variant].scale;
     switch (self->kind) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
