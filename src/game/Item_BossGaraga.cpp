@@ -283,7 +283,11 @@ static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
     return result;
 }
 
-/* The sub steps of the capture (0 is ITEM_STEP_SETUP). */
+/* The capture's step after ITEM_STEP_RUN, and the sub steps of that one
+ * (0 is ITEM_STEP_SETUP). */
+enum GaragaCaptureStep {
+    GARAGA_KNOCKED_OFF = 2 /* ITEMFX_ITEM_STRUCK: falls away and fades */
+};
 enum GaragaCaptureSubStep {
     GARAGA_RISE = 1, /* moves 25 above the kart until it spins */
     GARAGA_BEAM = 2, /* beams it while ITEMFX_SPIN lasts */
@@ -385,7 +389,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
                 Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
                 Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
                 Vec2_RotateY(&sub->vel, &sub->vel, Angle_Wrap(3.141592f + self->rotation.y));
-                self->step = 2;
+                self->step = GARAGA_KNOCKED_OFF;
                 self->subStep = 0;
                 return;
             }
@@ -407,7 +411,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         break;
-    case 2:
+    case GARAGA_KNOCKED_OFF:
         self->sprite.animated = 1;
         if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
