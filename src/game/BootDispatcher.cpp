@@ -3,6 +3,7 @@
  * bytes stand between the boot variables in .sbss, so they are this
  * file's), then ServiceButton_Handler, the camera and
  * BackupBuffer_InitAsTexture. */
+#include "game/InputButtons.h"
 #include "game/BootDispatcher.h"
 #include <dolphin/os.h>
 #include "game/GameIds.h"
@@ -496,8 +497,8 @@ extern "C" unsigned char ServiceButton_Handler() {
     if (g_serviceMenuOpen==1) return 0;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !card->IsIdleOrExhausted()) return 0;
-    if (GetInputManager()->GetPlayer(0)->IsHeld(0x800)) {
-        if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
+    if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_SERVICE)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)) {
             AcLib_DisableCoinInput();
             clTestMode *menu=new clTestMode(11);
             SetSyncTarget(SYNC_SERVICE_MENU);
@@ -513,7 +514,7 @@ extern "C" unsigned char ServiceButton_Handler() {
             Game_Shutdown();
             return 0;
         }
-    } else if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
+    } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST)) {
         SetSyncTarget(SYNC_SERVICE_MENU);
         for (int i=0;i<6;i++) {
             Timer_Decrement();
