@@ -42,7 +42,7 @@ enum Sci2CardCtrl {
 enum Sci2CardCmd {
     SCI2CMD_INIT = 0x10,        /* SendCmdInit: the hardware init page sends it, and the font transfer first */
     SCI2CMD_SPACE = 0x20,       /* SendCmdSpace */
-    SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions */
+    SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions: (1, 0) reads the card, (0, 1) takes in an inserted card */
     SCI2CMD_PING = 0x40,        /* SendCmdPing (status) */
     SCI2CMD_TRACK_WRITE = 0x53, /* SendTrackData */
     SCI2CMD_PRINT = 0x7A,       /* SendCmdPrint */
