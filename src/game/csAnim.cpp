@@ -92,6 +92,20 @@ static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
            ((unsigned char)(255.0f * b) << 8) | (unsigned char)(int)a;
 }
 
+void clCSAnim::StepFrame() {
+    if (this->flags & 2) {
+        this->flags &= ~2;
+    } else {
+        this->frame++;
+    }
+}
+
+CSAnimKey *clCSAnim::NextKey() {
+    this->index++;
+    this->frame = 0;
+    return &this->keys[this->index];
+}
+
 void clCSAnim::update(float x, float y, float alpha) {
     CSAnimKey *k;
     CSAnimKey *k2;
@@ -110,34 +124,20 @@ void clCSAnim::update(float x, float y, float alpha) {
         k = &this->keys[this->index];
         for (;;) {
             if (k->type == CSANIM_LABEL) {
-                this->index++;
-                this->frame = 0;
-                k = &this->keys[this->index];
+                k = NextKey();
             } else if (k->type == CSANIM_WAIT) {
                 if (this->frame < k->count) {
                     this->flags &= ~4;
-                    if (this->flags & 2) {
-                        this->flags &= ~2;
-                    } else {
-                        this->frame++;
-                    }
+                    StepFrame();
                     return;
                 }
-                this->index++;
-                this->frame = 0;
-                k = &this->keys[this->index];
+                k = NextKey();
             } else if (k->type == CSANIM_TWEEN) {
                 if (this->frame < k->count) {
-                    if (this->flags & 2) {
-                        this->flags &= ~2;
-                    } else {
-                        this->frame++;
-                    }
+                    StepFrame();
                     break;
                 }
-                this->index++;
-                this->frame = 0;
-                k = &this->keys[this->index];
+                k = NextKey();
             } else if (k->type == CSANIM_GOTO) {
                 for (i = 0;; i++) {
                     if (this->keys[i].type == CSANIM_END) {

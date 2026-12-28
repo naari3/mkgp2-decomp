@@ -14797,3 +14797,43 @@ Inserting an alpha byte into a colour has plain forms that give the same
 - into an existing colour: `c = ((int)(255.0f * a) & 0xFF) | (c & 0xFFFFFF00);`
   (ChoicePanel_PlaceTexts). With the two sides of the `|` swapped it is 12
   lines off.
+
+## `-inline auto` was on for the game (measured 2026-12-28)
+
+Compiled with `noauto`, 207 of 465 game files give the same object and 258 do
+not. In 60 of the 258 (46 deferred, 14 plain) a function that the image keeps
+as an ordinary (strong) symbol is also expanded inside another function of the
+file, which only automatic inlining does. So the four files that need
+`noauto` are the exceptions, not a hint that the rest was built without it.
+What auto expands there and the target calls: `clMnTaskManager::Sort` in
+Update, `Float_Abs` in clPCGrass::Update, clRsCardT1's constructor and others
+in clRsCard, the map's tree members in cLNormal3DWrap. Why is unknown.
+
+## A copy of a later function: the file is upside down (2026-12-28)
+
+The compiler expands a function only where it has already seen its body. A
+function that contains the written-out body of one at a HIGHER address was
+therefore compiled after it: the source runs from the high addresses to the
+low ones, with `-inline deferred`. Found in two files that were in address
+order until then:
+
+- KartItem.cpp: six copies of `KartDriver::GetKartRootMtx()` and two of
+  `GetJointPosition(-1, &pos)`, all below them in address order. Reversed,
+  every one is a plain call.
+- Item.cpp: the middle of Item_OrbitAnchorKart is
+  `Item_AdvanceTrackedHomingState(self->hitBy, off, 1.0f)`, with the step
+  folded in. The copy had needed a dead `if (off && off && off) {}`; that is
+  what is left of the callee's own test of its pointer. Item_AdvanceTetherToJoint13
+  has GrantItemIfBounded in the same way.
+- Item.cpp's .rodata says the same. The aggregate initialisers of local
+  variables come first, in the order of the source (a `static inline` helper
+  at the top of the file first of all, then the functions from the highest
+  address down), and a file-scope table comes where it stands. In address
+  order three of them had to be file-scope constants placed by hand; reversed,
+  `Vec pos = { 0.0f, 0.0f, 0.0f };` is enough and the hit table stands with
+  the registry at the end of the file.
+
+To find more: `repeated_runs.py` on the unit, and look for a run that is the
+whole body of another function. `reverse_check.py UNIT` says whether the unit
+can be turned as it is; when only .rodata or symbols differ, look for
+constants that were moved to file scope to get their place.

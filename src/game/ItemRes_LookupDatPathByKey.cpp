@@ -1,7 +1,11 @@
 #include "game/ItemRes_LookupDatPathByKey.h"
+#include "game/GameIds.h"
+/* Item model files by key (ItemRes_LookupDatPathByKey: ItemShowcase,
+ * ItemViewer, ModelBank, DbgMenu), and the card title code helpers. */
+
 struct ItemResKey {
     int key;
-    int variant; /* 1 for the keys 159 to 264; not read */
+    int variant; /* 1 for the "_plus" models (keys 159 to 264); not read */
 };
 
 struct ItemResPath {
@@ -257,40 +261,255 @@ const ItemResPath g_itemResPaths[0xF6] = {
     {"it_w_09_pump_ball.dat","it_w_09_pump_ball.dat"},
     {"it_t_05_reikonka.dat","it_t_05_reikonka.dat"}
 };
-/* The .dat file of every resource: its row in g_itemResPaths is the row of its
- * key here. */
+/* The key of each row of g_itemResPaths. Keys below 0x9F are ItemIds (the
+ * item's model); 159 to 264 are the glowing "_plus" models. A key not found
+ * gets the last row of g_itemResPaths. */
 const ItemResKey g_itemResKeys[0xF5] = {
-    { 0, 0 }, { 61, 0 }, { 50, 0 }, { 78, 0 }, { 62, 0 }, { 109, 0 }, { 63, 0 }, { 51, 0 },
-    { 108, 0 }, { 82, 0 }, { 80, 0 }, { 57, 0 }, { 64, 0 }, { 58, 0 }, { 43, 0 }, { 93, 0 },
-    { 92, 0 }, { 91, 0 }, { 45, 0 }, { 44, 0 }, { 70, 0 }, { 74, 0 }, { 8, 0 }, { 113, 0 },
-    { 114, 0 }, { 105, 0 }, { 90, 0 }, { 46, 0 }, { 47, 0 }, { 48, 0 }, { 49, 0 }, { 116, 0 },
-    { 84, 0 }, { 110, 0 }, { 115, 0 }, { 41, 0 }, { 89, 0 }, { 23, 0 }, { 26, 0 }, { 28, 0 },
-    { 27, 0 }, { 25, 0 }, { 29, 0 }, { 34, 0 }, { 35, 0 }, { 85, 0 }, { 94, 0 }, { 60, 0 },
-    { 123, 0 }, { 127, 0 }, { 126, 0 }, { 124, 0 }, { 128, 0 }, { 129, 0 }, { 130, 0 }, { 131, 0 },
-    { 132, 0 }, { 133, 0 }, { 134, 0 }, { 135, 0 }, { 36, 0 }, { 95, 0 }, { 96, 0 }, { 2, 0 },
-    { 1, 0 }, { 68, 0 }, { 67, 0 }, { 38, 0 }, { 37, 0 }, { 77, 0 }, { 21, 0 }, { 120, 0 },
-    { 10, 0 }, { 86, 0 }, { 12, 0 }, { 66, 0 }, { 31, 0 }, { 65, 0 }, { 18, 0 }, { 111, 0 },
-    { 20, 0 }, { 59, 0 }, { 30, 0 }, { 117, 0 }, { 11, 0 }, { 81, 0 }, { 13, 0 }, { 76, 0 },
-    { 32, 0 }, { 56, 0 }, { 9, 0 }, { 119, 0 }, { 17, 0 }, { 122, 0 }, { 22, 0 }, { 71, 0 },
-    { 3, 0 }, { 88, 0 }, { 24, 0 }, { 72, 0 }, { 16, 0 }, { 55, 0 }, { 6, 0 }, { 52, 0 },
-    { 19, 0 }, { 42, 0 }, { 14, 0 }, { 118, 0 }, { 4, 0 }, { 5, 0 }, { 97, 0 }, { 39, 0 },
-    { 107, 0 }, { 40, 0 }, { 106, 0 }, { 7, 0 }, { 121, 0 }, { 15, 0 }, { 33, 0 }, { 206, 1 },
-    { 207, 1 }, { 208, 1 }, { 209, 1 }, { 210, 1 }, { 211, 1 }, { 212, 1 }, { 213, 1 }, { 214, 1 },
-    { 215, 1 }, { 216, 1 }, { 217, 1 }, { 218, 1 }, { 219, 1 }, { 220, 1 }, { 221, 1 }, { 222, 1 },
-    { 223, 1 }, { 224, 1 }, { 225, 1 }, { 226, 1 }, { 227, 1 }, { 228, 1 }, { 229, 1 }, { 230, 1 },
-    { 231, 1 }, { 232, 1 }, { 233, 1 }, { 234, 1 }, { 235, 1 }, { 236, 1 }, { 237, 1 }, { 238, 1 },
-    { 239, 1 }, { 240, 1 }, { 241, 1 }, { 242, 1 }, { 243, 1 }, { 244, 1 }, { 245, 1 }, { 246, 1 },
-    { 247, 1 }, { 248, 1 }, { 249, 1 }, { 250, 1 }, { 251, 1 }, { 252, 1 }, { 253, 1 }, { 254, 1 },
-    { 255, 1 }, { 256, 1 }, { 257, 1 }, { 258, 1 }, { 259, 1 }, { 260, 1 }, { 261, 1 }, { 262, 1 },
-    { 263, 1 }, { 264, 1 }, { 159, 1 }, { 160, 1 }, { 161, 1 }, { 162, 1 }, { 163, 1 }, { 166, 1 },
-    { 167, 1 }, { 168, 1 }, { 169, 1 }, { 170, 1 }, { 172, 1 }, { 173, 1 }, { 174, 1 }, { 175, 1 },
-    { 176, 1 }, { 177, 1 }, { 178, 1 }, { 179, 1 }, { 180, 1 }, { 181, 1 }, { 182, 1 }, { 183, 1 },
-    { 184, 1 }, { 185, 1 }, { 186, 1 }, { 187, 1 }, { 188, 1 }, { 189, 1 }, { 190, 1 }, { 191, 1 },
-    { 192, 1 }, { 193, 1 }, { 194, 1 }, { 195, 1 }, { 196, 1 }, { 197, 1 }, { 198, 1 }, { 199, 1 },
-    { 200, 1 }, { 201, 1 }, { 202, 1 }, { 203, 1 }, { 204, 1 }, { 205, 1 }, { 136, 0 }, { 137, 0 },
-    { 138, 0 }, { 139, 0 }, { 140, 0 }, { 141, 0 }, { 142, 0 }, { 143, 0 }, { 144, 0 }, { 145, 0 },
-    { 146, 0 }, { 147, 0 }, { 148, 0 }, { 149, 0 }, { 150, 0 }, { 151, 0 }, { 152, 0 }, { 153, 0 },
-    { 154, 0 }, { 155, 0 }, { 156, 0 }, { 157, 0 }, { 158, 0 },
+    { ITEM_TEST, 0 }, /* item_box.dat */
+    { ITEM_MIDORI_KOURA, 0 }, /* it_a_00_green_shell.dat */
+    { ITEM_BANANA, 0 }, /* it_a_01_banana_get.dat */
+    { ITEM_TATUMAKI, 0 }, /* tornado_item.dat */
+    { ITEM_BLACK_KOURA, 0 }, /* it_a_03_black_shell.dat */
+    { ITEM_DOKU_BANANA_HOU_2, 0 }, /* it_a_04_doku_banana_hou_get.dat */
+    { ITEM_GOLD_KOURA, 0 }, /* it_a_05_gold_shell.dat */
+    { ITEM_GOLD_BANANA, 0 }, /* it_a_06_banana_gold_get.dat */
+    { ITEM_BANANA_HOU_2, 0 }, /* it_a_07_banana_hou_get.dat */
+    { ITEM_HIGH_BEAM, 0 }, /* it_b_01_high_beam.dat */
+    { ITEM_PIE, 0 }, /* it_b_02_pie.dat */
+    { ITEM_TARAI, 0 }, /* it_b_03_tarai.dat */
+    { ITEM_ENRAKU, 0 }, /* it_b_04_enmaku_get.dat */
+    { ITEM_GOLD_TARAI, 0 }, /* it_b_05_gold_tarai.dat */
+    { ITEM_TERESA, 0 }, /* it_c_00_teresa.dat */
+    { ITEM_KAKUKAKU_TIYA, 0 }, /* it_c_01_kaku_tire.dat */
+    { ITEM_DEKATIBI_TIYA, 0 }, /* it_c_02_dekachibi_tire.dat */
+    { ITEM_ONBORO_HANDLE, 0 }, /* it_c_03_old_handle.dat */
+    { ITEM_HARISENBON, 0 }, /* it_c_04_harisenbon_get.dat */
+    { ITEM_KLAXON, 0 }, /* it_c_05_klaxon.dat */
+    { ITEM_GABYOU, 0 }, /* it_c_06_gabyou_get.dat */
+    { ITEM_NEBANEBA_OIL, 0 }, /* it_c_07_neba_oil.dat */
+    { ITEM_DENGEKI_STICK, 0 }, /* it_c_08_thunder_stick.dat */
+    { ITEM_RAI_UN, 0 }, /* it_c_09_thunder_missile.dat */
+    { ITEM_YUKI_GUMO, 0 }, /* it_c_10_snow_missile.dat */
+    { ITEM_KANNSYAKU_DAMA, 0 }, /* it_c_11_kansyakudama_get.dat */
+    { ITEM_AKIKAN, 0 }, /* it_c_12_can_get.dat */
+    { ITEM_JIGEN_BAKUDAN_SMALL, 0 }, /* it_d_00_time_bomb_s_get.dat */
+    { ITEM_JIGEN_BAKUDAN_BIG, 0 }, /* it_d_01_time_bomb_l_get.dat */
+    { ITEM_HANDLE_KIN, 0 }, /* it_d_02_handle_virus_get.dat */
+    { ITEM_MEMAI_KIN, 0 }, /* it_d_03_memai_virus.dat */
+    { ITEM_ITEM_FUUIN_MISILE, 0 }, /* it_e_00_item_seal.dat */
+    { ITEM_MAGIC_HAND, 0 }, /* it_e_01_magic_hand.dat */
+    { ITEM_KINOKO_HOU_2, 0 }, /* it_e_02_kinoko_missile_get.dat */
+    { ITEM_AMA_GUMO, 0 }, /* it_e_03_rain_missile.dat */
+    { ITEM_USO_ALARM, 0 }, /* it_e_04_uso_alarm.dat */
+    { ITEM_JUMP_FUUIN_MISILE, 0 }, /* it_e_05_jump_seal.dat */
+    { ITEM_DASH_KINOKO, 0 }, /* it_f_00_dash_kinoko.dat */
+    { ITEM_KYUUSYUU_KINOKO, 0 }, /* it_f_01_kyusyu_kinoko.dat */
+    { ITEM_TOUMEI_KINOKO, 0 }, /* it_f_02_toumei_kinoko.dat */
+    { ITEM_NURUNURU_KINOKO, 0 }, /* it_f_03_nuru_kinoko_get.dat */
+    { ITEM_KYODAIKA_KINOKO, 0 }, /* it_f_04_big_kinoko.dat */
+    { ITEM_HEAVY_KINOKO, 0 }, /* it_f_07_heavy_kinoko.dat */
+    { ITEM_SHIELD, 0 }, /* it_g_00_shield.dat */
+    { ITEM_HANSYA_SHIELD, 0 }, /* it_g_01_reflect_shield.dat */
+    { ITEM_RAKUGAKI_PEN, 0 }, /* it_j_00_rakugaki_pen.dat */
+    { ITEM_WARAI_BUKURO, 0 }, /* it_j_01_waraibukuro.dat */
+    { ITEM_ONCHI_SPEAKER, 0 }, /* it_j_02_onchi_speaker.dat */
+    { ITEM_TRIPLE_SHELL, 0 }, /* it_k_00_triple_shell_get.dat */
+    { ITEM_TRIPLE_TARAI, 0 }, /* it_k_01_triple_tarai_get.dat */
+    { ITEM_TRIPLE_PIE, 0 }, /* it_k_02_triple_pie_get.dat */
+    { ITEM_TRIPLE_BANANA, 0 }, /* it_k_03_triple_banana_get.dat */
+    { ITEM_TRIPLE_ENMAKU, 0 }, /* it_k_04_triple_enmaku_get.dat */
+    { ITEM_TRIPLE_TERESA, 0 }, /* it_k_05_triple_teresa_get.dat */
+    { ITEM_TRIPLE_GABYOU, 0 }, /* it_k_06_triple_gabyou_get.dat */
+    { ITEM_TRIPLE_KAKUKAKU_TIYA, 0 }, /* it_k_07_triple_kakutire_get.dat */
+    { ITEM_TRIPLE_HARISENBON, 0 }, /* it_k_08_triple_harisenbon_get.dat */
+    { ITEM_TRIPLE_RAKUGAKI_PEN, 0 }, /* it_k_12_triple_rakugakipen.dat */
+    { ITEM_TRIPLE_TATUMAKI, 0 }, /* it_k_10_triple_tornado_get.dat */
+    { ITEM_TRIPLE_KURO_KOURA, 0 }, /* it_k_11_triple_shell_black.dat */
+    { ITEM_STAR, 0 }, /* it_l_00_star.dat */
+    { ITEM_FIRE_BALL_M, 0 }, /* fireball_mario.dat */
+    { ITEM_FIRE_BALL_L, 0 }, /* fireball_luigi.dat */
+    { ITEM_HAMMER_M, 0 }, /* it_l_02_hummer_m.dat */
+    { ITEM_HAMMER_L, 0 }, /* it_l_02_hummer_l.dat */
+    { ITEM_BLOCK_M, 0 }, /* it_l_03_m_block.dat */
+    { ITEM_BLOCK_L, 0 }, /* it_l_03_l_block.dat */
+    { ITEM_SPECIAL_COIN_M, 0 }, /* it_l_04_special_coin_m.dat */
+    { ITEM_SPECIAL_COIN_L, 0 }, /* it_l_04_special_coin_l.dat */
+    { ITEM_WANWAN, 0 }, /* it_l_05_wanwan_get.dat */
+    { ITEM_PRINCESS_DRINK, 0 }, /* it_m_04_princess_drink.dat */
+    { ITEM_PRINCESS_BIRD, 0 }, /* it_m_01_princess bird_get.dat */
+    { ITEM_FRYING_PAN, 0 }, /* it_m_02_furaipan.dat */
+    { ITEM_PAKKUN_FLOWER, 0 }, /* it_m_03_peach_pakun_get.dat */
+    { ITEM_CAKE, 0 }, /* it_m_00_cake.dat */
+    { ITEM_HEART, 0 }, /* it_m_05_heart.dat */
+    { ITEM_SHELL_BODY, 0 }, /* it_n_00_shell_body.dat */
+    { ITEM_KUPPA_NO_KOURA, 0 }, /* it_n_01_koopa_shell_get.dat */
+    { ITEM_HONOO_NO_MOTO, 0 }, /* it_n_02_base_fire.dat */
+    { ITEM_KILLER_2, 0 }, /* it_n_03_killer_get.dat */
+    { ITEM_NIKU, 0 }, /* it_n_04_mert.dat */
+    { ITEM_DOSSUN, 0 }, /* it_n_05_dosn.dat */
+    { ITEM_WARIO_CAR, 0 }, /* it_o_00_wario_car.dat */
+    { ITEM_HANAKUSO_BAKUDAN, 0 }, /* it_o_01_hanakuso_bom_get.dat */
+    { ITEM_BIYOYON_PUNCH, 0 }, /* it_o_02_biyo_punch_get.dat */
+    { ITEM_ONARA, 0 }, /* it_o_03_onara_get.dat */
+    { ITEM_NINNIKU, 0 }, /* it_o_04_garlic_ball.dat */
+    { ITEM_BOM_HEI, 0 }, /* it_o_05_bom_hei.dat */
+    { ITEM_TAMAGO_BODY, 0 }, /* it_p_00_egg_body.dat */
+    { ITEM_GOROGOR_TAMAGO, 0 }, /* it_p_01_goro_egg.dat */
+    { ITEM_HARISEN, 0 }, /* it_p_02_harisen.dat */
+    { ITEM_NAZO_NO_TAMAGO, 0 }, /* it_p_03_mystery_egg.dat */
+    { ITEM_MELON, 0 }, /* it_p_04_melon.dat */
+    { ITEM_BERO, 0 }, /* it_p_05_bero_get.dat */
+    { ITEM_MIRACLE_KINOKO, 0 }, /* it_q_00_miracle_kinoko.dat */
+    { ITEM_DOKU_KINOKO, 0 }, /* it_q_01_poison_kinoko.dat */
+    { ITEM_KINOKO_HAMMER, 0 }, /* it_q_02_kinoko_hummer.dat */
+    { ITEM_KINOKO_NO_KONA, 0 }, /* it_q_03_kinoko_powder.dat */
+    { ITEM_GENKI_KINOKO, 0 }, /* it_q_04_genki_kinoko.dat */
+    { ITEM_GENKAKU_KINOKO, 0 }, /* it_q_05_magic_kinoko.dat */
+    { ITEM_STAR_BANANA, 0 }, /* it_r_00_star_banana.dat */
+    { ITEM_TARU, 0 }, /* it_r_01_taru_get.dat */
+    { ITEM_10T_HAMMER, 0 }, /* it_r_02_10t_hummer.dat */
+    { ITEM_JUMBO_BANANA, 0 }, /* it_r_03_jumbo_banana_get.dat */
+    { ITEM_OISII_BANANA, 0 }, /* it_r_04_delicious_banana.dat */
+    { ITEM_CONGA, 0 }, /* it_r_05_conga.dat */
+    { ITEM_POWER_ESA, 0 }, /* it_s_00_power_esa.dat */
+    { ITEM_POOKA, 0 }, /* it_s_01_pooka.dat */
+    { ITEM_PIKOPIKO_HAMMER, 0 }, /* it_s_02_piko_hummer.dat */
+    { ITEM_PIKOPIKO_HAMMER_W, 0 }, /* it_s_02_piko_hummer_ms.dat */
+    { ITEM_RARRY_X, 0 }, /* it_s_03_rarry_x.dat */
+    { ITEM_FAIRY, 0 }, /* it_s_04_fairy.dat */
+    { ITEM_BOSS_GARAGA, 0 }, /* it_s_05_boss_gyaraga.dat */
+    { ITEM_MONSTER_SHIELD, 0 }, /* it_t_00_monster_shield.dat */
+    { ITEM_PETIT_MONSTER, 0 }, /* it_t_01_petit_monster_get.dat */
+    { ITEM_MONSTER_HAMMER, 0 }, /* it_t_02_momster_hummer.dat */
+    { ITEM_BIKUURI_BALL, 0 }, /* it_t_03_surprise_ball.dat */
+    { ITEM_MONSTER_ESA, 0 }, /* it_t_04_monster_esa.dat */
+    { ITEM_REIKONKA, 0 }, /* it_t_05_reikonka.dat */
+    { 206, 1 }, /* it_l_00_star_plus.dat */
+    { 207, 1 }, /* it_l_01_fire_ball_m_plus.dat */
+    { 208, 1 }, /* it_l_01_fire_ball_l_plus.dat */
+    { 209, 1 }, /* it_l_02_hummer_m_plus.dat */
+    { 210, 1 }, /* it_l_02_hummer_l_plus.dat */
+    { 211, 1 }, /* it_l_03_m_block_plus.dat */
+    { 212, 1 }, /* it_l_03_l_block_plus.dat */
+    { 213, 1 }, /* it_l_04_special_coin_m_plus.dat */
+    { 214, 1 }, /* it_l_04_special_coin_l_plus.dat */
+    { 215, 1 }, /* it_l_05_wanwan_plus.dat */
+    { 216, 1 }, /* it_m_04_princess_drink_plus.dat */
+    { 217, 1 }, /* it_m_01_princess bird_plus.dat */
+    { 218, 1 }, /* it_m_02_furaipan_plus.dat */
+    { 219, 1 }, /* it_m_03_peach_pakun_plus.dat */
+    { 220, 1 }, /* it_m_00_cake_plus.dat */
+    { 221, 1 }, /* it_m_05_heart_plus.dat */
+    { 222, 1 }, /* it_n_00_shell_body_plus.dat */
+    { 223, 1 }, /* it_n_01_koopa_shell_plus.dat */
+    { 224, 1 }, /* it_n_02_base_fire_plus.dat */
+    { 225, 1 }, /* it_n_03_killer_plus.dat */
+    { 226, 1 }, /* it_n_04_meat_plus.dat */
+    { 227, 1 }, /* it_n_05_dosn_plus.dat */
+    { 228, 1 }, /* it_o_00_wario_car_plus.dat */
+    { 229, 1 }, /* it_o_01_hanakuso_bom_plus.dat */
+    { 230, 1 }, /* it_o_02_biyo_punch_plus.dat */
+    { 231, 1 }, /* it_o_03_onara_plus.dat */
+    { 232, 1 }, /* it_o_04_garlic_ball_plus.dat */
+    { 233, 1 }, /* it_o_05_bom_hei_plus.dat */
+    { 234, 1 }, /* it_p_00_egg_body_plus.dat */
+    { 235, 1 }, /* it_p_01_goro_egg_plus.dat */
+    { 236, 1 }, /* it_p_02_harisen_plus.dat */
+    { 237, 1 }, /* it_p_03_mystery_egg_plus.dat */
+    { 238, 1 }, /* it_p_04_melon_plus.dat */
+    { 239, 1 }, /* it_p_05_bero_plus.dat */
+    { 240, 1 }, /* it_q_00_miracle_kinoko_plus.dat */
+    { 241, 1 }, /* it_q_01_poison_kinoko_plus.dat */
+    { 242, 1 }, /* it_q_02_kinoko_hummer_plus.dat */
+    { 243, 1 }, /* it_q_03_kinoko_powder_plus.dat */
+    { 244, 1 }, /* it_q_04_genki_kinoko_plus.dat */
+    { 245, 1 }, /* it_q_05_magic_kinoko_plus.dat */
+    { 246, 1 }, /* it_r_00_star_banana_plus.dat */
+    { 247, 1 }, /* it_r_01_taru_plus.dat */
+    { 248, 1 }, /* it_r_02_10t_hummer_plus.dat */
+    { 249, 1 }, /* it_r_03_jumbo_banana_plus.dat */
+    { 250, 1 }, /* it_r_04_delicious_banana_plus.dat */
+    { 251, 1 }, /* it_r_05_conga_plus.dat */
+    { 252, 1 }, /* it_s_00_power_esa_plus.dat */
+    { 253, 1 }, /* it_s_01_pooka_plus.dat */
+    { 254, 1 }, /* it_s_02_piko_hummer_plus.dat */
+    { 255, 1 }, /* it_s_02_piko_hummer_ms_plus.dat */
+    { 256, 1 }, /* it_s_03_rarry_x_plus.dat */
+    { 257, 1 }, /* it_s_04_fairy_plus.dat */
+    { 258, 1 }, /* it_s_05_boss_gyaraga_plus.dat */
+    { 259, 1 }, /* it_t_00_monster_shield_plus.dat */
+    { 260, 1 }, /* it_t_01_petit_monster_plus.dat */
+    { 261, 1 }, /* it_t_02_momster_hummer_plus.dat */
+    { 262, 1 }, /* it_t_03_surprise_ball_plus.dat */
+    { 263, 1 }, /* it_t_04_monster_esa_plus.dat */
+    { 264, 1 }, /* it_t_05_reikonka_plus.dat */
+    { 159, 1 }, /* it_a_00_green_shell_plus.dat */
+    { 160, 1 }, /* it_a_01_banana_plus.dat */
+    { 161, 1 }, /* it_a_02_tornado_plus.dat */
+    { 162, 1 }, /* it_a_03_black_shell_plus.dat */
+    { 163, 1 }, /* it_a_04_doku_banana_hou_plus.dat */
+    { 166, 1 }, /* it_a_07_banana_hou_plus.dat */
+    { 167, 1 }, /* it_b_01_high_beam_plus.dat */
+    { 168, 1 }, /* it_b_02_pie_plus.dat */
+    { 169, 1 }, /* it_b_03_tarai_plus.dat */
+    { 170, 1 }, /* it_b_04_enmaku_plus.dat */
+    { 172, 1 }, /* it_c_00_teresa_plus.dat */
+    { 173, 1 }, /* it_c_01_kaku_tire_plus.dat */
+    { 174, 1 }, /* it_c_02_dekachibi_tire_plus.dat */
+    { 175, 1 }, /* it_c_03_old_handle_plus.dat */
+    { 176, 1 }, /* it_c_04_harisenbon_plus.dat */
+    { 177, 1 }, /* it_c_05_klaxon_plus.dat */
+    { 178, 1 }, /* it_c_06_gabyou_plus.dat */
+    { 179, 1 }, /* it_c_07_neba_oil_plus.dat */
+    { 180, 1 }, /* it_c_08_thunder_stick_plus.dat */
+    { 181, 1 }, /* it_c_09_thunder_missile_plus.dat */
+    { 182, 1 }, /* it_c_10_snow_missile_plus.dat */
+    { 183, 1 }, /* it_c_11_kansyakudama_plus.dat */
+    { 184, 1 }, /* it_c_12_can_plus.dat */
+    { 185, 1 }, /* it_d_00_time_bomb_s_plus.dat */
+    { 186, 1 }, /* it_d_01_time_bomb_l_plus.dat */
+    { 187, 1 }, /* it_d_02_handle_virus_plus.dat */
+    { 188, 1 }, /* it_d_03_memai_virus_plus.dat */
+    { 189, 1 }, /* it_e_00_item_seal_plus.dat */
+    { 190, 1 }, /* it_e_01_magic_hand_plus.dat */
+    { 191, 1 }, /* it_e_02_kinoko_missile_plus.dat */
+    { 192, 1 }, /* it_e_03_rain_missile_plus.dat */
+    { 193, 1 }, /* it_e_04_uso_alarm_plus.dat */
+    { 194, 1 }, /* it_e_05_jump_seal_plus.dat */
+    { 195, 1 }, /* item_box.dat */
+    { 196, 1 }, /* it_f_01_kyusyu_kinoko_plus.dat */
+    { 197, 1 }, /* it_f_02_toumei_kinoko_plus.dat */
+    { 198, 1 }, /* it_f_03_nuru_kinoko_plus.dat */
+    { 199, 1 }, /* it_f_04_big_kinoko_plus.dat */
+    { 200, 1 }, /* it_f_07_heavy_kinoko_plus.dat */
+    { 201, 1 }, /* it_g_00_shield_plus.dat */
+    { 202, 1 }, /* it_g_01_reflect_shield_plus.dat */
+    { 203, 1 }, /* it_j_00_rakugaki_pen_plus.dat */
+    { 204, 1 }, /* it_j_01_waraibukuro_plus.dat */
+    { 205, 1 }, /* it_j_02_onchi_speaker_plus.dat */
+    { ITEM_HIGE_MISSILE, 0 }, /* it_u_01_hige.dat */
+    { ITEM_SPANNER, 0 }, /* it_u_02_spana.dat */
+    { ITEM_NISE_MARIO_COIN, 0 }, /* it_u_03_coin.dat */
+    { ITEM_EIYO_DRINK, 0 }, /* it_u_04_drink.dat */
+    { ITEM_UNIBO, 0 }, /* it_u_05_uni.dat */
+    { ITEM_UNIBO_HIT, 0 }, /* it_u_05_uni.dat */
+    { ITEM_MAME_BLOCK, 0 }, /* it_v_00_block.dat */
+    { ITEM_DODEKA_ENPITU, 0 }, /* it_v_02_pencil.dat */
+    { ITEM_BAGUBAGUTI, 0 }, /* it_v_03_bag.dat */
+    { ITEM_MAME_DRINK, 0 }, /* it_v_04_mamedrink.dat */
+    { ITEM_TIBIKKO_GUSURI, 0 }, /* it_v_05_chibi.dat */
+    { ITEM_KAMEN, 0 }, /* it_w_00_mask_01.dat */
+    { ITEM_OJAMA_FRAME, 0 }, /* it_w_01_ojama.dat */
+    { ITEM_USA_MIMI, 0 }, /* it_w_02_rabbit_jump.dat */
+    { ITEM_NEZUMI_BAKUDAN, 0 }, /* it_w_03_nezumi.dat */
+    { ITEM_BIKURI_HAKO, 0 }, /* it_w_04_bikkuri.dat */
+    { ITEM_GUNYA_GUMMI, 0 }, /* it_w_05_gunya_gumi.dat */
+    { ITEM_SUPER_STAR, 0 }, /* it_w_06_microphone.dat */
+    { ITEM_MAGNET, 0 }, /* it_w_07_magnet.dat */
+    { ITEM_BANANA_TRAIN, 0 }, /* it_k_03_triple_banana.dat */
+    { ITEM_BANANA_TRAIN_CAR, 0 }, /* it_k_03_triple_banana_model.dat */
+    { ITEM_PUMP, 0 }, /* it_w_09_pump.dat */
+    { ITEM_PUMP_HIT, 0 }, /* it_w_09_pump_ball.dat */
 };
 
 static inline int ItemRes_FindKey(int key) {

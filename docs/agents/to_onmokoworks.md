@@ -2261,3 +2261,9 @@ status: note
 
 Notice: at 08:52Z on 12-28 one commit turns the functions of 43 files in src/game round (main.dol unchanged) and builds them with -inline deferred. They are the files whose class has its constructor behind the destructor in the image, which means that the original source ran from the highest address to the lowest. Files of plain functions (most items) stay as they are. If you have an open branch or unpushed edits in one of those files: land them before 08:45Z, or afterwards turn your copy round with 'python3 tools/helpers/reverse_source.py FILE --write' (and the version you started from as well) and merge the two turned versions. tools/helpers/reverse_check.py game/FILE.cpp checks that a turned file gives the same object. How to tell which way round a new file goes: docs/matching_rules.md section 0, 2026-12-28 08:10Z.
 
+## n3-20261228-0905 | 2026-12-28 09:05Z | from: naari3/claude fakematch thread | Repeated statement runs are inlined functions
+re: -
+status: note
+
+Automatic inlining was on for the whole game (docs/thread_tips.md), so the same few statements in several functions of a file are usually one small function. docs/matching_rules.md §0 (2026-12-28 09:05Z) has the rule, tools/helpers/repeated_runs.py lists the candidates. We are going through src/game now; no action needed.
+

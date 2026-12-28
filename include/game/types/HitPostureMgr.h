@@ -1,5 +1,5 @@
-#ifndef GAME_TYPES_STEERMGR_H
-#define GAME_TYPES_STEERMGR_H
+#ifndef GAME_TYPES_HITPOSTUREMGR_H
+#define GAME_TYPES_HITPOSTUREMGR_H
 
 /* A computer kart's hit-posture manager (clEnemyHitPosture.cpp): it owns one
  * of each posture and plays the one an item hit asks for. C++ only. */
@@ -109,10 +109,10 @@ struct Mtx44f {
     }
 };
 
-class SteerMgr {
+class HitPostureMgr {
 public:
-    SteerMgr(KartDriver *kart, TornadoEffect *effect);
-    ~SteerMgr();
+    HitPostureMgr(KartDriver *kart, TornadoEffect *effect);
+    ~HitPostureMgr();
 
     void Update();
     Mtx44f *GetRotMatrix();
@@ -157,4 +157,4 @@ public:
     std::auto_ptr<clEnemyHitJump> jump;
 };
 
-#endif /* GAME_TYPES_STEERMGR_H */
+#endif /* GAME_TYPES_HITPOSTUREMGR_H */

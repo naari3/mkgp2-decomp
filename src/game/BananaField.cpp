@@ -171,6 +171,9 @@ SpawnRow g_bananaSpawnsCourse1[39] = {
 /* .sdata */
 SpawnRow *g_bananaSpawnTables[2] = { g_bananaSpawnsCourse0, g_bananaSpawnsCourse1 };
 
+/* Poses the banana model once (frame 153, turned half round, 2.5 times its
+ * size) and places a banana at each point of spawn table course (0 or 1),
+ * dropped onto the ground where there is ground below it. */
 BananaField::BananaField(int course) {
     SpawnRow *spawn;
     int i;

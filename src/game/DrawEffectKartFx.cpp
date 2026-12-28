@@ -219,13 +219,13 @@ static inline void GrowToLimit(float *value, float step, float limit) {
 
 extern void KartFx_KlaxonWaveSparkTick(DrawEffect *effect);
 
-extern void KartFx_ElectricTick(DrawEffect *effect);
+extern void KartFx_ElecSparkTick(DrawEffect *effect);
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
 extern void KartFx_SpinTick(DrawEffect *effect);
 
-extern void KartFx_ElecTick(DrawEffect *effect);
+extern void KartFx_ElecAuraTick(DrawEffect *effect);
 
 extern void KartFx_FireTick(DrawEffect *effect);
 
@@ -594,8 +594,8 @@ void KartFx_TireCrashTick(DrawEffect *effect);
 void KartFx_SmokePieceTick(DrawEffect *effect);
 void KartFx_SmokePieceSpawnerTick(DrawEffect *effect);
 void KartFx_FireTick(DrawEffect *effect);
-void KartFx_ElectricTick(DrawEffect *effect);
-void KartFx_ElecTick(DrawEffect *effect);
+void KartFx_ElecSparkTick(DrawEffect *effect);
+void KartFx_ElecAuraTick(DrawEffect *effect);
 void KartFx_SpinTick(DrawEffect *effect);
 void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_DashLineTick(DrawEffect *effect);
@@ -1204,7 +1204,7 @@ void KartFx_WaterRingTick(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x86);
+        self->slot.BindResource(0x86); /* eff_plate_waterring.dat */
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.alpha = 1.0f;
         self->work.swell.base = Rand_RangeFloat(1.6f, 1.8f);
@@ -1723,9 +1723,9 @@ void KartFx_SideWaterTick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
-            self->slot.BindResource(0x1D);
+            self->slot.BindResource(0x1D); /* sidewater_in.dat */
         } else {
-            self->slot.BindResource(0x1E);
+            self->slot.BindResource(0x1E); /* sidewater_out.dat */
         }
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.alpha = 1.0f;
@@ -1805,7 +1805,7 @@ void KartFx_WaterRingWakeTick(DrawEffect *self)
     Mtx44_GetTranslation_ColMajor(&origin, kart);
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x86);
+        self->slot.BindResource(0x86); /* eff_plate_waterring.dat */
         self->slot.SetMatrixSourceEnabled(1);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&self->vel, &self->vel, 3.141592f);
@@ -2064,7 +2064,7 @@ void KartFx_GrassAheadTick(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0xF);
+        self->slot.BindResource(0xF); /* grass_ahead.dat */
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.visible = 0;
         self->slot.alpha = 0.0f;
@@ -2130,7 +2130,7 @@ void KartFx_GrassBehindTick(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x10);
+        self->slot.BindResource(0x10); /* grass_behind.dat */
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
@@ -2190,7 +2190,7 @@ void KartFx_DriftSparkTick(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(9);
+        self->slot.BindResource(9); /* drift_spark.dat */
         Vec2_RotateY(&slide, &self->vel, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
             self->work.flags[0] = 1;
@@ -2283,7 +2283,7 @@ void KartFx_DriftGlowTick(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP: {
         int character;
 
-        self->slot.BindResource(0xA);
+        self->slot.BindResource(0xA); /* drift_glow.dat */
         self->slot.SetMatrixSourceEnabled(1);
         self->work.trail.alpha = 0.0f;
         self->work.trail.scroll = 0.0f;
@@ -2395,7 +2395,7 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
         int character;
-        effect->slot.BindResource(11);
+        effect->slot.BindResource(11); /* drift_blur.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         Vec3_Copy(&effect->pos, &center);
         effect->work.ray.t = 0.0f;
@@ -2848,7 +2848,7 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
     }
     if (enabled && (ItemEffectBus_HasFlag(motion, ITEMFX_DENGEKI_STICK) ||
                     (motion->mask & ITEMFX_THUNDER_SHOCK) != 0) && !payload->elec) {
-        payload->elec = DrawEffect_SpawnDirect(KartFx_ElecTick);
+        payload->elec = DrawEffect_SpawnDirect(KartFx_ElecAuraTick);
         if (payload->elec) payload->elec->work.driver = payload->kart;
     }
     if (enabled && (motion->mask & ITEMFX_FIRE) != 0 && payload->flashDelay == 0) {
@@ -2975,7 +2975,7 @@ void KartFx_SpinTick(DrawEffect *effect) {
     float base[4][4], rotation[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResource(0x7C);
+        effect->slot.BindResource(0x7C); /* eff_kart_spin.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         effect->slot.visible = 1;
         effect->slot.alpha = 0.0f;
@@ -3029,12 +3029,16 @@ void KartFx_SpinTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_ElecTick(DrawEffect *effect) {
+/* KartFx_ElecAuraTick (0x800BABDC): the shock around a kart hit by the
+ * dengeki stick or the thunder (ITEMFX_DENGEKI_STICK, ITEMFX_THUNDER_SHOCK),
+ * eff_kart_elec.dat facing the camera, with a KartFx_ElecSparkTick every 10
+ * to 30 frames while it lasts. */
+void KartFx_ElecAuraTick(DrawEffect *effect) {
     ItemEffectBus *kartState = effect->work.driver->itemBus;
     float transform[4][4], base[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResource(0x7D);
+        effect->slot.BindResource(0x7D); /* eff_kart_elec.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         effect->slot.SetAnimSpeed(0.5f);
         effect->slot.visible = 0;
@@ -3047,7 +3051,7 @@ void KartFx_ElecTick(DrawEffect *effect) {
     if (effect->finished) { effect->Free(); return; }
     if (effect->work.flags[0]) {
         if (effect->work.timers[0] == 0) {
-            DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_ElectricTick);
+            DrawEffect *piece = DrawEffect_SpawnDirect(KartFx_ElecSparkTick);
             if (piece) piece->work.driver = effect->work.driver;
             effect->work.timers[0] = Rand_RangeInt(10, 30);
         }
@@ -3079,7 +3083,9 @@ void KartFx_ElecTick(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void KartFx_ElectricTick(DrawEffect *effect) {
+/* KartFx_ElecSparkTick (0x800BA988): one spark (electric.dat) at a random
+ * spot around the kart; it grows, shrinks and frees itself. */
+void KartFx_ElecSparkTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0: {
         effect->slot.BindResourceEx(0x71, 0); /* electric.dat */
@@ -4196,7 +4202,7 @@ void DrawEffect_Cb_FreezeKart(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0xC);
+        self->slot.BindResource(0xC); /* freeze_kart.dat */
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.alpha = 0.0f;
         switch ((unsigned int)self->work.driver->chara) {
@@ -4273,7 +4279,7 @@ void DrawEffect_Cb_ItemSeal(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x63);
+        self->slot.BindResource(0x63); /* ef_it_e_00_item_seal.dat */
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.visible = 0;
         self->slot.alpha = 0.0f;
@@ -4766,7 +4772,7 @@ void DrawEffect_Cb_RefreshBand(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(6);
+        self->slot.BindResource(6); /* refresh_obi.dat */
         self->work.ramp.t = 0.0f;
         self->state++;
     case DRAWEFFECT_STATE_RUN:

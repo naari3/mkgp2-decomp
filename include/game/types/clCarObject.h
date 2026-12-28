@@ -116,6 +116,7 @@ public:
     void UpdateCamera(struct clCamera *lineCam, struct clCamera *worldObj); /* worldObj: a second camera that gets the kart root matrix view; every caller passes 0 */
     void ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake);
     void ApplyInput(float steer, float accel, float brake, unsigned char active);
+    void LoseHitCoin();
     void Render(int);
     void UpdateCoinBonus();
     void ProcessWarp();

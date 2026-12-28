@@ -190,17 +190,10 @@ void VfxSlot::TickAnim(int update) {
     }
 }
 
-/* Bind a VFX slot to a model resource: acquire a cLNormal3DWrap slot,
- * reset its animation and register the slot's draw callback. */
-
 struct clNormal3DNodeManager;
 
-void VfxSlot::BindResource(int resource) {
-    this->active = 0;
-    this->kind = 0x11;
-    this->resource = resource;
-    this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
-    this->slot->SetAnimSpeed(0.0f);
+/* The state both bind functions leave: shown, unscaled, white, at frame 0. */
+void VfxSlot::StartVisible() {
     this->scale = 1.0f;
     this->visible = 1;
     this->alpha = 1.0f;
@@ -210,6 +203,17 @@ void VfxSlot::BindResource(int resource) {
         this->animFrame = 0.0f;
     }
     this->draw = VfxSlot_RegisterDraw;
+}
+
+/* Bind a VFX slot to a model resource: acquire a cLNormal3DWrap slot,
+ * reset its animation and register the slot's draw callback. */
+void VfxSlot::BindResource(int resource) {
+    this->active = 0;
+    this->kind = 0x11;
+    this->resource = resource;
+    this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
+    this->slot->SetAnimSpeed(0.0f);
+    StartVisible();
 }
 
 /* Bind a VFX slot to a model resource like VfxSlot::BindResource; an unlit
@@ -231,13 +235,5 @@ void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
         slot->SetRenderFlags(0x800);
     }
     slot->SetAnimSpeed(0.0f);
-    this->scale = 1.0f;
-    this->visible = 1;
-    this->alpha = 1.0f;
-    Vec3_Set(&this->color, 1.0f, 1.0f, 1.0f);
-    if (this->slot != 0) {
-        this->animDone = 0;
-        this->animFrame = 0.0f;
-    }
-    this->draw = VfxSlot_RegisterDraw;
+    StartVisible();
 }

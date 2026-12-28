@@ -488,30 +488,11 @@ void StrPcb::ResetCommandsNeutral(u8 resetValues) {
     ClearTransient();
 }
 
-/*
- * StrPcb::WaitForState1 @ 0x80037CC0 (0x148).
- *
- * Built with GC/1.3: under 1.3.2 the pcb/timeout callee-saved registers
- * come out swapped. The error check compares the code bytes as int
- * (target cmpwi), so the TU keeps its own copy of the header inline.
- */
-/* Built with GC/1.3 (as StrPcb::WaitForState1): the error-code bytes are
- * compared as int (target cmpwi), so the TU keeps its own inline. */
-int StrPcb::WaitForState1() {
-    int timeout;
-
-    if (intensityMode == 0) {
-        return 1;
-    }
-    if (linkState == 4) {
-        return 0;
-    }
-    if (linkState == 1) {
-        return 1;
-    }
-    ResetNeutralDefault();
-    timeout = 3600;
-    while (linkState != 1) {
+/* Runs frames until the link reaches the state: 0 on an error or after 3600
+ * frames, which leaves the error set. */
+int StrPcb::WaitForLinkState(int state) {
+    int timeout = 3600;
+    while (linkState != state) {
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         if (commError == 1 || HasError() == 1) {
@@ -526,9 +507,28 @@ int StrPcb::WaitForState1() {
     return 1;
 }
 
-int StrPcb::RunAndWaitIdle() {
-    int timeout;
+/*
+ * StrPcb::WaitForState1 @ 0x80037CC0 (0x148).
+ *
+ * Built with GC/1.3: under 1.3.2 the pcb/timeout callee-saved registers
+ * come out swapped. The error check compares the code bytes as int
+ * (target cmpwi), so the TU keeps its own copy of the header inline.
+ */
+int StrPcb::WaitForState1() {
+    if (intensityMode == 0) {
+        return 1;
+    }
+    if (linkState == 4) {
+        return 0;
+    }
+    if (linkState == 1) {
+        return 1;
+    }
+    ResetNeutralDefault();
+    return WaitForLinkState(1);
+}
 
+int StrPcb::RunAndWaitIdle() {
     if (intensityMode == 0) {
         return 1;
     }
@@ -536,20 +536,7 @@ int StrPcb::RunAndWaitIdle() {
         return 0;
     }
     ForceRun();
-    timeout = 3600;
-    while (linkState != 0) {
-        Frame_PostDrawOverlay();
-        Frame_UpdatePerFrameState();
-        if (commError == 1 || HasError() == 1) {
-            return 0;
-        }
-        if (timeout-- < 0) {
-            stickyError = 1;
-            linkState = 4;
-            return 0;
-        }
-    }
-    return 1;
+    return WaitForLinkState(0);
 }
 
 void StrPcb::ResetCommandsNeutralDefault() {
@@ -641,19 +628,22 @@ void StrPcb::BeginEffect(int effect) {
     effectState = 1;
 }
 
-void StrPcb::DrainInputBuffer() {
-    int i;
+/* Throws away what the UART has received. */
+static void DrainUart() {
     long count;
-
-    AcLib_Update();
-    Jvs_SendMainBoardId();
-    for (i = 0; i < 20; i++) {
+    for (int i = 0; i < 20; i++) {
         if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
             while (count-- > 0) {
                 AmUart_GetByte(0);
             }
         }
     }
+}
+
+void StrPcb::DrainInputBuffer() {
+    AcLib_Update();
+    Jvs_SendMainBoardId();
+    DrainUart();
     g_strPcbLastOutputTick.m_start = OSGetTick();
 }
 
@@ -689,12 +679,9 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     g_strPcbOutputPacket[7] = 0;
     g_strPcbOutputPacket[9] = 0;
     SetPositionTarget(positionTarget);
-    dirty = 1;
-    forceLevel = 0;
-    dirty = 1;
-    damperLevel = 0;
-    dirty = 1;
-    vibrationLevel = 0;
+    SetForceLevel(0);
+    SetDamperLevel(0);
+    SetVibrationLevel(0);
     dirty = 0;
     status = 0;
     statusSent = 0;
@@ -721,14 +708,7 @@ StrPcb::StrPcb(int target) : buffer(new int) {
         while ((sw.ElapsedSeconds() >= 1.0f) == 0) {
         }
     }
-    for (int i = 0; i < 20; i++) {
-        long count;
-        if (AmUart_GetRxCount(0, &count) == 0 && count > 0) {
-            while (count-- > 0) {
-                AmUart_GetByte(0);
-            }
-        }
-    }
+    DrainUart();
 }
 
 extern "C" StrPcb *StrPcb_GetInstance()

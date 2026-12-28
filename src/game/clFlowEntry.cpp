@@ -87,6 +87,11 @@ clFlowEntry::~clFlowEntry() {
     FlowTimer_Set(-1.0f);
 }
 
+/* Follows the shared countdown and the number of linked cabinets, fading
+ * in the last 6 seconds. Button 0x400, with more than 3 seconds left,
+ * opens the choice; under 1.5 seconds it closes on option 1. Once done,
+ * waits for the host to confirm the lobby, sets versus or Grand Prix and
+ * returns FLOW_CARD; returns -1 until then. */
 int clFlowEntry::Update() {
     RumbleUpdate();
     if (this->takeCard) card_insert_state_machine();

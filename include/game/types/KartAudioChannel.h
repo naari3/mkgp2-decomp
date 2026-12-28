@@ -20,7 +20,7 @@ struct KartAudioChannel {
     /* 0x006 */ unsigned char voicesOn;  /* character voices on */
     /* 0x007 */ unsigned char pad_007[0x1];
     /* 0x008 */ int channel;
-    /* 0x00C */ struct SoundSource *source;  /* also: mtx */
+    /* 0x00C */ struct SoundSource *source;
     /* 0x010 */ float loopTarget;  /* level of mode's looping SE (0x51 / 0x52): KartAudioChannel::SetLoopVolume */
     /* 0x014 */ float loopLevel;   /* ramps to loopTarget by 0.1; above 0 plays the loop, also its pitch */
     /* 0x018 */ unsigned char loopPlaying;

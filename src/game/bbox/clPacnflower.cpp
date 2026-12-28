@@ -86,10 +86,8 @@ clPacnflower::~clPacnflower() {
 
 extern "C" {
 
-/* the vector helpers no shared header declares */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/KartItem.h"
-/* as above */
 #include "game/types/mtx_fns.h"
 }
 static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {

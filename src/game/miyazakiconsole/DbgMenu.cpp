@@ -112,6 +112,22 @@ extern "C" void DbgMenu_Update(void) {
         m->callback(DBGMENU_MSG_UPDATE, m->user, m->cursor, 1, 0);
     }
 }
+void Menu::CursorUp() {
+    if (this->cursor != 0) {
+        this->cursor--;
+    } else {
+        this->cursor = this->count - 1;
+    }
+}
+
+void Menu::CursorDown() {
+    if (this->cursor < this->count - 1) {
+        this->cursor++;
+    } else {
+        this->cursor = 0;
+    }
+}
+
 
 #define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 
@@ -143,43 +159,27 @@ unsigned int Menu::ReadInput() {
         }
     } else if (in->IsPressed(0x40)) {
         if (this->count != 0) {
-            if (this->cursor != 0) {
-                this->cursor--;
-            } else {
-                this->cursor = this->count - 1;
-            }
+            CursorUp();
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
             return DBGMENU_KEY_UP;
         }
     } else if (in->IsHeld(0x40)) {
         if (this->count != 0 && REPEAT()) {
-            if (this->cursor != 0) {
-                this->cursor--;
-            } else {
-                this->cursor = this->count - 1;
-            }
+            CursorUp();
             g_dbgMenuBlinkTimer = 0;
             return DBGMENU_KEY_UP;
         }
     } else if (in->IsPressed(0x80)) {
         if (this->count != 0) {
-            if (this->cursor < this->count - 1) {
-                this->cursor++;
-            } else {
-                this->cursor = 0;
-            }
+            CursorDown();
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
             return DBGMENU_KEY_DOWN;
         }
     } else if (in->IsHeld(0x80)) {
         if (this->count != 0 && REPEAT()) {
-            if (this->cursor < this->count - 1) {
-                this->cursor++;
-            } else {
-                this->cursor = 0;
-            }
+            CursorDown();
             g_dbgMenuBlinkTimer = 0;
             return DBGMENU_KEY_DOWN;
         }

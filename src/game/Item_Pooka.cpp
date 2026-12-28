@@ -31,6 +31,14 @@
 
 struct SpriteSlot;
 
+/* The pooka (ITEM_POOKA, it_s_01_pooka.dat). Held until used, then thrown
+ * (speed 5); once its opening animation is done it rolls along for 300
+ * frames, swelling up to five times its size (u14.size), slower at 50 cc
+ * (Item_Pooka_HeldThrown). On a kart it rides along it and, when the
+ * rebound ends, delivers the hit if it struck directly and bursts
+ * (Effect_PookaBalloon_Update); an item or a wall burst it too. A kart that
+ * holds it off sends it back; pushed, it circles the pusher; a fall or its
+ * time running out make it fall and fade. */
 static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
     sub->u14.size += 0.3f;
     if (5.0f < sub->u14.size) {

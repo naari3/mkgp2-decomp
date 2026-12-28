@@ -25,6 +25,15 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The item fuuin misile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat),
+ * the item-seal missile. Held until used, then thrown (speed 5) and flying
+ * for 300 frames, steering by Item_HomingScanAndSteer
+ * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers
+ * the hit (the seal) when the rebound ends if it struck directly
+ * (u00.directHit), then pops up and fades
+ * (Item_ItemFuuinMisile_HitRebound); a kart that holds it off sends it back
+ * to its owner; pushed, it circles the pusher; an item, a wall, a fall or
+ * the end of its time make it drop and fade (Item_TickFallFade). */
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

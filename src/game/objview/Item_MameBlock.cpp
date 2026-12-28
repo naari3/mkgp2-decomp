@@ -21,16 +21,11 @@ Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
 struct KartDriver;
 #include "game/KartItem.h"
-/* Item.h functions; Item.h is not included because it declares
- * FindNearestDriverWithinConeAndRadius by pointer (see below) */
 #include "game/Item.h"
-/* Item.h functions, see the note at the top */
 #include "game/ItemAlias.h"
-/* Item.h */
 #include "game/DrawEffectItemFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
-/* Item.h */
 
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
@@ -100,6 +95,11 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
         break;
     }
 }
+/* The block flies over the target, 11 units above its joint 15 plus the
+ * character's lift, waits 20 frames and drops on it; at the bottom the
+ * hit is applied (voice, sound 0xCB, the ring effect on a hit). It drops
+ * three times, unless one misses (ITEMCOLL_NO_HIT); then it falls away,
+ * hopping up first after the third, and fades out after 10 frames. */
 void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
@@ -230,18 +230,21 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         self->sprite.animated = 1;
     }
 }
-/* How a flying block ended is ItemObject::mode in ITEM_STATE_REACT
- * (ItemReaction): it found a kart, was knocked away by another item, timed
- * out and drops, was pushed by a kart and orbits, or bounced off a wall. */
 
 
 #include "game/clGame.h"
 #include "game/ItemHitInline.h"
 
+/* The thrown block speeds up to the class's cap and follows the ground for
+ * up to 300 frames. When a kart other than the thrower is within 30 units
+ * and 45 degrees of its heading, it goes on to Item_MameBlock_HitKart.
+ * Otherwise how it ends is ItemObject::mode in ITEM_STATE_REACT
+ * (ItemReaction): knocked away by another item (Fade), pushed by a kart
+ * (Orbit), bounced off a wall (Fade) or timed out (Drop). */
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Vec wall;
-    float maxv;
-    float accel;
+    float step;
+    float maxSpeed;
     switch (self->subStep) {
     case 0:
         self->hitState = ITEMHIT_ACTIVE;
@@ -255,9 +258,9 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     case 1:
         break;
     }
-    maxv = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
-    accel = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
-    Item_AccelClampVelocity(self, accel, maxv);
+    step = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
+    maxSpeed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
+    Item_AccelClampVelocity(self, maxSpeed, step);
     Item_EaseScale(self, 2.0f);
     state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0,
                                                          Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
@@ -317,7 +320,6 @@ float g_mameBlockHeldScale = 2.0f;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-/* Item.h functions, see the note at the top */
 struct SpriteSlot;
 static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     switch (self->subStep) {
@@ -355,6 +357,8 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     }
 }
 
+/* Held, then thrown (Seek); in ITEM_STATE_REACT the mode picks HitKart,
+ * Fade, Orbit or Drop. Moves the block by its velocity every frame. */
 void Item_Tick_MameBlock(ItemObject *self) {
     ItemWorkCommon *state = &self->common;
     switch (self->state) {

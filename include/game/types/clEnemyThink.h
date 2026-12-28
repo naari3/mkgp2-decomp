@@ -15,7 +15,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 struct PathManager;
 class clEnemyItemInterface;
 class clEnemyRunInterface;
-class SteerMgr;
+class HitPostureMgr;
 struct KartAudioChannel;
 struct CollisionObject;
 struct TornadoEffect;
@@ -45,7 +45,7 @@ public:
     void SetAvoidance(unsigned char v);
     void SetTargetSpeed(float min, float max);
     void SetItemBoxHit(unsigned char v);
-    void SetItemRestore(int enable);
+    void SetPendingItem(int item);
     void SetItemTarget(KartDriver *target);
     void SetPosition(float *pos);
     void SetYaw(float v);
@@ -56,11 +56,11 @@ public:
     AIOwn<KartDriver> driver;               /* 0x10 */
     AIOwn<TornadoEffect> tornado;             /* 0x14 */
     AIOwn<KartAudioChannel> audio;                 /* 0x18 */
-    AIOwn<CollisionObject> extra;                 /* 0x1C */
+    AIOwn<CollisionObject> body;                  /* 0x1C */
     AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
-    AIOwn<SteerMgr> steering;           /* 0x28 */
-    AIOwn<DriveBehavior> aux;             /* 0x2C */
+    AIOwn<HitPostureMgr> posture;           /* 0x28 */
+    AIOwn<DriveBehavior> drive;            /* 0x2C */
     Vec3c position;                  /* 0x30 */
     Vec3c previous;                  /* 0x3C */
     float matrix[12];                     /* 0x48 */
@@ -69,13 +69,13 @@ public:
     int slot;                             /* 0x88: the kart slot again (clEnemyThinkBox passes i twice) */
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char itemBoxHit;                 /* 0x94: set when an item box hits */
-    int restoreTimer;                     /* 0x98 */
-    int restoreItem;                      /* 0x9C */
+    int pendingTimer;                     /* 0x98: 120 after an item box; then pendingItem goes into the item slot */
+    int pendingItem;                      /* 0x9C */
     int cooldown;                         /* 0xA0 */
-    float fa4;                            /* 0xA4: bounds scale */
+    float kartScale;                      /* 0xA4: 2 while the giant mushroom (kyodaika) lasts, else 1 */
     int effectItem;                       /* 0xA8: the item whose effect runs now (ItemDegu grantedItem), -1 none */
     int highBeamTimer, nurunuruTimer, hansyaShieldTimer, heavyTimer, toumeiTimer;   /* 0xAC */
-    int kyuusyuuTimer, shieldTimer, rakugakiTimer, hanakusoTimer, speedTimer; /* 0xC0 */
+    int kyuusyuuTimer, shieldTimer, rakugakiTimer, hanakusoTimer, kyodaikaTimer; /* 0xC0 */
     int specialCoinTimer, starTimer, magnetTimer, uniboTimer, bananaTrainTimer, pumpTimer; /* 0xD4 */
     int itemTimer;                        /* 0xEC: EnemyParam_RollRandRange result; the item-use logic counts it down */
     int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (clEnemyThinkBox) */

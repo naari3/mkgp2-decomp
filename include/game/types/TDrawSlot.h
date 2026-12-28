@@ -9,10 +9,10 @@ struct TDrawEntry;
  * draws. */
 typedef struct TDrawSlot TDrawSlot;
 struct TDrawSlot {
-    /* 0x000 */ int owner;  /* also: id */
+    /* 0x000 */ int owner;
     /* 0x004 */ int rank;
     /* 0x008 */ float dist;
-    /* 0x00C */ int state;  /* also: prio */
+    /* 0x00C */ int state;
     /* 0x010 */ struct TDrawEntry *entry;
 };
 

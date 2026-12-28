@@ -54,17 +54,36 @@ unsigned char DObj_GetBoundingSphere(struct HSD_JObj *j, struct HSD_DObj *d, str
  * triangles of pobj's display list (fans, lines and points add nothing); 0
  * without a pobj or a vertex layout it can read. */
 unsigned int DList_CountFaces(struct HSD_PObj *pobj);
+/* The six sides of a box: fills out[0..5] with pobj's quads in world space
+ * (each GX_QUADS quad, or each pair of triangles of a strip) and returns 1
+ * once it has six, 0 if the list holds fewer (clShadowManager's
+ * BuildFromArchive then tries the same pobj again, forever). */
 unsigned char DList_GetPObjWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuad *out);
 /* Up to capacity quads of pobj's display list in world space (through jobj's
  * matrix): each GX_QUADS quad, and each run of four vertices of a triangle
  * strip, put in quad order. Returns how many it wrote. */
 int DList_GetWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuadInfo *out, int capacity);
+/* Up to capacity triangles and quads of pobj's display list (a strip
+ * gives one for each vertex after its second) in world space, with the
+ * winding reversed.
+ * Returns how many it wrote. */
 int DList_GetWorldFaces(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct SpecialFaceSource *faces, int capacity);
+/* How many vertices pobj's display list sends; 0 without a pobj or a
+ * vertex layout it can read. */
 int DList_CountVertices(struct HSD_PObj *pobj);
+/* The index of attribute attr (a GXAttr: 9 position, 13 texture 0) of each
+ * vertex of the list, in order: GetIndices copies them out, SetIndices
+ * writes them back, SetSequentialIndices numbers them 0, 1, 2 and so on.
+ * 1 on success; 0 when the layout has no attr, or Get/SetIndices meets
+ * more than count vertices (the ones before it are already done). */
 unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
 int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
 unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr);
-/* Debug. */
+/* Debug. A quad, line or point in world space through the current
+ * camera, in one colour (blended), drawn over everything when zalways is
+ * set. DebugDraw_ScreenFill covers scene's whole view with one colour,
+ * depth units in front of the camera without a depth test, blended or,
+ * with additive, added. */
 void DebugDraw_Quad(struct Vec *p0, struct Vec *p1, struct Vec *p2, struct Vec *p3, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_Line(struct Vec *p0, struct Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_Point(struct Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);

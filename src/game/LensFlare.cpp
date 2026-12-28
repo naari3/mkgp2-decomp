@@ -173,6 +173,11 @@ clLensFlare::~clLensFlare() {
     DebugPrintf(" DeleteMapEffect : clLensFlare\n");
 }
 
+/* alpha moves 0x20 a frame: down while the anchor is behind the camera or
+ * the depth the probe read last frame is nearer than 0xFFFD34, up
+ * otherwise. The probe is pointed at the anchor's pixel on the 640x480
+ * screen while it is in view. The flare is turned to point along the
+ * anchor's direction from the screen centre. */
 void clLensFlare::Update() {
     clCamera *scene;
     float(*view)[4];

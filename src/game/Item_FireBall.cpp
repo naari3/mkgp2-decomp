@@ -28,6 +28,14 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
+/* The fire balls (ITEM_FIRE_BALL_M, ITEM_FIRE_BALL_L). Held until used,
+ * then thrown with a glow trail; for 300 frames the ball hops along the
+ * ground and bounces off walls, eight times at most, with a splash at each
+ * bounce (Item_FireBall_HeldThrown). On a kart it rides along it and
+ * delivers the hit at the end of the rebound (`bounces` is 1 there when it
+ * struck); a blocking kart, an item or the last wall put it out with a
+ * splash; a kart that holds it off sends it back; pushed, it circles the
+ * pusher; a fall or its time running out make it fade on the ground. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
     int i;
@@ -330,13 +338,13 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
 
 static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     switch (self->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         Item_FireBall_SpawnHitSplash(self, w, 3, 0.0f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         Item_FireBall_SpawnHitSplash(self, w, 4, 0.0f);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         Item_FireBall_SpawnHitSplash(self, w, 5, self->rotation.y);
         break;
     }

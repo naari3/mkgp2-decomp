@@ -1311,6 +1311,13 @@ float KartMovement::GetWheelDrop(int i) {
     return d;
 }
 
+/* The yaw angle from the forward row of the orientation. */
+void KartMovement::UpdateYaw() {
+    Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
+    Car_Vec3Normalize(&dir);
+    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+}
+
 /* ---- KartMovement::SetRotation ---- */
 
 void KartMovement::SetRotation(float *m) {
@@ -1324,19 +1331,7 @@ void KartMovement::SetRotation(float *m) {
     this->orientation.m[3][0] = tx;
     this->orientation.m[3][1] = ty;
     this->orientation.m[3][2] = tz;
-    Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
-    float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    if (len <= 0.0f) {
-        dir.z = 0.0f;
-        dir.y = 0.0f;
-        dir.x = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        dir.x *= inv;
-        dir.y *= inv;
-        dir.z *= inv;
-    }
-    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+    UpdateYaw();
 }
 
 /* ---- KartMovement::SetPosition ---- */
@@ -1350,19 +1345,7 @@ void KartMovement::SetMatrix(float *m) {
         ((float *)this->orientation.m)[i] = m[i];
     }
     SetV3(&this->posXYZ, m[12], m[13], m[14]);
-    Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
-    float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    if (len <= 0.0f) {
-        dir.z = 0.0f;
-        dir.y = 0.0f;
-        dir.x = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        dir.x *= inv;
-        dir.y *= inv;
-        dir.z *= inv;
-    }
-    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+    UpdateYaw();
 }
 
 void KartMovement::SetPosition(Vec *pos, u8 flag) {

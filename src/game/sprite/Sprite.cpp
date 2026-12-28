@@ -189,6 +189,11 @@ static inline void SpriteAnim_InitLayers(int *ids, int *sorted) {
     for (i = 0; i < 120; i++) { ids[i] = -1; sorted[i] = -1; }
 }
 
+/* Finds, at the animation's current time, the first layer (lowest layer
+ * number first, children searched in place) that shows resource parameter
+ * wanted, and fills out with its position, scale, rotation and colours
+ * combined with those of its parents. 1 when found; 0 when not, or when the
+ * frame list has 120 layers or more. */
 unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
                              short r, short g, short b, short a, int wanted, SpriteAnimSample *out,
                              float x, float y, float sx, float sy, float angle, float alpha) {
@@ -273,6 +278,11 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
     }
 }
 
+/* Draws the frame list at the animation's current time, layer by layer
+ * from the lowest layer number: each layer's latest key shows a resource
+ * or a child list (drawn in turn), with its matrix, alpha and colour
+ * offsets combined with the parents'. Draws nothing for 120 layers or
+ * more. SpriteAnim_SampleTree walks the list the same way. */
 void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix,
                    short r, short g, short b, short a, float alpha) {
     int sorted[120], ids[120];
@@ -688,6 +698,8 @@ void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n) {
     }
 }
 
+/* Turns the file's offsets into pointers; params, when given, replaces the
+ * file's own parameter table. 0 without a file, else 1. */
 int SprFile_Relocate(SpriteAnimData *f, short *params) {
     if (f == 0) {
         return 0;

@@ -123,6 +123,10 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     SpriteHandle_ResetAll();
 }
 
+/* The pedal and brake step to the next or previous of the 14 courses, one
+ * per press, and load its model at offset 0. Otherwise button 0x400 picks
+ * the value and the wheel steps it once, then every third frame after 20
+ * frames held. Then prints the values. */
 void clCSSceneCourceAdj::Update() {
     if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
         if (g_adjCourseRepeat < 0) {

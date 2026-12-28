@@ -25,6 +25,8 @@ extern "C" float Float_Abs(float x) {
     return x;
 }
 
+/* The tufts by course variant, short round / long round: none on 0;
+ * a and c / d on 1; a and d / d on 2; b and e / e on 3. */
 clPCGrass::clPCGrass() {
     int mask = 0;
     int i, n;

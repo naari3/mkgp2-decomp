@@ -14,21 +14,12 @@
 #include "game/PathCursor.h"
 #include "game/types/math_fns.h"
 extern "C" {
-/* RaceContextArray::PerFrameUpdate (0x800A45B8): per-frame pass over the
- * race-context slot array. The first loop refreshes every live slot's
- * matrices and position from its source (a matrix or a position vector)
- * and clears its target. Once the race has started, the second loop pairs
- * every live slot with every other one: karts (types 0..3) and type-6
- * objects try to acquire each other as targets, and a type-7 slot either
- * counts down its lock on its own target or locks onto a kart/type-6 slot
- * that comes within its hit radius. */
-
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
 
 } /* extern "C" */
 
-/* ---- RaceContextSlot::~RaceContextSlot ---- */
+/* ---- RaceContextSlot ---- */
 
 RaceContextSlot::RaceContextSlot()
 {
@@ -50,7 +41,7 @@ RaceContextSlot::~RaceContextSlot() {}
 
 /* ItemObject_TryAcquireTarget (0x800A4F64): homing lock-on test. The target
  * must be free, within maxDist and inside +-halfAngle degrees of the item's
- * heading. Karts of types 0..3 that designate this seeker take priority.
+ * heading. Karts (RACESLOT_KART_*) that designate this seeker take priority.
  * Other candidates compete on distance. */
 int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle, int selfIndex,
                                 int targetIndex, RaceContextSlot *target) {
@@ -119,12 +110,10 @@ RaceContextArray::RaceContextArray() {
     ClearSlots();
 }
 
-/* The 128 slots are one object, g_raceContexts (clGame.cpp). Its destructor
- * and constructor are the RaceContextArray members; the slot's are at the
- * end of this file. */
+/* The 128 slots are one object, g_raceContexts (clGame.cpp). */
 RaceContextArray::~RaceContextArray() {}
 
-/* ---- slot drivers ---- */
+/* ---- kart slots ---- */
 
 static inline void Slot_Clear(RaceContextSlot *slot) {
     slot->type = RACESLOT_FREE;
@@ -181,7 +170,7 @@ int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartD
     return -1;
 }
 
-/* ---- RaceContextSlot ---- */
+/* ---- item slots, the per-frame pass ---- */
 
 static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject *item,
                                  int ownerIndex, KartDriver *ownerKart) {
@@ -255,6 +244,15 @@ static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlo
     }
 }
 
+/* Per-frame pass over the slots. The first loop refreshes every live slot's
+ * matrices and position from its source (a matrix or a position vector)
+ * and clears its target. Once the race has started, the second loop pairs
+ * every live slot with every other one: player karts (RACESLOT_KART_FIRST..
+ * LAST) and CPU karts (RACESLOT_CPU_KART) try to acquire each other as
+ * targets; an item (RACESLOT_ITEM) counts down ownerLock, which keeps it off
+ * its own owner (not for hammers), and locks onto a player kart within 18
+ * units or a CPU kart within 24. Then each slot's modeTimer runs down to
+ * RACESLOT_PHASE_NONE. */
 void RaceContextArray::PerFrameUpdate() {
     int k;
     int i;

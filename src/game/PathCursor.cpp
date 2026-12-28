@@ -12,12 +12,7 @@ static float PathCursor_Sqrt(float x);
 
 /* Start the cursor on the path with the given key. */
 PathCursor::PathCursor(Waypoint *path) {
-    count = 0;
-    cursor = -1;
-    points = path;
-    if (path != 0) {
-        count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
-    }
+    ResetToPath(path);
     progress = 0;
 }
 
@@ -33,21 +28,14 @@ void PathCursor::ResetToPath(Waypoint *path) {
     }
 }
 
-/* PathCursor::FindNearest @ 0x80046680 (0x1D8).
- * Keep squared distance in the dx web so the sqrt input and return share
+/* Keep squared distance in the dx web so the sqrt input and return share
  * the target FPR, while the first two squared terms use a scratch register.
- * Private copies leave the already-matched PathCursor family unchanged.
  */
-static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, float z) {
-    Waypoint *p;
+static float WaypointDistance(const Waypoint *p, float x, float y, float z) {
     float dx;
     float dy;
     float dz;
 
-    if (path->points == 0) {
-        return -1.0f;
-    }
-    p = &path->points[path->cursor];
     dx = p->x - x;
     dy = p->y - y;
     dz = p->z - z;
@@ -55,21 +43,24 @@ static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, f
     return PathCursor_Sqrt(dx);
 }
 
+static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, float z) {
+    Waypoint *p;
+
+    if (path->points == 0) {
+        return -1.0f;
+    }
+    p = &path->points[path->cursor];
+    return WaypointDistance(p, x, y, z);
+}
+
 static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, float y, float z) {
     Waypoint *p;
-    float dx;
-    float dy;
-    float dz;
 
     if (path->points == 0) {
         return -1.0f;
     }
     p = &path->points[PathCursor_Wrap(path, step)];
-    dx = p->x - x;
-    dy = p->y - y;
-    dz = p->z - z;
-    dx = dx * dx + dy * dy + dz * dz;
-    return PathCursor_Sqrt(dx);
+    return WaypointDistance(p, x, y, z);
 }
 
 int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {

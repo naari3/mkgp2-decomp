@@ -30,6 +30,14 @@
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
+ * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
+ * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
+ * kart or an item it opens (Item_ResolveHit): a kart it struck directly
+ * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or
+ * an explosion (ITEM_BOMB_EXPLOSION). A kart that holds it off sends it
+ * back; pushed, it circles the pusher; a fall or the hit registry dropping
+ * it make it fall and fade. */
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -266,8 +274,9 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         {
-            /* Outcome of the egg (0 = direct hit, 1 = hit and explosion,
-             * 2 = item): in battle the fixed sequence, in turn. */
+            /* What the egg holds (u00.directHit, Item_ResolveHit): 0 only
+             * the hit, 1 a teresa, 2 an explosion. In versus mode the fixed
+             * sequence, in turn, else at random. */
             unsigned char tbl[9] = { 0, 2, 1, 2, 0, 1, 2, 0, 1 };
 
             if (g_gameMode == GAMEMODE_VS) {

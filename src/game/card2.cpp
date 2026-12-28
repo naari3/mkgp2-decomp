@@ -814,6 +814,9 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
     }
 }
 
+/* Grants each gold item (tarai, shell, banana) whose flag is 1; if any was,
+ * plays sound 1 and gives title 0x72 to a card without a title. Always
+ * marks the card used. */
 void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana,
                                    int unused) {
     if (goldTarai == 1) {
@@ -838,6 +841,9 @@ void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKo
     }
 }
 
+/* The ItemId that unlock slot idx stands for: its kItemBaseIdTable id, or
+ * the first kItemUnlockRemap upgrade whose extra flag the card has; 0 for
+ * a slot out of range. */
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
     int id;
     int i;
@@ -902,6 +908,8 @@ unsigned char PlayerData::HasExtraItem() {
     return 0;
 }
 
+/* How many items the card has unlocked, an item with two slots (see
+ * ExcludePairs) counted once when it has both. */
 int PlayerData::CountItems() {
     int n = 0;
     int i;

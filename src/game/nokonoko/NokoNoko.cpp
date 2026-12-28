@@ -496,6 +496,8 @@ unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     return hit;
 }
 
+/* How many NokoNoko are knocked out (state NOKO_KNOCKED or later); 0 while
+ * they are disabled. */
 int NokoNoko_CountDefeated(void) {
     int count;
     NokoNoko *p;
@@ -557,6 +559,8 @@ void NokoNoko_UpdateAll(void) {
 #include "game/ServiceButtonPrivate.h"
 #include "game/types/operator_new.h"
 
+/* Frees every NokoNoko and the four models when enabled, then clears the
+ * state and seeds the random table index from the clock (seconds mod 64). */
 void NokoNoko_Shutdown(void) {
     int i;
     unsigned int t;

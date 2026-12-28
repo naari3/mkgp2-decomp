@@ -32,7 +32,7 @@ public:
     float blinkT;
     int state;  /* enum State */
     int rank;
-    unsigned char noRecord;   /* Card_IsCardInReader (card flag): skip the name entry */
+    unsigned char cardInReader;   /* Card_IsCardInReader: with a card the name entry is skipped */
     unsigned char ghostAppeared;
     float time;
     float unused30;  /* written, never read */

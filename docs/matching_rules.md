@@ -86,6 +86,19 @@ below say the same thing.
   the same object. `tools/helpers/reverse_check.py UNIT` tests a file,
   `reverse_source.py FILE --write` turns it. A branch made before the landing:
   turn the version you started from and your own version, then merge the two.
+- 2026-12-28 09:20Z: units without `-inline deferred` were probably reversed too.
+  In KartItem.cpp and Item.cpp functions at low addresses hold the body of
+  functions at higher ones (GetKartRootMtx six times, all of
+  Item_AdvanceTrackedHomingState), which only happens when the later address
+  comes earlier in the source. Both are turned; `tools/helpers/reverse_check.py`
+  passes for 119 more. `docs/thread_tips.md`, "A copy of a later function".
+- 2026-12-28 09:05Z: statements that a file writes out in several functions are
+  usually one small function that `-inline auto` expanded (measured: folding
+  them back keeps main.dol identical in most places tried). Make them a member
+  or a static function when the DOL stays the same. Candidates:
+  `python3 tools/helpers/repeated_runs.py FILE...`. Early `return 0` values,
+  the type of a return value and the order of the arguments' loads are what
+  makes a fold differ; try `void` or a changed parameter list before giving up.
 - 2026-12-28 07:50Z: every game source is built with one set of flags,
   `cflags_game` in configure.py (`-RTTI on -Cpp_exceptions on -use_lmw_stmw on
   -rostr`). Do not repeat them in `extra_cflags`, do not switch them off for a

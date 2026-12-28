@@ -63,6 +63,11 @@ void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, floa
     Draw2D_TextF1ScaledRGBA(obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, buf.c);
 }
 
+/* Opens in 15 frames (to 1.1 times size by frame 10, then back to 1) and
+ * shows the pedal prompt. On the pedal, button 0x2000 or after 180 frames
+ * it flashes lamp 0 and closes in 15 frames, swelling for 5 and shrinking
+ * to nothing while it fades, then sets finished. Positions are offsets
+ * from the window centre (320, 262). */
 void clCSPartsMsgWindow::Update() {
     float k;
 

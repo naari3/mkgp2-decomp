@@ -829,6 +829,9 @@ void DrawScreenFill(int layer, float red, float green, float blue, float alpha) 
 
 extern "C" {
 
+/* Digit `digit` of time t (seconds) on the clock, counted from the right:
+ * 0 to 2 the thousandths, hundredths and tenths, 4 and 5 the seconds, 7 and
+ * 8 the minutes; 3 and 6 give 11 and 10, the seconds and minutes marks. */
 int Time_GetClockDigit(unsigned int digit, float t) {
     switch (digit) {
     case 0:

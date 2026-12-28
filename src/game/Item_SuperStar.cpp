@@ -22,13 +22,20 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
-unsigned int g_superStarSpriteClass = 0x93;
+unsigned int g_superStarModelIndex = 0x93; /* it_w_06_microphone.dat */
 float g_superStarHandScale = 1.5f;
 float g_superStarSparkScale = 1.5f;
 float g_superStarRiseAccel = 0.02f;
 float g_superStarFadeHeight = 10.0f;
-float g_superStarVelDecay = 1.8000001f;
+float g_superStarOrbitScale = 1.8000001f;
 
+/* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a
+ * spark spray around it (Item_Tick_SuperStar). Used (launch 1), it stays at
+ * the spot by the kart where it was let go, spins two turns, then rises,
+ * dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and easing
+ * to g_superStarOrbitScale. The fade test of the rise compares
+ * g_superStarFadeHeight with u18.f, which the spin left at 0. launch 2 drops
+ * it at once. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
     Vec v;
@@ -68,7 +75,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->timers[0] = 5;
     }
-    Item_EaseScale(self, g_superStarVelDecay);
+    Item_EaseScale(self, g_superStarOrbitScale);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->u14.height;
@@ -117,7 +124,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(g_superStarSpriteClass);
+        self->sprite.InitNonLoop(g_superStarModelIndex);
         self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);

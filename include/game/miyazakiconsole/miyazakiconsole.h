@@ -66,6 +66,8 @@ struct Menu {
     MenuCallback callback;
     void *user;
 
+    void CursorUp();
+    void CursorDown();
     Menu(const char *name) {
         unsigned long i = 0;
         if (name != 0) {

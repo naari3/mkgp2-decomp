@@ -1,6 +1,7 @@
-/*
- * Daily clock / operation clock helpers, 0x8008C930..0x8008CB3C.
- */
+/* Time of day in seconds from the RTC: DailyClock_GetCurrentSeconds for
+ * PlayStats' session times (its argument is not read), and the operation
+ * clock (game/types/OperationClockState.h), which times a play from
+ * StartTick to CommitDelta and counts on past midnight. */
 
 #include "game/types/OSCalendarTime.h"
 #include "dolphin/os.h"

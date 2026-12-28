@@ -472,7 +472,7 @@ void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
         }
         break;
     case 1:
-        self->slot.BindResource(0x86);
+        self->slot.BindResource(0x86); /* eff_plate_waterring.dat */
         self->slot.alpha = 1.0f;
         switch (self->work.flags[0]) {
         case 1:

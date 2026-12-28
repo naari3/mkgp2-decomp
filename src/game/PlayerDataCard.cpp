@@ -208,6 +208,8 @@ unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
 
 extern "C" {
 
+/* The cup's rank in class cc (a challenge CupId counts as its cup); 0 for
+ * a class or cup out of range. */
 int PlayerData::GetCupRank(int cc, int cup) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;

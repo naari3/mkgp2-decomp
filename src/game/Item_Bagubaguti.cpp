@@ -23,6 +23,13 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The bagubaguti (ITEM_BAGUBAGUTI, it_v_03_bag.dat): a biting bag held in
+ * the hand and thrown (launch 1) or dropped (launch 2). On the ground it
+ * wanders in a slow circle around the spot it landed on, never more than
+ * 100 units from it, turning off walls and karts that deflect it. A kart
+ * it bites loses its item (KartDriver::CancelItem) as a hit. It goes when
+ * the hit registry drops it (ItemHitRegistry_RemoveEntry; the 900-frame
+ * timer passed there is not used). */
 static void Item_Bagubaguti_Fade(ItemObject *self) {
     int landed;
     Item_EaseScale(self, 2.4f);

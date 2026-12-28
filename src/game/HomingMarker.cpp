@@ -139,6 +139,9 @@ static inline void DrawLayer(SharedEffect *fx, HomingReticleLayer *sub, int k, i
 
 extern "C" {
 
+/* Draws the five layers at the marker's screen position, unless it is off
+ * or behind the camera: layer 0 from slot 0, layers 1 and 2
+ * from slot 1, 3 from slot 2 and 4 from slot 3. */
 void HomingReticle::Draw() {
     SharedEffect *fx;
     float x;
@@ -168,9 +171,7 @@ void HomingReticle::Draw() {
 
 /*
  * 0x80172844..0x80172948: homing target handle update: projects the world
- * anchor to the screen and eases the marker toward it. The TU owns the homing
- * marker .rodata 0x8036E8B0..0x8036E978 (texture names, slot table, colors,
- * wobble offsets and the zero initializer of the screen position).
+ * anchor to the screen and eases the marker toward it.
  */
 
 inline void HomingReticle::SetPos(float x, float y, float z) {
@@ -203,7 +204,7 @@ void EffectHandle::Update() {
 }
 }
 
-/* Homing-target marker animation. Constants and colors are owned by adjacent TUs. */
+/* Homing-target marker animation. */
 static inline float Interpolate(const float &from, const float &to, float t) {
     return t * (to - from) + from;
 }

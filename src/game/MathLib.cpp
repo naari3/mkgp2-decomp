@@ -517,9 +517,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     Vec pos;
     Vec dir;
 
-    pos.x = m[3][0];
-    pos.y = m[3][1];
-    pos.z = m[3][2];
+    Mtx44_GetTranslation_ColMajor(&pos, m);
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
@@ -532,9 +530,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4]) {
     Vec pos;
     Vec dir;
 
-    pos.x = m[3][0];
-    pos.y = m[3][1];
-    pos.z = m[3][2];
+    Mtx44_GetTranslation_ColMajor(&pos, m);
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
@@ -547,9 +543,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     Vec pos;
     Vec dir;
 
-    pos.x = m[3][0];
-    pos.y = m[3][1];
-    pos.z = m[3][2];
+    Mtx44_GetTranslation_ColMajor(&pos, m);
     dir.x = -1.0f;
     dir.y = 0.0f;
     dir.z = 0.0f;
@@ -562,9 +556,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     Vec pos;
     Vec dir;
 
-    pos.x = m[3][0];
-    pos.y = m[3][1];
-    pos.z = m[3][2];
+    Mtx44_GetTranslation_ColMajor(&pos, m);
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;

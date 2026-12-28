@@ -241,6 +241,9 @@ clWater::~clWater() {
     DebugPrintf(" DeleteMapEffect : clWater\n");
 }
 
+/* On cup 8 (CUP_DN), sets inside while the race has started and the
+ * player's kart is within sBounds on x and z; Draw then skips the water.
+ * The loops over the items do nothing. */
 void clWater::Update() {
     struct KartDriver *kart;
     float(*m)[4];

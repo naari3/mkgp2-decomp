@@ -25,6 +25,10 @@ typedef struct RaceSound {
     ~RaceSound();
     void Update();
     void Command(unsigned int cmd, int on);
+    void StopBgm(int i);
+    void FadeBgm(int i);
+    void UpdateBgmVolume(int i);
+    void EndMode();
 } RaceSound;
 
 #endif /* GAME_TYPES_RACESOUND_H */

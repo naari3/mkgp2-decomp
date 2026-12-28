@@ -61,15 +61,19 @@ void KartAudioChannel_DebugPrint(float en, float et, float sn, float st) {
     DebugPrintf("s n %f t %f", sn, st);
 }
 
-void KartAudioChannel::PlayThrowConfirmSE(int itemId) {
+/* The item an alias stands for; ids from 0x115 on have none. */
+static int GetSourceItemId(int itemId) {
     signed char aliasScratch;
-    int srcId;
 
     if (itemId < 0x115) {
-        srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
-    } else {
-        srcId = itemId;
+        return ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
     }
+    return itemId;
+}
+
+void KartAudioChannel::PlayThrowConfirmSE(int itemId) {
+    int srcId = GetSourceItemId(itemId);
+
     switch (srcId) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
@@ -118,14 +122,8 @@ void KartAudioChannel::PlayThrowConfirmSE(int itemId) {
 }
 
 void KartAudioChannel::PlayHitConfirmSE(int itemId) {
-    signed char aliasScratch;
-    int srcId;
+    int srcId = GetSourceItemId(itemId);
 
-    if (itemId < 0x115) {
-        srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
-    } else {
-        srcId = itemId;
-    }
     PlaySEByItemId(srcId);
     switch (srcId) {
     case ITEM_HARISENBON:
@@ -175,14 +173,8 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
  * (jumptable_803F9968 in .data).
  */
 void KartAudioChannel::StopSEByItemId(int itemId) {
-    signed char aliasScratch;
-    int srcId;
+    int srcId = GetSourceItemId(itemId);
 
-    if (itemId < 0x115) {
-        srcId = ItemAlias_DestToSource(itemId & 0xFF, &aliasScratch);
-    } else {
-        srcId = itemId;
-    }
     switch (srcId) {
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:

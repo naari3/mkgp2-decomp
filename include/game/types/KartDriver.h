@@ -29,17 +29,17 @@ enum KartRenderPass {
  * are named as far as some unit reads them; the rest is padding. */
 typedef struct KartDriver KartDriver;
 struct KartDriver {
-    /* 0x000 */ struct clNormal3D *model;  /* also: kart */
-    /* 0x004 */ struct clNormal3D *lodMid;  /* also: wheelA */
-    /* 0x008 */ struct clNormal3D *lodFar;  /* also: wheelB */
-    /* 0x00C */ struct clNormal3D *driver;  /* also: character */
+    /* 0x000 */ struct clNormal3D *model;
+    /* 0x004 */ struct clNormal3D *lodMid;
+    /* 0x008 */ struct clNormal3D *lodFar;
+    /* 0x00C */ struct clNormal3D *driver;
     /* 0x010 */ struct clNormal3D *animation;
     /* 0x014 */ struct clNormal3D *other;
     /* 0x018 */ struct clNormal3D *shadow;  /* mario_shadow_dat model (far table for modes 2/3) */
     /* 0x01C */ struct clNormal3D *accessory;
     /* 0x020 */ struct clNormal3D *ponytail;  /* Peach only: sPeachPonytailModel */
-    /* 0x024 */ struct clNormal3D *parts[49];  /* also: slots */
-    /* 0x0E8 */ struct HSD_JObj *wheel[4];  /* also: tires */
+    /* 0x024 */ struct clNormal3D *parts[49];
+    /* 0x0E8 */ struct HSD_JObj *wheel[4];
     /* 0x0F8 */ struct HSD_JObj *ground[4];
     /* 0x108 */ struct HSD_JObj *barJoint;  /* Mametchi kart bar joint (modes 2/3) */
     /* 0x10C */ struct HSD_JObj *engine;
@@ -70,7 +70,7 @@ struct KartDriver {
     /* 0x170 */ float baseRotZ;
     /* 0x174 */ unsigned char showAccessory;
     /* 0x178 */ int equipTimer;  /* the equip timer KartDriver::UpdateEquipped counts down */
-    /* 0x17C */ float (*matrixSource)[4];  /* also: matrix */
+    /* 0x17C */ float (*matrixSource)[4];
     /* 0x180 */ float matrix[3][4];  /* KartDriver::ItemStateMachine's world matrix copy */
     /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
     /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
@@ -89,8 +89,8 @@ struct KartDriver {
     /* 0x1E8 */ int visible;  /* -1 at Init */
     /* 0x1EC */ int previousState;  /* enum KartAnimId, the animation before currentState */
     /* 0x1F0 */ int currentState;  /* enum KartAnimId (SetAnimState) */
-    /* 0x1F4 */ int slot;  /* also: eventType, id */
-    /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
+    /* 0x1F4 */ int slot;
+    /* 0x1F8 */ int chara;
     /* 0x1FC */ unsigned char pad_1FC[0x8];
     /* 0x204 */ unsigned char animLoop;  /* SetAnimState */
     /* 0x205 */ unsigned char throwBack;  /* set when the item is thrown backwards; cleared whenever it is dropped */
@@ -102,7 +102,7 @@ struct KartDriver {
     /* 0x231 */ unsigned char pad_231[0x3];
     /* 0x234 */ int animParam;  /* SetAnimState */
     /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
-    /* 0x23C */ int rank;  /* race position, 0 = first (was airState; also: slot) */
+    /* 0x23C */ int rank;  /* race position, 0 = first */
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartDriver::RecordRank) */
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
@@ -128,12 +128,12 @@ struct KartDriver {
     /* 0x2C4 */ signed char itemKind;  /* enum ItemTargetPick of the held item (game/types/ItemClassRow.h) */
     /* 0x2C5 */ unsigned char finished;
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
-    /* 0x2CC */ int coins;  /* also: section */
+    /* 0x2CC */ int coins;
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, RaceSound: player */
     /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: KartDriver::ItemStateMachine */
     /* 0x2D8 */ int turnBank;  /* the steering pose group last drawn: KARTANIM_TAMB_CEN (Init), _TAMB_L, _TAMB_R or HANDLE */
     /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */
-    /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
+    /* 0x304 */ struct ItemEffectBus *itemBus;
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
     /* 0x30C */ struct KartTireFX *tireFX;
     /* 0x310 */ float klaxonTime;  /* frames of the klaxon left once it is first sounded (60; KartDriver::TickKlaxon) */
@@ -246,6 +246,12 @@ struct KartDriver {
     int QueryEffectStateFromIse();
     int GetHitFaceVariant();
     void RecordItemHit(int resource, int value);
+    void TickStage(float hit, float rearm);
+    void FindSpecialJoints(int characterId, int mode);
+    void FindModelJoints(int characterId);
+    void BlendRoots(struct HSD_JObj *to);
+    void StepLoop();
+    void StepTransition();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

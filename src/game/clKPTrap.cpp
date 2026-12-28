@@ -71,6 +71,11 @@ static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y) {
     }
 }
 
+/* Sets up the walls the round uses (by number: 1, 2, 4 on the short round,
+ * 2, 4, 8 reversed; 1, 3, 5, 6, 7 on the long round, 3, 5, 6, 7, 8
+ * reversed): the trigger zone from the first quad of its "hani" joint, the
+ * faces it adds when it rises from its "atari" joint, and a Kamek
+ * (MapEffectFA) at the wall. A wall missing a joint is skipped. */
 clKPTrap::clKPTrap() {
     int bit;
     unsigned int mask;
@@ -187,6 +192,10 @@ clKPTrap::~clKPTrap() {
     DebugPrintf(" DeleteMapEffect : clKPTrap\n");
 }
 
+/* A waiting wall arms its spell when a kart that has not finished is in
+ * its trigger zone. When the spell lets go, its faces join the special
+ * face mesh and it grows in 20 frames: up to 1.5 times its height over the
+ * first 15 on a sine, then back to its full height. */
 void clKPTrap::Update() {
     int i;
     GrowEntry *e;

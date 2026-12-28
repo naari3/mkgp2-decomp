@@ -1,5 +1,5 @@
 /* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
-char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 51, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 50, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 49, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/HSD_JObj.h"
@@ -13,6 +13,14 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 #include "game/types/MtxTypes.h"
 
 #include "game/MathLib.h"
+/* The banana train (ITEM_BANANA_TRAIN, it_k_03_triple_banana.dat): three
+ * bananas (ITEM_BANANA_TRAIN_CAR) on strings, held in the hand
+ * (Item_BananaTrain_Held), then dragged behind the kart for up to 600 frames,
+ * each kept within 25 units of the one in front (Item_BananaTrain_Trail).
+ * When one hits or is hit, all three come loose (BananaTrainScatter_Update,
+ * or BananaTrainOrbit_Update around the kart that hit them) and the kart
+ * gets ITEMFX_BANANA_TRAIN_DONE; at the end of the time, or once the kart
+ * loses ITEMFX_BANANA_TRAIN, they just scatter. */
 struct ItemObject;
 #include "game/Item.h"
 struct KartDriver;
@@ -27,7 +35,7 @@ static inline void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float 
     Vec3_Scale((1.0f / d) * len, out, v);
 }
 
-void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
+void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     int landed;
     Vec tgt;
     Vec diff;
@@ -288,7 +296,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
             Item_BananaTrain_Held(self, sub);
             break;
         case ITEM_STEP_RUN:
-            Item_BananaTrain_Thrown(self, sub);
+            Item_BananaTrain_Trail(self, sub);
             break;
         }
         break;

@@ -23,6 +23,8 @@ struct clCSAnim {
     void ResetTrack(int id);
     void PlayTrack(int id);
     void Append(clCSAnim *add);
+    void StepFrame();
+    struct CSAnimKey *NextKey();
 };
 
 #endif /* GAME_TYPES_CLCSANIM_H */

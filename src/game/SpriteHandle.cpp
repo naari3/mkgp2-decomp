@@ -767,47 +767,51 @@ extern "C" void SpriteHandle_Destroy(int h) {
     }
 }
 
+/* Draws nothing (callbackOn 0) when all four corners lie off one side of the
+ * 640 x 480 screen. */
+void SpriteHandle::UpdateCull() {
+    float minX, minY, maxX, maxY;
+    minX = corner[0][0];
+    maxX = corner[0][0];
+    minY = corner[0][1];
+    maxY = corner[0][1];
+    for (int i = 0; i < 4; i++) {
+        float x = corner[i][0];
+        if (x < minX) {
+            minX = x;
+        }
+        if (maxX < x) {
+            maxX = x;
+        }
+        float y = corner[i][1];
+        if (y < minY) {
+            minY = y;
+        }
+        if (maxY < y) {
+            maxY = y;
+        }
+    }
+    callbackOn = 1;
+    if (640.0f < minX) {
+        callbackOn = 0;
+    }
+    if (maxX < 0.0f) {
+        callbackOn = 0;
+    }
+    if (480.0f < minY) {
+        callbackOn = 0;
+    }
+    if (maxY < 0.0f) {
+        callbackOn = 0;
+    }
+}
+
 extern "C" void SpriteHandle_RecomputeCull(int h) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
         if (s->dirty) {
-            int i;
-            float maxY, maxX, minX, minY;
             s->UpdateClipFlags();
-            minX = s->corner[0][0];
-            minY = s->corner[0][1];
-            maxX = minX;
-            maxY = minY;
-            for (i = 0; i < 4; i++) {
-                float x = s->corner[i][0];
-                float y;
-                if (x < minX) {
-                    minX = x;
-                }
-                if (maxX < x) {
-                    maxX = x;
-                }
-                y = s->corner[i][1];
-                if (y < minY) {
-                    minY = y;
-                }
-                if (maxY < y) {
-                    maxY = y;
-                }
-            }
-            s->callbackOn = 1;
-            if (640.0f < minX) {
-                s->callbackOn = 0;
-            }
-            if (maxX < 0.0f) {
-                s->callbackOn = 0;
-            }
-            if (480.0f < minY) {
-                s->callbackOn = 0;
-            }
-            if (maxY < 0.0f) {
-                s->callbackOn = 0;
-            }
+            s->UpdateCull();
             s->dirty = 0;
         }
     }
@@ -1248,41 +1252,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     if (!keep) {
         h->callbackOn = 1;
     } else {
-        float maxY;
-        float maxX;
-        float minX = h->corner[0][0];
-        float minY = h->corner[0][1];
-        maxX = minX;
-        maxY = minY;
-        for (int i = 0; i < 4; i++) {
-            float x = h->corner[i][0];
-            if (x < minX) {
-                minX = x;
-            }
-            if (maxX < x) {
-                maxX = x;
-            }
-            float y = h->corner[i][1];
-            if (y < minY) {
-                minY = y;
-            }
-            if (maxY < y) {
-                maxY = y;
-            }
-        }
-        h->callbackOn = 1;
-        if (640.0f < minX) {
-            h->callbackOn = 0;
-        }
-        if (maxX < 0.0f) {
-            h->callbackOn = 0;
-        }
-        if (480.0f < minY) {
-            h->callbackOn = 0;
-        }
-        if (maxY < 0.0f) {
-            h->callbackOn = 0;
-        }
+        h->UpdateCull();
     }
     h->dirty = 0;
     return MakeHandleId(type, index);
@@ -1302,19 +1272,7 @@ extern "C" void ResEntry_ReleaseAll(void) {
     int i;
     for (i = 0; i < 600; i++) {
         ResourceSlot *e = &g_spriteResSlots[i];
-        if (e->palette != 0 && e->id < 0x2B00) {
-            TEXReleasePalette(&e->palette);
-        }
-        delete[] e->texObjs;
-        delete[] e->tlutObjs;
-        delete[] e->tlutNames;
-        e->id = 0;
-        e->group = -1;
-        e->palette = 0;
-        e->count = 0;
-        e->texObjs = 0;
-        e->tlutObjs = 0;
-        e->tlutNames = 0;
+        ResEntry_Release(e);
         g_spriteResRefCounts[i] = 0;
     }
 }

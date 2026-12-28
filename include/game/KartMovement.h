@@ -124,6 +124,7 @@ struct KartMovement {
     void SetRotation(float *m);
     void OrientFromCorners();
     void RotateByYaw(float angle);
+    void UpdateYaw();
     void PitchUpAndLift(float, float, float); /* the arguments are not used */
     void AddHorizontalImpulse(const Vec *input);
     void CollisionUpdate();

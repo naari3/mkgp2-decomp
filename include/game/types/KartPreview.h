@@ -66,6 +66,7 @@ struct KartPreview {
     void StartPose();
     void Clear();
     void SetAnim(int anim);
+    void DriveLean(int set);
 };
 
 typedef char KartPreview_size_check[sizeof(KartPreview) == 0x168 ? 1 : -1];

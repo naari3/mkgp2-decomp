@@ -27,8 +27,8 @@ struct SpriteSlot {
     /* 0x00A */ signed char state;  /* SpriteAnimState */
     /* 0x00B */ unsigned char pad_00B[0x1];
     /* 0x00C */ float frame;
-    /* 0x010 */ float speed;  /* also: scale */
-    /* 0x014 */ signed char animated;  /* also: visible */
+    /* 0x010 */ float speed;
+    /* 0x014 */ signed char animated;
     /* 0x015 */ unsigned char pad_015[0x3];
     /* 0x018 */ float alpha;
     /* 0x01C */ float r;
@@ -36,8 +36,8 @@ struct SpriteSlot {
     /* 0x024 */ float b;
     /* 0x028 */ signed char castShadow;  /* item objects: draw the ground shadow */
     /* 0x029 */ unsigned char pad_029[0x3];
-    /* 0x02C */ float translate_dx;  /* also: u */
-    /* 0x030 */ float translate_dy;  /* also: v */
+    /* 0x02C */ float translate_dx;
+    /* 0x030 */ float translate_dy;
     /* 0x034 */ float matrix[3][4];  /* bound by SpriteSlot_SetMatrixSourceEnabled */
 
     void SetScale(float scale);

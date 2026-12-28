@@ -369,6 +369,8 @@ struct clMoveTex : clMapEffectParts {
 
 #include "game/types/clMapEffectDKC.h"
 
+/* The three ground rectangles of Bowser's castle where the fog closes in
+ * (clMapEffectKP::Update). */
 inline ZoneVolume *NewKPZone() {
     static const ZoneSrc sKPZones[3] = {
         { { { -1420.0f, 0.0f, -2800.0f },
@@ -1288,6 +1290,9 @@ inline clMapEffectDKC::~clMapEffectDKC() {
     }
 }
 
+/* The DK challenge: before the start, the same random jungle calls as
+ * clMapEffectDK::Update (sound 0x27) and sound 0x2C; 0x2C fades out once
+ * the race starts. */
 inline void clMapEffectDKC::Update() {
     if (!IsRaceStarted()) {
         if (wait > 0) {

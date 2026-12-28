@@ -242,6 +242,11 @@ void clCSPartsPlatform::Start() {
     started = 1;
 }
 
+/* Loads the character's podium model at its own scale times *scale and
+ * keeps the pose for the place (head joint and hand joints), hiding the
+ * other three. Place 1 (2nd) takes the "3st" pose and place 2 (3rd) the
+ * "2st" one; anything else the "other" pose. Nothing is loaded for a kind
+ * out of range. */
 PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale) {
     char nameA[32];
     char nameB[32];

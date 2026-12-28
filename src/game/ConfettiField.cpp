@@ -74,6 +74,11 @@ ConfettiField::~ConfettiField() {
     PreviewLight_Release();
 }
 
+/* Each live piece spins on its three axes and falls, fastest when it lies
+ * edge-on and drifting sideways with its tilt; it dies below the bottom of
+ * the view at its depth. Every spawnInterval frames one free piece starts
+ * just above the top of the view, at a random depth 10 to 25 in front of
+ * the camera and a random x across the view, in one of the six colours. */
 void ConfettiField::Update() {
     Mtx rot;
     Vec v;

@@ -23,7 +23,7 @@ public:
 };
 
 /* EnemyItemTable::GetPosture: the hit posture an item puts a computer kart
- * in, the index of SteerMgr::actions (clEnemyHitPosture.cpp creates
+ * in, the index of HitPostureMgr::actions (clEnemyHitPosture.cpp creates
  * clEnemyHitNormal .. clEnemyHitJump in this order). */
 enum EnemyPosture {
     POSTURE_NORMAL = 0,
@@ -38,6 +38,29 @@ enum EnemyPosture {
     POSTURE_TORNADO = 9,
     POSTURE_JUMP = 10,
     POSTURE_COUNT = 11
+};
+
+/* EnemyItemTable::GetEffectKind: the effect clEnemyThink starts when the
+ * computer kart gets the item from its item slot (UpdateItemEffects). */
+enum EnemyEffectKind {
+    EFFECT_NONE = 0,
+    EFFECT_DASH = 1,           /* dash mushroom: SetItemBoost */
+    EFFECT_HIGH_BEAM = 14,
+    EFFECT_NURUNURU = 15,
+    EFFECT_HANSYA_SHIELD = 16,
+    EFFECT_HEAVY = 17,
+    EFFECT_TOUMEI = 18,
+    EFFECT_KYUUSYUU = 19,
+    EFFECT_SHIELD = 20,
+    EFFECT_RAKUGAKI = 21,
+    EFFECT_HANAKUSO = 22,
+    EFFECT_KYODAIKA = 23,      /* giant mushroom: kartScale 2 */
+    EFFECT_SPECIAL_COIN = 24,  /* shown as the special coin: garlic, melon, drinks, fairy, ... */
+    EFFECT_SUPER_STAR = 25,
+    EFFECT_MAGNET = 26,
+    EFFECT_UNIBO = 27,
+    EFFECT_BANANA_TRAIN = 28,
+    EFFECT_PUMP = 29
 };
 
 /* EnemyItemTable::GetDriveType: what DriveBehavior does while a hit by the

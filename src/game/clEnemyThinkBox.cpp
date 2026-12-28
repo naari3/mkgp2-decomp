@@ -575,7 +575,7 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
             ++p;
             ++count;
         }
-        ctrl->SetItemRestore(items[ReplayRandCursor_Advance(items, count, 0)]);
+        ctrl->SetPendingItem(items[ReplayRandCursor_Advance(items, count, 0)]);
     }
 }
 
@@ -1026,7 +1026,7 @@ void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
                     ++count;
                 }
                 item = ItemAt(items, ReplayRandCursor_Advance(items, count, 0));
-                ctrl->SetItemRestore(item);
+                ctrl->SetPendingItem(item);
             }
         }
     }
@@ -1223,7 +1223,7 @@ void clEnemyThinkBoxVScli::UpdateKart(int kart) {
     ctrl->TimedUpdate();
     target = AIItemSlot_GetGrantedItem(kart);
     if (target != -1) {
-        ctrl->SetItemRestore(target);
+        ctrl->SetPendingItem(target);
     }
 }
 

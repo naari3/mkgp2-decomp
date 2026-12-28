@@ -240,7 +240,7 @@ void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x8D);
+        self->slot.BindResource(0x8D); /* eff_press1.dat */
         self->slot.SetAnimSpeed(1.0f);
         self->scale = 2.0f;
         self->slot.SetPositionFromVec(self->pos);
@@ -260,7 +260,7 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x8E);
+        self->slot.BindResource(0x8E); /* eff_press2.dat */
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.5f);
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
         self->rot.y = BuildOrientationFromYaw(self->rot.y - 1.570796f);
@@ -293,7 +293,7 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
 void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x4B);
+        self->slot.BindResource(0x4B); /* _flame_tip.dat */
         self->slot.visible = 0;
         self->work.ramp.t = 0.0f;
         self->state = DRAWEFFECT_STATE_RUN;
@@ -392,9 +392,9 @@ void DrawEffect_Cb_DengekiStickGlow_Init(DrawEffect *self) {
             links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (links->children[i] != 0) {
                 if (i == 0) {
-                    links->children[i]->slot.BindResource(0x29);
+                    links->children[i]->slot.BindResource(0x29); /* stick_light.dat */
                 } else {
-                    links->children[i]->slot.BindResource(0x28);
+                    links->children[i]->slot.BindResource(0x28); /* stick_thunder.dat */
                 }
                 links->children[i]->slot.SetMatrixSourceEnabled(1);
                 links->children[i]->scale = 1.0f;
@@ -750,7 +750,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
 void Effect_KillerFire_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResource(0x76);
+        effect->slot.BindResource(0x76); /* eff_fire_killer.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         effect->rot.z = 0.0f;
         effect->work.wave.phase = 0.0f;
@@ -1012,9 +1012,9 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         if (effect->variant == 0) {
-            effect->slot.BindResource(0x77);
+            effect->slot.BindResource(0x77); /* exp_red.dat */
         } else {
-            effect->slot.BindResource(0x78);
+            effect->slot.BindResource(0x78); /* exp_white.dat */
         }
         effect->slot.SetUVScroll(0.0f, 0.02f);
         effect->work.scaled.base = effect->scale;
@@ -1060,7 +1060,7 @@ void Effect_ExplosionRing_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResource(0x79);
+        effect->slot.BindResource(0x79); /* exp_ring.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         ItemObject_GetGroundTypeAt(effect->pos, &effect->pos.y, 0);
         effect->rot.x = Item_ProbeForwardGroundPitch(effect->pos, 0.0f, 10.0f, 0.0f);
@@ -1121,7 +1121,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
         float matrix[4][4];
-        effect->slot.BindResource(0x7A);
+        effect->slot.BindResource(0x7A); /* exp_drop.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         ItemObject_GetGroundTypeAt(effect->pos, &effect->pos.y, 0);
         effect->rot.x = Item_ProbeForwardGroundPitch(effect->pos, 0.0f, 10.0f, 0.0f);
@@ -1357,7 +1357,7 @@ void Effect_BombRing_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
         Vec joint;
-        effect->slot.BindResource(0x7B);
+        effect->slot.BindResource(0x7B); /* eff_bom_ring_anim.dat */
         effect->slot.SetAnimSpeed(4.0f);
         effect->rot.x = 3.141592f;
         effect->scale *= 0.12f;

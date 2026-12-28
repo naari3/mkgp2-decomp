@@ -101,13 +101,7 @@ clEffectSpeed::clEffectSpeed(clCarObject *p) :
     kart(p), mode(0), active(0),
     scale(new("ef_speed.cpp", 0x95) nsEffectSpeed::clActionSpeedScale(this)),
     mue(new("ef_speed.cpp", 0x96) nsEffectSpeed::clActionMueScale(this)) {
-    if (active) {
-        active->Reset();
-    }
-    active = 0;
-    mode = SPEEDFX_NONE;
-    KartDriver *render = kart->GetDriver();
-    render->itemBus->ClearMask(0ULL);
+    Stop();
 }
 
 /* 0x80064F58: the first function of the file in the binary. */

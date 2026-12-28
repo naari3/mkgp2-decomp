@@ -4395,6 +4395,14 @@ RankSlot g_rankSlots[8];
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
  * the static initializer follows it. */
 #include "game/types/clGame.h"
+static inline void ClearRankEntry(RankEntry *entry, int position)
+{
+    entry->charId = 0;
+    entry->position = position;
+    entry->score = 0.0f;
+    entry->time = 1000.0f;
+}
+
 static inline void SetDefaultCourseParams(void);
 extern "C" {
 /* ==== RaceContext_EnsureSingleton.c ==== */
@@ -4696,22 +4704,13 @@ static inline void SetDefaultCourseParams(void)
         RoundLength longRound;
 
         for (i = 0; i < 5; ++i, ++p) {
-            p->charId = 0;
-            p->position = 0;
-            p->score = 0.0f;
-            p->time = 1000.0f;
+            ClearRankEntry(p, 0);
         }
         longRound = ROUND_LONG;
         for (i = 0; i < 5; ++i, ++p) {
-            p->charId = 0;
-            p->position = longRound;
-            p->score = 0.0f;
-            p->time = 1000.0f;
+            ClearRankEntry(p, longRound);
         }
-        g_latestRaceResult.entry.charId = 0;
-        g_latestRaceResult.entry.position = 0;
-        g_latestRaceResult.entry.score = 0.0f;
-        g_latestRaceResult.entry.time = 1000.0f;
+        ClearRankEntry(&g_latestRaceResult.entry, 0);
         g_raceResultLatest = (void *)4;
         g_courseRanksInitialized = 1;
         ResetCourseRanks(rank, 0.0f, 1);
@@ -4742,21 +4741,12 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         RankEntry *p = g_raceResultRankEntries[0];
 
         for (i = 0; i < 5; ++i, ++p) {
-            p->charId = 0;
-            p->position = 0;
-            p->score = 0.0f;
-            p->time = 1000.0f;
+            ClearRankEntry(p, 0);
         }
         for (i = 1; i <= 5; ++i, ++p) {
-            p->charId = 0;
-            p->position = 1;
-            p->score = 0.0f;
-            p->time = 1000.0f;
+            ClearRankEntry(p, 1);
         }
-        g_latestRaceResult.entry.charId = 0;
-        g_latestRaceResult.entry.position = 0;
-        g_latestRaceResult.entry.score = 0.0f;
-        g_latestRaceResult.entry.time = 1000.0f;
+        ClearRankEntry(&g_latestRaceResult.entry, 0);
         g_raceResultLatest = (void *)4;
         g_courseRanksInitialized = 1;
         ResetCourseRanks(rank, 0.0f, 1);
@@ -6590,22 +6580,7 @@ RankSlot *RankSlot_GetByIndex(int i)
 
 void RankSlot_ResetAll(void)
 {
-    int i;
-
-    for (i = 0; i < 8; i++) {
-        RankSlot *s = &g_rankSlots[i];
-        s->localPlayer = 0;
-        s->name[0] = 0;
-        s->slot = -1;
-        s->character = -1;
-        s->flag18 = 0;
-        s->flag19 = 0;
-        s->icon = 0;
-        s->value20 = 0.0f;
-        s->value24 = 0.0f;
-        s->finished = 1;
-    }
-    g_rankSlotCount = 0;
+    ResetCourseRanks(g_rankSlots, 0.0f, 1);
 }
 
 void SetSyncTarget(int v)

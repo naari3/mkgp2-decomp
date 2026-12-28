@@ -19,7 +19,11 @@ void *SoundHeap_Alloc(unsigned long size);
 void SoundHeap_Free(void *ptr);
 unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
-/* Sound effects, by sound id. */
+/* Sound effects, by sound id. SoundMgr_Play returns 0 before the system
+ * is up, for an id past the table or when all 32 voices are busy, else 1
+ * (also when the id is still in its replay delay, and is left playing).
+ * IsReady is 0 while the id is in its replay delay, IsActive 1 while it
+ * plays. The others return 1, also when the id is not playing. */
 unsigned char SoundMgr_Play(unsigned int id);
 unsigned char ClSound_Stop(unsigned int id);
 unsigned char ClSound_StopGroup(unsigned int group);
@@ -36,14 +40,18 @@ unsigned char ClSound_SetPitch(unsigned int id, unsigned short pitch);
 unsigned char ClSound_GetDefaultVolume(int i);
 void ClSound_SetReverb(unsigned char on);
 
-/* 3D placement against the listener (the course camera). */
+/* 3D placement against the listener (the course camera). SetPos and
+ * SetPosNearest return 0 without a position, otherwise 1. */
 void ClSound_UpdateListenerFromCourseCamera(void);
 unsigned char ClSound_SetPos(unsigned int id, const struct Vec *pos);
 unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z);
 unsigned char ClSound_SetPosNearest(unsigned int id, const struct Vec *points, int count);
 unsigned char ClSound_Calc3DParams(unsigned int id, const struct Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
-/* BGM stream slots. */
+/* BGM stream slots. PlayBgmStream returns 1 once the stream has started,
+ * 0 otherwise. stop, StopAll and fade return 0 when the stream driver
+ * fails, else 1; setVolume likewise, and 0 before the system is up.
+ * IsPlaying is 1 while a slot holds the id. */
 unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate);
 unsigned char clStream_stop(unsigned int id);
 unsigned char clStream_StopAll(void);
