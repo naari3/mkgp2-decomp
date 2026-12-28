@@ -94,7 +94,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
             Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
-            joint.y += state->u18.lift + heights[state->target->GetIdentityIndex()];
+            joint.y += state->u18.lift + heights[state->target->GetCharaIndex()];
         }
         state->u14.groundY += 0.20000000298023224f;
         if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
@@ -148,7 +148,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
                 return;
             }
         }
-        Item_EaseScale(item, 3.0f * state->target->GetConst1p5());
+        Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
         break;
     case 2:
         switch (item->subStep) {
@@ -172,7 +172,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
         state->anchor.y += state->u14.groundY;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
         item->rotation.x = BuildOrientationFromYaw(0.05235986411571503f + item->rotation.x);
-        Item_EaseScale(item, 3.0f * state->target->GetConst1p5());
+        Item_EaseScale(item, 3.0f * state->target->GetItemSizeFactor());
         break;
     case 3:
         switch (item->subStep) {

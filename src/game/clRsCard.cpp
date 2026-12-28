@@ -168,6 +168,9 @@ clRsCardT1::~clRsCardT1() {
     list->KillAll();
 }
 
+/* Goes to PHASE_ERROR with the error to show for a card error code; the
+ * eject jam and unknown errors show as the system error, and other codes
+ * are ignored. */
 inline void clRsCardT1::SetError(int error) {
     switch (error) {
     case CARDRW_ERR_WRITE:
@@ -194,6 +197,11 @@ inline void clRsCardT1::SetError(int error) {
         break;
     }
 }
+/* PHASE_PRINT: once the card session ends, takes the first error of the
+ * print, the read / write and the eject, or with none moves on to
+ * PHASE_WAIT_EJECT when the card is out; a finished read / write is checked
+ * early. The message follows the command: "Saving game data." while
+ * writing or printing, "Take card." while ejecting. */
 void clRsCardT1::CheckErrors() {
     if (CardSession_IsFinished() == 1) {
         if (phase != PHASE_ERROR) {
@@ -229,6 +237,8 @@ void clRsCardT1::CheckErrors() {
     }
 }
 
+/* The error screen: a full-screen fill, "call an attendant", the error's
+ * caption and its E code (out-of-range errors show the first entry). */
 void clRsCardT1::DrawError() {
     int error = this->error - CARDRW_ERR_EJECT_JAM;
     if (error < 0) {
@@ -262,6 +272,10 @@ void clRsCardT1::DrawError() {
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
 }
 
+/* Waits for the card session to start, follows the write and print until
+ * the card is out, fades the message, then shows the renew notice when no
+ * plays are left. PHASE_CLOSE sets finishState and parks in PHASE_ERROR;
+ * the task manager finishes the task at its next Draw. */
 void clRsCardT1::Update() {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     switch (this->phase) {

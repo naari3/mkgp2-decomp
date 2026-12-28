@@ -83,6 +83,11 @@ static inline float RandomParam(clWCSnow *o, float lo, float hi) {
     return (hi - lo) * g_randTable48[o->randomParam++] + lo;
 }
 
+/* A flake lives in screen space: x (0-1, wrapping) sways on a sine, y
+ * falls at its speed, and its depth (-65 to -3) moves with the camera's
+ * forward motion. It is invisible within 5 of either end of the depth
+ * range and fades over the next 5; past an end it wraps to the other end
+ * while snowing and dies otherwise. It also dies below the screen. */
 static inline void UpdateParticle(clWCSnow *o, SnowParticle *q, float motion) {
     float speed;
     q->angle += q->angularSpeed;

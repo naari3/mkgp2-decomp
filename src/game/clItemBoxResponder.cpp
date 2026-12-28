@@ -6,27 +6,13 @@
 #include "game/types/operator_new.h"
 class clItemBoxManager;
 
-
-/* Arm the responder's command timer and fetch the world position through
- * its vtable. */
-void clItemBoxResponder::CmdGetWorldPos(float *x, float *y, float *z) {
-    this->cmdTimer = 0x3c;
-    this->Respond(x, y, z);
-}
-
-/* Command-slot helpers the item-box manager calls. */
-bool clItemBoxResponder::IsCmdSlotFree() {
-    return this->cmdTimer <= 0;
-}
-
-void clItemBoxResponder::CmdSlotCountdown() {
-    if (this->cmdTimer > 0) {
-        this->cmdTimer--;
+clItemBoxResponder::clItemBoxResponder(float *pos) {
+    boundPos = pos;
+    cmdTimer = 0;
+    if (teSingleton<clItemBoxManager>::GetInstance() == 0) {
+        return;
     }
-}
-
-float *clItemBoxResponder::GetBoundPosVec3() {
-    return this->boundPos;
+    teSingleton<clItemBoxManager>::GetInstance()->RegisterResponder(this);
 }
 
 clItemBoxResponder::~clItemBoxResponder() {
@@ -35,11 +21,24 @@ clItemBoxResponder::~clItemBoxResponder() {
     }
 }
 
-clItemBoxResponder::clItemBoxResponder(float *pos) {
-    boundPos = pos;
-    cmdTimer = 0;
-    if (teSingleton<clItemBoxManager>::GetInstance() == 0) {
-        return;
+float *clItemBoxResponder::GetBoundPosVec3() {
+    return this->boundPos;
+}
+
+/* Command-slot helpers the item-box manager calls. */
+void clItemBoxResponder::CmdSlotCountdown() {
+    if (this->cmdTimer > 0) {
+        this->cmdTimer--;
     }
-    teSingleton<clItemBoxManager>::GetInstance()->RegisterResponder(this);
+}
+
+bool clItemBoxResponder::IsCmdSlotFree() {
+    return this->cmdTimer <= 0;
+}
+
+/* Arm the responder's command timer and fetch the world position through
+ * its vtable. */
+void clItemBoxResponder::CmdGetWorldPos(float *x, float *y, float *z) {
+    this->cmdTimer = 0x3c;
+    this->Respond(x, y, z);
 }

@@ -1,5 +1,5 @@
 /*
- * 0x8014D540..0x80157F1C (from 0x80157940 the <list> code the compiler
+ * 0x8014D4B8..0x80157F1C (from 0x80157940 the <list> code the compiler
  * generates for the scene cache): clCSSceneAttract, the attract (demo loop) scene,
  * and the pages it steps through: clCSPartsTitle, Ranking, Namco, Nintendo,
  * Sales, Explain (with clCSPartsKart), Namcam, and the keyed Namcam2, Rogo2,
@@ -23,6 +23,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/TerrainFlags.h"
 #include "game/clstream/ClStream.h"
 #include "game/G2DLoad.h"
 #include "game/DrawManagerFrame.h"
@@ -4360,7 +4361,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     g_kartStartSlot = -1;
     for (i = 0; i < 2; i++) {
         objs[i] = new clCSPartsKart(kDemoKartCharas[i], i);
-        objs[i]->effect->SetTerrainTypes(0x20, 0x20);
+        objs[i]->effect->SetTerrainTypes(TERRAINF_MUD, TERRAINF_MUD);
         objs[i]->effect->ResetTireStrength(0.0f, 1.0f);
         hidden[i] = 0;
         jobjs[i] = 0;

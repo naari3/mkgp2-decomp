@@ -5,103 +5,100 @@
 #include "game/types/operator_new.h"
 #include "game/types/PathCursor.h"
 extern "C" {
+class clLineManager;
+} /* extern "C" */
 
-/*
- * Waypoint path cursor, 0x800461F0..0x80046680.
- *
- * Path layout: count, cursor index, waypoint array of 16-byte entries
- * (flag >= 0 marks a live entry, then x/y/z).
+static float PathCursor_Sqrt(float x);
+
+/* Start the cursor on the path with the given key. */
+PathCursor::PathCursor(Waypoint *path) {
+    count = 0;
+    cursor = -1;
+    points = path;
+    if (path != 0) {
+        count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
+    }
+    progress = 0;
+}
+
+PathCursor::~PathCursor() {}
+
+/* Reset the cursor onto the path with the given key. */
+void PathCursor::ResetToPath(Waypoint *path) {
+    count = 0;
+    cursor = -1;
+    points = path;
+    if (path != 0) {
+        count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
+    }
+}
+
+/* PathCursor::FindNearest @ 0x80046680 (0x1D8).
+ * Keep squared distance in the dx web so the sqrt input and return share
+ * the target FPR, while the first two squared terms use a scratch register.
+ * Private copies leave the already-matched PathCursor family unchanged.
  */
+static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, float z) {
+    Waypoint *p;
+    float dx;
+    float dy;
+    float dz;
 
-int Path_CountWaypointsAndSnapGround(Waypoint *list) {
-    Waypoint *points = list;
-    int count = 0;
-    float zero = 0.0f;
+    if (path->points == 0) {
+        return -1.0f;
+    }
+    p = &path->points[path->cursor];
+    dx = p->x - x;
+    dy = p->y - y;
+    dz = p->z - z;
+    dx = dx * dx + dy * dy + dz * dz;
+    return PathCursor_Sqrt(dx);
+}
 
-    while (points->flag >= 0) {
-        float height = points->y;
-        Vec pos = { 0.0f, 0.0f, 0.0f };
+static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, float y, float z) {
+    Waypoint *p;
+    float dx;
+    float dy;
+    float dz;
 
-        pos.x = points->x;
-        pos.y = points->y;
-        pos.z = points->z;
-        if (Terrain_GetGroundHeightWithPenetration(&pos, &height, 0, 0, 5.0f) == 1) {
-            points->y = height;
-            zero = 0.0f;
-        } else {
-            points->y = zero;
+    if (path->points == 0) {
+        return -1.0f;
+    }
+    p = &path->points[PathCursor_Wrap(path, step)];
+    dx = p->x - x;
+    dy = p->y - y;
+    dz = p->z - z;
+    dx = dx * dx + dy * dy + dz * dz;
+    return PathCursor_Sqrt(dx);
+}
+
+int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {
+    int i;
+    int saved;
+    int best;
+    float bestDist;
+    float dist;
+
+    if (this->points == 0) {
+        return -1;
+    }
+    saved = this->cursor;
+    bestDist = maxDist;
+    best = -1;
+    this->cursor = 0;
+    for (i = 0; this->points[i].flag >= 0; i++) {
+        dist = Nearest_CursorDistance(this, x, y, z);
+        if (dist < maxDist && dist < bestDist) {
+            best = i;
+            bestDist = dist;
         }
-        count++;
-        points++;
+        this->cursor++;
     }
-    return count;
-}
-
-/* The unit's square root (the shape of MSL's inline sqrtf). An ordinary
- * function: MWCC generates it here, which is where the pool has its two
- * doubles (after Path_CountWaypointsAndSnapGround's literals, before the
- * -1.0f of the functions below); -inline auto expands it at its callers and
- * mwld drops the unreferenced copy. */
-static float PathCursor_Sqrt(float x) {
-    volatile float y;
-
-    if (x > 0.0f) {
-        double guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        y = (float)(x * guess);
-        return y;
+    this->cursor = saved;
+    if (outDist != 0) {
+        *outDist = Nearest_OffsetDistance(this, 4, x, y, z);
     }
-    return x;
-}
-
-int PathCursor::HasPathLoaded() {
-    return points != 0;
-}
-
-int PathCursor::AdvanceIndex(int delta) {
-    return PathCursor_Wrap(this, delta);
-}
-
-int PathCursor::GetCurrentIndex() {
-    return cursor;
-}
-
-int PathCursor::GetTotalCount() {
-    return count;
-}
-
-Waypoint *PathCursor::GetWaypointPtr(int index) {
-    if (points == 0) {
-        return 0;
-    }
-    if (index < 0) {
-        return 0;
-    }
-    if (index >= count) {
-        return 0;
-    }
-    return &points[index];
-}
-
-Waypoint *PathCursor::SetIndex(int index) {
-    if (points == 0) {
-        return 0;
-    }
-    if (index < 0) {
-        return 0;
-    }
-    if (index >= count) {
-        return 0;
-    }
-    cursor = index;
-    return &points[index];
-}
-
-Waypoint *PathCursor::Advance() {
-    cursor = (cursor + 1) % count;
-    return &points[cursor];
+    return best;
 }
 
 static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, float x, float z) {
@@ -172,97 +169,99 @@ int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, flo
     return best;
 }
 
-/* PathCursor::FindNearest @ 0x80046680 (0x1D8).
- * Keep squared distance in the dx web so the sqrt input and return share
- * the target FPR, while the first two squared terms use a scratch register.
- * Private copies leave the already-matched PathCursor family unchanged.
+Waypoint *PathCursor::Advance() {
+    cursor = (cursor + 1) % count;
+    return &points[cursor];
+}
+
+Waypoint *PathCursor::SetIndex(int index) {
+    if (points == 0) {
+        return 0;
+    }
+    if (index < 0) {
+        return 0;
+    }
+    if (index >= count) {
+        return 0;
+    }
+    cursor = index;
+    return &points[index];
+}
+
+Waypoint *PathCursor::GetWaypointPtr(int index) {
+    if (points == 0) {
+        return 0;
+    }
+    if (index < 0) {
+        return 0;
+    }
+    if (index >= count) {
+        return 0;
+    }
+    return &points[index];
+}
+
+int PathCursor::GetTotalCount() {
+    return count;
+}
+
+int PathCursor::GetCurrentIndex() {
+    return cursor;
+}
+
+int PathCursor::AdvanceIndex(int delta) {
+    return PathCursor_Wrap(this, delta);
+}
+
+int PathCursor::HasPathLoaded() {
+    return points != 0;
+}
+
+/* The unit's square root (the shape of MSL's inline sqrtf). An ordinary
+ * function: MWCC generates it here, which is where the pool has its two
+ * doubles (after Path_CountWaypointsAndSnapGround's literals, before the
+ * -1.0f of the functions above); -inline auto expands it at its callers and
+ * mwld drops the unreferenced copy. */
+static float PathCursor_Sqrt(float x) {
+    volatile float y;
+
+    if (x > 0.0f) {
+        double guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        y = (float)(x * guess);
+        return y;
+    }
+    return x;
+}
+
+/*
+ * Waypoint path cursor, 0x800461F0..0x80046680.
+ *
+ * Path layout: count, cursor index, waypoint array of 16-byte entries
+ * (flag >= 0 marks a live entry, then x/y/z).
  */
+int Path_CountWaypointsAndSnapGround(Waypoint *list) {
+    Waypoint *points = list;
+    int count = 0;
+    float zero = 0.0f;
 
-static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, float z) {
-    Waypoint *p;
-    float dx;
-    float dy;
-    float dz;
+    while (points->flag >= 0) {
+        float height = points->y;
+        Vec pos = { 0.0f, 0.0f, 0.0f };
 
-    if (path->points == 0) {
-        return -1.0f;
-    }
-    p = &path->points[path->cursor];
-    dx = p->x - x;
-    dy = p->y - y;
-    dz = p->z - z;
-    dx = dx * dx + dy * dy + dz * dz;
-    return PathCursor_Sqrt(dx);
-}
-
-static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, float y, float z) {
-    Waypoint *p;
-    float dx;
-    float dy;
-    float dz;
-
-    if (path->points == 0) {
-        return -1.0f;
-    }
-    p = &path->points[PathCursor_Wrap(path, step)];
-    dx = p->x - x;
-    dy = p->y - y;
-    dz = p->z - z;
-    dx = dx * dx + dy * dy + dz * dz;
-    return PathCursor_Sqrt(dx);
-}
-
-int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {
-    int i;
-    int saved;
-    int best;
-    float bestDist;
-    float dist;
-
-    if (this->points == 0) {
-        return -1;
-    }
-    saved = this->cursor;
-    bestDist = maxDist;
-    best = -1;
-    this->cursor = 0;
-    for (i = 0; this->points[i].flag >= 0; i++) {
-        dist = Nearest_CursorDistance(this, x, y, z);
-        if (dist < maxDist && dist < bestDist) {
-            best = i;
-            bestDist = dist;
+        pos.x = points->x;
+        pos.y = points->y;
+        pos.z = points->z;
+        if (Terrain_GetGroundHeightWithPenetration(&pos, &height, 0, 0, 5.0f) == 1) {
+            points->y = height;
+            zero = 0.0f;
+        } else {
+            points->y = zero;
         }
-        this->cursor++;
+        count++;
+        points++;
     }
-    this->cursor = saved;
-    if (outDist != 0) {
-        *outDist = Nearest_OffsetDistance(this, 4, x, y, z);
-    }
-    return best;
-}
-
-class clLineManager;
-} /* extern "C" */
-
-/* Reset the cursor onto the path with the given key. */
-void PathCursor::ResetToPath(Waypoint *path) {
-    count = 0;
-    cursor = -1;
-    points = path;
-    if (path != 0) {
-        count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
-    }
-}
-
-PathCursor::~PathCursor() {}
-
-/* Start the cursor on the path with the given key. */
-PathCursor::PathCursor(Waypoint *path) {
-    count = 0;
-    cursor = -1;
-    points = path;
-    if (path != 0) {
-        count = teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
-    }
-    progress = 0;
+    return count;
 }

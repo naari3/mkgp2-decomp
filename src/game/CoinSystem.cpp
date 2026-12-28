@@ -8,12 +8,13 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
 /*
- * 0x80138CE4..0x80139898: course object activation and the per-frame update/draw.
+ * 0x80138CE4..0x80139898: the course coins (g_coinRows): respawning, pickup
+ * and drawing.
  *
- * Split from CourseObjects_801375D8.cpp: the target has two separate 0.0f pool
- * entries (the one at 0x806D73E0 used only before 0x80138CE4, 0.0f only from here
- * on), and MWCC pools every 0.0f literal of one TU into a single constant, so
- * this was an original TU boundary.
+ * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target has
+ * two separate 0.0f pool entries (the one at 0x806D73E0 used only before
+ * 0x80138CE4, 0.0f only from here on), and MWCC pools every 0.0f literal of
+ * one TU into a single constant, so this was an original TU boundary.
  */
 
 #include "game/types/Vec.h"

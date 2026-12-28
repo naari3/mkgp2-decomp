@@ -238,11 +238,11 @@ struct KartDriver {
     void GrantItemIfBounded(int id, unsigned char force);
     int CancelItem();
     float GetBoostFxSizeFactor() const;
-    float GetConst1p5();
+    float GetItemSizeFactor();
     float GetFxSizeFactor() const;
     float GetVfxBindHeightOffset() const;
     float GetHeldItemScale() const;
-    int GetIdentityIndex() const;
+    int GetCharaIndex() const;
     int QueryEffectStateFromIse();
     int GetHitFaceVariant();
     void RecordItemHit(int resource, int value);

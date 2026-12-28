@@ -198,8 +198,8 @@ static inline void Carrot_Billboard(float m[4][4]) {
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
 struct Carrots {
-    KartDriver *kart;      /* 0x00 */
-    KartDriver *owner;     /* 0x04 */
+    KartDriver *thrower;   /* 0x00 */
+    KartDriver *victim;    /* 0x04 the kart whose screen they cover */
     int names[2];          /* 0x08 the two name sprites (NameSprites_Select) */
     int timer;             /* 0x10 */
     int skipDelay;         /* 0x14 */
@@ -304,13 +304,13 @@ void PompSquash_Update(DrawEffect *self);
 
 void InkTip_Update(DrawEffect *self);
 
-void CarrotItemEffect_Render(ItemObject *self);
+void OjamaScreen_Render(ItemObject *self);
 
-void CarrotItemEffect_AddDraw(char *self);
+void OjamaScreen_AddDraw(char *self);
 
-void KartShellRibbonDraw(DrawEffect *self);
+void OjamaFrameBoardDraw(DrawEffect *self);
 
-void KartShellRibbon_DrawCb(DrawEffect *self);
+void OjamaFrameBoard_DrawCb(DrawEffect *self);
 
 
 void ParticleBurst_DrawCb(DrawEffect *self);
@@ -322,6 +322,9 @@ void RisingTextSprite_Update(ItemObject *self);
 
 void DebrisArray_DrawCb(DrawEffect *self);
 
+/* DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
+ * where the box breaks, at its position and velocity. A DebrisResponder owns
+ * and moves the pieces; the effect is freed when they are done. */
 extern "C" void DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
@@ -353,6 +356,9 @@ void DebrisArray_DrawForward(DrawEffect *self) {
     self->work.responder->Rebind();
 }
 
+/* SpawnRisingTextAndBurst: what the bikuri hako shows the kart it hits
+ * (Item_BikuriHako, when that kart draws effects): the rising text sprite
+ * at the box and the screen burst, then this one-shot effect frees itself. */
 void SpawnRisingTextAndBurst(DrawEffect *effect) {
     Vec3_Copy(
         &(ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
@@ -361,8 +367,8 @@ void SpawnRisingTextAndBurst(DrawEffect *effect) {
     effect->Free();
 }
 
-/* RisingTextSprite_Update (0x800B4804): screen-space text sprite (id 0x91)
- * that rises from the screen centre while growing, then is freed once it
+/* RisingTextSprite_Update (0x800B4804): screen-space text sprite (model
+ * 0x91, it_w_04_effect.dat) that rises from the screen centre while growing, then is freed once it
  * leaves the top of the 640x480 view. Speed and growth come from the
  * tunable globals in .sdata. Screen coords are unprojected through the
  * course scene's cached projection matrix. */
@@ -698,8 +704,9 @@ void MagnetRing_Draw(DrawEffect *self) {
 }
 
 /* Picks the name sprite and the voice-line sprite of a kart's driver and
- * preloads them: ids[0] the name, ids[1] the line. Shared by the carrot and
- * the shell ribbon effects, so its table is emitted once. */
+ * preloads them: ids[0] the name, ids[1] the line. Shared by the carrots of
+ * OjamaScreen_Update and the ojama frame's board, so its table is emitted
+ * once. */
 static inline void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
@@ -730,15 +737,15 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver) {
     }
 }
 
-/* KartShellRibbon_Update (0x800B3AA8): on its first tick it picks the
- * ribbon texture pair for the owner's player slot, from the cab/camera
- * state in arcade mode or from the PCB slot flags in mode 2. It falls back
- * to slot 6, preloads both textures and installs the draw callback. On
- * finish it releases them. */
-void KartShellRibbon_Update(DrawEffect *self) {
+/* OjamaFrameBoard_Update (0x800B3AA8): the board that ITEM_OJAMA_FRAME
+ * carries (Item_Tick_OjamaFrame spawns it and sets work.driver to the
+ * thrower). On its first tick it picks and preloads the thrower's two
+ * sprites (NameSprites_Select) and installs the draw callback; once
+ * finished it releases them and frees itself. */
+void OjamaFrameBoard_Update(DrawEffect *self) {
     if (!self->state) {
         NameSprites_Select(&self->work.handle[0], self->work.driver);
-        self->slot.draw = (void (*)(VfxSlot *))KartShellRibbon_DrawCb;
+        self->slot.draw = (void (*)(VfxSlot *))OjamaFrameBoard_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -754,18 +761,18 @@ void KartShellRibbon_Update(DrawEffect *self) {
     }
 }
 
-void KartShellRibbon_DrawCb(DrawEffect *self) {
+void OjamaFrameBoard_DrawCb(DrawEffect *self) {
     Vec at;
     Vec dir;
 
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))KartShellRibbonDraw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))OjamaFrameBoardDraw,
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* KartShellRibbonDraw's tables (copied into locals): panel corners (back
+/* OjamaFrameBoardDraw's tables (copied into locals): panel corners (back
  * then front), the corner signs, two zeroed scratch rows and the uv corners. */
 static const RibbonPts sRibbonPts = {{
     {-1.61452f, 1.54501f, 0.28736f},
@@ -782,17 +789,17 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-/* KartShellRibbonDraw (0x800B3250): draws the shell-ribbon board behind a
- * kart. It sets up a one-texture, vertex-colour GX pass, then draws the
- * back panel (texture 0x174) and the front ribbon (texture 0x170) as quads
- * through the effect's transposed world matrix. Front ribbons in the
- * "stretched" id ranges are rebuilt from the texture's own size, centred on
- * the panel. Its tables are file statics, which the compiler reads from
+/* OjamaFrameBoardDraw (0x800B3250): draws the ojama frame's board. It sets
+ * up a one-texture, vertex-colour GX pass, then draws the back panel
+ * (work.handle[1], the line sprite) and the front picture (work.handle[0],
+ * the name sprite) as quads through the effect's transposed world matrix.
+ * Front sprites outside Ribbon_GetKind's kind 0 are rebuilt from the
+ * texture's own size, centred on the panel. Its tables are file statics, which the compiler reads from
  * the first static object of .rodata (the speed table) plus an offset.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
-void KartShellRibbonDraw(DrawEffect *self) {
+void OjamaFrameBoardDraw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
         int color;
         Vec pts[8];
@@ -898,18 +905,19 @@ void KartShellRibbonDraw(DrawEffect *self) {
     }
 }
 
-/* The carrot effect's karts: the thrower and the kart it hit. */
-void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target) {
+/* OjamaScreen_Update's karts: the thrower and the kart it hit. */
+void OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDriver *victim) {
     Carrots *c = (Carrots *)self->work;
-    c->kart = kart;
-    c->owner = target;
+    c->thrower = thrower;
+    c->victim = victim;
 }
 
-/* KartPair3ArmUpdate (0x800B2AF8): carrot item effect (sprite 0x8D). Three
- * carrots wander around the screen, bouncing off its edges, while the
- * horn SE loops; once the timer runs out they leave the screen and the
- * effect frees itself. Picks the character voice lines on its first frame. */
-void KartPair3ArmUpdate(ItemObject *self) {
+/* OjamaScreen_Update (0x800B2AF8): what ITEM_OJAMA_FRAME puts on the screen
+ * of the kart it hits (Item_OjamaFrame spawns it; model 0x8D,
+ * it_w_01_ojama.dat). Three carrots wander around the screen, bouncing off
+ * its edges, while the horn SE loops; once the timer runs out they leave the
+ * screen and the effect frees itself. Picks the character voice lines on its first frame. */
+void OjamaScreen_Update(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
     int i;
 
@@ -917,9 +925,9 @@ void KartPair3ArmUpdate(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         self->sprite.InitNonLoop(0x8D); /* it_w_01_ojama.dat */
         self->sprite.flags = 1;
-        self->draw = (void (*)(void *))CarrotItemEffect_AddDraw;
+        self->draw = (void (*)(void *))OjamaScreen_AddDraw;
         self->drawArg = self;
-        NameSprites_Select(c->names, c->kart);
+        NameSprites_Select(c->names, c->thrower);
         c->timer = 600;
         c->skipDelay = 3;
         c->holdDelay = 3;
@@ -1024,10 +1032,10 @@ void KartPair3ArmUpdate(ItemObject *self) {
         }
     }
 
-    if (c->skipDelay == 0 && (c->owner->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
+    if (c->skipDelay == 0 && (c->victim->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
         c->timer = 0;
     }
-    if (c->holdDelay == 0 && !(c->owner->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
+    if (c->holdDelay == 0 && !(c->victim->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
         c->timer = 0;
     }
 
@@ -1060,22 +1068,22 @@ void KartPair3ArmUpdate(ItemObject *self) {
     }
 }
 
-/* CarrotItemEffect_AddDraw: queue CarrotItemEffect_Render in the sorted draw
+/* OjamaScreen_AddDraw: queue OjamaScreen_Render in the sorted draw
  * list at the camera-transformed anchor (same shape as
  * PompInkDrip_AddDraw). */
-void CarrotItemEffect_AddDraw(char *self) {
+void OjamaScreen_AddDraw(char *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        (void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
+        (void (*)(void *))OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
-/* CarrotItemEffect_Render (0x800B23CC): draws the carrot item effect. Three
- * carrot models are placed at spawn points projected through the course
- * camera and rendered, then the two trailing ribbons are drawn as quads
- * through each carrot's matrix. Its tables are initialized locals, whose
+/* OjamaScreen_Render (0x800B23CC): draws OjamaScreen_Update's three
+ * carrots. The models are placed at their screen points projected through
+ * the course camera and rendered, then the thrower's two sprites (names[])
+ * are drawn as quads through each carrot's matrix. Its tables are initialized locals, whose
  * templates the compiler reads from the first static object of .rodata. */
-void CarrotItemEffect_Render(ItemObject *self) {
+void OjamaScreen_Render(ItemObject *self) {
     int i;
     int k;
     int j;
@@ -1192,7 +1200,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->common.target, 15));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
-        Mtx44_Translate(m, m, g_carrotEffectOffsets[self->common.target->GetIdentityIndex()]);
+        Mtx44_Translate(m, m, g_carrotEffectOffsets[self->common.target->GetCharaIndex()]);
         Matrix4_Multiply(m, m, joint);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
@@ -1462,10 +1470,12 @@ void PompInkDrip_Render(void *arg) {
     }
 }
 
-/* KartAttachedSpin_Update (0x800B1444): spinning sprite (id 0x96) launched
- * in a random direction from the kart. It follows the kart's movement,
+/* BananaTrainScatter_Update (0x800B1444): a car of the banana train
+ * (model 0x96, it_k_03_triple_banana_model.dat) thrown off when the train
+ * hits a kart (Item_Tick_BananaTrain), launched in a random direction from
+ * the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
-void KartAttachedSpin_Update(ItemObject *self) {
+void BananaTrainScatter_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -1504,7 +1514,11 @@ void KartAttachedSpin_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-void CourseInteractMover_Update(ItemObject *self) {
+/* BananaTrainOrbit_Update (0x800B1300): a car of the banana train that
+ * stays with the kart the train hit (Item_Tick_BananaTrain): it circles that
+ * kart around the offset it had when it was hit, and is freed when the
+ * orbit ends. */
+void BananaTrainOrbit_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
 
     switch (self->state) {

@@ -511,6 +511,10 @@ int Sprite_SetAnimParam(struct Sprite *s, short key, const short val) {
 
 extern Remap g_spriteAnimRegionRemap[1];
 Remap g_spriteAnimRegionRemap[1] = { { -1, -1 } };
+/* Despite the name, the length of the preload list g_spritePreloadIds, or
+ * -1 while no list is kept: SpriteSystem_EnsureInit starts one, and
+ * SpriteSystem_ReleaseResources releases its resources and ends it. While
+ * a list is kept, freeing sprite data leaves its resources loaded. */
 int g_spriteSystemInited = -1;
 
 static inline int Remap_(int id) {
@@ -819,6 +823,8 @@ static inline void ReleaseParams(SpriteAnimData *d) {
     }
 }
 
+/* Frees d and, unless a preload list is kept, releases its resources; the
+ * last free also destroys every SprSlot handle. 0 for no d. */
 int SpriteAnimData_Free(SpriteAnimData *d) {
     if (d == 0) {
         return 0;
@@ -840,6 +846,8 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
 
 extern short g_spritePreloadIds[];
 
+/* Preloads d's resources; while a preload list is kept, each resource is
+ * loaded once and added to the list (room for 50, not checked). 0 for no d. */
 int SpriteAnimData_Preload(SpriteAnimData *d) {
     int i;
     if (d == 0) {

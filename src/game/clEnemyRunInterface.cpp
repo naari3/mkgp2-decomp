@@ -146,8 +146,8 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     wanderTimer=0;
     avoidanceMode=RIVAL_NONE;
     avoidanceTimer=0;
-    runChanceRate=0.0f;
-    runChanceFrames=0;
+    startDashSpeed=0.0f;
+    startDashFrames=0;
     avoidanceOffset=0.0f;
     selectedPath=-1;
     previousSelectedPath=-1;
@@ -741,40 +741,40 @@ static inline void ScaleTransit(Vec3c &v, float scale)
 }
 
 void clEnemyRunInterface::ApplyMovementForce() {
-    if (runChanceFrames > 0) {
+    if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
         float length = MovementLength(delta);
         if (length) {
-            float scale = runChanceRate * MovementInverseLength(delta);
+            float scale = startDashSpeed * MovementInverseLength(delta);
             delta.x *= scale;
             delta.y *= scale;
             delta.z *= scale;
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
-            --runChanceFrames;
+            --startDashFrames;
             tornado->SetWarpTransit(1);
             return;
         }
-    } else if (0.0f < runChanceRate) {
+    } else if (0.0f < startDashSpeed) {
         Vec3c delta(position.x, position.y, position.z);
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
         float length = MovementLength(delta);
         if (length) {
-            float scale = runChanceRate * MovementInverseLength(delta);
+            float scale = startDashSpeed * MovementInverseLength(delta);
             delta.x *= scale;
             delta.y *= scale;
             delta.z *= scale;
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
-            runChanceRate *= 0.8f;
-            if (runChanceRate < 0.1f) runChanceRate = 0.0f;
+            startDashSpeed *= 0.8f;
+            if (startDashSpeed < 0.1f) startDashSpeed = 0.0f;
         }
     }
     if (boostTimer > 0) {
@@ -1361,7 +1361,7 @@ void clEnemyRunInterface::RenewLine() {
 /* The step along the heading, shared by the grounded movement and the
  * airborne branch of clEnemyRunInterface::UpdateSmoothing. A plain static: the
  * deferred inliner expands it into both, but it is compiled here, between
- * clEnemyRunInterface::RenewLine and PickRunChance, which is where the target's
+ * clEnemyRunInterface::RenewLine and PickStartDash, which is where the target's
  * float pool has its 1.0f, 0.5 and 3.0. */
 static void TravelForward(clEnemyRunInterface *self) {
     float speed=self->speed/60.0f/60.0f/60.0f;
@@ -1378,13 +1378,13 @@ static void TravelForward(clEnemyRunInterface *self) {
 
 /* 0x801EC9AC..0x801ECA14 */
 extern "C" {
-void clEnemyRunInterface::PickRunChance() {
+void clEnemyRunInterface::PickStartDash() {
     float value;
-    int id = EnemyRunChance_Pick(this->kartId);
+    int id = EnemyStartDash_Pick(this->kartId);
     if (id != -1) {
-        this->runChanceFrames = EnemyRunChance_GetFrames(id);
-        value = EnemyRunChance_GetRate(id);
-        this->runChanceRate = ((value / 60.0f) / 60.0f) / 60.0f;
+        this->startDashFrames = EnemyStartDash_GetFrames(id);
+        value = EnemyStartDash_GetSpeed(id);
+        this->startDashSpeed = ((value / 60.0f) / 60.0f) / 60.0f;
     }
 }
 

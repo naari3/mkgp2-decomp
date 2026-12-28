@@ -11647,8 +11647,8 @@ What the first pass did:
   carry marks.
 - `__rlwimi(0xFFFFFF00, a, 0, 24, 31)`: plain `0xFFFFFF00 | (a & 0xFF)`
   matches in KartInfoPanel and clCSSceneAccolade; NamCamFlow still needs the
-  intrinsic (marked); FlowPanel (lane 2) and ChoicePanelInline.h (fable
-  thread) untouched.
+  intrinsic (marked). FlowPanel and ChoicePanelInline.h have plain forms
+  since 2026-12-28 (see "No `__rlwimi` in game code any more").
 - One-step loops over a one-entry array (clCSSceneGetRace, clFlowRoulette)
   and over one peer (PCBCheck) read as the original's constant-count loops;
   left alone. RaceVoice's `do { } while (0)` lines are expanded macros in a
@@ -14769,3 +14769,31 @@ instead, a constant became zero after the pass that would have removed it:
 
 Seen in src/triforce/acsocket.c (GC/1.3.2, `-O4,p`); its natural source is
 still unknown.
+
+## The compiler never unrolls a loop with a call in it (2026-12-28)
+
+`for (i = 4; i < 8; i++) t[i]->f(" ");` stays a loop with GC/1.3.2, 2.0, 2.5,
+2.6 and 2.7 at `-O4,p`, also with `ppc_unroll_instructions_limit 200`,
+`ppc_unroll_factor_limit 16`, `ppc_unroll_speculative on`, `opt_unroll_count 8`
+or `opt_unroll_instr_count 200`. So a run of the same call with rising indices
+in the target was written out in the source (or came from a macro); it is not
+an unrolled loop. This holds for the places marked "fakematch (unrolled)".
+
+## Functions left out of line in a file that inlines (2026-12-28)
+
+`-inline deferred,noauto` gives HomingMarker.cpp and DVDLoad.cpp the same
+object with their functions reversed; plain `-inline deferred` does not. Both
+also match in address order with the default. The four files that need `noauto`
+are clRsCard, clMnTaskInterface, cLNormal3DWrap and clPCGrass.
+
+## No `__rlwimi` in game code any more (2026-12-28)
+
+Inserting an alpha byte into a colour has plain forms that give the same
+`rlwimi`, but the variable the result lands in and the order of the `|` matter:
+
+- into white: `unsigned int c = (int)(255.0f * t); c = 0xFFFFFF00 | (c & 0xFF);`
+  (FlowPanel::Update). One statement, or a second variable for the alpha, is
+  12 lines off there.
+- into an existing colour: `c = ((int)(255.0f * a) & 0xFF) | (c & 0xFFFFFF00);`
+  (ChoicePanel_PlaceTexts). With the two sides of the `|` swapped it is 12
+  lines off.

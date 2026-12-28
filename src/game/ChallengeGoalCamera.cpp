@@ -9,12 +9,28 @@
 #include "game/types/mtx_fns.h"
 #include "game/DemoKartScene.h"
 #include "game/clGame.h"
-extern "C" {
+
+/* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
+ * camera scene and starts its camera animation. */
+ChallengeGoalCamera::ChallengeGoalCamera() {
+    this->scene = new clACamera("cam_challenge_goal.dat", -1.0f, 0.0f);
+    clACamera *s = this->scene;
+    if (s != 0) {
+        s->Start(0.0f, 1.0f);
+    }
+    this->t = 0.0f;
+}
+
+/* ChallengeGoalCamera::~ChallengeGoalCamera (0x80124C84): deletes the goal
+ * camera's clACamera. */
+ChallengeGoalCamera::~ChallengeGoalCamera() {
+    if (scene != 0) {
+        delete scene;
+    }
+}
 
 /* ChallengeGoalCamera_Update (0x80124AE8): advances the challenge goal
  * camera animation and loads its projection into GX. */
-
-
 void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4]) {
     Vec scissor;
     Vec proj;
@@ -59,27 +75,4 @@ void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, clCamera *cam, float 
     if ((self->t += 1.0f) > 298.0f) {
         self->t = 298.0f;
     }
-}
-
-} /* extern "C" */
-
-/* ChallengeGoalCamera::~ChallengeGoalCamera (0x80124C84): deletes the goal
- * camera's clACamera. */
-
-ChallengeGoalCamera::~ChallengeGoalCamera() {
-    if (scene != 0) {
-        delete scene;
-    }
-}
-
-/* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
- * camera scene and starts its camera animation. */
-
-ChallengeGoalCamera::ChallengeGoalCamera() {
-    this->scene = new clACamera("cam_challenge_goal.dat", -1.0f, 0.0f);
-    clACamera *s = this->scene;
-    if (s != 0) {
-        s->Start(0.0f, 1.0f);
-    }
-    this->t = 0.0f;
 }

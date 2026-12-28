@@ -6,14 +6,15 @@ extern "C" {
 ZProbe *g_zProbeList;
 }
 
-ZProbe::~ZProbe() {
-    ZProbe *it;
-    if (g_zProbeList == this) {
-        g_zProbeList = next;
-    } else {
-        for (it = g_zProbeList; it->next != this; it = it->next) {
+#include <dolphin/gx/GXCpu2Efb.h>
+
+extern "C" void ZProbe_SampleAll(void) {
+    ZProbe *p;
+    for (p = g_zProbeList; p != 0; p = p->next) {
+        p->z = 0;
+        if (p->active) {
+            GXPeekZ(p->x, p->y, &p->z);
         }
-        it->next = next;
     }
 }
 
@@ -33,14 +34,13 @@ ZProbe::ZProbe() {
     it->next = this;
 }
 
-#include <dolphin/gx/GXCpu2Efb.h>
-
-extern "C" void ZProbe_SampleAll(void) {
-    ZProbe *p;
-    for (p = g_zProbeList; p != 0; p = p->next) {
-        p->z = 0;
-        if (p->active) {
-            GXPeekZ(p->x, p->y, &p->z);
+ZProbe::~ZProbe() {
+    ZProbe *it;
+    if (g_zProbeList == this) {
+        g_zProbeList = next;
+    } else {
+        for (it = g_zProbeList; it->next != this; it = it->next) {
         }
+        it->next = next;
     }
 }

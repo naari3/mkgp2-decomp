@@ -131,7 +131,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             }
             state->timers[2] = 10;
         }
-        Item_EaseScale(item, 1.5f * state->target->GetConst1p5());
+        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
         state->u14.t += 0.05f;
         if (1.0f < state->u14.t) {
             state->u14.t = 1.0f;
@@ -178,7 +178,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             break;
         }
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        Item_EaseScale(item, 1.5f * state->target->GetConst1p5());
+        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
         Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);

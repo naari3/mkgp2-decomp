@@ -24,83 +24,74 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
     {GX_VA_NULL, GX_POS_XYZ, GX_S16, 0}
 };
 
-static inline void EmitTextVertex(short x, short y, unsigned char color, short s, short t)
-{
-    GXPosition2s16(x, y);
-    GXColor1x8(color);
-    GXTexCoord2s16(s, t);
+#include "game/types/mtx_fns.h"
+
+
+#include <dolphin/os.h>
+
+#include "game/OSAlloc_Game.h"
+#include "game/types/operator_new.h"
+
 }
 
-/* One glyph as a textured quad. An ordinary function that its caller expands:
- * its own copy, which the linker drops, puts the two conversion constants in
- * front of the pool. */
-void DisplayContext::DrawGlyph(TextEntry *entry, int s, int t, int dx, int dy)
-{
-    unsigned char color = entry->color;
-    short s0 = s;
-    short s1 = s + font->cellWidth;
-    short t0 = t;
-    short t1 = t + font->cellHeight;
-    short x0 = entry->x + dx;
-    short x1 = font->cellWidth * entry->scale + x0;
-    short y0 = entry->y + dy;
-    short y1 = font->cellHeight * entry->scale + y0;
-    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    EmitTextVertex(x0, y0, color, s0, t0);
-    EmitTextVertex(x1, y0, color, s1, t0);
-    EmitTextVertex(x1, y1, color, s1, t1);
-    EmitTextVertex(x0, y1, color, s0, t1);
-}
+#include "game/types/mem_fns.h"
 
-void DisplayContext::DrawEntry(TextEntry *entry)
-{
-    GXTexObj texture;
-    void *image;
-    int s, t, width;
-    char *text;
-    int dx;
-    int dy;
-    int height;
-    void *loaded;
-
-    OSFontHeader *font = this->font;
-    if (entry->color > 8) entry->color = 8;
-    height = font->cellHeight;
-    text = entry->text;
-    dx = 0;
-    dy = 0;
-    loaded = 0;
-    while (*text) {
-        switch (*text) {
-        case '\n':
-            dx = 0;
-            dy = height * entry->scale + dy;
-            text++;
-            break;
-        case ' ':
-        case 0x8140:
-            /* The int * arguments: this code is C at heart, where they pass
-             * for s32 * (long *); s32 locals change the register use. */
-            text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
-            dx = width * entry->scale + dx;
-            break;
-        default:
-            text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
-            if (loaded != image) {
-                GXInitTexObj(&texture, image, this->font->sheetWidth, this->font->sheetHeight,
-                             (GXTexFmt)this->font->sheetFormat, GX_CLAMP, GX_CLAMP, GX_FALSE);
-                GXInitTexObjLOD(&texture, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
-                GXLoadTexObj(&texture, GX_TEXMAP7);
-                loaded = image;
-            }
-            DrawGlyph(entry, s, t, dx, dy);
-            dx = width * entry->scale + dx;
-            break;
+DisplayContext::DisplayContext() {
+    this->font = 0;
+    this->current.x = 0;
+    this->current.y = 0;
+    this->current.color = 0xFF;
+    this->current.scale = 1.0f;
+    memset(this->current.text, 0, sizeof(this->current.text));
+    this->count = 0;
+    if (this->font == 0) {
+        if (OSGetFontEncode() == 1) {
+            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_SJIS);
+        } else {
+            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_ANSI);
         }
+        if (OSInitFont(this->font) == 0) {
+            OSFreeToHeap(__OSCurrHeap, this->font);
+            this->font = 0;
+        }
+    }
+    memset(&this->current, 0, sizeof(this->current));
+    this->entries = (TextEntry *)OSAllocFromHeap(__OSCurrHeap, DISPLAY_TEXT_ENTRIES * sizeof(TextEntry));
+
+}
+
+/* The destructor frees the entry table and the font buffer. */
+DisplayContext::~DisplayContext() {
+    if (this->entries != 0) {
+        OSFreeToHeap(__OSCurrHeap, this->entries);
+        this->entries = 0;
+    }
+    if (this->font != 0) {
+        OSFreeToHeap(__OSCurrHeap, this->font);
+        this->font = 0;
     }
 }
 
-#include "game/types/mtx_fns.h"
+void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
+    char buf[sizeof(ctx->current.text)];
+    va_list args;
+    int enabled;
+
+    if (ctx->count < DISPLAY_TEXT_ENTRIES - 1) {
+        enabled = OSDisableInterrupts();
+        va_start(args, fmt);
+        vsprintf(buf, fmt, args);
+        va_end(args);
+        OSRestoreInterrupts(enabled);
+        ctx->entries[ctx->count].x = x;
+        ctx->entries[ctx->count].y = y;
+        ctx->entries[ctx->count].color = color;
+        ctx->entries[ctx->count].scale = scale;
+        strncpy(ctx->entries[ctx->count].text, buf, sizeof(buf));
+        ctx->count++;
+    }
+}
+
 void DisplayContext::Flush()
 {
     Mtx texture;
@@ -160,68 +151,78 @@ void DisplayContext::Flush()
     }
 }
 
+void DisplayContext::DrawEntry(TextEntry *entry)
+{
+    GXTexObj texture;
+    void *image;
+    int s, t, width;
+    char *text;
+    int dx;
+    int dy;
+    int height;
+    void *loaded;
 
-#include <dolphin/os.h>
-
-void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...) {
-    char buf[sizeof(ctx->current.text)];
-    va_list args;
-    int enabled;
-
-    if (ctx->count < DISPLAY_TEXT_ENTRIES - 1) {
-        enabled = OSDisableInterrupts();
-        va_start(args, fmt);
-        vsprintf(buf, fmt, args);
-        va_end(args);
-        OSRestoreInterrupts(enabled);
-        ctx->entries[ctx->count].x = x;
-        ctx->entries[ctx->count].y = y;
-        ctx->entries[ctx->count].color = color;
-        ctx->entries[ctx->count].scale = scale;
-        strncpy(ctx->entries[ctx->count].text, buf, sizeof(buf));
-        ctx->count++;
-    }
-}
-
-#include "game/OSAlloc_Game.h"
-#include "game/types/operator_new.h"
-
-}
-/* The destructor frees the entry table and the font buffer. */
-DisplayContext::~DisplayContext() {
-    if (this->entries != 0) {
-        OSFreeToHeap(__OSCurrHeap, this->entries);
-        this->entries = 0;
-    }
-    if (this->font != 0) {
-        OSFreeToHeap(__OSCurrHeap, this->font);
-        this->font = 0;
-    }
-}
-
-#include "game/types/mem_fns.h"
-
-DisplayContext::DisplayContext() {
-    this->font = 0;
-    this->current.x = 0;
-    this->current.y = 0;
-    this->current.color = 0xFF;
-    this->current.scale = 1.0f;
-    memset(this->current.text, 0, sizeof(this->current.text));
-    this->count = 0;
-    if (this->font == 0) {
-        if (OSGetFontEncode() == 1) {
-            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_SJIS);
-        } else {
-            this->font = (OSFontHeader *)OSAllocFromHeap(__OSCurrHeap, OS_FONT_SIZE_ANSI);
-        }
-        if (OSInitFont(this->font) == 0) {
-            OSFreeToHeap(__OSCurrHeap, this->font);
-            this->font = 0;
+    OSFontHeader *font = this->font;
+    if (entry->color > 8) entry->color = 8;
+    height = font->cellHeight;
+    text = entry->text;
+    dx = 0;
+    dy = 0;
+    loaded = 0;
+    while (*text) {
+        switch (*text) {
+        case '\n':
+            dx = 0;
+            dy = height * entry->scale + dy;
+            text++;
+            break;
+        case ' ':
+        case 0x8140:
+            /* The int * arguments: this code is C at heart, where they pass
+             * for s32 * (long *); s32 locals change the register use. */
+            text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
+            dx = width * entry->scale + dx;
+            break;
+        default:
+            text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
+            if (loaded != image) {
+                GXInitTexObj(&texture, image, this->font->sheetWidth, this->font->sheetHeight,
+                             (GXTexFmt)this->font->sheetFormat, GX_CLAMP, GX_CLAMP, GX_FALSE);
+                GXInitTexObjLOD(&texture, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+                GXLoadTexObj(&texture, GX_TEXMAP7);
+                loaded = image;
+            }
+            DrawGlyph(entry, s, t, dx, dy);
+            dx = width * entry->scale + dx;
+            break;
         }
     }
-    memset(&this->current, 0, sizeof(this->current));
-    this->entries = (TextEntry *)OSAllocFromHeap(__OSCurrHeap, DISPLAY_TEXT_ENTRIES * sizeof(TextEntry));
-
 }
 
+static inline void EmitTextVertex(short x, short y, unsigned char color, short s, short t)
+{
+    GXPosition2s16(x, y);
+    GXColor1x8(color);
+    GXTexCoord2s16(s, t);
+}
+
+/* One glyph as a textured quad. An ordinary function that its caller expands:
+ * its own copy, which the linker drops, puts the two conversion constants in
+ * front of the pool. */
+void DisplayContext::DrawGlyph(TextEntry *entry, int s, int t, int dx, int dy)
+{
+    unsigned char color = entry->color;
+    short s0 = s;
+    short s1 = s + font->cellWidth;
+    short t0 = t;
+    short t1 = t + font->cellHeight;
+    short x0 = entry->x + dx;
+    short x1 = font->cellWidth * entry->scale + x0;
+    short y0 = entry->y + dy;
+    short y1 = font->cellHeight * entry->scale + y0;
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    EmitTextVertex(x0, y0, color, s0, t0);
+    EmitTextVertex(x1, y0, color, s1, t0);
+    EmitTextVertex(x1, y1, color, s1, t1);
+    EmitTextVertex(x0, y1, color, s0, t1);
+}

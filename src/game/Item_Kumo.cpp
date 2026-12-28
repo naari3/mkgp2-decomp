@@ -309,7 +309,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         BuildOrientationFromYaw(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
     self->rotation.y =
         BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
-    Item_EaseScale(self, 1.2f * sub->target->GetConst1p5());
+    Item_EaseScale(self, 1.2f * sub->target->GetItemSizeFactor());
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);
     }

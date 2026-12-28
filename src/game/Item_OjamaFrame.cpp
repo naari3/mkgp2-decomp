@@ -161,12 +161,12 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
     switch (ItemCollision_Check(self)) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), 0x94, 0);
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ITEM_OJAMA_FRAME, 0);
         Item_HitOffKeepTarget(self, &sub->target);
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
-            o = ItemObject_AllocFromPool(KartPair3ArmUpdate);
-            EffectActor_BindKartTargetPair(o, sub->driver, sub->target);
+            o = ItemObject_AllocFromPool(OjamaScreen_Update);
+            OjamaScreen_BindKarts(o, sub->driver, sub->target);
         }
         if (sub->target->effectsEnabled == 0) {
             self->state = ITEM_STATE_REACT;
@@ -258,7 +258,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x8D); /* it_w_01_ojama.dat */
-        sub->fx = DrawEffect_SpawnDirect(KartShellRibbon_Update);
+        sub->fx = DrawEffect_SpawnDirect(OjamaFrameBoard_Update);
         if (sub->fx != 0) {
             sub->fx->work.driver = sub->driver;
         }

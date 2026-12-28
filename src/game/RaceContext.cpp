@@ -14,23 +14,6 @@
 #include "game/PathCursor.h"
 #include "game/types/math_fns.h"
 extern "C" {
-
-static inline unsigned char Slot_IsAlive(RaceContextSlot *slot) {
-    return slot->type != RACESLOT_FREE;
-}
-
-RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
-    RaceContextSlot *slot;
-    if (index < 0 || index >= 128) {
-        return 0;
-    }
-    slot = &this->slots[index];
-    if (Slot_IsAlive(slot) & 1) {
-        return slot;
-    }
-    return 0;
-}
-
 /* RaceContextArray::PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's
  * matrices and position from its source (a matrix or a position vector)
@@ -42,6 +25,208 @@ RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
 
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
+
+} /* extern "C" */
+
+/* ---- RaceContextSlot::~RaceContextSlot ---- */
+
+RaceContextSlot::RaceContextSlot()
+{
+    type = RACESLOT_FREE;
+    id = -1;
+    phase = RACESLOT_PHASE_NONE;
+    modeTimer = 0;
+    driver = 0;
+    driverIndex = 0;
+    word88 = 0;
+    word8C = 0;
+    target = -1;
+    lockedBy = -1;
+}
+
+RaceContextSlot::~RaceContextSlot() {}
+
+/* ---- the slot array ---- */
+
+/* ItemObject_TryAcquireTarget (0x800A4F64): homing lock-on test. The target
+ * must be free, within maxDist and inside +-halfAngle degrees of the item's
+ * heading. Karts of types 0..3 that designate this seeker take priority.
+ * Other candidates compete on distance. */
+int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle, int selfIndex,
+                                int targetIndex, RaceContextSlot *target) {
+    Vec d;
+    Vec local;
+    float dist;
+    float angle;
+
+    d.x = target->pos.x - self->pos.x;
+    d.y = target->pos.y - self->pos.y;
+    d.z = target->pos.z - self->pos.z;
+    dist = MathInline_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+    PSMTXMultVec(self->mtx, &d, &local);
+    angle = 180.0f * (float)atan2(local.z, local.x) / 3.1415f;
+    if (angle < (-90.0f)) {
+        angle *= -1.0f;
+    } else {
+        angle -= 90.0f;
+    }
+
+    if (target->phase != RACESLOT_PHASE_NONE) {
+        return 0;
+    }
+    if (maxDist < dist) {
+        return 0;
+    }
+    if (angle < -halfAngle || halfAngle < angle) {
+        return 0;
+    }
+    if (target->type >= RACESLOT_KART_FIRST && target->type <= RACESLOT_KART_LAST &&
+        target->lockedBy == selfIndex) {
+        self->target = targetIndex;
+        self->targetDist = 0.0f;
+        target->lockCount++;
+    } else {
+        if (self->targetDist < dist) {
+            return 0;
+        }
+        self->target = targetIndex;
+        self->targetDist = dist;
+        target->lockCount++;
+    }
+    self->targetSlot = target;
+    self->targetKart = target->ownerKart;
+    return 1;
+}
+
+int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target, Vec *out,
+                                        float scale) {
+    const float(*matrix)[4] = *slot->srcMtx;
+    Vec dir;
+
+    dir.x = matrix[0][2];
+    dir.y = matrix[1][2];
+    dir.z = matrix[2][2];
+    PSVECNormalize(&dir, &dir);
+    out->x = dir.x * scale;
+    out->y = dir.y * scale;
+    out->z = dir.z * scale;
+    return 1;
+}
+
+/* The constructor resets every slot with RaceContextArray::ClearSlots, which the
+ * compiler inlines. */
+RaceContextArray::RaceContextArray() {
+    ClearSlots();
+}
+
+/* The 128 slots are one object, g_raceContexts (clGame.cpp). Its destructor
+ * and constructor are the RaceContextArray members; the slot's are at the
+ * end of this file. */
+RaceContextArray::~RaceContextArray() {}
+
+/* ---- slot drivers ---- */
+
+static inline void Slot_Clear(RaceContextSlot *slot) {
+    slot->type = RACESLOT_FREE;
+    slot->id = -1;
+    slot->phase = RACESLOT_PHASE_NONE;
+    slot->modeTimer = 0;
+    slot->srcMtx = 0;
+    slot->driverIndex = 0;
+    slot->word88 = 0;
+    slot->word8C = 0;
+    slot->target = -1;
+    slot->lockedBy = -1;
+}
+
+void RaceContextArray::ClearSlots() {
+    int index;
+    for (index = 0; index < 128; index++) {
+        Slot_Clear(&this->slots[index]);
+    }
+}
+
+static inline unsigned char Slot_IsAlive(RaceContextSlot *slot) {
+    return slot->type != RACESLOT_FREE;
+}
+
+static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
+                                   KartDriver *ownerKart, int driverIndex) {
+    RaceContextSlot *slot = &slots[index];
+    if (Slot_IsAlive(slot) != 1) {
+        slot->type = type;
+        slot->id = id;
+        slot->srcMtx = srcMtx;
+        slot->srcPos = 0;
+        slot->item = 0;
+        slot->driverIndex = driverIndex;
+        slot->ownerIndex = -1;
+        slot->ownerLock = 0x30;
+        slot->scale = 1.0f;
+        slot->targetSlot = 0;
+        slot->ownerKart = ownerKart;
+        slot->targetKart = 0;
+    }
+}
+
+int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartDriver *ownerKart,
+                                  int driverIndex) {
+    int index;
+    for (index = 0; index < 128; index++) {
+        if (this->slots[index].type == RACESLOT_FREE) {
+            Slot_InitDriver(this->slots, index, type, id, srcMtx, ownerKart, driverIndex);
+            return index;
+        }
+    }
+    return -1;
+}
+
+/* ---- RaceContextSlot ---- */
+
+static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject *item,
+                                 int ownerIndex, KartDriver *ownerKart) {
+    Vec *position = (Vec *)ItemObject_GetPositionPtr(item);
+    RaceContextSlot *slot = &slots[index];
+    /* The external getter can invalidate the free-slot observation. */
+    if (Slot_IsAlive(slot) != 1) {
+        slot->type = RACESLOT_ITEM;
+        slot->id = id;
+        slot->srcMtx = 0;
+        slot->srcPos = position;
+        slot->item = item;
+        slot->driverIndex = -1;
+        slot->ownerIndex = ownerIndex;
+        slot->ownerLock = 0x30;
+        slot->scale = 1.0f;
+        slot->targetSlot = 0;
+        slot->ownerKart = ownerKart;
+        slot->targetKart = 0;
+    }
+}
+
+int RaceContextArray::AllocItem(int id, ItemObject *item, int ownerIndex,
+                                KartDriver *ownerKart) {
+    int index;
+    for (index = 0; index < 128; index++) {
+        if (this->slots[index].type == RACESLOT_FREE) {
+            Slot_InitItem(this->slots, index, id, item, ownerIndex, ownerKart);
+            return index;
+        }
+    }
+    return -1;
+}
+
+int RaceContextArray::Free(int index) {
+    RaceContextSlot *slot;
+    if (index < 0 || index >= 128) {
+        return index;
+    }
+    slot = &this->slots[index];
+    if (Slot_IsAlive(slot) == 1) {
+        Slot_Clear(slot);
+    }
+    return -1;
+}
 
 static inline float Vec_Distance(Vec *a, Vec *b) {
     float dy = b->y - a->y;
@@ -157,207 +342,14 @@ void RaceContextArray::PerFrameUpdate() {
     }
 }
 
-/* ---- RaceContextSlot ---- */
-
-static inline void Slot_Clear(RaceContextSlot *slot) {
-    slot->type = RACESLOT_FREE;
-    slot->id = -1;
-    slot->phase = RACESLOT_PHASE_NONE;
-    slot->modeTimer = 0;
-    slot->srcMtx = 0;
-    slot->driverIndex = 0;
-    slot->word88 = 0;
-    slot->word8C = 0;
-    slot->target = -1;
-    slot->lockedBy = -1;
-}
-
-int RaceContextArray::Free(int index) {
+RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
     RaceContextSlot *slot;
     if (index < 0 || index >= 128) {
-        return index;
+        return 0;
     }
     slot = &this->slots[index];
-    if (Slot_IsAlive(slot) == 1) {
-        Slot_Clear(slot);
+    if (Slot_IsAlive(slot) & 1) {
+        return slot;
     }
-    return -1;
+    return 0;
 }
-
-static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject *item,
-                                 int ownerIndex, KartDriver *ownerKart) {
-    Vec *position = (Vec *)ItemObject_GetPositionPtr(item);
-    RaceContextSlot *slot = &slots[index];
-    /* The external getter can invalidate the free-slot observation. */
-    if (Slot_IsAlive(slot) != 1) {
-        slot->type = RACESLOT_ITEM;
-        slot->id = id;
-        slot->srcMtx = 0;
-        slot->srcPos = position;
-        slot->item = item;
-        slot->driverIndex = -1;
-        slot->ownerIndex = ownerIndex;
-        slot->ownerLock = 0x30;
-        slot->scale = 1.0f;
-        slot->targetSlot = 0;
-        slot->ownerKart = ownerKart;
-        slot->targetKart = 0;
-    }
-}
-
-int RaceContextArray::AllocItem(int id, ItemObject *item, int ownerIndex,
-                                KartDriver *ownerKart) {
-    int index;
-    for (index = 0; index < 128; index++) {
-        if (this->slots[index].type == RACESLOT_FREE) {
-            Slot_InitItem(this->slots, index, id, item, ownerIndex, ownerKart);
-            return index;
-        }
-    }
-    return -1;
-}
-
-/* ---- slot drivers ---- */
-
-static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
-                                   KartDriver *ownerKart, int driverIndex) {
-    RaceContextSlot *slot = &slots[index];
-    if (Slot_IsAlive(slot) != 1) {
-        slot->type = type;
-        slot->id = id;
-        slot->srcMtx = srcMtx;
-        slot->srcPos = 0;
-        slot->item = 0;
-        slot->driverIndex = driverIndex;
-        slot->ownerIndex = -1;
-        slot->ownerLock = 0x30;
-        slot->scale = 1.0f;
-        slot->targetSlot = 0;
-        slot->ownerKart = ownerKart;
-        slot->targetKart = 0;
-    }
-}
-
-int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartDriver *ownerKart,
-                                  int driverIndex) {
-    int index;
-    for (index = 0; index < 128; index++) {
-        if (this->slots[index].type == RACESLOT_FREE) {
-            Slot_InitDriver(this->slots, index, type, id, srcMtx, ownerKart, driverIndex);
-            return index;
-        }
-    }
-    return -1;
-}
-
-void RaceContextArray::ClearSlots() {
-    int index;
-    for (index = 0; index < 128; index++) {
-        Slot_Clear(&this->slots[index]);
-    }
-}
-
-} /* extern "C" */
-
-/* ---- the slot array ---- */
-/* The 128 slots are one object, g_raceContexts (clGame.cpp). Its destructor
- * and constructor are the RaceContextArray members; the slot's are at the
- * end of this file. */
-
-RaceContextArray::~RaceContextArray() {}
-
-/* The constructor resets every slot with RaceContextArray::ClearSlots, which the
- * compiler inlines. */
-RaceContextArray::RaceContextArray() {
-    ClearSlots();
-}
-
-extern "C" {
-
-int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target, Vec *out,
-                                        float scale) {
-    const float(*matrix)[4] = *slot->srcMtx;
-    Vec dir;
-
-    dir.x = matrix[0][2];
-    dir.y = matrix[1][2];
-    dir.z = matrix[2][2];
-    PSVECNormalize(&dir, &dir);
-    out->x = dir.x * scale;
-    out->y = dir.y * scale;
-    out->z = dir.z * scale;
-    return 1;
-}
-
-/* ItemObject_TryAcquireTarget (0x800A4F64): homing lock-on test. The target
- * must be free, within maxDist and inside +-halfAngle degrees of the item's
- * heading. Karts of types 0..3 that designate this seeker take priority.
- * Other candidates compete on distance. */
-
-int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle, int selfIndex,
-                                int targetIndex, RaceContextSlot *target) {
-    Vec d;
-    Vec local;
-    float dist;
-    float angle;
-
-    d.x = target->pos.x - self->pos.x;
-    d.y = target->pos.y - self->pos.y;
-    d.z = target->pos.z - self->pos.z;
-    dist = MathInline_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
-    PSMTXMultVec(self->mtx, &d, &local);
-    angle = 180.0f * (float)atan2(local.z, local.x) / 3.1415f;
-    if (angle < (-90.0f)) {
-        angle *= -1.0f;
-    } else {
-        angle -= 90.0f;
-    }
-
-    if (target->phase != RACESLOT_PHASE_NONE) {
-        return 0;
-    }
-    if (maxDist < dist) {
-        return 0;
-    }
-    if (angle < -halfAngle || halfAngle < angle) {
-        return 0;
-    }
-    if (target->type >= RACESLOT_KART_FIRST && target->type <= RACESLOT_KART_LAST &&
-        target->lockedBy == selfIndex) {
-        self->target = targetIndex;
-        self->targetDist = 0.0f;
-        target->lockCount++;
-    } else {
-        if (self->targetDist < dist) {
-            return 0;
-        }
-        self->target = targetIndex;
-        self->targetDist = dist;
-        target->lockCount++;
-    }
-    self->targetSlot = target;
-    self->targetKart = target->ownerKart;
-    return 1;
-}
-
-/* ---- RaceContextSlot::~RaceContextSlot ---- */
-
-extern "C++" RaceContextSlot::~RaceContextSlot() {}
-
-/* The constructor follows the destructor (it opened the next unit,
- * Terrain_FlagsToTypeId.cpp, before: RaceContextArray's constructor calls it
- * as __ct__15RaceContextSlotFv). */
-extern "C++" RaceContextSlot::RaceContextSlot()
-{
-    type = RACESLOT_FREE;
-    id = -1;
-    phase = RACESLOT_PHASE_NONE;
-    modeTimer = 0;
-    driver = 0;
-    driverIndex = 0;
-    word88 = 0;
-    word8C = 0;
-    target = -1;
-    lockedBy = -1;
-}
-} /* extern "C" */

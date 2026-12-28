@@ -1,8 +1,11 @@
-/* OnaraItem_Tick (0x800FBBD4): the onara (ITEM_ONARA; this unit was
- * BombItem.c). State 0 waits for the use flag, then lights the kart wave
- * glow, plays its sound at the kart and starts a 10-frame countdown. State 1
- * spawns the cloud item (0x67, Item_Tick_SwarmCloud) by the kart once it runs
- * out and frees the item.  All four item timers tick down every frame. */
+/* The onara and the high beam: OnaraItem_Tick, then the HighBeamItem
+ * functions (this unit was BombItem.c).
+ *
+ * OnaraItem_Tick (0x800FBBD4): the onara (ITEM_ONARA). State 0 waits for the
+ * use flag, then lights the kart wave glow, plays its sound at the kart and
+ * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
+ * Item_Tick_SwarmCloud) by the kart once it runs out and frees the item. All
+ * four item timers tick down every frame. */
 #include "game/types/Vec.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -88,7 +91,7 @@ void OnaraItem_Tick(ItemObject *self) {
  * shockwave rings, each tilted to the ground and faded with the distance. */
 
 static inline float HighBeam_Scale(ItemObject *self) {
-    return 1.5f * (((BombWork *)self->work)->driver)->GetConst1p5();
+    return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
@@ -126,7 +129,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     self->rotation.x = Mtx44_GetPitchOfPosZ(m);
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->scale = 10.0f * (1.5f * (((BombWork *)self->work)->driver)->GetConst1p5());
+    self->scale = 10.0f * (1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor());
     Item_PropagateHitToDriversInRadius(self, w->driver);
     Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
@@ -436,7 +439,7 @@ void HighBeamItem_Tick(ItemObject *self) {
             Mtx_TransposeFromMtx44(m34, m);
             Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
-            self->scale = 1.5f * self->common.driver->GetConst1p5();
+            self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
             HighBeamItem_UpdateBeam(self->common.child, self->sprite.matrix);
             break;
         }

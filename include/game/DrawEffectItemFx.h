@@ -30,7 +30,7 @@ void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self);
 void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self);
 void DrawEffect_Cb_DengekiStickGlow_Init(DrawEffect *self);
 void DrawEffect_Cb_FlameTip_Init(DrawEffect *self);
-void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self);
+void DrawEffect_Cb_RallyXSmokeSpawner_4Wheel(DrawEffect *self);
 void DrawEffect_OnchiSoundWave_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha);
 void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]);
 void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float alpha);

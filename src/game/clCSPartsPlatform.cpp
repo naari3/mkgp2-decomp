@@ -415,6 +415,10 @@ clCSPartsPlatform::~clCSPartsPlatform() {
     }
 }
 
+/* Places character kind at ceremony joint slot (0-5); slots 0-2 are the
+ * podium places (the winner a little forward, second and third at 0.9 of
+ * their size), 3-5 face half a turn from their joint. 0 for a bad slot or
+ * kind, or a slot already taken. */
 unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     float scale;
     Vec pos;
@@ -459,6 +463,10 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     return 1;
 }
 
+/* Animates the stage and the characters: the winner's pose plays to frame
+ * 180 and then loops 120-179, the others loop their first 30 frames (60
+ * for Waluigi and Mametchi). Once started, the camera waits, swings its
+ * eye over the arc and holds (see CamPhase). */
 void clCSPartsPlatform::Update() {
     PoseChar *c;
     int i;

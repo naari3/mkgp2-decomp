@@ -15,39 +15,6 @@ extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
-
-void SwitchList::Update() {
-    for (SwitchNode *entry = this->head; entry; entry = entry->next) {
-        if (0.0f != entry->radius) {
-            if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
-                Vec pos;
-                GetCourseScene3D()->GetEyePosition(&pos);
-                PSVECSubtract(&entry->center, &pos, &pos);
-                if (PSVECSquareMag(&pos) > entry->distanceSquared) {
-                    HSD_JObjClearFlags(entry->lowDetail, JOBJ_HIDDEN);
-                    HSD_JObjSetFlags(entry->highDetail, JOBJ_HIDDEN);
-                } else {
-                    HSD_JObjSetFlags(entry->lowDetail, JOBJ_HIDDEN);
-                    HSD_JObjClearFlags(entry->highDetail, JOBJ_HIDDEN);
-                }
-            } else {
-                HSD_JObjSetFlags(entry->lowDetail, JOBJ_HIDDEN);
-                HSD_JObjSetFlags(entry->highDetail, JOBJ_HIDDEN);
-            }
-        }
-    }
-}
-}
-
-SwitchList::~SwitchList() {
-    SwitchNode *p = head;
-    while (p) {
-        SwitchNode *next = p->next;
-        if (p) {
-            delete p;
-        }
-        p = next;
-    }
 }
 
 #include "game/MapSwitchBoundsPrivate.h"
@@ -80,5 +47,38 @@ SwitchList::SwitchList(clNormal3D *root) {
             HSD_JObjSetFlags(root->ResolveJointByName("MR_highway_seahouse_hi_joint"), JOBJ_HIDDEN);
         }
         break;
+    }
+}
+
+SwitchList::~SwitchList() {
+    SwitchNode *p = head;
+    while (p) {
+        SwitchNode *next = p->next;
+        if (p) {
+            delete p;
+        }
+        p = next;
+    }
+}
+
+void SwitchList::Update() {
+    for (SwitchNode *entry = this->head; entry; entry = entry->next) {
+        if (0.0f != entry->radius) {
+            if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
+                Vec pos;
+                GetCourseScene3D()->GetEyePosition(&pos);
+                PSVECSubtract(&entry->center, &pos, &pos);
+                if (PSVECSquareMag(&pos) > entry->distanceSquared) {
+                    HSD_JObjClearFlags(entry->lowDetail, JOBJ_HIDDEN);
+                    HSD_JObjSetFlags(entry->highDetail, JOBJ_HIDDEN);
+                } else {
+                    HSD_JObjSetFlags(entry->lowDetail, JOBJ_HIDDEN);
+                    HSD_JObjClearFlags(entry->highDetail, JOBJ_HIDDEN);
+                }
+            } else {
+                HSD_JObjSetFlags(entry->lowDetail, JOBJ_HIDDEN);
+                HSD_JObjSetFlags(entry->highDetail, JOBJ_HIDDEN);
+            }
+        }
     }
 }

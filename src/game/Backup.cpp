@@ -647,19 +647,23 @@ struct BootPackedSeven { unsigned int a; unsigned short b; unsigned char c; };
 struct BootPackedFourteen { unsigned int a, b, c; unsigned short d; };
 #pragma options align=reset
 struct BootPayload { unsigned int words[0x84]; };
+/* BackupData's head as the boot code copies it; the names are BackupData's. */
 struct BootHead {
-    unsigned char tag;
-    int a04, a08, a0c, a10;
-    BootPair pair;
-    int a20, a24;
-    unsigned short a28;
-    unsigned char debugDisplay; /* BackupData::debugDisplay */
-    BootPackedSeven packed2b;
-    int a34, a38, a3c, a40, a44, a48, a4c;
-    unsigned short a50;
-    unsigned char a52;
-    BootPackedFourteen packed53;
-    BootPayload payload;
+    unsigned char tag;            /* version */
+    int listenSocket, w08, coinsSeen, creditsSeen;
+    BootPair pair;                /* pad014 and time */
+    int region4;                  /* region, cabinet, steeringPower, cardRwAvailable */
+    int cardRw4;                  /* cardRw, camera, speedKmh, coin */
+    unsigned short b28VsBonus;
+    unsigned char debugDisplay;
+    BootPackedSeven packed2b;     /* b2B .. streamVolume */
+    int steerCalib, posCalib, brakeCalib, accelCalib;
+    int itemButtons;              /* itemButtonBlue, itemButtonRed, pad046 */
+    int namCamOffsetY, namCamOffsetX;
+    unsigned short freeCardBuyRenew;
+    unsigned char freeCardRewrite;
+    BootPackedFourteen packed53;  /* schedule */
+    BootPayload payload;          /* card */
 };
 struct BootStats { unsigned int words[0x9b]; };
 struct BootLarge { unsigned int words[0xb40]; };
@@ -713,7 +717,7 @@ extern "C" void GameBoot_Init() {
     memcpy(&g_backupReadDesc, "MARIO KART", 8);
     g_backupReadDesc.size = 0x6a20;
     g_backupReadDesc.type = 0x11;
-    if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 || g_backupData.head.tag != 15 || g_backupData.head.a08 != 0) {
+    if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 || g_backupData.head.tag != 15 || g_backupData.head.w08 != 0) {
         Backup_LoadFromMemoryOrInit();
         Backup_ClearHiScores();
         if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();

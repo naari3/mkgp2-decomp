@@ -181,7 +181,7 @@ static inline void InitializeSlot(int i, int flag) {
                     ctrl->SetAvoidance(1);
             } else
                 ctrl->SetAvoidance(0);
-            ctrl->PickRunChance();
+            ctrl->PickStartDash();
         }
     } else if (driver >= 0 && driver <= 3) {
         g_aiPairRecords[i].driver = CarObjects_FindBySlot(driver, &g_aiPairRecords[i].kartId);

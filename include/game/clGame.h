@@ -52,7 +52,7 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
                             float value20, float value24, int index);
 struct RankSlot *RankSlot_GetByIndex(int i);
 void SetCardUse(unsigned char v);
-int SetCourseParams(int course, int longRound, int variant, int reverse);
+int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
 int PcbRole_PromoteToClientConfirmed(void);

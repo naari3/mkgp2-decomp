@@ -28,7 +28,7 @@ int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, Vec *outHit
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, Vec pos, Vec vel);
 void Item_EaseScale(struct ItemObject *self, float k);
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, struct KartDriver *driver);
-void ItemObject_TargetFirstHomingMatch(struct ItemObject *self, struct KartDriver *target);
+void ItemObject_KnockOffStuckOnTarget(struct ItemObject *self, struct KartDriver *target);
 void ItemHitRegistry_PruneStale(void);
 void ItemHitRegistry_Reset(void);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);

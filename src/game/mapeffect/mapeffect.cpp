@@ -459,7 +459,7 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int zones) {
         }
     }
     SceneFog_Create(0);
-    SceneFog_SetType(2);
+    SceneFog_SetType(2 /* GX_FOG_PERSP_LIN */);
     SceneFog_SetStart(1000.0f);
     SceneFog_SetEnd(15000.0f);
     SceneFog_SetColor(0xB9, 0xFF, 0xFF);
@@ -567,7 +567,7 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
         }
     }
     SceneFog_Create(0);
-    SceneFog_SetType(0);
+    SceneFog_SetType(0 /* GX_FOG_NONE */);
     SceneFog_SetStart(65535.0f);
     SceneFog_SetEnd(65535.0f);
     SceneFog_SetColor(0xFF, 0x7F, 0);
@@ -646,21 +646,21 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
     switch (g_courseVariantIdx) {
     case 0:
         SceneFog_Create(0);
-        SceneFog_SetType(2);
+        SceneFog_SetType(2 /* GX_FOG_PERSP_LIN */);
         SceneFog_SetStart(0.0f);
         SceneFog_SetEnd(10000.0f);
         SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     case 1:
         SceneFog_Create(0);
-        SceneFog_SetType(2);
+        SceneFog_SetType(2 /* GX_FOG_PERSP_LIN */);
         SceneFog_SetStart(0.0f);
         SceneFog_SetEnd(3000.0f);
         SceneFog_SetColor(0xC0, 0xC0, 0xC0);
         break;
     case 2:
         SceneFog_Create(0);
-        SceneFog_SetType(2);
+        SceneFog_SetType(2 /* GX_FOG_PERSP_LIN */);
         SceneFog_SetStart(0.0f);
         SceneFog_SetEnd(10000.0f);
         SceneFog_SetColor(0xC0, 0xC0, 0xC0);
@@ -820,6 +820,10 @@ inline clMapEffectDK::~clMapEffectDK() {
     }
 }
 
+/* DK jungle: sound 0x27 plays at a random volume (64-127) and pan after a
+ * random 60-1059 frame pause; the pause and the volume read the same
+ * random entry, so a long pause always comes with a loud call. Sound 0x2C
+ * plays before the race starts and fades out after. */
 inline void clMapEffectDK::Update() {
     if (parts) {
         parts->Update();
@@ -988,6 +992,12 @@ inline clMapEffectKP::~clMapEffectKP() {
     }
 }
 
+/* Bowser's castle: the fragments under fragJoint pulse (z scale the sine
+ * of a phase stepping 30 degrees a frame, x scale shrinking by up to 0.2),
+ * the sky dome and the clouds turn slowly, and while the camera is in the
+ * zone the fog closes in (start 3000 to 100, end 10000 to 7000) and sound
+ * 0x33 rises with it, over 60 frames each way. Sound 0x36 plays before the
+ * race starts and fades out after. */
 inline void clMapEffectKP::Update() {
     if (parts) {
         parts->Update();
@@ -1034,9 +1044,9 @@ inline void clMapEffectKP::Update() {
         }
         zoneFog = zoneFog < 0.0f ? 0.0f : (zoneFog > 1.0f ? 1.0f : zoneFog);
         if (zoneFog > 0.0f) {
-            SceneFog_SetType(2);
+            SceneFog_SetType(2 /* GX_FOG_PERSP_LIN */);
         } else {
-            SceneFog_SetType(0);
+            SceneFog_SetType(0 /* GX_FOG_NONE */);
         }
         SceneFog_SetStart(3000.0f - 2900.0f * zoneFog);
         SceneFog_SetEnd(10000.0f - 3000.0f * zoneFog);

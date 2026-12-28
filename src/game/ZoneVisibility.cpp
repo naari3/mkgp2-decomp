@@ -20,44 +20,6 @@
 extern "C" {
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
-
-void ZoneVisibility::Update() {
-    Vec pos;
-    unsigned int mask;
-    Zone *zone;
-    if (!this->zones) {
-        return;
-    }
-    clCamera *scene = GetCourseScene3D();
-    if (!scene) {
-        return;
-    }
-    scene->GetEyePosition(&pos);
-    this->cur = -1;
-    for (zone = this->zones; zone; zone = zone->next) {
-        unsigned char contains;
-        if (zone->vol) {
-            contains = zone->vol->Contains(&pos);
-        } else {
-            contains = 0;
-        }
-        if (contains) {
-            mask = zone->GetMask();
-            for (int i = 0; i < this->count; i++) {
-                HSD_JObj *joint = this->joints[i];
-                if (joint) {
-                    if (mask & (1 << i)) {
-                        HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
-                    } else {
-                        HSD_JObjSetFlagsAll(joint, JOBJ_HIDDEN);
-                    }
-                }
-            }
-            this->cur = zone->id;
-            break;
-        }
-    }
-}
 }
 
 #include "game/types/Vec.h"
@@ -334,32 +296,11 @@ inline Zone::~Zone() {
     }
 }
 
-inline unsigned char Zone::Contains(Vec *pos) {
-    if (vol) {
-        return vol->Contains(pos);
-    }
-    return 0;
-}
-
 inline void Zone::Append(Zone *zone) {
     if (next) {
         next->Append(zone);
     } else {
         next = zone;
-    }
-}
-
-ZoneVisibility::~ZoneVisibility() {
-    if (zones) {
-        delete zones;
-    }
-    if (joints) {
-        int i;
-
-        for (i = 0; i < count; i++) {
-            joints[i] = 0;
-        }
-        delete[] joints;
     }
 }
 
@@ -478,6 +419,65 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
             zones->Append(zone);
         } else {
             zones = zone;
+        }
+    }
+}
+
+ZoneVisibility::~ZoneVisibility() {
+    if (zones) {
+        delete zones;
+    }
+    if (joints) {
+        int i;
+
+        for (i = 0; i < count; i++) {
+            joints[i] = 0;
+        }
+        delete[] joints;
+    }
+}
+
+inline unsigned char Zone::Contains(Vec *pos) {
+    if (vol) {
+        return vol->Contains(pos);
+    }
+    return 0;
+}
+
+void ZoneVisibility::Update() {
+    Vec pos;
+    unsigned int mask;
+    Zone *zone;
+    if (!this->zones) {
+        return;
+    }
+    clCamera *scene = GetCourseScene3D();
+    if (!scene) {
+        return;
+    }
+    scene->GetEyePosition(&pos);
+    this->cur = -1;
+    for (zone = this->zones; zone; zone = zone->next) {
+        unsigned char contains;
+        if (zone->vol) {
+            contains = zone->vol->Contains(&pos);
+        } else {
+            contains = 0;
+        }
+        if (contains) {
+            mask = zone->GetMask();
+            for (int i = 0; i < this->count; i++) {
+                HSD_JObj *joint = this->joints[i];
+                if (joint) {
+                    if (mask & (1 << i)) {
+                        HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
+                    } else {
+                        HSD_JObjSetFlagsAll(joint, JOBJ_HIDDEN);
+                    }
+                }
+            }
+            this->cur = zone->id;
+            break;
         }
     }
 }

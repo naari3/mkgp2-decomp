@@ -159,7 +159,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     }
     radius = g_gabyouReturnRadius;
     Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
-        radius.value[context->target->GetIdentityIndex()], &context->anchor, &context->anchor);
+        radius.value[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
@@ -167,7 +167,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
             return;
         }
     }
-    Item_EaseScale(item, context->target->GetConst1p5());
+    Item_EaseScale(item, context->target->GetItemSizeFactor());
     Mtx44_TransformVec3(&item->position, world.m, context->anchor);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);

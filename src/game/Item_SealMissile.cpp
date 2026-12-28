@@ -315,7 +315,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         }
         break;
     }
-    Item_EaseScale(self, 0.8f * w->target->GetConst1p5());
+    Item_EaseScale(self, 0.8f * w->target->GetItemSizeFactor());
 }
 
 void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
@@ -502,7 +502,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
         }
         break;
     }
-    Item_EaseScale(self, 2.0f * w->target->GetConst1p5());
+    Item_EaseScale(self, 2.0f * w->target->GetItemSizeFactor());
 }
 
 /* Item_SealMissile_BounceSettle (0x801022E0): bounce-off/settle motion of a dropped item.

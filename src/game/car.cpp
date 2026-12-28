@@ -1273,19 +1273,19 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
                                   this->movement->orientation.m[2][1], this->movement->orientation.m[2][2]);
     }
 }
-clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18, int a1c,
+clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc, int type,
                          unsigned char player, int pathId, unsigned char camArg, unsigned char flag) :
-    clItemBoxResponder(&position.x), clHitReaction(), kartSlot(slot), character(chara), ccClass(a18),
-    kartType(a1c), isPlayer(player), keepWheelState(flag),
+    clItemBoxResponder(&position.x), clHitReaction(), kartSlot(slot), character(chara), ccClass(cc),
+    kartType(type), isPlayer(player), keepWheelState(flag),
     audio(new("car.cpp", 0x180)
               KartAudioChannel(character, player, player, GetKartStartSlot(kartSlot), worldMatrix)),
     movement(new("car.cpp", 0x181) KartMovement(
         kartSlot, GetKartParamBlock(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
     driver(new("car.cpp", 0x182)
-               KartDriver(kartSlot, character, worldMatrix, GetKartStartSlot(kartSlot), 0, a1c)),
+               KartDriver(kartSlot, character, worldMatrix, GetKartStartSlot(kartSlot), 0, type)),
     input(new("car.cpp", 0x183) InputCmd(0x3c)),
     tornado(new("car.cpp", 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character, isPlayer, y)),
-    camera(new("car.cpp", 0x185) clPlayCamera(character, a1c, GetKartStartSlot(kartSlot), movement.get(),
+    camera(new("car.cpp", 0x185) clPlayCamera(character, type, GetKartStartSlot(kartSlot), movement.get(),
                                               player, camArg, 0, z)),
     fade(new("car.cpp", 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
     stateBlock(new("car.cpp", 0x187) ItemStateBlock(this)),
@@ -1497,7 +1497,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         this->steerInput = 0.0f;
         this->accelInput = 0.0f;
         this->brakeInput = 0.0f;
-        this->audio.p->PollCompletion(0.0f);
+        this->audio.p->SetLoopVolume(0.0f);
         this->audio.p->SetSurfaceSE(0, 0.0f, 0);
         this->tornado.p->SetTerrainTypes(0, 0);
         this->tornado.p->ResetTireStrength(0.0f, 0.0f);
@@ -1975,17 +1975,17 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             mv4 = this->movement.p;
             cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
             if (cond == 1) {
-                this->audio.p->PollCompletion(1.0f);
+                this->audio.p->SetLoopVolume(1.0f);
                 this->tornado.p->SetTireStrengthAndRate(1.0f, 0.0f);
             } else {
-                this->audio.p->PollCompletion(0.0f);
+                this->audio.p->SetLoopVolume(0.0f);
                 this->tornado.p->SetTireStrengthAndRate(0.0f, 1.0f);
             }
         } else {
             if (this->stateBlock.p->damage.p->IsActive() == 1) {
                 this->tornado.p->SetTerrainTypes(0, 0);
             }
-            this->audio.p->PollCompletion(0.0f);
+            this->audio.p->SetLoopVolume(0.0f);
             this->audio.p->SetSurfaceSE(0, 0, 0.0f);
             this->tornado.p->ResetTireStrength(0.0f, 0.0f);
             this->tornado.p->SuppressTireEffect();
@@ -2028,9 +2028,9 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         mode = 2;
     }
     if (mode == -1) {
-        this->audio.p->StopSkidSE(1);
+        this->audio.p->StopTireSE(1);
     } else {
-        this->audio.p->PlayJumpSE(mode);
+        this->audio.p->PlayTireSE(mode);
     }
     this->tornado.p->Tick(this->kartSlot);
     this->audio.p->Update();
@@ -2382,8 +2382,10 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
     id = itemIdArg < 0 ? itemObj->kind : itemIdArg;
     if (blocked == 1) {
-        if (id == 0x6b) {
-            this->driver->itemBus->ClearMask(0x6bULL);
+        if (id == ITEM_BOSS_GARAGA) {
+            /* The item id itself is passed as the mask (bits 0, 1, 3, 5 and
+             * 6), not ITEMFX_BOSS_GARAGA. */
+            this->driver->itemBus->ClearMask(ITEM_BOSS_GARAGA);
         }
         return 0;
     }

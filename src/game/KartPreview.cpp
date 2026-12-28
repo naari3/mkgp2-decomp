@@ -17,26 +17,6 @@
 extern "C" {
 /* The model classes are C++; declare them before the C parts use them. */
 } /* extern "C" */
-extern "C" {
-
-void KartPreview::Draw() {
-    HSD_JObj *j;
-
-    if (this->kart == 0 || this->body == 0) {
-        return;
-    }
-    this->kart->RenderJObjTree(7);
-    this->tireFx->ApplyAndRender();
-    this->body->RenderJObjTree(7);
-    if (this->attach != 0 && (j = this->attachJoint) != 0) {
-        HSD_JObjSetupMatrix(j);
-        this->attach->SetAnimBinding(j->mtx, 0);
-        this->attach->DriveAnimMatrix();
-        this->attach->RenderJObjTree(7);
-    }
-}
-
-} /* extern "C" */
 /*
  * 0x8012A71C..0x8012B394: challenge scene update.
  * Steers the preview driver toward the target lean, blends the driver /
@@ -46,6 +26,342 @@ void KartPreview::Draw() {
 
 struct HSD_JObj;
 struct HSD_JObj;
+#ifdef __MWERKS__
+extern "C" {
+#endif
+
+#include "game/types/operator_new.h"
+
+#ifdef __MWERKS__
+} /* extern "C" */
+#endif
+#ifdef __MWERKS__
+extern "C" {
+#endif
+
+/* 0x8012B924..0x8012BDA4: kart preview animation requests. Each one picks
+ * the next animation and its camera framing, and fails while another
+ * request is still pending. */
+
+extern float g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight;
+extern float g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight;
+extern float g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight;
+extern float g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight;
+extern float g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight;
+#ifdef __MWERKS__
+} /* extern "C" */
+#endif
+
+/* KartPreview::Clear: clears a kart preview before its models are loaded. */
+void KartPreview::Clear() {
+    int i;
+
+    this->kart = 0;
+    this->tireFx = 0;
+    this->body = 0;
+    this->hand = 0;
+    this->effect = 0;
+    this->unkD8 = 0;
+    this->vel.x = 0.0f;
+    this->vel.y = 0.0f;
+    this->vel.z = 0.0f;
+    for (i = 0; i < 49; i++) {
+        this->parts[i] = 0;
+    }
+    this->characterId = -1;
+    this->animNext = 0;
+    this->animCur = this->animNext;
+    this->animBase = 0;
+    this->steer = 0.0f;
+    this->lean = 0.0f;
+    this->leanBlend = 1.0f;
+    this->leanSet = 0;
+    this->frame = 0.0f;
+    this->speed = 0.0f;
+    this->frameEnd = 0.0f;
+    this->inBlend = 0.0f;
+    this->inBlendStep = 0.0f;
+    this->outBlend = 0.0f;
+    this->outBlendStep = 0.0f;
+    this->attach = 0;
+    this->attachJoint = 0;
+    this->tireFL = 0;
+    this->tireFR = 0;
+    this->tireRL = 0;
+    this->tireRR = 0;
+    this->pose = 0;
+    this->handGoo = 0;
+    this->handPa = 0;
+    this->handFin = 0;
+    this->rHandNull = 0;
+}
+
+/* KartPreview::StartPose: starts the kart preview's character pose animation. */
+void KartPreview::StartPose() {
+    this->animNext = 0x2B;
+    this->frame = 0.0f;
+    this->speed = 1.0f;
+    this->pose = GetCharacterDataEntry(this->characterId)->pose;
+}
+
+inline void KartPreview::SetAnim(int anim) {
+    int cur = this->animNext;
+    if (cur == 0) {
+        this->animCur = cur + this->animBase;
+    } else if (cur == -1) {
+        this->animCur = cur + this->animBase;
+    } else {
+        this->animCur = cur;
+    }
+    this->animNext = anim;
+}
+
+int KartPreview::AnimFireballHit() {
+    SetAnim(0x14);
+    this->speed = g_kartAnimDamageSpeed;
+    this->inBlendStep = g_kartAnimDamageBlendIn;
+    this->outBlendStep = g_kartAnimDamageBlendOut;
+    this->frameEnd = g_kartAnimDamageWeight;
+    this->inBlend = 0.0f;
+    this->outBlend = 0.0f;
+    this->frame = 0.0f;
+    return 1;
+}
+
+int KartPreview::AnimJump() {
+    if (this->animNext != 0) {
+        return 0;
+    }
+    if (this->animBase == 0) {
+        SetAnim(0x18);
+        this->speed = g_kartAnimJumpSpeed;
+        this->inBlendStep = g_kartAnimJumpBlendIn;
+        this->outBlendStep = g_kartAnimJumpBlendOut;
+        this->frameEnd = g_kartAnimJumpWeight;
+        this->inBlend = 0.0f;
+        this->outBlend = 0.0f;
+        this->frame = 0.0f;
+    } else if (this->animBase == 3) {
+        SetAnim(0x1A);
+        this->speed = g_kartAnimJumpSpeed;
+        this->inBlendStep = g_kartAnimJumpBlendIn;
+        this->outBlendStep = g_kartAnimJumpBlendOut;
+        this->frameEnd = g_kartAnimJumpWeight;
+        this->inBlend = 0.0f;
+        this->outBlend = 0.0f;
+        this->frame = 0.0f;
+    } else if (this->animBase == 4) {
+        SetAnim(0x1B);
+        this->speed = g_kartAnimJumpSpeed;
+        this->inBlendStep = g_kartAnimJumpBlendIn;
+        this->outBlendStep = g_kartAnimJumpBlendOut;
+        this->frameEnd = g_kartAnimJumpWeight;
+        this->inBlend = 0.0f;
+        this->outBlend = 0.0f;
+        this->frame = 0.0f;
+    } else {
+        SetAnim(0x19);
+        this->speed = g_kartAnimJumpSpeed;
+        this->inBlendStep = g_kartAnimJumpBlendIn;
+        this->outBlendStep = g_kartAnimJumpBlendOut;
+        this->frameEnd = g_kartAnimJumpWeight;
+        this->inBlend = 0.0f;
+        this->outBlend = 0.0f;
+        this->frame = 0.0f;
+    }
+    return 1;
+}
+
+int KartPreview::AnimShellHit() {
+    if (this->animNext != 0) {
+        return 0;
+    }
+    if (this->animBase != 0) {
+        return 0;
+    }
+    SetAnim(0x25);
+    this->speed = g_kartAnimJoySpeed;
+    this->inBlendStep = g_kartAnimJoyBlendIn;
+    this->outBlendStep = g_kartAnimJoyBlendOut;
+    this->frameEnd = g_kartAnimJoyWeight;
+    this->inBlend = 0.0f;
+    this->outBlend = 0.0f;
+    this->frame = 0.0f;
+    return 1;
+}
+
+unsigned char KartPreview::AnimHoldShell() {
+    if (this->animNext != 0) {
+        return 0;
+    }
+    SetAnim(1);
+    this->speed = g_kartAnimHoldShellSpeed;
+    this->inBlendStep = g_kartAnimHoldShellBlendIn;
+    this->outBlendStep = g_kartAnimHoldShellBlendOut;
+    this->frameEnd = g_kartAnimHoldShellWeight;
+    this->inBlend = 0.0f;
+    this->outBlend = 0.0f;
+    this->frame = 0.0f;
+    this->animBase = 1;
+    this->pose = 1;
+    return 1;
+}
+
+unsigned char KartPreview::AnimThrowShell() {
+    int base = this->animBase;
+    int cur;
+    if (base == 0) {
+        return 0;
+    }
+    cur = this->animNext;
+    if (cur == 0) {
+        this->animCur = cur + base;
+    } else if (cur == -1) {
+        this->animCur = cur + base;
+    } else {
+        this->animCur = cur;
+    }
+    this->animNext = 0x17;
+    this->speed = g_kartAnimUseItemSpeed;
+    this->inBlendStep = g_kartAnimUseItemBlendIn;
+    this->outBlendStep = g_kartAnimUseItemBlendOut;
+    this->frameEnd = g_kartAnimUseItemWeight;
+    this->inBlend = 0.0f;
+    this->outBlend = 0.0f;
+    this->frame = 0.0f;
+    this->animBase = 0;
+    return 1;
+}
+
+int KartPreview::AnimDropShell() {
+    int base = this->animBase;
+    int cur;
+    if (base == 0) {
+        return 0;
+    }
+    cur = this->animNext;
+    if (cur == 0) {
+        this->animCur = cur + base;
+    } else if (cur == -1) {
+        this->animCur = cur + base;
+    } else {
+        this->animCur = cur;
+    }
+    this->animNext = -1;
+    this->speed = 1.0f;
+    this->inBlendStep = 1.0f;
+    this->outBlendStep = 0.1f;
+    this->frameEnd = -1.0f;
+    this->inBlend = 0.0f;
+    this->outBlend = 0.0f;
+    this->frame = 0.0f;
+    this->animBase = 0;
+    return 1;
+}
+
+/*
+ * 0x8012B48C..0x8012B924: challenge scene init.
+ */
+static inline void JObjSetupMatrix(HSD_JObj *jobj) {
+    if (jobj == 0) {
+        return;
+    }
+    if (HSD_JObjMtxIsDirty(jobj)) {
+        HSD_JObjSetupMatrixSub(jobj);
+    }
+}
+
+static inline float JObjGetWorldY(HSD_JObj *jobj) {
+    if (jobj == 0) {
+        __assert("jobj.h", 0x47C, "jobj");
+    }
+    JObjSetupMatrix(jobj);
+    return jobj->mtx[1][3];
+}
+
+KartPreview::KartPreview(int id, float (*follow)[4]) {
+    KartModelFiles *files;
+    CharacterData *chara;
+    int i;
+
+    Clear();
+    characterId = id;
+    if (characterId < 0 || characterId >= CHARA_COUNT) {
+        return;
+    }
+    files = GetKartModelNameEntry(characterId, -1);
+    chara = GetCharacterDataEntry(characterId);
+    kart = new clNormal3D(files->full, 0);
+    body = new clNormal3D(chara->driver_model, 0);
+    hand = new clNormal3D(chara->bone_model, 0);
+    effect = new clNormal3D(chara->bone_b_model, 0);
+    kart->SetAnimBinding(follow, 0);
+    body->SetAnimBinding(follow, 0);
+    body->DriveAnimAndSkin(0.0f, 1.0f, 0);
+    for (i = 0; i < 0x31; i++) {
+        if (chara->anims[i] != 0) {
+            parts[i] = new clNormal3D(chara->anims[i], 0);
+        } else {
+            parts[i] = 0;
+        }
+    }
+    hand->DriveAnimAndSkin(30.0f, 0.0f, parts[0]);
+    body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
+    tireFL = kart->ResolveJointByName(mario_cart_tire_fl_joint[characterId]);
+    tireFR = kart->ResolveJointByName(mario_cart_tire_fr_joint[characterId]);
+    tireRL = kart->ResolveJointByName(mario_cart_tire_rl_joint[characterId]);
+    tireRR = kart->ResolveJointByName(mario_cart_tire_rr_joint[characterId]);
+    engine = kart->ResolveJointByName(mario_cart_engine_joint[characterId]);
+    cartBody = kart->ResolveJointByName(mario_cart_body_joint[characterId]);
+    if (characterId != CHARA_MAMETCH) {
+        handGoo = body->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
+        handPa = body->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
+        handFin = body->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
+    }
+    rHandNull = body->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
+    tireFx = new KartTireFX(id, 0, tireFL, tireFR, tireRL, tireRR);
+    if (tireFx != 0) {
+        tireFx->SetVisibleAll4Wheels(0);
+    }
+    if (characterId == CHARA_PEACH) {
+        attachJoint = body->ResolveJointByName("chara_peach_pony_null_joint");
+        attach = new clNormal3D("pony.dat", 0);
+        attach->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
+    }
+    engineY = JObjGetWorldY(engine);
+    bodyY = JObjGetWorldY(cartBody);
+    bobAmp = 1.0f;
+    bobPhase = 0.0f;
+}
+
+/* The destructor deletes the kart, the tires,
+ * the driver and the part models. */
+KartPreview::~KartPreview()
+{
+    int i;
+
+    if (kart != 0) {
+        delete kart;
+    }
+    if (tireFx != 0) {
+        delete tireFx;
+    }
+    if (body != 0) {
+        delete body;
+    }
+    if (hand != 0) {
+        delete hand;
+    }
+    if (effect != 0) {
+        delete effect;
+    }
+    for (i = 0; i < 49; i++) {
+        delete parts[i];
+    }
+    if (attach != 0) {
+        delete attach;
+    }
+}
 
 int KartPreview::Update(float target) {
     float leanFrame;
@@ -262,335 +578,20 @@ int KartPreview::Update(float target) {
     }
     return 1;
 }
-#ifdef __MWERKS__
-extern "C" {
-#endif
 
-/* The destructor deletes the kart, the tires,
- * the driver and the part models. */
+void KartPreview::Draw() {
+    HSD_JObj *j;
 
-#include "game/types/operator_new.h"
-
-extern "C++" KartPreview::~KartPreview()
-{
-    int i;
-
-    if (kart != 0) {
-        delete kart;
-    }
-    if (tireFx != 0) {
-        delete tireFx;
-    }
-    if (body != 0) {
-        delete body;
-    }
-    if (hand != 0) {
-        delete hand;
-    }
-    if (effect != 0) {
-        delete effect;
-    }
-    for (i = 0; i < 49; i++) {
-        delete parts[i];
-    }
-    if (attach != 0) {
-        delete attach;
-    }
-}
-
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif
-/*
- * 0x8012B48C..0x8012B924: challenge scene init.
- */
-
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
+    if (this->kart == 0 || this->body == 0) {
         return;
     }
-    if (HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
+    this->kart->RenderJObjTree(7);
+    this->tireFx->ApplyAndRender();
+    this->body->RenderJObjTree(7);
+    if (this->attach != 0 && (j = this->attachJoint) != 0) {
+        HSD_JObjSetupMatrix(j);
+        this->attach->SetAnimBinding(j->mtx, 0);
+        this->attach->DriveAnimMatrix();
+        this->attach->RenderJObjTree(7);
     }
 }
-
-static inline float JObjGetWorldY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    JObjSetupMatrix(jobj);
-    return jobj->mtx[1][3];
-}
-
-KartPreview::KartPreview(int id, float (*follow)[4]) {
-    KartModelFiles *files;
-    CharacterData *chara;
-    int i;
-
-    Clear();
-    characterId = id;
-    if (characterId < 0 || characterId >= CHARA_COUNT) {
-        return;
-    }
-    files = GetKartModelNameEntry(characterId, -1);
-    chara = GetCharacterDataEntry(characterId);
-    kart = new clNormal3D(files->full, 0);
-    body = new clNormal3D(chara->driver_model, 0);
-    hand = new clNormal3D(chara->bone_model, 0);
-    effect = new clNormal3D(chara->bone_b_model, 0);
-    kart->SetAnimBinding(follow, 0);
-    body->SetAnimBinding(follow, 0);
-    body->DriveAnimAndSkin(0.0f, 1.0f, 0);
-    for (i = 0; i < 0x31; i++) {
-        if (chara->anims[i] != 0) {
-            parts[i] = new clNormal3D(chara->anims[i], 0);
-        } else {
-            parts[i] = 0;
-        }
-    }
-    hand->DriveAnimAndSkin(30.0f, 0.0f, parts[0]);
-    body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
-    tireFL = kart->ResolveJointByName(mario_cart_tire_fl_joint[characterId]);
-    tireFR = kart->ResolveJointByName(mario_cart_tire_fr_joint[characterId]);
-    tireRL = kart->ResolveJointByName(mario_cart_tire_rl_joint[characterId]);
-    tireRR = kart->ResolveJointByName(mario_cart_tire_rr_joint[characterId]);
-    engine = kart->ResolveJointByName(mario_cart_engine_joint[characterId]);
-    cartBody = kart->ResolveJointByName(mario_cart_body_joint[characterId]);
-    if (characterId != CHARA_MAMETCH) {
-        handGoo = body->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
-        handPa = body->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
-        handFin = body->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
-    }
-    rHandNull = body->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
-    tireFx = new KartTireFX(id, 0, tireFL, tireFR, tireRL, tireRR);
-    if (tireFx != 0) {
-        tireFx->SetVisibleAll4Wheels(0);
-    }
-    if (characterId == CHARA_PEACH) {
-        attachJoint = body->ResolveJointByName("chara_peach_pony_null_joint");
-        attach = new clNormal3D("pony.dat", 0);
-        attach->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
-    }
-    engineY = JObjGetWorldY(engine);
-    bodyY = JObjGetWorldY(cartBody);
-    bobAmp = 1.0f;
-    bobPhase = 0.0f;
-}
-#ifdef __MWERKS__
-extern "C" {
-#endif
-
-/* 0x8012B924..0x8012BDA4: kart preview animation requests. Each one picks
- * the next animation and its camera framing, and fails while another
- * request is still pending. */
-
-extern float g_kartAnimDamageSpeed, g_kartAnimDamageBlendIn, g_kartAnimDamageBlendOut, g_kartAnimDamageWeight;
-extern float g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight;
-extern float g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight;
-extern float g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight;
-extern float g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight;
-
-inline void KartPreview::SetAnim(int anim) {
-    int cur = this->animNext;
-    if (cur == 0) {
-        this->animCur = cur + this->animBase;
-    } else if (cur == -1) {
-        this->animCur = cur + this->animBase;
-    } else {
-        this->animCur = cur;
-    }
-    this->animNext = anim;
-}
-int KartPreview::AnimDropShell() {
-    int base = this->animBase;
-    int cur;
-    if (base == 0) {
-        return 0;
-    }
-    cur = this->animNext;
-    if (cur == 0) {
-        this->animCur = cur + base;
-    } else if (cur == -1) {
-        this->animCur = cur + base;
-    } else {
-        this->animCur = cur;
-    }
-    this->animNext = -1;
-    this->speed = 1.0f;
-    this->inBlendStep = 1.0f;
-    this->outBlendStep = 0.1f;
-    this->frameEnd = -1.0f;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
-    this->animBase = 0;
-    return 1;
-}
-unsigned char KartPreview::AnimThrowShell() {
-    int base = this->animBase;
-    int cur;
-    if (base == 0) {
-        return 0;
-    }
-    cur = this->animNext;
-    if (cur == 0) {
-        this->animCur = cur + base;
-    } else if (cur == -1) {
-        this->animCur = cur + base;
-    } else {
-        this->animCur = cur;
-    }
-    this->animNext = 0x17;
-    this->speed = g_kartAnimUseItemSpeed;
-    this->inBlendStep = g_kartAnimUseItemBlendIn;
-    this->outBlendStep = g_kartAnimUseItemBlendOut;
-    this->frameEnd = g_kartAnimUseItemWeight;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
-    this->animBase = 0;
-    return 1;
-}
-unsigned char KartPreview::AnimHoldShell() {
-    if (this->animNext != 0) {
-        return 0;
-    }
-    SetAnim(1);
-    this->speed = g_kartAnimHoldShellSpeed;
-    this->inBlendStep = g_kartAnimHoldShellBlendIn;
-    this->outBlendStep = g_kartAnimHoldShellBlendOut;
-    this->frameEnd = g_kartAnimHoldShellWeight;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
-    this->animBase = 1;
-    this->pose = 1;
-    return 1;
-}
-int KartPreview::AnimShellHit() {
-    if (this->animNext != 0) {
-        return 0;
-    }
-    if (this->animBase != 0) {
-        return 0;
-    }
-    SetAnim(0x25);
-    this->speed = g_kartAnimJoySpeed;
-    this->inBlendStep = g_kartAnimJoyBlendIn;
-    this->outBlendStep = g_kartAnimJoyBlendOut;
-    this->frameEnd = g_kartAnimJoyWeight;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
-    return 1;
-}
-int KartPreview::AnimJump() {
-    if (this->animNext != 0) {
-        return 0;
-    }
-    if (this->animBase == 0) {
-        SetAnim(0x18);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
-    } else if (this->animBase == 3) {
-        SetAnim(0x1A);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
-    } else if (this->animBase == 4) {
-        SetAnim(0x1B);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
-    } else {
-        SetAnim(0x19);
-        this->speed = g_kartAnimJumpSpeed;
-        this->inBlendStep = g_kartAnimJumpBlendIn;
-        this->outBlendStep = g_kartAnimJumpBlendOut;
-        this->frameEnd = g_kartAnimJumpWeight;
-        this->inBlend = 0.0f;
-        this->outBlend = 0.0f;
-        this->frame = 0.0f;
-    }
-    return 1;
-}
-int KartPreview::AnimFireballHit() {
-    SetAnim(0x14);
-    this->speed = g_kartAnimDamageSpeed;
-    this->inBlendStep = g_kartAnimDamageBlendIn;
-    this->outBlendStep = g_kartAnimDamageBlendOut;
-    this->frameEnd = g_kartAnimDamageWeight;
-    this->inBlend = 0.0f;
-    this->outBlend = 0.0f;
-    this->frame = 0.0f;
-    return 1;
-}
-
-/* KartPreview::StartPose: starts the kart preview's character pose animation. */
-
-void KartPreview::StartPose() {
-    this->animNext = 0x2B;
-    this->frame = 0.0f;
-    this->speed = 1.0f;
-    this->pose = GetCharacterDataEntry(this->characterId)->pose;
-}
-
-/* KartPreview::Clear: clears a kart preview before its models are loaded. */
-void KartPreview::Clear() {
-    int i;
-
-    this->kart = 0;
-    this->tireFx = 0;
-    this->body = 0;
-    this->hand = 0;
-    this->effect = 0;
-    this->unkD8 = 0;
-    this->vel.x = 0.0f;
-    this->vel.y = 0.0f;
-    this->vel.z = 0.0f;
-    for (i = 0; i < 49; i++) {
-        this->parts[i] = 0;
-    }
-    this->characterId = -1;
-    this->animNext = 0;
-    this->animCur = this->animNext;
-    this->animBase = 0;
-    this->steer = 0.0f;
-    this->lean = 0.0f;
-    this->leanBlend = 1.0f;
-    this->leanSet = 0;
-    this->frame = 0.0f;
-    this->speed = 0.0f;
-    this->frameEnd = 0.0f;
-    this->inBlend = 0.0f;
-    this->inBlendStep = 0.0f;
-    this->outBlend = 0.0f;
-    this->outBlendStep = 0.0f;
-    this->attach = 0;
-    this->attachJoint = 0;
-    this->tireFL = 0;
-    this->tireFR = 0;
-    this->tireRL = 0;
-    this->tireRR = 0;
-    this->pose = 0;
-    this->handGoo = 0;
-    this->handPa = 0;
-    this->handFin = 0;
-    this->rHandNull = 0;
-}
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif

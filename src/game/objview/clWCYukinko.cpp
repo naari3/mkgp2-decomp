@@ -158,6 +158,9 @@ static inline YukinkoParticle *FindFree(Owner *o) {
 }
 #include "game/JObjInline.h"
 
+/* A particle at joint j's position, moving in j's frame (z forward at 10
+ * a frame at first, random x and y drift), at a random size that keeps
+ * growing. */
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     if (j == 0) {
         __assert("jobj.h", 0x47C, "jobj");
@@ -269,6 +272,9 @@ static inline void DrawParticles(Owner *o, float (*view)[4], int &i) {
     }
 }
 
+/* Draws each spirit whose point 40 above it is in view (radius 100) and
+ * advances its animation only within 1500 units of depth; then the live
+ * particles, scaled and faded. */
 void clWCYukinko::Draw() {
     int i;
     float(*view)[4];

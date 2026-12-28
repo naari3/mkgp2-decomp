@@ -53,8 +53,8 @@ public:
     char reserved139[3];
     float scale,lateralPosition,lateralWander;
     int wanderTimer,avoidanceMode,avoidanceTimer;
-    float runChanceRate;
-    int runChanceFrames;
+    float startDashSpeed;
+    int startDashFrames;
     float avoidanceOffset;
     int selectedPath,previousSelectedPath;
     float fallingVelocity;
@@ -95,7 +95,7 @@ public:
     float GetSpeed();
     int GetPath();
     int GetWaypointIndex() const;
-    void PickRunChance();
+    void PickStartDash();
     void UpdateSmoothing();
     void GroundedMovement();
     float CalcRivalAvoidance();

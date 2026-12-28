@@ -119,7 +119,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         s = (float)sin(sub->u14.angle);
         y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
-        self->scale = 1.5f * sub->driver->GetConst1p5();
+        self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         Item_HideInFirstPerson(self, sub->driver);
         break;
     }
@@ -208,7 +208,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             self->rotation.y =
                 BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         }
-        self->scale = 1.5f * sub->driver->GetConst1p5();
+        self->scale = 1.5f * sub->driver->GetItemSizeFactor();
         break;
     }
     }

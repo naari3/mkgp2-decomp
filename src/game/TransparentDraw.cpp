@@ -42,117 +42,27 @@ extern void HSD_LObjAddCurrent(TDrawObj *);
 /* Light types (HSD LOBJ_TYPE_MASK). */
 enum { TDRAW_LIGHT_INFINITE = 1, TDRAW_LIGHT_POINT = 2, TDRAW_LIGHT_SPOT = 3 };
 
-int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
-    if (self->handle != 0) {
-        return 0;
-    }
-
-    self->desc.class_name = 0;
-    self->desc.next = 0;
-    self->desc.flags = desc->flags;
-    self->desc.attnflags = desc->attnflags;
-    for (int k = 0; k < 4; k++) {
-        self->desc.color[k] = desc->color[k];
-    }
-
-    if (desc->position != 0) {
-        self->desc.position = &self->position;
-        self->position.class_name = 0;
-        self->position.pos[0] = desc->position->pos[0];
-        self->position.pos[1] = desc->position->pos[1];
-        self->position.pos[2] = desc->position->pos[2];
-        self->position.robjdesc = 0;
-    } else {
-        self->desc.position = 0;
-    }
-
-    if (desc->interest != 0) {
-        self->desc.interest = &self->interest;
-        self->interest.class_name = 0;
-        self->interest.pos[0] = desc->interest->pos[0];
-        self->interest.pos[1] = desc->interest->pos[1];
-        self->interest.pos[2] = desc->interest->pos[2];
-        self->interest.robjdesc = 0;
-    } else {
-        self->desc.interest = 0;
-    }
-
-    switch (self->desc.flags & 3) {
-    case TDRAW_LIGHT_INFINITE:
-        self->desc.u.shininess = &self->shininess;
-        self->shininess = *desc->u.shininess;
-        break;
-    case TDRAW_LIGHT_POINT:
-        self->desc.u.point = &self->point;
-        self->point.ref_br = desc->u.point->ref_br;
-        self->point.ref_dist = desc->u.point->ref_dist;
-        self->point.dist_func = desc->u.point->dist_func;
-        break;
-    case TDRAW_LIGHT_SPOT:
-        self->desc.u.spot = &self->spot;
-        self->spot.cutoff = desc->u.spot->cutoff;
-        self->spot.spot_func = desc->u.spot->spot_func;
-        self->spot.ref_br = desc->u.spot->ref_br;
-        self->spot.ref_dist = desc->u.spot->ref_dist;
-        self->spot.dist_func = desc->u.spot->dist_func;
-        break;
-    default:
-        self->desc.u.data = 0;
-        break;
-    }
-
-    self->handle = HSD_LObjLoadDesc(&self->desc);
-    return 1;
-}
-
 /* The handle release mirrors the canonical HSD ref_DEC / hsdDelete inlines
  * (object.h / class.h). */
 } /* extern "C" */
 
-static inline int TDraw_RefDec(TDrawObj *obj) {
-    unsigned char unreferenced;
-    if ((unreferenced = (obj->refcount == (unsigned short)0xFFFF))) {
-        return unreferenced;
+int TransparentDraw_RemoveByOwner(int owner) {
+    int i;
+
+    if (g_transparentDrawActive == 0) {
+        return 0;
     }
-    return obj->refcount-- == 0;
-}
-
-static inline void TDraw_Delete(TDrawObj *obj) {
-    if (obj != 0) {
-        obj->vt->fn30(obj);
-        obj->vt->fn34(obj);
+    if (owner == -1) {
+        return 0;
     }
-}
 
-static inline void TDraw_Unref(TDrawObj *obj) {
-    if (obj != 0 && TDraw_RefDec(obj)) {
-        TDraw_Delete(obj);
+    for (i = 0; i < 32; i++) {
+        if (owner == g_transparentDrawSlots[i].owner && g_transparentDrawSlots[i].owner != -1) {
+            g_transparentDrawSlots[i].owner = -1;
+            g_transparentDrawSlots[i].state = 5;
+        }
     }
-}
-
-TDrawEntry::~TDrawEntry() {
-    if (handle != 0) {
-        handle->next = 0;
-        TDraw_Unref(handle);
-        handle = 0;
-    }
-}
-
-extern "C" {
-
-extern "C++" TDrawEntry::TDrawEntry() {
-    handle = 0;
-    desc.class_name = 0;
-    desc.next = 0;
-    desc.flags = 0xD;
-    desc.attnflags = 0;
-    desc.color[0] = 0x7F;
-    desc.color[1] = 0x7F;
-    desc.color[2] = 0x7F;
-    desc.color[3] = 0;
-    desc.position = 0;
-    desc.interest = 0;
-    desc.u.data = 0;
+    return 1;
 }
 
 int TransparentDraw_SortAndDispatch() {
@@ -260,22 +170,109 @@ int TransparentDraw_SortAndDispatch() {
     return 1;
 }
 
-int TransparentDraw_RemoveByOwner(int owner) {
-    int i;
+TDrawEntry::TDrawEntry() {
+    handle = 0;
+    desc.class_name = 0;
+    desc.next = 0;
+    desc.flags = 0xD;
+    desc.attnflags = 0;
+    desc.color[0] = 0x7F;
+    desc.color[1] = 0x7F;
+    desc.color[2] = 0x7F;
+    desc.color[3] = 0;
+    desc.position = 0;
+    desc.interest = 0;
+    desc.u.data = 0;
+}
 
-    if (g_transparentDrawActive == 0) {
+static inline int TDraw_RefDec(TDrawObj *obj) {
+    unsigned char unreferenced;
+    if ((unreferenced = (obj->refcount == (unsigned short)0xFFFF))) {
+        return unreferenced;
+    }
+    return obj->refcount-- == 0;
+}
+
+static inline void TDraw_Delete(TDrawObj *obj) {
+    if (obj != 0) {
+        obj->vt->fn30(obj);
+        obj->vt->fn34(obj);
+    }
+}
+
+static inline void TDraw_Unref(TDrawObj *obj) {
+    if (obj != 0 && TDraw_RefDec(obj)) {
+        TDraw_Delete(obj);
+    }
+}
+
+TDrawEntry::~TDrawEntry() {
+    if (handle != 0) {
+        handle->next = 0;
+        TDraw_Unref(handle);
+        handle = 0;
+    }
+}
+
+int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
+    if (self->handle != 0) {
         return 0;
     }
-    if (owner == -1) {
-        return 0;
+
+    self->desc.class_name = 0;
+    self->desc.next = 0;
+    self->desc.flags = desc->flags;
+    self->desc.attnflags = desc->attnflags;
+    for (int k = 0; k < 4; k++) {
+        self->desc.color[k] = desc->color[k];
     }
 
-    for (i = 0; i < 32; i++) {
-        if (owner == g_transparentDrawSlots[i].owner && g_transparentDrawSlots[i].owner != -1) {
-            g_transparentDrawSlots[i].owner = -1;
-            g_transparentDrawSlots[i].state = 5;
-        }
+    if (desc->position != 0) {
+        self->desc.position = &self->position;
+        self->position.class_name = 0;
+        self->position.pos[0] = desc->position->pos[0];
+        self->position.pos[1] = desc->position->pos[1];
+        self->position.pos[2] = desc->position->pos[2];
+        self->position.robjdesc = 0;
+    } else {
+        self->desc.position = 0;
     }
+
+    if (desc->interest != 0) {
+        self->desc.interest = &self->interest;
+        self->interest.class_name = 0;
+        self->interest.pos[0] = desc->interest->pos[0];
+        self->interest.pos[1] = desc->interest->pos[1];
+        self->interest.pos[2] = desc->interest->pos[2];
+        self->interest.robjdesc = 0;
+    } else {
+        self->desc.interest = 0;
+    }
+
+    switch (self->desc.flags & 3) {
+    case TDRAW_LIGHT_INFINITE:
+        self->desc.u.shininess = &self->shininess;
+        self->shininess = *desc->u.shininess;
+        break;
+    case TDRAW_LIGHT_POINT:
+        self->desc.u.point = &self->point;
+        self->point.ref_br = desc->u.point->ref_br;
+        self->point.ref_dist = desc->u.point->ref_dist;
+        self->point.dist_func = desc->u.point->dist_func;
+        break;
+    case TDRAW_LIGHT_SPOT:
+        self->desc.u.spot = &self->spot;
+        self->spot.cutoff = desc->u.spot->cutoff;
+        self->spot.spot_func = desc->u.spot->spot_func;
+        self->spot.ref_br = desc->u.spot->ref_br;
+        self->spot.ref_dist = desc->u.spot->ref_dist;
+        self->spot.dist_func = desc->u.spot->dist_func;
+        break;
+    default:
+        self->desc.u.data = 0;
+        break;
+    }
+
+    self->handle = HSD_LObjLoadDesc(&self->desc);
     return 1;
 }
-} /* extern "C" */

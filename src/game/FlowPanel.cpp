@@ -135,9 +135,9 @@ void FlowPanel::Update(bool pressed) {
             if (t > 1.0f) {
                 t = 1.0f;
             }
-            /* White with alpha 255*t; the plain (c & ~0xFF) | a spelling
-             * builds the mask in a different order, so __rlwimi stays. */
-            unsigned int c = __rlwimi(0xFFFFFF00, (int)(255.0f * t), 0, 24, 31);
+            /* White with alpha 255*t. */
+            unsigned int c = (int)(255.0f * t);
+            c = 0xFFFFFF00 | (c & 0xFF);
             texts[0]->color = c;
             texts[1]->color = c;
             texts[2]->color = c;
@@ -166,7 +166,8 @@ void FlowPanel::Update(bool pressed) {
             if (t < 0.0f) {
                 t = 0.0f;
             }
-            unsigned int c = __rlwimi(0xFFFFFF00, (int)(255.0f * t), 0, 24, 31);
+            unsigned int c = (int)(255.0f * t);
+            c = 0xFFFFFF00 | (c & 0xFF);
             texts[0]->color = c;
             texts[1]->color = c;
             texts[2]->color = c;

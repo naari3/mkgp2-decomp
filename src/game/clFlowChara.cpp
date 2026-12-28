@@ -231,7 +231,7 @@ clFlowChara::clFlowChara() {
     stats[2] = 0;
     texMgr = new TextManager;
     for (i = 0; i < 0xd; i++) {
-        int f = GetFrameIdxFromVisualIdx(i);
+        int f = CharacterAtSlot(i);
         if (f == (signed char)g_playerData.lastCharacter) {
             selection = i;
             break;
@@ -260,7 +260,7 @@ clFlowChara::clFlowChara() {
         normals[k] = 0;
         alternateNormals[k] = 0;
         models[k] = 0;
-        j = GetFrameIdxFromVisualIdx(k);
+        j = CharacterAtSlot(k);
         if (mileage >= sKartSecondLevelMileage[j]) {
             variants[j] = 2;
         } else if (mileage >= sKartFirstLevelMileage[j]) {
@@ -276,7 +276,7 @@ clFlowChara::clFlowChara() {
     lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
-    tm.SetTexture(GetLangText(sCharacterWeightClass[GetFrameIdxFromVisualIdx(selection)] + LANG_KART_CLASS, -1));
+    tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS, -1));
     TexMgr_Apply(&tm);
     resCtrl.resId = 0x1d5c;
     resCtrl.scaleX = 0.5f;
@@ -371,8 +371,8 @@ int clFlowChara::Update() {
         }
         if (this->frame >= 15 && this->frame <= 27) {
             int visual = this->frame - 15;
-            if (this->variants[this->GetFrameIdxFromVisualIdx(visual)] >= 1) {
-                FileLoader_Open(GetKartModelNameEntry(this->GetFrameIdxFromVisualIdx(visual), 2)->full);
+            if (this->variants[this->CharacterAtSlot(visual)] >= 1) {
+                FileLoader_Open(GetKartModelNameEntry(this->CharacterAtSlot(visual), 2)->full);
             } else {
                 FileLoader_Open(demoModels[visual]);
             }
@@ -385,8 +385,8 @@ int clFlowChara::Update() {
         }
         if (this->frame == 29) {
             for (int i = 0; i < CHARA_COUNT; ++i) {
-                if (this->variants[this->GetFrameIdxFromVisualIdx(i)] >= 1) {
-                    this->models[i] = new clCSOrgKartModel(this->GetFrameIdxFromVisualIdx(i), 2, 0, 0);
+                if (this->variants[this->CharacterAtSlot(i)] >= 1) {
+                    this->models[i] = new clCSOrgKartModel(this->CharacterAtSlot(i), 2, 0, 0);
                     this->models[i]->SetScale(0.35f, 0.35f, 0.35f);
                     this->models[i]->SetPos(-2.5f, -1.0f, -5.0f);
                 } else {
@@ -446,7 +446,7 @@ int clFlowChara::Update() {
             }
             FlowGuide_Open(0x1AE1);
             CharaSelect_SetupModelMatrix(this);
-            this->SetupCharacterDisplay(this->GetFrameIdxFromVisualIdx(this->selection));
+            this->SetupCharacterDisplay(this->CharacterAtSlot(this->selection));
             this->display = 1;
             this->pending = 1;
         }
@@ -486,7 +486,7 @@ int clFlowChara::Update() {
             if (previous != this->selection) {
                 this->SetFrameSprite(previous, 0x168, -1, 0.7f);
                 this->SetFrameSprite(this->selection, 0x1E, -1, 1.0f);
-                this->SetupCharacterDisplay(this->GetFrameIdxFromVisualIdx(this->selection));
+                this->SetupCharacterDisplay(this->CharacterAtSlot(this->selection));
                 FlowCaption_SetValue(captions[this->selection]);
                 PlaySelectChangeSE();
                 if (this->leftArrow) {
@@ -753,7 +753,7 @@ int clFlowChara::HandleConfirm() {
     if (input->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         pd = &g_playerData;
-        g_characterId = (CharacterId)GetFrameIdxFromVisualIdx(this->selection);
+        g_characterId = (CharacterId)CharacterAtSlot(this->selection);
         if (this->variants[this->cursor] >= 1) {
             SetKartVariant(2);
             this->result = FLOW_KART;
@@ -806,36 +806,39 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     this->sprites[slot]->SetScale(scale);
 }
 
-int clFlowChara::GetFrameIdxFromVisualIdx(int visualIdx) {
-    int frame = 0;
+/* The character in slot visualIdx of the selection screen, whose order is
+ * Mario, Luigi, Pac-Man, Waluigi, Peach, Yoshi, Blinky, Mametchi,
+ * Ms. Pac-Man, Toad, Wario, DK, Bowser; Mario for any other slot. */
+int clFlowChara::CharacterAtSlot(int visualIdx) {
+    int chara = 0;
     if (visualIdx == 0) {
-        frame = 0;
+        chara = CHARA_MARIO;
     } else if (visualIdx == 1) {
-        frame = 1;
+        chara = CHARA_LUIGI;
     } else if (visualIdx == 2) {
-        frame = 8;
+        chara = CHARA_PACMAN;
     } else if (visualIdx == 3) {
-        frame = 11;
+        chara = CHARA_WALUIGI;
     } else if (visualIdx == 4) {
-        frame = 3;
+        chara = CHARA_PEACH;
     } else if (visualIdx == 5) {
-        frame = 7;
+        chara = CHARA_YOSHI;
     } else if (visualIdx == 6) {
-        frame = 10;
+        chara = CHARA_BLINKY;
     } else if (visualIdx == 7) {
-        frame = 12;
+        chara = CHARA_MAMETCH;
     } else if (visualIdx == 8) {
-        frame = 9;
+        chara = CHARA_MSPACMAN;
     } else if (visualIdx == 9) {
-        frame = 5;
+        chara = CHARA_TOAD;
     } else if (visualIdx == 10) {
-        frame = 2;
+        chara = CHARA_WARIO;
     } else if (visualIdx == 11) {
-        frame = 6;
+        chara = CHARA_DK;
     } else if (visualIdx == 12) {
-        frame = 4;
+        chara = CHARA_BOWSER;
     }
-    return frame;
+    return chara;
 }
 
 /* The model matrix of the character select (scale 0.36, then the offset of

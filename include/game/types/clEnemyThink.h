@@ -32,7 +32,7 @@ public:
     void TimedUpdate();
     void Update();
     void Render(int arg);
-    void PickRunChance();
+    void PickStartDash();
     int GetPathId();
     KartDriver *GetDriver();
     CollisionObject *GetCollidedObject();

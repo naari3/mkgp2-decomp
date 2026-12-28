@@ -8,7 +8,7 @@ public:
         unused08 = 0.0f;
     }
     virtual ~clFlowCCInterface();
-    virtual int Update() = 0;
+    virtual int Update() = 0;  /* no page returns a value; clFlowCardCheck ignores it */
     virtual void Draw() = 0;
     virtual void Unused14() = 0;  /* empty in every page; nothing calls it */
     virtual void SlideIn() {}

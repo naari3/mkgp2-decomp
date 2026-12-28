@@ -2,8 +2,7 @@
  * DemoVfx (0x8016EACC..0x8016F158): the embers (ef_hinokos.dat, hinoko =
  * flying sparks) in front of the camera in the Bowser castle race and its
  * demo (clCGameKP, clCGameDemoKP): three layers, 60 particles placed in view
- * space from normalized screen coordinates. Draw, Update (which also spawns),
- * the destructor and the constructor, in that order.
+ * space from normalized screen coordinates. Update also spawns them.
  */
 
 #include "game/types/MtxTypes.h"
@@ -31,6 +30,34 @@ double tan(double);
 #include "game/types/operator_new.h"
 }
 
+/* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
+DemoVfx::DemoVfx() {
+    int i;
+
+    model = new clNormal3D("ef_hinokos.dat", 1);
+    JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
+    roots[0] = model->ResolveJointByName("_hinoko_o_joint");
+    roots[1] = model->ResolveJointByName("_hinoko_r_joint");
+    roots[2] = model->ResolveJointByName("_hinoko_y_joint");
+    for (i = 0; i < 60; i++) {
+        parts[i].active = 0;
+        parts[i].scale = 0.01f;
+    }
+    spawnTimer = 0;
+    randA = 0;
+    randB = 0;
+    randC = 0;
+    randD = 0;
+    randE = 0;
+}
+
+DemoVfx::~DemoVfx() {
+    if (model) {
+        delete model;
+    }
+    model = 0;
+}
+
 static inline float Rand64(int *idx) {
     if (*idx >= 64) {
         *idx = 0;
@@ -43,55 +70,6 @@ static inline float Rand48(int *idx) {
         *idx = 0;
     }
     return g_randTable48[(*idx)++];
-}
-
-extern "C" {
-
-void DemoVfx::Draw() {
-    int layer;
-    int i;
-    clCamera *scene;
-    float(*proj)[4];
-    float fov;
-    float aspect;
-    float tanHalf;
-    float tanHalfX;
-
-    if (this->model == 0) {
-        return;
-    }
-    scene = GetCourseScene3D();
-    proj = scene->GetProjMatrix_Cached();
-    scene->GetPerspective(&fov, &aspect);
-    tanHalf = tan(0.5f * (0.017453292f * fov));
-    tanHalfX = tanHalf * aspect;
-    for (layer = 0; layer < 3; layer++) {
-        GXChannel ch(this->roots[layer], HSD_JObjGetDObj(this->roots[layer]), 0x40000000, 1);
-
-        for (i = 0; i < 60; i++) {
-            if (this->parts[i].active && this->parts[i].layer == layer) {
-                Vec pos;
-                Mtx m;
-                float z = this->parts[i].depth;
-                float hh;
-                float hw;
-                hw = z * tanHalfX;
-                hh = -z * tanHalf;
-
-                pos.x = this->parts[i].u * (-hw - hw) + hw;
-                pos.y = this->parts[i].v * (-hh - hh) + hh;
-                pos.z = z;
-                PSMTXMultVec(proj, &pos, &pos);
-                PSMTXScale(m, this->parts[i].scale, this->parts[i].scale, this->parts[i].scale);
-                PSMTXConcat(m, proj, m);
-                m[0][3] = pos.x;
-                m[1][3] = pos.y;
-                m[2][3] = pos.z;
-                this->model->SetColorAlphaOnly(this->parts[i].alpha, 0);
-                ch.PushTransform(m);
-            }
-        }
-    }
 }
 
 void DemoVfx::Update() {
@@ -141,33 +119,50 @@ void DemoVfx::Update() {
         }
     }
 }
-}
 
-DemoVfx::~DemoVfx() {
-    if (model) {
-        delete model;
-    }
-    model = 0;
-}
-
-/* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
-
-DemoVfx::DemoVfx() {
+void DemoVfx::Draw() {
+    int layer;
     int i;
+    clCamera *scene;
+    float(*proj)[4];
+    float fov;
+    float aspect;
+    float tanHalf;
+    float tanHalfX;
 
-    model = new clNormal3D("ef_hinokos.dat", 1);
-    JObjTree_SetMObjBufferPreset(model->GetRootJObj(), 1);
-    roots[0] = model->ResolveJointByName("_hinoko_o_joint");
-    roots[1] = model->ResolveJointByName("_hinoko_r_joint");
-    roots[2] = model->ResolveJointByName("_hinoko_y_joint");
-    for (i = 0; i < 60; i++) {
-        parts[i].active = 0;
-        parts[i].scale = 0.01f;
+    if (this->model == 0) {
+        return;
     }
-    spawnTimer = 0;
-    randA = 0;
-    randB = 0;
-    randC = 0;
-    randD = 0;
-    randE = 0;
+    scene = GetCourseScene3D();
+    proj = scene->GetProjMatrix_Cached();
+    scene->GetPerspective(&fov, &aspect);
+    tanHalf = tan(0.5f * (0.017453292f * fov));
+    tanHalfX = tanHalf * aspect;
+    for (layer = 0; layer < 3; layer++) {
+        GXChannel ch(this->roots[layer], HSD_JObjGetDObj(this->roots[layer]), 0x40000000, 1);
+
+        for (i = 0; i < 60; i++) {
+            if (this->parts[i].active && this->parts[i].layer == layer) {
+                Vec pos;
+                Mtx m;
+                float z = this->parts[i].depth;
+                float hh;
+                float hw;
+                hw = z * tanHalfX;
+                hh = -z * tanHalf;
+
+                pos.x = this->parts[i].u * (-hw - hw) + hw;
+                pos.y = this->parts[i].v * (-hh - hh) + hh;
+                pos.z = z;
+                PSMTXMultVec(proj, &pos, &pos);
+                PSMTXScale(m, this->parts[i].scale, this->parts[i].scale, this->parts[i].scale);
+                PSMTXConcat(m, proj, m);
+                m[0][3] = pos.x;
+                m[1][3] = pos.y;
+                m[2][3] = pos.z;
+                this->model->SetColorAlphaOnly(this->parts[i].alpha, 0);
+                ch.PushTransform(m);
+            }
+        }
+    }
 }

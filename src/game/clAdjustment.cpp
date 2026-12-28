@@ -5,8 +5,6 @@
 
 extern "C" const int resourceIds[4] = {0, 1, 3, 2};
 
-clAdjustment::~clAdjustment() { SpriteHandle_ResetAll(); }
-
 clAdjustment::clAdjustment(int mode) {
     count = 4;
     arg = mode;
@@ -14,3 +12,5 @@ clAdjustment::clAdjustment(int mode) {
         PreloadResource(resourceIds[i]);
     }
 }
+
+clAdjustment::~clAdjustment() { SpriteHandle_ResetAll(); }

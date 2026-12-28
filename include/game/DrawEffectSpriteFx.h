@@ -8,8 +8,8 @@ extern "C" {
 
 struct KartDriver;
 struct ItemObject;
-void EffectActor_BindKartTargetPair(ItemObject *o, KartDriver *kart, KartDriver *target);
-void KartPair3ArmUpdate(ItemObject *self);
+void OjamaScreen_BindKarts(ItemObject *o, KartDriver *thrower, KartDriver *victim);
+void OjamaScreen_Update(ItemObject *self);
 
 }
 
@@ -21,11 +21,11 @@ extern "C" {
 void CarrotItemEffect_Update(ItemObject *self);
 void ToonSmoke_SpawnAll(DrawEffect *parent);
 void CharaPop_SpawnParts(DrawEffect *effect);
-void CourseInteractMover_Update(ItemObject *self);
+void BananaTrainOrbit_Update(ItemObject *self);
 void DebrisArray_Update(DrawEffect *self);
-void KartAttachedSpin_Update(ItemObject *self);
+void BananaTrainScatter_Update(ItemObject *self);
 void PompSplat_Spawn(DrawEffect *self);
-void KartShellRibbon_Update(DrawEffect *self);
+void OjamaFrameBoard_Update(DrawEffect *self);
 void SpawnRisingTextAndBurst(DrawEffect *effect);
 void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);
 void MagnetRing_Update(DrawEffect *self);

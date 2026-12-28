@@ -33,7 +33,7 @@ static inline void Item_RarryX_Smoke(ItemObject *self) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_RalySmokeSpawner_4Wheel);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_RallyXSmokeSpawner_4Wheel);
         if (e != 0) {
             e->variant = 0;
             Vec3_Copy(&e->pos, &self->position);

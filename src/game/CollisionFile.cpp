@@ -38,6 +38,11 @@ int g_collisionFileCount;
 
 }
 
+extern "C" {
+#include "game/types/operator_new.h"
+
+}
+
 static inline const char *CollisionTypeName(const CollisionTypeEntry *types, int index) {
     return types[index].name;
 }
@@ -51,22 +56,12 @@ static inline int CountCollisionTypes(const CollisionTypeEntry *types) {
     return count;
 }
 
-extern "C" {
-#include "game/types/operator_new.h"
-
 inline void CollisionFile::Free() {
     if (data != 0) {
         OSFreeToHeap(__OSCurrHeap, data);
         data = 0;
         size = 0;
     }
-}
-
-/* The destructor, first in .text. */
-extern "C++" CollisionFile::~CollisionFile() {
-    Free();
-}
-
 }
 
 /* Reads the file at `path`; `file` is closed by the caller. */
@@ -99,4 +94,9 @@ CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) 
     g_collisionFileCount = CountCollisionTypes(g_collisionFileNames);
     Load(path, &file);
     while (!DVDClose(&file)) {}
+}
+
+/* The destructor, first in .text. */
+CollisionFile::~CollisionFile() {
+    Free();
 }

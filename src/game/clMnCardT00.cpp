@@ -32,6 +32,11 @@ void clMnCardT00::Finish() {
     delete this;
 }
 
+/* STATE_INSERT: the yes / no choice while the reader waits for a card.
+ * The proceed button on no ends the wait (STATE_FINISH_INSERT); on yes it
+ * lights the prompt and, the first time only, restarts the timer. Once the
+ * insert command ends, no error starts the read and a link or device error
+ * closes the menu. Running out of time also ends the wait. */
 void clMnCardT00::InsertCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     unsigned char busy = YesNo_GetPromptActive();
@@ -94,6 +99,12 @@ void clMnCardT00::InsertCard() {
     }
 }
 
+/* STATE_READ: reads the card. On a read error it counts the check, shows
+ * that error's popup (another one from the third failed check on), resets
+ * the player data and ejects the card; after "Take card." it waits for a
+ * card again while fewer than three checks failed and time is left, and
+ * otherwise finishes with the reset data (READ_OK). A link or device error
+ * closes the menu at once. */
 void clMnCardT00::ReadCard() {
     InputPlayer *input = GetInputManager()->GetPlayer(0);
     int step = subState;
@@ -285,7 +296,7 @@ void clMnCardT00::Update() {
                 card_send_cancel_cmd_init();
                 this->state = STATE_CANCEL;
                 break;
-            case 8:
+            case 8: /* no CardErr_Check* function returns 8 */
                 break;
             }
         }

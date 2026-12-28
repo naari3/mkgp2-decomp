@@ -19,14 +19,57 @@ enum TimerDigit {
     TIMER_LAST_DIGIT_0 = 0x184C
 };
 
-void clTimerDisp::Reset() { SetTime(-1.0f); }
+clTimerDisp::clTimerDisp() {
+    prio = 4;
+    digitSet = 2;
+    ring = 3;
+    markSec = -1;
+    sec = -1;
+    prevSec = -1;
+    time = -1.0f;
+    visible = 1;
+    x = 584.0f;
+    y = 56.0f;
+    rings[0] = new Sprite(0xA6, 1, 0);
+    rings[1] = new Sprite(0xA5, 1, 0);
+    rings[2] = new Sprite(0xA4, 1, 0);
+    rings[3] = new Sprite(0xA3, 1, 0);
+    digitSpr[0] = new Sprite(0xA2, 1, 0);
+    digitSpr[1] = new Sprite(0xA1, 1, 0);
+    digitSpr[2] = new Sprite(0xA0, 1, 0);
+    rings[1]->SetFlag(1);
+    rings[3]->SetFlag(1);
+    for (int i = 0; i < 4; i++) {
+        rings[i]->SetPos(x, y);
+    }
+    digitSpr[0]->SetPos(x, 8.0f + y);
+    digits[0][0] = 0;
+    digits[0][1] = 0;
+    digitSpr[1]->SetPos(x, 8.0f + y);
+    digits[1][0] = 0;
+    digits[1][1] = 0;
+    digitSpr[2]->SetPos(x, 8.0f + y);
+    digits[2][0] = 0;
+    digits[2][1] = 0;
+    digits[0][0] = digitSpr[0]->FindParam(TIMER_DIGIT_0);
+    digits[0][1] = digitSpr[0]->FindParam(TIMER_DIGIT_0 + 1);
+    digits[1][0] = digitSpr[1]->FindParam(TIMER_DIGIT_0);
+    digits[2][0] = digitSpr[2]->FindParam(TIMER_LAST_DIGIT_0);
+}
 
-void clTimerDisp::Draw() {
-    if (sec >= 0) {
-        rings[ring]->layer = prio;
-        rings[ring]->Draw();
-        digitSpr[digitSet]->layer = prio;
-        digitSpr[digitSet]->Draw();
+clTimerDisp::~clTimerDisp() {
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (rings[i]) {
+            delete rings[i];
+            rings[i] = 0;
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (digitSpr[i]) {
+            delete digitSpr[i];
+            digitSpr[i] = 0;
+        }
     }
 }
 
@@ -86,56 +129,13 @@ void clTimerDisp::SetTime(float t) {
     digitSpr[digitSet]->SetAnimTime(f);
 }
 
-clTimerDisp::~clTimerDisp() {
-    int i;
-    for (i = 0; i < 4; i++) {
-        if (rings[i]) {
-            delete rings[i];
-            rings[i] = 0;
-        }
-    }
-    for (i = 0; i < 3; i++) {
-        if (digitSpr[i]) {
-            delete digitSpr[i];
-            digitSpr[i] = 0;
-        }
+void clTimerDisp::Draw() {
+    if (sec >= 0) {
+        rings[ring]->layer = prio;
+        rings[ring]->Draw();
+        digitSpr[digitSet]->layer = prio;
+        digitSpr[digitSet]->Draw();
     }
 }
 
-clTimerDisp::clTimerDisp() {
-    prio = 4;
-    digitSet = 2;
-    ring = 3;
-    markSec = -1;
-    sec = -1;
-    prevSec = -1;
-    time = -1.0f;
-    visible = 1;
-    x = 584.0f;
-    y = 56.0f;
-    rings[0] = new Sprite(0xA6, 1, 0);
-    rings[1] = new Sprite(0xA5, 1, 0);
-    rings[2] = new Sprite(0xA4, 1, 0);
-    rings[3] = new Sprite(0xA3, 1, 0);
-    digitSpr[0] = new Sprite(0xA2, 1, 0);
-    digitSpr[1] = new Sprite(0xA1, 1, 0);
-    digitSpr[2] = new Sprite(0xA0, 1, 0);
-    rings[1]->SetFlag(1);
-    rings[3]->SetFlag(1);
-    for (int i = 0; i < 4; i++) {
-        rings[i]->SetPos(x, y);
-    }
-    digitSpr[0]->SetPos(x, 8.0f + y);
-    digits[0][0] = 0;
-    digits[0][1] = 0;
-    digitSpr[1]->SetPos(x, 8.0f + y);
-    digits[1][0] = 0;
-    digits[1][1] = 0;
-    digitSpr[2]->SetPos(x, 8.0f + y);
-    digits[2][0] = 0;
-    digits[2][1] = 0;
-    digits[0][0] = digitSpr[0]->FindParam(TIMER_DIGIT_0);
-    digits[0][1] = digitSpr[0]->FindParam(TIMER_DIGIT_0 + 1);
-    digits[1][0] = digitSpr[1]->FindParam(TIMER_DIGIT_0);
-    digits[2][0] = digitSpr[2]->FindParam(TIMER_LAST_DIGIT_0);
-}
+void clTimerDisp::Reset() { SetTime(-1.0f); }

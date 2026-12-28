@@ -61,6 +61,14 @@ clMnCardRenew::~clMnCardRenew() {
     }
 }
 
+/* STATE_MAIN: renew (cursor 0) or not (cursor 1), with the 1200-frame
+ * timer shown. Inserted coins restart the timer, and the first time the
+ * credit is complete while the cursor is on not, the cursor moves to renew.
+ * Proceed on renew with enough credit writes the card (STATE_CREATE);
+ * without it, it shows the coin prompt (the first time also restarting the
+ * timer). Not drops the settings, and for a current card the player data
+ * too; the timer running out drops both. Then a current card is ejected in
+ * mode 1, and otherwise the screen finishes. */
 void clMnCardRenew::Select() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     int oldCursor = this->cursor;
@@ -168,6 +176,9 @@ void clMnCardRenew::ChooseNo() {
     }
 }
 
+/* STATE_EJECT: "Take card." (or the old card's notice once a renew was
+ * written), ejects the card and finishes when the proceed button or the
+ * fade closes the message. A link or device error ends the menu. */
 void clMnCardRenew::Eject() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
@@ -220,6 +231,12 @@ void clMnCardRenew::Eject() {
     }
 }
 
+/* STATE_CREATE: rewrites the card with the renew message up and, when the
+ * write succeeds, takes the play from the credit. While the write runs the
+ * message follows the reader: the old card's notice at the start of the
+ * eject in mode 1, "Take card." while ejecting. Finishes when the proceed
+ * button or the fade closes the message; a link or device error ends the
+ * menu. */
 void clMnCardRenew::Create() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
@@ -257,7 +274,7 @@ void clMnCardRenew::Create() {
                 this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             }
         } else if (card_rw_get_substate() == CARDCMD_EJECT) {
-            if (this->text->layout != 2) {
+            if (this->text->layout != FLOWMSG_TAKE_CARD) {
                 this->text->Close();
                 this->text->SetLayout(FLOWMSG_TAKE_CARD);
             }

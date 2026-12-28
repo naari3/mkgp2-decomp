@@ -382,7 +382,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, 15));
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(1.570796f, m, m);
-    Mtx44_Translate(m, m, g_pumpMountOffsets[sub->driver->GetIdentityIndex()]);
+    Mtx44_Translate(m, m, g_pumpMountOffsets[sub->driver->GetCharaIndex()]);
     Matrix4_Multiply(m, m, joint);
     if (self->subStep == 1) {
         if (sub->child != 0) {
@@ -573,7 +573,7 @@ void Item_Tick_Pump(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* Where the pump sits on each kart, by KartDriver::GetIdentityIndex. */
+/* Where the pump sits on each kart, by KartDriver::GetCharaIndex. */
 Vec g_pumpMountOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f },
     { 0.0f, 2.5f, 0.0f }, { 0.0f, 1.0f, -2.5f }, { 0.0f, 3.0f, 0.0f },

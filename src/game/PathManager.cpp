@@ -10,151 +10,12 @@ extern "C" {
 #include "game/types/PathEntry.h"
 #include "game/types/PathManager.h"
 
-unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos) {
-    float abx = bx - ax;
-    float aby = by - ay;
-    float cdx = dx - cx;
-    float cdy = dy - cy;
-    float denom;
-    float s;
-    float t;
-    float acx;
-    float acy;
-
-    if (ax == bx && ay == by) {
-        return 0;
-    }
-    if (cx == dx && cy == dy) {
-        return 0;
-    }
-    denom = abx * cdy - cdx * aby;
-    if (0.0f == denom) {
-        return 0;
-    }
-    acx = ax - cx;
-    acy = ay - cy;
-    s = abx * acy - aby * acx;
-    t = cdx * acy - cdy * acx;
-    if ((denom > 0.0f && 0.0f <= t && t <= denom) || (denom < 0.0f && denom <= t && t <= 0.0f)) {
-        if ((denom > 0.0f && 0.0f <= s && s <= denom) ||
-            (denom < 0.0f && denom <= s && s <= 0.0f)) {
-            t /= denom;
-            if (outT != 0) {
-                *outT = t;
-            }
-            if (outPos != 0) {
-                outPos[0] = abx * t + ax;
-                outPos[1] = 0.0f;
-                outPos[2] = aby * t + ay;
-            }
-            return 1;
-        }
-    }
-    return 0;
-}
-
 /* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
 unsigned char g_playDemoActive;
 
-/* The waypoint offsetDelta steps from the kart's current one, wrapping round
- * the path; 0 without a path or for a bad index. */
-
 #include "game/PathCursor.h"
 
-Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
-    int iv;
-
-    if (this->cursor.HasPathLoaded() == 0) {
-        return 0;
-    }
-    if (kartIndex < 0) {
-        return 0;
-    }
-    if (kartIndex >= 8) {
-        return 0;
-    }
-    {
-        iv = this->entries[kartIndex].node + offsetDelta;
-    }
-    if (offsetDelta >= 0) {
-        for (;;) {
-            if (iv < this->cursor.GetTotalCount()) break;
-            iv -= this->cursor.GetTotalCount();
-        }
-    } else {
-        for (;;) {
-            if (iv >= 0) break;
-            iv += this->cursor.GetTotalCount();
-        }
-    }
-    return this->cursor.GetWaypointPtr(iv);
-}
-
-extern "C++" Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
-{
-    int iv;
-
-    if (cursor.HasPathLoaded() == 0) {
-        return 0;
-    }
-    if (kartIndex < 0) {
-        return 0;
-    }
-    if (kartIndex >= 8) {
-        return 0;
-    }
-    {
-        iv = entries[kartIndex].maxNode + offsetDelta;
-    }
-    if (offsetDelta >= 0) {
-        for (;;) {
-            if (iv < cursor.GetTotalCount()) break;
-            iv -= cursor.GetTotalCount();
-        }
-    } else {
-        for (;;) {
-            if (iv >= 0) break;
-            iv += cursor.GetTotalCount();
-        }
-    }
-    return cursor.GetWaypointPtr(iv);
-}
-
-extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
-{
-    if (cursor.HasPathLoaded() == 0) {
-        return 0;
-    }
-    if (kartIndex < 0) {
-        return 0;
-    }
-    if (kartIndex >= 8) {
-        return 0;
-    }
-    return &entries[kartIndex];
-}
-
-/*
- * PathManager::RefreshFinishPositions @ 0x8003B668 (size 0x5C).
- *
- * For each of the 8 path entries that is on a node (node >= 0), stores
- * KartDriver::RecordRank of its kart as the entry's rank.
- */
-
 #include "game/KartItem.h"
-
-extern "C++" void PathManager::RefreshFinishPositions()
-{
-    int playerIdx;
-
-    playerIdx = 0;
-    do {
-        if (entries[playerIdx].node >= 0) {
-            entries[playerIdx].rank = entries[playerIdx].kart->RecordRank();
-        }
-        playerIdx++;
-    } while (playerIdx < 8);
-}
 
 #define FIND(start, from, to) this->cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance)
 #define NORMAL() do { if (e->lap >= 0) node = FIND(e->node, -2, 4); else node = FIND(e->node, 0, 4); } while (0)
@@ -167,19 +28,132 @@ extern "C++" void PathManager::RefreshFinishPositions()
 
 }
 
-/* ASSUMED: a function of its own that the linker dropped (Distance has it
- * inline). The unit's pool has the square root's 0.5 and 3.0 in front of the
- * constants PathManager::UpdateAll uses first (1/60, 1.0f), although the only
- * square root in UpdateAll is at its very end; a body generated in front of
- * UpdateAll explains that order. It cannot hold Distance's -1.0f, which comes
- * after them in the pool. */
-float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
-{
-    float dx = ax - bx;
-    float dy = ay - by;
-    float dz = az - bz;
-    return MathInline_sqrtf((dx*dx + dy*dy) + dz*dz);
+extern "C" {
+#include "MSL_C/arith.h"
+
 }
+
+extern "C" unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos);
+float Point_Distance(float ax, float ay, float az, float bx, float by, float bz);
+
+/* PathManager::PathManager @ 0x8003D1F4. The path
+ * manager embeds the path cursor at offset 0 (PathManager.h
+ * has the layout). */
+PathManager::PathManager(Waypoint *path, clCarObject *car, KartDriver *driver, float *x, float *y, float *z) : cursor(0)
+{
+    DetachAll();
+    DetachAll();
+    cursor.ResetToPath(path);
+    if (x != 0) {
+        RegisterCarObject(x, y, z, car, driver, 0);
+    }
+}
+
+/* 0x8003D158: detaches all eight karts first. */
+PathManager::~PathManager()
+{
+    DetachAll();
+}
+
+/* PathManager::RegisterCarObject @ 0x8003CF44: claim a path participant slot
+ * (first free one when slot == -1) for a car and reset its progress.
+ * The free-slot search is a plain loop; mwcc fully unrolls it. */
+int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject *car, KartDriver *kart, int slot)
+{
+    PathEntry *e;
+
+    if (cursor.HasPathLoaded() == 0) {
+        return -1;
+    }
+    if (slot == -1) {
+        int i;
+        for (i = 0; i < 8; i++) {
+            if (this->entries[i].node < 0) {
+                slot = i;
+                break;
+            }
+        }
+    }
+    if (slot == -1) {
+        return -1;
+    }
+    e = &this->entries[slot];
+    this->bonusLap = 0;
+    e->node = cursor.FindBestAhead(0, 0, 3, *px, *py, *pz, &e->distance);
+    e->unused08 = 0;
+    e->px = px;
+    e->py = py;
+    e->pz = pz;
+    e->previous[0] = *px;
+    e->previous[1] = *py;
+    e->previous[2] = *pz;
+    e->maxNode = 0;
+    e->unused74 = 0;
+    e->unused94 = 0;
+    e->unused44 = 0;
+    e->crossedEnd = 1;
+    e->progress = 0;
+    e->maxProgress = cursor.GetTotalCount();
+    e->lap = -1;
+    e->rank = -1;
+    e->unused5C = -1;
+    e->unused60 = 1;
+    e->bestLap = 0.0f;
+    e->rankImproved = 0;
+    e->totalTime = 0.0f;
+    e->unused78 = 0;
+    e->pathVariant = 0;
+    e->item = car;
+    e->kart = kart;
+    for (int i = 0; i < 10; i++) {
+        e->lapTimes[i] = 0.0f;
+    }
+    if (kart != 0) {
+        kart->SetParticipantIndex(slot);
+    }
+    return slot;
+}
+
+/* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
+void PathManager::ResetCursorForKart(int kart)
+{
+    if (cursor.HasPathLoaded() && kart >= 0 && kart < 8) {
+        entries[kart].node = -1;
+    }
+}
+
+/* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
+int PathManager::CompareKartProgress(int a, int b)
+{
+    int lapA;
+    int lapB;
+    int nodeA;
+    int nodeB;
+
+    if (a == b) {
+        return -1;
+    }
+    lapA = entries[a].lap + 1;
+    nodeA = entries[a].node;
+    lapB = entries[b].lap + 1;
+    nodeB = entries[b].node;
+    if (lapA == 0) {
+        lapA = 0;
+        nodeA = 0;
+    }
+    if (lapB == 0) {
+        lapB = 0;
+        nodeB = 0;
+    }
+    if (entries[a].maxProgress > cursor.GetTotalCount() - 10 && nodeA < 10) {
+        nodeA += cursor.GetTotalCount();
+    }
+    if (entries[b].maxProgress > cursor.GetTotalCount() - 10 && nodeB < 10) {
+        nodeB += cursor.GetTotalCount();
+    }
+    return abs(nodeA + lapA * cursor.GetTotalCount()) - abs(nodeB + lapB * cursor.GetTotalCount());
+}
+
 /* The distance between the karts of two entries; -1 without a path. */
 inline float PathManager::Distance(int a, int b)
 {
@@ -187,10 +161,9 @@ inline float PathManager::Distance(int a, int b)
     return Point_Distance(*entries[a].px, *entries[a].py, *entries[a].pz, *entries[b].px, *entries[b].py, *entries[b].pz);
 }
 
-extern "C" {
-
 /* An accessor: compared directly, `slot` takes the register of `own`'s walker. */
 static inline int PathEntry_Slot(PathEntry *e) { return e->kart->slot; }
+
 int PathManager::UpdateAll()
 {
     int node;
@@ -447,129 +420,153 @@ int PathManager::UpdateAll()
     return count;
 }
 
-#include "MSL_C/arith.h"
-
-/* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
-extern "C++" int PathManager::CompareKartProgress(int a, int b)
+/* ASSUMED: a function of its own that the linker dropped (Distance has it
+ * inline). The unit's pool has the square root's 0.5 and 3.0 in front of the
+ * constants PathManager::UpdateAll uses first (1/60, 1.0f), although the only
+ * square root in UpdateAll is at its very end; a body generated in front of
+ * UpdateAll explains that order. It cannot hold Distance's -1.0f, which comes
+ * after them in the pool. */
+float Point_Distance(float ax, float ay, float az, float bx, float by, float bz)
 {
-    int lapA;
-    int lapB;
-    int nodeA;
-    int nodeB;
-
-    if (a == b) {
-        return -1;
-    }
-    lapA = entries[a].lap + 1;
-    nodeA = entries[a].node;
-    lapB = entries[b].lap + 1;
-    nodeB = entries[b].node;
-    if (lapA == 0) {
-        lapA = 0;
-        nodeA = 0;
-    }
-    if (lapB == 0) {
-        lapB = 0;
-        nodeB = 0;
-    }
-    if (entries[a].maxProgress > cursor.GetTotalCount() - 10 && nodeA < 10) {
-        nodeA += cursor.GetTotalCount();
-    }
-    if (entries[b].maxProgress > cursor.GetTotalCount() - 10 && nodeB < 10) {
-        nodeB += cursor.GetTotalCount();
-    }
-    return abs(nodeA + lapA * cursor.GetTotalCount()) - abs(nodeB + lapB * cursor.GetTotalCount());
+    float dx = ax - bx;
+    float dy = ay - by;
+    float dz = az - bz;
+    return MathInline_sqrtf((dx*dx + dy*dy) + dz*dz);
 }
 
-/* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
-extern "C++" void PathManager::ResetCursorForKart(int kart)
+/*
+ * PathManager::RefreshFinishPositions @ 0x8003B668 (size 0x5C).
+ *
+ * For each of the 8 path entries that is on a node (node >= 0), stores
+ * KartDriver::RecordRank of its kart as the entry's rank.
+ */
+void PathManager::RefreshFinishPositions()
 {
-    if (cursor.HasPathLoaded() && kart >= 0 && kart < 8) {
-        entries[kart].node = -1;
-    }
+    int playerIdx;
+
+    playerIdx = 0;
+    do {
+        if (entries[playerIdx].node >= 0) {
+            entries[playerIdx].rank = entries[playerIdx].kart->RecordRank();
+        }
+        playerIdx++;
+    } while (playerIdx < 8);
 }
 
-/* PathManager::RegisterCarObject @ 0x8003CF44: claim a path participant slot
- * (first free one when slot == -1) for a car and reset its progress.
- * The free-slot search is a plain loop; mwcc fully unrolls it. */
-
-
-int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject *car, KartDriver *kart, int slot)
+PathEntry *PathManager::GetEntry(int kartIndex)
 {
-    PathEntry *e;
+    if (cursor.HasPathLoaded() == 0) {
+        return 0;
+    }
+    if (kartIndex < 0) {
+        return 0;
+    }
+    if (kartIndex >= 8) {
+        return 0;
+    }
+    return &entries[kartIndex];
+}
+
+Waypoint *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
+{
+    int iv;
 
     if (cursor.HasPathLoaded() == 0) {
-        return -1;
+        return 0;
     }
-    if (slot == -1) {
-        int i;
-        for (i = 0; i < 8; i++) {
-            if (this->entries[i].node < 0) {
-                slot = i;
-                break;
-            }
+    if (kartIndex < 0) {
+        return 0;
+    }
+    if (kartIndex >= 8) {
+        return 0;
+    }
+    {
+        iv = entries[kartIndex].maxNode + offsetDelta;
+    }
+    if (offsetDelta >= 0) {
+        for (;;) {
+            if (iv < cursor.GetTotalCount()) break;
+            iv -= cursor.GetTotalCount();
+        }
+    } else {
+        for (;;) {
+            if (iv >= 0) break;
+            iv += cursor.GetTotalCount();
         }
     }
-    if (slot == -1) {
-        return -1;
-    }
-    e = &this->entries[slot];
-    this->bonusLap = 0;
-    e->node = cursor.FindBestAhead(0, 0, 3, *px, *py, *pz, &e->distance);
-    e->unused08 = 0;
-    e->px = px;
-    e->py = py;
-    e->pz = pz;
-    e->previous[0] = *px;
-    e->previous[1] = *py;
-    e->previous[2] = *pz;
-    e->maxNode = 0;
-    e->unused74 = 0;
-    e->unused94 = 0;
-    e->unused44 = 0;
-    e->crossedEnd = 1;
-    e->progress = 0;
-    e->maxProgress = cursor.GetTotalCount();
-    e->lap = -1;
-    e->rank = -1;
-    e->unused5C = -1;
-    e->unused60 = 1;
-    e->bestLap = 0.0f;
-    e->rankImproved = 0;
-    e->totalTime = 0.0f;
-    e->unused78 = 0;
-    e->pathVariant = 0;
-    e->item = car;
-    e->kart = kart;
-    for (int i = 0; i < 10; i++) {
-        e->lapTimes[i] = 0.0f;
-    }
-    if (kart != 0) {
-        kart->SetParticipantIndex(slot);
-    }
-    return slot;
+    return cursor.GetWaypointPtr(iv);
 }
 
-}
+/* The waypoint offsetDelta steps from the kart's current one, wrapping round
+ * the path; 0 without a path or for a bad index. */
+Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
+    int iv;
 
-
-/* 0x8003D158: detaches all eight karts first. */
-PathManager::~PathManager()
-{
-    DetachAll();
-}
-
-/* PathManager::PathManager @ 0x8003D1F4. The path
- * manager embeds the path cursor at offset 0 (PathManager.h
- * has the layout). */
-
-PathManager::PathManager(Waypoint *path, clCarObject *car, KartDriver *driver, float *x, float *y, float *z) : cursor(0)
-{
-    DetachAll();
-    DetachAll();
-    cursor.ResetToPath(path);
-    if (x != 0) {
-        RegisterCarObject(x, y, z, car, driver, 0);
+    if (this->cursor.HasPathLoaded() == 0) {
+        return 0;
     }
+    if (kartIndex < 0) {
+        return 0;
+    }
+    if (kartIndex >= 8) {
+        return 0;
+    }
+    {
+        iv = this->entries[kartIndex].node + offsetDelta;
+    }
+    if (offsetDelta >= 0) {
+        for (;;) {
+            if (iv < this->cursor.GetTotalCount()) break;
+            iv -= this->cursor.GetTotalCount();
+        }
+    } else {
+        for (;;) {
+            if (iv >= 0) break;
+            iv += this->cursor.GetTotalCount();
+        }
+    }
+    return this->cursor.GetWaypointPtr(iv);
 }
 
+unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos) {
+    float abx = bx - ax;
+    float aby = by - ay;
+    float cdx = dx - cx;
+    float cdy = dy - cy;
+    float denom;
+    float s;
+    float t;
+    float acx;
+    float acy;
+
+    if (ax == bx && ay == by) {
+        return 0;
+    }
+    if (cx == dx && cy == dy) {
+        return 0;
+    }
+    denom = abx * cdy - cdx * aby;
+    if (0.0f == denom) {
+        return 0;
+    }
+    acx = ax - cx;
+    acy = ay - cy;
+    s = abx * acy - aby * acx;
+    t = cdx * acy - cdy * acx;
+    if ((denom > 0.0f && 0.0f <= t && t <= denom) || (denom < 0.0f && denom <= t && t <= 0.0f)) {
+        if ((denom > 0.0f && 0.0f <= s && s <= denom) ||
+            (denom < 0.0f && denom <= s && s <= 0.0f)) {
+            t /= denom;
+            if (outT != 0) {
+                *outT = t;
+            }
+            if (outPos != 0) {
+                outPos[0] = abx * t + ax;
+                outPos[1] = 0.0f;
+                outPos[2] = aby * t + ay;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}

@@ -200,7 +200,7 @@ static inline void PositionOffsetText(TextManager *text, const Vec2 &position, f
     text->SetPos(x + slide, position.y);
 }
 
-clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashTimer(0), indicator(0) {
+clFlowCCDate::clFlowCCDate() : camera(1), live(1), brakeLatched(0), flashTimer(0), indicator(0) {
     int i;
     indicator = new SpritePairOwner(0x75, 0x4A, 0x1875, 0x1875, 6);
     indicator->SetFrontPos(525.0f, 290.0f);
@@ -213,11 +213,11 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
         grp[k] = 0;
     }
     PlayerData *pd = &g_playerData;
-    datePage = pd->camera;
-    dateMode = pd->live;
+    camera = pd->camera;
+    live = pd->live;
     SpriteGroup_CreateOrInit(&grp[0], kDateGrp0, 0, kDateGrpPos[0].x, kDateGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kDateGrp1, 0, kDateGrpPos[1].x, kDateGrpPos[1].y);
-    if (datePage == 1) {
+    if (camera == 1) {
         SpriteGroup_CreateOrInit(&grp[2], kDateGrp2a, 0, kDateGrpPos[2].x, kDateGrpPos[2].y);
         SpriteGroup_CreateOrInit(&grp[3], kDateGrp3a, 0, kDateGrpPos[3].x, kDateGrpPos[3].y);
     } else {
@@ -226,7 +226,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     }
     SpriteGroup_CreateOrInit(&grp[4], kDateGrp4, 0, kDateGrpPos[4].x, kDateGrpPos[4].y);
     SpriteGroup_CreateOrInit(&grp[5], kDateGrp5, 0, kDateGrpPos[5].x, kDateGrpPos[5].y);
-    if (dateMode == 1) {
+    if (live == 1) {
         grp[5]->SetAnimParamCached(0x15F9, 0x15F7);
         grp[5]->SetAnimParamCached(0x15D2, RES_BLANK);
     } else {
@@ -272,8 +272,8 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
 
 clFlowCCDate::~clFlowCCDate() {
     PlayerData *pd = &g_playerData;
-    pd->camera = datePage;
-    pd->live = dateMode;
+    pd->camera = camera;
+    pd->live = live;
     for (int i = 0; i < 12; i++) {
         if (i < 6) {
             TextDraw_ReleaseLargeGlyphs(text[i]);
@@ -302,20 +302,26 @@ clFlowCCDate::~clFlowCCDate() {
     ReleaseResource(RES_BLANK);
 }
 
+/* Page 1, the basic data (name, plays left, coins, title) and two
+ * settings: the brake (pressed past half, let go below 0.1) turns the
+ * NamCam photo on or off, steering left / right the voice stream (live);
+ * a live change shows "setting changed" (text 11) for 120 frames, fading
+ * in and out over 15. The destructor writes both back to g_playerData. While the
+ * page slides, its parts follow the slide. */
 int clFlowCCDate::Update() {
     InputPlayer *pl = GetInputManager()->GetPlayer(0);
     UpdateSlide();
     if (IsIdle() == 1) {
         unsigned char changed = 0;
-        if (pl->GetBrake() >= 0.5f && leverLatched == 0) {
-            leverLatched = 1;
-            if (datePage == 0) {
-                datePage = 1;
+        if (pl->GetBrake() >= 0.5f && brakeLatched == 0) {
+            brakeLatched = 1;
+            if (camera == 0) {
+                camera = 1;
                 changed = 1;
                 grp[2]->Reload(0x166);
                 grp[3]->Reload(0x163);
             } else {
-                datePage = 0;
+                camera = 0;
                 changed = 1;
                 grp[2]->Reload(0x165);
                 grp[3]->Reload(0x164);
@@ -325,19 +331,19 @@ int clFlowCCDate::Update() {
             UiSE_SelectChange();
         }
         if (pl->GetBrake() <= 0.1f) {
-            leverLatched = 0;
+            brakeLatched = 0;
         }
         int delta = input_state()->dir;
         unsigned char pageChanged = 0;
-        if (delta < 0 && dateMode == 0) {
-            dateMode = 1;
+        if (delta < 0 && live == 0) {
+            live = 1;
             pageChanged = 1;
             grp[4]->SetAnimParamCached(0x15F6, 0x15F8);
             grp[5]->SetAnimParamCached(0x15F9, 0x15F7);
             grp[4]->SetAnimParamCached(RES_BLANK, 0x15D2);
             grp[5]->SetAnimParamCached(0x15D2, RES_BLANK);
-        } else if (delta > 0 && dateMode == 1) {
-            dateMode = 0;
+        } else if (delta > 0 && live == 1) {
+            live = 0;
             pageChanged = 1;
             grp[4]->SetAnimParamCached(0x15F8, 0x15F6);
             grp[5]->SetAnimParamCached(0x15F7, 0x15F9);
@@ -636,6 +642,10 @@ void clFlowCCItem::Draw() {
     }
 }
 
+/* Moves the cursor delta places over the 5 x 12 grid in reading order,
+ * wrapping at both ends and skipping the items the player has not unlocked
+ * (with none unlocked it would never stop), then shows the item's icon,
+ * name, three description lines and overlay icon. 0 does nothing. */
 void clFlowCCItem::Select(int delta) {
     if (delta != 0) {
         PlayerData *pd = &g_playerData;
@@ -892,6 +902,14 @@ void clFlowCCCharaItem::Draw() {
     }
 }
 
+/* Moves the cursor delta places over the six groups (kCharaGroups)
+ * of five item slots, in reading order and wrapping, to the next unlocked
+ * item; the second page's sixth group (-1) holds only the
+ * star (unlock index 60) in its first slot. Shows the item's icon, name,
+ * description lines and overlay icon, moves the cursor sprites to the slot
+ * and, when the group changed, moves the highlight to the new group's
+ * tile. With no unlocked item found, only the first call (oldSlot < 0)
+ * blanks the texts. */
 void clFlowCCCharaItem::Select(int delta) {
     if (delta != 0 && unlockedCount != 0) {
         int oldGroup = cursorGroup;
@@ -1270,6 +1288,10 @@ clFlowCCBattle::~clFlowCCBattle() {
     }
 }
 
+/* Moves the parts with the slide, then runs the shine over the win marks:
+ * a value that rises for 16 frames every 136 enters at the first mark,
+ * moves one mark right along the first row each frame, and every row
+ * takes the row above it a frame later. Draw shows one mark per win. */
 int clFlowCCBattle::Update() {
     InputPlayer &pl = *GetInputManager()->GetPlayer(0);
     UpdateSlide();
@@ -1414,6 +1436,13 @@ static inline void ClearPage(clFlowCCInterface **pages, const int &index) {
     }
 }
 
+/* Returns -1 while the screen runs, then FLOW_CLASS. The page button
+ * (held == 3) closes the page and opens the next of the eight in turn
+ * (date, items, the two character item pages, GP 50/100/150cc, battle),
+ * creating it if needed; the old page is freed once it has closed. Button
+ * 0x2000, a new accelerator press (one held when the screen opened must be
+ * let go first) or the end of the 30 seconds leaves. Both cabinet lamps
+ * (SetRumbleOutput) are lit while browsing. */
 int clFlowCardCheck::Update() {
     clMenuInput *in = input_state();
     switch (state) {
