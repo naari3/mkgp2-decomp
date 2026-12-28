@@ -465,7 +465,6 @@ clGameSingle::clGameSingle() {
 }
 
 clGameSingle::~clGameSingle() {
-
     VoiceSystem_Shutdown();
     if (g_raceSound != 0) {
         delete g_raceSound;

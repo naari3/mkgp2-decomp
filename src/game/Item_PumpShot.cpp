@@ -580,7 +580,6 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);

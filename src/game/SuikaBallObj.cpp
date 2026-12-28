@@ -20,7 +20,6 @@ struct HSD_JObj;
 /* The constructor (0x80124984) loads the suika ball model and sizes it from
  * its bounding box. */
 SuikaBallObj::SuikaBallObj(const char *file) {
-
     obj = 0;
     pos.x = 0.0f;
     pos.y = 0.0f;

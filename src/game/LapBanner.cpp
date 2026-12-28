@@ -151,7 +151,6 @@ int FinalLapBanner::RenderIfActive() {
 }
 
 void FinalLapBanner::TriggerBannerAnim() {
-
     this->active = 1;
     this->timer = 0.0f;
     this->obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
