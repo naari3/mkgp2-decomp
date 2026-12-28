@@ -1,8 +1,11 @@
-/* OnaraItem_Tick (0x800FBBD4): the onara (ITEM_ONARA; this unit was
- * BombItem.c). State 0 waits for the use flag, then lights the kart wave
- * glow, plays its sound at the kart and starts a 10-frame countdown. State 1
- * spawns the cloud item (0x67, Item_Tick_SwarmCloud) by the kart once it runs
- * out and frees the item.  All four item timers tick down every frame. */
+/* The onara and the high beam: OnaraItem_Tick, then the HighBeamItem
+ * functions (this unit was BombItem.c).
+ *
+ * OnaraItem_Tick (0x800FBBD4): the onara (ITEM_ONARA). State 0 waits for the
+ * use flag, then lights the kart wave glow, plays its sound at the kart and
+ * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
+ * Item_Tick_SwarmCloud) by the kart once it runs out and frees the item. All
+ * four item timers tick down every frame. */
 #include "game/types/Vec.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectFreeInline.h"
