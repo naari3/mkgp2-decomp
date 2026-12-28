@@ -30,7 +30,7 @@ inline int RoundResult::SelectCardMode() {
     return mode;
 }
 
-clMnSystem::clMnSystem() : task(0), state(0) {
+clMnSystem::clMnSystem() : task(0), state(MNSYSTEM_ATTRACT) {
     RoundResult *cfg;
     clButtonLamp::GetInstance();
     clButtonLamp *d = clButtonLamp::GetInstance();
@@ -40,7 +40,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
     if (cfg->flagE == 0) {
         g_cardMode = 0;
         g_playConfirmed = 0;
-        state = 0;
+        state = MNSYSTEM_ATTRACT;
     } else {
         clMnSetting_GetInstance()->Reset();
         if (clMnSetting_GetInstance()->mode == GAMEMODE_GP) {
@@ -51,7 +51,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         if (cfg->flagF) {
             state = 1;
         } else {
-            state = 3;
+            state = MNSYSTEM_MENU;
             g_cardMode = cfg->SelectCardMode();
             if (teSingleton<clMenuInput>::GetInstance() == 0) {
                 CreateInputState();
@@ -95,9 +95,9 @@ void clMnSystem::Update() {
     }
     if (task == 0) {
         int st = state;
-        if (st == -1) {
+        if (st == MNSYSTEM_DONE) {
             done = true;
-        } else if (st != 5) {
+        } else if (st != MNSYSTEM_EJECT) {
             StartTask(st);
         }
     }
@@ -112,7 +112,7 @@ void clMnSystem::Update() {
         if (task != 0) {
             OnTaskDone(state);
         }
-        state = 5;
+        state = MNSYSTEM_EJECT;
     }
     UpdateScenes();
     clButtonLamp::GetInstance()->Update();
@@ -131,7 +131,7 @@ void clMnSystem::StartTask(int st) {
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();
         switch (st) {
-        case 0:
+        case MNSYSTEM_ATTRACT:
             DemoFlow_ResetTwoFlags();
             if (g_localPcbRole != 0) {
                 role = 0;
@@ -148,7 +148,7 @@ void clMnSystem::StartTask(int st) {
         case 2:
             DemoFlow_ResetTwoFlags();
             break;
-        case 3:
+        case MNSYSTEM_MENU:
             if (teSingleton<clMenuInput>::GetInstance()) {
                 teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
@@ -165,7 +165,7 @@ void clMnSystem::StartTask(int st) {
 
 void clMnSystem::OnTaskDone(int st) {
     if (task != 0) {
-        if (st == 3) {
+        if (st == MNSYSTEM_MENU) {
             clMnSystem01 *menu = static_cast<clMnSystem01 *>(dynamic_cast<clEzTopInterface *>(task));
             mode = clMnSetting_GetInstance()->mode;
             character = clMnSetting_GetInstance()->chara;
@@ -178,7 +178,7 @@ void clMnSystem::OnTaskDone(int st) {
         task->Destroy();
         task = 0;
         switch (st) {
-        case 0:
+        case MNSYSTEM_ATTRACT:
             CreditHud_Load();
             ServiceMode_UpdateScheduleGate();
             if (teSingleton<clMenuInput>::GetInstance() == 0) {
@@ -193,7 +193,7 @@ void clMnSystem::OnTaskDone(int st) {
                 }
                 StrPcb_GetInstance()->ForceRunNeutral();
                 StrPcb_GetInstance()->ResetCommandsNeutral(1);
-                state = 3;
+                state = MNSYSTEM_MENU;
             } else {
                 state = 1;
             }
@@ -205,20 +205,20 @@ void clMnSystem::OnTaskDone(int st) {
                     mode = GAMEMODE_VS;
                     clMnSetting_GetInstance()->mode = mode;
                 }
-                state = 3;
+                state = MNSYSTEM_MENU;
             } else {
-                state = 0;
+                state = MNSYSTEM_ATTRACT;
             }
             break;
         case 2:
             role = clMnSetting_GetInstance()->role;
             if (g_playConfirmed) {
-                state = 3;
+                state = MNSYSTEM_MENU;
             } else {
-                state = 0;
+                state = MNSYSTEM_ATTRACT;
             }
             break;
-        case 3: {
+        case MNSYSTEM_MENU: {
             int i;
             for (i = 0; i < 3; i++) {
                 items[i] = clMnSetting_GetInstance()->items[i];
@@ -227,7 +227,7 @@ void clMnSystem::OnTaskDone(int st) {
             break;
         }
         case 4:
-            state = -1;
+            state = MNSYSTEM_DONE;
             break;
         }
     }

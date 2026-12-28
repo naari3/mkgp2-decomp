@@ -44,6 +44,15 @@ void clRom_DumpListOverlay(void);
 
 static inline void CreateInputState() { new clMenuInput; }
 
+/* clMnSystem::state: the task the card mode root scene runs. Steps 1, 2
+ * and 4 make no task and keep their numbers. */
+enum MnSystemStep {
+    MNSYSTEM_DONE = -1,
+    MNSYSTEM_ATTRACT = 0,  /* clCSSceneAttract */
+    MNSYSTEM_MENU = 3,     /* clMnSystem01 (the grand prix or battle menu) */
+    MNSYSTEM_EJECT = 5     /* set while a card eject task runs */
+};
+
 struct clMnSystem : clEzTopInterface, private clCardErrCheck {
     clSceneInterface *task;
     int state;
