@@ -27,6 +27,8 @@ const unsigned int kYokomeDigitUnits[7] = {
 };
 }
 
+/* Digit pos of time (seconds) shown as mm:ss.mmm, from the tens of minutes
+ * (0) to the thousandths (6). An hour or more shows 59:59.999. */
 extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
     unsigned int v;
