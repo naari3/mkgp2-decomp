@@ -1,4 +1,3 @@
-/* ---- Backup.cpp ---- */
 /* The backup record (g_backupData, published as g_backupShadowCopy)
  * @ 0x80073F6C..0x8007593C: the PCB id to IP address table lookups, factory defaults, publishing, the card capture
  * stamp, the time attack records, the clear commands of the test mode, the

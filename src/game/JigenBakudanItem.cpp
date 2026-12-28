@@ -132,7 +132,6 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-/* ---- JigenBakudanItem_OnImpactTick ---- */
 /* Impact state of the four kinds (ITEM_JIGEN_BAKUDAN_SMALL ..
  * ITEM_MEMAI_KIN). The ground and sound positions are passed by value. */
 extern "C" {
@@ -206,7 +205,6 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-/* ---- JigenBakudanItem_Tick_HeldAndHoming ---- */
 /* The held, launch, homing and attached-effect phases. */
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -531,7 +529,6 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
 }
 }
 
-/* ---- JigenBakudanItem_Dispatch ---- */
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
 void JigenBakudanItem_Dispatch(ItemObject *item)
 {

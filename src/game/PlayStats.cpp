@@ -1,4 +1,3 @@
-/* ---- PlayStats.c ---- */
 /* ---- counters added up after a race ---- */
 #include "game/PlayStats.h"
 #include "game/PCBCheck.h"
@@ -504,8 +503,6 @@ int PlayStats_PublishStatsBlockShadow(void)
     return 1;
 }
 
-/* ---- PlayStats_Clear ---- */
-/* ---- PlayStats_Clear ---- */
 #include "game/types/mem_fns.h"
 
 #include "game/types/PlayStats.h"
@@ -515,11 +512,9 @@ void PlayStats_Clear(void) {
     memset(&g_playStats, 0, sizeof(PlayStats));
 }
 
-/* ---- PlayStats_ShutdownStub ---- */
 void PlayStats_ShutdownStub(void) {
 }
 
-/* ---- PlayStats_LoadOrInitForBoot ---- */
 #include "game/types/BackupData.h"
 #include "game/BootDispatcher.h"
 

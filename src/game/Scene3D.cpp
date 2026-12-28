@@ -29,7 +29,6 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self)
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-/* ---- clCamera ---- */
 #include "game/types/math_fns.h"
 #include "game/Profiler.h"
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */

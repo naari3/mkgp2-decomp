@@ -223,8 +223,6 @@ typedef struct Carrots {
 } Carrots;
 #include "game/SoundMgr_SE.h"
 #include "game/types/math_fns.h"
-/* ---- EffectActor_BindKartTargetPair ---- */
-/* ---- KartShellRibbonDraw.c ---- */
 typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
 typedef struct RibbonF4 { float v[4]; } RibbonF4;
@@ -247,7 +245,6 @@ static inline int Ribbon_GetKind(int id)
         return 2;
     }
 }
-/* ---- KartShellRibbon_DrawCb ---- */
 typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
 /* ---- ParticleBurst ---- */
 /*
@@ -291,7 +288,6 @@ float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 struct DebrisResponder;
 #include "game/clItemBox.h"
-/* ---- DebrisArray_DrawForward ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
 void DebrisArray_DrawForward(DrawEffect *);
 static inline clDrawManager *GetDrawManager() {
@@ -388,12 +384,10 @@ void DebrisArray_DrawCb(DrawEffect *self) {
  GetDrawManager()->AddSorted_DepthRange((void (*)(void *))DebrisArray_DrawForward,self,self->pos.x,self->pos.y,self->pos.z,0.0f);
 }
 
-/* ---- DebrisArray_DrawForward ---- */
 void DebrisArray_DrawForward(DrawEffect *self) {
     clItemBoxResponder_Rebind(self->work.responder);
 }
 
-/* ---- SpawnRisingTextAndBurst ---- */
 void SpawnRisingTextAndBurst(DrawEffect *effect)
 {
     Vec3_Copy(&((ItemObject *)ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position, &effect->pos);
@@ -401,7 +395,6 @@ void SpawnRisingTextAndBurst(DrawEffect *effect)
     DrawEffect_Free(effect);
 }
 
-/* ---- RisingTextSprite_Update ---- */
 /* RisingTextSprite_Update (0x800B4804): screen-space text sprite (id 0x91)
  * that rises from the screen centre while growing, then is freed once it
  * leaves the top of the 640x480 view. Speed and growth come from the
@@ -593,7 +586,6 @@ void ParticleBurst_Draw(DrawEffect *self) {
     }
 }
 
-/* ---- TripleBladeRing_Update ---- */
 /*
  * TripleBladeRing_Update (0x800B4094 size:0xD0) - matched 100%
  *
@@ -630,7 +622,6 @@ void TripleBladeRing_Update(TripleBladeRing *self)
     }
 }
 
-/* ---- TripleBladeRing_SetWorldYaw ---- */
 /*
  * TripleBladeRing_SetWorldYaw (0x800B3ED4 size:0x1C0)
  *
@@ -789,7 +780,6 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver)
     }
 }
 
-/* ---- KartShellRibbon_Update ---- */
 /* KartShellRibbon_Update (0x800B3AA8): on its first tick it picks the
  * ribbon texture pair for the owner's player slot, from the cab/camera
  * state in arcade mode or from the PCB slot flags in mode 2. It falls back
@@ -1118,7 +1108,6 @@ void KartPair3ArmUpdate(ItemObject *self)
     }
 }
 
-/* ---- CarrotItemEffect_AddDraw ---- */
 /* CarrotItemEffect_AddDraw: queue CarrotItemEffect_Render in the sorted draw
  * list at the camera-transformed anchor (same shape as
  * TwinSpriteOverlay_AddDraw). */
@@ -1212,7 +1201,6 @@ void CarrotItemEffect_Render(ItemObject *self)
     }
 }
 
-/* ---- CarrotItemEffect_Update ---- */
 /* CarrotItemEffect_Update (0x800B2164): the carrot worn on the driver's head.
  * The first tick sets up the sprite and the 600-frame life; the effect ends
  * early once its bus bit is gone (or, after 3 frames, when bit 16 is set it
@@ -1317,7 +1305,6 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     DrawEffect_Free(self);
 }
 
-/* ---- KartBurstShard_Update ---- */
 /* KartBurstShard_Update (0x800B1DB0): one shard of the kart burst (resource
  * 0x81). It spins, drifts by its velocity, starts falling after a random
  * delay and follows the kart's movement for 20 frames. */
@@ -1363,7 +1350,6 @@ void KartBurstShard_Update(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* ---- KartFadeInEffect_Update ---- */
 void KartFadeInEffect_Update(DrawEffect *self)
 {
     Vec root;
@@ -1539,7 +1525,6 @@ void TwinSpriteOverlay_Render(void *arg) {
     }
 }
 
-/* ---- KartAttachedSpin_Update ---- */
 /* KartAttachedSpin_Update (0x800B1444): spinning sprite (id 0x96) launched
  * in a random direction from the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
@@ -1583,7 +1568,6 @@ void KartAttachedSpin_Update(ItemObject *self)
     DrawEffect_TickTimers(w->timers);
 }
 
-/* ---- CourseInteractMover_Update ---- */
 void CourseInteractMover_Update(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
@@ -1624,7 +1608,6 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* ---- CharaPop12_Update ---- */
 /* CharaPop12_Update (0x800B1014): one part (joint +0x10 of 14) of the
  * character "pop" model (sprite 0x9A) flying off: the other joints are
  * hidden, the part keeps its offset from the model origin and is flung

@@ -1,4 +1,3 @@
-/* ---- Item_GunyaGummi.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"

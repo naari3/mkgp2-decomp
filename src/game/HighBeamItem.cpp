@@ -1,4 +1,3 @@
-/* ---- OnaraItem_Tick ---- */
 /* OnaraItem_Tick (0x800FBBD4): the onara (item 0x51; this unit was
  * BombItem.c). State 0 waits for the use flag, then lights the kart wave
  * glow, plays its sound at the kart and starts a 10-frame countdown. State 1

@@ -10,7 +10,6 @@
 #include "game/Backup.h"
 extern "C" {
 
-/* ---- PcbConn_GetStateName ---- */
 #include "game/TCPConn.h"
 
 const char *PcbConn_GetStateName(TCPConn *self)
@@ -198,7 +197,6 @@ static unsigned char TCPConn_PollOpen(TCPConn* self)
 }
 
 
-/* ---- PcbConn_TryReceiveAck ---- */
 /* Wait for and consume a pending TCP acknowledgement, 0x80086CCC..0x80086D6C. */
 
 
@@ -325,8 +323,6 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
     return msgPtr[1] - 4;
 }
 
-/* ---- TCPConn_EnqueueMessage ---- */
-
 /* The header in front of each queued message. */
 
 typedef struct TCPMessageHeader {
@@ -362,8 +358,6 @@ int TCPConn_EnqueueMessage(TCPConn* self, unsigned short type,
     return 1;
 }
 
-/* ---- PcbConn_RecycleIfOver ---- */
-
 int PcbConn_RecycleIfOver(TCPConn *conn)
 {
     if (conn->state != PCBCONN_OVER) {
@@ -375,7 +369,6 @@ int PcbConn_RecycleIfOver(TCPConn *conn)
     return 1;
 }
 
-/* ---- TCPConn_Reset ---- */
 /* TCPConn_Reset @ 0x80087170 (size 0x68)
  *
  * Marks a TCP connection as resetting and seeds the retry/timeout counter
@@ -571,8 +564,6 @@ PcbConn::~PcbConn()
     Close();
 }
 extern "C" {
-
-/* ---- PcbConn_MarkDisabled ---- */
 
 void PcbConn_MarkDisabled(TCPConn *conn) {
     conn->active = 0;

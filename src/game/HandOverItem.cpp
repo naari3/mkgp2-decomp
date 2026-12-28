@@ -1,5 +1,4 @@
 #include "game/MathLib.h"
-/* ---- HandOverItem_HandToHandTick ---- */
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemTimer.h"
@@ -210,7 +209,6 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
     }
 }
 
-/* ---- HandOverItem_Tick ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/HandOverWork.h"
 #include "game/types/Vec.h"

@@ -1,4 +1,3 @@
-/* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
@@ -509,7 +508,6 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
     }
 }
 
-/* ---- Item_Tick_Pump ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"

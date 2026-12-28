@@ -12,8 +12,6 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectPool.h"
 
-/* ---- SpriteSlot_SetScale ---- */
-
 void SpriteSlot_SetScale(SpriteSlot *slot, float scale)
 {
     if (slot->object == 0) {
@@ -22,7 +20,6 @@ void SpriteSlot_SetScale(SpriteSlot *slot, float scale)
     slot->speed = scale;
 }
 
-/* ---- SpriteSlot_SetAnimFrameAndApplyScale ---- */
 /* SpriteSlot_SetAnimFrameAndApplyScale (0x800D657C): select an animation of
  * a sprite slot, clamp the requested frame to the animation's end, and push
  * the resulting frame to the model. The same body is inlined into
@@ -119,7 +116,6 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
     return 1;
 }
 
-/* ---- KartDriver_BuildJoint12EulerTransform ---- */
 /* KartDriver_BuildJoint12EulerTransform (0x800D68D4): build the world matrix
  * of an attachment from driver joint 12: rotate by an Euler triple (Y, Z, X),
  * translate by an offset scaled by 1/KartFxParam_GetConst1p5, compose with the
@@ -150,7 +146,6 @@ extern "C" void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct K
     PSMTXConcat(slot->matrix, m, slot->matrix);
 }
 
-/* ---- SpriteSlot_SetMatrixSourceEnabled_WithReseed ---- */
 /* Reseed through the same animation setter used by SpriteSlot_TickAnim. */
 
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(SpriteSlot *slot, signed char enabled)
@@ -159,8 +154,6 @@ void SpriteSlot_SetMatrixSourceEnabled_WithReseed(SpriteSlot *slot, signed char 
     else slot->object->ClearAnimBinding();
     SpriteSlot_SetAnimFrame(slot, slot->anim, slot->frame);
 }
-
-/* ---- SpriteSlot_SetTranslateDxDy ---- */
 
 void SpriteSlot_SetTranslateDxDy(SpriteSlot *slot, float dx, float dy)
 {
@@ -171,7 +164,6 @@ void SpriteSlot_SetTranslateDxDy(SpriteSlot *slot, float dx, float dy)
     slot->translate_dy = dy;
 }
 
-/* ---- SpriteSlot_SetJointScaleByName ---- */
 /* Scale a named joint of the slot's object. */
 
 
@@ -187,7 +179,6 @@ void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x,
     }
 }
 
-/* ---- SpriteSlot_SetJointVisibilityByName ---- */
 /* Show or hide a named joint of the slot's object. */
 
 
@@ -207,7 +198,6 @@ void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int
     }
 }
 
-/* ---- SpriteSlot_SetTransform ---- */
 /* Sprite-slot vector setters pass their vectors by value. */
 
 
@@ -245,8 +235,6 @@ void SpriteSlot_SetTransform(SpriteSlot *slot, Vec position,
     }
 }
 
-/* ---- SpriteSlot_SetScaleXYZ ---- */
-
 
 void SpriteSlot_SetScaleUniform(SpriteSlot *slot, float scale)
 {
@@ -262,10 +250,8 @@ extern "C" void SpriteSlot_SetScaleXYZ(SpriteSlot *slot, float x, float y, float
     }
 }
 
-/* ---- SpriteSlot_SetRotationQuatFromVec ---- */
 
-
-static inline void SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotationQuatFromVec(struct clNormal3D *object, float x, float y, float z)
+static inline void ApplyRotationQuat(struct clNormal3D *object, float x, float y, float z)
 {
     if (object != 0) {
         object->SetRotationQuat(x, y, z);
@@ -274,20 +260,16 @@ static inline void SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotati
 
 extern "C" void SpriteSlot_SetRotationQuatFromVec(SpriteSlot *self, Vec v)
 {
-    SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotationQuatFromVec(self->object, v.x, v.y, v.z);
+    ApplyRotationQuat(self->object, v.x, v.y, v.z);
 }
-
-/* ---- SpriteSlot_SetRotationQuat ---- */
 
 void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z)
 {
-    SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotationQuatFromVec(slot->object, x, y, z);
+    ApplyRotationQuat(slot->object, x, y, z);
 }
 
-/* ---- SpriteSlot_SetPositionFromVec ---- */
 
-
-static inline void SpriteSlot_SetPositionFromVec_Apply__SpriteSlot_SetPositionFromVec(struct clNormal3D *object, float x, float y, float z)
+static inline void ApplyPosition(struct clNormal3D *object, float x, float y, float z)
 {
     if (object != 0) {
         object->SetJObjPositionXYZ(x, y, z);
@@ -296,10 +278,9 @@ static inline void SpriteSlot_SetPositionFromVec_Apply__SpriteSlot_SetPositionFr
 
 void SpriteSlot_SetPositionFromVec(SpriteSlot *self, Vec v)
 {
-    SpriteSlot_SetPositionFromVec_Apply__SpriteSlot_SetPositionFromVec(self->object, v.x, v.y, v.z);
+    ApplyPosition(self->object, v.x, v.y, v.z);
 }
 
-/* ---- SpriteSlot_Destroy ---- */
 /* Destroy a sprite slot's object. */
 
 
@@ -311,7 +292,6 @@ void SpriteSlot_Destroy(SpriteSlot *self)
     }
 }
 
-/* ---- SpriteSlot_RegisterDraw ---- */
 /* Apply a visible sprite slot's colour and UV offset, then queue its
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 
@@ -341,7 +321,6 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
     }
 }
 
-/* ---- SpriteSlot_Render ---- */
 struct clNormal3D;
 
 void SpriteSlot_Render(void *object)
@@ -349,7 +328,6 @@ void SpriteSlot_Render(void *object)
     ((struct clNormal3D *)object)->RenderJObjTree(7);
 }
 
-/* ---- SpriteSlot_TickAnim ---- */
 /* Advance a sprite slot through its model animation and apply the frame. */
 
 
@@ -404,7 +382,6 @@ void SpriteSlot_TickAnim(SpriteSlot *slot)
     }
 }
 
-/* ---- SpriteSlot_InitLoop ---- */
 /* Initialize the sprite slot and start the first model animation. */
 
 #include "game/types/operator_new.h"
@@ -452,7 +429,6 @@ void SpriteSlot_InitLoop(SpriteSlot *self, unsigned char modelIndex)
 }
 }
 
-/* ---- SpriteSlot_InitNonLoop ---- */
 /* Initialize the sprite slot and start the first model animation. */
 
 
