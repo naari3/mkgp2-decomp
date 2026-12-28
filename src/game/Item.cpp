@@ -1790,7 +1790,11 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dY
     return 0;
 }
 
-int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchStep, ItemObject *item, float *progress)
+/* Pulls the item into joint 13 of the kart common.target, *progress
+ * rising by 0.02 a frame: it moves that part of the way, shrinks from
+ * tetherScale and spins by spinX / spinY. At the end the kart is given the
+ * item (its hit alias) and the result is 1, as it is with no item. */
+int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *item, float *progress)
 {
     Vec jointPosition;
     if (item == 0) {
@@ -1811,8 +1815,8 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);
-    item->rotation.x = Angle_Wrap(item->rotation.x + yawStep);
-    item->rotation.y = Angle_Wrap(item->rotation.y + pitchStep);
+    item->rotation.x = Angle_Wrap(item->rotation.x + spinX);
+    item->rotation.y = Angle_Wrap(item->rotation.y + spinY);
     return 0;
 }
 

@@ -25,7 +25,7 @@ static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int 
 }
 
 /* A reaction to meeting the owner's kart: pulled back to it, then ends. */
-static inline void Item_ReturnToOwner(ItemObject *item, float *tether, float *tetherScale, float yaw, float pitch)
+static inline void Item_ReturnToOwner(ItemObject *item, float *tether, float *tetherScale, float spinX, float spinY)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -34,7 +34,7 @@ static inline void Item_ReturnToOwner(ItemObject *item, float *tether, float *te
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(*tetherScale, yaw, pitch, item, tether)) {
+    if (Item_AdvanceTetherToJoint13(*tetherScale, spinX, spinY, item, tether)) {
         Item_Finish(item);
     }
 }

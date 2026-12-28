@@ -20,7 +20,7 @@ void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 void Item_AccelClampVelocity(struct ItemObject *self, float maxSpeed, float increment);
 int Item_AdvanceFallingDrop(struct ItemObject *self, float clearance, int *landed, float *outGroundY);
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, struct ItemObject *self, float *height);
-int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, struct ItemObject *self, float *tether);
+int Item_AdvanceTetherToJoint13(float scale, float spinX, float spinY, struct ItemObject *self, float *tether);
 int Item_AdvanceTrackedHomingState(struct ItemObject *item, Vec *velocity, float step);
 void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, float pitch);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, struct ItemObject *self, Vec normal, unsigned int sound, signed char effect);

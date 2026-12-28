@@ -338,6 +338,7 @@ void PlayStats_IncVsPlay() {
     }
 }
 
+/* Counts a time trial play of this course and round (short, long, reverse). */
 extern "C" void PlayStats_IncTaPlay() {
     int course;
 
