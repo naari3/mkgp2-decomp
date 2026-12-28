@@ -13,7 +13,7 @@ public:
     void Reset();
     void ResetRaceStagingState();
     void CaptureRoundContext(int v, float f);
-    void IncTotalRaces(int slot);
+    void IncJumpCount(int slot);
     void MarkAllCoursesClearedIfDistance(int slot, float dist);
     void OnItemBoxHit(int slot);
     void IncCurrentRaceScore(int slot, int unused); /* callers pass 0 */

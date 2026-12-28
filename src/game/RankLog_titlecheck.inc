@@ -329,9 +329,9 @@ unsigned char TitleCheck_SecondPlay(void)
     return 0;
 }
 
-unsigned char TitleCheck_FiftyRaces(void)
+unsigned char TitleCheck_FiftyJumps(void)
 {
-    if (g_totalRaces >= 50) {
+    if (g_jumpCount >= 50) {
         SetTitle(0x4D, 0);
         return 1;
     }

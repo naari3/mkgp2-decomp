@@ -46,7 +46,7 @@ int g_stagingTitleId;
 int g_titleParam;
 int g_nameId;
 int g_totalScore;
-int g_totalRaces;
+int g_jumpCount; /* jumps this race (IncJumpCount); 50 earn a title */
 unsigned char g_allCoursesCleared;
 int g_technicalSection;
 int g_rankLogPrevSection;
@@ -898,7 +898,7 @@ extern "C++" void clRankLog::initStartRace()
     g_playCount = -1;
     g_rankLogPrevAir = -1;
     g_airStateFrames = -1;
-    g_totalRaces = 0;
+    g_jumpCount = 0;
     g_allCoursesCleared = 0;
     g_technicalSection = 0;
     g_rankLogPrevSection = 0;
@@ -1021,10 +1021,10 @@ void clRankLog::OnRoundComplete() {
     g_roundCount++;
 }
 
-extern "C++" void clRankLog::IncTotalRaces(int slot)
+extern "C++" void clRankLog::IncJumpCount(int slot)
 {
     if (IsLocalSlot(slot) == 1) {
-        g_totalRaces++;
+        g_jumpCount++;
     }
 }
 
@@ -1166,7 +1166,7 @@ extern "C" {
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone, TitleCheck_UndefeatedStreak15,
     TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects, TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared,
-    TitleCheck_SecondPlay, TitleCheck_FiftyRaces, TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats,
+    TitleCheck_SecondPlay, TitleCheck_FiftyJumps, TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats,
     TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900, TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats,
     TitleCheck_HeavyLossWithWin, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ScoreUpLowRank,
     TitleCheck_SevenHits, TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
@@ -1175,7 +1175,7 @@ TitleCheckFn RankLog_GpTitleChecks[32] = {
 };
 TitleCheckFn RankLog_TaTitleChecks[16] = {
     TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone,
-    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
+    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
     TitleCheck_Distance900, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
     TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_SundayThirdRound, TitleCheck_AlwaysFalse
 };
@@ -1183,7 +1183,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
     TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, TitleCheck_CoinMilage,
     TitleCheck_RoundCountMilestone, TitleCheck_UndefeatedStreak15, TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects,
-    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyRaces,
+    TitleCheck_HazardPasses, TitleCheck_AllCoursesCleared, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
     TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats, TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900,
     TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats, TitleCheck_HeavyLossWithWin, TitleCheck_Coins180,
     TitleCheck_WinAfterNonWin, TitleCheck_UpgradedKartVsWin, TitleCheck_ScoreUpLowRank, TitleCheck_SevenHits,

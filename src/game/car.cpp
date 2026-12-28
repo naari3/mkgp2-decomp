@@ -1054,7 +1054,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     }
     tracker = teSingleton<clRankLog>::GetInstance();
     if (tracker) {
-        tracker->IncTotalRaces(kartSlot);
+        tracker->IncJumpCount(kartSlot);
     }
     audio.get()->PlaySE(0x56);
     if (spin == 1) {
@@ -1493,7 +1493,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                 if (this->movement.p->TryJump(1.0f) != 0) {
                     clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */
                     if (t != 0) {
-                        t->IncTotalRaces(this->kartSlot);
+                        t->IncJumpCount(this->kartSlot);
                     }
                     this->audio.p->PlaySE(0x56);
                     this->driver.p->SetAnimSpin();
