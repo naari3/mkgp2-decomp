@@ -351,6 +351,7 @@ enum GameSprite {
     RES_SEL_PIC_KART = 0x747,        /* Mario in his kart */
     RES_SEL_PIC_RENEW_CARD = 0x73B,  /* an old card becoming a new one (popups) */
     RES_SEL_PIC_CARD_TROUBLE = 0x741, /* Mario thinking of a card (popups) */
+    RES_SEL_PIC_WRITING_0 = 0x748,   /* the four frames of a pen writing on a card */
     RES_SEL_NEXT_ROUND_QUESTION = 0x8A9, /* "次のラウンドに挑戦しますか？" */
     RES_SEL_150CC_BAND = 0x8C5,
     RES_RESULT_SPARKLE = 0x96A,
