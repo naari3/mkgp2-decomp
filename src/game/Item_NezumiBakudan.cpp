@@ -175,9 +175,9 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     case 2:
         w->yaw = BuildOrientationFromYaw(0.10471973f + w->yaw);
         w->wobble = BuildOrientationFromYaw(0.052359864f + w->wobble);
-        self->rotation.y = 0.34906578f * (float)sin(w->wobble) + w->yaw;
-        self->velocity.x = 3.0f * (float)sin(self->rotation.y);
-        self->velocity.z = 3.0f * (float)cos(self->rotation.y);
+        self->rotation.y = 0.34906578f * sinf(w->wobble) + w->yaw;
+        self->velocity.x = 3.0f * sinf(self->rotation.y);
+        self->velocity.z = 3.0f * cosf(self->rotation.y);
         dist = Vec3_HorizontalDistance(&self->position, &w->anchor);
         if (100.0f < dist) {
             PullToRadius(&self->position, &w->anchor, dist, 100.0f);

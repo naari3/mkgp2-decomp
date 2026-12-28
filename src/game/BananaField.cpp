@@ -8,6 +8,7 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/Banana.h"
 #include "game/types/BananaField.h"
+#include "game/types/math_fns.h"
 extern "C" {
 
 #include "game/clNormal3D.h"
@@ -223,7 +224,7 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
                 this->hit = 1;
                 b->state = BANANA_HIT;
                 b->timer = 0.0f;
-                b->angle = atan2(kart[0][3] - b->pos.x, kart[2][3] - b->pos.z);
+                b->angle = atan2f(kart[0][3] - b->pos.x, kart[2][3] - b->pos.z);
             }
         } else if (b->state == BANANA_HIT) {
             b->timer += 1.0f;

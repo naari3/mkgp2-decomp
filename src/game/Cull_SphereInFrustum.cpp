@@ -132,7 +132,7 @@ extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, 
     if (frustum != 0) {
         frustum->nearZ = -zfar;
         frustum->farZ = -znear;
-        float t = tan(0.5f * fovy);
+        float t = tanf(0.5f * fovy);
         float w = t * aspect;
         origin.x = 0.0f;
         origin.y = 0.0f;

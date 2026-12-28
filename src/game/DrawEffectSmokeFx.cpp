@@ -310,12 +310,12 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
                 case 0:
                     orientation = BuildOrientationFromYaw(
                         (ring->turn.yaw - offsets.value[i % 3]) * (tilt = signs[i / 3]) + effect->rot.y);
-                    tilt *= 0.17453289f * (float)sin(2.0f * orientation);
+                    tilt *= 0.17453289f * sinf(2.0f * orientation);
                     break;
                 case 1:
                     orientation = BuildOrientationFromYaw(
                         (1.570796f * (tilt = signs[i / 3]) + effect->rot.y) - 1.5f * offsets.value[i % 3]);
-                    tilt *= 0.17453289f * (float)sin(2.0f * orientation);
+                    tilt *= 0.17453289f * sinf(2.0f * orientation);
                     break;
                 }
                 child = ring->children[i];
@@ -546,9 +546,9 @@ void Effect_Kira2_Tick(DrawEffect *self) {
             BuildOrientationFromYaw(0.017453289f * (2.0f * self->work.pulseFan.spinDir) + self->rot.z);
         self->slot.SetRotationZ(self->rot.z);
         if (self->work.pulseFan.t < 0.5f) {
-            s = 1.0f + (float)sin(0.017453289f * (90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
+            s = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
         } else {
-            s = 1.0f + (float)sin(0.017453289f * (90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
+            s = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
         }
         self->slot.SetScaleUniform(s * (self->scale * self->work.pulseFan.size));
         self->work.pulseFan.t += 0.027777778f;
@@ -597,7 +597,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
                 self->work.splash.t = 1.0f;
             }
             {
-                float grow = (float)sin(0.017453289f * (90.0f * self->work.splash.t));
+                float grow = sinf(0.017453289f * (90.0f * self->work.splash.t));
                 self->scale = 4.5f * grow;
             }
             dirty = 1;
@@ -628,7 +628,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
             return;
         }
         {
-            float s = sin(1.570796f * self->work.splash.t);
+            float s = sinf(1.570796f * self->work.splash.t);
             self->scale = self->work.splash.startScale * (1.0f - s);
         }
         dirty = 1;
@@ -805,7 +805,7 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
                         CH->work.ramp.t = t;
                         CH->pos.y += s3 * t + -1.0f;
                         CH->rot.z = BuildOrientationFromYaw(0.006544983f + CH->rot.z);
-                        sn = sin(0.017453289f * (360.0f * t + 270.0f));
+                        sn = sinf(0.017453289f * (360.0f * t + 270.0f));
                         CH->slot.alpha = CH->slot.alpha * ((1.0f + sn) / 2.0f);
                     }
                     if (i != 0) {
@@ -860,7 +860,7 @@ void Effect_PeachFeather_Tick(DrawEffect *self) {
 
     self->rot.x = BuildOrientationFromYaw(self->rot.x + self->work.tumble.spinX);
     self->rot.y = BuildOrientationFromYaw(self->rot.y + self->work.tumble.spinY);
-    self->vel.y = self->work.tumble.fall * (-0.2f * FAbs_FloatAsDouble((float)cos(self->rot.x)) + (-0.05f));
+    self->vel.y = self->work.tumble.fall * (-0.2f * FAbs_FloatAsDouble(cosf(self->rot.x)) + (-0.05f));
     Vec3_ScaleXZ(&self->vel, &self->vel, 0.8f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     if (self->work.driver != 0) {

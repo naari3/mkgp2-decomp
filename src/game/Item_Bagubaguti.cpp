@@ -122,9 +122,9 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.angle = BuildOrientationFromYaw(0.052359864f + sub->u14.angle);
         sub->u18.angle = BuildOrientationFromYaw(0.052359864f + sub->u18.angle);
         self->rotation.y = sub->u14.angle;
-        sn = sin(self->rotation.y);
+        sn = sinf(self->rotation.y);
         self->velocity.x = 0.5f * (3.0f * sn);
-        sn = cos(self->rotation.y);
+        sn = cosf(self->rotation.y);
         self->velocity.z = 0.5f * (3.0f * sn);
         d = Vec3_HorizontalDistance(&self->position, &sub->anchor);
         if (100.0f < d) {

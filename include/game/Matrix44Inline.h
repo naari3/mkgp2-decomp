@@ -41,8 +41,8 @@ static inline void Mtx44Concat(Matrix44 *out, const Matrix44 *a, const Matrix44 
     }
 }
 
-static inline float Mtx44Cos(float angle) { return (float)cos(angle); }
-static inline float Mtx44Sin(float angle) { return (float)sin(angle); }
+static inline float Mtx44Cos(float angle) { return cosf(angle); }
+static inline float Mtx44Sin(float angle) { return sinf(angle); }
 
 /* out = RotY(angle) * in */
 static inline void Mtx44RotateY(Matrix44 *out, const Matrix44 *in, float angle)

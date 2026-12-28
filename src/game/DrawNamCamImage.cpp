@@ -27,7 +27,7 @@ extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsi
     GXSetProjection(projection, GX_PERSPECTIVE);
     /* as a literal argument the angle would be folded to a double */
     halfFovy = 0.7853982f;
-    y = (float)tan(halfFovy);
+    y = tanf(halfFovy);
     x = y * aspect;
     s0 = (float)left / (float)(width - 1);
     s1 = (float)right / (float)(width - 1);

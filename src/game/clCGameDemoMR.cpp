@@ -10,6 +10,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/types/clCGameDemoMR.h"
 #include "game/JObjInline.h"
+#include "game/types/math_fns.h"
 
 extern "C" {
 const char *g_challengeMapMHFile = "MH_challenge_map.dat";
@@ -91,7 +92,7 @@ int clCGameDemoMR::Update() {
         PSVECNormalize(&fwd, &fwd);
         Vec c;
         PSVECCrossProduct(&d, &fwd, &c);
-        angle = 4.0f * (float)asin(c.x + c.y + c.z);
+        angle = 4.0f * asinf(c.x + c.y + c.z);
     }
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     visual->Tick(GetDisplayBufferIndex());

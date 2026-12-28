@@ -338,7 +338,7 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, flo
                 break;
             }
         }
-        heading = atan2(kx - pos->x, kz - pos->z);
+        heading = atan2f(kx - pos->x, kz - pos->z);
         angle = heading + spread;
         fw->shots[i].active = 1;
         fw->shots[i].timer = 0;

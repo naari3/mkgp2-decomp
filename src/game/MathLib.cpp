@@ -106,7 +106,7 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
     float h = Vec3_HorizontalMagnitude(d);
     float ny = -d->y;
     *yaw = Vec3_ToYaw(d);
-    *pitch = atan2(ny, h);
+    *pitch = atan2f(ny, h);
 }
 
 #define SWAPF(a, b) \
@@ -241,14 +241,14 @@ float Vec3_HorizontalMagnitude(const Vec *v) {
  * them at the top. */
 
 float Vec3_ToPitch(const Vec *v) {
-    return atan2(-v->y, Vec3_HorizontalMagnitude(v));
+    return atan2f(-v->y, Vec3_HorizontalMagnitude(v));
 }
 
 /* Same compiler setup as Vec3_ToYawPitch: GC/2.7; the const source lets the
  * loads schedule ahead of the LR save. */
 
 float Vec3_ToYaw(const Vec *v) {
-    return atan2(v->x, v->z);
+    return atan2f(v->x, v->z);
 }
 
 void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw) {
@@ -256,7 +256,7 @@ void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw) {
     float up = -v->y;
 
     *outYaw = Vec3_ToYaw(v);
-    *outPitch = atan2(up, horizontal);
+    *outPitch = atan2f(up, horizontal);
 }
 
 void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src) {
@@ -480,7 +480,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     dir.z = 1.0f;
     MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
-    return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
+    return atan2f(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
 float Mtx44_GetYawOfPosZ(float m[4][4]) {
@@ -493,7 +493,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4]) {
     dir.z = 1.0f;
     MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
-    return atan2(dir.x, dir.z);
+    return atan2f(dir.x, dir.z);
 }
 
 float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
@@ -506,7 +506,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     dir.z = 0.0f;
     MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
-    return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
+    return atan2f(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
@@ -628,13 +628,13 @@ float Vec3_HorizontalDistance(const Vec *a, const Vec *b) {
 float Vec3_PitchTo(const Vec *from, const Vec *to) {
     Vec d;
     Vec3_Subtract_DestFirst(&d, to, from);
-    return atan2(-d.y, MathInline_sqrtf(d.x * d.x + d.z * d.z));
+    return atan2f(-d.y, MathInline_sqrtf(d.x * d.x + d.z * d.z));
 }
 
 float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {
     Vec d;
     Vec3_Subtract_DestFirst(&d, to, from);
-    return atan2(d.x, d.z);
+    return atan2f(d.x, d.z);
 }
 
 float AngleStepTowards_Shortest(float cur, float target, float step) {

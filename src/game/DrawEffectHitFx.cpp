@@ -285,7 +285,7 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         effect->rot.z = BuildOrientationFromYaw(0.034906577f + effect->rot.z);
         effect->scale =
             effect->work.pulse.size *
-            (1.0f - FAbs_FloatAsDouble((float)sin(0.017453289f * (180.0f * effect->work.pulse.t + 90.0f))));
+            (1.0f - FAbs_FloatAsDouble(sinf(0.017453289f * (180.0f * effect->work.pulse.t + 90.0f))));
         effect->work.pulse.t += 0.033333335f;
         if (1.0f < effect->work.pulse.t) {
             effect->slot.visible = 0;
@@ -324,7 +324,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
         effect->work.twinkle.yOffset -= 0.1f;
         effect->work.twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->work.twinkle.phase);
         {
-            float oscillation = (float)sin(effect->work.twinkle.phase);
+            float oscillation = sinf(effect->work.twinkle.phase);
             effect->scale = effect->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
         }
         effect->work.twinkle.size -= 0.02f;
@@ -360,7 +360,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         float wave, pulse;
         effect->work.offset.y -= 0.1f;
         effect->work.twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->work.twinkle.phase);
-        wave = (float)sin(effect->work.twinkle.phase);
+        wave = sinf(effect->work.twinkle.phase);
         pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
         effect->scale = effect->work.twinkle.size * pulse;
         if (effect->work.driver) {

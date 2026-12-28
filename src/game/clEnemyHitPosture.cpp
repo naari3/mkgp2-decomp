@@ -25,6 +25,7 @@
 #include "game/types/HitPostureMgr.h"
 #include "game/types/DriveBehavior.h"
 #include "game/DegToRad.h"
+#include "game/types/math_fns.h"
 
 extern "C" {
 
@@ -80,7 +81,7 @@ protected:
         }
         h = kEnemyKartExtent[1];
         if (ang < 1.5707964f || 4.712389f < ang) {
-            float sv = sin(ang);
+            float sv = sinf(ang);
             trans.m[3][0] = 0.0f;
             trans.m[3][1] = __fabs(h * sv);
             trans.m[3][2] = 0.0f;
@@ -245,7 +246,7 @@ void clEnemyHitFuttobi::Update() {
     m.Mul(rot);
     rot = m;
     {
-        float s = sin(Scaled(f, 3.1415927f));
+        float s = sinf(Scaled(f, 3.1415927f));
         trans.SetTrans(0.0f, Scaled(s, 70.0f), 0.0f);
     }
 }
@@ -395,9 +396,9 @@ void clEnemyHitTornado::Update() {
         a *= f;
         spin = 37.699112f;
         spin *= f;
-        r = 20.0f * (float)sin(a);
-        sn = sin(spin);
-        cs = cos(spin);
+        r = 20.0f * sinf(a);
+        sn = sinf(spin);
+        cs = cosf(spin);
         trans.m[3][0] = r * sn;
         trans.m[3][1] = 50.0f * f;
         trans.m[3][2] = r * cs;
@@ -411,7 +412,7 @@ void clEnemyHitTornado::Update() {
         float f = (float)(e - 90) / 15.0f;
         float a = 1.5707964f;
         a *= f;
-        float c = cos(a);
+        float c = cosf(a);
         trans.m[3][0] = 0.0f;
         trans.m[3][1] = 50.0f * c;
         trans.m[3][2] = 0.0f;
@@ -449,7 +450,7 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 /* --- steering actions --- */
 
 void clEnemyHitJump::Update() {
-    float s = sin(Mul2((float)(20 - timer) / 20.0f, 3.1415927f));
+    float s = sinf(Mul2((float)(20 - timer) / 20.0f, 3.1415927f));
     trans.SetTrans(0.0f, Scaled(s, 5.0f), 0.0f);
 }
 
@@ -774,7 +775,7 @@ void DriveBehavior::QueueItemReaction(int id) {
     }
 }
 
-static inline float DriveWave(float phase) { return sin(3.1415927f * phase); }
+static inline float DriveWave(float phase) { return sinf(3.1415927f * phase); }
 
 void DriveBehavior::ApplyDriveType(int item) {
     float yaw;

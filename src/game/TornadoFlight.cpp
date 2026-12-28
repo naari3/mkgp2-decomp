@@ -297,7 +297,7 @@ void Tornado_FlightTick(ItemObject *self) {
         sub->tornado.children[j]->sprite.SetScaleXYZ(scale.x, scale.y, scale.z);
         sub->tornado.children[j]->sprite.alpha = self->sprite.alpha;
         if (j != 0) {
-            float k = (float)sin(0.017453289f * (360.0f * phase + 270.0f));
+            float k = sinf(0.017453289f * (360.0f * phase + 270.0f));
             sub->tornado.children[j]->sprite.alpha *= (1.0f + k) / 2.0f;
         }
     }

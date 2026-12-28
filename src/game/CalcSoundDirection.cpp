@@ -86,7 +86,7 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     mtx[1][3] = 0.0f;
     mtx[2][3] = 0.0f;
     PSMTXMultVec(mtx, &vec, &out);
-    steer = 57.29577951308232 * (float)atan2(out.x, out.z);
+    steer = 57.29577951308232 * atan2f(out.x, out.z);
     if (steer > 13.0f) {
         steer = 1.0f;
     } else if (steer < -13.0f) {

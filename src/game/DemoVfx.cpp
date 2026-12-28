@@ -6,6 +6,7 @@
  */
 
 #include "game/types/MtxTypes.h"
+#include "game/types/math_fns.h"
 
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
@@ -136,7 +137,7 @@ void DemoVfx::Draw() {
     scene = GetCourseScene3D();
     proj = scene->GetProjMatrix_Cached();
     scene->GetPerspective(&fov, &aspect);
-    tanHalf = tan(0.5f * (0.017453292f * fov));
+    tanHalf = tanf(0.5f * (0.017453292f * fov));
     tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
         GXChannel ch(this->roots[layer], HSD_JObjGetDObj(this->roots[layer]), 0x40000000, 1);

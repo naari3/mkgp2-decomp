@@ -16,6 +16,7 @@
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/clNormal3D.h"
+#include "game/types/math_fns.h"
 extern "C" {
 
 /* Tuning of the start sequence: the frame Lakitu lets go, the frame the
@@ -121,7 +122,7 @@ unsigned char LakituStart::UpdateCountdown() {
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
         HSD_JObjSetTranslateZ(this->model->GetRootJObj(), result.z);
         Vec rotation;
-        rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
+        rotation.y = g_lakituStartYawOffset + atan2f(dir.x, dir.z);
         HSD_JObjSetRotationY(this->model->GetRootJObj(), rotation.y);
     }
     this->frame = this->model->GetAnimFrame();

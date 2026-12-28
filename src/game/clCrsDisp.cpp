@@ -4,6 +4,7 @@
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/types/PathManager.h"
+#include "game/types/math_fns.h"
 
 /* Minimap markers. The map images themselves (0xC00.., one per course and
  * round length) are picked in the constructor. */
@@ -162,8 +163,8 @@ void clCrsDisp::SetPath(PathManager *pm) {
 
 static inline void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
     if (0.0f != angle) {
-        float s = sin(angle);
-        float c = cos(angle);
+        float s = sinf(angle);
+        float c = cosf(angle);
         *rx = *px * c - *pz * s;
         *rz = *px * s + *pz * c;
     } else {

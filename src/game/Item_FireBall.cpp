@@ -144,7 +144,7 @@ void Item_Tick_FireBall(ItemObject *self) {
     }
     Item_Move(self);
     w->frame = BuildOrientationFromYaw(0.10471973f + w->frame);
-    s = 0.15f * (float)sin(w->frame) + 1.0f;
+    s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);
         self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);

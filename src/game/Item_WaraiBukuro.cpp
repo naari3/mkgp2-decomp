@@ -467,8 +467,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->u14.angle = BuildOrientationFromYaw(0.078539796f + w->u14.angle);
             break;
         }
-        Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * (float)sin(w->u14.angle));
-        rot.y += 4.0f * FAbs_FloatAsDouble((float)cos(w->u14.angle)) + -4.0f;
+        Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * sinf(w->u14.angle));
+        rot.y += 4.0f * FAbs_FloatAsDouble(cosf(w->u14.angle)) + -4.0f;
         Mtx44_TransformVec3(&self->position, m, rot);
         Vec3_Set(&fw, 0.0f, 0.0f, -10.0f);
         Mtx44_TransformVec3(&fw, m, fw);

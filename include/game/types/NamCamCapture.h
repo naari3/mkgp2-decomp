@@ -16,7 +16,7 @@
 
 /* MSL's inline cosf and sinf (<math.h> is not on the game units' include
  * path). */
-static inline float NamCam_cosf(float x) { return (float)cos(x); }
+static inline float NamCam_cosf(float x) { return cosf(x); }
 static inline float NamCam_sinf(float x) { return (float)sin(x); }
 
 struct NamCamCapture {

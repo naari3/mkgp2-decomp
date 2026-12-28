@@ -58,7 +58,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     d.z = target->pos.z - self->pos.z;
     dist = MathInline_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
     PSMTXMultVec(self->mtx, &d, &local);
-    angle = 180.0f * (float)atan2(local.z, local.x) / 3.1415f;
+    angle = 180.0f * atan2f(local.z, local.x) / 3.1415f;
     if (angle < (-90.0f)) {
         angle *= -1.0f;
     } else {

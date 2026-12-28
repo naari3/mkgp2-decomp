@@ -1424,7 +1424,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         CmuMtx step;
         float product[16];
         const float *row = CmuMtxCopyPrevious(&orientation, this->movement.p);
-        if (orientation.f[5] < (float)cos(0.7853981852531433)) {
+        if (orientation.f[5] < cosf(0.7853981852531433)) {
             Vec3c up;
             Vec3c kartUp;
             Vec3c axis;

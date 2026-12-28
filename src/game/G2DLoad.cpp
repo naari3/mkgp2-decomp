@@ -644,8 +644,8 @@ void TPLHolder::InitSprite(G2DSprite *s) {
     while (s->angle < 0.0f) {
         s->angle += 6.283184f;
     }
-    s->rotSin = (float)sin(s->angle);
-    s->rotCos = -(float)cos(s->angle);
+    s->rotSin = sinf(s->angle);
+    s->rotCos = -cosf(s->angle);
     s->scaleX = 1.0f;
     s->scaleY = 1.0f;
     for (int i = 0; i < 4; i++) {
@@ -739,8 +739,8 @@ void G2DSprite::SetAngle(float angle) {
     while (this->angle < 0.0f) {
         this->angle += 6.283184f;
     }
-    rotSin = sin(this->angle);
-    rotCos = -(float)cos(this->angle);
+    rotSin = sinf(this->angle);
+    rotCos = -cosf(this->angle);
 }
 
 void G2DSprite::SetScale(float sx, float sy) {

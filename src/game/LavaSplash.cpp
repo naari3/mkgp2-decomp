@@ -9,6 +9,7 @@
 
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
+#include "game/types/math_fns.h"
 
 #include "game/types/clNormal3D.h"
 
@@ -124,8 +125,8 @@ int clLavaSplash::Spawn(float x, float y, float z, float size) {
                 if (randIdx >= 64) {
                     randIdx = 0;
                 }
-                bursts[i].sparks[j].vel.x = size * (float)sin(angle);
-                bursts[i].sparks[j].vel.z = size * (float)cos(angle);
+                bursts[i].sparks[j].vel.x = size * sinf(angle);
+                bursts[i].sparks[j].vel.z = size * cosf(angle);
                 bursts[i].sparks[j].vel.y = size * (1.5f + g_randTable64[randIdx]);
                 bursts[i].sparks[j].pos.x = x;
                 bursts[i].sparks[j].pos.y = y;

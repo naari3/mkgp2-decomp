@@ -13,6 +13,7 @@
 #include "game/types/clCGameDemo.h"
 #include "game/types/clCGameDemoPC.h"
 #include "game/JObjInline.h"
+#include "game/types/math_fns.h"
 
 #include "game/types/KartVisual.h"
 #include "game/KartItem.h"
@@ -99,7 +100,7 @@ int clCGameDemoPC::Update() {
         PSVECNormalize(&fwd, &fwd);
         Vec c;
         PSVECCrossProduct(&d, &fwd, &c);
-        angle = 4.0f * (float)asin(c.x + c.y + c.z);
+        angle = 4.0f * asinf(c.x + c.y + c.z);
     }
     driver->itemBus->SnapshotAndFullReset();
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);

@@ -36,6 +36,7 @@
 #include "game/GroundedMovementPrivate.h"
 #include "game/singleton.h"
 #include "game/SmoothingPrivate.h"
+#include "game/types/math_fns.h"
 
 #include "game/EnemyRunInitPrivate.h"
 #include "game/types/clEnemyRunInterface.h"
@@ -133,7 +134,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     EnemyRunMatrix rotation;
     rotation.identity();
     float c=(float)cos(angle);
-    float s=(float)sin(angle);
+    float s=sinf(angle);
     rotation.m[0]=c;
     rotation.m[8]=s;
     rotation.m[10]=c;
@@ -397,7 +398,7 @@ void clEnemyRunInterface::GroundedMovement() {
     PathCursor *path=this->path->GetCursor();
     Waypoint *ahead=path->GetWaypointPtr(path->AdvanceIndex(2));
     float yaw=this->yaw;
-    float bend=(float)atan2(ahead->x-this->position.x,ahead->z-this->position.z)-yaw;
+    float bend=atan2f(ahead->x-this->position.x, ahead->z-this->position.z)-yaw;
     groundedAngle(bend);
     float angle=(float)__fabs(57.29578f*bend);
     if (45.0f<=angle) angle=45.0f;
@@ -494,7 +495,7 @@ void clEnemyRunInterface::GroundedMovement() {
     Vec toward = {0.0f, 0.0f, 0.0f};
     set_vector(toward, current.x-this->position.x, current.y-this->position.y, current.z-this->position.z);
     float forward=toward.z;
-    float heading=groundedAngleOf((float)atan2(toward.x,forward)-this->yaw);
+    float heading=groundedAngleOf(atan2f(toward.x, forward)-this->yaw);
     float squared = toward.x * toward.x;
     float distance = MathInline_sqrtf(forward * forward + squared);
     float side=toward.x*LUTTrig_CosRad(heading);
@@ -611,7 +612,7 @@ struct RivalAvoidanceCandidate {
     ~RivalAvoidanceCandidate() {}
 };
 static inline float rivalSegmentYaw(const Waypoint *a, const Waypoint *b) {
-    float angle=(float)atan2(b->x-a->x,b->z-a->z);
+    float angle=atan2f(b->x-a->x, b->z-a->z);
     return angle;
 }
 static inline float reduceRivalAngle(float angle, float bound, float turn) {
@@ -635,7 +636,7 @@ static inline unsigned char findRival(clEnemyRunInterface *self,RivalAvoidanceCa
         else {
             PathEntry *entry=g_pathSystem->GetEntry(self->pathId);
             float yaw=self->yaw;
-            float angle=normalizeRivalAngle((float)atan2(*rival->px-*entry->px,*rival->pz-*entry->pz)-yaw);
+            float angle=normalizeRivalAngle(atan2f(*rival->px-*entry->px, *rival->pz-*entry->pz)-yaw);
             if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
                 candidate.distance=tracking->distanceSquared;
                 set_vector(candidate.position, *rival->px, *rival->py, *rival->pz);
@@ -937,8 +938,8 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
     for (int row = 0; row < 4; ++row)
         for (int col = 0; col < 4; ++col) rotation.m[row][col] = 0.0f;
     rotation.m[0][0] = rotation.m[1][1] = rotation.m[2][2] = rotation.m[3][3] = 1.0f;
-    float cosine = (float)cos(yaw);
-    float sine = (float)sin(yaw);
+    float cosine = cosf(yaw);
+    float sine = sinf(yaw);
     rotation.m[0][0] = cosine;
     rotation.m[2][0] = sine;
     rotation.m[2][2] = cosine;
@@ -1085,8 +1086,8 @@ struct WallCollisionMatrix {
     }
     WallCollisionMatrix(float yaw) {
         identity();
-        float cosine = (float)cos(yaw);
-        float sine = (float)sin(yaw);
+        float cosine = cosf(yaw);
+        float sine = sinf(yaw);
         m[0][0] = cosine;
         m[2][0] = sine;
         m[2][2] = cosine;
@@ -1262,7 +1263,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     {
         ApplyHitMovement(movement, this->position, this->previous, 1.0f);
         if (penetration >= 3.0f) {
-            float yaw = RelativeHitYaw((float)atan2(this->previous.x - centerX, this->previous.z - centerZ), matrixYaw);
+            float yaw = RelativeHitYaw(atan2f(this->previous.x - centerX, this->previous.z - centerZ), matrixYaw);
             if (yaw > 180.0f && yaw < 360.0f) render->ReactFront();
             else if (yaw > 0.0f && yaw < 180.0f) render->ReactSide();
             else render->ReactRear();

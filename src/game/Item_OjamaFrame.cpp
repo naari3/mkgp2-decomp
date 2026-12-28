@@ -285,10 +285,10 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
-    v.x = 10.0f * (float)cos(sub->u14.angle);
-    t = sin(2.0f * sub->u14.angle);
+    v.x = 10.0f * cosf(sub->u14.angle);
+    t = sinf(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;
-    v.z = 10.0f * (float)sin(sub->u14.angle);
+    v.z = 10.0f * sinf(sub->u14.angle);
     Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m, v);
     Item_EaseScale(self, 2.0f);

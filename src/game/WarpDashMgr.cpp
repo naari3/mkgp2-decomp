@@ -250,11 +250,11 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
 }
 
 static inline float WarpAutoRun_sinf(float x) {
-    return sin(x);
+    return sinf(x);
 }
 
 static inline float WarpAutoRun_cosf(float x) {
-    return cos(x);
+    return cosf(x);
 }
 
 int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {

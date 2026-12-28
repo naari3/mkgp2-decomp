@@ -221,7 +221,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         self->position.z = wallPos.z;
     }
     Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
-    s = sin(0.017453289f * (360.0f * sub->phase));
+    s = sinf(0.017453289f * (360.0f * sub->phase));
     self->position.y = self->position.y - (1.8000000715255737 * s + 1.8000000715255737);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;
@@ -231,7 +231,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
-    s = sin(0.017453289f * (360.0f * sub->phase));
+    s = sinf(0.017453289f * (360.0f * sub->phase));
     self->position.y = self->position.y + (1.8000000715255737 * s + 1.8000000715255737);
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
         Item_HitOffAndStop(self);

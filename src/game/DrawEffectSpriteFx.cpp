@@ -612,7 +612,7 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
             self->ring.phaseSin -= 30.0f;
         }
         self->ring.phaseSin = self->ring.phaseSin / 30.0f;
-        self->ring.phaseSin = (float)sin(6.283184f * self->ring.phaseSin);
+        self->ring.phaseSin = sinf(6.283184f * self->ring.phaseSin);
 
         {
             float stag[3] = { 0.0f, 15.0f, 30.0f };
@@ -954,8 +954,8 @@ void OjamaScreen_Update(ItemObject *self) {
         if (c->gone[i]) {
             continue;
         }
-        c->pos[i].x += 10.0f * (float)sin(c->yaw[i]);
-        c->pos[i].y += 10.0f * (float)cos(c->yaw[i]);
+        c->pos[i].x += 10.0f * sinf(c->yaw[i]);
+        c->pos[i].y += 10.0f * cosf(c->yaw[i]);
         if (c->timer != 0) {
             int hit = 0;
             if (c->pos[i].x < 50.0f || 590.0f < c->pos[i].x) {

@@ -13,6 +13,7 @@
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/types/Vec.h"
+#include "game/types/math_fns.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -208,7 +209,7 @@ void clLensFlare::Update() {
     PSMTXMultVec(proj, &edge, &edge);
     PSMTXMultVec(proj, &edgeNeg, &edgeNeg);
     PSVECSubtract(&edgeNeg, &edge, &edgeNeg);
-    model->SetJObjRotationZ(4.712389f + (float)atan2(v.y, v.x));
+    model->SetJObjRotationZ(4.712389f + atan2f(v.y, v.x));
     if (probe.z < 0xFFFD34) {
         alpha -= 0x20;
     } else {

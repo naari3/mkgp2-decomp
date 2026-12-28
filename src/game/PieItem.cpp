@@ -243,7 +243,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             alive=Item_AdvanceProjectileSimple(15.0f, 15.0f, item, &context->u14.groundY);
             item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,1.570796f+Vec3_ToPitch(&item->velocity),0.17453289f);
         } else {
-            if(item->subStep!=4) angle=5.0f*(float)sin(item->rotation.x);
+            if(item->subStep!=4) angle=5.0f*sinf(item->rotation.x);
             else angle=0.0f;
             alive=Item_AdvanceFallingDrop(item, angle, &hitGround, &height);
             if(alive) switch(item->subStep) {

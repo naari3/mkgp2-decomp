@@ -107,7 +107,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;
         }
-        self->rotation.y = 0.2f * (float)sin(0.017453289f * (360.0f * sub->phase)) + self->rotation.y;
+        self->rotation.y = 0.2f * sinf(0.017453289f * (360.0f * sub->phase)) + self->rotation.y;
         if (self->rotation.y < 6.283184f) {
             self->rotation.y += 6.283184f;
         }
@@ -138,7 +138,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
 }
 
 static inline float Bob(BobItemWork *w) {
-    float s = (float)sin(0.017453289f * (720.0f * w->phase));
+    float s = sinf(0.017453289f * (720.0f * w->phase));
     return 5.0f + 5.0f * s;
 }
 
@@ -221,7 +221,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         w->phase = 0.0f;
     }
     self->position.y += Bob(w);
-    self->rotation.y += 0.2f * (float)sin(0.017453289f * (360.0f * w->phase));
+    self->rotation.y += 0.2f * sinf(0.017453289f * (360.0f * w->phase));
     if (self->rotation.y < 6.283184f) {
         self->rotation.y += 6.283184f;
     }
@@ -252,15 +252,15 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     float s;
 
     Item_EaseScale(self, 0.8f);
-    s = sin(0.017453289f * (720.0f * sub->phase));
+    s = sinf(0.017453289f * (720.0f * sub->phase));
     self->position.y = self->position.y - (5.0f * s + 5.0f);
     sub->phase += 0.004166667f;
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
-    s = sin(0.017453289f * (720.0f * sub->phase));
+    s = sinf(0.017453289f * (720.0f * sub->phase));
     self->position.y = self->position.y + (5.0f * s + 5.0f);
-    s = sin(0.017453289f * (360.0f * sub->phase));
+    s = sinf(0.017453289f * (360.0f * sub->phase));
     self->rotation.y = 0.2f * s + self->rotation.y;
     if (self->rotation.y < 6.283184f) {
         self->rotation.y += 6.283184f;

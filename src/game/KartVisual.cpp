@@ -3,6 +3,7 @@
 #include "game/types/Matrix44.h"
 #include "game/GameIds.h"
 #include "game/PhysicsCollisionPrivate.h"
+#include "game/types/math_fns.h"
 /* The kart's visual controller (KartVisual): wheel and tire effects, the
  * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
  *
@@ -105,8 +106,8 @@ static inline void TE_MtxRotationZ(Matrix44 *a, float angle) {
     float s;
 
     TE_MtxIdentity(a);
-    c = cos(angle);
-    s = sin(angle);
+    c = cosf(angle);
+    s = sinf(angle);
     a->m[0][0] = c;
     a->m[0][1] = s;
     a->m[1][1] = c;
@@ -545,7 +546,7 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
         float k = this->wheelScale;
         if (TE_StateHasFlagLo(this->driver->itemBus, 0x10) == 1) {
-            k *= 1.0f + (1.0f - (float)__fabs((float)sin(this->spinAngle)));
+            k *= 1.0f + (1.0f - (float)__fabs(sinf(this->spinAngle)));
         }
         out->m[3][1] += this->wheelHeight * (k - 1.0f);
     }
