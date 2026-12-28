@@ -9,6 +9,7 @@
  * tools/extab_user_renames.json.
  */
 
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -34,7 +35,6 @@ extern "C" {
 /* video.c defines HSD_VIData as HSD_VIInfo, which starts with the current
  * render mode (current.vi.rmode); this unit reads only that part. */
 extern GXRenderModeObj HSD_VIData;
-void __assert(char *, int, char *);
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"

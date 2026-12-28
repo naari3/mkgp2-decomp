@@ -1,5 +1,6 @@
 #ifndef SHADOW_TREE_PRIVATE_H
 #define SHADOW_TREE_PRIVATE_H
+#include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
 /* Overlay for the parent and transform fields omitted by the partial SDK header. */
@@ -18,7 +19,6 @@ extern void HSD_DObjRemove(HSD_DObj *);
 extern HSD_JObj *HSD_JObjAlloc(void);
 extern void ShadowTree_Free(HSD_JObj *j, unsigned char keep);
 extern void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root);
-extern void __assert(char *, int, char *);
 static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & 0x4020) result = 0; else result = 1; return result; }
 #include "game/JObjInline.h"
 static inline void ShadowSetupMatrix(HSD_JObj *j) {

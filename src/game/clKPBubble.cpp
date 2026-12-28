@@ -4,6 +4,7 @@
  * splash at both ends), drawn as red_sphere.dat inside an animated
  * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards. Deferred compilation emits the definitions in reverse source
  * order. */
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
@@ -20,7 +21,6 @@ extern "C" {
 /* baselib/dobj.h would redefine types/HSD_DObj.h: the DObj flag calls and
  * the SDK vector and matrix calls below take this file's own types. */
 void HSD_DObjSetFlags(HSD_DObj *,int);
-void __assert(char *,int,char *);
 }
 
 #include "game/types/MtxTypes.h"

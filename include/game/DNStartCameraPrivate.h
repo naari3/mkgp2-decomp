@@ -1,6 +1,7 @@
 #ifndef GAME_DNSTARTCAMERA_PRIVATE_H
 #define GAME_DNSTARTCAMERA_PRIVATE_H
 
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 /*
  * 0x8022929C..0x80229998: clDNStartCamera (Dino Dino Jungle start-line
@@ -28,7 +29,6 @@ struct KartDriver;
 
 extern "C" {
 extern KartDriver *g_playerRenderObj;
-void __assert(const char *file, int line, const char *cond);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);

@@ -9,6 +9,7 @@
  * through one hoisted base.
  */
 
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec.h"
 
@@ -44,7 +45,6 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"

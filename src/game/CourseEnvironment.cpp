@@ -2,6 +2,7 @@
  * model, its collision archive and scene lights, and the zone objects (map
  * objects by zone), which it loads per course, culls and updates by zone
  * each frame and draws. */
+#include "sysdolphin/baselib/debug.h"
 #include "game/CourseEnvironment.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
@@ -23,7 +24,6 @@ struct clNormal3D;
 extern "C" {
 
 typedef struct ChainCamera { char pad[0x74]; Mtx view; Vec eye; } ChainCamera;
-extern void __assert(const char *, int, const char *);
 
 #include "game/GameIds.h"
 #include "game/JObjInline.h"

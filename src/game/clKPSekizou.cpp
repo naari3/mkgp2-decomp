@@ -2,6 +2,7 @@
  * Castle course (KP_sekizou.dat), placed at a course joint and turned to
  * -45 degrees, or 90 in the reverse round. It does nothing each frame; deleting it
  * stops sound 0x34. */
+#include "sysdolphin/baselib/debug.h"
 #include "game/RaceSound.h"
 #include "game/types/HSD_JObj.h"
 
@@ -17,7 +18,6 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void __assert(char *, int, char *);
 }
 
 #include "game/JObjInline.h"

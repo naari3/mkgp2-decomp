@@ -4,6 +4,7 @@
  * join the special face mesh (they become solid) and it grows up with an
  * overshoot. Draw, update, destructor and constructor: deferred code
  * generation emits the definitions in reverse source order. */
+#include "sysdolphin/baselib/debug.h"
 #include "game/types/clPlaneHitManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
@@ -22,7 +23,6 @@ int sprintf(char *, const char *, ...);
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 /* SDK and C library prototypes; see the note above */
-void __assert(const char *, int, const char *);
 }
 
 /* Original constant pool. Named arrays precede the compiler RTTI strings;

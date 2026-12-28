@@ -1,6 +1,7 @@
 #ifndef GAME_DEMOKARTSCENE_H
 #define GAME_DEMOKARTSCENE_H
 
+#include "sysdolphin/baselib/debug.h"
 #include "game/SceneFog.h"
 #include "game/Scene3D.h"
 
@@ -63,7 +64,6 @@ class clDrawManager;
 #include "game/DrawEffectPoolFns.h"
 extern "C" {
 extern class clShadow *g_raceCamera;
-void __assert(char *file, int line, char *expr);
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

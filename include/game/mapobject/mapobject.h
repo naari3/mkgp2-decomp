@@ -1,6 +1,7 @@
 #ifndef MAPOBJECT_H
 #define MAPOBJECT_H
 
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 
 #include "game/types/MtxTypes.h"
@@ -22,7 +23,6 @@ void DebugPrintf(const char *fmt, ...);
 #include "game/types/mtx_fns.h"
 double atan2(double y, double x);
 extern float g_modelCullScale;
-void __assert(char *, int, char *);
 void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);

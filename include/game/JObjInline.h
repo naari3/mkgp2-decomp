@@ -8,6 +8,7 @@
  * header shifts the @N numbers of the TUs that include it, and their data
  * keys with them (tools/data_key_check.py --write).
  */
+#include "sysdolphin/baselib/debug.h"
 #include "game/types/HSD_JObj.h"
 #include "game/JObjNav.h"
 
@@ -16,9 +17,6 @@ extern "C" {
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 }
-/* __assert must be declared before this point: the game's headers declare
- * it with and without const, and the two do not overload. */
-
 /* HSD_ASSERT of sysdolphin's debug.h with jobj.h as the file. It is an
  * expression: with the address of a local as the condition the compiler
  * folds it before it makes the string, where an `if` leaves the string in the

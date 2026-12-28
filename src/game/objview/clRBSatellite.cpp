@@ -8,6 +8,7 @@
  * 0x80495E80..0x80495EA8 and .sdata 0x806CFC30..0x806CFC40; the compiler
  * emits the class name, RTTI, base list and vtable.
  */
+#include "sysdolphin/baselib/debug.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/JObjNav.h"
 #include "game/types/HSD_JObj.h"
@@ -16,7 +17,6 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 }
 

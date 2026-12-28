@@ -9,6 +9,7 @@
  * 0x80495E50..0x80495E80 and .sdata 0x806CFC18..0x806CFC30; the compiler
  * emits the class names, RTTI, base list and vtable.
  */
+#include "sysdolphin/baselib/debug.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -42,7 +43,6 @@ void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 #include "sysdolphin/baselib/cobj.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
-void __assert(char *, int, char *);
 #include "game/JObjInline.h"
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
