@@ -571,7 +571,6 @@ struct InputManager;
 #include "game/ItemSelect.h"
 
 #include "game/PathManager.h"
-void __dt__11LakituStartFv(void *lakitu, int flag); /* the deleting destructor of LakituStart by its link name (the class is not visible here) */
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
@@ -967,9 +966,7 @@ int clGameBattle::Update()
     ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(g_vsPathManager);
     if (lakitu != 0 && !lakitu->UpdateCountdown()) {
-        /* the destructor is called directly with the delete flag: a
-         * delete-expression would test lakitu for null a second time */
-        __dt__11LakituStartFv(lakitu, 1);
+        delete lakitu;
         lakitu = 0;
     }
     flag->Tick();
