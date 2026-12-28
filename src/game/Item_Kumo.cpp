@@ -73,6 +73,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub);
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 
+/* The cloud missile: held and thrown, then by its reaction it follows the
+ * kart it hit, bursts on a block, item or wall, is caught (tether),
+ * circles the kart that pushed it, or falls and fades. */
 void Item_Tick_Kumo(ItemObject *self) {
     CloudItemWork *sub = (CloudItemWork *)self->work;
     Vec jp;
@@ -167,6 +170,9 @@ void Item_Tick_Kumo(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand until thrown (launch 1) or dropped (launch 2), then flies at
+ * its target for 300 frames and turns into the reaction its collision
+ * gives. */
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     int hit;
 
@@ -285,6 +291,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
+/* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     float gy;
 
@@ -319,6 +326,8 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     Item_EaseScale(self, 3.0f);
 }
 
+/* The value of the four-point curve c at x, linear between the points and
+ * held at the ends. */
 static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out) {
     int j;
 
@@ -338,6 +347,10 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out) {
     }
 }
 
+/* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
+ * (ITEMFX_THUNDER_SHOCK, sound 0x93), the snow and rain clouds start their
+ * weather effect, with their looping sounds; it leaves when the kart's
+ * item effect bit ends or the kart is struck. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     Vec *camera;
     float scaleA;
@@ -567,6 +580,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
+/* Caught: pulled to the catching kart's joint 13 and gone. */
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -583,6 +597,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
+/* Pushed by a kart: circles it for 30 frames. */
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -599,6 +614,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
+/* Bursts into four puffs of smoke tinted for the kind, with sound 0x87. */
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
     Vec pos;
     Vec vel;
