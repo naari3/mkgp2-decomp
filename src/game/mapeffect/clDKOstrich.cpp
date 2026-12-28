@@ -3,8 +3,7 @@
  * run off along a curve when a kart enters their zone and come back to
  * their start once it is out of view.
  *
- * One TU (was mapeffect/Jungle16ADraw.cpp, Jungle16AUpdate.cpp,
- * Scene_8016AABC.cpp and Jungle16ACtor.cpp), compiled with -inline deferred:
+ * Compiled with -inline deferred:
  * the definitions are in reverse address order. It owns .rodata
  * 0x8036CA00..0x8036CF68, .data 0x80491048..0x80491070, .sdata
  * 0x806CFA00..0x806CFA18 and .sdata2 0x806D8A40..0x806D8A70; the compiler

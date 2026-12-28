@@ -7,9 +7,7 @@
  *   ~clFlowNamcam @ 0x801C5C34
  *   clFlowNamcam @ 0x801C5E00
  *
- * One original TU: the three former units ui/FrameSelection_Methods.c,
- * game/fn_801C5C34.cpp and game/MileageFlow_Init.cpp. Built with
- * -inline deferred,auto, which emits functions last-to-first, so the source runs
+ * Built with -inline deferred,auto, which emits functions last-to-first, so the source runs
  * in reverse address order (constructor first). See docs/notes/rtti_classes.md.
  * The RTTI names "clFlowNamcam"/"clFlowProcess" (.rodata 0x8039B1F8) and the
  * typeinfos (.sdata 0x806CFDD0) belong to this TU too.

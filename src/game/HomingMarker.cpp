@@ -74,8 +74,7 @@ struct SharedEffect {
     }
 };
 
-/* EffectHandle::Draw, the first function of the unit (0x8017218C; was
- * HomingTarget_Draw.cpp). */
+/* EffectHandle::Draw, the first function of the unit (0x8017218C). */
 void EffectHandle::Draw() {
     ref->Draw();
 }
