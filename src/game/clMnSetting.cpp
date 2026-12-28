@@ -9,12 +9,8 @@
 #include "game/BootDispatcher.h"
 #include "game/CupRoundTable.h"
 #include "game/types/teSingleton.h"
+#include "libc/wchar.h"
 typedef unsigned char u8;
-extern "C" {
-/* MSL <wchar.h>, which game units do not see; declared with the types this unit passes. */
-void wcsncpy(void *, const void *, int);
-}
-
 extern "C" { clMnSetting *g_mnSetting; }
 
 /* The menu's timing and layout settings, read by the card menu pages, the
@@ -126,7 +122,7 @@ void clMnCardInfo::IncCardCheckCount() {
     DebugPrintf("clMnCardInfo::incCardCheckCount() %d->%d\n", prev, checkCount);
 }
 void clMnCardInfo::Reset() {}
-void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, name, 5); }
+void clMnCardInfo::CopyName(void *dst) { wcsncpy((unsigned short *)dst, (const unsigned short *)name, 5); }
 clMnSetting::~clMnSetting() {
     JobRunner_Destroy();
     CupRoundTable::Destroy();
