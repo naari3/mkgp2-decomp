@@ -167,7 +167,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
     Item_HideInFirstPerson(self, sub->driver);
     switch (sub->launch) {
-    case 1:
+    case ITEM_LAUNCH_RELEASE:
         self->sprite.animated = 1;
         sub->launch = 0;
         Item_FreeAndClear(&sub->child);
@@ -186,7 +186,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
         Item_NextStep(self);
         break;
-    case 2:
+    case ITEM_LAUNCH_DISCARD:
         sub->launch = 0;
         Item_FreeAndClear(&sub->child);
         self->sprite.alpha = 0.0f;
@@ -293,7 +293,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        self->position.y += (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
     Item_EaseScale(self, 2.0f);

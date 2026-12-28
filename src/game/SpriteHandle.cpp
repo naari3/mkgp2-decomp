@@ -601,9 +601,8 @@ extern "C" void ResEntry_ReleaseAll(void) {
 
 extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
     if (!IsValidResourceId(id)) {
-        float v = 0.0f;
-        *y = v;
-        *x = v;
+        *y = 0.0f;
+        *x = 0.0f;
     } else {
         ResourceTable_GetSizeXY(id, x, y);
     }

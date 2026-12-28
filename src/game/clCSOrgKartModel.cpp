@@ -39,8 +39,7 @@ static const char *tireFiles[CHARA_COUNT] = {"sp_tire_set_mario.dat", "sp_tire_s
 clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
-    viewX = 0.0f;
-    viewY = 0.0f;
+    SetViewOffset(0.0f, 0.0f);
     character = character_;
     animSel = 0;
     animTime = 0.0f;

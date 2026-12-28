@@ -238,7 +238,6 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
 /* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 void BananaField::Render() {
     Banana *b;
-    float yofs;
 
     if (this->model == 0 || this->items == 0 || this->count == 0) {
         return;
@@ -247,10 +246,9 @@ void BananaField::Render() {
     this->model->SetJObjRotationZ(0.0f);
     this->model->SetColorAlphaOnly(1.0f, 0);
     b = this->items;
-    yofs = -5.0f;
     for (; b < this->items + this->count; b++) {
         if (b->state == BANANA_IDLE) {
-            this->model->SetJObjPositionXYZ(b->pos.x, yofs + b->pos.y, b->pos.z);
+            this->model->SetJObjPositionXYZ(b->pos.x, -5.0f + b->pos.y, b->pos.z);
             this->model->RenderJObjTree(7);
         }
     }

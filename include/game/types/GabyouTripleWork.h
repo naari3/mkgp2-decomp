@@ -22,7 +22,7 @@ struct GabyouTripleWork {
     /* 0x094 */ void *owner;
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *hitKart;  /* kart the trio hit */
-    /* 0x0A0 */ signed char launch;   /* 1 = throw, 2 = drop */
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     /* 0x0A1 */ unsigned char pad_0A1[0x3];
     /* 0x0A4 */ Vec launchDir;
     /* 0x0B0 */ unsigned char pad_0B0[0x40];

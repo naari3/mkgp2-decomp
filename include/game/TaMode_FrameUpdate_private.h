@@ -48,7 +48,7 @@ class clItemBoxManager;
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
-extern ItemSelectChildSprite *g_taSound;
+extern ItemSelectChildSprite *g_taItemIcon;
 extern PathManager *g_taPathManager;
 extern clCarObject *g_taGhostCar;
 extern clShadow *g_raceCamera;

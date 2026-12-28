@@ -73,13 +73,13 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                 Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
-                case 1:
+                case ITEM_LAUNCH_RELEASE:
                     Item_BeginFadeIn(self);
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                     Item_NextStep(self);
                     break;
-                case 2:
+                case ITEM_LAUNCH_DISCARD:
                     Item_Discard(self, &sub->launch);
                     break;
                 default:
@@ -283,7 +283,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

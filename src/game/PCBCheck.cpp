@@ -109,6 +109,17 @@ int g_bootPcbCheckFrames;              /* boot check countdown, 3600 frames */
 float g_pcbSyncPhaseTimers[2];         /* seconds left: [0] phase 1 (15 s), [1] phase 5 (20 s) */
 long long g_pcbSyncPhaseStartTime;     /* OSGetTime when phase 5 began counting */
 
+/* TCPConn message types between linked cabinets, named after what they
+ * carry. */
+enum PcbMessageType {
+    PCBMSG_BROADCAST = 1,     /* PcbBroadcast: the cabinet's state and kart samples */
+    PCBMSG_RACE_FRAME = 2,    /* CommRingEntry, from the host */
+    PCBMSG_DISPLAY_BLOCK = 3, /* PcbBlockMessage: 0x200 bytes of the display context */
+    PCBMSG_HOST_SNAPSHOT = 4, /* PcbSyncSnapshot, from the host */
+    PCBMSG_SYNC_TABLE = 5,    /* PcbSyncTable */
+    PCBMSG_CARD = 6           /* CardRow: the cabinet's card */
+};
+
 /* .bss 0x805A5EC0..0x805AC290 */
 PcbBlockMessage g_pcbBlockMessage;
 PcbBroadcast g_pcbBroadcastSlot;
@@ -1204,23 +1215,23 @@ int PCBComm_SendToAllPeers(void)
         peer->primary->TryReceiveAck();
         peer->flags.byte.received = 0;
         if (g_pcbSyncReady == 1)
-            peer->primary->EnqueueMessage(5, sizeof(g_pcbSyncTable), &g_pcbSyncTable);
+            peer->primary->EnqueueMessage(PCBMSG_SYNC_TABLE, sizeof(g_pcbSyncTable), &g_pcbSyncTable);
         if (g_isCommHost == 1 && peer->hdr.bytes.head.role == g_localPcbRole) {
-            peer->primary->EnqueueMessage(1, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
-            peer->primary->EnqueueMessage(2, sizeof(g_ringBufferBase[0]), &g_ringBufferBase[0]);
-            peer->primary->EnqueueMessage(4, sizeof(g_pcbHostSnapshots[1]), &g_pcbHostSnapshots[1]);
+            peer->primary->EnqueueMessage(PCBMSG_BROADCAST, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
+            peer->primary->EnqueueMessage(PCBMSG_RACE_FRAME, sizeof(g_ringBufferBase[0]), &g_ringBufferBase[0]);
+            peer->primary->EnqueueMessage(PCBMSG_HOST_SNAPSHOT, sizeof(g_pcbHostSnapshots[1]), &g_pcbHostSnapshots[1]);
         } else {
-            peer->primary->EnqueueMessage(1, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
+            peer->primary->EnqueueMessage(PCBMSG_BROADCAST, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
         }
         if (peer->flags.byte.blocks != 0) {
             int index = peer->flags.byte.blocks - 1;
             g_pcbBlockMessage.index = index;
             memcpy(g_pcbBlockMessage.data, g_localDisplayContext + index * 0x200, 0x200);
-            peer->primary->EnqueueMessage(3, sizeof(g_pcbBlockMessage), &g_pcbBlockMessage);
-            peer->flags.byte.blocks = peer->flags.byte.blocks - 1;
+            peer->primary->EnqueueMessage(PCBMSG_DISPLAY_BLOCK, sizeof(g_pcbBlockMessage), &g_pcbBlockMessage);
+            peer->flags.byte.blocks--;
         }
         if (peer->flags.byte.cardPending != 0) {
-            peer->primary->EnqueueMessage(6, sizeof(g_pcbCardSnapshots[0]), g_pcbCardSnapshots[g_myPcbId - 1]);
+            peer->primary->EnqueueMessage(PCBMSG_CARD, sizeof(g_pcbCardSnapshots[0]), g_pcbCardSnapshots[g_myPcbId - 1]);
             peer->flags.byte.cardPending = 0;
         }
         peer->primary->PollSend();
@@ -1240,28 +1251,28 @@ static inline void PCBCheck_HandleMessages(int i)
     slot->flags.byte.received = 1;
     do {
         if (slot->secondary->PeekRxMessage(&type, &payload) != 0) {
-            if (type == 1) {
+            if (type == PCBMSG_BROADCAST) {
                 PcbBroadcast *packet = (PcbBroadcast *)payload;
                 memcpy(slot, packet, 0x2C);
                 memcpy(slot->samples[slot->writeIndex], &packet->steering, 0x28);
                 slot->writeIndex = (slot->writeIndex + 1) % 64;
             }
-            if (type == 2) {
+            if (type == PCBMSG_RACE_FRAME) {
                 memcpy(&g_ringBufferBase[g_ringWriteIdx], payload, 0xDC);
                 g_ringWriteIdx = (g_ringWriteIdx + 1) % 64;
             }
-            if (type == 3) {
+            if (type == PCBMSG_DISPLAY_BLOCK) {
                 PcbBlockMessage *packet = (PcbBlockMessage *)payload;
                 unsigned char *context = (unsigned char *)GetDisplayContext(i);
                 memcpy(context + packet->index * 0x200, packet->data, 0x200);
             }
-            if (type == 4) {
+            if (type == PCBMSG_HOST_SNAPSHOT) {
                 memcpy(&g_pcbHostSnapshots[0], payload, 0x1C);
             }
-            if (type == 5) {
+            if (type == PCBMSG_SYNC_TABLE) {
                 memcpy(&g_pcbSyncTable, payload, 0x1C);
             }
-            if (type == 6) {
+            if (type == PCBMSG_CARD) {
                 memcpy(g_pcbCardSnapshots[i], payload, 0x45);
             }
         }

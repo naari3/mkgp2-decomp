@@ -498,10 +498,9 @@ static inline void TickSlot(GridSlot *s, float rise) {
  * play is available. */
 void LandingGrid::Update() {
     if (IsCardPlayAvailable()) {
-        float rise = 0.3f;
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
-                TickSlot(&cells[i].slots[j], rise);
+                TickSlot(&cells[i].slots[j], 0.3f);
             }
             if (cells[i].visible > 0) {
                 cells[i].y -= 0.5f * LUTTrig_SinDeg(2.25f * cells[i].frame);
@@ -631,15 +630,13 @@ inline void JDCamera::UpdateJumpCamera() {
 inline void TimerDisplay::UpdateDigits() {
     int i;
     if (exiting == 1) {
-        float k;
 
         if (slide >= 1.0f) {
             return;
         }
-        k = -640.0f;
         slide += 0.1f;
         for (i = 0; i < 7; i++) {
-            SpriteHandle_SetPos(digits[i], k * slide + g_jumpDistanceHudPos[i * 2],
+            SpriteHandle_SetPos(digits[i], -640.0f * slide + g_jumpDistanceHudPos[i * 2],
                                 g_jumpDistanceHudPos[i * 2 + 1]);
         }
     }
@@ -673,7 +670,6 @@ inline void TimerDisplay::UpdateDigits() {
  * during a hop. After the end: the result and coins are shown and saved, and
  * the mode returns the next scene once the result overlay is done (-2 until then). */
 int clCGameDN::Update() {
-    int i;
     Vec eye, interest;
 
     if (ready == 0) {
@@ -696,9 +692,9 @@ int clCGameDN::Update() {
     VfxSlotMgr_Update(eye, interest);
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && state < STATE_FLIGHT && g_raceTimeRemaining >= 0.0f) {
         if (gauge->running == 0) {
-            g_raceTimeRemaining = g_raceTimeRemaining - 0.016666668f;
+            g_raceTimeRemaining -= 0.016666668f;
         } else {
-            g_raceTimeRemaining = g_raceTimeRemaining - 0.016666668f * gauge->step;
+            g_raceTimeRemaining -= 0.016666668f * gauge->step;
         }
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;

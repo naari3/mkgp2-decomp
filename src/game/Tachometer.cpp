@@ -294,11 +294,10 @@ void Tach_PlaceFrame() {
  * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
 /* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
 float Tach_GetDigitSpeed() {
-    float half = 0.5f;
     if (g_tachUnit == 1) {
-        return g_tachometer_displaySpeed * half;
+        return g_tachometer_displaySpeed / 2.0f;
     }
-    return g_tachometer_displaySpeed / 1.6f * half;
+    return g_tachometer_displaySpeed / 1.6f / 2.0f;
 }
 
 int Tachometer_SetCoinCount(int count) { /* 0x800AB1BC size:0x64 */

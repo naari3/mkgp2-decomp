@@ -69,7 +69,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     x = px;
     y = py;
     z = pz;
-    holdFrames = 0;
+    SetCountdownHoldFrames(0);
 }
 
 /*
@@ -103,12 +103,8 @@ unsigned char LakituStart::UpdateCountdown() {
     if (this->frame >= g_lakituStartEndFrame) {
         return 0;
     }
-    if (this->holdFrames > 0) {
-        int hold = this->holdFrames;
-        this->holdFrames = hold - 1;
-        if (hold > 0) {
-            return 1;
-        }
+    if (this->holdFrames > 0 && this->holdFrames-- > 0) {
+        return 1;
     }
     g_lakituDropStarted = 1;
     clCamera *cam = GetCourseScene3D();

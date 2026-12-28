@@ -20,7 +20,7 @@ struct KPPlayerKart {
     /* 0x00C */ struct clNormal3D *hand;    /* chara->hand, blended onto body */
     /* 0x010 */ struct clNormal3D *effect;  /* chara->effect */
     /* 0x014 */ struct clNormal3D *parts[49]; /* chara->parts: the animations, indexed by a KartAnimId */
-    /* 0x0D8 */ int unkD8;                  /* 0 at Clear */
+    /* 0x0D8 */ int unkD8;                  /* 0 at Clear; nothing reads it */
     /* 0x0DC */ Vec vel;
     /* 0x0E8 */ int characterId;
     /* 0x0EC */ int animCur;                /* KartAnimId the request blends from */

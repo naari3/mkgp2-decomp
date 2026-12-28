@@ -386,17 +386,7 @@ int clEffectSteering::InitForVibrate_Untimed(float duration, float value) {
 
 /* A constant heavy wheel (damper value), with force out. */
 int clEffectSteering::InitForViscosity_Uniform(float duration, float value, float out) {
-    clActionViscosity *input;
-    if (!InitStandard(ESINPUT_VISCOSITY, duration)) {
-        return 0;
-    }
-    input = this->viscosity.p;
-    input->value = value;
-    input->hi = value;
-    input->lo = value;
-    input->vel = 0.0f;
-    input->out = out;
-    return 1;
+    return InitForViscosity(duration, value, value, value, 0.0f, out);
 }
 
 /* A heavy wheel (damper starting at value, kept within lo..hi), with

@@ -128,13 +128,13 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
                 self->sprite.flags &= ~2;
             }
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
                 self->sprite.flags &= ~2;
                 Item_DetachAndLaunch(self, 5.0f, 0.0f, &sub->anchor);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             default:

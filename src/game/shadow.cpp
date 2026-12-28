@@ -49,7 +49,8 @@ static inline void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char inte
 
 #include "sysdolphin/baselib/initialize.h"
 extern "C" {
-struct SRViewingRect {
+/* sysdolphin's HSD_ViewingRect (shadow.c). */
+struct HSD_ViewingRect {
     Vec origin, up_v, right_v, eye_v, eye_vn;
     float distance;
     float top, bottom, left, right;
@@ -57,23 +58,10 @@ struct SRViewingRect {
 };
 /* sysdolphin/baselib/mtx.h takes a float (*)[4] and a float *; this unit passes a void * matrix and a Vec * */
 void HSD_MtxGetTranslate(void *mtx, Vec *out);
-void HSD_ShadowInit(HSD_Shadow *shadow);
-void HSD_ShadowStartRender(HSD_Shadow *shadow);
-void HSD_ShadowEndRender(HSD_Shadow *shadow);
-void HSD_ShadowSetEyeFromLight(HSD_Shadow *shadow, HSD_LObj *lobj, float f);
-void HSD_ShadowSetViewingRect(HSD_Shadow *shadow, float top, float bottom, float left, float right);
-void HSD_ViewingRectInit(SRViewingRect *rect, Vec *position, Vec *interest, Vec *up, int perspective);
-int HSD_ViewingRectCheck(SRViewingRect *rect);
-void HSD_ViewingRectAddSphere(SRViewingRect *rect, Vec *position, float radius);
 }
 
 #include "game/types/ScopedTimer.h"
 
-
-extern "C" {
-void HSD_ShadowDeleteObject(HSD_Shadow *, HSD_JObj *); /* not in sysdolphin/baselib/shadow.h */
-void HSD_ShadowAddObject(HSD_Shadow *, HSD_JObj *); /* not in sysdolphin/baselib/shadow.h */
-}
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj) :
     m_shadow(0), m_lobj(lobj), m_width(width), m_height(height) {
@@ -145,7 +133,7 @@ void clShadow::SetLight(HSD_LObj *lobj) {
  * .sdata2 0x806D24A8), expanded into Exec, and the copy is dropped by the
  * linker because nothing calls it. */
 void clShadow::Render() {
-    SRViewingRect rect;
+    HSD_ViewingRect rect;
     Vec pos;
     Vec up;
     SRSList *node;

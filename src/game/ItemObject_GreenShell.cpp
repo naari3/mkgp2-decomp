@@ -180,7 +180,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             Item_RenderFlyingFromKart(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 self->sprite.SetMatrixSourceEnabled(0);
@@ -189,7 +189,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
                 Item_FreeAndClear(&w->setEffect);
                 Item_Finish(self);

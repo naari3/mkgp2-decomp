@@ -115,10 +115,7 @@ inline void StrPcb::ClearTransient() {
  * no force, damper or vibration), opens its UART, waits one second and
  * drains what the board sent. */
 StrPcb::StrPcb(int target) : buffer(new int) {
-    int mode = Clamp<int>(1, 0, 2);
-
-    intensityMode = mode;
-    intensityScale = g_strPcbIntensityScales[mode];
+    SetIntensityMode(1);
     positionTarget = target;
     position = 0x1FF;
     committedPosition = 0x1FF;
@@ -246,8 +243,7 @@ void StrPcb::SetVibrationLevel(u8 value) {
 /* Shake the wheel for `frames` frames, period `period`; the level is
  * stored times 127 (car.cpp also passes -1). */
 void StrPcb::StartShake(int frames, int period, float level) {
-    float scale = 127.0f;
-    shakeLevel = scale * level;
+    shakeLevel = 127.0f * level;
     shakeFrames = frames;
     shakePeriod = period;
 }
@@ -260,17 +256,16 @@ void StrPcb::StartShake(int frames, int period, float level) {
  */
 /* One pulse on the wheel: the level times 127, lasting `frames` frames. */
 void StrPcb::StartPulse(float level, int frames) {
-    float scale = 127.0f;
-    pulseLevel = scale * level;
+    pulseLevel = 127.0f * level;
     pulseFrames = frames;
 }
 
 void StrPcb::SetStatusBits(u8 bits, u8 force) {
-    if (!force && (bits & 4) && g_backupData.panel.itemButtonBlue == 0) {
-        bits &= ~4;
+    if (!force && (bits & STRPCB_LAMP_BLUE) && g_backupData.panel.itemButtonBlue == 0) {
+        bits &= ~STRPCB_LAMP_BLUE;
     }
-    if (!force && (bits & 8) && g_backupData.panel.itemButtonRed == 0) {
-        bits &= ~8;
+    if (!force && (bits & STRPCB_LAMP_RED) && g_backupData.panel.itemButtonRed == 0) {
+        bits &= ~STRPCB_LAMP_RED;
     }
     status |= bits;
 }
@@ -280,14 +275,10 @@ void StrPcb::ClearStatusBits(u8 bits) {
 }
 
 inline void StrPcb::SetNeutralCommands() {
-    dirty = 1;
-    forceLevel = 0x2D;
-    dirty = 1;
-    damperLevel = 0x14;
-    dirty = 1;
-    vibrationLevel = 0;
-    dirty = 1;
-    positionOffset = 0;
+    SetForceLevel(0x2D);
+    SetDamperLevel(0x14);
+    SetVibrationLevel(0);
+    SetPositionOffset(0);
     ClearTransient();
 }
 
@@ -357,8 +348,7 @@ int StrPcb::WaitForLinkState(int state) {
             return 0;
         }
         if (timeout-- < 0) {
-            stickyError = 1;
-            linkState = 4;
+            SetCommError();
             return 0;
         }
     }
@@ -377,14 +367,10 @@ void StrPcb::ResetCommandsNeutral(u8 resetValues) {
 /* Zeroes force, damper, vibration and the position offset (marking them to
  * send); with resetValues 1 also fades the gain down from 1 over 60 frames. */
 void StrPcb::ResetCommandsZero(u8 resetValues) {
-    dirty = 1;
-    forceLevel = 0;
-    dirty = 1;
-    damperLevel = 0;
-    dirty = 1;
-    vibrationLevel = 0;
-    dirty = 1;
-    positionOffset = 0;
+    SetForceLevel(0);
+    SetDamperLevel(0);
+    SetVibrationLevel(0);
+    SetPositionOffset(0);
     ClearTransient();
     if (resetValues == 1) {
         gain = 1.0f;
@@ -740,8 +726,7 @@ void StrPcb::StateTick() {
     AmJvs_GetErrorStats(node, &chanStatus);
     if (AmJvs_SetGpOut(node, 1, &status) != 0 || chanStatus.errorCount >= 10) {
         commError = 1;
-        stickyError = 1;
-        linkState = 4;
+        SetCommError();
         g_strPcbRespBuf[0] = 'E';
         g_strPcbRespBuf[1] = '2';
         g_strPcbRespBuf[2] = '0';

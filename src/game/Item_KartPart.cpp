@@ -230,14 +230,14 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->anchor);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
                 self->sprite.alpha = 0.0f;
                 Item_SetState(self, ITEM_STATE_DONE);
@@ -361,7 +361,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
         self->velocity.y += -0.1f;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - w->u18.groundY);
+        self->position.y += (gy - w->u18.groundY);
         w->u18.groundY = gy;
     }
     Item_EaseScale(self, 2.0f);

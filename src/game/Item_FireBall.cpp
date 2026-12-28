@@ -208,7 +208,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, 1);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 self->sprite.SetMatrixSourceEnabled(0);
@@ -216,7 +216,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
                 break;
             default:

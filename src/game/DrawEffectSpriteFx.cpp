@@ -5,6 +5,7 @@
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
 #include "game/types/Matrix44.h"
+#include "game/types/RaceContextSlot.h"
 #include "game/types/math_fns.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
@@ -580,7 +581,7 @@ void MagnetRing_Update(DrawEffect *self) {
         self->ring.masterPhase = 0.0f;
         self->slot.draw = (void (*)(VfxSlot *))MagnetRing_DrawCb;
         self->slot.drawArg = self;
-        self->state = self->state + 1;
+        self->state++;
     }
     if (self->finished != 0) {
         self->ring.slotA->Free();
@@ -614,7 +615,7 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
         while (30.0f < self->ring.phaseSin) {
             self->ring.phaseSin -= 30.0f;
         }
-        self->ring.phaseSin = self->ring.phaseSin / 30.0f;
+        self->ring.phaseSin /= 30.0f;
         self->ring.phaseSin = sinf(6.283184f * self->ring.phaseSin);
 
         {
@@ -625,7 +626,7 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
                 while (45.0f < self->ring.phases[i]) {
                     self->ring.phases[i] -= 45.0f;
                 }
-                self->ring.phases[i] = self->ring.phases[i] / 45.0f;
+                self->ring.phases[i] /= 45.0f;
                 self->ring.phases[i] = 1.5f * (1.0f - self->ring.phases[i]);
             }
         }
@@ -702,11 +703,11 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver) {
         int slot = driver->slot;
         if (g_gameMode == GAMEMODE_GP) {
             if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
-                slot != 6) {
+                slot != RACESLOT_CPU_KART) {
                 ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 ids[1] = lines[slot];
             }
-        } else if (g_gameMode == GAMEMODE_VS && slot != 6 &&
+        } else if (g_gameMode == GAMEMODE_VS && slot != RACESLOT_CPU_KART &&
                    PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
             ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
             ids[1] = lines[slot];
@@ -1105,11 +1106,10 @@ void OjamaScreen_Render(ItemObject *self) {
                     pts[k].y += 0.47f;
                 }
             } else {
-                float s = 1.4f;
                 for (k = 0; k < 4; k++) {
                     Vec *p = &pts[k];
-                    p->x *= s;
-                    p->y *= s;
+                    p->x *= 1.4f;
+                    p->y *= 1.4f;
                     p->y -= 1.32f;
                 }
             }
@@ -1419,11 +1419,10 @@ void PompInkDrip_Render(void *arg) {
         sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
         w = self->work.animations[1]->GetTotalValue();
-        {
-            float k = 0.04f;
-            scaleX = sx * k;
-            scaleY = sy * k;
-        }
+        sx *= 0.04f;
+        sy *= 0.04f;
+        scaleX = sx;
+        scaleY = sy;
         w *= self->work.fade.level;
         wrap->SetColor(1.0f, 1.0f, 1.0f, w);
         for (i = 0; i < 2; i++) {
@@ -1776,9 +1775,8 @@ extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
     }
 }
 
-/* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades
- * of the whole screen to black over 22 frames. */
-extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
+/* Fades the whole screen to black over 22 frames, then frees the effect. */
+static inline void FadeToBlack(DrawEffect *p) {
     switch (p->state) {
     case DRAWEFFECT_STATE_SETUP: {
         ResCtrl r;
@@ -1801,50 +1799,20 @@ extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
         SpriteHandle_Destroy(p->work.handle[0]);
         p->Free();
     } else {
-        float step, limit, alpha;
-        alpha = p->work.fade.level;
-        step = 0.05f;
-        limit = 1.0f;
-        p->work.fade.level = alpha + step;
-        if (limit < p->work.fade.level)
-            p->work.fade.level = limit;
+        p->work.fade.level += 0.05f;
+        if (1.0f < p->work.fade.level) {
+            p->work.fade.level = 1.0f;
+        }
         SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
         SpriteHandle_RecomputeCull(p->work.handle[0]);
     }
 }
 
-/* The same as DrawEffect_FadeToBlackA_Tick. */
+/* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades. */
+extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
+    FadeToBlack(p);
+}
+
 extern "C" void DrawEffect_FadeToBlackB_Tick(DrawEffect *p) {
-    switch (p->state) {
-    case DRAWEFFECT_STATE_SETUP: {
-        ResCtrl r;
-        r.Clear();
-        r.mode = RESCTRL_TEV_COLOR;
-        r.Show(320.0f, 240.0f, 1.0f);
-        r.SetSize(640.0f, 480.0f);
-        r.SetColor(0);
-        p->work.handle[0] = r.CreateHandle(0);
-        p->work.fade.level = 0.0f;
-        p->work.timers[0] = 22;
-        ++p->state;
-        break;
-    }
-    case DRAWEFFECT_STATE_RUN: break;
-    }
-    if (p->work.timers[0])
-        --p->work.timers[0];
-    if (p->work.timers[0] == 0) {
-        SpriteHandle_Destroy(p->work.handle[0]);
-        p->Free();
-    } else {
-        float step, limit, alpha;
-        alpha = p->work.fade.level;
-        step = 0.05f;
-        limit = 1.0f;
-        p->work.fade.level = alpha + step;
-        if (limit < p->work.fade.level)
-            p->work.fade.level = limit;
-        SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
-        SpriteHandle_RecomputeCull(p->work.handle[0]);
-    }
+    FadeToBlack(p);
 }

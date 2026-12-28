@@ -39,7 +39,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     }
     Item_HideInFirstPerson(self, w->driver);
     if (w->launch) {
-        if (w->launch == 1) {
+        if (w->launch == ITEM_LAUNCH_RELEASE) {
             for (i = 0; i < 3; i++) {
                 o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
                 if (o) {

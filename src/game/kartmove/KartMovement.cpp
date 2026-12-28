@@ -548,7 +548,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     this->previous.Set(this->orientation);
     float offset = 0.0f;
     offset *= 0.25f;
-    this->previous.m[3][1] = this->previous.m[3][1] - offset;
+    this->previous.m[3][1] -= offset;
     /* The support point follows the car over the ground plane through it. */
     {
         Vec3c delta(this->posXYZ.x, this->posXYZ.y, this->posXYZ.z);
@@ -682,16 +682,14 @@ void KartMovement::UpdateGroundContact() {
         if (this->airborne == 0) {
             float traction = Terrain_GetTractionFactor(this->terrainR);
             float tractionB = Terrain_GetTractionFactor(this->terrainL);
-            tractionB = tractionB + traction;
+            tractionB += traction;
             traction = 0.5f * tractionB;
             float slip = Terrain_GetSlipFactor(this->terrainR);
             float slipB = Terrain_GetSlipFactor(this->terrainL);
-            slipB = slipB + slip;
+            slipB += slip;
             this->mueScale = 0.5f * slipB;
             if (this->spdScale > traction) {
-                this->velocity.x *= 0.7f;
-                this->velocity.y *= 0.7f;
-                this->velocity.z *= 0.7f;
+                this->velocity.Scale(0.7f);
             }
             this->spdScale = traction;
         }
@@ -714,9 +712,7 @@ void KartMovement::UpdateGroundContact() {
                     } else {
                         contact = 1;
                         if (n.y > 0.0f) {
-                            this->groundNormal.x += n.x;
-                            this->groundNormal.y += n.y;
-                            this->groundNormal.z += n.z;
+                            this->groundNormal.Add(n);
                         }
                     }
                 } else { compression = 0.0f; contact = 1; }
@@ -879,7 +875,6 @@ void KartMovement::CollisionUpdate() {
             if (corner < 2) {
                 Saturate<float>(PlainDot(forward, hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * this->steerTurn;
-                float c, s;
                 double angle = 0.017453292519943295 * yawChange;
                 this->yaw += yawChange;
                 Matrix44 identity;

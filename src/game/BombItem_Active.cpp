@@ -130,10 +130,10 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
             Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
                 break;
             }

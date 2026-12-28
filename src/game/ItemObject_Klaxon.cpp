@@ -89,13 +89,13 @@ void ItemObject_Tick_Klaxon(ItemObject *self) {
             self->sprite.alpha = 1.0f;
         }
         break;
-    case 1:
+    case ITEM_LAUNCH_RELEASE:
         if (Item_FadeStep(self, 0.02f)) {
             Item_Dispose(self);
             return;
         }
         break;
-    case 2:
+    case ITEM_LAUNCH_DISCARD:
         Item_Dispose(self);
         return;
     }

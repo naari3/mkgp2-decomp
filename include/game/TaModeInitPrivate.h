@@ -118,7 +118,7 @@ extern void *g_taGhostFileData;
 extern struct TaGhostFrame *g_taGhostCursor;
 extern HSD_LObj *g_taShadowLight;
 extern unsigned long g_taGhostFrameCount;
-extern ItemSelectChildSprite *g_taSound;
+extern ItemSelectChildSprite *g_taItemIcon;
 extern float g_taFinishTime;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 }

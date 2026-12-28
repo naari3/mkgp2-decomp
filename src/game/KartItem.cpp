@@ -406,13 +406,13 @@ void KartDriver::Init()
     noItems = 0;
     noItemsClearPending = 0;
     effectPhase = 0;
-    goalReached = 0;
+    SetGoalReached(0);
     currentISESlot = -1;
     currentItemId = -1;
     throwBack = 0;
     itemKind = ITEMTARGET_NONE;
     finished = 0;
-    participantIndex = -1;
+    SetParticipantIndex(-1);
     lap = 0x3E7;
     rankFixed = 0;
     rank = 0;
@@ -433,7 +433,7 @@ void KartDriver::Init()
     targetPicker = 0;
     itemStats = 0;
     playerName[0] = 0;
-    rankIcon = -1;
+    SetRankIcon(-1);
     fAllDisp = 0;
     mslDisp = 0;
     itemSelect = 0;
@@ -859,15 +859,9 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             if ((this->turnBlend -= 0.045f) < 0.0f) this->turnBlend = 0.0f;
         }
     } else if (this->smoothSteering < 0.0f) {
-        float limit = -1.0f;
-        float value = this->turnBlend - 0.045f;
-        this->turnBlend = value;
-        if (value < limit) this->turnBlend = -1.0f;
+        if ((this->turnBlend -= 0.045f) < -1.0f) this->turnBlend = -1.0f;
     } else {
-        float step = 0.045f;
-        float value = this->turnBlend + step;
-        this->turnBlend = value;
-        if (value > 1.0f) this->turnBlend = 1.0f;
+        if ((this->turnBlend += 0.045f) > 1.0f) this->turnBlend = 1.0f;
     }
     neutralFrame = 30.0f * (2.0f - (1.0f + this->turnBlend));
     if (!this->freezeAnim) {
@@ -996,9 +990,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     } else {
                         this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
                     };
-                    float value = this->turnTransition - 0.1f;
-                    this->turnTransition = value;
-                    if (value <= 0.0f) {
+                    if ((this->turnTransition -= 0.1f) <= 0.0f) {
                         this->turnTransition = 0.0f;
                         this->turnBank = KARTANIM_HANDLE;
                     }
@@ -2282,7 +2274,7 @@ int KartDriver::TickHonooNoMoto() {
         this->itemResult--;
     }
     if (this->effectPhase == 1 && this->animFrame >= 85.0f) {
-        this->seSlots[this->currentISESlot]->SetItemLaunch(1);
+        this->seSlots[this->currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
         this->effectPhase = 2;
         ClearCurrentItem(this);
         SoundMgr_Stop(se);
@@ -2307,7 +2299,7 @@ int KartDriver::TickConga() {
         this->itemResult--;
     }
     if (this->effectPhase == 1 && this->animFrame >= 200.0f) {
-        this->seSlots[this->currentISESlot]->SetItemLaunch(1);
+        this->seSlots[this->currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
         this->effectPhase = 2;
         ClearCurrentItem(this);
     }
@@ -2331,7 +2323,7 @@ int KartDriver::TickHammerAttack() {
         this->animFrame = 20.0f * scale + this->dt;
         this->seSlots[this->currentISESlot]->StopEffect(0, 1);
     }
-    this->stageTimer = this->stageTimer + this->dt;
+    this->stageTimer += this->dt;
     if (this->stageTimer >= 13.0f && this->stageArmed == 1) {
         this->stageArmed = 0;
         if (this->currentItemId == ITEM_PIKOPIKO_HAMMER || this->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
@@ -2356,7 +2348,7 @@ int KartDriver::TickHammerAttack() {
 /* The rest of a stage: at frame `hit` one use is spent (the last one ends the
  * item), at `rearm` the next stage starts. */
 inline void KartDriver::TickStage(float hit, float rearm) {
-    this->stageTimer = this->stageTimer + this->dt;
+    this->stageTimer += this->dt;
     if (this->stageTimer >= hit && this->stageArmed == 1) {
         this->stageArmed = 0;
         if (this->itemResult > 0 && --this->itemResult == 0) {
@@ -2374,7 +2366,7 @@ inline void KartDriver::TickStage(float hit, float rearm) {
  * waits out the wind-up, then runs the stage timer like TickBeroAttack. */
 int KartDriver::TickBiyoyonPunch() {
     if (this->animFrame < 10.0f) {
-        this->animFrame = this->animFrame + this->dt;
+        this->animFrame += this->dt;
         if (this->animFrame >= 10.0f) {
             this->stageTimer = 0.0f;
         }

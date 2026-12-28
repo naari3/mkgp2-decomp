@@ -276,7 +276,7 @@ extern "C" int NokoNoko_CountDefeated(void) {
     count = 0;
     for (p = g_nokonokoHead; p != 0; p = p->next) {
         if (p->state >= NOKO_KNOCKED) {
-            count = count + 1;
+            count++;
         }
     }
     return count;
@@ -485,7 +485,6 @@ void NokoNoko::Update() {
     Vec fwd;
     Vec normal;
     float h;
-    float f;
     float x0, y0, z0;
     NokoNoko *n;
     int i;
@@ -500,9 +499,8 @@ void NokoNoko::Update() {
         if (this->yaw < 0.0f) {
             this->yaw += 6.283184f;
         }
-        f = this->yaw;
-        if (f >= 6.283184f) {
-            this->yaw = f - 6.283184f;
+        if (this->yaw >= 6.283184f) {
+            this->yaw -= 6.283184f;
         }
         this->pos.x += g_nokoNokoSpeedScale * (this->speed * LookupSin(this->yaw));
         this->pos.y -= 1.0f;
@@ -510,8 +508,7 @@ void NokoNoko::Update() {
         if (this->timer > 0) {
             this->timer--;
         }
-        f = (this->frame += 1.0f);
-        if (f >= 60.0f) {
+        if ((this->frame += 1.0f) >= 60.0f) {
             this->frame = 0.0f;
         }
         if (this->timer == 0 && this->kindTable >= 0) {
@@ -561,8 +558,7 @@ void NokoNoko::Update() {
         this->pos.x -= 2.0f * LookupSin(this->yaw);
         this->pos.y += 1.5f - 0.05f * this->frame;
         this->pos.z -= 2.0f * LookupCos(this->yaw);
-        f = (this->frame += 1.0f);
-        if (f >= 60.0f) {
+        if ((this->frame += 1.0f) >= 60.0f) {
             this->state = NOKO_GONE;
             this->model = NOKO_MODEL_NONE;
         }

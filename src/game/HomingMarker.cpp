@@ -471,7 +471,7 @@ static inline float Pulse(float v) {
     if (v >= 5.0f) {
         v = 1.0f - (v - 5.0f) / 5.0f;
     } else {
-        v = v / 5.0f;
+        v /= 5.0f;
     }
     return v;
 }
@@ -526,7 +526,7 @@ void HomingReticle::Update() {
             if (t >= 5.0f) {
                 t = 1.0f - (t - 5.0f) / 5.0f;
             } else {
-                t = t / 5.0f;
+                t /= 5.0f;
             }
             subs[0].Set(32.0f, 0.0f, kColorCyan, t);
             subs[1].Set(42.0f, 0.0f, kColorCyan, t);

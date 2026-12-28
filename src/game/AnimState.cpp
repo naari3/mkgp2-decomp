@@ -71,7 +71,7 @@ AnimState::AnimState(AnimEntry *entries) {
         scale[i].z = 1.0f;
         value[i] = 1.0f;
     }
-    speed = 1.0f;
+    SetSpeed(1.0f);
     Init((AnimEntry *)entries);
 }
 
@@ -92,7 +92,7 @@ void AnimState::Reset(AnimEntry *entries) {
         this->scale[i].z = 1.0f;
         this->value[i] = 1.0f;
     }
-    this->speed = 1.0f;
+    this->SetSpeed(1.0f);
     Init((AnimEntry *)entries);
 }
 

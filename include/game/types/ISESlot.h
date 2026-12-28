@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_ISESLOT_H
 #define GAME_TYPES_ISESLOT_H
 
+#include "game/types/ItemLaunch.h"
+
 struct ItemObject;
 struct KartDriver;
 struct RaceContextSlot;
@@ -24,7 +26,7 @@ struct ISESlot {
     int RequestRelease(int mode);
     unsigned char IsActive();
     int FrameUpdate();
-    int SetItemLaunch(char val);
+    int SetItemLaunch(char val);  /* enum ItemLaunch */
     int Deactivate();
     int Init(struct KartDriver *owner, int kartSlot, int ownerSlot, int type);  /* kartSlot: the owner's RaceSlotType; a CPU kart aims at its race slot's target */
     void Launch();

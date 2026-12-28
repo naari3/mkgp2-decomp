@@ -102,7 +102,7 @@ void NebanebaOilItem_Update(ItemObject *self) {
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
 static inline void NebanebaOilItem_Fall(float *v, float g) {
-    *v = *v + g;
+    *v += g;
 }
 
 inline void ItemWorkCommon::DropChildren() {
@@ -151,14 +151,14 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_BuildLocalTransformFromHandJoint(1.2f, -0.26179934f, 2.0f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 sub->u00.matrixEnabled = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             }
@@ -373,10 +373,10 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         child = sub->child;
         if (child != 0) {
             if (((ItemWorkCommon *)child->work)->timers[0] != 0) {
-                ((ItemWorkCommon *)child->work)->timers[0] = ((ItemWorkCommon *)child->work)->timers[0] - 1;
+                ((ItemWorkCommon *)child->work)->timers[0]--;
             }
             Vec3_Copy(&sub->child->position, &self->position);
-            sub->child->position.y = sub->child->position.y - 1.2f * self->scale;
+            sub->child->position.y -= 1.2f * self->scale;
         }
         break;
     }
@@ -428,7 +428,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
-            self->position.y = self->position.y + (groundY - sub->u14.groundY);
+            self->position.y += (groundY - sub->u14.groundY);
             sub->u14.groundY = groundY;
         }
     } else {

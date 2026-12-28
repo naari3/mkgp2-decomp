@@ -300,7 +300,6 @@ clFlowCup::clFlowCup() {
 }
 
 clFlowCup::~clFlowCup() {
-    int round;
     int i;
     int j;
 
@@ -588,23 +587,23 @@ int clFlowCup::Update() {
         {
             float x = 322.0f + base;
 
-            this->switchBack->x = x;
-            this->switchTitle->x = x;
+            this->switchBack->SetX(x);
+            this->switchTitle->SetX(x);
         }
         if (this->timer >= 10) {
-            this->switchCaption->x = 640.0f * ((float)(this->timer - 10) / 10.0f) + (-666.0f);
+            this->switchCaption->SetX(640.0f * ((float)(this->timer - 10) / 10.0f) + (-666.0f));
         } else {
-            this->switchCaption->x = -666.0f;
+            this->switchCaption->SetX(-666.0f);
         }
         break;
     }
     }
     if (this->pageCaption != 0) {
-        this->pageCaption->x = -26.0f + this->frameSlideX;
+        this->pageCaption->SetX(-26.0f + this->frameSlideX);
         this->pageCaption->AdvanceAnim(0.0165f);
     }
     if (this->pageTitle != 0) {
-        this->pageTitle->x = 320.0f + this->cupSlideX;
+        this->pageTitle->SetX(320.0f + this->cupSlideX);
         this->pageTitle->AdvanceAnim(0.0165f);
     }
     if (this->pageBack != 0) {

@@ -247,7 +247,7 @@ void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec 
     float m[4][4];
     Vec t;
 
-    scale = scale / driver->GetItemSizeFactor();
+    scale /= driver->GetItemSizeFactor();
     driver->GetJointMatrixTransposed(12, joint);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(euler.y, m, m);

@@ -867,7 +867,7 @@ void ItemWnd::Open() {
     case OPEN_GROW: {
         float f = timer / 15.0f;
         float c = 1.0f - cosf(0.017453292f * (90.0f * f));
-        c = c * c;
+        c *= c;
         spr[0]->scaleX = c;
         spr[0]->scaleY = c;
         spr[0]->alpha = f * f;
@@ -1174,7 +1174,7 @@ void ItemWnd::ShowKart() {
         float s = 1.0f;
         float f = timer / 15.0f;
         if (entry->type == MILESTONE_KART_TUNE) {
-            s = s - 0.4f * f;
+            s -= 0.4f * f;
         }
         if (kartModel != 0) {
             kartModel->SetColor(s, s, s, 1.0f);
@@ -1197,8 +1197,7 @@ void ItemWnd::ShowKart() {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
-        label.SetColor(c);
-        SetTextAlpha(c);
+        SetItemLabels(c);
         if (kartModel != 0) {
             if (entry->type == MILESTONE_KART_TUNE) {
                 kartModel->SetColor(0.6f, 0.6f, 0.6f, f);
@@ -1246,8 +1245,7 @@ void ItemWnd::ShowViewUnlock() {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
-        label.SetColor(c);
-        SetTextAlpha(c);
+        SetItemLabels(c);
         if (timer >= 15) {
             label.SetColor(0xFFFFFFFF);
             spr[2]->alpha = 1.0f;
@@ -1266,8 +1264,7 @@ void ItemWnd::ShowViewUnlock() {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
-        label.SetColor(c);
-        SetTextAlpha(c);
+        SetItemLabels(c);
         if (timer >= 10) {
             state = STATE_CLOSE;
             sub = 0;

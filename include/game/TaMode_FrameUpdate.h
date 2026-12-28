@@ -6,7 +6,7 @@
 extern "C" {
 struct ItemSelectChildSprite;
 extern unsigned char g_taFirstFrameDone;
-extern struct ItemSelectChildSprite *g_taSound;
+extern struct ItemSelectChildSprite *g_taItemIcon;
 extern class clCarObject *g_taGhostCar;
 }
 

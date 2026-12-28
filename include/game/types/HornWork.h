@@ -16,7 +16,7 @@ struct HornWork {
     /* 0x034 */ unsigned char pad_034[0x64];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ unsigned char pad_09C[0x4];
-    /* 0x0A0 */ signed char launch;
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     /* 0x0A1 */ unsigned char pad_0A1[0x4F];
     /* 0x0F0 */ signed char aliased;  /* hits as another kind (ItemWorkCommon) */
 };

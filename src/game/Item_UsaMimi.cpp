@@ -67,10 +67,10 @@ void Item_Tick_UsaMimi(ItemObject *self) {
                 Item_BuildLocalTransformFromHandJoint(3.0f, 2.7925262f, 1.5f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
-                case 1:
+                case ITEM_LAUNCH_RELEASE:
                     Item_Throw(self, &sub->launch, 10.0f, 0.0f, 0);
                     break;
-                case 2:
+                case ITEM_LAUNCH_DISCARD:
                     Item_Discard(self, &sub->launch);
                     break;
                 }
@@ -287,7 +287,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
     case USAMIMI_DROP_SPIN:
         self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
+            self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;

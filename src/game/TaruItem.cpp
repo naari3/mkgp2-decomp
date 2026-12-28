@@ -144,7 +144,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 2.5f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 sub->u00.directHit = 1;
@@ -152,7 +152,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 return;
             }
@@ -228,7 +228,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             if (sub->bounces != 0) {
-                sub->bounces = sub->bounces - 1;
+                sub->bounces--;
             }
             if (sub->bounces != 0) {
                 Item_BounceOffWall(0.8f, 0.0f, self, wallResult, 0, 3);

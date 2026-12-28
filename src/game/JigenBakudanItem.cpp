@@ -33,8 +33,6 @@ struct SpriteSlot;
 void Effect_TipSparkPair_FollowItem(DrawEffect *, Vec, float, float);
 }
 
-/* Impact state of the four kinds (ITEM_JIGEN_BAKUDAN_SMALL ..
- * ITEM_MEMAI_KIN). The ground and sound positions are passed by value. */
 extern "C" {
 #include "game/KartItem.h"
 }
@@ -253,6 +251,12 @@ enum JigenStep {
     JIGEN_ON_KART = 3
 };
 
+/* Held at the hand until used; thrown, it homes in on karts for 300
+ * frames. The kart it hits carries it on its head for 900 frames: the
+ * viruses set ITEMFX_HANDLE_KIN or ITEMFX_MEMAI_KIN and ITEMFX_KIN_STUCK on
+ * it, the bombs blink faster over the last 300 frames and hit it at the
+ * end. A kart that passes it on (itemBus->nextTarget) hands it to that
+ * kart. */
 void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
@@ -287,7 +291,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             if (Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             switch (context->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 item->sprite.animated = 1;
                 context->launch = 0;
                 item->sprite.SetMatrixSourceEnabled(0);
@@ -297,7 +301,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 ++item->step;
                 item->subStep = 0;
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 context->launch = 0;
                 item->sprite.animated = 0;
                 item->state = ITEM_STATE_DONE;
@@ -551,12 +555,14 @@ static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *conte
     Vec3_Set((Vec *)&item->sprite.r, scale, scale, scale);
 }
 
+/* Impact state of the four kinds: falls (off the kart it rode, if any)
+ * spinning and fades out after 10 frames, at once on the time-out. The
+ * ground and sound positions are passed by value. */
 void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
     Vec currentTranslation;
     float groundY;
-    float decrement, lifetime;
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
@@ -578,9 +584,7 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (context->timers[1] == 0) {
-        lifetime = item->sprite.alpha;
-        decrement = 0.05f;
-        item->sprite.alpha = lifetime - decrement;
+        item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
             Item_Finish(item);
             return;
@@ -607,6 +611,9 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
     EaseToKindScale(item);
 }
 
+/* Goes off where it is and is gone: the small bomb explodes in place, the
+ * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (sound 0x87), or
+ * when aliased explodes like the small bomb and hits its kart. */
 void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->kind) {

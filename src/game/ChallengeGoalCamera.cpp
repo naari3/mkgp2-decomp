@@ -54,15 +54,7 @@ void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, clCamera *cam, float 
         }
     }
     a = self->scene;
-    if (-1.0f != a->speed) {
-        if (a->restart) {
-            a->restart = 0;
-        } else {
-            a->frame += a->speed;
-        }
-        HSD_CObjReqAnim(a->cobj, a->frame);
-        HSD_CObjAnim(a->cobj);
-    }
+    a->Tick(-1.0f);
     self->scene->GetEyePosition(&proj);
     self->scene->GetInterest(&scissor);
     PSMTXMultVec(m, &proj, &proj);

@@ -856,13 +856,13 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
         case 6:
         case 7:
         case 8:
-            g_dlistVtxSize += 1;
+            g_dlistVtxSize++;
             break;
         case 9:
             if (verts->type == 3) {
                 g_dlistVtxSize += 2;
             } else if (verts->type == 2) {
-                g_dlistVtxSize += 1;
+                g_dlistVtxSize++;
             } else {
                 DebugPrintf("GX_VA_POS\n");
                 DebugPrintf("  GX_DIRECT is not support \n");
@@ -875,7 +875,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
             if (verts->type == 3) {
                 g_dlistVtxSize += 2;
             } else {
-                g_dlistVtxSize += 1;
+                g_dlistVtxSize++;
             }
             break;
         case 13:
@@ -889,7 +889,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
             if (verts->type == 3) {
                 g_dlistVtxSize += 2;
             } else {
-                g_dlistVtxSize += 1;
+                g_dlistVtxSize++;
             }
             break;
         case 11:
@@ -897,7 +897,7 @@ void DList_SetupVtxLayout(VtxDesc *verts) {
             if (verts->type == 3) {
                 g_dlistVtxSize += 2;
             } else if (verts->type == 2) {
-                g_dlistVtxSize += 1;
+                g_dlistVtxSize++;
             } else {
                 switch (verts->format) {
                 case 0:

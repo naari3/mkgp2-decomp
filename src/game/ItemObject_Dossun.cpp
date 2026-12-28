@@ -133,14 +133,14 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             Item_BuildLocalTransformFromHandJoint(-1.0f, 2.8797927f, 1.0f, self, 1);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->buildMtx = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 Item_NextStep(self); /* DOSSUN_RISE */
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
                 break;
             }

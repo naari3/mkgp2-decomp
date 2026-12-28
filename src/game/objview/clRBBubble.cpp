@@ -183,8 +183,7 @@ inline void clRBBubble::UpdateParticles() {
             p->alpha = 1.0f - (p->age - start) / (fadeEnd[p->type] - start);
         }
         {
-            float age = (p->age += 1.0f);
-            if (age >= fadeEnd[p->type]) {
+            if ((p->age += 1.0f) >= fadeEnd[p->type]) {
                 p->type = BUBBLE_FREE;
             }
         }

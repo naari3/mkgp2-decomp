@@ -172,8 +172,8 @@ void clWCBlossom::Update() {
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
             p->position.x = p->sway * LUT_Sin12Bit(p->phase) + p->position.x;
             p->position.z = p->sway * LUT_CosineDeg(p->phase) + p->position.z;
-            p->phase = p->phase + p->phaseStep;
-            p->age = p->age + p->ageStep;
+            p->phase += p->phaseStep;
+            p->age += p->ageStep;
             if (p->age < 30.0f) {
                 p->alpha = Saturate<float>(0.03f * p->age, 0.0f, 1.0f);
             } else {

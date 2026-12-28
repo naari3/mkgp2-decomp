@@ -134,7 +134,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f, 1.0f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 self->sprite.SetMatrixSourceEnabled(0);
@@ -143,7 +143,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 sub->launch = 0;
                 Item_FreeAndClear(&sub->child);
                 Item_Finish(self);
@@ -263,7 +263,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static inline void DokuKinokoItem_Fall(float *v, float g) {
-    *v = *v + g;
+    *v += g;
 }
 
 /* Hit by an item, against a wall, off the course or out of time: falls
@@ -297,7 +297,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         DokuKinokoItem_Fall(&self->velocity.y, -0.1f);
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
-        self->position.y = self->position.y + (groundY - sub->u14.groundY);
+        self->position.y += (groundY - sub->u14.groundY);
         sub->u14.groundY = groundY;
     }
     switch (self->mode) {

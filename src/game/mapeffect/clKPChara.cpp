@@ -131,7 +131,6 @@ inline void clKPCharaData_NokoPata::Update() {
     unsigned char near = 0;
     int i;
     Vec v;
-    float nt;
     for (i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
@@ -151,15 +150,13 @@ inline void clKPCharaData_NokoPata::Update() {
             state = STATE_NOTICE;
             frame = 41.0f;
         } else {
-            nt = (frame += 1.0f);
-            if (nt > 40.0f) {
+            if ((frame += 1.0f) > 40.0f) {
                 frame = 0.0f;
             }
         }
         break;
     case STATE_NOTICE:
-        nt = (frame += 1.0f);
-        if (nt > 59.0f) {
+        if ((frame += 1.0f) > 59.0f) {
             state = STATE_WATCH;
             frame = 60.0f;
         }
@@ -169,15 +166,13 @@ inline void clKPCharaData_NokoPata::Update() {
             state = STATE_RETURN;
             frame = 101.0f;
         } else {
-            nt = (frame += 1.0f);
-            if (nt > 100.0f) {
+            if ((frame += 1.0f) > 100.0f) {
                 frame = 60.0f;
             }
         }
         break;
     case STATE_RETURN:
-        nt = (frame += 1.0f);
-        if (nt > 120.0f) {
+        if ((frame += 1.0f) > 120.0f) {
             state = STATE_IDLE;
             frame = 0.0f;
         }
@@ -190,8 +185,7 @@ inline void clKPCharaData_NokoPata::Update() {
 }
 
 inline void clKPCharaData_MKoopa::Update() {
-    float t = (frame += 1.0f);
-    if (t > 59.0f) {
+    if ((frame += 1.0f) > 59.0f) {
         frame = 0.0f;
     }
 }
@@ -267,7 +261,7 @@ void clKPChara::Draw() {
         Vec pos;
 
         pos = d->position;
-        pos.y = pos.y + sKinds[d->kind].height;
+        pos.y += sKinds[d->kind].height;
         if (Cull_SphereVisible(&pos, sKinds[d->kind].radius)) {
             models[d->kind]->SetAnimFrame(node->frame);
             models[d->kind]->Exec();

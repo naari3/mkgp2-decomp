@@ -402,9 +402,8 @@ static inline CourseLayout *PeerCourse(const PcbLinkSlot *slot, int *out) {
 }
 
 static inline float ShowPeerIcon(CourseIcon &icon, const CourseLayout &row, float x) {
-    float alpha = 1.0f;
-    icon.ctrl.Show(x + iconOffsets[icon.index][0], row.y + iconOffsets[icon.index][1], alpha);
-    return alpha;
+    icon.ctrl.Show(x + iconOffsets[icon.index][0], row.y + iconOffsets[icon.index][1], 1.0f);
+    return 1.0f;
 }
 void UpdateRemoteIcons(clFlowCourse *self, float &pageX);
 

@@ -125,7 +125,7 @@ void cLNormal3DWrap_Slot::SetScale(float x, float y, float z) {
 void cLNormal3DWrap_Slot::SetRotation(float x, float y, float z) {
     rot[0] = x;
     rot[1] = y;
-    rot[2] = z;
+    SetRotationZ(z);
 }
 
 void cLNormal3DWrap_Slot::SetRotationZ(float z) {
@@ -181,7 +181,7 @@ void cLNormal3DWrap_Slot::SetMatrixSource(float (*src)[4]) {
 }
 
 void cLNormal3DWrap_Slot::ClearMatrixSource() {
-    matrixSource = 0;
+    SetMatrixSource(0);
 }
 
 void cLNormal3DWrap_Slot::SetAnimFrame(float frame) {

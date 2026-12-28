@@ -58,7 +58,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     }
     Fall(self);
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
-        self->position.y = self->position.y + (groundY - work->u14.groundY);
+        self->position.y += (groundY - work->u14.groundY);
         work->u14.groundY = groundY;
     }
     switch (self->mode) {
@@ -157,7 +157,6 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     Vec *p;
     int i;
     float ang;
-    float mag;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -175,13 +174,13 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             Item_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
             Item_HideInFirstPerson(self, work->driver);
             switch (work->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 work->launch = 0;
                 Item_DetachAndLaunch(self, 5.0f, 0.0f, &work->anchor);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 work->launch = 0;
                 Item_Finish(self);
                 break;
@@ -339,11 +338,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
-            {
-                float damp = 0.2f;
-                self->velocity.x = self->velocity.x * damp;
-                self->velocity.z = self->velocity.z * damp;
-            }
+            self->velocity.x *= 0.2f;
+            self->velocity.z *= 0.2f;
             self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -403,13 +399,11 @@ static float TipForward(float x) {
 }
 
 static void Fall(ItemObject *self) {
-    float gravity = -0.2f;
-
-    self->velocity.y = self->velocity.y + gravity;
+    self->velocity.y += -0.2f;
 }
 
 static void FadeAlpha(ItemObject *self) {
-    self->sprite.alpha = self->sprite.alpha - 0.05f;
+    self->sprite.alpha -= 0.05f;
 }
 
 /* The launch tick's tether and fade-out blocks. Plain static functions

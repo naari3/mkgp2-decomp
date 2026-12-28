@@ -217,8 +217,7 @@ static inline int CharacterOrder(int id) {
     return 0;
 }
 static inline float SlideX(int offset, float x) {
-    float k = 0.125f;
-    float slide = 640.0f * (offset * k);
+    float slide = 640.0f * (offset / 8.0f);
     return slide + x;
 }
 static inline void SetSpriteAlpha(int sprite, unsigned char alpha) {
@@ -1213,7 +1212,7 @@ int clFlowItem::Update() {
         }
         break;
     }
-    this->frameCounter = this->frameCounter + 1;
+    this->frameCounter++;
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
             this->bgSpr[i]->sprite->AdvanceAnim(0.0165f);
@@ -1227,7 +1226,7 @@ int clFlowItem::Update() {
         this->itemGrid->Update();
     }
     if (this->timeLeft > 0.0f) {
-        this->timeLeft = this->timeLeft - 0.016666668f;
+        this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = -1.0f;
         }

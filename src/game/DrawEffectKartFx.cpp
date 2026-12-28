@@ -256,40 +256,6 @@ extern void DrawEffect_Cb_SmokePiece_Spawner(DrawEffect *effect);
 typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
 
 
-/* The character of a kart that drives its character's own kart (KART_ORIGINAL
- * or later; not in a challenge cup), whose shield looks like that kart's;
- * -1 otherwise. */
-static inline int ShieldCharacter(KartDriver *kart) {
-    int c;
-    if (!kart) return -1;
-    if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
-    if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < KART_ORIGINAL) return -1;
-    } else {
-        if (g_kartVariant < KART_ORIGINAL) return -1;
-        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
-    }
-    c=kart->chara;
-    if (c<0 || c>=15) return -1;
-    return c;
-}
-
-/* The same test, for the character's own flame. */
-static inline int CharacterIndex(KartDriver *kart) {
-    int index;
-    if (!kart) return -1;
-    if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
-    if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < KART_ORIGINAL) return -1;
-    } else {
-        if (g_kartVariant < KART_ORIGINAL) return -1;
-        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
-    }
-    index = kart->chara;
-    if (index < 0 || index >= 15) return -1;
-    return index;
-}
-
 /* The driver's character for the per-character trail, drift spark and
  * star aura effects, or -1: only for slots 0-3 driving an original kart
  * (g_kartVariant, or in versus the PCB slot's kart class, >= KART_ORIGINAL)
@@ -2331,10 +2297,10 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
         effect->slot.SetMatrixSourceEnabled(1);
         Vec3_Copy(&effect->pos, &center);
         effect->work.ray.t = 0.0f;
-        character = CharacterIndex(effect->work.driver);
+        character = KartFx_GetCharacter(effect->work.driver);
         effect->work.ray.charScale = character < 0 ? 1.0f : g_boostRayCharScales[character];
         Vec3_Copy(&effect->work.offset, &center);
-        if (CharacterIndex(effect->work.driver) >= 0) effect->work.flags[0] = 1;
+        if (KartFx_GetCharacter(effect->work.driver) >= 0) effect->work.flags[0] = 1;
         else effect->work.flags[0] = 0;
         ++effect->state;
         break;
@@ -2559,7 +2525,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
     distance=e->scale*distance;
     Vec3_Scale(distance, &offset, &offset);
     Vec3_Add_DestFirst(&e->pos,&world,&offset);
-    character=ShieldCharacter(e->work.driver);
+    character=KartFx_GetCharacter(e->work.driver);
     factor=character<0 ? 1.0f : g_shieldCharacterScales[character];
     scale=1.3f*e->work.driver->GetFxSizeFactor();
     scale=e->work.charge.scale*scale;
@@ -3039,12 +3005,8 @@ void KartFx_ElecSparkTick(DrawEffect *effect) {
         break;
     }
     case 1: {
-        float maximum, step, current;
-        current = effect->work.scaled.grow;
-        step = 0.4f;
-        maximum = 1.0f;
-        effect->work.scaled.grow = current + step;
-        if (maximum < effect->work.scaled.grow) { effect->work.scaled.grow = maximum; ++effect->state; }
+        effect->work.scaled.grow += 0.4f;
+        if (1.0f < effect->work.scaled.grow) { effect->work.scaled.grow = 1.0f; ++effect->state; }
         break;
     }
     case 2:
@@ -3461,13 +3423,9 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
         effect->scale = 0.0f;
         ++effect->state;
     case DRAWEFFECT_STATE_RUN: {
-        float step, maximum, current;
-        current = effect->scale;
-        step = 0.1f;
-        maximum = 1.0f;
-        effect->scale = current + step;
-        if (maximum < effect->scale) {
-            effect->scale = maximum;
+        effect->scale += 0.1f;
+        if (1.0f < effect->scale) {
+            effect->scale = 1.0f;
             ++effect->state;
         }
         break;
@@ -3511,14 +3469,10 @@ void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     }
     {
         Vec transformed;
-        float step, maximum, current;
         Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, effect->pos);
         effect->slot.SetPositionFromVec(transformed);
-        current = effect->scale;
-        step = 0.1f;
-        maximum = 1.0f;
-        effect->scale = current + step;
-        if (maximum < effect->scale) effect->scale = maximum;
+        effect->scale += 0.1f;
+        if (1.0f < effect->scale) effect->scale = 1.0f;
     }
     effect->slot.SetScaleUniform(3.0f * effect->scale);
     if (effect->work.driver->effectsEnabled == 0) effect->slot.visible = 0;
@@ -3954,7 +3908,7 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
         Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
-        self->work.offset.z = self->work.offset.z - 3.0f;
+        self->work.offset.z -= 3.0f;
         self->state++;
         break;
     case DRAWEFFECT_STATE_RUN:

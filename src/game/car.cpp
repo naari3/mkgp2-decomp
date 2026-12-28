@@ -614,9 +614,7 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
     float limit;
     float progress;
 
-    mv->velocity.x = mv->velocity.x * s;
-    mv->velocity.y = mv->velocity.y * s;
-    mv->velocity.z = mv->velocity.z * s;
+    mv->velocity.Scale(s);
     progress = s * mv->speedCurve.progress;
     limit = mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress;
     if (progress > limit) {
@@ -740,7 +738,7 @@ inline void ItemSecondaryLane::CmuSlotTick() {
     if (itemId >= 0) {
         unsigned char expired = 0;
         int id;
-        blend = blend - 0.016666668f;
+        blend -= 0.016666668f;
         id = itemId;
         switch (id) {
         case ITEM_BANANA_TRAIN: {
@@ -859,7 +857,7 @@ inline float clCarObject::CalcMaxSpeedWithBonus() {
 
     mv = movement.p;
     max = 3.6f * mv->CalcKeySpeedFromTable();
-    max = max * (1.0f + mv->coinBonus);
+    max *= (1.0f + mv->coinBonus);
     return max;
 }
 
@@ -1410,7 +1408,6 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     float outA;
     float outB;
     float bonus;
-    float cur;
     unsigned char b;
 
     bus = this->driver->itemBus;
@@ -1425,9 +1422,8 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
                                             &this->boostBlend);
         bonus += outA;
     }
-    cur = this->coinBonusSmoothed;
-    if (cur > bonus) {
-        this->coinBonusSmoothed = cur - 0.1f;
+    if (this->coinBonusSmoothed > bonus) {
+        this->coinBonusSmoothed -= 0.1f;
         if (this->coinBonusSmoothed < bonus) {
             this->coinBonusSmoothed = bonus;
         }
@@ -1651,8 +1647,8 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         float ratio = vel.Normalize() / 220.0f;
         m.Rotate(&vel, vel);
         vel.Scale(ratio);
-        this->postFxU = this->postFxU + vel.x;
-        this->postFxV = this->postFxV - vel.y;
+        this->postFxU += vel.x;
+        this->postFxV -= vel.y;
         while (this->postFxU > 1.0f) {
             this->postFxU -= 1.0f;
         }
@@ -1726,7 +1722,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     }
     if (this->boost.p->IsActive() == 0) {
         if (this->engineVolume > 0.78f) {
-            this->engineVolume = this->engineVolume - 0.002f;
+            this->engineVolume -= 0.002f;
             if (this->engineVolume < 0.78f) {
                 this->engineVolume = 0.78f;
             }
@@ -1963,10 +1959,9 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     mv = movement.get();
     sq = mv->velocity.Length();
     if (sq > 0.0f) {
-        float k = 10.0f;
-        *ox = k * (0.016666668f * mv->velocity.x);
-        *oy = k * (0.016666668f * mv->velocity.y);
-        *oz = k * (0.016666668f * mv->velocity.z);
+        *ox = 10.0f * (0.016666668f * mv->velocity.x);
+        *oy = 10.0f * (0.016666668f * mv->velocity.y);
+        *oz = 10.0f * (0.016666668f * mv->velocity.z);
     } else {
         KartMovement *rest = movement.get();
         *ox = rest->previous.m[2][0];
@@ -2047,8 +2042,6 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     clRankLog *stats;
     unsigned char blocked;
     KartMovement *mv;
-    float spd;
-    float ref;
     int eventMode;
 
     blocked = 0;
@@ -2200,7 +2193,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         float mz = 0.5f * (rm[2][3] + mtx2.m[3][2]);
         SetVec(&ev.position, mx, my, mz);
         if (invincible == 1 && victimInvincible == 0) {
-            if (victim->slot >= 0 && victim->slot <= 3) {
+            if (victim->slot >= RACESLOT_KART_FIRST && victim->slot <= RACESLOT_KART_LAST) {
                 ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem(&ev, 0x122);
             } else {
@@ -2211,7 +2204,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             ev.kind = ITEM_HAMMER_M;
             this->ApplyIncomingItem(&ev, -1);
         } else if (heavy == 1 && victimHeavy == 0) {
-            if (victim->slot >= 0 && victim->slot <= 3) {
+            if (victim->slot >= RACESLOT_KART_FIRST && victim->slot <= RACESLOT_KART_LAST) {
                 ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem(&ev, 0x123);
             } else {

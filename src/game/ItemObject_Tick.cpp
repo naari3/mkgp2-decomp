@@ -300,7 +300,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
     self->scale =
         g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
-        self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
+        self->scale *= (1.0f + sinf(3.141592f * w->grow));
     }
     Vec3_Lerp(&lp, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
               sinf(3.141592f * w->grow));
@@ -966,7 +966,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
         Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
-        case 1:
+        case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             if (sub->fx != 0) {
@@ -981,7 +981,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             }
             Item_SetState(self, ITEM_STATE_REACT);
             break;
-        case 2:
+        case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
             if (sub->fx != 0) {
                 sub->fx->finished = 1;
@@ -1488,9 +1488,9 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
             if (c->t[i] <= t && t <= c->t[i + 1]) {
                 const ScaleCurve *key = c;
                 f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
-                sp->x = sp->x * (f * (key->x[i + 1] - key->x[i]) + key->x[i]);
-                sp->y = sp->y * (f * (key->y[i + 1] - key->y[i]) + key->y[i]);
-                sp->z = sp->z * (f * (key->z[i + 1] - key->z[i]) + key->z[i]);
+                sp->x *= (f * (key->x[i + 1] - key->x[i]) + key->x[i]);
+                sp->y *= (f * (key->y[i + 1] - key->y[i]) + key->y[i]);
+                sp->z *= (f * (key->z[i + 1] - key->z[i]) + key->z[i]);
             }
         }
         self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);
@@ -1538,7 +1538,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                 if (1.0f < self->sprite.alpha) {
                     self->sprite.alpha = 1.0f;
                 }
-                if (w->blast | (unsigned char)(w->launch == 1)) {
+                if (w->blast | (unsigned char)(w->launch == ITEM_LAUNCH_RELEASE)) {
                     if (w->sePlaying == 0) {
                         SoundMgr_PlaySE_Positional(0xBF, self->position, 0);
                         w->sePlaying = 1;
@@ -1612,7 +1612,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             break;
         }
-        if (w->launch == 2) {
+        if (w->launch == ITEM_LAUNCH_DISCARD) {
             w->launch = 0;
             if (w->sePlaying != 0) {
                 SoundMgr_StopSE_OrSpecial(0xBF, 0);

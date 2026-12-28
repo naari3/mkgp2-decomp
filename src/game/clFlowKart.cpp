@@ -116,7 +116,6 @@ short g_kartSelectCharaSprites[14] = {
 
 clFlowKart::clFlowKart() {
     Vec vector;
-    float z, initialScale;
     int character;
     SetSyncTarget(FLOW_KART);
     PreloadResource(RES_CHARA_NAME);
@@ -128,19 +127,17 @@ clFlowKart::clFlowKart() {
     drivers[1] = 0;
     scene = new clCamera("cone.dat");
     lights = new LObjList("cone.dat", 0);
-    initialScale = 20.0f;
-    z = 50.0f;
     sprites[0] = 0;
     sprites[1] = 0;
     sprites[2] = 0;
-    timeLeft = initialScale;
+    timeLeft = 20.0f;
     frame = 0;
     sprites[3] = 0;
     sprites[4] = 0;
     sprites[5] = 0;
     vector.x = 0.0f;
     vector.y = 0.0f;
-    vector.z = z;
+    vector.z = 50.0f;
     scene->SetEyePosition(&vector);
     vector.x = 0.0f;
     vector.y = 0.0f;
@@ -191,10 +188,10 @@ clFlowKart::~clFlowKart() {
 int clFlowKart::Update() {
     RumbleUpdate();
     if (pending) {
-        state += 1;
+        state++;
         pending = 0;
     }
-    frame += 1;
+    frame++;
     switch (state) {
     case STATE_OPEN:
         if (frame == 1) {

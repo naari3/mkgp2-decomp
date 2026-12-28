@@ -1130,11 +1130,12 @@ inline void TestPage::DrawStandardItems(MenuItem *items) {
 #include "game/types/clJobRunner.h"
 extern "C"{
 #include "game/TCPConn.h"
+/* triforce/amjvs.h returns unsigned char; the code here uses the whole
+ * register (no clrlwi before the test). */
 extern unsigned int AmJvs_GetBaseStatus(void);
-
-extern bool g_testModeActive;
-void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h declares it with int */
+void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h, which needs <memory>, declares it too */
 }
+#include "game/CreditMgr.h"
 #include "game/types/DisplayContext.h"
 #include "game/types/Sprite.h"
 #include "game/types/clTestMode.h"
@@ -1233,15 +1234,12 @@ clTestMode::~clTestMode()
 }
 int clTestMode::Update()
 {
-    int t;
-    t = this->clockTimer + 1;
-    this->clockTimer = t;
-    if (t >= 0x258) {
+    if (++this->clockTimer >= 0x258) {
         OperationClock_Commit();
         this->clockTimer = 0;
     }
     UI_PageDispatcher((TestPage *)this, TESTPHASE_INPUT);
-    this->blinkTimer = this->blinkTimer + 1;
+    this->blinkTimer++;
     if (this->blinkTimer > 0x32) {
         this->blinkTimer = 0;
     }
@@ -1922,9 +1920,9 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
         if (brake < 0) {
             brake = 0;
         }
-        steer = steer / 64;
-        accel = accel / 64;
-        brake = brake / 64;
+        steer /= 64;
+        accel /= 64;
+        brake /= 64;
         if (self->text != 0) {
             DrawText(self->text, 0x134, 0x48, 4, 1.0f, "RED");
             if (self->flash != 0) {
@@ -1980,8 +1978,8 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
         self->cursor = 2;
         self->itemLamp = 0;
         self->cancelLamp = 0;
-        StrPcb_GetInstance()->ClearStatusBits(4);
-        StrPcb_GetInstance()->ClearStatusBits(8);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
     }
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
@@ -1995,24 +1993,24 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
             if (self->cursor == 0) {
                 if (self->itemLamp == 0) {
                     self->itemLamp = 1;
-                    StrPcb_GetInstance()->SetStatusBits(4, 1);
+                    StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 1);
                 } else {
                     self->itemLamp = 0;
-                    StrPcb_GetInstance()->ClearStatusBits(4);
+                    StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
                 }
             }
             if (self->cursor == 1) {
                 if (self->cancelLamp == 0) {
                     self->cancelLamp = 1;
-                    StrPcb_GetInstance()->SetStatusBits(8, 1);
+                    StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 1);
                 } else {
                     self->cancelLamp = 0;
-                    StrPcb_GetInstance()->ClearStatusBits(8);
+                    StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
                 }
             }
             if (self->cursor == 2) {
-                StrPcb_GetInstance()->ClearStatusBits(4);
-                StrPcb_GetInstance()->ClearStatusBits(8);
+                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
+                StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
                 self->next = TESTPAGE_IO_TEST;
                 IoTest_Page(self, 0, 2);
             }
@@ -3773,7 +3771,7 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
                     }
                     if (endM >= 60) {
                         endM = 0;
-                        endH = endH + 1;
+                        endH++;
                     }
                     DrawText(self->text, 0x142, y, 7, 1.0f, "%2d:%02d - %2d:%02d", startH, startM, endH, endM);
                 }

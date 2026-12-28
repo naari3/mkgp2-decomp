@@ -522,7 +522,7 @@ Sci2Card::Sci2Card()
     AllocAndOpenSci2();
     m_txBuf = 0;
     m_rxBuf = 0;
-    m_retry = 8;
+    ResetRetryCount();
     delete[] m_txBuf;
     m_txBuf = new unsigned char[0x102];
     memset(m_txBuf, 0, 0x102);

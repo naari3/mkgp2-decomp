@@ -75,13 +75,13 @@ void HighBeamItem_Tick(ItemObject *self) {
             Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
             Item_HideInFirstPerson(self, self->common.driver);
             switch (self->common.launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 self->common.launch = 0;
                 self->sprite.alpha = 1.0f;
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 self->common.launch = 0;
                 Item_Finish(self);
                 break;
@@ -117,7 +117,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                 }
                 if (self->common.timers[0] == 0) {
                     if (self->common.child != 0) {
-                        self->common.child->common.launch = 1;
+                        self->common.child->common.launch = ITEM_LAUNCH_RELEASE;
                         HighBeamItem_InitOrDestroyBeam(self->common.child);
                         self->common.child = 0;
                     }

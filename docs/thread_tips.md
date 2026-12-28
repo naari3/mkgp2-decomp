@@ -15241,12 +15241,50 @@ Append of two chains {head, tail}. Left: clFlowCourse's rows (6 forms of a
 PlayRow, all longer), CreditMgr's free-slot test (8 forms), clFlowCup's round to
 cup selection (fits in Update, not in RefreshUnlocks, so it stays written out).
 
+- **A setter that calls the general setter.** G2DLoad.cpp: InitSprite is
+  SelectTexture, SetPos(320, 240, 1), SetAngle(0), SetColor(-1); both pointer
+  forms of SetRect and the texture selection call `SetRect(x, y, w, h, flipX,
+  flipY)`. The trace of a call with constants is arithmetic nobody writes:
+  `0.5f * invW` next to `(0.0f + w) - 0.5f` (the compiler folds constant plus
+  constant, not zero plus variable), or `while (angle > 2pi)` right after
+  `angle = 0.0f`. SetPos(const pointer) loading y before x is the argument
+  order of `SetPos(pos->x, pos->y, z)`.
+- **Compound assignment.** `x += k; if (1.0f < x) x = 1.0f;` replaces `cur = x;
+  step = k; x = cur + step; if ...` (keep the operand order of the test). `x *=
+  0.2f`, `x += -0.2f` and a division by a constant (`/ 8.0f`) give the operand
+  order that locals holding 0.2f or 0.125f were there for. `if ((x += k) >= y)`
+  replaces `v = x + k; x = v; if (v >= y)`; also `if (n-- > 0)`, `++x >= n`.
+  126 of 127 `x = x op y` in src/game match as `x op= y`; the one that does
+  not is mapeffect's `prio &= ~0x40`.
+- **Float locals assigned one literal once**: 45 were not needed. These are
+  (tested one by one): ConfettiField z; ParticleBurst_Update edge and _Draw
+  zero, h; DbgScene_DrawTexturedQuad; CarBodyDamage half; FAllDisp dy; Scene3D
+  step; clCSSceneGetRace alpha; clCGameDN PredictLanding off; clCGameMR top,
+  bottom; clFlowNamcam's and clCSSceneAttract's rectangles; clScreenEffect;
+  ApplyCollisionForce gain; DrawNamCamImage halfFovy, z.
+
+`tools/helpers/written_out_calls.py` lists functions whose whole body stands
+inside another function of the file, whatever the receiver and the arguments
+are called. On 12-28 about 80 of its hits, nearly every one tried, were calls:
+the Setup of G2DLoad's nodes in TPLHolder::Draw, StrPcb's level setters,
+clEffectSteering's uniform viscosity, setters in constructors, a debris spawn.
+Run it again after renaming or typing a file, since it compares member names.
+Vec3c's Set, Add, Sub and Scale fit where the statements are plain, not where
+the operands are other members of the same object (clEnemyRunInterface).
+Left: KartDriver::BlendRoots (4 lines), G2DSprite::SetCenter through SetPos
+(10), NokoNoko::SpawnHitEffect in TryHit (58), Mtx44_Translate through
+Matrix4_PreMultiplyTranslation (144).
+
 Tried with these and left (best line count): KartFx_ShieldTick with null tests
 (614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
 clMnCardT0::Start's const locals (13, 23), clEnemyRunInterface `previous.x` as a
 float (5, 15) and the const pointer to `candidate` (4), CourseEnvironment slot by
 reference (4, 22), Terrain_GetSlipFactor's long (4, 14), BootDispatcher's
 calibration cast (6), clKPTrap's and csSceneCoinMilage's shared counters.
+KartVisual's ClearItemVisual calling SetPrimaryItemVisual (22), ShellPile's pile
+lookup (24), KartTireFX left/right stage helper (2,700), RearTargetPicker
+CanTarget (886) and FindClose (836), the two logo Draws of clCSSceneAttract as
+one inline (15,000), InitSprite calling SelectTexture (60 forms, 13).
 car.cpp's CameraArg: every mix of .p, get(), -> and &* leaves the camera loaded
 last (60 forms, 4); ItemEffectTable's constructor with the parts as parameters
 in every order (90 forms, 4: isPlayer is loaded first).

@@ -51,8 +51,8 @@ KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj 
     this->loaded = this->ResolveJoints(characterId, kartType);
     this->leftStage = 0;
     this->rightStage = 0;
-    this->frontSpin = 0.0f;
-    this->rearSpin = 0.0f;
+    this->SetFrontSpin(0.0f);
+    this->SetRearSpin(0.0f);
     this->src[0] = srcFL;
     this->src[1] = srcFR;
     this->src[2] = srcRL;
@@ -127,8 +127,8 @@ void KartTireFX::SetRearSpin(float value) {
     this->rearSpin = value;
 }
 void KartTireFX::AddSpin(float delta) {
-    this->frontSpin += delta;
-    this->rearSpin += delta;
+    this->AddFrontSpin(delta);
+    this->AddRearSpin(delta);
 }
 void KartTireFX::AddFrontSpin(float delta) {
     this->frontSpin += delta;

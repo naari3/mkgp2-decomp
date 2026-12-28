@@ -201,7 +201,6 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
 void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
     DrawEffect *e;
     float yaw;
-    float step;
     int i;
 
     e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPress_Tick);
@@ -209,14 +208,13 @@ void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
         Vec3_Copy(&e->pos, &self->pos);
     }
     yaw = 0.0f;
-    step = 0.785398f;
     for (i = 0; i < 8; i++) {
         e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPressPuff_Tick);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->rot.y = yaw;
         }
-        yaw = Angle_Wrap(step + yaw);
+        yaw = Angle_Wrap(0.785398f + yaw);
     }
     self->Free();
 }
@@ -549,7 +547,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
             break;
         }
         Vec3_Add_DestFirst(&self->pos, &self->work.offset, &self->work.origin);
-        self->work.orb.grow = self->work.orb.grow + self->work.orb.rate;
+        self->work.orb.grow += self->work.orb.rate;
         self->scale = self->work.orb.size * self->work.orb.grow;
         if (self->work.orb.grow < 1.0f) {
             self->work.orb.alpha += 0.05f;
@@ -557,7 +555,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
                 self->work.orb.alpha = 1.0f;
             }
         } else {
-            self->work.orb.alpha = self->work.orb.alpha - 2.0f * self->work.orb.rate;
+            self->work.orb.alpha -= 2.0f * self->work.orb.rate;
             if (self->work.orb.alpha < 0.0f) {
                 self->work.orb.alpha = 0.0f;
                 self->step = 0;
@@ -713,7 +711,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
     }
 
     if (self->work.timers[0] == 0) {
-        self->scale = self->scale - self->work.shrink.step;
+        self->scale -= self->work.shrink.step;
         if (self->scale < 0.0f) {
             self->slot.visible = 0;
             self->state = 3;
@@ -1095,7 +1093,6 @@ const char *g_driftExplosionJointNames[15] = {
 /* Ground shock ring of an explosion (FXMODEL_EXP_DROP); it
  * steps through a chain of 15 joints while it grows, then fades. */
 void Effect_ExplosionDrops_Update(DrawEffect *effect) {
-    float maximum;
     signed char oldJoint;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -1121,10 +1118,9 @@ void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    maximum = 1.0f;
     effect->work.ramp.t += 0.033333335f;
-    if (maximum <= effect->work.ramp.t) {
-        effect->work.ramp.t = maximum;
+    if (1.0f <= effect->work.ramp.t) {
+        effect->work.ramp.t = 1.0f;
         effect->slot.alpha -= 0.1f;
         if (effect->slot.alpha <= 0.0f) {
             effect->Free();

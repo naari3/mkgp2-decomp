@@ -123,8 +123,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     kartId = id;
     characterId = character % 10;
     this->slot = slot;
-    maxSpeed = 0.0f;
-    minSpeed = 0.0f;
+    SetTargetSpeed(0.0f, 0.0f);
     itemBoxHit = 0;
     pendingTimer = 0;
     pendingItem = 0;
@@ -494,9 +493,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         direction.x = 0.0f;
     } else {
         float scale = 1.0f / length;
-        direction.x *= scale;
-        direction.y *= scale;
-        direction.z *= scale;
+        direction.Scale(scale);
     }
     if (item == ITEM_NAZO_NO_TAMAGO) {
         int variants[3] = { ITEM_KINOKO_HOU_2_HIT, ITEM_TERESA, ITEM_BLACK_KOURA }; /* what the egg hatched into */
@@ -572,9 +569,7 @@ inline void clEnemyThink::StartEffectTimer(ItemEffectBus *bus, int &timer, int d
 /* Start an item effect that is remembered by its number; the caller sets the
  * timer. */
 inline void clEnemyThink::StartEffectItem(ItemEffectBus *bus, int effect, int id) {
-    effectItem = effect;
-    bus->ApplyItemConfirm(id);
-    visual.p->SetPrimaryItemVisual(id, 1);
+    StartEffectTimer(bus, effectItem, effect, id);
 }
 
 /* Count an item effect's timer down; when it runs out, clear the effect
@@ -781,13 +776,9 @@ static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) 
 
 /* Half of this frame's motion, which the collision box is moved ahead by. */
 static void HalfStep(clEnemyThink *self, Vec &velocity) {
-    float half = 0.5f;
-    float dx = self->position.x - self->previous.x;
-    velocity.x = dx * half;
-    float dy = self->position.y - self->previous.y;
-    velocity.y = dy * half;
-    float dz = self->position.z - self->previous.z;
-    velocity.z = dz * half;
+    velocity.x = (self->position.x - self->previous.x) / 2.0f;
+    velocity.y = (self->position.y - self->previous.y) / 2.0f;
+    velocity.z = (self->position.z - self->previous.z) / 2.0f;
 }
 
 /* An item box asks whether the kart takes it: no after the goal, while its

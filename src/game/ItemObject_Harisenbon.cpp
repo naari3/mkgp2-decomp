@@ -70,7 +70,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
-        self->position.y = self->position.y + (groundY - sub->groundY);
+        self->position.y += (groundY - sub->groundY);
         sub->groundY = groundY;
     }
     self->velocity.y += -0.1f;
@@ -238,10 +238,10 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             Item_BuildLocalTransformFromHandJoint(0.0f, -0.5235987f, 0.7f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->u34.anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             default:

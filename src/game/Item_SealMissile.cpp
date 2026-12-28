@@ -135,10 +135,10 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &w->launch, 5.0f, 0.0f, &w->anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
                 break;
             default:
@@ -558,7 +558,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             char names[3][0x40] = { "item_center_aka_joint", "item_center_midori_joint",
                                     "item_center_ao_joint" };
             JointByName_GetWorldPosition(&pts[i], &self->sprite, names[i]);
-            pts[i].y = pts[i].y - 3.0f * self->scale;
+            pts[i].y -= 3.0f * self->scale;
         }
         Vec3_Set(&fwd, 0.0f, 0.0f, -1.0f);
         Vec2_RotateX(&fwd, &fwd, self->rotation.x);

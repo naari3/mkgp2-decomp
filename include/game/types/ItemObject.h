@@ -3,6 +3,7 @@
 
 #include "game/types/PakkunFlowerWork.h"
 #include "game/types/ItemWorkCommon.h"
+#include "game/types/ItemLaunch.h"
 #include "game/types/SpriteSlot.h"
 #include "game/types/Vec.h"
 

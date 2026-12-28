@@ -179,10 +179,8 @@ Sprite::Sprite(int anim, unsigned char preload, short *params) {
     name = 0;
     data = 0;
     if (Load(anim, preload, params)) {
-        x = 0.0f;
-        y = 0.0f;
-        scaleX = 1.0f;
-        scaleY = 1.0f;
+        SetPos(0.0f, 0.0f);
+        SetScale(1.0f, 1.0f);
         rot = 0.0f;
         alpha = 1.0f;
         layer = 4;
@@ -194,10 +192,8 @@ Sprite::Sprite(int anim, int loop, float x, float y) {
     name = 0;
     data = 0;
     if (Load(anim, 1, 0)) {
-        this->x = x;
-        this->y = y;
-        scaleX = 1.0f;
-        scaleY = 1.0f;
+        this->SetPos(x, y);
+        SetScale(1.0f, 1.0f);
         rot = 0.0f;
         alpha = 1.0f;
         this->loop = loop;
@@ -210,10 +206,8 @@ Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY,
     name = 0;
     data = 0;
     if (Load(anim, 1, 0)) {
-        this->x = x;
-        this->y = y;
-        this->scaleX = scaleX;
-        this->scaleY = scaleY;
+        this->SetPos(x, y);
+        this->SetScale(scaleX, scaleY);
         this->rot = rot;
         this->alpha = alpha;
         this->loop = loop;
@@ -230,7 +224,7 @@ Sprite::~Sprite() {
         data = 0;
         name = 0;
     }
-    g_liveSpriteCount = g_liveSpriteCount - 1;
+    g_liveSpriteCount--;
 }
 
 /* The sprite animation to use in the English versions (test menu region not

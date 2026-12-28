@@ -81,10 +81,10 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
                 Item_BuildLocalTransformFromHandJoint(0.5f, 2.0943947f, 1.0f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
-                case 1:
+                case ITEM_LAUNCH_RELEASE:
                     Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
                     break;
-                case 2:
+                case ITEM_LAUNCH_DISCARD:
                     Item_Discard(self, &sub->launch);
                     break;
                 }
@@ -145,6 +145,10 @@ static inline void PullToRadius(Vec *p, Vec *c, float d, float r) {
     p->z = c->z + dz;
 }
 
+/* The mouse bomb let go: it slides on for 10 frames, then scurries around
+ * in wavy circles, at most 100 from where it stopped and turning at walls,
+ * for up to 900 frames. A kart it touches is hit (or blocked); a reflector
+ * shield turns it around. */
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;

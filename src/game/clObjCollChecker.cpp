@@ -301,7 +301,7 @@ float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) 
     Col_Normalize(&dir);
     b->Support(&dir, &sup);
     float sum = ra + PSVECMag(&sup);
-    sum = sum * sum;
+    sum *= sum;
     float d = sqrtf(sum) - dist;
     if (d < 0.0f) {
         d = -1.0f;

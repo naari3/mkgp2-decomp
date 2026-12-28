@@ -68,9 +68,9 @@ void Item_Tick_Triple(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_REACT:
-        if (w->u00.directHit || w->launch == 1) {
+        if (w->u00.directHit || w->launch == ITEM_LAUNCH_RELEASE) {
             if (w->child) {
-                ItemObject_SetLaunch(w->child, 1);
+                ItemObject_SetLaunch(w->child, ITEM_LAUNCH_RELEASE);
                 ItemObject_SetDirection(w->child, w->dir);
                 ItemObject_SetHomingTarget(w->child, w->homing);
                 w->child = 0;
@@ -82,7 +82,7 @@ void Item_Tick_Triple(ItemObject *self) {
         }
         if (w->launch) {
             if (w->child) {
-                ItemObject_SetLaunch(w->child, 2);
+                ItemObject_SetLaunch(w->child, ITEM_LAUNCH_DISCARD);
                 w->child = 0;
             }
             ItemObject_FreeToPool(self);

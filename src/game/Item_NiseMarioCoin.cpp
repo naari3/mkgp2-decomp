@@ -128,14 +128,14 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
-        case 1:
+        case ITEM_LAUNCH_RELEASE:
             self->sprite.animated = 1;
             sub->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
             Item_NextStep(self);
             break;
-        case 2:
+        case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
             Item_Finish(self);
             break;
@@ -149,6 +149,10 @@ inline float BobItemWork::Bob() {
     return 5.0f + 5.0f * s;
 }
 
+/* The fake coin let go: slides on for 10 frames and stops, then hovers 8
+ * over the ground, bobbing up to 10 higher every 120 frames and swaying
+ * side to side every 240, for up to 900 frames. A kart that touches it is
+ * hit (or blocked). */
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
     float groundY;
@@ -252,13 +256,13 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
 
     Item_EaseScale(self, 0.8f);
     s = sinf(0.017453289f * (720.0f * sub->phase));
-    self->position.y = self->position.y - (5.0f * s + 5.0f);
+    self->position.y -= (5.0f * s + 5.0f);
     sub->phase += 0.004166667f;
     if (1.0f <= sub->phase) {
         sub->phase = 0.0f;
     }
     s = sinf(0.017453289f * (720.0f * sub->phase));
-    self->position.y = self->position.y + (5.0f * s + 5.0f);
+    self->position.y += (5.0f * s + 5.0f);
     s = sinf(0.017453289f * (360.0f * sub->phase));
     self->rotation.y = 0.2f * s + self->rotation.y;
     if (self->rotation.y < 6.283184f) {

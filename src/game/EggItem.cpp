@@ -106,7 +106,6 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     int collision;
     float pitch;
     float ratio;
-    float thr;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -123,14 +122,14 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 Item_DetachAndLaunch(self, 5.0f, -0.17453289f, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 return;
             }
@@ -200,7 +199,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             if (sub->u00.directHit != 0) {
-                sub->u00.directHit = sub->u00.directHit - 1;
+                sub->u00.directHit--;
             }
             if (sub->u00.directHit != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0xcb, 3);
@@ -212,8 +211,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         ratio = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x)) / 0.017453289f;
-        thr = 90.0f;
-        if (Item_AdvanceFallingDrop(self, (ratio < thr) ? 3.0f : 0.20000005f * ((ratio - thr) / thr) + 3.0f,
+        if (Item_AdvanceFallingDrop(self, (ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
@@ -278,7 +276,7 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             Item_Finish(self);
             return;

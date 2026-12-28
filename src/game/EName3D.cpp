@@ -50,9 +50,7 @@ static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 
 clENo3D::clENo3D(KartDriver *k, int p) {
     kart = k;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    pos.Set(0.0f, 0.0f, 0.0f);
     scale = 1.0f;
     prio = p;
     enabled = 1;
@@ -75,9 +73,7 @@ clENo3D::clENo3D(KartDriver *k, int p) {
 clENo3D::~clENo3D() {}
 
 void clENo3D::SetPos(const float *p) {
-    pos.x = p[0];
-    pos.y = p[1];
-    pos.z = p[2];
+    pos.Set(p[0], p[1], p[2]);
 }
 
 void clENo3D::Draw() {
@@ -111,9 +107,7 @@ void clENo3D::Update() {}
 /* clEName3D (0x802300CC..0x80230400). */
 clEName3D::clEName3D(KartDriver *k, int p) {
     kart = k;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    pos.Set(0.0f, 0.0f, 0.0f);
     scale = 1.0f;
     prio = p;
     big = 0;
@@ -158,9 +152,7 @@ clEName3D::~clEName3D() {
 }
 
 void clEName3D::SetPos(const float *v) {
-    pos.x = v[0];
-    pos.y = v[1];
-    pos.z = v[2];
+    pos.Set(v[0], v[1], v[2]);
 }
 
 void clEName3D::Draw() {

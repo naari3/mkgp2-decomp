@@ -182,7 +182,7 @@ void clKPBubble::Update() {
         spawned = 0;
         for (i = 0; i < 10; i++) {
             if (it->drops[i].scale > 0.0f) {
-                it->drops[i].scale = it->drops[i].scale - 0.1f;
+                it->drops[i].scale -= 0.1f;
                 if (it->drops[i].scale < 0.0f) {
                     it->drops[i].scale = 0.0f;
                 }

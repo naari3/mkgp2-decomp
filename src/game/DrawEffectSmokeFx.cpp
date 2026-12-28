@@ -817,7 +817,7 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
                         CH->pos.y += s3 * t + -1.0f;
                         CH->rot.z = Angle_Wrap(0.006544983f + CH->rot.z);
                         sn = sinf(0.017453289f * (360.0f * t + 270.0f));
-                        CH->slot.alpha = CH->slot.alpha * ((1.0f + sn) / 2.0f);
+                        CH->slot.alpha *= ((1.0f + sn) / 2.0f);
                     }
                     if (i != 0) {
                         CH->slot.alpha = 0.0f;

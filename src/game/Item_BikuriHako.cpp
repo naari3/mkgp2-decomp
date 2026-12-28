@@ -71,10 +71,10 @@ void Item_Tick_BikuriHako(ItemObject *self) {
                 Item_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
-                case 1:
+                case ITEM_LAUNCH_RELEASE:
                     Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
                     break;
-                case 2:
+                case ITEM_LAUNCH_DISCARD:
                     Item_Discard(self, &sub->launch);
                     break;
                 }
@@ -114,12 +114,14 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
-    DrawEffect *e;
-
-    e = DrawEffect_SpawnDirect(DebrisArray_Update);
+static inline void SpawnDebris(ItemObject *self) {
+    DrawEffect *e = DrawEffect_SpawnDirect(DebrisArray_Update);
     Vec3_Copy(&e->pos, &self->position);
     Vec3_Copy(&e->vel, &self->velocity);
+}
+
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
+    SpawnDebris(self);
     SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
     Item_Finish(self);
 }
@@ -144,9 +146,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
             e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
             Vec3_Copy(&e->pos, &self->position);
         } else {
-            e = DrawEffect_SpawnDirect(DebrisArray_Update);
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Copy(&e->vel, &self->velocity);
+            SpawnDebris(self);
         }
         SoundMgr_PlaySE_Positional(0xCE, self->position, 0);
         Item_Finish(self);
@@ -233,7 +233,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
     Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
     s = sinf(0.017453289f * (360.0f * sub->phase));
-    self->position.y = self->position.y - (1.8000000715255737 * s + 1.8000000715255737);
+    self->position.y -= (1.8000000715255737 * s + 1.8000000715255737);
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
@@ -243,7 +243,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
         sub->phase = 0.0f;
     }
     s = sinf(0.017453289f * (360.0f * sub->phase));
-    self->position.y = self->position.y + (1.8000000715255737 * s + 1.8000000715255737);
+    self->position.y += (1.8000000715255737 * s + 1.8000000715255737);
     if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0)) {
         Item_HitOffAndStop(self);
         Item_Dispose(self);

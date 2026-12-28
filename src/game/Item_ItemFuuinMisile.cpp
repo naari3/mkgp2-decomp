@@ -67,7 +67,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u18.tetherScale);
+        self->position.y += (gy - sub->u18.tetherScale);
         sub->u18.tetherScale = gy;
     }
     Item_EaseScale(self, 0.6f);
@@ -137,10 +137,10 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_BuildLocalTransformFromHandJoint(3.0f, 2.356194f, 0.5f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             default:

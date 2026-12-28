@@ -398,9 +398,8 @@ CoinIcons::CoinIcons(int n) {
     icons[5] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = RES_CH_COUNTER_SLASH;
-    float s = 0.8f;
     rc.Show(g_coinChallengeHudPos[12], g_coinChallengeHudPos[13], 1.0f);
-    rc.SetScale(s);
+    rc.SetScale(0.8f);
     icons[6] = rc.CreateHandle(0);
     rc.Clear();
     rc.resId = n / 10 + RES_COIN_DIGIT_0;
@@ -493,12 +492,11 @@ inline void CoinIcons::UpdateIcons() {
     int i;
     if (exiting != 0) {
         if (slide >= 1.0f) return;
-        float offscreen = 640.0f;
         const float *positions = g_coinChallengeHudPos;
         cursor = icons;
         slide += 0.1f;
         for (int j = 0; j < 9; ++j, positions += 2, ++cursor)
-            SpriteHandle_SetPos(*cursor, offscreen * slide + positions[0], positions[1]);
+            SpriteHandle_SetPos(*cursor, 640.0f * slide + positions[0], positions[1]);
     }
     {
         for (i = 0; i < 9; ++i)

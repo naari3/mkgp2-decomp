@@ -480,9 +480,7 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     nsCarBodyDamage::clSlipDamage *slip = this->slip.p;
     slip->Init();
     slip->vel = *velocity;
-    slip->vel.x *= 60.0f;
-    slip->vel.y *= 60.0f;
-    slip->vel.z *= 60.0f;
+    slip->vel.Scale(60.0f);
     slip->value = value;
     slip->step = step;
     slip->timer = timer;

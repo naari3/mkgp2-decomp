@@ -112,9 +112,8 @@ inline void clMnPopup::LayoutTexts(float s, int &line) {
     }
     PopupTextCursor cursor;
     float ox = -200.0f * s;
-    float base = -40.0f;
     for (line = 0; line < 4; cursor.Next(), ++line) {
-        float yy = s * (base + (float)cursor.dy);
+        float yy = s * (-40.0f + (float)cursor.dy);
         (cursor.Get(texts))->SetPos(x + ox, y + yy);
         (cursor.Get(texts))->SetScale(ts, ts);
     }

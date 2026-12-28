@@ -505,7 +505,7 @@ void KartVisual::TriggerWheelScaleAnim(float v) {
     if (this->targetWheelScale > this->wheelScale) {
         this->wheelScaleStep = 0.1f;
     } else {
-        this->wheelScaleStep = (-0.1f);
+        this->wheelScaleStep = -0.1f;
     }
 }
 
@@ -575,7 +575,7 @@ void KartVisual::SuppressTireEffect() {
 void KartVisual::SetFullTireStrength(unsigned char on) {
     this->fullTireStrength = on;
     if (!on) {
-        this->targetLean = 0.0f;
+        this->SetTargetLean(0.0f);
     }
 }
 
@@ -655,15 +655,12 @@ void KartVisual::Tick(int display) {
     switch (this->wheelScaleMode) {
     case WHEELSCALE_NORMAL:
         if (old > 1.0f) {
-            this->wheelScale = old - 0.1f;
+            this->wheelScale -= 0.1f;
             if (this->wheelScale < 1.0f) {
                 this->wheelScale = 1.0f;
             }
         } else {
-            {
-                float step = 0.1f;
-                this->wheelScale = old + step;
-            }
+            this->wheelScale += 0.1f;
             if (this->wheelScale > 1.0f) {
                 this->wheelScale = 1.0f;
             }
@@ -671,25 +668,21 @@ void KartVisual::Tick(int display) {
         break;
     case WHEELSCALE_TARGET:
         if (old > this->targetWheelScale) {
-            this->wheelScale = old - 0.1f;
+            this->wheelScale -= 0.1f;
             if (this->wheelScale < this->targetWheelScale) {
                 this->wheelScale = this->targetWheelScale;
             }
         } else {
-            {
-                float step = 0.1f;
-                this->wheelScale = old + step;
-            }
+            this->wheelScale += 0.1f;
             if (this->wheelScale > this->targetWheelScale) {
                 this->wheelScale = this->targetWheelScale;
             }
         }
         break;
     case WHEELSCALE_PULSE: {
-        float d = this->wheelScaleStep;
-        float v = old + d;
+        float v = old + this->wheelScaleStep;
         if (v > 1.25f || v < 0.75f) {
-            this->wheelScaleStep = -d;
+            this->wheelScaleStep = -this->wheelScaleStep;
         }
         this->wheelScale = Saturate<float>(v, 0.75f, 1.25f);
         break;
@@ -717,7 +710,7 @@ void KartVisual::Tick(int display) {
         if (this->tireRate < 0.7f) {
             inc = 0.1f;
         } else {
-            inc = (-0.1f);
+            inc = -0.1f;
         }
         max = 0.49f;
         if (this->fullTireStrength == 1) {
@@ -737,7 +730,7 @@ void KartVisual::Tick(int display) {
         if (a > 0.2f) {
             float k = 0.5f * (1.0f - a) + 0.5f;
             if (steer < 0.0f) {
-                l = l * k;
+                l *= k;
             } else {
                 r = l * k;
             }
@@ -787,7 +780,7 @@ void KartVisual::Tick(int display) {
                 add = 10.0f;
             }
         }
-        this->lean = this->lean + Saturate<float>(this->targetLean + add - this->lean, (-1.5f), 1.5f);
+        this->lean += Saturate<float>(this->targetLean + add - this->lean, (-1.5f), 1.5f);
         st->timer48 = 0.017453292519943295 * this->lean;
     }
     if (this->drawSpecialEffect == 1) {
@@ -900,13 +893,12 @@ KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y
 /* KartVisual::InitDetails @ 0x80056CB0 (size 0x210). The spawn position
  * comes in f1..f3, passed straight through from the constructor. */
 void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
-    int i;
     Vec pos = { x, y, z };
     this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);
     SetMatrixRow(0.0f, 0.0f, 0.0f);
     this->localMatrix.Identity();
-    this->steer = 0.0f;
+    this->SetSteer(0.0f);
     this->initialTireStrength = 0.0f;
     this->fullTireStrength = 0;
     this->tireStrength = 0.0f;
@@ -930,7 +922,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->previousSpinAngle = 0.0f;
     this->spinAngle = 0.0f;
     this->renderFrames = -1;
-    this->targetLean = 0.0f;
+    this->SetTargetLean(0.0f);
     this->lean = 0.0f;
     this->visualState = 0;
     this->secondaryVisualState = 0;

@@ -127,10 +127,10 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
             Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(item, &work->launch, 5.0f, 0.0f, &work->anchor);
                 return;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(item, &work->launch);
                 return;
             }

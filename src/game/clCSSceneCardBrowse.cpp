@@ -325,7 +325,7 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
 
 void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha) {
     OptionDrawPoint rowOrigin;
-    float nameX, rowY, imageX, nameY, titleY;
+    float nameX, rowY, imageX, nameY;
     OptionDrawPoint tp;
     float pulseScale, pulseAlpha;
     const float *positions;

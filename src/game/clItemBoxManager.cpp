@@ -64,9 +64,7 @@ void clItemBoxManager::Update_Inner() {
             clItemBoxResponder *responder = *rt;
             float *p = responder->GetPosition();
             Vec3c d(p[0], p[1], p[2]);
-            d.x -= box->position.x;
-            d.y -= box->position.y;
-            d.z -= box->position.z;
+            d.Sub(box->position);
             if (d.x * d.x + d.y * d.y + d.z * d.z < 225.0f) {
                 if (box->IsPickedUp() == 1) {
                     box->ResetTimer();

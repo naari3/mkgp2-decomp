@@ -32,7 +32,7 @@ void ItemEffectBus::SnapshotAndFullReset() {
  * 0x4000 and 0x8000. */
 void ItemEffectBus::SnapshotAndClearSpawnFlags() {
     this->snapshot = this->mask;
-    Commit(this->mask & ~(ITEMFX_REFRESH | 0x4000ULL | 0x8000ULL));
+    this->ClearMask((ITEMFX_REFRESH | 0x4000ULL | 0x8000ULL));
 }
 
 /* Clears ITEMFX_THUNDER_SHOCK and ITEMFX_HIT_BLOCKED, and ITEMFX_ITEM_STRUCK
@@ -188,7 +188,7 @@ int ItemEffectBus::MarkItemStruck(int id) {
 void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     ItemEffectMask add = 0;
     this->actionMode = mode;
-    Commit(this->mask & ~(ITEMFX_MEMAI_KIN | ITEMFX_HANDLE_KIN | ITEMFX_THUNDER_SHOCK));
+    this->ClearMask((ITEMFX_MEMAI_KIN | ITEMFX_HANDLE_KIN | ITEMFX_THUNDER_SHOCK));
     switch (event) {
     case ITEM_KINOKO_NO_KONA:
         add = ITEMFX_KINOKO_NO_KONA;
@@ -574,7 +574,7 @@ void ItemEffectBus::ClearByTable8(unsigned int flags) {
     if (flags & 0x80) {
         clear |= kWeather;
     }
-    Commit(this->mask & ~clear);
+    this->ClearMask(clear);
 }
 
 /* No flags, nothing pending. */

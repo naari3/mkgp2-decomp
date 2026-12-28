@@ -121,6 +121,15 @@ static inline void SetSide(RearTarget *result, float dot, float limit) {
     }
 }
 
+/* Makes *delta, the target's position, the way to it from the kart at matrix on
+ * the ground plane, and its length the result's distance. */
+static inline void SetDistance(RearTarget *result, float (*matrix)[4], Vec *delta) {
+    delta->x -= matrix[0][3];
+    delta->y = 0.0f;
+    delta->z -= matrix[2][3];
+    result->distance = PSVECMag(delta);
+}
+
 /* 1 when target (not this kart, not hidden by ITEMFX_REIKONKA or
  * ITEMFX_INVISIBLE) is within 40 of this kart, in height and on the ground
  * plane; fills result's kart and distance, and its side (SetSide, limit 0.5)
@@ -135,8 +144,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = target->itemBus->HasFlag(ITEMFX_REIKONKA);
-    if (hidden) {
+    if (target->itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return 0;
     }
     if (target->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
@@ -148,10 +156,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (fabsf(delta.y - matrix[1][3]) > 40.0f) {
         return 0;
     }
-    delta.x -= matrix[0][3];
-    delta.y = 0.0f;
-    delta.z -= matrix[2][3];
-    result->distance = PSVECMag(&delta);
+    SetDistance(result, matrix, &delta);
     if (result->distance > 40.0f) {
         return 0;
     }
@@ -176,8 +181,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = target->itemBus->HasFlag(ITEMFX_REIKONKA);
-    if (hidden) {
+    if (target->itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return 0;
     }
     if (target->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
@@ -189,10 +193,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (fabsf(delta.y - matrix[1][3]) > 40.0f) {
         return 0;
     }
-    delta.x -= matrix[0][3];
-    delta.y = 0.0f;
-    delta.z -= matrix[2][3];
-    result->distance = PSVECMag(&delta);
+    SetDistance(result, matrix, &delta);
     if (result->distance > 80.0f) {
         return 0;
     }
@@ -219,8 +220,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = target->itemBus->HasFlag(ITEMFX_REIKONKA);
-    if (hidden) {
+    if (target->itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return 0;
     }
     if (target->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
@@ -229,10 +229,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    delta.x -= matrix[0][3];
-    delta.y = 0.0f;
-    delta.z -= matrix[2][3];
-    result->distance = PSVECMag(&delta);
+    SetDistance(result, matrix, &delta);
     if (result->distance > 820.0f) {
         return 0;
     }

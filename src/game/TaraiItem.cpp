@@ -121,6 +121,10 @@ void TaraiItem_Dispatch(ItemObject *item)
     ItemObject_TickTimers(state->timers);
 }
 
+/* Held at the hand until used (with variant set it skips the hand and
+ * starts running); thrown, it homes in on karts for 300 frames
+ * (17 at 50cc, else 22) and reacts to a kart hit, an item, a push, a wall,
+ * falling off the course or the time-out. */
 void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
 {
     Vec bind;
@@ -155,10 +159,10 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
                 Item_RenderCharacterScaledFromJoint12(item, bind, sBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(item, &state->launch);
                 break;
             default:
@@ -256,6 +260,11 @@ static inline void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *stat
     state->u00.count = count;
 }
 
+/* On the kart it hit: wobbles over the driver's head for 20 frames and
+ * drops on it; at the bottom the hit is applied (voice, sound 0x85, the
+ * ring effect on a hit). The tarai drops once, the gold tarai three times,
+ * unless one misses (ITEMCOLL_NO_HIT); then it falls off the kart and
+ * fades. ITEMCOLL_HELD shrinks it into the kart instead. */
 void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 {
     Vec root, joint;

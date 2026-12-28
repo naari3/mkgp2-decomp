@@ -97,13 +97,13 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             Item_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.SetMatrixSourceEnabled(0);
                 sub->launch = 0;
                 self->sprite.alpha = 1.0f;
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             }
@@ -174,11 +174,11 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     case HANDOVER_STEAL: {
         Vec pa;
         Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, 0xC));
-        pa.y = pa.y + sub->target->GetVfxBindHeightOffset();
+        pa.y += sub->target->GetVfxBindHeightOffset();
         pa.y += 3.0f;
         Vec pb;
         Mtx44_GetTranslation_RowMajor(&pb, KartDriver_GetJointByIdx(sub->driver, 0xC));
-        pb.y = pb.y + sub->driver->GetVfxBindHeightOffset();
+        pb.y += sub->driver->GetVfxBindHeightOffset();
         pb.y += 3.0f;
         switch (self->subStep) {
         case ITEM_STEP_SETUP:

@@ -15,12 +15,6 @@
 #include "game/HudPartMask.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LakituStart.h"
-/* clGameSingle::clGameSingle (0x800A1D80): constructor of the race scene. Builds the
- * course, camera, player kart, path manager, Lakitu, HUD and the per-race
- * managers, logging the heap use after each step, then preloads the
- * effect and item resources the race can need.
- * The slot getter returns an int; the preload loop narrows it to a byte. */
-
 #include "game/types/RaceParams.h"
 
 #include "game/types/CourseEnvironment.h"
@@ -225,10 +219,13 @@ static inline void KartRender_SetItemSelect(KartDriver *render, ItemSelect *sel)
     render->itemSelect = sel;
 }
 
-/* Sets up a one-cabinet race: course and shadow, the player's kart at its
- * slot, the path manager, Lakitu, camera, the reverse sign and final-lap
- * banner, the CPU karts and their AI, item selection, sound, the HUD and the
- * item showcase. */
+/* clGameSingle::clGameSingle (0x800A1D80): sets up a one-cabinet race:
+ * course and shadow, the player's kart at its slot, the path manager,
+ * Lakitu, camera, the reverse sign and final-lap banner, the CPU karts and
+ * their AI, item selection, sound, the HUD and the item showcase, logging
+ * the heap use after each step; then preloads the effect and item
+ * resources the race can need. The slot getter returns an int; the preload
+ * loop narrows it to a byte. */
 clGameSingle::clGameSingle() {
     int heap;
     float startX;

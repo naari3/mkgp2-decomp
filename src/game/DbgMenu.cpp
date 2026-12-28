@@ -651,7 +651,7 @@ inline int clHidaka_test02::TurnYawPitch() {
 inline int clHidaka_test02::Zoom(int changed) {
     if (0.1f < zoomP || 0.1f < zoomN) {
         dist = 3.0f * zoomP + dist;
-        dist = dist - 3.0f * zoomN;
+        dist -= 3.0f * zoomN;
         changed = 1;
     }
     return changed;
@@ -1296,9 +1296,7 @@ void clHidaka_test03::Draw() {
         r.Clear();
         r.mode = RESCTRL_TEV_COLOR;
         r.flag = 0;
-        r.x = 0.0f;
-        r.y = 0.0f;
-        r.z = 1.0f;
+        r.SetPos(0.0f, 0.0f, 1.0f);
         r.SetSize(640.0f, 480.0f);
         for (int k = 0; k < 4; k++) {
             r.colors[k] = -1;

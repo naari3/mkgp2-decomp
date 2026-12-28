@@ -117,7 +117,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 self->sprite.SetMatrixSourceEnabled(0);
@@ -126,7 +126,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 self->sprite.SetSpeed(1.0f);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 sub->launch = 0;
                 Item_FreeAndClear(&sub->child);
                 Item_Finish(self);

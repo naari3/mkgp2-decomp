@@ -42,10 +42,10 @@ int g_multiItemByCount[13][3] = {
 
 static inline void ClearLights() {
     if (g_backupData.panel.itemButtonBlue == 1) {
-        StrPcb_GetInstance()->ClearStatusBits(4);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
     }
     if (g_backupData.panel.itemButtonRed == 1) {
-        StrPcb_GetInstance()->ClearStatusBits(8);
+        StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_RED);
     }
 }
 
@@ -142,27 +142,63 @@ static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
 
 static inline void SetLights() {
     if (g_backupData.panel.itemButtonBlue == 1) {
-        StrPcb_GetInstance()->SetStatusBits(4, 0);
+        StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
     }
     if (g_backupData.panel.itemButtonRed == 1) {
-        StrPcb_GetInstance()->SetStatusBits(8, 0);
+        StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_RED, 0);
     }
 }
 
-/* Puts item in the given-item slot (3) unless the kart is busy: one use, or
- * three for a triple item. */
-static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
-    if (IsBusy(self, car) == 1) {
-        return;
+/* The item whose picture shows count uses of a triple item; any other item is
+ * its own picture. */
+static inline int MultiItemIcon(int item, int count) {
+    switch (item) {
+    case ITEM_TRIPLE_SHELL:
+        item = g_multiItemByCount[0][count - 1];
+        break;
+    case ITEM_TRIPLE_BANANA:
+        item = g_multiItemByCount[1][count - 1];
+        break;
+    case ITEM_TRIPLE_KINOKO:
+        item = g_multiItemByCount[2][count - 1];
+        break;
+    case ITEM_TRIPLE_PIE:
+        item = g_multiItemByCount[3][count - 1];
+        break;
+    case ITEM_TRIPLE_TARAI:
+        item = g_multiItemByCount[4][count - 1];
+        break;
+    case ITEM_TRIPLE_ENMAKU:
+        item = g_multiItemByCount[5][count - 1];
+        break;
+    case ITEM_TRIPLE_TERESA:
+        item = g_multiItemByCount[6][count - 1];
+        break;
+    case ITEM_TRIPLE_GABYOU:
+        item = g_multiItemByCount[7][count - 1];
+        break;
+    case ITEM_TRIPLE_KAKUKAKU_TIYA:
+        item = g_multiItemByCount[8][count - 1];
+        break;
+    case ITEM_TRIPLE_HARISENBON:
+        item = g_multiItemByCount[9][count - 1];
+        break;
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
+        item = g_multiItemByCount[10][count - 1];
+        break;
+    case ITEM_TRIPLE_TATUMAKI:
+        item = g_multiItemByCount[11][count - 1];
+        break;
+    case ITEM_TRIPLE_KURO_KOURA:
+        item = g_multiItemByCount[12][count - 1];
+        break;
     }
-    self->slots[3].itemId = item;
-    self->slots[3].uses = 1;
-    self->slot = 3;
-    self->lastSlot = 3;
-    self->timer = 1;
-    self->active = 1;
-    self->usesLeft = 1;
-    switch (self->slots[3].itemId) {
+    return item;
+}
+
+/* The uses an item from the roulette comes with. */
+static inline int UsesOf(int item) {
+    switch (item) {
     case ITEM_TRIPLE_SHELL:
     case ITEM_TRIPLE_BANANA:
     case ITEM_TRIPLE_KINOKO:
@@ -176,9 +212,47 @@ static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     case ITEM_TRIPLE_RAKUGAKI_PEN:
     case ITEM_TRIPLE_TATUMAKI:
     case ITEM_TRIPLE_KURO_KOURA:
-        self->usesLeft = 3;
+        return 3;
+    default:
+        return 1;
+    }
+}
+
+/* One use of item in the given-item slot (3), three of a triple item. */
+inline void ItemSelect::PutGivenItem(int item) {
+    slots[3].itemId = item;
+    slots[3].uses = 1;
+    slot = 3;
+    lastSlot = 3;
+    timer = 1;
+    active = 1;
+    usesLeft = 1;
+    switch (slots[3].itemId) {
+    case ITEM_TRIPLE_SHELL:
+    case ITEM_TRIPLE_BANANA:
+    case ITEM_TRIPLE_KINOKO:
+    case ITEM_TRIPLE_PIE:
+    case ITEM_TRIPLE_TARAI:
+    case ITEM_TRIPLE_ENMAKU:
+    case ITEM_TRIPLE_TERESA:
+    case ITEM_TRIPLE_GABYOU:
+    case ITEM_TRIPLE_KAKUKAKU_TIYA:
+    case ITEM_TRIPLE_HARISENBON:
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
+    case ITEM_TRIPLE_TATUMAKI:
+    case ITEM_TRIPLE_KURO_KOURA:
+        usesLeft = 3;
         break;
     }
+}
+
+/* Puts item in the given-item slot (3) unless the kart is busy: one use, or
+ * three for a triple item. */
+static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
+    if (IsBusy(self, car) == 1) {
+        return;
+    }
+    self->PutGivenItem(item);
 }
 
 inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value) {
@@ -237,31 +311,9 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             this->spinning = 0;
         }
         if (--this->timer == 0) {
-            int item;
-            int count;
             this->slot = this->lastSlot;
             if (this->usesLeft == ITEMSELECT_USES_PENDING) {
-                switch (this->slots[this->slot].itemId) {
-                case ITEM_TRIPLE_SHELL:
-                case ITEM_TRIPLE_BANANA:
-                case ITEM_TRIPLE_KINOKO:
-                case ITEM_TRIPLE_PIE:
-                case ITEM_TRIPLE_TARAI:
-                case ITEM_TRIPLE_ENMAKU:
-                case ITEM_TRIPLE_TERESA:
-                case ITEM_TRIPLE_GABYOU:
-                case ITEM_TRIPLE_KAKUKAKU_TIYA:
-                case ITEM_TRIPLE_HARISENBON:
-                case ITEM_TRIPLE_RAKUGAKI_PEN:
-                case ITEM_TRIPLE_TATUMAKI:
-                case ITEM_TRIPLE_KURO_KOURA:
-                    count = 3;
-                    break;
-                default:
-                    count = 1;
-                    break;
-                }
-                this->usesLeft = count;
+                this->usesLeft = UsesOf(this->slots[this->slot].itemId);
             }
             if (kart->EquipItem(this->slots[this->slot].itemId) == 1) {
                 this->cooldown = 0;
@@ -278,50 +330,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
             if (this->hud) {
                 this->hud->OnItemDecided();
-                item = this->slots[this->slot].itemId;
-                count = this->usesLeft;
-                switch (item) {
-                case ITEM_TRIPLE_SHELL:
-                    item = g_multiItemByCount[0][count - 1];
-                    break;
-                case ITEM_TRIPLE_BANANA:
-                    item = g_multiItemByCount[1][count - 1];
-                    break;
-                case ITEM_TRIPLE_KINOKO:
-                    item = g_multiItemByCount[2][count - 1];
-                    break;
-                case ITEM_TRIPLE_PIE:
-                    item = g_multiItemByCount[3][count - 1];
-                    break;
-                case ITEM_TRIPLE_TARAI:
-                    item = g_multiItemByCount[4][count - 1];
-                    break;
-                case ITEM_TRIPLE_ENMAKU:
-                    item = g_multiItemByCount[5][count - 1];
-                    break;
-                case ITEM_TRIPLE_TERESA:
-                    item = g_multiItemByCount[6][count - 1];
-                    break;
-                case ITEM_TRIPLE_GABYOU:
-                    item = g_multiItemByCount[7][count - 1];
-                    break;
-                case ITEM_TRIPLE_KAKUKAKU_TIYA:
-                    item = g_multiItemByCount[8][count - 1];
-                    break;
-                case ITEM_TRIPLE_HARISENBON:
-                    item = g_multiItemByCount[9][count - 1];
-                    break;
-                case ITEM_TRIPLE_RAKUGAKI_PEN:
-                    item = g_multiItemByCount[10][count - 1];
-                    break;
-                case ITEM_TRIPLE_TATUMAKI:
-                    item = g_multiItemByCount[11][count - 1];
-                    break;
-                case ITEM_TRIPLE_KURO_KOURA:
-                    item = g_multiItemByCount[12][count - 1];
-                    break;
-                }
-                this->hud->SetItem(item, 0);
+                this->hud->SetItem(MultiItemIcon(this->slots[this->slot].itemId, this->usesLeft), 0);
             }
             if (this->isPlayer && this->active) {
                 SoundMgr_Stop(0x4d);
@@ -332,49 +341,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
         } else {
             int slot = (this->timer / 3) % (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5);
             if (this->hud) {
-                int item = this->slots[slot].itemId;
-                switch (item) {
-                case ITEM_TRIPLE_SHELL:
-                    item = g_multiItemByCount[0][2];
-                    break;
-                case ITEM_TRIPLE_BANANA:
-                    item = g_multiItemByCount[1][2];
-                    break;
-                case ITEM_TRIPLE_KINOKO:
-                    item = g_multiItemByCount[2][2];
-                    break;
-                case ITEM_TRIPLE_PIE:
-                    item = g_multiItemByCount[3][2];
-                    break;
-                case ITEM_TRIPLE_TARAI:
-                    item = g_multiItemByCount[4][2];
-                    break;
-                case ITEM_TRIPLE_ENMAKU:
-                    item = g_multiItemByCount[5][2];
-                    break;
-                case ITEM_TRIPLE_TERESA:
-                    item = g_multiItemByCount[6][2];
-                    break;
-                case ITEM_TRIPLE_GABYOU:
-                    item = g_multiItemByCount[7][2];
-                    break;
-                case ITEM_TRIPLE_KAKUKAKU_TIYA:
-                    item = g_multiItemByCount[8][2];
-                    break;
-                case ITEM_TRIPLE_HARISENBON:
-                    item = g_multiItemByCount[9][2];
-                    break;
-                case ITEM_TRIPLE_RAKUGAKI_PEN:
-                    item = g_multiItemByCount[10][2];
-                    break;
-                case ITEM_TRIPLE_TATUMAKI:
-                    item = g_multiItemByCount[11][2];
-                    break;
-                case ITEM_TRIPLE_KURO_KOURA:
-                    item = g_multiItemByCount[12][2];
-                    break;
-                }
-                this->hud->SetItem(item, 0);
+                this->hud->SetItem(MultiItemIcon(this->slots[slot].itemId, 3), 0);
             }
         }
     } else {
@@ -462,30 +429,7 @@ unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsign
         }
         return 0;
     }
-    this->slots[3].itemId = item;
-    this->slots[3].uses = 1;
-    this->slot = 3;
-    this->lastSlot = 3;
-    this->timer = 1;
-    this->active = 1;
-    this->usesLeft = 1;
-    switch (this->slots[3].itemId) {
-    case ITEM_TRIPLE_SHELL:
-    case ITEM_TRIPLE_BANANA:
-    case ITEM_TRIPLE_KINOKO:
-    case ITEM_TRIPLE_PIE:
-    case ITEM_TRIPLE_TARAI:
-    case ITEM_TRIPLE_ENMAKU:
-    case ITEM_TRIPLE_TERESA:
-    case ITEM_TRIPLE_GABYOU:
-    case ITEM_TRIPLE_KAKUKAKU_TIYA:
-    case ITEM_TRIPLE_HARISENBON:
-    case ITEM_TRIPLE_RAKUGAKI_PEN:
-    case ITEM_TRIPLE_TATUMAKI:
-    case ITEM_TRIPLE_KURO_KOURA:
-        this->usesLeft = 3;
-        break;
-    }
+    PutGivenItem(item);
     return 1;
 }
 
