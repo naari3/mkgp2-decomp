@@ -923,13 +923,13 @@ int clGameBattle::Update()
             reverseFlag->SetReversing(1);
             stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 1);
+                stats->TickWrongWay(GetDisplayBufferIndex(), 1);
             }
         } else {
             reverseFlag->SetReversing(0);
             stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
-                stats->AccumDistanceCounter(GetDisplayBufferIndex(), 0);
+                stats->TickWrongWay(GetDisplayBufferIndex(), 0);
             }
         }
         if (g_isCommHost == 1) {

@@ -365,9 +365,9 @@ unsigned char TitleCheck_NoBumpsNoWalls(void)
     return 0;
 }
 
-unsigned char TitleCheck_Distance900(void)
+unsigned char TitleCheck_WrongWay900(void)
 {
-    if (g_totalDistance >= 900) {
+    if (g_wrongWayFrames >= 900) {
         SetTitle(0x51, 0);
         return 1;
     }

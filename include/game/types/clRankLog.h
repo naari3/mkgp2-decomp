@@ -34,7 +34,7 @@ public:
     void HandleRaceResult(int result, int running);
     void RefreshDerivedStats();
     void OnRoundComplete();
-    void AccumDistanceCounter(int slot, unsigned char moving);
+    void TickWrongWay(int slot, unsigned char reversing);
     void OnAttract();
     void OnRaceStart();
     void UpdatePerFrame();

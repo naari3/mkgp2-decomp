@@ -50,7 +50,7 @@ int g_jumpCount; /* jumps this race (IncJumpCount); 50 earn a title */
 unsigned char g_longDriftDone; /* a drift of 5 s or more this race (OnDriftEnd) */
 int g_technicalSection;
 int g_rankLogPrevSection;
-int g_totalDistance;
+int g_wrongWayFrames;
 /* Per-race title statistics of the local kart, cleared by initStartRace. */
 int g_kartBumps; /* bumps into another kart (OnKartBump) */
 int g_ladyBumps; /* of those, by a kart not CHARA_PEACH / CHARA_MSPACMAN into one that is */
@@ -904,7 +904,7 @@ extern "C++" void clRankLog::initStartRace()
     g_technicalSection = 0;
     g_rankLogPrevSection = 0;
     g_technicalTitleGrade = -1;
-    g_totalDistance = 0;
+    g_wrongWayFrames = 0;
     g_kartBumps = 0;
     g_ladyBumps = 0;
     g_wallHits = 0;
@@ -1111,14 +1111,16 @@ extern "C++" void clRankLog::OnWallHit(int slot)
     }
 }
 
-void clRankLog::AccumDistanceCounter(int slot, unsigned char moving) {
+/* Each frame of a race: counts the frames the kart drives the wrong way
+ * in a row (900 = 15 s earn a title and stay). */
+void clRankLog::TickWrongWay(int slot, unsigned char reversing) {
     if (IsLocalSlot(slot) == 1) {
-        if (moving) {
-            if (g_totalDistance < 900) {
-                g_totalDistance++;
+        if (reversing) {
+            if (g_wrongWayFrames < 900) {
+                g_wrongWayFrames++;
             }
-        } else if (g_totalDistance < 900) {
-            g_totalDistance = 0;
+        } else if (g_wrongWayFrames < 900) {
+            g_wrongWayFrames = 0;
         }
     }
 }
@@ -1168,7 +1170,7 @@ TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps,
     TitleCheck_ResultRightAfterJump, TitleCheck_ThreeShieldBlocks, TitleCheck_HazardPasses, TitleCheck_LongDrift,
     TitleCheck_SecondPlay, TitleCheck_FiftyJumps, TitleCheck_NoItemUsed, TitleCheck_SixKartGearHits,
-    TitleCheck_NoBumpsNoWalls, TitleCheck_Distance900, TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits,
+    TitleCheck_NoBumpsNoWalls, TitleCheck_WrongWay900, TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits,
     TitleCheck_NineThrowHits, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ItemsLeftLowRank,
     TitleCheck_HitSevenTimes, TitleCheck_FewBoxItems, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
     TitleCheck_TechGradeMax_NoLoss, TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
@@ -1177,7 +1179,7 @@ TitleCheckFn RankLog_GpTitleChecks[32] = {
 TitleCheckFn RankLog_TaTitleChecks[16] = {
     TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone,
     TitleCheck_HazardPasses, TitleCheck_LongDrift, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
-    TitleCheck_Distance900, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
+    TitleCheck_WrongWay900, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
     TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_SundayThirdRound, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_BtTitleChecks[40] = {
@@ -1185,7 +1187,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, TitleCheck_CoinMilage,
     TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps, TitleCheck_ResultRightAfterJump, TitleCheck_ThreeShieldBlocks,
     TitleCheck_HazardPasses, TitleCheck_LongDrift, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
-    TitleCheck_NoItemUsed, TitleCheck_SixKartGearHits, TitleCheck_NoBumpsNoWalls, TitleCheck_Distance900,
+    TitleCheck_NoItemUsed, TitleCheck_SixKartGearHits, TitleCheck_NoBumpsNoWalls, TitleCheck_WrongWay900,
     TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits, TitleCheck_NineThrowHits, TitleCheck_Coins180,
     TitleCheck_WinAfterNonWin, TitleCheck_UpgradedKartVsWin, TitleCheck_ItemsLeftLowRank, TitleCheck_HitSevenTimes,
     TitleCheck_FewBoxItems, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
