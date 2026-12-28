@@ -73,10 +73,6 @@ void operator delete(void *);
 #include "game/types/clGameTimeAttack.h"
 
 extern "C" {
-extern const float lbl_806D47DC;
-extern const float lbl_806D47E0;
-extern const float lbl_806D47EC;
-extern const float lbl_806D47F4;
 
 #include "sysdolphin/baselib/random.h"
 extern int g_raceRandSeed;

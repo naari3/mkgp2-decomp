@@ -13,7 +13,6 @@
 #include "game/RaceContext.h"
 
 extern "C" {
-extern const char lbl_80369C94[], lbl_80369CCC[];
 extern struct clScreenEffect *g_screenEffect;
 #include "game/PathCursor.h"
 #include "game/MemoryManager_Alloc.h"
