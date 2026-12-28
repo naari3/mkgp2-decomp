@@ -90,7 +90,7 @@ static short mileageCharacter[CHARA_COUNT][2] = {
     {0x1cba,0xc35}, /* CHARA_WALUIGI */
     {0x1cbe,0xc39} /* CHARA_MAMETCH */
 };
-static MileageEntry mileageEntries[10] = {
+static MileageEntry mileageEntries[NAMCAM_FRAMES - 1] = {
     {70,0xc44,0x1cc9},{310,0xc40,0x1cc5},{550,0xc3f,0x1cc4},
     {790,0xc41,0x1cc6},{1030,0xc42,0x1cc7},{1270,0xc45,0x1cca},
     {1510,0xc47,0x1ccc},{1750,0xc43,0x1cc8},{1990,0xc48,0x1ccd},
@@ -106,25 +106,25 @@ static MileageEntry mileageEntries[10] = {
 clFlowNamcam::clFlowNamcam() {
     SetSyncTarget(FLOW_NAMCAM);
     PreloadResource(0x18dd);
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < NAMCAM_FRAMES; i++) {
         available[i] = 0;
     }
     available[0] = 1;
     if (GetCoinMilage(&g_playerData) < mileageEntries[0].miles) {
-        available[rand() % 10 + 1] = 1;
+        available[rand() % (NAMCAM_FRAMES - 1) + 1] = 1;
     } else {
-        for (int i = 1; i < 11; i++) {
+        for (int i = 1; i < NAMCAM_FRAMES; i++) {
             if (GetCoinMilage(&g_playerData) >= mileageEntries[i - 1].miles) {
                 available[i] = 1;
             }
         }
     }
     if (!IsCardPlayAvailable()) {
-        for (int i = 1; i < 11; i++) {
+        for (int i = 1; i < NAMCAM_FRAMES; i++) {
             available[i] = 1;
         }
     }
-    for (int i = 0; i < 11; i++) {
+    for (int i = 0; i < NAMCAM_FRAMES; i++) {
         if (i == 0) {
             icons[i] = new Sprite(0x1b2, 0, 0);
             icons[i]->SetAnimParam(0xc32, mileageCharacter[g_characterId][1]);
@@ -220,7 +220,7 @@ clFlowNamcam::~clFlowNamcam() {
     delete cursorL;
     delete cursorR;
     delete namcam;
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < NAMCAM_FRAMES; i++) {
         delete icons[i];
         delete labels[i];
     }

@@ -6,13 +6,16 @@
 struct Sprite
 ;struct NamCamCapture;
 
+/* Photo frames: frame 0 is the character's, 1 to 10 come with coin mileage. */
+enum { NAMCAM_FRAMES = 0xB };
+
 /* The NamCam photo and frame step of the game flow (clFlowNamcam.cpp). */
 class clFlowNamcam : public clFlowProcess {
 public:
     /* 0x04 */ int selection;
     /* 0x08 */ int count;
     /* 0x0C */ unsigned char complete;
-    /* 0x0D */ unsigned char available[0xB];
+    /* 0x0D */ unsigned char available[NAMCAM_FRAMES];
     /* 0x18 */ unsigned char skip;
     /* 0x19 */ unsigned char captured;
     /* 0x1A */ unsigned char pad_0x1a[2];
@@ -28,7 +31,7 @@ public:
     /* 0x40 */ Sprite *slots[2];
     /* 0x48 */ Sprite *cursorL;
     /* 0x4C */ Sprite *cursorR;
-    /* 0x50 */ Sprite *icons[0xB];
+    /* 0x50 */ Sprite *icons[NAMCAM_FRAMES];
     /* 0x7C */ Sprite *labels[0xB];
     /* 0xA8 */ Sprite *prompt;
     /* 0xAC */ NamCamCapture *namcam;
