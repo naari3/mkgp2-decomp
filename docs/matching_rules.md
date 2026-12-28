@@ -24,6 +24,11 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-28 03:45Z: before writing a function that nothing calls (or keeping
+  a one-function file), check the unit's neighbours for a member of its class:
+  `tools/helpers/boundary_owners.py` lists them. One invented function and
+  eight misplaced boundaries went this way (`docs/thread_tips.md`, "A wrong
+  file boundary can look like a dropped function").
 - 2026-12-28 03:20Z: a function whose first argument is its class (`X_Do(X *self,
   ...)`) is written as a member, `X::Do(...)`, and called as one. About 160 were
   converted; what stays free and why is in `docs/thread_tips.md`, "C functions

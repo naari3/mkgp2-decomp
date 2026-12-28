@@ -9,7 +9,6 @@
 #include "game/types/clCarObject.h"
 #include "game/types/clNormal3D.h"
 #include "game/HudManager.h"
-#include "game/types/VObj.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
@@ -139,7 +138,6 @@ struct InputManager;
  * the brake flag is a bool here: this unit passes its condition directly
  * (no mask before the call), the others pass an int. */
 struct clCGame;
-#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
@@ -434,10 +432,6 @@ extern "C" {
 
 /* ref_DEC follows the canonical HSD object.h inline. */
 /* The car is deleted through its second virtual slot. */
-struct BiribiriCarVirtual {
-    virtual void key();
-    virtual ~BiribiriCarVirtual();
-};
 static inline int BiribiriRefDec(BiribiriLight *obj) {
     unsigned char unreferenced;
     if ((unreferenced = (obj->references == (unsigned short)0xFFFF))) {

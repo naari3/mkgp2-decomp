@@ -25,7 +25,7 @@ char *g_demoYICoinJointPrefix = "YI_challengete_coin";
 #include "game/types/clCGameDemoYI.h"
 #include "game/JObjInline.h"
 #include "game/types/str_fns.h"
-#include "game/CObjLineBuffer.h"
+#include "game/types/clCamera.h"
 #include "game/Cull_SphereInFrustum.h"
 extern "C" {
 #include "game/CoinSystem.h"
@@ -144,7 +144,7 @@ void clCGameDemoYI::Draw() {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
-        CameraFrustum frustum = *CObj_GetFrustum(scene);
+        CameraFrustum frustum = *scene->GetFrustum();
         /* sic: adds to the top plane's x, y, z and d. Widening the frustum
          * would add to the d of each of the four planes. */
         for (int k = 0; k < 4; k++) (&frustum.top.x)[k] += 20.0f;

@@ -4732,3 +4732,73 @@ Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 | 0x800364D8 | `Terrain_StepAndResolve` | `StepAndResolve__14TerrainStepperFv` |
 | 0x80036710 | `Terrain_WallEdgeTest` | `WallEdgeTest__14TerrainStepperFv` |
 | 0x8011DCA4 | `ResourceSlot_Load` | `Load__12ResourceSlotFi` |
+||||||| base
+
+## 2026-12-28 03:30Z: clEffectSteering and clEffectSpeed
+
+EffectSteering is clEffectSteering, the name its own debug text prints
+("clEffectSteering::initStandard type err"). SpeedInitOwner, its counterpart in
+ef_speed.cpp, is clEffectSpeed (by analogy; the image names only
+nsEffectSpeed::clAction*). Both use FrameCounter (game/types/FrameCounter.h, was
+ESCounter). game/ef_speed.h is game/types/clEffectSpeed.h, and
+game/types/EffectSteering.h is game/types/clEffectSteering.h.
+
+__dt__23AIOwn<14SpeedInitOwner>Fv	__dt__22AIOwn<13clEffectSpeed>Fv
+__dt__23AIOwn<14EffectSteering>Fv	__dt__25AIOwn<16clEffectSteering>Fv
+ReleaseAndClear__14EffectSteeringFv	ReleaseAndClear__16clEffectSteeringFv
+HasContent__14EffectSteeringFv	HasContent__16clEffectSteeringFv
+TickAndGet__14EffectSteeringFv	TickAndGet__16clEffectSteeringFv
+InitForDelay__14EffectSteeringFif	InitForDelay__16clEffectSteeringFif
+InitForScale__14EffectSteeringFff	InitForScale__16clEffectSteeringFff
+InitForShake__14EffectSteeringFffff	InitForShake__16clEffectSteeringFffff
+InitForSplit__14EffectSteeringFif	InitForSplit__16clEffectSteeringFif
+SetInputViscosityTarget__14EffectSteeringFf	SetInputViscosityTarget__16clEffectSteeringFf
+InitForViscosity__14EffectSteeringFffffff	InitForViscosity__16clEffectSteeringFffffff
+InitForViscosity_Uniform__14EffectSteeringFfff	InitForViscosity_Uniform__16clEffectSteeringFfff
+InitForVibrate_Untimed__14EffectSteeringFff	InitForVibrate_Untimed__16clEffectSteeringFff
+InitForVibrate__14EffectSteeringFfff	InitForVibrate__16clEffectSteeringFfff
+InitForLock__14EffectSteeringFff	InitForLock__16clEffectSteeringFff
+__dt__14EffectSteeringFv	__dt__16clEffectSteeringFv
+__ct__14EffectSteeringFP11clCarObjectUc	__ct__16clEffectSteeringFP11clCarObjectUc
+__dt__14SpeedInitOwnerFv	__dt__13clEffectSpeedFv
+__ct__14SpeedInitOwnerFP11clCarObject	__ct__13clEffectSpeedFP11clCarObject
+EffectSpeed_Stop	Stop__13clEffectSpeedFv
+EffectSpeed_TickTimer	TickTimer__13clEffectSpeedFv
+EffectSpeed_ApplyGripScale	ApplyGripScale__13clEffectSpeedFff
+EffectSpeed_ApplySpeedScale	ApplySpeedScale__13clEffectSpeedFff
+
+## 2026-12-28 03:35Z: real classes instead of partial views
+
+Gone: VObj (clCamera, clACamera), RaceCam (clACamera), CourseFx (clLensFlare),
+PhysicsCollisionCar (clCarObject; its slot 0x3C is clCarObject::Collide),
+PtrVec (std::vector), ShadowAreaMgr_private.h (game/types/clShadowManager.h),
+the second TextRow. The time-attack run of clCSSceneAccoladeTA is TaRun (was a
+second TaEntry). clNormal3DNodeManager, clPlaneHitManager, clShadowManager and
+SprScene have their functions as members.
+
+clPlaneHitManager_RaycastThunk	RaycastFaces__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec
+clPlaneHitManager_AddFace	AddFace__17clPlaneHitManagerFPC17SpecialFaceSource
+cLNormal3DWrap_Mgr_ReleaseSlot	ReleaseSlot__21clNormal3DNodeManagerFP19cLNormal3DWrap_Slot
+cLNormal3DWrap_Mgr_AcquireSlot	AcquireSlot__21clNormal3DNodeManagerFiUc
+ShadowAreaMgr_QueryPoint	QueryPoint__15clShadowManagerCFfff
+ComputeEdgeNormals__15ShadowAreaEntryFP13ShadowAreaSrc	ComputeEdgeNormals__15ShadowAreaEntryFP15ShadowAreaFaces
+SceneCache_AcquireNormal	AcquireModel__8SprSceneFi
+SceneCache_Acquire	Acquire__8SprSceneFUiUi
+SceneCache_AcquireModel	AcquireLights__8SprSceneFi
+SceneCache_AcquireACamera	AcquireACamera__8SprSceneFi
+ModelView_Draw	DrawPage__16clCSSceneAttractFv
+ModelView_UpdateDone	UpdatePage__16clCSSceneAttractFv
+CObj_GetFrustum	GetFrustum__8clCameraFv
+DebugOverlay_KartPhysics	DrawDebugOverlay__12KartMovementFv
+
+Files joined (12-28 03:40Z): CObjLineBuffer.cpp -> Scene3D.cpp,
+nokonoko/BBox_HideAll.cpp -> bbox/BBox.cpp, clFlowTitle_PollEntry.cpp ->
+clFlowTitle.cpp, RaceScene_RenderFrame.cpp -> clGameBattle.cpp,
+BtMode_RenderFrame.cpp -> clGameTimeAttack.cpp,
+kartmove/DebugOverlay_KartPhysics.cpp -> kartmove/KartMovement.cpp.
+Functions moved: clCarObject::SetIsPlayer / ToggleCoinJump (ISESlot.cpp ->
+car.cpp), clMnSetting::SetCup (UISeHelpers.cpp -> clMnSetting.cpp),
+clCSSceneAttract::UpdatePage / DrawPage (clCSSceneAccolade.cpp ->
+clCSSceneAttract.cpp).
+IsSpawnTableTerminator	IsEnd__8SpawnRowCFv
+clItemBox_FactoryCreate	CreateItemBox__8SpawnRowCFv

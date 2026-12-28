@@ -52,7 +52,7 @@ clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     }
     cur = spawn;
     n = 0;
-    while (!IsSpawnTableTerminator(cur)) {
+    while (!cur->IsEnd()) {
         for (j = 0; j < n; ++j) {
             float dx = points[j].x - cur->x;
             float dz = points[j].z - cur->z;

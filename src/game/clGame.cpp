@@ -6777,19 +6777,6 @@ static inline NameBool contains_at(const NameCode *p, const NameCode *set, int c
     return found;
 }
 
-static inline NameBool at_boundary(const NameCode *p, const NameCode *set, int count)
-{
-    NameBool found = 0;
-    int i;
-    if (p) {
-        for (i = 0; i < count; i++) {
-            if (*p == *set) { found = 1; break; }
-            set++;
-        }
-    }
-    return found;
-}
-
 static inline int extract_one(const NameCode *buf, NameCode *out, int position,
                              const NameCode *set, int count)
 {

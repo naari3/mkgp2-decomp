@@ -244,8 +244,7 @@ clNormal3DNodeManager::~clNormal3DNodeManager() {
     delete[] m_handles;
 }
 
-extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeManager *mgr, int index, unsigned char flags)
-{
+cLNormal3DWrap_Slot *clNormal3DNodeManager::AcquireSlot(int index, unsigned char flags) {
     const char *archive;
     cLNormal3DWrap_Slot *slot;
 
@@ -253,30 +252,29 @@ extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeMan
         return 0;
     }
     archive = g_effectModelTable[index].archive;
-    if (mgr->m_handles[index]->GetInstance() != 0) {
-        slot = mgr->PopFreeSlot();
+    if (this->m_handles[index]->GetInstance() != 0) {
+        slot = this->PopFreeSlot();
         if (slot == 0) {
             return 0;
         }
-        mgr->m_handles[index]->IncRefcount();
-        slot->Activate(mgr->m_handles[index], index);
+        this->m_handles[index]->IncRefcount();
+        slot->Activate(this->m_handles[index], index);
         return slot;
     }
-    mgr->m_handles[index]->SetInstance(new clNormal3D(archive, flags));
-    mgr->m_handles[index]->IncRefcount();
-    slot = mgr->PopFreeSlot();
-    slot->Activate(mgr->m_handles[index], index);
+    this->m_handles[index]->SetInstance(new clNormal3D(archive, flags));
+    this->m_handles[index]->IncRefcount();
+    slot = this->PopFreeSlot();
+    slot->Activate(this->m_handles[index], index);
     return slot;
 }
 
-extern "C" void cLNormal3DWrap_Mgr_ReleaseSlot(clNormal3DNodeManager *mgr, cLNormal3DWrap_Slot *slot)
-{
+void clNormal3DNodeManager::ReleaseSlot(cLNormal3DWrap_Slot *slot) {
     if (slot != 0) {
         slot->model->GetArchive();
         slot->Deactivate();
-        if (mgr->m_freeCount < 0x200) {
-            mgr->m_freeList[mgr->m_freeCount] = slot;
-            mgr->m_freeCount++;
+        if (this->m_freeCount < 0x200) {
+            this->m_freeList[this->m_freeCount] = slot;
+            this->m_freeCount++;
         }
     }
 }

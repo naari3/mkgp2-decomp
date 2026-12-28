@@ -5,6 +5,7 @@
  * the first, so the source runs against the addresses and ~TerrainStepper, the
  * unit's last function, comes first. Indexed cell and triangle traversal keeps
  * the original array bases. */
+#include "game/types/clPlaneHitManager.h"
 #include "game/types/TerrainTri.h"
 #include "game/types/TerrainCell.h"
 #include "game/types/TerrainGrid.h"
@@ -337,7 +338,7 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec
 
         a.y += 1.0f;
         b.y += 1.0f;
-        if (clPlaneHitManager_RaycastThunk(mesh, &a, &b, outPos, outNormal) == 1) {
+        if (mesh->RaycastFaces(&a, &b, outPos, outNormal) == 1) {
             Terrain_GetGroundHeightWithPenetration(outPos, &outPos->y, 0, 0, 0.0f);
             return 1;
         }

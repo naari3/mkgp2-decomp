@@ -2044,7 +2044,7 @@ lbl_8037DA90	sSnowZones
 lbl_8037DB78	sShortPositions
 lbl_8037DB98	sLongPositions
 lbl_8037DBD8	sZeroVec
-lbl_8037DD78	DebugOverlay_KartPhysics_rodata_8037DD78
+lbl_8037DD78	g_kartMovementUnusedScales
 lbl_803810A8	sSpeedCurves
 lbl_80383CF8	kKartParams_CcVariant1_100cc_Curve1
 lbl_80383D30	kKartParams_CcVariant1_100cc_Curve2

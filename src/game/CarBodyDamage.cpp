@@ -22,6 +22,7 @@
  *
  * -sym on: the four weak C7Owner destructors are the .text of
  * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions. */
+#include "game/types/clPlaneHitManager.h"
 #include "game/types/Quatc.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/clCarObject.h"
@@ -163,7 +164,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
         Vec to = { base.x, start.v[13] - axis.y, base.z };
         Vec hit;
         Vec normal;
-        if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
+        if (mesh->RaycastFaces(&from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
     }
@@ -187,7 +188,7 @@ inline void nsCarBodyDamage::clFlyDamage::Snap() {
         Vec to = { start.v[12], start.v[13] - vel.y, start.v[14] };
         Vec hit;
         Vec normal;
-        if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
+        if (mesh->RaycastFaces(&from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
     }
@@ -213,7 +214,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
         Vec to = { pos.x, start.v[13] - 5.0f, pos.z };
         Vec hit;
         Vec normal;
-        if (clPlaneHitManager_RaycastThunk(mesh, &from, &to, &hit, &normal) == 1) {
+        if (mesh->RaycastFaces(&from, &to, &hit, &normal) == 1) {
             start.v[13] = hit.y - 25.0f;
         }
     }

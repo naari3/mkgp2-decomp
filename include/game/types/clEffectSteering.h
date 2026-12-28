@@ -1,52 +1,14 @@
-#ifndef GAME_TYPES_EFFECTSTEERING_H
-#define GAME_TYPES_EFFECTSTEERING_H
+#ifndef GAME_TYPES_CLEFFECTSTEERING_H
+#define GAME_TYPES_CLEFFECTSTEERING_H
 
-/* The kart's steering-wheel effect (clEffectSteering in its debug text),
+/* The kart's steering-wheel effect (its debug text names the class),
  * owned by clCarObject (car.cpp); members in game/EffectSteering.cpp. One
  * clAction per effect type; `input` is the one running, picked by
  * initStandard from `inputMode`. */
 #include "game/AIOwn.h"
+#include "game/types/FrameCounter.h"
 extern "C++" { /* car.cpp includes it inside an extern "C" block */
 
-/* A frame counter: counts from 0 to `end` by `step`. */
-struct ESCounter {
-    int start, end, cur, step;
-    unsigned char active;
-
-    ESCounter() : start(0), end(0), step(0), active(0) {}
-
-    unsigned char Tick()
-    {
-        if (!active) {
-            return 0;
-        }
-        cur += step;
-        if (step > 0) {
-            if (end < cur) {
-                active = 0;
-                cur = end;
-            }
-        } else if (end > cur) {
-            active = 0;
-            cur = end;
-        }
-        return active;
-    }
-    /* Start counting to `frames` again, unless the count is still running. */
-    void Restart(int frames)
-    {
-        if (step > 0) {
-            if (end < start) return;
-        } else if (end > start) {
-            return;
-        }
-        start = 0;
-        cur = start;
-        end = frames;
-        step = 1;
-        active = 1;
-    }
-};
 namespace nsEffectSteering {
 struct clAction;
 struct clActionLock;
@@ -59,9 +21,9 @@ struct clActionScale;
 struct clActionDelay;
 }
 
-/* EffectSteering::inputMode: which action initStandard binds to `input`.
+/* clEffectSteering::inputMode: which action initStandard binds to `input`.
  * VIBRATE runs for its own frame count, VIBRATE_UNTIMED for the whole
- * effect (EffectSteering::InitForVibrate_Untimed). No Init function sets
+ * effect (clEffectSteering::InitForVibrate_Untimed). No Init function sets
  * INPUT_VISCOSITY. */
 enum ESInputMode {
     ESINPUT_NONE = 0,
@@ -76,10 +38,10 @@ enum ESInputMode {
     ESINPUT_DELAY = 9
 };
 
-struct EffectSteering {
+struct clEffectSteering {
     clCarObject *owner;
     unsigned char mode;
-    ESCounter counter;              /* 0x08 frames the effect runs */
+    FrameCounter counter;              /* 0x08 frames the effect runs */
     int inputMode;                  /* 0x1C ESInputMode */
     nsEffectSteering::clAction *input;                /* 0x20 */
     AIOwn<nsEffectSteering::clActionLock> lock;       /* 0x24 ESINPUT_LOCK */
@@ -92,8 +54,8 @@ struct EffectSteering {
     AIOwn<nsEffectSteering::clActionDelay> delay;     /* 0x40 ESINPUT_DELAY */
     float speed;                    /* 0x44 the speed the effect hands back */
     float force;                    /* 0x48 */
-    EffectSteering(clCarObject *, unsigned char);
-    ~EffectSteering();
+    clEffectSteering(clCarObject *, unsigned char);
+    ~clEffectSteering();
     inline float Speed();
 
     void ReleaseAndClear();
@@ -112,4 +74,4 @@ struct EffectSteering {
 };
 
 } /* extern "C++" */
-#endif /* GAME_TYPES_EFFECTSTEERING_H */
+#endif /* GAME_TYPES_CLEFFECTSTEERING_H */

@@ -19,7 +19,6 @@
  * countdowns and their text holders).
  */
 
-#include "game/types/VObj.h"
 #include "game/types/clCSKartModel.h"
 
 #include "game/types/LapSlot.h"

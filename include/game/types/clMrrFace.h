@@ -1,5 +1,6 @@
 #ifndef GAME_CLMRRFACE_H
 #define GAME_CLMRRFACE_H
+#include "game/types/VObject.h"
 #include "game/FlowScene.h"
 #include "game/clEnemyParam.h"
 #include "game/GameIds.h"

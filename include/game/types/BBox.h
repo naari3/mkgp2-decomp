@@ -30,7 +30,7 @@ typedef struct BBox {
     void Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius);
     void Clear();
     void SetBounds(Vec *min, Vec *max);
-    void Visible();  /* game/nokonoko/BBox_HideAll.cpp */
+    void Visible();
     void Hide();
     void HideList();
 } BBox;

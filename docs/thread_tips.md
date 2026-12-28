@@ -2442,10 +2442,10 @@ clInputInterface.cpp, not part of clInputJAMMA.cpp).
 
 ### nsEffectSpeed.cpp (was EffectSpeedAction_SpeedScale_Dtor.cpp) (12-18)
 
-C7SpeedOwners_Dtor.cpp, the unit before it, was SpeedInitOwner's destructor
+C7SpeedOwners_Dtor.cpp, the unit before it, was clEffectSpeed's destructor
 (same layout: 0x20 bytes of state and two owning pointers). The file is
 `-inline deferred`, so the function at the lowest address is the LAST one in
-the source: `SpeedInitOwner::~SpeedInitOwner() {}` after the two action
+the source: `clEffectSpeed::~clEffectSpeed() {}` after the two action
 destructors matched at once. When a small unit sits right before a deferred
 file, try it as that file's last definition.
 
@@ -4528,7 +4528,7 @@ inline too:
   then ~auto_ptr<clCSModel>. Backwards: the models are named first, then the
   1848-byte HudResSet constructor, then the holder. The constructor is an
   `inline` one (too large to be expanded) and nothing else is needed.
-- ef_speed: behind ~SpeedInitOwner come ~clActionSpeedScale and
+- ef_speed: behind ~clEffectSpeed come ~clActionSpeedScale and
   ~clActionMueScale; behind the constructor ~auto_ptr<Mue>, Mue::Reset,
   ~auto_ptr<SpeedScale>, SpeedScale::Reset. Both action classes and their
   base are inline throughout, also the base's destructor (that puts the three
@@ -14411,3 +14411,42 @@ for a header switch that hides the inline destructor from some units.
   source order, the target has them reversed), NamCam_* on NamCamFlow (.sbss
   order), JointByName_* (the slot is the second argument in r4, so they are free
   functions), Scene_Update/Scene_Draw (null-check wrappers of the virtuals).
+  Also left: ItemObject_* and ItemTracker_* (ItemTracker.cpp, ItemObjectManager.cpp).
+  Every one of them tests its first argument for null, and the item ticks are
+  plain `void (*)(ItemObject *)` callbacks, so a C-style interface is at least as
+  likely as members. The code is the same either way: SpriteSlot and DrawEffect,
+  which became members on 12-28, have a few such tests too, so their member form
+  is a choice for reading, not a finding.
+
+## A wrong file boundary can look like a dropped function (12-28)
+
+clCSSceneAttract.cpp ended with an invented function that called
+clTaskInterface's Update, IsDone and Draw, because the class's weak members
+come out in that order. The two functions just in front of the unit's first
+one (ModelView_UpdateDone and ModelView_Draw, then the last of
+clCSSceneAccolade.cpp) do exactly that. They are clCSSceneAttract::UpdatePage
+and DrawPage now, the boundary moved from 0x8014D540 to 0x8014D4B8 (two extab
+entries with it), and the invented function is gone. Before inventing a
+function that nothing calls, read the neighbours on both sides of the unit:
+one that has no string, no pool literal and no data of its own fits either
+file. The sign was a type of the other unit that this unit could not include
+without emitting its weak functions.
+
+tools/helpers/boundary_owners.py lists such edges. Moved on 12-28, all with the
+same main.dol: clCarObject::SetIsPlayer / ToggleCoinJump from ISESlot.cpp to
+car.cpp (`camera->` works there, the old unit needed `camera.p`), clMnSetting::SetCup
+from UISeHelpers.cpp, CObjLineBuffer.cpp into Scene3D.cpp, BBox_HideAll.cpp into
+BBox.cpp, clFlowTitle_PollEntry.cpp into clFlowTitle.cpp, RaceScene_RenderFrame.cpp
+into clGameBattle.cpp, BtMode_RenderFrame.cpp into clGameTimeAttack.cpp and
+DebugOverlay_KartPhysics.cpp into KartMovement.cpp. Three of them were listed above
+as "known not joinable" or with flags that differ: the flags of a small unit are
+often only one of several that fit, so try the big unit's flags first.
+Left: DbgScene_InitAnimSlotArray.cpp, PlayerData_FromLegacyCard.cpp, and
+clRsCardT1::Finish (first of clRsContinue.cpp). With Finish inline in
+types/clRsCardT1.h (-sym on: a section of its own) only the order is wrong:
+__sinit goes into the section of the last header that got one, here
+`<vector>`'s (__vector_deleter<KeyGroup>, asked for by ~NameEntry), and
+Finish's section is made just before that one. The target needs the deleter
+generated before clRsCardT1's table asks for Finish. ItemBoxSpawn.cpp is a unit
+of its own (clItemBox.cpp's __sinit stands in front of it); its two functions
+are SpawnRow's.

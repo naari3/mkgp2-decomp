@@ -38,11 +38,6 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clDNBress.h"
 
-struct FireFuncs {
-    SpawnFn spawn;
-    UpdFn upd;
-};
-
 extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"

@@ -4,6 +4,7 @@
  * join the special face mesh (they become solid) and it grows up with an
  * overshoot. Draw, update, destructor and constructor: deferred code
  * generation emits the definitions in reverse source order. */
+#include "game/types/clPlaneHitManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
 #include "game/singleton.h"
@@ -218,7 +219,7 @@ void clKPTrap::Update() {
                 e->state = GROW_GROWING;
                 mesh = teSingleton<clPlaneHitManager>::GetInstance();
                 for (f = 0; f < e->faceCount; f++) {
-                    clPlaneHitManager_AddFace(mesh, &e->faces[f]);
+                    mesh->AddFace(&e->faces[f]);
                 }
             }
             break;

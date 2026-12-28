@@ -1266,9 +1266,9 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     }
     if (!hit && g_objCollChecker) {
         for (int slot = 0; slot < 4; ++slot) {
-            PhysicsCollisionCar *car = (PhysicsCollisionCar *)GetPlayerCarBySlot(slot);
+            clCarObject *car = GetPlayerCarBySlot(slot);
             if (car) {
-                float *matrix = ((clCarObject *)car)->GetTransformMatrix();
+                float *matrix = car->GetTransformMatrix();
                 float rotationMatrix[12];
                 float rotation[4];
                 Mtx4x4_TransposeTo4x3(matrix, rotationMatrix);
@@ -1297,7 +1297,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
                     PSVECNormalize(&delta, &delta);
                     direction.Set(delta.x, delta.y, delta.z);
                     penetration = g_enemyKartHitRadius[0] * scale + g_enemyKartHitRadius[0] - PSVECDistance(&otherPosition, &previous);
-                    car->OnKartHit(g_enemyThinks[kartId]->GetDriver());
+                    car->Collide(g_enemyThinks[kartId]->GetDriver());
                     break;
                 }
             }

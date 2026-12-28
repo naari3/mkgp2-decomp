@@ -578,14 +578,6 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
  */
 #include "game/types/size_t.h"
 
-struct TexObjData {
-    unsigned int words[8];
-};
-
-struct TlutObjData {
-    unsigned int words[3];
-};
-
 #include "game/types/TEXHeader.h"
 
 #include "game/types/TEXDescriptor.h"

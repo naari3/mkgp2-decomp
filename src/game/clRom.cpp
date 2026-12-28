@@ -3,6 +3,7 @@
  * ("%s retry %d") is one string for the out-of-line constructor and for the
  * copy expanded into FileLoader_Open, and the destructor is expanded into the
  * three deletes. */
+#include "game/types/clPlaneHitManager.h"
 #include "game/clRom.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
@@ -238,7 +239,7 @@ extern "C" int Collision_RegisterSpecialFaces(void)
                 face.vertices[2].y = f->verts[2].y;
                 face.vertices[2].z = f->verts[2].z;
                 face.count = 3;
-                clPlaneHitManager_AddFace(mesh, &face);
+                mesh->AddFace(&face);
                 count++;
             }
             f++;

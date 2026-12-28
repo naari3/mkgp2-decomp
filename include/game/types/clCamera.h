@@ -29,6 +29,7 @@ struct clCamera {
     int SetViewMatrix(const void *matrix);
     int SetEyePosition(const void *value);
     int SetMode(unsigned char value);
+    CameraFrustum *GetFrustum();
     int SetInterest(const void *value);
     int SetPerspective(float fov, float aspect);
     void GetPerspective(float *fov, float *aspect);

@@ -342,3 +342,30 @@ int clCamera::SetFarClip(float farPlane) {
     }
     return 1;
 }
+
+CameraFrustum *clCamera::GetFrustum() {
+    return &this->frustum;
+}
+
+int clCamera::SetMode(unsigned char value) {
+    this->mode = value;
+    return 1;
+}
+
+/* One more display mode that counts as enabled, besides 1, 2 and 4. Nothing
+ * in the linked program sets it. */
+int g_enabledDisplayMode;
+
+/* Profiler.cpp asks before it writes debug text to a channel. */
+extern "C" unsigned char IsDisplayModeEnabled(int mode) {
+    if (mode == 1) {
+        return 1;
+    }
+    if (mode == 2) {
+        return 1;
+    }
+    if (mode == 4) {
+        return 1;
+    }
+    return mode == g_enabledDisplayMode;
+}

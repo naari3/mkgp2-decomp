@@ -35,10 +35,6 @@ struct RaceSound; extern RaceSound *g_raceSound;
 }
 /* --- native C++ island (deleting-destructor shape, see clCGameRB.cpp) --- */
 #include "game/types/clItemBoxManager.h"
-struct RCCarVirtual {
-    virtual void key();
-    virtual ~RCCarVirtual();
-};
 #include "game/types/HSD_LObj.h"
 
 #include "game/HsdRefInline.h"
@@ -83,7 +79,6 @@ struct InputManager;
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 #include "game/MiniGame.h"
-#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"

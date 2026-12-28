@@ -136,7 +136,7 @@ extern "C" {
 #include "game/clEnemyRunInterface.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/TornadoEffect.h"
-#include "game/ShadowAreaMgr.h"
+#include "game/types/clShadowManager.h"
 #include "game/Profiler.h"
 }
 extern "C" {
@@ -406,7 +406,7 @@ void clEnemyThink::Update() {
     tornado->SetMatrixRow(offset.x, offset.y, offset.z);
     tornado->SetModelMatrix(&mat.m[0][0]);
     this->tornado.p->Tick(6);
-    if (ShadowAreaMgr_QueryPoint(teSingleton<clShadowManager>::ms_instance, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
+    if (teSingleton<clShadowManager>::ms_instance->QueryPoint(mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
         this->tornado.p->TriggerShadowArea();
     }
     UpdateItemEffects();

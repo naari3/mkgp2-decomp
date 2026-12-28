@@ -273,7 +273,6 @@ extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 #include "game/types/KartDriver.h"
-#include "game/types/VObj.h"
 #include "game/types/clCamera.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clShadow.h"
@@ -310,7 +309,6 @@ struct InputManager;
 #include "game/SpriteGroupCreate.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/CoinMilage.h"
-#include "game/CObjLineBuffer.h"
 
 /* destructor */
 #include "game/BootDispatcher.h"

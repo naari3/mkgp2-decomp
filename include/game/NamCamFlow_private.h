@@ -167,13 +167,6 @@ struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 #include "game/clGame.h"
 extern const float lbl_806DA598, lbl_806DA5A8;
 extern const float lbl_806DA578[2];
-struct NamCamLayout {
-    char pad000[0x4E4];
-    float labels[4];
-    int playerLabels[6][2];
-    int icons[11][4];
-    int modeLabels[11][2];
-};
 #include "game/types/clInputInterface.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);

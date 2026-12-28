@@ -9,13 +9,6 @@ struct HudByteTween {
     virtual ~HudByteTween();
     short limit, frame;
 };
-struct HudSprite2454 {
-    void *vtable;
-    int layer;
-    float x, y, scale;
-    HudTween *size, *rotation;
-    HudByteTween *color;
-};
 extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/operator_new.h"

@@ -147,7 +147,6 @@ struct InputManager;
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
 #include "game/CoinMilage.h"
-#include "game/CObjLineBuffer.h"
 }
 
 static inline KartDriver *NkGetRender(clCGameDK *self) {

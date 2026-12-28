@@ -55,17 +55,16 @@ extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     if (!mesh) new clPlaneHitManager(src, extra);
 }
 
-extern "C" unsigned char clPlaneHitManager_AddFace(clPlaneHitManager *self, const SpecialFaceSource *src) {
+unsigned char clPlaneHitManager::AddFace(const SpecialFaceSource *src) {
     SpecialFaceNative *face = new SpecialFaceNative(src);
-    self->faces.push_back(face);
+    this->faces.push_back(face);
     return 1;
 }
 
-/* A plain C entry to Raycast, a function of its own in the binary:
- * CarBodyDamage.cpp and Terrain.cpp call it. */
-extern "C" unsigned char clPlaneHitManager_RaycastThunk(clPlaneHitManager *self,
-        const Vec *from, const Vec *to, Vec *out, Vec *normal) {
-    return self->Raycast(from, to, out, normal);
+/* Forwards to Raycast; a function of its own in the binary, which
+ * CarBodyDamage.cpp and Terrain.cpp call. */
+unsigned char clPlaneHitManager::RaycastFaces(const Vec *from, const Vec *to, Vec *out, Vec *normal) {
+    return this->Raycast(from, to, out, normal);
 }
 
 FaceRaySegment::~FaceRaySegment() {}

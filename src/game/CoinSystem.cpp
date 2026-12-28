@@ -30,7 +30,7 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/speed_curves.h"
-#include "game/ItemBoxSpawn.h"
+#include "game/types/SpawnRow.h"
 
 extern "C" {
 clNormal3D *g_itemCoinModel;
@@ -664,7 +664,7 @@ extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
     {
         SpawnRow *cursor = table;
         g_coinRowCount = 0;
-        while (!IsSpawnTableTerminator(cursor)) {
+        while (!cursor->IsEnd()) {
             ++g_coinRowCount;
             ++cursor;
         }

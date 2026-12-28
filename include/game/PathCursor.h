@@ -26,40 +26,6 @@ static inline int PathCursor_Wrap(PathCursor *path, int delta)
     return index;
 }
 
-static inline float PathCursor_CursorDistance(PathCursor *path, float x, float y, float z)
-{
-    Waypoint *p;
-    float dx;
-    float dy;
-    float dz;
-
-    if (path->points == 0) {
-        return (-1.0f);
-    }
-    p = &path->points[path->cursor];
-    dx = p->x - x;
-    dy = p->y - y;
-    dz = p->z - z;
-    return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
-}
-
-static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float x, float y, float z)
-{
-    Waypoint *p;
-    float dx;
-    float dy;
-    float dz;
-
-    if (path->points == 0) {
-        return (-1.0f);
-    }
-    p = &path->points[PathCursor_Wrap(path, step)];
-    dx = p->x - x;
-    dy = p->y - y;
-    dz = p->z - z;
-    return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
-}
-
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 #include "game/types/teSingleton.h"

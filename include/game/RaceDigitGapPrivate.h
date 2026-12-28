@@ -17,12 +17,4 @@ struct AdvanceCard : DigitHudBase {
     AdvanceCard(int);
     virtual void Key();
 };
-static inline void HideDigitPanel(DigitPanel *p) {
-    if(p && p->state<5) {
-        p->state=5;
-        p->slide->Set(0.0f,220.0f,7);
-        for(int i=0;i<10;i++) p->tweens[i].Set(0.0f,220.0f,7);
-        p->reveal->Set(10,0,20);
-    }
-}
 #endif

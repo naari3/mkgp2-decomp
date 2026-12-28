@@ -10,7 +10,6 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
-#include "game/types/VObj.h"
 #include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"

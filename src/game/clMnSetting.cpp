@@ -146,3 +146,5 @@ extern "C" void clMnSetting_Destroy(void) {
         g_mnSetting = 0;
     }
 }
+
+void clMnSetting::SetCup(int value) { cup = value; }

@@ -180,7 +180,6 @@ static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
     return &joint->mtx;
 }
 
-#include "game/types/VObj.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 

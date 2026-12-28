@@ -25,6 +25,19 @@ struct TextRow {
     void AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
     void Layout();
     void SetAlpha(unsigned char alpha);
+    void SetPos(float px, float py) {
+        dirty = 1;
+        x = px;
+        y = py;
+    }
+    void SetFont(int f) {
+        dirty = 1;
+        font = f;
+    }
+    void SetLayer(int l) {
+        dirty = 1;
+        layer = l;
+    }
 };
 
 #endif /* GAME_TYPES_TEXTROW_H */

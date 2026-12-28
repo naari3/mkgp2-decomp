@@ -4,7 +4,6 @@
 /* The challenge result board (game/clCSResultChallenge.cpp): the coin and
  * spark models, confetti, the card prompt (clCpop) and the record panel. */
 #include "game/types/clYTaskInterface.h"
-#include "game/types/VObj.h"
 #include "game/types/VHolder.h"
 #include <memory>
 

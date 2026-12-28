@@ -12,8 +12,6 @@ struct FaceSourceGroup;
 
 extern "C" {
 
-unsigned char clPlaneHitManager_AddFace(struct clPlaneHitManager *, const struct SpecialFaceSource *);
-unsigned char clPlaneHitManager_RaycastThunk(struct clPlaneHitManager *mesh, const Vec *from, const Vec *to, Vec *hit, Vec *normal);
 void clPlaneHitManager_Create(struct FaceSourceGroup *src, int extra);
 
 }

@@ -100,10 +100,10 @@ const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
 };
 }
 
-#include "game/ItemBoxSpawn.h"
+#include "game/types/SpawnRow.h"
 
 /* Where the bananas lie on the two courses that have them (.data); a row
- * with flags 2 ends a table (IsSpawnTableTerminator). */
+ * with flags 2 ends a table (SpawnRow::IsEnd). */
 SpawnRow g_bananaSpawnsCourse0[20] = {
     { -46.62106f, 0.0f, -2422.17f, 1 },
     { 39.06827f, 0.0f, -2382.391f, 1 },
@@ -189,7 +189,7 @@ BananaField::BananaField(int course) {
     spawn = g_bananaSpawnTables[course];
     count = 0;
     while (1) {
-        if (IsSpawnTableTerminator(&spawn[count])) {
+        if (spawn[count].IsEnd()) {
             break;
         }
         count++;

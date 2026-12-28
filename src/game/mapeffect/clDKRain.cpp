@@ -25,7 +25,6 @@ extern const ZoneSrc kDKRainZones[6] = {
 }
 
 extern "C" {
-#include "game/CObjLineBuffer.h"
 #include "game/types/operator_new.h"
 
 }
@@ -89,7 +88,7 @@ void clDKRain::Update() {
                 SoundMgr_PlaySE(0x3A);
             }
             SoundMgr_SetVolume(0x3A, 0x64);
-            screen->Update(CObj_GetFrustum(cam), (float(*)[4])view);
+            screen->Update(cam->GetFrustum(), (float(*)[4])view);
         }
     }
     if (jungleRain) {

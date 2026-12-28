@@ -17,8 +17,8 @@ struct TornadoEffect;
 struct clPlayCamera;
 struct KartEffectFadeTransit;
 struct ItemStateBlock;
-struct EffectSteering;
-struct SpeedInitOwner;
+struct clEffectSteering;
+struct clEffectSpeed;
 struct ItemEffectTable;
 struct ItemSecondaryLane;
 struct clWarpAutoRun;
@@ -42,8 +42,8 @@ public:
     AIOwn<clPlayCamera> camera;              /* 0x38 */
     AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
     AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
-    AIOwn<EffectSteering> steering;            /* 0x44 */
-    AIOwn<SpeedInitOwner> speed;            /* 0x48: ef_speed.cpp */
+    AIOwn<clEffectSteering> steering;            /* 0x44 */
+    AIOwn<clEffectSpeed> speed;            /* 0x48: ef_speed.cpp */
     AIOwn<ItemEffectTable> effectTable;            /* 0x4c */
     AIOwn<ItemSecondaryLane> secondary;            /* 0x50 */
     AIOwn<clWarpAutoRun> autoRun;             /* 0x54 */

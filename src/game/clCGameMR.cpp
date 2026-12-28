@@ -79,7 +79,6 @@ struct InputManager;
 #include "game/KartItem.h"
 #include "game/LUT_Trig.h"
 #include "game/MiniGame.h"
-#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 struct SuikaBallObj;
 extern void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius); /* SuikaBallObj.cpp has no header for it */

@@ -176,7 +176,6 @@ struct InputManager;
 #include "game/CourseEnvironment.h"
 
 
-#include "game/CObjLineBuffer.h"
 #include "game/CoinSystem.h"
 
 #include "game/types/clDrawManager.h"

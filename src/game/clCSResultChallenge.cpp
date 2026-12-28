@@ -8,7 +8,6 @@
 #include "game/GameIds.h"
 #include "game/KartPreview.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
 
 #include "game/types/LapSlot.h"

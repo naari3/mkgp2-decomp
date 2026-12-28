@@ -41,6 +41,8 @@ public:
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
+    unsigned char UpdatePage();
+    void DrawPage();
 };
 
 #endif /* GAME_TYPES_CLCSSCENEATTRACT_H */

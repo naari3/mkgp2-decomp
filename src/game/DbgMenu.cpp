@@ -140,8 +140,6 @@ signed char g_scrollListInit;
 }
 
 extern "C" {
-extern void ModelView_Draw(class clCSSceneAttract *scene); /* clCSSceneAccolade.cpp's; no header declares it */
-extern unsigned char ModelView_UpdateDone(class clCSSceneAttract *scene);
 /* the GX headers take enums; this unit passes ints */
 #include "dolphin/gx/GXPixel.h"
 #include "dolphin/gx/GXCull.h"
@@ -1466,7 +1464,7 @@ unsigned char clHidaka_test08::Update() {
         if (pad->IsPressed(1)) {
             view = new clCSSceneAttract(t.e[sel].a, (void *)t.e[sel].b);
         }
-    } else if (ModelView_UpdateDone(view)) {
+    } else if (view->UpdatePage()) {
         delete view;
         view = 0;
     }
@@ -1475,7 +1473,7 @@ unsigned char clHidaka_test08::Update() {
 
 void clHidaka_test08::Draw() {
     if (view != 0) {
-        ModelView_Draw(view);
+        view->DrawPage();
     }
     SpriteHandle_DrawAllLayersThunk2();
 }

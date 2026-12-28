@@ -9,7 +9,6 @@
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
  * destructor (0x800A0688), queued by the constructor's base vtable store.
- * Draw is in its own unit (src/game/RaceScene_RenderFrame.cpp, lower
  * address, still a separate unit).
  *
  * Every part uses the real symbol names (no `_pN` aliases left). */
@@ -574,7 +573,6 @@ struct InputManager;
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 
-#include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 class clScreenEffect;
@@ -1140,4 +1138,87 @@ int g_vsSeedDelay;
 unsigned char g_vsReadySent;
 unsigned char g_vsWaitingForReady;
 unsigned char g_vsIdleAutoSteer[4];
+}
+
+#include "game/SceneFog.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/HudPartMask.h"
+#include "game/clGameBattle.h"
+#include "game/types/clDrawManager.h"
+#include "game/clDrawManager.h"
+#include "game/TransparentDraw.h"
+#include "game/JyugemuReverseFlag.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/SceneDrawInline.h"
+
+/* The versus race's counterpart of clGameSingle::Draw. Only draws once the
+ * scene is running, and draws the other karts before the local one. */
+void clGameBattle::Draw()
+{
+    int i;
+    int j;
+
+    if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
+        if (scene->Ready() == 1) {
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
+            Scene_DrawTransparentAndFog(&scene);
+            if (g_cupId == 0) {
+                IsTimerModeEnabled();
+            }
+            clCamera_DebugDraw(scene);
+            if (lakitu != 0) {
+                lakitu->RenderJObjIfWithinRange();
+            }
+            flag->Render();
+            reverseFlag->Render();
+            lapBanner->RenderIfActive();
+            environment->RenderObjects_Timed();
+            environment->RenderSubsystemPass2_Timed();
+            ItemObjectManager_Render();
+            ai->RenderAll(1);
+            collision->Render();
+            AutoDrive_DebugDraw();
+            DrawEffect_TickAndCull();
+            for (i = 0; i < 4; i++) {
+                if (i != g_vsMyPcb && g_carObjects[i] != 0) {
+                    g_carObjects[i]->Render(0);
+                }
+            }
+            for (j = 0; j < 8; j++) {
+                KartDriver *kart = RaceSlot_GetDriverPtr(j);
+                if (kart != 0) {
+                    kart->UpdateHomingMarker();
+                    kart->DrawHomingMarker();
+                }
+            }
+            g_carObjects[g_vsMyPcb]->Render(0);
+            CoinRows_DrawTimed();
+            teSingleton<clItemBoxManager>::GetInstance()->Draw();
+            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
+            teSingleton<clDrawManager>::GetInstance()->Dispatch();
+            environment->RenderSubsystemPass4_Timed();
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
+            if (IsRaceStarted() == 1) {
+                hud->DrawMasked(g_hudPartMask0);
+            }
+            hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
+            if (g_currentLap < g_totalLaps + 1) {
+                g_itemSelects[g_vsMyPcb]->DrawUIHelperIfActive();
+            }
+            hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+                                       g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
+            hud->DrawMasked(g_hudPartMask12);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
+            scene->Render();
+        }
+        hud->DrawMasked(g_hudPartMask16);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
+        if (finalObject != 0) {
+            finalObject->Draw();
+        }
+        HSD_StateInvalidate(0x7F);
+    }
 }

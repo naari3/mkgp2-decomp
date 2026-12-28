@@ -9,6 +9,8 @@
 #include "game/GameIds.h"
 #include "game/types/SuspParam.h"
 #include "game/Terrain.h"
+#include "game/Terrain_FlagsToTypeId.h"
+#include "game/Profiler.h"
 #include "game/types/math_fns.h"
 extern "C" {
 /* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
@@ -27,6 +29,9 @@ float Saturate_Double(float, float, float);
  * from 68 to 90 gives this object, below that five functions change and
  * above it UpdateSuspension does. */
 #pragma ppc_unroll_instructions_limit 80
+
+/* Nothing reads this table. */
+extern "C" extern const float g_kartMovementUnusedScales[3] = {1.0f, 0.7f, 0.9f};
 
 /* The two suspension parameter sets. */
 SuspParam g_suspParams[2] = {
@@ -54,6 +59,16 @@ static inline float LookupSpeed(KartMovement *k) {
         s = 55.555557f;
     }
     return s;
+}
+
+/* Debug text: the terrain under the wheels, the position and the two effect
+ * scales. */
+void KartMovement::DrawDebugOverlay() {
+    OverlayText(2, 2, 0x12, "left  %s", Terrain_FlagsToDebugString(terrainL));
+    OverlayText(2, 2, 0x13, "right %s", Terrain_FlagsToDebugString(terrainR));
+    OverlayText(2, 2, 0x14, "tns %f %f", posXYZ.x, posXYZ.z);
+    OverlayText(2, 2, 0x15, "mue scale   %f", mueScale);
+    OverlayText(2, 2, 0x16, "spd scale   %f", spdScale);
 }
 
 /* The reverse switch: the steering flag and the movement flag together
@@ -1008,16 +1023,6 @@ static inline float ProjectionDot(const Vec *const a, const Vec *const b) {
     float y = a->y * b->y;
     float z = a->z * b->z;
     return z + (x + y);
-}
-
-static inline void ApplyLift(KartMovement *k, float lift) {
-    Vec3c normal(k->supportNormal.x, k->supportNormal.y, k->supportNormal.z);
-    Scale(normal, 0.1f * lift);
-    Add(k->supportPoint, normal);
-    float height;
-    if (Terrain_GetGroundHeight(&k->supportPoint, &height, 0, 0) == 1 && height > k->supportPoint.y) {
-        k->supportPoint.y = height;
-    }
 }
 
 static inline void ApplyDisplacement(KartMovement *k, Vec &displacement, float scale) {
