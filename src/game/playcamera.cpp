@@ -271,7 +271,7 @@ int clPlayCamera::TriggerSpinFlash() {
     }
     spin.Start();
     if (active == 1) {
-        (teSingleton<clScreenEffect>::ms_instance == 0 ? 0 : teSingleton<clScreenEffect>::ms_instance)->Start(0.15f, SCREENFX_IRIS);
+        teSingleton<clScreenEffect>::GetInstance()->Start(0.15f, SCREENFX_IRIS);
     }
     return 1;
 }

@@ -284,7 +284,7 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     bitpack_write_field(&pack, self->lastKart & 1, messages + 0x12C0 /* "LAST_KART_TAG" */, 0);
     title = 0;
     title2 = 0;
-    calc_title_params(teSingleton<clRankLog>::ms_instance == 0 ? 0 : teSingleton<clRankLog>::ms_instance, &title, &title2, self->title, self->titleParam,
+    calc_title_params(teSingleton<clRankLog>::GetInstance(), &title, &title2, self->title, self->titleParam,
                       self->titleName);
     bitpack_write_field(&pack, title & 0x3FF, g_cardTagTitle, 0);
     bitpack_write_field(&pack, title2 & 7, messages + 0x12D0 /* "TITLE-PARAM" */, 0);
@@ -518,7 +518,7 @@ extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char
     bitpack_read_field_by_name(pack, messages + 0x12D0 /* "TITLE-PARAM" */, &titleParam, 0);
     bitpack_read_field_by_name(pack, messages + 0x1608 /* "TITLE-PARAM2" */, &titleParam2, 0);
     unsigned char param = titleParam | ((titleParam2 & 1) << 3);
-    TitleDecode(teSingleton<clRankLog>::ms_instance == 0 ? 0 : teSingleton<clRankLog>::ms_instance, &self->title, &self->titleParam, &self->titleName, (unsigned short)title,
+    TitleDecode(teSingleton<clRankLog>::GetInstance(), &self->title, &self->titleParam, &self->titleName, (unsigned short)title,
                 param);
     bitpack_read_field_by_name(pack, messages + 0x12EC /* "LAST-GET-ITEM" */, &value, 0);
     self->lastGetItem = value;

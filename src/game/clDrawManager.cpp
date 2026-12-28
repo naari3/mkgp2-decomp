@@ -83,14 +83,6 @@ void clDrawManager::SetMaxClipZ(float z) {
     maxClipZ = z;
 }
 
-static inline DrawManager *CurrentDrawManager() {
-    DrawManager *manager = teSingleton<clDrawManager>::ms_instance;
-    if (!manager) {
-        manager = 0;
-    }
-    return manager;
-}
-
 void clDrawManager::Dispatch() {
     int i = bucketCount;
     while (i-- > 0) {
@@ -107,8 +99,8 @@ extern "C" void clDrawMan_EndFrame_NoOp(clDrawManager *) {}
 
 extern "C" struct clDrawManager *DrawManager_GetOrCreate()
 {
-    if (!CurrentDrawManager()) new DrawManager;
-    return CurrentDrawManager();
+    if (!teSingleton<clDrawManager>::GetInstance()) new DrawManager;
+    return teSingleton<clDrawManager>::GetInstance();
 }
 
 /* An ordinary out-of-line constructor: deferred mode inlines it into

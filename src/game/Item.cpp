@@ -242,14 +242,6 @@ static inline int ItemCollision_Classify(KartDriver *kart)
     return ITEMCOLL_HIT;
 }
 
-static inline struct clRankLog *RankLog_Get(void)
-{
-    if (teSingleton<clRankLog>::ms_instance == 0) {
-        return 0;
-    }
-    return teSingleton<clRankLog>::ms_instance;
-}
-
 static inline int ItemCollision_GetTeam(KartDriver *kart)
 {
     return kart->slot;
@@ -258,7 +250,7 @@ static inline int ItemCollision_GetTeam(KartDriver *kart)
 static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 {
     ItemWorkCommon *w = &self->common;
-    struct clRankLog *log = RankLog_Get();
+    struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
 
     if (log != 0 && team >= 0 && team <= 3) {
         int t = w->driver->slot;

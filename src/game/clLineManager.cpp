@@ -40,16 +40,12 @@ static const CoursePathSource pathSources[9][2][2] = {
  {{{0,0},{0,0}},{{0,0},{0,0}}},
  {{{0,0},{0,0}},{{0,0},{0,0}}},
 };
-static inline void *CourseData_Current() {
-    if (teSingleton<clLineManager>::ms_instance == 0) return 0;
-    return teSingleton<clLineManager>::ms_instance;
-}
 extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
     DebugPrintf("create line manager\n");
-    if (CourseData_Current() == 0) {
+    if (teSingleton<clLineManager>::GetInstance() == 0) {
         new clLineManager(first, second, third);
     }
-    return CourseData_Current();
+    return teSingleton<clLineManager>::GetInstance();
 }
 
 Waypoint *clLineManager::GetPath(int idx) {

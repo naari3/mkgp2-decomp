@@ -172,7 +172,7 @@ public:
         Draw2D_TextF1(layer, 40.0f, 164.0f, "ＴＩＴＬＥ ： %d", title);
         Draw2D_TextF1(layer, 40.0f, 188.0f, "ＰＡＲＡＭ ： %d", variant);
         clRankLog *db;
-        if ((db = teSingleton<clRankLog>::ms_instance) == 0) db = 0;
+        db = teSingleton<clRankLog>::GetInstance();
         if (db) {
             char *name = db->GetTitleName(title, variant, character, 0);
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
@@ -384,9 +384,7 @@ public:
         if (titleId > 255) {
             titleId = 0;
         }
-        if ((db = teSingleton<clRankLog>::ms_instance) == 0) {
-            db = 0;
-        }
+        db = teSingleton<clRankLog>::GetInstance();
         if (db) {
             Draw2D_TextF1(layer, 20.0f, 20.0f, db->GetTitleName(titleId, variant, 0, 0));
         }

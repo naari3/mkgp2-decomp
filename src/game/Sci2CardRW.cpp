@@ -257,13 +257,6 @@ static inline unsigned char CardFace_Advance(void)
 static inline const char *CardFace_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
 static inline const char *CardFace_String(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
 
-static inline struct clRankLog *CardFace_TitleTracker(void)
-{
-    struct clRankLog *tracker = teSingleton<clRankLog>::ms_instance;
-    if (tracker == 0) return 0;
-    return tracker;
-}
-
 /* The printer glyph of one cup round: blank until it is cleared. */
 static inline const char *CardFace_RankText(unsigned char flag, unsigned char mode, int rank)
 {
@@ -1181,7 +1174,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
         memset(row, 0, sizeof(row));
         if (g_cardFaceHighlightLine == line) highlight = 1;
         {
-            struct clRankLog *title = CardFace_TitleTracker();
+            struct clRankLog *title = teSingleton<clRankLog>::GetInstance();
             const char *text;
             if (title == 0)
                 text = "";

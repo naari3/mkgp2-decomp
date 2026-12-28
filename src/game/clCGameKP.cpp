@@ -1273,8 +1273,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         startSePlaying = 0;
     }
     {
-        clMenuInput *input = teSingleton<clMenuInput>::ms_instance;
-        CGameCoin_ProcessInput(SINGLETON_INSTANCE(input));
+        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
+        CGameCoin_ProcessInput(input);
     }
     GetRaceContextPtr()->PerFrameUpdate();
     pad = GetInputManager()->GetPlayer(0);
@@ -1559,8 +1559,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
     {
-        clScreenEffect *transition = teSingleton<clScreenEffect>::ms_instance;
-        SINGLETON_INSTANCE(transition)->Tick();
+        clScreenEffect *transition = teSingleton<clScreenEffect>::GetInstance();
+        transition->Tick();
     }
 
     if (demoMode != 0) {

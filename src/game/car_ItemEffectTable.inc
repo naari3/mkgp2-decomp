@@ -379,17 +379,13 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     break;
                 case ITEMCAM_FADE: {
                     clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
+                    cam = teSingleton<clScreenEffect>::GetInstance();
                     cam->Start(fxTime, SCREENFX_FADE);
                     break;
                 }
                 case ITEMCAM_FLASH: {
                     clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
+                    cam = teSingleton<clScreenEffect>::GetInstance();
                     cam->Start(fxTime, SCREENFX_FLASH);
                     break;
                 }
@@ -506,17 +502,13 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
                     break;
                 case ITEMCAM_FADE: {
                     clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
+                    cam = teSingleton<clScreenEffect>::GetInstance();
                     cam->Start(fxTime, SCREENFX_FADE);
                     break;
                 }
                 case ITEMCAM_FLASH: {
                     clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
+                    cam = teSingleton<clScreenEffect>::GetInstance();
                     cam->Start(fxTime, SCREENFX_FLASH);
                     break;
                 }
@@ -685,9 +677,7 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
         if (owner->movement.get()->TryJump(1.0f) != 0) {
             clRankLog *stats;
 
-            if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
-                stats = 0;
-            }
+            stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->IncJumpCount(owner->kartSlot);
             }

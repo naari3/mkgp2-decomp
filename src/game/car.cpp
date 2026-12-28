@@ -129,15 +129,6 @@ struct ItemStateBlock {
 
 class clRankLog;
 
-static inline clRankLog *rank_log() {
-    clRankLog *log = teSingleton<clRankLog>::ms_instance;
-
-    if (log == 0) {
-        return 0;
-    }
-    return log;
-}
-
 struct InputManager;
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
 extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
@@ -1385,11 +1376,7 @@ void clCarObject::FrameUpdate(
     clRankLog *t;
 
     this->MainUpdate(buttons);
-    t = teSingleton<clRankLog>::ms_instance;
-    if (t != teSingleton<clRankLog>::ms_instance) {
-    } else if (t == 0) {
-        t = 0;
-    }
+    t = teSingleton<clRankLog>::GetInstance();
     if (t != 0) {
         TitleTracker_Empty_PreFinalizeHook((unsigned int)t, this->kartSlot);
     }
@@ -2344,7 +2331,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     if (!(unsigned char)bus->MarkItemStruck(id)) {
         if (this->drifting == 1) {
             if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {
-                stats = rank_log();
+                stats = teSingleton<clRankLog>::GetInstance();
                 if (stats != 0 && id < 0x115) {
                     stats->OnShieldBlock(this->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
@@ -2352,7 +2339,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         }
         return 0;
     }
-    stats = rank_log();
+    stats = teSingleton<clRankLog>::GetInstance();
     if (stats) {
         stats->OnHit(this->kartSlot);
     }
@@ -2582,7 +2569,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (!this->driver.get()->UseItem(strong, close)) {
         return 0;
     }
-    log = rank_log();
+    log = teSingleton<clRankLog>::GetInstance();
     if (log != 0 && item < 0x115) {
         log->OnItemUsed(this->kartSlot, (signed char)ItemClass_GetCategory(item));
     }

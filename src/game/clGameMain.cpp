@@ -120,9 +120,7 @@ extern "C" BuiltinLightDesc *GetCourseLightDesc() {
 
 extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
     struct clLineManager *ptr;
-    if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
-        ptr = 0;
-    }
+    ptr = teSingleton<clLineManager>::GetInstance();
     return ptr->GetDefaultPathKey();
 }
 

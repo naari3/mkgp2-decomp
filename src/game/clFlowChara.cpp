@@ -285,9 +285,7 @@ clFlowChara::~clFlowChara() {
 
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
         clMenuInput *in;
-        if ((in = teSingleton<clMenuInput>::ms_instance) == 0) {
-            in = 0;
-        }
+        in = teSingleton<clMenuInput>::GetInstance();
         in->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
@@ -724,9 +722,7 @@ int clFlowChara::HandleConfirm() {
     }
     this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    if ((input = teSingleton<clMenuInput>::ms_instance) == 0) {
-        input = 0;
-    }
+    input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         pd = &g_playerData;

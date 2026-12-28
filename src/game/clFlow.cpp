@@ -230,7 +230,7 @@ void FlowCoinDisplay_Show(int);
 }
 
 inline void CourseEnsureInput() {
-    if (((teSingleton<clMenuInput>::ms_instance) == 0 ? 0 : (teSingleton<clMenuInput>::ms_instance)) == 0) {
+    if (teSingleton<clMenuInput>::GetInstance() == 0) {
         new clMenuInput;
     }
     StrPcb_GetInstance()->ForceRunNeutral();
