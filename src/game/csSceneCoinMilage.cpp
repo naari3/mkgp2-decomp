@@ -318,7 +318,7 @@ struct NextWnd {
     ResCtrl back;
     ResCtrl label;
     ResCtrl digits[3];
-    int value;
+    int coinsLeft;
     int state;
     int timer;
     NextWnd();
@@ -331,9 +331,9 @@ struct NextWnd {
         }
     }
     void SetDigits() {
-        digits[0].resId = value % 10 + RES_MILEAGE_DIGIT_0;
-        digits[1].resId = value / 10 % 10 + RES_MILEAGE_DIGIT_0;
-        digits[2].resId = value / 100 % 10 + RES_MILEAGE_DIGIT_0;
+        digits[0].resId = coinsLeft % 10 + RES_MILEAGE_DIGIT_0;
+        digits[1].resId = coinsLeft / 10 % 10 + RES_MILEAGE_DIGIT_0;
+        digits[2].resId = coinsLeft / 100 % 10 + RES_MILEAGE_DIGIT_0;
     }
     void Start(int n);
     void Update();
@@ -650,7 +650,7 @@ ItemWnd::ItemWnd()
     }
     for (int k = 3; k < 7; k++) texts[k].advance = -1.0f;
 }
-NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
+NextWnd::NextWnd() : coinsLeft(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;
     spr[1] = 0;
     spr[0] = new Sprite(0x12, 1, 0);
@@ -1903,7 +1903,7 @@ void clCSSceneCoinMilage::StateItems() {
 }
 void NextWnd::Start(int n) {
     if (n > 0) {
-        value = n;
+        coinsLeft = n;
         timer = 0;
         state = STATE_FADE_IN;
         for (int i = 0; i < 3; i++) {
@@ -1911,7 +1911,7 @@ void NextWnd::Start(int n) {
             digits[i].SetColor(0xFFFFFF00);
         }
         SetDigits();
-        if (value < 100) {
+        if (coinsLeft < 100) {
             if (isEnglishVersion() == 0) {
                 digits[0].Show(323.5f, 295.0f, 1.0f);
                 digits[1].Show(258.0f, 295.0f, 1.0f);
