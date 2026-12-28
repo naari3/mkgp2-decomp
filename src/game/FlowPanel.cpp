@@ -27,7 +27,7 @@
 #include "game/UISeHelpers.h"
 #include "game/types/operator_new.h"
 
-static inline void InitIcons(FlowPanel *panel) {
+static inline void InitMembers(FlowPanel *panel) {
     panel->state = FlowPanel::STATE_CLOSED;
     panel->layout = 0;
     panel->timer = 0;
@@ -48,7 +48,7 @@ static inline void InitIcons(FlowPanel *panel) {
 void FlowPanel_GetTextStyle(float &advance, float &scale);
 
 FlowPanel::FlowPanel() {
-    InitIcons(this);
+    InitMembers(this);
     float advance;
     float scale;
     FlowPanel_GetTextStyle(advance, scale);
