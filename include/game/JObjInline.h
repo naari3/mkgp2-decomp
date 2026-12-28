@@ -268,4 +268,10 @@ static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, float (*mtx)[4])
     PSMTXCopy(mtx, jobj->mtx);
 }
 
+static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, float (*mtx)[4]) {
+    HSD_JObjCopyMtx(jobj, mtx);
+    jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
+    HSD_JObjSetMtxDirty(jobj);
+}
+
 #endif /* GAME_JOBJINLINE_H */

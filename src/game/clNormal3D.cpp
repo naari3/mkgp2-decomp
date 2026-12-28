@@ -177,12 +177,6 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     return 1;
 }
 
-static inline void jobj_copy_mtx(HSD_JObj *jobj, float (*mtx)[4])
-{
-    HSD_JObjCopyMtx(jobj, mtx);
-    jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
-    HSD_JObjSetMtxDirty(jobj);
-}
 
 int clNormal3D::DriveAnimMatrix()
 {
@@ -192,9 +186,9 @@ int clNormal3D::DriveAnimMatrix()
         return 0;
     }
     if (this->mtx != 0) {
-        jobj_copy_mtx(this->boundJoint, this->mtx);
+        HSD_JObjSetUserMtx(this->boundJoint, this->mtx);
     } else if (this->animMtx != 0) {
-        jobj_copy_mtx(this->boundJoint, this->animMtx);
+        HSD_JObjSetUserMtx(this->boundJoint, this->animMtx);
     } else if (!this->animated) {
         HSD_JObjCheckDependAll(this->root);
     }
