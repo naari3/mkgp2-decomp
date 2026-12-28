@@ -1038,7 +1038,7 @@ struct SprInst {
     ~SprInst();
 };
 
-static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
+static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
 
 
 /* The attract parts' resources: scene objects and sprite textures cached
