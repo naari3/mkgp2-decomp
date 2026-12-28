@@ -2078,7 +2078,10 @@ void clCarObject::StartDrift() {
     this->visual.p->SetTargetLean((this->steerInput < 0.0f) ? 7.0f : -7.0f);
 }
 
-void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B49C size:0x520 */
+/* Pushes the kart away from the point (x, y, z), harder the closer it
+ * is, and pulses the wheel. With heavyResists set (every caller passes 1)
+ * a kart under ITEMFX_HEAVY_KINOKO skips the first push. */
+void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 0x8004B49C size:0x520 */
     float mtx[16];
     Vec3c dv;
     float *const d = &dv.x;
@@ -2114,7 +2117,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         d[1] *= inv;
         d[2] *= inv;
     }
-    if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)mode) {
+    if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
         float s = 0.2f * len;
         d[0] *= s;
         d[1] *= s;

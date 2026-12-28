@@ -100,7 +100,7 @@ public:
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
     unsigned char UseItem(int item, float distance);
-    void ApplyImpact(int mode, float x, float y, float z);
+    void ApplyImpact(int heavyResists, float x, float y, float z);
     void Tick();
     void PerFrameStep(unsigned int buttons);
     void MainUpdate(unsigned int buttons);
