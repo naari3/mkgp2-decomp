@@ -67,6 +67,10 @@ int SceneLights_RemoveByOwner(int owner) {
     return 1;
 }
 
+/* Rebuilds HSD's current light list from the slots in use: the first
+ * state-0 slot heads it, then the first state-1 slot, then the slots in
+ * states 2..4 nearest the camera on the ground plane (camera space x/z),
+ * nearest first, at most 7. 0 when lights are off or no slot heads it. */
 int SceneLights_SelectNearest() {
     SceneLightObj *chain;
     int i;
@@ -172,6 +176,7 @@ int SceneLights_SelectNearest() {
     return 1;
 }
 
+/* An empty entry: no light object, a grey (0x7F) light description. */
 SceneLightEntry::SceneLightEntry() {
     handle = 0;
     desc.class_name = 0;
@@ -216,6 +221,9 @@ SceneLightEntry::~SceneLightEntry() {
     }
 }
 
+/* Copies desc (and its position, interest and the infinite / point / spot
+ * parameters) into the entry and loads the light from the copy. 0 when the
+ * entry has a light already. */
 int SceneLightEntry_Init(SceneLightEntry *self, BuiltinLightDesc *desc) {
     if (self->handle != 0) {
         return 0;

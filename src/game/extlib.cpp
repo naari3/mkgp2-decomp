@@ -19,17 +19,6 @@ extern "C" {
  * the unit in front of this file and ahead of every later unit's. */
 int g_texPaletteHeap = -1;
 
-/* ==== GXChannel::PushTransform ==== */
-/* GXChannel::PushTransform @ 0x8007D11C: draw a bound GX channel with a
- * new model matrix.
- *
- * Copies `mtx` into the channel's JObj, builds the position matrix against
- * the current camera view, loads position/normal(/texture) matrices the way
- * HSD pobj.c SetupRigidModelMtx does, pushes the material channel colours
- * and calls the display lists of every PObj of every DObj in the chain.
- * Returns 0 if the channel is not bound (no value otherwise).
- */
-
 enum PObjSetupFlag {
     SETUP_NONE = 0,
     SETUP_NORMAL = 1 << 0,
@@ -49,21 +38,7 @@ struct TECnst;
 void GXChannel_PushChannelColors(struct TECnst *clist);
 }
 
-/* ==== GXChannel_PushChannelColors ==== */
 extern "C" {
-/*
- * GXChannel_PushChannelColors @ 0x8007D2AC: the game's copy of sysdolphin's
- * HSD_TExpSetReg (texp.c), built in extlib.cpp. Collects the constant
- * colour registers of a TEV constant list and pushes the changed ones with
- * GXSetTevKColor / GXSetTevColor.
- *
- * Matching notes: the one-component clamps are written
- * `val = (clamp) & 0xFF` with an int `val` (the target clamps into a temp,
- * then clrlwi into val), and the r/g/b broadcast stores `g = r = val` so .r
- * uses the early-loaded register index. The TU owns its .rodata (string
- * pool at 0x80311C68, -rostr).
- */
-
 /* HSD_TECnst (sysdolphin texp.h) */
 struct TECnst {
     int type;         /* 0x00 */
@@ -86,7 +61,6 @@ extern "C" void HSD_ClearVtxDesc();
 static void SetupArrayDesc(HSD_VtxDescList *list);
 static void SetupVtxDesc(HSD_PObj *pobj);
 
-/* ==== GXChannel constructor ==== */
 /* GXChannel::GXChannel @ 0x8007DA5C: the constructor.
  *
  * Stores the JObj, DObj and MObj setup argument, clears the bound state and,
@@ -104,13 +78,19 @@ GXChannel::GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int renderMode, un
     }
 }
 
-/* ==== GXChannel destructor ==== */
 /* GXChannel's destructor: unbinds the channel if it is still bound (the
  * deleting form frees with operator delete). */
 GXChannel::~GXChannel() {
     Unbind();
 }
 
+/* GXChannel::Bind @ 0x8007D834: make a GX channel current.
+ *
+ * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
+ * vertex arrays and descriptors of the DObj's first PObj (the HSD pobj.c
+ * setupArrayDesc/setupVtxDesc loops without the "previous list" cache) and
+ * applies its cull mode.  Returns 0 when the channel is already bound.
+ */
 int GXChannel::Bind() {
     if (this->bound == 1) {
         return 0;
@@ -143,7 +123,11 @@ int GXChannel::Bind() {
     return 1;
 }
 
-static void SetupVtxDesc(HSD_PObj *pobj) {
+/* ASSUMED function boundaries: the two loops are sysdolphin pobj.c's
+ * setupArrayDesc and setupVtxDesc. With them as functions of their own Bind
+ * has 30 statements or fewer, so the compiler inlines it into the
+ * constructor by itself (with the loops written out it has 33 and the
+ * constructor needed a hand copy). */static void SetupVtxDesc(HSD_PObj *pobj) {
     HSD_VtxDescList *desc;
 
     GXClearVtxDesc();
@@ -166,20 +150,6 @@ static void SetupVtxDesc(HSD_PObj *pobj) {
     }
 }
 
-/* ==== GXChannel::Bind ==== */
-/* GXChannel::Bind @ 0x8007D834: make a GX channel current.
- *
- * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
- * vertex arrays and descriptors of the DObj's first PObj (the HSD pobj.c
- * setupArrayDesc/setupVtxDesc loops without the "previous list" cache) and
- * applies its cull mode.  Returns 0 when the channel is already bound.
- */
-
-/* ASSUMED function boundaries: the two loops are sysdolphin pobj.c's
- * setupArrayDesc and setupVtxDesc. With them as functions of their own Bind
- * has 30 statements or fewer, so the compiler inlines it into the
- * constructor by itself (with the loops written out it has 33 and the
- * constructor needed a hand copy). */
 static void SetupArrayDesc(HSD_VtxDescList *list) {
     HSD_VtxDescList *desc;
 
@@ -190,7 +160,6 @@ static void SetupArrayDesc(HSD_VtxDescList *list) {
     }
 }
 
-/* ==== GXChannel::Unbind ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */
 int GXChannel::Unbind() {
@@ -206,7 +175,18 @@ int GXChannel::Unbind() {
     return 1;
 }
 
-/* Game-side copy of sysdolphin's HSD_TExpSetReg (texp.c), built in extlib.cpp. */
+/*
+ * GXChannel_PushChannelColors @ 0x8007D2AC: the game's copy of sysdolphin's
+ * HSD_TExpSetReg (texp.c), built in extlib.cpp. Collects the constant
+ * colour registers of a TEV constant list and pushes the changed ones with
+ * GXSetTevKColor / GXSetTevColor.
+ *
+ * Matching notes: the one-component clamps are written
+ * `val = (clamp) & 0xFF` with an int `val` (the target clamps into a temp,
+ * then clrlwi into val), and the r/g/b broadcast stores `g = r = val` so .r
+ * uses the early-loaded register index. The TU owns its .rodata (string
+ * pool at 0x80311C68, -rostr).
+ */
 void GXChannel_PushChannelColors(TECnst *clist) {
     int i;
     GXColor reg[8];
@@ -335,6 +315,15 @@ void GXChannel_PushChannelColors(TECnst *clist) {
 
 #include "game/DObjNav.h"
 
+/* GXChannel::PushTransform @ 0x8007D11C: draw a bound GX channel with a
+ * new model matrix.
+ *
+ * Copies `mtx` into the channel's JObj, builds the position matrix against
+ * the current camera view, loads position/normal(/texture) matrices the way
+ * HSD pobj.c SetupRigidModelMtx does, pushes the material channel colours
+ * and calls the display lists of every PObj of every DObj in the chain.
+ * Returns 0 if the channel is not bound (no value otherwise).
+ */
 int GXChannel::PushTransform(Mtx mtx) {
     HSD_JObj *jobj;
     HSD_PObj *pobj;
