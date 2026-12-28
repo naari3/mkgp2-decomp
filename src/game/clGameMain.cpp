@@ -216,7 +216,7 @@ extern "C" void RaceScene_ClearPlayerSlotPointers() {
     }
 }
 
-extern "C" void *CourseData_GetDefaultPathKey_Safe() {
+extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
     struct clLineManager *ptr;
     if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
         ptr = 0;

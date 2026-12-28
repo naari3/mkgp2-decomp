@@ -109,7 +109,7 @@ int CoinSystem_Init(struct SpawnRow *table, int mode);
 float GetCourseStartYaw();
 struct KartDriver;
 void SceneFlow_SetPlayDemoActive(unsigned char flag);
-void *CourseData_GetDefaultPathKey_Safe();
+struct Waypoint *CourseData_GetDefaultPathKey_Safe();
 struct KartModelFiles *GetKartModelNameEntry(int chara, int kart);
 float GetCourseFarPlane();
 

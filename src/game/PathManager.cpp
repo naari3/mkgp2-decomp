@@ -499,7 +499,7 @@ extern "C++" void PathManager::ResetCursorForKart(int kart)
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
 
-int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, void *kart, int slot)
+int PathManager::RegisterCarObject(float *px, float *py, float *pz, clCarObject *car, KartDriver *kart, int slot)
 {
     PathEntry *e;
 
@@ -544,13 +544,13 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, v
     e->totalTime = 0.0f;
     e->unused78 = 0;
     e->pathVariant = 0;
-    e->item = (clCarObject *)obj;
-    e->kart = (struct KartDriver *)kart;
+    e->item = car;
+    e->kart = kart;
     for (int i = 0; i < 10; i++) {
         e->lapTimes[i] = 0.0f;
     }
     if (kart != 0) {
-        ((struct KartDriver *)kart)->SetParticipantIndex(slot); /* kart comes in as a void * (FPfPfPfPvPvi) */
+        kart->SetParticipantIndex(slot);
     }
     return slot;
 }
@@ -568,11 +568,11 @@ PathManager::~PathManager()
  * manager embeds the path cursor at offset 0 (PathManager.h
  * has the layout). */
 
-PathManager::PathManager(void *pathKey, clCarObject *car, void *driver, float *x, float *y, float *z) : cursor(0)
+PathManager::PathManager(Waypoint *path, clCarObject *car, KartDriver *driver, float *x, float *y, float *z) : cursor(0)
 {
     DetachAll();
     DetachAll();
-    cursor.ResetToPath((Waypoint *)pathKey);
+    cursor.ResetToPath(path);
     if (x != 0) {
         RegisterCarObject(x, y, z, car, driver, 0);
     }

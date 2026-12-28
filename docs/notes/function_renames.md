@@ -4909,3 +4909,5 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 - 2026-12-28: `__ct__9clCSModelFPvUc` is now `__ct__9clCSModelFPCcUc` (0x8013D800).
 - 2026-12-28: `__ct__9AnimStateFPv` is now `__ct__9AnimStateFP9AnimEntry` (0x800AF15C).
 - 2026-12-28: `Reset__9AnimStateFPv` is now `Reset__9AnimStateFP9AnimEntry` (0x800AF088).
+- 2026-12-28: `RegisterCarObject__11PathManagerFPfPfPfPvPvi` is now `RegisterCarObject__11PathManagerFPfPfPfP11clCarObjectP10KartDriveri` (0x8003CF44).
+- 2026-12-28: `__ct__11PathManagerFPvP11clCarObjectPvPfPfPf` is now `__ct__11PathManagerFP8WaypointP11clCarObjectP10KartDriverPfPfPf` (0x8003D1F4).

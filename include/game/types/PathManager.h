@@ -15,9 +15,9 @@ struct PathManager {
     /* 0x4D0 */ int bonusLap;  /* laps that already gave the timer bonus (PathManager::UpdateAll) */
     /* 0x4D4 */ unsigned char active[8];
     /* 0x4DC */ unsigned char pad_4DC[0x4E8 - 0x4DC];
-    PathManager(void *pathKey, clCarObject *car, void *driver, float *x, float *y, float *z);
+    PathManager(Waypoint *path, clCarObject *car, struct KartDriver *driver, float *x, float *y, float *z);
     ~PathManager();
-    int RegisterCarObject(float *x, float *y, float *z, void *car, void *driver, int slot);
+    int RegisterCarObject(float *x, float *y, float *z, clCarObject *car, struct KartDriver *driver, int slot);
     /* PathManager.cpp */
     Waypoint *LookupMaxProgressOffset(int kartIndex, int offsetDelta);
     PathEntry * GetEntry(int kartIndex);
