@@ -336,23 +336,6 @@ inline void ItemAliasSprite::SetItemScale(float scale) {
     scaleY = scale;
 }
 
-static void SetPartPos(ItemSelectChildEffect *part, float y, float x) {
-    float px;
-    float py;
-    px = x;
-    py = y;
-    part->x = px;
-    part->y = py;
-}
-
-static void SetPartPos(ItemSelectChildOverlay *part, float y, float x) {
-    float px;
-    float py;
-    px = x;
-    py = y;
-    part->x = px;
-    part->y = py;
-}
 
 void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     ResCtrl rc;
@@ -370,8 +353,8 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     if (active) {
         item->Draw();
     }
-    SetPartPos(effect, y + (childOffsets[1] + childOrigins[variant][1]),
-               x + (childOffsets[0] + childOrigins[variant][0]));
+    effect->SetPos(y + (childOffsets[1] + childOrigins[variant][1]),
+                   x + (childOffsets[0] + childOrigins[variant][0]));
     effect->scale = scale;
     DrawEffect(active);
     SpriteHandle_SetPos(handle, x + (childOffsets[0] + childOrigins[variant][0]),
@@ -379,8 +362,8 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     SpriteHandle_SetScale(handle, scale, scale);
     SpriteHandle_SetActiveFlag(handle, active);
     SpriteHandle_RecomputeCull(handle);
-    SetPartPos(overlay, y + (childOffsets[1] + childOrigins[variant][1]),
-               x + (childOffsets[0] + childOrigins[variant][0]));
+    overlay->SetPos(y + (childOffsets[1] + childOrigins[variant][1]),
+                    x + (childOffsets[0] + childOrigins[variant][0]));
     overlay->scale = scale;
     DrawOverlay(active);
 }
