@@ -953,7 +953,7 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *cor
         return 0;
     }
     while (p < end) {
-        size = CmdSize__Faces(p);
+        size = DListCmdSize(p);
         if (size) {
             p += size;
             continue;
@@ -1029,7 +1029,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
         return 0;
     }
     while (p < end) {
-        size = CmdSize__Faces(p);
+        size = DListCmdSize(p);
         if (size) {
             p += size;
             continue;
@@ -1371,7 +1371,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
             return 0;
         }
         while (p < end) {
-            size = CmdSize__Bounds(p);
+            size = DListCmdSize(p);
             if (size) {
                 p += size;
                 continue;
@@ -1414,7 +1414,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
             return 0;
         }
         while (p < end) {
-            size = CmdSize__Bounds(p);
+            size = DListCmdSize(p);
             if (size) {
                 p += size;
                 continue;

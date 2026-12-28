@@ -59,37 +59,5 @@ static inline float (*GetMatrix(HSD_JObj *jobj))[4] {
     return ((DListJObjMatrix *)jobj)->mtx;
 }
 
-static inline unsigned int CmdSize__Faces(unsigned char *p) {
-    switch (*p) {
-    case 0x00:
-        return 1;
-    case 0x61:
-        return 5;
-    case 0x08:
-        return 6;
-    case 0x10:
-        return ((unsigned int)(GXDATA_U16(p + 1) + 1) * 32 + 40) / 8;
-    case 0x20:
-        return 5;
-    case 0x28:
-        return 5;
-    case 0x30:
-        return 5;
-    case 0x38:
-        return 5;
-    }
-    switch (*p & 0xf8) {
-    case 0x80:
-    case 0x90:
-    case 0x98:
-    case 0xa0:
-    case 0xa8:
-    case 0xb0:
-    case 0xb8:
-        return 0;
-    }
-    OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
-    return 0;
-}
 
 #endif
