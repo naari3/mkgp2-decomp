@@ -11948,7 +11948,7 @@ indented but crammed (`if(x) a=b; else c;`, several statements per line): it
 clang-formats every function body to one statement per line with braces on
 every if/for/while (inside extern "C" and namespace blocks too), and leaves
 file-scope tables, struct bodies and comments alone. Lane 2 ran it on about
-30 files in 0x80140000..0x801D0000 on 12-28 with the dol unchanged; the
+95 files in 0x80140000..0x801D0000 on 12-28 with the dol unchanged; the
 same PC-patch caution applies (ClSound.c was skipped). On a rebase conflict
 in a file it formatted, take main's side and run it again.
 
