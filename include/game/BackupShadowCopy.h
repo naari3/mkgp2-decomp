@@ -10,6 +10,7 @@
  * g_backupShadowCopy (size 0x6A20). The header block is byte-packed (fields at
  * +0x2B/+0x53/+0x57/+0x5B are unaligned); the alignment holes at +0x01,
  * +0x14, +0x32 and +0x61 are never transferred by the publish routines.
+ * Each word carries the BackupData fields named beside it.
  */
 
 typedef struct BackupBytes4 {
@@ -21,37 +22,37 @@ typedef struct BackupWords {
     unsigned char version;
     unsigned char pad01[3];
     unsigned int listenSocket;
-    unsigned int w08;
+    unsigned int w08;           /* BackupData::w08 */
     unsigned int coinsSeen;
     unsigned int creditsSeen;
     unsigned char pad14[4];
     OSTime time; /* 0x18: OSGetTime() at last publish */
-    unsigned int w20;
-    unsigned int w24;
-    unsigned short h28;
-    unsigned char b2a;
-    unsigned int w2b;
-    unsigned short h2f;
-    unsigned char b31;
+    unsigned int w20;           /* 0x20: region, cabinet, steeringPower, cardRwAvailable */
+    unsigned int w24;           /* 0x24: cardRw, camera, speedKmh, coin */
+    unsigned short h28;         /* 0x28: b28, vsBonus */
+    unsigned char b2a;          /* 0x2A: debugDisplay */
+    unsigned int w2b;           /* 0x2B: b2B, volume, effectsVolume, soundMode */
+    unsigned short h2f;         /* 0x2F: seGain, soundOption */
+    unsigned char b31;          /* 0x31: streamVolume */
     unsigned char pad32[2];
     unsigned int steerCalib; /* 0x34 */
     unsigned int posCalib;   /* 0x38 */
     unsigned int brakeCalib; /* 0x3C */
     unsigned int accelCalib; /* 0x40 */
-    unsigned int w44;
+    unsigned int w44;           /* 0x44: itemButtonBlue, itemButtonRed and pad046 */
     unsigned int namCamOffsetY;
     unsigned int namCamOffsetX;
-    unsigned short h50;
-    unsigned char b52;
-    unsigned int w53;
-    BackupBytes4 s57;
-    BackupBytes4 s5b;
-    unsigned short h5f;
+    unsigned short h50;         /* 0x50: freeCardBuy, freeCardRenew */
+    unsigned char b52;          /* 0x52: freeCardRewrite */
+    unsigned int w53;           /* 0x53: schedule[0..1] */
+    BackupBytes4 s57;           /* schedule[2..3] */
+    BackupBytes4 s5b;           /* schedule[4..5] */
+    unsigned short h5f;         /* schedule[6] */
     unsigned char pad61[3];
-    struct { unsigned int w[0x210 / 4]; } blk064;
+    struct { unsigned int w[0x210 / 4]; } blk064;  /* card */
     struct { unsigned int w[0x26C / 4]; } stats;  /* 0x274 */
-    struct { unsigned int w[0x2D00 / 4]; } blk4E0;
-    struct { unsigned int w[0x3840 / 4]; } blk31E0;
+    struct { unsigned int w[0x2D00 / 4]; } blk4E0;  /* names */
+    struct { unsigned int w[0x3840 / 4]; } blk31E0;  /* times */
 } BackupWords; /* size 0x6A20 */
 #pragma options align=reset
 
