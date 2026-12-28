@@ -32,6 +32,7 @@ extern "C" {
 #include "game/MathLib.h"
 
 #include "game/EnemyItemTable.h"
+#include "game/GameIds.h"
 
 /* Tuning values, set up by the static initializer at the end of the file. */
 extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, g_enemyUnusedAngle360;
@@ -612,7 +613,8 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
     bus = kart->itemBus;
     bus->ApplyItemEventSet(this->item, 0);
     effect->SetSecondaryItemVisual(this->item, 1);
-    if (item == 0x6b || item == 0x102) {
+    /* 0x102 is ITEM_BOSS_GARAGA's third value in g_itemAliasTable */
+    if (item == ITEM_BOSS_GARAGA || item == 0x102) {
         bus->OrMask(ITEMFX_SPIN);
     }
     if (hold) {
@@ -641,7 +643,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
         bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
     }
     timer = tbl->GetDuration(this->item);
-    if (this->item != 0x6b && this->item != 0x102) {
+    if (this->item != ITEM_BOSS_GARAGA && this->item != 0x102) {
         timer += t;
     }
 }
