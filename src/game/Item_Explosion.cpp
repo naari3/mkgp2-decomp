@@ -1,3 +1,5 @@
+/* 0x80107B00..0x80108484: the items that are only an effect and a hit area:
+ * explosions, smoke clouds (the _HIT forms) and the surprise ball's burst. */
 #include "game/ItemFinish.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"

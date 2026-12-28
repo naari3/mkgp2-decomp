@@ -1,3 +1,5 @@
+/* 0x80115474..0x80116120: the rabbit ears (ITEM_USA_MIMI,
+ * it_w_02_rabbit_jump.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"

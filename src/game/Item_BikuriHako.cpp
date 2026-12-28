@@ -1,3 +1,5 @@
+/* 0x80118858..0x80119234: the surprise box (ITEM_BIKURI_HAKO,
+ * it_w_04_bikkuri.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"

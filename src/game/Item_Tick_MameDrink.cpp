@@ -1,3 +1,5 @@
+/* 0x8011BE4C..0x8011C008: the mame drink (ITEM_MAME_DRINK,
+ * it_v_04_mamedrink.dat) while held. */
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/DrawEffect.h"

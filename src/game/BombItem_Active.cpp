@@ -1,3 +1,5 @@
+/* 0x800F6F54..0x800F7AFC: the Bob-omb item (ITEM_BOM_HEI,
+ * it_o_05_bom_hei.dat). */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"

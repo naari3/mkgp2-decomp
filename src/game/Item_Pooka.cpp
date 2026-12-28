@@ -1,3 +1,4 @@
+/* 0x8010F40C..0x8011040C: the Pooka item (ITEM_POOKA, it_s_01_pooka.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"

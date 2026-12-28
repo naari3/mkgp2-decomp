@@ -1,3 +1,4 @@
+/* 0x80112738..0x8011297C: Yoshi's tongue (ITEM_BERO). */
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemTimer.h"

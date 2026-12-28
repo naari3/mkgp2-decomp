@@ -1,3 +1,5 @@
+/* 0x800F17F4..0x800F2620: the Kuppa (Bowser) shell item
+ * (ITEM_KUPPA_NO_KOURA, it_n_01_koopa_shell.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"

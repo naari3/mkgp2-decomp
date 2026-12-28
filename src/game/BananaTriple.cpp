@@ -1,3 +1,6 @@
+/* 0x800E8818..0x800E9E94: the banana items 0x32..0x36 (ITEM_BANANA,
+ * ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the banana cannon shots' hit
+ * forms): held, thrown, on the road and stuck on a kart. */
 #include "game/ItemTimer.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"

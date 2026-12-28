@@ -1,3 +1,5 @@
+/* 0x8010A384..0x8010B664: the Boss Galaga item (ITEM_BOSS_GARAGA,
+ * it_s_05_boss_gyaraga.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteInline.h"

@@ -1,3 +1,5 @@
+/* 0x80117494..0x80117E08: the mouse bomb (ITEM_NEZUMI_BAKUDAN,
+ * it_w_03_nezumi.dat). */
 #include "game/types/ItemObject.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"

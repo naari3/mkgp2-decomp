@@ -1,3 +1,5 @@
+/* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
+ * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"

@@ -1,3 +1,6 @@
+/* 0x800DFF34..0x800E3C30: the ticks of the items held on or around the kart:
+ * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
+ * and others. */
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
 #include "game/ItemSpriteAnim.h"

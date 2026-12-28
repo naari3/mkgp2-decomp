@@ -1,3 +1,5 @@
+/* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
+ * it_n_05_dosn.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"

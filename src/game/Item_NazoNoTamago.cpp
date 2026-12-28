@@ -1,3 +1,5 @@
+/* 0x8011040C..0x80111124: the mystery egg (ITEM_NAZO_NO_TAMAGO,
+ * it_p_03_mystery_egg.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"

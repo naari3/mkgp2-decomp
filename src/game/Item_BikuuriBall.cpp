@@ -1,3 +1,5 @@
+/* 0x80111D8C..0x80112738: the surprise ball (ITEM_BIKUURI_BALL,
+ * it_t_03_surprise_ball.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"

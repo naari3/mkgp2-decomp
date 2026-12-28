@@ -1,3 +1,5 @@
+/* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
+ * it_j_01_waraibukuro.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"

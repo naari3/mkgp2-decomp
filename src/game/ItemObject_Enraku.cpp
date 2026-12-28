@@ -1,3 +1,5 @@
+/* 0x800F091C..0x800F17F4: the smoke screen item (ITEM_ENRAKU,
+ * it_b_04_enmaku.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"

@@ -1,3 +1,5 @@
+/* 0x80103144..0x801046C4: the thrown kart parts (ITEM_KAKUKAKU_TIYA,
+ * ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE), which break into six pieces. */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"

@@ -1,3 +1,5 @@
+/* 0x800EE120..0x800EF2DC: the tone-deaf speaker item (ITEM_ONCHI_SPEAKER,
+ * it_j_02_onchi_speaker.dat). */
 #include "game/ItemTimer.h"
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"

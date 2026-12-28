@@ -1,3 +1,5 @@
+/* 0x80117E08..0x80118858: the fake Mario coin (ITEM_NISE_MARIO_COIN,
+ * it_u_03_coin.dat). */
 #include "game/types/ItemObject.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"

@@ -1,3 +1,5 @@
+/* 0x80116120..0x801172D8: the gummy (ITEM_GUNYA_GUMMI,
+ * it_w_05_gunya_gumi.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"

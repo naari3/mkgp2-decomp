@@ -1,3 +1,5 @@
+/* 0x80107040..0x80107B00: the Rally-X item (ITEM_RARRY_X,
+ * it_s_03_rarry_x.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"

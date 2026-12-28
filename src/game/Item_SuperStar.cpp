@@ -1,3 +1,5 @@
+/* 0x80112BE4..0x80113114: the super star (ITEM_SUPER_STAR), a microphone
+ * held in the hand (it_w_06_microphone.dat). */
 #include "game/ItemTimer.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"

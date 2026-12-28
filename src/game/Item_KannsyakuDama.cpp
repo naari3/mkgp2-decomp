@@ -1,3 +1,5 @@
+/* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
+ * it_c_11_kansyakudama.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"

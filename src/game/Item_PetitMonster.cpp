@@ -1,3 +1,5 @@
+/* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
+ * it_t_01_petit_monster.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"

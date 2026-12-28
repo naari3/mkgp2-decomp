@@ -1,3 +1,4 @@
+/* 0x8011297C..0x80112BE4: the triple items (ITEM_TRIPLE_*) while held. */
 #include "game/types/ItemObject.h"
 #include "game/GameIds.h"
 #include "game/types/ItemWorkCommon.h"

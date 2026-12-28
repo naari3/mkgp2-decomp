@@ -1,3 +1,4 @@
+/* 0x800E9E94..0x800EADB4: the barrel item (ITEM_TARU, it_r_01_taru.dat). */
 #include "game/ItemOrbitInline.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"

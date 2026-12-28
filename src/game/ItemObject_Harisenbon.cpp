@@ -1,3 +1,5 @@
+/* 0x800E5380..0x800E69E8: the harisenbon item (ITEM_HARISENBON,
+ * it_c_04_harisenbon_A..C.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"

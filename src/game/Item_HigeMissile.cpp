@@ -1,3 +1,5 @@
+/* 0x80113114..0x80113F30: the moustache missile (ITEM_HIGE_MISSILE,
+ * it_u_01_hige.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"

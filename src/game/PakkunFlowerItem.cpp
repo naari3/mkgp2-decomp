@@ -1,3 +1,5 @@
+/* 0x800FEE8C..0x80100284: the Piranha Plant item (ITEM_PAKKUN_FLOWER,
+ * it_m_03_peach_pakun.dat). */
 #include "game/types/PakkunFlowerWork.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"

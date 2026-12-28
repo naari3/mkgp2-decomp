@@ -1,3 +1,5 @@
+/* 0x8011D118..0x8011D890: the bagubaguti item (ITEM_BAGUBAGUTI,
+ * it_v_03_bag.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"

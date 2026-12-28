@@ -1,3 +1,5 @@
+/* 0x80111124..0x80111D8C: the princess bird (ITEM_PRINCESS_BIRD,
+ * it_m_01_princess_bird.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"

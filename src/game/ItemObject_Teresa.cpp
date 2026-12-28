@@ -1,3 +1,5 @@
+/* 0x800E3C30..0x800E4F18: the Teresa (Boo) item (ITEM_TERESA,
+ * it_c_00_teresa.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
