@@ -39,7 +39,7 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
     if (stage == 0 || g_tevStageHook != 0) {
         return 0;
     }
-    HSD_MObjSetTevStageCallback((void *)TevStageHook_Dispatch);
+    HSD_MObjSetTevStageCallback(TevStageHook_Dispatch);
     g_tevStageHook = stage;
     g_tevStageHookDone = done;
     g_tevStageHookArg = arg;

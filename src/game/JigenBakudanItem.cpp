@@ -356,9 +356,9 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         case ITEMCOLL_NO_HIT: ItemTracker_SetTrackPhase(item, 1); break;
         }
         if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
-        if ((int)item->hitState == ITEMHIT_HIT) {
+        if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
-            if ((int)item->hitSource == ITEMHIT_SRC_ITEM) {
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(item);
                 Recover(item, ITEM_REACT_ITEM_HIT);
                 return;
@@ -429,7 +429,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             case ITEM_HANDLE_KIN: Item_EaseScale(item, 0.5f * context->target->GetItemSizeFactor()); break;
             case ITEM_MEMAI_KIN: Item_EaseScale(item, 0.5f * context->target->GetItemSizeFactor()); break;
             }
-            if ((int)item->sprite.anim == 1) context->u14.t += 0.016666668f;
+            if (item->sprite.anim == 1) context->u14.t += 0.016666668f;
             else context->u14.t += 0.033333335f;
             if (1.0f < context->u14.t) context->u14.t = 1.0f;
             Vec targetPosition;
@@ -531,7 +531,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                     }
                     SoundMgr_PlaySE_Positional(0x98, item->position, 0);
                 }
-                if ((int)item->sprite.state == SPRITE_ANIM_DONE) {
+                if (item->sprite.state == SPRITE_ANIM_DONE) {
                     Item_StartSpriteAnim(item, 2);
                 }
             }
@@ -566,9 +566,9 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
-        if ((int)item->mode != ITEM_REACT_TIMEOUT) context->timers[1] = 10;
+        if (item->mode != ITEM_REACT_TIMEOUT) context->timers[1] = 10;
         else context->timers[1] = 0;
-        if ((int)item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
+        if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
         if (context->target) {
             Item_Stop(item);
             Mtx44_GetTranslation_RowMajor(&initialTranslation, context->target->GetKartRootMtx());
@@ -591,7 +591,7 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
         }
     }
     if (!context->target) {
-        if ((int)item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
+        if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(item->position, &groundY, 0)) {
             item->position.y += groundY - context->u14.groundY;
             context->u14.groundY = groundY;

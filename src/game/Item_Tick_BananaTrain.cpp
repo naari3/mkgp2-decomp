@@ -247,7 +247,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         if (sub->items[i]->hitState == ITEMHIT_HIT) {
             for (j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
-                    if ((signed char)sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
+                    if (sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
                         n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
                         if (n != 0) {
                             Vec3_Copy(&n->position, &sub->items[j]->position);

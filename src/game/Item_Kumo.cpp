@@ -267,7 +267,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(self);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;

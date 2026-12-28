@@ -153,13 +153,13 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
 
         if (mode == 0) {
             round = (int)g_roundIndex;
-        } else if ((int)g_reverseRoundFlag == 0) {
-            if ((int)g_longRoundFlag == 0) {
+        } else if (g_reverseRoundFlag == 0) {
+            if (g_longRoundFlag == 0) {
                 round = 0;
             } else {
                 round = 1;
             }
-        } else if ((int)g_longRoundFlag == 0) {
+        } else if (g_longRoundFlag == 0) {
             round = 4;
         } else {
             round = 5;

@@ -656,7 +656,7 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     car = 0;
     path = p;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
-    if ((int)g_ccClass == CCCLASS_150) {
+    if (g_ccClass == CCCLASS_150) {
         car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, 5, 0, 0);
     } else {
         car = new clCarObject(RACESLOT_CPU_KART, CHARA_MARIO, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);

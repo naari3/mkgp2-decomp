@@ -720,7 +720,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    ItemObject_TickTimers((unsigned int *)w->timers);
+    ItemObject_TickTimers(w->timers);
 }
 
 /* ItemObject_Tick_KartGear (0x800E1E70): the kart bodies and

@@ -204,9 +204,9 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == ITEMHIT_HIT) {
+    if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+        if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_ApplyHitImpulse(self);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;

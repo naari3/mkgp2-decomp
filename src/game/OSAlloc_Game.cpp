@@ -204,7 +204,7 @@ extern "C" int OSCreateHeap(void *start, void *end)
     for (heap = 0; heap < NumHeaps; heap++) {
         hd = &HeapArray[heap];
         if (hd->size < 0) {
-            hd->size = (char *)end - (char *)start;
+            hd->size = (char *)end - start;
             cell = (Cell *)start;
             cell->prev = 0;
             cell->next = 0;

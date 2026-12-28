@@ -367,10 +367,10 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         if (w->timers[2] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((int)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
-            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;

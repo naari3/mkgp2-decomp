@@ -33,11 +33,11 @@ extern "C" int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     if (outAliasByte != 0) {
         *outAliasByte = 0;
     }
-    if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
+    if ((itemDestId < 0) || (itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
-        if ((outAliasByte != 0) && ((int)itemDestId != 0)) {
+        if ((outAliasByte != 0) && (itemDestId != 0)) {
             *outAliasByte = aliasScratch;
         }
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
@@ -50,7 +50,7 @@ extern "C" int Item_GetResourceId(int itemDestId) {
     int aliasedItemId;
     signed char aliasScratch;
 
-    if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
+    if ((itemDestId < 0) || (itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);
@@ -64,7 +64,7 @@ extern "C" int Item_GetTier(int itemDestId) {
     int aliasedItemId;
     signed char aliasScratch;
 
-    if (((int)itemDestId < 0) || ((int)itemDestId >= 0x147)) {
+    if ((itemDestId < 0) || (itemDestId >= 0x147)) {
         descriptorIndex = 0x146;
     } else {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, &aliasScratch);

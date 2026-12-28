@@ -1204,14 +1204,12 @@ static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, con
     AIPairRecord *other;
     int j;
     float (*m)[4];
-    j = 0;
     record->nearestKart = -1;
-    record->nearestDriver = (KartDriver *)j;
+    record->nearestDriver = 0;
     record->distanceSquared = 1000000.0f;
     record->distanceSquared *= record->distanceSquared;
     record->distanceSquared *= 3.0f;
-    other = base;
-    for (; j < 8; ++j, ++other) {
+    for (j = 0, other = base; j < 8; ++j, ++other) {
         if (record != other && other->driver) {
             float d;
             float px, py, pz;

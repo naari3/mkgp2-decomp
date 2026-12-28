@@ -161,9 +161,9 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[0] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((int)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(self);
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;

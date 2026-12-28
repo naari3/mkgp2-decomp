@@ -1291,7 +1291,7 @@ public:
             TEXLoadPalette_Retry(&palette, "at_sp_nintendo_j.tpl");
         }
         TEXBindPaletteEntry_RGB(palette, &texObj, 0);
-        if ((int)g_currentSceneState != 5) {
+        if (g_currentSceneState != 5) {
             SetSyncTarget(4);
         }
         Frame_SetClearColor(0xFF, 0xFF, 0xFF, 0xFF);

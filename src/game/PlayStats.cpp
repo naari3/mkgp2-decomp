@@ -478,7 +478,7 @@ void PlayStats_CountCardPlay(unsigned char catchUp) {
     int n;
     int i;
 
-    if ((int)g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
+    if (g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
         g_playStatsPlayKind = PLAYKIND_NO_CARD;
         return;
     }

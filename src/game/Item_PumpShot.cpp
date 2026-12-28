@@ -503,9 +503,9 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == ITEMHIT_HIT) {
+    if (self->hitState == ITEMHIT_HIT) {
         Item_HitOff(self);
-        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+        if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_Stop(self);
             SoundMgr_PlaySE_Positional(0xd1, self->position, 0);
             Item_React(self, ITEM_REACT_ITEM_HIT);

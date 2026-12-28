@@ -663,8 +663,8 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
             } else {
                 award = 0;
             }
-            if ((signed char)g_backupData.options.region == 2 ||
-                ((signed char)g_backupData.options.region == 1 && g_backupData.options.cardRw == 0)) {
+            if (g_backupData.options.region == 2 ||
+                (g_backupData.options.region == 1 && g_backupData.options.cardRw == 0)) {
                 if (round == ROUND_INDEX_LAST_NORMAL) {
                     if (CompletionStage() == 1) {
                         PlayStats_IncAllCupsCleared3rdMilestone();

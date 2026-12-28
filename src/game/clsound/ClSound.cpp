@@ -552,7 +552,7 @@ const ClSoundRodataTail ClSound_SetPosXYZ_rodata_8037CEC4 = {
 
 /* The sound system's heap hooks (ASSUMED a file-scope constant: the target
  * places this initializer ahead of every float constant of the file). */
-static const SND_HOOKS s_soundHooks = { (void *)SoundHeap_Alloc, (void *)SoundHeap_Free };
+static const SND_HOOKS s_soundHooks = { SoundHeap_Alloc, SoundHeap_Free };
 
 extern SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
 

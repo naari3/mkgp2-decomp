@@ -4426,7 +4426,7 @@ extern "C" clGame *clGame_GetOrCreate(void)
     if (instance == 0) {
         new clGame;
     }
-    return (clGame *)teSingleton<clGame>::GetInstance();
+    return teSingleton<clGame>::GetInstance();
 }
 
 extern "C" {
@@ -4635,7 +4635,6 @@ void PlayerData_ApplyItemUnlockById(int id)
 
 
 }
-#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
  *
@@ -4748,7 +4747,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 
 }
 
-#undef g_raceSlotCounters
 extern "C" {
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
@@ -6068,8 +6066,8 @@ void RaceSlot_ResetAll(void)
             /* Only four counters exist: this eight-word clear runs on into
              * the first four words of the rank table that follows them. */
             unsigned char *counter = i < 4
-                ? (unsigned char *)g_raceSlotCounters + 4 * i
-                : (unsigned char *)g_rankSlots + 4 * (i - 4);
+                ? g_raceSlotCounters + 4 * i
+                : g_rankSlots + 4 * (i - 4);
             for (int byte = 0; byte < 4; ++byte) {
                 counter[byte] = 0;
             }
