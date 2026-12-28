@@ -53,6 +53,8 @@ static inline void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
     }
 }
 
+/* The mouse bomb's tick: in the hand, then dropped and circling on the
+ * ground; a kart that runs into it sets off a small explosion there. */
 void Item_Tick_NezumiBakudan(ItemObject *self) {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
     ItemObject *o;

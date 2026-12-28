@@ -55,6 +55,10 @@ void Item_Tick_Unibo(ItemObject *self) {
     }
 }
 
+/* One of the three urchins circling a kart (variant 0..2, 120 degrees
+ * apart), 10 out from it, spinning, with sound 0xCC on the first: it hits
+ * the other karts it touches (then rests 5 frames), for up to 600 frames or
+ * until the kart loses ITEMFX_UNIBO, then fades out. */
 void Item_Tick_UniboAttached(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];

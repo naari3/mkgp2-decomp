@@ -35,6 +35,8 @@
 static void Item_Bagubaguti_Fade(ItemObject *self);
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 
+/* The bag's tick: in the hand, then dropped and wandering; at its reaction
+ * it fades out. */
 void Item_Tick_Bagubaguti(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -90,6 +92,9 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* On the ground for up to 900 frames (counted in the item-hit registry):
+ * after 10 frames it walks in a turning circle, turned back when it strays
+ * 100 from where it stopped, and reacts to karts and walls. */
 void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;

@@ -54,6 +54,8 @@ static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
     Item_Finish(self);
 }
 
+/* The surprise ball's tick: held and thrown, then its reaction (circle back
+ * when pushed, else burst). */
 void Item_Tick_BikuuriBall(ItemObject *self) {
     int i;
     ItemWorkCommon *sub = &self->common;
@@ -102,6 +104,8 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
     }
 }
 
+/* In the hand until thrown (or discarded); then it falls homing for up to
+ * 60 frames and reacts to karts, items, pushes, walls and landing. */
 void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int collision;
