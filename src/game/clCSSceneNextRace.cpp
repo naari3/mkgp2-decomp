@@ -42,7 +42,7 @@ class clRankLog;
 class clRankLog;
 
 struct clCSPartsYNWindowNR;
-static inline unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
+static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
 
 struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int coinsNeeded;
