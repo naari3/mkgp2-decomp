@@ -134,8 +134,8 @@ DemoRace::DemoRace(int demo, int record) {
     EnemyItemDegu_ResetItemCycle();
     ReplayRandCursor_Reset();
     ProcessSystemTick(0);
-    unsigned int *oldSeed = HSD_RandSeedPtr;
-    HSD_RandSeedPtr = (unsigned int *)this;
+    unsigned long *oldSeed = HSD_RandSeedPtr;
+    HSD_RandSeedPtr = (unsigned long *)this;
     seed = (unsigned int)oldSeed;
     srand(1);
     Rand_SetSeedDebug(1);
@@ -539,7 +539,7 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
     SetResourceLoadingFlag(0);
     HSD_FObjForceLinearInterp(0);
-    HSD_RandSeedPtr = (unsigned int *)seed;
+    HSD_RandSeedPtr = (unsigned long *)seed;
     RandSeedDebug_SetEnable(random);
     ProcessSystemTick(0);
     teSingleton<clDrawManager>::DeleteInstance();
