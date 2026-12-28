@@ -77,8 +77,8 @@ class clFlowCCDate;
 /* The versus page: wins and the number of races. */
 class clFlowCCBattle : public clFlowCCInterface {
 public:
-    int blink;
-    float grid[101];
+    int blink;        /* the shine's clock: 0-15 lit, then 120 frames dark */
+    float grid[101];  /* the anim time of each win mark (20 x 5); [100] feeds the shine in */
     SpriteAnimHandle *grp[3];
     TextManager *text[7];
 

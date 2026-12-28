@@ -1288,6 +1288,10 @@ clFlowCCBattle::~clFlowCCBattle() {
     }
 }
 
+/* Moves the parts with the slide, then runs the shine over the win marks:
+ * a value that rises for 16 frames every 136 enters at the first mark,
+ * moves one mark right along the first row each frame, and every row
+ * takes the row above it a frame later. Draw shows one mark per win. */
 int clFlowCCBattle::Update() {
     InputPlayer &pl = *GetInputManager()->GetPlayer(0);
     UpdateSlide();
