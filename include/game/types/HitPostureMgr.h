@@ -6,6 +6,7 @@
  * of each posture and plays the one an item hit asks for. C++ only. */
 
 #include <memory>
+#include "game/types/Matrix44.h"
 
 struct KartDriver;
 struct KartVisual;
@@ -22,97 +23,14 @@ class clEnemyHitSlip;
 class clEnemyHitTornado;
 class clEnemyHitJump;
 
-struct Mtx44f {
-    float m[4][4];
-
-    void Identity() {
-        int i, j;
-        for (i = 0; i < 4; i++) {
-            for (j = 0; j < 4; j++) {
-                m[i][j] = 0.0f;
-            }
-        }
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-
-    void Init() {
-        int i;
-        for (i = 0; i < 16; i++) {
-            (&m[0][0])[i] = 0.0f;
-        }
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-
-    void SetTrans(float x, float y, float z) {
-        m[3][0] = x;
-        m[3][1] = y;
-        m[3][2] = z;
-    }
-
-    void Copy(const Mtx44f &o) {
-        int i, j;
-        for (i = 0; i < 4; i++) {
-            for (j = 0; j < 4; j++) {
-                m[i][j] = o.m[i][j];
-            }
-        }
-    }
-
-    void RotX(float a) {
-        float c;
-        float s;
-        Identity();
-        c = cosf(a);
-        s = sinf(a);
-        m[2][2] = c;
-        m[2][1] = -s;
-        m[1][2] = s;
-        m[1][1] = c;
-    }
-
-    void RotY(float a) {
-        float c;
-        float s;
-        Identity();
-        c = cos(a);
-        s = sinf(a);
-        m[0][0] = c;
-        m[0][2] = -s;
-        m[2][0] = s;
-        m[2][2] = c;
-    }
-
-    void Mul(const Mtx44f &b) {
-        float r[16];
-        float *t = r;
-        int j;
-        int n;
-        int i;
-        n = 0;
-        for (i = 0; i < 4; i++) {
-            for (j = 0; j < 4; j++) {
-                float s = (&m[0][0])[n + 0] * (&b.m[0][0])[j];
-                s += (&m[0][0])[n + 1] * (&b.m[0][0])[4 + j];
-                s += (&m[0][0])[n + 2] * (&b.m[0][0])[8 + j];
-                s += (&m[0][0])[n + 3] * (&b.m[0][0])[12 + j];
-                t[n + j] = s;
-            }
-            n += 4;
-        }
-        for (i = 0; i < 16; i++) {
-            (&m[0][0])[i] = t[i];
-        }
-    }
-};
-
 class HitPostureMgr {
 public:
     HitPostureMgr(KartDriver *kart, KartVisual *effect);
     ~HitPostureMgr();
 
     void Update();
-    Mtx44f *GetRotMatrix();
-    Mtx44f *GetTransMatrix();
+    Matrix44 *GetRotMatrix();
+    Matrix44 *GetTransMatrix();
     int GetState();
     unsigned char IsBlocking() const;
     unsigned char IsDone() const;
@@ -136,8 +54,8 @@ public:
     int item;
     int timer;
     float scale;
-    Mtx44f rot;
-    Mtx44f trans;
+    Matrix44 rot;
+    Matrix44 trans;
     clEnemyHitPostureInterface *cur;
     clEnemyHitPostureInterface *actions[11];
     std::auto_ptr<clEnemyHitNormal> normal;

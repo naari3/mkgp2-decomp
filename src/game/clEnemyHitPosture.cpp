@@ -60,8 +60,8 @@ public:
     virtual unsigned char IsDone() = 0;
     virtual void Update() = 0;
 
-    Mtx44f rot;
-    Mtx44f trans;
+    Matrix44 rot;
+    Matrix44 trans;
     int item;   /* the item id Start was given */
     int timer;
     float scale;
@@ -169,7 +169,7 @@ unsigned char clEnemyHitSmall::IsBlocking() { return 0; }
 unsigned char clEnemyHitSmall::IsDone() { return 0; }
 
 void clEnemyHitSmall::Update() {
-    Mtx44f m;
+    Matrix44 m;
     float x = (float)(30 - timer);
     float f;
     float ang;
@@ -179,7 +179,7 @@ void clEnemyHitSmall::Update() {
         f = (15.0f - (x - 15.0f)) / 15.0f;
     }
     ang = g_enemyHitSmallAngle * f;
-    m.RotX(ang);
+    m.SetRotationX(ang);
     m.Mul(rot);
     rot = m;
     LiftForRoll(ang);
@@ -197,9 +197,9 @@ unsigned char clEnemyHitMedium::IsBlocking() { return 0; }
 unsigned char clEnemyHitMedium::IsDone() { return 0; }
 
 void clEnemyHitMedium::Update() {
-    Mtx44f m;
+    Matrix44 m;
     float ang = g_enemyHitMediumAngle * ((float)(60 - timer) / 60.0f);
-    m.RotX(ang);
+    m.SetRotationX(ang);
     m.Mul(rot);
     rot = m;
     LiftForRoll(ang);
@@ -217,9 +217,9 @@ unsigned char clEnemyHitLarge::IsBlocking() { return 0; }
 unsigned char clEnemyHitLarge::IsDone() { return 0; }
 
 void clEnemyHitLarge::Update() {
-    Mtx44f m;
+    Matrix44 m;
     float ang = g_enemyHitLargeAngle * ((float)(90 - timer) / 90.0f);
-    m.RotX(ang);
+    m.SetRotationX(ang);
     m.Mul(rot);
     rot = m;
     LiftForRoll(ang);
@@ -237,17 +237,17 @@ unsigned char clEnemyHitFuttobi::IsBlocking() { return 1; }
 unsigned char clEnemyHitFuttobi::IsDone() { return 0; }
 
 void clEnemyHitFuttobi::Update() {
-    Mtx44f m;
+    Matrix44 m;
     float angle;
     float f;
     angle = g_enemyHitFuttobiAngle;
     f = (1.0f / 60.0f) * (float)(60 - timer);
-    m.RotX(angle * f);
+    m.SetRotationX(angle * f);
     m.Mul(rot);
     rot = m;
     {
         float s = sinf(Scaled(f, 3.1415927f));
-        trans.SetTrans(0.0f, Scaled(s, 70.0f), 0.0f);
+        trans.SetTranslation(0.0f, Scaled(s, 70.0f), 0.0f);
     }
 }
 
@@ -270,7 +270,7 @@ void clEnemyHitGaraga::Update() {
     float scale = 1.0f;
     float h;
     float ang = k * ((1.0f / (float)d) * (float)e);
-    Mtx44f m;
+    Matrix44 m;
     if (e < 0) {
         h = 0.0f;
         scale -= h;
@@ -285,7 +285,7 @@ void clEnemyHitGaraga::Update() {
         ang = 0.0f;
         scale -= 0.8f * (h / 16.0f);
     }
-    m.RotY(ang);
+    m.SetRotationY(ang);
     m.Mul(rot);
     rot = m;
     rot.m[0][0] *= scale;
@@ -364,8 +364,8 @@ unsigned char clEnemyHitSlip::IsBlocking() { return 0; }
 unsigned char clEnemyHitSlip::IsDone() { return 1; }
 
 void clEnemyHitSlip::Update() {
-    Mtx44f m;
-    m.RotY((1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - timer)));
+    Matrix44 m;
+    m.SetRotationY((1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - timer)));
     m.Mul(rot);
     rot = m;
 }
@@ -451,7 +451,7 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 void clEnemyHitJump::Update() {
     float s = sinf(Mul2((float)(20 - timer) / 20.0f, 3.1415927f));
-    trans.SetTrans(0.0f, Scaled(s, 5.0f), 0.0f);
+    trans.SetTranslation(0.0f, Scaled(s, 5.0f), 0.0f);
 }
 
 HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
@@ -544,9 +544,9 @@ void HitPostureMgr::Update() {
     push[2] = 0.0f;
 }
 
-Mtx44f *HitPostureMgr::GetRotMatrix() { return &rot; }
+Matrix44 *HitPostureMgr::GetRotMatrix() { return &rot; }
 
-Mtx44f *HitPostureMgr::GetTransMatrix() { return &trans; }
+Matrix44 *HitPostureMgr::GetTransMatrix() { return &trans; }
 
 int HitPostureMgr::GetState() { return state; }
 
