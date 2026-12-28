@@ -2493,19 +2493,19 @@ void KartFx_ShieldTick(DrawEffect *e) {
         e->slot.visible=0;
         if (e->variant==0) {
             e->work.children[1]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[1]) { e->work.children[1]->slot.BindResourceEx(0x2D, 0); e->work.children[1]->slot.visible=0; }
+            if(e->work.children[1]) { e->work.children[1]->slot.BindResourceEx(0x2D, 0); /* sield_arrow.dat */ e->work.children[1]->slot.visible=0; }
         }
         if (e->variant==0) {
             e->work.children[2]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[2]) { e->work.children[2]->slot.BindResourceEx(0x2E, 0); e->work.children[2]->slot.visible=0; }
+            if(e->work.children[2]) { e->work.children[2]->slot.BindResourceEx(0x2E, 0); /* sield_glow.dat */ e->work.children[2]->slot.visible=0; }
         }
         if (e->variant!=0) {
             e->work.children[3]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[3]) { e->work.children[3]->slot.BindResourceEx(0x33, 0); e->work.children[3]->slot.visible=0; }
+            if(e->work.children[3]) { e->work.children[3]->slot.BindResourceEx(0x33, 0); /* ef_it_g_01_reflect_shield_arrow.dat */ e->work.children[3]->slot.visible=0; }
         }
         if (e->variant==0) {
             e->work.children[4]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[4]) { e->work.children[4]->slot.BindResource(0x30); e->work.children[4]->slot.visible=0; e->work.children[4]->slot.SetMatrixSourceEnabled(1); }
+            if(e->work.children[4]) { e->work.children[4]->slot.BindResource(0x30); /* sield_wave.dat */ e->work.children[4]->slot.visible=0; e->work.children[4]->slot.SetMatrixSourceEnabled(1); }
         }
         e->work.charge.scale=1.0f; e->work.flags[0]=0; e->work.flags[1]=-1; e->state=2; e->step=0;
         break;
@@ -3414,9 +3414,9 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         switch (Rand_RangeIntMax(15) % 3) {
-        case 0: effect->slot.BindResourceEx(0x37, 0); break;
-        case 1: effect->slot.BindResourceEx(0x38, 0); break;
-        case 2: effect->slot.BindResourceEx(0x39, 0); break;
+        case 0: effect->slot.BindResourceEx(0x37, 0); /* klaxon_note1.dat */ break;
+        case 1: effect->slot.BindResourceEx(0x38, 0); /* klaxon_note2.dat */ break;
+        case 2: effect->slot.BindResourceEx(0x39, 0); /* klaxon_note3.dat */ break;
         }
         Vec3_Set(&effect->work.offset, 0.0f, 0.0f, 0.0f);
         Vec3_Set(&effect->vel, 0.0f, 0.0f, 3.0f);
@@ -3505,9 +3505,9 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         switch (Rand_RangeIntMax(15) % 3) {
-        case 0: effect->slot.BindResourceEx(0x37, 0); break;
-        case 1: effect->slot.BindResourceEx(0x38, 0); break;
-        case 2: effect->slot.BindResourceEx(0x39, 0); break;
+        case 0: effect->slot.BindResourceEx(0x37, 0); /* klaxon_note1.dat */ break;
+        case 1: effect->slot.BindResourceEx(0x38, 0); /* klaxon_note2.dat */ break;
+        case 2: effect->slot.BindResourceEx(0x39, 0); /* klaxon_note3.dat */ break;
         }
         effect->slot.flags = 1;
         effect->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-45.0f, 45.0f));
