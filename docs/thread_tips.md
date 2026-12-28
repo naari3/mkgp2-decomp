@@ -11936,7 +11936,7 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
 indented but crammed (`if(x) a=b; else c;`, several statements per line): it
 clang-formats every function body to one statement per line with braces on
 every if/for/while, and leaves file-scope tables, struct bodies and comments
-alone. Lane 2 ran it on 13 files in 0x80140000..0x801D0000 on 12-28 with the
+alone. Lane 2 ran it on 24 files in 0x80140000..0x801D0000 on 12-28 with the
 dol unchanged; the same PC-patch caution applies (ClSound.c was skipped).
 
 ## Free functions left as they are, and why (lane 2, 12-23)

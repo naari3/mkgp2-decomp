@@ -5,7 +5,7 @@ column limit 110, includes not sorted, comments not reflowed). File-scope
 tables, struct bodies and comments stay as they are.
 
 It changes no code: the tokens other than braces are the same, and main.dol
-stays byte-identical (checked on 13 files in 0x80140000..0x801D0000 on
+stays byte-identical (checked on 24 files in 0x80140000..0x801D0000 on
 12-28). A file that a mkgp2-pc port patch touches would fail that patch's
 hunks, so leave those alone. For pieces pasted flush left, see
 tools/reindent_flat.py, which keeps short one-line forms."""
