@@ -23,7 +23,7 @@ extern "C" { clMnSetting *g_mnSetting; }
  * a value no other file sees (clMnCardFadeLength.cpp copies one at start-up),
  * and their .sdata2 block follows MnCardSys.cpp's and precedes
  * clMnBackTask.cpp's. ASSUMED: this file defines them; by link order
- * UISeHelpers.c, clFloatCntSchedule.cpp or the head of clMnBackTask.cpp
+ * UISeHelpers.cpp, clFloatCntSchedule.cpp or the head of clMnBackTask.cpp
  * could as well. */
 /* Fade length of the card menus (clMnCardT01, the two *FadeLength units, clRsCard). */
 extern const int g_mnFadeFrames = 120;

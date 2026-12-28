@@ -21,7 +21,7 @@ extern "C" {
 #include "sysdolphin/baselib/aobj.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/debug.h"
-/* model.c has no header of its own. */
+/* model.cpp has no header of its own. */
 void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, float a);
 /* quatlib.c (sysdolphin) has no header here; it takes Vec3 and Quaternion,
  * the same layouts as Vec and Quat. */

@@ -3,14 +3,13 @@
 
 #include "game/types/clCamera.h"
 
-/* The camera functions of Scene3D.cpp, as they are defined there. The
- * outputs written through `void *` are Vec-shaped (three floats). */
+/* The free camera function of Scene3D.cpp that other units call. */
 
 struct clCamera;
 
 extern "C" {
 
-/* Both return the camera object's matrix (an Mtx), or 0 before load. */
+/* Empty in this build (the debug camera drawing was left out). */
 void clCamera_DebugDraw(struct clCamera *cam);
 
 }

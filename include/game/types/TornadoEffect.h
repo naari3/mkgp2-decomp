@@ -4,7 +4,7 @@
 /*
  * The kart's visual controller (0x154 bytes): wheel and tire effects, the
  * tornado model and its draw effect. The constructor (0x80056EC0) is in
- * TornadoEffect.c, the destructor (TornadoEffect::~TornadoEffect, 0x80056C4C) in
+ * TornadoEffect.cpp, the destructor (TornadoEffect::~TornadoEffect, 0x80056C4C) in
  * KartItemRender.cpp.
  * C++ only (Vec3c has a destructor).
  */
