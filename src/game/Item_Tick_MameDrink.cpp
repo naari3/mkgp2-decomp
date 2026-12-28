@@ -13,7 +13,7 @@
 #include "game/DrawEffectCoinFx.h"
 #include "game/ItemTicks.h"
 /* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
-int g_mameDrinkSpriteClass = 136;
+int g_mameDrinkModelIndex = 0x88; /* it_v_04_mamedrink.dat */
 float g_mameDrinkHandYaw = 2.7925262f;
 float g_mameDrinkHandScale = 0.8f;
 float g_mameDrinkFxHeight = 2.0f;
@@ -27,7 +27,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop((unsigned char)g_mameDrinkSpriteClass);
+        self->sprite.InitNonLoop((unsigned char)g_mameDrinkModelIndex);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);

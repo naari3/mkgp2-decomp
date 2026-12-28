@@ -38,7 +38,14 @@ const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
 struct KartDriver;
 struct SpriteSlot;
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
-unsigned char g_bananaTripleSpriteAnims[] = "7897:";
+unsigned char g_bananaTripleModelIndex[] = { /* by variant */
+    0x37, /* it_a_01_banana.dat */
+    0x38, /* it_a_06_banana_gold.dat */
+    0x39, /* it_r_03_jumbo_banana.dat */
+    0x37, /* it_a_01_banana.dat */
+    0x3A, /* it_a_04_doku_banana_hou.dat */
+    0
+};
 
 /* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
@@ -94,7 +101,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
             state->variant = 4;
             break;
         }
-        item->sprite.InitNonLoop(g_bananaTripleSpriteAnims[state->variant]);
+        item->sprite.InitNonLoop(g_bananaTripleModelIndex[state->variant]);
         item->sprite.flags = 4;
         item->sprite.SetMatrixSourceEnabled_WithReseed(1);
         state->applyTransform = 1;
