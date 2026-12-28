@@ -65,6 +65,9 @@ K clRefNode<K, V>::GetArchive() {
     return m_archive;
 }
 
+/* Draws the slot's shared model with this slot's placement (its matrix
+ * source, else position, scale and rotation), colour, flags, UV scroll and
+ * animation frame; the whole tree, or only from the resolved joint. */
 void cLNormal3DWrap_Slot::Render() {
     clNormal3D *obj = model->GetInstance();
 
@@ -133,6 +136,7 @@ void cLNormal3DWrap_Slot::SetRenderFlags(int flags) {
     renderFlags = flags;
 }
 
+/* Scrolls the texture by (du, dv), kept within -1..1. */
 void cLNormal3DWrap_Slot::AdvanceUVScrollWrapped(float du, float dv) {
     float u;
     float v;
@@ -211,6 +215,8 @@ static inline const char *EffectArchiveForHandle(int index) {
     return g_effectModelTable[index].archive;
 }
 
+/* 0x200 free slots and a handle for each of the 0x99 effect models
+ * (g_effectModelTable, FXMODEL_*), none loaded yet. */
 clNormal3DNodeManager::clNormal3DNodeManager() {
     int i;
     int j;
@@ -231,6 +237,7 @@ clNormal3DNodeManager::clNormal3DNodeManager() {
     }
 }
 
+/* Frees every loaded model, the handles and the slots. */
 clNormal3DNodeManager::~clNormal3DNodeManager() {
     int i;
     clNormal3D *obj;
@@ -252,6 +259,8 @@ clNormal3DNodeManager::~clNormal3DNodeManager() {
     delete[] m_handles;
 }
 
+/* A slot drawing effect model index (FXMODEL_*), loading the model the
+ * first time; 0 for a bad index or when no slot is free. */
 cLNormal3DWrap_Slot *clNormal3DNodeManager::AcquireSlot(int index, unsigned char flags) {
     const char *archive;
     cLNormal3DWrap_Slot *slot;
