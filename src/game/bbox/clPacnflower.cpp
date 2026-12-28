@@ -97,6 +97,11 @@ static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {
     frame->time = step;
     return step;
 }
+/* Keeps sound 40 looping at the nearest prop. Each prop loops its idle
+ * frames 0-44; a kart within 300 units of an idle one starts its snap at
+ * frame 45, which runs to 90 and returns to idle. Sound 41 plays once for
+ * the props that snapped this frame, with the volume, pan and surround of
+ * the loudest of them. */
 void clPacnflower::Update() {
     unsigned int triggered;
     int i;
@@ -144,7 +149,7 @@ void clPacnflower::Update() {
         }
     }
     if (triggered && SoundMgr_IsReady(41)) {
-        unsigned char best = 0, pan, pitch;
+        unsigned char best = 0, pan, surround;
         int k;
         for (k = 0; k < count; k++) {
             if (triggered & (1 << k)) {
@@ -152,14 +157,14 @@ void clPacnflower::Update() {
                 if (SoundMgr_Calc3DParams(41, &pos[k], &volume, &p, &q) && volume > best) {
                     pan = p;
                     best = volume;
-                    pitch = q;
+                    surround = q;
                 }
             }
         }
         if (best && SoundMgr_PlaySE(41)) {
             SoundMgr_SetVolume(41, best);
             SoundMgr_SetPan(41, pan);
-            SoundMgr_SetSurround(41, pitch);
+            SoundMgr_SetSurround(41, surround);
         }
     }
 }
