@@ -1023,7 +1023,7 @@ config.libs = [
             Object(Matching, "game/ZoneVisibility.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/mapobject/DistanceSwitch.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/mapobject/mapobject.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/mapeffect/mapeffect.cpp", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/mapeffect/mapeffect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/mapobject/clMiyazaki.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", "-i include/libc", *cflags_msl_cpp]),
             Object(Matching, "game/miyazakishare/miyazakishare.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/objview/clMRAirShip.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
