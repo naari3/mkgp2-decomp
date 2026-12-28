@@ -847,13 +847,13 @@ g_heartCarryPhaseStep
 g_heartCarryRollAmp
 g_heartCarryBobAmp
 g_kannsyakuDamaSpriteAnims
-g_superStarSpriteClass
+g_superStarModelIndex
 g_superStarHandScale
 g_superStarSparkScale
 g_superStarRiseAccel
 g_superStarFadeHeight
-g_superStarVelDecay
-g_pumpSpriteClass
+g_superStarOrbitScale
+g_pumpModelIndex
 g_pumpHandHeight
 g_pumpHandYaw
 g_pumpHandScale
@@ -861,7 +861,7 @@ g_pumpSwingStep
 g_pumpSwingMax
 g_pumpAimRadius
 g_pumpAimCone
-g_pumpChildSpriteClass
+g_pumpStandModelIndex
 g_eiyoDrinkSpriteClass
 g_eiyoDrinkHandHeight
 g_eiyoDrinkHandYaw
