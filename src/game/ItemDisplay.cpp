@@ -44,6 +44,8 @@ extern "C" void ItemDisplay_Destroy(void) {
     }
 }
 
+/* Plays the open animation, then shows currentItemId; a new item waiting in
+ * pendingItemId closes the panel and opens it again with that item. */
 void ItemDisplay::Update() {
     switch (state) {
     case STATE_IDLE:

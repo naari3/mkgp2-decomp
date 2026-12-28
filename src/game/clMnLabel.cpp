@@ -144,6 +144,10 @@ static inline void SetScaleXY(ResCtrl &c, float sx, float sy) {
     c.SetScaleXY(sx, sy);
 }
 
+/* The menu heading at the top. When the label changes, the old one slides
+ * out to the left (in steps, with a squash) while the new one slides in
+ * from the right; the first label (kMnLabelResIds[0]) is drawn yellow.
+ * Note: the slide in jumps from -20 straight to -2 for its last step. */
 void clMnLabel::Update() {
     ResCtrl ctrl;
     int col = -1; /* white; the first label is drawn yellow */
