@@ -682,8 +682,8 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
             magnitude = item->scale * magnitude;
             Vec3_Scale(magnitude, &cameraOffset, &cameraOffset);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
-            if (item->sprite.animated) Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
-            else Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
+            if (item->sprite.animated) Effect_TwoChild_Res3C_3D_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
+            else Effect_TwoChild_Res3C_3D_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
         }
         break;
     }

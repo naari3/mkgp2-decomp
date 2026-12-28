@@ -323,7 +323,7 @@ void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_SparkSprayCompound_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
         Vec3_Copy(&effect->pos, &position);
@@ -360,7 +360,7 @@ void Effect_BindRes25_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_BindRes25_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         float matrix[4][4];
         Vec delta;
@@ -471,7 +471,7 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_TwoChildRotate_FromPhase150(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_TwoChild_Res3C_3D_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
         if (group->flags[0]) {
@@ -518,7 +518,7 @@ void Effect_BindRes31or34_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_BindRes31or34_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     Vec offset;
     float reciprocal;
     if (!effect) return;
@@ -570,7 +570,7 @@ void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float matrix[4][4], float alpha) {
+void Effect_TwoChild_Res35_36_FollowItem(DrawEffect *effect, float matrix[4][4], float alpha) {
     if (effect) {
         Mtx44_GetTranslation_ColMajor(&effect->pos, matrix);
         if (effect->work.children[0]) {

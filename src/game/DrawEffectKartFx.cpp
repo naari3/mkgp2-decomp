@@ -4186,9 +4186,9 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
         Vec3_Add_DestFirst(&pos, &pos, &d);
         size = KartCharacterParam_GetFxSizeFactor(self->work.driver);
         if (self->slot.visible) {
-            Effect_TwoChildRotate_FromPhase150(self->work.children[0], pos, size, 1.0f);
+            Effect_TwoChild_Res3C_3D_FollowItem(self->work.children[0], pos, size, 1.0f);
         } else {
-            Effect_TwoChildRotate_FromPhase150(self->work.children[0], pos, size, 0.0f);
+            Effect_TwoChild_Res3C_3D_FollowItem(self->work.children[0], pos, size, 0.0f);
         }
         Vec3_Copy(&self->pos, &pos);
     }

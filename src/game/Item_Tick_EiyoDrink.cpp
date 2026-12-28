@@ -44,10 +44,10 @@ void Item_Tick_EiyoDrink(ItemObject *self)
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
-            Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
+            Effect_BindRes25_FollowItem(w->fx, pos,
                 self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
         } else {
-            Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
+            Effect_BindRes25_FollowItem(w->fx, pos,
                 self->scale * g_eiyoDrinkFxScale, 0.0f);
         }
     }
