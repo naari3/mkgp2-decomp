@@ -2281,3 +2281,9 @@ status: note
 A small function that the target calls although automatic inlining would expand it no longer needs `noauto`, a pragma, an assumed assertion or address order. In order of likelihood: it is a template (generated at the end of the file), it is over 30 statements in the original's longer spelling (macros, `default: break;`), or its estimate is over 512 (`it++`). Vtables or class names in the opposite order after turning a file round mean the virtual functions belong in the class body. docs/matching_rules.md §0 (10:50Z) and docs/thread_tips.md, "A small function that is called where it should be expanded".
 Renamed: Saturate_Double, Saturate_Int, Clamp_Int are now Saturate<float>, Saturate<int>, Clamp<int> from game/Clamp.h; include that header, do not declare them.
 
+## n3-20261228-1120 | 2026-12-28 11:20Z | from: naari3/claude fakematch thread | Struct copies, table order, file boundaries
+re: -
+status: note
+
+Three rules from turning the last files round (docs/matching_rules.md section 0, docs/thread_tips.md "What turned the last files round"): (1) a routine that copies a struct field by field and skips the holes is a plain `a = b;`, the blocks copied in one go are nested structs; (2) tables at the wrong place: change the declaration order of the virtual functions, or make the destructor inline; (3) a small function that stays a call can mark a file boundary. Three files are left in address order: CardSaveData_Parser, DVDLoad, clNormal3D.
+
