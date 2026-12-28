@@ -77,7 +77,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
             ItemHit_Dispatch(sub->items[i], 0, 0, 0);
             for (j = 0; j < 3; j++) {
                 if (sub->items[j] != 0) {
-                    n = ItemObject_AllocFromPool(KartAttachedSpin_Update);
+                    n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
                     if (n != 0) {
                         Vec3_Copy(&n->position, &sub->items[j]->position);
                         Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
@@ -113,7 +113,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
             for (j = 0; j < 3; j++) {
                 if (sub->items[j] != 0) {
                     if ((signed char)sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
-                        n = ItemObject_AllocFromPool(KartAttachedSpin_Update);
+                        n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
                         if (n != 0) {
                             Vec3_Copy(&n->position, &sub->items[j]->position);
                             Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
@@ -182,7 +182,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
         for (j = 0; j < 3; j++) {
             if (sub->items[j] != 0) {
                 if (!Kart_IsFirstPersonViewer(sub->driver)) {
-                    n = ItemObject_AllocFromPool(KartAttachedSpin_Update);
+                    n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
                     if (n != 0) {
                         Vec3_Copy(&n->position, &sub->items[j]->position);
                         Vec3_Copy(&n->rotation, &sub->items[j]->rotation);

@@ -1462,11 +1462,12 @@ void PompInkDrip_Render(void *arg) {
     }
 }
 
-/* KartAttachedSpin_Update (0x800B1444): a spinning banana (model 0x96,
- * it_k_03_triple_banana_model.dat) launched in a random direction from the
- * kart. It follows the kart's movement,
+/* BananaTrainScatter_Update (0x800B1444): a car of the banana train
+ * (model 0x96, it_k_03_triple_banana_model.dat) thrown off when the train
+ * hits a kart (Item_Tick_BananaTrain), launched in a random direction from
+ * the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
-void KartAttachedSpin_Update(ItemObject *self) {
+void BananaTrainScatter_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:

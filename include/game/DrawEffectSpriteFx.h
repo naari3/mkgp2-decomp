@@ -23,7 +23,7 @@ void ToonSmoke_SpawnAll(DrawEffect *parent);
 void CharaPop_SpawnParts(DrawEffect *effect);
 void CourseInteractMover_Update(ItemObject *self);
 void DebrisArray_Update(DrawEffect *self);
-void KartAttachedSpin_Update(ItemObject *self);
+void BananaTrainScatter_Update(ItemObject *self);
 void PompSplat_Spawn(DrawEffect *self);
 void KartShellRibbon_Update(DrawEffect *self);
 void SpawnRisingTextAndBurst(DrawEffect *effect);
