@@ -117,8 +117,6 @@ inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clam
 
 /* ---- car object setup, vector/matrix helpers, speed curves ---- */
 
-static void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
-
 static int IsSpecialMovementMode() { return g_gameMode == GAMEMODE_VS ? 1 : 0; }
 
 KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChannel *audio, float x, float z, float angle)
@@ -189,16 +187,12 @@ inline float KartMovement::MinimumResponse() {
 
 static void Add(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
 
-static void Sub(Vec &v, const Vec &b) { v.x -= b.x; v.y -= b.y; v.z -= b.z; }
-
 static float Dot(const Vec &a, const Vec &b) {
     float x = a.x*b.x;
     float y = a.y*b.y;
     float z = a.z*b.z;
     return z + (x+y);
 }
-
-static void Clear(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 
 static float SteeringMagnitude(float value) {
     double magnitude = __fabs(value);
@@ -207,14 +201,6 @@ static float SteeringMagnitude(float value) {
 
 static int QuantizeSteering(float value) {
     return (int)(32.0f * value);
-}
-
-static void ProjectScale(Vec &v, float scale) {
-    for (int i = 0; i < 3; ++i) (&v.x)[i] *= scale;
-}
-
-static void ProjectAdd(Vec &v, const Vec &b) {
-    for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
 
 static float Dot(const Vec *const a, const Vec *const b) {
@@ -227,7 +213,7 @@ static float Dot(const Vec *const a, const Vec *const b) {
 inline void KartMovement::ApplyDisplacement(Vec &displacement, float scale) {
     prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
     Scale(displacement, scale);
-    Add(posXYZ, displacement);
+    posXYZ.Add(displacement);
 }
 
 /* One frame of the kart's physics. steering, throttle and brake are the
@@ -245,7 +231,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     float turn;
     float grip = 1.0f;
     int wheelsOff = 0;
-    Scale(this->movementOffset, this->movementOffset.decay);
+    this->movementOffset.Scale(this->movementOffset.decay);
     this->yawThresholdExceeded = 0;
     if (this->hitTimer > 0) --this->hitTimer;
     if (this->wheelGrounded[0] == 0) wheelsOff = 1;
@@ -269,14 +255,14 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     yawTurn = -turn;
     this->steerTurn = yawTurn;
     if (this->reverseSteer == 1) this->steerTurn = -this->steerTurn;
-    Scale(this->impulse, 0.025f);
+    this->impulse.Scale(0.025f);
     if (wheelsOff != 4 && this->liftVelocity.y <= 0.0f) {
         Vec3c velocity = this->velocity;
         velocity.Normalize();
         Vec3c forward(this->orientation.m[2][0], this->orientation.m[2][1], this->orientation.m[2][2]);
         forward.Normalize();
-        float blend = 0.5f * (1.0f + Dot(velocity, forward));
-        Scale(this->velocity, blend * this->config->keepAhead + (1.0f-blend)*this->config->keepSideways);
+        float blend = 0.5f * (1.0f + velocity.Dot(forward));
+        this->velocity.Scale(blend * this->config->keepAhead + (1.0f-blend)*this->config->keepSideways);
     }
     this->prevYaw = this->yaw;
     Matrix44 matrix;
@@ -292,10 +278,10 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         if (throttle <= 0.0f) grip *= 0.5f;
     }
     if (throttle > 0.0f) this->speedCurve.throttle = throttle;
-    Copy(this->desiredVelocity, this->heading);
+    this->desiredVelocity = this->heading;
     if (wheelsOff != 4 && this->liftVelocity.y <= 0.0f) {
         float speed = this->speedScale * (this->speedCurve.reverse == 0 ? this->speedCurve.driveSpeed : -this->speedCurve.driveSpeed);
-        Scale(this->desiredVelocity, speed);
+        this->desiredVelocity.Scale(speed);
         float resistance = 0.02f * (1.0f-grip);
         float normal = this->groundNormal.z*this->desiredVelocity.z + (this->groundNormal.x*this->desiredVelocity.x + this->groundNormal.y*this->desiredVelocity.y);
         this->desiredVelocity.x -= this->groundNormal.x * normal;
@@ -304,11 +290,11 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         this->velocity.x -= this->velocity.x * resistance;
         this->velocity.y -= this->velocity.y * resistance;
         this->velocity.z -= this->velocity.z * resistance;
-    } else Scale(this->desiredVelocity, this->velocity.Length());
-    if (!active) Clear(this->desiredVelocity);
-    Copy(this->velocityDelta, this->desiredVelocity);
-    Scale(this->velocityDelta, this->spdScale);
-    Sub(this->velocityDelta, this->velocity);
+    } else this->desiredVelocity.Scale(this->velocity.Length());
+    if (!active) this->desiredVelocity.Set(0.0f, 0.0f, 0.0f);
+    this->velocityDelta = this->desiredVelocity;
+    this->velocityDelta.Scale(this->spdScale);
+    this->velocityDelta.Sub(this->velocity);
     if (wheelsOff != 4 && this->liftVelocity.y <= 0.0f) AddHorizontalImpulse(&this->velocityDelta);
     force = this->velocityDelta.Length();
     float previousSpeed = this->previousVelocity.Length();
@@ -323,13 +309,13 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     if (force > limit) {
         targetResponse = limit / force;
         targetResponse *= this->responseScale;
-        Scale(this->previousVelocity, targetResponse);
+        this->previousVelocity.Scale(targetResponse);
         float lower = MinimumResponse();
         if (targetResponse <= lower) targetResponse = lower;
         targetDamping = this->config->slideDamping;
     } else {
         targetDamping = this->config->gripDamping;
-        Scale(this->previousVelocity, 0.0f);
+        this->previousVelocity.Scale(0.0f);
         targetResponse = 1.0f;
     }
     {
@@ -339,7 +325,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         Vec3c desired(this->desiredVelocity.x, this->desiredVelocity.y, this->desiredVelocity.z);
         desired.y = 0.0f;
         desired.Normalize();
-        float alignment = Dot(desired, velocity);
+        float alignment = desired.Dot(velocity);
         if (alignment > 0.0f)
         {
             float correction = alignment*this->config->alignResponse;
@@ -359,8 +345,8 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             this->damping += this->config->dampingStep;
             if (this->damping > targetDamping) this->damping = targetDamping;
         }
-        Scale(this->velocityDelta, this->response);
-        Add(this->velocity, this->velocityDelta);
+        this->velocityDelta.Scale(this->response);
+        this->velocity.Add(this->velocityDelta);
     }
     if (wheelsOff != 4 && this->liftVelocity.y <= 0.0f) {
         float current = this->velocity.Length();
@@ -373,14 +359,14 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             {
                 Vec3c extra(desired.x, desired.y, desired.z);
                 extra.Normalize();
-                Scale(extra, this->config->boostExtraSpeed + this->boostSpeed);
-                Add(desired, extra);
-                Scale(desired, 0.5f+this->boostAccel);
-                Add(velocity, desired);
+                extra.Scale(this->config->boostExtraSpeed + this->boostSpeed);
+                desired.Add(extra);
+                desired.Scale(0.5f+this->boostAccel);
+                velocity.Add(desired);
             }
             velocity.Normalize();
-            Scale(velocity, 0.5f*(current/desiredSpeed));
-            Add(this->velocity, velocity);
+            velocity.Scale(0.5f*(current/desiredSpeed));
+            this->velocity.Add(velocity);
         }
     }
     brake = Saturate<float>(this->spdScale * LUTTrig_SinRad(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
@@ -393,7 +379,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     {
         Vec3c velocity(this->velocity.x, this->velocity.y, this->velocity.z);
-        Scale(velocity, 1.0f / 60.0f);
+        velocity.Scale(1.0f / 60.0f);
         float angle = SteeringMagnitude(1.2f*this->steerTurn);
         float speed = velocity.Length();
         if (angle > 0.0f && speed > 0.0f) {
@@ -427,11 +413,11 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float dyOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dy + dy);
         Vec3c displacement(dxOut, dyOut, dzOut);
         ApplyDisplacement(displacement, 10.0f+this->coinBonus);
-        Add(this->posXYZ, this->positionOffset);
-        Add(this->posXYZ, this->movementOffset);
+        this->posXYZ.Add(this->positionOffset);
+        this->posXYZ.Add(this->movementOffset);
     }
-    Copy(this->previousVelocity, this->velocity);
-    Scale(this->previousVelocity, this->config->carryOver);
+    this->previousVelocity = this->velocity;
+    this->previousVelocity.Scale(this->config->carryOver);
     if (this->airborne == 0) {
         Vec3c velocity(this->velocity.x, this->velocity.y, this->velocity.z);
         velocity.y = 0.0f;
@@ -466,7 +452,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     {
     Vec3c scaled(this->velocity.x, this->velocity.y, this->velocity.z);
-    Scale(scaled, 1.0f / 60.0f);
+    scaled.Scale(1.0f / 60.0f);
     if (active == 1) { this->speedCurve.brake = 4.0f*(1.0f-grip); this->speedCurve.accelScale = 1.0f; }
     else { this->speedCurve.brake = 0.0f; this->speedCurve.accelScale = 3.0f; }
     {
@@ -477,14 +463,14 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         forward.y = 0.0f;
         forward.Normalize();
         float speed = this->velocity.Length();
-        float factor = Saturate<float>(ScaleOffset(1.0f + Dot(velocity, forward), 0.5f, 0.3f), 0.5f, 1.0f);
+        float factor = Saturate<float>(ScaleOffset(1.0f + velocity.Dot(forward), 0.5f, 0.3f), 0.5f, 1.0f);
         this->speedCurve.UpdateSpeedCap((float)(3.6*(speed*factor)));
     }
     }
     this->currentSpeed = CalcSpeedWithCoinBonus(0);
     {
         Vec3c forward(this->orientation.m[2][0], this->orientation.m[2][1], this->orientation.m[2][2]);
-        float sign = Dot(this->velocity, forward) > 0.0f ? 1.0f : -1.0f;
+        float sign = this->velocity.Dot(forward) > 0.0f ? 1.0f : -1.0f;
         float invX = 1.0f/this->config->wheelRadius;
         float invY = 1.0f/this->config->driveWheelRadius;
         this->wheelSpin += sign*(0.016666668f*(invX*this->velocity.Length()));
@@ -497,7 +483,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     this->hit = 0; this->frontHit = 0; this->rearHit = 0;
     CollisionUpdate();
     UpdateGroundContact();
-    Clear(this->impulse);
+    this->impulse.Set(0.0f, 0.0f, 0.0f);
     UpdateSuspension();
     OrientFromCorners();
     unsigned char collision = this->hit;
@@ -511,25 +497,25 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     /* The support point follows the car over the ground plane through it. */
     {
         Vec3c delta(this->posXYZ.x, this->posXYZ.y, this->posXYZ.z);
-        Sub(delta, this->supportPoint);
+        delta.Sub(this->supportPoint);
         float height = -Dot(&delta, &this->supportNormal);
         Vec3c projected(this->supportNormal.x, this->supportNormal.y, this->supportNormal.z);
-        ProjectScale(projected, height);
-        ProjectAdd(projected, this->posXYZ);
-        Copy(this->supportPoint, projected);
+        projected.Scale(height);
+        projected.Add(this->posXYZ);
+        this->supportPoint = projected;
     }
     float lift = this->liftVelocity.Length();
     if (lift > 0.0f) {
         Vec3c normal(this->supportNormal.x, this->supportNormal.y, this->supportNormal.z);
-        Scale(normal, 0.1f * lift);
-        Add(this->supportPoint, normal);
+        normal.Scale(0.1f * lift);
+        this->supportPoint.Add(normal);
         float height;
         if (Terrain_GetGroundHeight(&this->supportPoint, &height, 0, 0) == 1 && height > this->supportPoint.y) {
             this->supportPoint.y = height;
         }
     }
     this->matrixD8.Set(this->orientation);
-    Clear(this->positionOffset);
+    this->positionOffset.Set(0.0f, 0.0f, 0.0f);
 }
 
 /* ---- KartMovement::SyncPrevMatrices ---- */
@@ -541,16 +527,6 @@ void KartMovement::SyncPrevMatrices() {
 
 /* ---- KartMovement::ApplyYaw ---- */
 
-static double QuatX(const Quatc *q) { return q->x; }
-
-static double QuatY(const Quatc *q) { return q->y; }
-
-static double QuatZ(const Quatc *q) { return q->z; }
-
-static double QuatW(const Quatc *q) { return q->w; }
-
-static void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
-
 static float Sum(const Vec3c &v) { return v.x + v.y + v.z; }
 
 /* The copies make the caller compute z, y, x and store x, y, z. */
@@ -561,28 +537,6 @@ static void SetQuat(Quatc &q, float x, float y, float z, float w) {
     q.y = py;
     q.z = pz;
     q.w = w;
-}
-
-static void QuatToMatrix(Matrix44 &m, const Quatc &q) {
-    m.Identity();
-    float xx = q.x * q.x;
-    float yy = q.y * q.y;
-    float zz = q.z * q.z;
-    float xy = q.x * q.y;
-    float xz = q.x * q.z;
-    float yz = q.y * q.z;
-    float wx = q.w * q.x;
-    float wy = q.w * q.y;
-    float wz = q.w * q.z;
-    m.m[0][0] = 1.0f - 2.0f * (yy + zz);
-    m.m[1][0] = 2.0f * (xy - wz);
-    m.m[2][0] = 2.0f * (xz + wy);
-    m.m[0][1] = 2.0f * (xy + wz);
-    m.m[1][1] = 1.0f - 2.0f * (xx + zz);
-    m.m[2][1] = 2.0f * (yz - wx);
-    m.m[0][2] = 2.0f * (xz - wy);
-    m.m[1][2] = 2.0f * (yz + wx);
-    m.m[2][2] = 1.0f - 2.0f * (xx + yy);
 }
 
 /* Turns the orientation toward yaw: the rotation is about the cross product
@@ -601,7 +555,8 @@ void KartMovement::ApplyYaw() {
         float cosHalf = LUTTrig_CosRad(half);
         SetQuat(q, target.x * scale, target.y * scale, target.z * scale, cosHalf);
         Matrix44 rotation;
-        QuatToMatrix(rotation, q);
+        rotation.Identity();
+        rotation.SetRotation(q);
         this->orientation *= rotation;
         for (int i = 12; i > 0; i--) {}
         Mtx34_Orthonormalize(this->orientation.m);
@@ -634,7 +589,7 @@ void KartMovement::UpdateGroundContact() {
     unsigned char contact = 0;
     float lift;
     float uy, ux, uz;
-    Clear(this->groundNormal);
+    this->groundNormal.Set(0.0f, 0.0f, 0.0f);
     lift = 0.0f;
     uy = this->orientation.m[1][1]; uz = this->orientation.m[1][2]; ux = this->orientation.m[1][0];
     up.x = ux; up.y = uy; up.z = uz;
@@ -831,7 +786,7 @@ void KartMovement::CollisionUpdate() {
             this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
             this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
             if (corner < 2) {
-                Saturate<float>(Dot(forward, hitNormal), 0.5f, 1.0f);
+                Saturate<float>(forward.Dot(hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * this->steerTurn;
                 double angle = 0.017453292519943295 * yawChange;
                 this->yaw += yawChange;
@@ -939,10 +894,10 @@ void KartMovement::AddHorizontalImpulse(const Vec *input) {
     SetVector(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
     ForceNormalize(n);
     ForceAddAlong(v, &n, Dot(&n, &v));
-    Add(this->impulse, v);
+    this->impulse.Add(v);
     float len = ForceLength(this->impulse);
     if (len > 1000.0f) {
-        Scale(this->impulse, 1000.0f / len);
+        this->impulse.Scale(1000.0f / len);
     }
 }
 
