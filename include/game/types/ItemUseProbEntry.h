@@ -5,7 +5,7 @@
 
 typedef struct ItemUseProbEntry {
     KartCond cond;
-    int kart;
+    int rank;           /* the kart's race position, -1: any */
     float probability;
 } ItemUseProbEntry;
 

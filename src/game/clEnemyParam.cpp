@@ -230,12 +230,12 @@ float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
 extern int g_itemUseProbCount;
 extern ItemUseProbEntry g_itemUseProbTable[];
 
-unsigned char AI_RollItemUseProbability(int kart) {
+unsigned char AI_RollItemUseProbability(int rank) {
     int i;
 
     for (i = 0; i < g_itemUseProbCount; i++) {
         if (KartCond_MatchesRace(g_itemUseProbTable[i].cond)) {
-            if (g_itemUseProbTable[i].kart == -1 || kart == g_itemUseProbTable[i].kart) {
+            if (g_itemUseProbTable[i].rank == -1 || rank == g_itemUseProbTable[i].rank) {
                 if (PseudoRandom_Next() <= g_itemUseProbTable[i].probability) {
                     return 1;
                 }

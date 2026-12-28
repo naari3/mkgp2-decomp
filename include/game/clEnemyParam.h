@@ -29,7 +29,7 @@ float AI_CalcLapSpeedBonus(int, int, int, int);
 unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_CheckTargetInRange(int, Vec, Vec, float);
 int AI_GetHitCooldown(int kart);
-unsigned char AI_RollItemUseProbability(int);
+unsigned char AI_RollItemUseProbability(int rank);
 int EnemyParam_RollRandRange(clEnemyThink *self);
 int EnemyRunChance_GetFrames(int);
 float EnemyRunChance_GetRate(int);
