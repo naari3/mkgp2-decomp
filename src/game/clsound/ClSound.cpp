@@ -664,6 +664,9 @@ static inline unsigned char StopBgm(unsigned int id) {
     }
     return 1;
 }
+/* Plays BGM id (0-20) as a stream at rate in the first of the four stream
+ * slots that is free, after stopping the same id: stereo when the id has a
+ * right-channel file. 1 when it started. */
 unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
     int i;
     const ClBgmFiles *files;
@@ -1408,8 +1411,9 @@ void ClSound_SetReverb(unsigned char on) {
     }
 }
 
-/* ClSound_CardVolumeLevel: forced id -1 consults the card flag and the
- * player data, 0..4 pick clear/cloudy/overcast/rain/thunder. */
+/* ClSound_CardVolumeLevel: the volume for setting forcedId 0-4 (0x00,
+ * 0x50, 0x5F, 0x73, 0x7F; anything else 0x5F). -1 reads the setting from
+ * g_playerData.volume, or gives 0x5F when no card is in the reader. */
 #include "game/Sci2CardRW.h"
 
 unsigned char ClSound_CardVolumeLevel(int forcedId) {
