@@ -15636,8 +15636,20 @@ file name is `__FILE__`. Done for all of src/game but flow_course.cpp.
   comparison into a bool first (`neg/or/srwi`); 71 words with the plain flag,
   74 with the bool.
 - FlowCardCheck: SetPageCharaGroup and SetCharaGroupForPlayer (145 forms, 184).
-- KartMovement::ApplyYaw writes a quaternion-to-matrix conversion out. As a
-  function (`static void QuatToMatrix(Matrix44 &m, const Quatc &q)`, products of
-  the members in locals) it stays under the inline limit and 9 of 350 words
-  differ: the register of one temporary and the order of q.x's and q.z's stores.
-  The target computes z, y, x and stores x, y, z. About 700 forms tried.
+
+### Computed z, y, x but stored x, y, z: a setter that copies its parameters
+
+`KartMovement::ApplyYaw` had its quaternion and rotation matrix written out,
+with chains such as `z = qz = target.z*scale;` to get the order. It is three
+small functions now. What each one decides (350 words):
+
+- `SetQuat(q, x, y, z, w)` first copies y and z into locals, then stores. The
+  caller then computes z, y, x and the function stores x, y, z. A setter
+  without copies (`Quatc::Set`) computes in the order of the stores (11 words).
+  ItemSelectChildSprite's SetItemPos is the same thing.
+- `Sum(target)` for `target.x + target.y + target.z`: written in place, a call
+  result saved over another call takes f30 instead of f31 (4 words). A
+  value that is only an operand can decide the number of a register that has
+  nothing to do with it, so try helpers on the neighbouring statements too.
+- `QuatToMatrix` needs the nine products as locals: with the products in the
+  nine assignments it is over the size limit and is called.
