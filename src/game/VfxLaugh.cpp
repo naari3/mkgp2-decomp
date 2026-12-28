@@ -1,3 +1,5 @@
+/* 0x800B0454..0x800B0654: the laugh lines of the laughing bag
+ * (ef_warai_line.dat, Item_WaraiBukuro). */
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/DrawEffect.h"

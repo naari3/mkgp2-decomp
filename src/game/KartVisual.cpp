@@ -1,9 +1,3 @@
-#include "game/Clamp.h"
-#include "game/TerrainFlags.h"
-#include "game/types/Matrix44.h"
-#include "game/GameIds.h"
-#include "game/PhysicsCollisionPrivate.h"
-#include "game/types/math_fns.h"
 /* The kart's visual controller (KartVisual): wheel and tire effects, the
  * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
  *
@@ -13,6 +7,13 @@
  * initializers (KartVisual::SpawnHitEffect, KartVisual::Tick,
  * KartVisual::InitDetails) come out in .rodata in source order, in front of
  * "tornado.dat". */
+#include "game/Clamp.h"
+#include "game/TerrainFlags.h"
+#include "game/types/Matrix44.h"
+#include "game/GameIds.h"
+#include "game/PhysicsCollisionPrivate.h"
+#include "game/types/math_fns.h"
+
 #include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 #include "game/ItemEffectBusPrivate.h"

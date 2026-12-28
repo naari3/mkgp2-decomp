@@ -1,3 +1,6 @@
+/* 0x800AB17C..0x800AB958: the speedometer of the race HUD: the needle and the
+ * digits, the frame's place, and the speed shown (raw or scaled, by the
+ * operator's speed setting, g_tachUnit). */
 #include "game/Tachometer.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"

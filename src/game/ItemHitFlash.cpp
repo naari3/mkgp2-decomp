@@ -1,3 +1,12 @@
+/* The flash where an item hits a kart: DrawEffect types 2, 3 and 4 (the
+ * item's g_itemClassTable effect column; Item.cpp spawns them at the hit
+ * point) are the green, red and bio flashes. ItemHitFlash_Spawn starts one
+ * part per non-zero g_itemHitFlashResources[bank][role][slot] entry: role 0
+ * is the coloured hit burst (resource 0x1F ef_green_hit.dat, 0x20
+ * ef_red_hit.dat, 0x21 ef_bio_hit.dat) with a 0x22 ef_gray_hit.dat puff,
+ * role 1 the 0x23 ef_belt_hit.dat rings, role 2 the 0x24 spark_white.dat
+ * sparks. Each part scales and fades along its hitFlashKeys row: three
+ * (time, scale, alpha) keys, delayed by hitFlashDelay. */
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/Vec.h"
@@ -10,15 +19,7 @@
 #include "game/types/VfxSlot.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemHitFlash.h"
-/* The flash where an item hits a kart: DrawEffect types 2, 3 and 4 (the
- * item's g_itemClassTable effect column; Item.cpp spawns them at the hit
- * point) are the green, red and bio flashes. ItemHitFlash_Spawn starts one
- * part per non-zero g_itemHitFlashResources[bank][role][slot] entry: role 0
- * is the coloured hit burst (resource 0x1F ef_green_hit.dat, 0x20
- * ef_red_hit.dat, 0x21 ef_bio_hit.dat) with a 0x22 ef_gray_hit.dat puff,
- * role 1 the 0x23 ef_belt_hit.dat rings, role 2 the 0x24 spark_white.dat
- * sparks. Each part scales and fades along its hitFlashKeys row: three
- * (time, scale, alpha) keys, delayed by hitFlashDelay. */
+
 static const float hitFlashKeys[5][9] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},

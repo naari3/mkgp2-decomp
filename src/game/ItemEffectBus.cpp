@@ -1,10 +1,10 @@
+/* 0x8009107C..0x80091FD4: ItemEffectBus, the item effects a kart is under
+ * (KartDriver::itemBus) and what starting and ending them does to the
+ * driver. */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/GameIds.h"
 #include "game/types/KartDriver.h"
 #include "game/types/KartTireFX.h"
-
-/* The item effects a kart is under (KartDriver::itemBus) and what starting and
- * ending them does to the driver. */
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered).
  * With four, the callers no longer auto-inline Commit (three are not enough);
