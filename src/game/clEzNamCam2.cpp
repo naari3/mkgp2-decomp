@@ -29,7 +29,7 @@ inline void clMnTaskManager::AddCountdown(int id, int number) {
 }
 
 /* The blue checked frame round the camera picture. */
-static inline void NamCamDrawBorders() {
+static void NamCamDrawBorders() {
     ResCtrl rc;
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(lbl_806DA580, lbl_806DA584);

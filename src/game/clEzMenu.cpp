@@ -131,7 +131,7 @@ static clEzMenuMethod liveB[clEzMenu::STATE_COUNT] = {
 
 /* GC/2.6: `0xFFFFFF00 | alpha` gives the target's li -0x100 + rlwimi / or
  * (regalloc_patterns §11); 1.3.2 needs __rlwimi and colors it differently. */
-static inline unsigned int WithAlpha(unsigned int color, unsigned char alpha) { return color | alpha; }
+static unsigned int WithAlpha(unsigned int color, unsigned char alpha) { return color | alpha; }
 
 /* Loops in a static inline: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see DrawTitle). */
