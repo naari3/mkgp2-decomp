@@ -64,13 +64,13 @@ void Item_Tick_RarryX(ItemObject *self) {
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 self->sprite.animated = 0;
                 Item_SetStep(self, ITEM_STEP_RUN);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
                 break;
             }

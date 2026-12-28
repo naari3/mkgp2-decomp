@@ -255,14 +255,14 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 w->launch = 0;
                 w->applyTransform = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
                 break;
             }

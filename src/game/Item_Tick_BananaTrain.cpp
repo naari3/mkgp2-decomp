@@ -127,7 +127,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
             }
         }
         switch (sub->launch) {
-        case 1:
+        case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
             self->rotation.y = Vec3_ToYaw(&sub->launchDir);
             for (i = 0; i < TRIPLE_ITEMS; i++) {
@@ -144,7 +144,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
             }
             Item_NextStep(self);
             break;
-        case 2:
+        case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
             Item_SetState(self, ITEM_STATE_DONE);
             break;

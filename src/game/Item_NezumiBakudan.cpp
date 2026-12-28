@@ -81,10 +81,10 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
                 Item_BuildLocalTransformFromHandJoint(0.5f, 2.0943947f, 1.0f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
-                case 1:
+                case ITEM_LAUNCH_RELEASE:
                     Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
                     break;
-                case 2:
+                case ITEM_LAUNCH_DISCARD:
                     Item_Discard(self, &sub->launch);
                     break;
                 }

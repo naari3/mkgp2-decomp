@@ -132,7 +132,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         Item_HideInFirstPerson(self, sub->driver);
 
         switch (sub->launch) {
-        case 1:
+        case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.alpha = 1.0f;
@@ -143,7 +143,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_NextStep(self);
             break;
-        case 2:
+        case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
             Item_Finish(self);
             break;

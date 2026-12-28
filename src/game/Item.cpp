@@ -1141,7 +1141,7 @@ inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
 void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
     ItemObject *item = self->FindStuckOnTarget(target);
     if (item != 0) {
-        item->common.launch = 1;
+        item->common.launch = ITEM_LAUNCH_RELEASE;
     }
 }
 

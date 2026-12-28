@@ -177,12 +177,12 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     case ITEM_STEP_RUN:
         Item_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, 1);
         switch (sub->launch) {
-        case 1:
+        case ITEM_LAUNCH_RELEASE:
             sub->launch = 0;
             self->sprite.alpha = 1.0f;
             Item_NextStep(self);
             break;
-        case 2:
+        case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
             Item_Finish(self);
             break;

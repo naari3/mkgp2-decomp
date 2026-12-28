@@ -2274,7 +2274,7 @@ int KartDriver::TickHonooNoMoto() {
         this->itemResult--;
     }
     if (this->effectPhase == 1 && this->animFrame >= 85.0f) {
-        this->seSlots[this->currentISESlot]->SetItemLaunch(1);
+        this->seSlots[this->currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
         this->effectPhase = 2;
         ClearCurrentItem(this);
         SoundMgr_Stop(se);
@@ -2299,7 +2299,7 @@ int KartDriver::TickConga() {
         this->itemResult--;
     }
     if (this->effectPhase == 1 && this->animFrame >= 200.0f) {
-        this->seSlots[this->currentISESlot]->SetItemLaunch(1);
+        this->seSlots[this->currentISESlot]->SetItemLaunch(ITEM_LAUNCH_RELEASE);
         this->effectPhase = 2;
         ClearCurrentItem(this);
     }

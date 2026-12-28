@@ -112,7 +112,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
     Item_HideInFirstPerson(self, state->driver);
     switch (state->launch) {
-    case 1:
+    case ITEM_LAUNCH_RELEASE:
         self->sprite.animated = 1;
         self->sprite.SetMatrixSourceEnabled(0);
         self->sprite.alpha = 1.0f;
@@ -120,7 +120,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
         Item_NextStep(self);
         break;
-    case 2:
+    case ITEM_LAUNCH_DISCARD:
         state->launch = 0;
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;

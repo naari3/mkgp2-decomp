@@ -89,7 +89,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                 Item_BuildLocalTransformFromHandJoint(2.0f, 2.9670591f, 1.2f, self, 1);
                 Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
-                case 1:
+                case ITEM_LAUNCH_RELEASE:
                     self->sprite.animated = 1;
                     self->sprite.SetMatrixSourceEnabled(0);
                     self->sprite.alpha = 0.0f;
@@ -97,7 +97,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
                     Item_NextStep(self);
                     break;
-                case 2:
+                case ITEM_LAUNCH_DISCARD:
                     Item_Discard(self, &sub->launch);
                     break;
                 default:

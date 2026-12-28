@@ -114,10 +114,10 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
             Item_BuildLocalTransformFromHandJoint(1.5f, 0.17453289f, 1.4f, self, 1);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &w->launch, 5.0f, -0.17453289f, &w->launchPos);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &w->launch);
                 break;
             default:

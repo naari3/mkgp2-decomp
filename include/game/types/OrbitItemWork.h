@@ -23,7 +23,7 @@ struct OrbitItemWork {
     /* 0x094 */ void *owner;
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ unsigned char pad_09C[0x4];
-    /* 0x0A0 */ signed char launch;
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
 };
 
 #endif /* GAME_TYPES_ORBITITEMWORK_H */

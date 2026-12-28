@@ -49,7 +49,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
     Item_RenderHandheldByCharacter(self, offsets->hand, offsets->handRot, 1, g_superStarHandScale);
     switch (sub->launch) {
-    case 1:
+    case ITEM_LAUNCH_RELEASE:
         sub->launch = 0;
         self->sprite.SetMatrixSourceEnabled(0);
         self->sprite.alpha = 1.0f;
@@ -61,7 +61,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
         }
         Item_SetState(self, ITEM_STATE_REACT);
         break;
-    case 2:
+    case ITEM_LAUNCH_DISCARD:
         sub->launch = 0;
         Item_SetState(self, ITEM_STATE_DONE);
         break;

@@ -34,7 +34,7 @@ struct BananaWork {
     /* 0x091 */ unsigned char pad_091[0x7];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;  /* stuck on a kart: that kart */
-    /* 0x0A0 */ signed char launch;
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
 };
 
 #endif /* GAME_TYPES_BANANAWORK_H */

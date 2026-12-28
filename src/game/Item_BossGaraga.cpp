@@ -122,10 +122,10 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 1.6f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             default:

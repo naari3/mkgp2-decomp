@@ -32,7 +32,7 @@ struct StickyItemWork {
     /* 0x080 */ unsigned char pad_080[0x18];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;  /* the kart it clings to */
-    /* 0x0A0 */ signed char launch;
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     /* 0x0A1 */ unsigned char pad_0A1[0x4F];
     /* 0x0F0 */ signed char longLife;  /* cling 660 frames instead of 480 */
 };

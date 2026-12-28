@@ -151,14 +151,14 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_BuildLocalTransformFromHandJoint(1.2f, -0.26179934f, 2.0f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 sub->u00.matrixEnabled = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             }

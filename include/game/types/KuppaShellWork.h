@@ -18,7 +18,7 @@ struct KuppaShellWork {
     /* 0x040 */ unsigned char pad_040[0x58];
     /* 0x098 */ struct KartDriver *driver;
     /* 0x09C */ struct KartDriver *target;
-    /* 0x0A0 */ signed char launch;
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     /* 0x0A1 */ unsigned char pad_0A1[0x3];
     void StopRollSE();
 };

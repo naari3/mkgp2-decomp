@@ -95,13 +95,13 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 12));
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             default:

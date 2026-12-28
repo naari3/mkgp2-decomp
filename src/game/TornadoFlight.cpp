@@ -120,7 +120,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
     Item_HideInFirstPerson(self, sub->common.driver);
 
     if (sub->common.launch != 0) {
-        if (sub->common.launch == 1) {
+        if (sub->common.launch == ITEM_LAUNCH_RELEASE) {
             shot = ItemObject_AllocFromPool(Tornado_FlightTick);
             if (shot != 0) {
                 shot->common.aliased = sub->common.aliased;

@@ -185,10 +185,10 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_BuildLocalTransformFromHandJoint(2.0f, 2.8797927f, 1.2f, self, 1);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(self, &sub->launch);
                 break;
             default:

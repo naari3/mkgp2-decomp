@@ -155,10 +155,10 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
                 Item_RenderCharacterScaledFromJoint12(item, bind, sBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(item, &state->launch);
                 break;
             default:

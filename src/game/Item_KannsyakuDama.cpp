@@ -96,7 +96,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         Item_HideInFirstPerson(self, w->driver);
         if (w->launch) {
             self->sprite.animated = 1;
-            if (w->launch == 1) {
+            if (w->launch == ITEM_LAUNCH_RELEASE) {
                 for (i = 0; i < 5; i++) {
                     o = ItemObject_AllocFromPool(Item_KannsyakuDama_PieceTick);
                     if (o) {

@@ -140,7 +140,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             Item_RenderFlyingFromKart(item,context->child,1,0.0f,0.0f,0.9f);
             if(Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 item->sprite.animated=1;
                 context->launch=0;
                 item->sprite.SetMatrixSourceEnabled(0);
@@ -150,7 +150,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 ++item->step;
                 item->subStep=0;
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 context->launch=0;
                 ItemObject_FreeToPool(context->child);
                 context->child=0;

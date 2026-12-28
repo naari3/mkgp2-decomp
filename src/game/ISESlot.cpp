@@ -27,7 +27,7 @@ ISESlot::ISESlot() {
 ISESlot::~ISESlot() {
     if (active != 0) {
         if (typeId != ITEM_ONARA && item != 0) {
-            ItemObject_SetLaunch(item, 2);
+            ItemObject_SetLaunch(item, ITEM_LAUNCH_DISCARD);
         }
         item = 0;
         active = 0;
@@ -86,7 +86,7 @@ int ISESlot::Deactivate() {
         return 0;
     }
     if (this->typeId != ITEM_ONARA && this->item != 0) {
-        ItemObject_SetLaunch(this->item, 2);
+        ItemObject_SetLaunch(this->item, ITEM_LAUNCH_DISCARD);
     }
     this->item = 0;
     this->active = 0;
@@ -148,13 +148,13 @@ int ISESlot::FrameUpdate() {
             this->timer = 0.0f;
             if (this->typeId == ITEM_HONOO_NO_MOTO) {
                 if (this->item != 0) {
-                    ItemObject_SetLaunch(this->item, 2);
+                    ItemObject_SetLaunch(this->item, ITEM_LAUNCH_DISCARD);
                 }
                 this->item = ItemObject_SpawnWithAlias(ITEM_HONOO_NO_MOTO_HIT, 0xFF);
                 ItemObject_SetOwner(this->item, this->kartIdx, this->owner);
             } else {
                 AimItem();
-                ItemObject_SetLaunch(this->item, 1);
+                ItemObject_SetLaunch(this->item, ITEM_LAUNCH_RELEASE);
                 this->item = 0;
                 this->active = 0;
                 this->subState++;

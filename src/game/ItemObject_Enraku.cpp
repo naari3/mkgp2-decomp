@@ -137,10 +137,10 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
             Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 1.2f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 w->launch = 0;
                 self->sprite.animated = 0;
                 w->KillSmoke();

@@ -26,7 +26,7 @@ struct DossunWork {
     /* 0x091 */ unsigned char pad_091[0x7];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;
-    /* 0x0A0 */ signed char launch;
+    /* 0x0A0 */ signed char launch;  /* enum ItemLaunch */
     /* 0x0A1 */ unsigned char pad_0A1[0x3];
     /* 0x0A4 */ Vec dir;
 };

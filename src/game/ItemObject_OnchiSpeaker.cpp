@@ -128,10 +128,10 @@ void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
             Item_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
             Item_HideInFirstPerson(item, state->driver);
             switch (state->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 Item_Discard(item, &state->launch);
                 break;
             default:

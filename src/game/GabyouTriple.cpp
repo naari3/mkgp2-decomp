@@ -66,7 +66,7 @@ struct Vec;
 
 /* GabyouTripleParent_Update: triple-gabyou (thumbtack) item held over the
  * kart. It shows three sprite children around a carried gabyou. When
- * released (launch == 1) it launches three ItemObject objects in a spread
+ * released (launch == ITEM_LAUNCH_RELEASE) it launches three ItemObject objects in a spread
  * and frees itself. */
 void GabyouTripleParent_Update(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
@@ -109,7 +109,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
             }
         }
         if (sub->launch) {
-            if (sub->launch == 1) {
+            if (sub->launch == ITEM_LAUNCH_RELEASE) {
                 for (i = 0; i < TRIPLE_ITEMS; i++) {
                     c = ItemObject_AllocFromPool(GabyouTripleChild_Update);
                     if (c != 0) {

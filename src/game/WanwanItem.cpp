@@ -174,13 +174,13 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             Item_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
             Item_HideInFirstPerson(self, work->driver);
             switch (work->launch) {
-            case 1:
+            case ITEM_LAUNCH_RELEASE:
                 self->sprite.animated = 1;
                 work->launch = 0;
                 Item_DetachAndLaunch(self, 5.0f, 0.0f, &work->anchor);
                 Item_NextStep(self);
                 break;
-            case 2:
+            case ITEM_LAUNCH_DISCARD:
                 work->launch = 0;
                 Item_Finish(self);
                 break;

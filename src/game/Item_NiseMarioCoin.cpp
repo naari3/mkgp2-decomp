@@ -128,14 +128,14 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
-        case 1:
+        case ITEM_LAUNCH_RELEASE:
             self->sprite.animated = 1;
             sub->launch = 0;
             self->sprite.SetMatrixSourceEnabled(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
             Item_NextStep(self);
             break;
-        case 2:
+        case ITEM_LAUNCH_DISCARD:
             sub->launch = 0;
             Item_Finish(self);
             break;
