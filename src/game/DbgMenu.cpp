@@ -1,6 +1,6 @@
-/* Debug menu and test scenes (0x800CE4C4..0x800D2BEC).
- * clHidaka and clHidaka_test01..13 own compiler-emitted vtables and RTTI.
- * The unconverted test00 scene keeps its existing external table. */
+/* Debug menu and test scenes (0x800CE4C4..0x800D2BEC): clHidaka, the menu
+ * that lists g_dbgSceneEntries, and the test scenes clHidaka_test00..13 it
+ * starts. The compiler emits every class's vtable and RTTI. */
 
 #include "game/clItemBoxManager.h"
 #include "game/AnimState.h"
@@ -150,9 +150,6 @@ signed char g_scrollListInit;
 }
 
 extern "C" {
-/* the GX headers take enums; this unit passes ints */
-/* Hand-written SDK declarations kept: with <dolphin/mtx.h> this unit no longer builds the same (tried 2026-12-27). */
-/* Hand-written SDK declarations kept: with <dolphin/mtx.h> this unit no longer builds the same (tried 2026-12-27). */
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 /* defined at the end of this file */
@@ -166,10 +163,12 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
  * other GXVert.h inlines in their place change the code (12-27, lane 1). */
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
+/* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT
+ * objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take
+ * void * and int, not GXTexObj * / GXTlutObj * and the enums. */
 extern "C" {
-/* dolphin/gx/GXTexture.h takes GXTexObj * / GXTlutObj * and its enums; this unit passes void * and int */
-extern void GXLoadTexObj(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
-extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
+extern void GXLoadTexObj(void *obj, int id);
+extern void GXLoadTlut(void *obj, int id);
 }
 
 class clHidaka_test02;
@@ -844,6 +843,7 @@ clHidaka_test01::~clHidaka_test01() {
     SpriteHandle_ResetAll();
 }
 
+/* 02:Map Viewer: state 0 picks a stage, state 1 shows it with a free camera. */
 unsigned char clHidaka_test02::Update() {
     PollInput();
     switch (state) {
@@ -857,6 +857,8 @@ unsigned char clHidaka_test02::Update() {
     return 0;
 }
 
+/* Read pad 0 into this frame's button flags (quit, next, save, inc/dec,
+ * pitch, zoom) and stick values. */
 void clHidaka_test02::PollInput() {
     InputPlayer *pad;
     float x;
@@ -962,6 +964,9 @@ void clHidaka_test02::PollInput() {
     }
 }
 
+/* The [select] page: `next` steps through the stage, type (short/long),
+ * direction and time-of-day rows, inc/dec change the row; `quit` goes on to
+ * the viewer. */
 void clHidaka_test02::SelectStage() {
     int row;
 
@@ -1067,6 +1072,11 @@ void clHidaka_test02::SelectStage() {
     }
 }
 
+/* The viewer. The first call loads the chosen course (environment, camera at
+ * the start position, a test model, the item boxes). `next` cycles the modes:
+ * move all, move the target, move the start (a) or end (b) of a camera path;
+ * `save` flies the camera between a and b in 120 frames and comes back. `quit`
+ * frees it all and returns to the [select] page. */
 void clHidaka_test02::UpdateCamera() {
     int row;
 
