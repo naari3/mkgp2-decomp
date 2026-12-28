@@ -75,8 +75,9 @@ HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
 
 /* Copies joint src into the newly allocated dst under parent, then its
  * children and (unless root) its siblings the same way. Each copy gets its own
- * display objects sharing src's materials and polygons; joints flagged 0x1000
- * share src's children instead, and root keeps dst's own transform. */
+ * display objects sharing src's materials and polygons, except that a joint
+ * flagged 0x4000 or 0x20 shares src's display object and one flagged 0x1000
+ * src's children. root keeps dst's own transform. */
 void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
     ShadowJointFields *s = (ShadowJointFields *)src;
     ShadowJointFields *d = (ShadowJointFields *)dst;
