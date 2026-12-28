@@ -29,10 +29,12 @@ struct KartBoost {
     /* 0x010 */ float duration;  /* seconds */
     /* 0x014 */ float elapsed;
     /* 0x018 */ int level;       /* speed class while boosted, 0 = idle */
+
+    /* 1 on the frame a drift has lasted long enough to shake */
+    unsigned char CheckDriftShake(float driftTime);
 };
 
 /* car.cpp asks this whether a drift should shake the wheel; in the shipped
  * game it always says no. */
-extern "C" unsigned char KartBoost_CheckDriftShake(KartBoost *boost, float driftTime);
 
 #endif /* GAME_TYPES_KARTBOOST_H */

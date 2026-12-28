@@ -1587,7 +1587,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             }
         }
         if (flag == 1) {
-            if (KartBoost_CheckDriftShake(this->boost.p, this->driftTime) == 1) {
+            if (this->boost.p->CheckDriftShake(this->driftTime) == 1) {
                 int t2 = (int)(12.0f * this->driftTime + 8.0f);
                 if (this->isPlayer != 0) {
                     StrPcb_GetInstance()->StartShake(t2, 3, -1.0f);

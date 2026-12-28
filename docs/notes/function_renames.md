@@ -5347,3 +5347,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: the ten `ChoicePanel_X(ChoicePanel *o, ...)` functions (Draw, Update, PlaceTexts, UpdateCredits, RefreshLayout, TickHide, TickConfirm, StartConfirm, Close, Choose; 0x8016039C-0x80161914) -> members `ChoicePanel::X(...)`, declared in game/types/ChoicePanel.h and defined inline in game/ChoicePanelInline.h.
 
 - 2026-12-28 fakematch thread: `WarpZone_FindContaining` / `WarpZone_FindContainingOBB` / `WarpZone_CalcExitPosition` / `WarpZone_GetOBBYaw` (WarpDashMgr.cpp, 0x800A8F4C-0x800A919C; first parameter the manager) -> members `WarpDashMgr::FindWarpZone` / `FindDashZone` / `CalcExitPosition` / `GetDashYaw`; its list `obbs` is `dashZones`; game/WarpZoneQuery.h is gone (include game/WarpDashMgr.h).
+
+- 2026-12-28 fakematch thread: `KartBoost_CheckDriftShake` -> `KartBoost::CheckDriftShake` (0x8005623C, KartBoost.cpp): member instead of a free function taking the object.
