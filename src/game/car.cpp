@@ -627,13 +627,6 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_ItemEffectTable.inc"
 #include "src/game/car_ItemStateBlock.inc"
 #include "src/game/car_WallPoint.inc"
-/* o = (x, y, z) minus the translation of the 4x4 matrix q */
-static inline void SubtractVector(float *o, float x, float y, float z, const float *q) {
-    o[0] = x - q[12];
-    o[1] = y - q[13];
-    o[2] = z - q[14];
-}
-
 /* The lane pointer has to be a later temp than the inlined result flag (lane r5,
  * flag r6): it comes from a getter inside a wrapper inline. Passing
  * self->secondary directly swaps the two registers (regalloc_patterns 56). */
@@ -2264,25 +2257,11 @@ void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 siz
     }
 }
 unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x680 */
-    /* The three float blocks are separate locals written through pointer
-     * locals: a local whose address is only held by a pointer keeps its
-     * stores (as plain arrays the unread copy slots disappear) and those
-     * stores do not alias loads through other pointers
-     * (docs/regalloc_patterns.md section 131). */
-    ItemObject ev;       /* sp+0x94: the hit, as an item */
     ItemEffectBus *bus;  /* r25 */
-    unsigned char fresh; /* r26 */
-    float(*rm)[4];       /* r29: the victim's root matrix, translation in column 3 */
-    unsigned char b28;   /* r28 */
-    unsigned char b27;   /* r27 */
-    unsigned char b26;   /* r26 (reuse) */
-    unsigned char b25;   /* r25 (reuse) */
     unsigned char ok;
-    KartDriver *drv;
     KartDriver *drv2;
-    unsigned long long vf;
 
-    bus = this->driver.p->itemBus;
+    bus = this->driver->itemBus;
     ok = IsRaceStarted();
     if (ok != 0) {
         if (this->resultSePlayed == 0) {
@@ -2293,9 +2272,8 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 return 0;
             }
         }
-        rm = victim->GetKartRootMtx();
-        drv = this->driver.p;
-        if ((drv->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+        float (*rm)[4] = victim->GetKartRootMtx();
+        if ((this->driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
             Matrix44 mtx;
             mtx.Set(this->movement->orientation);
             {
@@ -2305,59 +2283,45 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 d.y = y - mtx.m[3][1];
                 d.z = z - mtx.m[3][2];
                 if (d.x * mtx.v[0] + d.y * mtx.v[1] + d.z * mtx.v[2] > 0.0f) {
-                    drv->ReactSide();
+                    this->driver->ReactSide();
                 } else {
-                    drv->ReactFront();
+                    this->driver->ReactFront();
                 }
             }
         }
-        fresh = 0;
+        unsigned char fresh = 0;
         if (bus->nextTarget == 0) {
-            if ((this->driver.p->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
-                this->audio.p->PlaySE(0x58);
-                this->audio.p->PlayVoice(0x11);
+            if ((this->driver->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
+                this->audio->PlaySE(0x58);
+                this->audio->PlayVoice(0x11);
                 RaceVoice_SetRivalPair(this->driver.p, victim);
                 if (this->kartHitCooldown <= 0) {
-                    clRankLog *rank;
-
                     fresh = 1;
-                    rank = teSingleton<clRankLog>::GetInstance();
+                    clRankLog *rank = teSingleton<clRankLog>::GetInstance();
                     if (rank != 0) {
                         rank->OnKartBump(this->kartSlot, this->driver.p, victim);
                     }
                 }
             }
-            if (ItemEffectBus_HasFlag(this->driver.p->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
-                this->audio.p->PlaySE(0xc6);
+            if (ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
+                this->audio->PlaySE(0xc6);
             }
             this->kartHitCooldown = 0x3c;
         }
         bus->nextTarget = victim;
         if (fresh == 1) {
-            if (this->losesCoins != 0) {
-                if (this->kartSlot != RACESLOT_TA_GHOST) {
-                    CoinSystem_RemoveCoins(this->driver.p, 1);
-                } else {
-                    KartDriver *d2 = this->driver.p;
-                    int n = d2->coins - 1;
-                    if (n < 0) {
-                        n = 0;
-                    }
-                    d2->coins = n;
-                }
-                this->coinCount = this->driver.p->coins;
-            }
+            this->LoseHitCoin();
         }
         this->ApplyImpact(1, rm[0][3], rm[1][3], rm[2][3]);
         if (this->resultSePlayed == 1) {
             return 1;
         }
         drv2 = this->driver.p;
-        b28 = Flags_Test(drv2->itemBus->mask, ITEMFX_INVINCIBLE);
-        vf = victim->itemBus->mask;
-        b27 = Flags_Test(vf, ITEMFX_INVINCIBLE);
-        b26 = Flags_Test(this->driver->itemBus->mask, ITEMFX_HEAVY_KINOKO);
-        b25 = Flags_Test(vf, ITEMFX_HEAVY_KINOKO);
+        unsigned char invincible = Flags_Test(drv2->itemBus->mask, ITEMFX_INVINCIBLE);
+        unsigned char victimInvincible = ItemEffectBus_HasFlag(victim->itemBus, ITEMFX_INVINCIBLE);
+        unsigned char heavy = ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_HEAVY_KINOKO);
+        unsigned char victimHeavy = ItemEffectBus_HasFlag(victim->itemBus, ITEMFX_HEAVY_KINOKO);
+        ItemObject ev; /* the hit, as an item */
         memset(&ev, 0, sizeof(ev));
         Matrix44 mtx2;
         mtx2.Set(this->movement->orientation);
@@ -2365,7 +2329,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         float my = 0.5f * (rm[1][3] + mtx2.m[3][1]);
         float mz = 0.5f * (rm[2][3] + mtx2.m[3][2]);
         SetVec(&ev.position, mx, my, mz);
-        if (b28 == 1 && b27 == 0) {
+        if (invincible == 1 && victimInvincible == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem(&ev, 0x122);
@@ -2373,10 +2337,10 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 ev.kind = ITEM_MIDORI_KOURA;
                 victim->hitReaction->ApplyIncomingItem(&ev, -1);
             }
-        } else if (b28 == 0 && b27 == 1) {
+        } else if (invincible == 0 && victimInvincible == 1) {
             ev.kind = ITEM_HAMMER_M;
             this->ApplyIncomingItem(&ev, -1);
-        } else if (b26 == 1 && b25 == 0) {
+        } else if (heavy == 1 && victimHeavy == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem(&ev, 0x123);
@@ -2384,7 +2348,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 ev.kind = ITEM_MIDORI_KOURA;
                 victim->hitReaction->ApplyIncomingItem(&ev, -1);
             }
-        } else if (b26 == 0 && b25 == 1) {
+        } else if (heavy == 0 && victimHeavy == 1) {
             ev.kind = ITEM_HAMMER_M;
             this->ApplyIncomingItem(&ev, 0x123);
         }
