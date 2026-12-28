@@ -4,7 +4,7 @@
 typedef struct ClSoundDef {
     unsigned int effect;
     unsigned char group;
-    unsigned char mode;
+    unsigned char mode; /* 2: SoundMgr_Play stops the other playing voices of the same group and category */
     unsigned char reserved6[2];
     float near_distance;
     float far_distance;
