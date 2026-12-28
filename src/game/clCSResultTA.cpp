@@ -95,7 +95,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     time = g_totalRaceTime;
     unused30 = -1.0f;
     rank = TaRecord_GetLastInsertedRank();
-    noRecord = Card_IsCardInReader();
+    cardInReader = Card_IsCardInReader();
     ghostAppeared = RoundResult_GetInstance()->firstClear;
     ghostMsg = 0;
     for (i = 0; i < 6; i++) {
@@ -171,7 +171,7 @@ void clCSResultTA::Update() {
             this->timer = 0.0f;
             if (this->ghostAppeared == 1) {
                 this->state = STATE_GHOST;
-            } else if (this->noRecord == 0) {
+            } else if (this->cardInReader == 0) {
                 this->state = STATE_RECORD_IN;
             } else {
                 this->state = STATE_WAIT;
@@ -193,7 +193,7 @@ void clCSResultTA::Update() {
                 this->ghostMsg = 0;
                 this->timer = 0.0f;
                 if (this->rank >= 0 && this->rank < 10) {
-                    if (this->noRecord == 0) {
+                    if (this->cardInReader == 0) {
                         this->state = STATE_RECORD_IN;
                     } else {
                         this->state = STATE_WAIT;
