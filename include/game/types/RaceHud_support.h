@@ -42,7 +42,6 @@ extern const float g_resultGPSlotX[6];
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 class clRankLog;
-void wcscpy(void *dst, const short *src);
 
 }
 
