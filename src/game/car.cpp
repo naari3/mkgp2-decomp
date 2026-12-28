@@ -1729,7 +1729,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 this->audio.p->PlaySE(0x59);
                 this->EndDrift();
                 if (this->coinSePending != 0) {
-                    if (this->kartSlot != 4) {
+                    if (this->kartSlot != RACESLOT_TA_GHOST) {
                         CoinSystem_RemoveCoins(this->driver.p, 1);
                     } else {
                         int n = this->driver.p->coins - 1;
@@ -1994,7 +1994,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     if (this->firstPersonView == 0 || this->isPlayer == 0 || this->camera.get()->IsRenderReady() == 1) {
-        if (this->kartSlot == 4) {
+        if (this->kartSlot == RACESLOT_TA_GHOST) {
             this->tornado.get()->SetSecondaryVisualState(10, 0);
         }
         this->tornado.get()->DispatchEffectRenderByState();
@@ -2199,7 +2199,7 @@ int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
 /* A hit costs one coin while coinSePending is set. */
 void clCarObject::LoseHitCoin() {
     if (this->coinSePending != 0) {
-        if (this->kartSlot != 4) {
+        if (this->kartSlot != RACESLOT_TA_GHOST) {
             CoinSystem_RemoveCoins(this->driver.get(), 1);
         } else {
             KartDriver_TakeCoins(this->driver.get(), 1);
@@ -2490,7 +2490,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         bus->nextTarget = victim;
         if (fresh == 1) {
             if (this->coinSePending != 0) {
-                if (this->kartSlot != 4) {
+                if (this->kartSlot != RACESLOT_TA_GHOST) {
                     CoinSystem_RemoveCoins(this->driver.p, 1);
                 } else {
                     KartDriver *d2 = this->driver.p;
