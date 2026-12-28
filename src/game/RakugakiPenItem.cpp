@@ -288,12 +288,12 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
     case ITEM_STEP_SETUP: {
         Vec initialPosition = item->position;
         ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY, 0);
-        if (item->mode != 5) {
+        if (item->mode != ITEM_REACT_TIMEOUT) {
             work->timers[0] = 10;
         } else {
             work->timers[0] = 0;
         }
-        if (item->mode == 5) {
+        if (item->mode == ITEM_REACT_TIMEOUT) {
             item->velocity.y = 0.0f;
         }
         if (work->target != 0) {
@@ -316,7 +316,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         }
     }
     if (work->target == 0) {
-        if (item->mode != 5) {
+        if (item->mode != ITEM_REACT_TIMEOUT) {
             item->velocity.y += -0.1f;
         }
         Vec groundPosition = item->position;

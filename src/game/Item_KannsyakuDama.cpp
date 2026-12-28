@@ -69,7 +69,7 @@ static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *su
 static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -85,7 +85,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode != 5) {
+    if (self->mode != ITEM_REACT_TIMEOUT) {
         self->velocity.y += -0.1f;
     }
     Item_EaseScale(self, 2.0f);
@@ -224,7 +224,7 @@ static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
         e->work.driver = sub->target;
-        if (self->mode == 0) {
+        if (self->mode == ITEM_REACT_HIT_KART) {
             e->variant = 1;
         }
     }

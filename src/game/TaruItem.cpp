@@ -14,7 +14,7 @@
 #include "game/clGame.h"
 
 /* TaruItem_OnGroundDriftTick (0x800E9E94): the barrel rolling loose on
- * the ground.  After an optional linger time (none for kind 5) it fades out
+ * the ground.  After an optional linger time (none after ITEM_REACT_TIMEOUT) it fades out
  * and hands over to state 3.  Otherwise it falls, accelerates (class-
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */

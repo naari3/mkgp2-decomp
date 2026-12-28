@@ -73,7 +73,7 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
 static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        if (item->mode != 5) {
+        if (item->mode != ITEM_REACT_TIMEOUT) {
             work->timers[0] = 10;
         } else {
             work->timers[0] = 0;
@@ -91,7 +91,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
         }
     }
     Item_EaseScale(item, 2.0f);
-    if (item->mode == 9) {
+    if (item->mode == ITEM_REACT_FELL) {
         item->velocity.y += -0.1f;
         item->rotation.x = BuildOrientationFromYaw(0.087266445f + item->rotation.x);
     }

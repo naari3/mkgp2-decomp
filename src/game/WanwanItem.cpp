@@ -66,7 +66,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &work->u14.groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             work->timers[0] = 10;
         } else {
             work->timers[0] = 0;

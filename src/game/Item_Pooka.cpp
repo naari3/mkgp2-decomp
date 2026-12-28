@@ -87,12 +87,12 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
         }
-        if (self->mode == 5) {
+        if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
         sub->u1C.scaleRatio = self->scale / sub->u14.size;
@@ -107,7 +107,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode != 5) {
+    if (self->mode != ITEM_REACT_TIMEOUT) {
         self->velocity.y += -0.1f;
     }
     if (sub->u00.directHit != 0) {

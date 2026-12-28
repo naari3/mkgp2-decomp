@@ -80,7 +80,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->target == 0) {
-        if (self->mode == 4 || self->mode == 9) {
+        if (self->mode == ITEM_REACT_ITEM_HIT || self->mode == ITEM_REACT_FELL) {
             self->velocity.y += -0.1f;
         }
     } else {

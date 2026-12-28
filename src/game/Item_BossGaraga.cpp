@@ -217,12 +217,12 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
         }
-        if (self->mode == 5) {
+        if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
         if (sub->target) {
@@ -243,7 +243,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         }
     }
     if (sub->target == 0) {
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             self->velocity.y += -0.1f;
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {

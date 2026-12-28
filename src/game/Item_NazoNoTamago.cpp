@@ -61,7 +61,7 @@ static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -77,10 +77,10 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
     }
-    if (self->mode == 9) {
+    if (self->mode == ITEM_REACT_FELL) {
         self->velocity.y += -0.1f;
     }
-    if (self->mode == 9) {
+    if (self->mode == ITEM_REACT_FELL) {
         self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
     }
     Item_EaseScale(self, 3.0f);
@@ -218,7 +218,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *e;
 
-    if (self->mode == 0 && sub->directHit != 0) {
+    if (self->mode == ITEM_REACT_HIT_KART && sub->directHit != 0) {
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         switch (sub->u00.directHit) {
         case 0:

@@ -374,7 +374,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             sub->timers[0] = 10;
         } else {
             sub->timers[0] = 0;
@@ -391,7 +391,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
         }
     }
     Item_EaseScale(self, 1.0f);
-    if (self->mode == 5) {
+    if (self->mode == ITEM_REACT_TIMEOUT) {
         return;
     }
     if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {

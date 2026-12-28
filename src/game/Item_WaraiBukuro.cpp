@@ -269,19 +269,19 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
 
 /* Item_WaraiBukuro_SettleOnGround (0x80104ED4): bounce-off/settle motion of a dropped item.
  * Bound to a kart it keeps its offset and falls; free it settles on the
- * ground. It fades out after 10 frames (immediately for kind 5) and spins
+ * ground. It fades out after 10 frames (at once after ITEM_REACT_TIMEOUT) and spins
  * by kind. */
 
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             w->timers[0] = 10;
         } else {
             w->timers[0] = 0;
         }
-        if (self->mode == 5) {
+        if (self->mode == ITEM_REACT_TIMEOUT) {
             self->velocity.y = 0.0f;
         }
         if (w->target != 0) {
@@ -306,7 +306,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
     if (w->target == 0) {
         float groundY;
-        if (self->mode != 5) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
             self->velocity.y += -0.1f;
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
