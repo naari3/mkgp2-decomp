@@ -20,10 +20,10 @@ static const float sRankPos[2] = { 582.5f, 58.5f };
 enum RnkDispResource { RES_RANK_0 = 0xB23 };
 
 clRnkDisp::clRnkDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), fade(new clFloatCounter),
+    : layer(layer_), state(STATE_WAIT), position(0), offset(-220.0f), countdown(0), slide(new clFloatCounter),
       scale(new clFloatCounter), rotation(new clFloatCounter), alpha(new clIntCounter) {
     PreloadResource(RES_RANK_0);
-    fade->Set(-220.0f, 0.0f, 7);
+    slide->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     rotation->Set(0.0f, 0.0f, 1);
     alpha->Set(0, 0, 1);
@@ -64,9 +64,9 @@ void clRnkDisp::Update() {
         }
         return;
     case STATE_SLIDE_IN:
-        offset = fade->Value();
-        fade->Step();
-        if (fade->Done()) {
+        offset = slide->Value();
+        slide->Step();
+        if (slide->Done()) {
             offset = 0.0f;
             state = STATE_READY;
         }
@@ -98,7 +98,7 @@ void clRnkDisp::Update() {
     case STATE_SHRINK:
         if (scale->Done()) {
             state = STATE_FADE_OUT;
-            fade->Set(0.95f, 0.1f, 5);
+            slide->Set(0.95f, 0.1f, 5);
         }
         break;
     case STATE_FADE_OUT:

@@ -27,7 +27,7 @@ struct clLapDisp : clCDispInterface {
     int layer;
     int sprites[3];
     int state, position;
-    std::auto_ptr<clFloatCounter> fade, scale;
+    std::auto_ptr<clFloatCounter> slide, scale;
     int currentLap, totalLaps, currentLapFloor;
     clLapDisp(int, int);
     void SetCurrentLap(int);

@@ -31,7 +31,7 @@ struct clRnkDisp : clCDispInterface {
     int state, position;
     float offset;
     int countdown;
-    std::auto_ptr<clFloatCounter> fade, scale, rotation;
+    std::auto_ptr<clFloatCounter> slide, scale, rotation;
     std::auto_ptr<clIntCounter> alpha;
     clRnkDisp(int);
     void SetPosition(int);
