@@ -74,7 +74,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->scale = 0.6f;
         self->sprite.alpha = 0.0f;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TRIPLE_ITEMS; i++) {
             sub->items[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_C_06_GABYOU);
@@ -95,7 +95,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
             self->sprite.frame = sub->held->sprite.frame;
         }
         Item_HideInFirstPerson(self, sub->driver);
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TRIPLE_ITEMS; i++) {
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.animated = self->sprite.animated;
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
@@ -107,7 +107,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
         }
         if (sub->launch) {
             if (sub->launch == 1) {
-                for (i = 0; i < 3; i++) {
+                for (i = 0; i < TRIPLE_ITEMS; i++) {
                     c = ItemObject_AllocFromPool(GabyouTripleChild_Update);
                     if (c != 0) {
                         c->variant = i;
@@ -129,7 +129,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
                     }
                 }
             }
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < TRIPLE_ITEMS; i++) {
                 ItemObject_FreeToPool(sub->items[i]);
                 sub->items[i] = 0;
             }
