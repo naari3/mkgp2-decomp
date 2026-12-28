@@ -27,9 +27,9 @@ struct clCGameDemoKP : clCGameDemo {
     Mtx matrix;
     HSD_JObj *anchor;
     DemoVfx *vfx;
-    HSD_JObj *bones[5];
-    float boneFrame;
-    float boneSpeed;
+    HSD_JObj *sceneJoints[5]; /* the three lava flows (texture scroll), the sky dome and the clouds */
+    float skyDomeYaw;
+    float skyCloudYaw;
     clCGameDemoKP();
     virtual int Update();
     virtual void Draw();
