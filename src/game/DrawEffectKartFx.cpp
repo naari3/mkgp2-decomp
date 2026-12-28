@@ -1411,13 +1411,13 @@ void KartFx_SmokeTick(DrawEffect *self)
     case 0:
         self->slot.BindResourceEx(0x6D, 0);
         switch (self->work.flags[0]) {
-        case 1:
+        case TERRAIN_ROAD:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
             break;
-        case 2:
+        case TERRAIN_SAND:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 0.9f);
             break;
-        case 3:
+        case TERRAIN_MUD:
             Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
@@ -1466,7 +1466,7 @@ void KartFx_SmokeTick(DrawEffect *self)
     }
 
     self->scale = self->work.smokeSpark.grow * self->work.smokeSpark.size;
-    if ((int)(unsigned char)self->work.flags[0] != 3) {
+    if ((int)(unsigned char)self->work.flags[0] != TERRAIN_MUD) {
         self->slot.alpha = 0.5f * self->work.smokeSpark.alpha;
     } else if (self->work.driver == 0) {
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
@@ -1532,13 +1532,13 @@ void KartFx_TireMarkTick(DrawEffect *self)
         int idx;
 
         switch (c->flags[1]) {
-        case 1:
+        case TERRAIN_ROAD:
             self->slot.active = 0;
             break;
-        case 3:
+        case TERRAIN_MUD:
             self->slot.active = 2;
             break;
-        case 2:
+        case TERRAIN_SAND:
             self->slot.active = 4;
             break;
         default:
@@ -1876,7 +1876,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
     case 0: {
         float yaw;
 
-        if ((int)(unsigned char)self->work.flags[0] == 4) {
+        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(0x10) % 2 != 0) {
                 self->slot.BindResourceEx(0x84, 0);
             } else {
@@ -1889,7 +1889,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
                 self->slot.BindResourceEx(0x13, 0);
             }
         }
-        if ((int)(unsigned char)self->work.flags[0] == 4) {
+        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             self->slot.alpha = 1.0f;
         } else {
             self->slot.alpha = 0.8f;
@@ -1913,7 +1913,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
         Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&trans, root);
         yaw = Mtx44_GetYawOfPosZ(root);
-        if ((int)(unsigned char)self->work.flags[0] == 4) {
+        if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (!self->work.flags[1]) {
                 Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
                 Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-60.0f, -45.0f));
