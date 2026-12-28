@@ -5259,3 +5259,4 @@ teSingleton<T>::ms_instance;` followed by the clearing store is
 `teSingleton<T>::DeleteInstance()`; local getters of an instance
 (camera_effect, rank_log, input_state, GetInput, ...) are
 `teSingleton<T>::GetInstance()`.
+0x8008F4CC, `IsRunning__10PrintStateFv` -> `Step__10PrintStateFv`: it runs the cleaning job's current state for one frame and returns true once the job has ended (clCardPrinterChecker::ExecCleaning waits while it is false).

@@ -49,7 +49,9 @@ unsigned char PrintState::IsSuccess()
     return this->errorCode == 0;
 }
 
-bool PrintState::IsRunning()
+/* Runs the current state for one frame: true once the job has ended (in
+ * StateFinished, with or without an error). */
+bool PrintState::Step()
 {
     return PMF_CALL(this, this->state)();
 }

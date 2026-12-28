@@ -129,7 +129,7 @@ struct clCardPrinterChecker : clInterface {
         return CHECK_BUSY;
     }
     int ExecCleaning() {
-        if (!job->IsRunning()) return CHECK_BUSY;
+        if (!job->Step()) return CHECK_BUSY;
         if (job->IsSuccess()==1) return CHECK_OK;
         DebugPrintf("cleaning error\n");
         return CleaningError();
