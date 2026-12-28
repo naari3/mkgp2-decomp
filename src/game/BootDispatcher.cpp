@@ -96,6 +96,8 @@ BootHooks g_frameHooks = { 0, 0 };
 unsigned char g_backupBufferCopyEnabled = 1;
 /* One frame, in seconds. */
 #define SAFE (1.0f / 60.0f)
+/* video.c defines HSD_VIData as HSD_VIInfo; BootVI views only its clear colour
+ * (current.vi.clear_clr at 0x48), without the sysdolphin video header. */
 extern BootVI HSD_VIData;
 BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
 extern char *g_bootTextChars;
