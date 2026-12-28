@@ -256,8 +256,8 @@ void ItemObject_Tick_Conga(ItemObject *self) {
     }
 }
 
-/* ItemObject_Tick_Kind29_LightAttachment (0x800E03E4): light (lightning)
- * item effect attached over the kart. It hits all drivers, then on the
+/* ItemObject_Tick_UsoAlarm (0x800E03E4): the fake alarm
+ * (ITEM_USO_ALARM) once released, attached over the kart. It hits all drivers, then on the
  * trigger flag switches to its second animation for 180 frames with a
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
@@ -273,7 +273,7 @@ static inline void Vec_SetUniform(Vec *out, float value) {
     out->z = value;
 }
 
-void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub) {
+void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec scale;
     float t;
@@ -350,13 +350,14 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     Item_HideInFirstPerson(self, sub->driver);
 }
 
-/* ItemObject_Tick_Kind28_BananaTrioChild (0x800E076C): one of the three
- * bananas orbiting a kart. The variant picks the slot: it hides that banana's
- * joint and offsets the orbit start by 120 degrees per slot. It circles
- * the kart, faces it, and fades out once the driver's trio flag drops or
+/* ItemObject_Tick_MonsterShieldGhost (0x800E076C): one of the three
+ * ghosts of the monster shield (ITEM_MONSTER_SHIELD) orbiting a kart. The
+ * variant picks the ghost: it shows only that ghost's joint (pink, orange
+ * or light blue) and offsets the orbit start by 120 degrees per slot. It circles
+ * the kart, faces it, and fades out once the driver's ITEMFX_INVINCIBLE drops or
  * its 600-frame life ends. */
 
-void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
+void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
     HandheldItemWork *w = (HandheldItemWork *)self->work;
     float root[4][4];
     Vec scaled;
@@ -428,12 +429,12 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* ItemObject_Tick_Kind28_BananaTrioSpawner (0x800E0B10): the triple-banana
- * spawner swings its offset around the kart; after half a turn it spawns
- * the three child bananas, and it retires itself after a full turn. The
+/* ItemObject_Tick_MonsterShield (0x800E0B10): the monster shield
+ * (ITEM_MONSTER_SHIELD) once released swings its offset around the kart; after half a turn it spawns
+ * the three ghosts, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 
-void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w) {
+void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     float len;
     float u;
     float t;
@@ -453,7 +454,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         if (w->u14.angle < 3.141592f) {
             int i;
             for (i = 0; i < 3; i++) {
-                ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_Kind28_BananaTrioChild);
+                ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_MonsterShieldGhost);
                 if (child != 0) {
                     child->variant = (unsigned char)i;
                     child->common.driver = w->driver;
@@ -503,12 +504,12 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     Item_HideInFirstPerson(self, w->driver);
 }
 
-/* ItemObject_Tick_Kind27_TimedDrop (0x800E0DE4): item that circles the
- * kart for two turns, spiralling outward and then back in, with a bob
+/* ItemObject_Tick_Fairy (0x800E0DE4): the fairy (ITEM_FAIRY) once
+ * released circles the kart for two turns, spiralling outward and then back in, with a bob
  * that dips lower on the last turn. It spawns an orbit spark at the start,
  * then fades out. */
 
-void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub) {
+void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
     float h;
@@ -610,11 +611,11 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     Item_HideInFirstPerson(self, sub->driver);
 }
 
-/* ItemObject_Tick_Kind2426_FastDrop (0x800E10E8): DrawEffect tick for the
- * fast-dropping item kinds 0x24/0x26. Falls with decaying speed, follows the
+/* ItemObject_Tick_Star (0x800E10E8): the star (ITEM_STAR) once
+ * released. Falls with decaying speed, follows the
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
 
-void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work) {
+void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     float m[4][4];
     DrawEffect *spark;
 
@@ -666,8 +667,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 }
 
 /* ItemObject_Tick_Dispatch24To29 (0x800E1298): item kinds 0x24..0x29
- * (handheld fast drop, two spinning drops, timed drop, banana trio spawner
- * and light attachment). Holds the item in the character's hand with a
+ * (star, the two special coins, fairy, monster shield, fake alarm). Holds the item in the character's hand with a
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
@@ -800,7 +800,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->kind) {
         case ITEM_STAR:
-            ItemObject_Tick_Kind2426_FastDrop(self, sub);
+            ItemObject_Tick_Star(self, sub);
             break;
         case ITEM_SPECIAL_COIN_L:
             SpinDrop_Tick(self, sub);
@@ -809,13 +809,13 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             SpinDrop_Tick(self, sub);
             break;
         case ITEM_FAIRY:
-            ItemObject_Tick_Kind27_TimedDrop(self, sub);
+            ItemObject_Tick_Fairy(self, sub);
             break;
         case ITEM_MONSTER_SHIELD:
-            ItemObject_Tick_Kind28_BananaTrioSpawner(self, sub);
+            ItemObject_Tick_MonsterShield(self, sub);
             break;
         case ITEM_USO_ALARM:
-            ItemObject_Tick_Kind29_LightAttachment(self, sub);
+            ItemObject_Tick_UsoAlarm(self, sub);
             break;
         }
         break;
