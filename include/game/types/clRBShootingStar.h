@@ -28,11 +28,12 @@ public:
     virtual void Update();
     virtual void Draw();
     clRBShootingStar(clNormal3D *root);
-    clNormal3D *model, *billboard;
-    int count;
-    ShootingStar *matrices;
-    StarSparkle *particles;
-    int delay, randomIndex, variationIndex;
+    clNormal3D *model, *billboard; /* shooting_star.dat, star_dust.dat */
+    int count;                     /* star joints */
+    ShootingStar *matrices;        /* one per star joint */
+    StarSparkle *particles;        /* 60 sparkles */
+    int delay;                     /* frames until the next launch */
+    int randomIndex, variationIndex; /* g_randTable64 / g_randTable48 positions */
 };
 
 #endif /* GAME_TYPES_CLRBSHOOTINGSTAR_H */

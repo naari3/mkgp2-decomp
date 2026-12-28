@@ -1,4 +1,10 @@
-/* clRBShootingStar (0x8018E538..0x8018F088): the RB course's shooting stars. */
+/* clRBShootingStar (0x8018E538..0x8018F088): the shooting stars of the
+ * Rainbow Road course. Every 30 to 60 frames a random child of
+ * RB_road_rb_star_joint that is not already falling launches a star
+ * (shooting_star.dat) that lives 89 frames. From frame 20 to 43 it drops a
+ * star_dust sparkle each frame, two at each of the 12 kShootingStarPoints
+ * (60 sparkles at most), and each sparkle fades in for 10 frames and out over
+ * 30. */
 #include "game/objview/part_render_private.h"
 #include "game/types/clCamera.h"
 #include "game/JObjTree.h"
