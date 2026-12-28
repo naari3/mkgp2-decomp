@@ -120,7 +120,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                             n->scale = sub->items[j]->scale;
                         }
                     } else {
-                        n = ItemObject_AllocFromPool(CourseInteractMover_Update);
+                        n = ItemObject_AllocFromPool(BananaTrainOrbit_Update);
                         if (n != 0) {
                             Vec3_Copy(&n->position, &sub->items[j]->position);
                             Vec3_Copy(&n->rotation, &sub->items[j]->rotation);

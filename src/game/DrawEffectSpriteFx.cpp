@@ -905,11 +905,12 @@ void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriv
     c->owner = target;
 }
 
-/* KartPair3ArmUpdate (0x800B2AF8): carrot item effect (sprite 0x8D). Three
- * carrots wander around the screen, bouncing off its edges, while the
- * horn SE loops; once the timer runs out they leave the screen and the
- * effect frees itself. Picks the character voice lines on its first frame. */
-void KartPair3ArmUpdate(ItemObject *self) {
+/* OjamaScreen_Update (0x800B2AF8): what ITEM_OJAMA_FRAME puts on the screen
+ * of the kart it hits (Item_OjamaFrame spawns it; model 0x8D,
+ * it_w_01_ojama.dat). Three carrots wander around the screen, bouncing off
+ * its edges, while the horn SE loops; once the timer runs out they leave the
+ * screen and the effect frees itself. Picks the character voice lines on its first frame. */
+void OjamaScreen_Update(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
     int i;
 
@@ -1506,7 +1507,11 @@ void BananaTrainScatter_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-void CourseInteractMover_Update(ItemObject *self) {
+/* BananaTrainOrbit_Update (0x800B1300): a car of the banana train that
+ * stays with the kart the train hit (Item_Tick_BananaTrain): it circles that
+ * kart around the offset it had when it was hit, and is freed when the
+ * orbit ends. */
+void BananaTrainOrbit_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
