@@ -207,6 +207,12 @@ void Item_Tick_KartPart(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+/* The thrown kart part's sub steps (0 is ITEM_STEP_SETUP). */
+enum KartPartThrownSubStep {
+    KARTPART_WIND_UP = 1, /* until its start animation ends */
+    KARTPART_ROLL = 2     /* rolls at its target; falling off or the time-out ends it */
+};
+
 /* In the hand until thrown or dropped, then rolls at its target and turns
  * into the reaction its collision gives. */
 void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
@@ -261,13 +267,13 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             Effect_GlowTrail_SetVariantAndColor(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case KARTPART_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 self->sprite.SetAnim(2, 0.0f);
                 self->subStep++;
             }
             break;
-        case 2:
+        case KARTPART_ROLL:
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
@@ -324,11 +330,11 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == KARTPART_ROLL) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (w->timers[0] == 0 && self->subStep == 2) {
+        if (w->timers[0] == 0 && self->subStep == KARTPART_ROLL) {
             Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
