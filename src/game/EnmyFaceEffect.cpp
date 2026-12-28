@@ -262,6 +262,16 @@ static void FadeIn(clEFacePolyEffect *e);
 static void RiseStep(Vec3c &v);
 static void RiseStart(Vec3c &v);
 
+/* Fade in, then on to state 2, which holds the picture. */
+inline void clEFacePolyEffect::FadeInAndHold() {
+    alpha += 0.1f;
+    if (alpha >= 1.0f) {
+        alpha = 1.0f;
+        state = 2;
+        timer = 0;
+    }
+}
+
 void clEFacePolyEffect::Update() {
     switch (type) {
     case TYPE_DROP_SMALL:
@@ -293,12 +303,7 @@ void clEFacePolyEffect::Update() {
             state = 1;
             break;
         case 1:
-            alpha += 0.1f;
-            if (alpha >= 1.0f) {
-                alpha = 1.0f;
-                state = 2;
-                timer = 0;
-            }
+            FadeInAndHold();
             break;
         case 2:
             if (++timer >= 600) {
@@ -322,12 +327,7 @@ void clEFacePolyEffect::Update() {
             state = 1;
             break;
         case 1:
-            alpha += 0.1f;
-            if (alpha >= 1.0f) {
-                alpha = 1.0f;
-                state = 2;
-                timer = 0;
-            }
+            FadeInAndHold();
             break;
         case 2:
             if (++timer >= 600) {
@@ -418,12 +418,7 @@ void clEFacePolyEffect::Update() {
             state = 1;
             break;
         case 1:
-            alpha += 0.1f;
-            if (alpha >= 1.0f) {
-                alpha = 1.0f;
-                state = 2;
-                timer = 0;
-            }
+            FadeInAndHold();
             break;
         case 2:
             if (++timer >= 600) {

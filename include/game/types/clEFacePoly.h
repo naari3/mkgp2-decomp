@@ -120,6 +120,7 @@ public:
     void UpdSlide();
     void Update();
     void Start(int item);
+    void FadeInAndHold();
 };
 
 struct clEFace3D;

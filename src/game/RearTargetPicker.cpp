@@ -122,6 +122,18 @@ static inline void GetFlatAxes(float (*matrix)[4], Vec &delta, Vec &right, Vec &
     PSVECNormalize(&forward, &forward);
 }
 
+/* Where the kart is seen: 0 within `limit` of straight behind, 1 to the
+ * right, 2 to the left. */
+static inline void SetSide(RearTarget *result, float dot, float limit) {
+    if (fabsf(dot) < limit) {
+        result->side = 0;
+    } else if (dot < 0.0f) {
+        result->side = 2;
+    } else {
+        result->side = 1;
+    }
+}
+
 int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];
@@ -157,13 +169,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
     }
-    if (fabsf(dot) < 0.5f) {
-        result->side = 0;
-    } else if (dot < 0.0f) {
-        result->side = 2;
-    } else {
-        result->side = 1;
-    }
+    SetSide(result, dot, 0.5f);
     return 1;
 }
 
@@ -202,13 +208,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
     }
-    if (fabsf(dot) < 0.6f) {
-        result->side = 0;
-    } else if (dot < 0.0f) {
-        result->side = 2;
-    } else {
-        result->side = 1;
-    }
+    SetSide(result, dot, 0.6f);
     return 1;
 }
 
