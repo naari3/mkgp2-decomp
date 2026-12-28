@@ -99,10 +99,6 @@ extern "C" {
 
 #include "libc/stddef.h"
 
-static inline void Identity(Matrix44 *a) {
-    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) a->m[i][j] = 0.0f;
-    a->m[0][0] = a->m[1][1] = a->m[2][2] = a->m[3][3] = 1.0f;
-}
 static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 struct CollisionMatrix {
     float m[16];
@@ -232,7 +228,6 @@ static inline void AccumulateProduct(float &value, float right, float left) {
     value += left * right;
 }
 
-static inline void Copy(Matrix44& dst, const Matrix44& src) { for (int i = 0; i < 16; ++i) dst.v[i] = src.v[i]; }
 
 static inline void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
 
@@ -275,18 +270,18 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     posXYZ.Set(x, 0.0f, z);
     prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
     yaw = angle;
-    Identity(&orientation);
+    orientation.Identity();
     Matrix44 rotation;
-    Identity(&rotation);
+    rotation.Identity();
     float radians = (float)(0.017453292519943295 * yaw);
     float c = (float)cos(radians);
     float sn = sinf(radians);
     rotation.m[0][0] = c; rotation.m[2][0] = sn;
     rotation.m[2][2] = c; rotation.m[0][2] = -sn;
-    MatrixMultiply(&rotation, &rotation, &orientation);
+    rotation *= orientation;
     orientation = rotation;
-    Copy(previous, orientation);
-    Identity(&matrixD8);
+    previous.Set(orientation);
+    matrixD8.Identity();
     heading.Set(0.0f, 0.0f, 0.0f);
     velocityDelta.Set(0.0f, 0.0f, 0.0f);
     desiredVelocity.Set(0.0f, 0.0f, 0.0f);
@@ -297,7 +292,7 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; wheelSpin = 0.0f; driveWheelSpin = 0.0f;
     unk1EC.Set(0.0f, 0.0f, 0.0f);
     impulse.Set(0.0f, 0.0f, 0.0f);
-    Identity(&matrix204);
+    matrix204.Identity();
     hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; unk24C = 1.0f; unk250 = 0.0f;
     unk1C0 = 0.0f; landed = 0;
     groundNormal.Set(0.0f, 1.0f, 0.0f);
@@ -422,7 +417,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     this->prevYaw = this->yaw;
     Matrix44 matrix;
-    Copy(matrix, this->orientation);
+    matrix.Set(this->orientation);
     Car_Mtx44PreRotateY(&matrix, (float)(0.017453292519943295 * (1.2f * this->steerTurn)));
     matrix.m[3][0] = 0.0f; matrix.m[3][1] = 0.0f; matrix.m[3][2] = 0.0f;
     this->heading.x = 0.0f; this->heading.y = 0.0f;
@@ -646,7 +641,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     this->hit = 0;
     CollisionUpdate();
     this->hit = collision;
-    Copy(this->previous, this->orientation);
+    this->previous.Set(this->orientation);
     float offset = 0.0f;
     offset *= 0.25f;
     this->previous.m[3][1] = this->previous.m[3][1] - offset;
@@ -670,7 +665,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             this->supportPoint.y = height;
         }
     }
-    Copy(this->matrixD8, this->orientation);
+    this->matrixD8.Set(this->orientation);
     Clear(this->positionOffset);
 }
 
@@ -750,7 +745,7 @@ void KartMovement::ApplyYaw() {
         x = qx = target.x*scale;
         QSet(&q, qx, qy, qz, sw);
         Matrix44 rotation;
-        Identity(&rotation);
+        rotation.Identity();
         x = QuatX(&q);
         y = QuatY(&q);
         z = QuatZ(&q);
@@ -1166,7 +1161,7 @@ static inline void SetAxisAngle(Quatc *q, const float *axis, float angle) {
 void KartMovement::PitchUpAndLift(float, float, float) {
     Matrix44 rotation;
     Quatc q;
-    Identity(&rotation);
+    rotation.Identity();
     SetAxisAngle(&q, this->orientation.m[0], 1.0f);
     QuatMatrix(&rotation, &q);
     Vec position;
@@ -1302,7 +1297,7 @@ static inline void TransformVector(Vec3c *v, const Matrix44 *m) {
 
 static inline void RotateYaw(Matrix44 *transform, float angle) {
     Matrix44 rotation;
-    Identity(&rotation);
+    rotation.Identity();
     float c, s;
     double radians = 0.017453292519943295 * angle;
     c = cosf(radians);
@@ -1316,7 +1311,7 @@ static inline void RotateYaw(Matrix44 *transform, float angle) {
 void KartMovement::RotateByYaw(float angle) {
     Matrix44 transform;
     this->yaw += angle;
-    Identity(&transform);
+    transform.Identity();
     RotateYaw(&transform, angle);
     TransformVector(&this->velocity, &transform);
     TransformVector(&this->impulse, &transform);
