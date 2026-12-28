@@ -631,10 +631,6 @@ inline SpriteNode *SpriteList::Alloc() {
     return n;
 }
 
-static inline int MakeHandleId(int type, int idx) {
-    return type * 500 + idx + 1;
-}
-
 /* Makes a sprite handle on layer type from this description, loading the
  * resource if needed. A handle that is not kept lives one frame and is not
  * made when off screen. Returns the handle id (layer * 500 + index + 1)
@@ -821,7 +817,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         h->UpdateCull();
     }
     h->dirty = 0;
-    return MakeHandleId(type, index);
+    return type * 500 + index + 1;
 }
 
 unsigned char ResCtrl::DrawOnce(int layer) {
