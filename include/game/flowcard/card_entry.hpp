@@ -17,7 +17,7 @@ static inline void SetButtonPos(ChoicePanel *p, int i, float x, float y) {
 
 inline CardEntry::CardEntry(unsigned char items)
     : state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()), panel(new ChoicePanel(0, 0, 10)),
-      credit(new CoinCounter(3)) {
+      credit(new CoinCounter(CREDIT_SLOT_CARD_RENEW)) {
     withItems = items;
     unused2C = 0;
     ChoicePanel *p = panel.p;
