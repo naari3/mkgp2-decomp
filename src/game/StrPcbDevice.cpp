@@ -240,9 +240,11 @@ void StrPcb::SetVibrationLevel(u8 value) {
     vibrationLevel = value;
 }
 
-void StrPcb::StartShake(int frames, int period, float time) {
+/* Shake the wheel for `frames` frames, period `period`; the level is
+ * stored times 127 (car.cpp also passes -1). */
+void StrPcb::StartShake(int frames, int period, float level) {
     float scale = 127.0f;
-    shakeLevel = scale * time;
+    shakeLevel = scale * level;
     shakeFrames = frames;
     shakePeriod = period;
 }
@@ -253,10 +255,11 @@ void StrPcb::StartShake(int frames, int period, float time) {
  * Absorbs the former single-function TUs StrPcb_SetTimer3c40.c,
  * StrPcb_SetTimer3034_38.c and StrPcb_BeginEffect.c.
  */
-void StrPcb::StartPulse(float time, int mode) {
+/* One pulse on the wheel: the level times 127, lasting `frames` frames. */
+void StrPcb::StartPulse(float level, int frames) {
     float scale = 127.0f;
-    pulseLevel = scale * time;
-    pulseFrames = mode;
+    pulseLevel = scale * level;
+    pulseFrames = frames;
 }
 
 void StrPcb::SetStatusBits(u8 bits, u8 force) {

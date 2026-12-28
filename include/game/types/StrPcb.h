@@ -92,8 +92,8 @@ public:
     void ForceRunNeutral();
     void ClearStatusBits(u8 bits);
     void SetStatusBits(u8 bits, u8 force);
-    void StartPulse(float time, int mode);
-    void StartShake(int frames, int period, float time);
+    void StartPulse(float level, int frames);
+    void StartShake(int frames, int period, float level);
     void SetVibrationLevel(u8 value);
     void SetDamperLevel(u8 value);
     void SetForceLevel(u8 value);
