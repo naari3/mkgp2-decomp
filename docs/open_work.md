@@ -864,6 +864,30 @@ DKBirdMarker, Debris, WaterItem and Ostrich as above, and ShadowTree.cpp's
 Proxy (a list node over a joint and its saved child and flags; GXChannel
 binds a display object).
 
+## Object rewrites after the compiler (lane 2, 12-28)
+
+Every step that changes a compiled object before the link, found in
+configure.py, tools/project.py and the tools they call. Measured 12-28 with a
+clean build where each step logged what it changed in every object, then two
+more clean builds with a step switched off.
+
+| Step (tool) | What it changes | Objects | Needed for main.dol? | Proper fix | State |
+|---|---|---|---|---|---|
+| postprocess_sdata2, "export" | an `@N` literal in `.sdata2` gets the target's name and global binding | 117 (MSL math, most item units, BlockItem, CalcSoundDirection, ...), 1245 literals | no: a clean build with exports switched off gives the same main.dol (no other object reads one of these names) | none for main.dol; the names only line up objdiff's data symbols | leave, or move the naming into the report step |
+| postprocess_sdata2, "import" | an `@N` literal becomes an undefined reference to another unit's pool entry | DrawEffectKartFx 129, cobj.c 13, clEzNamCam2 9, clDNStartDino 4 | yes | the literals in the unit that reads them, in the target's order | DrawEffectKartFx: needs a function the link dropped (lane 1, 12-28, not added). clEzNamCam2, clDNStartDino: autodata table below. cobj.c: the literals are in cobj_constants.c (library) |
+| postprocess_extab_user, target_names | local `@N` objects and extab entries get the names the split target object uses (`@etb_`/`@eti_`, `lbl_`, `jumptable_`) | 380 extab units, about 24,700 symbols | no: a clean build without this renaming gives the same main.dol (SDK data in the report drops 236,396 to 236,060 bytes) | none for main.dol | leave |
+| postprocess_extab_user, tools/extab_user_renames.json | weak function names, `extern:`, `active:` (force_active), local renames | car.cpp 3 (StlList_*), KartMovement.cpp (GroundHeight destructor), MnCardSys.cpp (`@788`, active), MWRTTI.cpp (`@stringBase0`), MWRTTI_bad_cast.cpp (`@11`, `@13` extern), clCSSceneAttract.cpp (G2DNodeDesc_ctor) | yes | per entry: the real template or class, a reader of the object | fable thread trying car, KartMovement, MnCardSys; clCSSceneAttract's entry goes with its 19:52Z push; MWRTTI / MWRTTI_bad_cast: library (autodata table below) |
+| mwcc_sjis_ctor_bridge rule (configure.py) | runs postprocess_extab_user on five units without extab | jvsio, JigenBakudanItem, PieItem, Rumble, PlayerData_FromLegacyCard | no: none of them has a json entry left, so only the target_names step runs | drop them from the list once the report does not need the names | leave |
+| reorder_extab (from postprocess_extab_user) | puts extabindex in address order; extab in a declared order | every extab unit; tools/extab_order.json declares 0 | extabindex order: MWLD refuses an index out of order | none | done for extab order |
+| dtk extab clean --padding | writes the original padding bytes into extab entries | 375 units (232 with bytes, 143 empty) | yes | none: the original's padding is whatever the compiler left there | standard dtk step |
+| postprocess_autodata | drops `.comment`, pins 4-byte alignment (align4.txt) | the autodata units: rodata_803F1C9C, sdata2_806D51BC, sdata2_806D52E0, sdata2_806DA570, sdata2_806DB500 | yes, while the data has no unit of its own | define the objects in the unit that owns the range | sdata2_806DA080 is gone (12-28, PlayerDataCard.cpp); the rest: table below |
+
+How it was measured: a wrapper around each postprocess command compared the
+object's symbol table and section list before and after the step (local
+renames that change nothing for the link are counted apart). The two switch-off
+builds were done with copies of the tools under the scratchpad, so nothing in
+tools/ changed.
+
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
 
 **State 12-25 19:00Z (lane 3), biggest first; checked again 12-27, unchanged.** 10 files, 1,417 bytes, 264
