@@ -158,10 +158,10 @@ static const RippleJointPair sNightPairs[3] = {
     { "ef_MR_ripple_ni_ripple_c1_joint", "ef_MR_ripple_ni_ripple_c2_joint" },
 };
 
-static inline float Clamp(float f) {
+static float Clamp(float f) {
     return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
 }
-static inline void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
+static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
     int component;
     float *out = (float *)dst;
     const float *to = (const float *)a;

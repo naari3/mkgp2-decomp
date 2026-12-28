@@ -305,14 +305,14 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 }
 
-static inline void CObj_ClearFlag2(HSD_CObj *cobj) {
+static void CObj_ClearFlag2(HSD_CObj *cobj) {
     if (cobj == 0) {
         __assert("cobj.h", 0x1AE, "cobj");
     }
     cobj->flags &= ~2;
 }
 
-static inline double SB_fabsd(double x) {
+static double SB_fabsd(double x) {
     return __fabs(x);
 }
 
