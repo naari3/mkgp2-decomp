@@ -19,7 +19,7 @@ struct ISESlot {
     /* 0x020 */ struct RaceContextSlot *target;
     ISESlot();
     ~ISESlot();
-    int TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart);
+    int SetHomingTarget(KartDriver *target, KartDriver *kart);
     int StopEffect(int idx, unsigned char value);
     int RequestRelease(int mode);
     unsigned char IsActive();

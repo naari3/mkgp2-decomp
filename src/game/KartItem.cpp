@@ -373,7 +373,7 @@ int KartDriver::TickBeroAttack() {
         if (this->stageLength < 0.0f) {
             if (this->targetPicker != 0 && this->targetPicker->GetTarget() != 0) {
                 scale = this->targetPicker->GetTarget()->side;
-                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->targetPicker->GetTarget()->kart, this);
+                this->seSlots[this->currentISESlot]->SetHomingTarget(this->targetPicker->GetTarget()->kart, this);
             }
         } else {
             scale = this->stageLength;
@@ -581,7 +581,7 @@ int KartDriver::ReleaseHeldItem(int releaseMode) {
         if (this->iseActive == 1) {
             if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->targetPicker != 0 &&
                 this->targetPicker->GetTarget() != 0) {
-                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->targetPicker->GetTarget()->kart, this);
+                this->seSlots[this->currentISESlot]->SetHomingTarget(this->targetPicker->GetTarget()->kart, this);
                 RaceVoice_SetHomingTarget(this->raceSlot, this->targetPicker->GetTarget()->kart->raceSlot);
             }
             this->seSlots[this->currentISESlot]->RequestRelease(releaseMode);

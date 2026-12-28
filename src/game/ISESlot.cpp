@@ -88,7 +88,9 @@ extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     slot->subState++;
 }
 
-int ISESlot::TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart) {
+/* Points the held item's homing at target; not for the kart in slot 6 in
+ * versus mode. */
+int ISESlot::SetHomingTarget(KartDriver *target, KartDriver *kart) {
     if (!this->active) {
         return 0;
     }
@@ -180,7 +182,7 @@ int ISESlot::SetItemLaunch(char val) {
     return 1;
 }
 
-/* An active slot releases its item unless kind 0x51 manages its own lifetime. */
+/* An active slot releases its item unless it is ITEM_ONARA, which manages its own lifetime. */
 
 int ISESlot::Deactivate() {
     if (this->active == 0) {
