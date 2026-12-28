@@ -341,6 +341,8 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     }
 }
 
+/* Spins on the ground (falling unless it timed out) and fades out once its
+ * fade delay is up. */
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     float gy;
 
@@ -371,6 +373,9 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     GreenShell_Spin(self, w);
 }
 
+/* Ends the shell: the green and gold ones burst into 15 shards, the black
+ * one sets off a bomb explosion (owned by its thrower; copyTimer passes its
+ * alias kind on). */
 static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
     DrawEffect *e;
     ItemObject *o;
@@ -412,6 +417,8 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
     Item_Finish(self);
 }
 
+/* Bounces off the kart it struck; when the rebound ends the hit lands
+ * (if the shell had bounced) and the shell shatters. */
 static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
     Vec root;
 

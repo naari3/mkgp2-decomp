@@ -46,6 +46,8 @@ float g_heartCarryBobAmp = 1.0f;
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub);
 void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub);
 
+/* The heart's tick: carried, then released; keeps its heart effect at
+ * the centre joint. When done, the holder may get items again. */
 void HeartCompoundItem_Update(ItemObject *self) {
     Mtx jm;
     ItemWorkCommon *sub = &self->common;
@@ -103,6 +105,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
     }
 }
 
+/* Bobs and rolls above the holder's hand until used (or discarded). */
 void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
     Vec rot;
@@ -149,6 +152,8 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Used: six hearts circle every other kart that holds an item, and 20
+ * frames later those karts lose their items; the heart then rises away. */
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
     int i;
