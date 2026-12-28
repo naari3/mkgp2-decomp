@@ -32,7 +32,7 @@ static void TransformVelocity(Vec *v, float m[4][4]) {
 }
 
 /* Defined below. */
-extern void Effect_ShellHit_Update(DrawEffect *effect);
+extern void Effect_ShellHit_Update(DrawEffect *self);
 
 void Effect_KartSmokeRing_Update(DrawEffect *self);
 void Effect_WaterRingTimed_Update(DrawEffect *self);

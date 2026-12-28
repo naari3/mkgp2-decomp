@@ -9,7 +9,7 @@ extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 
 const char *ResourceTable_GetFilePathPtr(int id);
-void ResourceTable_GetSizeXY(int id, float *x, float *y);
+void ResourceTable_GetSizeXY(int id, float *outX, float *outY);
 const char *ResourceTable_GetName(int id);
 void ResourceTable_GetOffsetXY(int id, float *outX, float *outY);
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY);

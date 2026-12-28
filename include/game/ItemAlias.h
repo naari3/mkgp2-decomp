@@ -9,8 +9,8 @@ struct ItemObject;
 extern "C" {
 
 int ItemAlias_DestToSource(int destId, signed char *foundOut);
-int ItemAlias_HitRemapLookup(int id);
-signed char ItemClass_GetCategory(int idx);
+int ItemAlias_HitRemapLookup(int srcId);
+signed char ItemClass_GetCategory(int id);
 void Item_Tick_Null(ItemObject *self);
 
 int ItemAliasTable_LookupSlotIndex(int id);

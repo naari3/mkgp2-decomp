@@ -132,7 +132,7 @@ AnimEntry g_twinOverlayAnimB[6] = {
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
 /* Defined below. */
-void Effect_ToonSmoke_Update(DrawEffect *e);
+void Effect_ToonSmoke_Update(DrawEffect *self);
 void Item_CharaPop_Part_Update(ItemObject *self);
 /*
  * PompInkDrip @ 0x800B1670..0x800B1C88.

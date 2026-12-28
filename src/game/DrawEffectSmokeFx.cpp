@@ -81,7 +81,7 @@ inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
 
 /* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
 
-void Effect_HeartChild_Update(DrawEffect *effect);
+void Effect_HeartChild_Update(DrawEffect *self);
 
 /* The surprise ball's burst (Item_Explosion.cpp): two flashes, a circle
  * and a sphere (FXMODEL_SURPRISEBALL_*) growing and fading on their own

@@ -8,8 +8,8 @@
 #include "game/types/ItemObject.h"
 
 extern "C" {
-void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
-void ItemObject_FreeToPool(struct ItemObject *self);
+void ItemObject_DecrementCategoryBudget(struct ItemObject *item);
+void ItemObject_FreeToPool(struct ItemObject *item);
 }
 
 static inline void Item_Dispose(ItemObject *item)

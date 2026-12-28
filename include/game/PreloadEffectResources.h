@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void PreloadEffectResources(int id);
+void PreloadEffectResources(int set);
 
 }
 

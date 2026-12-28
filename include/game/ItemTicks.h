@@ -9,15 +9,15 @@ struct ItemObject;
 
 extern "C" {
 
-void Item_Tick_BananaTriple(struct ItemObject *self);
+void Item_Tick_BananaTriple(struct ItemObject *item);
 void Item_Tick_Onara(struct ItemObject *self);
 void Item_Tick_HighBeam(struct ItemObject *self);
-void Item_Tick_Bomb(struct ItemObject *self);
+void Item_Tick_Bomb(struct ItemObject *item);
 void Item_Tick_PakkunFlower(struct ItemObject *self);
 void Item_Tick_Egg(struct ItemObject *self);
-void Item_Tick_JigenBakudan(struct ItemObject *self);
-void Item_Tick_Pie(struct ItemObject *self);
-void Item_Tick_Block(struct ItemObject *self);
+void Item_Tick_JigenBakudan(struct ItemObject *item);
+void Item_Tick_Pie(struct ItemObject *item);
+void Item_Tick_Block(struct ItemObject *item);
 void Item_Tick_GabyouTriple(struct ItemObject *self);
 void Item_Tick_HandOver(struct ItemObject *self);
 void Item_Tick_HeartCompound(struct ItemObject *self);
@@ -74,17 +74,17 @@ void Item_Tick_Teresa(struct ItemObject *self);
 void Item_Tick_Klaxon(struct ItemObject *self);
 void Item_Tick_Harisenbon(struct ItemObject *self);
 void Item_Tick_Dossun(struct ItemObject *self);
-void Item_Tick_OnchiSpeaker(struct ItemObject *self);
+void Item_Tick_OnchiSpeaker(struct ItemObject *item);
 void Item_Tick_Shell(struct ItemObject *self);
 void Item_Tick_Enraku(struct ItemObject *self);
 void Item_Tick_KuppaShell(struct ItemObject *self);
 void Item_Tick_Conga(struct ItemObject *self);
 void Item_Tick_HonooNoMotoFlame(struct ItemObject *self);
-void Item_Tick_Tarai(struct ItemObject *self);
+void Item_Tick_Tarai(struct ItemObject *item);
 void Item_Tick_NebanebaOil(struct ItemObject *self);
 void Item_Tick_DokuKinoko(struct ItemObject *self);
-void Item_Tick_RakugakiPen(struct ItemObject *self);
-void Item_Tick_Taru(struct ItemObject *self);
+void Item_Tick_RakugakiPen(struct ItemObject *item);
+void Item_Tick_Taru(struct ItemObject *item);
 void Item_Tick_TornadoHold(struct ItemObject *self);
 void Item_Tick_Wanwan(struct ItemObject *self);
 

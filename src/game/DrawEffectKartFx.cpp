@@ -156,7 +156,7 @@ inline void KartFxState::ReleaseTrailGroup() {
 
 #include "game/types/math_fns.h"
 
-extern void KartFx_Shield_Update(DrawEffect *effect);
+extern void KartFx_Shield_Update(DrawEffect *self);
 
 
 #include "game/DrawEffectHitFx.h"
@@ -190,7 +190,7 @@ inline int DrawEffect::Expired(float decay) {
     return 0;
 }
 
-extern void KartFx_Cream_Update(DrawEffect *effect);
+extern void KartFx_Cream_Update(DrawEffect *self);
 
 static inline int Decay(float *value, float step) {
     *value -= step;
@@ -198,9 +198,9 @@ static inline int Decay(float *value, float step) {
     return 0;
 }
 
-extern void KartFx_KlaxonSpark_Update(DrawEffect *effect);
+extern void KartFx_KlaxonSpark_Update(DrawEffect *self);
 
-extern void KartFx_KlaxonNote_Update(DrawEffect *effect);
+extern void KartFx_KlaxonNote_Update(DrawEffect *self);
 
 static inline void GrowToLimit(float *value, float step, float limit) {
     float maximum = limit;
@@ -209,49 +209,49 @@ static inline void GrowToLimit(float *value, float step, float limit) {
     if (maximum < *value) *value = maximum;
 }
 
-extern void KartFx_KlaxonWaveSpark_Update(DrawEffect *effect);
+extern void KartFx_KlaxonWaveSpark_Update(DrawEffect *self);
 
-extern void KartFx_ElecSpark_Update(DrawEffect *effect);
+extern void KartFx_ElecSpark_Update(DrawEffect *self);
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
-extern void KartFx_Spin_Update(DrawEffect *effect);
+extern void KartFx_Spin_Update(DrawEffect *self);
 
-extern void KartFx_ElecAura_Update(DrawEffect *effect);
+extern void KartFx_ElecAura_Update(DrawEffect *self);
 
-extern void KartFx_Fire_Update(DrawEffect *effect);
+extern void KartFx_Fire_Update(DrawEffect *self);
 
-extern void KartFx_SmokePieceSpawner_Update(DrawEffect *effect);
+extern void KartFx_SmokePieceSpawner_Update(DrawEffect *self);
 
-extern void KartFx_TireCrash_Update(DrawEffect *effect);
+extern void KartFx_TireCrash_Update(DrawEffect *self);
 
-extern void KartFx_Star_Update(DrawEffect *effect);
+extern void KartFx_Star_Update(DrawEffect *self);
 
-extern void KartFx_KlaxonWave_Update(DrawEffect *effect);
+extern void KartFx_KlaxonWave_Update(DrawEffect *self);
 
-extern void KartFx_KlaxonNoteSpawner_Update(DrawEffect *effect);
+extern void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self);
 
-extern void KartFx_CreamSpawner_Update(DrawEffect *effect);
+extern void KartFx_CreamSpawner_Update(DrawEffect *self);
 
-extern void KartFx_KartTint_Update(DrawEffect *effect);
+extern void KartFx_KartTint_Update(DrawEffect *self);
 
-extern void KartFx_Curse_Update(DrawEffect *effect);
+extern void KartFx_Curse_Update(DrawEffect *self);
 
-extern void Effect_KakukakuSpawner_Update(DrawEffect *effect);
+extern void Effect_KakukakuSpawner_Update(DrawEffect *self);
 
-extern void Effect_CurseSmokeSpawner_Update(DrawEffect *effect);
+extern void Effect_CurseSmokeSpawner_Update(DrawEffect *self);
 
-extern void Effect_OilSplash_Update(DrawEffect *effect);
+extern void Effect_OilSplash_Update(DrawEffect *self);
 
-extern void Effect_GuruSwirl_Update(DrawEffect *effect);
+extern void Effect_GuruSwirl_Update(DrawEffect *self);
 
-extern void Effect_FreezeKart_Update(DrawEffect *effect);
+extern void Effect_FreezeKart_Update(DrawEffect *self);
 
-extern void Effect_ItemSeal_Update(DrawEffect *effect);
+extern void Effect_ItemSeal_Update(DrawEffect *self);
 
-extern void Effect_OnchiSound_Update(DrawEffect *effect);
+extern void Effect_OnchiSound_Update(DrawEffect *self);
 
-extern void Effect_SmokePieceSpawner_Update(DrawEffect *effect);
+extern void Effect_SmokePieceSpawner_Update(DrawEffect *self);
 
 typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
 
@@ -507,29 +507,29 @@ void Effect_OilSplash_Update(DrawEffect *self);
 void Effect_CurseSmoke_Update(DrawEffect *self);
 void Effect_CurseSmokeSpawner_Update(DrawEffect *self);
 void Effect_KakukakuSpawner_Update(DrawEffect *self);
-void KartFx_Curse_Update(DrawEffect *effect);
-void KartFx_KartTint_Update(DrawEffect *e);
-void KartFx_Cream_Update(DrawEffect *effect);
-void KartFx_CreamSpawner_Update(DrawEffect *effect);
-void KartFx_KlaxonSpark_Update(DrawEffect *effect);
-void KartFx_KlaxonNote_Update(DrawEffect *effect);
-void KartFx_KlaxonNoteSpawner_Update(DrawEffect *effect);
-void KartFx_KlaxonWaveSpark_Update(DrawEffect *effect);
-void KartFx_KlaxonWaveNote_Update(DrawEffect *effect);
-void KartFx_KlaxonWave_Update(DrawEffect *effect);
-void KartFx_Star_Update(DrawEffect *effect);
-void KartFx_TireCrash_Update(DrawEffect *effect);
-void KartFx_SmokePiece_Update(DrawEffect *effect);
-void KartFx_SmokePieceSpawner_Update(DrawEffect *effect);
-void KartFx_Fire_Update(DrawEffect *effect);
-void KartFx_ElecSpark_Update(DrawEffect *effect);
-void KartFx_ElecAura_Update(DrawEffect *effect);
-void KartFx_Spin_Update(DrawEffect *effect);
+void KartFx_Curse_Update(DrawEffect *self);
+void KartFx_KartTint_Update(DrawEffect *self);
+void KartFx_Cream_Update(DrawEffect *self);
+void KartFx_CreamSpawner_Update(DrawEffect *self);
+void KartFx_KlaxonSpark_Update(DrawEffect *self);
+void KartFx_KlaxonNote_Update(DrawEffect *self);
+void KartFx_KlaxonNoteSpawner_Update(DrawEffect *self);
+void KartFx_KlaxonWaveSpark_Update(DrawEffect *self);
+void KartFx_KlaxonWaveNote_Update(DrawEffect *self);
+void KartFx_KlaxonWave_Update(DrawEffect *self);
+void KartFx_Star_Update(DrawEffect *self);
+void KartFx_TireCrash_Update(DrawEffect *self);
+void KartFx_SmokePiece_Update(DrawEffect *self);
+void KartFx_SmokePieceSpawner_Update(DrawEffect *self);
+void KartFx_Fire_Update(DrawEffect *self);
+void KartFx_ElecSpark_Update(DrawEffect *self);
+void KartFx_ElecAura_Update(DrawEffect *self);
+void KartFx_Spin_Update(DrawEffect *self);
 void KartFx_DispatchByBusFlags(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active);
-void KartFx_DashLine_Update(DrawEffect *effect);
-void KartFx_Swing_Update(DrawEffect *effect);
-void KartFx_Shield_Update(DrawEffect *e);
-void KartFx_DriftBlur_Update(DrawEffect *effect);
+void KartFx_DashLine_Update(DrawEffect *self);
+void KartFx_Swing_Update(DrawEffect *self);
+void KartFx_Shield_Update(DrawEffect *self);
+void KartFx_DriftBlur_Update(DrawEffect *self);
 void KartFx_DriftGlow_Update(DrawEffect *self);
 void KartFx_DriftSpark_Update(DrawEffect *self);
 void KartFx_GrassBehind_Update(DrawEffect *self);

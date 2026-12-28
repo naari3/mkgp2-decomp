@@ -26,13 +26,13 @@
 #include "game/types/SpriteSlot.h"
 
 /* These four and the five callbacks below are defined further down. */
-extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect);
+extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *self);
 
-extern void Effect_ExplosionRing_Update(DrawEffect *effect);
+extern void Effect_ExplosionRing_Update(DrawEffect *self);
 
-extern void Effect_ExplosionDrops_Update(DrawEffect *effect);
+extern void Effect_ExplosionDrops_Update(DrawEffect *self);
 
-extern void Effect_TipFire_Update(DrawEffect *effect);
+extern void Effect_TipFire_Update(DrawEffect *self);
 
 /* per child: three times, three scales, three alphas */
 float g_kartJointStageParams[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };

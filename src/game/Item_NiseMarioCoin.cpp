@@ -31,7 +31,7 @@
  * kart hit, a kart-held drop or when its hit-registry lifetime expires. The
  * hit call's last parameter is a bool, so the int ternary argument is
  * normalised (neg/or/srwi) at the call. */
-extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
+extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w);
 
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub);
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub);

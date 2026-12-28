@@ -24,8 +24,8 @@ inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
 }
 
 /* Defined below. */
-void Effect_SparkPlain_Update(DrawEffect *effect);
-void Effect_StarBurst_Update(DrawEffect *effect);
+void Effect_SparkPlain_Update(DrawEffect *self);
+void Effect_StarBurst_Update(DrawEffect *self);
 
 /* A trail of sixteen glows that follow one another: by variant
  * maruboke_g.dat (0x8A), eff_tip_aura_w.dat (0x89), spark_mario.dat (0x57)

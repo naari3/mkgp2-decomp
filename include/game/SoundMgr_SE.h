@@ -12,7 +12,7 @@ extern "C" {
 int SoundMgr_FindFreeSEChannel(unsigned int id);
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
 void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel);
-void SoundMgr_StopSE_OrSpecial(unsigned int id, int ch);
+void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel);
 
 }
 

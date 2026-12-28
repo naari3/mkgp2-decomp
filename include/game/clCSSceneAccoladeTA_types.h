@@ -100,8 +100,8 @@ extern "C" {
 extern TaRun g_taRaceRecord;
 
 int TaRecord_GetLastInsertedRank(void);
-float TaRecord_GetTime_Current(int idx);
-struct TaEntry *TaRecord_GetEntry_Current(int rank);
+float TaRecord_GetTime_Current(int index);
+struct TaEntry *TaRecord_GetEntry_Current(int index);
 unsigned char has_title_changed();
 }
 

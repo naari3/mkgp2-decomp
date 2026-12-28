@@ -9,7 +9,7 @@
 #include "game/types/ItemObject.h"
 
 extern "C" {
-void ItemObject_FreeToPool(struct ItemObject *self);
+void ItemObject_FreeToPool(struct ItemObject *item);
 }
 
 static inline void Item_Finish(ItemObject *item)
