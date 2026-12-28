@@ -245,7 +245,8 @@ extern "C" void Occluder_FreeAll()
 /* Moves an occluder quad into view space for this frame: its nearest z
  * (zmax) and five planes, its own and one through the eye and each edge,
  * oriented by the sign of its own plane's d. 1 when the corners had to be
- * taken in reverse order for that, else 0. */
+ * taken in reverse order for that, else 0; Cull_BeginFrame uses only the
+ * occluders that give 1. */
 extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
 {
     Vec v0;
@@ -320,6 +321,8 @@ static inline unsigned char SphereInViewFrustum(Vec *p, Vec *v, float r) {
     return 1;
 }
 
+/* This frame's view matrix and frustum, and the list of occluders in view
+ * that can hide something (g_activeOccluders). */
 extern "C" void Cull_BeginFrame(float (*m)[4], CameraFrustum *frustum)
 {
     Occluder *o;
