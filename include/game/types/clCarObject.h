@@ -24,7 +24,7 @@ struct ItemSecondaryLane;
 struct clWarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
-struct ObstacleHitEvent;
+struct ItemObject;
 
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
@@ -122,7 +122,7 @@ public:
     void ShakeWheel();
     void StartDrift();
     void EndDrift();
-    int HandleObstacleHit(ObstacleHitEvent *evt);
+    int HandleObstacleHit(ItemObject *evt);
     void GetVelocity(Vec *out);
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here

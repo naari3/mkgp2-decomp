@@ -106,11 +106,11 @@ struct ItemStateBlock {
     int curItemId;              /* 0x8 */
     int activeId;               /* 0xc */
     int activeFlag;             /* 0x10 */
-    int TryStart(int itemId, void *source);
-    int TryStartByCategory(int itemId, void *source);
-    void Explosion(int idx, const void *source);
-    void Trap(int idx, void *source);
-    void Projectile(int idx, void *source);
+    int TryStart(int itemId, ItemObject *source);
+    int TryStartByCategory(int itemId, ItemObject *source);
+    void Explosion(int idx, const ItemObject *source);
+    void Trap(int idx, ItemObject *source);
+    void Projectile(int idx, ItemObject *source);
     inline void ClearActive();
     inline int GetCurItemId() const;
     inline void CancelCurItem();
@@ -183,7 +183,7 @@ struct ItemEffectLane {
     int itemId;                        /* +0x00 (table+0x28) */
     int timer;                         /* +0x04: frames left */
     const struct ItemEffectDesc *desc; /* +0x08 */
-    void *itemObj;                     /* +0x0c: the item object that caused it, or 0 */
+    ItemObject *itemObj;                     /* +0x0c: the item object that caused it, or 0 */
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
     inline void Clear(clCarObject *owner, struct clEffectSteering *steering, struct clEffectSpeed *speed);
@@ -208,12 +208,12 @@ struct ItemEffectTable {
     float squashPhase;                 /* 0x20: flag 1<<44: 0..1 over 120 frames, squashes the kart model */
     float landingSeTimer;              /* 0x24: flag 1<<49: seconds since the last landing boost SE */
     ItemEffectLane lanes[2];           /* 0x28 */
-    int Apply(int itemId, void *itemObj, int duration);
-    int SelectAndDispatch(int itemId, void *itemObj, int duration);
-    int OnHit(const struct ItemEffectDesc *desc, int itemId, void *itemObj, int duration);
+    int Apply(int itemId, ItemObject *itemObj, int duration);
+    int SelectAndDispatch(int itemId, ItemObject *itemObj, int duration);
+    int OnHit(const struct ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration);
     void TickLanes();
     void TickStatus();
-    int ApplyTableEffect(int itemId, void *itemObj, int duration);
+    int ApplyTableEffect(int itemId, ItemObject *itemObj, int duration);
     inline void Clear();
     inline ItemEffectTable(clCarObject *o);
 };
@@ -238,7 +238,7 @@ struct ItemEffectDesc;
 /* per-desc apply hook at +0x50, invoked indirectly by ItemEffect_Dispatch
  * (isPrimary=1) and TickLanes__15ItemEffectTableFv (isPrimary=0) */
 typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
-                                  void *effectState, void *speedEffect, void *itemObj,
+                                  void *effectState, void *speedEffect, ItemObject *itemObj,
                                   unsigned char kind, int isPrimary);
 
 /* ItemEffectDesc::steerKind: the clEffectSteering::InitFor* call a lane makes. */
@@ -289,20 +289,6 @@ struct ItemEffectDesc {
     char pad_0x54[0x10];
 };
 
-/* obstacle hit event, copied by value (0x1EC bytes) before dispatch: an
- * ItemObject. Copying an ItemObject itself goes member by member (its
- * arrays through __copy), where the target copies one 0x1EC-byte block,
- * hence this view (checked 12-27, lane 1). */
-struct ObstacleHitEvent {
-    union { /* one block, so that C++ copies it as a whole */
-        char raw[0x1ec];
-        struct {
-            char pad_0x0[0x8];
-            int kind;                  /* 0x8: ItemObject::kind */
-        } head;
-    };
-};
-
 /* trap effect table entry (stride 0x18, sTrapItems) */
 struct TrapFxEntry {
     int id;               /* 0x0 */
@@ -342,10 +328,10 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 extern "C" {
 struct clCarObject;
 /* defined further down in this unit */
-void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct clEffectSteering *effectState, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
-int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, void *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, void *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, void *itemObj, unsigned char kind, unsigned char isPrimary);
+void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct clEffectSteering *effectState, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity);
+int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 
 /* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
  * file-local, so functions that touch two or more of them address them off
@@ -2330,10 +2316,9 @@ void clCarObject::PlayItemDecidedVoice() { /* 0x8004B118 size:0x28 */
 }
 
 int clCarObject::HandleObstacleHit(
-    ObstacleHitEvent *evt) { /* 0x8004AE28 size:0x2F0 */
+    ItemObject *evt) { /* 0x8004AE28 size:0x2F0 */
     ItemEffectBus *bus;
     int eventMode;
-    ObstacleHitEvent copy;
     int id;
 
     if (this->autoRun->HasZone() == 1) {
@@ -2345,10 +2330,10 @@ int clCarObject::HandleObstacleHit(
     if ((unsigned char)(this->effectTable->hitGuardFrames > 0) == 1) {
         return 0;
     }
-    copy = *evt;
-    if (evt->head.kind == ITEM_BANANA) {
+    ItemObject copy = *evt;
+    if (evt->kind == ITEM_BANANA) {
         id = ITEM_BANANA;
-    } else if (evt->head.kind == ITEM_DENGEKI_STICK) {
+    } else if (evt->kind == ITEM_DENGEKI_STICK) {
         id = 0x11c;
     } else {
         return 0;

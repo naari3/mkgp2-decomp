@@ -14653,3 +14653,8 @@ Still open with this, best plain form so far:
   name: `tools/helpers/missing_names.sh` lists such functions after a build.
   A `void *` parameter of a method was in nearly every case (about 25 on
   12-28) the type the body cast it to, with an identical object.
+- A struct with member functions is copied differently by the two ways of
+  writing it: `T copy; copy = *p;` goes member by member (arrays through
+  `__copy`), `T copy = *p;` is one block copy. HandleObstacleHit's 0x1EC-byte
+  "event" with a `char raw[]` union was simply an ItemObject initialized that
+  way, after the early returns.

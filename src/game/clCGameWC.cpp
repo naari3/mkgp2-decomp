@@ -312,7 +312,7 @@ int clCGameWC::Update() {
             info.position.z = cur.z;
             info.kind = ITEM_BANANA;
             car->HandleObstacleHit(
-                (ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
+                &info);
         }
     }
     if (finished == 0) {

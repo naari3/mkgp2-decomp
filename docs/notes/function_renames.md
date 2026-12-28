@@ -4934,3 +4934,13 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 - 2026-12-28: `SetColorRGBA__10clNormal3DFPvffff` is now `SetColorRGBA__10clNormal3DFP8HSD_JObjffff` (0x80031408).
 - 2026-12-28: `SetColorAlphaOnly__10clNormal3DFfPv` is now `SetColorAlphaOnly__10clNormal3DFfP8HSD_JObj` (0x80031488).
 - 2026-12-28: `__ct__10clModelMgrFPv` is now `__ct__10clModelMgrFP10clNormal3D` (0x8017B1C0).
+- 2026-12-28: `HandleObstacleHit__11clCarObjectFP16ObstacleHitEvent` is now `HandleObstacleHit__11clCarObjectFP10ItemObject` (0x8004AE28).
+- 2026-12-28: `Apply__15ItemEffectTableFiPvi` is now `Apply__15ItemEffectTableFiP10ItemObjecti` (0x80050010).
+- 2026-12-28: `SelectAndDispatch__15ItemEffectTableFiPvi` is now `SelectAndDispatch__15ItemEffectTableFiP10ItemObjecti` (0x80050030).
+- 2026-12-28: `ApplyTableEffect__15ItemEffectTableFiPvi` is now `ApplyTableEffect__15ItemEffectTableFiP10ItemObjecti` (0x800501B0).
+- 2026-12-28: `OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi` is now `OnHit__15ItemEffectTableFPC14ItemEffectDesciP10ItemObjecti` (0x800502F0).
+- 2026-12-28: `TryStart__14ItemStateBlockFiPv` is now `TryStart__14ItemStateBlockFiP10ItemObject` (0x800512E4).
+- 2026-12-28: `TryStartByCategory__14ItemStateBlockFiPv` is now `TryStartByCategory__14ItemStateBlockFiP10ItemObject` (0x80051304).
+- 2026-12-28: `Explosion__14ItemStateBlockFiPCv` is now `Explosion__14ItemStateBlockFiPC10ItemObject` (0x80051648).
+- 2026-12-28: `Trap__14ItemStateBlockFiPv` is now `Trap__14ItemStateBlockFiP10ItemObject` (0x80051834).
+- 2026-12-28: `Projectile__14ItemStateBlockFiPv` is now `Projectile__14ItemStateBlockFiP10ItemObject` (0x80051A70).
