@@ -2876,3 +2876,4 @@ g_adjustPatternRes
 DefaultOutputCfg
 g_amUartTxChunk
 FaceEffect_rodata_803DB4B8
+kNamCamBlankName

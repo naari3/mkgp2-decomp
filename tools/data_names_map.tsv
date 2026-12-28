@@ -8326,3 +8326,4 @@ g_renderTargetLightDesc	g_previewLightAmbientDesc
 g_raceRenderTarget	g_raceLight
 resourceIds	g_adjustPatternRes
 lbl_803DB4B8	FaceEffect_rodata_803DB4B8
+lbl_806DA5AC	kNamCamBlankName

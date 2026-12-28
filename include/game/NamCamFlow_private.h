@@ -7,7 +7,9 @@
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
 #include <dolphin/gx/GXStruct.h>
-extern "C" const float lbl_806DA59C, lbl_806DA5C4, lbl_806DA5C8;
+extern "C" const float lbl_806DA59C; /* 0.0f */
+extern "C" const float lbl_806DA5C4; /* 0.25f */
+extern "C" const float lbl_806DA5C8; /* 1.1f */
 extern "C" unsigned char PreloadResource(int id);
 
 /* Private views of the camera capture flow, inferred from target accesses. */
@@ -103,22 +105,29 @@ void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_DrawAllLayersThunk2();
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, TextManager *, int);
-extern const float lbl_806DA588, lbl_806DA590, lbl_806DA594;
-extern const float lbl_806DA5C8, lbl_806DA5D8, lbl_806DA5DC;
+extern const float lbl_806DA588; /* 320.0f */
+extern const float lbl_806DA590; /* 1.0f */
+extern const float lbl_806DA594; /* 160.0f */
+extern const float lbl_806DA5C8; /* 1.1f */
+extern const float lbl_806DA5D8; /* 0.85f */
+extern const float lbl_806DA5DC; /* 1.5f */
 extern const int g_namCamSkipTime;
 int GetDisplayBufferIndex(void);
 struct PcbSyncSnapshot;
 struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 #include "game/clGame.h"
-extern const float lbl_806DA598, lbl_806DA5A8;
-extern const float lbl_806DA578[2];
+extern const float lbl_806DA598; /* 144.0f */
+extern const float lbl_806DA5A8; /* 0.75f */
+extern const float lbl_806DA578[2]; /* {139, 150} */
 #include "game/types/clInputInterface.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 void UiSE_TimeVoice(int);
 void UiSE_NamCamDone();
-extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
+extern const float lbl_806DA5CC; /* 108.0f */
+extern const float lbl_806DA5D0; /* 180.0f */
+extern const float lbl_806DA5D4; /* 532.0f */
 extern const int g_namCamReviewTime;
 int ReleaseResource(int id);
 void CardName_ReleaseTexture();
@@ -127,8 +136,9 @@ unsigned char CameraAvailable_Get();
 unsigned char CameraOff_Get();
 void SetSyncTarget(int);
 unsigned char Sci2Card_IsCardInReader();
-extern const char lbl_806DA5AC[4];
-extern const float lbl_806DA570[2], lbl_806DA5B0;
+extern const char kNamCamBlankName[4]; /* "\x81\x40", a full-width space in Shift-JIS: the name shown without a card */
+extern const float lbl_806DA570[2]; /* {100, 98} */
+extern const float lbl_806DA5B0; /* 1.25f */
 extern const int g_namCamMenuTimeShort, g_namCamMenuTime;
 extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */
 }

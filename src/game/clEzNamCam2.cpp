@@ -185,7 +185,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     text->font = 1;
     text->SetPos(lbl_806DA570[0], lbl_806DA570[1]);
     if (Sci2Card_IsCardInReader()) text->SetTextureW(g_playerData.name);
-    else text->SetTexture(lbl_806DA5AC);
+    else text->SetTexture(kNamCamBlankName);
     text[1].color = 0xFFFFFFBF;
     (text + 1)->SetScale(lbl_806DA5B0, lbl_806DA5B0);
     text[2].color = 0xFFFFFFBF;

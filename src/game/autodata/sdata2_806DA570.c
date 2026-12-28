@@ -64,7 +64,7 @@ const float lbl_806DA598 = 144.0f;
 const float lbl_806DA59C = 0.0f;
 const double lbl_806DA5A0 = 4503601774854144.0;
 const float lbl_806DA5A8 = 0.75f;
-const char lbl_806DA5AC[4] = {
+const char kNamCamBlankName[4] = {
     -127, 64, 0, 0
 };
 const float lbl_806DA5B0 = 1.25f;
