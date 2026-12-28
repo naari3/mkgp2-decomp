@@ -559,6 +559,8 @@ void NokoNoko_UpdateAll(void) {
 #include "game/ServiceButtonPrivate.h"
 #include "game/types/operator_new.h"
 
+/* Frees every NokoNoko and the four models when enabled, then clears the
+ * state and seeds the random table index from the clock (seconds mod 64). */
 void NokoNoko_Shutdown(void) {
     int i;
     unsigned int t;
