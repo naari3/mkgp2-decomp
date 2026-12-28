@@ -343,7 +343,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
 
 /* Apply a hit item's effect to its target kart by the collision result:
  * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block
- * by ITEMFX_SHIELD also plays the shield SE); ITEMCOLL_HIT knocks the
+ * by ITEMFX_SHIELD also plays SE 0xD4); ITEMCOLL_HIT knocks the
  * target down, plays the owner's hit SE and logs the hit (clRankLog). */
 extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int collision)
 {
