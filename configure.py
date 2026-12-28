@@ -601,7 +601,7 @@ config.libs = [
             Object(Matching, "game/HeartCompoundItem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/clMiyoshiCardCreate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             MslObject(Matching, "game/clCGamePC.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on", *cflags_msl_cpp]),
-            Object(Matching, "game/Sci2Card_ReceiptTables.cpp"),
+            Object(Matching, "game/Sci2Card_CardFaceTables.cpp"),
             Object(Matching, "game/NebanebaOilItem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on"]),
             Object(Matching, "game/DokuKinokoItem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/WanwanItem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),

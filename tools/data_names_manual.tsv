@@ -23,8 +23,8 @@ lbl_806D121C	g_cardCmdResult	result of the last Sci2Card_SendCmd*
 lbl_806CF0D8	g_cardRwSubState	returned by CardRW_GetSubState / card_rw_get_substate
 lbl_806D1226	g_cardDispenserEmpty	Sci2Card_SetDispenserEmpty / Sci2Card_IsDispenserEmpty
 lbl_806D122C	g_cardSaveStartTick	OSGetTick() at the start of a card save
-lbl_806D1218	g_cardReceiptLine	receipt line being printed
-lbl_806CF0EC	g_cardReceiptMode	receipt layout selected by Sci2Card_PrintReceipt_StartFlow
+lbl_806D1218	g_cardFaceLine	card-face line being printed
+lbl_806CF0EC	g_cardFaceMode	card-face part selected by Sci2Card_PrintCardFace_StartFlow
 lbl_806D1140	g_dvdLastReadPage	last DVD offset >> 10 (DVDLoad_WaitIfSamePage)
 lbl_806D1144	g_dvdLastReadTick	OSGetTick() of the last DVD read
 lbl_806D1148	g_dvdLastReadSec	DVDLoad_GetLastReadSec
@@ -161,4 +161,4 @@ g_monitorTestItems	g_ioTestItems	the I/O TEST menu (renamed first)
 g_lampTestItems	g_monitorTestItems	the MONITOR TEST menu
 g_cabinetSettingItems	g_cardCostItems	the CARD COST SETTING menu
 g_clockSettingItems	g_closeSettingItems	the CLOSE SETTING menu
-g_receiptErrorSource	g_receiptPartAtSave	the receipt part (enum ReceiptPart) still to print when the card is saved
+g_receiptErrorSource	g_cardFacePartAtSave	the card-face part (enum CardFacePart) still to print when the card is saved

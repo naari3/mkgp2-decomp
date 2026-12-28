@@ -4,12 +4,11 @@
  * inserted card, reading, dispensing a new card, cleaning, eject, font
  * transfer), the write and print state machines, the save after a race, the
  * prints of the results and the name after it, and the text printed on the
- * card face (the "receipt" of the names here: name, title, mileage, wins,
- * ranks and records). All of it works on one set of globals through the
- * reader link Sci2Card.
+ * card face (name, title, mileage, wins, ranks and records). All of it works
+ * on one set of globals through the reader link Sci2Card.
  *
  * One file in the original: the callers carry whole copies of functions that
- * stand elsewhere in this range (Sci2Card_PrintReceipt_StartFlow, PollState,
+ * stand elsewhere in this range (Sci2Card_PrintCardFace_StartFlow, PollState,
  * card_send_cancel_cmd_init ...), which -inline deferred,auto makes from plain
  * calls. The functions are written last address first, because deferred
  * inlining emits them in reverse. The file name is a guess.
@@ -40,7 +39,7 @@ extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/Sci2Card.h"
 #include "game/Backup.h"
-#include "game/Sci2Card_ReceiptTables.h"
+#include "game/Sci2Card_CardFaceTables.h"
 #include "game/GameIds.h"
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 #include "game/types/teSingleton.h"
@@ -49,20 +48,20 @@ class clRankLog;
 #include "game/RankLog.h"
 #include "game/PlayerDataCard.h"
 #include "game/ItemAlias.h"
-int Sci2Card_BuildScoreReceiptLine(int line);
-int Sci2Card_BuildTestReceiptLine(int line);
-char *Sci2Card_BuildItemGetReceiptLine(void);
+int Sci2Card_BuildScoreCardFaceLine(int line);
+int Sci2Card_BuildTestCardFaceLine(int line);
+char *Sci2Card_BuildItemGetCardFaceLine(void);
 void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
 unsigned char CardSave_Tick_CaptureAndStart(void);
 unsigned char CardSave_Tick_PollDispenseResult(void);
 
-/* The score receipt layout: one format string and its printer line per row. */
-typedef struct ScoreReceiptFormat {
+/* The card face layout: one format string and its printer line per row. */
+typedef struct ScoreCardFaceFormat {
     const char *format;
     unsigned char line;
     unsigned char reserved[3];
-} ScoreReceiptFormat;
-static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
+} ScoreCardFaceFormat;
+static const ScoreCardFaceFormat sScoreCardFaceFormats[10] = {
     { "  \x11%-11s\x14", 0 },
     { "             %s %s", 0 },
     { "                    %s", 0 },
@@ -74,9 +73,9 @@ static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { " %4s%2s%2s%2s%2s", 7 },
     { " %s", 9 }
 };
-/* The two titles of g_receiptRetryTitle. */
+/* The two titles of g_cardFaceRetryTitle. */
 /* element type read off the values (all small integers), not from code */
-static const int sReceiptClassedItems[67] = {
+static const int sCardFaceClassedItems[67] = {
     60, 60, 61, 62, 70, 75, 80, 85,
     90, 95, 100, 101, 106, 63, 64, 71,
     76, 81, 86, 91, 96, 102, 102, 107,
@@ -87,26 +86,26 @@ static const int sReceiptClassedItems[67] = {
     110, 111, 112, 113, 114, 115, 116, 117,
     118, 119, 120
 };
-/* Items the receipt lists apart (ItemId; 0x35 and 0x36 have no name). */
-static const unsigned int sReceiptSpecialItems[12] = {
+/* Items the card face lists apart (ItemId; 0x35 and 0x36 have no name). */
+static const unsigned int sCardFaceSpecialItems[12] = {
     ITEM_JIGEN_BAKUDAN_SMALL, ITEM_HANDLE_KIN, ITEM_GOLD_BANANA, ITEM_JIGEN_BAKUDAN_BIG,
     ITEM_MEMAI_KIN, ITEM_BANANA, ITEM_JUMBO_BANANA, 0x35,
     0x36, ITEM_TARAI, ITEM_TARU, ITEM_GOROGOR_TAMAGO
 };
 /* .sdata 0x806CF0D0..0x806CF100: the card command settings, in this order. */
 int g_cardCmdSubStep = CARDCMD_DONE;
-unsigned char g_receiptSkipHeader = 1;
+unsigned char g_cardFaceSkipHeader = 1;
 int g_cardRwSubState = CARDRWSUB_EJECTING;
 int g_namePrintStep = -1;
 int g_resultsPrintStep = -1;
 int g_cardCmdRetriesLeft = 2;
-int g_receiptPartAtSave = RECEIPT_FULL;
-int g_cardReceiptMode = RECEIPT_FULL;
-const char *g_receiptRetryTitle[2] = { "使用済", "[used]" };
+int g_cardFacePartAtSave = CARDFACE_FULL;
+int g_cardFaceMode = CARDFACE_FULL;
+const char *g_cardFaceRetryTitle[2] = { "使用済", "[used]" };
 int g_cardEjectRetriesLeft[2] = { 5, 0 };
-/* ItemGet receipt tables (.data 0x803FFDF0): before the first function, so they precede the switch tables, and after the
+/* ItemGet card-face tables (.data 0x803FFDF0): before the first function, so they precede the switch tables, and after the
  * retry title, whose strings come first in .sdata2. */
-extern const char *g_receiptDigitGlyphs[10] = {
+extern const char *g_cardFaceDigitGlyphs[10] = {
 "０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
 };
 static const char *sItemGetLinesJa[8] = {
@@ -119,7 +118,7 @@ static const char *sItemGetLinesEn[8] = {
  * 0x806D1210 to 0x806D1258 in this order. */
 int g_cardPrintErrorCode;
 int g_cardUnpackStatus;
-int g_cardReceiptLine;
+int g_cardFaceLine;
 unsigned char g_cardCmdResult;
 int g_cardCmdStep;
 unsigned char g_cardInReader;
@@ -129,15 +128,15 @@ unsigned char g_cardEjected;
 unsigned char g_resultsPrintPending;
 unsigned char g_namePrintPending;
 unsigned char g_cardCmdBusy;
-unsigned char g_cardReceiptTestPrint;
+unsigned char g_cardFaceTestPrint;
 Stopwatch g_cardSaveStartTick;
 unsigned char g_cardTrackBuf[0x48];
-char g_receiptNumberText[7];
+char g_cardFaceNumberText[7];
 unsigned char g_cardInsertWaiting; /* the take-in command was answered with no card yet: the reader still waits, so the next try only asks for its reply again */
 unsigned char g_cardInsertBusy;
-int g_receiptHighlightLine;
+int g_cardFaceHighlightLine;
 int g_printFontPage;
-char g_itemGetReceiptText[64];
+char g_itemGetCardFaceText[64];
 Stopwatch g_cardFontTransferStartTick;
 unsigned char g_cardSaveRestock; /* the save sent its second dispense command, after the new card was in; its failure only marks the dispenser empty */
 int g_cardSaveStep;
@@ -162,7 +161,7 @@ static inline void Command_Finish(int result)
 {
     g_cardCmdBusy = 0;
     g_cardPrintErrorCode = result;
-    g_cardReceiptTestPrint = 0;
+    g_cardFaceTestPrint = 0;
 }
 
 /* Remembers across a power cycle that the dispenser is out of new cards
@@ -216,48 +215,48 @@ static inline void Sci2Card_SetFailCode(void)
     }
 }
 
-/* Is this line past the part of the receipt being printed? */
-static inline unsigned char Receipt_IsDone(int line)
+/* Is this line past the part of the card face being printed? */
+static inline unsigned char CardFace_IsDone(int line)
 {
     unsigned char done = 0;
-    if (line >= 9 && g_cardReceiptMode == RECEIPT_BODY) {
+    if (line >= 9 && g_cardFaceMode == CARDFACE_BODY) {
         done = 1;
     } else if (line >= 10) {
         done = 1;
-    } else if (line >= 2 && g_cardReceiptMode == RECEIPT_HEADER) {
+    } else if (line >= 2 && g_cardFaceMode == CARDFACE_HEADER) {
         done = 1;
     }
     return done;
 }
 
-/* Sends the next receipt line: the player's, or the test print's. */
-static inline void Receipt_BuildLine(int line)
+/* Sends the next card-face line: the player's, or the test print's. */
+static inline void CardFace_BuildLine(int line)
 {
     int next;
-    if (g_cardReceiptTestPrint == 0) {
-        next = Sci2Card_BuildScoreReceiptLine(line);
+    if (g_cardFaceTestPrint == 0) {
+        next = Sci2Card_BuildScoreCardFaceLine(line);
     } else {
-        next = Sci2Card_BuildTestReceiptLine(line);
+        next = Sci2Card_BuildTestCardFaceLine(line);
     }
-    g_cardReceiptLine = next;
+    g_cardFaceLine = next;
 }
 
 /* Sends the next line, or ends the job (1) after the last one. */
-static inline unsigned char Receipt_Advance(void)
+static inline unsigned char CardFace_Advance(void)
 {
-    int line = g_cardReceiptLine;
-    if (Receipt_IsDone(line) == 1) {
+    int line = g_cardFaceLine;
+    if (CardFace_IsDone(line) == 1) {
         Command_Finish(CARDRW_OK);
         return 1;
     }
-    Receipt_BuildLine(line);
+    CardFace_BuildLine(line);
     return 0;
 }
 
 static inline const char *Retry_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
-static inline const char *Retry_Text(int i) { return Sci2Card_GetReceiptStringEntry(i); }
+static inline const char *Retry_Text(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
 
-static inline struct clRankLog *Receipt_TitleTracker(void)
+static inline struct clRankLog *CardFace_TitleTracker(void)
 {
     struct clRankLog *tracker = teSingleton<clRankLog>::ms_instance;
     if (tracker == 0) return 0;
@@ -265,28 +264,28 @@ static inline struct clRankLog *Receipt_TitleTracker(void)
 }
 
 /* The printer glyph of one cup round: blank until it is cleared. */
-static inline const char *Receipt_RankText(unsigned char flag, unsigned char mode, int rank)
+static inline const char *CardFace_RankText(unsigned char flag, unsigned char mode, int rank)
 {
     int offset = 8;
     if (mode == 0) offset = 0;
     if (flag == 0) return "    ";
-    return Sci2Card_GetReceiptStringEntry(offset + rank);
+    return Sci2Card_GetCardFaceStringEntry(offset + rank);
 }
 
 /* A count of at most 999 in the printer's wide digits. */
-static inline char *Receipt_Digits(int wins)
+static inline char *CardFace_Digits(int wins)
 {
     char number[4];
     int i;
-    memset(g_receiptNumberText, 0, 7);
+    memset(g_cardFaceNumberText, 0, 7);
     sprintf(number, "%3d", wins > 999 ? 999 : wins);
     for (i = 0; i < 3; i++) {
         if (number[i] != ' ')
-            strcat(g_receiptNumberText, g_receiptDigitGlyphs[number[i] - '0']);
+            strcat(g_cardFaceNumberText, g_cardFaceDigitGlyphs[number[i] - '0']);
         else
-            strcat(g_receiptNumberText, "  ");
+            strcat(g_cardFaceNumberText, "  ");
     }
-    return g_receiptNumberText;
+    return g_cardFaceNumberText;
 }
 
 static inline void CardSM_GetPrintStatus(void)
@@ -309,7 +308,7 @@ static inline void CardSM_SaveWrittenPlayer(BackupData *backup, PlayerData *play
 }
 
 /* Counts the prints since the last printer cleaning. */
-static inline void CardSM_CountReceipt(void)
+static inline void CardSM_CountPrint(void)
 {
     BackupData *backup = &g_backupData;
     ++backup->card.printCount;
@@ -357,24 +356,24 @@ static inline unsigned char CardInsert_Begin(void)
     return 1;
 }
 
-/* Which receipt line an item belongs to (-1: none). */
-static inline int Receipt_ItemClass(int item)
+/* Which card-face line an item belongs to (-1: none). */
+static inline int CardFace_ItemClass(int item)
 {
     signed char alias;
     int source = ItemAlias_DestToSource(item, &alias);
     int i;
     for (i = 0; i < 67; i++) {
-        if (source == sReceiptClassedItems[i]) return alias;
+        if (source == sCardFaceClassedItems[i]) return alias;
     }
     if (alias == 1) return 2;
     return -1;
 }
 
-static inline unsigned char Receipt_IsSpecialItem(int item)
+static inline unsigned char CardFace_IsSpecialItem(int item)
 {
     int i;
     for (i = 0; i < 12; i++) {
-        if (item == (int)sReceiptSpecialItems[i]) return 1;
+        if (item == (int)sCardFaceSpecialItems[i]) return 1;
     }
     return 0;
 }
@@ -411,8 +410,8 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
     }
 }
 
-/* The receipt line with the item count. */
-char *Sci2Card_BuildItemGetReceiptLine(void)
+/* The card-face line with the item count. */
+char *Sci2Card_BuildItemGetCardFaceLine(void)
 {
     int count;
     unsigned char extra;
@@ -436,61 +435,61 @@ char *Sci2Card_BuildItemGetReceiptLine(void)
     special = 0;
     remaining = player->GetItemTotal() - count;
     if (player->lastGetItem != PLAYERDATA_NO_LAST_ITEM) {
-        int itemClass = Receipt_ItemClass(g_playerData.lastGetItem);
+        int itemClass = CardFace_ItemClass(g_playerData.lastGetItem);
         if (itemClass >= 0 && itemClass <= 1) ordinary = 1;
-        if (Receipt_IsSpecialItem(player->lastGetItem) == 1) special = 1;
+        if (CardFace_IsSpecialItem(player->lastGetItem) == 1) special = 1;
     }
-    memset(g_itemGetReceiptText, 0, 64);
+    memset(g_itemGetCardFaceText, 0, 64);
     if (count / 100 == 0)
         hundreds = "";
     else
-        hundreds = g_receiptDigitGlyphs[count / 100];
+        hundreds = g_cardFaceDigitGlyphs[count / 100];
     if (count < 10)
         tens = "  ";
     else
-        tens = g_receiptDigitGlyphs[(count / 10) % 10];
+        tens = g_cardFaceDigitGlyphs[(count / 10) % 10];
     if (count <= 0)
         ones = "  ";
     else
-        ones = g_receiptDigitGlyphs[count % 10];
+        ones = g_cardFaceDigitGlyphs[count % 10];
     if (g_playerData.playsLeft >= 49 && extra == 1) {
         if (isEnglishVersion() == 0) {
-            sprintf(g_itemGetReceiptText, sItemGetLinesJa[2], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesJa[2], hundreds, tens, ones);
         } else {
-            sprintf(g_itemGetReceiptText, sItemGetLinesEn[2], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesEn[2], hundreds, tens, ones);
         }
     } else if (g_playerData.playsLeft >= 49 && count == 14) {
         if (isEnglishVersion() == 0) {
-            sprintf(g_itemGetReceiptText, sItemGetLinesJa[1], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesJa[1], hundreds, tens, ones);
         } else {
-            sprintf(g_itemGetReceiptText, sItemGetLinesEn[1], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesEn[1], hundreds, tens, ones);
         }
     } else if (ordinary == 1) {
         if (isEnglishVersion() == 0) {
-            sprintf(g_itemGetReceiptText, sItemGetLinesJa[4], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesJa[4], hundreds, tens, ones);
         } else {
-            sprintf(g_itemGetReceiptText, sItemGetLinesEn[4], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesEn[4], hundreds, tens, ones);
         }
     } else if (special == 1) {
         if (isEnglishVersion() == 0) {
-            sprintf(g_itemGetReceiptText, sItemGetLinesJa[7], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesJa[7], hundreds, tens, ones);
         } else {
-            sprintf(g_itemGetReceiptText, sItemGetLinesEn[7], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesEn[7], hundreds, tens, ones);
         }
     } else if (remaining <= 5) {
         if (isEnglishVersion() == 0) {
-            sprintf(g_itemGetReceiptText, sItemGetLinesJa[5], hundreds, tens, ones, g_receiptDigitGlyphs[remaining]);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesJa[5], hundreds, tens, ones, g_cardFaceDigitGlyphs[remaining]);
         } else {
-            sprintf(g_itemGetReceiptText, sItemGetLinesEn[5], hundreds, tens, ones, g_receiptDigitGlyphs[remaining]);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesEn[5], hundreds, tens, ones, g_cardFaceDigitGlyphs[remaining]);
         }
     } else {
         if (isEnglishVersion() == 0) {
-            sprintf(g_itemGetReceiptText, sItemGetLinesJa[0], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesJa[0], hundreds, tens, ones);
         } else {
-            sprintf(g_itemGetReceiptText, sItemGetLinesEn[0], hundreds, tens, ones);
+            sprintf(g_itemGetCardFaceText, sItemGetLinesEn[0], hundreds, tens, ones);
         }
     }
-    return g_itemGetReceiptText;
+    return g_itemGetCardFaceText;
 }
 
 void Sci2Card_ResetRetryAndStatus(void)
@@ -567,7 +566,7 @@ unsigned char card_eject_init(void)
     }
     g_cardEjected = 0;
     g_cardCmdResult = Sci2Card_Singleton_Get()->Eject();
-    g_receiptSkipHeader = 0;
+    g_cardFaceSkipHeader = 0;
     return 1;
 }
 
@@ -588,7 +587,7 @@ unsigned char card_eject_state_machine(void)
         } else if (card->IsIdleOrExhausted() == 1) {
             if (!card->IsReplyOk()) {
                 if (--g_cardEjectRetriesLeft[0] > 0) {
-                    g_cardReceiptTestPrint = 0;
+                    g_cardFaceTestPrint = 0;
                     card_eject_init();
                     return 0;
                 }
@@ -605,7 +604,7 @@ unsigned char card_eject_state_machine(void)
     } else if (card->IsIdleOrExhausted() == 1) {
         if (!card->IsReplyOk()) {
             if (--g_cardEjectRetriesLeft[0] > 0) {
-                g_cardReceiptTestPrint = 0;
+                g_cardFaceTestPrint = 0;
                 card_eject_init();
                 return 0;
             }
@@ -614,7 +613,7 @@ unsigned char card_eject_state_machine(void)
         }
         if (card->IsCardInside() == 1) {
             g_cardEjected = 0;
-            g_cardReceiptTestPrint = 0;
+            g_cardFaceTestPrint = 0;
             card_eject_init();
             return 0;
         }
@@ -678,7 +677,7 @@ unsigned char card_insert_state_machine(void)
         } else if (card->IsCardInside() == 1) {
             g_cardInReader = 1;
             g_cardInsertWaiting = 0;
-            g_receiptSkipHeader = 0;
+            g_cardFaceSkipHeader = 0;
             Command_Finish(CARDRW_OK);
         } else {
             g_cardInsertWaiting = 1;
@@ -869,7 +868,7 @@ unsigned char card_rw_kick_state_machine(void)
     return 1;
 }
 
-/* Writes the card, prints the receipt and ejects the card. */
+/* Writes the card, prints its face and ejects it. */
 unsigned char card_rw_state_machine(void)
 {
     if (!CardRw_IsOn()) {
@@ -897,11 +896,11 @@ unsigned char card_rw_state_machine(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        Sci2Card_PrintReceipt_StartFlow(g_receiptPartAtSave, g_receiptSkipHeader != 1, 0);
+        Sci2Card_PrintCardFace_StartFlow(g_cardFacePartAtSave, g_cardFaceSkipHeader != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
-        if (Sci2Card_PrintReceipt_PollState() != 1) {
+        if (Sci2Card_PrintCardFace_PollState() != 1) {
             break;
         }
         if (g_cardPrintErrorCode != CARDRW_OK) {
@@ -909,7 +908,7 @@ unsigned char card_rw_state_machine(void)
         }
         {
             BackupData *backup = &g_backupData;
-            CardSM_CountReceipt();
+            CardSM_CountPrint();
             if (g_cardSaveRewrite == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
@@ -932,7 +931,7 @@ unsigned char card_rw_state_machine(void)
                 g_cardCmdStep--;
                 return 0;
             }
-            g_receiptPartAtSave = RECEIPT_FULL;
+            g_cardFacePartAtSave = CARDFACE_FULL;
             g_cardCmdSubStep = CARDCMD_DONE;
             g_cardRwSubState = CARDRWSUB_EJECTED;
             return 1;
@@ -944,7 +943,7 @@ unsigned char card_rw_state_machine(void)
     return 0;
 }
 
-/* Writes the card and prints the receipt; the card stays in. */
+/* Writes the card and prints its face; the card stays in. */
 unsigned char card_rw_state_machine_short(void)
 {
     if (!CardRw_IsOn()) {
@@ -971,11 +970,11 @@ unsigned char card_rw_state_machine_short(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        Sci2Card_PrintReceipt_StartFlow(g_receiptPartAtSave, g_receiptSkipHeader != 1, 0);
+        Sci2Card_PrintCardFace_StartFlow(g_cardFacePartAtSave, g_cardFaceSkipHeader != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
-        if (Sci2Card_PrintReceipt_PollState() != 1) {
+        if (Sci2Card_PrintCardFace_PollState() != 1) {
             break;
         }
         if (g_cardPrintErrorCode != CARDRW_OK) {
@@ -983,13 +982,13 @@ unsigned char card_rw_state_machine_short(void)
         }
         {
             BackupData *backup = &g_backupData;
-            CardSM_CountReceipt();
+            CardSM_CountPrint();
             if (g_cardSaveRewrite == 1) {
                 CardSM_SaveWrittenPlayer(backup, &g_playerData);
             }
         }
 
-        g_receiptPartAtSave = RECEIPT_FULL;
+        g_cardFacePartAtSave = CARDFACE_FULL;
         g_cardCmdSubStep = CARDCMD_DONE;
         g_cardCmdStep++;
         return 1;
@@ -1029,7 +1028,7 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void)
                 g_cardCmdStep--;
                 return 0;
             }
-            g_receiptPartAtSave = RECEIPT_FULL;
+            g_cardFacePartAtSave = CARDFACE_FULL;
             g_cardCmdSubStep = CARDCMD_DONE;
             g_cardRwSubState = CARDRWSUB_EJECTED;
             return 1;
@@ -1079,8 +1078,8 @@ unsigned char Sci2Card_WriteTrackData_PollState(void)
     return 0;
 }
 
-/* Sends one line of the player's receipt; returns the next line. */
-int Sci2Card_BuildScoreReceiptLine(int line)
+/* Sends one line of the player's card face; returns the next line. */
+int Sci2Card_BuildScoreCardFaceLine(int line)
 {
     char output[0x1400];
     char row[0x200];
@@ -1098,8 +1097,8 @@ int Sci2Card_BuildScoreReceiptLine(int line)
     switch (line) {
     case 0:
         memset(row, 0, sizeof(row));
-        sprintf(output, sScoreReceiptFormats[line].format, &g_playerData);
-        if (g_receiptHighlightLine == line) highlight = 1;
+        sprintf(output, sScoreCardFaceFormats[line].format, &g_playerData);
+        if (g_cardFaceHighlightLine == line) highlight = 1;
         strcat(output, "\r");
         line++;
         break;
@@ -1109,34 +1108,34 @@ int Sci2Card_BuildScoreReceiptLine(int line)
         {
             const char *text;
             if (isEnglishVersion() == 0)
-                text = Sci2Card_GetReceiptStringEntry(22);
+                text = Sci2Card_GetCardFaceStringEntry(22);
             else
-                text = Sci2Card_GetReceiptStringEntry(23);
-            sprintf(row, sScoreReceiptFormats[line].format, text, scratch);
+                text = Sci2Card_GetCardFaceStringEntry(23);
+            sprintf(row, sScoreCardFaceFormats[line].format, text, scratch);
         }
-        if (g_receiptHighlightLine == line) highlight = 1;
+        if (g_cardFaceHighlightLine == line) highlight = 1;
         strcat(output, row);
         strcat(output, "\r\r");
         line++;
         break;
     case 2:
         memset(row, 0, sizeof(row));
-        if (g_receiptHighlightLine == line) highlight = 1;
+        if (g_cardFaceHighlightLine == line) highlight = 1;
         {
             const char *title;
             if (g_playerData.update == 0)
                 title = "";
             else
-                title = g_receiptRetryTitle[isEnglishVersion()];
-            sprintf(row, sScoreReceiptFormats[line].format, title);
+                title = g_cardFaceRetryTitle[isEnglishVersion()];
+            sprintf(row, sScoreCardFaceFormats[line].format, title);
         }
         strcat(output, row);
         strcat(output, "\r");
         line++;
     case 3:
         memset(row, 0, sizeof(row));
-        if (g_receiptHighlightLine == line) highlight = 1;
-        sprintf(row, sScoreReceiptFormats[line].format, GetCoinMilage(&g_playerData));
+        if (g_cardFaceHighlightLine == line) highlight = 1;
+        sprintf(row, sScoreCardFaceFormats[line].format, GetCoinMilage(&g_playerData));
         strcat(output, row);
         strcat(output, "\r");
         line++;
@@ -1147,10 +1146,10 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             const char *suffix;
             memset(row, 0, sizeof(row));
             label = Retry_WinLabel();
-            digits = Receipt_Digits(g_playerData.wins);
+            digits = CardFace_Digits(g_playerData.wins);
             suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
-            sprintf(row, sScoreReceiptFormats[line].format, label, digits, suffix);
-            if (g_receiptHighlightLine == line) highlight = 1;
+            sprintf(row, sScoreCardFaceFormats[line].format, label, digits, suffix);
+            if (g_cardFaceHighlightLine == line) highlight = 1;
             strcat(output, row);
             strcat(output, "\r");
         } else
@@ -1159,23 +1158,23 @@ int Sci2Card_BuildScoreReceiptLine(int line)
         break;
     case 5:
         memset(row, 0, sizeof(row));
-        if (g_receiptHighlightLine == line) highlight = 1;
+        if (g_cardFaceHighlightLine == line) highlight = 1;
         {
-            struct clRankLog *title = Receipt_TitleTracker();
+            struct clRankLog *title = CardFace_TitleTracker();
             const char *text;
             if (title == 0)
                 text = "";
             else
                 text = title->GetTitleNameGlobal();
-            sprintf(row, sScoreReceiptFormats[line].format, text);
+            sprintf(row, sScoreCardFaceFormats[line].format, text);
         }
         strcat(output, row);
         strcat(output, "\r");
         line++;
     case 6:
         memset(row, 0, sizeof(row));
-        if (g_receiptHighlightLine == line) highlight = 1;
-        sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_BuildItemGetReceiptLine());
+        if (g_cardFaceHighlightLine == line) highlight = 1;
+        sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_BuildItemGetCardFaceLine());
         strcat(output, row);
         strcat(output, "\r\r");
         line++;
@@ -1194,13 +1193,13 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             mode = 0;
             for (i = 0; i < 8; i++) ranks[i] = 0;
             Sci2Card_PopulateRankRowByMode(&key7, ranks, &mode);
-            a = Receipt_RankText(ranks[6], mode, 6);
-            b = Receipt_RankText(ranks[0], mode, 0);
-            c = Receipt_RankText(ranks[7], mode, 7);
-            d = Receipt_RankText(ranks[1], mode, 1);
-            sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
+            a = CardFace_RankText(ranks[6], mode, 6);
+            b = CardFace_RankText(ranks[0], mode, 0);
+            c = CardFace_RankText(ranks[7], mode, 7);
+            d = CardFace_RankText(ranks[1], mode, 1);
+            sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key7 * 2 + 16), a, b, c, d);
         }
-        if (g_receiptHighlightLine == line) highlight = 1;
+        if (g_cardFaceHighlightLine == line) highlight = 1;
         strcat(output, row);
         strcat(output, "\r");
         line++;
@@ -1219,13 +1218,13 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             mode = 0;
             for (i = 0; i < 8; i++) ranks[i] = 0;
             Sci2Card_PopulateRankRowByMode(&key8, ranks, &mode);
-            a = Receipt_RankText(ranks[2], mode, 2);
-            b = Receipt_RankText(ranks[3], mode, 3);
-            c = Receipt_RankText(ranks[4], mode, 4);
-            d = Receipt_RankText(ranks[5], mode, 5);
-            sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
+            a = CardFace_RankText(ranks[2], mode, 2);
+            b = CardFace_RankText(ranks[3], mode, 3);
+            c = CardFace_RankText(ranks[4], mode, 4);
+            d = CardFace_RankText(ranks[5], mode, 5);
+            sprintf(row, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(key8 * 2 + 17), a, b, c, d);
         }
-        if (g_receiptHighlightLine == line) highlight = 1;
+        if (g_cardFaceHighlightLine == line) highlight = 1;
         strcat(output, row);
         strcat(output, "\r");
         line++;
@@ -1236,7 +1235,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
             PlayerData *player;
             char *record;
             memset(row, 0, sizeof(row));
-            if (g_receiptHighlightLine == line) highlight = 1;
+            if (g_cardFaceHighlightLine == line) highlight = 1;
             player = &g_playerData;
             TaPassword_Clear();
             record = TaPassword_GetSavedText();
@@ -1257,12 +1256,12 @@ int Sci2Card_BuildScoreReceiptLine(int line)
     default:
         return line;
     }
-    card->SendCmdPrintLine(output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
+    card->SendCmdPrintLine(output, (unsigned char)(sScoreCardFaceFormats[line - 1].line + 1), final, highlight);
     return line;
 }
 
 /* Sends one line of the test print; returns the next line. */
-int Sci2Card_BuildTestReceiptLine(int line)
+int Sci2Card_BuildTestCardFaceLine(int line)
 {
     char output[0x1400];
     char scratch[0x200];
@@ -1277,8 +1276,8 @@ int Sci2Card_BuildTestReceiptLine(int line)
     switch (line) {
     case 0:
         memset(scratch, 0, sizeof(scratch));
-        sprintf(output, sScoreReceiptFormats[line].format, "ＮＡＭＣＯ");
-        if (g_receiptHighlightLine == line) update = 1;
+        sprintf(output, sScoreCardFaceFormats[line].format, "ＮＡＭＣＯ");
+        if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, "\r");
         ++line;
         break;
@@ -1286,11 +1285,11 @@ int Sci2Card_BuildTestReceiptLine(int line)
         const char *text;
         memset(scratch, 0, sizeof(scratch));
         if (isEnglishVersion() == 0)
-            text = Sci2Card_GetReceiptStringEntry(22);
+            text = Sci2Card_GetCardFaceStringEntry(22);
         else
-            text = Sci2Card_GetReceiptStringEntry(23);
-        sprintf(scratch, sScoreReceiptFormats[line].format, text, "   ");
-        if (g_receiptHighlightLine == line) update = 1;
+            text = Sci2Card_GetCardFaceStringEntry(23);
+        sprintf(scratch, sScoreCardFaceFormats[line].format, text, "   ");
+        if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
         strcat(output, "\r\r");
         ++line;
@@ -1298,18 +1297,18 @@ int Sci2Card_BuildTestReceiptLine(int line)
     }
     case 2:
         memset(scratch, 0, sizeof(scratch));
-        if (g_receiptHighlightLine == line) update = 1;
+        if (g_cardFaceHighlightLine == line) update = 1;
         {
-            const char *text = g_receiptRetryTitle[isEnglishVersion()];
-            sprintf(scratch, sScoreReceiptFormats[line].format, text);
+            const char *text = g_cardFaceRetryTitle[isEnglishVersion()];
+            sprintf(scratch, sScoreCardFaceFormats[line].format, text);
         }
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
     case 3:
         memset(scratch, 0, sizeof(scratch));
-        if (g_receiptHighlightLine == line) update = 1;
-        sprintf(scratch, sScoreReceiptFormats[line].format, 99999);
+        if (g_cardFaceHighlightLine == line) update = 1;
+        sprintf(scratch, sScoreCardFaceFormats[line].format, 99999);
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
@@ -1319,10 +1318,10 @@ int Sci2Card_BuildTestReceiptLine(int line)
         const char *suffix;
         memset(scratch, 0, sizeof(scratch));
         label = Retry_WinLabel();
-        digits = Receipt_Digits(999);
+        digits = CardFace_Digits(999);
         suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
-        sprintf(scratch, sScoreReceiptFormats[line].format, label, digits, suffix);
-        if (g_receiptHighlightLine == line) update = 1;
+        sprintf(scratch, sScoreCardFaceFormats[line].format, label, digits, suffix);
+        if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
@@ -1330,15 +1329,15 @@ int Sci2Card_BuildTestReceiptLine(int line)
     }
     case 5:
         memset(scratch, 0, sizeof(scratch));
-        if (g_receiptHighlightLine == line) update = 1;
-        sprintf(scratch, sScoreReceiptFormats[line].format, "TEST PRINT");
+        if (g_cardFaceHighlightLine == line) update = 1;
+        sprintf(scratch, sScoreCardFaceFormats[line].format, "TEST PRINT");
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
     case 6:
         memset(scratch, 0, sizeof(scratch));
-        if (g_receiptHighlightLine == line) update = 1;
-        sprintf(scratch, sScoreReceiptFormats[line].format, "ＴＥＳＴ　ＰＲＩＮＴ");
+        if (g_cardFaceHighlightLine == line) update = 1;
+        sprintf(scratch, sScoreCardFaceFormats[line].format, "ＴＥＳＴ　ＰＲＩＮＴ");
         strcat(output, scratch);
         strcat(output, "\r\r");
         ++line;
@@ -1350,8 +1349,8 @@ int Sci2Card_BuildTestReceiptLine(int line)
         b = Retry_Text(0);
         c = Retry_Text(7);
         d = Retry_Text(1);
-        sprintf(scratch, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(18), a, b, c, d);
-        if (g_receiptHighlightLine == line) update = 1;
+        sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(18), a, b, c, d);
+        if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
@@ -1364,8 +1363,8 @@ int Sci2Card_BuildTestReceiptLine(int line)
         b = Retry_Text(3);
         c = Retry_Text(4);
         d = Retry_Text(5);
-        sprintf(scratch, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(19), a, b, c, d);
-        if (g_receiptHighlightLine == line) update = 1;
+        sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(19), a, b, c, d);
+        if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
@@ -1374,7 +1373,7 @@ int Sci2Card_BuildTestReceiptLine(int line)
     case 9: {
         finish = 1;
         memset(scratch, 0, sizeof(scratch));
-        if (g_receiptHighlightLine == line) update = 1;
+        if (g_cardFaceHighlightLine == line) update = 1;
         {
             int i;
             for (i = 0; i < 25; i++) scratch[i] = 'A';
@@ -1387,15 +1386,15 @@ int Sci2Card_BuildTestReceiptLine(int line)
     default: return line;
     }
     card->SendCmdPrintLine(output,
-        (unsigned char)(sScoreReceiptFormats[line - 1].line + 1),
+        (unsigned char)(sScoreCardFaceFormats[line - 1].line + 1),
         finish, update);
     return line;
 }
 
-/* start a receipt print job of the given mode. */
-unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char testPrint)
+/* start a card-face print job of the given mode. */
+unsigned char Sci2Card_PrintCardFace_StartFlow(int mode, bool header, unsigned char testPrint)
 {
-    g_cardReceiptTestPrint = testPrint;
+    g_cardFaceTestPrint = testPrint;
     if (!CardRw_IsOn()) {
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
@@ -1403,28 +1402,28 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned ch
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    g_cardReceiptMode = mode;
+    g_cardFaceMode = mode;
     Command_Begin();
-    g_cardReceiptLine = 0;
-    g_receiptHighlightLine = 0;
+    g_cardFaceLine = 0;
+    g_cardFaceHighlightLine = 0;
     Sci2Card_Singleton_Get();
-    if (g_cardReceiptMode == RECEIPT_HEADER || g_cardReceiptMode == RECEIPT_FULL) {
+    if (g_cardFaceMode == CARDFACE_HEADER || g_cardFaceMode == CARDFACE_FULL) {
         if (header == 1) {
-            Receipt_BuildLine(-3);
+            CardFace_BuildLine(-3);
         } else {
-            Receipt_BuildLine(0);
+            CardFace_BuildLine(0);
         }
     } else {
-        g_cardReceiptLine = g_cardReceiptMode == RECEIPT_RECORDS ? 9 : 2;
-        if (Receipt_Advance() == 1) {
+        g_cardFaceLine = g_cardFaceMode == CARDFACE_RECORDS ? 9 : 2;
+        if (CardFace_Advance() == 1) {
             return 1;
         }
     }
     return 1;
 }
 
-/* poll the receipt printer; returns 1 once the job is over. */
-unsigned char Sci2Card_PrintReceipt_PollState(void)
+/* poll the card printer; returns 1 once the job is over. */
+unsigned char Sci2Card_PrintCardFace_PollState(void)
 {
     Sci2Card *card;
 
@@ -1443,7 +1442,7 @@ unsigned char Sci2Card_PrintReceipt_PollState(void)
             return 1;
         }
         if (card->IsCommandDone() == 1) {
-            if (Receipt_Advance() == 1) {
+            if (CardFace_Advance() == 1) {
                 Command_Finish(CARDRW_OK);
                 return 1;
             }
@@ -1460,14 +1459,14 @@ unsigned char CardPrintJob_KickFontTransfer(void)
         g_cardPrintErrorCode = CARDRW_OK;
         return 1;
     }
-    g_receiptPartAtSave = RECEIPT_FULL;
+    g_cardFacePartAtSave = CARDFACE_FULL;
     Command_Begin();
     g_cardCmdStep = 0;
     g_printFontPage = 0;
     return 1;
 }
 
-/* send the receipt font to the printer one page at a time. */
+/* send the card-face font to the printer one page at a time. */
 unsigned char CardPrintJob_TickFontTransfer(void)
 {
     Sci2Card *card;
@@ -1544,13 +1543,13 @@ unsigned char card_save_trigger(unsigned char rewrite)
         g_playerData.update = 1;
         card_rw_kick_state_machine();
         g_cardSaveStep = CARDSAVE_START;
-        g_receiptSkipHeader = 1;
+        g_cardFaceSkipHeader = 1;
     } else {
         unsigned char goldTarai, goldKoura, goldBanana;
         g_cardCmdResult = card->SendCmdDispense();
         g_cardSaveStep = CARDSAVE_DISPENSE;
         g_cardCmdSubStep = CARDCMD_DISPENSE;
-        g_receiptSkipHeader = 1;
+        g_cardFaceSkipHeader = 1;
         goldTarai = OneIn(20);
         goldKoura = OneIn(20);
         goldBanana = OneIn(20);
@@ -1560,7 +1559,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
         g_playerData.GrantSpecialItems(goldTarai, goldKoura, goldBanana, 0);
         card_force_backup_now();
     }
-    g_receiptPartAtSave = RECEIPT_FULL;
+    g_cardFacePartAtSave = CARDFACE_FULL;
     return 1;
 }
 
@@ -1822,14 +1821,14 @@ void CardPrint_TickName(void)
     }
     if (++g_namePrintStep == 5) {
         int saved = g_cardUnpackStatus;
-        bool flag = g_receiptSkipHeader != 1;
-        Sci2Card_PrintReceipt_StartFlow(RECEIPT_HEADER, flag, 0);
+        bool flag = g_cardFaceSkipHeader != 1;
+        Sci2Card_PrintCardFace_StartFlow(CARDFACE_HEADER, flag, 0);
         g_cardUnpackStatus = saved;
         g_namePrintWaitWrite = 0;
     } else if (g_namePrintStep > 5) {
-        if (Sci2Card_PrintReceipt_PollState() == 1) {
+        if (Sci2Card_PrintCardFace_PollState() == 1) {
             if (g_cardPrintErrorCode == CARDRW_OK) {
-                g_receiptPartAtSave = RECEIPT_BODY;
+                g_cardFacePartAtSave = CARDFACE_BODY;
             }
             g_namePrintStep = 0;
             g_namePrintPending = 0;
@@ -1857,11 +1856,11 @@ void CardPrint_TickResults(void)
 {
     if (CardRw_IsOn() && g_resultsPrintPending != 0) {
         if (++g_resultsPrintStep == 1) {
-            Sci2Card_PrintReceipt_StartFlow(RECEIPT_BODY, 0, 0);
+            Sci2Card_PrintCardFace_StartFlow(CARDFACE_BODY, 0, 0);
         } else if (g_resultsPrintStep > 1) {
-            if (Sci2Card_PrintReceipt_PollState() == 1) {
+            if (Sci2Card_PrintCardFace_PollState() == 1) {
                 if (g_cardPrintErrorCode == CARDRW_OK) {
-                    g_receiptPartAtSave = RECEIPT_RECORDS;
+                    g_cardFacePartAtSave = CARDFACE_RECORDS;
                 }
                 g_resultsPrintStep = -1;
                 g_resultsPrintPending = 0;

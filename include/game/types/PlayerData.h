@@ -7,7 +7,7 @@
  * Keep the member count at 42 or below and leave padding unnamed: a C++
  * copy of a struct with more than 42 members becomes an out-of-line
  * __as call, and named padding would be copied too. CardRW_DataRepair_Page
- * and the receipt and backup paths copy the whole record. */
+ * and the card-face print and backup paths copy the whole record. */
 enum PlayerDataSize {
     PLAYERDATA_ITEM_COUNT = 0x79,  /* unlockFlags entries, the card's item list */
     PLAYERDATA_EXTRA_COUNT = 0x69, /* extraFlags entries (GET-ITEM-LIST) */

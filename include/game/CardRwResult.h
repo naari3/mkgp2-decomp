@@ -54,7 +54,7 @@ enum CardErrAction {
  * card." for the eject steps. */
 enum CardCmdSubStep {
     CARDCMD_WRITE = 0,
-    CARDCMD_PRINT = 1,            /* the receipt line */
+    CARDCMD_PRINT = 1,            /* a line on the card face */
     CARDCMD_EJECT_START = 2,
     CARDCMD_EJECT = 3,            /* the eject is under way */
     CARDCMD_DISPENSE = 4,         /* a new card is dispensed */
@@ -81,16 +81,16 @@ enum CardSaveStep {
     CARDSAVE_DISPENSE = 1 /* CardSave_Tick_PollDispenseResult: dispense the new card, then stock the next */
 };
 
-/* g_cardReceiptMode (the mode Sci2Card_PrintReceipt_StartFlow takes): which
- * lines of the score receipt to print. The receipt can be printed in parts:
+/* g_cardFaceMode (the mode Sci2Card_PrintCardFace_StartFlow takes): which
+ * lines of the card face to print. The face can be printed in parts:
  * the name when the card is registered, the stats if the game is aborted,
- * and the rest when the card is saved. g_receiptPartAtSave holds the part
+ * and the rest when the card is saved. g_cardFacePartAtSave holds the part
  * still to print at the save. */
-enum ReceiptPart {
-    RECEIPT_HEADER = 0,  /* lines 0-1: the name */
-    RECEIPT_BODY = 1,    /* lines 2-8: title, mileage, wins, items, ranks */
-    RECEIPT_RECORDS = 2, /* line 9 */
-    RECEIPT_FULL = 3     /* lines 0-9 */
+enum CardFacePart {
+    CARDFACE_HEADER = 0,  /* lines 0-1: the name */
+    CARDFACE_BODY = 1,    /* lines 2-8: title, mileage, wins, items, ranks */
+    CARDFACE_RECORDS = 2, /* line 9 */
+    CARDFACE_FULL = 3     /* lines 0-9 */
 };
 
 /* The error number the card screens show as E51..E55 (g_cardErrorCode,

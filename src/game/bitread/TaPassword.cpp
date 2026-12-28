@@ -1,5 +1,5 @@
 /* 0x8018A8D4..0x8018CD68. Time-attack ranking password: 25 characters of 5
- * bits each, shown on the accolade screen and printed on the card receipt.
+ * bits each, shown on the accolade screen and printed on the card face.
  * Names: clCSSceneAccoladeTA prints "password : %s" from TaPassword_GetText
  * and then "chara :%d", "class :%d", "stage :%d", "type  :%d", "dir   :%d",
  * "record:%f" from the getters; the parameter names of TaPassword_Build follow
