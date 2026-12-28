@@ -125,6 +125,8 @@ static inline unsigned int Terrain_PatchHi(unsigned int flags) {
     return flags;
 }
 
+/* The grip factor of the slip flags: 0.63 and 0.56 multiplied in, from
+ * 0.9 on DK's second course and 1 elsewhere. */
 static inline float Terrain_SlipForFlags(unsigned int flags, int cup) {
     unsigned int f = flags & (TERRAINF_SLIP | TERRAINF_SLIP2);
     float v = 1.0f;

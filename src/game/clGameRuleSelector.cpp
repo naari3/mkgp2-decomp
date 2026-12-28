@@ -38,6 +38,9 @@ extern "C" struct clJobRunner *VSModeIntro_Ctor()
     return new clGameRuleSelector;
 }
 
+/* The debug rule page: button 1 steps the row under the cursor (stage 0..16,
+ * short or long, player 0..14), 0x40 / 0x80 move the cursor; -1 when left
+ * with 0x400, else -2. */
 int clGameRuleSelector::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     unsigned char pressed = pad->IsPressed(1);

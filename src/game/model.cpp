@@ -97,6 +97,8 @@ void MObj_ClassInit() {
     g_modelMObjClassInfo.load = MObj_InitMember;
 }
 
+/* The material's TEV setup, then one more stage that multiplies its colour
+ * and alpha by the owning model's RGBA. */
 void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list) {
     HSD_TExp *parent = (HSD_TExp *)g_modelMObjClassInfo.setupTev(self, tobjTop, list);
     /* the word at 0x20 is the address of the owning MJObj's rgba */
@@ -118,6 +120,9 @@ void MObj1_ClassInit() {
     g_mobj1ClassInfo.setupTev = MObj1_TEVStateInit;
 }
 
+/* Makes the model root and loads row's joint tree under it with its
+ * joint, material and shape animations, its materials of the tinting class
+ * above (owned by this model). */
 extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
     HSD_JObj *jobj;
     void *heap;

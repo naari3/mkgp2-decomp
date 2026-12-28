@@ -208,6 +208,9 @@ inline unsigned short *TCPConn::PeekHeader()
     return msgPtr;
 }
 
+/* The message at the head of the receive buffer, left in place: its type
+ * and payload, and the payload's length; 0 when not receiving or nothing is
+ * there. */
 unsigned short TCPConn::PeekRxMessage(unsigned short *out_msgType, unsigned char **out_payload) {
     unsigned short *msgPtr;
 

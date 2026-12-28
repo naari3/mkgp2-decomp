@@ -228,6 +228,8 @@ static inline float Vec_Distance(Vec *a, Vec *b) {
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
+/* Locks onto other when it is within radius (times this slot's scale): a
+ * tracker catches it for 480 frames, a Teresa takes it over. */
 inline void RaceContextSlot::TryLock(int index, RaceContextSlot *other, float radius) {
     if (phase != RACESLOT_PHASE_LOCKED) {
         radius *= scale;
