@@ -39,6 +39,8 @@ void UiSE_CountdownTick(int time) {
     }
 }
 
+/* The time-left voice at 300, 180, 120 and 60 (the first in two languages);
+ * nothing at other values. */
 extern "C" void UiSE_TimeVoice(int time) {
     if (time == 300) {
         if (isEnglishVersion() == 0) {
