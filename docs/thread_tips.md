@@ -15330,3 +15330,13 @@ Two forms that came with it: a parameter copied to a local for no reason
 (`T *v = m; push_back(v);`) was the parameter of an expanded member function,
 and `lists[i]` spelled out in a member gives the address of the list's end
 node once where a reference to the list computes it twice.
+
+## A row of owner destructors is auto_ptr when they stand together (12-28)
+
+clScreenEffect kept two hand-written owner templates because one real
+`std::auto_ptr` among them got its own .text section under `-sym on`. With all
+seven owners as `auto_ptr` they share the section of `<memory>`, which is what
+the image shows. So change every owner of a class at once; one at a time looks
+like a failure. An owned struct needs its own (empty) destructor to lose the
+second null check inside the expanded destructor. The registers of the long
+Tick came right when each effect's part became a member function.

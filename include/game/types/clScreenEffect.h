@@ -6,8 +6,8 @@
  * clScreenEffect.cpp; teSingleton<clScreenEffect>::ms_instance is the instance. */
 #include "game/TransitionEffectPrivate.h"
 
-extern "C" {
-void __ct__10clNormal3DFPCcUc(void *, const char *, int);
+extern "C++" {
+#include <memory>
 }
 
 struct TransitionFadeInit : TransitionFade {
@@ -22,6 +22,7 @@ struct TransitionShakeInit {
     float remaining;
     TransitionShakeInit() { remaining = 0.0f; }
     ~TransitionShakeInit() {}
+    unsigned char Tick();
 };
 struct TransitionFlashInit : TransitionFlash {
     TransitionFlashInit() { remaining = 0.0f; active = 0; }
@@ -31,26 +32,23 @@ struct TransitionQuadInit : TransitionQuad {
     TransitionQuadInit() { active = 0; }
     ~TransitionQuadInit() {}
 };
-struct TransitionModelInit {
-    unsigned char opaque[0x5C];
-    TransitionModelInit() { __ct__10clNormal3DFPCcUc(this, "warp.dat", 1); }
-};
 #include "game/types/clNormal3D.h"
 #include "game/TransitionEffectMembers.h"
 #include "game/types/GXStateSaver.h"
-typedef TransitionModelOwnerT<TransitionModelInit> TransitionModelOwner;
 struct TransitionRouletteInit {
-    TransitionModelOwner holder;
+    std::auto_ptr<clNormal3D> model;
     float remaining, speed, fade;
     int phase;
     float elapsed;
     unsigned char active;
-    TransitionRouletteInit() {
-        holder.object->SetJObjFlagsAll(0x200);
-        holder.object->SetEnabled(1);
+    TransitionRouletteInit() : model(new clNormal3D("warp.dat", 1)) {
+        model->SetJObjFlagsAll(0x200);
+        model->SetEnabled(1);
         remaining = 0.0f;
     }
+    ~TransitionRouletteInit() {}
 
+    unsigned char Tick();
     void DrawCarAndQuad(float fade, float angle);
 
     void Draw();
@@ -59,12 +57,12 @@ struct TransitionRouletteInit {
 class clScreenEffect;
 class clScreenEffect : public teSingleton<clScreenEffect> {
 public:
-    TransitionOwner<TransitionFadeInit> fade;
-    TransitionOwner<TransitionIrisInit> iris;
-    TransitionOwner<TransitionShakeInit> shake;
-    TransitionOwner<TransitionFlashInit> flash;
-    TransitionOwner<TransitionQuadInit> quad;
-    TransitionOwner<TransitionRouletteInit> roulette;
+    std::auto_ptr<TransitionFadeInit> fade;
+    std::auto_ptr<TransitionIrisInit> iris;
+    std::auto_ptr<TransitionShakeInit> shake;
+    std::auto_ptr<TransitionFlashInit> flash;
+    std::auto_ptr<TransitionQuadInit> quad;
+    std::auto_ptr<TransitionRouletteInit> roulette;
     int mode;
     float duration;
     unsigned char active;

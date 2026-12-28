@@ -5411,3 +5411,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `Sprite_SetAnimParam` -> `Sprite::SetAnimParam` (Sprite.cpp, 0x801A0374), returning int; the 24 per-unit symbol renames that joined the two names are gone.
 
 - 2026-12-28 fakematch thread: PathFollower owns a `PathCursor` (the stand-in FollowerCursor is gone); `PathData::GetByContext` returns `Waypoint *`; `clMnSystem_DtorThunk` (0x8020D1B8) is the compiler thunk `@92@__dt__10clMnSystemFv`.
+
+- 2026-12-28 fakematch thread: clScreenEffect's effects are owned by `std::auto_ptr` (TransitionOwner / TransitionModelOwnerT / TransitionModelInit are gone, the destructors at 0x800803A8-0x80080630 are named after auto_ptr) and each effect has its own `Tick()`. Units that include types/clScreenEffect.h need the MSL C++ headers.
