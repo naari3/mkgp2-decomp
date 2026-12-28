@@ -129,18 +129,18 @@ class clEnemyHitTornado : public clEnemyHitPostureInterface {
 
 ENEMY_HIT_POSTURE(clEnemyHitJump)
 
-static inline float Mul2(float a, float b) { return a * b; }
+static float Mul2(float a, float b) { return a * b; }
 
 /* Scales its own by-value parameter. Unlike Mul2, the parameter is a named
  * copy of the argument: the copy coalesces during register allocation, so
  * the block is scheduled again afterwards (regalloc_patterns, rule
  * coalesced-copy-reschedules-block). */
-static inline float Scaled(float v, float k) {
+static float Scaled(float v, float k) {
     v *= k;
     return v;
 }
 
-static inline float Lerp(float a, float b, float t) {
+static float Lerp(float a, float b, float t) {
     t *= b - a;
     t += a;
     return t;

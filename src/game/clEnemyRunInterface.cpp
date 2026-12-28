@@ -62,9 +62,9 @@ extern "C" {
 extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
-static inline float Tuned(float v) { return v; }
+static float Tuned(float v) { return v; }
 #include "game/DegToRad.h"
-static inline void set_vector(Vec &dest, float x, float y, float z) {
+static void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;
     dest.z = z;
@@ -227,13 +227,13 @@ extern "C" {
 #include "game/EnemyParamAux.h"
 }
 
-static inline void groundedAngle(float &a) {
+static void groundedAngle(float &a) {
     while (3.1415927f <= a) a-=6.2831855f;
     while (a < -3.1415927f) a+=6.2831855f;
 }
 /* The same for a value built in place. */
-static inline float groundedAngleOf(float a) { groundedAngle(a); return a; }
-static inline float groundedTargetSpeed(float angle, float maximum, float minimum) {
+static float groundedAngleOf(float a) { groundedAngle(a); return a; }
+static float groundedTargetSpeed(float angle, float maximum, float minimum) {
     float range=(maximum-minimum)/45.0f;
     return range*(45.0f-angle)+minimum;
 }
@@ -579,15 +579,15 @@ inline float Waypoint::SegmentYaw(const Waypoint *b) const {
     float angle=atan2f(b->x-x, b->z-z);
     return angle;
 }
-static inline float reduceRivalAngle(float angle, float bound, float turn) {
+static float reduceRivalAngle(float angle, float bound, float turn) {
     while(bound<=angle) angle-=turn;
     return angle;
 }
-static inline float raiseRivalAngle(float angle, float bound, float turn) {
+static float raiseRivalAngle(float angle, float bound, float turn) {
     while(angle<bound) angle+=turn;
     return angle;
 }
-static inline float normalizeRivalAngle(float angle) {
+static float normalizeRivalAngle(float angle) {
     angle=reduceRivalAngle(angle,3.1415927f,6.2831855f);
     return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
 }
@@ -696,7 +696,7 @@ template <class V> static inline float MovementLength(const V &v)
     return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
-static inline float MovementInverseLength(const Vec3c &v)
+static float MovementInverseLength(const Vec3c &v)
 {
     return 1.0f / MovementLength(v);
 }
@@ -936,12 +936,12 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
 
 /* `v` is const itself, not only what it points at: the compiler then keeps the
  * loads in the order written here. */
-static inline void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
+static void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
     out.Set(v->x, v->y, v->z);
     out.Scale(scale);
 }
 
-static inline Vec3c *WallEndpoint(Vec3c &value) {
+static Vec3c *WallEndpoint(Vec3c &value) {
     Vec3c *result = &value;
     return result;
 }
@@ -995,13 +995,13 @@ void clEnemyRunInterface::WallCollisionCheck() {
 
 /* 0x801ECB88..0x801ED0E8 */
 
-static inline void WrapHitDegrees(float &yaw)
+static void WrapHitDegrees(float &yaw)
 {
     while (yaw >= 360.0f) yaw -= 360.0f;
     while (yaw < 0.0f) yaw += 360.0f;
 }
 
-static inline float RelativeHitYaw(float yaw, float heading)
+static float RelativeHitYaw(float yaw, float heading)
 {
     yaw -= heading;
     groundedAngle(yaw);
@@ -1010,7 +1010,7 @@ static inline float RelativeHitYaw(float yaw, float heading)
     return yaw;
 }
 
-static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
+static void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
     movement = position;
     movement.Sub(previous);
