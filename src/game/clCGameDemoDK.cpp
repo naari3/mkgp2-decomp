@@ -67,7 +67,7 @@ clCGameDemoDK::~clCGameDemoDK() {
 
 /* One frame: plays scene, camera and shells at the frame, drives the kart
  * along the scene's player joint (steering from its turn), uses the hammer
- * at frame 100, flashes the shell hits; 0xF at the end or on button bit
+ * at frame 100, flashes the shell hits; 0xF at the end or on
  * INPUT_CANCEL, else -2. */
 int clCGameDemoDK::Update() {
     if (first) {
