@@ -9,6 +9,8 @@ void operator delete(void *);
 }
 #include "game/types/clNormal3D.h"
 struct ObjViewFrame { int active; float time; };
+/* The Piranha Plants by the road that snap at passing karts
+ * (bbox/clPacnflower.cpp). */
 struct clPacnflower : clMapEffectParts {
     virtual ~clPacnflower();
     virtual void Update();

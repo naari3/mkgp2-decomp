@@ -6,6 +6,7 @@
 #include "game/FlowScene.h"
 
 #include "game/UISeHelpers.h"
+/* The card menu's read task (clMnCardT00.cpp). */
 struct clMnCardT00 : clMnCardT0Interface {
     enum State {
         STATE_DONE = -1,       /* closed, or given up on a link / device error */

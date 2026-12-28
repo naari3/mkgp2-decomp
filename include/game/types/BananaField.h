@@ -9,6 +9,8 @@ struct clNormal3D;
  * one banana on the ground at each spawn point of the course's table;
  * BananaField::CheckCollision and BananaField::Render run them. */
 typedef struct BananaField BananaField;
+/* The bananas laid along the course in the reverse and WC challenges
+ * (BananaField.cpp). */
 struct BananaField {
     /* 0x000 */ struct clNormal3D *model;
     /* 0x004 */ struct Banana *items;

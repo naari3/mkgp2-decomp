@@ -35,6 +35,7 @@ extern "C++" {
 
 #include "game/singleton/TimerDisp.h"
 
+/* The card menu's buy screen (clMnCardT01.cpp). */
 struct clMnCardT01 : clMnCardT0Interface {
     /* Buy a card: yes writes a new one (card_save_trigger(0)). */
     enum State {

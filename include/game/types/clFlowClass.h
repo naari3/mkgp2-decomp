@@ -11,6 +11,7 @@
 #include "game/types/Sprite.h"
 #include "game/types/clFlowProcess.h"
 
+/* The cc class select step of the game flow (clFlowClass.cpp). */
 class clFlowClass : public clFlowProcess {
 public:
     clFlowClass();

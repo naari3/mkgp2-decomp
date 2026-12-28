@@ -15,6 +15,7 @@ struct ConfettiField;
 struct HudResSet;
 struct clCSModel;
 
+/* The challenge mode result panel (clCSResultChallenge.cpp). */
 class clCSResultChallenge : public clCTaskInterface {
 public:
     /* Update's steps: the result counter, the record coin rising, the HUD

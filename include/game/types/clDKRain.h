@@ -4,6 +4,7 @@
 struct RainScreen;
 struct ZoneVolume;
 class clNormal3D;
+/* The rain on the DK course (mapeffect/clDKRain.cpp). */
 struct clDKRain : clMapEffectParts {
     RainScreen *screen;     /* the rain streaks over the camera */
     ZoneVolume *zone;

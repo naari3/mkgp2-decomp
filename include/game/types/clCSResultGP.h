@@ -23,6 +23,8 @@ struct clCSResultGPEntry {
     clCSKartModel *obj; /* the kart on the podium step */
 };
 
+/* The Grand Prix result: the karts driving onto the podium steps
+ * (clCSResultGP.cpp). */
 class clCSResultGP : public clCTaskInterface {
 public:
     int layer;

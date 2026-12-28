@@ -19,6 +19,7 @@ struct clFlowCardCheck;
 struct CardBuy;
 struct CardEntry;
 
+/* The card step of the game flow (clFlowCard.cpp). */
 struct clFlowCard : clFlowProcess {
     /* Steps of the card flow: read the card, then wait for coins, take a
      * name, buy or register a card (CardBuy / CardEntry) and show the card

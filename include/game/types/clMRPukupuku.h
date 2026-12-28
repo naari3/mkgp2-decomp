@@ -10,6 +10,8 @@ struct PukupukuPlacement {
     int timer;
 };
 
+/* The Cheep Cheeps that leap out of the water by the Mario cup's course
+ * (objview/clMRPukupuku.cpp). */
 struct clMRPukupuku : clMapEffectParts {
     virtual ~clMRPukupuku();
     virtual void Update();

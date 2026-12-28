@@ -18,6 +18,7 @@ extern "C" {
 extern const short g_taRankingColumnNodes[];
 }
 
+/* The time attack ranking board (clCSPartsTARanking.cpp). */
 struct clCSPartsTARanking : clCSPartsInerface {
     /* state: Start slides the rows in, Close slides them out and sets done. */
     enum State {
