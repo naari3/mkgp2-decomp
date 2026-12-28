@@ -5080,3 +5080,6 @@ itemBoost/boostTimer.
 | Address | Old | New |
 |---|---|---|
 | 0x801EC7F0 | SetItemHitMode__19clEnemyRunInterfaceFUc | SetItemBoost__19clEnemyRunInterfaceFUc |
+
+
+2026-12-28 (lane 2): RaceVoice.cpp: `RaceVoice_TickHitVictimCall` -> `RaceVoice_TickFinalStretchCall` (the calls from the goal call line until the player's kart finishes; only its first case is about a hit kart).

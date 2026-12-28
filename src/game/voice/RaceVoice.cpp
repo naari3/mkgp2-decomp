@@ -1162,7 +1162,7 @@ void RaceVoice_TickItemUseCall(void);
 static int VoiceCallTimedOut(void);
 void RaceVoice_TickItemAttackCall(void);
 void RaceVoice_TickGoalFanfare(void);
-void RaceVoice_TickHitVictimCall(void);
+void RaceVoice_TickFinalStretchCall(void);
 void RaceVoice_TickReactionCalls(void);
 void RaceVoice_TickCountdownCall(void);
 unsigned char RaceAnnouncer_TickAndEnqueue(void);
@@ -1722,7 +1722,7 @@ int Race_PerFrameTickAndAudio(void) {
         } else if (RaceVoice_CheckGoalTrigger()) {
             goal = TickFanfare(entries);
             if (!goal) {
-                RaceVoice_TickHitVictimCall();
+                RaceVoice_TickFinalStretchCall();
             } else {
                 RaceVoice_TickGoalFanfare();
             }
@@ -4797,7 +4797,16 @@ void RaceVoice_TickReactionCalls(void) {
     }
 }
 
-void RaceVoice_TickHitVictimCall(void) {
+/* The calls of the final stretch, from the leader passing the goal call
+ * line (RaceVoice_CheckGoalTrigger) until the player's kart finishes, each
+ * only while no voice plays, the first that fits: a kart was hit (X026,
+ * Z181, Z182); a kart's item use (Z183-Z186, by the player's item class);
+ * a blocked item (Z187, Z188); the player's rank changed, a second after
+ * the last change (Z189/Z190, then Z191-Z193); a rival is set (Z194-Z196);
+ * a kart was announced (its goal line, Z197/Z198). Every 3 s while the
+ * player's distance plus that of entry rank + 1 (an entry index, not a
+ * rank) is 0 or less: Z199-Z201. */
+void RaceVoice_TickFinalStretchCall(void) {
     unsigned char pushed = 0;
     OSTime now = OSGetTime();
     int i;
