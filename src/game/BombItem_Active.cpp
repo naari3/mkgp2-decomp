@@ -128,7 +128,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);
+            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 1, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -260,7 +260,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

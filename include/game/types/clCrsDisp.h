@@ -1,7 +1,16 @@
 #ifndef GAME_TYPES_CLCRSDISP_H
 #define GAME_TYPES_CLCRSDISP_H
+
 #include "game/types/clCDispInterface.h"
 #include "game/GameIds.h"
+#include "game/FlowScene.h"
+#include "game/types/KartDriver.h"
+#include "game/types/PathEntry.h"
+#include "game/types/MapInfo.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+
 /*
  * 0x80218F40..0x80219FF4: course minimap HUD (vtable __vt__9clCrsDisp, base
  * __vt__16clCDispInterface shared with the start countdown in clRaceCountNum.cpp).
@@ -10,31 +19,17 @@
  * own-kart marker and [3..10] the other karts in path order.
  */
 
-#include "game/FlowScene.h"
-
 extern "C" {
 double sin(double x);
 double cos(double x);
 }
 
-#include "game/types/KartDriver.h"
-#include "game/types/PathEntry.h"
-
 struct PathManager;
-
-#include "game/types/MapInfo.h"
 
 extern "C" {
 extern const float g_crsDispPosByMode[3][2];
 extern const MapInfo kCourseMapInfo[][3];
-unsigned char PreloadResource(int id);
-int ReleaseResource(int id);
 void SpriteHandle_GetResourceSize(int res, float *w, float *y);
-#include "game/SpriteHandle.h"
-void SpriteLayer_SetResource(int sprite, int res);
-void SpriteHandle_SetRot(int sprite, float s);
-#include "game/clGame.h"
-#include "game/KartItem.h"
 }
 
 static inline int CupIndex() {

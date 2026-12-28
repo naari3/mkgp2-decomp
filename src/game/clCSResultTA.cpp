@@ -2,6 +2,7 @@
  * the race time in clock digits and the rank it took in the time attack
  * records (TaRecord_GetLastInsertedRank), with that record's entry. */
 #include "game/InputButtons.h"
+#include "libc/wchar.h"
 #include "game/Clamp.h"
 #include "game/types/RaceHud_support.h"
 #include "game/GameIds.h"
@@ -215,7 +216,7 @@ void clCSResultTA::Update() {
         Draw2D_Sprite(this->layer, x, 60.0f, 0x8AE, 0);
         this->unused6C = 0;
         e = TaRecord_GetEntry_Current(this->rank);
-        wcscpy(e, this->name);
+        wcscpy((unsigned short *)e, (const unsigned short *)this->name);
         p = teSingleton<clRankLog>::GetInstance();
         if (p != 0) {
             int ra;

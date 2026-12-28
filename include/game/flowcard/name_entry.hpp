@@ -157,13 +157,13 @@ static inline void DrawKeyGroups(KeyBoard &board) {
     }
 }
 
+#include "libc/wchar.h"
+
 extern "C" {
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
 #ifdef __MWERKS__
 #define CopyCardWide wcsncpy
-/* MSL's wcsncpy (its <wchar.h> is not on the game units' include path) */
-unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, size_t n);
 #elif defined(_MSC_VER) && !defined(__clang__)
 #if defined(_M_IX86)
 #pragma comment(linker, "/alternatename:_CopyCardWide=_wcsncpy")

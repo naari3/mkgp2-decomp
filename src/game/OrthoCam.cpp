@@ -1,7 +1,7 @@
 /* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
-#include "game/types/HsdRefObj.h"
+#include "game/types/HSD_Obj.h"
 #include "game/OrthoCam.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/math_fns.h"
@@ -9,9 +9,9 @@
 #include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
 extern "C" {
-BuiltinWObjDesc g_orthoCamEyeDesc = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
-BuiltinWObjDesc g_orthoCamInterestDesc = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */
-BuiltinCObjDesc g_orthoCamDesc = {
+HSD_WObjDesc g_orthoCamEyeDesc = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
+HSD_WObjDesc g_orthoCamInterestDesc = { 0, { 0.0f, 0.0f, 0.0f }, 0 };   /* interest */
+HSD_CObjDesc g_orthoCamDesc = {
     0, 0, 1,
     { 0, 640, 0, 480 },
     { 0, 640, 0, 480 },
@@ -39,7 +39,7 @@ inline CamView::CamView() {
     float aspect;
     float nearZ;
     active = 0;
-    cobj = HSD_CObjLoadDesc((HSD_CObjDesc *)&g_orthoCamDesc);
+    cobj = HSD_CObjLoadDesc(&g_orthoCamDesc);
     if (cobj) {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         nearZ = HSD_CObjGetNear(cobj);
@@ -67,7 +67,7 @@ extern "C" int OrthoCam_Acquire() {
 inline void CamView::Free() {
     if (this) {
         if (this->cobj) {
-            HsdRef_Unref((HsdRefObj *)this->cobj);
+            HsdRef_Unref((HSD_Obj *)this->cobj);
         }
         delete this;
     }

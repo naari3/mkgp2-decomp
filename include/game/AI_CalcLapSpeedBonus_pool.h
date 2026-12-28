@@ -1,6 +1,10 @@
 #ifndef GAME_AI_CALCLAPSPEEDBONUS_POOL_H
 #define GAME_AI_CALCLAPSPEEDBONUS_POOL_H
 
+#include "game/speed_curves.h"
+#include "game/kart_bounds.h"
+#include "game/types/ItemList.h"
+
 /* Native AI parameter tables, in original pool order. */
 typedef struct AIBaseSpeed { float min, max; } AIBaseSpeed; /* 145..180, 160..200 in the race table */
 typedef struct AICourseTuning {
@@ -14,8 +18,6 @@ typedef struct AICourseTuning {
 /* C++ gives a namespace-scope const internal linkage: these tables are
  * read from other files. */
 #define POOL_EXTERN extern
-#include "game/speed_curves.h"
-#include "game/kart_bounds.h"
 POOL_EXTERN const float kAIKartSpeedScales[8] = {
     1.3f, 1.2f, 1.2f, 1.05f, 1.0f, 0.5f,
     0.6f, 0.58f,
@@ -214,7 +216,6 @@ POOL_EXTERN const AIBaseSpeed kAIBaseSpeedTable_Race[192] = {
     { 285.0f, 295.0f },
     { 285.0f, 295.0f },
 };
-#include "game/types/ItemList.h"
 extern ItemList g_aiBattleTaItemList00;
 extern ItemList g_aiBattleTaItemList01;
 extern ItemList g_aiBattleTaItemList02;

@@ -9,6 +9,7 @@
  * C++; the functions and data the rest of the game names unmangled are in
  * extern "C" blocks. */
 #include "game/clGame.h"
+#include "libc/wchar.h"
 #include "game/types/KartModelFiles.h"
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
@@ -6656,9 +6657,7 @@ struct TaBookend *TaMode_GetDemoCameraBookend(void)
  * docs/mwcc_internals.md "Vreg numbering" (NameCheck_CardName).
  */
 
-extern NameCode *wcscpy(NameCode *, const NameCode *); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/Debug.h"
-extern unsigned int wcslen(const unsigned short *); /* the same as wcscpy above */
 
 #include "game/types/namecode_str.h"
 /* The bracket pairs and the separators the banned-word scan looks for. */

@@ -237,11 +237,13 @@ inline int KartDriver::CheckItemCollision() {
     return ITEMCOLL_HIT;
 }
 
-inline void ItemObject::LogDefeat(int team) {
+/* Counts the hit for the thrower's results (clRankLog), when a player kart
+ * (slot 0 to 3) threw it. */
+inline void ItemObject::LogHit(int ownerSlot) {
     ItemWorkCommon *w = &common;
     struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
 
-    if (log != 0 && team >= 0 && team <= 3) {
+    if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
         int t = w->driver->slot;
         log->OnItemHitKart(t, ItemClass_GetCategory(kind));
     }
@@ -276,7 +278,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     KartDriver *kart;
     int result;
     ItemEffectBus *st;
-    int team;
+    int ownerSlot;
 
     if (self == 0) {
         return ITEMCOLL_NONE;
@@ -306,12 +308,12 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         case ITEMCOLL_HIT:
             if (w->active == 0 || w->hitCooldown != 0) {
                 if (w->driver != 0) {
-                    team = w->driver->GetSlot();
-                    if (team != kart->slot) {
+                    ownerSlot = w->driver->GetSlot();
+                    if (ownerSlot != kart->slot) {
                         w->driver->Cheer(kart->raceSlot);
                     }
                     w->driver->hitReaction->PlayHitSE(kart, self->kind);
-                    self->LogDefeat(team);
+                    self->LogHit(ownerSlot);
                 }
             }
             break;
@@ -348,9 +350,9 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         }
         break;
     case ITEMCOLL_HIT: {
-        int ownerTeam;
+        int logSlot;
         KartDriver *owner;
-        int team;
+        int ownerSlot;
         struct clRankLog *log;
 
         if (item->common.active && item->common.hitCooldown == 0) {
@@ -360,15 +362,15 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         if (owner == 0) {
             break;
         }
-        team = owner->slot;
-        if (team != target->slot) {
+        ownerSlot = owner->slot;
+        if (ownerSlot != target->slot) {
             owner->Cheer(target->raceSlot);
         }
         item->common.driver->hitReaction->PlayHitSE(target, item->kind);
         log = teSingleton<clRankLog>::GetInstance();
-        if (log != 0 && team >= 0 && team <= 3) {
-            ownerTeam = item->common.driver->slot;
-            log->OnItemHitKart(ownerTeam, ItemClass_GetCategory(item->kind));
+        if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
+            logSlot = item->common.driver->slot;
+            log->OnItemHitKart(logSlot, ItemClass_GetCategory(item->kind));
         }
         break;
     }
@@ -500,6 +502,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         }
         Vec3_Subtract_DestFirst(&toKart, &kartPos, &itemPos);
         dist = Vec3_Magnitude(&toKart);
+        /* Both branches put the point on the item's radius toward the kart. */
         if (dist < radius) {
             Vec3_Scale((1.0f / dist) * radius, &toKart, &toKart);
             Vec3_Add_DestFirst(&out, &itemPos, &toKart);
@@ -562,7 +565,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         scale = 10.0f * charaScale;
         Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
         Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
-        Mtx44_GetTranslation_RowMajor(&kartCenter, KartDriver_GetJointByIdx(target, 0xD));
+        Mtx44_GetTranslation_RowMajor(&kartCenter, KartDriver_GetJointByIdx(target, KARTJOINT_TERESA));
         Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
         dist = Vec3_Magnitude(&fromKart);
         Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
@@ -592,6 +595,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
 }
 
+/* ==== per-character getters (0x800dc784..0x800dca70, last one first) ==== */
 /* The character as an index into per-character tables (an unknown id gives 0). */
 int KartDriver::GetCharaIndex() const
 {
@@ -613,9 +617,7 @@ int KartDriver::GetCharaIndex() const
     }
 }
 
-/* ==== flying items drawn from the kart (0x800da63c) ==== */
-/* How much a held item is scaled for each character, and how high above
- * the hand it sits. */
+/* How much a held item is scaled for each character. */
 static float Item_HeldScaleForChara(int chara)
 {
     switch (chara) {
@@ -695,7 +697,7 @@ float KartDriver::GetItemSizeFactor()
     return 1.5f;
 }
 
-/* ==== KartCharacterParam getters (0x800dc784) ==== */
+/* The boost flame's size by character: 1.2 for Bowser and DK, 1.1 for Wario. */
 float KartDriver::GetBoostFxSizeFactor() const
 {
     switch (this->chara) {
@@ -733,10 +735,11 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *
 /* ==== KartDriver_GetJoint13_WorldPos (0x800dc690) ==== */
 void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 {
-    Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, 0xd));
+    Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, KARTJOINT_TERESA));
 }
 
 /* ==== Kart_IsFirstPersonViewer (0x800dc638) ==== */
+/* Kart_InFirstPersonView written out (a call to it builds other code). */
 unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
 {
     int active;
@@ -757,7 +760,7 @@ unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
 }
 
 /* ==== FindNearestDriverWithinConeAndRadius (0x800dc4c8) ==== */
-struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance,
+struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, int byDistance,
 float yaw, float cone, float radius)
 {
     struct KartDriver *best = 0;
@@ -814,7 +817,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 }
 
 /* The item-set hand model (ItemObject_AllocItemSetEffect) at the kart's
- * joint 12, raised and scaled for the character, with its animation held in
+ * hand joint (KARTJOINT_HAND), raised and scaled for the character, with its animation held in
  * step with the kart's (frame 10 waits until the kart's animation comes
  * round); dst gets its "gabyou_motion_EX_center_joint" matrix, where the
  * held item sits. Without an item, dst is the raised, scaled joint
@@ -833,7 +836,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     float x;
     Vec pos = { 0.0f, 0.0f, 0.0f };
     if (kart != 0) {
-        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, 0xC));
+        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, KARTJOINT_HAND));
         pos.y += Item_HeldHeightForChara(kart->chara);
     }
     Vec rot = { 0.0f, 0.0f, 0.0f };
@@ -860,7 +863,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Vec rootPos;
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
     Vec handPos;
-    Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, 0xC));
+    Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, KARTJOINT_HAND));
     Matrix4_Copy(mtx, root);
     Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, mtx, mtx);
     Mtx44_Translate(mtx, mtx, handPos);
@@ -1158,32 +1161,28 @@ void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
     }
 }
 
-/* What an item that reaches a kart does to it (HitDriver_Classify). */
-enum HitDriverClass {
-    HITDRV_HIT = 1,      /* the item hits */
-    HITDRV_BLOCKED = 2,  /* unhittable, already hit or shielded: nothing but ITEMFX_HIT_BLOCKED */
-    HITDRV_REFLECT = 3,  /* ITEMFX_HANSYA_SHIELD (the callers below do nothing) */
-    HITDRV_REIKONKA = 5  /* ITEMFX_REIKONKA (the same) */
-};
+/* KartDriver::CheckItemCollision for a const kart (calling that instead
+ * builds other code); the callers below do nothing on ITEMCOLL_DEFLECTED
+ * and ITEMCOLL_NO_HIT. */
 static int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
     if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
-        return HITDRV_BLOCKED;
+        return ITEMCOLL_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_ITEM_HIT)) {
-        return HITDRV_BLOCKED;
+        return ITEMCOLL_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_SHIELD)) {
-        return HITDRV_BLOCKED;
+        return ITEMCOLL_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_HANSYA_SHIELD)) {
-        return HITDRV_REFLECT;
+        return ITEMCOLL_DEFLECTED;
     }
     if (effects->HasFlag(ITEMFX_REIKONKA)) {
-        return HITDRV_REIKONKA;
+        return ITEMCOLL_NO_HIT;
     }
-    return HITDRV_HIT;
+    return ITEMCOLL_HIT;
 }
 
 /* Hits every kart (but excluded) whose centre, 5 units above its root, is
@@ -1216,15 +1215,15 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
                 classification = HitDriver_Classify(driver);
                 switch (classification) {
-                case HITDRV_HIT:
+                case ITEMCOLL_HIT:
                     ItemHit_Dispatch(item, 0, &position, driver);
                     break;
-                case HITDRV_BLOCKED:
+                case ITEMCOLL_BLOCKED:
                     if (driver->itemBus != 0) {
                         driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                     }
                     break;
-                case HITDRV_REFLECT:
+                case ITEMCOLL_DEFLECTED:
                     break;
                 default:
                     break;
@@ -1252,15 +1251,15 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             }
             classification = HitDriver_Classify(driver);
             switch (classification) {
-            case HITDRV_HIT:
+            case ITEMCOLL_HIT:
                 ItemHit_Dispatch(item, 0, &item->position, driver);
                 break;
-            case HITDRV_BLOCKED:
+            case ITEMCOLL_BLOCKED:
                 if (driver->itemBus != 0) {
                     driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                 }
                 break;
-            case HITDRV_REFLECT:
+            case ITEMCOLL_DEFLECTED:
                 break;
             default:
                 break;
@@ -1281,7 +1280,7 @@ inline void ItemObject::FadeIn(float rate) {
     if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
-/* Places a held item at its driver's hand (joint 12): scaled by scale and
+/* Places a held item at its driver's hand (hand joint (KARTJOINT_HAND)): scaled by scale and
  * the character's hand scale, raised by height (scaled) plus the
  * character's hand height, turned by yaw. Mode 1 also fades it in. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
@@ -1304,7 +1303,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         Vec rootPos;
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
         Vec handPos;
-        Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->common.driver, 12));
+        Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->common.driver, KARTJOINT_HAND));
         Matrix4_Copy(local, root);
         Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
         Mtx44_Translate(local, local, handPos);
@@ -1321,8 +1320,11 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     }
 }
 
-/* ==== Item_RenderHandheldByCharacter (0x800da890) ==== */
-void Item_RenderHandheldByCharacter(ItemObject *item,
+/* ==== Item_HoldInHand (0x800da890) ==== */
+/* Puts a held item in its driver's hand (hand joint (KARTJOINT_HAND)): offset and turned by
+ * rotation, scaled by baseScale and the character's hand scale. Mode 1
+ * fades it in, mode 2 grows it to full size over ten frames. */
+void Item_HoldInHand(ItemObject *item,
 Vec offset, Vec rotation,
 int mode, float baseScale)
 {
@@ -1353,7 +1355,7 @@ int mode, float baseScale)
     Mtx_TransposeToMtx44(root, *(Mtx *)item->common.driver->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPosition, root);
     Mtx44_GetTranslation_RowMajor(&jointPosition,
-        *(Mtx *)KartDriver_GetJointByIdx(item->common.driver, 12));
+        *(Mtx *)KartDriver_GetJointByIdx(item->common.driver, KARTJOINT_HAND));
     Matrix4_Copy(work, root);
     Matrix4_PreMultiplyTranslation(-rootPosition.x, -rootPosition.y, -rootPosition.z, work, work);
     Mtx44_Translate(work, work, jointPosition);
@@ -1372,7 +1374,9 @@ int mode, float baseScale)
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
-void Item_RenderCharacterScaledFromJoint12(ItemObject *item,
+/* Item_HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
+ * fades the item in. */
+void Item_HoldInHandEuler(ItemObject *item,
 Vec offset, Vec euler, int mode, float scale)
 {
     float characterScale;
@@ -1395,7 +1399,10 @@ Vec offset, Vec euler, int mode, float scale)
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
-void Item_RenderFlyingFromKart(ItemObject *item, ItemObject *attachment,
+/* Holds an item on the item-set hand model (attachment, see
+ * Item_BuildOrUpdateAttachTransform), raised by height and turned by yaw;
+ * mode 1 fades it in. */
+void Item_HoldOnItemSetHand(ItemObject *item, ItemObject *attachment,
 int mode, float height, float yaw, float scale)
 {
     Mtx44 attachmentTransform;
@@ -1465,7 +1472,7 @@ float matrix[4][4], float inverse[4][4]) {
 
 /* Starts an item thrown from its driver's kart: turned along its
  * direction, its velocity bent to land distance ahead (plus how far the
- * hand, joint 12, is in front of origin), its position kept clear of the
+ * hand, hand joint (KARTJOINT_HAND), is in front of origin), its position kept clear of the
  * kart. */
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
@@ -1477,7 +1484,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         if (origin != 0) {
             Mtx44_GetTranslation_RowMajor(&jointRelative,
-                KartDriver_GetJointByIdx(self->common.driver, 12));
+                KartDriver_GetJointByIdx(self->common.driver, KARTJOINT_HAND));
             Vec3_Subtract_DestFirst(&jointRelative, &jointRelative, origin);
             Vec2_RotateY(&jointRelative, &jointRelative, -self->rotation.y);
             if (jointRelative.z < 0.0f)
@@ -1765,7 +1772,10 @@ float gravity)
 }
 
 /* ==== Item_OrbitAnchorKart (0x800d9340) ==== */
-int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch)
+/* Rides along with the item that hit this one (hitBy) at *off, which
+ * Item_AdvanceTrackedHomingState swings round it, spinning by spinX and
+ * spinY; once that is done or keep is 0 it fades out, and 1 means it has. */
+int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float spinX, float spinY)
 {
     int lost;
     if (self == 0) {
@@ -1783,12 +1793,12 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dY
         }
     }
     Vec3_Add_DestFirst(&self->position, &self->hitBy->position, off);
-    self->rotation.x = Angle_Wrap(self->rotation.x + dYaw);
-    self->rotation.y = Angle_Wrap(self->rotation.y + dPitch);
+    self->rotation.x = Angle_Wrap(self->rotation.x + spinX);
+    self->rotation.y = Angle_Wrap(self->rotation.y + spinY);
     return 0;
 }
 
-/* Pulls the item into joint 13 of the kart common.target, *progress
+/* Pulls the item into teresa joint (KARTJOINT_TERESA) of the kart common.target, *progress
  * rising by 0.02 a frame: it moves that part of the way, shrinks from
  * tetherScale and spins by spinX / spinY. At the end the kart is given the
  * item (its hit alias) and the result is 1, as it is with no item. */
@@ -1809,7 +1819,7 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, Ite
         return 1;
     }
     Mtx44_GetTranslation_RowMajor(
-        &jointPosition, KartDriver_GetJointByIdx(item->common.target, 13));
+        &jointPosition, KartDriver_GetJointByIdx(item->common.target, KARTJOINT_TERESA));
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);

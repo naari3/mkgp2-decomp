@@ -1,14 +1,15 @@
 #ifndef GAME_TYPES_CARDAMAGEACTIONS_H
 #define GAME_TYPES_CARDAMAGEACTIONS_H
 
+#include "game/types/Matrix44.h"
+#include "game/types/Vec3c.h"
+
 /* The car body's damage actions, one of each, owned by clCarObject's item
  * state (car.cpp); the classes and the members are in CarBodyDamage.cpp.
  * Include after clCarObject is complete (IsLanded). */
 /* car.cpp includes it inside an extern "C" block. */
 extern "C++" {
 #include <memory>
-#include "game/types/Matrix44.h"
-#include "game/types/Vec3c.h"
 
 namespace nsCarBodyDamage {
 class clDamageAction;

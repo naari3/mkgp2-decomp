@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_ZPROBE_H
 #define GAME_TYPES_ZPROBE_H
 
+#include "game/types/operator_new.h"
+
 /* A screen point whose depth is read back every frame (zprobe/ZProbe.cpp).
  * Each probe links itself into g_zProbeList when it is built and unlinks
  * itself when it is destroyed; ZProbe_SampleAll reads z for the active
@@ -8,7 +10,6 @@
  * light is hidden. */
 
 #include <dolphin/types.h>
-#include "game/types/operator_new.h"
 
 typedef struct ZProbe {
     unsigned char active;

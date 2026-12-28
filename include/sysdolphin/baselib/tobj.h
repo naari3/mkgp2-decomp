@@ -11,6 +11,7 @@ extern "C" {
 
 void HSD_TObjClearReflectionOffset(void);
 void HSD_TObjSetReflectionOffset(float x, float y);
+struct HSD_TObj *HSD_TObjGetNext(struct HSD_TObj *tobj);
 
 #ifdef __cplusplus
 }

@@ -1,12 +1,36 @@
 #ifndef GAME_DEMOKARTSCENE_H
 #define GAME_DEMOKARTSCENE_H
 
+#include "sound/SoundChannels.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/clDrawManager.h"
+#include "game/clRom.h"
+#include "game/ClRomTable_PurgeAll.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/SceneFog.h"
 #include "game/Scene3D.h"
-
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/Vec.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/KartDriver.h"
+#include "game/types/KartVisual.h"
+#include "game/clGame.h"
+#include "game/types/clDrawManager.h"
+#include "game/types/teSingleton.h"
+#include "game/types/InputPlayer.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/InputMgr.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/math_fns.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/ItemObjectManager.h"
+#include "game/SceneDrawList.h"
+#include "game/TransparentDraw.h"
+#include "game/BootDispatcher.h"
 
 /*
  * Kart demo scenes (0x8020F44C..0x80210A50): a course scene, a kart driver
@@ -18,24 +42,10 @@
  */
 
 extern "C++" {
-#include "game/types/operator_new.h"
 }
-
-#include "game/types/MtxTypes.h"
-
-#include "game/types/Vec.h"
-
-#include "game/types/HSD_JObj.h"
 
 /* The course camera: clACamera. */
 #include "game/types/clACamera.h"
-
-#include "game/types/clNormal3D.h"
-
-#include "game/types/KartDriver.h"
-#include "game/types/KartVisual.h"
-
-#include "game/clGame.h"
 
 /* The demo's kart: a KartDriver built at the display buffer in use. */
 struct DemoDriver : KartDriver {
@@ -55,33 +65,11 @@ struct DemoBase : DemoRoot {
     virtual void _keyB();
 };
 
-#include "game/types/clDrawManager.h"
-#include "game/types/teSingleton.h"
 class clDrawManager;
 
-#include "game/types/InputPlayer.h"
-
-#include "game/DrawEffectPoolFns.h"
 extern "C" {
-extern class clShadow *g_raceCamera;
 struct InputManager;
-struct InputManager *GetInputManager(void);
-#include "game/InputMgr.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/math_fns.h"
-#include "sysdolphin/baselib/jobj.h"
-void HSD_StateInvalidate(int state);
-void SetResourceLoadingFlag(unsigned char on);
-clDrawManager *DrawManager_GetOrCreate(void);
-void SceneLights_Init(void);
-void ClRomTable_ClearPaths(void);
-#include "game/ItemObjectManager.h"
-#include "game/SceneDrawList.h"
-#include "game/TransparentDraw.h"
-#include "game/BootDispatcher.h"
 struct KartVisual;
-int ClRomTable_PurgeAll(void);
-int clRom_PurgeAll(void);
 }
 
 static inline float DemoClamp(float v, float lo, float hi) {

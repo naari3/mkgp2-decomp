@@ -28,18 +28,13 @@ struct HSD_JObj;
 #include "game/Debug.h"
 #include "game/clGame.h"
 #include "game/types/clSea.h"
+#include "sysdolphin/baselib/memory.h"
+#include "libc/string.h"
+#include "dolphin/os/OSCache.h"
 
 extern "C" {
 /* baselib/memory.h renumbers this unit's compiler labels; its two
  * allocator functions are declared here instead */
-void *HSD_MemAlloc(unsigned int size);
-void HSD_Free(void *p);
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-void *memcpy(void *dst, const void *src, unsigned int n);
-/* SDK and C library prototypes; see the note above */
-void DCFlushRange(void *p, unsigned int n);
 }
 
 /* Texture-coordinate wave on one joint of the sea model. */

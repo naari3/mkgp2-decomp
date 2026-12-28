@@ -79,7 +79,7 @@ struct ItemObject {
     void CheckKartCollision(ItemObject *item);
     void CheckPairCollision(ItemObject *b);
     float HomingSteerAngle(const Vec *origin, float currentYaw, int scanEnabled);
-    void LogDefeat(int team);
+    void LogHit(int ownerSlot);
     float GetGain();
     void SetVelocityAlongGround(const Vec *origin, float yaw);
     ItemObject *FindStuckOnTarget(KartDriver *target);

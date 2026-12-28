@@ -8,6 +8,7 @@
  * TextRenderer_GetInstance.c and TexMgr.cpp.
  */
 #include "game/TextRendererPrivate.h"
+#include "libc/wchar.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"
@@ -862,7 +863,6 @@ void *g_textRenderer;
  */
 /* wcscpy on the game's 16-bit characters: MSL_C/wstring.h says wchar_t, which
  * is a type of its own in C++. */
-unsigned short *wcscpy(unsigned short *, const unsigned short *);
 
 /* Glyph lookup: the sprite resource of a character code in sGlyphTable, for
  * the normal, large and alt fonts. Two-byte codes (bit 0x8000 set) are in the

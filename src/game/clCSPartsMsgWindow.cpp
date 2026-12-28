@@ -12,12 +12,11 @@
 #include "game/InputMgr.h"
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/SpriteHandle.h"
+#include "libc/stdio.h"
 
 typedef struct { char c[256]; } TextBuf;
 
 extern "C" {
-/* MSL's <stdio.h> is not on the game units' include path */
-extern int vsprintf(char *buf, const char *fmt, va_list args);
 
 struct InputManager;
 }

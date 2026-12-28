@@ -1,10 +1,10 @@
 #ifndef GAME_TYPES_CLFLOWROULETTE_H
 #define GAME_TYPES_CLFLOWROULETTE_H
 
-#include <memory>
-
 #include "game/types/clFlowProcess.h"
 #include "game/types/ResCtrl.h"
+
+#include <memory>
 
 struct SpritePairOwner;
 struct SpriteAnimHandle;

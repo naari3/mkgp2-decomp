@@ -9,6 +9,7 @@
 #define TESINGLETON_DTOR_SPECIALIZED
 /* Ahead of dolphin/os.h: its <memory> brings the MSL va_list. */
 #include "game/types/clCarObject.h"
+#include "libc/wchar.h"
 #include "game/RankLog.h"
 #include "dolphin/os.h"
 #include "game/mapeffect/clItemboxCheck.h"
@@ -27,14 +28,7 @@ extern "C" {
 #include <stdint.h>
 #endif
 
-/* RankLog / TitleTracker (0x800A5CEC..0x800A8D34): per-race stat counters
- * used to pick the player's title after a race, the title check
- * predicates and the name/title lookup. Each counter method takes the
- * tracker singleton (unused) and a display slot that must be the local
- * player's.
- *
- * The name lookups share the read-only table of 187 bilingual titles.
- */
+/* The name lookups share the read-only table of 187 bilingual titles. */
 
 #include "game/types/RoundResult.h"
 #include "game/types/KartDriver.h"
@@ -566,7 +560,6 @@ unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
 #include "game/os_time.h"
 #include "game/Backup.h"
-extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 
 int DateTitle_GetHourSlot(void); /* defined below */
 
@@ -887,7 +880,7 @@ const char *clRankLog::GetTitleName(int title, unsigned char count, int unused, 
     return g_titleTextBuf;
 }
 
-extern "C++" void clRankLog::initStartRace()
+void clRankLog::initStartRace()
 {
     DebugPrintf("clRanklog::initStartRace\n");
     g_raceResult = -1;
@@ -931,7 +924,7 @@ extern "C++" void clRankLog::initStartRace()
     g_playerDataAtRaceStart = g_playerData;
 }
 
-extern "C++" void clRankLog::Reset()
+void clRankLog::Reset()
 {
     DebugPrintf("clRanklog::Reset\n");
     g_roundCount = 0;
@@ -942,7 +935,7 @@ extern "C++" void clRankLog::Reset()
     ResetRaceStagingState();
 }
 
-extern "C++" void clRankLog::ResetRaceStagingState()
+void clRankLog::ResetRaceStagingState()
 {
     g_titleResultDetermined = 0;
     SetTitle(0, 0);
@@ -1002,7 +995,7 @@ void clRankLog::HandleRaceResult(int result, int running) {
 
 void Empty_NokoNokoHook(int hook, int value, int text) {}
 
-extern "C++" void clRankLog::CaptureRoundContext(int v, float f)
+void clRankLog::CaptureRoundContext(int v, float f)
 {
     g_titleRoundRank = v;
     g_titleRoundTime = f;
@@ -1021,14 +1014,14 @@ void clRankLog::OnRoundComplete() {
     g_roundCount++;
 }
 
-extern "C++" void clRankLog::IncJumpCount(int slot)
+void clRankLog::IncJumpCount(int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_jumpCount++;
     }
 }
 
-extern "C++" void clRankLog::OnDriftEnd(int slot, float seconds)
+void clRankLog::OnDriftEnd(int slot, float seconds)
 {
     if (IsLocalSlot(slot) == 1) {
         if (seconds >= 5.0f) {
@@ -1037,21 +1030,21 @@ extern "C++" void clRankLog::OnDriftEnd(int slot, float seconds)
     }
 }
 
-extern "C++" void clRankLog::OnItemBoxHit(int slot)
+void clRankLog::OnItemBoxHit(int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_itemboxHitPending = 1;
     }
 }
 
-extern "C++" void clRankLog::OnBoxItem(int slot, int)
+void clRankLog::OnBoxItem(int slot, int)
 {
     if (IsLocalSlot(slot) == 1) {
         g_boxItems++;
     }
 }
 
-extern "C++" void clRankLog::OnItemUsed(int slot, int kind)
+void clRankLog::OnItemUsed(int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
         g_itemsUsed++;
@@ -1061,7 +1054,7 @@ extern "C++" void clRankLog::OnItemUsed(int slot, int kind)
     }
 }
 
-extern "C++" void clRankLog::OnItemHitKart(int slot, int kind)
+void clRankLog::OnItemHitKart(int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
         g_itemHits++;
@@ -1075,21 +1068,21 @@ extern "C++" void clRankLog::OnItemHitKart(int slot, int kind)
     }
 }
 
-extern "C++" void clRankLog::OnShieldBlock(int slot, int)
+void clRankLog::OnShieldBlock(int slot, int)
 {
     if (IsLocalSlot(slot) == 1) {
         g_shieldBlocks++;
     }
 }
 
-extern "C++" void clRankLog::OnHit(int slot)
+void clRankLog::OnHit(int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_timesHit++;
     }
 }
 
-extern "C++" void clRankLog::OnKartBump(int slot, const KartDriver *a, const KartDriver *b)
+void clRankLog::OnKartBump(int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {
         int ka;
@@ -1103,7 +1096,7 @@ extern "C++" void clRankLog::OnKartBump(int slot, const KartDriver *a, const Kar
     }
 }
 
-extern "C++" void clRankLog::OnWallHit(int slot)
+void clRankLog::OnWallHit(int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_wallHits++;
@@ -1126,7 +1119,7 @@ void clRankLog::TickWrongWay(int slot, unsigned char reversing) {
 
 /* Called by CoinSystem with the number of coins on the course; a course with
  * coins starts the coin grade at 2 (no coin taken yet). */
-extern "C++" void clRankLog::SetCourseCoinCount(int v)
+void clRankLog::SetCourseCoinCount(int v)
 {
     g_courseCoinCount = v;
     if (v > 0) {
@@ -1136,7 +1129,7 @@ extern "C++" void clRankLog::SetCourseCoinCount(int v)
 
 /* For the local kart: when round 1 ends with every coin of the course taken,
  * coin grade 0; clears the item-box and hazard-zone masks. */
-extern "C++" void clRankLog::ResetPerRound(int slot, int newRound)
+void clRankLog::ResetPerRound(int slot, int newRound)
 {
     if (IsLocalSlot(slot) == 1) {
         if (newRound == 1 && g_courseCoinCount > 0) {
@@ -1151,7 +1144,7 @@ extern "C++" void clRankLog::ResetPerRound(int slot, int newRound)
 
 /* For the local kart: stores result and score; coin grade 1 when the kart
  * holds as many coins as the course has. */
-extern "C++" void clRankLog::SetRaceResult(int slot, int result, int score)
+void clRankLog::SetRaceResult(int slot, int result, int score)
 {
     if (IsLocalSlot(slot) == 1) {
         if (g_courseCoinCount > 0 && g_courseCoinCount == g_rankLogPrevCoins) {

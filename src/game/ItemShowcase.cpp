@@ -3,6 +3,7 @@
  * effect with a sparkle animation set) shown on the item get screen.
  */
 
+#include "game/ItemShowcase.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"

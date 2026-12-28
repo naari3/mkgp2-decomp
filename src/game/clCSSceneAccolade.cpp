@@ -38,7 +38,6 @@ extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 /* the C++ runtime's array destructor helper (no header on the game units' path) */
-void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 #include "game/ResourceTable.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/FaceEffect.h"

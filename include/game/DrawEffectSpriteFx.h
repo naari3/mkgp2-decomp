@@ -1,6 +1,9 @@
 #ifndef GAME_DRAWEFFECTSPRITEFX_H
 #define GAME_DRAWEFFECTSPRITEFX_H
 
+#include "game/types/DrawEffect.h"
+#include "game/types/ItemObject.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -10,13 +13,6 @@ struct KartDriver;
 struct ItemObject;
 void OjamaScreen_BindKarts(ItemObject *o, KartDriver *thrower, KartDriver *victim);
 void OjamaScreen_Update(ItemObject *self);
-
-}
-
-#include "game/types/DrawEffect.h"
-#include "game/types/ItemObject.h"
-
-extern "C" {
 
 void UsaMimiEars_Update(ItemObject *self);
 void ToonSmoke_SpawnAll(DrawEffect *parent);

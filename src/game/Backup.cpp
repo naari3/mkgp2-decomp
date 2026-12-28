@@ -5,6 +5,7 @@
  * shutdown commit and the boot-time load. */
 
 #include "dolphin/os.h"
+#include "libc/wchar.h"
 #include "game/Backup.h"
 #include "game/PCBCheck.h"
 #include "triforce/acsocket.h"
@@ -12,7 +13,8 @@
 #include "game/os_time.h"
 #include "game/types/BackupData.h"
 #include "game/types/OSCalendarTime.h"
-#include "game/types/CoinCounters.h"
+#include "triforce/amcoin.h"
+#include "triforce/coin_config.h"
 #include "game/types/HiScoreName.h"
 #include "game/types/OperationClockState.h"
 #include "game/types/PlayStats.h"
@@ -71,10 +73,7 @@ BackupConfig g_backupReadDesc;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
-/* triforce/amcoin.h takes a CoinStats *; this unit fills its own CoinCounters view */
-extern void AmCoin_GetStats(CoinCounters *out);
 extern int BackupWriteSlot1(unsigned int chan, void *data);
-extern unsigned int wcslen(const wchar *s); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/PlayStats.h"
 } /* extern "C" */
 
@@ -249,7 +248,7 @@ int Backup_ClearHiScores(void)
                         if (rank < 10) {
                             HiScoreName *rec = &names[rank];
                             for (int k = 0; k < 6; k++) rec->name[k] = 0;
-                            for (c = 0; c < wcslen(g_defaultHiScoreNames[course]) && c < 5; c++) {
+                            for (c = 0; c < wcslen((const unsigned short *)g_defaultHiScoreNames[course]) && c < 5; c++) {
                                 rec->name[c] = g_defaultHiScoreNames[course][c];
                             }
                             rec->kart = sDefaultHiScoreKarts[course];
@@ -419,7 +418,7 @@ void Backup_PublishShadowCopy(void) {
  * backup is unavailable or busy. */
 int Backup_LoadFromMemoryOrInit(void)
 {
-    CoinCounters coins;
+    CoinStats coins;
 
     if (g_backupAvailable == 0) {
         return 0;

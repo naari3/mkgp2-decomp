@@ -28,4 +28,14 @@ typedef struct CoinSlot {
     /* 0x0E */ unsigned short service;
 } CoinSlot;
 
+/* What AmCoin_GetStats fills: coins by chute and the credits they gave. */
+typedef struct CoinStats {
+    /* 0x00 */ unsigned long coins[4];
+    /* 0x10 */ unsigned long totalCoins;
+    /* 0x14 */ unsigned long paidCredits;
+    /* 0x18 */ unsigned long serviceCredits;
+    /* 0x1C */ unsigned long allCredits;
+    /* 0x20 */ unsigned long pad[8];
+} CoinStats;
+
 #endif

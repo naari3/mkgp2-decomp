@@ -1,4 +1,5 @@
 /* Frees the global model bank and every model pair it holds. */
+#include "game/ModelBank.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/ModelBank.h"
 #include "game/GameIds.h"

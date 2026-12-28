@@ -24,6 +24,7 @@
  */
 /* The head of .rodata: tables of shared headers, in this order. Nothing here
  * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */
+#include "game/clCSSceneAccoladeTA.h"
 #include "game/Clamp.h"
 #include "game/speed_curves.h"
 #include "game/types/ResCtrl.h"
@@ -387,8 +388,8 @@ void clCSSceneAccoladeTA::Update() {
             delete entry;
             entry = 0;
             ItemDisplay_GetOrCreate()->Hide();
-            RecName *rec = TaRecord_GetEntry_Current(rank);
-            for (int k = 0; k < 6; k++) rec->c[k] = name.c[k];
+            TaEntry *rec = TaRecord_GetEntry_Current(rank);
+            for (int k = 0; k < 6; k++) rec->name[k] = name.c[k];
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             state = STATE_NAME_ENTERED;
             timer = 0.0f;

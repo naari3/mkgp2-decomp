@@ -39,15 +39,10 @@ struct HSD_CObj;
 #include "game/Debug.h"
 #include "game/types/clRBBubble.h"
 #include "game/JObjNav.h"
+#include "sysdolphin/baselib/dobj.h"
 
 extern "C" {
-/* SDK and sysdolphin prototypes on the game-side types this file uses:
- * baselib/dobj.h redefines types/HSD_DObj.h, and dolphin/mtx.h needs the
- * MSL C headers, which this unit builds without. */
 #include "sysdolphin/baselib/mobj.h"
-/* as above */
-void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
-void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin.

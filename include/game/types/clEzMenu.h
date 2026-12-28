@@ -1,13 +1,15 @@
 #ifndef GAME_TYPES_CLEZMENU_H
 #define GAME_TYPES_CLEZMENU_H
+
 #include "game/types/pmf.h"
 #include "game/StrPcbDevice.h"
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
-
 #include "game/types/G2DSprite.h"
 #include "game/types/TPLHolder.h"
 #include "game/types/clSceneInterface.h"
+#include "game/G2DLoad.h"
+
 struct clEzMenu : clSceneInterface {
     /* state: the index of the Tick* / Draw* pair Update and Draw call
      * (liveA / liveB in clEzMenu.cpp), named after the Tick */
@@ -80,7 +82,5 @@ extern char clEzMenu_data_804E4C28[];
 void DebugHook_EzMenuDone(clEzMenu *menu);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int phase);
-#include "game/G2DLoad.h"
-void G2D_End();
 }
 #endif

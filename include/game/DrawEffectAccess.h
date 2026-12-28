@@ -1,6 +1,8 @@
 #ifndef GAME_DRAWEFFECTACCESS_H
 #define GAME_DRAWEFFECTACCESS_H
 
+#include "game/Item.h"
+
 /* Declarations for DrawEffect pool entries (see DrawEffectPool.h) and the
  * VfxSlot / Vec helpers their per-frame callbacks call. */
 #include "game/types/Vec.h"
@@ -11,9 +13,6 @@
 #include "game/types/VfxSlot.h"
 #include "game/MathLib.h"
 struct KartDriver;
-extern "C" {
-unsigned char Kart_IsFirstPersonViewer(struct KartDriver *driver);
-}
 #include "game/KartItem.h"
 
 static inline void DrawEffect_TickTimer(unsigned int *t)

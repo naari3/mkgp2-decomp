@@ -557,7 +557,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
 }
 
 extern "C" {
-unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(PlayerData *,int);
+unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(const PlayerData *,int);
 /* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();

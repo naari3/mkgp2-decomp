@@ -1,6 +1,8 @@
 #ifndef GAME_CHOICEPANELCLASS_H
 #define GAME_CHOICEPANELCLASS_H
 
+#include "game/types/TextManager.h"
+
 /* What a unit that owns a yes/no panel includes first: the panel as the
  * class it is (std::vector lists, owning sprite slots), so that
  * game/ChoicePanelInline.h can follow the unit's own headers.
@@ -11,7 +13,6 @@
  * "Where a function lands in a -sym on unit"). */
 #include <vector>
 struct Sprite;
-#include "game/types/TextManager.h"
 #include <memory>
 
 #endif /* GAME_CHOICEPANELCLASS_H */

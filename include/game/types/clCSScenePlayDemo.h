@@ -1,10 +1,12 @@
 #ifndef GAME_TYPES_CLCSSCENEPLAYDEMO_H
 #define GAME_TYPES_CLCSSCENEPLAYDEMO_H
+
 #include "game/types/clSceneInterface.h"
 #include "game/types/size_t.h"
 #include "game/types/DemoRace.h"
-extern "C++" {
 #include "game/types/operator_new.h"
+
+extern "C++" {
 }
 struct clCSScenePlayDemo : clSceneInterface {
     virtual ~clCSScenePlayDemo();

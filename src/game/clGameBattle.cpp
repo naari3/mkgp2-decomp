@@ -1,4 +1,4 @@
-/* clGameBattle: the VS / battle game mode (.text 0x8009E0D4..0x800A06D0,
+/* clGameBattle: the linked versus race, GAMEMODE_VS (.text 0x8009E0D4..0x800A06D0,
  * .rodata 0x80320960..0x80321178, .data 0x8040E728..0x8040E780,
  * .sdata 0x806CF150..0x806CF160).
  *
@@ -8,10 +8,7 @@
  * the class action of clGameBattle runs first (base list, vtable, names
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
- * destructor (0x800A0688), queued by the constructor's base vtable store.
- * address, still a separate unit).
- *
- * Every part uses the real symbol names (no `_pN` aliases left). */
+ * destructor (0x800A0688), queued by the constructor's base vtable store. */
 #include "game/RaceSound.h"
 #include "game/clItemBoxManager.h"
 #include "game/GameIds.h"
@@ -131,9 +128,9 @@ extern int g_vsPeerLap;
 extern unsigned char g_btUnreadFlag;
 }
 
-/* clGameBattle::clGameBattle @ 0x800A05D0: battle-mode constructor. Sets game mode 2
- * (battle), resets the race slots for four karts and starts the voice
- * system, logging each step. */
+/* clGameBattle::clGameBattle @ 0x800A05D0: the linked versus race (the game
+ * calls it a battle in its own strings). Sets GAMEMODE_VS, resets the race
+ * slots for four karts and starts the voice system, logging each step. */
 clGameBattle::clGameBattle()
 {
     g_gameMode = GAMEMODE_VS;
@@ -203,7 +200,7 @@ extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
-extern unsigned long *HSD_RandSeedPtr;
+#include "sysdolphin/baselib/random.h"
 class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern PathManager* g_vsPathManager;
@@ -220,7 +217,7 @@ void VSMode_Init(void* self_)
 {
     clGameBattle* self = (clGameBattle*)self_;
     ProcessSystemTick("start battle load!");
-    HSD_RandSeedPtr = (unsigned long *)g_vsRandSeed;
+    HSD_RandSeedPtr = (int *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
@@ -386,10 +383,10 @@ void VSMode_Init(void* self_)
                 }
             } else {
                 g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
-                g_itemSelects[i]->AddSlotItem(0x3D, 1);
-                g_itemSelects[i]->AddSlotItem(0x2B, 1);
-                g_itemSelects[i]->AddSlotItem(0x17, 1);
-                g_itemSelects[i]->AddSlotItem(0x32, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_TERESA, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_DASH_KINOKO, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_BANANA, 1);
             }
         } else {
             g_itemSelects[i] = 0;
@@ -576,7 +573,7 @@ class clItemBoxManager;
 static void VsSeedRandom(void)
 {
     memset(g_vsRandSeed, 0, 4);
-    HSD_RandSeedPtr = (unsigned long *)g_vsRandSeed;
+    HSD_RandSeedPtr = (int *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     Rand_SetSeedDebug(SyncSlot_GetRecv()->randomSeed);
     g_tamagoPickCursor = SyncSlot_GetRecv()->randomSeed;

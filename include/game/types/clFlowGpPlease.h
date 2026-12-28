@@ -1,8 +1,9 @@
 #ifndef GAME_TYPES_CLFLOWGPPLEASE_H
 #define GAME_TYPES_CLFLOWGPPLEASE_H
 
-#include <list>
 #include "game/types/clFlowProcess.h"
+
+#include <list>
 
 namespace nsMenuUtil { struct clMenuNode; }
 

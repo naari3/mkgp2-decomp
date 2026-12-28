@@ -130,9 +130,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_RenderCharacterScaledFromJoint12(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
+                Item_HoldInHandEuler(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, sRenderOffset, sRenderRotation, 1, 1.4f);
+                Item_HoldInHandEuler(self, sRenderOffset, sRenderRotation, 1, 1.4f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -143,7 +143,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
                 Item_Discard(self, &w->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));
+                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
                 break;
             }
             break;

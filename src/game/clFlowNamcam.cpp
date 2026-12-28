@@ -44,6 +44,7 @@
 #include "game/types/clFlowNamcam.h"
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
+#include "libc/stdlib.h"
 
 extern "C" {
 struct InputManager;
@@ -51,8 +52,6 @@ struct InputManager;
 /* clEzNamCam2's image copy; its header (NamCamFlow_missing_private.h) also
  * brings that unit's GX inlines, so the prototype is repeated here. */
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
-/* MSL's <stdlib.h> is not on the game units' include path */
-int rand(void);
 
 extern unsigned char g_confirmFlag;
 

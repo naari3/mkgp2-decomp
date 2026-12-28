@@ -185,7 +185,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 12));
+    Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
 }
 
 /* Flies at its target, bouncing off walls (sound 0xCB), and turns into the

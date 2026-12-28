@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLEFACEPOLY_H
 #define GAME_TYPES_CLEFACEPOLY_H
 
+#include "game/types/mtx_fns.h"
+
 /* clEFacePoly, the face polygon of a rival drawn by clEnemyFace, and
  * clEFacePolyEffect, its reaction to an item hit (EnmyFaceEffect.cpp has
  * the members). The includer defines Vec3c, Mtx and KartDriver first.
@@ -8,7 +10,6 @@
 struct clNormal3D;
 
 extern "C" {
-#include "game/types/mtx_fns.h"
 int rand(void);
 }
 

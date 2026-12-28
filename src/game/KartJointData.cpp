@@ -13,6 +13,7 @@
  * The table names are the first string of each table.
  */
 
+#include "game/KartJointData.h"
 /* --- .sdata 0x806CF018 --- */
 float g_kartSteerStep = 0.06f;
 float g_kartAnimDamageSpeed = 2.0f;

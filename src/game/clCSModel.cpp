@@ -115,7 +115,7 @@ PreviewLists::~PreviewLists() {}
 
 /* A menu model from file, drawn with the shared orthographic camera and
  * preview light (both taken here, given back in the destructor). */
-extern "C++" clCSModel::clCSModel(const char *file, unsigned char flag) {
+clCSModel::clCSModel(const char *file, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     model = 0;

@@ -1,6 +1,7 @@
-#include "game/GameIds.h"
 #ifndef GAME_TYPES_CLSEQENDING_H
 #define GAME_TYPES_CLSEQENDING_H
+
+#include "game/GameIds.h"
 
 /* One of the three game modes of main.cpp, which includes
  * this file after its helpers (input_state, DEMOPuts, ...). Every function

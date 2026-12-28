@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLSTREAM_H
 #define GAME_TYPES_CLSTREAM_H
 
-#include "game/types/DVDFileInfo.h"
+#include "dolphin/dvd.h"
 
 struct StreamInfo;
 

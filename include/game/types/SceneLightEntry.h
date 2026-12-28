@@ -13,17 +13,17 @@
  * accessed by name */
 typedef struct SceneLightEntry {
     HSD_LObj *handle;                     /* 0x00 (result of HSD_LObjLoadDesc) */
-    BuiltinLightDesc desc;           /* 0x04 */
-    BuiltinWObjDesc position;        /* 0x20, desc.position -> here or 0 */
-    BuiltinWObjDesc interest;        /* 0x34, desc.interest -> here or 0 */
+    HSD_LightDesc desc;           /* 0x04 */
+    HSD_WObjDesc position;        /* 0x20, desc.position -> here or 0 */
+    HSD_WObjDesc interest;        /* 0x34, desc.interest -> here or 0 */
     float shininess;                 /* 0x48, desc.u of an infinite light */
-    BuiltinLightPointDesc point;     /* 0x4C, desc.u of a point light */
-    BuiltinLightSpotDesc spot;       /* 0x58, desc.u of a spot light */
+    HSD_LightPointDesc point;     /* 0x4C, desc.u of a point light */
+    HSD_LightSpotDesc spot;       /* 0x58, desc.u of a spot light */
     unsigned char pad_6C[0x18];
     SceneLightEntry(); /* TransparentDraw.cpp */
     ~SceneLightEntry();
 
-    int Init(BuiltinLightDesc *desc);
+    int Init(HSD_LightDesc *desc);
 } SceneLightEntry;
 
 #endif /* GAME_TYPES_SCENELIGHTENTRY_H */

@@ -1,11 +1,12 @@
 #ifndef GAME_TYPES_CLTIMDISP_H
 #define GAME_TYPES_CLTIMDISP_H
 
+#include "game/types/clCDispInterface.h"
+
 /* clTimDisp: the time-left display of the race HUD (game/clTimDisp.cpp). */
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
-#include "game/types/clCDispInterface.h"
 class clFloatCounter;
 struct LastSecondsDigit;
 struct clTimDisp : clCDispInterface {

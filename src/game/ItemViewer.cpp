@@ -9,6 +9,7 @@
  * in reverse address order (docs/notes/rtti_classes.md, "clItemViewer").
  */
 
+#include "game/ItemViewer.h"
 #include "game/InputButtons.h"
 #include "game/FlowScene.h"
 #include "game/TextRenderer_Draw.h"

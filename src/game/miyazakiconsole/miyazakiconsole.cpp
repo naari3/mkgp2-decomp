@@ -9,16 +9,13 @@
 #include "sysdolphin/baselib/memory.h"
 #include "libc/string.h"
 #include "game/miyazakiconsole/miyazakiconsole.h"
+#include "libc/stdio.h"
 
 extern "C" {
 unsigned int g_dbgConsoleCols = 50;
 unsigned int g_dbgConsoleRows = 30;
 char g_dbgConsolePrintBuf[0x100];
 char *g_dbgConsoleBuf;
-/* MSL's <stdio.h> is not on the game units' include path */
-extern int vsprintf(char *buf, const char *fmt, va_list ap);
-
-/* MSL's <string.h> is not on the game units' include path */
 
 /* Under the unit's -inline deferred the functions are generated last
  * to first: Printf, Flush, Clear, Free, Init in .text. */

@@ -3,6 +3,8 @@
 
 #include "game/types/clMnYesNoSupport.h"
 #include "game/GameIds.h"
+#include "game/types/YesNoPos.h"
+#include "game/SpriteHandle.h"
 
 /*
  * Two-choice selector (0x80204474..0x80207324): clMnYesNoWindow owns a task list
@@ -19,10 +21,8 @@
 
 extern "C" {
 
-#include "game/types/YesNoPos.h"
 extern const YesNoPos g_yesNoArrowStartPos;
 
-#include "game/SpriteHandle.h"
 }
 
 struct ResCtrl;

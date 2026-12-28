@@ -21,7 +21,7 @@
 #include "game/types/clCarObject.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clLineManager.h"
-#include "game/types/HsdRefObj.h"
+#include "game/types/HSD_Obj.h"
 #include "game/clGameBattle.h"
 #include "game/clGameMain.h"
 #include "game/ItemShowcase.h"
@@ -429,7 +429,7 @@ clGameTimeAttack::~clGameTimeAttack()
     delete g_taItemIcon;
     ProcessSystemTick("map free!");
     if (g_taShadowLight != 0) {
-        HsdRef_Unref((HsdRefObj *)g_taShadowLight);
+        HsdRef_Unref((HSD_Obj *)g_taShadowLight);
         g_taShadowLight = 0;
     }
     ItemObjectManager_Reset();

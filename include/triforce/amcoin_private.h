@@ -4,15 +4,6 @@
 
 #include "triforce/coin_config.h"
 
-typedef struct CoinStats {
-    /* 0x00 */ u32 coins[4];
-    /* 0x10 */ u32 totalCoins;
-    /* 0x14 */ u32 paidCredits;
-    /* 0x18 */ u32 serviceCredits;
-    /* 0x1C */ u32 allCredits;
-    /* 0x20 */ u32 pad[8];
-} CoinStats;
-
 typedef struct CoinChute {
     /* 0x00 */ u16 count[4];
     /* 0x08 */ u32 timer;

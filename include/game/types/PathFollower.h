@@ -1,13 +1,14 @@
 #ifndef GAME_TYPES_PATHFOLLOWER_H
 #define GAME_TYPES_PATHFOLLOWER_H
 
+#include "game/types/PathCursor.h"
+
 /* A computer kart's position on the course paths (PathFollower.cpp):
  * which path it follows, the cursor on it and the waypoint it is heading
  * for. clEnemyRunInterface owns one. C++ only. */
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
-#include "game/types/PathCursor.h"
 
 struct KartDriver;
 

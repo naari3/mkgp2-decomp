@@ -1,27 +1,24 @@
 #ifndef GAME_DLISTUTIL_EXTRACT_PRIVATE_H
 #define GAME_DLISTUTIL_EXTRACT_PRIVATE_H
+
 #include "game/types/gx_data.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/VtxAttrEntry.h"
+#include "game/types/DListPObj.h"
+#include "game/types/DListQuad.h"
+#include "game/types/DListQuadInfo.h"
+#include "game/DListBoundsPrivate.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/JObjInline.h"
 
 #include <sysdolphin/baselib/jobj.h>
 
 /* dolphin/mtx.h pulls in libc headers unavailable to this game flag recipe. */
 #include "game/types/Vec.h"
 typedef Vec Vec;
-#include "game/types/mtx_fns.h"
 
 /* Private views of the display-list descriptors used by these extractors. */
 #include "game/types/DListVtxDesc.h"
-
-#include "game/types/VtxAttrEntry.h"
-
-#include "game/types/DListPObj.h"
-
-#include "game/types/DListQuad.h"
-
-#include "game/types/DListQuadInfo.h"
-
-#include "game/DListBoundsPrivate.h"
-#include "sysdolphin/baselib/jobj.h"
 
 static inline unsigned int DListCmdSize(unsigned char *p) {
     switch (*p) {
@@ -62,8 +59,6 @@ static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
     }
     return 0;
 }
-
-#include "game/JObjInline.h"
 
 static inline MtxPtr DListGetMatrix(HSD_JObj *jobj) {
     return HSD_JObjGetMtxPtr(jobj);

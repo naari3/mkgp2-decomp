@@ -1,20 +1,19 @@
 #ifndef GAME_TESTMENUPAGE_H
 #define GAME_TESTMENUPAGE_H
 
+#include "game/types/clInputInterface.h"
+#include "game/types/TestPage.h"
+#include "game/InputMgr.h"
+#include "game/DisplayContext.h"
+
 /* Shared declarations for the operator test-menu pages. Each page handler
  * is called by UI_PageDispatcher as Page(self, phase, -1): phase 0 enters
  * the page, 1 handles input, 2 draws. */
 
-#include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
-
-#include "game/types/TestPage.h"
 
 extern "C" {
 struct InputManager;
-struct InputManager *GetInputManager(void);
-#include "game/InputMgr.h"
-#include "game/DisplayContext.h"
 }
 
 /* Draws a menu table; entry `sel` blinks. */

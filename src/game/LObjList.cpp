@@ -17,17 +17,17 @@ HSD_LObj *g_sceneLights;
  * ambient light that heads the list. */
 float g_sceneKeyLightShininess = 16.0f;
 float g_sceneFillLightShininess = 16.0f;
-BuiltinWObjDesc g_sceneKeyLightPos = { 0, { -1.0f, 1.0f, -1.0f }, 0 };
-BuiltinLightDesc g_sceneKeyLightDesc = {
+HSD_WObjDesc g_sceneKeyLightPos = { 0, { -1.0f, 1.0f, -1.0f }, 0 };
+HSD_LightDesc g_sceneKeyLightDesc = {
     0, 0, 0x000D, 0, { 0x7F, 0x7F, 0x7F, 0x00 },
     &g_sceneKeyLightPos, 0, &g_sceneKeyLightShininess
 };
-BuiltinWObjDesc g_sceneFillLightPos = { 0, { 1.0f, 1.0f, 1.0f }, 0 };
-BuiltinLightDesc g_sceneFillLightDesc = {
+HSD_WObjDesc g_sceneFillLightPos = { 0, { 1.0f, 1.0f, 1.0f }, 0 };
+HSD_LightDesc g_sceneFillLightDesc = {
     0, &g_sceneKeyLightDesc, 0x000D, 0, { 0x7F, 0x7F, 0x7F, 0x00 },
     &g_sceneFillLightPos, 0, &g_sceneFillLightShininess
 };
-BuiltinLightDesc g_sceneDefaultLightDesc = {
+HSD_LightDesc g_sceneDefaultLightDesc = {
     0, &g_sceneFillLightDesc, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF }, 0, 0, 0
 };
 
@@ -50,7 +50,7 @@ inline void LObjList::LoadSceneLights(unsigned char chainLights) {
     int i;
     if (scene->lights) {
         if (chainLights == 1) {
-            BuiltinLightDesc *prev = scene->lights[0]->desc;
+            HSD_LightDesc *prev = scene->lights[0]->desc;
             if (!prev) {
                 return;
             }

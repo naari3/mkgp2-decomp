@@ -13,6 +13,7 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
+#include "game/clEnemyRunInterface.h"
 #include "game/types/clLineManager.h"
 #include "game/MathLib.h"
 #include "game/types/clEnemyThink.h"
@@ -49,12 +50,12 @@
 #include "game/types/Matrix44.h"
 #include "game/Terrain.h"
 #include "game/FlowScene.h"
+#include "game/types/Mtx34Orthonormalize.h"
+#include "game/QuadFrame.h"
 
 extern "C" {
 double cos(double);
 double sin(double);
-void QuadFrame_FromPackedCorners(float *, float *, float *);
-void Mtx34_Orthonormalize(float (*m)[4]);
 }
 
 /* The free functions of this TU that call each other, with their real
@@ -1058,9 +1059,9 @@ bool clEnemyRunInterface::KartCollisionCheck() {
             clCarObject *car = GetPlayerCarBySlot(slot);
             if (car) {
                 float *matrix = car->GetTransformMatrix();
-                float rotationMatrix[12];
+                float rotationMatrix[3][4];
                 float rotation[4];
-                Mtx4x4_TransposeTo4x3(matrix, rotationMatrix);
+                Mtx4x4_TransposeTo4x3(matrix, rotationMatrix[0]);
                 HSD_MtxGetRotation(rotationMatrix, rotation);
                 Vec angles = {0.0f, 0.0f, 0.0f};
                 angles.x = 0.017453292f * rotation[0];

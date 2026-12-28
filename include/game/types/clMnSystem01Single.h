@@ -1,40 +1,32 @@
 #ifndef CLMNSYSTEM01SINGLE_H
 #define CLMNSYSTEM01SINGLE_H
 
+#include "game/Sci2CardRW.h"
+#include "game/PlayerData_IsUraUnlocked.h"
+#include "game/clCSSceneCreators.h"
+#include "game/types/clMnSystem.h"
 #include "game/clsound/ClSound.h"
+#include "game/FlowScene.h"
+#include "game/types/clSceneInterface.h"
+#include "game/types/clMnSetting.h"
+#include "game/types/MenuFactoryId.h"
+#include "game/types/PlayerData.h"
+#include "game/types/clMenuInput.h"
+#include "game/clMnLabel.h"
+#include "game/clGame.h"
+#include "game/clMnSetting.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
+
 /*
  * 0x8020BD68..0x8020C650: grand prix menu scene (same menuFactory state
  * machine as the battle menu, plus the class / cup preselect).
  */
 
-#include "game/FlowScene.h"
-
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
-#include "game/types/clSceneInterface.h"
 
-#include "game/types/clMnSetting.h"
-#include "game/types/MenuFactoryId.h"
-
-#include "game/types/PlayerData.h"
-
-#include "game/types/clMenuInput.h"
-
-#include "game/clMnLabel.h"
 extern "C" {
-#include "game/clGame.h"
-extern int g_cardMode;
-void card_force_backup_now(void);
-bool PlayerData_IsUraUnlocked(PlayerData *pd, int ccClass);
-clMnTaskInterface *clMnBackTask_Create(int id);
-#include "game/clMnSetting.h"
 struct clSceneInterface;
-struct clSceneInterface *clMnCard_Create(void);
-clSceneInterface *clEzNamCam2_Create(int player, int mode);
-clSceneInterface *clCSSceneCardBrowse_Create(void);
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
-unsigned char Sci2Card_IsCardInReader(void);
-int Sci2Card_GetUnpackStatusCode(void);
 }
 
 static inline void SetCC(bool on) {

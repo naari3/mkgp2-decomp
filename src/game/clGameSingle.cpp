@@ -334,10 +334,10 @@ clGameSingle::clGameSingle() {
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
     } else {
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
-        g_itemSelects[0]->AddSlotItem(0x3D, 1);
-        g_itemSelects[0]->AddSlotItem(0x2B, 1);
-        g_itemSelects[0]->AddSlotItem(0x17, 1);
-        g_itemSelects[0]->AddSlotItem(0x32, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_TERESA, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_DASH_KINOKO, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_BANANA, 1);
     }
     ProcessSystemTick("OK sprite item!");
     SetCourseScene3D(scene);

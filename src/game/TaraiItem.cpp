@@ -163,7 +163,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
-                Item_RenderCharacterScaledFromJoint12(item, bind, sBindRotation, 1, 3.0f);
+                Item_HoldInHandEuler(item, bind, sBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -173,7 +173,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
                 Item_Discard(item, &state->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, KARTJOINT_HAND));
                 break;
             }
             break;
@@ -252,7 +252,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
  * sub steps of that one (0 is ITEM_STEP_SETUP in both). */
 enum TaraiStep {
     TARAI_RETREAT = 2, /* falls off the kart and fades */
-    TARAI_TETHER = 3   /* ITEMCOLL_HELD: shrinks into the kart's joint 13 */
+    TARAI_TETHER = 3   /* ITEMCOLL_HELD: shrinks into the kart's teresa joint (KARTJOINT_TERESA) */
 };
 enum TaraiDropSubStep {
     TARAI_WOBBLE = 1, /* 20 frames over the head */
@@ -312,7 +312,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             float heights[11] = {
                 2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
             };
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, KARTJOINT_HEAD));
             joint.y += state->u18.lift + heights[state->target->GetCharaIndex()];
         }
         state->u14.groundY += 0.20000000298023224f;

@@ -5,6 +5,7 @@
  * (NetJoinPopup) the player can open while waiting.
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. */
+#include "game/clCSSceneNextRaceBT.h"
 #include "game/FlowPanelMsg.h"
 #include "game/GameIds.h"
 #include "game/types/FlowPanel.h"

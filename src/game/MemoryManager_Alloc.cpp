@@ -27,13 +27,9 @@
 #include "game/types/operator_new.h"
 
 #include "game/Debug.h"
+#include "libc/stdio.h"
 #include "game/BootDispatcher.h"
 #include "game/OSAlloc_Game.h"
-extern "C" {
-int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs MSL's ansi_files.h, not on the game units' include path */
-
-}
-
 static void MemoryManager_CheckReady(void) {
     char buf[0x200];
     if (g_memoryManagerReady == 0) {

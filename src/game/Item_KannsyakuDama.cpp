@@ -36,7 +36,7 @@ struct KartDriver;
  * firecracker balls. The held item (Item_Tick_KannsyakuDama) shows over the
  * kart's item-set effect; used (launch 1), it splits into five pieces
  * (Item_KannsyakuDama_PieceTick, variant 0..4), each thrown from the kart's
- * joint 12 with its own bend (g_kannsyakuDamaPieceBends), falling and
+ * hand joint (KARTJOINT_HAND) with its own bend (g_kannsyakuDamaPieceBends), falling and
  * steering by Item_HomingScanAndSteer. A piece that hits a kart or an item
  * bursts (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall
  * or the hit registry dropping it make it fall and fade. */
@@ -90,7 +90,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        Item_RenderFlyingFromKart(self, w->child, 1, -0.5f, 0.0f, 0.8f);
+        Item_HoldOnItemSetHand(self, w->child, 1, -0.5f, 0.0f, 0.8f);
         if (w->child) {
             self->sprite.SetAnim(1, w->child->sprite.frame);
         }
@@ -210,7 +210,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.8f * sub->driver->GetItemSizeFactor();
-            Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
+            Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, sub->driver);
             Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&sub->dir), 5.0f,
                                            g_kannsyakuDamaPieceBends[self->variant].pitch);

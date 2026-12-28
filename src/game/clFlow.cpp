@@ -5,6 +5,7 @@
  * so the functions are in reverse address order; the ==== markers give each
  * function's address.
  */
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/MenuInputReset.h"
 #include "game/clGame.h"

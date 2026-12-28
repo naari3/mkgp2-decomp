@@ -4,6 +4,7 @@
  * countdown, grows for a moment when it changes, and spins out when Finish
  * is called. Deferred: definitions follow reverse target address order.
  */
+#include "game/clRnkDisp.h"
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/clRnkDisp.h"

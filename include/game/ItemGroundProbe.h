@@ -1,11 +1,12 @@
 #ifndef GAME_ITEMGROUNDPROBE_H
 #define GAME_ITEMGROUNDPROBE_H
 
+#include "game/Terrain_FlagsToTypeId.h"
+
 #include "game/types/Vec.h"
 #include "game/Terrain.h"
 
 extern "C" {
-extern unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags);
 extern int Terrain_FlagsToTypeId(unsigned int flags);
 }
 

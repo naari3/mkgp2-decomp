@@ -1,8 +1,8 @@
+#include "libc/stdlib.h"
 /* The game's random numbers: rand() and the seed set at each race start
  * (Rand_SetSeedDebug, which the attract demo turns off while it plays), and
  * the cursor that hands the enemy karts their items in a fixed rotation
  * (ReplayRandCursor_*, reset with the seed). */
-extern "C" int rand();
 extern "C" void srand(unsigned int seed);
 #include "game/Rand.h"
 #include "game/Debug.h"

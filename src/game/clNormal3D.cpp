@@ -28,7 +28,7 @@ void EulerToQuat(Vec *, Quat *);
 
 #include "game/types/MtxTypes.h"
 
-HSD_TObj *HSD_TObjGetNext(HSD_TObj *tobj); /* tobj.h does not declare it */
+#include "sysdolphin/baselib/tobj.h"
 #include "game/types/mtx_fns.h"
 
 #include "game/JObjNav.h"

@@ -7,7 +7,7 @@ struct ItemObject;
 
 /* Work area (ItemObject::work) of the handheld food, mushrooms and kart gear (ITEM_CAKE..ITEM_HANSYA_SHIELD)
  * (ItemObject_Tick_Food, _Mushroom, _KartGear): held
- * by the character's hand or the kart's joint 12 until `release` is set. */
+ * by the character's hand or the kart's hand joint (KARTJOINT_HAND) until `release` is set. */
 typedef struct HeldPropWork HeldPropWork;
 struct HeldPropWork {
     /* 0x000 */ unsigned char pad_000[0x4];

@@ -1,5 +1,6 @@
 #include "game/DVDLoad.h"
-#include "game/types/DVDFileInfo.h"
+#include "dolphin/dvd.h"
+#include "dolphin/os.h"
 #include "sysdolphin/baselib/state.h"
 #include "dolphin/types.h"
 #include "sysdolphin/baselib/memory.h"
@@ -7,12 +8,6 @@
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
-
-typedef struct DVDLoadFile {
-    unsigned char commandBlock[0x30];
-    unsigned long startAddr;
-    unsigned long length;
-} DVDLoadFile;
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
@@ -88,9 +83,6 @@ typedef struct Archive {
     void Relocate();
 } Archive;
 
-/* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-extern "C" int DVDOpen(const char *path, DVDFileInfo *info);
-extern "C" int DVDClose(DVDFileInfo *info);
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 
 static unsigned int RoundUp32(unsigned int x) {
@@ -219,11 +211,6 @@ float DVDLoad_GetLastReadSec(void) {
  * read took (DVDLoad_GetLastReadSec / DVDLoad_GetMaxReadSec).
  */
 
-extern "C" int DVDReadAsyncPrio(void *info, void *buf, long len, long offset, void *cb, long prio);
-/* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
-extern "C" long DVDGetCommandBlockStatus(void *block);
-extern "C" u32 OSGetTick(void);
-
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)
 {
     DVDFileInfo info;
@@ -244,7 +231,7 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
     }
     count = 16;
     start = OSGetTime();
-    while (DVDGetCommandBlockStatus(&info) == 1) {
+    while (DVDGetCommandBlockStatus(&info.cb) == DVD_STATE_BUSY) {
         if (--count < 0) {
             g_dvdLoadCallback(stage);
             count = 16;
@@ -261,8 +248,7 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
     return 1;
 }
 
-/* Narrow DVD file ABI view: the SDK aggregate header imports unavailable MSL headers. */
-extern "C" int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length, s32 offset, int stage)
+extern "C" int DVDLoad_ReadChunkHandle(DVDFileInfo *file, void *dst, s32 length, s32 offset, int stage)
 {
     u32 end = file->startAddr + file->length - 1;
     int countdown;
@@ -271,7 +257,7 @@ extern "C" int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length,
     }
     if (!DVDReadAsyncPrio(file, dst, length, offset, 0, 2)) return 0;
     countdown = 16;
-    while (DVDGetCommandBlockStatus(file) == 1) {
+    while (DVDGetCommandBlockStatus(&file->cb) == DVD_STATE_BUSY) {
         if (--countdown < 0) {
             g_dvdLoadCallback(stage);
             countdown = 16;

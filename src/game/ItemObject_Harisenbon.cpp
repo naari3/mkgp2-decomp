@@ -246,7 +246,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->u34.anchor, KartDriver_GetJointByIdx(sub->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&sub->u34.anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
             }
         }
         break;
@@ -498,7 +498,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

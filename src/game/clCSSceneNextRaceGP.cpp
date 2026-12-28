@@ -7,6 +7,7 @@
  * clCSSceneNextRaceGP : clSceneInterface).
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. */
+#include "game/clCSSceneNextRaceGP.h"
 #include "game/FlowPanelMsg.h"
 #include "game/types/size_t.h"
 #include "game/GameIds.h"

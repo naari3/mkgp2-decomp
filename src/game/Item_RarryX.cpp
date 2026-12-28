@@ -61,7 +61,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 0.8f);
+            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 2, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -89,8 +89,8 @@ void Item_Tick_RarryX(ItemObject *self) {
                         *(unsigned char *)&o->common.aliased =
                             w->aliased; /* stored as a plain byte: the target reloads after it */
                         o->common.aliasKind = w->aliasKind;
-                        Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, 10));
-                        Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, 11));
+                        Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_L));
+                        Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, KARTJOINT_MUFFLER_R));
                         Vec3_Lerp(&o->position, j10, j11, 0.5f);
                         o->position.y += 4.0f;
                         o->rotation.y = Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx());

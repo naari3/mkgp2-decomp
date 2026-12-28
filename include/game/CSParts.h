@@ -1,6 +1,12 @@
 #ifndef GAME_CSPARTS_H
 #define GAME_CSPARTS_H
+
+#include "game/clGame.h"
 #include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/clCSAnim.h"
+#include "game/SpriteHandle.h"
+#include "game/types/clCSPartsInerface.h"
 
 /*
  * Result-screen model parts (clCSParts family), built on clCSPartsInerface
@@ -10,19 +16,7 @@
  */
 
 extern "C++" {
-#include "game/types/operator_new.h"
 }
-
-#include "game/types/clCSAnim.h"
-
-extern "C" {
-extern int g_cupId;
-extern int g_gameMode;
-#include "game/SpriteHandle.h"
-
-}
-
-#include "game/types/clCSPartsInerface.h"
 
 /* Every member is in the class body, so each user writes weak copies. The
  * linker keeps CSPartsResultRank.cpp's, the first in link order; -sym on puts

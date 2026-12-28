@@ -15515,3 +15515,70 @@ later in the file (JObjInline.h before debug.h, a header with inline bodies
 over the file's own globals), and headers whose inline functions or statics take
 numbers where they stand (the object changes and main.dol with it). Take those
 only together with the declaration they wait for.
+
+## Declarations from the owner's header (12-28 21:45Z)
+
+A unit's own prototype of another unit's function is replaced by an `#include`
+of the owner's header, then main.dol is compared. What came up on the way:
+
+- A caller with its own view of a struct passes it to a function that takes the
+  owner's type. Look for the same fields first: CoinCounters (CreditMgr,
+  Backup) was amcoin.c's CoinStats, and the two became one type.
+- `unsigned int x = f(); if (x == 0)` around a function that returns a pointer
+  compiles the same as the pointer itself.
+- C headers that a C++ unit reads need `extern "C"` also around their data
+  declarations: MWCC does not complain about a second linkage, clang does
+  (tools/host_check.py, "different language linkage").
+- An include put inside an `extern "C" {` block gives everything in it C
+  linkage. Put it at the top of the file.
+- dolphin/mtx.h cannot come into every game header: units that read
+  sysdolphin/baselib/debug.h first already have MSL's `__va_list`. So Quat
+  (game/types/Quat.h) stays apart from the SDK's Quaternion.
+- MSL's own headers are not on the game units' include path; `include/libc/`
+  has the few calls they use (string.h, stdio.h, stdlib.h, and since 12-28
+  wchar.h: 16 bit characters are `unsigned short` there for C++ units).
+- One unit may need `volatile` or another width where the others do not. Then
+  keep the unit's own line and say in the comment which statement needs it.
+
+## A pointer parameter that is `const` changes the code (12-28 22:00Z)
+
+GC/2.6 treats loads through a pointer to const as reads that no store in the
+function can change. Two results, both exact at once where thousands of forms
+without `const` were not:
+
+- **PlayerData_IsUraUnlocked** no longer needs GC/1.2.5n. With `PlayerData *p`
+  its loop over eight bytes unrolls to `lbz 442..449(r3)`; with `const
+  PlayerData *p` (or a const member function) it unrolls to `lbz 443(r3);
+  addi r3,r3,1`, the target's form. An unrolled loop whose pointer is stepped by
+  hand in the target is a sign of a pointer to const, or of a global's address
+  (card2.cpp's CompletionStage).
+- **Terrain_GetGroundHeightWithPenetration** has no fakematch left. With
+  `const Vec *pos` and x taken through a one-line accessor (`static float
+  GetX(const Vec &v) { return v.x; }`), plain statements give the order of the
+  loads and every register. The volatile views and the helpers are gone. Without
+  the accessor x and the no-ground height swap f0 and f1 (40 lines).
+
+So for a function that only differs in the order of loads and stores, or in
+FPR numbers, first try `const` on each pointer parameter it never writes
+through, on `this`, and small accessors that take a const reference. A
+prototype of an `extern "C"` function has to change with it (the header).
+Tried with the same idea and no change: clEzNamCam2's voice call (404 forms),
+dnBress's smoke boxes, KartMovement's bounce (380 forms),
+clDNStartDino's ember (about 9,000 forms, 10 words at best; 12 with its
+floats as literals).
+
+### An array passed by reference to its length (12-28 22:15Z)
+
+`static void Load(T *(&slots)[21], int i, ...) { T *&slot = slots[i]; ...}`
+called with a member array gives `add rN, this, i*4` and the member's offset in
+each load (`lwz 0x28(rN)`). `&self->slots[i]`, `self->slots[i]` and a plain `T **`
+parameter all put the offset into the pointer or give other registers.
+clCSSceneAttract's LoadCam_ needed a hand-stepped `this` until this form.
+
+### Two copies of a helper that differ only in their locals
+
+EnmyFaceEffect had a UV helper twice, "calling it does not match". The second
+copy declared its locals in another order; with that order in the one helper
+(120 orders by script, a minute) both users match. Before a body is written
+out a second time, run the declaration orders of the shared helper.
+

@@ -1,7 +1,15 @@
 #ifndef GAME_CLCSSCENEPLAYDEMOPRIVATE_H
 #define GAME_CLCSSCENEPLAYDEMOPRIVATE_H
-/* Declarations for clCSScenePlayDemo.cpp (the attract-mode demo race scene
- * and its DemoRace): the race globals and functions the unit uses. */
+
+#include "game/Debug.h"
+#include "game/PreloadItemResources.h"
+#include "game/CalcSoundDirection.h"
+#include "game/CoinSystem.h"
+#include "game/SpriteHandle.h"
+#include "game/DVDLoad.h"
+#include "sysdolphin/baselib/fobj.h"
+#include "game/clLineManager.h"
+#include "game/PreloadEffectResources.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
@@ -11,54 +19,21 @@
 #include "game/Scene3D.h"
 #include "game/clItemBoxManager.h"
 #include "game/LapBanner.h"
-
 #include "game/RaceSound.h"
-
 #include "game/clsound/ClSound.h"
-
 #include "game/DemoKartScene.h"
 #include "game/types/clItemBoxManager.h"
-
-extern "C" {
-extern class clCarObject *g_carObjects[4];
-extern struct ItemSelect *g_itemSelects[4];
 #include "game/types/teSingleton.h"
-class clScreenEffect;
 #include "game/RaceClock.h"
-void AutoDrive_DebugDraw();
-struct KartDriver *RaceSlot_GetDriverPtr(int);
-void CoinRows_DrawTimed();
 #include "game/TransitionEffect.h"
 #include "game/ItemSelect.h"
 #include "sysdolphin/baselib/lobj.h"
-}
-
-class clItemBoxManager;
-
 #include "game/types/PathCursor.h"
-
-extern "C" {
-extern int g_battleRouletteCounter, g_raceResultCode;
-extern unsigned char g_raceEnded, g_raceTimerOn;
-extern const float g_attractFadeFrames;
-extern const Vec demoZero1, demoZero2;
-extern Vec g_playDemoEye, g_playDemoInterest;
-int BattleRoulette_TickAndGetCounter();
 #include "game/clGame.h"
-struct KartDriver;
-float AutoDrive_CalcInput(struct KartDriver *, struct PathManager *, float *, int);
-unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/ISESlot.h"
-
-int GetKartSlotCharId(int);
-void RaceResult_StoreLatest(int charId, int pos, float score, float time);
-int RaceResult_InsertSortedRank(int charId, int pos, float score, float time);
-void CoinSystem_TimedUpdate();
-}
-struct HSD_LObj;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/PathManager.h"
 #include "game/types/clCamera.h"
@@ -69,49 +44,46 @@ struct HSD_LObj;
 #include "game/types/clObjCollChecker.h"
 #include "game/types/AISystem.h"
 #include "game/types/ItemSelect.h"
-#include "game/types/DVDFileInfo.h"
-struct DemoEntry { int character, cup, round, variant, reverse; const char *file; };
+#include "dolphin/dvd.h"
 #include "game/types/DemoRaceLimits.h"
+#include "game/Rand.h"
+#include "game/types/operator_new.h"
+
+/* Declarations for clCSScenePlayDemo.cpp (the attract-mode demo race scene
+ * and its DemoRace): the race globals and functions the unit uses. */
+
+extern "C" {
+extern class clCarObject *g_carObjects[4];
+extern struct ItemSelect *g_itemSelects[4];
+class clScreenEffect;
+}
+
+class clItemBoxManager;
+
+extern "C" {
+extern int g_battleRouletteCounter, g_raceResultCode;
+extern const float g_attractFadeFrames;
+extern const Vec demoZero1, demoZero2;
+extern Vec g_playDemoEye, g_playDemoInterest;
+struct KartDriver;
+
+}
+struct HSD_LObj;
+struct DemoEntry { int character, cup, round, variant, reverse; const char *file; };
 extern "C" {
 extern unsigned long *HSD_RandSeedPtr;
-extern int g_gameMode, g_cupId, g_longRoundFlag, g_courseVariantIdx, g_roundIndex, g_reverseRoundFlag;
-extern enum CcClass g_ccClass;
 extern unsigned char g_roundItemChoices[3], g_isCommHost;
 extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, g_vsPeerLap, g_kartStartSlot, g_sceneTransitionTimer;
 extern DemoRaceLimits DEMO[8][6];
-void SpriteHandle_ResetAll();
 void EnemyItemDegu_ResetItemCycle();
-#include "game/Rand.h"
 void srand(unsigned int seed);
-void SetReverseRoundFlag(int);
-void DebugPrintf(const char *, ...);
-#include "game/types/operator_new.h"
 void *memset(void *, int, size_t);
 void *memcpy(void *, const void *, size_t);
-int DVDOpen(const char *, DVDFileInfo *);
 void *OSAllocFromHeap(int heap, unsigned long size);
-int DVDLoad_WaitIfSamePage(unsigned int offset);
-int DVDReadPrio(DVDFileInfo *, void *, int, int, int);
-void DVDLoad_RecordOpStart(unsigned int offset);
 void OSFreeToHeap(int, void *);
-void DVDClose(DVDFileInfo *);
-void RaceSlot_ResetAll();
-void HSD_FObjForceLinearInterp(int);
-void SetLocalPcbRole(int);
-void RankSlot_ResetAll();
 void RaceScene_ClearPlayerSlotPointers();
-void *CourseData_GetOrCreate(int first, int second, int third);
 struct SpawnRow;
-int CoinSystem_Init(const struct SpawnRow *table, int mode);
-float GetCourseStartYaw();
-void SceneFlow_SetPlayDemoActive(unsigned char flag);
 struct Waypoint *CourseData_GetDefaultPathKey_Safe();
-struct KartModelFiles *GetKartModelNameEntry(int chara, int kart);
-float GetCourseFarPlane();
 
-void AutoDrivePath_Load();
-void PreloadEffectResources(int);
-
-void PreloadItemResources(int item);
 }
 #endif /* GAME_CLCSSCENEPLAYDEMOPRIVATE_H */

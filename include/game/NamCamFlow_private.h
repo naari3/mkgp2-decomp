@@ -1,17 +1,27 @@
 #ifndef GAME_NAMCAMFLOW_PRIVATE_H
 #define GAME_NAMCAMFLOW_PRIVATE_H
+
+#include "game/SpriteHandle.h"
+#include "game/NamCam.h"
+#include "game/PCBCheck.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/BootDispatcher.h"
+#include "game/Sci2CardRW.h"
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
+#include "game/NamCamCountTask.h"
+#include "game/clGame.h"
+#include "game/types/clInputInterface.h"
+#include "game/InputMgr.h"
+
 #include <dolphin/gx/GXStruct.h>
-extern "C" unsigned char PreloadResource(int id);
 
 /* Private views of the camera capture flow, inferred from target accesses. */
 #include "game/types/operator_new.h"
-extern "C" int NamCam_End(void);
 
 /* What the camera image's two owners point to. ASSUMED: the target deletes the
  * GX state saver and an unused one-byte object through the same destructor, so
@@ -51,7 +61,6 @@ struct NamCamSession {
     ~NamCamSession() { NamCam_End(); delete[] pixels; }
 };
 
-#include "game/NamCamCountTask.h"
 /* The scene list the camera scene owns (its destructor is defined here, in
  * NamCamFlow_mntask.inc). */
 #include "game/types/clMnTaskManager.h"
@@ -98,29 +107,12 @@ public:
 };
 
 extern "C" {
-void SpriteHandle_DrawSingleLayer(int);
-void SpriteHandle_DrawAllLayersThunk2();
-void *TextRenderer_GetInstance();
-void TextRenderer_Draw(void *, TextManager *, int);
 extern const int g_namCamSkipTime;
-int GetDisplayBufferIndex(void);
 struct PcbSyncSnapshot;
-struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
-#include "game/clGame.h"
-#include "game/types/clInputInterface.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
-#include "game/InputMgr.h"
 void UiSE_TimeVoice(int);
 void UiSE_NamCamDone();
 extern const int g_namCamReviewTime;
-int ReleaseResource(int id);
-void CardName_ReleaseTexture();
-int NamCam_Init(void);
-unsigned char CameraAvailable_Get();
-unsigned char CameraOff_Get();
-void SetSyncTarget(int);
-unsigned char Sci2Card_IsCardInReader();
 extern const int g_namCamMenuTimeShort, g_namCamMenuTime;
 extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */
 }

@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_PCBLINKSLOT_H
 #define GAME_TYPES_PCBLINKSLOT_H
 
+#include "game/PCBCheck.h"
+
 #include "game/types/bitfields.h"
 #include "game/types/PcbConnState.h"
 #include "triforce/acsocket.h"
@@ -176,8 +178,6 @@ typedef struct PcbLinkSlot {
 
 extern "C" {
 extern PcbLinkSlot g_pcbLinkSlots[LINK_PCBS]; /* one per cabinet, PCBCheck.cpp */
-PcbLinkSlot *PcbSlot_GetByIndex(int index);
-PcbSyncSnapshot *SyncSlot_GetRecv(void);
 }
 
 #endif /* GAME_TYPES_PCBLINKSLOT_H */

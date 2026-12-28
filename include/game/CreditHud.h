@@ -1,7 +1,11 @@
 #ifndef GAME_CREDITHUD_H
 #define GAME_CREDITHUD_H
-#include <memory>
+
 #include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/Sprite.h"
+
+#include <memory>
 
 /*
  * Coin / credit counter HUD (0x80218B5C..0x80218F40): an animated sprite
@@ -10,10 +14,7 @@
  */
 
 extern "C++" {
-#include "game/types/operator_new.h"
 }
-
-#include "game/types/Sprite.h"
 
 struct CreditHud {
     int x0;

@@ -4,12 +4,12 @@
 #include "game/types/MtxTypes.h"
 #include "game/types/clRefNode.h"
 #include "game/types/Vec.h"
+#include "game/types/mtx_fns.h"
 
 struct clNormal3D;
 struct HSD_JObj;
 
 extern "C" {
-#include "game/types/mtx_fns.h"
 extern int g_normal3DWrapActiveCount; /* active slot count */
 extern int g_normal3DWrapPeakCount; /* peak active slot count */
 }

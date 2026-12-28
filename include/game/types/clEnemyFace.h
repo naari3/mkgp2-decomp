@@ -1,5 +1,11 @@
 #ifndef GAME_TYPES_CLENEMYFACE_H
 #define GAME_TYPES_CLENEMYFACE_H
+
+#include "game/Debug.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/clGame.h"
+#include "game/ResourceTable.h"
+
 #include <memory>
 #include <dolphin/gx.h>
 
@@ -37,20 +43,12 @@ extern TEXPalette *g_tireSpritePalettes[2];
 extern GXTlutObj *g_tireSpriteTluts[2];
 
 extern FaceRequest g_enemyFaceRequests[4];
-extern int g_gameMode;
-extern KartDriver *g_playerRenderObj;
-void DebugPrintf(const char *fmt, ...);
-const char *ResourceTable_GetFilePathPtr(int id);
 #include "game/types/operator_new.h"
-void HSD_StateInvalidate(int state);
 #include "sysdolphin/baselib/cobj.h"
 struct clCamera;
-clCamera *GetCourseScene3D(void);
 #include "game/clNormal3D.h"
-unsigned char IsRaceStarted(void);
 #include "game/KartItem.h"
 #include "game/SpriteHandle.h"
-int GetDisplayBufferIndex(void);
 #include "game/FaceEffect.h"
 }
 

@@ -186,7 +186,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 Item_Finish(self);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, KARTJOINT_HAND));
                 break;
             }
             break;

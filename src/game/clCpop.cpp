@@ -5,6 +5,7 @@
  * the functions are generated in the reverse of this order, and the two
  * Finish of types/clCpop.h get a .text section of their own after them.
  */
+#include "game/clCpop.h"
 #include "game/CoinMilestone.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"

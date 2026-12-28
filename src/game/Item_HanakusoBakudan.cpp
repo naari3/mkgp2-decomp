@@ -1,6 +1,7 @@
 /* 0x8010EA84..0x8010F40C: Wario's nose bomb (ITEM_HANAKUSO_BAKUDAN,
  * it_o_01_hanakuso_bom.dat). */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
@@ -23,7 +24,7 @@
 #include "game/ItemTicks.h"
 
 /* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
- * Held at the kart's joint 12 until used, then thrown ahead (speed 10) and
+ * Held at the kart's hand joint (KARTJOINT_HAND) until used, then thrown ahead (speed 10) and
  * falling (Item_HanakusoBakudan_HeldAndThrown). On a kart it hits or on an
  * item, a wall or the ground it sticks and fades out after 10 frames
  * (Item_HanakusoBakudan_StickAndFade), and pushed it circles the pusher. */
@@ -78,7 +79,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* Hidden in the hand until thrown (from joint 12, speed 10) or discarded;
+/* Hidden in the hand until thrown (from hand joint (KARTJOINT_HAND), speed 10) or discarded;
  * then it falls in an arc and reacts to a kart, a block, an item, a push, a
  * wall, landing or a fall. */
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
@@ -97,7 +98,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:
                 sub->launch = 0;
-                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 Item_NextStep(self);
                 break;
@@ -105,7 +106,7 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
                 break;
             }
             break;

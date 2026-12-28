@@ -1,11 +1,12 @@
 #ifndef GAME_TYPES_CLLAPDISP_H
 #define GAME_TYPES_CLLAPDISP_H
 
+#include "game/types/clCDispInterface.h"
+
 /* clLapDisp: the lap counter of the race HUD (game/LapDispControls.cpp). */
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
-#include "game/types/clCDispInterface.h"
 class clFloatCounter;
 struct clLapDisp : clCDispInterface {
     /* state: the race HUD panel's steps (the same in clRecDisp, DigitPanel,

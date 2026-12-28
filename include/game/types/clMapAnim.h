@@ -1,5 +1,8 @@
 #ifndef GAME_TYPES_CL_MAP_ANIM_H
 #define GAME_TYPES_CL_MAP_ANIM_H
+
+#include "game/Debug.h"
+
 #include <vector>
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/size_t.h"
@@ -12,7 +15,6 @@ HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjReqAnim(HSD_JObj *, float);
 void HSD_JObjDestroy(HSD_JObj *);
 #include "game/types/mtx_fns.h"
-void DebugPrintf(const char *, ...);
 int strcmp(const char *, const char *);
 void HSD_JObjAnim(HSD_JObj *);
 #include "game/clGame.h"

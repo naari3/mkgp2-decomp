@@ -1,17 +1,18 @@
 #ifndef GAME_TYPES_CLENEMYRUNINTERFACE_H
 #define GAME_TYPES_CLENEMYRUNINTERFACE_H
 
-/* The driving part of a computer kart (clEnemyRunInterface.cpp): position,
- * speed and steering along the path its PathFollower picks. clEnemyThink
- * owns one, of either steering variant. C++ only. */
 #include "game/types/Vec3c.h"
 #include "game/types/Matrix44.h"
-extern "C++" { /* includers may wrap this header in extern "C" */
-#include <memory>
-}
 #include "game/types/PathFollower.h"
 #include "game/types/Vec.h"
 #include "game/types/CollisionObject.h"
+
+/* The driving part of a computer kart (clEnemyRunInterface.cpp): position,
+ * speed and steering along the path its PathFollower picks. clEnemyThink
+ * owns one, of either steering variant. C++ only. */
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 
 struct KartDriver;
 struct KartVisual;

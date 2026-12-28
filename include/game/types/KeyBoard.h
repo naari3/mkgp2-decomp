@@ -1,12 +1,13 @@
 #ifndef GAME_TYPES_KEYBOARD_H
 #define GAME_TYPES_KEYBOARD_H
 
+#include "game/types/KeyGroup.h"
+
 /* The name entry keyboard. The members that read its key tables are in
  * game/flowcard/name_entry.hpp, for the two units that carry the tables
  * (clFlowCard.cpp and clCSSceneAccoladeTA.cpp). The weak
  * std::vector<KeyGroup> destructor is generated from <vector>. */
 #include <vector>
-#include "game/types/KeyGroup.h"
 
 struct KeyBoard {
     /* The two fixed groups of the button row, and what PeekAction /

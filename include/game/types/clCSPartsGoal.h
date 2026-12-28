@@ -2,9 +2,10 @@
 #define GAME_TYPES_CLCSPARTSGOAL_H
 
 #include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+
 extern "C++" {
 }
-#include "game/types/operator_new.h"
 
 /* clCSPartsGoal (game/LogoAnim.cpp): the "goal" logo (resource 0x139F) the
  * result screens show. */

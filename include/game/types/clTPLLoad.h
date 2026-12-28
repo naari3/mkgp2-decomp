@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLTPLLOAD_H
 #define GAME_TYPES_CLTPLLOAD_H
 
+#include "game/texPalette.h"
+
 /*
  * clTPLexp (RTTI): a counted handle on a loaded TPL palette. clTPLLoad: the
  * same plus one texture descriptor per palette entry (game/clTPLLoad.cpp).
@@ -21,7 +23,6 @@ struct TPLTexture {
     unsigned short x, y, width, height;
     float u0, v0, u1, v1;
 };
-#include "game/texPalette.h"
 
 class clTPLexp {
 public:

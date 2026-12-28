@@ -30,7 +30,6 @@ extern "C" {
 #include "game/RaceHudTransition.h"
 #include "game/clSpriteViewer.h"
 #include "game/clYokome.h"
-/* dolphin/demo/DEMOPuts.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 #include "dolphin/demo/DEMOPuts.h"
 #include "game/clCSSceneCreators.h"
 #include "game/SpriteHandle.h"

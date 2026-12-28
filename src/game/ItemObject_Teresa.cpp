@@ -139,7 +139,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
                 Item_Discard(self, &sub->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
             }
         }
         break;
@@ -249,7 +249,7 @@ enum TeresaBoundStep {
 };
 
 /* ItemObject_Teresa_BoundToVictimTick: Teresa (Boo) item that flies to the
- * target kart's joint 13 and follows it. It plays its laugh animations, then
+ * target kart's teresa joint (KARTJOINT_TERESA) and follows it. It plays its laugh animations, then
  * fades out. If the target becomes invincible (status flag 0x10000) it
  * bursts into six pieces and vanishes; while the target is not in the stolen
  * state its lifetime is cut short. */
@@ -304,7 +304,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         }
     }
     if (sub->target != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(sub->target, 13));
+        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(sub->target, KARTJOINT_TERESA));
         Mtx44_GetTranslation_ColMajor(&trans, root);
         Vec3_Set(&target, 0.0f, 0.0f, -0.1f);
         Mtx44_TransformVec3(&target, root, target);
@@ -326,7 +326,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

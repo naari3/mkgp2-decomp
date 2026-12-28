@@ -7,6 +7,8 @@
 #include "game/clRom.h"
 #include "game/types/clRom.h"
 #include "game/TransparentDraw.h"
+#include "sysdolphin/baselib/archive.h"
+
 extern "C" {
 /* The list's zero data: .sbss 0x806D10F0 and the slot table at .bss
  * 0x805987E0. TransparentDraw.cpp (the entry class and the sort) uses the
@@ -16,8 +18,6 @@ int g_sceneLightsNextId;
 HSD_LObj *g_sceneLightsHead;
 SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];
 unsigned int g_sceneLightsUnreadLimit = 8; /* set to 8 here and in Init, never read */
-/* sysdolphin/baselib/archive.h returns void *, which C++ does not convert to this unit's BuiltinSceneDesc * */
-BuiltinSceneDesc* HSD_ArchiveGetPublicAddress(void*, const char*);
 }
 
 /* Set up the 32 light slots (stride 0x14): each gets a
@@ -77,12 +77,12 @@ static SceneLightSlot *FindSlot() {
  * state 0; with any other state they are skipped. */
 extern "C" int SceneLights_RegisterArchive(struct clRom *archive, int mode) {
     if (!archive) return -1;
-    BuiltinSceneDesc *desc = HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
+    BuiltinSceneDesc *desc = (BuiltinSceneDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
     if (!desc) return -1;
     if (!desc->lights) return -1;
     int count = 0;
     for (int i = 0; desc->lights[i]; i++) {
-        for (BuiltinLightDesc *node = desc->lights[i]->desc; node; node = node->next) {
+        for (HSD_LightDesc *node = desc->lights[i]->desc; node; node = node->next) {
             int selected;
             if (mode == 4) {
                 if (!(node->flags & 3)) {

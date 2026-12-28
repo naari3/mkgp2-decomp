@@ -2,12 +2,9 @@
 #define GAME_CLSOUND_S25_PRIVATE_H
 /* Layouts follow dolphin/dvd.h and musyx/musyx.h. Their umbrella includes
  * require unavailable C library headers in the game compiler profile. */
-#include "game/types/DVDFileInfo.h"
+#include "dolphin/dvd.h"
 struct ClStream;
 extern "C" {
-extern int DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
-extern int DVDReadPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset, int prio);
-extern int DVDClose(DVDFileInfo *fileInfo);
 typedef struct SND_AUX_REVERBHI {
     unsigned char work[0x1c4];
     unsigned char tempDisableFX, pad[3];

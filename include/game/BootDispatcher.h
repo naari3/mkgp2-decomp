@@ -38,6 +38,8 @@ extern unsigned char g_memoryManagerReady;
 void *BootStateStruct_Get(void);
 void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 unsigned char ServiceMenuOpen_Get(void);
+void ServiceMenuOpen_Set(unsigned char value);
+void CameraAvailable_Set(unsigned char enable);
 
 }
 

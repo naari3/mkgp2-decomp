@@ -3,11 +3,11 @@
 
 #include "game/types/ItemObjectManager.h"
 #include "game/types/size_t.h"
+#include "game/types/mem_fns.h"
 
 extern "C" {
 extern ItemObjectManager g_itemObjectManager;
 extern int g_itemPoolCursor;
-#include "game/types/mem_fns.h"
 }
 
 static inline ItemObject *ItemPool_Alloc(void)

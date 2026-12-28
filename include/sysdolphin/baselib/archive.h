@@ -11,6 +11,7 @@ extern "C" {
 #endif
 
 void HSD_ArchiveFree(struct Archive *archive);
+unsigned char *HSD_ArchiveTakeData(struct Archive *archive);
 void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
 char *HSD_ArchiveGetPublicName(void *archive, int index);
 

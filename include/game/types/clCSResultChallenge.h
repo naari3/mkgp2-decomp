@@ -1,16 +1,16 @@
 #ifndef GAME_TYPES_CLCSRESULTCHALLENGE_H
 #define GAME_TYPES_CLCSRESULTCHALLENGE_H
 
+#include "game/types/clYTaskInterface.h"
+#include "game/types/clCSModel.h"
+#include "game/types/Spark.h"
+
 /* The challenge result board (game/clCSResultChallenge.cpp): the coin and
  * spark models, confetti, the card prompt (clCpop) and the record panel. */
-#include "game/types/clYTaskInterface.h"
 extern "C++" {
 #include <memory>
 }
 #include <memory>
-
-#include "game/types/clCSModel.h"
-#include "game/types/Spark.h"
 
 struct ConfettiField;
 struct HudResSet;

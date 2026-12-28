@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLACAMERA_H
 
 #include "game/types/clCamera.h"
+#include "sysdolphin/baselib/cobj.h"
 
 struct HSD_CameraAnim;
 
@@ -23,8 +24,6 @@ static inline struct HSD_CameraAnim *Scene3DDesc_CameraAnim(Scene3DDesc *desc) {
     }
     return Scene3DCamera_Anim(desc->camera);
 }
-
-#include "sysdolphin/baselib/cobj.h"
 
 /* A clCamera that plays the camera animation of its scene (0x3090 bytes,
  * vtable __vt__9clACamera). */

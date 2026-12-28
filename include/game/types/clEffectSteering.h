@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLEFFECTSTEERING_H
 #define GAME_TYPES_CLEFFECTSTEERING_H
 
+#include "game/types/FrameCounter.h"
+
 /* The kart's steering-wheel effect (its debug text names the class),
  * owned by clCarObject (car.cpp); members in game/EffectSteering.cpp. One
  * clAction per effect type; `input` is the one running, picked by
@@ -8,7 +10,6 @@
 extern "C++" {
 #include <memory>
 }
-#include "game/types/FrameCounter.h"
 extern "C++" { /* car.cpp includes it inside an extern "C" block */
 
 namespace nsEffectSteering {

@@ -1,18 +1,19 @@
 #ifndef GAME_TYPES_NAMCAMCAPTURE_H
 #define GAME_TYPES_NAMCAMCAPTURE_H
 
+#include "game/BootDispatcher.h"
+#include "game/types/operator_new.h"
+#include "game/NamCam.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/types/math_fns.h"
+
 /* The NamCam (cabinet camera) capture: a 0x4B000-byte image buffer and its
  * live/ready flags. All inline; used by the NamCam photo flow
  * (clFlowNamcam.cpp), the attract-mode camera pages (clCSSceneAttract.cpp)
  * and the test menu's camera page (clTestMode.cpp).
  */
-#include "game/BootDispatcher.h"
-#include "game/types/operator_new.h"
-#include "game/NamCam.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
-#include "sysdolphin/baselib/state.h"
-#include "game/types/math_fns.h"
 
 struct NamCamCapture {
     unsigned char active; /* 0x00: the camera is running */

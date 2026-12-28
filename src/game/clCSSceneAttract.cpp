@@ -1471,7 +1471,7 @@ public:
     int scriptIdx;
     CourseEnvironment *env;
     clShadow *camera;
-    HsdRefObj *lights;
+    HSD_Obj *lights;
     clACamera *objs[21];
     LObjList *lists[21];
     clNormal3D *models[21];
@@ -1493,17 +1493,15 @@ public:
     void LoadModeModel(int mode);
 };
 
-static void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
-    /* objs[mode], through a pointer moved by mode words; indexing
-     * self->objs[mode] directly addresses it differently (tried) */
-    clCSPartsSales2 *slot = (clCSPartsSales2 *)((char *)self + mode * 4);
-    if (slot->objs[0] == 0) {
-        slot->objs[0] = new clACamera(path);
-        if (slot->objs[0] != 0) {
-            slot->objs[0]->Start(0.0f, 1.0f);
+static void LoadCam_(clACamera *(&cams)[21], int mode, const char *path) {
+    clACamera *&cam = cams[mode];
+    if (cam == 0) {
+        cam = new clACamera(path);
+        if (cam != 0) {
+            cam->Start(0.0f, 1.0f);
         }
-        if (slot->objs[0] != 0) {
-            slot->objs[0]->Tick(-1.0f);
+        if (cam != 0) {
+            cam->Tick(-1.0f);
         }
     }
 }
@@ -3522,7 +3520,7 @@ void clCSPartsSales2::LoadModeModel(int mode) {
         return;
     }
     path = g_attractModelFiles[g_salesPages[mode].id];
-    LoadCam_(this, mode, path);
+    LoadCam_(objs, mode, path);
     if (lists[mode] == 0) {
         lists[mode] = new LObjList(path, 1);
     }

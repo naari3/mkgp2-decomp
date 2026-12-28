@@ -100,7 +100,7 @@ void ItemObject_Tick_Klaxon(ItemObject *self) {
         return;
     }
 
-    Item_RenderCharacterScaledFromJoint12(self, sHornOffset, sHornRotation, 0, 1.3f);
+    Item_HoldInHandEuler(self, sHornOffset, sHornRotation, 0, 1.3f);
     if (w->blast != 0) {
         Vec3_Copy(&pos, &self->position);
         Item_StartSpriteAnim(self, 1);

@@ -1,6 +1,8 @@
 #ifndef GAME_DRAWEFFECTSMOKEFX_H
 #define GAME_DRAWEFFECTSMOKEFX_H
 
+#include "game/types/DrawEffect.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -16,7 +18,6 @@ void Effect_RakugakiInk_Tick(DrawEffect *);
 
 }
 
-#include "game/types/DrawEffect.h"
 struct Mtx34;
 
 extern "C" {

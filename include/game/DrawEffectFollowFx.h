@@ -1,6 +1,8 @@
 #ifndef GAME_DRAWEFFECTFOLLOWFX_H
 #define GAME_DRAWEFFECTFOLLOWFX_H
 
+#include "game/types/DrawEffect.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -16,12 +18,6 @@ void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float sc
 void Effect_InkSplat_Update(DrawEffect *);
 void Effect_GuruSwirl_FollowItem(DrawEffect *fx, Vec pos, float size, float alpha);
 void Effect_GuruSwirl_Init(DrawEffect *);
-
-}
-
-#include "game/types/DrawEffect.h"
-
-extern "C" {
 
 void Effect_UsoAlarmLights_FollowItem(DrawEffect *effect, float matrix[4][4], float alpha);
 void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha);

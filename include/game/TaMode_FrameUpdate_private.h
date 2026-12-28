@@ -1,46 +1,42 @@
 #ifndef TAMODE_FRAMEUPDATE_PRIVATE_H
 #define TAMODE_FRAMEUPDATE_PRIVATE_H
-#include "game/PlayStats.h"
 
+#include "game/clGameMain.h"
+#include "game/clEzTop.h"
+#include "game/PlayStats.h"
 #include "game/PlayerData.h"
 #include "game/CoinSystem.h"
 #include "game/ItemObjectManager.h"
 #include "game/JyugemuFlag.h"
 #include "game/RankLog.h"
 #include "game/RaceSound.h"
-
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Vec.h"
-
 #include "game/types/clInputInterface.h"
-
-extern "C" {
-extern int g_sceneTransitionTimer;
 #include "game/types/teSingleton.h"
-class clScreenEffect;
-extern clCarObject *g_carObjects[];
 #include "game/RaceClock.h"
-extern int g_raceResultCode;
-extern RaceSound *g_raceSound;
-extern unsigned char g_ezTopUseMenuSystem;
-
-struct InputManager;
 #include "game/InputMgr.h"
-long long OSGetTime(void);
 #include "game/clGame.h"
 #include "game/CalcSoundDirection.h"
 #include "game/PathManager.h"
 #include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
+#include "game/QuantizeInput.h"
+#include "game/TaDemoCamera.h"
+#include "game/types/mtx_fns.h"
+
+extern "C" {
+class clScreenEffect;
+
+struct InputManager;
+long long OSGetTime(void);
 }
 
 class clRankLog;
 
 class clItemBoxManager;
-
-#include "game/QuantizeInput.h"
 
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
@@ -48,7 +44,6 @@ extern Vec g_taCamEye, g_taCamInterest;
 extern ItemSelectChildSprite *g_taItemIcon;
 extern PathManager *g_taPathManager;
 extern clCarObject *g_taGhostCar;
-extern clShadow *g_raceCamera;
 extern TaGhostFrame *g_taGhostCursor;
 extern unsigned long g_taGhostFrameCount;
 extern int g_taGhostFrame;
@@ -57,8 +52,6 @@ extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
-#include "game/TaDemoCamera.h"
-#include "game/types/mtx_fns.h"
 int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 
 }

@@ -34,12 +34,7 @@
 #include "dolphin/os.h"
 #include "libc/stdio.h"
 #include "libc/string.h"
-extern "C" {
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-int rand(void);
-}
+#include "libc/stdlib.h"
 /* The tick stamp class of the card code (its destructor is the shared empty
  * one at 0x8002F978): two of this unit's globals are stopwatches, so the
  * unit has a static initializer that registers them for destruction. */

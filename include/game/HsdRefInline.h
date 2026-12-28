@@ -7,9 +7,9 @@
  * the class releases and destroys the object. In their own header so
  * that only their users carry the inlines. */
 
-#include "game/types/HsdRefObj.h"
+#include "game/types/HSD_Obj.h"
 
-static inline int HsdRef_Dec(HsdRefObj *o)
+static inline int HsdRef_Dec(HSD_Obj *o)
 {
     int done = o->ref == (unsigned short)-1;
     if (done) {
@@ -18,7 +18,7 @@ static inline int HsdRef_Dec(HsdRefObj *o)
     return o->ref-- == 0;
 }
 
-static inline void HsdRef_Unref(HsdRefObj *o)
+static inline void HsdRef_Unref(HSD_Obj *o)
 {
     if (o == 0) {
         return;

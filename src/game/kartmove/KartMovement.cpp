@@ -79,9 +79,6 @@ extern "C" {
 typedef unsigned char u8;
 
 /* ---- KartMovement::SetMatrix ---- */
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 } /* extern "C" */
 
 static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
@@ -89,21 +86,11 @@ static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
 
-extern "C" {
-/* QuadFrame.cpp takes float *, and Mtx34_Orthonormalize is a header inline
- * (types/Mtx34Orthonormalize.h) that playcamera.cpp emits; this unit calls
- * both out of line with its own Vec3c and float * views. */
-extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
-extern void Mtx34_Orthonormalize(float (*m)[4]);
-}
+#include "game/QuadFrame.h"
 
 extern SuspParam g_suspParams[2];
 
-extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
-
-extern "C" {
-/* SDK and C library prototypes; see the note above */
-}
+#include "game/types/Mtx34Orthonormalize.h"
 
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
  * The exception tables are shared across this span. */
@@ -770,7 +757,7 @@ void KartMovement::OrientFromCorners() {
     c[1] = this->elems[0];
     c[2] = this->elems[3];
     c[3] = this->elems[2];
-    QuadFrame_FromPackedCorners(c, axes, &h);
+    QuadFrame_FromPackedCorners(&c[0].x, &axes[0].x, &h);
     this->posXYZ.y = h;
     this->orientation.m[0][0] = axes[0].x;
     this->orientation.m[0][1] = axes[0].y;

@@ -1,16 +1,14 @@
 #ifndef GAME_DRAWEFFECTSLOTINLINE_H
 #define GAME_DRAWEFFECTSLOTINLINE_H
 
+#include "game/Item.h"
+
 /* Updates of a draw effect's VFX slot that the effect ticks repeat. In
  * their own header so that only their users carry the inlines. */
 
 #include "game/types/DrawEffect.h"
 
 struct KartDriver;
-
-extern "C" {
-unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
-}
 
 /* Copy the effect's roll and uniform scale into its slot. */
 static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)

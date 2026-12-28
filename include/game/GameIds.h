@@ -87,6 +87,28 @@ enum KartType {
     KART_ORIGINAL_ENHANCED = 3
 };
 
+/* The joints KartDriver_GetJointByIdx (KartItem.cpp) returns, from the kart
+ * model (KartDriver::FindModelJoints) and the driver model. */
+enum KartJointIndex {
+    KARTJOINT_TIRE_FL = 0,
+    KARTJOINT_TIRE_FR = 1,
+    KARTJOINT_TIRE_RL = 2,
+    KARTJOINT_TIRE_RR = 3,
+    KARTJOINT_GROUND_FL = 4,
+    KARTJOINT_GROUND_FR = 5,
+    KARTJOINT_GROUND_RL = 6,
+    KARTJOINT_GROUND_RR = 7,
+    KARTJOINT_ENGINE = 8,
+    KARTJOINT_BODY = 9,
+    KARTJOINT_MUFFLER_L = 10,
+    KARTJOINT_MUFFLER_R = 11,
+    KARTJOINT_HAND = 12,       /* the driver's right hand (r_hand_null), where items are held */
+    KARTJOINT_TERESA = 13,     /* teresa_null: where items that hit the kart go */
+    KARTJOINT_INFO = 14,       /* info_null, above the kart */
+    KARTJOINT_HEAD = 15,
+    KARTJOINT_FIRE = 16        /* Bowser's fire breath (chara_koopa_fire_null), 0 for the others */
+};
+
 /* Steps of the kart2 flow (clFlow): the value a step's Update returns picks
  * the next step, and clFlow::Update creates the class named here for it
  * (FLOW_COURSE_BT creates a clFlowCourse too). A flow class also hands its

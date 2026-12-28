@@ -24,14 +24,6 @@ extern "C" {
 #include "sysdolphin/baselib/dobj.h"
 #include "sysdolphin/baselib/jobj.h"
 
-/* Overlay for the parent and transform fields omitted by the partial SDK header. */
-typedef struct ShadowJointFields {
-    char object[8];
-    HSD_JObj *next, *parent, *child;
-    unsigned int flags;
-    HSD_DObj *dobj;
-    float transform[10];
-} ShadowJointFields;
 extern int g_shadowJObjCount, g_shadowDObjCount;
 extern HSD_DObj *HSD_DObjAlloc(void);
 extern void HSD_DObjInsertNext(HSD_DObj *, HSD_DObj *);
@@ -96,24 +88,22 @@ extern "C" {
  * flagged 0x4000 or 0x20 shares src's display object and one flagged 0x1000
  * src's children. root keeps dst's own transform. */
 void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
-    ShadowJointFields *s = (ShadowJointFields *)src;
-    ShadowJointFields *d = (ShadowJointFields *)dst;
     if (!src || !dst || !parent) {
         return;
     }
-    d->parent = parent;
+    dst->parent = parent;
     dst->flags = src->flags | 0x40;
     if (!root) {
-        d->transform[0] = s->transform[0];
-        d->transform[1] = s->transform[1];
-        d->transform[2] = s->transform[2];
-        d->transform[3] = s->transform[3];
-        d->transform[4] = s->transform[4];
-        d->transform[5] = s->transform[5];
-        d->transform[6] = s->transform[6];
-        d->transform[7] = s->transform[7];
-        d->transform[8] = s->transform[8];
-        d->transform[9] = s->transform[9];
+        dst->rotate.x = src->rotate.x;
+        dst->rotate.y = src->rotate.y;
+        dst->rotate.z = src->rotate.z;
+        dst->rotate.w = src->rotate.w;
+        dst->scale.x = src->scale.x;
+        dst->scale.y = src->scale.y;
+        dst->scale.z = src->scale.z;
+        dst->translate.x = src->translate.x;
+        dst->translate.y = src->translate.y;
+        dst->translate.z = src->translate.z;
     }
     if (ShadowHasDObj(src)) {
         HSD_DObj *p = HSD_JObjGetDObj(src);

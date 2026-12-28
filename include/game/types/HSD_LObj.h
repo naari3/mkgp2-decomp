@@ -1,14 +1,14 @@
 #ifndef GAME_TYPES_HSD_LOBJ_H
 #define GAME_TYPES_HSD_LOBJ_H
 
-#include "game/types/HsdRefObj.h"
+#include "game/types/HSD_Obj.h"
 
 struct HSD_WObj;
 
 /* sysdolphin light object: a reference-counted HSD object (HSD_Obj head);
  * flags at 0x08 are read by HSD_ShadowSetLObj, next and position by the
  * scene light pool (TransparentDraw.cpp). */
-struct HSD_LObj : HsdRefObj {
+struct HSD_LObj : HSD_Obj {
     /* 0x08 */ unsigned short flags;
     /* 0x0A */ unsigned short priority;
     /* 0x0C */ struct HSD_LObj *next;

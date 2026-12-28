@@ -8,8 +8,8 @@
 #include "game/types/ItemWorkCommon.h"
 
 /* A reaction to being pushed: circles the kart that hit it for 30 frames,
- * turning by the two angles, then ends. */
-static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int *timer, float scale, float yaw, float pitch)
+ * spinning by spinX and spinY, then ends. */
+static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int *timer, float scale, float spinX, float spinY)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -19,7 +19,7 @@ static inline void Item_OrbitHitter(ItemObject *item, Vec *anchor, unsigned int 
         break;
     }
     Item_EaseScale(item, scale);
-    if (Item_OrbitAnchorKart(item, anchor, *timer, yaw, pitch)) {
+    if (Item_OrbitAnchorKart(item, anchor, *timer, spinX, spinY)) {
         Item_Finish(item);
     }
 }

@@ -30,7 +30,7 @@ struct clLavaSplash : clMapEffectParts {
     clNormal3D *fluidIn;
     clNormal3D *fluidOut;
     clNormal3D *drop;
-    void *joints[8];
+    struct HSD_JObj *joints[8];
     LavaSparkBurst bursts[30];
     int randIdx;
 

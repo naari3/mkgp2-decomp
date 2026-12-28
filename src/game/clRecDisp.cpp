@@ -3,6 +3,7 @@
  * the static initializer of the digit tables (0x80248028), with the
  * std::list<float> functions between. Deferred inlining: functions are
  * defined in reverse address order. */
+#include "game/clRecDisp.h"
 #include "game/RaceDigitsPrivate.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"

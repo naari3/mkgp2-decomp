@@ -21,16 +21,9 @@
 #include "game/types/GXChannel.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/JObjInline.h"
+#include "sysdolphin/baselib/dobj.h"
 extern "C" {
-/* baselib/dobj.h would redefine types/HSD_DObj.h: the DObj flag calls and
- * the SDK vector and matrix calls below take this file's own types. */
-void HSD_DObjSetFlags(HSD_DObj *,int);
-
-/* on Vec and the local Mtx typedef; see above */
 #include "game/types/mtx_fns.h"
-
-/* as above */
-void HSD_DObjClearFlags(HSD_DObj *, int);
 
 }
 

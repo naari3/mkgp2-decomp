@@ -1,4 +1,5 @@
 /* clLapDisp, the race HUD's lap counter (current lap / total laps). */
+#include "game/LapDispControls.h"
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/clLapDisp.h"

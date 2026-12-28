@@ -221,7 +221,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 Item_Discard(self, &w->launch);
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 0xC));
+                Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
                 break;
             }
             break;
@@ -406,7 +406,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     Item_ReturnToOwner(self, &w->u18.groundY, &w->tetherScale, 0.087266445f, 0.087266445f);
 }

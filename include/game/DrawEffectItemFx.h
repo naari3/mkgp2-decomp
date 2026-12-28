@@ -1,6 +1,9 @@
 #ifndef GAME_DRAWEFFECTITEMFX_H
 #define GAME_DRAWEFFECTITEMFX_H
 
+#include "game/types/DrawEffect.h"
+#include "game/types/Vec.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -18,13 +21,6 @@ void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]);
 void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale, float alpha);
 
 void Effect_BombRing_Update(DrawEffect *);
-
-}
-
-#include "game/types/DrawEffect.h"
-#include "game/types/Vec.h"
-
-extern "C" {
 
 void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self);
 void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self);

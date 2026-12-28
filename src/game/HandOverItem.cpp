@@ -174,11 +174,11 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     }
     case HANDOVER_STEAL: {
         Vec pa;
-        Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, 0xC));
+        Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, KARTJOINT_HAND));
         pa.y += sub->target->GetVfxBindHeightOffset();
         pa.y += 3.0f;
         Vec pb;
-        Mtx44_GetTranslation_RowMajor(&pb, KartDriver_GetJointByIdx(sub->driver, 0xC));
+        Mtx44_GetTranslation_RowMajor(&pb, KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
         pb.y += sub->driver->GetVfxBindHeightOffset();
         pb.y += 3.0f;
         switch (self->subStep) {

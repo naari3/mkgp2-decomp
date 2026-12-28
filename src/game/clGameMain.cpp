@@ -69,10 +69,10 @@ struct clObjCollChecker *g_objCollChecker;
  * libs/melee/src/sysdolphin/baselib/wobj.h and lobj.h). flags 0x000D with
  * attnflags 0; the union member is the pointer to the shininess float. */
 float g_courseLightShininess = 16.0f;
-BuiltinWObjDesc g_courseLightWObj = {
+HSD_WObjDesc g_courseLightWObj = {
     0, { 0.0f, 10000.0f, 0.0f }, 0
 };
-BuiltinLightDesc g_courseLightDesc = {
+HSD_LightDesc g_courseLightDesc = {
     0,
     0,
     0x000D,
@@ -121,7 +121,7 @@ ItemSelect *g_itemSelects[CAR_SLOTS];
 int g_carPathIds[CAR_SLOTS];
 }
 
-extern "C" BuiltinLightDesc *GetCourseLightDesc() {
+extern "C" HSD_LightDesc *GetCourseLightDesc() {
     return &g_courseLightDesc;
 }
 
@@ -169,10 +169,11 @@ extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
     return 0;
 }
 
-/* GameMode_DispatchSceneInit (0x800A0950): builds the race game mode.
- * Cups 9..16 go to the mini-game path. Otherwise it refreshes the player
- * record, saves the backup, and creates the BtMode / TaMode / RaceScene
- * child for the current game mode. */
+/* GameMode_DispatchSceneInit (0x800A0950): scene 4 ("GameMain"), which the
+ * flow moves to for a race. A challenge cup (9..16) starts its demo
+ * (ChallengeDemo_Create); otherwise it starts the title tracker's race
+ * counters and creates clGameMain, whose constructor picks clGameBattle,
+ * clGameTimeAttack or clGameSingle for the game mode. */
 extern "C" struct clJobRunner *GameMode_DispatchSceneInit() {
     clRankLog *rec;
 

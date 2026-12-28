@@ -92,7 +92,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
-        Item_RenderFlyingFromKart(self, sub->held, 1, -0.5f, 0.0f, 0.6f);
+        Item_HoldOnItemSetHand(self, sub->held, 1, -0.5f, 0.0f, 0.6f);
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
@@ -116,7 +116,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
                         Work(c)->aliased = sub->aliased;
                         Work(c)->aliasKind = sub->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&c->position,
-                                                      KartDriver_GetJointByIdx(sub->driver, 0xC));
+                                                      KartDriver_GetJointByIdx(sub->driver, KARTJOINT_HAND));
                         Vec3_Copy(&Work(c)->dir, &sub->launchDir);
                         Work(c)->owner = sub->owner;
                         Work(c)->driver = sub->driver;
@@ -446,7 +446,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Flies back to the holder's joint 13 and ends there (the ITEMCOLL_HELD
+/* Flies back to the holder's teresa joint (KARTJOINT_TERESA) and ends there (the ITEMCOLL_HELD
  * reaction, which never happens). */
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);

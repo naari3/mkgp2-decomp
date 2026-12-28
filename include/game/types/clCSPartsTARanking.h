@@ -2,14 +2,14 @@
 #define GAME_TYPES_CLCSPARTSTARANKING_H
 
 #include "game/sprite/Sprite.h"
+#include "game/types/clCSPartsInerface.h"
+#include "game/types/SpriteAnimSample.h"
 
 /* The time-attack ranking panel (game/clCSPartsTARanking.cpp): 0xD0 bytes.
  * vec holds its rows, reverseMark the
  * mark of a reverse round. */
-#include "game/types/clCSPartsInerface.h"
 #include <vector>
 #include <memory>
-#include "game/types/SpriteAnimSample.h"
 
 namespace nsMenuUtil { struct clMenuNode; }
 struct Sprite;

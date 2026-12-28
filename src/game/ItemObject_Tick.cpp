@@ -159,7 +159,7 @@ void ItemObject_Tick_AwaitInitThenFree(ItemObject *self) {
 /* ItemObject_Tick_Hammer (0x800E33C4): the hammers and other
  * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
  * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the
- * kart's joint 12, grows in with a sine pulse after being fired, hits the
+ * kart's hand joint (KARTJOINT_HAND), grows in with a sine pulse after being fired, hits the
  * kart that touches it and fades out on the hold flag 0x18C. ITEM_DENGEKI_STICK
  * also drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 void ItemObject_Tick_Hammer(ItemObject *self) {
@@ -339,7 +339,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
 
 /* ItemObject_Tick_Food (0x800E2CF0): the food items
  * (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by the character's hand or by the
- * kart's joint 12 with a per-kind offset/rotation, scaled by the driver's
+ * kart's hand joint (KARTJOINT_HAND) with a per-kind offset/rotation, scaled by the driver's
  * boost bonus, and drives a child effect until the release flag is set
  * (ITEM_NIKU and ITEM_PRINCESS_DRINK play an SE when dropped). */
 void ItemObject_Tick_Food(ItemObject *self) {
@@ -465,7 +465,7 @@ void ItemObject_Tick_Food(ItemObject *self) {
     self->scale =
         g_handheldItemPoses[self->variant].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
-        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
         rot.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
@@ -475,7 +475,7 @@ void ItemObject_Tick_Food(ItemObject *self) {
         rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
         rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
-        Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
+        Item_HoldInHand(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
                                        g_handheldItemPoses[self->variant].scale);
     }
     Item_HideInFirstPerson(self, w->driver);
@@ -577,7 +577,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         self->sprite.alpha = 0.0f;
         w->u14.fade = 0.0f;
         w->phase = 0.0f;
-        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, KARTJOINT_HAND));
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
             w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
@@ -820,7 +820,7 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
         w->u14.spin = Angle_Wrap(0.087266445f + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
-    Item_RenderHandheldByCharacter(self, g_kartGearPoses[self->variant].ofs, rot, 0,
+    Item_HoldInHand(self, g_kartGearPoses[self->variant].ofs, rot, 0,
                                    g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
@@ -964,7 +964,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
-        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
+        Item_HoldInHand(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -1564,7 +1564,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                 }
                 break;
             }
-            Item_RenderHandheldByCharacter(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
+            Item_HoldInHand(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
             break;
         case CONGA_BEAT:
             switch (self->subStep) {

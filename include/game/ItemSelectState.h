@@ -1,7 +1,9 @@
 #ifndef GAME_ITEMSELECTSTATE_H
 #define GAME_ITEMSELECTSTATE_H
-typedef unsigned int u32;
+
 #include "game/types/RefillChoice.h"
+
+typedef unsigned int u32;
 struct PlayerData;
 struct ItemSelectState {
     RefillChoice *refill;  /* the item chooser (cursor and the items picked) */

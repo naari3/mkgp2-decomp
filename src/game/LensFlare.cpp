@@ -29,18 +29,12 @@
 #include "game/JObjInline.h"
 
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
+#include "sysdolphin/baselib/dobj.h"
 
 extern "C" {
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 /* video.c defines HSD_VIData as HSD_VIInfo, which starts with the current
  * render mode (current.vi.rmode); this unit reads only that part. */
 extern GXRenderModeObj HSD_VIData;
-/* baselib/dobj.h would redefine types/HSD_DObj.h */
-void HSD_DObjSetFlags(HSD_DObj *, int);
-void HSD_DObjClearFlags(HSD_DObj *, int);
-/* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
 }
 

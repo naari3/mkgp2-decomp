@@ -3,6 +3,7 @@
  * kart's joint 16. It grows over 20 frames, drives a bound ring effect
  * and pushes hits to drivers within its radius until its timer expires. */
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/MathLib.h"
@@ -34,7 +35,7 @@ void HonooNoMotoFlame_Update(ItemObject *self) {
         float m[4][4];
         float m34[3][4];
 
-        Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(w->driver, 0x10));
+        Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(w->driver, KARTJOINT_FIRE));
         Matrix4_Copy(w->mtx, m);
         w->u14.t += 0.05f;
         if (1.0f < w->u14.t) {

@@ -9,6 +9,7 @@
  * CheckCoinMilestones comes after the reward tables in .rodata.
  */
 
+#include "game/CoinMilage.h"
 #include "game/GameIds.h"
 #include "game/clGame.h"
 #include "game/CoinMilestone.h"

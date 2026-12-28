@@ -18,6 +18,7 @@
 #include "game/DVDLoad.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
+#include "sysdolphin/baselib/archive.h"
 #include "sysdolphin/baselib/memory.h"
 #include "libc/string.h"
 
@@ -29,10 +30,6 @@ clRom *g_romListTail;
 int g_romActiveCount;     /* live count */
 int g_romActiveCountPeak; /* peak count */
 unsigned char g_resourceLoadingFlag;
-/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
-/* sysdolphin/baselib/archive.h takes a struct Archive *; this unit passes void * */
-void HSD_ArchiveFree(void *archive);
-void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */
 }
 
 /* Hands every course collision triangle with attribute bit 31 to the
@@ -82,8 +79,8 @@ void clRom::TakeArchiveData() {
         return;
     }
     this->rawBlock = 1;
-    void *data = HSD_ArchiveTakeData(this->archive);
-    HSD_ArchiveFree(this->archive);
+    void *data = HSD_ArchiveTakeData((Archive *)this->archive);
+    HSD_ArchiveFree((Archive *)this->archive);
     this->archive = data;
 }
 
@@ -206,7 +203,7 @@ clRom::~clRom() {
     --g_romActiveCount;
     if (archive != 0) {
         if (rawBlock == 0) {
-            HSD_ArchiveFree(archive);
+            HSD_ArchiveFree((Archive *)archive);
         } else {
             HSD_Free(archive);
         }

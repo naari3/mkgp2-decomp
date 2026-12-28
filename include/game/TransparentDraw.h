@@ -1,6 +1,8 @@
 #ifndef GAME_TRANSPARENTDRAW_H
 #define GAME_TRANSPARENTDRAW_H
 
+#include "game/types/SceneLightEntry.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -11,8 +13,7 @@ int SceneLights_RemoveByOwner(int owner);
 
 }
 
-#include "game/types/SceneLightEntry.h"
-struct BuiltinLightDesc;
+struct HSD_LightDesc;
 
 extern "C" {
 

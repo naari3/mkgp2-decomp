@@ -1008,7 +1008,6 @@ extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex;
 extern int g_voiceLeaderEntry, g_goalTriggerPlayerIndex;
 extern unsigned char g_goalFanfareSubState;
 extern OSTime g_goalFanfareStartTime;
-extern struct PathManager *g_raceRankingPathObject;
 
 extern int g_currentVoiceStreamHandle;
 extern signed char g_goalFanfarePhase;

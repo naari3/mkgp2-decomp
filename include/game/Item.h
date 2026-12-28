@@ -11,7 +11,7 @@ extern "C" {
 
 struct KartDriver;
 unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
-struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance, float yaw, float cone, float radius);
+struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, struct KartDriver *exclude, int byDistance, float yaw, float cone, float radius);
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
 void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
@@ -33,14 +33,14 @@ void ItemHitRegistry_PruneStale(void);
 void ItemHitRegistry_Reset(void);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);
 void Item_InitLaunchFromKart(float distance, float bend, struct ItemObject *self, const Vec *origin);
-int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
+int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float spinX, float spinY);
 void Item_PrepareHitRebound(struct ItemObject *self, Vec *rebound, Vec *oldPosition, unsigned int *state);
 float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 void Item_PropagateHitToDriversInRadius(struct ItemObject *self, struct KartDriver *kart);
-void Item_RenderCharacterScaledFromJoint12(struct ItemObject *item, Vec offset, Vec euler, int mode, float scale);
-void Item_RenderFlyingFromKart(struct ItemObject *self, struct ItemObject *held, int mode, float height, float yaw, float scale);
-void Item_RenderHandheldByCharacter(struct ItemObject *self, Vec offset, Vec rotation, int mode, float baseScale);
+void Item_HoldInHandEuler(struct ItemObject *item, Vec offset, Vec euler, int mode, float scale);
+void Item_HoldOnItemSetHand(struct ItemObject *self, struct ItemObject *held, int mode, float height, float yaw, float scale);
+void Item_HoldInHand(struct ItemObject *self, Vec offset, Vec rotation, int mode, float baseScale);
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);
 void KartDriver_GetJoint13_WorldPos(Vec *out, struct KartDriver *kart);
 void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *kart);

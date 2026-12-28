@@ -114,7 +114,7 @@ void ItemObject_Tick_Enraku(ItemObject *self) {
 }
 
 /* Enraku_State1_Held: held and flying states of the Enraku item. Sub-state 1
- * holds it on the kart's joint 12 with a smoke cloud until it is thrown,
+ * holds it on the kart's hand joint (KARTJOINT_HAND) with a smoke cloud until it is thrown,
  * sub-state 2 flies it forward with homing and a spin, and leaves the flying
  * state on a kart hit, a wall, a landing or a timeout. */
 void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
@@ -135,7 +135,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 1.2f);
+            Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 1.2f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -272,7 +272,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

@@ -253,9 +253,9 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             /* fallthrough */
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_JUMBO_BANANA) {
-                Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 1.7f);
+                Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 1.7f);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, sJumboBananaHeldOffset, sJumboBananaHeldRotation, 1, 3.5f);
+                Item_HoldInHandEuler(self, sJumboBananaHeldOffset, sJumboBananaHeldRotation, 1, 3.5f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
@@ -561,7 +561,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
     Item_ReturnToOwner(item, &state->height, &state->u18.lift, 0.087266445f, 0.087266445f);
 }

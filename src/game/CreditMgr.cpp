@@ -5,8 +5,7 @@
  */
 #include "game/CreditMgr.h"
 
-#include "game/types/CoinCounters.h"
-
+#include "triforce/amcoin.h"
 #include "triforce/coin_config.h"
 
 #include "game/types/BackupData.h"
@@ -19,17 +18,6 @@
 /* Defined at the end of the file: they follow the banner's statics. */
 extern int g_creditActiveSlot;
 extern int g_creditQueriedSlot;
-
-extern "C" {
-/* triforce/amcoin.h declares AmCoin_GetCreditString as char *(unsigned long) and the counters as CoinStats; this unit uses unsigned int (int) and its own counter views */
-unsigned int AmCoin_GetCreditString(int ch);
-int AmCoin_StartGame(unsigned long slot, unsigned long game);
-unsigned long AmCoin_CanStart(unsigned long slot, unsigned long game);
-void AmCoin_GetStats(CoinCounters *out);
-void AmCoin_GetSlots(CoinSlot *out);
-void AmCoin_GetConfig(CoinConfig *out);
-
-}
 
 /* Sprite draw request (ResCtrl). */
 
@@ -58,7 +46,7 @@ enum InsertEvent {
  * the coin completes a credit, the credit sound (2); nothing plays in free
  * play, nothing at all happens in test mode. */
 void CreditMgr_PollInsertAndPlay(unsigned char silent) {
-    CoinCounters cnt;
+    CoinStats cnt;
     BackupData *cfg;
     int event = INSERT_NONE;
     unsigned char sound = 1;
@@ -142,7 +130,7 @@ bool CreditMgr_AcceptorIsAbsent() {
 
 /* AmCoin_GetCreditString(0) as it is (0 in free play). */
 int CreditMgr_PollAcceptor() {
-    return AmCoin_GetCreditString(0);
+    return (int)AmCoin_GetCreditString(0);
 }
 
 /* The slot CREDIT_SLOT_ACTIVE stands for (1 when it changed). */
@@ -160,14 +148,14 @@ bool CreditMgr_SetActiveSlot(int slot) {
 int CreditMgr_GetCoinsNeeded(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
-    unsigned int ok;
+    char *credits;
     int n;
     int count;
     int r;
 
-    ok = AmCoin_GetCreditString(0);
+    credits = AmCoin_GetCreditString(0);
     AmCoin_GetSlots(st);
-    if (ok == 0) {
+    if (credits == 0) {
         return -1;
     }
     if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {
@@ -213,12 +201,12 @@ int CreditMgr_GetCoinsNeeded(int slot) {
 int CreditMgr_GetCoinsPerCredit(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
-    unsigned int ok;
+    char *credits;
     int n;
 
-    ok = AmCoin_GetCreditString(0);
+    credits = AmCoin_GetCreditString(0);
     AmCoin_GetSlots(st);
-    if (ok == 0) {
+    if (credits == 0) {
         return -1;
     }
     if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {
@@ -251,12 +239,12 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
 int CreditMgr_GetCoinCount(bool noClamp, int player) {
     CoinConfig cfg;
     CoinSlot st[4];
-    unsigned int ok;
+    char *credits;
     int n;
 
-    ok = AmCoin_GetCreditString(0);
+    credits = AmCoin_GetCreditString(0);
     AmCoin_GetSlots(st);
-    if (ok == 0) {
+    if (credits == 0) {
         return 99;
     }
     AmCoin_GetConfig(&cfg);

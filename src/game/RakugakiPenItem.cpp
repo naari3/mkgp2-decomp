@@ -125,7 +125,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case ITEM_STEP_RUN: {
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
-            Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
+            Item_HoldInHandEuler(item, renderPos, renderRot, 1, 1.0f);
             Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:
@@ -135,7 +135,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 Item_Discard(item, &work->launch);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));
+            Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, KARTJOINT_HAND));
             break;
         }
         }
@@ -349,7 +349,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         item->sprite.castShadow = 0;
         Item_NextStep(item);
     case ITEM_STEP_RUN: {
-        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, 15));
+        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
         Vec endpoint = { 0.0f, 0.0f, 0.0f };
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
@@ -409,7 +409,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         }
         Vec localPosition = work->anchor;
         Mtx44_TransformVec3(&item->position, joint, localPosition);
-        Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, 15));
+        Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, KARTJOINT_HEAD));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
@@ -457,7 +457,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
 }
 
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
- * target's joint 13, and the target gets the item. */
+ * target's teresa joint (KARTJOINT_TERESA), and the target gets the item. */
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

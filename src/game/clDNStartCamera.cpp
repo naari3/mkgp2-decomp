@@ -20,6 +20,7 @@
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "libc/stdio.h"
+#include "libc/stdlib.h"
 
 /*
  * 0x8022929C..0x80229998: clDNStartCamera (Dino Dino Jungle start-line
@@ -31,9 +32,6 @@
 
 struct KartDriver;
 
-extern "C" {
-int rand(void);
-}
 
 extern const float g_dnStartCameraArea[4];
 

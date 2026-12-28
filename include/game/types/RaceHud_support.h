@@ -1,63 +1,46 @@
 #ifndef GAME_TYPES_RACEHUD_SUPPORT_H
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
+#include "game/Backup.h"
+#include "game/ResourceTable.h"
+#include "game/FaceEffect.h"
+#include "game/clCSResultGP.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/PreviewModel.h"
 #include "game/StrPcbDevice.h"
-
 #include "game/miyazakishare/DListUtil.h"
-
 #include "game/Rumble.h"
-
 #include "game/misc3d/Draw2D.h"
-
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
+#include "game/types/clCSKartModel.h"
+#include "game/types/LapSlot.h"
+#include "game/types/LapCtrl.h"
+#include "game/types/clYTaskInterface.h"
+#include "game/types/Spark.h"
+#include "game/types/KartDriver.h"
+#include "game/types/operator_new.h"
+#include "game/SpriteHandle.h"
+#include "game/InputMgr.h"
+#include "game/BootDispatcher.h"
+#include "game/clGame.h"
+#include "game/types/teSingleton.h"
+#include "game/RaceClock.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/RankSlot.h"
+
 /*
  * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
  * countdowns and their text holders).
  */
 
-#include "game/types/clCSKartModel.h"
-
-#include "game/types/LapSlot.h"
-
-#include "game/types/LapCtrl.h"
-
-#include "game/types/clYTaskInterface.h"
-
-#include "game/types/Spark.h"
-
-#include "game/types/KartDriver.h"
-
 extern "C" {
-#include "game/types/operator_new.h"
-#include "game/SpriteHandle.h"
 struct InputManager;
-struct InputManager *GetInputManager(void);
-#include "game/InputMgr.h"
-extern unsigned int __dt__7ResCtrlFv[];
-void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-#include "game/BootDispatcher.h"
-#include "game/clGame.h"
-int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins);
-extern const float g_faceIconScaleX;
-extern const float g_faceIconScaleY;
 extern const float g_resultGPSlotX[6];
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
-struct TaEntry *TaRecord_GetEntry_Current(int rank);
 class clRankLog;
-void wcscpy(void *dst, const short *src);
-#include "game/types/teSingleton.h"
-int TaRecord_GetLastInsertedRank(void);
-#include "game/RaceClock.h"
-void clCSResultGP_Load(void);
 
 }
-
-#include "game/types/clInputInterface.h"
-
-#include "game/types/RankSlot.h"
 
 #endif
