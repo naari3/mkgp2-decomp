@@ -49,7 +49,8 @@ struct MenuItem g_gameTestItems[16] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_gameTestItemsV2[13] = {
+/* The game test menu without the card lines (region 2, Eng). */
+struct MenuItem g_gameTestItemsEng[13] = {
     {3, 1, "               GAME TEST        "},
     {3, 2, "                 MENU           "},
     {3, 4, "GAME OPTIONS                    "},
@@ -1329,7 +1330,7 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
             if (selected > 4) {
                 selected -= 3;
             }
-            TestPage_DrawItems(self, g_gameTestItemsV2, selected + 2);
+            TestPage_DrawItems(self, g_gameTestItemsEng, selected + 2);
         } else {
             self->DrawStandardItems(g_gameTestItems);
         }
