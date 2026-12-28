@@ -1240,6 +1240,9 @@ clTestMode::~clTestMode()
     PcbComm_Shutdown();
     FreeMediaBuffers();
 }
+
+/* Every 600 frames saves the operation clock; runs the current page with
+ * input; blinkTimer counts 0 to 50 for the blinking texts. */
 int clTestMode::Update()
 {
     if (++this->clockTimer >= 0x258) {

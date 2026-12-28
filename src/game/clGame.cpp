@@ -6182,6 +6182,7 @@ KartModelFiles *GetKartModelNameEntry(int chara, int kart)
     return &g_kartModelFileNames[k][chara];
 }
 
+/* The race slot of driver 0 to 5, or -1. */
 int GetKartStartSlot(int driver)
 {
     int i;
