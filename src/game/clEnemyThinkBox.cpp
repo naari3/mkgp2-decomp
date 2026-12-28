@@ -839,7 +839,7 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
 extern "C"{
 #include "game/ItemUnlockGrid.h"
 }
-static inline void Decrement(int timer, int &result) {
+static void Decrement(int timer, int &result) {
     result = timer;
     if (timer > 0) result = timer - 1;
 }
