@@ -6,6 +6,8 @@
 #include "triforce/amnet_priv.h"
 #include "triforce/dikey.h"
 
+/* The two 640x480 modes AmBoot_GetRenderMode offers: double-field and
+ * single-field. BootDispatcher picks one by baseboard status bit 5. */
 static const GXRenderModeObj Mode0 = {
     24, 640, 480, 480, 40, 0, 640, 480, VI_XFBMODE_DF, GX_FALSE, GX_FALSE,
     {{6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}},
@@ -20,6 +22,8 @@ static const GXRenderModeObj Mode1 = {
 
 static const GXRenderModeObj* Modes[2] = {&Mode0, &Mode1};
 
+/* Reads the disc id into the DVD library's current id and waits. TRUE if
+ * the read could not be queued. */
 BOOL AmBoot_ReadDiskID(void) {
     DVDCommandBlock block;
     DVDDiskID* id = DVDGetCurrentDiskID();
@@ -34,6 +38,7 @@ BOOL AmBoot_ReadDiskID(void) {
     return FALSE;
 }
 
+/* Render mode 0 or 1, NULL for any other. */
 const GXRenderModeObj* AmBoot_GetRenderMode(u32 i) {
     if (i >= 2) {
         return NULL;
@@ -41,6 +46,8 @@ const GXRenderModeObj* AmBoot_GetRenderMode(u32 i) {
     return Modes[i];
 }
 
+/* Keeps size bytes at save across the reset. A block outside
+ * 0x80700000-0x81200000 is first copied to the end of that range. */
 static inline s32 SetSaveRegion(void* save, u32 size) {
     void* end;
     void* src;
@@ -59,6 +66,9 @@ static inline s32 SetSaveRegion(void* save, u32 size) {
     return 0;
 }
 
+/* Restarts the game: sends command 0x67, puts the DI key
+ * back, blanks the screen and resets, keeping 256 bytes from save (the boot
+ * code reads them back with AmBoot_GetSavedRegion). 2 without a save block. */
 s32 AmBoot_Reboot(u32 mode, void* save) {
     DVDCommandBlock block;
     s32 ret;
@@ -82,6 +92,8 @@ s32 AmBoot_Reboot(u32 mode, void* save) {
     return 1;
 }
 
+/* Copies the 256 bytes kept by AmBoot_Reboot into buf (zeros after a cold
+ * start). */
 s32 AmBoot_GetSavedRegion(void* buf) {
     void* start;
     void* end;
