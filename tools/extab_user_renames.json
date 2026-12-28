@@ -17,7 +17,6 @@
     "@788": "active:lbl_803BFF08"
   },
   "src/game/clMnSystem.cpp": {
-    "__dt__26VHolder<15clMnTaskManager>Fv": "__dt__Q23std27auto_ptr<15clMnTaskManager>Fv"
   },
   "src/triforce/jvsio.c": {
     "cmd": "g_jvsCmd",
@@ -77,7 +76,6 @@
     "__vt__11clGameWorld": "extern:__vt__11clGameWorld"
   },
   "src/game/clCSResultChallenge.cpp": {
-    "__dt__19VHolder<9HudResSet>Fv": "__dt__12HudResHolderFv"
   },
   "src/game/clEzMenu.cpp": {
     "...data.0": "clEzMenu_data_804E4C28"

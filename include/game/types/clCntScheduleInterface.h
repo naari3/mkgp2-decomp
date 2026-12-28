@@ -13,9 +13,9 @@
  * ASSUMED: that the two interfaces share one header. clFloatCntSchedule.cpp
  * (built with debug info, so every file's functions get a .text section of
  * their own, in the order the files' first function bodies are read) has
- * the two destructors next to each other in front of VHolder's, so both
+ * the two destructors next to each other in front of std::auto_ptr's, so both
  * bodies are read before clFloatCntSchedule's constructor first uses a
- * VHolder. Which file held them is not recoverable.
+ * std::auto_ptr. Which file held them is not recoverable.
  */
 
 class clCntScheduleInterface {

@@ -6474,15 +6474,13 @@ change needed, for the next stand-in that turns out to be an MSL class:
   under `#pragma exceptions off` (clCarObject::Tick), an inline `get()` that
   was parsed with exceptions on gives the function an 8-byte extab entry.
 
-Left as VHolder, with what was tried:
+The two that were left as VHolder matched on 2026-12-28 (fakematch thread), and
+VHolder.h is gone. The difference was never in the owner:
 
-- `clCSResultChallenge::step`: with auto_ptr, Draw swaps r28/r29 in the
-  spark loop. Tried `HudResSet_Draw(step.get())`, `(&*step)`, a local
-  pointer first, and the helper as a member `step->Draw()`.
-- `clMnSystem01Battle::list`: with auto_ptr the constructor keeps the list
-  in r28 instead of r30 around `AddInitialTask`. Tried the call written out
-  (`MnTaskManager_Add(list.get(), ...)`) and a helper taking the auto_ptr by
-  reference. clMnSystem01Single's constructor matches with the same line.
+- `clCSResultChallenge::step`: Draw's spark loop stands in Draw itself; it had
+  been written as an inline helper.
+- `clMnSystem01Battle::list`: Factory reads the mode and the character through
+  inline getters (`clMnSetting::GetMode()` / `GetChara()`).
 
 Other holders checked the same day (each was a struct with `T *p` and
 `~X() throw() { delete p; }`):
@@ -15372,3 +15370,7 @@ out by hand:
 
 Order for such a conversion: first change the reads to `->` / `get()` while the
 old class is still there (identical code), then the type, then the symbols.
+- When a `get()` value and another value trade registers, the expression with
+  `get()` is right and the other value's level of inlining is wrong: it needs
+  an accessor (GetItemBus, GetMode), or its helper has to be written out in
+  the caller (clCSResultChallenge::Draw's spark loop).

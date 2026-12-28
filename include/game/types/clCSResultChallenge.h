@@ -4,7 +4,9 @@
 /* The challenge result board (game/clCSResultChallenge.cpp): the coin and
  * spark models, confetti, the card prompt (clCpop) and the record panel. */
 #include "game/types/clYTaskInterface.h"
-#include "game/types/VHolder.h"
+extern "C++" {
+#include <memory>
+}
 #include <memory>
 
 #include "game/types/clCSModel.h"
@@ -43,7 +45,7 @@ public:
     ConfettiField *confetti;
     clCTaskInterface *counter;
     /* std::auto_ptr here colours Draw differently (docs/thread_tips.md). */
-    VHolder<HudResSet> step;
+    std::auto_ptr<HudResSet> step;
     unsigned char glow;
     clCSResultChallenge(int layer, unsigned char active, int score, int id);
     virtual ~clCSResultChallenge();

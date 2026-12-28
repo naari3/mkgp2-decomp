@@ -130,30 +130,15 @@ inline void ResTrio::Draw(int layer) {
     this->res[2].DrawOnce(layer);
 }
 
-inline void HudResSet_Draw(HudResSet *res) {
+inline void HudResSet::Draw() {
     int i;
     void *ctx = TextRenderer_GetInstance();
-    (&res->tail)->Draw(res->layer);
+    this->tail.Draw(this->layer);
     for (i = 0; i < 3; i++) {
-        TextRenderer_Draw(ctx, &res->texts[i], res->layer);
+        TextRenderer_Draw(ctx, &this->texts[i], this->layer);
     }
     for (i = 0; i < 11; i++) {
-        res->res[i].DrawOnce(res->layer);
-    }
-}
-
-/* Draws the live sparks, shrinking and fading over their 10 frames. */
-inline void Record_DrawSparks(clCSResultChallenge *self) {
-    int i;
-    for (i = 0; i < 5; i++) {
-        if (self->sparks[i].life >= 0) {
-            float a = 1.0f - self->sparks[i].life / 10.0f;
-            self->sparkModel->SetScreenPos(self->sparks[i].x, self->sparks[i].y);
-            self->sparkModel->SetAlpha(a);
-            float sc = 0.1f * a;
-            self->sparkModel->SetScale(sc, sc, sc);
-            self->sparkModel->Draw();
-        }
+        this->res[i].DrawOnce(this->layer);
     }
 }
 
@@ -396,11 +381,21 @@ void clCSResultChallenge::Draw() {
     if (IsCardPlayAvailable() == 1 && this->active == 1) {
         this->confetti->Draw();
     }
-    HudResSet_Draw(this->step.p);
+    this->step->Draw();
     this->coinModel->SetScreenPos(this->cx, this->cy);
     this->coinModel->SetRotationY(0.017453292f * this->rot);
     this->coinModel->Draw();
-    Record_DrawSparks(this);
+    /* The live sparks shrink and fade over their 10 frames. */
+    for (int i = 0; i < 5; i++) {
+        if (this->sparks[i].life >= 0) {
+            float a = 1.0f - this->sparks[i].life / 10.0f;
+            this->sparkModel->SetScreenPos(this->sparks[i].x, this->sparks[i].y);
+            this->sparkModel->SetAlpha(a);
+            float sc = 0.1f * a;
+            this->sparkModel->SetScale(sc, sc, sc);
+            this->sparkModel->Draw();
+        }
+    }
 }
 
 /* The coin rises from below the screen over 60 frames, spinning and
@@ -555,8 +550,8 @@ inline void HudResSet::Update() {
 
 /* Runs the record panel until it is done, then waits to leave. */
 void clCSResultChallenge::TickHud() {
-    this->step.p->Update();
-    if (this->step.p->state == HudResState::HUD_DONE) {
+    this->step->Update();
+    if (this->step->state == HudResState::HUD_DONE) {
         this->t = 0.0f;
         this->state = STATE_EXIT_WAIT;
     }
