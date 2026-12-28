@@ -1,5 +1,7 @@
 /* 0x8017A52C..0x8017AA80. Course joints that swap between a low- and a
- * high-detail model by camera distance (SwitchList). A unit of its own: the clModel code after it
+ * high-detail model by camera distance (SwitchList): only the Mario
+ * highway's jungle and sea house, and only on the long round; the short
+ * round keeps their low-detail models. Both are hidden while out of view. A unit of its own: the clModel code after it
  * (mapobject.cpp) reaches its .rodata from its own section start. */
 #include "game/mapobject/mapobject.h"
 #include "game/clNormal3D.h"
@@ -50,9 +52,9 @@ SwitchList::~SwitchList() {
 
 #include "game/MapSwitchBoundsPrivate.h"
 
-static inline void AppendSwitchPair(SwitchList *list, HSD_JObj *shown, HSD_JObj *hidden) {
-    if (shown && hidden) {
-        list->Append(new SwitchNode(shown, hidden));
+static inline void AppendSwitchPair(SwitchList *list, HSD_JObj *lowDetail, HSD_JObj *highDetail) {
+    if (lowDetail && highDetail) {
+        list->Append(new SwitchNode(lowDetail, highDetail));
     }
 }
 
