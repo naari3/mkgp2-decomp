@@ -71,7 +71,6 @@ Vec g_shellLerpEnds[2] = {
     { -1.0f, 0.0f, 2.5f },
     { -1.0f, 0.0f, 0.0f }
 };
-/* decl: HandheldPose */
 HandheldPose g_handheldItemPoses[10] = {
     { 0, { 0 }, 1.3f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 0.0f } },
     { 0, { 0 }, 0.5f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
