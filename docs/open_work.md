@@ -1166,8 +1166,8 @@ disagree, and the caller's type is what produces its code:
 | Name | clGame.h / clGame.cpp | Files that differ |
 | --- | --- | --- |
 | `Input_IsItemButtonPressed` | `(int buttons)`; both it and IsRaceStarted are defined `unsigned char` since 12-24 14:40Z (same DOL) | none since 12-27: KartItem takes clGame.h (lane 1) |
-| `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, clGameOver `signed char` | clEnemyFace.h (clEnemyFace.cpp passes `e->kart`, which loads it), clGameOver |
-| signedness / volatile of data | `g_raceCounter` (volatile in clEzTop), `g_ccClass` (`long` in clCSSceneAccolade), `g_characterId` (`long` in clFlowItem, changes the DOL) | clEzTop, clCSSceneAccolade, clFlowItem. clCSSceneAttract takes clGame.h since 12-24 15:05Z (its `unsigned` g_courseVariantIdx / g_longRoundFlag views gave the same DOL as `int`) |
+| `GetDisplayBufferIndex` | `(void)` | none since 12-28 (checked 21:10Z, lane 1): clEnemyFace.h no longer declares it, clGameOver casts the result to `char` at its one call |
+| signedness / volatile of data | `g_raceCounter` (volatile in clEzTop: its race setup writes it twice in a row) | clEzTop only (12-28 21:10Z; clCSSceneAccolade and clFlowItem take clGame.h's declarations now). clCSSceneAttract takes clGame.h since 12-24 15:05Z (its `unsigned` g_courseVariantIdx / g_longRoundFlag views gave the same DOL as `int`) |
 
 ## .c units whose original was C++ (2026-12-27, lane 3)
 
