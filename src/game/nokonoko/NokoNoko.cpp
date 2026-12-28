@@ -191,6 +191,8 @@ extern "C" void NokoNoko_Init(float value) {
     g_nokonokoEnable = 1;
 }
 
+/* Frees every NokoNoko and the four models when enabled, then clears the
+ * state and seeds the random table index from the clock (seconds mod 64). */
 extern "C" void NokoNoko_Shutdown(void) {
     int i;
     unsigned int t;
@@ -261,6 +263,8 @@ extern "C" void NokoNoko_Render(void) {
     }
 }
 
+/* How many NokoNoko are knocked out (state NOKO_KNOCKED or later); 0 while
+ * they are disabled. */
 extern "C" int NokoNoko_CountDefeated(void) {
     int count;
     NokoNoko *p;

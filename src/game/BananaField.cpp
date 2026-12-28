@@ -162,6 +162,9 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
     return !(d < -(ext->y * mag));
 }
 
+/* Poses the banana model once (frame 153, turned half round, 2.5 times its
+ * size) and places a banana at each point of spawn table course (0 or 1),
+ * dropped onto the ground where there is ground below it. */
 BananaField::BananaField(int course) {
     SpawnRow *spawn;
     int i;

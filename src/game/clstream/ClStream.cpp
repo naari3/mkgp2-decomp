@@ -335,6 +335,10 @@ extern "C" unsigned char ClStream_IsActive(unsigned int i) {
 }
 
 /* MSL string.h is not available to this unit */
+/* Reads the rest of the head buffer of the ring (0x35A0 bytes) from disc
+ * when that buffer is free, and marks it read once full. At the end of the
+ * file it goes back to the loop start, or, without a loop, fills the
+ * buffer with silence and counts it. */
 void ClStream::FillChunk() {
     unsigned int rem;
     unsigned int n;
@@ -498,6 +502,11 @@ extern "C" void ClStream_UpdateAll(void) {
     }
 }
 
+/* The MusyX stream callback: frees, from the head of the ring, each buffer
+ * that is in ARAM while avail + extra still covers one buffer (0x5DD8
+ * samples, the 0x35A0 ADPCM bytes of a buffer), and returns the samples
+ * freed. A stream that has played four silent buffers after its end is
+ * stopped. */
 int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {
     unsigned int total = avail + extra;
     int freed = 0;

@@ -14837,3 +14837,10 @@ To find more: `repeated_runs.py` on the unit, and look for a run that is the
 whole body of another function. `reverse_check.py UNIT` says whether the unit
 can be turned as it is; when only .rodata or symbols differ, look for
 constants that were moved to file scope to get their place.
+
+The other way round, `written_out.py` takes the small functions that already
+have a name (header inlines such as Item_Finish, Item_HitOff, Item_FadeStep,
+and the static ones of a file) and finds their bodies written out elsewhere;
+`--apply` puts the call in wherever main.dol stays the same. The first run over
+the item files replaced about 200 places. The ones it refuses mostly sit in a
+large function, past the size limit on inlining.
