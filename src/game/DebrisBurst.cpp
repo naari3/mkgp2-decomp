@@ -53,7 +53,9 @@ void __assert(char *, int, char *);
 int sprintf(char *, const char *, ...);
 }
 
-static const DebrisSpawn sDebrisSpawn[4] = {
+/* Castle pieces (KP_castle_hontai01..04_joint), one group each. */
+enum { DEBRIS_GROUPS = 4 };
+static const DebrisSpawn sDebrisSpawn[DEBRIS_GROUPS] = {
     {13, {-43.5f, -55.0f, -4.0f}},
     {11, {40.0f, -55.0f, -5.5f}},
     {10, {68.5f, -55.0f, 72.0f}},
@@ -68,8 +70,8 @@ CastleDebris::CastleDebris() {
     char name[0x100];
 
     model = new clNormal3D("KP_challenge_ashi.dat", 0);
-    groups = new DebrisGroup[4];
-    for (g = 0; g < 4; g++) {
+    groups = new DebrisGroup[DEBRIS_GROUPS];
+    for (g = 0; g < DEBRIS_GROUPS; g++) {
         sprintf(name, "KP_castle_hontai%02d_joint", g + 1);
         groups[g].root = model->ResolveJointByName(name);
         groups[g].active = 0;
@@ -87,7 +89,7 @@ CastleDebris::CastleDebris() {
 CastleDebris::~CastleDebris() {
     unsigned int g;
 
-    for (g = 0; g < 4; g++) {
+    for (g = 0; g < DEBRIS_GROUPS; g++) {
         delete[] groups[g].items;
     }
     delete[] groups;
@@ -98,7 +100,7 @@ CastleDebris::~CastleDebris() {
 unsigned char CastleDebris::AllActive() {
     unsigned int g;
 
-    for (g = 0; g < 4; g++) {
+    for (g = 0; g < DEBRIS_GROUPS; g++) {
         if (this->groups[g].active == 0) {
             return 0;
         }
@@ -110,7 +112,7 @@ int CastleDebris::CountActive() {
     int n = 0;
     unsigned int g;
 
-    for (g = 0; g < 4; g++) {
+    for (g = 0; g < DEBRIS_GROUPS; g++) {
         if (this->groups[g].active == 1) {
             n++;
         }
@@ -133,7 +135,7 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
 
     range = 10.0f + radius;
     range = range * range;
-    for (g = 0; g < 4; g++) {
+    for (g = 0; g < DEBRIS_GROUPS; g++) {
         if (!this->groups[g].active) {
             PSVECSubtract(at, &sDebrisSpawn[g].pos, &d);
             d.y = 0.0f;
@@ -161,7 +163,7 @@ void CastleDebris::Update() {
     int i;
     Vec pos;
 
-    for (g = 0; g < 4; g++) {
+    for (g = 0; g < DEBRIS_GROUPS; g++) {
         if (this->groups[g].active) {
             for (i = 0; i < sDebrisSpawn[g].count; i++) {
                 if (this->groups[g].items[i].alive) {
