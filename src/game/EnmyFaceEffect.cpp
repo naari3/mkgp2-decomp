@@ -129,7 +129,7 @@ template <class V> static inline void MakeMtx(Mtx out, float s, const V &p, V &r
     PSMTXConcat(tr, out, out);
 }
 
-static inline void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r) {
+static void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec &p, const Vec &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
