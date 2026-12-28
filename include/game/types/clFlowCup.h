@@ -30,6 +30,8 @@ struct CupIcon {
     float y;
 };
 
+/* The cup select flow: the cup icons, the rounds each cup has unlocked, and
+ * the pick (clFlowCup.cpp). */
 class clFlowCup : public clFlowProcess {
 public:
     /* state: Update's steps; `advance` moves to the next one. */
