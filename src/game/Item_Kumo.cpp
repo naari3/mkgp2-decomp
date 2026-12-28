@@ -447,7 +447,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
-        if (ItemEffectBus_HasFlag(bus, ITEMFX_ITEM_STRUCK)) {
+        if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
             Item_Kumo_Burst(self, sub);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {
@@ -467,17 +467,17 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
         switch (self->kind) {
         case ITEM_RAI_UN:
-            if (!ItemEffectBus_HasFlag(bus, ITEMFX_RAI_UN)) {
+            if (!bus->HasFlag(ITEMFX_RAI_UN)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_YUKI_GUMO:
-            if (!ItemEffectBus_HasFlag(bus, ITEMFX_YUKI_GUMO)) {
+            if (!bus->HasFlag(ITEMFX_YUKI_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_AMA_GUMO:
-            if (!ItemEffectBus_HasFlag(bus, ITEMFX_AMA_GUMO)) {
+            if (!bus->HasFlag(ITEMFX_AMA_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;

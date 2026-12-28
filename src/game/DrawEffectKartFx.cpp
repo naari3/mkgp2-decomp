@@ -2839,7 +2839,7 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
             if (payload->spin) payload->spin->work.driver = payload->kart;
         }
     }
-    if (enabled && (ItemEffectBus_HasFlag(motion, ITEMFX_DENGEKI_STICK) ||
+    if (enabled && (motion->HasFlag(ITEMFX_DENGEKI_STICK) ||
                     (motion->mask & ITEMFX_THUNDER_SHOCK) != 0) && !payload->elec) {
         payload->elec = DrawEffect_SpawnDirect(KartFx_ElecAuraTick);
         if (payload->elec) payload->elec->work.driver = payload->kart;
@@ -2897,7 +2897,7 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CreamSpawnerTick);
         if (effect) effect->work.driver = payload->kart;
     }
-    if ((ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU) || (motion->mask & ITEMFX_ONARA) != 0 ||
+    if ((motion->HasFlag(ITEMFX_ENRAKU) || (motion->mask & ITEMFX_ONARA) != 0 ||
          (motion->mask & ITEMFX_BIKUURI_BALL) != 0) && payload->kart->effectsEnabled && !payload->tint) {
         payload->tint = DrawEffect_SpawnDirect(KartFx_KartTintTick);
         if (payload->tint) {
@@ -2911,13 +2911,13 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         payload->auxDelay = 15;
     }
     if (payload->auxDelay) --payload->auxDelay;
-    if (enabled && (ItemEffectBus_HasFlag(motion, ITEMFX_DEKATIBI_TIYA) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) && !payload->kakukaku) {
+    if (enabled && (motion->HasFlag(ITEMFX_DEKATIBI_TIYA) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) && !payload->kakukaku) {
         payload->kakukaku = DrawEffect_SpawnDirect(DrawEffect_Cb_Kakukaku_Spawner);
         if (payload->kakukaku) payload->kakukaku->work.driver = payload->kart;
     }
     if (enabled) {
         signed char edge = 0;
-        if (ItemEffectBus_HasFlag(motion, ITEMFX_DEKATIBI_TIYA) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) edge = 1;
+        if (motion->HasFlag(ITEMFX_DEKATIBI_TIYA) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) edge = 1;
         if (payload->wheelPrevious == 0 && edge) {
             DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_CurseSmoke_Spawner);
             if (effect) effect->work.driver = payload->kart;
@@ -2952,12 +2952,12 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         payload->onchiSound = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSound);
         if (payload->onchiSound) payload->onchiSound->work.driver = payload->kart;
     }
-    if ((ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU) || (motion->mask & ITEMFX_ONARA) != 0 ||
+    if ((motion->HasFlag(ITEMFX_ENRAKU) || (motion->mask & ITEMFX_ONARA) != 0 ||
          (motion->mask & ITEMFX_KINOKO_NO_KONA) != 0) && payload->kart->effectsEnabled == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_SmokePiece_Spawner);
         if (effect) {
             effect->work.driver = payload->kart;
-            if (ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU)) effect->variant = 0;
+            if (motion->HasFlag(ITEMFX_ENRAKU)) effect->variant = 0;
             else if ((motion->mask & ITEMFX_ONARA) != 0) effect->variant = 1;
             else effect->variant = 2;
         }
@@ -3051,10 +3051,10 @@ void KartFx_ElecAuraTick(DrawEffect *effect) {
             effect->work.timers[0] = Rand_RangeInt(10, 30);
         }
         if ((int)effect->slot.state == SPRITE_ANIM_WRAP) {
-            if (ItemEffectBus_HasFlag(kartState, ITEMFX_DENGEKI_STICK) == 0 && (kartState->mask & ITEMFX_THUNDER_SHOCK) == 0) effect->work.flags[0] = 0;
+            if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) == 0 && (kartState->mask & ITEMFX_THUNDER_SHOCK) == 0) effect->work.flags[0] = 0;
         }
     } else {
-        if (ItemEffectBus_HasFlag(kartState, ITEMFX_DENGEKI_STICK) != 0 || (kartState->mask & ITEMFX_THUNDER_SHOCK) != 0) effect->work.flags[0] = 1;
+        if (kartState->HasFlag(ITEMFX_DENGEKI_STICK) != 0 || (kartState->mask & ITEMFX_THUNDER_SHOCK) != 0) effect->work.flags[0] = 1;
     }
     if (effect->work.flags[0]) {
         DrawEffect_HideInFirstPerson(effect, effect->work.driver);
@@ -3707,7 +3707,7 @@ void KartFx_KartTintTick(DrawEffect *e) {
     int green;
     int blue;
     int interrupt;
-    if (ItemEffectBus_HasFlag(s, ITEMFX_ENRAKU)) red = 1;
+    if (s->HasFlag(ITEMFX_ENRAKU)) red = 1;
     green = 0;
     if ((s->mask & ITEMFX_ONARA) != 0) green = 1;
     blue = 0;
@@ -3908,7 +3908,7 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
     {
         ItemEffectBus *st = d->driver->itemBus;
         int active = 0;
-        if (ItemEffectBus_HasFlag(st, ITEMFX_DEKATIBI_TIYA)) {
+        if (st->HasFlag(ITEMFX_DEKATIBI_TIYA)) {
             active = 1;
         }
         if (st->mask & ITEMFX_KAKUKAKU_TIYA) {
@@ -4461,7 +4461,7 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
     DrawEffect *e;
 
     if (active) {
-        if (ItemEffectBus_HasFlag(bus, 0x4000ULL) || (bus->mask & 0x8000ULL)) {
+        if (bus->HasFlag(0x4000ULL) || (bus->mask & 0x8000ULL)) {
             e = DrawEffect_SpawnDirect(DrawEffect_Cb_ChangeSmoke);
             if (e != 0) {
                 e->work.driver = fx->kart;

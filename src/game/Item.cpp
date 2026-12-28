@@ -225,7 +225,7 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
 inline int KartDriver::CheckItemCollision() {
     ItemEffectBus *st = itemBus;
 
-    if (ItemEffectBus_HasFlag(st, ITEMFX_UNHITTABLE)) {
+    if (st->HasFlag(ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
     if (st->mask & ITEMFX_ITEM_HIT) {
@@ -385,7 +385,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 int KartDriver::GetItemCollision()
 {
     ItemEffectBus *ise = this->itemBus;
-    unsigned char hit = ItemEffectBus_HasFlag(ise, ITEMFX_UNHITTABLE);
+    unsigned char hit = ise->HasFlag(ITEMFX_UNHITTABLE);
 
     if (hit) {
         return ITEMCOLL_BLOCKED;
@@ -1143,20 +1143,10 @@ void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
     }
 }
 
-inline unsigned char ItemEffectBus::IsUnhittable() const {
-    unsigned char result;
-    if ((mask & ITEMFX_UNHITTABLE) == 0) {
-        result = 0;
-    } else {
-        result = 1;
-    }
-    return result;
-}
-
 static inline int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
-    if (effects->IsUnhittable()) {
+    if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
         return 2;
     }
     if ((effects->mask & ITEMFX_ITEM_HIT) != 0) {

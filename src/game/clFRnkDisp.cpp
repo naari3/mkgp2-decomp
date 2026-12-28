@@ -255,7 +255,7 @@ void clFRnkDisp::Start(int delay) {
 #include "game/ItemEffectBusInline.h"
 
 inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
-    unsigned char changed = ItemEffectBus_HasFlag(this, ITEMFX_ITEM_STRUCK);
+    unsigned char changed = HasFlag(ITEMFX_ITEM_STRUCK);
     if (changed) {
         changed = reaction != -1;
     }
@@ -264,7 +264,7 @@ inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
 void clFRnkDisp::UpdateReaction() {
     ItemEffectBus *status = render->itemBus;
     int reaction = clFaceEffect::FACEMARK_NONE;
-    if (ItemEffectBus_HasFlag(status, ITEMFX_RAKUGAKI)) {
+    if (status->HasFlag(ITEMFX_RAKUGAKI)) {
         reaction = clFaceEffect::FACEMARK_PEN;
     } else if (status->mask & ITEMFX_HANAKUSO) {
         reaction = clFaceEffect::FACEMARK_WARIO;

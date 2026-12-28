@@ -353,7 +353,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Mtx44_GetTranslation_ColMajor(&root, m);
     boost = 0;
     bus = w->target->itemBus;
-    if (ItemEffectBus_HasFlag(bus, ITEMFX_ITEM_STRUCK)) {
+    if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
         boost = 1;
     }
     flags = bus->mask;

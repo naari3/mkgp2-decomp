@@ -59,7 +59,6 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 #include "game/types/TextManager.h"
 #include "game/clGame.h"
 
-static inline bool HasFlag(KartDriver *k, unsigned long long mask) { return (k->itemBus->mask & mask) != 0; }
 
 #include "game/ItemEffectBusInline.h"
 #include "game/types/clRubStar.h"
@@ -120,7 +119,7 @@ void clRubStar::OnItem(int id, KartDriver *k) {
                 StarRestart(this);
             }
             if (pl) {
-                if (!HasFlag(pl, ITEMFX_KIN_STUCK)) {
+                if (!pl->itemBus->HasFlag(ITEMFX_KIN_STUCK)) {
                     StarRestart(this);
                 }
             }
@@ -171,7 +170,7 @@ void clRubStar::Refresh() {
     int i;
     for (i = 0; i < 6; i++) {
         k = RaceSlot_GetDriverPtr(i);
-        if (k && ItemEffectBus_HasFlag(k->itemBus, ITEMFX_SUPER_STAR) == 1) {
+        if (k && k->itemBus->HasFlag(ITEMFX_SUPER_STAR) == 1) {
             found = 1;
             break;
         }

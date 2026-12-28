@@ -606,11 +606,6 @@ inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kar
     int rank = ctrl->GetDriver()->rank;
     return AI_CalcDistanceSpeedBonus(kart, car->GetDriver()->rank, rank);
 }
-inline int ItemEffectBus::HasFlags(unsigned long long mask) {
-    unsigned long long flags = this->mask;
-    flags |= snapshot;
-    return (flags & mask) != 0;
-}
 static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
     if (record->nearPlayerTimer > 0) {
         GPSpeedParams *params = GetEnemyParam()->GetKartTuningGPSpeedParams(g_cupId, g_roundIndex, kart);
@@ -686,7 +681,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
             if (record->paceState == AI_PACE_FREE) {
                 if (!other)
                     record->paceTimer = -1;
-                else if (!other->driver->itemBus->HasFlags(~(unsigned long long)0)) {
+                else if (!other->driver->itemBus->HasOrHadFlag(~(unsigned long long)0)) {
                     int separation = abs(record->waypoint - other->waypoint);
                     if (separation < this->followDistance) {
                         bonus = HoldBackBonus(this, record, other);
@@ -756,11 +751,6 @@ static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record,
 }
 
 extern "C" {
-inline int ItemEffectBus::HasFlag(unsigned long long mask) {
-    unsigned long long f = this->mask;
-    f |= snapshot;
-    return (f & mask) != 0;
-}
 float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float max) {
     ItemEffectBus *status;
     clEnemyThink *kartObj;
@@ -788,11 +778,11 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
             boostPenalty = 0.0f;
         }
     }
-    if (status->HasFlag(ITEMFX_ITEM_STRUCK) && hitTimer <= 0) {
+    if (status->HasOrHadFlag(ITEMFX_ITEM_STRUCK) && hitTimer <= 0) {
         hitTimer = param->GetHitPenaltyFrames();
         hitPenalty = param->GetHitPenalty();
     }
-    if (status->HasFlag(ITEMFX_ITEM_STRUCK)) {
+    if (status->HasOrHadFlag(ITEMFX_ITEM_STRUCK)) {
         int cooldown = AI_GetHitCooldown(kart);
         if (cooldown > 0 && kartObj->hitTimer < cooldown) {
             kartObj->hitTimer = cooldown;

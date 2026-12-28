@@ -60,14 +60,26 @@ struct ItemEffectBus {
     void TickStruckFrames();
     void SnapshotAndClearSpawnFlags();
     void SnapshotAndFullReset();
-    unsigned char IsUnhittable() const;
-    unsigned char HasOverlayFlag();
-    unsigned char StateHasFlag(ItemEffectMask mask);
-    unsigned char HasOwnFlag(ItemEffectMask mask);
+    /* 1 when any of `flags`' effects is on, else 0. */
+    unsigned char HasFlag(ItemEffectMask flags) const {
+        unsigned char result;
+        if ((mask & flags) == 0) {
+            result = 0;
+        } else {
+            result = 1;
+        }
+        return result;
+    }
+    /* The same for an effect that is on now or was in the last snapshot. */
+    unsigned char HasOrHadFlag(ItemEffectMask flags) const {
+        ItemEffectMask f = mask;
+        f |= snapshot;
+        if ((f & flags) == 0) {
+            return 0;
+        }
+        return 1;
+    }
     void GetPosition(float *const x, float *const y, float *const z) const;
-    unsigned char HasCollisionFlag(unsigned long long mask) const;
-    int HasFlags(unsigned long long mask);
-    int HasFlag(unsigned long long mask);
     unsigned char ReactionChanged(int reaction);
 };
 

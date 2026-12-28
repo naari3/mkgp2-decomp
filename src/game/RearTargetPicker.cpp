@@ -119,7 +119,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = ItemEffectBus_HasFlag(target->itemBus, ITEMFX_REIKONKA);
+    unsigned char hidden = target->itemBus->HasFlag(ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }
@@ -172,7 +172,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = ItemEffectBus_HasFlag(target->itemBus, ITEMFX_REIKONKA);
+    unsigned char hidden = target->itemBus->HasFlag(ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }
@@ -225,7 +225,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = ItemEffectBus_HasFlag(target->itemBus, ITEMFX_REIKONKA);
+    unsigned char hidden = target->itemBus->HasFlag(ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }

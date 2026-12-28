@@ -103,13 +103,6 @@ ItemSelectChildSprite::~ItemSelectChildSprite() {
     delete fade;
 }
 
-inline unsigned char ItemEffectBus::HasOverlayFlag() {
-    if ((mask & ITEMFX_ITEM_FUUIN) == 0) {
-        return 0;
-    }
-    return 1;
-}
-
 void ItemSelectChildSprite::Update(unsigned char active) {
     switch (state) {
     case STATE_WAIT:
@@ -210,7 +203,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
     clCarObject *car = GetPlayerCarObject();
     if (car) {
         ItemEffectBus *status = car->GetDriver()->itemBus;
-        if (status && status->HasOverlayFlag() == 1) {
+        if (status && status->HasFlag(ITEMFX_ITEM_FUUIN) == 1) {
             enabled = 1;
         }
     }

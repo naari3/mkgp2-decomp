@@ -5278,7 +5278,7 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(other->itemBus, ITEMFX_REIKONKA)) {
+    if (other->itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return -1.0f;
     }
     if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
@@ -5329,7 +5329,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(other->itemBus, ITEMFX_REIKONKA)) {
+    if (other->itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return -1.0f;
     }
     if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {

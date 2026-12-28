@@ -1010,18 +1010,13 @@ static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3
     position.z = previous.z + movement.z;
 }
 
-inline unsigned char ItemEffectBus::HasCollisionFlag(unsigned long long mask) const {
-    if ((this->mask & mask) == 0) return 0;
-    return 1;
-}
-
 /* The item effects of one kart, asked by mask. The class is assumed: built by
  * value from the local `effects`, it keeps that a variable of its own, where
  * three plain HasCollisionFlag calls swap r5 and r6 (18 lines). */
 struct ItemEffectFlags {
     const ItemEffectBus *bus;
     ItemEffectFlags(const ItemEffectBus *b) : bus(b) {}
-    bool Has(unsigned long long mask) const { return bus->HasCollisionFlag(mask); }
+    bool Has(unsigned long long mask) const { return bus->HasFlag(mask); }
 };
 
 bool clEnemyRunInterface::KartCollisionCheck() {

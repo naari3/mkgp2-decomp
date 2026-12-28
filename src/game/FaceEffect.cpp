@@ -446,12 +446,12 @@ clFaceEffect::~clFaceEffect() {
 void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     ItemEffectBus *st = kart->itemBus;
     int prev = mode;
-    if (ItemEffectBus_HasFlag(st, ITEMFX_ITEM_STRUCK) == 1) {
+    if (st->HasFlag(ITEMFX_ITEM_STRUCK) == 1) {
         mode = FACEMARK_NONE;
         prev = -1;
         timer = 0;
     }
-    if (ItemEffectBus_HasFlag(st, ITEMFX_RAKUGAKI)) {
+    if (st->HasFlag(ITEMFX_RAKUGAKI)) {
         mode = FACEMARK_PEN;
     } else if (st->mask & ITEMFX_HANAKUSO) {
         mode = FACEMARK_WARIO;
@@ -476,7 +476,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     if (mode != FACEMARK_NONE) {
         if (prev != mode) {
             timer = 600;
-        } else if (ItemEffectBus_HasFlag(st, ITEMFX_ITEM_STRUCK) == 1) {
+        } else if (st->HasFlag(ITEMFX_ITEM_STRUCK) == 1) {
             timer = 600;
         }
         resId = kModeRes[mode];
