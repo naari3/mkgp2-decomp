@@ -570,123 +570,164 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
     this->swayPhase = 0.0f;
 }
 
-int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int kartType) {
-    VoiceSystem_BindKartDriver(slot,id,characterId,this);
-    int special=-1;
-    if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=CHARA_MARIO; special=(g_roundIndex>=4) ? 1 : 0; }
-    int heap=HeapStats_DumpForTag("driver",0);
+int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, int a22C, int kartType) {
+    VoiceSystem_BindKartDriver(slot, id, characterId, this);
+    int special = -1;
+    if (g_cupId == CUP_RB_CHALLENGE && id == 6) {
+        characterId = CHARA_MARIO;
+        special = (g_roundIndex >= 4) ? 1 : 0;
+    }
+    int heap = HeapStats_DumpForTag("driver", 0);
     KartModelFiles *model;
     CharacterData *character;
-    if (special>=0) {
-        model=GetKartModelNameEntry(characterId,KART_GOLD);
-        character=&s_specialCharacterEntries[special];
+    if (special >= 0) {
+        model = GetKartModelNameEntry(characterId, KART_GOLD);
+        character = &s_specialCharacterEntries[special];
     } else {
-        model=GetKartModelNameEntry(characterId,kartType);
-        character=GetCharacterDataEntry(characterId);
+        model = GetKartModelNameEntry(characterId, kartType);
+        character = GetCharacterDataEntry(characterId);
     }
-    this->slot=id;
-    this->chara=characterId;
-    this->model=new clNormal3D(model->full,0);
-    this->driver=new clNormal3D(character->driver_model,0);
-    this->animation=new clNormal3D(character->bone_model,0);
-    this->other=new clNormal3D(character->bone_b_model,0);
-    this->homingMarker=new HomingMarker(this);
-    this->a22C=a22C;
-    this->rank=slot;
-    this->raceSlot=slot;
-    this->lapSegment=0;
-    if (!this->model || !this->driver || !this->animation || !this->other) return 0;
-    if (kartType==KART_ORIGINAL || kartType==KART_ORIGINAL_ENHANCED) { this->lodMid=0; this->lodFar=0; }
-    else { this->lodMid=new clNormal3D(model->mid,0); this->lodFar=new clNormal3D(model->low,0); }
-    RaceSlot_SetDriverPtr(this->raceSlot,this);
-    if ((int)(unsigned long)this->raceSlot==g_kartStartSlot) this->localPlayer=1; else this->localPlayer=0;
-    this->matrixSource=matrix;
-    this->contextSlot=GetRaceContextPtr()->AllocDriver(id, characterId, (float (*)[3][4])matrix, this, slot);
+    this->slot = id;
+    this->chara = characterId;
+    this->model = new clNormal3D(model->full, 0);
+    this->driver = new clNormal3D(character->driver_model, 0);
+    this->animation = new clNormal3D(character->bone_model, 0);
+    this->other = new clNormal3D(character->bone_b_model, 0);
+    this->homingMarker = new HomingMarker(this);
+    this->a22C = a22C;
+    this->rank = slot;
+    this->raceSlot = slot;
+    this->lapSegment = 0;
+    if (!this->model || !this->driver || !this->animation || !this->other)
+        return 0;
+    if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED) {
+        this->lodMid = 0;
+        this->lodFar = 0;
+    } else {
+        this->lodMid = new clNormal3D(model->mid, 0);
+        this->lodFar = new clNormal3D(model->low, 0);
+    }
+    RaceSlot_SetDriverPtr(this->raceSlot, this);
+    if ((int)(unsigned long)this->raceSlot == g_kartStartSlot)
+        this->localPlayer = 1;
+    else
+        this->localPlayer = 0;
+    this->matrixSource = matrix;
+    this->contextSlot = GetRaceContextPtr()->AllocDriver(id, characterId, (float(*)[3][4])matrix, this, slot);
     this->model->BindMatrixSource(matrix, 0);
     this->driver->BindMatrixSource(matrix, 0);
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
-    for (int i=0;i<49;++i) {
-        if (g_cupId!=CUP_WC_CHALLENGE) {
-            if (character->anims[i]) this->parts[i]=new clNormal3D(character->anims[i],0);
-            else this->parts[i]=0;
+    for (int i = 0; i < 49; ++i) {
+        if (g_cupId != CUP_WC_CHALLENGE) {
+            if (character->anims[i])
+                this->parts[i] = new clNormal3D(character->anims[i], 0);
+            else
+                this->parts[i] = 0;
         } else {
-            if (i==0) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][0],0);
-            else if (i==5) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][1],0);
-            else if (i==10) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][2],0);
-            else if (i==15) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][3],0);
-            else if (character->anims[i]) this->parts[i]=new clNormal3D(character->anims[i],0);
-            else this->parts[i]=0;
+            if (i == 0)
+                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][0], 0);
+            else if (i == 5)
+                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][1], 0);
+            else if (i == 10)
+                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][2], 0);
+            else if (i == 15)
+                this->parts[i] = new clNormal3D(mario_b_handle_dat[characterId][3], 0);
+            else if (character->anims[i])
+                this->parts[i] = new clNormal3D(character->anims[i], 0);
+            else
+                this->parts[i] = 0;
         }
     }
     this->animation->DriveAnimAndSkin(30.0f, 0.0f, this->parts[0]);
     BlendRoots(this->driver->GetRootJObj());
-    HeapStats_DumpForTag("model",heap);
+    HeapStats_DumpForTag("model", heap);
     FindModelJoints(characterId);
-    if (special>=0) {
-        this->info=this->driver->ResolveJointByName(g_jointNameInfo);
-        this->head=this->driver->ResolveJointByName(g_jointNameHead);
-        this->handNull=this->driver->ResolveJointByName(g_jointNameHandNull);
-        this->handFinJoint=0;
-        this->handGoo=this->driver->ResolveJointByName(g_jointNameHandGoo);
-        this->handPa=this->driver->ResolveJointByName(g_jointNameHandPa);
-        this->fireJoint=0;
-        this->headHappyJoint=0;
-        this->headNormalJoint=0;
-        this->headSadJoint=0;
+    if (special >= 0) {
+        this->info = this->driver->ResolveJointByName(g_jointNameInfo);
+        this->head = this->driver->ResolveJointByName(g_jointNameHead);
+        this->handNull = this->driver->ResolveJointByName(g_jointNameHandNull);
+        this->handFinJoint = 0;
+        this->handGoo = this->driver->ResolveJointByName(g_jointNameHandGoo);
+        this->handPa = this->driver->ResolveJointByName(g_jointNameHandPa);
+        this->fireJoint = 0;
+        this->headHappyJoint = 0;
+        this->headNormalJoint = 0;
+        this->headSadJoint = 0;
     } else {
-        this->info=this->driver->ResolveJointByName(mario_cart_info_null_joint[characterId]);
-        this->head=this->driver->ResolveJointByName(chara_mario_head_null_joint[characterId]);
-        this->handNull=this->driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
-        this->handFinJoint=this->driver->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
-        if (this->chara==CHARA_BOWSER) this->fireJoint=this->driver->ResolveJointByName("chara_koopa_fire_null_joint");
-        else this->fireJoint=0;
-        if (this->chara==CHARA_MAMETCH) {
-            this->handGoo=0;
-            this->handPa=0;
-            this->headHappyJoint=this->driver->ResolveJointByName("hchara_mametch_haed_happy_joint");
-            this->headNormalJoint=this->driver->ResolveJointByName("chara_mametch_haed_normal_joint");
-            this->headSadJoint=this->driver->ResolveJointByName("chara_mametch_haed_sad_joint");
+        this->info = this->driver->ResolveJointByName(mario_cart_info_null_joint[characterId]);
+        this->head = this->driver->ResolveJointByName(chara_mario_head_null_joint[characterId]);
+        this->handNull = this->driver->ResolveJointByName(chara_mario_r_hand_null_joint[characterId]);
+        this->handFinJoint = this->driver->ResolveJointByName(chara_mario_hand_fin_joint[characterId]);
+        if (this->chara == CHARA_BOWSER)
+            this->fireJoint = this->driver->ResolveJointByName("chara_koopa_fire_null_joint");
+        else
+            this->fireJoint = 0;
+        if (this->chara == CHARA_MAMETCH) {
+            this->handGoo = 0;
+            this->handPa = 0;
+            this->headHappyJoint = this->driver->ResolveJointByName("hchara_mametch_haed_happy_joint");
+            this->headNormalJoint = this->driver->ResolveJointByName("chara_mametch_haed_normal_joint");
+            this->headSadJoint = this->driver->ResolveJointByName("chara_mametch_haed_sad_joint");
         } else {
-            this->handGoo=this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
-            this->handPa=this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
-            this->headHappyJoint=0;
-            this->headNormalJoint=0;
-            this->headSadJoint=0;
+            this->handGoo = this->driver->ResolveJointByName(chara_mario_hand_goo_joint[characterId]);
+            this->handPa = this->driver->ResolveJointByName(chara_mario_hand_pa_joint[characterId]);
+            this->headHappyJoint = 0;
+            this->headNormalJoint = 0;
+            this->headSadJoint = 0;
         }
     }
-    this->itemBus=new ItemEffectBus(this);
+    this->itemBus = new ItemEffectBus(this);
     FindSpecialJoints(characterId, kartType);
     if (g_raceCamera) {
-        if (kartType==KART_ORIGINAL || kartType==KART_ORIGINAL_ENHANCED) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
-        else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
+        if (kartType == KART_ORIGINAL || kartType == KART_ORIGINAL_ENHANCED)
+            this->shadow = new clNormal3D(mario_sp_shadow_dat[characterId], 0);
+        else
+            this->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
         clShadow *camera = g_raceCamera;
         camera->AddObject(this->shadow->GetRootJObj());
-    } else this->shadow=0;
-    this->accessory=new clNormal3D(sBazookaModelFile,0);
+    } else
+        this->shadow = 0;
+    this->accessory = new clNormal3D(sBazookaModelFile, 0);
     if (this->accessory) {
-        this->showAccessory=0;
-        this->equipTimer=0;
-        this->bazookaItemJoint=this->accessory->ResolveJointByName(sBazookaItemJoint);
-        this->bazookaBananaJoint=this->accessory->ResolveJointByName(sBazookaBananaJoint);
-        this->bazookaPoisonBananaJoint=this->accessory->ResolveJointByName(sBazookaPoisonBananaJoint);
-        this->bazookaDashMushroomJoint=this->accessory->ResolveJointByName(sBazookaDashMushroomJoint);
-        this->bazookaKillerJoint=this->accessory->ResolveJointByName(sBazookaKillerJoint);
+        this->showAccessory = 0;
+        this->equipTimer = 0;
+        this->bazookaItemJoint = this->accessory->ResolveJointByName(sBazookaItemJoint);
+        this->bazookaBananaJoint = this->accessory->ResolveJointByName(sBazookaBananaJoint);
+        this->bazookaPoisonBananaJoint = this->accessory->ResolveJointByName(sBazookaPoisonBananaJoint);
+        this->bazookaDashMushroomJoint = this->accessory->ResolveJointByName(sBazookaDashMushroomJoint);
+        this->bazookaKillerJoint = this->accessory->ResolveJointByName(sBazookaKillerJoint);
     }
-    if (this->localPlayer==1) {
-        this->fAllDisp=new clFAllDisp();
-        this->mslDisp=new clMslDisp();
-        clFAllDisp *all=this->fAllDisp;
-        if (all) { all->x=390.0f; all->y=350.0f; }
-        clMslDisp *msl=this->mslDisp;
-        if (msl) { msl->x=310.0f; msl->y=180.0f; }
-    } else { this->fAllDisp=0; this->mslDisp=0; }
-    this->tireFX=new KartTireFX(characterId,kartType,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);
-    if (this->tireFX) this->tireFX->SetStage(0);
-    this->targetPicker=new RearTargetPicker(this);
-    this->itemStats=new ItemUseStats(this);
-    if (this->localPlayer!=0) { this->rubDisp=new clRubDisp(); this->rubStar=new clRubStar(); }
-    else { this->rubDisp=0; this->rubStar=0; }
-    this->rubDispId=-1;
+    if (this->localPlayer == 1) {
+        this->fAllDisp = new clFAllDisp();
+        this->mslDisp = new clMslDisp();
+        clFAllDisp *all = this->fAllDisp;
+        if (all) {
+            all->x = 390.0f;
+            all->y = 350.0f;
+        }
+        clMslDisp *msl = this->mslDisp;
+        if (msl) {
+            msl->x = 310.0f;
+            msl->y = 180.0f;
+        }
+    } else {
+        this->fAllDisp = 0;
+        this->mslDisp = 0;
+    }
+    this->tireFX =
+        new KartTireFX(characterId, kartType, this->wheel[0], this->wheel[1], this->wheel[2], this->wheel[3]);
+    if (this->tireFX)
+        this->tireFX->SetStage(0);
+    this->targetPicker = new RearTargetPicker(this);
+    this->itemStats = new ItemUseStats(this);
+    if (this->localPlayer != 0) {
+        this->rubDisp = new clRubDisp();
+        this->rubStar = new clRubStar();
+    } else {
+        this->rubDisp = 0;
+        this->rubStar = 0;
+    }
+    this->rubDispId = -1;
     return 1;
 }
 
