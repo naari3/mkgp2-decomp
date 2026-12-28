@@ -17,17 +17,15 @@ extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/Backup.h"
 #include "game/CourseUiTables.h"
 }
-inline C8ParamSprite::C8ParamSprite(int resource, int mode) {
-    float pos = 394.0f;
+inline Sprite::Sprite(int anim, int loop, float x, float y) {
     float scale = 1.0f;
-    float alpha = 0.0f;
-    Sprite_CreateWithParams((Sprite *)this, resource, mode, pos, pos, scale, scale, alpha, alpha);
+    Sprite_CreateWithParams(this, anim, loop, x, y, scale, scale, 0.0f, 0.0f);
 }
 inline C8SpriteBox::C8SpriteBox() {
     enabled = 0;
     mode = FADE_IN;
     timer = 0;
-    sprite = new C8ParamSprite(0x9E, 1);
+    sprite = new Sprite(0x9E, 1, 394.0f, 394.0f);
 }
 #include "game/types/PlayerData.h"
 #include "game/clFlow.h"
