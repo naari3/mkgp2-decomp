@@ -92,7 +92,7 @@ below say the same thing.
   comes earlier in the source. Both are turned; `tools/helpers/reverse_check.py`
   passes for about 120 more. `docs/thread_tips.md`, "A copy of a later function".
 - 2026-12-28 09:50Z: those files are turned as well, so reversed source with
-  `-inline deferred` is now the normal form of a file in src/game. The 32
+  `-inline deferred` is now the normal form of a file in src/game. The last 24
   files with two functions or more still stand in address order because turning
   them changes the object; what they need first is in docs/thread_tips.md. When
   a file calls none of the small functions that exist for a job, look for the
