@@ -110,9 +110,9 @@ public:
  * index of the kart's entry in the path manager (RegisterCarObject in
  * clGameBattle) for each of the 4 players. */
 extern "C" {
-clCarObject *g_carObjects[4];
-ItemSelect *g_itemSelects[4];
-int g_carPathIds[4];
+clCarObject *g_carObjects[CAR_SLOTS];
+ItemSelect *g_itemSelects[CAR_SLOTS];
+int g_carPathIds[CAR_SLOTS];
 }
 
 extern "C" BuiltinLightDesc *GetCourseLightDesc() {
@@ -126,7 +126,7 @@ extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
 extern "C" void RaceScene_ClearPlayerSlotPointers() {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < CAR_SLOTS; i++) {
         g_carObjects[i] = 0;
         g_itemSelects[i] = 0;
         g_carPathIds[i] = 0;
@@ -145,7 +145,7 @@ extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
 extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < CAR_SLOTS; i++) {
         if (g_carObjects[i] != 0) {
             KartDriver *render = g_carObjects[i]->GetDriver();
 

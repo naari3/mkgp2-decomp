@@ -36,7 +36,7 @@
 #include "game/types/clGameBattle.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
-static long long s_vsIdleSince[4];
+static long long s_vsIdleSince[CAR_SLOTS];
 static Vec s_vsCamEye;
 static Vec s_vsCamInterest;
 
@@ -142,14 +142,14 @@ static VSRaceRow VS_MODE[8][3][2] = {
 extern "C" {
 
 #include "game/types/BackupData.h"
-extern class clCarObject *g_carObjects[4];
-extern unsigned char g_vsRandSeed[4];
+extern class clCarObject *g_carObjects[CAR_SLOTS];
+extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
 #include "game/RaceClock.h"
 extern int g_sceneTransitionTimer, g_raceResultCode;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsFirstFrameDone;
-extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
+extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
 extern unsigned int *HSD_RandSeedPtr;
 class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
@@ -270,7 +270,7 @@ void VSMode_Init(void* self_)
     SetPlayerCarObject(g_carObjects[g_vsMyPcb]);
     g_playerRenderObj->effectsEnabled = 1;
 
-    for (i = 0; i < 4; ++i) {
+    for (i = 0; i < CAR_SLOTS; ++i) {
         if (g_carObjects[i]) {
             float* matrix = g_carObjects[i]->GetTransformMatrix();
             if (!g_vsPathManager) {
@@ -493,7 +493,7 @@ clGameBattle::~clGameBattle() {
         delete this->lapBanner;
         delete g_vsPathManager;
         ProcessSystemTick("cdisp camera jugemu center free!");
-        for (int i=0; i<4; ++i) {
+        for (int i=0; i<CAR_SLOTS; ++i) {
             if (g_carObjects[i]) delete g_carObjects[i];
             g_carObjects[i] = 0;
         }
@@ -650,7 +650,7 @@ int clGameBattle::Update()
         int waits = 0;
         for (;;) {
             unsigned char lag = 0;
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < CAR_SLOTS; i++) {
                 if (g_carObjects[i] != 0) {
                     CommKartSlot *slot = RingBuffer_GetKartSlot(i);
                     held[i] |= slot->held;
@@ -687,7 +687,7 @@ int clGameBattle::Update()
             }
         } while (got <= 1);
     }
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < CAR_SLOTS; i++) {
         if (g_carObjects[i] != 0) {
             held[i] |= RingBuffer_GetKartSlot(i)->held;
         }
@@ -740,7 +740,7 @@ int clGameBattle::Update()
     } else {
         int finished = 0;
         int peers = CountPeersWithRole(-1);
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < CAR_SLOTS; i++) {
             if (g_carObjects[i] != 0 && g_carObjects[i]->GetDriver()->goalReached != 0) {
                 finished++;
             }
@@ -898,7 +898,7 @@ int clGameBattle::Update()
     }
 
     if (!g_isCommHost) {
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < CAR_SLOTS; i++) {
             if (g_carObjects[i] != 0 && g_carObjects[i]->GetDriver()->goalReached == 0) {
                 g_itemSelects[i]->StartRouletteSpin(g_carObjects[i]->GetDriver(), 0, RingBuffer_GetKartSlot(i)->rouletteSlot);
             }
@@ -928,7 +928,7 @@ int clGameBattle::Update()
             }
         }
         if (g_isCommHost == 1) {
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < CAR_SLOTS; i++) {
                 if (g_carObjects[i] != 0) {
                     KartDriver *render = g_carObjects[i]->GetDriver();
                     Waypoint *c0 = g_vsPathManager->LookupCheckpointOffset(g_carPathIds[i], 0);
@@ -966,11 +966,11 @@ int clGameBattle::Update()
     environment->UpdateAndCullZones_Timed();
 
     /* rank among the humans, and the gap to the neighbours */
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < CAR_SLOTS; i++) {
         if (g_carObjects[i] != 0) {
             KartDriver *render = g_carObjects[i]->GetDriver();
             int n = 0;
-            for (int j = 0; j < 4; j++) {
+            for (int j = 0; j < CAR_SLOTS; j++) {
                 if (i != j && g_carObjects[j] != 0 &&
                     g_carObjects[j]->GetDriver()->rank < render->rank) {
                     n++;
@@ -979,20 +979,20 @@ int clGameBattle::Update()
             render->humanRank = n;
         }
     }
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < CAR_SLOTS; i++) {
         if (g_carObjects[i] != 0) {
             KartDriver *render = g_carObjects[i]->GetDriver();
             if (render->humanRank == 0) {
                 render->gapToLeader = -1;
                 render->gapToNext = -1;
-                for (int j = 0; j < 4; j++) {
+                for (int j = 0; j < CAR_SLOTS; j++) {
                     if (g_carObjects[j] != 0) {
                         int gap = g_vsPathManager->CompareKartProgress(g_carPathIds[i], g_carPathIds[j]);
                         g_carObjects[j]->GetDriver()->gapToLeader = gap;
                     }
                 }
             } else {
-                for (int j = 0; j < 4; j++) {
+                for (int j = 0; j < CAR_SLOTS; j++) {
                     if (g_carObjects[j] != 0) {
                         if (g_carObjects[j]->GetDriver()->GetHumanRank() == render->GetHumanRank() - 1) {
                             render->gapToNext =
@@ -1100,7 +1100,7 @@ int clGameBattle::Update()
     }
     if (g_isCommHost) {
         /* host: publish each kart's next roulette value */
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < CAR_SLOTS; i++) {
             if (g_carObjects[i] != 0) {
                 unsigned short next = g_itemSelects[i]->slot + 1;
                 RingBuffer_GetKartSlot(i)->rouletteSlot = next;
@@ -1119,7 +1119,7 @@ int clGameBattle::Update()
 extern "C" {
 unsigned char g_vsFirstFrameDone;
 int g_vsKartSlot;
-unsigned char g_vsRandSeed[4];
+unsigned char g_vsRandSeed[CAR_SLOTS];
 PathManager *g_vsPathManager;
 HSD_LObj *g_vsShadowLight;
 int g_vsSyncPhase;
@@ -1131,7 +1131,7 @@ int g_vsNoInputFrames;
 int g_vsSeedDelay;
 unsigned char g_vsReadySent;
 unsigned char g_vsWaitingForReady;
-unsigned char g_vsIdleAutoSteer[4];
+unsigned char g_vsIdleAutoSteer[CAR_SLOTS];
 }
 
 #include "game/SceneFog.h"
@@ -1173,7 +1173,7 @@ void clGameBattle::Draw()
             collision->Render();
             AutoDrive_DebugDraw();
             DrawEffect_TickAndCull();
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < CAR_SLOTS; i++) {
                 if (i != g_vsMyPcb && g_carObjects[i] != 0) {
                     g_carObjects[i]->Render(0);
                 }

@@ -574,9 +574,9 @@ extern "C" const char *Round_GetName(int id, int lang) {
     return g_langTexts[id + 0x11][lang];
 }
 
-/* The cup's name ("MARIO CUP" ...); cup is CUP_MR .. CUP_WALUIGI. */
+/* The cup's name ("MARIO CUP" ...); cup is CUP_MR .. CUP_DN. */
 const char *Cup_GetName(int cup, int lang) {
-    if (cup < 1 || cup > 8) {
+    if (cup < CUP_MR || cup > CUP_DN) {
         return g_langTextFallback;
     }
     if (lang < 0) {
@@ -588,7 +588,7 @@ const char *Cup_GetName(int cup, int lang) {
 /* The name of one of the cup's two courses: round 0 the first ("MARIO
  * HIGHWAY"), round 1 the second ("MARIO BEACH"). */
 const char *Course_GetName(int cup, int round, int lang) {
-    if (cup < 1 || cup > 8) {
+    if (cup < CUP_MR || cup > CUP_DN) {
         return g_langTextFallback;
     }
     if (round < 0 || round >= 2) {

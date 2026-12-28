@@ -11,6 +11,10 @@ struct BuiltinLightDesc;
 struct clObjCollChecker;
 struct clJobRunner;
 
+/* Karts driven by players: one slot per cabinet of a versus link
+ * (g_carObjects, g_itemSelects, g_carPathIds). */
+enum { CAR_SLOTS = 4 };
+
 extern "C" {
 
 extern class clCarObject *g_carObjects[];
