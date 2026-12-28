@@ -12,32 +12,15 @@
   "src/game/MnCardSys.cpp": {
     "@788": "active:lbl_803BFF08"
   },
-  "src/triforce/jvsio.c": {
-    "cmd": "g_jvsCmd",
-    "tx": "g_jvsTx"
-  },
   "src/Runtime.PPCEABI.H/MWRTTI.cpp": {
     "@stringBase0": "lbl_803F1C78"
   },
   "src/game/clCSSceneAttract.cpp": {
     "G2DNodeDesc_ctor": "__ct__9G2DSpriteFv"
   },
-  "src/game/clCGameMR.cpp": {
-    "__vt__15clCGameCoinBase": "extern:__vt__15clCGameCoinBase",
-    "...rodata.0": "SuikaBall_Init_rodata_80357008"
-  },
-  "src/game/TextRenderer_Draw.cpp": {
-    "sGlyphTable": "global:g_glyphTable"
-  },
-  "src/game/clFlowBtPlease.cpp": {
-    "rankingEmptyName": "lbl_8039C468"
-  },
   "src/game/STLContainer.cpp": {
     "__RTTI__Q23std9exception": "exception_RTTI_806CED60",
     "__RTTI__Q23std11logic_error": "logic_error_RTTI_806CED68"
-  },
-  "src/game/clLineManager.cpp": {
-    "...rodata.0": "lbl_803285C0"
   },
   "src/game/clEzNamCam2.cpp": {
     "__nwa__10NamCamTextFUl": "__nwa__FUl",
@@ -48,38 +31,5 @@
   "src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp": {
     "@11": "extern:lbl_803F1CAC",
     "@13": "extern:lbl_803F1C9C"
-  },
-  "src/game/clCSSceneAccolade.cpp": {
-    "...rodata.0": "clCSSceneAccolade_rodata_80362D90"
-  },
-  "src/game/clGameTimeAttack.cpp": {
-    "__vt__11clGameWorld": "extern:__vt__11clGameWorld"
-  },
-  "src/game/clEzMenu.cpp": {
-    "...data.0": "clEzMenu_data_804E4C28"
-  },
-  "src/game/mapobject/clMiyazaki.cpp": {
-    "...rodata.0": "lbl_80376220"
-  },
-  "src/game/CardSaveData_Parser.cpp": {
-    "cardPool_80315378": "CardSaveData_Parser_rodata_80315378"
-  },
-  "src/game/clEnemyHitPosture.cpp": {
-    "__RTTI__Q23std9exception": "extern:exception_RTTI_806CED60",
-    "__RTTI__Q23std11logic_error": "extern:logic_error_RTTI_806CED68",
-    "__RTTI__Q23std12length_error": "extern:lbl_806CED70"
-  },
-  "src/game/clRecDisp.cpp": {
-    "__sinit_clRecDisp_cpp": "RaceDigits_BuildPositions"
-  },
-  "src/game/ItemShowcase.cpp": {
-    "...rodata.0": "ItemShowcase_rodata_803C2E50"
-  },
-  "src/game/SoundMgr_SE.cpp": {
-    "@eti_80023C6C": "@etb_8000B4E4"
-  },
-  "src/game/ModelBank.cpp": {
-    "...rodata.0": "ModelBank_rodata_803BF440",
-    "destroyLog": "global:lbl_803BFB08"
   }
 }

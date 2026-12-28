@@ -5459,3 +5459,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `__dt__19OwnX<11ChoicePanel>Fv`, `__dt__18Own<11CoinCounter>Fv`, `__dt__17Own<10SpritePair>Fv` (0x801C1D40, 0x801C1E38, 0x801C1EB4) -> `__dt__Q23stdNauto_ptr<T>Fv`; include/game/flowcard/own.hpp is gone.
 
 - 2026-12-28 fakematch thread: clEzNamCam2's owners are `std::auto_ptr`: `__dt__19NamCamSessionHolderFv` -> `__dt__Q23std25auto_ptr<13NamCamSession>Fv` (0x801F480C), `__dt__Q213NamCamSession11BufferOwnerFv` -> `__dt__Q23std25auto_ptr<13NamCamBuffers>Fv`, `__dt__Q213NamCamSession10ImageOwnerFv` -> `__dt__Q23std23auto_ptr<11NamCamImage>Fv`, `__dt__16NamCamByteHolderFv` -> `__dt__Q23std22auto_ptr<10NamCamByte>Fv`.
+
+- 2026-12-28 fakematch thread: the six copies of FadeTrack's constructor are `__ct__Q2NN@unnamed@<file>_cpp@9FadeTrackFv` (FadeTrack is in an unnamed namespace): `Tween_ctor` (clCSPartsTARanking), `FadeTrack_ctor` (clFlowCard), `GpTween_ctor`, `RankingTween_ctor`, `AccoladeTATween_ctor`, `__ct__9FadeTrackFv` (csSceneCoinMilage). `RaceDigits_BuildPositions` -> `__sinit_clRecDisp_cpp` (0x80247DAC), `g_glyphTable` -> `sGlyphTable` (0x804E5590).
