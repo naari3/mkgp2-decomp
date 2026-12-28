@@ -15193,6 +15193,40 @@ RANGE and NORMAL of PathManager, PCB_IS_JOINED, REPEAT of the debug menu,
 Clamp01 of clKPThunder, CLAMP_U8 of model.cpp, WITHIN_SPAN and the voice queue
 calls of RaceVoice, DRAW_CARD_ERROR of clFlowCard, CHECK_WORD of clGame.
 
+## Element accessors, null tests and loops by index (12-28 17:10Z)
+
+Four more plain forms that replace a pointer kept only for its register:
+
+- **Element through an accessor.** `ray.End(1).x` with `const Vec3c &End(int i)
+  const { return endpoints[i]; }` replaced a pointer moved over the array, and
+  `StarSparkle *Particle(int i) { return &particles[i]; }`, used for the pointer
+  *and* for the test, an element spelled out again (clPlaneHitManager Raycast,
+  clRBShootingStar Draw). An accessor returning the float itself, or both
+  through references, gives other registers there.
+- **Loop by index.** `while (count-- > 0) { v = &vertices[count]; ...
+  edges[count] ... }` gives the one descending pointer with two displacements;
+  the byte cast from the vertex to the edge was the strength reduction
+  written out by hand (SpecialFaceNative::RaycastSegment).
+- **Null test in the inline.** `void Pop(float *out) { if (out && ...) }` called
+  with `&local`: the test folds away, but it splits the block and the local
+  stays in memory. It replaced `float *p = &local` (ESRing::Pop, clKPTrap).
+- **The step in an inline.** `NextWaypointIndex(path, i)` as an inline, count
+  included, replaced a `long` copy (clMrrDisp2 CalcCenter); with only the `%`
+  in the inline, or no inline, two registers swap.
+
+Also check whether an old local is still needed: `char index = id` in
+clWarpAutoRun's constructor was not.
+
+Tried with these and left (best line count): KartFx_ShieldTick with null tests
+(614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
+clMnCardT0::Start's const locals (13, 23), clEnemyRunInterface `previous.x` as a
+float (5, 15) and the const pointer to `candidate` (4), CourseEnvironment slot by
+reference (4, 22), Terrain_GetSlipFactor's long (4, 14), BootDispatcher's
+calibration cast (6), clKPTrap's and csSceneCoinMilage's shared counters.
+car.cpp's CameraArg: every mix of .p, get(), -> and &* leaves the camera loaded
+last (60 forms, 4); ItemEffectTable's constructor with the parts as parameters
+in every order (90 forms, 4: isPlayer is loaded first).
+
 ## Naming numbered steps with enums (12-28 15:55Z, lane 2)
 
 - A `case N:` label, `state = N;` and `state == N` take an enum constant
