@@ -363,7 +363,10 @@ void clEzNamCam2::TickCountdown() {
      * Later 12-28: 1,800 generated forms (a helper per digit, number * 60 and
      * number * 2 for time and id, for / while / do loops, the holders with
      * operator-> or get(), helpers for the end test and the review branch):
-     * 40 at best, with `timer == number * 60`. */
+     * 40 at best, with `timer == number * 60`.
+     * 12-28 22:45Z: 487 forms with helpers that copy a parameter into a local
+     * (placing a digit, the decrement, the call, the end test): 45. The digit
+     * loop as a function of its own is called, not expanded. */
     int voiceTime = 0;
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);
