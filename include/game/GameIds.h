@@ -332,8 +332,26 @@ enum GameSprite {
     RES_HEAD_BOWSER = 0x1D2F,
     /* Item effects and course maps. */
     RES_NAM_EXPLOSION = 0x1CD3,
+    /* The course maps of clCrsDisp (tpl2_cp_MAP_*.tpl; 01 the short and 02
+     * the long round of each cup; each has an *_a picture after it). */
+    RES_CP_MAP_DC01 = 0xC00,
+    RES_CP_MAP_DC02 = 0xC02,
+    RES_CP_MAP_DK01 = 0xC04,
+    RES_CP_MAP_DK02 = 0xC06,
+    RES_CP_MAP_KC01 = 0xC08,
+    RES_CP_MAP_KC02 = 0xC0A,
+    RES_CP_MAP_MH01 = 0xC0C,
+    RES_CP_MAP_MH02 = 0xC0E,
+    RES_CP_MAP_PL01 = 0xC10,
+    RES_CP_MAP_PL02_1 = 0xC12,
     RES_CP_MAP_PL02_2 = 0xC14,
-    RES_CP_MAP_RR00 = 0xC16
+    RES_CP_MAP_RR00 = 0xC16,
+    RES_CP_MAP_RR01 = 0xC18,
+    RES_CP_MAP_RR02 = 0xC1A,
+    RES_CP_MAP_WS01 = 0xC1C,
+    RES_CP_MAP_WS02 = 0xC1E,
+    RES_CP_MAP_YP01 = 0xC20,
+    RES_CP_MAP_YP02 = 0xC22
 };
 
 /* Sprites of the cup, course and round selection screens and the flow's
