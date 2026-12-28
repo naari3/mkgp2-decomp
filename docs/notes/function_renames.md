@@ -4855,3 +4855,9 @@ command list has CANCEL). `SendCmdPing__8Sci2CardFv` (0x8007723C) is
 `card_send_ping_cmd_init` is `card_send_cancel_cmd_init`,
 `card_ping_state_machine` is `card_cancel_state_machine`, `CardErr_CheckPing`
 is `CardErr_CheckCancel`, and `clMnCardT00::STATE_PING` is `STATE_CANCEL`.
+In CardRead the same step is named for the cancel too:
+`TickPing__8CardReadFv` is `TickCancel__8CardReadFv`,
+`TickInsertThenPing__8CardReadFv` is `TickInsertThenCancel__8CardReadFv`,
+`STATE_PING`/`STATE_INSERT_THEN_PING` are `STATE_CANCEL`/
+`STATE_INSERT_THEN_CANCEL`, and the members `pinged`/`pingFails` are
+`statusAsked`/`cancelFails`.
