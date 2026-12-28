@@ -4,7 +4,7 @@
 #include "game/types/nsWakeup.h"
 extern "C" {
 
-/* owned pool .rodata 0x80312850..0x80312DEC (tools/data2c.py) */
+/* The messages, in .rodata order (0x80312850..0x80312DEC). */
 extern const char kMsgChecking[12] = "CHECKING...";
 static const char *const g_cardTaskStateNames[6] = {
     "NG", kMsgChecking, "OK", "Error", "NG", "NG"
