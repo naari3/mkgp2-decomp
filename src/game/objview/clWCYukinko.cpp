@@ -1,5 +1,8 @@
-/* clWCYukinko (0x80197F24..0x80198ABC): deferred definitions follow reverse
- * target address order. The compiler owns the class vtable, base list, RTTI
+/* clWCYukinko (0x80197F24..0x80198ABC): the snow spirits ("yukinko") by
+ * the Wario cup's course, two on the short course and four on the long one
+ * (map_chara_yukinko_short/long_A/B/C.dat by variant), with particles
+ * blown from their mouth joint. Deferred definitions follow reverse target
+ * address order. The compiler owns the class vtable, base list, RTTI
  * and type names. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/DemoKartScene.h"

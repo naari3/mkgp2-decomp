@@ -1,5 +1,7 @@
-/* clWCBlossom (0x80196028..0x80196AA0): deferred generation, definitions in
- * reverse address order. The compiler emits the vtable, base list, RTTI
+/* clWCBlossom (0x80196028..0x80196AA0): the cherry blossom petals blowing
+ * across the Wario cup's course (ef_cherryblossom.dat, or the night and dawn
+ * versions by course variant), sent from seven emitters along their wind
+ * directions. Deferred generation, definitions in reverse address order. The compiler emits the vtable, base list, RTTI
  * records and class names. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
