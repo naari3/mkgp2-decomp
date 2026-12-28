@@ -339,7 +339,7 @@ clFlowBtPlease::clFlowBtPlease() {
     count = 0;
     delay = 300;
     timer = 0;
-    phase = 0;
+    phase = PHASE_WAIT_SYNC;
     Vec pos;
     pos.x = 0.0f;
     pos.y = 0.0f;
@@ -434,7 +434,7 @@ int clFlowBtPlease::Update() {
     }
     RankingFlowIter it = list.begin();
     TickNodes(it, list.end());
-    if (phase == 0) {
+    if (phase == PHASE_WAIT_SYNC) {
         if (delay-- > 0) {
             return -1;
         }
@@ -453,14 +453,14 @@ int clFlowBtPlease::Update() {
 static int WaitSync(clFlowBtPlease *self) {
     SetSyncTarget(FLOW_BT_PLEASE + 1); /* the wait after this step's own one */
     ++self->timer;
-    if (IsSyncReached() && self->phase == 0) {
-        self->phase = 1;
+    if (IsSyncReached() && self->phase == clFlowBtPlease::PHASE_WAIT_SYNC) {
+        self->phase = clFlowBtPlease::PHASE_FADE_OUT;
         self->timer = 0;
         nsMenuUtil::clMenuNode *fade = new nsMenuUtil::clFilterNode;
         RankingStartFade(fade);
         self->list.push_back(fade);
     }
-    if (self->phase == 1) {
+    if (self->phase == clFlowBtPlease::PHASE_FADE_OUT) {
         if ((float)self->timer > 30.0f) {
             FlowCoinDisplay_Show(-1);
             SetTimerModeEnabled(1);
