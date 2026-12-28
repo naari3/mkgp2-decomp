@@ -99,6 +99,7 @@ Vec g_suikaCamInterest;
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Terrain.h"
+#include "game/RaceSoundInline.h"
 
 #pragma section R ".extab_user"
 
@@ -449,10 +450,7 @@ clCGameMR::~clCGameMR() {
     delete this->coinBurst;
     FreeBufs();
     SoundMgr_Stop(0x24);
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete this->scene;
     delete this->lakitu;

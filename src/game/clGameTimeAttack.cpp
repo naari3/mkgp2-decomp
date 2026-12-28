@@ -23,6 +23,7 @@ static inline void Render_SetReady(KartDriver *driver) { driver->effectsEnabled 
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
 #include "game/speed_curves.h"
+#include "game/RaceSoundInline.h"
 extern "C" {
 /* .sdata 0x806CF198: the ghost's item allowance and the finish time's
  * starting value; the two classes' RTTI records follow them. */
@@ -369,10 +370,7 @@ clGameTimeAttack::clGameTimeAttack() {
 clGameTimeAttack::~clGameTimeAttack()
 {
 
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete g_taGhostCar;
     delete[] g_taGhostFileData;

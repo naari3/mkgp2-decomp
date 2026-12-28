@@ -60,6 +60,7 @@
 typedef clInputInterface InputPlayer;
 extern "C" {
 #include "game/speed_curves.h"
+#include "game/RaceSoundInline.h"
 
 }
 
@@ -466,10 +467,7 @@ clGameSingle::clGameSingle() {
 
 clGameSingle::~clGameSingle() {
     VoiceSystem_Shutdown();
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     if (this->overlay != 0) {
         delete this->overlay;

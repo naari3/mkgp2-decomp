@@ -93,6 +93,7 @@ int g_koopaFireballCooldown;
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 #include "game/CoinInputConst.h"
+#include "game/RaceSoundInline.h"
 struct clCGameKP;
 struct DefeatDemo;
 struct BossKoopa;
@@ -924,10 +925,7 @@ clCGameKP::clCGameKP() {
 clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete particles;
     DestroyRumbleController();
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     SetCourseScene3D(0);
     delete scene;

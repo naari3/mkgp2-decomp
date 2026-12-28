@@ -75,6 +75,7 @@ extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -74
 #include "game/car.h"
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
+#include "game/RaceSoundInline.h"
 struct clCamera;
 #include "game/PreloadEffectResources.h"
 }
@@ -339,10 +340,7 @@ clCGameDN::~clCGameDN() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (g_raceSound != 0) {
-        delete g_raceSound;
-        g_raceSound = 0;
-    }
+    RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete grid;
     delete sim;
