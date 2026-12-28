@@ -73,7 +73,7 @@ AnimState::AnimState(AnimEntry *entries) {
     Init((AnimEntry *)entries);
 }
 
-void AnimState::Reset(void *entries) {
+void AnimState::Reset(AnimEntry *entries) {
     int i;
 
     this->current = -1;

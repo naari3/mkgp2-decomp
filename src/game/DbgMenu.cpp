@@ -534,7 +534,7 @@ static inline void DbgScene_Setup2D() {
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
 }
 
-static inline void Particle_Reset(Particle *e, void *anim) {
+static inline void Particle_Reset(Particle *e, AnimEntry *anim) {
     e->x = 0.0f;
     e->y = 0.0f;
     e->id = -1;
@@ -543,7 +543,7 @@ static inline void Particle_Reset(Particle *e, void *anim) {
     e->anim.Reset(anim);
 }
 
-static inline int Particle_Spawn(void *anim) {
+static inline int Particle_Spawn(AnimEntry *anim) {
     Particle *e;
     int i;
 

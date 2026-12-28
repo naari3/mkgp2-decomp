@@ -29,7 +29,7 @@ struct AnimState {
     /* 0x0D8 */ float d[4];
 
     AnimState(struct AnimEntry *entries);
-    void Reset(void *entries);
+    void Reset(struct AnimEntry *entries);
     void Init(AnimEntry *newEntries);
     int Step();
     void SetEnabledTimers(float t);
