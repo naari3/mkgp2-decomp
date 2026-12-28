@@ -182,7 +182,7 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot *slot, int i)
 int PCBComm_Init(void)
 {
     if (g_pcbCommEnabled == 1) return 0;
-    int myId = g_backupData.cabinet;
+    int myId = g_backupData.options.cabinet;
     g_pcbCommEnabled = 1;
     g_pcbLinkError = 0;
     g_pcbSyncReady = 0;
@@ -1427,10 +1427,10 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.status.cardUse = g_cardUse;
     slot->hdr.bytes.status.camera = card;
     slot->hdr.bytes.status.confirmed = confirmed;
-    slot->hdr.bytes.status.cardRw = g_backupData.cardRwAvailable;
+    slot->hdr.bytes.status.cardRw = g_backupData.options.cardRwAvailable;
     slot->hdr.bytes.status.flag2 = g_pcbSendStatusFlag2;
     slot->hdr.bytes.status.pcbHost = g_isPcbHost;
-    slot->hdr.bytes.status.vsBonus = g_backupData.vsBonus;
+    slot->hdr.bytes.status.vsBonus = g_backupData.options.vsBonus;
     slot->info.display.screen = GetDisplayBufferIndex();
     slot->info.display.character = (unsigned char)g_characterId;
     slot->info.round.round = g_syncCupId;

@@ -260,10 +260,10 @@ void StrPcb::StartPulse(float time, int mode) {
 }
 
 void StrPcb::SetStatusBits(u8 bits, u8 force) {
-    if (!force && (bits & 4) && g_backupData.itemButtonBlue == 0) {
+    if (!force && (bits & 4) && g_backupData.panel.itemButtonBlue == 0) {
         bits &= ~4;
     }
-    if (!force && (bits & 8) && g_backupData.itemButtonRed == 0) {
+    if (!force && (bits & 8) && g_backupData.panel.itemButtonRed == 0) {
         bits &= ~8;
     }
     status |= bits;

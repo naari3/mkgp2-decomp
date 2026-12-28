@@ -56,7 +56,7 @@ clFlowEntry::clFlowEntry() {
     sprite->SetAnimParam(0x1B18, (short)g_entryPeerAnimIds[peers]);
     if (!CardRwAvailable_Get() || CardRwOff_Get()) {
         takeCard = 0;
-    } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
+    } else if (!g_backupData.options.cardRwAvailable || !g_backupData.options.cardRw) {
         takeCard = 0;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {

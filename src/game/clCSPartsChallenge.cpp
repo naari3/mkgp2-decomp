@@ -330,7 +330,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     TextManager t1;
     TextManager t2;
     s = 0.1f * (1.0f - fade) + 1.0f;
-    if (g_backupData.region == 0) {
+    if (g_backupData.options.region == 0) {
         t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
         t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
         t2.SetTexture("");

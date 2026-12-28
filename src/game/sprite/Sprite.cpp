@@ -526,7 +526,7 @@ int g_spriteSystemInited = -1;
 
 static inline int Remap_(int id) {
     int i;
-    if (!g_backupData.region) {
+    if (!g_backupData.options.region) {
         return id;
     }
     for (i = 0; g_spriteAnimRegionRemap[i].from != -1; i++) {

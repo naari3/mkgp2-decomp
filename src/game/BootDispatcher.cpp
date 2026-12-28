@@ -269,10 +269,10 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     clGame_GetOrCreate();
     if (g_backupData.card.dispenserEmpty==1) Sci2Card_SetDispenserEmpty();
     BackupData *config=&g_backupData;
-    CardRwAvailable_Set(config->cardRwAvailable);
+    CardRwAvailable_Set(config->options.cardRwAvailable);
     CameraAvailable_Set(1);
-    CardRwOff_Set(config->cardRw ? 0 : 1);
-    if (config->camera) g_cameraOff = 0;
+    CardRwOff_Set(config->options.cardRw ? 0 : 1);
+    if (config->options.camera) g_cameraOff = 0;
     else g_cameraOff = 1;
     InputMgr_Init();
     StrPcb_EnsureInstance();
@@ -283,13 +283,13 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
     clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);
     StrPcb_GetInstance()->SetPositionTarget((short)calibration->posCalib);
-    StrPcb_GetInstance()->SetIntensityMode(config->steeringPower);
+    StrPcb_GetInstance()->SetIntensityMode(config->options.steeringPower);
     ClSound_InitSoundSystem();
-    clSound_setSystemVolume((unsigned char)((g_backupData.volume<<7)/15));
-    ClSound_SetGameVolume((unsigned char)((g_backupData.volume<<7)/15));
-    clSound_setAttractVolume((unsigned char)((g_backupData.effectsVolume<<7)/15));
-    ClStream_SetBus0Volume(g_backupData.soundMode);
-    ClStream_SetBus1Volume(g_backupData.soundOption);
+    clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
+    ClSound_SetGameVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
+    clSound_setAttractVolume((unsigned char)((g_backupData.sound.effectsVolume<<7)/15));
+    ClStream_SetBus0Volume(g_backupData.sound.soundMode);
+    ClStream_SetBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
     HSD_VISetBlack(0);
     if (!g_bootTextBuffer) {
@@ -301,7 +301,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         memset(g_bootTextChars,0,g_bootTextCells);
     }
     TextRenderer_GetInstance();
-    int effect=g_backupData.cabinet-1;
+    int effect=g_backupData.options.cabinet-1;
     StrPcb_GetInstance()->BeginEffect(effect);
     StrPcb_GetInstance()->DrainInputBuffer();
     if (service==1) {
@@ -323,7 +323,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         unsigned char card=1, other=1;
         if (!g_cardRwAvailable || g_cardRwOff==1) card=0;
         if (!g_cameraAvailable || g_cameraOff==1) other=0;
-        g_cardTaskManager=new CardTaskManager(g_backupData.steeringPower!=0,card,other);
+        g_cardTaskManager=new CardTaskManager(g_backupData.options.steeringPower!=0,card,other);
         int state=g_cardTaskManager->Tick();
         while (state==2) {
             Frame_Begin();
@@ -364,7 +364,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         if (ServiceButton_Handler()==1) Game_Shutdown();
     }
     BootPCBCheck_Exit();
-    if (!g_backupData.debugDisplay) {
+    if (!g_backupData.options.debugDisplay) {
         SetSyncTarget(SYNC_BOOT_NOTICE);
         BootNotice notice;
         while (!notice.Done()) {

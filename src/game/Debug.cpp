@@ -13,7 +13,7 @@ void DebugPrintf(const char *fmt, ...) {
     va_list args;
     int enabled;
 
-    if (g_backupData.debugDisplay != 0) {
+    if (g_backupData.options.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
         vsprintf(buf, fmt, args);

@@ -613,7 +613,7 @@ const char *Course_GetChallengeText(int course, int kind, int lang) {
     } else {
         idx = course - CUP_MR;
     }
-    if (!g_backupData.region) {
+    if (!g_backupData.options.region) {
         row = g_challengeTextRowsRegion0;
         return row[idx].lines[kind];
     }

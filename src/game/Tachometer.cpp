@@ -125,7 +125,7 @@ extern "C" int Tachometer_Init()
         return 0;
     }
     g_tachometer_isInitialized = 1;
-    g_tachUnit = g_backupData.speedKmh;
+    g_tachUnit = g_backupData.options.speedKmh;
     g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;

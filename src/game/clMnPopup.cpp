@@ -438,7 +438,7 @@ void clMnPopup::Draw() {
 }
 
 void clMnPopupCoin::Update() {
-    texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.coin != 0), 1), g_popupCoinValue);
+    texts[1].SetTexture(MsgPopup_GetText(msgId + (g_backupData.options.coin != 0), 1), g_popupCoinValue);
     clMnPopup::Update();
 }
 

@@ -160,13 +160,13 @@ int CreditMgr_GetCoinsNeeded(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
+    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {
         return 0;
     }
-    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCardRenew == 1) {
+    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCard.renew == 1) {
         return 0;
     }
-    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCardRewrite == 1) {
+    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCard.rewrite == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
@@ -209,13 +209,13 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
+    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {
         return 0;
     }
-    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCardRenew == 1) {
+    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCard.renew == 1) {
         return 0;
     }
-    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCardRewrite == 1) {
+    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCard.rewrite == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
@@ -272,17 +272,17 @@ bool CreditMgr_TryConfirmPlay(int slot) {
         kind = 4;
     }
 
-    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCardBuy == 1) {
+    if (slot == CREDIT_SLOT_CARD_BUY && g_backupData.freeCard.buy == 1) {
         PlayStats_IncCardBuy();
         PlayStats_IncCardOut();
         return 1;
     }
-    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCardRenew == 1) {
+    if (slot == CREDIT_SLOT_CARD_RENEW && g_backupData.freeCard.renew == 1) {
         PlayStats_IncCardOut();
         PlayStats_IncFreeCardService();
         return 1;
     }
-    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCardRewrite == 1) {
+    if (slot == CREDIT_SLOT_CARD_REWRITE && g_backupData.freeCard.rewrite == 1) {
         PlayStats_IncCardRewrite();
         PlayStats_IncFreeCardService();
         return 1;
@@ -362,7 +362,7 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         int credits = CreditMgr_GetCoinsNeeded(slot);
         int tens = credits / 10 + RES_BANNER_JP_DIGIT_0;
         int ones = credits % 10 + RES_BANNER_JP_DIGIT_0;
-        if (g_backupData.coin == 0) {
+        if (g_backupData.options.coin == 0) {
             if (CreditMgr_GetCoinCount(0, -1) == 0) {
                 if (sBlinkOn) {
                     DrawBannerSprite(joined + RES_BANNER_JP_DIGIT_0, 226.0f, 345.0f, color);

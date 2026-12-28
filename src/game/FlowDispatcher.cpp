@@ -147,7 +147,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 ScopedTimer draw(2);
                 Profiler_ResetWriteIndex();
             }
-            if (g_backupData.debugDisplay) {
+            if (g_backupData.options.debugDisplay) {
                 clInputInterface *input = GetInputManager()->GetPlayer(0);
                 int change = 0;
                 if (input->IsPressed(0x40) == 1) change = -1;

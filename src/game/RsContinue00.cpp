@@ -80,7 +80,7 @@ void CoinCounter::Update() {
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
     window->Update(teSingleton<clMenuInput>::GetInstance()->held == 1);
     if (done != 1) {
-        idx = g_backupData.coin ? 1 : 0;
+        idx = g_backupData.options.coin ? 1 : 0;
         if (isEnglishVersion() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], coinsNeeded);
             window->SetText(buf, 1);

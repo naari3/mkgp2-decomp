@@ -33,7 +33,7 @@ void TCPConn_InitBuffers() {
         g_mediaBuffers[i].data = new char[0xA000];
     }
     addr = 0xE000;
-    skip = g_backupData.cabinet - 1;
+    skip = g_backupData.options.cabinet - 1;
     for (j = 0; j < 4; j++) {
         if (j == skip) {
             g_channelAddrRanges[j][0] = 0;

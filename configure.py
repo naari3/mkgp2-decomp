@@ -562,7 +562,7 @@ config.libs = [
             Object(Matching, "game/ItemHitFlash.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/SceneDrawList.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/BombItem_Active.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/Backup.cpp", extab_padding=b""),
+            Object(Matching, "game/Backup.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/SoundMgr_SE.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clGameBattle.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clFlowKart.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),

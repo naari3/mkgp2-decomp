@@ -338,8 +338,8 @@ void clFlowNamcam::Draw() {
     background->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
-    dw = g_backupData.namCamOffsetX;
-    dh = g_backupData.namCamOffsetY;
+    dw = g_backupData.panel.namCamOffsetX;
+    dh = g_backupData.panel.namCamOffsetY;
     if (skip == 0) {
         namcam->Draw(98.0f, 2.0f, 542.0f, 286.0f, dw, dh);
     }
@@ -449,8 +449,8 @@ int clFlowNamcam::Confirm() {
 
             G2D_End();
             GXTexModeSync();
-            cfgX = g_backupData.namCamOffsetX;
-            cfgY = g_backupData.namCamOffsetY;
+            cfgX = g_backupData.panel.namCamOffsetX;
+            cfgY = g_backupData.panel.namCamOffsetY;
             ctx = GetDisplayContext(GetDisplayBufferIndex());
             DrawNamCamFrame(ctx, namcam->tex, cfgX, cfgY);
             G2D_Begin(0);

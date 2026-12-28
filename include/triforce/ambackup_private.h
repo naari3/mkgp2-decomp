@@ -3,12 +3,7 @@
 /* Triforce baseboard backup memory: mirrored records with a checksum. */
 #include <dolphin.h>
 #include <string.h>
-
-typedef struct BackupConfig {
-    /* 0x00 */ u8 id[8];
-    /* 0x08 */ u32 size;
-    /* 0x0C */ u32 flags;
-} BackupConfig;
+#include "triforce/ambackup.h"
 
 typedef struct BackupEntry {
     /* 0x00 */ BackupConfig cfg;

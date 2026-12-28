@@ -41,10 +41,10 @@ int g_multiItemByCount[13][3] = {
 } /* extern "C" */
 
 static inline void ClearLights() {
-    if (g_backupData.itemButtonBlue == 1) {
+    if (g_backupData.panel.itemButtonBlue == 1) {
         StrPcb_GetInstance()->ClearStatusBits(4);
     }
-    if (g_backupData.itemButtonRed == 1) {
+    if (g_backupData.panel.itemButtonRed == 1) {
         StrPcb_GetInstance()->ClearStatusBits(8);
     }
 }
@@ -138,10 +138,10 @@ static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
 }
 
 static inline void SetLights() {
-    if (g_backupData.itemButtonBlue == 1) {
+    if (g_backupData.panel.itemButtonBlue == 1) {
         StrPcb_GetInstance()->SetStatusBits(4, 0);
     }
-    if (g_backupData.itemButtonRed == 1) {
+    if (g_backupData.panel.itemButtonRed == 1) {
         StrPcb_GetInstance()->SetStatusBits(8, 0);
     }
 }
