@@ -176,8 +176,4 @@ public:
 
 #include "game/singleton.h"
 
-static inline clMenuInput *input_state() {
-    return teSingleton<clMenuInput>::GetInstance();
-}
-
 #endif

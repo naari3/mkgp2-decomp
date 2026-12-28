@@ -40,7 +40,7 @@ struct clSeqEnding : clJobRunner {
     clSeqEnding() {
         state = 0;
         scene = 0;
-        if (input_state() == 0) CreateInputState();
+        if (teSingleton<clMenuInput>::GetInstance() == 0) CreateInputState();
         g_characterId = CHARA_MARIO;
         scene = clCSSceneEnding_Create(0);
     }

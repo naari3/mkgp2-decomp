@@ -110,7 +110,7 @@ inline void clFlowCCItem::PositionSelection() {
 }
 
 static inline void ProcessItemInput(clFlowCCItem *page) {
-    int delta = input_state()->dir;
+    int delta = teSingleton<clMenuInput>::GetInstance()->dir;
     page->Select(delta);
     if (delta != 0) {
         UiSE_CursorMove();
@@ -331,7 +331,7 @@ int clFlowCCDate::Update() {
         if (pl->GetBrake() <= 0.1f) {
             brakeLatched = 0;
         }
-        int delta = input_state()->dir;
+        int delta = teSingleton<clMenuInput>::GetInstance()->dir;
         unsigned char pageChanged = 0;
         if (delta < 0 && live == 0) {
             live = 1;
@@ -1377,8 +1377,8 @@ clFlowCardCheck::clFlowCardCheck() :
         pages[k] = 0;
     }
     SetSyncTarget(FLOW_CARD);
-    if (input_state()) {
-        clMenuInput *in = input_state();
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
         in->SetEnabled(1);
     }
     InitBGM();
@@ -1436,7 +1436,7 @@ static inline void ClearPage(clFlowCCInterface **pages, const int &index) {
  * let go first) or the end of the 30 seconds leaves. Both cabinet lamps
  * (SetRumbleOutput) are lit while browsing. */
 int clFlowCardCheck::Update() {
-    clMenuInput *in = input_state();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (state) {
     case STATE_START:
         state = STATE_OPEN;
