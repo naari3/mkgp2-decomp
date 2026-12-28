@@ -1733,6 +1733,11 @@ static inline int GetItemCategory(int id) {
     return ItemClass_LookupBounded(id)->category;
 }
 
+/* Takes `item` into the hands (only while driving normally, not after the
+ * goal, not the item already held): finds a free item slot (ISESlot) and
+ * sets it up, picks the target picker's kind, the hold pose and Mametchi's
+ * face, and shows the cannon ammo and the HUD aids the item needs. Returns 0
+ * if it could not. */
 unsigned char KartDriver::EquipItem(int item) {
     ItemUseStats *state;
     int slot;
@@ -1838,6 +1843,11 @@ unsigned char KartDriver::EquipItem(int item) {
     return 1;
 }
 
+/* Uses the held item (unless force, not in a jump and only with something
+ * in the hands): counts the use by category (ItemUseStats), plays the use
+ * animation the item or its category calls for (throwBack: the backward
+ * throw, if the item allows it), and sets the item's use count (20 for the
+ * hammers and punches, ...), the cannon's timer and the voice. */
 unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) {
     ItemClassRow *itemClass;
     ItemUseStats *stats;
