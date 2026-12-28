@@ -2777,9 +2777,6 @@ game/clSpriteViewer.cpp:
 	.sdata      start:0x806CFEA8 end:0x806CFEC0
 	.sdata2     start:0x806DA058 end:0x806DA080
 
-game/autodata/sdata2_806DA080.c:
-	.sdata2     start:0x806DA080 end:0x806DA120
-
 game/PlayerData_FromLegacyCard.cpp:
 	extab       start:0x800152BC end:0x800152C4
 	extabindex  start:0x80028094 end:0x800280A0
@@ -2789,6 +2786,7 @@ game/PlayerDataCard.cpp:
 	extab       start:0x800152C4 end:0x800152F4
 	extabindex  start:0x800280A0 end:0x800280D0
 	.text       start:0x801D43C4 end:0x801D5C88
+	.sdata2     start:0x806DA080 end:0x806DA120
 
 game/PlayerData_IsUraUnlocked.cpp:
 	.text       start:0x801D5C88 end:0x801D5D68

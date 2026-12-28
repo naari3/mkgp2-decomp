@@ -888,6 +888,11 @@ NamCamFlow_missing_private.h 14), Terrain.c 27, clCSSceneAttract 51 (.inc 26
 18, cobj_constants.c 13, BootDispatcher.cpp 13, miyazakishare.cpp 12,
 clMnYesNoWindow.cpp 11.
 
+Checked 12-28 (lane 2): sdata2_806DA080 is gone. Its 21 objects are
+PlayerDataCard.cpp's own .sdata2 (defined there in the same order, splits.txt
+gives the unit 0x806DA080..0x806DA120): card2.cpp only reads them, and
+PlayerDataCard comes before card2 in the link order. main.dol matches.
+
 The older notes follow.
 
 55 files, 13,682 bytes; less clCGameDK's 128 bytes since 12-24 03:40Z ("Data in its own unit" on Pages: 99.4 %). Each one
