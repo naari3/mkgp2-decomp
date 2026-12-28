@@ -834,7 +834,7 @@ game/clGameRuleSelector.cpp:
 
 game/ItemRes_LookupDatPathByKey.cpp:
 	.text       start:0x800A58A0 end:0x800A59F0
-	.rodata     start:0x80322200 end:0x80324B10
+	.rodata     start:0x80322200 end:0x80324B0C
 
 game/SpecialFaceTables.cpp:
 	.rodata     start:0x80324B10 end:0x80324B98
