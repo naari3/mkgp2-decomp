@@ -1226,7 +1226,7 @@ clTestMode::~clTestMode()
         delete ctx;
         g_displayContext = 0;
     }
-    PcbComm_Shutdown();
+    PCBComm_Shutdown();
     FreeMediaBuffers();
 }
 

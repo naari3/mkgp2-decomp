@@ -390,7 +390,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
 extern "C" void Game_Shutdown(void)
 {
     GXDrawDone();
-    PcbComm_Shutdown();
+    PCBComm_Shutdown();
     FreeMediaBuffers();
     delete g_bootCheckManager;
     g_bootCheckManager=0;
