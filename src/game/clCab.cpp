@@ -114,7 +114,7 @@ clCab::~clCab() {
     Backup_PublishShadowCopy_Inline();
 }
 
-extern "C" struct clJobRunner *VolumeCalibration_Ctor(void)
+extern "C" struct clJobRunner *VolumeCalibration_Ctor()
 {
     return new clCab;
 }

@@ -669,20 +669,56 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
 
-/* fakematch (byte offset): the zone list is walked by a byte offset.
- * natural: zone = &this->zones[j], j++. 12-27, lane 1: that changes the
- * code: this->zones[j] written out at every use differs only in registers
- * (j, o and slotOwner rotate among r26, r28 and r29), whatever the order
- * of the declarations (60 orders tried). Likewise slotOwner/nextSlot are `this` moved on by one slot per
- * slot used, so that slotOwner->slots[0] is this->slots[used]. */
+/* Give each object of a zone its slot. An object that an earlier zone has
+ * already shares the slot; any other takes the next free one and is loaded.
+ * `slot` is Load's own variable: with a local one here, two registers of the
+ * search swap. */
+inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCount, int &slot) {
+    for (; object->kind != -1; ++object) {
+        for (slot = 0; slot < slotCount; ++slot) {
+            if (object->kind == 0) {
+                if (slots[slot].filename && !strcmp(object->filename, slots[slot].filename) &&
+                    !strcmp(object->jointName, slots[slot].jointName)) {
+                    object->slot = slot;
+                    break;
+                }
+            } else if (object->kind == 1) {
+                if (!slots[slot].filename && !strcmp(object->jointName, slots[slot].jointName)) {
+                    object->slot = slot;
+                    break;
+                }
+            }
+        }
+        if (slot == slotCount) {
+            CourseZoneSlot *added = &slots[slotCount];
+            if (object->kind == 0) {
+                added->filename = object->filename;
+                added->jointName = object->jointName;
+                added->model = new clNormal3D(added->filename, 0);
+                added->joint = models[0]->ResolveJointByName(added->jointName);
+                added->references = 0;
+                if (added->model) {
+                    added->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+                }
+            } else {
+                added->filename = 0;
+                added->jointName = object->jointName;
+                added->model = 0;
+                added->joint = models[0]->ResolveJointByName(added->jointName);
+                added->references = 0;
+                if (added->joint) {
+                    models[0]->HideJObj(added->joint, JOBJ_HIDDEN);
+                }
+            }
+            zoneManager->LoadCupGroup(added->filename, slotCount, added->model);
+            object->slot = slotCount;
+            ++slotCount;
+        }
+    }
+}
+
 int CourseEnvironment::Load(int course) {
-    ZoneObject *o;
-    CourseEnvironment *slotOwner;
     const char **names;
-    int j;
-    CourseEnvironment *nextSlot;
-    int used;
-    int k;
     if (course < 0 || course >= CUP_COUNT) {
         return 0;
     }
@@ -755,57 +791,12 @@ int CourseEnvironment::Load(int course) {
         if (g_cupId == CUP_YI_CHALLENGE) {
             this->zones = g_courseZones_YI_short;
         }
-        used = 0;
-        nextSlot = this;
-        CourseZone *zone;
-        for (j = 0; (zone = (CourseZone *)((char *)this->zones + j))->kind != -1; j += sizeof(CourseZone)) {
-            if (!zone->objects) {
-                continue;
-            }
-            o = zone->objects;
-            slotOwner = nextSlot;
-            for (; o->kind != -1; ++o) {
-                for (k = 0; k < used; ++k) {
-                    if (o->kind == 0) {
-                        if (this->slots[k].filename && !strcmp(o->filename, this->slots[k].filename) &&
-                            !strcmp(o->jointName, this->slots[k].jointName)) {
-                            o->slot = k;
-                            break;
-                        }
-                    } else if (o->kind == 1) {
-                        if (!this->slots[k].filename && !strcmp(o->jointName, this->slots[k].jointName)) {
-                            o->slot = k;
-                            break;
-                        }
-                    }
-                }
-                if (k == used) {
-                    CourseZoneSlot *slot = &slotOwner->slots[0];
-                    if (o->kind == 0) {
-                        slot->filename = o->filename;
-                        slot->jointName = o->jointName;
-                        slot->model = new clNormal3D(slot->filename, 0);
-                        slot->joint = this->models[0]->ResolveJointByName(slot->jointName);
-                        slot->references = 0;
-                        if (slot->model) {
-                            slot->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-                        }
-                    } else {
-                        slot->filename = 0;
-                        slot->jointName = o->jointName;
-                        slot->model = 0;
-                        slot->joint = this->models[0]->ResolveJointByName(slot->jointName);
-                        slot->references = 0;
-                        if (slot->joint) {
-                            this->models[0]->HideJObj(slot->joint, JOBJ_HIDDEN);
-                        }
-                    }
-                    this->zoneManager->LoadCupGroup(slot->filename, used, slot->model);
-                    o->slot = used;
-                    slotOwner = (CourseEnvironment *)((char *)slotOwner + sizeof(CourseZoneSlot));
-                    nextSlot = (CourseEnvironment *)((char *)nextSlot + sizeof(CourseZoneSlot));
-                    ++used;
-                }
+        int slotCount = 0;
+        int slot;
+        for (int i = 0; this->zones[i].kind != -1; ++i) {
+            ZoneObject *objects = this->zones[i].objects;
+            if (objects) {
+                LoadZoneObjects(objects, slotCount, slot);
             }
         }
     } else {

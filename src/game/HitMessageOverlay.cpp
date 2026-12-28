@@ -59,7 +59,7 @@ int g_hitMessageScaleIndex;
 
 }
 
-extern "C" int HitMessageOverlay_Init(void)
+extern "C" int HitMessageOverlay_Init()
 {
     if (g_hitMessageActive == 1) {
         return 0;
@@ -80,7 +80,7 @@ extern "C" int HitMessageOverlay_Init(void)
     return 1;
 }
 
-extern "C" int HitMessageOverlay_Destroy(void)
+extern "C" int HitMessageOverlay_Destroy()
 {
     if (g_hitMessageActive == 0) {
         return 0;
@@ -105,7 +105,7 @@ static inline void Tween_Tick(clFloatCounter *t) {
     }
 }
 
-extern "C" int HitMessageOverlay_FrameUpdate(void)
+extern "C" int HitMessageOverlay_FrameUpdate()
 {
     ResCtrl c;
     float off;

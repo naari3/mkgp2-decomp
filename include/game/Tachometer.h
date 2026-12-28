@@ -7,9 +7,9 @@
 
 extern "C" {
 
-int Tachometer_Destroy(void);
-int Tachometer_Init(void);
-int Tachometer_RenderDigits(void);
+int Tachometer_Destroy();
+int Tachometer_Init();
+int Tachometer_RenderDigits();
 int Tachometer_SetCoinCount(int count);
 int Tachometer_SetSlideX(float v);
 int Tachometer_SetMaxSpeedRef(float v);

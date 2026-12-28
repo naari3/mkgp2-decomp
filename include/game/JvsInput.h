@@ -11,8 +11,8 @@ extern unsigned short g_jvsOperatorBits[16];
 /* Four words for each player: current, previous, pressed, released. */
 extern volatile unsigned short g_jvsPlayerButtons[16];
 
-int JvsInput_Poll(void);
-void JvsInput_ClearBuffers(void);
+int JvsInput_Poll();
+void JvsInput_ClearBuffers();
 
 }
 

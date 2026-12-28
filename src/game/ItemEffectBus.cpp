@@ -72,7 +72,7 @@ ItemEffectBus::ItemEffectBus(struct KartDriver *driver) {
  * original type was is not known. The 64-bit masks are objects too: as
  * literals the compiler builds them in registers (tried 12-26, also with
  * -inline deferred and the file reversed), so they cannot be written inline. */
-typedef struct ItemEventBits { unsigned int bits; } ItemEventBits;
+struct ItemEventBits { unsigned int bits; };
 
 /* ItemEffectBus::ClearByTable8's masks, one per flag bit, and the flags
  * ItemEffectBus::ApplyItemEventClear picks per item. The group names come

@@ -9,7 +9,7 @@ struct clDrawManager;
 
 extern "C" {
 
-struct clDrawManager *DrawManager_GetOrCreate(void);
+struct clDrawManager *DrawManager_GetOrCreate();
 void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);
 
 }

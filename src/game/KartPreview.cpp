@@ -121,7 +121,7 @@ static inline void RenderAll(PreviewLists *p) {
         }
     }
 }
-int PreviewModel_InitLists(void) {
+int PreviewModel_InitLists() {
     if (!g_previewLists) {
         g_previewLists = new PreviewLists;
     }
@@ -131,14 +131,14 @@ int PreviewModel_InitLists(void) {
     return 1;
 }
 
-extern "C" void PreviewModel_FreeLists(void) {
+extern "C" void PreviewModel_FreeLists() {
     if (g_previewLists) {
         delete g_previewLists;
         g_previewLists = 0;
     }
 }
 
-extern "C" void PreviewModel_ClearLists(void) {
+extern "C" void PreviewModel_ClearLists() {
     PreviewLists *p = g_previewLists;
     if (p) {
         p->clearAll();
@@ -154,7 +154,7 @@ extern "C" void PreviewModel_Queue(clCSModel *m, int layer) {
     }
 }
 
-extern "C" void PreviewModel_RenderAll(void) {
+extern "C" void PreviewModel_RenderAll() {
     if (g_previewLists) RenderAll(g_previewLists);
 }
 

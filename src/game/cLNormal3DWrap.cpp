@@ -279,7 +279,7 @@ void clNormal3DNodeManager::ReleaseSlot(cLNormal3DWrap_Slot *slot) {
     }
 }
 
-extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount(void)
+extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount()
 {
     return g_normal3DWrapPeakCount;
 }

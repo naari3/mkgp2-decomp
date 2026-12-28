@@ -9,9 +9,9 @@ struct clRom;
 
 extern "C" {
 
-void SceneDrawList_Init(void);
+void SceneDrawList_Init();
 int SceneDrawList_RegisterArchive(struct clRom *archive, int mode);
-void SceneDrawList_Reset(void);
+void SceneDrawList_Reset();
 
 }
 

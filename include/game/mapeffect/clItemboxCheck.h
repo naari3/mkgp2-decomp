@@ -9,8 +9,6 @@
 
 struct Vec;
 
-/* The item box positions of a course as at most 20 distinct XZ points
- * (mapeffect/clItemboxCheck.cpp). */
 struct clItemboxCheck {
     int count;
     Vec *pts;

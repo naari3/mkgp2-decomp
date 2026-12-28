@@ -745,6 +745,7 @@ trees take about 10 GB with `--keep`.
 - `python3 -I tools/rename_fn.py [--write] OLD=NEW ...` renames a function or data symbol in symbols.txt, src/, include/ and the three tools JSON files that list function names (text edits only). It refuses a name that already exists.
 - `python3 -I tools/rename_unit.py [--write] --auto` renames every `fn_<addr>.c(pp)` unit whose function now has a plain name (git mv, configure.py, splits.txt, tools data); give `OLD=NEW` when the unit holds more than one function.
 - After either: `rm -rf build/GNLJ82/src`, full build, `cmp` main.dol, then land.sh. Put the evidence for a name in a comment next to the definition.
+- A renamed member function changes its mangled name, so `python3 -I tools/symbols_from_elf.py --write` rewrites symbols.txt after that build and ninja splits the target objects again. The TU itself is not rebuilt, and its exception table names were paired by function name with the old split object, so report.json shows the TU's extab and extabindex below 100 % (main.dol is still identical). `touch` the TU and run ninja once more (lane 2, 12-28).
 - `python3 -I tools/hand_merge.py OUT.c PIECE.c ...` joins over-split units as they are (no `_pN` renaming) and rewires splits.txt and configure.py; then fix what the compiler and the main.dol compare report. Seen on acsocket (16 pieces): `#pragma pop` does not restore `#pragma cplusplus on` (use `cplusplus reset`), and a piece that ends with an open `#pragma push` leaks its options into the pieces after it.
 - Order of uninitialised globals in the object (amjvs, amcoin, TaPassword, 2026-12-03): one defined before its first use is emitted where it is first used; the ones defined after all their uses (or never used in the TU) come last, in reverse order of definition. amcoin_state.c turned out to be the data of amcoin.c: defining Coin, Event and StrBuf at the end of amcoin.c (after all their uses) gives the target's reverse order, and the two format strings are const globals at the top (12-23). amcoin_tables.c was its .rodata (DefaultConfig, CoinTable) and is merged too; amuart_state.c likewise into amuart.c. A 4-byte gap in .sbss between two pieces (dvdlow_data.c) is the alignment between two real translation units: do not merge across it.
 - Game-side merges (debugdraw 4 -> 1, dlistutil 13 -> 5, 2026-12-03): pieces that share a private header merge at once after `hand_merge.py --dedupe`; pieces with different private headers (three copies of the same types under other names in dlistutil) first need those headers unified, so merge per header family and leave the rest for a later pass.
@@ -11992,6 +11993,14 @@ reports a linkage clash in clGame.h without them.
 blocks that hold only member functions, static functions and data, types,
 comments and preprocessor lines (none of those take C linkage); lane 1 ran
 it on 11 units on 12-28 with the dol unchanged.
+`python3 -I tools/untypedef_struct.py FILE...` turns the C idiom
+`typedef struct X { ... } X;` (or an untagged one) into `struct X { ... };`;
+lane 1 ran it on 28 units below 0x80140000 on 12-28 (51 types, dol and
+host_check unchanged).
+Lane 1 also wrote empty parameter lists as `()` instead of `(void)` in its
+units and their own headers. A header that a C file still includes keeps
+`(void)`, or the C file loses the prototype: game/ClRomTable_PurgeAll.h
+(sound/SoundChannels.c) and game/OSAlloc_Game.h (MSL_C/GCN_mem_alloc.c).
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
@@ -13893,24 +13902,48 @@ its DATA_ALIGN4_TUS entry in configure.py is gone) and main.cpp (the scene
 table, main() and GameMode_TitleSelect.cpp: four files before 12-27). An 8-byte
 .sbss slot no file defined, next to such a file, was main.cpp's as well.
 
-### An array walked by an offset that is copied from the index (12-27)
+### An array walked by an offset that is copied from the index (solved 12-28)
 
-clWCSnow::Update and clRBShootingStar::Update (and, by the look of it,
-CoinSystem_Init and CourseEnvironment::Load) walk an array as
-`li j,0; mr off,j; ... add p,base,off; ... addi off,off,size; addi j,j,1`.
-Only a hand-written offset gives that so far (fakematch). About 17,000 forms
-were compiled; what they show about GC/2.6:
+`li i,0; mr off,i; ... add p,base,off; ... addi off,off,size; addi i,i,1` is
+plain indexing. Six functions that needed a hand-written offset match with it:
+clWCSnow::Update, clRBShootingStar::Update, CoinSystem_Init,
+KartFx_TripleStreakTick, CourseEnvironment::Load and clNormal3D::Exec. What the
+plain form needs is not in the loop itself:
 
-- `p = &array[j]` makes the same loop. The compiler's own offset is newer than
-  the function's variables and older than the locals of an inlined function,
-  and newer variables get the better register. So the loop has to stand in the
-  function itself, with p declared before j, to get the image's registers.
-- There `j = 0` is folded into the offset (`li off,0`), when j is set by one
-  constant only. A j that an earlier loop used too keeps the `mr`, but it then
-  counts as a new variable, which swaps it with p.
-- Nothing gave both. The best form is one instruction off in both functions;
-  accessors, references, templates, nested inlines and other index types all
-  fall into the groups above.
+- **The index is one variable of the whole function.** `mr off,i` instead of
+  `li off,0` means an earlier loop used the same `i`: the compiler splits it, the
+  copy of the second loop is a new variable, and its 0 is no longer folded. In
+  KartFx_TripleStreakTick all three loops share `i`, in CoinSystem_Init the loop
+  that counts the table's rows does (`for (i = 0; !table[i].IsEnd(); i++)`), in
+  the two particle effects the loop that starts new particles.
+- **The first access spells the element out**: `if (particles[i].active)
+  UpdateParticle(this, &particles[i], motion);`, not `p = &particles[i]; if
+  (p->active)`. Then the address is a temporary of the compiler, coloured before
+  the split index. clRBShootingStar::Draw next to it was written like that and
+  had the target's register order all along.
+
+How it was found, after about 17,000 forms of the loop alone: search the built
+objects for the same instruction pattern with the same register order, and read
+the source of a function that has it.
+
+### `add p,base,off` for some fields, a walked pointer for others (12-28)
+
+In a loop over a struct of parallel arrays (`c->t[i]`, `c->x[i]`), the target
+reads one array through a walked pointer and the others through `base + offset`.
+The source reads the second group through **a const pointer copy**:
+`const ScaleCurve *key = c; ... key->x[i + 1]`. Adding const is a type
+conversion, so the copy is not merged with `c` and gets an induction variable of
+its own; a copy of the same type is merged and changes nothing. Examples:
+ItemObject_Tick_Kind29_LightAttachment, FlameCurve_Segment.
+
+### A loop that matches except for its registers, with a goto after it (12-28)
+
+`hit = 0; goto tested;` chains are an inlined function's returns. Written as a
+function, its locals also get their own register order: TerrainStepper::
+TriangleEdgeTest solved a byte cursor that no declaration order in the caller
+could. Declare each local where it is first needed (`unsigned int edges = ...`
+after the null test) and pass the argument directly (`sample->triangle`), not
+through a local of the caller.
 
 ## Alignment options removed (2026-12-27, fable thread)
 
@@ -14521,15 +14554,31 @@ from the diff: the order in which the arguments are loaded gives the parameter
 order (last parameter first), and `ended = 0` stands after TickStatus(). So
 before permuting a loop, look for its body elsewhere in the unit.
 
+CourseEnvironment::Load was the same (12-28). It walked its zones by a byte
+offset, and `this` once per slot. With plain `zones[i]` and `slots[slotCount]`
+every instruction was right and three registers rotated. They fell into place
+when the loop over a zone's objects became an inline member taking the count by
+reference. What decided the last instructions, in the order they were found:
+- the objects are read into a local that is tested and passed on
+  (`ZoneObject *objects = zones[i].objects; if (objects) ...`), as the unit's
+  UpdateAndCullZones does: that gives `lwz r0; cmplwi r0; mr rX,r0`. Testing
+  inside the inline function gives `lwz rX; cmplwi rX`.
+- the search index belongs to the caller. As a local of the inline function it
+  is created after the compiler's own pointer into slots[] and they swap.
+
+clNormal3D::Exec and DriveAnimAndSkin (12-28) had three loops over the joint
+table with hand-written byte offsets, inside up to five wrappers that only set
+the nesting depth. Written plainly one at a time, each was 3 to 20 lines off,
+which is why the mark stayed. The loops depend on each other: an offset the
+compiler makes takes the lowest saved register in use *so far*, so a cursor
+written by hand in a later loop (AnimateJoints' `++cursor`) moves the offset of
+an earlier one. With every loop of the function plain (`table[index]`, and
+the loop body in a function of the joint where the body is long) all wrappers
+could go and both functions match. So convert all loops of a function
+together, keep the best form of each even if it makes the count worse alone,
+and compare which register is first used where, not only the number of lines.
+
 Still open with this, best plain form so far:
-- KartFx_TripleStreakTick: 3 of 284, with the function's own `childIndex` passed
-  to FreeBoostChildren by reference. The registers agree; the target copies the
-  null from the index (`mr`) where the plain form has a second `li 0`. With
-  `DrawEffect **c = payload->children` walked beside i the copy is there, but
-  the displacement 16 moves into the pointer.
-- CoinSystem_Init: 16 of 343, with `g_coinRows[i]` and `table[i]` in the function
-  itself: table and the byte offset swap r29 and r30, and the offset is `li 0`
-  instead of a copy of i. Where table comes from (a local, an inline function's
-  result) and how the rows are counted do not help.
+- KartFx_BurnoutChargeTick: 2 of 1139, `li i,1` one instruction early.
 - Terrain_GetGroundHeightWithPenetration: 330 more forms (g_collisionData.grid
   used directly, the two cell indices from inline functions), none closer.

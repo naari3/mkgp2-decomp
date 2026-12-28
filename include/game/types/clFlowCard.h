@@ -22,8 +22,9 @@ struct CardEntry;
 /* The card step of the game flow (clFlowCard.cpp). */
 struct clFlowCard : clFlowProcess {
     /* Steps of the card flow: read the card, then wait for coins, take a
-     * name, buy or register a card (CardBuy / CardEntry) and show the card
-     * check pages (clFlowCardCheck); DONE goes on to FLOW_CLASS. */
+     * name, buy a card (CardBuy) or rewrite a GP 1 card (CardEntry) and
+     * show the card check pages (clFlowCardCheck); DONE goes on to
+     * FLOW_CLASS. */
     enum State {
         STATE_READ = 0,
         STATE_COIN = 1,
@@ -38,12 +39,12 @@ struct clFlowCard : clFlowProcess {
     CardRead *read;
     CoinWait *coin;
     NameEntry *name;
-    clFlowCardCheck *print;
+    clFlowCardCheck *check;
     int state;
     CardBuy *buy;
     CardEntry *entry;
-    unsigned char newCard;
-    unsigned char readOk;
+    unsigned char usedUp;     /* the card read has no plays left: offer a new card */
+    unsigned char legacyCard; /* a GP 1 card (version 0/1): ask whether to rewrite it */
     clFlowCard();
     ~clFlowCard();
     virtual int Update();

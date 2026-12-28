@@ -1,8 +1,9 @@
 /* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and
  * the flow pieces it runs in turn: the card read (CardRead), then by the
- * result a card entry (CardEntry), a card purchase (CardBuy), a coin wait
- * (CoinWait) and the name entry (NameEntry) for a new card, and the
- * printer check (clFlowCardCheck) before the flow goes on. */
+ * result the rewrite of a GP 1 card (CardEntry), a card purchase (CardBuy),
+ * a coin wait (CoinWait) and the name entry (NameEntry) for a new card, and
+ * the pages of what the card holds (clFlowCardCheck) before the flow goes
+ * on. */
 #include "game/ItemDisplay.h"
 #include "game/FlowPanelMsg.h"
 #include "game/clFlow.h"
@@ -133,8 +134,8 @@ typedef nsMenuUtil::clStringNode TextNode;
 struct CardBuy {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE), then
      * write a new card (CREATE), rewrite the old one (REWRITE) or eject it,
-     * close. NOTICE shows a message (service mode, receipt test); ERROR an
-     * E5x code. */
+     * close. NOTICE shows a message (cards off, or no new cards in the
+     * dispenser); ERROR an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,
@@ -154,7 +155,7 @@ struct CardBuy {
     Own<CoinCounter> credit;
     const char *errTex;
     int errCode;
-    unsigned char skip;
+    unsigned char noticeOnly; /* opened on a notice: no choice, no coins */
     unsigned char rewrite;
     unsigned char kicked;
     CardBuy(unsigned char rewrite);
@@ -209,7 +210,8 @@ inline bool CardBuy::RWError() {
 struct CoinWait {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE; CREDIT
      * while the coins are counted), save the card, close. NOTICE shows a
-     * message (service mode, receipt test); ERROR an E5x code. */
+     * message (cards off, or no new cards in the dispenser); ERROR an E5x
+     * code. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,
@@ -257,8 +259,8 @@ struct InputManager;
 struct CardRead {
     /* Steps: wait for the panel to open, have the reader take in a card,
      * read it; when no card got in, cancel the wait, ask the status and try
-     * the take-in again (three tries), eject an unusable card, then close. NOTICE shows a message (service mode) first; ERROR
-     * shows an E5x code. */
+     * the take-in again (three tries), eject an unusable card, then close.
+     * NOTICE shows a message (cards off) first; ERROR shows an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_INSERT = 1,
@@ -279,10 +281,10 @@ struct CardRead {
     float timeLeft;
     Own<FlowPanel> msg;
     int next;
-    unsigned char newCard;
-    unsigned char readOk;
-    unsigned char prompted;
-    unsigned char skip;
+    unsigned char usedUp;      /* the card has no plays left */
+    unsigned char legacyCard;  /* a GP 1 card (cardState is not CARDVER_CURRENT) */
+    unsigned char prompted;    /* the insert message was shown once (the 20 s restart) */
+    unsigned char cardsOff;    /* cards are off: only the notice, no panel */
     unsigned char statusAsked; /* the status was asked once after the cancel */
     const char *errTex;
     int errCode;
@@ -427,12 +429,12 @@ template <class T> void ShowLabels(const T *list, int n, int layer) {
 clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
     coin = 0;
     name = 0;
-    print = 0;
+    check = 0;
     state = STATE_READ;
     buy = 0;
     entry = 0;
-    newCard = 0;
-    readOk = 0;
+    usedUp = 0;
+    legacyCard = 0;
     SetSyncTarget(FLOW_CARD);
     next = -1;
     InitBGM();
@@ -449,7 +451,7 @@ clFlowCard::~clFlowCard() {
     delete read;
     delete coin;
     delete name;
-    delete print;
+    delete check;
     delete buy;
     delete entry;
     if (Sci2Card_IsCardInReader() == 1) {
@@ -463,8 +465,8 @@ int clFlowCard::Update() {
     if (state == STATE_READ) {
         read->Update();
         if (read->IsDone() == 1) {
-            newCard = read->newCard;
-            readOk = read->readOk;
+            usedUp = read->usedUp;
+            legacyCard = read->legacyCard;
             delete read;
             read = 0;
             SpriteHandle_ResetAll();
@@ -473,14 +475,14 @@ int clFlowCard::Update() {
                 state = STATE_DONE;
             } else if (g_gameMode == GAMEMODE_VS) {
                 state = STATE_DONE;
-            } else if (readOk == 1) {
+            } else if (legacyCard == 1) {
                 entry = new CardEntry(0);
                 state = STATE_ENTRY;
-            } else if (newCard == 1) {
+            } else if (usedUp == 1) {
                 buy = new CardBuy(0);
                 state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {
-                print = new clFlowCardCheck();
+                check = new clFlowCardCheck();
                 state = STATE_CHECK;
                 sprites->show = 0;
             } else {
@@ -496,7 +498,7 @@ int clFlowCard::Update() {
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_IsCardInReader() == 1) {
-                print = new clFlowCardCheck();
+                check = new clFlowCardCheck();
                 state = STATE_CHECK;
                 sprites->show = 0;
             } else {
@@ -507,17 +509,17 @@ int clFlowCard::Update() {
         entry->Update();
         if (entry->IsDone() == 1) {
             if (entry->ok == 0) {
-                newCard = 0;
+                usedUp = 0;
             }
             delete entry;
             entry = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
-            if (newCard == 1) {
+            if (usedUp == 1) {
                 buy = new CardBuy(1);
                 state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {
-                print = new clFlowCardCheck();
+                check = new clFlowCardCheck();
                 state = STATE_CHECK;
                 sprites->show = 0;
             } else {
@@ -548,10 +550,10 @@ int clFlowCard::Update() {
             clRom_PurgeAll();
             state = STATE_CHECK;
             sprites->show = 0;
-            print = new clFlowCardCheck();
+            check = new clFlowCardCheck();
         }
     } else if (state == STATE_CHECK) {
-        if (print->Update() != -1) {
+        if (check->Update() != -1) {
             state = STATE_DONE;
         }
     }
@@ -575,7 +577,7 @@ void clFlowCard::Draw() {
     } else if (state == STATE_NAME) {
         name->Draw();
     } else if (state == STATE_CHECK) {
-        print->Draw();
+        check->Draw();
     } else if (state == STATE_BUY) {
         buy->Draw();
     } else if (state == STATE_ENTRY) {

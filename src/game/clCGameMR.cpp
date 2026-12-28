@@ -165,7 +165,7 @@ extern "C" const Vec g_suikaBallFenceEdges[4][2] = {
 
 #include <dolphin/gx/GXVert.h>
 
-static inline void DrawCardWalls(void) {
+static inline void DrawCardWalls() {
     struct HSD_CObj *cobj;
     float top;
     float bottom;

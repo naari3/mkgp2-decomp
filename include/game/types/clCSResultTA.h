@@ -1,7 +1,6 @@
 #ifndef GAME_TYPES_CLCSRESULTTA_H
 #define GAME_TYPES_CLCSRESULTTA_H
 
-/* The time attack result board (game/clCSResultTA.cpp). */
 #include "game/types/clYTaskInterface.h"
 
 struct clCSPartsResultTimeNum;

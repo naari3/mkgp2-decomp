@@ -52,10 +52,10 @@ const char g_itemCenterJointName[] = "item_center_joint";
 
 /* Scale keyframes of the two laugh-bag animations (.data, ahead of the
  * jump tables of the functions below). */
-typedef struct WaraiBukuroScaleKeys {
+struct WaraiBukuroScaleKeys {
     float t[9];
     float v[9];
-} WaraiBukuroScaleKeys;
+};
 WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
     { { 680.0f, 692.0f, 701.0f, 712.0f, 724.0f, 737.0f, 744.0f, 760.0f, 770.0f }, { 0.85f, 1.2f, 0.87f, 1.2f, 0.88f, 1.2f, 0.87f, 1.2f, 0.85f } },
     { { 680.0f, 693.0f, 702.0f, 713.0f, 726.0f, 734.0f, 750.0f, 761.0f, 770.0f }, { 1.2f, 0.8f, 1.2f, 0.84f, 1.2f, 0.83f, 1.2f, 0.84f, 1.2f } }

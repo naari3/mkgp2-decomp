@@ -1,7 +1,8 @@
 /*
  * clRsCard and clRsCardT1 (0x80249E0C..0x8024BE64): the card setup scene. It
- * reads the card, then runs the card menus (save, name entry, renew, print
- * through clRsCardT1) and shows the result or a notice. clRsCardT1 is the
+ * reads the card, then runs the card menus (save, name entry, the rewrite
+ * of a GP 1 card, renew, print through clRsCardT1) and shows the result or
+ * a notice. clRsCardT1 is the
  * card print screen. Built with -inline deferred: the functions are written
  * highest address first.
  *
@@ -52,7 +53,7 @@ struct clRsCard : clSceneInterface {
     /* Steps of the card setup: read the card, then ask whether to save
      * (clMnCardT01), take a name, renew a card with no plays left
      * (clMnCardRenew) or print it (clRsCardT1); NOTICE shows a message
-     * (service mode, receipt test) until it fades. */
+     * (cards off, or no new cards in the dispenser) until it fades. */
     enum State {
         STATE_DONE = -1,
         STATE_INITIAL = 0,
@@ -61,7 +62,7 @@ struct clRsCard : clSceneInterface {
         STATE_NAME = 4,
         STATE_RENEW = 5,
         STATE_PRINT = 6,
-        STATE_RECEIPT = 12,
+        STATE_OLD_CARD = 12,   /* a GP 1 card: offer to rewrite it (CardEntry) */
         STATE_CLOSE = 13,
         STATE_CLOSING = 14
     };
@@ -85,7 +86,7 @@ struct clRsCard : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
-    void Receipt();
+    void RewriteOldCard();
     void Result();
     void Name();
     void Select();
@@ -344,7 +345,7 @@ clRsCard::~clRsCard() {
     list->KillAll();
 }
 
-extern "C" struct clSceneInterface *clRsCard_Create() {
+extern "C" clSceneInterface *clRsCard_Create() {
     return new clRsCard;
 }
 
@@ -372,7 +373,7 @@ void clRsCard::Initial() {
             this->state = STATE_SELECT;
         }
     } else if ((int)g_playerData.cardState != CARDVER_CURRENT) {
-        this->state = STATE_RECEIPT;
+        this->state = STATE_OLD_CARD;
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         if (Sci2Card_IsDispenserEmpty()) {
             clMnTaskManager *list = this->list.get();
@@ -468,7 +469,7 @@ void clRsCard::Result() {
     }
 }
 
-void clRsCard::Receipt() {
+void clRsCard::RewriteOldCard() {
     if (!this->entry) {
         this->entry = new CardEntry(1);
     }
@@ -525,8 +526,8 @@ void clRsCard::Update() {
                 this->state = STATE_CLOSE;
             }
             break;
-        case STATE_RECEIPT:
-            Receipt();
+        case STATE_OLD_CARD:
+            RewriteOldCard();
             break;
         case STATE_CLOSE: {
             clMnTaskInterface *task = this->list->Find(TASK_HANDLE);

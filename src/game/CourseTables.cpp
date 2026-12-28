@@ -18,10 +18,10 @@
 #include "game/SpriteGroupCreate.h"
 
 /* One challenge course's mission text: an id and up to five lines. */
-typedef struct ChallengeTextRow {
+struct ChallengeTextRow {
     int id;
     const char *lines[5];
-} ChallengeTextRow;
+};
 
 /* decl: CourseTexTables */
 /* element type read off the values (all small integers), not from code */

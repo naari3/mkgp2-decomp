@@ -8,7 +8,7 @@ extern "C" {
 
 void SceneFlow_SetCleanupTag(int tag);
 
-void SceneFlow_InitCleanupList(void);
+void SceneFlow_InitCleanupList();
 int SceneFlow_DefaultGetZero(int unused);
 
 }

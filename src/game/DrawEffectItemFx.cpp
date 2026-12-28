@@ -79,7 +79,7 @@ static inline void updateChild(float *row, DrawEffectWork *group, DrawEffect *ef
     }
 }
 
-typedef struct { const char *name[4]; } JointTable;
+struct JointTable { const char *name[4]; };
 
 static inline int Flash_AnimDone(DrawEffect *self) {
     return self->slot.animDone;

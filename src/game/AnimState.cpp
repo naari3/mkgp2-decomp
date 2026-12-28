@@ -17,7 +17,7 @@ extern "C" {
 AnimState *g_animStatePool[32];
 }
 
-void AnimStatePool_ZeroInit(void) {
+void AnimStatePool_ZeroInit() {
     int i;
 
     for (i = 0; i < 32; i++) {
@@ -25,7 +25,7 @@ void AnimStatePool_ZeroInit(void) {
     }
 }
 
-void AnimStatePool_FreeAll(void) {
+void AnimStatePool_FreeAll() {
     for (int i = 0; i < 32; ++i) {
         if (g_animStatePool[i] != 0) {
             delete g_animStatePool[i];

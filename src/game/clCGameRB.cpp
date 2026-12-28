@@ -591,10 +591,10 @@ extern const Vec g_rivalRoute2b[228] = {
     { -4030.356f, -198.9996f, 5257.438f }, { -4099.585f, -198.9996f, 5249.789f }, { -4175.017f, -199.0002f, 5246.8804f },
     { -4247.6f, -199.0002f, 5245.916f }, { -4328.893f, -199.0002f, 5244.836f }, { -4410.186f, -199.0002f, 5243.756f }
 };
-typedef struct RRPathRoute {
+struct RRPathRoute {
     const Vec *pts;
     int count;
-} RRPathRoute;
+};
 /* Per lane: the two routes (points, point count) RRPathFollower follows. */
 extern const RRPathRoute g_rivalRoutes[3][2] = {
     { { g_rivalRoute0a, 207 }, { g_rivalRoute0b, 319 } },
@@ -1009,7 +1009,7 @@ static inline void RivalRun_SetLane(void *follower, int lane) {
     }
 }
 
-static inline float RivalRun_RandF(void) {
+static inline float RivalRun_RandF() {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 

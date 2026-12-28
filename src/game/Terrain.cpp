@@ -55,67 +55,55 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
            (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
 }
 
-/* The edge cursor advances through the triangle's object representation.
- * The starting edge and its successor use the same vertex array. */
+/* Whether the segment crosses a wall edge of the triangle; `normal` is then
+ * the edge's horizontal normal and `pos` the crossing point. */
+inline unsigned char TerrainStepper::TriangleEdgeTest(TerrainTri *tri, const TerrainSegment &seg)
+{
+    if (tri == 0) {
+        return 0;
+    }
+    unsigned int edges = tri->wallEdges;
+    if (edges == 0) {
+        return 0;
+    }
+    for (int e = 0; e < 3; e++) {
+        if ((edges >> e) & 1) {
+            int next = (e + 1) % 3;
+
+            if (SegmentIntersection2D(seg.ax, seg.az, seg.bx, seg.bz, tri->verts[e].x, tri->verts[e].z,
+                                      tri->verts[next].x, tri->verts[next].z, &pos.x) == 1) {
+                float len;
+                float inv;
+
+                normal.x = -(tri->verts[next].z - tri->verts[e].z);
+                normal.y = 0.0f;
+                normal.z = tri->verts[next].x - tri->verts[e].x;
+                len = MathInline_sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
+                inv = 1.0f / len;
+                normal.x *= inv;
+                normal.y *= inv;
+                normal.z *= inv;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+/* Tests the step from the other sample to the current one against the wall
+ * edges and the wall lists of both samples. */
 unsigned char TerrainStepper::WallEdgeTest()
 {
     int other = (index + 1) & 1;
     TerrainSegment seg = { 0.0f, 0.0f, 0.0f, 0.0f };
-    int e;
-    unsigned int edges;
-    TerrainTri *tri;
-    unsigned char *vertexCursor;
-    int k;
-    TerrainSample *sample;
-    unsigned char hit;
 
     seg.ax = samples[other].x;
     seg.az = samples[other].z;
     seg.bx = samples[index].x;
     seg.bz = samples[index].z;
-    for (k = 0; k < 2; k++) {
-        sample = &samples[(1 + k + index) & 1];
-        tri = sample->triangle;
-        if (tri == 0) {
-            hit = 0;
-        } else {
-            edges = tri->wallEdges;
-            if (edges == 0) {
-                hit = 0;
-            } else {
-                for (e = 0, vertexCursor = (unsigned char *)tri; e < 3;
-                     e++, vertexCursor += sizeof(TerrainVertex)) {
-                    if ((edges >> e) & 1) {
-                        int next = (e + 1) % 3;
-                        const TerrainVertex *current =
-                            (const TerrainVertex *)(vertexCursor + offsetof(TerrainTri, verts));
-
-                        if (SegmentIntersection2D(seg.ax, seg.az, seg.bx, seg.bz, current->x,
-                                                       current->z, tri->verts[next].x, tri->verts[next].z,
-                                                       &pos.x) == 1) {
-                            float len;
-                            float inv;
-
-                            normal.x = -(tri->verts[next].z - tri->verts[e].z);
-                            normal.y = 0.0f;
-                            normal.z = tri->verts[next].x - tri->verts[e].x;
-                            len = MathInline_sqrtf(normal.x * normal.x +
-                                                   normal.y * normal.y +
-                                                   normal.z * normal.z);
-                            inv = 1.0f / len;
-                            normal.x *= inv;
-                            normal.y *= inv;
-                            normal.z *= inv;
-                            hit = 1;
-                            goto tested;
-                        }
-                    }
-                }
-                hit = 0;
-            }
-        }
-    tested:
-        if (hit == 1) {
+    for (int k = 0; k < 2; k++) {
+        TerrainSample *sample = &samples[(1 + k + index) & 1];
+        if (TriangleEdgeTest(sample->triangle, seg) == 1) {
             return 1;
         }
         if (WallSegmentTest(sample->cell, &seg) == 1) {
@@ -315,7 +303,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
     return 0;
 }
 
-static inline struct clPlaneHitManager *clPlaneHitManager_Get(void) {
+static inline struct clPlaneHitManager *clPlaneHitManager_Get() {
     struct clPlaneHitManager *m = teSingleton<clPlaneHitManager>::ms_instance;
     if (m == 0) {
         return 0;

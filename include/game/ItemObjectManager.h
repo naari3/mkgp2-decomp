@@ -9,10 +9,10 @@ struct ItemObject;
 
 extern "C" {
 
-void ItemObjectManager_Init(void);
-void ItemObjectManager_Render(void);
-void ItemObjectManager_Reset(void);
-void ItemObjectManager_Update(void);
+void ItemObjectManager_Init();
+void ItemObjectManager_Render();
+void ItemObjectManager_Reset();
+void ItemObjectManager_Update();
 struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
 signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, Vec *normal);
 struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);

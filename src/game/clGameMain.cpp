@@ -146,7 +146,7 @@ clGameMain::~clGameMain() {
  * Cups 9..16 go to the mini-game path. Otherwise it refreshes the player
  * record, saves the backup, and creates the BtMode / TaMode / RaceScene
  * child for the current game mode. */
-extern "C" struct clJobRunner *GameMode_DispatchSceneInit(void) {
+extern "C" struct clJobRunner *GameMode_DispatchSceneInit() {
     clRankLog *rec;
 
     RoundResult_Destroy();
@@ -206,7 +206,7 @@ extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
     return g_carObjects[slot];
 }
 
-extern "C" void RaceScene_ClearPlayerSlotPointers(void) {
+extern "C" void RaceScene_ClearPlayerSlotPointers() {
     int i;
 
     for (i = 0; i < 4; i++) {
@@ -216,7 +216,7 @@ extern "C" void RaceScene_ClearPlayerSlotPointers(void) {
     }
 }
 
-extern "C" void *CourseData_GetDefaultPathKey_Safe(void) {
+extern "C" void *CourseData_GetDefaultPathKey_Safe() {
     struct clLineManager *ptr;
     if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
         ptr = 0;
@@ -224,6 +224,6 @@ extern "C" void *CourseData_GetDefaultPathKey_Safe(void) {
     return ptr->GetDefaultPathKey();
 }
 
-extern "C" BuiltinLightDesc *GetCourseLightDesc(void) {
+extern "C" BuiltinLightDesc *GetCourseLightDesc() {
     return &g_courseLightDesc;
 }

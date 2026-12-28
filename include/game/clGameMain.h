@@ -20,11 +20,11 @@ extern int g_sceneTransitionTimer;
 extern struct clObjCollChecker *g_objCollChecker;
 extern int g_carPathIds[];
 
-void *CourseData_GetDefaultPathKey_Safe(void);
-struct BuiltinLightDesc *GetCourseLightDesc(void);
-void RaceScene_ClearPlayerSlotPointers(void);
+void *CourseData_GetDefaultPathKey_Safe();
+struct BuiltinLightDesc *GetCourseLightDesc();
+void RaceScene_ClearPlayerSlotPointers();
 struct KartDriver *CarObjects_FindBySlot(int type, int *outIndex);
-struct clJobRunner *GameMode_DispatchSceneInit(void);
+struct clJobRunner *GameMode_DispatchSceneInit();
 class clCarObject *GetPlayerCarBySlot(int slot);
 
 }

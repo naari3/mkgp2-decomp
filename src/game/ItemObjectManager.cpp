@@ -222,12 +222,12 @@ static inline void DestroySlots(ItemObject *first) {
 }
 
 extern "C" {
-void ItemObjectManager_Render(void)
+void ItemObjectManager_Render()
 {
     ScopedTimer timer(0x1D);
     g_itemObjectManager.RenderImpl();
 }
-void ItemObjectManager_Reset(void) {
+void ItemObjectManager_Reset() {
     DestroySlots(g_itemObjectManager.slots);
     if (g_itemObjectManager.shadowObj != 0) {
         delete g_itemObjectManager.shadowObj;
@@ -235,7 +235,7 @@ void ItemObjectManager_Reset(void) {
     g_itemObjectManager.shadowObj = 0;
     AnimStatePool_FreeAll();
 }
-void ItemObjectManager_Update(void) {
+void ItemObjectManager_Update() {
     ScopedTimer timer(0x1C);
     g_itemObjectManager.TickActiveItems();
 }
@@ -258,7 +258,7 @@ static inline void ResetSlots(ItemObject *slot) {
     } while (i < 256);
 }
 
-void ItemObjectManager_Init(void) {
+void ItemObjectManager_Init() {
     ResetSlots(g_itemObjectManager.slots);
     g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[0x89].archive, 1);
     AnimStatePool_ZeroInit();

@@ -12,7 +12,7 @@ extern "C" {
 struct clCarObject;
 
 unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
-void DebugOverlay_KartPhysicsForLocalPlayer(void);
+void DebugOverlay_KartPhysicsForLocalPlayer();
 
 }
 

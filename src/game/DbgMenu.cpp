@@ -79,11 +79,11 @@ public:
     clHidaka() { sel = 8; scene = 0; }
 };
 
-typedef struct ResNode {
+struct ResNode {
     signed char type;
     unsigned char pad[3];
     void *data;
-} ResNode;
+};
 
 extern "C" {
 struct InputManager;
@@ -289,7 +289,7 @@ public:
     }
 };
 
-inline void PaletteSet::NextColor(void) {
+inline void PaletteSet::NextColor() {
     int i = g_dbgNextPaletteColor;
     color = g_dbgPaletteColors[i];
     g_dbgNextPaletteColor = i + 1;
@@ -413,7 +413,7 @@ public:
     }
 };
 
-static inline void SetupRaceDefaults(void) {
+static inline void SetupRaceDefaults() {
     SetTimerModeEnabled(1);
     g_gameMode = GAMEMODE_GP;
     g_ccClass = CCCLASS_50;
@@ -502,7 +502,7 @@ public:
     virtual ~clHidaka_test99();
 };
 
-static inline void DbgScene_Setup2D(void) {
+static inline void DbgScene_Setup2D() {
     float proj[4][4];
     float view[3][4];
     Vec eye;
@@ -575,7 +575,7 @@ static inline void Particle_SetState(int h, char state) {
     }
 }
 
-static inline void Particle_UpdatePool(void) {
+static inline void Particle_UpdatePool() {
     int i;
     for (i = 0; i < 500; i++) {
         char *state = &g_dbgParticleUsed[i];
@@ -598,7 +598,7 @@ static inline void Particle_UpdatePool(void) {
     }
 }
 
-static inline void ResetParticlePool(void) {
+static inline void ResetParticlePool() {
     int i;
     for (i = 0; i < 500; i++) {
         Particle_Reset(&g_dbgParticles[i], 0);
@@ -1626,77 +1626,77 @@ void clHidaka_test99::Draw() {}
 
 clHidaka_test99::~clHidaka_test99() {}
 
-extern "C" clHidaka_base *clHidaka_test13_Create(void)
+extern "C" clHidaka_base *clHidaka_test13_Create()
 {
     return new clHidaka_test13;
 }
 
-extern "C" clHidaka_base *clHidaka_test12_Create(void)
+extern "C" clHidaka_base *clHidaka_test12_Create()
 {
     return new clHidaka_test12;
 }
 
-extern "C" clHidaka_base *clHidaka_test11_Create(void)
+extern "C" clHidaka_base *clHidaka_test11_Create()
 {
     return new clHidaka_test11;
 }
 
-extern "C" clHidaka_base *clHidaka_test10_Create(void)
+extern "C" clHidaka_base *clHidaka_test10_Create()
 {
     return new clHidaka_test10;
 }
 
-extern "C" clHidaka_base *clHidaka_test09_Create(void)
+extern "C" clHidaka_base *clHidaka_test09_Create()
 {
     return new clHidaka_test09;
 }
 
-extern "C" clHidaka_base *clHidaka_test08_Create(void)
+extern "C" clHidaka_base *clHidaka_test08_Create()
 {
     return new clHidaka_test08;
 }
 
-extern "C" clHidaka_base *clHidaka_test07_Create(void)
+extern "C" clHidaka_base *clHidaka_test07_Create()
 {
     return new clHidaka_test07;
 }
 
-extern "C" clHidaka_base *clHidaka_test06_Create(void)
+extern "C" clHidaka_base *clHidaka_test06_Create()
 {
     return new clHidaka_test06;
 }
 
-extern "C" clHidaka_base *clHidaka_test05_Create(void)
+extern "C" clHidaka_base *clHidaka_test05_Create()
 {
     return new clHidaka_test05;
 }
 
-extern "C" clHidaka_base *clHidaka_test04_Create(void)
+extern "C" clHidaka_base *clHidaka_test04_Create()
 {
     return new clHidaka_test04;
 }
 
-extern "C" clHidaka_base *clHidaka_test03_Create(void)
+extern "C" clHidaka_base *clHidaka_test03_Create()
 {
     return new clHidaka_test03;
 }
 
-extern "C" clHidaka_base *clHidaka_test02_Create(void)
+extern "C" clHidaka_base *clHidaka_test02_Create()
 {
     return new clHidaka_test02;
 }
 
-extern "C" clHidaka_base *clHidaka_test01_Create(void)
+extern "C" clHidaka_base *clHidaka_test01_Create()
 {
     return new clHidaka_test01;
 }
 
-extern "C" clHidaka_base *clHidaka_test00_Create(void)
+extern "C" clHidaka_base *clHidaka_test00_Create()
 {
     return new clHidaka_test00;
 }
 
-extern "C" clJobRunner *clHidaka_Create(void)
+extern "C" clJobRunner *clHidaka_Create()
 {
     return new clHidaka;
 }

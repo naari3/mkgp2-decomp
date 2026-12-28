@@ -213,7 +213,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-typedef struct Mtx34 { float m[3][4]; } Mtx34;
+struct Mtx34 { float m[3][4]; };
 
 struct DrawEffect;
 

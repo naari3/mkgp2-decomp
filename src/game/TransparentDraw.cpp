@@ -155,7 +155,7 @@ extern "C++" TDrawEntry::TDrawEntry() {
     desc.u = 0;
 }
 
-int TransparentDraw_SortAndDispatch(void) {
+int TransparentDraw_SortAndDispatch() {
     TDrawObj *chain;
     int i;
     float mtx[3][4];

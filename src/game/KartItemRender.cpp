@@ -539,7 +539,7 @@ extern void HSD_MObjSetOverride(void *sound); /* tev.c takes an HSD_MObjDesc *, 
 
 
 struct DrawEffect;
-extern void HSD_MObjClearOverride(void); /* no game header declares tev.c's functions (see HSD_MObjSetOverride) */
+extern void HSD_MObjClearOverride(); /* no game header declares tev.c's functions (see HSD_MObjSetOverride) */
 }
 
 
@@ -601,7 +601,7 @@ void KartItem_RenderCb_Mode2or4_Post(GXTevStageID stage) {
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
 
-void KartItem_RenderCb_Mode2or4_Pre(void) {
+void KartItem_RenderCb_Mode2or4_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 
@@ -614,7 +614,7 @@ void KartItem_RenderCb_Mode6_Post(GXTevStageID stage) {
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
 
-void KartItem_RenderCb_Mode6_Pre(void) {
+void KartItem_RenderCb_Mode6_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 
@@ -627,7 +627,7 @@ void KartItem_RenderCb_Mode5_Post(GXTevStageID stage) {
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
 
-void KartItem_RenderCb_Mode5_Pre(void) {
+void KartItem_RenderCb_Mode5_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 
@@ -640,7 +640,7 @@ void KartItem_RenderCb_Mode3_Post(GXTevStageID stage) {
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
 
-void KartItem_RenderCb_Mode3_Pre(void) {
+void KartItem_RenderCb_Mode3_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 
@@ -653,7 +653,7 @@ void KartItem_RenderCb_DefaultCycle_Post(GXTevStageID stage) {
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
 
-void KartItem_RenderCb_DefaultCycle_Pre(void) {
+void KartItem_RenderCb_DefaultCycle_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 
@@ -668,7 +668,7 @@ void KartItem_RenderCb_Mode7_Post(GXTevStageID stage) {
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
 }
 
-void KartItem_RenderCb_Mode7_Pre(void) {
+void KartItem_RenderCb_Mode7_Pre() {
     HSD_MObjSetTevStageCallback(0);
 }
 

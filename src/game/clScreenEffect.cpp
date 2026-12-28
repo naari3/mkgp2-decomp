@@ -41,7 +41,7 @@ inline clScreenEffect *clScreenEffect::Create() {
 
 /* GX setup shared by the screen-space effects. */
 extern "C" {
-GXTexObj *BackupBuffer_InitAsTexture(void); /* BootDispatcher.cpp; its header stays free of the GX types */
+GXTexObj *BackupBuffer_InitAsTexture(); /* BootDispatcher.cpp; its header stays free of the GX types */
 }
 
 static inline void ScreenProjection(Mtx44 projection) {

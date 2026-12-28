@@ -8,17 +8,17 @@
  * OSCheckHeap reports through DebugPrintf.
  */
 
-typedef struct Cell {
+struct Cell {
     struct Cell *prev;
     struct Cell *next;
     long size;
-} Cell;
+};
 
-typedef struct HeapDesc {
+struct HeapDesc {
     long size;
     Cell *free;
     Cell *allocated;
-} HeapDesc;
+};
 
 #define ALIGNMENT 32
 #define ROUND_DOWN(n) ((n) & ~(size_t)(ALIGNMENT - 1))
@@ -309,7 +309,7 @@ void MemoryHeap_GetStats(int heap, long *total, long *largest, long *count)
     *count = n;
 }
 
-unsigned int TEXPalette_GetTotalLoadedSize(void)
+unsigned int TEXPalette_GetTotalLoadedSize()
 {
     return g_texPaletteTotalLoadedSize;
 }

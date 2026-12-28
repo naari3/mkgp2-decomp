@@ -25,9 +25,10 @@ int g_cardMenuStep;
 #include "sysdolphin/baselib/state.h"
 }
 struct clMnCardT0 : clMnTaskInterface {
-    /* Steps of the card menu: open, show a notice (service mode / receipt
-     * test) or fade in, then run the read (clMnCardT00), save (clMnCardT01)
-     * or renew (clMnCardT02) screen until it removes itself. */
+    /* Steps of the card menu: open, show a notice (cards off, or no new
+     * cards in the dispenser) or fade in, then run the read (clMnCardT00),
+     * buy (clMnCardT01) or renew (clMnCardT02) screen until it removes
+     * itself. */
     enum State {
         STATE_DONE = -1,
         STATE_OPEN = 0,
@@ -315,7 +316,7 @@ clMnCard::~clMnCard() {
     clMnYesNoManager_Free();
     CardName_ReleaseTexture();
 }
-extern "C" struct clSceneInterface *clMnCard_Create() { return new clMnCard; }
+extern "C" clSceneInterface *clMnCard_Create() { return new clMnCard; }
 void clMnCard::Destroy() {
     delete this;
 }

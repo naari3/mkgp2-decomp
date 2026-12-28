@@ -20,7 +20,7 @@
 
 #include "game/PlayStats.h"
 
-extern "C" struct clJobRunner *ChallengeDemo_Create(void)
+extern "C" struct clJobRunner *ChallengeDemo_Create()
 {
     PlayStats_OnMissionSceneInit_Stub();
     switch (g_cupId) {

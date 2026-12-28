@@ -1,8 +1,10 @@
 #ifndef GAME_TYPES_CARDENTRY_H
 #define GAME_TYPES_CARDENTRY_H
 
-/* CardEntry (0x30): the "insert your card" step of the card flow (clFlowCard
- * +0x24), also run on its own by the result scene's card menu (clRsCard).
+/* CardEntry (0x30): the step of the card flow (clFlowCard +0x24) for a
+ * Mario Kart Arcade GP 1 card (version 0/1): it says so and asks whether to
+ * rewrite the card as a GP 2 card, after which GP 1 can no longer use it.
+ * The result scene's card menu (clRsCard) runs it too.
  * Its members are defined in game/flowcard/card_entry.hpp, which only
  * clFlowCard.cpp includes; other units call them out of line. */
 
@@ -17,9 +19,10 @@ struct CoinCounter;
 namespace nsMenuUtil { struct clMenuNode; }
 
 struct CardEntry {
-    /* Steps: wait for the panel, let the player keep the card or not
-     * (CHOICE), show the accepted message or eject the card, close. NOTICE
-     * shows a message (service mode, no new card for a used-up card); ERROR an E5x code. */
+    /* Steps: wait for the panel, let the player rewrite the card or not
+     * (CHOICE), show "data transferred" or eject the card, close. NOTICE
+     * shows a message (cards off, or no new card for a used-up card); ERROR
+     * an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,

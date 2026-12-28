@@ -32,7 +32,6 @@ struct DrawEffect;
 /* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
 struct clNormal3D;
 
-typedef struct TornadoEffect TornadoEffect;
 
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */
@@ -972,7 +971,7 @@ void TornadoEffect::SubmitRender() {
 
     if (FinalLapCoinJump_CheckActiveForObject(this->driver) == 0 && this->renderFrames > 0) {
         this->model->GetJObjPositionVec(&pos);
-        (teSingleton<clDrawManager>::ms_instance == 0 ? 0 : teSingleton<clDrawManager>::ms_instance)
+        teSingleton<clDrawManager>::GetInstance()
             ->AddSorted(TornadoEffect_RenderCallback, this->model, pos.x, pos.y, pos.z, 30.0f);
     }
 }

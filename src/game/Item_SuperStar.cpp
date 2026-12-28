@@ -78,11 +78,11 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-typedef struct SparkOffsets {
+struct SparkOffsets {
     Vec hand;
     Vec handRot;
     Vec spark;
-} SparkOffsets;
+};
 
 struct SpriteSlot;
 SparkOffsets g_superStarHandOffsets = {

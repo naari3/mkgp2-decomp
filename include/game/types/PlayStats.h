@@ -13,19 +13,19 @@
  * (0x8008DE60), and it copies member by member, without a loop, only when
  * no member is an array of arrays or of structs. The code that counts tests
  * each cup and character on its own, too. */
-typedef struct TaCourseStats {
+struct TaCourseStats {
     unsigned int plays; /* BOOKKEEPING 5/7 course ratio */
     unsigned int best;  /* beat the course record; BOOKKEEPING 6/7 STAFF GHOST PLAY NUMBER */
-} TaCourseStats;
+};
 
 /* Per cup: short, long, short reverse and long reverse course. */
-typedef struct TaCupStats { TaCourseStats course[4]; } TaCupStats;
-typedef struct CupPlays { unsigned int course[4]; } CupPlays;
+struct TaCupStats { TaCourseStats course[4]; };
+struct CupPlays { unsigned int course[4]; };
 
 /* Per character: [0] card buying, [1] non card play. */
-typedef struct CharacterPlays { unsigned int plays[2]; } CharacterPlays;
+struct CharacterPlays { unsigned int plays[2]; };
 
-typedef struct PlayStats {
+struct PlayStats {
     /* 0x000 */ unsigned int totalPlaySeconds;
     /* 0x004 */ unsigned int playSeconds;   /* BOOKKEEPING 1/7 TOTAL PLAY TIME */
     /* 0x008 */ unsigned int playCount;     /* PLAY COUNT */
@@ -82,7 +82,7 @@ typedef struct PlayStats {
     /* 0x254 */ CharacterPlays charBlinky;
     /* 0x25C */ CharacterPlays charMametch;
     /* 0x264 */ CharacterPlays charWaluigi;
-} PlayStats;
+};
 
 typedef char PlayStats_size_check[sizeof(PlayStats) == 0x26C ? 1 : -1];
 

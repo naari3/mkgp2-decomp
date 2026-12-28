@@ -50,12 +50,10 @@ int g_coinSparkDelay;
 int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
-void CoinSystem_RespawnWaitingCoins(void);
-void CoinRows_CollectAll(void);
-void CoinRows_Draw(void);
+void CoinRows_Draw();
 }
 
-extern "C" void CoinSystem_RespawnWaitingCoins(void)
+extern "C" void CoinSystem_RespawnWaitingCoins()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT) {
@@ -70,7 +68,7 @@ extern "C" void CoinSystem_RespawnWaitingCoins(void)
     }
 }
 
-extern "C" void CoinRows_CollectAll(void)
+extern "C" void CoinRows_CollectAll()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
@@ -85,7 +83,7 @@ extern "C" void CoinRows_CollectAll(void)
     }
 }
 
-extern "C" void CoinRows_Draw(void)
+extern "C" void CoinRows_Draw()
 {
     Coin *o;
     int i;
@@ -177,7 +175,7 @@ extern "C" void CoinRows_Draw(void)
     }
 }
 
-extern "C" void CoinRows_DrawTimed(void)
+extern "C" void CoinRows_DrawTimed()
 {
     ScopedTimer t(0x25);
     CoinRows_Draw();
@@ -206,7 +204,7 @@ static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart) {
  * steps its state: waiting to respawn (at most one coin starts rising every
  * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
  * when collected, and the dropped coins' wait and fall. */
-void CoinSystem_UpdateAll(void) {
+void CoinSystem_UpdateAll() {
     float s;
     Vec d0;
     float range;
@@ -515,7 +513,7 @@ void CoinSystem_UpdateAll(void) {
 
 
 
-extern "C" void CoinSystem_TimedUpdate(void)
+extern "C" void CoinSystem_TimedUpdate()
 {
     ScopedTimer t(0x25);
     CoinSystem_UpdateAll();
@@ -577,7 +575,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
 
-extern "C" void CoinSystem_Shutdown(void)
+extern "C" void CoinSystem_Shutdown()
 {
     if (g_itemCoinModel) delete g_itemCoinModel;
     if (g_marioCoinModel) delete g_marioCoinModel;
@@ -597,51 +595,13 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 /* CoinSystem_Init (0x8013A778): C++ with compiler-emitted exception data
  * (-Cpp_exceptions on). The three clNormal3D models are `new`ed, so the
  * extab carries the operator delete cleanups.
- * The row fill walks rows by byte offset alongside the spawn cursor; the
- * cursor is seeded before the for statement, and its declaration order
- * (i, offset, cursor) and increment order fix the register assignment.
  */
 /* TU-local observed ownership and coin-row layouts. */
 struct clRankLog;
 class clRankLog;
-static inline void CoinFill(SpawnRow *table, int mode) {
-    int i;
-    int k;
-    int offset;
-    SpawnRow *cursor;
-    cursor = table;
-    /* fakematch (regalloc): the rows are walked by a byte offset kept
-         * beside the index and the spawn cursor.
-         * natural: `Coin *c = &g_coinRows[i];` and c->pos.x = ... (12-27,
-         * lane 2: CoinSystem_Init 74 lines off with g_coinRows[i].field, 179
-         * with a Coin pointer). 12-28, as C++: written straight in
-         * CoinSystem_Init with g_coinRows[i] and table[i] it is 16 lines off,
-         * all of them r29 and r30 swapped (table and the byte offset share
-         * r30 in the target) plus the offset set by li instead of from i;
-         * the same loop here in the inline function is 34 off. */
-    for (i = 0, offset = i; i < g_coinRowCount; ++cursor, offset += sizeof(Coin), ++i) {
-        float height;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->pos.x = cursor->x;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = cursor->y;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->pos.z = cursor->z;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->mode = mode;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->state = COIN_RESPAWN_WAIT;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->owner = 0;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->unused6C = 0;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->count = -1;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->timer = 0.0f;
-        ((Coin *)((unsigned char *)g_coinRows + offset))->scale = 0.0f;
-        if ((cursor->flags & 1) &&
-            Terrain_GetGroundHeight(&((Coin *)((unsigned char *)g_coinRows + offset))->pos, &height, 0, 0)) {
-            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = height;
-        }
-        for (k = 0; k < 5; k++) {
-            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[k].life = -1.0f;
-        }
-    }
-}
 extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
 {
+    int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
     if (mode == COIN_KIND_NONE) goto fail;
     if (!IsCardValid()) mode = COIN_KIND_ITEM;
@@ -656,14 +616,8 @@ extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
     HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), 0x200);
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;
-    {
-        SpawnRow *cursor = table;
-        g_coinRowCount = 0;
-        while (!cursor->IsEnd()) {
-            ++g_coinRowCount;
-            ++cursor;
-        }
-    }
+    g_coinRowCount = 0;
+    for (i = 0; !table[i].IsEnd(); i++) g_coinRowCount++;
     if (g_coinRowCount == 0) goto fail;
     {
         struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
@@ -671,7 +625,25 @@ extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
     }
     g_coinRows = new Coin[g_coinRowCount];
     if (!g_coinRows) goto fail;
-    CoinFill(table, mode);
+    for (i = 0; i < g_coinRowCount; i++) {
+        float height;
+        g_coinRows[i].pos.x = table[i].x;
+        g_coinRows[i].pos.y = table[i].y;
+        g_coinRows[i].pos.z = table[i].z;
+        g_coinRows[i].mode = mode;
+        g_coinRows[i].state = COIN_RESPAWN_WAIT;
+        g_coinRows[i].owner = 0;
+        g_coinRows[i].unused6C = 0;
+        g_coinRows[i].count = -1;
+        g_coinRows[i].timer = 0.0f;
+        g_coinRows[i].scale = 0.0f;
+        if ((table[i].flags & 1) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height, 0, 0)) {
+            g_coinRows[i].pos.y = height;
+        }
+        for (int k = 0; k < 5; k++) {
+            g_coinRows[i].sparks[k].life = -1.0f;
+        }
+    }
     g_coinSparkDelay = 0;
     g_coinSparkAngleIdx = 0;
     g_coinSparkYIdx = 0;

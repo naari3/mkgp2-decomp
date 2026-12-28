@@ -2,7 +2,7 @@
 #include "game/StrPcbDevice.h"
 
 extern "C" {
-unsigned int OSGetTick(void);
+unsigned int OSGetTick();
 #include "game/types/mem_fns.h"
 #include "game/BootDispatcher.h"
 #include "triforce/amuart.h"
@@ -62,18 +62,18 @@ inline void StrPcb::ForceRun() {
 
 extern "C" {
 #include "game/types/BackupData.h"
-typedef struct StrPcbChanStatus {
+struct StrPcbChanStatus {
     int word0;
     int word4;
     int word8;
     int errorCount;
-} StrPcbChanStatus;
+};
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
 /* triforce/amjvs.h returns unsigned char here and takes struct JvsStats
  * (amjvs_internal.h, the layout of StrPcbChanStatus); with the header the
  * code changes (12-27). */
-extern long AmJvs_GetNodeCount(void);
+extern long AmJvs_GetNodeCount();
 extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
@@ -105,7 +105,7 @@ inline u8 StrPcb::IsIdle() {
 inline u8 StrPcb::IsRunning() {
     return linkState == 1;
 }
-static inline u8 StrPcb_ResponseTimedOut(void) {
+static inline u8 StrPcb_ResponseTimedOut() {
     if ((float)OSTicksToMicroseconds(OSGetTick() - g_strPcbLastResponseTick.m_start) / 1000000.0f >= 60.0f) {
         return 1;
     }
@@ -731,18 +731,18 @@ StrPcb::StrPcb(int target) : buffer(new int) {
     }
 }
 
-extern "C" StrPcb *StrPcb_GetInstance(void)
+extern "C" StrPcb *StrPcb_GetInstance()
 {
     return g_strPcbInstance;
 }
 
-extern "C" void StrPcb_Shutdown(void)
+extern "C" void StrPcb_Shutdown()
 {
     delete g_strPcbInstance;
     g_strPcbInstance = 0;
 }
 
-extern "C" void StrPcb_EnsureInstance(void)
+extern "C" void StrPcb_EnsureInstance()
 {
     if (g_strPcbInstance == 0) {
         g_strPcbInstance = new StrPcb(0x1FF);

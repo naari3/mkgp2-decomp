@@ -109,9 +109,6 @@ static inline void freeParticle(clRBShootingStar *o, StarSparkle *&out) {
     out = 0;
 }
 static inline void updateParticle(StarSparkle *q) {
-    if (q->age < 0.0f) {
-        return;
-    }
     q->scale += q->speed;
     if (q->age < 10.0f) {
         q->alpha = q->maxAlpha * (q->age / 10.0f);
@@ -163,24 +160,9 @@ static inline void updateMatrices(clRBShootingStar *o, int &i) {
         }
     }
 }
-/* fakematch (byte offset): the sparkles are walked by a byte offset kept
- * beside the index.
- * natural: updateParticle(&o->particles[k]). 12-27, lane 2: that, and the
- * pointer taken in the loop, change Update by 14 lines. 12-27, lane 1:
- * updateParticle's body written in the loop with o->particles[k] at every
- * use is 87 lines off. */
-static inline void updateBillboards(clRBShootingStar *o) {
-    int k;
-    StarSparkle *q;
-    unsigned int particleOffset;
-    for (k = 0, particleOffset = 0; k < 60; particleOffset += sizeof(StarSparkle), k++) {
-        q = (StarSparkle *)((char *)o->particles + particleOffset);
-        updateParticle(q);
-    }
-}
 void clRBShootingStar::Update() {
     int index;
-    int matrixIndex;
+    int i;
     clCamera *scene;
     if (count == 0) {
         return;
@@ -198,8 +180,12 @@ void clRBShootingStar::Update() {
             initializeMatrix(this, scene, index);
         }
     }
-    updateMatrices(this, matrixIndex);
-    updateBillboards(this);
+    updateMatrices(this, i);
+    for (i = 0; i < 60; i++) {
+        if (!(particles[i].age < 0.0f)) {
+            updateParticle(&particles[i]);
+        }
+    }
 }
 
 void clRBShootingStar::Draw() {

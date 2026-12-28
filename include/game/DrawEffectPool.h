@@ -12,7 +12,7 @@ extern DrawEffectCallback g_drawEffectTypeCallbacks[18];
 extern CameraView g_drawEffectCamera;
 #include "game/types/mem_fns.h"
 
-static inline int DrawEffect_AllocSlot(void)
+static inline int DrawEffect_AllocSlot()
 {
     DrawEffect *e;
     int i;
@@ -51,9 +51,9 @@ struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4
 struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
-void DrawEffect_TickAndCull(void);
-void VfxSlotMgr_Init(void);
-void VfxSlotMgr_Shutdown(void);
+void DrawEffect_TickAndCull();
+void VfxSlotMgr_Init();
+void VfxSlotMgr_Shutdown();
 }
 
 /* Declarations of this unit's functions that other units call (written

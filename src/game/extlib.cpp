@@ -30,13 +30,13 @@ int g_texPaletteHeap = -1;
  * Returns 0 if the channel is not bound (no value otherwise).
  */
 
-typedef enum PObjSetupFlag {
+enum PObjSetupFlag {
     SETUP_NONE = 0,
     SETUP_NORMAL = 1 << 0,
     SETUP_REFLECTION = 1 << 1,
     SETUP_HIGHLIGHT = 1 << 2,
     SETUP_NORMAL_PROJECTION = SETUP_REFLECTION | SETUP_HIGHLIGHT
-} PObjSetupFlag;
+};
 
 #define TEX_COORD_REFLECTION 1
 #define TEX_COORD_HILIGHT 2
@@ -123,7 +123,7 @@ extern "C" {
  */
 
 /* HSD_TECnst (sysdolphin texp.h) */
-typedef struct TECnst {
+struct TECnst {
     int type;         /* 0x00 */
     struct TECnst *next; /* 0x04 */
     void *val;        /* 0x08 */
@@ -131,7 +131,7 @@ typedef struct TECnst {
     u8 ctype;         /* 0x0D */
     u8 reg;           /* 0x0E */
     u8 idx;           /* 0x0F */
-} TECnst;
+};
 
 /* dolphin/gx/GXTev.h clashes with this unit's own u32 */
 GXTevKColorID g_tevKColorIds[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
@@ -266,7 +266,7 @@ void GXChannel_PushChannelColors(TECnst *clist) {
 }
 }
 
-extern "C" void HSD_ClearVtxDesc(void);
+extern "C" void HSD_ClearVtxDesc();
 /* ==== GXChannel::Unbind ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */

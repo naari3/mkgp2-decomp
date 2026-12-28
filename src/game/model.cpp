@@ -10,7 +10,6 @@
 #include "sysdolphin/baselib/texp.h"
 #include "sysdolphin/baselib/debug.h"
 
-typedef struct HSD_TExp HSD_TExp;
 
 /* sysdolphin/baselib/jobj.h and mobj.h declare these with their own class
  * types; this unit reads them through its MJObj / MObjClassView views and
@@ -33,9 +32,9 @@ void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
 void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list);
 int MObj_InitMember(MObjView *self, void *desc);
 int MJObj_InitMember_RGBA(void *obj);
-void model_jobj_ClassInit(void);
-void MObj_ClassInit(void);
-void MObj1_ClassInit(void);
+void model_jobj_ClassInit();
+void MObj_ClassInit();
+void MObj1_ClassInit();
 
 /* The three classes, .data 0x803F57E0..0x803F58DC. Each record starts with
  * the function that fills it in on first use. */
@@ -82,7 +81,7 @@ extern "C" void clModelM_Construct(AnimRow *row, struct HSD_JObj **outModel, str
     *outModel = (struct HSD_JObj *)model;
 }
 
-void MObj1_ClassInit(void) {
+void MObj1_ClassInit() {
     hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, "my class library", "model mobj 1", 0x54,
                      0x24);
     g_mobj1ClassInfo.setupTev = MObj1_TEVStateInit;
@@ -103,7 +102,7 @@ void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list) {
     return result;
 }
 
-void MObj_ClassInit(void) {
+void MObj_ClassInit() {
     hsdInitClassInfo(&g_modelMObjClassInfo, &hsdMObj, "my class library", "model mobj", 0x54, 0x24);
     g_modelMObjClassInfo.load = MObj_InitMember;
 }
@@ -117,7 +116,7 @@ int MObj_InitMember(MObjView *self, void *desc) {
     return 0;
 }
 
-void model_jobj_ClassInit(void) {
+void model_jobj_ClassInit() {
     hsdInitClassInfo(&g_mjobjClassInfo, &hsdJObj, "my class library", "model jobj", 0x54, 0x8C);
     g_mjobjClassInfo.parent.init = MJObj_InitMember_RGBA;
 }

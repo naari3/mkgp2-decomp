@@ -655,7 +655,7 @@ inline DefeatDemo::~DefeatDemo() {
 }
 
 #include "game/types/clMenuInput.h"
-static inline clMenuInput *input_state(void) {
+static inline clMenuInput *input_state() {
     if (teSingleton<clMenuInput>::ms_instance == 0) {
         return 0;
     }

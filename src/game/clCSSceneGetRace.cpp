@@ -14,7 +14,7 @@
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 
-extern "C" struct clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
+extern "C" clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSSceneGetRace; }
 
 void clCSSceneGetRace::Destroy() { delete this; }
 

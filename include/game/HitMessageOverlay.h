@@ -14,9 +14,9 @@ extern unsigned char g_hitMessageEnabled;
 extern "C" {
 
 int HitMessageOverlay_Show(struct KartDriver *src, struct KartDriver *dst, unsigned char playSe);
-int HitMessageOverlay_Init(void);
-int HitMessageOverlay_Destroy(void);
-int HitMessageOverlay_FrameUpdate(void);
+int HitMessageOverlay_Init();
+int HitMessageOverlay_Destroy();
+int HitMessageOverlay_FrameUpdate();
 
 }
 

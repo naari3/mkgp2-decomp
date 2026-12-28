@@ -13,7 +13,7 @@ extern "C" {
 
 struct cLNormal3DWrap_Slot;
 
-int cLNormal3DWrap_Mgr_GetPeakActiveCount(void);
+int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 
 struct clNormal3DNodeManager;
 }

@@ -11,6 +11,6 @@ class clMenuInput;
 template <> clMenuInput *teSingleton<clMenuInput>::ms_instance;
 
 /* Debug scene list entry "Yamana" (main.cpp): starts the flow scene. */
-extern "C" struct clJobRunner *YamanaScene_Create(void) {
+extern "C" struct clJobRunner *YamanaScene_Create() {
     clFlow_Create();
 }

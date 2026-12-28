@@ -10,7 +10,7 @@
 #include "game/types/OperationClockState.h"
 #include "game/OperationClockState.h"
 
-static inline unsigned int SecondsOfDay(void) {
+static inline unsigned int SecondsOfDay() {
     OSCalendarTime t;
 
     OSTicksToCalendarTime(OSGetTime(), &t);

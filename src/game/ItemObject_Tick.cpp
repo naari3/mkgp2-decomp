@@ -43,14 +43,14 @@
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectItemFx.h"
 
-typedef struct PulseKey {
+struct PulseKey {
     float t[9];
     float v[9];
-} PulseKey;
+};
 
-typedef struct {
+struct PulseTable {
     PulseKey axis[3];
-} PulseTable;
+};
 
 static const PulseTable s_pulseTable = { {
     { { 0.0f, 8.0f, 17.0f, 45.0f, 73.0f, 101.0f, 150.0f, 178.0f, 200.0f },
@@ -283,7 +283,6 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     ScaleCurve *c;
     float f;
     int i;
-    int off;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -339,15 +338,13 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         sp = &scale;
         Vec_SetUniform(sp, self->scale);
         c = &g_lightAttachmentScaleCurve;
-        off = 0;
-        for (i = 0; i < 4; i++, off += 4) {
+        for (i = 0; i < 4; i++) {
             if (c->t[i] <= t && t <= c->t[i + 1]) {
-                /* View all three channels at the same key offset. */
-                ScaleCurve *segment = (ScaleCurve *)((unsigned long)c + off);
+                const ScaleCurve *key = c;
                 f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
-                sp->x = sp->x * (f * (segment->x[1] - segment->x[0]) + segment->x[0]);
-                sp->y = sp->y * (f * (segment->y[1] - segment->y[0]) + segment->y[0]);
-                sp->z = sp->z * (f * (segment->z[1] - segment->z[0]) + segment->z[0]);
+                sp->x = sp->x * (f * (key->x[i + 1] - key->x[i]) + key->x[i]);
+                sp->y = sp->y * (f * (key->y[i + 1] - key->y[i]) + key->y[i]);
+                sp->z = sp->z * (f * (key->z[i + 1] - key->z[i]) + key->z[i]);
             }
         }
         self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);

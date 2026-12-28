@@ -6,7 +6,6 @@
  * animation nodes. */
 #include "game/CSParts.h"
 
-/* The arrow of a result screen window (clCSPartsWindowArrow.cpp). */
 struct clCSPartsWindowArrow : clCSParts {
     clCSPartsWindowArrow();
     virtual ~clCSPartsWindowArrow();

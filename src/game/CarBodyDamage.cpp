@@ -154,9 +154,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     start.v[13] += axis.y;
     start.v[14] = amp * Mtx44Sin(angle) + base.z;
     clPlaneHitManager *mesh;
-    if ((mesh = teSingleton<clPlaneHitManager>::ms_instance) == 0) {
-        mesh = 0;
-    }
+    mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
         Vec from = { base.x, start.v[13] + 25.0f, base.z };
         Vec to = { base.x, start.v[13] - axis.y, base.z };
@@ -178,9 +176,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
 
 inline void nsCarBodyDamage::clFlyDamage::Snap() {
     clPlaneHitManager *mesh;
-    if ((mesh = teSingleton<clPlaneHitManager>::ms_instance) == 0) {
-        mesh = 0;
-    }
+    mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
         Vec from = { start.v[12], start.v[13] + 25.0f, start.v[14] };
         Vec to = { start.v[12], start.v[13] - vel.y, start.v[14] };
@@ -204,9 +200,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     start.v[13] = pos.y * (1.0f - t) + (17.0f + pos.y) * t;
     start.v[14] = pos.z;
     clPlaneHitManager *mesh;
-    if ((mesh = teSingleton<clPlaneHitManager>::ms_instance) == 0) {
-        mesh = 0;
-    }
+    mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
         Vec from = { pos.x, start.v[13], pos.z };
         Vec to = { pos.x, start.v[13] - 5.0f, pos.z };

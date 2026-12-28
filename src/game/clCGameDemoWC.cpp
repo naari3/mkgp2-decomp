@@ -156,7 +156,7 @@ clCGameDemoWC::~clCGameDemoWC() {
 extern "C" void DebugHook_SetPhase(int phase) {
 }
 
-extern "C" void DebugHook_Flush(void) {
+extern "C" void DebugHook_Flush() {
 }
 
 extern "C" void DebugHook_EzMenuDone(struct clEzMenu *) {

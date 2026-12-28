@@ -33,14 +33,14 @@ static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
 struct DrawEffect;
 
-typedef struct BurstPos {
+struct BurstPos {
     Vec v[6];
-} BurstPos;
+};
 
-typedef struct KartPartScaleKeys {
+struct KartPartScaleKeys {
     float t[12];
     float v[12];
-} KartPartScaleKeys;
+};
 
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 

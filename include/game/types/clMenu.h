@@ -5,12 +5,12 @@
 
 /* One row of the debug sequence menu: the same table the flow dispatcher
  * runs (FlowEntry), seen with the flag that hides a row. */
-typedef struct MenuEntry {
-    /* 0x0 */ struct clJobRunner *(*create)(void);
+struct MenuEntry {
+    /* 0x0 */ struct clJobRunner *(*create)();
     /* 0x4 */ const char *name;
     /* 0x8 */ unsigned char pad8;
     /* 0x9 */ unsigned char hidden;
-} MenuEntry;
+};
 
 /* The sequence menu (clMenu.cpp): FlowDispatcher builds one over its
  * flow table and shows it for start index -4. */

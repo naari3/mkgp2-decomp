@@ -24,7 +24,7 @@
 
 /* Held and thrown tornadoes keep three child sprites in the common
  * child slot and the two slots that follow it. */
-typedef union TornadoFlightWork {
+union TornadoFlightWork {
     ItemWorkCommon common;
     struct {
         unsigned char finished;
@@ -38,7 +38,7 @@ typedef union TornadoFlightWork {
         unsigned char pad50[12];
         ItemObject *children[3];
     } tornado;
-} TornadoFlightWork;
+};
 
 #define TORNADO_WORK(item) ((TornadoFlightWork *)(void *)&(item)->common)
 

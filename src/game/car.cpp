@@ -119,9 +119,8 @@ struct ItemStateBlock {
 };
 
 class clRankLog;
-struct ItemSecondaryLane;
 
-static inline clRankLog *rank_log(void) {
+static inline clRankLog *rank_log() {
     clRankLog *log = teSingleton<clRankLog>::ms_instance;
 
     if (log == 0) {
@@ -149,29 +148,29 @@ short g_itemsUsableUnderTibikkoGunya[14] = {
 /* The item tables CarObject's item state block looks an item up in (by id,
  * ItemTable_Find); activeId / activeFlag go to ItemStateBlock::activeId and
  * activeFlag. */
-typedef struct ExplosionItem {
+struct ExplosionItem {
     int id;                            /* 0x0 */
     int activeId;                      /* 0x4 */
     int activeFlag;                    /* 0x8 */
-} ExplosionItem;
+};
 
-typedef struct TornadoItem {
+struct TornadoItem {
     int id;
     int activeId;
     int activeFlag;
-} TornadoItem;
+};
 
-typedef struct BossGrabItem {
+struct BossGrabItem {
     int id;                            /* 0x0 */
     int duration;                      /* 0x4: C7ItemOwners::BossGrab's */
     int activeId;                      /* 0x8 */
     int activeFlag;                    /* 0xc */
-} BossGrabItem;
+};
 
 /* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
-typedef struct IdFlagPair {
+struct IdFlagPair {
     int v[2]; /* an array, so that C++ copies the pair as one block */
-} IdFlagPair;
+};
 
 /* What ItemEffectLane::Tick found. */
 enum ItemLaneState {
@@ -180,7 +179,7 @@ enum ItemLaneState {
     LANE_ENDED /* its timer ran out in this frame */
 };
 
-typedef struct ItemEffectLane {
+struct ItemEffectLane {
     int itemId;                        /* +0x00 (table+0x28) */
     int timer;                         /* +0x04: frames left */
     const struct ItemEffectDesc *desc; /* +0x08 */
@@ -193,7 +192,7 @@ typedef struct ItemEffectLane {
                              struct clEffectSpeed *speed, unsigned char kind, int isPrimary);
     inline void Resume(clCarObject *owner, struct clEffectSteering *steering,
                        struct clEffectSpeed *speed, unsigned char kind);
-} ItemEffectLane;
+};
 
 /* The kart's item effects (clCarObject +0x4c): two effect lanes, the
  * steering and speed effects they drive. */
@@ -221,15 +220,14 @@ struct ItemEffectTable {
 
 /* item effect bus with the u64 flag word exposed (flags @ +0x10) */
 
-typedef struct ItemSecondaryLane ItemSecondaryLane;
 
 /* 7-entry x 0x18 item remap descriptor table (.rodata sItemRemapTable) */
-typedef struct ItemRemapEntry {
+struct ItemRemapEntry {
     int type;                          /* 0x0 */
     int itemId;                        /* 0x4 */
     int count;                         /* 0x8 */
     int values[3];                     /* 0xc */
-} ItemRemapEntry;
+};
 
 /* vtable slot 13 (offset 0x34) dispatch fn used by SelectAndDispatch__15ItemEffectTableFiPvi */
 typedef int (*EffectDispatchFn)(void *obj, void *args, int mode);
@@ -263,7 +261,7 @@ enum ItemCamKind { ITEMCAM_NONE = 0, ITEMCAM_FADE = 1, ITEMCAM_FLASH = 2, ITEMCA
 /* ItemEffectDesc::impactKind. */
 enum ItemImpactKind { ITEMIMPACT_NONE = 0, ITEMIMPACT_STOP = 1 /* the kart stops dead and takes the impact */ };
 
-typedef struct ItemEffectDesc {
+struct ItemEffectDesc {
     int laneIdx;                       /* 0x0 */
     int itemId;                        /* 0x4 */
     unsigned char slowsKart;           /* 0x8: 1: shake the wheel, speed x0.35 and a hop */
@@ -289,13 +287,13 @@ typedef struct ItemEffectDesc {
     char pad_0x4c[0x4];
     ItemEffectApplyFn onApply;         /* 0x50 */
     char pad_0x54[0x10];
-} ItemEffectDesc;
+};
 
 /* obstacle hit event, copied by value (0x1EC bytes) before dispatch: an
  * ItemObject. Copying an ItemObject itself goes member by member (its
  * arrays through __copy), where the target copies one 0x1EC-byte block,
  * hence this view (checked 12-27, lane 1). */
-typedef struct ObstacleHitEvent {
+struct ObstacleHitEvent {
     union { /* one block, so that C++ copies it as a whole */
         char raw[0x1ec];
         struct {
@@ -303,26 +301,26 @@ typedef struct ObstacleHitEvent {
             int kind;                  /* 0x8: ItemObject::kind */
         } head;
     };
-} ObstacleHitEvent;
+};
 
 /* trap effect table entry (stride 0x18, sTrapItems) */
-typedef struct TrapFxEntry {
+struct TrapFxEntry {
     int id;               /* 0x0 */
     float velocityScale;  /* 0x4: the kart's velocity, scaled for C7ItemOwners::TryArmDamp */
     float slipScale;      /* 0x8: the slip yaw rate's factor */
     int timer;            /* 0xc: C7ItemOwners::TryArmDamp's */
     int activeId;         /* 0x10 */
     int activeFlag;       /* 0x14 */
-} TrapFxEntry;
+};
 
 /* projectile effect table entry (stride 0x14, sProjectileItems) */
-typedef struct ProjFxEntry {
+struct ProjFxEntry {
     int id;               /* 0x0 */
     float velocityScale;  /* 0x4: the push, scaled for C7ItemOwners::TryArmImpact */
     int timer;            /* 0x8: C7ItemOwners::TryArmImpact's */
     int activeId;         /* 0xc */
     int activeFlag;       /* 0x10 */
-} ProjFxEntry;
+};
 
 struct KartDriver;
 
@@ -1105,9 +1103,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     if (!movement.get()->TryJump(1.0f)) {
         return 0;
     }
-    if ((tracker = teSingleton<clRankLog>::ms_instance) == 0) {
-        tracker = 0;
-    }
+    tracker = teSingleton<clRankLog>::GetInstance();
     if (tracker) {
         tracker->IncTotalRaces(kartSlot);
     }
@@ -1355,7 +1351,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         ScopedTimer timer(0x28);
         this->MainUpdate(0);
         clRankLog *tracker =
-            teSingleton<clRankLog>::ms_instance == 0 ? (clRankLog *)0 : teSingleton<clRankLog>::ms_instance;
+            teSingleton<clRankLog>::GetInstance();
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
         }
@@ -1812,9 +1808,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                     this->coinCount = this->driver.p->coins;
                 }
                 RaceVoice_MarkAnnounced(this->driver.p);
-                if ((t = teSingleton<clRankLog>::ms_instance) == 0) {
-                    t = 0;
-                }
+                t = teSingleton<clRankLog>::GetInstance();
                 if (t != 0) {
                     t->OnPlayerDefeated(this->kartSlot);
                 }
@@ -2094,9 +2088,7 @@ void clCarObject::EndDrift() {
 
     if (this->drifting != 0) {
         if (this->driftTime >= 5.0f) {
-            if ((t = teSingleton<clRankLog>::ms_instance) == 0) {
-                t = 0;
-            }
+            t = teSingleton<clRankLog>::GetInstance();
             if (t != 0) {
                 t->MarkAllCoursesClearedIfDistance(this->kartSlot, this->driftTime);
             }
@@ -2316,9 +2308,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         *oy = rest->previous.m[2][1];
         *oz = rest->previous.m[2][2];
     }
-    if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
-        stats = 0;
-    }
+    stats = teSingleton<clRankLog>::GetInstance();
     if (stats != 0) {
         stats->OnItemBoxHit(kartSlot);
     }
@@ -2326,9 +2316,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         return 1;
     }
     if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
-        if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
-            stats = 0;
-        }
+        stats = teSingleton<clRankLog>::GetInstance();
         if (stats != 0) {
             stats->IncCurrentRaceScore(kartSlot, 0);
         }
@@ -2686,7 +2674,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     return 1;
 }
 
-extern "C" void DebugOverlay_KartPhysicsForLocalPlayer(void) {
+extern "C" void DebugOverlay_KartPhysicsForLocalPlayer() {
     if (g_playerCarObject != 0) {
         g_playerCarObject->movement->DrawDebugOverlay();
     }
