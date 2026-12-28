@@ -15140,7 +15140,7 @@ helper on one class this way from the start.
   parameter.
 - These did not match as members: ResetRankSlot (clGame), midpoint (QuadFrame),
   NkFireShot (clCGameDK), also Col_GetType (clObjCollChecker),
-  ItemVoiceCharacterForEntry and TickRankOf (RaceVoice).
+  ItemVoiceCharacterForEntry and TickRankOf (RaceVoice; now `RankOf`).
 
 ## Statements written out identically in several functions (12-28 15:45Z)
 

@@ -586,7 +586,6 @@ static void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = y;
     GXFIFO.f32 = z;
 }
-/* on Vec, as above */
 
 }
 #include "game/miyazakishare/DListUtil.h"
