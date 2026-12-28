@@ -68,7 +68,7 @@ void ItemObject_Tick_AwaitInitThenFree(struct ItemObject *self);
 void ItemObject_Tick_Dispatch16To1d(struct ItemObject *self);
 void ItemObject_Tick_Dispatch1eTo23(struct ItemObject *self);
 void ItemObject_Tick_Dispatch24To29(struct ItemObject *self);
-void ItemObject_Tick_DispatchcTo15(struct ItemObject *self);
+void ItemObject_Tick_Dispatch0cTo15(struct ItemObject *self);
 void ItemObject_Tick_DispatchShellGroup(struct ItemObject *self);
 void ItemObject_Tick_Kind2b_Teresa(struct ItemObject *self);
 void ItemObject_Tick_Kind2c_Horn(struct ItemObject *self);

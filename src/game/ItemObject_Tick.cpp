@@ -1242,14 +1242,14 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     ItemObject_TickTimers((unsigned int *)w->timers);
 }
 
-/* ItemObject_Tick_DispatchcTo15 (0x800E2CF0): handheld item kinds
+/* ItemObject_Tick_Dispatch0cTo15 (0x800E2CF0): handheld item kinds
  * 0x0C..0x15. Each kind is held either by the character's hand or by the
  * kart's joint 12 with a per-kind offset/rotation, scaled by the driver's
  * boost bonus, and drives a child effect until the release flag is set
  * (kinds 0x14/0x15 play an SE when dropped). */
 
 
-void ItemObject_Tick_DispatchcTo15(ItemObject *self)
+void ItemObject_Tick_Dispatch0cTo15(ItemObject *self)
 {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
