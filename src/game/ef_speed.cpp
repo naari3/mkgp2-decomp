@@ -5,8 +5,6 @@
 
 extern "C" {
 #include "game/car.h"
-/* game/MemoryManager_Alloc.h declares it with another type ("illegal function overloading") */
-void MemoryManager_TimedFree(void *p);
 }
 
 
