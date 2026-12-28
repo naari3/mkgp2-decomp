@@ -74,12 +74,7 @@ extern "C" {
 }
 #include "game/types/Matrix44.h"
 struct KCMatrix : Matrix44 {
-    KCMatrix() {
-        m[3][3]=m[2][2]=m[1][1]=m[0][0]=0.0f;
-        m[1][3]=m[1][2]=m[1][0]=m[0][3]=m[0][2]=m[0][1]=0.0f;
-        m[3][2]=m[3][1]=m[3][0]=m[2][3]=m[2][1]=m[2][0]=0.0f;
-        m[0][0]=m[1][1]=m[2][2]=m[3][3]=1.0f;
-    }
+    KCMatrix() { Identity(); }
     void setTranslation(const Vec3c &position) {
         float z=position.z, y=position.y, x=position.x;
         m[3][0]=x; m[3][1]=y; m[3][2]=z;
@@ -323,7 +318,7 @@ void clEnemyThink::Update() {
     *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
     Vec3c *pos = this->run->GetPositionPtr();
     this->position = *pos;
-    mat.setTranslation(this->position);
+    mat.SetTranslation(this->position.x, this->position.y, this->position.z);
     world->multiply<const float *&>(*(KCMatrix *)this->posture->GetTransMatrix(), baseRow);
     KCMatrix scaled;
     for (int i = 0; i < 3; ++i) {
