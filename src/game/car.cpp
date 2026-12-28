@@ -604,9 +604,6 @@ static inline void KartDriver_TakeCoins(KartDriver *driver, int count) {
     driver->coins = left;
 }
 
-static inline float KI_len3(const float *p) {
-    return sqrtf(p[2] * p[2] + (p[0] * p[0] + p[1] * p[1]));
-}
 /* The item effects and the state block: inline functions in files of their
  * own. They are too large to be expanded, so each is generated behind its
  * first user (docs/thread_tips.md, "car.cpp: tables in the original order"). */
@@ -1481,9 +1478,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         KartMovement *m = this->movement.get();
         m->velocity.Set(0.0f, 0.0f, 0.0f);
         m->fallVelocity.Set(0.0f, 0.0f, 0.0f);
-        m->movementOffset.x = 0.0f;
-        m->movementOffset.y = 0.0f;
-        m->movementOffset.z = 0.0f;
+        m->movementOffset.Set(0.0f, 0.0f, 0.0f);
         this->autoRun.get()->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
         CarObject_SetWarpVelocity(this->movement.get(), vel);
