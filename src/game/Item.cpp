@@ -171,14 +171,15 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
     return 0.0f;
 }
 
-inline KartDriver *ItemObject::GetContactKart() {
+static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
+{
     ItemWorkCommon *w;
     int slot;
 
-    if (this == 0) {
+    if (self == 0) {
         return 0;
     }
-    w = &common;
+    w = &self->common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -190,15 +191,16 @@ inline KartDriver *ItemObject::GetContactKart() {
 }
 
 /* ---- ItemCollision_Check ---- */
-inline int ItemObject::IsContactActive() {
+static inline int ItemCollision_IsContactActive(ItemObject *self)
+{
     ItemWorkCommon *w;
     int slot;
     float r;
 
-    if (this == 0) {
+    if (self == 0) {
         return 0;
     }
-    w = &common;
+    w = &self->common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -206,7 +208,7 @@ inline int ItemObject::IsContactActive() {
     if (slot == -1) {
         return 0;
     }
-    r = 0.05f * (scale * g_itemDescriptorTable[sprite.modelIndex].radius);
+    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius);
     if (r < 1.0f) {
         r = 1.0f;
     }
@@ -220,7 +222,7 @@ inline int ItemObject::IsContactActive() {
     return 0;
 }
 
-inline int KartDriver::Classify() {
+inline int KartDriver::CheckItemCollision() {
     ItemEffectBus *st = itemBus;
 
     if (ItemEffectBus_HasFlag(st, ITEMFX_UNHITTABLE)) {
@@ -241,10 +243,6 @@ inline int KartDriver::Classify() {
     return ITEMCOLL_HIT;
 }
 
-inline int KartDriver::GetTeam() {
-    return slot;
-}
-
 inline void ItemObject::LogDefeat(int team) {
     ItemWorkCommon *w = &common;
     struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
@@ -255,11 +253,12 @@ inline void ItemObject::LogDefeat(int team) {
     }
 }
 
-inline int KartDriver::IsRacer() {
-    if (this == 0) {
+static inline int ItemCollision_IsRacer(KartDriver *kart)
+{
+    if (kart == 0) {
         return 0;
     }
-    switch (slot) {
+    switch (kart->slot) {
     case 0:
         return 1;
     case 1:
@@ -288,14 +287,14 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     }
     w = &self->common;
     DrawEffect_TickTimer(&w->hitCooldown);
-    if (!self->IsContactActive()) {
+    if (!ItemCollision_IsContactActive(self)) {
         return ITEMCOLL_NONE;
     }
-    kart = self->GetContactKart();
+    kart = ItemHit_GetContactKart(self);
     if (kart == 0) {
         return ITEMCOLL_NO_HIT;
     }
-    result = kart->Classify();
+    result = kart->CheckItemCollision();
     st = kart->itemBus;
     if (self != 0 && kart != 0) {
         switch (result) {
@@ -311,7 +310,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         case ITEMCOLL_HIT:
             if (w->active == 0 || w->hitCooldown != 0) {
                 if (w->driver != 0) {
-                    team = w->driver->GetTeam();
+                    team = w->driver->GetSlot();
                     if (team != kart->slot) {
                         w->driver->Cheer(kart->raceSlot);
                     }
@@ -323,7 +322,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         }
     }
     if (kart->goalReached != 0) {
-        if (kart->IsRacer()) {
+        if (ItemCollision_IsRacer(kart)) {
             return ITEMCOLL_BLOCKED;
         }
     }
@@ -406,11 +405,12 @@ int KartDriver::GetItemCollision()
     return ITEMCOLL_HIT;
 }
 
-inline int KartDriver::EffectsEnabled() {
-    if (this == 0) {
+static inline int Kart_EffectsEnabled(KartDriver *kart)
+{
+    if (kart == 0) {
         return 0;
     }
-    if (effectsEnabled != 0) {
+    if (kart->effectsEnabled != 0) {
         return 1;
     }
     return 0;
@@ -421,7 +421,7 @@ static inline unsigned char Kart_InFirstPersonView(KartDriver *kart)
     if (kart == 0) {
         return 0;
     }
-    if (kart->EffectsEnabled()) {
+    if (Kart_EffectsEnabled(kart)) {
         if (g_firstPersonView) {
             return 1;
         }
@@ -461,7 +461,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     if (kart != 0) {
         target = kart;
     } else if (w->contactSlot != -1) {
-        target = self->GetContactKart();
+        target = ItemHit_GetContactKart(self);
     }
     if (target == 0) {
         return;

@@ -118,9 +118,9 @@ static inline void input_reset(void) {
 }
 
 extern "C" {
-inline void Sprite::DrawAt() {
-    if (this != 0) {
-        Draw();
+static inline void DrawSprite(Sprite *spr) {
+    if (spr != 0) {
+        spr->Draw();
     }
 }
 
@@ -590,15 +590,15 @@ void clFlowRound::Draw() {
     SprSlot_Commit();
 
     if (this->round % 2 == 0 && this->slots[this->round].spr != 0) {
-        this->slots[this->round].spr->DrawAt();
+        DrawSprite(this->slots[this->round].spr);
     }
     for (i = 0; i < 4; i++) {
         if (i != this->round && this->slots[i].spr != 0) {
-            this->slots[i].spr->DrawAt();
+            DrawSprite(this->slots[i].spr);
         }
     }
     if (this->round % 2 == 1 && this->slots[this->round].spr != 0) {
-        this->slots[this->round].spr->DrawAt();
+        DrawSprite(this->slots[this->round].spr);
     }
     if (this->modeFlag != 0 && this->modeFlag->visible != 0) {
         this->modeFlag->spr->Draw();

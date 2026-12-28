@@ -111,7 +111,6 @@ struct clMnYesNoInterface : clMnTaskInterface {
     float SpriteY(float offset) const;
     void PlaceButtonSprite(ResCtrl &c, unsigned int col, float ox, float oy);
     float SlidingX(float offset, float slide) const;
-    void CloseButton();
 };
 
 /* Draws resource res of a clMnYesNoInterface member function at (ox, oy) in button space. */

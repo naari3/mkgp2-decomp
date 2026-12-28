@@ -15097,12 +15097,14 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
 
 ## Static inline helpers that take one class are members (12-28 15:15Z)
 
-About 330 `static inline X_Do(T *self, ...)` helpers in src/game became
+About 320 `static inline X_Do(T *self, ...)` helpers in src/game became
 `inline T::Do(...)`, defined where the helper stood, with one declaration line
 in the class. Nothing changes in the code: MWCC expands both alike. Write a new
 helper on one class this way from the start.
 
-- Not converted: helpers of one item on ItemObject (the items are free callback
+- Not converted: helpers that test their argument for null (`if (self == 0)`:
+  a free function in the original more likely than not, and a modern compiler
+  drops the test on `this`), helpers of one item on ItemObject (the items are free callback
   functions), helpers that index their argument as an array, vector and
   quaternion helpers of one file (they would only crowd Vec3c), helpers on SDK
   and HSD types, helpers whose address is taken, and those that assign to the

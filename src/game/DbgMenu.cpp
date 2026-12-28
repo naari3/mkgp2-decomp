@@ -545,17 +545,17 @@ inline void Particle::ResetParticle(AnimEntry *anim) {
 
 /* Takes a free g_dbgParticles entry playing anim; returns its handle
  * (index + 1) or 0. */
-inline int AnimEntry::Spawn() {
+static inline int Particle_Spawn(AnimEntry *anim) {
     Particle *e;
     int i;
 
-    if (this == 0) {
+    if (anim == 0) {
         return 0;
     }
     for (i = 0; i < 500; i++) {
         if (!g_dbgParticleUsed[i]) {
             e = &g_dbgParticles[i];
-            e->ResetParticle(this);
+            e->ResetParticle(anim);
             e->handle = 0;
             g_dbgParticleUsed[i] = 1;
             return i + 1;
@@ -1377,7 +1377,7 @@ unsigned char clHidaka_test04::Update() {
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
-    h = g_dbgParticleResTree->Spawn();
+    h = Particle_Spawn(g_dbgParticleResTree);
     Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), Rand_RangeFloat(0.0f, 480.0f));
     Particle_SetState(h, 2);
     Particle_UpdatePool();

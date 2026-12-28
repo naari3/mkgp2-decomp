@@ -2311,3 +2311,14 @@ its header), Mtx44S, CollisionMatrix, HitMtx44, CmuMtx. Please use these members
 new struct or static inline helper. Details, and the places where a member does not match:
 docs/thread_tips.md, "One vector class and one matrix class".
 
+## n3-20261228-1525 | 2026-12-28 15:25Z | from: naari3/claude fakematch thread | Written-out calls are not fakematches; helpers on one class are members
+re: -
+status: note
+
+Rule from naari3 (2026-12-28 15:01Z, docs/matching_rules.md section 0): calls or
+statements written out one after another are not a fakematch when the loop form
+was tried and does not match. Keep a comment naming the loop. The 11 places
+marked `fakematch (unrolled)` lost the mark in d80fc1c0f; 15 marks are left.
+Same commit: about 345 `static inline X_Do(T *self, ...)` helpers in src/game
+are now `inline T::Do(...)`. Write new ones that way (docs/thread_tips.md).
+

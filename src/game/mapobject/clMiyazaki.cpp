@@ -429,9 +429,9 @@ const char *g_miyazakiFileFilters[37] = {
     "9*.dat",
 };
 static const unsigned int consoleData_57C[13] = {215, 236, 257, 278, 299, 321, 342, 363, 384, 405, 426, 448, 469};
-inline int Menu::Bottom() {
-    if (this==0) return 0;
-    if (count<9) return count+3;
+static inline int MenuBottom(Menu *m) {
+    if (m==0) return 0;
+    if (m->count<9) return m->count+3;
     return 12;
 }
 static inline void SoundMenuDraw() {
@@ -451,14 +451,14 @@ static inline void SoundMenuDraw() {
         Menu *m=g_dbgMenuTop;
         int x=g_dbgMenuX;
         int y=g_dbgMenuY;
-        int bottom=m->Bottom();
+        int bottom=MenuBottom(m);
         DbgConsole_Printf(x,y+bottom,"Accel  : Play");
     }
     {
         Menu *m=g_dbgMenuTop;
         int x=g_dbgMenuX;
         int y=g_dbgMenuY;
-        int bottom=m->Bottom();
+        int bottom=MenuBottom(m);
         DbgConsole_Printf(x,y+bottom+1,"Handle : Change Parameter");
     }
 }

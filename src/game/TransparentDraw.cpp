@@ -195,23 +195,23 @@ inline int SceneLightObj::RefDec() {
     return refcount-- == 0;
 }
 
-inline void SceneLightObj::Delete() {
-    if (this != 0) {
-        vt->fn30(this);
-        vt->fn34(this);
+static inline void SceneLight_Delete(SceneLightObj *obj) {
+    if (obj != 0) {
+        obj->vt->fn30(obj);
+        obj->vt->fn34(obj);
     }
 }
 
-inline void SceneLightObj::Unref() {
-    if (this != 0 && RefDec()) {
-        Delete();
+static inline void SceneLight_Unref(SceneLightObj *obj) {
+    if (obj != 0 && obj->RefDec()) {
+        SceneLight_Delete(obj);
     }
 }
 
 SceneLightEntry::~SceneLightEntry() {
     if (handle != 0) {
         handle->next = 0;
-        handle->Unref();
+        SceneLight_Unref(handle);
         handle = 0;
     }
 }

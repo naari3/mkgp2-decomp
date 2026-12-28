@@ -107,7 +107,6 @@ struct RIRival {
     RIRival(PathManager *path, int startSlot, const RIRivalInfo *course);
     void Update();
     void Tactics();
-    void DestroyRival();
 };
 
 } /* extern "C" */
@@ -803,16 +802,16 @@ static inline void RRCameraRelease(clShadow *camera) {
     }
 }
 
-inline void RIRival::DestroyRival() {
-    if (this) {
-        if (path && pathSlot >= 0) {
-            path->ResetCursorForKart(pathSlot);
+static inline void RRDestroyRival(RIRival *rival) {
+    if (rival) {
+        if (rival->path && rival->pathSlot >= 0) {
+            rival->path->ResetCursorForKart(rival->pathSlot);
         }
-        delete car;
-        if (follower) {
-            delete follower;
+        delete rival->car;
+        if (rival->follower) {
+            delete rival->follower;
         }
-        delete this;
+        delete rival;
     }
 }
 
@@ -831,7 +830,7 @@ clCGameRB::~clCGameRB() {
         delete goalCamera;
         SetPlayerCarObject(0);
         delete car;
-        rival->DestroyRival();
+        RRDestroyRival(rival);
         g_raceCamera = 0;
         RRCameraRelease(shadow);
         if (lights) {

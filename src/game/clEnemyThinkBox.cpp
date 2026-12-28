@@ -877,9 +877,9 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
 
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
-inline void AIPairRecord::UpdateRecord(AIPairRecord *base, Vec *player, float pz) {
-    if (this && driver) {
-        float (*m)[4] = driver->GetKartRootMtx();
+static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
+    if (record && record->driver) {
+        float (*m)[4] = record->driver->GetKartRootMtx();
         float z, y, x;
         AIPairRecord *other;
         int i;
@@ -887,17 +887,17 @@ inline void AIPairRecord::UpdateRecord(AIPairRecord *base, Vec *player, float pz
         x = m[0][3];
         y = m[1][3];
         z = m[2][3];
-        waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
-        nearestKart = -1;
-        nearestDriver = 0;
-        distanceSquared = 1000000.0f;
-        distanceSquared *= distanceSquared;
-        distanceSquared *= 3.0f;
+        record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
+        record->nearestKart = -1;
+        record->nearestDriver = 0;
+        record->distanceSquared = 1000000.0f;
+        record->distanceSquared *= record->distanceSquared;
+        record->distanceSquared *= 3.0f;
         from.x = x;
         from.y = y;
         from.z = z;
         for (i = 0, other = base; i < 8; ++i, ++other) {
-            if (this != other && other->driver) {
+            if (record != other && other->driver) {
                 float (*n)[4] = other->driver->GetKartRootMtx();
                 Vec to;
                 float distance;
@@ -908,49 +908,49 @@ inline void AIPairRecord::UpdateRecord(AIPairRecord *base, Vec *player, float pz
                 to.y = ny;
                 to.z = nz;
                 distance = PSVECSquareDistance(&to, &from);
-                if (distance < distanceSquared) {
-                    distanceSquared = distance;
-                    nearestKart = i;
-                    nearestDriver = other->driver;
+                if (distance < record->distanceSquared) {
+                    record->distanceSquared = distance;
+                    record->nearestKart = i;
+                    record->nearestDriver = other->driver;
                 }
             }
         }
         {
             float dz = z - pz;
             float dx = x - player->x;
-            playerDistance = dx * dx + dz * dz;
+            record->playerDistance = dx * dx + dz * dz;
         }
     }
 }
-inline void AIPairRecord::ClassifyRecord(float range, int *count, int *result) {
+static inline void ClassifyRecord(AIPairRecord *record, float range, int *count, int *result) {
     *result = 0;
-    if (this && driver) {
-        unsigned char active = inSpeedRange;
-        float previous = speedBonus;
-        speedBonus = 0.0f;
-        inSpeedRange = 0;
-        if (playerDistance < range) {
+    if (record && record->driver) {
+        unsigned char active = record->inSpeedRange;
+        float previous = record->speedBonus;
+        record->speedBonus = 0.0f;
+        record->inSpeedRange = 0;
+        if (record->playerDistance < range) {
             ++*count;
             if (!active)
                 *result = 2;
             else
                 *result = 1;
             if (0.0f != previous) *result = 2;
-            inSpeedRange = 1;
+            record->inSpeedRange = 1;
         }
     }
 }
-inline void AIPairRecord::ResetSpeedBonus() {
-    if (this) {
-        speedBonus = 0.0f;
-        inSpeedRange = 0;
+static inline void ResetSpeedBonus(AIPairRecord *record) {
+    if (record) {
+        record->speedBonus = 0.0f;
+        record->inSpeedRange = 0;
     }
 }
 static inline void UpdateRecords(int &i, AIPairRecord *base, Vec *position, float bonus, float pz) {
     for (i = 0; i < 8; ++i) {
         AIPairRecord *record = &base[i];
         record->speedBonus = bonus;
-        record->UpdateRecord(base, position, pz);
+        UpdateRecord(record, base, position, pz);
     }
 }
 static inline float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
@@ -983,7 +983,7 @@ void clEnemyThinkBoxVSsvr::Update() {
             float range = GetRangeSq(setting);
             for (i = 0; i < 8; ++i) {
                 record = &base[i];
-                record->ClassifyRecord(range, &count, &states[i]);
+                ClassifyRecord(record, range, &count, &states[i]);
             }
             if (count > GroupBonusRule_GetMinCount(setting)) {
                 float bonus = GroupBonusRule_GetBonus(setting);
@@ -992,7 +992,7 @@ void clEnemyThinkBoxVSsvr::Update() {
                 }
             }
         } else {
-            for (i = 0, record = base; i < 8; ++i, ++record) record->ResetSpeedBonus();
+            for (i = 0, record = base; i < 8; ++i, ++record) ResetSpeedBonus(record);
         }
     }
 }

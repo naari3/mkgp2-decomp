@@ -156,17 +156,17 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 
 }
 
-inline void clMnYesNoInterface::CloseButton() {
-    if (this && state <= 1) {
-        if (selected) {
-            appear->Set(1.0f, 0.8f, 5);
-            offX->Set(0.0f, 0.0f, 0xA);
-            offY->Set(0.0f, 0.0f, 0xA);
-            alphaF->Set(0xFF, 0xFF, 0xA);
+static inline void CloseButton(clMnYesNoInterface *b) {
+    if (b && b->state <= 1) {
+        if (b->selected) {
+            b->appear->Set(1.0f, 0.8f, 5);
+            b->offX->Set(0.0f, 0.0f, 0xA);
+            b->offY->Set(0.0f, 0.0f, 0xA);
+            b->alphaF->Set(0xFF, 0xFF, 0xA);
         } else {
-            appear->Set(1.0f, 0.0f, 0xA);
+            b->appear->Set(1.0f, 0.0f, 0xA);
         }
-        state = 2;
+        b->state = 2;
     }
 }
 
@@ -259,8 +259,8 @@ int YesNo_Close(void) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
         clMnSelNo *r = CastYesNoButtonR(task->list->Find(1));
-        l->CloseButton();
-        r->CloseButton();
+        CloseButton(l);
+        CloseButton(r);
         task->list.get()->Kill(0xA);
         return 1;
     }

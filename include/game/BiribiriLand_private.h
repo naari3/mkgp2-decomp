@@ -14,7 +14,6 @@ enum { BIRIBIRI_OBSTACLES = 9 };
 typedef struct BiribiriObstacles {
     struct clNormal3D *model[7];
     BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
-    void DestroyObstacles();
     unsigned char CheckHit(Vec *pos);
     void DrawObstacles();
 } BiribiriObstacles;

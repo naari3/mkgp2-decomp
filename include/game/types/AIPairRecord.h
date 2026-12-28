@@ -16,7 +16,6 @@ enum {
     AI_PACE_HOLD_BACK = 2
 };
 
-struct Vec;
 typedef struct AIPairRecord {
     /* 0x00 */ int kartId;
     /* 0x04 */ struct KartDriver *driver;
@@ -33,9 +32,6 @@ typedef struct AIPairRecord {
     /* 0x30 */ unsigned char inSpeedRange;
     /* 0x31 */ unsigned char pad_31[3];
     /* 0x34 */ float speedBonus;
-    void UpdateRecord(AIPairRecord *base, Vec *player, float pz);
-    void ClassifyRecord(float range, int *count, int *result);
-    void ResetSpeedBonus();
 } AIPairRecord;
 
 #endif /* GAME_TYPES_AIPAIRRECORD_H */

@@ -22,8 +22,6 @@ typedef struct SceneLightObj {
     unsigned char pad10[8];
     SceneLightPos *pos;            /* 0x18 */
     int RefDec();
-    void Delete();
-    void Unref();
 } SceneLightObj;
 
 struct SceneLightObjVtbl {
