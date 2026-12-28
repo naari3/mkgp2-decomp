@@ -564,6 +564,9 @@ inline void TPLHolder::SelectSpriteTextureU43(G2DSprite *s) {
     s->SetRect(0.0f, 0.0f, s->texWidth, s->texHeight, 0, 0);
 }
 
+/* A fresh sprite on texture 0 of this bank: screen centre, no rotation,
+ * scale 1, white. The wrap and angle loops run on these constants, so they
+ * never change anything here. */
 void TPLHolder::InitSprite(G2DSprite *s) {
     SelectSpriteTextureU43(s);
     s->drawMode = 0;
