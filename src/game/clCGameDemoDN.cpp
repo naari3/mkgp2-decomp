@@ -31,6 +31,9 @@ const char *g_demoDNStadiumModels[9] = {
 };
 }
 
+/* The intro of the Dino challenge game: the stadium camera run with the
+ * player's kart on Waluigi's joint. Only the first 3 of
+ * g_demoDNStadiumModels are loaded. */
 clCGameDemoDN::clCGameDemoDN() {
     first = 1;
     time = 0.0f;
@@ -84,6 +87,10 @@ clCGameDemoDN::~clCGameDemoDN() {
     DemoScene_ReleaseManagers();
 }
 
+/* Plays 270 frames (cancel skips) and returns 0xF when done, -2 meanwhile.
+ * The kart's speed for its wheel animation comes from how far the joint
+ * moved. The asin of the summed cross product is computed and thrown away
+ * (a left-over turn angle; a cross product's sum is no angle anyway). */
 int clCGameDemoDN::Update() {
     if (first) {
         first = 0;
