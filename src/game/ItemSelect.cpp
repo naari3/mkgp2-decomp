@@ -49,6 +49,8 @@ static inline void ClearLights() {
     }
 }
 
+/* An empty selector for kart (its slots, 3 or 5 by the item choice mode,
+ * cleared) and its HUD; the player's also turns the item lights off. */
 ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
     for (int i = 0; i < ((g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5) + 1; i++) {
         slots[i].itemId = 0;
@@ -147,6 +149,8 @@ static inline void SetLights() {
     }
 }
 
+/* Puts item in the given-item slot (3) unless the kart is busy: one use, or
+ * three for a triple item. */
 static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     if (IsBusy(self, car) == 1) {
         return;
@@ -446,6 +450,9 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
     return this->slot;
 }
 
+/* GiveItem for a kart: 1 when given. A busy kart that holds the tongue
+ * (ITEM_BERO, or its alias 239) keeps item queued instead when queue is 1
+ * and nothing is queued yet. */
 unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
     if (IsBusy(kart) == 1) {
         if (queue == 1 && this->queuedItem == -1) {

@@ -522,6 +522,8 @@ Waypoint *PathManager::LookupCheckpointOffset(int kartIndex, int offsetDelta) {
     return this->cursor.GetWaypointPtr(iv);
 }
 
+/* Whether segments a-b and c-d cross: 1 with t along a-b and the crossing
+ * point (x, 0, y) when they do; 0 for parallel or zero-length segments. */
 unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy, float *outT, float *outPos) {
     float abx = bx - ax;
     float aby = by - ay;

@@ -102,6 +102,8 @@ inline void clLineManager::LoadFileData(const char *file, unsigned long &size) {
     }
 }
 
+/* LoadMemory from the built-in path data of course and variant (the
+ * alternate set when alternate). */
 inline unsigned char clLineManager::LoadMemoryTable(int course, int variant, int alternate, const char *pool) {
 
     const void *source;
@@ -126,6 +128,9 @@ inline unsigned char clLineManager::LoadMemory(const void *source, unsigned long
     return 1;
 }
 
+/* The loaded data starts with a 0-ended list of line offsets: turns them
+ * into addresses and counts each line's waypoints (snapping them to the
+ * ground). */
 void clLineManager::SetupLines() {
     unsigned long *base = (unsigned long *)keys;
     int count = 0;
