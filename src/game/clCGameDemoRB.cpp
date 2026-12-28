@@ -1,6 +1,8 @@
 /*
- * 0x80127ECC..0x801287F8: challenge demo on the normal or ura course
- * object model; the kart's item bus keeps counting down its struck frames.
+ * 0x80127ECC..0x801287F8: the RB challenge demo: the kart follows
+ * RL_demo_plyer_set_joint of the animated challenge map beside Robo Mario
+ * (robo_mario_b.dat, robo_mario_w.dat on the ura course), steered by its
+ * own turn, for 490 frames or until button 0x400 is pressed.
  */
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
