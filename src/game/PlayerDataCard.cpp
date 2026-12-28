@@ -29,6 +29,7 @@ extern const char cardPool[];
 class clRankLog;
 #include "game/types/teSingleton.h"
 #include "game/clGame.h"
+#include "game/CupRankInline.h"
 #include "game/CardFieldTags.h"
 }
 
@@ -79,11 +80,7 @@ unsigned char RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     if (p->cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
         return 1;
     }
@@ -100,11 +97,7 @@ unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int rou
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     need = (unsigned char)(round + 1);
     if (round >= 4) {
         need++;
@@ -128,11 +121,7 @@ unsigned char RoundIsUnlocked(PlayerData *p, int round) {
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     need = (unsigned char)(round + 1);
     if (round >= 4) {
         need++;
@@ -162,11 +151,7 @@ unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     need = (unsigned char)(round + 1);
     if (round >= 4) {
         need++;
@@ -190,11 +175,7 @@ unsigned char PlayerData::IsCupCleared150(int cup, int ura) {
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     need = (unsigned char)(round + 1);
     if (round >= 4) {
         need++;
@@ -217,11 +198,7 @@ int PlayerData::GetCupRank(int cc, int cup) {
     if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     return this->cupRank[cc][cup];
 }
 }

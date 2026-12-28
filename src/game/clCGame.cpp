@@ -36,6 +36,7 @@
 #include "game/SpriteGroupCreate.h"
 #include "sysdolphin/baselib/fobj.h"
 #include "game/types/CoinTable.h"
+#include "game/CupRankInline.h"
 extern "C" {
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
@@ -468,11 +469,7 @@ static inline int round_half() {
 
 static inline int CupIndex() {
     int cup = g_cupId;
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     return cup;
 }
 
@@ -594,11 +591,7 @@ int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
 
 /* Cup number -> index within its group (cups 9+ are the second group). */
 static inline int CupIndexOf(int cup) {
-    if (cup >= CUP_MR_CHALLENGE) {
-        cup -= CUP_MR_CHALLENGE;
-    } else {
-        cup -= CUP_MR;
-    }
+    ToCupRankColumn(cup);
     return cup;
 }
 /* The same index, taken from where the cup is stored. The pointer comes in
