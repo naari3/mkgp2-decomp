@@ -1,11 +1,14 @@
 #ifndef GAME_TYPES_YISTATE_H
 #define GAME_TYPES_YISTATE_H
 
+/* The Yoshi cup courses' ambient sounds (clMapEffectYI): one before the
+ * start that fades out once the race runs, and sounds the camera sets off
+ * in one area of the short course and two areas of the long one. */
 struct YIState {
     unsigned char introSeOn;
     float introSeVolume;
     unsigned char shortSeOn;
-    int x0c;
+    int unused0C; /* never used */
     unsigned char loopSeOn;
     float loopSeVolume;
     unsigned char timedSeOn;
