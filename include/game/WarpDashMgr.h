@@ -21,7 +21,7 @@ struct WarpDashMgr {
     WarpZoneSet zones;       /* 0x00 the warp zones */
     WarpZoneSet dashZones;   /* 0x0C */
     unsigned char enabled;   /* 0x18 */
-    WarpDashMgr(int cup, unsigned char course, unsigned char reverse, unsigned char id);
+    WarpDashMgr(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id);
     ~WarpDashMgr();
 
     /* The warp zone / dash zone containing the point, or -1. */
@@ -40,7 +40,7 @@ struct WarpDashMgr {
 extern "C" {
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
-WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
+WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id);
 
 }
 
