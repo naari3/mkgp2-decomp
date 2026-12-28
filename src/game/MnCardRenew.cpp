@@ -240,7 +240,7 @@ void clMnCardRenew::Create() {
         break;
     case SUB_SAVING:
         if (CardSave_Tick()) {
-            switch (CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckRewrite(Sci2Card_GetPrintErrorCode())) {
             case CARDACT_NONE: {
                 this->subState = SUB_SAVE_FADE;
                 this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);

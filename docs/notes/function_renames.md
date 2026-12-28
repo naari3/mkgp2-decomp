@@ -4818,3 +4818,7 @@ it, so do the boot printer check and the font transfer):
 `SCI2CMD_RETRY` is `SCI2CMD_INIT`.
 `card_ping_clear_pending_flag` (0x80098790) is `card_clear_insert_force_reset`:
 it clears `g_cardInsertForceReset` when no card is in the reader.
+`CardErr_CheckSave` (0x801FDA78) is `CardErr_CheckRewrite` and
+`CardErr_CheckSaveAlt` (0x801FDB90) is `CardErr_CheckNewCardSave`: on a
+retryable error they start `card_save_trigger(1)` (rewrite) or
+`card_save_trigger(0)` (a new card).

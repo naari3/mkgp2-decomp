@@ -91,7 +91,7 @@ static inline int MapCommonCardError(int code) {
     return handled;
 }
 
-extern "C" int CardErr_CheckSave(int code) {
+extern "C" int CardErr_CheckRewrite(int code) {
     g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
@@ -112,7 +112,7 @@ extern "C" int CardErr_CheckSave(int code) {
     return g_cardErrorAction;
 }
 
-extern "C" int CardErr_CheckSaveAlt(int code) {
+extern "C" int CardErr_CheckNewCardSave(int code) {
     g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (MapCommonCardError(code)) {
