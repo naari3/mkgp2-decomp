@@ -51,7 +51,8 @@ typedef struct ItemHitEntry {
     int kind;            /* 0x8 */
 } ItemHitEntry;
 
-ItemHitEntry g_itemHitRegistry[64];
+enum { ITEM_HIT_SLOTS = 64 };
+ItemHitEntry g_itemHitRegistry[ITEM_HIT_SLOTS];
 
 int g_itemHitTotal;
 int g_registeredGabyouCount;
@@ -99,7 +100,7 @@ static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owne
     Vec candidatePosition;
     bestDriver = 0;
     index = 0;
-    for (; index < 128; index++) {
+    for (; index < RACE_CONTEXT_SLOTS; index++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(index);
         if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
             driver = slot->ownerKart;
@@ -1194,7 +1195,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     }
     radius = item->scale * g_itemDescriptorTable[item->sprite.modelIndex].radius;
     radius = 5.0f + radius;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         int classification;
         if (slot == 0) {
@@ -1232,7 +1233,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
 {
     int i;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < RACE_CONTEXT_SLOTS; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         KartDriver *driver;
         int classification;
@@ -1907,7 +1908,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 void ItemHitRegistry_Reset(void) {
     int i;
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
         g_itemHitRegistry[i].item = 0;
         g_itemHitRegistry[i].flag = 0;
         g_itemHitRegistry[i].kind = -1;
@@ -1921,7 +1922,7 @@ void ItemHitRegistry_Reset(void) {
 void ItemHitRegistry_PruneStale(void) {
     int i;
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
         ItemObject *it = g_itemHitRegistry[i].item;
         unsigned char stale;
 
@@ -2005,7 +2006,7 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
         return 0;
     }
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
         if (g_itemHitRegistry[i].item == item) {
             return 1;
         }
@@ -2045,7 +2046,7 @@ extern "C" unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unuse
         *outTotal = g_itemHitTotal;
     }
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < ITEM_HIT_SLOTS; i++) {
         if (g_itemHitRegistry[i].item == item) {
             if (g_itemHitRegistry[i].flag == 0) {
                 return 0;
