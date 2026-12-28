@@ -19,7 +19,7 @@ struct CollisionFileHeader {
     unsigned int cellsAddress;
 };
 
-static inline CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
+static CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
     if (sizeof(void *) == sizeof(unsigned int)) {
         return (CollisionFileCell *)(size_t)file->cellsAddress;
     }

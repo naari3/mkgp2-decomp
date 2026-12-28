@@ -567,11 +567,11 @@ void CourseEnvironment::ZeroInit() {
     }
 }
 
-static inline RoundDirection GetRoundDirection() {
+static RoundDirection GetRoundDirection() {
     return g_reverseRoundFlag != 0 ? ROUND_REVERSE : ROUND_FORWARD;
 }
 
-static inline void PrintRendererStatistics(const char *format, CourseEnvironment *self, int (*count)(void *),
+static void PrintRendererStatistics(const char *format, CourseEnvironment *self, int (*count)(void *),
                                            int elementSize) {
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
@@ -920,14 +920,14 @@ void CourseEnvironment::UpdateAndCullZones_Timed() {
 }
 
 /* The byte result keeps the same conditional islands as the inline geometry test. */
-static inline unsigned char InsideEdge(float ax, float az, float bx, float bz, float x, float z) {
+static unsigned char InsideEdge(float ax, float az, float bx, float bz, float x, float z) {
     if ((bx - ax) * (z - az) - (bz - az) * (x - ax) > 0.0f) {
         return 0;
     }
     return 1;
 }
 
-static inline int InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
+static int InsideLastEdge(float ax, float az, float bx, float bz, float x, float z) {
     return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }
 
