@@ -44,7 +44,7 @@ struct ESRing {
 
     void Pop(float *out)
     {
-        if (IsFull() == 1 && IsEmpty() != 1) {
+        if (out && IsFull() == 1 && IsEmpty() != 1) {
             *out = samples[readIndex++];
             if (readIndex >= count) {
                 readIndex = 0;
@@ -90,12 +90,9 @@ struct clActionDelay : clAction {
         ring.remaining = 0;
     }
     virtual void Step() {
-        /* The pointer local is what keeps `out` in memory: with `ring.Pop(&out)`
-         * the inlined Pop holds it in a register (260 bytes for 280). */
         float out = 0.0f;
-        float *p = &out;
 
-        ring.Pop(p);
+        ring.Pop(&out);
         ring.Push(owner->owner->steerInput);
         owner->steer = out;
     }
