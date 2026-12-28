@@ -410,7 +410,7 @@ inline ResCtrl KeyLabel::MakeResCtrl() const {
 }
 
 /* Draw a row of labels. A template: the target generates its one instance
- * (json-named KeyLabel_ShowList) behind every ordinary and inline function
+ * (ShowLabels<KeyLabel>) behind every ordinary and inline function
  * and behind the class tables, in front of the MSL vector instances. */
 template <class T> void ShowLabels(const T *list, int n, int layer) {
     const T *p = list;
