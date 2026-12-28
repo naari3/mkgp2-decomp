@@ -49,23 +49,10 @@ void ChoicePanel_UpdateCredits(ChoicePanel *o);
 
 }
 extern "C" {
-static inline PopupInfo *PopupInfo_Get(int k) {
-    return &g_popupInfoByLang[isEnglishVersion()][k];
-}
-static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
-    t->color = c;
-}
+#include "game/PopupInline.h"
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
 #include "game/types/clMenuInput.h"
-static inline int Popup_CountIdle(ChoicePanel *o) {
-    int cnt = 0;
-    void **it;
-    for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
-        if (!((struct Sprite *)*it)->IsRunning()) cnt++;
-    }
-    return cnt;
-}
 }
 #endif
 
