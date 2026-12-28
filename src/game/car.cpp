@@ -2371,21 +2371,14 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         b26 = Flags_Test(this->driver->itemBus->mask, ITEMFX_HEAVY_KINOKO);
         b25 = Flags_Test(vf, ITEMFX_HEAVY_KINOKO);
         memset(&ev, 0, sizeof(ev));
-        {
-            float *t2;
-            int j;
-
-            t2 = this->movement.p->orientation.m[0];
-            for (j = 0; j < 16; j++) {
-                pB[j] = t2[j];
-            }
-            mx = 0.5f * (rm[0][3] + pB[12]);
-            my = 0.5f * (rm[1][3] + pB[13]);
-            mz = 0.5f * (rm[2][3] + pB[14]);
-            ev.position.x = mx;
-            ev.position.y = my;
-            ev.position.z = mz;
-        }
+        Matrix44 mtx2;
+        mtx2.Set(this->movement->orientation);
+        mx = 0.5f * (rm[0][3] + mtx2.m[3][0]);
+        my = 0.5f * (rm[1][3] + mtx2.m[3][1]);
+        mz = 0.5f * (rm[2][3] + mtx2.m[3][2]);
+        ev.position.x = mx;
+        ev.position.y = my;
+        ev.position.z = mz;
         if (b28 == 1 && b27 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
