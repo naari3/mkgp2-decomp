@@ -120,7 +120,7 @@ int CastleDebris::CountActive() {
     return n;
 }
 
-static inline float DebrisBurst_Rand(CastleDebris *self) {
+static float DebrisBurst_Rand(CastleDebris *self) {
     if (++self->randIdx >= 64) {
         self->randIdx = 0;
     }
