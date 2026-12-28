@@ -186,7 +186,7 @@ struct RankKey {
 };
 
 /* The win-streak emblems by tier: the score it takes, the name-plate picture
- * and the large one. */
+ * and the photo frame (tpl2_namCAMshot_frame*). */
 static EmblemRes sEmblems[10] = {
     {0x46, 0xC44, 0x1CC9},  {0x136, 0xC40, 0x1CC5}, {0x226, 0xC3F, 0x1CC4}, {0x316, 0xC41, 0x1CC6},
     {0x406, 0xC42, 0x1CC7}, {0x4F6, 0xC45, 0x1CCA}, {0x5E6, 0xC47, 0x1CCC}, {0x6D6, 0xC43, 0x1CC8},
@@ -530,7 +530,8 @@ void clFaceEffect::Update(unsigned char draw) {
 void clFaceEffect::Dummy(unsigned char) {}
 
 /* The animated item effects on this cabinet's own face panel: the pencil
- * draws, the pie and pump show and glow, the others fade in and out. */
+ * draws, the pie and pump show at once, the others glow in; then they stay
+ * and fade out. */
 void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     if (mode == FACEMARK_NONE) {
         UpdateSprites(draw, px, py);
