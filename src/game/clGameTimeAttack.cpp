@@ -48,7 +48,6 @@
 #include "game/KartItem.h"
 #include "game/types/ISESlot.h"
 #include "game/types/ItemObject.h"
-#include "game/TaMode_FrameUpdate.h"
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 #include "game/clGame.h"
@@ -64,6 +63,15 @@
 #include "game/SceneDrawInline.h"
 #include "game/types/JyugemuFlag.h"
 #include "game/types/JyugemuReverseFlag.h"
+
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+extern "C" {
+struct ItemSelectChildSprite;
+extern unsigned char g_taFirstFrameDone;
+extern struct ItemSelectChildSprite *g_taItemIcon;
+extern class clCarObject *g_taGhostCar;
+}
 
 static void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
 

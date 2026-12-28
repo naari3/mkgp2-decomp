@@ -3,9 +3,14 @@
 #include "game/ItemDisplay.h"
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
-#include "game/RaceHudMethodsPrivate.h"
 #include "game/types/clMenuInput.h"
 #include "game/singleton/TimerDisp.h"
+#include "game/RaceHudSceneCtorPrivate.h"
+#include "game/types/FlashFx.h"
+#include "game/SpriteHandle.h"
+#include "game/PreviewModel.h"
+#include "game/types/operator_new.h"
+
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {
         CreateHudInput();

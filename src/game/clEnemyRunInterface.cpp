@@ -26,18 +26,14 @@
 #include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/types/clObjCollChecker.h"
-#include "game/PhysicsGroundPrivate.h"
 #include "game/types/Vec.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/PathEntry.h"
 #include "game/types/PathCursor.h"
 #include <stddef.h>
-#include "game/GroundedMovementPrivate.h"
 #include "game/singleton.h"
-#include "game/SmoothingPrivate.h"
 #include "game/types/math_fns.h"
 
-#include "game/EnemyRunInitPrivate.h"
 #include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 #include "game/clEnemyParam.h"
@@ -49,6 +45,17 @@
  * or more of them address them off one section base. */
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"
+#include "game/types/Vec3c.h"
+#include "game/types/Matrix44.h"
+#include "game/Terrain.h"
+#include "game/FlowScene.h"
+
+extern "C" {
+double cos(double);
+double sin(double);
+void QuadFrame_FromPackedCorners(float *, float *, float *);
+void Mtx34_Orthonormalize(float (*m)[4]);
+}
 
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through

@@ -22,7 +22,6 @@
 #include "game/CSParts.h"
 #include "game/DemoKartScene.h"
 #include "game/singleton.h"
-#include "game/clCSSceneNextRacePrivate.h"
 
 #include "game/speed_curves.h"
 #include "game/clFlow.h"
@@ -31,6 +30,14 @@
 #include "game/BootDispatcher.h"
 #include "game/types/RoundResult.h"
 #include "game/CardReward.h"
+#include "game/CourseTables.h"
+#include "game/misc3d/Draw2D.h"
+#include "game/types/BackupData.h"
+#include "game/ItemTables.h"
+#include "game/types/ItemClassColor.h"
+#include "game/GetLangText.h"
+
+/* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 
 extern "C" {
 class clRankLog;

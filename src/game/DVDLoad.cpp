@@ -1,6 +1,5 @@
 #include "game/DVDLoad.h"
 #include "game/types/DVDFileInfo.h"
-#include "game/DVDLoad_ReadChunkHandle_private.h"
 #include "sysdolphin/baselib/state.h"
 #include "dolphin/types.h"
 #include "sysdolphin/baselib/memory.h"
@@ -8,6 +7,12 @@
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
+
+typedef struct DVDLoadFile {
+    unsigned char commandBlock[0x30];
+    unsigned long startAddr;
+    unsigned long length;
+} DVDLoadFile;
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of

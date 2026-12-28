@@ -1,7 +1,26 @@
 /* FlashFx (g_flashFx): the animated backdrop of the result screens, a body
  * sprite chosen by game mode and a ring (0x4B once, then 0x4C looping).
  * Show fades it in, FadeOut fades it out, Hide clears it at once. */
-#include "game/FlashFx_rescue.h"
+#include "game/sprite/Sprite.h"
+#include "game/clGame.h"
+#include "game/types/FlashFx.h"
+
+/*
+ * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
+ */
+
+/* The body sprite of each game mode: the unit's .rodata. */
+static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
+
+inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode], 1, 0)), ring(new Sprite(0x4B, 1, 0)) {
+    state = 0;
+    alpha = 0.0f;
+    speed = 0.0f;
+    body->alpha = 0.0f;
+    ring->alpha = 0.0f;
+    body->layer = 0;
+    ring->layer = 0;
+}
 
 extern "C" {
 FlashFx *g_flashFx;

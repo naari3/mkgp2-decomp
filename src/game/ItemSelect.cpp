@@ -6,12 +6,17 @@
 #include "game/ItemSelect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
-#include "game/ItemBoxProcessPickupPrivate.h"
 #include "game/GameIds.h"
 #include "game/types/KartDriver.h"
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
 #include "game/types/operator_new.h"
+#include "game/RaceSound.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/ItemSelect.h"
+
+extern int g_gameMode, g_itemChoiceMode;
+extern int g_multiItemByCount[13][3];
 
 extern "C" {
 /* The item a multi-item box gives for 1, 2 or 3 pieces, one row per

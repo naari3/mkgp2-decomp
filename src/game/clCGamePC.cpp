@@ -15,7 +15,6 @@
 #include "game/types/clScreenEffect.h"
 #include "game/HudPartMask.h"
 #include "game/types/size_t.h"
-#include "game/BiribiriLand_private.h"
 #include "game/singleton.h"
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
@@ -70,6 +69,28 @@
 #include "game/RaceGameSetup.h"
 #include "game/MtxTranslationInline.h"
 #include "game/ChallengeSetup.h"
+#include "game/MathInline.h"
+#include "game/types/Vec.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
+
+typedef struct BiribiriObstacle {
+    Vec a, b, center, direction;
+    float phase;
+    unsigned char hit;
+    unsigned char pad[3];
+} BiribiriObstacle;
+/* The course's electric (biribiri) obstacles. */
+enum { BIRIBIRI_OBSTACLES = 9 };
+typedef struct BiribiriObstacles {
+    struct clNormal3D *model[7];
+    BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
+    unsigned char CheckHit(Vec *pos);
+    void DrawObstacles();
+
+    void Update();
+} BiribiriObstacles;
+
 extern "C" {
 float g_biribiriGlowYOffset = -20.0f;
 

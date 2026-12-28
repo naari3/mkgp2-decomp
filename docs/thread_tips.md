@@ -15452,3 +15452,15 @@ shared address itself, before the loop pointers. All loops have to be changed
 together: with one of them left on a local pointer the registers stay swapped,
 which is why 600 forms of one loop had failed. Look for this wherever a local
 only holds the address of a global array and base and element are swapped.
+
+## Leftovers of joined files (12-28 21:10Z)
+
+Files made by joining units kept each part's include list, its `extern "C" {`
+pair and its "_private" header. 12-28 removed repeated includes, blocks closed
+and reopened at once and blank runs (295 files), moved mid-file includes to the
+top (about 170 files) and folded about 40 headers that only one .cpp read into
+that file. What did not move, and why: a header that needs a declaration made
+later in the file (JObjInline.h before debug.h, a header with inline bodies
+over the file's own globals), and headers whose inline functions or statics take
+numbers where they stand (the object changes and main.dol with it). Take those
+only together with the declaration they wait for.

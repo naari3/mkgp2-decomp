@@ -8,8 +8,23 @@
 #include "game/types/clMapEffect.h"
 struct clNormal3D;
 #include "game/Scene3D.h"
+#include "game/types/clModelMgr.h"
+#include "game/types/clRom.h"
+#include "game/types/CollisionFile.h"
+#include "game/types/ShadowCaster.h"
+#include "game/types/ZoneVisibility.h"
+#include "game/types/SwitchList.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/types/CourseObject.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/clMapAnimManager.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/Vec.h"
 extern "C" {
-#include "game/ObjectChainRenderPrivate.h"
+
+typedef struct ChainCamera { char pad[0x74]; Mtx view; Vec eye; } ChainCamera;
+extern void __assert(const char *, int, const char *);
+
 #include "game/GameIds.h"
 #include "game/JObjInline.h"
 #include "game/JObjEvalInline.h"
@@ -17,7 +32,36 @@ extern "C" {
 
 #include "game/SceneFog.h"
 #include "game/types/size_t.h"
-#include "game/CourseEnvironmentPrivate.h"
+
+struct clMapAnimManager;
+
+/* The course's object and zone tables (CourseEnvironment.cpp). */
+/* ZoneObject::kind. */
+enum ZoneObjectKind {
+    ZONEOBJ_END = -1,
+    ZONEOBJ_MODEL = 0, /* a model file of its own (filename), loaded once per name */
+    ZONEOBJ_JOINT = 1  /* a joint of the course model (jointName), shown or hidden */
+};
+/* CourseZone::kind. */
+enum CourseZoneKind {
+    ZONE_END = -1,
+    ZONE_ALWAYS = 0,   /* its objects are always drawn */
+    ZONE_AREA = 1,     /* drawn while the camera is inside the quad x0,z0 .. x3,z3 */
+    ZONE_AREA_STOP = 2 /* the camera inside its quad ends the walk of the zones (its own objects too) */
+};
+struct ZoneObject {
+    signed char kind, variant; /* enum ZoneObjectKind; variant -1 or the lap it is drawn on */
+    short slot;
+    const char *filename, *jointName;
+};
+struct CourseZone {
+    int kind; /* enum CourseZoneKind */
+    float x0, z0, x1, z1, x2, z2, x3, z3;
+    ZoneObject *objects;
+};
+
+/* Each external constructor is bridged to its existing unmangled symbol. */
+
 /* Map objects of a test course. Nothing reads the table (it is in the image
  * because a static table of a used .data pool is kept), so the member names
  * are guesses. */

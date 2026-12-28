@@ -21,12 +21,18 @@
 #include "game/FlowPanelLayout_private.h"
 #include "game/types/Sprite.h"
 #include "game/types/size_t.h"
-#include "game/FlowPanelSetup_private.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowPanelNative.h"
 #include "game/SpriteHandle.h"
 #include "game/UISeHelpers.h"
 #include "game/types/operator_new.h"
+#include "game/FlowScene.h"
+#include "game/types/mem_fns.h"
+
+extern "C" {
+void UiSE_PanelOpen();
+}
+static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y,1.0f); }
 
 inline void FlowPanel::InitMembers() {
     state = FlowPanel::STATE_CLOSED;

@@ -21,10 +21,35 @@
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 #include "game/ItemClassTable.h"
-#include "game/ItemAliasInline.h"
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
+
+/* Looking an item id up in the alias table (g_itemAliasTable, 155 rows).
+ * In its own header so that only its users carry the inline. */
+
+extern ItemAliasEntry g_itemAliasTable[];
+
+/* The source item of alias `id`, with *found (when given) set to whether
+ * `id` is an alias; `id` itself when it is not. */
+static inline int ItemAlias_FindSource(int id, signed char *found)
+{
+    int i;
+
+    for (i = 0; i < 155; i++) {
+        if (id == g_itemAliasTable[i].alias) {
+            if (found) {
+                *found = 1;
+            }
+            return g_itemAliasTable[i].source;
+        }
+    }
+    if (found) {
+        *found = 0;
+    }
+    return id;
+}
+
 extern "C" {
 /* Item pool rendering, frame updates and explicit resource cleanup. */
 } /* extern "C" */

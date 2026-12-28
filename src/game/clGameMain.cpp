@@ -16,7 +16,6 @@
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
-#include "game/GameModeBase_private.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/hsd_desc.h"
 #include "game/types/KartDriver.h"
@@ -38,6 +37,15 @@
 #include "game/PlayStats.h"
 #include "game/PathCursor.h"
 #include "game/clLineManager.h"
+#include "game/types/PlayerData.h"
+
+/* A game used one play of the card: REMAIN (PlayerData::playsLeft) goes
+ * down when the game mode ends, never below 0. */
+static inline void PlayerData_UsePlay(PlayerData *data) {
+    if (data->playsLeft > 0) {
+        --data->playsLeft;
+    }
+}
 
 class clRankLog;
 

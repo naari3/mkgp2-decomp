@@ -15,9 +15,23 @@
 #include "game/SpriteHandle.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/clCSSceneCourceAdjPrivate.h"
 #include "game/InputMgr.h"
 #include "sysdolphin/baselib/cobj.h"
+#include "game/types/clInputInterface.h"
+
+/* game/clCSSceneCourceAdj.cpp, the debug course / course map alignment viewer. */
+/* One course of the viewer: its model and scale, and the course map sprite
+ * drawn over it (sprite id, scale, angle in degrees). The viewer never reads
+ * unused10; by its values it is an offset (x, z) and a scale (x, z). */
+struct CourseAdjModelEntry {
+    const char *res;
+    float scale;
+    int icon;
+    float iconScale;
+    float unused10[4];
+    float iconAngle;
+};
+
 extern "C" {
 #include <dolphin/gx/GXManage.h>
 

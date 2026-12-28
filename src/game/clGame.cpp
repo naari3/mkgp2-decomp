@@ -13,6 +13,7 @@
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
 #include "game/CreditMgr.h"
+#include "game/types/NameDelimiterPair.h"
 extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
  * carries; nothing in this file reads it. */
@@ -4719,7 +4720,16 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 }
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
-#include "game/NameCheck_ScanBanned_private.h"
+
+typedef unsigned short NameCode;
+typedef unsigned char NameBool;
+typedef struct NameCharacterSets {
+    const NameCode *first;
+    int first_count;
+    const NameCode *second;
+    int second_count;
+} NameCharacterSets;
+
 /* .rodata 0x8031866C..0x8031B7C0: the file names of the course tables above,
  * as literals there. */
 /* --- .rodata 0x8031B7C0..0x8032061C (moved from RaceData_8009BEF4) --- */

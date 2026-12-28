@@ -13,7 +13,6 @@
 #include "game/types/VObject.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/clMrrDisp2.h"
-#include "game/ItemPanelDrawPrivate.h"
 #include "game/FlowScene.h"
 #include "game/types/clMrrCaution.h"
 #include "game/MathInline.h"
@@ -22,6 +21,22 @@
 #include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/types/math_fns.h"
+#include "game/KartItem.h"
+
+extern "C" {
+extern const float g_itemPanelFacePartOffsets[12];
+extern const float g_faceIconScaleX,g_faceIconScaleY;
+}
+inline void SetMarkPos(clFaceEffect *m,float px,float py) { m->x=px; m->y=py; }
+inline void DrawPanelMark(clMrrFace *self,unsigned char enabled,float x,float y,float scale) {
+    SetMarkPos(self->mark,x,y);
+    self->mark->scale=scale;
+    self->mark->Update(enabled);
+}
+inline unsigned char PanelSuppressed(KartDriver *k) {
+    if ((k->itemBus->mask & ITEMFX_INVISIBLE)==0) return 0;
+    return 1;
+}
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
 struct clMrrItemEffect {
