@@ -109,6 +109,13 @@ lane 2, 0x801D0000 and up and outside src/game lane 3, marks the fable thread.
 | order tables (data entries; no text or extab order is declared any more, 12-25) | 3 | 3 | 0 | 1 | 0 | 0 | 3 | 0 | 0 | clEzMenu.cpp 3 |
 | fakematch marks (comments) | 37 | 37 | 0 | 29 | 7 | 9 | 17 | 1 | 3 | clCSSceneAccoladeTA.cpp 3, clEzNamCam2.cpp 2, Terrain.c 2, clCSSceneAttract.cpp 2, clEzMenu.cpp 2 |
 
+0x80140000-0x801D0000 on 12-28 (lane 2, `left --area game_mid`): 77 hand
+prototypes, 5 data externs, 2 types defined again, 1 pragma and 7 marks,
+each with a reason (MObj_SetRenderModeFlags, the last without one, is
+declared in DListUtil.h now); the 11 unk members are KartMovement.h's
+(section "unk members left"). Retried on today's main: the natural loops of
+the clFlowChara, clFlowClass and clMRAirShip marks still change the code.
+
 Hand prototypes left at 0x801D0000 and up (lane 3, 12-25 16:20Z: 263, 410
 at 12:00Z; none without a reason outside the fable thread's and lane 2's units): SDK, C library and sysdolphin functions carry a one-line reason
 where they stay (the SDK headers include libc/stdio.h and friends, which need
@@ -399,6 +406,11 @@ Left there, with the reason:
   one object the variables come out packed, so DbgConsole (the start
   of the unit's text, "---- DbgConsole.cpp ----" in the file) was probably
   a TU of its own with an 8-byte .sbss.
+  Checked 12-28 (lane 2): `zero_data_survey.py` no longer lists this range
+  or DbgMenu's .bss PaletteSet gap: miyazakiconsole.cpp was split back out
+  of DbgMenu.cpp and both own their data (780e8469b). Nor
+  CardRegister_Session_Tick's g_cardRegisterWaitRw, which Sci2CardRW.cpp
+  defines since the 21 card reader units were merged (395236a2b).
 - clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): the .bss is the unit's own since 12-24 (lane 2): it is the compiler's 0x1C-byte zero KeyGroup that `std::vector<KeyGroup> groups(5)` copies from (@552, 8-aligned, padded to 0x20), so splits gives clFlowCard .bss 0x806792B8..0x806792D8 and the json's `extern:` rename is gone. The 8 bytes 0x806792B0..0x806792B8 before it stay an auto pad (clFlowEntry.cpp, the unit between clFlow and clFlowCard, has no .bss).
 
 Lane 1, 12-23 evening: g_drawEffectSlots is one 0x39800-byte array (0x200
@@ -531,7 +543,7 @@ headers list them).
 | TextManager (TextRenderer_Draw.cpp) | 9 TexMgr_* setters | done 12-24 (lane 2): SetPos, SetPosZ, SetScale, SetAngle, SetAlign, SetMode, SetTexture, SetTextureW (its format is `const void *`: callers pass SJIS strings and the UTF-16 player name alike) and ApplyAlign are members; 29 units and 8 headers call them. Left on the C names: PCBCheck.c and clFlowKart.cpp (C), csSceneCoinMilage (TextSprite view, see below), clMnYesNoWindow, clCSSceneAttract, ChoicePanelInline.h (fable thread) and anon_8021BC44Types.h (fails to build as members). TexMgr_Apply as a member `Apply()` makes TextRenderer_Draw.cpp emit a weak ResCtrl destructor that the target does not have, so it stays a C function, like TexMgr_Init (the inline constructor calls it with `this`). |
 | clMapAnimManager (MapAnim.cpp) | 6 TaskBucket_* / MapAnim_* | done 12-24 (lane 2): members (LoadCupGroup, LoadGroup, AddInstances, UpdateGroup, DrawGroup, SeekMapAnims); clDNStartDino's `Load(..., const void *)` view is gone, and DinoMotionFile was the same struct as TrackGroup (types/TrackGroup.h) |
 | StrPcb (StrPcbDevice.cpp) | 30 StrPcb_* in an `extern "C"` block | done 12-27 (fable): 30 members; class in types/StrPcb.h |
-| KartDriver (KartItem.cpp 53, RaceVoice.cpp 10, KartVariantBindings, clEnemyFace) | item handlers, voice cues | KartItem.cpp done 12-27 (fable): members; the others open |
+| KartDriver (KartItem.cpp 53, RaceVoice.cpp 10, KartVariantBindings, clEnemyFace) | item handlers, voice cues | KartItem.cpp done 12-27 (fable): members. RaceVoice.cpp checked 12-28 (lane 2): stays free functions. The eight cue functions first return 0 while g_voiceSystemInitDone is clear, then test the kart for null, and write the voice system's g_raceEntryArray, not the kart; KartDistanceAhead / Behind measure one kart from another's root matrix for the voice's cone tests and are declared among the voice functions. KartVariantBindings and clEnemyFace open |
 | clFlowCourse (flow_course.cpp) | CourseSel_SetCourse | done 12-24 (lane 2): member SetCourse (uncalled) |
 | CreditHud (CreditHud.cpp) | CreditHud_Draw | done 12-24 (lane 2): member Draw beside Update; callers call the members |
 | KartInfoPanel, SwitchList | ItemInfoPanel_SetItem, DistanceSwitchList_Update | done 12-24 (lane 2): members (each sits among its class's own methods) |
@@ -558,7 +570,7 @@ Counted before starting, over include/game{,/types}/{PlayerData,*Card*,Item*,Sci
 | `pad` members | 41 (33 after the removals below) | most are alignment tails after a char (`pad1D[3]`); the ones that may hold data: ItemEffectBusPrivate.h pad0C, ItemModelTables.h pad10, ItemSelect.h pad_68 / pad_74, ItemSelectRefillPrivate.h pad00[0xc0], ItemObject.h pad_00[0x20] / pad_080 / pad_0E8. 12-25 (lane 2): ItemSelectView.h and ItemUseVoiceItem.h had no user left (clGameBattle included the first and read nothing from it) and are gone; ItemSelect.h pad_68 / pad_74 are only zeroed by the constructor, so they stay unnamed |
 | literal ids compared with an id field that GameIds.h has constants for (character, cup, item id, game mode) | 20 sites; 10 have a constant (CHARA_COUNT x6, CHARA_MAMETCH, ITEM_DASH_KINOKO, ITEM_BLOCK_L / _M, ITEM_TRIPLE_TERESA) | the others are loop bounds (cup < 8) or flags |
 | literal state / mode / phase comparisons (`!= 0` left out) | 481, plus 2122 `case N:` | per-class state machines; GameIds.h has no enum for them, so a new one only where the meaning of each value is checked |
-| lane 3's list, second half (file names from clG on, 12-25 00:50Z) | 5 cup / character literals named (CourseTables, CourseEnvironment, PathData, RoundResult, clMrrDisp2) | left: clGame.cpp cup >= 17 / chara >= 15 (lane 1's file; 15 is no CHARA_ value), clCGame.cpp course >= 9 (lane 1). Placeholder members in that half: HSD_MObj x23 (SetMObjFlag writes it for the adjust-colour class only, the reader is in sysdolphin), ClStream x68 and TornadoEffect x14 (only cleared; x14 is tested by SpawnHitEffect but nothing sets it), KartPreviewObj unkD8 (written only) |
+| lane 3's list, second half (file names from clG on, 12-25 00:50Z) | 5 cup / character literals named (CourseTables, CourseEnvironment, PathData, RoundResult, clMrrDisp2) | left: clGame.cpp cup >= 17 / chara >= 15 (lane 1's file; 15 is no CHARA_ value), clCGame.cpp course >= 9 (lane 1). Placeholder members in that half: HSD_MObj x23 (SetMObjFlag writes it for the adjust-colour class only, the reader is in sysdolphin), ClStream x68 and TornadoEffect x14 (only cleared; x14 is tested by SpawnHitEffect but nothing sets it), KartPreviewObj unkD8 (written only). 12-28 (lane 2): HSD_MObj x23 is adjustAlpha (the alpha of AdjustColorMObj's TEV constant, ext.color[3] in MObjView; SetMObjFlag is MObj_SetAdjustColorAlpha), ClStream x68 is unused68 |
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
 
@@ -643,6 +655,9 @@ used to force an order.
   810 814 818 just before the function at line 158's 81C, as if the two
   halves of the prompt setup were two functions defined late in the file
   (an inline of the prompt class?). Not found.
+  Done 12-24 (lane 1): own_pool.py gave the unit its pool once the
+  ChoicePanel header read literals and the " " was written as a literal
+  (docs/thread_tips.md, "ChoicePanelInline.h with literals").
 - **CardPrintFlow (.sdata2 0x806DBF80..)**: the run starts with the eight
   name-key page pointers (`g_nameKeys*Ptr`, const pointers with
   initialisers in autodata sdata2_806DBF80.c), which own_pool does not
@@ -656,8 +671,13 @@ used to force an order.
   explained by the merge alone. Done 12-24 13:15Z for the floats: the
   unit owns 0x806DBFA0..0x806DBFC8 (an ordinary helper in front of
   DrawError holds the 1.0).
+  Checked 12-28 (lane 2): the page pointers are CardSetupFlowDraw.cpp's
+  since 12-24 (90c4adb51), CardPrintFlow is part of clRsCard.cpp since
+  12-27, and `own_pool.py --list` lists neither.
 - **MnCardRenew**: the compiled pool is 0x58 bytes against a 0x2C run;
   the extra literals come from inlines whose copies the linker drops.
+  Checked 12-28 (lane 2): it owns its pool now (`own_pool.py --list` does
+  not list it).
 - **CardTaskManager_RenderOverlay strings**: "Device Check" and
   "MK2100-1-NA-MPR0-A36" stand before the nsWakeup checkers' debug
   strings, but MWCC emits literals after every named .rodata object, so
@@ -666,6 +686,9 @@ used to force an order.
   objects (`..._rodata_80312E40`, `..._rodata_80312E9C`) hold three
   strings each that no code reads (dropped code), so they stay data, and
   with them the two strings in front.
+  Checked 12-28 (lane 2): both are literals now
+  (CardTaskManager_RenderOverlay.cpp, beside the per-check lines of the
+  overlay); symbols.txt has no ..._rodata_80312E* object left.
 - **Gotos below 0x80140000 that stay** (readability pass, 12-23; the
   goto form is the one that matches): WarpDashMgr's zone search (a
   `zone = -1; ... break;` loop changes code), CoinSystem_Init's error exit
@@ -705,6 +728,9 @@ used to force an order.
   few (Sci2Card_IsStatus1Zero `int *` vs `Sci2Card *`, ShellPile_Spawn
   TaruState vs ItemWorkCommon, Tween_GetValue, TEXLoadPalette_Retry).
   SpriteGroup_CreateOrInit's was fixed on 12-23.
+  Checked 12-28 (lane 2): proto_mismatch.py lists 12, all the same type
+  spelled two ways (MathLib.h's `float (*)[4]` against the definitions'
+  Mtx / Mtx44, CardSaveData_Parser.h's `unsigned char` against `u8`).
 
 ## Fakematch marks, count by kind (lane 1, 12-23 21:40Z)
 
@@ -830,6 +856,12 @@ What the 35 left are:
 
 Not in the count: auto_ONKARTHIT_block.h still declares CarObject_HandleObstacleHit with
 `struct BiribiriHitInfo *`; the type is ItemObject (owned unit, left as is).
+
+Checked 12-28 (lane 2): `partial_views.py --md` lists 8, each an unrelated
+record that only shares offsets: ESRing, EffectKey, BubbleParticle,
+DKBirdMarker, Debris, WaterItem and Ostrich as above, and ShadowTree.cpp's
+Proxy (a list node over a joint and its saved child and flags; GXChannel
+binds a display object).
 
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
 
