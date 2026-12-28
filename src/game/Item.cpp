@@ -1893,6 +1893,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
     Vec3_Add_DestFirst(out, &kartPos, &d);
 }
 
+/* Empties the registry of items lying on the course. */
 void ItemHitRegistry_Reset(void) {
     int i;
 
@@ -1907,6 +1908,10 @@ void ItemHitRegistry_Reset(void) {
     g_registeredKannsyakuDamaCount = 0;
 }
 
+/* Marks entries whose item is gone (and drops them), and marks the oldest
+ * ones while more than 3 are counted, so that their items go (RemoveEntry
+ * then answers 1). Three tacks or Rally-X shots, or five firecrackers,
+ * count as one. */
 void ItemHitRegistry_PruneStale(void) {
     int i;
 
@@ -1950,35 +1955,37 @@ void ItemHitRegistry_PruneStale(void) {
     }
 }
 
-/* The item kinds that register hits (the registry below looks a kind
- * up here), 0x8032DE00. */
+/* The item kinds that are counted on the course (the registry below looks
+ * a kind up here), 0x8032DE00. What params mean is not known. */
 const ItemKindDef g_itemHitKinds[24] = {
-    { 45, 1, 1, 2, 3, 1 },
-    { 50, 1, 1, 2, 3, -1 },
-    { 51, 1, 1, 2, 3, -1 },
-    { 52, 1, 1, 2, 3, -1 },
-    { 53, 1, 1, 2, 3, -1 },
-    { 54, 1, 1, 2, 3, -1 },
-    { 59, 1, 1, 3, -1, -1 },
-    { 101, 1, 1, -1, -1, -1 },
-    { 102, 1, 1, -1, -1, -1 },
-    { 103, 1, 1, -1, -1, -1 },
-    { 67, 1, 1, 2, 2, -1 },
-    { 68, 1, 1, 2, 2, -1 },
-    { 70, 3, 1, 1, 3, -1 },
-    { 74, 1, 1, 2, 4, -1 },
-    { 76, 1, 1, 2, 2, -1 },
-    { 86, 1, 1, 3, 2, -1 },
-    { 98, 3, 1, 1, -1, -1 },
-    { 105, 5, 1, 1, 2, -1 },
-    { 119, 1, 1, 2, 2, -1 },
-    { 138, 1, 1, 1, 2, -1 },
-    { 144, 1, 1, 1, 2, -1 },
-    { 150, 1, 1, 1, 2, -1 },
-    { 151, 1, 1, 1, 2, -1 },
-    { 43, 1, -1, -1, -1, -1 },
+    { ITEM_HARISENBON, 1, 1, 2, 3, 1 },
+    { ITEM_BANANA, 1, 1, 2, 3, -1 },
+    { ITEM_GOLD_BANANA, 1, 1, 2, 3, -1 },
+    { ITEM_JUMBO_BANANA, 1, 1, 2, 3, -1 },
+    { ITEM_BANANA_HOU_2_HIT, 1, 1, 2, 3, -1 },
+    { ITEM_DOKU_BANANA_HOU_2_HIT, 1, 1, 2, 3, -1 },
+    { ITEM_DOSSUN, 1, 1, 3, -1, -1 },
+    { ITEM_ENRAKU_HIT, 1, 1, -1, -1, -1 },
+    { ITEM_KINOKO_NO_KONA_HIT, 1, 1, -1, -1, -1 },
+    { ITEM_ONARA_HIT, 1, 1, -1, -1, -1 },
+    { ITEM_BLOCK_L, 1, 1, 2, 2, -1 },
+    { ITEM_BLOCK_M, 1, 1, 2, 2, -1 },
+    { ITEM_GABYOU, 3, 1, 1, 3, -1 },
+    { ITEM_NEBANEBA_OIL, 1, 1, 2, 4, -1 },
+    { ITEM_BOM_HEI, 1, 1, 2, 2, -1 },
+    { ITEM_PAKKUN_FLOWER, 1, 1, 3, 2, -1 },
+    { ITEM_RARRY_X_HIT, 3, 1, 1, -1, -1 },
+    { ITEM_KANNSYAKU_DAMA, 5, 1, 1, 2, -1 },
+    { ITEM_NAZO_NO_TAMAGO, 1, 1, 2, 2, -1 },
+    { ITEM_NISE_MARIO_COIN, 1, 1, 1, 2, -1 },
+    { ITEM_BAGUBAGUTI, 1, 1, 1, 2, -1 },
+    { ITEM_NEZUMI_BAKUDAN, 1, 1, 1, 2, -1 },
+    { ITEM_BIKURI_HAKO, 1, 1, 1, 2, -1 },
+    { ITEM_TERESA, 1, -1, -1, -1, -1 },
 };
 
+/* Enters an item of a kind in g_itemHitKinds (1; 0 for other kinds or a
+ * full registry) and counts it. */
 extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
     int i;
     int found;
@@ -2026,6 +2033,9 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
     return 0;
 }
 
+/* 1 when the item has to go: it was marked (its entry is then removed) or
+ * is not entered at all; 0 while it may stay. Gives the count in
+ * outTotal. */
 extern "C" unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
     int i;
     int j;
