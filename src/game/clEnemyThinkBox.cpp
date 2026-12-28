@@ -557,13 +557,13 @@ static float TuningFactor(int kart) {
     cup = g_cupId;
     return GetEnemyParam()->GetKartTuningSpeedFactor(cup, round, kart);
 }
-static inline float StartSpeed(int kart) {
+static float StartSpeed(int kart) {
     return 10.0f * (1000.0f * TuningFactor(kart));
 }
 extern "C"{
 #include "game/Rand.h"
 }
-static inline int *ItemList(int kart) {
+static int *ItemList(int kart) {
     int mode;
     int *items;
     int round;
@@ -601,7 +601,7 @@ void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 
 extern "C" {
 #include "MSL_C/arith.h"
-static inline void SetInitialSpeed(int kart) {
+static void SetInitialSpeed(int kart) {
     clEnemyThink *ctrl = g_enemyThinks[kart];
     int cup = g_cupId;
     int round = g_roundIndex;
