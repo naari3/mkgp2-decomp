@@ -165,4 +165,11 @@ enum ItemDroppedSubStep {
     ITEM_DROPPED_SETTLED = 2
 };
 
+/* The sub steps of a thrown item that plays its start animation before it
+ * runs at its target (falling off or the time-out end it only then). */
+enum ItemChaseSubStep {
+    ITEM_CHASE_WIND_UP = 1,
+    ITEM_CHASE_RUN = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */
