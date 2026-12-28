@@ -31,6 +31,13 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
+/* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
+ * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
+ * smoke and flies with a fire trail, steering by Item_HomingScanAndSteer
+ * (Item_HigeMissile_Homing), for 300 frames at the height it started at
+ * over the ground. A kart, an item or a wall makes it burst in smoke
+ * (Item_Explode); pushed it circles the pusher; when its time is up, or
+ * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
