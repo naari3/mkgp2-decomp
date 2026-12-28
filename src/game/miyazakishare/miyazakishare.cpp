@@ -1898,6 +1898,27 @@ void Curve_QuadBezier(Vec *p0, Vec *p1, Vec *p2, Vec *out, float t) {
     out->z = p0->z * uu + p1->z * b1 + p2->z * tt;
 }
 
+/* GX state shared by the point, line and quad: one plain colour, blended,
+ * drawn over everything when zalways is set. */
+static void DebugDraw_Begin(GXColor color, unsigned char zalways) {
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanMatColor(GX_COLOR0A0, color);
+    GXSetNumTexGens(0);
+    GXSetNumTevStages(1);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    if (zalways) {
+        GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
+    } else {
+        GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    }
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+}
+
 void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
                      unsigned char zalways) {
     struct HSD_CObj *cobj;
@@ -1907,22 +1928,7 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     }
     {
         GXColor color = { r, g, b, a };
-        GXClearVtxDesc();
-        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-        GXSetNumChans(1);
-        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetChanMatColor(GX_COLOR0A0, color);
-        GXSetNumTexGens(0);
-        GXSetNumTevStages(1);
-        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-        if (zalways) {
-            GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
-        } else {
-            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
-        }
-        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+        DebugDraw_Begin(color, zalways);
         cobj = HSD_CObjGetCurrent();
         if (cobj == 0) {
             return;
@@ -1944,22 +1950,7 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     }
     {
         GXColor color = { r, g, b, a };
-        GXClearVtxDesc();
-        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-        GXSetNumChans(1);
-        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetChanMatColor(GX_COLOR0A0, color);
-        GXSetNumTexGens(0);
-        GXSetNumTevStages(1);
-        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-        if (zalways) {
-            GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
-        } else {
-            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
-        }
-        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+        DebugDraw_Begin(color, zalways);
         cobj = HSD_CObjGetCurrent();
         if (cobj == 0) {
             return;
@@ -1982,22 +1973,7 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     }
     {
         GXColor color = { r, g, b, a };
-        GXClearVtxDesc();
-        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
-        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-        GXSetNumChans(1);
-        GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
-        GXSetChanMatColor(GX_COLOR0A0, color);
-        GXSetNumTexGens(0);
-        GXSetNumTevStages(1);
-        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
-        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
-        if (zalways) {
-            GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
-        } else {
-            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
-        }
-        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+        DebugDraw_Begin(color, zalways);
         cobj = HSD_CObjGetCurrent();
         if (cobj == 0) {
             return;

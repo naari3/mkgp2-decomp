@@ -1147,6 +1147,14 @@ OSTime g_raceEventRepeatTime;
 OSTime g_goalFanfarePhaseTime;
 OSTime g_goalCloseCallTime;
 
+/* Puts one line at the end of the queue; the caller has checked for room. */
+static void VoiceQueue_Append(short id, short priority, unsigned char samePriorityOnly) {
+    g_voiceQueue[g_voiceQueueHead].id = id;
+    g_voiceQueue[g_voiceQueueHead].priority = priority;
+    g_voiceQueue[g_voiceQueueHead].samePriorityOnly = samePriorityOnly;
+    g_voiceQueueHead++;
+}
+
 /* ---- the unit's functions ---- */
 #include "game/voice/RaceVoice.h"
 /* The rest, which no other file calls; some are called above their
@@ -2285,17 +2293,7 @@ int VoiceClip_WrapId(int id) {
 }
 
 VoiceClip *VoiceClip_Get(int id) {
-    if (id < 0) {
-        do {
-            id += 0x282;
-        } while (id < 0);
-    }
-    if (id >= 0x282) {
-        do {
-            id -= 0x282;
-        } while (id >= 0x282);
-    }
-    return &g_voiceClipTable[id];
+    return &g_voiceClipTable[VoiceClip_WrapId(id)];
 }
 
 void RaceVoice_LiveTestButton(void) {}
@@ -2852,15 +2850,9 @@ unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriori
     }
     if (flush && g_voiceQueueHead == 0 && g_countdownVoiceId >= 0x36 && g_countdownVoiceId <= 0xB7 &&
         id >= 0x36 && id <= 0xB7) {
-        g_voiceQueue[g_voiceQueueHead].id = 0x1CD;
-        g_voiceQueue[g_voiceQueueHead].priority = priority;
-        g_voiceQueue[g_voiceQueueHead].samePriorityOnly = samePriorityOnly;
-        g_voiceQueueHead++;
+        VoiceQueue_Append(0x1CD, priority, samePriorityOnly);
     }
-    g_voiceQueue[g_voiceQueueHead].id = id;
-    g_voiceQueue[g_voiceQueueHead].priority = priority;
-    g_voiceQueue[g_voiceQueueHead].samePriorityOnly = samePriorityOnly;
-    g_voiceQueueHead++;
+    VoiceQueue_Append(id, priority, samePriorityOnly);
     return 1;
 }
 
