@@ -119,7 +119,7 @@ DigitPanel::DigitPanel(int layer_)
     ctrl.x = 0.0f;
     ctrl.y = 0.0f;
     ctrl.z = 1.0f;
-    ctrl.resId = 0xB53;
+    ctrl.resId = RES_CP_REC_DIGIT_0;
     for (int i = 0; i < 10; i++) {
         sprites[i] = ctrl.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(sprites[i], 0);
@@ -205,18 +205,18 @@ void DigitPanel::Update() {
         float size = scale;
         if (style == 2) {
             if (map.digits[i] >= 0) {
-                resource = RecTime_GetDigit(map.digits[i], number) + 0xBE5;
+                resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_TA_DIGIT_0;
             } else {
-                resource = 0xBEF;
+                resource = RES_CP_REC_TA_SEPARATOR;
             }
             if (i >= 5) {
                 size *= 0.7f;
             }
         } else {
             if (map.digits[i] >= 0) {
-                resource = RecTime_GetDigit(map.digits[i], number) + 0xB53;
+                resource = RecTime_GetDigit(map.digits[i], number) + RES_CP_REC_DIGIT_0;
             } else {
-                resource = 0xB5D;
+                resource = RES_CP_REC_SEPARATOR;
             }
         }
         float value = tweens[i].Value();
@@ -241,35 +241,35 @@ inline void DigitPanel::CopyPosition(const DigitPosition &src) {
 clRecDisp::clRecDisp(int mode_, int layer_)
     : layer(layer_), state(STATE_WAIT), gameMode(mode_), offset(220.0f), scale(1.0f), slide(new clFloatCounter),
       lastLap(0), lapTimes(5), totalPanel(0) {
-    PreloadResource(0xB53);
-    PreloadResource(0xBD3);
+    PreloadResource(RES_CP_REC_DIGIT_0);
+    PreloadResource(RES_CP_REC_PANEL);
     if (g_gameMode == GAMEMODE_TA) {
-        PreloadResource(0xBE5);
-        PreloadResource(0xBF1);
+        PreloadResource(RES_CP_REC_TA_DIGIT_0);
+        PreloadResource(RES_CP_REC_TA_PANEL);
     }
     {
         ResCtrl a;
-        a.resId = 0xBD3;
+        a.resId = RES_CP_REC_PANEL;
         sprites[2] = a.CreateHandle(layer);
     }
     {
         ResCtrl b;
         if (g_gameMode == GAMEMODE_TA) {
-            b.resId = 0xBF1;
+            b.resId = RES_CP_REC_TA_PANEL;
             sprites[3] = b.CreateHandle(layer);
         } else {
-            b.resId = 0xBD3;
+            b.resId = RES_CP_REC_PANEL;
             sprites[3] = b.CreateHandle(layer);
         }
     }
     {
         ResCtrl c;
-        c.resId = 0xB52;
+        c.resId = RES_CP_REC_LAP_TIME;
         sprites[0] = c.CreateHandle(layer);
     }
     {
         ResCtrl d;
-        d.resId = g_gameMode == GAMEMODE_TA ? 0xBF0 : 0xB51;
+        d.resId = g_gameMode == GAMEMODE_TA ? RES_CP_REC_TA_TOTAL_TIME : RES_CP_REC_TOTAL_TIME;
         sprites[1] = d.CreateHandle(layer);
     }
     for (int i = 0; i < 4; i++) {

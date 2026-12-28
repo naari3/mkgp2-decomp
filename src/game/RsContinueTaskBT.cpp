@@ -68,7 +68,7 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.Show(320.0f, 240.0f, 1.0f);
     labels[0].resId = RES_VS_WAIT_BAR;
     labels[0].Show(320.0f, 240.0f, 1.0f);
-    labels[1].resId = 0x1B13;
+    labels[1].resId = RES_VS_WAIT_TEXT;
     labels[1].Show(320.0f, 232.0f, 1.0f);
     main.SetColor(0);
     labels[0].SetColor(0xFFFFFF00);

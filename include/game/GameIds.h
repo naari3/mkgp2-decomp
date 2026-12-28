@@ -258,6 +258,19 @@ enum GameSprite {
     RES_CP_LAP_1 = 0xB3C,     /* the current lap's digits 1..9 follow LAP: RES_CP_LAP + lap */
     RES_CP_LAP_TOTAL_0 = 0xB44, /* the lap count's digits: RES_CP_LAP_TOTAL_0 + laps */
     RES_CP_COINS = 0xB73,
+    RES_CP_COIN_DIGIT_0 = 0xB69,   /* the yellow coin count digits 0..9 */
+    RES_CP_COIN_PANEL = 0xBD4,     /* tpl2_cp_002.tpl: the versus coin panel */
+    RES_CP_COIN_PANEL_END = 0xBD5,
+    /* clRecDisp's lap time panel; the TA_ ones are time trial's. */
+    RES_CP_REC_TOTAL_TIME = 0xB51,
+    RES_CP_REC_LAP_TIME = 0xB52,
+    RES_CP_REC_DIGIT_0 = 0xB53,    /* digits 0..9 */
+    RES_CP_REC_SEPARATOR = 0xB5D,  /* the minute / second marks */
+    RES_CP_REC_PANEL = 0xBD3,
+    RES_CP_REC_TA_DIGIT_0 = 0xBE5,
+    RES_CP_REC_TA_SEPARATOR = 0xBEF,
+    RES_CP_REC_TA_TOTAL_TIME = 0xBF0,
+    RES_CP_REC_TA_PANEL = 0xBF1,
     RES_CP_COIN_ICON = 0xB74,
     RES_CP_DEMO_PRIZE = 0xBFF,
     /* tpl2_cp_namCAM01.tpl: frames and marks around the players' faces. */
@@ -421,6 +434,7 @@ enum FlowSprite {
     RES_VS_ID_ICON_1 = 0x1EC5, /* .. 3 = 0x1EC8: the cabinet numbers 1 .. 4 */
     RES_VS_ID_ICON_GLOW = 0x1EC9,
     RES_VS_WAIT_BAR = 0x1B12,
+    RES_VS_WAIT_TEXT = 0x1B13, /* "・・・他のプレイヤーを待っています・・・" */
     RES_VS_WAIT_BAR_GLOW = 0x1B14,
     RES_RING_GLOW = 0x1DEC, /* tpl2_sp_ef_ring_add.tpl */
     RES_CREDITS = 0x1D62, /* "CREDIT(S)  /" */

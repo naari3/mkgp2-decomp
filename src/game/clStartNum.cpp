@@ -49,7 +49,7 @@ extern "C" void clStartGo_Load(void) { PreloadResource(RES_START_GO); }
 
 extern "C" void clStartGo_Unload(void) {
     ReleaseResource(RES_START_GO);
-    ReleaseResource(RES_GOAL_A);
+    ReleaseResource(RES_START_GO_GLOW);
 }
 
 void clStartGo::Update() {
