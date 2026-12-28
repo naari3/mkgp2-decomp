@@ -1,4 +1,7 @@
-/* clNormal3D and BananaField are C++ classes: declare them before the C part names them. */
+/* BananaField (0x80196AA0..0x80197130): the bananas laid on the course in
+ * the reverse and WC challenges (it_a_01_banana.dat at each point of the
+ * course's spawn table): drawing, the kart collision that knocks one away,
+ * and the constructor. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapobject/mapobject.h"
 #include "game/GameIds.h"
