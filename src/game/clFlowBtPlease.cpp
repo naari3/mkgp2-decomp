@@ -334,7 +334,6 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     UpdateRankingTransform(this);
 }
 
-static int WaitSync(clFlowBtPlease *self);
 
 /* The versus "please wait" screen: course backdrop and title, mirror mark for
  * reverse rounds, and a name plate with the driver for every linked cabinet
@@ -447,9 +446,9 @@ int clFlowBtPlease::Update() {
         if (delay-- > 0) {
             return -1;
         }
-        return WaitSync(this);
+        return WaitSync();
     } else {
-        return WaitSync(this);
+        return WaitSync();
     }
 }
 
@@ -459,18 +458,18 @@ int clFlowBtPlease::Update() {
  * it was an ordinary function behind Update: -inline deferred compiles the
  * file from the bottom up, automatic inlining expands it twice and the
  * linker drops its own copy. The name is ours. */
-static int WaitSync(clFlowBtPlease *self) {
+int clFlowBtPlease::WaitSync() {
     SetSyncTarget(FLOW_BT_PLEASE + 1); /* the wait after this step's own one */
-    ++self->timer;
-    if (IsSyncReached() && self->phase == clFlowBtPlease::PHASE_WAIT_SYNC) {
-        self->phase = clFlowBtPlease::PHASE_FADE_OUT;
-        self->timer = 0;
+    ++timer;
+    if (IsSyncReached() && phase == clFlowBtPlease::PHASE_WAIT_SYNC) {
+        phase = clFlowBtPlease::PHASE_FADE_OUT;
+        timer = 0;
         nsMenuUtil::clMenuNode *fade = new nsMenuUtil::clFilterNode;
         RankingStartFade(fade);
-        self->list.push_back(fade);
+        list.push_back(fade);
     }
-    if (self->phase == clFlowBtPlease::PHASE_FADE_OUT) {
-        if ((float)self->timer > 30.0f) {
+    if (phase == clFlowBtPlease::PHASE_FADE_OUT) {
+        if ((float)timer > 30.0f) {
             FlowCoinDisplay_Show(-1);
             SetTimerModeEnabled(1);
             SyncSlot_ApplyCourseChoice();
@@ -478,10 +477,10 @@ static int WaitSync(clFlowBtPlease *self) {
             g_autoAccelerate = 0;
             g_raceTimerOn = 1;
             g_playerData.lastCharacter = g_characterId;
-            self->state = FLOW_FINISHED;
+            state = FLOW_FINISHED;
         }
     }
-    return self->state;
+    return state;
 }
 
 static inline void DrawNodes(RankingFlowIter it, RankingFlowIter end) {

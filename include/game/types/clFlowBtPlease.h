@@ -31,6 +31,8 @@ public:
         PHASE_FADE_OUT = 1    /* the fade, then FLOW_FINISHED after 30 frames */
     };
     unsigned char phase;
+
+    int WaitSync();
 };
 
 #endif

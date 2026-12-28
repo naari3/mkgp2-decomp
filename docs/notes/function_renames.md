@@ -5485,3 +5485,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `Record_WaitExit` -> `clCSResultChallenge::WaitRecordExit` (?, clCSResultChallenge.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `Record_SpawnSpark` -> `clCSResultChallenge::SpawnRecordSpark` (?, clCSResultChallenge.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `WaitSync` -> `clFlowBtPlease::WaitSync` (?, clFlowBtPlease.cpp): member instead of a free function taking the object.
