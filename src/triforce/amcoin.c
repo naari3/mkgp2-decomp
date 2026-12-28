@@ -16,6 +16,11 @@ const CoinTableEntry CoinTable[11] = {
 };
 
 
+/* The credit text of slot ("3 ", "1/2", "3 1/2"): credits, then coins
+ * toward the next credit when a credit costs more than one coin. NULL on
+ * free play; one shared slot unless the slots are separate. Builds the text
+ * with sprintf(StrBuf, "%s...", StrBuf), which reads and writes the same
+ * buffer (undefined in C; it works with this library). */
 char* AmCoin_GetCreditString(u32 slot) {
     CoinState* st = &Coin;
     OSSemaphore* sem = &st->sem;
@@ -43,6 +48,8 @@ char* AmCoin_GetCreditString(u32 slot) {
     return ret;
 }
 
+/* Queues a coin event for acLib (16 entries). Returns TRUE when the queue is
+ * full and the event is dropped. */
 BOOL AmCoin_PushEvent(u32 type, u32 chute, u32 index, u32 value) {
     OSSemaphore* sem = &Coin.sem;
     EventQueue* q = &Coin.event;
@@ -67,6 +74,7 @@ BOOL AmCoin_PushEvent(u32 type, u32 chute, u32 index, u32 value) {
     return full;
 }
 
+/* The oldest coin event (copied to Event), or NULL. */
 CoinEvent* AmCoin_PopEvent(void) {
     OSSemaphore* sem = &Coin.sem;
     EventQueue* q = &Coin.event;
@@ -86,6 +94,8 @@ CoinEvent* AmCoin_PopEvent(void) {
 
 unsigned long AmCoin_CanStart(unsigned long slot, unsigned long game);
 
+/* Takes the start cost of game from slot when AmCoin_CanStart allows it
+ * (nothing on free play) and clears the bonus coins. TRUE if started. */
 BOOL AmCoin_StartGame(u32 slot, u32 game) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem;
@@ -109,6 +119,8 @@ BOOL AmCoin_StartGame(u32 slot, u32 game) {
     return FALSE;
 }
 
+/* 2 when slot has enough credits for game (or free play), 1 when it has
+ * some credit or coins but not enough, 0 when empty or out of range. */
 u32 AmCoin_CanStart(u32 slot, u32 game) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem = &Coin.sem;
@@ -162,6 +174,10 @@ static inline u32 AddService(CoinConfig* cfg, u32 slot, u32 n) {
     return prev;
 }
 
+/* Adds n service credits to slot, up to serviceMax services and creditMax
+ * credits. With separate slots and a shared service count, every slot gets
+ * them and slot 0 keeps the count. Returns the credits added and queues
+ * status 2 if any. */
 u32 AmCoin_AddService(u32 slot, u32 n) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem = &Coin.sem;
@@ -203,6 +219,10 @@ u32 AmCoin_AddService(u32 slot, u32 n) {
     return added;
 }
 
+/* Turns coins into credits: every bonusDiv coins add one bonus coin, every
+ * coinsPerCredit coins one credit, capped at creditMax (the leftover coins
+ * are dropped at the cap). Resets the service count. Queues status 2 for a
+ * new credit or 1 for coins only, and returns the credits added. */
 s32 AmCoin_InsertCoins(u32 slot, u32 coins) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem;
@@ -256,6 +276,9 @@ s32 AmCoin_InsertCoins(u32 slot, u32 coins) {
     return added;
 }
 
+/* The player slot that input index of chute pays into, by the chute's mode
+ * (one slot, or one per input from a base); 0 when the slots are shared or
+ * the result is out of range. */
 u32 AmCoin_ChuteToSlot(u32 chute, u32 index) {
     CoinState* st = &Coin;
     OSSemaphore* sem = &st->sem;
@@ -325,6 +348,13 @@ static inline void AddCoinStats(u32 buttons, u32 idx, s32 coins, s32 credits) {
     }
 }
 
+/* Once a frame per chute. Chutes 1 and up read the board's coin counters
+ * (12-bit, up to 4) and credit the difference; when a counter reaches a
+ * multiple of 0x1000, event 1 has acLib take that off the board's counter. Chute 0 takes coin switch
+ * pulses (bits 0-3 of buttons, on release) and sends them out again as
+ * coin meter pulses, one every 13 frames (event 2). On every chute a
+ * service switch (bits 4-7) held 7 frames gives one service credit. Bit 31
+ * of buttons keeps the coins out of the bookkeeping stats. */
 s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
     u32 idx;
     s32 added;
