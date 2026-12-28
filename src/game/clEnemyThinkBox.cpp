@@ -399,7 +399,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
         }
     }
 }
-static inline void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPairRecord *&record) {
+static void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPairRecord *&record) {
     for (; index < 8; ++index) {
         record = &g_aiPairRecords[index];
         if (record && record->driver && record->driver->rank == rank) {
@@ -409,7 +409,7 @@ static inline void FrameFindRank(int &index, int rank, KartDriver *&driver, AIPa
     }
 }
 /* Both karts' progress as waypoint + (total laps - lap) * waypoints per lap. */
-static inline void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *rival,
+static void FrameRaceProgress(KartDriver *player, int waypoint, KartDriver *rival,
     AIPairRecord *record, int &playerProgress, int &rivalProgress) {
     int count = g_pathSystem->cursor.GetTotalCount();
     int playerLap = player->lap;
@@ -550,7 +550,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
     }
 }
 
-static inline float TuningFactor(int kart) {
+static float TuningFactor(int kart) {
     int cup;
     int round;
     round = g_roundIndex;
