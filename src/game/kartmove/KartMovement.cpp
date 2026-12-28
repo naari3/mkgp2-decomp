@@ -81,7 +81,6 @@ typedef unsigned char u8;
 /* ---- KartMovement::SetMatrix ---- */
 } /* extern "C" */
 
-static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
@@ -201,9 +200,9 @@ static float Dot(const Vec *const a, const Vec *const b) {
     return z + (x + y);
 }
 
-inline void KartMovement::ApplyDisplacement(Vec &displacement, float scale) {
+inline void KartMovement::ApplyDisplacement(Vec3c &displacement, float scale) {
     prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
-    Scale(displacement, scale);
+    displacement.Scale(scale);
     posXYZ.Add(displacement);
 }
 
