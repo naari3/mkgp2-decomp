@@ -341,9 +341,6 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec
     }
 }
 
-/* The height reported when there is no ground. */
-static const float kNoGround = -1e+05f;
-
 /* Read through this, x is loaded after the no-ground height and before its
  * store, as in the image. */
 static float GetX(const Vec &v) { return v.x; }
@@ -426,7 +423,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(const Vec *pos, 
         return 0;
     }
     x = GetX(*pos);
-    *outHeight = kNoGround;
+    *outHeight = -1e+05f; /* no ground */
     grid = g_collisionData.grid;
     col = (x + grid->offsetX) / grid->cellWidth;
     row = (pos->z + grid->offsetZ) / grid->cellDepth;
