@@ -6,39 +6,39 @@
 #include "game/types/SpeedCurve.h"
 
 extern "C" {
-inline void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
-    float throttle = s->throttle;
-    if (throttle <= s->speedTable[s->speedClass].coastLimit && s->brake <= 0.0f) {
-        s->capped = 0;
+inline void SpeedCurve::UpdateSpeedCap(float v) {
+    float throttle = this->throttle;
+    if (throttle <= speedTable[speedClass].coastLimit && this->brake <= 0.0f) {
+        capped = 0;
         if (v <= 0.0) {
-            s->driveSpeed = 0.0f;
-            s->progress = 0.0f;
+            driveSpeed = 0.0f;
+            progress = 0.0f;
         } else {
-            s->driveSpeed = v / 3.6f - s->speedTable[s->speedClass].coastOffset;
-            if (s->driveSpeed < 0.0f) s->driveSpeed = 0.0f;
-            s->progress = s->LookupFromSpeed(s->driveSpeed);
+            driveSpeed = v / 3.6f - speedTable[speedClass].coastOffset;
+            if (driveSpeed < 0.0f) driveSpeed = 0.0f;
+            progress = LookupFromSpeed(driveSpeed);
         }
     } else {
         float target;
         float a;
         float maxSpeed;
-        float brake = s->brake;
-        s->capped = 1;
-        a = s->accelScale * s->speedTable[s->speedClass].accel;
-        maxSpeed = s->speedTable[s->speedClass].maxProgress;
+        float brake = this->brake;
+        capped = 1;
+        a = accelScale * speedTable[speedClass].accel;
+        maxSpeed = speedTable[speedClass].maxProgress;
         target = throttle * maxSpeed;
         brake *= a;
-        s->progress = s->progress - brake;
-        if (s->progress < 0.0f) s->progress = 0.0f;
-        if (s->progress > target) {
-            s->progress -= a;
-            if (s->progress < target) s->progress = target;
-        } else if (s->progress < target) {
-            s->progress += a;
-            if (s->progress > target) s->progress = target;
+        progress = progress - brake;
+        if (progress < 0.0f) progress = 0.0f;
+        if (progress > target) {
+            progress -= a;
+            if (progress < target) progress = target;
+        } else if (progress < target) {
+            progress += a;
+            if (progress > target) progress = target;
         }
-        if (s->progress > maxSpeed) s->progress = maxSpeed;
-        s->driveSpeed = s->LookupFromProgress(s->progress);
+        if (progress > maxSpeed) progress = maxSpeed;
+        driveSpeed = LookupFromProgress(progress);
     }
 }
 

@@ -22,6 +22,8 @@ struct SpeedCurve {
     float LookupFromProgress(float t);
 
     float LookupFromSpeed(float t);
+
+    void UpdateSpeedCap(float v);
 };
 
 #endif /* GAME_TYPES_SPEEDCURVE_H */

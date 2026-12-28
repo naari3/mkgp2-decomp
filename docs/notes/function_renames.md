@@ -5381,3 +5381,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `SpeedCurve_LookupFromProgress` -> `SpeedCurve::LookupFromProgress` (0x8019F114, SpeedCurve.h): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `SpeedCurve_LookupFromSpeed` -> `SpeedCurve::LookupFromSpeed` (0x8019F154, SpeedCurve.h): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `SpeedCurve_UpdateSpeedCap` -> `SpeedCurve::UpdateSpeedCap` (0x8019EF90, SpeedCurve.h): member instead of a free function taking the object.
