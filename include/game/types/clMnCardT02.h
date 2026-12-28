@@ -9,7 +9,7 @@ struct clMnCardT02 : clMnCardT0Interface {
         STATE_CLOSED = -1,    /* finished, or given up on a link / device error */
         STATE_INTRO,
         STATE_INTRO_WAIT,
-        STATE_RECEIPT_NOTICE, /* the receipt test is on: say so and eject */
+        STATE_NO_NEW_CARD, /* the dispenser has no new card: say so and eject */
         STATE_OPEN_CHOICE,
         STATE_START,
         STATE_MAIN,           /* the yes / no choice (Select) */

@@ -285,14 +285,14 @@ void clMnCardT02::Update() {
                 MsgPopup_Open(POPUP_NO_NEW_CARDS);
                 fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 waitTimer = 180;
-                this->state = STATE_RECEIPT_NOTICE;
+                this->state = STATE_NO_NEW_CARD;
             } else {
                 MsgPopup_Close();
                 this->state = STATE_OPEN_CHOICE;
             }
         }
         break;
-    case STATE_RECEIPT_NOTICE:
+    case STATE_NO_NEW_CARD:
         if (input->IsPressed(g_mnProceedButtons[0])) {
             ButtonLamp_SetMode(LAMP_OFF);
         } else {

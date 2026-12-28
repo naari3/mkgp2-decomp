@@ -351,7 +351,7 @@ void clMnCardRenew::Update() {
                     this->text->SetLayout(FLOWMSG_NO_NEW_CARDS);
                     this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
                     this->delay = 180;
-                    this->state = STATE_RECEIPT_NOTICE;
+                    this->state = STATE_NO_NEW_CARD;
                 } else {
                     this->text->Close();
                     this->state = STATE_OPEN_CHOICE;
@@ -359,7 +359,7 @@ void clMnCardRenew::Update() {
             }
         }
         break;
-    case STATE_RECEIPT_NOTICE:
+    case STATE_NO_NEW_CARD:
         if (this->text->state == FlowPanel::STATE_CLOSED) {
             if (pressed) {
                 clButtonLamp::GetInstance()->SetLamp0(0);

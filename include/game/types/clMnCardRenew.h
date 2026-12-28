@@ -10,7 +10,7 @@ struct clMnCardRenew : clMnCardT0Interface {
     enum State {
         STATE_INTRO,          /* the renew (or rewrite) explanation */
         STATE_INTRO_WAIT,
-        STATE_RECEIPT_NOTICE, /* the receipt test is on: say so and eject */
+        STATE_NO_NEW_CARD, /* the dispenser has no new card: say so and eject */
         STATE_OPEN_CHOICE,
         STATE_START,          /* SCN_START */
         STATE_MAIN,           /* SCN_MAIN: the yes / no choice */
@@ -37,7 +37,7 @@ struct clMnCardRenew : clMnCardT0Interface {
     };
     int resumeState;            /* 0x28: where ChooseYes / ChooseNo go back to */
     int mode;                   /* 0x2C: 1 = the card was not saved (eject after "no") */
-    int delay;                  /* 0x30: frames STATE_RECEIPT_NOTICE holds its text */
+    int delay;                  /* 0x30: frames STATE_NO_NEW_CARD holds its text */
     int coins;                  /* 0x34: the coin count last seen; a change restarts the timer */
     unsigned char first;        /* 0x38: 1 until the coin prompt has restarted the timer once */
     int slot;                   /* 0x3C: CREDIT_SLOT_CARD_RENEW or _CARD_REWRITE */
