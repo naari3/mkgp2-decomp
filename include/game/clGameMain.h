@@ -23,7 +23,7 @@ extern int g_carPathIds[];
 struct Waypoint *CourseData_GetDefaultPathKey_Safe();
 BuiltinLightDesc *GetCourseLightDesc();
 void RaceScene_ClearPlayerSlotPointers();
-KartDriver *CarObjects_FindBySlot(int type, int *outIndex);
+KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId);
 struct clJobRunner *GameMode_DispatchSceneInit();
 class clCarObject *GetPlayerCarBySlot(int slot);
 
