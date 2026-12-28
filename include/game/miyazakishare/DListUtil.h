@@ -54,6 +54,10 @@ unsigned char DObj_GetBoundingSphere(struct HSD_JObj *j, struct HSD_DObj *d, str
  * triangles of pobj's display list (fans, lines and points add nothing); 0
  * without a pobj or a vertex layout it can read. */
 unsigned int DList_CountFaces(struct HSD_PObj *pobj);
+/* The six sides of a box: fills out[0..5] with pobj's quads in world space
+ * (each GX_QUADS quad, or each pair of triangles of a strip) and returns 1
+ * once it has six, 0 if the list holds fewer (clShadowManager's
+ * BuildFromArchive then tries the same pobj again, forever). */
 unsigned char DList_GetPObjWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuad *out);
 /* Up to capacity quads of pobj's display list in world space (through jobj's
  * matrix): each GX_QUADS quad, and each run of four vertices of a triangle
