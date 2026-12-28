@@ -47,8 +47,8 @@ public:
     AIOwn<ItemEffectTable> effectTable;            /* 0x4c */
     AIOwn<ItemSecondaryLane> secondary;            /* 0x50 */
     AIOwn<clWarpAutoRun> autoRun;             /* 0x54 */
-    CollisionObject *probe58;                  /* 0x58 */
-    CollisionObject *probe5c;                  /* 0x5c */
+    CollisionObject *probe58;                  /* 0x58: made and deleted with the kart; nothing else uses it */
+    CollisionObject *probe5c;                  /* 0x5c: the same */
     float worldMatrix[12];                   /* 0x60 */
     Vec3c position;                     /* 0x90 */
     float steerInput, accelInput, brakeInput;                /* 0x9c */
@@ -124,7 +124,7 @@ public:
     void EndDrift();
     int HandleObstacleHit(ItemObject *evt);
     void GetVelocity(Vec *out);
-    clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
+    clCarObject(int slot, int character, float x, float y, float z, int ccClass, int kartType, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
      * generated in this unit). The declaration order also gives the order of

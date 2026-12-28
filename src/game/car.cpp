@@ -1273,19 +1273,19 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
                                   this->movement->orientation.m[2][1], this->movement->orientation.m[2][2]);
     }
 }
-clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18, int a1c,
+clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc, int type,
                          unsigned char player, int pathId, unsigned char camArg, unsigned char flag) :
-    clItemBoxResponder(&position.x), clHitReaction(), kartSlot(slot), character(chara), ccClass(a18),
-    kartType(a1c), isPlayer(player), keepWheelState(flag),
+    clItemBoxResponder(&position.x), clHitReaction(), kartSlot(slot), character(chara), ccClass(cc),
+    kartType(type), isPlayer(player), keepWheelState(flag),
     audio(new("car.cpp", 0x180)
               KartAudioChannel(character, player, player, GetKartStartSlot(kartSlot), worldMatrix)),
     movement(new("car.cpp", 0x181) KartMovement(
         kartSlot, GetKartParamBlock(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
     driver(new("car.cpp", 0x182)
-               KartDriver(kartSlot, character, worldMatrix, GetKartStartSlot(kartSlot), 0, a1c)),
+               KartDriver(kartSlot, character, worldMatrix, GetKartStartSlot(kartSlot), 0, type)),
     input(new("car.cpp", 0x183) InputCmd(0x3c)),
     tornado(new("car.cpp", 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character, isPlayer, y)),
-    camera(new("car.cpp", 0x185) clPlayCamera(character, a1c, GetKartStartSlot(kartSlot), movement.get(),
+    camera(new("car.cpp", 0x185) clPlayCamera(character, type, GetKartStartSlot(kartSlot), movement.get(),
                                               player, camArg, 0, z)),
     fade(new("car.cpp", 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
     stateBlock(new("car.cpp", 0x187) ItemStateBlock(this)),
