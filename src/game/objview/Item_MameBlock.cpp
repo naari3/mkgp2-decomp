@@ -21,16 +21,11 @@ Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
 struct KartDriver;
 #include "game/KartItem.h"
-/* Item.h functions; Item.h is not included because it declares
- * FindNearestDriverWithinConeAndRadius by pointer (see below) */
 #include "game/Item.h"
-/* Item.h functions, see the note at the top */
 #include "game/ItemAlias.h"
-/* Item.h */
 #include "game/DrawEffectItemFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
-/* Item.h */
 
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
