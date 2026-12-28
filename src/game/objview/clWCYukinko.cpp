@@ -27,7 +27,7 @@ struct YukinkoParticle {
     float scale, growth, alpha;
     Vec velocity, pos, xAxis, yAxis, zAxis;
 };
-struct Obj987Position { Vec pos; float yaw; };
+struct YukinkoPlacement { Vec pos; float yaw; };
 #include "game/types/clWCYukinko.h"
 typedef clWCYukinko Owner;
 extern "C" {
@@ -38,25 +38,23 @@ extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
-/* An SDK or C library function that no game header declares. */
 }
-// Original shared pool: short/long placements, origin, type names and resources.
-static const Obj987Position sShortPositions[2] = {
+/* Where each snow spirit stands and which way it faces. */
+static const YukinkoPlacement sShortPositions[2] = {
     {{973.456787109375f, 447.79998779296875f, -2931.159912109375f}, -0.5060005784034729f},
     {{1366.4639892578125f, 447.79998779296875f, -2712.1298828125f}, -0.5060005784034729f},
 };
-static const Obj987Position sLongPositions[4] = {
+static const YukinkoPlacement sLongPositions[4] = {
     {{928.9713134765625f, 463.651611328125f, -2973.179931640625f}, -0.5152333974838257f},
     {{2680.0f, 295.0f, -3675.0f}, -9.155996322631836f},
     {{3530.0f, 190.0f, -3650.0f}, -9.805992126464844f},
     {{3750.0f, 63.0f, -2830.179931640625f}, 0.9075711965560913f},
 };
-// Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 
 clWCYukinko::clWCYukinko() {
     int i;
     const char *resource;
-    const Obj987Position *positions;
+    const YukinkoPlacement *positions;
     DebugPrintf(" CreateMapEffect : clWCYukinko\n");
     items = 0;
     count = 0;
