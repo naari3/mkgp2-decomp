@@ -107,7 +107,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         t.advance = -2.0f;                                       \
         t.color = 0xFFFFFFFF;                                           \
         t.SetPos(320.0f, 240.0f);                    \
-        t.SetTexture(GetLangText(0x99, -1));         \
+        t.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));         \
         t.ApplyAlign();                                                \
         TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
         t.SetPos(320.0f, 270.0f);                    \

@@ -207,7 +207,7 @@ clFlowKart::clFlowKart() {
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
     classText = new TextManager;
-    classText->SetTexture(GetLangText(g_characterWeightClass[g_characterId] + 0x95, -1));
+    classText->SetTexture(GetLangText(g_characterWeightClass[g_characterId] + LANG_KART_CLASS, -1));
     classText->SetPos(80.0f, 347.0f);
     classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
     enhancedMark.resId = 0x1d5c;

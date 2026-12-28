@@ -261,17 +261,17 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     for (int k = 0; k < 6; k++) text[k]->font = 1;
     for (int k = 6; k < 12; k++) text[k]->font = 0;
     text[0]->SetTexture("1/8");
-    text[1]->SetTexture(GetLangText(0x76, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_BASIC_DATA, -1));
     text[2]->SetTextureW(pd->name);
-    text[3]->SetTexture(GetLangText(0x77, -1), pd->playsLeft);
-    text[4]->SetTexture(GetLangText(0x78, -1), GetCoinMilage(pd));
+    text[3]->SetTexture(GetLangText(LANG_CHECK_PLAYS, -1), pd->playsLeft);
+    text[4]->SetTexture(GetLangText(LANG_CHECK_COIN_COUNT, -1), GetCoinMilage(pd));
     text[5]->SetTexture(SINGLETON_INSTANCE(g_rankLog)->GetTitleNameGlobal());
-    text[6]->SetTexture(GetLangText(0x79, -1));
-    text[7]->SetTexture(GetLangText(0x7A, -1));
-    text[8]->SetTexture(GetLangText(0x7B, -1));
-    text[9]->SetTexture(GetLangText(0x7C, -1));
-    text[10]->SetTexture(GetLangText(0x7D, -1));
-    text[11]->SetTexture(GetLangText(0x4B, -1));
+    text[6]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
+    text[7]->SetTexture(GetLangText(LANG_CHECK_NAME, -1));
+    text[8]->SetTexture(GetLangText(LANG_CHECK_CARD_LIFE, -1));
+    text[9]->SetTexture(GetLangText(LANG_CHECK_COINS, -1));
+    text[10]->SetTexture(GetLangText(LANG_CHECK_TITLE, -1));
+    text[11]->SetTexture(GetLangText(LANG_SETTING_CHANGED, -1));
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[11]->advance = !isEnglishVersion() ? -1.0f : -3.0f;
@@ -455,13 +455,13 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     text[1]->font = 1;
     for (int k = 2; k < 8; k++) text[k]->font = 0;
     text[0]->SetTexture("2/8");
-    text[1]->SetTexture(GetLangText(0x7E, -1));
-    text[2]->SetTexture(GetLangText(0x79, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_ITEMS, -1));
+    text[2]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     int count = 0;
     for (int row = 0; row < 5; row++) {
         for (int col = 0; col < 12; col++) if (pd->unlockFlags[kCards[row][col]] == 1) ++count;
     }
-    text[3]->SetTexture(GetLangText(0x7F, -1), count, 60);
+    text[3]->SetTexture(GetLangText(LANG_CHECK_ITEMS_OF, -1), count, 60);
     /* fakematch (unrolled): a loop over texts 4..7 changes the code.
      * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
@@ -670,15 +670,15 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     text[1]->font = 1;
     for (int k = 2; k < 8; k++) text[k]->font = 0;
     text[0]->SetTexture("%d/8", this->which == 0 ? 3 : 4);
-    text[1]->SetTexture(GetLangText(0x80, -1));
-    text[2]->SetTexture(GetLangText(0x79, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_SPECIAL_ITEMS, -1));
+    text[2]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     for (int group = 0; group < 13; group++) {
         if (group != 1 && group != 9) {
             for (int j = 0; j < 5; j++) if (pd->unlockFlags[ItemUnlock_Get(group, j + 1)] == 1) ++unlockedCount;
         }
     }
     if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) ++unlockedCount;
-    text[3]->SetTexture(GetLangText(0x7F, -1), unlockedCount, 56);
+    text[3]->SetTexture(GetLangText(LANG_CHECK_ITEMS_OF, -1), unlockedCount, 56);
     /* fakematch (unrolled): a loop over texts 4..7 changes the code.
      * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
@@ -921,9 +921,9 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     text[2]->font = 1;
     text[3]->font = 0;
     text[0]->SetTexture("%d/8", this->cc + 5);
-    text[1]->SetTexture(GetLangText(0x81, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_GP_MODE, -1));
     text[2]->SetTexture(g_cardCheckCcNames[this->cc]);
-    text[3]->SetTexture(GetLangText(0x79, -1));
+    text[3]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     text[0]->advance = -6.0f;
     text[3]->advance = -1.0f;
     text[1]->advance = -2.0f;
@@ -1076,12 +1076,12 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     for (int k = 0; k < 6; k++) text[k]->font = 1;
     text[6]->font = 0;
     text[0]->SetTexture("8/8");
-    text[1]->SetTexture(GetLangText(0x82, -1));
-    text[2]->SetTexture(GetLangText(0x83, -1));
-    text[3]->SetTexture(GetLangText(0x84, -1), pd->wins + pd->losses);
-    text[4]->SetTexture(GetLangText(0x85, -1));
-    text[5]->SetTexture(GetLangText(0x86, -1), pd->wins);
-    text[6]->SetTexture(GetLangText(0x79, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_VS_RESULTS, -1));
+    text[2]->SetTexture(GetLangText(LANG_CHECK_VS_RACES, -1));
+    text[3]->SetTexture(GetLangText(LANG_CHECK_RACE_COUNT, -1), pd->wins + pd->losses);
+    text[4]->SetTexture(GetLangText(LANG_CHECK_WINS, -1));
+    text[5]->SetTexture(GetLangText(LANG_CHECK_WIN_COUNT, -1), pd->wins);
+    text[6]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[1]->advance = -2.0f;

@@ -158,7 +158,7 @@ void TextRow_SetAlpha(struct TextRow *row, unsigned char alpha);
 void TextRow_Layout(TextRow *row);
 void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
 void TextRow_Draw(TextRow *row);
-const char *GetLangText(unsigned int id, int lang);
+#include "game/GetLangText.h"
 int GetEarnedCoins(void);
 int GetCoinMilage(PlayerData *pd);
 int TaRecord_GetLastInsertedRank(void);

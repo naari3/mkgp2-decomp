@@ -273,7 +273,7 @@ void clRsCardT1::DrawError() {
     text.advance = -2.0f;
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
-    text.SetTexture(GetLangText(153, -1));
+    text.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));
     text.ApplyAlign();
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
     text.SetPos(320.0f, 270.0f);

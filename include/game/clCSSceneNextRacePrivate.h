@@ -24,7 +24,7 @@ const char *Round_GetName(int id, int lang);
 #include "game/types/ItemClassColor.h"
 ItemClassColor *ItemClass_GetColor(int);
 int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte);
-const char *GetLangText(unsigned int id, int lang);
+#include "game/GetLangText.h"
 }
 
 #endif

@@ -225,7 +225,7 @@ HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     for (i = 0; i < 11; i++) {
         HudRes_FillColors(&res[i], 0xFFFFFF00);
     }
-    texts[0].SetTexture(GetLangText(0x8A, -1));
+    texts[0].SetTexture(GetLangText(LANG_CHALLENGE_COINS, -1));
     texts[0].SetPos(80.0f, 380.0f);
     if (idx == 1 || idx == 6) {
         skipCheck = 0;
@@ -552,7 +552,7 @@ extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D2);
     TextManager tm;
     tm.font = 1;
-    tm.SetTexture(GetLangText(0x8A, -1));
+    tm.SetTexture(GetLangText(LANG_CHALLENGE_COINS, -1));
     TexMgr_Apply(&tm);
     int idx = g_cupId - 8;
     if (idx != 9 && idx != 6) {
