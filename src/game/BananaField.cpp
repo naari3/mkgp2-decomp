@@ -48,9 +48,6 @@ void BananaField::Render() {
 
 #include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     Banana *b;

@@ -43,7 +43,6 @@ extern "C" {
  * include path), and no shared game header declares these. */
 void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
-/* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MemoryManager_Alloc.h"

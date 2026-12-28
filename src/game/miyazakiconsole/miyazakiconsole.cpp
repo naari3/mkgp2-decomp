@@ -18,9 +18,6 @@ extern int vsprintf(char *buf, const char *fmt, va_list ap);
 /* MSL's <string.h> is not on the game units' include path */
 extern char *strncat(char *, const char *, unsigned long);
 #include "game/Profiler.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "sysdolphin/baselib/memory.h"
 
 /* Under the unit's -inline deferred the functions are generated last

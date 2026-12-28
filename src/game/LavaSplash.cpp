@@ -39,7 +39,6 @@ void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/Cull_SphereInFrustum.h"
-/* SDK and C library prototypes; see the note above */
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing

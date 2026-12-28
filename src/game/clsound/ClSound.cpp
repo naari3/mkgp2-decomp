@@ -1044,9 +1044,6 @@ unsigned char ClSound_SetVolumeScale(unsigned int id, float f) {
     return 1;
 }
 
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 
 unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *pts, int n) {
     int slot;
@@ -1474,7 +1471,6 @@ void clSound_setSystemVolume(unsigned char volume) {
     DebugPrintf("clSound::setSystemVolume( %d )\n", g_soundSystemVolume);
 }
 
-/* SDK and C library prototypes; see the note above */
 #include "game/Profiler.h"
 static inline void DrawSoundEvents(void) {
     SoundEvent *event;
@@ -1613,7 +1609,6 @@ static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
 #include "game/DVDLoad.h"
-/* SDK and C library prototypes; see the note above */
 #include "game/types/mem_fns.h"
 
 static inline void LoadSoundFile(const char *name, void **output) {

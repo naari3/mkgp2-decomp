@@ -99,12 +99,8 @@ float g_nokonokoHitRadius;
 struct clNormal3D *g_nokonokoModels[4];
 Vec g_nokonokoHitPos;
 
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mtx_fns.h"
 #include "game/Terrain.h"
-/* SDK and C library prototypes; see the note above */
 
 inline void NokoNoko::SetModel(int model) {
     if (this->model != model) {
@@ -553,7 +549,6 @@ void NokoNoko_UpdateAll(void) {
     }
 }
 
-/* SDK and C library prototypes; see the note above */
 #include "game/ServiceButtonPrivate.h"
 #include "game/MemoryManager_Alloc.h"
 
