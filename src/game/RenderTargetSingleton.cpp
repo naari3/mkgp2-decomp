@@ -13,11 +13,17 @@
 #include "game/types/CharacterData.h"
 #include "game/types/operator_new.h"
 
+#include "game/types/hsd_desc.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "game/types/operator_new.h"
+#include "game/OrthoCam.h"
+#include "sysdolphin/baselib/debug.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/clGame.h"
 extern "C" {
 /* Written in the reverse of their .sbss order: C++ places them backwards. */
 unsigned int g_previewLightRefCount;
 RenderTargetHolder *g_previewLight;
-#include "game/types/hsd_desc.h"
 /* The preview light HSD_LObjLoadDesc builds (.data): a point position, a
  * directional light, and the ambient light that heads the list; then the
  * shininess the directional light points at (.sdata). */
@@ -39,12 +45,6 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
     0, 0, 0 }, 0
 };
 
-#include "sysdolphin/baselib/lobj.h"
-#include "game/types/operator_new.h"
-#include "game/OrthoCam.h"
-#include "sysdolphin/baselib/debug.h"
-#include "sysdolphin/baselib/jobj.h"
-#include "game/clGame.h"
 
 void RenderTargetHolder::Deactivate() {
     if (this->active) {

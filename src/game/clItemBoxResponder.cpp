@@ -6,8 +6,6 @@
 #include "game/types/operator_new.h"
 class clItemBoxManager;
 
-extern "C" {
-}
 
 /* Arm the responder's command timer and fetch the world position through
  * its vtable. */

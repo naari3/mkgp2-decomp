@@ -36,13 +36,11 @@
 #include "game/types/C7ItemOwners.h"
 #include "game/types/clDamageAction.h"
 
-extern "C" {
 #include "game/StrPcbDevice.h"
 #include "game/car.h"
-class clPlaneHitManager;
 #include "game/clPlaneHitManager.h"
 #include "game/types/math_fns.h"
-}
+class clPlaneHitManager;
 
 /* A 4x4 matrix, read as rows (m) or as one array (v). */
 typedef Matrix44 FxMatrix;
@@ -245,8 +243,6 @@ unsigned char C7ItemOwners::IsActive() {
 
 /* Declarations for the functions below (some are called before their
  * definitions). */
-extern "C" {
-}
 
 extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose);
 extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer);

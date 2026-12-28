@@ -14,14 +14,16 @@
  * written warp first, dash second, and come out dash first.
  */
 
-extern "C" {
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
-
-
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
+#include "game/types/WarpAutoRun.h"
+#include "game/types/WarpZone.h"
+#include "game/WarpDashMgr.h"
+#include "game/WarpZoneQuery.h"
+extern "C" {
 
 /* Course-side warp node: four ground corners plus entry/exit points. */
 typedef struct WarpNode {
@@ -31,13 +33,7 @@ typedef struct WarpNode {
     float speed;     /* 0x48 */
 } WarpNode;
 
-#include "game/types/WarpAutoRun.h"
-
 } /* extern "C" */
-#include "game/types/WarpZone.h"
-
-#include "game/WarpDashMgr.h"
-
 
 typedef struct WarpDashMgr WarpDashMgr;
 /* The two dash managers; an explicit zero initialiser keeps it in .sdata. */
@@ -241,7 +237,6 @@ static inline float WarpAutoRun_cosf(float x) {
 }
 
 /* --- forward decls --- */
-#include "game/WarpZoneQuery.h"
 void WarpDashMgr_Cleanup(void);
 
 } /* extern "C" */

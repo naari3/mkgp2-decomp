@@ -21,16 +21,16 @@
 #include "game/types/cLNormal3DWrap_Slot.h"
 #include "game/types/clNormal3DNodeManager.h"
 
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
 #include "game/types/mtx_fns.h"
+#include "sysdolphin/baselib/mtx.h"
+#include "sysdolphin/baselib/tobj.h"
+extern "C" {
 
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
 
-#include "sysdolphin/baselib/mtx.h"
-#include "sysdolphin/baselib/tobj.h"
 }
 
 void ModelHandle::SetInstance(clNormal3D *instance) {

@@ -14,6 +14,11 @@
 #include "game/types/HSD_DObj.h"
 
 #include "game/types/SpecialFaceSource.h"
+#include "game/clPlaneHitManager.h"
+#include "game/DVDLoad.h"
+#include "game/Debug.h"
+#include "game/Profiler.h"
+#include "sysdolphin/baselib/memory.h"
 
 class clPlaneHitManager;
 
@@ -23,16 +28,10 @@ clRom *g_romListTail;
 int g_romActiveCount;     /* live count */
 int g_romActiveCountPeak; /* peak count */
 unsigned char g_resourceLoadingFlag;
-#include "game/clPlaneHitManager.h"
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *a, const char *b);
-#include "game/DVDLoad.h"
-#include "game/types/operator_new.h"
-#include "game/Debug.h"
-#include "game/Profiler.h"
 /* sysdolphin/baselib/archive.h takes a struct Archive *; this unit passes void * */
 void HSD_ArchiveFree(void *archive);
-#include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */
 
 HSD_JObj *JObj_GetNext(HSD_JObj *self) {

@@ -8,10 +8,8 @@
  * 0x806CF248..0x806CF258; the compiler emits the class names, RTTI, base
  * list and vtables.
  */
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
-}
 #include "game/types/operator_new.h"
 #include "game/types/clShadowManager.h"
 #include "game/ShadowAreaMgr.h"

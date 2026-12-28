@@ -34,15 +34,48 @@
 #include "game/MathInline.h"
 #include "game/types/Quatc.h"
 #include "game/types/clShadow.h"
-extern "C" {
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
+#include "game/types/teSingleton.h"
+#include "game/WrapInRange.h"
+#include "game/types/C7ItemOwners.h"
+#include "game/KartItem.h"
+#include "game/ItemAlias.h"
+#include "game/RankLog.h"
+#include "game/ItemEffectBusInline.h"
+#include "game/types/size_t.h"
+#include "game/singleton.h"
+#include "game/types/operator_new.h"
+#include "game/Scene3D.h"
+#include "game/TransitionEffect.h"
+#include "game/CoinSystem.h"
+#include "game/Debug.h"
+#include "game/clGame.h"
+#include "game/KartParamSets.h"
+#include "game/cmd.h"
+#include "game/InputMgr.h"
+#include "game/ItemTracker.h"
+#include "game/ItemSelect.h"
+#include "game/Mtx4x4_TransposeTo4x3.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/clShadowManager.h"
+#include "game/Tachometer.h"
+#include "libc/string.h"
+#include "game/types/math_fns.h"
+#include "sysdolphin/baselib/tobj.h"
+#include "sysdolphin/baselib/fobj.h"
+#include "sysdolphin/baselib/random.h"
+#include "game/clObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
+#include "game/clGameMain.h"
+#include "game/clEzTop.h"
+#include "game/speed_curves.h"
+extern "C" {
 
 /* .sbss in declaration order (C++; C would lay them out backwards) */
 float g_boostBlendLevel;
 float g_boostBlendScale;
 int g_carObjectCount;
-#include "game/types/teSingleton.h"
 class clCollPlayer;
 extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance; }
 int g_coinVoiceAlternate;
@@ -55,10 +88,7 @@ class clRankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinVoiceOffsets[2] = { 7, 8 };
 
-#include "game/WrapInRange.h"
-
 /* ---- clCarObject::UseItem (0x8004A0A4): reads this unit's pool (0.1f) ---- */
-#include "game/types/C7ItemOwners.h"
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
     clCarObject *owner;          /* 0x0 */
@@ -89,12 +119,7 @@ struct ItemStateBlock {
 };
 
 class clRankLog;
-#include "game/KartItem.h"
 struct ItemSecondaryLane;
-#include "game/ItemAlias.h"
-#include "game/RankLog.h"
-
-#include "game/ItemEffectBusInline.h"
 
 static inline clRankLog *rank_log(void) {
     clRankLog *log = teSingleton<clRankLog>::ms_instance;
@@ -106,38 +131,12 @@ static inline clRankLog *rank_log(void) {
 }
 
 /* sdata symbols referenced from asm */
-#include "game/types/size_t.h"
-#include "game/singleton.h"
-#include "game/types/operator_new.h"
-#include "game/Scene3D.h"
-#include "game/TransitionEffect.h"
-#include "game/CoinSystem.h"
-#include "game/Debug.h"
-#include "game/clGame.h"
 struct InputManager;
-#include "game/KartParamSets.h"
-#include "game/cmd.h"
-#include "game/InputMgr.h"
-#include "game/ItemTracker.h"
-#include "game/ItemSelect.h"
 extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
-#include "game/Mtx4x4_TransposeTo4x3.h"
-#include "game/StrPcbDevice.h"
-#include "game/types/clShadowManager.h"
-#include "game/Tachometer.h"
-#include "libc/string.h"
-#include "game/types/math_fns.h"
-#include "sysdolphin/baselib/tobj.h"
-#include "sysdolphin/baselib/fobj.h"
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
-#include "sysdolphin/baselib/random.h"
 extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
 
 extern unsigned char g_lakituDropStarted;
-#include "game/clObjCollChecker.h"
-#include "game/types/clObjCollChecker.h"
-#include "game/clGameMain.h"
-#include "game/clEzTop.h"
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
@@ -354,7 +353,6 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
  * file-local, so functions that touch two or more of them address them off
  * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
  * TryStartByCategory__14ItemStateBlockFiPv does. */
-#include "game/speed_curves.h"
 static const float sBoostVisualBlend[8] = {
     0.625f, 0.5555556f, 0.1f, 0.0325f, 1.25f, 0.5555556f, 0.2f, 0.065f
 };

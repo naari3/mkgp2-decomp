@@ -5,6 +5,8 @@
 #include "triforce/acsocket.h"
 #include "game/types/mem_fns.h"
 #include "game/TCPConn.h"
+#include "game/types/BackupData.h"
+#include "game/Backup.h"
 extern "C" {
 
 const char *PcbListener::GetStateName() {
@@ -185,11 +187,7 @@ unsigned char PcbListener::Poll(unsigned char pause) {
     return 0;
 }
 
-#include "game/types/BackupData.h"
 } /* extern "C" */
-extern "C" {
-#include "game/Backup.h"
-}
 
 PcbListener::~PcbListener() {
     if (state == PCBCONN_ACCEPT) {

@@ -18,9 +18,7 @@
 #include "game/types/clCGameDemoDN.h"
 #include "game/clGame.h"
 
-extern "C" {
 #include "game/PlayStats.h"
-}
 
 extern "C" struct clJobRunner *ChallengeDemo_Create(void)
 {

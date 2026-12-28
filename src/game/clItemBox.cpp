@@ -25,9 +25,13 @@
 #include "game/types/Vec3c.h"
 #include "game/Matrix44Inline.h"
 
-extern "C" {
 #include "game/Debug.h"
-}
+#include "sysdolphin/baselib/jobj.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "sysdolphin/baselib/random.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/math_fns.h"
+#include "game/Mtx4x4_TransposeTo4x3.h"
 
 extern "C" clItemBoxStep g_itemBoxStepTable[4];
 
@@ -45,8 +49,6 @@ HSD_JObj *g_itemBoxJointB;
 HSD_JObj *g_itemBoxJointA;
 clNormal3D *g_itemBoxDebrisModel;
 HSD_JObj *g_itemBoxDebrisJoint;
-
-#include "sysdolphin/baselib/jobj.h"
 
 }
 
@@ -171,7 +173,6 @@ int clItemBox::Tick() {
  * screen and in front of the camera. */
 extern "C" {
 extern int clItemBoxResponder_DrawDebris(DebrisBurst *self);
-#include "game/Cull_SphereInFrustum.h"
 }
 
 inline void clItemBox::DrawModel() {
@@ -208,11 +209,6 @@ void clItemBox::Draw() {
  * the debris step (state 2) and burst all 15 debris pieces out of the box:
  * each flies in a random direction (flipped to the hit's side), biased by
  * 1.5x the hit direction, with a random scale and spin. */
-
-extern "C" {
-#include "sysdolphin/baselib/random.h"
-#include "game/StrPcbDevice.h"
-}
 
 inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     unsigned int i;
@@ -264,8 +260,6 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
 
 extern "C" {
-#include "game/types/math_fns.h"
-#include "game/Mtx4x4_TransposeTo4x3.h"
 void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *p);
 }
 

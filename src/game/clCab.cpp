@@ -13,15 +13,15 @@
 #include "game/types/clJobRunner.h"
 #include "game/StrPcbDevice.h"
 
-extern "C" {
 #include "game/Profiler.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Backup.h"
-
 #include "game/types/BackupData.h"
-/* g_jvsOperatorBits: the operator inputs; 4 = steering, 5 = accel, 6 = brake. */
 #include "game/clInputJAMMA.h"
+extern "C" {
+struct InputManager;
+
+/* g_jvsOperatorBits: the operator inputs; 4 = steering, 5 = accel, 6 = brake. */
 }
 
 static const char *const s_pedalNames[2] = { "RIGHT PEDAL", "LEFT  PEDAL" };

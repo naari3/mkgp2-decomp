@@ -14,6 +14,8 @@
 #include "game/types/ResCtrl.h"
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
+#include "game/PlayStats.h"
+#include "game/types/math_fns.h"
 /* Defined at the end of the file: they follow the banner's statics. */
 extern int g_creditActiveSlot;
 extern int g_creditQueriedSlot;
@@ -26,9 +28,6 @@ unsigned long AmCoin_CanStart(unsigned long slot, unsigned long game);
 void AmCoin_GetStats(CoinCounters *out);
 void AmCoin_GetSlots(CoinSlot *out);
 void AmCoin_GetConfig(CoinConfig *out);
-#include "game/PlayStats.h"
-
-#include "game/types/math_fns.h"
 
 }
 

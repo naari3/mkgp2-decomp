@@ -41,6 +41,29 @@
 #include "game/types/clCamera.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/CourseEnvironment.h"
+#include "game/InputMgr.h"
+#include "game/Profiler.h"
+#include "game/BootDispatcher.h"
+#include "game/clDrawManager.h"
+#include "game/types/clDrawManager.h"
+#include "game/SceneDrawList.h"
+#include "sound/SoundChannels.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/texPalette.h"
+#include "game/CardReward.h"
+#include "game/types/stCSItemData.h"
+#include "game/CourseTables.h"
+#include "game/ItemShowcase.h"
+#include "game/types/AnimEntry.h"
+#include "dolphin/gx/GXPixel.h"
+#include "dolphin/gx/GXCull.h"
+#include "dolphin/gx/GXTransform.h"
+#include "game/types/mtx_fns.h"
+#include "dolphin/gx/GXTev.h"
+#include "dolphin/gx/GXLighting.h"
+#include "dolphin/gx/GXGeometry.h"
+#include "game/types/teSingleton.h"
+#include "game/ClRomTable_PurgeAll.h"
 typedef clInputInterface InputPlayer;
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
@@ -64,22 +87,8 @@ typedef struct ResNode {
 
 extern "C" {
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/Profiler.h"
-#include "game/BootDispatcher.h"
-#include "game/clDrawManager.h"
-#include "game/types/clDrawManager.h"
 class clDrawManager;
-#include "game/SceneDrawList.h"
-#include "sound/SoundChannels.h"
-#include "game/DrawEffectPoolFns.h"
-#include "game/texPalette.h"
-#include "game/CardReward.h"
-#include "game/types/stCSItemData.h"
-#include "game/CourseTables.h"
-#include "game/ItemShowcase.h"
 
-#include "game/types/AnimEntry.h"
 /* The test scenes' tables, in the order they are laid out. */
 /* The head of the unit's .sdata (0x806CF320..0x806CF330). */
 extern "C" {
@@ -141,14 +150,8 @@ signed char g_scrollListInit;
 
 extern "C" {
 /* the GX headers take enums; this unit passes ints */
-#include "dolphin/gx/GXPixel.h"
-#include "dolphin/gx/GXCull.h"
-#include "dolphin/gx/GXTransform.h"
 /* Hand-written SDK declarations kept: with <dolphin/mtx.h> this unit no longer builds the same (tried 2026-12-27). */
-#include "game/types/mtx_fns.h"
 /* Hand-written SDK declarations kept: with <dolphin/mtx.h> this unit no longer builds the same (tried 2026-12-27). */
-#include "dolphin/gx/GXTev.h"
-#include "dolphin/gx/GXLighting.h"
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 /* defined at the end of this file */
@@ -163,7 +166,6 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 extern "C" {
-#include "dolphin/gx/GXGeometry.h"
 /* dolphin/gx/GXTexture.h takes GXTexObj * / GXTlutObj * and its enums; this unit passes void * and int */
 extern void GXLoadTexObj(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
 extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and TLUT objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take void *, not GXTexObj * / GXTlutObj * */
@@ -190,8 +192,6 @@ static const char *s_testCourseJointNames[10] = {
     "test_course_start_gate_joint",
     "test_course_coconut_joint",
 };
-#include "game/types/teSingleton.h"
-#include "game/ClRomTable_PurgeAll.h"
 }
 
 #define Pad0() GetInputManager()->GetPlayer(0)

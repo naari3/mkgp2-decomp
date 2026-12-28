@@ -26,12 +26,10 @@ struct HSD_Shadow {
     HSD_LObj *lobj;            /* 0x24, user_data */
 };
 
-extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "game/Debug.h"
 #include "sysdolphin/baselib/shadow.h"
 #include "sysdolphin/baselib/cobj.h"
-}
 
 static inline void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
     if (shadow == 0) {
@@ -49,6 +47,7 @@ static inline void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char inte
 
 #include "game/types/clShadow.h"
 
+#include "sysdolphin/baselib/initialize.h"
 extern "C" {
 typedef struct SRViewingRect {
     Vec origin, up_v, right_v, eye_v, eye_vn;
@@ -56,7 +55,6 @@ typedef struct SRViewingRect {
     float top, bottom, left, right;
     int bits;
 } SRViewingRect;
-#include "sysdolphin/baselib/initialize.h"
 /* sysdolphin/baselib/mtx.h takes a float (*)[4] and a float *; this unit passes a void * matrix and a Vec * */
 void HSD_MtxGetTranslate(void *mtx, Vec *out);
 void HSD_ShadowInit(HSD_Shadow *shadow);

@@ -302,9 +302,6 @@ static inline clDrawManager *GetDrawManager() {
     return p;
 }
 
-void CelebPop17_Update(DrawEffect *e);
-
-void CharaPop12_Update(ItemObject *self);
 
 void TwinSpriteOverlay_Render(void *arg);
 
@@ -322,7 +319,6 @@ void KartShellRibbonDraw(DrawEffect *self);
 
 void KartShellRibbon_DrawCb(DrawEffect *self);
 
-void ParticleBurst_Draw(DrawEffect *self);
 
 void ParticleBurst_DrawCb(DrawEffect *self);
 
@@ -330,7 +326,6 @@ void ParticleBurst_Update(DrawEffect *self);
 
 void RisingTextSprite_Update(ItemObject *self);
 
-void DebrisArray_DrawForward(DrawEffect *self);
 
 void DebrisArray_DrawCb(DrawEffect *self);
 

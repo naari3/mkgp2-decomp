@@ -85,10 +85,6 @@ static inline int Flash_AnimDone(DrawEffect *self) {
     return self->slot.animDone;
 }
 
-void Effect_Spark_Res72_Update(DrawEffect *effect);
-void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect);
-void Effect_DriftExplosion_Res79_Update(DrawEffect *effect);
-void Effect_Res77or78_Variant_Update(DrawEffect *effect);
 void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self);
 void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self);

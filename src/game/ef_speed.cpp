@@ -6,10 +6,7 @@
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 
-extern "C" {
 #include "game/car.h"
-}
-
 
 
 extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";

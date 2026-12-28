@@ -1,6 +1,10 @@
-extern "C" {
 #include "game/types/clLineManager.h"
 #include "game/PathCursor.h"
+#include "game/types/teSingleton.h"
+#include "game/clLineManager.h"
+#include "game/types/operator_new.h"
+#include "game/types/PathCursor.h"
+extern "C" {
 
 /*
  * Waypoint path cursor, 0x800461F0..0x80046680.
@@ -237,13 +241,8 @@ int PathCursor::FindNearest(float *outDist, float x, float y, float z, float max
     return best;
 }
 
-#include "game/types/teSingleton.h"
 class clLineManager;
-#include "game/clLineManager.h"
-#include "game/types/operator_new.h"
 } /* extern "C" */
-
-#include "game/types/PathCursor.h"
 
 /* Reset the cursor onto the path with the given key. */
 void PathCursor::ResetToPath(Waypoint *path) {

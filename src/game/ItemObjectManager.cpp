@@ -14,12 +14,22 @@
 #include "game/ItemModelTables.h"
 #include "game/types/ItemObjectManager.h"
 #include "game/types/operator_new.h"
+#include "game/types/ItemObject.h"
+#include "game/Terrain.h"
+#include "game/ItemGroundProbe.h"
+#include "game/ItemObjectPool.h"
+#include "game/types/ItemAliasEntry.h"
+#include "game/types/ItemClassRow.h"
+#include "game/ItemClassTable.h"
+#include "game/ItemAliasInline.h"
+#include "game/Item.h"
+#include "game/types/SpriteSlot.h"
+#include "game/Cull_SphereInFrustum.h"
 extern "C" {
 /* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull.
  * The kart is a vertical cone of height 60*scale whose radius blends from
  * 10*scale*k at the base to 40*scale*k at the top. On contact, collision priorities
  * 1..3 are knocked upward and remember the kart; kind 4 stops the kart. */
-#include "game/types/ItemObject.h"
 
 void ItemObject::CheckKartCollision(ItemObject *item) {
     Vec kartPos;
@@ -133,13 +143,9 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
     }
 }
 
-#include "game/Terrain.h"
-
 unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal) {
     return Terrain_RaycastWall(&from, &to, outPos, outNormal);
 }
-
-#include "game/ItemGroundProbe.h"
 
 signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal) {
     return ItemGround_QueryType(&position, height, normal);
@@ -149,17 +155,9 @@ signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
  * item id, resolving alias ids to their source item first. Id 0x10E (or
  * 0x45 spawned with arg 0x10E) is forced to the plain 0x45 item. */
 
-#include "game/ItemObjectPool.h"
-#include "game/types/ItemAliasEntry.h"
-#include "game/types/ItemClassRow.h"
-
-#include "game/ItemClassTable.h"
-
 static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
-
-#include "game/ItemAliasInline.h"
 
 static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
@@ -248,7 +246,6 @@ void ItemObjectManager_Update(void) {
  */
 
 extern "C" {
-#include "game/Item.h"
 ItemObjectManager g_itemObjectManager;
 
 /* Each slot is reset independently before the shared model is created. */
@@ -273,9 +270,6 @@ void ItemObjectManager_Init(void) {
 extern "C" {
 
 /* Item object manager: draw every active item slot and its ground shadow. */
-
-#include "game/types/SpriteSlot.h"
-#include "game/Cull_SphereInFrustum.h"
 
 static inline signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemGround_QueryType(&pos, height, 0);

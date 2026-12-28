@@ -1,21 +1,24 @@
 /* KartPreview::Draw: draws the preview kart, its driver model and the optional
  * attachment bound to a joint of the driver. */
-extern "C" {
 #include "game/types/HSD_JObj.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
-/* The model classes are C++; declare them before the C parts use them. */
-} /* extern "C" */
 #include "game/types/clNormal3D.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/KartPreview.h"
-extern "C" {
-
-
 #include "sysdolphin/baselib/debug.h"
 #include "game/clNormal3D.h"
-
 #include "game/JObjInline.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/types/CharacterData.h"
+#include "game/types/mtx_fns.h"
+#include "game/KartJointData.h"
+#include "game/types/KartModelFiles.h"
+extern "C" {
+/* The model classes are C++; declare them before the C parts use them. */
+} /* extern "C" */
+extern "C" {
+
 void KartPreview::Draw() {
     HSD_JObj *j;
 
@@ -34,7 +37,6 @@ void KartPreview::Draw() {
 }
 
 } /* extern "C" */
-#include "game/miyazakishare/DListUtil.h"
 /*
  * 0x8012A71C..0x8012B394: challenge scene update.
  * Steers the preview driver toward the target lean, blends the driver /
@@ -42,16 +44,8 @@ void KartPreview::Draw() {
  * and drives the attachment bound to a driver joint.
  */
 
-
-#include "game/types/CharacterData.h"
-
-
-extern "C" {
 struct HSD_JObj;
 struct HSD_JObj;
-#include "game/types/mtx_fns.h"
-#include "game/KartJointData.h"
-}
 
 int KartPreview::Update(float target) {
     float leanFrame;
@@ -310,9 +304,6 @@ extern "C++" KartPreview::~KartPreview()
 /*
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
-
-
-#include "game/types/KartModelFiles.h"
 
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {

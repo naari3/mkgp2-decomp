@@ -8,9 +8,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/operator_new.h"
 
-extern "C" {
 #include "game/ItemObjectManager.h"
-}
 
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
  * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of

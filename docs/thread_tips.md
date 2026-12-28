@@ -11971,6 +11971,15 @@ declare __assert differently). The dol changed for CourseEnvironment.cpp
 and RankLog.cpp, and host_check failed for clGameSingle.cpp
 (SceneDrawInline.h); those were left as they are. Leave files with a PC
 port patch alone, as with the formatting tools.
+Headers carry their own `extern "C"` now, so the `extern "C" {` blocks that
+merged units put around `#include` lines can go: lane 1 took the includes
+out of them in about 60 units on 12-28 and moved them up with the tool. Where
+a header still declares C functions without it, the link fails with an
+undefined mangled name: give that header the linkage (sysdolphin
+baselib/dobj.h and fobj.h got `#ifdef __cplusplus extern "C"`, and
+GXChannelPrivate.h a block, for car.cpp, clCGame.cpp, clGameMain.cpp and
+extlib.cpp). DrawEffectPool.cpp and ItemSelect.cpp keep their blocks: host_check
+reports a linkage clash in clGame.h without them.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument

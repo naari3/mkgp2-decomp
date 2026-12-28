@@ -21,6 +21,14 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTicks.h"
+#include "game/types/BananaWork.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemAlias.h"
+#include "game/ItemHitRegistry.h"
+#include "game/clGame.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
 /* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
  * banana render offsets, then the joint names and offsets of the item units
  * that follow (TaruItem.cpp to ItemObject_Enraku.cpp), which have no .rodata of
@@ -214,17 +222,8 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
 
 extern "C" {
 
-#include "game/types/BananaWork.h"
-
-#include "game/DrawEffectCallbacks.h"
-#include "game/ItemAlias.h"
-#include "game/ItemHitRegistry.h"
 struct Vec;
 
-#include "game/clGame.h"
-#include "game/ItemStateInline.h"
-#include "game/ItemHitInline.h"
-#include "game/ItemSpriteInline.h"
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {

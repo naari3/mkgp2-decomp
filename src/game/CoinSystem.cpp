@@ -32,6 +32,14 @@
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
 
+#include "sysdolphin/baselib/jobj.h"
+#include "game/Mtx4x4_TransposeTo4x3.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/math_fns.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/RankLog.h"
+#include "game/Terrain.h"
+#include "game/types/teSingleton.h"
 extern "C" {
 clNormal3D *g_itemCoinModel;
 clNormal3D *g_marioCoinModel;
@@ -42,10 +50,6 @@ int g_coinSparkDelay;
 int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
-#include "sysdolphin/baselib/jobj.h"
-#include "game/Mtx4x4_TransposeTo4x3.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/math_fns.h"
 void CoinSystem_RespawnWaitingCoins(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);
@@ -600,15 +604,8 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
  * (i, offset, cursor) and increment order fix the register assignment.
  */
 /* TU-local observed ownership and coin-row layouts. */
-extern "C" {
 struct clRankLog;
-#include "game/SpriteGroupCreate.h"
-#include "game/types/operator_new.h"
-#include "game/RankLog.h"
-#include "game/Terrain.h"
-#include "game/types/teSingleton.h"
 class clRankLog;
-}
 static inline void CoinFill(SpawnRow *table, int mode) {
     int i;
     int k;

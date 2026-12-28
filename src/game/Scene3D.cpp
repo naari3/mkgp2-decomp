@@ -27,6 +27,7 @@
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
+#include "sysdolphin/baselib/lobj.h"
 
 static inline Mtx *Scene3D_GetView(struct clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
@@ -43,9 +44,6 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
 
 static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
-extern "C" {
-#include "sysdolphin/baselib/lobj.h"
-}
 clCamera::clCamera(const char *name) {
 
     archive = 0;

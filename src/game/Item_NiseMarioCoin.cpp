@@ -18,8 +18,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 
-extern "C" {
-
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
 #include "game/ItemFinish.h"
@@ -29,8 +27,6 @@ extern "C" {
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
-
-}
 
 static inline float Bob(BobItemWork *w) {
     float s = (float)sin(0.017453289f * (720.0f * w->phase));

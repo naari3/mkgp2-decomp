@@ -18,12 +18,11 @@
 #include "libc/stddef.h"
 #include "game/Terrain.h"
 #include "game/MathInline.h"
+#include "game/clPlaneHitManager.h"
 
 struct clPlaneHitManager;
 
 extern "C" {
-#include "game/clPlaneHitManager.h"
-
 
 /* The course's collision data. An aggregate initialised with zeros, which
  * is why it lies in .sdata (0x806CED58) and not in .sbss. */

@@ -14,10 +14,10 @@
 #include "game/JvsInput.h"
 #include "game/types/clInputJAMMA.h"
 
-extern "C" {
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/types/BackupData.h"
+extern "C" {
 int g_steeringMaxRange;
 int g_steeringCenterRaw;
 int g_accelCenterRaw;

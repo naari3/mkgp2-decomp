@@ -1,6 +1,10 @@
 #ifndef SYSDOLPHIN_BASELIB_DOBJ_H
 #define SYSDOLPHIN_BASELIB_DOBJ_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct HSD_MObj HSD_MObj;
 typedef struct HSD_PObj HSD_PObj;
 typedef struct HSD_AObj HSD_AObj;
@@ -33,5 +37,9 @@ void HSD_DObjAddAnimAll(HSD_DObj* dobj, HSD_MatAnim* matanim,
                  HSD_ShapeAnimDObj* shapeanimdobj);  /* HSD_DObjAddAnimAll */
 void HSD_DObjReqAnimAllByFlags(HSD_DObj* dobj, float frame, unsigned int flags);
 void HSD_DObjAnimAll(HSD_DObj* dobj);                    /* HSD_DObjAnimAll */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -10,12 +10,10 @@
  * calls the ResCtrl member dtor out of line (weak copy __dt__7ResCtrlFv).
  */
 
-extern "C" {
 #include "game/csAnim.h"
 #include "game/types/CSAnimKey.h"
 #include "game/SpriteHandle.h"
 #include "game/Debug.h"
-} /* extern "C" */
 #include "game/types/clCSAnim.h"
 #include "game/types/operator_new.h"
 

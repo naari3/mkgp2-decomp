@@ -5,16 +5,15 @@
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clShadow.h"
 #include "game/ChallengeGoalCamera.h"
+#include "game/types/Vec.h"
+#include "game/types/mtx_fns.h"
+#include "game/DemoKartScene.h"
+#include "game/clGame.h"
 extern "C" {
 
 /* ChallengeGoalCamera_Update (0x80124AE8): advances the challenge goal
  * camera animation and loads its projection into GX. */
-#include "game/types/Vec.h"
 
-
-#include "game/types/mtx_fns.h"
-#include "game/DemoKartScene.h"
-#include "game/clGame.h"
 
 void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4]) {
     Vec scissor;

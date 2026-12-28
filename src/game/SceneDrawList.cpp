@@ -3,6 +3,9 @@
 #include "game/SceneDrawList.h"
 #include "game/types/TDrawEntry.h"
 #include "game/types/TDrawSlot.h"
+#include "game/clRom.h"
+#include "game/types/clRom.h"
+#include "game/TransparentDraw.h"
 extern "C" {
 /* The list's zero data: .sbss 0x806D10F0 and the slot table at .bss
  * 0x805987E0. TransparentDraw.cpp (the entry class and the sort) uses the
@@ -12,11 +15,8 @@ int g_sceneDrawListNextId;
 struct TDrawObj *g_transparentDrawHead;
 TDrawSlot g_transparentDrawSlots[32];
 unsigned int g_sceneDrawListUnreadLimit = 8; /* set to 8 here and in Init, never read */
-#include "game/clRom.h"
-#include "game/types/clRom.h"
 /* sysdolphin/baselib/archive.h returns void *, which C++ does not convert to this unit's BuiltinSceneDesc * */
 BuiltinSceneDesc* HSD_ArchiveGetPublicAddress(void*, const char*);
-#include "game/TransparentDraw.h"
 }
 static inline TDrawSlot *FindSlot() {
     for (int i = 0; i < 32; i++) {

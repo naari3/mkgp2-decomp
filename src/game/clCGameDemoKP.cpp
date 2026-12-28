@@ -24,9 +24,10 @@
 #include "game/JObjInline.h"
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
  * its string literals through the hoisted section base like the target. */
+#include "game/speed_curves.h"
+#include "sysdolphin/baselib/jobj.h"
 extern "C" {
 /* camera key table shared through a header (same bytes in clFlowKart.cpp) */
-#include "game/speed_curves.h"
 }
 /* The model file and the camera path joint. */
 char *g_demoKPDatName = "challenge_demo_KP.dat";
@@ -38,7 +39,6 @@ float g_demoKPEffectTexU = 1.0f;
 extern "C" {
 extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
-#include "sysdolphin/baselib/jobj.h"
 }
 
 clCGameDemoKP::clCGameDemoKP() {

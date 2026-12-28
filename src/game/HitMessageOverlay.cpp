@@ -24,12 +24,14 @@
 #include "game/types/clCounters.h"
 #include "game/types/ResCtrl.h"
 
-extern "C" {
 #include "game/types/operator_new.h"
-}
 
 /* Sprite draw request (ResCtrl). */
 
+#include "game/FaceEffect.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
+#include "game/clFloatCntScheduler.h"
 extern "C" {
 /* Sound effect per character, the frame-update scale per name kind and the
  * camera photo resources (a local of Show). */
@@ -55,10 +57,6 @@ clFloatCounter *g_hitMessageBlinkTween;
 int g_hitMessageEmblemRes;
 int g_hitMessageScaleIndex;
 
-#include "game/FaceEffect.h"
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
-#include "game/clFloatCntScheduler.h"
 }
 
 extern "C" int HitMessageOverlay_Init(void)

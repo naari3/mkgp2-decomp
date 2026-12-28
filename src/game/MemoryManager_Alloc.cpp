@@ -26,12 +26,12 @@
 #include "game/types/ScopedTimer.h"
 #include "game/types/operator_new.h"
 
-extern "C" {
 #include "game/Debug.h"
-int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs MSL's ansi_files.h, not on the game units' include path */
-
 #include "game/BootDispatcher.h"
 #include "game/OSAlloc_Game.h"
+extern "C" {
+int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs MSL's ansi_files.h, not on the game units' include path */
+
 }
 
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);

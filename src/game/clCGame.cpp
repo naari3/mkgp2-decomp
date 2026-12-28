@@ -32,14 +32,14 @@
 #include "game/PlayStats.h"
 #include "game/RankLog.h"
 
-extern "C" {
 #include "game/clGame.h"
-extern const int g_mgTimeLimitCard[][3][2];
-extern const int g_mgTimeLimit[][3][2];
 #include "game/SpriteGroupCreate.h"
 #include "sysdolphin/baselib/fobj.h"
-void clEnemyParam_Release();
 #include "game/types/CoinTable.h"
+extern "C" {
+extern const int g_mgTimeLimitCard[][3][2];
+extern const int g_mgTimeLimit[][3][2];
+void clEnemyParam_Release();
 
 /* The four end markers (.sdata2 0x806D6E18..0x806D6E38). Copying one into the
  * last element of a table is not a constant initializer in this compiler, so

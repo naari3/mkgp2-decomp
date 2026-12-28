@@ -1,4 +1,3 @@
-extern "C" {
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
@@ -6,6 +5,27 @@ extern "C" {
 #include "game/TextRenderer_Draw.h"
 #include "game/MiniGame.h"
 #include "game/GameIds.h"
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
+#include "game/clsound/ClSound.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/Vec.h"
+#include "game/types/TextManager.h"
+#include "game/clGame.h"
+#include "game/SpriteHandle.h"
+#include "game/types/InputPlayer.h"
+#include "game/types/str_fns.h"
+#include "game/InputMgr.h"
+#include "game/types/BackupData.h"
+#include "game/clMnSetting.h"
+#include "game/types/clCSPartsInerface.h"
+#include "game/types/clMnPedalTasks.h"
+#include "game/clMnBackTask.h"
+#include "game/SpriteAnimHandle_private.h"
+#include "game/types/clCSPartsChallenge.h"
+#include "game/BootDispatcher.h"
+#include "game/InputButtons.h"
+extern "C" {
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
 extern const int g_resultCupModelRes[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
 extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288, 5290, 5289 };
@@ -15,29 +35,8 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
  * unit emits the base list, vtable, names and records of the class.
  */
 } /* extern "C" */
-#include "game/sprite/Sprite.h"
-#include "game/Rumble.h"
-#include "game/clsound/ClSound.h"
-
-#include "game/types/MtxTypes.h"
-#include "game/types/Vec.h"
-#include "game/types/TextManager.h"
-
-extern "C" {
-#include "game/clGame.h"
-#include "game/SpriteHandle.h"
-}
-
-#include "game/types/InputPlayer.h"
-
-extern "C" {
-#include "game/types/str_fns.h"
 
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/types/BackupData.h"
-}
-#include "game/clMnSetting.h"
 
 /* Sprite group ids of the trophy and its two halves (clCSPartsConquer.cpp reads
  * them too). */
@@ -47,19 +46,7 @@ int sResultFxGroup2Id = 67;
 int sResultFxGroup1Id = 335;
 }
 
-#include "game/types/clCSPartsInerface.h"
-
-
-#include "game/types/clMnPedalTasks.h"
-#include "game/clMnBackTask.h"
-
-
-
 /* The cup trophy shown on the result screen. */
-#include "game/SpriteAnimHandle_private.h"
-#include "game/types/clCSPartsChallenge.h"
-#include "game/BootDispatcher.h"
-#include "game/InputButtons.h"
 
 /* Deferred unit: the definitions run from the last function in the binary
  * (the constructor) to the first (Draw). */

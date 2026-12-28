@@ -54,11 +54,13 @@ typedef struct HSD_MObj {
 #define POBJ_CULLBACK (1 << 15)
 
 #include "sysdolphin/baselib/cobj.h"
-extern void HSD_JObjSetCurrent(HSD_JObj *jobj);
-extern void HSD_DObjSetCurrent(HSD_DObj *dobj);
-extern void HSD_MObjSetCurrent(HSD_MObj *mobj);
-extern void HSD_MObjSetup(HSD_MObj *mobj, u32 renderMode);
-extern void HSD_StateSetCullMode(GXCullMode mode);
+extern "C" {
+void HSD_JObjSetCurrent(HSD_JObj *jobj);
+void HSD_DObjSetCurrent(HSD_DObj *dobj);
+void HSD_MObjSetCurrent(HSD_MObj *mobj);
+void HSD_MObjSetup(HSD_MObj *mobj, u32 renderMode);
+void HSD_StateSetCullMode(GXCullMode mode);
+}
 
 
 #endif

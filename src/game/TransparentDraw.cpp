@@ -14,16 +14,19 @@
  *   0x80065FD8 TransparentDraw_RemoveByOwner    (0xC4)
  */
 
-extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
 #include "game/Scene3D.h"
-
 #include "game/types/TDrawEntry.h"
+#include "game/types/TDrawSlot.h"
+#include "game/types/operator_new.h"
+#include "game/clGame.h"
+#include "game/types/mtx_fns.h"
+extern "C" {
+
 
 /* slot table row (0x14 bytes) */
-#include "game/types/TDrawSlot.h"
 
 extern unsigned char g_transparentDrawActive;  /* .sbss: transparent draw system active */
 extern TDrawObj *g_transparentDrawHead;      /* .sbss: draw chain head */
@@ -31,9 +34,6 @@ extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
 
 /* sysdolphin/baselib/lobj.h returns struct HSD_LObj *; this unit keeps the light as its TDrawObj view */
 extern TDrawObj *HSD_LObjLoadDesc(void *);
-#include "game/types/operator_new.h"
-#include "game/clGame.h"
-#include "game/types/mtx_fns.h"
 /* see HSD_LObjLoadDesc: lobj.h takes void * / struct HSD_LObj *, this unit its TDrawObj view */
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(TDrawObj *);
