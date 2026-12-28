@@ -147,8 +147,8 @@ static inline void ResetPairRecords()
         g_aiPairRecords[i].driver = 0;
         g_aiPairRecords[i].rankDifference = 0;
         g_aiPairRecords[i].waypoint = 0;
-        g_aiPairRecords[i].catchupTimer = 0;
-        g_aiPairRecords[i].catchupDistanceSq = 0.0f;
+        g_aiPairRecords[i].nearPlayerTimer = 0;
+        g_aiPairRecords[i].nearPlayerDistSq = 0.0f;
         g_aiPairRecords[i].nearestKart = -1;
         g_aiPairRecords[i].nearestDriver = 0;
         g_aiPairRecords[i].distanceSquared = 0.0f;
@@ -434,7 +434,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
         distance = 10000000.0f;
         for (int i = 0; i < 8; ++i) {
             AIPairRecord *p = &g_aiPairRecords[i];
-            if (p && p->driver && p->driver != player && p->catchupTimer >= 0) {
+            if (p && p->driver && p->driver != player && p->nearPlayerTimer >= 0) {
                 float (*m)[4] = p->driver->GetKartRootMtx();
                 float y = m[1][3], x = m[0][3], z = m[2][3];
                 Vec3c v(x, y, z);
@@ -452,13 +452,13 @@ void clEnemyThinkBoxGrandPrix::Update() {
             round = g_roundIndex;
             cup = g_cupId;
             GPSpeedParams *t = GetEnemyParam()->GetKartTuningGPSpeedParams(cup, round, nearest);
-            if (p->catchupTimer == 0) p->catchupTimer = (int)(60.0f * t->duration);
-            p->catchupDistanceSq = distance;
+            if (p->nearPlayerTimer == 0) p->nearPlayerTimer = (int)(60.0f * t->duration);
+            p->nearPlayerDistSq = distance;
         } else {
             for (int i = 0; i < 8; ++i) {
                 AIPairRecord *p = &g_aiPairRecords[i];
-                if (p->catchupTimer > 0) p->catchupTimer = 0;
-                p->catchupDistanceSq = 0.0f;
+                if (p->nearPlayerTimer > 0) p->nearPlayerTimer = 0;
+                p->nearPlayerDistSq = 0.0f;
             }
         }
     }
@@ -610,24 +610,24 @@ static inline int HasFlags(ItemEffectBus *status, unsigned long long mask) {
     flags |= status->snapshot;
     return (flags & mask) != 0;
 }
-static inline float GPCatchup(AIPairRecord *record, int kart) {
-    if (record->catchupTimer > 0) {
+static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
+    if (record->nearPlayerTimer > 0) {
         GPSpeedParams *params = GetEnemyParam()->GetKartTuningGPSpeedParams(g_cupId, g_roundIndex, kart);
         if (record->rankDifference < 0) {
             float distance;
-            --record->catchupTimer;
-            if (record->catchupTimer <= 0) record->catchupTimer = -(int)(60.0f * (0.25f * params->duration));
+            --record->nearPlayerTimer;
+            if (record->nearPlayerTimer <= 0) record->nearPlayerTimer = -(int)(60.0f * (0.25f * params->duration));
             distance = 10.0f * (1000.0f * params->aheadDistance);
-            if (distance * distance < record->catchupDistanceSq) return 0.0f;
+            if (distance * distance < record->nearPlayerDistSq) return 0.0f;
             return params->aheadA + params->aheadB;
         } else {
             float distance = 10.0f * (1000.0f * params->behindDistance);
-            if (distance * distance < record->catchupDistanceSq) return 0.0f;
+            if (distance * distance < record->nearPlayerDistSq) return 0.0f;
             return params->behindA + params->behindB;
         }
     } else {
-        if (record->catchupTimer < 0) ++record->catchupTimer;
-        record->catchupDistanceSq = 0.0f;
+        if (record->nearPlayerTimer < 0) ++record->nearPlayerTimer;
+        record->nearPlayerDistSq = 0.0f;
         return 0.0f;
     }
 }
@@ -647,7 +647,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
         int round;
         float min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
         float max = param->GetBaseSpeedMax(cup, round);
-        float bonus = GPCatchup(record, kart);
+        float bonus = NearPlayerBonus(record, kart);
         int rank;
         KartDriver *driver;
         int candidateRank;

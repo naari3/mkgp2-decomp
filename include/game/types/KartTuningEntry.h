@@ -2,7 +2,7 @@
 #define GAME_TYPES_KARTTUNINGENTRY_H
 
 /* The speed bonus of the AI kart nearest the player in a grand prix
- * (GetKartTuningGPSpeedParams, clEnemyThinkBox GPCatchup): while within the
+ * (GetKartTuningGPSpeedParams, clEnemyThinkBox NearPlayerBonus): while within the
  * distance, the kart gets A + B; behind* applies when it is behind the
  * player (+10 in the tables), ahead* when it is ahead (-5). */
 typedef struct GPSpeedParams {

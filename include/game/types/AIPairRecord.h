@@ -24,8 +24,8 @@ typedef struct AIPairRecord {
     /* 0x10 */ int nearestKart;
     /* 0x14 */ struct KartDriver *nearestDriver;
     /* 0x18 */ float distanceSquared;
-    /* 0x1C */ int catchupTimer;
-    /* 0x20 */ float catchupDistanceSq;
+    /* 0x1C */ int nearPlayerTimer;  /* NearPlayerBonus: frames left for the kart nearest the player; < 0 off */
+    /* 0x20 */ float nearPlayerDistSq; /* its squared distance to the player */
     /* 0x24 */ int paceState;  /* AI_PACE_*: closing on or holding behind the next computer kart ahead */
     /* 0x28 */ int paceTimer;  /* frames left in paceState, -1 = none */
     /* 0x2C */ float playerDistance;  /* squared, on the ground plane */
