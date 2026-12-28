@@ -303,16 +303,16 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         Vec3_Add_DestFirst(&item->position, &followingRoot, &work->anchor);
     }
     switch (item->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
         break;
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         break;
     }

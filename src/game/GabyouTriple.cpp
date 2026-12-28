@@ -403,15 +403,15 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 1.5f);
     switch (self->mode) {
-    case 0:
+    case ITEM_REACT_HIT_KART:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
         break;
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
         break;
     }

@@ -76,10 +76,10 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     }
     self->velocity.y += -0.1f;
     switch (self->mode) {
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;
     }
@@ -415,7 +415,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 }
                 sub->smoke = 0;
                 Item_SetState(self, ITEM_STATE_DONE);
-                self->mode = 5;
+                self->mode = ITEM_REACT_TIMEOUT;
             }
         }
         break;

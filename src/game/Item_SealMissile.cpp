@@ -293,16 +293,16 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->anchor);
     }
     switch (self->mode) {
-    case 1:
+    case ITEM_REACT_BLOCKED:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;
     }

@@ -64,17 +64,17 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
         work->u14.groundY = groundY;
     }
     switch (self->mode) {
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = TipForward(self->rotation.x);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         self->rotation.x = TipForward(self->rotation.x);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x =
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
         break;
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         self->rotation.x =
             AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
         break;
@@ -98,19 +98,19 @@ void WanwanItem_Tick(ItemObject *self) {
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
-        case 3:
+        case ITEM_REACT_TETHER:
             WanwanItem_Tether(self, work);
             break;
-        case 4:
+        case ITEM_REACT_ITEM_HIT:
             WanwanItem_FadeOut(self, work);
             break;
-        case 7:
+        case ITEM_REACT_WALL:
             WanwanItem_FadeOut(self, work);
             break;
-        case 9:
+        case ITEM_REACT_FELL:
             WanwanItem_FadeOut(self, work);
             break;
-        case 5:
+        case ITEM_REACT_TIMEOUT:
             WanwanItem_FadeOut(self, work);
             break;
         }
@@ -317,7 +317,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
+            self->mode = ITEM_REACT_TETHER;
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
@@ -339,7 +339,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
+            self->mode = ITEM_REACT_ITEM_HIT;
             return;
         }
         if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
@@ -355,7 +355,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 7;
+            self->mode = ITEM_REACT_WALL;
             return;
         }
         if (Item_AdvanceFallingDrop(self, (-3.0f), &landed, 0) != 0) {
@@ -373,14 +373,14 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 Item_HitOff(self);
                 self->state = ITEM_STATE_REACT;
                 self->step = ITEM_STEP_SETUP;
-                self->mode = 5;
+                self->mode = ITEM_REACT_TIMEOUT;
                 return;
             }
         } else {
             Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
-            self->mode = 9;
+            self->mode = ITEM_REACT_FELL;
         }
         break;
     }

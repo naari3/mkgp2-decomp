@@ -302,16 +302,16 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.groundY = groundY;
     }
     switch (self->mode) {
-    case 4:
+    case ITEM_REACT_ITEM_HIT:
         self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
         break;
-    case 7:
+    case ITEM_REACT_WALL:
         self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
         break;
-    case 9:
+    case ITEM_REACT_FELL:
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
         break;
-    case 5:
+    case ITEM_REACT_TIMEOUT:
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
         break;
     }
