@@ -35,7 +35,6 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
 
 /* The camera scene loaded from an archive. */
 
-static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
 clCamera::clCamera(const char *name) {
 
@@ -303,7 +302,7 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
     GXGetViewportv(viewport);
     matrix = Scene3D_GetView(this);
     GXProject(x, y, z, *matrix, projection, viewport, outX, outY, outDepth);
-    Vec point = s_cameraOrigin;
+    Vec point = { 0.0f, 0.0f, 0.0f };
     Vec transformed;
     point.x = x;
     point.y = y;

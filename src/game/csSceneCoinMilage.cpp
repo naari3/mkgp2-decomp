@@ -56,10 +56,6 @@ struct ItemPose {
 
 #include "game/CoinMilestone.h"
 
-struct Int5 {
-    int v[5];
-};
-
 #include "game/ItemDisplay.h"
 
 extern "C" {
@@ -122,22 +118,6 @@ static const ItemPose kItemPoses[13] = {
  * animations also key their digit slots by these ids. */
 enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
 
-// Zero-valued aggregate defaults from the original resource pool.
-static const int kCounters[5] = {
-    0, 0, 0, 0, 0,
-};
-static const int kWork[16] = {
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0,
-};
-static const int kDigits[4] = {
-    0, 0, 0, 0,
-};
-static const float kDigitPositions[3][4] = {
-    {268.5f, 213.5f, 158.5f, 103.5f},
-    {360.5f, 305.5f, 250.5f, -100.0f},
-    {375.0f, 328.0f, 286.0f, 244.0f},
-};
 
 
 static inline clMenuInput *GetInput() {
@@ -306,6 +286,7 @@ struct ItemWnd {
     void Open();
     void ShowKart();
     void ShowItem();
+    void SetGotItemText();
     void ShowTicket();
     void ShowOther();
     void SetTextAlpha(unsigned int c) {
@@ -509,19 +490,19 @@ void clGetCoinSum::Layout() {
     float px = tracks[3].value;
     float py = tracks[4].value;
     int n = 1;
-    Int5 d = *(const Int5 *)kCounters;
-    d.v[0] = value % 10;
-    d.v[1] = value / 10 % 10;
-    d.v[2] = value / 100 % 10;
-    d.v[3] = value / 1000 % 10;
-    d.v[4] = value / 10000 % 10;
-    if (d.v[4] != 0) {
+    int d[5] = { 0 };
+    d[0] = value % 10;
+    d[1] = value / 10 % 10;
+    d[2] = value / 100 % 10;
+    d[3] = value / 1000 % 10;
+    d[4] = value / 10000 % 10;
+    if (d[4] != 0) {
         n = 5;
-    } else if (d.v[3] != 0) {
+    } else if (d[3] != 0) {
         n = 4;
-    } else if (d.v[2] != 0) {
+    } else if (d[2] != 0) {
         n = 3;
-    } else if (d.v[1] != 0) {
+    } else if (d[1] != 0) {
         n = 2;
     }
     float x = 138.0f + px;
@@ -531,7 +512,7 @@ void clGetCoinSum::Layout() {
         digits[i].Show(x, y, 1.0f);
         digits[i].scaleX = 1.1f;
         digits[i].scaleY = 1.1f;
-        digits[i].resId = i >= n ? RES_BLANK : d.v[i] + RES_COIN_DIGIT_0;
+        digits[i].resId = i >= n ? RES_BLANK : d[i] + RES_COIN_DIGIT_0;
         x -= 42.0f;
     }
     if (flash == 1) {
@@ -821,6 +802,35 @@ extern "C" clSceneInterface *clCSSceneCoinMilage_Create(void) {
 void clCSSceneCoinMilage::Destroy() {
     delete this;
 }
+/* The window's headline: what was won, with the characters the item is for. */
+inline void ItemWnd::SetGotItemText() {
+    char buf[0x40] = "";
+    int kind = ItemUnlockGrid_FindRow(itemId);
+    switch (kind) {
+    case -1:
+        break;
+    case 0:
+    case 1: {
+        FormatItemNames(buf, 0, 1);
+        break;
+    }
+    case 8:
+    case 9: {
+        FormatItemNames(buf, 8, 9);
+        texts[1].advance = -4.0f;
+        break;
+    }
+    default:
+        strcpy(buf, Chara_GetName(kind, -1));
+        break;
+    }
+    if (kind == -1) {
+        texts[1].SetTexture(GetLangText(LANG_GOT_ITEM, -1));
+    } else {
+        texts[1].SetTexture(GetLangText(LANG_GOT_CHARA_ITEM, -1), buf);
+    }
+}
+
 void ItemWnd::Open() {
     switch (sub) {
     case 0: {
@@ -858,9 +868,7 @@ void ItemWnd::Open() {
             spr[2]->SetAnimParam(RES_MILEAGE_DIGIT_0 + 1, RES_BLANK);
             spr[2]->SetAnimParam(RES_MILEAGE_DIGIT_0 + 2, RES_BLANK);
             spr[2]->SetAnimParam(RES_MILEAGE_DIGIT_0 + 3, RES_BLANK);
-            int d[4];
-            struct Digits4 { int v[4]; };
-            *(struct Digits4 *)d = *(const struct Digits4 *)kDigits;
+            int d[4] = { 0 };
             d[0] = coins % 10;
             d[1] = coins / 10 % 10;
             d[2] = coins / 100 % 10;
@@ -879,6 +887,11 @@ void ItemWnd::Open() {
                     row = 2;
                 }
             }
+            static const float kDigitPositions[3][4] = {
+                {268.5f, 213.5f, 158.5f, 103.5f},
+                {360.5f, 305.5f, 250.5f, -100.0f},
+                {375.0f, 328.0f, 286.0f, 244.0f},
+            };
             const float *xs = kDigitPositions[row];
             for (int i = 0; i < 4; i++) {
                 digits[i].Clear();
@@ -921,7 +934,6 @@ void ItemWnd::ShowItem() {
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
         SpriteAnimSample pos;
-        char buf[0x40]; // Sprite::Sample writes a 0x30-byte sprite node record.
         spr[1]->Sample(RES_BLANK, &pos);
         texts[3].SetPos(pos.x, pos.y);
         spr[1]->Sample(0x1ECF, &pos);
@@ -934,32 +946,7 @@ void ItemWnd::ShowItem() {
         texts[4].SetTexture(Item_GetDescription(itemId, 0));
         texts[5].SetTexture(Item_GetDescription(itemId, 1));
         texts[6].SetTexture(Item_GetDescription(itemId, 2));
-        struct Buf40 { char c[0x40]; };
-        *(struct Buf40 *)buf = *(const struct Buf40 *)kWork;
-        int kind = ItemUnlockGrid_FindRow(itemId);
-        switch (kind) {
-        case -1:
-            break;
-        case 0:
-        case 1: {
-            FormatItemNames(buf, 0, 1);
-            break;
-        }
-        case 8:
-        case 9: {
-            FormatItemNames(buf, 8, 9);
-            texts[1].advance = -4.0f;
-            break;
-        }
-        default:
-            strcpy(buf, Chara_GetName(kind, -1));
-            break;
-        }
-        if (kind == -1) {
-            texts[1].SetTexture(GetLangText(LANG_GOT_ITEM, -1));
-        } else {
-            texts[1].SetTexture(GetLangText(LANG_GOT_CHARA_ITEM, -1), buf);
-        }
+        SetGotItemText();
         texts[1].ApplyAlign();
         spr[1]->SetAnimParam(0x1ECF, RES_BLANK);
         spr[1]->SetAnimParam(0x1ED1, RES_BLANK);

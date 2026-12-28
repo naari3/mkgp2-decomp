@@ -68,8 +68,6 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
 }
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
-struct ItemVariants { int items[3]; };
-extern "C" const int kEnemyItemVariants[3];
 
 extern "C" {
 
@@ -273,7 +271,6 @@ static const Vec sKartCorners[4] = {
 };
 static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
-extern const int kEnemyItemVariants[3] = {73,43,62};
 }
 
 static inline void TransformOffset(const KCMatrix *matrix, Vec *offset) {
@@ -587,8 +584,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         direction.z *= scale;
     }
     if (item == ITEM_NAZO_NO_TAMAGO) {
-        ItemVariants variants = *(const ItemVariants *)kEnemyItemVariants;
-        item = variants.items[ItemObject_GetWorkByte(itemObj, 0)];
+        int variants[3] = { 73, 43, 62 };
+        item = variants[ItemObject_GetWorkByte(itemObj, 0)];
     }
     cooldown = EnemyItemTable::Get()->GetCooldown(item);
     switch (EnemyItemTable::Get()->GetReaction(item)) {

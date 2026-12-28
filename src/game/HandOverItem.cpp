@@ -21,7 +21,6 @@
 struct KartDriver;
 struct Vec;
 
-const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
 
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
@@ -113,7 +112,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             sub->blend = 1.0f;
         }
         sub->u14.angle = BuildOrientationFromYaw(0.034906577f + sub->u14.angle);
-        Vec dir = g_handOverDirection;
+        Vec dir = { 0.0f, 7.0f, 10.0f };
         Vec2_RotateY(&dir, &dir, 0.785398f * (float)sin(sub->u14.angle));
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);

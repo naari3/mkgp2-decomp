@@ -14658,3 +14658,12 @@ Still open with this, best plain form so far:
   `__copy`), `T copy = *p;` is one block copy. HandleObstacleHit's 0x1EC-byte
   "event" with a `char raw[]` union was simply an ItemObject initialized that
   way, after the early returns.
+- Where a constant lies in .rodata tells whether it was a local's
+  initializer. A `static const` at file scope is emitted at its definition, an
+  initializer (`Vec up = { 0, 1, 0 };`, `int d[4] = { 0 };`, `char b[64] = "";`)
+  where its function is parsed, and the strings of a table just before the
+  table. So `*(Buf40 *)buf = *(const Buf40 *)kZeros;` is plain
+  `char buf[0x40] = "";`. When all of a file's constants are written that way
+  and one still lands in the wrong place, the order of the functions is wrong
+  or that code was an inline function defined further up
+  (ItemWnd::SetGotItemText, clCSSceneAttract's parts).

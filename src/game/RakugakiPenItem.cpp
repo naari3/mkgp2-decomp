@@ -87,7 +87,6 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
-static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
 
 static inline float RakugakiPenItem_Blend(float a, float b, float t) {
     return a * (1.0f - t) + b * t;
@@ -168,7 +167,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         item->subStep = 0;
     case ITEM_STEP_RUN: {
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, 15));
-        Vec endpoint = sZeroEndpoint;
+        Vec endpoint = { 0.0f, 0.0f, 0.0f };
         switch (item->subStep) {
         case ITEM_STEP_SETUP: {
             Item_Stop(item);

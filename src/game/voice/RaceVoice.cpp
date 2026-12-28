@@ -213,7 +213,6 @@ static MidRaceTrigger g_voiceMidRaceTriggers[5][2] = {
  * a file-scope constant: the target places it ahead of every float constant
  * of the file). */
 typedef struct VoiceList3 { short v[3]; } VoiceList3;
-static const VoiceList3 kBehindPhrases = { VOICE_LIVE_Z256, VOICE_LIVE_Z257, VOICE_LIVE_Z258 };
 VoiceClip g_voiceClipTable[642] = {
     { 0, { 0, 0, 0 }, 1.42f, "live_A01.dsp" },
     { 0, { 0, 0, 0 }, 1.46f, "live_A02.dsp" },
@@ -4715,7 +4714,7 @@ void RaceVoice_TickReactionCalls(void) {
             }
         } break;
         default: {
-            VoiceList3 backList = kBehindPhrases;
+            VoiceList3 backList = { VOICE_LIVE_Z256, VOICE_LIVE_Z257, VOICE_LIVE_Z258 };
             int i;
             for (i = 0; i < 3; i++) {
                 short voice;

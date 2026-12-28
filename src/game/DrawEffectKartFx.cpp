@@ -202,7 +202,6 @@ static inline int DecayTo(float *value, float step, float minimum) {
     return 0;
 }
 
-typedef struct DustPositions { Vec entries[7]; } DustPositions;
 
 static inline int Expired(DrawEffect *effect, float decay)
 {
@@ -2385,7 +2384,6 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     }
 }
 
-const Vec g_boostRayOffset = { 0.0f, 0.0f, -7.0f };
 
 void KartFx_DriftBlurTick(DrawEffect *effect) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
@@ -2408,7 +2406,7 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
     if (effect->variant != 0) {
         Mtx_TransposeToMtx44(offsetMatrix, effect->work.driver->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&translation, offsetMatrix);
-        Vec offset = g_boostRayOffset;
+        Vec offset = { 0.0f, 0.0f, -7.0f };
         Mtx44_TransformVec3(&offset, offsetMatrix, offset);
         Vec3_Subtract_DestFirst(&offset, &offset, &translation);
         Vec3_Add_DestFirst(&center, &center, &offset);
@@ -3599,19 +3597,18 @@ void KartFx_CreamSpawnerTick(DrawEffect *effect)
     effect->Free();
 }
 
-const Vec g_dustStreamerPositions[7] = {
-    { 0.0f, 0.83f, 0.0f },
-    { -0.65f, -0.46f, 0.01f },
-    { -0.71f, 0.2f, 0.02f },
-    { -0.63f, 0.57f, 0.03f },
-    { 0.42f, 0.43f, 0.04f },
-    { 0.64f, -0.09f, 0.05f },
-    { 0.63f, -0.55f, 0.06f }
-};
 
 void KartFx_CreamTick(DrawEffect *effect)
 {
-    DustPositions positions = *(const DustPositions *)g_dustStreamerPositions;
+    Vec positions[7] = {
+        { 0.0f, 0.83f, 0.0f },
+        { -0.65f, -0.46f, 0.01f },
+        { -0.71f, 0.2f, 0.02f },
+        { -0.63f, 0.57f, 0.03f },
+        { 0.42f, 0.43f, 0.04f },
+        { 0.64f, -0.09f, 0.05f },
+        { 0.63f, -0.55f, 0.06f }
+    };
     Vec transformed;
     float scale;
     switch (effect->state) {
@@ -3619,7 +3616,7 @@ void KartFx_CreamTick(DrawEffect *effect)
         if (effect->variant == 0) effect->slot.BindResourceEx(0x73, 0);
         else effect->slot.BindResourceEx(0x74, 0);
         effect->slot.active = 1;
-        Vec3_Copy(&effect->pos, &positions.entries[effect->variant]);
+        Vec3_Copy(&effect->pos, &positions[effect->variant]);
         if (effect->variant != 0)
             effect->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
         effect->scale = 1.0f;
