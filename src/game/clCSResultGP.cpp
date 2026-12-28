@@ -70,6 +70,12 @@ clCSResultGP::~clCSResultGP() {
     }
 }
 
+/* While on: makes a kart model for each ranked slot (the local player's at
+ * twice the size), and after 300 frames drives them in from the right one
+ * after another (each starts once the one before passes x 510), pops its
+ * rank number (sp_res_no_s, 0x96B + place) and then shows its face and
+ * name. The rank parts (clCSPartsResultRank) and the goal logo are updated
+ * after. */
 void clCSResultGP::Update() {
     int i;
     if (this->goal != 0 && this->goal->finishState >= 2) {
