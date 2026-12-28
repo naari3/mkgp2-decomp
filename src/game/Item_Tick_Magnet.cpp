@@ -25,7 +25,7 @@ void Item_Tick_Magnet(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x94); /* it_w_07_magnet.dat */
+        self->sprite.Init(0x94); /* it_w_07_magnet.dat */
         Item_ShowFadingIn(self);
         w->fx = DrawEffect_SpawnDirect(MagnetRing_Update);
         self->state = ITEM_STATE_ACTIVE;

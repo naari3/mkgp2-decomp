@@ -107,15 +107,15 @@ void ItemObject_Tick_Harisenbon(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x2D); /* it_c_04_harisenbon_A.dat */
+        self->sprite.Init(0x2D); /* it_c_04_harisenbon_A.dat */
         self->sprite.flags = 4;
         for (i = 0; i < 2; i++) {
             sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->children[i] != 0) {
                 if (i == 0) {
-                    sub->children[i]->sprite.InitNonLoop(0x2E); /* it_c_04_harisenbon_B.dat */
+                    sub->children[i]->sprite.Init(0x2E); /* it_c_04_harisenbon_B.dat */
                 } else {
-                    sub->children[i]->sprite.InitNonLoop(0x2F); /* it_c_04_harisenbon_C.dat */
+                    sub->children[i]->sprite.Init(0x2F); /* it_c_04_harisenbon_C.dat */
                 }
                 sub->children[i]->sprite.flags = 4;
                 sub->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);

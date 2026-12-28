@@ -41,7 +41,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x95); /* it_k_03_triple_banana.dat */
+        self->sprite.Init(0x95); /* it_k_03_triple_banana.dat */
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
         self->sprite.flags = 4;
@@ -52,7 +52,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 sub->items[i]->common.owner = sub->owner;
                 sub->items[i]->common.driver = sub->driver;
                 sub->items[i]->parent = self;
-                sub->items[i]->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
+                sub->items[i]->sprite.Init(0x96); /* it_k_03_triple_banana_model.dat */
                 sub->items[i]->sprite.flags = 4;
                 sub->items[i]->hitPriority = 3;
                 sub->items[i]->hitState = ITEMHIT_OFF;

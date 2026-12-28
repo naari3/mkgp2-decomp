@@ -55,9 +55,9 @@ void Item_Tick_SealMissile(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-            self->sprite.InitNonLoop(0x58); /* it_e_05_jump_seal.dat */
+            self->sprite.Init(0x58); /* it_e_05_jump_seal.dat */
         } else {
-            self->sprite.InitNonLoop(0x59); /* it_c_12_cans.dat */
+            self->sprite.Init(0x59); /* it_c_12_cans.dat */
         }
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:

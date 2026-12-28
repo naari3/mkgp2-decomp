@@ -111,7 +111,7 @@ public:
     float rot[3];
     float scale[3];
     float color[4];
-    int renderFlags;
+    int renderFlags;  /* JObj flags set on the model each draw: JOBJ_RBILLBOARD or 0 */
     unsigned char uvMtxValid;
     unsigned char pad41[3];
     float uvMtx[3][4];

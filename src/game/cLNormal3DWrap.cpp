@@ -23,6 +23,7 @@
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/tobj.h"
+#include "game/types/HSD_JObj.h"
 extern "C" {
 
 int g_normal3DWrapActiveCount; /* active slot count */
@@ -77,7 +78,7 @@ void cLNormal3DWrap_Slot::Render() {
         obj->SetRotationQuat(rot[0], rot[1], rot[2]);
     }
     obj->SetColorRGBA(0, color[0], color[1], color[2], color[3]);
-    obj->ClearJObjFlagsAll(0x800);
+    obj->ClearJObjFlagsAll(JOBJ_RBILLBOARD);
     obj->SetJObjFlagsAll(renderFlags);
     if (uvMtxValid == 1) {
         HSD_TObjSetUVMtx(uvMtx);

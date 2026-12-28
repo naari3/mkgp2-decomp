@@ -47,7 +47,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x8E); /* it_w_02_rabbit_jump.dat */
+        self->sprite.Init(0x8E); /* it_w_02_rabbit_jump.dat */
         Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

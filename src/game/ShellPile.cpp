@@ -243,7 +243,7 @@ void ShellPilePiece_Tick(ItemObject *self) {
         case ITEM_HEART:
             break;
         }
-        self->sprite.InitNonLoop(cfg->modelIndex);
+        self->sprite.Init(cfg->modelIndex);
         self->sprite.SetJointVisibilityByName(cfg->mainJoint, JOBJ_HIDDEN, 1);
         for (i = 0; i < cfg->count; i++) {
             self->sprite.SetJointVisibilityByName(cfg->pieces[i].joint, JOBJ_HIDDEN, 1);

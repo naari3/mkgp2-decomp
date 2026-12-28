@@ -19,7 +19,7 @@ enum SpriteAnimState {
 };
 struct SpriteSlot {
     /* 0x000 */ unsigned char flags;
-    /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitLoop, 1 = SpriteSlot::InitNonLoop */
+    /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitBillboard, 1 = SpriteSlot::Init; never read */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct clNormal3D *object;  /* the model */
     /* 0x008 */ unsigned char modelIndex;  /* row of g_itemDescriptorTable */
@@ -58,8 +58,8 @@ struct SpriteSlot {
     void RegisterDraw();
     void TickAnim();
     void AdvanceFrame();
-    void InitLoop(unsigned char modelIndex);
-    void InitNonLoop(unsigned char modelIndex);
+    void InitBillboard(unsigned char modelIndex);
+    void Init(unsigned char modelIndex);
 
     void BuildJoint12EulerTransform(struct KartDriver *driver, Vec offset, Vec euler, float scale);
 };

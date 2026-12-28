@@ -49,7 +49,7 @@ void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x40); /* it_j_02_onchi_speaker.dat */
+        item->sprite.Init(0x40); /* it_j_02_onchi_speaker.dat */
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:

@@ -42,7 +42,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x57); /* it_q_03_kinoko_powder.dat */
+        self->sprite.Init(0x57); /* it_q_03_kinoko_powder.dat */
         Item_StartSpriteAnim(self, 8);
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:

@@ -80,13 +80,13 @@ void Item_Tick_Kumo(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_RAI_UN:
-            self->sprite.InitNonLoop(0x6C); /* it_c_09_thunder_missile.dat */
+            self->sprite.Init(0x6C); /* it_c_09_thunder_missile.dat */
             break;
         case ITEM_YUKI_GUMO:
-            self->sprite.InitNonLoop(0x6D); /* it_c_10_snow_missile.dat */
+            self->sprite.Init(0x6D); /* it_c_10_snow_missile.dat */
             break;
         case ITEM_AMA_GUMO:
-            self->sprite.InitNonLoop(0x6E); /* it_e_03_rain_missile.dat */
+            self->sprite.Init(0x6E); /* it_e_03_rain_missile.dat */
             break;
         }
         self->sprite.flags = 4;

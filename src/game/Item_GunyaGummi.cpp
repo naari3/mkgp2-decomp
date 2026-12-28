@@ -69,7 +69,7 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x92); /* it_w_05_gunya_gumi.dat */
+        self->sprite.Init(0x92); /* it_w_05_gunya_gumi.dat */
         Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

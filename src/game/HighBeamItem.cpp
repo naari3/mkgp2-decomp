@@ -55,7 +55,7 @@ void HighBeamItem_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x52); /* it_b_01_high_beam.dat */
+        self->sprite.Init(0x52); /* it_b_01_high_beam.dat */
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:

@@ -10,6 +10,7 @@
 #include "game/types/clDrawManager.h"
 #include "game/cLNormal3DWrap.h"
 #include "game/clDrawManager.h"
+#include "game/types/HSD_JObj.h"
 class clDrawManager;
 
 struct cLNormal3DWrap_Slot;
@@ -25,13 +26,14 @@ struct clNormal3DNodeManager;
 
 void VfxSlot_RegisterDraw(VfxSlot *self);
 
-/* Bind a VFX slot to a model resource like VfxSlot::BindResource; an unlit
- * slot (lit == 0) also gets render flag 0x800. */
-void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
+/* Bind a VFX slot to a model resource like VfxSlot::BindResource; with
+ * noBillboard 0 (what every caller passes) the model turns to face the camera
+ * (JOBJ_RBILLBOARD), as the sprite-like effects do. */
+void VfxSlot::BindResourceEx(unsigned int resource, int noBillboard) {
     cLNormal3DWrap_Slot *slot;
 
     this->flags = 0;
-    if (lit == 0) {
+    if (noBillboard == 0) {
         this->kind = 0x10;
     } else {
         this->kind = 0x11;
@@ -39,8 +41,8 @@ void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
     this->resource = resource;
     this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
     slot = this->slot;
-    if (lit == 0) {
-        slot->SetRenderFlags(0x800);
+    if (noBillboard == 0) {
+        slot->SetRenderFlags(JOBJ_RBILLBOARD);
     }
     slot->SetAnimSpeed(0.0f);
     StartVisible();

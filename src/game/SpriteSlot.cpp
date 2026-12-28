@@ -34,8 +34,9 @@ static inline float SpriteSlot_GetFrame(SpriteSlot *slot)
     return e->start + slot->frame;
 }
 
-/* Initialize the sprite slot and start the first model animation. */
-void SpriteSlot::InitNonLoop(unsigned char modelIndex) {
+/* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
+ * and start its first animation. */
+void SpriteSlot::Init(unsigned char modelIndex) {
     this->flags = 0;
     this->mode = 1;
     this->modelIndex = modelIndex;
@@ -48,12 +49,14 @@ void SpriteSlot::InitNonLoop(unsigned char modelIndex) {
     SetAnimFrameAndApplyScale(0, 0.0f);
 }
 
-void SpriteSlot::InitLoop(unsigned char modelIndex) {
+/* Init, with every joint of the model a billboard (JOBJ_RBILLBOARD):
+ * fireball_mario.dat, it_g_00_shield.dat, smoke_poly.dat and a few more. */
+void SpriteSlot::InitBillboard(unsigned char modelIndex) {
     this->flags = 0;
     this->mode = 0;
     this->modelIndex = modelIndex;
     this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    this->object->SetJObjFlagsAll(0x800);
+    this->object->SetJObjFlagsAll(JOBJ_RBILLBOARD);
     ClearAnimSpeed();
     this->speed = 1.0f;
     this->animated = 1;

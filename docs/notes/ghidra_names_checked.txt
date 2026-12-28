@@ -257,8 +257,8 @@ SpriteHandle_SetActiveFlag
 SpriteHandle_SetCornerAlpha
 SpriteLayer_SetResource
 SpriteSlot_Destroy
-SpriteSlot_InitLoop
-SpriteSlot_InitNonLoop
+SpriteSlot_InitBillboard
+SpriteSlot_Init
 SpriteSlot_RegisterDraw
 SpriteSlot_Render
 SpriteSlot_SetAnimFrameAndApplyScale

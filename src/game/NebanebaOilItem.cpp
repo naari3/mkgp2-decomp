@@ -54,7 +54,7 @@ void NebanebaOilItem_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        self->sprite.InitNonLoop(0x4c); /* it_c_07_neba_oil.dat */
+        self->sprite.Init(0x4c); /* it_c_07_neba_oil.dat */
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         sub->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(self, 3);

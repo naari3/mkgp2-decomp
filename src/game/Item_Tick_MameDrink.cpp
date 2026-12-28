@@ -27,7 +27,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop((unsigned char)g_mameDrinkModelIndex);
+        self->sprite.Init((unsigned char)g_mameDrinkModelIndex);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);

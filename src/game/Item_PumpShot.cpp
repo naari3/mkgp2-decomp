@@ -118,12 +118,12 @@ void Item_Tick_Pump(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop((unsigned char)g_pumpModelIndex);
+        self->sprite.Init((unsigned char)g_pumpModelIndex);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.flags = 4;
         sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (sub->child) {
-            sub->child->sprite.InitNonLoop((unsigned char)g_pumpStandModelIndex);
+            sub->child->sprite.Init((unsigned char)g_pumpStandModelIndex);
             sub->child->sprite.SetMatrixSourceEnabled_WithReseed(1);
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
@@ -385,7 +385,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x99); /* it_w_09_pump_ball.dat */
+        self->sprite.Init(0x99); /* it_w_09_pump_ball.dat */
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;

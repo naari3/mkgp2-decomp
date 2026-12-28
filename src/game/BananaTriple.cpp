@@ -101,7 +101,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
             state->variant = 4;
             break;
         }
-        item->sprite.InitNonLoop(g_bananaTripleModelIndex[state->variant]);
+        item->sprite.Init(g_bananaTripleModelIndex[state->variant]);
         item->sprite.flags = 4;
         item->sprite.SetMatrixSourceEnabled_WithReseed(1);
         state->applyTransform = 1;

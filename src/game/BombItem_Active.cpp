@@ -61,7 +61,7 @@ void BombItem_Update(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         work->active = 1;
-        item->sprite.InitNonLoop(0x4D); /* it_o_05_bom_hei.dat */
+        item->sprite.Init(0x4D); /* it_o_05_bom_hei.dat */
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
         /* fall through */

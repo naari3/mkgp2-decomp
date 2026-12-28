@@ -39,7 +39,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        self->sprite.InitNonLoop(0x87); /* it_v_03_bag.dat */
+        self->sprite.Init(0x87); /* it_v_03_bag.dat */
         Item_StartActiveWithPriority(self, 0);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

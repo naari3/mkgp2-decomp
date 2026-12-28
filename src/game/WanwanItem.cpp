@@ -86,7 +86,7 @@ void WanwanItem_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x4e); /* it_l_05_wanwan.dat */
+        self->sprite.Init(0x4e); /* it_l_05_wanwan.dat */
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;

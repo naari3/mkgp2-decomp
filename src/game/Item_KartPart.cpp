@@ -70,13 +70,13 @@ void Item_Tick_KartPart(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_ONBORO_HANDLE:
-            self->sprite.InitNonLoop(0x5A); /* it_c_03_old_handle.dat */
+            self->sprite.Init(0x5A); /* it_c_03_old_handle.dat */
             break;
         case ITEM_DEKATIBI_TIYA:
-            self->sprite.InitNonLoop(0x5B); /* it_c_02_dekachibi_tire.dat */
+            self->sprite.Init(0x5B); /* it_c_02_dekachibi_tire.dat */
             break;
         case ITEM_KAKUKAKU_TIYA:
-            self->sprite.InitNonLoop(0x5C); /* it_c_01_kaku_tire.dat */
+            self->sprite.Init(0x5C); /* it_c_01_kaku_tire.dat */
             break;
         }
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);

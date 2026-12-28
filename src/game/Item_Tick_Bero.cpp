@@ -24,7 +24,7 @@ void Item_Tick_Bero(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x75); /* yoshi_bero.dat */
+        self->sprite.Init(0x75); /* yoshi_bero.dat */
         self->sprite.animated = 0;
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         w->u00.directHit = 0;

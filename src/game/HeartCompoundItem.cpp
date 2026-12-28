@@ -52,7 +52,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(g_heartCompoundModelIndex);
+        self->sprite.Init(g_heartCompoundModelIndex);
         self->sprite.flags = 4;
         sub->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
         Item_SetState(self, ITEM_STATE_ACTIVE);

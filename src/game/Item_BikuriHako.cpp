@@ -48,7 +48,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x90); /* it_w_04_bikkuri.dat */
+        self->sprite.Init(0x90); /* it_w_04_bikkuri.dat */
         self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
         self->sprite.SetScale(-1.0f);
         self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);
