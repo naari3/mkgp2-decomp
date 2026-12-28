@@ -487,10 +487,9 @@ static inline void SetMixFormatS56(clSprite *node) {
         GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
     }
 }
-static inline TPLTexture *GetTextureEntriesS56(const clTPLLoad *bank) { return bank->textures; }
 static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
     clTPLLoad *bank = owner->p;
-    TPLTexture *entries = GetTextureEntriesS56(bank);
+    TPLTexture *entries = bank->GetTextures();
     if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
         g_g2dCachedDraw.texture = &entries[s->texIndex];
         TEXDescriptor *entry = TEXGetPaletteEntry(bank->palette, s->texIndex);

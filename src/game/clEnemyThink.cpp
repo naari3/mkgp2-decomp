@@ -516,13 +516,6 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 }
 
 /* 0x801E66B4: pushed by another kart */
-/* The kart this controller drives, and a kart's item bus. Collide reaches
- * the bus through both, twice: the compiler then shares the driver pointer
- * but reads the bus again for `nextTarget = other` (`lwz r5, 0x304(r7)`), as
- * the target does. With the two reads written out (`driver->itemBus`, with
- * or without a local) the bus pointer is shared as well, one instruction
- * short; that form was held by `#pragma opt_common_subs off` until 12-24. */
-static inline KartDriver *ThinkDriver(clEnemyThink *think) { return think->driver.p; }
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;
     ItemEffectBus *status;

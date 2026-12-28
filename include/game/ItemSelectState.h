@@ -24,5 +24,6 @@ struct ItemSelectState {
     void Update();
     void InitSprites();
     void FillRemainingSlots();
+    RefillChoice *GetRefillChoice() const { return refill; }
 };
 #endif

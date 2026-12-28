@@ -42,6 +42,7 @@ public:
     float CalcCenter(int index, const RivalPosition *position);
     void UpdateFaces();
     void SetPath(PathManager *path);
+    PathManager *GetPath() const { return path; }
 };
 
 #endif /* GAME_TYPES_CLMRRDISP2_H */

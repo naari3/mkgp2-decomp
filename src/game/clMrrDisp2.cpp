@@ -663,9 +663,8 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
     float c = cosf(angle);
     return atan2f(x * c - z * s, x * s + z * c);
 }
-static inline PathManager *PathOf(clMrrDisp2 *self) { return self->path; }
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
-    PathManager *path = PathOf(this);
+    PathManager *path = this->GetPath();
     int total = path->cursor.GetTotalCount();
     /* `long`: the advanced index becomes its own temp numbered above `position`
        (regalloc_patterns 95); with `int` it stays the parameter and r28/r29 swap. */

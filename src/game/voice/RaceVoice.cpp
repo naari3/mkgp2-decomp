@@ -1258,9 +1258,6 @@ static inline struct clCarObject *Countdown_Item(int index) {
     Countdown_ItemColumn(&cursor);
     return *(struct clCarObject *const *)(cursor + index * sizeof(RaceEntry));
 }
-static inline int MidRaceParticipant(RaceEntry *entry) {
-    return entry->kart->participantIndex;
-}
 static inline short RankVoice(int rank) {
     if (rank >= 0 && rank <= 5) {
         return rank + 0x113;
@@ -3378,8 +3375,8 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     }
     default: {
         int diff = g_raceRankingPathObject->CompareKartProgress(
-            MidRaceParticipant(g_voiceRankEntries[0]),
-            MidRaceParticipant(&g_raceEntryArray[g_voiceTopParticipantEntry]));
+            g_voiceRankEntries[0]->kart->GetParticipantIndex(),
+            g_raceEntryArray[g_voiceTopParticipantEntry].kart->GetParticipantIndex());
         if (diff < 3) {
             VoiceQueue_Push(VOICE_LIVE_Z158, -1, 0, 1);
             VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_voiceTopParticipantEntry].character,
@@ -4039,8 +4036,8 @@ void RaceVoice_TickMidRaceCall(void) {
                         }
                     }
                 }
-                gap = g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]),
-                                                                   MidRaceParticipant(byRank[second]));
+                gap = g_raceRankingPathObject->CompareKartProgress(byRank[first]->kart->GetParticipantIndex(),
+                                                                   byRank[second]->kart->GetParticipantIndex());
                 if (gap >= 7) {
                     if (g_voiceTickCounter % 3 == 0) {
                         QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
@@ -4085,8 +4082,8 @@ void RaceVoice_TickMidRaceCall(void) {
                         }
                     }
                 }
-                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]),
-                                                                 MidRaceParticipant(byRank[third])) <= 0) {
+                if (g_raceRankingPathObject->CompareKartProgress(byRank[first]->kart->GetParticipantIndex(),
+                                                                 byRank[third]->kart->GetParticipantIndex()) <= 0) {
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[first]));
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
@@ -4098,8 +4095,8 @@ void RaceVoice_TickMidRaceCall(void) {
                     g_voiceMidRaceIndex++;
                     return;
                 }
-                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[second]),
-                                                                 MidRaceParticipant(byRank[third])) >= 7) {
+                if (g_raceRankingPathObject->CompareKartProgress(byRank[second]->kart->GetParticipantIndex(),
+                                                                 byRank[third]->kart->GetParticipantIndex()) >= 7) {
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
                     if (g_voiceTickCounter % 2 == 0) {
                         QUEUE_VOICE(0x1A5);
@@ -4109,10 +4106,10 @@ void RaceVoice_TickMidRaceCall(void) {
                     g_voiceMidRaceIndex++;
                     return;
                 }
-                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]),
-                                                                 MidRaceParticipant(byRank[second])) >= 7 &&
-                    g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[second]),
-                                                                 MidRaceParticipant(byRank[third])) <= 0) {
+                if (g_raceRankingPathObject->CompareKartProgress(byRank[first]->kart->GetParticipantIndex(),
+                                                                 byRank[second]->kart->GetParticipantIndex()) >= 7 &&
+                    g_raceRankingPathObject->CompareKartProgress(byRank[second]->kart->GetParticipantIndex(),
+                                                                 byRank[third]->kart->GetParticipantIndex()) <= 0) {
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
                     QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
                     if (g_voiceTickCounter % 2 == 0) {
@@ -4123,10 +4120,10 @@ void RaceVoice_TickMidRaceCall(void) {
                     g_voiceMidRaceIndex++;
                     return;
                 }
-                if (g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[first]),
-                                                                 MidRaceParticipant(byRank[second])) >= 7 &&
-                    g_raceRankingPathObject->CompareKartProgress(MidRaceParticipant(byRank[second]),
-                                                                 MidRaceParticipant(byRank[third])) >= 7) {
+                if (g_raceRankingPathObject->CompareKartProgress(byRank[first]->kart->GetParticipantIndex(),
+                                                                 byRank[second]->kart->GetParticipantIndex()) >= 7 &&
+                    g_raceRankingPathObject->CompareKartProgress(byRank[second]->kart->GetParticipantIndex(),
+                                                                 byRank[third]->kart->GetParticipantIndex()) >= 7) {
                     if (g_voiceTickCounter % 3 == 0) {
                         QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
                         QUEUE_VOICE(0x1A3);

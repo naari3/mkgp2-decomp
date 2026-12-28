@@ -204,6 +204,14 @@ struct ItemEffectTable {
     int ApplyTableEffect(int itemId, ItemObject *itemObj, int duration);
     inline void Clear();
     inline ItemEffectTable(clCarObject *o);
+    int GetEffectItemId() const { return effectItemId; }
+    /* The first lane's running effect, 0 when it runs none. */
+    int GetEventMode() const {
+        if ((unsigned char)(lanes[0].itemId >= 0) == 1) {
+            return lanes[0].mode;
+        }
+        return 0;
+    }
 };
 
 /* item effect bus with the u64 flag word exposed (flags @ +0x10) */
@@ -584,19 +592,6 @@ inline void ItemSecondaryLane::Clear() {
         itemId = -1;
         blend = 0.0f;
     }
-}
-
-/* The flag set that the item effects of this kart are kept in. */
-static inline int ItemEffectTable_GetEffectItemId(ItemEffectTable *table) {
-    return table->effectItemId;
-}
-
-/* The first lane's running effect, 0 when it runs none. */
-static inline int ItemEffectTable_GetEventMode(ItemEffectTable *table) {
-    if ((unsigned char)(table->lanes[0].itemId >= 0) == 1) {
-        return table->lanes[0].mode;
-    }
-    return 0;
 }
 
 /* Take coins from a kart without the coin system's effects. */
@@ -2047,7 +2042,7 @@ int clCarObject::HandleObstacleHit(
     case 0:
         this->effectTable->Clear();
         this->hopping = 0;
-        eventMode = ItemEffectTable_GetEventMode(this->effectTable.get());
+        eventMode = this->effectTable->GetEventMode();
         bus->ApplyItemEventSet(id, eventMode);
         this->visual.get()->SetSecondaryItemVisual(id, 1);
         this->audio.get()->PlayHitConfirmSE(id);
@@ -2128,9 +2123,9 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     case 0:
         this->hopping = 0;
-        id2 = ItemEffectTable_GetEffectItemId(this->effectTable.get());
+        id2 = this->effectTable->GetEffectItemId();
         this->secondary->Clear();
-        eventMode = ItemEffectTable_GetEventMode(this->effectTable.get());
+        eventMode = this->effectTable->GetEventMode();
         bus->ApplyItemEventSet(id2, eventMode);
         this->visual.get()->SetSecondaryItemVisual(id2, 1);
         this->audio.get()->PlayHitConfirmSE(id2);

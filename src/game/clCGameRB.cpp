@@ -942,10 +942,6 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     return dist;
 }
 
-static inline int RR_Lap(KartDriver *driver) {
-    return driver->lapSegment;
-}
-
 /* The follower comes in untyped: the conversion makes a copy of the pointer,
  * so a caller that has already read f->lane reads it again here (as the
  * target does in RIRival::Tactics). */
@@ -993,7 +989,7 @@ void RIRival::Tactics() {
     if (this->render == 0) {
         return;
     }
-    if (RR_Lap(this->render) != RR_Lap(this->car->GetDriver())) {
+    if (this->render->GetLapSegment() != this->car->GetDriver()->GetLapSegment()) {
         return;
     }
     mtx = this->car->GetDriver()->GetKartRootMtx();

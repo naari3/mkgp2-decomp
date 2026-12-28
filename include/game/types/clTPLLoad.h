@@ -40,6 +40,7 @@ public:
     TPLTexture *textures; /* one bound texture per palette entry */
     clTPLLoad(const char *name);
     virtual ~clTPLLoad();
+    TPLTexture *GetTextures() const { return textures; }
 };
 
 #endif /* GAME_TYPES_CLTPLLOAD_H */

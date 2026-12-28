@@ -588,8 +588,6 @@ static inline void VsSeedRandom(void)
     ReplayRandCursor_Reset();
 }
 
-static inline int VsRank(KartDriver *r) { return r->humanRank; }
-
 /* One frame of a linked (VS) race. Before the race it steps the sync
  * targets: on SYNC_RACE_ENTER it applies the course choice and builds the
  * race (VSMode_Init), on SYNC_RACE_WAIT it seeds the shared random numbers
@@ -996,7 +994,7 @@ int clGameBattle::Update()
             } else {
                 for (int j = 0; j < 4; j++) {
                     if (g_carObjects[j] != 0) {
-                        if (VsRank(g_carObjects[j]->GetDriver()) == VsRank(render) - 1) {
+                        if (g_carObjects[j]->GetDriver()->GetHumanRank() == render->GetHumanRank() - 1) {
                             render->gapToNext =
                                 g_vsPathManager->CompareKartProgress(g_carPathIds[j], g_carPathIds[i]);
                         }
