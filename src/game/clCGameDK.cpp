@@ -102,15 +102,15 @@ struct IconSet {
     unsigned char exiting;
     float slide;
     IconSet(int count, const IconPos *pos) {
-        PreloadResource(0x14B9);
-        PreloadResource(0x14C4);
+        PreloadResource(RES_CH_COUNTER_PLATE);
+        PreloadResource(RES_CH_COUNTER_SLASH);
         PreloadResource(RES_COIN_DIGIT_0);
-        icons[0].resId = 0x14B9;
-        icons[1].resId = 0x14C7;
-        icons[2].resId = 0x14C5;
+        icons[0].resId = RES_CH_COUNTER_PLATE;
+        icons[1].resId = RES_CH_COUNTER_NOKONOKO;
+        icons[2].resId = RES_CH_COUNTER_TIMES;
         icons[3].resId = RES_BLANK;
         icons[4].resId = RES_COIN_DIGIT_0;
-        icons[5].resId = 0x14C4;
+        icons[5].resId = RES_CH_COUNTER_SLASH;
         icons[6].resId = count / 10 + RES_COIN_DIGIT_0;
         icons[7].resId = count % 10 + RES_COIN_DIGIT_0;
         icons[5].scaleX = 0.8f;

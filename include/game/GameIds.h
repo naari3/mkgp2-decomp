@@ -140,6 +140,25 @@ enum CutinPopSprite {
     RES_CUTIN_POP_GLOW = 0xC6E         /* a glowing frame, drawn additively */
 };
 
+/* The item counter of the challenge rounds (tpl2_JP_DK_CHALLENGE.tpl;
+ * clCGameDK.cpp, clCGameYI.cpp): a plate, the item, "x", the count, "/",
+ * the target. */
+enum ChallengeCounterSprite {
+    RES_CH_COUNTER_PLATE = 0x14B9,   /* the blue plate behind it */
+    RES_CH_COUNTER_SLASH = 0x14C4,   /* "/" */
+    RES_CH_COUNTER_TIMES = 0x14C5,   /* the multiplication sign */
+    RES_CH_COUNTER_NOKONOKO = 0x14C7 /* a Koopa Troopa */
+};
+
+/* The challenge invitation after a cup (clCSPartsChallenge.cpp) and the
+ * accolade screens (clCSSceneAccolade.cpp); each with its alpha image. */
+enum ChallengeInviteSprite {
+    RES_AWARD_BANNER = 0x14E5,       /* the blue chequered banner (tpl2_JP_res_award01.tpl) */
+    RES_AWARD_BANNER_ALPHA = 0x14F5,
+    RES_INVITE_LETTER = 0x1CDA,      /* the sealed letter (tpl2_res_msg_toCH.tpl) */
+    RES_INVITE_LETTER_ALPHA = 0x1CDD
+};
+
 /* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the
  * select screens: the steering wheel and pedal animations, the time-limit
  * counter, the button captions and the arrows. Names describe what the
