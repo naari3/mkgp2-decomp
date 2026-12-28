@@ -245,7 +245,7 @@ extern "C" unsigned char ClStream_FadeOut(unsigned int index, unsigned char spee
     if (index > 5) {
         return 0;
     }
-    bits = ClampU8(speed, 1, 7) << 3;
+    bits = Clamp<unsigned char>(speed, 1, 7) << 3;
     p = &g_ClStreams[index];
     if (p->state != CLSTREAM_IDLE) {
         p->flags |= bits;

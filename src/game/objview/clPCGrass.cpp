@@ -18,7 +18,9 @@ extern "C" {
 static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
-extern "C" float Float_Abs(float x) {
+/* Generated behind the functions that call it, being a template. */
+template <class T>
+T AbsValue(T x) {
     if (x < 0.0f) {
         return -x;
     }
@@ -113,8 +115,8 @@ void clPCGrass::Update() {
     if (a >= 60.0f) {
         angle = a - 60.0f;
     }
-    odd = 0.3f * Float_Abs(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
-    even = 0.3f * Float_Abs(LUT_CosineDeg(3.0f * angle)) + 1.0f;
+    odd = 0.3f * AbsValue<float>(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
+    even = 0.3f * AbsValue<float>(LUT_CosineDeg(3.0f * angle)) + 1.0f;
     for (i = 0; i < count; i++) {
         if (models[i]) {
             n = 0;
