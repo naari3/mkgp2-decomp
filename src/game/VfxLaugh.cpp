@@ -5,6 +5,8 @@
 #include "game/VfxLaugh.h"
 
 
+/* Places the laugh lines (ef_warai_line.dat) at pos each frame and steps
+ * their three-pose wobble; Item_WaraiBukuro calls it for its effect. */
 extern "C" void VfxLaugh_Tick(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha)
 {
     if (self != 0 && self->state) {
@@ -33,11 +35,12 @@ extern "C" void VfxLaugh_Tick(DrawEffect *self, Vec pos, unsigned char visible, 
     }
 }
 
-extern "C" void VfxLaughInner_Tick(DrawEffect *self)
+/* The effect's callback: binds ef_warai_line.dat; VfxLaugh_Tick moves it. */
+extern "C" void DrawEffect_Cb_WaraiLine(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x56, 0);
+        self->slot.BindResourceEx(0x56, 0) /* ef_warai_line.dat */;
         self->slot.visible = 1;
         self->work.flags[0] = 0;
         self->state++;
