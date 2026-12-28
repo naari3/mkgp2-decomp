@@ -106,7 +106,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
-            g = (ItemObject *)sub->child;
+            g = sub->child;
             if (g != 0) {
                 self->sprite.SetAnimFrameAndApplyScale(self->sprite.anim, g->sprite.frame);
             }

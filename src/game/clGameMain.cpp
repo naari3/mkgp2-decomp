@@ -72,7 +72,7 @@ BuiltinLightDesc g_courseLightDesc = {
     { 0x7F, 0x7F, 0x7F, 0x00 },
     &g_courseLightWObj,
     0,
-    (void *)&g_courseLightShininess
+    &g_courseLightShininess
 };
 int g_raceResultCode = -2;
 int g_sceneTransitionTimer = -1;

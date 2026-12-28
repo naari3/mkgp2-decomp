@@ -479,7 +479,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 if (nextTarget) {
                     /* regalloc_patterns 76: the cast keeps this from being a plain copy of
                      * the CSE temp, so the named local survives (`mr r27,r3` in this block). */
-                    ItemEffectBus *previousBus = (ItemEffectBus *)(void *)context->target->itemBus;
+                    ItemEffectBus *previousBus = (ItemEffectBus *)context->target->itemBus;
                     if (item->kind == ITEM_MEMAI_KIN) previousBus->ClearMask(0x1000000000000000ULL);
                     if (item->kind == ITEM_HANDLE_KIN) previousBus->ClearMask(0x2000000000000000ULL);
                     previousBus->ClearMask(0x0800000000000000ULL);

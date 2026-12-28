@@ -349,7 +349,7 @@ KartPreview::KartPreview(int id, void *anim) {
         }
     }
     hand->DriveAnimAndSkin(30.0f, 0.0f, parts[0]);
-    body->BlendOrCopyTimed((HSD_JObj *)hand->GetRootJObj(), (HSD_JObj *)body->GetRootJObj(), 0.0f, 0);
+    body->BlendOrCopyTimed(hand->GetRootJObj(), body->GetRootJObj(), 0.0f, 0);
     tireFL = kart->ResolveJointByName(mario_cart_tire_fl_joint[characterId]);
     tireFR = kart->ResolveJointByName(mario_cart_tire_fr_joint[characterId]);
     tireRL = kart->ResolveJointByName(mario_cart_tire_rl_joint[characterId]);

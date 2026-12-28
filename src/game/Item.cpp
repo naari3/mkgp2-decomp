@@ -1115,7 +1115,7 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             if (excluded != 0 && excluded == driver) {
                 continue;
             }
-            classification = HitDriver_Classify((const KartDriver *)driver);
+            classification = HitDriver_Classify(driver);
             switch (classification) {
             case 1:
                 ItemHit_Dispatch(item, 0, &item->position, driver);
@@ -1159,7 +1159,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             Vec position = s_hitPropagateOffset;
             Mtx44_TransformVec3(&position, matrix.m, position);
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
-                classification = HitDriver_Classify((const KartDriver *)driver);
+                classification = HitDriver_Classify(driver);
                 switch (classification) {
                 case 1:
                     ItemHit_Dispatch(item, 0, &position, driver);
@@ -1546,7 +1546,7 @@ float yaw, float cone, float radius)
     Vec p;
     int i;
     for (i = 0; i < 0x80; i++) {
-        RaceContextSlot *slot = (RaceContextSlot *)GetRaceContextPtr()->GetIfAlive(i);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
             struct KartDriver *driver = slot->ownerKart;
             float angle;

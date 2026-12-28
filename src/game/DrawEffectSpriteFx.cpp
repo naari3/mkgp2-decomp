@@ -355,7 +355,7 @@ void DebrisArray_DrawForward(DrawEffect *self) {
 
 void SpawnRisingTextAndBurst(DrawEffect *effect) {
     Vec3_Copy(
-        &((ItemObject *)ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
+        &(ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
         &effect->pos);
     DrawEffect_SpawnDirect(ParticleBurst_Update);
     effect->Free();
@@ -1328,8 +1328,8 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         self->work.children[1]->slot.BindResource(0x94);
         self->work.children[0]->slot.visible = 0;
         self->work.children[1]->slot.visible = 0;
-        self->work.animations[0] = (AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimA);
-        self->work.animations[1] = (AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimB);
+        self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
+        self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
         self->slot.draw = TwinSpriteOverlay_AddDraw;
         self->slot.drawArg = self;
         self->work.flags[0] = 0;

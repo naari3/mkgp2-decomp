@@ -265,7 +265,7 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self) {
     { self->slot.SetPositionFromVec(self->pos); }
     { self->slot.SetRotationXYZFromVec(self->rot); }
     self->slot.SetScaleUniform(self->scale);
-    DrawEffect_TickTimer((unsigned int *)(&self->work.timers[0]));
+    DrawEffect_TickTimer(&self->work.timers[0]);
 }
 
 void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self) {

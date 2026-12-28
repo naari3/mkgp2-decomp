@@ -89,7 +89,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, (unsigned int *)&sub->timers[0]);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:

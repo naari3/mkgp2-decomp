@@ -2426,10 +2426,10 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
         effect->slot.SetMatrixSourceEnabled(1);
         Vec3_Copy(&effect->pos, &center);
         effect->work.ray.t = 0.0f;
-        character = CharacterIndex((KartDriver *)effect->work.driver);
+        character = CharacterIndex(effect->work.driver);
         effect->work.ray.charScale = character < 0 ? 1.0f : g_boostRayCharScales[character];
         Vec3_Copy(&effect->work.offset, &center);
-        if (CharacterIndex((KartDriver *)effect->work.driver) >= 0) effect->work.flags[0] = 1;
+        if (CharacterIndex(effect->work.driver) >= 0) effect->work.flags[0] = 1;
         else effect->work.flags[0] = 0;
         ++effect->state;
         break;
@@ -3017,7 +3017,7 @@ void KartFx_SpinTick(DrawEffect *effect) {
         effect->Free();
         return;
     }
-    effect->work.steer.yawRate = ((KartDriver *)effect->work.driver)->itemBus->slipYawRate;
+    effect->work.steer.yawRate = effect->work.driver->itemBus->slipYawRate;
     if (0.069813155f < FAbs_FloatAsDouble(effect->work.steer.yawRate)) {
         effect->slot.alpha += 0.2f;
         if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
@@ -3809,7 +3809,7 @@ void KartFx_CurseTick(DrawEffect *effect) {
         effect->work.flags[0] = Rand_RangeIntMax(15) % 2;
         Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateX(&effect->vel, &effect->vel, -0.785398f);
-        if ((((KartDriver *)effect->work.driver)->itemBus->mask & 2) != 0) {
+        if ((effect->work.driver->itemBus->mask & 2) != 0) {
             Vec2_RotateY(&effect->vel, &effect->vel,
                 0.017453289f * Rand_RangeFloat(-90.0f, 90.0f));
             effect->work.flags[0] = 0;

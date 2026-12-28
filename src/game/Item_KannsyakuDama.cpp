@@ -330,6 +330,6 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     }
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+        ItemObject_TickTimer(&w->timers[i]);
     }
 }

@@ -873,7 +873,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
         this->alternateNormals[this->selection]->SetAnimLoop(1.0f, 0, 1.0f, initialTime, initialTime);
     }
     this->joint =
-        (HSD_JObj *)this->normals[this->selection]->ResolveJointByName("demo_chara_kart_null_joint");
+        this->normals[this->selection]->ResolveJointByName("demo_chara_kart_null_joint");
     delete this->stats[0];
     delete this->stats[1];
     delete this->stats[2];

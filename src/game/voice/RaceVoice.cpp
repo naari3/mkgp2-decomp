@@ -3425,8 +3425,8 @@ unsigned char VoiceEvent_PushRace(void) {
     }
     for (i = 0; i < 8; i++) {
         if (g_raceEntryArray[i].state == RACEVOICE_BLOCKED &&
-            (const void *)g_raceEntryArray[i].driver ==
-                (const void *)g_raceEntryArray[g_currentRaceEventPlayer].kart) {
+            g_raceEntryArray[i].driver ==
+                g_raceEntryArray[g_currentRaceEventPlayer].kart) {
             if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
                 VoiceQueue_Push(
                     Voice_LookupCharacterLine(g_raceEntryArray[g_currentRaceEventPlayer].character,

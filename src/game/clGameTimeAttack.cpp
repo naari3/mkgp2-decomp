@@ -757,7 +757,7 @@ void clGameTimeAttack::Draw()
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             scene->Render();
         }
-        ((HudManager *)hud)->DrawAll();
+        hud->DrawAll();
         HSD_StateInvalidate(0x7F);
     }
 }

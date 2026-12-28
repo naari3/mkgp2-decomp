@@ -100,7 +100,7 @@ static inline void TickDrawEffectPool() {
             if (g_drawEffectSlots[i].slot.active & 1) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
-                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx((Vec *)&g_drawEffectSlots[i].cullCenter,
+                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter,
                                                                    &view, g_drawEffectSlots[i].cullRadius);
                 if (g_drawEffectSlots[i].inView && view.z < (-1000.0f)) {
                     g_drawEffectSlots[i].inView = 0;

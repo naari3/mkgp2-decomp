@@ -371,8 +371,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         km = GetKartModelNameEntry(chara, -1);
         cd = GetCharacterDataEntry(chara);
         kart = new clNormal3D(km->full, flag);
-        driver = new clNormal3D((const char *)cd->driver_model, flag);
-        bonePose = new clNormal3D((const char *)cd->bone_model, 0);
+        driver = new clNormal3D(cd->driver_model, flag);
+        bonePose = new clNormal3D(cd->bone_model, 0);
         driver->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
         case CHARA_PEACH:

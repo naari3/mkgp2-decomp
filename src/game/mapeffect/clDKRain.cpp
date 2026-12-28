@@ -97,7 +97,7 @@ void clDKRain::Update() {
         } else {
             alpha = 0.0f;
         }
-        JObjTree_TranslateTObjs(((clNormal3D *)jungleRain)->GetRootJObj(), 0.0f, -0.1f);
+        JObjTree_TranslateTObjs(jungleRain->GetRootJObj(), 0.0f, -0.1f);
     }
 }
 

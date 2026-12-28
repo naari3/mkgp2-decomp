@@ -2223,10 +2223,10 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     CharacterData *character = GetCharacterDataEntry(characterId);
     this->slot = id;
     this->chara = characterId;
-    this->model = new clNormal3D((const char *)model->full, 0);
-    this->driver = new clNormal3D((const char *)character->driver_model, 0);
-    this->animation = new clNormal3D((const char *)character->bone_model, 0);
-    this->other = new clNormal3D((const char *)character->bone_b_model, 0);
+    this->model = new clNormal3D(model->full, 0);
+    this->driver = new clNormal3D(character->driver_model, 0);
+    this->animation = new clNormal3D(character->bone_model, 0);
+    this->other = new clNormal3D(character->bone_b_model, 0);
     this->rank = slot;
     this->raceSlot = slot;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
@@ -2242,7 +2242,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i = 0; i < 49; ++i) {
         if (i == 0)
-            this->parts[i] = new clNormal3D((const char *)character->anims[i], 0);
+            this->parts[i] = new clNormal3D(character->anims[i], 0);
         else
             this->parts[i] = 0;
     }
@@ -2374,10 +2374,10 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     }
     this->slot=id;
     this->chara=characterId;
-    this->model=new clNormal3D((const char *)model->full,0);
-    this->driver=new clNormal3D((const char *)character->driver_model,0);
-    this->animation=new clNormal3D((const char *)character->bone_model,0);
-    this->other=new clNormal3D((const char *)character->bone_b_model,0);
+    this->model=new clNormal3D(model->full,0);
+    this->driver=new clNormal3D(character->driver_model,0);
+    this->animation=new clNormal3D(character->bone_model,0);
+    this->other=new clNormal3D(character->bone_b_model,0);
     this->homingMarker=new HomingMarker(this);
     this->a22C=a22C;
     this->rank=slot;
@@ -2385,7 +2385,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->lapSegment=0;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
     if (mode==2 || mode==3) { this->lodMid=0; this->lodFar=0; }
-    else { this->lodMid=new clNormal3D((const char *)model->mid,0); this->lodFar=new clNormal3D((const char *)model->low,0); }
+    else { this->lodMid=new clNormal3D(model->mid,0); this->lodFar=new clNormal3D(model->low,0); }
     RaceSlot_SetDriverPtr(this->raceSlot,this);
     if ((int)(unsigned long)this->raceSlot==g_kartStartSlot) this->localPlayer=1; else this->localPlayer=0;
     this->matrixSource=matrix;
@@ -2395,14 +2395,14 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i=0;i<49;++i) {
         if (g_cupId!=CUP_WC_CHALLENGE) {
-            if (character->anims[i]) this->parts[i]=new clNormal3D((const char *)character->anims[i],0);
+            if (character->anims[i]) this->parts[i]=new clNormal3D(character->anims[i],0);
             else this->parts[i]=0;
         } else {
             if (i==0) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][0],0);
             else if (i==5) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][1],0);
             else if (i==10) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][2],0);
             else if (i==15) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][3],0);
-            else if (character->anims[i]) this->parts[i]=new clNormal3D((const char *)character->anims[i],0);
+            else if (character->anims[i]) this->parts[i]=new clNormal3D(character->anims[i],0);
             else this->parts[i]=0;
         }
     }

@@ -1648,7 +1648,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         float yaw;
         WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation.m[3][0],
                                   mv->orientation.m[3][1], mv->orientation.m[3][2]);
-        this->movement.get()->SetPosition((Vec *)&pos, 1);
+        this->movement.get()->SetPosition(&pos, 1);
         this->movement->RotateByYaw(yaw);
         this->camera->RotateByYaw(yaw);
         this->driver.get()->ToggleLapSegment(-1);

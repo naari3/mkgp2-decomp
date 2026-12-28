@@ -252,7 +252,7 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
 
     Item_HideDuringCoinJump(self, w->driver);
     for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+        ItemObject_TickTimer(&w->timers[i]);
     }
 }
 

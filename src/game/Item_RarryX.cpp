@@ -239,6 +239,6 @@ void Item_Tick_RarryX(ItemObject *self) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+        ItemObject_TickTimer(&w->timers[i]);
     }
 }

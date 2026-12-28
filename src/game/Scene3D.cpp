@@ -215,7 +215,7 @@ int clCamera::SetViewMatrix(const void *matrix) {
     if (this->archive == 0) {
         return 0;
     }
-    camera = (HSD_CObj *)this->cobj;
+    camera = this->cobj;
     if (camera == 0) {
         __assert("cobj.h", 0x1A2, "cobj");
     }
