@@ -480,7 +480,7 @@ inline unsigned char BlackShell::IsFlying() {
     return 0;
 }
 
-static inline int CoinHitIsNear(int hit) {
+static int CoinHitIsNear(int hit) {
     unsigned char near = 1;
     if (!(hit == 0 || hit == 1)) {
         near = 0;
