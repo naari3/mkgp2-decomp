@@ -59,6 +59,7 @@ enum KartAnimId {
     KARTANIM_BIYOYONPUNCH,
     KARTANIM_ITEM_EAT,
     KARTANIM_FART_ATTACK,
+    KARTANIM_CONGA,     /* only Donkey Kong has it (donkey_conga.dat) */
     KARTANIM_COUNT = 49
 };
 

@@ -359,12 +359,13 @@ int KartDriver::HandleStar(int buttons) {
     return 1;
 }
 
-/* KartDriver::TickEffectStage_a @ 0x8003E694: runs the repeating stage timer
- * of the held item effect, clearing the item when its uses run out. */
+/* KartDriver::TickBeroAttack @ 0x8003E694: the tongue attack (ITEM_BERO, in
+ * KARTANIM_BIYOYONPUNCH): runs the repeating stage timer, clearing the
+ * item when its uses run out. */
 
 
 
-int KartDriver::TickEffectStage_a() {
+int KartDriver::TickBeroAttack() {
     if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
@@ -394,12 +395,12 @@ int KartDriver::TickEffectStage_a() {
     return 1;
 }
 
-/* KartDriver::HandleShell @ 0x8003E8BC: shell hit handler; waits out the initial
- * spin, then runs the stage timer like KartItem_TickEffectStage_a. */
+/* KartDriver::TickBiyoyonPunch @ 0x8003E8BC: the spring punch (ITEM_BIYOYON_PUNCH);
+ * waits out the wind-up, then runs the stage timer like TickBeroAttack. */
 
 
 
-int KartDriver::HandleShell() {
+int KartDriver::TickBiyoyonPunch() {
     if (this->animFrame < 10.0f) {
         this->animFrame = this->animFrame + this->dt;
         if (this->animFrame >= 10.0f) {
@@ -442,12 +443,12 @@ int KartDriver::HandleShell() {
     return 1;
 }
 
-/* KartDriver::TickEffectStage_b @ 0x8003EB20: runs the repeating stage timer
- * of the held item effect, playing the hit sound for item kinds 4/5
+/* KartDriver::TickHammerAttack @ 0x8003EB20: the hammer swing (KARTANIM_HAMMER):
+ * runs the repeating stage timer, playing the hit sound for item kinds 4/5
  * and clearing the item when its uses run out. */
 
 
-int KartDriver::TickEffectStage_b() {
+int KartDriver::TickHammerAttack() {
     if (this->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
@@ -491,12 +492,12 @@ int KartDriver::TickEffectStage_b() {
     return 1;
 }
 
-/* KartDriver::TickStunStateMachine @ 0x8003ED8C: steps the stun of the held
- * item effect and clears the item once the stun has run its course. */
+/* KartDriver::TickConga @ 0x8003ED8C: the conga drum (ITEM_CONGA): steps the beat
+ * of the held item effect and clears the item once the stun has run its course. */
 
 
 
-int KartDriver::TickStunStateMachine() {
+int KartDriver::TickConga() {
     int slot = this->currentISESlot;
 
     if (slot == -1) {
@@ -518,11 +519,12 @@ int KartDriver::TickStunStateMachine() {
     return 1;
 }
 
-/* KartDriver::TickTrailingFx @ 0x8003EF20: steps the held item effect and keeps
+/* KartDriver::TickHonooNoMoto @ 0x8003EF20: the fire breath (ITEM_HONOO_NO_MOTO):
+ * steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 
 
-int KartDriver::TickTrailingFx() {
+int KartDriver::TickHonooNoMoto() {
     int slot = this->currentISESlot;
     int se;
 
@@ -1012,7 +1014,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     } else if (this->currentItemId == ITEM_OISII_BANANA) {
         SetAnimState(this, KARTANIM_FART_ATTACK, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (this->currentItemId == ITEM_CONGA) {
-        SetAnimState(this, 0x30, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 215.0f);
+        SetAnimState(this, KARTANIM_CONGA, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 215.0f);
     } else if (this->currentItemId == ITEM_MONSTER_ESA) {
         SetAnimState(this, KARTANIM_BIYOYONPUNCH, (int)itemClass, 0, 1.0f, 0.1f, 0.1f, 25.0f);
     } else if (this->currentItemId == ITEM_BERO) {
@@ -2083,7 +2085,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     else if (this->currentItemId == ITEM_KLAXON)
         HandleStar(input);
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_BIYOYON_PUNCH)
-        HandleShell();
+        TickBiyoyonPunch();
     else if (this->currentState == KARTANIM_ITEM_EAT && this->currentItemId == ITEM_NINNIKU)
         CleanupItem(5);
     else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_ONARA)
@@ -2093,17 +2095,17 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_NIKU)
         CleanupItem(5);
     else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_HONOO_NO_MOTO)
-        TickTrailingFx();
+        TickHonooNoMoto();
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_TARU)
         CleanupItem(5);
     else if (this->currentState == KARTANIM_FART_ATTACK && this->currentItemId == ITEM_OISII_BANANA)
         CleanupItem(5);
-    else if (this->currentState == 0x30 && this->currentItemId == ITEM_CONGA)
-        TickStunStateMachine();
+    else if (this->currentState == KARTANIM_CONGA && this->currentItemId == ITEM_CONGA)
+        TickConga();
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_MONSTER_ESA)
         CleanupItem(5);
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_BERO)
-        TickEffectStage_a();
+        TickBeroAttack();
     else if (this->currentState == KARTANIM_ITEM_ATTACK)
         CleanupItem(5);
     else if (this->currentState == KARTANIM_ITEM_B_ATTACK)
@@ -2113,7 +2115,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     else if (this->currentState == KARTANIM_TURBO_LV1)
         CleanupItem(5);
     else if (this->currentState == KARTANIM_HAMMER)
-        TickEffectStage_b();
+        TickHammerAttack();
     for (int i = 0; i < 10; ++i) {
         if (this->seSlots[i]->IsActive() == 1) this->seSlots[i]->FrameUpdate();
     }

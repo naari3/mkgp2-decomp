@@ -109,7 +109,7 @@ struct KartDriver {
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::HandleStar also count it down */
-    /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickEffectStage_b) */
+    /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickHammerAttack) */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
@@ -185,11 +185,11 @@ struct KartDriver {
     int SetExpressionByIndex(int index);
     int UpdateEquipped();
     int HandleStar(int buttons);
-    int TickEffectStage_a();
-    int HandleShell();
-    int TickEffectStage_b();
-    int TickStunStateMachine();
-    int TickTrailingFx();
+    int TickBeroAttack();
+    int TickBiyoyonPunch();
+    int TickHammerAttack();
+    int TickConga();
+    int TickHonooNoMoto();
     int CleanupItem(int cleanupMode);
     void BroadcastParamToCarAndISE(int itemId);
     void ToggleLapSegment(int segment);
