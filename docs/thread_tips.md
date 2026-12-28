@@ -11950,7 +11950,10 @@ every if/for/while (inside extern "C" and namespace blocks too), and leaves
 file-scope tables, struct bodies and comments alone. Lane 2 ran it on about
 95 files in 0x80140000..0x801D0000 on 12-28 with the dol unchanged; the
 same PC-patch caution applies (ClSound.c was skipped). On a rebase conflict
-in a file it formatted, take main's side and run it again.
+between a formatting commit and a code change, keep the side with the code
+change (`git checkout --theirs` for your own commit being replayed onto a
+formatted main, `--ours` when you replay a formatting commit onto main's
+change) and run the tool on that file again.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
