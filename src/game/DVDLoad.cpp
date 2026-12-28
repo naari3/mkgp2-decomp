@@ -54,7 +54,7 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
  * applies the relocations. The idle callback is told the current stage.
  */
 
-typedef unsigned long u32;
+#include "dolphin/types.h"
 
 typedef struct ArchiveHeader {
     u32 file_size;  /* 0x00 */
@@ -214,7 +214,6 @@ float DVDLoad_GetLastReadSec(void) {
  * read took (DVDLoad_GetLastReadSec / DVDLoad_GetMaxReadSec).
  */
 
-typedef long long s64;
 
 #include "game/os_time.h"
 
@@ -262,7 +261,6 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
 }
 
 /* Narrow DVD file ABI view: the SDK aggregate header imports unavailable MSL headers. */
-typedef signed long s32;
 extern "C" int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length, s32 offset, int stage)
 {
     u32 end = file->startAddr + file->length - 1;
