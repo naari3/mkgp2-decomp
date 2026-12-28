@@ -5273,3 +5273,13 @@ teSingleton<T>::ms_instance;` followed by the clearing store is
 |---|---|---|
 | 0x80215D8C | SetValue__10clCoinDispFi | SetCoins__10clCoinDispFi |
 | 0x802524A0 | SetValue__9clTimDispFf | SetTimeLeft__9clTimDispFf |
+
+## The coin mileage prize window (lane 3, 12-28)
+
+ShowKart showed the view-change unlock (type 2, LANG_VIEW_UNLOCKED_*);
+ShowOther showed the original kart and its tune-up (types 3 and 4).
+
+| Address | Old | New |
+|---|---|---|
+| 0x80221C94 | ShowKart__7ItemWndFv | ShowViewUnlock__7ItemWndFv |
+| 0x80221FC4 | ShowOther__7ItemWndFv | ShowKart__7ItemWndFv |

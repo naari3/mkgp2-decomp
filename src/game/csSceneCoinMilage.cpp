@@ -232,7 +232,7 @@ struct ItemWnd {
     enum State {
         STATE_IDLE = 0,
         STATE_OPEN = 1,     /* Open */
-        STATE_SHOW = 2,     /* ShowItem / ShowTicket / ShowKart / ShowOther */
+        STATE_SHOW = 2,     /* ShowItem / ShowTicket / ShowViewUnlock / ShowKart */
         STATE_CLOSE = 3
     };
     int coins;
@@ -271,11 +271,11 @@ struct ItemWnd {
     void Setup(int n, CoinMilestone *e);
     void Update();
     void Open();
-    void ShowKart();
+    void ShowViewUnlock();
     void ShowItem();
     void SetGotItemText();
     void ShowTicket();
-    void ShowOther();
+    void ShowKart();
     void SetTextAlpha(unsigned int c) {
         digits[0].SetColor(c);
         digits[1].SetColor(c);
@@ -1082,7 +1082,7 @@ void ItemWnd::ShowTicket() {
     }
     }
 }
-void ItemWnd::ShowOther() {
+void ItemWnd::ShowKart() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0: {
@@ -1194,7 +1194,7 @@ void ItemWnd::ShowOther() {
         PreviewModel_Queue((clCSModel *)item, 5);
     }
 }
-void ItemWnd::ShowKart() {
+void ItemWnd::ShowViewUnlock() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0:
@@ -1264,12 +1264,12 @@ void ItemWnd::Update() {
         case 0:
             ShowTicket();
             break;
-        case 3:
-        case 4:
-            ShowOther();
-            break;
-        case 2:
+        case 3: /* the character's original kart */
+        case 4: /* that kart tuned up */
             ShowKart();
+            break;
+        case 2: /* the view button unlocked */
+            ShowViewUnlock();
             break;
         }
         break;
