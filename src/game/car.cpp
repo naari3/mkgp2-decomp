@@ -35,7 +35,7 @@
 #include "game/types/clHitReaction.h"
 #include "game/types/ScopedTimer.h"
 #include "game/MathInline.h"
-#include "game/types/Quatc.h"
+#include "game/types/Matrix44.h"
 #include "game/types/clShadow.h"
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"

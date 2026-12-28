@@ -10,7 +10,7 @@
 #include "game/Clamp.h"
 #include "game/types/clPlayCamera.h"
 #include "game/types/math_fns.h"
-#include "game/kartmove/KartMatrix.h"
+#include "game/types/Matrix44.h"
 #include "game/types/Vec3c.h"
 #include "game/KartMovement.h"
 #include "game/types/clCamera.h"

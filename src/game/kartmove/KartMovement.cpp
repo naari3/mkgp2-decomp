@@ -2,7 +2,7 @@
  * contact and the physics step, then the car object. One translation unit:
  * the functions share one float literal pool (tools/float_pool_bounds.py).
  * The vector, matrix and speed curve functions behind this file in the image
- * are inline functions of types/Vec3c.h, kartmove/KartMatrix.h and
+ * are inline functions of types/Vec3c.h, types/Matrix44.h and
  * kartmove/SpeedCurve.h: PhysicsStep is too long to expand them, so the
  * compiler generates one copy of each behind it. */
 #include "game/Clamp.h"
@@ -17,7 +17,7 @@ extern "C" {
 /* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
  * every other unit declares the function. */
 }
-#include "game/kartmove/KartMatrix.h"
+#include "game/types/Matrix44.h"
 #include "game/kartmove/SpeedCurve.h"
 #include "game/kartmove/GroundHeight.h"
 
@@ -352,11 +352,11 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     this->prevYaw = this->yaw;
     Matrix44 matrix;
     matrix.Set(this->orientation);
-    Car_Mtx44PreRotateY(&matrix, (float)(0.017453292519943295 * (1.2f * this->steerTurn)));
+    matrix.RotateY((float)(0.017453292519943295 * (1.2f * this->steerTurn)));
     matrix.m[3][0] = 0.0f; matrix.m[3][1] = 0.0f; matrix.m[3][2] = 0.0f;
     this->heading.x = 0.0f; this->heading.y = 0.0f;
     this->heading.z = 1.0f;
-    Car_Mtx44TransformPoint(&matrix, &this->heading, &this->heading);
+    matrix.TransformPoint(&this->heading, this->heading);
     this->speedCurve.throttle = 0.0f;
     if (brake > 0.0f) {
         grip = 1.0f - brake;

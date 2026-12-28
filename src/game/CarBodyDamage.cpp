@@ -23,7 +23,7 @@
  * game/DamageOwner.h, so they land behind the Tick functions. */
 #include "game/Clamp.h"
 #include "game/types/clPlaneHitManager.h"
-#include "game/types/Quatc.h"
+#include "game/types/Matrix44.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"

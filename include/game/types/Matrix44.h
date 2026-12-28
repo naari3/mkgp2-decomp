@@ -4,6 +4,15 @@
 #ifdef __cplusplus
 #include "game/types/math_fns.h"
 #include "game/types/Vec.h"
+
+/* The quaternion class, in the same header: KartMovement.cpp's out-of-line
+ * copies of Matrix44's members stand in front of the speed curve functions,
+ * and only ~Quatc, generated early, opens this header's .text there. */
+struct Quatc {
+    float x, y, z, w;
+    Quatc() { x = y = z = w = 0.0f; }
+    ~Quatc() {}
+};
 #endif
 
 /* A 4x4 float matrix (row major). KartMovement reads it as m[row][col],
