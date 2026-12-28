@@ -17,52 +17,15 @@
 #include "game/CardCreate_Page.h"
 extern "C" {
 #include "game/Sci2CardRW.h"
+#include "game/DebugCardNames.h"
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
-static const char * s_cardCreateCc0Names[3] = {
-    "Non",
-    "50cc",
-    "50cc URA",
-};
-static const char * s_cardCreateCc1Names[3] = {
-    "Non",
-    "100cc",
-    "100cc URA",
-};
-static const char * s_cardCreateCc2Names[3] = {
-    "Non",
-    "150cc",
-    "150cc URA",
-};
 /* Option labels of the card-create debug page (.sdata). */
-const char *g_cardCreateUsedNames[2] = { "50", "1" };
-const char *g_cardCreateGoldNames[2] = { "take RANDOM", "take GOLD" };
-const char *g_cardCreateLocTestNames[2] = { "MASTER", "LOCATION TEST" };
-static const char * s_cardCreateCharacterNames[13] = {
-    "MARIO",
-    "LUIGI",
-    "WARIO",
-    "PEACH",
-    "BOWSER",
-    "TOAD",
-    "DONKEY KONG",
-    "YOSHI",
-    "PAC-MAN",
-    "Ms.PAC-MAN",
-    "BLINKY",
-    "WALUIGI",
-    "MAMETCH",
-};
-const char *g_cardCreateItemModeNames[2] = { "Take Standard", "Take All" };
 }
 #include "game/types/NamCamCapture.h"
 #include "game/speed_curves.h"
 extern "C" {
 /* The "WINS" figure the card debug page shows for each rank. */
-static int s_cardCreateWins[16] = {
-    0, 4, 9, 14, 19, 24, 29, 34,
-    39, 44, 49, 59, 69, 79, 89, 99,
-};
 
 
 struct MenuItem g_gameTestItems[16] = {
@@ -3777,7 +3740,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
                         coins = st->coins * 100 - 1;
                     }
                     g_playerData.Construct(st->character, st->cc[0], st->cc[1], st->cc[2],
-                        st->flag[0], st->flag[1], st->flag[2], s_cardCreateWins[st->rank],
+                        st->flag[0], st->flag[1], st->flag[2], sDebugCardWins[st->rank],
                         coins, st->extra);
                     card_save_trigger(0);
                     st->phase = 1;
@@ -3806,21 +3769,21 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
         if (text != 0) {
             st = self->createState;
             DrawText(text, 0xE, 0x18, 7, 1.0f, "CARD CREATE");
-            DrawText(text, 0x1C, 0x48, 7, 1.0f, "CHR           %s", s_cardCreateCharacterNames[st->character]);
-            DrawText(text, 0x1C, 0x60, 7, 1.0f, "50CC CLEAR    %s", s_cardCreateCc0Names[st->cc[0]]);
-            DrawText(text, 0x1C, 0x78, 7, 1.0f, "100CC CLEAR   %s", s_cardCreateCc1Names[st->cc[1]]);
-            DrawText(text, 0x1C, 0x90, 7, 1.0f, "150CC CLEAR   %s", s_cardCreateCc2Names[st->cc[2]]);
-            DrawText(text, 0x1C, 0xA8, 7, 1.0f, "USED          %s", g_cardCreateUsedNames[st->flag[0] != 0]);
-            DrawText(text, 0x1C, 0xC0, 7, 1.0f, "GOLD          %s", g_cardCreateGoldNames[st->flag[1] != 0]);
-            DrawText(text, 0x1C, 0xD8, 7, 1.0f, "LOCATION TEST %s", g_cardCreateLocTestNames[st->flag[2] != 0]);
-            DrawText(text, 0x1C, 0xF0, 7, 1.0f, "WINS          %d", s_cardCreateWins[st->rank]);
+            DrawText(text, 0x1C, 0x48, 7, 1.0f, "CHR           %s", sDebugCardCharacterNames[st->character]);
+            DrawText(text, 0x1C, 0x60, 7, 1.0f, "50CC CLEAR    %s", sDebugCard50ccNames[st->cc[0]]);
+            DrawText(text, 0x1C, 0x78, 7, 1.0f, "100CC CLEAR   %s", sDebugCard100ccNames[st->cc[1]]);
+            DrawText(text, 0x1C, 0x90, 7, 1.0f, "150CC CLEAR   %s", sDebugCard150ccNames[st->cc[2]]);
+            DrawText(text, 0x1C, 0xA8, 7, 1.0f, "USED          %s", sDebugCardUsedNames[st->flag[0] != 0]);
+            DrawText(text, 0x1C, 0xC0, 7, 1.0f, "GOLD          %s", sDebugCardGoldNames[st->flag[1] != 0]);
+            DrawText(text, 0x1C, 0xD8, 7, 1.0f, "LOCATION TEST %s", sDebugCardLocTestNames[st->flag[2] != 0]);
+            DrawText(text, 0x1C, 0xF0, 7, 1.0f, "WINS          %d", sDebugCardWins[st->rank]);
             if (st->coins <= 0) {
                 coins = 0;
             } else {
                 coins = st->coins * 100 - 1;
             }
             DrawText(text, 0x1C, 0x108, 7, 1.0f, "MILAGE        %d", coins);
-            DrawText(text, 0x1C, 0x120, 7, 1.0f, "NORMAL ITEM   %s", g_cardCreateItemModeNames[st->extra != 0]);
+            DrawText(text, 0x1C, 0x120, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[st->extra != 0]);
             DrawText(text, 0x1C, 0x138, 7, 1.0f, "EXIT");
             if (st->cursor == 10) {
                 y = 0x138;
@@ -4169,7 +4132,7 @@ extern "C" {
 
 int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 {
-    char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
+    char *tables = (*(char(*)[]) & sDebugCard50ccNames);
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
@@ -4258,7 +4221,7 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 
 extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 {
-    char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
+    char *tables = (*(char(*)[]) & sDebugCard50ccNames);
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
@@ -4397,7 +4360,7 @@ extern "C" {
 
 int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 {
-    char *tables = (*(char(*)[]) & s_cardCreateCc0Names);
+    char *tables = (*(char(*)[]) & sDebugCard50ccNames);
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);

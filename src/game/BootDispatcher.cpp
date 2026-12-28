@@ -186,18 +186,8 @@ void ServiceMenuOpen_Set(unsigned char value) {
 
 }
 
-/* Debug labels and a table that nothing in the game reads (a leftover
- * settings menu, by the texts). */
-static const char sUnread50ccUra[0x9] = "50cc URA";
-static const char sUnread100ccUra[0xA] = "100cc URA";
-static const char sUnread150ccUra[0xA] = "150cc URA";
-static const char sUnreadTakeRandom[0xC] = "take RANDOM";
-static const char sUnreadTakeGold[0xA] = "take GOLD";
-static const char sUnreadLocationTest[0xE] = "LOCATION TEST";
-static const char sUnreadDonkeyKong[0xC] = "DONKEY KONG";
-static const char sUnreadMsPacMan[0xB] = "Ms.PAC-MAN";
-static const char sUnreadTakeStandard[0xE] = "Take Standard";
-static const char sUnreadTakeAll[0x9] = "Take All";
+#include "game/DebugCardNames.h"
+/* Nothing in the game reads this. */
 static const unsigned char sUnreadBootBytes[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1,1};
 /* The two messages of Frame_PostDraw_BackupBuffer keep their names: as
  * literals they come out behind the "BD ID" strings of the overlay, whose

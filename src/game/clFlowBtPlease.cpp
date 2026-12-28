@@ -84,27 +84,21 @@ public:
 /* Ranking curve samples, character names, panel placements and animation IDs. */
 #include "game/speed_curves.h"
 #include "game/ResourceTable.h"
-/* Character names for the ranking board: katakana and full-width roman
- * (Shift-JIS). The short ones (MARIO, WARIO, ...) are .sdata2 strings. */
-static const char nameLuigiKana[12] = "ルイージ";
-static const char nameKinopioKana[12] = "キノピオ";
-static const char nameDonkeyKana[12] = "ドンキー";
-static const char nameYoshiKana[12] = "ヨッシー";
-static const char namePacmanKana[12] = "パックマン";
-static const char nameMsPacmanKana[12] = "ミズパック";
-static const char nameAkabeiKana[12] = "アカベイ";
-static const char nameWaluigiKana[12] = "ワルイージ";
-static const char nameMametchiKana[12] = "まめっち";
-static const char nameMarioRoman[12] = "ＭＡＲＩＯ";
-static const char nameLuigiRoman[12] = "ＬＵＩＧＩ";
-static const char nameWarioRoman[12] = "ＷＡＲＩＯ";
-static const char namePeachRoman[12] = "ＰＥＡＣＨ";
-static const char nameKingRoman[12] = "ＫＩＮＧ";
-static const char nameToadRoman[12] = "ＴＯＡＤ";
-static const char nameYoshiRoman[12] = "ＹＯＳＨＩ";
-static const char nameMsPacmanRoman[12] = "Ｍｓ．Ｐ";
-static const char nameWaluigiRoman[12] = "ＷＡＬＵ";
-static const char nameMametchiRoman[12] = "ＭＡＭＥ";
+/* Character names for the ranking board, katakana and full-width roman, by
+ * character; RankingCharacterName shows the katakana row when
+ * isEnglishVersion() returns 0. */
+static const char *characterNamesKana[13] = {
+    "マリオ", "ルイージ", "ワリオ", "ピーチ",
+    "クッパ", "キノピオ", "ドンキー", "ヨッシー",
+    "パックマン", "ミズパック", "アカベイ", "ワルイージ",
+    "まめっち"
+};
+static const char *characterNamesRoman[13] = {
+    "ＭＡＲＩＯ", "ＬＵＩＧＩ", "ＷＡＲＩＯ", "ＰＥＡＣＨ",
+    "ＫＩＮＧ", "ＴＯＡＤ", "ＤＫ", "ＹＯＳＨＩ",
+    "ＰＡＣ", "Ｍｓ．Ｐ", "ＲＥＤ", "ＷＡＬＵ",
+    "ＭＡＭＥ"
+};
 static const char rankingEmptyName[12] = "";
 static const RankingPlacement rankingPlacements[4] = {
     { -8.2f, 1.5f, 3.0f, -34.2f, 1.5f, 3.0f, 20.0f, -20.0f },
@@ -124,20 +118,6 @@ static const short rankingResources[15] = { 0xC49, 0xC4A, 0xC4B, 0xC4C, 0xC51, 0
 static const float rankingMirrorX[16] = {
     450.0f, 440.0f, 445.0f, 440.0f, 450.0f, 445.0f, 450.0f, 450.0f,
     450.0f, 450.0f, 470.0f, 470.0f, 450.0f, 450.0f, 450.0f, 470.0f
-};
-/* Indexed by character; RankingCharacterName shows the katakana row when
- * isEnglishVersion() returns 0. */
-static const char *characterNamesKana[13] = {
-    "マリオ", nameLuigiKana, "ワリオ", "ピーチ",
-    "クッパ", nameKinopioKana, nameDonkeyKana, nameYoshiKana,
-    namePacmanKana, nameMsPacmanKana, nameAkabeiKana, nameWaluigiKana,
-    nameMametchiKana
-};
-static const char *characterNamesRoman[13] = {
-    nameMarioRoman, nameLuigiRoman, nameWarioRoman, namePeachRoman,
-    nameKingRoman, nameToadRoman, "ＤＫ", nameYoshiRoman,
-    "ＰＡＣ", nameMsPacmanRoman, "ＲＥＤ", nameWaluigiRoman,
-    nameMametchiRoman
 };
 
 #include "game/SpriteHandle.h"

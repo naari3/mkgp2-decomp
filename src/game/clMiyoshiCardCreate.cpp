@@ -13,16 +13,7 @@ extern "C" {
  * The tables below are in the order their strings take in .rodata and
  * .sdata2 (parse order). */
 #include "game/Sci2CardRW.h"
-extern const char *sMiyCC0[3] = { "Non", "50cc", "50cc URA" };
-static const char *sMiyCC1[3] = { "Non", "100cc", "100cc URA" };
-static const char *sMiyCC2[3] = { "Non", "150cc", "150cc URA" };
-const char *sMiyUsedNames[2] = { "50", "1" };
-const char *sMiyGoldNames[2] = { "take RANDOM", "take GOLD" };
-const char *sMiyLocTestNames[2] = { "MASTER", "LOCATION TEST" };
-static const char *sMiyChara[13] = {
-    "MARIO", "LUIGI", "WARIO", "PEACH", "BOWSER", "TOAD", "DONKEY KONG", "YOSHI", "PAC-MAN", "Ms.PAC-MAN", "BLINKY", "WALUIGI", "MAMETCH"
-};
-const char *sMiyItemModeNames[2] = { "Take Standard", "Take All" };
+#include "game/DebugCardNames.h"
 extern const char *const g_miyCardCommandNames[18] = {
     "CMD RESET", "INIT", "EJECT", "ERASE", "GET CARD", "PRINT", "READ CARD ONLY", "READ CARD AND DATA", "WRITE DATA", "STATUS", "CANCEL", "SETTING", "CLEANING", "cp::Eject", "cp::Insert", "cp::Read", "cp::Write", "cp::Print"
 };
@@ -31,7 +22,6 @@ extern const char *const g_miyCardTestWords[20] = {
 };
 /* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
  * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
-int sMiyWins[16] = { 0, 4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 59, 69, 79, 89, 99 };
 struct MiyoshiCardCmd { unsigned char (*init)(); unsigned char (*poll)(); const char *name; };
 struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { card_eject_init, card_eject_state_machine, "eject" },
@@ -170,7 +160,7 @@ int clMiyoshi::Update() {
                     mileage = state->mileage * 100 - 1;
                 }
                 g_playerData.Construct(state->character, state->clears50, state->clears100, state->clears150,
-                                       state->used, state->gold, state->locTest, sMiyWins[state->winsIndex],
+                                       state->used, state->gold, state->locTest, sDebugCardWins[state->winsIndex],
                                        mileage, state->allItems);
                 card_save_trigger(0);
                 state->status = MiyoshiState::STATUS_SAVE;
@@ -201,21 +191,21 @@ static inline void Miyoshi_DrawMenu(DisplayContext *context) {
 
     state = g_miyoshiState;
     DrawText(context, 14, 24, 7, 1.0f, "CARD CREATE");
-    DrawText(context, 28, 72, 7, 1.0f, "CHR           %s", sMiyChara[state->character]);
-    DrawText(context, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sMiyCC0[state->clears50]);
-    DrawText(context, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sMiyCC1[state->clears100]);
-    DrawText(context, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sMiyCC2[state->clears150]);
-    DrawText(context, 28, 168, 7, 1.0f, "USED          %s", sMiyUsedNames[state->used != 0]);
-    DrawText(context, 28, 192, 7, 1.0f, "GOLD          %s", sMiyGoldNames[state->gold != 0]);
-    DrawText(context, 28, 216, 7, 1.0f, "LOCATION TEST %s", sMiyLocTestNames[state->locTest != 0]);
-    DrawText(context, 28, 240, 7, 1.0f, "WINS          %d", sMiyWins[state->winsIndex]);
+    DrawText(context, 28, 72, 7, 1.0f, "CHR           %s", sDebugCardCharacterNames[state->character]);
+    DrawText(context, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sDebugCard50ccNames[state->clears50]);
+    DrawText(context, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sDebugCard100ccNames[state->clears100]);
+    DrawText(context, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sDebugCard150ccNames[state->clears150]);
+    DrawText(context, 28, 168, 7, 1.0f, "USED          %s", sDebugCardUsedNames[state->used != 0]);
+    DrawText(context, 28, 192, 7, 1.0f, "GOLD          %s", sDebugCardGoldNames[state->gold != 0]);
+    DrawText(context, 28, 216, 7, 1.0f, "LOCATION TEST %s", sDebugCardLocTestNames[state->locTest != 0]);
+    DrawText(context, 28, 240, 7, 1.0f, "WINS          %d", sDebugCardWins[state->winsIndex]);
     if (state->mileage <= 0) {
         mileage = 0;
     } else {
         mileage = state->mileage * 100 - 1;
     }
     DrawText(context, 28, 264, 7, 1.0f, "MILAGE        %d", mileage);
-    DrawText(context, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sMiyItemModeNames[state->allItems != 0]);
+    DrawText(context, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[state->allItems != 0]);
     DrawText(context, 28, 312, 7, 1.0f, "EXIT");
     if (state->selection == MiyoshiState::ROW_EXIT) {
         y = 312;
