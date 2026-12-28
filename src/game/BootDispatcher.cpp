@@ -21,7 +21,7 @@ extern "C" {
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
-#include "game/types/CardTaskManager.h"
+#include "game/types/BootCheckManager.h"
 void BootStateStruct_RefreshIfDue();
 #include "dolphin/base/PPCArch.h"
 #include "triforce/amboot.h"
@@ -80,7 +80,7 @@ AmInfo g_bootState;
 
 unsigned char g_serviceMenuOpen;
 unsigned char g_bootStatsOverlay;
-CardTaskManager *g_cardTaskManager;
+BootCheckManager *g_bootCheckManager;
 unsigned char g_cardRwAvailable;
 unsigned char g_cameraAvailable;
 unsigned char g_cardRwCheckFailed;
@@ -319,15 +319,15 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         unsigned char card=1, other=1;
         if (!g_cardRwAvailable || g_cardRwOff==1) card=0;
         if (!g_cameraAvailable || g_cameraOff==1) other=0;
-        g_cardTaskManager=new CardTaskManager(g_backupData.options.steeringPower!=0,card,other);
-        int state=g_cardTaskManager->Tick();
+        g_bootCheckManager=new BootCheckManager(g_backupData.options.steeringPower!=0,card,other);
+        int state=g_bootCheckManager->Tick();
         while (state==2) {
             Frame_Begin();
-            g_cardTaskManager->RenderOverlay();
+            g_bootCheckManager->RenderOverlay();
             Frame_PostDraw_BackupBuffer();
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
-            state=g_cardTaskManager->Tick();
+            state=g_bootCheckManager->Tick();
             if (ServiceButton_Handler()==1) {
                 DebugPrintf("wakeup:: jump to test mode\n");
                 state=3;
@@ -335,8 +335,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         }
         if (state==3) Game_Shutdown();
     }
-    delete g_cardTaskManager;
-    g_cardTaskManager=0;
+    delete g_bootCheckManager;
+    g_bootCheckManager=0;
     SpriteHandle_ResetAll();
     DebugPrintf("dvd location adrs %08x\n",DVDGetFSTLocation());
     for (;;) {
@@ -380,8 +380,8 @@ extern "C" void Game_Shutdown(void)
     GXDrawDone();
     PcbComm_Shutdown();
     FreeMediaBuffers();
-    delete g_cardTaskManager;
-    g_cardTaskManager=0;
+    delete g_bootCheckManager;
+    g_bootCheckManager=0;
     Sci2Card_Shutdown();
     ClSound_Shutdown();
     InputMgr_Shutdown();

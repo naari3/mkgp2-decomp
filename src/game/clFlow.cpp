@@ -230,7 +230,7 @@ void FlowCoinDisplay_Show(int);
 }
 
 inline void CourseEnsureInput() {
-    if (((teSingleton<clMenuInput>::ms_instance) == 0 ? 0 : (teSingleton<clMenuInput>::ms_instance)) == 0) {
+    if (teSingleton<clMenuInput>::GetInstance() == 0) {
         new clMenuInput;
     }
     StrPcb_GetInstance()->ForceRunNeutral();
@@ -238,8 +238,7 @@ inline void CourseEnsureInput() {
 }
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
     clButtonLamp::Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -376,8 +375,7 @@ clFlow::~clFlow() {
         delete g_flowTimerRingSprites[j];
         g_flowTimerRingSprites[j] = 0;
     }
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
     clButtonLamp::Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();

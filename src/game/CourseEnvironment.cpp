@@ -513,8 +513,7 @@ CourseEnvironment::~CourseEnvironment() {
     TransparentDraw_RemoveByOwner(this->archiveRegistration);
     delete this->archive;
     this->archive = 0;
-    delete teSingleton<clPlaneHitManager>::ms_instance;
-    teSingleton<clPlaneHitManager>::ms_instance = 0;
+    teSingleton<clPlaneHitManager>::DeleteInstance();
     WarpDashMgr_Cleanup();
     ShadowAreaMgr_Destroy();
     ProcessSystemTick(0);

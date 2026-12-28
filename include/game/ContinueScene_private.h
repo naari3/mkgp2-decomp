@@ -65,17 +65,7 @@ unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup,
 class clRankLog;
 
 #include "game/CreditIds.h"
-/* Free play, or no more coins needed for one more race. */
-static inline bool HasEnoughCredit() {
-    if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
-        return 1;
-    }
-    if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE) == 0) {
-        return 1;
-    }
-    return 0;
-}
-
+#include "game/CreditReady.h"
 extern "C++" {
 #include <memory>
 }

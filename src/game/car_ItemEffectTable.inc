@@ -158,7 +158,7 @@ static inline int RemapItem(int itemId, ItemObject *itemObj) {
     return itemId;
 }
 static inline int FindIgnored(int id) {
-    static const int kIgnored[1] = {62};
+    static const int kIgnored[1] = {ITEM_BLACK_KOURA};
     const int *p = &kIgnored[1];
     int n = 1;
     while (p--, n-- > 0) {
@@ -377,22 +377,12 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     owner->camera.p->TriggerSpinFlash();
                     owner->visual.p->SetSquashY(0.5f);
                     break;
-                case ITEMCAM_FADE: {
-                    clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
-                    cam->Start(fxTime, SCREENFX_FADE);
+                case ITEMCAM_FADE:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
                     break;
-                }
-                case ITEMCAM_FLASH: {
-                    clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
-                    cam->Start(fxTime, SCREENFX_FLASH);
+                case ITEMCAM_FLASH:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FLASH);
                     break;
-                }
                 }
             }
         }
@@ -504,22 +494,12 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
                     owner->camera.p->TriggerSpinFlash();
                     owner->visual.p->SetSquashY(0.5f);
                     break;
-                case ITEMCAM_FADE: {
-                    clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
-                    cam->Start(fxTime, SCREENFX_FADE);
+                case ITEMCAM_FADE:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
                     break;
-                }
-                case ITEMCAM_FLASH: {
-                    clScreenEffect *cam;
-                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
-                        cam = 0;
-                    }
-                    cam->Start(fxTime, SCREENFX_FLASH);
+                case ITEMCAM_FLASH:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FLASH);
                     break;
-                }
                 }
             }
         }
@@ -654,7 +634,10 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     /* target falls off without a return value on this path (r3 garbage) */
 }
 
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
+/* The thwomp (ITEM_DOSSUN): while the item's work byte 0 is clear, the
+ * kart it hits is squashed flat and slowed; once it is set, the kart is
+ * stopped dead and pushed away from the item instead. */
+int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
     if (isPrimary == 0) {
         return desc->itemId;
     }
@@ -685,9 +668,7 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
         if (owner->movement.get()->TryJump(1.0f) != 0) {
             clRankLog *stats;
 
-            if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
-                stats = 0;
-            }
+            stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->IncJumpCount(owner->kartSlot);
             }

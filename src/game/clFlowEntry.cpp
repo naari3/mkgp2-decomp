@@ -36,7 +36,7 @@ unsigned char PCBComm_ConfirmHostLobby();
 #include "game/types/BackupData.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/BootDispatcher.h"
 }
 
@@ -60,7 +60,7 @@ clFlowEntry::clFlowEntry() {
         takeCard = 0;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     SetupBgSprites(1);
     InitRumbleController(1);
@@ -78,7 +78,7 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     if (sprite) sprite->SetAnimParam((short)g_entryPeerAnimIds[peers], 0x1B18);
     delete choice;

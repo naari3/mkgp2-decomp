@@ -72,7 +72,7 @@ void clMnCardT00::InsertCard() {
         if (timer <= 1) {
             retry = 0;
         }
-        switch (CardErr_CheckInsert(Sci2Card_GetPrintErrorCode(), retry)) {
+        switch (CardErr_CheckInsert(Sci2Card_GetJobResult(), retry)) {
         case CARDACT_NONE:
             MsgPopup_Close();
             YesNo_SetChoice(0);
@@ -133,7 +133,7 @@ void clMnCardT00::ReadCard() {
             break;
         }
         sel = -1;
-        switch (CardErr_CheckRead(Sci2Card_GetPrintErrorCode())) {
+        switch (CardErr_CheckRead(Sci2Card_GetJobResult())) {
         case CARDACT_NONE:
             clMnSetting_GetInstance()->IncCardCheckCount();
             clMnSetting_GetInstance()->Reset();
@@ -190,7 +190,7 @@ void clMnCardT00::ReadCard() {
         if (!card_eject_state_machine()) {
             break;
         }
-        switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
+        switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
         case CARDACT_NONE:
             fader->Set(0, 0x78, 0x78);
             subState = READ_TAKE_CARD;
@@ -277,7 +277,7 @@ void clMnCardT00::Update() {
         break;
     case STATE_FINISH_INSERT:
         if (card_insert_state_machine() == 1) {
-            switch (CardErr_CheckInsert(Sci2Card_GetPrintErrorCode(), 0)) {
+            switch (CardErr_CheckInsert(Sci2Card_GetJobResult(), 0)) {
             case CARDACT_NONE:
                 MsgPopup_Close();
                 YesNo_SetChoice(0);

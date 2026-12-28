@@ -35,14 +35,6 @@ void HSD_ArchiveFree(void *archive);
 void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */
 }
 
-static inline clPlaneHitManager *clPlaneHitManager_Get() {
-    clPlaneHitManager *m = teSingleton<clPlaneHitManager>::ms_instance;
-    if (m == 0) {
-        return 0;
-    }
-    return m;
-}
-
 extern "C" int Collision_RegisterSpecialFaces()
 {
     clPlaneHitManager *mesh;
@@ -50,10 +42,10 @@ extern "C" int Collision_RegisterSpecialFaces()
     int count;
     int i;
 
-    if (clPlaneHitManager_Get() == 0) {
+    if (teSingleton<clPlaneHitManager>::GetInstance() == 0) {
         return -1;
     }
-    mesh = clPlaneHitManager_Get();
+    mesh = teSingleton<clPlaneHitManager>::GetInstance();
     cd = g_collisionData.grid;
     count = 0;
     for (i = 0; cd->cells[i].tris != 0; i++) {

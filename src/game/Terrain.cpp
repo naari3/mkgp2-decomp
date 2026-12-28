@@ -303,21 +303,13 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
     return 0;
 }
 
-static inline struct clPlaneHitManager *clPlaneHitManager_Get() {
-    struct clPlaneHitManager *m = teSingleton<clPlaneHitManager>::ms_instance;
-    if (m == 0) {
-        return 0;
-    }
-    return m;
-}
-
 /* Wall raycast between two positions: special-face mesh first, then the
  * terrain grid stepper. The first triangle query belongs to the stepper's
  * constructor, so exception cleanup starts after it completes. */
 extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec *outPos, Vec *outNormal)
 {
     ScopedTimer timer(0x10);
-    struct clPlaneHitManager *mesh = clPlaneHitManager_Get();
+    struct clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
 
     if (mesh != 0) {
         Vec a = *from;

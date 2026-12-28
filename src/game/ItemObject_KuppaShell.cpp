@@ -27,12 +27,6 @@
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
 
-/* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
- * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
- * thrown, sub-state 2 rolls it forward, bouncing off walls a few times and
- * hopping along the ground, until a kart hit, a wall stop, a fall or a
- * timeout ends the flight. */
-
 struct SpriteSlot;
 struct KartDriver;
 struct Vec;
@@ -94,6 +88,11 @@ static inline void KuppaShell_StopRollSE(KuppaShellWork *w) {
     }
 }
 
+/* KuppaShell_State1_Held: held and flying states of the Kuppa (Bowser)
+ * shell. Sub-state 1 holds it in the kart's hand until it is thrown,
+ * sub-state 2 rolls it forward, bouncing off walls a few times and hopping
+ * along the ground, until a kart hit, a wall stop, a fall or a timeout ends
+ * the flight. */
 void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int hit;

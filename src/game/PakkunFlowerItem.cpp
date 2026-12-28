@@ -10,11 +10,6 @@
 #include "game/types/Vec.h"
 #include "game/types/PaceKey.h"
 
-/* PakkunFlower_ReturnAndAcquireTargetTick (0x800FEE8C): pakkun flower homing
- * state machine. State 1 picks the nearest racer within 300 units, state 2
- * turns toward it (5 deg/frame) until within 100 units or 30 frames, then
- * swings back (10 deg/frame) until the tracker reports the return. */
-
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/types/SpriteSlot.h"
@@ -34,14 +29,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 struct SpriteSlot;
-
-/* PakkunFlower_LaunchAndTickStateMachine (0x800FF18C): held, flying and
- * landed states of the pakkun flower item and its partner object. Sub-state 1
- * holds it in the kart's hand until it is thrown, sub-state 2 flies it
- * until it lands, and sub-state 3 lets the partner spin on the ground,
- * pacing its animation along a keyframe curve, until its timer runs out
- * and the return flight starts. A kart hit or a kick on either object ends
- * the flight. */
 
 /* The pakkun flower tick addresses its joints relative to this table. */
 
@@ -168,6 +155,12 @@ static inline void PaceKey_Eval(PaceKey *k, float x, float *out) {
     }
 }
 
+/* PakkunFlower_LaunchAndTickStateMachine: held, flying and landed states of
+ * the pakkun flower item and its partner object. Sub-state 1 holds it in the
+ * kart's hand until it is thrown, sub-state 2 flies it until it lands, and
+ * sub-state 3 lets the partner spin on the ground, pacing its animation
+ * along a keyframe curve, until its timer runs out and the return flight
+ * starts. A kart hit or a kick on either object ends the flight. */
 void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w) {
     PaceKey k;
     Vec n;
@@ -432,6 +425,10 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     Item_EaseScale(self, 4.5f);
 }
 
+/* PakkunFlower_ReturnAndAcquireTargetTick: pakkun flower homing state
+ * machine. State 1 picks the nearest racer within 300 units, state 2 turns
+ * toward it (5 deg/frame) until within 100 units or 30 frames, then swings
+ * back (10 deg/frame) until the tracker reports the return. */
 void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work) {
     ItemObject *hand = work->hand;
     float bestDist;

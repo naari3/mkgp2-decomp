@@ -199,7 +199,7 @@ void clMnCardRenew::Eject() {
         break;
     case SUB_EJECTING:
         if (card_eject_state_machine()) {
-            switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckEject(Sci2Card_GetJobResult())) {
             case CARDACT_NONE:
                 this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
                 this->subState = SUB_EJECT_FADE;
@@ -254,7 +254,7 @@ void clMnCardRenew::Create() {
         break;
     case SUB_SAVING:
         if (CardSave_Tick()) {
-            switch (CardErr_CheckRewrite(Sci2Card_GetPrintErrorCode())) {
+            switch (CardErr_CheckRewrite(Sci2Card_GetJobResult())) {
             case CARDACT_NONE: {
                 this->subState = SUB_SAVE_FADE;
                 this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
@@ -410,14 +410,7 @@ void clMnCardRenew::Update() {
                 this->timer = 1201;
             }
             this->coins = coins;
-            unsigned char ready;
-            if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
-                ready = 1;
-            } else if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
-                ready = 1;
-            } else {
-                ready = 0;
-            }
+            unsigned char ready = CreditReady();
             this->creditReady = ready;
             this->state = STATE_MAIN;
             if (!this->choice) {

@@ -88,12 +88,8 @@ BBox::~BBox() {
 void BBox::SetBounds(Vec *min, Vec *max) {
     Vec d;
     Clear();
-    this->min.x = min->x;
-    this->min.y = min->y;
-    this->min.z = min->z;
-    this->max.x = max->x;
-    this->max.y = max->y;
-    this->max.z = max->z;
+    this->min = *min;
+    this->max = *max;
     this->center.x = 0.5f * (this->max.x + this->min.x);
     this->center.y = 0.5f * (this->max.y + this->min.y);
     this->center.z = 0.5f * (this->max.z + this->min.z);
@@ -139,9 +135,7 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
             g_bboxEntryCount++;
             entry->next = 0;
             entry->dobj = dobj;
-            entry->pos.x = pos->x;
-            entry->pos.y = pos->y;
-            entry->pos.z = pos->z;
+            entry->pos = *pos;
             entry->radius = radius;
             entry->jobj = jobj;
         }
@@ -156,9 +150,7 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
             g_bboxEntryCount++;
             entry->next = 0;
             entry->dobj = dobj;
-            entry->pos.x = pos->x;
-            entry->pos.y = pos->y;
-            entry->pos.z = pos->z;
+            entry->pos = *pos;
             entry->radius = radius;
             entry->jobj = jobj;
         }

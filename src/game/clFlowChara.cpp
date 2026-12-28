@@ -157,9 +157,6 @@ extern "C" {
 }
 #include "game/JObjInline.h"
 
-static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
-    return (Mtx *)HSD_JObjGetMtxPtr(joint);
-}
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 
@@ -274,9 +271,7 @@ clFlowChara::clFlowChara() {
 
         if (in != 0) {
             in = teSingleton<clMenuInput>::GetInstance();
-            in->enabled = 1;
-            in->held = 0;
-            in->edge = 0;
+            in->SetEnabled(1);
         }
     }
     FlowTimer_Set(-1.0f);
@@ -289,13 +284,7 @@ clFlowChara::~clFlowChara() {
     int i;
 
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        clMenuInput *in;
-        if ((in = teSingleton<clMenuInput>::ms_instance) == 0) {
-            in = 0;
-        }
-        in->enabled = 0;
-        in->held = 0;
-        in->edge = 0;
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
@@ -637,13 +626,13 @@ int clFlowChara::Update() {
             this->normals[this->selection]->DriveAnimMatrix();
         }
         if (this->alternateNormals[this->selection] && this->joint) {
-            Mtx *matrix = CharaJointMatrix(this->joint);
-            this->alternateNormals[this->selection]->SetAnimBinding(*matrix, 0);
+            MtxPtr matrix = HSD_JObjGetMtxPtr(this->joint);
+            this->alternateNormals[this->selection]->SetAnimBinding(matrix, 0);
             this->alternateNormals[this->selection]->Exec();
             this->alternateNormals[this->selection]->DriveAnimMatrix();
         } else if (this->models[this->selection] && this->joint) {
-            Mtx *matrix = CharaJointMatrix(this->joint);
-            this->models[this->selection]->kartMtx = *matrix;
+            MtxPtr matrix = HSD_JObjGetMtxPtr(this->joint);
+            this->models[this->selection]->kartMtx = matrix;
             this->models[this->selection]->Update();
         }
     }
@@ -731,9 +720,7 @@ int clFlowChara::HandleConfirm() {
     }
     this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    if ((input = teSingleton<clMenuInput>::ms_instance) == 0) {
-        input = 0;
-    }
+    input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         pd = &g_playerData;

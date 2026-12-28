@@ -64,9 +64,9 @@ ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
     unused74 = 0;
     queuedItem = -1;
     hud = new ItemSelectChildSprite(player);
-    playSE = player;
+    isPlayer = player;
     cooldown = 0;
-    if (playSE == 1) {
+    if (isPlayer == 1) {
         ClearLights();
     }
 }
@@ -75,19 +75,21 @@ ItemSelect::~ItemSelect() {
     delete hud;
     hud = 0;
     cooldown = 0;
-    if (playSE == 1) {
+    if (isPlayer == 1) {
         ClearLights();
     }
 }
 
+/* Sets isPlayer; a player's roulette that is reset first stops blinking
+ * and clears the cabinet's item button lights (StrPcb). */
 void ItemSelect::Reset(unsigned char newValue) {
-    if (this->playSE == 1) {
+    if (this->isPlayer == 1) {
         this->cooldown = 0;
-        if (this->playSE == 1) {
+        if (this->isPlayer == 1) {
             ClearLights();
         }
     }
-    this->playSE = newValue;
+    this->isPlayer = newValue;
 }
 
 int ItemSelect::AddSlotItem(int itemId, int uses) {
@@ -101,9 +103,8 @@ int ItemSelect::AddSlotItem(int itemId, int uses) {
     return 0;
 }
 
-/* The slot count depends on g_itemChoiceMode:
- * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
- * the item button lights of the cabinet are cleared through the StrPcb. */
+/* The slot count depends on g_itemChoiceMode: 4 slots when it is 1, 6
+ * otherwise. Only a negative idx is checked against it. */
 int ItemSelect::GetSlotItemId(int idx) {
     int maxSlot;
     if (idx <= -1) {
@@ -204,10 +205,10 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
         }
         if (this->cooldown <= 0) {
             this->cooldown = 0;
-            if (this->playSE == 1) {
+            if (this->isPlayer == 1) {
                 ClearLights();
             }
-        } else if (this->playSE != 0) {
+        } else if (this->isPlayer != 0) {
             if (this->visible == 1) {
                 SetLights();
             } else {
@@ -260,11 +261,11 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
             if (kart->EquipItem(this->slots[this->slot].itemId) == 1) {
                 this->cooldown = 0;
-                if (this->playSE == 1) {
+                if (this->isPlayer == 1) {
                     ClearLights();
                 }
                 this->visible = 1;
-                if (this->playSE == 1) {
+                if (this->isPlayer == 1) {
                     SetLights();
                 }
                 car->PlayItemDecidedVoice();
@@ -318,7 +319,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                 }
                 this->hud->SetItem(item, 0);
             }
-            if (this->playSE && this->active) {
+            if (this->isPlayer && this->active) {
                 SoundMgr_Stop(0x4d);
                 SoundMgr_PlaySE(0x4e);
                 this->active = 0;
@@ -403,7 +404,10 @@ inline void ItemSelect::RollSlot() {
     }
 }
 
-int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
+/* Starts the item roulette; -1 while an item is held, queued or still
+ * rolling. In versus the host rolls the slot and the other cabinet takes
+ * hostSlot (the host's slot + 1; 0: not received yet). */
+int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
     if (this->queuedItem != -1) {
         return -1;
     }
@@ -419,8 +423,8 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
     if (g_gameMode == GAMEMODE_VS) {
         if (g_isCommHost == 1) {
             RollSlot();
-        } else if (forced > 0) {
-            this->slot = forced - 1;
+        } else if (hostSlot > 0) {
+            this->slot = hostSlot - 1;
         } else {
             return -1;
         }
@@ -433,7 +437,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
     if (this->hud != 0) {
         this->hud->OnRouletteStart();
     }
-    if (this->playSE != 0) {
+    if (this->isPlayer != 0) {
         SoundMgr_PlaySE(0x4d);
     }
     this->usesLeft = ITEMSELECT_USES_PENDING;
@@ -478,7 +482,9 @@ unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsign
     return 1;
 }
 
-unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
+/* Empties the item slot (and the queued item), puts the kart's hands down
+ * and blinks the item display for 30 frames; 0 when the slot was empty. */
+unsigned char ItemSelect::CancelItem(KartDriver *kart) {
     if (this->slot == -1) {
         return 0;
     }
@@ -489,7 +495,7 @@ unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
     if (this->hud != 0) {
         this->hud->SetItem(-1, 0);
     }
-    kart->CancelAndQueueDefault();
+    kart->ResetHoldPose();
     this->cooldown = 0x1e;
     this->visible = 1;
     return 1;

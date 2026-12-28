@@ -88,7 +88,7 @@ CupName g_cupNames[9] = {
 /* === clFlowCup::Update === */
 struct InputManager;
 #include "game/InputMgr.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/PlayerData_AllCupsCleared3rd.h"
 
 const CupSide g_cupArrowPositions[8] = {
@@ -289,7 +289,7 @@ clFlowCup::clFlowCup() {
         pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
     }
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     InitBGM();
     FlowTimer_Set(-1.0f);
@@ -306,7 +306,7 @@ clFlowCup::~clFlowCup() {
     DestroyRumbleController();
     g_roundIndex = GetRound();
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupNames[0].id1);
@@ -462,7 +462,7 @@ int clFlowCup::Update() {
             if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
                 SetRumbleMode(0, RUMBLE_FLASH, 1);
                 if (teSingleton<clMenuInput>::GetInstance() != 0) {
-                    MenuInput_SetEnabled(0);
+                    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
                 }
                 if (this->round == 0) {
                     SetCourseParams(CUP_YI, 0, 0, 0);

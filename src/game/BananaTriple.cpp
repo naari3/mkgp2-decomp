@@ -47,12 +47,6 @@ unsigned char g_bananaTripleModelIndex[] = { /* by variant */
     0
 };
 
-/* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
- * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
- * lying on the ground (state 2). w is the item's work area (BananaWork).
- * The hit call's last parameter is a bool, so the int ternary argument
- * is normalised (neg/or/srwi) at the call. */
-
 extern "C" {
 
 struct Vec;
@@ -195,6 +189,11 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self) {
     }
 }
 
+/* BananaTriple_Tick_HeldAndHoming: banana variants 0x32..0x36 while held on
+ * the kart (state 1) and while thrown/homing or lying on the ground (state
+ * 2). w is the item's work area (BananaWork). The hit call's last parameter
+ * is a bool, so the int ternary argument is normalised (neg/or/srwi) at the
+ * call. */
 void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
     Vec n;
     int landed;

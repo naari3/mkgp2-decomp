@@ -30,7 +30,7 @@ extern "C" {
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->SetAlpha(tracks[0].value);
@@ -60,7 +60,7 @@ clFlowGpPlease::clFlowGpPlease() {
     timer = 0;
     next = -1;
     SetupBgSprites(0);
-    MenuInput_SetEnabled(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     Sprite *sprite = new Sprite(0x14f, 0, 0);
     sprite->SetPos(320.0f, 240.0f);
     sprite->SetAnimParam(0xa9c, Course_GetBgImage(g_cupId, g_roundIndex, 0));
@@ -115,7 +115,7 @@ clFlowGpPlease::~clFlowGpPlease() {
     for (GpNodeList::iterator it = list.begin(); it != list.end(); ++it) {
         delete *it;
     }
-    MenuInput_SetEnabled(0);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
 }
 
 static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
@@ -173,7 +173,7 @@ int clFlowGpPlease::Poll() {
         g_raceTimerOn = 1;
         g_playerData.lastCharacter = g_characterId;
         next = FLOW_FINISHED;
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     return next;
 }

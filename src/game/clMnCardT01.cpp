@@ -41,6 +41,7 @@ static inline void UpdateKart(FlowPanel *kart) {
 extern "C" {
 #include "game/UISeHelpers.h"
 #include "game/types/FlowPanel.h"
+#include "game/CreditReady.h"
 }
 /* 1 when the card can be bought now: free play, or enough coins are in. */
 static inline unsigned char CardCreditReady() {
@@ -60,10 +61,8 @@ clMnCardT01::clMnCardT01(int id) :
     clMenuInput *in;
     int jp;
     in = teSingleton<clMenuInput>::GetInstance();
-    in->enabled = 1;
-    in->held = 0;
+    in->SetEnabled(1);
     int initialTimer = g_cardMenuTimeouts[1];
-    in->edge = 0;
     subState = SAVE_WRITE;
     timer = initialTimer + 1;
     cursor = 0;
@@ -258,13 +257,7 @@ void clMnCardT01::Update() {
             }
             this->coins = coins;
             unsigned char ready;
-            if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
-                ready = 1;
-            } else if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) == 0) {
-                ready = 1;
-            } else {
-                ready = 0;
-            }
+            ready = CardCreditReady();
             creditReady = ready;
             state = STATE_MAIN;
         }
@@ -284,7 +277,7 @@ void clMnCardT01::Update() {
         switch (subState) {
         case SAVE_WRITE:
             if (CardSave_Tick()) {
-                switch (CardErr_CheckNewCardSave(Sci2Card_GetPrintErrorCode())) {
+                switch (CardErr_CheckNewCardSave(Sci2Card_GetJobResult())) {
                 case CARDACT_NONE:
                     subState = SAVE_SHOW_ITEM;
                     fader->Set(0, g_mnFadeFrames, (short)g_mnFadeFrames);

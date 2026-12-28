@@ -11,7 +11,6 @@
 #include <vector>
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
-/* ---- clCarObject::SetReverse (0x80049F3C) ---- */
 #include "game/types/Vec.h"
 
 #include "game/KartMovement.h"
@@ -91,7 +90,6 @@ class clRankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinVoiceOffsets[2] = { 7, 8 };
 
-/* ---- clCarObject::UseItem (0x8004A0A4): reads this unit's pool (0.1f) ---- */
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
     clCarObject *owner;          /* 0x0 */
@@ -102,7 +100,6 @@ struct ItemSecondaryLane {
     inline void Clear();
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
 };
-/* The kart's item state: the running item category effect (ItemEffect_*). */
 /* An entry of the item effect table (ItemEffectTable::Apply) to start: the
  * item id it is filed under, -1 for none, and how long it lasts. */
 struct ItemEffectCall {
@@ -110,6 +107,7 @@ struct ItemEffectCall {
     int duration;
 };
 
+/* The kart's item state: the running item category effect (ItemEffect_*). */
 struct ItemStateBlock {
     clCarObject *owner;
     AIOwn<CarDamageActions> damage;  /* 0x4 */
@@ -128,15 +126,6 @@ struct ItemStateBlock {
 };
 
 class clRankLog;
-
-static inline clRankLog *rank_log() {
-    clRankLog *log = teSingleton<clRankLog>::ms_instance;
-
-    if (log == 0) {
-        return 0;
-    }
-    return log;
-}
 
 struct InputManager;
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
@@ -323,7 +312,7 @@ struct clCarObject;
 /* defined further down in this unit */
 void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct clEffectSteering *steering, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 
 /* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
@@ -341,63 +330,63 @@ static const Vec sSweepCentreA = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepHalfExtentB = { 0.0f, 0.0f, 0.0f };
 static const Vec sSweepCentreB = { 0.0f, 0.0f, 0.0f };
 static const ItemRemapEntry sItemRemapTable[7] = {
-    {1, 119, 3, {23, 43, 62}},
-    {0, 71, 2, {279, 23, -1}},
-    {0, 3, 3, {285, 281, 282}},
-    {0, 7, 3, {285, 281, 282}},
-    {0, 102, 3, {285, 281, 23}},
-    {0, 3, 3, {285, 281, 23}},
-    {0, 88, 3, {285, 281, 23}},
+    {1, ITEM_NAZO_NO_TAMAGO, 3, {ITEM_DASH_KINOKO, ITEM_TERESA, ITEM_BLACK_KOURA}},
+    {0, ITEM_DOKU_KINOKO, 2, {279, ITEM_DASH_KINOKO, -1}},
+    {0, ITEM_KINOKO_HAMMER, 3, {285, 281, 282}},
+    {0, ITEM_MONSTER_HAMMER, 3, {285, 281, 282}},
+    {0, ITEM_KINOKO_NO_KONA_HIT, 3, {285, 281, ITEM_DASH_KINOKO}},
+    {0, ITEM_KINOKO_HAMMER, 3, {285, 281, ITEM_DASH_KINOKO}},
+    {0, ITEM_KINOKO_NO_KONA, 3, {285, 281, ITEM_DASH_KINOKO}},
 };
 static const ItemEffectDesc sItemEffectDescs[58] = {
-    {0, 43, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 0.8f, 0.8f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 48, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 49, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 70, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 45, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 57, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 58, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 72, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 7, 5.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 1, 5.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 91, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 6, 8.0f, 3.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 92, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 5, 8.0f, 1.0f, 0.0f, 1.0f, 0.01f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 93, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 2, 8.0f, 0.8f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 80, 1, {0, 0, 0}, 30, 21, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 89, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 104, 1, {0, 0, 0}, 30, 180, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 2, 3.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 116, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 101, 1, {0, 0, 0}, 30, 21, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 64, 1, {0, 0, 0}, 30, 21, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 105, 1, {0, 0, 0}, 30, 60, 1, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 74, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 75, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 90, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 1, 10.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 114, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 9, 5.0f, 16.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2, 5.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 115, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 8, 5.0f, 0.75f, 0.0f, 0.0f, 0.0f, 0.0f, 2, 5.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 85, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 81, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 103, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 113, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 2, 0.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 60, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 117, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 86, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 1, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 87, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 1, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 158, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 1, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 144, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 146, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 8.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 152, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 142, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 151, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 141, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 136, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 143, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 147, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 148, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 149, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 73, 0, {0, 0, 0}, 30, 0, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, (ItemEffectApplyFn)ItemEffectDesc_OnApply_MushroomBoost, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {0, 59, 0, {0, 0, 0}, 30, 0, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, (ItemEffectApplyFn)ItemEffectDesc_OnApply_FreezeKartOrSlowdown, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {1, 44, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, (ItemEffectApplyFn)ItemEffectDesc_OnApply_KlaxonJump, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {1, 42, 1, {0, 0, 0}, 30, 60, 1, {0, 0, 0}, 3, 0.2f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
-    {1, 83, 0, {0, 0, 0}, 1, 120, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 2, 2.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_TERESA, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 0.8f, 0.8f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_HANDLE_KIN, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_MEMAI_KIN, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_GABYOU, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_HARISENBON, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_TARAI, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_GOLD_TARAI, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_GENKAKU_KINOKO, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 7, 5.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 1, 5.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_ONBORO_HANDLE, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 6, 8.0f, 3.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_DEKATIBI_TIYA, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 5, 8.0f, 1.0f, 0.0f, 1.0f, 0.01f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_KAKUKAKU_TIYA, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 2, 8.0f, 0.8f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_PIE, 1, {0, 0, 0}, 30, 21, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_JUMP_FUUIN_MISILE, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_BIKUURI_BALL_HIT, 1, {0, 0, 0}, 30, 180, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 2, 3.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_ITEM_FUUIN_MISILE, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_ENRAKU_HIT, 1, {0, 0, 0}, 30, 21, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_ENRAKU, 1, {0, 0, 0}, 30, 21, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_KANNSYAKU_DAMA, 1, {0, 0, 0}, 30, 60, 1, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_NEBANEBA_OIL, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_NEBANEBA_OIL_HIT, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_AKIKAN, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 1, 10.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_YUKI_GUMO, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 9, 5.0f, 16.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2, 5.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_AMA_GUMO, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 8, 5.0f, 0.75f, 0.0f, 0.0f, 0.0f, 0.0f, 2, 5.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_RAKUGAKI_PEN, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_ONARA, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_ONARA_HIT, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_RAI_UN, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 2, 0.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_ONCHI_SPEAKER, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_HANAKUSO_BAKUDAN, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_PAKKUN_FLOWER, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 1, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_PAKKUN_FLOWER_HIT, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 1, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_PUMP_HIT, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 1, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_BAGUBAGUTI, 1, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_TIBIKKO_GUSURI, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 8.0f, 0.5f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_GUNYA_GUMMI, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 5.0f, 0.8f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_MAME_BLOCK, 1, {0, 0, 0}, 10, 12, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 3, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_BIKURI_HAKO, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 2, 10.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_UNIBO_HIT, 1, {0, 0, 0}, 30, 180, 1, {0, 0, 0}, 1, 3.0f, 0.33333334f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_HIGE_MISSILE, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_DODEKA_ENPITU, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_KAMEN, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_OJAMA_FRAME, 1, {0, 0, 0}, 30, 1800, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_USA_MIMI, 1, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_KINOKO_HOU_2_HIT, 0, {0, 0, 0}, 30, 0, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, (ItemEffectApplyFn)ItemEffectDesc_OnApply_MushroomBoost, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {0, ITEM_DOSSUN, 0, {0, 0, 0}, 30, 0, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, (ItemEffectApplyFn)ItemEffectDesc_OnApply_Dossun, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {1, ITEM_KLAXON, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 2, 1.0f, 1.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, (ItemEffectApplyFn)ItemEffectDesc_OnApply_KlaxonJump, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {1, ITEM_CONGA, 1, {0, 0, 0}, 30, 60, 1, {0, 0, 0}, 3, 0.2f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+    {1, ITEM_HIGH_BEAM_HIT, 0, {0, 0, 0}, 1, 120, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 2, 2.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {1, 280, 0, {0, 0, 0}, 24, 6, 1, {0, 0, 0}, 3, 0.1f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, 278, 0, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 2, 8.0f, 1.0f, 0.01f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, 281, 0, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 1.0f, 0.5f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
@@ -410,62 +399,62 @@ static const ItemEffectDesc sItemEffectDescs[58] = {
     {0, 288, 0, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 1, 10.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 };
 static const ProjFxEntry sProjectileItems[26] = {
-    {95, 0.3f, 1, -1, -1},
-    {96, 0.3f, 1, -1, -1},
-    {69, 0.5f, 1, -1, -1},
+    {ITEM_FIRE_BALL_M, 0.3f, 1, -1, -1},
+    {ITEM_FIRE_BALL_L, 0.3f, 1, -1, -1},
+    {ITEM_HONOO_NO_MOTO_HIT, 0.5f, 1, -1, -1},
     {270, 0.5f, 2, -1, -1},
-    {55, 0.3f, 1, -1, -1},
-    {61, 0.5f, 1, -1, -1},
-    {118, 0.3f, 1, -1, -1},
-    {56, 0.3f, 1, -1, -1},
-    {106, 0.3f, 1, -1, -1},
-    {65, 0.3f, 2, -1, -1},
-    {68, 0.7f, 2, -1, -1},
-    {67, 0.7f, 2, -1, -1},
-    {120, 0.3f, 2, -1, -1},
-    {2, 0.7f, 3, -1, -1},
-    {137, 0.7f, 3, -1, -1},
-    {1, 0.7f, 3, -1, -1},
-    {9, 0.7f, 3, -1, -1},
-    {11, 0.7f, 3, -1, -1},
-    {6, 0.7f, 3, -1, -1},
-    {4, 0.7f, 3, -1, -1},
-    {5, 0.7f, 3, -1, -1},
-    {10, 0.7f, 3, -1, -1},
-    {121, 0.7f, 3, -1, -1},
-    {63, 0.7f, 2, 91, -1},
+    {ITEM_TARU, 0.3f, 1, -1, -1},
+    {ITEM_MIDORI_KOURA, 0.5f, 1, -1, -1},
+    {ITEM_POOKA, 0.3f, 1, -1, -1},
+    {ITEM_GOROGOR_TAMAGO, 0.3f, 1, -1, -1},
+    {ITEM_PETIT_MONSTER, 0.3f, 1, -1, -1},
+    {ITEM_KUPPA_NO_KOURA, 0.3f, 2, -1, -1},
+    {ITEM_BLOCK_M, 0.7f, 2, -1, -1},
+    {ITEM_BLOCK_L, 0.7f, 2, -1, -1},
+    {ITEM_PRINCESS_BIRD, 0.3f, 2, -1, -1},
+    {ITEM_HAMMER_M, 0.7f, 3, -1, -1},
+    {ITEM_SPANNER, 0.7f, 3, -1, -1},
+    {ITEM_HAMMER_L, 0.7f, 3, -1, -1},
+    {ITEM_HARISEN, 0.7f, 3, -1, -1},
+    {ITEM_BIYOYON_PUNCH, 0.7f, 3, -1, -1},
+    {ITEM_10T_HAMMER, 0.7f, 3, -1, -1},
+    {ITEM_PIKOPIKO_HAMMER, 0.7f, 3, -1, -1},
+    {ITEM_PIKOPIKO_HAMMER_W, 0.7f, 3, -1, -1},
+    {ITEM_FRYING_PAN, 0.7f, 3, -1, -1},
+    {ITEM_BIKUURI_BALL, 0.7f, 3, -1, -1},
+    {ITEM_GOLD_KOURA, 0.7f, 2, ITEM_ONBORO_HANDLE, -1},
     {290, 0.9f, 2, -1, -1},
     {291, 0.9f, 1, -1, -1},
 };
 static const TrapFxEntry sTrapItems[11] = {
-    {50, 0.5f, 24.0f, 30, -1, -1},
-    {156, 0.5f, 24.0f, 30, -1, -1},
-    {98, 0.5f, 24.0f, 45, -1, -1},
-    {53, 0.5f, 24.0f, 30, -1, -1},
-    {108, 0.5f, 24.0f, 30, 74, 300},
-    {52, 0.5f, 24.0f, 60, -1, -1},
-    {54, 0.5f, 24.0f, 30, 93, 480},
-    {8, 0.5f, 24.0f, 60, 278, 360},
-    {51, 0.5f, 24.0f, 30, 74, -1},
+    {ITEM_BANANA, 0.5f, 24.0f, 30, -1, -1},
+    {ITEM_BANANA_TRAIN_CAR, 0.5f, 24.0f, 30, -1, -1},
+    {ITEM_RARRY_X_HIT, 0.5f, 24.0f, 45, -1, -1},
+    {ITEM_BANANA_HOU_2_HIT, 0.5f, 24.0f, 30, -1, -1},
+    {ITEM_BANANA_HOU_2, 0.5f, 24.0f, 30, ITEM_NEBANEBA_OIL, 300},
+    {ITEM_JUMBO_BANANA, 0.5f, 24.0f, 60, -1, -1},
+    {ITEM_DOKU_BANANA_HOU_2_HIT, 0.5f, 24.0f, 30, ITEM_KAKUKAKU_TIYA, 480},
+    {ITEM_DENGEKI_STICK, 0.5f, 24.0f, 60, 278, 360},
+    {ITEM_GOLD_BANANA, 0.5f, 24.0f, 30, ITEM_NEBANEBA_OIL, -1},
     {284, 0.5f, 24.0f, 60, -1, -1},
-    {97, 0.5f, 24.0f, 30, -1, -1},
+    {ITEM_RARRY_X, 0.5f, 24.0f, 30, -1, -1},
 };
 static const ExplosionItem sExplosionItems[9] = {
-    {112, -1, -1},
-    {76, -1, -1},
-    {99, -1, -1},
-    {46, -1, -1},
-    {150, -1, -1},
-    {138, -1, -1},
-    {47, -1, -1},
-    {62, -1, -1},
-    {77, -1, -1},
+    {ITEM_KILLER_2_HIT, -1, -1},
+    {ITEM_BOM_HEI, -1, -1},
+    {ITEM_BOMB_EXPLOSION, -1, -1},
+    {ITEM_JIGEN_BAKUDAN_SMALL, -1, -1},
+    {ITEM_NEZUMI_BAKUDAN, -1, -1},
+    {ITEM_NISE_MARIO_COIN, -1, -1},
+    {ITEM_JIGEN_BAKUDAN_BIG, -1, -1},
+    {ITEM_BLACK_KOURA, -1, -1},
+    {ITEM_WANWAN, -1, -1},
 };
 static const TornadoItem sTornadoItems[1] = {
-    {79, -1, -1},
+    {ITEM_TATUMAKI_HIT, -1, -1},
 };
 static const BossGrabItem sBossGrabItems[1] = {
-    {107, 60, -1, -1},
+    {ITEM_BOSS_GARAGA, 60, -1, -1},
 };
 /* The items CarObject::HandleItemEffect takes on (321 and 322 have no names yet). */
 static const int sHandledEffectItems[38] = {
@@ -753,28 +742,17 @@ static inline void TickRotate(const float *m, Vec3c *out, const Vec3c *v) {
     out->y = m[1] * vx + vy * m[5] + vz * m[9];
     out->z = vx * m[2] + vy * m[6] + vz * m[10];
 }
-static inline void TickScale(Vec3c *v, float s) {
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
-}
-
-static inline void PfsVecSet(Vec3c *v, float x, float y, float z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 /* The source is a const pointer parameter: as a plain pointer (or with the
  * members read directly) the three loads are forwarded from v_vb's stores
  * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
 static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
-    PfsVecSet(d, s->x, s->y, s->z);
+    d->Set(s->x, s->y, s->z);
 }
 static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
-    PfsVecSet(o, x, y, z);
+    o->Set(x, y, z);
 }
 static inline void PfsVecNormalize(Vec3c *v) {
     float len = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
@@ -782,14 +760,12 @@ static inline void PfsVecNormalize(Vec3c *v) {
         v->x = v->y = v->z = 0.0f;
     } else {
         float inv = 1.0f / len;
-        TickScale(v, inv);
+        v->Scale(inv);
     }
 }
 
 static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
-    m->velocity.x = v.x;
-    m->velocity.y = v.y;
-    m->velocity.z = v.z;
+    m->velocity = v;
 }
 /* clCarObject::MainUpdate: the quaternion has a constructor and an empty
  * destructor, which is why its four zero stores and its stack slot
@@ -1079,9 +1055,7 @@ void clCarObject::SetVelocity(Vec *v) { /* 0x8004F540 size:0x20 */
 void clCarObject::GetVelocity(Vec *out) { /* 0x8004F50C size:0x34 */
     KartMovement *mv = this->movement.get();
     Vec3c v(mv->velocity.x, mv->velocity.y, mv->velocity.z);
-    out->x = v.x;
-    out->y = v.y;
-    out->z = v.z;
+    *out = v;
 }
 
 void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC */
@@ -1331,8 +1305,7 @@ clCarObject::~clCarObject() {
     {
         if (clCollPlayer::GetInstance() != 0) {
             if (--g_carObjectCount <= 0) {
-                delete clCollPlayer::ms_instance;
-                clCollPlayer::ms_instance = 0;
+                clCollPlayer::DeleteInstance();
             }
         }
     }
@@ -1386,11 +1359,7 @@ void clCarObject::FrameUpdate(
     clRankLog *t;
 
     this->MainUpdate(buttons);
-    t = teSingleton<clRankLog>::ms_instance;
-    if (t != teSingleton<clRankLog>::ms_instance) {
-    } else if (t == 0) {
-        t = 0;
-    }
+    t = teSingleton<clRankLog>::GetInstance();
     if (t != 0) {
         TitleTracker_Empty_PreFinalizeHook((unsigned int)t, this->kartSlot);
     }
@@ -1461,9 +1430,9 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             Vec3c up;
             Vec3c kartUp;
             Vec3c axis;
-            PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
+            axis.Set(0.0f, 1.0f, 0.0f);
             PfsVecCopy(&up, &axis);
-            PfsVecSet(&kartUp, orientation.f[4], orientation.f[5], orientation.f[6]);
+            kartUp.Set(orientation.f[4], orientation.f[5], orientation.f[6]);
             PfsVecCross(&axis, &kartUp, &up);
             PfsVecNormalize(&axis);
             Quatc rotation;
@@ -1755,13 +1724,13 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         this->driftTime += 0.016666668f;
         {
             KartMovement *mv2 = this->movement.p;
-            PfsVecSet(&v_vb, mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
+            v_vb.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
             if (mv2->response >= 0.2f) {
                 flag = 1;
             } else {
                 Vec3c v_na; /* sp+0x30 */
                 Vec3c v_nb; /* sp+0x24 */
-                PfsVecSet(&v_na, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
+                v_na.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
                 PfsVecNormalize(&v_na);
                 PfsVecCopy(&v_nb, &v_vb);
@@ -1857,7 +1826,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         float spdJ = TickNormalize(&vel);
         float ratio = spdJ / 220.0f;
         TickRotate(m, &vel, &vel);
-        TickScale(&vel, ratio);
+        vel.Scale(ratio);
         this->postFxU = this->postFxU + vel.x;
         this->postFxV = this->postFxV - vel.y;
         while (this->postFxU > 1.0f) {
@@ -2177,9 +2146,9 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
 }
 
 int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
-    int ret = driver.get()->CancelIfNotForced();
+    int ret = driver.get()->CancelHeldItem();
     if (ret != -1 && itemSelect) {
-        if (!itemSelect->OnDropAllCancel(driver.get())) {
+        if (!itemSelect->CancelItem(driver.get())) {
             return -1;
         }
     }
@@ -2345,7 +2314,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     if (!(unsigned char)bus->MarkItemStruck(id)) {
         if (this->drifting == 1) {
             if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {
-                stats = rank_log();
+                stats = teSingleton<clRankLog>::GetInstance();
                 if (stats != 0 && id < 0x115) {
                     stats->OnShieldBlock(this->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
@@ -2353,7 +2322,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         }
         return 0;
     }
-    stats = rank_log();
+    stats = teSingleton<clRankLog>::GetInstance();
     if (stats) {
         stats->OnHit(this->kartSlot);
     }
@@ -2583,7 +2552,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (!this->driver.get()->UseItem(strong, close)) {
         return 0;
     }
-    log = rank_log();
+    log = teSingleton<clRankLog>::GetInstance();
     if (log != 0 && item < 0x115) {
         log->OnItemUsed(this->kartSlot, (signed char)ItemClass_GetCategory(item));
     }

@@ -82,12 +82,6 @@ static inline void MathLib_FillZ(float rotation[4][4], float angle) {
     rotation[1][1] = cosine;
 }
 
-static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v) {
-    out->x = m[3][0] + (v.z * m[2][0] + (v.x * m[0][0] + v.y * m[1][0]));
-    out->y = m[3][1] + (v.z * m[2][1] + (v.x * m[0][1] + v.y * m[1][1]));
-    out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
-}
-
 /* The source matrix is not const: GC/2.6 gives a pointer to const its own alias set and schedules the loads differently. */
 static inline void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[0][0] = in[0][0];
@@ -114,11 +108,6 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
     *yaw = Vec3_ToYaw(d);
     *pitch = atan2(ny, h);
 }
-
-/* Mtx44_Inverse_GaussJordan (0x800D4B0C): 4x4 matrix inverse by
- * Gauss-Jordan elimination with partial pivoting (same algorithm as the
- * SDK's C_MTX44Inverse, but dst-first and without a return value). Leaves
- * dst partially reduced if src is singular. */
 
 #define SWAPF(a, b) \
     {               \
@@ -413,6 +402,10 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
     Mtx44_Scale_PerAxis(dst, src, s, s, s);
 }
 
+/* Mtx44_Inverse_GaussJordan: 4x4 matrix inverse by Gauss-Jordan elimination
+ * with partial pivoting (same algorithm as the SDK's C_MTX44Inverse, but
+ * dst-first and without a return value). Leaves dst partially reduced if src
+ * is singular. */
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
     int i;
@@ -485,7 +478,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
-    Mtx44_Xform(&dir, m, dir);
+    MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
@@ -498,7 +491,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4]) {
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
-    Mtx44_Xform(&dir, m, dir);
+    MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2(dir.x, dir.z);
 }
@@ -511,7 +504,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     dir.x = -1.0f;
     dir.y = 0.0f;
     dir.z = 0.0f;
-    Mtx44_Xform(&dir, m, dir);
+    MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
@@ -524,7 +517,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
-    Mtx44_Xform(&dir, m, dir);
+    MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     GetAngles(&dir, pitch, yaw);
 }
@@ -682,9 +675,7 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
     Vec3_Subtract_DestFirst(&r, &r, &neg);
     Vec3_NormalizeInline(&r, r);
     Vec3_Scale(len, &r, &r);
-    out->x = r.x;
-    out->y = r.y;
-    out->z = r.z;
+    *out = r;
 }
 
 /* The two 3x4 / 4x4 transposes, the first functions in .text (were units of

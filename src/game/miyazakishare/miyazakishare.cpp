@@ -716,9 +716,6 @@ static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, V
     }
     return 0;
 }
-static inline HSD_DObj *DNext__DList_Bounds(HSD_DObj *p) {
-    return p ? p->next : 0;
-}
 static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out,
                                                                DListVtxEntry *entries) {
     int i;
@@ -1071,12 +1068,8 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
                         parity = 0;
                     }
                     collected = 2;
-                    v[0].x = v[1].x;
-                    v[0].y = v[1].y;
-                    v[0].z = v[1].z;
-                    v[1].x = v[2].x;
-                    v[1].y = v[2].y;
-                    v[1].z = v[2].z;
+                    v[0] = v[1];
+                    v[1] = v[2];
                     break;
                 case GX_QUADS:
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[3]);
@@ -1284,7 +1277,7 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     depth = 0;
     for (jobj = root; jobj; jobj = next) {
         if (!(HSD_JObjGetFlags(jobj) & JOBJ_HIDDEN)) {
-            for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DNext__DList_Bounds(dobj)) {
+            for (dobj = HSD_JObjGetDObj(jobj); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 DObj_ExtendBounds(jobj, dobj, min, max);
             }
             if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE)) {
@@ -1440,9 +1433,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
         r = PSVECMag(&lo);
     }
     if (out) {
-        out->x = center.x;
-        out->y = center.y;
-        out->z = center.z;
+        *out = center;
     }
     if (radius) {
         *radius = r;

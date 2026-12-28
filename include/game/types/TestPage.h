@@ -87,7 +87,7 @@ typedef struct TestPage {
     int coins; /* 0x28 */
     int step; /* 0x2C */
     int initError; /* 0x30 */
-    int variant; /* 0x34 */
+    int region; /* 0x34: BackupData::options.region (0 JPN, 1 ENG(A), 2 ENG) */
     int state; /* 0x38 */
     int flash; /* 0x3C */
     unsigned int lastCoin; /* 0x40 */

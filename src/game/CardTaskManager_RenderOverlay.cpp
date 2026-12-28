@@ -1,15 +1,15 @@
-/* CardTaskManager (0x80089C58..0x8008C930): the start-up device checks that
+/* BootCheckManager (0x80089C58..0x8008C930): the start-up device checks that
  * BootDispatcher runs as nsWakeup tasks (the steering handle, the buttons,
  * the card reader and the camera), with the CHECKING / OK / NG overlay. */
 #include "game/types/nsWakeup.h"
 extern "C" {
-static const char *const g_cardTaskStateNames[6] = {
+static const char *const g_bootCheckStateNames[6] = {
     "NG", "CHECKING...", "OK", "Error", "NG", "NG"
 };
 }
-#include "game/types/CardTaskEntry.h"
-#include "game/types/CardTaskManager.h"
-#include "game/types/CardTaskFactory.h"
+#include "game/types/BootCheckEntry.h"
+#include "game/types/BootCheckManager.h"
+#include "game/types/BootCheckFactory.h"
 /* One header per nsWakeup task class: states inline in the class body (the
  * compiler's pointer-to-member constants for them are this unit's .data from
  * 803FE5C0), virtuals inline after it. Built with -inline deferred and
@@ -21,26 +21,26 @@ static const char *const g_cardTaskStateNames[6] = {
 #include "game/nsWakeup/clCardPrinterChecker.h"
 #include "game/nsWakeup/clCameraChecker.h"
 extern "C" {
-CardTaskFactory g_cardTaskFactories[BOOTCHECK_COUNT] = {
+BootCheckFactory g_bootCheckFactories[BOOTCHECK_COUNT] = {
     { clSteerChecker_New, "HANDLE" },
     { clButtonChecker_New, "BUTTON" },
     { clCardPrinterChecker_New, "CARD" },
     { CameraChecker_Alloc, "CAMERA" },
 };
 }
-inline void CardTaskManager::AddTask(clInterface *task, int kind) {
+inline void BootCheckManager::AddTask(clInterface *task, int kind) {
     this->entries[this->count].task = task;
     this->entries[this->count].kind = kind;
     this->count++;
 }
-inline void CardTaskManager::Initialize() {
+inline void BootCheckManager::Initialize() {
     this->count = 0;
-    this->entries = new CardTaskEntry[4];
+    this->entries = new BootCheckEntry[4];
     for (int i = 0; i < 4; i++) {
         this->entries[i].task = 0;
     }
 }
-CardTaskManager::CardTaskManager(unsigned char handle, unsigned char card, unsigned char camera) {
+BootCheckManager::BootCheckManager(unsigned char handle, unsigned char card, unsigned char camera) {
     entries = 0;
     count = 0;
     current = 0;
@@ -48,19 +48,19 @@ CardTaskManager::CardTaskManager(unsigned char handle, unsigned char card, unsig
     linger = 60;
     Initialize();
     if (handle == 1) {
-        AddTask(g_cardTaskFactories[BOOTCHECK_HANDLE].create(), BOOTCHECK_HANDLE);
+        AddTask(g_bootCheckFactories[BOOTCHECK_HANDLE].create(), BOOTCHECK_HANDLE);
     }
-    AddTask(g_cardTaskFactories[BOOTCHECK_BUTTON].create(), BOOTCHECK_BUTTON);
+    AddTask(g_bootCheckFactories[BOOTCHECK_BUTTON].create(), BOOTCHECK_BUTTON);
     if (card == 1) {
-        AddTask(g_cardTaskFactories[BOOTCHECK_CARD].create(), BOOTCHECK_CARD);
+        AddTask(g_bootCheckFactories[BOOTCHECK_CARD].create(), BOOTCHECK_CARD);
     }
     if (camera == 1) {
-        AddTask(g_cardTaskFactories[BOOTCHECK_CAMERA].create(), BOOTCHECK_CAMERA);
+        AddTask(g_bootCheckFactories[BOOTCHECK_CAMERA].create(), BOOTCHECK_CAMERA);
     }
     entries[current].task->Init();
 }
 inline nsWakeup::clInterface::~clInterface() {}
-CardTaskManager::~CardTaskManager() {
+BootCheckManager::~BootCheckManager() {
     int i;
 
     if (entries != 0) {
@@ -72,7 +72,7 @@ CardTaskManager::~CardTaskManager() {
 }
 inline void nsWakeup::clInterface::After() {}
 inline void nsWakeup::clInterface::Init() {}
-int CardTaskManager::Tick() {
+int BootCheckManager::Tick() {
     int state;
     clInterface *task;
 
@@ -107,7 +107,7 @@ inline void nsWakeup::clInterface::Draw() {}
  * "Device Check" title and the MK2100 id line, and the current check's own
  * drawing; the title, the id line and sprite layers 0-7 are drawn again
  * for every row. */
-void CardTaskManager::RenderOverlay() {
+void BootCheckManager::RenderOverlay() {
     static const char spinner[] = "|\\-/";
     if (this->current < this->count) {
         clInterface *t = this->entries[this->current].task;
@@ -124,10 +124,10 @@ void CardTaskManager::RenderOverlay() {
     }
 
     for (int i = 0; i < this->count; i++) {
-        CardTaskEntry *e = &this->entries[i];
+        BootCheckEntry *e = &this->entries[i];
         clInterface *t = e->task;
-        const char *desc = g_cardTaskFactories[e->kind].text;
-        const char *name = g_cardTaskStateNames[t->state];
+        const char *desc = g_bootCheckFactories[e->kind].text;
+        const char *name = g_bootCheckStateNames[t->state];
         if (i > this->current) {
             name = "CHECK";
         }

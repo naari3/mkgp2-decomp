@@ -20,6 +20,7 @@
 #include "game/types/teSingleton.h"
 #include "game/clDrawManager.h"
 #include "game/types/operator_new.h"
+#include "game/MtxTranslationInline.h"
 
 /* The animation row the slot plays. */
 static inline SpriteAnimEntry *SpriteSlot_GetAnim(SpriteSlot *slot)
@@ -282,9 +283,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
     if (mtx == 0) {
         return 0;
     }
-    out->x = mtx[0][3];
-    out->y = mtx[1][3];
-    out->z = mtx[2][3];
+    Mtx_GetTranslation(out, mtx);
     return 1;
 }
 

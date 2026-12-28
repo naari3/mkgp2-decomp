@@ -38,7 +38,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
 #include "game/types/operator_new.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
@@ -111,7 +111,7 @@ const RoundArrow kRoundArrows[4] = {
 
 static inline void input_reset(void) {
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
 }
 
@@ -297,7 +297,7 @@ clFlowRound::clFlowRound() {
         this->modeFlag = new SprFlag;
     }
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
     FlowCaption_Open(0x1B, this->mode, 0);

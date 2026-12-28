@@ -243,10 +243,7 @@ extern const PopupAnim g_titlePopupAnims[];
 #include "game/BootDispatcher.h"
 extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
-static inline PopupInfo *PopupInfo_Get(int k) {
-    return &g_popupInfoByLang[isEnglishVersion()][k];
-}
-
+#include "game/PopupInline.h"
 void ChoicePanel_TickHide(ChoicePanel *o) ;
 
 void ChoicePanel_StartConfirm(ChoicePanel *o) ;
@@ -256,10 +253,6 @@ extern void UiSE_Decide2(void);
 void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
 extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
-
-static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
-    t->color = c;
-}
 
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
@@ -356,15 +349,6 @@ void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 
 extern void UiSE_SelectChange(void);
-
-static inline int Popup_CountIdle(ChoicePanel *o) {
-    int cnt = 0;
-    void **it;
-    for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
-        if (!((struct Sprite *)*it)->IsRunning()) cnt++;
-    }
-    return cnt;
-}
 
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
 

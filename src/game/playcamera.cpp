@@ -10,6 +10,7 @@
 #include "game/Clamp.h"
 #include "game/types/clPlayCamera.h"
 #include "game/Matrix44Inline.h"
+#include "game/kartmove/KartMatrix.h"
 #include "game/types/Vec3c.h"
 #include "game/KartMovement.h"
 #include "game/types/clCamera.h"
@@ -193,36 +194,6 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
 clPlayCamera::~clPlayCamera() {}
 
 /* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
-static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
-    float tmp[16];
-    float *m;
-    int k;
-    int i;
-    int j;
-
-    if (out == a || out == b) {
-        m = tmp;
-    } else {
-        m = out->v;
-    }
-    k = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            float sum = a->v[k + 0] * b->v[0 * 4 + j];
-            sum += a->v[k + 1] * b->v[1 * 4 + j];
-            sum += a->v[k + 2] * b->v[2 * 4 + j];
-            sum += a->v[k + 3] * b->v[3 * 4 + j];
-            m[k + j] = sum;
-        }
-        k += 4;
-    }
-    if (out == a || out == b) {
-        for (i = 0; i < 16; i++) {
-            out->v[i] = tmp[i];
-        }
-    }
-}
-
 static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
     Mtx44S rot;
     float c;
@@ -271,7 +242,7 @@ int clPlayCamera::TriggerSpinFlash() {
     }
     spin.Start();
     if (active == 1) {
-        (teSingleton<clScreenEffect>::ms_instance == 0 ? 0 : teSingleton<clScreenEffect>::ms_instance)->Start(0.15f, SCREENFX_IRIS);
+        teSingleton<clScreenEffect>::GetInstance()->Start(0.15f, SCREENFX_IRIS);
     }
     return 1;
 }
@@ -334,9 +305,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
                 camPos.y = 20.0f + pos.y;
                 {
                     Vec at = ZeroVec();
-                    at.x = camPos.x;
-                    at.y = camPos.y;
-                    at.z = camPos.z;
+                    at = camPos;
                     lineCam->SetEyePosition(&at);
                 }
             } else if (mode == CAMHOLD_FIXED) {
@@ -379,10 +348,6 @@ static inline void CObj_ClearFlag2(HSD_CObj *cobj) {
 
 static inline double SB_fabsd(double x) {
     return __fabs(x);
-}
-
-static inline struct clScreenEffect *CamFx_Get(void) {
-    return teSingleton<clScreenEffect>::GetInstance();
 }
 
 static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
@@ -472,13 +437,13 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 if (courseCamWeight < 0.0f) {
                     courseCamWeight = 0.0f;
                 }
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             } else if (100.0f < (float)rem) {
                 courseCamWeight += 0.05f;
                 if (1.0f < courseCamWeight) {
                     courseCamWeight = 1.0f;
                 }
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             }
         } else if (firstPersonView == 0) {
             float x;
@@ -486,7 +451,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float lo;
             float hi;
             if (courseCamWeight) {
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
             {
@@ -543,7 +508,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float lo;
             float hi;
             if (courseCamWeight) {
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
             {
@@ -702,13 +667,6 @@ void clPlayCamera::SetHeightOffset(float value)
 }
 
 /* Matrix blend toward a target, 0x8006181C..0x80061918. */
-static inline void CopyPosition(Vec *dst, const Vec *src)
-{
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
 static inline void LerpRow(clPlayCamera *camera, const float *target, float t, float scale, int row)
 {
     int j;
@@ -728,7 +686,7 @@ void clPlayCamera::LerpView(const float *target, float t)
         LerpRow(this, target, t, sShadowLerpRates[i], row);
     }
     Mtx34_Orthonormalize((float (*)[4])view.m);
-    CopyPosition((Vec *)(view.m + 12), (const Vec *)(target + 12));
+    *(Vec *)(view.m + 12) = *(const Vec *)(target + 12);
 }
 
 float SB_Radians(float degrees) {

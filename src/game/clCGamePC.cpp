@@ -64,6 +64,7 @@
 #include "game/RaceSelection.h"
 #include "game/types/KartDriver.h"
 #include "game/RaceGameSetup.h"
+#include "game/MtxTranslationInline.h"
 extern "C" {
 
 float g_biribiriGlowYOffset = -20.0f;
@@ -128,12 +129,8 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
         if (g_biribiriObstacles[i].glow) {
             lift = 5.0f * LUT_Sin12Bit(3.0f * obs->obstacles[i].phase) + 5.0f;
         }
-        obs->obstacles[i].a.x = g_biribiriObstacles[i].a.x;
-        obs->obstacles[i].a.y = g_biribiriObstacles[i].a.y;
-        obs->obstacles[i].a.z = g_biribiriObstacles[i].a.z;
-        obs->obstacles[i].b.x = g_biribiriObstacles[i].b.x;
-        obs->obstacles[i].b.y = g_biribiriObstacles[i].b.y;
-        obs->obstacles[i].b.z = g_biribiriObstacles[i].b.z;
+        obs->obstacles[i].a = g_biribiriObstacles[i].a;
+        obs->obstacles[i].b = g_biribiriObstacles[i].b;
         obs->obstacles[i].a.y += lift;
         obs->obstacles[i].b.y += lift;
         obs->obstacles[i].center.x = 0.5f * (obs->obstacles[i].a.x + obs->obstacles[i].b.x);
@@ -141,9 +138,7 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
         obs->obstacles[i].center.z = 0.5f * (obs->obstacles[i].a.z + obs->obstacles[i].b.z);
         if (obs->obstacles[i].hit == 0) {
             if (best < 0.0f) {
-                nearest.x = obs->obstacles[i].center.x;
-                nearest.y = obs->obstacles[i].center.y;
-                nearest.z = obs->obstacles[i].center.z;
+                nearest = obs->obstacles[i].center;
                 PSVECSubtract(&nearest, &camera, &d);
                 best = PSVECSquareMag(&d);
             } else {
@@ -151,9 +146,7 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
                 dist = PSVECSquareMag(&d);
                 if (dist < best) {
                     best = dist;
-                    nearest.x = obs->obstacles[i].center.x;
-                    nearest.y = obs->obstacles[i].center.y;
-                    nearest.z = obs->obstacles[i].center.z;
+                    nearest = obs->obstacles[i].center;
                 }
             }
         }
@@ -235,12 +228,8 @@ struct BLObstacles {
         model[6]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         for (j = 0; j < 9; j++) {
             Vec d;
-            obstacles[j].a.x = g_biribiriObstacles[j].a.x;
-            obstacles[j].a.y = g_biribiriObstacles[j].a.y;
-            obstacles[j].a.z = g_biribiriObstacles[j].a.z;
-            obstacles[j].b.x = g_biribiriObstacles[j].b.x;
-            obstacles[j].b.y = g_biribiriObstacles[j].b.y;
-            obstacles[j].b.z = g_biribiriObstacles[j].b.z;
+            obstacles[j].a = g_biribiriObstacles[j].a;
+            obstacles[j].b = g_biribiriObstacles[j].b;
             obstacles[j].center.x = 0.5f * (obstacles[j].a.x + obstacles[j].b.x);
             obstacles[j].center.y = 0.5f * (obstacles[j].a.y + obstacles[j].b.y) + 5.8f;
             obstacles[j].center.z = 0.5f * (obstacles[j].a.z + obstacles[j].b.z);
@@ -396,8 +385,7 @@ clCGamePC::~clCGamePC() {
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete teSingleton<clDrawManager>::ms_instance;
-        teSingleton<clDrawManager>::ms_instance = 0;
+        teSingleton<clDrawManager>::DeleteInstance();
     }
 }
 
@@ -463,16 +451,12 @@ int clCGamePC::Update() {
     if (this->finished == 0) {
         Vec pos;
         float(*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
-        pos.x = mtx[0][3];
-        pos.y = mtx[1][3];
-        pos.z = mtx[2][3];
+        Mtx_GetTranslation(&pos, mtx);
         if (BiribiriCheckObstacleHit(this->obstacles, &pos)) {
             ItemObject info;
             this->car->GetDriver()->ReactRear();
             memset(&info, 0, sizeof(info));
-            info.position.x = pos.x;
-            info.position.y = pos.y;
-            info.position.z = pos.z;
+            info.position = pos;
             info.kind = 8;
             this->car->HandleObstacleHit(
                 &info);

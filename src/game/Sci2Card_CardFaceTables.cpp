@@ -5,6 +5,12 @@
  * Its own TU: it follows the static initializer of the card flow unit
  * (Sci2CardRW.cpp), which is the last function of that TU.
  */
+/* Each string is two to four printer escapes ESC 'g' n, which print the font
+ * page n that SendCmdRegisterFont registered (the glyphs below): two-glyph
+ * marks for the cup rounds (0..7, and 8..15 for the other mode,
+ * CardFace_RankText), the four-glyph labels from 16 (index key * 2 + 16
+ * in the score lines), and 22 / 23 a three-glyph label, Japanese /
+ * English, for score line 1. */
 const unsigned char g_sci2CardFaceStrings[24][13] = {
     { 0x1B, 0x67, 0x01, 0x1B, 0x67, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
     { 0x1B, 0x67, 0x07, 0x1B, 0x67, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },

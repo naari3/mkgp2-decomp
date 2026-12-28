@@ -63,7 +63,7 @@ extern "C" void CardSession_Step(void) {
             }
         } else if (!g_cardSessionRwDone) {
             if (card_rw_state_machine_short() == 1) {
-                g_cardSessionRwError = Sci2Card_GetPrintErrorCode();
+                g_cardSessionRwError = Sci2Card_GetJobResult();
                 g_cardSessionRwDone = 1;
             }
         } else if (g_cardSessionEjectRequested == 1) {
@@ -72,7 +72,7 @@ extern "C" void CardSession_Step(void) {
                 card_eject_init();
             }
             if (Sci2Card_EjectAndFinalize_Step() == 1) {
-                g_cardSessionEjectError = Sci2Card_GetPrintErrorCode();
+                g_cardSessionEjectError = Sci2Card_GetJobResult();
                 g_cardSessionFinished = 1;
             }
         }

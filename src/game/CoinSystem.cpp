@@ -55,22 +55,12 @@ int g_coinSparkYIdx;
 void CoinRows_Draw();
 }
 
-/* CoinSystem_UpdateAll (0x80139898): per-frame update of the course coins.
- * First every kart in a valid slot picks up the idle coins (state 2) it is
- * close enough to; then each coin runs its state machine:
- *   0 respawn wait, 1 rise, 2 idle spin, 3 collected (sparkle + count),
- *   4 gone, 5/8 drop delay, 6/9 drop flight, 7/10 homing to the kart. */
-
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
 #include "game/unused_zero.h"
 
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
-/* CoinSystem_Init (0x8013A778): C++ with compiler-emitted exception data
- * (-Cpp_exceptions on). The three clNormal3D models are `new`ed, so the
- * extab carries the operator delete cleanups.
- */
 /* TU-local observed ownership and coin-row layouts. */
 struct clRankLog;
 class clRankLog;
@@ -79,6 +69,9 @@ static void ReturnToRow(Coin *coin);
 static void StartCollect(Coin *coin);
 void CoinSystem_UpdateAll();
 
+/* CoinSystem_Init: sets up the course coins. The three clNormal3D models
+ * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
+ * delete cleanups. */
 extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
 {
     int i;
@@ -651,8 +644,6 @@ extern "C" void CoinSystem_RespawnWaitingCoins()
 static void ReturnToRow(Coin *coin)
 {
     coin->timer = 0.0f;
-    coin->cur.x = coin->pos.x;
-    coin->cur.y = coin->pos.y;
-    coin->cur.z = coin->pos.z;
+    coin->cur = coin->pos;
     coin->spin = 0.0f;
 }

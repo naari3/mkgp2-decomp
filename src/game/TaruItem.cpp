@@ -14,12 +14,6 @@
 #include "game/JointByName.h"
 #include "game/clGame.h"
 
-/* TaruItem_OnGroundDriftTick (0x800E9E94): the barrel rolling loose on
- * the ground.  After an optional linger time (none after ITEM_REACT_TIMEOUT) it fades out
- * and hands over to state 3.  Otherwise it falls, accelerates (class-
- * dependent), spins, steers its yaw towards the velocity, bounces off walls
- * and, on landing, tilts with the ground and veers down steep slopes. */
-
 #include "game/Item.h"
 
 #include "game/KartItem.h"
@@ -112,12 +106,6 @@ static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
     TaruItem_Shatter(item, state);
 }
 
-/* TaruItem_Tick_HeldAndHoming (0x800EA0E8): the barrel item while held
- * on the kart (state 1) and while rolling/homing after launch (state 2).
- * Structural twin of EggItem_Tick_HeldAndHoming.
- * sub = self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
- * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
-
 static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     if (sub->rollSeCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0xbd, sub->rollSeCh);
@@ -125,6 +113,11 @@ static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     }
 }
 
+/* TaruItem_Tick_HeldAndHoming: the barrel item while held on the kart (state
+ * 1) and while rolling/homing after launch (state 2). Structural twin of
+ * EggItem_Tick_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
+ * life, timers[1] landing burst, timers[2] track timer, bounces = wall
+ * bounces left, rollSeCh = SE 0xbd channel. */
 void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
@@ -293,6 +286,11 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* TaruItem_OnGroundDriftTick: the barrel rolling loose on the ground.  After
+ * an optional linger time (none after ITEM_REACT_TIMEOUT) it fades out and
+ * hands over to state 3.  Otherwise it falls, accelerates (class-
+ * dependent), spins, steers its yaw towards the velocity, bounces off walls
+ * and, on landing, tilts with the ground and veers down steep slopes. */
 void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     Vec normal;
     int landed;

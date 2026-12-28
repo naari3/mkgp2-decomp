@@ -381,7 +381,7 @@ void clCSSceneAccoladeTA::Update() {
             ItemDisplay_GetOrCreate()->Hide();
             RecName *rec = TaRecord_GetEntry_Current(rank);
             for (int k = 0; k < 6; k++) rec->c[k] = name.c[k];
-            SetInput(1);
+            teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             state = STATE_NAME_ENTERED;
             timer = 0.0f;
         }
@@ -620,7 +620,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     float markX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
     reverseMark->sprite->x = markX;
     reverseMark->sprite->y = 32.0f;
-    SetInput(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 clCSSceneAccoladeTA::~clCSSceneAccoladeTA() {
     for (int i = 0; i < 9; i++) {

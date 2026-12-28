@@ -112,7 +112,7 @@ struct NameEntry {
                 delete keys[i][j];
             }
         }
-        SetInput(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
         if (g_timerDisp != 0) {
             delete g_timerDisp;
             g_timerDisp = 0;

@@ -8138,7 +8138,7 @@ o->fx = 0;` (13, 5 files).
 - `InputState *in = MenuInput_Get(); in->enabled = N; in->held = 0;
   in->edge = 0;` stood in 18 flow and menu units (33 places) and as a
   `SetInput` inline in clCSSceneChangeSingle.cpp. All call
-  `MenuInput_SetEnabled(N)` from game/MenuInputEnable.h now, same
+  `MenuInput_SetEnabled(N)` (since 12-28 the member `clMenuInput::SetEnabled`), same
   objects. CardSetupFlowDraw.cpp's `SetInput` differs with it and stays.
 - The inline was first added to game/MenuInput.h itself. Every raw
   object stayed the same, but FlowScene.h and other headers include
@@ -14974,3 +14974,27 @@ Sprite were turned after these were known:
   that takes three floats fills a local Vec and passes it
   (`Vec v; v.x = x; ...; HSD_JObjSetTranslate(jobj, &v);`).
   JObjMtxDirty.h is gone.
+
+## Written-out copies that are one call or one assignment (12-28 12:15Z)
+
+- `clMenuInput::SetEnabled(on)`: the three stores (enabled, held, edge) in 37
+  files. It replaces game/MenuInputEnable.h and the local SetInput functions.
+- `teSingleton<T>::DeleteInstance()`: `delete ms_instance; ms_instance = 0;`,
+  about 45 places. `teSingleton<T>::GetInstance()` now also stands where a
+  file had its own getter or a written-out null test. Still written out, tried
+  12-28: clResultInterface::Update and clMnSystem::Update (the menu input
+  passed to CGameCoin_ProcessInput) and the clItemBoxManager uses of
+  clCSSceneAttract.cpp.
+- `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h) for the reads of
+  m[0][3], m[1][3], m[2][3]. Where the matrix comes from a call the member
+  form stays (clKPTrap, clDKBirdB, CoinSystem: the call is repeated).
+- `a = b;` for Vec, member by member before, about 80 places; the compiler makes the
+  same float copies. What does not match that way: a Vec3c built from three
+  members (car.cpp, clEnemyThink, clItemBox, clEnemyFace), and a local Vec
+  that must stay in memory (clKPTrap reads and writes it through a pointer).
+- An object used only as the argument of an accessor whose result is unused
+  (`GetJObj(model);` in dnBress) is a copy the compiler dropped:
+  `Vec pos; HSD_JObjGetTranslation(joint, &pos);`.
+- The looping sound block (CountActiveSEInstances, PlaySE_Positional or
+  PlaySE_WithChannel) in 13 item and effect files does not match as an inline
+  that takes the channel by address; it stays.

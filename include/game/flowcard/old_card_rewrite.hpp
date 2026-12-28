@@ -47,7 +47,7 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
         ItemDisplay_GetOrCreate()->Start(0x1AD6);
         GetFader()->SetTime(timeLeft);
     }
-    SetInput(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     const float *pScale = &g_cardEntryCaptionScale[isEnglishVersion()];
     const float *pX = &g_cardEntryCaptionX[isEnglishVersion()];
     const float *pSp = &g_cardEntryCaptionSpacing[isEnglishVersion()];
@@ -167,7 +167,7 @@ inline void OldCardRewrite::Finish() {
 }
 
 inline bool OldCardRewrite::EjectDone() {
-    switch (Sci2Card_GetPrintErrorCode()) {
+    switch (Sci2Card_GetJobResult()) {
     case CARDRW_ERR_PRINTER:
         DebugPrintf("flow_card_renew - eject - ERR_PRINT\n");
         break;
@@ -255,7 +255,7 @@ inline OldCardRewrite::~OldCardRewrite() {
         ItemDisplay_GetOrCreate()->Hide();
         GetFader()->SetTime(-1.0f);
     }
-    SetInput(0);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         delete *it;
     }

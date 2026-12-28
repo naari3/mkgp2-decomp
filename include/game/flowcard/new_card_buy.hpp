@@ -76,7 +76,7 @@ inline void NewCardBuy::TickChoice() {
             this->state = NewCardBuy::STATE_CREDIT;
             this->panel->state = 1;
             if (GetInput()) {
-                SetInput(1);
+                teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
         } else {
             card_save_trigger(0);
@@ -105,7 +105,7 @@ inline void NewCardBuy::TickChoice() {
 
 inline void NewCardBuy::TickCardSave() {
     if (CardSave_Tick()) {
-        switch (Sci2Card_GetPrintErrorCode()) {
+        switch (Sci2Card_GetJobResult()) {
         case CARDRW_OK:
             Finish();
             CreditMgr_TryConfirmPlay(CREDIT_SLOT_CARD_BUY);

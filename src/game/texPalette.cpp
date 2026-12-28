@@ -31,6 +31,8 @@ void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen);
 #include "game/texPalette.h"
 }
 
+/* Calls TEXLoadPalette until it gives a palette: a failed open or read
+ * leaves *pal null, and this tries again without end. */
 void TEXLoadPalette_Retry(TEXPalette **pal, const char *path)
 {
     while (!*pal) {

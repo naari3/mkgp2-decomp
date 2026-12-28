@@ -79,11 +79,6 @@ static inline void RCCameraRelease(clShadow *camera) {
     }
 }
 
-/* clCGameWC::Update (0x800AD134..0x800AD910): per-frame update of the
- * reverse-run challenge (drive the course backwards inside the start quad,
- * reach the goal plane before the timer runs out). Same frame as
- * clCGameYI::Update. */
-
 extern "C" {
 
 struct InputManager;
@@ -214,6 +209,10 @@ clCGameWC::clCGameWC() {
     SetResourceLoadingFlag(1);
 }
 
+/* clCGameWC::Update (0x800AD134..0x800AD910): per-frame update of the
+ * reverse-run challenge (drive the course backwards inside the start quad,
+ * reach the goal plane before the timer runs out). Same frame as
+ * clCGameYI::Update. */
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 
@@ -299,15 +298,11 @@ int clCGameWC::Update() {
         float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
         Mtx_GetTranslation(&cur, m);
         PSVECSubtract(&cur, &prevPos, &delta);
-        prevPos.x = cur.x;
-        prevPos.y = cur.y;
-        prevPos.z = cur.z;
+        prevPos = cur;
         banana->CheckCollision(m, &delta);
         if (banana->hit) {
             memset(&info, 0, sizeof(info));
-            info.position.x = cur.x;
-            info.position.y = cur.y;
-            info.position.z = cur.z;
+            info.position = cur;
             info.kind = ITEM_BANANA;
             car->HandleObstacleHit(
                 &info);
@@ -431,6 +426,5 @@ clCGameWC::~clCGameWC() {
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
 }

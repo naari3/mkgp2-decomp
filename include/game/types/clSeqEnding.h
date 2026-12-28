@@ -9,8 +9,7 @@
 struct clSeqEnding : clJobRunner {
     virtual ~clSeqEnding()
     {
-        delete teSingleton<clMenuInput>::ms_instance;
-        teSingleton<clMenuInput>::ms_instance = 0;
+        teSingleton<clMenuInput>::DeleteInstance();
         delete scene;
     }
     virtual int Update()
@@ -41,7 +40,7 @@ struct clSeqEnding : clJobRunner {
     clSeqEnding() {
         state = 0;
         scene = 0;
-        if (input_state() == 0) CreateInputState();
+        if (teSingleton<clMenuInput>::GetInstance() == 0) new clMenuInput;
         g_characterId = CHARA_MARIO;
         scene = clCSSceneEnding_Create(0);
     }

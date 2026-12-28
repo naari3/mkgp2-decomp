@@ -26,7 +26,7 @@ struct InputManager;
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 class clRankLog;
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/PlayStats.h"
 #include "game/types/mem_fns.h"
 }
@@ -40,7 +40,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     clButtonLamp::GetInstance()->SetLamp0(1);
     clButtonLamp::GetInstance()->SetLamp1(0);
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     sprite = new Sprite(0x147, 1, 0);
     Sprite *positioned = sprite;

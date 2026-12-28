@@ -20,9 +20,7 @@ static inline void FaceScale(clEFacePoly *model, float scale) {
 }
 
 static inline void FacePosition(clEFacePoly *model, clEFace3D *face) {
-    model->pos.x = face->position.x;
-    model->pos.y = face->position.y;
-    model->pos.z = face->position.z;
+    model->pos = face->position;
 }
 
 static inline void FaceDepthRange(clCamera *scene) {

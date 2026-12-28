@@ -59,12 +59,6 @@ clMRPukupuku::~clMRPukupuku() {
     DebugPrintf(" DeleteMapEffect : clMRPukupuku\n");
 }
 
-static inline void Vec3Copy(Vec *d, const Vec *s) {
-    d->x = s->x;
-    d->y = s->y;
-    d->z = s->z;
-}
-
 void clMRPukupuku::Update() {
     int i;
     PukupukuPlacement *s;
@@ -76,7 +70,7 @@ void clMRPukupuku::Update() {
         s = &slots[i];
         if (s->timer > 0 && --s->timer == 0) {
             s->t = 0.0f;
-            Vec3Copy(&s->pos, &g_pukupukuArcs[i].p0);
+            s->pos = g_pukupukuArcs[i].p0;
         }
         if (s->timer == 0) {
             s->t += 0.011111111f;

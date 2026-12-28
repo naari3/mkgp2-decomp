@@ -24,9 +24,6 @@ TerrainTypeEntry g_terrainTypeTable[9]
         { 0x1000, TERRAIN_ROAD } /* the flag with no name (TerrainFlags.h) */
     };
 
-/* Terrain_FlagsToDebugString (0x800A5384): debug name for a terrain flag
- * word ("ROAD_ISIDATAMI_..."). In CUP_DK a TERRAINF_MUD_SPLASH surface reads as TERRAINF_WATER_SPLASH
- * and the slip bits are remapped. */
 char g_terrainDebugString[0x400];
 extern "C" char *strcat(char *dst, const char *src); /* no game header declares strcat (libc/string.h has strncat only) */
 
@@ -43,6 +40,9 @@ static inline void Terrain_PatchHiInPlace(unsigned int *flags) {
     *flags |= set;
 }
 
+/* Terrain_FlagsToDebugString: debug name for a terrain flag word
+ * ("ROAD_ISIDATAMI_..."). In CUP_DK a TERRAINF_MUD_SPLASH surface reads as
+ * TERRAINF_WATER_SPLASH and the slip bits are remapped. */
 char *Terrain_FlagsToDebugString(unsigned int flags) {
     unsigned int f;
     char *buf = g_terrainDebugString;

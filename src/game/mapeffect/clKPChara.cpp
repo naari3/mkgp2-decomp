@@ -266,9 +266,7 @@ void clKPChara::Draw() {
         const CoursePropData *d = node->data;
         Vec pos;
 
-        pos.x = d->position.x;
-        pos.y = d->position.y;
-        pos.z = d->position.z;
+        pos = d->position;
         pos.y = pos.y + sKinds[d->kind].height;
         if (Cull_SphereVisible(&pos, sKinds[d->kind].radius)) {
             models[d->kind]->SetAnimFrame(node->frame);

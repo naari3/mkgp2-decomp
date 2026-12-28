@@ -1517,9 +1517,7 @@ void KartDriver::GetJointPosition(int idx, Vec *out) {
     } else {
         mtx = KartDriver_GetJointByIdx(this, idx);
     }
-    out->x = mtx[0][3];
-    out->y = mtx[1][3];
-    out->z = mtx[2][3];
+    Mtx_GetTranslation(out, mtx);
 }
 
 int KartDriver::ReactRear() {
@@ -1714,7 +1712,9 @@ static inline void CancelCurrentItem(KartDriver *kart) {
     kart->holdPose = 0;
 }
 
-int KartDriver::CancelIfNotForced() {
+/* Returns the held item's id (-1: none, or still being equipped) and, when
+ * the hands hold it, cancels it and its pose. */
+int KartDriver::CancelHeldItem() {
     int item;
     if (this->currentISESlot == -1) {
         return -1;
@@ -2020,7 +2020,9 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     return 1;
 }
 
-int KartDriver::CancelAndQueueDefault() {
+/* Drops the held item and its pose (back to KARTANIM_NONE) when the hands
+ * hold one; 0 when they are empty. */
+int KartDriver::ResetHoldPose() {
     if (this->holdPose == 0) {
         return 0;
     }

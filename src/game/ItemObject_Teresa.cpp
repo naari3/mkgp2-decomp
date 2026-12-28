@@ -30,12 +30,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* ItemObject_Teresa_BoundToVictimTick (0x800E3C30): Teresa (Boo) item that
- * flies to the target kart's joint 13 and follows it. It plays its laugh
- * animations, then fades out. If the target becomes invincible (status
- * flag 0x10000) it bursts into six pieces and vanishes; while the target
- * is not in the stolen state its lifetime is cut short. */
-
 struct SpriteSlot;
 
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub);
@@ -98,6 +92,11 @@ void ItemObject_Tick_Teresa(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* ItemObject_Teresa_Tick_HeldAndHoming: Teresa (Boo) item held in the
+ * character's hand, then thrown. Once thrown it homes in on the tracked
+ * target and, on a hit, steals that kart's item (the ItemCollision result
+ * picks the outcome) and switches to the track-to-kart state. Wall hits,
+ * landing and timeouts end it with their own end codes in mode. */
 void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     Vec kartPos;
     short alias;
@@ -224,11 +223,6 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     }
 }
 
-/* ItemObject_Teresa_Tick_HeldAndHoming (0x800E40C8): Teresa (Boo) item held in
- * the character's hand, then thrown. Once thrown it homes in on the
- * tracked target and, on a hit, steals that kart's item (the ItemCollision
- * result picks the outcome) and switches to the track-to-kart state. Wall
- * hits, landing and timeouts end it with their own end codes in mode. */
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -245,6 +239,11 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     }
 }
 
+/* ItemObject_Teresa_BoundToVictimTick: Teresa (Boo) item that flies to the
+ * target kart's joint 13 and follows it. It plays its laugh animations, then
+ * fades out. If the target becomes invincible (status flag 0x10000) it
+ * bursts into six pieces and vanishes; while the target is not in the stolen
+ * state its lifetime is cut short. */
 void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     float root[4][4];
     Vec trans;

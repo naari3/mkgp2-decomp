@@ -136,15 +136,12 @@ clKPTrap::clKPTrap() {
                     e->faceCount = n;
                 }
             }
-            /* The target copies the joint position into a stack Vec member by
-             * member (lfs/stfs) and keeps it in memory across the MapEffectFA
-             * allocation; a plain struct copy uses lwz/stw instead. */
+            /* Through a pointer the copy stays in memory across the
+             * allocation; as a plain local it is kept in registers. */
             Vec *pp = GetPosition(e->jobj);
             Vec pos;
             Vec *ppos = &pos;
-            ppos->x = pp->x;
-            ppos->y = pp->y;
-            ppos->z = pp->z;
+            *ppos = *pp;
             e->sub = new MapEffectFA;
             e->sub->position = *ppos;
             e->sub->radius = 2.0f;

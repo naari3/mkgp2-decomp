@@ -45,13 +45,6 @@ struct clCSPartsAppearGhost : clCSPartsMsgWindow {
 
 #include "game/types/TaEntry.h"
 
-inline clRankLog *StrTitle_GetInstance() {
-    if (teSingleton<clRankLog>::ms_instance == 0) {
-        return 0;
-    }
-    return teSingleton<clRankLog>::ms_instance;
-}
-
 inline unsigned char clCSResultTA_Pressed(int mask) {
     return GetInputManager()->GetPlayer(0)->IsPressed(mask);
 }
@@ -224,7 +217,7 @@ void clCSResultTA::Update() {
         this->unused6C = 0;
         e = TaRecord_GetEntry_Current(this->rank);
         wcscpy(e, this->name);
-        p = StrTitle_GetInstance();
+        p = teSingleton<clRankLog>::GetInstance();
         if (p != 0) {
             int ra;
             int rb;

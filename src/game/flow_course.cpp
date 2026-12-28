@@ -118,10 +118,6 @@ bool IsSyncReached(void);
 int GetDisplayBufferIndex(void);
 }
 
-static inline clMenuInput *CourseInput() {
-    return teSingleton<clMenuInput>::GetInstance();
-}
-
 static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
     unsigned char alpha = (unsigned char)(int)(255.0f*a);
     ctrl->SetColor(0xFFFFFF00u|alpha);
@@ -196,7 +192,7 @@ unsigned char PreloadResource(int id);
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 }
 
 inline CoursePulse::CoursePulse() {
@@ -347,7 +343,7 @@ clFlowCourse::clFlowCourse() {
         firstHalfOnly = 1;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1AE5);
@@ -366,7 +362,7 @@ enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
     if (g_gameMode == GAMEMODE_VS) {
@@ -426,7 +422,6 @@ int clFlowCourse::Update() {
     using course_update::g_courseRowLayouts;
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
-    using course_update::CourseInput;
     using course_update::SetWhiteAlpha;
     using course_update::UpdatePreview;
     using course_update::UpdateArrows;
@@ -505,8 +500,8 @@ int clFlowCourse::Update() {
         break;
     case clFlowCourse::STATE_SELECT: {
         int previous = this->selection;
-        if (CourseInput()) {
-            clMenuInput *in = CourseInput();
+        if (teSingleton<clMenuInput>::GetInstance()) {
+            clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
             this->selection += in->dir;
             if (this->selection > 15) {
                 this->selection = 15;
@@ -825,7 +820,6 @@ void TickDecision(clFlowCourse *self) {
     using course_update::g_courseRowLayouts;
     using course_update::SetCourseParams;
     using course_update::IsSyncReached;
-    using course_update::CourseInput;
     using course_update::SetWhiteAlpha;
     using course_update::UpdatePreview;
     using course_update::UpdateArrows;
@@ -838,13 +832,11 @@ void TickDecision(clFlowCourse *self) {
     using course_update::UpdateRemoteIcons;
     self->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    if (CourseInput()->held == 1 || self->timeLeft < 0.0f) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || self->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
-        if (CourseInput()) {
-            clMenuInput *input = CourseInput();
-            input->enabled = 0;
-            input->held = 0;
-            input->edge = 0;
+        if (teSingleton<clMenuInput>::GetInstance()) {
+            clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
+            input->SetEnabled(0);
         }
         CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
         g_syncCupId = self->selection;

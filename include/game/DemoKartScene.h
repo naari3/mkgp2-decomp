@@ -116,8 +116,7 @@ static inline void DemoScene_ReleaseManagers(void)
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }

@@ -187,9 +187,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
         reciprocal = 1.0f / denom;
     }
     Vec origin;
-    origin.x = ray->endpoints[0].x;
-    origin.y = ray->endpoints[0].y;
-    origin.z = ray->endpoints[0].z;
+    origin = ray->endpoints[0];
     float planeX = nx * origin.x;
     float planeY = ny * origin.y;
     float planeZ = nz * origin.z;
@@ -327,9 +325,7 @@ extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, c
         src->vertices[2].z - src->vertices[0].z);
     Normalize(&b);
     CrossVector(&b, &a, &b);
-    self->normal.x = b.x;
-    self->normal.y = b.y;
-    self->normal.z = b.z;
+    self->normal = b;
     self->distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
     for (int i = 0; i < src->count; i++) {
         int next = (i + 1) % src->count;

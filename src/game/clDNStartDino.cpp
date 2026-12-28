@@ -97,20 +97,12 @@ struct Hinoko {
         }
     }
     void SetPos(const Vec *p) {
-        pos[0].x = p[0].x;
-        pos[0].y = p[0].y;
-        pos[0].z = p[0].z;
-        pos[1].x = p[1].x;
-        pos[1].y = p[1].y;
-        pos[1].z = p[1].z;
+        pos[0] = p[0];
+        pos[1] = p[1];
     }
     void SetDir(const Vec *d) {
-        dir[0].x = d[0].x;
-        dir[0].y = d[0].y;
-        dir[0].z = d[0].z;
-        dir[1].x = d[1].x;
-        dir[1].y = d[1].y;
-        dir[1].z = d[1].z;
+        dir[0] = d[0];
+        dir[1] = d[1];
     }
     float Rand() {
         if (++rnd >= 64) {
@@ -642,6 +634,7 @@ extern const char *const kDNStartDino_waterfallAnimated[];
 #include "game/types/clCamera.h"
 #include "game/unused_zero.h"
 #include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
 extern const TrackSet kNoTracks = {{0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern const TrackKey kYIA_booB_a_boo_Tracks0[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
 extern const TrackKey kYIA_booB_a_boo_Tracks1[6] = { { 0, 0, 0.0f }, { 60, 0, 62.72f }, { 120, 0, 0.0f }, { 180, 0, 62.72f }, { 240, 0, 0.52f }, { -1, 0, 0.0f } };
@@ -1195,39 +1188,6 @@ extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 
 Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
 
-static inline float JObjGetTranslationX(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x3F1, lbl_806DB57C);
-    }
-    return jobj->translate.x;
-}
-
-static inline float JObjGetTranslationY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x3FD, lbl_806DB57C);
-    }
-    return jobj->translate.y;
-}
-
-static inline float JObjGetTranslationZ(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x409, lbl_806DB57C);
-    }
-    return jobj->translate.z;
-}
-
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x25D, lbl_806DB57C);
-    }
-    unsigned int flags = jobj->flags;
-    unsigned char dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
-
 static inline void SetEmberPosition(Ember *ember, const Vec *position, float velocityZ) {
     float half;
     float vx, vy, vz;
@@ -1311,9 +1271,9 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         anim->LoadGroup("DNA_startgate_a.dat", 0, gate, kStartGateMotions);
     }
     if (gate && at) {
-        gate->SetJObjPositionX(JObjGetTranslationX(at));
-        gate->SetJObjPositionY(JObjGetTranslationY(at));
-        gate->SetJObjPositionZ(JObjGetTranslationZ(at));
+        gate->SetJObjPositionX(HSD_JObjGetTranslationX(at));
+        gate->SetJObjPositionY(HSD_JObjGetTranslationY(at));
+        gate->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
     }
     gate->SetAnimLoop(lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {
@@ -1399,14 +1359,10 @@ void clDNStartDino::Update() {
             local.z = g_dnStartDinoFireDirZ;
             float(*mm)[4] = HSD_JObjGetMtxPtr(fireL);
             PSMTXMultVecSR(mm, &local, &fireDir[0]);
-            firePos[0].x = mm[0][3];
-            firePos[0].y = mm[1][3];
-            firePos[0].z = mm[2][3];
+            Mtx_GetTranslation(&firePos[0], mm);
             mm = HSD_JObjGetMtxPtr(fireR);
             PSMTXMultVecSR(mm, &local, &fireDir[1]);
-            firePos[1].x = mm[0][3];
-            firePos[1].y = mm[1][3];
-            firePos[1].z = mm[2][3];
+            Mtx_GetTranslation(&firePos[1], mm);
             SoundMgr_SetPos(0x34, firePos);
             hinoko->SetPos(firePos);
             hinoko->SetDir(fireDir);

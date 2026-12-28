@@ -1210,8 +1210,7 @@ void clHidaka_test02::UpdateCamera() {
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     this->env->UpdateAndCullZones_Timed();
     if (this->quit) {
-        delete teSingleton<clItemBoxManager>::ms_instance;
-        teSingleton<clItemBoxManager>::ms_instance = 0;
+        teSingleton<clItemBoxManager>::DeleteInstance();
         delete this->env;
         this->env = 0;
         delete this->scene;
@@ -1253,14 +1252,12 @@ clHidaka_test02::~clHidaka_test02() {
     if (obj != 0) {
         delete obj;
     }
-    delete teSingleton<clItemBoxManager>::ms_instance;
-    teSingleton<clItemBoxManager>::ms_instance = 0;
+    teSingleton<clItemBoxManager>::DeleteInstance();
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();
 }
 

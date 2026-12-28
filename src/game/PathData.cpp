@@ -33,10 +33,6 @@ void PathData::Release(void) {
     g_pathData = 0;
 }
 
-static inline clLineManager *GetCourseData(void) {
-    return teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance;
-}
-
 void *PathData::GetByContext(int variant) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
@@ -56,7 +52,7 @@ void *PathData::GetByContext(int variant) {
     } else if (variant >= 6) {
         variant = 5;
     }
-    return GetCourseData()->GetPath(variant);
+    return teSingleton<clLineManager>::GetInstance()->GetPath(variant);
 }
 
 /* AISystem::RenderAll calls this after clEnemyThink::Render for each kart, with

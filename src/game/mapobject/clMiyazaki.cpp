@@ -29,7 +29,7 @@
  * names stay behind at the end of this unit's .rodata
  * ("teSingleton<clMenuInput>", "clMenuInput"). */
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clMnSystem01Battle.h"
 #include "game/SceneDrawList.h"
@@ -142,7 +142,7 @@ clMiyazaki::clMiyazaki() {
         menu->AddItem("Exit");
         if (teSingleton<clMenuInput>::GetInstance()==0) new clMenuInput;
         if (teSingleton<clMenuInput>::GetInstance()!=0) {
-            MenuInput_SetEnabled(1);
+            teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
         }
         clButtonLamp::GetInstance()->SetEnabled(1);
     }
@@ -156,8 +156,7 @@ clMiyazaki::~clMiyazaki() {
     }
     DbgMenu_CloseAll();
     DbgConsole_Free();
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
 }
 
 

@@ -185,7 +185,7 @@ extern "C" {
 }
 
 inline bool CardRenew::RWError() {
-    switch (Sci2Card_GetPrintErrorCode()) {
+    switch (Sci2Card_GetJobResult()) {
     case CARDRW_ERR_WRITE:
         this->SetError(CARDERRNO_WRITE, CARDERRTEX_WRITE);
         return true;

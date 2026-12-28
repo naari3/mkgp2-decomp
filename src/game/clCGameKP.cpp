@@ -477,6 +477,7 @@ static inline int CoinHitIsNear(int hit) {
 }
 
 #include "game/HomingMarker.h"
+#include "game/MtxTranslationInline.h"
 
 inline void CoinShell::Aim(const float *target) {
     this->aim.x = target[0];
@@ -606,9 +607,7 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     float m[3][4];
 
     self->t += 1.0f;
-    pos.x = self->mtx[0][3];
-    pos.y = self->mtx[1][3];
-    pos.z = self->mtx[2][3];
+    Mtx_GetTranslation(&pos, self->mtx);
     PSMTXScale(m, 1.0f, 1.0f, 1.0f);
     PSMTXConcat(self->mtx, m, self->mtx);
     PSMTXRotRad(m, 'Y', 0.5235988f);
@@ -651,12 +650,6 @@ inline DefeatDemo::~DefeatDemo() {
 }
 
 #include "game/types/clMenuInput.h"
-static inline clMenuInput *input_state() {
-    if (teSingleton<clMenuInput>::ms_instance == 0) {
-        return 0;
-    }
-    return teSingleton<clMenuInput>::ms_instance;
-}
 #include "game/types/clMenuInput.h"
 
 #include "game/types/CourseEnvironment.h"
@@ -901,17 +894,12 @@ clCGameKP::clCGameKP() {
     }
     InitRumbleController(0);
     SetResourceLoadingFlag(1);
-    if (input_state() == 0) {
+    if (teSingleton<clMenuInput>::GetInstance() == 0) {
         new clMenuInput;
     }
     StrPcb_GetInstance()->ForceRunNeutral();
     StrPcb_GetInstance()->ResetCommandsNeutral(1);
-    {
-        clMenuInput *in = input_state();
-        in->enabled = 1;
-        in->held = 0;
-        in->edge = 0;
-    }
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 
 #include "game/RaceGameTeardown.h"
@@ -951,8 +939,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
 }
 
 extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */
@@ -1015,9 +1002,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
         mtx = HSD_JObjGetMtxPtr(this->jobj);
         for (i = 0; i < 64; i++) {
             if (this->flames[i].life < 0.0f) {
-                this->flames[i].pos.x = mtx[0][3];
-                this->flames[i].pos.y = mtx[1][3];
-                this->flames[i].pos.z = mtx[2][3];
+                Mtx_GetTranslation(&this->flames[i].pos, mtx);
                 this->flames[i].vel.x = mtx[0][2];
                 this->flames[i].vel.y = mtx[1][2];
                 this->flames[i].vel.z = mtx[2][2];
@@ -1052,9 +1037,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
                         } else {
                             this->cooldown = 0;
                         }
-                        this->dir.x = d.x;
-                        this->dir.y = d.y;
-                        this->dir.z = d.z;
+                        this->dir = d;
                     }
                 }
                 break;
@@ -1281,10 +1264,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         ClSound_FadeOut(0x33, 1);
         startSePlaying = 0;
     }
-    {
-        clMenuInput *input = teSingleton<clMenuInput>::ms_instance;
-        CGameCoin_ProcessInput(SINGLETON_INSTANCE(input));
-    }
+    CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());
     GetRaceContextPtr()->PerFrameUpdate();
     pad = GetInputManager()->GetPlayer(0);
     pos.x = 0.0f;
@@ -1359,9 +1339,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 break;
             case CoinShell::SHELL_ROLLING:
-                shellPos.x = shell.active->mtx[0][3];
-                shellPos.y = shell.active->mtx[1][3];
-                shellPos.z = shell.active->mtx[2][3];
+                Mtx_GetTranslation(&shellPos, shell.active->mtx);
                 hit = debris->TriggerNear(&shellPos, 5.0f);
                 if (hit >= 0) {
                     ss = shellSet;
@@ -1567,10 +1545,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     }
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
-    {
-        clScreenEffect *transition = teSingleton<clScreenEffect>::ms_instance;
-        SINGLETON_INSTANCE(transition)->Tick();
-    }
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
 
     if (demoMode != 0) {
         if (demoFrame == 0) {

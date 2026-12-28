@@ -115,9 +115,7 @@ int clCGameDemoDK::Update() {
             HSD_JObj *hj = shells->ResolveJointByName(name);
             if (hj != 0) {
                 HSD_JObjSetupMatrix(hj);
-                t.x = hj->mtx[0][3];
-                t.y = hj->mtx[1][3];
-                t.z = hj->mtx[2][3];
+                Mtx_GetTranslation(&t, hj->mtx);
                 t.y += 5.0f;
                 DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, t);
             }

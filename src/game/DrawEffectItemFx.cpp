@@ -27,14 +27,6 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/types/SpriteSlot.h"
 
-/* ---- Effect_BombRing_Update (0x800C64A8): a column (resource
- * 0x7B) standing on the kart at the height of joint 15; it stretches
- * upwards and fades. ---- */
-
-/* ---- Effect_Kansyakudama_Update (0x800C66BC): a sprite (resource
- * 0x59) that keeps its offset from the kart until its animation ends;
- * variant 1 appears four frames late. ---- */
-
 extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect);
 
 extern void Effect_ExplosionRing_Update(DrawEffect *effect);
@@ -738,9 +730,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
     }
 }
 
-/* ---- Effect_KillerFire_Init (0x800C8038) ---- */
 /* Binds resource 0x76 [eff_fire_killer.dat] with its own matrix and hides it; the owner drives it. */
-
 void Effect_KillerFire_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -781,9 +771,7 @@ void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]) {
     }
 }
 
-/* ---- Effect_RainOrSnow_Init (0x800C7E8C) ---- */
 /* Binds resource 0x7E [rainy.dat] or 0x62 [it_snow.dat] by variant and hides it; the owner drives it. */
-
 void Effect_RainOrSnow_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -827,9 +815,7 @@ void Effect_RainOrSnow_FollowItem(DrawEffect *self, Vec position, float scale, f
     }
 }
 
-/* ---- Effect_ThunderUp_Init (0x800C7D14) ---- */
 /* Binds resource 0x5F [thunder_up.dat] and hides it; the owner drives it. */
-
 void Effect_ThunderUp_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -866,11 +852,9 @@ void Effect_ThunderUp_FollowItem(DrawEffect *self, Vec pos, float scale, float a
     }
 }
 
-/* ---- Effect_BazookaBlast_Update (0x800C7918) ---- */
 /* Three sprites (resources 0x5C..0x5E [bazooka_exp_l/_s, bazooka_flash])
  * following a point on the kart; each
  * runs its own two-stage scale and alpha curve over the effect's age. */
-
 void Effect_BazookaBlast_Update(DrawEffect *effect) {
     int i;
     float matrix[4][4];
@@ -917,10 +901,8 @@ void Effect_BazookaBlast_Update(DrawEffect *effect) {
     }
 }
 
-/* ---- Effect_Explosion_Compound_Update (0x800C7658) ---- */
 /* An explosion: spawns the two fireballs, the scorch, the shock ring and
  * the sparks; when the owner ends it, throws six pieces outwards. */
-
 void Effect_Explosion_Compound_Update(DrawEffect *effect) {
     DrawEffect *child;
     int i;
@@ -997,10 +979,8 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
     }
 }
 
-/* ---- Effect_ExplosionRedOrWhite_Update (0x800C746C) ---- */
 /* Fireball of an explosion: resource 0x77 (variant 0, waits for its owner)
  * or 0x78 (variant 1, nudged towards the camera). */
-
 void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
     Vec direction;
     switch (effect->state) {
@@ -1047,9 +1027,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
     effect->slot.SetScaleUniform(effect->scale);
 }
 
-/* ---- Effect_ExplosionRing_Update (0x800C7230) ---- */
 /* Ground scorch of an explosion (resource 0x79 [exp_ring.dat]): grows on the ground and fades. */
-
 void Effect_ExplosionRing_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
@@ -1086,10 +1064,6 @@ void Effect_ExplosionRing_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* ---- Effect_ExplosionDrops_Update (0x800C6F94) ---- */
-/* Ground shock ring of an explosion (resource 0x7A [exp_drop.dat]); it steps through a
- * chain of 15 joints while it grows, then fades. */
-
 /* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
 const char *g_driftExplosionJointNames[15] = {
     "ef_explosion_dr1_joint",
@@ -1109,6 +1083,8 @@ const char *g_driftExplosionJointNames[15] = {
     "ef_explosion_dr15_joint"
 };
 
+/* Ground shock ring of an explosion (resource 0x7A [exp_drop.dat]); it
+ * steps through a chain of 15 joints while it grows, then fades. */
 void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     float maximum;
     signed char oldJoint;
@@ -1157,9 +1133,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* ---- Effect_TipFire_Update (0x800C6DB4) ---- */
 /* A spark (resource 0x72 [eff_tip_fire.dat]) thrown up by an explosion; it falls and fades. */
-
 void Effect_TipFire_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1190,9 +1164,7 @@ void Effect_TipFire_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-/* ---- Effect_TipSparkPair_Update (0x800C6CB0) ---- */
 /* Parent of two sparks (resource 0x8F [eff_tip_spark.dat]) and their looping sound. */
-
 void Effect_TipSparkPair_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     switch (effect->state) {
@@ -1274,9 +1246,7 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
     }
 }
 
-/* ---- Effect_TipSparkBurst_Update (0x800C68A8) ---- */
 /* A short-lived spark (resource 0x8F [eff_tip_spark.dat]) flying off in a random direction. */
-
 void Effect_TipSparkBurst_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -1302,6 +1272,8 @@ void Effect_TipSparkBurst_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
+/* A sprite (resource 0x59) that keeps its offset from the kart until its
+ * animation ends; variant 1 appears four frames late. */
 void Effect_Kansyakudama_Update(DrawEffect *effect) {
     Vec position;
     if (effect->work.driver) {
@@ -1345,6 +1317,8 @@ void Effect_Kansyakudama_Update(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
+/* A column (resource 0x7B) standing on the kart at the height of joint 15;
+ * it stretches upwards and fades. */
 void Effect_BombRing_Update(DrawEffect *effect) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());

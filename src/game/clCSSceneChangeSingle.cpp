@@ -10,7 +10,7 @@
 #include "game/types/clMenuInput.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/clSceneInterface.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 
 extern "C" {
 #include "game/clGame.h"
@@ -49,7 +49,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     panel = 0;
     panel = new FlowPanel;
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
 }
 
@@ -61,7 +61,7 @@ clCSSceneChangeSingle::~clCSSceneChangeSingle() {
         panel = 0;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
 }
 

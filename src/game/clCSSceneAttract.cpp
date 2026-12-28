@@ -1978,8 +1978,7 @@ inline clCSPartsExplain::~clCSPartsExplain() {
     delete teSingleton<clItemBoxManager>::ms_instance;
     teSingleton<clItemBoxManager>::ms_instance = 0;
     CoinSystem_Shutdown();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -2425,8 +2424,7 @@ inline void clCSPartsRanking::Update() {
     }
 }
 inline clCSPartsRanking::~clCSPartsRanking() {
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
@@ -2829,8 +2827,7 @@ inline clCSPartsSales::~clCSPartsSales() {
     delete this->list;
     delete[] this->arr;
     this->arr = 0;
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -3458,8 +3455,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -3897,8 +3893,7 @@ clCSSceneAttract::clCSSceneAttract() {
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        delete teSingleton<clMenuInput>::ms_instance;
-        teSingleton<clMenuInput>::ms_instance = 0;
+        teSingleton<clMenuInput>::DeleteInstance();
     }
     InitRumbleController(1);
     SetRumbleOutput(0, rumble);
@@ -4422,8 +4417,7 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        delete teSingleton<clMenuInput>::ms_instance;
-        teSingleton<clMenuInput>::ms_instance = 0;
+        teSingleton<clMenuInput>::DeleteInstance();
     }
     SetSyncTarget(4);
     SetLocalPcbRole(0);

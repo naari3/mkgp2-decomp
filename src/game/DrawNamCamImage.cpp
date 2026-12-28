@@ -3,6 +3,11 @@
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/state.h"
 
+/* Crops and scales a NamCam image: the (left, top)-(right, bottom) part of
+ * src (width x height, format) is drawn over the whole of an outWidth x
+ * outHeight viewport (a quad at z = -1 that just fills the 90-degree view)
+ * and the frame is copied to dst in outFormat. clFlowNamcam and clEzNamCam2
+ * call it for the photo. */
 extern "C" void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height,
                      GXTexFmt format, unsigned short left, unsigned short top, unsigned short right,
                      unsigned short bottom, unsigned short outWidth, unsigned short outHeight, GXTexFmt outFormat) {

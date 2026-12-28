@@ -49,23 +49,10 @@ void ChoicePanel_UpdateCredits(ChoicePanel *o);
 
 }
 extern "C" {
-static inline PopupInfo *PopupInfo_Get(int k) {
-    return &g_popupInfoByLang[isEnglishVersion()][k];
-}
-static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
-    t->color = c;
-}
+#include "game/PopupInline.h"
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
 #include "game/types/clMenuInput.h"
-static inline int Popup_CountIdle(ChoicePanel *o) {
-    int cnt = 0;
-    void **it;
-    for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
-        if (!((struct Sprite *)*it)->IsRunning()) cnt++;
-    }
-    return cnt;
-}
 }
 #endif
 
@@ -331,9 +318,7 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
             }
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-                input->enabled = 1;
-                input->held = 0;
-                input->edge = 0;
+                input->SetEnabled(1);
             }
             o->changed = 1;
             ChoicePanel_RefreshLayout(o);
@@ -400,9 +385,7 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             o->state = 1;
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-                input->enabled = 1;
-                input->held = 0;
-                input->edge = 0;
+                input->SetEnabled(1);
             }
             o->showPrompts = 1;
             o->shownMode = -1;
@@ -413,9 +396,7 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             o->state = 2;
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-                input->enabled = 0;
-                input->held = 0;
-                input->edge = 0;
+                input->SetEnabled(0);
             }
         } else {
             int old = o->mode;

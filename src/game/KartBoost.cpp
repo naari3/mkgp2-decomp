@@ -35,15 +35,6 @@ static inline void kart_set_level(KartMovement *kart, int level, float minTimer)
     }
 }
 
-static inline struct clScreenEffect *camera_effect() {
-    struct clScreenEffect *mgr = teSingleton<clScreenEffect>::ms_instance;
-
-    if (mgr == 0) {
-        return 0;
-    }
-    return mgr;
-}
-
 void KartBoost::Apply(int level, float duration) {
     if (level != 0) {
         this->level = level;
@@ -54,7 +45,7 @@ void KartBoost::Apply(int level, float duration) {
         this->body->SetDashFx(1);
         this->shadow->BeginBoostScale();
         if (this->isPlayer == 1) {
-            camera_effect()->Start(0.25f, SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->Start(0.25f, SCREENFX_SHAKE);
             this->shadow->SetHeightOffset(-3.0f);
         }
     }

@@ -35,6 +35,12 @@ public:
      * flow screens truncate the comparison before they keep it in a bool
      * (clFlowEntry, clFlowEntryBT, clFlowCard's card and coin states). */
     unsigned char Decided() { return held == 1; }
+    /* Switches the input on or off; either way the command bits are dropped. */
+    void SetEnabled(unsigned char on) {
+        enabled = on;
+        held = 0;
+        edge = 0;
+    }
 };
 
 #endif /* GAME_TYPES_CLMENUINPUT_H */

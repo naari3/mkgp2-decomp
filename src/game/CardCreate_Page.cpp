@@ -838,8 +838,8 @@ int CardRW_Reprint_Page(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int CloseSetting_Page(TestPage *, int, int);
 int GameSetting_Page(TestPage *, int, int);
-int GameSetting_Page_VariantA(TestPage *, int, int);
-int GameSetting_Page_VariantB(TestPage *, int, int);
+int GameSetting_Page_Eng(TestPage *, int, int);
+int GameSetting_Page_EngA(TestPage *, int, int);
 int GameTestTopMenu_Page(TestPage *, int, int);
 int HandleInitialize_Page(TestPage *, int, int);
 int LampTestIndiv_Page(TestPage *, int, int);
@@ -1153,7 +1153,7 @@ extern "C"{
 
 extern int g_bootCountdownFrames;
 }
-static inline unsigned char MonitorTest_IsSettled(void)
+static inline unsigned char CameraCheck_IsReady(void)
 {
     if (g_bootCountdownFrames == 0) {
         return 1;
@@ -1162,7 +1162,7 @@ static inline unsigned char MonitorTest_IsSettled(void)
 }
 
 
-/* ==== GameSetting_Page_VariantA (0x80072074) ==== */
+/* ==== GameSetting_Page_Eng (0x80072074) ==== */
 
 extern "C"{
 
@@ -1263,7 +1263,7 @@ clTestMode::clTestMode(int pageId_)
     this->subCursor = 0;
     this->sub = 0;
     this->data = &g_backupData;
-    this->variant = g_backupData.options.region;
+    this->region = g_backupData.options.region;
     this->state = -2;
     this->ready = 0;
     this->status = 1;
@@ -1281,8 +1281,7 @@ clTestMode::clTestMode(int pageId_)
         this->openedByExtra = 1;
         UI_PageDispatcher((TestPage *)this, TESTPHASE_ENTER);
         Backup_PublishShadowCopy_Inline();
-        delete teSingleton<clMenuInput>::ms_instance;
-        teSingleton<clMenuInput>::ms_instance = 0;
+        teSingleton<clMenuInput>::DeleteInstance();
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
     SpriteSystem_EnsureInit();
@@ -1346,7 +1345,7 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
             if (++self->pageCursor > 10) {
                 self->pageCursor = 0;
             }
-            if (self->variant == 2 && self->pageCursor == 4) {
+            if (self->region == 2 && self->pageCursor == 4) {
                 self->pageCursor = 7;
             }
             if (rwAvailable == 0 && self->pageCursor == 4) {
@@ -1367,7 +1366,7 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW) {
-        if (self->variant == 2) {
+        if (self->region == 2) {
             selected = self->pageCursor;
             if (selected > 4) {
                 selected -= 3;
@@ -1383,6 +1382,7 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
 extern "C" {
 
 
+/* The game settings page of region 0 (JPN). */
 int GameSetting_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -1538,7 +1538,9 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
 }
 
 
-int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
+/* The game settings page of region 1 (ENG(A)); UI_PageDispatcher picks
+ * the page by BackupData::options.region. */
+int GameSetting_Page_EngA(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
@@ -1718,7 +1720,8 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
 }
 
 
-int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
+/* The game settings page of region 2 (ENG). */
+int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
     BackupData *cs;
@@ -1883,7 +1886,7 @@ extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_ioTestItems, self->cursor + 1);
-        if (!MonitorTest_IsSettled()) {
+        if (!CameraCheck_IsReady()) {
             DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, "CAMERA CHECK (WAIT %02d)", g_bootCountdownFrames / 60);
         } else if (self->cursor != 3) {
             DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "CAMERA CHECK");
@@ -2522,7 +2525,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
         }
         if (g_printFontSent == 0) {
             if (!CardPrintJob_TickFontTransfer()) return 1;
-            self->error = Sci2Card_GetPrintErrorCode();
+            self->error = Sci2Card_GetJobResult();
             if (self->error != CARDRW_OK)
                 self->state = -2;
             else if (self->state == -2) {
@@ -2543,7 +2546,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
         }
         if (self->state == 0) {
             if (!Sci2Card_WaitStatus()) return 1;
-            if (Sci2Card_GetPrintErrorCode() != CARDRW_OK) {
+            if (Sci2Card_GetJobResult() != CARDRW_OK) {
                 self->state = -2;
                 return 1;
             }
@@ -2627,7 +2630,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
         } else {
             if (self->tick() == 1) {
                 if (g_cleaningTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->step == 2 && self->error == CARDRW_NO_CARD) {
                     self->step = 0;
                     self->error = CARDRW_OK;
@@ -2718,7 +2721,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
         } else {
             if (self->tick() == 1) {
                 if (g_readWriteTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
@@ -2806,7 +2809,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
         } else {
             if (self->tick() == 1) {
                 if (g_dispenseTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
@@ -2883,7 +2886,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
         } else {
             if (self->tick() == 1) {
                 if (g_printTestSteps[self->step].checkError)
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 if (self->error != CARDRW_OK)
                     self->step = 0;
                 else {
@@ -2990,7 +2993,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
         } else if (self->tick != 0) {
             if (self->tick() == 1) {
                 if (g_cardCheckSteps[self->step].checkError) {
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                 }
                 if (self->step == 2 && !Sci2Card_IsCardInReader()) {
                     self->step = 0;
@@ -3095,7 +3098,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
         } else if (self->tick != 0) {
             if (self->tick() == 1) {
                 if (self->failed == 0 && g_cardTransferSteps[self->step].checkError) {
-                    self->error = Sci2Card_GetPrintErrorCode();
+                    self->error = Sci2Card_GetJobResult();
                     if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
                         self->step = 0x10;
                         self->failed = 1;
@@ -3249,7 +3252,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
             if (self->tick != 0) {
                 if (self->tick() == 1) {
                     if (!self->failed && g_dataRepairSteps[self->step].checkError) {
-                        self->error = Sci2Card_GetPrintErrorCode();
+                        self->error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(self, 0, 1, 0)) {
                             self->step = 6;
                             self->failed = 1;
@@ -3364,7 +3367,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
             if (self->tick != 0) {
                 if (self->tick() == 1) {
                     if (!self->failed && g_reprintSteps[self->step].checkError) {
-                        self->error = Sci2Card_GetPrintErrorCode();
+                        self->error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
                             self->step = 6;
                             self->failed = 1;
@@ -3568,7 +3571,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
             if (self->tick != 0) {
                 if (self->tick() == 1) {
                     if (!self->failed && g_renewSteps[self->step].checkError) {
-                        self->error = Sci2Card_GetPrintErrorCode();
+                        self->error = Sci2Card_GetJobResult();
                         if (CardRW_ErrorDisplay(self, 0, 1, 1)) {
                             self->step = 12;
                             self->failed = 1;
@@ -4040,7 +4043,7 @@ int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
         if (total == 0) {
             cardShare = outShare = ta100Share = ta150Share = vs50Share = vs100Share = vs150Share = gp50Share = gp100Share = gp150Share = 0.0f;
         }
-        if (self->variant != 2) {
+        if (self->region != 2) {
             TestPage_DrawItems(self, g_bookkeepingCardItems, self->cursor + 15);
             DrawText(self->text, 420, 48, 7, 1.0f, "%08d", self->data->stats.cardPlays);
             DrawText(self->text, 420, 72, 7, 1.0f, "%05.1f%%", 100.0f * cardShare);
@@ -4100,7 +4103,7 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCur
         if (total == 0) {
             ratio = 0.0f;
         }
-        if (self->variant != 2) {
+        if (self->region != 2) {
             TestPage_DrawItems(self, g_bookkeepingGpItems, self->cursor + 10);
             DrawText(self->text, 0x1A4, 0x60, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
             row = 6;
@@ -4182,8 +4185,8 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
             ratio17 = ratio18 = ratio19 = ratio20 = ratio21 = ratio22 = ratio23 = ratio24 = 0.0f;
             ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 0.0f;
         }
-        if (self->variant != 2) {
-            if (self->variant == 0)
+        if (self->region != 2) {
+            if (self->region == 0)
                 TestPage_DrawItems(self, (MenuItem *)(tables + 0x12A4), self->cursor + 13);
             else
                 TestPage_DrawItems(self, (MenuItem *)(tables + 0x137C), self->cursor + 13);
@@ -4271,8 +4274,8 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
             ratio25 = ratio26 = ratio27 = ratio28 = ratio29 = ratio30 = ratio31 = ratio32 = 0.0f;
         }
         int row;
-        if (self->variant != 2) {
-            if (self->variant == 0)
+        if (self->region != 2) {
+            if (self->region == 0)
                 TestPage_DrawItems(self, (MenuItem *)(tables + 0x1520), self->cursor + 13);
             else
                 TestPage_DrawItems(self, (MenuItem *)(tables + 0x15F8), self->cursor + 13);
@@ -4321,7 +4324,7 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         s = &self->data->stats;
-        if (self->variant == 0) {
+        if (self->region == 0) {
             DrawMenu(self, g_bookkeepingStaffGhostItems);
         } else {
             DrawMenu(self, g_bookkeepingStaffGhostItemsV1);
@@ -4384,7 +4387,7 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
         if (stats->nonCardPlays == 0) {
             noCardChar0 = noCardChar1 = noCardChar2 = noCardChar3 = noCardChar4 = noCardChar5 = noCardChar6 = noCardChar7 = noCardChar8 = noCardChar9 = noCardChar10 = noCardChar11 = noCardChar12 = 0.0f;
         }
-        if (self->variant != 2) {
+        if (self->region != 2) {
             PlayStats *s = &self->data->stats;
             float cardChar0 = (float)s->charMario.plays[0] / (float)s->cardBuys;
             float cardChar1 = (float)s->charLuigi.plays[0] / (float)s->cardBuys;
@@ -4402,7 +4405,7 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
             if (s->cardBuys == 0) {
                 cardChar0 = cardChar1 = cardChar2 = cardChar3 = cardChar4 = cardChar5 = cardChar6 = cardChar7 = cardChar8 = cardChar9 = cardChar10 = cardChar11 = cardChar12 = 0.0f;
             }
-            if (self->variant == 0)
+            if (self->region == 0)
                 TestPage_DrawItems(self, (MenuItem *)(tables + 0x191C), self->cursor + 12);
             else
                 TestPage_DrawItems(self, (MenuItem *)(tables + 0x19DC), self->cursor + 12);
@@ -4586,7 +4589,7 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
         TestPage_DrawItems(self, g_systemInfoItems, 4);
         if (self->text != 0) {
             const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
-            const char *variants[3] = {"JPN", "ENG(A)", "ENG"};
+            const char *regions[3] = {"JPN", "ENG(A)", "ENG"};
             boot = BootStateStruct_Get();
             now = OSGetTime();
             OSTicksToCalendarTime(now, &t);
@@ -4600,16 +4603,16 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
             DrawText(self->text, 0xB6, 0x48, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", year, month, day,
                 weekday, hour, minute, second);
             if (boot != 0) {
-                if (self->variant == 0) {
+                if (self->region == 0) {
                     DrawText(self->text, 0xB6, 0x60, 7, 1.0f, "MK2100-1-NA-MPR0-A36");
-                } else if (self->variant == 1) {
+                } else if (self->region == 1) {
                     DrawText(self->text, 0xB6, 0x60, 7, 1.0f, "MK2100-4-NA-MPR0-A36");
                 } else {
                     DrawText(self->text, 0xB6, 0x60, 7, 1.0f, "MK2100-3-NA-MPR0-A36");
                 }
                 DrawText(self->text, 0xB6, 0x78, 7, 1.0f, "%s %s", g_buildDate, g_buildTime);
             }
-            DrawText(self->text, 0xB6, 0x90, 7, 1.0f, "%s", variants[self->variant]);
+            DrawText(self->text, 0xB6, 0x90, 7, 1.0f, "%s", regions[self->region]);
         }
     }
     return 1;
@@ -4623,12 +4626,12 @@ int UI_PageDispatcher(TestPage *self, int phase)
         GameTestTopMenu_Page(self, phase, -1);
         return 1;
     case TESTPAGE_GAME_OPTIONS:
-        if (self->variant == 0) {
+        if (self->region == 0) {
             GameSetting_Page(self, phase, -1);
-        } else if (self->variant == 1) {
-            GameSetting_Page_VariantB(self, phase, -1);
+        } else if (self->region == 1) {
+            GameSetting_Page_EngA(self, phase, -1);
         } else {
-            GameSetting_Page_VariantA(self, phase, -1);
+            GameSetting_Page_Eng(self, phase, -1);
         }
         return 1;
     case TESTPAGE_IO_TEST:

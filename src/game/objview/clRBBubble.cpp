@@ -83,18 +83,7 @@ struct BubbleParticle {
 
 #include "game/types/clRBBubble.h"
 
-static inline HSD_JObj *child(HSD_JObj *p) {
-    if (p == 0) {
-        return 0;
-    }
-    return p->child;
-}
-static inline HSD_JObj *next(HSD_JObj *p) {
-    if (p == 0) {
-        return 0;
-    }
-    return p->next;
-}
+#include "game/JObjNav.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
@@ -114,7 +103,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
         return;
     }
     HSD_JObj *j;
-    for (j = child(joint); j; j = next(j)) {
+    for (j = HSD_JObjGetChild(joint); j; j = HSD_JObjGetNext(j)) {
         count++;
     }
     if (count == 0) {
@@ -122,7 +111,7 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     }
     emitters = new BubbleEmitter[count];
     int i;
-    for (i = 0, j = child(joint); j && i < count; j = next(j), i++) {
+    for (i = 0, j = HSD_JObjGetChild(joint); j && i < count; j = HSD_JObjGetNext(j), i++) {
         emitters[i].joint = j;
         emitters[i].delay = 0;
         emitters[i].burst = 0;
@@ -224,9 +213,7 @@ void clRBBubble::Update() {
         dist = PSVECSquareMag(&delta);
         if (best < 0.0f || dist < best) {
             best = dist;
-            nearest.x = pos.x;
-            nearest.y = pos.y;
-            nearest.z = pos.z;
+            nearest = pos;
         }
         if (e->delay) {
             e->delay--;
@@ -243,9 +230,7 @@ void clRBBubble::Update() {
             rand64 = 0;
         }
         r = 0.2f * g_randTable64[rand64] - 0.1f;
-        p->pos.x = pos.x;
-        p->pos.y = pos.y;
-        p->pos.z = pos.z;
+        p->pos = pos;
         if (++rand48 >= 48) {
             rand48 = 0;
         }

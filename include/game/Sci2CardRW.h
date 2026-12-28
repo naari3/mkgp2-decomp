@@ -5,7 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 /* The card commands are polled each frame: the *_state_machine, *_PollState
  * and Wait* functions return 0 while the command runs and 1 once it is over,
- * its result then in Sci2Card_GetPrintErrorCode (a CardRwResult). The
+ * its result then in Sci2Card_GetJobResult (a CardRwResult). The
  * *_init, Begin* and *_StartFlow calls send the command. */
 
 
@@ -18,7 +18,7 @@ unsigned char Sci2Card_WriteTrackData_PollState(void);
 unsigned char Sci2Card_WriteTrackData_StartFlow(void);
 unsigned char card_read_state_machine(void);
 unsigned char card_send_read_cmd_start(void);
-int Sci2Card_GetPrintErrorCode(void);    /* a CardRwResult */
+int Sci2Card_GetJobResult(void);    /* a CardRwResult */
 unsigned char Sci2Card_IsDispenserEmpty(void);
 int Sci2Card_GetUnpackStatusCode(void);  /* g_cardUnpackStatus */
 unsigned char Sci2Card_IsCardInReader(void);
@@ -67,7 +67,7 @@ unsigned char Sci2Card_PrintCardFace_StartFlow(int mode, bool header, unsigned c
  * users' own declarations). */
 extern "C" {
 extern int g_cardCmdRetriesLeft;
-extern int g_cardPrintErrorCode;
+extern int g_cardJobResult;
 extern unsigned char g_cardDispenserEmpty;
 extern int g_cardUnpackStatus;
 extern int g_cardRwSubState;

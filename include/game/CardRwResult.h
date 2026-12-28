@@ -1,7 +1,7 @@
 #ifndef GAME_CARDRWRESULT_H
 #define GAME_CARDRWRESULT_H
 
-/* g_cardPrintErrorCode: the outcome of the last card R/W command. The
+/* g_cardJobResult: the outcome of the last card R/W command. The
  * texts are CardRW_ErrorDisplay's and the card printer checker's. */
 enum CardRwResult {
     CARDRW_PENDING = 0,            /* not determined yet */

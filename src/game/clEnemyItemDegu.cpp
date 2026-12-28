@@ -105,8 +105,8 @@ inline void clEnemyItemDegu::Equip(RaceContextSlot *slot, int item) {
 
 void clEnemyItemDegu::Cancel() {
     if (state == STATE_HELD) {
-        kart->CancelIfNotForced();
-        kart->CancelAndQueueDefault();
+        kart->CancelHeldItem();
+        kart->ResetHoldPose();
         state = STATE_EMPTY;
     }
 }

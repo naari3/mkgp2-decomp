@@ -75,12 +75,6 @@ static inline void OccVecMin(OccVec *m, Vec *p) {
     }
 }
 
-static inline void OccVecSet(Vec *dst, Vec *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
-
 /* Occluder from four corner points: stores the quad and a bounding sphere
  * (center of the AABB, radius to its max corner). */
 Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
@@ -93,10 +87,10 @@ Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     center.y = 0.0f;
     center.z = 0.0f;
     radius = 0.0f;
-    OccVecSet(&shape.pts[0], a);
-    OccVecSet(&shape.pts[1], b);
-    OccVecSet(&shape.pts[2], c);
-    OccVecSet(&shape.pts[3], d);
+    shape.pts[0] = *a;
+    shape.pts[1] = *b;
+    shape.pts[2] = *c;
+    shape.pts[3] = *d;
     mx = *(const OccVec *)a;
     mn = mx;
     OccVecMax(&mx, b);
@@ -182,9 +176,7 @@ static inline HSD_PObj *PObjNext(HSD_PObj *p) {
     return p != 0 ? p->next : 0;
 }
 
-static inline HSD_DObj *DObjNext(HSD_DObj *d) {
-    return d != 0 ? d->next : 0;
-}
+#include "game/DObjNav.h"
 
 extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
@@ -196,7 +188,7 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
         HSD_JObj *next;
 
         for (jobj = root; jobj; jobj = next) {
-            for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
+            for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 for (HSD_PObj *pobj = DObjPObj(dobj); pobj; pobj = PObjNext(pobj)) {
                     if (DList_GetWorldQuad(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
                         Occluder *o = new Occluder(&v[0], &v[1], &v[2], &v[3]);

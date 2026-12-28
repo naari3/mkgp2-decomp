@@ -75,6 +75,7 @@
 #include "game/types/CourseEnvironment.h"
 #include "game/RaceSelection.h"
 #include "game/RaceGameSetup.h"
+#include "game/MtxTranslationInline.h"
 extern "C" {
 
 struct PathManager;
@@ -834,10 +835,8 @@ clCGameRB::~clCGameRB() {
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete teSingleton<clLineManager>::ms_instance;
-        teSingleton<clLineManager>::ms_instance = 0;
-        delete teSingleton<clDrawManager>::ms_instance;
-        teSingleton<clDrawManager>::ms_instance = 0;
+        teSingleton<clLineManager>::DeleteInstance();
+        teSingleton<clDrawManager>::DeleteInstance();
     }
 }
 
@@ -916,9 +915,7 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
             }
         }
     }
-    rel.x = pts[a].x;
-    rel.y = pts[a].y;
-    rel.z = pts[a].z;
+    rel = pts[a];
     PSVECSubtract(from, &rel, &rel);
     if (a == count - 1) {
         dir.x = pts[a].x - pts[a - 1].x;
@@ -931,9 +928,7 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     }
     PSVECNormalize(&dir, &dir);
     dist += PSVECDotProduct(&rel, &dir);
-    rel.x = pts[b].x;
-    rel.y = pts[b].y;
-    rel.z = pts[b].z;
+    rel = pts[b];
     PSVECSubtract(to, &rel, &rel);
     if (b == count - 1) {
         dir.x = pts[b].x - pts[b - 1].x;
@@ -951,12 +946,6 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
 
 static inline int RR_Lap(KartDriver *driver) {
     return driver->lapSegment;
-}
-
-static inline void RivalRun_CopyVec(Vec *dst, Vec *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
 }
 
 /* The follower comes in untyped: the conversion makes a copy of the pointer,
@@ -998,8 +987,8 @@ void RIRival::Tactics() {
             this->fast = 0;
         }
     }
-    RivalRun_CopyVec(&this->aim, &this->follower->target);
-    RivalRun_CopyVec(&dir, &this->follower->dir);
+    this->aim = this->follower->target;
+    dir = this->follower->dir;
     side.x = dir.z;
     side.y = dir.y;
     side.z = -dir.x;
@@ -1012,12 +1001,8 @@ void RIRival::Tactics() {
     mtx = this->car->GetDriver()->GetKartRootMtx();
     {
         float (*o)[4] = this->render->GetKartRootMtx();
-        me.x = mtx[0][3];
-        me.y = mtx[1][3];
-        me.z = mtx[2][3];
-        other.x = o[0][3];
-        other.y = o[1][3];
-        other.z = o[2][3];
+        Mtx_GetTranslation(&me, mtx);
+        Mtx_GetTranslation(&other, o);
     }
     dist = this->follower->CalcDistance(&other, &me);
     PSVECSubtract(&other, &me, &dir);
@@ -1115,8 +1100,8 @@ void RIRival::Tactics() {
             }
         }
     } else if (dist < 50.0f && dist > -50.0f) {
-        this->car->GetDriver()->CancelIfNotForced();
-        this->car->GetDriver()->CancelAndQueueDefault();
+        this->car->GetDriver()->CancelHeldItem();
+        this->car->GetDriver()->ResetHoldPose();
         this->item = 0;
         this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RivalRun_RandF());
     } else if (this->aimFrames > 0) {
@@ -1129,9 +1114,7 @@ void RIRival::Tactics() {
             this->aimFrames = 0;
         } else if (this->item != ITEM_BANANA && dist > 50.0f) {
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
-                this->aim.x = other.x;
-                this->aim.y = other.y;
-                this->aim.z = other.z;
+                this->aim = other;
             }
         }
     } else if (this->car->GetDriver()->UseItem(0, 0)) {
@@ -1300,9 +1283,7 @@ void RIRival::Update() {
     }
     this->car->FrameUpdate(0);
     (this->car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
-    this->pos.x = mtx[0][3];
-    this->pos.y = mtx[1][3];
-    this->pos.z = mtx[2][3];
+    Mtx_GetTranslation(&this->pos, mtx);
     if (WarpZone_FindContaining(WarpDashMgr_GetInstance(0), this->pos.x, this->pos.y, this->pos.z) != -1) {
         RRPathFollower *follower = this->follower;
         if (++follower->route >= 2) {

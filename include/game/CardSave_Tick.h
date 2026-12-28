@@ -3,7 +3,7 @@
 
 /* CardSave_Tick (Sci2CardRW.cpp): one frame of the card save started by
  * card_save_trigger. 0 while it runs, 1 once it is over, the result then in
- * Sci2Card_GetPrintErrorCode. */
+ * Sci2Card_GetJobResult. */
 
 extern "C" {
 

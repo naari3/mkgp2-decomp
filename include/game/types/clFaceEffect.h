@@ -14,7 +14,7 @@ class clFaceEffect {
 public:
     /* mode: the mark shown, picked from the kart's item effect flags; the
      * value indexes kModeRes. FACEMARK_MASK + n is the mask n
-     * (KartDriver::GetHitFaceVariant). */
+     * (KartDriver::GetMaskVariant). */
     enum Mark {
         FACEMARK_NONE = -1,
         FACEMARK_PEN = 0,        /* ITEMFX_RAKUGAKI */

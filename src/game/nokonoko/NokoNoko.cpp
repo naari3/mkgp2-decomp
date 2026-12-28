@@ -299,9 +299,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         this->pos.z = pos->z - d.z * r;
         this->yaw = atan2(d.x, d.z);
         SoundMgr_PlaySE(0xCB);
-        d.x = this->pos.x;
-        d.y = this->pos.y;
-        d.z = this->pos.z;
+        d = this->pos;
         d.y += 10.0f;
         DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
         this->state = NOKO_KNOCKED;
@@ -313,9 +311,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         this->blend = 0.0f;
         this->frame2 = this->frame;
         if (out != 0) {
-            out->x = d.x;
-            out->y = d.y;
-            out->z = d.z;
+            *out = d;
         }
         return 1;
     }
@@ -338,9 +334,7 @@ extern "C" unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radi
 #endif
     }
     hit = 0;
-    g_nokonokoHitPos.x = pos->x;
-    g_nokonokoHitPos.y = pos->y;
-    g_nokonokoHitPos.z = pos->z;
+    g_nokonokoHitPos = *pos;
     r = 8.5f + radius;
     g_nokonokoHitRadius = radius;
     for (n = g_nokonokoHead; n != 0; n = n->next) {
@@ -379,9 +373,7 @@ extern "C" unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out) {
         }
     }
     if (best != 0) {
-        out->x = best->pos.x;
-        out->y = best->pos.y;
-        out->z = best->pos.z;
+        *out = best->pos;
         return 1;
     }
     return 0;
@@ -403,9 +395,7 @@ NokoNoko::NokoNoko(Vec *pos) {
     float t;
 
     this->next = 0;
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
+    this->pos = *pos;
     this->model2 = NOKO_MODEL_NONE;
     this->blend = 0.0f;
     this->frame2 = 0.0f;
@@ -431,9 +421,7 @@ NokoNoko::NokoNoko(Vec *pos) {
             bestDist = dist;
         }
     }
-    nearest.x = kNokoNokoPath[best].x;
-    nearest.y = kNokoNokoPath[best].y;
-    nearest.z = kNokoNokoPath[best].z;
+    nearest = kNokoNokoPath[best];
     next = best + 1;
     if (next == 21) {
         next = 0;
@@ -462,9 +450,7 @@ NokoNoko::NokoNoko(Vec *pos) {
 void NokoNoko::SpawnHitEffect() {
     Vec d;
 
-    d.x = this->pos.x;
-    d.y = this->pos.y;
-    d.z = this->pos.z;
+    d = this->pos;
     d.y += 10.0f;
     DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
 }

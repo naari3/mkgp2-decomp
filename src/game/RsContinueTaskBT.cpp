@@ -59,17 +59,7 @@ struct InputManager;
 #include "game/InputMgr.h"
 }
 #include "game/singleton/TimerDisp.h"
-
-/* Free play, or no more coins needed for one more race. */
-static inline bool HasEnoughCredit() {
-    if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
-        return 1;
-    }
-    if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_NEXT_RACE) == 0) {
-        return 1;
-    }
-    return 0;
-}
+#include "game/CreditReady.h"
 
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.mode = RESCTRL_TEV_COLOR;
@@ -206,7 +196,7 @@ void clRsContinueTaskBT::Select() {
         }
     }
     coins = CreditMgr_GetCoinCount(0, -1);
-    ready = HasEnoughCredit();
+    ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
     UiSE_CountdownTick((int)timeLeft);
     TimerDisp_GetOrCreate()->SetTime(timeLeft);
@@ -312,7 +302,7 @@ void clRsContinueTaskBT::Update() {
         fader->Step();
         if (fader->Done()) {
             coins = CreditMgr_GetCoinCount(0, -1);
-            creditReady = HasEnoughCredit();
+            creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();
         }

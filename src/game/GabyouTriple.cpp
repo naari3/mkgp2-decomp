@@ -58,14 +58,13 @@ static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void GabyouTripleChild_Update(ItemObject *self);
 void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 
-/* GabyouTripleParent_Update (0x800F4914): triple-gabyou (thumbtack) item
- * held over the kart. It shows three sprite children around a carried
- * gabyou. When released (launch == 1) it launches three
- * ItemObject objects in a spread and frees itself. */
-
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
 struct Vec;
 
+/* GabyouTripleParent_Update: triple-gabyou (thumbtack) item held over the
+ * kart. It shows three sprite children around a carried gabyou. When
+ * released (launch == 1) it launches three ItemObject objects in a spread
+ * and frees itself. */
 void GabyouTripleParent_Update(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     ItemObject *c;

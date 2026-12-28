@@ -1,7 +1,7 @@
 #ifndef GAME_MAPEFFECT_WEATHERSYSTEM_H
 #define GAME_MAPEFFECT_WEATHERSYSTEM_H
 
-/* The race BGM / ambience controller and its sound-effect wrappers
+/* The race BGM and kart-sound controller and its sound-effect wrappers
  * (src/game/mapeffect/WeatherSystem.cpp). The SoundMgr_* functions forward
  * to ClSound unless g_raceSound is missing or muted. Only the
  * functions other files call are declared here; the object itself is in

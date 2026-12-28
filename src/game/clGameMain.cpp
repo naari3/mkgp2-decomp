@@ -119,11 +119,7 @@ extern "C" BuiltinLightDesc *GetCourseLightDesc() {
 }
 
 extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
-    struct clLineManager *ptr;
-    if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
-        ptr = 0;
-    }
-    return ptr->GetDefaultPathKey();
+    return teSingleton<clLineManager>::GetInstance()->GetDefaultPathKey();
 }
 
 extern "C" void RaceScene_ClearPlayerSlotPointers() {
@@ -198,8 +194,7 @@ clGameMain::~clGameMain() {
     g_objCollChecker = 0;
     ZoneTable_Destroy();
     Backup_PublishShadowCopy_Inline();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     HSD_FObjForceLinearInterp(0);
     PlayerData_UsePlay(&g_playerData);
 }

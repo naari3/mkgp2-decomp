@@ -81,7 +81,7 @@ extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
 }
 
 extern "C" int CardErr_CheckCancel(void) {
-    int code = Sci2Card_GetPrintErrorCode();
+    int code = Sci2Card_GetJobResult();
     g_cardErrorCode = CARDERRNO_NONE;
     g_cardErrorAction = CARDACT_NONE;
     if (code == CARDRW_ERR_EJECT_JAM) {

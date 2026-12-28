@@ -703,10 +703,6 @@ extern int g_rankLogPrevZone;  /* previous hazard zone */
 template <> teSingleton<clRankLog>::~teSingleton();
 #include "game/types/clRankLog.h"
 
-static inline clRankLog *tracker(void) {
-    return teSingleton<clRankLog>::GetInstance();
-}
-
 extern "C" {
 int DateTitle_GetHourSlot(void)
 {
@@ -830,10 +826,10 @@ void DetermineTitle(unsigned char mode) {
 }
 
 clRankLog *TitleTracker_GetOrCreateSingleton(void) {
-    if (tracker() == 0) {
+    if (teSingleton<clRankLog>::GetInstance() == 0) {
         new clRankLog;
     }
-    return tracker();
+    return teSingleton<clRankLog>::GetInstance();
 }
 
 bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
@@ -1203,6 +1199,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
  * file's (docs/notes/rtti_classes.md). The template's own destructor has the
  * same code, but its extab entry comes last instead of third (12-28). */
 #include "src/game/RankLog_singleton.inc"
+#include "game/MtxTranslationInline.h"
 
 clRankLog::~clRankLog() {}
 
@@ -1230,9 +1227,7 @@ void clRankLog::UpdatePerFrame() {
     section = car->GetDriver()->coins;
     float (*m)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos = {0.0f, 0.0f, 0.0f};
-    pos.x = m[0][3];
-    pos.y = m[1][3];
-    pos.z = m[2][3];
+    Mtx_GetTranslation(&pos, m);
     speed = car->GetCurrentSpeed();
     maxSpeed = car->GetMaxSpeedWithBonus();
     if (g_airStateFrames == -1) {

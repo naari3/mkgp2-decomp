@@ -1,4 +1,5 @@
-/* The race sound controller g_raceSound (BGM, ambience, weather) and
+/* The race sound controller g_raceSound (the cup's BGM, the engine sound
+ * of the kart nearest this cabinet's player, the item loops) and
  * the SoundMgr_ front end that the rest of the game calls: each wrapper does
  * nothing while the controller does not exist, and the SE starters are
  * suppressed while it is muted.
@@ -25,7 +26,7 @@ extern "C" {
 #include "game/StrPcbDevice.h"
 
 #include "game/clGame.h"
-unsigned char g_weatherFirstUpdatePending = 1;
+unsigned char g_raceSoundFirstUpdate = 1;
 RaceSound *g_raceSound;
 /* the two BGM streams of each cup */
 static const int kBgmIdList_Cup1[2] = { BGM_STG1, BGM_STG1_S };
@@ -41,6 +42,7 @@ static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 #include "game/clsound/ClSound.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/operator_new.h"
+#include "game/MtxTranslationInline.h"
 
 /* RaceSound::Command's commands, one per wrapper below. */
 enum RaceSoundCommand {
@@ -119,7 +121,7 @@ RaceSound::RaceSound(unsigned char kind) {
     duck = 1.0f;
     muted = 0;
     player = -1;
-    g_weatherFirstUpdatePending = 1;
+    g_raceSoundFirstUpdate = 1;
 }
 
 RaceSound::~RaceSound() {
@@ -419,9 +421,9 @@ void RaceSound::EndMode() {
 }
 
 void RaceSound::Update() {
-    if (g_weatherFirstUpdatePending) {
+    if (g_raceSoundFirstUpdate) {
         int i;
-        g_weatherFirstUpdatePending = 0;
+        g_raceSoundFirstUpdate = 0;
         for (i = 0; i < 8; ++i) {
             KartDriver *k = RaceSlot_GetDriverPtr(i);
             if (k) {
@@ -464,9 +466,7 @@ void RaceSound::Update() {
                     float speed;
                     k = RaceSlot_GetDriverPtr(nearest);
                     KartPosition(k, &p);
-                    q.x = this->matrix[nearest][0][3];
-                    q.y = this->matrix[nearest][1][3];
-                    q.z = this->matrix[nearest][2][3];
+                    Mtx_GetTranslation(&q, this->matrix[nearest]);
                     PSVECSubtract(&p, &q, &delta);
                     speed = Saturate<float>(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
                     pitch = (int)(8191.0f * speed) + 0x2000;

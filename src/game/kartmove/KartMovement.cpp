@@ -939,18 +939,10 @@ void KartMovement::OrientFromCorners() {
     Vec3c c[4];
     Vec3c axes[3];
     float h;
-    c[0].x = this->elems[1].x;
-    c[0].y = this->elems[1].y;
-    c[0].z = this->elems[1].z;
-    c[1].x = this->elems[0].x;
-    c[1].y = this->elems[0].y;
-    c[1].z = this->elems[0].z;
-    c[2].x = this->elems[3].x;
-    c[2].y = this->elems[3].y;
-    c[2].z = this->elems[3].z;
-    c[3].x = this->elems[2].x;
-    c[3].y = this->elems[2].y;
-    c[3].z = this->elems[2].z;
+    c[0] = this->elems[1];
+    c[1] = this->elems[0];
+    c[2] = this->elems[3];
+    c[3] = this->elems[2];
     QuadFrame_FromPackedCorners(c, axes, &h);
     this->posXYZ.y = h;
     this->orientation.m[0][0] = axes[0].x;
@@ -1255,9 +1247,7 @@ unsigned char KartMovement::TryJump(float f) {
     SetVec(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
     RemoveComponent(&velocity, &supportNormal);
     SetVector(fallVelocity, zero, zero, zero);
-    supportPoint.x = posXYZ.x;
-    supportPoint.y = posXYZ.y;
-    supportPoint.z = posXYZ.z;
+    supportPoint = posXYZ;
     jumping = 1;
     return 1;
 }
@@ -1310,9 +1300,7 @@ void KartMovement::SetRotation(float *m) {
 
 void KartMovement::SetMatrix(float *m) {
     int i;
-    this->prevPos.x = this->posXYZ.x;
-    this->prevPos.y = this->posXYZ.y;
-    this->prevPos.z = this->posXYZ.z;
+    this->prevPos = this->posXYZ;
     for (i = 0; i < 16; i++) {
         ((float *)this->orientation.m)[i] = m[i];
     }

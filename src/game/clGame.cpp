@@ -4511,8 +4511,7 @@ extern "C" {
 
 clGame::~clGame()
 {
-    delete teSingleton<clRankLog>::ms_instance;
-    teSingleton<clRankLog>::ms_instance = 0;
+    teSingleton<clRankLog>::DeleteInstance();
 }
 extern "C" {
 

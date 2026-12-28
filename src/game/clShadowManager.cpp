@@ -26,9 +26,8 @@
 static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) {
     return p ? p->pobj : 0;
 }
-static inline HSD_DObj *DObjNext(HSD_DObj *p) {
-    return p ? p->next : 0;
-}
+#include "game/DObjNav.h"
+
 static inline HSD_PObj *PObjNext(HSD_PObj *p) {
     return p ? p->next : 0;
 }
@@ -75,7 +74,7 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
                 s->vertex[2].z - s->vertex[0].z);
         b.Normalize();
         CrossInto(&b, a, b);
-        edge->normal.Set(b.x, b.y, b.z);
+        edge->normal = b;
     }
     this->faces = *src;
     this->valid = 1;
@@ -92,8 +91,7 @@ extern "C" int ShadowAreaMgr_GetOrCreate(const char *archive)
 
 extern "C" int ShadowAreaMgr_Destroy()
 {
-    delete teSingleton<clShadowManager>::ms_instance;
-    teSingleton<clShadowManager>::ms_instance = 0;
+    teSingleton<clShadowManager>::DeleteInstance();
     return 1;
 }
 
@@ -152,7 +150,7 @@ int clShadowManager::BuildFromArchive(const char *archive) {
                     }
                 }
             }
-            node = DObjNext(node);
+            node = HSD_DObjGetNext(node);
         }
         root = root == 0 ? 0 : root->next;
     }

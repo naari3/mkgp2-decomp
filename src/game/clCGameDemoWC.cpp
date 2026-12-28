@@ -1,4 +1,9 @@
-/* This unit emits the weak copy of clACamera's destructor. */
+/* clCGameDemoWC: the intro demo of the reverse-run challenge (clCGameWC).
+ * The kart rides the demo map's player joint for 270 frames among the
+ * cherry blossoms (clWCBlossom), playing the hand poses of
+ * g_demoWCEventActions at g_demoWCEventFrames (0: hands down, 1 and 2: the
+ * two wall-hit animations); cabinet button 0x400 skips it. This unit also
+ * emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -9,6 +14,7 @@
 #include "game/types/clCGameDemoWC.h"
 #include "game/JObjInline.h"
 #include "game/KartItem.h"
+#include "game/MtxTranslationInline.h"
 extern "C" {
 const char *g_challengeMapWCFile = "WC_challenge_map.dat";
 const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
@@ -61,23 +67,19 @@ int clCGameDemoWC::Update() {
     SceneSetFrame(this->scene, this->frame);
     this->scene->Tick(-1.0f);
     this->blossom->Update();
-    previous.x = this->matrix[0][3];
-    previous.y = this->matrix[1][3];
-    previous.z = this->matrix[2][3];
+    Mtx_GetTranslation(&previous, this->matrix);
     PSMTXScale(this->matrix, 1.45f, 1.45f, 1.45f);
     joint = this->joint;
     HSD_JObjSetupMatrix(joint);
     PSMTXConcat(joint->mtx, this->matrix, this->matrix);
-    current.x = this->matrix[0][3];
-    current.y = this->matrix[1][3];
-    current.z = this->matrix[2][3];
+    Mtx_GetTranslation(&current, this->matrix);
     PSVECSubtract(&current, &previous, &delta);
     distance = -1.0f * PSVECMag(&delta);
     if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {
         case 0:
-            driver->CancelAndQueueDefault();
+            driver->ResetHoldPose();
             break;
         case 1:
             driver->SetAnimWallHitB();

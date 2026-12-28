@@ -49,9 +49,7 @@ CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
     window = new FlowPanel;
     window->showBg = 1;
     in = teSingleton<clMenuInput>::GetInstance();
-    in->enabled = 1;
-    in->held = 0;
-    in->edge = 0;
+    in->SetEnabled(1);
 }
 
 CoinCounter::~CoinCounter() {
@@ -155,7 +153,7 @@ void clRsContinueTask::Select() {
         timer = g_continueTimerStart + 1;
     }
     coins = c;
-    ready = HasEnoughCredit();
+    ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     if (timer > 0) {
         timer--;
     }
@@ -294,7 +292,7 @@ void clRsContinueTask::Update() {
                 timer = g_continueTimerStart + 1;
             }
             this->coins = coins;
-            creditReady = HasEnoughCredit();
+            creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();
         }
@@ -374,7 +372,7 @@ extern "C" {
 #include "game/CardSession.h"
 #include "game/types/teSingleton.h"
 class clRankLog;
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/types/clRankLog.h"
@@ -382,7 +380,7 @@ class clRankLog;
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0) {
     ItemDisplay_GetOrCreate()->Start(0x1ADC);
-    MenuInput_SetEnabled(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     CardSession_PrintResults();
     CardSession_Start(0);
     if (g_gameMode == GAMEMODE_VS) {

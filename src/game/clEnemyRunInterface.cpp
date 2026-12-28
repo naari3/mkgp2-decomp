@@ -273,10 +273,6 @@ static inline float groundedTargetSpeed(float angle, float maximum, float minimu
     return range*(45.0f-angle)+minimum;
 }
 /* The singleton accessor keeps its null fallback in the target. */
-static inline clLineManager *courseData() {
-    return teSingleton<clLineManager>::GetInstance();
-}
-
 void clEnemyRunInterface::GroundedMovement() {
     if (cooldown>0) --cooldown;
     if (!active) return;
@@ -340,9 +336,9 @@ void clEnemyRunInterface::GroundedMovement() {
                 int left=-1, right=-1;
                 float rightDistance=leftDistance;
                 PathFollower *follower=this->path.get();
-                clLineManager *course=courseData();
+                clLineManager *course=teSingleton<clLineManager>::GetInstance();
                 Waypoint *path=course->GetPath(follower->GetPath());
-                int count=courseData()->ResolveByKey(path);
+                int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
                 int index=this->path->GetWaypointIndex()%count;
                 Vec start = {0.0f, 0.0f, 0.0f};
                 set_vector(start, path[index].x, path[index].y, path[index].z);
@@ -354,9 +350,9 @@ void clEnemyRunInterface::GroundedMovement() {
                 float startZ = start.z;
                 float directionZ = direction.z;
                 for (int i=0;i<5;i++) {
-                    Waypoint *candidate=courseData()->GetPath(i);
+                    Waypoint *candidate=teSingleton<clLineManager>::GetInstance()->GetPath(i);
                     if (candidate && i!=this->path->GetPath()) {
-                        int n=courseData()->ResolveByKey(candidate);
+                        int n=teSingleton<clLineManager>::GetInstance()->ResolveByKey(candidate);
                         int j=this->path->GetWaypointIndex()%n;
                         Vec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
@@ -434,14 +430,14 @@ void clEnemyRunInterface::GroundedMovement() {
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex());
         Vec3_Set(&current,p->x,p->y,p->z);
     } else {
-        Waypoint *p=courseData()->GetPath(currentPath);
-        int count=courseData()->ResolveByKey(p);
+        Waypoint *p=teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
+        int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
         int index=this->path->GetWaypointIndex()%count;
         Vec3_Set(&current,p[index].x,p[index].y,p[index].z);
         int previousPath=this->previousPath;
         if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=courseData()->GetPath(previousPath);
-            count=courseData()->ResolveByKey(p);
+            p=teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
+            count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
             index=this->path->GetWaypointIndex()%count;
             Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
@@ -457,14 +453,14 @@ void clEnemyRunInterface::GroundedMovement() {
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex()+1);
         Vec3_Set(&next,p->x,p->y,p->z);
     } else {
-        Waypoint *p=courseData()->GetPath(currentPath);
-        int count=courseData()->ResolveByKey(p);
+        Waypoint *p=teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
+        int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
         int index=(this->path->GetWaypointIndex()+1)%count;
         Vec3_Set(&next,p[index].x,p[index].y,p[index].z);
         int previousPath=this->previousPath;
         if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=courseData()->GetPath(previousPath);
-            count=courseData()->ResolveByKey(p);
+            p=teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
+            count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
             index=this->path->GetWaypointIndex()%count;
             Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
@@ -733,13 +729,6 @@ static inline float MovementInverseLength(const Vec3c &v)
     return 1.0f / MovementLength(v);
 }
 
-static inline void ScaleTransit(Vec3c &v, float scale)
-{
-    v.x *= scale;
-    v.y *= scale;
-    v.z *= scale;
-}
-
 void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
@@ -749,7 +738,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         float length = MovementLength(delta);
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
-            ScaleTransit(delta, scale);
+            delta.Scale(scale);
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
@@ -765,7 +754,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         float length = MovementLength(delta);
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
-            ScaleTransit(delta, scale);
+            delta.Scale(scale);
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
@@ -779,7 +768,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
-        ScaleTransit(delta, s);
+        delta.Scale(s);
         position.x = delta.x + ((float*)&previous)[0];
         position.y = delta.y + previous.y;
         position.z = delta.z + previous.z;
@@ -857,7 +846,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
-        ScaleTransit(collision, scale);
+        collision.Scale(scale);
     }
 
     if (active != 0) {
@@ -865,7 +854,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     scale = 0.92f;
-    ScaleTransit(collision, scale);
+    collision.Scale(scale);
 
     dx = position.x - previous.x;
     dy = position.y - previous.y;
@@ -889,7 +878,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     limit = g_enemyPushLimit;
     if (limit < len) {
         scale = limit / len;
-        ScaleTransit(this->push, scale);
+        this->push.Scale(scale);
     }
 
     if (active != 0) {
@@ -897,7 +886,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     scale = 0.88f;
-    ScaleTransit(this->push, scale);
+    this->push.Scale(scale);
 }
 
 /* 0x801ED798..0x801EDFEC */
@@ -980,14 +969,12 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
         const Vec *src = &sKartCorners[corner];
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
-        ScaleTransit(scaled, scale);
+        scaled.Scale(scale);
         corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
         Vec query = {0.0f, 0.0f, 0.0f};
-        query.x = corners[corner].x;
-        query.y = corners[corner].y;
-        query.z = corners[corner].z;
+        query = corners[corner];
         if (Terrain_GetGroundHeightWithPenetration(&query, &height, 0, 0, penetration)) {
             corners[corner].y = height;
         } else if (Terrain_GetGroundHeightWithPenetration(&query, &height, 0, 0, fallbackPenetration)) {
@@ -1046,7 +1033,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
  * loads in the order written here. */
 static inline void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
     out.Set(v->x, v->y, v->z);
-    ScaleTransit(out, scale);
+    out.Scale(scale);
 }
 
 static inline Vec3c *WallEndpoint(Vec3c &value) {
@@ -1180,11 +1167,9 @@ static inline float RelativeHitYaw(float yaw, float heading)
 
 static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
-    movement.x = position.x;
-    movement.y = position.y;
-    movement.z = position.z;
+    movement = position;
     subtract_vector(movement, previous);
-    ScaleTransit(movement, scale);
+    movement.Scale(scale);
     position.x = previous.x + movement.x;
     position.y = previous.y + movement.y;
     position.z = previous.z + movement.z;
@@ -1271,7 +1256,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     Vec3c movement;
     reaction->SpawnHitEffect(this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!wallHit) {
-        ScaleTransit(direction, -1.6f);
+        direction.Scale(-1.6f);
         this->collision.x += direction.x;
         this->collision.y += direction.y;
         this->collision.z += direction.z;

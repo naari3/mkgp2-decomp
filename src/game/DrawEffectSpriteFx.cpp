@@ -866,9 +866,7 @@ void OjamaFrameBoardDraw(DrawEffect *self) {
                 h = dims[1];
                 cy = ctr[1];
                 for (i = 0; i < 4; i++) {
-                    p.x = pts[i].x;
-                    p.y = pts[i].y;
-                    p.z = pts[i].z;
+                    p = pts[i];
                     p.x = scale * (dims[0] / 2.0f / 64.0f * (sx / 2.0f));
                     if (signs[i][0] == 1) {
                         p.x = ctr[0] + p.x;

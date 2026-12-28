@@ -23,12 +23,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* Enraku_State1_Held (0x800F091C): held and flying states of the Enraku
- * item. Sub-state 1 holds it on the kart's joint 12 with a smoke cloud
- * until it is thrown, sub-state 2 flies it forward with homing and a spin,
- * and leaves the flying state on a kart hit, a wall, a landing or a
- * timeout. */
-
 struct SpriteSlot;
 struct KartDriver;
 struct Vec;
@@ -116,6 +110,10 @@ void ItemObject_Tick_Enraku(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+/* Enraku_State1_Held: held and flying states of the Enraku item. Sub-state 1
+ * holds it on the kart's joint 12 with a smoke cloud until it is thrown,
+ * sub-state 2 flies it forward with homing and a spin, and leaves the flying
+ * state on a kart hit, a wall, a landing or a timeout. */
 void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     int hit;
     int landed;

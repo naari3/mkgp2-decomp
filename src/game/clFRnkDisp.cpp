@@ -258,17 +258,10 @@ void clFRnkDisp::Start(int delay) {
 }
 
 /* Keep the bus test and the reaction check in the same inline operation. */
-static inline unsigned char TestBusFlag(ItemEffectBus *status, unsigned long long mask) {
-    unsigned char hit;
-    if ((status->mask & mask) == 0) {
-        hit = 0;
-    } else {
-        hit = 1;
-    }
-    return hit;
-}
+#include "game/ItemEffectBusInline.h"
+
 static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction) {
-    unsigned char changed = TestBusFlag(status, ITEMFX_ITEM_STRUCK);
+    unsigned char changed = ItemEffectBus_HasFlag(status, ITEMFX_ITEM_STRUCK);
     if (changed) {
         changed = reaction != -1;
     }
@@ -277,7 +270,7 @@ static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction)
 void clFRnkDisp::UpdateReaction() {
     ItemEffectBus *status = render->itemBus;
     int reaction = clFaceEffect::FACEMARK_NONE;
-    if (TestBusFlag(status, ITEMFX_RAKUGAKI)) {
+    if (ItemEffectBus_HasFlag(status, ITEMFX_RAKUGAKI)) {
         reaction = clFaceEffect::FACEMARK_PEN;
     } else if (status->mask & ITEMFX_HANAKUSO) {
         reaction = clFaceEffect::FACEMARK_WARIO;
@@ -290,7 +283,7 @@ void clFRnkDisp::UpdateReaction() {
     } else if (status->mask & ITEMFX_DODEKA_ENPITU) {
         reaction = clFaceEffect::FACEMARK_PENCIL;
     } else if (status->mask & ITEMFX_KAMEN) {
-        int n = render->GetHitFaceVariant();
+        int n = render->GetMaskVariant();
         if (n < 0) {
             reaction = clFaceEffect::FACEMARK_MASK;
         } else {

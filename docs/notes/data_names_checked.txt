@@ -215,8 +215,8 @@ g_kartEnhancedFirstLevelMileage
 g_itemInfoPanelEntries
 g_kartSelectCharaSprites
 g_kartSelectStatTable
-g_kartSlotHitFace
-g_kartSlotLastHitValue
+g_kartSlotMaskVariant
+g_kartSlotLastHitModel
 g_kartTuningTable
 g_kartTuningTableNonRace
 g_labelLayer
