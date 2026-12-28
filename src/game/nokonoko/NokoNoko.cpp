@@ -153,6 +153,12 @@ void NokoNoko::Draw() {
     g_nokonokoModels[this->model]->RenderJObjTree(7);
 }
 
+/* One frame of a walking Koopa: turns and moves it along its heading,
+ * steps its behaviour table (g_nokoNokoKindTables) when its timer runs out,
+ * and turns it back from another Koopa or the hit position
+ * (g_nokonokoHitPos) ahead of it. A knocked Koopa flies back and is gone
+ * after 60 frames. Then the move is kept out of walls (turning back on a
+ * hit), held on the ground, and the model blend steps on. */
 void NokoNoko::Update() {
     Vec d;
     Vec fwd;

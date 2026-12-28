@@ -60,8 +60,8 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->kind = 0x62;
-        self->sprite.InitLoop(0x61);
+        self->kind = ITEM_RARRY_X_HIT;
+        self->sprite.InitLoop(0x61); /* smoke_poly.dat */
         w->active = 1;
         Item_StartActiveWithPriority(self, 1);
         ItemHitRegistry_AddEntry(self);
@@ -177,7 +177,7 @@ void Item_Tick_RarryX(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x60);
+        self->sprite.InitNonLoop(0x60); /* it_s_03_rarry_x.dat */
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;

@@ -376,9 +376,9 @@ void Item_Tick_FireBall(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->kind == ITEM_FIRE_BALL_M) {
-            self->sprite.InitLoop(0x5E);
+            self->sprite.InitLoop(0x5E); /* fireball_mario.dat */
         } else {
-            self->sprite.InitLoop(0x5F);
+            self->sprite.InitLoop(0x5F); /* fireball_luigi.dat */
         }
         w->applyTransform = 0;
         self->sprite.SetAnimFrameAndApplyScale(6, 0.0f);

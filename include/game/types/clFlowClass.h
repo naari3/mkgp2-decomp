@@ -2,8 +2,9 @@
 #define GAME_TYPES_CLFLOWCLASS_H
 
 /*
- * clFlowClass (0x54 bytes): the cc class select flow (50/100/150 cc, or the
- * extra/mirror pair when the extra mode is on).
+ * clFlowClass (0x54 bytes): the cc class select flow (50/100/150 cc; while
+ * pad bit 0x400 is held a solo game is switched to time attack, which
+ * offers only 100 and 150 cc).
  *
  *   ctor, dtor, Update, Draw    game/clFlowClass.cpp
  *   clFlowClass::TickConfirm    game/clFlowClass.cpp
@@ -39,10 +40,10 @@ public:
     unsigned char mode;          /* 0x05 GAMEMODE_GP, or GAMEMODE_TA while pad bit 0x400 is held in SELECT (g_gameMode follows it) */
     unsigned char fading;        /* 0x06 */
     int count;                   /* 0x08 sprites still animating */
-    int selection;               /* 0x0C cursor: 0..2 */
+    int selection;               /* 0x0C cursor: 0 = 50, 1 = 100, 2 = 150 cc */
     int unused10;                /* 0x10: no source names it */
     int state;                   /* 0x14 */
-    int selectedSpecial;         /* 0x18 cursor on the third entry */
+    int selectedSpecial;         /* 0x18 cursor on 150 cc */
     int indicatorStarted;        /* 0x1C */
     float timeLeft;              /* 0x20 */
     float elapsed;               /* 0x24 */

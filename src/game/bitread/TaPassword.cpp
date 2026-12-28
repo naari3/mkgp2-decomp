@@ -207,6 +207,15 @@ static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
     }
 }
 
+/* Builds the password for a time attack record: packs the first five name
+ * characters, the race fields, the time as six digits (minutes to
+ * thousandths), the 17-bit coin count and the title into the fields of
+ * g_taPasswordBits, with a few bits from the clock as filler. It then
+ * shuffles the 5-bit groups by one of six swap lists, rotates groups 1-23
+ * by 0-4 bits (both picked from the clock and stored in fields 24 and 23),
+ * writes a 4-bit checksum into the first and last two bits, and turns the
+ * groups into text (g_taPasswordText; also g_taPasswordSavedText when
+ * saveBackup is 1). kart above 1 is stored one lower. */
 void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccClass, int cup, int longRound,
                       int reverse, unsigned int coins, unsigned char title, unsigned char titleParam,
                       unsigned char titleName, unsigned char saveBackup, float time) {

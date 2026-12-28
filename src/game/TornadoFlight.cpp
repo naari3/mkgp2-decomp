@@ -280,8 +280,8 @@ void Tornado_FlightTick(ItemObject *self) {
     sub = TORNADO_WORK(self);
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->kind = 0x4f;
-        self->sprite.InitNonLoop(0x50);
+        self->kind = ITEM_TATUMAKI_HIT;
+        self->sprite.InitNonLoop(0x50); /* tornado.dat */
         self->sprite.animated = 0;
         self->hitPriority = 5;
         self->hitState = ITEMHIT_OFF;
@@ -292,7 +292,7 @@ void Tornado_FlightTick(ItemObject *self) {
         for (i = 0; i < 3; i++) {
             sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->tornado.children[i] != 0) {
-                sub->tornado.children[i]->sprite.InitNonLoop(0x50);
+                sub->tornado.children[i]->sprite.InitNonLoop(0x50); /* tornado.dat */
                 if (i == 0) {
                     sub->tornado.children[i]->sprite.SetTranslateDxDy(0.08888889f, 0.0f);
                 }
@@ -435,7 +435,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
         for (i = 0; i < 3; i++) {
             sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->tornado.children[i] != 0) {
-                sub->tornado.children[i]->sprite.InitNonLoop(0x4f);
+                sub->tornado.children[i]->sprite.InitNonLoop(0x4f); /* tornado_item.dat */
                 sub->tornado.children[i]->sprite.flags = 4;
                 sub->tornado.children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
                 switch (i) {

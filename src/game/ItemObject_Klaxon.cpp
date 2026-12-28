@@ -68,7 +68,7 @@ void ItemObject_Tick_Klaxon(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x2C);
+        self->sprite.InitNonLoop(0x2C); /* it_c_05_klaxon.dat */
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_StartSpriteAnim(self, 0);
         self->sprite.alpha = 0.0f;
@@ -102,7 +102,7 @@ void ItemObject_Tick_Klaxon(ItemObject *self) {
         Item_StartSpriteAnim(self, 1);
         memset(&hit, 0, sizeof(ItemObject));
         hit.kind = ITEM_KLAXON;
-        hit.sprite.cls = 0x9B;
+        hit.sprite.modelIndex = 0x9B; /* no_model */
         ((HornWork *)hit.work)->driver = w->driver;
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;

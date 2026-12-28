@@ -5,29 +5,29 @@
  * constructor takes the character, the kart type and the start slot as
  * owner, viewIndex and scene, and the kart's movement as src. */
 #include "game/types/Vec.h"
-#include "game/types/PCMtxBuf.h"
+#include "game/types/PlayCamMtxBuf.h"
 
 struct KartMovement;
 
-struct PCSpin {
+struct PlayCamSpin {
     unsigned char on;
     float step;
     float angle; /* 0..1 and back */
-    PCSpin() : on(0), step(0.0f), angle(0.0f) {}
-    ~PCSpin();
+    PlayCamSpin() : on(0), step(0.0f), angle(0.0f) {}
+    ~PlayCamSpin();
     void Start();
 };
 
-struct PCShake {
+struct PlayCamShake {
     int timer;
     int unusedBC;
     Vec offset;
-    PCShake() : timer(0), unusedBC(0) {
+    PlayCamShake() : timer(0), unusedBC(0) {
         offset.x = 0.0f;
         offset.y = 0.0f;
         offset.z = 0.0f;
     }
-    ~PCShake();
+    ~PlayCamShake();
     unsigned char IsActive() const;
     void SetFromView(float dir);
     void Step();
@@ -57,7 +57,7 @@ struct clPlayCamera {
     unsigned char firstPersonView;
     unsigned char snapNext;
     float mtx[16];
-    PCMtxBuf view;
+    PlayCamMtxBuf view;
     float fade;
     float fadeStep;
     int fadeMode;
@@ -71,8 +71,8 @@ struct clPlayCamera {
     float introFade;
     float heightOffset;
     float groundBump;
-    PCSpin spin;
-    PCShake shake;
+    PlayCamSpin spin;
+    PlayCamShake shake;
     int courseCam;
     float courseCamWeight;
 

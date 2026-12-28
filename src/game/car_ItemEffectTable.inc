@@ -28,7 +28,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     if (!found) {
         return 0;
     }
-    if (this->owner->stateBlock.p->guard.p->IsActive() == 1) {
+    if (this->owner->stateBlock.p->damage.p->IsActive() == 1) {
         return 1;
     }
     found2 = 0;
@@ -189,7 +189,7 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
     unsigned int n;
     ItemEffectDesc *desc;
 
-    if (owner->stateBlock->guard.get()->IsActive() == 0 &&
+    if (owner->stateBlock->damage.get()->IsActive() == 0 &&
         hitGuardFrames <= 0 && itemId == ITEM_DASH_KINOKO) {
         owner->ApplyBoost(5, 3.0f);
         return 2;
@@ -197,7 +197,7 @@ inline int ItemEffectTable::ApplyTableEffect(int itemId, ItemObject *itemObj, in
     desc = (ItemEffectDesc *)sItemEffectDescs;
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
-            if (owner->stateBlock->guard.get()->IsActive() == 1 ||
+            if (owner->stateBlock->damage.get()->IsActive() == 1 ||
                 hitGuardFrames > 0) {
                 return 2;
             }
@@ -644,7 +644,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     if (isPrimary == 0) {
         return desc->itemId;
     }
-    if (owner->stateBlock->guard.get()->IsActive() != 1) {
+    if (owner->stateBlock->damage.get()->IsActive() != 1) {
         owner->audio.get()->PlayVoice(5);
         owner->audio.get()->PlaySE(0x55);
         owner->fade.get()->Apply(5, 3.0f);

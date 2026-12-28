@@ -2,9 +2,9 @@
 #define GAME_TYPES_CLDAMAGEACTION_H
 
 /* The abstract base of the car body's damage actions (CarBodyDamage.cpp);
- * C7ItemOwners::active points at the one that runs. */
+ * CarDamageActions::active points at the one that runs. */
 extern "C++" {
-struct C7ItemOwners;
+struct CarDamageActions;
 
 namespace nsCarBodyDamage {
 
@@ -17,7 +17,7 @@ public:
     virtual ~clDamageAction(); /* inline, defined in CarBodyDamage.cpp: a body
                                 * here would put it in this header's .text */
     void SetKartPos(float x, float y, float z);
-    C7ItemOwners *owner;
+    CarDamageActions *owner;
 };
 
 }

@@ -375,8 +375,8 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     }
                     if (sub->child != 0) {
                         sub->child->common.aliased = sub->aliased;
-                        sub->child->kind = 0x4b;
-                        sub->child->sprite.cls = 0x9b;
+                        sub->child->kind = ITEM_NEBANEBA_OIL_HIT;
+                        sub->child->sprite.modelIndex = 0x9b; /* no_model */
                         sub->child->common.active = 1;
                         sub->child->common.owner = sub->owner;
                         sub->child->common.driver = sub->driver;
@@ -462,7 +462,7 @@ void NebanebaOilItem_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        self->sprite.InitNonLoop(0x4c);
+        self->sprite.InitNonLoop(0x4c); /* it_c_07_neba_oil.dat */
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         sub->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(self, 3);

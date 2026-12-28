@@ -113,8 +113,6 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     }
 }
 
-#pragma push
-#pragma exceptions off
 extern "C" {
 #include "game/types/CharEntry.h"
 
@@ -975,7 +973,6 @@ unsigned short wchar_to_card_char(const unsigned short *text) {
 
 void CardName_ReleaseTexture(void) {}
 }
-#pragma pop
 
 extern "C" {
 #include "game/types/operator_new.h"

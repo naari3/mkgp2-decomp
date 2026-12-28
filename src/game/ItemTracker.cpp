@@ -40,10 +40,10 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
         return;
     }
     if (enable != 0) {
-        phase = 0;
+        phase = RACESLOT_PHASE_NONE;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     } else {
-        phase = 3;
+        phase = RACESLOT_PHASE_LOCKED;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
     if (enable != 0) {
@@ -83,16 +83,16 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     switch (self->kind) {
     case ITEM_TERESA:
         self->common.contactSlot =
-            GetRaceContextPtr()->AllocItem(0xE, self, self->common.ownerSlot, self->common.driver);
+            GetRaceContextPtr()->AllocItem(RACESLOT_ID_TERESA, self, self->common.ownerSlot, self->common.driver);
         break;
     default:
         self->common.contactSlot =
-            GetRaceContextPtr()->AllocItem(0xD, self, self->common.ownerSlot, self->common.driver);
+            GetRaceContextPtr()->AllocItem(RACESLOT_ID_TRACKER, self, self->common.ownerSlot, self->common.driver);
         break;
     }
     slot = self->common.contactSlot;
     if (slot != -1) {
-        phase = 0;
+        phase = RACESLOT_PHASE_NONE;
         GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
     self->common.contactState = 1;

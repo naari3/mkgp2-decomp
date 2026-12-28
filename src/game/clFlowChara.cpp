@@ -204,7 +204,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x16af);
     PreloadResource(0x16a8);
     PreloadResource(0x1d55);
-    PreloadResource(0x1d3e);
+    PreloadResource(RES_CHARA_PORTRAIT_MARIO);
     PreloadResource(0x186c);
     PreloadResource(0x16b0);
     PreloadResource(0x16cc);
@@ -335,7 +335,7 @@ clFlowChara::~clFlowChara() {
     owner = 0;
     lightList = 0;
     display = 0;
-    ReleaseResource(0x167F);
+    ReleaseResource(RES_CHARA_NAME);
     ReleaseResource(0x169B);
     ReleaseResource(0x16AC);
     ReleaseResource(0x16AE);
@@ -351,6 +351,11 @@ clFlowChara::~clFlowChara() {
     SpriteSystem_ReleaseResources();
 }
 
+/* Runs the character select: the first frames load the select and kart
+ * models one file a frame, the frames open, the cursor moves over the 13
+ * characters (wrapping) until HandleConfirm picks one, and the other frames
+ * slide out a pair at a time. Returns the next flow (result) once done,
+ * else -1. */
 int clFlowChara::Update() {
     short captions[CHARA_COUNT] = { 7486, 7487, 7488, 7489, 7490, 7491, 7492, 7493, 7494, 7495, 7496, 5785, 5786 };
     RumbleUpdate();

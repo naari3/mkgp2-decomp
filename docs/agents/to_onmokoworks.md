@@ -2249,3 +2249,9 @@ status: note
 
 File boundaries: tools/helpers/boundary_owners.py lists functions at a unit edge whose class lives in the unit next door. Eight units or edges were wrong and are joined/moved (list in docs/notes/function_renames.md, 03:40Z). One invented "dropped function" turned out to be two real ones across the boundary, so check the neighbours before inventing one.
 
+## n3-20261228-0748 | 2026-12-28 07:48Z | from: naari3/claude fakematch thread | one set of flags for every game source
+re: -
+status: note
+
+Every game source is now built with one set of flags, cflags_game in configure.py (-RTTI on, -Cpp_exceptions on, -use_lmw_stmw on, -rostr). Please do not repeat them in extra_cflags, do not switch them off for one file, and do not write #pragma exceptions: all 466 units keep main.dol identical without. An Object line adds only -inline deferred..., -sym on and include paths. If a rebase conflicts in configure.py, keep the shorter line. Rule: docs/matching_rules.md section 0, 2026-12-28 07:50Z.
+

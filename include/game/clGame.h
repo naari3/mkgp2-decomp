@@ -86,7 +86,7 @@ extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
 extern int g_raceRewardItem;
 extern unsigned char g_isCommHost;
-extern int g_itemChoiceMode;
+extern int g_itemChoiceMode; /* 1: three item choices (always, outside the debug menu); else five */
 extern int g_kartStartSlot;
 extern int g_kartVariant;
 extern unsigned char g_lakituStartAnimDone;

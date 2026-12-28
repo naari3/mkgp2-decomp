@@ -75,6 +75,11 @@ static inline unsigned int StreamFrequency(ClStream *s) {
     }
     return frequency;
 }
+/* Once a frame, interrupts off, steps each slot: OPEN reads the stream
+ * header, PREFILL reads ahead until the ring is full (a pair starts only
+ * when both halves are), START sets the mix and activates the stream,
+ * PLAY keeps reading ahead, sends full buffers to ARAM and steps a fade
+ * out, and STOP shuts the stream and closes its file. */
 void ClStream_UpdateAll(void) {
     DVDFileInfo *firstFile;
     ClStream *end;
@@ -125,6 +130,7 @@ void ClStream_UpdateAll(void) {
                 sndStreamADPCMParameter(s->handle, s->info->adpcm);
                 sndStreamARAMUpdate(s->handle, 0, 0x17760, 0, 0);
                 if (!sndStreamActivate(s->handle)) {
+                    /* slot 0 is closed, whichever slot failed */
                     DVDClose(firstFile);
                     g_ClStreams[0].state = CLSTREAM_IDLE;
                 } else s->state = CLSTREAM_PLAY;

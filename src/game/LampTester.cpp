@@ -24,8 +24,5 @@ void clAdjustment::Update() {
     rc.DrawOnce(0);
 }
 
-#pragma push
-#pragma exceptions off
 /* The selected lamp: Update indexes its resource table with it. */
 void clAdjustment::Select(int group) { arg = group; }
-#pragma pop

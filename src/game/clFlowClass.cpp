@@ -1,5 +1,6 @@
 /* clFlowClass (0x801C1F88..0x801C3470): the cc class select step of the
- * game flow (50/100/150 cc, or the extra/mirror pair). Built with deferred
+ * game flow (50/100/150 cc; holding pad bit 0x400 switches a solo game to
+ * time attack, which offers only 100 and 150 cc). Built with deferred
  * inlining, so the definitions follow reverse address order. */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
@@ -38,7 +39,7 @@ clFlowClass::clFlowClass() {
     SetSyncTarget(FLOW_CLASS);
     SpriteSystem_EnsureInit();
     PreloadResource(0x1B13);
-    PreloadResource(0x1B12);
+    PreloadResource(RES_VS_WAIT_BAR);
     PreloadResource(0x1666);
     PreloadResource(0x1ADE);
     PreloadResource(0x1ADF);
@@ -106,7 +107,7 @@ clFlowClass::~clFlowClass() {
     ReleaseResource(0x1ADF);
     ReleaseResource(0x1ADE);
     ReleaseResource(0x1666);
-    ReleaseResource(0x1B12);
+    ReleaseResource(RES_VS_WAIT_BAR);
     ReleaseResource(0x1B13);
     /* fakematch (unrolled): the three class sprites are deleted last
          * to first, one by one.
@@ -122,6 +123,11 @@ clFlowClass::~clFlowClass() {
     }
 }
 
+/* Runs the class select: the three class sprites and the title come in,
+ * the cursor moves until TickConfirm picks a class, the other entries go,
+ * and the pick plays out. In versus the class the host sends (sync slot)
+ * is shown before the flow ends. Returns the next flow (result), or -1
+ * while it runs. */
 int clFlowClass::Update() {
     RumbleUpdate();
     if (this->advance) {

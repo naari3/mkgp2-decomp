@@ -177,6 +177,10 @@ void clCSPartsYNWindow::DrawText(int idx, const char *fmt, float x, float y, flo
                             c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, buf);
 }
 
+/* One frame of the window by mode (YNWindowMode above): the buttons grow in
+ * over 15 frames, the picked one pulses in a 50-frame loop while the player
+ * chooses, and IsReady ends the choice; the picked button then bursts out
+ * along g_ynWindowBurstDirs while the other shrinks away, and both fade. */
 void clCSPartsYNWindow::Update() {
     if (this->mode == YNWIN_DONE) {
         return;

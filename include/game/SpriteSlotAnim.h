@@ -9,7 +9,7 @@ struct clNormal3D;
 
 static inline SpriteAnimEntry *SpriteSlot_GetAnim(SpriteSlot *slot)
 {
-    return &g_itemDescriptorTable[slot->cls].anims[slot->anim];
+    return &g_itemDescriptorTable[slot->modelIndex].anims[slot->anim];
 }
 
 static inline float SpriteSlot_GetFrame(SpriteSlot *slot)
@@ -31,12 +31,12 @@ static inline void SpriteSlot_SetAnimFrame(SpriteSlot *slot, signed char anim, f
         return;
     }
     slot->anim = anim;
-    t = frame + g_itemDescriptorTable[slot->cls].anims[slot->anim].start;
-    if (g_itemDescriptorTable[slot->cls].anims[slot->anim].end < t) {
-        t = g_itemDescriptorTable[slot->cls].anims[slot->anim].end;
+    t = frame + g_itemDescriptorTable[slot->modelIndex].anims[slot->anim].start;
+    if (g_itemDescriptorTable[slot->modelIndex].anims[slot->anim].end < t) {
+        t = g_itemDescriptorTable[slot->modelIndex].anims[slot->anim].end;
     }
     slot->state = 0;
-    slot->frame = t - g_itemDescriptorTable[slot->cls].anims[slot->anim].start;
+    slot->frame = t - g_itemDescriptorTable[slot->modelIndex].anims[slot->anim].start;
     ((struct clNormal3D *)slot->object)->SetAnimLoop(SpriteSlot_GetFrame(slot), 0, 1.0f, 0.0f,
                         0.0f);
     SpriteSlot_ClearField14(slot);

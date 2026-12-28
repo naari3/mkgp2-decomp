@@ -3,6 +3,7 @@
  *   +0x4: remap (hit context) id
  *   +0x8: dest item id
  */
+#include "game/GameIds.h"
 #include "game/ItemClassTable.h"
 
 #include "game/types/ItemAliasEntry.h"
@@ -10,7 +11,8 @@
 
 /* ItemTable_PopulateAliasedSlots (0x800D76E8): copies the class entry of
  * each alias source into item ids 0x9F..0x114, then fills the fixed extra
- * slots 0x109..0x114 from their base items. */
+ * slots 0x109..0x114 from the hit forms (ItemObject_CreateSpecial spawns
+ * 0x10E as an aliased ITEM_HONOO_NO_MOTO_HIT). */
 
 #include "game/types/size_t.h"
 
@@ -32,18 +34,18 @@ void ItemTable_PopulateAliasedSlots() {
             memcpy(&g_itemClassTable[id], &g_itemClassTable[src], sizeof(ItemClassRow));
         }
     }
-    memcpy(&g_itemClassTable[0x109], &g_itemClassTable[0x4F], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x10A], &g_itemClassTable[0x53], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x10B], &g_itemClassTable[0x65], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x10C], &g_itemClassTable[0x4B], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x10D], &g_itemClassTable[0x57], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x10E], &g_itemClassTable[0x45], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x10F], &g_itemClassTable[0x70], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x110], &g_itemClassTable[0x67], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x111], &g_itemClassTable[0x66], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x112], &g_itemClassTable[0x62], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x113], &g_itemClassTable[0x68], sizeof(ItemClassRow));
-    memcpy(&g_itemClassTable[0x114], &g_itemClassTable[0x63], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x109], &g_itemClassTable[ITEM_TATUMAKI_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x10A], &g_itemClassTable[ITEM_HIGH_BEAM_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x10B], &g_itemClassTable[ITEM_ENRAKU_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x10C], &g_itemClassTable[ITEM_NEBANEBA_OIL_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x10D], &g_itemClassTable[ITEM_PAKKUN_FLOWER_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x10E], &g_itemClassTable[ITEM_HONOO_NO_MOTO_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x10F], &g_itemClassTable[ITEM_KILLER_2_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x110], &g_itemClassTable[ITEM_ONARA_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x111], &g_itemClassTable[ITEM_KINOKO_NO_KONA_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x112], &g_itemClassTable[ITEM_RARRY_X_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x113], &g_itemClassTable[ITEM_BIKUURI_BALL_HIT], sizeof(ItemClassRow));
+    memcpy(&g_itemClassTable[0x114], &g_itemClassTable[ITEM_BOMB_EXPLOSION], sizeof(ItemClassRow));
     g_itemClassTable[0x115].category = -1;
 }
 

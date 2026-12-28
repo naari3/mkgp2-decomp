@@ -341,7 +341,11 @@ void clEzNamCam2::TickCountdown() {
      * 12-28: one local for the timer that is assigned elsewhere too (the
      * review branch, the loop's test, the decrement, the end test, a
      * starting value; number, time or id reused): 45 lines each, as the
-     * natural call. */
+     * natural call.
+     * Later 12-28: 1,800 generated forms (a helper per digit, number * 60 and
+     * number * 2 for time and id, for / while / do loops, the holders with
+     * operator-> or get(), helpers for the end test and the review branch):
+     * 40 at best, with `timer == number * 60`. */
     int voiceTime = 0;
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);

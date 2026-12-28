@@ -329,7 +329,7 @@ void ItemObject_Tick_Teresa(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x2B);
+        self->sprite.InitNonLoop(0x2B); /* it_c_00_teresa.dat */
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_Tick_HeldAndHoming(self, sub);

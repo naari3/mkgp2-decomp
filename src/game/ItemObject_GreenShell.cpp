@@ -395,13 +395,13 @@ void ItemObject_Tick_Shell(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            self->sprite.InitNonLoop(0x41);
+            self->sprite.InitNonLoop(0x41); /* it_a_00_green_shell.dat */
             break;
         case ITEM_BLACK_KOURA:
-            self->sprite.InitNonLoop(0x42);
+            self->sprite.InitNonLoop(0x42); /* it_a_03_black_shell.dat */
             break;
         case ITEM_GOLD_KOURA:
-            self->sprite.InitNonLoop(0x43);
+            self->sprite.InitNonLoop(0x43); /* it_a_05_gold_shell.dat */
             break;
         }
         self->hitPriority = 3;

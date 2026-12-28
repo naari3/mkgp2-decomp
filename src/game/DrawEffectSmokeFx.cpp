@@ -94,16 +94,16 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
             if (group->children[i]) {
                 switch (i) {
                 case 0:
-                    group->children[i]->slot.BindResourceEx(0x69, 0);
+                    group->children[i]->slot.BindResourceEx(0x69, 0); /* surpriseball_flash1.dat */
                     break;
                 case 1:
-                    group->children[i]->slot.BindResourceEx(0x6B, 0);
+                    group->children[i]->slot.BindResourceEx(0x6B, 0); /* surpriseball_circle.dat */
                     break;
                 case 2:
-                    group->children[i]->slot.BindResourceEx(0x6A, 0);
+                    group->children[i]->slot.BindResourceEx(0x6A, 0); /* surpriseball_flash2.dat */
                     break;
                 case 3:
-                    group->children[i]->slot.BindResourceEx(0x6C, 0);
+                    group->children[i]->slot.BindResourceEx(0x6C, 0); /* surpriseball_sphere.dat */
                     break;
                 }
                 Vec3_Copy(&group->children[i]->pos, &self->pos);
@@ -139,7 +139,7 @@ void Effect_StarRing_Update(DrawEffect *effect) {
         for (i = 0; i < 3; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
-                group->children[i]->slot.BindResourceEx(0x11, 0);
+                group->children[i]->slot.BindResourceEx(0x11, 0); /* star1.dat */
                 group->children[i]->scale = 0.3f;
                 group->children[i]->slot.SetScaleUniform(group->children[i]->scale);
             }
@@ -181,7 +181,7 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
             effect->Free();
             return;
         }
-        effect->slot.BindResourceEx(0x64, 0);
+        effect->slot.BindResourceEx(0x64, 0); /* wario_gas.dat */
         effect->slot.SetAnimSpeed(0.5f);
         effect->scale = 1.0f;
         effect->slot.SetScaleUniform(effect->scale);
@@ -243,7 +243,7 @@ void Effect_HeartCompound_Update(DrawEffect *effect) {
 void Effect_HeartChild_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
-        effect->slot.BindResourceEx(0x49, 0);
+        effect->slot.BindResourceEx(0x49, 0); /* heart.dat */
         effect->slot.visible = 0;
         ++effect->state;
     case 1:
@@ -344,7 +344,7 @@ void Effect_Heart_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x49, 0);
+        self->slot.BindResourceEx(0x49, 0); /* heart.dat */
         self->slot.alpha = 0.0f;
         self->scale = 1.5f;
         self->state++;
@@ -410,7 +410,7 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
                 set->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
                 p = set->children[i];
                 if (p != 0) {
-                    p->slot.BindResourceEx(0x6D, 0);
+                    p->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
                     Vec3_Copy(&p->pos, &e->pos);
                     p->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
                     p->slot.SetRotationZ(p->rot.z);
@@ -526,7 +526,7 @@ void Effect_Kira2_Tick(DrawEffect *self) {
 
     switch (self->state) {
     case 0:
-        self->slot.BindResourceEx(0x7F, 0);
+        self->slot.BindResourceEx(0x7F, 0); /* eff_kira2.dat */
         self->state++;
         self->step = 0;
     case 1:
@@ -724,9 +724,9 @@ void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
             links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (links->children[i] != 0) {
                 if (i == 0) {
-                    links->children[i]->slot.BindResourceEx(0x55, 0);
+                    links->children[i]->slot.BindResourceEx(0x55, 0); /* kakukaku_smoke.dat */
                 } else {
-                    links->children[i]->slot.BindResourceEx(0x54, 0);
+                    links->children[i]->slot.BindResourceEx(0x54, 0); /* kakukaku_glow.dat */
                 }
                 links->children[i]->slot.visible = 0;
                 if (i == 2) {

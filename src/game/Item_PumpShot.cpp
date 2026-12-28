@@ -217,7 +217,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x99);
+        self->sprite.InitNonLoop(0x99); /* it_w_09_pump_ball.dat */
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;

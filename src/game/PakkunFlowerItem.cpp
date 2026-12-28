@@ -58,7 +58,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
             for (i = 0; i < 0x80; i++) {
                 RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
-                    (slot->type == 0 || (unsigned int)(slot->type - 1) <= 2 || slot->type == 6)) {
+                    (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {
                     float m[4][4];
                     Vec pos;
                     float yaw;
@@ -432,7 +432,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         w->spawned = 1;
-        self->sprite.InitNonLoop(0x55);
+        self->sprite.InitNonLoop(0x55); /* it_m_03_peach_pakun.dat */
         self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
@@ -444,9 +444,9 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
         if (w->hand != 0) {
             w->hand->pakkunFlower.aliased = w->aliased;
             w->hand->common.active = 1;
-            w->hand->kind = 0x57;
+            w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
             w->hand->parent = self;
-            w->hand->sprite.InitNonLoop(0x56);
+            w->hand->sprite.InitNonLoop(0x56); /* it_m_03_peach_pakun.dat */
             w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
             w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
             w->hand->common.ownerSlot = w->owner.slot;

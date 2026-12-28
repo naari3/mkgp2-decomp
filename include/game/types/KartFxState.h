@@ -16,7 +16,7 @@ typedef struct KartFxState KartFxState;
 struct KartFxState {
     /* 0x000 */ KartDriver *kart;
     /* 0x004 */ unsigned char pad_004[0x4];
-    /* 0x008 */ signed char terrain[2];  /* the left and right wheels' terrain types (TornadoEffect: SetTerrainTypes) */
+    /* 0x008 */ signed char terrain[2];  /* enum TerrainType of the left and right wheels (TornadoEffect: SetTerrainTypes) */
     /* 0x00A */ unsigned char pad_00A[0x2];
     /* 0x00C */ Vec prevRoot;   /* kart root position last frame */
     /* 0x018 */ Vec travel;     /* moved since last frame */
@@ -59,10 +59,10 @@ struct KartFxState {
     /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while ITEMFX_HANSYA_SHIELD */
     /* 0x094 */ unsigned char smokeCooldown;
     /* 0x095 */ unsigned char pad_095[0x3];
-    /* 0x098 */ DrawEffect *chain[3][2];
+    /* 0x098 */ DrawEffect *tireMark[3][2];  /* KartFx_TireMarkTick per mark kind (terrain 1, 3, 2) and wheel */
     /* 0x0B0 */ DrawEffect *sideWater;
     /* 0x0B4 */ unsigned char hitCooldown;
-    /* 0x0B5 */ unsigned char mushroomCooldown;
+    /* 0x0B5 */ unsigned char mudCooldown;  /* KartFx_MudTick on TERRAIN_MUD_SPLASH */
     /* 0x0B6 */ unsigned char pad_0B6[0x2];
     /* 0x0B8 */ DrawEffect *grassAhead;
     /* 0x0BC */ unsigned char starCooldown;

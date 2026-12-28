@@ -146,7 +146,6 @@ static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 /* Two steps of Tachometer_RenderDigits as ordinary functions, which it
  * expands; the linker drops their own copies. They stand in front of
  * Tachometer_UpdateDisplaySpeed: the pool starts with their constants. */
-#pragma exceptions on
 /* The number to show: half the display speed, scaled down first unless the unit is raw speed. */
 float Tach_GetDigitSpeed() {
     float half = 0.5f;
@@ -164,11 +163,9 @@ void Tach_PlaceFrame() {
                         427.0f + g_tachometer_offsetY);
     SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
 }
-#pragma exceptions reset
 
 
 /* 0x800AB220 size:0x104 */
-#pragma exceptions on
 /* Written with more than 30 statements, so that Tachometer_Init calls it
  * (docs/thread_tips.md, "the 30 statement rule"). */
 int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
@@ -211,7 +208,6 @@ int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
     }
     return 1;
 }
-#pragma exceptions reset
 
 /* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 
@@ -222,7 +218,6 @@ static inline int Tach_GlyphRes(int glyph) {
     return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
-#pragma exceptions on
 int Tachometer_RenderDigits() {
     int speed;
     int i;
@@ -281,13 +276,11 @@ int Tachometer_Destroy() {
     g_tachometer_isInitialized = 0;
     return 1;
 }
-#pragma exceptions reset
 
 /* Tachometer_Init @ 0x800AB77C (size 0x1DC): C++ island. The three ResCtrl
  * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
  * its destroy-local actions. */
 
-#pragma exceptions on
 extern "C" int Tachometer_Init()
 {
     int i;
@@ -337,4 +330,3 @@ extern "C" int Tachometer_Init()
     }
     return 1;
 }
-#pragma exceptions reset

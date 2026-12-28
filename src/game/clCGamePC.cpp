@@ -66,8 +66,6 @@
 #include "game/RaceGameSetup.h"
 extern "C" {
 
-/* clCGamePC: Render/Update/UpdateObstacles/Destroy native; Init retains its original asm. */
-
 float g_biribiriGlowYOffset = -20.0f;
 
 struct BiribiriObstacleDesc {

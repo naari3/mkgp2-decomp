@@ -127,7 +127,6 @@ struct RankVec2 {
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
 /* rank board layout per kart count (13) and slot (6) */
-/* only the asm functions read these for now */
 extern "C" const RankVec2 sRankPortraitPos[13][6] = {
     {{320.0f, 92.0f}, {208.0f, 116.0f}, {423.0f, 132.0f}, {64.0f, 181.0f}, {508.0f, 180.0f}, {590.0f, 196.0f}},
     {{320.0f, 84.0f}, {208.0f, 116.0f}, {423.0f, 132.0f}, {64.0f, 173.0f}, {508.0f, 172.0f}, {590.0f, 196.0f}},

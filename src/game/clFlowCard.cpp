@@ -460,6 +460,11 @@ clFlowCard::~clFlowCard() {
     }
 }
 
+/* Runs the current piece and starts the next when it is done. After the
+ * read: done at once with the card reader off or missing, or in versus;
+ * else a GP 1 card is rewritten, a used-up card renewed, a card in the
+ * reader shown (clFlowCardCheck), and with no card one can be bought
+ * (and named, if it is new). Returns FLOW_CLASS once done, else -1. */
 int clFlowCard::Update() {
     sprites->Advance();
     RumbleUpdate();

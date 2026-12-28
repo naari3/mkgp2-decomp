@@ -19,7 +19,7 @@ void HonooNoMotoFlame_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.cls = 0x9B;
+        self->sprite.modelIndex = 0x9B; /* no_model */
         w->u14.t = 0.0f;
         w->timers[0] = 1800;
         w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_FlameTip_Init);

@@ -35,7 +35,7 @@ struct TornadoEffect {
     float tireRate;
     unsigned char suppressTireEffect;
     float pendingTireStrength;
-    int leftTerrainType;
+    int leftTerrainType;   /* enum TerrainType */
     int rightTerrainType;
     unsigned char flagD0, flagD1, warpTransit;  /* flagD0 / D1: cleared at init, never read */
     int scaleMode;
@@ -89,7 +89,7 @@ struct TornadoEffect {
     void SetFullTireStrength(unsigned char on);
     void SetTargetLean(float v);
     void ResumeTireEffect(float v);
-    void SetTerrainTypes(unsigned int a, unsigned int b);
+    void SetTerrainTypes(unsigned int leftFlags, unsigned int rightFlags);  /* TerrainFlag words */
     void SetWarpTransit(unsigned char on);
     void StartWarpTransit();
     void Tick(int display);

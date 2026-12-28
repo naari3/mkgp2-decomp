@@ -490,11 +490,11 @@ public:
     }
 };
 
-/* fakematch (assumed function): a scene the linker dropped whole. Only its
- * name is left in .rodata, between clHidaka_base's and clHidaka_test13's, which
- * is where a class defined behind clHidaka_test13 writes it. The members are
- * the ones every scene has; nothing is known of their bodies.
- * natural: the same class with its real functions. */
+/* ASSUMED: a scene the linker dropped whole. Its name is all that is left, in
+ * .rodata between clHidaka_base's and clHidaka_test13's, which is where a class
+ * defined behind clHidaka_test13 writes it (docs/matching_rules.md, 2026-12-27
+ * 20:10Z: class names with no class in the binary). It has the virtuals every
+ * scene has; their bodies are not known and left empty. */
 class clHidaka_test99 : public clHidaka_base {
 public:
     virtual unsigned char Update();

@@ -10,7 +10,9 @@
  * Names from the callers: StartRace when Lakitu's countdown releases the
  * karts, OnLap / OnFinalLap at a lap change, OnFinish(first place) at the
  * goal, SetReverseWarning from Lakitu's reverse-driving flag (SE 0x47).
- * Commands 6, 7 and 8 (item states and SE 0xBF) are not understood yet. */
+ * Commands 6 to 8 start and stop the looping SEs 0xA8 (the speaker item),
+ * 0xCA (the power-up items) and 0xBF, which SoundMgr_PlaySE_Positional and
+ * SoundMgr_StopSE_OrSpecial route here as a count. */
 #include "game/types/RaceSound.h"
 #include "dolphin/mtx.h"
 #include "game/GameIds.h"
@@ -392,6 +394,11 @@ static inline void KartPosition(KartDriver *k, Vec *p) {
     p->y = k->GetKartRootMtx()[1][3];
     p->z = k->GetKartRootMtx()[2][3];
 }
+/* Each frame: the engine sound (SE 0x40000050, its pitch from the speed) and
+ * the skid sound (0x40000051, while the kart moves off its heading) of the
+ * kart nearest this cabinet's player, placed at that kart; the fades of the
+ * three item loops, with the BGM ducked under them; then the BGM request
+ * Command left in mode / phase. The first call only records the karts. */
 void RaceSound::Update() {
     if (g_weatherFirstUpdatePending) {
         int i;

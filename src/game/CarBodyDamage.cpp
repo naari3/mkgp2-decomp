@@ -1,6 +1,6 @@
 /* nsCarBodyDamage: the car body's five damage actions (impact, tornado lift,
  * explosion tumble, slip, tractor-beam spin) under their abstract base
- * clDamageAction, and C7ItemOwners, the per-car owner that creates them.
+ * clDamageAction, and CarDamageActions, the per-car owner that creates them.
  * One original TU, 0x80052F20..0x80056150, merged from 21 units
  * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
  *
@@ -10,29 +10,28 @@
  * at its destructor (the key function), the base, whose destructor is
  * inline, when ~clDamage first names its table, and the queue is emitted
  * last in, first out. The out-of-line ~clDamageAction follows the
- * C7ItemOwners constructor, whose exception table is its first user.
+ * CarDamageActions constructor, whose exception table is its first user.
  * clTornadoDamage::Work, clFlyDamage::Snap and clTractorBeamDamage::Work are
  * inline and read in that order (the order of their initialiser images at
  * .rodata 0x802EDB20); the two Work copies come out behind their Tick.
  * The arming helpers that set a damage action up from outside (BossGrab,
- * the TryArm functions, TornadoLift as C7ItemOwners members;
+ * the TryArm* functions, TornadoLift as CarDamageActions members;
  * ExplosionTumble_Init and ItemEffectImpact_TryArmInit as free functions)
  * take the action objects directly.
  *
- * -sym on: the four weak C7Owner destructors are the .text of
- * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions. */
+ * -sym on: the four weak DamageOwner destructors are the .text of
+ * game/DamageOwner.h, so they land behind the Tick functions. */
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/Quatc.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
-#include "game/C7ItemOwnersPrivate.h"
+#include "game/DamageOwner.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
-#include "game/C7ItemCtorPrivate.h"
 #include "game/Matrix44Inline.h"
 #include "game/types/Vec3c.h"
-#include "game/types/C7ItemOwners.h"
+#include "game/types/CarDamageActions.h"
 #include "game/types/clDamageAction.h"
 
 #include "game/StrPcbDevice.h"
@@ -51,7 +50,7 @@ inline clDamageAction::~clDamageAction() {}
 /* Spin (tractor beam). */
 class clTractorBeamDamage : public clDamageAction {
 public:
-    clTractorBeamDamage(C7ItemOwners *o) { owner = o; item = 0; Init(); }
+    clTractorBeamDamage(CarDamageActions *o) { owner = o; item = 0; Init(); }
     virtual ~clTractorBeamDamage();
     virtual void Init();
     virtual bool Tick();
@@ -68,7 +67,7 @@ public:
 /* Damp (slip). */
 class clSlipDamage : public clDamageAction {
 public:
-    clSlipDamage(C7ItemOwners *o) { owner = o; Init(); }
+    clSlipDamage(CarDamageActions *o) { owner = o; Init(); }
     virtual ~clSlipDamage();
     virtual void Init();
     virtual bool Tick();
@@ -81,7 +80,7 @@ public:
 /* Jump (explosion tumble). */
 class clFlyDamage : public clDamageAction {
 public:
-    clFlyDamage(C7ItemOwners *o) { owner = o; Init(); }
+    clFlyDamage(CarDamageActions *o) { owner = o; Init(); }
     virtual ~clFlyDamage();
     virtual void Init();
     virtual bool Tick();
@@ -97,7 +96,7 @@ public:
 /* Quake (tornado lift). */
 class clTornadoDamage : public clDamageAction {
 public:
-    clTornadoDamage(C7ItemOwners *o) { owner = o; Init(); }
+    clTornadoDamage(CarDamageActions *o) { owner = o; Init(); }
     virtual ~clTornadoDamage();
     virtual void Init();
     virtual bool Tick();
@@ -113,7 +112,7 @@ public:
 /* Impact. */
 class clDamage : public clDamageAction {
 public:
-    clDamage(C7ItemOwners *o) { owner = o; Init(); }
+    clDamage(CarDamageActions *o) { owner = o; Init(); }
     virtual ~clDamage();
     virtual void Init();
     virtual bool Tick();
@@ -217,7 +216,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
 
 /* 0x80052F20..0x80052FB0 (was ItemStateGuard.cpp): the item state's hold on
  * the running damage action, dropped once its Tick reports it over. */
-unsigned char C7ItemOwners::PruneIfDeadAndReport() {
+unsigned char CarDamageActions::PruneIfDeadAndReport() {
     if (this->active == 0) {
         return 0;
     }
@@ -230,7 +229,7 @@ unsigned char C7ItemOwners::PruneIfDeadAndReport() {
 }
 
 /* No exception table entry in the binary for this one. */
-unsigned char C7ItemOwners::IsActive() {
+unsigned char CarDamageActions::IsActive() {
     return this->active != 0;
 }
 
@@ -242,12 +241,12 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
 
 /* Boss grab item effect: copies the pose into the grab state. */
 
-int C7ItemOwners::BossGrab(const Matrix44 *pose, const ItemObject *item, int duration) {
+int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int duration) {
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->spin.p;
-    nsCarBodyDamage::clTractorBeamDamage *spin = this->spin.p;
+    this->active = this->tractorBeam.p;
+    nsCarBodyDamage::clTractorBeamDamage *spin = this->tractorBeam.p;
     spin->Init();
     spin->count = 0;
     spin->t = 0.0f;
@@ -308,12 +307,12 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
-int C7ItemOwners::TryArm(Vec3c *position, Vec3c *velocity, Matrix44 *pose) {
+int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose) {
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->jump.p;
-    ExplosionTumble_Init(this->jump.p, position, velocity, pose);
+    this->active = this->fly.p;
+    ExplosionTumble_Init(this->fly.p, position, velocity, pose);
     return 1;
 }
 
@@ -501,21 +500,21 @@ void nsCarBodyDamage::clFlyDamage::Init() {
     owner->kart->SetMaxFallSpeed(35.0f);
 }
 
-/* C7ItemOwners::TornadoLift @ 0x80053AE0: arm the tornado lift effect from a
+/* CarDamageActions::TornadoLift @ 0x80053AE0: arm the tornado lift effect from a
  * pose matrix, seeding both the start and current matrices.
  *
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]
  * in registers across both matrix copies as in the target. */
 
-int C7ItemOwners::TornadoLift(const Matrix44 *pose) {
+int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     nsCarBodyDamage::clTornadoDamage *st;
     int i;
 
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->quake.p;
-    st = this->quake.p;
+    this->active = this->tornado.p;
+    st = this->tornado.p;
     st->Init();
     st->count = 0;
     st->axis.x = 0.0f;
@@ -574,12 +573,12 @@ void nsCarBodyDamage::clTornadoDamage::Init() {
 
 /* Built with GC/2.6 (constant load scheduling). */
 
-int C7ItemOwners::TryArmDamp(const Vec3c *velocity, int timer, float value, float step) {
+int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, float step) {
     if (this->active != 0) {
         return 0;
     }
-    this->active = this->damp.p;
-    nsCarBodyDamage::clSlipDamage *slip = this->damp.p;
+    this->active = this->slip.p;
+    nsCarBodyDamage::clSlipDamage *slip = this->slip.p;
     slip->Init();
     slip->vel = *velocity;
     slip->vel.x *= 60.0f;
@@ -602,7 +601,7 @@ void nsCarBodyDamage::clSlipDamage::Init() {
 
 
 /* 0x80053E8C: arm the impact action if none is running. */
-int C7ItemOwners::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
+int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
     if (this->active != 0) {
         return 0;
     }
@@ -758,7 +757,7 @@ void nsCarBodyDamage::clDamage::Init() {
 }
 
 /* 0x80054660 */
-C7ItemOwners::~C7ItemOwners() {}
+CarDamageActions::~CarDamageActions() {}
 
 /* 0x800547D8 */
 nsCarBodyDamage::clDamage::~clDamage() {}
@@ -776,10 +775,10 @@ nsCarBodyDamage::clSlipDamage::~clSlipDamage() {}
 nsCarBodyDamage::clTractorBeamDamage::~clTractorBeamDamage() {}
 
 /* 0x800549A4 */
-C7ItemOwners::C7ItemOwners(clCarObject *car) :
-    kart(car), impact(new nsCarBodyDamage::clDamage(this)), quake(new nsCarBodyDamage::clTornadoDamage(this)),
-    jump(new nsCarBodyDamage::clFlyDamage(this)), damp(new nsCarBodyDamage::clSlipDamage(this)),
-    spin(new nsCarBodyDamage::clTractorBeamDamage(this)) {
+CarDamageActions::CarDamageActions(clCarObject *car) :
+    kart(car), impact(new nsCarBodyDamage::clDamage(this)), tornado(new nsCarBodyDamage::clTornadoDamage(this)),
+    fly(new nsCarBodyDamage::clFlyDamage(this)), slip(new nsCarBodyDamage::clSlipDamage(this)),
+    tractorBeam(new nsCarBodyDamage::clTractorBeamDamage(this)) {
     active = 0;
 }
 
@@ -872,8 +871,8 @@ bool nsCarBodyDamage::clDamage::Tick() {
     return true;
 }
 
-/* 0x80055F10..0x80056150: the weak C7Owner<T> destructors of the damage,
+/* 0x80055F10..0x80056150: the weak DamageOwner<T> destructors of the damage,
  * slip, fly and tornado owners come here, behind the Tick functions: the
- * compiler generates them after the C7ItemOwners constructor (where their
+ * compiler generates them after the CarDamageActions constructor (where their
  * extab entries are), and -sym on puts their text in the header's .text
  * section, after this file's. */

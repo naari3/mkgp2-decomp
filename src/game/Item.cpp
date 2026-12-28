@@ -63,7 +63,7 @@ static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owne
     index = 0;
     for (; index < 128; index++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(index);
-        if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+        if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
             driver = slot->ownerKart;
             if (owner == 0 || owner != driver) {
                 float distance;
@@ -1110,7 +1110,7 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
         if (slot == 0) {
             continue;
         }
-        if ((unsigned int)slot->type <= 3 || slot->type == 6) {
+        if ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART) {
             driver = slot->ownerKart;
             if (excluded != 0 && excluded == driver) {
                 continue;
@@ -1142,7 +1142,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     if (item == 0) {
         return;
     }
-    radius = item->scale * g_itemDescriptorTable[item->sprite.cls].radius;
+    radius = item->scale * g_itemDescriptorTable[item->sprite.modelIndex].radius;
     radius = 5.0f + radius;
     for (i = 0; i < 128; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
@@ -1150,7 +1150,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
         if (slot == 0) {
             continue;
         }
-        if ((unsigned int)slot->type <= 3 || slot->type == 6) {
+        if ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART) {
             driver = slot->ownerKart;
             if (excluded != 0 && excluded == driver) {
                 continue;
@@ -1519,7 +1519,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
     if (e != 0) {
-        e->sprite.InitNonLoop(0x9C);
+        e->sprite.InitNonLoop(0x9C); /* item_set_pa.dat */
         e->sprite.flags = 4;
         e->sprite.SetMatrixSourceEnabled_WithReseed(1);
         if (e->variant == 0) {
@@ -1546,7 +1546,7 @@ float yaw, float cone, float radius)
     int i;
     for (i = 0; i < 0x80; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
-        if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+        if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
             struct KartDriver *driver = slot->ownerKart;
             float angle;
             float dist;
@@ -1793,18 +1793,18 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);
-        target->RecordItemHit(self->kind, self->sprite.cls);
+        target->RecordItemHit(self->kind, self->sprite.modelIndex);
     }
     if (pos == 0) {
         Mtx44_GetTranslation_RowMajor(&kp, target->GetKartRootMtx());
-        if (g_itemDescriptorTable[self->sprite.cls].hasJoint) {
-            if (!JointByName_GetWorldPosition(&jp, &self->sprite, g_itemDescriptorTable[self->sprite.cls].joint)) {
+        if (g_itemDescriptorTable[self->sprite.modelIndex].hasJoint) {
+            if (!JointByName_GetWorldPosition(&jp, &self->sprite, g_itemDescriptorTable[self->sprite.modelIndex].joint)) {
                 Vec3_Copy(&jp, &self->position);
             }
         } else {
             Vec3_Copy(&jp, &self->position);
         }
-        r = self->scale * g_itemDescriptorTable[self->sprite.cls].radius;
+        r = self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius;
         if (r < 0.0f) {
             r = 1.0f;
         }
@@ -1886,14 +1886,14 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
     e = 0;
     switch (g_itemClassTable[self->kind].effect) {
-    case 2:
-        e = DrawEffect_SpawnByType(2);
+    case DRAWFX_HIT_FLASH_GREEN:
+        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_GREEN);
         break;
-    case 3:
-        e = DrawEffect_SpawnByType(3);
+    case DRAWFX_HIT_FLASH_RED:
+        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_RED);
         break;
-    case 4:
-        e = DrawEffect_SpawnByType(4);
+    case DRAWFX_HIT_FLASH_BIO:
+        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_BIO);
         break;
     }
     if (e != 0) {
@@ -2030,12 +2030,12 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     if (slot == -1) {
         return 0;
     }
-    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.cls].radius);
+    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius);
     if (r < 1.0f) {
         r = 1.0f;
     }
     GetRaceContextPtr()->GetIfAlive(slot)->scale = r;
-    if (GetRaceContextPtr()->GetIfAlive(w->contactSlot)->phase == 3) {
+    if (GetRaceContextPtr()->GetIfAlive(w->contactSlot)->phase == RACESLOT_PHASE_LOCKED) {
         if (w->contactState == 1) {
             return 1;
         }

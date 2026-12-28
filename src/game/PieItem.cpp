@@ -466,7 +466,7 @@ void PieItem_Tick(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x51);
+        item->sprite.InitNonLoop(0x51); /* it_b_02_pie.dat */
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
         PieItem_FlightAndLockOnTick(item, context);

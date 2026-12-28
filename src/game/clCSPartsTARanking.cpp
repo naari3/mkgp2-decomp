@@ -178,6 +178,12 @@ extern "C++" void clCSPartsTARanking::AdjustColumns()
     }
 }
 
+/* Builds the board once: for each of the ten records its place
+ * (0x1CDE + row), character icon, five name glyphs, title (22 glyphs,
+ * blank when card play is off) and time digits (0x1CE8 + digit), 36 apart
+ * from y 90 and starting off screen to the right; then the course banner,
+ * the highlight bar on the newest record (0x1CF4), the button sprite and
+ * the "skip" caption, and places the reverse mark. */
 void clCSPartsTARanking::Show() {
     float time;
     TaEntry *entry;
@@ -263,7 +269,7 @@ void clCSPartsTARanking::Show() {
     item->tracks[0].Set(0.0f, 1.0f, 0.1f);
     this->vec.push_back(item);
 
-    item = new PanelIcon(345.0f, 450.0f, 0x1872, 7, 0x2d);
+    item = new PanelIcon(345.0f, 450.0f, RES_JOU_CAPTION_SKIP, 7, 0x2d);
     item->tracks[0].Set(0.0f, 1.0f, 0.1f);
     this->vec.push_back(item);
 

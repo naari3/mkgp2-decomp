@@ -640,7 +640,7 @@ extern "C" {
 
 extern ItemList g_aiItemLists[];
 
-/* this TU owns .data 0x8049D030..0x804E21B0 (generated from the dtk asm) */
+/* this TU owns .data 0x8049D030..0x804E21B0 */
 KartTuningEntry g_kartTuningTable[1536] = {
 {0.6f, 0.8f, 20.0f, 50.0f, {10.0f, 10.0f, 0.0f, 30.0f, -5.0f, 0.0f, 180.0f}, 0, 0.0f, {0, 0, 0, 0, 0, 0, 0}, 0, {0, 0}},
 {0.5f, 0.8f, 80.0f, 50.0f, {10.0f, 10.0f, 0.0f, 30.0f, -5.0f, 0.0f, 180.0f}, 1, 0.0f, {0, 0, 0, 0, 0, 0, 0}, 0, {0, 0}},

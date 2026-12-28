@@ -346,7 +346,7 @@ void DrawEffect_ShellHit_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x1B, 0);
+        self->slot.BindResourceEx(0x1B, 0); /* koura_hit.dat */
         switch (self->work.flags[0]) {
         case 1:
             self->work.flash.size = 1.5f;
@@ -387,14 +387,14 @@ void DrawEffect_MudOrWaterTier_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->work.flags[1] == 4) {
             if (Rand_RangeIntMax(16) % 2) {
-                self->slot.BindResourceEx(0x84, 0);
+                self->slot.BindResourceEx(0x84, 0); /* eff_tip_water1.dat */
             } else {
-                self->slot.BindResourceEx(0x85, 0);
+                self->slot.BindResourceEx(0x85, 0); /* eff_tip_water2.dat */
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(0x14, 0);
+            self->slot.BindResourceEx(0x14, 0); /* doro_s.dat */
         } else {
-            self->slot.BindResourceEx(0x13, 0);
+            self->slot.BindResourceEx(0x13, 0); /* doro_l.dat */
         }
         if ((int)(unsigned char)self->work.flags[1] == 4) {
             self->slot.alpha = 1.0f;
@@ -524,7 +524,7 @@ void DrawEffect_KartSmokeRing_Update(DrawEffect *self) {
             self->Free();
             return;
         }
-        self->slot.BindResourceEx(0x6D, 0);
+        self->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
         switch (self->work.flags[0]) {
         case 1:
             Vec3_Copy(&self->slot.color, &g_groundTint1);
@@ -579,14 +579,14 @@ void DrawEffect_MudOrWater_Update(DrawEffect *self) {
         }
         if ((int)(unsigned char)self->work.flags[0] == 4) {
             if (Rand_RangeIntMax(15) < 10) {
-                self->slot.BindResourceEx(0x84, 0);
+                self->slot.BindResourceEx(0x84, 0); /* eff_tip_water1.dat */
             } else {
-                self->slot.BindResourceEx(0x85, 0);
+                self->slot.BindResourceEx(0x85, 0); /* eff_tip_water2.dat */
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            self->slot.BindResourceEx(0x14, 0);
+            self->slot.BindResourceEx(0x14, 0); /* doro_s.dat */
         } else {
-            self->slot.BindResourceEx(0x13, 0);
+            self->slot.BindResourceEx(0x13, 0); /* doro_l.dat */
         }
         self->slot.visible = 1;
         if ((int)(unsigned char)self->work.flags[0] == 4) {

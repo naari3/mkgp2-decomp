@@ -4,6 +4,7 @@
 #include "game/BootDispatcher.h"
 #include "game/StrPcbDevice.h"
 #include "game/Terrain_FlagsToTypeId.h"
+#include "game/TerrainFlags.h"
 #include "game/ItemAlias.h"
 #include "game/types/operator_new.h"
 
@@ -18,7 +19,7 @@
 
 /* Surface sound of a ground type; the list ends with ground 0. */
 typedef struct SurfaceSE {
-    unsigned int ground;
+    unsigned int ground;  /* TerrainFlag */
     int se;
 } SurfaceSE;
 
@@ -43,9 +44,9 @@ const int kCharVoiceSeBase[CHARA_COUNT] = {
 const int kUnvoicedItems[6] = { 0x52, 0x53, 0xA7, 0x10A, 0x2A, 0xFB };
 
 const SurfaceSE kSurfaceSeTable[13] = {
-    { 4, 126 }, { 2048, 119 }, { 8, 118 }, { 64, 118 },
-    { 128, 118 }, { 16, 124 }, { 1, 115 }, { 2, 115 },
-    { 32, 116 }, { 512, 122 }, { 256, 121 }, { 1024, 127 },
+    { TERRAINF_WOODROAD, 126 }, { TERRAINF_ISIDATAMI, 119 }, { TERRAINF_WATER, 118 }, { TERRAINF_WATER_SPLASH, 118 },
+    { TERRAINF_MUD_SPLASH, 118 }, { TERRAINF_SAND, 124 }, { TERRAINF_ROAD, 115 }, { TERRAINF_RUNOFF, 115 },
+    { TERRAINF_MUD, 116 }, { TERRAINF_KANAAMI2, 122 }, { TERRAINF_KANAAMI1, 121 }, { TERRAINF_GRASS, 127 },
     { 0, -1 }
 };
 

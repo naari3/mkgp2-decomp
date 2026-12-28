@@ -220,7 +220,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x82);
+        self->sprite.InitNonLoop(0x82); /* it_u_03_coin.dat */
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

@@ -5,7 +5,7 @@
  * target (KartDriver::homingMarker), and the effect handles it is built
  * from (EffectHandle, game/types/EffectHandle.h). */
 
-struct SharedRef;
+struct HomingReticle;
 
 #include "game/types/HomingMarker.h"
 

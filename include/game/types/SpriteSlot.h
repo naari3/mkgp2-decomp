@@ -22,7 +22,7 @@ struct SpriteSlot {
     /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitLoop, 1 = SpriteSlot::InitNonLoop */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct clNormal3D *object;  /* the model */
-    /* 0x008 */ unsigned char cls;
+    /* 0x008 */ unsigned char modelIndex;  /* row of g_itemDescriptorTable */
     /* 0x009 */ signed char anim;
     /* 0x00A */ signed char state;  /* SpriteAnimState */
     /* 0x00B */ unsigned char pad_00B[0x1];

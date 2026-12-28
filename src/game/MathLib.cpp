@@ -1,7 +1,7 @@
 #include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
-#include "game/C7Mtx44Inline.h"
+#include "game/MathLibMtx44Inline.h"
 
 /* The unit is built `-inline deferred`, which generates the functions last
  * definition first: the file starts with the leaf operations (Rand_*,
@@ -48,7 +48,7 @@ static inline float Angle_Abs(float a) {
 
 /* The three rotation matrices. The sines and cosines go in this order. */
 
-static inline void C7_FillX(float rotation[4][4], float angle) {
+static inline void MathLib_FillX(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -59,7 +59,7 @@ static inline void C7_FillX(float rotation[4][4], float angle) {
     rotation[2][2] = cosine;
 }
 
-static inline void C7_FillY(float rotation[4][4], float angle) {
+static inline void MathLib_FillY(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -70,7 +70,7 @@ static inline void C7_FillY(float rotation[4][4], float angle) {
     rotation[0][0] = cosine;
 }
 
-static inline void C7_FillZ(float rotation[4][4], float angle) {
+static inline void MathLib_FillZ(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -219,9 +219,7 @@ void Vec2_RotateY(Vec *out, const Vec *in, float angle) {
  *
  * Rotate a Vec about one axis using the 16-bit binary-angle LUT helpers
  * (LUTTrig_SinRad / LUTTrig_CosRad, LUT_Trig.cpp). Each fn rotates the two
- * off-axis components and passes the on-axis component through. Each has
- * an extab/extabindex entry (compiled with -Cpp_exceptions on, CW
- * auto-emit, same as Vec3_Scale).
+ * off-axis components and passes the on-axis component through.
  *
  * Load-bearing idioms for the fp scratch register assignment
  * (target: passthrough=f0, t=b*c temp=f2, b=f3, a=f4, fmadds result=f1):
@@ -375,21 +373,21 @@ void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right) {
 void Matrix4_PreMultiplyRotX(float angle, Mtx44 destination, Mtx44 source) {
     Mtx44 rotation;
 
-    C7_FillX(rotation, angle);
+    MathLib_FillX(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
 void Matrix4_PreMultiplyRotY(float angle, Mtx44 destination, Mtx44 source) {
     Mtx44 rotation;
 
-    C7_FillY(rotation, angle);
+    MathLib_FillY(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
 void Matrix4_PreMultiplyRotZ(float angle, Mtx44 destination, Mtx44 source) {
     Mtx44 rotation;
 
-    C7_FillZ(rotation, angle);
+    MathLib_FillZ(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
@@ -584,11 +582,11 @@ float Mtx44_GetZAxisScale(float src[4][4]) {
     v.y = m[3][1];
     v.z = m[3][2];
     PSVECScale(&v, &v, -1.0f);
-    C7_Mtx44Translate(m, m, v);
+    MathLib_Mtx44Translate(m, m, v);
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 1.0f;
-    C7_Mtx44Xform(&v, m, v);
+    MathLib_Mtx44Xform(&v, m, v);
     return PSVECMag(&v);
 }
 

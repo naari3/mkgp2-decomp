@@ -924,7 +924,8 @@ typedef struct RaceEntry {
     unsigned char silent; /* 0x01 */
     unsigned char unused02[0x2]; /* cleared with the entry, never read */
     int lastItem; /* 0x04: the item the kart used last (RaceVoice_OnItemUse), -1 none */
-    int itemClass; /* 0x08: the class of the item last used: 1 thrown, 2 pie, 3 other */
+    int itemClass; /* 0x08: the class of the item last used: 1 thrown, 2 pie or dropped, 3 a swung
+                    * item (hammers, the pan, the stick, the punch ...), 5 anything else */
     int state; /* 0x0C: enum RaceVoiceEvent, the kart's last item event */
     struct KartDriver *driver; /* 0x10 */
     unsigned char pad14[0x14];
@@ -1018,10 +1019,11 @@ extern unsigned char g_voiceLeaderGoalCalled;
 extern unsigned char g_voiceBoostCallPlayed;
 extern signed char g_coinStreakCount;
 
-/* The kart whose item call is waiting to be spoken, and how urgent it is
- * (-1 for none; RaceVoice_SetSpeaker replaces a less urgent one). */
+/* The kart a dimension bomb is stuck to (JigenBakudanItem) and the frames
+ * left on the bomb's timer, -1 for none; RaceVoice_SetSpeaker keeps the
+ * bomb that goes off first. RaceVoice_TickCountdownCall announces it. */
 typedef struct VoiceSpeaker {
-    int priority;
+    int bombTimer;
     KartDriver *kart;
     unsigned char shielded; /* the hit was blocked, deflected or held: no follow-up line */
     unsigned char pad09[7];
@@ -1170,10 +1172,10 @@ void RaceVoice_TickFirstLapCall(void);
 void RaceVoice_TickOpeningCall(void);
 unsigned char VoiceEvent_PushRace(void);
 unsigned char RaceVoice_CheckGoalTrigger(void);
-void RaceVoice_PushCourseIntro(void);
-void VoiceIntro_PushForRaceMode(void);
+void RaceVoice_PushVsCourseIntro(void);
+void RaceVoice_PushGpCourseIntro(void);
 void VoiceIntro_PushRaceStart(void);
-short Voice_LookupCharacterLine(int course, int kart, short variant);
+short Voice_LookupCharacterLine(int character, int player, short variant);
 float VoiceQueue_GetRemainingSeconds(void);
 int VoiceQueue_PushSimple(short id, short priority);
 unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush);
@@ -1415,6 +1417,8 @@ static inline unsigned char TickGoalCheck(void) {
     return 1;
 }
 
+/* Resets the queue and the call state for a new race. Returns 1, or 0 when
+ * it already ran. */
 int VoiceSystem_Init(void) {
     OSTime now;
     int cup;
@@ -1455,7 +1459,7 @@ int VoiceSystem_Init(void) {
     g_currentRaceEventPlayer = -1;
     g_vsHostVoiceId = -1;
     g_voiceStreamVolume = g_playerData.live ? 255 : 0;
-    g_voiceSpeaker.priority = -1;
+    g_voiceSpeaker.bombTimer = -1;
     g_itemCallAttackerDistance = 0;
     g_itemCallVoiceLength = 0.0f;
     g_voiceTickTime = now;
@@ -1724,7 +1728,7 @@ int Race_PerFrameTickAndAudio(void) {
             }
         }
     }
-    g_voiceSpeaker.priority = -1;
+    g_voiceSpeaker.bombTimer = -1;
     g_voiceSpeaker.kart = 0;
     g_voiceSpeaker.shielded = 0;
     {
@@ -2760,18 +2764,18 @@ int RaceVoice_MarkAnnounced(KartDriver *kart) {
     return 1;
 }
 
-int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char shielded) {
+int RaceVoice_SetSpeaker(KartDriver *kart, int bombTimer, unsigned char shielded) {
     if (!g_voiceSystemInitDone) {
         return 0;
     }
     if (kart == 0) {
         return 0;
     }
-    if (g_voiceSpeaker.priority != -1 && g_voiceSpeaker.priority < priority) {
+    if (g_voiceSpeaker.bombTimer != -1 && g_voiceSpeaker.bombTimer < bombTimer) {
         return 0;
     }
     g_voiceSpeaker.kart = kart;
-    g_voiceSpeaker.priority = priority;
+    g_voiceSpeaker.bombTimer = bombTimer;
     g_voiceSpeaker.shielded = shielded;
     return 1;
 }
@@ -2862,8 +2866,11 @@ float VoiceQueue_GetRemainingSeconds(void) {
     return total;
 }
 
-/* Per-course voice lookup, with per-kart overrides in comm mode. */
-short Voice_LookupCharacterLine(int course, int kart, short variant) {
+/* The announcer's line naming a character (0-12): variant 0 the race start
+ * line, 1 the name, 2 the goal line. In versus, players 0-3 (RaceEntry::id)
+ * take the line from their own row of the *ModeVoices table; anything else
+ * uses the plain table. 0x43 for a character out of range. */
+short Voice_LookupCharacterLine(int character, int player, short variant) {
     short result = 0x43;
     short *base;
     short *perKart;
@@ -2878,15 +2885,15 @@ short Voice_LookupCharacterLine(int course, int kart, short variant) {
         base = g_charGoalVoices;
         perKart = g_charGoalModeVoices;
     }
-    if (course > -1 && course < 13) {
+    if (character > -1 && character < 13) {
         if (g_gameMode == GAMEMODE_VS) {
-            if (kart >= 0 && kart <= 3) {
-                result = perKart[kart * 13 + course];
+            if (player >= 0 && player <= 3) {
+                result = perKart[player * 13 + character];
             } else {
-                result = base[course];
+                result = base[character];
             }
         } else {
-            result = base[course];
+            result = base[character];
         }
     }
     return result;
@@ -2905,14 +2912,16 @@ void VoiceIntro_PushRaceStart(void) {
     VoiceQueue_Push(VOICE_MUON_08, -1, 0, 0);
     VoiceQueue_Push(longRound + (cup - 1) * 2, -1, 0, 1);
     if (g_gameMode == GAMEMODE_GP) {
-        VoiceIntro_PushForRaceMode();
+        RaceVoice_PushGpCourseIntro();
     }
     if (g_gameMode == GAMEMODE_VS) {
-        RaceVoice_PushCourseIntro();
+        RaceVoice_PushVsCourseIntro();
     }
 }
 
-void VoiceIntro_PushForRaceMode(void) {
+/* The announcer's line on the course at a GP race start (the PC cup by
+ * round). */
+void RaceVoice_PushGpCourseIntro(void) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int variant = g_courseVariantIdx;
@@ -3100,7 +3109,9 @@ void VoiceIntro_PushForRaceMode(void) {
     }
 }
 
-void RaceVoice_PushCourseIntro(void) {
+/* The same for a versus race, the course line picked by
+ * g_courseVariantIdx. */
+void RaceVoice_PushVsCourseIntro(void) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int variant = g_courseVariantIdx;
@@ -3382,6 +3393,13 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     return 0;
 }
 
+/* For 10 s after a super star (RaceVoice_OnSuperStarUse) the announcer
+ * follows the star kart: its driver's name and the first line that fits,
+ * its item hit a kart (Z221), it was hit (Z222), a homing item locks on
+ * it (Z223, at most every 6 s), an item was blocked by it (Z224), its
+ * last item was not the star (Z225), it has a rival set (Z226), else every
+ * 7 s one of Z227-Z229. Lines are queued only while less than 3 s of voice
+ * waits. Returns 0 when no star kart is followed (or its 10 s are up). */
 unsigned char VoiceEvent_PushRace(void) {
     OSTime now;
     int i;
@@ -3486,9 +3504,15 @@ unsigned char VoiceEvent_PushRace(void) {
     return 1;
 }
 
+/* The call one second after the start, by each kart's boost level then
+ * (4 = the best start). Grand Prix: the player's driver and Z016-Z018 at
+ * level 4, else the driver and Z019 or Z020, or Z021 alone. Versus: one or
+ * two karts at level 4 get their drivers and Z016-Z018; with four karts,
+ * three at level 4 get the other's driver and Z022 and all four get Z023;
+ * anything else gets Z021. Once a race. */
 void RaceVoice_TickOpeningCall(void) {
     OSTime now = OSGetTime();
-    int count, finished, i;
+    int count, boosted, i;
     if (!g_voiceOpeningCallDone) {
         if (!IsRaceStarted()) {
             g_voiceOpeningTime = now;
@@ -3532,16 +3556,16 @@ void RaceVoice_TickOpeningCall(void) {
                 }
             } else if (g_gameMode == GAMEMODE_VS) {
                 count = 0;
-                finished = 0;
+                boosted = 0;
                 for (i = 0; i < 8; i++) {
                     if (g_raceEntryArray[i].participant) {
                         count++;
                         if (g_raceEntryArray[i].car->GetBoostLevel() == 4) {
-                            finished++;
+                            boosted++;
                         }
                     }
                 }
-                if (finished == 1 || finished == 2) {
+                if (boosted == 1 || boosted == 2) {
                     for (i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() == 4) {
@@ -3561,7 +3585,7 @@ void RaceVoice_TickOpeningCall(void) {
                         VoiceQueue_Push(VOICE_LIVE_Z018, 0, 0, 0);
                         break;
                     }
-                } else if (count == 4 && finished == 3) {
+                } else if (count == 4 && boosted == 3) {
                     for (i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() != 4) {
@@ -3571,7 +3595,7 @@ void RaceVoice_TickOpeningCall(void) {
                         }
                     }
                     VoiceQueue_Push(VOICE_LIVE_Z022, 0, 0, 0);
-                } else if (count == 4 && finished == 4) {
+                } else if (count == 4 && boosted == 4) {
                     VoiceQueue_Push(VOICE_LIVE_Z023, 0, 0, 0);
                 } else {
                     VoiceQueue_Push(VOICE_LIVE_Z021, 0, 0, 0);
@@ -3582,6 +3606,11 @@ void RaceVoice_TickOpeningCall(void) {
     }
 }
 
+/* The call when a kart first crosses the goal line after the start: its
+ * driver and Z025 or Z026, or Z027 alone (not for a silent entry). Grand
+ * Prix watches the player's kart; versus every active kart, so karts that
+ * cross on the same frame each get a call. Once a race; g_voiceFirstLapCount
+ * stays 0, so the count test only ends it when no kart is active. */
 void RaceVoice_TickFirstLapCall(void) {
 
     int count;
@@ -3644,6 +3673,10 @@ void RaceVoice_TickFirstLapCall(void) {
     }
 }
 
+/* The final-lap call (VOICE_LIVE_Z028 and what follows), once per race when
+ * the leader reaches g_voiceFinalLapCheckpoint: in a GP about the top
+ * cabinet player's place, in a versus race about which of the leading karts
+ * run close together and how far the leader is ahead. */
 void RaceVoice_TickFinalLapCall(void) {
     RaceEntry *byRank[8];
     int first;
@@ -3768,6 +3801,9 @@ void RaceVoice_TickFinalLapCall(void) {
     }
 }
 
+/* The two mid-race calls (g_voiceMidRaceIndex 0 and 1), each at the lap and,
+ * where set, the line g_voiceMidRaceTriggers gives for the course; only
+ * while the queue holds less than 3 s of speech. */
 void RaceVoice_TickMidRaceCall(void) {
     RaceEntry *byRank[8];
     int first;
@@ -4143,6 +4179,9 @@ void RaceVoice_TickMidRaceCall(void) {
     }
 }
 
+/* The call once the leader has g_goalTriggerCheckpoint laps left, made once
+ * (g_raceAnnouncerDone): who leads and by how much. Returns 1 once it has
+ * been made, else 0. */
 unsigned char RaceAnnouncer_TickAndEnqueue(void) {
     RaceEntry *byRank[8];
     int second;
@@ -4308,21 +4347,27 @@ unsigned char RaceAnnouncer_TickAndEnqueue(void) {
     return 0;
 }
 
+/* The dimension bomb countdown (g_voiceSpeaker): when the bomb has 280 to
+ * 300 frames left, Z105, and the count goes on in g_goalFanfareVariant
+ * (borrowed as the frame counter); at 180 frames Z106; at 0 the stuck
+ * kart's driver and Z107, or Z085/Z086 when the bomb was shielded or the
+ * kart is in a warp zone. No bomb, or one with more than 300 frames left,
+ * clears the call. */
 void RaceVoice_TickCountdownCall(void) {
     unsigned char available;
     if ((g_currentVoiceSubId == -1 || g_currentVoiceSubId == 2) && IsRaceStarted()) {
         if (VoiceQueue_CanPush(8, 0)) {
-            if (g_voiceSpeaker.priority == -1 || g_voiceSpeaker.priority > 300) {
+            if (g_voiceSpeaker.bombTimer == -1 || g_voiceSpeaker.bombTimer > 300) {
                 if (g_voiceCallState == VOICECALL_COUNTDOWN) {
                     g_voiceCallState = VOICECALL_NONE;
                 }
                 g_currentVoiceSubId = -1;
             } else if (g_currentVoiceSubId != 2) {
-                if (g_voiceSpeaker.priority >= 280 && g_voiceSpeaker.priority <= 300) {
+                if (g_voiceSpeaker.bombTimer >= 280 && g_voiceSpeaker.bombTimer <= 300) {
                     if (VoiceQueue_Push(VOICE_LIVE_Z105, 8, 1, 1)) {
                         g_voiceCallState = VOICECALL_COUNTDOWN;
                         g_currentVoiceSubId = 2;
-                        g_goalFanfareVariant = g_voiceSpeaker.priority;
+                        g_goalFanfareVariant = g_voiceSpeaker.bombTimer;
                     }
                 }
             } else {
@@ -4358,6 +4403,9 @@ void RaceVoice_TickCountdownCall(void) {
     }
 }
 
+/* The reaction calls, by priority: 0x10 names the karts whose item was
+ * blocked (RACEVOICE_BLOCKED); 0x11, at most every 3 s, the rivals running
+ * close to the top cabinet player; then the calls at 0x12 to 0x1F. */
 void RaceVoice_TickReactionCalls(void) {
     int count;
     OSTime now = OSGetTime();
@@ -4884,6 +4932,13 @@ void RaceVoice_TickHitVictimCall(void) {
     }
 }
 
+/* The goal call, once, half a second after the goal (the queue is cleared
+ * first). When another kart won a versus race before this cabinet's kart
+ * finished (g_goalFanfareVariant 1): the winner and this driver (Z209) if
+ * the winner is ahead, else the finishing order (Z210, Z211). Otherwise by
+ * this kart's rank: its own win (Z204, Z205-Z207, or Z208 when the second
+ * kart is close), the winner and this driver (Z203, Z209), or its place
+ * (Z210 with Z212 for 2nd-3rd, Z213 below; not in versus). */
 void RaceVoice_TickGoalFanfare(void) {
     RaceEntry *entry;
     int player, comparison;

@@ -38,7 +38,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/teSingleton.h"
 #include "game/WrapInRange.h"
-#include "game/types/C7ItemOwners.h"
+#include "game/types/CarDamageActions.h"
 #include "game/KartItem.h"
 #include "game/ItemAlias.h"
 #include "game/RankLog.h"
@@ -109,7 +109,7 @@ struct ItemEffectCall {
 
 struct ItemStateBlock {
     clCarObject *owner;
-    AIOwn<C7ItemOwners> guard;  /* 0x4 */
+    AIOwn<CarDamageActions> damage;  /* 0x4 */
     int curItemId;              /* 0x8 */
     ItemEffectCall effect;        /* 0xc */
     int TryStart(int itemId, ItemObject *source);
@@ -135,7 +135,6 @@ static inline clRankLog *rank_log() {
     return log;
 }
 
-/* sdata symbols referenced from asm */
 struct InputManager;
 extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
@@ -165,7 +164,7 @@ struct TornadoItem {
 
 struct BossGrabItem {
     int id;                            /* 0x0 */
-    int duration;                      /* 0x4: C7ItemOwners::BossGrab's */
+    int duration;                      /* 0x4: CarDamageActions::BossGrab's */
     ItemEffectCall effect;        /* 0x8 */
 };
 
@@ -226,7 +225,7 @@ struct ItemRemapEntry {
     int values[3];                     /* 0xc */
 };
 
-/* vtable slot 13 (offset 0x34) dispatch fn used by SelectAndDispatch__15ItemEffectTableFiPvi */
+/* vtable slot 13 (offset 0x34) dispatch fn used by ItemEffectTable::SelectAndDispatch */
 typedef int (*EffectDispatchFn)(void *obj, void *args, int mode);
 
 /* 58-entry x 0x64 item effect descriptor table (.rodata sItemEffectDescs) */
@@ -289,17 +288,17 @@ struct ItemEffectDesc {
 /* trap effect table entry (stride 0x18, sTrapItems) */
 struct TrapFxEntry {
     int id;               /* 0x0 */
-    float velocityScale;  /* 0x4: the kart's velocity, scaled for C7ItemOwners::TryArmDamp */
+    float velocityScale;  /* 0x4: the kart's velocity, scaled for CarDamageActions::TryArmSlip */
     float slipScale;      /* 0x8: the slip yaw rate's factor */
-    int timer;            /* 0xc: C7ItemOwners::TryArmDamp's */
+    int timer;            /* 0xc: CarDamageActions::TryArmSlip's */
     ItemEffectCall effect;        /* 0x10 */
 };
 
 /* projectile effect table entry (stride 0x14, sProjectileItems) */
 struct ProjFxEntry {
     int id;               /* 0x0 */
-    float velocityScale;  /* 0x4: the push, scaled for C7ItemOwners::TryArmImpact */
-    int timer;            /* 0x8: C7ItemOwners::TryArmImpact's */
+    float velocityScale;  /* 0x4: the push, scaled for CarDamageActions::TryArmImpact */
+    int timer;            /* 0x8: CarDamageActions::TryArmImpact's */
     ItemEffectCall effect;        /* 0xc */
 };
 
@@ -328,7 +327,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
 /* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
  * file-local, so functions that touch two or more of them address them off
  * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
- * TryStartByCategory__14ItemStateBlockFiPv does. */
+ * ItemStateBlock::TryStartByCategory does. */
 static const float sBoostVisualBlend[8] = {
     0.625f, 0.5555556f, 0.1f, 0.0325f, 1.25f, 0.5555556f, 0.2f, 0.065f
 };
@@ -492,7 +491,7 @@ inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
     return r;
 }
 inline ItemStateBlock::ItemStateBlock(clCarObject *o) :
-    owner(o), guard(new C7ItemOwners(o)), curItemId(-1) {
+    owner(o), damage(new CarDamageActions(o)), curItemId(-1) {
     effect.itemId = -1;
     effect.duration = 0;
 }
@@ -934,7 +933,7 @@ inline int ItemStateBlock::UpdateCurItem() {
     if (curItemId < 0) {
         return CAR_EFFECT_NONE;
     }
-    if (guard->PruneIfDeadAndReport() == 0) {
+    if (damage->PruneIfDeadAndReport() == 0) {
         owner->camera.p->SetHoldMode(CAMHOLD_FOLLOW);
         CancelCurItem();
         return CAR_EFFECT_ENDED;
@@ -1123,7 +1122,7 @@ void clCarObject::SetGripScale(float v) { /* 0x8004F4F4 size:0xC */
 
 unsigned char clCarObject::ApplyBoost(int id,
                                       float amount) { /* 0x8004F450 size:0xA4 */
-    if (this->stateBlock->guard.get()->IsActive() == 1) {
+    if (this->stateBlock->damage.get()->IsActive() == 1) {
         return 0;
     }
     this->audio.get()->PlayVoice(0x5);
@@ -1249,7 +1248,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
     float sel;
     unsigned char b;
 
-    if (this->stateBlock->guard.get()->IsActive() == 1) {
+    if (this->stateBlock->damage.get()->IsActive() == 1) {
         this->camera.get()->StepSimple(lineCam, worldObj);
     } else {
         mv = this->movement.get();
@@ -1475,7 +1474,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->steerInput = this->steering.p->TickAndGet();
     this->steerInput = Saturate_Double(this->steerInput, -1.0f, 1.0f);
     this->speed.p->TickTimer();
-    if (this->itemHitCooldown > 0 || this->stateBlock->guard.p->IsActive() == 1) {
+    if (this->itemHitCooldown > 0 || this->stateBlock->damage.p->IsActive() == 1) {
         if (this->itemHitCooldown > 0) {
             this->itemHitCooldown--;
         }
@@ -1961,7 +1960,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         if (mv3->jumping == 0 && mv3->airborne == 0) {
             KartMovement *mv4;
 
-            if (this->stateBlock.p->guard.p->IsActive() == 0) {
+            if (this->stateBlock.p->damage.p->IsActive() == 0) {
                 this->tornado.p->SetTerrainTypes(terrainL, terrainR);
             }
             {
@@ -1982,7 +1981,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
                 this->tornado.p->SetTireStrengthAndRate(0.0f, 1.0f);
             }
         } else {
-            if (this->stateBlock.p->guard.p->IsActive() == 1) {
+            if (this->stateBlock.p->damage.p->IsActive() == 1) {
                 this->tornado.p->SetTerrainTypes(0, 0);
             }
             this->audio.p->PollCompletion(0.0f);
@@ -2316,7 +2315,7 @@ int clCarObject::HandleObstacleHit(
     if (this->autoRun->HasZone() == 1) {
         return 0;
     }
-    if (this->stateBlock->guard->IsActive() == 1) {
+    if (this->stateBlock->damage->IsActive() == 1) {
         return 0;
     }
     if ((unsigned char)(this->effectTable->hitGuardFrames > 0) == 1) {
@@ -2373,7 +2372,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     blocked = 0;
     if (this->autoRun->HasZone() == 1) {
         blocked = 1;
-    } else if (this->stateBlock->guard->IsActive() == 1) {
+    } else if (this->stateBlock->damage->IsActive() == 1) {
         blocked = 1;
     } else if ((unsigned char)(this->effectTable->hitGuardFrames > 0) == 1) {
         blocked = 1;
@@ -2619,7 +2618,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_ITEM_FUUIN) == 1) {
         return 0;
     }
-    if (this->stateBlock->guard.get()->IsActive() == 1) {
+    if (this->stateBlock->damage.get()->IsActive() == 1) {
         return 0;
     }
     if (item == ITEM_TRIPLE_KINOKO) {

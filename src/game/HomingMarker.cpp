@@ -1,5 +1,5 @@
 /* HomingMarker (0x8017218C..0x80173FA4): the lock-on marker a homing item
- * shows over its target. EffectHandle and SharedRef draw its layers,
+ * shows over its target. EffectHandle and HomingReticle draw its layers,
  * HomingMarker follows and locks the target; ClampFloat and WrapFloat close
  * the unit. */
 #include "game/mapeffect/WeatherSystem.h"
@@ -8,8 +8,8 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec.h"
 #include "game/types/SlotDesc.h"
-#include "game/types/RefSub.h"
-#include "game/types/SharedRef.h"
+#include "game/types/HomingReticleLayer.h"
+#include "game/types/HomingReticle.h"
 #include "game/types/Vec2f.h"
 #include "game/types/EffectHandle.h"
 #include "game/types/KartDriver.h"
@@ -76,10 +76,10 @@ struct SharedEffect {
 
 /* EffectHandle::Draw, the first function of the unit (0x8017218C). */
 void EffectHandle::Draw() {
-    ref->Draw();
+    reticle->Draw();
 }
 
-/* ---- SharedRef::Draw ---- */
+/* ---- HomingReticle::Draw ---- */
 /*
  * 0x801721B0..0x80172844: homing target marker draw: each active layer of
  * the marker is pushed to its shared sprite slot (position, scale, rotation,
@@ -93,7 +93,7 @@ int g_homingSharedEffectRefs;
 float ClampFloat(float, float, float);
 }
 
-static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, G2DSprite *slot, float x, float y,
+static inline void DrawLayerAt(SharedEffect *fx, HomingReticleLayer *sub, int k, G2DSprite *slot, float x, float y,
                                int mode, int blend) {
     if (sub->on) {
         float rot = sub->rot;
@@ -114,7 +114,7 @@ static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, G2DSprite *
     }
 }
 
-static inline void DrawLayer(SharedEffect *fx, RefSub *sub, int k, int si, float x, float y, int mode,
+static inline void DrawLayer(SharedEffect *fx, HomingReticleLayer *sub, int k, int si, float x, float y, int mode,
                              int blend) {
     if (sub->on) {
         float rot = sub->rot;
@@ -139,7 +139,7 @@ static inline void DrawLayer(SharedEffect *fx, RefSub *sub, int k, int si, float
 
 extern "C" {
 
-void SharedRef::Draw() {
+void HomingReticle::Draw() {
     SharedEffect *fx;
     float x;
     float y;
@@ -173,7 +173,7 @@ void SharedRef::Draw() {
  * wobble offsets and the zero initializer of the screen position).
  */
 
-inline void SharedRef::SetPos(float x, float y, float z) {
+inline void HomingReticle::SetPos(float x, float y, float z) {
     pos.x = x;
     pos.y = y;
     pos.z = z;
@@ -198,8 +198,8 @@ void EffectHandle::Update() {
     cur.x += blend * (screen.x - cur.x);
     cur.y += blend * (screen.y - cur.y);
     cur.z += blend * (screen.z - cur.z);
-    ref->SetPos(cur.x, cur.y, cur.z);
-    ref->Update();
+    reticle->SetPos(cur.x, cur.y, cur.z);
+    reticle->Update();
 }
 }
 
@@ -213,11 +213,11 @@ static inline float Approach(float from, float to, float t) {
     return delta * t + from;
 }
 
-inline void RefSub::ApproachSize(float size, float t) {
+inline void HomingReticleLayer::ApproachSize(float size, float t) {
     sx = Approach(sx, size, t);
     sy = Approach(sy, size, t);
 }
-inline void RefSub::SetScalar(const float &scale, float rotation, float red, float green, float blue,
+inline void HomingReticleLayer::SetScalar(const float &scale, float rotation, float red, float green, float blue,
                               float alpha) {
     on = 1;
     sy = scale;
@@ -228,10 +228,10 @@ inline void RefSub::SetScalar(const float &scale, float rotation, float red, flo
     color[2] = blue;
     color[3] = alpha;
 }
-inline void RefSub::Set(float scale, float rotation, const float *rgb, float alpha) {
+inline void HomingReticleLayer::Set(float scale, float rotation, const float *rgb, float alpha) {
     SetScalar(scale, rotation, rgb[0], rgb[1], rgb[2], alpha);
 }
-inline void RefSub::SetRGBA(float scale, float rotation, const float *rgba) {
+inline void HomingReticleLayer::SetRGBA(float scale, float rotation, const float *rgba) {
     on = 1;
     sy = scale;
     sx = scale;
@@ -241,7 +241,7 @@ inline void RefSub::SetRGBA(float scale, float rotation, const float *rgba) {
     color[2] = rgba[2];
     color[3] = rgba[3];
 }
-inline void RefSub::Fade(float scale, float rotation, const float *rgb, float t) {
+inline void HomingReticleLayer::Fade(float scale, float rotation, const float *rgb, float t) {
     ApproachSize(scale, t);
     rot = rotation;
     color[0] = Interpolate(color[0], rgb[0], t);
@@ -249,7 +249,7 @@ inline void RefSub::Fade(float scale, float rotation, const float *rgb, float t)
     color[2] = Interpolate(color[2], rgb[2], t);
     color[3] += -color[3] * t;
 }
-inline void RefSub::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t,
+inline void HomingReticleLayer::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t,
                                     float alpha) {
     float blue = Interpolate(a[2], b[2], t);
     float green = Interpolate(a[1], b[1], t);
@@ -261,7 +261,7 @@ inline void RefSub::SetInterpolated(float scale, float rotation, const float *a,
     color[2] = blue;
     color[3] = alpha;
 }
-inline void RefSub::Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
+inline void HomingReticleLayer::Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
     ApproachSize(scale, t);
     rot = rotation;
     color[0] = Interpolate(color[0], rgb[0], t);
@@ -286,7 +286,11 @@ static inline float Pulse(float v) {
     }
     return v;
 }
-void SharedRef::Update() {
+/* One frame of the reticle (phases in HomingReticle::Phase): sets each
+ * layer's size, rotation and colour (cyan while searching, turning red
+ * while it locks on) and steps the phase when its time is up: APPEAR 15
+ * frames, SEARCH 30, LOCKING 30, LOCKED loops every 60. */
+void HomingReticle::Update() {
     if (id == PHASE_OFF) {
         return;
     }
@@ -439,7 +443,7 @@ void SharedRef::Update() {
  * tools/extab_user_renames.json.
  */
 
-inline void SharedRef::SetActive(unsigned char on) {
+inline void HomingReticle::SetActive(unsigned char on) {
     if (active != on) {
         active = on;
         if (active == 0 && (id == PHASE_LOCKING || id == PHASE_LOCKED)) {
@@ -449,7 +453,7 @@ inline void SharedRef::SetActive(unsigned char on) {
     }
 }
 
-inline void SharedRef::Arm() {
+inline void HomingReticle::Arm() {
     if (id == PHASE_OFF) {
         id = PHASE_APPEAR;
         t = 0.0f;
@@ -457,7 +461,7 @@ inline void SharedRef::Arm() {
     }
 }
 
-inline SharedRef::SharedRef() {
+inline HomingReticle::HomingReticle() {
     int i;
 
     if (g_homingSharedEffect == 0) {
@@ -475,7 +479,7 @@ inline SharedRef::SharedRef() {
     }
 }
 
-inline SharedRef::~SharedRef() {
+inline HomingReticle::~HomingReticle() {
     if (g_homingSharedEffectRefs > 0) {
         g_homingSharedEffectRefs--;
     }
@@ -506,16 +510,16 @@ void EffectHandle::SetPosition(Vec *pos) {
 }
 
 void EffectHandle::Reset() {
-    if (ref->id != SharedRef::PHASE_OFF) {
-        ref->id = SharedRef::PHASE_OFF;
+    if (reticle->id != HomingReticle::PHASE_OFF) {
+        reticle->id = HomingReticle::PHASE_OFF;
     }
 }
 
 int EffectHandle::Arm() {
-    SharedRef *st = ref;
+    HomingReticle *st = reticle;
 
-    if (st->id == SharedRef::PHASE_OFF) {
-        st->id = SharedRef::PHASE_APPEAR;
+    if (st->id == HomingReticle::PHASE_OFF) {
+        st->id = HomingReticle::PHASE_APPEAR;
         st->t = 0.0f;
         st->active = 0;
     }
@@ -525,14 +529,14 @@ int EffectHandle::Arm() {
 }
 
 EffectHandle::~EffectHandle() {
-    if (ref) {
-        delete ref;
-        ref = 0;
+    if (reticle) {
+        delete reticle;
+        reticle = 0;
     }
 }
 
 EffectHandle::EffectHandle() {
-    ref = new SharedRef();
+    reticle = new HomingReticle();
     anchor.x = 0.0f;
     anchor.y = 0.0f;
     anchor.z = 0.0f;
@@ -543,7 +547,7 @@ EffectHandle::EffectHandle() {
 }
 
 void HomingMarker::Draw() {
-    ref->Draw();
+    reticle->Draw();
 }
 
 void HomingMarker::Update() {
@@ -564,19 +568,19 @@ void HomingMarker::Update() {
         scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth, this->target.x,
                             this->target.y, this->target.z);
     }
-    state = this->ref->id;
+    state = this->reticle->id;
     switch (state) {
-    case SharedRef::PHASE_APPEAR:
+    case HomingReticle::PHASE_APPEAR:
         this->cur.x = 320.0f;
         this->cur.y = 220.0f;
         this->cur.z = 0.0f;
         break;
-    case SharedRef::PHASE_SEARCH:
+    case HomingReticle::PHASE_SEARCH:
         if (this->kart) {
             this->blend += 0.033333335f;
             if (this->blend > 1.0f) {
                 this->blend = 1.0f;
-                this->ref->SetActive(1);
+                this->reticle->SetActive(1);
             }
             this->cur.x += this->blend * (this->target.x - this->cur.x);
             this->cur.y += this->blend * (this->target.y - this->cur.y);
@@ -605,17 +609,17 @@ void HomingMarker::Update() {
             this->cur.y = kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase) + this->cur.y;
         }
         break;
-    case SharedRef::PHASE_LOCKING:
-    case SharedRef::PHASE_LOCKED:
+    case HomingReticle::PHASE_LOCKING:
+    case HomingReticle::PHASE_LOCKED:
         this->cur.x = this->target.x;
         this->cur.y = this->target.y;
         this->cur.z = this->target.z;
         break;
     }
-    this->ref->SetPos(this->cur.x, this->cur.y, this->cur.z);
-    this->ref->Update();
+    this->reticle->SetPos(this->cur.x, this->cur.y, this->cur.z);
+    this->reticle->Update();
     if (this->driver->localPlayer) {
-        if (state == SharedRef::PHASE_LOCKED) {
+        if (state == HomingReticle::PHASE_LOCKED) {
             if (!SoundMgr_IsActive(0x6B)) {
                 SoundMgr_PlaySE(0x6B);
             }
@@ -630,17 +634,17 @@ void HomingMarker::SetTarget(KartDriver *kart) {
         this->kart = kart;
         this->phase = 0.0f;
         this->blend = 0.0f;
-        this->ref->SetActive(0);
+        this->reticle->SetActive(0);
     }
 }
 
 unsigned char HomingMarker::IsLockedOn() {
-    return this->ref->id == SharedRef::PHASE_LOCKED;
+    return this->reticle->id == HomingReticle::PHASE_LOCKED;
 }
 
 void HomingMarker::Stop() {
-    if (this->ref->id != SharedRef::PHASE_OFF) {
-        this->ref->id = SharedRef::PHASE_OFF;
+    if (this->reticle->id != HomingReticle::PHASE_OFF) {
+        this->reticle->id = HomingReticle::PHASE_OFF;
     }
     if (this->driver->localPlayer) {
         SoundMgr_Stop(0x6B);
@@ -648,23 +652,23 @@ void HomingMarker::Stop() {
 }
 
 int HomingMarker::Start() {
-    if (this->ref->id == SharedRef::PHASE_OFF) {
+    if (this->reticle->id == HomingReticle::PHASE_OFF) {
         this->phase = 0.0f;
         this->blend = 0.0f;
-        this->ref->SetActive(0);
-        this->ref->Arm();
+        this->reticle->SetActive(0);
+        this->reticle->Arm();
     }
     return 1;
 }
 
 HomingMarker::~HomingMarker() {
-    delete ref;
-    ref = 0;
+    delete reticle;
+    reticle = 0;
     SoundMgr_Stop(0x6B);
 }
 
 HomingMarker::HomingMarker(KartDriver *driver) {
-    ref = new SharedRef();
+    reticle = new HomingReticle();
     this->driver = driver;
     kart = 0;
     target.x = 0.0f;

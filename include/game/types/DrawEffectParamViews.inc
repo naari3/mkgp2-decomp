@@ -1,6 +1,6 @@
 /* Members of the DrawEffectWork param union: one view per
  * effect family, types in game/types/DrawEffectParams.h. */
-        struct DrawEffectParams_foot foot;
+        struct DrawEffectParams_hitFlash hitFlash;
         struct DrawEffectParams_scaled scaled;
         struct DrawEffectParams_scaledFade scaledFade;
         struct DrawEffectParams_flash flash;

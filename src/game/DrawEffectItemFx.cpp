@@ -91,7 +91,7 @@ void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self);
 void DrawEffect_Cb_OnchiSoundWave_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x3E, 0);
+        self->slot.BindResourceEx(0x3E, 0); /* ef_it_j_02_onchi_sound.dat */
         self->slot.SetUVScroll(0.0f, 0.033333335f);
         self->slot.visible = 0;
         self->work.fade.level = 0.0f;
@@ -159,13 +159,13 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
     case 0:
         switch (Rand_RangeIntMax(0xF) % 3) {
         case 0:
-            self->slot.BindResourceEx(0x37, 0);
+            self->slot.BindResourceEx(0x37, 0); /* klaxon_note1.dat */
             break;
         case 1:
-            self->slot.BindResourceEx(0x38, 0);
+            self->slot.BindResourceEx(0x38, 0); /* klaxon_note2.dat */
             break;
         case 2:
-            self->slot.BindResourceEx(0x39, 0);
+            self->slot.BindResourceEx(0x39, 0); /* klaxon_note3.dat */
             break;
         }
         Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
@@ -286,7 +286,7 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
 }
 
 /* The fire breath flame's effect (HonooNoMotoFlame_Update in
- * KartImpactRingItem_Update.cpp): binds
+ * HonooNoMotoFlame.cpp): binds
  * resource 0x4B [_flame_tip.dat] hidden; the item drives it each frame with
  * DrawEffect_FlameTip_FollowItem, which grows it in and spawns a
  * DrawEffect_Cb_KoopaFire_Tick flame. */
@@ -346,7 +346,7 @@ void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self) {
     Mtx44_GetTranslation_RowMajor(&kartPos, self->work.driver->GetKartRootMtx());
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x4A, 0);
+        self->slot.BindResourceEx(0x4A, 0); /* _koopa_fire2.dat */
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &kartPos);
         self->work.impactRing.grow = 0.2f;
         self->work.impactRing.size = 0.8f * Rand_RangeFloat(0.7f, 1.3f);
@@ -495,7 +495,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
 
     switch (self->state) {
     case 0:
-        self->slot.BindResourceEx(0x6D, 0);
+        self->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
         self->slot.active = 1;
         switch (self->variant) {
         case ITEM_KINOKO_NO_KONA_HIT:
@@ -697,7 +697,7 @@ void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x70, 0);
+        self->slot.BindResourceEx(0x70, 0); /* eff_smoke_block.dat */
         self->slot.ResolveJoint(joints.name[self->variant]);
         Vec3_Scale(self->scale, &self->work.offset, &dirs[self->variant]);
         Vec3_Copy(&self->work.origin, &self->pos);
@@ -794,10 +794,10 @@ void Effect_RainOrSnow_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (effect->variant == 0) {
-            effect->slot.BindResourceEx(0x7E, 0);
+            effect->slot.BindResourceEx(0x7E, 0); /* rainy.dat */
             effect->slot.SetAnimSpeed(2.5f);
         } else {
-            effect->slot.BindResourceEx(0x62, 0);
+            effect->slot.BindResourceEx(0x62, 0); /* it_snow.dat */
             effect->slot.SetAnimSpeed(1.0f);
         }
         effect->slot.visible = 0;
@@ -839,7 +839,7 @@ void Effect_RainOrSnow_FollowItem(DrawEffect *self, Vec position, float scale, f
 void Effect_ThunderUp_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x5F, 0);
+        effect->slot.BindResourceEx(0x5F, 0); /* thunder_up.dat */
         effect->slot.visible = 0;
         ++effect->state;
         break;
@@ -888,13 +888,13 @@ void Effect_BazookaBlast_Update(DrawEffect *effect) {
             if (group->children[i]) {
                 switch (i) {
                 case 0:
-                    group->children[i]->slot.BindResourceEx(0x5C, 0);
+                    group->children[i]->slot.BindResourceEx(0x5C, 0); /* bazooka_flash.dat */
                     break;
                 case 1:
-                    group->children[i]->slot.BindResourceEx(0x5D, 0);
+                    group->children[i]->slot.BindResourceEx(0x5D, 0); /* bazooka_exp_s.dat */
                     break;
                 case 2:
-                    group->children[i]->slot.BindResourceEx(0x5E, 0);
+                    group->children[i]->slot.BindResourceEx(0x5E, 0); /* bazooka_exp_l.dat */
                     break;
                 }
             }
@@ -1169,7 +1169,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *effect) {
 void Effect_TipFire_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x72, 0);
+        effect->slot.BindResourceEx(0x72, 0); /* eff_tip_fire.dat */
         Vec3_Set(&effect->vel, 0.0f, Rand_RangeFloat(3.0f, 5.0f), 0.0f);
         Vec2_RotateX(&effect->vel, &effect->vel, 0.017453289f * Rand_RangeFloat(0.0f, 60.0f));
         Vec2_RotateY(&effect->vel, &effect->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
@@ -1207,7 +1207,7 @@ void Effect_TipSparkPair_Update(DrawEffect *effect) {
         for (i = 0; i < 2; ++i) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
-                group->children[i]->slot.BindResourceEx(0x8F, 0);
+                group->children[i]->slot.BindResourceEx(0x8F, 0); /* eff_tip_spark.dat */
                 group->children[i]->slot.visible = 0;
             }
         }
@@ -1286,7 +1286,7 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
 void Effect_TipSparkBurst_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x8F, 0);
+        effect->slot.BindResourceEx(0x8F, 0); /* eff_tip_spark.dat */
         effect->work.timers[0] = Rand_RangeInt(2, 6);
         Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.5f);
         Vec2_RotateX(&effect->vel, &effect->vel, 0.017453289f * Rand_RangeFloatMax(360.0f));
@@ -1315,7 +1315,7 @@ void Effect_Kansyakudama_Update(DrawEffect *effect) {
     }
     switch (effect->state) {
     case 0:
-        effect->slot.BindResourceEx(0x59, 0);
+        effect->slot.BindResourceEx(0x59, 0); /* kansyakudama.dat */
         effect->slot.SetAnimSpeed(0.25f);
         if (effect->work.driver) {
             Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &position);

@@ -1,7 +1,8 @@
 /*
  * 0x80127ECC..0x801287F8: challenge demo on the normal or ura course
- * object model; the kart keeps its tornado cooldown ticking.
+ * object model; the kart's item bus keeps counting down its struck frames.
  */
+#include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
@@ -49,7 +50,7 @@ clCGameDemoRB::clCGameDemoRB() {
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     tornado->ResetTireStrength(0.0f, 1.0f);
-    tornado->SetTerrainTypes(1, 1);
+    tornado->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     joint = normal->ResolveJointByName(g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {

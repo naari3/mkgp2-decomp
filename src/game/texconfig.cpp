@@ -19,14 +19,11 @@
  * compiler emit the weak table and the destructor; the linker dead-stripped
  * that user and this stands in for it. The virtual (unqualified) destructor
  * call makes the compiler emit the weak destructor right after it, as in the
- * target; without exceptions so that it has no extab entry, which the
- * target does not have either.
+ * target.
  */
-#pragma exceptions off
 void SceneInterfaceUser(clSceneInterface *p) {
     p->~clSceneInterface();
 }
-#pragma exceptions reset
 
 extern "C" {
 

@@ -25,7 +25,15 @@ static inline u8* AcSocket_GetStagingBuffer(s32 n, u32* off) {
      * 12-25 (fable thread): 4900 forms with the offset, the index or a base
      * pointer as a local assigned twice, the helper taking the AcSock and
      * doing the whole sum, and the callers' `off` in one or two steps:
-     * acInetAddr 3 lines off, always without the add of 0. */
+     * acInetAddr 3 lines off, always without the add of 0.
+     * 12-28 (fable thread): the add of 0 also comes from a loop of one turn
+     * whose index is folded after unrolling: `for (i = 1; i < 2; i++) *off =
+     * base + (i - 1);` is exact in four users without the member pointer (and
+     * without `opt_lifetimes off`). acAccept stays 16 lines off, and a loop of
+     * one turn is no more natural than this, so it was not adopted. Counting
+     * from 0, `while`/`do` loops, and rounding up to a local alignment of 1
+     * (gives `rotlwi rN,rM,0`) do not give it. acAccept wants `+ 0` and `+ 4`
+     * from one construct: look for something that walks the request's fields. */
     typedef u8 (AcIPRequest::*AddressField)[0x40];
     AddressField address = &AcIPRequest::address;
     *off = (u32)&(((AcIPRequest*)State.bufOff)->*address)[n];

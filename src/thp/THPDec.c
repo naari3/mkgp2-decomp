@@ -839,10 +839,11 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
     register f32 cc2c6s;
     register f32 cc2;
     register f32 cc4;
-    /* fakematch (register allocation): naming the paired temporary leaves
-     * the workspace free to use r24 in the update-form stores.
-     * natural: the original name and scope of this temporary are unknown. */
-    register f32 pairValue;
+    /* The IDCT's fourteen paired temporaries, one name each. Declared in this
+     * order the compiler gives them f0..f13, and the update-form stores keep
+     * r24 for the workspace. */
+    register f32 tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6;
+    register f32 tmp7, tmp8, tmp9, tmp10, tmp11, tmp12, tmp13;
     register u8* out1;
     u8 c;
     register u8* out0;
@@ -888,9 +889,9 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
         li itmp2, 0x8
         mtctr itmp2
     _L80299E64:
-        psq_l f7, 0x0(in), 0, 5
-        psq_l f6, 0x0(q), 0, 0
-        ps_mul f7, f7, f6
+        psq_l tmp7, 0x0(in), 0, 5
+        psq_l tmp6, 0x0(q), 0, 0
+        ps_mul tmp7, tmp7, tmp6
         lwz itmp0, 0xc(in)
         lwz itmp3, 0x8(in)
         or itmp0, itmp0, itmp3
@@ -903,135 +904,135 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
         bne _L80299F34
         cmpwi itmp2, 0x0
         bne _L80299EC0
-        ps_merge00 f4, f7, f7
+        ps_merge00 tmp4, tmp7, tmp7
         addi q, q, 0x20
-        psq_stu f4, 0x8(ws), 0, 0
-        psq_stu f4, 0x8(ws), 0, 0
+        psq_stu tmp4, 0x8(ws), 0, 0
+        psq_stu tmp4, 0x8(ws), 0, 0
         addi in, in, 0x10
-        psq_stu f4, 0x8(ws), 0, 0
-        psq_stu f4, 0x8(ws), 0, 0
+        psq_stu tmp4, 0x8(ws), 0, 0
+        psq_stu tmp4, 0x8(ws), 0, 0
         bdnz _L80299E64
         b _L8029A098
     _L80299EC0:
-        ps_msub f13, f7, cc2, f7
+        ps_msub tmp13, tmp7, cc2, tmp7
         addi in, in, 0x10
-        ps_merge00 f2, f7, f7
+        ps_merge00 tmp2, tmp7, tmp7
         addi q, q, 0x20
-        ps_sub f1, cc2, cc2c6s
+        ps_sub tmp1, cc2, cc2c6s
         lwz itmp1, 0x4(in)
-        ps_msub pairValue, f7, cc4, f13
+        ps_msub tmp12, tmp7, cc4, tmp13
         lhz itmp2, 0x2(in)
-        ps_merge11 f10, f7, f13
-        psq_l f6, 0x0(q), 0, 0
-        ps_nmsub f11, f7, f1, pairValue
-        ps_add f8, f2, f10
-        psq_l f7, 0x0(in), 0, 5
-        ps_merge11 f9, pairValue, f11
-        ps_sub f10, f2, f10
+        ps_merge11 tmp10, tmp7, tmp13
+        psq_l tmp6, 0x0(q), 0, 0
+        ps_nmsub tmp11, tmp7, tmp1, tmp12
+        ps_add tmp8, tmp2, tmp10
+        psq_l tmp7, 0x0(in), 0, 5
+        ps_merge11 tmp9, tmp12, tmp11
+        ps_sub tmp10, tmp2, tmp10
         lwz itmp0, 0xc(in)
-        ps_add f3, f2, f9
+        ps_add tmp3, tmp2, tmp9
         lwz itmp3, 0x8(in)
-        ps_sub f9, f2, f9
-        psq_stu f8, 0x8(ws), 0, 0
-        ps_merge10 f9, f9, f9
-        psq_stu f3, 0x8(ws), 0, 0
-        ps_merge10 f10, f10, f10
+        ps_sub tmp9, tmp2, tmp9
+        psq_stu tmp8, 0x8(ws), 0, 0
+        ps_merge10 tmp9, tmp9, tmp9
+        psq_stu tmp3, 0x8(ws), 0, 0
+        ps_merge10 tmp10, tmp10, tmp10
         or itmp0, itmp0, itmp3
-        psq_stu f9, 0x8(ws), 0, 0
-        ps_mul f7, f7, f6
-        psq_stu f10, 0x8(ws), 0, 0
+        psq_stu tmp9, 0x8(ws), 0, 0
+        ps_mul tmp7, tmp7, tmp6
+        psq_stu tmp10, 0x8(ws), 0, 0
         bdnz _L80299E84
         b _L8029A098
     _L80299F34:
-        psq_l f1, 0x4(in), 0, 5
-        psq_l f2, 0x8(q), 0, 0
+        psq_l tmp1, 0x4(in), 0, 5
+        psq_l tmp2, 0x8(q), 0, 0
         addi in, in, 0x10
-        ps_mul f1, f1, f2
+        ps_mul tmp1, tmp1, tmp2
         addi q, q, 0x20
-        ps_sub pairValue, f7, f1
-        ps_add f13, f7, f1
+        ps_sub tmp12, tmp7, tmp1
+        ps_add tmp13, tmp7, tmp1
         lwz itmp0, 0xc(in)
-        ps_madd f11, f1, cc4, pairValue
-        ps_nmsub f10, f1, cc4, f13
-        ps_mul f3, pairValue, cc2
-        ps_merge00 f11, f13, f11
+        ps_madd tmp11, tmp1, cc4, tmp12
+        ps_nmsub tmp10, tmp1, cc4, tmp13
+        ps_mul tmp3, tmp12, cc2
+        ps_merge00 tmp11, tmp13, tmp11
         lwz itmp3, 0x8(in)
-        ps_nmsub f9, f1, cc2c6a, f3
-        ps_merge00 f10, f10, pairValue
+        ps_nmsub tmp9, tmp1, cc2c6a, tmp3
+        ps_merge00 tmp10, tmp10, tmp12
         lwz itmp1, 0x4(in)
-        ps_sub f9, f9, f13
-        ps_nmsub f8, f7, cc2c6s, f3
+        ps_sub tmp9, tmp9, tmp13
+        ps_nmsub tmp8, tmp7, cc2c6s, tmp3
         lhz itmp2, 0x2(in)
-        ps_merge11 f13, f13, f9
-        ps_msub f3, pairValue, cc4, f9
-        psq_l f7, 0x0(in), 0, 5
-        ps_add f2, f11, f13
-        ps_sub f8, f8, f3
-        psq_l f6, 0x0(q), 0, 0
-        ps_merge11 pairValue, f3, f8
-        ps_sub f11, f11, f13
-        psq_stu f2, 0x8(ws), 0, 0
-        ps_add f4, f10, pairValue
-        ps_sub f1, f10, pairValue
+        ps_merge11 tmp13, tmp13, tmp9
+        ps_msub tmp3, tmp12, cc4, tmp9
+        psq_l tmp7, 0x0(in), 0, 5
+        ps_add tmp2, tmp11, tmp13
+        ps_sub tmp8, tmp8, tmp3
+        psq_l tmp6, 0x0(q), 0, 0
+        ps_merge11 tmp12, tmp3, tmp8
+        ps_sub tmp11, tmp11, tmp13
+        psq_stu tmp2, 0x8(ws), 0, 0
+        ps_add tmp4, tmp10, tmp12
+        ps_sub tmp1, tmp10, tmp12
         or itmp0, itmp0, itmp3
-        psq_stu f4, 0x8(ws), 0, 0
-        ps_merge10 f1, f1, f1
-        ps_merge10 f11, f11, f11
-        psq_stu f1, 0x8(ws), 0, 0
-        ps_mul f7, f7, f6
-        psq_stu f11, 0x8(ws), 0, 0
+        psq_stu tmp4, 0x8(ws), 0, 0
+        ps_merge10 tmp1, tmp1, tmp1
+        ps_merge10 tmp11, tmp11, tmp11
+        psq_stu tmp1, 0x8(ws), 0, 0
+        ps_mul tmp7, tmp7, tmp6
+        psq_stu tmp11, 0x8(ws), 0, 0
         bdnz _L80299E84
         b _L8029A098
     _L80299FD0:
-        psq_l f2, 0x4(in), 0, 5
-        psq_l f10, 0x8(q), 0, 0
-        ps_mul f2, f2, f10
-        psq_l f13, 0x8(in), 0, 5
-        psq_l f9, 0x10(q), 0, 0
-        ps_merge01 f4, f7, f2
-        psq_l pairValue, 0xc(in), 0, 5
-        ps_merge01 f1, f2, f7
-        psq_l f8, 0x18(q), 0, 0
+        psq_l tmp2, 0x4(in), 0, 5
+        psq_l tmp10, 0x8(q), 0, 0
+        ps_mul tmp2, tmp2, tmp10
+        psq_l tmp13, 0x8(in), 0, 5
+        psq_l tmp9, 0x10(q), 0, 0
+        ps_merge01 tmp4, tmp7, tmp2
+        psq_l tmp12, 0xc(in), 0, 5
+        ps_merge01 tmp1, tmp2, tmp7
+        psq_l tmp8, 0x18(q), 0, 0
         addi in, in, 0x10
-        ps_madd f11, f13, f9, f4
-        ps_nmsub f10, f13, f9, f4
-        ps_madd f9, pairValue, f8, f1
-        ps_nmsub f8, pairValue, f8, f1
+        ps_madd tmp11, tmp13, tmp9, tmp4
+        ps_nmsub tmp10, tmp13, tmp9, tmp4
+        ps_madd tmp9, tmp12, tmp8, tmp1
+        ps_nmsub tmp8, tmp12, tmp8, tmp1
         addi q, q, 0x20
-        ps_add f4, f11, f9
-        ps_sub pairValue, f11, f9
-        ps_msub f13, f8, cc4, f9
+        ps_add tmp4, tmp11, tmp9
+        ps_sub tmp12, tmp11, tmp9
+        ps_msub tmp13, tmp8, cc4, tmp9
         lwz itmp0, 0xc(in)
-        ps_sub f3, f8, f10
-        ps_add f1, f10, f13
-        ps_sub f13, f10, f13
-        ps_mul f3, f3, cc2
+        ps_sub tmp3, tmp8, tmp10
+        ps_add tmp1, tmp10, tmp13
+        ps_sub tmp13, tmp10, tmp13
+        ps_mul tmp3, tmp3, cc2
         lwz itmp3, 0x8(in)
-        ps_merge00 f1, f4, f1
-        ps_nmsub f9, f10, cc2c6a, f3
-        ps_msub f11, f8, cc2c6s, f3
+        ps_merge00 tmp1, tmp4, tmp1
+        ps_nmsub tmp9, tmp10, cc2c6a, tmp3
+        ps_msub tmp11, tmp8, cc2c6s, tmp3
         lwz itmp1, 0x4(in)
-        ps_sub f9, f9, f4
-        ps_merge00 f13, f13, pairValue
+        ps_sub tmp9, tmp9, tmp4
+        ps_merge00 tmp13, tmp13, tmp12
         lhz itmp2, 0x2(in)
-        ps_madd f10, pairValue, cc4, f9
-        ps_merge11 f8, f4, f9
-        psq_l f7, 0x0(in), 0, 5
-        ps_sub f11, f11, f10
-        ps_add pairValue, f1, f8
-        psq_l f6, 0x0(q), 0, 0
-        ps_merge11 f11, f10, f11
-        ps_sub f4, f1, f8
-        ps_mul f7, f7, f6
-        ps_add f10, f13, f11
-        ps_sub f9, f13, f11
-        psq_stu pairValue, 0x8(ws), 0, 0
-        ps_merge10 f10, f10, f10
-        psq_stu f9, 0x8(ws), 0, 0
-        ps_merge10 f4, f4, f4
-        psq_stu f10, 0x8(ws), 0, 0
+        ps_madd tmp10, tmp12, cc4, tmp9
+        ps_merge11 tmp8, tmp4, tmp9
+        psq_l tmp7, 0x0(in), 0, 5
+        ps_sub tmp11, tmp11, tmp10
+        ps_add tmp12, tmp1, tmp8
+        psq_l tmp6, 0x0(q), 0, 0
+        ps_merge11 tmp11, tmp10, tmp11
+        ps_sub tmp4, tmp1, tmp8
+        ps_mul tmp7, tmp7, tmp6
+        ps_add tmp10, tmp13, tmp11
+        ps_sub tmp9, tmp13, tmp11
+        psq_stu tmp12, 0x8(ws), 0, 0
+        ps_merge10 tmp10, tmp10, tmp10
+        psq_stu tmp9, 0x8(ws), 0, 0
+        ps_merge10 tmp4, tmp4, tmp4
+        psq_stu tmp10, 0x8(ws), 0, 0
         or itmp0, itmp0, itmp3
-        psq_stu f4, 0x8(ws), 0, 0
+        psq_stu tmp4, 0x8(ws), 0, 0
         bdnz _L80299E84
         
     _L8029A098:
@@ -1042,118 +1043,118 @@ u8 __THPDecompressRowPlanar(THPFileInfo* info)
                         ws = __THPIDCTWorkspace;
                         base = info->components[c].tile;
                         asm {
-        psq_l f7, 0x0(ws), 0, 0
+        psq_l tmp7, 0x0(ws), 0, 0
         mullw itmp0, itmp2, y
-        psq_l f6, 0x80(ws), 0, 0
-        psq_l f5, 0x40(ws), 0, 0
+        psq_l tmp6, 0x80(ws), 0, 0
+        psq_l tmp5, 0x40(ws), 0, 0
         slwi off1, itmp2, 2
-        ps_add f9, f7, f6
+        ps_add tmp9, tmp7, tmp6
         add itmp0, itmp0, x
-        psq_l f4, 0xc0(ws), 0, 0
-        ps_sub f3, f7, f6
+        psq_l tmp4, 0xc0(ws), 0, 0
+        ps_sub tmp3, tmp7, tmp6
         add off1, itmp0, off1
-        ps_add f9, f9, bias
+        ps_add tmp9, tmp9, bias
         li itmp1, 0x3
-        ps_add f8, f5, f4
+        ps_add tmp8, tmp5, tmp4
         
         add out0, base, itmp0
-        ps_sub f2, f5, f4
+        ps_sub tmp2, tmp5, tmp4
         add out1, base, off1
-        ps_add f4, f9, f8
+        ps_add tmp4, tmp9, tmp8
         mtctr itmp1
-        ps_add f3, f3, bias
+        ps_add tmp3, tmp3, bias
     _L8029A0F0:
-        psq_l f11, 0x20(ws), 0, 0
-        ps_msub f2, f2, cc4, f8
-        psq_l f10, 0x60(ws), 0, 0
-        ps_sub pairValue, f9, f8
-        ps_add f1, f3, f2
-        psq_l f9, 0xa0(ws), 0, 0
-        ps_sub f13, f3, f2
-        psq_l f8, 0xe0(ws), 0, 0
-        ps_add f3, f9, f10
-        ps_sub f9, f9, f10
-        ps_add f2, f11, f8
-        ps_sub f11, f11, f8
+        psq_l tmp11, 0x20(ws), 0, 0
+        ps_msub tmp2, tmp2, cc4, tmp8
+        psq_l tmp10, 0x60(ws), 0, 0
+        ps_sub tmp12, tmp9, tmp8
+        ps_add tmp1, tmp3, tmp2
+        psq_l tmp9, 0xa0(ws), 0, 0
+        ps_sub tmp13, tmp3, tmp2
+        psq_l tmp8, 0xe0(ws), 0, 0
+        ps_add tmp3, tmp9, tmp10
+        ps_sub tmp9, tmp9, tmp10
+        ps_add tmp2, tmp11, tmp8
+        ps_sub tmp11, tmp11, tmp8
         addi ws, ws, 0x8
-        ps_add f8, f2, f3
-        ps_sub f10, f2, f3
-        psq_l f7, 0x0(ws), 0, 0
-        ps_add f3, f9, f11
-        psq_l f6, 0x80(ws), 0, 0
-        ps_add f2, f4, f8
-        ps_mul f3, f3, cc2
-        psq_l f5, 0x40(ws), 0, 0
-        ps_sub f0, f4, f8
-        ps_madd f9, f9, cc2c6a, f3
-        psq_l f4, 0xc0(ws), 0, 0
-        ps_sub f9, f9, f8
+        ps_add tmp8, tmp2, tmp3
+        ps_sub tmp10, tmp2, tmp3
+        psq_l tmp7, 0x0(ws), 0, 0
+        ps_add tmp3, tmp9, tmp11
+        psq_l tmp6, 0x80(ws), 0, 0
+        ps_add tmp2, tmp4, tmp8
+        ps_mul tmp3, tmp3, cc2
+        psq_l tmp5, 0x40(ws), 0, 0
+        ps_sub tmp0, tmp4, tmp8
+        ps_madd tmp9, tmp9, cc2c6a, tmp3
+        psq_l tmp4, 0xc0(ws), 0, 0
+        ps_sub tmp9, tmp9, tmp8
         addi itmp0, itmp0, 0x2
-        psq_st f2, 0x0(out0), 0, 6
-        ps_msub f11, f11, cc2c6s, f3
-        ps_add f2, f1, f9
-        ps_msub f10, f10, cc4, f9
-        ps_sub f1, f1, f9
-        psq_stu f2, 0x8(out0), 0, 6
-        ps_add f3, f13, f10
-        ps_add f11, f11, f10
-        psq_stu f3, 0x8(out0), 0, 6
+        psq_st tmp2, 0x0(out0), 0, 6
+        ps_msub tmp11, tmp11, cc2c6s, tmp3
+        ps_add tmp2, tmp1, tmp9
+        ps_msub tmp10, tmp10, cc4, tmp9
+        ps_sub tmp1, tmp1, tmp9
+        psq_stu tmp2, 0x8(out0), 0, 6
+        ps_add tmp3, tmp13, tmp10
+        ps_add tmp11, tmp11, tmp10
+        psq_stu tmp3, 0x8(out0), 0, 6
         addi off1, off1, 0x2
-        ps_sub f2, pairValue, f11
-        ps_add f3, pairValue, f11
-        psq_stu f2, 0x8(out0), 0, 6
-        ps_sub f2, f13, f10
-        ps_add f9, f7, f6
-        psq_st f3, 0x0(out1), 0, 6
-        ps_sub f3, f7, f6
-        ps_add f9, f9, bias
-        psq_stu f2, 0x8(out1), 0, 6
-        ps_add f8, f5, f4
-        ps_sub f2, f5, f4
-        psq_stu f1, 0x8(out1), 0, 6
+        ps_sub tmp2, tmp12, tmp11
+        ps_add tmp3, tmp12, tmp11
+        psq_stu tmp2, 0x8(out0), 0, 6
+        ps_sub tmp2, tmp13, tmp10
+        ps_add tmp9, tmp7, tmp6
+        psq_st tmp3, 0x0(out1), 0, 6
+        ps_sub tmp3, tmp7, tmp6
+        ps_add tmp9, tmp9, bias
+        psq_stu tmp2, 0x8(out1), 0, 6
+        ps_add tmp8, tmp5, tmp4
+        ps_sub tmp2, tmp5, tmp4
+        psq_stu tmp1, 0x8(out1), 0, 6
         add out0, base, itmp0
-        ps_add f4, f9, f8
-        psq_stu f0, 0x8(out1), 0, 6
-        ps_add f3, f3, bias
+        ps_add tmp4, tmp9, tmp8
+        psq_stu tmp0, 0x8(out1), 0, 6
+        ps_add tmp3, tmp3, bias
         add out1, base, off1
         bdnz _L8029A0F0
-        psq_l f11, 0x20(ws), 0, 0
-        ps_msub f2, f2, cc4, f8
-        psq_l f10, 0x60(ws), 0, 0
-        ps_sub pairValue, f9, f8
-        ps_add f1, f3, f2
-        psq_l f9, 0xa0(ws), 0, 0
-        ps_sub f13, f3, f2
-        psq_l f8, 0xe0(ws), 0, 0
-        ps_add f3, f9, f10
-        ps_sub f9, f9, f10
-        ps_add f2, f11, f8
-        ps_sub f11, f11, f8
-        ps_add f8, f2, f3
-        ps_sub f10, f2, f3
-        ps_add f3, f9, f11
-        ps_add f2, f4, f8
-        ps_mul f3, f3, cc2
-        ps_sub f0, f4, f8
-        ps_madd f9, f9, cc2c6a, f3
-        psq_st f2, 0x0(out0), 0, 6
-        ps_sub f9, f9, f8
-        ps_msub f11, f11, cc2c6s, f3
-        psq_st f0, 0x18(out1), 0, 6
-        ps_add f2, f1, f9
-        ps_msub f10, f10, cc4, f9
-        ps_sub f1, f1, f9
-        psq_st f2, 0x8(out0), 0, 6
-        ps_add f3, f13, f10
-        ps_add f11, f11, f10
-        psq_st f3, 0x10(out0), 0, 6
-        ps_sub f2, pairValue, f11
-        psq_st f1, 0x10(out1), 0, 6
-        ps_add f3, pairValue, f11
-        psq_st f2, 0x18(out0), 0, 6
-        ps_sub f2, f13, f10
-        psq_st f3, 0x0(out1), 0, 6
-        psq_st f2, 0x8(out1), 0, 6
+        psq_l tmp11, 0x20(ws), 0, 0
+        ps_msub tmp2, tmp2, cc4, tmp8
+        psq_l tmp10, 0x60(ws), 0, 0
+        ps_sub tmp12, tmp9, tmp8
+        ps_add tmp1, tmp3, tmp2
+        psq_l tmp9, 0xa0(ws), 0, 0
+        ps_sub tmp13, tmp3, tmp2
+        psq_l tmp8, 0xe0(ws), 0, 0
+        ps_add tmp3, tmp9, tmp10
+        ps_sub tmp9, tmp9, tmp10
+        ps_add tmp2, tmp11, tmp8
+        ps_sub tmp11, tmp11, tmp8
+        ps_add tmp8, tmp2, tmp3
+        ps_sub tmp10, tmp2, tmp3
+        ps_add tmp3, tmp9, tmp11
+        ps_add tmp2, tmp4, tmp8
+        ps_mul tmp3, tmp3, cc2
+        ps_sub tmp0, tmp4, tmp8
+        ps_madd tmp9, tmp9, cc2c6a, tmp3
+        psq_st tmp2, 0x0(out0), 0, 6
+        ps_sub tmp9, tmp9, tmp8
+        ps_msub tmp11, tmp11, cc2c6s, tmp3
+        psq_st tmp0, 0x18(out1), 0, 6
+        ps_add tmp2, tmp1, tmp9
+        ps_msub tmp10, tmp10, cc4, tmp9
+        ps_sub tmp1, tmp1, tmp9
+        psq_st tmp2, 0x8(out0), 0, 6
+        ps_add tmp3, tmp13, tmp10
+        ps_add tmp11, tmp11, tmp10
+        psq_st tmp3, 0x10(out0), 0, 6
+        ps_sub tmp2, tmp12, tmp11
+        psq_st tmp1, 0x10(out1), 0, 6
+        ps_add tmp3, tmp12, tmp11
+        psq_st tmp2, 0x18(out0), 0, 6
+        ps_sub tmp2, tmp13, tmp10
+        psq_st tmp3, 0x0(out1), 0, 6
+        psq_st tmp2, 0x8(out1), 0, 6
         
                         }
                     }
@@ -1948,7 +1949,15 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
 }
 
 /* fakematch (pragma): three settings around __THPGetBit only; as file
- * settings they break the rest of the unit (tried 12-23). natural: no pragma. */
+ * settings they break the rest of the unit (tried 12-23). natural: no pragma.
+ * 12-28, with the file's settings (about 12,000 generated forms): plain C is
+ * 7 of 37 lines off. With the bit taken by `asm { extrwi b, b, 1, 24 }` and
+ * the count stored by `asm { stw t, ... }`, as this file mixes C and asm
+ * elsewhere, one line is left: a dead `b` in front of the loop. The compiler
+ * puts it before every loop it finds, however it is spelled (goto, while, do,
+ * for, asm branches), and a body written wholly in one asm block stops it
+ * with an internal error in LoopDetection.c. So either the original compiled
+ * this function below -O3 or it was an asm function. */
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling off

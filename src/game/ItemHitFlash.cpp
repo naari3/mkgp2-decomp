@@ -9,23 +9,32 @@
 #include "game/DrawEffectPool.h"
 #include "game/types/VfxSlot.h"
 #include "game/DrawEffectSpawn.h"
-#include "game/KartFootEffect.h"
-static const float footKeys[5][9] = {
+#include "game/ItemHitFlash.h"
+/* The flash where an item hits a kart: DrawEffect types 2, 3 and 4 (the
+ * item's g_itemClassTable effect column; Item.cpp spawns them at the hit
+ * point) are the green, red and bio flashes. ItemHitFlash_Spawn starts one
+ * part per non-zero g_itemHitFlashResources[bank][role][slot] entry: role 0
+ * is the coloured hit burst (resource 0x1F ef_green_hit.dat, 0x20
+ * ef_red_hit.dat, 0x21 ef_bio_hit.dat) with a 0x22 ef_gray_hit.dat puff,
+ * role 1 the 0x23 ef_belt_hit.dat rings, role 2 the 0x24 spark_white.dat
+ * sparks. Each part scales and fades along its hitFlashKeys row: three
+ * (time, scale, alpha) keys, delayed by hitFlashDelay. */
+static const float hitFlashKeys[5][9] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},
     {1.0f, 6.0f, 10.0f, 0.3f, 0.96f, 1.5f, 1.0f, 1.0f, 0.0f},
     {1.0f, 6.0f, 10.0f, 0.1f, 0.6f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 8.0f, 11.0f, 0.1f, 0.87f, 1.2f, 1.0f, 1.0f, 0.0f}
 };
-const unsigned char g_kartFootResources[3][3][3] = {{{0x1F, 0x22, 0x00}, {0x23, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x20, 0x22, 0x00}, {0x23, 0x23, 0x00}, {0x24, 0x00, 0x00}}, {{0x21, 0x22, 0x00}, {0x23, 0x23, 0x23}, {0x24, 0x24, 0x00}}};
-static const unsigned char footKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
-static const float footRoleScale[3] = {0.0f, 20.0f, 100.0f};
-static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
+const unsigned char g_itemHitFlashResources[3][3][3] = {{{0x1F, 0x22, 0x00}, {0x23, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x20, 0x22, 0x00}, {0x23, 0x23, 0x00}, {0x24, 0x00, 0x00}}, {{0x21, 0x22, 0x00}, {0x23, 0x23, 0x23}, {0x24, 0x24, 0x00}}};
+static const unsigned char hitFlashKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
+static const float hitFlashRingRoll[3] = {0.0f, 20.0f, 100.0f};
+static const float hitFlashDelay[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
 struct DrawEffect;
-#define BANK (self->work.flags[0])
+#define BANK (self->work.flags[0])  /* 0 green, 1 red, 2 bio */
 #define ROLE (self->work.flags[1])
 #define SLOT (self->work.flags[2])
-void KartFootEffect_Tick(DrawEffect *self) {
+void ItemHitFlash_PartTick(DrawEffect *self) {
     Vec parent, delta;
     float t0, t1, t2, s0, s1, s2, a0, a1, a2, phase, blend;
     Vec *camera;
@@ -34,13 +43,13 @@ void KartFootEffect_Tick(DrawEffect *self) {
     }
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.resource = g_kartFootResources[BANK][ROLE][SLOT];
+        self->slot.resource = g_itemHitFlashResources[BANK][ROLE][SLOT];
         self->slot.BindResourceEx((unsigned char)self->slot.resource, 0);
         if (ROLE == 1) {
-            self->rot.z = 0.017453289f * footRoleScale[SLOT];
+            self->rot.z = 0.017453289f * hitFlashRingRoll[SLOT];
         }
-        self->work.foot.time = 0.0f;
-        self->work.foot.keyOffset = footBase[BANK][SLOT];
+        self->work.hitFlash.time = 0.0f;
+        self->work.hitFlash.keyOffset = hitFlashDelay[BANK][SLOT];
         if (self->work.driver) {
             Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &parent);
         }
@@ -49,23 +58,23 @@ void KartFootEffect_Tick(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    self->work.foot.time += 0.6666667f;
-    phase = self->work.foot.time;
+    self->work.hitFlash.time += 0.6666667f;
+    phase = self->work.hitFlash.time;
     if (20.0f < phase) {
         self->Free();
         return;
     }
     {
-        int k = footKeyIdx[BANK][ROLE][SLOT];
-        t0 = self->work.foot.keyOffset + footKeys[k][0];
-        t1 = self->work.foot.keyOffset + footKeys[k][1];
-        t2 = self->work.foot.keyOffset + footKeys[k][2];
-        s0 = footKeys[k][3];
-        s1 = footKeys[k][4];
-        s2 = footKeys[k][5];
-        a0 = footKeys[k][6];
-        a1 = footKeys[k][7];
-        a2 = footKeys[k][8];
+        int k = hitFlashKeyIdx[BANK][ROLE][SLOT];
+        t0 = self->work.hitFlash.keyOffset + hitFlashKeys[k][0];
+        t1 = self->work.hitFlash.keyOffset + hitFlashKeys[k][1];
+        t2 = self->work.hitFlash.keyOffset + hitFlashKeys[k][2];
+        s0 = hitFlashKeys[k][3];
+        s1 = hitFlashKeys[k][4];
+        s2 = hitFlashKeys[k][5];
+        a0 = hitFlashKeys[k][6];
+        a1 = hitFlashKeys[k][7];
+        a2 = hitFlashKeys[k][8];
     }
     if (phase < t0) {
         self->scale = 0.0f;
@@ -118,24 +127,24 @@ void KartFootEffect_Tick(DrawEffect *self) {
     }
 }
 
-void KartFootEffect_Spawn(DrawEffect *self) {
+void ItemHitFlash_Spawn(DrawEffect *self) {
     int bank, role, slot;
     DrawEffect *child;
     switch (self->type) {
-    case 2:
+    case DRAWFX_HIT_FLASH_GREEN:
         bank = 0;
         break;
-    case 3:
+    case DRAWFX_HIT_FLASH_RED:
         bank = 1;
         break;
-    case 4:
+    case DRAWFX_HIT_FLASH_BIO:
         bank = 2;
         break;
     }
     for (role = 0; role < 3; role++) {
         for (slot = 0; slot < 3; slot++) {
-            if (g_kartFootResources[bank][role][slot]) {
-                child = DrawEffect_SpawnDirect(KartFootEffect_Tick);
+            if (g_itemHitFlashResources[bank][role][slot]) {
+                child = DrawEffect_SpawnDirect(ItemHitFlash_PartTick);
                 if (child) {
                     Vec3_Copy(&child->pos, &self->pos);
                     child->work.flags[0] = bank;

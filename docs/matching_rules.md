@@ -74,6 +74,13 @@ below say the same thing.
   A class table with zero words at its end: check first whether they are
   padding or another class's table that the linker dropped.
   clCSOrgKartModel's five "pure slots" were clCSModelInterface's table.
+- 2026-12-28 07:50Z: every game source is built with one set of flags,
+  `cflags_game` in configure.py (`-RTTI on -Cpp_exceptions on -use_lmw_stmw on
+  -rostr`). Do not repeat them in `extra_cflags`, do not switch them off for a
+  file, and do not write `#pragma exceptions`: 466 units keep the image without.
+  A line adds only `-inline deferred...`, `-sym on` and include paths. Extra
+  exception entries or type records in our object belong to functions the
+  linker drops (weak copies, expanded statics).
 - 2026-12-27 20:10Z: no `force_active` for data nothing reads. The list in
   config/GNLJ82/config.yml and five `#pragma force_active` blocks were not
   needed; one (Sci2CardRW.cpp, 16 bytes of .bss) is left. Try without first.

@@ -3,13 +3,13 @@
 
 #include "game/types/Vec.h"
 
-struct SharedRef;
+struct HomingReticle;
 
 /* A shared homing-target effect (HomingMarker.cpp holds the constructor
  * and destructor); the KP mini-game gives each of its shells one too. */
 typedef struct EffectHandle EffectHandle;
 struct EffectHandle {
-    /* 0x000 */ struct SharedRef *ref;
+    /* 0x000 */ struct HomingReticle *reticle;
     /* 0x004 */ Vec anchor;
     /* 0x010 */ Vec cur;
     /* 0x01C */ float blend;

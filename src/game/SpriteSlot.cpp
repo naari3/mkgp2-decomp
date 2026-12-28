@@ -46,12 +46,6 @@ void SpriteSlot::SetAnimFrameAndApplyScale(signed char anim, float frame) {
  * JointByName_GetMatrix4x4Transposed @ 0x800D6728 (size 0xB8)
  * JointByName_GetWorldPosition       @ 0x800D67E0 (size 0xF4)
  *
- * Three adjacent single-fn reversed-extab groups merged into one TU
- * (extab 0x8000B204..0x8000B21C, extabindex 0x80023894..0x800238B8,
- * .text 0x800D6670..0x800D68D4). Built with CW 1.3.2 +
- * `#pragma exceptions on` so all three extab/extabindex pairs are
- * auto-emitted in fn definition order.
- *
  * Each function resolves an HSD_JObj joint by name from the holder's
  * model (+0x4), lazily refreshes the joint matrix when the dirty flag
  * is set (inlined HSD_JObjGetMtx pattern, assert lines 0x47C / 0x25D
@@ -357,7 +351,7 @@ void SpriteSlot::TickAnim() {
 
 
 static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot) {
-    const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->cls].anims[slot->anim];
+    const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->modelIndex].anims[slot->anim];
     return anim->start + slot->frame;
 }
 
@@ -367,18 +361,18 @@ static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot) {
 static inline void SpriteSlot_SelectRow(SpriteSlot *self, int row, float offset) {
     float frame;
     self->anim = row;
-    frame = offset + g_itemDescriptorTable[self->cls].anims[self->anim].start;
-    if (g_itemDescriptorTable[self->cls].anims[self->anim].end < frame) {
-        frame = g_itemDescriptorTable[self->cls].anims[self->anim].end;
+    frame = offset + g_itemDescriptorTable[self->modelIndex].anims[self->anim].start;
+    if (g_itemDescriptorTable[self->modelIndex].anims[self->anim].end < frame) {
+        frame = g_itemDescriptorTable[self->modelIndex].anims[self->anim].end;
     }
     self->state = SPRITE_ANIM_PLAYING;
-    self->frame = frame - g_itemDescriptorTable[self->cls].anims[self->anim].start;
+    self->frame = frame - g_itemDescriptorTable[self->modelIndex].anims[self->anim].start;
 }
 
 void SpriteSlot::InitLoop(unsigned char modelIndex) {
     this->flags = 0;
     this->mode = 0;
-    this->cls = modelIndex;
+    this->modelIndex = modelIndex;
     this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     this->object->SetJObjFlagsAll(0x800);
     this->object->SetAnimSpeed(0.0f);
@@ -400,7 +394,7 @@ void SpriteSlot::InitLoop(unsigned char modelIndex) {
 void SpriteSlot::InitNonLoop(unsigned char modelIndex) {
     this->flags = 0;
     this->mode = 1;
-    this->cls = modelIndex;
+    this->modelIndex = modelIndex;
     this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     this->object->SetAnimSpeed(0.0f);
     this->speed = 1.0f;

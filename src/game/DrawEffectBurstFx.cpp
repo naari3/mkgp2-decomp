@@ -46,9 +46,9 @@ void DrawEffect_WaterTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (Rand_RangeIntMax(0x10) % 2) {
-            self->slot.BindResourceEx(0x84, 0);
+            self->slot.BindResourceEx(0x84, 0); /* eff_tip_water1.dat */
         } else {
-            self->slot.BindResourceEx(0x85, 0);
+            self->slot.BindResourceEx(0x85, 0); /* eff_tip_water2.dat */
         }
         self->slot.alpha = 1.0f;
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
@@ -115,7 +115,7 @@ void DrawEffect_Cb_YellowAura_Tick(DrawEffect *self) {
         for (i = 0; i < 2; i++) {
             links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (links->children[i] != 0) {
-                links->children[i]->slot.BindResourceEx(0x8B, 0);
+                links->children[i]->slot.BindResourceEx(0x8B, 0); /* eff_tip_aura_yellow.dat */
                 links->children[i]->slot.alpha = alpha[i];
                 links->children[i]->scale = scale[i];
                 links->children[i]->slot.SetScaleUniform(links->children[i]->scale);
@@ -169,7 +169,7 @@ void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
 void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
     switch (self->state) {
     case 0:
-        self->slot.BindResourceEx(0x12, 0);
+        self->slot.BindResourceEx(0x12, 0); /* kiri.dat */
         Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
         self->work.scaled.grow = 1.0f;
@@ -208,7 +208,7 @@ void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x75, 0);
+        self->slot.BindResourceEx(0x75, 0); /* isekifire.dat */
         switch (self->variant) {
         case 0:
             self->scale = 0.6f;
@@ -275,10 +275,10 @@ void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->type) {
-        case 0xA:
+        case DRAWFX_SMOKE_SMALL:
             self->variant = 0;
             break;
-        case 0xB:
+        case DRAWFX_SMOKE_LARGE:
             self->variant = 1;
             break;
         }
@@ -310,7 +310,7 @@ void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
 void DrawEffect_Cb_Smoke_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x6D, 0);
+        self->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
         self->work.sparkle.grow = 1.0f;
         self->slot.alpha = 0.0f;
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);

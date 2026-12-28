@@ -276,25 +276,25 @@ static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction)
 }
 void clFRnkDisp::UpdateReaction() {
     ItemEffectBus *status = render->itemBus;
-    int reaction = -1;
+    int reaction = clFaceEffect::FACEMARK_NONE;
     if (TestBusFlag(status, ITEMFX_RAKUGAKI)) {
-        reaction = 0;
+        reaction = clFaceEffect::FACEMARK_PEN;
     } else if (status->mask & ITEMFX_HANAKUSO) {
-        reaction = 4;
+        reaction = clFaceEffect::FACEMARK_WARIO;
     } else if (status->mask & ITEMFX_PIE) {
-        reaction = 2;
+        reaction = clFaceEffect::FACEMARK_PIE;
     } else if (status->mask & ITEMFX_PUMP_HIT) {
-        reaction = 3;
+        reaction = clFaceEffect::FACEMARK_PUMP;
     } else if (status->mask & ITEMFX_HIGE_MISSILE) {
-        reaction = 5;
+        reaction = clFaceEffect::FACEMARK_WALUIGI;
     } else if (status->mask & ITEMFX_DODEKA_ENPITU) {
-        reaction = 6;
+        reaction = clFaceEffect::FACEMARK_PENCIL;
     } else if (status->mask & ITEMFX_KAMEN) {
         int n = render->GetHitFaceVariant();
         if (n < 0) {
-            reaction = 7;
+            reaction = clFaceEffect::FACEMARK_MASK;
         } else {
-            reaction = n + 7;
+            reaction = n + clFaceEffect::FACEMARK_MASK;
         }
     } else if (status->mask & ITEMFX_AMA_GUMO) {
         reaction = -2;

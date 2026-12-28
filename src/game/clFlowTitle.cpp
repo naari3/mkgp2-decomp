@@ -22,7 +22,7 @@ extern unsigned char g_flowTitleActive;
 extern "C" {
 #include "game/CreditMgr.h"
 #include "game/clFlow.h"
-/* Returns the attract-mode clAttract (ZoneList_Attract.cpp), a clJobRunner. */
+/* Returns the attract-mode clAttract (clAttract.cpp), a clJobRunner. */
 struct clJobRunner;
 struct clJobRunner *clAttract_Create(void);
 }

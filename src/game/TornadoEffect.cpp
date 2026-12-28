@@ -628,7 +628,7 @@ void TornadoEffect::SpawnHitEffect(float x, float y, float z, float centerX, flo
                                    float scale) {
     if (this->x14) {
         Vec pos = { x, y, z };
-        DrawEffect_SpawnWithDescriptor(0, pos);
+        DrawEffect_SpawnWithDescriptor(DRAWFX_NONE, pos);
     }
 }
 
@@ -696,9 +696,9 @@ void TornadoEffect::ResumeTireEffect(float v) {
 }
 
 /* 0x80057738 size:0x54 */
-void TornadoEffect::SetTerrainTypes(unsigned int a, unsigned int b) {
-    this->leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(a));
-    this->rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(b));
+void TornadoEffect::SetTerrainTypes(unsigned int leftFlags, unsigned int rightFlags) {
+    this->leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(leftFlags));
+    this->rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(rightFlags));
 }
 
 /* 0x8005771C size:0x1C */
@@ -1001,7 +1001,7 @@ TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float
 void TornadoEffect::InitDetails(KartDriver *drv, float x, float y, float z) {
     int i;
     Vec pos = { x, y, z };
-    this->effect = DrawEffect_SpawnWithDescriptor(1, pos);
+    this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);
     this->matrixRow.x = 0.0f;
     this->matrixRow.y = 0.0f;

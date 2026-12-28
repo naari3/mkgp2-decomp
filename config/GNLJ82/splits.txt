@@ -512,7 +512,7 @@ game/clDrawManager.cpp:
 	.sdata      start:0x806CEF78 end:0x806CEF88
 	.sdata2     start:0x806D2F20 end:0x806D2F40
 
-game/ItemEffectState.cpp:
+game/RearTargetPicker.cpp:
 	extab       start:0x80008620 end:0x80008640
 	extabindex  start:0x80021494 end:0x800214C4
 	.text       start:0x8007ADC0 end:0x8007B798
@@ -982,7 +982,7 @@ game/DrawEffectSpriteFx.cpp:
 	.sbss       start:0x806D14B0 end:0x806D14B8
 	.sdata2     start:0x806D5018 end:0x806D5168
 
-game/KartFootEffect.cpp:
+game/ItemHitFlash.cpp:
 	extab       start:0x8000A710 end:0x8000A720
 	extabindex  start:0x80022C04 end:0x80022C1C
 	.text       start:0x800B4C28 end:0x800B510C
@@ -1145,7 +1145,7 @@ game/ItemObject_Teresa.cpp:
 	.data       start:0x80421008 end:0x80421030
 	.sdata2     start:0x806D5C60 end:0x806D5CB8
 
-game/ItemObject_Tick_Kind2c_Horn.cpp:
+game/ItemObject_Klaxon.cpp:
 	extab       start:0x8000B564 end:0x8000B56C
 	extabindex  start:0x80023D2C end:0x80023D38
 	.text       start:0x800E4F18 end:0x800E5380
@@ -1257,7 +1257,7 @@ game/BlockItem.cpp:
 	.data       start:0x80421710 end:0x80421738
 	.sdata2     start:0x806D6088 end:0x806D60B0
 
-game/KartImpactRingItem_Update.cpp:
+game/HonooNoMotoFlame.cpp:
 	extab       start:0x8000B69C end:0x8000B6A4
 	extabindex  start:0x80023F00 end:0x80023F0C
 	.text       start:0x800F38F8 end:0x800F3B20
@@ -1657,7 +1657,7 @@ game/clAreaData.cpp:
 	.sdata      start:0x806CF470 end:0x806CF488
 	.sdata2     start:0x806D6E50 end:0x806D6E58
 
-game/ZoneList_Attract.cpp:
+game/clAttract.cpp:
 	extab       start:0x8000BE44 end:0x8000BE88
 	extabindex  start:0x8002483C end:0x8002486C
 	.text       start:0x80123F34 end:0x801240B4

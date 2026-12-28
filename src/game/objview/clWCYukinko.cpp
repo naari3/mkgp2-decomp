@@ -202,6 +202,9 @@ static inline void UpdateParticle(YukinkoParticle *p) {
         }
     }
 }
+/* Scrolls each spirit's texture, and while the camera is within 1500 units
+ * blows a particle from its mouth every 2-7 frames. Sound 0x2D loops at the
+ * nearest spirit. Then the 60 particles move on. */
 void clWCYukinko::Update() {
     YukinkoParticle *p;
     int i;

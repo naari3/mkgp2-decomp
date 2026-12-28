@@ -188,6 +188,10 @@ static inline void SwingAirShipPathState(AirShipPathState *p, float swing, float
         HSD_JObjSetRotationY(p->joint[1], turn);
     }
 }
+/* Draws each airship whose 400-unit sphere (150 above its path point) is in
+ * view: sets the swing and turn of joint 1 from the two phases and the
+ * propeller spin (joints 2 and 3), then draws the ships' opaque parts
+ * (pass mask 1) and after them the edged and translucent parts (6). */
 void clMRAirShip::Draw() {
     unsigned char visible[2];
     AirShipPathState *p;

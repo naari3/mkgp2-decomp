@@ -123,7 +123,7 @@ public:
     virtual ~clEzTop();
     clEzTopInterface *scene;
     int cup, longRound, variant, reverse, startAnim, timer, enemyMax, randomItem;
-    int role, modeFlag, character, kart, menuId, mode, roundIndex, timerOn, enemyLevel;
+    int role, itemChoiceMode, character, kart, menuId, mode, roundIndex, timerOn, enemyLevel;
     CreditHud *display;
 };
 
@@ -151,7 +151,7 @@ clEzTop::~clEzTop() {
     RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
     g_characterId = (CharacterId)character;
     signed char firstItem = g_ezTopDefaultItems[0];
-    g_itemChoiceMode = modeFlag;
+    g_itemChoiceMode = itemChoiceMode;
     RaceSlot_SetItemSlotByte(slot, 0, firstItem);
     signed char item = g_ezTopDefaultItems[1];
     RaceSlot_SetItemSlotByte(slot, 1, item);
@@ -200,7 +200,7 @@ int clEzTop::Update() {
             startAnim = scene->startAnim;
             randomItem = scene->randomItem;
             role = scene->role;
-            modeFlag = scene->modeFlag;
+            itemChoiceMode = scene->itemChoiceMode;
             g_ezTopDefaultItems[0] = scene->items[0];
             g_ezTopDefaultItems[1] = scene->items[1];
             g_ezTopDefaultItems[2] = scene->items[2];
@@ -240,7 +240,7 @@ clEzTop::clEzTop() {
     timer = 1;
     enemyMax = 5;
     character = g_characterId;
-    modeFlag = 1;
+    itemChoiceMode = 1;
     menuId = 43;
     mode = g_gameMode;
     roundIndex = g_roundIndex;
@@ -280,7 +280,7 @@ clEzTop::clEzTop() {
         scene->startAnim = startAnim;
         scene->randomItem = randomItem;
         scene->role = role;
-        scene->modeFlag = modeFlag;
+        scene->itemChoiceMode = itemChoiceMode;
         scene->items[0] = g_ezTopDefaultItems[0];
         scene->items[1] = g_ezTopDefaultItems[1];
         scene->items[2] = g_ezTopDefaultItems[2];
@@ -299,7 +299,7 @@ clEzTopInterface::clEzTopInterface() {
     role = g_localPcbRole;
     timer = 1;
     enemyMax = 5;
-    modeFlag = 1;
+    itemChoiceMode = 1;
     character = g_characterId;
     mode = g_gameMode;
     roundIndex = g_roundIndex;
@@ -605,7 +605,7 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 20, "Item2 : %s", GetItemDataEntry_Bounded(items[2])->name);
     OverlayText(2, 3, 22, "ITEM SELECT TEST->");
     widgets[0]->Draw();
-    if (modeFlag == 1) {
+    if (itemChoiceMode == 1) {
         widgets[1]->Draw();
         widgets[2]->Draw();
     }

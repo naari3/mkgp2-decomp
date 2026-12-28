@@ -56,7 +56,7 @@ namespace nsFlowBtPlease {
 class clPlayerPlate : public nsMenuUtil::clMenuNode {
 public:
     clPlayerPlate(int frames, float fromX, float toX, float panelY,
-                  int position, int screen, int character, unsigned char variant,
+                  int position, int screen, int character, unsigned char specialKart,
                   int unused, const char *name, int number, const char *detail, int label,
                   clCamera *scene_, LObjList *lights_);
     virtual void Update();
@@ -73,9 +73,9 @@ public:
     unsigned char hideMark;
     TextManager text0, text1, text2;
     float labelPos[4][2];
-    unsigned char alternate;
+    unsigned char noPhoto;     /* no camera photo: resource is the namCAM_CPU face */
     short labelA, labelB;
-    unsigned char labelVariant;
+    unsigned char emblemLabel; /* labelA is a win-streak emblem, not the character label */
 };
 }
 
@@ -136,7 +136,9 @@ static inline int RankingNameOffset(void) {
     return -6;
 }
 
-enum RankingDriverMode { RankingDriverNormal, RankingDriverAlternate = 2 };
+/* KartDriver's model set: 0 cart_*.dat, 1 gold_*.dat, 2 sp_cart_*.dat (the
+ * special kart, without the mid and low models). */
+enum PlateKartModel { PlateKartNormal, PlateKartSpecial = 2 };
 
 static inline void SetTrack(FadeTrack *t, float from, float to, float speed) { t->SetAll(from, to, speed, 0.0f, from); }
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
@@ -196,7 +198,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     ResCtrl ctrl;
     ctrl.resId = resource;
     ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
-    if (alternate == 0) {
+    if (noPhoto == 0) {
         ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
     }
     ctrl.DrawOnce(6);
@@ -211,7 +213,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         ctrl.Clear();
         ctrl.resId = labelA;
         float offset = 0.0f;
-        if (labelVariant == 0) {
+        if (emblemLabel == 0) {
             offset = 6.8888893f;
         }
         ctrl.Show(labelPos[3][0] + tracks[3].value, (y + labelPos[3][1]) - offset, 1.0f);
@@ -242,16 +244,16 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
 }
 
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
-        int position, int screen, int character, unsigned char variant, int unused,
+        int position, int screen, int character, unsigned char specialKart, int unused,
         const char *name, int number, const char *detail, int label, clCamera *scene_, LObjList *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
       placement(&rankingPlacements[position]),
       back(new Sprite(0x1E1, 1, 0)), front(new Sprite(0x1E0, 1, 0)),
       mark(new Sprite(0xCA, 1, 0)),
-      driver(new KartDriver(6, character, matrix, 0, 0, variant == 1 ? RankingDriverAlternate : RankingDriverNormal)),
+      driver(new KartDriver(6, character, matrix, 0, 0, specialKart == 1 ? PlateKartSpecial : PlateKartNormal)),
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
-    alternate = 0;
-    labelVariant = 0;
+    noPhoto = 0;
+    emblemLabel = 0;
     tracks[3].SetAll(fromX, toX, 0.06666667f, 0.0f, fromX);
     mark->SetFlag(1);
     mark->layer = 7;
@@ -303,14 +305,14 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     } else {
         Sprite_SetAnimParam(front.get(), 0xC32, RES_BLANK);
         labelA = FaceEffect_GetEmblemId(label - 1);
-        labelVariant = 1;
+        emblemLabel = 1;
     }
     if (label >= 0) {
         resource = screen + 0x2B00;
         Sprite_SetAnimParam(front.get(), 0xC24, RES_BLANK);
         labelB = FaceEffect_GetEmblemRes(screen);
     } else {
-        alternate = 1;
+        noPhoto = 1;
         resource = rankingResources[character];
         Sprite *sprite = front.get();
         short anim = FaceEffect_GetEmblemRes(screen);
