@@ -1,11 +1,11 @@
-#ifndef GAME_TYPES_CARDENTRY_H
-#define GAME_TYPES_CARDENTRY_H
+#ifndef GAME_TYPES_OLDCARDREWRITE_H
+#define GAME_TYPES_OLDCARDREWRITE_H
 
-/* CardEntry (0x30): the step of the card flow (clFlowCard +0x24) for a
+/* OldCardRewrite (0x30): the step of the card flow (clFlowCard +0x24) for a
  * Mario Kart Arcade GP 1 card (version 0/1): it says so and asks whether to
  * rewrite the card as a GP 2 card, after which GP 1 can no longer use it.
  * The result scene's card menu (clRsCard) runs it too.
- * Its members are defined in game/flowcard/card_entry.hpp, which only
+ * Its members are defined in game/flowcard/old_card_rewrite.hpp, which only
  * clFlowCard.cpp includes; other units call them out of line. */
 
 #include "game/types/clFlowCard.h"   /* Own */
@@ -18,7 +18,7 @@ struct ChoicePanel;
 struct CoinCounter;
 namespace nsMenuUtil { struct clMenuNode; }
 
-struct CardEntry {
+struct OldCardRewrite {
     /* Steps: wait for the panel, let the player rewrite the card or not
      * (CHOICE), show "data transferred" or eject the card, close. NOTICE
      * shows a message (cards off, or no new card for a used-up card); ERROR
@@ -44,8 +44,8 @@ struct CardEntry {
     int errCode;
     const char *errTex;
     unsigned char unused2C; /* cleared by the constructor, never read */
-    CardEntry(unsigned char withItems);
-    ~CardEntry();
+    OldCardRewrite(unsigned char withItems);
+    ~OldCardRewrite();
     bool EjectDone();
     void TickPanelOpen();
     void TickChoice();
@@ -62,4 +62,4 @@ struct CardEntry {
     }
 };
 
-#endif /* GAME_TYPES_CARDENTRY_H */
+#endif /* GAME_TYPES_OLDCARDREWRITE_H */

@@ -1,5 +1,5 @@
 /* 0x801D4118..0x801D43C4: convert a version 0/1 card record (a Mario Kart
- * Arcade GP 1 card, which CardEntry offers to rewrite) into PlayerData. */
+ * Arcade GP 1 card, which OldCardRewrite offers to rewrite) into PlayerData. */
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"

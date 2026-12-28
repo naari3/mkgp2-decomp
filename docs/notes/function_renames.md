@@ -4885,3 +4885,10 @@ PhysicsCollisionHit and PhysicsCollisionBody (PhysicsCollisionPrivate.h) are gon
 | Address | Old | New |
 |---|---|---|
 | 0x801EC818 | `SetCollidedObject__19clEnemyRunInterfaceFPv` | `SetCollidedObject__19clEnemyRunInterfaceFP15CollisionObject` |
+`CardEntry` is `OldCardRewrite` (include/game/types/OldCardRewrite.h, members in
+include/game/flowcard/old_card_rewrite.hpp): it tells the player the card is a
+Mario Kart Arcade GP 1 card and asks whether to rewrite it for GP 2
+(LANG_OLD_CARD*). `__ct__9CardEntryFUc` .. `Draw__9CardEntryFv` are
+`__ct__14OldCardRewriteFUc` .. `Draw__14OldCardRewriteFv`, with the two local
+statics of the constructor; clFlowCard's `STATE_ENTRY`/`entry` are
+`STATE_OLD_CARD`/`oldCard`.

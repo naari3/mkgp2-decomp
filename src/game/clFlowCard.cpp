@@ -1,6 +1,6 @@
 /* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and
  * the flow pieces it runs in turn: the card read (CardRead), then by the
- * result the rewrite of a GP 1 card (CardEntry), a card purchase (CardBuy),
+ * result the rewrite of a GP 1 card (OldCardRewrite), a card purchase (CardBuy),
  * a coin wait (CoinWait) and the name entry (NameEntry) for a new card, and
  * the pages of what the card holds (clFlowCardCheck) before the flow goes
  * on. */
@@ -127,7 +127,7 @@ typedef nsMenuUtil::clStringNode TextNode;
         }                                                               \
     }
 
-#include "game/types/CardEntry.h"
+#include "game/types/OldCardRewrite.h"
 
 
 /* 0x24: "buy a new card" step (main flow +0x20). */
@@ -391,7 +391,7 @@ struct SpritePairOwner;
 #include "game/ChoicePanelInline.h"
 
 
-/* CardEntry's caption layout per language, indexed by isEnglishVersion(), which
+/* OldCardRewrite's caption layout per language, indexed by isEnglishVersion(), which
  * is 0 in this Japanese build: [0] Japanese, [1] English. */
 const float g_cardEntryCaptionScale[2] = { 0.8f, 0.65f };
 const float g_cardEntryCaptionX[2] = { 340.0f, 392.0f };
@@ -423,7 +423,7 @@ template <class T> void ShowLabels(const T *list, int n, int layer) {
     }
 }
 
-#include "game/flowcard/card_entry.hpp"
+#include "game/flowcard/old_card_rewrite.hpp"
 #include "game/flowcard/string_node.hpp"
 
 clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
@@ -432,7 +432,7 @@ clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
     check = 0;
     state = STATE_READ;
     buy = 0;
-    entry = 0;
+    oldCard = 0;
     usedUp = 0;
     legacyCard = 0;
     SetSyncTarget(FLOW_CARD);
@@ -453,7 +453,7 @@ clFlowCard::~clFlowCard() {
     delete name;
     delete check;
     delete buy;
-    delete entry;
+    delete oldCard;
     if (Sci2Card_IsCardInReader() == 1) {
         CardPrint_QueueName();
     }
@@ -476,8 +476,8 @@ int clFlowCard::Update() {
             } else if (g_gameMode == GAMEMODE_VS) {
                 state = STATE_DONE;
             } else if (legacyCard == 1) {
-                entry = new CardEntry(0);
-                state = STATE_ENTRY;
+                oldCard = new OldCardRewrite(0);
+                state = STATE_OLD_CARD;
             } else if (usedUp == 1) {
                 buy = new CardBuy(0);
                 state = STATE_BUY;
@@ -505,14 +505,14 @@ int clFlowCard::Update() {
                 state = STATE_DONE;
             }
         }
-    } else if (state == STATE_ENTRY) {
-        entry->Update();
-        if (entry->IsDone() == 1) {
-            if (entry->ok == 0) {
+    } else if (state == STATE_OLD_CARD) {
+        oldCard->Update();
+        if (oldCard->IsDone() == 1) {
+            if (oldCard->ok == 0) {
                 usedUp = 0;
             }
-            delete entry;
-            entry = 0;
+            delete oldCard;
+            oldCard = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (usedUp == 1) {
@@ -580,7 +580,7 @@ void clFlowCard::Draw() {
         check->Draw();
     } else if (state == STATE_BUY) {
         buy->Draw();
-    } else if (state == STATE_ENTRY) {
-        entry->Draw();
+    } else if (state == STATE_OLD_CARD) {
+        oldCard->Draw();
     }
 }
