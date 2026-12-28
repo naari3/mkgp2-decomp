@@ -93,6 +93,8 @@ int PathCursor::FindNearest(float *outDist, float x, float y, float z, float max
     return best;
 }
 
+/* How far (x, z) lies from point `step` towards the point before it, on the
+ * ground plane; -1 when it lies on the other side or there is no path. */
 inline float PathCursor::ProjectAlongSegment(int step, float x, float z) {
     Vec dir;
     Vec to;
@@ -170,6 +172,7 @@ Waypoint *PathCursor::Advance() {
     return &points[cursor];
 }
 
+/* Moves the cursor to point index; 0 when index is out of range. */
 Waypoint *PathCursor::SetIndex(int index) {
     if (points == 0) {
         return 0;

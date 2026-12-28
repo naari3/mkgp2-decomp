@@ -202,6 +202,7 @@ clGameMain::~clGameMain() {
     PlayerData_UsePlay(&g_playerData);
 }
 
+/* One frame of the race scene, then the title tracker's per-frame step. */
 int clGameMain::Update() {
     int ret;
     clRankLog *log;
