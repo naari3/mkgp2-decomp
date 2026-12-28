@@ -36,6 +36,10 @@ short g_spritePreloadIds[50];
 extern "C" void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
 extern "C" int SprFile_Relocate(SpriteAnimData *f, short *params);
 
+/* Starts a preload list (g_spriteSystemInited counts its entries, -1 for
+ * none), so that the sprites a screen loads keep their resources until
+ * SpriteSystem_ReleaseResources (the character and class select flows).
+ * Returns 1. */
 int SpriteSystem_EnsureInit(void) {
     if (g_spriteSystemInited != -1) {
         return 1;
@@ -44,6 +48,8 @@ int SpriteSystem_EnsureInit(void) {
     return 1;
 }
 
+/* Releases every resource on the preload list and ends it. Returns 0 without
+ * one. */
 int SpriteSystem_ReleaseResources(void) {
     int i;
     if (g_spriteSystemInited == -1) {
@@ -56,6 +62,9 @@ int SpriteSystem_ReleaseResources(void) {
     return 1;
 }
 
+/* Reads sprite animation file name and relocates it (params, when given, in
+ * place of its own parameter table), then preloads its resources when asked.
+ * The first load also clears the SprSlot handles. */
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
     SpriteAnimData *d;
     if (g_spriteAnimDataRefCount == 0) {
@@ -101,6 +110,7 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
     return 1;
 }
 
+/* Releases d's resources, unless a preload list keeps them. */
 static void ReleaseParams(SpriteAnimData *d) {
     int i;
     if (d != 0 && g_spriteSystemInited == -1) {
@@ -131,6 +141,7 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
     return 1;
 }
 
+/* Destroys every SprSlot handle. */
 void SprSlot_ClearAll(void) {
     int i;
     for (i = 0; i < 200; i++) {
@@ -214,6 +225,8 @@ static void OffsetChannel(short &value, float base, short offset) {
     if (value < 0) value = 0;
 }
 
+/* The colour last set by SprSlot_SetColor plus an offset a channel (0-255;
+ * past 255 it wraps). */
 void SprSlot_SetColorOffset(short r, short g, short b, short a) {
     short red, green, blue, alpha;
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
@@ -230,6 +243,7 @@ void SprSlot_SetColorOffset(short r, short g, short b, short a) {
     }
 }
 
+/* Shows the slot's sprite and moves on to the next slot. */
 void SprSlot_Commit(void) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
         SpriteHandle_SetActiveFlag(g_sprSlotHandles[g_sprSlotCount], 1);
