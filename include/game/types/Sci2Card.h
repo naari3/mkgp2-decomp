@@ -56,6 +56,7 @@ enum Sci2CardCmd {
 /* The card reader link on the Triforce SCI2 port (Sci2Card.cpp). */
 typedef struct Sci2Card {
     Sci2Card();
+    inline ~Sci2Card(); /* Sci2Card.cpp */
     void AllocAndOpenSci2();
     unsigned char BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
                               unsigned char subCmd, unsigned char *data, int dataLen);

@@ -13978,6 +13978,24 @@ Update. Any named local does the same, e.g. the natural
 `clMnSetting *setting = clMnSetting_GetInstance();`. So look at which function
 differs: if the edit of one function changes its caller, it is the inline size.
 
+### A written pointer in .sdata2: a mutable member of a const object (12-28)
+
+g_sci2CardInstance lies in .sdata2 and is written at run time. It was a
+`Sci2Card *const` written through a cast. `struct Sci2CardPtr { mutable
+Sci2Card *p; }; const Sci2CardPtr g = {0};` gives the same code with plain
+reads, writes and `delete g.p`: MWCC treats the pointer as constant (it reads it
+again for every use of the inlined destructor's `this`) and still puts it in
+.sdata2.
+
+### `delete` on a `void *` and `operator delete(p)` are leftovers (12-28)
+
+`static inline void Free(void *p) { if (p) delete p; }` and
+`if (p) operator delete(p);` stood for a plain `delete p` of a class with an
+inline destructor (empty, or the one that prints "... _dt"). Ten of them went
+in one pass, all at the first try (clButtonLamp, clEnemyParam, FlowPanel,
+PathData, clNameDisp, Sci2Card). Also try the real type for every `void *`
+parameter of a small inline: most of the casts inside were not needed.
+
 ### Which gotos are real (12-28)
 
 - `goto advance` in front of `jobj = next` at the end of a loop body is

@@ -240,9 +240,7 @@ clFlowKart::~clFlowKart() {
     delete sprites[3];
     delete sprites[4];
     delete sprites[5];
-    if (classText != 0) {
-        operator delete(classText);
-    }
+    delete classText;
     ReleaseResource(RES_CHARA_NAME);
 }
 

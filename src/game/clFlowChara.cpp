@@ -327,9 +327,7 @@ clFlowChara::~clFlowChara() {
     delete stats[0];
     delete stats[1];
     delete stats[2];
-    if (texMgr != 0) {
-        operator delete(texMgr);
-    }
+    delete texMgr;
     for (i = 0; i < CHARA_COUNT; i++) {
         delete normals[i];
         delete alternateNormals[i];

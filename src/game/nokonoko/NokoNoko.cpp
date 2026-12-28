@@ -558,9 +558,7 @@ void NokoNoko_Shutdown(void) {
         while (g_nokonokoHead != 0) {
             NokoNoko *n = g_nokonokoHead;
             g_nokonokoHead = n->next;
-            if (n != 0) {
-                operator delete(n);
-            }
+            delete n;
         }
         for (i = 0; i < 4; i++) {
             if (g_nokonokoModels[i] != 0) {
