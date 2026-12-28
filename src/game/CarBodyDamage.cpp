@@ -434,13 +434,13 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->vel.Sub(up);
     Vec3c v;
     v = self->vel;
-    Car_Vec3Normalize(&v);
+    v.Normalize();
     Vec3c axis;
     CopyVector(&axis,&up);
     CrossVector(&axis,&v,&axis);
     float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
-        Car_Vec3Normalize(&axis);
+        axis.Normalize();
         self->axis = axis;
     } else {
         self->axis.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
@@ -592,13 +592,13 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     up.Normalize();
     {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); up.Scale(dot);}
     v.Sub(up);
-    Car_Vec3Normalize(&v);
+    v.Normalize();
     Vec3c axis;
     CopyVector(&axis, &v);
     CrossVector(&axis, &up, &axis);
     float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
-        Car_Vec3Normalize(&axis);
+        axis.Normalize();
         self->spin = axis;
     } else {
         self->spin.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);

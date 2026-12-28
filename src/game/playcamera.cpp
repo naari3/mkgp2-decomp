@@ -599,7 +599,7 @@ void clPlayCamera::SetHoldMode(int value) {
     GetCourseScene3D()->GetEyePosition(&cam);
     SetVec(&camPos, cam.x, cam.y, cam.z);
     SetVec(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
-    Car_Vec3Normalize(&axis);
+    axis.Normalize();
     unused94 = 0.0f;
 }
 
