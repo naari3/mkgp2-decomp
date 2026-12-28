@@ -1,4 +1,7 @@
-/* clKPSekizou (0x8016FC14..0x8016FE44): placed stone statue map effect. */
+/* clKPSekizou (0x8016FC14..0x8016FE44): the stone statue on the Bowser's
+ * Castle course (KP_sekizou.dat), placed at a course joint and turned to
+ * -45 degrees, or 90 in the reverse round. It does nothing each frame; deleting it
+ * stops sound 0x34. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/HSD_JObj.h"
 
