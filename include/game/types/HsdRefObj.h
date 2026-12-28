@@ -3,8 +3,9 @@
 
 #include "game/types/HSD_ClassInfo.h"
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* The header every sysdolphin object starts with (sysdolphin's HSD_Obj:
+ * its class and reference count), as game code sees an HSD object when it
+ * drops a reference to it (HsdRefInline.h). */
 typedef struct HsdRefObj HsdRefObj;
 struct HsdRefObj {
     /* 0x000 */ HSD_ClassInfo *klass;
