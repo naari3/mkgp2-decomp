@@ -69,6 +69,9 @@ unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
     return item->work[index];
 }
 
+/* Takes a race slot for the item (RACESLOT_ID_TERESA for the Boo,
+ * RACESLOT_ID_TRACKER for the rest), with phase NONE, so that it is given a
+ * target kart. */
 void ItemTracker_AcquireLock(ItemObject *self) {
     int slot;
     int phase;
@@ -94,6 +97,7 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     self->common.contactState = 1;
 }
 
+/* Frees the item's race slot, if it has one. */
 void ItemTracker_ReleaseLock(ItemObject *self) {
     int slot;
 
@@ -111,6 +115,9 @@ void ItemTracker_ReleaseLock(ItemObject *self) {
     self->common.contactState = 0;
 }
 
+/* enable != 0: the slot is open for a target again (phase NONE) and the
+ * item's hitCooldown restarts at 300; 0: the slot is RACESLOT_PHASE_LOCKED
+ * on its current target. */
 void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
     int slot;
     int phase;
@@ -142,6 +149,7 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
     }
 }
 
+/* The kart the item's race slot targets, or 0 without a slot. */
 KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
     int slot;
 
