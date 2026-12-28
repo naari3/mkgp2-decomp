@@ -46,6 +46,11 @@ static inline void ClearBytes(unsigned char *p, int n) {
     }
 }
 
+/* The getters read the fields of g_taPasswordBits as TaPassword_Build left
+ * them, after the shuffle and the rotation, so most values come back
+ * scrambled; -1 (0.0f, nothing for the name) without a password. The
+ * record also reads fields 12-17, one later than the time digits (11-16).
+ * Only clCSSceneAccoladeTA's debug print calls them. */
 float TaPassword_GetRecord(void) {
     if (g_taPasswordValid) {
         float value = 0.0f;
@@ -210,7 +215,9 @@ static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
 /* Builds the password for a time attack record: packs the first five name
  * characters, the race fields, the time as six digits (minutes to
  * thousandths), the 17-bit coin count and the title into the fields of
- * g_taPasswordBits, with a few bits from the clock as filler. It then
+ * g_taPasswordBits. Fields 25-29 look meant as filler from the clock, but
+ * the masked values lose their set bits in the 0-2 bit fields, so they are
+ * always 0. It then
  * shuffles the 5-bit groups by one of six swap lists, rotates groups 1-23
  * by 0-4 bits (both picked from the clock and stored in fields 24 and 23),
  * writes a 4-bit checksum into the first and last two bits, and turns the
