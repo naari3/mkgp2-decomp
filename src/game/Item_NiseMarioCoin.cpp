@@ -39,6 +39,9 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub);
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub);
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
 
+/* The fake coin's tick: held, then dropped and bobbing in place; a kart or
+ * an item that touches it sets off a bomb explosion there (owned by the
+ * dropper); pushed it circles back, at its time-out it fades. */
 void Item_Tick_NiseMarioCoin(ItemObject *self) {
     BobItemWork *sub = (BobItemWork *)self->work;
     ItemObject *o;
@@ -95,6 +98,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand, swaying, until dropped behind the kart or discarded. */
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
     float m1[4][4];
     float m0[4][4];
@@ -242,6 +246,7 @@ static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
     Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 0.8f, 0.26179934f, 0.26179934f);
 }
 
+/* Keeps bobbing and swaying at 0.8 of its size while it fades out. */
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     float s;
 

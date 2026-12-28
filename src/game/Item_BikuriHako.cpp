@@ -46,6 +46,9 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub);
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub);
 
+/* The surprise box's tick: in the hand, then dropped on the course; its
+ * reaction to a kart opens it, to a block or an item shatters it, a push
+ * makes it circle back, its time-out fades it. */
 void Item_Tick_BikuriHako(ItemObject *self) {
     BobItemWork *sub = (BobItemWork *)self->work;
 
@@ -121,6 +124,8 @@ static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
     Item_Finish(self);
 }
 
+/* Hits the kart, bursts (text and burst, or just debris for a kart with
+ * effects off) with sound 0xCE, and ends. */
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;
@@ -149,6 +154,9 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     }
 }
 
+/* On the course for up to 900 frames (counted in the item-hit registry),
+ * sliding to a stop after 10 frames, and reacting to karts, blocks and
+ * items. */
 void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     float groundY;
     Vec wallN;

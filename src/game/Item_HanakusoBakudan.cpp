@@ -32,6 +32,8 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* The nose bomb's tick: held and thrown, then its reaction (circle back
+ * when pushed, else stick and fade); moves and places the sprite. */
 void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -76,6 +78,9 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Hidden in the hand until thrown (from joint 12, speed 10) or discarded;
+ * then it falls in an arc and reacts to a kart, a block, an item, a push, a
+ * wall, landing or a fall. */
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int collision;
@@ -183,6 +188,8 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Sticks to the kart it hit, 6 out from its centre on the ground plane (or
+ * falls on its own), and fades out after 10 frames. */
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     float m1[4][4];
     float inv[4][4];
