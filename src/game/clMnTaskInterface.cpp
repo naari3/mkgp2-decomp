@@ -11,7 +11,7 @@
  * functions are written highest address first.
  */
 
-static inline bool CanUpdate(clMnTaskInterface *t) {
+static bool CanUpdate(clMnTaskInterface *t) {
     if (t->wait > 0) {
         return 0;
     }

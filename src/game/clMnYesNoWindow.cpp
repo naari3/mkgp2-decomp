@@ -18,7 +18,7 @@
 const YesNoPos g_yesNoArrowStartPos = { 314.0f, 242.0f };
 const float g_yesNoButtonSpriteX[2] = { 10.0f, 0.0f };
 const float g_yesNoButtonSpriteY[2] = { 10.0f, 0.0f };
-static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) { return dynamic_cast<clMnYesNoWindow *>(task); }
+static clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) { return dynamic_cast<clMnYesNoWindow *>(task); }
 extern "C" {
 extern const float kYesLabelOffsetX[3] = {
     -4.0f, -14.0f, 0.0f
@@ -33,11 +33,11 @@ extern const float kNoLabelOffsetY[3] = {
     -94.0f, 7.0f, 90.0f
 };
 }
-static inline clMnYesNoInterface *CastYesNoButton(clMnTaskInterface *task) {
+static clMnYesNoInterface *CastYesNoButton(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoInterface *>(task);
 }
-static inline clMnCdAllow *CastYesNoCursor(clMnTaskInterface *task) { return dynamic_cast<clMnCdAllow *>(task); }
-static inline clMnSelYes *CastYesNoButtonL(clMnTaskInterface *task) { return dynamic_cast<clMnSelYes *>(task); }
+static clMnCdAllow *CastYesNoCursor(clMnTaskInterface *task) { return dynamic_cast<clMnCdAllow *>(task); }
+static clMnSelYes *CastYesNoButtonL(clMnTaskInterface *task) { return dynamic_cast<clMnSelYes *>(task); }
 /* Not called, but it names clMnCdAllowDraw's constructor: without it the
  * unit's string pool loses three entries. */
 inline void clMnTaskManager::SpawnSpark(int id, int layer, float x, float y, unsigned char toRight) {
@@ -105,7 +105,7 @@ inline void clMnSelNo::DrawButtonSprites() {
     c.DrawOnce(lay);
 }
 
-static inline float TextRow(float row, float origin) { return row + origin; }
+static float TextRow(float row, float origin) { return row + origin; }
 
 /*
  * Left-hand selector button background and update (0x80205DCC..0x8020615C).
@@ -150,7 +150,7 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 }
 
 /* The closing animation: the chosen button pops, the other shrinks away. */
-static inline void CloseButton(clMnYesNoInterface *b) {
+static void CloseButton(clMnYesNoInterface *b) {
     if (b && b->state <= 1) {
         if (b->selected) {
             b->appear->Set(1.0f, 0.8f, 5);
