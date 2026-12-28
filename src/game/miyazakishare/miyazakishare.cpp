@@ -1353,7 +1353,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
             for (i = 0; i < n; ++i) {
                 if (ReadBoundsPosition__DList_Bounds(p, &v)) {
                     if (j) {
-                        SetupMatrix__Bounds(j);
+                        HSD_JObjSetupMatrix(j);
                         PSMTXMultVec(j->mtx, &v, &v);
                     }
                     Extend__Bounds(lo, hi, &v);
@@ -1426,11 +1426,11 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
                 break;
             }
         }
-        SetupMatrix__Bounds(j);
+        HSD_JObjSetupMatrix(j);
         PSMTXMultVec(j->mtx, &center, &center);
-        SetupMatrix__Bounds(j);
+        HSD_JObjSetupMatrix(j);
         PSMTXMultVec(j->mtx, &lo, &lo);
-        SetupMatrix__Bounds(j);
+        HSD_JObjSetupMatrix(j);
         PSMTXMultVec(j->mtx, &hi, &hi);
     }
     PSVECSubtract(&lo, &center, &lo);

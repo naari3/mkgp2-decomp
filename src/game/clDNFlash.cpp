@@ -116,7 +116,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
     HSD_JObj *next = 0;
     for (; jobj; jobj = next) {
         Vec p;
-        GetTranslation(jobj, &p);
+        HSD_JObjGetTranslation(jobj, &p);
         PSMTXMultVec(lm, &p, &p);
         int area = AreaIndexV(p);
         if (area < 0) {

@@ -5219,3 +5219,23 @@ symbols, and the data:
 | 0x8039E9F8 | g_kartInfoPanelEntries | g_itemInfoPanelEntries |
 
 The pool strings at 0x803175A0 (`kCardPackMessages`) belong to `card_pack_legacy`, a dropped function in CardSaveData_Parser.cpp, which is written from the highest address down now (12-28 11:30Z).
+
+## Joint and display object accessors (12-28 11:45Z)
+
+The three small functions between clNormal3D.cpp and clRom.cpp are sysdolphin's
+header inlines, written out behind clNormal3D's own functions. They moved from
+src/game/clRom.cpp to src/game/clNormal3D.cpp and are local there; other files
+get them from the header.
+
+| Old | New | Header |
+|---|---|---|
+| JObj_GetNext | HSD_JObjGetNext | game/JObjNav.h |
+| JObj_GetChild | HSD_JObjGetChild | game/JObjNav.h |
+| DObj_GetNext | HSD_DObjGetNext | game/DObjNav.h (new) |
+| DObjGetMObj (miyazakishare) | HSD_DObjGetMObj | game/DObjNav.h |
+| DObjGetNext (miyazakishare) | HSD_DObjGetNext | game/DObjNav.h |
+| JObjChild, JObjNext (game/JObjTree.h, removed) | HSD_JObjGetChild, HSD_JObjGetNext | game/JObjNav.h |
+
+The per-file copies of jobj.h's inlines (JObjSetMtxDirty, JObjGetMtxPtr,
+JObjSetTranslate and the like) are the ones of game/JObjInline.h now, with the
+HSD_ names.

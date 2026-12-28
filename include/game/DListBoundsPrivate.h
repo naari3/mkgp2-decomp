@@ -18,10 +18,6 @@ extern void __assert(const char *, int, const char *);
 
 #include "game/JObjInline.h"
 
-static inline void SetupMatrix__Bounds(HSD_JObj *j) {
-    if (!j) __assert("jobj.h",0x47c,"jobj");
-    if (j && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
-}
 static inline void Extend__Bounds(Vec *lo, Vec *hi, Vec *v) {
     if (0.0f==lo->x && 0.0f==lo->y && 0.0f==lo->z &&
         0.0f==hi->x && 0.0f==hi->y && 0.0f==hi->z) {
