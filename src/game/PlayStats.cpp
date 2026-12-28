@@ -1,11 +1,13 @@
-/* ---- counters added up after a race ---- */
+/* Operator play statistics (types/PlayStats.h), 0x8008CB3C..0x8008E3E0: the
+ * play session clock, the coin, card and play counters, the milestone counters
+ * and the totals added up after each race. g_playStats is the working copy of
+ * g_backupData.stats. A counter saturates at 99999999 (PLAYSTATS_MAX), the
+ * per-course and per-character ones at 999999. The functions stand in the
+ * reverse of their address order (-inline deferred). */
 #include "game/PlayStats.h"
 #include "game/PCBCheck.h"
 #include "game/types/PlayerData.h"
 #include "game/GameIds.h"
-/*
- * Operator play statistics accumulated per race, 0x8008CB3C..0x8008D87C.
- */
 
 #define PLAYSTATS_MAX 99999999u
 #define PLAYSTATS_MAX6 999999u
@@ -32,17 +34,7 @@ unsigned char g_allCupsFinalCounted2;
 int g_playStatsSinglePlayJoins;
 int g_playSessionStartSeconds; /* session start seconds */
 
-/* ---- milestone counters ---- */
-/*
- * Operator play statistics counters, 0x8008D87C..0x8008DC70.
- * Every counter saturates at 99999999.
- */
-
-#define PLAYSTATS_MAX 99999999u
-
 void PlayStats_AccumulateFinishByRank();
-
-/* ---- play session ---- */
 
 void PlayStats_LoadOrInitForBoot() {
     g_playStats = g_backupData.stats;
@@ -110,10 +102,6 @@ int PlayStats_EndPlaySession() {
     return 1;
 }
 
-/*
- * Play session bookkeeping for the operator statistics,
- * 0x8008DC70..0x8008DE60.
- */
 int PlayStats_TickActiveSessionSeconds() {
     int delta;
 
