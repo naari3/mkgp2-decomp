@@ -1446,15 +1446,6 @@ clFlowCardCheck::~clFlowCardCheck() {
     }
 }
 
-/* Lowest addresses of the file: deferred generation reverses the order. */
-static inline void ClearPage(clFlowCCInterface **pages, const int &index) {
-    clFlowCCInterface *page = pages[index];
-    if (page != 0) {
-        delete page;
-        pages[index] = 0;
-    }
-}
-
 /* Returns -1 while the screen runs, then FLOW_CLASS. The page button
  * (held == 3) closes the page and opens the next of the eight in turn
  * (date, items, the two character item pages, GP 50/100/150cc, battle),
@@ -1524,7 +1515,11 @@ int clFlowCardCheck::Update() {
             clFlowCCInterface *p = pages[prevPage];
             if (p != 0) {
                 if (p->active == 0) {
-                    ClearPage(pages, prevPage);
+                    clFlowCCInterface *page = pages[prevPage];
+                    if (page != 0) {
+                        delete page;
+                        pages[prevPage] = 0;
+                    }
                     prevPage = -1;
                 }
             } else {
