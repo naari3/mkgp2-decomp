@@ -309,7 +309,7 @@ void NokoNoko::Update() {
 
 /* ASSUMED: a function the linker dropped. The constructor's 3 follows
  * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10
- * was generated in front of InitEntity. Its name and body are not known;
+ * was generated in front of the constructor. Its name and body are not known;
  * this one spawns the same effect. */
 void NokoNoko::SpawnHitEffect() {
     Vec d;
