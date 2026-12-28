@@ -192,11 +192,9 @@ static int QuantizeSteering(float value) {
     return (int)(32.0f * value);
 }
 
-static float Dot(const Vec *const a, const Vec *const b) {
-    float x = a->x * b->x;
-    float y = a->y * b->y;
-    float z = a->z * b->z;
-    return z + (x + y);
+/* Const pointers: with references PhysicsStep comes out different. */
+static float Dot(const Vec3c *const a, const Vec3c *const b) {
+    return a->Dot(*b);
 }
 
 inline void KartMovement::ApplyDisplacement(Vec3c &displacement, float scale) {
