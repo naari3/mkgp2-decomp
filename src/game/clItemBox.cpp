@@ -54,6 +54,8 @@ HSD_JObj *g_itemBoxDebrisJoint;
 
 }
 
+/* Loads item_box.dat twice, once for the box (joints A and B; A is a
+ * vertical billboard) and once for the debris, and makes their channels. */
 void clItemBoxManager_LoadAssets() {
     if (g_itemBoxModel == 0) {
         g_itemBoxModel = new clNormal3D("item_box.dat", 1);
@@ -61,7 +63,7 @@ void clItemBoxManager_LoadAssets() {
                                  JOBJ_HIDDEN);
         g_itemBoxJointB = g_itemBoxModel->ResolveJointByName("item_box_b_box_joint");
         g_itemBoxJointA = g_itemBoxModel->ResolveJointByName("item_box_a_box_joint");
-        HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
+        HSD_JObjSetFlags(g_itemBoxJointA, JOBJ_VBILLBOARD);
     }
     if (g_itemBoxDebrisModel == 0) {
         g_itemBoxDebrisModel = new clNormal3D("item_box.dat", 0);
@@ -90,6 +92,7 @@ void clItemBoxManager_TeardownAssets() {
     g_itemBoxDebrisJoint = 0;
 }
 
+/* Binds channel 0 (box A), 1 (box B) or 2 (debris) for drawing. */
 void clItemBoxManager_Bind(int index) {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
