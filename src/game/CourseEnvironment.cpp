@@ -458,8 +458,7 @@ extern "C" {
 #include "game/SceneDrawList.h"
 #include "game/clPlaneHitManager.h"
 void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
-/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
-int strcmp(const char *, const char *);
+#include "libc/string.h"
 #include "game/Terrain.h"
 struct FaceSourceGroup;
 #include "game/clRom.h"
