@@ -938,7 +938,7 @@ config.libs = [
             Object(Matching, "game/PlayerData_FromLegacyCard.cpp"),
             MslObject(Matching, "game/clPlaneHitManager.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/card2.cpp", extra_cflags=["-inline deferred"]),
-            MslObject(Matching, "game/KartInfoPanel.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
+            MslObject(Matching, "game/ItemInfoPanel.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/CourseUiTables.cpp", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/FlowPanel.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clAdjustment.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),

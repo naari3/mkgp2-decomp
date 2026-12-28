@@ -107,7 +107,7 @@ extern "C" const char *Item_GetLocalizedName(int id) {
 }
 
 /* An item's short description (three lines; the item screens and
- * KartInfoPanel show it), in Japanese while isEnglishVersion() is 0. */
+ * ItemInfoPanel show it), in Japanese while isEnglishVersion() is 0. */
 extern "C" const char *Item_GetShortDescription(int id, int variant) {
     int index;
     signed char aliasScratch;

@@ -5179,3 +5179,16 @@ Saturate and Clamp are in include/game/Clamp.h: `Saturate<float>(v, lo, hi)`,
 |---|---|---|
 | 0x806D18A0 | g_pathFollowerGlobalAlloc | g_pathData |
 | 0x806D18A8 | g_pathFollowerAuxAlloc | g_pathDataAux |
+
+## KartInfoPanel is ItemInfoPanel (lane 3)
+
+The panel shows an item (clFlowGpPlease's clItemInfoNode holds it); nothing
+in it is about a kart, and the class has no RTTI name. The unit is now
+src/game/ItemInfoPanel.cpp, the header include/game/types/ItemInfoPanel.h;
+KartInfoEntry/Label/Char are ItemInfoEntry/Label/Char. The mangled names
+keep their length (13): `__13KartInfoPanel` -> `__13ItemInfoPanel` in all 8
+symbols, and the data:
+
+| Address | Old | New |
+|---|---|---|
+| 0x8039E9F8 | g_kartInfoPanelEntries | g_itemInfoPanelEntries |

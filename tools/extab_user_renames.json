@@ -126,7 +126,7 @@
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__ct__9FadeTrackFv": "GpTween_ctor"
   },
-  "src/game/KartInfoPanel.cpp": {
+  "src/game/ItemInfoPanel.cpp": {
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam"
   },
   "src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp": {

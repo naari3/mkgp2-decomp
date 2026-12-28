@@ -1,60 +1,60 @@
-#ifndef GAME_TYPES_KARTINFOPANEL_H
-#define GAME_TYPES_KARTINFOPANEL_H
+#ifndef GAME_TYPES_ITEMINFOPANEL_H
+#define GAME_TYPES_ITEMINFOPANEL_H
 
 /*
- * KartInfoPanel (0x160 bytes): the item info panel of the GP "please" flow
+ * ItemInfoPanel (0x160 bytes): the item info panel of the GP "please" flow
  * (clFlowGpPlease's clItemInfoNode): one sprite with a red title label and
  * three white description lines placed at the sprite's text nodes.
  *
- * All its methods are in game/KartInfoPanel.cpp: KartInfoPanel::Draw,
- * KartInfoPanel::SetAlpha / SetPos, SetItem (shows an item; the symbol is
- * KartInfoPanel::SetItem),
- * KartInfoPanel::SetLayer / SetLayerAndSprite and the constructor.
+ * All its methods are in game/ItemInfoPanel.cpp: ItemInfoPanel::Draw,
+ * ItemInfoPanel::SetAlpha / SetPos, SetItem (shows an item; the symbol is
+ * ItemInfoPanel::SetItem),
+ * ItemInfoPanel::SetLayer / SetLayerAndSprite and the constructor.
  */
 extern "C++" {
 #include <memory>
 }
 #include "game/types/Sprite.h"
 
-typedef wchar_t KartInfoChar;
+typedef wchar_t ItemInfoChar;
 
-/* g_kartInfoPanelEntries[kind]: the sprite and the anim nodes of the panel. */
-typedef struct KartInfoEntry {
+/* g_itemInfoPanelEntries[kind]: the sprite and the anim nodes of the panel. */
+typedef struct ItemInfoEntry {
     int res;
     short v[3];     /* initial anim parameters */
     short name;     /* title text node */
     short text[3];  /* description text nodes */
     char pad12[2];
-} KartInfoEntry;
+} ItemInfoEntry;
 
 /* A text line: the string and its position from the sprite's text node. */
-typedef struct KartInfoLabel {
+typedef struct ItemInfoLabel {
     const char *text;
-    KartInfoChar buf[0x21];
+    ItemInfoChar buf[0x21];
     char pad46[2];
     float x;
     float y;
-} KartInfoLabel;
+} ItemInfoLabel;
 
 
-typedef struct KartInfoPanel {
-    int kind;                     /* 0x000 index into g_kartInfoPanelEntries */
+typedef struct ItemInfoPanel {
+    int kind;                     /* 0x000 index into g_itemInfoPanelEntries */
     std::auto_ptr<Sprite> sprite; /* 0x004 */
     int layer;                    /* 0x008 */
     float x;                      /* 0x00C */
     float y;                      /* 0x010 */
-    KartInfoLabel name;           /* 0x014 */
-    KartInfoLabel subs[3];        /* 0x064 */
+    ItemInfoLabel name;           /* 0x014 */
+    ItemInfoLabel subs[3];        /* 0x064 */
     short params[3];              /* 0x154 anim parameters now set on the sprite */
     char pad15A[2];
     float alpha;                  /* 0x15C */
-    KartInfoPanel(int kind);
+    ItemInfoPanel(int kind);
     void Draw();
     void SetAlpha(float v);
     void SetPos(float x, float y);
     void SetItem(int item, unsigned char loadText);
     void SetLayer(int v);
     void SetLayerAndSprite(int v);
-} KartInfoPanel;
+} ItemInfoPanel;
 
-#endif /* GAME_TYPES_KARTINFOPANEL_H */
+#endif /* GAME_TYPES_ITEMINFOPANEL_H */

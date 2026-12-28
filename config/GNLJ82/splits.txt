@@ -2800,7 +2800,7 @@ game/clFlowKart.cpp:
 	.sdata      start:0x806CFEC0 end:0x806CFED0
 	.sdata2     start:0x806DA120 end:0x806DA190
 
-game/KartInfoPanel.cpp:
+game/ItemInfoPanel.cpp:
 	extab       start:0x80015474 end:0x800154D0
 	extabindex  start:0x80028178 end:0x8002819C
 	.text       start:0x801D878C end:0x801D8D3C

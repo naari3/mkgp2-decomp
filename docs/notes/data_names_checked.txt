@@ -212,7 +212,7 @@ g_jumpDistanceStartZone
 g_kartChoiceHomePos
 g_kartChoicePos
 g_kartEnhancedFirstLevelMileage
-g_kartInfoPanelEntries
+g_itemInfoPanelEntries
 g_kartSelectCharaSprites
 g_kartSelectStatTable
 g_kartSlotHitFace
