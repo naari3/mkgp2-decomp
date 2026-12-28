@@ -607,7 +607,7 @@ void KartMovement::ApplyYaw() {
 
 /* ---- KartMovement::UpdateGroundContact ---- */
 
-static void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
+static void TransformCorner(Vec *dst, const Matrix44 *m, const Vec *v) {
     float z, y, x;
     x = v->x; y = v->y; z = v->z;
     dst->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
@@ -1077,10 +1077,7 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
 /* ---- KartMovement::RotateByYaw ---- */
 
 static void TransformVector(Vec3c *v, const Matrix44 *m) {
-    float x = v->x, y = v->y, z = v->z;
-    v->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
-    v->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
-    v->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
+    TransformCorner(v, m, v);
 }
 
 static void RotateYaw(Matrix44 *transform, float angle) {
