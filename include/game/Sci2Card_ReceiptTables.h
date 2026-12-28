@@ -1,7 +1,7 @@
 #ifndef GAME_SCI2CARD_RECEIPTTABLES_H
 #define GAME_SCI2CARD_RECEIPTTABLES_H
 
-/* Sci2Card_ReceiptTables.c: the receipt strings and the print font pages. */
+/* Sci2Card_ReceiptTables.cpp: the receipt strings and the print font pages. */
 
 extern "C" {
 

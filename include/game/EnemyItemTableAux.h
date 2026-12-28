@@ -1,7 +1,7 @@
 #ifndef GAME_ENEMYITEMTABLEAUX_H
 #define GAME_ENEMYITEMTABLEAUX_H
 
-/* Functions of EnemyItemTableAux.c that other units call. */
+/* Functions of EnemyItemTableAux.cpp that other units call. */
 
 extern "C" {
 

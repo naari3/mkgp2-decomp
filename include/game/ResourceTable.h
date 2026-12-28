@@ -1,7 +1,7 @@
 #ifndef GAME_RESOURCETABLE_H
 #define GAME_RESOURCETABLE_H
 
-/* The sprite resource table (src/game/ResourceTable.c): data and getters
+/* The sprite resource table (src/game/ResourceTable.cpp): data and getters
  * other units use. SpriteHandle.cpp declares four more getters itself with
  * the return types its code was built with (see there). */
 extern "C" {

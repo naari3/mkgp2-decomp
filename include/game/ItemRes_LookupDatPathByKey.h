@@ -1,7 +1,7 @@
 #ifndef GAME_ITEMRES_LOOKUPDATPATHBYKEY_H
 #define GAME_ITEMRES_LOOKUPDATPATHBYKEY_H
 
-/* The card title code helpers of ItemRes_LookupDatPathByKey.c, as the card
+/* The card title code helpers of ItemRes_LookupDatPathByKey.cpp, as the card
  * reader/writer (PlayerDataCard.cpp) calls them. The definitions take the
  * narrow arguments as int / unsigned int; the caller passes them as bytes
  * and halfwords, which is what its code was compiled against, so the owner

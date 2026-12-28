@@ -1,7 +1,7 @@
 #ifndef GAME_JOINTBYNAME_H
 #define GAME_JOINTBYNAME_H
 
-/* The joint-by-name getters of a sprite slot's model (SpriteSlot.c,
+/* The joint-by-name getters of a sprite slot's model (SpriteSlot.cpp,
  * originally JointByName.c), as defined there. */
 
 struct SpriteSlot;

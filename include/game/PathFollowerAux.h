@@ -1,7 +1,7 @@
 #ifndef GAME_PATHFOLLOWERAUX_H
 #define GAME_PATHFOLLOWERAUX_H
 
-/* Functions of PathFollowerAux.c that other units call. */
+/* Functions of PathFollowerAux.cpp that other units call. */
 
 extern "C" {
 

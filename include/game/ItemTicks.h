@@ -1,9 +1,9 @@
 #ifndef GAME_ITEMTICKS_H
 #define GAME_ITEMTICKS_H
 
-/* The tick callbacks g_itemClassTable (ItemClassTable.c) hands out, one per
+/* The tick callbacks g_itemClassTable (ItemClassTable.cpp) hands out, one per
  * item kind. Each is defined in the unit of its item (Item_<Kind>.c,
- * <Kind>Item.c, ItemObject_*.c). */
+ * <Kind>Item.cpp, ItemObject_*.cpp). */
 
 struct ItemObject;
 

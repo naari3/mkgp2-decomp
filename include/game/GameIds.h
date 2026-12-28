@@ -457,7 +457,7 @@ enum ItemCategory {
 };
 
 /* Item ids (ItemObject::kind), named after the debug names in
- * g_itemClassTable (ItemClassTable.c). Ids whose name there is "***" or
+ * g_itemClassTable (ItemClassTable.cpp). Ids whose name there is "***" or
  * missing have no constant. */
 enum ItemId {
     ITEM_TEST = 0x00,
@@ -604,7 +604,7 @@ enum ItemId {
 };
 
 /* BGM stream ids (ClSound_PlayBgmStream, clStream_*), named after the
- * stream files in kBgmDspFilenameTable (clsound/ClSound.c), one L/R pair per
+ * stream files in kBgmDspFilenameTable (clsound/ClSound.cpp), one L/R pair per
  * id. STG1-STG8 are the stages' music; each has a second file whose name
  * ends in "s" (the _S ids). */
 enum BgmId {
