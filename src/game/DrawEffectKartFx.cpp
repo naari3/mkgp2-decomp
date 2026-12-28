@@ -525,7 +525,7 @@ void KartFx_Fire_Update(DrawEffect *effect);
 void KartFx_ElecSpark_Update(DrawEffect *effect);
 void KartFx_ElecAura_Update(DrawEffect *effect);
 void KartFx_Spin_Update(DrawEffect *effect);
-void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchByBusFlags(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active);
 void KartFx_DashLine_Update(DrawEffect *effect);
 void KartFx_Swing_Update(DrawEffect *effect);
 void KartFx_Shield_Update(DrawEffect *e);
@@ -2706,140 +2706,140 @@ void KartFx_DashLine_Update(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-/* KartFx_DispatchGroupA: the kart effect controller (KartFxState) spawns
+/* KartFx_DispatchByBusFlags: the kart effect controller (KartFxState) spawns
  * the effects for the kart's item effect bus flags. The flags and latches are independent: callbacks
  * can mutate kart state, so later dispatches deliberately reload their flags.
  */
 
-void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
-    if (enabled) {
+void KartFx_DispatchByBusFlags(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active) {
+    if (active) {
         /* Keep the double result named: this also preserves compare direction. */
-        float magnitude = FAbs_FloatAsDouble(motion->slipYawRate);
-        if (magnitude && !payload->spin) {
-            payload->spin = DrawEffect_SpawnDirect(KartFx_Spin_Update);
-            if (payload->spin) payload->spin->work.driver = payload->kart;
+        float magnitude = FAbs_FloatAsDouble(bus->slipYawRate);
+        if (magnitude && !fx->spin) {
+            fx->spin = DrawEffect_SpawnDirect(KartFx_Spin_Update);
+            if (fx->spin) fx->spin->work.driver = fx->kart;
         }
     }
-    if (enabled && (motion->HasFlag(ITEMFX_DENGEKI_STICK) ||
-                    motion->HasFlag(ITEMFX_THUNDER_SHOCK)) && !payload->elec) {
-        payload->elec = DrawEffect_SpawnDirect(KartFx_ElecAura_Update);
-        if (payload->elec) payload->elec->work.driver = payload->kart;
+    if (active && (bus->HasFlag(ITEMFX_DENGEKI_STICK) ||
+                    bus->HasFlag(ITEMFX_THUNDER_SHOCK)) && !fx->elec) {
+        fx->elec = DrawEffect_SpawnDirect(KartFx_ElecAura_Update);
+        if (fx->elec) fx->elec->work.driver = fx->kart;
     }
-    if (enabled && motion->HasFlag(ITEMFX_FIRE) && payload->flashDelay == 0) {
+    if (active && bus->HasFlag(ITEMFX_FIRE) && fx->flashDelay == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Fire_Update);
         if (effect) {
-            effect->work.driver = payload->kart;
-            effect->variant = payload->flashIndex;
-            payload->flashIndex = (payload->flashIndex + 1) % 4;
+            effect->work.driver = fx->kart;
+            effect->variant = fx->flashIndex;
+            fx->flashIndex = (fx->flashIndex + 1) % 4;
         }
-        payload->flashDelay = 10;
+        fx->flashDelay = 10;
     }
-    if (payload->flashDelay) --payload->flashDelay;
-    if (motion->HasFlag(ITEMFX_FIRE)) payload->landDelay = 30;
-    else if (payload->landDelay && enabled && payload->kart->effectsEnabled) {
+    if (fx->flashDelay) --fx->flashDelay;
+    if (bus->HasFlag(ITEMFX_FIRE)) fx->landDelay = 30;
+    else if (fx->landDelay && active && fx->kart->effectsEnabled) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_SmokePieceSpawner_Update);
-        if (effect) effect->work.driver = payload->kart;
+        if (effect) effect->work.driver = fx->kart;
     }
-    if (payload->landDelay) --payload->landDelay;
-    if (enabled) {
+    if (fx->landDelay) --fx->landDelay;
+    if (active) {
         DispatchFlames flames = {0, 0};
-        if (motion->HasFlag(ITEMFX_PUNCTURE)) {
-            switch (motion->actionMode) {
+        if (bus->HasFlag(ITEMFX_PUNCTURE)) {
+            switch (bus->actionMode) {
             case 0: flames.side[0] = 1; flames.side[1] = 1; break;
             case 1: flames.side[0] = 1; break;
             case 2: flames.side[1] = 1; break;
             }
         }
         { int i; for (i = 0; i < 2; ++i) {
-            if (payload->boostPrevious[i] == 0 && flames.side[i] != 0) {
+            if (fx->boostPrevious[i] == 0 && flames.side[i] != 0) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TireCrash_Update);
                 if (effect) {
-                    effect->work.driver = payload->kart;
+                    effect->work.driver = fx->kart;
                     effect->variant = i;
                 }
             }
         } }
-        payload->boostPrevious[0] = flames.side[0];
-        payload->boostPrevious[1] = flames.side[1];
+        fx->boostPrevious[0] = flames.side[0];
+        fx->boostPrevious[1] = flames.side[1];
     }
-    if (enabled && motion->HasFlag(ITEMFX_DIZZY) && !payload->dizzyStars) {
-        payload->dizzyStars = DrawEffect_SpawnDirect(KartFx_Star_Update);
-        if (payload->dizzyStars) payload->dizzyStars->work.driver = payload->kart;
+    if (active && bus->HasFlag(ITEMFX_DIZZY) && !fx->dizzyStars) {
+        fx->dizzyStars = DrawEffect_SpawnDirect(KartFx_Star_Update);
+        if (fx->dizzyStars) fx->dizzyStars->work.driver = fx->kart;
     }
-    if (enabled && motion->HasFlag(ITEMFX_KLAXON_HIT)) {
+    if (active && bus->HasFlag(ITEMFX_KLAXON_HIT)) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonWave_Update);
-        if (effect) effect->work.driver = payload->kart;
+        if (effect) effect->work.driver = fx->kart;
     }
-    if (motion->HasFlag(ITEMFX_KLAXON_HIT) && payload->kart->effectsEnabled) {
+    if (bus->HasFlag(ITEMFX_KLAXON_HIT) && fx->kart->effectsEnabled) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonNoteSpawner_Update);
-        if (effect) effect->work.driver = payload->kart;
+        if (effect) effect->work.driver = fx->kart;
     }
-    if (motion->HasFlag(ITEMFX_PIE) && payload->kart->effectsEnabled) {
+    if (bus->HasFlag(ITEMFX_PIE) && fx->kart->effectsEnabled) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CreamSpawner_Update);
-        if (effect) effect->work.driver = payload->kart;
+        if (effect) effect->work.driver = fx->kart;
     }
-    if ((motion->HasFlag(ITEMFX_ENRAKU) || motion->HasFlag(ITEMFX_ONARA) ||
-         motion->HasFlag(ITEMFX_BIKUURI_BALL)) && payload->kart->effectsEnabled && !payload->tint) {
-        payload->tint = DrawEffect_SpawnDirect(KartFx_KartTint_Update);
-        if (payload->tint) {
-            payload->tint->work.driver = payload->kart;
-            KartFx_KartTint_Update(payload->tint);
+    if ((bus->HasFlag(ITEMFX_ENRAKU) || bus->HasFlag(ITEMFX_ONARA) ||
+         bus->HasFlag(ITEMFX_BIKUURI_BALL)) && fx->kart->effectsEnabled && !fx->tint) {
+        fx->tint = DrawEffect_SpawnDirect(KartFx_KartTint_Update);
+        if (fx->tint) {
+            fx->tint->work.driver = fx->kart;
+            KartFx_KartTint_Update(fx->tint);
         }
     }
-    if (enabled && payload->drawSpecial && payload->auxDelay == 0) {
+    if (active && fx->drawSpecial && fx->auxDelay == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Curse_Update);
-        if (effect) effect->work.driver = payload->kart;
-        payload->auxDelay = 15;
+        if (effect) effect->work.driver = fx->kart;
+        fx->auxDelay = 15;
     }
-    if (payload->auxDelay) --payload->auxDelay;
-    if (enabled && (motion->HasFlag(ITEMFX_DEKATIBI_TIYA) || motion->HasFlag(ITEMFX_KAKUKAKU_TIYA)) && !payload->kakukaku) {
-        payload->kakukaku = DrawEffect_SpawnDirect(Effect_KakukakuSpawner_Update);
-        if (payload->kakukaku) payload->kakukaku->work.driver = payload->kart;
+    if (fx->auxDelay) --fx->auxDelay;
+    if (active && (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) || bus->HasFlag(ITEMFX_KAKUKAKU_TIYA)) && !fx->kakukaku) {
+        fx->kakukaku = DrawEffect_SpawnDirect(Effect_KakukakuSpawner_Update);
+        if (fx->kakukaku) fx->kakukaku->work.driver = fx->kart;
     }
-    if (enabled) {
+    if (active) {
         signed char edge = 0;
-        if (motion->HasFlag(ITEMFX_DEKATIBI_TIYA) || motion->HasFlag(ITEMFX_KAKUKAKU_TIYA)) edge = 1;
-        if (payload->wheelPrevious == 0 && edge) {
+        if (bus->HasFlag(ITEMFX_DEKATIBI_TIYA) || bus->HasFlag(ITEMFX_KAKUKAKU_TIYA)) edge = 1;
+        if (fx->wheelPrevious == 0 && edge) {
             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_CurseSmokeSpawner_Update);
-            if (effect) effect->work.driver = payload->kart;
+            if (effect) effect->work.driver = fx->kart;
         }
-        payload->wheelPrevious = edge;
+        fx->wheelPrevious = edge;
     }
-    if (enabled && motion->HasFlag(ITEMFX_OIL) &&
-        2.0f <= payload->speed && payload->wheelDelay == 0) {
+    if (active && bus->HasFlag(ITEMFX_OIL) &&
+        2.0f <= fx->speed && fx->wheelDelay == 0) {
         { int i; for (i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(Effect_OilSplash_Update);
             if (effect) {
                 effect->variant = (unsigned char)i;
-                effect->work.driver = payload->kart;
+                effect->work.driver = fx->kart;
             }
-            payload->wheelDelay = 3;
+            fx->wheelDelay = 3;
         } }
     }
-    if (payload->wheelDelay) --payload->wheelDelay;
-    if (motion->HasFlag(ITEMFX_MEMAI_KIN) && !payload->guruSwirl) {
-        payload->guruSwirl = DrawEffect_SpawnDirect(Effect_GuruSwirl_Update);
-        if (payload->guruSwirl) payload->guruSwirl->work.driver = payload->kart;
+    if (fx->wheelDelay) --fx->wheelDelay;
+    if (bus->HasFlag(ITEMFX_MEMAI_KIN) && !fx->guruSwirl) {
+        fx->guruSwirl = DrawEffect_SpawnDirect(Effect_GuruSwirl_Update);
+        if (fx->guruSwirl) fx->guruSwirl->work.driver = fx->kart;
     }
-    if (motion->HasFlag(ITEMFX_YUKI_GUMO) && !payload->freeze) {
-        payload->freeze = DrawEffect_SpawnDirect(Effect_FreezeKart_Update);
-        if (payload->freeze) payload->freeze->work.driver = payload->kart;
+    if (bus->HasFlag(ITEMFX_YUKI_GUMO) && !fx->freeze) {
+        fx->freeze = DrawEffect_SpawnDirect(Effect_FreezeKart_Update);
+        if (fx->freeze) fx->freeze->work.driver = fx->kart;
     }
-    if (enabled && motion->HasFlag(ITEMFX_ITEM_FUUIN) && !payload->itemSeal) {
-        payload->itemSeal = DrawEffect_SpawnDirect(Effect_ItemSeal_Update);
-        if (payload->itemSeal) payload->itemSeal->work.driver = payload->kart;
+    if (active && bus->HasFlag(ITEMFX_ITEM_FUUIN) && !fx->itemSeal) {
+        fx->itemSeal = DrawEffect_SpawnDirect(Effect_ItemSeal_Update);
+        if (fx->itemSeal) fx->itemSeal->work.driver = fx->kart;
     }
-    if (motion->HasFlag(ITEMFX_ONCHI_HIT) && !payload->onchiSound) {
-        payload->onchiSound = DrawEffect_SpawnDirect(Effect_OnchiSound_Update);
-        if (payload->onchiSound) payload->onchiSound->work.driver = payload->kart;
+    if (bus->HasFlag(ITEMFX_ONCHI_HIT) && !fx->onchiSound) {
+        fx->onchiSound = DrawEffect_SpawnDirect(Effect_OnchiSound_Update);
+        if (fx->onchiSound) fx->onchiSound->work.driver = fx->kart;
     }
-    if ((motion->HasFlag(ITEMFX_ENRAKU) || motion->HasFlag(ITEMFX_ONARA) ||
-         motion->HasFlag(ITEMFX_KINOKO_NO_KONA)) && payload->kart->effectsEnabled == 0) {
+    if ((bus->HasFlag(ITEMFX_ENRAKU) || bus->HasFlag(ITEMFX_ONARA) ||
+         bus->HasFlag(ITEMFX_KINOKO_NO_KONA)) && fx->kart->effectsEnabled == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(Effect_SmokePieceSpawner_Update);
         if (effect) {
-            effect->work.driver = payload->kart;
-            if (motion->HasFlag(ITEMFX_ENRAKU)) effect->variant = 0;
-            else if (motion->HasFlag(ITEMFX_ONARA)) effect->variant = 1;
+            effect->work.driver = fx->kart;
+            if (bus->HasFlag(ITEMFX_ENRAKU)) effect->variant = 0;
+            else if (bus->HasFlag(ITEMFX_ONARA)) effect->variant = 1;
             else effect->variant = 2;
         }
     }
@@ -4873,7 +4873,7 @@ void KartFx_Master_Update(DrawEffect *self)
         } else {
             fx->sparkAccum = 0.0f;
         }
-        KartFx_DispatchGroupA(self, fx, bus, enabled);
+        KartFx_DispatchByBusFlags(self, fx, bus, enabled);
         KartFx_DispatchDash(self, fx, bus, enabled);
         KartFx_DispatchByStateBits(self, fx, bus, enabled);
         KartFx_DispatchLanding(self, fx, bus, enabled);
