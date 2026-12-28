@@ -7956,6 +7956,7 @@ const pointer / const reference / value for parameters and locals):
 | ClSound SoundQueue_Push | 324 | 84 lines |
 | KartMovement_Init without the unroll limit: product as a function, a member, with the source pointer passed in | 4600 | 20 lines: the row pointer is set after the two trig calls (r7), the target has it before them (r30) |
 | clDNStartDino Hinoko::Spawn: the step per component as an inline (value, reference and pointer parameters) | 3800 | 12 lines: the product takes the velocity's register, not the scale's |
+| clDNStartDino Hinoko::Spawn, random forms compiled alone (12-28, about 100,000: vector class operators, references, by-value copies of the scale, helpers with value and `const float &` parameters, order of the loads and stores) | as in the unit | literals: 16 words at best (`r = Rand(); r -= 0.5f; velocityZ = r * 0.7f + dir.z`, the constants take f1/f2 where the target has f4/f5); named constants without the cast: 11 |
 | car.cpp MainUpdate without inline_max_size | 6000 | 8 lines (order of three adds) or 20 (one register), see the comment on the mark |
 | EnmyFaceEffect DrawPoly without its two pragmas, one vertex inline | 160 | same length; 144 lines with the registers masked (the loads of one vertex move ahead of the stores of the one before) |
 | clMrrDisp2 CalcCenter projection copy (lane 1) | 1556 | 12 lines (end.y / end.z in f6/f7 swapped) |
