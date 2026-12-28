@@ -25,6 +25,8 @@ enum NokoModel {
     NOKO_MODEL_KNOCKED = 3
 };
 
+/* One step of a Koopa Troopa behaviour table (g_nokoNokoKindTables): what
+ * it does, with which model, for how many frames; NOKO_STATE_END ends one. */
 typedef struct NokoKind NokoKind;
 struct NokoKind {
     /* 0x000 */ int state;  /* NokoState */
