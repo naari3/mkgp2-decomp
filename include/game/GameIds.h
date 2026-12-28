@@ -846,7 +846,7 @@ enum ItemId {
     ITEM_SUPER_STAR = 0x99,
     ITEM_MAGNET = 0x9A,
     ITEM_BANANA_TRAIN = 0x9B,
-    ITEM_BANANA_TRAIN_CAR = 0x9C, /* the three bananas ITEM_BANANA_TRAIN spawns and pulls (ItemObject_NullTick) */
+    ITEM_BANANA_TRAIN_CAR = 0x9C, /* the three bananas ITEM_BANANA_TRAIN spawns and pulls (Item_Tick_Null) */
     ITEM_PUMP = 0x9D,
     ITEM_PUMP_HIT = 0x9E, /* ITEM_PUMP's hit form (g_itemAliasTable) */
     ITEM_NO_EQUIP = 0x9F

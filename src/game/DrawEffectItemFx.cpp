@@ -82,15 +82,15 @@ inline int DrawEffect::AnimDone() {
 }
 
 /* Defined below. */
-void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self);
-void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self);
-void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self);
-void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self);
-void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self);
+void Effect_RallyXSmoke_Update(DrawEffect *self);
+void Effect_ItemSmoke4Phase_Update(DrawEffect *self);
+void Effect_KoopaFire_Update(DrawEffect *self);
+void Effect_DossunPressPuff_Update(DrawEffect *self);
+void Effect_DossunPress_Update(DrawEffect *self);
 
 /* The onchi speaker's sound wave (FXMODEL_IT_J_02_ONCHI_SOUND, its UVs
  * scrolling), hidden; ItemObject_OnchiSpeaker places it each frame. */
-void DrawEffect_Cb_OnchiSoundWave_Tick(DrawEffect *self) {
+void Effect_OnchiSoundWave_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_IT_J_02_ONCHI_SOUND, 0);
@@ -107,9 +107,9 @@ void DrawEffect_Cb_OnchiSoundWave_Tick(DrawEffect *self) {
 }
 
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
- * its DrawEffect_Cb_OnchiSoundWave_Tick effect: places it between the item and
+ * its Effect_OnchiSoundWave_Update effect: places it between the item and
  * the camera, scales it and fades it in. */
-void DrawEffect_OnchiSoundWave_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha) {
+void Effect_OnchiSoundWave_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha) {
     Vec delta;
     Vec pos;
 
@@ -129,11 +129,11 @@ void DrawEffect_OnchiSoundWave_FollowItem(DrawEffect *self, Vec origin, float sp
     }
 }
 
-/* DrawEffect_Cb_KlaxonNote_Tick (0x800C968C): a music note (one
+/* Effect_KlaxonNote_Update (0x800C968C): a music note (one
  * of resources 0x37..0x39 [klaxon_note1..3.dat]) thrown in the kart's local frame toward joint
  * 0xF, with +-15 degree jitter. It grows and fades over 20 frames. */
 
-void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
+void Effect_KlaxonNote_Update(DrawEffect *self) {
     float inv[4][4];
     float inv2[4][4];
     float root[4][4];
@@ -199,18 +199,18 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
 
 /* Dossun landing on a kart: one press flash (FXMODEL_PRESS1)
  * and eight puffs (0x8E, eff_press2.dat) that fly out in a ring. */
-void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
+void Effect_DossunPressSpawner_Update(DrawEffect *self) {
     DrawEffect *e;
     float yaw;
     int i;
 
-    e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPress_Tick);
+    e = DrawEffect_SpawnDirect(Effect_DossunPress_Update);
     if (e != 0) {
         Vec3_Copy(&e->pos, &self->pos);
     }
     yaw = 0.0f;
     for (i = 0; i < 8; i++) {
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPressPuff_Tick);
+        e = DrawEffect_SpawnDirect(Effect_DossunPressPuff_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->rot.y = yaw;
@@ -222,7 +222,7 @@ void DrawEffect_Cb_DossunPressSpawner(DrawEffect *self) {
 
 /* The press flash (FXMODEL_PRESS1) at twice size, until its animation
  * ends. */
-void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self) {
+void Effect_DossunPress_Update(DrawEffect *self) {
     Vec pos;
 
     switch (self->state) {
@@ -244,7 +244,7 @@ void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self) {
 
 /* One dust puff (FXMODEL_PRESS2) pushed out along rot.y; fades after five
  * frames. */
-void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
+void Effect_DossunPressPuff_Update(DrawEffect *self) {
     Vec pos;
 
     switch (self->state) {
@@ -274,12 +274,12 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The fire breath flame's effect (HonooNoMotoFlame_Update in
+/* The fire breath flame's effect (Item_Tick_HonooNoMotoFlame in
  * HonooNoMotoFlame.cpp): binds
  * FXMODEL__FLAME_TIP hidden; the item drives it each frame with
- * DrawEffect_FlameTip_FollowItem, which grows it in and spawns a
- * DrawEffect_Cb_KoopaFire_Tick flame. */
-void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
+ * Effect_FlameTip_FollowItem, which grows it in and spawns a
+ * Effect_KoopaFire_Update flame. */
+void Effect_FlameTip_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL__FLAME_TIP);
@@ -294,7 +294,7 @@ void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
 
 /* Puts the flame tip on the item's matrix, grows it in, and each frame
  * spawns a Koopa fire flame flying along it. */
-void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
+void Effect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     Vec pos;
     DrawEffect *e;
 
@@ -312,7 +312,7 @@ void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
         self->slot.SetRotationXYZ(Angle_Wrap(3.141592f + self->rot.x), self->rot.y, 0.0f);
         self->slot.SetScaleUniform(self->scale);
         self->slot.visible = 1;
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KoopaFire_Tick);
+        e = DrawEffect_SpawnDirect(Effect_KoopaFire_Update);
         if (e != 0) {
             e->work.driver = self->work.driver;
             Vec3_Copy(&e->pos, &self->pos);
@@ -327,11 +327,11 @@ void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     }
 }
 
-/* DrawEffect_Cb_KoopaFire_Tick (0x800C8F3C): a flame (resource
+/* Effect_KoopaFire_Update (0x800C8F3C): a flame (resource
  * 0x4A [_koopa_fire2.dat]) that follows the kart at a fixed offset, spins, grows and fades out
  * once its 20-frame timer runs down. */
 
-void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self) {
+void Effect_KoopaFire_Update(DrawEffect *self) {
     Vec kartPos;
 
     Mtx44_GetTranslation_RowMajor(&kartPos, self->work.driver->GetKartRootMtx());
@@ -369,18 +369,18 @@ void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The electric stick's effect (ItemObject_Tick_Hammer): two
+/* The electric stick's effect (Item_Tick_Hammer): two
  * hidden matrix-driven children (resources 0x29 and 0x28) that
- * DrawEffect_DengekiStickGlow_FollowItem turns toward the camera on the
+ * Effect_DengekiStickGlow_FollowItem turns toward the camera on the
  * item's matrix each frame. */
-void DrawEffect_Cb_DengekiStickGlow_Init(DrawEffect *self) {
+void Effect_DengekiStickGlow_Init(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
-            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            links->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (links->children[i] != 0) {
                 if (i == 0) {
                     links->children[i]->slot.BindResource(FXMODEL_STICK_LIGHT);
@@ -408,7 +408,7 @@ void DrawEffect_Cb_DengekiStickGlow_Init(DrawEffect *self) {
 
 /* Puts the glow and its two children on the stick's matrix, turned round
  * its axis toward the camera, at alpha. */
-void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float alpha) {
+void Effect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float alpha) {
     float m[4][4];
     float inv[4][4];
     Vec local;
@@ -441,14 +441,14 @@ void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], f
 /* The explosion's smoke cloud (Item_Explosion.cpp): twelve smoke puffs in
  * four phases kept at the effect's position; when it is finished it hands
  * them its driver, target and velocity and lets them go. */
-void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self) {
+void Effect_ItemSmokeSwarm_Update(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 12; i++) {
-            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemSmoke_4Phase);
+            links->children[i] = DrawEffect_SpawnDirect(Effect_ItemSmoke4Phase_Update);
             if (links->children[i] != 0) {
                 links->children[i]->variant = self->variant;
                 Vec3_Copy(&links->children[i]->work.offset, &self->pos);
@@ -479,14 +479,14 @@ void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_Cb_ItemSmoke_4Phase (0x800C8490): item smoke puff
+/* Effect_ItemSmoke4Phase_Update (0x800C8490): item smoke puff
  * (FXMODEL_SMOKE_NORMAL_W) with a colour per item type (self->variant = 0x65..0x67).
  * Phase 1 pulses outward, 2 scatters and fades, 3 is pulled into the
  * kart's teresa joint (KARTJOINT_TERESA) and 4 homes onto the tracked item at self->target. self->finished
  * picks the next phase. With self->flags[1] set, it also fades by distance from
  * the camera. */
 
-void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
+void Effect_ItemSmoke4Phase_Update(DrawEffect *self) {
     float d;
 
     switch (self->state) {
@@ -651,13 +651,13 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The Rally-X car's smoke: one DrawEffect_Cb_RallyXSmoke_Tick puff for
+/* The Rally-X car's smoke: one Effect_RallyXSmoke_Update puff for
  * each of its four joints. */
-void DrawEffect_Cb_RallyXSmokeSpawner_4Wheel(DrawEffect *self) {
+void Effect_RallyXSmokeSpawner4Wheel_Update(DrawEffect *self) {
     int i;
 
     for (i = 0; i < 4; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(DrawEffect_Cb_RallyXSmoke_Tick);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_RallyXSmoke_Update);
         if (e != 0) {
             e->variant = (signed char)i;
             Vec3_Copy(&e->pos, &self->pos);
@@ -668,12 +668,12 @@ void DrawEffect_Cb_RallyXSmokeSpawner_4Wheel(DrawEffect *self) {
     self->Free();
 }
 
-/* DrawEffect_Cb_RallyXSmoke_Tick (0x800C80C0): smoke puff (resource
+/* Effect_RallyXSmoke_Update (0x800C80C0): smoke puff (resource
  * 0x70) on one of four joints (self->variant). It drifts along that joint's
  * direction in camera space, rides along with the kart's motion, and
  * shrinks away once its 10-frame hold runs out. */
 
-void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self) {
+void Effect_RallyXSmoke_Update(DrawEffect *self) {
     float inv[4][4];
     /* Local aggregate initializers supply the copied direction and joint tables. */
     Vec dirs[4] = {
@@ -870,7 +870,7 @@ void Effect_BazookaBlast_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 switch (i) {
                 case 0:
@@ -911,7 +911,7 @@ void Effect_BazookaBlast_Update(DrawEffect *effect) {
 
 /* An explosion: spawns the two fireballs, the scorch, the shock ring and
  * the sparks; when the owner ends it, throws six pieces outwards. */
-void Effect_Explosion_Compound_Update(DrawEffect *effect) {
+void Effect_ExplosionCompound_Update(DrawEffect *effect) {
     DrawEffect *child;
     int i;
     float angle;
@@ -1177,7 +1177,7 @@ void Effect_TipSparkPair_Update(DrawEffect *effect) {
     case DRAWEFFECT_STATE_SETUP: {
         int i;
         for (i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 group->children[i]->slot.BindResourceEx(FXMODEL_TIP_SPARK, 0);
                 group->children[i]->slot.visible = 0;

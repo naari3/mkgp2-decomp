@@ -5,7 +5,7 @@
  * and slower. ITEM_KINOKO_HOU_2_HIT (it_f_00_dash_kinoko.dat, the dash
  * mushroom cannon's shot) starts already rolling, homing and slowing as it
  * nears its kart. A kart hit rides along with the kart and hits it
- * (DokuKinokoItem_TickReboundOrCarry); an item, a wall, a fall or the end of
+ * (Item_DokuKinoko_TickReboundOrCarry); an item, a wall, a fall or the end of
  * its time make it fall and fade; pushed, it circles the pusher. */
 
 #include "game/ItemTimer.h"
@@ -38,12 +38,12 @@ struct KartDriver;
 /* Defined below. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
-void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub);
-void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
-void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub);
+void Item_DokuKinoko_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub);
+void Item_DokuKinoko_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
+void Item_DokuKinoko_TickActive(ItemObject *self, ItemWorkCommon *sub);
 
 /* The mushroom's states, by the reaction its roll ends in. */
-void DokuKinokoItem_Update(ItemObject *self) {
+void Item_Tick_DokuKinoko(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
@@ -62,30 +62,30 @@ void DokuKinokoItem_Update(ItemObject *self) {
         Item_StartActiveWithPriority(self, 2);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
-        DokuKinokoItem_TickActive(self, sub);
+        Item_DokuKinoko_TickActive(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            DokuKinokoItem_TickReboundOrCarry(self, sub);
+            Item_DokuKinoko_TickReboundOrCarry(self, sub);
             break;
         case ITEM_REACT_TETHER:
             DokuKinokoItem_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            DokuKinokoItem_TickHitResolve(self, sub);
+            Item_DokuKinoko_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             DokuKinokoItem_OrbitBack(self, sub);
             break;
         case ITEM_REACT_WALL:
-            DokuKinokoItem_TickHitResolve(self, sub);
+            Item_DokuKinoko_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_FELL:
-            DokuKinokoItem_TickHitResolve(self, sub);
+            Item_DokuKinoko_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            DokuKinokoItem_TickHitResolve(self, sub);
+            Item_DokuKinoko_TickHitResolve(self, sub);
             break;
         }
         break;
@@ -104,7 +104,7 @@ void DokuKinokoItem_Update(ItemObject *self) {
 /* Held, then thrown (launch 1) or dropped (launch 2); rolls at its target,
  * bouncing off walls (sound 0xCB), and turns into the reaction its
  * collision gives. */
-void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
+void Item_DokuKinoko_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int collision;
     float speedCap;
     float scaleF;
@@ -269,7 +269,7 @@ static void DokuKinokoItem_Fall(float *v, float g) {
 
 /* Hit by an item, against a wall, off the course or out of time: falls
  * (not on a time-out), tumbling, and fades after 10 frames. */
-void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
+void Item_DokuKinoko_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
 
     switch (self->step) {
@@ -320,7 +320,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
 
 /* After a kart hit: rides along with that kart for the rebound, then hits
  * it if it struck directly (sound 0xCB), pops up and fades. */
-void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
+void Item_DokuKinoko_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());

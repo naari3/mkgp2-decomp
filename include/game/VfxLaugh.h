@@ -11,8 +11,8 @@ struct DrawEffect;
 extern "C" {
 #endif
 
-void VfxLaugh_Tick(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
-void DrawEffect_Cb_WaraiLine(DrawEffect *self);
+void Effect_WaraiLine_FollowItem(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
+void Effect_WaraiLine_Update(DrawEffect *self);
 
 #ifdef __cplusplus
 }

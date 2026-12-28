@@ -43,14 +43,14 @@ struct DrawEffect;
 /* Defined below. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
 static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state);
-void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state);
-void OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state);
-void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state);
+void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state);
+void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state);
+void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state);
 
 /* The speaker's states: held, then thrown and homing; on the kart it hits
- * it stays and blares (OnchiSpeaker_HauntHitKart), pushed it circles the
- * pusher, and else it fades (OnchiSpeaker_StickAndFade). */
-void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
+ * it stays and blares (Item_OnchiSpeaker_HauntHitKart), pushed it circles the
+ * pusher, and else it fades (Item_OnchiSpeaker_StickAndFade). */
+void Item_Tick_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
@@ -58,33 +58,33 @@ void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        OnchiSpeaker_HeldThrown(item, state);
+        Item_OnchiSpeaker_HeldThrown(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            OnchiSpeaker_HauntHitKart(item, state);
+            Item_OnchiSpeaker_HauntHitKart(item, state);
             break;
         case ITEM_REACT_BLOCKED:
-            OnchiSpeaker_StickAndFade(item, state);
+            Item_OnchiSpeaker_StickAndFade(item, state);
             break;
         case ITEM_REACT_TETHER:
             OnchiSpeaker_TetherToKart(item, state);
             break;
         case ITEM_REACT_ITEM_HIT:
-            OnchiSpeaker_StickAndFade(item, state);
+            Item_OnchiSpeaker_StickAndFade(item, state);
             break;
         case ITEM_REACT_PUSHED:
             OnchiSpeaker_OrbitBack(item, state);
             break;
         case ITEM_REACT_WALL:
-            OnchiSpeaker_StickAndFade(item, state);
+            Item_OnchiSpeaker_StickAndFade(item, state);
             break;
         case ITEM_REACT_FELL:
-            OnchiSpeaker_StickAndFade(item, state);
+            Item_OnchiSpeaker_StickAndFade(item, state);
             break;
         case ITEM_REACT_TIMEOUT:
-            OnchiSpeaker_StickAndFade(item, state);
+            Item_OnchiSpeaker_StickAndFade(item, state);
             break;
         }
         break;
@@ -96,9 +96,9 @@ void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     if (item->sprite.animated) {
-        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
+        Effect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {
-        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
+        Effect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
     }
     ItemObject_TickTimers(state->timers);
 }
@@ -114,7 +114,7 @@ static void BounceSpeaker(ItemObject *item, Vec *wall) {
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls, and turns into the reaction its collision gives. */
-void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
+void Item_OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
     Vec wall;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -225,7 +225,7 @@ void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state) {
 /* Blocked, hit by an item, against a wall, off the course or out of time:
  * fades after 10 frames (at once on a time-out), riding along with the kart
  * that blocked it, tumbling (forwards on a fall, backwards otherwise). */
-void OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
+void Item_OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     Vec initialRoot;
     Vec root;
     float height;
@@ -290,10 +290,10 @@ static float OnchiSpeaker_Blend(float a, float b, float t) {
 }
 
 /* On the kart it hit: moves to (0, 20, 15) in kart space, swaying 60
- * degrees each way, with its sound waves (DrawEffect_Cb_OnchiSoundWave_Tick)
+ * degrees each way, with its sound waves (Effect_OnchiSoundWave_Update)
  * and a note every 10 frames, for up to 1800 frames or until
  * ITEMFX_ONCHI_HIT ends; an item striking the kart knocks it off. */
-void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
+void Item_OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
     float m[4][4];
     Vec root;
     Vec kart;
@@ -314,7 +314,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->timers[0] = 1800;
             state->timers[1] = 10;
             state->timers[2] = 0;
-            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSoundWave_Tick);
+            state->effect = DrawEffect_SpawnDirect(Effect_OnchiSoundWave_Update);
             if (state->effect) {
                 state->effect->work.driver = state->target;
                 state->effect->work.target = item;
@@ -333,7 +333,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
                 break;
             }
         } else if (state->timers[2] == 0) {
-            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KlaxonNote_Tick);
+            smoke = DrawEffect_SpawnDirect(Effect_KlaxonNote_Update);
             if (smoke) {
                 JointByName_GetWorldPosition(&smoke->pos, &item->sprite, "item_speaker2_joint");
                 smoke->work.driver = state->target;
@@ -402,7 +402,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
 }
 
 /* DrawEffectItemFx.h declares these two, but it gives
- * DrawEffect_OnchiSoundWave_FollowItem the pointer form, against this
+ * Effect_OnchiSoundWave_FollowItem the pointer form, against this
  * unit's by-value view further down. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {

@@ -302,20 +302,20 @@ static PlayerData *ChoicePlayerData() {
     PlayerData *player = &g_playerData;
     return player;
 }
-static int ChoiceAdvanceRow(RefillChoice *self) {
+int RefillChoice::AdvanceRow() {
     int resource;
     do {
-        ++self->row;
-        if (self->row >= 6) self->row = 0;
-    } while (self->ChoiceOccupied() == 1);
+        ++this->row;
+        if (this->row >= 6) this->row = 0;
+    } while (this->ChoiceOccupied() == 1);
     PlayerData *player = ChoicePlayerData();
-    self->done = player->unlockFlags[GridItem(g_itemGridIds, self->column, self->row)];
+    this->done = player->unlockFlags[GridItem(g_itemGridIds, this->column, this->row)];
     resource = (short)Item_GetIconSprite(
-        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, self->column, self->row)), 0);
-    if (!self->done) resource = RES_ITEM_TILE_UNKNOWN;
-    self->groups[1]->SetAnimParamCached(self->resource, resource);
-    self->groups[1]->sprite->SetLoop(1);
-    self->resource = resource;
+        PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, this->column, this->row)), 0);
+    if (!this->done) resource = RES_ITEM_TILE_UNKNOWN;
+    this->groups[1]->SetAnimParamCached(this->resource, resource);
+    this->groups[1]->sprite->SetLoop(1);
+    this->resource = resource;
     return 1;
 }
 /* ------------------------------------------------------------------ */
@@ -467,7 +467,7 @@ void RefillChoice::Update() {
         clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         horizontal = input->dir;
         if (input->held == 3) {
-            vertical = ChoiceAdvanceRow(this);
+            vertical = AdvanceRow();
         }
         if (horizontal + vertical) UiSE_CursorMove();
     }
@@ -479,7 +479,7 @@ void RefillChoice::Update() {
                 SpriteAnimSample pos;
                 // `group` (named, low vreg) and the named row/column locals are pushed
                 // before `player` in the first simplify sweep, so `player` is coloured
-                // after ChoiceAdvanceRow's `resource` and resource keeps r28.
+                // after AdvanceRow's `resource` and resource keeps r28.
                 SpriteAnimHandle *group;
                 groups[0]->sprite->Sample(0x1ecd, &pos);
                 text[0]->SetPos(pos.x, pos.y);
@@ -537,7 +537,7 @@ void RefillChoice::Update() {
     }
 }
 
-/* The occupied test is written out here (ChoiceAdvanceRow uses the
+/* The occupied test is written out here (AdvanceRow uses the
  * ChoiceOccupied helper): with it the function has 31 statements, one more
  * than automatic inlining takes, so its callers call it as the target does
  * (docs/thread_tips.md, the 30 statement rule). */

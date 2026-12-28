@@ -19,7 +19,7 @@
 #include "game/ItemTicks.h"
 
 /* The magnet (ITEM_MAGNET, it_w_07_magnet.dat) while held: it stays in the
- * hand, turned to the camera, with its ring effect (MagnetRing_Update);
+ * hand, turned to the camera, with its ring effect (Effect_MagnetRing_Update);
  * used, it goes with the ring. */
 void Item_Tick_Magnet(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
@@ -30,7 +30,7 @@ void Item_Tick_Magnet(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_07_MAGNET);
         Item_ShowFadingIn(self);
-        w->fx = DrawEffect_SpawnDirect(MagnetRing_Update);
+        w->fx = DrawEffect_SpawnDirect(Effect_MagnetRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);
@@ -46,9 +46,9 @@ void Item_Tick_Magnet(ItemObject *self) {
         Item_HideInFirstPerson(self, w->driver);
         if (w->fx) {
             if (self->sprite.animated) {
-                MagnetRing_FollowItem(w->fx, self->sprite.matrix, self->sprite.alpha);
+                Effect_MagnetRing_FollowItem(w->fx, self->sprite.matrix, self->sprite.alpha);
             } else {
-                MagnetRing_FollowItem(w->fx, self->sprite.matrix, 0.0f);
+                Effect_MagnetRing_FollowItem(w->fx, self->sprite.matrix, 0.0f);
             }
         }
         if (w->launch) {

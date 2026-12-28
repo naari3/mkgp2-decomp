@@ -51,16 +51,6 @@ enum YNWindowMode {
     YNWIN_DONE = 5
 };
 
-inline void Select(clCSPartsYNWindow *self, int idx) {
-    if (self->mode == YNWIN_SELECTING && self->cur != idx) {
-        if (self->slots[self->cur].t >= 0.0f) {
-            self->slots[self->cur].t = -1.0f;
-        }
-        self->cur = idx;
-        self->modeTimer = 0.0f;
-        UiSE_SelectChange();
-    }
-}
 clCSPartsYNWindow::clCSPartsYNWindow(int cursor) {
     int i;
     mode = YNWIN_OPENING;
@@ -482,11 +472,11 @@ bool clCSPartsYNWindow::IsReady() {
     }
     if (this->cur == 0) {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_PLUS)) {
-            Select(this, 1);
+            SetCursor(1);
         }
     } else {
         if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_STEER_MINUS)) {
-            Select(this, 0);
+            SetCursor(0);
         }
     }
     return 0;

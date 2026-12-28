@@ -1,6 +1,6 @@
 /* The nuisance frame (ITEM_OJAMA_FRAME, it_w_01_ojama.dat): held in the
  * hand, thrown, then homes on a kart and circles it. It carries a board
- * (OjamaFrameBoard_Update) that shows the thrower's name sprites; the item
+ * (Effect_OjamaFrameBoard_Update) that shows the thrower's name sprites; the item
  * always faces the camera and copies its matrix and alpha to the board. */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -56,7 +56,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(ITEMMODEL_IT_W_01_OJAMA);
-        sub->fx = DrawEffect_SpawnDirect(OjamaFrameBoard_Update);
+        sub->fx = DrawEffect_SpawnDirect(Effect_OjamaFrameBoard_Update);
         if (sub->fx != 0) {
             sub->fx->work.driver = sub->driver;
         }
@@ -174,8 +174,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_HitOffKeepTarget(self, &sub->target);
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
-            o = ItemObject_AllocFromPool(OjamaScreen_Update);
-            OjamaScreen_BindKarts(o, sub->driver, sub->target);
+            o = ItemObject_AllocFromPool(Item_OjamaScreen_Update);
+            Item_OjamaScreen_BindKarts(o, sub->driver, sub->target);
         }
         if (sub->target->effectsEnabled == 0) {
             self->state = ITEM_STATE_REACT;

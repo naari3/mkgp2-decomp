@@ -1,4 +1,4 @@
-/* HonooNoMotoFlame_Update (0x800F38F8): the flame of the fire breath
+/* Item_Tick_HonooNoMotoFlame (0x800F38F8): the flame of the fire breath
  * (ITEM_HONOO_NO_MOTO_HIT, spawned by ISESlot::FrameUpdate) riding on the
  * kart's joint 16. It grows over 20 frames, drives a bound ring effect
  * and pushes hits to drivers within its radius until its timer expires. */
@@ -19,14 +19,14 @@
 /* The flame of the fire source: grows out from the kart's joint 16 to 75
  * ahead over 20 frames, burns every kart it reaches, and keeps its flame
  * effect on it, for up to 1800 frames or until let go. */
-void HonooNoMotoFlame_Update(ItemObject *self) {
+void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.modelIndex = 0x9B; /* no_model */
         w->u14.t = 0.0f;
         w->timers[0] = 1800;
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_FlameTip_Init);
+        w->fx = DrawEffect_SpawnDirect(Effect_FlameTip_Init);
         if (w->fx != 0) {
             w->fx->work.driver = w->driver;
         }
@@ -47,7 +47,7 @@ void HonooNoMotoFlame_Update(ItemObject *self) {
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         Mtx_TransposeFromMtx44(m34, w->mtx);
-        DrawEffect_FlameTip_FollowItem(w->fx, m34);
+        Effect_FlameTip_FollowItem(w->fx, m34);
         Item_PropagateHitToDriversInRadius(self, w->driver);
         if (w->launch) {
             w->timers[0] = 0;

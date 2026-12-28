@@ -50,34 +50,34 @@ inline unsigned char clCSResultTA_Pressed(int mask) {
 /* The time trial result's rank panel: its title slides in from the left after
  * 10 frames, then the nine digits one after another, 2 frames apart; the
  * banner is drawn over them. */
-inline void clCSResultTA_DrawRank(clCSResultTA *self, float alpha) {
+inline void clCSResultTA::DrawRank(float alpha) {
     int i;
     float t;
-    LUT_Sin12Bit(3.0f * self->blinkT);
-    if (self->slideT > 10.0f) {
-        t = 1.0f - Saturate<float>((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
-        Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, 0x9A4, 0);
+    LUT_Sin12Bit(3.0f * this->blinkT);
+    if (this->slideT > 10.0f) {
+        t = 1.0f - Saturate<float>((this->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
+        Draw2D_SpriteRGBA(this->layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, alpha, 0x9A4, 0);
     }
     for (i = 0; i < 9; i++) {
-        if (!(self->slideT < 10.0f + 2.0f * (float)i)) {
-            t = Saturate<float>((self->slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
+        if (!(this->slideT < 10.0f + 2.0f * (float)i)) {
+            t = Saturate<float>((this->slideT - (8.0f + 2.0f * (float)i)) / 25.0f, 0.0f, 1.0f);
             if (0.0f == t) {
-                self->digits[i]->Start();
+                this->digits[i]->Start();
             }
-            self->digits[i]->SetPos((40.0f * (float)i + 139.0f) - 320.0f * (1.0f - t), 155.0f);
-            self->digits[i]->alpha = alpha;
-            self->digits[i]->Update();
-            self->digits[i]->Draw();
+            this->digits[i]->SetPos((40.0f * (float)i + 139.0f) - 320.0f * (1.0f - t), 155.0f);
+            this->digits[i]->alpha = alpha;
+            this->digits[i]->Update();
+            this->digits[i]->Draw();
         }
     }
-    self->slideT += 1.0f;
-    self->blinkT += 1.0f;
-    if (self->blinkT >= 60.0f) {
-        self->blinkT = 0.0f;
+    this->slideT += 1.0f;
+    this->blinkT += 1.0f;
+    if (this->blinkT >= 60.0f) {
+        this->blinkT = 0.0f;
     }
-    self->banner->alpha = alpha;
-    self->banner->Update();
-    self->banner->Draw();
+    this->banner->alpha = alpha;
+    this->banner->Update();
+    this->banner->Draw();
 }
 
 clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
@@ -144,7 +144,7 @@ void clCSResultTA::Update() {
     float x;
     switch (this->state) {
     case STATE_RANK:
-        clCSResultTA_DrawRank(this, 1.0f);
+        DrawRank(1.0f);
         if (145.0f == this->timer) {
             StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
             this->box->FadeIn();
@@ -159,7 +159,7 @@ void clCSResultTA::Update() {
         break;
     case STATE_RANK_FADE_OUT:
         a = 1.0f - this->timer / 30.0f;
-        clCSResultTA_DrawRank(this, a);
+        DrawRank(a);
         DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f * (1.0f - a));
         if ((this->timer += 1.0f) >= 30.0f) {
             this->timer = 0.0f;

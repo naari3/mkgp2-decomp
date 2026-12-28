@@ -323,23 +323,23 @@ void clEzNamCam2::TickCountdown() {
         id -= 2;
     } while (number > 0);
     --timer;
-    /* fakematch (regalloc): the time is added to a zero, which gives self one more
+    /* fakematch (regalloc): the time is added to a zero, which gives `this` one more
      * interference edge. Plain C, but not shown to be the original's wording.
      * natural: UiSE_TimeVoice(timer);
      * Measured 12-24: the natural call has the target's instructions, the
      * reload of the timer included; only the saved registers are permuted
-     * (self in r26 and the list in r31 where the target has self in r31 and
+     * (`this` in r26 and the list in r31 where the target has `this` in r31 and
      * the list in r30). The decrement spelled other ways, inline accessors
      * for the timer and other declaration orders of number/time/id/input
-     * leave self last.
+     * leave `this` last.
      * Counted 12-24 (tools/helpers/coalesced_degree.py, docs/thread_tips.md
-     * "Saved registers handed out by cost"): self has 11 machine neighbours,
+     * "Saved registers handed out by cost"): `this` has 11 machine neighbours,
      * 6 long-lived ones (number, input, id, time and the two list copies)
      * and 11 merged copies in the natural form, 28 in all, one below the 29
      * free registers, so it is pushed before the four locals and coloured
      * after them. The volatile reload adds a twelfth merged copy (the
-     * loaded timer, merged into r3) and self is coloured first. What is
-     * missing is therefore one merged copy that meets self, anywhere in
+     * loaded timer, merged into r3) and `this` is coloured first. What is
+     * missing is therefore one merged copy that meets `this`, anywhere in
      * the function. Forms that do not supply it: a plain, long or unsigned
      * local for the timer, an inline wrapper around the call (by value, by
      * reference, with a copy of its parameter), inline wrappers around

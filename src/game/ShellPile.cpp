@@ -1,6 +1,6 @@
 /* 0x800DF56C..0x800DFC9C: how the shell-type items (barrel, eggs, Kuppa
  * shell, blocks, ...) break into flying pieces: the piece tables,
- * ShellPile_Spawn and the pieces' tick. */
+ * Item_ShellPile_Spawn and the pieces' tick. */
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
@@ -113,13 +113,13 @@ static ShellPilePieceDef sPieces44[11] = {
 static ShellPileConfig sPile44 = { 72 /* it_l_03_m_block.dat */, "item_m_center_joint", "item_m_block_joint", 11, 0, { 0 }, sPieces44, 1.0f };
 
 /* Defined below. */
-void ShellPilePiece_Tick(ItemObject *self);
+void Item_ShellPilePiece_Tick(ItemObject *self);
 
-/* ShellPile_Spawn (0x800DF974): breaks a shell-type item (by its kind)
- * into its configured pieces (ShellPilePiece_Tick). Each piece starts at
+/* Item_ShellPile_Spawn (0x800DF974): breaks a shell-type item (by its kind)
+ * into its configured pieces (Item_ShellPilePiece_Tick). Each piece starts at
  * its rest pose in the item's (or a named joint's) matrix and is flung away
  * from the item's center. Not used in game mode 2. */
-void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
+void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     float root[4][4];
     float m[4][4];
     float scale[4][4];
@@ -175,7 +175,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     }
     Mtx44_GetTranslation_ColMajor(&center, root);
     for (i = 0; i < cfg->count; i++) {
-        e = ItemObject_AllocFromPool(ShellPilePiece_Tick);
+        e = ItemObject_AllocFromPool(Item_ShellPilePiece_Tick);
         if (e != 0) {
             e->common.u00.kind = item->kind;
             e->variant = (unsigned char)i;
@@ -210,11 +210,11 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     }
 }
 
-/* ShellPilePiece_Tick (0x800DF56C): one shell fragment from a shell pile.
+/* Item_ShellPilePiece_Tick (0x800DF56C): one shell fragment from a shell pile.
  * The model (per item kind in the work area) shows only this piece's joint. The
  * piece is flung outward and tumbles while dropping, rides along with the
  * owning kart's motion, and fades out after 30 frames. */
-void ShellPilePiece_Tick(ItemObject *self) {
+void Item_ShellPilePiece_Tick(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];
     Vec cur;

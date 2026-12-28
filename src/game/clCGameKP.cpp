@@ -197,8 +197,6 @@ struct KoopaFireball {
     void Draw();
     unsigned char HitsPlayer(const Vec &pos);
     void SetActive(unsigned char on);
-    float Rand64();
-    float Rand48();
     void Update();
 };
 
@@ -224,8 +222,6 @@ struct BossKoopa {
     BossKoopa(int waitMin, int waitMax);
     ~BossKoopa();
     void Draw();
-    float Rand64();
-    float Rand48();
     void UpdateAnim();
 };
 
@@ -593,34 +589,6 @@ inline void KoopaFireball::SetActive(unsigned char on) {
             this->first = 1;
         }
     }
-}
-
-inline float BossKoopa::Rand64() {
-    if (this->waitRndIdx >= 64) {
-        this->waitRndIdx = 0;
-    }
-    return g_randTable64[this->waitRndIdx++];
-}
-
-inline float BossKoopa::Rand48() {
-    if (this->attackRndIdx >= 48) {
-        this->attackRndIdx = 0;
-    }
-    return g_randTable48[this->attackRndIdx++];
-}
-
-inline float KoopaFireball::Rand64() {
-    if (this->rnd64 >= 64) {
-        this->rnd64 = 0;
-    }
-    return g_randTable64[this->rnd64++];
-}
-
-inline float KoopaFireball::Rand48() {
-    if (this->rnd48 >= 48) {
-        this->rnd48 = 0;
-    }
-    return g_randTable48[this->rnd48++];
 }
 
 /* Rolls the thrown shell on, spinning; once it has reached the ground
@@ -1003,9 +971,9 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
                 Mtx_GetAxisZ(&this->flames[i].vel, mtx);
                 PSMTXRotRad(m, 'X', 0.017453292f * this->angle);
                 PSMTXMultVec(m, &this->flames[i].vel, &this->flames[i].vel);
-                this->flames[i].scale = g_koopaFlameScaleRange * this->Rand64() + g_koopaFlameScaleMin;
-                this->flames[i].grow = g_koopaFlameGrowRange * this->Rand48() + g_koopaFlameGrowMin;
-                this->flames[i].alpha = 1.0f - 0.2f * this->Rand48();
+                this->flames[i].scale = g_koopaFlameScaleRange * NextRand64(this->rnd64) + g_koopaFlameScaleMin;
+                this->flames[i].grow = g_koopaFlameGrowRange * NextRand48(this->rnd48) + g_koopaFlameGrowMin;
+                this->flames[i].alpha = 1.0f - 0.2f * NextRand48(this->rnd48);
                 if (this->cooldown != 0) {
                     this->flames[i].alpha *= 0.5f;
                 }
@@ -1064,7 +1032,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
         this->justChanged = 1;
         this->timer = 0.0f;
         if (this->state == BossKoopa::KOOPA_IDLE) {
-            this->wait = (int)((this->waitMax - this->waitMin) * this->Rand64() + this->waitMin);
+            this->wait = (int)((this->waitMax - this->waitMin) * NextRand64(this->waitRndIdx) + this->waitMin);
         }
     }
     if (this->state == BossKoopa::KOOPA_STOPPED) {
@@ -1086,7 +1054,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
                 this->wait--;
             } else {
                 this->reqState = BossKoopa::KOOPA_FLAME;
-                r = this->Rand48();
+                r = NextRand48(this->attackRndIdx);
                 if (r < 0.5f) {
                     this->attack = 0;
                 } else if (r < 0.75f) {

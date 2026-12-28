@@ -1030,7 +1030,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 */
     return ratio;
 }
 
-/* Built with GC/2.6 (configure.py): with a const-qualified self its scheduler
+/* Built with GC/2.6 (configure.py): with a const member function its scheduler
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
 int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
@@ -1563,7 +1563,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 Car_VecCopy(&forwardDir, &forward);
                 forwardDir.y = 0.0f;
                 forwardDir.Normalize();
-                Car_VecCross(&velDir, &forwardDir, &velDir);
+                velDir.Cross(forwardDir);
                 if (fabsf(velDir.z + (velDir.x + velDir.y)) < 0.17453292f) {
                     flag = 1;
                 }

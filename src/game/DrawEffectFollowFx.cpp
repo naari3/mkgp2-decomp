@@ -32,10 +32,10 @@ unsigned char g_goldShellShardResIds[6] = {
     FXMODEL_IT_A_05_GOLD_SHELL_PIECE4, FXMODEL_IT_A_05_GOLD_SHELL_PIECE5, 0
 };
 
-/* The magnet's rings (KartFx_KyuusyuuTick): two swirls (FXMODEL_9SYU_UZU)
- * and two rings (FXMODEL_9SYU_RING) that KyuusyuuFx_Update places each
+/* The magnet's rings (KartFx_Kyuusyuu_Update): two swirls (FXMODEL_9SYU_UZU)
+ * and two rings (FXMODEL_9SYU_RING) that Effect_Kyuusyuu_FollowItem places each
  * frame; frees them when finished. */
-void KyuusyuuFx_Init(DrawEffect *effect) {
+void Effect_Kyuusyuu_Init(DrawEffect *effect) {
     int i, j;
     DrawEffectWork *group = &effect->work;
     switch (effect->state) {
@@ -43,7 +43,7 @@ void KyuusyuuFx_Init(DrawEffect *effect) {
         for (i = 0; i < 2; ++i) {
             for (j = 0; j < 2; ++j) {
                 int index = i * 2 + j;
-                group->children[index] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+                group->children[index] = DrawEffect_SpawnDirect(Effect_Noop_Update);
                 if (group->children[index]) {
                     if (i == 0) {
                         group->children[index]->slot.BindResourceEx(FXMODEL_9SYU_UZU, 0);
@@ -69,7 +69,7 @@ void KyuusyuuFx_Init(DrawEffect *effect) {
             }
         }
         if (effect->variant) {
-            group->children[4] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[4] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[4]) {
                 group->children[4]->slot.BindResourceEx(FXMODEL_9SYU_WIND, 0);
                 group->children[4]->slot.SetUVScroll(0.0f, -0.033333335f);
@@ -98,10 +98,10 @@ void KyuusyuuFx_Init(DrawEffect *effect) {
     }
 }
 
-/* Places, scales and fades the kyuusyuu rings KyuusyuuFx_Init spawned
+/* Places, scales and fades the kyuusyuu rings Effect_Kyuusyuu_Init spawned
  * (resources 0x2A, 0x2B and, for the kart variant, 0x2C: ef_9syu_*.dat). */
 
-void KyuusyuuFx_Update(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_Kyuusyuu_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         float particleScale = 1.8f * scale;
         DrawEffectWork *group = &effect->work;
@@ -247,7 +247,7 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 4; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 switch (i) {
                 case 0:
@@ -370,7 +370,7 @@ void Effect_MutekiRings_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 if (i == 0) {
                     group->children[i]->slot.BindResourceEx(FXMODEL_MUTEKI_RING1, 0);
@@ -544,7 +544,7 @@ void Effect_GuruSwirl_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 if (i == 0) {
                     group->children[i]->slot.BindResourceEx(FXMODEL_GURU2, 0);
@@ -671,7 +671,7 @@ void Effect_UsoAlarmLights_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 if (i == 0) {
                     group->children[i]->slot.BindResource(FXMODEL_IT_E_04_USO_ALARM_LIGHT1);

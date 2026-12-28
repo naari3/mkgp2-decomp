@@ -130,24 +130,6 @@ clWCYukinko::~clWCYukinko() {
     DebugPrintf(" DeleteMapEffect : clWCYukinko\n");
 }
 
-static float NextScale(Owner *o) {
-    if (o->scaleIndex >= 48) {
-        o->scaleIndex = 0;
-    }
-    return g_randTable48[o->scaleIndex++];
-}
-static float NextVelocity(Owner *o) {
-    if (o->velocityIndex >= 64) {
-        o->velocityIndex = 0;
-    }
-    return g_randTable64[o->velocityIndex++];
-}
-static float NextDelay(Owner *o) {
-    if (o->delayIndex >= 64) {
-        o->delayIndex = 0;
-    }
-    return g_randTable64[o->delayIndex++];
-}
 static YukinkoParticle *FindFree(Owner *o) {
     int i;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
@@ -169,14 +151,14 @@ static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->zAxis.x = -j->mtx[0][2];
     p->zAxis.y = j->mtx[1][2];
     p->zAxis.z = -j->mtx[2][2];
-    p->scale = 1.0f + NextScale(o);
+    p->scale = 1.0f + NextRand48(o->scaleIndex);
     {
-        float r = NextScale(o);
+        float r = NextRand48(o->scaleIndex);
         p->growth = 0.05f * r + 0.05f;
     }
     p->alpha = 1.0f;
-    p->velocity.x = 4.0f * NextVelocity(o) - 2.0f;
-    p->velocity.y = 2.0f * NextVelocity(o) - 1.0f;
+    p->velocity.x = 4.0f * NextRand64(o->velocityIndex) - 2.0f;
+    p->velocity.y = 2.0f * NextRand64(o->velocityIndex) - 1.0f;
     p->velocity.z = 10.0f;
 }
 /* A live particle moves along its spirit's axes and grows; it slows by 0.2 a
@@ -230,7 +212,7 @@ void clWCYukinko::Update() {
                         Spawn(this, p, entry->sourceJoint);
                     }
                 }
-                entry->delay = (int)(5.0f * NextDelay(this)) + 2;
+                entry->delay = (int)(5.0f * NextRand64(delayIndex)) + 2;
             }
         }
         if (!SoundMgr_IsActive(0x2D)) {

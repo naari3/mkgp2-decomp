@@ -37,6 +37,7 @@ struct RefillChoice {
     void InitTexts();
     void SelectChoice(int slot, const int *resources);
     void CompletePending(int slot);
+    int AdvanceRow();
 };
 
 #endif /* GAME_TYPES_REFILLCHOICE_H */

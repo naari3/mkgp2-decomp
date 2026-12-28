@@ -5,7 +5,7 @@
 
 /* Work area (ItemObject::work) of the hammers and other swung items held
  * on the kart: ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH, ITEM_SPANNER and
- * ITEM_DODEKA_ENPITU (ItemObject_Tick_Hammer). */
+ * ITEM_DODEKA_ENPITU (Item_Tick_Hammer). */
 typedef struct ShellHoldWork ShellHoldWork;
 struct ShellHoldWork {
     /* 0x000 */ unsigned char fired;  /* set through ItemObject_SetWorkByte: pulse again */

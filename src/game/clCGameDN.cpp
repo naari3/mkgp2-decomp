@@ -48,15 +48,22 @@ static const GoalLinePair sGoalLine2 = {
     { { 800.0f, 0.0f, -6850.0f }, { 400.0f, 0.0f, -6850.0f } },
     { { 400.0f, 0.0f, -1150.0f }, { 800.0f, 0.0f, -1150.0f } },
 };
-extern const float g_jumpDistanceHudPos[14] = {
-    330.0f, 63.25f, 318.0f, 79.25f, 358.0f, 79.25f, 399.0f, 79.25f,
-    355.0f, 38.25f, 380.0f, 38.25f, 405.0f, 38.25f,
+#include "game/types/Vec2.h"
+/* The screen positions of the HUD's seven sprites, in digits[] order. */
+extern const Vec2 g_jumpDistanceHudPos[7] = {
+    {330.0f, 63.25f}, {318.0f, 79.25f}, {358.0f, 79.25f}, {399.0f, 79.25f},
+    {355.0f, 38.25f}, {380.0f, 38.25f}, {405.0f, 38.25f},
 };
 static const float s_gridX[5] = { 490.0f, 523.0f, 556.0f, 589.0f, 622.0f };
 static const float s_gridY[3] = { 43.0f, 78.0f, 113.0f };
 static const Vec s_markerPos = { 0.0f, 0.0f, -5.0f };
 extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f };
-extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
+/* The goal zone, then three zeros nothing reads. */
+struct GoalZone {
+    Rect rect;
+    float unused[3];
+};
+extern const GoalZone g_jumpDistanceGoalZone = { { 1900.0f, -7800.0f, 2100.0f, -7400.0f }, { 0.0f, 0.0f, 0.0f } };
 
 #include "game/RaceClock.h"
 
@@ -201,17 +208,17 @@ inline TimerDisplay::TimerDisplay(int input) {
     slide = 0.0f;
     ResCtrl desc;
     desc.resId = RES_DN_DISTANCE_PANEL;
-    desc.Show(g_jumpDistanceHudPos[0], g_jumpDistanceHudPos[1], 1.0f);
+    desc.Show(g_jumpDistanceHudPos[0].x, g_jumpDistanceHudPos[0].y, 1.0f);
     digits[0] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = RES_BLANK;
-    desc.Show(g_jumpDistanceHudPos[2], g_jumpDistanceHudPos[3], 1.0f);
+    desc.Show(g_jumpDistanceHudPos[1].x, g_jumpDistanceHudPos[1].y, 1.0f);
     digits[1] = desc.CreateHandle(4);
-    desc.Show(g_jumpDistanceHudPos[4], g_jumpDistanceHudPos[5], 1.0f);
+    desc.Show(g_jumpDistanceHudPos[2].x, g_jumpDistanceHudPos[2].y, 1.0f);
     digits[2] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[6], g_jumpDistanceHudPos[7], 1.0f);
+    desc.Show(g_jumpDistanceHudPos[3].x, g_jumpDistanceHudPos[3].y, 1.0f);
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
@@ -220,18 +227,18 @@ inline TimerDisplay::TimerDisplay(int input) {
         id = digit + RES_DN_DISTANCE_DIGIT_0;
     }
     desc.resId = id;
-    desc.Show(g_jumpDistanceHudPos[8], g_jumpDistanceHudPos[9], 1.0f);
+    desc.Show(g_jumpDistanceHudPos[4].x, g_jumpDistanceHudPos[4].y, 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[4] = desc.CreateHandle(4);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
     desc.resId = tens + RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[10], g_jumpDistanceHudPos[11], 1.0f);
+    desc.Show(g_jumpDistanceHudPos[5].x, g_jumpDistanceHudPos[5].y, 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[5] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = input % 10 + RES_DN_DISTANCE_DIGIT_0;
-    desc.Show(g_jumpDistanceHudPos[12], g_jumpDistanceHudPos[13], 1.0f);
+    desc.Show(g_jumpDistanceHudPos[6].x, g_jumpDistanceHudPos[6].y, 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[6] = desc.CreateHandle(4);
 }
@@ -632,8 +639,8 @@ inline void TimerDisplay::UpdateDigits() {
         }
         slide += 0.1f;
         for (i = 0; i < 7; i++) {
-            SpriteHandle_SetPos(digits[i], -640.0f * slide + g_jumpDistanceHudPos[i * 2],
-                                g_jumpDistanceHudPos[i * 2 + 1]);
+            SpriteHandle_SetPos(digits[i], -640.0f * slide + g_jumpDistanceHudPos[i].x,
+                                g_jumpDistanceHudPos[i].y);
         }
     }
     {
@@ -983,7 +990,7 @@ void clCGameDN::HandlePhysics() {
 
         p.x = mtx[0][3];
         p.z = mtx[2][3];
-        if (((const Rect *)g_jumpDistanceGoalZone)->InRect(p) == 1) {
+        if (g_jumpDistanceGoalZone.rect.InRect(p) == 1) {
             pastGoal = 1;
         }
     }

@@ -20,6 +20,7 @@ struct AISystem {
     void RenderAll(int arg);
     void Update();
     void UpdateAll();
+    void UpdateKart(int i);
     clEnemyThinkBoxInterface *GetThinkBox();
 };
 

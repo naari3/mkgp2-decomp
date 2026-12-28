@@ -346,69 +346,18 @@ void nsCarBodyDamage::clDamage::Init() {
     count = 0;
 }
 
-static void CopyVector(Vec *out, const Vec *v) {
-    float z = v->z;
-    float y = v->y;
-    float x = v->x;
-    out->x = x;
-    out->y = y;
-    out->z = z;
+/* Turns the unit vector n into v's component along it. */
+static void Project(Vec3c &n, const Vec3c &v) {
+    float x = n.x * v.x;
+    float y = n.y * v.y;
+    float z = n.z * v.z;
+    float dot = z + (x + y);
+    n.Scale(dot);
 }
 
-/* out = a x b; out may be a or b. */
-static void CrossVector(Vec *out, const Vec *a, const Vec *b) {
-    float x, y, z;
-    x = a->y * b->z - a->z * b->y;
-    y = a->z * b->x - a->x * b->z;
-    z = a->x * b->y - a->y * b->x;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-// Axis normalization uses zero consistently for the degenerate-vector checks.
-// The axis components are locals of this inline (declared z,x,y): they are coloured before the
-// matrix products and take f31/f30/f29 first.
-static void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
-    float az, ax, ay;
-    az = axis->z;
-    ay = axis->y;
-    ax = axis->x;
-    float half = 0.1256637f;
-    float sine = sinf(half);
-    q->x = ax * sine;
-    q->y = ay * sine;
-    q->z = az * sine;
-}
-
-/* Finish the quaternion q (axis already scaled by the sine) with
- * w = cos(0.1256637), a 0.2513 rad (14.4 degree) turn, and write its rotation
- * into the 3x3 part of m. */
-// The cosine is a local of the same inline as the products, declared after yy and xx, so that it
-// is coloured before them (w f29, xx f30, yy f31).
-static void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {
-    float yy, xx, w, zz, xy, xz, yz, wx, wy, wz;
-    float half = 0.1256637f;
-    w = (float)cos(half);
-    q->w = w;
-    xx = q->x * q->x;
-    yy = q->y * q->y;
-    zz = q->z * q->z;
-    xy = q->x * q->y;
-    xz = q->x * q->z;
-    yz = q->y * q->z;
-    wx = w * q->x;
-    wy = w * q->y;
-    wz = w * q->z;
-    m->m[0][0] = 1.0f - 2.0f * (yy + zz);
-    m->m[1][0] = 2.0f * (xy - wz);
-    m->m[2][0] = 2.0f * (xz + wy);
-    m->m[0][1] = 2.0f * (xy + wz);
-    m->m[1][1] = 1.0f - 2.0f * (xx + zz);
-    m->m[2][1] = 2.0f * (yz - wx);
-    m->m[0][2] = 2.0f * (xz - wy);
-    m->m[1][2] = 2.0f * (yz + wx);
-    m->m[2][2] = 1.0f - 2.0f * (xx + yy);
+/* One frame's turn of the wobble: 0.2513 rad (14.4 degrees) about axis. */
+static void SetWobbleTurn(Quatc &q, const Vec &axis) {
+    q.SetAxisAngle(axis, 0.2513274f);
 }
 
 /* Starts a hit's body wobble from pose: the velocity flattened onto the
@@ -424,17 +373,14 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
     Vec3c up;
     up.Set(start.m[1][0], start.m[1][1], start.m[1][2]);
     up.Normalize();
-    const Vec3c* p=&vel;
-    float dx=up.x*p->x, dy=up.y*p->y, dz=up.z*p->z;
-    float dot=dz+(dx+dy);
-    up.Scale(dot);
+    Project(up, vel);
     vel.Sub(up);
     Vec3c v;
     v = vel;
     v.Normalize();
     Vec3c axis;
-    CopyVector(&axis,&up);
-    CrossVector(&axis,&v,&axis);
+    SetVec(&axis, up.x, up.y, up.z);
+    CrossVec(&axis,&v,&axis);
     if (axis.Dot(axis) > 0.0f) {
         axis.Normalize();
         this->axis = axis;
@@ -442,8 +388,8 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
         this->axis.Set(start.m[0][0], start.m[0][1], start.m[0][2]);
     }
     Quatc q;
-    ArmAxisAngle(&q, &this->axis);
-    ArmHalfAngleMatrix(&rot,&q);
+    SetWobbleTurn(q, this->axis);
+    rot.SetRotation(q);
     angle=0.0f;
     count=0;
     vel.Scale(60.0f);
@@ -548,12 +494,12 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     Vec3c up;
     up.Set(start.m[1][0], start.m[1][1], start.m[1][2]);
     up.Normalize();
-    {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); up.Scale(dot);}
+    Project(up, v);
     v.Sub(up);
     v.Normalize();
     Vec3c axis;
-    CopyVector(&axis, &v);
-    CrossVector(&axis, &up, &axis);
+    SetVec(&axis, v.x, v.y, v.z);
+    CrossVec(&axis, &up, &axis);
     float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
         axis.Normalize();

@@ -5,8 +5,8 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* The kart effect controller: a DrawEffect (KartFx_MasterTick) whose bytes
- * from 0xCC on hold this state. KartFx_MasterTick passes it to the
+/* The kart effect controller: a DrawEffect (KartFx_Master_Update) whose bytes
+ * from 0xCC on hold this state. KartFx_Master_Update passes it to the
  * dispatch groups (KartFxDispatchA/B, KartFx_DispatchByStateBits, D, E),
  * which spawn the kart's effects into these slots;
  * DrawEffect::ReleaseCallbackResources ends them all. KartVisual fills
@@ -38,7 +38,7 @@ struct KartFxState {
     /* 0x057 */ unsigned char boostPrevious[2];
     /* 0x059 */ unsigned char pad_059[0x3];
     /* 0x05C */ DrawEffect *dizzyStars;
-    /* 0x060 */ DrawEffect *tint;  /* KartFx_KartTintTick: red, green or blue kart tint */
+    /* 0x060 */ DrawEffect *tint;  /* KartFx_KartTint_Update: red, green or blue kart tint */
     /* 0x064 */ unsigned char auxDelay;
     /* 0x065 */ unsigned char pad_065[0x3];
     /* 0x068 */ DrawEffect *kakukaku;
@@ -55,14 +55,14 @@ struct KartFxState {
     /* 0x083 */ unsigned char pad_083[0x1];
     /* 0x084 */ DrawEffect *kyuusyuu;
     /* 0x088 */ DrawEffect *effect88;  /* released with the others; no spawner seen yet */
-    /* 0x08C */ DrawEffect *shield;        /* KartFx_ShieldTick variant 0, while ITEMFX_SHIELD */
+    /* 0x08C */ DrawEffect *shield;        /* KartFx_Shield_Update variant 0, while ITEMFX_SHIELD */
     /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while ITEMFX_HANSYA_SHIELD */
     /* 0x094 */ unsigned char smokeCooldown;
     /* 0x095 */ unsigned char pad_095[0x3];
-    /* 0x098 */ DrawEffect *tireMark[3][2];  /* KartFx_TireMarkTick per mark kind (terrain 1, 3, 2) and wheel */
+    /* 0x098 */ DrawEffect *tireMark[3][2];  /* KartFx_TireMark_Update per mark kind (terrain 1, 3, 2) and wheel */
     /* 0x0B0 */ DrawEffect *sideWater;
     /* 0x0B4 */ unsigned char hitCooldown;
-    /* 0x0B5 */ unsigned char mudCooldown;  /* KartFx_MudTick on TERRAIN_MUD_SPLASH */
+    /* 0x0B5 */ unsigned char mudCooldown;  /* KartFx_Mud_Update on TERRAIN_MUD_SPLASH */
     /* 0x0B6 */ unsigned char pad_0B6[0x2];
     /* 0x0B8 */ DrawEffect *grassAhead;
     /* 0x0BC */ unsigned char starCooldown;
@@ -70,8 +70,8 @@ struct KartFxState {
     /* 0x0BE */ unsigned char driftSide;
     /* 0x0BF */ unsigned char pad_0BF[0x1];
     /* 0x0C0 */ float driftGrowth;
-    /* 0x0C4 */ DrawEffect *driftGlow;  /* KartFx_DriftGlowTick while charged */
-    /* 0x0C8 */ float exhaustGrowth;  /* KartFx_DriftBlurTick strength */
+    /* 0x0C4 */ DrawEffect *driftGlow;  /* KartFx_DriftGlow_Update while charged */
+    /* 0x0C8 */ float exhaustGrowth;  /* KartFx_DriftBlur_Update strength */
     /* 0x0CC */ unsigned char pad_0CC[0x34];
     void ReleaseTrailGroup();
 };

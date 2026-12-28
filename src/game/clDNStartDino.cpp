@@ -1218,7 +1218,10 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
      * 12-28: 900 forms with loops over the three components (unrolled by
      * the compiler; scale in an array or read in place): 23 at best.
      * Later 12-28: 60 forms with compound and chained assignments: 6 again
-     * (`vx = sx *= vx;`), 10 with `sx = vx = vx * sx;`. */
+     * (`vx = sx *= vx;`), 10 with `sx = vx = vx * sx;`.
+     * 12-28: 1100 forms with the product or the whole component in a helper
+     * (parameters copied, const, by reference, double): 6 again, the product
+     * always takes the velocity's register. */
     vx = vel.x;
     vx = (float)(vx * sx);
     pos.x = half * vx + position->x;

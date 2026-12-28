@@ -1308,7 +1308,10 @@ void clEFacePoly::DrawPoly() {
  * stays in .rodata between the clEFacePoly RTTI name and the model names.
  * The real body is unknown; it follows the draw function in the source
  * (its string precedes the draw function's). Tried 12-27: the text as a
- * const char array of its own lands in another section.
+ * const char array of its own lands in another section. Tried 12-28: the
+ * call behind a condition that is always false, in Trigger or Draw: the
+ * string goes with the call when the compiler sees that, and when it does
+ * not, the test stays in the code.
  */
 static void ReportLoadErrors(int line) { OSReport("Can't Load File!! - EnmyFaceEffect.cpp,&d\n", line); }
 

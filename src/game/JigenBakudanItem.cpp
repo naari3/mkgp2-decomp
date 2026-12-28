@@ -48,8 +48,8 @@ struct DrawEffect;
 /* Defined below. */
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
-extern "C" void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
-extern "C" void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_JigenBakudan_OnImpactTick(ItemObject *item, ItemWorkCommon *context);
 static void SpawnSmallExplosion(ItemObject *item, ItemWorkCommon *context)
 {
     ItemObject *spawn = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
@@ -71,12 +71,12 @@ static void EaseToKindScale(ItemObject *item)
 }
 
 /* Defined below. */
-extern "C" void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_JigenBakudan_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 
 /* ---- orbit, tether and hit ---- */
 
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
-extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
+extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
 {
     unsigned int ones, tens;
     int childIndex;
@@ -96,7 +96,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
         case ITEM_JIGEN_BAKUDAN_SMALL:
         case ITEM_JIGEN_BAKUDAN_BIG:
             for (int i = 0; i < 2; ++i) {
-                context->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+                context->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
                 if (context->children[i]) {
                     context->children[i]->sprite.Init(ITEMMODEL_IT_D_00_TIME_BOMB_S_TIME);
                     context->children[i]->sprite.SetMatrixSourceEnabled(1);
@@ -105,7 +105,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
             }
             break;
         case ITEM_HANDLE_KIN:
-            context->children[0] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            context->children[0] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (context->children[0]) {
                 context->children[0]->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS_HANDOLE);
                 context->children[0]->sprite.SetMatrixSourceEnabled(1);
@@ -119,22 +119,22 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
         }
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
-        JigenBakudanItem_Tick_HeldAndHoming(item, context);
+        Item_JigenBakudan_Tick_HeldAndHoming(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case ITEM_REACT_BLOCKED: JigenBakudanItem_OnHitFlush(item, context); break;
+        case ITEM_REACT_BLOCKED: Item_JigenBakudan_OnHitFlush(item, context); break;
         case ITEM_REACT_TETHER: JigenBakudanItem_TetherToKart(item, context); break;
-        case ITEM_REACT_ITEM_HIT: JigenBakudanItem_OnHitFlush(item, context); break;
+        case ITEM_REACT_ITEM_HIT: Item_JigenBakudan_OnHitFlush(item, context); break;
         case ITEM_REACT_PUSHED: JigenBakudanItem_OrbitBack(item, context); break;
-        case ITEM_REACT_WALL: JigenBakudanItem_OnHitFlush(item, context); break;
-        case ITEM_REACT_FELL: JigenBakudanItem_OnImpactTick(item, context); break;
-        case ITEM_REACT_TIMEOUT: JigenBakudanItem_OnImpactTick(item, context); break;
+        case ITEM_REACT_WALL: Item_JigenBakudan_OnHitFlush(item, context); break;
+        case ITEM_REACT_FELL: Item_JigenBakudan_OnImpactTick(item, context); break;
+        case ITEM_REACT_TIMEOUT: Item_JigenBakudan_OnImpactTick(item, context); break;
         case ITEM_REACT_HIT_KART:
-            if (!context->u00.impactReady) JigenBakudanItem_OnHitFlush(item, context);
+            if (!context->u00.impactReady) Item_JigenBakudan_OnHitFlush(item, context);
             else if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                JigenBakudanItem_OnImpactTick(item, context);
-            else JigenBakudanItem_OnHitFlush(item, context);
+                Item_JigenBakudan_OnImpactTick(item, context);
+            else Item_JigenBakudan_OnHitFlush(item, context);
             break;
         case 2: break;
         case ITEM_REACT_LANDED: break;
@@ -252,7 +252,7 @@ enum JigenStep {
  * it, the bombs blink faster over the last 300 frames and hit it at the
  * end. A kart that passes it on (itemBus->nextTarget) hands it to that
  * kart. */
-void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
+void Item_JigenBakudan_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
     switch (item->step) {
@@ -553,7 +553,7 @@ static void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, flo
 /* Impact state of the four kinds: falls (off the kart it rode, if any)
  * spinning and fades out after 10 frames, at once on the time-out. The
  * ground and sound positions are passed by value. */
-void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
+void Item_JigenBakudan_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
     Vec currentTranslation;
@@ -609,7 +609,7 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 /* Goes off where it is and is gone: the small bomb explodes in place, the
  * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (sound 0x87), or
  * when aliased explodes like the small bomb and hits its kart. */
-void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
+void Item_JigenBakudan_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->kind) {
     case ITEM_JIGEN_BAKUDAN_SMALL: {

@@ -5,8 +5,8 @@
 #include "game/types/Vec.h"
 
 /* Work area (ItemObject::work) of the Dossun (Thwomp) item, ITEM_DOSSUN
- * (ItemObject_Tick_Dossun, Dossun_State1And2_HeldOrFly,
- * Dossun_State2_Drop). */
+ * (Item_Tick_Dossun, Item_Dossun_State1And2_HeldOrFly,
+ * Item_Dossun_State2_Drop). */
 typedef struct DossunWork DossunWork;
 struct DossunWork {
     /* 0x000 */ unsigned char landed;

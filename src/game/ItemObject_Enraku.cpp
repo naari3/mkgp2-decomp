@@ -37,7 +37,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w);
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w);
 static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w);
 static void Enraku_Fall(ItemObject *self, EnrakuWork *w);
-void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
+void Item_Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 
 inline void EnrakuWork::KillSmoke() {
     if (eff != 0) {
@@ -46,12 +46,12 @@ inline void EnrakuWork::KillSmoke() {
     eff = 0;
 }
 
-/* ItemObject_Tick_Enraku (0x800F0EE0): per-frame tick of the
+/* Item_Tick_Enraku (0x800F0EE0): per-frame tick of the
  * Enraku item. State 1 is held/flying, state 2 dispatches on how it left
  * the flying state: most endings spawn its hit form (ITEM_ENRAKU_HIT) and fade
  * out, others tether it back to the kart or orbit the hit kart. Its smoke
  * cloud effect follows the item's "enraku_smoke" joint. */
-void ItemObject_Tick_Enraku(ItemObject *self) {
+void Item_Tick_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;
     Vec d;
@@ -62,7 +62,7 @@ void ItemObject_Tick_Enraku(ItemObject *self) {
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
-        Enraku_State1_Held(self, w);
+        Item_Enraku_State1_Held(self, w);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -113,11 +113,11 @@ void ItemObject_Tick_Enraku(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* Enraku_State1_Held: held and flying states of the Enraku item. Sub-state 1
+/* Item_Enraku_State1_Held: held and flying states of the Enraku item. Sub-state 1
  * holds it on the kart's hand joint (KARTJOINT_HAND) with a smoke cloud until it is thrown,
  * sub-state 2 flies it forward with homing and a spin, and leaves the flying
  * state on a kart hit, a wall, a landing or a timeout. */
-void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
+void Item_Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     int hit;
     int landed;
 

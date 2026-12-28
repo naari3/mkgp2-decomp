@@ -40,13 +40,13 @@ static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
 static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target);
 static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
-void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
-void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub);
+void Item_NebanebaOil_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
+void Item_NebanebaOil_TickActive(ItemObject *self, ItemWorkCommon *sub);
 
 /* The oil's states: held, thrown and flying (TickActive), then its
  * reaction: a kart hit, an item hit, a fall or a time-out end in
  * TickHitResolve; pushed, it circles the pusher. */
-void NebanebaOilItem_Update(ItemObject *self) {
+void Item_Tick_NebanebaOil(ItemObject *self) {
     float mtx[4][4];
     ItemWorkCommon *sub = &self->common;
 
@@ -59,27 +59,27 @@ void NebanebaOilItem_Update(ItemObject *self) {
         Item_StartActiveWithPriority(self, 3);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
-        NebanebaOilItem_TickActive(self, sub);
+        Item_NebanebaOil_TickActive(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            NebanebaOilItem_TickHitResolve(self, sub);
+            Item_NebanebaOil_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TETHER:
             NebanebaOilItem_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            NebanebaOilItem_TickHitResolve(self, sub);
+            Item_NebanebaOil_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             NebanebaOilItem_OrbitBack(self, sub);
             break;
         case ITEM_REACT_FELL:
-            NebanebaOilItem_TickHitResolve(self, sub);
+            Item_NebanebaOil_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            NebanebaOilItem_TickHitResolve(self, sub);
+            Item_NebanebaOil_TickHitResolve(self, sub);
             break;
         }
         break;
@@ -126,7 +126,7 @@ enum NebanebaSubStep {
 
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls (sound 0x8E), and turns into the reaction its collision gives. */
-void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
+void Item_NebanebaOil_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     int hit2;
     DrawEffect *fx;
@@ -297,7 +297,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     self->position.y = 1.2f * self->scale + groundY;
                     Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                     self->velocity.y = 0.0f;
-                    sub->effect = DrawEffect_SpawnDirect(Effect_OilPool_Tick);
+                    sub->effect = DrawEffect_SpawnDirect(Effect_OilPool_Update);
                     if (sub->effect != 0) {
                         Vec3_Copy(&sub->effect->pos, &self->position);
                     }
@@ -384,7 +384,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* The end: stops, falls (not on a time-out) and fades. */
-void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
+void Item_NebanebaOil_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
     Vec kartTrans;
     Vec anchorTrans;

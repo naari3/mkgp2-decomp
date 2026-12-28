@@ -93,6 +93,12 @@ public:
     void UpdateSides();
     int GetRound();
     void ShowTile(CupSlot *slot, int index, int anim, float dy);
+private:
+    /* Ordinary functions automatic inlining expands into their callers
+     * (clFlowCup.cpp, "Plain helpers"). */
+    void CreateMusic();
+    void CountDown();
+    void StopTimer();
 };
 
 #endif /* GAME_TYPES_CLFLOWCUP_H */

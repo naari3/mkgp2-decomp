@@ -34,7 +34,7 @@ static void FadeAlpha(ItemObject *self);
 static void Fall(ItemObject *self);
 static float TipForward(float x);
 static void Slow(ItemObject *self);
-void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work);
+void Item_Wanwan_TickActive(ItemObject *self, ItemWorkCommon *work);
 
 /* Falls and follows the ground, tipping over (hit by an item or a wall) or
  * pitching with its motion, slowing, and fades out once its delay is up. */
@@ -83,7 +83,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
 
 /* The chomp's tick: its run, then its reaction (fade out on an item, a wall,
  * a fall or the time-out). */
-void WanwanItem_Tick(ItemObject *self) {
+void Item_Tick_Wanwan(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
@@ -95,7 +95,7 @@ void WanwanItem_Tick(ItemObject *self) {
         self->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        WanwanItem_TickActive(self, work);
+        Item_Wanwan_TickActive(self, work);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -144,7 +144,7 @@ enum WanwanRunSubStep {
  * the run. Hitting a
  * kart, being hit, a wall, the last landing or falling off ends the run:
  * the item moves to ITEM_STATE_REACT with a mode saying which. */
-void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
+void Item_Wanwan_TickActive(ItemObject *self, ItemWorkCommon *work) {
     Vec probes[2];
     Vec hitPos;
     Vec hitNormal;
@@ -408,8 +408,8 @@ static void FadeAlpha(ItemObject *self) {
 }
 
 /* The launch tick's tether and fade-out blocks. Plain static functions
- * defined ahead of WanwanItem_TickActive: they are generated (and their
- * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
+ * defined ahead of Item_Wanwan_TickActive: they are generated (and their
+ * constants pooled) first, then inlined into Item_Tick_Wanwan and dropped. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

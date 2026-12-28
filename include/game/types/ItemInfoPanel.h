@@ -51,6 +51,7 @@ typedef struct ItemInfoPanel {
     ItemInfoPanel(int kind);
     void Draw();
     void SetAlpha(float v);
+    void ResetAlpha();
     void SetPos(float x, float y);
     void SetItem(int item, unsigned char loadText);
     void SetLayer(int v);

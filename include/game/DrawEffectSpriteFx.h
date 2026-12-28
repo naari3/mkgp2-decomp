@@ -11,24 +11,24 @@ extern "C" {
 
 struct KartDriver;
 struct ItemObject;
-void OjamaScreen_BindKarts(ItemObject *o, KartDriver *thrower, KartDriver *victim);
-void OjamaScreen_Update(ItemObject *self);
+void Item_OjamaScreen_BindKarts(ItemObject *o, KartDriver *thrower, KartDriver *victim);
+void Item_OjamaScreen_Update(ItemObject *self);
 
-void UsaMimiEars_Update(ItemObject *self);
-void ToonSmoke_SpawnAll(DrawEffect *parent);
-void CharaPop_SpawnParts(DrawEffect *effect);
-void BananaTrainOrbit_Update(ItemObject *self);
-void DebrisArray_Update(DrawEffect *self);
-void BananaTrainScatter_Update(ItemObject *self);
-void PompSplat_Spawn(DrawEffect *self);
-void OjamaFrameBoard_Update(DrawEffect *self);
-void SpawnRisingTextAndBurst(DrawEffect *effect);
-void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);
-void MagnetRing_Update(DrawEffect *self);
-void PompInkDrip_Update(DrawEffect *self);
-void DrawEffect_FireMovie_Tick(DrawEffect *self);
-void DrawEffect_FadeToBlackB_Tick(DrawEffect *p);
-void DrawEffect_FadeToBlackA_Tick(DrawEffect *p);
+void Item_UsaMimiEars_Update(ItemObject *self);
+void Effect_ToonSmoke_SpawnAll(DrawEffect *parent);
+void Effect_CharaPop_SpawnParts(DrawEffect *effect);
+void Item_BananaTrainOrbit_Update(ItemObject *self);
+void Effect_DebrisArray_Update(DrawEffect *self);
+void Item_BananaTrainScatter_Update(ItemObject *self);
+void Effect_PompSplat_Spawn(DrawEffect *self);
+void Effect_OjamaFrameBoard_Update(DrawEffect *self);
+void Effect_RisingTextAndBurst_Spawn(DrawEffect *effect);
+void Effect_MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);
+void Effect_MagnetRing_Update(DrawEffect *self);
+void Effect_PompInkDrip_Update(DrawEffect *self);
+void Effect_FireMovie_Update(DrawEffect *self);
+void Effect_FadeToBlackB_Update(DrawEffect *p);
+void Effect_FadeToBlackA_Update(DrawEffect *p);
 
 }
 

@@ -33,7 +33,11 @@ static inline u8* AcSocket_GetStagingBuffer(s32 n, u32* off) {
      * one turn is no more natural than this, so it was not adopted. Counting
      * from 0, `while`/`do` loops, and rounding up to a local alignment of 1
      * (gives `rotlwi rN,rM,0`) do not give it. acAccept wants `+ 0` and `+ 4`
-     * from one construct: look for something that walks the request's fields. */
+     * from one construct: look for something that walks the request's fields.
+     * 12-28: not a file setting either (24 pragmas, 20 options and 13
+     * compiler versions with `bufOff + n`), nor any of 41 C++ spellings
+     * (member functions, references, base classes, array references,
+     * wrapper structs) or 23 constants the compiler might fold late. */
     typedef u8 (AcIPRequest::*AddressField)[0x40];
     AddressField address = &AcIPRequest::address;
     *off = (u32)&(((AcIPRequest*)State.bufOff)->*address)[n];

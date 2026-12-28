@@ -1,4 +1,4 @@
-/* ItemObject_Tick_Klaxon (0x800E4F18): horn held in the character's
+/* Item_Tick_Klaxon (0x800E4F18): horn held in the character's
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
@@ -60,7 +60,7 @@ inline void ScaleKey::Eval(float x, float *out) {
  * or goes at once (2). Each blast hits every kart within 200 (a stand-in
  * item at the horn), sends out a sound wave with sound 0x8D, and plays the
  * horn's blow animation, its two bell joints scaled from the key table. */
-void ItemObject_Tick_Klaxon(ItemObject *self) {
+void Item_Tick_Klaxon(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
     Vec pos;

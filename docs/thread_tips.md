@@ -2220,7 +2220,7 @@ labels with #defines; plain literals now) and mapobject.
     in a third one is a function the linker dropped. clFlowChara's 0.36
     (between CharaSelect_SetupCharacterDisplay (now `clFlowChara::SetupCharacterDisplay`) and FrameSet_SetSprite (now `clFlowChara::SetFrameSprite`), which
     the deferred compile emits last-defined first) came back as an ASSUMED
-    `CharaSelect_SetupModelMatrix` defined between them and inlined into
+    `CharaSelect_SetupModelMatrix` (now `clFlowChara::SetupModelMatrix`) defined between them and inlined into
     Update; Update matched after declaring its three matrices
     `scale, rotation, translation`.
   - Named pool entries (FLOAT_ARROW_SCALE and the like in symbols.txt) are
@@ -15658,3 +15658,40 @@ small functions now. What each one decides (350 words):
   file): `static bool HasEffect(const ItemEffectBus *b, unsigned long long mask)
   { const ItemEffectBus *bus = b; return bus->HasFlag(mask); }`, called with the
   local `effects`, gives distance 0. Without the copy 9 words differ.
+
+## Vector and quaternion code goes through Vec3c, Quatc and Matrix44 (12-28)
+
+KartMovement.cpp, CarBodyDamage.cpp, clPlaneHitManager.cpp and WarpDashMgr.cpp
+had private copies of vector operations (`static void Add(Vec &v, const Vec &b)`,
+`Dot`, `Scale`, `Copy`, ...) from the time when we did not know that the
+compiler inlines on its own. About 60 calls are the class's members now
+(`velocity.Add(delta)`, `n.Dot(v)`, `a = b`) with identical code, tried one call
+at a time and then all together. What is left as a private helper:
+
+- **A member called through one more small function.** clDamage::Start had
+  `Quatc::SetAxisAngle` and `Matrix44::SetRotation` written out with a chosen
+  order of locals. Called directly, 12 words differ, all float register numbers;
+  through `static void SetWobbleTurn(Quatc &q, const Vec &axis) {
+  q.SetAxisAngle(axis, 0.2513274f); }` the code is identical. An inline inside an
+  inline numbers its locals in another order. Try this before touching the
+  declaration order.
+- **Two functions with the same few statements share a helper.** In both Start
+  functions the dot product read one vector through a pointer copy. As
+  `Project(n, v)` no copy is needed; `Vec3c::Dot` there gives 228 words.
+- `KartMovement::ForceNormalize`: `Vec3c::Normalize` returns the length, which
+  changes 4 words where nobody uses it.
+- A `Vec` local must become a `Vec3c` first; many do without any change in code.
+
+The tables of random numbers have one pair of readers,
+`NextRand64(int &index)` and `NextRand48` in miyazakishare/DListUtil.h. The
+units that write `scale * g_randTable64[index++] + base` inside a member
+(clWCBlossom, clWCSnow) differ through it, and some count before they read.
+## Comments left above the wrong function (12-28 23:05Z, lane 1)
+
+After a file's order was reversed or functions became members, some
+comments stayed where they were. `python3 -I tools/helpers/comment_drift.py
+[FILE ...]` lists the leads: a comment naming another function of the file,
+quoting another function's address, a `==== Name (0x...) ====` heading with
+the function elsewhere, "X above/below" on the wrong side, and comments of
+member functions that still say `self`. Below 0x80140000 the 12-28 sweep
+left only deliberate hits (17 project-wide).

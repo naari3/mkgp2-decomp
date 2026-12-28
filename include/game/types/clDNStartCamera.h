@@ -27,6 +27,7 @@ public:
     virtual ~clDNStartCamera();
     virtual void Update();
     virtual void Draw();
+    void UpdateFlash(int i);
 };
 
 #endif /* GAME_TYPES_CLDNSTARTCAMERA_H */

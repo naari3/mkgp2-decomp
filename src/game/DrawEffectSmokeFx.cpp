@@ -93,7 +93,7 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         for (i = 0; i < 4; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 switch (i) {
                 case 0:
@@ -142,7 +142,7 @@ void Effect_StarRing_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[i]) {
                 group->children[i]->slot.BindResourceEx(FXMODEL_STAR1, 0);
                 group->children[i]->scale = 0.3f;
@@ -414,7 +414,7 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
     if (set->timers[0] == 0) {
         for (i = 0; i < 8; i++) {
             if (set->children[i] == 0) {
-                set->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+                set->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
                 puff = set->children[i];
                 if (puff != 0) {
                     puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
@@ -503,12 +503,12 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
     }
 }
 
-/* Effect_Kira2_Tick (0x800C34F8): pulsing sparkle (FXMODEL_KIRA2
+/* Effect_Kira2_Update (0x800C34F8): pulsing sparkle (FXMODEL_KIRA2
  * [eff_kira2.dat]). It waits a random 0..119 frames hidden, then plays one 36-frame
  * pulse (scale 1 + sin over a full turn) while spinning in a random
  * direction, and goes back to waiting. */
 
-void Effect_Kira2_Tick(DrawEffect *self) {
+void Effect_Kira2_Update(DrawEffect *self) {
     float pulse;
 
     switch (self->state) {
@@ -566,11 +566,11 @@ void Effect_Kira2_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_OilPool_Tick (0x800C3124): a ground-aligned oil pool
+/* Effect_OilPool_Update (0x800C3124): a ground-aligned oil pool
  * (FXMODEL_OIL_BASE). It pops in with a sine overshoot, re-aligns to the
  * ground slope whenever it moves, and shrinks or fades on finish. */
 
-void Effect_OilPool_Tick(DrawEffect *self) {
+void Effect_OilPool_Update(DrawEffect *self) {
     float m[4][4];
     int dirty = 0;
 
@@ -658,11 +658,11 @@ void Effect_OilPool_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* Effect_RakugakiInk_Tick (0x800C2F48): FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left
+/* Effect_RakugakiInk_Update (0x800C2F48): FXMODEL_IT_J_00_RAKUGAKI_PEN_INK puff left
  * where a field item drops. Grows to 2x while drifting down, holds for 120
  * frames, then fades out. */
 
-void Effect_RakugakiInk_Tick(DrawEffect *self) {
+void Effect_RakugakiInk_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_IT_J_00_RAKUGAKI_PEN_INK);
@@ -703,14 +703,14 @@ void Effect_RakugakiInk_Tick(DrawEffect *self) {
 
 /* The kakukaku tyre's smoke and glow (FXMODEL_KAKUKAKU_SMOKE / _GLOW) at
  * one rear wheel, hidden until the owner places them. */
-void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
+void Effect_Kakukaku_SpawnChildren(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 3; i++) {
-            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            links->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (links->children[i] != 0) {
                 if (i == 0) {
                     links->children[i]->slot.BindResourceEx(FXMODEL_KAKUKAKU_SMOKE, 0);
@@ -735,13 +735,13 @@ void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_Kakukaku_Update (0x800C2AAC): drives one kakukaku tyre
+/* Effect_Kakukaku_FollowItem (0x800C2AAC): drives one kakukaku tyre
  * effect (kakukaku_glow/_smoke.dat) and its three sub-children. The parent
  * trails `pos` on a 0.1 leash, and each child sits on the parent-to-camera line, scaled per
  * resource type (self->variant = 0x5B..0x5D). Children 1 and 2 also cycle a
  * flicker phase. */
 
-void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float alpha) {
+void Effect_Kakukaku_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha) {
     Vec diff;
     Vec dir;
     DrawEffectWork *d;
@@ -828,12 +828,12 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
     }
 }
 
-/* Effect_PeachFeather_Tick (0x800C27D4): tumbling feather (resource
+/* Effect_PeachFeather_Update (0x800C27D4): tumbling feather (resource
  * 0x88) thrown out in a random direction; its horizontal speed decays,
  * it falls with a tumble-dependent rate and follows the kart's motion.
  * It fades after 10 frames, or 120 when spawned without a kart. */
 
-void Effect_PeachFeather_Tick(DrawEffect *self) {
+void Effect_PeachFeather_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_PEACH_FEATHER);

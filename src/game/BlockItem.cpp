@@ -1,7 +1,7 @@
 /* The L and M blocks (ITEM_BLOCK_L / ITEM_BLOCK_M, it_l_03_l_block.dat and
  * it_l_03_m_block.dat), 0x800F2D60..0x800F38F8: held in the hand, thrown
  * ahead, they home on a kart and bounce off walls; a kart or item hit breaks
- * them into pieces (ShellPile_Spawn); at the end of their time they fade out,
+ * them into pieces (Item_ShellPile_Spawn); at the end of their time they fade out,
  * and one that drops off the course falls on while it fades. */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -36,12 +36,12 @@ struct KartDriver;
 
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
-extern "C" void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_Block_TickActive(ItemObject *item, ItemWorkCommon *context);
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart
  * or item, else fade). */
-extern "C" void BlockItem_Update(ItemObject *item) {
+extern "C" void Item_Tick_Block(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     float matrix[4][4];
     switch (item->state) {
@@ -64,7 +64,7 @@ extern "C" void BlockItem_Update(ItemObject *item) {
         Item_StartActiveWithPriority(item, 4);
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        BlockItem_TickActive(item, context);
+        Item_Block_TickActive(item, context);
         break;
     case ITEM_STATE_REACT:
         switch ((signed char)item->mode) {
@@ -103,7 +103,7 @@ extern "C" void BlockItem_Update(ItemObject *item) {
 }
 
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
-    ShellPile_Spawn(item, context);
+    Item_ShellPile_Spawn(item, context);
     SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
     Item_Finish(item);
 }
@@ -111,7 +111,7 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
 /* In the hand until thrown or discarded; then it homes for up to 900
  * frames (counted in the item-hit registry) and reacts to karts, items,
  * walls and falls. */
-void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
+void Item_Block_TickActive(ItemObject *item, ItemWorkCommon *context) {
     Vec jointPosition;
     Vec wallNormal;
     int landed;
@@ -285,8 +285,8 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
     }
 }
 
-/* Plain static helpers of BlockItem_Update, inlined there: defined here,
- * in front of BlockItem_TickActive, their constants open the unit's pool. */
+/* Plain static helpers of Item_Tick_Block, inlined there: defined here,
+ * in front of Item_Block_TickActive, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
     Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

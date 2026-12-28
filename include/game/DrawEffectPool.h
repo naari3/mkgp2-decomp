@@ -13,17 +13,17 @@ extern "C" DrawEffectCallback g_drawEffectTypeCallbacks[18];
  * DrawEffect_SpawnByType / SpawnWithDescriptor / SpawnWithMatrix start. */
 enum DrawEffectType {
     DRAWFX_NONE = 0,
-    DRAWFX_KART = 1,             /* KartFx_MasterTick: a kart's effect controller */
-    DRAWFX_HIT_FLASH_GREEN = 2,  /* ItemHitFlash_Spawn, ef_green_hit.dat */
-    DRAWFX_HIT_FLASH_RED = 3,    /* ItemHitFlash_Spawn, ef_red_hit.dat */
-    DRAWFX_HIT_FLASH_BIO = 4,    /* ItemHitFlash_Spawn, ef_bio_hit.dat */
+    DRAWFX_KART = 1,             /* KartFx_Master_Update: a kart's effect controller */
+    DRAWFX_HIT_FLASH_GREEN = 2,  /* Effect_ItemHitFlash_Spawn, ef_green_hit.dat */
+    DRAWFX_HIT_FLASH_RED = 3,    /* Effect_ItemHitFlash_Spawn, ef_red_hit.dat */
+    DRAWFX_HIT_FLASH_BIO = 4,    /* Effect_ItemHitFlash_Spawn, ef_bio_hit.dat */
     DRAWFX_WATER_SPLASH = 5,
     DRAWFX_YELLOW_AURA = 6,
     DRAWFX_FOG = 7,
     DRAWFX_ISEKI_FIRE = 8,
     DRAWFX_FEATHER = 9,
-    DRAWFX_SMOKE_SMALL = 10,     /* DrawEffect_Cb_Smoke_Spawner variant 0 */
-    DRAWFX_SMOKE_LARGE = 11,     /* DrawEffect_Cb_Smoke_Spawner variant 1 */
+    DRAWFX_SMOKE_SMALL = 10,     /* Effect_SmokeSpawner_Update variant 0 */
+    DRAWFX_SMOKE_LARGE = 11,     /* Effect_SmokeSpawner_Update variant 1 */
     DRAWFX_CHARA_POP = 12,
     DRAWFX_TOON_SMOKE = 13,
     DRAWFX_FIRE_MOVIE = 14,
@@ -69,7 +69,7 @@ static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
 
 extern "C" {
 struct DrawEffect;
-void DrawEffect_NoopUpdate(DrawEffect *self);
+void Effect_Noop_Update(DrawEffect *self);
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
 DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);
 DrawEffect *DrawEffect_SpawnByType(unsigned char type);

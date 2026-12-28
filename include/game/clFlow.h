@@ -4,9 +4,7 @@
 /* game/clFlow.cpp: the shared helpers of the flow screens (guide text,
  * caption, timer, screen fade, background sprites, menu sounds) and the
  * course tables. clFlow_Create returns the clFlow job, whose class stays
- * local to clFlow.cpp, so callers see it as void. FlowGuide_IsActive is
- * declared the way its caller reads it, testing only the low byte; the
- * definition returns int, so clFlow.cpp does not include this header. */
+ * local to clFlow.cpp, so callers see it as void. */
 
 struct CupCourseEntry;
 struct CourseSelectEntry;

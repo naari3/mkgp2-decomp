@@ -26,8 +26,8 @@ typedef struct DrawEffectWork {
     /* 0x00 */ union {
         void *target;  /* object the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
-        struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
-        struct BurstParticle *particles;  /* ParticleBurst_Update's 36 particles */
+        struct DebrisResponder *responder;  /* item-box debris (Effect_DebrisArray_Update) */
+        struct BurstParticle *particles;  /* Effect_ParticleBurst_Update's 36 particles */
         struct AnimState *animations[2];
     };
     /* 0x08 */ unsigned char pad_08[0x8];

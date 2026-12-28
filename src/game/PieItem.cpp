@@ -50,38 +50,38 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
-extern "C" void PieItem_SplatOnFace(ItemObject *item, ItemWorkCommon *context);
-extern "C" void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context);
-extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context);
+extern "C" void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_Pie_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context);
+extern "C" void Item_Pie_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context);
 
 /* The pie's tick: thrown and locking on, then its reaction (in the face of
  * the kart it hit, spin down at a wall, circle back when pushed, else fall
  * and fade). */
-extern "C" void PieItem_Tick(ItemObject *item) {
+extern "C" void Item_Tick_Pie(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.Init(ITEMMODEL_IT_B_02_PIE);
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
-        PieItem_FlightAndLockOnTick(item, context);
+        Item_Pie_FlightAndLockOnTick(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case ITEM_REACT_HIT_KART: PieItem_SplatOnFace(item, context); break;
-        case ITEM_REACT_BLOCKED: PieItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_HIT_KART: Item_Pie_SplatOnFace(item, context); break;
+        case ITEM_REACT_BLOCKED: Item_Pie_FallRecoveryTick(item, context); break;
         case ITEM_REACT_TETHER:
             PieItem_TetherToKart(item, context);
             break;
-        case ITEM_REACT_ITEM_HIT: PieItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_ITEM_HIT: Item_Pie_FallRecoveryTick(item, context); break;
         case ITEM_REACT_PUSHED:
             PieItem_OrbitBack(item, context);
             break;
         case ITEM_REACT_WALL:
             PieItem_SpinDown(item, context);
             break;
-        case ITEM_REACT_LANDED: PieItem_FallRecoveryTick(item, context); break;
-        case ITEM_REACT_FELL: PieItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_LANDED: Item_Pie_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_FELL: Item_Pie_FallRecoveryTick(item, context); break;
         default: break;
         }
         break;
@@ -112,7 +112,7 @@ enum PieThrownSubStep {
  * down and slides to a stop. It splashes (sound 0x84) on a kart, a block,
  * an item hit or a wall, and reacts to each; a reflector shield turns it
  * aside. */
-extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
+extern "C" void Item_Pie_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
     int alive,hitGround,i;
@@ -334,7 +334,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
 /* Blocked, hit by an item, off the course, out of time or come to rest:
  * falls (off the kart it struck, if any; not once at rest), turning over,
  * and fades after 10 frames (at once on the time-out). */
-void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
+void Item_Pie_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialKartPosition;
     Vec currentKartPosition;
@@ -404,7 +404,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
  * joint 15), backed up along its path to where it met the kart, turned to
  * face the head, and fades after 30 frames. Keep the selected radius in the
  * scale expression so it remains a temporary across the magnitude call. */
-void PieItem_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
+void Item_Pie_SplatOnFace(ItemObject *item, ItemWorkCommon *context)
 {
     Matrix44 world;
     Matrix44 inverse;

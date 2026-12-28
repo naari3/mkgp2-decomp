@@ -363,17 +363,10 @@ inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
     return true;
 }
 
-static float WarpVec_Dot(const Vec3c &a, const Vec &b) {
-    float x = a.x * b.x;
-    float y = a.y * b.y;
-    float z = a.z * b.z;
-    return z + (x + y);
-}
-
 inline float WarpZone::PlaneDistance(float x, float y, float z) const {
     Vec3c p(x, y, z);
     p.Sub(node->corner[0]);
-    return WarpVec_Dot(p, normal);
+    return p.Dot(normal);
 }
 
 /* The warp zone containing (x, z), or -1 (also when disabled). */

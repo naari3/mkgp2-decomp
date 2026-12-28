@@ -38,14 +38,14 @@ static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state);
-void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
-void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
+void Item_Taru_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
+void Item_Taru_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state);
 
 /* The barrel's tick: held and homing, then its reaction (rebound off a kart,
  * break on an item or a wall, drift on the ground). */
-void TaruItem_Dispatch(ItemObject *item) {
+void Item_Tick_Taru(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     float matrix[4][4];
     switch (item->state) {
@@ -57,7 +57,7 @@ void TaruItem_Dispatch(ItemObject *item) {
         state->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:
-        TaruItem_Tick_HeldAndHoming(item, state);
+        Item_Taru_Tick_HeldAndHoming(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
@@ -74,10 +74,10 @@ void TaruItem_Dispatch(ItemObject *item) {
             TaruItem_HitWall(item, state);
             break;
         case ITEM_REACT_FELL:
-            TaruItem_OnGroundDriftTick(item, state);
+            Item_Taru_OnGroundDriftTick(item, state);
             break;
         case ITEM_REACT_TIMEOUT:
-            TaruItem_OnGroundDriftTick(item, state);
+            Item_Taru_OnGroundDriftTick(item, state);
             break;
         case ITEM_REACT_BLOCKED:
         case 2:
@@ -118,12 +118,12 @@ inline void ItemWorkCommon::StopBarrelRollSE() {
     }
 }
 
-/* TaruItem_Tick_HeldAndHoming: the barrel item while held on the kart (state
+/* Item_Taru_Tick_HeldAndHoming: the barrel item while held on the kart (state
  * 1) and while rolling/homing after launch (state 2). Structural twin of
- * EggItem_Tick_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
+ * Item_Egg_Tick_HeldAndHoming. sub = self->work (ItemWorkCommon): timers[0]
  * life, timers[1] landing burst, timers[2] track timer, bounces = wall
  * bounces left, rollSeCh = SE 0xbd channel. */
-void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Taru_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -291,12 +291,12 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* TaruItem_OnGroundDriftTick: the barrel rolling loose on the ground.  After
+/* Item_Taru_OnGroundDriftTick: the barrel rolling loose on the ground.  After
  * an optional linger time (none after ITEM_REACT_TIMEOUT) it fades out and
  * hands over to state 3.  Otherwise it falls, accelerates (class-
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */
-void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Taru_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     Vec normal;
     int landed;
     float groundY;
@@ -372,14 +372,14 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
-/* Plain static helpers of TaruItem_Dispatch, inlined there: defined here,
+/* Plain static helpers of Item_Tick_Taru, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     Item_ReturnToOwner(item, &state->u14.tether, &state->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
-    ShellPile_Spawn(item, state);
+    Item_ShellPile_Spawn(item, state);
     SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
     Item_Finish(item);
 }

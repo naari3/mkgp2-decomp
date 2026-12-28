@@ -144,7 +144,7 @@ struct KartMovement {
     void SetWarpVelocity(const Vec3c &v);
     float CalcKeySpeedFromTable();
     float MinimumResponse();
-    void ApplyDisplacement(Vec &displacement, float scale);
+    void ApplyDisplacement(Vec3c &displacement, float scale);
     float LookupSpeed();
 };
 

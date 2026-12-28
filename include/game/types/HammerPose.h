@@ -3,7 +3,7 @@
 
 #include "game/types/Vec.h"
 
-/* A held hammer's pose (g_hammerPoses, ItemObject_Tick_Hammer, two per
+/* A held hammer's pose (g_hammerPoses, Item_Tick_Hammer, two per
  * variant): model, sound effect, scale, offset and rotation. The second
  * pose of a pair is the offset the hammer grows from. */
 typedef struct HammerPose HammerPose;

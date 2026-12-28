@@ -40,7 +40,7 @@ void Effect_GlowTrail_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (spawn = 0; spawn < 16; ++spawn) {
-            group->children[spawn] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            group->children[spawn] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (group->children[spawn]) {
                 switch (effect->variant) {
                 case 0:

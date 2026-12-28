@@ -100,4 +100,19 @@ extern float g_randTable48[];
 extern float g_randTable64[64];
 }
 
+/* The next value (0 to 1) of one of the two tables of random numbers;
+ * index is the reader's own place in it and goes round and round. */
+inline float NextRand64(int &index) {
+    if (index >= 64) {
+        index = 0;
+    }
+    return g_randTable64[index++];
+}
+inline float NextRand48(int &index) {
+    if (index >= 48) {
+        index = 0;
+    }
+    return g_randTable48[index++];
+}
+
 #endif /* GAME_MIYAZAKISHARE_DLISTUTIL_H */

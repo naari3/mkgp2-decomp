@@ -133,9 +133,6 @@ inline void Sprite::SetX(float x) {
 
 
 static void TurnArrow(Sprite **arrow, float deg);
-static void CreateMusic(clFlowCup *self);
-static void CountDown(clFlowCup *self);
-static void StopTimer(clFlowCup *self);
 
 inline void clFlowCup::UpdateSides() {
     Sprite *spr;
@@ -295,7 +292,7 @@ clFlowCup::clFlowCup() {
     InitBGM();
     FlowTimer_Set(-1.0f);
     SetupBgSprites(1);
-    CreateMusic(this);
+    CreateMusic();
     InitRumbleController(1);
 }
 
@@ -464,7 +461,7 @@ int clFlowCup::Update() {
         st = this->nextScene;
         switch (st) {
         case -1:
-            CountDown(this);
+            CountDown();
             GetInputManager()->GetPlayer(0);
             if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
                 SetRumbleMode(0, RUMBLE_FLASH, 1);
@@ -493,7 +490,7 @@ int clFlowCup::Update() {
                 if (this->cursor == 7) {
                     SetCourseParams(CUP_RB, 0, 0, 0);
                 }
-                StopTimer(this);
+                StopTimer();
             }
             FlowTimer_Set(this->timeLeft);
             st = this->nextScene;
@@ -720,17 +717,17 @@ void clFlowCup::Draw() {
 
 /* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
 
-/* Plain static helpers: each is generated on its own (in reverse source
+/* Plain helpers (not inline): each is generated on its own (in reverse source
  * order under -inline deferred), which is what puts their constants in the
  * target .sdata2 order, then inlined into its caller and stripped. */
-static void StopTimer(clFlowCup *self) {
-    self->nextScene = FLOW_ROUND;
-    self->timeLeft = -1.0f;
+void clFlowCup::StopTimer() {
+    this->nextScene = FLOW_ROUND;
+    this->timeLeft = -1.0f;
     PlayDecideSE();
 }
 
-static void CountDown(clFlowCup *self) {
-    self->timeLeft -= 0.016666668f;
+void clFlowCup::CountDown() {
+    this->timeLeft -= 0.016666668f;
 }
 
 /* Puts a cup tile's sprite on its animation, labels it and places it. The
@@ -937,14 +934,14 @@ void clFlowCup::RefreshUnlocks(int) {
 }
 
 /* Generated first (see StopTimer): their constants open the pool. */
-static void CreateMusic(clFlowCup *self) {
-    if (self->music == 0) {
-        self->musicState = 0;
-        self->musicSel = 0;
-        self->music = new Sprite(0x36, 0, 0);
-        self->music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[0]);
-        self->music->Preload();
-        self->music->SetPos(320.0f, 370.0f);
+void clFlowCup::CreateMusic() {
+    if (this->music == 0) {
+        this->musicState = 0;
+        this->musicSel = 0;
+        this->music = new Sprite(0x36, 0, 0);
+        this->music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[0]);
+        this->music->Preload();
+        this->music->SetPos(320.0f, 370.0f);
     }
 }
 

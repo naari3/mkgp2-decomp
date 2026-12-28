@@ -8,7 +8,7 @@
 extern "C" {
 
 struct DrawEffect;
-void KartFx_MasterTick(DrawEffect *self);
+void KartFx_Master_Update(DrawEffect *self);
 
 }
 

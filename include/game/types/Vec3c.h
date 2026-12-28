@@ -61,6 +61,15 @@ struct Vec3c : Vec {
  * behind that function; short callers have them expanded. */
 extern "C" {
 static inline void SetVec(Vec *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
+/* out = a x b; out may be a or b. */
+static inline void CrossVec(Vec *out, const Vec *a, const Vec *b) {
+    float x = a->y * b->z - a->z * b->y;
+    float y = a->z * b->x - a->x * b->z;
+    float z = a->x * b->y - a->y * b->x;
+    out->x = x;
+    out->y = y;
+    out->z = z;
+}
 
 inline float Car_Vec3Length(const Vec *v) {
     float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);

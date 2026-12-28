@@ -125,7 +125,7 @@ void Item_Tick_Pump(ItemObject *self) {
         self->sprite.Init((unsigned char)g_pumpModelIndex);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.flags = 4;
-        sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
+        sub->child = ItemObject_AllocFromPool(Item_Tick_Null);
         if (sub->child) {
             sub->child->sprite.Init((unsigned char)g_pumpStandModelIndex);
             sub->child->sprite.SetMatrixSourceEnabled(1);
@@ -389,10 +389,10 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             it->common.homing = sub->target;
         }
         if (self->sprite.animated) {
-            it = (ItemObject *)DrawEffect_SpawnDirect(PompSplat_Spawn);
+            it = (ItemObject *)DrawEffect_SpawnDirect(Effect_PompSplat_Spawn);
             ((DrawEffect *)it)->PlaceAtNozzle(self);
             ((DrawEffect *)it)->work.driver = sub->driver;
-            PompSplat_Spawn((DrawEffect *)it);
+            Effect_PompSplat_Spawn((DrawEffect *)it);
         }
         SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
         sub->fire = 0;
@@ -444,7 +444,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
 }
 
 /* Flies at the target for 300 frames; a hit kart gets the ink drip
- * (PompInkDrip_Update). */
+ * (Effect_PompInkDrip_Update). */
 void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
@@ -481,7 +481,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_HIT) {
             ItemHit_Dispatch(self, 0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
-                e = DrawEffect_SpawnDirect(PompInkDrip_Update);
+                e = DrawEffect_SpawnDirect(Effect_PompInkDrip_Update);
                 e->work.driver = sub->target;
             }
         }
@@ -582,7 +582,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 /* On a wall: five ink blots flung back from it and an ink mark on the
- * wall (Effect_RakugakiInk_Tick). */
+ * wall (Effect_RakugakiInk_Update). */
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
@@ -598,7 +598,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
                 Angle_Wrap(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + self->rotation.y));
         }
     }
-    e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Tick);
+    e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Update);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
         Vec3_Set(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);

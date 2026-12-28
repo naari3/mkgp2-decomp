@@ -4,7 +4,7 @@
     python3 -I tools/rename_fn.py [--write] OLD=NEW [OLD=NEW ...]
     python3 -I tools/rename_fn.py [--write] --file pairs.tsv     # OLD<TAB>NEW per line
 
-Replaces whole words in config/GNLJ82/symbols.txt, src/, include/ and
+Replaces whole words (and the base of a mangled Name__F... symbol) in config/GNLJ82/symbols.txt, src/, include/ and
 tools/extab_user_renames.json, tools/extab_order.json and
 tools/text_order.json (as text; no JSON is re-dumped).
 Refuses when a new name already exists in symbols.txt or is given twice.
@@ -41,6 +41,9 @@ def main():
         sys.exit('a name is given twice')
     sym = open(os.path.join(ROOT, 'config/GNLJ82/symbols.txt')).read()
     names = set(re.findall(r'^(\S+) = ', sym, re.M))
+    # A C++ function is in symbols.txt by its mangled name (Name__FP10DrawEffect);
+    # its base name is renamed there too.
+    names |= set(re.findall(r'^([A-Za-z]\w*?)__F\S* = ', sym, re.M))
     for old, new in m.items():
         if old not in names:
             sys.exit('%s is not in symbols.txt' % old)
@@ -55,9 +58,9 @@ def main():
         if re.match(r'^[A-Za-z]+$', old) and not a.allow_word:
             sys.exit('%s is a plain word; pass --allow-word only if every '
                      'whole-word use in src/ is this symbol' % old)
-    pat = re.compile(r'(?<![\w/])(%s)(?!\w|\.c\b|\.cpp\b)' % '|'.join(map(re.escape, m)))
+    pat = re.compile(r'(?<![\w/])(%s)(?=__F|(?!\w|\.c\b|\.cpp\b))' % '|'.join(map(re.escape, m)))
     files = subprocess.check_output(
-        ['git', 'grep', '-lwE', '|'.join(map(re.escape, m)), '--', 'src', 'include',
+        ['git', 'grep', '-lE', '|'.join(map(re.escape, m)), '--', 'src', 'include',
          'config/GNLJ82/symbols.txt', 'tools/extab_user_renames.json',
          'tools/extab_order.json'], cwd=ROOT, text=True).split('\n')
     total = 0

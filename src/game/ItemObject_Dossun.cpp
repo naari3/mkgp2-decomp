@@ -32,14 +32,14 @@ struct Vec;
 
 /* Defined below. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
-void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
-void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
+void Item_Dossun_State2_Drop(ItemObject *self, DossunWork *w);
+void Item_Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
 
-/* ItemObject_Tick_Dossun (0x800EDE8C): per-frame tick of the Dossun
+/* Item_Tick_Dossun (0x800EDE8C): per-frame tick of the Dossun
  * (Thwomp) item. State 1 is held/flying, state 2 dispatches on the drop
  * sub-state, sub-state 3 reels the item back to the kart's teresa joint (KARTJOINT_TERESA) before
  * it is retired. */
-void ItemObject_Tick_Dossun(ItemObject *self) {
+void Item_Tick_Dossun(ItemObject *self) {
     DossunWork *w = (DossunWork *)(self->work);
 
     switch (self->state) {
@@ -50,21 +50,21 @@ void ItemObject_Tick_Dossun(ItemObject *self) {
         w->buildMtx = 1;
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
-        Dossun_State1And2_HeldOrFly(self, w);
+        Item_Dossun_State1And2_HeldOrFly(self, w);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_ITEM_HIT:
-            Dossun_State2_Drop(self, w);
+            Item_Dossun_State2_Drop(self, w);
             break;
         case ITEM_REACT_FELL:
-            Dossun_State2_Drop(self, w);
+            Item_Dossun_State2_Drop(self, w);
             break;
         case ITEM_REACT_HIT_KART:
-            Dossun_State2_Drop(self, w);
+            Item_Dossun_State2_Drop(self, w);
             break;
         case ITEM_REACT_TIMEOUT:
-            Dossun_State2_Drop(self, w);
+            Item_Dossun_State2_Drop(self, w);
             break;
         case ITEM_REACT_TETHER:
             Dossun_TetherToKart(self, w);
@@ -115,7 +115,7 @@ enum DossunStompSubStep {
 
 /* The Dossun's active state (DossunStep). An item that hits it while it
  * rises sends it into the drop reaction, as does rising off the ground. */
-void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
+void Item_Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     Vec n;
     Vec p;
     float gy;
@@ -237,7 +237,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
-                        e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPressSpawner);
+                        e = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);
                         if (e != 0) {
                             Vec3_Copy(&e->pos, &self->position);
                         }
@@ -362,7 +362,7 @@ enum DossunDropStep {
  * (60 below for ITEM_REACT_FELL), step 1 waits until the item has fallen to
  * it (or, after a kart hit or the time-out, risen 60 above it), step 2 fades
  * it out, after 10 frames when an item hit it. */
-void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
+void Item_Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->mode != ITEM_REACT_FELL) {
@@ -459,7 +459,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, 0.017453289f);
 }
 
-/* A plain static helper of ItemObject_Tick_Dossun, inlined there:
+/* A plain static helper of Item_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
     Item_ReturnToOwner(self, &w->groundY, &w->u18.tetherScale, 0.087266445f, 0.087266445f);

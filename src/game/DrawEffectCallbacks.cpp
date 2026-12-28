@@ -25,22 +25,22 @@ Vec g_groundTintSand = { 1.0f, 1.0f, 0.9f };
 Vec g_groundTintMud = { 0.65f, 0.55f, 0.25f };
 
 /* Defined below. */
-extern void DrawEffect_MudOrWater_Update(DrawEffect *self);
+extern void Effect_MudOrWater_Update(DrawEffect *self);
 
 static void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
 }
 
 /* Defined below. */
-extern void DrawEffect_ShellHit_Update(DrawEffect *effect);
+extern void Effect_ShellHit_Update(DrawEffect *effect);
 
-void DrawEffect_KartSmokeRing_Update(DrawEffect *self);
-void DrawEffect_WaterRingTimed_Update(DrawEffect *self);
-void DrawEffect_MudOrWaterTier_Update(DrawEffect *self);
+void Effect_KartSmokeRing_Update(DrawEffect *self);
+void Effect_WaterRingTimed_Update(DrawEffect *self);
+void Effect_MudOrWaterTier_Update(DrawEffect *self);
 extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
 
 /* The flash of an item hitting a wall (Item_BounceOffWall): a
- * DrawEffect_ShellHit_Update effect of size `kind` (0: none) facing away
+ * Effect_ShellHit_Update effect of size `kind` (0: none) facing away
  * from the wall normal `dir`, only within 500 of the camera; vel is unused. */
 extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
 {
@@ -48,7 +48,7 @@ extern "C" void DrawEffect_WallHitFlash_Spawn(Vec pos, Vec vel, signed char kind
 
     if (kind != 0) {
         if (!(500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos))) {
-            e = DrawEffect_SpawnDirect(DrawEffect_ShellHit_Update);
+            e = DrawEffect_SpawnDirect(Effect_ShellHit_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, &pos);
                 e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&dir));
@@ -184,7 +184,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         yaw2 = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         spread2 = 0.5f * speed;
         for (i = 0; i < count; i++) {
-            self = DrawEffect_SpawnDirect(DrawEffect_MudOrWaterTier_Update);
+            self = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread2 * Rand_RangeFloat(0.8f, 1.2f));
@@ -208,7 +208,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
         }
         if (ground == 4) {
-            self = DrawEffect_SpawnDirect(DrawEffect_WaterRingTimed_Update);
+            self = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.0f;
@@ -288,7 +288,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         }
         break;
     case TERRAIN_WATER_SPLASH:
-        e = DrawEffect_SpawnDirect(DrawEffect_WaterRingTimed_Update);
+        e = DrawEffect_SpawnDirect(Effect_WaterRingTimed_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             e->pos.y += 1.0f;
@@ -296,7 +296,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         }
         break;
     case TERRAIN_MUD_SPLASH:
-        e = DrawEffect_SpawnDirect(DrawEffect_MudOrWaterTier_Update);
+        e = DrawEffect_SpawnDirect(Effect_MudOrWaterTier_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             Vec3_Copy(&e->vel, &vel);
@@ -332,7 +332,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     case TERRAIN_ROAD:
     case TERRAIN_SAND:
     case TERRAIN_MUD:
-        e = DrawEffect_SpawnDirect(DrawEffect_KartSmokeRing_Update);
+        e = DrawEffect_SpawnDirect(Effect_KartSmokeRing_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
@@ -343,7 +343,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     case TERRAIN_WATER_SPLASH:
     case TERRAIN_MUD_SPLASH:
         for (i = 0; i < 4; i++) {
-            DrawEffect *s = DrawEffect_SpawnDirect(DrawEffect_MudOrWater_Update);
+            DrawEffect *s = DrawEffect_SpawnDirect(Effect_MudOrWater_Update);
             if (s != 0) {
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
@@ -357,7 +357,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 
 /* The shell hit flash: grows (size 1.5, 3 or 4.5 by flags[0]) and fades
  * over 10 frames. */
-void DrawEffect_ShellHit_Update(DrawEffect *self) {
+void Effect_ShellHit_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KOURA_HIT, 0);
@@ -390,13 +390,13 @@ void DrawEffect_ShellHit_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* DrawEffect_MudOrWaterTier_Update (0x800CB344): free-flying spark
+/* Effect_MudOrWaterTier_Update (0x800CB344): free-flying spark
  * (resource 0x13/0x14, or 0x84/0x85 on TERRAIN_WATER_SPLASH ground, its
  * TerrainType in work.flags[1]) that sinks and drifts with its velocity;
  * size and lifetime (5/15/35 frames) follow the strength in work.flags[0],
  * TERRAIN_MUD_SPLASH pieces are half size. */
 
-void DrawEffect_MudOrWaterTier_Update(DrawEffect *self) {
+void Effect_MudOrWaterTier_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -464,12 +464,12 @@ void DrawEffect_MudOrWaterTier_Update(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_WaterRingTimed_Update (0x800CB0C8): water ring (resource
+/* Effect_WaterRingTimed_Update (0x800CB0C8): water ring (resource
  * 0x86) that waits 3 frames, then drifts with its velocity while growing;
  * the fade length (10/20/40 frames) and size depend on the strength in
  * work.flags[0]. */
 
-void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
+void Effect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->step) {
@@ -528,12 +528,12 @@ void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_KartSmokeRing_Update (0x800CAE78): coloured dust puff
+/* Effect_KartSmokeRing_Update (0x800CAE78): coloured dust puff
  * (FXMODEL_SMOKE_NORMAL_W) trailing a tracked item at a random offset. The colour
  * comes from the ground's TerrainType in work.flags[0]; it grows and fades once the item stops
  * homing or its 5..10-frame timer runs out. */
 
-void DrawEffect_KartSmokeRing_Update(DrawEffect *self) {
+void Effect_KartSmokeRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->work.target == 0) {
@@ -581,11 +581,11 @@ void DrawEffect_KartSmokeRing_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_MudOrWater_Update (0x800CABEC): mud (resource 0x13/0x14
+/* Effect_MudOrWater_Update (0x800CABEC): mud (resource 0x13/0x14
  * [doro_l/_s.dat]) or water (0x84/0x85, on TERRAIN_WATER_SPLASH ground, work.flags[0]) trailing a tracked item at a random offset; it
  * fades once the item stops homing or its 10..40-frame timer runs out. */
 
-void DrawEffect_MudOrWater_Update(DrawEffect *self) {
+void Effect_MudOrWater_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
