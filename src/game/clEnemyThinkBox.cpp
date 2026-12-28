@@ -85,7 +85,6 @@ public:
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
 extern "C" {
-#include "game/EnemyParamAux.h"
 int g_aiStartPhaseFrames;
 PathManager *g_pathSystem;
 clObjCollChecker *g_aiCollisionMgr;
@@ -99,7 +98,6 @@ AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 clEnemyThink *g_enemyThinks[8];
 #include "game/clGame.h"
-#include "game/types/operator_new.h"
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
     car = 0;
@@ -313,7 +311,6 @@ void AISystem::Update() {
 }
 
 extern "C" {
-#include "game/PathData.h"
 void AISystem::RenderAll(int arg) {
     int i;
     if (g_gameMode != GAMEMODE_TA) {
@@ -325,9 +322,7 @@ void AISystem::RenderAll(int arg) {
         PathData::Get()->Render(0);
     }
 }
-}
 
-extern "C" {
 #include "game/types/PcbLinkSlot.h"
 /* The AI's random numbers: a fixed 16-step sequence. In a linked game every
  * call returns the seed of this frame's sync packet, so all cabinets agree

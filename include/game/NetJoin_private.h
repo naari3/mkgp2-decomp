@@ -37,8 +37,6 @@ struct SpriteBox;
 
 #include "game/types/clTimerDisp.h"
 
-
-
 extern "C" {
 #include "game/clFlowItem.h"
 extern unsigned char g_continueChosen;
@@ -121,6 +119,5 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     void Update();
     void Draw();
 };
-
 
 #endif

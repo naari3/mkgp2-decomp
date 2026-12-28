@@ -22,9 +22,7 @@
 #include "game/types/clShadow.h"
 #include "game/types/KartDriver.h"
 
-
 #include "game/types/PathManager.h"
-
 
 #include "game/types/clCamera.h"
 
@@ -169,7 +167,6 @@ struct InputManager;
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 
-
 #include "game/CoinSystem.h"
 
 #include "game/types/clDrawManager.h"
@@ -185,7 +182,6 @@ class clLineManager;
 #include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-class clRankLog;
 class clScreenEffect;
 class clItemBoxManager;
 class clDrawManager;

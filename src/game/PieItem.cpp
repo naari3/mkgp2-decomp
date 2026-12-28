@@ -38,8 +38,7 @@ struct Vec;
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-}
-extern "C" {
+
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 }

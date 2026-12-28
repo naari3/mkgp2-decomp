@@ -100,7 +100,6 @@ inline void Archive::Relocate() {
     }
 }
 
-
 Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
 {
     Archive *archive;
@@ -201,7 +200,6 @@ fail:
     return 0;
 }
 
-
 float DVDLoad_GetMaxReadSec(void) {
     return g_dvdMaxReadSec;
 }
@@ -216,14 +214,12 @@ float DVDLoad_GetLastReadSec(void) {
  * read took (DVDLoad_GetLastReadSec / DVDLoad_GetMaxReadSec).
  */
 
-
 #include "game/os_time.h"
 
 extern "C" int DVDReadAsyncPrio(void *info, void *buf, long len, long offset, void *cb, long prio);
 /* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern "C" long DVDGetCommandBlockStatus(void *block);
 extern "C" u32 OSGetTick(void);
-
 
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)
 {

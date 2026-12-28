@@ -24,9 +24,6 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/GetLangText.h"
 #include "game/CourseTables.h"
-}
-
-extern "C" {
 
 #include "game/PlayerData_IsUraUnlocked.h"
 }
@@ -54,7 +51,6 @@ static const int s_cupParam[8][3] = {
 #include "game/types/InputPlayer.h"
 
 #include "game/types/ResCtrl.h"
-
 
 #include "game/types/FxData.h"
 

@@ -29,8 +29,6 @@
 
 extern "C" {
 
-#include "game/MathLib.h"
-
 #include "game/EnemyItemTable.h"
 #include "game/GameIds.h"
 

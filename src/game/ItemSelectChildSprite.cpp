@@ -18,7 +18,6 @@ extern const float childOrigins[4][2] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.
 extern const float childEffectPositions[2][2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
 extern const float childOffsets[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
-
 inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
     for (int i = 0; i < 2; ++i) {
         SpriteHandle_Destroy(handles[i]);

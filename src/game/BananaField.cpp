@@ -17,8 +17,6 @@ extern "C" {
 #include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 
-} /* extern "C" */
-extern "C" {
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox

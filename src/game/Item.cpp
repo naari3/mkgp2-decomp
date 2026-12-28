@@ -71,7 +71,6 @@ extern "C" {
 #include "game/HitMessageOverlay.h"
 }
 
-
 #include "game/RankLog.h"
 #include "game/types/teSingleton.h"
 

@@ -26,7 +26,6 @@ struct InputManager;
 #include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-class clRankLog;
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/PlayStats.h"

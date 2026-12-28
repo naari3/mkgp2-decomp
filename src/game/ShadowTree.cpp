@@ -64,9 +64,6 @@ struct Proxy {
     }
 };
 
-extern "C" {
-
-}
 #include "game/DObjNav.h"
 
 extern "C" {

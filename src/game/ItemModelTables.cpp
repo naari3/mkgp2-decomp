@@ -3,7 +3,6 @@
 
 /* Model and joint names (.rodata 0x8032A9F8..0x8032CB38). */
 
-
 SpriteAnimEntry g_itemAnimRanges[11] = {
     { 1, 0.0f, 0.0f },
     { 0, 0.0f, 39.0f },

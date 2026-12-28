@@ -64,7 +64,6 @@ extern "C" {
 #include "game/JObjNav.h"
 
 #include "game/JObjInline.h"
-#include "game/JObjInline.h"
 
 /* Sets up the walls the round uses (by number: 1, 2, 4 on the short round,
  * 2, 4, 8 reversed; 1, 3, 5, 6, 7 on the long round, 3, 5, 6, 7, 8

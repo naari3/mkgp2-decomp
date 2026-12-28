@@ -24,13 +24,11 @@ extern const char *g_noCardWarningText[][3];
 #include "game/BootDispatcher.h"
 void CreditHud_SetActiveSlot(int slot);
 
-
 }
 
 extern "C++" {
 #include <memory>
 }
-#include "game/types/SpritePairOwner.h"
 
 #include "game/types/ChoicePanel.h"
 

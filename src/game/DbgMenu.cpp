@@ -147,9 +147,7 @@ int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
 signed char g_scrollListInit;
-}
 
-extern "C" {
 /* Defined below. */
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 /* defined at the end of this file */
@@ -191,7 +189,6 @@ static const char *s_testCourseJointNames[10] = {
     "test_course_start_gate_joint",
     "test_course_coconut_joint",
 };
-
 
 class clHidaka_test00 : public clHidaka_base {
 public:

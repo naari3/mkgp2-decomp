@@ -6,9 +6,7 @@
 
 extern "C" {
 #include "game/SpriteHandle.h"
-} /* extern "C" */
 
-extern "C" {
 #include "game/clAdjustment.h"
 }
 

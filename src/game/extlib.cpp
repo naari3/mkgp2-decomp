@@ -37,9 +37,7 @@ extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping); /* t
 struct TECnst;
 /* Defined below. */
 void GXChannel_PushChannelColors(struct TECnst *clist);
-}
 
-extern "C" {
 /* HSD_TECnst (sysdolphin texp.h) */
 struct TECnst {
     int type;         /* 0x00 */

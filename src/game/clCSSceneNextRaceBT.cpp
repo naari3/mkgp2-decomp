@@ -23,7 +23,6 @@ extern "C" {
 extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
 
-
 /* The "play by yourself?" yes/no popup of the versus next-race screen. ok is
  * the answer once state reaches STATE_DONE. */
 NetJoinPopup::NetJoinPopup() {

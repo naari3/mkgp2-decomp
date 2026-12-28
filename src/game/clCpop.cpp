@@ -46,7 +46,6 @@ struct clCpopFail1 : clCTaskInterface {
     void Draw();
 };
 
-
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
     yKeys.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
     yKeys->Append(8, 280.0f);

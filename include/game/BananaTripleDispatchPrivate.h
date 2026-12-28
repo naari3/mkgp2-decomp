@@ -15,6 +15,5 @@ struct DrawEffect;
 #include "game/types/SpriteSlot.h"
 struct SpriteSlot;
 struct ItemObject;
-#include "game/MathLib.h"
 
 #endif

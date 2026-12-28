@@ -14,7 +14,6 @@ extern "C" {
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
 #include "game/types/Quad.h"
-#include "game/types/SpawnRow.h"
 
 /* NokoNoko's .rodata: the path the walkers follow, the three behaviour
  * tables (one row per step, state -1 ends a table) and the model files. */
@@ -107,7 +106,6 @@ extern struct clNormal3D *g_nokonokoModels[];
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
 struct HSD_JObj;
-
 
 #include "game/DrawEffectPool.h"
 

@@ -28,7 +28,6 @@
 #include "game/types/clObjCollChecker.h"
 #include "game/PhysicsGroundPrivate.h"
 #include "game/types/Vec.h"
-#include "game/PhysicsCollisionPrivate.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/PathEntry.h"
 #include "game/types/PathCursor.h"
@@ -57,9 +56,7 @@
 extern "C" {
 #include "game/PathCursor.h"
 #include "game/MathInline.h"
-}
 
-extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
 static float Tuned(float v) { return v; }
@@ -223,7 +220,6 @@ void clEnemyRunInterface::UpdateSmoothing() {
 extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/clLineManager.h"
-#include "game/PathCursor.h"
 #include "game/EnemyParamAux.h"
 }
 
@@ -555,7 +551,6 @@ void clEnemyRunInterface::GroundedMovement() {
 
 /* 0x801EE7F0..0x801EECD8 */
 extern "C" {
-#include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/PathManager.h"

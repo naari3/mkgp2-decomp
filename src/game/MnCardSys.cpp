@@ -202,7 +202,6 @@ inline clCardErrCheck::~clCardErrCheck() {
 
 clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {}
 
-
 /* ASSUMED: nothing calls it, so the linker dropped it. A function that deletes
  * a clCardErrCheck has to stand here: the destructor is inline (its table comes
  * after clMnTaskManager's) and is written out behind its first user, which in

@@ -33,7 +33,6 @@ typedef clInputInterface InputPlayer;
 #include "game/types/SpritePairOwner.h"
 
 extern "C" {
-#include "game/types/clMenuInput.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
@@ -59,13 +58,11 @@ struct SpritePairOwner;
 
 #include "game/types/clFlowCardCheck.h"
 
-
 extern "C" const Vec2 g_cardCheckTitlePos;
 extern "C" {
 
 class clRankLog;
 #include "game/types/teSingleton.h"
-class clRankLog;
 }
 
 class clFlowCCBattle;

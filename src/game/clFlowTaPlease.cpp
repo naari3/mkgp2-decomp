@@ -25,7 +25,6 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
 #include "game/PCBCheck.h"
 }
 
@@ -222,7 +221,6 @@ int clFlowTaPlease::Update() {
     }
     return this->selection;
 }
-
 
 void clFlowTaPlease::Draw() {
     void *mgr;

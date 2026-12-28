@@ -11,7 +11,6 @@
 #include "game/clGame.h"
 #include "game/CounterPop.h"
 extern "C" {
-#include "game/SpriteHandle.h"
 
 }
 /* Where the rank sits on screen. */

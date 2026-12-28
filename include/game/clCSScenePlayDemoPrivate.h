@@ -34,7 +34,6 @@ void CoinRows_DrawTimed();
 }
 
 class clItemBoxManager;
-class clScreenEffect;
 
 #include "game/types/PathCursor.h"
 
@@ -105,7 +104,6 @@ void *CourseData_GetOrCreate(int first, int second, int third);
 struct SpawnRow;
 int CoinSystem_Init(const struct SpawnRow *table, int mode);
 float GetCourseStartYaw();
-struct KartDriver;
 void SceneFlow_SetPlayDemoActive(unsigned char flag);
 struct Waypoint *CourseData_GetDefaultPathKey_Safe();
 struct KartModelFiles *GetKartModelNameEntry(int chara, int kart);

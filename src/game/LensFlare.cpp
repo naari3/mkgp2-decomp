@@ -58,7 +58,6 @@ static HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return 0;
 }
 
-
 clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale, float spread) {
     HSD_DObj *dobj;
 

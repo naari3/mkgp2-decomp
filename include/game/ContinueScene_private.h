@@ -25,8 +25,6 @@
 
 #include "game/types/clTimerDisp.h"
 
-
-
 struct ItemDisplay;
 class clRankLog;
 
@@ -38,19 +36,11 @@ extern unsigned char g_continueAsBattleGuest;
 extern unsigned char g_continueAfterGpClear;
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
-class clRankLog;
 extern PlayerData g_playerData;
 extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 #include "game/CreditMgr.h"
-
-
-
-
-
-
-
 
 void UiSE_CountdownTick(int t);
 void DebugPrintf(const char *fmt, ...);
@@ -62,14 +52,11 @@ unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup,
 
 #include "game/singleton/TimerDisp.h"
 
-class clRankLog;
-
 #include "game/CreditIds.h"
 #include "game/CreditReady.h"
 extern "C++" {
 #include <memory>
 }
-#include "game/types/SpritePairOwner.h"
 
 #include "game/types/CoinCounter.h"
 
@@ -88,6 +75,5 @@ struct ContinueScene : clMnCardT0Interface {
     void Confirm();
     void Cancel();
 };
-
 
 #endif

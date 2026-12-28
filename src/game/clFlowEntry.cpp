@@ -38,7 +38,6 @@ unsigned char PCBComm_ConfirmHostLobby();
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
-#include "game/types/clMenuInput.h"
 #include "game/BootDispatcher.h"
 }
 

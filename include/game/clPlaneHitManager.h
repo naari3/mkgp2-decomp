@@ -19,7 +19,6 @@ void clPlaneHitManager_Create(FaceSourceGroup *src, int extra);
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern "C" {
-struct clPlaneHitManager;
 #include "game/types/teSingleton.h"
 class clPlaneHitManager;
 }

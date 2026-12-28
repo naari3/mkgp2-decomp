@@ -114,7 +114,6 @@ T ClampRange(T v, T lo, T hi) {
     return v;
 }
 
-
 extern "C" {
 #include "game/clGame.h"
 }

@@ -29,8 +29,6 @@
  * names stay behind at the end of this unit's .rodata
  * ("teSingleton<clMenuInput>", "clMenuInput"). */
 #include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/clButtonLamp.h"
 #include "game/types/clMnSystem01Battle.h"
 #include "game/SceneDrawList.h"
 #include "dolphin/gx/GXManage.h"
@@ -147,7 +145,6 @@ clMiyazaki::clMiyazaki() {
         clButtonLamp::GetInstance()->SetEnabled(1);
     }
 
-
 clMiyazaki::~clMiyazaki() {
     clButtonLamp::Destroy();
     if (g_miyazakiScene != 0) {
@@ -158,7 +155,6 @@ clMiyazaki::~clMiyazaki() {
     DbgConsole_Free();
     teSingleton<clMenuInput>::DeleteInstance();
 }
-
 
 int clMiyazaki::Update() {
 
@@ -363,7 +359,6 @@ int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int value
     }
     return 0;
 }
-
 
 const char *g_miyazakiVoiceMenuItems[21] = {
     "SELECT",
@@ -634,7 +629,6 @@ int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int v
     return 0;
 }
 
-
 /* Defined next to the number menu's handler: its strings sit in the pool
  * between the handler's and the voice player's. */
 static void CreateNumberMenu() {
@@ -695,7 +689,6 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
     }
     return 0;
 }
-
 
 void MiyazakiConsole_LoadCamera(const char *name) {
     GXDrawDone();
@@ -771,7 +764,6 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     }
 }
 
-
 void clPathNode::Append(clPathNode *n) {
     if (next == 0) {
         next = n;
@@ -779,7 +771,6 @@ void clPathNode::Append(clPathNode *n) {
         next->Append(n);
     }
 }
-
 
 unsigned char MiyazakiConsole_AddPathNode() {
     clPathNode *n = new clPathNode;
@@ -794,7 +785,6 @@ unsigned char MiyazakiConsole_AddPathNode() {
     }
     return 0;
 }
-
 
 static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char left) {
     Vec *point;
@@ -917,7 +907,6 @@ void MapDebug_UpdateEdit() {
         HSD_CObjSetInterest(camera, &interest);
     }
 }
-
 
 static inline void MapDebugListFiles() {
                 Menu *menu = g_dbgMenuTop;
@@ -1125,7 +1114,6 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
     }
     return 0;
 }
-
 
 static inline void ClearScene() {
     if (g_miyazakiScene) {
@@ -1372,5 +1360,4 @@ int MiyazakiConsole_OnCharacterMenu(int event, void *, int item, int, unsigned i
     }
     return 0;
 }
-
 

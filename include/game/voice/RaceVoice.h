@@ -15,7 +15,6 @@
 
 extern "C" {
 
-
 struct KartDriver;
 
 /* System lifetime and per-race setup. */

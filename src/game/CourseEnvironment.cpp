@@ -403,7 +403,6 @@ static CourseObject g_courseObjects_vs[] = {
     { 0, { 0, 0, 0 }, 0.0f, 0.0f, 0, 0, 0, 0 }
 };
 
-
 #include "game/types/clPlaneHitManager.h"
 extern "C" {
 #include "game/types/operator_new.h"
@@ -431,7 +430,6 @@ struct WarpDashMgr;
 extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
-#include "game/types/operator_new.h"
 
 /* The direction of the round, from the reverse flag. As an enum the
  * conditional and the comparison with it are each turned into 0/1 by the
@@ -440,8 +438,6 @@ extern int g_bboxNodeCount, g_bboxEntryCount;
 enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
 
 #include "game/types/ScopedTimer.h"
-
-
 
 #include "game/types/teSingleton.h"
 

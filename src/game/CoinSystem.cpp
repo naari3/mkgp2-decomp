@@ -38,7 +38,6 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/mtx_fns.h"
-#include "game/types/math_fns.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/RankLog.h"
 #include "game/Terrain.h"

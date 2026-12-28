@@ -19,9 +19,7 @@
 #include "game/speed_curves.h"
 #include "game/types/HSD_JObj.h"
 
-
 #include "game/types/Vec.h"
-
 
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -70,9 +68,6 @@ inline void clNormal3D::SetRotationY(float v) {
  * its root JObj. */
 #include "game/types/size_t.h"
 #include "game/BootDispatcher.h"
-#include "game/types/operator_new.h"
-
-
 
 FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {

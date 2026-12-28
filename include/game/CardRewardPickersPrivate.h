@@ -60,5 +60,4 @@ static inline void Shuffle(int *out, const int *tbl, int n) {
     delete[] used;
 }
 
-
 #endif

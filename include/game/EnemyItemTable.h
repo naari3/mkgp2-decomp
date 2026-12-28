@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 /* The computer karts' item reaction table. The object itself is empty
  * (EnemyItemTable::Get allocates one byte); the readers index
  * g_enemyItemTable by item id. */

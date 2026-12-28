@@ -19,9 +19,7 @@ struct InputManager;
 extern "C" {
 extern unsigned char g_flowTitleActive;
 #include "game/clGame.h"
-}
 
-extern "C" {
 #include "game/CreditMgr.h"
 #include "game/clFlow.h"
 /* Returns the attract-mode clAttract (clAttract.cpp), a clJobRunner. */

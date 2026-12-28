@@ -575,7 +575,6 @@ MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 #include <dolphin/gx.h>
-#include "game/types/math_fns.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
@@ -791,17 +790,11 @@ static void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out) {
 #include "game/Debug.h"
 #include "game/types/clCamera.h"
 
-}
-
-extern "C" {
-
 struct HSD_JObj;
 struct HSD_DObj;
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi);
 
-
-struct HSD_JObj;
 struct HSD_PObj;
 unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 

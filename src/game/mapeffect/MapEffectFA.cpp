@@ -261,9 +261,7 @@ void MapEffectFA::Update() {
         }
     }
 }
-}
 
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 }
 #include "game/JObjInline.h"

@@ -11,7 +11,6 @@
 #include "game/AnimState_Step_private.h"
 #include "game/types/AnimEntry.h"
 #include "game/MathLib.h"
-#include "game/types/operator_new.h"
 
 extern "C" {
 enum { ANIM_STATE_SLOTS = 32 };

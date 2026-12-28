@@ -29,16 +29,13 @@ extern "C" {
 /* Item pool rendering, frame updates and explicit resource cleanup. */
 } /* extern "C" */
 
-
 /* Item-object slot pool initialization, 0x800D81E0 (168 bytes).
  * clNormal3D allocation cleanup is emitted by the C++ new expression.
  */
 
 extern "C" {
 ItemObjectManager g_itemObjectManager;
-}
 
-extern "C" {
 int g_itemPoolCursor;
 } /* extern "C" */
 
@@ -127,7 +124,6 @@ void ItemObjectManager::TickActiveItems() {
 }
 /* Defined below. */
 extern "C" signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal);
-
 
 /* Item object manager: draw every active item slot and its ground shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {

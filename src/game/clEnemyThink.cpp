@@ -64,23 +64,17 @@ extern "C" {
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 
-extern "C" {
-
-}
 #include "game/types/Matrix44.h"
 extern "C" {
 #include "game/WarpDashMgr.h"
-#include "game/clEnemyRunInterface.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/KartVisual.h"
 #include "game/types/clShadowManager.h"
 #include "game/Profiler.h"
-}
-extern "C" {
+
 #include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/PathManager.h"
-#include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/clEnemyParam.h"
 }
@@ -179,7 +173,6 @@ void clEnemyThink::TimedUpdate() {
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
-#include "game/types/KartVisual.h"
 #include "game/types/clNormal3D.h"
 #include "game/kart_bounds.h"
 static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};

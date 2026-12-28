@@ -72,9 +72,7 @@ extern "C" const unsigned int g_hudPartMask16 = 0x10000;
 extern "C" {
 #include "game/TitleNameHudUpdate.h"
 #include "game/Sci2CardRW.h"
-}
 
-extern "C" {
 #include "game/clItemBoxManager.h"
 #include "libc/string.h"
 #include "game/clCSResultChallenge.h"

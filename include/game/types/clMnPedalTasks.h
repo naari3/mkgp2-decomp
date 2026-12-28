@@ -15,10 +15,6 @@ struct clMnPedalFontLeft;
 struct clMnPedalFontRight;
 struct clMnHandleFont;
 
-
-
-
-
 extern "C" {
 extern const int kCountdownDigitResIds[10];
 extern const int kCountdownLightResIds[15];
@@ -98,8 +94,6 @@ struct clMnPedalFontLeft {
 
 extern "C" {
 extern const AnimResStep kPedalAnimSteps[14];
-
-
 
 }
 

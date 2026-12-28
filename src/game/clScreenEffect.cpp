@@ -26,7 +26,6 @@
 #include "game/types/TransitionTextureVertex.h"
 #include "game/StrPcbDevice.h"
 
-#include "game/types/operator_new.h"
 #include "game/clTPLLoad.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
@@ -127,7 +126,6 @@ static void ScreenVertexFormat(bool textured) {
 static void RestoreScreenChannel() {
     GXSetChanCtrl(GX_COLOR0A0, GX_ENABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
 }
-
 
 static void ScreenFlatMaterial(GXBlendFactor dst) {
     GXSetNumTevStages(1);

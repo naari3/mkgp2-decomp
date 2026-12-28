@@ -484,7 +484,6 @@ unsigned char clEffectSteering::HasContent() {
     return this->inputMode != ESINPUT_NONE;
 }
 
-
 /* Drop the input listener. */
 void clEffectSteering::ReleaseAndClear() {
     if (this->input != 0) {

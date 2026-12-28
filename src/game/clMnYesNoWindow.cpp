@@ -48,9 +48,6 @@ inline void clMnTaskManager::SpawnSpark(int id, int layer, float x, float y, uns
  * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
  */
 
-extern "C" {
-}
-
 inline float clMnYesNoInterface::ButtonX(float offset) const {
     return scaleX * offset + (x + slideX);
 }
@@ -66,7 +63,6 @@ inline void clMnYesNoInterface::PlaceButton(ResCtrl &c, unsigned int col, float 
     float py = ButtonY(oy);
     c.Show(px, py, 1.0f);
 }
-
 
 inline float clMnYesNoInterface::SpriteX(float offset) const {
     return offset * scaleX + (x + slideX);

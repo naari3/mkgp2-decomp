@@ -65,7 +65,6 @@ class clACamera;
 
 #include <dolphin/gx/GXVert.h>
 
-
 /* One step of the attract loop (g_attractStatusEntries): kind picks the
  * part (the switch in clCSSceneAttract::Update), arg its parameter;
  * showCredits draws the coin/credit banner during the step. */
@@ -132,7 +131,6 @@ extern "C" {
 #include "game/texPalette.h"
 class clRankLog;
 #include "game/RankLog.h"
-class clRankLog;
 extern const float g_attractFadeFrames;
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
@@ -150,7 +148,6 @@ clCSSceneAttract *g_attractScene;
 #include "game/Scene3D.h"
 #include "game/MathLib.h"
 #include "game/shadow.h"
-#include "game/DrawEffectPoolFns.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/PreviewModel.h"
 struct clRom;
@@ -229,7 +226,6 @@ struct CourseItemEvent {
 
 #include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
-
 
 struct RaceUV {
     float u;
@@ -963,7 +959,6 @@ static AttractScriptEntry g_attractScriptNoCard[46] = {
     {0x14, 0x78, 0, 0x2F, 0},
 };
 
-
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
 
@@ -975,8 +970,6 @@ extern "C" {
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clCSSceneAttract.h"
-
-#include "game/types/NamCamCapture.h"
 
 /* The NamCam page: the live camera picture (NamCamCapture), unless the
  * camera is switched off in the settings. */
@@ -1039,7 +1032,6 @@ struct SprInst {
 };
 
 static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
-
 
 /* The attract parts' resources: scene objects and sprite textures cached
  * by key, and two layers of sprite draws queued for the frame. */
@@ -1200,7 +1192,6 @@ public:
 
     clCSPartsExplain();
 };
-
 
 /* clACamera: the 3D scene that plays its camera animation. */
 #include "game/types/clACamera.h"
@@ -1556,7 +1547,6 @@ inline void clCSPartsKart::SetMatrix(const float (*m)[4]) {
     pos[1] = mtx[1][3];
     pos[2] = mtx[2][3];
 }
-
 
 /* An unscaled, unrotated, untinted layer-0 sprite of clCSPartsExplain. */
 #define COURSE_DRAW(id, flags, x, y, a) \

@@ -26,9 +26,7 @@
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
-#include "game/types/clMenuInput.h"
 #include "game/types/clFlowProcess.h"
-
 
 extern "C" {
 
@@ -57,11 +55,9 @@ extern unsigned char g_confirmFlag;
 
 #include "game/types/Sprite.h"
 
-
 #include "game/types/NamCamCapture.h"
 
 #include "game/types/clInputInterface.h"
-
 
 struct MileageEntry {
     int miles;
@@ -71,7 +67,6 @@ struct MileageEntry {
 #include "game/types/clFlowNamcam.h"
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
-#include "game/types/clMenuInput.h"
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */

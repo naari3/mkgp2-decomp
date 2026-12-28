@@ -19,7 +19,6 @@
 
 static void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
 
-
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
 #include "game/speed_curves.h"
@@ -154,7 +153,6 @@ static TaRecord *SelectTaRecord(int reversed, int cup)
 #include "game/types/clScreenEffect.h"
 #include "game/types/clLineManager.h"
 
-
 #include "game/types/HsdRefObj.h"
 
 extern "C" {
@@ -203,7 +201,6 @@ class clLineManager;
 }
 
 #include "game/HsdRefInline.h"
-
 
 static void ApplyTimeAttackRaceParams() {
     g_totalLaps = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;

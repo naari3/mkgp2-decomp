@@ -26,19 +26,11 @@ extern "C" {
  */
 
 struct HSD_JObj;
-struct HSD_JObj;
 #ifdef __MWERKS__
 extern "C" {
 #endif
 
 #include "game/types/operator_new.h"
-
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif
-#ifdef __MWERKS__
-extern "C" {
-#endif
 
 /* 0x8012B924..0x8012BDA4: player kart animation requests. Each one picks
  * the next animation and its camera framing, and fails while another

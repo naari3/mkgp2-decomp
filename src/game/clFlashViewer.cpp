@@ -6,7 +6,6 @@
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
 
-
 /* The number of sprite animations the viewer steps through. */
 enum FlashViewerLimit { FLASH_ANIMATION_COUNT = 0x1EC };
 

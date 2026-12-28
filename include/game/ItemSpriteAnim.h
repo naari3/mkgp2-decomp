@@ -7,8 +7,6 @@
 #include "game/types/ItemObject.h"
 
 struct SpriteSlot;
-extern "C" {
-}
 
 /* Start sprite animation `anim` from its first frame, at scale 1. */
 static inline void Item_StartSpriteAnim(ItemObject *item, int anim)

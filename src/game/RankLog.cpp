@@ -39,7 +39,6 @@ extern "C" {
 #include "game/types/RoundResult.h"
 #include "game/types/KartDriver.h"
 
-
 #include "game/clGame.h"
 
 unsigned char g_titleResultDetermined;
@@ -121,14 +120,12 @@ typedef struct TitleEntry {
 
 #include "game/types/TitleName.h"
 
-
 extern TitleName g_titleNames[38];
 
 typedef unsigned char (*TitleCheckFn)(void);
 extern TitleCheckFn RankLog_GpTitleChecks[32];
 extern TitleCheckFn RankLog_TaTitleChecks[16];
 extern TitleCheckFn RankLog_BtTitleChecks[40];
-
 
 #include "game/types/OSCalendarTime.h"
 
@@ -666,8 +663,6 @@ static int CupSlot(int cup) {
 #include "game/CoinSystem.h"
 #include "game/PlayerData.h"
 
-#include "game/types/Int4.h"
-
 /* not called, but removing it changes the build (tried 12-27) */
 static int TargetScore(void) {
     int t;
@@ -686,15 +681,11 @@ static int TargetScore(void) {
     return t * n;
 }
 
-#include "game/types/Vec.h"
-
-
 extern int g_rankLogPrevRank;  /* the kart's race position last frame */
 extern int g_leadChangeFrames;  /* frames since first place was taken or lost (to 60) */
 extern int g_rankLogStandstillFrames;  /* current standstill frames */
 extern int g_longestLeadStandstill;    /* longest standstill in first place, frames */
 extern int g_rankLogPrevZone;  /* previous hazard zone */
-
 
 }
 

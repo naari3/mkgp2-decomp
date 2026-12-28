@@ -9,8 +9,7 @@
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
-}
-extern "C" {
+
 unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;
 #include "game/clGame.h"

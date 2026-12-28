@@ -217,7 +217,6 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     owner->kart->SetMatrix(mtx.v);
 }
 
-
 /* 0x80055F10..0x80056150: the weak std::auto_ptr destructors of the damage,
  * slip, fly and tornado owners come here, behind the Tick functions: the
  * compiler generates them after the CarDamageActions constructor (where their

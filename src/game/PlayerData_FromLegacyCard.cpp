@@ -8,7 +8,6 @@ extern "C" {
 #include "game/CardSaveData_Parser.h"
 #include "game/ItemAlias.h"
 #include "game/types/teSingleton.h"
-class clRankLog;
 #include "game/RankLog.h"
 }
 /* Fills the record from an unpacked old card: its name, last character, the

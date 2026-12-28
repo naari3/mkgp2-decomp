@@ -27,9 +27,7 @@ RainLayer g_rainScreenParams[2] = {
 };
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/mobj.h"
-}
 
-extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 }
 
@@ -74,7 +72,6 @@ RainScreen::~RainScreen() {
         delete model;
     }
 }
-
 
 /* Update: puts the overlay on the camera's view axis at the
  * distance of the first rain layer, sizes it to the view and scrolls the drops. */

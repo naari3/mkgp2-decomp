@@ -5,7 +5,6 @@
 #include "game/types/clFlowProcess.h"
 #include "game/types/ResCtrl.h"
 
-
 struct Sprite;
 struct clCamera;
 struct LObjList;

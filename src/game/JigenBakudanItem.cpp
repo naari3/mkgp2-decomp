@@ -48,7 +48,6 @@ extern "C" {
 
 /* The held, launch, homing and attached-effect phases. */
 struct DrawEffect;
-#include "game/DrawEffectItemFx.h"
 }
 }
 

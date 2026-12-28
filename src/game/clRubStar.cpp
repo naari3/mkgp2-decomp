@@ -26,7 +26,6 @@
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 
-
 extern "C" {
 /* MSL <wchar.h>, which game units do not see. */
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
@@ -61,7 +60,6 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 #include "game/clGame.h"
 #include "game/types/RaceContextSlot.h"
 
-
 #include "game/types/clRubStar.h"
 
 clRubStar::clRubStar()
@@ -93,7 +91,6 @@ clRubStar::~clRubStar() {
         text = 0;
     }
 }
-
 
 /* The "super star" alert is put on hold while the player carries a
  * bump-to-pass item, and comes back when the hold times out (154 frames) or

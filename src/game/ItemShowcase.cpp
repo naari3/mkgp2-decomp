@@ -20,9 +20,6 @@
 
 extern "C" {
 #include "game/csAnim.h"
-}
-
-extern "C" {
 
 #include "game/CourseTables.h"
 

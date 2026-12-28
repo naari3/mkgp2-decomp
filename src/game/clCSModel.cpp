@@ -226,21 +226,15 @@ void clCSModel::SetAlpha(float a) {
  * above.
  */
 
-
 #include "game/types/HSD_JObj.h"
 
-
 #include "game/types/CharacterData.h"
-
 
 #include "sysdolphin/baselib/lobj.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
 #include "game/clGame.h"
-
-
-
 
 #include "game/types/clCSKartModel.h"
 
@@ -249,7 +243,6 @@ struct HSD_JObj;
 extern "C" {
 
 #include "game/types/KartModelFiles.h"
-
 
 #include "game/types/str_fns.h"
 

@@ -8,7 +8,6 @@ int g_figurePeerAnimIds[5] = {RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_
 }
 #include "game/clFlow.h"
 #include "game/types/InputManager.h"
-#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
@@ -26,8 +25,6 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
 }
 
 clFlowFigure::clFlowFigure() {

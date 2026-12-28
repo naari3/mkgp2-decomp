@@ -33,8 +33,6 @@ static float interpolate(float start, float end, int frame, float duration) {
 extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
 }
 
 clFlowClass::clFlowClass() {

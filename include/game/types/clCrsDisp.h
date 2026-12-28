@@ -31,7 +31,6 @@ unsigned char PreloadResource(int id);
 int ReleaseResource(int id);
 void SpriteHandle_GetResourceSize(int res, float *w, float *y);
 #include "game/SpriteHandle.h"
-#include "game/SpriteHandle.h"
 void SpriteLayer_SetResource(int sprite, int res);
 void SpriteHandle_SetRot(int sprite, float s);
 #include "game/clGame.h"

@@ -13,7 +13,6 @@ extern "C" {
 /* MSL <wchar.h>, which game units do not see; declared with the types this unit passes. */
 void wcsncpy(void *, const void *, int);
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 }
 
 extern "C" { clMnSetting *g_mnSetting; }

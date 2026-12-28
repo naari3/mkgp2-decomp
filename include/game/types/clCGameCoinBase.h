@@ -18,7 +18,6 @@ struct CoinShot {
     CoinShotTrail trail[20];
 };
 
-
 struct Vec;
 struct clCGameCoinBase {
     virtual ~clCGameCoinBase();

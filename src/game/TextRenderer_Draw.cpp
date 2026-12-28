@@ -844,17 +844,11 @@ CharEntry g_cardCharSjisTable[815] = {
 {0x32F,0x40,0,0,0},
 };
 
-#include "game/types/CharEntry.h"
-}
-
-extern "C" {
 #include "game/types/operator_new.h"
 void *g_textRenderer;
 }
 
 #include "game/types/TextManager.h"
-#include "game/TextRendererPrivate.h"
-#include "game/types/CharEntry.h"
 #include "libc/stdarg.h"
 
 extern "C" {
@@ -874,10 +868,7 @@ extern "C" {
 /* wcscpy on the game's 16-bit characters: MSL_C/wstring.h says wchar_t, which
  * is a type of its own in C++. */
 unsigned short *wcscpy(unsigned short *, const unsigned short *);
-}
 
-
-extern "C" {
 /* Glyph lookup: the sprite resource of a character code in sGlyphTable, for
  * the normal, large and alt fonts. Two-byte codes (bit 0x8000 set) are in the
  * first GLYPH_WIDE_COUNT entries, one-byte codes in the GLYPH_NARROW_COUNT

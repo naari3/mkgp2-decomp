@@ -322,9 +322,6 @@ void clMrrItem::Draw(unsigned char visible) {
 extern "C" {
 #include "game/clGame.h"
 
-}
-
-extern "C" {
 #include "game/Debug.h"
 #include "game/types/math_fns.h"
 }

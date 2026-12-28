@@ -28,7 +28,6 @@
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 
-
 #include "game/singleton.h"
 
 #include "game/types/clItemBoxManager.h"
@@ -666,9 +665,6 @@ inline DefeatDemo::~DefeatDemo() {
     delete effect;
     delete scene;
 }
-
-#include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
 
 #include "game/types/CourseEnvironment.h"
 #include "game/InputCmd.h"

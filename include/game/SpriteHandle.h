@@ -32,7 +32,6 @@ void SpriteLayer_SetResource(int sprite, int id);
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 extern "C" {
 
 void SpriteHandle_DrawAllLayersThunk1(void);

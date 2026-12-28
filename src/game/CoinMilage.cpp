@@ -114,9 +114,6 @@ static const CoinTimeTable kTimesRev = {{
     { { 2, "ta_yi_shortR.bin", 7558, 123.9f }, { 4, "ta_yi_longR.bin", 8199, 134.6f } },
     { { 11, "ta_dn_shortR.bin", 7708, 126.4f }, { 0, "ta_dn_longR.bin", 7687, 126.1f } },
 }};
-} /* extern "C" */
-
-extern "C" {
 
 /* The bonuses of the last race; -1 = not awarded. */
 int g_coinGoalBonus = -1;
@@ -134,10 +131,6 @@ extern int g_coinMilestoneRewards[57];
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
 #include "game/Debug.h"
-
-} /* extern "C" */
-
-extern "C" {
 
 #include "game/types/RaceHud_support.h"
 #include "game/RoundResult.h"

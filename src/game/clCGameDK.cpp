@@ -23,9 +23,6 @@
 #include "game/HudManager.h"
 #include "game/types/Trail.h"
 
-
-
-
 #include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 
@@ -33,10 +30,7 @@
 struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 #include "game/types/clCGame.h"
 
-
 #include "game/types/clCGameDK.h"
-
-
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
@@ -70,7 +64,6 @@ struct RaceSound; extern RaceSound *g_raceSound;
 #pragma section R ".extab_user"
 
 #pragma section R ".extabindex_user"
-
 
 /* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode ctor). */
 struct IconPos { float x, y; };
@@ -214,7 +207,6 @@ class clScreenEffect;
 class clItemBoxManager;
 #include "game/types/teSingleton.h"
 class clDrawManager;
-
 
 inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;

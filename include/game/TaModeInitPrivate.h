@@ -43,7 +43,6 @@ extern "C++" {
 #include "game/types/clShadow.h"
 #include "game/types/Vec.h"
 
-
 #include "game/types/PathManager.h"
 
 #include "game/types/LakituStart.h"
@@ -99,7 +98,6 @@ void ClRomTable_ClearPaths(void);
 #include "sysdolphin/baselib/lobj.h"
 struct SpawnRow;
 struct KartDriver;
-
 
 #include "game/Tachometer.h"
 #include "game/HitMessageOverlay.h"

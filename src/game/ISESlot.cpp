@@ -12,7 +12,6 @@
 
 #include "game/ItemObjectManager.h"
 
-
 /* The constructor, for KartItem's ten slots. */
 ISESlot::ISESlot() {
     owner = 0;

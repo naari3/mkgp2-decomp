@@ -217,7 +217,6 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
 
-
 #include "game/FaceRotMtx.h"
 #include "game/types/clCamera.h"
 

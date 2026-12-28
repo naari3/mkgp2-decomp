@@ -51,7 +51,6 @@ extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 
-
 #include "game/ItemEffectState.h"
 
 #include "game/types/mtx_fns.h"
@@ -236,7 +235,6 @@ static const char sBazookaPoisonBananaJoint[] = "item_bazooka_doku_banana_joint"
 static const char sBazookaDashMushroomJoint[] = "item_bazooka_dash_kinoko_joint";
 static const char sBazookaKillerJoint[] = "item_bazooka_killer_joint";
 
-
 #include "game/ItemClassTable.h"
 #include "game/KartJointData.h"
 
@@ -250,7 +248,6 @@ typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
 
-#include "game/ItemEffectBusPrivate.h"
 #include "game/Cull_SphereInFrustum.h"
 
 } /* extern "C" */

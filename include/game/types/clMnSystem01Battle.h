@@ -86,5 +86,4 @@ struct clMnSystem01Battle : clSceneInterface {
     }
 };
 
-
 #endif

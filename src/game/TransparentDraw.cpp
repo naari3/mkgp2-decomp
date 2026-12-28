@@ -27,7 +27,6 @@
 #include "game/types/mtx_fns.h"
 extern "C" {
 
-
 /* slot table row (0x14 bytes) */
 
 extern unsigned char g_sceneLightsActive;  /* .sbss: the pool is set up (SceneLights_Init) */
@@ -35,7 +34,6 @@ extern HSD_LObj *g_sceneLightsHead;      /* .sbss: head of the current light cha
 extern SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];  /* .bss: slot table */
 
 #include "sysdolphin/baselib/lobj.h"
-
 
 /* Light types (HSD LOBJ_TYPE_MASK). */
 enum { TDRAW_LIGHT_INFINITE = 1, TDRAW_LIGHT_POINT = 2, TDRAW_LIGHT_SPOT = 3 };

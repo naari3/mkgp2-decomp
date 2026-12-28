@@ -9,7 +9,6 @@
 #include "game/FlowScene.h"
 #include "game/ColorPack.h"
 
-
 extern "C" {
 #include <stdio.h>
 /* by hand, not <wchar.h>: the wide texts here are unsigned short, which
@@ -95,9 +94,7 @@ void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsign
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
 }
-}
 
-extern "C" {
 void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, float blue, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
@@ -112,9 +109,7 @@ void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, floa
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
 }
-}
 
-extern "C" {
 void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
@@ -130,9 +125,7 @@ void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, f
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
 }
-}
 
-extern "C" {
 void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
@@ -148,9 +141,7 @@ void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     r.DrawOnce(layer);
 }
-}
 
-extern "C" {
 void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy, float rotation, float alpha, int id, unsigned int flags) {
     if (id < 0) return;
     ResCtrl r;
@@ -797,9 +788,7 @@ void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx
                             digits[3], digits[2], digits[1], digits[0]);
     }
 }
-}
 
-extern "C" {
 /* Covers the whole screen with one colour (0 to 1 a channel), for fades. */
 void DrawScreenFill(int layer, float red, float green, float blue, float alpha) {
     ResCtrl r;
@@ -812,9 +801,6 @@ void DrawScreenFill(int layer, float red, float green, float blue, float alpha) 
                (unsigned char)(255.0f * alpha));
     r.DrawOnce(layer);
 }
-}
-
-extern "C" {
 
 /* Digit `digit` of time t seconds written as m'ss"mmm, from the right: 0-2
  * the thousandths, 4-5 the seconds, 7-8 the minutes; 3 and 6 are the places

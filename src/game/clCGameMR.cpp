@@ -24,7 +24,6 @@
 
 #include "game/types/clItemBoxManager.h"
 
-
 #include "game/types/HSD_LObj.h"
 
 #include "game/types/Quat.h"

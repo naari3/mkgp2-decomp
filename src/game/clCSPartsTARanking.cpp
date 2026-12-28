@@ -14,7 +14,6 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 
-
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
 typedef nsMenuUtil::clSpriteNode PanelIcon;
@@ -121,7 +120,6 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
-class clRankLog;
 }
 
 using namespace std;

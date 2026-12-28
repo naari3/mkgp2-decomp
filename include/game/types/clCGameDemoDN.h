@@ -10,7 +10,6 @@ struct KartVisual;
 struct HSD_JObj;
 #include "game/types/MtxTypes.h"
 
-
 #include <vector>
 
 #include "game/types/clMapEffectParts.h"

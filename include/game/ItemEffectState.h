@@ -7,9 +7,4 @@
 #include "game/types/RearTarget.h"
 #include "game/types/RearTargetPicker.h"
 
-extern "C" {
-
-
-}
-
 #endif /* GAME_ITEMEFFECTSTATE_H */

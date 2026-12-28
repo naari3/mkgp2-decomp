@@ -9,15 +9,12 @@ extern "C" {
 #include "game/types/ResCtrl.h"
 #include "src/game/ItemAliasSprite_tables.inc"
 
-} /* extern "C" */
-extern "C" {
 #include "game/ItemAlias.h"
 
 #include "game/types/PlayerData.h"
 
 #include "game/PlayerData.h"
 
-#include "game/types/ItemDescriptor.h"
 #include "game/BootDispatcher.h"
 } /* extern "C" */
 

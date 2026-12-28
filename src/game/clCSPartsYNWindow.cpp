@@ -37,7 +37,6 @@ class clCSPartsYNWindow;
 }
 
 #include "game/CSParts.h"
-#include "game/UISeHelpers.h"
 #include "game/types/MnPromptPair.h"
 #include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/clCSPartsYNWindow.h"

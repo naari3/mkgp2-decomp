@@ -9,7 +9,6 @@ class clRankLog;
 struct clRankLog;
 extern "C" {
 
-
 void Empty_NokoNokoHook(int hook, int value, int text);
 void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
 struct clRankLog *TitleTracker_GetOrCreateSingleton(void);

@@ -23,7 +23,6 @@ void __assert(char *, int, char *);
 #include "game/JObjInline.h"
 
 #include "game/types/clRBSatellite.h"
-#include "game/JObjInline.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 

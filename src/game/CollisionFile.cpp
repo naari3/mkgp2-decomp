@@ -37,9 +37,6 @@ int g_collisionFileCount;
 #include "game/DVDLoad.h"
 #include "game/CollisionFile_FixupPointers.h"
 
-}
-
-extern "C" {
 #include "game/types/operator_new.h"
 
 }

@@ -537,11 +537,9 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
  * channel (KartItem_RenderCb_Teal_Post); all are cast to TevStageHookFunc. */
 extern void HSD_MObjSetOverride(void *sound); /* tev.c takes an HSD_MObjDesc *, and no game header declares tev.c's functions */
 
-
 struct DrawEffect;
 extern void HSD_MObjClearOverride(); /* no game header declares tev.c's functions (see HSD_MObjSetOverride) */
 }
-
 
 /* The kart's visual controller is destroyed here (KartVisual::~KartVisual):
  * the draw effect lets go of its callbacks and the tornado model goes. */

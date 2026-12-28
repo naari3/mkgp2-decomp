@@ -13,9 +13,7 @@
 
 extern "C" {
 #include "game/PathCursor.h"
-}
 
-extern "C" {
 #include "game/clGame.h"
 #include "game/RaceClock.h"
 extern const int g_pathFollowerCooldown;

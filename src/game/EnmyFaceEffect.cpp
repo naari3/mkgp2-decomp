@@ -27,7 +27,6 @@ extern "C" {
 #include "game/LUT_Trig.h"
 #include "game/SpriteHandle.h"
 #include "game/texPalette.h"
-#include "game/types/operator_new.h"
 #include "game/EnemyItemTable.h"
 }
 

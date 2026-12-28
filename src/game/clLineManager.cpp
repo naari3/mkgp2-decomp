@@ -2,7 +2,6 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 extern "C" {
-#include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
 #include "game/Debug.h"
 struct Waypoint;
@@ -73,8 +72,6 @@ clLineManager::~clLineManager() {
     delete[] keys;
 }
 
-
-
 clLineManager::clLineManager(int course, int variant, int alternate) : keys(0) {
     const char *pool = "mr_highway_short_line.bin";
     if (LoadMemoryTable(course, variant, alternate, pool) != 1) {
@@ -90,7 +87,6 @@ inline void clLineManager::LoadFileTable(int course, int variant, int alternate,
     else file = pathFiles[course][variant][1];
     LoadFileData(file, size);
 }
-
 
 inline void clLineManager::LoadFileData(const char *file, unsigned long &size) {
     if (file) {

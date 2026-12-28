@@ -6,7 +6,6 @@
 #include "game/miyazakiconsole/DbgMenu.h"
 #include "game/miyazakiconsole/console_draw_private.h"
 
-
 #include "game/types/clInputInterface.h"
 #include "game/InputButtons.h"
 
@@ -127,7 +126,6 @@ void Menu::CursorDown() {
         this->cursor = 0;
     }
 }
-
 
 #define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 

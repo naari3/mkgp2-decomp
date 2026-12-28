@@ -1,7 +1,6 @@
 #ifndef GAME_CLGAME_H
 #define GAME_CLGAME_H
 
-
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -69,8 +68,6 @@ int RaceSlot_FillRandomCpus(int, int, int);
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern "C" {
-struct KartDriver;
-struct RaceContextSlot;
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_cardHasUra;
@@ -121,7 +118,6 @@ extern "C" clGame *clGame_GetOrCreate(void);
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern "C" {
-struct clCamera;
 extern float g_pcbSendInfoValue;
 extern unsigned char g_pcbSendHeadFlag2;
 extern unsigned char g_pcbSendStatusFlag2;
@@ -158,7 +154,6 @@ struct RankEntry *RaceResult_GetRankEntry(int i);
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
-
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 extern "C" {
 
 void UiSE_CountdownTick(int t);
@@ -26,7 +25,6 @@ extern const int g_cardMenuRetryTimeouts[];
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
-
 
 extern "C" {
 

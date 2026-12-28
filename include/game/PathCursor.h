@@ -5,7 +5,6 @@
 
 #include "game/types/PathCursor.h"
 
-
 #include "game/Terrain.h"
 #include "game/MathInline.h"
 #include "game/types/mtx_fns.h"
@@ -34,7 +33,6 @@ class clLineManager;
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/PathCursor.h"
 struct Waypoint;
 
 extern "C" {
@@ -42,7 +40,5 @@ extern "C" {
 int Path_CountWaypointsAndSnapGround(Waypoint *list);
 
 }
-
-#include "game/types/PathCursor.h"
 
 #endif

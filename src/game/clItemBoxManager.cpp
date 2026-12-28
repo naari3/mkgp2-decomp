@@ -28,7 +28,6 @@ extern "C" {
  * link order, so its .sbss holds it. */
 template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;
 
-
 #include "game/types/Vec3c.h"
 
 extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(const SpawnRow *table)

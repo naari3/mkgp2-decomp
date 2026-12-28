@@ -26,8 +26,6 @@
 
 #include "game/speed_curves.h"
 
-#include "game/types/clMenuInput.h"
-
 extern "C" {
 class clRankLog;
 #include "game/clFlow.h"
@@ -35,11 +33,9 @@ class clRankLog;
 #include "game/RankLog.h"
 }
 
-
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
 #include "game/types/clCSPartsYNWindow.h"
-class clRankLog;
 
 struct clCSPartsYNWindowNR;
 static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
@@ -203,8 +199,7 @@ struct clCSSceneNextRace : clSceneInterface {
 };
 extern "C" {
 void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
-}
-extern "C" {
+
 #include "game/BootDispatcher.h"
 #include "game/types/RoundResult.h"
 #include "game/CardReward.h"

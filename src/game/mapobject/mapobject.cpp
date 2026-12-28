@@ -1357,7 +1357,6 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
     { 0, 0 }
 };
 
-
 clModelM::clModelM(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
     path = (const ModelPath *)d->param;
     index = 0;

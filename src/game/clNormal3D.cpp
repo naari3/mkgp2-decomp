@@ -25,10 +25,7 @@ void MJObj_SetColorRGBA_Float(struct MJObj *self, float r, float g, float b, flo
 /* quatlib.c (sysdolphin) has no header here; it takes Vec3 and Quaternion,
  * the same layouts as Vec and Quat. */
 void EulerToQuat(Vec *, Quat *);
-}
 
-
-extern "C" {
 #include "game/types/MtxTypes.h"
 
 extern unsigned int HSD_JObjGetFlags(HSD_JObj *);
@@ -176,7 +173,6 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     }
     return 1;
 }
-
 
 int clNormal3D::DriveAnimMatrix()
 {

@@ -248,7 +248,6 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-
 /* The steps of the washtub on the kart it hit after ITEM_STEP_RUN, and the
  * sub steps of that one (0 is ITEM_STEP_SETUP in both). */
 enum TaraiStep {

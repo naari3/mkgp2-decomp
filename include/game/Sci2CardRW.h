@@ -8,7 +8,6 @@
  * its result then in Sci2Card_GetJobResult (a CardRwResult). The
  * *_init, Begin* and *_StartFlow calls send the command. */
 
-
 #include "game/CardRwResult.h"
 
 extern "C" {

@@ -20,7 +20,6 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
 
-
 #include "game/types/operator_new.h"
 
 #include "game/types/clCSPartsPedal.h"

@@ -40,7 +40,6 @@ float g_kartTireScaleByCharacter[CHARA_COUNT] = {
 
 #include "game/JObjInline.h"
 
-
 KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {
     this->loaded = this->ResolveJoints(characterId, kartType);

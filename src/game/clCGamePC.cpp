@@ -104,10 +104,6 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
     {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
 };
 
-} /* extern "C" */
-
-extern "C" {
-
 /* BiribiriObstacles::Update (0x80134A8C): the obstacles' own update, an
  * inline function like their Draw, hit test and destroy helpers. It is too large to be expanded, so its one copy is emitted behind
  * its first user, clCGamePC::Update, while its two local initialisers are
@@ -167,11 +163,8 @@ inline void BiribiriObstacles::Update() {
     }
 }
 
-
 /* === clCGamePC::Update === */
-} /* extern "C" */
 
-extern "C" {
 struct InputManager;
 /* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that
  * the brake flag is a bool here: this unit passes its condition directly

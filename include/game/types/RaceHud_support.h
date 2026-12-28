@@ -50,7 +50,6 @@ struct TaEntry *TaRecord_GetEntry_Current(int rank);
 class clRankLog;
 void wcscpy(void *dst, const short *src);
 #include "game/types/teSingleton.h"
-class clRankLog;
 int TaRecord_GetLastInsertedRank(void);
 #include "game/RaceClock.h"
 void clCSResultGP_Load(void);

@@ -11,13 +11,11 @@
 #include "game/MenuInputReset.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/clSceneInterface.h"
-#include "game/types/clMenuInput.h"
 
 extern "C" {
 #include "game/clGame.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 }
 
 struct clCSSceneChangeSingle : clSceneInterface {

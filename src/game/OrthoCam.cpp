@@ -27,14 +27,11 @@ BuiltinCObjDesc g_orthoCamDesc = {
  * right) like HSD_CObjSetOrtho.
  */
 
-
 /* C++ lays .sbss out in reverse definition order. */
 unsigned int g_orthoCamRefCount;
 CamView *g_orthoCamView;
 
 } /* extern "C" */
-
-#include "game/types/operator_new.h"
 
 /* Loads the camera from g_orthoCamDesc and gives it the frustum of its
  * perspective (fovy and aspect) at the near plane; inactive. */

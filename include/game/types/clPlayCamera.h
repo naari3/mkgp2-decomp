@@ -36,7 +36,6 @@ struct PlayCamShake {
 
 #include "game/types/Vec3c.h"
 
-
 /* clPlayCamera::holdMode (PlayCamera_SetHoldMode): what the race camera
  * looks at while an item holds the kart. */
 enum PlayCamHold {

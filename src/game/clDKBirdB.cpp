@@ -49,7 +49,6 @@ extern "C" {
 }
 
 #include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 
 static const char *sModelName = "DKA_bbird.dat";
 static const MarkerPath sPaths[3] = {

@@ -80,6 +80,5 @@ public:
     void RenderPass(int pass);
     void Tick();
 };
-class clScreenEffect;
 
 #endif

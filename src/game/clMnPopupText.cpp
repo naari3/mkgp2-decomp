@@ -57,8 +57,6 @@ extern "C" const char *const g_cardSaveHintsJp[15] = {
 
 static const char *const sWaitPlayersTextJp = "他のプレイヤーを待っています";
 
-
-
 /* clEzNamCam2's shutter hint, two lines (Japanese and English). */
 extern "C" const char *const g_namCamHintJp[2] = { "アイテムボタンで好きなタイミングに", "シャッターをきることもできます。" };
 
@@ -163,8 +161,6 @@ extern "C" const char *const g_kartStatLabelsEn[3] = {
 };
 
 static const char *const sWaitPlayersTextEn = "        Please wait!        ";
-
-
 
 extern "C" const char *const g_namCamHintEn[2] = { "Press the item button", " to snap a picture." };
 

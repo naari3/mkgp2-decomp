@@ -28,7 +28,6 @@
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"
 
-
 class clTimeupInterface : public clCTaskInterface {
 public:
     clTimeupInterface(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {}

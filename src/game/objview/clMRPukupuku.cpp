@@ -11,7 +11,6 @@
 #include "game/types/math_fns.h"
 extern "C" {
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;

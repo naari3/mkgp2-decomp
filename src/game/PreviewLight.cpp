@@ -15,7 +15,6 @@
 
 #include "game/types/hsd_desc.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/types/operator_new.h"
 #include "game/OrthoCam.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"

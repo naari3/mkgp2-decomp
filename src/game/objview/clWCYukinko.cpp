@@ -38,7 +38,6 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
 }
 /* Where each snow spirit stands and which way it faces. */
 static const YukinkoPlacement sShortPositions[2] = {

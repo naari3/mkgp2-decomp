@@ -20,5 +20,4 @@ void HSD_FObjForceLinearInterp(int);
 void SpriteHandle_ResetAll();
 }
 
-
 #endif

@@ -77,8 +77,6 @@ BuiltinLightDesc g_courseLightDesc = {
 int g_raceResultCode = -2;
 int g_sceneTransitionTimer = -1;
 
-class clRankLog;
-
 class clGameMain : public clJobRunner {
 public:
     clGameWorld *scene;

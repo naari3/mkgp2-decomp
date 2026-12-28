@@ -6,7 +6,6 @@
  * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
  */
 
-
 /* The body sprite of each game mode: the unit's .rodata. */
 static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
 

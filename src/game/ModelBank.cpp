@@ -85,14 +85,9 @@ extern "C" ObjEntry *g_itemModelSetsDefault[3] = { sDefaultModels0, sDefaultMode
 extern "C" {
 #include "game/clNormal3D.h"
 #include "game/BootDispatcher.h"
-#include "game/Debug.h"
-}
 
-extern "C" {
 extern ItemModelSet *g_itemModelSet;
-}
 
-extern "C" {
 #include "game/ItemUnlockGrid.h"
 }
 

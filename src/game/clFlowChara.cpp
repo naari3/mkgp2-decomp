@@ -127,9 +127,6 @@ float g_charaArrowPos[13][2] = {
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
-}
-
-extern "C" {
 
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
@@ -159,7 +156,6 @@ extern "C" {
 #include "game/JObjInline.h"
 
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 
 /* -inline deferred: the definitions below come in reverse address order. */
 extern "C" {

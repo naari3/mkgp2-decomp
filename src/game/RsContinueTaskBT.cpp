@@ -49,8 +49,7 @@ extern "C" {
 #include "game/clFlowItem.h"
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
-}
-extern "C" {
+
 #include "game/TimerDisp.h"
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
@@ -75,8 +74,6 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     labels[0].SetColor(0xFFFFFF00);
     labels[1].SetColor(0xFFFFFF00);
 }
-
-class clRankLog;
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     /* state: Update's steps of the battle continue prompt */

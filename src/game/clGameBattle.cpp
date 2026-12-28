@@ -167,13 +167,11 @@ extern PathManager* g_vsPathManager;
 #include "game/Tachometer.h"
 #include "game/HitMessageOverlay.h"
 
-
 #include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
 #include "game/clEnemyParam.h"
-class clRankLog;
 #include "game/os_time.h"
 #include "game/RaceSelection.h"
 

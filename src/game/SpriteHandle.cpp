@@ -37,20 +37,9 @@ extern ResourceSlot g_spriteResSlots[600];
 /* ---- resource slots ---- */
 #pragma push
 
-#include "game/types/GXTexObj.h"
-
-#include "game/types/GXTlutObj.h"
-
-
-#include "game/types/TEXHeader.h"
-
 #include "game/types/CLUTHeader.h"
 
-#include "game/types/TEXDescriptor.h"
-
 #include "game/types/TEXPalette.h"
-
-#include "game/types/ResourceSlot.h"
 
 #include "game/types/operator_new.h"
 /*
@@ -68,8 +57,7 @@ extern signed char g_nextTlutName;
 /* SpriteResId_Resolve is an identity inline; ReleaseResource (below) inlines
  * this function into itself's levels and calls the stub out of line where the
  * depth runs out. */
-}
-extern "C" {
+
 /* ASSUMED: two compiled-out assertions. Nothing of them is left in the code,
  * but the inliner counts the empty statements, and with them this function is
  * too heavy for PreloadResource (below) to inline: the target calls it out of
@@ -86,11 +74,7 @@ extern "C" {
  * levels deep). SpriteHandle_DrawLayer draws every live handle of one type
  * under the frame profiler.
  */
-}
 
-
-
-extern "C" {
 /* .bss just ahead of this unit's section (docs/open_work.md, g_spriteProfileTimes) */
 extern float g_spriteProfileTimes[];
 }
@@ -105,7 +89,6 @@ extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
 #include "game/types/SpriteNode.h"
 
 #include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 
 /* The ends of a chain of nodes. */
 struct SpriteChain {
@@ -202,23 +185,10 @@ void SpriteHandle_Begin2D(unsigned char posMode);
 extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
 }
 
-#include "game/types/size_t.h"
-
-#include "game/types/TEXHeader.h"
-
-#include "game/types/TEXDescriptor.h"
-
-#include "game/types/SavedGXState.h"
-
 #include "game/types/Vec.h"
-
-
-
 
 #include "game/types/ResCtrl.h"
 #include "game/types/G2DSprite.h"
-
-#include "game/types/SpriteHandle.h"
 
 extern "C" {
 /* ---- handle API ---- */
@@ -252,11 +222,7 @@ int g_spriteHandleTypeCounts[8];
 void SpriteHandle_DrawAllLayers(void);
 extern "C" int SpriteResId_Resolve(int x);
 
-
 }
-
-#include "game/types/ScopedTimer.h"
-
 
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id);
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut, unsigned int id);

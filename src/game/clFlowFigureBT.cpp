@@ -35,7 +35,6 @@ int g_figureBTPeerAnimIds[5] = {
 };
 struct InputManager;
 #include "game/InputMgr.h"
-#include "game/PCBCheck.h"
 #include "game/PlayStats.h"
 }
 

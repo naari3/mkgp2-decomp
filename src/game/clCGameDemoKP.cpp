@@ -33,9 +33,7 @@ char *g_demoKPDatName = "challenge_demo_KP.dat";
 char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";
 extern "C" {
 float g_demoKPEffectTexU = 1.0f;
-}
 
-extern "C" {
 extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
 }

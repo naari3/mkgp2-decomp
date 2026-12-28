@@ -35,7 +35,6 @@ static const CountPos countPos[2][6] = {
 };
 extern "C" void clCoinDisp_Load(void);
 
-
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), coins(0), slide(new clFloatCounter), zoom(new clFloatCounter) {

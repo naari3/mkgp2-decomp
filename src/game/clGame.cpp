@@ -18,7 +18,6 @@ extern "C" {
  * carries; nothing in this file reads it. */
 #include "game/speed_curves.h"
 #include "game/types/SpawnRow.h"
-#include "game/types/SpawnRow.h"
 #include "game/types/Vec.h"
 #include "game/TaDemoCamera.h"
 #include "game/types/CourseObject.h"
@@ -29,7 +28,6 @@ extern "C" {
  * tables, so the compiler addresses them off the pooled section base. The
  * data below is emitted from the target in order (pointers kept as
  * relocations). */
-
 
 extern const char *g_mrHighwayChallengeJointNames[];
 extern const char *mario_handle_dat[];
@@ -4429,17 +4427,12 @@ extern "C" clGame *clGame_GetOrCreate(void)
 }
 
 extern "C" {
-
-}
-
-extern "C" {
 #include "game/ItemAlias.h"
 #include "game/RankLog.h"
 #include "game/types/mem_fns.h"
 extern unsigned char g_displayContextBanksInit, g_autoAccelerate;
 #include "game/types/BackupData.h"
 }
-
 
 /* The game's reset at boot: display context banks filled once, the default
  * course at 50cc with seven CPU karts and Mario in slot 7 holding a Boo, a
@@ -4501,10 +4494,6 @@ clGame::clGame() {
     g_allCupsComplete[2] = 0;
 }
 
-
-extern "C" {
-
-}
 /* The title tracker singleton; only its virtual destructor is used here. */
 #include "game/types/clRankLog.h"
 
@@ -4539,15 +4528,12 @@ void ProcessSystemTick(const char *msg) {
     Frame_UpdatePerFrameState();
 }
 
-
-
 #include "game/ItemSelectAllowedPrivate.h"
 extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_raceStarted;
-
 
 static void ResetRankSlot(RankSlot *slot, float zero, int finished)
 {
@@ -4562,7 +4548,6 @@ static void ResetRankSlot(RankSlot *slot, float zero, int finished)
     slot->value24 = zero;
     slot->finished = finished;
 }
-
 
 static void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 {
@@ -4604,14 +4589,11 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_allCupsComplete[2] = 0;
 }
 
-
-
 void PlayerData_ResetForFlow(void)
 {
     memset(&g_playerData, 0, 0x1DC);
     g_playerData.Reset(1);
 }
-
 
 #include "game/PlayerData.h"
 
@@ -4620,13 +4602,10 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
     return PlayerData_ResolveUnlockedIdByIndex(&g_playerData, index);
 }
 
-
-
 void PlayerData_ApplyItemUnlockById(int id)
 {
     g_playerData.GrantItem(id, 1);
 }
-
 
 }
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
@@ -4740,11 +4719,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     }
     return 1;
 }
-
-
-}
-
-extern "C" {
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
 #include "game/NameCheck_ScanBanned_private.h"
@@ -5888,7 +5862,6 @@ static const NameCharacterSets sCharacterSets[10] = {
     { sLower, LETTER_CODES, sSymbols, 24 },
 };
 
-
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
@@ -5963,19 +5936,11 @@ int g_itemTripleTable[49][3] = {
  * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
  * slots and debug overlay labels. */
 
-
-#include "game/types/RankEntry.h"
-
-
-#include "game/types/CharacterData.h"
-
 extern int g_timerModeEnabled;
 extern struct clCarObject *g_playerCarObj;
 
-
 extern char *g_debugLongRoundLabels[2];
 extern char *g_debugCupLabels[17];
-
 
 static Vec *GetStartPositionPtr(int i)
 {
@@ -5990,7 +5955,6 @@ static Vec *GetStartPositionPtr(int i)
     }
     return &g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startPos[i];
 }
-
 
 void SetReverseRoundFlag(int v)
 {
@@ -6483,7 +6447,6 @@ void *GetDisplayContext(int i)
     return g_displayContextBanks + (i << 15);
 }
 
-
 #include "libc/stdlib.h"
 
 static void KartSlot_Set(int i, int driver, int chr)
@@ -6524,11 +6487,9 @@ int RaceSlot_FillRandomCpus(int slot, int exclude, int count)
     return slot;
 }
 
-
 typedef struct RankSlotName {
     unsigned short v[5];
 } RankSlotName;
-
 
 int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int character, RankSlotName *name,
                             unsigned char flag18, unsigned char flag19, int icon, unsigned char finished,
@@ -6567,10 +6528,7 @@ int RankSlot_AppendOrUpdate(unsigned char localPlayer, int slotIndex, int charac
     return slot;
 }
 
-
 /* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
-
-
 
 RankSlot *RankSlot_GetByIndex(int i)
 {
@@ -6637,7 +6595,6 @@ unsigned char Input_IsItemButtonPressed(int buttons)
     return 0;
 }
 
-
 /* GetCourseFarPlane (0x8009B9D0): per-cup far-plane table lookup; the
  * callers pass the value to clCamera::SetFarClip, which stores it as the
  * culling frustum's far plane (not a fovy). */
@@ -6669,9 +6626,6 @@ float GetCourseFarPlane(void)
 
 /* Race/session accessors and setters (0x8009B98C..0x8009B9D0). */
 
-#include "game/types/RankSlot.h"
-
-
 struct TaBookend *TaMode_GetDemoCameraBookend(void)
 {
     if (g_cupId < 0) {
@@ -6693,12 +6647,10 @@ struct TaBookend *TaMode_GetDemoCameraBookend(void)
  * static objects, everything referenced from other TUs keeps its global name.
  * docs/mwcc_internals.md "Vreg numbering" (NameCheck_CardName).
  */
-#include "game/NameCheck_ScanBanned_private.h"
 
 extern NameCode *wcscpy(NameCode *, const NameCode *); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/Debug.h"
 extern unsigned int wcslen(const unsigned short *); /* the same as wcscpy above */
-
 
 #include "game/types/namecode_str.h"
 /* The bracket pairs and the separators the banned-word scan looks for. */
@@ -6728,7 +6680,6 @@ char *g_bannedNameWords[5] = {
 static const NameCode sNameMarks[4] = {
     0x8196, 0x8197, 0x817E, 0,  /* ＊＠× */
 };
-
 
 static NameBool contains(unsigned int c, const NameCode *set, int count)
 {

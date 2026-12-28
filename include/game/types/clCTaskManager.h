@@ -18,5 +18,4 @@ public:
     void Sort();
 };
 
-
 #endif

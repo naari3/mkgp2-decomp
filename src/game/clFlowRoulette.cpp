@@ -23,7 +23,6 @@
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
-#include "game/types/clMenuInput.h"
 #include "game/types/SpriteAnimSample.h"
 
 #include "game/types/operator_new.h"
@@ -38,7 +37,6 @@ struct WeightedEntry { int id, weight; };
 #include "game/UISeHelpers.h"
 extern "C" {
 #include "game/clGame.h"
-#include "game/types/clMenuInput.h"
 
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"

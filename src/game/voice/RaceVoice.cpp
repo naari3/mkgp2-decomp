@@ -1082,7 +1082,6 @@ extern unsigned char g_voiceRaceStartLatched;
 extern int g_vsHostVoiceId, g_countdownVoiceId;
 extern OSTime g_voiceStreamTime;
 
-
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 extern unsigned char g_voiceSpareFlag;

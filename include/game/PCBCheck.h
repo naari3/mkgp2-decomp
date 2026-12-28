@@ -51,10 +51,6 @@ extern unsigned int g_pcbCreditChanged;
 extern unsigned char g_pcbLinkError;
 }
 
-struct CommCpuSlot;
-struct CommKartSlot;
-struct CommRingEntry;
-
 extern "C" {
 
 unsigned char CommBroadcast_PendingCount(void);

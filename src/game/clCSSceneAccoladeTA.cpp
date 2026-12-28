@@ -83,7 +83,6 @@ static void StripNameSpaces(unsigned short *buf) {
     }
 }
 
-
 /* The run just finished goes on the card. */
 static void StoreTaRun(PlayerData &card, const TaRun &run) {
     card.raceTime = run.time;

@@ -19,7 +19,6 @@
 #include <dolphin/mtx.h>
 extern "C" {
 #include "game/texPalette.h"
-#include "game/types/operator_new.h"
 }
 clTPLexp::~clTPLexp() {
     refs--;

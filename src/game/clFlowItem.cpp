@@ -58,7 +58,6 @@ struct ItemGridState {
 #include "game/types/ResCtrl.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clMenuInput.h"
-#include "game/types/clTimerDisp.h"
 
 extern "C" {
 // Shared item-selection palette and default item IDs.
@@ -326,9 +325,7 @@ static int ChoiceAdvanceRow(RefillChoice *self) {
 #include "game/types/clFlowItem.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 #include "game/singleton/TimerDisp.h"
-
 
 /* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
  * the strength-reduced walker of a loop that is the last use of the inline's
@@ -945,7 +942,6 @@ inline void RefillChoice::InitTexts() {
         text[i]->ApplyAlign();
     }
 }
-
 
 void ItemSelectState::InitSprites() {
     SpriteGroup_CreateOrInit(&groups[8], &sItemSelectGroup8Id, 1, 55.0f, 245.0f);

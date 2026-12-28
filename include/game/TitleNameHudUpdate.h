@@ -16,7 +16,6 @@ void clTitleDisp2_Load(void);
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 extern "C" {
 
 void clTitleDisp2_Unload(void);

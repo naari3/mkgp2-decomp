@@ -42,8 +42,6 @@ static int *GetDemoItemList() {
     return GetEnemyParam()->GetItemList(mode, cup, round, 0);
 }
 
-
-
 /* 0x801634C4..0x8016504C: the attract part, the scene and the race they both
  * run. One file, built -inline deferred, so the source runs against the
  * addresses. The class names in .rodata show it: the first class generated

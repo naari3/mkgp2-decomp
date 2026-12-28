@@ -344,7 +344,6 @@ extern "C" void WarpDashMgr_Cleanup() {
     }
 }
 
-
 /* Whether p is inside the zone's quad seen from above (inside all four
  * edges). */
 inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
@@ -367,7 +366,6 @@ inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
     return true;
 }
 
-
 static float WarpVec_Dot(const Vec3c &a, const Vec &b) {
     float x = a.x * b.x;
     float y = a.y * b.y;
@@ -380,7 +378,6 @@ inline float WarpZone::PlaneDistance(float x, float y, float z) const {
     p.Sub(node->corner[0]);
     return WarpVec_Dot(p, normal);
 }
-
 
 /* The warp zone containing (x, z), or -1 (also when disabled). */
 int WarpDashMgr::FindWarpZone(float x, float y, float z) {

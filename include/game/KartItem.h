@@ -8,7 +8,6 @@
 
 struct KartDriver;
 struct ISESlot;
-struct KartDriver;
 struct Vec;
 struct clNormal3D;
 

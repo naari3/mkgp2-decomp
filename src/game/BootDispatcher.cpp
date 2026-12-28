@@ -45,7 +45,6 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include "sysdolphin/baselib/video.h"
 #include "game/TextRenderer_Draw.h"
 
-
 #include "sysdolphin/baselib/initialize.h"
 #include "game/types/ZProbe.h"
 #include "game/Sci2Card.h"
@@ -61,7 +60,6 @@ unsigned char BootPCBCheck_Poll(void); /* defined int; read as int (PCBCheck.h f
 #include "game/PCBCheck.h"
 #include "game/DisplayContext.h"
 extern void (*g_dvdLoadCallback)(); /* .sbss 0x806D2238, a stretch no unit owns yet: no owner header */
-
 
 }
 static const char *g_bootNoticeLines[10] = {
@@ -114,7 +112,6 @@ static const char sBackupBufferAlignError[0x2C] = "clLibrary::backupBuffer error
 static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error buffer size over\n";
 
 #ifdef __MWERKS__
-#include "game/types/operator_new.h"
 #else
 #endif
 

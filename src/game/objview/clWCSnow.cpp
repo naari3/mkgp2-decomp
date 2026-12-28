@@ -13,7 +13,6 @@
 extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
-#include "game/types/operator_new.h"
 }
 /* Flakes in the particles array. */
 enum { SNOW_PARTICLES = 50 };

@@ -618,18 +618,9 @@ struct InputManager;
 Vec g_rivalRunCamEye;
 Vec g_rivalRunCamInterest;
 
-} /* extern "C" */
-extern "C" {
 class clLineManager;
 
-
 } /* extern "C" */
-#ifdef __MWERKS__
-extern "C" {
-#endif
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif
 
 /*
  * RRPathFollower::RRPathFollower @ 0x80137588 (size 0x50): resets a rival's

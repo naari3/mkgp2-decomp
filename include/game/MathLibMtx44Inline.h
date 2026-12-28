@@ -5,7 +5,6 @@
  * 0x800D3278 and 0x800D4174, that both used them). */
 #include "game/MathInline.h"
 
-
 static inline void MathLib_Mtx44Identity(float m[4][4])
 {
     m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;

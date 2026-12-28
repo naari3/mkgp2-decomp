@@ -126,7 +126,6 @@ static const float rankingMirrorX[16] = {
 
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
-class clRankLog;
 static inline const char *RankingCharacterName(int character) {
     if (isEnglishVersion() == 0) {
         return characterNamesKana[character];
@@ -139,7 +138,6 @@ static inline int RankingNameOffset(void) {
     }
     return -6;
 }
-
 
 inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from, to, speed, 0.0f, from); }
 inline float RankingPlacement::RankingPlacementY() const { return y; }
@@ -324,7 +322,6 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     value = initial;
     UpdateRankingTransform(this);
 }
-
 
 /* The versus "please wait" screen: course backdrop and title, mirror mark for
  * reverse rounds, and a name plate with the driver for every linked cabinet

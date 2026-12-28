@@ -20,12 +20,8 @@ extern "C" struct clSceneInterface *clCSSceneCardBrowse_Create(void) {
 
 /* Shared small-data constants used by the scene helpers. */
 
-
-#include "game/types/clMenuInput.h"
-
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
-
 
 #include "game/clMnBackTask.h"
 extern "C" {
@@ -41,7 +37,6 @@ void SetSyncTarget(int id);
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
 #include "game/CourseTables.h"
-#include "game/PreviewModel.h"
 class clRankLog;
 #include "game/RankLog.h"
 
@@ -52,7 +47,6 @@ class clRankLog;
 #include "game/speed_curves.h"
 #include "game/InputButtons.h"
 #include "game/types/teSingleton.h"
-class clRankLog;
 
 /* RGB colours, three words each. */
 #include "game/shared_param_table.h"
@@ -117,10 +111,6 @@ static unsigned int Item_NameSprite(int n) {
 }
 
 struct OptionDrawPoint { float x, y; };
-
-extern "C" {
-
-}
 
 extern "C" {
 clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);

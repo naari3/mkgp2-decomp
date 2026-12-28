@@ -348,9 +348,7 @@ void ResultFlakes::Update() {
         }
     }
 }
-}
 
-extern "C" {
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);

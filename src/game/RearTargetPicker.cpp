@@ -18,11 +18,9 @@
 #include "game/types/RearTargetPicker.h"
 #include "game/types/math_fns.h"
 
-
 #include "game/PathCursor.h"
 #include "game/clGame.h"
 #include "game/FlatAxes.h"
-
 
 /* 0x8007B74C: the constructor. */
 RearTargetPicker::RearTargetPicker(KartDriver *kart) {

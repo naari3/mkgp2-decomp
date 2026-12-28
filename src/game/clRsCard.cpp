@@ -92,8 +92,6 @@ extern "C" {
 #include "sysdolphin/baselib/state.h"
 #include "game/CardSession.h"
 #include "game/SpriteHandle.h"
-}
-extern "C" {
 
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"

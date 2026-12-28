@@ -15,7 +15,6 @@
 #include "game/MathInline.h"
 #include "game/MathLibMtx44Inline.h"
 
-
 #include "game/MathLib.h"
 
 #include <dolphin/mtx.h>

@@ -22,7 +22,6 @@ extern "C" {
 void HSD_DObjSetFlags(HSD_DObj *,int);
 void __assert(char *,int,char *);
 }
-#include "game/types/operator_new.h"
 
 #include "game/types/MtxTypes.h"
 #include "game/types/GXChannel.h"

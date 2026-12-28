@@ -5,7 +5,6 @@
  * game/TextRenderer_Draw.h (they declare its functions with types of their
  * own). */
 
-
 extern "C" {
 
 int Glyph_GetFont64Resource(unsigned short ch);

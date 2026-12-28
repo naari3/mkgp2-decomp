@@ -23,11 +23,9 @@
 
 #include "game/types/operator_new.h"
 extern "C" {
-#include "game/types/operator_new.h"
 #include "game/Debug.h"
 class clRankLog;
 #include "game/types/teSingleton.h"
-class clRankLog;
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
 int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);

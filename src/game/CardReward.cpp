@@ -7,7 +7,6 @@
 #include "game/CardTrack.h"
 #include "game/GameIds.h"
 
-
 extern "C" int g_cardRewardRoundItems[32];
 
 // The reward tables: 0x804EC568..0x804EC754. g_rewardItemLists (further
