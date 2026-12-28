@@ -706,7 +706,9 @@ static float MovementInverseLength(const Vec3c &v)
 
 /* The start dash (startDashSpeed added along the motion for startDashFrames,
  * then fading by 0.8 a frame) and the item boost: 120 frames of motion scaled
- * up by 2.5 at first, falling to 1. */
+ * up by 2.5 at first, falling to 1. The two start dash
+ * branches repeat the push along the motion: one inline for both makes the
+ * function 0x20 bytes shorter (tried 12-28). */
 void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
@@ -747,7 +749,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.y -= previous.y;
         delta.z -= previous.z;
         delta.Scale(s);
-        position.x = delta.x + ((float*)&previous)[0];
+        position.x = delta.x + ((float*)&previous)[0]; /* previous.x read through a pointer: with previous.x the loads are ordered differently (tried 12-28) */
         position.y = delta.y + previous.y;
         position.z = delta.z + previous.z;
         --boostTimer;
