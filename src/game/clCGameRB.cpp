@@ -612,7 +612,6 @@ clCGameRB *clCGameRB::CheckType(clJobRunner *p) {
     return dynamic_cast<clCGameRB *>(p);
 }
 extern "C" {
-extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 
 } /* extern "C" */
 
@@ -1361,7 +1360,7 @@ clCGameRB::clCGameRB() {
     g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
     rival->render = car->GetDriver();
-    lakitu = new LakituStart(g_lakituStartFile, 0, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(GetKartModelNameEntry((int)g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);

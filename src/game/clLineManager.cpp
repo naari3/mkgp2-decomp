@@ -14,10 +14,9 @@ struct Waypoint;
 #include "game/clLineManager.h"
 #include "game/types/clLineManager.h"
 struct CoursePathSource { const void *data; unsigned long size; };
-static const char pathFile0[] = "mr_highway_short_line.bin";
 static const char *const pathFiles[9][2][2] = {
  {{0,0},{0,0}},
- {{pathFile0,"mr_highway_short_b_line.bin"},{"mr_highway_long_line.bin","mr_highway_long_b_line.bin"}},
+ {{"mr_highway_short_line.bin","mr_highway_short_b_line.bin"},{"mr_highway_long_line.bin","mr_highway_long_b_line.bin"}},
  {{"dk_jungle_short_line.bin","dk_jungle_short_b_line.bin"},{"dk_jungle_long_line.bin","dk_jungle_long_b_line.bin"}},
  {{"wc_dcity_short_line.bin","wc_dcity_short_b_line.bin"},{"wc_dcity_long_line.bin","wc_dcity_long_b_line.bin"}},
  {{"pc_land_short_line.bin","pc_land_short_b_line.bin"},{"pc_land_long_line.bin","pc_land_long_b_line.bin"}},
@@ -84,7 +83,7 @@ static inline unsigned char LoadMemoryTable(clLineManager *self, int course, int
 static inline void LoadFileData(clLineManager *self, const char *file, unsigned long &size);
 static inline void LoadFileTable(clLineManager *self, int course, int variant, int alternate, const char *pool);
 clLineManager::clLineManager(int course, int variant, int alternate) : keys(0) {
-    const char *pool = pathFile0;
+    const char *pool = "mr_highway_short_line.bin";
     if (LoadMemoryTable(this, course, variant, alternate, pool) != 1) {
         LoadFileTable(this, course, variant, alternate, pool);
     }
