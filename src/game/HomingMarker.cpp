@@ -550,6 +550,13 @@ void HomingMarker::Draw() {
     reticle->Draw();
 }
 
+/* Projects a point 5 units above the target kart to the screen, then
+ * moves the reticle: centred (320, 220) while it appears; while searching
+ * it eases onto the target over 30 frames (then activates the reticle) or,
+ * without a target, eases back to the centre over 60 frames and wobbles
+ * there in one of three patterns, a new one each second; locking and
+ * locked follow the target. For a local player sound 0x6B loops while
+ * locked. */
 void HomingMarker::Update() {
     clCamera *scene;
     int state;
